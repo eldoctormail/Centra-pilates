@@ -31,6 +31,7 @@ export const CATEGORIAS: readonly { id: CategoriaApp; label: string }[] = [
 
 export type PrecioApp =
   | { tipo: 'incluida' }
+  | { tipo: 'disponible' }
   | { tipo: 'mensual'; eur: number }
   | { tipo: 'proximamente' };
 
@@ -41,7 +42,7 @@ export interface AppDeTienda {
   nombre: string;
   frase: string;
   categoria: CategoriaApp;
-  origen: 'complemento' | 'integracion' | 'proximamente';
+  origen: 'complemento' | 'integracion' | 'funcion' | 'proximamente';
   precio: PrecioApp;
   /** A dónde lleva «Activar» / «Conectar» (nunca a una pantalla que no exista). */
   href: string;
@@ -95,6 +96,15 @@ const PLATAFORMAS: AppDeTienda[] = ([
   href: hrefIntegracion(p.pestana),
 }));
 
+// Funciones de Centra ya disponibles en otra sección del panel.
+const FUNCIONES: AppDeTienda[] = [
+  {
+    id: 'tarjeta-regalo', nombre: 'Tarjeta regalo',
+    frase: 'Vende tarjetas regalo desde tu página de reservas y gestiona el saldo desde Productos.',
+    categoria: 'cobros', origen: 'funcion', precio: { tipo: 'disponible' }, href: '/productos?tab=regalo',
+  },
+];
+
 // Solo lo que el repo ya dice que viene; nada de promesas nuevas.
 const PROXIMAMENTE: AppDeTienda[] = [
   {
@@ -107,11 +117,6 @@ const PROXIMAMENTE: AppDeTienda[] = [
     frase: 'Tu estudio con su nombre y su icono en la App Store y Google Play.',
     categoria: 'comunicacion',
   },
-  {
-    id: 'proximamente-tarjeta-regalo', nombre: 'Tarjeta regalo',
-    frase: 'Vende saldo para regalar; llega cuando esté cerrado el tratamiento del IVA.',
-    categoria: 'cobros',
-  },
 ].map((p): AppDeTienda => ({ ...p, origen: 'proximamente', precio: { tipo: 'proximamente' }, href: '/apps' } as AppDeTienda));
 
 /**
@@ -121,12 +126,12 @@ const PROXIMAMENTE: AppDeTienda[] = [
  *     se configura en el servidor);
  *   · el datáfono va con Stripe Terminal o SumUp, ninguno disponible allí;
  *   · Urban Sports Club solo opera en siete países europeos;
- *   · el «próximamente» del datáfono del banco sigue a Stripe, y el de la
- *     tarjeta regalo habla del IVA español (en AR la tarjeta regalo ya funciona).
+ *   · el «próximamente» del datáfono del banco sigue a Stripe.
+ * La tarjeta regalo (ya disponible en el original) sí se ofrece.
  * ClassPass, Wellhub y Kisi sí operan en Argentina y se quedan.
  */
 const NO_DISPONIBLES_EN_ARGENTINA: ReadonlySet<string> = new Set([
-  'stripe', 'datafono', 'urban-sports-club', 'proximamente-datafono-banco', 'proximamente-tarjeta-regalo',
+  'stripe', 'datafono', 'urban-sports-club', 'proximamente-datafono-banco',
 ]);
 
 /** Y al revés: Mercado Pago solo se ofrece con el formato de Argentina (lib/mercadopago/cuenta.ts). */
@@ -138,7 +143,7 @@ export function noDisponibleEnElPais(id: string, locale?: string): boolean {
 }
 
 const TODAS_LAS_APPS: readonly AppDeTienda[] = [
-  ...COMPLEMENTOS, ...INTEGRACIONES, ...PLATAFORMAS, ...PROXIMAMENTE,
+  ...COMPLEMENTOS, ...INTEGRACIONES, ...PLATAFORMAS, ...FUNCIONES, ...PROXIMAMENTE,
 ];
 
 /** Las apps de la tienda para el país de la instancia (todas, en España). */
@@ -152,6 +157,7 @@ export const APPS_DE_TIENDA: readonly AppDeTienda[] = appsDeTienda();
 /** El texto del precio, sin símbolos sueltos. */
 export function textoPrecio(p: PrecioApp): string {
   if (p.tipo === 'incluida') return 'Incluida';
+  if (p.tipo === 'disponible') return 'Disponible';
   if (p.tipo === 'proximamente') return 'Próximamente';
   return `${precio(p.eur)}/mes`;
 }
