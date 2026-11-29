@@ -834,7 +834,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     resumen: 'Rutas, guías y vídeos para aprender Centra paso a paso.',
     prioridad: 0.8,
     changeFrequency: 'weekly',
-    actualizado: '2026-11-14',
+    actualizado: '2026-11-28',
     relacionadas: ['/ayuda'],
   },
   {
