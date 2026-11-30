@@ -1,6 +1,7 @@
 import { conMoneda } from '../moneda.ts';
 import { estudioCobraConMercadoPago } from '../mercadopago/cuenta.ts';
 import 'server-only';
+import { after } from 'next/server';
 import { trocear } from '@/lib/trocear';
 import { renovacionPorPagar, type FilaReciboRenovacion } from '@/lib/billing/renovacion-sin-tarjeta';
 import { cobrosDeRecibosAlumna, leTocaPagarlaAElla, type FilaReciboAlumna } from '@/lib/billing/cobro-recibo-alumna';
@@ -43,6 +44,7 @@ import {
   ocupaPlaza, interpretarBonoDeReservarPlaza, sesionDescontada, type ConsumoBono,
 } from '@/lib/reservas/consumo-bono-reserva';
 import { llamarCancelarReservasDeSesion, llamarLiberarDerecho, type MotivoLiberacion } from '@/lib/reservas/liberacion';
+import { escribirRegistro } from '@/lib/reservas/escribir-registro';
 import { LEGAL } from '@/lib/legal-info';
 import { selloParaCliente, type SelloCliente } from '@/lib/factura-sello-cliente';
 import {
@@ -2702,16 +2704,20 @@ type MotivoIntentoFallido =
 function registrarIntentoFallido(admin: SupabaseClient, params: {
   studioId: string; socioId: string; sesionId?: string | null; tipoClaseId?: string | null; motivo: MotivoIntentoFallido;
 }): void {
-  void admin.from('intentos_reserva_fallidos').insert({
+  // El id se fija aquí para que el reintento mande la misma fila.
+  const fila = {
     id: `irf-${uid()}`,
     studio_id: params.studioId,
     socio_id: params.socioId,
     sesion_id: params.sesionId ?? null,
     tipo_clase_id: params.tipoClaseId ?? null,
     motivo: params.motivo,
-  }).then(({ error }) => {
+  };
+  const tarea = escribirRegistro(() => admin.from('intentos_reserva_fallidos').insert(fila)).then((error) => {
     if (error) capturarExcepcion(new Error(`registrarIntentoFallido: ${error.message}`), { tags: { area: 'reservas' } });
   });
+  // Sin esto Vercel puede congelar la función en cuanto responde y dejar la escritura a medias.
+  try { after(tarea); } catch { /* fuera de una petición: la escritura ya está en marcha */ }
 }
 
 // Fase 2 "Growth Widget": evento anónimo del funnel del widget público
