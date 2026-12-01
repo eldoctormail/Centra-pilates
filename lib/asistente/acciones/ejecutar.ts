@@ -155,7 +155,7 @@ async function crearEvento(admin: Admin, sesion: SesionConfirmar, id: string, p:
 
 async function crearCita(admin: Admin, sesion: SesionConfirmar, id: string, p: PayloadCita, ahora: Date): Promise<Hecho> {
   const cid = `cita-asist-${id}`;
-  const hecho = { href: '/citas', texto: 'Ver en Citas' };
+  const hecho = { href: '/citas', texto: 'Ver en Turnos' };
   if (await existe(admin, sesion, 'citas', cid)) return hecho;
   noHaPasado(p.inicio, ahora);
   const fecha = hoyEnEstudio(new Date(p.inicio));

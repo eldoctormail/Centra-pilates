@@ -84,7 +84,7 @@ test('Checkout hospedado: guardá la tarjeta solo para la cuota (y una renovaci�
     assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan, esReciboDeRenovacion: true }), { usoFuturo: undefined, avisar: false }, tipoPlan);
   }
   assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan: null, esReciboDeRenovacion: true }), { usoFuturo: 'off_session', avisar: true });
-  assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan: null, esReciboDeRenovacion: false }), { usoFuturo: undefined, avisar: false }, 'penalización, cita o recibo suelto');
+  assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan: null, esReciboDeRenovacion: false }), { usoFuturo: undefined, avisar: false }, 'penalización, turno o recibo suelto');
   // ⚠️ La lectura del tipo falló en un recibo con suscripción: puede ser una cuota, se guarda (con aviso).
   assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan: null, esReciboDeRenovacion: false, tieneSuscripcion: true }), { usoFuturo: 'off_session', avisar: true });
   assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan: 'BONO', esReciboDeRenovacion: false, tieneSuscripcion: true }), { usoFuturo: undefined, avisar: false });

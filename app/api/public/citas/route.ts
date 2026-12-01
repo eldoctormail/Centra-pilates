@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
       const cerrada = await paginaCerradaParaPeticion(req, body.studioId);
       if (cerrada) return cerrada;
       if (!body.servicioId || !body.instructorId || !body.inicioISO) {
-        return NextResponse.json({ error: 'Faltan datos de la cita' }, { status: 400 });
+        return NextResponse.json({ error: 'Faltan datos del turno' }, { status: 400 });
       }
       const r = await crearCitaPublica({
         studioId: body.studioId, servicioId: body.servicioId, instructorId: body.instructorId,
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(r);
     }
     if (body.accion === 'cancelar') {
-      if (!body.citaId) return NextResponse.json({ error: 'Falta la cita' }, { status: 400 });
+      if (!body.citaId) return NextResponse.json({ error: 'Falta el turno' }, { status: 400 });
       const r = await cancelarCitaPublica({
         studioId: body.studioId, citaId: body.citaId, socioId, authUserId: user.userId,
       });
@@ -101,6 +101,6 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ error: 'Acción no válida' }, { status: 400 });
   } catch (err) {
-    return errorInterno('public/citas:POST', err, 'No se ha podido procesar la cita.');
+    return errorInterno('public/citas:POST', err, 'No se ha podido procesar el turno.');
   }
 }

@@ -15,6 +15,8 @@
 
 // ─── Utilidades ────────────────────────────────────────────────────────────
 
+import { citaATurno } from './turnos.mjs';
+
 const L = '\\p{L}\\p{N}_';
 // Antes de una palabra no puede haber letra ni guion/barra (claves como
 // `nombre-cogido` o rutas no se tocan); después, tampoco letra ni guion.
@@ -432,6 +434,9 @@ export function aVoseo(texto, op = {}) {
   for (const [re, a] of PRONOMBRES) s = s.replace(re, a);
   for (const [re, a] of VOCABULARIO) s = s.replace(re, a);
   s = s.replace(/(?<![\p{L}])([Tt])en en cuenta(?![\p{L}])/gu, '$1ené en cuenta');
+
+  // 6. «cita» → «turno», con su género (./turnos.mjs)
+  s = citaATurno(s);
   return s;
 }
 

@@ -231,7 +231,7 @@ test('reservar_cita: sin EXECUTE para authenticated (su único llamante usa serv
   assert.equal(
     authenticatedPuedeEjecutar('reservar_cita'), false,
     'reservar_cita fija el PRECIO desde los argumentos y no comprueba rol: si ' +
-    'authenticated puede ejecutarla, una INSTRUCTORA crea citas CONFIRMADAS a 0 € ' +
+    'authenticated puede ejecutarla, una INSTRUCTORA crea turnos CONFIRMADOS a 0 € ' +
     '(la RLS citas_escritura_insert le prohíbe justo eso por la vía normal).',
   );
 });

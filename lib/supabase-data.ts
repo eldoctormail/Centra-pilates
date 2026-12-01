@@ -2664,7 +2664,7 @@ export async function dbDeleteServicioCita(id: string): Promise<ResultadoEscritu
   return ESCRITURA_OK;
 }
 
-const SIN_PERMISO_SERVICIOS_CITA = 'Solo la propietaria puede cambiar los servicios de citas y sus precios.';
+const SIN_PERMISO_SERVICIOS_CITA = 'Solo la propietaria puede cambiar los servicios de turnos y sus precios.';
 
 // ─── Citas: horario fino por instructora (0046) — reemplazo atómico de franjas ─
 // El editor guarda TODAS las franjas de una instructora a la vez: borramos las
@@ -2684,7 +2684,7 @@ export async function dbReplaceDisponibilidadCitas(
       const { data: quedan } = await supabase.from('citas_disponibilidad')
         .select('id').eq('studio_id', studioId).eq('instructor_id', instructorId).limit(1);
       if (quedan?.length) {
-        return { ok: false, error: 'No tenés permiso para cambiar el horario de citas. Pedíselo a la propietaria o a la responsable de sede.' };
+        return { ok: false, error: 'No tenés permiso para cambiar el horario de turnos. Pedíselo a la propietaria o a la responsable de sede.' };
       }
     }
     return ESCRITURA_OK;

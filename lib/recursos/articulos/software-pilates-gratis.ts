@@ -36,10 +36,10 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Herramienta', 'Qué te da gratis', 'El límite que más se nota en un estudio'],
           filas: [
-            ['Agenda de citas de Google Calendar', 'Con una cuenta personal, una página de reservas que podés enlazar o insertar en tu web', 'Está pensada para citas; tener más de una agenda, recordatorios automáticos por correo o cobrar la reserva exige suscripción'],
+            ['Agenda de turnos de Google Calendar', 'Con una cuenta personal, una página de reservas que podés enlazar o insertar en tu web', 'Está pensada para turnos; tener más de una agenda, recordatorios automáticos por correo o cobrar la reserva exige suscripción'],
             ['WhatsApp Business', 'App gratuita con perfil de empresa, respuestas rápidas, mensajes de ausencia y etiquetas', 'Cada reserva y cada cambio pasan por tu celular'],
             ['Hoja de cálculo', 'Llevar asistencia y bonos con fórmulas, como la plantilla que te dejamos', 'No avisa, no cobra y depende de que la actualices'],
-            ['Square Citas, plan Gratuito', '0 € para un único punto de venta: reservas en línea y recordatorios por mensaje de texto y correo', 'Es una agenda de citas; las citas con varios empleados van en los planes de pago y cada cobro con tarjeta tiene comisión'],
+            ['Square Citas, plan Gratuito', '0 € para un único punto de venta: reservas en línea y recordatorios por mensaje de texto y correo', 'Es una agenda de turnos; los turnos con varios empleados van en los planes de pago y cada cobro con tarjeta tiene comisión'],
             ['SimplyBook.me, plan Free', '0 €: hasta 50 reservas al mes, un proveedor y widget de reservas', 'Con clases de grupo, 50 reservas al mes se acaban pronto'],
             ['Bonsai, plan Seed', '0 € para siempre: hasta 100 reservas grupales al mes, pensado para yoga y pilates', 'Un 3 % extra en cada cobro por su pasarela de pago'],
             ['Flowstark, plan Free', '0 €: hasta 50 clientes, 30 servicios y 30 suscripciones', 'Es una herramienta de cobros: en su web no consta que gestione reservas'],
@@ -66,12 +66,12 @@ const articulo: Articulo = {
             {
               titulo: 'Abrí una cuenta de Google para el estudio',
               texto:
-                'Que sea distinta de la tuya personal. En ella tendrás juntas la agenda de citas, los formularios y las hojas de cálculo.',
+                'Que sea distinta de la tuya personal. En ella tendrás juntas la agenda de turnos, los formularios y las hojas de cálculo.',
             },
             {
               titulo: 'Publicá tus clases',
               texto:
-                'Si das sesiones privadas o en dúo, la agenda de citas de Google encaja. Si son de grupo, buscá una herramienta que admita varias personas por sesión, como el plan gratuito de SimplyBook.me o el de Bonsai, o publicá un formulario con las clases de la semana.',
+                'Si das sesiones privadas o en dúo, la agenda de turnos de Google encaja. Si son de grupo, buscá una herramienta que admita varias personas por sesión, como el plan gratuito de SimplyBook.me o el de Bonsai, o publicá un formulario con las clases de la semana.',
             },
             {
               titulo: 'Lleva la asistencia y los bonos en una hoja',
@@ -122,9 +122,9 @@ const articulo: Articulo = {
           items: [
             '**Bonos con caducidad que se controlan solos.** Una hoja calcula las sesiones que quedan, pero nadie avisa a la alumna de que su bono caduca el viernes. Si aún los estás diseñando, mirá [cómo plantear los bonos de pilates](/recursos/bonos-de-pilates).',
             '**Lista de espera.** Cuando alguien cancela, sos vos quien escribe a la siguiente, si te enteras a tiempo.',
-            '**Cobros recurrentes.** Sin cobro automático de cuotas, cada mes persigues transferencias y anotás quién ha pagado. La agenda de Google, por ejemplo, solo deja cobrar la cita con una suscripción de pago.',
+            '**Cobros recurrentes.** Sin cobro automático de cuotas, cada mes persigues transferencias y anotás quién ha pagado. La agenda de Google, por ejemplo, solo deja cobrar el turno con una suscripción de pago.',
             '**Facturación conectada.** La aplicación de la AEAT emite la factura, pero no sabe qué vendiste ni a quién: lo copiás vos.',
-            '**Reservas de verdad en autoservicio.** Con WhatsApp, cada reserva es un mensaje que contestás vos; con una agenda de citas, cada clase de grupo es un apaño.',
+            '**Reservas de verdad en autoservicio.** Con WhatsApp, cada reserva es un mensaje que contestás vos; con una agenda de turnos, cada clase de grupo es un apaño.',
             '**Reglas que se cumplen solas.** Plazo de cancelación, aforo por máquina, qué pasa con una cancelación tarde: todo depende de que lo recuerdes y lo apliques igual a todas.',
           ],
         },
@@ -196,7 +196,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué app para reservar clases gratis puedo usar?',
-      a: 'Para tus alumnas sirve cualquier página de reservas que se abra en el celular: la agenda de citas de Google, la de Square Citas o la de un plan gratuito como el de SimplyBook.me o Bonsai. Una app con el nombre y el icono de tu estudio no aparece en los planes gratuitos de terceros que hemos revisado; en Centra va incluida, gratis hasta 150 reservas al mes.',
+      a: 'Para tus alumnas sirve cualquier página de reservas que se abra en el celular: la agenda de turnos de Google, la de Square Citas o la de un plan gratuito como el de SimplyBook.me o Bonsai. Una app con el nombre y el icono de tu estudio no aparece en los planes gratuitos de terceros que hemos revisado; en Centra va incluida, gratis hasta 150 reservas al mes.',
     },
     {
       q: '¿Puedo tener un sistema de reservas online gratuito en mi web?',
@@ -212,9 +212,9 @@ const articulo: Articulo = {
     },
   ],
   fuentes: [
-    { titulo: 'Google Calendar: información sobre las agendas de citas', url: 'https://support.google.com/calendar/answer/10729749?hl=es', consultada: '2026-09-25' },
-    { titulo: 'Google Calendar: comparar las funciones premium de las agendas de citas', url: 'https://support.google.com/calendar/answer/16287038?hl=es', consultada: '2026-09-25' },
-    { titulo: 'Google Calendar: compartir una agenda de citas', url: 'https://support.google.com/calendar/answer/10733297?hl=es', consultada: '2026-09-25' },
+    { titulo: 'Google Calendar: información sobre las agendas de turnos', url: 'https://support.google.com/calendar/answer/10729749?hl=es', consultada: '2026-09-25' },
+    { titulo: 'Google Calendar: comparar las funciones premium de las agendas de turnos', url: 'https://support.google.com/calendar/answer/16287038?hl=es', consultada: '2026-09-25' },
+    { titulo: 'Google Calendar: compartir una agenda de turnos', url: 'https://support.google.com/calendar/answer/10733297?hl=es', consultada: '2026-09-25' },
     { titulo: 'WhatsApp Business en App Store (WhatsApp Inc.)', url: 'https://apps.apple.com/es/app/whatsapp-business/id1386412985', consultada: '2026-09-25' },
     { titulo: 'Square Citas: precios', url: 'https://squareup.com/es/es/appointments/pricing', consultada: '2026-09-25' },
     { titulo: 'SimplyBook.me: pricing', url: 'https://simplybook.me/en/pricing', consultada: '2026-09-25' },

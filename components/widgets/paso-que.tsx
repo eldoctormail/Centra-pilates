@@ -382,7 +382,7 @@ function EnlaceA({ href, children }: { href: string; children: ReactNode }) {
 }
 
 const SE_ACTUALIZA_SOLO: Record<string, ReactNode> = {
-  citas: <>Los servicios que se pueden pedir salen de <EnlaceA href="/configuracion?tab=clases">Mis clases y citas</EnlaceA>.</>,
+  citas: <>Los servicios que se pueden pedir salen de <EnlaceA href="/configuracion?tab=clases">Mis clases y turnos</EnlaceA>.</>,
   estudio: <>La descripción, la dirección y el horario salen de <EnlaceA href="/configuracion?tab=estudio">Tu estudio</EnlaceA>.</>,
   equipo: <>Salen las instructoras que dan clase, con su foto. Se editan en <EnlaceA href="/equipo">Equipo</EnlaceA>.</>,
   bonos: <>Sale cada bono activo con su precio. Se editan en <EnlaceA href="/productos">Paquetes</EnlaceA>.</>,

@@ -91,7 +91,7 @@ test('cancelar una reserva desde el panel es idempotente: una ya cancelada conte
 
 test('«no puede venir» (baja con recuperación): repite si se pierde la respuesta y no deshace la recuperación a ciegas', () => {
   const f = leer('lib/studio-context.tsx');
-  const c = f.slice(f.indexOf('async function bajaConRecuperacion('), f.indexOf('// ── Citas: servicios y horario fino'));
+  const c = f.slice(f.indexOf('async function bajaConRecuperacion('), f.indexOf('// ── Turnos: servicios y horario fino'));
   assert.match(c, /for \(let intento = 0; intento < 3 && respuesta === null; intento\+\+\)/, 'hasta tres intentos');
   const iSin = c.indexOf("recuperacion: 'SIN_CONFIRMAR'");
   const iAnular = c.indexOf('await dbAnularRecuperacion(');

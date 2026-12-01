@@ -11,7 +11,7 @@ export const STUDIO_ID = 'studio-test';
 export const UID = 'auth-e2e-duena';
 export const CONVERSACION = '4f1d2c3b-7a8e-4b9c-9d0e-1f2a3b4c5d6e';
 /** Un literal que solo está en components/asistente/vista-chat.tsx. */
-export const HUELLA_DEL_CHAT = 'Centra consulta tus datos y crea clases, salas, eventos y citas si vos confirmás.';
+export const HUELLA_DEL_CHAT = 'Centra consulta tus datos y crea clases, salas, eventos y turnos si vos confirmás.';
 
 export const json = (r: Route, b: unknown, s = 200) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(b) });
 export const ndjson = (eventos: unknown[]) => eventos.map(e => JSON.stringify(e)).join('\n') + '\n';
@@ -148,9 +148,9 @@ export const PROPUESTAS = {
   },
   CREAR_CITA: {
     texto: 'Propongo una valoración de [ALUMNA_1] con [EQUIPO_1] el jueves 8 de octubre de 10:00 a 11:00. Tocá Confirmar para crearla.',
-    titulo: 'Crear una cita', href: '/citas', ver: 'Ver en Citas',
+    titulo: 'Crear un turno', href: '/citas', ver: 'Ver en Turnos',
     lineas: [['Cliente', '[ALUMNA_1]'], ['Con', '[EQUIPO_1]'], ['Tipo', 'Valoración'], ['Día', 'jueves 8 de octubre'], ['Hora', '10:00–11:00']],
-    avisos: ['La cita se crea sin precio ni cobro.'], efecto: null,
+    avisos: ['El turno se crea sin precio ni cobro.'], efecto: null,
   },
 } as const;
 export type TipoPropuesta = keyof typeof PROPUESTAS;

@@ -7,7 +7,7 @@ import { huellaDeLaSocia, proyectarAlumna, type PayloadMin } from './mapeo.ts';
 const socio = { id: 'soc-1', nombre: 'Ana', apellidos: 'Test', email: 'ana@example.com', fechaAlta: '2026-09-30' };
 const base = (socia: Record<string, unknown> | null) => ({ studio: { id: 'st-1' }, socia } as unknown as PayloadMin);
 
-test('huellaDeLaSocia: cuenta lo que tiene, y una reserva cancelada o una cita cancelada no cuentan', () => {
+test('huellaDeLaSocia: cuenta lo que tiene, y una reserva cancelada o un turno cancelado no cuentan', () => {
   const h = huellaDeLaSocia(base({
     socio,
     reservas: [{ id: 'r1', sesionId: 's', estado: 'CANCELADA' }, { id: 'r2', sesionId: 's', estado: 'PENDIENTE_APROBACION' }],

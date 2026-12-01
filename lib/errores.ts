@@ -122,14 +122,14 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
   // migr 20260930215125). Pasa si otra pestaña lo archivó mientras esta tenía el
   // selector abierto: se dice qué hacer, no «revisa los datos».
   if (/TIPO_ARCHIVADO/.test(msg)) {
-    return 'Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración → Mis clases y citas.';
+    return 'Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración → Mis clases y turnos.';
   }
   // Política de congelación del estudio (migr 20261110121938): la base de datos rechaza congelar si la propietaria lo apagó.
   if (/CONGELACION_NO_PERMITIDA/.test(msg)) {
     return 'Tu estudio tiene apagada la congelación de cuotas y bonos. Podés encenderla en Configuración → Cobros y facturas → Congelar una cuota o un bono.';
   }
   if (/ETAPA_AGOTADA/.test(msg)) {
-    return 'Los lugares de esa oferta se han agotado. Si querés vender más, amplía el cupo de la etapa en Resumen.';
+    return 'Los lugares de esa oferta se han agotado. Si querés vender más, ampliá el cupo de la etapa en Resumen.';
   }
   // Una regla de dinero de un tipo de clase que solo fija la propietaria
   // (`tipos_clase_dinero_solo_propietaria`, migr 20260915224739). Es un 42501,

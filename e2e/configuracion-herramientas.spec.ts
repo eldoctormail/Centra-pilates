@@ -51,7 +51,7 @@ const rail = (page: Page) => page.getByRole('navigation', { name: 'Secciones de 
 // tipos de clase, ningún correo apagado). `null`: solo que diga algo.
 const HERRAMIENTAS = [
   { id: 'salas', seccion: 'estudio', tituloSeccion: 'Mi estudio', titulo: 'Salas', valor: '2 salas' },
-  { id: 'tipos-de-clase', seccion: 'clases', tituloSeccion: 'Mis clases y citas', titulo: 'Tipos de clase', valor: '2 tipos de clase' },
+  { id: 'tipos-de-clase', seccion: 'clases', tituloSeccion: 'Mis clases y turnos', titulo: 'Tipos de clase', valor: '2 tipos de clase' },
   { id: 'correos-automaticos', seccion: 'comunicacion', tituloSeccion: 'Cómo me comunico', titulo: 'Correos automáticos', valor: 'Los 6 correos se envían' },
   { id: 'codigos-descuento', seccion: 'cobros', tituloSeccion: 'Cobros y facturas', titulo: 'Códigos de descuento', valor: null },
   { id: 'canjes', seccion: 'motivacion', tituloSeccion: 'Motivación', titulo: 'Canjes', valor: null },

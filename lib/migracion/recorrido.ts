@@ -56,7 +56,7 @@ export const PASOS: readonly PasoMigracion[] = [
   { id: 'diagnostico', numero: '01', titulo: 'Elegí de qué software venís', modo: 'manual',
     descripcion: 'Te enseñamos cómo sacar tus datos de ese programa y qué te podés llevar.' },
   { id: 'que-traes', numero: '02', titulo: 'Decidí qué datos traés', modo: 'manual',
-    descripcion: 'Clientes, bonos y membresías, clases y horario, reservas, citas, pagos históricos y recuperaciones pendientes: es lo que el importador sabe leer.' },
+    descripcion: 'Clientes, bonos y membresías, clases y horario, reservas, turnos, pagos históricos y recuperaciones pendientes: es lo que el importador sabe leer.' },
   { id: 'exportar', numero: '03', titulo: 'Exportá tus datos del software anterior', modo: 'manual',
     descripcion: 'Descargá los archivos tal cual salen: no hace falta tocarlos.' },
   { id: 'preparar', numero: '04', titulo: 'Mirá los archivos antes de subirlos', modo: 'manual',
@@ -168,7 +168,7 @@ export const ORIGENES: readonly OrigenMigracion[] = [
   {
     id: 'bsport', nombre: 'bsport', verificado: false, comprobado: FECHA_COMPROBACION,
     pasos: [],
-    aviso: 'En su centro de ayuda público no hemos encontrado un artículo para exportar clientes, bonos o reservas. Sí tiene una sección de Informes (ventas, pagos, suscripciones, citas): abrila y mirá si el informe que necesitás se puede descargar. Si no, pedile a su soporte la exportación de tus miembros, bonos y reservas, y guardá su respuesta.',
+    aviso: 'En su centro de ayuda público no hemos encontrado un artículo para exportar clientes, bonos o reservas. Sí tiene una sección de Informes (ventas, pagos, suscripciones, turnos): abrila y mirá si el informe que necesitás se puede descargar. Si no, pedile a su soporte la exportación de tus miembros, bonos y reservas, y guardá su respuesta.',
     fuente: { texto: 'Ayuda de bsport: Informes', href: 'https://intercom.help/bsport-helpcenter/es/collections/3868534-informes' },
   },
   {

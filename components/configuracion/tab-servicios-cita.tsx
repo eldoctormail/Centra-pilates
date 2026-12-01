@@ -120,7 +120,7 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
         {/* «La reservan solas» = `auto_reservable`: es lo que filtra la reserva
             pública (/reservar) y la tienda de la app de la alumna. */}
         <p className="text-[13px] text-muted-foreground">
-          {servicios.length} servicio{servicios.length !== 1 ? 's' : ''} de cita ·{' '}
+          {servicios.length} servicio{servicios.length !== 1 ? 's' : ''} de turno ·{' '}
           los que <span className="font-medium text-foreground">la reservan solas</span> salen en tu página de reservas y en la app de tus clientes
         </p>
         <button className={btnPrimary} onClick={openNueva}>
@@ -132,7 +132,7 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
       <div className={cn(cardCls, 'p-0 overflow-hidden')}>
         {servicios.length === 0 ? (
           <div className="px-5 py-10 text-center text-[13px] text-muted-foreground">
-            No hay servicios de cita. Creá uno (p. ej. &quot;Clase privada&quot;, &quot;Evaluación inicial&quot;) para que tus clientes puedan reservarlo.
+            No hay servicios de turno. Creá uno (p. ej. &quot;Clase privada&quot;, &quot;Evaluación inicial&quot;) para que tus clientes puedan reservarlo.
           </div>
         ) : (
           <>
@@ -213,13 +213,13 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-[15px] font-semibold text-foreground">
-              {modal === 'nueva' ? 'Nuevo servicio de cita' : 'Editar servicio'}
+              {modal === 'nueva' ? 'Nuevo servicio de turno' : 'Editar servicio'}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3 mt-2">
             <Field
               label="Nombre del servicio"
-              description="Como lo verá el cliente al pedir cita. Ej: «Valoración postural»."
+              description="Como lo verá el cliente al pedir turno. Ej: «Valoración postural»."
             >
               <input className={inputCls} value={form.nombre}
                 onChange={e => setForm(f => ({ ...f, nombre: e.target.value }))}
@@ -227,7 +227,7 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
             </Field>
             <Field
               label="Tipo"
-              description="Agrupá el servicio para los informes y para filtrar en la agenda de citas."
+              description="Agrupá el servicio para los informes y para filtrar en la agenda de turnos."
             >
               <select className={inputCls} value={form.tipo}
                 onChange={e => setForm(f => ({ ...f, tipo: e.target.value as TipoCita }))}>
@@ -254,13 +254,13 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
             </div>
             <Field
               label="Color identificador"
-              description="Sirve para distinguirlo de un vistazo en la agenda de citas."
+              description="Sirve para distinguirlo de un vistazo en la agenda de turnos."
             >
               <ColorInput value={form.color} onChange={v => setForm(f => ({ ...f, color: v }))} />
             </Field>
             <Field
               label="Descripción (opcional)"
-              description="Qué incluye la sesión. Aparece al pedir la cita."
+              description="Qué incluye la sesión. Aparece al pedir el turno."
             >
               <input className={inputCls} value={form.descripcion}
                 onChange={e => setForm(f => ({ ...f, descripcion: e.target.value }))}
@@ -291,7 +291,7 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
         open={!!confirmDel}
         onOpenChange={open => !open && setConfirmDel(null)}
         titulo="¿Eliminar servicio?"
-        descripcion="Se eliminará este servicio de cita. Las citas ya reservadas no se ven afectadas."
+        descripcion="Se eliminará este servicio de turno. Los turnos ya reservados no se ven afectadas."
         textoConfirmar="Eliminar"
         destructivo
         onConfirm={handleDelete}

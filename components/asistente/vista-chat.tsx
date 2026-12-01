@@ -581,7 +581,7 @@ function Compositor({ estado, saldo, grande = false, col = false }: { estado: Es
             : <span className="font-medium text-foreground" data-testid="saldo-bajo">Pedile más a la propietaria</span>
         ) : (
           /* En el móvil, una sola línea bajo el campo: el saldo. */
-          <span className={saldoTexto ? 'hidden sm:inline' : undefined}>Centra consulta tus datos y crea clases, salas, eventos y citas si vos confirmás.</span>
+          <span className={saldoTexto ? 'hidden sm:inline' : undefined}>Centra consulta tus datos y crea clases, salas, eventos y turnos si vos confirmás.</span>
         )}
       </p>
     </form>

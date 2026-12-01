@@ -5,26 +5,26 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Las clases son de grupo y se llenan solas desde el portal. Las <strong>Citas</strong> son lo otro: la
+        Las clases son de grupo y se llenan solas desde el portal. Las <strong>Turnos</strong> son lo otro: la
         valoración inicial, un fisio, un entrenamiento personal, una sesión online. Ocupan hueco en la agenda de
         quien la da, pero no viven en el calendario de clases.
       </AyudaAntesDeEmpezar>
 
-      <AyudaPaso numero={1} titulo="Creá la cita">
+      <AyudaPaso numero={1} titulo="Creá el turno">
         <p>
           Elegís el tipo —privada, evaluación, fisioterapia u online—, quién la da, el día, la hora y cuánto dura
           (30, 45, 60 o 90 minutos).
         </p>
         <p style={{ margin: 0 }}>
-          Si esa persona ya tiene algo a esa hora, otra cita o una clase, te lo dice <strong>antes</strong> de
+          Si esa persona ya tiene algo a esa hora, otro turno o una clase, te lo dice <strong>antes</strong> de
           guardar. Es el error que más cuesta deshacer, porque se descubre con las dos personas en la puerta.
         </p>
       </AyudaPaso>
 
       <AyudaPaso numero={2} titulo="Ponele precio si se cobra">
         <p>
-          Una cita puede llevar precio y quedar marcada como cobrada. Solo lo ve quien puede ver dinero: para el
-          resto del equipo la cita existe, pero sin importe.
+          Un turno puede llevar precio y quedar marcado como cobrado. Solo lo ve quien puede ver dinero: para el
+          resto del equipo el turno existe, pero sin importe.
         </p>
         <p style={{ margin: 0 }}>
           <strong>La fisioterapia es la excepción, y a propósito.</strong>{' '}
@@ -53,7 +53,7 @@ export default function Contenido() {
 
       <AyudaResultado>
         En «Próximas» solo salen las que aún no han pasado, no las pendientes de hace un mes. Y si venís de otro
-        programa, tus citas se traen con el importador — no hay que picarlas una a una.
+        programa, tus turnos se traen con el importador — no hay que picarlas una a una.
       </AyudaResultado>
     </>
   );

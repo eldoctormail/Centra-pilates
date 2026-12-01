@@ -55,7 +55,7 @@ export const TAREAS: Tarea[] = [
   },
   {
     id: 'nueva-cita',
-    label: 'Reservar una cita',
+    label: 'Reservar un turno',
     href: '/citas?nueva=1',
     claves: ['cita', 'privada', 'individual', 'valoracion', 'fisioterapia', 'uno a uno'],
   },

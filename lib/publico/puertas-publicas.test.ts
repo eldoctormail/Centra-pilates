@@ -129,7 +129,7 @@ test('lista de espera: aceptar el lugar (widget y app del cliente) pasa por el g
   gateAntesDe('app/api/reservas/aceptar-oferta-espera/route.ts', ['aceptarOfertaListaEspera(']);
 });
 
-test('cita 1:1: los huecos (GET) y crear pasan por el gate, cancelar no', () => {
+test('turno 1:1: los huecos (GET) y crear pasan por el gate, cancelar no', () => {
   const ruta = 'app/api/public/citas/route.ts';
   const f = gateAntesDe(ruta, ['fetchHuecosCitaPublicoMulti(', 'fetchHuecosCitaPublico({'], { veces: 2 });
   const post = posicion(f, 'export async function POST', ruta);

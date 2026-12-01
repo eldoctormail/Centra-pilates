@@ -24,7 +24,7 @@ export const SE_LLEVA: string[] = [
   'Bonos y membresías',
   'Clases y horario',
   'Reservas',
-  'Citas',
+  'Turnos',
   'Pagos históricos',
 ];
 

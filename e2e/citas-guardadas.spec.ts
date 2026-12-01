@@ -169,45 +169,45 @@ function citaRow(id: string, pagada: boolean): Record<string, unknown> {
 
 async function abrirCitas(page: Page) {
   await page.goto('/citas');
-  await expect(page.getByRole('button', { name: /Nueva cita/i }).first())
+  await expect(page.getByRole('button', { name: /Nuevo turno/i }).first())
     .toBeVisible({ timeout: 30_000 });
 }
 
 async function rellenarNuevaCita(page: Page) {
-  await page.getByRole('button', { name: /Nueva cita/i }).first().click();
+  await page.getByRole('button', { name: /Nuevo turno/i }).first().click();
   await page.getByRole('combobox', { name: 'Cliente' }).selectOption('soc-1');
   await page.getByRole('combobox', { name: 'Instructor' }).selectOption('inst-1');
   await page.getByLabel('Fecha').fill('2027-03-01');
   await page.getByLabel('Hora').fill('09:00');
 }
 
-test.describe('Crear una cita', () => {
-  test('cuando la base de datos acepta, la cita se guarda de verdad', async ({ page }) => {
+test.describe('Crear un turno', () => {
+  test('cuando la base de datos acepta, el turno se guarda de verdad', async ({ page }) => {
     const { citasGuardadas } = await mockBackend(page);
     await seedSesionDeDuena(page);
     await abrirCitas(page);
 
     await rellenarNuevaCita(page);
-    await page.getByRole('button', { name: 'Guardar cita' }).click();
+    await page.getByRole('button', { name: 'Guardar turno' }).click();
 
     await expect.poll(() => citasGuardadas.length, { timeout: 15_000 }).toBe(1);
     expect(citasGuardadas[0]).toMatchObject({ socio_id: 'soc-1', instructor_id: 'inst-1', studio_id: STUDIO_ID });
     // El modal se cierra solo cuando ya está guardada.
-    await expect(page.getByRole('button', { name: 'Guardar cita' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Guardar turno' })).toHaveCount(0);
   });
 
-  test('cuando la base de datos rechaza, no se pinta la cita y se dice el motivo', async ({ page }) => {
+  test('cuando la base de datos rechaza, no se pinta el turno y se dice el motivo', async ({ page }) => {
     await mockBackend(page, {
       fallaInsert: {
         status: 403,
-        body: { code: '42501', message: 'new row violates row-level security policy for table "citas"' },
+        body: { code: '42501', message: 'new row violates row-level security policy for table "turnos"' },
       },
     });
     await seedSesionDeDuena(page);
     await abrirCitas(page);
 
     await rellenarNuevaCita(page);
-    await page.getByRole('button', { name: 'Guardar cita' }).click();
+    await page.getByRole('button', { name: 'Guardar turno' }).click();
 
     // El motivo real (permisos), no "revisa tu conexión".
     const aviso = page.getByRole('dialog').getByRole('alert');
@@ -228,7 +228,7 @@ test.describe('Crear una cita', () => {
 // sella una Factura (crearFacturaDirecta) antes de marcar la cita como
 // pagada. Fisioterapia sigue con el flip simple de antes (fuera de esta
 // suite — sin cambios de comportamiento para ese tipo).
-test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
+test.describe('Cobrar un turno (genera recibo y factura reales)', () => {
   test('si el recibo no se puede crear, no se cobra ni se pinta como pagada', async ({ page }) => {
     // El peor de los silencios: el estudio da por cobrados 45 € que nunca se
     // registraron, así que nadie va a reclamarlos.
@@ -255,7 +255,7 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
     await expect(page.getByRole('button', { name: 'Registrar cobro' }).first()).toBeVisible();
   });
 
-  test('si el recibo se crea y la factura se sella, la cita queda cobrada', async ({ page }) => {
+  test('si el recibo se crea y la factura se sella, el turno queda cobrado', async ({ page }) => {
     const { parches, recibosCreados, cobrosIntentados } = await mockBackend(page, { citasIniciales: [citaRow('cita-1', false)] });
     await seedSesionDeDuena(page);
     await abrirCitas(page);
@@ -284,7 +284,7 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
     await expect(page.getByRole('button', { name: 'Registrar cobro' })).toHaveCount(0);
   });
 
-  test('cobrado pero con la factura sin sellar: la cita SÍ queda cobrada y se avisa de la factura', async ({ page }) => {
+  test('cobrado pero con la factura sin sellar: el turno SÍ queda cobrado y se avisa de la factura', async ({ page }) => {
     const { parches, cobrosIntentados } = await mockBackend(page, { citasIniciales: [citaRow('cita-1', false)], cobro: 'sin_sellar' });
     await seedSesionDeDuena(page);
     await abrirCitas(page);
@@ -324,7 +324,7 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
     ['la red se cae', 'caida'],
     ['un 200 sin detalle', 'sin_detalle'],
   ] as const) {
-    test(`⚠️ ${nombre}: la cita NO queda cobrada y se dice dónde está el recibo`, async ({ page }) => {
+    test(`⚠️ ${nombre}: el turno NO queda cobrado y se dice dónde está el recibo`, async ({ page }) => {
       const { parches, recibosCreados, cobrosIntentados } = await mockBackend(page, {
         citasIniciales: [citaRow('cita-1', false)], cobro,
       });
@@ -337,9 +337,9 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
 
       await expect.poll(() => cobrosIntentados.length, { timeout: 15_000, message: 'el cobro no llegó a pedirse' }).toBeGreaterThan(0);
       expect(recibosCreados).toHaveLength(1);
-      await expect(page.getByText(/No se ha podido confirmar el cobro de esta cita/)).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText(/No se ha podido confirmar el cobro de este turno/)).toBeVisible({ timeout: 15_000 });
       await expect(page.getByText(/Quién me debe/)).toBeVisible();
-      expect(parches, 'la cita se marcó pagada sin que el servidor confirmara el cobro').toHaveLength(0);
+      expect(parches, 'el turno se marcó pagado sin que el servidor confirmara el cobro').toHaveLength(0);
       // Una sola petición por un clic: nada de reintentos a ciegas.
       expect(cobrosIntentados).toHaveLength(1);
     });
@@ -359,7 +359,7 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
     await page.getByRole('button', { name: 'Registrar cobro' }).first().click();
     await page.getByRole('button', { name: 'Confirmar cobro' }).click();
     await expect.poll(() => cobrosIntentados.length, { timeout: 15_000, message: 'el primer cobro no llegó a pedirse' }).toBe(1);
-    await expect(page.getByText(/No se ha podido confirmar el cobro de esta cita/)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/No se ha podido confirmar el cobro de este turno/)).toBeVisible({ timeout: 15_000 });
     expect(recibosCreados.map(r => r.id)).toEqual(['rec-cita-cita-1']);
     expect(parches).toHaveLength(0);
 
@@ -371,13 +371,13 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
     await page.getByRole('button', { name: 'Confirmar cobro' }).click();
 
     await expect.poll(() => cobrosIntentados.length, { timeout: 15_000, message: 'el segundo cobro no llegó a pedirse' }).toBe(2);
-    expect(recibosCreados, 'el segundo clic creó otro recibo pendiente por la misma cita').toHaveLength(1);
+    expect(recibosCreados, 'el segundo clic creó otro recibo pendiente por el mismo turno').toHaveLength(1);
     expect(cobrosIntentados[1]).toEqual({ reciboIds: ['rec-cita-cita-1'], metodo: null });
     await expect.poll(() => parches.length, { timeout: 15_000 }).toBe(1);
     expect(parches[0]).toMatchObject({ pagada: true });
   });
 
-  test('si el primer intento SÍ cobró y se perdió la respuesta, el segundo dice «ya estaba» y marca la cita pagada sin otro recibo', async ({ page }) => {
+  test('si el primer intento SÍ cobró y se perdió la respuesta, el segundo dice «ya estaba» y marca el turno pagado sin otro recibo', async ({ page }) => {
     const { parches, recibosCreados, cobrosIntentados } = await mockBackend(page, {
       citasIniciales: [citaRow('cita-1', false)], cobro: 'ya_estaba',
       recibosPreexistentes: [{ id: 'rec-cita-cita-1', estado: 'COBRADO', importe: 45, socio_id: 'soc-1' }],
@@ -392,7 +392,7 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
     await expect.poll(() => cobrosIntentados.length, { timeout: 15_000, message: 'el cobro no llegó a pedirse' }).toBe(1);
     await expect.poll(() => parches.length, { timeout: 15_000 }).toBe(1);
     expect(parches[0]).toMatchObject({ pagada: true });
-    expect(recibosCreados, 'se creó otro recibo para una cita que ya tenía el suyo').toHaveLength(0);
+    expect(recibosCreados, 'se creó otro recibo para un turno que ya tenía el suyo').toHaveLength(0);
     expect(cobrosIntentados[0]).toEqual({ reciboIds: ['rec-cita-cita-1'], metodo: null });
   });
 
@@ -410,12 +410,12 @@ test.describe('Cobrar una cita (genera recibo y factura reales)', () => {
     await page.getByRole('button', { name: 'Confirmar cobro' }).click();
 
     await expect(page.getByText(/ya tiene un recibo con otro importe/)).toBeVisible({ timeout: 15_000 });
-    expect(cobrosIntentados, 'se cobró un recibo que no es el de esta cita').toHaveLength(0);
+    expect(cobrosIntentados, 'se cobró un recibo que no es el de este turno').toHaveLength(0);
     expect(recibosCreados).toHaveLength(0);
-    expect(parches, 'la cita se marcó pagada con un recibo de otro importe').toHaveLength(0);
+    expect(parches, 'el turno se marcó pagado con un recibo de otro importe').toHaveLength(0);
   });
 
-  test('si no se puede mirar si la cita ya tenía recibo, no se escribe nada y el diálogo sigue abierto', async ({ page }) => {
+  test('si no se puede mirar si el turno ya tenía recibo, no se escribe nada y el diálogo sigue abierto', async ({ page }) => {
     const { parches, recibosCreados, cobrosIntentados } = await mockBackend(page, {
       citasIniciales: [citaRow('cita-1', false)], fallaLecturaRecibo: true,
     });

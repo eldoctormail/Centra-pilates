@@ -83,7 +83,7 @@ const allSections: NavSection[] = [
     label: 'Operación',
     items: [
       { href: '/calendario', label: 'Calendario', icon: Calendar },
-      { href: '/citas', label: 'Citas', icon: Clock },
+      { href: '/citas', label: 'Turnos', icon: Clock },
       { href: '/clientas', label: 'Clientes', icon: Users },
       // «Comunidad» ya no tiene entrada propia: /comunidad pintaba el MISMO
       // `ComunidadFeed` que la pestaña Comunidad de Mensajería, así que eran

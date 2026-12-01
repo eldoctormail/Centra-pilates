@@ -201,7 +201,7 @@ export function TabHorarioCitas({ showToast }: { showToast: (m: string) => void 
             sitio equivocado es peor que no poner cartel. */}
         No hay instructoras activas. Agregalas en{' '}
         <Link href="/equipo" className="font-semibold text-brand-medio hover:underline underline-offset-2">Equipo</Link>
-        {' '}y luego vuelve acá para definir su horario de citas.
+        {' '}y luego vuelve acá para definir su horario de turnos.
       </div>
     );
   }
@@ -211,7 +211,7 @@ export function TabHorarioCitas({ showToast }: { showToast: (m: string) => void 
   return (
     <div className="space-y-4 max-w-4xl">
       <p className="text-[13px] text-muted-foreground">
-        Definí las franjas en las que cada instructora acepta citas. Los huecos reservables se calculan sobre estas franjas (restando clases y citas ya ocupadas).
+        Definí las franjas en las que cada instructora acepta turnos. Los huecos reservables se calculan sobre estas franjas (restando clases y turnos ya ocupados).
       </p>
 
       {/* Selector de instructora */}
@@ -281,7 +281,7 @@ export function TabHorarioCitas({ showToast }: { showToast: (m: string) => void 
       </div>
       <BarraGuardar
         seccion="clases"
-        cambios={dirty ? ['Horario de citas'] : []}
+        cambios={dirty ? ['Horario de turnos'] : []}
         onGuardar={guardar}
         onDescartar={descartar}
       />

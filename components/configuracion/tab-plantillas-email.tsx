@@ -214,7 +214,7 @@ const FORMATOS: Formato[] = [
   // tokens nuevos ni saber nada: la aplicación escribe los símbolos.
   { icono: IconoImagen, titulo: 'Imagen', antes: '![', despues: '](https://)', ejemplo: 'qué se ve en la foto' },
   { icono: Minus, titulo: 'Separador', antes: '\n---\n', despues: '', ejemplo: '' },
-  { icono: Quote, titulo: 'Cita', antes: '> ', despues: '', ejemplo: 'Lo que dijo alguien' },
+  { icono: Quote, titulo: 'Turno', antes: '> ', despues: '', ejemplo: 'Lo que dijo alguien' },
 ];
 
 function BarraFormato({ onAplicar }: { onAplicar: (f: Formato) => void }) {

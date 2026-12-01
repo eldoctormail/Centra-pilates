@@ -36,7 +36,7 @@ export default function Contenido() {
         de baja</strong>. Se borran su nombre, email, teléfono, foto y cuenta de acceso (si no la usa en otro sitio), su
         disponibilidad, sus ausencias y motivos de baja. Lo que la ley obliga a guardar —sus jornadas, las clases que dio y
         sus liquidaciones— se conserva <strong>sin su nombre</strong>, a nombre de «Persona eliminada». Antes tiene que no
-        tener clases ni citas por venir ni una liquidación confirmada sin pagar.
+        tener clases ni turnos por venir ni una liquidación confirmada sin pagar.
       </p>
 
       <AyudaResultado>

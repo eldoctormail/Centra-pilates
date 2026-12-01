@@ -53,7 +53,7 @@ async function montar(page: Page, ruta: string) {
 }
 
 test.describe('Carteles que llevan a donde dicen', () => {
-  test('Citas manda a Equipo, que es donde están las instructoras', async ({ page }) => {
+  test('Turnos manda a Equipo, que es donde están las instructoras', async ({ page }) => {
     await montar(page, '/configuracion?tab=horario-citas');
 
     await expect(page.getByText(/No hay instructoras activas/)).toBeVisible({ timeout: 30_000 });

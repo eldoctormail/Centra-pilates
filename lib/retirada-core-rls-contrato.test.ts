@@ -61,7 +61,7 @@ test('clases y reservas: escribir es de quien gestiona el calendario', () => {
   }
 });
 
-test('fichas de socias y citas: la instructora no las lee; logros y retos: no los escribe', () => {
+test('fichas de socias y turnos: la instructora no las lee; logros y retos: no los escribe', () => {
   for (const p of ['socios_lectura', 'citas_lectura']) {
     assert.match(bloque(p), /current_rol\(\)\) is distinct from 'INSTRUCTOR'/, p);
   }

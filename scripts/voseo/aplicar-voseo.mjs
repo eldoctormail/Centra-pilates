@@ -133,16 +133,22 @@ function cambiosEnCodigo(ruta, src, omitidas) {
     }
     if (ini !== undefined && fin > ini) {
       const crudo = src.slice(ini, fin);
-      const esClave = !/\s/.test(crudo) && /^[a-z0-9_\-./:@#]*$/.test(crudo);
+      // «plural(n, 'cita', 'citas')» parece una clave, pero es la palabra que se ve.
+      const palabraDePlural = ts.isCallExpression(n.parent) && n.parent.expression.getText(sf) === 'plural'
+        && n.parent.arguments.indexOf(n) > 0;
+      const esClave = !palabraDePlural && !/\s/.test(crudo) && /^[a-z0-9_\-./:@#]*$/.test(crudo);
       // Con tildes «descompuestas» (NFD) es un test de normalización: no se toca.
       const descompuesta = /[\u0300-\u036f]/.test(crudo) || /\\u030[0-9a-f]/i.test(crudo);
-      if (!esClave && !descompuesta && /\p{L}{2}/u.test(crudo)) {
+      // Una cadena que empieza por «//» o «/*» busca un comentario del código
+      // (los comentarios no se tocan): se deja igual que él.
+      const buscaComentario = /^\s*(?:\/\/|\/\*)/.test(crudo);
+      if (!esClave && !descompuesta && !buscaComentario && /\p{L}{2}/u.test(crudo)) {
         const nuevo = n.kind === K.RegularExpressionLiteral
           ? convertirRegex(crudo)
           : mostrarEscapes(aVoseo(ocultarEscapes(crudo), { inicioDeFrase }));
         if (nuevo !== crudo) {
           const enLaBase = (n.kind === K.StringLiteral || n.kind === K.NoSubstitutionTemplateLiteral)
-            && EN_LA_BASE.has(crudo);
+            && !palabraDePlural && EN_LA_BASE.has(crudo);
           if (enLaBase) omitidas.push(`${ruta}: ${crudo.slice(0, 80)}`);
           else cambios.push([ini, fin, nuevo, crudo]);
         }

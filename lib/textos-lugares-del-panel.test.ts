@@ -26,15 +26,15 @@ const EXCLUIDOS = ['components/ayuda/articulos', 'components/landing'];
 
 // «Configuración → …» seguido del nombre de una pestaña de antes (15-sep:
 // Configuración se reorganizó por preguntas). Acepta →, > y &gt;.
-const PESTANAS_DE_ANTES = /Configuración\s*(?:→|>|&gt;|›)\s*(?:Estudio|Clases y salas|Clases|Salas|Citas|API|Emails|Logros y motivación|Descubrí y tablón|Campos de cliente|Cuestionario de salud|Copias de seguridad|Perfil|Mi perfil|Cobros e Integraciones)\b/;
+const PESTANAS_DE_ANTES = /Configuración\s*(?:→|>|&gt;|›)\s*(?:Estudio|Clases y salas|Clases|Salas|Turnos|API|Emails|Logros y motivación|Descubrí y tablón|Campos de cliente|Cuestionario de salud|Copias de seguridad|Perfil|Mi perfil|Cobros e Integraciones)\b/;
 
 const LUGARES_RETIRADOS: { patron: RegExp; ahora: string }[] = [
   { patron: /Configuración → Planes/, ahora: 'Paquetes (/productos)' },
   {
     patron: PESTANAS_DE_ANTES,
-    ahora: 'una sección de hoy: Mi estudio, Mis clases y citas, Cómo reservan mis clientes, Cobros y facturas, Alta de clientes, Cómo me comunico, Mi equipo, Mi app y mi web, Motivación, Integraciones o Datos y seguridad (lib/configuracion/secciones.ts)',
+    ahora: 'una sección de hoy: Mi estudio, Mis clases y turnos, Cómo reservan mis clientes, Cobros y facturas, Alta de clientes, Cómo me comunico, Mi equipo, Mi app y mi web, Motivación, Integraciones o Datos y seguridad (lib/configuracion/secciones.ts)',
   },
-  { patron: /Configuración → Servicios de cita/, ahora: 'Configuración → Mis clases y citas → Servicios de cita' },
+  { patron: /Configuración → Servicios de turno/, ahora: 'Configuración → Mis clases y turnos → Servicios de turno' },
   // 15-sep (PR B): cada ajuste se fue a su sección. Mi estudio ya no tiene la
   // marca, los textos de la app ni los datos fiscales, y Conexiones ya no tiene
   // Stripe, WhatsApp ni Gmail.

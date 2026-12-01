@@ -17,7 +17,7 @@ test('por el plan de su suscripción: cuota, bono o clase suelta', () => {
   assert.equal(motivoDelCobro({ id: 'rec-web-abc', suscripcionId: 'sus-p' }, tipoDe), 'CLASE_SUELTA');
 });
 
-test('el id del recibo manda antes que su suscripción: caja, cita, suelta, penalización y matrícula', () => {
+test('el id del recibo manda antes que su suscripción: caja, turno, suelta, penalización y matrícula', () => {
   // Un ticket del TPV que vendió un bono es Caja entero (decisión F4).
   assert.equal(motivoDelCobro({ id: 'rec-pos-v1', suscripcionId: 'sus-b' }, tipoDe), 'CAJA');
   assert.equal(motivoDelCobro({ id: 'rec-cita-c1', suscripcionId: null }, tipoDe), 'SESION_PRIVADA');

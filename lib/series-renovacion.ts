@@ -190,7 +190,7 @@ const ERRORES: Record<string, string> = {
   DEMASIADAS_CLASES: 'Son demasiadas clases de una vez (más de 400): renueva menos semanas.',
   // El trigger de `sesiones` (migr 20260930215125): una serie de un tipo
   // archivado no crea clases nuevas. Al recuperarlo, la renovación vuelve sola.
-  TIPO_ARCHIVADO: 'El tipo de esta clase está archivado: recuperalo en Configuración → Mis clases y citas para renovarla.',
+  TIPO_ARCHIVADO: 'El tipo de esta clase está archivado: recuperalo en Configuración → Mis clases y turnos para renovarla.',
   HASTA_INVALIDO: 'Esas fechas ya han pasado o quedan demasiado lejos.',
 };
 

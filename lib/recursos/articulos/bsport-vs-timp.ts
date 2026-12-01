@@ -19,7 +19,7 @@ const articulo: Articulo = {
     'bsport o timp para un estudio de pilates',
   ],
   respuesta:
-    'bsport vs TIMP: los dos cubren reservas, bonos, cobros y app para tus alumnas. bsport está hecho para estudios boutique: no publica precios y reserva la app con tu marca y las sustituciones automáticas a sus planes altos. TIMP sirve a muchos negocios de clases y citas: de 50 a 170 € al mes por centro, 3 meses mínimos en la mayoría de planes y 15 días de prueba. Como alternativa con precio publicado, Centra es gratis hasta 150 reservas al mes, sin permanencia, y la app con tu marca va en todos los planes.',
+    'bsport vs TIMP: los dos cubren reservas, bonos, cobros y app para tus alumnas. bsport está hecho para estudios boutique: no publica precios y reserva la app con tu marca y las sustituciones automáticas a sus planes altos. TIMP sirve a muchos negocios de clases y turnos: de 50 a 170 € al mes por centro, 3 meses mínimos en la mayoría de planes y 15 días de prueba. Como alternativa con precio publicado, Centra es gratis hasta 150 reservas al mes, sin permanencia, y la app con tu marca va en todos los planes.',
   entradilla:
     'Si estás evaluando bsport para tu estudio de pilates y te han hablado de TIMP, acá tenés bsport vs TIMP lado a lado, con lo que consta hoy en la web de cada uno, para quién encaja cada uno y qué preguntar en la demo. Lo escribe Centra, que no es ninguno de los dos.',
   secciones: [
@@ -30,7 +30,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            '**bsport** es una empresa con sede en París que se presenta como plataforma de gestión para estudios boutique de fitness y declara más de 3.500 clientes en más de 40 países. **TIMP** es el programa de Time Management Technologies, con sede en Valencia, para negocios de citas y clases de muchos sectores, y declara más de 10.000 profesionales en 13 países.',
+            '**bsport** es una empresa con sede en París que se presenta como plataforma de gestión para estudios boutique de fitness y declara más de 3.500 clientes en más de 40 países. **TIMP** es el programa de Time Management Technologies, con sede en Valencia, para negocios de turnos y clases de muchos sectores, y declara más de 10.000 profesionales en 13 países.',
         },
         {
           t: 'p',
@@ -56,7 +56,7 @@ const articulo: Articulo = {
             [
               'Para quién se presenta',
               'Estudios boutique de fitness (pilates y reformer, yoga, barre, ciclismo, danza…), cadenas y franquicias',
-              'Negocios de citas y clases: fisioterapia, entrenamiento personal, yoga, pilates, academias, nutrición, psicología…',
+              'Negocios de turnos y clases: fisioterapia, entrenamiento personal, yoga, pilates, academias, nutrición, psicología…',
             ],
             [
               'Precio',
@@ -176,7 +176,7 @@ const articulo: Articulo = {
             'Querés saber el precio antes de hablar con nadie.',
             'Preferís probarlo vos: 15 días gratis y un panel de prueba.',
             'Te basta una app instalable con tu logo, incluida en todos los planes.',
-            'Combinás pilates con fisioterapia u otras citas, o querés historiales clínicos (desde Basic).',
+            'Combinás pilates con fisioterapia u otros turnos, o querés historiales clínicos (desde Basic).',
             'Tu estudio está en el País Vasco: dice que ya trabajaba con TicketBAI antes de Verifactu.',
           ],
         },
@@ -246,7 +246,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Qué diferencias hay entre bsport y TIMP?',
-      a: 'bsport está hecho para estudios boutique: no publica precios y reserva la app con tu marca y las sustituciones automáticas a sus planes superiores. TIMP sirve a muchos negocios de citas y clases, publica precios por centro (de 50 a 170 € al mes), pide 3 meses mínimos en la mayoría de planes y da 15 días de prueba.',
+      a: 'bsport está hecho para estudios boutique: no publica precios y reserva la app con tu marca y las sustituciones automáticas a sus planes superiores. TIMP sirve a muchos negocios de turnos y clases, publica precios por centro (de 50 a 170 € al mes), pide 3 meses mínimos en la mayoría de planes y da 15 días de prueba.',
     },
     {
       q: '¿bsport o TIMP para un estudio de pilates boutique?',

@@ -159,12 +159,12 @@ test.describe('El mostrador apunta a un cliente por el servidor', () => {
 
   test('el servidor dice que no (400): se enseña el motivo y NO se anuncia la reserva', async ({ page }) => {
     const peticiones = await montarCalendario(page, {
-      status: 400, body: { error: 'Ya tiene otra clase o cita a esa misma hora.' },
+      status: 400, body: { error: 'Ya tiene otra clase o turno a esa misma hora.' },
     });
     await apuntarABea(page);
 
     await expect.poll(() => peticiones.length).toBeGreaterThan(0);
-    await expect(page.getByText('Ya tiene otra clase o cita a esa misma hora.')).toBeVisible();
+    await expect(page.getByText('Ya tiene otra clase o turno a esa misma hora.')).toBeVisible();
     await expect(page.getByText(/Bea agregada/)).toHaveCount(0);
   });
 

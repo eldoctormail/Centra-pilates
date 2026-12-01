@@ -81,3 +81,19 @@ test('con espacios delante también es principio de frase', () => {
 test('«vuelve a deber» describe a la clienta: no es imperativo', () => {
   assert.equal(aVoseo('El banco lo devolvió: vuelve a deber 60 €.'), 'El banco lo devolvió: vuelve a deber 60 €.');
 });
+
+test('cita → turno, con lo que concuerda alrededor', () => {
+  assert.equal(aVoseo('Nueva cita'), 'Nuevo turno');
+  assert.equal(aVoseo('La cita está confirmada.'), 'El turno está confirmado.');
+  assert.equal(aVoseo('Vení a la próxima cita'), 'Vení al próximo turno');
+  assert.equal(aVoseo('No hay citas activas'), 'No hay turnos activos');
+  assert.equal(aVoseo('Horario de citas'), 'Horario de turnos');
+});
+
+test('cita como verbo, como dirección o como producto no se toca', () => {
+  assert.equal(aVoseo('El aviso cita el artículo 5.'), 'El aviso cita el artículo 5.');
+  assert.equal(aVoseo('Hacienda los cita expresamente'), 'Hacienda los cita expresamente');
+  assert.equal(aVoseo('/configuracion?tab=citas'), '/configuracion?tab=citas');
+  assert.equal(aVoseo('Square Citas'), 'Square Citas');
+  assert.equal(aVoseo('updateCita(cita.id)'), 'updateCita(cita.id)');
+});

@@ -38,12 +38,12 @@ async function abrir(page: Page, opts: { renombrar?: 'ok' | 'no'; eliminar?: 'ok
   });
   await page.route('**/rest/v1/rpc/etiqueta_renombrar', async (r) => {
     rastro.renombradas.push(r.request().postDataJSON() as Record<string, unknown>);
-    if (opts.renombrar === 'no') return json(r, { code: '42501', message: 'No tienes permiso para cambiar etiquetas' }, 403);
+    if (opts.renombrar === 'no') return json(r, { code: '42501', message: 'No tenés permiso para cambiar etiquetas' }, 403);
     return json(r, 1);
   });
   await page.route('**/rest/v1/rpc/etiqueta_eliminar', async (r) => {
     rastro.eliminadas.push(r.request().postDataJSON() as Record<string, unknown>);
-    if (opts.eliminar === 'no') return json(r, { code: '42501', message: 'No tienes permiso para cambiar etiquetas' }, 403);
+    if (opts.eliminar === 'no') return json(r, { code: '42501', message: 'No tenés permiso para cambiar etiquetas' }, 403);
     return json(r, 1);
   });
   await ir(page, 'configuracion?tab=altas');

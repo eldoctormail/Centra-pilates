@@ -347,7 +347,7 @@ test('⚠️ literal fijo: el código por defecto de TODOS los widgets, métodos
     }
   }
   assert.equal(partes.length, 164);
-  assert.equal(huella(partes.join('\n\n')), '1p0f1qx');
+  assert.equal(huella(partes.join('\n\n')), 'i80q2x');
 });
 
 

@@ -138,7 +138,7 @@ test.describe('En el portátil', () => {
     await expect(page.getByRole('heading', { name: 'Horario y cierres' })).toBeVisible();
   });
 
-  test('«Mis clases y citas»: sus tipos de clase y su horario de citas, sin los servicios (que llevan precio)', async ({ page }) => {
+  test('«Mis clases y turnos»: sus tipos de clase y su horario de turnos, sin los servicios (que llevan precio)', async ({ page }) => {
     await panelGerencia(page);
     await ir(page, 'configuracion?tab=clases');
 

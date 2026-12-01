@@ -284,18 +284,18 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'proponer_cita',
     clase: 'accion',
-    descripcion: 'Prepará (no crea) una cita 1:1, sin precio ni cobro, para que la propietaria la confirme. cliente e instructora con su marca exacta ([ALUMNA_n], [EQUIPO_n]); duracion_min solo si la dice (si no, omítela: 60).',
+    descripcion: 'Prepará (no crea) un turno 1:1, sin precio ni cobro, para que la propietaria la confirme. cliente e instructora con su marca exacta ([ALUMNA_n], [EQUIPO_n]); duracion_min solo si la dice (si no, omítela: 60).',
     esquema: objeto({
       alumna: { type: 'string', description: '[ALUMNA_n].' },
       instructora: { type: 'string', description: '[EQUIPO_n].' },
       fecha: { type: 'string', description: 'AAAA-MM-DD.' },
       hora: { type: 'string', description: `HH:MM, hora de ${LUGAR_DE_LA_HORA}.` },
       duracion_min: { type: 'integer', description: 'Minutos (al menos 1); omítela si no la dice.' },
-      tipo: enumerado(Object.keys(TIPOS_CITA), 'Tipo de cita.'),
+      tipo: enumerado(Object.keys(TIPOS_CITA), 'Tipo de turno.'),
     }, ['duracion_min']),
     zod: zCita,
     permitida: rol => puedeEjecutarAccion(rol, 'CREAR_CITA'),
-    etiqueta: () => 'Preparando la cita…',
+    etiqueta: () => 'Preparando el turno…',
   }),
   // Al final: el orden de las anteriores no cambia (orden = caché).
   def({

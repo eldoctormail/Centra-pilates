@@ -46,7 +46,7 @@ test('Paquetes: pestañas, tipo de tarifa, Lista/Tarjetas, buscador y acciones',
   ])).toEqual([]);
 });
 
-test('Citas, Informes, Centro de Control y Sustituciones', async ({ page }) => {
+test('Turnos, Informes, Centro de Control y Sustituciones', async ({ page }) => {
   await abrirPanel(page, 'citas');
   const citas = await controlesCortos([
     ['«Importar»', page.getByRole('link', { name: 'Importar' })],

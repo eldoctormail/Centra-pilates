@@ -21,7 +21,7 @@ export default function Contenido() {
         <li><strong>Tu horario, para que reserven</strong> — reservan y pagan desde tu web. Elegís qué clases, instructoras y salas enseña, y si se ve el precio o el nivel.</li>
         <li><strong>Tus precios</strong> y <strong>Bonos y packs</strong> — tus cuotas y bonos, con pago seguro.</li>
         <li><strong>Tu clase de prueba</strong> y <strong>Un formulario de contacto</strong> — para quien todavía no te conoce.</li>
-        <li><strong>Citas</strong> — para servicios con hora concreta (valoraciones, sesiones 1 a 1…).</li>
+        <li><strong>Turnos</strong> — para servicios con hora concreta (valoraciones, sesiones 1 a 1…).</li>
         <li><strong>La cuenta de tus clientes</strong> — sus reservas, sus bonos y su perfil, sin descargar nada.</li>
         <li><strong>Una clase concreta</strong> — directo a ella, para un post, una story o un newsletter.</li>
         <li><strong>Tu estudio</strong> y <strong>Tu equipo</strong> — para tu página «Sobre nosotras».</li>

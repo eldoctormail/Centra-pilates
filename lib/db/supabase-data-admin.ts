@@ -4125,7 +4125,7 @@ export async function resolverReservaPendiente(params: {
     // apuntarse a otra clase o pedir una cita en el mismo hueco — la RPC
     // ahora lo comprueba también aquí (ya lo hacía en lista de espera).
     if (esCodigoReserva(error.message, 'CONFLICTO_HORARIO')) {
-      return { error: 'La socia ya tiene otra clase o cita a esa misma hora. La reserva sigue pendiente: rechazala o resolvelo con ella.' };
+      return { error: 'La socia ya tiene otra clase o turno a esa misma hora. La reserva sigue pendiente: rechazala o resolvelo con ella.' };
     }
     // RES-2 (auditoría 2026-09-16): la RPC ahora respeta `fecha_en_cierre`
     // (antes no lo hacía, aunque la cabecera de la migración decía que sí).
@@ -4346,7 +4346,7 @@ export async function aceptarOfertaListaEspera(params: {
     }
     return {
       error: resultado === 'CONFLICTO_HORARIO'
-        ? 'Ya tenés otra clase o cita a esa misma hora: no hemos podido confirmarte este lugar.'
+        ? 'Ya tenés otra clase o turno a esa misma hora: no hemos podido confirmarte este lugar.'
         : resultado === 'SIN_ENTITLEMENT'
           ? 'Ya no tenés un plan o bono activo que cubra esta clase: no hemos podido confirmarte este lugar.'
           : 'Ya alcanzaste el máximo de clases de tu plan esta semana: no hemos podido confirmarte este lugar.',
@@ -6632,10 +6632,10 @@ export async function cancelarCitaPublica(params: {
 
   const { data: cita } = await admin.from('citas').select('id, socio_id, inicio, estado')
     .eq('id', params.citaId).eq('studio_id', params.studioId).maybeSingle();
-  if (!cita || cita.socio_id !== params.socioId) return { error: 'Cita no encontrada' as const };
+  if (!cita || cita.socio_id !== params.socioId) return { error: 'Turno no encontrado' as const };
   if (cita.estado === 'CANCELADA') return { ok: true as const };
   if (new Date(cita.inicio as string).getTime() <= Date.now()) {
-    return { error: 'Esta cita ya ha pasado' as const };
+    return { error: 'Este turno ya ha pasado' as const };
   }
   const { error } = await admin.from('citas').update({ estado: 'CANCELADA' })
     .eq('id', params.citaId).eq('studio_id', params.studioId);

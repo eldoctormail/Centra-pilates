@@ -252,7 +252,7 @@ test.describe('Nueva clase: tipos archivados', () => {
     await cajon.getByRole('button', { name: 'Crear clase', exact: true }).click();
 
     await expect(cajon.getByRole('alert').filter({ hasText: 'No se ha creado' })).toHaveText(
-      'No se ha creado. Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración → Mis clases y citas.',
+      'No se ha creado. Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración → Mis clases y turnos.',
     );
     expect(inserts.length, 'tiene que haberlo intentado').toBeGreaterThan(0);
     await expect(page.getByText('Clase creada')).toHaveCount(0);

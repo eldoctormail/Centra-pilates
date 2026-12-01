@@ -159,11 +159,11 @@ export const WIDGETS: readonly Widget[] = [
   },
   {
     id: 'citas', estado: 'disponible', categoria: 'reservas', icono: 'Clock',
-    nombre: 'Citas', respuesta: 'Citas',
+    nombre: 'Turnos', respuesta: 'Turnos',
     descripcion: 'Servicios con hora concreta: valoraciones, sesiones 1 a 1…',
     embebido: { tab: 'citas' }, pagina: { tab: 'citas' },
     metodos: ['iframe', 'popup', 'boton', 'enlace'],
-    contenido: [], alto: 640, anchoPopup: 640, textoBoton: 'Pedir cita',
+    contenido: [], alto: 640, anchoPopup: 640, textoBoton: 'Pedir turno',
     legado: ['citas'],
   },
   {

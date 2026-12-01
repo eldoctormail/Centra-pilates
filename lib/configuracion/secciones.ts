@@ -118,17 +118,17 @@ export const SECCIONES = [
   },
   {
     id: 'clases',
-    titulo: 'Mis clases y citas',
-    resumen: 'Tipos de clase y citas individuales',
-    frase: 'Lo que ofrecés: los tipos de clase que programás en la agenda y las citas individuales.',
+    titulo: 'Mis clases y turnos',
+    resumen: 'Tipos de clase y turnos individuales',
+    frase: 'Lo que ofrecés: los tipos de clase que programás en la agenda y los turnos individuales.',
     roles: SEDE,
     // Los servicios de cita llevan precio y el catálogo de la cadena es de todas
     // las sedes: solo la propietaria.
     tarjetas: [
       { id: 'tipos-de-clase', titulo: 'Tipos de clase', frase: 'Reformer, Suelo, Embarazadas…: nombre, duración, lugares y, si querés, sus propias reglas de reserva.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'tipos-de-clase', roles: SEDE, palabras: ['reformer', 'suelo', 'mat', 'duración'] },
       { id: 'catalogo-de-la-cadena', titulo: 'Catálogo de la cadena', frase: 'Tipos de clase comunes a tus sedes. Se copian a cada sede al crearla o al tocar «Aplicar catálogo».', guardado: 'catalogo', condicion: 'cadena' },
-      { id: 'servicios-de-cita', titulo: 'Servicios de cita', frase: 'Sesiones individuales, como una clase privada o una valoración.', guardado: 'catalogo', ancho: 'amplio' },
-      { id: 'horario-de-citas', titulo: 'Horario de citas', frase: 'Las horas en que cada instructora acepta citas.', guardado: 'barra', ancho: 'amplio', roles: SEDE },
+      { id: 'servicios-de-cita', titulo: 'Servicios de turno', frase: 'Sesiones individuales, como una clase privada o una valoración.', guardado: 'catalogo', ancho: 'amplio' },
+      { id: 'horario-de-citas', titulo: 'Horario de turnos', frase: 'Las horas en que cada instructora acepta turnos.', guardado: 'barra', ancho: 'amplio', roles: SEDE },
     ],
   },
   {
@@ -503,7 +503,7 @@ export const GRUPOS_PANEL_NUEVO: readonly GrupoPanelNuevo[] = [
  * de `SECCIONES` se quedan para el inicio, el buscador y el resto del panel.
  */
 export const NOMBRE_CORTO: Readonly<Record<SeccionId, string>> = {
-  estudio: 'Mi estudio', clases: 'Clases y citas', reservas: 'Reservas', cobros: 'Cobros', altas: 'Altas',
+  estudio: 'Mi estudio', clases: 'Clases y turnos', reservas: 'Reservas', cobros: 'Cobros', altas: 'Altas',
   comunicacion: 'Comunicación', motivacion: 'Motivación', marca: 'Marca', web: 'App y web', equipo: 'Equipo',
   conexiones: 'Integraciones', datos: 'Datos', plan: 'Plan', avisos: 'Avisos', panel: 'Panel',
 };
