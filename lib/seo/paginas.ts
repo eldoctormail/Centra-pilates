@@ -546,7 +546,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     resumen: ES ? 'Centra frente a las trece plataformas con las que más se compara.' : 'Centra frente a los programas que se usan en Argentina.',
     prioridad: 0.8,
     changeFrequency: 'monthly',
-    actualizado: '2026-10-15',
+    actualizado: '2026-11-30',
     relacionadas: ['/precios', '/funcionalidades', '/recursos/mejor-software-para-estudios-de-pilates', '/seguridad'],
   },
   // relacionadas y descripcion por competidor: la descripción NO es una
