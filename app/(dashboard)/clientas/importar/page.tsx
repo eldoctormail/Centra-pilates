@@ -303,7 +303,7 @@ export default function ImportarSociasPage() {
           {pegarEncendido && (
             <div className="bg-card border border-border rounded-2xl p-4 space-y-2.5">
               <label htmlFor={`${uid}-pegar`} className="flex items-center gap-1.5 text-[13px] font-semibold text-foreground">
-                <ClipboardPaste size={14} className="text-primary" /> Pega acá las filas de tu hoja
+                <ClipboardPaste size={14} className="text-primary" /> Pegá acá las filas de tu hoja
               </label>
               <p id={`${uid}-pegar-ayuda`} className="text-[12px] text-muted-foreground">
                 Seleccioná las celdas en Excel, Numbers o Google Sheets (con los títulos, si los tiene), copialas y pegalas.
@@ -455,7 +455,7 @@ export default function ImportarSociasPage() {
             </div>
             {!obligatoriosMapeados && (
               <p className="text-[12px] mt-4 flex items-center gap-1.5" style={{ color: 'var(--destructive, #8E3722)' }}>
-                <AlertTriangle size={14} /> Asigna al menos <strong>Nombre</strong> y <strong>Email</strong> para continuar.
+                <AlertTriangle size={14} /> Asigná al menos <strong>Nombre</strong> y <strong>Email</strong> para continuar.
               </p>
             )}
           </div>

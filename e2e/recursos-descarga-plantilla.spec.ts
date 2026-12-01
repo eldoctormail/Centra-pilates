@@ -67,7 +67,7 @@ test('sin marcar la casilla no se piden novedades', async ({ page }) => {
 });
 
 for (const caso of [
-  { nombre: '400 con mensaje', responder: (r: Route) => r.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"Escribe un email válido."}' }), espera: 'Escribí un email válido.' },
+  { nombre: '400 con mensaje', responder: (r: Route) => r.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"Escribí un email válido."}' }), espera: 'Escribí un email válido.' },
   { nombre: '503 del servidor', responder: (r: Route) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"No hemos podido enviártela ahora mismo. Volvé a intentarlo en un rato."}' }), espera: 'No hemos podido enviártela ahora mismo' },
   { nombre: '500 sin cuerpo', responder: (r: Route) => r.fulfill({ status: 500, body: '' }), espera: 'No hemos podido enviártela. Volvé a intentarlo en un rato.' },
   { nombre: 'red caída', responder: (r: Route) => r.abort('failed'), espera: 'Revisá tu conexión' },

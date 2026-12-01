@@ -195,7 +195,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
         setConfirmacion({
           titulo: '¿Lo devolvió el banco?',
           descripcion: r.estado === 'COBRADO'
-            ? `El banco ha devuelto el cobro de ${quien}: volvé a deber ${formatEuro(r.importe)} («${r.concepto}»). Si se lo devolviste vos, usa «Le he devuelto el dinero».`
+            ? `El banco ha devuelto el cobro de ${quien}: vuelve a deber ${formatEuro(r.importe)} («${r.concepto}»). Si se lo devolviste vos, usá «Le he devuelto el dinero».`
             : `${quien} sigue debiendo ${formatEuro(r.importe)}: «${r.concepto}» pasa a «Devuelto por el banco».`,
           textoConfirmar: 'Sí, lo devolvió el banco',
           destructivo: true,

@@ -129,7 +129,7 @@ export default function IdeasPage() {
 
       {ideas.length === 0 && (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Lightbulb className="w-4 h-4" /> Empieza capturando tu primera idea de contenido.
+          <Lightbulb className="w-4 h-4" /> Empezá capturando tu primera idea de contenido.
         </div>
       )}
 

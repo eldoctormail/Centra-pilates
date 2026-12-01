@@ -630,7 +630,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     // En la previa, el botón real sobre su web: abre la ventana de verdad.
     await expect(page.getByRole('button', { name: 'Reservar clase' })).toHaveAttribute('data-tentare-popup', /vista-previa=1/);
     await page.getByRole('textbox', { name: 'Texto del botón' }).fill('Vení a probar');
-    await expect(snippet(page)).toContainText('>Ven a probar</button>');
+    await expect(snippet(page)).toContainText('>Vení a probar</button>');
     // El marcador de la previa se queda en la previa: ni en lo copiado ni en
     // lo que se le manda a quien le hace la web.
     await paso(page, 'Ponelo en tu web');

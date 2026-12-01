@@ -274,7 +274,7 @@ const SIGUIENTE = dic({
   descarga: { si: /^(gratis|la|los|el|las|tu|tus|nuestra|nuestro|aquí|aqui|acá|ahora|y)(?![\p{L}])/u },
   recibe: { si: /^(tu|tus|avisos|cada|en|un|una|las|los)(?![\p{L}])/u },
   importa: { si: /^(antes|sus|las|los|el|la|tus|tu|bonos|alumnos|alumnas|clientas|clientes|ahora|desde|primero)(?![\p{L}])/u },
-  vuelve: { si: /^(a|al|mañana|el lunes|la semana|dentro|más|en un|en unos|luego|después|atrás|aquí|aqui|acá)(?![\p{L}])/u, no: /^a estar(?![\p{L}])|^a ser(?![\p{L}])|^a haber(?![\p{L}])|^a tener(?![\p{L}])|^a aparecer(?![\p{L}])|^a quedar(?![\p{L}])/u },
+  vuelve: { si: /^(a|al|mañana|el lunes|la semana|dentro|más|en un|en unos|luego|después|atrás|aquí|aqui|acá)(?![\p{L}])/u, no: /^a estar(?![\p{L}])|^a ser(?![\p{L}])|^a haber(?![\p{L}])|^a tener(?![\p{L}])|^a aparecer(?![\p{L}])|^a quedar(?![\p{L}])|^a deber(?![\p{L}])|^a estar disponible/u },
   sigue: { si: /^(por|leyendo|los pasos|las instrucciones|justo|donde|con tu|con la|con el|así|aquí|aqui|acá|explorando|adelante)(?![\p{L}])/u },
   empieza: { si: /^(gratis|hoy|ya|ahora|una|un|de nuevo|por|a trabajar|a usar|a cobrar|a vender|capturando|sin|con tu|con las|con los|con una|con un|aquí|aqui|acá|tu|tus|creando|probando|importando)(?![\p{L}])/u },
   comienza: { si: /^(gratis|hoy|ya|ahora|una|un|de nuevo|por|a |sin|con tu|aquí|aqui|acá|tu|tus)(?![\p{L}])/u },

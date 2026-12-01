@@ -127,7 +127,7 @@ function cambiosEnCodigo(ruta, src, omitidas) {
         ini = n.pos; fin = n.end;
         const hermanos = n.parent?.children ?? [];
         const i = hermanos.indexOf(n);
-        inicioDeFrase = !hermanos.slice(0, i).some((h) => h.kind !== K.JsxText || h.text.trim());
+        inicioDeFrase = !hermanos.slice(0, i).some((h) => (h.kind === K.JsxText ? h.text.trim() : h.kind !== K.JsxSelfClosingElement));
         break;
       }
     }

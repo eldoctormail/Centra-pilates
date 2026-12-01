@@ -182,7 +182,7 @@ function SecretoRecienCreado({ valor, titulo, onCerrar }: { valor: string; titul
   const [copiado, setCopiado] = useState<'si' | 'no' | null>(null);
   return (
     <div role="status" className="flex flex-col gap-3 rounded-xl border border-success/40 bg-success/10 p-4">
-      <p className="text-sm font-semibold text-foreground m-0">{titulo} Copia el secreto de firma ahora: no lo volverás a ver.</p>
+      <p className="text-sm font-semibold text-foreground m-0">{titulo} Copiá el secreto de firma ahora: no lo volverás a ver.</p>
       <p className="text-sm text-foreground text-pretty m-0">Tu programa lo usa para comprobar que cada aviso viene de Centra (cabecera <code>Tentare-Firma</code>).</p>
       <label htmlFor={`${id}-secreto`} className="sr-only">Secreto de firma</label>
       <input id={`${id}-secreto`} readOnly value={valor} onFocus={(e) => e.currentTarget.select()} className={cn(inputCls, 'font-mono text-xs')} />

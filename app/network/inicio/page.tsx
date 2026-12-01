@@ -246,7 +246,7 @@ export default function InicioNetworkPage() {
           <p className="text-[26px] font-extrabold" style={{ color: NW_TINTA }}>{candidaturasActivasCount}</p>
           <p className="text-[12px] mt-0.5" style={{ color: NW_MUTED }}>
             {candidaturasActivasCount === 1 ? 'candidatura activa' : 'candidaturas activas'}
-            {candidaturasActivasCount === 0 && <><br />Aplica a una oportunidad para empezar.</>}
+            {candidaturasActivasCount === 0 && <><br />Aplicá a una oportunidad para empezar.</>}
           </p>
         </Link>
       </div>

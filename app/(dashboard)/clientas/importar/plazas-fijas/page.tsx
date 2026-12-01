@@ -199,7 +199,7 @@ export default function ImportarPlazasFijasPage() {
             </div>
             {!obligatoriosMapeados && (
               <p className="text-[12px] mt-4 flex items-center gap-1.5" style={{ color: 'var(--destructive, #8E3722)' }}>
-                <AlertTriangle size={14} /> Asigna <strong>Email</strong>, <strong>Día</strong>, <strong>Hora</strong> y <strong>Sala</strong> para continuar.
+                <AlertTriangle size={14} /> Asigná <strong>Email</strong>, <strong>Día</strong>, <strong>Hora</strong> y <strong>Sala</strong> para continuar.
               </p>
             )}
           </div>

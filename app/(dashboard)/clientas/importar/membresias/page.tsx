@@ -226,7 +226,7 @@ export default function ImportarMembresiasPage() {
             </div>
             {!obligatoriosMapeados && (
               <p className="text-[12px] mt-4 flex items-center gap-1.5" style={{ color: 'var(--destructive, #8E3722)' }}>
-                <AlertTriangle size={14} /> Asigna al menos <strong>Email</strong> y <strong>Plan</strong> para continuar.
+                <AlertTriangle size={14} /> Asigná al menos <strong>Email</strong> y <strong>Plan</strong> para continuar.
               </p>
             )}
           </div>

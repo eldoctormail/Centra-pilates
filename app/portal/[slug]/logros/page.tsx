@@ -343,7 +343,7 @@ export default function LogrosPage() {
                             mostrador a por algo que ya tiene. */}
                         <p className="t-meta" style={{ marginTop: 2, opacity: .75 }}>
                           {p.efecto === 'CLASE_GRATIS'
-                            ? 'Te la damos al momento: reserva con ella cuando quieras'
+                            ? 'Te la damos al momento: reservá con ella cuando quieras'
                             : 'Te la entregan en el estudio'}
                         </p>
                       </div>

@@ -271,7 +271,7 @@ test.describe('Lo que está en el banco', () => {
     await expect(page.getByText(/Cobro registrado/)).toHaveCount(0);
   });
 
-  test('«El banco lo devolvió» desde el banco: volvé a deber', async ({ page }) => {
+  test('«El banco lo devolvió» desde el banco: vuelve a deber', async ({ page }) => {
     const ll = await montar(page, { recibos: [EN_EL_BANCO], conRemesa: true });
     await enElBanco(page).getByRole('button', { name: 'El banco lo devolvió' }).click({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Sí, lo devolvió el banco' }).click();

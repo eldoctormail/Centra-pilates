@@ -304,7 +304,7 @@ test.describe('Student PWA · valoración inicial', () => {
   test('se le dice que ya la entregó, no se le pide que la repase antes de guardar', async ({ page }) => {
     await montarYaHecha(page);
     await page.goto(`${base}/valoracion`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByText(/esto es lo que nos contaste/i)).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator('p.note', { hasText: /esto es lo que nos contaste/i })).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText(/si está todo bien, no tenés que hacer nada/i)).toBeVisible();
   });
 

@@ -77,3 +77,7 @@ test('un corte suave (comillas) no corta el imperativo de la frase', () => {
 test('con espacios delante también es principio de frase', () => {
   assert.equal(aVoseo('  Vuelve el lunes  '), '  Volvé el lunes  ');
 });
+
+test('«vuelve a deber» describe a la clienta: no es imperativo', () => {
+  assert.equal(aVoseo('El banco lo devolvió: vuelve a deber 60 €.'), 'El banco lo devolvió: vuelve a deber 60 €.');
+});

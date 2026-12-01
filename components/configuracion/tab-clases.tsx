@@ -178,7 +178,7 @@ function FilaTipoClase({
         <div className="mt-2 flex flex-wrap gap-1">
           {cubren.length > 0 ? (
             <span className="inline-flex items-center gap-1 rounded bg-background px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
-              <Ticket size={11} aria-hidden />Entra en: {enumerarCorto(cubren)}
+              <Ticket size={11} aria-hidden />Entrá en: {enumerarCorto(cubren)}
             </span>
           ) : exigePlan ? (
             <span className="inline-flex items-center gap-1 rounded bg-warning/15 px-1.5 py-0.5 text-xs font-medium text-foreground">
