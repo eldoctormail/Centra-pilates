@@ -9,6 +9,7 @@ import { LogSetup } from '@/components/log-setup';
 import { PreciosCliente } from '@/components/raiz/precios-cliente';
 import { cargarPrecios } from '@/lib/billing/precios-servidor';
 import { variablesDeFuente } from './_fuentes/fuentes';
+import { ZONA_HORARIA } from '@/lib/zona-horaria';
 import './globals.css';
 
 // El title/description/OG de aquí abajo llevaban la coletilla "en Barcelona"
@@ -67,7 +68,9 @@ export const metadata: Metadata = {
 // el panel pide y deja el estudio ficticio de ejemplo: no sale ni una petición hacia la base de datos real. Una pestaña normal no
 // tiene la marca y no carga nada. La carga es síncrona (document.write) a propósito: tiene que ejecutarse ANTES de que el
 // cliente de Supabase se construya y capture `fetch`.
-const CARGADOR_PANEL_DEMO = `try{var d=JSON.parse(sessionStorage.getItem('tentare:demo-panel')||'null');if(d&&Date.now()-d.t<72e5&&d.guia&&d.guia.pasos.some(function(p){return p.pantalla&&p.pantalla.ruta.split('?')[0]===location.pathname})){document.write('<script src="/demo-panel.js"><\\/script>')}}catch(e){}`;
+// Le pasa la zona del panel (`__zonaDemo`): el paquete no puede leer el entorno y, si siembra las fechas en otra zona
+// que la que usa el panel para «hoy», a ciertas horas el bono de ejemplo sale caducado un día de más.
+const CARGADOR_PANEL_DEMO = `try{var d=JSON.parse(sessionStorage.getItem('tentare:demo-panel')||'null');if(d&&Date.now()-d.t<72e5&&d.guia&&d.guia.pasos.some(function(p){return p.pantalla&&p.pantalla.ruta.split('?')[0]===location.pathname})){window.__zonaDemo=${JSON.stringify(ZONA_HORARIA)};document.write('<script src="/demo-panel.js"><\\/script>')}}catch(e){}`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Los precios de los planes se editan desde /interno/precios: se leen aquí
