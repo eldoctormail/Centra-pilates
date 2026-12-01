@@ -163,7 +163,7 @@ export function LoginNuevoTarjeta(p: LoginNuevoProps) {
   );
   const ayuda = (
     <p className="mt-6 text-center text-[14px] text-[color:var(--t-ink-500)]">
-      ¿Necesitas ayuda? <Link href="/ayuda" className={ENLACE}>Escríbenos</Link>
+      ¿Necesitás ayuda? <Link href="/ayuda" className={ENLACE}>Escribinos</Link>
     </p>
   );
   const cabecera = (titulo: string, sub: string) => (
@@ -204,7 +204,7 @@ export function LoginNuevoTarjeta(p: LoginNuevoProps) {
       <div className="ln-cajas" style={alto === undefined ? undefined : { height: alto }}>
         {/* 1 · Correo */}
         <PanelAnimado {...panelDe('correo')}>
-          {cabecera('Inicia sesión', 'Continúa a tu estudio en Centra')}
+          {cabecera('Iniciá sesión', 'Continuá a tu estudio en Centra')}
           <form
             className="mt-7"
             onSubmit={e => { e.preventDefault(); if (p.email.trim()) p.onContinuarCorreo(); }}
@@ -226,10 +226,10 @@ export function LoginNuevoTarjeta(p: LoginNuevoProps) {
             </button>
           )}
           <p className="mt-6 text-center text-[14px] text-[color:var(--t-ink-500)] max-sm:text-[15px]">
-            ¿Primera vez en Centra? <Link href="/crear-estudio" className={ENLACE}>Crea tu estudio</Link>
+            ¿Primera vez en Centra? <Link href="/crear-estudio" className={ENLACE}>Creá tu estudio</Link>
           </p>
           <p className="mt-2 text-center text-[13px] text-[color:var(--t-ink-500)]">
-            ¿Eres del equipo y aún no tienes cuenta?{' '}
+            ¿Sos del equipo y todavía no tenés cuenta?{' '}
             <button type="button" onClick={() => p.onCambiarModo('crear')} className="font-medium text-[color:var(--t-ink-950)] hover:underline">Crear cuenta</button>
           </p>
           {ayuda}
@@ -237,10 +237,10 @@ export function LoginNuevoTarjeta(p: LoginNuevoProps) {
 
         {/* 2 · Contraseña */}
         <PanelAnimado {...panelDe('clave')}>
-          {cabecera('Inicia sesión', 'Continúa a tu estudio en Centra')}
+          {cabecera('Iniciá sesión', 'Continuá a tu estudio en Centra')}
           <form className="mt-7" onSubmit={p.onSubmit}>
             <div className="flex items-center justify-between gap-3 rounded-xl border border-[color:color-mix(in_srgb,var(--t-ink-900)_10%,white)] bg-[color:var(--t-ink-950)]/[.03] px-3.5 py-2.5 max-sm:rounded-[14px] max-sm:py-3.5">
-              <span className="min-w-0 break-all text-[15px]">{p.email}</span>
+              <span className="min-w-0 truncate text-[15px]" title={p.email}>{p.email}</span>
               <button type="button" onClick={p.onCambiarCorreo} className={`${ENLACE} shrink-0 whitespace-nowrap text-[13.5px]`}>Cambiar</button>
             </div>
             {campoClave('c2')}
@@ -255,7 +255,7 @@ export function LoginNuevoTarjeta(p: LoginNuevoProps) {
 
         {/* 3 · Crear cuenta de equipo */}
         <PanelAnimado {...panelDe('crear')}>
-          {cabecera('Crea tu cuenta de equipo', 'Tu acceso se activa con el enlace de tu estudio.')}
+          {cabecera('Creá tu cuenta de equipo', 'Tu acceso se activa con el enlace de tu estudio.')}
           <p className="mt-3 text-[13px] leading-[18px] text-[color:var(--t-ink-500)]">
             Si tu correo no está en ningún equipo, te llevamos a crear tu estudio.
           </p>
@@ -268,8 +268,8 @@ export function LoginNuevoTarjeta(p: LoginNuevoProps) {
             <button type="submit" disabled={p.submitting} className={BOTON_OSCURO}>{p.submitting ? 'Un momento…' : 'Crear cuenta'}</button>
           </form>
           <p className="mt-6 text-center text-[14px] text-[color:var(--t-ink-500)]">
-            ¿Ya tienes cuenta?{' '}
-            <button type="button" onClick={() => p.onCambiarModo('entrar')} className={ENLACE}>Inicia sesión</button>
+            ¿Ya tenés cuenta?{' '}
+            <button type="button" onClick={() => p.onCambiarModo('entrar')} className={ENLACE}>Iniciá sesión</button>
           </p>
           {ayuda}
         </PanelAnimado>

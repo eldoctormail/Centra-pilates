@@ -1144,6 +1144,10 @@ export function Sidebar() {
               <PanelLeft size={16} strokeWidth={1.7} aria-hidden="true" className="absolute text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
             </button>
           </ConFlotante>
+        ) : sangre && size !== 'compacto' ? (
+          // Centra: con el menú a sangre abierto va el logo entero (figura + «centra») en blanco sobre el fondo oscuro,
+          // como en /login. Sin `producto` para que no aparezca el nombre de producto heredado debajo.
+          <LogoTentare formato="horizontal" tinta="blanco" titulo={marca} alto={26} animacion={animacionLogo} />
         ) : collapsed || sangre ? (
           <LogoTentare formato="isotipo" tinta={sangre ? 'blanco' : 'auto'} producto={producto} titulo={marca} alto={sangre ? 28 : 46} animacion={animacionLogo} />
         ) : (
