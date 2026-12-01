@@ -3,7 +3,7 @@
 // contra Postgres de verdad (job `calidad-rls`): la cuota por plan, la reserva
 // fail-closed, la fórmula de unidades, el reparto cuota → pack → sin saldo, la
 // idempotencia del cierre, los topes en dólares y quién lee qué.
-import { test } from 'node:test';
+import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   clienteAdminLocal, crearInstructora, crearStudioConPropietaria, limpiarFixtures, limpiarInstructora, sqlLocal,
@@ -14,7 +14,16 @@ import { acreditarPack, retirarPackPorPago } from '../../lib/asistente/packs-lib
 const admin = clienteAdminLocal();
 const sql = sqlLocal();
 
-const MES = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit' }).format(new Date()).slice(0, 7);
+// El mes lo pone la base con SU zona: 'Europe/Madrid' en el original, la del país en un servidor propio
+// (migr 20261122000000). Con la zona escrita a mano, entre las 21 y las 24 h del último día del mes en
+// Argentina el test y la base caían en meses distintos.
+let ZONA_BD = 'Europe/Madrid';
+before(async () => {
+  const [f] = await sql<{ src: string }[]>`select prosrc as src from pg_proc where proname = 'ia_reservar_consulta' limit 1`;
+  const zona = f?.src.match(/at time zone '([^']+)'/)?.[1];
+  if (zona) ZONA_BD = zona;
+});
+const MES = () => new Intl.DateTimeFormat('en-CA', { timeZone: ZONA_BD, year: 'numeric', month: '2-digit' }).format(new Date()).slice(0, 7);
 
 async function reservar(studioId: string, coste = 0.15, authUserId: string | null = null) {
   const { data, error } = await admin.rpc('ia_reservar_consulta', {
