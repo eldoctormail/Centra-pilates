@@ -7,11 +7,14 @@ import { ZONA_HORARIA } from '../../zona-horaria.ts';
 import { leerMarca, montarGuia } from './guia.ts';
 import type { PantallaPanel } from '../modelo.ts';
 
-declare global { interface Window { __demoPanel?: { sinAtender: () => string[] } } }
+declare global { interface Window { __demoPanel?: { sinAtender: () => string[] }; __zonaDemo?: string } }
 
-/** El día de hoy en el estudio (su zona) más `n` días, como YYYY-MM-DD. */
+/** El día de hoy en el estudio (su zona) más `n` días, como YYYY-MM-DD. La zona es la del panel, que la deja el
+ *  cargador de app/layout.tsx: con la fija del paquete, si el servidor usa otra, el «hoy» de los dos no coincide
+ *  unas horas al día y «caducado hace 1 día» sale «hace 2». */
 function dia(n: number): string {
-  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: ZONA_HORARIA }).format(new Date());
+  const zona = (typeof window !== 'undefined' && window.__zonaDemo) || ZONA_HORARIA;
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: zona }).format(new Date());
   const d = new Date(`${hoy}T12:00:00.000Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
