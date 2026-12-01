@@ -49,7 +49,7 @@ test('teclado: al enfocar un módulo se despliegan sus vistas', async ({ page })
   await page.waitForTimeout(700);
   await page.screenshot({ path: 'test-results/menu-foco.png' });
   await page.keyboard.press('Tab');
-  await expect(bloque.getByRole('link', { name: 'Plazas libres' })).toBeFocused();
+  await expect(bloque.getByRole('link', { name: 'Lugares libres' })).toBeFocused();
 });
 
 test('⌘B pliega a 60 px; con el ratón salen la tarjeta de vistas y el rótulo; con el teclado se recorren', async ({ page }) => {
