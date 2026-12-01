@@ -1,0 +1,206 @@
+#!/usr/bin/env node
+// Pasa los textos del producto del tuteo de España al voseo rioplatense
+// («Si tienes dudas, escríbenos» → «Si tenés dudas, escribinos»).
+//
+// Por qué un script y no un cambio a mano (igual que scripts/marca/aplicar-marca.mjs):
+// este fork sigue trayendo cambios de EcomRodrii/pilates-saas, y cada cambio
+// de allá trae textos nuevos en tuteo. Después de traerlos se vuelve a correr
+// esto y listo:
+//
+//     node scripts/voseo/aplicar-voseo.mjs          (cambia los archivos)
+//     node scripts/voseo/aplicar-voseo.mjs --check  (solo dice si falta algo)
+//     node scripts/voseo/aplicar-voseo.mjs --ver    (lista cada cambio, antes → después)
+//
+// En un conflicto de sync con un texto: quedarse con la versión del original y
+// volver a correr este script (y el de la marca). Después, si cambió algo de
+// lib/demo/panel/, recompilar el panel de la demo: node scripts/build-demo-panel.mjs
+//
+// Qué SÍ cambia: el contenido de las cadenas ('…', "…", `…`) y el texto JSX de
+// app, components, lib, emails y e2e (los tests, para que sigan buscando el
+// mismo texto que la pantalla), y el texto de las plantillas HTML de correo.
+// Qué NO cambia, a propósito:
+//   · comentarios y nombres de código (no se ven y darían conflictos);
+//   · cadenas que son claves (`'tiene-plan'`, todo minúscula sin espacios);
+//   · cadenas idénticas a una cadena de supabase/migrations: son mensajes que
+//     devuelve la base o valores guardados, y el código los compara tal cual;
+//   · los textos legales que se guardan como prueba de lo que aceptó la
+//     clienta (ARCHIVOS_EXCLUIDOS): si cambian, deja de valer lo ya aceptado.
+// Las reglas de conversión están en ./convertir.mjs, con sus pruebas en
+// ./convertir.test.mjs (node --test scripts/voseo/convertir.test.mjs).
+
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import { aVoseo } from './convertir.mjs';
+
+const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
+const CARPETAS = ['app', 'components', 'lib', 'emails', 'e2e', 'demo', 'movil/www'];
+const HTML = ['supabase/templates', 'movil/www'];
+const EXTENSIONES = new Set(['.ts', '.tsx', '.js', '.mjs', '.jsx']);
+const IGNORAR = new Set(['node_modules', '.next', '.git', 'dist', 'build']);
+
+const ARCHIVOS_EXCLUIDOS = new Set([
+  // Textos legales: el texto completo es la prueba de lo que se aceptó (se
+  // compara contra el vigente). Cambiarlo invalida los consentimientos.
+  'lib/legal-textos.ts',
+  // Prueba de normalización Unicode con la misma palabra en NFC y NFD.
+  'lib/publico/acceso-pagina.test.ts',
+  // Nombres técnicos de fuentes del widget.
+  'lib/widget/fuentes-nativa.ts',
+  // Compilado desde lib/demo/panel/ con scripts/build-demo-panel.mjs.
+  'public/demo-panel.js',
+]);
+
+const soloRevisar = process.argv.includes('--check');
+const ver = process.argv.includes('--ver');
+
+function* archivos(dir) {
+  let entradas;
+  try { entradas = readdirSync(dir); } catch { return; }
+  for (const n of entradas) {
+    if (IGNORAR.has(n)) continue;
+    const p = join(dir, n);
+    const st = statSync(p);
+    if (st.isDirectory()) yield* archivos(p);
+    else yield p;
+  }
+}
+
+// Cadenas de las migraciones: si una cadena del código aparece ahí, es un
+// mensaje de la base o un valor guardado y se deja como está.
+// Solo cuentan las cadenas de SQL ('…'), sin comentarios ni COMMENT ON.
+const SQL = [...archivos(join(RAIZ, 'supabase/migrations'))]
+  .filter((p) => p.endsWith('.sql'))
+  .map((p) => readFileSync(p, 'utf8')
+    .replace(/--.*$/gm, '')
+    .replace(/comment\s+on\s[^;]*;/gis, ''))
+  .flatMap((sql) => [...sql.matchAll(/'((?:[^']|'')*)'/g)].map((m) => m[1].replace(/''/g, "'")))
+  .filter((c) => /\p{L}{2}/u.test(c));
+const EN_LA_BASE = new Set(SQL);
+
+// «\n», «\b», «\s»… dentro de una cadena o una regex: la letra de detrás de
+// la barra no es parte de la palabra siguiente («\nTienes»). Se cambia cada
+// par por un carácter de uso privado (U+E000 + letra) y se devuelve al final.
+// «\n» va a \u0001, que convertir.mjs entiende como salto de línea.
+const ocultarEscapes = (s) => s.replace(/\\([a-zA-Z])/g, (m, l) => (l === 'n' ? '\u0001' : String.fromCharCode(0xe000 + l.charCodeAt(0))));
+const mostrarEscapes = (s) => s.replace(/\u0001/g, '\\n').replace(/[\ue000-\ue0ff]/g, (c) => '\\' + String.fromCharCode(c.charCodeAt(0) - 0xe000));
+
+function esModulo(nodo) {
+  const p = nodo.parent;
+  if (!p) return false;
+  if (ts.isImportDeclaration(p) || ts.isExportDeclaration(p) || ts.isExternalModuleReference(p)) return true;
+  if (ts.isCallExpression(p) && (p.expression.kind === ts.SyntaxKind.ImportKeyword
+    || (ts.isIdentifier(p.expression) && p.expression.text === 'require'))) return true;
+  if (ts.isLiteralTypeNode(p) && ts.isImportTypeNode(p.parent)) return true;
+  return false;
+}
+
+// Una regex se convierte por trozos: cada alternativa o grupo puede empezar frase
+// (/^(Tocá|Abre|Agrega)/, /escribe al estudio/).
+function convertirRegex(cuerpo) {
+  return cuerpo
+    .split(/(\(\?:|\(\?<?[=!]|[|()^$])/)
+    .map((t, i) => (i % 2 ? t : mostrarEscapes(aVoseo(ocultarEscapes(t), { regex: true }))))
+    .join('');
+}
+
+/** Cambios [inicio, fin, nuevo] en un archivo de código. */
+function cambiosEnCodigo(ruta, src, omitidas) {
+  const kind = ruta.endsWith('x') ? ts.ScriptKind.TSX : ruta.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
+  const sf = ts.createSourceFile(ruta, src, ts.ScriptTarget.Latest, true, kind);
+  const cambios = [];
+  const K = ts.SyntaxKind;
+  const visitar = (n) => {
+    let ini, fin, inicioDeFrase = true;
+    switch (n.kind) {
+      case K.StringLiteral:
+      case K.NoSubstitutionTemplateLiteral:
+        if (esModulo(n)) break;
+        ini = n.getStart(sf) + 1; fin = n.end - 1; break;
+      case K.TemplateHead: ini = n.getStart(sf) + 1; fin = n.end - 2; break;
+      case K.TemplateMiddle: ini = n.getStart(sf) + 1; fin = n.end - 2; inicioDeFrase = false; break;
+      case K.TemplateTail: ini = n.getStart(sf) + 1; fin = n.end - 1; inicioDeFrase = false; break;
+      // Las regex de los tests buscan el texto de la pantalla (/Vuelve a entrar/).
+      case K.RegularExpressionLiteral: ini = n.getStart(sf) + 1; fin = n.getText(sf).lastIndexOf('/') + n.getStart(sf); break;
+      case K.JsxText: {
+        ini = n.pos; fin = n.end;
+        const hermanos = n.parent?.children ?? [];
+        const i = hermanos.indexOf(n);
+        inicioDeFrase = !hermanos.slice(0, i).some((h) => h.kind !== K.JsxText || h.text.trim());
+        break;
+      }
+    }
+    if (ini !== undefined && fin > ini) {
+      const crudo = src.slice(ini, fin);
+      const esClave = !/\s/.test(crudo) && /^[a-z0-9_\-./:@#]*$/.test(crudo);
+      // Con tildes «descompuestas» (NFD) es un test de normalización: no se toca.
+      const descompuesta = /[\u0300-\u036f]/.test(crudo) || /\\u030[0-9a-f]/i.test(crudo);
+      if (!esClave && !descompuesta && /\p{L}{2}/u.test(crudo)) {
+        const nuevo = n.kind === K.RegularExpressionLiteral
+          ? convertirRegex(crudo)
+          : mostrarEscapes(aVoseo(ocultarEscapes(crudo), { inicioDeFrase }));
+        if (nuevo !== crudo) {
+          const enLaBase = (n.kind === K.StringLiteral || n.kind === K.NoSubstitutionTemplateLiteral)
+            && EN_LA_BASE.has(crudo);
+          if (enLaBase) omitidas.push(`${ruta}: ${crudo.slice(0, 80)}`);
+          else cambios.push([ini, fin, nuevo, crudo]);
+        }
+      }
+    }
+    n.forEachChild(visitar);
+  };
+  visitar(sf);
+  return cambios;
+}
+
+/** Cambios en el texto de una plantilla HTML (lo que va entre etiquetas). */
+function cambiosEnHtml(src) {
+  const cambios = [];
+  for (const m of src.matchAll(/>([^<>]+)</g)) {
+    const crudo = m[1];
+    if (!/\p{L}{2}/u.test(crudo) || /^\s*\{\{[^}]*\}\}\s*$/.test(crudo)) continue;
+    const nuevo = aVoseo(crudo);
+    if (nuevo !== crudo) cambios.push([m.index + 1, m.index + 1 + crudo.length, nuevo, crudo]);
+  }
+  return cambios;
+}
+
+let archivosCambiados = 0;
+let textosCambiados = 0;
+const omitidas = [];
+const vistos = new Set();
+const rutas = [
+  ...CARPETAS.flatMap((c) => [...archivos(join(RAIZ, c))].filter((p) => EXTENSIONES.has(extname(p)))),
+  ...HTML.flatMap((c) => [...archivos(join(RAIZ, c))].filter((p) => extname(p) === '.html')),
+];
+for (const abs of rutas) {
+  const rel = relative(RAIZ, abs).split('\\').join('/');
+  if (vistos.has(rel) || ARCHIVOS_EXCLUIDOS.has(rel) || rel.startsWith('scripts/voseo/')) continue;
+  vistos.add(rel);
+  const src = readFileSync(abs, 'utf8');
+  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src)) continue;
+  const cambios = extname(abs) === '.html' ? cambiosEnHtml(src) : cambiosEnCodigo(rel, src, omitidas);
+  if (!cambios.length) continue;
+  archivosCambiados++;
+  textosCambiados += cambios.length;
+  if (ver) for (const [, , nuevo, crudo] of cambios) console.log(`${rel}\n  - ${crudo.trim().slice(0, 300)}\n  + ${nuevo.trim().slice(0, 300)}`);
+  if (soloRevisar) {
+    if (!ver) console.log(`${rel}: ${cambios.length} texto(s) en tuteo`);
+    continue;
+  }
+  let out = src;
+  for (const [ini, fin, nuevo] of cambios.sort((a, b) => b[0] - a[0])) out = out.slice(0, ini) + nuevo + out.slice(fin);
+  writeFileSync(abs, out);
+}
+
+if (omitidas.length && (ver || process.argv.includes('--omitidas'))) {
+  console.log(`\nSin tocar por estar también en supabase/migrations (${omitidas.length}):`);
+  for (const o of omitidas) console.log(`  ${o}`);
+}
+const resumen = `${textosCambiados} texto(s) en ${archivosCambiados} archivo(s)`;
+if (soloRevisar) {
+  console.log(textosCambiados ? `Falta pasar al voseo: ${resumen}. Corré: node scripts/voseo/aplicar-voseo.mjs` : 'Todo en voseo.');
+  process.exit(textosCambiados ? 1 : 0);
+}
+console.log(textosCambiados ? `Pasados al voseo: ${resumen}.` : 'Nada que cambiar: todo en voseo.');
