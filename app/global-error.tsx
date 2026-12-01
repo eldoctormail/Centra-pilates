@@ -40,11 +40,11 @@ export default function GlobalError({
       >
         <main style={{ maxWidth: 420, padding: 32, textAlign: 'center' }}>
           <h1 style={{ fontSize: 20, fontWeight: 600, margin: '0 0 8px' }}>
-            Algo se ha roto
+            Algo se rompió
           </h1>
           <p style={{ fontSize: 14, lineHeight: 1.5, color: '#9aa0a6', margin: '0 0 24px' }}>
-            Hemos registrado el fallo y ya lo estamos revisando. Puedes reintentar;
-            si sigue sin funcionar, prueba de nuevo en unos minutos.
+            Registramos el fallo y ya lo estamos revisando. Podés reintentar;
+            si sigue sin funcionar, probá de nuevo en unos minutos.
           </p>
           <button
             onClick={() => unstable_retry()}
