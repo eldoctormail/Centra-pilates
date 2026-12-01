@@ -108,13 +108,13 @@ function PedirConexionWellhub() {
         Cómo pedir la conexión automática a Wellhub
       </summary>
       <ol className="mt-2 list-decimal space-y-1 pl-4">
-        <li>Entra en tu <span className="font-semibold text-foreground">Partner Portal</span> de Wellhub.</li>
+        <li>Entrá en tu <span className="font-semibold text-foreground">Partner Portal</span> de Wellhub.</li>
         <li>En el menú, abre <span className="font-semibold text-foreground">Integraciones</span> y elige tu sede.</li>
         <li>En el sistema de gestión elige <span className="font-semibold text-foreground">«Others»</span> y escribe <span className="font-semibold text-foreground">Centra</span>.</li>
-        <li>Pulsa <span className="font-semibold text-foreground">«Request integration»</span>.</li>
+        <li>Tocá <span className="font-semibold text-foreground">«Request integration»</span>.</li>
       </ol>
       <p className="mt-2">
-        Wellhub se pone en contacto con Centra para activarla. Hasta entonces, apunta tú sus reservas desde la clase.
+        Wellhub se pone en contacto con Centra para activarla. Hasta entonces, apunta vos sus reservas desde la clase.
         Cuantos más estudios la pidan, antes la abren.
       </p>
     </details>
@@ -191,16 +191,16 @@ export function DetallePlataformasExternas({ showToast, solo }: { showToast: Mos
     if (!res.ok) { showToast(res.error, { variant: 'error' }); return; }
     setRecienActivada(activo ? p : null);
     showToast(activo
-      ? `${NOMBRE_PLATAFORMA[p]} activada: ya puedes apuntar sus reservas desde la clase`
+      ? `${NOMBRE_PLATAFORMA[p]} activada: ya podés anotar sus reservas desde la clase`
       : `${NOMBRE_PLATAFORMA[p]} desactivada`);
   }
 
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        {solo ? `Actívala si vendes lugares en ${NOMBRE_PLATAFORMA[solo]}.` : 'Marca las plataformas en las que vendes lugares.'}{' '}
-        Cuando alguien reserve allí, apúntalo en la clase
-        (<span className="font-semibold text-foreground">Añadir → {NOMBRE_PLATAFORMA[solo ?? 'CLASSPASS']}</span>): ocupa su lugar,
+        {solo ? `Activala si vendés lugares en ${NOMBRE_PLATAFORMA[solo]}.` : 'Marcá las plataformas en las que vendés lugares.'}{' '}
+        Cuando alguien reserve allí, anotalo en la clase
+        (<span className="font-semibold text-foreground">Agregar → {NOMBRE_PLATAFORMA[solo ?? 'CLASSPASS']}</span>): ocupa su lugar,
         no gasta bonos ni pasa por tus cobros, y sale en la lista con la etiqueta de la plataforma.
       </p>
       <ul className="divide-y divide-border rounded-2xl border border-border">
@@ -220,10 +220,10 @@ export function DetallePlataformasExternas({ showToast, solo }: { showToast: Mos
                   {p === USC && usc?.apiDisponible && !porApi && <ChapaProximamente texto="Beta" />}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {!activa ? 'No vendo aquí'
-                    : porApi && cortada ? `Vendo aquí · en pausa: ${porQueSinVentaExterna(cortada)}`
-                    : porApi ? 'Vendo aquí · conectada: el horario y las reservas van solos'
-                    : 'Vendo aquí · apunto yo las reservas'}
+                  {!activa ? 'No vendo acá'
+                    : porApi && cortada ? `Vendo acá · en pausa: ${porQueSinVentaExterna(cortada)}`
+                    : porApi ? 'Vendo acá · conectada: el horario y las reservas van solos'
+                    : 'Vendo acá · apunto yo las reservas'}
                 </p>
               </div>
               <Interruptor
@@ -249,7 +249,7 @@ export function DetallePlataformasExternas({ showToast, solo }: { showToast: Mos
               <PedirAcceso
                 plataforma={p}
                 titulo={`Todavía no hay conexión automática con ${NOMBRE_PLATAFORMA[p]}`}
-                texto="Mientras tanto puedes apuntar sus reservas a mano desde la clase. Pide acceso y te avisamos en cuanto esté lista: cuantos más estudios la piden, antes la abrimos."
+                texto="Mientras tanto podés anotar sus reservas a mano desde la clase. Pedí acceso y te avisamos en cuanto esté lista: cuantos más estudios la piden, antes la abrimos."
                 boton="Pedir acceso"
                 showToast={showToast}
               />
@@ -258,10 +258,10 @@ export function DetallePlataformasExternas({ showToast, solo }: { showToast: Mos
               <PedirAcceso
                 plataforma={p}
                 titulo="Buscamos estudios para la beta de Urban Sports Club"
-                texto="La integración técnica y las pruebas de reserva ya están aprobadas por USC. Ahora buscamos estudios partner para probarla antes del lanzamiento. Durante la beta, Centra coordina contigo y presta el soporte inicial."
+                texto="La integración técnica y las pruebas de reserva ya están aprobadas por USC. Ahora buscamos estudios partner para probarla antes del lanzamiento. Durante la beta, Centra coordina con vos y presta el soporte inicial."
                 boton="Quiero probar la beta"
                 pasos={[
-                  'Si tu estudio ya es partner de USC y quieres participar, solicita aquí acceso a la beta. Seleccionaremos los estudios participantes y coordinaremos contigo los siguientes pasos.',
+                  'Si tu estudio ya es partner de USC y querés participar, solicita acá acceso a la beta. Seleccionaremos los estudios participantes y coordinaremos con vos los siguientes pasos.',
                   'Centra comunicará a USC los estudios elegidos. USC compartirá por una hoja de Google el ID de proveedor y los IDs de ubicación; la activación se programa para el día siguiente.',
                   'Antes de la activación coordinaremos el uso de las credenciales de producción y te indicaremos cómo configurar las plazas de USC por tipo de clase. El horario se publica con hasta 14 días de antelación.',
                   'La beta dura como máximo una semana completa desde la activación y debe terminar sin errores reportados. USC puede acordar acortarla si todo va bien.',
@@ -330,10 +330,10 @@ function LiberarApartadas({ plataforma, preguntar, showToast }: {
   return (
     <div className="mt-3 space-y-2 rounded-xl bg-muted/60 px-3 py-3" data-testid={`liberar-apartadas-${plataforma.toLowerCase()}`}>
       <p className="text-xs text-muted-foreground">
-        Los lugares que cedes a {nombre} quedan apartados: tus clientes no pueden reservarlos mientras {nombre} no los venda.
+        Los lugares que cedés a {nombre} quedan apartados: tus clientes no pueden reservarlos mientras {nombre} no los venda.
       </p>
       {horas === undefined ? (
-        <p className="text-xs text-warning">No hemos podido leer cuándo se liberan. Vuelve a abrir esta pantalla en un momento.</p>
+        <p className="text-xs text-warning">No hemos podido leer cuándo se liberan. Volvé a abrir esta pantalla en un momento.</p>
       ) : !sinConfigurar && !editando ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-foreground">
@@ -371,7 +371,7 @@ function LiberarApartadas({ plataforma, preguntar, showToast }: {
             </button>
           </div>
           <p id={`liberar-horas-ayuda-${plataforma}`} className="text-xs text-muted-foreground">
-            Pon las mismas que tengas en {nombre}: a esa hora, los lugares que no haya vendido pasan a tus clientes (entre 0 y 72).
+            Poné las mismas que tengas en {nombre}: a esa hora, los lugares que no haya vendido pasan a tus clientes (entre 0 y 72).
             {sinConfigurar && ' Mientras no lo pongas, se quedan apartados hasta que empieza la clase.'}
           </p>
         </form>
@@ -429,7 +429,7 @@ function ConexionUsc({ config, ventaCortada, onGuardada, showToast }: {
           ? `En pausa: ${porQueSinVentaExterna(ventaCortada)}. Mientras tanto no se publica nada en Urban Sports Club ni entran sus reservas, y lo que estaba publicado se retira.`
           : conectada
           ? 'Conectada. Las clases cuyo tipo tiene lugares cedidos a Urban Sports Club se publican solas en su app (dos semanas vista), y sus reservas entran solas en la clase.'
-          : 'Para activarlo: 1) pídele a Urban Sports Club que active Centra como tu software de reservas (lo hace su equipo de soporte, no es automático); 2) te enviarán dos IDs, el de proveedor y el de ubicación; 3) pégalos aquí. Después, en cada tipo de clase, elige cuántos lugares cedes a Urban Sports Club: solo esas clases se publican en su app.'}
+          : 'Para activarlo: 1) pedile a Urban Sports Club que active Centra como tu software de reservas (lo hace su equipo de soporte, no es automático); 2) te enviarán dos IDs, el de proveedor y el de ubicación; 3) pegalos acá. Después, en cada tipo de clase, elegí cuántos lugares cedés a Urban Sports Club: solo esas clases se publican en su app.'}
       </p>
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="block text-xs font-medium text-foreground">
@@ -491,7 +491,7 @@ function PedirAcceso({ plataforma, titulo, texto, boton, pasos, showToast }: {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.access_token) {
         setEstado('inicial');
-        showToast('Tu sesión ha caducado. Inicia sesión de nuevo.', { variant: 'error' });
+        showToast('Tu sesión ha caducado. Iniciá sesión de nuevo.', { variant: 'error' });
         return;
       }
       const r = await fetch('/api/plataformas/pedir-acceso', {
@@ -506,10 +506,10 @@ function PedirAcceso({ plataforma, titulo, texto, boton, pasos, showToast }: {
         return;
       }
       setEstado('inicial');
-      showToast(r.status === 401 ? 'Tu sesión ha caducado. Inicia sesión de nuevo.' : j.error ?? 'No hemos podido enviar la petición', { variant: 'error' });
+      showToast(r.status === 401 ? 'Tu sesión ha caducado. Iniciá sesión de nuevo.' : j.error ?? 'No hemos podido enviar la petición', { variant: 'error' });
     } catch {
       setEstado('inicial');
-      showToast('No hemos podido enviar la petición. Revisa tu conexión.', { variant: 'error' });
+      showToast('No hemos podido enviar la petición. Revisá tu conexión.', { variant: 'error' });
     }
   }
 

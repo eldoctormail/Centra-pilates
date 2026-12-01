@@ -88,7 +88,7 @@ export function FormCertificado({ showToast }: { showToast: MostrarToast }) {
         <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-10 text-center">
           <Award size={28} className="text-muted-foreground" aria-hidden />
           <p className="text-sm text-muted-foreground text-pretty">
-            Genera el certificado oficial que acredita que tu estudio está digitalizado y operativo en Centra. Podrás
+            Generá el certificado oficial que acredita que tu estudio está digitalizado y operativo en Centra. Podrás
             descargarlo, imprimirlo y compartirlo.
           </p>
           <button type="button" onClick={() => void generar()} disabled={generando} className={btnPrimary}>

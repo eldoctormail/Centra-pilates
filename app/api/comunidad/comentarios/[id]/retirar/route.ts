@@ -16,7 +16,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeModerarComunidad(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para moderar la comunidad' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para moderar la comunidad' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'comunidad-retirar', { max: 60, windowSeconds: 60 }, sesion.userId);
   if (limited) return limited;
@@ -32,6 +32,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // Ya estaba así (otra persona lo hizo a la vez): no es un error, y la pantalla se pone al día.
     return NextResponse.json({ retirado: retirar, cambiado: r.cambiado });
   } catch (e) {
-    return errorInterno('comunidad/comentarios/retirar:POST', e, 'No se ha podido guardar. Inténtalo otra vez.');
+    return errorInterno('comunidad/comentarios/retirar:POST', e, 'No se ha podido guardar. Intentalo otra vez.');
   }
 }

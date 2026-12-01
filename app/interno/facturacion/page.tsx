@@ -24,7 +24,7 @@ const fecha = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 
 const ESTADO: Record<LineaFacturacionCliente['estado'], { texto: string; clase: string }> = {
-  pagando:   { texto: 'Paga',          clase: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-400' },
+  pagando:   { texto: 'Pagá',          clase: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-400' },
   en_prueba: { texto: 'En prueba',     clase: 'bg-sky-500/12 text-sky-700 dark:text-sky-400' },
   impago:    { texto: 'Impago',        clase: 'bg-red-500/12 text-red-700 dark:text-red-400' },
   cancelado: { texto: 'Cancelado',     clase: 'bg-muted text-muted-foreground' },
@@ -240,7 +240,7 @@ export default function FacturacionInterna() {
         <div className="rounded-2xl border border-border bg-card">
           <div className="hidden sm:grid grid-cols-[2fr_auto_auto_auto_auto] gap-x-4 px-4 py-2 border-b border-border text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
             <span>Cuenta</span><span>Estado</span><span className="text-right">{MONEDA_SIMBOLO}/mes</span>
-            <span>Renueva</span><span>Plan en la base</span>
+            <span>Renová</span><span>Plan en la base</span>
           </div>
           {lineas.map(l => {
             const e = ESTADO[l.estado];

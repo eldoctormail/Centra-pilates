@@ -118,7 +118,7 @@ test('«Mi cuenta»: `cuenta=completa` enseña sus dos pestañas y se pasa de un
   await expect(pestanas.filter({ hasText: 'Mi cuenta' })).toHaveCount(1);
   await expect(pestanas.filter({ hasText: 'Clases' })).toHaveCount(0);
   await pestanas.filter({ hasText: 'Mi cuenta' }).click();
-  await expect(page.getByRole('heading', { name: 'Identifícate para ver tu cuenta' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Identificate para ver tu cuenta' })).toBeVisible();
 });
 
 test('⚠️ sin `cuenta=completa`, «Mis reservas» sigue siendo de un solo propósito', async ({ page }) => {

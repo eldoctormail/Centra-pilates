@@ -88,10 +88,10 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/reservas-online',
     titulo: 'Reservas y pagos para estudios de Pilates y yoga | Centra',
     descripcion:
-      'Tus alumnas reservan y pagan desde el móvil, 24/7: bono, clase suelta o cuota, con tarjeta. Reglas por tipo de clase. Empieza gratis.',
+      'Tus alumnas reservan y pagan desde el celular, 24/7: bono, clase suelta o cuota, con tarjeta. Reglas por tipo de clase. Empezá gratis.',
     grupo: 'funcionalidades',
     etiqueta: 'Reservas online',
-    resumen: 'Reservan solas desde el móvil, con las reglas que tú pongas.',
+    resumen: 'Reservan solas desde el celular, con las reglas que vos pongas.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: '2026-10-15',
@@ -179,7 +179,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/clases-recurrentes',
     titulo: 'Clases recurrentes y renovación del horario | Centra',
     descripcion:
-      'Programa las clases que se repiten cada semana, edítalas o cancélalas en bloque y renueva la serie antes de que se acabe, sin crear clases en días de cierre.',
+      'Programá las clases que se repiten cada semana, editalas o cancelalas en bloque y renová la serie antes de que se acabe, sin crear clases en días de cierre.',
     grupo: 'funcionalidades',
     etiqueta: 'Clases recurrentes',
     resumen: 'Tu horario semanal, con aviso antes de acabarse y renovación sin sorpresas.',
@@ -196,7 +196,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
       : 'Tus alumnas pagan bonos y cuotas desde su app con Mercado Pago; efectivo, posnet y transferencia en el mostrador, y devoluciones desde el panel.',
     grupo: 'funcionalidades',
     etiqueta: ES ? 'Cobros recurrentes' : 'Cobros',
-    resumen: ES ? 'Cobra solo, reintenta lo que falla y avisa cuando toca.' : 'Cobra con Mercado Pago y en el mostrador, y ve lo que falta.',
+    resumen: ES ? 'Cobrá solo, reintentá lo que falla y avisá cuando toca.' : 'Cobrá con Mercado Pago y en el mostrador, y ve lo que falta.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -252,7 +252,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     // número de avisos escrito a mano — el «treinta y siete» de antes llegó a 61
     // sin que nadie tocara esta línea.
     descripcion:
-      'El recordatorio de clase va de serie. Además, seis reglas que enciendes tú —ausencias, pagos vencidos, altas nuevas— y decenas de avisos por app, push y email.',
+      'El recordatorio de clase va de serie. Además, seis reglas que encendés vos —ausencias, pagos vencidos, altas nuevas— y decenas de avisos por app, push y email.',
     grupo: 'funcionalidades',
     etiqueta: 'Automatizaciones y avisos',
     resumen: 'Seis reglas que trabajan solas y avisos por el canal de cada una.',
@@ -279,10 +279,10 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/cancelaciones-y-politicas',
     titulo: 'Política de cancelación y no-shows para tu estudio | Centra',
     descripcion:
-      'Ventana de cancelación por tipo de clase, qué pasa con el bono y, si quieres, penalización por cancelar tarde o no presentarse, con consentimiento previo.',
+      'Ventana de cancelación por tipo de clase, qué pasa con el bono y, si querés, penalización por cancelar tarde o no presentarse, con consentimiento previo.',
     grupo: 'funcionalidades',
     etiqueta: 'Cancelaciones y no-shows',
-    resumen: 'Qué pasa con la plaza, con el bono y —si quieres— con el cobro.',
+    resumen: 'Qué pasa con la plaza, con el bono y —si querés— con el cobro.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -292,10 +292,10 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/app-para-alumnas',
     titulo: 'App para estudios de Pilates y yoga, con tu marca | Centra',
     descripcion:
-      'Tus alumnas reservan, compran y ven su progreso desde una app con tu nombre, tu logo y tus colores, que se instala en su móvil sin pasar por ninguna tienda.',
+      'Tus alumnas reservan, compran y ven su progreso desde una app con tu nombre, tu logo y tus colores, que se instala en su celular sin pasar por ninguna tienda.',
     grupo: 'funcionalidades',
     etiqueta: 'App de marca',
-    resumen: 'Tu estudio en su móvil, con tu nombre y no con el nuestro.',
+    resumen: 'Tu estudio en su celular, con tu nombre y no con el nuestro.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -306,7 +306,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/control-de-asistencia',
     titulo: 'Control de asistencia en clases de Pilates y yoga | Centra',
     descripcion:
-      'Marca quién vino con el QR de cada alumna o sin hacer nada, y detecta a quien reserva y falla con un riesgo de plantón que pesa lo reciente.',
+      'Marcá quién vino con el QR de cada alumna o sin hacer nada, y detecta a quien reserva y falla con un riesgo de plantón que pesa lo reciente.',
     grupo: 'funcionalidades',
     etiqueta: 'Control de asistencia',
     resumen: 'Quién vino y quién falló, con o sin escanear nada.',
@@ -414,7 +414,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/',
     titulo: `Software de gestión para Pilates y yoga en ${ES ? 'España' : 'Argentina'} | Centra`,
     descripcion:
-      'Programa para centros de Pilates y yoga: llena tus clases con reservas y lista de espera, app con tu marca para tus alumnas, bonos y cobros. Empieza gratis.',
+      'Programa para centros de Pilates y yoga: llena tus clases con reservas y lista de espera, app con tu marca para tus alumnas, bonos y cobros. Empezá gratis.',
     grupo: 'home',
     etiqueta: 'Inicio',
     prioridad: 1,
@@ -427,9 +427,9 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     titulo: 'Precios: software para estudios de Pilates y yoga | Centra',
     descripcion:
       ES
-        ? 'Sin permanencia: Founding Studio gratis hasta 150 reservas al mes (si pasas, 29 €/mes), Estudio 79 € y Cadena 249 €. Empieza gratis.'
+        ? 'Sin permanencia: Founding Studio gratis hasta 150 reservas al mes (si pasás, 29 €/mes), Estudio 79 € y Cadena 249 €. Empezá gratis.'
         // Sin cifras: en Argentina los precios se editan en /interno/precios y una descripción fija quedaría vieja.
-        : 'Sin permanencia: Founding Studio gratis hasta 150 reservas al mes, y Estudio y Cadena con precio público en pesos, IVA incluido. Empieza gratis.',
+        : 'Sin permanencia: Founding Studio gratis hasta 150 reservas al mes, y Estudio y Cadena con precio público en pesos, IVA incluido. Empezá gratis.',
     grupo: 'software',
     etiqueta: 'Precios',
     resumen: 'Tres planes, precio público, sin permanencia y Founding Studio gratis.',
@@ -459,7 +459,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // marketplace — ver el comentario sobre PREFIJOS_NO_INDEXABLES más arriba.
   {
     path: '/network',
-    titulo: 'Centra Network — Encuentra tu instructora de Pilates y Yoga',
+    titulo: 'Centra Network — Encontrá tu instructora de Pilates y Yoga',
     descripcion: 'Directorio público de instructoras de Pilates y Yoga, por especialidad, ciudad y disponibilidad. El alta de perfiles nuevos está cerrada por ahora.',
     grupo: 'funcionalidades',
     etiqueta: 'Centra Network',
@@ -478,7 +478,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   {
     path: '/network/instructoras',
     titulo: 'Instructoras de Pilates y Yoga | Centra Network',
-    descripcion: 'Encuentra instructoras de Pilates y Yoga disponibles cerca de ti. Filtra por especialidad, ubicación y disponibilidad.',
+    descripcion: 'Encontrá instructoras de Pilates y Yoga disponibles cerca de vos. Filtrá por especialidad, ubicación y disponibilidad.',
     grupo: 'funcionalidades',
     etiqueta: 'Marketplace de instructoras',
     resumen: 'El marketplace de Centra Network, con filtros reales.',
@@ -493,7 +493,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // punto de conversión, no de descubrimiento.
   {
     path: '/network/crear-perfil',
-    titulo: 'Crea tu perfil de instructora | Centra Network',
+    titulo: 'Creá tu perfil de instructora | Centra Network',
     descripcion: 'El alta de perfiles nuevos en Centra Network está cerrada por ahora. Quien ya tiene perfil puede seguir editándolo.',
     grupo: 'funcionalidades',
     etiqueta: 'Alta de instructora',
@@ -562,9 +562,9 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     ['tentare-vs-mindbody', 'Mindbody', ['/funcionalidades/cobros-recurrentes', '/seguridad'],
       'Mindbody publica desde 99 € al mes por ubicación; el resto de planes, a consultar. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
     ['tentare-vs-bsport', 'bsport', ['/funcionalidades/sustituciones', '/funcionalidades/facturacion'],
-      'bsport no publica precios: hay que pedir presupuesto. Compáralo con Centra (gratis hasta 150 reservas al mes, sin permanencia) en sustituciones y funciones.'],
+      'bsport no publica precios: hay que pedir presupuesto. Comparalo con Centra (gratis hasta 150 reservas al mes, sin permanencia) en sustituciones y funciones.'],
     ['tentare-vs-momence', 'Momence', ['/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
-      'Momence no publica precios: pide hablar con ellos. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia): cobros y funciones, punto por punto.'],
+      'Momence no publica precios: pedí hablar con ellos. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia): cobros y funciones, punto por punto.'],
     ['tentare-vs-timp', 'TIMP', ['/funcionalidades/sustituciones', '/funcionalidades/cobros-recurrentes'],
       'TIMP publica desde 50 €/mes para un profesional (no consta si incluye IVA). Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
     ['tentare-vs-eversports', 'Eversports', ['/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
@@ -665,7 +665,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/estudio-de-yoga',
     titulo: 'Software para estudios de yoga: reservas y bonos | Centra',
     descripcion:
-      'Reservas, bonos, mensualidades y cobros automáticos para tu estudio de yoga, con app con tu marca. Empieza gratis, sin tarjeta.',
+      'Reservas, bonos, mensualidades y cobros automáticos para tu estudio de yoga, con app con tu marca. Empezá gratis, sin tarjeta.',
     grupo: 'soluciones',
     etiqueta: 'Estudio de Yoga',
     resumen: 'Reservas, bonos y sustituciones para tu estudio de yoga.',
@@ -682,7 +682,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/abrir-un-estudio',
     titulo: 'Software para abrir tu estudio de Pilates o yoga | Centra',
     descripcion:
-      'Abre con tu horario, tu página de reservas y tu app listos en tu primera sesión. Gratis mientras empiezas, sin tarjeta y sin permanencia.',
+      'Abrí con tu horario, tu página de reservas y tu app listos en tu primera sesión. Gratis mientras empezás, sin tarjeta y sin permanencia.',
     grupo: 'soluciones',
     etiqueta: 'Abrir un estudio',
     resumen: 'Tu horario, tus reservas y tu app, listos antes de la primera clase.',
@@ -701,7 +701,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/estudio-de-pilates-reformer',
     titulo: 'Reservas por reformer: software para Pilates | Centra',
     descripcion:
-      'Reservas por reformer, aforo por sala, plazas fijas y lista de espera automática para estudios de Pilates reformer. Empieza gratis, sin tarjeta.',
+      'Reservas por reformer, aforo por sala, plazas fijas y lista de espera automática para estudios de Pilates reformer. Empezá gratis, sin tarjeta.',
     grupo: 'soluciones',
     etiqueta: 'Estudio de Pilates reformer',
     resumen: 'Cada reformer, una plaza: aforo por sala, plazas fijas y lista de espera.',
@@ -717,8 +717,8 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/programa-de-gestion-para-estudio-de-pilates',
     titulo: ES ? 'Programa de gestión para estudios de Pilates en España' : 'Programa de gestión para estudios de Pilates en Argentina',
     descripcion: ES
-      ? 'Reservas, calendario con salas, bonos, cobros con tarjeta o remesa SEPA, facturas y sustituciones para estudios de Pilates en España. Empieza gratis.'
-      : 'Reservas, calendario con salas, bonos, cobros con Mercado Pago, factura electrónica ARCA y sustituciones para estudios de Pilates en Argentina. Empieza gratis.',
+      ? 'Reservas, calendario con salas, bonos, cobros con tarjeta o remesa SEPA, facturas y sustituciones para estudios de Pilates en España. Empezá gratis.'
+      : 'Reservas, calendario con salas, bonos, cobros con Mercado Pago, factura electrónica ARCA y sustituciones para estudios de Pilates en Argentina. Empezá gratis.',
     grupo: 'soluciones',
     etiqueta: 'Programa de gestión',
     resumen: 'El programa que lleva el estudio entero: reservas, bonos, cobros, facturas y equipo.',
@@ -885,7 +885,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     ['/terminos', 'Términos', 'Términos y condiciones — Centra',
       'Condiciones de uso del servicio Centra para estudios de Pilates: contratación, planes, pagos y cancelación.'],
     ['/cookies', 'Cookies', 'Política de cookies — Centra',
-      ES ? 'Qué cookies y tecnologías similares utiliza tentare.app, para qué sirven y cómo puedes gestionarlas o rechazarlas.' : 'Qué cookies y tecnologías similares usa Centra, para qué sirven y cómo gestionarlas o rechazarlas.'],
+      ES ? 'Qué cookies y tecnologías similares utiliza tentare.app, para qué sirven y cómo podés gestionarlas o rechazarlas.' : 'Qué cookies y tecnologías similares usa Centra, para qué sirven y cómo gestionarlas o rechazarlas.'],
     ['/soporte', 'Soporte', 'Soporte — Centra',
       'Cómo pedir ayuda con Centra y con su app: quién gestiona tus reservas y pagos, cómo escribirnos y cómo borrar tu cuenta.'],
   ] as const).map(([path, etiqueta, titulo, descripcion]): PaginaSeo => ({

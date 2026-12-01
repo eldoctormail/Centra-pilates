@@ -82,7 +82,7 @@ async function pedir(metodo: string, cuerpo?: unknown, ruta = '/api/terminal/lec
     }
     return d;
   } catch {
-    return { error: 'No hemos podido conectar. Comprueba la conexión.' };
+    return { error: 'No hemos podido conectar. Comprobá la conexión.' };
   }
 }
 
@@ -114,14 +114,14 @@ export async function conectarDatafono(p:
   const r = await pedir('POST', p);
   if (esErrorDatafono(r)) return r;
   const lector = aLector(r.lector);
-  return lector ? { lector } : { error: 'El datáfono se ha conectado, pero no hemos podido leerlo. Recarga la pantalla.' };
+  return lector ? { lector } : { error: 'El datáfono se ha conectado, pero no hemos podido leerlo. Recargá la pantalla.' };
 }
 
 export async function renombrarDatafono(nombre: string): Promise<{ lector: LectorDatafono } | ErrorDatafono> {
   const r = await pedir('PATCH', { nombre });
   if (esErrorDatafono(r)) return r;
   const lector = aLector(r.lector);
-  return lector ? { lector } : { error: 'No hemos podido leer el datáfono. Recarga la pantalla.' };
+  return lector ? { lector } : { error: 'No hemos podido leer el datáfono. Recargá la pantalla.' };
 }
 
 export async function desconectarDatafono(): Promise<{ ok: true } | ErrorDatafono> {
@@ -138,7 +138,7 @@ export async function urlConectarCuentaSumup(): Promise<{ url: string } | ErrorD
   if (esErrorDatafono(r)) return r;
   return typeof r.url === 'string' && r.url.startsWith('https://')
     ? { url: r.url }
-    : { error: 'No se ha podido abrir SumUp. Inténtalo otra vez.' };
+    : { error: 'No se ha podido abrir SumUp. Intentalo otra vez.' };
 }
 
 /** Desconecta la cuenta de SumUp (y su Solo). Solo la dueña: lo comprueba el servidor. */

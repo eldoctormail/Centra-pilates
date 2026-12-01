@@ -49,13 +49,13 @@ test('pendiente no se le enseña; la revisión hecha, con su nota y sin palabras
   const enOrden = textoRevision({ estado: 'EN_ORDEN', nota: 'Que te mejores', revisadaEn: '2026-09-14T12:00:00Z' });
   assert.deepEqual(enOrden, { titulo: 'El estudio lo ha revisado: todo en orden', nota: 'Que te mejores' });
   const hablar = textoRevision({ estado: 'LO_HABLAMOS', nota: null, revisadaEn: '2026-09-14T12:00:00Z' });
-  assert.equal(hablar?.titulo, 'El estudio quiere hablarlo contigo');
+  assert.equal(hablar?.titulo, 'El estudio quiere hablarlo con vos');
   for (const t of [enOrden, hablar]) assert.doesNotMatch(t!.titulo, /sanci|penaliz|injustific|no justific|falta/i);
 });
 
 test('la revisión de la respuesta solo vale con forma exacta', () => {
-  assert.deepEqual(normalizarRevision({ estado: 'LO_HABLAMOS', nota: 'Llámame', revisadaEn: '2026-09-14T12:00:00Z' }),
-    { estado: 'LO_HABLAMOS', nota: 'Llámame', revisadaEn: '2026-09-14T12:00:00Z' });
+  assert.deepEqual(normalizarRevision({ estado: 'LO_HABLAMOS', nota: 'Llamame', revisadaEn: '2026-09-14T12:00:00Z' }),
+    { estado: 'LO_HABLAMOS', nota: 'Llamame', revisadaEn: '2026-09-14T12:00:00Z' });
   // Pendiente nunca trae nota ni fecha, aunque lleguen.
   assert.deepEqual(normalizarRevision({ estado: 'PENDIENTE', nota: 'x', revisadaEn: '2026-09-14T12:00:00Z' }),
     { estado: 'PENDIENTE', nota: null, revisadaEn: null });

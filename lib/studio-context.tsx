@@ -2528,7 +2528,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     // anotaba "Fulanita añadió a Marta al equipo" aunque Marta no se guardara.
     if (!res.ok) return res;
     setInstructores(prev => [...prev, nuevo]);
-    addActividadReciente('EQUIPO_ALTA', `${actorNombre ?? 'Alguien'} añadió a ${nuevo.nombre} al equipo (${nuevo.rol})`);
+    addActividadReciente('EQUIPO_ALTA', `${actorNombre ?? 'Alguien'} agregó a ${nuevo.nombre} al equipo (${nuevo.rol})`);
     return res;
   }
   async function updateInstructor(id: string, changes: Partial<Omit<Instructor, 'id' | 'studioId'>>): Promise<ResultadoEscritura> {
@@ -2752,7 +2752,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
             // única para este aviso, y el compilador de React da la llamada
             // impura por error aquí dentro (el resto del fichero la usa desde
             // sitios que sí analiza).
-            avisos.push(`La matrícula de ${conMoneda(matricula)} no ha quedado anotada: añádela a mano en Cobros.`);
+            avisos.push(`La matrícula de ${conMoneda(matricula)} no ha quedado anotada: agregala a mano en Cobros.`);
           }
         }
 
@@ -2765,12 +2765,12 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
           const sinCobrar = desenlaces.filter(d => !esCobroConfirmado(d));
           if (sinCobrar.length > 0) {
             const motivo = sinCobrar[0].error?.trim().replace(/\.?$/, '.') ?? 'No se ha podido confirmar.';
-            avisos.push(`El cobro no ha quedado registrado: ${motivo} ${sinCobrar.length === 1 ? 'El recibo está' : 'Los recibos están'} en «Quién me debe»: márcalo cobrado desde Cobros.`);
+            avisos.push(`El cobro no ha quedado registrado: ${motivo} ${sinCobrar.length === 1 ? 'El recibo está' : 'Los recibos están'} en «Quién me debe»: marcalo cobrado desde Cobros.`);
           }
           // Cobrado, pero la factura no se pudo sellar (NIF inválido, red…): el recibo queda COBRADO con la
           // factura pendiente, y quien cobra tiene que saberlo para arreglarlo (Cobros → «Sin factura»).
           if (desenlaces.some(d => d.resultado === 'aplicada' && !d.selladoOk)) {
-            avisos.push('Cobrado, pero la factura ha quedado pendiente de sellar. Revisa el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.');
+            avisos.push('Cobrado, pero la factura ha quedado pendiente de sellar. Revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.');
           }
         }
       }
@@ -2971,7 +2971,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     const datos = await respuesta?.json().catch(() => null) as (RespuestaBaja | { error?: string }) | null;
     if (!respuesta?.ok || !datos || !('ok' in datos) || datos.ok !== true) {
       const error = datos && 'error' in datos && typeof datos.error === 'string' ? datos.error : null;
-      return { ok: false, error: error ?? 'No se ha podido dar de baja. Revisa tu conexión y vuelve a intentarlo.' };
+      return { ok: false, error: error ?? 'No se ha podido dar de baja. Revisá tu conexión y volvé a intentarlo.' };
     }
 
     const alVencer = new Set(datos.cuotasAlVencer.map(c => c.id));
@@ -3006,7 +3006,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     }).catch(() => null);
     const datos = await respuesta?.json().catch(() => null) as { ok?: boolean; cuotasSinRenovar?: number; error?: string } | null;
     if (!respuesta?.ok || datos?.ok !== true) {
-      return { ok: false, error: datos?.error ?? 'No se ha podido dar de alta. Revisa tu conexión y vuelve a intentarlo.' };
+      return { ok: false, error: datos?.error ?? 'No se ha podido dar de alta. Revisá tu conexión y volvé a intentarlo.' };
     }
     setSocios(prev => prev.map(s => s.id === id ? { ...s, activo: true } : s));
     return { ok: true, cuotasSinRenovar: typeof datos.cuotasSinRenovar === 'number' ? datos.cuotasSinRenovar : 0 };
@@ -3268,7 +3268,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       };
       const res = await dbInsertRecibo(rec);
       if (res.ok) reciboPlan = rec;
-      else fallos.push(`El plan se ha asignado, pero el cobro de ${conMoneda(importeCuota)} no ha quedado anotado en "Quién me debe": añádelo a mano.`);
+      else fallos.push(`El plan se ha asignado, pero el cobro de ${conMoneda(importeCuota)} no ha quedado anotado en "Quién me debe": agregalo a mano.`);
     }
 
     // 2b) La matrícula, si es su primer plan aquí. Recibo APARTE del de la
@@ -3296,7 +3296,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       };
       const res = await dbInsertRecibo(rec);
       if (res.ok) reciboMatricula = rec;
-      else fallos.push(`La matrícula de ${conMoneda(plan.matricula)} no ha quedado anotada en "Quién me debe": añádela a mano.`);
+      else fallos.push(`La matrícula de ${conMoneda(plan.matricula)} no ha quedado anotada en "Quién me debe": agregala a mano.`);
     }
 
     // 3) Y por último, retirar lo viejo. Lo que no se consiga dar de baja sigue
@@ -3309,8 +3309,8 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     const sinDarDeBaja = aDesactivar.length - desactivadas.size;
     if (sinDarDeBaja > 0) {
       fallos.push(sinDarDeBaja === 1
-        ? 'El plan anterior no se ha podido dar de baja y sigue activo: revísalo antes de que se vuelva a cobrar.'
-        : `${sinDarDeBaja} planes anteriores no se han podido dar de baja y siguen activos: revísalos antes de que se vuelvan a cobrar.`);
+        ? 'El plan anterior no se ha podido dar de baja y sigue activo: revisalo antes de que se vuelva a cobrar.'
+        : `${sinDarDeBaja} planes anteriores no se han podido dar de baja y siguen activos: revisalos antes de que se vuelvan a cobrar.`);
     }
 
     // La pantalla, ahora sí, con lo que hay guardado y nada más.
@@ -3367,7 +3367,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       setSuscripciones(prev => [...prev.filter(x => !susPorId.has(x.id)), ...releido.suscripciones]);
     } else {
       // El servidor SÍ lo hizo; solo falta releerlo. Se dice, para que no parezca «sin plan».
-      toastAviso.show('El cambio se ha guardado, pero no se ha podido refrescar la ficha. Recárgala para verlo.');
+      toastAviso.show('El cambio se ha guardado, pero no se ha podido refrescar la ficha. Recargala para verlo.');
     }
     // La cuota antigua se canceló: su plaza fija pierde la cuota si la nueva no cubre.
     await soltarClasesPlazaFijaSinCuota(socioId);
@@ -3646,7 +3646,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       // cual, que era lo que dejaba el error sin forma para quien llama.
       if (!('ok' in res)) {
         console.error(`[${op}:dbCancelarReservasPorSesiones]`, res.error);
-        return { ok: false, error: 'La clase se ha cancelado, pero no hemos podido cancelar sus reservas. Recarga la página.' };
+        return { ok: false, error: 'La clase se ha cancelado, pero no hemos podido cancelar sus reservas. Recargá la página.' };
       }
       const idsSet = new Set(res.ids);
       let avisoBono: string | undefined;
@@ -3660,8 +3660,8 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
           const fallos = await devolverBonosEnServidor(aDevolver.map(r => r.id), motivo);
           if (fallos > 0) {
             avisoBono = fallos === 1
-              ? 'No hemos podido devolver la sesión al bono de un cliente. Revísalo a mano.'
-              : `No hemos podido devolver la sesión al bono de ${fallos} clientes. Revísalo a mano.`;
+              ? 'No hemos podido devolver la sesión al bono de un cliente. Revisalo a mano.'
+              : `No hemos podido devolver la sesión al bono de ${fallos} clientes. Revisalo a mano.`;
           }
         }
       }
@@ -3669,7 +3669,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     } catch (e) {
       console.error(`[${op}:dbCancelarReservasPorSesiones]`, e);
       capturarExcepcion(e instanceof Error ? e : new Error(String(e)), { tags: { area: 'calendario', op } });
-      return { ok: false, error: 'La clase se ha cancelado, pero no hemos podido cancelar sus reservas. Recarga la página.' };
+      return { ok: false, error: 'La clase se ha cancelado, pero no hemos podido cancelar sus reservas. Recargá la página.' };
     }
   }
 
@@ -3975,7 +3975,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     // es el walk-in del mostrador (`esWalkIn` en calendario/page.tsx). Lo que
     // no tiene lectura legítima es apuntar a una clase cancelada.
     if (sesion?.cancelada) {
-      return { ok: false, error: 'Esta clase está cancelada: no se puede apuntar a nadie.' };
+      return { ok: false, error: 'Esta clase está cancelada: no se puede anotar a nadie.' };
     }
 
     const reservaId = `res-${uid()}`;
@@ -4037,10 +4037,10 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     if (!respuesta?.ok || !estadoReal) {
       setReservas(prev => prev.filter(x => x.id !== reservaId));
       if (!datos && opciones?.claseSuelta) {
-        return { ok: false, sinRespuesta: true, error: 'No se ha podido confirmar si ha quedado apuntada: mira la clase antes de cobrarle.' };
+        return { ok: false, sinRespuesta: true, error: 'No se ha podido confirmar si ha quedado anotada: mirá la clase antes de cobrarle.' };
       }
       return {
-        ok: false, error: datos?.error ?? 'No se ha podido apuntar. Inténtalo otra vez.',
+        ok: false, error: datos?.error ?? 'No se ha podido anotar. Intentalo otra vez.',
         ...(datos?.queda === 'recibo' || datos?.queda === 'revisar' ? { queda: datos.queda } : {}),
       };
     }
@@ -4218,7 +4218,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     // caso: se relee lo que hay de verdad y se avisa de que se mire antes de repetir.
     if (respuesta === null) {
       resetDatosPilates();
-      return { ok: false, error: 'No hemos podido confirmar la cancelación. Mira cómo ha quedado la reserva antes de repetirla: puede haberse hecho.' };
+      return { ok: false, error: 'No hemos podido confirmar la cancelación. Mirá cómo ha quedado la reserva antes de repetirla: puede haberse hecho.' };
     }
     const datos = await respuesta.json().catch(() => null) as {
       promovidaSocioId?: string | null; ofertaSocioId?: string | null; ofertaExpiraEn?: string | null; error?: string;
@@ -4599,7 +4599,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       return {
         ok: false,
         error: enEspera
-          ? 'Ese cliente todavía no tiene el lugar confirmado. Confírmala primero y luego asígnale el sitio.'
+          ? 'Ese cliente todavía no tiene el lugar confirmado. Confirmala primero y luego asignale el sitio.'
           : 'No hemos encontrado la reserva de ese cliente en esta clase.',
       };
     }
@@ -4679,7 +4679,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     if (opciones.reciboId) {
       const lectura = await dbLeerReciboDeCita(rec.id);
       if (!lectura.ok) {
-        return { ok: false, error: `No hemos podido comprobar si esta ${opciones.que ?? 'cita'} ya tenía un recibo. No se ha cobrado nada: vuelve a intentarlo.` };
+        return { ok: false, error: `No hemos podido comprobar si esta ${opciones.que ?? 'cita'} ya tenía un recibo. No se ha cobrado nada: volvé a intentarlo.` };
       }
       existente = lectura.recibo;
     }
@@ -4705,7 +4705,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     if (!d || !esCobroConfirmado(d)) {
       return {
         ok: false, cobroSinConfirmar: true,
-        error: `${d?.error ?? 'No se ha podido registrar el cobro.'} El recibo está en «Quién me debe»: márcalo cobrado desde allí.`,
+        error: `${d?.error ?? 'No se ha podido registrar el cobro.'} El recibo está en «Quién me debe»: marcalo cobrado desde allí.`,
       };
     }
     // Se apunta una vez, y solo si pasó algo ahora:
@@ -4736,7 +4736,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     // dinero entró y ella se quedaría sin su bono o su mes.
     if (d.renovacionFallida) return { ok: false, cobroRegistrado: true, error: MENSAJE_COBRADO_SIN_RENOVAR };
     if (!d.selladoOk) {
-      return { ok: false, cobroRegistrado: true, error: 'Cobrado. La factura ha quedado pendiente: revisa el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.' };
+      return { ok: false, cobroRegistrado: true, error: 'Cobrado. La factura ha quedado pendiente: revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.' };
     }
     return { ok: true };
   }
@@ -4784,7 +4784,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     const unicos = [...new Set(ids)];
     const propios = unicos.filter(id => !enVuelo.has(id));
     const desenlaces: DesenlaceCobroManual[] = unicos.filter(id => enVuelo.has(id)).map(reciboId => ({
-      reciboId, resultado: 'sin_confirmar' as const, selladoOk: true, error: 'Este cobro ya se está guardando. Espera a que termine.',
+      reciboId, resultado: 'sin_confirmar' as const, selladoOk: true, error: 'Este cobro ya se está guardando. Esperá a que termine.',
     }));
     propios.forEach(id => enVuelo.add(id));
     try {
@@ -4885,7 +4885,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
         // (el servidor la dejó pendiente y la reintenta). Nunca «no pasó nada».
         : {
             ok: false, cobroRegistrado: true, numeroFactura: d.numeroFactura,
-            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisa el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
+            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
           };
     }
     if (d && esCobroConfirmado(d)) return { ok: true, yaEstaba: true };
@@ -4921,7 +4921,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
         ? { ok: true, numeroFactura: d.numeroFactura }
         : {
             ok: false, cobroRegistrado: true, numeroFactura: d.numeroFactura,
-            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisa el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
+            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
           };
     }
     if (d && esCobroConfirmado(d)) return { ok: true, yaEstaba: true };
@@ -5122,7 +5122,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       if (!res.ok) return { error: data.error ?? 'Error al reservar la cita' };
       return data as { ok: true; inicio: string; fin: string };
     } catch {
-      return { error: 'Error de conexión. Inténtalo de nuevo.' };
+      return { error: 'Error de conexión. Intentalo de nuevo.' };
     } finally {
       cargarPublico(); // re-sincroniza (aparece en "mis citas")
     }
@@ -5710,7 +5710,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
   const umbralOcupado = (umbral: number, id: string | null) =>
     levelDefinitions.some(l => l.activo && l.id !== id && l.umbralCreditos === umbral);
   const textoBajarian = (n: number) =>
-    n < 0 ? 'No se han podido comprobar los créditos de todas tus clientes (aún cargan, o son demasiadas para este editor), y no se baja a nadie de nivel a ciegas. Espera un momento y reintenta; si sigue, avísanos.' : `Con este cambio ${n === 1 ? '1 cliente bajaría' : `${n} clientes bajarían`} de nivel, y lo que ya tienen no se toca. No se ha guardado nada: baja ese umbral o deja ese nivel.`;
+    n < 0 ? 'No se han podido comprobar los créditos de todas tus clientes (aún cargan, o son demasiadas para este editor), y no se baja a nadie de nivel a ciegas. Esperá un momento y reintentá; si sigue, avisanos.' : `Con este cambio ${n === 1 ? '1 cliente bajaría' : `${n} clientes bajarían`} de nivel, y lo que ya tienen no se toca. No se ha guardado nada: baja ese umbral o deja ese nivel.`;
   /** `orden` = posición por umbral (solo presentación): panel y app ordenan por umbral. */
   const ordenDeUmbral = (umbral: number, id: string | null) =>
     levelDefinitions.filter(l => l.activo && l.id !== id && l.umbralCreditos < umbral).length;

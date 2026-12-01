@@ -59,7 +59,7 @@ export function Heroe({ logos }: { logos?: ReactNode }) {
       <div className="wh-heroe-wrap">
         <div className="wh-heroe-texto v5-hero-texto">
           <h1 className="wh-heroe-h1">Software de gestión para estudios de Pilates y yoga{' '}
-            <span className="wh-heroe-promesa v5-hero-promesa">Tu estudio sigue funcionando aunque sueltes el móvil.</span>
+            <span className="wh-heroe-promesa v5-hero-promesa">Tu estudio sigue funcionando aunque sueltes el celular.</span>
           </h1>
           <p className="wh-heroe-lead">
             Las reservas y las cuotas van solas y tus alumnas lo tienen todo en una app con tu nombre.

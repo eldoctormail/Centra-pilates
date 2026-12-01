@@ -266,7 +266,7 @@ export default function FichaClaseInstructoraPage() {
           </section>
         )}
 
-        {!online && <OfflineState cuerpo="Puedes ver la clase, pero avisar al estudio necesita conexión." />}
+        {!online && <OfflineState cuerpo="Podés ver la clase, pero avisar al estudio necesita conexión." />}
       </div>
 
       {(sePuede || listaAbierta) && (
@@ -292,11 +292,11 @@ export default function FichaClaseInstructoraPage() {
         </div>
       )}
 
-      <Sheet open={abierta} onClose={() => { if (!enviando) setAbierta(false); }} label="Avisar de que no puedes dar la clase">
+      <Sheet open={abierta} onClose={() => { if (!enviando) setAbierta(false); }} label="Avisar de que no podés dar la clase">
         <h3 className="t-h2">¿Avisamos al estudio?</h3>
         <p className="t-meta" style={{ marginTop: 4 }}>{clase.tipo} · {cuando}</p>
         <p className="t-small" style={{ marginTop: 12, lineHeight: 1.5 }}>
-          Buscamos quién la cubra. Hasta que se confirme, la clase sigue a tu nombre; si nadie puede, decide el estudio.
+          Buscamos quién la cubra. Hasta que se confirme, la clase sigue a tu nombre; si nadie puede, decidí el estudio.
         </p>
 
         <p id="categoria-baja" className="t-label" style={{ marginTop: 14 }}>Motivo (opcional)</p>

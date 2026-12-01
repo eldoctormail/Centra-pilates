@@ -171,7 +171,7 @@ test('ningún color de marca, en ningún estilo, deja un botón o un enlace ileg
     assert.equal(brand, acentoDe(c, resolverApariencia(crudo)).accent);
     assert.ok(r(d.get('--portal-brand-foreground')!, brand) >= 4.5, `${e.id}/${marca}/${c}: texto sobre botón`);
     for (const fondo of [t.bg, t.surface, t.surface2]) {
-      assert.ok(r(d.get('--portal-brand-texto')!, fondo) >= 4.5, `${e.id}/${marca}/${c}: marca como texto sobre ${fondo}`);
+      assert.ok(r(d.get('--portal-brand-texto')!, fondo) >= 4.5, `${e.id}/${marca}/${c}: marcá como texto sobre ${fondo}`);
     }
     // Lo que la app ya garantiza: sobre un fondo oscuro, el acento se separa del fondo.
     if (e.oscuro) assert.ok(r(brand, t.bg) >= 4.5, `${e.id}/${marca}/${c}: marca sobre fondo oscuro`);

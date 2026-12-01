@@ -69,7 +69,7 @@ export function ResultadoAcceso({
   const datosTexto = { clase: r.clase, otraClase: r.otraClase, plazaFija: r.plazaFija, yaEntroEn: r.yaEntroEn, avisos: r.avisos, claseEmpezada: r.claseEmpezada };
   const explicacion = explicacionAcceso(r.motivo, datosTexto);
   const detalles = detallesAcceso(r.motivo, datosTexto);
-  const titulo = r.motivo === 'VARIAS_CLASES' ? 'Elige la clase' : yaEntro ? 'Ya había entrado' : TITULO_VEREDICTO[r.veredicto];
+  const titulo = r.motivo === 'VARIAS_CLASES' ? 'Elegí la clase' : yaEntro ? 'Ya había entrado' : TITULO_VEREDICTO[r.veredicto];
 
   return (
     <section
@@ -156,9 +156,9 @@ export function ResultadoAcceso({
           <div className="flex flex-col gap-1 text-sm text-muted-foreground">
             {r.asistenciaMarcada && <p>Asistencia registrada.</p>}
             {r.asistenciaAlTerminar && <p>Esta clase no pasa lista: la asistencia se marcará sola al terminar.</p>}
-            {r.errorAsistencia && <p className="text-warning font-semibold">No se ha podido registrar la asistencia: {r.errorAsistencia} Márcala en la lista de la clase.</p>}
+            {r.errorAsistencia && <p className="text-warning font-semibold">No se ha podido registrar la asistencia: {r.errorAsistencia} Marcala en la lista de la clase.</p>}
             {r.puerta === 'abierta' && <p className="inline-flex items-center gap-1.5"><DoorOpen className="size-4" aria-hidden />Puerta abierta</p>}
-            {r.puerta === 'fallo' && <p className="text-warning font-semibold">La puerta no ha respondido. Ábrela a mano.</p>}
+            {r.puerta === 'fallo' && <p className="text-warning font-semibold">La puerta no ha respondido. Abrila a mano.</p>}
           </div>
         )}
 

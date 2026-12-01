@@ -9,31 +9,31 @@ export default function Contenido() {
     <>
       <p>
         En <Link href="/configuracion/apariencia" style={{ color: 'inherit', textDecoration: 'underline' }}>Configuración &gt; Marca &gt; Apariencia de tu app</Link>{' '}
-        eliges cómo se ve la app de tus clientes. A la derecha tienes un móvil con tu app de verdad, con tus clases: cada
-        cambio se ve ahí al momento, y puedes navegar por ella. Tus clientes no ven nada hasta que pulsas «Publicar».
+        elegís cómo se ve la app de tus clientes. A la derecha tenés un celular con tu app de verdad, con tus clases: cada
+        cambio se ve ahí al momento, y podés navegar por ella. Tus clientes no ven nada hasta que tocás «Publicar».
       </p>
 
-      <AyudaPaso numero={1} titulo="Elige un estilo">
+      <AyudaPaso numero={1} titulo="Elegí un estilo">
         Ocho: Crema, Luz, Arena, Rubor, Piedra, Bosque, Niebla y Carbón —este último, de fondo oscuro—. Cambian el
         fondo, las tarjetas y la forma de las esquinas y los botones, y todos se leen bien con cualquier color.
       </AyudaPaso>
-      <AyudaPaso numero={2} titulo="Pon tu color">
-        «Suave» lo lleva a una versión apagada y elegante; «Tal cual» lo deja como es (si es muy claro, lo oscurecemos lo justo para que el texto encima se lea). Decide también si el botón principal va oscuro o en tu color.
+      <AyudaPaso numero={2} titulo="Poné tu color">
+        «Suave» lo lleva a una versión apagada y elegante; «Tal cual» lo deja como es (si es muy claro, lo oscurecemos lo justo para que el texto encima se lea). Decidí también si el botón principal va oscuro o en tu color.
       </AyudaPaso>
-      <AyudaPaso numero={3} titulo="Elige la tipografía">
+      <AyudaPaso numero={3} titulo="Elegí la tipografía">
         Nueve parejas de letra para títulos y texto, pensadas para ir juntas. La de títulos se usa también en los
         botones, los rótulos y las etiquetas, así que la elección se nota en toda la app.
       </AyudaPaso>
-      <AyudaPaso numero={4} titulo="Escribe tu entrada">
-        La primera pantalla, donde entran o se registran: la foto es la de portada y el titular lo escribes tú, en
-        renglones cortos. Si lo dejas vacío se lee el del producto. Se guarda al momento y lo puedes mirar en la
+      <AyudaPaso numero={4} titulo="Escribí tu entrada">
+        La primera pantalla, donde entran o se registran: la foto es la de portada y el titular lo escribís vos, en
+        renglones cortos. Si lo dejás vacío se lee el del producto. Se guarda al momento y lo podés mirar en la
         vista previa, que cambia entre «Inicio» y «Entrada».
       </AyudaPaso>
 
-      <AyudaPaso numero={5} titulo="Sube tu portada">
+      <AyudaPaso numero={5} titulo="Subí tu portada">
         La foto grande del inicio y de la pantalla de entrada, y qué parte de ella se ve. Las fotos se guardan al subirlas, sin esperar a «Publicar».
       </AyudaPaso>
-      <AyudaPaso numero={6} titulo="Publica">
+      <AyudaPaso numero={6} titulo="Publicá">
         Si no te convence, «Descartar» vuelve a lo que tenías.
       </AyudaPaso>
 

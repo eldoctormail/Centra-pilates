@@ -29,7 +29,7 @@ test('el cuerpo: la APP de sus clientes (no la página de reservas), un solo bot
   assert.match(html, /href="https:\/\/www\.example\.com\/portal\/estudio-alba-pilates"/);
   assert.doesNotMatch(html, /\/reservar\//, 'el enlace por defecto es la app; /reservar es para su web');
   assert.doesNotMatch(html, /página de reservas/);
-  assert.match(html, /Todavía está vacía\. En cuanto crees tu primera clase, tus clientes podrán entrar con su email y reservar desde el móvil, sin descargarse nada\./);
+  assert.match(html, /Todavía está vacía\. En cuanto crees tu primera clase, tus clientes podrán entrar con su email y reservar desde el celular, sin descargarse nada\./);
   assert.match(html, /Crear mi primera clase<\/a>/);
   assert.equal((html.match(/mso-padding-alt/g) ?? []).length, 1, 'un correo, una llamada a la acción');
   assert.match(html, /Primeros pasos · 1 de 5/);
@@ -70,20 +70,20 @@ const PUBLICADA = {
 
 test('correo 4: asunto, vista previa y cuerpo de la maqueta, con el QR en PNG y un solo botón', () => {
   const c = correoRecibirReservas(PUBLICADA);
-  assert.equal(c.asunto, 'Ya puedes recibir reservas en Estudio Alba Pilates');
+  assert.equal(c.asunto, 'Ya podés recibir reservas en Estudio Alba Pilates');
   assert.equal(c.preheader, 'Tu enlace y tu QR, para tenerlos a mano.');
   const { html } = c;
   assert.ok(html.includes(c.preheader));
-  assert.match(html, />Ya puedes recibir reservas</);
-  assert.match(html, /Tu clase <b>Reformer para principiantes<\/b> está publicada \(lunes 26 a las 18:30, cada semana\)\. Copia este enlace y mándalo:/);
+  assert.match(html, />Ya podés recibir reservas</);
+  assert.match(html, /Tu clase <b>Reformer para principiantes<\/b> está publicada \(lunes 26 a las 18:30, cada semana\)\. Copiá este enlace y mandalo:/);
   assert.match(html, /href="https:\/\/www\.example\.com\/portal\/estudio-alba-pilates"/);
   // El QR es una imagen PNG servida, nunca un SVG (Gmail no lo pinta), y es el de la APP.
   assert.match(html, /<img src="https:\/\/www\.example\.com\/api\/public\/qr-app\/estudio-alba-pilates" width="120" height="120" alt="QR de la app de tus clientes"/);
   assert.doesNotMatch(html, /<svg/);
   assert.doesNotMatch(html, /\/reservar\/|qr-reservas|página de reservas/, 'la página de reservas es para su web: no se reparte');
-  assert.match(html, /<b>Tu QR\.<\/b> Imprímelo y ponlo en recepción: al escanearlo, se abre la app de tus clientes\./);
-  assert.match(html, /Pégalo en tu Instagram o en el grupo de WhatsApp de tus clientes\. Entran con su email, sin descargarse nada\./);
-  assert.match(html, /Si quieres que reserven desde tu propia web, lo preparas en Configuración › Mi app y mi web\./);
+  assert.match(html, /<b>Tu QR\.<\/b> Imprímelo y ponelo en recepción: al escanearlo, se abre la app de tus clientes\./);
+  assert.match(html, /Pegalo en tu Instagram o en el grupo de WhatsApp de tus clientes\. Entran con su email, sin descargarse nada\./);
+  assert.match(html, /Si querés que reserven desde tu propia web, lo preparás en Configuración › Mi app y mi web\./);
   assert.match(html, /Abrir mi app<\/a>/);
   assert.equal((html.match(/mso-padding-alt/g) ?? []).length, 1, 'un correo, una llamada a la acción');
   assert.match(html, /te responde una persona/);
@@ -94,7 +94,7 @@ test('correo 4: lo que escribió una persona se escapa', () => {
   const { html, asunto } = correoRecibirReservas({ ...PUBLICADA, claseNombre: '<script>x</script>', estudioNombre: 'A & B' });
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;x&lt;\/script&gt;/);
-  assert.equal(asunto, 'Ya puedes recibir reservas en A & B', 'el asunto va en texto, no en HTML');
+  assert.equal(asunto, 'Ya podés recibir reservas en A & B', 'el asunto va en texto, no en HTML');
 });
 
 // ── Correo 3: «Tu primera clase en Centra, en 5 minutos» (PR-5) ────────────
@@ -112,16 +112,16 @@ test('correo 3 sin clase: asunto, vista previa y cuerpo de la maqueta, y un solo
   assert.equal(c.preheader, 'Es lo único que le falta a Estudio Alba Pilates para recibir reservas.');
   assert.match(c.html, /Te falta un paso, Lucía/);
   assert.match(c.html, /A <b>Estudio Alba Pilates<\/b> le falta una cosa para recibir reservas: tu primera clase\./);
-  assert.match(c.html, /Está preparada con valores de ejemplo: Reformer, 55 minutos y 8 lugares\. Tú eliges el día y la hora, pones el precio y la publicas\./);
+  assert.match(c.html, /Está preparada con valores de ejemplo: Reformer, 55 minutos y 8 lugares\. Vos elegís el día y la hora, ponés el precio y la publicás\./);
   assert.match(c.html, /href="https:\/\/www\.example\.com\/calendario\?primera=1"/);
   assert.equal((c.html.match(/Crear mi primera clase<\/a>/g) ?? []).length, 1);
-  assert.match(c.html, /¿Te atascas en algo\?/);
+  assert.match(c.html, /¿Te atascás en algo\?/);
   assert.match(c.html, /Es el único recordatorio que te mandamos sobre esto\./);
   assert.match(c.html, /https:\/\/wa\.me\//);
 });
 
 test('correo 3 con clase que aún no se puede reservar: no le dice «crea tu primera clase» (D7)', () => {
-  const aviso = 'Un cliente nuevo todavía no puede reservar desde tu página: pides bono para reservar y, sin Stripe, no puede comprarlo online.';
+  const aviso = 'Un cliente nuevo todavía no puede reservar desde tu página: pedís bono para reservar y, sin Stripe, no puede comprarlo online.';
   const c = correoPrimeraClase({ ...SIN_CLASE, variante: { tipo: 'no_reservable', aviso }, urlBoton: 'https://www.example.com/configuracion?tab=conexiones#integracion-stripe' });
   assert.equal(c.asunto, 'Tus clientes todavía no pueden reservar en Estudio Alba Pilates');
   assert.match(c.html, /que un cliente nuevo pueda reservar tu clase/);

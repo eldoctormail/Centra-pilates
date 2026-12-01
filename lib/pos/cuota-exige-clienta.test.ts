@@ -17,6 +17,6 @@ test('un bono o una clase suelta sin cliente SÍ (quedan «por asignar», a prop
   assert.equal(cuotaSinClienta([], null), false);
 });
 
-test('un plan cuyo tipo no se conoce no bloquea: decide el servidor, que sí lo lee', () => {
+test('un plan cuyo tipo no se conoce no bloquea: decidí el servidor, que sí lo lee', () => {
   assert.equal(cuotaSinClienta([undefined, null], null), false);
 });

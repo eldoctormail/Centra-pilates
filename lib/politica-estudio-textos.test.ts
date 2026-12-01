@@ -19,9 +19,9 @@ test('de fábrica: lo que hace hoy un estudio que no ha tocado nada', () => {
   assert.deepEqual(textos(FABRICA), [
     'Si cancela con más de 12 h de antelación, recupera la sesión.',
     'Si cancela con menos de 12 h, no recupera la sesión.',
-    'Si se cancela una clase entera —la cancelas tú, por el mínimo o por un cierre—, devuelve la sesión.',
+    'Si se cancela una clase entera —la cancelás vos, por el mínimo o por un cierre—, devuelve la sesión.',
     'Si se libera un lugar, se la da al momento a la primera de la lista de espera.',
-    'Si una clase cambia de instructora, se mueve o se cancela en Sustituciones, avisa a sus clientes por email y en su app.',
+    'Si una clase cambia de instructora, se mueve o se cancela en Sustituciones, avisá a sus clientes por email y en su app.',
   ]);
 });
 
@@ -74,7 +74,7 @@ test('lista de espera: permitida × plazo de aceptación', () => {
     for (const plazo of [0, -5, 15, 60, 90]) {
       const f = frase({ ...FABRICA, permiteListaEspera: permite, listaEsperaPlazoAceptacionMinutos: plazo }, 'plaza-liberada')!;
       if (!permite) {
-        assert.equal(f.texto, 'Con la clase llena, nadie más puede apuntarse a la lista de espera.');
+        assert.equal(f.texto, 'Con la clase llena, nadie más puede anotarse a la lista de espera.');
         assert.deepEqual(f.respaldo, ['permiteListaEspera']);
       } else if (plazo <= 0) {
         assert.equal(f.texto, 'Si se libera un lugar, se la da al momento a la primera de la lista de espera.');
@@ -88,7 +88,7 @@ test('lista de espera: permitida × plazo de aceptación', () => {
 });
 
 test('aviso a los clientes: encendido, apagado y sin leer', () => {
-  assert.match(frase({ ...FABRICA, avisarAlumnas: true }, 'cambia-la-clase')!.texto, /avisa a sus clientes por email y en su app/);
+  assert.match(frase({ ...FABRICA, avisarAlumnas: true }, 'cambia-la-clase')!.texto, /avisá a sus clientes por email y en su app/);
   assert.match(frase({ ...FABRICA, avisarAlumnas: false }, 'cambia-la-clase')!.texto, /no avisa a sus clientes/);
   // Sin el valor no se afirma nada: ni «avisa» ni «no avisa».
   assert.equal(frase({ ...FABRICA, avisarAlumnas: null }, 'cambia-la-clase'), undefined);

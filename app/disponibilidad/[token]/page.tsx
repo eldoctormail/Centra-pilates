@@ -20,25 +20,25 @@ export default async function DisponibilidadPage({
   const claim = verificarTokenInstructora(token, 'disponibilidad');
 
   if (!claim) {
-    return <Aviso titulo="Enlace no válido o caducado" texto="Pide a tu estudio que te envíe un enlace nuevo." />;
+    return <Aviso titulo="Enlace no válido o caducado" texto="Pedí a tu estudio que te envíe un enlace nuevo." />;
   }
 
   const admin = getSupabaseAdmin();
   if (!admin) {
-    return <Aviso titulo="No disponible ahora mismo" texto="Inténtalo de nuevo en unos minutos." />;
+    return <Aviso titulo="No disponible ahora mismo" texto="Intentalo de nuevo en unos minutos." />;
   }
 
   // Se generó un enlace nuevo para esta instructora → este ha quedado revocado
   // (migración 0057). Mismo mensaje que caducado: no hace falta distinguirlos.
   if (await enlaceRevocado(admin, claim.instructorId, 'disponibilidad', token)) {
-    return <Aviso titulo="Enlace no válido o caducado" texto="Pide a tu estudio que te envíe un enlace nuevo." />;
+    return <Aviso titulo="Enlace no válido o caducado" texto="Pedí a tu estudio que te envíe un enlace nuevo." />;
   }
 
   const { data: instructora } = await admin
     .from('instructores').select('nombre, studio_id')
     .eq('id', claim.instructorId).eq('studio_id', claim.studioId).maybeSingle();
   if (!instructora) {
-    return <Aviso titulo="Enlace no válido" texto="No encontramos tu ficha. Pide a tu estudio un enlace nuevo." />;
+    return <Aviso titulo="Enlace no válido" texto="No encontramos tu ficha. Pedí a tu estudio un enlace nuevo." />;
   }
 
   const { data: estudio } = await admin

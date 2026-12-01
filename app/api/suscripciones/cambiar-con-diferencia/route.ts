@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     .eq('id', suscripcionActualId).eq('studio_id', studioId).maybeSingle();
   if (errCuota) {
     Sentry.captureException(new Error(`[cambiar-con-diferencia] cuota: ${errCuota.message}`), { tags: { area: 'cobros' } });
-    return NextResponse.json({ error: 'No se ha podido leer la cuota. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido leer la cuota. Intentalo otra vez.' }, { status: 500 });
   }
 
   const idsPlanes = [planNuevoId, ...(cuota?.plan_id ? [cuota.plan_id as string] : [])];
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
   ]);
   if (errPlanes || errRecibos) {
     Sentry.captureException(new Error(`[cambiar-con-diferencia] lectura: ${(errPlanes ?? errRecibos)?.message}`), { tags: { area: 'cobros' } });
-    return NextResponse.json({ error: 'No se ha podido comprobar el plan. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido comprobar el plan. Intentalo otra vez.' }, { status: 500 });
   }
   const plan = (id: string | null | undefined) => {
     const p = (planes ?? []).find(x => x.id === id);
@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
     const regla = errRpc.code === 'P0001' || errRpc.code === 'P0002';
     if (!regla) Sentry.captureException(new Error(`[cambiar-con-diferencia] ${errRpc.message}`), { tags: { area: 'cobros' }, extra: { studioId, suscripcionActualId } });
     return NextResponse.json(
-      { error: regla ? 'La cuota ha cambiado mientras tanto. Recarga la ficha y vuelve a intentarlo.' : 'No se ha podido cambiar el plan: no se ha tocado nada. Inténtalo otra vez.' },
+      { error: regla ? 'La cuota ha cambiado mientras tanto. Recargá la ficha y volvé a intentarlo.' : 'No se ha podido cambiar el plan: no se ha tocado nada. Intentalo otra vez.' },
       { status: regla ? 409 : 500 },
     );
   }

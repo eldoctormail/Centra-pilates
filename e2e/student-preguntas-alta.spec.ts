@@ -16,7 +16,7 @@ const SIN = `/portal/${SLUG}`;
 
 const OBJETIVO = { id: 'cp-objetivo', etiqueta: '¿Cuál es tu objetivo?', tipo: 'seleccion', opciones: ['Fuerza', 'Flexibilidad', 'Rehabilitación'], requerido: true };
 const COMO = { id: 'cp-como', etiqueta: '¿Cómo nos conociste?', tipo: 'texto', opciones: [], requerido: false };
-const PRACTICO = { id: 'cp-practico', etiqueta: '¿Has practicado Pilates antes?', tipo: 'booleano', opciones: [], requerido: true };
+const PRACTICO = { id: 'cp-practico', etiqueta: '¿Practicaste Pilates antes?', tipo: 'booleano', opciones: [], requerido: true };
 const PREGUNTAS = [OBJETIVO, COMO, PRACTICO];
 
 const estado = (pendientes: string[], respuestas: Record<string, unknown> = {}) =>
@@ -112,7 +112,7 @@ test.describe('Student PWA · preguntas del estudio antes de empezar', () => {
 
   test('si el servidor dice que no, se queda en las preguntas y enseña por qué', async ({ page }) => {
     const { envios } = await montar(page, {
-      post: { status: 400, body: { error: 'Revisa las respuestas marcadas.', errores: { 'cp-objetivo': 'Elige una de las opciones.' } } },
+      post: { status: 400, body: { error: 'Revisá las respuestas marcadas.', errores: { 'cp-objetivo': 'Elegí una de las opciones.' } } },
     });
     await page.goto(CON);
     const form = page.getByTestId('preguntas-alta');
@@ -120,8 +120,8 @@ test.describe('Student PWA · preguntas del estudio antes de empezar', () => {
     await form.getByRole('button', { name: 'Sí', exact: true }).click();
     await form.getByRole('button', { name: 'Guardar y continuar' }).click();
 
-    await expect(form.getByText('Elige una de las opciones.')).toBeVisible({ timeout: 30_000 });
-    await expect(form.getByText('Revisa las respuestas marcadas.')).toBeVisible();
+    await expect(form.getByText('Elegí una de las opciones.')).toBeVisible({ timeout: 30_000 });
+    await expect(form.getByText('Revisá las respuestas marcadas.')).toBeVisible();
     expect(envios.length).toBeGreaterThan(0);
     await expect(home(page)).toHaveCount(0);
   });
@@ -130,7 +130,7 @@ test.describe('Student PWA · preguntas del estudio antes de empezar', () => {
     await montar(page, { get: estado(['cp-practico'], { 'cp-objetivo': 'Fuerza', 'cp-como': null }) });
     await page.goto(CON);
     const form = page.getByTestId('preguntas-alta');
-    await expect(form.getByText('¿Has practicado Pilates antes?')).toBeVisible({ timeout: 30_000 });
+    await expect(form.getByText('¿Practicaste Pilates antes?')).toBeVisible({ timeout: 30_000 });
     await expect(form.getByText('¿Cuál es tu objetivo?')).toHaveCount(0);
     await expect(form.getByText('¿Cómo nos conociste?')).toHaveCount(0);
   });
@@ -184,7 +184,7 @@ test.describe('Student PWA · preguntas del estudio que se encienden con la app 
     await page.route('**/api/public/reserva', (r) => {
       if (r.request().method() !== 'POST') return r.continue();
       reservas++;
-      return r.fulfill(json({ error: 'Antes de reservar tienes que contestar unas preguntas del estudio.', codigo: 'faltan-preguntas' }, 409));
+      return r.fulfill(json({ error: 'Antes de reservar tenés que contestar unas preguntas del estudio.', codigo: 'faltan-preguntas' }, 409));
     });
 
     // Slug con el interruptor APAGADO: la app no ha preguntado nada al entrar.

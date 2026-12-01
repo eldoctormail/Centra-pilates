@@ -59,9 +59,9 @@ test('el mensaje dice el total de verdad y por qué, sin decir nunca «no se ha 
 
 test('con el TPV del banco, si sube se cobra SOLO la diferencia; si baja, se devuelve', () => {
   const sube = mensajeTotalNoCoincide({ esperado: 130, total: 145, matricula: 15 }, 'TARJETA');
-  assert.match(sube, /cobra solo los 15,00 € que faltan/);
+  assert.match(sube, /cobrá solo los 15,00 € que faltan/);
   assert.match(sube, /no el total otra vez/);
-  assert.match(sube, /confirma 145,00 €/);
+  assert.match(sube, /confirmá 145,00 €/);
   const baja = mensajeTotalNoCoincide({ esperado: 145, total: 130, matricula: 0 }, 'TARJETA');
   assert.match(baja, /devuelve 15,00 €/);
   assert.doesNotMatch(baja, /que faltan/, 'si el total baja, no se manda cobrar de más');
@@ -70,7 +70,7 @@ test('con el TPV del banco, si sube se cobra SOLO la diferencia; si baja, se dev
 });
 
 test('con la transferencia, igual: se pide solo lo que falta, o se devuelve lo de más', () => {
-  assert.match(mensajeTotalNoCoincide({ esperado: 130, total: 145, matricula: 15 }, 'TRANSFERENCIA'), /pide solo los 15,00 € que faltan/);
+  assert.match(mensajeTotalNoCoincide({ esperado: 130, total: 145, matricula: 15 }, 'TRANSFERENCIA'), /pedí solo los 15,00 € que faltan/);
   assert.match(mensajeTotalNoCoincide({ esperado: 145, total: 130, matricula: 0 }, 'TRANSFERENCIA'), /devuelve 15,00 €/);
 });
 

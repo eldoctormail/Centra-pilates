@@ -249,10 +249,10 @@ async function enviarAccion(id: string, accion: AccionRecomendacion, cuerpo?: Re
       ok: false,
       error: typeof respuesta?.error === 'string' && respuesta.error
         ? respuesta.error
-        : `No se ha podido completar (error ${res.status}). Vuelve a intentarlo.`,
+        : `No se ha podido completar (error ${res.status}). Volvé a intentarlo.`,
     };
   } catch {
-    return { ok: false, error: 'No se ha podido conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.' };
+    return { ok: false, error: 'No se ha podido conectar con el servidor. Comprobá tu conexión y volvé a intentarlo.' };
   }
 }
 
@@ -294,7 +294,7 @@ export function useDecisiones({ seguirCobros = false, seguirAnalisis = false }: 
       // es la pantalla desde la que se decide el día.
       const cuerpo = await res.json().catch(() => null);
       if (!cuerpo || !Array.isArray(cuerpo.prioridades) || !Array.isArray(cuerpo.masSituaciones)) {
-        setError('La respuesta del servidor llegó incompleta. Vuelve a intentarlo.');
+        setError('La respuesta del servidor llegó incompleta. Volvé a intentarlo.');
         setData(null);
         return;
       }
@@ -451,7 +451,7 @@ export function useDecisiones({ seguirCobros = false, seguirAnalisis = false }: 
       const d = await res.json().catch(() => null);
       return { ok: false, esError: true, mensaje: typeof d?.error === 'string' && d.error ? d.error : 'No se pudo lanzar el análisis' };
     } catch {
-      return { ok: false, esError: true, mensaje: 'No se ha podido conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.' };
+      return { ok: false, esError: true, mensaje: 'No se ha podido conectar con el servidor. Comprobá tu conexión y volvé a intentarlo.' };
     }
   }, []);
 

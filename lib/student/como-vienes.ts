@@ -123,7 +123,7 @@ export function comoVienes({ clase, bonos, disp, reservas, yaNoSeReserva, planes
       };
     }
     if (sinBono.caso === 'PAGA_EN_ESTUDIO') {
-      return { caso: 'sin-nada', titulo: `Pagas ${euros(sinBono.importe)} en el estudio`, detalle: 'El día de la clase', tono: 'coste' };
+      return { caso: 'sin-nada', titulo: `Pagás ${euros(sinBono.importe)} en el estudio`, detalle: 'El día de la clase', tono: 'coste' };
     }
     // PIDE_BONO_EN_ESTUDIO. Con sus palabras, no con la nota de la hoja (`notaSinBono`): la llevaba de detalle y, con la
     // hoja abierta, la misma frase salía dos veces (lo destapó la fixture con «exigir plan», como en producción).

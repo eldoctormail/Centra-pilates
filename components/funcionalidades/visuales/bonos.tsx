@@ -105,7 +105,7 @@ export function AjustesDelPlan() {
         {[
           ['Precio y tipo', 'Mensual, bono de N sesiones o clase suelta'],
           ['Caducidad', 'A los N días de la compra, o sin caducidad'],
-          ['Tope semanal', 'Máximo de sesiones por semana, si lo quieres'],
+          ['Tope semanal', 'Máximo de sesiones por semana, si lo querés'],
           ['Tipos de clase que cubre', 'Un «Bono 10 Reformer» que no sirve para Mat'],
           ['Congelación', 'Pausa que empuja la fecha de fin en vez de comérsela'],
         ].map(([t, d]) => (

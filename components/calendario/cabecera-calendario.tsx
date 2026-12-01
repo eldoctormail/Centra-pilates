@@ -29,7 +29,7 @@ export type VistaCalendario = 'dia' | 'semana' | 'horario';
 const VISTAS: { id: VistaCalendario; texto: string; titulo: string }[] = [
   { id: 'dia', texto: 'Día', titulo: 'Un día, sala por sala, a su hora' },
   { id: 'semana', texto: 'Semana', titulo: 'La semana entera, por franjas' },
-  { id: 'horario', texto: 'Horario', titulo: 'Las clases que se repiten: hasta cuándo van, quién viene fija y las clases fijas que ofreces' },
+  { id: 'horario', texto: 'Horario', titulo: 'Las clases que se repiten: hasta cuándo van, quién viene fija y las clases fijas que ofrecés' },
 ];
 
 function Herramienta({ icono: Icono, texto, compacta, activa, href, onClick, titulo }: {

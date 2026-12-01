@@ -132,7 +132,7 @@ test('días → las siete filas de studio_horario (0 = domingo), cerrado sin hor
   assert.deepEqual(soloX.filter(f => f.abierto).map(f => f.diaSemana), [3]);
   assert.equal(DIAS_ALTA[2].letra, 'X');
   assert.deepEqual(erroresCuando('mananas', { apertura: '', cierre: '' }, [false, false, false, false, false, false, false]), {
-    dias: 'Elige al menos un día.',
+    dias: 'Elegí al menos un día.',
   });
 });
 

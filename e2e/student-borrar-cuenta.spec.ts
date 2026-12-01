@@ -10,7 +10,7 @@ import { SLUG, sembrarSociaCompleta } from './socia-completa';
 // sale. «Cambiar de estudio» solo existe dentro de la app de iOS.
 
 const base = `/portal/${SLUG}`;
-const ETIQUETA = 'Escribe BORRAR para confirmar';
+const ETIQUETA = 'Escribí BORRAR para confirmar';
 const CLAVE_ULTIMO = 'tentare-app-ultimo-estudio';
 
 type Respuesta = { status: number; body: unknown };
@@ -56,8 +56,8 @@ test.describe('Student PWA · borrar mi cuenta de Centra', () => {
   test('sin BORRAR no sale nada; el servidor dice que no (409 y 500) y NO dice «borrada»', async ({ page }) => {
     const and = await sembrarSociaCompleta(page);
     const posts = await mockBorrar(page, [
-      { status: 409, body: { error: 'Esta cuenta también es del equipo de un estudio. Pide al estudio que te elimine del equipo y después podrás borrarla desde aquí.', codigo: 'equipo' } },
-      { status: 500, body: { error: 'No hemos podido borrar tu cuenta. Inténtalo de nuevo en unos minutos.' } },
+      { status: 409, body: { error: 'Esta cuenta también es del equipo de un estudio. Pedí al estudio que te elimine del equipo y después podrás borrarla desde acá.', codigo: 'equipo' } },
+      { status: 500, body: { error: 'No hemos podido borrar tu cuenta. Intentalo de nuevo en unos minutos.' } },
     ]);
 
     const hoja = await abrirHoja(page);
@@ -117,7 +117,7 @@ test.describe('Student PWA · borrar mi cuenta de Centra', () => {
     expect([...new Set(and.sinMockear())], 'andamiaje incompleto').toEqual([]);
   });
 
-  test('borrada de verdad (web): cierra la sesión, olvida el último estudio y va al acceso del estudio', async ({ page }) => {
+  test('borrada de verdad (web): cerrá la sesión, olvida el último estudio y va al acceso del estudio', async ({ page }) => {
     const and = await sembrarSociaCompleta(page);
     const sesionAlSalir = await vigilarSalida(page);
     const posts = await mockBorrar(page, [{ status: 200, body: { borrada: true } }]);
@@ -184,7 +184,7 @@ test.describe('App de iOS · cambiar de estudio y borrar la cuenta', () => {
     expect([...new Set(and.sinMockear())], 'andamiaje incompleto').toEqual([]);
   });
 
-  test('borrada de verdad en la app: vuelve a la entrada de Centra', async ({ page }) => {
+  test('borrada de verdad en la app: volvé a la entrada de Centra', async ({ page }) => {
     await sembrarSociaCompleta(page);
     const sesionAlSalir = await vigilarSalida(page);
     await comoAppNativa(page);

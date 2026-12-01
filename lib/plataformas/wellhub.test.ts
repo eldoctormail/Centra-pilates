@@ -208,7 +208,7 @@ test('desenlace de una llamada que cambia algo: se decide con su respuesta, no c
   for (const st of [0, 401, 403, 408, 429, 500, 502, 503]) assert.equal(desenlaceWellhub(st), 'sin-saber', String(st));
 });
 
-test('qué le falta saber a Wellhub de cada reserva, según cómo está aquí y lo que ya se le dijo allí', () => {
+test('qué le falta saber a Wellhub de cada reserva, según cómo está acá y lo que ya se le dijo allí', () => {
   const T = Date.parse('2026-10-07T10:00:00Z');
   const a = (estado: string, estadoExterno: string | null, haceMs = 0) =>
     accionReservaWellhub({ estado, estadoExterno, estadoExternoEn: new Date(T - haceMs).toISOString() }, T);

@@ -40,14 +40,14 @@ test('con clases, bono y una recuperación: las tres cifras, cada una a su sitio
   });
   const tarjeta = page.getByTestId('tarjeta-socia');
   await expect(tarjeta).toBeVisible({ timeout: 45_000 });
-  await expect(tarjeta).toContainText(/3\s*clases contigo/);
+  await expect(tarjeta).toContainText(/3\s*clases con vos/);
   // Cada cifra dice DE QUÉ es (6-oct-2026): «5 · te quedan» no decía si eran sesiones, clases o días.
   await expect(tarjeta.getByRole('link', { name: '5 sesiones de tu bono, hasta 31 dic' })).toHaveAttribute('href', `/portal/${SLUG}/bonos`);
   await expect(tarjeta).toContainText(/5\s*sesiones de tu bono · hasta 31 dic/);
   await expect(tarjeta.getByRole('link', { name: '1 clase por recuperar' })).toHaveAttribute('href', `/portal/${SLUG}/bonos`);
   await expect(tarjeta.getByText(/^te quedan?/)).toHaveCount(0);
   // Las clases no llevan a ninguna parte (el Historial aún no las enseña todas).
-  await expect(tarjeta.getByRole('link', { name: /clases contigo/ })).toHaveCount(0);
+  await expect(tarjeta.getByRole('link', { name: /clases con vos/ })).toHaveCount(0);
   expect(pedidas()).toBeGreaterThan(0);
   expect(a.sinMockear()).toEqual([]);
 });
@@ -69,16 +69,16 @@ test('con cuota: la cifra dice lo mismo que «Lo tuyo» de la cuota, y las recup
   expect(a.sinMockear()).toEqual([]);
 });
 
-test('recién llegada: «Aún no has venido a ninguna clase»; la misma con alta de 2019, no', async ({ page }) => {
+test('recién llegada: «Aún no viniste a ninguna clase»; la misma con alta de 2019, no', async ({ page }) => {
   const nueva = await montar(page, { bono: null });
-  await expect(page.getByTestId('tarjeta-socia')).toContainText('Aún no has venido a ninguna clase.', { timeout: 45_000 });
+  await expect(page.getByTestId('tarjeta-socia')).toContainText('Aún no viniste a ninguna clase.', { timeout: 45_000 });
   await expect(page.getByTestId('tarjeta-socia').getByRole('link')).toHaveAttribute('href', `/portal/${SLUG}/reservar`);
   expect(nueva.pedidas()).toBeGreaterThan(0);
 
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   const antigua = await montar(page, { bono: null, payload: (f) => { (socia(f).socio as Record<string, unknown>).fechaAlta = '2019-03-04'; } });
-  await expect(page.getByTestId('tarjeta-socia')).toContainText('Reserva tu próxima clase', { timeout: 45_000 });
-  await expect(page.getByText('Aún no has venido')).toHaveCount(0);
+  await expect(page.getByTestId('tarjeta-socia')).toContainText('Reservá tu próxima clase', { timeout: 45_000 });
+  await expect(page.getByText('Aún no viniste')).toHaveCount(0);
   expect(antigua.pedidas()).toBeGreaterThan(0);
 });
 
@@ -120,6 +120,6 @@ test('studio-data falla: ni cifras ni frases de ausencia, y las filas siguen', a
   await expect.poll(pedidas).toBeGreaterThan(0);
   await expect(page.getByTestId('tarjeta-socia-cargando')).toHaveCount(0, { timeout: 45_000 });
   await expect(page.getByTestId('tarjeta-socia')).toHaveCount(0);
-  await expect(page.getByText(/clases contigo|Aún no has venido|sesiones? de tu bono|por recuperar/)).toHaveCount(0);
+  await expect(page.getByText(/clases con vos|Aún no viniste|sesiones? de tu bono|por recuperar/)).toHaveCount(0);
   await expect(page.getByRole('main').getByRole('link', { name: 'Seguridad' })).toBeVisible();
 });

@@ -145,19 +145,19 @@ export function importeDeClaseSuelta(precioPuntualSesion: number | null | undefi
 export function motivoSinClaseSuelta(
   planes: readonly PlanTarifa[], tipoClaseId: string | null, precioPuntualSesion: number | null | undefined,
 ): { texto: string; aPaquetes: boolean } {
-  if (precioPuntualSesion === 0) return { texto: 'Esta clase es gratuita: apúntala como cortesía.', aPaquetes: false };
+  if (precioPuntualSesion === 0) return { texto: 'Esta clase es gratuita: anotala como cortesía.', aPaquetes: false };
   const aMedias = planes.find(p => p.tipo === 'PUNTUAL' && p.esPrueba !== true && p.sesiones === 1
     && planCubreTipoClase(p, tipoClaseId) && (p.activo === false || !(Number(p.precio) > 0)));
   if (aMedias) {
     const sinPrecio = !(Number(aMedias.precio) > 0);
     const apagada = aMedias.activo === false;
-    const falta = sinPrecio && apagada ? 'no tiene precio y está desactivada: ponle precio y actívala'
-      : sinPrecio ? 'no tiene precio: pónselo' : 'está desactivada: actívala';
+    const falta = sinPrecio && apagada ? 'no tiene precio y está desactivada: ponele precio y activala'
+      : sinPrecio ? 'no tiene precio: ponéselo' : 'está desactivada: activala';
     return { texto: `Tu tarifa «${aMedias.nombre}» ${falta}`, aPaquetes: true };
   }
   return planDeClaseSuelta(planes, null)
-    ? { texto: 'Tu tarifa de clase suelta no vale para este tipo de clase: añádeselo', aPaquetes: true }
-    : { texto: 'Para cobrarle la clase suelta desde aquí, crea tu tarifa «Clase suelta» (una sesión)', aPaquetes: true };
+    ? { texto: 'Tu tarifa de clase suelta no vale para este tipo de clase: agregáselo', aPaquetes: true }
+    : { texto: 'Para cobrarle la clase suelta desde acá, creá tu tarifa «Clase suelta» (una sesión)', aPaquetes: true };
 }
 
 const FORMATO_DIA = new Intl.DateTimeFormat(LOCALE, { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ_ESTUDIO });
@@ -215,8 +215,8 @@ export function avisoDeVentaSuelta(
   }
   if (desenlace === 'sin-gastar') {
     return anulacion === 'anulada'
-      ? 'no se ha podido apuntar su clase suelta. Cóbrasela desde Cobros con «Nuevo cobro».'
-      : 'su clase suelta no ha quedado bien apuntada: mira su ficha y «Quién me debe» antes de cobrarle.';
+      ? 'no se ha podido anotar su clase suelta. Cobrásela desde Cobros con «Nuevo cobro».'
+      : 'su clase suelta no ha quedado bien anotada: mira su ficha y «Quién me debe» antes de cobrarle.';
   }
   if (anulacion === 'anulada') return null;
   return anulacion === 'fallo'
@@ -263,13 +263,13 @@ export function avisoClaseSueltaAlQuitar(p: {
   const debe = importeAdeudado(recibo);
   const conPolitica = !!recibo.suscripcionId && recibo.suscripcionId === idSuscripcionDeClaseSuelta(p.reservaId);
   if (!conPolitica) {
-    if (pagado > 0) return `Pagó ${formatEuro(pagado)} por esta clase: si se lo devuelves, márcalo en Cobros`;
-    return debe > 0 ? `Tenía ${formatEuro(debe)} pendientes por esta clase: si ya no se los cobras, elimina el recibo en Cobros` : null;
+    if (pagado > 0) return `Pagó ${formatEuro(pagado)} por esta clase: si se lo devolvés, marcalo en Cobros`;
+    return debe > 0 ? `Tenía ${formatEuro(debe)} pendientes por esta clase: si ya no se los cobrás, eliminá el recibo en Cobros` : null;
   }
   if (p.bonoDevuelto) {
     if (debe > 0) return `Recupera su clase suelta para otro día, y sigue debiendo ${formatEuro(debe)}`;
     return pagado > 0
-      ? 'Recupera su clase suelta para otro día. Si prefieres devolverle el dinero, márcalo en Cobros y quítale la clase suelta en su ficha'
+      ? 'Recupera su clase suelta para otro día. Si preferís devolverle el dinero, marcalo en Cobros y quitale la clase suelta en su ficha'
       : 'Recupera su clase suelta para otro día';
   }
   if (p.tardia) {
@@ -442,13 +442,13 @@ export function puedeAnularSueltaPorCuota(p: {
     return { ok: false, motivo: 'NO_PENDIENTE', error: 'Esa clase suelta ya no está pendiente: si la pagó, devolver el dinero se marca en Cobros.' };
   }
   if (p.recibo.stripe_payment_intent_id || p.recibo.checkout_session_id || p.recibo.cobro_mostrador_pi || p.recibo.cobro_off_session_clave) {
-    return { ok: false, motivo: 'COBRO_EN_MARCHA', error: 'Esa clase suelta tiene un cobro en marcha: espera a que termine y revísala en Cobros.' };
+    return { ok: false, motivo: 'COBRO_EN_MARCHA', error: 'Esa clase suelta tiene un cobro en marcha: esperá a que termine y revisala en Cobros.' };
   }
   if (p.tieneFactura) {
     return { ok: false, motivo: 'TIENE_FACTURA', error: 'Esa clase suelta ya tiene factura: anularla es una rectificativa, desde Cobros.' };
   }
   if (!p.reserva || p.reserva.socio_id !== p.recibo.socio_id || !RESERVA_VIVA.has(p.reserva.estado) || !p.sesion || p.sesion.cancelada) {
-    return { ok: false, motivo: 'RESERVA_NO_VALE', error: 'La reserva de esa clase suelta ya no está en pie: revísala en Cobros.' };
+    return { ok: false, motivo: 'RESERVA_NO_VALE', error: 'La reserva de esa clase suelta ya no está en pie: revisala en Cobros.' };
   }
   if (!p.cuota) {
     return { ok: false, motivo: 'SIN_CUOTA_QUE_LA_CUBRA', error: 'Su cuota no cubre esa clase (otro día, otro tipo o se pasa de sus clases de esa semana): la clase suelta sigue siendo lo que la paga.' };

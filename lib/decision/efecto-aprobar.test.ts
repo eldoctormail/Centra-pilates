@@ -189,7 +189,7 @@ test('emailConfigurado: sin clave o con el marcador de ejemplo, no', () => {
 // ─── Qué recibos cobra «Cobrar ahora» ────────────────────────────────────────
 test('mismosRecibos: los que vio la propietaria contra los de ahora, como conjunto', () => {
   assert.equal(mismosRecibos(['a', 'b'], ['b', 'a']), true);
-  assert.equal(mismosRecibos(['a', 'b'], ['a', 'b', 'c', 'd', 'e']), false, 'el análisis añadió recibos: no se cobran a ciegas');
+  assert.equal(mismosRecibos(['a', 'b'], ['a', 'b', 'c', 'd', 'e']), false, 'el análisis agregó recibos: no se cobran a ciegas');
   assert.equal(mismosRecibos(['a', 'b', 'c'], ['a', 'b']), false);
   assert.equal(mismosRecibos(undefined, ['a']), false, 'sin decir qué vio, no se cobra');
   assert.equal(mismosRecibos(['a', 1], ['a']), false);
@@ -286,10 +286,10 @@ test('trasDecidir: un cobro cerrado dice lo que pasó de verdad, cobrado o no', 
 test('trasDecidir: cobrado en Stripe sin quedar cobrado el recibo — a revisar, ni éxito ni fallo, y sin mandarla a Cobros', () => {
   const sinPersistir: IntentoCobro = {
     ok: true, status: 'succeeded', importe: 89, aviso: 'COBRADO_SIN_PERSISTIR',
-    error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revísalo manualmente.',
+    error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revisalo manualmente.',
   };
   const t = cerradoCon('FALLIDA', [sinPersistir]);
-  assert.deepEqual(t, { tipo: 'A_REVISAR', texto: 'Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.' });
+  assert.deepEqual(t, { tipo: 'A_REVISAR', texto: 'Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.' });
   assert.equal(TONO_TRAS_DECIDIR[t!.tipo], 'aviso');
   // Aunque otro recibo entrara bien: tampoco se lee como un cobro limpio.
   const mezcla = cerradoCon('FALLIDA', [{ ok: true, status: 'succeeded', importe: 30 }, sinPersistir]);

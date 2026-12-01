@@ -77,14 +77,14 @@ export function EtapasLanzamiento({ onCambio }: { onCambio?: () => void }) {
       });
       if (!res.ok) {
         const j = await res.json().catch(() => null) as { error?: string } | null;
-        setError(j?.error ?? 'No se pudo guardar. Inténtalo de nuevo.');
+        setError(j?.error ?? 'No se pudo guardar. Intentalo de nuevo.');
         return;
       }
       setForm(VACIO);
       setAbierto(false);
       await recargar();
     } catch {
-      setError('Sin conexión. Inténtalo de nuevo.');
+      setError('Sin conexión. Intentalo de nuevo.');
     } finally {
       setGuardando(false);
     }
@@ -102,7 +102,7 @@ export function EtapasLanzamiento({ onCambio }: { onCambio?: () => void }) {
       setBorrando(null);
       await recargar();
     } catch {
-      setError('Sin conexión. Inténtalo de nuevo.');
+      setError('Sin conexión. Intentalo de nuevo.');
     }
   }
 
@@ -116,7 +116,7 @@ export function EtapasLanzamiento({ onCambio }: { onCambio?: () => void }) {
         <p className="text-[12.5px] font-semibold text-foreground">Etapas de lanzamiento</p>
         {!abierto && planes.length > 0 && (
           <button type="button" onClick={() => setAbierto(true)} className="flex items-center gap-1 text-[12px] font-medium text-brand-secondary hover:underline">
-            <Plus size={13} /> Añadir etapa
+            <Plus size={13} /> Agregar etapa
           </button>
         )}
       </div>
@@ -124,8 +124,8 @@ export function EtapasLanzamiento({ onCambio }: { onCambio?: () => void }) {
       {etapas.length === 0 && !abierto && (
         <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
           {planes.length === 0
-            ? <>Crea primero el plan que quieres vender (por ejemplo, una cuota Fundadora a precio especial) en <Link href="/productos" className="text-brand-secondary hover:underline">Paquetes</Link>.</>
-            : 'Vende los primeros lugares a un precio especial y con fecha límite, por ejemplo una cuota Fundadora.'}
+            ? <>Creá primero el plan que querés vender (por ejemplo, una cuota Fundadora a precio especial) en <Link href="/productos" className="text-brand-secondary hover:underline">Paquetes</Link>.</>
+            : 'Vendé los primeros lugares a un precio especial y con fecha límite, por ejemplo una cuota Fundadora.'}
         </p>
       )}
 
@@ -189,7 +189,7 @@ export function EtapasLanzamiento({ onCambio }: { onCambio?: () => void }) {
           </label>
           <label className="text-[11.5px] text-muted-foreground">Plan que se vende
             <select required value={form.planId} onChange={ev => setForm({ ...form, planId: ev.target.value })} className={campo}>
-              <option value="">Elige un plan</option>
+              <option value="">Elegí un plan</option>
               {planes.map(p => <option key={p.id} value={p.id}>{p.nombre} · {conMoneda(p.precio)}</option>)}
             </select>
           </label>

@@ -44,20 +44,20 @@ export async function pedirReembolsoMercadoPago(
   const { data: pagos, error } = await admin.from('pagos_mercadopago')
     .select('payment_id, importe, desenlace')
     .eq('studio_id', sesion.studioId).eq('recibo_id', recibo.id).in('desenlace', ['aplicado', 'ya_estaba']);
-  if (error) return { ok: false, status: 503, error: 'No hemos podido leer el pago. Inténtalo en un momento.' };
+  if (error) return { ok: false, status: 503, error: 'No hemos podido leer el pago. Intentalo en un momento.' };
   if (!pagos?.length) {
     const esMatricula = recibo.id.startsWith('rec-web-mat-');
     return {
       ok: false, status: 409, motivo: esMatricula ? 'MATRICULA_JUNTO_AL_PLAN' : 'SIN_RASTRO_MERCADOPAGO',
       error: esMatricula
         ? 'La matrícula se pagó junto con el plan en un solo pago de Mercado Pago. Devolvé el recibo del plan: se devuelven los dos.'
-        : 'No encontramos el pago de este recibo en Mercado Pago, así que no se puede devolver desde aquí. Devolvelo desde tu cuenta de Mercado Pago: Centra lo detectará igual.',
+        : 'No encontramos el pago de este recibo en Mercado Pago, así que no se puede devolver desde acá. Devolvelo desde tu cuenta de Mercado Pago: Centra lo detectará igual.',
     };
   }
   if (pagos.length > 1) {
     return {
       ok: false, status: 409, motivo: 'VARIOS_COBROS',
-      error: 'Este recibo tiene MÁS DE UN PAGO en Mercado Pago, así que aquí no podemos elegir cuál devolver. '
+      error: 'Este recibo tiene MÁS DE UN PAGO en Mercado Pago, así que acá no podemos elegir cuál devolver. '
         + 'Devolvé el que sobra desde tu cuenta de Mercado Pago: ' + pagos.map(p => p.payment_id).join(', ') + '.',
     };
   }

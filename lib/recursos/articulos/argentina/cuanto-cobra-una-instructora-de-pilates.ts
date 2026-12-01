@@ -29,7 +29,7 @@ const articulo: Articulo = {
   respuesta:
     'Si está en relación de dependencia en un gimnasio o estudio, su sueldo lo fija el convenio de UTEDYC para gimnasios (CCT 738/16). En la escala de octubre de 2026, una profesora de Educación Física cobra un básico de $1.466.432 a $1.547.040 por mes según el tamaño del local, y la categoría de instructora y entrenadora, $1.351.856, por 176 horas mensuales. Sobre eso se suman presentismo y antigüedad. Si factura como monotributista, el precio por hora lo acuerda con el estudio.',
   entradilla:
-    'Cuánto cobra una instructora de pilates en Argentina depende, primero, de cómo trabaja: con recibo de sueldo bajo el convenio de gimnasios, o facturando al estudio como monotributista. Aquí tienes la escala del convenio, pasada a valor hora, y lo que cambia en cada caso.',
+    'Cuánto cobra una instructora de pilates en Argentina depende, primero, de cómo trabaja: con recibo de sueldo bajo el convenio de gimnasios, o facturando al estudio como monotributista. Acá tenés la escala del convenio, pasada a valor hora, y lo que cambia en cada caso.',
   secciones: [
     {
       id: 'convenio',
@@ -53,7 +53,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Las escalas se actualizan por acuerdos paritarios, a veces cada mes. iProfesional publicó a fines de septiembre de 2026 valores hora de $8.348, $7.914 y $7.295 para las mismas tres categorías, alrededor de un 5 % por debajo: es la diferencia entre un tramo y el siguiente. Antes de liquidar un sueldo, mira la escala del mes en curso.',
+            'Las escalas se actualizan por acuerdos paritarios, a veces cada mes. iProfesional publicó a fines de septiembre de 2026 valores hora de $8.348, $7.914 y $7.295 para las mismas tres categorías, alrededor de un 5 % por debajo: es la diferencia entre un tramo y el siguiente. Antes de liquidar un sueldo, mirá la escala del mes en curso.',
         },
       ],
     },
@@ -73,7 +73,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Así, una profesora de Educación Física con tres años de antigüedad en un local de hasta cinco personas cobra, con presentismo, aproximadamente un 13 % más que el básico de la tabla. Pídele a tu contador la liquidación exacta: los adicionales no remunerativos y los acuerdos del mes cambian el número.',
+            'Así, una profesora de Educación Física con tres años de antigüedad en un local de hasta cinco personas cobra, con presentismo, aproximadamente un 13 % más que el básico de la tabla. Pedile a tu contador la liquidación exacta: los adicionales no remunerativos y los acuerdos del mes cambian el número.',
         },
       ],
     },
@@ -111,7 +111,7 @@ const articulo: Articulo = {
           t: 'nota',
           titulo: 'Ojo con la relación encubierta',
           texto:
-            'Si una instructora trabaja solo para ti, con horario fijo y bajo tus órdenes, puede ser una relación de dependencia aunque te facture. Es un riesgo laboral real: consúltalo con tu contador o con una abogada laboralista.',
+            'Si una instructora trabaja solo para vos, con horario fijo y bajo tus órdenes, puede ser una relación de dependencia aunque te facture. Es un riesgo laboral real: consultalo con tu contador o con una abogada laboralista.',
         },
       ],
     },
@@ -122,7 +122,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Para tus precios, lo que cuenta no es el sueldo sino el **costo por clase**: lo que pagas por cada hora de clase dada, incluidas las cargas, el presentismo y las horas que la instructora está en el estudio sin dar clase. Con ese número sabes cuántas alumnas necesita cada clase para pagarse, y qué pasa cuando una instructora falta y otra la cubre: la sustituta puede tener otra categoría y otro costo, y conviene saberlo antes de pedirle que venga.',
+            'Para tus precios, lo que cuenta no es el sueldo sino el **costo por clase**: lo que pagás por cada hora de clase dada, incluidas las cargas, el presentismo y las horas que la instructora está en el estudio sin dar clase. Con ese número sabés cuántas alumnas necesita cada clase para pagarse, y qué pasa cuando una instructora falta y otra la cubre: la sustituta puede tener otra categoría y otro costo, y conviene saberlo antes de pedirle que venga.',
         },
         {
           t: 'p',
@@ -133,7 +133,7 @@ const articulo: Articulo = {
           t: 'producto',
           titulo: 'La rentabilidad de cada clase, a la vista',
           texto:
-            'Centra te enseña lo que ingresa cada clase menos lo que cuesta su instructora, con la tarifa por hora que pones a cada una.',
+            'Centra te enseña lo que ingresa cada clase menos lo que cuesta su instructora, con la tarifa por hora que ponés a cada una.',
         },
       ],
     },
@@ -157,7 +157,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Puede facturarme como monotributista?',
-      a: 'Sí, si trabaja de forma independiente. Si en la práctica trabaja solo para ti, con horario fijo y bajo tus órdenes, puede considerarse una relación de dependencia: consúltalo con tu contador.',
+      a: 'Sí, si trabaja de forma independiente. Si en la práctica trabaja solo para vos, con horario fijo y bajo tus órdenes, puede considerarse una relación de dependencia: consultalo con tu contador.',
     },
   ],
   fuentes: [
@@ -174,7 +174,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Sabe cuánto te cuesta cada clase',
     texto:
-      'Con Centra ves la rentabilidad de cada clase, lo que ingresa menos lo que cuesta su instructora, y organizas las sustituciones con tu visto bueno. Empieza gratis, sin tarjeta y sin permanencia.',
+      'Con Centra ves la rentabilidad de cada clase, lo que ingresa menos lo que cuesta su instructora, y organizás las sustituciones con tu visto bueno. Empezá gratis, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Las escalas de UTEDYC cambian casi cada mes: actualizar la tabla con la escala vigente y, si es posible, citar el acuerdo homologado en lugar de un medio.',

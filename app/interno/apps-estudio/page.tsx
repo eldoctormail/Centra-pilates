@@ -46,20 +46,20 @@ export default function AppsEstudioInterno() {
       <header>
         <h1 className="text-[20px] font-extrabold tracking-tight text-foreground">Apps en la App Store</h1>
         <p className="mt-1 max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">
-          Los estudios que han pedido su app de la App Store (con el nombre y el icono del estudio). Mueve el estado, pon el enlace de la
+          Los estudios que han pedido su app de la App Store (con el nombre y el icono del estudio). Mové el estado, poné el enlace de la
           tienda cuando esté publicada y apunta notas: el estudio solo ve el estado, el nombre y el enlace. Los estudios solo pueden
           pedirla con el interruptor <span className="font-mono text-[12px]">APP_PROPIA_PEDIR</span> encendido para ellos y con
           Estudio o Cadena pagado (en una cadena, una sola app, pedida desde la sede principal).
           Lo de cada app con hueco del lote va solo (workflow «Apps de estudio · automático», cada 30 minutos): nombre en
           App Store Connect, activarla, compilar y subir a TestFlight, y seguir lo que hace Apple hasta publicarla. Lo único
-          que es vuestro es <strong>enviarla a revisión</strong> desde App Store Connect. Cada paso os llega por correo.
+          que les toca a ustedes es <strong>enviarla a revisión</strong> desde App Store Connect. Cada paso les llega por correo.
         </p>
       </header>
 
       {cuposLibres !== null && (
         <p className={`rounded-xl px-4 py-2.5 text-[13px] ${cuposLibres <= 2 ? 'bg-warning/15 text-foreground' : 'bg-muted text-muted-foreground'}`} data-testid="cupos-libres">
           {cuposLibres === 0
-            ? 'No queda ningún hueco libre en el lote: la próxima petición tendrá que crearse a mano en App Store Connect. Toca preparar otro lote.'
+            ? 'No queda ningún hueco libre en el lote: la próxima petición tendrá que crearse a mano en App Store Connect. Tocá preparar otro lote.'
             : `Huecos libres en el lote: ${cuposLibres}. Cada petición nueva se lleva uno (su app ya existe en App Store Connect).`}
         </p>
       )}

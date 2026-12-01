@@ -185,7 +185,7 @@ function Formulario({ onCerrar, onOcupado, avisos, socioFijo }: {
           <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{MONEDA_SIMBOLO}</span>
         </div>
         {importeTexto.trim() !== '' && importe == null && (
-          <p className="mt-1 text-[12px] text-destructive">Escribe un importe mayor que 0, con dos decimales como mucho.</p>
+          <p className="mt-1 text-[12px] text-destructive">Escribí un importe mayor que 0, con dos decimales como mucho.</p>
         )}
         {desglose && (
           <p className="mt-1 text-[12px] text-muted-foreground">
@@ -222,7 +222,7 @@ function Formulario({ onCerrar, onOcupado, avisos, socioFijo }: {
           planNombre={planNombre}
           marcada={esRenovacion}
           onCambio={setEsRenovacion}
-          desactivada={yaPendiente ? 'Su cuota ya tiene una renovación sin cobrar: cóbrala desde «Quién me debe» en vez de crear otra.' : null}
+          desactivada={yaPendiente ? 'Su cuota ya tiene una renovación sin cobrar: cobrala desde «Quién me debe» en vez de crear otra.' : null}
         />
       )}
 

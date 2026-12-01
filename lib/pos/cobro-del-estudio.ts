@@ -67,15 +67,15 @@ async function cobroSumup(admin: SupabaseClient, studioId: string, o: { exigirLe
     return { ok: false, status: 503, motivo: 'Fuera de producción los cobros con SumUp están desactivados.' };
   }
   const { data: studio, error } = await admin.from('studios').select('sumup_reader_id').eq('id', studioId).maybeSingle();
-  if (error) return { ok: false, status: 503, motivo: 'No hemos podido leer el datáfono del estudio. Inténtalo otra vez.' };
+  if (error) return { ok: false, status: 503, motivo: 'No hemos podido leer el datáfono del estudio. Intentalo otra vez.' };
   const readerId = (studio?.sumup_reader_id as string | null) ?? null;
   if (o.exigirLector && !readerId) {
-    return { ok: false, status: 409, motivo: 'No hay ningún datáfono conectado. En la Caja, pulsa Cobrar y luego «Conectar datáfono».' };
+    return { ok: false, status: 409, motivo: 'No hay ningún datáfono conectado. En la Caja, toca Cobrar y luego «Conectar datáfono».' };
   }
   const t = await tokenSumup(studioId);
   if (!t.ok) {
     return t.motivo === 'no-disponible'
-      ? { ok: false, status: 503, motivo: 'SumUp no responde ahora mismo. Inténtalo en un momento.' }
+      ? { ok: false, status: 503, motivo: 'SumUp no responde ahora mismo. Intentalo en un momento.' }
       : { ok: false, status: 409, motivo: 'La cuenta de SumUp del estudio no está conectada o hay que volver a conectarla (Configuración > Cobros y facturas).' };
   }
   const prov = crearProveedorSumup({
@@ -117,7 +117,7 @@ export async function prepararCobroNuevo(
 ): Promise<CobroPreparado> {
   if (metodo === 'DATAFONO') {
     const { data, error } = await admin.from('studios').select('sumup_reader_id').eq('id', studioId).maybeSingle();
-    if (error) return { ok: false, status: 503, motivo: 'No hemos podido leer el datáfono del estudio. Inténtalo otra vez.' };
+    if (error) return { ok: false, status: 503, motivo: 'No hemos podido leer el datáfono del estudio. Intentalo otra vez.' };
     if (data?.sumup_reader_id) return cobroSumup(admin, studioId, { exigirLector: true });
   }
   return cobroStripe(admin, studioId, metodo, o.origen);

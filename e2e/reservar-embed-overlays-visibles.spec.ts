@@ -125,7 +125,7 @@ test('snippet NUEVO: tras un tap en la tarjeta, la pantalla siguiente cae dentro
   // de detalle — un tap en la tarjeta lleva DIRECTO al flujo de acceso
   // ("Entra para reservar"), que tiene que aparecer donde mira el usuario
   // igual que antes lo hacía la ficha.
-  const tituloAcceso = frame.getByText('Entra para reservar');
+  const tituloAcceso = frame.getByText('Entrá para reservar');
   await expect(tituloAcceso).toBeVisible({ timeout: 30_000 });
   // El snippet nuevo trae la ventana del HOST hasta el iframe (`tentareScrollTo`,
   // aún emitido — ver el docblock de arriba) tras el resize. `expect.poll` en
@@ -157,7 +157,7 @@ test('snippet VIEJO (solo auto-resize): la pantalla de acceso sigue siendo corre
   // 0)`) — así que, aunque el host no la traiga a la vista sola, sigue
   // siendo alcanzable con un scroll normal de la propia página del host,
   // nunca "perdida" 1000px más abajo.
-  const tituloAcceso = frame.getByText('Entra para reservar');
+  const tituloAcceso = frame.getByText('Entrá para reservar');
   await expect(tituloAcceso).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(500);
 
@@ -191,7 +191,7 @@ test('sin iframe (móvil 390×844): el CTA es visible AL ABRIR el acceso, sin sc
   // al flujo de acceso. Sin `role="dialog"` (rediseño "sin popup"): es la
   // página misma, no un diálogo flotante encima del listado (que además
   // está oculto mientras está abierta).
-  await expect(page.getByRole('heading', { name: /entra para reservar/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: /entrá para reservar/i })).toBeVisible({ timeout: 30_000 });
 
   // El CTA nace cerca de la parte alta del contenido — no hace falta
   // scrollear para siquiera VER que existe.
@@ -200,7 +200,7 @@ test('sin iframe (móvil 390×844): el CTA es visible AL ABRIR el acceso, sin sc
   // La pantalla ocupa (casi) todo el ancho del viewport (390px), sin el
   // margen lateral grande de una tarjeta modal centrada — el bloque en modo
   // `inline` solo resta su propio padding horizontal.
-  const ancho = await page.getByRole('heading', { name: /entra para reservar/i }).evaluate(
+  const ancho = await page.getByRole('heading', { name: /entrá para reservar/i }).evaluate(
     el => el.closest('[style*="flex-direction"]')?.getBoundingClientRect().width ?? document.body.clientWidth,
   );
   expect(ancho).toBeGreaterThan(330);

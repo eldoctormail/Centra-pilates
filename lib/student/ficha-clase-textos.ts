@@ -59,7 +59,7 @@ export function textoCancelacion(aviso: { devolveriaCredito: boolean; horasVenta
   // de algo que no tiene. Lo que sí es verdad es que cancelar ya es tarde.
   return opciones.gastaSesion === false
     ? `Quedan menos de ${aviso.horasVentana} h: cancelar ahora ya es tarde`
-    : 'Ya no se devuelve la sesión si cancelas';
+    : 'Ya no se devuelve la sesión si cancelás';
 }
 
 /** «+10 créditos al asistir», con el nombre que el estudio da a sus créditos (ya resuelto). */

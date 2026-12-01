@@ -161,7 +161,7 @@ test.describe.skip('Sustitución agotada → asignar la clase a una profesional 
   });
 
   test('409 (ya tiene otra clase a esa hora) enseña el motivo del servidor y NUNCA «asignada»', async ({ page }) => {
-    const motivo = 'No se puede: esta instructora ya tiene otra clase en ese horario. Elige otra candidata.';
+    const motivo = 'No se puede: esta instructora ya tiene otra clase en ese horario. Elegí otra candidata.';
     const llamadas = await mockBackend(page, { status: 409, body: { error: motivo, ok: false, motivo: 'conflicto_horario' } });
     await seedSesionDeDuena(page);
     await abrirSustituciones(page);
@@ -177,7 +177,7 @@ test.describe.skip('Sustitución agotada → asignar la clase a una profesional 
   });
 
   test('500 enseña el error y NUNCA «asignada»', async ({ page }) => {
-    const llamadas = await mockBackend(page, { status: 500, body: { error: 'No se ha podido confirmar la sustituta. La clase sigue sin cubrir; inténtalo de nuevo.' } });
+    const llamadas = await mockBackend(page, { status: 500, body: { error: 'No se ha podido confirmar la sustituta. La clase sigue sin cubrir; intentalo de nuevo.' } });
     await seedSesionDeDuena(page);
     await abrirSustituciones(page);
 

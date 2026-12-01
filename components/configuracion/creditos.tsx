@@ -263,7 +263,7 @@ export function FormCreditosPorAccion({ onGuardado }: Pick<PropsFormularioCajon,
       <>
         <div className="flex flex-col gap-4 pb-6">
           <p className="rounded-[10px] bg-muted px-3 py-2.5 text-[13px] text-muted-foreground text-pretty">
-            Enciende lo que quieras premiar y di cuántos {moneda} suma. Lo que ya ganó un cliente no cambia al tocar esto: vale para lo que pase a partir de ahora.
+            Encendé lo que quieras premiar y di cuántos {moneda} suma. Lo que ya ganó un cliente no cambia al tocar esto: vale para lo que pase a partir de ahora.
           </p>
           {gruposDeCreditos().filter(g => g.defs.length > 0).map(g => (
             <section key={g.titulo} aria-label={g.titulo} className="rounded-[14px] border border-border bg-card px-4 py-3">
@@ -297,7 +297,7 @@ export function FormCreditosPorAccion({ onGuardado }: Pick<PropsFormularioCajon,
         <BarraGuardar
           seccion="motivacion"
           cambios={escrituras.length > 0 ? [tarjetaPorId('creditos-por-accion').titulo] : []}
-          bloqueo={mal.length > 0 ? `Pon un número de ${moneda} en cada acción encendida.` : null}
+          bloqueo={mal.length > 0 ? `Poné un número de ${moneda} en cada acción encendida.` : null}
           onGuardar={alGuardar}
           onDescartar={() => setForm(accionesAFormulario(rewardRules))}
         />
@@ -380,7 +380,7 @@ export function FormCreditosPorAccion({ onGuardado }: Pick<PropsFormularioCajon,
       <BarraGuardar
         seccion="motivacion"
         cambios={escrituras.length > 0 ? [tarjetaPorId('creditos-por-accion').titulo] : []}
-        bloqueo={mal.length > 0 ? `Pon un número de ${moneda} en cada acción encendida.` : null}
+        bloqueo={mal.length > 0 ? `Poné un número de ${moneda} en cada acción encendida.` : null}
         onGuardar={alGuardar}
         onDescartar={() => setForm(accionesAFormulario(rewardRules))}
       />

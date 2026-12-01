@@ -7,7 +7,7 @@ const base: DatosAvisoWhatsApp = {
   estudio: 'Estudio Aurora', urlApp: 'https://www.tentare.app/portal/aurora/acceso/elegir', invitacionEnviada: false,
 };
 
-test('a una instructora: la app del estudio y qué pulsar, con el correo tapado', () => {
+test('a una instructora: la app del estudio y qué tocar, con el correo tapado', () => {
   const m = mensajeInvitacionWhatsApp(base)!;
   assert.match(m, /^Hola Laura, te he dado acceso a Estudio Aurora en Centra\./);
   assert.match(m, /«Como instructora»: https:\/\/www\.tentare\.app\/portal\/aurora\/acceso\/elegir$/);

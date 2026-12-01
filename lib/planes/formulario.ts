@@ -372,11 +372,11 @@ export type CampoPlan = 'nombre' | 'precio' | 'sesiones' | 'validezDias' | 'limi
 export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string>> {
   const e: Partial<Record<CampoPlan, string>> = {};
 
-  if (!f.nombre.trim()) e.nombre = 'Ponle un nombre a la tarifa';
+  if (!f.nombre.trim()) e.nombre = 'Ponele un nombre a la tarifa';
 
   const precio = precioANumero(f.precio);
   if (!f.precio.trim()) e.precio = 'Falta el precio';
-  else if (!Number.isFinite(precio)) e.precio = 'Escribe el precio en números, por ejemplo 59,00';
+  else if (!Number.isFinite(precio)) e.precio = 'Escribí el precio en números, por ejemplo 59,00';
   else if (precio < 0) e.precio = 'El precio no puede ser negativo';
 
   if (caducaPorDias(f.tipo) && !enteroPositivo(f.sesiones)) {
@@ -398,7 +398,7 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
   // perder 30 € por socia sin que nadie avise.
   if (f.matricula.trim()) {
     const m = precioANumero(f.matricula);
-    if (!Number.isFinite(m)) e.matricula = 'Escribe la matrícula en números, por ejemplo 30,00';
+    if (!Number.isFinite(m)) e.matricula = 'Escribí la matrícula en números, por ejemplo 30,00';
     else if (m < 0) e.matricula = 'La matrícula no puede ser negativa';
   }
 
@@ -406,7 +406,7 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
   // (`planes_tarifa_prueba_forma`): mejor decirlo aquí que un «no se ha podido
   // guardar» al pulsar.
   if (f.esPrueba) {
-    if (f.tipo === 'MENSUAL') e.esPrueba = 'Una cuota no puede ser clase de prueba: elige clase suelta o bono';
+    if (f.tipo === 'MENSUAL') e.esPrueba = 'Una cuota no puede ser clase de prueba: elegí clase suelta o bono';
     if (caducaPorDias(f.tipo) && !enteroPositivo(f.validezDias)) {
       e.validezDias = e.validezDias ?? 'Una clase de prueba necesita caducidad: ¿en cuántos días hay que usarla?';
     }

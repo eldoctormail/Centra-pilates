@@ -18,7 +18,7 @@ test('clases/import: los solapes se apartan ANTES de escribir, y el tipo nuevo s
 
 test('clases/import: ya no culpa a «sala y hora» de cualquier fallo, y limpia los tipos sueltos', () => {
   const s = leer('app/api/clases/import/route.ts');
-  assert.ok(!s.includes('Revisa que todas las filas tengan sala y hora'), 'el mensaje genérico escondía los solapes');
+  assert.ok(!s.includes('Revisá que todas las filas tengan sala y hora'), 'el mensaje genérico escondía los solapes');
   assert.match(s, /error\.code === '23P01'/);
   assert.match(s, /from\('tipos_clase'\)\.delete\(\)/, 'si falla el insert de sesiones, el tipo recién creado sin clases se borra');
 });
@@ -28,7 +28,7 @@ test('clases/import: la guardia de permiso sigue ANTES de crear tipos (contrato 
   assert.ok(s.indexOf('puedeGestionarSede(sesion.rol)') < s.indexOf(".from('tipos_clase').insert("));
 });
 
-test('suscripciones/import: pide la validez de la tarifa y calcula el ciclo con la regla de las ventas', () => {
+test('suscripciones/import: pedí la validez de la tarifa y calculá el ciclo con la regla de las ventas', () => {
   const s = leer('app/api/suscripciones/import/route.ts');
   assert.match(s, /select\('id, nombre, tipo, sesiones, validez_dias'\)/);
   assert.match(s, /cicloDeMembresiaImportada\(/);

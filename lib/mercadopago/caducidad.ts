@@ -18,7 +18,7 @@ export function caducidadDeCompra(cierreClase: Date | null, ahoraMs: number):
   if (!(cierre - ahoraMs >= MINIMO_PARA_PAGAR_CLASE_MS)) {
     return {
       ok: false, codigo: 'cierra-pronto',
-      error: 'Queda muy poco para que se cierre la reserva de esta clase: resérvala en el estudio. No te hemos cobrado nada.',
+      error: 'Queda muy poco para que se cierre la reserva de esta clase: reservala en el estudio. No te hemos cobrado nada.',
     };
   }
   return { ok: true, expira: new Date(Math.min(maximo, cierre)) };

@@ -29,7 +29,7 @@ const articulo: Articulo = {
   respuesta:
     'Para ser instructora de pilates en Argentina hay que formarse, sumar horas de práctica y cumplir lo que pida tu ciudad. No hay un título nacional de instructora de pilates: lo habitual es un instructorado privado de mat, de reformer o de los dos, que en cuatro institutos revisados cuesta entre $209.700 y $520.000. En la Ciudad de Buenos Aires, además, la Ley 139 pide que las clases las supervise un profesor de Educación Física.',
   entradilla:
-    'Para dar clases de pilates no hay una sola puerta: instructorados privados con programas muy distintos, escuelas internacionales con licencia y normas que cambian de una ciudad a otra. Acá tienes cómo ser instructora de pilates paso a paso, con las horas y los precios que publica cada instituto y cómo conseguir tus primeras clases.',
+    'Para dar clases de pilates no hay una sola puerta: instructorados privados con programas muy distintos, escuelas internacionales con licencia y normas que cambian de una ciudad a otra. Acá tenés cómo ser instructora de pilates paso a paso, con las horas y los precios que publica cada instituto y cómo conseguir tus primeras clases.',
   secciones: [
     {
       id: 'como-ser-instructora-de-pilates-paso-a-paso',
@@ -39,16 +39,16 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             {
-              titulo: 'Prueba el método como alumna',
-              texto: 'Antes de pagar un instructorado, toma clases: vas a saber si te gusta enseñarlo y qué estilo buscas.',
+              titulo: 'Probá el método como alumna',
+              texto: 'Antes de pagar un instructorado, toma clases: vas a saber si te gusta enseñarlo y qué estilo buscás.',
             },
             {
-              titulo: 'Decide por dónde empezar: mat, reformer o los dos',
+              titulo: 'Decidí por dónde empezar: mat, reformer o los dos',
               texto: 'Es la decisión que más cambia el precio y la duración; la vemos más abajo.',
             },
             {
-              titulo: 'Elige instituto y modalidad',
-              texto: 'Presencial, mixta u online. Mira cuántas horas son con profesora delante y dónde vas a practicar en máquina, no solo el total.',
+              titulo: 'Elegí instituto y modalidad',
+              texto: 'Presencial, mixta u online. Mirá cuántas horas son con profesora delante y dónde vas a practicar en máquina, no solo el total.',
             },
             {
               titulo: 'Suma práctica y aprueba la evaluación',
@@ -63,7 +63,7 @@ const articulo: Articulo = {
               texto: 'Si vas a facturar por tu cuenta, antes de la primera clase.',
             },
             {
-              titulo: 'Busca tus primeras clases y hazte visible',
+              titulo: 'Buscá tus primeras clases y hacete visible',
               texto: 'En estudios, como reemplazo, en portales de empleo y por tu cuenta.',
             },
           ],
@@ -82,13 +82,13 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Lo que sí puede pesar es la norma de tu ciudad. La **Ley 139 de la Ciudad de Buenos Aires** regula los gimnasios, y la guía de inspección de la Agencia Gubernamental de Control la aplica a los estudios de pilates. Pide que las actividades las supervise una profesora o un profesor de **Educación Física** con título reconocido por la Ciudad, y que el personal tenga capacitación en reanimación cardiopulmonar (RCP) y primeros auxilios, con su certificado.',
+            'Lo que sí puede pesar es la norma de tu ciudad. La **Ley 139 de la Ciudad de Buenos Aires** regula los gimnasios, y la guía de inspección de la Agencia Gubernamental de Control la aplica a los estudios de pilates. Pedí que las actividades las supervise una profesora o un profesor de **Educación Física** con título reconocido por la Ciudad, y que el personal tenga capacitación en reanimación cardiopulmonar (RCP) y primeros auxilios, con su certificado.',
         },
         {
           t: 'lista',
           items: [
-            '**Si eres profesora de Educación Física**, el instructorado te suma el método; con tu título puedes ser quien supervisa en un estudio de la Ciudad.',
-            '**Si no lo eres**, puedes dar clase con tu instructorado, pero el estudio donde trabajes en la Ciudad tiene que tener a alguien con ese título. Los estudios lo saben: pregunta cómo lo resuelven.',
+            '**Si sos profesora de Educación Física**, el instructorado te suma el método; con tu título podés ser quien supervisa en un estudio de la Ciudad.',
+            '**Si no lo sos**, podés dar clase con tu instructorado, pero el estudio donde trabajes en la Ciudad tiene que tener a alguien con ese título. Los estudios lo saben: pregunta cómo lo resuelven.',
             '**En todos los casos**, ten al día tu certificado de RCP y primeros auxilios: la Ley 139 lo pide al personal, y cualquier estudio lo va a valorar.',
           ],
         },
@@ -118,12 +118,12 @@ const articulo: Articulo = {
             ['Instituto ICAI (Liniers, CABA)', 'Curso Pilates Reformer', 'Solo reformer', '7 encuentros de 3 h, presencial u online', '$30.000 de matrícula y $190.000 online, o $35.000 por encuentro presencial'],
           ],
           nota:
-            'Fuente: web oficial de cada instituto, consultada el 27-nov-2026 (enlaces en las fuentes). Precios de lista tal como los publican, sin fecha de vigencia salvo ESBA (actualizada el 24-nov-2026). Cambian a menudo y por convocatoria: pídelos por escrito antes de pagar.',
+            'Fuente: web oficial de cada instituto, consultada el 27-nov-2026 (enlaces en las fuentes). Precios de lista tal como los publican, sin fecha de vigencia salvo ESBA (actualizada el 24-nov-2026). Cambian a menudo y por convocatoria: pedilos por escrito antes de pagar.',
         },
         {
           t: 'p',
           texto:
-            'También hay escuelas internacionales. STOTT PILATES (Merrithew) lista centros con licencia en la Ciudad de Buenos Aires, en Rosario y en Neuquén; su certificación pide un examen escrito y uno práctico, y como requisito previo, experiencia enseñando movimiento y conocimientos de anatomía. El precio lo fija cada centro: pídelo directamente.',
+            'También hay escuelas internacionales. STOTT PILATES (Merrithew) lista centros con licencia en la Ciudad de Buenos Aires, en Rosario y en Neuquén; su certificación pide un examen escrito y uno práctico, y como requisito previo, experiencia enseñando movimiento y conocimientos de anatomía. El precio lo fija cada centro: pedilo directamente.',
         },
         {
           t: 'p',
@@ -146,8 +146,8 @@ const articulo: Articulo = {
           items: [
             '**La matrícula.** AMAIP e ICAI la cobran aparte de las cuotas.',
             '**El certificado.** Escuela Core cobra $30.000 más por un certificado internacional, además del suyo.',
-            '**La práctica en máquina.** Si haces el reformer online, necesitas un estudio donde practicar: pregunta si el instituto te lo consigue o si lo pagas tú.',
-            '**El curso de RCP y primeros auxilios**, si no lo tienes.',
+            '**La práctica en máquina.** Si hacés el reformer online, necesitás un estudio donde practicar: pregunta si el instituto te lo consigue o si lo pagás vos.',
+            '**El curso de RCP y primeros auxilios**, si no lo tenés.',
             '**Viajes**, si los encuentros presenciales no son en tu ciudad.',
           ],
         },
@@ -179,20 +179,20 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**En estudios y gimnasios.** Lleva tu CV a los de tu zona y ofrécete también para reemplazos: te dan horas de clase y te dan a conocer. Lo que se paga, en relación de dependencia o por hora, lo tienes en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
+            '**En estudios y gimnasios.** Lleva tu CV a los de tu zona y ofrecete también para reemplazos: te dan horas de clase y te dan a conocer. Lo que se paga, en relación de dependencia o por hora, lo tenés en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
             '**En portales de empleo.** Busca «instructora de pilates» en los portales de empleo generales y en los grupos de instructoras de tu ciudad.',
-            '**Por tu cuenta.** Como monotributista puedes dar clases en varios estudios, a domicilio u online.',
+            '**Por tu cuenta.** Como monotributista podés dar clases en varios estudios, a domicilio u online.',
           ],
         },
         {
           t: 'p',
           texto:
-            '**Si trabajas por tu cuenta**, date de alta en el monotributo de ARCA con tu CUIT y clave fiscal antes de la primera clase: la categoría depende de lo que factures en doce meses, y cada clase cobrada lleva factura C. Ingresos Brutos se paga además en tu provincia (en la Ciudad de Buenos Aires, desde 2026, junto con el monotributo). Qué impuestos llevan tus clases, en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates).',
+            '**Si trabajás por tu cuenta**, date de alta en el monotributo de ARCA con tu CUIT y clave fiscal antes de la primera clase: la categoría depende de lo que factures en doce meses, y cada clase cobrada lleva factura C. Ingresos Brutos se paga además en tu provincia (en la Ciudad de Buenos Aires, desde 2026, junto con el monotributo). Qué impuestos llevan tus clases, en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates).',
         },
         {
           t: 'p',
           texto:
-            '**Contrata un seguro de responsabilidad civil** antes de la primera clase si trabajas por tu cuenta. Si una alumna se lesiona en clase, el reclamo te llega a ti. Si das clases a domicilio o al aire libre, comprueba que la póliza lo cubre.',
+            '**Contrata un seguro de responsabilidad civil** antes de la primera clase si trabajás por tu cuenta. Si una alumna se lesiona en clase, el reclamo te llega a vos. Si das clases a domicilio o al aire libre, comprobá que la póliza lo cubre.',
         },
       ],
     },
@@ -203,15 +203,15 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Cuando un estudio necesita cubrir una baja o abrir un horario nuevo, busca rápido y cerca. Pónselo fácil:',
+            'Cuando un estudio necesita cubrir una baja o abrir un horario nuevo, buscá rápido y cerca. Ponéselo fácil:',
         },
         {
           t: 'lista',
           items: [
-            'Di qué formación tienes (mat, reformer u otros aparatos), con qué instituto y cuántas horas.',
-            'Di si eres profesora de Educación Física: en la Ciudad de Buenos Aires puede ser lo que decida.',
-            'Indica tu zona y tu disponibilidad, también para reemplazos.',
-            'Ten a mano tu certificado de RCP, tu constancia de monotributo y tu seguro.',
+            'Di qué formación tenés (mat, reformer u otros aparatos), con qué instituto y cuántas horas.',
+            'Di si sos profesora de Educación Física: en la Ciudad de Buenos Aires puede ser lo que decida.',
+            'Indicá tu zona y tu disponibilidad, también para reemplazos.',
+            'Tené a mano tu certificado de RCP, tu constancia de monotributo y tu seguro.',
           ],
         },
       ],
@@ -220,7 +220,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Cuánto se tarda en ser instructora de pilates?',
-      a: 'Los instructorados de mat y reformer que revisamos duran unos 4 meses (ESBA declara 300 horas), y el curso de reformer de ICAI son 7 encuentros. A eso súmale la práctica hasta que te sientas segura dando clase.',
+      a: 'Los instructorados de mat y reformer que revisamos duran unos 4 meses (ESBA declara 300 horas), y el curso de reformer de ICAI son 7 encuentros. A eso sumale la práctica hasta que te sientas segura dando clase.',
     },
     {
       q: '¿Hay un título oficial de instructora de pilates?',
@@ -232,7 +232,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Puedo hacer el instructorado online?',
-      a: 'Sí: ESBA, Escuela Core y el campus virtual de AMAIP son online. Para reformer, asegúrate de tener dónde practicar en una máquina: sin eso, aprendes la teoría pero no el oficio.',
+      a: 'Sí: ESBA, Escuela Core y el campus virtual de AMAIP son online. Para reformer, asegurate de tener dónde practicar en una máquina: sin eso, aprendés la teoría pero no el oficio.',
     },
     {
       q: '¿Es mejor empezar por mat o por reformer?',
@@ -267,10 +267,10 @@ const articulo: Articulo = {
     '/recursos/cubrir-baja-instructora',
   ],
   cta: {
-    titulo: 'Y si algún día abres tu propio estudio',
+    titulo: 'Y si algún día abrís tu propio estudio',
     texto:
       'Muchas instructoras terminan armando el suyo. Antes de dar el paso, repasa habilitación, impuestos, local y lo que vas a necesitar para empezar.',
-    enlace: { href: '/recursos/requisitos-para-abrir-un-estudio-de-pilates', texto: 'Qué necesitas para abrir tu estudio →' },
+    enlace: { href: '/recursos/requisitos-para-abrir-un-estudio-de-pilates', texto: 'Qué necesitás para abrir tu estudio →' },
   },
   revision: [
     'Precios de los cuatro institutos tomados de su web el 27-nov-2026: cambian por convocatoria. Las fechas del curso de ICAI en su web eran confusas; no se citan.',

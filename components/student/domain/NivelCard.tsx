@@ -61,7 +61,7 @@ export function NivelCard({ g, href, creditosNombre }: { g: GamificacionVista; h
             <p className="t-card-title trunc">{actual ? actual.nombre : `Empieza a sumar ${moneda}`}</p>
             {siguiente
               ? <p className="t-meta">Te faltan {faltan} para {siguiente.nombre}</p>
-              : actual && <p className="t-meta">Has llegado al último nivel</p>}
+              : actual && <p className="t-meta">Llegaste al último nivel</p>}
           </div>
         </div>
       )}

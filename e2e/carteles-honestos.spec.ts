@@ -59,7 +59,7 @@ test.describe('Carteles que llevan a donde dicen', () => {
     await expect(page.getByText(/No hay instructoras activas/)).toBeVisible({ timeout: 30_000 });
 
     // Ya no manda a Configuración → Estudio, donde no hay ninguna.
-    await expect(page.getByText(/Añade instructoras en Configuración/)).toHaveCount(0);
+    await expect(page.getByText(/Agregá instructoras en Configuración/)).toHaveCount(0);
 
     // Y el enlace del CARTEL lleva de verdad a /equipo. Se busca dentro del
     // propio aviso: "Equipo" también existe en el menú lateral.
@@ -82,6 +82,6 @@ test.describe('Carteles que llevan a donde dicen', () => {
     await expect(page.getByText(/Tu nombre y datos de contacto de propietaria se gestionan/)).toHaveCount(0);
     // …y el cartel "aún no se puede" (Fase 1 del perfil de la propietaria) ya
     // quedó obsoleto: ahora hay un formulario real.
-    await expect(page.getByText(/Todavía no puedes poner tu nombre aquí/)).toHaveCount(0);
+    await expect(page.getByText(/Todavía no podés poner tu nombre acá/)).toHaveCount(0);
   });
 });

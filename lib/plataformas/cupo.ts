@@ -23,7 +23,7 @@ export function leerPlazasCedidas(texto: string, aforoPorDefecto: number | null)
   if (!/^\d+$/.test(limpio)) return { ok: false, error: 'Los lugares cedidos tienen que ser un número entero (o dejarlo en blanco para no poner límite).' };
   const n = Number(limpio);
   if (aforoPorDefecto != null && n > aforoPorDefecto) {
-    return { ok: false, error: `No puedes ceder más lugares (${n}) de los que tiene la clase (${aforoPorDefecto}).` };
+    return { ok: false, error: `No podés ceder más lugares (${n}) de los que tiene la clase (${aforoPorDefecto}).` };
   }
   if (n > 1000) return { ok: false, error: 'Demasiados lugares.' };
   return { ok: true, plazas: n };

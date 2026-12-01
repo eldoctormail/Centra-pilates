@@ -142,7 +142,7 @@ export function EditorZip({ id }: { id: string }) {
         const body = await res.json().catch(() => null);
         if (cancelado) return;
         if (!res.ok || !body) {
-          setError(body?.error ?? 'No se ha podido cargar el fichero.');
+          setError(body?.error ?? 'No se ha podido cargar el archivo.');
           return;
         }
         contenidoRef.current = body.contenido as string;

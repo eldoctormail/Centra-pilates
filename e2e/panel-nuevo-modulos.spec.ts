@@ -80,7 +80,7 @@ const cifra = (page: Page, etiqueta: 'Activos' | 'En total') =>
 test('como Bonsai: cabecera con activos y total, buscador, grupos con su frase y cada módulo con chapa, interruptor e «Ir»', async ({ page }) => {
   await abrir(page, { ocultos: ['/informes'] });
   await expect(page.getByRole('heading', { level: 1, name: 'Módulos' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Personaliza tu plataforma' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Personalizá tu plataforma' })).toBeVisible();
   await expect(tarjeta(page, '/informes').getByTestId('chapa-modulo')).toHaveText('Oculto');
   const total = await page.getByTestId('modulo-nuevo').count();
   await expect(cifra(page, 'En total')).toHaveText(String(total));
@@ -93,7 +93,7 @@ test('como Bonsai: cabecera con activos y total, buscador, grupos con su frase y
   await expect(tarjeta(page, '/explorar-funciones')).toHaveCount(0);
 
   // Los grupos, con su frase.
-  for (const [grupo, frase] of [['Operación', 'Clases, citas, clientes'], ['Negocio', 'Lo que vendes, lo que cobras']]) {
+  for (const [grupo, frase] of [['Operación', 'Clases, citas, clientes'], ['Negocio', 'Lo que vendés, lo que cobrás']]) {
     const g = page.getByRole('region', { name: grupo });
     await expect(g).toBeVisible();
     await expect(g.getByText(new RegExp(frase))).toBeVisible();
@@ -135,8 +135,8 @@ test('ocultar pregunta antes: qué deja de verse, qué notan los clientes y qué
   await tarjeta(page, '/calendario').getByRole('switch', { name: 'Calendario en el menú' }).click();
   const dialogo = page.getByRole('dialog', { name: '¿Ocultar Calendario?' });
   await expect(dialogo).toBeVisible();
-  await expect(dialogo.getByRole('region', { name: 'Deja de verse' })).toContainText('«Calendario» en el menú, para ti y para tu equipo.');
-  await expect(dialogo.getByRole('region', { name: 'Deja de verse' })).toContainText('Su botón en la barra de abajo del móvil.');
+  await expect(dialogo.getByRole('region', { name: 'Deja de verse' })).toContainText('«Calendario» en el menú, para vos y para tu equipo.');
+  await expect(dialogo.getByRole('region', { name: 'Deja de verse' })).toContainText('Su botón en la barra de abajo del celular.');
   await expect(dialogo.getByRole('region', { name: 'En la app de tus clientes' })).toContainText('siguen viendo tus clases y reservando');
   await expect(dialogo.getByRole('region', { name: 'Sigue igual' })).toContainText('No se borra nada');
   // Hay reservas por delante en el estudio sembrado: el aviso las cuenta.
@@ -152,7 +152,7 @@ test('con automatizaciones encendidas, ocultarlas avisa de que seguirán escribi
   await abrir(page, { automatizaciones: 2, activados: ['/automatizaciones'] });
   await tarjeta(page, '/automatizaciones').getByRole('switch').click();
   const dialogo = page.getByRole('dialog', { name: '¿Ocultar Automatizaciones?' });
-  await expect(dialogo.getByTestId('aviso-ocultar')).toContainText('Tienes 2 automatizaciones encendidas: seguirán escribiendo a tus clientes.');
+  await expect(dialogo.getByTestId('aviso-ocultar')).toContainText('Tenés 2 automatizaciones encendidas: seguirán escribiendo a tus clientes.');
   await expect(dialogo.getByRole('region', { name: 'En la app de tus clientes' })).toContainText('Les siguen llegando los mensajes');
 });
 

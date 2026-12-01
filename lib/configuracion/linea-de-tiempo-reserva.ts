@@ -124,7 +124,7 @@ export function lineaDeTiempoReserva(r: ReglasReserva, inicio: Date): PasoReserv
     cifra(r.reservaMaxSimultaneas) > 0 ? `como mucho ${r.reservaMaxSimultaneas} a la vez` : null,
     cifra(r.reservaMaxPorDia) > 0 ? `como mucho ${r.reservaMaxPorDia === 1 ? 'una' : r.reservaMaxPorDia} al día` : null,
     r.reservaExigirPlan ? 'con un plan o bono que la cubra' : 'sin plan ni bono',
-    r.requiereAprobacion ? 'la apruebas tú' : null,
+    r.requiereAprobacion ? 'la aprobás vos' : null,
     r.bloquearReservaImpago ? 'nunca con un pago fallido' : null,
   ].filter(Boolean);
   pasos.push({ id: 'cierra', cuando: `Hasta el ${instante(menos(inicio, cierre))}`, que: 'Puede reservar', detalle: condiciones.join(' · ') });
@@ -132,28 +132,28 @@ export function lineaDeTiempoReserva(r: ReglasReserva, inicio: Date): PasoReserv
   // 3 y 4 · Cancelar: las frases de su app.
   const ventana = cifra(r.cancelacionVentanaHoras);
   if (ventana > 0) {
-    pasos.push({ id: 'cancela-a-tiempo', cuando: `Hasta el ${instante(menos(inicio, ventana * 60))}`, que: 'Cancela gratis', detalle: frase('cancela-a-tiempo'), tono: 'bien' });
+    pasos.push({ id: 'cancela-a-tiempo', cuando: `Hasta el ${instante(menos(inicio, ventana * 60))}`, que: 'Cancelá gratis', detalle: frase('cancela-a-tiempo'), tono: 'bien' });
     const importe = cifra(r.penalizacionImporteEur);
     const cargo = importe > 0 && r.penalizacionAplicaCancelacionTardia
-      ? ` Además se le cobran ${euros(importe)}${r.penalizacionCobroAutomatico ? '' : ' si lo apruebas'}.`
+      ? ` Además se le cobran ${euros(importe)}${r.penalizacionCobroAutomatico ? '' : ' si lo aprobás'}.`
       : '';
     pasos.push({ id: 'cancela-tarde', cuando: `Después del ${instante(menos(inicio, ventana * 60))}`, que: 'Si cancela tarde', detalle: `${frase('cancela-tarde')}${cargo}`, tono: r.cancelacionDevolverBonoTardia && !cargo ? undefined : 'aviso' });
   } else {
-    pasos.push({ id: 'cancela-a-tiempo', cuando: 'Hasta que empieza', que: 'Cancela gratis', detalle: frase('cancela-a-tiempo'), tono: 'bien' });
+    pasos.push({ id: 'cancela-a-tiempo', cuando: 'Hasta que empieza', que: 'Cancelá gratis', detalle: frase('cancela-a-tiempo'), tono: 'bien' });
   }
 
   // 5 · Si está llena.
   pasos.push({
-    id: 'llena', cuando: 'Si está llena', que: r.permiteListaEspera ? 'Entra en la lista de espera' : 'No puede apuntarse',
+    id: 'llena', cuando: 'Si está llena', que: r.permiteListaEspera ? 'Entrá en la lista de espera' : 'No puede anotarse',
     detalle: frase('plaza-liberada'), tono: r.permiteListaEspera ? undefined : 'aviso',
   });
 
   // 6 · El día de la clase.
   const importe = cifra(r.penalizacionImporteEur);
-  const noViene = importe > 0 && r.penalizacionAplicaNoShow ? ` Si no viene, se le cobran ${euros(importe)}${r.penalizacionCobroAutomatico ? '' : ' si lo apruebas'}.` : '';
+  const noViene = importe > 0 && r.penalizacionAplicaNoShow ? ` Si no viene, se le cobran ${euros(importe)}${r.penalizacionCobroAutomatico ? '' : ' si lo aprobás'}.` : '';
   pasos.push({
     id: 'dia', cuando: instante(inicio), que: 'El día de la clase',
-    detalle: `${r.requiereCheckinQr ? 'Cuenta como asistida si la marcas al pasar lista.' : 'Sin pasar lista: cuenta como asistida al terminar.'}${noViene}`,
+    detalle: `${r.requiereCheckinQr ? 'Cuenta como asistida si la marcás al pasar lista.' : 'Sin pasar lista: cuenta como asistida al terminar.'}${noViene}`,
   });
 
   return pasos;

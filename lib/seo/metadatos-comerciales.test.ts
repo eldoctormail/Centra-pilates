@@ -114,7 +114,7 @@ test('las páginas de conversión terminan la descripción en la acción real', 
   // lo que hacen y no llevan llamada.
   for (const path of ['/', '/precios', '/funcionalidades/reservas-online', '/soluciones/estudio-de-yoga', '/soluciones/estudio-de-pilates-reformer', '/soluciones/programa-de-gestion-para-estudio-de-pilates']) {
     const p = paginaDe(path)!;
-    assert.match(p.descripcion, /Empieza gratis(, sin tarjeta)?\.$/, `${path}: ${p.descripcion}`);
+    assert.match(p.descripcion, /Empezá gratis(, sin tarjeta)?\.$/, `${path}: ${p.descripcion}`);
   }
 });
 

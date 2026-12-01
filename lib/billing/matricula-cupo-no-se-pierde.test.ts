@@ -33,14 +33,14 @@ test('⚠️ checkout embebido: si Stripe repite el PaymentIntent del mismo inte
 // (no se pudieron escribir sus datos, o no se pudo ligar la plaza), la plaza vuelve
 // con la clave de ESE cobro: el conciliador lo vería cancelado con la marca y la
 // devolvería otra vez. Sin clave era −1 neto por petición y la promoción no se agotaba.
-test('⚠️ un cobro que ya existe con la marca y se cancela aquí devuelve la matrícula «una vez», con SU clave', () => {
+test('⚠️ un cobro que ya existe con la marca y se cancela acá devuelve la matrícula «una vez», con SU clave', () => {
   const emb = fuente('../../app/api/public/checkout-embebido/route.ts');
   // Su clave: la del cobro, o la de la fila si es un pago de clase (la misma que usa `plazaDePICancelado`).
   assert.match(emb, /const devolverMatriculaDe = async \(cobroId: string\) => \{[\s\S]*?liberarCupoMatriculaUnaVez\(admin, pagoClase \? claveMatriculaDePagoClase\(pagoClase\.id\) : cobroId,/);
   const sinDatos = emb.slice(emb.indexOf('sin-datos-cancelar-'), emb.indexOf("errorInterno('public/checkout-embebido:datos'"));
   assert.match(sinDatos, /await devolverMatriculaDe\(paymentIntent\.id\);/);
   assert.doesNotMatch(sinDatos, /liberarCupoMatricula\(admin/);
-  const sinPlaza = emb.slice(emb.indexOf('plaza-cancelar-${paymentIntent.id}'), emb.indexOf("'No se pudo iniciar el cobro. Inténtalo de nuevo.' }, { status: 500 }"));
+  const sinPlaza = emb.slice(emb.indexOf('plaza-cancelar-${paymentIntent.id}'), emb.indexOf("'No se pudo iniciar el cobro. Intentalo de nuevo.' }, { status: 500 }"));
   assert.match(sinPlaza, /if \(cancelado\) \{[\s\S]*?await devolverMatriculaDe\(paymentIntent\.id\);/);
 
   const hosp = fuente('../../app/api/stripe/checkout/route.ts');

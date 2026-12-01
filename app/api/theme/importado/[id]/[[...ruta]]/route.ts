@@ -63,7 +63,7 @@ export async function GET(
   const token = req.nextUrl.searchParams.get('t');
   const verificado = verificarTokenPreviewHome(token);
   if (!verificado) {
-    return new NextResponse('Vuelve a abrir la vista previa desde el editor.', { status: 401 });
+    return new NextResponse('Volvé a abrir la vista previa desde el editor.', { status: 401 });
   }
 
   const admin = getSupabaseAdmin();
@@ -84,7 +84,7 @@ export async function GET(
   // código. Sin esto, "editar" partiría del HTML ya reescrito (URLs
   // absolutas, nombre del estudio ya enlazado) y lo guardaría contaminado.
   if (req.nextUrl.searchParams.get('crudo') === '1') {
-    if (!rutaPedida) return NextResponse.json({ error: 'Falta la ruta del fichero' }, { status: 400 });
+    if (!rutaPedida) return NextResponse.json({ error: 'Falta la ruta del archivo' }, { status: 400 });
     const fuente = await contenidoFuenteDeFichero(fila, rutaPedida);
     if (!fuente) return NextResponse.json({ error: 'No encontrado o no es HTML/CSS' }, { status: 404 });
     return NextResponse.json(fuente);
@@ -277,7 +277,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const { id, ruta } = await params;
   if (!ruta || ruta.length === 0) {
-    return NextResponse.json({ error: 'Falta la ruta del fichero a guardar' }, { status: 400 });
+    return NextResponse.json({ error: 'Falta la ruta del archivo a guardar' }, { status: 400 });
   }
   const rutaPedida = ruta.join('/');
 
@@ -288,7 +288,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   }
   const bytes = new TextEncoder().encode(contenido);
   if (bytes.length > LIMITE_FICHERO_EDITADO_BYTES) {
-    return NextResponse.json({ error: 'El fichero supera el límite de 2 MB' }, { status: 413 });
+    return NextResponse.json({ error: 'El archivo supera el límite de 2 MB' }, { status: 413 });
   }
 
   const admin = getSupabaseAdmin();
@@ -312,7 +312,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   try {
     await subirObjetoR2(`${fila.storage_prefix}editado/${rutaPedida}`, bytes, contentTypeDe(rutaPedida));
   } catch (e) {
-    return errorInterno('theme:importado:guardar-fichero', e, 'No se ha podido guardar el fichero.');
+    return errorInterno('theme:importado:guardar-fichero', e, 'No se ha podido guardar el archivo.');
   }
 
   const rutasEditadas: string[] = fila.rutas_editadas ?? [];
@@ -321,7 +321,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       .from('theme_imports')
       .update({ rutas_editadas: [...rutasEditadas, rutaPedida] })
       .eq('id', id);
-    if (error) return errorInterno('theme:importado:guardar-fichero:marcar', error, 'El fichero se subió pero no se pudo registrar.');
+    if (error) return errorInterno('theme:importado:guardar-fichero:marcar', error, 'El archivo se subió pero no se pudo registrar.');
   }
 
   return NextResponse.json({ ok: true });

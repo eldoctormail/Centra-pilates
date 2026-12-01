@@ -47,7 +47,7 @@ export function MiAppDeTienda({ studioId }: { studioId: string }) {
       const res = await fetch(url, { headers: await authHeader(), cache: 'no-store' });
       const d = (await res.json().catch(() => null)) as (Partial<Datos> & { app?: AppDelEstudio | null; error?: string }) | null;
       // 409: ha cambiado de sede en otra pestaña. Lo dice el servidor; reintentar no lo arregla.
-      if (res.status === 409) { setFallo(d?.error ?? 'Has cambiado de sede en otra pestaña: recarga la página.'); return; }
+      if (res.status === 409) { setFallo(d?.error ?? 'Cambiaste de sede en otra pestaña: recargá la página.'); return; }
       if (!res.ok || !d || !(d.bloqueo === null || esBloqueo(d.bloqueo))) { setFallo('No hemos podido leer el estado de tu app.'); return; }
       setDatos({
         bloqueo: d.bloqueo, sedePrincipal: typeof d.sedePrincipal === 'string' ? d.sedePrincipal : null,
@@ -57,7 +57,7 @@ export function MiAppDeTienda({ studioId }: { studioId: string }) {
         retiradaEl: typeof d.retiradaEl === 'string' ? d.retiradaEl : null,
       });
       setFallo(null);
-    } catch { setFallo('No hemos podido leer el estado de tu app: revisa tu conexión.'); }
+    } catch { setFallo('No hemos podido leer el estado de tu app: revisá tu conexión.'); }
   }, [url]);
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void cargar(); }, [cargar]);
@@ -82,9 +82,9 @@ export function MiAppDeTienda({ studioId }: { studioId: string }) {
         setDatos((a) => (a ? { ...a, app: d.app! } : a));
         return;
       }
-      setError(d?.error ?? 'No hemos podido pedirla. Inténtalo de nuevo.');
+      setError(d?.error ?? 'No hemos podido pedirla. Intentalo de nuevo.');
     } catch {
-      setError('No hemos podido pedirla: revisa tu conexión e inténtalo de nuevo.');
+      setError('No hemos podido pedirla: revisá tu conexión e intentalo de nuevo.');
     } finally {
       setEnviando(false);
     }
@@ -117,7 +117,7 @@ export function MiAppDeTienda({ studioId }: { studioId: string }) {
         <p className="text-[13px] leading-relaxed text-muted-foreground">{t.detalle}</p>
         {datos.retiradaEl && (
           <p role="alert" className="rounded-xl bg-warning/15 px-3 py-2 text-[13px] leading-relaxed text-foreground" data-testid="mi-app-margen">
-            Tu plan ya no incluye la app. Si vuelves a {planesConApp().join(' o ')} antes del{' '}
+            Tu plan ya no incluye la app. Si volvés a {planesConApp().join(' o ')} antes del{' '}
             {new Date(datos.retiradaEl).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', timeZone: ZONA_HORARIA })}, todo sigue igual;
             si no, {app.estado === 'PUBLICADA' ? 'la retiramos de la App Store (quien ya la tenga podrá seguir usándola)' : 'dejamos de prepararla'}.{' '}
             <Link href="/suscripcion" className="font-medium underline underline-offset-2">Ver los planes</Link>
@@ -141,7 +141,7 @@ export function MiAppDeTienda({ studioId }: { studioId: string }) {
     const texto: Record<BloqueoPedirApp, string> = {
       plan: `Pedir la app con el nombre y el icono de tu estudio va incluido en ${planes}. Que salga en la App Store depende de la revisión de Apple.`,
       prueba: `Pedir la app con el nombre y el icono de tu estudio va incluido en ${planes}. Se pide con el plan ya pagado, no durante la prueba, y que salga en la App Store depende de la revisión de Apple.`,
-      cobro: 'Hay un cobro de tu plan pendiente. Cuando se resuelva, podrás pedir aquí tu app.',
+      cobro: 'Hay un cobro de tu plan pendiente. Cuando se resuelva, podrás pedir acá tu app.',
       'sin-plan': `Tu plan no está activo. La app con el nombre y el icono de tu estudio va incluida en ${planes}.`,
       sede: `Tu cadena tiene una sola app, con todas sus sedes dentro. Se pide desde ${datos.sedePrincipal ? `«${datos.sedePrincipal}»` : 'su sede principal'}.`,
     };
@@ -180,8 +180,8 @@ export function MiAppDeTienda({ studioId }: { studioId: string }) {
         <span id="ayuda-nombre-app" className="text-[12px] text-muted-foreground">
           {largo
             ? `En la pantalla de inicio caben unas ${LETRAS_BAJO_EL_ICONO} letras: este nombre se verá recortado.`
-            : 'Es el que ve tu cliente en la pantalla de inicio de su móvil.'}
-          {' '}En la App Store no puede haber dos apps con el mismo nombre: si ya está cogido, te escribimos para elegir otro.
+            : 'Es el que ve tu cliente en la pantalla de inicio de su celular.'}
+          {' '}En la App Store no puede haber dos apps con el mismo nombre: si ya está tomado, te escribimos para elegir otro.
         </span>
       </label>
       {aviso && <p role="alert" className="text-[13px] font-medium text-destructive">{aviso}</p>}

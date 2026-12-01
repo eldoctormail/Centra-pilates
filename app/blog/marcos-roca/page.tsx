@@ -44,7 +44,7 @@ export default function AutorPage() {
               <p className="bl-kicker">{AUTOR_BLOG.cargo}</p>
               <h1 className="bl-h1">{AUTOR_BLOG.nombre}</h1>
               <p className="bl-dek">
-                Fundador de Centra, un software de gestión para estudios de Pilates y yoga en España. Escribe sobre emprendimiento, tecnología y cómo se construye un producto desde cero.
+                Fundador de Centra, un software de gestión para estudios de Pilates y yoga en España. Escribí sobre emprendimiento, tecnología y cómo se construye un producto desde cero.
               </p>
               <ul className="bl-datos">
                 <li>{AUTOR_BLOG.ciudad}, {AUTOR_BLOG.pais}</li>
@@ -70,7 +70,7 @@ export default function AutorPage() {
                 Además de construir el producto, firma las <Link href="/recursos">guías de recursos</Link> de Centra sobre cómo abrir y gestionar un estudio de Pilates. Cómo se escriben y se comprueban está contado en <Link href="/sobre-tentare#como-escribimos">Sobre Centra</Link>.
               </p>
               <p>
-                Este blog es su espacio personal: aquí cuenta cómo se construye Centra y lo que va aprendiendo emprendiendo.
+                Este blog es su espacio personal: acá cuenta cómo se construye Centra y lo que va aprendiendo emprendiendo.
               </p>
             </div>
           </div>

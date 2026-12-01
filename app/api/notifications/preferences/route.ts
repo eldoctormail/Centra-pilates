@@ -87,7 +87,7 @@ export async function PUT(req: NextRequest) {
       p_event_type: b.evento as string,
       p_push: b.push as boolean,
     });
-    if (error) return errorInterno('notifications/preferences:put-evento', error, 'No se han podido guardar las preferencias. Inténtalo de nuevo.');
+    if (error) return errorInterno('notifications/preferences:put-evento', error, 'No se han podido guardar las preferencias. Intentalo de nuevo.');
     return NextResponse.json({ ok: true });
   }
 
@@ -111,7 +111,7 @@ export async function PUT(req: NextRequest) {
     .select('id');
 
   const { data: tocadas, error: errUpdate } = await actualizar();
-  if (errUpdate) return errorInterno('notifications/preferences:put', errUpdate, 'No se han podido guardar las preferencias. Inténtalo de nuevo.');
+  if (errUpdate) return errorInterno('notifications/preferences:put', errUpdate, 'No se han podido guardar las preferencias. Intentalo de nuevo.');
   if (tocadas && tocadas.length > 0) return NextResponse.json({ ok: true });
 
   // Aún no había fila: se crea con los defaults de siempre y encima el cambio.
@@ -128,9 +128,9 @@ export async function PUT(req: NextRequest) {
   // seguidos en la misma pantalla). Se resuelve reintentando el update parcial.
   if (errInsert?.code === '23505') {
     const { error } = await actualizar();
-    if (error) return errorInterno('notifications/preferences:put', error, 'No se han podido guardar las preferencias. Inténtalo de nuevo.');
+    if (error) return errorInterno('notifications/preferences:put', error, 'No se han podido guardar las preferencias. Intentalo de nuevo.');
     return NextResponse.json({ ok: true });
   }
-  if (errInsert) return errorInterno('notifications/preferences:put', errInsert, 'No se han podido guardar las preferencias. Inténtalo de nuevo.');
+  if (errInsert) return errorInterno('notifications/preferences:put', errInsert, 'No se han podido guardar las preferencias. Intentalo de nuevo.');
   return NextResponse.json({ ok: true });
 }

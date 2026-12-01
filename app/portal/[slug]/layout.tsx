@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Con su app publicada en la App Store, Safari enseña arriba «Abrir» / «Obtener» (el aviso nativo
   // de Apple; dentro de la app no sale).
   const appTienda = await appDeTiendaPublicada(estudio.id);
-  const descripcion = `Reserva tu clase en ${estudio.nombre}.`;
+  const descripcion = `Reservá tu clase en ${estudio.nombre}.`;
   // La portada CRUDA (la que subió), no `estudio.fotoPortada`, que ya trae la
   // de serie del repo cuando no hay ninguna. `getStudioSeo` está cacheada por
   // petición: es la misma consulta que hizo `cargarEstudio`.

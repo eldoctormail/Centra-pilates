@@ -49,18 +49,18 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Hay permanencia?',
-    a: 'No. Puedes pagar mes a mes o por años, y cancelar cuando quieras. Tus datos son tuyos: puedes exportar alumnas, historial y facturas en cualquier momento, también al irte.',
+    a: 'No. Podés pagar mes a mes o por años, y cancelar cuando quieras. Tus datos son tuyos: podés exportar alumnas, historial y facturas en cualquier momento, también al irte.',
   },
   {
     q: '¿Os lleváis una comisión de lo que cobro a mis alumnas?',
-    a: 'No. Centra no añade ninguna comisión sobre tus cobros ni tiene un marketplace donde competir por tus clientas. ' + (ES
-      ? 'Lo que sí pagas es la comisión de Stripe por procesar cada pago, que es de Stripe y la ves en su propio panel.'
-      : 'Lo que sí pagas es la comisión de Mercado Pago por procesar cada pago, que es de Mercado Pago y la ves en su propio panel.'),
+    a: 'No. Centra no agrega ninguna comisión sobre tus cobros ni tiene un marketplace donde competir por tus clientas. ' + (ES
+      ? 'Lo que sí pagás es la comisión de Stripe por procesar cada pago, que es de Stripe y la ves en su propio panel.'
+      : 'Lo que sí pagás es la comisión de Mercado Pago por procesar cada pago, que es de Mercado Pago y la ves en su propio panel.'),
   },
   {
     q: `¿Qué pasa si supero las ${GRATIS_RESERVAS_MES} reservas al mes del plan Founding Studio?`,
     // Getter: los precios se editan desde /interno/precios.
-    get a() { return `Sigues en ${PLAN_INFO.BASE.nombre} por ${precio(precioFoundingPago())} al mes, con IVA incluido y sin tope de alumnas ni de reservas; con ese plan, ${complementosDePago()} van aparte, como complementos. Tienes ${GRATIS_MARGEN_DIAS} días para pasarte; si no, se cierra el panel y la app de tus alumnas sigue funcionando. Las reservas se cuentan sobre los últimos 30 días, y si tienes varios estudios en el plan gratis, se suman. En el plan gratis, la redacción con IA tiene además un tope de 40 usos al día.`; },
+    get a() { return `Seguís en ${PLAN_INFO.BASE.nombre} por ${precio(precioFoundingPago())} al mes, con IVA incluido y sin tope de alumnas ni de reservas; con ese plan, ${complementosDePago()} van aparte, como complementos. Tenés ${GRATIS_MARGEN_DIAS} días para pasarte; si no, se cierra el panel y la app de tus alumnas sigue funcionando. Las reservas se cuentan sobre los últimos 30 días, y si tenés varios estudios en el plan gratis, se suman. En el plan gratis, la redacción con IA tiene además un tope de 40 usos al día.`; },
   },
   {
     q: '¿Y si un mes falla el cobro de mi suscripción?',
@@ -68,11 +68,11 @@ const FAQ = [
   },
   {
     q: '¿La migración desde otra plataforma cuesta aparte?',
-    a: 'No se cobra aparte. Traes tus datos con los asistentes de importación; tu sistema actual puede seguir funcionando mientras tanto.',
+    a: 'No se cobra aparte. Traés tus datos con los asistentes de importación; tu sistema actual puede seguir funcionando mientras tanto.',
   },
   {
     q: '¿Puedo cambiar de plan más adelante?',
-    a: 'Sí, en los dos sentidos. Si bajas de plan, las funciones exclusivas del plan superior dejan de estar disponibles — por ejemplo, las varias sedes al dejar el plan Cadena.',
+    a: 'Sí, en los dos sentidos. Si bajás de plan, las funciones exclusivas del plan superior dejan de estar disponibles — por ejemplo, las varias sedes al dejar el plan Cadena.',
   },
 ];
 
@@ -98,10 +98,10 @@ export default function PreciosPage() {
           </h1>
           <p style={{ fontSize: 'clamp(17px,1.5vw,20px)', lineHeight: 1.55, color: 'var(--w-texto-2)', margin: '0 auto', maxWidth: 560 }}>
             Tres planes, publicados. Sin «solicita una demo para saber el precio», sin comisión sobre tus cobros y sin
-            permanencia (también si pagas por años).
+            permanencia (también si pagás por años).
           </p>
           <p style={{ display: 'inline-block', marginTop: 20, padding: '8px 16px', borderRadius: 999, background: 'var(--w-olive)', color: 'var(--w-sand)', fontSize: 14, fontWeight: 600 }}>
-            Empieza gratis · Sin tarjeta de crédito
+            Empezá gratis · Sin tarjeta de crédito
           </p>
         </div>
       </header>
@@ -119,8 +119,8 @@ export default function PreciosPage() {
             {LIMITES_GRATIS}; {siPasas()}, y con ese plan {complementosDePago()} van aparte), cuesta {precio(PLAN_INFO.ESTUDIO.precioMes)} al mes en el plan{' '}
             {PLAN_INFO.ESTUDIO.nombre}, que los incluye, y{' '}
             {precio(PLAN_INFO.CADENA.precioMes)} en el plan {PLAN_INFO.CADENA.nombre} (dos o más centros bajo la misma marca).
-            Los precios son públicos, con IVA incluido y sin permanencia. Centra no añade ninguna comisión sobre lo que
-            cobras a tus alumnas: solo pagas la de {ES ? 'Stripe' : 'Mercado Pago'} por procesar cada cobro online, que es de {ES ? 'Stripe' : 'Mercado Pago'}. Traer
+            Los precios son públicos, con IVA incluido y sin permanencia. Centra no agrega ninguna comisión sobre lo que
+            cobrás a tus alumnas: solo pagás la de {ES ? 'Stripe' : 'Mercado Pago'} por procesar cada cobro online, que es de {ES ? 'Stripe' : 'Mercado Pago'}. Traer
             tus datos desde otra plataforma no se cobra aparte.
           </p>
         </section>
@@ -159,15 +159,15 @@ export default function PreciosPage() {
               <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 10 }}>
                 <li style={{ fontSize: 14.5, lineHeight: 1.5, color: 'var(--w-texto)' }}>
                   <strong>La comisión de {ES ? 'Stripe' : 'Mercado Pago'}</strong> por procesar cada cobro online. Es de {ES ? 'Stripe' : 'Mercado Pago'}, la ves en su
-                  panel y Centra no añade nada encima.
+                  panel y Centra no agrega nada encima.
                 </li>
                 <li style={{ fontSize: 14.5, lineHeight: 1.5, color: 'var(--w-texto)' }}>
-                  <strong>Tu número de WhatsApp Business</strong>, si quieres enviar por ese canal: se conecta tu propia
+                  <strong>Tu número de WhatsApp Business</strong>, si querés enviar por ese canal: se conecta tu propia
                   cuenta de Meta, no una compartida.
                 </li>
                 {ES && (
                   <li style={{ fontSize: 14.5, lineHeight: 1.5, color: 'var(--w-texto)' }}>
-                    <strong>Lo que te cobre tu banco</strong> por presentar remesas SEPA, si cobras por domiciliación.
+                    <strong>Lo que te cobre tu banco</strong> por presentar remesas SEPA, si cobrás por domiciliación.
                   </li>
                 )}
               </ul>
@@ -182,7 +182,7 @@ export default function PreciosPage() {
 
         <section style={{ marginTop: 'clamp(44px,5.5vw,68px)' }}>
           <h2 style={{ fontWeight: 600, fontSize: 'clamp(24px,2.8vw,34px)', letterSpacing: 'var(--w-track-h2)', color: 'var(--w-texto)', margin: '0 0 8px' }}>Antes de decidir</h2>
-          <p style={{ fontSize: 16, color: 'var(--w-texto-2)', margin: '0 0 20px' }}>Mira en detalle lo que vas a usar cada día.</p>
+          <p style={{ fontSize: 16, color: 'var(--w-texto-2)', margin: '0 0 20px' }}>Mirá en detalle lo que vas a usar cada día.</p>
           <div className="pre-links">
             {funcionalidades().slice(0, 6).map((f) => (
               <Link key={f.path} href={f.path} style={{ display: 'block', background: 'var(--w-papel)', border: '1px solid var(--w-linea)', borderRadius: 16, padding: '15px 17px', textDecoration: 'none', color: 'inherit', fontSize: 14.5, fontWeight: 600 }}>
@@ -191,7 +191,7 @@ export default function PreciosPage() {
             ))}
           </div>
           <p style={{ fontSize: 15, color: 'var(--w-texto-2)', margin: '18px 0 0' }}>
-            Y si vienes de otra plataforma, la <Link href="/comparativa" style={{ color: 'var(--w-olive)', textDecoration: 'underline', textUnderlineOffset: 3 }}>comparativa</Link> va punto
+            Y si venís de otra plataforma, la <Link href="/comparativa" style={{ color: 'var(--w-olive)', textDecoration: 'underline', textUnderlineOffset: 3 }}>comparativa</Link> va punto
             por punto.
           </p>
         </section>

@@ -80,7 +80,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
           </p>
         ) : cuenta.origen === 'servidor' ? (
           <p className="text-foreground text-pretty">
-            Cobra con la cuenta configurada en el servidor (el archivo <span className="font-mono">.env</span>), terminada en{' '}
+            Cobrá con la cuenta configurada en el servidor (el archivo <span className="font-mono">.env</span>), terminada en{' '}
             <span className="font-mono">{cuenta.tokenFinal}</span>. Si cargás tu cuenta acá, pasa a cobrar en la tuya.
           </p>
         ) : (

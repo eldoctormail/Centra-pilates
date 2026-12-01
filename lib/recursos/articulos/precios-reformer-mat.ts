@@ -29,7 +29,7 @@ const articulo: Articulo = {
   respuesta:
     'Una plaza de reformer cuesta más que una de mat porque el aforo lo fijan las máquinas: los mismos costes de instructora y local se reparten entre seis reformers en lugar de entre doce esterillas. En los seis estudios de nuestra muestra que venden los dos formatos con la misma tarifa, la máquina cuesta entre 1,27 y 2,2 veces el suelo (mediana: 1,6). Con 25 clases a la semana, un 70 % de ocupación y 18,75 € de precio medio por sesión, cada reformer ingresa unos 1.420 € al mes.',
   entradilla:
-    'Muchos estudios ponen al reformer el precio de la competencia y al suelo, lo que queda. Funciona hasta que haces la cuenta: son dos negocios con costes y techos de ingresos distintos bajo el mismo techo. Aquí está la cuenta de cada plaza, lo que factura una máquina y lo que cobran de verdad 32 estudios españoles.',
+    'Muchos estudios ponen al reformer el precio de la competencia y al suelo, lo que queda. Funciona hasta que hacés la cuenta: son dos negocios con costes y techos de ingresos distintos bajo el mismo techo. Acá está la cuenta de cada plaza, lo que factura una máquina y lo que cobran de verdad 32 estudios españoles.',
   secciones: [
     {
       id: 'por-que-cuestan-distinto',
@@ -37,7 +37,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'En suelo, otra alumna cabe casi gratis: una esterilla de estudio cuesta 20,70 € con IVA en la tienda oficial de Elina Pilates. En reformer, el aforo queda fijado el día que compras las máquinas, y un reformer profesional cuesta en la misma tienda entre 2.891,90 y 6.037,90 € con IVA. La instructora y el local cuestan lo mismo con seis alumnas que con doce, así que cada plaza de reformer carga con una parte más grande de esos costes.',
+          texto: 'En suelo, otra alumna cabe casi gratis: una esterilla de estudio cuesta 20,70 € con IVA en la tienda oficial de Elina Pilates. En reformer, el aforo queda fijado el día que comprás las máquinas, y un reformer profesional cuesta en la misma tienda entre 2.891,90 y 6.037,90 € con IVA. La instructora y el local cuestan lo mismo con seis alumnas que con doce, así que cada plaza de reformer carga con una parte más grande de esos costes.',
         },
         {
           t: 'lista',
@@ -68,7 +68,7 @@ const articulo: Articulo = {
             ['Coste por plaza, con la clase llena', '8,02 €', '3,62 €'],
             ['Coste por plaza, al 70 % de ocupación', '11,45 €', '5,17 €'],
           ],
-          nota: 'Ejemplo: 2.400 € de local, 604 € al mes de reserva para renovar máquinas (solo en reformer) y 30 clases a la semana (130 al mes). Son los costes del escenario A de la calculadora de rentabilidad (en suelo, sin la reserva para máquinas); cámbialos por los tuyos.',
+          nota: 'Ejemplo: 2.400 € de local, 604 € al mes de reserva para renovar máquinas (solo en reformer) y 30 clases a la semana (130 al mes). Son los costes del escenario A de la calculadora de rentabilidad (en suelo, sin la reserva para máquinas); cambialos por los tuyos.',
         },
         {
           t: 'p',
@@ -98,7 +98,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Otra forma de verlo: una máquina de 2.891,90 € equivale a 154 sesiones a 18,75 €, y una de 6.037,90 €, a 322. Cada plaza que sale y no se reserva retrasa esa cuenta, y no se recupera: la clase de las 19:00 del martes no se puede vender el miércoles. Pon tus números en la [calculadora de plazas vacías](/soluciones/estudio-de-pilates-reformer) para ver cuánto es al mes en tu estudio.',
+          texto: 'Otra forma de verlo: una máquina de 2.891,90 € equivale a 154 sesiones a 18,75 €, y una de 6.037,90 €, a 322. Cada plaza que sale y no se reserva retrasa esa cuenta, y no se recupera: la clase de las 19:00 del martes no se puede vender el miércoles. Poné tus números en la [calculadora de plazas vacías](/soluciones/estudio-de-pilates-reformer) para ver cuánto es al mes en tu estudio.',
         },
       ],
     },
@@ -123,7 +123,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'La regla práctica: el precio mínimo de cada formato es su coste por plaza a tu ocupación real, más el margen que quieras y el 21 % de IVA. A partir de ahí, compárate con los estudios de tu zona y tu formato, no con una media nacional.',
+          texto: 'La regla práctica: el precio mínimo de cada formato es su coste por plaza a tu ocupación real, más el margen que quieras y el 21 % de IVA. A partir de ahí, comparate con los estudios de tu zona y tu formato, no con una media nacional.',
         },
       ],
     },
@@ -135,15 +135,15 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             { titulo: 'Bonos y cuotas por formato', texto: 'Un bono de reformer y otro de suelo, cada uno con su precio. Es lo más claro para la alumna y lo más fácil de explicar en recepción.' },
-            { titulo: 'Un bono con créditos', texto: 'Si prefieres un solo producto, la sesión de reformer descuenta más créditos que la de suelo. Mantienes la diferencia sin multiplicar bonos, pero hay que explicarlo bien.' },
+            { titulo: 'Un bono con créditos', texto: 'Si preferís un solo producto, la sesión de reformer descuenta más créditos que la de suelo. Mantenés la diferencia sin multiplicar bonos, pero hay que explicarlo bien.' },
             { titulo: 'La cuota que cubre los dos', texto: 'Para quien hace los dos formatos cada semana: una cuota con un límite de clases a la semana, más cara que la de solo suelo.' },
             { titulo: 'La escalera dentro de cada formato', texto: 'Suelta, bono de 5, bono de 10 y cuota, cada escalón más barato por sesión que el anterior. Cómo hacerla, en [bonos de pilates](/recursos/bonos-de-pilates).' },
           ],
         },
         {
           t: 'nota',
-          titulo: 'Revisa los precios una vez al año',
-          texto: 'Y siempre que suba un coste importante (alquiler, salarios) o que una franja tenga lista de espera fija. Sube primero donde hay cola, avisa con antelación y respeta el precio a quien ya tiene un bono en curso.',
+          titulo: 'Revisá los precios una vez al año',
+          texto: 'Y siempre que suba un coste importante (alquiler, salarios) o que una franja tenga lista de espera fija. Subí primero donde hay cola, avisá con antelación y respeta el precio a quien ya tiene un bono en curso.',
         },
       ],
     },
@@ -158,7 +158,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Una ventana de cancelación clara**, más larga en reformer que en suelo si quieres: quien cancela tarde pierde la sesión. Plantilla y ley, en [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
+            '**Una ventana de cancelación clara**, más larga en reformer que en suelo si querés: quien cancela tarde pierde la sesión. Plantilla y ley, en [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
             '**Lista de espera que da la plaza sola** a la siguiente en cuanto alguien cancela a tiempo.',
             '**Recordatorio de la clase** el día antes: buena parte de las faltas son olvidos. Más tácticas, en [cómo reducir las cancelaciones y los plantones](/recursos/reducir-cancelaciones-ultima-hora).',
           ],
@@ -166,7 +166,7 @@ const articulo: Articulo = {
         {
           t: 'producto',
           titulo: 'El reformer y el mat, cada uno con su precio y sus reglas',
-          texto: 'En Centra los bonos y las cuotas pueden ser de un tipo de clase concreto, si defines los puestos de la sala la alumna elige su reformer al reservar, y la plaza que se libera pasa sola a la primera de la lista de espera. Gratis hasta 150 reservas al mes, sin permanencia.',
+          texto: 'En Centra los bonos y las cuotas pueden ser de un tipo de clase concreto, si definís los puestos de la sala la alumna elige su reformer al reservar, y la plaza que se libera pasa sola a la primera de la lista de espera. Gratis hasta 150 reservas al mes, sin permanencia.',
         },
       ],
     },
@@ -212,7 +212,7 @@ const articulo: Articulo = {
   },
   revision: [
     'Precios de Elina Pilates y de la muestra de 32 estudios: 25-sep-2026.',
-    'El ejemplo de costes es el escenario A de rentabilidad-estudio-de-pilates; si cambia allí, cambia aquí.',
+    'El ejemplo de costes es el escenario A de rentabilidad-estudio-de-pilates; si cambia allí, cambiá acá.',
   ],
 };
 

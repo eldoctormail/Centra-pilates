@@ -32,7 +32,7 @@ export async function PUT(req: NextRequest) {
     .eq('id', sesion.studioId).maybeSingle();
   if (errLeer || !studio) {
     return errorInterno('estudio:sepa:leer', errLeer ?? new Error('sin estudio'),
-      'No se ha podido leer tu estudio. Inténtalo de nuevo en unos segundos.');
+      'No se ha podido leer tu estudio. Intentalo de nuevo en unos segundos.');
   }
 
   const esDuena = studio.owner_auth_user_id === sesion.userId;
@@ -58,7 +58,7 @@ export async function PUT(req: NextRequest) {
     .eq('id', studio.id);
   if (errUpd) {
     return errorInterno('estudio:sepa:actualizar', errUpd,
-      'No se han podido guardar los datos SEPA. Vuelve a intentarlo.');
+      'No se han podido guardar los datos SEPA. Volvé a intentarlo.');
   }
 
   // Constancia en Actividad, con el IBAN enmascarado. Si falla, no se deshace

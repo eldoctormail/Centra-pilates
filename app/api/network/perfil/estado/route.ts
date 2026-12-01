@@ -37,10 +37,10 @@ const SELECT_COLUMNAS = `
 // son conceptos distintos, un perfil incompleto pero localizable puede
 // publicarse igual).
 function motivoNoPublicable(fila: Pick<FilaRedPerfil, 'nombre' | 'ciudad' | 'especialidades'>): string | null {
-  if (!fila.nombre?.trim()) return 'Añade tu nombre antes de publicar.';
-  if (!fila.ciudad?.trim()) return 'Añade tu ciudad antes de publicar: es el primer filtro que usan los estudios.';
+  if (!fila.nombre?.trim()) return 'Agregá tu nombre antes de publicar.';
+  if (!fila.ciudad?.trim()) return 'Agregá tu ciudad antes de publicar: es el primer filtro que usan los estudios.';
   if (!fila.especialidades || fila.especialidades.length === 0) {
-    return 'Añade al menos una especialidad antes de publicar.';
+    return 'Agregá al menos una especialidad antes de publicar.';
   }
   return null;
 }
@@ -64,11 +64,11 @@ export async function PATCH(req: NextRequest) {
     .eq('auth_user_id', usuario.userId)
     .maybeSingle();
   if (errLeer) return errorInterno('network:perfil:estado:leer', errLeer, 'No se ha podido leer tu perfil.');
-  if (!perfil) return errorPeticion('Todavía no tienes un perfil creado.', 404);
+  if (!perfil) return errorPeticion('Todavía no tenés un perfil creado.', 404);
 
   if (perfil.estado === 'suspended') {
     return errorPeticion(
-      'Tu perfil ha sido suspendido por moderación y no puedes modificarlo. Contacta con soporte si crees que es un error.',
+      'Tu perfil ha sido suspendido por moderación y no podés modificarlo. Contactá con soporte si crees que es un error.',
       403,
     );
   }

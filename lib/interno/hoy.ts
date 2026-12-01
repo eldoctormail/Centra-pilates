@@ -124,7 +124,7 @@ export function tareasDeHoy(f: FuentesTareas, ahora: Date): Tarea[] {
     out.push({
       tipo: 'denuncias', tono: 'rojo', n, href: '/interno/denuncias',
       titulo: `${n} ${plural(n, 'denuncia', 'denuncias')} de la app de los estudios sin revisar`,
-      porque: `Te ${plural(n, 'toca', 'tocan')} a ti: ${plural(n, 'va', 'van')} contra el estudio o el estudio no ${plural(n, 'la', 'las')} revisó en 24 h. Apple exige actuar sobre lo denunciado (App Store 1.2).${f.denuncias.masAntigua ? ` La más antigua llegó ${haceCuanto(f.denuncias.masAntigua, ahora)}.` : ''}`,
+      porque: `Te ${plural(n, 'toca', 'tocan')} a vos: ${plural(n, 'va', 'van')} contra el estudio o el estudio no ${plural(n, 'la', 'las')} revisó en 24 h. Apple exige actuar sobre lo denunciado (App Store 1.2).${f.denuncias.masAntigua ? ` La más antigua llegó ${haceCuanto(f.denuncias.masAntigua, ahora)}.` : ''}`,
       boton: plural(n, 'Revisarla', 'Revisarlas'),
     });
   }

@@ -70,7 +70,7 @@ test.describe('Tus sedes (Configuración > Estudio)', () => {
     await expect(tarjeta.getByText('2 sedes en tu cadena')).toBeVisible();
     await expect(tarjeta.getByText('Pilates Centro')).toBeVisible();
     await expect(tarjeta.getByText('Pilates Norte')).toBeVisible();
-    await expect(tarjeta.getByText('Estás aquí')).toBeVisible();
+    await expect(tarjeta.getByText('Estás acá')).toBeVisible();
     await expect(tarjeta.getByRole('button', { name: 'Cambiarme' })).toBeVisible();
   });
 

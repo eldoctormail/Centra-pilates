@@ -27,7 +27,7 @@ export function AyudaPregunta({ categoria, actual }: { categoria: string; actual
           </div>
           {resultados.length > 0 ? (
             <ul>{resultados.map((r) => <li key={r.href}><Link href={r.href}><small>{r.categoriaTitulo}</small>{r.articulo.titulo}</Link></li>)}</ul>
-          ) : <p>Prueba con otras palabras, o escribe a una persona con «Chat humano».</p>}
+          ) : <p>Probá con otras palabras, o escribí a una persona con «Chat humano».</p>}
         </div>
       )}
       <form onSubmit={(e) => { e.preventDefault(); setEnviada(q.trim()); }} role="search">

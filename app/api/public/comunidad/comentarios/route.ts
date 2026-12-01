@@ -60,7 +60,7 @@ export async function GET(req: NextRequest) {
   const audiencia = await audienciaDelPost(admin, { postId, studioId });
   if (!audiencia) return NextResponse.json({ error: 'Publicación no encontrada.' }, { status: 404 });
   if (!await socioEnLaAudiencia(admin, { studioId, socioId, audiencia })) {
-    return NextResponse.json({ error: 'Esta publicación no está dirigida a ti' }, { status: 403 });
+    return NextResponse.json({ error: 'Esta publicación no está dirigida a vos' }, { status: 403 });
   }
 
   const [{ data, error }, bloqueadas] = await Promise.all([
@@ -121,7 +121,7 @@ export async function POST(req: NextRequest) {
   // segmento destinatario. Mismo guard de audiencia que el GET y que el RSVP.
   const audiencia = ((post.audiencia as DestinatariosCampana | null) ?? 'TODAS');
   if (!await socioEnLaAudiencia(admin, { studioId, socioId, audiencia })) {
-    return NextResponse.json({ error: 'Esta publicación no está dirigida a ti' }, { status: 403 });
+    return NextResponse.json({ error: 'Esta publicación no está dirigida a vos' }, { status: 403 });
   }
 
   // Normas aceptadas y filtro de palabras (App Store 1.2), antes de guardar nada.

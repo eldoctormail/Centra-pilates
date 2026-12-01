@@ -4,15 +4,15 @@ import { abrirSeccion, volverDeHerramienta } from './ayudas.ts';
 export const clases: Capitulo = {
   id: 'clases',
   titulo: 'Mis clases y citas',
-  frase: 'Lo que ofreces: los tipos de clase que programas en la agenda y las citas individuales.',
+  frase: 'Lo que ofrecés: los tipos de clase que programás en la agenda y las citas individuales.',
   async guion(g, pos) {
     const { page } = g;
-    await abrirSeccion(g, pos, 'clases', 'Mis clases y citas', 'Lo que ofreces: tus tipos de clase y tus citas individuales.',
-      'Segundo capítulo: Mis clases y citas. Aquí defines lo que ofreces: los tipos de clase que programas en la agenda y las citas individuales.');
+    await abrirSeccion(g, pos, 'clases', 'Mis clases y citas', 'Lo que ofrecés: tus tipos de clase y tus citas individuales.',
+      'Segundo capítulo: Mis clases y citas. Acá definís lo que ofrecés: los tipos de clase que programás en la agenda y las citas individuales.');
 
     // ── Tipos de clase ──
     g.momento('tipos-de-clase');
-    await g.mientras('Los tipos de clase son tus tipos de sesión: Reformer, Suelo, Embarazadas… Cada uno lleva su nombre, su duración, sus plazas y, si quieres, sus propias reglas de reserva. Entramos.', async () => {
+    await g.mientras('Los tipos de clase son tus tipos de sesión: Reformer, Suelo, Embarazadas… Cada uno lleva su nombre, su duración, sus plazas y, si querés, sus propias reglas de reserva. Entramos.', async () => {
       await g.clic(page.locator('#fila-herramienta-tipos-de-clase'));
       await page.getByRole('heading', { name: 'Tipos de clase', exact: true }).waitFor();
     });

@@ -107,7 +107,7 @@ const panel = (page: Page) => page.getByTestId('mapeo-planes');
 
 async function subirYRevisar(page: Page, csv = CSV_MOMENCE) {
   await page.goto('/migracion');
-  await expect(page.getByRole('button', { name: /Analizar|Subir|arrastra/i }).first())
+  await expect(page.getByRole('button', { name: /Analizar|Subir|arrastrá/i }).first())
     .toBeVisible({ timeout: 30_000 });
   await page.locator('input[type=file]').setInputFiles({
     name: 'bonos.csv', mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf8'),
@@ -171,8 +171,8 @@ test.describe('Emparejar los planes del CSV con las tarifas del estudio', () => 
     await seedSesionDeDuena(page);
     await subirYRevisar(page);
 
-    await expect(panel(page).getByText(/Todavía no tienes tarifas creadas/)).toBeVisible();
-    await expect(panel(page).getByText(/Créalas en Paquetes/)).toBeVisible();
+    await expect(panel(page).getByText(/Todavía no tenés tarifas creadas/)).toBeVisible();
+    await expect(panel(page).getByText(/Crealas en Paquetes/)).toBeVisible();
   });
 
   test('si los planes YA casan, no se molesta con el panel', async ({ page }) => {

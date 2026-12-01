@@ -124,7 +124,7 @@ async function marcarLasTres(page: Page) {
   for (let i = 0; i < 3; i++) await bloques.nth(i).click();
 }
 
-test('marcar clases no abre el panel: cambia lo que significa el clic', async ({ page }) => {
+test('marcar clases no abre el panel: cambiá lo que significa el clic', async ({ page }) => {
   await montar(page, [], []);
   await page.getByRole('button', { name: /Reformer/ }).first().click({ timeout: 20_000 });
   // Si hubiera abierto la clase saldría su ficha.
@@ -132,7 +132,7 @@ test('marcar clases no abre el panel: cambia lo que significa el clic', async ({
   await expect(page.getByText('1 clase marcada')).toBeVisible();
 });
 
-test('cuenta clientes distintas, no reservas, y descarta la que ya da esa instructora', async ({ page }) => {
+test('cuenta clientes distintas, no reservás, y descarta la que ya da esa instructora', async ({ page }) => {
   await montar(page, [], []);
   await marcarLasTres(page);
   await expect(page.getByText('3 clases marcadas')).toBeVisible();

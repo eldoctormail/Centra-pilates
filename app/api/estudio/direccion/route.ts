@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     .from('studios').select('id, slug').eq('id', sesion.studioId).maybeSingle();
   if (errLeer || !actual) {
     return errorInterno('estudio:direccion:leer', errLeer ?? new Error('sin estudio'),
-      'No se ha podido leer tu estudio. Inténtalo de nuevo en unos segundos.');
+      'No se ha podido leer tu estudio. Intentalo de nuevo en unos segundos.');
   }
   if (actual.slug === pedido) {
     return NextResponse.json({ ok: true, slug: pedido, sinCambios: true });
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   const { data: libre } = await admin.rpc('slug_estudio_disponible', { p_slug: pedido });
   if (libre !== true) {
     return NextResponse.json(
-      { error: 'Esa dirección ya está en uso por otro estudio. Prueba con otra.' },
+      { error: 'Esa dirección ya está en uso por otro estudio. Probá con otra.' },
       { status: 409 },
     );
   }
@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
     // 23505: ya estaba (el estudio vuelve a una dirección que tuvo antes).
     if (errHist && errHist.code !== '23505') {
       return errorInterno('estudio:direccion:historico', errHist,
-        'No se ha podido guardar la dirección anterior, así que no se ha cambiado nada. Inténtalo de nuevo.');
+        'No se ha podido guardar la dirección anterior, así que no se ha cambiado nada. Intentalo de nuevo.');
     }
   }
 
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
     .from('studios').update({ slug: pedido }).eq('id', actual.id);
   if (errUpd) {
     return errorInterno('estudio:direccion:actualizar', errUpd,
-      'No se ha podido cambiar la dirección. Vuelve a intentarlo.');
+      'No se ha podido cambiar la dirección. Volvé a intentarlo.');
   }
 
   // Si la nueva dirección era una vieja de ESTE mismo estudio, deja de serlo.

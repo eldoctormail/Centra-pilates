@@ -68,7 +68,7 @@ const RECIEN: DatosAltaNueva = {
 
 test('alta nueva: cinco tareas en el orden del valor, con los textos de la maqueta', () => {
   assert.deepEqual(TAREAS_ALTA_NUEVA.map(t => t.titulo), [
-    'Crea tu cuenta', 'Crea tu primera clase', 'Comparte el enlace de tu app', 'Trae a tus clientes', 'Recibe tu primera reserva',
+    'Creá tu cuenta', 'Creá tu primera clase', 'Compartí el enlace de tu app', 'Traé a tus clientes', 'Recibí tu primera reserva',
   ]);
   // La primera clase va a «Tu primera clase» del PR-4, no a Configuración.
   const clase = TAREAS_ALTA_NUEVA.find(t => t.id === 'primera-clase')!;
@@ -102,7 +102,7 @@ test('alta nueva: la primera clase es la RESERVABLE, nunca «tiene un tipo de cl
 });
 
 test('alta nueva: con clase que aún no se puede reservar, se dice qué falta y se lleva a arreglarlo', () => {
-  const aviso = { texto: 'Un cliente nuevo todavía no puede reservar desde tu página: pides bono…', href: '/configuracion?tab=conexiones#integracion-stripe' };
+  const aviso = { texto: 'Un cliente nuevo todavía no puede reservar desde tu página: pedís bono…', href: '/configuracion?tab=conexiones#integracion-stripe' };
   const t = primerosPasosAltaNueva({ ...RECIEN, avisoClase: aviso }).tareas[1];
   assert.equal(t.para, aviso.texto);
   assert.deepEqual(t.accion, { label: 'Ver qué falta', href: aviso.href });
@@ -142,9 +142,9 @@ test('alta nueva: solo falta la primera reserva, que no se puede hacer a mano: �
 test('alta nueva: opcionales sin «SEPA», con sus enlaces reales; las sedes, solo si dijo varias', () => {
   const p = primerosPasosAltaNueva(RECIEN);
   assert.deepEqual(p.opcionales.map(o => o.titulo), [
-    'Pon tu logo y tu color', 'Cobra online con Stripe', 'Tus datos fiscales, para facturar', 'Invita a tu equipo',
+    'Poné tu logo y tu color', 'Cobrá online con Stripe', 'Tus datos fiscales, para facturar', 'Invitá a tu equipo',
   ]);
-  assert.equal(p.opcionales.find(o => o.id === 'stripe')!.nota, 'si cobras en el estudio, no');
+  assert.equal(p.opcionales.find(o => o.id === 'stripe')!.nota, 'si cobrás en el estudio, no');
   for (const o of p.opcionales) assert.doesNotMatch(`${o.titulo} ${o.nota}`, /SEPA/i);
   // Los enlaces escritos a mano son los del catálogo de Configuración.
   assert.equal(p.opcionales.find(o => o.id === 'stripe')!.href, hrefDeTarjeta('integracion-stripe'));
@@ -155,12 +155,12 @@ test('alta nueva: opcionales sin «SEPA», con sus enlaces reales; las sedes, so
 
   const tres = primerosPasosAltaNueva({ ...RECIEN, sedes: { total: 3, abiertas: 1 } });
   const sedes = tres.opcionales.find(o => o.id === 'sedes')!;
-  assert.equal(sedes.titulo, 'Abre tus otras 2 sedes');
+  assert.equal(sedes.titulo, 'Abrí tus otras 2 sedes');
   assert.equal(sedes.nota, `plan Cadena, ${PLAN_INFO.CADENA.precioMes} €/mes`);
   assert.equal(sedes.hecha, false);
   assert.equal(primerosPasosAltaNueva({ ...RECIEN, sedes: { total: 3, abiertas: 3 } }).opcionales.find(o => o.id === 'sedes')!.hecha, true);
-  assert.equal(tituloOtrasSedes(2), 'Abre tu otra sede');
-  assert.equal(tituloOtrasSedes(5), 'Abre tus otras 4 o más sedes');
+  assert.equal(tituloOtrasSedes(2), 'Abrí tu otra sede');
+  assert.equal(tituloOtrasSedes(5), 'Abrí tus otras 4 o más sedes');
 });
 
 test('alta nueva: los textos caben, y todo enlace es del panel', () => {

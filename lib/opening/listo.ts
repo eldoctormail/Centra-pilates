@@ -83,13 +83,13 @@ export const HREF_LISTO: Record<IdComprobacion, string> = {
 
 /** Lo que hay que hacer, para el brief («Siguiente paso: …»). */
 export const ACCION_LISTO: Record<IdComprobacion, string> = {
-  clases: 'Publica las clases de tu apertura',
-  pagina: 'Pon la dirección de tu página de reservas',
-  venta: 'Pon a la venta un plan que cubra tus clases',
-  stripe: `Deja ${NOMBRE_PASARELA} listo para cobrar`,
-  fiscal: 'Completa tus datos fiscales',
-  antelacion: 'Revisa con cuánta antelación se puede reservar',
-  suave: 'Invita a alguien a tu apertura suave',
+  clases: 'Publicá las clases de tu apertura',
+  pagina: 'Poné la dirección de tu página de reservas',
+  venta: 'Poné a la venta un plan que cubra tus clases',
+  stripe: `Dejá ${NOMBRE_PASARELA} listo para cobrar`,
+  fiscal: 'Completá tus datos fiscales',
+  antelacion: 'Revisá con cuánta antelación se puede reservar',
+  suave: 'Invitá a alguien a tu apertura suave',
 };
 
 const n = (x: number, uno: string, varios: string) => `${x} ${x === 1 ? uno : varios}`;
@@ -137,9 +137,9 @@ export function evaluarListo(d: DatosListo, now: Date, puedeAbrir: (href: string
     id: 'venta', titulo: 'Algo que vender', bloquea: d.exigirPlan,
     estado: cubren.length > 0 ? 'OK' : 'FALTA',
     detalle: cubren.length > 0 ? ''
-      : vendibles.length > 0 ? 'Pides bono para reservar y ninguno de tus planes a la venta cubre las clases de tu apertura.'
-      : d.exigirPlan ? 'Pides bono para reservar y no tienes ningún plan a la venta.'
-      : 'No tienes ningún plan a la venta.',
+      : vendibles.length > 0 ? 'Pedís bono para reservar y ninguno de tus planes a la venta cubre las clases de tu apertura.'
+      : d.exigirPlan ? 'Pedís bono para reservar y no tenés ningún plan a la venta.'
+      : 'No tenés ningún plan a la venta.',
   });
 
   // 4 · Stripe que cobra de verdad (charges_enabled), no solo conectado.
@@ -149,7 +149,7 @@ export function evaluarListo(d: DatosListo, now: Date, puedeAbrir: (href: string
     detalle: d.stripe === 'PUEDE' ? ''
       : d.stripe === 'SIN_CUENTA' ? `${NOMBRE_PASARELA} sin conectar: nadie puede comprar un bono desde tu página.`
       : d.stripe === 'NO_PUEDE' ? `${NOMBRE_PASARELA} está conectado pero aún no puede cobrar: termina la verificación en ${NOMBRE_PASARELA}.`
-      : `${NOMBRE_PASARELA} no ha contestado. Vuelve a comprobarlo en un momento.`,
+      : `${NOMBRE_PASARELA} no ha contestado. Volvé a comprobarlo en un momento.`,
   });
 
   // 5 · Datos fiscales como los pide la factura (NIF con dígito de control).
@@ -177,7 +177,7 @@ export function evaluarListo(d: DatosListo, now: Date, puedeAbrir: (href: string
       id: 'antelacion', titulo: 'Reservas abiertas', bloquea: false,
       estado: falta ? 'FALTA' : 'OK',
       detalle: falta
-        ? `Solo dejas reservar con ${n(d.antelacionMaximaDias, 'día', 'días')} de antelación: tu primera clase no se podrá reservar hasta el ${diaDeApertura(abre)}.`
+        ? `Solo dejás reservar con ${n(d.antelacionMaximaDias, 'día', 'días')} de antelación: tu primera clase no se podrá reservar hasta el ${diaDeApertura(abre)}.`
         : '',
     });
   }

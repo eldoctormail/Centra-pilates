@@ -21,7 +21,7 @@ test('Mi perfil: cada campo tiene su etiqueta asociada (se alcanza por ella y al
   }
 });
 
-test('Libreta en el móvil: la tabla se desplaza dentro de su hoja y la página no se ensancha', async ({ page }) => {
+test('Libreta en el celular: la tabla se desplaza dentro de su hoja y la página no se ensancha', async ({ page }) => {
   await montar(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await ir(page, 'libreta');

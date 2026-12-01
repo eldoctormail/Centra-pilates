@@ -89,13 +89,13 @@ export function validarVideo(body: unknown, articulosValidos: ReadonlySet<string
   const articulo = typeof b.articulo === 'string' ? b.articulo.trim() : '';
   if (!articulosValidos.has(articulo)) return { ok: false, error: 'Esa guía no existe en el Centro de ayuda.' };
   const vimeo = typeof b.vimeo === 'string' ? extraerVimeo(b.vimeo) : null;
-  if (!vimeo) return { ok: false, error: 'Pega el enlace de Vimeo (o su número). Si el vídeo es «no listado», el enlace completo lleva el código final.' };
+  if (!vimeo) return { ok: false, error: 'Pegá el enlace de Vimeo (o su número). Si el vídeo es «no listado», el enlace completo lleva el código final.' };
   const titulo = typeof b.titulo === 'string' ? b.titulo.trim() : '';
   if (titulo.length < 3 || titulo.length > 120) return { ok: false, error: 'El título tiene que tener entre 3 y 120 caracteres.' };
   const duracion = typeof b.duracionSeg === 'number' ? b.duracionSeg : Number(b.duracionSeg);
   if (!Number.isInteger(duracion) || duracion < 5 || duracion > 3600) return { ok: false, error: 'La duración va en segundos, entre 5 y 3600.' };
   const nivel = typeof b.nivel === 'string' ? b.nivel : '';
-  if (!NIVELES_VALIDOS.includes(nivel as NivelVideo)) return { ok: false, error: 'Elige un nivel.' };
+  if (!NIVELES_VALIDOS.includes(nivel as NivelVideo)) return { ok: false, error: 'Elegí un nivel.' };
   const resultadoBruto = typeof b.resultado === 'string' ? b.resultado.trim() : '';
   if (resultadoBruto && (resultadoBruto.length < 5 || resultadoBruto.length > 200)) return { ok: false, error: '«Lo que vas a conseguir» va entre 5 y 200 caracteres, o vacío.' };
   return {

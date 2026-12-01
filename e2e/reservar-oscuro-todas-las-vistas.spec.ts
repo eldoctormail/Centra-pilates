@@ -150,7 +150,7 @@ test('la hoja de reserva no deja ninguna superficie clara', async ({ page }) => 
   // de detalle — un tap en la tarjeta lleva DIRECTO al flujo de acceso
   // ("Entra para reservar"), que es ahora la superficie más grande que se
   // abre encima de todo.
-  await expect(page.getByRole('heading', { name: /entra para reservar/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: /entrá para reservar/i })).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(900);
   const claras = await clarasEn(page);
   expect(claras, `hoja de reserva:\n${claras.join('\n')}`).toEqual([]);

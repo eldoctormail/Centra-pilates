@@ -10,7 +10,7 @@ export type ResultadoApi<T> =
   | { ok: true; datos: T }
   | { ok: false; mensaje: string; codigo?: string; errores?: Partial<Record<CampoDemo, string>>; sesionCaducada?: boolean };
 
-const SIN_RED = 'No hemos podido conectar. Revisa tu conexión y vuelve a intentarlo; lo que has escrito sigue aquí.';
+const SIN_RED = 'No hemos podido conectar. Revisá tu conexión y volvé a intentarlo; lo que escribiste sigue acá.';
 
 async function llamar<T>(ruta: string, cuerpo: Record<string, unknown>): Promise<ResultadoApi<T>> {
   let r: Response;
@@ -25,7 +25,7 @@ async function llamar<T>(ruta: string, cuerpo: Record<string, unknown>): Promise
   if (!r.ok) {
     return {
       ok: false,
-      mensaje: typeof json?.error === 'string' ? json.error : 'No hemos podido continuar. Vuelve a intentarlo.',
+      mensaje: typeof json?.error === 'string' ? json.error : 'No hemos podido continuar. Volvé a intentarlo.',
       codigo: typeof json?.codigo === 'string' ? json.codigo : undefined,
       errores: (json?.errores as Partial<Record<CampoDemo, string>> | undefined) ?? undefined,
       sesionCaducada: r.status === 401,

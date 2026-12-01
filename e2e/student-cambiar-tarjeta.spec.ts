@@ -78,7 +78,7 @@ async function montar(page: Page, o: {
 const embebidos = (page: Page) => page.evaluate(() => (window as unknown as { __TENTARE_EMBEDDED?: { montado: boolean }[] }).__TENTARE_EMBEDDED ?? []);
 const completar = (page: Page) => page.evaluate(() => (window as unknown as { __TENTARE_EMBEDDED_COMPLETE: () => boolean }).__TENTARE_EMBEDDED_COMPLETE());
 
-test.describe('Student PWA · cambiar y añadir tarjeta sin salir de la app', () => {
+test.describe('Student PWA · cambiar y agregar tarjeta sin salir de la app', () => {
   test.describe.configure({ timeout: 150_000 });
   test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
 
@@ -113,13 +113,13 @@ test.describe('Student PWA · cambiar y añadir tarjeta sin salir de la app', ()
     expect(a.sinMockear()).toEqual([]);
   });
 
-  test('añadir: sin tarjeta, «Añadir tarjeta» y la misma hoja', async ({ page }) => {
+  test('agregar: sin tarjeta, «Agregar tarjeta» y la misma hoja', async ({ page }) => {
     const { a, c } = await montar(page, { conTarjeta: false, confirmar: () => ({ status: 200, body: { confirmacion: 'guardada', tarjeta: MASTER } }) });
     const vacio = page.getByTestId('sin-tarjeta');
     await expect(vacio).toBeVisible({ timeout: 60_000 });
     await expect(vacio).not.toContainText('podrá cobrarte');
-    await vacio.getByRole('button', { name: 'Añadir tarjeta' }).click();
-    await expect(page.getByRole('dialog', { name: 'Añadir tarjeta' })).toBeVisible({ timeout: 30_000 });
+    await vacio.getByRole('button', { name: 'Agregar tarjeta' }).click();
+    await expect(page.getByRole('dialog', { name: 'Agregar tarjeta' })).toBeVisible({ timeout: 30_000 });
     await expect.poll(async () => (await embebidos(page)).filter((e) => e.montado).length, { timeout: 30_000 }).toBe(1);
     expect(await completar(page)).toBe(true);
     await expect(page.getByRole('heading', { name: 'Tarjeta guardada' })).toBeVisible({ timeout: 30_000 });
@@ -131,7 +131,7 @@ test.describe('Student PWA · cambiar y añadir tarjeta sin salir de la app', ()
     expect(a.sinMockear()).toEqual([]);
   });
 
-  test('⚠️ método de cobros sin sus cuatro dígitos en el payload: se enseña con lo de Stripe y se ofrece CAMBIAR, no añadir', async ({ page }) => {
+  test('⚠️ método de cobros sin sus cuatro dígitos en el payload: se enseña con lo de Stripe y se ofrece CAMBIAR, no agregar', async ({ page }) => {
     const { c } = await montar(page, {
       conTarjeta: false,
       lista: { tarjetas: [{ id: 'pm_cobros', marca: 'visa', ultimos4: '1111', caducidad: '01/29', paraCobros: true }], cobros: { hayMetodo: true } },
@@ -142,7 +142,7 @@ test.describe('Student PWA · cambiar y añadir tarjeta sin salir de la app', ()
     expect(c.lista).toBeGreaterThan(0);
   });
 
-  test('quitar sigue funcionando igual: confirma y la quita cuando el servidor dice que sí', async ({ page }) => {
+  test('quitar sigue funcionando igual: confirmá y la quita cuando el servidor dice que sí', async ({ page }) => {
     const { a, c } = await montar(page);
     await expect(page.getByTestId('tarjeta')).toContainText('4242', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Quitar tarjeta' }).click();
@@ -156,8 +156,8 @@ test.describe('Student PWA · cambiar y añadir tarjeta sin salir de la app', ()
 
   for (const [nombre, resp, texto] of [
     ['400', { status: 400, body: { error: 'Tu estudio todavía no acepta tarjetas desde la app.' } }, 'Tu estudio todavía no acepta tarjetas desde la app.'],
-    ['500', { status: 500, body: { error: 'x' } }, 'No hemos podido abrir el formulario de la tarjeta. Inténtalo de nuevo.'],
-    ['red caída', { status: 0, abortar: true }, 'No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.'],
+    ['500', { status: 500, body: { error: 'x' } }, 'No hemos podido abrir el formulario de la tarjeta. Intentalo de nuevo.'],
+    ['red caída', { status: 0, abortar: true }, 'No hemos podido conectar. Comprobá tu conexión e intentalo de nuevo.'],
   ] as const) {
     test(`⚠️ abrir el formulario falla (${nombre}): se dice, se puede reintentar, y ni se monta Stripe ni dice «guardada»`, async ({ page }) => {
       const { c } = await montar(page, { abrir: (n) => (n === 1 ? resp : { status: 200, body: { clientSecret: 'cs_test_tarjeta123_secret_x', checkoutSessionId: SESION } }) });

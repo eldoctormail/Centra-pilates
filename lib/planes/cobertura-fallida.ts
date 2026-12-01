@@ -20,17 +20,17 @@ export function avisoCoberturaFallida(p: {
   const nombre = `«${p.nombre.trim() || 'La tarifa'}»`;
   if (p.editando) {
     if (p.desactivada) {
-      return `Los cambios de ${nombre} se han guardado, pero no a qué clases da acceso, así que la hemos dejado sin poner a la venta. Ábrela con el lápiz, elige sus clases y vuelve a ponerla a la venta.`;
+      return `Los cambios de ${nombre} se han guardado, pero no a qué clases da acceso, así que la hemos dejado sin poner a la venta. Abrila con el lápiz, elegí sus clases y volvé a ponerla a la venta.`;
     }
     // No se dice «sigue con las de antes»: si antes valía para todas, sigue así.
-    return `Los cambios de ${nombre} se han guardado, pero no a qué clases da acceso. Ábrela con el lápiz y revísalas.`;
+    return `Los cambios de ${nombre} se han guardado, pero no a qué clases da acceso. Abrila con el lápiz y revisalas.`;
   }
   if (p.desactivada) {
-    return `${nombre} se ha creado, pero no hemos podido guardar a qué clases da acceso, así que la hemos dejado sin poner a la venta. Ábrela con el lápiz, elige sus clases y vuelve a ponerla a la venta.`;
+    return `${nombre} se ha creado, pero no hemos podido guardar a qué clases da acceso, así que la hemos dejado sin poner a la venta. Abrila con el lápiz, elegí sus clases y volvé a ponerla a la venta.`;
   }
   if (!p.aLaVenta) {
-    return `${nombre} se ha creado sin poner a la venta, pero no hemos podido guardar a qué clases da acceso. Ábrela con el lápiz y elígelas.`;
+    return `${nombre} se ha creado sin poner a la venta, pero no hemos podido guardar a qué clases da acceso. Abrila con el lápiz y elegilas.`;
   }
   // Se pidió a la venta y no se pudo retirar: vale para todas las clases.
-  return `${nombre} se ha creado y está a la venta, pero no hemos podido guardar a qué clases da acceso: ahora vale para TODAS. Ábrela con el lápiz y elígelas, o quítala de la venta.`;
+  return `${nombre} se ha creado y está a la venta, pero no hemos podido guardar a qué clases da acceso: ahora vale para TODAS. Abrila con el lápiz y elegilas, o quitala de la venta.`;
 }

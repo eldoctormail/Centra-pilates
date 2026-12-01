@@ -136,7 +136,7 @@ function EditorCambios({ cambios, onChange, deshabilitado }: {
         onClick={() => onChange([...cambios, { texto: '', etiqueta: 'MEJORA', imagenUrl: null }])}
         className="mt-0.5 flex w-fit items-center gap-1 text-[12px] font-semibold text-brand-medio"
       >
-        <Plus className="size-3.5" /> Añadir cambio
+        <Plus className="size-3.5" /> Agregar cambio
       </button>
     </div>
   );
@@ -307,7 +307,7 @@ function NuevaVersion({ onCreada }: { onCreada: () => void }) {
         Crear como borrador
       </button>
       <p className="mt-1.5 text-[11.5px] text-muted-foreground">
-        Se crea en borrador. Añade sus cambios y publícala cuando esté lista.
+        Se crea en borrador. Agrega sus cambios y publicala cuando esté lista.
       </p>
     </div>
   );
@@ -364,7 +364,7 @@ function BadgeNuevoMenu() {
       </div>
       <p className="mt-1 text-[12.5px] text-muted-foreground">
         La entrada que elijas sale con un distintivo <strong>NUEVO</strong> en el menú de
-        todas las propietarias. Se queda ahí hasta que la quites tú aquí abajo — no
+        todas las propietarias. Se queda ahí hasta que la quites vos acá abajo — no
         caduca ni se apaga sola.
       </p>
 

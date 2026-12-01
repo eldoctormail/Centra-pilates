@@ -29,7 +29,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para exportar los datos de un cliente' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para exportar los datos de un cliente' }, { status: 403 });
   }
 
   const admin = getSupabaseAdmin();
@@ -50,7 +50,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
         studio_id: sesion.studioId, socio_id: socioId,
         leido_por_user_id: sesion.userId, leido_por_nombre: sesion.nombre, leido_por_rol: sesion.rol,
       });
-      if (eLectura) return errorInterno('socios/exportar:lectura-salud', eLectura, 'No se ha podido registrar el acceso a su ficha de salud. Inténtalo de nuevo.');
+      if (eLectura) return errorInterno('socios/exportar:lectura-salud', eLectura, 'No se ha podido registrar el acceso a su ficha de salud. Intentalo de nuevo.');
     }
 
     const etiqueta = `datos-${datos.socia.nombre ?? ''}-${datos.socia.apellidos ?? ''}`;

@@ -26,17 +26,17 @@ const articulo: Articulo = {
       id: 'es-rentable-un-estudio-de-pilates',
       titulo: '¿Es rentable un estudio de pilates? Depende de cuatro números',
       bloques: [
-        { t: 'p', texto: 'Un estudio de pilates vende plazas, y cada clase tiene un techo: sus reformers o sus esterillas. La rentabilidad no depende de si el pilates está de moda, sino de cuatro números que puedes medir:' },
+        { t: 'p', texto: 'Un estudio de pilates vende plazas, y cada clase tiene un techo: sus reformers o sus esterillas. La rentabilidad no depende de si el pilates está de moda, sino de cuatro números que podés medir:' },
         {
           t: 'lista',
           items: [
             '**Plazas por clase:** cuántas máquinas o esterillas caben en la sala.',
-            '**Clases a la semana:** cuántas franjas abres de verdad.',
-            '**Ocupación:** qué parte de esas plazas vendes y no se quedan vacías.',
-            '**Precio medio por plaza:** lo que ingresas de media por cada plaza ocupada, sin IVA.',
+            '**Clases a la semana:** cuántas franjas abrís de verdad.',
+            '**Ocupación:** qué parte de esas plazas vendés y no se quedan vacías.',
+            '**Precio medio por plaza:** lo que ingresás de media por cada plaza ocupada, sin IVA.',
           ],
         },
-        { t: 'p', texto: 'Enfrente, los costes: instructoras, local, máquinas y cobros. Por encima del punto de equilibrio ganas; por debajo pierdes, aunque las horas punta vayan llenas. Y cuenta tu sueldo como coste, o la cuenta engaña.' },
+        { t: 'p', texto: 'Enfrente, los costes: instructoras, local, máquinas y cobros. Por encima del punto de equilibrio ganas; por debajo perdés, aunque las horas punta vayan llenas. Y cuenta tu sueldo como coste, o la cuenta engaña.' },
       ],
     },
     {
@@ -44,7 +44,7 @@ const articulo: Articulo = {
       titulo: 'La fórmula de ingresos de un estudio de pilates',
       bloques: [
         { t: 'nota', titulo: 'La fórmula', texto: '**Ingresos al mes = plazas por clase × clases a la semana × 4,33 × ocupación × precio medio por plaza sin IVA.** 4,33 son las semanas de un mes medio (52 ÷ 12).' },
-        { t: 'p', texto: 'El número más engañoso es el precio medio por plaza. Si casi todas tus alumnas pagan cuota, una de 75 € al mes por una clase semanal son 18,75 € por sesión contando cuatro clases al mes (17,31 € si cuentas las 4,33 semanas que tiene un mes de media), no 25 €, y con dos clases baja más. Referencias de mercado de nuestro [estudio de precios de 32 estudios](/recursos/precio-clase-de-pilates):' },
+        { t: 'p', texto: 'El número más engañoso es el precio medio por plaza. Si casi todas tus alumnas pagan cuota, una de 75 € al mes por una clase semanal son 18,75 € por sesión contando cuatro clases al mes (17,31 € si contás las 4,33 semanas que tiene un mes de media), no 25 €, y con dos clases baja más. Referencias de mercado de nuestro [estudio de precios de 32 estudios](/recursos/precio-clase-de-pilates):' },
         {
           t: 'tabla',
           cabecera: ['Producto (mediana de la muestra)', 'Por sesión, con IVA', 'Por sesión, sin IVA (÷ 1,21)'],
@@ -55,21 +55,21 @@ const articulo: Articulo = {
             ['Suelo en grupo, cuota de 1 clase semanal', '13,75 €', '11,36 €'],
             ['Suelo en grupo, cuota de 2 clases semanales', '10,63 €', '8,79 €'],
           ],
-          nota: 'Medianas de 32 estudios españoles (25-sep-2026); fuentes en el estudio de precios. Sin IVA = ÷ 1,21 (tipo general del 21 %); si tus clases llevan otro tipo o no llevan IVA, ajústalo.',
+          nota: 'Medianas de 32 estudios españoles (25-sep-2026); fuentes en el estudio de precios. Sin IVA = ÷ 1,21 (tipo general del 21 %); si tus clases llevan otro tipo o no llevan IVA, ajustalo.',
         },
-        { t: 'p', texto: 'Calcula el tuyo con datos reales: ingresos por clases del último mes, sin IVA, entre las plazas reservadas. A una particular se le anuncia el precio con impuestos, pero esa parte no es tuya: si tus clases llevan IVA y a qué tipo, lo explicamos en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates).' },
+        { t: 'p', texto: 'Calculá el tuyo con datos reales: ingresos por clases del último mes, sin IVA, entre las plazas reservadas. A una particular se le anuncia el precio con impuestos, pero esa parte no es tuya: si tus clases llevan IVA y a qué tipo, lo explicamos en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates).' },
       ],
     },
     {
       id: 'costes-fijos-y-variables',
       titulo: 'Costes fijos y variables de un estudio de pilates',
       bloques: [
-        { t: 'p', texto: 'Separa los costes en cuatro grupos, porque se comportan distinto cuando cambia la ocupación:' },
+        { t: 'p', texto: 'Separá los costes en cuatro grupos, porque se comportan distinto cuando cambia la ocupación:' },
         {
           t: 'tabla',
           cabecera: ['Tipo', 'Qué entra', 'Cómo se comporta'],
           filas: [
-            ['Fijos del estudio', 'Alquiler, suministros, seguros, gestoría, software, publicidad, tu cuota de autónoma o la nómina de recepción', 'Los pagas con la sala vacía o llena'],
+            ['Fijos del estudio', 'Alquiler, suministros, seguros, gestoría, software, publicidad, tu cuota de autónoma o la nómina de recepción', 'Los pagás con la sala vacía o llena'],
             ['Por clase', 'La instructora de cada clase', 'Se paga si la clase se da, aunque venga una sola alumna'],
             ['Máquinas', 'Reformers y demás aparatos: compra, mantenimiento y reposición', 'Es inversión: lo prudente es apartar una reserva cada mes'],
             ['Variables', 'Comisiones de cobro, toallas, consumibles', 'Suben con cada plaza vendida'],
@@ -79,7 +79,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Instructora.** El coste que más pesa. Referencias por horas y en nómina en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates); cuenta lo que te cuesta a ti, no lo que ella recibe en neto.',
+            '**Instructora.** El coste que más pesa. Referencias por horas y en nómina en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates); cuenta lo que te cuesta a vos, no lo que ella recibe en neto.',
             '**Máquinas.** En la tienda oficial de Elina Pilates, un reformer profesional cuesta de 2.891,90 € a 6.037,90 € con IVA. Seis de los más caros son 36.227,40 €: repartidos en cinco años (una hipótesis, no un plazo fiscal), unos 604 € al mes; seis de los más sencillos, unos 289 €. El resto de la inversión, en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
             '**Cobros.** Según las tarifas públicas de Stripe para España, una tarjeta estándar europea cuesta 1,5 % + 0,25 € por cobro y un adeudo SEPA, 0,35 €: en 100 cuotas de 75 €, 137,50 € o 35 € al mes.',
           ],
@@ -90,18 +90,18 @@ const articulo: Articulo = {
       id: 'punto-de-equilibrio',
       titulo: 'Punto de equilibrio de un estudio de pilates',
       bloques: [
-        { t: 'p', texto: 'Es la ocupación a la que ingresas justo lo que gastas. Se calcula en cinco pasos:' },
+        { t: 'p', texto: 'Es la ocupación a la que ingresás justo lo que gastás. Se calcula en cinco pasos:' },
         {
           t: 'pasos',
           items: [
             { titulo: 'Suma los costes fijos del mes', texto: 'Local y gastos generales, reserva para máquinas e instructoras de todas las clases del mes (coste por clase × clases a la semana × 4,33).' },
-            { titulo: 'Calcula las plazas del mes', texto: 'Plazas por clase × clases a la semana × 4,33.' },
-            { titulo: 'Calcula lo que deja cada plaza', texto: 'Precio medio por plaza sin IVA, menos las comisiones de cobro.' },
-            { titulo: 'Divide', texto: 'Ocupación de equilibrio = costes fijos del mes ÷ (plazas del mes × lo que deja cada plaza).' },
-            { titulo: 'Súmate a ti', texto: 'Repite la cuenta añadiendo a los costes lo que quieres sacar al mes para ti. Esa es la ocupación que necesitas de verdad.' },
+            { titulo: 'Calculá las plazas del mes', texto: 'Plazas por clase × clases a la semana × 4,33.' },
+            { titulo: 'Calculá lo que deja cada plaza', texto: 'Precio medio por plaza sin IVA, menos las comisiones de cobro.' },
+            { titulo: 'Dividí', texto: 'Ocupación de equilibrio = costes fijos del mes ÷ (plazas del mes × lo que deja cada plaza).' },
+            { titulo: 'Sumate a vos', texto: 'Repetí la cuenta agregando a los costes lo que querés sacar al mes para vos. Esa es la ocupación que necesitás de verdad.' },
           ],
         },
-        { t: 'p', texto: 'Haz la cuenta con tus números. La calculadora usa la misma fórmula y arranca con el escenario A de más abajo: en «costes fijos» van el local, los gastos generales y la reserva para máquinas, y en «ingreso medio por plaza», lo que te queda sin IVA y sin comisiones.' },
+        { t: 'p', texto: 'Hacé la cuenta con tus números. La calculadora usa la misma fórmula y arranca con el escenario A de más abajo: en «costes fijos» van el local, los gastos generales y la reserva para máquinas, y en «ingreso medio por plaza», lo que te queda sin IVA y sin comisiones.' },
         { t: 'herramienta', id: 'calculadora-rentabilidad' },
         { t: 'descarga', recurso: 'modelo-estudio-12-meses' },
         { t: 'p', texto: 'Clase a clase se entiende mejor: reparte los costes del estudio entre las clases del mes, suma la instructora y divide entre lo que deja una plaza. En el escenario A, cada clase necesita 3,2 alumnas de 6: con dos, pierde dinero aunque «se haya dado».' },
@@ -112,7 +112,7 @@ const articulo: Articulo = {
       id: 'cuanto-gana-un-estudio-de-pilates-al-mes',
       titulo: 'Cuánto gana un estudio de pilates al mes: tres escenarios de ejemplo',
       bloques: [
-        { t: 'p', texto: 'Tres estudios inventados con precios reales: cambia cada cifra por la tuya.' },
+        { t: 'p', texto: 'Tres estudios inventados con precios reales: cambiá cada cifra por la tuya.' },
         {
           t: 'tabla',
           cabecera: ['Concepto (ejemplo)', 'A · Reformer, 6 máquinas', 'B · Reformer, 10 máquinas', 'C · Suelo, 12 plazas'],
@@ -137,7 +137,7 @@ const articulo: Articulo = {
             '**Manda el techo de cada clase.** Con 6 reformers, una clase llena deja como máximo 93 € sin IVA; con 12 esterillas al precio de suelo, 136 €. Por eso A, el más parecido a un estudio boutique pequeño, necesita llenar más de la mitad de sus plazas solo para cubrir gastos.',
             '**Más máquinas abaratan cada plaza.** B paga más alquiler y más reformers, pero los reparte entre muchas más plazas: su equilibrio baja al 34 %.',
             '**El suelo necesita más alumnas.** C cubre gastos antes, pero al 60 % tiene que llenar 936 plazas al mes, frente a las 468 de A: el doble de alumnas que captar y retener.',
-            '**Tu sueldo cambia la foto.** Sumar 2.000 € al mes para ti sube el listón de A del 52,8 % al 69,7 %. Si das tú clases, bajas el coste de instructoras, pero ese trabajo es tu sueldo: no lo cuentes dos veces.',
+            '**Tu sueldo cambia la foto.** Sumar 2.000 € al mes para vos sube el listón de A del 52,8 % al 69,7 %. Si das vos clases, bajas el coste de instructoras, pero ese trabajo es tu sueldo: no lo cuentes dos veces.',
           ],
         },
       ],
@@ -162,12 +162,12 @@ const articulo: Articulo = {
           items: [
             '**Llena las horas valle.** En el ejemplo es la que más mueve: la sala, la luz y a menudo la instructora ya están pagadas. Ideas en [cómo subir la ocupación de tus clases valle](/recursos/ocupacion-clases-valle).',
             '**Pon al reformer el precio que le toca.** En los estudios que venden los dos formatos, la máquina cuesta 1,6 veces el suelo de mediana: cómo calcularlo, en [reformer vs. mat](/recursos/precios-reformer-mat).',
-            '**Retén antes de captar.** Una alumna con cuota de 75 € al mes son 900 € al año; cada baja que evitas es una alumna nueva que no tienes que buscar.',
+            '**Retén antes de captar.** Una alumna con cuota de 75 € al mes son 900 € al año; cada baja que evitas es una alumna nueva que no tenés que buscar.',
             '**Corta las cancelaciones de última hora.** Una plaza que se libera tarde y nadie ocupa es ocupación perdida: ventana de cancelación, recordatorios y lista de espera, en [cómo reducir las cancelaciones de última hora](/recursos/reducir-cancelaciones-ultima-hora).',
-            '**Ajusta el coste de instructora a la ocupación.** Una clase que no llega a su mínimo se paga igual: mueve, fusiona o da tú las franjas que no cubren su coste.',
+            '**Ajusta el coste de instructora a la ocupación.** Una clase que no llega a su mínimo se paga igual: mueve, fusiona o da vos las franjas que no cubren su coste.',
           ],
         },
-        { t: 'p', texto: 'Para decidir necesitas el margen clase a clase, no la media del mes. El [informe de rentabilidad por clase de Centra](/funcionalidades/informes-y-rentabilidad) da, para cada clase, lo que ingresó menos lo que costó su instructora, y la [lista de espera automática](/funcionalidades/lista-de-espera) ofrece la plaza que se libera, al momento o con plazo para aceptarla.' },
+        { t: 'p', texto: 'Para decidir necesitás el margen clase a clase, no la media del mes. El [informe de rentabilidad por clase de Centra](/funcionalidades/informes-y-rentabilidad) da, para cada clase, lo que ingresó menos lo que costó su instructora, y la [lista de espera automática](/funcionalidades/lista-de-espera) ofrece la plaza que se libera, al momento o con plazo para aceptarla.' },
         {
           t: 'llamada',
           texto: 'Para saber qué clases pagan su coste sin hacer la cuenta a mano, el informe de rentabilidad por clase de Centra resta a lo que ingresó cada clase lo que costó su instructora.',
@@ -181,25 +181,25 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Hacer cuentas con el IVA dentro.** Si tus clases lo llevan, una parte de lo que cobras es de Hacienda.',
+            '**Hacer cuentas con el IVA dentro.** Si tus clases lo llevan, una parte de lo que cobrás es de Hacienda.',
             '**Tomar la clase que se llena como media.** La de las 19:00 del lunes no es tu ocupación: cuenta también las de media mañana.',
             '**Usar la clase suelta como precio medio.** Si casi todas pagan cuota, tu precio real por sesión puede quedar un 20 % por debajo, la diferencia mediana en nuestro estudio de precios.',
             '**Olvidar las semanas sin clases.** Vacaciones y festivos quitan ingresos; el alquiler se paga igual.',
-            '**No apartar nada para las máquinas.** Si no reservas cada mes, la reparación o el cambio de un reformer llega de golpe.',
+            '**No apartar nada para las máquinas.** Si no reservás cada mes, la reparación o el cambio de un reformer llega de golpe.',
             '**Dejar tu sueldo fuera.** Un estudio que cubre gastos pero no te paga es un empleo sin sueldo.',
           ],
         },
-        { t: 'p', texto: 'Haz la cuenta con los datos reales del último trimestre y repítela cada tres meses.' },
+        { t: 'p', texto: 'Hacé la cuenta con los datos reales del último trimestre y repítela cada tres meses.' },
       ],
     },
   ],
   faq: [
     { q: '¿Cuánto gana un estudio de pilates al mes?', a: 'Depende de plazas, ocupación, precio y costes. En nuestro ejemplo de 6 reformers con 30 clases semanales y precio de mercado, el margen antes de tu sueldo va de unos 850 € al mes con un 60 % de ocupación a unos 2.040 € con un 70 %; con 10 reformers y 40 clases, al 60 %, unos 6.850 €.' },
-    { q: '¿Cuál es el punto de equilibrio de un estudio de pilates?', a: 'La ocupación a la que ingresas lo mismo que gastas: costes fijos del mes entre plazas del mes por lo que deja cada plaza. En los tres ejemplos del artículo, entre el 32,5 % y el 52,8 %; con 2.000 € de sueldo dentro, entre el 41,6 % y el 69,7 %.' },
-    { q: '¿Qué ocupación necesita un estudio de pilates para ser rentable?', a: 'La que supera su punto de equilibrio con tu sueldo incluido. En los ejemplos, cerca de un 70 % con 6 reformers y entre un 42 % y un 44 % con 10 reformers o 12 plazas de suelo: cuantas más plazas por clase, menos ocupación necesitas.' },
+    { q: '¿Cuál es el punto de equilibrio de un estudio de pilates?', a: 'La ocupación a la que ingresás lo mismo que gastás: costes fijos del mes entre plazas del mes por lo que deja cada plaza. En los tres ejemplos del artículo, entre el 32,5 % y el 52,8 %; con 2.000 € de sueldo dentro, entre el 41,6 % y el 69,7 %.' },
+    { q: '¿Qué ocupación necesita un estudio de pilates para ser rentable?', a: 'La que supera su punto de equilibrio con tu sueldo incluido. En los ejemplos, cerca de un 70 % con 6 reformers y entre un 42 % y un 44 % con 10 reformers o 12 plazas de suelo: cuantas más plazas por clase, menos ocupación necesitás.' },
     { q: '¿Es más rentable el pilates reformer o el de suelo?', a: 'Por plaza, el reformer, que cuesta unas 1,6 veces lo que el suelo. Por clase, depende de las plazas: 6 reformers dejan como máximo 93 € por clase sin IVA y 12 esterillas, 136 €. El suelo necesita más alumnas; el reformer, más inversión.' },
-    { q: '¿Cuánto se tarda en recuperar la inversión de un estudio de pilates?', a: 'Divide la inversión inicial entre el margen que te queda cada mes después de tu sueldo. Por ejemplo, 50.000 € con 1.000 € de margen al mes tardan 50 meses; con 2.500 €, 20 meses.' },
-    { q: '¿El negocio de pilates es rentable?', a: 'Puede serlo, pero no por moda: depende de cuántas plazas vendes, a qué precio medio y con qué costes fijos. En el ejemplo de este artículo, un estudio con 6 reformers cubre gastos hacia el 53 % de ocupación y necesita cerca del 70 % para dejarte además 2.000 € al mes. Haz la cuenta con tus números en la calculadora.' },
+    { q: '¿Cuánto se tarda en recuperar la inversión de un estudio de pilates?', a: 'Dividí la inversión inicial entre el margen que te queda cada mes después de tu sueldo. Por ejemplo, 50.000 € con 1.000 € de margen al mes tardan 50 meses; con 2.500 €, 20 meses.' },
+    { q: '¿El negocio de pilates es rentable?', a: 'Puede serlo, pero no por moda: depende de cuántas plazas vendés, a qué precio medio y con qué costes fijos. En el ejemplo de este artículo, un estudio con 6 reformers cubre gastos hacia el 53 % de ocupación y necesita cerca del 70 % para dejarte además 2.000 € al mes. Hacé la cuenta con tus números en la calculadora.' },
     { q: '¿Cuál es el modelo de negocio de un estudio de pilates?', a: 'Vender plazas en clases con aforo limitado: sobre todo cuotas mensuales (31 de los 32 estudios de nuestro estudio de precios publican alguna), bonos de sesiones, clases sueltas y sesiones privadas. Los costes son sobre todo fijos, local e instructoras, así que el resultado lo decide la ocupación.' },
     { q: '¿Cada cuánto hay que revisar la rentabilidad?', a: 'Al menos cada trimestre, y clase a clase: la media del mes esconde franjas que pierden dinero. Las que no cubren su coste durante varias semanas son candidatas a moverse o fusionarse.' },
   ],
@@ -216,11 +216,11 @@ const articulo: Articulo = {
     '/funcionalidades/informes-y-rentabilidad',
   ],
   cta: {
-    titulo: 'Mira qué clases pagan su coste, una a una',
-    texto: 'El informe de rentabilidad por clase de Centra resta a lo que ingresó cada clase lo que costó su instructora, y la lista de espera automática ofrece las plazas que se liberan. Empieza gratis, sin tarjeta.',
+    titulo: 'Mirá qué clases pagan su coste, una a una',
+    texto: 'El informe de rentabilidad por clase de Centra resta a lo que ingresó cada clase lo que costó su instructora, y la lista de espera automática ofrece las plazas que se liberan. Empezá gratis, sin tarjeta.',
   },
   revision: [
-    'Los precios de los escenarios son medianas del artículo precio-clase-de-pilates (32 fuentes listadas allí); si se actualiza ese estudio, actualizar aquí.',
+    'Los precios de los escenarios son medianas del artículo precio-clase-de-pilates (32 fuentes listadas allí); si se actualiza ese estudio, actualizar acá.',
     'Son supuestos de ejemplo, no datos: 25 € por clase de instructora (coste para el estudio; el artículo cuanto-cobra-una-instructora-de-pilates da 20 € la hora como cifra más repetida en ofertas, de 14 a 30 € en máquinas), 2.400 y 3.600 € de local y gastos generales, 2 % de comisiones y reserva de máquinas a 60 meses.',
     'El precio sin IVA aplica el 21 % (tipo general, AEAT). Coincide con el artículo iva-clases-de-pilates del lote (21 % en un estudio privado).',
     'Precio del reformer: de 2.891,90 € (Aluminum HL1) a 6.037,90 € (Master Instructor Physio), IVA incluido, en la tienda oficial de Elina Pilates el 25-sep-2026; los escenarios usan el más caro, para no quedarse cortas. Coincide con el rango del artículo cuanto-cuesta-abrir-un-estudio-de-pilates.',

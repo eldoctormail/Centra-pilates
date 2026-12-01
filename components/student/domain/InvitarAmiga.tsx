@@ -49,8 +49,8 @@ export function InvitarAmiga({ slug, socioId, nombreEstudio, premio = null }: {
         data-testid="abrir-invitar"
       >
         <span className="stack" style={{ ['--gap' as string]: '2px' }}>
-          <span className="t-card-title">Invita a una amiga</span>
-          <span className="t-meta">Comparte {nombreEstudio} con quien quieras</span>
+          <span className="t-card-title">Invitá a una amiga</span>
+          <span className="t-meta">Compartí {nombreEstudio} con quien quieras</span>
           {premio && <span className="t-meta" data-testid="premio-invitar">{premio}</span>}
         </span>
         <Icono nombre="chevron-derecha" tamano={18} stroke="var(--subtle-foreground)" className="no-shrink" />
@@ -58,10 +58,10 @@ export function InvitarAmiga({ slug, socioId, nombreEstudio, premio = null }: {
 
       <Sheet open={abierta} onClose={() => setAbierta(false)} label="Invitar a una amiga">
         <div className="stack" style={{ ['--gap' as string]: 'var(--s-3)', paddingBottom: 'var(--s-4)' }}>
-          <h2 className="t-title">Invita a una amiga</h2>
+          <h2 className="t-title">Invitá a una amiga</h2>
           <p className="t-small t-dim">
             Este enlace la lleva a darse de alta en {nombreEstudio}. Cuando se apunte,
-            quedará registrado que la trajiste tú.
+            quedará registrado que la trajiste vos.
           </p>
 
           <p
@@ -87,8 +87,8 @@ export function InvitarAmiga({ slug, socioId, nombreEstudio, premio = null }: {
               className={'note ' + (copiado ? 'note--ok' : 'note--warn')}
             >
               {copiado
-                ? 'Copiado. Ya puedes pegarlo donde quieras.'
-                : 'No hemos podido copiarlo. Selecciona el enlace de arriba y cópialo a mano.'}
+                ? 'Copiado. Ya podés pegarlo donde quieras.'
+                : 'No hemos podido copiarlo. Seleccioná el enlace de arriba y copialo a mano.'}
             </p>
           )}
         </div>

@@ -51,7 +51,7 @@ async function manejar(req: NextRequest, metodo: 'POST' | 'PATCH') {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ ok: false, error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol) || !puedeGestionarCalendario(sesion.rol)) {
-    return NextResponse.json({ ok: false, error: 'No tienes permiso para cambiar clases fijas' }, { status: 403 });
+    return NextResponse.json({ ok: false, error: 'No tenés permiso para cambiar clases fijas' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;

@@ -34,7 +34,7 @@ test('un teléfono suelto vale como WhatsApp', () => {
   assert.equal(hrefCanal('whatsapp', '0034 612 34 56 78'), 'https://wa.me/34612345678');
   // Con su prefijo, se respeta (un número de fuera).
   assert.equal(hrefCanal('whatsapp', '+351 912 345 678'), 'https://wa.me/351912345678');
-  assert.equal(hrefCanal('whatsapp', 'llámame'), null);
+  assert.equal(hrefCanal('whatsapp', 'llamame'), null);
 });
 
 test('un dominio a secas vale como web', () => {

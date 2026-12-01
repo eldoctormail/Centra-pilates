@@ -56,7 +56,7 @@ test('el PUT solo escribe los canales PRESENTES en el body', () => {
   assert.match(
     put,
     /typeof b\[canal\] === 'boolean'/,
-    'El PUT tiene que distinguir "no me mandes este campo" de "ponlo a false" ' +
+    'El PUT tiene que distinguir "no me mandes este campo" de "ponelo a false" ' +
     'mirando qué claves vienen; si no, vuelve a ser un upsert de fila completa.',
   );
   assert.ok(
@@ -84,7 +84,7 @@ test('el PUT no responde ok cuando no hay ningún canal que guardar', () => {
 for (const rel of [PREFERENCIAS, SUBSCRIBE]) {
   test(`${rel}: valida la pertenencia al estudio antes de escribir studio_id`, () => {
     const fuente = leer(rel);
-    assert.ok(fuente.includes('studio_id: b.studioId'), `${rel} ya no escribe el studio_id del body: revisa este test`);
+    assert.ok(fuente.includes('studio_id: b.studioId'), `${rel} ya no escribe el studio_id del body: revisá este test`);
     assert.ok(
       fuente.includes('socioAutenticado(') && fuente.includes('verificarSesionStaff('),
       `${rel} escribe el studio_id del body sin comprobar que esa persona pertenezca ` +
@@ -99,7 +99,7 @@ test('el PUT por tipo pasa por la misma comprobación de pertenencia', () => {
   const put = cuerpoDelPut(leer(PREFERENCIAS));
   const pertenencia = put.indexOf('socioAutenticado(');
   const rpc = put.indexOf(".rpc('fijar_push_evento'");
-  assert.ok(rpc > 0, 'el PUT por tipo ya no llama a fijar_push_evento: revisa este test');
+  assert.ok(rpc > 0, 'el PUT por tipo ya no llama a fijar_push_evento: revisá este test');
   assert.ok(pertenencia > 0 && pertenencia < rpc, 'el push por tipo se guarda antes de comprobar que la persona es del estudio');
 });
 

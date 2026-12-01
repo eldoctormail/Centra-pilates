@@ -47,7 +47,7 @@ export function validarOnboarding(b: unknown):
   const puntos = Array.isArray(x.puntos) ? [...new Set(x.puntos)] : null;
   const objetivos = Array.isArray(x.objetivos) ? [...new Set(x.objetivos)] : null;
   if (!puntos || puntos.length === 0 || !puntos.every(p => typeof p === 'string' && p in PUNTOS)) {
-    return { ok: false, error: 'Elige en qué punto está tu apertura' };
+    return { ok: false, error: 'Elegí en qué punto está tu apertura' };
   }
   if (!objetivos || !objetivos.every(o => typeof o === 'string' && o in OBJETIVOS)) {
     return { ok: false, error: 'Objetivos no válidos' };
@@ -58,10 +58,10 @@ export function validarOnboarding(b: unknown):
     if (typeof x.fecha !== 'string' || !FECHA.test(x.fecha) || !fechaValida(x.fecha)) return { ok: false, error: 'Fecha no válida' };
     fechaApertura = x.fecha;
   } else if (x.fechaTipo === 'APROXIMADA') {
-    if (typeof x.mes !== 'string' || !MES.test(x.mes) || !fechaValida(`${x.mes}-01`)) return { ok: false, error: 'Elige el mes aproximado' };
+    if (typeof x.mes !== 'string' || !MES.test(x.mes) || !fechaValida(`${x.mes}-01`)) return { ok: false, error: 'Elegí el mes aproximado' };
     fechaApertura = `${x.mes}-01`;
   } else if (x.fechaTipo !== 'NO_SE') {
-    return { ok: false, error: 'Dinos si tienes fecha de apertura' };
+    return { ok: false, error: 'Decinos si tenés fecha de apertura' };
   }
 
   return {
@@ -109,14 +109,14 @@ export function recomendar(c: ContextoRecomendaciones): Recomendacion[] {
   // (lib/opening/listo.ts): aquí solo lo que depende de lo que quiere hacer.
   if (objetivos.has('FUNDADORAS') && !c.hayEtapaFundadora) {
     out.push(c.hayPlanes
-      ? { id: 'fundadora', titulo: 'Crea tu etapa Fundadora', motivo: 'Elige el plan, las fechas y cuántos lugares vendes a ese precio.', href: '#etapas-lanzamiento' }
-      : { id: 'plan-fundadora', titulo: 'Crea la cuota Fundadora', motivo: 'Primero el plan con su precio especial; después, su etapa aquí.', href: '/productos' });
+      ? { id: 'fundadora', titulo: 'Creá tu etapa Fundadora', motivo: 'Elegí el plan, las fechas y cuántos lugares vendés a ese precio.', href: '#etapas-lanzamiento' }
+      : { id: 'plan-fundadora', titulo: 'Creá la cuota Fundadora', motivo: 'Primero el plan con su precio especial; después, su etapa acá.', href: '/productos' });
   }
   if (objetivos.has('CONTRATAR')) {
-    out.push({ id: 'contratar', titulo: 'Busca instructoras', motivo: 'Encuentra y contacta profesionales en Centra Network.', href: '/network/buscar' });
+    out.push({ id: 'contratar', titulo: 'Buscá instructoras', motivo: 'Encontrá y contactá profesionales en Centra Network.', href: '/network/buscar' });
   }
   if (objetivos.has('PRIMERAS_CLIENTAS') || objetivos.has('LISTA_ESPERA')) {
-    out.push({ id: 'interesadas', titulo: 'Apunta a tus primeras interesadas', motivo: 'Tenlas localizadas para avisarlas cuando abras la venta.', href: '/clientas?nuevo=1' });
+    out.push({ id: 'interesadas', titulo: 'Apuntá a tus primeras interesadas', motivo: 'Tenelas localizadas para avisarlas cuando abras la venta.', href: '/clientas?nuevo=1' });
   }
 
   return out.filter(r => r.href.startsWith('#') || c.puedeVer(r.href.split('?')[0])).slice(0, 3);

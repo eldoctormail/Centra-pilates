@@ -24,5 +24,5 @@ test('una cadena en blanco es «no ha escrito nada», no una línea vacía', () 
 });
 
 test('se recortan los espacios de los lados', () => {
-  assert.equal(subtituloDelHeroe('  Muévete hoy  '), 'Muévete hoy');
+  assert.equal(subtituloDelHeroe('  Movete hoy  '), 'Movete hoy');
 });

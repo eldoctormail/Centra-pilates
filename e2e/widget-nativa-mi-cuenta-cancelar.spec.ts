@@ -102,7 +102,7 @@ test('sin marco: cancelar pide confirmación y dice que se pierde la sesión; «
   });
   const tarjeta = page.getByRole('article').filter({ hasText: 'Hoy · 10:00' });
   await tarjeta.getByRole('button', { name: 'Cancelar reserva' }).click();
-  await expect(tarjeta).toContainText('¿Quieres cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del bono.');
+  await expect(tarjeta).toContainText('¿Querés cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del bono.');
   await tarjeta.getByRole('button', { name: 'No, mantener' }).click();
   await page.waitForTimeout(300);
   expect(cancelaciones).toBe(0);
@@ -112,10 +112,10 @@ test('sin marco: cancelar pide confirmación y dice que se pierde la sesión; «
   await expect.poll(() => cancelaciones).toBe(1);
 });
 
-test('sin marco: un lugar ofrecido dice «Lugar para ti» y hasta cuándo', async ({ page }) => {
+test('sin marco: un lugar ofrecido dice «Lugar para vos» y hasta cuándo', async ({ page }) => {
   await enSuWeb(page);
   const tarjeta = page.getByRole('article').filter({ hasText: 'Hoy · 18:00' });
-  await expect(tarjeta.getByText('Lugar para ti', { exact: true })).toBeVisible();
-  await expect(tarjeta).toContainText('¡Se ha liberado un lugar! Tienes hasta las 08:30 para aceptarlo.');
+  await expect(tarjeta.getByText('Lugar para vos', { exact: true })).toBeVisible();
+  await expect(tarjeta).toContainText('¡Se ha liberado un lugar! Tenés hasta las 08:30 para aceptarlo.');
   await expect(tarjeta.getByRole('button', { name: 'Aceptar lugar' })).toBeVisible();
 });

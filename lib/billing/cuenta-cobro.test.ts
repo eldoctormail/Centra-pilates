@@ -176,5 +176,5 @@ test('⚠️ la ruta de desconectar cuenta filas y responde 409 con el texto cla
   const actividad = src.indexOf("from('actividad_reciente')");
   assert.ok(cas > 0 && select > cas && conteo > select && conflicto > conteo, 'CAS → contar → 409');
   assert.ok(actividad > conflicto, 'no se apunta en Actividad una desconexión que no ha pasado');
-  assert.equal(TEXTO_CUENTA_STRIPE_CAMBIO, 'Tu cuenta de Stripe cambió mientras tanto: recarga la página.');
+  assert.equal(TEXTO_CUENTA_STRIPE_CAMBIO, 'Tu cuenta de Stripe cambió mientras tanto: recargá la página.');
 });

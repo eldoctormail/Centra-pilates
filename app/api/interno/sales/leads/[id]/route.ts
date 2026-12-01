@@ -19,7 +19,7 @@ export async function GET(
     }
 
     if (!tienePermiso(res.admin.permisos, 'crm.update')) {
-      return Response.json({ error: 'No tienes permiso' }, { status: 403 });
+      return Response.json({ error: 'No tenés permiso' }, { status: 403 });
     }
 
     const admin = getSupabaseAdmin();
@@ -51,7 +51,7 @@ export async function PATCH(
     }
 
     if (!tienePermiso(res.admin.permisos, 'crm.update')) {
-      return Response.json({ error: 'No tienes permiso' }, { status: 403 });
+      return Response.json({ error: 'No tenés permiso' }, { status: 403 });
     }
 
     const body = await request.json();

@@ -178,7 +178,7 @@ export function DemoExperiencia() {
       setErrorGlobal(r.mensaje);
       return;
     }
-    if (!r.datos.sesion) { setErrorGlobal('No hemos podido abrir tu demo. Vuelve a intentarlo.'); return; }
+    if (!r.datos.sesion) { setErrorGlobal('No hemos podido abrir tu demo. Volvé a intentarlo.'); return; }
     capturarEvento('demo_datos_enviados', { centro: v.datos.tipoCentro });
     setSesion(r.datos.sesion); setHuella(clave); setFase('tenti');
     abrirChat(true);
@@ -188,7 +188,7 @@ export function DemoExperiencia() {
   function abrirChat(conSaludo: boolean) {
     if (!conSaludo) return;
     const quien = datos.nombre.trim().split(' ')[0];
-    setMensajes((m) => [...m, nuevoMensaje('tenti', `Hola${quien ? `, ${quien}` : ''}. Soy Tenti. Cuéntame qué quieres entender de cómo funcionaría Centra en tu estudio y te preparo una demo con tu caso.`, true)]);
+    setMensajes((m) => [...m, nuevoMensaje('tenti', `Hola${quien ? `, ${quien}` : ''}. Soy Tenti. Contame qué querés entender de cómo funcionaría Centra en tu estudio y te preparo una demo con tu caso.`, true)]);
     setOpciones(EJEMPLOS);
   }
 
@@ -235,7 +235,7 @@ export function DemoExperiencia() {
     if (!r.ok) { if (r.sesionCaducada) { setSesion(null); setFase('datos'); } else setErrorChat(r.mensaje); return; }
     setPropuesta({ escenario: id, parametros: {}, resumen: '', aclaracion: null });
     setDemo(r.datos.demo); setVerTexto(false);
-    setMensajes((m) => [...m, nuevoMensaje('usuario', `Enséñame: ${r.datos.demo.titulo}`, true)]);
+    setMensajes((m) => [...m, nuevoMensaje('usuario', `Enseñame: ${r.datos.demo.titulo}`, true)]);
     setFase('preparando');
   }
 
@@ -273,7 +273,7 @@ export function DemoExperiencia() {
     if (sesion) void evaluarDemo(sesion, 'otra_duda', propuesta?.escenario ?? null);
     // El historial que ve el modelo empieza ahora; lo escrito sigue a la vista.
     setDesde(mensajes.filter((m) => !m.local).length);
-    setMensajes((m) => [...m, nuevoMensaje('tenti', 'Dime cuál es tu otra duda.', true)]);
+    setMensajes((m) => [...m, nuevoMensaje('tenti', 'Decime cuál es tu otra duda.', true)]);
     setAlternativas([]); setOpciones([]);
     setFase('tenti');
   }
@@ -320,8 +320,8 @@ export function DemoExperiencia() {
         <div className="dm-cuerpo">
           {fase === 'retomar' && guardada && (
             <div className="dm-entra" style={{ display: 'grid', gap: 18 }}>
-              <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">Tienes una demo a medias</h1>
-              <p className="dm-lead">Puedes seguir donde lo dejaste o empezar de cero.</p>
+              <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">Tenés una demo a medias</h1>
+              <p className="dm-lead">Podés seguir donde lo dejaste o empezar de cero.</p>
               <div className="dm-acciones">
                 <button type="button" className="dm-boton dm-boton-primario" onClick={() => void retomar()} disabled={ejecutando}>Continuar mi demo</button>
                 <button type="button" className="dm-boton dm-boton-contorno" onClick={empezarDeNuevo}>Empezar de nuevo</button>
@@ -332,7 +332,7 @@ export function DemoExperiencia() {
           {fase === 'centro' && (
             <div className="dm-entra" style={{ display: 'grid', gap: 18 }}>
               <div>
-                <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">¿Qué tipo de centro tienes?</h1>
+                <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">¿Qué tipo de centro tenés?</h1>
                 <p className="dm-lead" style={{ marginTop: 8 }}>Así adaptamos los ejemplos y el vocabulario a tu día a día.</p>
               </div>
               <fieldset className="dm-opciones dm-centros">
@@ -354,7 +354,7 @@ export function DemoExperiencia() {
           {fase === 'datos' && (
             <form className="dm-entra" noValidate onSubmit={(e) => void enviarDatos(e)} style={{ display: 'grid', gap: 18 }} aria-describedby={errorGlobal ? `${uid}-err` : undefined}>
               <div>
-                <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">Cuéntanos quién eres</h1>
+                <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">Contanos quién sos</h1>
                 <p className="dm-lead" style={{ marginTop: 8 }}>Para preparar tu demo y poder ayudarte después. No pedimos contraseña.</p>
               </div>
               <div className="dm-form">
@@ -430,7 +430,7 @@ export function DemoExperiencia() {
               <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">Tu demo está lista</h1>
               {propuesta?.resumen && <p className="dm-lead">{propuesta.resumen}</p>}
               {propuesta?.aclaracion && <div className="dm-aviso" role="note">{propuesta.aclaracion}</div>}
-              <p className="dm-lead">Te la enseño en el <strong>panel real de Centra</strong>, con un estudio de ejemplo: las mismas pantallas que usarás tú. Nada de lo que veas toca datos reales.</p>
+              <p className="dm-lead">Te la enseño en el <strong>panel real de Centra</strong>, con un estudio de ejemplo: las mismas pantallas que usarás vos. Nada de lo que veas toca datos reales.</p>
               <div className="dm-acciones">
                 <button type="button" className="dm-boton dm-boton-primario" onClick={abrirPanel}>Verla en el panel real <ArrowRight size={18} aria-hidden="true" /></button>
                 <button type="button" className="dm-boton dm-boton-contorno" onClick={() => setVerTexto(true)}>Prefiero el resumen en texto</button>
@@ -454,7 +454,7 @@ export function DemoExperiencia() {
               <Confeti />
               <div className="dm-fin-corona" aria-hidden="true">🎉</div>
               <h1 id={`${uid}-titulo`} ref={titulo} tabIndex={-1} className="dm-h1">¡Felicidades!</h1>
-              <p className="dm-lead">Has recorrido tu demo personalizada. Así funcionaría Centra en tu día a día.</p>
+              <p className="dm-lead">Recorriste tu demo personalizada. Así funcionaría Centra en tu día a día.</p>
               {utilidad === null ? (
                 <>
                   <p className="dm-fin-pregunta" id={`${uid}-pregunta`}>¿Cuánto te ha ayudado esta demo a resolver tus preguntas?</p>

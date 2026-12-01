@@ -36,7 +36,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const audiencia = await audienciaDelPost(admin, { postId: id, studioId });
   if (!audiencia) return NextResponse.json({ error: 'Publicación no encontrada.' }, { status: 404 });
   if (!await socioEnLaAudiencia(admin, { studioId, socioId, audiencia })) {
-    return NextResponse.json({ error: 'Esta publicación no está dirigida a ti' }, { status: 403 });
+    return NextResponse.json({ error: 'Esta publicación no está dirigida a vos' }, { status: 403 });
   }
 
   const { data, error } = await admin.rpc('toggle_like_post_portal', {

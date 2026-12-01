@@ -104,7 +104,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // studio): PostgREST lo reporta como 42501/violación de policy, nunca
     // como un fallo de servidor genuino — se lo decimos claro a quien escribe.
     if (error.code === '42501' || error.message.toLowerCase().includes('row-level security')) {
-      return NextResponse.json({ error: 'No tienes acceso a esta conversación.' }, { status: 403 });
+      return NextResponse.json({ error: 'No tenés acceso a esta conversación.' }, { status: 403 });
     }
     return errorInterno('mensajeria:mensajes:POST', error, 'No se ha podido enviar el mensaje.');
   }

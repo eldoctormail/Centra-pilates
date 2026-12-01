@@ -100,7 +100,7 @@ test.describe('Centra Core retirado: la instructora va a la app del estudio', ()
     await expect(page.getByTestId('puerta-app-instructora')).toHaveCount(0);
   });
 
-  test('si en otra sede lleva la gestión, elige entre abrir la app o cambiar de sede', async ({ page }) => {
+  test('si en otra sede lleva la gestión, elegí entre abrir la app o cambiar de sede', async ({ page }) => {
     const intentos = await mockBackend(page, [
       SEDE_INSTRUCTORA,
       { id: 'studio-norte', nombre: 'Pilates Norte', slug: 'pilates-norte', ciudad: null, rol: 'MANAGER' },
@@ -119,7 +119,7 @@ test.describe('Centra Core retirado: la instructora va a la app del estudio', ()
     expect(intentos.misEstudios).toBeGreaterThan(0);
   });
 
-  test('si la BD no confirma que es instructora aquí, no la saca del panel: le pide recargar', async ({ page }) => {
+  test('si la BD no confirma que es instructora acá, no la saca del panel: le pide recargar', async ({ page }) => {
     // El caso real: falla la lectura del equipo y el cliente resuelve el rol
     // mínimo (INSTRUCTOR) a una gerente o a recepción. `mis_estudios()` dice otra cosa.
     const intentos = await mockBackend(page, [{ ...SEDE_INSTRUCTORA, rol: 'MANAGER' }]);

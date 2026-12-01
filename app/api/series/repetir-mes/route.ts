@@ -30,7 +30,7 @@ async function puerta(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { error: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) };
   if (!puedeGestionarCalendario(sesion.rol)) {
-    return { error: NextResponse.json({ error: 'No tienes permiso para crear clases' }, { status: 403 }) };
+    return { error: NextResponse.json({ error: 'No tenés permiso para crear clases' }, { status: 403 }) };
   }
   const admin = getSupabaseAdmin();
   if (!admin) return { error: NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 }) };
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
     if (fechas.length > 0) plan.push({ serieId: s.serieId, periodoVisto: s.periodoVisto as number, fechas });
   }
   const total = plan.reduce((n, s) => n + s.fechas.length, 0);
-  if (plan.length === 0) return NextResponse.json({ error: 'No has marcado ninguna clase' }, { status: 400 });
+  if (plan.length === 0) return NextResponse.json({ error: 'No marcaste ninguna clase' }, { status: 400 });
   if (plan.length > MAX_SERIES || total > MAX_FECHAS) {
     return NextResponse.json({ error: 'Son demasiadas clases de una vez' }, { status: 400 });
   }
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
   const r = await crearRepetir(admin, sesion.studioId, sesion.userId, mes, plan);
   // Todo falló: un error de verdad, nunca un 200 con cero.
   if (r.creadas === 0 && r.fallidas === plan.length) {
-    return NextResponse.json({ error: 'No se ha creado ninguna clase. Inténtalo de nuevo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha creado ninguna clase. Intentalo de nuevo.' }, { status: 500 });
   }
   return NextResponse.json({ ok: true, resultado: r });
 }

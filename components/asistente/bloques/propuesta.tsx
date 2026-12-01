@@ -64,12 +64,12 @@ export function BloquePropuesta({ propuesta: p }: { propuesta: PropuestaAccion }
         if (r.cuerpo.codigo === 'EN_CURSO') { await esperar(1200); continue; }
         if (r.cuerpo.codigo === 'CADUCADA') { poner({ estado: 'caducada', error: null, hecho: null }); return; }
         if (r.cuerpo.codigo === 'CANCELADA') { poner({ estado: 'cancelada', error: null, hecho: null }); return; }
-        poner({ estado: 'error', error: r.cuerpo.error ?? 'No he podido crearla y no se ha creado nada. Puedes volver a intentarlo.', hecho: null });
+        poner({ estado: 'error', error: r.cuerpo.error ?? 'No he podido crearla y no se ha creado nada. Podés volver a intentarlo.', hecho: null });
         return;
       }
-      poner({ estado: 'error', error: 'Está tardando más de lo normal. Mira en la pantalla correspondiente antes de repetirlo.', hecho: null });
+      poner({ estado: 'error', error: 'Está tardando más de lo normal. Mirá en la pantalla correspondiente antes de repetirlo.', hecho: null });
     } catch {
-      poner({ estado: 'error', error: 'No ha llegado la respuesta: no sé si se ha creado. Compruébalo antes de repetirlo, o vuelve a pulsar Confirmar (no se duplica).', hecho: null });
+      poner({ estado: 'error', error: 'No ha llegado la respuesta: no sé si se ha creado. Comprobalo antes de repetirlo, o volvé a tocar Confirmar (no se duplica).', hecho: null });
     } finally {
       enVuelo.current = false;
     }
@@ -122,8 +122,8 @@ export function BloquePropuesta({ propuesta: p }: { propuesta: PropuestaAccion }
             {v.hecho && <Link href={v.hecho.href} className="inline-flex min-h-8 items-center gap-1 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{v.hecho.texto}<ArrowRight size={13} aria-hidden="true" /></Link>}
           </p>
         )}
-        {v.estado === 'cancelada' && <p className="text-[14px] text-muted-foreground">No se ha creado nada. Dime qué cambiar y lo preparo otra vez.</p>}
-        {v.estado === 'caducada' && <p className="text-[14px] text-muted-foreground">Esta propuesta ha caducado y no se ha creado nada. Vuelve a pedírmelo.</p>}
+        {v.estado === 'cancelada' && <p className="text-[14px] text-muted-foreground">No se ha creado nada. Decime qué cambiar y lo preparo otra vez.</p>}
+        {v.estado === 'caducada' && <p className="text-[14px] text-muted-foreground">Esta propuesta ha caducado y no se ha creado nada. Volvé a pedírmelo.</p>}
         {v.estado === 'error' && <p role="alert" className="text-[14px] text-foreground">{v.error}</p>}
       </div>
       {vivo && (

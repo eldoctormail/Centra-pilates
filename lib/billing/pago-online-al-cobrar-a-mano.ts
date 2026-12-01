@@ -29,11 +29,11 @@ export interface SesionesDeStripe {
 }
 
 export const MENSAJE_YA_PAGADO_ONLINE =
-  'Lo acaba de pagar online: no se ha cobrado aquí. Se marcará cobrado solo en cuanto Stripe lo confirme.';
+  'Lo acaba de pagar online: no se ha cobrado acá. Se marcará cobrado solo en cuanto Stripe lo confirme.';
 export const MENSAJE_PAGO_ONLINE_SIN_COMPROBAR =
-  'Tiene un enlace de pago abierto y no hemos podido cerrarlo: no se ha cobrado. Inténtalo en un momento.';
+  'Tiene un enlace de pago abierto y no hemos podido cerrarlo: no se ha cobrado. Intentalo en un momento.';
 export const MENSAJE_COBRO_EN_EL_DATAFONO =
-  'Se está cobrando en el datáfono: no se ha cobrado aquí. Espera a que termine, o cancélalo en la caja.';
+  'Se está cobrando en el datáfono: no se ha cobrado acá. Esperá a que termine, o cancelalo en la caja.';
 
 /** La sesión no existe en esa cuenta (borrada, o de otra cuenta): nadie puede pagarla. */
 export function sesionNoExisteEnStripe(e: unknown): boolean {
@@ -122,7 +122,7 @@ export async function soltarCobroDeMostradorAntesDeCobrarAMano(
 }
 
 export const MENSAJE_YA_PAGADO_EN_EL_DATAFONO =
-  'Ya se cobró en el datáfono: no se ha cobrado aquí. Ábrelo en la caja para cerrarlo.';
+  'Ya se cobró en el datáfono: no se ha cobrado acá. Abrilo en la caja para cerrarlo.';
 
 /**
  * Cuánto tiene que llevar ESPERANDO un cobro del mostrador (datáfono o Bizum sin
@@ -162,4 +162,4 @@ export function exigirCheckoutLeido<Q extends ConFiltrosCheckout<Q>>(q: Q, leido
   return q.or(`checkout_session_id.is.null,checkout_session_id.eq.${leido}`);
 }
 export const MENSAJE_SE_ABRIO_UN_PAGO =
-  'Mientras tanto se ha empezado a cobrar este recibo por otro camino (pago online, datáfono o su tarjeta o domiciliación guardada): no se ha cobrado aquí. Vuelve a mirarlo en unos minutos.';
+  'Mientras tanto se ha empezado a cobrar este recibo por otro camino (pago online, datáfono o su tarjeta o domiciliación guardada): no se ha cobrado acá. Volvé a mirarlo en unos minutos.';

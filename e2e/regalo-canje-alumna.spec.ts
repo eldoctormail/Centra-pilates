@@ -36,7 +36,7 @@ test.describe('Tarjeta regalo · canje del cliente', () => {
   test('⚠️ un código que el servidor rechaza se explica y no se da por canjeado', async ({ page }) => {
     await montar(page);
     let intentos = 0;
-    await page.route('**/api/public/regalo/canjear', (r) => { intentos += 1; return r.fulfill(json({ error: 'Ese código no es válido. Revisa que lo hayas escrito igual que en el correo.' }, 400)); });
+    await page.route('**/api/public/regalo/canjear', (r) => { intentos += 1; return r.fulfill(json({ error: 'Ese código no es válido. Revisá que lo hayas escrito igual que en el correo.' }, 400)); });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     await page.getByLabel('Código de la tarjeta').fill('RG-AAAA-AAAA-AAAA-AAAA');
     await page.getByRole('button', { name: 'Canjear' }).click();

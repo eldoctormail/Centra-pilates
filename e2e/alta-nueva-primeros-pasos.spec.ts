@@ -66,11 +66,11 @@ const tarjeta = (page: Page) => page.getByTestId('pon-en-marcha');
 const tarea = (page: Page, id: string) => tarjeta(page).locator(`[data-tarea="${id}"]`);
 const pasos = (red: Red, paso: string) => red.pasos.filter((p) => p.paso === paso);
 
-test.describe('«Pon en marcha tu estudio» del alta nueva', () => {
+test.describe('«Poné en marcha tu estudio» del alta nueva', () => {
   test('recién llegada: la cuenta hecha, «Paso 2 de 5» y la primera clase es la que se ofrece', async ({ page }) => {
     const red = await montar(page);
     await expect(tarjeta(page)).toBeVisible({ timeout: 60_000 });
-    await expect(tarjeta(page).getByRole('heading', { name: 'Pon en marcha tu estudio' })).toBeVisible();
+    await expect(tarjeta(page).getByRole('heading', { name: 'Poné en marcha tu estudio' })).toBeVisible();
     await expect(tarjeta(page).getByTestId('paso-de-cinco')).toHaveText('Paso 2 de 5');
     await expect(tarjeta(page)).toContainText('Ya casi está: unos 10 minutos');
     await expect(tarjeta(page).getByRole('progressbar', { name: 'Primeros pasos' })).toHaveAttribute('aria-valuenow', '1');
@@ -78,10 +78,10 @@ test.describe('«Pon en marcha tu estudio» del alta nueva', () => {
     await expect(tarea(page, 'primera-clase')).toHaveAttribute('data-estado', 'ahora');
     await expect(tarea(page, 'primera-clase').getByRole('link', { name: 'Crear mi primera clase' })).toHaveAttribute('href', '/calendario?primera=1');
     // La de siempre no sale: una sola guía.
-    await expect(page.getByText('Pon en marcha tu estudio, te enseñamos cómo')).toHaveCount(0);
+    await expect(page.getByText('Poné en marcha tu estudio, te enseñamos cómo')).toHaveCount(0);
     // Una persona, no un robot.
     await expect(tarjeta(page).getByTestId('ayuda-persona')).toContainText('Te responde una persona del equipo de Centra, no un robot.');
-    await expect(tarjeta(page).getByRole('link', { name: /Escríbenos por WhatsApp/ })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+    await expect(tarjeta(page).getByRole('link', { name: /Escribinos por WhatsApp/ })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
     expect(red.estado).toBeGreaterThan(0);
   });
 
@@ -95,7 +95,7 @@ test.describe('«Pon en marcha tu estudio» del alta nueva', () => {
   });
 
   test('con clase que un cliente nuevo no puede reservar, dice qué falta en vez de «crea tu primera clase»', async ({ page }) => {
-    await montar(page, { estado: { ...RECIEN, avisoClase: { texto: 'Un cliente nuevo todavía no puede reservar desde tu app: pides bono para reservar y, sin Stripe, no puede comprarlo online.', href: '/configuracion?tab=conexiones#integracion-stripe' } } });
+    await montar(page, { estado: { ...RECIEN, avisoClase: { texto: 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Stripe, no puede comprarlo online.', href: '/configuracion?tab=conexiones#integracion-stripe' } } });
     const clase = tarea(page, 'primera-clase');
     await expect(clase).toContainText('sin Stripe, no puede comprarlo online', { timeout: 60_000 });
     await expect(clase.getByRole('link', { name: 'Ver qué falta' })).toHaveAttribute('href', '/configuracion?tab=conexiones#integracion-stripe');
@@ -112,13 +112,13 @@ test.describe('«Pon en marcha tu estudio» del alta nueva', () => {
     await expect(tarea(page, 'compartir')).toHaveAttribute('data-estado', 'ahora', { timeout: 60_000 });
   });
 
-  test('opcionales plegados, sin «SEPA»; con «Varias» sedes, «Abre tus otras 2 sedes»', async ({ page }) => {
+  test('opcionales plegados, sin «SEPA»; con «Varias» sedes, «Abrí tus otras 2 sedes»', async ({ page }) => {
     await montar(page, { estudio: { onb_centros: '3 estudios' } });
     const opc = tarjeta(page).getByTestId('opcionales-alta');
     await expect(opc).toContainText('0 de 5', { timeout: 60_000 });
     await opc.locator('summary').click();
-    await expect(opc.getByRole('link', { name: /Cobra online con Stripe/ })).toContainText('si cobras en el estudio, no');
-    await expect(opc.getByRole('link', { name: /Abre tus otras 2 sedes/ })).toHaveAttribute('href', '/suscripcion');
+    await expect(opc.getByRole('link', { name: /Cobrá online con Stripe/ })).toContainText('si cobrás en el estudio, no');
+    await expect(opc.getByRole('link', { name: /Abrí tus otras 2 sedes/ })).toHaveAttribute('href', '/suscripcion');
     await expect(opc.getByRole('button', { name: /Visita guiada completa/ })).toBeVisible();
     await expect(opc).not.toContainText('SEPA');
   });
@@ -128,7 +128,7 @@ test.describe('«Pon en marcha tu estudio» del alta nueva', () => {
     const red = await montar(page, { estado: { ...RECIEN, claseReservable: true } });
     await tarea(page, 'compartir').getByRole('button', { name: 'Compartir mi enlace' }).click({ timeout: 60_000 });
     const dialogo = page.getByTestId('compartir-enlace');
-    await expect(dialogo.getByRole('heading', { name: 'Comparte el enlace de tu app' })).toBeVisible();
+    await expect(dialogo.getByRole('heading', { name: 'Compartí el enlace de tu app' })).toBeVisible();
     await expect(dialogo).toContainText('/portal/studio-carmen');
     await expect(dialogo).not.toContainText('/reservar/');
     // El QR para recepción es el de la app (no el de la página de reservas).
@@ -163,7 +163,7 @@ test.describe('«Pon en marcha tu estudio» del alta nueva', () => {
     const dialogo = page.getByTestId('compartir-enlace');
     await expect(dialogo).toContainText('/portal/studio-carmen');
     await dialogo.getByRole('button', { name: 'Copiar' }).click();
-    await expect(dialogo.getByText('No hemos podido copiar. Selecciona el enlace y cópialo a mano.')).toBeVisible();
+    await expect(dialogo.getByText('No hemos podido copiar. Seleccioná el enlace y copialo a mano.')).toBeVisible();
     await expect(dialogo.getByRole('button', { name: 'Copiado' })).toHaveCount(0);
     expect(await page.evaluate(() => (window as unknown as { __intentosCopiar: number }).__intentosCopiar)).toBeGreaterThan(0);
     expect(pasos(red, 'enlace_compartido')).toHaveLength(0);
@@ -241,7 +241,7 @@ test.describe('El botón de ayuda, con el WhatsApp dentro, siempre a la vista', 
   test('terminada: «Tu estudio está en marcha», con la lista plegada, y el botón de ayuda sigue ahí', async ({ page }) => {
     await montar(page, { estado: { ...RECIEN, claseReservable: true, enlaceCompartido: true, alumnas: true, primeraReserva: true, planEnsenado: true } });
     await expect(tarjeta(page).getByRole('heading', { name: 'Tu estudio está en marcha' })).toBeVisible({ timeout: 60_000 });
-    await expect(tarjeta(page)).toContainText('Has hecho los 5 primeros pasos. Lo que queda es opcional.');
+    await expect(tarjeta(page)).toContainText('Hiciste los 5 primeros pasos. Lo que queda es opcional.');
     await expect(tarjeta(page).getByTestId('paso-de-cinco')).toHaveText('5 de 5 hechos');
     await expect(tarjeta(page).getByTestId('tareas-alta')).toHaveCount(0);
     await expect(page.locator('[data-whatsapp-soporte]')).toBeVisible();
@@ -307,14 +307,14 @@ test.describe('los vacíos que enseñan', () => {
     }));
   };
 
-  test('Calendario sin clases: «Crea tu primera clase» con su franja, y abre «Tu primera clase»', async ({ page }) => {
+  test('Calendario sin clases: «Creá tu primera clase» con su franja, y abrí «Tu primera clase»', async ({ page }) => {
     await montar(page, { estudio: { hora_apertura: '07:00:00', hora_cierre: '22:00:00' }, antes: calendario });
     await page.goto('/calendario');
     const vacio = page.getByTestId('calendario-sin-clases');
-    await expect(vacio.getByRole('heading', { name: 'Crea tu primera clase' })).toBeVisible({ timeout: 60_000 });
+    await expect(vacio.getByRole('heading', { name: 'Creá tu primera clase' })).toBeVisible({ timeout: 60_000 });
     await expect(vacio).toContainText('Calendario · esta semana');
     await expect(vacio.getByLabel('Tu horario: de 07:00 a 22:00, todavía sin clases')).toBeVisible();
-    await expect(vacio).toContainText('En cuanto haya una clase aquí, tus clientes podrán reservarla desde su app.');
+    await expect(vacio).toContainText('En cuanto haya una clase acá, tus clientes podrán reservarla desde su app.');
     await expect(vacio.getByRole('link', { name: 'Importar mi horario (Excel)' })).toHaveAttribute('href', '/calendario/importar');
     await vacio.getByRole('button', { name: 'Crear mi primera clase' }).click();
     await expect(page.getByTestId('primera-clase-en-calendario')).toBeVisible();
@@ -327,22 +327,22 @@ test.describe('los vacíos que enseñan', () => {
     await expect(page.getByText(/Para crear la clase falta/)).toHaveCount(0);
   });
 
-  test('Clientes sin clientes: «Aún no tienes clientes» y las tres maneras', async ({ page }) => {
+  test('Clientes sin clientes: «Aún no tenés clientes» y las tres maneras', async ({ page }) => {
     await montar(page);
     await page.goto('/clientas');
-    await expect(page.getByRole('heading', { name: 'Aún no tienes clientes' })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole('heading', { name: 'Aún no tenés clientes' })).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText('Tres maneras')).toBeVisible();
     await expect(page.getByText('y se dan de alta solas al reservar.')).toBeVisible();
     await expect(page.getByText('de tu Excel o de tu programa anterior.')).toBeVisible();
   });
 });
 
-test.describe('fuera del Resumen y en el móvil', () => {
+test.describe('fuera del Resumen y en el celular', () => {
   test('en otra pantalla, la píldora «Primeros pasos · 1/5» se abre en un menú con las cinco', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await montar(page);
     await page.goto('/clientas');
-    const pildora = page.getByRole('button', { name: /Abrir «Pon en marcha tu estudio»: 1 de 5 hechos/ }).first();
+    const pildora = page.getByRole('button', { name: /Abrir «Poné en marcha tu estudio»: 1 de 5 hechos/ }).first();
     await expect(pildora).toBeVisible({ timeout: 60_000 });
     await pildora.click();
     const menu = page.locator('[data-primeros-pasos-lista]').first();
@@ -350,20 +350,20 @@ test.describe('fuera del Resumen y en el móvil', () => {
     await expect(menu.getByRole('link', { name: 'Crear mi primera clase' })).toHaveAttribute('href', '/calendario?primera=1');
   });
 
-  test('en el móvil, la píldora abre la hoja con «¿Te atascas? Escríbenos por WhatsApp»', async ({ page }) => {
+  test('en el celular, la píldora abre la hoja con «¿Te atascás? Escribinos por WhatsApp»', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await montar(page);
     await page.goto('/clientas');
-    const pildora = page.getByRole('button', { name: /Abrir «Pon en marcha tu estudio»/ }).last();
+    const pildora = page.getByRole('button', { name: /Abrir «Poné en marcha tu estudio»/ }).last();
     await expect(pildora).toBeVisible({ timeout: 60_000 });
     await pildora.click();
-    const hoja = page.getByRole('dialog', { name: 'Pon en marcha tu estudio' });
+    const hoja = page.getByRole('dialog', { name: 'Poné en marcha tu estudio' });
     await expect(hoja).toBeVisible();
-    await expect(hoja.getByRole('link', { name: '¿Te atascas? Escríbenos por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+    await expect(hoja.getByRole('link', { name: '¿Te atascás? Escribinos por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
-  test('`/dashboard?compartir=1` (el aviso de las 72 h) abre «Comparte el enlace de tu app»', async ({ page }) => {
+  test('`/dashboard?compartir=1` (el aviso de las 72 h) abre «Compartí el enlace de tu app»', async ({ page }) => {
     await montar(page);
     await page.goto('/dashboard?compartir=1');
     await expect(page.getByTestId('compartir-enlace')).toBeVisible({ timeout: 60_000 });

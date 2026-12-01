@@ -9,9 +9,9 @@ export default function Contenido() {
         cliente delante. Solo la ven la propietaria y recepción — quien no mueve dinero no la tiene en el menú.
       </AyudaAntesDeEmpezar>
 
-      <AyudaPaso numero={1} titulo="Monta el ticket">
+      <AyudaPaso numero={1} titulo="Montá el ticket">
         <p>
-          Toca lo que vendes. En el catálogo están tus productos y tus paquetes —cuotas, bonos y clases sueltas—,
+          Tocá lo que vendés. En el catálogo están tus productos y tus paquetes —cuotas, bonos y clases sueltas—,
           los mismos que en Paquetes: no hay que darlos de alta dos veces.
         </p>
         <p style={{ margin: 0 }}>
@@ -20,20 +20,20 @@ export default function Contenido() {
         </p>
       </AyudaPaso>
 
-      <AyudaPaso numero={2} titulo="Elige cómo paga">
+      <AyudaPaso numero={2} titulo="Elegí cómo paga">
 {ES ? (<>
         <p>Cinco formas, y no todas quieren decir lo mismo:</p>
         <ul style={{ paddingLeft: 20, lineHeight: 1.7 }}>
-          <li><strong>Efectivo</strong> — lo cuentas tú, y el recuento del cierre lo verifica.</li>
+          <li><strong>Efectivo</strong> — lo contás vos, y el recuento del cierre lo verifica.</li>
           <li><strong>Datáfono</strong> — se manda al lector; el cobro lo confirma Stripe.</li>
-          <li><strong>Bizum</strong> — paga desde su móvil; también lo confirma Stripe.</li>
+          <li><strong>Bizum</strong> — paga desde su celular; también lo confirma Stripe.</li>
           <li><strong>Tarjeta</strong> — el TPV de tu banco. Ese cobro Centra no lo ve.</li>
           <li><strong>Transferencia</strong> — ya te la han hecho.</li>
         </ul>
         <p>
           La diferencia entre los tres primeros y los dos últimos importa, y por eso la pantalla no los trata
           igual. En Datáfono y Bizum, «Cobrado» significa que Stripe lo ha confirmado. En Tarjeta y Transferencia
-          la pantalla dice <strong>«Registrado»</strong>: lo has dicho tú y nadie más puede saberlo, así que Centra te lo pregunta
+          la pantalla dice <strong>«Registrado»</strong>: lo dijiste vos y nadie más puede saberlo, así que Centra te lo pregunta
           en vez de darlo por hecho. Registrarlo es correcto; pintarlo como un cobro verificado no lo sería.
         </p>
         <p style={{ margin: 0 }}>
@@ -45,33 +45,33 @@ export default function Contenido() {
         </>) : (<>
         <p>Tres formas:</p>
         <ul style={{ paddingLeft: 20, lineHeight: 1.7 }}>
-          <li><strong>Efectivo</strong> — lo cuentas tú, y el recuento del cierre lo verifica.</li>
+          <li><strong>Efectivo</strong> — lo contás vos, y el recuento del cierre lo verifica.</li>
           <li><strong>Tarjeta</strong> — el posnet o el Point. Ese cobro Centra no lo ve.</li>
           <li><strong>Transferencia</strong> — ya te la han hecho, o te pagó con el QR de Mercado Pago.</li>
         </ul>
         <p style={{ margin: 0 }}>
-          En Tarjeta y Transferencia la pantalla dice <strong>«Registrado»</strong>: lo has dicho tú y nadie más puede
+          En Tarjeta y Transferencia la pantalla dice <strong>«Registrado»</strong>: lo dijiste vos y nadie más puede
           saberlo, así que Centra te lo pregunta en vez de darlo por hecho. Registrarlo es correcto; pintarlo como un
           cobro verificado no lo sería.
         </p>
         </>)}
       </AyudaPaso>
 
-      <AyudaPaso numero={3} titulo="Si vendes un bono, di de quién es">
+      <AyudaPaso numero={3} titulo="Si vendés un bono, di de quién es">
         <p>
-          Al cobrar puedes asignar la venta a un cliente, y el bono se le entrega ahí mismo con sus sesiones
+          Al cobrar podés asignar la venta a un cliente, y el bono se le entrega ahí mismo con sus sesiones
           contadas. El cobro le aparece en su historial como cualquier otro.
         </p>
         <p style={{ margin: 0 }}>
-          Y si cobras una clase de prueba de pie, sin ficha todavía, no pasa nada: desde <strong>Ventas</strong>{' '}
-          puedes asignar esa venta más tarde —ese mismo día o tres semanas después— y entonces se crea el bono y
+          Y si cobrás una clase de prueba de pie, sin ficha todavía, no pasa nada: desde <strong>Ventas</strong>{' '}
+          podés asignar esa venta más tarde —ese mismo día o tres semanas después— y entonces se crea el bono y
           el recibo pasa a su ficha.
         </p>
       </AyudaPaso>
 
       <AyudaPaso numero={4} titulo="«Vengo a pagar la cuota»">
         <p style={{ margin: 0 }}>
-          Eso también se hace desde aquí: buscas al cliente y le cobras el recibo que tenga pendiente. Hacerlo
+          Eso también se hace desde acá: buscás al cliente y le cobrás el recibo que tenga pendiente. Hacerlo
           en la Caja y no en Cobros no es un capricho — si el efectivo entra en el cajón sin pasar por la Caja,
           el recuento del cierre te sale sobrado y sin explicación.
         </p>
@@ -80,7 +80,7 @@ export default function Contenido() {
       {ES ? (
       <AyudaResultado>
         Cada venta, salvo en efectivo, lleva su factura, igual que cualquier otro cobro de Centra (la de efectivo la
-        haces desde Cobros si te la piden), y queda en <strong>Ventas</strong>{' '}
+        hacés desde Cobros si te la piden), y queda en <strong>Ventas</strong>{' '}
         con su número y su método. Ojo con una cosa: la factura de una venta sin cliente se emite como{' '}
         <strong>simplificada</strong>, y asignarla después <em>no</em> le cambia el receptor — un documento fiscal
         ya sellado no se reescribe. Si hace falta la factura a su nombre, se hace una rectificativa desde Facturas.
@@ -88,7 +88,7 @@ export default function Contenido() {
       ) : (
       <AyudaResultado>
         Cada venta queda en <strong>Ventas</strong> con su número y su método, y lleva su comprobante como cualquier
-        otro cobro de Centra. La factura electrónica de ARCA la emites desde el recibo cobrado.
+        otro cobro de Centra. La factura electrónica de ARCA la emitís desde el recibo cobrado.
       </AyudaResultado>
       )}
     </>

@@ -37,7 +37,7 @@ function EmpiezaTarjetasVista() {
   if (!queda) return null;
   return (
     <section aria-labelledby="empieza-titulo" data-testid="empieza-tarjetas">
-      <h2 id="empieza-titulo" className="mb-3 px-0.5 text-[13px] font-medium text-foreground">Pon en marcha tu estudio</h2>
+      <h2 id="empieza-titulo" className="mb-3 px-0.5 text-[13px] font-medium text-foreground">Poné en marcha tu estudio</h2>
       <TarjetasDeArranque pasos={pasos} onCompartir={() => setCompartirAbierto(true)} onOmitir={omitir} />
       {compartirAbierto && studio.slug && (
         <CompartirEnlace

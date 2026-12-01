@@ -76,7 +76,7 @@ export function EscenaTarjeta({ tipo, muestra: [a, b] }: Props) {
       {tipo === 'chat' && (
         <span className="ed-chat">
           <span className="ed-chat-b ed-chat-b--a"><b>{a}</b><small>{b}</small></span>
-          <span className="ed-chat-b ed-chat-b--b">Vale, gracias</span>
+          <span className="ed-chat-b ed-chat-b--b">Dale, gracias</span>
         </span>
       )}
       {tipo === 'regalo' && (

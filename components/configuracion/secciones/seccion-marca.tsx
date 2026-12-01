@@ -174,7 +174,7 @@ export function SeccionMarca({ showToast }: { showToast: (m: string) => void }) 
         <CajonAjuste
           id="logo-y-favicon" abierto={cajon === 'logo-y-favicon'} onCerrar={cerrar}
           titulo="Tu logo y tu icono"
-          frase="Tu logo va arriba en su app y en tus correos; tu icono, en el móvil de tus clientes y en la pestaña. Se aplican al momento."
+          frase="Tu logo va arriba en su app y en tus correos; tu icono, en el celular de tus clientes y en la pestaña. Se aplican al momento."
         >
           <DetalleLogoYFavicon
             favicon={puedeEditarFavicon ? (cargandoTema ? undefined : tema?.faviconUrl ?? null) : undefined}
@@ -220,7 +220,7 @@ export function SeccionMarca({ showToast }: { showToast: (m: string) => void }) 
               icono={Smartphone}
               titulo="Tu app en la App Store"
               valor={null}
-              descripcion="Tu app con tu nombre y tu icono en la App Store: pídela y mira en qué punto está."
+              descripcion="Tu app con tu nombre y tu icono en la App Store: pedila y mirá en qué punto está."
               href="/configuracion/apariencia?paso=instalar"
             />
           )}

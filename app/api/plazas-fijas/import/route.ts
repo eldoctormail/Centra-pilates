@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para importar clases fijas' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar clases fijas' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { rows?: FilaEntrada[]; batchId?: string } | null;
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
     const email = emailRaw.toLowerCase();
     if (!emailRaw || !emailValido(emailRaw)) { errores.push({ fila: numFila, email: emailRaw, motivo: 'Email no válido' }); return; }
     const socioId = socioPorEmail.get(email);
-    if (!socioId) { errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ninguna socia con ese email (impórtala primero)' }); return; }
+    if (!socioId) { errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ninguna socia con ese email (importala primero)' }); return; }
     if (typeof f.diaSemana !== 'number' || f.diaSemana < 0 || f.diaSemana > 6) { errores.push({ fila: numFila, email: emailRaw, motivo: 'Día de la semana no válido' }); return; }
     const hora = (f.horaInicio ?? '').trim();
     if (!RE_HORA.test(hora)) { errores.push({ fila: numFila, email: emailRaw, motivo: 'Hora no válida' }); return; }
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
       }
       return errorInterno('plazas-fijas:import', error,
         `Se han importado ${importadas} clases fijas y el proceso se ha detenido ahí. `
-        + 'Comprueba que las socias y las salas del archivo existan ya en tu cuenta, y vuelve a subirlo.',
+        + 'Comprobá que las socias y las salas del archivo existan ya en tu cuenta, y volvé a subirlo.',
         500, { importadas, duplicadas, errores });
     }
     importadas += lote.length;

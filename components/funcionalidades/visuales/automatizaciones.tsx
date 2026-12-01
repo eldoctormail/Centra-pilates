@@ -25,35 +25,35 @@ export const REGLAS = [
   {
     n: 'Pago pendiente',
     disparo: 'Un recibo vence sin cobrar',
-    hace: 'Dos avisos escalados. Si hay tarjeta guardada puede proponerte el cobro; si tras el segundo aviso sigue sin resolverse, te lo pasa a ti.',
+    hace: 'Dos avisos escalados. Si hay tarjeta guardada puede proponerte el cobro; si tras el segundo aviso sigue sin resolverse, te lo pasa a vos.',
     umbral: '3 / 8 / 15 días',
     escribe: true,
   },
   {
     n: 'Seguimiento de clienta nueva',
     disparo: 'Alta reciente',
-    hace: 'Si a los 2 días no ha reservado, la anima. Si a los 10 sigue sin pisar una clase, te avisa a ti para que la llames tú.',
+    hace: 'Si a los 2 días no ha reservado, la anima. Si a los 10 sigue sin pisar una clase, te avisa a vos para que la llames vos.',
     umbral: '2 / 10 días',
     escribe: true,
   },
   {
     n: 'Renovación confirmada',
     disparo: 'Se cobra una renovación',
-    hace: 'Confirma el cobro, con un detalle extra en los hitos de antigüedad.',
+    hace: 'Confirmá el cobro, con un detalle extra en los hitos de antigüedad.',
     umbral: 'Hito a los 6 meses',
     escribe: true,
   },
   {
     n: 'Bono casi agotado',
     disparo: 'Compra el mismo bono varias veces seguidas',
-    hace: 'Te propone ofrecerle un plan ilimitado. La propuesta pasa por ti antes de salir.',
+    hace: 'Te propone ofrecerle un plan ilimitado. La propuesta pasa por vos antes de salir.',
     umbral: '3 compras seguidas',
     escribe: false,
   },
   {
     n: 'Clase con demanda sostenida',
     disparo: 'Una franja lleva semanas casi llena',
-    hace: 'Te recomienda abrir otra sesión en esa franja. No escribe a nadie: es un aviso para ti.',
+    hace: 'Te recomienda abrir otra sesión en esa franja. No escribe a nadie: es un aviso para vos.',
     umbral: '3 semanas al 95 %',
     escribe: false,
   },
@@ -62,8 +62,8 @@ export const REGLAS = [
 export function TablaDeReglas() {
   return (
     <PanelClaro
-      titulo="Las seis reglas que puedes encender"
-      nota="Todas nacen apagadas, a propósito. Cuatro de ellas escriben a tus clientas en nombre del estudio, así que encenderlas es una decisión consciente y no el efecto secundario de pulsar «cargar reglas sugeridas». Los umbrales son un punto de partida: se cambian. El recordatorio de clase no está aquí porque no hay que encenderlo: va de serie."
+      titulo="Las seis reglas que podés encender"
+      nota="Todas nacen apagadas, a propósito. Cuatro de ellas escriben a tus clientas en nombre del estudio, así que encenderlas es una decisión consciente y no el efecto secundario de tocar «cargar reglas sugeridas». Los umbrales son un punto de partida: se cambian. El recordatorio de clase no está acá porque no hay que encenderlo: va de serie."
     >
       <div style={{ display: 'grid', gap: 10 }}>
         {REGLAS.map((r) => (
@@ -75,7 +75,7 @@ export function TablaDeReglas() {
                 className="lp-mono"
                 style={{ fontSize: 10, letterSpacing: '.06em', textTransform: 'uppercase', marginLeft: 'auto', color: r.escribe ? '#3B7D64' : '#8E6B1E', background: r.escribe ? '#E7F3EC' : '#F7F0DE', padding: '3px 8px', borderRadius: 5 }}
               >
-                {r.escribe ? 'Escribe a la clienta' : 'Solo te avisa a ti'}
+                {r.escribe ? 'Escribí a la clienta' : 'Solo te avisa a vos'}
               </span>
             </div>
             <div style={{ fontSize: 12.5, color: '#62736A', marginBottom: 5 }}>Se dispara cuando: {r.disparo}</div>
@@ -96,7 +96,7 @@ const pctCanal = (canal: 'PUSH' | 'EMAIL') =>
   Math.round((EVENTOS_AVISO.filter((r) => r.canales.includes(canal)).length / EVENTOS_AVISO.length) * 100);
 const CANALES = [
   { n: 'En la app', d: 'Siempre, salvo que la persona lo apague', pct: 100 },
-  { n: 'Push al móvil', d: 'Lo que hay que ver ahora', pct: pctCanal('PUSH') },
+  { n: 'Push al celular', d: 'Lo que hay que ver ahora', pct: pctCanal('PUSH') },
   { n: 'Email', d: 'Lo que hay que poder releer', pct: pctCanal('EMAIL') },
 ];
 
@@ -117,9 +117,9 @@ export function CanalesPorEvento() {
         ))}
       </div>
       <p style={{ margin: '16px 0 0', fontSize: 12, lineHeight: 1.5, color: 'rgba(255,255,255,.5)' }}>
-        La proporción es la del catálogo real: la mayoría de avisos se quedan dentro de la app y del móvil. Un aviso solo
+        La proporción es la del catálogo real: la mayoría de avisos se quedan dentro de la app y del celular. Un aviso solo
         sale por un canal si ese evento lo tiene declarado — ni siquiera los críticos improvisan uno nuevo. WhatsApp, si
-        conectas tu número, va aparte: recordatorio de clase y sustituciones.
+        conectás tu número, va aparte: recordatorio de clase y sustituciones.
       </p>
     </PanelOscuro>
   );

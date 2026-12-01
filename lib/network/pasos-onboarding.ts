@@ -10,12 +10,12 @@ import type { PerfilNetwork } from './tipos.ts';
 
 export const PASOS_ONBOARDING = [
   { n: 1, titulo: 'Tu cuenta' },
-  { n: 2, titulo: 'Verifica tu identidad' },
+  { n: 2, titulo: 'Verificá tu identidad' },
   { n: 3, titulo: 'Dónde estás' },
   { n: 4, titulo: 'Tu experiencia' },
   { n: 5, titulo: 'Especialidades' },
   { n: 6, titulo: 'Formación' },
-  { n: 7, titulo: 'Cómo quieres trabajar' },
+  { n: 7, titulo: 'Cómo querés trabajar' },
   { n: 8, titulo: 'Disponibilidad' },
   { n: 9, titulo: 'Tarifa' },
   { n: 10, titulo: 'Tu perfil' },

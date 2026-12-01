@@ -140,7 +140,7 @@ export function formatNumeroVenta(numero: number | null | undefined): string {
  * 16-oct-2026). Lo decide `registrar_venta_pos` con el mismo índice que los cobros
  * online: la alumna pudo usarlo aquí o en su app.
  */
-export const MENSAJE_CODIGO_YA_USADO = 'Este cliente ya ha usado este código, aquí o en su app: cada código vale una vez por cliente. Cobra sin él o elige otro.';
+export const MENSAJE_CODIGO_YA_USADO = 'Este cliente ya ha usado este código, acá o en su app: cada código vale una vez por cliente. Cobrá sin él o elegí otro.';
 
 export function mensajeErrorVenta(codigo: string): string {
   const [clave, ...partes] = codigo.split(':');
@@ -149,9 +149,9 @@ export function mensajeErrorVenta(codigo: string): string {
   switch (clave) {
     case 'CARRITO_VACIO':            return 'El ticket está vacío.';
     case 'SIN_STOCK':                return `Solo queda${b === '1' ? '' : 'n'} ${b} de «${a}».`;
-    case 'ARTICULO_NO_ENCONTRADO':   return 'Ese artículo ya no está en el catálogo. Quítalo del ticket.';
+    case 'ARTICULO_NO_ENCONTRADO':   return 'Ese artículo ya no está en el catálogo. Quitalo del ticket.';
     case 'ARTICULO_INACTIVO':        return `«${a}» está desactivado y no se puede vender.`;
-    case 'PLAN_NO_ENCONTRADO':       return 'Ese bono ya no está en el catálogo. Quítalo del ticket.';
+    case 'PLAN_NO_ENCONTRADO':       return 'Ese bono ya no está en el catálogo. Quitalo del ticket.';
     case 'PLAN_INACTIVO':            return `«${a}» está desactivado y no se puede vender.`;
     // PLAN_SIN_CLIENTA ya no lo lanza la RPC (un bono se puede vender sin
     // ficha y asignarse después). Se conserva la traducción porque un
@@ -159,7 +159,7 @@ export function mensajeErrorVenta(codigo: string): string {
     // pantalla es peor que una frase de más aquí. Y no es hipotético: las dos
     // migraciones de matrícula del 13-sep lo reinstalaron sin querer y estuvo
     // un día bloqueando la venta sin ficha (60ª pasada, 14-sep).
-    case 'PLAN_SIN_CLIENTA':         return `«${a}» es un bono: elige a nombre de quién va antes de cobrar.`;
+    case 'PLAN_SIN_CLIENTA':         return `«${a}» es un bono: elegí a nombre de quién va antes de cobrar.`;
     // Lo que la RPC sí lanza desde la 60ª pasada, y solo para las cuotas:
     // mismo criterio y misma frase que `cuotaSinClienta` en /api/pos/venta.
     case 'CUOTA_SIN_CLIENTA':        return MENSAJE_CUOTA_SIN_CLIENTA;
@@ -168,28 +168,28 @@ export function mensajeErrorVenta(codigo: string): string {
     // bono/créditos por dinero que el estudio ya no tiene.
     case 'VENTA_YA_DEVUELTA':        return 'Esa venta ya se ha devuelto (entera o en parte): no se puede asignar a un cliente.';
     case 'CLIENTA_NO_ENCONTRADA':    return 'No encontramos ese cliente.';
-    case 'PLAN_CANTIDAD_UNICA':      return 'Cada bono va en su propia línea. Añádelo otra vez para vender dos.';
+    case 'PLAN_CANTIDAD_UNICA':      return 'Cada bono va en su propia línea. Agregalo otra vez para vender dos.';
     case 'CODIGO_NO_CANJEABLE':      return 'Ese código ya no se puede usar (caducado, agotado o desactivado).';
     case 'CODIGO_YA_USADO_POR_SOCIA': return MENSAJE_CODIGO_YA_USADO;
     case 'CODIGO_MINIMO_NO_ALCANZADO': return `Ese código necesita una compra mínima de ${conMoneda(a)}.`;
     case 'DESCUENTO_INVALIDO':       return 'Ese descuento no es válido.';
     case 'EFECTIVO_INSUFICIENTE':    return `Con ${conMoneda(a)} no llega: el total es ${conMoneda(b)}.`;
-    case 'CONCEPTO_LIBRE_SIN_NOMBRE': return 'Pon un concepto al importe libre.';
+    case 'CONCEPTO_LIBRE_SIN_NOMBRE': return 'Poné un concepto al importe libre.';
     case 'PRECIO_LIBRE_INVALIDO':    return 'Ese importe no es válido.';
     case 'CANTIDAD_INVALIDA':        return 'Esa cantidad no es válida.';
     case 'VENTA_NO_ENCONTRADA':      return 'No encontramos esa venta.';
     case 'VENTA_NO_PAGADA':          return 'Esa venta no está cobrada, así que no hay nada que devolver.';
     case 'NADA_QUE_DEVOLVER':        return 'Ya se ha devuelto todo de esta venta.';
     case 'DEVOLUCION_EXCEDE':        return `De «${a}» solo quedan ${b} sin devolver.`;
-    case 'BONO_YA_EMPEZADO':         return `«${a}» ya tiene ${b} sesión${b === '1' ? '' : 'es'} usada${b === '1' ? '' : 's'}: no se puede devolver desde aquí.`;
-    case 'IMPORTE_NO_COINCIDE':      return `Se cobraron ${conMoneda(a)} pero el ticket son ${conMoneda(b)}. No damos la venta por buena; revísalo.`;
+    case 'BONO_YA_EMPEZADO':         return `«${a}» ya tiene ${b} sesión${b === '1' ? '' : 'es'} usada${b === '1' ? '' : 's'}: no se puede devolver desde acá.`;
+    case 'IMPORTE_NO_COINCIDE':      return `Se cobraron ${conMoneda(a)} pero el ticket son ${conMoneda(b)}. No damos la venta por buena; revisalo.`;
     case 'CAJA_NO_ABIERTA':          return 'No hay ninguna caja abierta.';
     case 'CAJA_CERRADA':             return 'Esa caja ya está cerrada. Los movimientos de hoy van en la caja de hoy.';
     case 'FONDO_INVALIDO':           return 'Ese fondo inicial no es válido.';
     case 'CONTEO_INVALIDO':          return 'Ese recuento no es válido.';
-    case 'CONCEPTO_REQUERIDO':       return 'Escribe de qué es el movimiento.';
+    case 'CONCEPTO_REQUERIDO':       return 'Escribí de qué es el movimiento.';
     case 'IMPORTE_INVALIDO':         return 'Ese importe no es válido.';
-    default:                         return 'No se ha podido completar la operación. Inténtalo de nuevo.';
+    default:                         return 'No se ha podido completar la operación. Intentalo de nuevo.';
   }
 }
 

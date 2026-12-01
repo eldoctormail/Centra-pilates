@@ -155,14 +155,14 @@ export function estadoHttpDelRechazo(motivo: MotivoRechazo): 403 | 404 | 409 {
 
 export const MENSAJE_RECHAZO: Record<MotivoRechazo, string> = {
   ROL_NO_AUTORECLAMABLE:
-    'Este acceso lo tiene que activar la propietaria desde Equipo. Escríbele y te lo da en un momento.',
+    'Este acceso lo tiene que activar la propietaria desde Equipo. Escribile y te lo da en un momento.',
   ROL_POR_ENCIMA_DE_QUIEN_INVITA:
-    'Esta invitación la tiene que enviar la propietaria. Pídeselo y te llegará un enlace nuevo.',
-  FICHA_INACTIVA: 'Esta invitación ya no está disponible. Pídele a tu estudio que te la envíe de nuevo.',
-  YA_ES_DE_OTRA_CUENTA: 'Esa ficha ya está vinculada a otra cuenta. Pídele a tu estudio que lo revise.',
+    'Esta invitación la tiene que enviar la propietaria. Pedíselo y te llegará un enlace nuevo.',
+  FICHA_INACTIVA: 'Esta invitación ya no está disponible. Pedile a tu estudio que te la envíe de nuevo.',
+  YA_ES_DE_OTRA_CUENTA: 'Esa ficha ya está vinculada a otra cuenta. Pedile a tu estudio que lo revise.',
   ENLACE_DESFASADO:
-    'Tu estudio ha cambiado tu acceso desde que te mandó esta invitación. Pídele que te la envíe de nuevo.',
+    'Tu estudio ha cambiado tu acceso desde que te mandó esta invitación. Pedile que te la envíe de nuevo.',
   CORREO_NO_COINCIDE:
-    'Esta invitación es para otro correo. Entra con el correo en el que la has recibido, o pídele a tu estudio que cambie el de tu ficha y te la envíe de nuevo.',
-  CORREO_SIN_CONFIRMAR: 'Antes tienes que confirmar tu correo con el código que te hemos enviado.',
+    'Esta invitación es para otro correo. Entrá con el correo en el que la recibiste, o pedile a tu estudio que cambie el de tu ficha y te la envíe de nuevo.',
+  CORREO_SIN_CONFIRMAR: 'Antes tenés que confirmar tu correo con el código que te hemos enviado.',
 };

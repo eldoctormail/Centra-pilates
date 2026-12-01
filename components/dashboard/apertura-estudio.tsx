@@ -52,12 +52,12 @@ function titular(d: RespuestaApertura): string {
   // Aproximada: «hacia noviembre», nunca una cuenta atrás de días que no es real.
   if (d.onboarding?.fechaAproximada && dias > 0) {
     const mes = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d.fechaApertura}T00:00:00Z`));
-    return `Abres hacia ${mes}`;
+    return `Abrís hacia ${mes}`;
   }
-  if (dias > 1) return `Abres en ${dias} días`;
-  if (dias === 1) return 'Abres mañana';
-  if (dias === 0) return 'Hoy abres tu estudio';
-  return `Llevas ${-dias} ${dias === -1 ? 'día' : 'días'} abierto`;
+  if (dias > 1) return `Abrís en ${dias} días`;
+  if (dias === 1) return 'Abrís mañana';
+  if (dias === 0) return 'Hoy abrís tu estudio';
+  return `Llevás ${-dias} ${dias === -1 ? 'día' : 'días'} abierto`;
 }
 
 async function pedirApertura(): Promise<RespuestaApertura | null> {
@@ -185,13 +185,13 @@ export function AperturaEstudio({ onVisible, verEconomia = false }: { onVisible?
       });
       if (!res.ok) {
         const j = await res.json().catch(() => null) as { error?: string } | null;
-        setError(j?.error ?? 'No se pudo guardar. Inténtalo de nuevo.');
+        setError(j?.error ?? 'No se pudo guardar. Intentalo de nuevo.');
         return;
       }
       const d = await pedirApertura();
       if (d) setDatos(d);
     } catch {
-      setError('Sin conexión. Inténtalo de nuevo.');
+      setError('Sin conexión. Intentalo de nuevo.');
     } finally {
       setGuardando(false);
     }
@@ -206,13 +206,13 @@ export function AperturaEstudio({ onVisible, verEconomia = false }: { onVisible?
       });
       if (!res.ok) {
         const j = await res.json().catch(() => null) as { error?: string } | null;
-        return j?.error ?? 'No se pudo guardar. Inténtalo de nuevo.';
+        return j?.error ?? 'No se pudo guardar. Intentalo de nuevo.';
       }
       const d = await pedirApertura();
       if (d) setDatos(d);
       return null;
     } catch {
-      return 'Sin conexión. Inténtalo de nuevo.';
+      return 'Sin conexión. Intentalo de nuevo.';
     }
   }
 

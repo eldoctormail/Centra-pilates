@@ -45,6 +45,6 @@ export async function GET(req: NextRequest) {
     return redirigir('zoom_connected=1');
   } catch (err) {
     console.error('[integrations/zoom/callback]', err instanceof Error ? err.message : err);
-    return redirigir(`zoom_error=${encodeURIComponent('No se pudo completar la conexión con Zoom. Inténtalo de nuevo.')}`);
+    return redirigir(`zoom_error=${encodeURIComponent('No se pudo completar la conexión con Zoom. Intentalo de nuevo.')}`);
   }
 }

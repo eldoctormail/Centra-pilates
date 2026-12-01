@@ -34,7 +34,7 @@ test('solo el código: SVG autónomo, fondo blanco, su color y la etiqueta escap
   assert.match(svg, /aria-label="Reservas de «Pilates &amp; Co»"/);
 });
 
-test('colores: se normalizan, y el código solo acepta los que el móvil lee sobre blanco', () => {
+test('colores: se normalizan, y el código solo acepta los que el celular lee sobre blanco', () => {
   assert.equal(normalizarHex('#abc'), '#AABBCC');
   assert.equal(normalizarHex('no'), null);
   assert.equal(codigoLegible('#111111'), true);
@@ -46,7 +46,7 @@ test('colores: se normalizan, y el código solo acepta los que el móvil lee sob
 test('el cartel: texto claro sobre fondo oscuro y oscuro sobre fondo claro', () => {
   const tintaDe = (fondo: string) => {
     const titulo = disenoCartel(cartel({ colores: { fondo, codigo: '#111111' } }))
-      .find(p => p.tipo === 'texto' && p.texto === 'Reserva tu clase');
+      .find(p => p.tipo === 'texto' && p.texto === 'Reservá tu clase');
     return titulo?.tipo === 'texto' ? titulo.color : null;
   };
   assert.equal(tintaDe('#343825'), '#FFFFFF');
@@ -108,8 +108,8 @@ test('el cartel es un PDF válido: cabecera, cierre y tabla xref que apunta a ca
 test('el cartel en PDF lleva el nombre, el mensaje, el código, la dirección y los colores elegidos', () => {
   const pdf = latin1(cartelPdf(cartel({ colores: { fondo: '#0F766E', codigo: '#8A2451' } })));
   assert.match(pdf, /\(PILATES CENTRO\) Tj/);
-  assert.match(pdf, /\(Reserva tu clase\) Tj/);
-  assert.ok(pdf.includes('(Apunta con la c\xE1mara del m\xF3vil) Tj'));
+  assert.match(pdf, /\(Reservá tu clase\) Tj/);
+  assert.ok(pdf.includes('(Apuntá con la c\xE1mara del celular) Tj'));
   assert.match(pdf, /\(www\.tentare\.app\/reservar\/pilates-centro\) Tj/);
   assert.ok((pdf.match(/ re\n/g) ?? []).length > 50, 'el código se dibuja con rectángulos');
   assert.ok(pdf.includes('0.059 0.463 0.431 rg'), 'el fondo #0F766E');
@@ -128,5 +128,5 @@ test('el SVG del cartel es el mismo dibujo que el PDF', () => {
 test('acentos y eñes en WinAnsi; paréntesis escapados; lo que no cabe en la fuente no rompe el PDF', () => {
   const pdf = latin1(cartelPdf(cartel({ estudio: 'Estudio Peña (Almería) 🧘', destino: 'app' })));
   assert.ok(pdf.includes('(ESTUDIO PE\xD1A \\(ALMER\xCDA\\)) Tj'), 'Ñ = 0xD1, Í = 0xCD y ( ) escapados; el emoji fuera');
-  assert.match(pdf, /\(Entra en la app del estudio\) Tj/);
+  assert.match(pdf, /\(Entrá en la app del estudio\) Tj/);
 });

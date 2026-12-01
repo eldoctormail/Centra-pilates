@@ -139,11 +139,11 @@ export function nombreModelo(deviceType: string | null | undefined): string | nu
 }
 
 export function mensajeSinConexion(etiqueta: string | null | undefined): string {
-  return `El datáfono ${etiqueta || ETIQUETA_POR_DEFECTO} no responde. Comprueba que está encendido y conectado al wifi, y vuelve a intentarlo.`;
+  return `El datáfono ${etiqueta || ETIQUETA_POR_DEFECTO} no responde. Comprobá que está encendido y conectado al wifi, y volvé a intentarlo.`;
 }
 
-export const MENSAJE_CODIGO_NO_VALE = 'Ese código no vale o ha caducado. Genera otro en el datáfono y vuelve a escribirlo.';
-export const MENSAJE_CODIGO_MAL_ESCRITO = 'Escribe las tres palabras tal como salen en el datáfono, por ejemplo «sepia-cerulean-aqua».';
+export const MENSAJE_CODIGO_NO_VALE = 'Ese código no vale o ha caducado. Generá otro en el datáfono y volvé a escribirlo.';
+export const MENSAJE_CODIGO_MAL_ESCRITO = 'Escribí las tres palabras tal como salen en el datáfono, por ejemplo «sepia-cerulean-aqua».';
 
 /**
  * Un error de Stripe al conectar o al mandar un cobro, dicho para quien está en
@@ -157,10 +157,10 @@ export function mensajeErrorLector(
   const code = err?.code ?? '';
   if (code === 'terminal_reader_offline' || code === 'terminal_reader_timeout') return mensajeSinConexion(etiqueta);
   if (code === 'terminal_reader_busy') {
-    return `El datáfono ${etiqueta || ETIQUETA_POR_DEFECTO} está ocupado (con otro cobro o actualizándose). Espera unos segundos y vuelve a intentarlo.`;
+    return `El datáfono ${etiqueta || ETIQUETA_POR_DEFECTO} está ocupado (con otro cobro o actualizándose). Esperá unos segundos y volvé a intentarlo.`;
   }
   if (err?.param === 'registration_code' || /registration code/i.test(err?.message ?? '')) return MENSAJE_CODIGO_NO_VALE;
-  return 'No se ha podido conectar con el datáfono. Inténtalo otra vez en un momento.';
+  return 'No se ha podido conectar con el datáfono. Intentalo otra vez en un momento.';
 }
 
 /**
@@ -173,14 +173,14 @@ export function motivoRechazoDatafono(
   err: { code?: string | null; decline_code?: string | null } | null | undefined,
 ): string {
   switch (err?.decline_code ?? err?.code ?? '') {
-    case 'insufficient_funds': return 'La tarjeta no tiene saldo suficiente. No se ha cobrado nada: prueba con otra.';
-    case 'expired_card': return 'La tarjeta está caducada. No se ha cobrado nada: prueba con otra.';
+    case 'insufficient_funds': return 'La tarjeta no tiene saldo suficiente. No se ha cobrado nada: probá con otra.';
+    case 'expired_card': return 'La tarjeta está caducada. No se ha cobrado nada: probá con otra.';
     case 'incorrect_pin':
-    case 'invalid_pin': return 'El PIN no es correcto. No se ha cobrado nada: vuelve a cobrar.';
-    case 'pin_try_exceeded': return 'Se han agotado los intentos de PIN de esta tarjeta. No se ha cobrado nada: prueba con otra.';
+    case 'invalid_pin': return 'El PIN no es correcto. No se ha cobrado nada: volvé a cobrar.';
+    case 'pin_try_exceeded': return 'Se han agotado los intentos de PIN de esta tarjeta. No se ha cobrado nada: probá con otra.';
     // El reintento con PIN tras el pago sin contacto, abandonado: vale la misma tarjeta.
     case 'offline_pin_required':
-    case 'online_or_offline_pin_required': return 'La tarjeta pide el PIN. No se ha cobrado nada: vuelve a cobrar, insértala y marca el PIN.';
-    default: return 'El banco ha rechazado la tarjeta. No se ha cobrado nada: prueba con otra.';
+    case 'online_or_offline_pin_required': return 'La tarjeta pide el PIN. No se ha cobrado nada: volvé a cobrar, insertala y marcá el PIN.';
+    default: return 'El banco ha rechazado la tarjeta. No se ha cobrado nada: probá con otra.';
   }
 }

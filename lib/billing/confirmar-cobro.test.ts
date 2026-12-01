@@ -101,7 +101,7 @@ function efectos(opts: { selladoFalla?: boolean; desactivada?: boolean; renovaci
       orden.push('factura');
       if (opts.desactivada) return { ok: false, desactivada: true, error: 'Este estudio no emite facturas desde Centra.' };
       return opts.selladoFalla
-        ? { ok: false, error: 'Configura un NIF fiscal válido' }
+        ? { ok: false, error: 'Configurá un NIF fiscal válido' }
         : { ok: true, sellada: true, factura: { numeroCompleto: 'F2026-0007' } };
     },
     apuntarCaja: async (_a, p) => { orden.push('caja'); caja.push(p as unknown as Fila); },
@@ -126,7 +126,7 @@ const huboCobrado = (updates: Array<{ fila: Fila }>) => updates.filter(u => u.fi
 
 // ── Gana la transición ───────────────────────────────────────────────────────
 
-test('gana: renovación → factura → notificación → email, en un UPDATE con sus guardas', async () => {
+test('gana: renovación → factura → notificación → email, en un UPDATE con sus guardás', async () => {
   const { admin, updates } = fakeAdmin({ trasCas: GANA });
   const { orden, deps } = efectos();
   const r = await confirmarCobro(admin, BASE, deps);
@@ -533,7 +533,7 @@ test('«El banco lo ha cobrado»: solo cierra un EN_CURSO sin ningún cobro de S
   assert.equal(orden.includes('notificacion'), false);
 });
 
-test('el cobro a mano sigue sin poder cerrar un EN_CURSO (no lleva las guardas del banco)', async () => {
+test('el cobro a mano sigue sin poder cerrar un EN_CURSO (no lleva las guardás del banco)', async () => {
   const { admin, updates } = fakeAdmin({ trasCas: null, actual: { estado: 'EN_CURSO', stripe_payment_intent_id: null } });
   const { deps } = efectos();
   await confirmarCobro(admin, { ...BASE, origen: 'manual', metodo: 'EFECTIVO', paymentIntentId: null, avisarSocia: false }, deps);
@@ -557,7 +557,7 @@ test('«Cobrar varias»: el UPDATE exige que no haya pago online, datáfono ni r
   assert.equal(tiene(updates[0].filtros, 'is', 'stripe_payment_intent_id', null), false);
 });
 
-test('el cobro de uno, sin `sinCobroEnMarcha`, no añade esas guardas (quien cobra lo ve en la fila)', async () => {
+test('el cobro de uno, sin `sinCobroEnMarcha`, no agrega esas guardás (quien cobra lo ve en la fila)', async () => {
   const { admin, updates } = fakeAdmin({ trasCas: GANA });
   const { deps } = efectos();
   await confirmarCobro(admin, { ...BASE, origen: 'manual', metodo: 'EFECTIVO', paymentIntentId: null, avisarSocia: false }, deps);

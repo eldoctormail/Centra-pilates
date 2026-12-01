@@ -27,15 +27,15 @@ import { BarraGuardar } from '@/components/configuracion/shell/barra-guardar';
 
 const OPCIONES = [
   { oculta: false, titulo: 'Visible', detalle: 'Cualquiera con tu enlace reserva, y tus clientes entran en su app.' },
-  { oculta: true, titulo: 'Oculta', detalle: 'Enseñan «Estamos preparando esta página» y nadie reserva desde fuera. Con clave, entra y reserva quien tú quieras.' },
+  { oculta: true, titulo: 'Oculta', detalle: 'Enseñan «Estamos preparando esta página» y nadie reserva desde fuera. Con clave, entra y reserva quien vos quieras.' },
 ] as const;
 
 const SI_LA_OCULTAS = [
   'Nadie reserva, compra ni se da de alta desde fuera. Quien entre con la clave, sí.',
   'Tus clientes también ven el aviso al abrir su app, aunque tengan cuenta.',
   'Los widgets de tu web enseñan el aviso, también el calendario incrustado: ahí no se reserva ni con la clave.',
-  'Si cambias o quitas la clave, quien ya había entrado se queda fuera.',
-  'En Centra Network sigues saliendo si lo tienes encendido, pero tu enlace lleva al aviso.',
+  'Si cambiás o quitás la clave, quien ya había entrado se queda fuera.',
+  'En Centra Network seguís saliendo si lo tenés encendido, pero tu enlace lleva al aviso.',
   'Le pedimos a Google que no la enseñe.',
 ];
 
@@ -90,7 +90,7 @@ function FormularioPaginaPublica({ estado, onGuardado }: {
             <Campo
               label={estado.tieneClave ? 'Cambiar la clave' : 'Clave para dejar entrar (opcional)'}
               error={motivo}
-              ayuda={estado.tieneClave ? 'Déjala vacía para seguir con la que tienes.' : `Mínimo ${CLAVE_MINIMA} caracteres. Sin clave no entra nadie.`}
+              ayuda={estado.tieneClave ? 'Dejala vacía para seguir con la que tenés.' : `Mínimo ${CLAVE_MINIMA} caracteres. Sin clave no entra nadie.`}
             >
               {campoId => (
                 <input

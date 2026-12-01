@@ -152,7 +152,7 @@ export function PublicacionDialog({
             {/* Sin fecha no se puede programar nada, y el botón apagado por sí
                 solo no explica cuál de los dos campos falta. */}
             {!desdeInputLocal(fecha) && (
-              <p className="mt-1 text-[11px] text-muted-foreground">Elige cuándo se publica.</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Elegí cuándo se publica.</p>
             )}
           </Field>
 

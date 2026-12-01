@@ -75,7 +75,7 @@ test('propietaria sin consultas: la tarjeta con los tres packs en el chat; compr
   // Con 0 la tarjeta ya sale en la bienvenida, antes de chocar con el «sin saldo».
   await expect(chat(page).getByTestId('sin-consultas')).toBeVisible();
   await sugerencia(page, '¿Cuántos clientes activos tengo?').click();
-  await expect(chat(page).getByRole('alert')).toHaveText('Has usado las consultas de este mes. Vuelven el 1 de noviembre.');
+  await expect(chat(page).getByRole('alert')).toHaveText('Usaste las consultas de este mes. Vuelven el 1 de noviembre.');
   expect(n.preguntas).toBeGreaterThan(0);
   const tarjeta = chat(page).getByTestId('sin-consultas').last();
   await expect(tarjeta).toBeVisible();
@@ -106,7 +106,7 @@ test('la compra falla (400, 500, red caída): lo dice, no se va a Stripe, y cada
   await page.route((u) => u.pathname === '/api/asistente/packs', (r) => {
     intentos++;
     if (caso === 'red') return r.abort('connectionreset');
-    return json(r, { error: caso === 400 ? 'Ese pack no existe' : 'No se pudo abrir el pago. Inténtalo de nuevo en un momento: no se ha cobrado nada.' }, caso);
+    return json(r, { error: caso === 400 ? 'Ese pack no existe' : 'No se pudo abrir el pago. Intentalo de nuevo en un momento: no se ha cobrado nada.' }, caso);
   });
   await page.goto('/suscripcion#tu-plan');
   const seccion = page.getByTestId('consultas-tentare');
@@ -131,7 +131,7 @@ test('la compra falla (400, 500, red caída): lo dice, no se va a Stripe, y cada
   await expect(comprar).toBeEnabled();
 });
 
-test('gerente sin consultas: «pídeselo a la propietaria» y ni un botón de pagar; con poco saldo, el aviso lo dice igual', async ({ page }) => {
+test('gerente sin consultas: «pedíselo a la propietaria» y ni un botón de pagar; con poco saldo, el aviso lo dice igual', async ({ page }) => {
   let saldo: Record<string, unknown> = { ...SALDO, usadas: 197, disponibles: 3, packsQuedan: 0, puedeComprar: false };
   const n = await conAsistente(page, { rol: 'MANAGER', responder: SIN_SALDO });
   await page.route((u) => u.pathname === '/api/asistente/saldo', (r) =>
@@ -144,14 +144,14 @@ test('gerente sin consultas: «pídeselo a la propietaria» y ni un botón de pa
   await expect(chat(page).getByText(/¿En qué te ayudo hoy/)).toBeVisible({ timeout: 60_000 });
   // Menos del 10 % de la cuota: el aviso discreto bajo el campo.
   await expect(chat(page).getByTestId('asistente-saldo')).toContainText('Te quedan 3 consultas este mes');
-  await expect(chat(page).getByTestId('saldo-bajo')).toHaveText('Pídele más a la propietaria');
+  await expect(chat(page).getByTestId('saldo-bajo')).toHaveText('Pedile más a la propietaria');
 
   saldo = { ...saldo, disponibles: 0 };
   await sugerencia(page, '¿Cuántos clientes activos tengo?').click();
-  await expect(chat(page).getByRole('alert')).toHaveText('Has usado las consultas de este mes. Vuelven el 1 de noviembre.');
+  await expect(chat(page).getByRole('alert')).toHaveText('Usaste las consultas de este mes. Vuelven el 1 de noviembre.');
   expect(n.preguntas).toBeGreaterThan(0);
   const tarjeta = chat(page).getByTestId('sin-consultas');
-  await expect(tarjeta).toContainText('Pídeselo a la propietaria');
+  await expect(tarjeta).toContainText('Pedíselo a la propietaria');
   await expect(tarjeta.getByRole('button')).toHaveCount(0);
   await expect(chat(page).getByRole('button', { name: /^Comprar/ })).toHaveCount(0);
   expect(compras).toBe(0);
@@ -191,7 +191,7 @@ test('/suscripcion, gerente: ve el uso, pero no los packs (dinero) ni botones de
   await page.goto('/suscripcion');
   const seccion = page.getByTestId('consultas-tentare');
   await expect(seccion).toBeVisible({ timeout: 60_000 });
-  await expect(seccion).toContainText('Solo la propietaria puede comprar packs de consultas. Pídeselo a ella.');
+  await expect(seccion).toContainText('Solo la propietaria puede comprar packs de consultas. Pedíselo a ella.');
   await expect(seccion.getByRole('button')).toHaveCount(0);
 });
 
@@ -202,7 +202,7 @@ test('/suscripcion: salir del pago sin terminar lo dice, y sin pagar no se pregu
   let estado = 0;
   await page.route((u) => u.pathname === '/api/asistente/packs/estado', (r) => { estado++; return json(r, { estado: 'SIN_PAGAR' }); });
   await page.goto('/suscripcion?pack=cancel#consultas');
-  await expect(page.getByTestId('consultas-tentare').getByText('Has salido del pago sin terminarlo: no se ha cobrado nada.')).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId('consultas-tentare').getByText('Saliste del pago sin terminarlo: no se ha cobrado nada.')).toBeVisible({ timeout: 60_000 });
   expect(estado).toBe(0);
 });
 

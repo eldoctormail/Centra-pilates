@@ -76,7 +76,7 @@ test('las tres puertas de valoración dan el premio; la página del enlace solo 
 test('el enlace de reseñas NO menciona el premio (en la app ni en la página del correo)', () => {
   const app = leer('components/student/domain/PremioValoracion.tsx');
   const bloqueApp = app.slice(app.indexOf('function BloqueEnlace'));
-  assert.ok(app.indexOf('function BloqueEnlace') > app.indexOf('function BloquePremio'), 'BloqueEnlace debe ser la última función del fichero (el recorte de este test)');
+  assert.ok(app.indexOf('function BloqueEnlace') > app.indexOf('function BloquePremio'), 'BloqueEnlace debe ser la última función del archivo (el recorte de este test)');
   const pagina = leer('app/valorar/[token]/premio-resena.tsx');
   const iniPagina = pagina.indexOf('{enlace && (');
   const bloquePagina = pagina.slice(iniPagina, pagina.indexOf('\n      )}', iniPagina));

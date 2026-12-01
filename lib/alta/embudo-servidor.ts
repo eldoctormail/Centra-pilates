@@ -73,9 +73,9 @@ export async function apuntarPaso(
     if (error) throw new Error(error.message);
     return true;
   } catch (e) {
-    console.warn(`[embudo-alta] no se pudo apuntar «${paso}»:`, e instanceof Error ? e.message : 'error desconocido');
+    console.warn(`[embudo-alta] no se pudo anotar «${paso}»:`, e instanceof Error ? e.message : 'error desconocido');
     try {
-      Sentry.captureMessage('[embudo-alta] no se pudo apuntar un paso', { level: 'warning', tags: { area: 'embudo-alta', paso } });
+      Sentry.captureMessage('[embudo-alta] no se pudo anotar un paso', { level: 'warning', tags: { area: 'embudo-alta', paso } });
     } catch { /* sin Sentry, igual */ }
     return false;
   }

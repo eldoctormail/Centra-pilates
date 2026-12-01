@@ -44,8 +44,8 @@ async function montarConPost(page: Page, respuesta: Respuesta) {
     if (r.request().method() !== 'DELETE') return r.fallback();
     intentos.ruta++;
     if (respuesta === 'ok') return r.fulfill({ status: 204 });
-    if (respuesta === 'falla') return json(r, { error: 'No se ha podido borrar la publicación. Inténtalo otra vez.' }, 502);
-    if (respuesta === 'prohibido') return json(r, { error: 'No tienes permiso para borrar esta publicación.' }, 403);
+    if (respuesta === 'falla') return json(r, { error: 'No se ha podido borrar la publicación. Intentalo otra vez.' }, 502);
+    if (respuesta === 'prohibido') return json(r, { error: 'No tenés permiso para borrar esta publicación.' }, 403);
     return r.abort('failed');
   });
   return intentos;
@@ -72,7 +72,7 @@ test.describe('Panel · Comunidad · borrar una publicación', () => {
   test('si el servidor no puede (502), la publicación vuelve y se avisa', async ({ page }) => {
     const intentos = await montarConPost(page, 'falla');
     await borrar(page);
-    await expect(page.getByText('No se ha podido borrar la publicación. Inténtalo otra vez.')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('No se ha podido borrar la publicación. Intentalo otra vez.')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(TEXTO)).toBeVisible();
     expect(intentos.ruta).toBeGreaterThan(0);
     expect(intentos.postgrest).toBe(0);
@@ -112,7 +112,7 @@ test.describe('Panel · Comunidad · retirar un comentario', () => {
     await page.route((u) => u.pathname === '/api/comunidad/comentarios/com-1/retirar', (r) => {
       intentos.retirar++;
       intentos.cuerpo = r.request().postDataJSON();
-      return status === 200 ? json(r, { retirado: true, cambiado: true }) : json(r, { error: 'No se ha podido guardar. Inténtalo otra vez.' }, status);
+      return status === 200 ? json(r, { retirado: true, cambiado: true }) : json(r, { error: 'No se ha podido guardar. Intentalo otra vez.' }, status);
     });
     await ir(page, 'comunidad');
     await expect(page.getByText(TEXTO)).toBeVisible({ timeout: 30_000 });
@@ -134,7 +134,7 @@ test.describe('Panel · Comunidad · retirar un comentario', () => {
     const intentos = await montarConComentario(page, 500);
     const comentario = page.getByTestId('comentario-panel').filter({ hasText: 'Un comentario feo' });
     await comentario.getByRole('button', { name: 'Retirar' }).click({ timeout: 15_000 });
-    await expect(page.getByText('No se ha podido guardar. Inténtalo otra vez.')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('No se ha podido guardar. Intentalo otra vez.')).toBeVisible({ timeout: 15_000 });
     await expect(comentario.getByRole('button', { name: 'Retirar' })).toBeVisible();
     expect(intentos.retirar).toBeGreaterThan(0);
   });

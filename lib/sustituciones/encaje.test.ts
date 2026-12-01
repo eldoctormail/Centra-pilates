@@ -37,7 +37,7 @@ test('con historial: porcentaje, etiqueta y respaldo con las cifras', () => {
 
 test('los tres tramos de etiqueta', () => {
   assert.equal(encajeDe({ prob_aceptacion: 0.9 }).etiqueta, 'Suele aceptar');
-  assert.equal(encajeDe({ prob_aceptacion: 0.5 }).etiqueta, 'Responde a veces');
+  assert.equal(encajeDe({ prob_aceptacion: 0.5 }).etiqueta, 'Respondé a veces');
   assert.equal(encajeDe({ prob_aceptacion: 0.2 }).etiqueta, 'Rara vez acepta');
 });
 

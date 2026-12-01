@@ -17,14 +17,14 @@ import { PanelClaro, PanelOscuro } from './comunes';
 
 const CASOS = [
   {
-    q: 'Cancela dentro de plazo',
+    q: 'Cancelá dentro de plazo',
     bono: 'Se le devuelve',
     plaza: 'Se libera y se ofrece a la lista de espera',
     color: '#4E9E7F',
   },
   {
-    q: 'Cancela fuera de plazo',
-    bono: 'No se le devuelve, salvo que tú lo permitas',
+    q: 'Cancelá fuera de plazo',
+    bono: 'No se le devuelve, salvo que vos lo permitas',
     plaza: 'Se libera igualmente — la clase no se queda a medias por castigarla',
     color: '#C79A2E',
   },
@@ -35,13 +35,13 @@ const CASOS = [
     color: '#C2503A',
   },
   {
-    q: 'Cancela una plaza fija',
+    q: 'Cancelá una plaza fija',
     bono: 'Nunca se descontó — si cancela a tiempo, recupera la clase',
     plaza: 'Se libera',
     color: '#3E7C86',
   },
   {
-    q: 'Cancelas tú la clase entera',
+    q: 'Cancelás vos la clase entera',
     bono: 'Se devuelve, salvo que lo desactives',
     plaza: '—',
     color: '#4E9E7F',
@@ -58,7 +58,7 @@ export function QuePasaConElBono() {
   return (
     <PanelClaro
       titulo="Quién recupera su sesión y quién no"
-      nota="Las dos últimas filas siguen el mismo ajuste: una clase entera que se cae —la cancelas tú, no llega al mínimo o cierras el centro— no la ha decidido la alumna, y por defecto recupera su sesión."
+      nota="Las dos últimas filas siguen el mismo ajuste: una clase entera que se cae —la cancelás vos, no llega al mínimo o cerrás el centro— no la ha decidido la alumna, y por defecto recupera su sesión."
     >
       <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <table style={{ width: '100%', minWidth: 560, borderCollapse: 'separate', borderSpacing: 0, fontSize: 13.5 }}>
@@ -92,7 +92,7 @@ const ESTADOS = [
   { e: 'Sin tarjeta guardada', d: 'No hay con qué cobrar. Queda anotado.', c: '#62736A', omite: true },
   { e: 'Sin consentimiento vigente', d: 'No aceptó unas condiciones que incluyeran esta cláusula. No se cobra.', c: '#62736A', omite: true },
   { e: 'Revertida', d: 'Marcaste el no-show por error y lo deshiciste.', c: '#62736A', omite: true },
-  { e: 'Pendiente de aprobación', d: 'El modo por defecto: aparece en tu panel y se cobra si tú lo apruebas.', c: '#C79A2E' },
+  { e: 'Pendiente de aprobación', d: 'El modo por defecto: aparece en tu panel y se cobra si vos lo aprobás.', c: '#C79A2E' },
   { e: 'Recibo creado', d: 'Se ha emitido el cargo.', c: '#3E7C86' },
   { e: 'Cobrada / Fallida', d: 'Resultado real del cobro, y su factura si entró y facturas desde Centra.', c: '#4E9E7F' },
 ];
@@ -147,7 +147,7 @@ export function LaVentana() {
         </div>
       </div>
       <p style={{ margin: '15px 0 0', fontSize: 12, lineHeight: 1.5, color: 'rgba(255,255,255,.5)' }}>
-        Las horas las pones tú, y pueden ser distintas por tipo de clase: el reformer suele cerrarse antes que el mat.
+        Las horas las ponés vos, y pueden ser distintas por tipo de clase: el reformer suele cerrarse antes que el mat.
       </p>
     </PanelOscuro>
   );

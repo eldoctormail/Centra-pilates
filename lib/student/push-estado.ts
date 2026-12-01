@@ -67,14 +67,14 @@ export function textoPush(e: EstadoPush, nativa = false): TextoPush {
       return { titulo: 'Avisos en este dispositivo', cuerpo: 'Recibe lugares liberados y recordatorios aunque la app esté cerrada.', accion: 'activar', encendido: false };
     case 'denied':
       return { titulo: 'Avisos bloqueados', cuerpo: nativa
-        ? 'Has bloqueado las notificaciones de la app. Actívalas en Ajustes del iPhone → Notificaciones, en esta app.'
-        : 'Has bloqueado las notificaciones. Actívalas desde los ajustes del navegador para este sitio.', accion: null, encendido: false };
+        ? 'Bloqueaste las notificaciones de la app. Activalas en Ajustes del iPhone → Notificaciones, en esta app.'
+        : 'Bloqueaste las notificaciones. Activalas desde los ajustes del navegador para este sitio.', accion: null, encendido: false };
     case 'ios-sin-instalar':
-      return { titulo: 'Instala la app para recibir avisos', cuerpo: 'En iPhone los avisos al móvil solo llegan con la app instalada: Compartir → Añadir a pantalla de inicio, y ábrela desde ahí.', accion: null, encendido: false };
+      return { titulo: 'Instalá la app para recibir avisos', cuerpo: 'En iPhone los avisos al celular solo llegan con la app instalada: Compartir → Agregar a pantalla de inicio, y abrila desde ahí.', accion: null, encendido: false };
     case 'sin-clave':
       return { titulo: 'Avisos no disponibles todavía', cuerpo: 'El estudio aún no tiene los avisos configurados. No es cosa tuya.', accion: null, encendido: false };
     case 'unsupported':
-      return { titulo: 'Este navegador no admite avisos', cuerpo: 'Prueba desde Chrome o Safari actualizados.', accion: null, encendido: false };
+      return { titulo: 'Este navegador no admite avisos', cuerpo: 'Probá desde Chrome o Safari actualizados.', accion: null, encendido: false };
   }
 }
 

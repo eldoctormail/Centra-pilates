@@ -146,8 +146,8 @@ function Comprar() {
         {filtrando && data && productos.length === 0 ? (
           <EmptyState
             ilustracion="tienda"
-            titulo="Para esta clase no se vende nada aquí"
-            cuerpo="Pídelo en recepción, o mira el resto del catálogo."
+            titulo="Para esta clase no se vende nada acá"
+            cuerpo="Pedilo en recepción, o mirá el resto del catálogo."
             accion="Ver todo el catálogo"
             onAccion={() => setVerTodo(true)}
           />
@@ -157,7 +157,7 @@ function Comprar() {
           <EmptyState
             ilustracion="tienda"
             titulo="Todavía no hay nada a la venta"
-            cuerpo={`${estudio.nombre} aún no ha publicado cuotas ni bonos. Escríbeles y te lo cuentan.`}
+            cuerpo={`${estudio.nombre} aún no ha publicado cuotas ni bonos. Escribiles y te lo cuentan.`}
             accion="Ver contacto"
             href={href('/ayuda')}
           />
@@ -321,7 +321,7 @@ function TarjetaProducto({ p, nombresTipo, planesTarifa, ahora, delay, onComprar
         {porClase !== null && (
           <span className="t-meta t-num">
             <span data-testid="precio-por-clase">{precioEnEuros(porClase)}/clase</span>
-            {ahorro !== null && <span data-testid="ahorro">{` · ahorras un ${ahorro} %`}</span>}
+            {ahorro !== null && <span data-testid="ahorro">{` · ahorrás un ${ahorro} %`}</span>}
           </span>
         )}
       </p>

@@ -67,7 +67,7 @@ function medidasJpeg(b: Buffer): { ancho: number; alto: number } {
   throw new Error('JPEG sin SOF');
 }
 
-test('vídeo de producto: fichero, medidas y peso', () => {
+test('vídeo de producto: archivo, medidas y peso', () => {
   assert.ok(existsSync(MP4), 'falta public/producto/tour.mp4');
   assert.ok(existsSync(POSTER), 'falta public/producto/tour-poster.jpg');
 
@@ -91,6 +91,6 @@ test('vídeo de producto: lo arranca el visitante, no un bucle de fondo', () => 
   assert.doesNotMatch(fuente, /\bautoPlay\b/, 'no debe volver autoPlay: el vídeo lo arranca el visitante con los controles');
   assert.doesNotMatch(fuente, /\bloop\b/, 'no debe volver loop: ya no es un bucle de fondo');
   assert.match(fuente, /\bcontrols\b/, 'el <video> tiene que llevar controles nativos');
-  assert.doesNotMatch(fuente, /preload=["']auto["']/, 'preload no puede ser "auto": nada se descarga hasta que se pulsa play');
+  assert.doesNotMatch(fuente, /preload=["']auto["']/, 'preload no puede ser "auto": nada se descarga hasta que se toca play');
   assert.match(fuente, /preload=["']none["']/, 'preload tiene que ser "none"');
 });

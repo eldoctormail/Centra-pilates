@@ -29,14 +29,14 @@ export async function GET(req: NextRequest) {
 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const sesionId = req.nextUrl.searchParams.get('sesionId');
   if (!sesionId) return NextResponse.json({ error: 'Falta la clase (sesionId)' }, { status: 400 });
 
   const { data: clase, error: errClase } = await admin
     .from('sesiones').select('id').eq('id', sesionId).eq('studio_id', sesion.studioId).maybeSingle();
-  if (errClase) return errorInterno('sustituciones:clase:sesion', errClase, 'No se ha podido cargar la clase. Recarga la página.');
+  if (errClase) return errorInterno('sustituciones:clase:sesion', errClase, 'No se ha podido cargar la clase. Recargá la página.');
   if (!clase) return NextResponse.json({ error: 'Clase no encontrada' }, { status: 404 });
 
   const [modo, { data: activa, error: errActiva }] = await Promise.all([
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
       .eq('sesion_id', sesionId).eq('studio_id', sesion.studioId)
       .not('estado', 'in', ESTADOS_INACTIVOS).maybeSingle(),
   ]);
-  if (errActiva) return errorInterno('sustituciones:clase:activa', errActiva, 'No se ha podido cargar la búsqueda de sustituta. Recarga la página.');
+  if (errActiva) return errorInterno('sustituciones:clase:activa', errActiva, 'No se ha podido cargar la búsqueda de sustituta. Recargá la página.');
 
   let ranking: RankingItem[] = [];
   if (activa) {

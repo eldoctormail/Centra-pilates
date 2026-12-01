@@ -71,7 +71,7 @@ test('se han encontrado enlaces al portal de verdad', () => {
   assert.ok(hallazgos.length >= 3, `solo ${hallazgos.length} enlaces a /portal/\${...}/: ¿cambió la forma de construirlos?`);
   assert.ok(
     hallazgos.some((h) => h.ruta.startsWith('/acceso')),
-    'ninguno apunta a /acceso: el lector no está cogiendo lo que cree',
+    'ninguno apunta a /acceso: el lector no está tomando lo que cree',
   );
 });
 

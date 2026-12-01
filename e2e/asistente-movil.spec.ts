@@ -227,7 +227,7 @@ async function sinDesbordePagina(page: Page, momento: string) {
 
 const metaViewport = (page: Page) => page.locator('meta[name="viewport"]').first().getAttribute('content');
 
-test('iPhone: el Centro de Control con textos largos y la barra, sin zoom posible al pulsarla ni con doble toque en el chat', async ({ page, browserName }) => {
+test('iPhone: el Centro de Control con textos largos y la barra, sin zoom posible al tocarla ni con doble toque en el chat', async ({ page, browserName }) => {
   test.skip(browserName !== 'webkit', 'Es la prueba del iPhone: corre en el proyecto webkit-publico');
   await conAsistente(page);
   await page.route((u) => u.pathname === '/api/decisiones', (r) => json(r, alargar(DECISIONES)));

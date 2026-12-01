@@ -165,7 +165,7 @@ export function CabeceraReservar({
             <span aria-hidden="true" className="reservar-solo-ancho" style={{ fontWeight: 600, maxWidth: 96, overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {socia.nombre.split(' ')[0]}
             </span>
-            <span className="sr-only">Has entrado como {socia.nombre}</span>
+            <span className="sr-only">Entraste como {socia.nombre}</span>
             <button
               type="button"
               onClick={onCerrarSesion}

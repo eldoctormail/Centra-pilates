@@ -196,7 +196,7 @@ export async function POST(req: NextRequest) {
     const { error: errHistorial } = await db
       .from('plataforma_lead_consentimiento')
       .insert({ lead_id: id, tipo: 'ANULADO', texto: 'Email cambiado en el CRM' });
-    if (errHistorial) console.error('[interno:crecimiento] no se ha podido apuntar la anulación del permiso', errHistorial.code);
+    if (errHistorial) console.error('[interno:crecimiento] no se ha podido anotar la anulación del permiso', errHistorial.code);
   }
 
   const nombre = (fila.nombre as string | null) ?? email;

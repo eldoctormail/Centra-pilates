@@ -398,7 +398,7 @@ test('un fallo que NO se arregla comprando no ofrece la tienda', () => {
   // llena, o que ha llegado a su tope de reservas, es ruido —y encima sugiere
   // que le van a cobrar por algo que ya pagó.
   assert.equal(seArreglaComprando('La clase está completa.'), false);
-  assert.equal(seArreglaComprando('Has alcanzado el máximo de 3 reservas activas. Cancela una para reservar otra.'), false);
+  assert.equal(seArreglaComprando('Alcanzaste el máximo de 3 reservas activas. Cancelá una para reservar otra.'), false);
   assert.equal(seArreglaComprando('No se ha podido confirmar la reserva.'), false);
   assert.equal(seArreglaComprando(''), false);
 });
@@ -593,7 +593,7 @@ test('⚠️ una clase suelta ni renueva ni avisa de «bono agotado»', () => {
   assert.equal(avisaBonoAgotado({ tipo: 'PUNTUAL' }), false);
 });
 
-test('un mensual no pasa por aquí: su renovación la lleva el cron', () => {
+test('un mensual no pasa por acá: su renovación la lleva el cron', () => {
   // `lib/inngest/renovaciones.ts` filtra por MENSUAL y sigue intacto — es el
   // único camino que renueva solo, y debe seguir haciéndolo.
   assert.equal(avisaBonoAgotado({ tipo: 'MENSUAL' }), false);

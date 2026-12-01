@@ -35,7 +35,7 @@ export function leerDatosInvitada(b: Record<string, unknown>):
   const emailCrudo = typeof b.socioEmail === 'string' ? b.socioEmail.trim() : '';
   if (!emailCrudo || emailCrudo.length > 200 || !EMAIL_INVITADA.test(emailCrudo)) return { ok: false, error: 'Email no válido' };
   const nombre = texto(b.socioNombre, 120);
-  if (!nombre) return { ok: false, error: 'Escribe tu nombre y apellido.' };
+  if (!nombre) return { ok: false, error: 'Escribí tu nombre y apellido.' };
   const tel = texto(b.socioTelefono, 32);
   const fecha = texto(b.fechaNacimiento, 10);
   return {

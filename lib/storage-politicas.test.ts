@@ -80,7 +80,7 @@ test('todo prefijo que el código sube está autorizado en la política de Stora
     huerfanos, [],
     `Estos prefijos se suben desde el código pero NINGUNA rama de ${FUNCION} los autoriza: `
     + `${huerfanos.join(', ')}. La subida fallará con «new row violates row-level security policy». `
-    + `Añade su rama en una migración nueva.`,
+    + `Agrega su rama en una migración nueva.`,
   );
 });
 

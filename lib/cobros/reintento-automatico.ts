@@ -100,7 +100,7 @@ export function reintentoAutomatico(p: {
   const cuando = pasadaQueLoCoge(new Date(recibo.proximoReintento), ahora);
   if (metodo.metodo === 'TARJETA'
       && caducaAntesDe({ expMes: clienta.tarjetaExpMes ?? null, expAnio: clienta.tarjetaExpAnio ?? null }, cuando)) {
-    return { tipo: 'NO_SE_COBRA_SOLO', motivo: 'Se intentará con su tarjeta, pero está caducada: fallará. Pídele una nueva.' };
+    return { tipo: 'NO_SE_COBRA_SOLO', motivo: 'Se intentará con su tarjeta, pero está caducada: fallará. Pedile una nueva.' };
   }
   return { tipo: 'SE_COBRA_SOLO', cuando, metodo: metodo.metodo };
 }

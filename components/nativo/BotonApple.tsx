@@ -31,11 +31,11 @@ export function BotonApple({ onEntrado, onError, disabled }: {
     try {
       const r = await loginConApple();
       if ('error' in r) {
-        if (r.error !== 'cancelado') onError('No se ha podido iniciar sesión con Apple. Inténtalo de nuevo.');
+        if (r.error !== 'cancelado') onError('No se ha podido iniciar sesión con Apple. Intentalo de nuevo.');
         return;
       }
       const { error } = await supabasePortal.auth.signInWithIdToken({ provider: 'apple', token: r.idToken, nonce: r.nonce });
-      if (error) { onError('No se ha podido iniciar sesión con Apple. Inténtalo de nuevo.'); return; }
+      if (error) { onError('No se ha podido iniciar sesión con Apple. Intentalo de nuevo.'); return; }
       // Apple solo da el nombre la PRIMERA vez: se guarda en la cuenta ya, antes
       // de seguir, para que ninguna pantalla de alta vuelva a pedírselo (revisión
       // de Apple, 4.0). Si la escritura falla, el login sigue; queda el aviso.

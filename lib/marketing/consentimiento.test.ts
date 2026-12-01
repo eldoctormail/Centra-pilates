@@ -12,7 +12,7 @@ test('tieneConsentimientoMarketingVigente: texto guardado coincide con el vigent
 });
 
 test('tieneConsentimientoMarketingVigente: el texto vigente cambió → false (hay que volver a pedirlo)', () => {
-  assert.equal(tieneConsentimientoMarketingVigente('texto antiguo', 'texto nuevo, con una cláusula añadida'), false);
+  assert.equal(tieneConsentimientoMarketingVigente('texto antiguo', 'texto nuevo, con una cláusula agregada'), false);
 });
 
 test('tieneConsentimientoMarketingAlgunaVez: presencia aproximada para la UI', () => {
@@ -63,7 +63,7 @@ test('sinConsentimientoMarketing: lista vacía → lista vacía, sin reventar', 
 // caducado por renombrado del estudio. Quien tiene algo anotado queda fuera de
 // la preselección aunque su texto ya no sirva para enviar; la RPC es la que
 // resuelve ese caso y lo devuelve como `registradas`.
-test('sinConsentimientoMarketing: un consentimiento ANTIGUO no se detecta aquí (por diseño)', () => {
+test('sinConsentimientoMarketing: un consentimiento ANTIGUO no se detecta acá (por diseño)', () => {
   const conTextoViejo: Socio = {
     ...SOCIA_BASE, id: 'texto-viejo',
     consentimientoMarketing: { fecha: '2025-01-01', texto: '', registradoPor: 'MOSTRADOR' },

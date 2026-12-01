@@ -107,6 +107,6 @@ test.describe('Student PWA · pagos', () => {
     expect(texto, 'una fila «Factura» vacía es peor que ninguna').not.toContain('Factura\n');
     expect(texto).not.toContain('RENOV-SUS');
     // Y se sigue diciendo qué hacer para conseguirla.
-    expect(texto).toContain('Pídesela al estudio');
+    expect(texto).toContain('Pedísela al estudio');
   });
 });

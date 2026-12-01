@@ -19,7 +19,7 @@ const PANEL = readFileSync(
 
 test('⚠️ una campaña ACTIVA se puede enviar: el CAS de la ruta la acepta', () => {
   const i = RUTA_ENVIAR.indexOf("update({ estado: 'ENVIANDO' })");
-  assert.ok(i > 0, 'no se encuentra el CAS de envío: revisa este guardián');
+  assert.ok(i > 0, 'no se encuentra el CAS de envío: revisá este guardián');
   // Ventana amplia a propósito: entre el update y el `.in(...)` hay un
   // comentario largo que explica por qué ACTIVA entra y PAUSADA no.
   const cas = RUTA_ENVIAR.slice(i, RUTA_ENVIAR.indexOf('.select(', i));
@@ -31,7 +31,7 @@ test('⚠️ una campaña ACTIVA se puede enviar: el CAS de la ruta la acepta', 
 
 test('⚠️ y el panel ofrece «Enviar» en ACTIVA, no solo en BORRADOR/PROGRAMADA', () => {
   const i = PANEL.indexOf('handleEnviarCampana(c)');
-  assert.ok(i > 0, 'no se encuentra el botón Enviar: revisa este guardián');
+  assert.ok(i > 0, 'no se encuentra el botón Enviar: revisá este guardián');
   const condicion = PANEL.slice(Math.max(0, i - 400), i);
   assert.match(condicion, /c\.estado === 'ACTIVA'/,
     'si la ruta acepta ACTIVA y la UI esconde el botón, la campaña sigue sin salida');

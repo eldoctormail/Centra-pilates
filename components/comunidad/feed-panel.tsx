@@ -315,7 +315,7 @@ export function CompositorPost({
           onChange={e => setTexto(e.target.value)}
           onFocus={() => { setEnfocado(true); setAbiertoUnaVez(true); }}
           onBlur={() => setEnfocado(false)}
-          placeholder="Comparte algo con tu comunidad…"
+          placeholder="Compartí algo con tu comunidad…"
           aria-label="Texto de la publicación"
           className="flex-1 resize-none bg-transparent pt-2 text-[15px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground"
           style={{ minHeight: 64 }}
@@ -348,7 +348,7 @@ export function CompositorPost({
           ref={ficheroRef}
           type="file"
           accept="image/png,image/jpeg,image/webp"
-          aria-label="Añadir una imagen a la publicación"
+          aria-label="Agregar una imagen a la publicación"
           className="sr-only"
           onChange={e => {
             const f = e.target.files?.[0];
@@ -887,7 +887,7 @@ export function FeedVacio({ onEmpezar }: { onEmpezar: () => void }) {
       </div>
       <p className="mt-5 text-[17px] font-bold text-foreground">Tu tablón está en silencio</p>
       <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-        Un aviso, una foto de la sala nueva o el evento del sábado. Lo que publiques aquí lo verán tus clientes
+        Un aviso, una foto de la sala nueva o el evento del sábado. Lo que publiques acá lo verán tus clientes
         en su portal, sin tener que abrir el correo.
       </p>
       <button

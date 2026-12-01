@@ -560,8 +560,8 @@ export function FormClaseCancelada({ excepciones, ...props }: PropsCajonRegla) {
 // ── Lista de espera ─────────────────────────────────────────────────────────
 
 const OPCIONES_LISTA: { modo: ModoListaEspera; titulo: (minutos: number | null) => string; detalle: string }[] = [
-  { modo: 'sin-lista', titulo: () => 'Sin lista de espera', detalle: 'Con la clase llena, nadie más puede apuntarse.' },
-  { modo: 'al-momento', titulo: () => 'Se da a la primera al momento', detalle: 'Se le confirma sola, aunque no esté mirando el móvil.' },
+  { modo: 'sin-lista', titulo: () => 'Sin lista de espera', detalle: 'Con la clase llena, nadie más puede anotarse.' },
+  { modo: 'al-momento', titulo: () => 'Se da a la primera al momento', detalle: 'Se le confirma sola, aunque no esté mirando el celular.' },
   {
     modo: 'con-plazo',
     titulo: minutos => (minutos ? `Se le ofrece durante ${minutos} minutos` : 'Se le ofrece durante unos minutos'),
@@ -790,7 +790,7 @@ export function FormPenalizacion({ excepciones, ...props }: PropsCajonRegla) {
           </>
         )}
         {cargoSinLista && (
-          <p className="text-sm text-warning text-pretty">Sin pasar lista, nunca habrá un «no vino» que cobrar: márcalo a mano en Asistentes.</p>
+          <p className="text-sm text-warning text-pretty">Sin pasar lista, nunca habrá un «no vino» que cobrar: marcalo a mano en Asistentes.</p>
         )}
         <Consecuencia texto={consecuenciaRegla('si-cancela-tarde-o-no-viene', enPantalla)} />
         <TiposDeClaseQueLaCambian tipos={excepciones} cargo />
@@ -879,7 +879,7 @@ export function FormPlazaFijaDesdeApp(props: PropsCajonRegla) {
         />
         {form.plazaFijaSolicitarDesdeApp && (
           <fieldset className="space-y-2" data-testid="aprobacion-plaza-fija">
-            <legend className="mb-2 text-sm font-medium text-foreground">Cuando una cliente pide su clase fija, ¿qué quieres que pase?</legend>
+            <legend className="mb-2 text-sm font-medium text-foreground">Cuando una cliente pide su clase fija, ¿qué querés que pase?</legend>
             {OPCIONES_APROBACION_PLAZA_FIJA.map(o => {
               const elegida = form.plazaFijaAprobacion === o.valor;
               return (
@@ -908,7 +908,7 @@ export function FormPlazaFijaDesdeApp(props: PropsCajonRegla) {
               <div className="rounded-lg border border-border p-3" data-testid="tope-plaza-fija">
                 <p className="text-sm font-medium text-foreground">Cuántos lugares de una clase pueden ser fijas</p>
                 <p className="mb-2 text-sm text-muted-foreground text-pretty">
-                  Hasta este porcentaje del aforo se dan solas; a partir de ahí las apruebas tú. Así queda siempre sitio para reservas sueltas.
+                  Hasta este porcentaje del aforo se dan solas; a partir de ahí las aprobás vos. Así queda siempre sitio para reservas sueltas.
                 </p>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Porcentaje del aforo">
                   {OPCIONES_TOPE_AUTOMATICO_PCT.map(pct => (

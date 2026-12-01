@@ -29,7 +29,7 @@ test('las properties llevan solo datos de negocio (+ studio_id, $lib), nada de P
   }
 });
 
-test('el payload NO incluye api_key (lo añade el emisor)', () => {
+test('el payload NO incluye api_key (lo agrega el emisor)', () => {
   const ev = construirEvento('studio-1', { nombre: 'suscripcion_cambiada', props: { plan: 'ESTUDIO', estado: 'active' } });
   assert.equal('api_key' in ev, false);
   assert.deepEqual(ev.properties, { plan: 'ESTUDIO', estado: 'active', studio_id: 'studio-1', $lib: 'tentare-server' });

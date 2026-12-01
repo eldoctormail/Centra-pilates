@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     .sort((x, y) => claseDe.get(x.sesionId)!.inicio.localeCompare(claseDe.get(y.sesionId)!.inicio));
   if (enOrden.length === 0) {
     return r.ajenas > 0
-      ? NextResponse.json({ error: 'No tienes permiso para avisar de estas clases.' }, { status: 403 })
+      ? NextResponse.json({ error: 'No tenés permiso para avisar de estas clases.' }, { status: 403 })
       : NextResponse.json({ error: 'Sesión no encontrada' }, { status: 404 });
   }
 

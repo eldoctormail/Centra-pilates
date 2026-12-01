@@ -63,7 +63,7 @@ const PROHIBIDOS: { patron: RegExp; ahora: string }[] = [
   // (≤ 6 campos) y se partieron, y el color perdió su botón propio.
   {
     patron: /«Textos de tu app»/,
-    ahora: 'se partió en «Cómo te presentas» y «Textos de bienvenida», en Configuración > Marca',
+    ahora: 'se partió en «Cómo te presentás» y «Textos de bienvenida», en Configuración > Marca',
   },
   { patron: /Guardar colores/, ahora: 'el color se guarda con el «Guardar» de su cajón, igual que el resto de Marca' },
   {
@@ -95,7 +95,7 @@ const PROHIBIDOS: { patron: RegExp; ahora: string }[] = [
   // Tres textos que mentían sobre lo que HACE el producto, no sobre dónde está.
   { patron: /Avisar a los clientes por email/, ahora: 'el aviso llega por email y en su app, y se cambia en Configuración > Cómo reservan mis clientes' },
   { patron: /lista de espera se activa por tipo de clase/, ahora: 'viene encendida para todo el estudio y cada tipo de clase puede apagarla' },
-  { patron: /Devolver la\s+sesión al cancelar tú una clase/, ahora: 'se llama «Devolver la sesión al cancelar una clase entera» y decide también el mínimo de asistentes y el cierre' },
+  { patron: /Devolver la\s+sesión al cancelar vos una clase/, ahora: 'se llama «Devolver la sesión al cancelar una clase entera» y decide también el mínimo de asistentes y el cierre' },
   // 15-sep (PR C): las reglas de reserva ya no se pliegan. Desde v2 son filas con
   // su cajón, y la clase cancelada entera tiene la suya.
   {

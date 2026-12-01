@@ -177,7 +177,7 @@ export const WIDGETS: readonly Widget[] = [
   },
   {
     id: 'clase', estado: 'disponible', categoria: 'reservas', icono: 'CalendarCheck',
-    nombre: 'Reserva una clase', respuesta: 'Una clase concreta',
+    nombre: 'Reservá una clase', respuesta: 'Una clase concreta',
     descripcion: 'Directo a una clase concreta: para un post, una story o un newsletter.',
     embebido: { tab: 'clases' }, pagina: { tab: 'clases' },
     metodos: ['enlace', 'boton', 'popup', 'iframe'],
@@ -227,7 +227,7 @@ export const WIDGETS: readonly Widget[] = [
     descripcion: 'La primera clase a tu precio de bienvenida, solo para quien viene por primera vez.',
     embebido: { tab: 'clases', extra: { prueba: '1' } }, pagina: { tab: 'clases', extra: { prueba: '1' } },
     metodos: ['popup', 'enlace', 'boton', 'iframe'],
-    contenido: ['horario'], alto: 640, anchoPopup: 720, textoBoton: 'Reserva tu clase de prueba',
+    contenido: ['horario'], alto: 640, anchoPopup: 720, textoBoton: 'Reservá tu clase de prueba',
   },
   {
     // Las consultas llegan a Clientas (consultas_contacto), nunca como ficha.
@@ -238,7 +238,7 @@ export const WIDGETS: readonly Widget[] = [
     descripcion: 'Las consultas te llegan a Clientes.',
     embebido: { tab: 'contacto' }, pagina: { tab: 'contacto' },
     metodos: ['iframe', 'popup', 'enlace', 'boton'],
-    contenido: [], alto: 620, anchoPopup: 560, textoBoton: 'Escríbenos',
+    contenido: [], alto: 620, anchoPopup: 560, textoBoton: 'Escribinos',
   },
   {
     id: 'newsletter', estado: 'en-preparacion', categoria: 'captacion', icono: 'Newspaper',
@@ -254,7 +254,7 @@ export const WIDGETS: readonly Widget[] = [
     descripcion: 'Descripción, horario de apertura, clases y equipo.',
     embebido: { tab: 'estudio' }, pagina: { tab: 'estudio' },
     metodos: ['iframe', 'popup', 'boton', 'enlace'],
-    contenido: [], alto: 480, anchoPopup: 760, textoBoton: 'Conoce el estudio',
+    contenido: [], alto: 480, anchoPopup: 760, textoBoton: 'Conocé el estudio',
     legado: ['estudio'],
   },
   {
@@ -263,7 +263,7 @@ export const WIDGETS: readonly Widget[] = [
     descripcion: 'Tus instructoras, con su foto y lo que imparte cada una.',
     embebido: { tab: 'equipo' }, pagina: { tab: 'estudio' },
     metodos: ['iframe', 'popup', 'boton', 'enlace'],
-    contenido: [], alto: 360, anchoPopup: 760, textoBoton: 'Conoce al equipo',
+    contenido: [], alto: 360, anchoPopup: 760, textoBoton: 'Conocé al equipo',
   },
   {
     id: 'opiniones', estado: 'en-preparacion', categoria: 'estudio', icono: 'Star',

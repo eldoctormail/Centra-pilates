@@ -76,7 +76,7 @@ async function mockBackend(page: Page) {
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ primary: '#2C352C', secondary: '#6B7A64', logoUrl: null, radius: 12 }) }));
 }
 
-test('⚠️ tocar un día distinto de hoy en la tira de fecha SÍ cambia de día, en móvil', async ({ page }, testInfo) => {
+test('⚠️ tocar un día distinto de hoy en la tira de fecha SÍ cambia de día, en el celular', async ({ page }, testInfo) => {
   // `.tap()` exige `hasTouch` — solo el proyecto webkit-publico (iPhone 13
   // emulado) lo activa. En chromium esta misma interacción ya la cubre
   // reservar-ventana-por-tipo.spec.ts con `.click()`; repetirla ahí con

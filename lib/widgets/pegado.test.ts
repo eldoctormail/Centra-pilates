@@ -39,7 +39,7 @@ test('⚠️ origenAnfitrion: se queda SOLO con el origen, aunque llegue con rut
   assert.equal(aceptado(largo), 'https://albapilates.example.com');
 });
 
-test('origenAnfitrion: localhost y 127.0.0.1 sí (quien prueba su web en su ordenador)', () => {
+test('origenAnfitrion: localhost y 127.0.0.1 sí (quien prueba su web en su computadora)', () => {
   assert.equal(aceptado('http://localhost:3000/prueba'), 'http://localhost:3000');
   assert.equal(aceptado('http://127.0.0.1:5173'), 'http://127.0.0.1:5173');
 });

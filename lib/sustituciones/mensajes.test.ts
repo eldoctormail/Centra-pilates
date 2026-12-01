@@ -5,9 +5,9 @@ import { cuerpoNudgeCandidata, lineaNetworkAgotada, parametrosNudgeCandidata } f
 test('email agotada: línea de Centra Network solo con un número positivo', () => {
   for (const n of [0, -1, undefined, null, Number.NaN]) assert.equal(lineaNetworkAgotada(n), null);
   assert.equal(lineaNetworkAgotada(1),
-    'Hay 1 profesional de Centra Network que podría cubrirla: la tienes en Sustituciones.');
+    'Hay 1 profesional de Centra Network que podría cubrirla: la tenés en Sustituciones.');
   assert.equal(lineaNetworkAgotada(3),
-    'Hay 3 profesionales de Centra Network que podrían cubrirla: las tienes en Sustituciones.');
+    'Hay 3 profesionales de Centra Network que podrían cubrirla: las tenés en Sustituciones.');
 });
 
 test('nudge a la candidata: primer nombre + clase + enlace', () => {

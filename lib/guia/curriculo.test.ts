@@ -204,6 +204,6 @@ test('un capítulo sin pasos es explicativo, no «pendiente para siempre»', () 
 });
 
 test('capituloPorId encuentra y no inventa', () => {
-  assert.equal(capituloPorId('tu-horario')?.titulo, 'Pon tu horario en pie');
+  assert.equal(capituloPorId('tu-horario')?.titulo, 'Poné tu horario en pie');
   assert.equal(capituloPorId('no-existe'), undefined);
 });

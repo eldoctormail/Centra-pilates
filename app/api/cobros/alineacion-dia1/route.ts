@@ -54,7 +54,7 @@ export async function GET(req: NextRequest) {
     });
   } catch (e) {
     Sentry.captureException(e instanceof Error ? e : new Error('alineacion-dia1 vista previa'), { tags: { area: 'cobros' }, extra: { studioId: p.sesion.studioId } });
-    return NextResponse.json({ error: 'No se ha podido calcular la vista previa. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido calcular la vista previa. Intentalo otra vez.' }, { status: 500 });
   }
 }
 
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
   const { data: antes, error: errLeer } = await admin.from('studios').select('cobro_dia_1_activo, cobro_dia_1_modo').eq('id', sesion.studioId).maybeSingle();
   if (errLeer || !antes) {
     if (errLeer) Sentry.captureException(new Error(`[alineacion-dia1] leer: ${errLeer.message}`), { tags: { area: 'cobros' } });
-    return NextResponse.json({ error: 'No se ha podido leer el ajuste. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido leer el ajuste. Intentalo otra vez.' }, { status: 500 });
   }
   const modoAntes = normalizarModoAlineacion(antes.cobro_dia_1_modo);
 
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
       huellaActual = (await cargarVistaPreviaAlineacion(admin, sesion.studioId)).huella;
     } catch (e) {
       Sentry.captureException(e instanceof Error ? e : new Error('alineacion-dia1 recomputar'), { tags: { area: 'cobros' }, extra: { studioId: sesion.studioId } });
-      return NextResponse.json({ error: 'No se ha podido comprobar la lista. Inténtalo otra vez.' }, { status: 500 });
+      return NextResponse.json({ error: 'No se ha podido comprobar la lista. Intentalo otra vez.' }, { status: 500 });
     }
   }
   const v = validarCambioModo({ rol: sesion.rol, modo, dia1Activo: antes.cobro_dia_1_activo === true, huella: cuerpo?.huella, huellaActual });

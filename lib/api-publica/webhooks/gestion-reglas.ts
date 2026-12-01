@@ -11,7 +11,7 @@ export interface NuevoWebhook { url: string; descripcion: string | null; tipos: 
 export type Validacion<T> = { ok: true; valor: T } | { ok: false; error: string };
 
 function leerTipos(x: unknown, permitidos: readonly TipoEvento[]): Validacion<TipoEvento[]> {
-  if (!Array.isArray(x) || x.length === 0) return { ok: false, error: 'Elige al menos un aviso.' };
+  if (!Array.isArray(x) || x.length === 0) return { ok: false, error: 'Elegí al menos un aviso.' };
   const unicos = [...new Set(x)];
   if (!unicos.every(esTipoEvento)) return { ok: false, error: 'Hay un tipo de aviso que no existe.' };
   const fuera = unicos.filter((t) => !permitidos.includes(t));

@@ -73,7 +73,7 @@ test('la lista de excepciones sigue vacía', () => {
   // puede aplicar sobre una base vacía: eso hay que arreglarlo, no taparlo.
   assert.deepEqual(
     [...HISTORICAS], [],
-    'No añadas números aquí para saltarte el test: renumera tu migración.',
+    'No agregues números acá para saltarte el test: renumera tu migración.',
   );
 });
 

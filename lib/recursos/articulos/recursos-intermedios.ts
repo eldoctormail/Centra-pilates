@@ -33,25 +33,25 @@ export interface RecursoIntermedio {
 
 export const RECURSOS_INTERMEDIOS = {
   'modelo-estudio-12-meses': {
-    texto: 'Con tus propios números se decide mejor: el modelo de estudio a 12 meses te enseña tu año mes a mes y la ocupación que necesitas para cubrir costes y tu propio sueldo.',
+    texto: 'Con tus propios números se decide mejor: el modelo de estudio a 12 meses te enseña tu año mes a mes y la ocupación que necesitás para cubrir costes y tu propio sueldo.',
     enlace: 'Ver el modelo en Excel',
     href: '/recursos/rentabilidad-estudio-de-pilates#punto-de-equilibrio',
     vive: { articulo: 'rentabilidad-estudio-de-pilates', bloque: 'descarga', id: 'modelo-estudio-12-meses' },
   },
   'calculadora-rentabilidad': {
-    texto: 'Pon los números de tu estudio y mira a qué ocupación cubres costes.',
+    texto: 'Poné los números de tu estudio y mirá a qué ocupación cubrís costes.',
     enlace: 'Abrir la calculadora de rentabilidad',
     href: '/recursos/rentabilidad-estudio-de-pilates#punto-de-equilibrio',
     vive: { articulo: 'rentabilidad-estudio-de-pilates', bloque: 'herramienta', id: 'calculadora-rentabilidad' },
   },
   'calculadora-bonos': {
-    texto: 'Si dudas entre bonos y cuota, la calculadora te dice cuánto sale cada sesión según el descuento y avisa si un escalón queda por debajo de tu coste.',
+    texto: 'Si dudás entre bonos y cuota, la calculadora te dice cuánto sale cada sesión según el descuento y avisa si un escalón queda por debajo de tu coste.',
     enlace: 'Probar la calculadora de bonos',
     href: '/recursos/bonos-de-pilates#como-disenar-bonos-de-pilates',
     vive: { articulo: 'bonos-de-pilates', bloque: 'herramienta', id: 'calculadora-bonos' },
   },
   'plantilla-politica-cancelacion': {
-    texto: 'Si todavía no tienes tu política por escrito, hay una plantilla en Word con las cláusulas de la guía, lista para rellenar.',
+    texto: 'Si todavía no tenés tu política por escrito, hay una plantilla en Word con las cláusulas de la guía, lista para rellenar.',
     enlace: 'Ver la plantilla de política de cancelación',
     href: '/recursos/politica-de-cancelacion-de-clases#plantilla',
     vive: { articulo: 'politica-de-cancelacion-de-clases', bloque: 'descarga', id: 'plantilla-politica-cancelacion' },
@@ -62,7 +62,7 @@ export const RECURSOS_INTERMEDIOS = {
     href: '/recursos/plantilla-control-de-asistencia-pilates',
   },
   'calculadora-plazas-vacias': {
-    texto: 'Pon los números de tu estudio y mira cuánto valen las plazas de reformer que se quedan sin vender cada mes.',
+    texto: 'Poné los números de tu estudio y mirá cuánto valen las plazas de reformer que se quedan sin vender cada mes.',
     enlace: 'Abrir la calculadora de plazas vacías',
     href: '/soluciones/estudio-de-pilates-reformer',
   },

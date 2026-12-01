@@ -81,7 +81,7 @@ function PagoConTarjetaGuardada() {
   const stripeAccountId = data?.stripeAccountId ?? null;
   const puedeGuardar = !!stripeAccountId && !!clavePublicableStripe();
   const abrirHojaTarjeta = () => {
-    if (!online) { toast('Necesitas conexión para guardar una tarjeta.'); return; }
+    if (!online) { toast('Necesitás conexión para guardar una tarjeta.'); return; }
     setHojaTarjeta({ sesion: null });
   };
   // Vuelta de Stripe con `session_id` (una tarjeta no redirige; si algo lo hiciera): a comprobar ESA sesión, sin
@@ -125,22 +125,22 @@ function PagoConTarjetaGuardada() {
       <div className="px" style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 520 }}>
         {estado === 'loading' && <ListSkeleton n={1} h={110} />}
         {estado === 'error' && <ErrorState onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Necesitas conexión para ver tu método de pago." />}
+        {estado === 'offline' && <OfflineState cuerpo="Necesitás conexión para ver tu método de pago." />}
         {(estado === 'empty' || (estado === 'ready' && data && !data.tieneTarjeta)) && (
           puedeGuardar ? (
             <div data-testid="sin-tarjeta">
               <EmptyState
                 ilustracion="tarjeta"
-                titulo="No tienes ninguna tarjeta guardada"
+                titulo="No tenés ninguna tarjeta guardada"
                 cuerpo="No se te cobra nada al guardarla."
-                accion="Añadir tarjeta"
+                accion="Agregar tarjeta"
                 onAccion={abrirHojaTarjeta}
               />
             </div>
           ) : (
             <EmptyState
               ilustracion="tarjeta"
-              titulo="No tienes ninguna tarjeta guardada"
+              titulo="No tenés ninguna tarjeta guardada"
               cuerpo="Cuando pagues online podrás guardarla para las próximas veces."
             />
           )
@@ -171,7 +171,7 @@ function PagoConTarjetaGuardada() {
               {esLink ? 'Quitar Link' : 'Quitar tarjeta'}
             </Button>
             <p className="t-meta" style={{ margin: 0, textAlign: 'center', lineHeight: 1.5 }}>
-              Si {esLink ? 'lo quitas' : 'la quitas'}, los cobros automáticos de tus renovaciones dejarán de
+              Si {esLink ? 'lo quitás' : 'la quitás'}, los cobros automáticos de tus renovaciones dejarán de
               funcionar y tendrás que pagarlos a mano.
             </p>
           </>
@@ -181,7 +181,7 @@ function PagoConTarjetaGuardada() {
           <section data-testid="tarjetas-app" style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 6 }}>
             <p className="t-label" style={{ margin: 0 }}>Para pagar en la app</p>
             <p className="t-meta" style={{ margin: 0, lineHeight: 1.5 }}>
-              Las guardaste al pagar («Guárdala para la próxima»). Solo se usan cuando tú pagas; nunca para cobros automáticos.
+              Las guardaste al pagar («Guardala para la próxima»). Solo se usan cuando vos pagás; nunca para cobros automáticos.
             </p>
             {delApp.map((t) => (
               <div key={t.id} className="card" data-tarjeta={t.id} style={{ padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -212,7 +212,7 @@ function PagoConTarjetaGuardada() {
         <p style={{ margin: '8px 0 0', fontSize: 'var(--t-small)', lineHeight: 1.55, color: 'var(--muted-foreground)' }}>
           Tus renovaciones dejarán de cobrarse solas.{' '}
           {puedeGuardar
-            ? 'Podrás guardar otra tarjeta cuando quieras desde aquí.'
+            ? 'Podrás guardar otra tarjeta cuando quieras desde acá.'
             : <>Podrás volver a {esLink ? 'guardar un método' : 'guardarla'} la próxima vez que pagues.</>}
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>

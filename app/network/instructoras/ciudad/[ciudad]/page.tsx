@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ciudad: s
   const url = `${LEGAL.url}/network/instructoras/ciudad/${ciudad}`;
   return {
     title: `Instructoras de Pilates y Yoga en ${nombre}`,
-    description: `Encuentra instructoras de Pilates y Yoga verificadas en ${nombre}. Filtra por especialidad y disponibilidad, contacta directamente.`,
+    description: `Encontrá instructoras de Pilates y Yoga verificadas en ${nombre}. Filtrá por especialidad y disponibilidad, contactá directamente.`,
     alternates: { canonical: url },
     ...(indexable ? {} : { robots: { index: false, follow: false } }),
   };

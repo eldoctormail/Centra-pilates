@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
   // estudio, también los retirados por moderación. INSTRUCTOR no modera el tablón
   // (ni tiene panel) y por PostgREST ya no los lee (migr 20261006013928).
   if (!puedeModerarComunidad(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver los comentarios de la comunidad' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver los comentarios de la comunidad' }, { status: 403 });
   }
 
   const { data, error } = await admin
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
   // Auditoría 2026-09-16 (AUTH-1): mismo motivo que /api/comunidad/posts —
   // escribe con service-role, así que la RLS no es el límite aquí.
   if (!puedeModerarComunidad(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para comentar en la comunidad' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para comentar en la comunidad' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { postId?: unknown; texto?: unknown } | null;

@@ -42,9 +42,9 @@ export function PortadaTusWidgets({ s, onEmpezar, onCambiar, onCopiar, onAccion,
       <section aria-labelledby="portada-tienes" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <h3 id="portada-tienes" className="text-[22px] font-bold leading-tight text-foreground">Lo que tienes en tu web</h3>
+            <h3 id="portada-tienes" className="text-[22px] font-bold leading-tight text-foreground">Lo que tenés en tu web</h3>
             <p className="mt-1 max-w-2xl text-[13.5px] text-muted-foreground text-pretty">
-              Lo que has copiado desde aquí y si ya lo vemos en tu web. Si pegaste algo por otro camino, no sale en esta lista.
+              Lo que copiaste desde acá y si ya lo vemos en tu web. Si pegaste algo por otro camino, no sale en esta lista.
             </p>
           </div>
           <BotonVivo onClick={onOtraCosa} Icono={Plus} label="Poner otra cosa en tu web" />
@@ -87,7 +87,7 @@ function TarjetaTuEstilo({ s, onCambiarEstilo }: { s: ConstructorWidgets; onCamb
     <section aria-labelledby="portada-estilo" className="rounded-t-card border border-border bg-card p-4 shadow-t-card @md/config:p-5" style={fondoTenido('magenta', 9)}>
       <CabeceraTarjeta tono="magenta" Icono={Palette} titulo="Tu estilo" id="portada-estilo" sub={nombre ?? undefined} />
       <p className="mt-3 text-[12.5px] leading-relaxed text-foreground">
-        Llega a lo que tienes dentro de una página, sin marco o en una ventana encima, sin volver a pegar nada.
+        Llega a lo que tenés dentro de una página, sin marco o en una ventana encima, sin volver a pegar nada.
         {conDisenoPropio.length > 0 && <> A <strong className="font-semibold">{unirGrupos(conDisenoPropio)}</strong> no, porque {conDisenoPropio.length === 1 ? 'tiene' : 'tienen'} su propio diseño.</>}
       </p>
       {muestras.length > 0 && (
@@ -118,7 +118,7 @@ function TarjetaTuWeb({ s }: { s: ConstructorWidgets }) {
         <p className="min-w-0 text-[12.5px] leading-relaxed text-foreground [overflow-wrap:anywhere]">
           {web.plataforma
             ? <>{nombrePlataforma(web.plataforma)}{s.direccionWeb && web.plataforma !== 'sinweb' ? ` · ${s.direccionWeb}` : ''}. Con eso te damos sus pasos.</>
-            : 'Aún no nos has dicho con qué está hecha tu web. Con eso te decimos cómo ponerlo y te damos sus pasos.'}
+            : 'Aún no nos dijiste con qué está hecha tu web. Con eso te decimos cómo ponerlo y te damos sus pasos.'}
         </p>
       </div>
       <button

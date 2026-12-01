@@ -176,7 +176,7 @@ test.describe('En el portátil', () => {
   });
 });
 
-test.describe('En el móvil', () => {
+test.describe('En el celular', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
 
   test('la lista de correos enseña entera la frase de cuándo se envía, sin salirse de lado', async ({ page }) => {

@@ -35,6 +35,6 @@ export async function POST(req: NextRequest) {
     });
     return NextResponse.json(agenda);
   } catch (err) {
-    return errorInterno('portal/instructora/agenda:POST', err, 'No hemos podido cargar tu agenda. Vuelve a intentarlo.');
+    return errorInterno('portal/instructora/agenda:POST', err, 'No hemos podido cargar tu agenda. Volvé a intentarlo.');
   }
 }

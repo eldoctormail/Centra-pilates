@@ -29,7 +29,7 @@ export function correoBienvenida(p: PropsBienvenida): string {
     conPortada: p.personalizacion?.mostrarPortada ?? true,
     firma: `Con cariño, el equipo de ${p.marca.estudioNombre}`,
   };
-  const preheader = `Ya eres parte de ${p.marca.estudioNombre}`;
+  const preheader = `Ya sos parte de ${p.marca.estudioNombre}`;
   if (p.personalizacion?.cuerpo) {
     return correoEstudioLibre({ ...base, preheader, titular: '', cuerpo: p.personalizacion.cuerpo });
   }
@@ -38,12 +38,12 @@ export function correoBienvenida(p: PropsBienvenida): string {
     preheader,
     titular: `Bienvenida a ${p.marca.estudioNombre}`,
     parrafos: [
-      p.intro?.trim() || `Hola ${p.socioNombre}, estamos encantadas de tenerte aquí.`,
+      p.intro?.trim() || `Hola ${p.socioNombre}, estamos encantadas de tenerte acá.`,
       // Solo se promete el enlace si de verdad hay botón: con un destino propio
       // de la propietaria, «este enlace es tuyo» dejaría de ser verdad.
       boton && !p.personalizacion?.botonUrl
-        ? 'Ya puedes reservar tus clases desde tu app. Este enlace es tuyo: entra y pon tu contraseña, sin buscar nada más.'
-        : 'Ya puedes reservar tus clases. Si tienes cualquier duda, escríbenos.',
+        ? 'Ya podés reservar tus clases desde tu app. Este enlace es tuyo: entra y pon tu contraseña, sin buscar nada más.'
+        : 'Ya podés reservar tus clases. Si tenés cualquier duda, escribinos.',
     ],
   });
 }
@@ -60,9 +60,9 @@ export function correoCodigoAccesoEstudio(p: { codigo: string; minutos: number; 
     marca: p.marca,
     preheader: `Para terminar de entrar en la app de ${p.marca.estudioNombre}. Caduca en ${p.minutos} minutos.`,
     titular: 'Tu código para entrar',
-    parrafos: [`Escríbelo en la app de ${p.marca.estudioNombre} para terminar de entrar. Caduca en ${p.minutos} minutos y solo sirve una vez.`],
+    parrafos: [`Escribilo en la app de ${p.marca.estudioNombre} para terminar de entrar. Caduca en ${p.minutos} minutos y solo sirve una vez.`],
     detalle: { filas: [{ label: 'Código', value: legible, destacado: true }] },
-    nota: 'Si no estabas entrando tú, alguien tiene tu contraseña: cámbiala ya con «¿Has olvidado la contraseña?» en la pantalla de entrar. No compartas este código con nadie.',
+    nota: 'Si no estabas entrando vos, alguien tiene tu contraseña: cambiala ya con «¿Olvidaste la contraseña?» en la pantalla de entrar. No compartas este código con nadie.',
     conPortada: false,
     firma: `El equipo de ${p.marca.estudioNombre}`,
   });
@@ -79,10 +79,10 @@ export function correoDobleFactorQuitado(p: { marca: MarcaCorreo }): string {
     preheader: `${p.marca.estudioNombre} ha quitado la verificación en dos pasos de tu cuenta.`,
     titular: 'Hemos quitado la verificación en dos pasos',
     parrafos: [
-      `${p.marca.estudioNombre} ha quitado la verificación en dos pasos de tu cuenta. Desde ahora entras en la app solo con tu contraseña.`,
-      'Puedes volver a activarla cuando quieras en Perfil → Seguridad.',
+      `${p.marca.estudioNombre} ha quitado la verificación en dos pasos de tu cuenta. Desde ahora entrás en la app solo con tu contraseña.`,
+      'Podés volver a activarla cuando quieras en Perfil → Seguridad.',
     ],
-    nota: `Si no lo has pedido tú, cambia tu contraseña ya con «¿Has olvidado la contraseña?» en la pantalla de entrar y avisa a ${p.marca.estudioNombre}.`,
+    nota: `Si no lo pediste vos, cambiá tu contraseña ya con «¿Olvidaste la contraseña?» en la pantalla de entrar y avisá a ${p.marca.estudioNombre}.`,
     conPortada: false,
     firma: `El equipo de ${p.marca.estudioNombre}`,
   });

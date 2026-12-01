@@ -114,7 +114,7 @@ export async function crearBaja(
   if (errRank) {
     console.error('[crearBaja:rankear]', errRank.message);
     return { ok: false, error: mensajeSeguro(errRank.message,
-      'No se han podido calcular las candidatas para cubrir esta clase. Inténtalo de nuevo en unos segundos.'), status: 500 };
+      'No se han podido calcular las candidatas para cubrir esta clase. Intentalo de nuevo en unos segundos.'), status: 500 };
   }
 
   // Sugerencia de Centra Network (Fase 11, docs/NETWORK-SUSTITUCIONES-
@@ -169,7 +169,7 @@ export async function crearBaja(
     }
     console.error('[crearBaja:insertar]', errIns.message);
     return { ok: false, error: mensajeSeguro(errIns.message,
-      'No se ha podido registrar la baja. Inténtalo de nuevo en unos segundos.'), status: 500 };
+      'No se ha podido registrar la baja. Intentalo de nuevo en unos segundos.'), status: 500 };
   }
 
   const sesionMin = { inicio: clase.inicio as string, tipo_clase_id: clase.tipo_clase_id as string | null };

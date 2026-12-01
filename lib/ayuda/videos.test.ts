@@ -29,14 +29,14 @@ test('la duración se enseña como m:ss', () => {
 });
 
 const VALIDOS = new Set(['empezar/crear-tu-cuenta']);
-const BUENO = { articulo: 'empezar/crear-tu-cuenta', vimeo: 'https://vimeo.com/123456789/abcdef1234', titulo: 'Crea tu estudio', duracionSeg: 180, nivel: 'principiante', resultado: 'Tu estudio creado y listo.', publicado: true };
+const BUENO = { articulo: 'empezar/crear-tu-cuenta', vimeo: 'https://vimeo.com/123456789/abcdef1234', titulo: 'Creá tu estudio', duracionSeg: 180, nivel: 'principiante', resultado: 'Tu estudio creado y listo.', publicado: true };
 
 test('un vídeo válido produce su fila', () => {
   const r = validarVideo(BUENO, VALIDOS);
   assert.equal(r.ok, true);
   if (!r.ok) return;
   assert.deepEqual(r.fila, {
-    articulo: 'empezar/crear-tu-cuenta', video_id: '123456789', hash_privado: 'abcdef1234', titulo: 'Crea tu estudio', duracion_seg: 180,
+    articulo: 'empezar/crear-tu-cuenta', video_id: '123456789', hash_privado: 'abcdef1234', titulo: 'Creá tu estudio', duracion_seg: 180,
     nivel: 'principiante', resultado: 'Tu estudio creado y listo.', destacado: false, publicado: true,
   });
   assert.equal(videoDeFila(r.fila)?.nivel, 'principiante');

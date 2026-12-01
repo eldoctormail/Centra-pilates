@@ -30,7 +30,7 @@ test('la renovación de un BONO (o clase suelta) que ELLA pidió y no pagó NO s
   assert.equal(queHacerConSesionCaducada({ reciboId: PEDIDA, proximoReintento: null, esRenovacion: true, tipoPlan: 'PUNTUAL' }), 'mantener');
 });
 
-test('la renovación de un BONO que creó el ESTUDIO es una deuda suya: vuelve a su cobro', () => {
+test('la renovación de un BONO que creó el ESTUDIO es una deuda suya: volvé a su cobro', () => {
   // Antes se mantenía por el tipo de plan y la congelaba igual que una cuota.
   assert.equal(queHacerConSesionCaducada({ reciboId: DEL_PANEL, proximoReintento: null, esRenovacion: true, tipoPlan: 'BONO' }), 'soltar');
   assert.equal(queHacerConSesionCaducada({ reciboId: DEL_PANEL, proximoReintento: null, esRenovacion: true, tipoPlan: null }), 'soltar');
@@ -87,7 +87,7 @@ function fakeAdmin(fila: Record<string, unknown> | null, soltadas: number = 1) {
 }
 const P = { studioId: 'st-1', reciboId: 'rec-renov-sus-1-2026-10', sesionId: 'cs_caducada' };
 
-test('soltar: solo si el recibo sigue apuntando a ESA sesión, en la lectura y en el UPDATE', async () => {
+test('soltar: solo si el recibo sigue anotando a ESA sesión, en la lectura y en el UPDATE', async () => {
   const { admin, llamadas } = fakeAdmin({ proximo_reintento: null, es_renovacion: true, entrega_tipo: null, suscripcion_id: 'sus-1' });
   const r = await resolverSesionCaducada(admin, P, async () => 'MENSUAL');
   assert.equal(r, 'soltada');

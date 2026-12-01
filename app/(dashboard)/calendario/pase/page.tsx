@@ -91,11 +91,11 @@ export default function ControlDeAccesoPage() {
         body: JSON.stringify({ lectura, sesionId }),
       });
       const data = await res.json().catch(() => null) as (RespuestaEscaneo & { error?: string }) | null;
-      if (!res.ok || !data) { setError(data?.error ?? 'No hemos podido comprobar el QR. Inténtalo otra vez.'); return; }
+      if (!res.ok || !data) { setError(data?.error ?? 'No hemos podido comprobar el QR. Intentalo otra vez.'); return; }
       setResultado(data);
       setVersionHistorial(v => v + 1);
     } catch {
-      setError('Sin conexión. Inténtalo otra vez.');
+      setError('Sin conexión. Intentalo otra vez.');
     } finally {
       setEnviando(false);
     }
@@ -109,7 +109,7 @@ export default function ControlDeAccesoPage() {
       // 2 minutos que se retiró el 28-sep— se contesta aquí: no es un intento de
       // entrar y no tiene por qué llenar el historial de accesos.
       if (!leerTokenQr(valor)) {
-        setError('Ese código no es un QR de acceso de Centra. Pídele que abra Perfil → QR de acceso en su app.');
+        setError('Ese código no es un QR de acceso de Centra. Pedile que abra Perfil → QR de acceso en su app.');
         return;
       }
       void escanear(valor, fijada);
@@ -145,7 +145,7 @@ export default function ControlDeAccesoPage() {
         body: JSON.stringify({ escaneoId: resultado.escaneoId, decision: accion }),
       });
       const data = await res.json().catch(() => null) as (RespuestaDecision & { error?: string }) | null;
-      if (!res.ok || !data) { setErrorDecision(data?.error ?? 'No se ha podido guardar. Inténtalo otra vez.'); return; }
+      if (!res.ok || !data) { setErrorDecision(data?.error ?? 'No se ha podido guardar. Intentalo otra vez.'); return; }
       // La decisión es un escaneo nuevo en el historial: la tarjeta pasa a contar
       // lo que ha pasado de verdad (aprobada sin plaza, clase ya empezada…).
       setVersionHistorial(v => v + 1);
@@ -154,7 +154,7 @@ export default function ControlDeAccesoPage() {
         estadoReserva: data.veredicto === 'PERMITIDO' ? (data.asistenciaMarcada ? 'ASISTIDA' : 'CONFIRMADA') : r.estadoReserva,
       });
     } catch {
-      setErrorDecision('Sin conexión. Inténtalo otra vez.');
+      setErrorDecision('Sin conexión. Intentalo otra vez.');
     } finally {
       setDecidiendo(null);
     }
@@ -173,7 +173,7 @@ export default function ControlDeAccesoPage() {
       if (!res.ok || !data?.puerta) { setErrorDecision(data?.error ?? 'No se ha podido abrir la puerta.'); return; }
       setResultado(x => x && { ...x, puerta: data.puerta! });
     } catch {
-      setErrorDecision('Sin conexión. Ábrela a mano.');
+      setErrorDecision('Sin conexión. Abrila a mano.');
     } finally {
       setAbriendoPuerta(false);
     }
@@ -186,7 +186,7 @@ export default function ControlDeAccesoPage() {
     else setErrorDecision(r.error);
   };
 
-  const cabecera = <PageHeader title="Control de acceso" description="Escanea el QR del cliente: Centra comprueba en el momento si puede entrar a su clase." back={{ href: '/calendario', label: 'Volver al calendario' }} />;
+  const cabecera = <PageHeader title="Control de acceso" description="Escaneá el QR del cliente: Centra comprueba en el momento si puede entrar a su clase." back={{ href: '/calendario', label: 'Volver al calendario' }} />;
 
   if (dataLoaded && studio && studio.controlAccesoQr === false) {
     return (
@@ -196,7 +196,7 @@ export default function ControlDeAccesoPage() {
           <QrCode className="size-7 text-muted-foreground" aria-hidden />
           <p className="text-sm font-semibold">El control de acceso con QR está desactivado</p>
           <p className="text-sm text-muted-foreground text-pretty">
-            Tus clientes no ven su QR en la app. Puedes activarlo en Configuración → Cómo reservan mis clientes → Asistencia y acceso.
+            Tus clientes no ven su QR en la app. Podés activarlo en Configuración → Cómo reservan mis clientes → Asistencia y acceso.
           </p>
           <Link href="/configuracion?tab=reservas#asistencia" className="text-sm font-bold underline mt-1">Ir a Configuración</Link>
         </div>
@@ -270,7 +270,7 @@ export default function ControlDeAccesoPage() {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-6 bg-muted">
             <Camera className="size-7 text-muted-foreground" aria-hidden />
             {camara === 'sin-permiso' && (
-              <p className="text-sm text-muted-foreground text-pretty">No hay permiso para usar la cámara. Actívalo en los ajustes del navegador, o marca la asistencia en la lista de la clase.</p>
+              <p className="text-sm text-muted-foreground text-pretty">No hay permiso para usar la cámara. Activalo en los ajustes del navegador, o marcá la asistencia en la lista de la clase.</p>
             )}
             {camara === 'apagada' && <Button size="lg" onClick={() => void encender()}>Encender la cámara</Button>}
             {camara === 'pidiendo' && <p className="text-sm text-muted-foreground">Pidiendo permiso…</p>}
@@ -284,7 +284,7 @@ export default function ControlDeAccesoPage() {
       <p className="text-xs text-muted-foreground text-center text-pretty">
         ¿La cámara no lee su QR?{' '}
         <Link href={fijada ? `/calendario?sesion=${encodeURIComponent(fijada)}` : '/calendario'} className="font-semibold underline">
-          Márcala en la lista de la clase
+          Marcala en la lista de la clase
         </Link>
         .
       </p>

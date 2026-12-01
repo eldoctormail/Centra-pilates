@@ -19,19 +19,19 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Puedo tener dos salas con clases a la misma hora?',
-    a: 'Sí, y es el caso normal en cuanto tienes reformer y mat. Cada clase pertenece a una sala, con su capacidad propia, y el calendario avisa si dos clases intentan ocupar la misma sala a la vez.',
+    a: 'Sí, y es el caso normal en cuanto tenés reformer y mat. Cada clase pertenece a una sala, con su capacidad propia, y el calendario avisa si dos clases intentan ocupar la misma sala a la vez.',
   },
   {
     q: '¿Cómo creo el horario de todo un trimestre?',
-    a: 'Con series recurrentes: defines la clase una vez y se generan todas las sesiones. Después puedes editar solo una, o esa y todas las siguientes, sin tocar las que ya pasaron.',
+    a: 'Con series recurrentes: definís la clase una vez y se generan todas las sesiones. Después podés editar solo una, o esa y todas las siguientes, sin tocar las que ya pasaron.',
   },
   {
     q: '¿Qué pasa si se rompe un reformer?',
-    a: 'Lo marcas fuera de servicio con las fechas que sepas —o sin fecha de fin si aún no sabes cuándo vuelve— y la capacidad de todas las clases que solapan ese periodo baja sola. No hay que editar clase por clase.',
+    a: 'Lo marcás fuera de servicio con las fechas que sepas —o sin fecha de fin si aún no sabés cuándo vuelve— y la capacidad de todas las clases que solapan ese periodo baja sola. No hay que editar clase por clase.',
   },
   {
     q: '¿Las alumnas eligen puesto?',
-    a: 'La sala puede tener su mapa de puestos con posición y tipo, así que una reserva puede quedar asociada a un reformer concreto. Si prefieres no gestionarlo a ese nivel, trabajas solo con el aforo de la sala.',
+    a: 'La sala puede tener su mapa de puestos con posición y tipo, así que una reserva puede quedar asociada a un reformer concreto. Si preferís no gestionarlo a ese nivel, trabajás solo con el aforo de la sala.',
   },
   {
     q: '¿Puedo reprogramar una clase arrastrándola?',
@@ -67,12 +67,12 @@ export default function CalendarioPage() {
 
       <Seccion id="capacidad" titulo="Cómo se calcula la capacidad de verdad">
         <p>
-          La sala tiene su aforo y, si quieres, su mapa de puestos: cada reformer con su número, su posición en la rejilla y
+          La sala tiene su aforo y, si querés, su mapa de puestos: cada reformer con su número, su posición en la rejilla y
           su tipo. Una avería no se apunta en una clase: se apunta en la máquina, con las fechas que ocupa.
         </p>
         <RejillaDeSala />
         <p>
-          Que la avería pueda no tener fecha de fin es deliberado. Cuando se rompe un reformer casi nunca sabes cuándo
+          Que la avería pueda no tener fecha de fin es deliberado. Cuando se rompe un reformer casi nunca sabés cuándo
           vuelve, y obligarte a inventar una fecha es la vía rápida a que el aforo se restaure solo antes de tiempo.
         </p>
       </Seccion>
@@ -83,7 +83,7 @@ export default function CalendarioPage() {
           todas sus sesiones; a partir de ahí lo interesante es cómo se edita.
         </p>
         <Tabla
-          cabeceras={['Lo que quieres cambiar', 'Qué se toca']}
+          cabeceras={['Lo que querés cambiar', 'Qué se toca']}
           filas={[
             ['Una clase concreta de la semana que viene', 'Solo esa sesión — la serie sigue igual'],
             ['El horario a partir de septiembre', 'Esa sesión y todas las siguientes'],
@@ -97,7 +97,7 @@ export default function CalendarioPage() {
         </p>
       </Seccion>
 
-      <Seccion id="dia-a-dia" titulo="Lo que usas cada día">
+      <Seccion id="dia-a-dia" titulo="Lo que usás cada día">
         <SemanaEnSalas />
         <Rejilla
           columnas={2}
@@ -140,8 +140,8 @@ export default function CalendarioPage() {
       </Seccion>
 
       <CierreCta
-        titulo="Monta tu horario una vez"
-        body="Salas, series y capacidad real. Y cuando algo se rompa, lo apuntas en la máquina y el resto se ajusta solo."
+        titulo="Montá tu horario una vez"
+        body="Salas, series y capacidad real. Y cuando algo se rompa, lo anotás en la máquina y el resto se ajusta solo."
       />
     </FeatureShell>
   );

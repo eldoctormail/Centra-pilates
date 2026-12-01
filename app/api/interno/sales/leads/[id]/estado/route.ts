@@ -18,7 +18,7 @@ export async function PUT(
     }
 
     if (!tienePermiso(res.admin.permisos, 'crm.update')) {
-      return Response.json({ error: 'No tienes permiso' }, { status: 403 });
+      return Response.json({ error: 'No tenés permiso' }, { status: 403 });
     }
 
     const body = await request.json();

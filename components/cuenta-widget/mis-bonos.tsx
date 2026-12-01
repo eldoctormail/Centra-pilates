@@ -56,10 +56,10 @@ export function MisBonos({
           <Ticket size={22} />
         </span>
         <p style={{ margin: 0, fontSize: 15, fontWeight: 800, lineHeight: 1.35, color: t.ink }}>
-          No tienes ningún bono ni plan activo.
+          No tenés ningún bono ni plan activo.
         </p>
         <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: t.muted, maxWidth: 300 }}>
-          Cuando tengas uno, aquí verás cuántas sesiones te quedan y hasta cuándo.
+          Cuando tengas uno, acá verás cuántas sesiones te quedan y hasta cuándo.
         </p>
         {onVerPlanes && (
           <button type="button" onClick={onVerPlanes} className="reservar-foco" style={{ ...ctaPrincipal, width: 'auto', padding: '0 24px', marginTop: 12 }}>

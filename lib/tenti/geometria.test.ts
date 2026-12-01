@@ -105,7 +105,7 @@ test("el icono es la pose de reposo, también en 'pensando': la cabeza al frente
   // el motor: yaw → mira[0]·0,55, pitch → mira[1]·0,5.
   const mira = ESTADOS.pensando.mira;
   const pensandoCanvas = centros(mira[0] * 0.55, mira[1] * 0.5);
-  assert.ok(pensandoCanvas.some((c, i) => !cerca(c[0], delIcono[i][0], 0.5)), 'el icono ha cogido la mirada del canvas');
+  assert.ok(pensandoCanvas.some((c, i) => !cerca(c[0], delIcono[i][0], 0.5)), 'el icono ha tomado la mirada del canvas');
   // `dibujoDelIcono` no recibe estado: no hay manera de pedirle otra pose.
   assert.equal(dibujoDelIcono.length, 0);
   // Y el componente lo calcula una vez, sin estado.

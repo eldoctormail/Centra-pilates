@@ -20,7 +20,7 @@ export const TEXTO_MOTIVO_OMITIDA: Record<MotivoOmitida, string> = {
   sala_ocupada: 'la sala está ocupada a esa hora',
   ya_existe: 'ya hay una clase igual en el calendario',
   cierre: 'el centro está cerrado ese día',
-  excluida: 'la has quitado de la lista',
+  excluida: 'la quitaste de la lista',
   pasada: 'ese día ya ha pasado',
   fuera_de_serie: 'esta clase no se da ese día',
 };
@@ -175,9 +175,9 @@ export function textoTrasRenovar(r: ResultadoRenovarSerie): string {
   if (cerrado > 0) partes.push(`${plural(cerrado, 'fecha no se ha creado', 'fechas no se han creado')} porque el centro está cerrado`);
   if (yaEstaban > 0) partes.push(`${plural(yaEstaban, 'ya estaba', 'ya estaban')} en el calendario`);
   if (r.sinInstructora.length > 0) {
-    partes.push(`${plural(r.sinInstructora.length, 'queda', 'quedan')} sin instructora: asígnala en el calendario`);
+    partes.push(`${plural(r.sinInstructora.length, 'queda', 'quedan')} sin instructora: asignala en el calendario`);
   } else if (r.instructoraInactiva) {
-    partes.push('sin instructora (la de antes ya no está en el equipo): asígnala en el calendario');
+    partes.push('sin instructora (la de antes ya no está en el equipo): asignala en el calendario');
   }
   if (r.plazasFijas > 0) partes.push(`${plural(r.plazasFijas, 'clase fija sigue', 'clases fijas siguen')}`);
   return partes.join(' · ');
@@ -186,18 +186,18 @@ export function textoTrasRenovar(r: ResultadoRenovarSerie): string {
 const ERRORES: Record<string, string> = {
   SERIE_NO_ENCONTRADA: 'No se ha encontrado esta clase.',
   SERIE_SIN_CLASES: 'Todas las clases de esta serie están canceladas: no hay nada que renovar.',
-  SEMANAS_INVALIDAS: `Elige entre 1 y ${MAX_SEMANAS_RENOVACION} semanas.`,
+  SEMANAS_INVALIDAS: `Elegí entre 1 y ${MAX_SEMANAS_RENOVACION} semanas.`,
   DEMASIADAS_CLASES: 'Son demasiadas clases de una vez (más de 400): renueva menos semanas.',
   // El trigger de `sesiones` (migr 20260930215125): una serie de un tipo
   // archivado no crea clases nuevas. Al recuperarlo, la renovación vuelve sola.
-  TIPO_ARCHIVADO: 'El tipo de esta clase está archivado: recupéralo en Configuración → Mis clases y citas para renovarla.',
+  TIPO_ARCHIVADO: 'El tipo de esta clase está archivado: recuperalo en Configuración → Mis clases y citas para renovarla.',
   HASTA_INVALIDO: 'Esas fechas ya han pasado o quedan demasiado lejos.',
 };
 
 /** El código que lanza la RPC, traducido. Cualquier otro error, un mensaje genérico. */
 export function mensajeErrorRenovar(mensajeBd: string | null | undefined): string {
   const codigo = Object.keys(ERRORES).find(c => (mensajeBd ?? '').includes(c));
-  return codigo ? ERRORES[codigo] : 'No se ha podido renovar la clase. Inténtalo de nuevo.';
+  return codigo ? ERRORES[codigo] : 'No se ha podido renovar la clase. Intentalo de nuevo.';
 }
 
 export function semanasValidas(n: number): boolean {

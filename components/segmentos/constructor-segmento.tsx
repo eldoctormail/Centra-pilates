@@ -77,7 +77,7 @@ function FilaCondicion({
 
       {meta.tipo === 'booleano' ? null : meta.opciones ? (
         <select className={selectCls + ' w-40 shrink-0'} value={String(cond.valor ?? '')} onChange={e => onChange({ ...cond, valor: e.target.value })}>
-          <option value="">Elige…</option>
+          <option value="">Elegí…</option>
           {meta.opciones.map(o => {
             const { valor, etiqueta } = typeof o === 'string' ? { valor: o, etiqueta: o } : o;
             return <option key={valor} value={valor}>{etiqueta}</option>;
@@ -138,8 +138,8 @@ export function ConstructorSegmentos({
   }
 
   async function guardar() {
-    if (!nombre.trim()) { setError('Ponle un nombre al segmento'); return; }
-    if (condiciones.length === 0) { setError('Añade al menos una condición'); return; }
+    if (!nombre.trim()) { setError('Ponele un nombre al segmento'); return; }
+    if (condiciones.length === 0) { setError('Agregá al menos una condición'); return; }
     setGuardando(true);
     setError(null);
     const def: DefinicionSegmento = { operador, condiciones };
@@ -228,7 +228,7 @@ export function ConstructorSegmentos({
                 onClick={() => setCondiciones(prev => [...prev, condicionVacia(opciones)])}
                 className="text-[12px] font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
               >
-                <Plus size={14} /> Añadir condición
+                <Plus size={14} /> Agregar condición
               </button>
 
               {error && <p className="text-[12px] text-destructive">{error}</p>}
@@ -260,7 +260,7 @@ export function ConstructorSegmentos({
           )}
 
           {!editando && condiciones.length === 0 && segmentos.length === 0 && (
-            <p className="text-[13px] text-muted-foreground">Aún no has creado ningún segmento.</p>
+            <p className="text-[13px] text-muted-foreground">Aún no creaste ningún segmento.</p>
           )}
 
           {!editando && condiciones.length === 0 && (

@@ -102,7 +102,7 @@ const RUTA_SIGUIENTE: readonly { que: string; cuanto: string; opcional?: boolean
   { que: 'Después, en tu panel: tu primera clase, con su precio', cuanto: '≈ 5 min' },
 ];
 
-const ERROR_RED = 'No hemos podido crear tu estudio. Revisa tu conexión e inténtalo otra vez.';
+const ERROR_RED = 'No hemos podido crear tu estudio. Revisá tu conexión e intentalo otra vez.';
 
 export function AltaNueva({ version, foundingGratis, piel = false }: { version: Version; foundingGratis: boolean; piel?: boolean }) {
   const uid = useId();
@@ -248,7 +248,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
       const { data: { session: sesion } } = await supabase.auth.getSession();
       const cuenta = sesion?.user ?? null;
       if (!cuenta) {
-        setError('Tu cuenta está verificada, pero no hemos podido abrir la sesión. Pulsa «Reintentar ahora».');
+        setError('Tu cuenta está verificada, pero no hemos podido abrir la sesión. Tocá «Reintentar ahora».');
         return;
       }
       // Manda el nombre de la metadata (`pending_studio`), que es con el que lo
@@ -257,7 +257,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
       const pendiente = cuenta.user_metadata?.pending_studio as { nombre?: unknown; slug?: unknown } | undefined;
       const nombre = (typeof pendiente?.nombre === 'string' && pendiente.nombre.trim()) || datos.nombre.trim();
       if (!nombre) {
-        setError('Escribe el nombre de tu estudio para montarlo.');
+        setError('Escribí el nombre de tu estudio para montarlo.');
         return;
       }
       // La dirección que eligió (viaja en la metadata, así sobrevive a verificar el código); si ya no
@@ -267,8 +267,8 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
       if (!estudio) {
         avisarProgresoAlta('error_estudio');
         setError(conSesion
-          ? 'No hemos podido montar el estudio todavía. Vuelve a pulsar el botón para intentarlo otra vez.'
-          : 'Tu cuenta está creada, pero no hemos podido montar el estudio todavía. Pulsa «Reintentar ahora».');
+          ? 'No hemos podido montar el estudio todavía. Volvé a tocar el botón para intentarlo otra vez.'
+          : 'Tu cuenta está creada, pero no hemos podido montar el estudio todavía. Tocá «Reintentar ahora».');
         return;
       }
       setCurrentStudioId(estudio.id);
@@ -335,7 +335,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
       if (yaRegistrado) {
         // gotrue contesta 200 con un usuario fantasma y NO manda nada: decir
         // «revisa tu correo» sería mentir.
-        setError('Ya hay una cuenta con este email. Inicia sesión y podrás seguir desde donde lo dejaste.');
+        setError('Ya hay una cuenta con este email. Iniciá sesión y podrás seguir desde donde lo dejaste.');
         return;
       }
       if (errorAlta) { setError(mensajeDeErrorAlta(errorAlta)); return; }
@@ -449,8 +449,8 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
         <BarrasFoco total={5} actual={2} />
         <CabeceraPaso
           etiqueta="Paso 2 de 5 · menos de 1 minuto"
-          titulo="Revisa tu correo"
-          sub={<>Te hemos enviado un código de 6 cifras a <b className="font-semibold text-white [overflow-wrap:anywhere]">{emailOtp}</b>. Escríbelo aquí y abrimos <b className="font-semibold text-white">{nombreVisible}</b>.</>}
+          titulo="Revisá tu correo"
+          sub={<>Te hemos enviado un código de 6 cifras a <b className="font-semibold text-white [overflow-wrap:anywhere]">{emailOtp}</b>. Escribilo acá y abrimos <b className="font-semibold text-white">{nombreVisible}</b>.</>}
           tituloRef={tituloRef}
         />
         {/* El MISMO componente que /login y Network: el código, el reenvío, el cambio de email y el bloqueo. */}
@@ -489,7 +489,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
             </div>
           )}
         </div>
-        <p className="mt-5 text-[13px] leading-5 text-t-secondary">¿No lo ves? Mira en Promociones o en Spam. El código caduca en 10 minutos.</p>
+        <p className="mt-5 text-[13px] leading-5 text-t-secondary">¿No lo ves? Mirá en Promociones o en Spam. El código caduca en 10 minutos.</p>
         {captcha}
       </MarcoFoco>
     );
@@ -502,10 +502,10 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
           <LineaDePasos actual={2} />
           <IconoGrande><Mail className="h-[22px] w-[22px]" aria-hidden="true" /></IconoGrande>
           <p className="t-label mt-[18px] text-t-tertiary">Paso 2 de 5 · menos de 1 minuto</p>
-          <h1 ref={tituloRef} tabIndex={-1} className={TITULO}>Revisa tu correo</h1>
+          <h1 ref={tituloRef} tabIndex={-1} className={TITULO}>Revisá tu correo</h1>
           <p className={SUBTITULO}>
             Te hemos enviado un código de 6 cifras a <b className="font-semibold text-t-primary [overflow-wrap:anywhere]">{emailOtp}</b>.
-            Escríbelo aquí y abrimos <b className="font-semibold text-t-primary">{nombreVisible}</b>.
+            Escribilo acá y abrimos <b className="font-semibold text-t-primary">{nombreVisible}</b>.
           </p>
           <div className="mt-6">
             {/* El MISMO componente que /login y Network: el código, el reenvío
@@ -552,7 +552,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
           </div>
           <div className="mt-[22px] flex items-start gap-2.5 rounded-[14px] bg-t-raised px-3.5 py-3 text-[13.5px] leading-5 text-t-secondary shadow-t-card">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-t-info" aria-hidden="true" />
-            <p>¿No lo ves? Mira en Promociones o en Spam. El código caduca en 10 minutos y en el iPhone puede salirte encima del teclado.</p>
+            <p>¿No lo ves? Mirá en Promociones o en Spam. El código caduca en 10 minutos y en el iPhone puede salirte encima del teclado.</p>
           </div>
           {captcha}
         </Columna>
@@ -572,7 +572,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
     <>
           {conSesion && (
             <p className="mt-4 rounded-[12px] bg-t-info-bg px-3.5 py-2.5 text-[13px] leading-[19px] text-t-primary">
-              Ya tienes cuenta{user?.email ? <> como <strong className="[overflow-wrap:anywhere]">{user.email}</strong></> : null}: solo falta montar tu estudio.{' '}
+              Ya tenés cuenta{user?.email ? <> como <strong className="[overflow-wrap:anywhere]">{user.email}</strong></> : null}: solo falta montar tu estudio.{' '}
               <button
                 type="button"
                 onClick={() => void signOut().then(() => setSesionSinEstudio(false))}
@@ -623,10 +623,10 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
                     : direccion?.estado === 'con_numero'
                       ? `«${slugBase}» ${direccion.reservada ? 'es una palabra que usa la aplicación' : 'ya es de otro estudio'}, así que la tuya será «${direccion.asignada}». Podrás cambiarla después en Configuración › Dirección y enlaces.`
                       : direccion?.estado === 'agotada'
-                        ? 'Esa dirección está muy cogida: te daremos una con un número. Podrás cambiarla después.'
+                        ? 'Esa dirección está muy tomada: te daremos una con un número. Podrás cambiarla después.'
                         : comprobandoDireccion && datos.nombre.trim()
                           ? 'Comprobando si está libre…'
-                          : 'Si otro estudio ya la tiene, le añadimos un número al final.'}
+                          : 'Si otro estudio ya la tiene, le agregamos un número al final.'}
                 </span>
                 {direccion?.estado === 'con_numero' && alternativas.length > 0 && (
                   <span className="mt-1.5 flex flex-wrap items-center gap-1.5" data-testid="alternativas-direccion">
@@ -687,7 +687,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
                           onClick={() => { cambiar('email', sugerencia); refEmail.current?.focus(); }}
                           className={cn(ENLACE, 'text-[13px]')}
                         >
-                          Sí, cámbialo
+                          Sí, cambialo
                         </button>
                       </div>
                     )}
@@ -758,14 +758,14 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
 
           {/* Se abren aparte: lo escrito sigue aquí (la contraseña no se guarda en ningún sitio). */}
           <p className="mt-[18px] text-[12.5px] leading-[18px] text-t-tertiary">
-            Al crear tu estudio aceptas las{' '}
+            Al crear tu estudio aceptás las{' '}
             <a href="/terminos" target="_blank" rel="noopener noreferrer" className="text-t-link underline underline-offset-2">condiciones de uso</a>{' '}
             y la{' '}
             <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-t-link underline underline-offset-2">política de privacidad</a>.
           </p>
           {!conSesion && !foco && (
             <p className="mt-3.5 text-[14px] text-t-secondary">
-              ¿Ya tienes cuenta? <Link href="/login" className="text-t-link underline underline-offset-2">Entrar</Link>
+              ¿Ya tenés cuenta? <Link href="/login" className="text-t-link underline underline-offset-2">Entrar</Link>
             </p>
           )}
     </>
@@ -780,7 +780,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
         <BarrasFoco total={5} actual={1} />
         <CabeceraPaso
           etiqueta="Paso 1 de 5 · unos 2 minutos"
-          titulo="Crea tu estudio en Centra"
+          titulo="Creá tu estudio en Centra"
           tituloRef={tituloRef}
         />
         {cuerpo}
@@ -794,8 +794,8 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
         <div className="min-w-0 lg:pt-2">
           <LineaDePasos actual={1} />
           <p className="t-label mt-5 text-t-tertiary sm:mt-7">Paso 1 de 5 · unos 2 minutos</p>
-          <h1 className={TITULO}>Crea tu estudio en Centra</h1>
-          <p className={SUBTITULO}>Crea tu cuenta y, en unos 10 minutos, tendrás tu primera clase abierta a reservas.</p>
+          <h1 className={TITULO}>Creá tu estudio en Centra</h1>
+          <p className={SUBTITULO}>Creá tu cuenta y, en unos 10 minutos, tendrás tu primera clase abierta a reservas.</p>
 
           {cuerpo}
         </div>
@@ -881,7 +881,7 @@ function Marco({ children, whatsapp, ancho = 'normal' }: { children: React.React
         >
           <MessageCircle className="h-4 w-4 shrink-0 text-t-success sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
           <span>
-            ¿Dudas? Escríbenos
+            ¿Dudas? Escribinos
             <small className="hidden text-[12px] font-normal leading-[15px] text-t-tertiary sm:block">Te responde una persona</small>
           </span>
         </a>
@@ -1009,11 +1009,11 @@ function VistaPrevia({ nombre, slug }: { nombre: string; slug: string }) {
         {DOMINIO_VISIBLE}/portal/{slug}
       </p>
       <p className="max-w-[300px] text-[12.5px] leading-[18px] text-t-tertiary">
-        Es tu app de verdad: lo primero que ve un cliente al abrir tu enlace. Tu logo y tu color los eliges en el paso 5;
+        Es tu app de verdad: lo primero que ve un cliente al abrir tu enlace. Tu logo y tu color los elegís en el paso 5;
         la foto es una de serie hasta que subas la tuya en Apariencia.
       </p>
       <ul className="grid max-w-[300px] gap-2 text-left">
-        {['Tu app existe desde que creas tu estudio', 'Tus clientes entran desde el móvil, sin descargarse nada', 'Si te atascas, te ayuda una persona'].map((v) => (
+        {['Tu app existe desde que creás tu estudio', 'Tus clientes entran desde el celular, sin descargarse nada', 'Si te atascás, te ayuda una persona'].map((v) => (
           <li key={v} className="flex gap-2.5 text-[14px] leading-5 text-t-secondary">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-t-success" aria-hidden="true" />
             {v}

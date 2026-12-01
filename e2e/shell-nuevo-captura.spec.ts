@@ -275,7 +275,7 @@ test('a sangre — el compositor de Inicio abre la columna con la pregunta envia
   const compositor = page.locator('[data-compositor-inicio]');
   await expect(compositor).toBeVisible({ timeout: 120_000 });
   await page.screenshot({ path: 'test-results/shell-sangre-compositor-inicio.png' });
-  await compositor.getByLabel('Pregúntale a Centra').fill('¿Cuántos clientes activos tengo?');
+  await compositor.getByLabel('Preguntale a Centra').fill('¿Cuántos clientes activos tengo?');
   await compositor.getByRole('button', { name: 'Preguntar' }).click();
   const columna = page.locator('[data-columna-asistente]');
   await expect(columna).toBeVisible();
@@ -407,10 +407,10 @@ for (const [nombre, ancho, alto] of [['escritorio', 1440, 900], ['movil', 390, 8
     await ir(page, 'mensajeria?tab=conversaciones');
     await listo(page);
     const invitacion = page.locator('[data-pantalla-vacia][data-hero]');
-    await expect(invitacion.getByRole('heading', { name: 'Aquí aparecerán tus conversaciones' })).toBeVisible({ timeout: 120_000 });
+    await expect(invitacion.getByRole('heading', { name: 'Acá aparecerán tus conversaciones' })).toBeVisible({ timeout: 120_000 });
     await expect(invitacion.locator('[data-hero-3d="mensajeria"]')).toBeVisible();
     await expect(page.locator('img[src*="/ilustraciones/vacio-"]'), 'la ilustración antigua no vuelve').toHaveCount(0);
-    await expect(page.getByText('Elige una conversación')).toBeHidden();
+    await expect(page.getByText('Elegí una conversación')).toBeHidden();
     const animacion = (sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).animationName);
     expect(await animacion('[data-hero-3d="mensajeria"] .hero3d-campana')).toBe('pn-campana-3d');
     if (ancho >= 1024) {
@@ -602,7 +602,7 @@ test('a sangre — móvil como app: el asistente y los vacíos', async ({ page }
   await page.setViewportSize({ width: 402, height: 874 });
   await ir(page, 'dashboard?vista=resumen');
   await listo(page);
-  await expect(page.locator('[data-movil-barra] a[aria-label="Pregúntale a Centra"]')).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('[data-movil-barra] a[aria-label="Preguntale a Centra"]')).toBeVisible({ timeout: 60_000 });
   await page.screenshot({ path: 'test-results/shell-movil-asistente.png' });
   for (const ruta of ['sustituciones', 'notificaciones', 'equipo']) {
     await ir(page, ruta);

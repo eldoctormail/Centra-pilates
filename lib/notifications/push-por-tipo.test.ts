@@ -14,7 +14,7 @@ for (const rol of ROLES) {
       .filter(([evento, r]) => r.canales.includes('PUSH') && r.priority !== 'CRITICA' && plantillaDe(evento, rol))
       .map(([evento]) => evento);
     const faltan = quePuedeRecibir.filter(e => !listados(rol).includes(e));
-    assert.deepEqual(faltan, [], `Añade a PUSH_POR_TIPO.${rol} (lib/notifications/push-por-tipo.ts): ${faltan.join(', ')}`);
+    assert.deepEqual(faltan, [], `Agregá a PUSH_POR_TIPO.${rol} (lib/notifications/push-por-tipo.ts): ${faltan.join(', ')}`);
   });
 
   test(`${rol}: cada interruptor gobierna un push que existe para ese rol`, () => {

@@ -165,9 +165,9 @@ async function montar(page: Page, opts: { widgetBuilder?: Record<string, unknown
 }
 
 const snippet = (page: Page) => page.locator('pre');
-const paso = (page: Page, nombre: 'Qué y dónde' | 'Cómo se ve' | 'Ponlo en tu web') =>
+const paso = (page: Page, nombre: 'Qué y dónde' | 'Cómo se ve' | 'Ponelo en tu web') =>
   page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: nombre, exact: true }).click();
-const donde = (page: Page, nombre: RegExp) => page.getByRole('radiogroup', { name: 'Dónde lo quieres' }).getByRole('radio', { name: nombre }).click();
+const donde = (page: Page, nombre: RegExp) => page.getByRole('radiogroup', { name: 'Dónde lo querés' }).getByRole('radio', { name: nombre }).click();
 
 /** Abre un pliegue visible por el texto de su título, solo si está cerrado (pulsarlo abierto lo cerraría). */
 async function abrir(page: Page, titulo: string) {
@@ -178,7 +178,7 @@ async function abrir(page: Page, titulo: string) {
 async function widget(page: Page, nombre: RegExp) {
   // `count()` no espera: recién montado, el grupo puede no estar pintado aún y
   // daría 0 aunque el widget sea de los principales.
-  const grupo = page.getByRole('radiogroup', { name: 'Qué quieres poner en tu web' });
+  const grupo = page.getByRole('radiogroup', { name: 'Qué querés poner en tu web' });
   await expect(grupo).toBeVisible();
   const principal = grupo.getByRole('radio', { name: nombre });
   if (await principal.count()) return principal.click();
@@ -188,13 +188,13 @@ async function widget(page: Page, nombre: RegExp) {
 
 /** «Ponerlo sin marco» (integración nativa), en «Para quien te hace la web». */
 async function sinMarco(page: Page) {
-  await paso(page, 'Ponlo en tu web');
+  await paso(page, 'Ponelo en tu web');
   await abrir(page, 'Para quien te hace la web');
   await page.getByRole('switch', { name: 'Ponerlo sin marco' }).click();
 }
 
 /** La portada «Lo que tienes en tu web» (Fase C): con algo copiado, se entra por ella. */
-const portada = (page: Page) => page.getByRole('region', { name: 'Lo que tienes en tu web' });
+const portada = (page: Page) => page.getByRole('region', { name: 'Lo que tenés en tu web' });
 
 const soloAlgunas = (page: Page) => page.getByRole('group', { name: 'Qué clases salen' }).getByRole('button', { name: 'Solo algunas' }).click();
 const ultimoBuilder = (patches: Record<string, unknown>[]) =>
@@ -239,7 +239,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
 
     await expect(page.getByText('www.estudio.example.com').first()).toBeVisible();
     // En Wix, un botón de su web con nuestro enlace: se copia el ENLACE.
-    const dondeLoQuieres = page.getByRole('radiogroup', { name: 'Dónde lo quieres' });
+    const dondeLoQuieres = page.getByRole('radiogroup', { name: 'Dónde lo querés' });
     await expect(dondeLoQuieres.getByRole('radio', { name: /Un botón/ })).toHaveAttribute('aria-checked', 'true');
     await expect(dondeLoQuieres.getByRole('radio', { name: /Un botón/ })).toContainText('Recomendado');
     await expect(page.getByText(/En Wix te recomendamos un botón de tu propia web/)).toBeVisible();
@@ -252,23 +252,23 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Qué y dónde', exact: true })).toHaveAttribute('aria-current', 'step');
   });
 
-  test('con la web contestada no se pregunta otra vez: sus pasos, Ordenador y Móvil, y nada engañoso en la previa', async ({ page }) => {
+  test('con la web contestada no se pregunta otra vez: sus pasos, Computadora y Móvil, y nada engañoso en la previa', async ({ page }) => {
     await montar(page, { plataforma: 'wordpress' });
     await expect(page.getByRole('radiogroup', { name: 'Con qué está hecha tu web' })).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Qué y dónde', exact: true })).toHaveAttribute('aria-current', 'step');
     const dispositivo = page.getByRole('group', { name: 'Dispositivo de la vista previa' });
-    await expect(dispositivo.getByRole('button')).toHaveText(['Ordenador', 'Móvil']);
+    await expect(dispositivo.getByRole('button')).toHaveText(['Computadora', 'Móvil']);
     await expect(page.getByRole('button', { name: 'Web oscura' })).toHaveCount(0);
 
-    await paso(page, 'Ponlo en tu web');
-    await expect(page.getByText(/añade un bloque «HTML personalizado»/)).toBeVisible();
+    await paso(page, 'Ponelo en tu web');
+    await expect(page.getByText(/agregá un bloque «HTML personalizado»/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Copiar código' })).toBeVisible();
-    await expect(page.getByText('Aún no lo has copiado desde aquí.')).toBeVisible();
+    await expect(page.getByText('Aún no lo copiaste desde acá.')).toBeVisible();
   });
 
-  test('«Más cosas para tu web»: lo que no existe todavía se lee, pero no se pulsa', async ({ page }) => {
+  test('«Más cosas para tu web»: lo que no existe todavía se lee, pero no se toca', async ({ page }) => {
     await montar(page, { plataforma: 'otra' });
-    const que = page.getByRole('radiogroup', { name: 'Qué quieres poner en tu web' });
+    const que = page.getByRole('radiogroup', { name: 'Qué querés poner en tu web' });
     await expect(que.getByRole('radio', { name: /Tu horario, para que reserven/ })).toHaveAttribute('aria-checked', 'true');
     await expect(que.getByRole('radio', { name: /Tu horario/ })).toContainText('Lo que más se usa');
     await abrir(page, 'Más cosas para tu web');
@@ -334,7 +334,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await soloAlgunas(page);
     await page.getByRole('group', { name: 'Solo estas clases' }).getByRole('button', { name: 'Mat' }).click();
     const codigo = await snippet(page).textContent();
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar código' }).click();
     await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible();
     const copiado = await page.evaluate(() => (window as unknown as { __copiado?: string }).__copiado);
@@ -350,7 +350,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
         configurable: true,
       });
     });
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar código' }).click();
     await expect(page.getByText(/No se ha podido copiar/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Copiado' })).toHaveCount(0);
@@ -362,9 +362,9 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
 
   test('⚠️ código antiguo: al copiar se guarda su huella; cambiar algo que va en el código después avisa, y copiar otra vez lo quita', async ({ page }) => {
     const { patches } = await montar(page, { plataforma: 'otra' });
-    const aviso = page.getByText(/Has cambiado algo que va en el código después de copiarlo/);
+    const aviso = page.getByText(/Cambiaste algo que va en el código después de copiarlo/);
 
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar código' }).click();
     await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible();
     await expect.poll(() => typeof ultimoBuilder(patches)?.horario?.copiado, { timeout: 10_000 }).toBe('object');
@@ -380,8 +380,8 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await page.getByRole('button', { name: 'Cambiar Horario y reservas', exact: true }).click();
     await expect(page.getByRole('navigation', { name: 'Pasos' })).toBeVisible();
     await expect(aviso).toHaveCount(0);
-    await paso(page, 'Ponlo en tu web');
-    await expect(page.getByText(/Lo copiaste aquí el/)).toBeVisible();
+    await paso(page, 'Ponelo en tu web');
+    await expect(page.getByText(/Lo copiaste acá el/)).toBeVisible();
 
     // Cambia algo que va en el código: el aviso sale EN ESE MOMENTO.
     await paso(page, 'Qué y dónde');
@@ -400,7 +400,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await expect(aviso).toBeVisible();
     // Y la tarjeta del widget lo dice también, para cuando no esté abierto.
     await paso(page, 'Qué y dónde');
-    await expect(page.getByRole('radiogroup', { name: 'Qué quieres poner en tu web' }).getByRole('radio', { name: /Tu horario/ })).toContainText('Cambiado después de copiarlo');
+    await expect(page.getByRole('radiogroup', { name: 'Qué querés poner en tu web' }).getByRole('radio', { name: /Tu horario/ })).toContainText('Cambiado después de copiarlo');
   });
 
   test('código antiguo: una copia de otra visita con otra huella avisa desde el principio, con su fecha', async ({ page }) => {
@@ -411,8 +411,8 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     // En la portada, en su fila: de una copia de antes solo se sabe QUE cambió.
     await expect(portada(page).getByText('Lo cambiaste después de copiarlo: tu web sigue con lo de antes.')).toBeVisible();
     await page.getByRole('button', { name: 'Cambiar Horario y reservas', exact: true }).click();
-    await expect(page.getByText(/Has cambiado algo que va en el código después de copiarlo el 12 sept?\./)).toBeVisible();
-    await expect(page.getByRole('radiogroup', { name: 'Qué quieres poner en tu web' }).getByRole('radio', { name: /Tu horario/ })).toContainText('Cambiado después de copiarlo');
+    await expect(page.getByText(/Cambiaste algo que va en el código después de copiarlo el 12 sept?\./)).toBeVisible();
+    await expect(page.getByRole('radiogroup', { name: 'Qué querés poner en tu web' }).getByRole('radio', { name: /Tu horario/ })).toContainText('Cambiado después de copiarlo');
     await page.getByRole('button', { name: 'Ir a copiarlo' }).click();
     await expect(page.getByRole('button', { name: 'Copiar el código nuevo' })).toBeVisible();
   });
@@ -575,7 +575,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
 
     await sinMarco(page);
     await expect(page.getByRole('list', { name: 'Webs autorizadas' })).toContainText('https://midominio.com');
-    await page.getByLabel('Dirección de la web que quieres autorizar').fill('otrodominio.com');
+    await page.getByLabel('Dirección de la web que querés autorizar').fill('otrodominio.com');
     await page.getByRole('button', { name: 'Autorizar', exact: true }).click();
     await expect.poll(
       () => envios.some(d => d.includes('https://otrodominio.com') && d.includes('https://www.otrodominio.com') && d.includes('https://midominio.com')),
@@ -596,7 +596,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
 
     await sinMarco(page);
     await expect(page.getByRole('list', { name: 'Webs autorizadas' })).toContainText('https://midominio.com');
-    await page.getByLabel('Dirección de la web que quieres autorizar').fill('otrodominio.com');
+    await page.getByLabel('Dirección de la web que querés autorizar').fill('otrodominio.com');
     await page.getByRole('button', { name: 'Autorizar', exact: true }).click();
 
     // Se intentó de verdad, y el «no» sale como error: `alert` en rojo, nunca
@@ -629,16 +629,16 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await expect(snippet(page)).toContainText('/widget-popup.js');
     // En la previa, el botón real sobre su web: abre la ventana de verdad.
     await expect(page.getByRole('button', { name: 'Reservar clase' })).toHaveAttribute('data-tentare-popup', /vista-previa=1/);
-    await page.getByRole('textbox', { name: 'Texto del botón' }).fill('Ven a probar');
+    await page.getByRole('textbox', { name: 'Texto del botón' }).fill('Vení a probar');
     await expect(snippet(page)).toContainText('>Ven a probar</button>');
     // El marcador de la previa se queda en la previa: ni en lo copiado ni en
     // lo que se le manda a quien le hace la web.
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar código' }).click();
     const copiadoPopup = await page.evaluate(() => (window as unknown as { __copiado?: string }).__copiado);
     expect(copiadoPopup).toContain('data-tentare-popup=');
     expect(copiadoPopup).not.toContain('vista-previa');
-    await abrir(page, '¿Te lleva la web otra persona? Mándaselo');
+    await abrir(page, '¿Te lleva la web otra persona? Mandáselo');
     await page.getByRole('button', { name: 'Copiar el mensaje' }).click();
     const mensaje = await page.evaluate(() => (window as unknown as { __copiado?: string }).__copiado);
     expect(mensaje).toContain('data-tentare-popup=');
@@ -653,14 +653,14 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await expect(snippet(page)).toHaveText(new RegExp(`/reservar/${SLUG}\\?ref=web-horario$`));
     // Con un enlace no se ofrece ningún filtro: el enlace no se lo lleva.
     await expect(page.getByRole('group', { name: 'Qué clases salen' })).toHaveCount(0);
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     // Ya copió el botón de antes: lo de ahora es otra cosa, y así se dice.
     await expect(page.getByRole('button', { name: 'Copiar el enlace nuevo' })).toBeVisible();
   });
 
   test('React: el mismo widget como componente, para quien hace la web', async ({ page }) => {
     await montar(page, { plataforma: 'otra' });
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await abrir(page, 'Para quien te hace la web');
     await page.getByRole('button', { name: 'Copiar el componente de React' }).click();
     const copiado = await page.evaluate(() => (window as unknown as { __copiado?: string }).__copiado);
@@ -674,9 +674,9 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await montar(page, { plataforma: 'otra' });
     await widget(page, /Una clase concreta/);
     await expect(snippet(page)).toHaveCount(0);
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     // Solo el paso habla del código; la previa tiene su propio texto.
-    await expect(page.getByRole('status').filter({ hasText: 'Elige la clase para tener el código.' })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Elegí la clase para tener el código.' })).toBeVisible();
     await expect(page.getByText('Te falta un dato')).toBeVisible();
     await page.getByRole('combobox', { name: 'Qué clase' }).selectOption({ index: 1 });
     await expect(snippet(page)).toContainText(`/reservar/${SLUG}?sesion=`);
@@ -701,7 +701,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     expect(lecturas).toBeGreaterThan(0);
     // Con otro widget, su propia línea.
     await widget(page, /Citas/);
-    await expect(page.getByText('Aún no ha llegado nadie desde aquí este mes')).toBeVisible();
+    await expect(page.getByText('Aún no ha llegado nadie desde acá este mes')).toBeVisible();
 
     await page.getByRole('button', { name: 'Ver resultados' }).click();
     const tabla = page.getByRole('region', { name: 'Por widget' });
@@ -717,14 +717,14 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
   test('«Tu clase de prueba»: aviso sin oferta, `prueba=1` en el código y sin la forma sin marco', async ({ page }) => {
     await montar(page, { plataforma: 'otra' });
     await widget(page, /Tu clase de prueba/);
-    await expect(page.getByText(/No tienes ninguna clase de prueba activa/)).toBeVisible();
+    await expect(page.getByText(/No tenés ninguna clase de prueba activa/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'Ir a Paquetes' })).toHaveAttribute('href', '/productos');
     // Recomendado: un botón que se abre encima.
     await expect(snippet(page)).toContainText('data-tentare-popup=');
     await expect(snippet(page)).toContainText('prueba=1');
     await donde(page, /Un enlace/);
     await expect(snippet(page)).toContainText('?prueba=1&ref=web-prueba');
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await abrir(page, 'Para quien te hace la web');
     await expect(page.getByRole('switch', { name: 'Ponerlo sin marco' })).toHaveCount(0);
   });
@@ -746,7 +746,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
 
 const ARENA = { estilo: 'arena', letra: null, boton: null, web: null, colorWeb: null, fundido: false, forma: null, densidad: null, ocultarPie: false };
 const MENSAJE_FUNDIDO = 'Con este color de web, el texto fundido no se lee bien. Prueba «En su propio recuadro».';
-const NO_APLICADO = 'No se ha aplicado. Tu web sigue como estaba. Vuelve a intentarlo.';
+const NO_APLICADO = 'No se ha aplicado. Tu web sigue como estaba. Volvé a intentarlo.';
 
 interface CuerpoEstilo { estilo: Record<string, unknown> | null; esperado: Record<string, unknown> | null; motivo: string }
 
@@ -797,8 +797,8 @@ test.describe('El estilo de tus widgets: se prueba en la previa y se aplica en s
     expect(await snippet(page).textContent()).toBe(codigo);
     expect(codigo).not.toContain('borrador-web');
     // Y donde se copia se le recuerda que copiar no se lo lleva.
-    await paso(page, 'Ponlo en tu web');
-    await expect(page.getByText('Tienes cambios de estilo sin aplicar. No van en el código: aplícalos en «Cómo se ve».')).toBeVisible();
+    await paso(page, 'Ponelo en tu web');
+    await expect(page.getByText('Tenés cambios de estilo sin aplicar. No van en el código: aplicalos en «Cómo se ve».')).toBeVisible();
     await page.waitForTimeout(500);
     expect(cuerpos).toHaveLength(0);
   });
@@ -831,21 +831,21 @@ test.describe('El estilo de tus widgets: se prueba en la previa y se aplica en s
     await paso(page, 'Cómo se ve');
     await arena(page).click();
     await botonAplicar(page).click();
-    await expect(dialogoAplicar(page)).toContainText('No tienes que volver a pegar ningún código.');
-    await expect(dialogoAplicar(page)).not.toContainText('los que copiaste desde aquí');
+    await expect(dialogoAplicar(page)).toContainText('No tenés que volver a pegar ningún código.');
+    await expect(dialogoAplicar(page)).not.toContainText('los que copiaste desde acá');
     await dialogoAplicar(page).getByRole('button', { name: 'Cancelar' }).click();
     await expect(dialogoAplicar(page)).toHaveCount(0);
 
     // Copiado el código de ahora, ya se sabe qué hay pegado: se nombra.
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar el código nuevo' }).click();
     await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible();
     await paso(page, 'Cómo se ve');
     await expect(arena(page)).toHaveAttribute('aria-checked', 'true');
     await botonAplicar(page).click();
     const dialogo = dialogoAplicar(page);
-    await expect(dialogo).toContainText('No tienes que volver a pegar ningún código.');
-    await expect(dialogo).toContainText('Entre ellos, los que copiaste desde aquí: Horario y reservas.');
+    await expect(dialogo).toContainText('No tenés que volver a pegar ningún código.');
+    await expect(dialogo).toContainText('Entre ellos, los que copiaste desde acá: Horario y reservas.');
     await expect(dialogo).toContainText('Los widgets con un diseño propio dentro de su código no cambian.');
     // Abrir la confirmación no manda nada todavía.
     expect(cuerpos).toHaveLength(0);
@@ -887,7 +887,7 @@ test.describe('El estilo de tus widgets: se prueba en la previa y se aplica en s
 
     const casos: [string, (route: Route) => Promise<void>][] = [
       ['400', route => json(route, { error: 'Los cambios de estilo no son válidos.' }, 400)],
-      ['500', route => json(route, { error: 'No se ha podido aplicar el estilo. Vuelve a intentarlo.' }, 500)],
+      ['500', route => json(route, { error: 'No se ha podido aplicar el estilo. Volvé a intentarlo.' }, 500)],
       ['sin red', route => route.abort('failed')],
       ['200 con {}', route => json(route, {})],
     ];
@@ -929,7 +929,7 @@ test.describe('El estilo de tus widgets: se prueba en la previa y se aplica en s
     await aplicarYConfirmar(page);
     await expect.poll(() => cuerpos.length).toBe(1);
     await expect(barraEstilo(page).getByRole('alert'))
-      .toHaveText('El estilo de tus widgets acaba de cambiar desde otra pestaña. Recarga la página para ver el de ahora.');
+      .toHaveText('El estilo de tus widgets acaba de cambiar desde otra pestaña. Recargá la página para ver el de ahora.');
     // Tras el 409 vuelve a leer lo que hay (contador real, no fe)…
     await expect.poll(() => lecturas, { message: 'tras el 409 no se volvió a leer el tema' }).toBeGreaterThan(lecturasAntes);
     // …y mientras no lo tiene, no afirma qué hay en su web ni deja aplicar contra lo viejo.
@@ -943,7 +943,7 @@ test.describe('El estilo de tus widgets: se prueba en la previa y se aplica en s
     // Leído: el aviso del 409 se queda, y su borrador (Arena) también.
     await expect(estadoEstilo(page)).toContainText('Cambios sin aplicar');
     await expect(barraEstilo(page).getByRole('alert'))
-      .toHaveText('El estilo de tus widgets acaba de cambiar desde otra pestaña. Recarga la página para ver el de ahora.');
+      .toHaveText('El estilo de tus widgets acaba de cambiar desde otra pestaña. Recargá la página para ver el de ahora.');
     await expect(arena(page)).toHaveAttribute('aria-checked', 'true');
 
     // Si lo vuelve a aplicar, el `esperado` es lo que acaba de leer, no lo de antes.
@@ -984,7 +984,7 @@ test.describe('El estilo de tus widgets: se prueba en la previa y se aplica en s
     expect(cuerpos).toHaveLength(1);
   });
 
-  test('fundido sobre una web gris que no se lee: se avisa y «Aplicar» no se deja pulsar (0 peticiones)', async ({ page }) => {
+  test('fundido sobre una web gris que no se lee: se avisa y «Aplicar» no se deja tocar (0 peticiones)', async ({ page }) => {
     await montar(page, { plataforma: 'otra' });
     const cuerpos = await servidorDelEstilo(page, escribe);
     await paso(page, 'Cómo se ve');
@@ -1008,7 +1008,7 @@ test.describe('El estilo de tus widgets: se prueba en la previa y se aplica en s
     await page.reload();
     await expect(page.getByText('Widgets para tu web')).toBeVisible({ timeout: 60_000 });
     await paso(page, 'Cómo se ve');
-    const tarjeta = page.getByRole('region', { name: '¿Cómo quieres que se vea?' });
+    const tarjeta = page.getByRole('region', { name: '¿Cómo querés que se vea?' });
     await expect(tarjeta.getByRole('alert')).toHaveText('No hemos podido leer el estilo de tus widgets.');
     expect(lecturas).toBeGreaterThan(0);
     await expect(page.getByRole('button', { name: 'Aplicar en mi web' })).toHaveCount(0);
@@ -1173,22 +1173,22 @@ test.describe('La vista previa enseña de verdad el estilo, y dice cuándo no le
     await expect(page.getByRole('region', { name: 'Vista previa' })).toContainText('Tu página de reservas se ve como tu app');
   });
 
-  test('en «Ordenador», el widget en una columna se ve a un tamaño que se lee, y distinto del móvil', async ({ page }) => {
+  test('en «Computadora», el widget en una columna se ve a un tamaño que se lee, y distinto del celular', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await montar(page, { plataforma: 'otra' });
     await paso(page, 'Cómo se ve');
     await expect(previa(page)).toBeVisible();
     const escritorio = (await previa(page).boundingBox())!;
     // Antes: una web de 1200 escalada a la columna dejaba el widget de 480 en ~210 px.
-    expect(escritorio.width, `el widget mide ${Math.round(escritorio.width)} px en «Ordenador»`).toBeGreaterThan(300);
+    expect(escritorio.width, `el widget mide ${Math.round(escritorio.width)} px en «Computadora»`).toBeGreaterThan(300);
     await page.getByRole('group', { name: 'Dispositivo de la vista previa' }).getByRole('button', { name: /Móvil/ }).click();
     await expect(page.locator('[data-vista-previa]').first()).toBeVisible();
     const movil = (await previa(page).boundingBox())!;
-    expect(Math.abs(movil.width - escritorio.width), 'Ordenador y Móvil no pueden medir lo mismo').toBeGreaterThan(20);
+    expect(Math.abs(movil.width - escritorio.width), 'Computadora y Móvil no pueden medir lo mismo').toBeGreaterThan(20);
   });
 });
 
-test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve, sin decir lo que no sabe', () => {
+test.describe('Lo que tenés en tu web: lo copiado, qué cambió y dónde se ve, sin decir lo que no sabe', () => {
 
   test('lo visto en su web: aún no, visto hace 2 h y, si la lectura falla, nada', async ({ page }) => {
     await montar(page, { plataforma: 'otra', widgetBuilder: { horario: { copiado: COPIA_CON_FOTO } } });
@@ -1200,13 +1200,13 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     await expect.poll(lecturas, { message: 'ni se pidió lo visto' }).toBeGreaterThan(0);
     const fila1 = portada(page).getByRole('listitem').filter({ hasText: 'Horario y reservas' });
     await expect(fila1).toContainText('Dentro de una página · copiado el 12 sep');
-    await expect(fila1).toContainText('Aún no ha llegado nadie desde aquí este mes');
-    await expect(fila1).toContainText('Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá aquí.');
+    await expect(fila1).toContainText('Aún no ha llegado nadie desde acá este mes');
+    await expect(fila1).toContainText('Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá acá.');
     // Sin cambios desde que lo copió: ni ámbar ni nada NUEVO que copiar. Es un código
     // de antes del código por id: se le ofrece, sin alarma, pasarse al de ahora.
     await expect(fila1).not.toContainText('Lo cambiaste después de copiarlo');
     await expect(fila1.getByRole('button', { name: /nuevo/ })).toHaveCount(0);
-    await expect(fila1).toContainText('Tu web tiene un código de antes: si cambias qué enseña, tendrás que pegarlo otra vez.');
+    await expect(fila1).toContainText('Tu web tiene un código de antes: si cambiás qué enseña, tendrás que pegarlo otra vez.');
     // Nada de pasos ni vista previa en la portada.
     await expect(page.getByRole('navigation', { name: 'Pasos' })).toHaveCount(0);
 
@@ -1230,7 +1230,7 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     // que pinta CON él, no lo de antes de tenerlo.
     await (await fallo).finished();
     await expect.poll(lecturas, { message: 'el 500 ni se llegó a pedir' }).toBeGreaterThan(antes);
-    await expect(portada(page).getByText('Aún no ha llegado nadie desde aquí este mes')).toBeVisible();
+    await expect(portada(page).getByText('Aún no ha llegado nadie desde acá este mes')).toBeVisible();
     // Un fotograma para que React pinte lo que hizo con él.
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))));
     await expect(portada(page).getByText(/Aún no lo vemos/)).toHaveCount(0);
@@ -1246,14 +1246,14 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     await expect.poll(lecturas).toBeGreaterThan(0);
     await expect(portada(page).getByText('Visto en albapilates.example.com hace 3 h', { exact: true })).toBeVisible();
     await expect(portada(page).getByText(
-      'La última vez que lo vimos (hace 3 h, en albapilates.example.com), tu web tenía una versión anterior. Pega el código de ahora en lugar del que hay; cuando alguien lo abra, cambiará aquí.',
+      'La última vez que lo vimos (hace 3 h, en albapilates.example.com), tu web tenía una versión anterior. Pegá el código de ahora en lugar del que hay; cuando alguien lo abra, cambiará acá.',
     )).toBeVisible();
 
     respuesta = { status: 200, cuerpo: [fila(FIRMA_A_MANO, 3)] };
     let antes = lecturas();
     await recargar(page);
     await expect.poll(lecturas).toBeGreaterThan(antes);
-    await expect(portada(page).getByText(/tu web tenía una versión distinta de la de aquí\. Si nadie la cambió a mano/)).toBeVisible();
+    await expect(portada(page).getByText(/tu web tenía una versión distinta de la de acá\. Si nadie la cambió a mano/)).toBeVisible();
     await expect(portada(page).getByText(/versión anterior/)).toHaveCount(0);
 
     // Las dos: la de ahora, la más reciente; la otra, vista después de pegar la de ahora.
@@ -1263,12 +1263,12 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     await expect.poll(lecturas).toBeGreaterThan(antes);
     await expect(portada(page).getByText('Visto en albapilates.example.com hace 3 h', { exact: true })).toBeVisible();
     await expect(portada(page).getByText(
-      'Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez hace 5 h, en albapilates.example.com). Si lo pegaste en varias páginas, cambia el código también en las demás.',
+      'Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez hace 5 h, en albapilates.example.com). Si lo pegaste en varias páginas, cambiá el código también en las demás.',
     )).toBeVisible();
 
     // «Copiar el código nuevo» lleva a copiarlo, con su widget abierto.
     await portada(page).getByRole('button', { name: 'Copiar el código nuevo', exact: true }).click();
-    await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Ponlo en tu web', exact: true }))
+    await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Ponelo en tu web', exact: true }))
       .toHaveAttribute('aria-current', 'step');
     await expect(page.getByRole('button', { name: 'Copiar código', exact: true })).toBeVisible();
   });
@@ -1296,12 +1296,12 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     await page.getByRole('button', { name: 'Cambiar Horario y reservas', exact: true }).click();
     await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Qué y dónde', exact: true }))
       .toHaveAttribute('aria-current', 'step');
-    await expect(page.getByRole('radiogroup', { name: 'Qué quieres poner en tu web' }).getByRole('radio', { name: /Tu horario/ }))
+    await expect(page.getByRole('radiogroup', { name: 'Qué querés poner en tu web' }).getByRole('radio', { name: /Tu horario/ }))
       .toHaveAttribute('aria-checked', 'true');
-    await expect(page.getByText(/Has cambiado algo que va en el código después de copiarlo/)).toBeVisible();
+    await expect(page.getByText(/Cambiaste algo que va en el código después de copiarlo/)).toBeVisible();
 
     // La flecha vuelve a la portada, sin pasos.
-    await page.getByRole('button', { name: 'Lo que tienes en tu web' }).click();
+    await page.getByRole('button', { name: 'Lo que tenés en tu web' }).click();
     await expect(portada(page)).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Pasos' })).toHaveCount(0);
 
@@ -1319,13 +1319,13 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     await expect(estilos(page)).toBeVisible();
 
     // «Poner otra cosa en tu web», a lo primero que aún no tiene (sus precios).
-    await page.getByRole('button', { name: 'Lo que tienes en tu web' }).click();
+    await page.getByRole('button', { name: 'Lo que tenés en tu web' }).click();
     await page.getByRole('button', { name: 'Poner otra cosa en tu web' }).click();
-    await expect(page.getByRole('radiogroup', { name: 'Qué quieres poner en tu web' }).getByRole('radio', { name: /Tus precios/ }))
+    await expect(page.getByRole('radiogroup', { name: 'Qué querés poner en tu web' }).getByRole('radio', { name: /Tus precios/ }))
       .toHaveAttribute('aria-checked', 'true');
 
     // «Cambiar» su web desde la portada y «Cancelar» vuelven a la portada.
-    await page.getByRole('button', { name: 'Lo que tienes en tu web' }).click();
+    await page.getByRole('button', { name: 'Lo que tenés en tu web' }).click();
     await page.getByRole('button', { name: 'Cambiar con qué está hecha tu web' }).click();
     await page.getByRole('button', { name: 'Cancelar' }).click();
     await expect(portada(page)).toBeVisible();
@@ -1340,10 +1340,10 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     const { patches } = await montar(page, { plataforma: 'otra' });
     // Sin nada copiado, ni portada ni vuelta a ella.
     await expect(portada(page)).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Lo que tienes en tu web' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Lo que tenés en tu web' })).toHaveCount(0);
     const codigo = await snippet(page).textContent();
 
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar código' }).click();
     await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible();
     await expect.poll(() => typeof ultimoBuilder(patches)?.horario?.copiado, { timeout: 10_000 }).toBe('object');
@@ -1355,7 +1355,7 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     // Nada de esto viaja en el código.
     expect(await snippet(page).textContent()).toBe(codigo);
 
-    await page.getByRole('button', { name: 'Lo que tienes en tu web' }).click();
+    await page.getByRole('button', { name: 'Lo que tenés en tu web' }).click();
     await expect(portada(page).getByRole('listitem').filter({ hasText: 'Horario y reservas' })).toContainText(/Dentro de una página · copiado el/);
   });
 
@@ -1372,7 +1372,7 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     const focoEnLaLista = () => page.evaluate(() => !!document.activeElement?.querySelector('ul[aria-label="Webs autorizadas"]'));
 
     await fila1.getByRole('button', { name: 'Ir a las webs autorizadas', exact: true }).click();
-    await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Ponlo en tu web', exact: true }))
+    await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Ponelo en tu web', exact: true }))
       .toHaveAttribute('aria-current', 'step');
     await expect(lista).toBeVisible();
     await expect(lista).toBeInViewport();
@@ -1381,7 +1381,7 @@ test.describe('Lo que tienes en tu web: lo copiado, qué cambió y dónde se ve,
     // Si lo cierra y vuelve a pedirlo desde la portada, se vuelve a abrir.
     await page.locator('summary', { hasText: 'Para quien te hace la web' }).click();
     await expect(lista).toBeHidden();
-    await page.getByRole('button', { name: 'Lo que tienes en tu web' }).click();
+    await page.getByRole('button', { name: 'Lo que tenés en tu web' }).click();
     await portada(page).getByRole('button', { name: 'Ir a las webs autorizadas', exact: true }).click();
     await expect(lista).toBeVisible();
     await expect.poll(focoEnLaLista).toBe(true);
@@ -1421,8 +1421,8 @@ const FIRMA_POPUP = firmaCodigo({
 const COPIA_POPUP_ANTERIOR = { firma: FIRMA_POPUP, en: '2026-09-12T10:00:00.000Z' };
 
 const NOTA_BOTON_ANTERIOR = 'Con el de ahora, el botón que abre la ventana también seguirá el estilo de tus widgets.';
-const LINEA_BOTON_ANTERIOR = 'El botón que ya tienes pegado es de un código anterior y no cambia con el estilo de tus widgets. Si copias este y lo pegas en lugar del de antes, cambiará solo.';
-const CONFIRMA_CONGELADO = 'El botón que abre la ventana de Horario y reservas es de un código anterior y se queda como está. Si quieres que también cambie solo, copia su código otra vez y pégalo en lugar del de antes.';
+const LINEA_BOTON_ANTERIOR = 'El botón que ya tenés pegado es de un código anterior y no cambia con el estilo de tus widgets. Si copiás este y lo pegás en lugar del de antes, cambiará solo.';
+const CONFIRMA_CONGELADO = 'El botón que abre la ventana de Horario y reservas es de un código anterior y se queda como está. Si querés que también cambie solo, copia su código otra vez y pegalo en lugar del de antes.';
 const CONFIRMA_VIVO = 'El botón que abre la ventana de Horario y reservas también cambia, aunque puede tardar unos minutos más.';
 
 /** Lo último guardado como copiado del horario. */
@@ -1455,7 +1455,7 @@ test.describe('Fase D: el botón del popup sigue el estilo, la copia a mano cuen
     );
     await expect(snippet(page)).toContainText('border-radius:999px;border-radius:var(--tentare-boton-radio,999px);');
 
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await expect(comoLlega(page)).toContainText('Siempre al día: Tus clases, precios y lugares.');
     await expect(comoLlega(page)).toContainText('Con «Aplicar en mi web»: El estilo de tus widgets, dentro de la ventana y en el botón que la abre (su color y sus esquinas).');
     await page.getByRole('button', { name: 'Copiar código' }).click();
@@ -1468,7 +1468,7 @@ test.describe('Fase D: el botón del popup sigue el estilo, la copia a mano cuen
     await donde(page, /Dentro de una página/);
     await expect(snippet(page)).toContainText('<iframe');
     await expect(snippet(page)).not.toContainText('var(--tentare');
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar el código nuevo' }).click();
     await expect.poll(() => copiadoDe(patches)?.metodo, { timeout: 10_000 }).toBe('iframe');
     expect('botonVivo' in copiadoDe(patches)!).toBe(false);
@@ -1524,23 +1524,23 @@ test.describe('Fase D: el botón del popup sigue el estilo, la copia a mano cuen
     await expect(fila1).not.toContainText('Lo cambiaste después de copiarlo');
 
     await fila1.getByRole('button', { name: 'Copiar el código de ahora', exact: true }).click();
-    await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Ponlo en tu web', exact: true }))
+    await expect(page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: 'Ponelo en tu web', exact: true }))
       .toHaveAttribute('aria-current', 'step');
-    await expect(page.getByText(/Lo copiaste aquí el 12 sept?\./)).toBeVisible();
+    await expect(page.getByText(/Lo copiaste acá el 12 sept?\./)).toBeVisible();
     await expect(page.getByText(LINEA_BOTON_ANTERIOR)).toBeVisible();
 
     // La confirmación: su botón, aparte y con lo que lo arregla. Abrirla no manda nada.
     await paso(page, 'Cómo se ve');
     await arena(page).click();
     await botonAplicar(page).click();
-    await expect(dialogoAplicar(page)).toContainText('Entre ellos, los que copiaste desde aquí: Horario y reservas.');
+    await expect(dialogoAplicar(page)).toContainText('Entre ellos, los que copiaste desde acá: Horario y reservas.');
     await expect(dialogoAplicar(page)).toContainText(CONFIRMA_CONGELADO);
     await expect(dialogoAplicar(page)).not.toContainText(CONFIRMA_VIVO);
     expect(cuerpos).toHaveLength(0);
     await dialogoAplicar(page).getByRole('button', { name: 'Cancelar' }).click();
 
     // Copia el código de ahora: su botón ya lee las variables.
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar código' }).click();
     await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible();
     await expect.poll(() => copiadoDe(patches)?.botonVivo, { timeout: 10_000 }).toBe(true);
@@ -1555,15 +1555,15 @@ test.describe('Fase D: el botón del popup sigue el estilo, la copia a mano cuen
     expect(cuerpos).toHaveLength(1);
 
     // Y la portada deja de decirlo.
-    await page.getByRole('button', { name: 'Lo que tienes en tu web' }).click();
+    await page.getByRole('button', { name: 'Lo que tenés en tu web' }).click();
     await expect(fila1).toBeVisible();
     await expect(fila1).not.toContainText(NOTA_BOTON_ANTERIOR);
   });
 
   test('D2 · copiar a mano el código ENTERO lo guarda como copiado, sin decir «Copiado»; un trozo no cuenta', async ({ page }) => {
     const { patches } = await montar(page, { plataforma: 'otra' });
-    await paso(page, 'Ponlo en tu web');
-    await expect(page.getByText('Aún no lo has copiado desde aquí.')).toBeVisible();
+    await paso(page, 'Ponelo en tu web');
+    await expect(page.getByText('Aún no lo copiaste desde acá.')).toBeVisible();
     await abrir(page, 'Ver el código');
     const codigo = (await snippet(page).textContent())!;
     const copias = await contarCopias(page);
@@ -1583,7 +1583,7 @@ test.describe('Fase D: el botón del popup sigue el estilo, la copia a mano cuen
     await expect.poll(copias, { message: 'el copy del trozo ni llegó' }).toBe(1);
     await page.waitForTimeout(1_500);
     expect(guardadosConCopia(patches)).toBe(0);
-    await expect(page.getByText('Aún no lo has copiado desde aquí.')).toBeVisible();
+    await expect(page.getByText('Aún no lo copiaste desde acá.')).toBeVisible();
 
     // El código entero: se guarda una vez, y solo cambia la línea de «Lo copiaste aquí».
     await snippet(page).selectText();
@@ -1591,7 +1591,7 @@ test.describe('Fase D: el botón del popup sigue el estilo, la copia a mano cuen
     await snippet(page).dispatchEvent('copy');
     await expect.poll(copias).toBe(2);
     await expect.poll(() => guardadosConCopia(patches), { timeout: 10_000 }).toBeGreaterThan(0);
-    await expect(page.getByText(/Lo copiaste aquí el/)).toBeVisible();
+    await expect(page.getByText(/Lo copiaste acá el/)).toBeVisible();
     await page.waitForTimeout(1_000);
     expect(guardadosConCopia(patches)).toBe(1);
     expect(copiadoDe(patches)?.metodo).toBe('iframe');
@@ -1603,7 +1603,7 @@ test.describe('Fase D: el botón del popup sigue el estilo, la copia a mano cuen
 
   test('D2 · el botón «Copiar código» y la copia a mano en menos de un minuto son UNA copia', async ({ page }) => {
     const { patches } = await montar(page, { plataforma: 'otra' });
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await page.getByRole('button', { name: 'Copiar código' }).click();
     await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible();
     await expect.poll(() => guardadosConCopia(patches), { timeout: 10_000 }).toBe(1);
@@ -1720,18 +1720,18 @@ const AVISO_SIN_NADA = 'Sin marco, mientras no cambies nada de este estilo, el w
 const AVISO_SIN_NADA_PROPIA = 'Sin marco, mientras no cambies nada de este estilo, el widget se ve con su diseño de siempre. En cuanto apliques un cambio, le llega solo, sin volver a pegar nada.';
 const AVISO_COLUMNAS_NADA = 'Sin marco y con «Siete días en columnas», este widget no se pinta en oscuro: de este estilo no le llega nada, y se ve como si no hubieras elegido ninguno.';
 const AVISO_COLUMNAS_LETRA = 'Sin marco y con «Siete días en columnas», este widget no se pinta en oscuro: de este estilo solo le llega la letra.';
-const AVISO_DISENO_PROPIO = 'Mientras lo tenga, ni el estilo ni la letra de aquí le llegan: por eso la vista previa no cambia.';
-const LETRA_DE_SU_WEB = 'Sin marco, «Como tu app» deja la letra de tu web; si eliges otra, la usa.';
-const LETRA_DE_SIEMPRE = 'Sin marco, «Como tu app» le deja su letra de siempre; si eliges otra, la usa.';
+const AVISO_DISENO_PROPIO = 'Mientras lo tenga, ni el estilo ni la letra de acá le llegan: por eso la vista previa no cambia.';
+const LETRA_DE_SU_WEB = 'Sin marco, «Como tu app» deja la letra de tu web; si elegís otra, la usa.';
+const LETRA_DE_SIEMPRE = 'Sin marco, «Como tu app» le deja su letra de siempre; si elegís otra, la usa.';
 const CONFIRMA_SIN_MARCO = 'Horario y reservas va sin marco y también cambia, aunque lo pegaras hace tiempo: el estilo le llega con sus datos, no con su código.';
 const CONFIRMA_SIN_MARCO_VUELVE = 'Horario y reservas va sin marco: sin ningún cambio de estilo, vuelve a verse como antes de que aplicaras uno.';
 const CONFIRMA_COLUMNAS_NADA = 'Horario y reservas va sin marco y en «Siete días en columnas»: no se pinta en oscuro, así que de este estilo no le llega nada y se ve como si no hubieras elegido ninguno.';
-const PORTADA_ESTILO = 'Llega a lo que tienes dentro de una página, sin marco o en una ventana encima.';
+const PORTADA_ESTILO = 'Llega a lo que tenés dentro de una página, sin marco o en una ventana encima.';
 const PORTADA_SIN_MARCO = 'Lo que va sin marco sigue con su aspecto de siempre mientras no apliques ningún cambio de estilo.';
 
 const previaSinMarco = (page: Page) => page.getByRole('region', { name: 'Vista previa' });
 const letras = (page: Page) => page.getByRole('radiogroup', { name: 'Letra de tus widgets' });
-const tarjetaComo = (page: Page) => page.getByRole('region', { name: '¿Cómo quieres que se vea?' });
+const tarjetaComo = (page: Page) => page.getByRole('region', { name: '¿Cómo querés que se vea?' });
 /** «Cómo llega cada cambio a tu web» de «Ponlo en tu web»: siempre al día, con «Aplicar», pegando otra vez. */
 const comoLlega = (page: Page) => page.getByRole('list', { name: 'Cómo llega cada cambio a tu web' });
 /** `#rrggbb` → lo que devuelve `getComputedStyle`. */
@@ -1780,7 +1780,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     expect(cuerpos).toHaveLength(0);
   });
 
-  test('E2 · sin nada elegido lo dice, igual que con un diseño propio; y «Ponlo en tu web» cuenta lo que se actualiza solo en cada caso', async ({ page }) => {
+  test('E2 · sin nada elegido lo dice, igual que con un diseño propio; y «Ponelo en tu web» cuenta lo que se actualiza solo en cada caso', async ({ page }) => {
     await montar(page, { plataforma: 'otra' });
     await sinMarco(page);
     await expect(comoLlega(page)).toContainText('Siempre al día: Tus clases, precios y lugares, y tu color (con la letra de tu web).');
@@ -1793,7 +1793,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     await expect(page.getByText(/no sigue este estilo/)).toHaveCount(0);
     // Sin marco no hay pie: el interruptor de «Ajustes finos» lo dice.
     await abrir(page, 'Ajustes finos');
-    await expect(page.getByText('Quítalo si tu web ya los tiene abajo. La privacidad y las condiciones se siguen enseñando al reservar. Sin marco, el widget no lleva pie.')).toBeVisible();
+    await expect(page.getByText('Quitalo si tu web ya los tiene abajo. La privacidad y las condiciones se siguen enseñando al reservar. Sin marco, el widget no lleva pie.')).toBeVisible();
 
     // «Propia» sin tocar nada de lo que entiende la nativa: sigue el estilo, con su diseño de siempre.
     await abrir(page, 'Un diseño distinto');
@@ -1812,7 +1812,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     await expect(tarjetaComo(page)).toContainText(AVISO_DISENO_PROPIO);
     await expect(tarjetaComo(page)).not.toContainText(AVISO_SIN_NADA_PROPIA);
     await expect(page.getByText(/«Como tu app» (le )?deja/)).toHaveCount(0);
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await expect(comoLlega(page)).toContainText('Siempre al día: Tus clases, precios y lugares.');
     // Con su propio diseño, el estilo de sus widgets no le llega: nada que aplicar.
     await expect(comoLlega(page)).not.toContainText('Con «Aplicar en mi web»');
@@ -1846,7 +1846,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     await expect(previaSinMarco(page).getByRole('link', { name: 'Reservar clase' })).toHaveCSS('background-color', rgb('#7A2E4F'));
   });
 
-  test('E4 · la confirmación: lo pegado sin marco también cambia aunque sea de hace tiempo; de noche en columnas no le llega nada; al volver a nada, vuelve a verse como antes', async ({ page }) => {
+  test('E4 · la confirmación: lo pegado sin marco también cambia aunque sea de hace tiempo; de noche en columnas no le llega nada; al volver a nada, volvé a verse como antes', async ({ page }) => {
     await montar(page, { plataforma: 'otra', widgetBuilder: { horario: { metodo: 'nativa', copiado: COPIA_NATIVA } } });
     const cuerpos = await servidorDelEstilo(page, escribe);
     // La portada, con nada aplicado y una pieza sin marco que lo recibiría.
@@ -1861,7 +1861,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     await estilos(page).getByRole('radio', { name: 'Carbón', exact: true }).click();
     await botonAplicar(page).click();
     await expect(dialogoAplicar(page)).toContainText(CONFIRMA_COLUMNAS_NADA);
-    await expect(dialogoAplicar(page)).not.toContainText('los que copiaste desde aquí');
+    await expect(dialogoAplicar(page)).not.toContainText('los que copiaste desde acá');
     await dialogoAplicar(page).getByRole('button', { name: 'Cancelar' }).click();
     await expect(dialogoAplicar(page)).toHaveCount(0);
 
@@ -1869,7 +1869,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     await arena(page).click();
     await botonAplicar(page).click();
     const dialogo = dialogoAplicar(page);
-    await expect(dialogo).toContainText('Entre ellos, los que copiaste desde aquí: Horario y reservas.');
+    await expect(dialogo).toContainText('Entre ellos, los que copiaste desde acá: Horario y reservas.');
     await expect(dialogo).toContainText(CONFIRMA_SIN_MARCO);
     await expect(dialogo).not.toContainText('no sigue este estilo');
     // Abrir la confirmación no manda nada.
@@ -1877,7 +1877,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     await dialogo.getByRole('button', { name: 'Aplicar en mi web' }).click();
     await expect(estadoEstilo(page)).toHaveText('Aplicado en tu web · hace un momento');
     expect(cuerpos).toHaveLength(1);
-    await paso(page, 'Ponlo en tu web');
+    await paso(page, 'Ponelo en tu web');
     await expect(comoLlega(page)).toContainText('Con «Aplicar en mi web»: El estilo de tus widgets.');
 
     // Con Arena en su web, volver a «Igual que tu app»: vuelve a verse como antes.
@@ -1889,7 +1889,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     expect(cuerpos).toHaveLength(1);
 
     // Y con un estilo aplicado, la portada ya no promete su aspecto de siempre.
-    await page.getByRole('button', { name: 'Lo que tienes en tu web' }).click();
+    await page.getByRole('button', { name: 'Lo que tenés en tu web' }).click();
     await expect(tarjetaEstilo).toContainText(PORTADA_ESTILO);
     await expect(tarjetaEstilo).not.toContainText(PORTADA_SIN_MARCO);
   });
@@ -1921,7 +1921,7 @@ test.describe('Fase E: sin marco sigue el estilo de sus widgets y dice qué vers
     await recargar(page);
     await expect.poll(lecturas).toBeGreaterThan(antes);
     await expect(portada(page).getByText(
-      'La última vez que lo vimos (hace 3 h, en albapilates.example.com), tu web tenía una versión distinta de la de aquí. Si nadie la cambió a mano, pega el código de ahora en lugar del que hay.',
+      'La última vez que lo vimos (hace 3 h, en albapilates.example.com), tu web tenía una versión distinta de la de acá. Si nadie la cambió a mano, pegá el código de ahora en lugar del que hay.',
     )).toBeVisible();
 
     // Una visita servida con un `widget.js` de antes no trae firma: se dice dónde se vio, nunca una versión.

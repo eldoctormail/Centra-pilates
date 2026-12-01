@@ -11,7 +11,7 @@ export const motivacion: Capitulo = {
       'Séptimo capítulo: motivación. Es la forma de premiar la constancia de tus clientes con créditos, logros y retos que ven en su app. Está disponible desde el plan Estudio.');
 
     g.momento('reglas');
-    await g.mientras('Primero, cómo funcionan tus créditos. Les pones el nombre que quieras, decides cuánto duran y cuántas clases por semana mantienen la racha de un cliente. Les llamamos Soles.', async () => {
+    await g.mientras('Primero, cómo funcionan tus créditos. Les ponés el nombre que quieras, decidís cuánto duran y cuántas clases por semana mantienen la racha de un cliente. Les llamamos Soles.', async () => {
       await abrirCajon(g, 'reglas');
       await g.escribe(cajon(page).getByLabel('Nombre de tus créditos'), 'Soles');
     });
@@ -39,7 +39,7 @@ export const motivacion: Capitulo = {
     await g.mientras('Debajo, en el mismo orden en que se piensa: en qué se gastan, qué desbloquean, hasta dónde suben y los retos con fecha. A la derecha, lo que ve tu cliente en su app.', async () => {
       await g.ir(page.locator('#recompensas'));
     });
-    await g.mientras('Las recompensas son lo que tus clientes pueden canjear con sus créditos. Creamos una: una clase suelta gratis, por seiscientos créditos. Eliges qué pasa al canjearla: normalmente, te llega un aviso y la entregas tú.', async () => {
+    await g.mientras('Las recompensas son lo que tus clientes pueden canjear con sus créditos. Creamos una: una clase suelta gratis, por seiscientos créditos. Elegís qué pasa al canjearla: normalmente, te llega un aviso y la entregás vos.', async () => {
       await g.clic(page.getByRole('button', { name: 'Nueva recompensa' }));
       await g.escribe(page.getByLabel('Nombre', { exact: true }), 'Clase suelta gratis');
       await g.escribe(page.getByLabel('Coste en créditos'), '600');
@@ -52,7 +52,7 @@ export const motivacion: Capitulo = {
     await g.dice('Cuando un cliente canjea una recompensa, arriba de esta pantalla aparece un aviso con los canjes por entregar, que también ves en tu Resumen.');
 
     g.momento('logros');
-    await g.mientras('Los logros se desbloquean al llegar a una cifra que eliges, como diez clases. Tentare te propone unos cuantos de ejemplo, que puedes cargar con un clic y luego editar, o crear los tuyos.', async () => {
+    await g.mientras('Los logros se desbloquean al llegar a una cifra que elegís, como diez clases. Tentare te propone unos cuantos de ejemplo, que podés cargar con un clic y luego editar, o crear los tuyos.', async () => {
       await g.clic(page.getByRole('button', { name: 'Cargar sugeridos' }).first());
       await g.pausa(900);
     });

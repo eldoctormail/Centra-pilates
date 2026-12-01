@@ -24,14 +24,14 @@ export type DestinoQr = 'reservas' | 'app' | 'web' | 'resena';
 
 /** Lo que dice el cartel de cada uno. Frases para quien pasa por la calle. */
 export const TEXTOS_QR: Record<DestinoQr, { titulo: string; frase: string; archivo: string }> = {
-  reservas: { titulo: 'Reserva tu clase', frase: 'Mira el horario y reserva en un minuto.', archivo: 'reservas' },
-  app: { titulo: 'Entra en la app del estudio', frase: 'Tus reservas y tu bono, siempre en el móvil.', archivo: 'app' },
-  web: { titulo: 'Visita nuestra web', frase: 'Conoce el estudio antes de venir.', archivo: 'web' },
+  reservas: { titulo: 'Reservá tu clase', frase: 'Mirá el horario y reservá en un minuto.', archivo: 'reservas' },
+  app: { titulo: 'Entrá en la app del estudio', frase: 'Tus reservas y tu bono, siempre en el celular.', archivo: 'app' },
+  web: { titulo: 'Visitá nuestra web', frase: 'Conocé el estudio antes de venir.', archivo: 'web' },
   // El cartel de recepción: se pide justo cuando la clienta sale contenta de la clase.
-  resena: { titulo: '¿Te ha gustado? Cuéntalo', frase: 'Déjanos tu reseña: son 30 segundos.', archivo: 'resenas' },
+  resena: { titulo: '¿Te ha gustado? Contalo', frase: 'Dejanos tu reseña: son 30 segundos.', archivo: 'resenas' },
 };
 
-export const INSTRUCCION_QR = 'Apunta con la cámara del móvil';
+export const INSTRUCCION_QR = 'Apuntá con la cámara del celular';
 
 /** Zona de silencio exigida por el estándar alrededor del código, en módulos. */
 export const MARGEN_QR = 4;

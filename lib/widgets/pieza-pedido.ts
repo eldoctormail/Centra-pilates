@@ -19,7 +19,7 @@ export interface PedidoPieza {
 }
 
 export const MENSAJE_PIEZA_CAMBIADA =
-  'Mientras lo tenías abierto, se aplicaron otros cambios a este widget. Recarga la página para ver lo que hay en tu web antes de aplicar.';
+  'Mientras lo tenías abierto, se aplicaron otros cambios a este widget. Recargá la página para ver lo que hay en tu web antes de aplicar.';
 
 const MAX_CUERPO = 20_000;
 const MAX_LISTA = 200;
@@ -43,7 +43,7 @@ export function validarPedidoPieza(raw: unknown): { ok: true; pedido: PedidoPiez
   }
   const e = entradaDePieza({ widget: o.widget, config: o.config }, 'x');
   if (!e) return { ok: false, error: 'Ese widget no se puede poner en tu web' };
-  if (e.widget.contenido.includes('sesion') && !e.config.sesion) return { ok: false, error: 'Elige la clase antes de aplicarlo.' };
+  if (e.widget.contenido.includes('sesion') && !e.config.sesion) return { ok: false, error: 'Elegí la clase antes de aplicarlo.' };
   return { ok: true, pedido: { widget: e.widget.id, config: e.config, esperado } };
 }
 

@@ -61,7 +61,7 @@ export function AnadirAWallet({ slug }: { slug: string }) {
       data-testid="anadir-a-wallet"
       style={{ width: '100%', height: 'var(--h-control-lg)', borderRadius: 12, border: 'none', background: '#000', color: '#fff', fontSize: 'var(--t-body)', fontWeight: 700 }}
     >
-      {preparando ? 'Preparando tu pase…' : 'Añadir a Apple Wallet'}
+      {preparando ? 'Preparando tu pase…' : 'Agregar a Apple Wallet'}
     </button>
   );
 }

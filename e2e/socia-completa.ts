@@ -210,7 +210,7 @@ export async function sembrarSociaCompleta(page: Page, o: OpcionesSocia = {}): P
     studioId: STUDIO_ID,
     imagenUrl: `https://cdn.example.com/descubre-${i}.jpg`,
     titulo: ['Nuevas clases', 'Bienestar fuera del estudio', 'Tu progreso importa'][i % 3],
-    texto: ['Reformer los martes', 'Rutinas para casa', 'Mira tus semanas'][i % 3],
+    texto: ['Reformer los martes', 'Rutinas para casa', 'Mirá tus semanas'][i % 3],
     linkTipo: i % 3 === 1 ? 'externo' : 'interno',
     linkValor: i % 3 === 0 ? '/reservar' : i % 3 === 1 ? 'https://estudio.example/blog' : 'javascript:alert(1)',
     ubicacion: ['home'],

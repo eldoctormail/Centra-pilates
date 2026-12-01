@@ -18,7 +18,7 @@ test('se pinta entero con los datos de la clase y lleva a «Hoy» de la app del 
   assert.ok(p, 'sin plantilla para INSTRUCTOR');
   const datos = { clase: 'Pilates Mat', cuando: 'jueves 18 sep, 10:00', sala: ' en Sala Mat', slug: 'pilates-boutique', sesionId: 's-1' };
   assert.equal(render(p.title, datos), 'Te piden cubrir una clase');
-  assert.equal(render(p.body, datos), 'Pilates Mat el jueves 18 sep, 10:00 en Sala Mat. ¿Puedes cubrirla?');
+  assert.equal(render(p.body, datos), 'Pilates Mat el jueves 18 sep, 10:00 en Sala Mat. ¿Podés cubrirla?');
   assert.equal(p.deepLink?.(datos), '/portal/pilates-boutique/equipo');
 });
 

@@ -116,23 +116,23 @@ test.describe('Student PWA · la hoja de reserva, sacada de la ficha', () => {
 
   test('tras un rechazo, «Volver a la clase» cierra la hoja y deja en la ficha', async ({ page }) => {
     const m = await montar(page, { conBono: true });
-    await m.responder({ error: 'Ya tienes una clase a esa hora', codigo: 'conflicto-horario' }, 409);
+    await m.responder({ error: 'Ya tenés una clase a esa hora', codigo: 'conflicto-horario' }, 409);
     await abrirYConfirmar(page);
-    await expect(page.getByText('Ya tienes una clase a esa hora')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Ya tenés una clase a esa hora')).toBeVisible({ timeout: 30_000 });
     expect(m.reservas.length, 'la reserva no llegó a pedirse').toBeGreaterThan(0);
     await expect(page.getByRole('button', { name: 'Volver al horario' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Volver a la clase' }).click();
     await expect(page).toHaveURL(new RegExp(`/reservar/${SESION_ID}$`));
-    await expect(page.getByText('Ya tienes una clase a esa hora')).not.toBeInViewport();
+    await expect(page.getByText('Ya tenés una clase a esa hora')).not.toBeInViewport();
   });
 
-  test('la lista de espera: sin coste al apuntarse, y sin prometer que ella confirma nada', async ({ page }) => {
+  test('la lista de espera: sin coste al anotarse, y sin prometer que ella confirma nada', async ({ page }) => {
     await montar(page, { conBono: true, llena: true });
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /lista de espera/i }).first().click({ timeout: 45_000 });
     const hoja = page.locator('[role="dialog"]').last();
-    await expect(hoja).toContainText('Sin coste al apuntarte. Si se libera un lugar, te avisamos; al entrar cuenta como una reserva normal.');
-    expect(await hoja.innerText()).not.toContain('tú confirmas');
+    await expect(hoja).toContainText('Sin coste al anotarte. Si se libera un lugar, te avisamos; al entrar cuenta como una reserva normal.');
+    expect(await hoja.innerText()).not.toContain('vos confirmás');
   });
 
   test('si la clase empieza con la hoja abierta, ya no se puede confirmar', async ({ page }) => {

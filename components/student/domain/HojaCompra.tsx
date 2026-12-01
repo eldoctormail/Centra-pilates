@@ -120,7 +120,7 @@ export function HojaCompra({ textosLegales,
     if (r.tipo === 'entregada') { setEstado({ fase: 'hecho', compra: r.compra }); return; }
     if (r.tipo === 'dos-pasos' && onSegundoPaso) { onSegundoPaso(); return; }
     if (r.tipo === 'sesion' || r.tipo === 'dos-pasos') {
-      setEstado({ fase: 'error', mensaje: 'Tu sesión ha caducado. Vuelve a entrar: tu pago está hecho y no se pierde.', sesionCaducada: true });
+      setEstado({ fase: 'error', mensaje: 'Tu sesión ha caducado. Volvé a entrar: tu pago está hecho y no se pierde.', sesionCaducada: true });
       return;
     }
     setEstado({ fase: 'tarda' });
@@ -178,7 +178,7 @@ export function HojaCompra({ textosLegales,
       if (codigo.trim() && !r.codigoAplicado) {
         // El motivo del servidor (misma regla que el cobro): «ya ha caducado» le dice
         // qué pasa; «ya no se puede aplicar» la dejaba probando otra vez.
-        setCodigoDicho({ ok: false, texto: `${r.motivoCodigo ?? 'Ese código ya no se puede aplicar'}. Pagas el precio normal.` });
+        setCodigoDicho({ ok: false, texto: `${r.motivoCodigo ?? 'Ese código ya no se puede aplicar'}. Pagás el precio normal.` });
       }
       return;
     }
@@ -262,8 +262,8 @@ export function HojaCompra({ textosLegales,
         {sinCobro ? (
           <>
             <p className="t-meta" style={{ margin: '10px 0 0', lineHeight: 1.55 }}>
-              Este estudio todavía no tiene los pagos activados, así que no se puede comprar desde aquí.
-              Escríbeles y te lo resuelven en un momento.
+              Este estudio todavía no tiene los pagos activados, así que no se puede comprar desde acá.
+              Escribiles y te lo resuelven en un momento.
             </p>
             <Button variant="secondary" full onClick={onCerrar} style={{ marginTop: 14 }}>Entendido</Button>
           </>
@@ -276,14 +276,14 @@ export function HojaCompra({ textosLegales,
                 desaparece el `setState` dentro de un efecto que el compilador
                 de React rechaza, con razón. */}
             <p className="t-small t-dim" style={{ marginTop: 'var(--s-3)' }}>
-              {mercadoPago ? 'Vas a pagar en Mercado Pago y después vuelves aquí.' : 'El cobro lo hace el estudio a través de Stripe.'}
+              {mercadoPago ? 'Vas a pagar en Mercado Pago y después volvés acá.' : 'El cobro lo hace el estudio a través de Stripe.'}
             </p>
 
             {/* ── Código de descuento ─────────────────────────────────────
                 El campo no promete nada por sí solo: quien dice si vale, y
                 cuánto, es el servidor. */}
             <div style={{ marginTop: 'var(--s-4)' }}>
-              <p className="t-label" style={{ marginBottom: 'var(--s-2)' }}>¿Tienes un código?</p>
+              <p className="t-label" style={{ marginBottom: 'var(--s-2)' }}>¿Tenés un código?</p>
               <div className="row" style={{ ['--gap' as string]: 'var(--s-2)' }}>
                 <input
                   className="input"
@@ -368,7 +368,7 @@ export function HojaCompra({ textosLegales,
           <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '12px 0 4px' }}>
             <span aria-hidden style={{ display: 'inline-block', width: 22, height: 22, borderRadius: 'var(--radius-round)', border: '2px solid var(--border-strong)', borderTopColor: 'var(--accent)', animation: 'apSpin .7s linear infinite' }} />
             <h3 className="t-title" style={{ marginTop: 12 }}>Pago recibido. Activando {loQueCompra}…</h3>
-            <p className="t-meta" style={{ marginTop: 6 }}>Tarda unos segundos; no tienes que hacer nada.</p>
+            <p className="t-meta" style={{ marginTop: 6 }}>Tarda unos segundos; no tenés que hacer nada.</p>
           </div>
         ) : estado.fase === 'tarda' ? (
           // Sin ✓ y sin prometer minutos: si el aviso de Stripe se pierde, el
@@ -376,7 +376,7 @@ export function HojaCompra({ textosLegales,
           <div role="status" style={{ padding: '8px 0 4px' }}>
             <h3 className="t-title">El pago está hecho</h3>
             <p className="t-meta" style={{ marginTop: 6, lineHeight: 1.55 }}>
-              Pero {loQueCompra} tarda más de lo normal en aparecer. Te avisamos en cuanto esté; si en un rato no lo ves, escribe al estudio. No vuelvas a pagar.
+              Pero {loQueCompra} tarda más de lo normal en aparecer. Te avisamos en cuanto esté; si en un rato no lo ves, escribí al estudio. No vuelvas a pagar.
             </p>
             <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
               {enlaceEstudio && (

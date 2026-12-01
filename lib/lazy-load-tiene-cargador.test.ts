@@ -94,7 +94,7 @@ test('toda tabla marcada «lazy-load» tiene quien la cargue después', () => {
   // nada es justo como vuelve a colarse el fallo siguiente.
   const yaResueltas = HUERFANAS_CONOCIDAS.filter(t => tieneLecturaViva(t));
   assert.deepEqual(yaResueltas, [],
-    'Estas ya tienen cargador: quítalas de HUERFANAS_CONOCIDAS para que la lista siga significando algo.');
+    'Estas ya tienen cargador: quitalas de HUERFANAS_CONOCIDAS para que la lista siga significando algo.');
 
   const huerfanas = claves
     .map(aNombreDeTabla)

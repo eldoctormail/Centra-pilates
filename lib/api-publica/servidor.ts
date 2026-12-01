@@ -325,7 +325,7 @@ export async function conApiPublica(
     const limite = await rateLimit(`api-v1:${idCredencial}`, { max: opts.limitePorMinuto ?? LIMITE_POR_MINUTO, windowSeconds: ventana });
     if (limite.allowed) return null;
     auditar(quien, 429);
-    const r = error(429, 'rate_limited', 'Demasiadas peticiones con esta credencial. Espera y reintenta.', requestId);
+    const r = error(429, 'rate_limited', 'Demasiadas peticiones con esta credencial. Esperá y reintentá.', requestId);
     return responder({ ...r, headers: { 'Retry-After': String(retryAfterSeconds(limite.resetAt, ventana)) } });
   };
 
@@ -398,7 +398,7 @@ async function reservarIdempotencia(admin: SupabaseClient, idem: Idem, requestId
   if (!errInsert) return null;
   // Si no se puede comprobar, no se ejecuta: hacerlo podría duplicar justo lo
   // que la clave existe para evitar.
-  const noComprobable = () => error(503, 'server_error', 'No se ha podido comprobar la Idempotency-Key. Reintenta con la misma clave.', requestId);
+  const noComprobable = () => error(503, 'server_error', 'No se ha podido comprobar la Idempotency-Key. Reintentá con la misma clave.', requestId);
   if (errInsert.code !== '23505') {
     Sentry.captureException(new Error(`api_idempotencia insert: ${errInsert.message}`), { tags: { area: 'api-publica' } });
     return noComprobable();
@@ -412,10 +412,10 @@ async function reservarIdempotencia(admin: SupabaseClient, idem: Idem, requestId
   const d = decidirConClaveUsada(fila as FilaIdempotencia, idem.huella, new Date());
   if (d.tipo === 'repetir') return { status: d.status, body: d.cuerpo, headers: { 'Idempotent-Replayed': 'true' } };
   if (d.tipo === 'conflicto') {
-    return error(422, 'idempotency_conflict', 'Esta Idempotency-Key ya se usó con otra petición (otra ruta u otro cuerpo). Usa una clave nueva.', requestId);
+    return error(422, 'idempotency_conflict', 'Esta Idempotency-Key ya se usó con otra petición (otra ruta u otro cuerpo). Usá una clave nueva.', requestId);
   }
   const enCurso = () => ({
-    ...error(409, 'request_in_progress', 'Una petición con esta Idempotency-Key sigue en marcha. Reintenta en un momento.', requestId),
+    ...error(409, 'request_in_progress', 'Una petición con esta Idempotency-Key sigue en marcha. Reintentá en un momento.', requestId),
     headers: { 'Retry-After': '1' },
   });
   if (d.tipo === 'en_curso') return enCurso();

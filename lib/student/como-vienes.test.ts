@@ -123,7 +123,7 @@ test('en lista de espera, llena con lista o aún sin abrir: dice con qué vendr�
   assert.equal(vista({ disp: 'completa', bonos: [bono()] })!.caso, 'bono');
 });
 
-test('el estudio exige plan y aquí no se vende (PIDE_BONO_EN_ESTUDIO): con sus palabras, nunca la nota de la hoja', () => {
+test('el estudio exige plan y acá no se vende (PIDE_BONO_EN_ESTUDIO): con sus palabras, nunca la nota de la hoja', () => {
   const sinOnline = { caso: 'PIDE_BONO_EN_ESTUDIO' as const, motivo: 'sin-pagos-online' as const };
   const sinNada = vista({ clase: { ...clase, sinPrecioSuelto: true }, sinBono: sinOnline })!;
   assert.deepEqual([sinNada.titulo, sinNada.detalle, sinNada.tono], ['Esta clase necesita bono', 'Se consigue en recepción', 'bloqueo']);
@@ -149,7 +149,7 @@ test('guardia: ningún texto repite las frases de la hoja (saldrían dos veces y
   ];
   for (const v of casos) {
     const texto = `${v?.titulo ?? ''} ${v?.detalle ?? ''}`.toLowerCase();
-    assert.doesNotMatch(texto, /no pagas nada hoy/);
+    assert.doesNotMatch(texto, /no pagás nada hoy/);
     assert.doesNotMatch(texto, /tu bono no incluye este tipo de clase/);
     assert.doesNotMatch(texto, /reservas sin pagar nada ahora/);
     // Ninguna nota entera de la hoja (`notaSinBono`) cabe dentro de la tarjeta.

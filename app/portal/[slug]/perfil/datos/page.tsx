@@ -79,7 +79,7 @@ export default function DatosPage() {
     setEmailAviso({
       ok: true,
       texto: r.pendiente
-        ? `Te hemos mandado un enlace a ${destino}. Ábrelo para confirmar el cambio; hasta entonces entras con el de ahora.`
+        ? `Te hemos mandado un enlace a ${destino}. Abrilo para confirmar el cambio; hasta entonces entrás con el de ahora.`
         : 'Email actualizado ✓',
     });
   };
@@ -105,9 +105,9 @@ export default function DatosPage() {
     // apellidos y teléfono en blanco y borra los que ya tenía. La validación de
     // nombre tapaba el caso extremo, pero no este: escribir el nombre y guardar
     // antes de que llegue el payload.
-    if (!socia) { toast('Espera un momento: aún estamos cargando tus datos.'); return; }
+    if (!socia) { toast('Esperá un momento: aún estamos cargando tus datos.'); return; }
     const e: Record<string, string> = {};
-    if (!f.nombre.trim()) e.nombre = 'Escribe tu nombre';
+    if (!f.nombre.trim()) e.nombre = 'Escribí tu nombre';
     // Objetivo mensual (I-1): vacio = sin objetivo (se guarda null). El CHECK
     // del servidor (1-60) es la cerradura real; esto es solo para no mandar
     // una peticion que el servidor va a rechazar seguro.
@@ -134,8 +134,8 @@ export default function DatosPage() {
     <StudentShell>
       <PageHeader titulo="Datos personales" back />
       <div className="px" style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14, maxWidth: 520 }}>
-        {estadoCarga === 'error' && <ErrorState cuerpo="No hemos podido cargar tus datos. Vuelve a intentarlo." onRetry={reintentar} />}
-        {estadoCarga === 'offline' && <OfflineState cuerpo="Necesitas conexión para ver y editar tus datos." />}
+        {estadoCarga === 'error' && <ErrorState cuerpo="No hemos podido cargar tus datos. Volvé a intentarlo." onRetry={reintentar} />}
+        {estadoCarga === 'offline' && <OfflineState cuerpo="Necesitás conexión para ver y editar tus datos." />}
         {/* La foto. Antes no había forma de poner ninguna: el avatar era
             siempre las iniciales.
             ⚠️ Y aquí vivía una CUARTA regla de iniciales, que no daba lo mismo
@@ -174,8 +174,8 @@ export default function DatosPage() {
           value={emailNuevo}
           onChange={(e) => { setEmailNuevo(e.target.value); setEmailAviso(null); }}
           hint={emailCambiado
-            ? 'Te mandaremos un enlace para confirmarlo. Hasta entonces entras con el de ahora.'
-            : 'Es el mismo con el que entras.'}
+            ? 'Te mandaremos un enlace para confirmarlo. Hasta entonces entrás con el de ahora.'
+            : 'Es el mismo con el que entrás.'}
           autoComplete="email"
         />
         {emailCambiado && (
@@ -207,7 +207,7 @@ export default function DatosPage() {
           value={f.objetivoClasesMes}
           onChange={(e) => setF({ ...f, objetivoClasesMes: e.target.value })}
           error={err.objetivoClasesMes}
-          hint={err.objetivoClasesMes ? undefined : 'Cuántas clases quieres hacer este mes. Déjalo vacío si no quieres marcarte una meta.'}
+          hint={err.objetivoClasesMes ? undefined : 'Cuántas clases querés hacer este mes. Dejalo vacío si no querés marcarte una meta.'}
         />
         {/* Sin campo de dirección: el formulario del paquete pide nombre,
             apellidos, email y teléfono, y añadir campos es rediseñar. El

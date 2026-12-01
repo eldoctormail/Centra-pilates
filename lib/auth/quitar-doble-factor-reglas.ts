@@ -44,7 +44,7 @@ export function motivoNoQuitar(c: CuentaParaQuitar): MotivoNoQuitar | null {
   return null;
 }
 
-const FUERA_DE_ALCANCE = 'Su cuenta no se puede gestionar desde tu estudio, así que no se la puedes quitar desde aquí. Si ha perdido el acceso, que escriba a soporte de Centra.';
+const FUERA_DE_ALCANCE = 'Su cuenta no se puede gestionar desde tu estudio, así que no se la podés quitar desde acá. Si ha perdido el acceso, que escriba a soporte de Centra.';
 
 export const MENSAJE_NO_QUITAR: Record<MotivoNoQuitar, string> = {
   sin_cuenta: 'Todavía no ha creado su cuenta en la app.',

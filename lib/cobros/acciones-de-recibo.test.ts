@@ -63,12 +63,12 @@ test('cobrado con la tarjeta del datáfono (sin Stripe): las dos devoluciones, q
   assert.deepEqual(ids(accionesDeRecibo(r({ estado: 'COBRADO', metodoCobro: 'TARJETA', fechaCobro: '2026-10-01' }), CTX)), ['LE_HE_DEVUELTO_EL_DINERO', 'EL_BANCO_LO_DEVOLVIO']);
 });
 
-test('cobrado por Stripe: se devuelve desde su ficha (por Stripe), nunca anotándolo aquí', () => {
+test('cobrado por Stripe: se devuelve desde su ficha (por Stripe), nunca anotándolo acá', () => {
   const stripe = r({ estado: 'COBRADO', metodoCobro: 'TARJETA', stripePaymentIntentId: 'pi_1', fechaCobro: '2026-10-01' });
   assert.deepEqual(ids(accionesDeRecibo(stripe, CTX)), ['DEVOLVER_DESDE_SU_FICHA']);
 });
 
-test('una venta de la caja (`rec-pos-…`): nada desde aquí, se devuelve desde la caja', () => {
+test('una venta de la caja (`rec-pos-…`): nada desde acá, se devuelve desde la caja', () => {
   assert.deepEqual(ids(accionesDeRecibo(r({ id: 'rec-pos-v1', estado: 'COBRADO', metodoCobro: 'EFECTIVO', fechaCobro: '2026-10-01' }), CTX)), []);
 });
 

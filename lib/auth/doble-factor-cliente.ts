@@ -80,7 +80,7 @@ export async function recordarEsteDispositivo(): Promise<boolean> {
 
 export type { EnvioCorreo } from '@/lib/auth/doble-factor-acciones';
 
-const SIN_SESION = 'Tu sesión ha caducado. Vuelve a entrar.';
+const SIN_SESION = 'Tu sesión ha caducado. Volvé a entrar.';
 
 export async function enviarCodigoPorCorreo(reenviar: boolean): Promise<EnvioCorreo> {
   const token = await tokenActual();

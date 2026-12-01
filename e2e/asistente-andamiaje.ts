@@ -11,7 +11,7 @@ export const STUDIO_ID = 'studio-test';
 export const UID = 'auth-e2e-duena';
 export const CONVERSACION = '4f1d2c3b-7a8e-4b9c-9d0e-1f2a3b4c5d6e';
 /** Un literal que solo está en components/asistente/vista-chat.tsx. */
-export const HUELLA_DEL_CHAT = 'Centra consulta tus datos y crea clases, salas, eventos y citas si tú confirmas.';
+export const HUELLA_DEL_CHAT = 'Centra consulta tus datos y crea clases, salas, eventos y citas si vos confirmás.';
 
 export const json = (r: Route, b: unknown, s = 200) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(b) });
 export const ndjson = (eventos: unknown[]) => eventos.map(e => JSON.stringify(e)).join('\n') + '\n';
@@ -33,13 +33,13 @@ export const RESPUESTA = [
     tipo: 'metricas', titulo: 'Mañana, miércoles 7 de octubre',
     metricas: [
       { etiqueta: 'Clases', valor: '5', tipo: 'n', href: '/calendario' },
-      { etiqueta: 'Clientes apuntados', valor: '30', tipo: 'n', comparacion: { texto: '+4', tono: 'sube', frente: 'el miércoles pasado' } },
+      { etiqueta: 'Clientes anotados', valor: '30', tipo: 'n', comparacion: { texto: '+4', tono: 'sube', frente: 'el miércoles pasado' } },
       { etiqueta: 'Huecos libres', valor: '12', tipo: 'n' },
       { etiqueta: 'Cobrado este mes', valor: '4.215,00 €', tipo: 'eur', href: '/cobros', comparacion: { texto: '+12 %', tono: 'sube', frente: 'septiembre' } },
     ],
   } },
   { t: 'bloque', id: 'tu_1-1', bloque: { tipo: 'clases', titulo: 'Clases del miércoles 7 de octubre', href: '/calendario', total: 5, clases: CLASES } },
-  ...['Mañana tienes 5 clases con 30 clientes apuntados. ', 'La que pide atención es la de las 19:00 con [EQUIPO_1]: ', 'está llena y tiene 3 en espera. ', 'A la de las 18:00 le falta instructora.'].map(delta => ({ t: 'texto', delta })),
+  ...['Mañana tenés 5 clases con 30 clientes anotados. ', 'La que pide atención es la de las 19:00 con [EQUIPO_1]: ', 'está llena y tiene 3 en espera. ', 'A la de las 18:00 le falta instructora.'].map(delta => ({ t: 'texto', delta })),
   { t: 'fin', unidades: 1, disponibles: 181, motivo: 'OK' },
 ];
 
@@ -110,14 +110,14 @@ export const SEGUNDA = [
     { reciboId: 'r2', alumna: 'ALUMNA_2', importe: '79,00 €', situacion: 'POR_COBRAR', vence: 'lunes 5 de octubre' },
     { reciboId: 'r3', alumna: 'ALUMNA_3', importe: '79,00 €', situacion: 'EN_CURSO', vence: 'martes 6 de octubre' },
   ] } },
-  ...['Tienes 168,00 € pendientes de cobro entre 2 clientes. ', 'El que más urge es el de [ALUMNA_1]: **89,00 €** impagados desde el jueves 1 de octubre. ', 'El de [ALUMNA_3] ya está en el banco y todavía no es deuda.'].map(delta => ({ t: 'texto', delta })),
+  ...['Tenés 168,00 € pendientes de cobro entre 2 clientes. ', 'El que más urge es el de [ALUMNA_1]: **89,00 €** impagados desde el jueves 1 de octubre. ', 'El de [ALUMNA_3] ya está en el banco y todavía no es deuda.'].map(delta => ({ t: 'texto', delta })),
   { t: 'fin', unidades: 1, disponibles: 180, motivo: 'OK' },
 ];
 
 export const LISTA = [
   { id: CONVERSACION, titulo: '¿Qué clases hay mañana?', ultimaEn: new Date().toISOString() },
   { id: '0b0c0d0e-1111-4222-8333-944445555666', titulo: '¿Quién lleva más de 30 días sin venir?', ultimaEn: new Date().toISOString() },
-  { id: '1b0c0d0e-1111-4222-8333-944445555666', titulo: 'Hazme un resumen del estudio', ultimaEn: new Date(Date.now() - 86_400_000).toISOString() },
+  { id: '1b0c0d0e-1111-4222-8333-944445555666', titulo: 'Haceme un resumen del estudio', ultimaEn: new Date(Date.now() - 86_400_000).toISOString() },
   { id: '2b0c0d0e-1111-4222-8333-944445555666', titulo: '¿Qué bonos caducan esta semana?', ultimaEn: new Date(Date.now() - 3 * 86_400_000).toISOString() },
   { id: '3b0c0d0e-1111-4222-8333-944445555666', titulo: 'Quiero hacer un taller: ¿qué día me conviene?', ultimaEn: new Date(Date.now() - 12 * 86_400_000).toISOString() },
   { id: '4b0c0d0e-1111-4222-8333-944445555666', titulo: '¿Cuánto cobré con Laura Martín el mes pasado?', ultimaEn: new Date(Date.now() - 40 * 86_400_000).toISOString() },
@@ -130,24 +130,24 @@ const EN_15_MIN = () => new Date(Date.now() + 15 * 60_000).toISOString();
 
 export const PROPUESTAS = {
   CREAR_CLASE: {
-    texto: 'Propongo un Reformer el miércoles 7 de octubre, de 18:00 a 18:55, en Sala Grande con [EQUIPO_1], con 8 lugares. Pulsa Confirmar para crearlo.',
+    texto: 'Propongo un Reformer el miércoles 7 de octubre, de 18:00 a 18:55, en Sala Grande con [EQUIPO_1], con 8 lugares. Tocá Confirmar para crearlo.',
     titulo: 'Crear una clase', href: '/calendario', ver: 'Ver en Calendario',
     lineas: [['Clase', 'Reformer'], ['Día', 'miércoles 7 de octubre'], ['Hora', '18:00–18:55'], ['Sala', 'Sala Grande'], ['Instructora', '[EQUIPO_1]'], ['Lugares', '8']],
     avisos: [], efecto: null,
   },
   CREAR_SALA: {
-    texto: 'Propongo una sala nueva, Terraza, con 6 lugares. Pulsa Confirmar para crearla.',
+    texto: 'Propongo una sala nueva, Terraza, con 6 lugares. Tocá Confirmar para crearla.',
     titulo: 'Crear una sala', href: '/configuracion?tab=estudio&abrir=salas', ver: 'Ver en Configuración',
     lineas: [['Sala', 'Terraza'], ['Aforo', '6 lugares']], avisos: [], efecto: null,
   },
   CREAR_EVENTO: {
-    texto: 'Propongo publicar el taller de respiración el sábado 10 de octubre a las 11:00, con 12 lugares. Pulsa Confirmar para publicarlo.',
+    texto: 'Propongo publicar el taller de respiración el sábado 10 de octubre a las 11:00, con 12 lugares. Tocá Confirmar para publicarlo.',
     titulo: 'Publicar un evento', href: '/comunidad', ver: 'Ver en Comunidad',
     lineas: [['Anuncio', 'Taller de respiración con Marta'], ['Día', 'sábado 10 de octubre'], ['Hora', '11:00'], ['Lugar', 'Terraza'], ['Lugares', '12']],
     avisos: [], efecto: 'Se publica en la Comunidad de la app y se avisa a todos los clientes con una notificación.',
   },
   CREAR_CITA: {
-    texto: 'Propongo una valoración de [ALUMNA_1] con [EQUIPO_1] el jueves 8 de octubre de 10:00 a 11:00. Pulsa Confirmar para crearla.',
+    texto: 'Propongo una valoración de [ALUMNA_1] con [EQUIPO_1] el jueves 8 de octubre de 10:00 a 11:00. Tocá Confirmar para crearla.',
     titulo: 'Crear una cita', href: '/citas', ver: 'Ver en Citas',
     lineas: [['Cliente', '[ALUMNA_1]'], ['Con', '[EQUIPO_1]'], ['Tipo', 'Valoración'], ['Día', 'jueves 8 de octubre'], ['Hora', '10:00–11:00']],
     avisos: ['La cita se crea sin precio ni cobro.'], efecto: null,
@@ -205,7 +205,7 @@ export async function conAcciones(page: Page, o: {
 }
 
 /** Abre el chat y pide algo: la propuesta llega como tarjeta dentro de la respuesta. */
-export async function pedirAlAsistente(page: Page, texto = 'Crea una clase de Reformer el miércoles a las 18:00') {
+export async function pedirAlAsistente(page: Page, texto = 'Creá una clase de Reformer el miércoles a las 18:00') {
   await ir(page, 'asistente');
   await expect(chat(page).getByText(/¿En qué te ayudo hoy/)).toBeVisible({ timeout: 60_000 });
   await campoChat(page).fill(texto);

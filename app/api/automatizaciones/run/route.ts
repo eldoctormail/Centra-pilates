@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
   // antes era `puedeMoverDinero`, que dejaba pasar a recepción.
   if (!puedeGestionarAutomatizaciones(sesion.rol)) {
     return NextResponse.json(
-      { error: 'No tienes permiso para ejecutar automatizaciones.' },
+      { error: 'No tenés permiso para ejecutar automatizaciones.' },
       { status: 403 },
     );
   }
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
   const apiKey = process.env.RESEND_API_KEY;
   const resend = apiKey && !apiKey.startsWith('re_XXXX') ? new Resend(apiKey) : null;
   if (!resend) {
-    return NextResponse.json({ error: 'Resend no configurado. Añade RESEND_API_KEY.' }, { status: 503 });
+    return NextResponse.json({ error: 'Resend no configurado. Agregá RESEND_API_KEY.' }, { status: 503 });
   }
 
   const nowISO = new Date().toISOString();
@@ -196,6 +196,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ dry, logs });
   } catch (err) {
-    return errorInterno('automatizaciones/run:POST', err, 'No se han podido ejecutar las automatizaciones. Inténtalo de nuevo.');
+    return errorInterno('automatizaciones/run:POST', err, 'No se han podido ejecutar las automatizaciones. Intentalo de nuevo.');
   }
 }

@@ -69,7 +69,7 @@ test('la foto del tipo de clase gana a la de su familia', () => {
   assert.equal(imagenDeClase({ fotoUrl: 'https://cdn/x.jpg', nombre: 'Yoga' }), 'https://cdn/x.jpg');
 });
 
-test('sin foto propia, la clase coge la de su familia', () => {
+test('sin foto propia, la clase toma la de su familia', () => {
   assert.equal(imagenDeClase({ fotoUrl: null, nombre: 'Reformer' }), IMAGENES_CLASE.reformer);
   assert.equal(imagenDeClase({ fotoUrl: '', nombre: 'Yoga suave' }), IMAGENES_CLASE.yoga);
   assert.equal(imagenDeClase({ nombre: 'Clase abierta' }), IMAGENES_CLASE.generica);

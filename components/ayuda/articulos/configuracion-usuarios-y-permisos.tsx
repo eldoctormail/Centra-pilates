@@ -11,7 +11,7 @@ export default function Contenido() {
     <>
       <p>
         Quién tiene acceso a tu panel y con qué rol se gestiona desde Equipo, no dentro de Configuración — ahí
-        invitas y eliminas a personas, y les asignas su rol.
+        invitás y eliminás a personas, y les asignás su rol.
       </p>
 
       <AyudaCaptura
@@ -27,11 +27,11 @@ export default function Contenido() {
 
       <p>
         <strong>Dar de baja</strong> a una persona (menú de su tarjeta) la saca del equipo y le quita el acceso a partir de
-        ese momento. Sus clases pasadas y sus datos se quedan, y puedes reactivarla cuando quieras. Sus clases futuras no
+        ese momento. Sus clases pasadas y sus datos se quedan, y podés reactivarla cuando quieras. Sus clases futuras no
         se cancelan: quedan marcadas para que decidas a quién pasarlas.
       </p>
       <p>
-        Si la persona quiere que sus datos personales desaparezcan de tu estudio (o tú lo prefieres),{' '}
+        Si la persona quiere que sus datos personales desaparezcan de tu estudio (o vos lo preferís),{' '}
         <strong>solo la propietaria</strong> puede usar «Eliminar definitivamente» en el menú de alguien que <strong>ya está
         de baja</strong>. Se borran su nombre, email, teléfono, foto y cuenta de acceso (si no la usa en otro sitio), su
         disponibilidad, sus ausencias y motivos de baja. Lo que la ley obliga a guardar —sus jornadas, las clases que dio y
@@ -40,7 +40,7 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Eliminar definitivamente <strong>no se puede deshacer</strong>. Si solo quieres que no aparezca en el equipo, déjala
+        Eliminar definitivamente <strong>no se puede deshacer</strong>. Si solo querés que no aparezca en el equipo, dejala
         de baja.
       </AyudaResultado>
     </>

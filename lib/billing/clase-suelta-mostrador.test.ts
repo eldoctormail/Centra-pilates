@@ -112,7 +112,7 @@ test('si la suscripción es de otro cliente, no se toca', async () => {
 test('si no se puede crear el recibo, la clase suelta no se queda regalada', async () => {
   const { admin, tablas } = adminFalso({}, { insert: { recibos: '42501' } });
   const r = await prepararVentaClaseSuelta(admin, VENTA);
-  assert.deepEqual(r, { ok: false, status: 500, error: 'No se ha podido apuntar la clase suelta. Inténtalo otra vez.', queda: 'nada' });
+  assert.deepEqual(r, { ok: false, status: 500, error: 'No se ha podido anotar la clase suelta. Intentalo otra vez.', queda: 'nada' });
   assert.equal(tablas.suscripciones[0].estado, 'CANCELADA');
   assert.equal(tablas.suscripciones[0].sesiones_restantes, 0);
 });
@@ -214,7 +214,7 @@ test('qué se le dice a recepción según lo que dejó la venta que sobraba', ()
   assert.equal(quedaTrasAnular('sin-deshacer'), 'revisar', 'la clase suelta puede seguir viva: nunca «borra el recibo»');
 });
 
-test('si una suscripción creada AQUÍ sobra por un recibo ajeno y no se puede cancelar, se manda a revisar', async () => {
+test('si una suscripción creada ACÁ sobra por un recibo ajeno y no se puede cancelar, se manda a revisar', async () => {
   const { admin, tablas } = adminFalso({
     recibos: [{ id: 'rec-suelta-res-1', studio_id: 'st', socio_id: 'soc-1', importe: 20, estado: 'PENDIENTE' }],
   }, { update: { suscripciones: 1 } });

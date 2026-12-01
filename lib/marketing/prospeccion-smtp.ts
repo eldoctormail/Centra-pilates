@@ -73,7 +73,7 @@ function buzonRespuesta(): string {
  * consumidoras. Sobre-construirlo aquí no protegería a nadie más.
  */
 export function pieDeBaja(): string {
-  return `\n\n—\nMarcos Roca · Centra · tentare.app\nSi prefieres que no vuelva a escribirte, responde "BAJA" a este correo y no recibirás nada más.`;
+  return `\n\n—\nMarcos Roca · Centra · tentare.app\nSi preferís que no vuelva a escribirte, responde "BAJA" a este correo y no recibirás nada más.`;
 }
 
 function aHtml(cuerpo: string): string {

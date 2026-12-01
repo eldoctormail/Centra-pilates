@@ -15,7 +15,7 @@ export function RejillaDeSala() {
   return (
     <PanelClaro
       titulo="Una sala no es un número de aforo"
-      nota="La capacidad de una clase se calcula al vuelo: aforo de la sala menos las máquinas averiadas que solapan esa sesión. Una avería sin fecha de arreglo sigue descontando hasta que la cierras."
+      nota="La capacidad de una clase se calcula al vuelo: aforo de la sala menos las máquinas averiadas que solapan esa sesión. Una avería sin fecha de arreglo sigue descontando hasta que la cerrás."
     >
       <div style={{ display: 'flex', gap: 'clamp(18px,3vw,34px)', flexWrap: 'wrap', alignItems: 'center' }}>
         <div>

@@ -725,7 +725,7 @@ function TabAnalitica() {
       </section>
 
       <section className="rounded-2xl border border-border bg-muted/30 px-4 py-3.5">
-        <p className="text-[12.5px] font-bold text-foreground">Lo que aquí no se puede saber (todavía)</p>
+        <p className="text-[12.5px] font-bold text-foreground">Lo que acá no se puede saber (todavía)</p>
         <ul className="mt-1.5 text-[12.5px] text-muted-foreground leading-relaxed list-disc pl-4">
           <li><strong>Conversión perfil→contratación:</strong> una solicitud aceptada no implica que el estudio haya llegado a contratar a la profesional, solo que se reveló el contacto.</li>
           <li><strong>Uso de mensajería y &quot;cerca de mí&quot;:</strong> no se guarda un evento por cada mensaje enviado ni por cada búsqueda con geolocalización.</li>

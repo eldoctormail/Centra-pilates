@@ -89,6 +89,6 @@ export async function GET(req: NextRequest) {
       ...(sedes ? { sedes } : {}),
     }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {
-    return errorInterno('public/app/app-estudio:GET', err, 'No se ha podido abrir la app. Inténtalo de nuevo.');
+    return errorInterno('public/app/app-estudio:GET', err, 'No se ha podido abrir la app. Intentalo de nuevo.');
   }
 }

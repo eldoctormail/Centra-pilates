@@ -111,16 +111,16 @@ function VistaMiWeb({ datos: base, acciones, network, showToast, slug, widgets, 
                 <Publicado titulo="Tu página de reservas" tono={datos.pagina ? (datos.pagina.oculta ? 'aviso' : 'ok') : 'neutro'}>
                   {pasos.find(p => p.id === 'quien-la-ve')!.estado}
                 </Publicado>
-                <Publicado titulo="Lo que tienes en tu web" tono={pendiente ? 'aviso' : 'neutro'} data-testid="mi-web-pendiente">
+                <Publicado titulo="Lo que tenés en tu web" tono={pendiente ? 'aviso' : 'neutro'} data-testid="mi-web-pendiente">
                   {pendiente ? (
                     <>
                       <span className="block [overflow-wrap:anywhere]">{pendiente}</span>
                       <Link href={widgetsHref} className="mt-1.5 inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-[13px] font-semibold text-background">Revisar y publicar en mi web</Link>
                     </>
-                  ) : widgets && widgets.nombres.length > 0 ? 'Al día: no hay nada sin publicar' : 'Aún no has puesto nada'}
+                  ) : widgets && widgets.nombres.length > 0 ? 'Al día: no hay nada sin publicar' : 'Aún no pusiste nada'}
                 </Publicado>
                 <Publicado titulo="Centra Network" tono={network.on ? 'ok' : 'neutro'}>
-                  {network.on === null ? 'Mirando…' : network.on ? 'Apareces' : 'No apareces'}
+                  {network.on === null ? 'Mirando…' : network.on ? 'Aparecés' : 'No aparecés'}
                 </Publicado>
               </div>
               <p className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">
@@ -145,14 +145,14 @@ function VistaMiWeb({ datos: base, acciones, network, showToast, slug, widgets, 
             <section aria-labelledby="mi-web-resultados" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <div className="min-w-0 max-w-xl">
                 <h3 id="mi-web-resultados" className="text-[15px] font-semibold text-foreground">Cómo le va a tu página</h3>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground text-pretty">Visitas y reservas que te llegan desde tu web y tus enlaces. No es un paso: míralo cuando quieras.</p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground text-pretty">Visitas y reservas que te llegan desde tu web y tus enlaces. No es un paso: miralo cuando quieras.</p>
               </div>
               <Link href={`${widgetsHref}&vista=resultados`} className={BOTON}>Ver resultados<ChevronRight size={15} aria-hidden /></Link>
             </section>
           )}
 
           <section aria-labelledby="mi-web-otra-cosa" className="rounded-2xl border border-dashed border-border p-5">
-            <h3 id="mi-web-otra-cosa" className="text-[15px] font-semibold text-foreground">¿Buscas otra cosa?</h3>
+            <h3 id="mi-web-otra-cosa" className="text-[15px] font-semibold text-foreground">¿Buscás otra cosa?</h3>
             <p className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground text-pretty">
               El <strong className="font-semibold text-foreground">enlace y el QR de la app de tus clientes</strong> están en{' '}
               <Link href="/configuracion/apariencia?paso=instalar" className="font-medium text-foreground underline underline-offset-2 hover:no-underline">Mi app → Compártela</Link>.

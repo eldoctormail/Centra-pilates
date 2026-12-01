@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   const r = await usuarioConToken(req);
   if (!r) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (nivelAutenticacion(r.token) !== 'aal2' || factoresVerificados(r.user.factors) === 0) {
-    return NextResponse.json({ error: 'Escribe primero el código de tu app.' }, { status: 403 });
+    return NextResponse.json({ error: 'Escribí primero el código de tu app.' }, { status: 403 });
   }
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });

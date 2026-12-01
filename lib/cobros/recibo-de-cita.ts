@@ -92,7 +92,7 @@ export function decidirReciboPrevioDeCita(
   if (centimos(previo.importe) !== centimos(esperado.importe) || previo.socioId !== esperado.socioId) {
     return {
       tipo: 'revisar',
-      error: `Esta ${que} ya tiene un recibo con otro importe u otro cliente. Revísalo en «Quién me debe» antes de cobrarla.`,
+      error: `Esta ${que} ya tiene un recibo con otro importe u otro cliente. Revisalo en «Quién me debe» antes de cobrarla.`,
     };
   }
   switch (situacionRecibo(previo)) {
@@ -103,11 +103,11 @@ export function decidirReciboPrevioDeCita(
     case 'EN_CURSO':
       return {
         tipo: 'revisar',
-        error: `Esta ${que} ya tiene un recibo con un cobro en curso (banco o tarjeta). Espera a que se resuelva y revísalo en «Quién me debe».`,
+        error: `Esta ${que} ya tiene un recibo con un cobro en curso (banco o tarjeta). Esperá a que se resuelva y revisalo en «Quién me debe».`,
       };
     case 'REEMBOLSADO':
       return { tipo: 'revisar', error: `A esta ${que} ya se le devolvió el dinero. Revisa su recibo en «Quién me debe» antes de volver a cobrarla.` };
     case 'ANULADO':
-      return { tipo: 'revisar', error: `El recibo de esta ${que} está anulado. Revísalo en «Quién me debe» antes de volver a cobrarla.` };
+      return { tipo: 'revisar', error: `El recibo de esta ${que} está anulado. Revisalo en «Quién me debe» antes de volver a cobrarla.` };
   }
 }

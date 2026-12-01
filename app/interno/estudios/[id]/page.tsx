@@ -94,7 +94,7 @@ export default function FichaEstudioInterno({ params }: { params: Promise<{ id: 
             {f.prueba.conSuscripcionStripe ? textoSuscripcion(f.prueba.estado) : `Sin suscripción de Stripe (${textoSuscripcion(f.prueba.estado)})`}
           </Dato>
           <Dato etiqueta="Cliente en Stripe">{f.pagos.tieneClienteStripe ? 'Sí' : 'No'}</Dato>
-          <Dato etiqueta="Cobra a sus socias (Connect)">{f.pagos.cobraConStripeConnect ? 'Sí' : 'No'}</Dato>
+          <Dato etiqueta="Cobrá a sus socias (Connect)">{f.pagos.cobraConStripeConnect ? 'Sí' : 'No'}</Dato>
           {/* 37ª pasada de auditoría: una sede de cadena factura con el
               cliente de Stripe de LA CADENA, no el suyo propio — sin este
               aviso, "Cliente en Stripe: Sí" con el enlace apuntando a un

@@ -49,16 +49,16 @@ export async function POST(req: NextRequest) {
   if (!usuario) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const perfil = await propioPerfil(admin, usuario.userId);
-  if (!perfil) return errorPeticion('Crea tu perfil antes de pedir una referencia.', 404);
+  if (!perfil) return errorPeticion('Creá tu perfil antes de pedir una referencia.', 404);
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return errorPeticion('Petición inválida.');
 
   const nombreReferente = String(body.nombreReferente ?? '').trim();
-  if (!nombreReferente) return errorPeticion('Indica el nombre del referente.');
+  if (!nombreReferente) return errorPeticion('Indicá el nombre del referente.');
 
   const emailReferente = String(body.emailReferente ?? '').trim().toLowerCase();
-  if (!emailReferente || !emailReferente.includes('@')) return errorPeticion('Indica un email válido.');
+  if (!emailReferente || !emailReferente.includes('@')) return errorPeticion('Indicá un email válido.');
 
   const relacion = body.relacion == null || body.relacion === '' ? null : String(body.relacion).trim();
 

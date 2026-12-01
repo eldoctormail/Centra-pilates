@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (sesion.rol !== 'PROPIETARIO') {
-    return NextResponse.json({ error: 'Solo la propietaria puede publicar la primera clase desde aquí.' }, { status: 403 });
+    return NextResponse.json({ error: 'Solo la propietaria puede publicar la primera clase desde acá.' }, { status: 403 });
   }
 
   const limitado = await enforceRateLimit(req, 'alta-primera-clase', { max: 12, windowSeconds: 600 }, sesion.studioId);
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
   const cuerpo = await req.json().catch(() => null) as { intentoId?: unknown; form?: unknown } | null;
   const intentoId = typeof cuerpo?.intentoId === 'string' && INTENTO.test(cuerpo.intentoId) ? cuerpo.intentoId : null;
   const form = leerFormPrimeraClase(cuerpo?.form);
-  if (!intentoId || !form) return NextResponse.json({ error: 'Faltan datos de la clase. Recarga la página y vuelve a intentarlo.' }, { status: 400 });
+  if (!intentoId || !form) return NextResponse.json({ error: 'Faltan datos de la clase. Recargá la página y volvé a intentarlo.' }, { status: 400 });
 
   const ahora = new Date();
   const planificado = planificarPrimeraClase(form, ahora);
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
     const { data, error } = await admin.auth.admin.getUserById(sesion.userId);
     if (error) {
       console.error('[alta:primera-clase:cuenta]', error.message);
-      return NextResponse.json({ error: 'No hemos podido leer tu cuenta. Vuelve a intentarlo en un momento.' }, { status: 500 });
+      return NextResponse.json({ error: 'No hemos podido leer tu cuenta. Volvé a intentarlo en un momento.' }, { status: 500 });
     }
     const nombre = typeof data.user?.user_metadata?.nombre === 'string' ? data.user.user_metadata.nombre.trim() : '';
     instructor = { propia: true, auth_user_id: sesion.userId, nombre, email: data.user?.email ?? sesion.email ?? null };
@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
       if (res.ok) {
         await apuntarPaso(admin, studioId, 'correo_recibir_reservas', { creadoEn: fila!.creado_en as string });
       } else if (!res.skipped && !res.permanente) {
-        Sentry.captureMessage('[alta] no salió «Ya puedes recibir reservas»', { level: 'warning', tags: { area: 'alta', error: res.error } });
+        Sentry.captureMessage('[alta] no salió «Ya podés recibir reservas»', { level: 'warning', tags: { area: 'alta', error: res.error } });
       }
     });
   }

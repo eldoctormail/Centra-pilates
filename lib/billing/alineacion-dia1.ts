@@ -151,7 +151,7 @@ export function planificarAlineacion(e: EntradaAlineacion): PlanAlineacion | nul
   return {
     ...base, tipo: 'cobrar', importe: pr.importe,
     concepto,
-    frase: `Paga ${eurTxt(pr.importe)} (${pr.diasRestantes} de ${pr.diasDelMes} días de ${pr.mes}) y ${desde}.`,
+    frase: `Pagá ${eurTxt(pr.importe)} (${pr.diasRestantes} de ${pr.diasDelMes} días de ${pr.mes}) y ${desde}.`,
   };
 }
 
@@ -273,7 +273,7 @@ export function vistaPreviaAlineacion(cuotas: readonly CuotaParaVistaPrevia[], h
   const ejemplo = ej
     ? `Un cliente con cuota de ${eurTxt(ej.importeCompleto)} que renueva el ${fechaLarga(ej.fechaRenovacion)}. `
       + `Opción A: paga ${eurTxt(ej.importeCompleto)} ese día y no vuelve a pagar hasta el ${fechaLarga(masDias(finDelMesDe(ej.primerCobroCompleto), 1))}; `
-      + `tú regalas ${eurTxt(ej.valorProporcional)} (${ej.diasRestantes} días). `
+      + `vos regalás ${eurTxt(ej.valorProporcional)} (${ej.diasRestantes} días). `
       + `Opción B: paga ${eurTxt(ej.valorProporcional)} ese día (${ej.diasRestantes} de ${ej.diasDelMes} días) y ${eurTxt(ej.importeCompleto)} el ${fechaLarga(ej.primerCobroCompleto)}.`
     : '';
   const v = { alumnas: filas.length, totalCobraB, totalRegalaA, totalCortesiaB, hoy: hoyISO, diasMinimos };
@@ -346,7 +346,7 @@ export function validarCambioModo(e: {
   if (e.modo === 'ENTERA') return { ok: true };
   if (!e.dia1Activo) return { ok: false, status: 409, codigo: 'DIA_1_APAGADO', error: 'Primero guarda «Todas el día 1 de cada mes».' };
   if (typeof e.huella !== 'string' || !e.huella || e.huella !== e.huellaActual) {
-    return { ok: false, status: 409, codigo: 'LISTA_CAMBIADA', error: 'La lista de clientes ha cambiado desde que la viste (otro día, otra cuota o otro ajuste). Revísala otra vez antes de activar.' };
+    return { ok: false, status: 409, codigo: 'LISTA_CAMBIADA', error: 'La lista de clientes ha cambiado desde que la viste (otro día, otra cuota o otro ajuste). Revisala otra vez antes de activar.' };
   }
   return { ok: true };
 }

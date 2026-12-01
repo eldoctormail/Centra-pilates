@@ -22,7 +22,7 @@ const articulo: Articulo = {
   respuesta:
     'Cómo ser instructora de pilates en España, en corto: formarte, sumar horas de práctica y cumplir lo que pida tu comunidad. No hay un título estatal obligatorio. Existe una cualificación oficial, «Instrucción en el método pilates» (AFD805_3), de 510 horas, pero hoy ningún certificado profesional ni ciclo de FP la otorga. Lo habitual es una formación privada de suelo, reformer o completa, con examen, un seguro de responsabilidad civil y empezar en un estudio o como autónoma.',
   entradilla:
-    'Para dar clases de pilates no hay una sola puerta: una cualificación oficial que todavía no se obtiene con ningún certificado ni ciclo de FP, escuelas privadas con programas muy distintos y leyes del deporte que cambian de una comunidad a otra. Aquí tienes cómo ser instructora de pilates paso a paso, con las horas y los precios que publica cada escuela y cómo conseguir tus primeras clases.',
+    'Para dar clases de pilates no hay una sola puerta: una cualificación oficial que todavía no se obtiene con ningún certificado ni ciclo de FP, escuelas privadas con programas muy distintos y leyes del deporte que cambian de una comunidad a otra. Acá tenés cómo ser instructora de pilates paso a paso, con las horas y los precios que publica cada escuela y cómo conseguir tus primeras clases.',
   secciones: [
     {
       id: 'como-ser-instructora-de-pilates-paso-a-paso',
@@ -32,18 +32,18 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             {
-              titulo: 'Prueba el método como alumna',
+              titulo: 'Probá el método como alumna',
               texto:
                 'Antes de pagar una formación, haz clases. Balanced Body, por ejemplo, recomienda haber hecho al menos 10 sesiones de suelo antes de empezar su curso de suelo.',
             },
             {
-              titulo: 'Decide por dónde empezar: suelo, reformer o formación completa',
+              titulo: 'Decidí por dónde empezar: suelo, reformer o formación completa',
               texto: 'Es la decisión que más cambia el precio y la duración; la vemos más abajo.',
             },
             {
-              titulo: 'Escoge escuela y formato',
+              titulo: 'Escogé escuela y formato',
               texto:
-                'Presencial, semipresencial u online en directo. Mira cuántas horas son con profesora delante, no solo el total.',
+                'Presencial, semipresencial u online en directo. Mirá cuántas horas son con profesora delante, no solo el total.',
             },
             {
               titulo: 'Suma horas de práctica y aprueba el examen',
@@ -51,7 +51,7 @@ const articulo: Articulo = {
                 'Todas las escuelas que revisamos piden práctica fuera de clase y un examen final.',
             },
             {
-              titulo: 'Comprueba qué pide tu comunidad',
+              titulo: 'Comprobá qué pide tu comunidad',
               texto:
                 'Si tiene ley de profesiones del deporte, puede exigirte una titulación o una habilitación para trabajar.',
             },
@@ -60,7 +60,7 @@ const articulo: Articulo = {
               texto: 'Antes de la primera clase, trabajes contratada o por tu cuenta.',
             },
             {
-              titulo: 'Busca tus primeras clases y hazte visible',
+              titulo: 'Buscá tus primeras clases y hacete visible',
               texto: 'En estudios, portales de empleo, por tu cuenta y en directorios de instructoras.',
             },
           ],
@@ -74,7 +74,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Desde 2023 existe una cualificación profesional oficial para el pilates: **«Instrucción en el método pilates», código AFD805_3, nivel 3**, creada por el Real Decreto 546/2023 y actualizada por el Real Decreto 1021/2024. Describe lo que tiene que saber hacer una instructora: programar, instruir y dinamizar sesiones del método para distintos tipos de practicantes, con una práctica segura.',
+            'Desde 2023 existe una cualificación profesional oficial para el pilates: **«Instrucción en el método pilates», código AFD805_3, nivel 3**, creada por el Real Decreto 546/2023 y actualizada por el Real Decreto 1021/2024. Describí lo que tiene que saber hacer una instructora: programar, instruir y dinamizar sesiones del método para distintos tipos de practicantes, con una práctica segura.',
         },
         {
           t: 'tabla',
@@ -101,9 +101,9 @@ const articulo: Articulo = {
         },
         {
           t: 'nota',
-          titulo: 'Si ya das clases o tienes formación',
+          titulo: 'Si ya das clases o tenés formación',
           texto:
-            'Puedes pedir que te reconozcan estas competencias sin volver a estudiar, con el procedimiento de acreditación de tu comunidad. Para el nivel 3 piden tener 20 años y 3 años de experiencia (2.000 horas) en los últimos 15, o 300 horas de formación en los últimos 10. El INCUAL ya ha publicado la guía de evidencias de esta cualificación: pregunta en tu comunidad si su procedimiento la incluye.',
+            'Podés pedir que te reconozcan estas competencias sin volver a estudiar, con el procedimiento de acreditación de tu comunidad. Para el nivel 3 piden tener 20 años y 3 años de experiencia (2.000 horas) en los últimos 15, o 300 horas de formación en los últimos 10. El INCUAL ya ha publicado la guía de evidencias de esta cualificación: pregunta en tu comunidad si su procedimiento la incluye.',
         },
       ],
     },
@@ -119,7 +119,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un ejemplo: en la Comunidad de Madrid, quien ejerce una profesión del deporte presenta una comunicación previa antes de empezar, y desde diciembre de 2024 ya no se puede pedir la habilitación por experiencia; las comunicaciones sin la titulación exigida se rechazan. El resumen, en [requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates); tu caso, confírmalo con la dirección general de deportes de tu comunidad.',
+            'Un ejemplo: en la Comunidad de Madrid, quien ejerce una profesión del deporte presenta una comunicación previa antes de empezar, y desde diciembre de 2024 ya no se puede pedir la habilitación por experiencia; las comunicaciones sin la titulación exigida se rechazan. El resumen, en [requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates); tu caso, confirmalo con la dirección general de deportes de tu comunidad.',
         },
       ],
     },
@@ -145,12 +145,12 @@ const articulo: Articulo = {
             ['Balanced Body', 'Mat, Reformer, Mat & Reformer y Comprehensive', 'Suelo; reformer; los dos; todos los aparatos', '134, 214, 332 y 520 h, práctica incluida', 'Lo fija cada escuela'],
           ],
           nota:
-            'Fuente: web oficial de cada escuela, consultada el 25-sep-2026 (enlaces en las fuentes). Horas y precios tal como los publican; cada escuela las cuenta a su manera, así que compáralas con cuidado. STOTT PILATES, BASI y Balanced Body publican sus programas en inglés y dejan el precio al centro que imparte el curso.',
+            'Fuente: web oficial de cada escuela, consultada el 25-sep-2026 (enlaces en las fuentes). Horas y precios tal como los publican; cada escuela las cuenta a su manera, así que comparalas con cuidado. STOTT PILATES, BASI y Balanced Body publican sus programas en inglés y dejan el precio al centro que imparte el curso.',
         },
         {
           t: 'p',
           texto:
-            'En España, Polestar convoca sus cursos desde su web española, Merrithew lista un centro asociado en Madrid para STOTT PILATES, BASI imparte cursos en Marbella y Balanced Body forma a través de escuelas asociadas. Antes de apuntarte, pregunta cuántas horas son presenciales, dónde harás las prácticas, si el examen va incluido y en qué idioma está el material.',
+            'En España, Polestar convoca sus cursos desde su web española, Merrithew lista un centro asociado en Madrid para STOTT PILATES, BASI imparte cursos en Marbella y Balanced Body forma a través de escuelas asociadas. Antes de anotarte, pregunta cuántas horas son presenciales, dónde harás las prácticas, si el examen va incluido y en qué idioma está el material.',
         },
       ],
     },
@@ -161,7 +161,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'De las cuatro escuelas, solo Polestar publica el precio en su web española: 1.030 € + IVA (1.246,30 € en total) su curso de suelo online y 3.100 € + IVA (3.751 €) el integral de suelo y máquinas en pago único, o 3.390 € + IVA si lo fraccionas. En STOTT PILATES, BASI y Balanced Body, el precio lo pone el centro que imparte el curso: pídelo por escrito y con IVA.',
+            'De las cuatro escuelas, solo Polestar publica el precio en su web española: 1.030 € + IVA (1.246,30 € en total) su curso de suelo online y 3.100 € + IVA (3.751 €) el integral de suelo y máquinas en pago único, o 3.390 € + IVA si lo fraccionas. En STOTT PILATES, BASI y Balanced Body, el precio lo pone el centro que imparte el curso: pedilo por escrito y con IVA.',
         },
         { t: 'p', texto: 'Al comparar, suma lo que no siempre va en el precio:' },
         {
@@ -170,7 +170,7 @@ const articulo: Articulo = {
             '**El examen.** Todas las escuelas que revisamos terminan con uno: pregunta si va incluido.',
             '**El material.** STOTT PILATES pide un manual obligatorio para su curso de reformer.',
             '**Las horas de práctica.** BASI deja hacerlas en su estudio sede o en otro estudio con permiso, y avisa de que puede haber que pagar.',
-            '**Un reformer.** Si haces online el curso de reformer de Balanced Body, tienes que tener uno a mano durante todo el programa.',
+            '**Un reformer.** Si hacés online el curso de reformer de Balanced Body, tenés que tener uno a mano durante todo el programa.',
             '**Desplazamientos**, si la parte presencial no es en tu ciudad.',
           ],
         },
@@ -208,20 +208,20 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**En estudios y gimnasios.** Lleva tu CV a los de tu zona y ofrécete también para sustituciones: te dan horas de clase y te dan a conocer. Lo que se paga, contratada o por horas, y cuándo una factura esconde un contrato laboral, lo tienes en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
+            '**En estudios y gimnasios.** Lleva tu CV a los de tu zona y ofrecete también para sustituciones: te dan horas de clase y te dan a conocer. Lo que se paga, contratada o por horas, y cuándo una factura esconde un contrato laboral, lo tenés en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
             '**En portales de empleo.** JobToday tiene una sección de ofertas de pilates y Talent.com agrupa las de instructora de pilates por ciudad.',
-            '**Por tu cuenta.** Como autónoma puedes dar clases a varios estudios, a particulares a domicilio u online.',
+            '**Por tu cuenta.** Como autónoma podés dar clases a varios estudios, a particulares a domicilio u online.',
           ],
         },
         {
           t: 'p',
           texto:
-            '**Si trabajas como autónoma**, date de alta en Hacienda con el modelo 036 antes de empezar (para la Agencia Tributaria, la actividad empieza con la primera compra, cobro o pago) y en el régimen de autónomos de la Seguridad Social, nunca más de 60 días antes. La profesora que enseña de forma personal e independiente va al **grupo 826 de la sección segunda del IAE**, «Personal docente de enseñanzas diversas», según la consulta V2661-14 de la Dirección General de Tributos, que resolvió el caso de una profesora de pilates; si montas un estudio con local y equipo, pasas al epígrafe 967.2 y a [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates). Qué IVA llevan tus facturas depende de a quién factures: lo explicamos en [IVA en las clases de pilates](/recursos/iva-clases-de-pilates).',
+            '**Si trabajás como autónoma**, date de alta en Hacienda con el modelo 036 antes de empezar (para la Agencia Tributaria, la actividad empieza con la primera compra, cobro o pago) y en el régimen de autónomos de la Seguridad Social, nunca más de 60 días antes. La profesora que enseña de forma personal e independiente va al **grupo 826 de la sección segunda del IAE**, «Personal docente de enseñanzas diversas», según la consulta V2661-14 de la Dirección General de Tributos, que resolvió el caso de una profesora de pilates; si montás un estudio con local y equipo, pasás al epígrafe 967.2 y a [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates). Qué IVA llevan tus facturas depende de a quién factures: lo explicamos en [IVA en las clases de pilates](/recursos/iva-clases-de-pilates).',
         },
         {
           t: 'p',
           texto:
-            '**Contrata un seguro de responsabilidad civil** antes de la primera clase. Según el Consejo COLEF, 13 comunidades obligan por ley a las profesionales del deporte a tenerlo; aunque en la tuya no lo fuera, una lesión en clase la pagarías tú. Si das clases a domicilio o al aire libre, comprueba que la póliza lo cubre.',
+            '**Contrata un seguro de responsabilidad civil** antes de la primera clase. Según el Consejo COLEF, 13 comunidades obligan por ley a las profesionales del deporte a tenerlo; aunque en la tuya no lo fuera, una lesión en clase la pagarías vos. Si das clases a domicilio o al aire libre, comprobá que la póliza lo cubre.',
         },
       ],
     },
@@ -232,14 +232,14 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Cuando un estudio necesita cubrir una baja o abrir un horario nuevo, busca rápido y cerca. Pónselo fácil:',
+            'Cuando un estudio necesita cubrir una baja o abrir un horario nuevo, buscá rápido y cerca. Ponéselo fácil:',
         },
         {
           t: 'lista',
           items: [
-            'Di qué formación tienes (suelo, reformer u otros aparatos), con qué escuela y cuántas horas.',
-            'Indica tu zona y tu disponibilidad, también para sustituciones.',
-            'Ten a mano tu seguro y, si tu comunidad lo pide, tu titulación o habilitación.',
+            'Di qué formación tenés (suelo, reformer u otros aparatos), con qué escuela y cuántas horas.',
+            'Indicá tu zona y tu disponibilidad, también para sustituciones.',
+            'Tené a mano tu seguro y, si tu comunidad lo pide, tu titulación o habilitación.',
           ],
         },
       ],
@@ -252,7 +252,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Hay un certificado de profesionalidad de pilates?',
-      a: 'No. Existe la cualificación oficial AFD805_3, pero hoy ningún certificado profesional ni título de FP la incluye. Si ya tienes experiencia o formación, pregunta en tu comunidad por la acreditación de competencias.',
+      a: 'No. Existe la cualificación oficial AFD805_3, pero hoy ningún certificado profesional ni título de FP la incluye. Si ya tenés experiencia o formación, pregunta en tu comunidad por la acreditación de competencias.',
     },
     {
       q: '¿Cuánto cuesta la formación de pilates?',
@@ -260,7 +260,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Puedo hacer el curso de instructora de pilates online?',
-      a: 'En parte. Polestar da su curso de suelo online en directo, BASI tiene un formato con la teoría online y el repertorio en el estudio, y Balanced Body permite el de reformer online si tienes acceso a un reformer durante todo el curso.',
+      a: 'En parte. Polestar da su curso de suelo online en directo, BASI tiene un formato con la teoría online y el repertorio en el estudio, y Balanced Body permite el de reformer online si tenés acceso a un reformer durante todo el curso.',
     },
     {
       q: '¿Es mejor empezar por suelo o por reformer?',
@@ -313,10 +313,10 @@ const articulo: Articulo = {
     '/recursos/cubrir-baja-instructora',
   ],
   cta: {
-    titulo: 'Y si algún día abres tu propio estudio',
+    titulo: 'Y si algún día abrís tu propio estudio',
     texto:
       'Muchas instructoras acaban montando el suyo. Antes de dar el paso, repasa licencias, seguro, local y lo que vas a necesitar para empezar.',
-    enlace: { href: '/recursos/requisitos-para-abrir-un-estudio-de-pilates', texto: 'Qué necesitas para abrir tu estudio →' },
+    enlace: { href: '/recursos/requisitos-para-abrir-un-estudio-de-pilates', texto: 'Qué necesitás para abrir tu estudio →' },
   },
   revision: [
     'Comprobar antes de publicar que sigue sin existir certificado profesional ni título de FP para AFD805_3 (buscador de TodoFP y Repertorio Nacional de Certificados Profesionales, edición del 13-abr-2026, revisados el 25-sep-2026).',

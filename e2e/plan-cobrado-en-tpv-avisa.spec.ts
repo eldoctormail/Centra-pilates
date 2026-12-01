@@ -94,7 +94,7 @@ async function elegirCuota(page: Page) {
   await page.getByRole('dialog').getByRole('button', { name: /Cuota mensual 2x/ }).click();
 }
 
-test('la cuota ya cobrada en el TPV: avisa, y «Asignar la venta» asigna SIN dar de alta otra vez', async ({ page }) => {
+test('la cuota ya cobrada en el TPV: avisá, y «Asignar la venta» asigna SIN dar de alta otra vez', async ({ page }) => {
   const cuenta = await montar(page, [VENTA_31]);
   await elegirCuota(page);
 

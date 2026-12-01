@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
   // socias y el único que el consentimiento guardado cubre.
   if (!whatsapp && !resend) {
     return NextResponse.json(
-      { error: 'No hay ningún canal disponible: conecta tu WhatsApp Business en Configuración → Integraciones' },
+      { error: 'No hay ningún canal disponible: conectá tu WhatsApp Business en Configuración → Integraciones' },
       { status: 503 },
     );
   }
@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
     ? new Set(body.socioIds.filter((x): x is string => typeof x === 'string'))
     : null;
   if (seleccion && seleccion.size === 0) {
-    return NextResponse.json({ error: 'No has seleccionado a nadie' }, { status: 400 });
+    return NextResponse.json({ error: 'No seleccionaste a nadie' }, { status: 400 });
   }
 
   try {
@@ -173,7 +173,7 @@ export async function POST(req: NextRequest) {
     // Centra hasta que se liberan. Sin poder leerlas, no se avisa a nadie.
     const { data: apartadas, error: errApartadas } = await admin.rpc('plazas_apartadas', { p_sesion_id: sesionId });
     if (errApartadas) {
-      return NextResponse.json({ error: 'No se ha podido comprobar el hueco de esta clase. Inténtalo de nuevo.' }, { status: 503 });
+      return NextResponse.json({ error: 'No se ha podido comprobar el hueco de esta clase. Intentalo de nuevo.' }, { status: 503 });
     }
     const apartadasN = typeof apartadas === 'number' ? apartadas : 0;
     const aforoParaAvisar = typeof aforoEfectivo === 'number' ? Math.max(0, aforoEfectivo - apartadasN) : null;
@@ -289,7 +289,7 @@ export async function POST(req: NextRequest) {
 
     const nombreEstudio = studioRow?.nombre ?? 'el estudio';
     const textoAviso = (nombre: string) =>
-      `¡Hola ${nombre}! Se ha quedado un hueco en ${nombreClase} el ${fecha} a las ${hora} en ${nombreEstudio}. Resérvalo aquí: ${enlace}`;
+      `¡Hola ${nombre}! Se ha quedado un hueco en ${nombreClase} el ${fecha} a las ${hora} en ${nombreEstudio}. Reservalo acá: ${enlace}`;
     const emailProvider = resend ? resendEmailProvider(resend) : null;
 
     let enviados = 0;
@@ -417,6 +417,6 @@ export async function POST(req: NextRequest) {
       saltadasPorExcepcion,
     });
   } catch (err) {
-    return errorInterno('marketing/hueco/avisar:POST', err, 'No se pudo avisar a las candidatas. Inténtalo de nuevo más tarde.');
+    return errorInterno('marketing/hueco/avisar:POST', err, 'No se pudo avisar a las candidatas. Intentalo de nuevo más tarde.');
   }
 }

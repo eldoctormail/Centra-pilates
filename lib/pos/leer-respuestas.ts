@@ -34,7 +34,7 @@ const numeroONull = (v: unknown): number | null => (esNumero(v) ? v : null);
 function frase(faltan: string[]): string {
   const lista = faltan.length === 1 ? faltan[0]
     : `${faltan.slice(0, -1).join(', ')} ni ${faltan[faltan.length - 1]}`;
-  return `La respuesta del servidor ha llegado incompleta: no trae ${lista}. Esta lectura no cobra ni cambia nada, y lo que ya hayas hecho sigue hecho: vuelve a cargar para verlo.`;
+  return `La respuesta del servidor ha llegado incompleta: no trae ${lista}. Esta lectura no cobra ni cambia nada, y lo que ya hayas hecho sigue hecho: volvé a cargar para verlo.`;
 }
 
 function leerProducto(v: unknown): ProductoPOSCatalogo | null {

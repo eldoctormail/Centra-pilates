@@ -58,13 +58,13 @@ export async function devolverEnSumup(admin: SupabaseClient, p: {
   soloApuntar?: boolean;
 }): Promise<DevolucionSumup> {
   const ref = leerReferenciaSumup(p.referencia);
-  if (!ref) return { ok: false, status: 409, error: 'No encontramos el cobro de SumUp de esta venta. Revísalo en la app de SumUp.' };
+  if (!ref) return { ok: false, status: 409, error: 'No encontramos el cobro de SumUp de esta venta. Revisalo en la app de SumUp.' };
 
   const cuenta = await cuentaSumupDelEstudio(p.studioId);
   if (!cuenta.ok) {
     return {
       ok: false, status: 409,
-      error: 'La cuenta de SumUp del estudio no está conectada (o hay que volver a conectarla), así que no se puede devolver desde aquí. Hazlo desde la app de SumUp. No se ha apuntado nada.',
+      error: 'La cuenta de SumUp del estudio no está conectada (o hay que volver a conectarla), así que no se puede devolver desde acá. Hacelo desde la app de SumUp. No se ha anotado nada.',
     };
   }
   const { cliente, merchantCode } = cuenta;
@@ -72,12 +72,12 @@ export async function devolverEnSumup(admin: SupabaseClient, p: {
   const candado = `sumup-devol:${p.ventaId}:${p.devueltoLibro}`;
   const reclamo = await reclamarOperacion(admin, candado, 'sumup.devolucion', EXPIRA_CANDADO_SEGUNDOS);
   if (reclamo.estado === 'error') {
-    return { ok: false, status: 503, error: 'No hemos podido comprobar si hay otra devolución en marcha. No se ha devuelto nada: inténtalo en un momento.' };
+    return { ok: false, status: 503, error: 'No hemos podido comprobar si hay otra devolución en marcha. No se ha devuelto nada: intentalo en un momento.' };
   }
   if (reclamo.estado === 'ocupada') {
     return {
       ok: false, status: 409,
-      error: 'Ya hay una devolución de esta venta en marcha, y puede que el dinero ya haya salido. No la devuelvas desde la app de SumUp: espera unos minutos y vuelve a abrirla.',
+      error: 'Ya hay una devolución de esta venta en marcha, y puede que el dinero ya haya salido. No la devuelvas desde la app de SumUp: esperá unos minutos y volvé a abrirla.',
     };
   }
   const soltar = async (r: { status: number; error: string; codigo?: string }) => {
@@ -90,25 +90,25 @@ export async function devolverEnSumup(admin: SupabaseClient, p: {
     t = await cliente.buscarTransaccion(merchantCode, ref.clientTransactionId);
   } catch (err) {
     console.error('[sumup:devolucion:leer]', err instanceof Error ? err.message : err);
-    return soltar({ status: 502, error: 'SumUp no responde ahora mismo. No se ha devuelto nada: inténtalo en un momento.' });
+    return soltar({ status: 502, error: 'SumUp no responde ahora mismo. No se ha devuelto nada: intentalo en un momento.' });
   }
-  if (!t) return soltar({ status: 409, error: 'SumUp no encuentra este cobro. Revísalo en la app de SumUp.' });
+  if (!t) return soltar({ status: 409, error: 'SumUp no encuentra este cobro. Revisalo en la app de SumUp.' });
   if (t.currency !== 'EUR' || (t.status !== 'SUCCESSFUL' && t.status !== 'REFUNDED')) {
-    return soltar({ status: 409, error: 'Este cobro no se puede devolver en SumUp en su estado actual. Revísalo en la app de SumUp.' });
+    return soltar({ status: 409, error: 'Este cobro no se puede devolver en SumUp en su estado actual. Revisalo en la app de SumUp.' });
   }
   if (tieneContracargo(t)) {
-    return soltar({ status: 409, error: 'Este cobro tiene una reclamación del banco (contracargo) en SumUp: no se devuelve desde aquí. Revísalo en la app de SumUp.' });
+    return soltar({ status: 409, error: 'Este cobro tiene una reclamación del banco (contracargo) en SumUp: no se devuelve desde acá. Revisalo en la app de SumUp.' });
   }
   if (centimosSinPropina(t) !== p.totalVenta) {
     Sentry.captureMessage('[pos/sumup] la transacción no cuadra con el total de la venta', {
       level: 'warning', tags: { area: 'cobros', proveedor: 'sumup' },
       extra: { studioId: p.studioId, ventaId: p.ventaId, cobrado: centimosSinPropina(t), totalVenta: p.totalVenta },
     });
-    return soltar({ status: 409, error: 'El cobro de SumUp no coincide con el total de esta venta. Revísalo en la app de SumUp.' });
+    return soltar({ status: 409, error: 'El cobro de SumUp no coincide con el total de esta venta. Revisalo en la app de SumUp.' });
   }
   const devueltoSumup = centimosDevueltosSumup(t);
   if (devueltoSumup === null) {
-    return soltar({ status: 502, error: 'SumUp no nos dice cuánto lleva devuelto este cobro, así que no devolvemos nada a ciegas. Inténtalo en un momento.' });
+    return soltar({ status: 502, error: 'SumUp no nos dice cuánto lleva devuelto este cobro, así que no devolvemos nada a ciegas. Intentalo en un momento.' });
   }
 
   const decision = decidirDevolucionSumup({
@@ -120,11 +120,11 @@ export async function devolverEnSumup(admin: SupabaseClient, p: {
     if (reclamo.previa || p.soloApuntar) return { ok: true, transaccionId: t.id, yaEstaba: true, candado };
     return soltar({
       status: 409, codigo: CODIGO_SUMUP_YA_DEVUELTO,
-      error: `En SumUp ya constan devueltos ${euros(p.pedido)} de esta venta que aquí no están apuntados (¿se devolvió desde la app de SumUp?). Si es esta misma devolución, apúntala sin devolver nada más.`,
+      error: `En SumUp ya constan devueltos ${euros(p.pedido)} de esta venta que acá no están anotados (¿se devolvió desde la app de SumUp?). Si es esta misma devolución, anotala sin devolver nada más.`,
     });
   }
   if (p.soloApuntar) {
-    return soltar({ status: 409, error: 'Lo devuelto en SumUp ya no coincide con esta devolución. Vuelve a abrir la venta.' });
+    return soltar({ status: 409, error: 'Lo devuelto en SumUp ya no coincide con esta devolución. Volvé a abrir la venta.' });
   }
   if (decision.tipo === 'no') {
     if (decision.motivo === 'excede') return soltar({ status: 409, error: 'Esa devolución supera lo que queda por devolver de este cobro en SumUp.' });
@@ -134,7 +134,7 @@ export async function devolverEnSumup(admin: SupabaseClient, p: {
     });
     return soltar({
       status: 409,
-      error: `En SumUp esta venta tiene devueltos ${euros(devueltoSumup)} y aquí constan ${euros(p.devueltoLibro)}. Desde aquí solo se puede apuntar una devolución que coincida exactamente con lo devuelto allí: revísalo en la app de SumUp antes de devolver nada más.`,
+      error: `En SumUp esta venta tiene devueltos ${euros(devueltoSumup)} y acá constan ${euros(p.devueltoLibro)}. Desde acá solo se puede anotar una devolución que coincida exactamente con lo devuelto allí: revisalo en la app de SumUp antes de devolver nada más.`,
     });
   }
 
@@ -147,10 +147,10 @@ export async function devolverEnSumup(admin: SupabaseClient, p: {
       return soltar({ status: 409, error: 'La cuenta de SumUp del estudio hay que volver a conectarla. No se ha devuelto nada.' });
     }
     if (err instanceof ErrorSumup && err.status === 403) {
-      return soltar({ status: 409, error: 'Tu cuenta de SumUp no deja hacer devoluciones desde fuera de su app. Hazla desde la app de SumUp. No se ha devuelto nada.' });
+      return soltar({ status: 409, error: 'Tu cuenta de SumUp no deja hacer devoluciones desde fuera de su app. Hacela desde la app de SumUp. No se ha devuelto nada.' });
     }
     if (err instanceof ErrorSumup && err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429) {
-      return soltar({ status: 409, error: 'SumUp no deja devolver este cobro ahora (puede que aún no esté liquidado). No se ha devuelto nada: inténtalo más tarde o desde la app de SumUp.' });
+      return soltar({ status: 409, error: 'SumUp no deja devolver este cobro ahora (puede que aún no esté liquidado). No se ha devuelto nada: intentalo más tarde o desde la app de SumUp.' });
     }
     // Sin respuesta clara (también si SumUp tardó demasiado): ¿salió o no? Se pregunta.
     const despues = await cliente.buscarTransaccion(merchantCode, ref.clientTransactionId).catch(() => null);
@@ -166,7 +166,7 @@ export async function devolverEnSumup(admin: SupabaseClient, p: {
     });
     return {
       ok: false, status: 502,
-      error: 'No sabemos si SumUp ha devuelto el dinero. Míralo en la app de SumUp (no lo devuelvas desde allí) y vuelve a intentarlo aquí dentro de 15 minutos: si ya salió, solo se apuntará.',
+      error: 'No sabemos si SumUp ha devuelto el dinero. Miralo en la app de SumUp (no lo devuelvas desde allí) y volvé a intentarlo acá dentro de 15 minutos: si ya salió, solo se apuntará.',
     };
   }
 }

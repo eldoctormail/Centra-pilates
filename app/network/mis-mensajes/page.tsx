@@ -72,7 +72,7 @@ export default function MensajesNetworkPage() {
       ) : hilos.length === 0 ? (
         <div className="rounded-2xl p-10 text-center" style={{ background: NW_SAND }}>
           <MessageCircle size={22} style={{ color: NW_MUTED_2 }} className="mx-auto mb-2" />
-          <p className="text-[13px]" style={{ color: NW_MUTED }}>Todavía no tienes ninguna conversación.</p>
+          <p className="text-[13px]" style={{ color: NW_MUTED }}>Todavía no tenés ninguna conversación.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-5" style={{ minHeight: 520 }}>
@@ -121,7 +121,7 @@ export default function MensajesNetworkPage() {
                 <HiloMensajes solicitudId={abierto.solicitudId} />
               </div>
             ) : (
-              <p className="text-[13px] py-16" style={{ color: NW_MUTED_2 }}>Elige una conversación para empezar.</p>
+              <p className="text-[13px] py-16" style={{ color: NW_MUTED_2 }}>Elegí una conversación para empezar.</p>
             )}
           </div>
         </div>

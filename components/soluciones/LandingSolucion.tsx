@@ -58,7 +58,7 @@ export function SolucionShell({ path, children }: { path: string; children: Reac
       {relacionadas.length > 0 && (
         <section className="sol-banda">
           <div className="sol-ancho">
-            <p className="sol-eyebrow">Sigue por aquí</p>
+            <p className="sol-eyebrow">Seguí por acá</p>
             <div className="sol-rel">
               {relacionadas.map((r) => (
                 <Link key={r.path} href={r.path} className="sol-rel-card">

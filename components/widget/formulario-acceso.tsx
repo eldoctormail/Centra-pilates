@@ -107,7 +107,7 @@ export function FormularioAccesoWidget({
 
   async function onLoginPassword() {
     setError(null); setSinVentana(null); setCuentaDeEquipo(false);
-    if (!email.trim() || !password) { setError('Escribe tu email y tu contraseña.'); return; }
+    if (!email.trim() || !password) { setError('Escribí tu email y tu contraseña.'); return; }
     const r = await esperarAcceso(auth.acceder({ accion: 'password', email: email.trim(), password }));
     if ('ok' in r) setPassword('');
     // usar-sesion-widget.ts recoge la sesión sola (onAuthStateChange); si ya
@@ -116,16 +116,16 @@ export function FormularioAccesoWidget({
 
   async function onEnviarEnlace() {
     setError(null); setSinVentana(null); setCuentaDeEquipo(false);
-    if (!email.trim()) { setError('Escribe tu email.'); return; }
+    if (!email.trim()) { setError('Escribí tu email.'); return; }
     const r = await esperarAcceso(auth.acceder({ accion: 'enlace', email: email.trim() }));
     if ('enviado' in r) setModo('magic-enviado');
   }
 
   async function onRegistrar() {
     setError(null);
-    if (!nombre.trim()) { setError('Escribe tu nombre.'); return; }
-    if (!telefonoValido(telefono)) { setError('Escribe un teléfono válido.'); return; }
-    if (!aceptaContrato || !contratoTexto) { setError('Acepta las condiciones para continuar.'); return; }
+    if (!nombre.trim()) { setError('Escribí tu nombre.'); return; }
+    if (!telefonoValido(telefono)) { setError('Escribí un teléfono válido.'); return; }
+    if (!aceptaContrato || !contratoTexto) { setError('Aceptá las condiciones para continuar.'); return; }
     setEnviando(true);
     const r = await auth.registrar(studioId, nombre, telefono, {
       fecha: new Date().toISOString(), firma: nombre.trim(), versionTexto: contratoTexto,
@@ -180,7 +180,7 @@ export function FormularioAccesoWidget({
             que se escribe en la ventana que se acaba de abrir (el puente). */}
         <p style={{ margin: 0, fontSize: 14, color: t.ink }}>
           Te hemos escrito a <strong>{email}</strong>. Sigue en la ventana que se ha abierto: si te llega un
-          código de 6 cifras, escríbelo allí; si te llega un enlace, ábrelo. Después entrarás aquí sola.
+          código de 6 cifras, escribilo allí; si te llega un enlace, abrilo. Después entrarás acá sola.
         </p>
         <button type="button" onClick={() => setModo('password')} style={botonTexto()}>Volver</button>
       </div>
@@ -189,7 +189,7 @@ export function FormularioAccesoWidget({
 
   return (
     <div style={contenedorEstilo}>
-      <p style={{ margin: 0, fontSize: 14, color: t.ink, fontWeight: 600 }}>Inicia sesión para reservar</p>
+      <p style={{ margin: 0, fontSize: 14, color: t.ink, fontWeight: 600 }}>Iniciá sesión para reservar</p>
       <input style={inputStyle(t)} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" type="email" autoComplete="email" />
       {modo === 'password' && (
         <input style={inputStyle(t)} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" type="password" autoComplete="current-password" />
@@ -237,7 +237,7 @@ function SinVentana({ t, motivo, href }: { t: ModoTokens; motivo: 'bloqueada' | 
       {motivo === 'bloqueada'
         ? 'Tu navegador no ha dejado abrir la ventana para entrar. '
         : 'La ventana para entrar se ha cerrado antes de terminar. '}
-      Vuelve a intentarlo o{' '}
+      Volvé a intentarlo o{' '}
       <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--portal-brand)' }}>
         entra desde la página de reservas del estudio
       </a>.
@@ -283,7 +283,7 @@ function CodigoAppWidget({ t, estilo, slug, baseUrl, onSalir }: {
     <div style={estilo}>
       <p style={{ margin: 0, fontSize: 14, color: t.ink, fontWeight: 600 }}>Verificación en dos pasos</p>
       <p style={{ margin: 0, fontSize: 13, color: t.muted }}>
-        Abre tu app de autenticación y escribe el código de 6 dígitos.
+        Abrí tu app de autenticación y escribí el código de 6 dígitos.
       </p>
       <input
         style={inputStyle(t)} value={codigo} inputMode="numeric" autoComplete="one-time-code" maxLength={6}
@@ -298,10 +298,10 @@ function CodigoAppWidget({ t, estilo, slug, baseUrl, onSalir }: {
       {/* Aquí solo vale la app: el código por correo y «recordar este dispositivo»
           viven en la app del estudio, que es otra sesión. Se le ofrece como salida. */}
       <p style={{ margin: 0, fontSize: 12, color: t.muted }}>
-        ¿No tienes la app a mano?{' '}
+        ¿No tenés la app a mano?{' '}
         <a href={`${baseUrl}/portal/${encodeURIComponent(slug)}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--portal-brand)' }}>
-          Reserva desde la app del estudio
-        </a>, allí puedes recibir el código por correo.
+          Reservá desde la app del estudio
+        </a>, allí podés recibir el código por correo.
       </p>
       <button type="button" onClick={onSalir} style={botonTexto()}>Usar otra cuenta</button>
     </div>

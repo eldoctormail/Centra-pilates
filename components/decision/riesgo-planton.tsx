@@ -148,7 +148,7 @@ export function RiesgoPlanton() {
               </div>
               <div className="min-w-0">
                 <p className="text-[13px] font-semibold text-foreground">
-                  {f.claseNombre} <span className="font-normal text-muted-foreground">· {f.totalPlazas} apuntadas</span>
+                  {f.claseNombre} <span className="font-normal text-muted-foreground">· {f.totalPlazas} anotadas</span>
                 </p>
                 <p className="truncate text-[12px] text-muted-foreground">
                   {f.enRiesgo.map(x => `${x.nombre} (${explicarRiesgo(x.riesgo)})`).join(' · ')}

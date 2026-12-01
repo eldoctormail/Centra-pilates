@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
   // La instructora consultaba aquí su propia liquidación desde el panel, sin
   // ninguna pantalla que lo usara; con Centra Core retirado (14-sep-2026), 403.
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver liquidaciones' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver liquidaciones' }, { status: 403 });
   }
 
   const instructorIdQuery = req.nextUrl.searchParams.get('instructorId');
@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
       const { data: ficha } = await admin
         .from('instructores').select('rol').eq('id', instructorIdQuery).eq('studio_id', sesion.studioId).maybeSingle();
       if (!ficha || !puedeGestionarFichaDe(sesion.rol, ficha.rol as Rol)) {
-        return NextResponse.json({ error: 'No puedes ver la liquidación de esta persona.' }, { status: 403 });
+        return NextResponse.json({ error: 'No podés ver la liquidación de esta persona.' }, { status: 403 });
       }
     }
     const row = await obtenerLiquidacion(admin, sesion.studioId, instructorIdQuery, periodo.anio, periodo.mes);
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para generar liquidaciones' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para generar liquidaciones' }, { status: 403 });
   }
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
   // lib/permisos-reglas.ts): un manager no gestiona la compensación de la
   // propietaria ni de otro manager.
   if (sesion.rol === 'MANAGER' && !puedeGestionarFichaDe(sesion.rol, ficha.rol as Rol)) {
-    return NextResponse.json({ error: 'No puedes generar la liquidación de esta persona.' }, { status: 403 });
+    return NextResponse.json({ error: 'No podés generar la liquidación de esta persona.' }, { status: 403 });
   }
 
   const { row, error } = await generarLiquidacionBorrador(admin, sesion.studioId, instructorId, anio, mes);
@@ -119,7 +119,7 @@ export async function PATCH(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para gestionar liquidaciones' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para gestionar liquidaciones' }, { status: 403 });
   }
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
@@ -138,7 +138,7 @@ export async function PATCH(req: NextRequest) {
     if (!liq) return NextResponse.json({ error: 'Liquidación no encontrada' }, { status: 404 });
     const { data: ficha } = await admin.from('instructores').select('rol').eq('id', liq.instructor_id).maybeSingle();
     if (!ficha || !puedeGestionarFichaDe(sesion.rol, ficha.rol as Rol)) {
-      return NextResponse.json({ error: 'No puedes gestionar la liquidación de esta persona.' }, { status: 403 });
+      return NextResponse.json({ error: 'No podés gestionar la liquidación de esta persona.' }, { status: 403 });
     }
   }
 

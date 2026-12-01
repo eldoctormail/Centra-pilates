@@ -87,7 +87,7 @@ export function DerechosRgpdFicha({ socioId, nombreSocia, onToast }: {
         if (!cierre.ok) {
           // La supresión SÍ se hizo: se dice tal cual, sin fingir que todo fue bien.
           setAccion(null);
-          onToast(`Sus datos se han eliminado, pero la solicitud no se ha podido cerrar (${cierre.error}). Ciérrala desde Clientes.`, { variant: 'error' });
+          onToast(`Sus datos se han eliminado, pero la solicitud no se ha podido cerrar (${cierre.error}). Cerrala desde Clientes.`, { variant: 'error' });
           return;
         }
         // Ya no hay ficha que mostrar: la socia ha quedado anonimizada.

@@ -34,11 +34,11 @@ import { botonTentare, cabeceraTentare, marcoTentare, pieNegro, tituloTentare, P
 
 /** «Primeros pasos · 1 de 5»: la lista de la maqueta, con la cuenta ya hecha. */
 export const PRIMEROS_PASOS_ALTA = [
-  'Crea tu cuenta',
-  'Crea tu primera clase',
-  'Comparte el enlace de tu app',
-  'Trae a tus clientes',
-  'Recibe tu primera reserva',
+  'Creá tu cuenta',
+  'Creá tu primera clase',
+  'Compartí el enlace de tu app',
+  'Traé a tus clientes',
+  'Recibí tu primera reserva',
 ] as const;
 
 /**
@@ -93,7 +93,7 @@ ${contenido}
 ${tituloTentare('Tu cuenta está activa')}
 ${parrafo(`<b>${escaparHtml(estudio)}</b> ya tiene la app de sus clientes:`)}
 <div style="margin:0 0 14px;padding:12px 14px;border:1px solid ${t.borde};border-radius:8px;font-family:${PILA};font-size:14px;line-height:1.4;word-break:break-all;"><a href="${hrefSeguro(p.urlApp)}" style="color:${t.texto};text-decoration:underline;">${escaparHtml(p.urlApp)}</a></div>
-${parrafo('Todavía está vacía. En cuanto crees tu primera clase, tus clientes podrán entrar con su email y reservar desde el móvil, sin descargarse nada.')}
+${parrafo('Todavía está vacía. En cuanto crees tu primera clase, tus clientes podrán entrar con su email y reservar desde el celular, sin descargarse nada.')}
 </td></tr>`,
     botonTentare({ href: p.urlPrimeraClase, texto: 'Crear mi primera clase' }),
     caja(`${etiqueta('Primeros pasos · 1 de 5')}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${pasos}</table>`),
@@ -111,7 +111,7 @@ ${parrafo('Todavía está vacía. En cuanto crees tu primera clase, tus clientes
 /** El pie de la maqueta en los correos del alta: una persona por WhatsApp y quién escribe. */
 function pieDelAlta(estudio: string): string {
   const whatsapp = enlaceWhatsApp(SOPORTE_WHATSAPP, `Hola, soy de ${estudio} y estoy poniendo en marcha Centra:`);
-  return pieNegro(`¿Te atascas? ${whatsapp ? enlacePie(whatsapp, 'Escríbenos por WhatsApp') : 'Escríbenos por WhatsApp'}: <b>te responde una persona</b>.<br>© Centra · Software para estudios de Pilates · Hecho en Argentina`);
+  return pieNegro(`¿Te atascás? ${whatsapp ? enlacePie(whatsapp, 'Escribinos por WhatsApp') : 'Escribinos por WhatsApp'}: <b>te responde una persona</b>.<br>© Centra · Software para estudios de Pilates · Hecho en Argentina`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -143,21 +143,21 @@ export function correoRecibirReservas(p: {
   const bloques = [
     cabeceraTentare(),
     `<tr><td class="px-mobile" align="center" style="padding:24px 40px 8px;text-align:center;">
-${tituloTentare('Ya puedes recibir reservas')}
-${parrafo(`Tu clase <b>${escaparHtml(p.claseNombre.trim() || 'de hoy')}</b> está publicada (${escaparHtml(p.cuando)}). Copia este enlace y mándalo:`)}
+${tituloTentare('Ya podés recibir reservas')}
+${parrafo(`Tu clase <b>${escaparHtml(p.claseNombre.trim() || 'de hoy')}</b> está publicada (${escaparHtml(p.cuando)}). Copiá este enlace y mandalo:`)}
 <div style="margin:0 0 14px;padding:12px 14px;border:1px solid ${t.borde};border-radius:8px;font-family:${PILA};font-size:14px;line-height:1.4;word-break:break-all;"><a href="${hrefSeguro(p.urlApp)}" style="color:${t.texto};text-decoration:underline;">${escaparHtml(p.urlApp)}</a></div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.panel}" style="background:${t.panel};border-radius:8px;margin:0 0 14px;"><tr>
 <td width="132" valign="middle" style="padding:12px 0 12px 12px;"><img src="${hrefSeguro(p.urlQr)}" width="120" height="120" alt="QR de la app de tus clientes" style="display:block;border:0;width:120px;height:120px;background:${t.placa};"></td>
-<td valign="middle" style="padding:12px 14px;font-family:${PILA};font-size:14px;line-height:1.55;color:${t.cuerpo};"><b>Tu QR.</b> Imprímelo y ponlo en recepción: al escanearlo, se abre la app de tus clientes.</td>
+<td valign="middle" style="padding:12px 14px;font-family:${PILA};font-size:14px;line-height:1.55;color:${t.cuerpo};"><b>Tu QR.</b> Imprímelo y ponelo en recepción: al escanearlo, se abre la app de tus clientes.</td>
 </tr></table>
-${parrafo('Pégalo en tu Instagram o en el grupo de WhatsApp de tus clientes. Entran con su email, sin descargarse nada.')}
-${parrafo('Si quieres que reserven desde tu propia web, lo preparas en Configuración › Mi app y mi web.')}
+${parrafo('Pegalo en tu Instagram o en el grupo de WhatsApp de tus clientes. Entran con su email, sin descargarse nada.')}
+${parrafo('Si querés que reserven desde tu propia web, lo preparás en Configuración › Mi app y mi web.')}
 </td></tr>`,
     botonTentare({ href: p.urlApp, texto: 'Abrir mi app' }),
   ].join('');
 
   return {
-    asunto: `Ya puedes recibir reservas en ${estudio}`,
+    asunto: `Ya podés recibir reservas en ${estudio}`,
     preheader,
     html: marcoTentare(preheader, bloques, pieDelAlta(estudio)),
   };
@@ -195,7 +195,7 @@ export function correoPrimeraClase(p: {
   const cuerpo = p.variante.tipo === 'sin_clase'
     ? [
       parrafo(`A <b>${escaparHtml(estudio)}</b> le falta una cosa para recibir reservas: tu primera clase.`),
-      parrafo(`Está preparada con valores de ejemplo: ${escaparHtml(p.variante.ejemplo.clase)}, ${p.variante.ejemplo.minutos} minutos y ${p.variante.ejemplo.plazas} lugares. Tú eliges el día y la hora, pones el precio y la publicas.`),
+      parrafo(`Está preparada con valores de ejemplo: ${escaparHtml(p.variante.ejemplo.clase)}, ${p.variante.ejemplo.minutos} minutos y ${p.variante.ejemplo.plazas} lugares. Vos elegís el día y la hora, ponés el precio y la publicás.`),
     ].join('')
     : [
       parrafo(`A <b>${escaparHtml(estudio)}</b> le falta una cosa para recibir reservas: que un cliente nuevo pueda reservar tu clase.`),
@@ -224,7 +224,7 @@ ${cuerpo}
 /** El pie del correo 3: la persona por WhatsApp y que es el único recordatorio sobre esto. */
 function pieDelRecordatorio(estudio: string): string {
   const whatsapp = enlaceWhatsApp(SOPORTE_WHATSAPP, `Hola, soy de ${estudio} y estoy poniendo en marcha Centra:`);
-  return pieNegro(`¿Te atascas en algo? ${whatsapp ? enlacePie(whatsapp, 'Escríbenos por WhatsApp') : 'Escríbenos por WhatsApp'} y te ayuda <b>una persona del equipo</b>.<br>Es el único recordatorio que te mandamos sobre esto.<br>© Centra · Software para estudios de Pilates · Hecho en Argentina`);
+  return pieNegro(`¿Te atascás en algo? ${whatsapp ? enlacePie(whatsapp, 'Escribinos por WhatsApp') : 'Escribinos por WhatsApp'} y te ayuda <b>una persona del equipo</b>.<br>Es el único recordatorio que te mandamos sobre esto.<br>© Centra · Software para estudios de Pilates · Hecho en Argentina`);
 }
 
 function enlacePie(href: string, texto: string): string {
@@ -264,7 +264,7 @@ export function correoEmpuje(p: {
       titular: `Tu app ya puede recibir reservas${nombre ? `, ${nombre}` : ''}`,
       cuerpo: [
         parrafo(`En <b>${escaparHtml(estudio)}</b> ya hay una clase que un cliente nuevo puede reservar. Lo único que falta es que se enteren.`),
-        parrafo('El enlace de tu app es el que tienes que darles. Entran con su email, sin descargarse nada, y reservan desde el móvil. Lo que más sencillo resulta:'),
+        parrafo('El enlace de tu app es el que tenés que darles. Entran con su email, sin descargarse nada, y reservan desde el celular. Lo que más sencillo resulta:'),
         lista([
           'pegarlo en el <b>grupo de WhatsApp</b> de tus clientes;',
           'ponerlo en la <b>bio de tu Instagram</b>;',
@@ -275,13 +275,13 @@ export function correoEmpuje(p: {
     }
     : {
       asunto: `Ya compartiste el enlace de ${estudio}: las primeras reservas`,
-      preheader: 'Casi siempre las primeras clientes llegan cuando se lo pides tú, una a una.',
+      preheader: 'Casi siempre las primeras clientes llegan cuando se lo pedís vos, una a una.',
       titular: `Las primeras reservas${nombre ? `, ${nombre}` : ''}`,
       cuerpo: [
         parrafo(`Compartiste el enlace de la app de <b>${escaparHtml(estudio)}</b>, pero todavía no ha reservado nadie.`),
         parrafo('Es lo habitual la primera vez: con un enlace suelto en un grupo no basta, hay que pedírselo directamente. Tres cosas que ayudan:'),
         lista([
-          'escribir <b>tú misma</b> a los clientes que ya tienes, con el enlace, y pedirles que reserven su próxima clase;',
+          'escribir <b>vos misma</b> a los clientes que ya tenés, con el enlace, y pedirles que reserven su próxima clase;',
           'dejar el <b>QR impreso</b> en recepción para quien venga a clase;',
           'dar de alta a tus clientes con su <b>correo</b>: sin correo no pueden entrar a la app.',
         ]),

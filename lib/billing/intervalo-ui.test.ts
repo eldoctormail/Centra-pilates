@@ -26,7 +26,7 @@ test('las etiquetas dicen el periodo y el ahorro en euros', () => {
   assert.equal(etiquetaPrecio(249, 'anual'), '2.490€/año');
   assert.equal(lineaFacturacion(79, 'mensual'), 'IVA incluido');
   assert.equal(lineaFacturacion(79, 'anual'), 'Facturado 790 € al año · IVA incluido');
-  assert.equal(textoAhorro(79), 'Ahorras 158 €');
-  assert.equal(textoAhorro(249), 'Ahorras 498 €');
+  assert.equal(textoAhorro(79), 'Ahorrás 158 €');
+  assert.equal(textoAhorro(249), 'Ahorrás 498 €');
   assert.equal(euros(999), '999');
 });

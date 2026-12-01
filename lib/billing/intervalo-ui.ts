@@ -44,5 +44,5 @@ export function lineaFacturacion(precioMes: number, intervalo: IntervaloUi): str
 
 /** El ahorro del año frente a pagar doce meses: «Ahorras 158 €». */
 export function textoAhorro(precioMes: number): string {
-  return `Ahorras ${precio(ahorroAnual(precioMes))}`;
+  return `Ahorrás ${precio(ahorroAnual(precioMes))}`;
 }

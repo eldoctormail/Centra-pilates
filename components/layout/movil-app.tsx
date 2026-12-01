@@ -35,7 +35,7 @@ function PildoraPruebaMovil() {
   const dias = trial.diasRestantes;
   return (
     <Link href="/configuracion?tab=plan" data-movil-prueba className="flex items-center justify-between">
-      <span>Elige tu plan</span>
+      <span>Elegí tu plan</span>
       <span data-movil-prueba-dias>
         <i aria-hidden="true" className={expirada ? 'bg-[#f08a7e]' : 'bg-[#c9e79a]'} />
         {expirada ? 'Prueba finalizada' : `Quedan ${dias} ${dias === 1 ? 'día' : 'días'}`}
@@ -74,7 +74,7 @@ export function BarraInferiorMovil({ items, onMenu, menuAbierto, porDecidir }: {
           </button>
         </div>
         {puertaAsistente
-          ? <Link href="/asistente" data-movil-redondo aria-label="Pregúntale a Centra"><Sparkles size={22} strokeWidth={1.8} aria-hidden="true" /></Link>
+          ? <Link href="/asistente" data-movil-redondo aria-label="Preguntale a Centra"><Sparkles size={22} strokeWidth={1.8} aria-hidden="true" /></Link>
           : <span data-movil-redondo-hueco aria-hidden="true" />}
       </nav>
     </div>

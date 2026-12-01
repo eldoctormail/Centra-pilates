@@ -27,7 +27,7 @@ test('preparar-migraciones.sh hace los mismos arreglos que CI', () => {
   assert.deepEqual(sed, deCi.sed);
 });
 
-test('los ficheros que se arreglan existen', () => {
+test('los archivos que se arreglan existen', () => {
   for (const f of [...deCi.mv.map(([a]) => a), ...deCi.rm, ...deCi.sed]) {
     assert.ok(existsSync(join(RAIZ, 'supabase/migrations', f)), f);
   }

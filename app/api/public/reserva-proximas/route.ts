@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
   const sesionId = typeof body?.sesionId === 'string' && body.sesionId ? body.sesionId : null;
   if (!sesionId) return NextResponse.json({ error: 'Falta la clase' }, { status: 400 });
   const n = normalizarN(body?.n);
-  if (n === null) return NextResponse.json({ error: 'Elige entre 2 y 12 clases.' }, { status: 400 });
+  if (n === null) return NextResponse.json({ error: 'Elegí entre 2 y 12 clases.' }, { status: 400 });
   // El intento SOLO para reservar: es lo que hace que un reintento no duplique nada.
   const intentoId = accion === 'reservar' ? normalizarIntento(body?.intentoId) : undefined;
   if (accion === 'reservar' && !intentoId) return NextResponse.json({ error: 'Falta el intento' }, { status: 400 });

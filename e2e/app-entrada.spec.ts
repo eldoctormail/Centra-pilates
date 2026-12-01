@@ -59,14 +59,14 @@ test('sin sesión: el email y el código la meten, y la saluda con sus estudios'
   const n = await misEstudios(page, () => ({ status: 200, body: { estudios: ESTUDIOS, nombre: 'Lucía' } }));
 
   await page.goto('/app');
-  await expect(page.getByRole('heading', { name: 'Reserva en tu estudio' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Reservá en tu estudio' })).toBeVisible({ timeout: 60_000 });
   // La privacidad, a la vista antes de dar el email.
   await expect(page.getByRole('link', { name: 'Política de privacidad' })).toHaveAttribute('href', '/privacidad');
   await expect(page.getByRole('link', { name: 'Condiciones' })).toHaveAttribute('href', '/terminos');
   await page.getByLabel('Email').fill('lucia@example.com');
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
 
-  await expect(page.getByRole('heading', { name: 'Mira tu correo' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Mirá tu correo' })).toBeVisible({ timeout: 30_000 });
   // Un solo correo, y con permiso para crear la cuenta: entrar y darse de alta es lo mismo.
   expect(pedidos).toHaveLength(1);
   expect(pedidos[0]).toMatchObject({ email: 'lucia@example.com', create_user: true });
@@ -85,7 +85,7 @@ test('sin sesión: el email y el código la meten, y la saluda con sus estudios'
   await expect(page.getByText('Cliente e instructora')).toBeVisible();
 });
 
-test('con la verificación en dos pasos sin pasar: pide el código, no la manda a entrar otra vez', async ({ page }) => {
+test('con la verificación en dos pasos sin pasar: pedí el código, no la manda a entrar otra vez', async ({ page }) => {
   await montar(page, { conSesion: true, conFactor: true });
   const n = await misEstudios(page, () => ({ status: 403, body: { error: 'doble_factor_requerido' } }));
   let usar = 0;
@@ -96,7 +96,7 @@ test('con la verificación en dos pasos sin pasar: pide el código, no la manda 
   await expect(page.getByRole('heading', { name: 'Verificación en dos pasos' })).toBeVisible({ timeout: 60_000 });
   expect(n.pedidas).toBeGreaterThan(0);
   await expect.poll(() => usar).toBeGreaterThan(0);
-  await expect(page.getByRole('heading', { name: 'Reserva en tu estudio' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reservá en tu estudio' })).toHaveCount(0);
 });
 
 test('«Cambiar de estudio» (?elegir=1) enseña la lista aunque solo tenga uno', async ({ page }) => {
@@ -120,7 +120,7 @@ test('sin estudios: lo dice, ofrece buscar y entrar con el email que tiene su es
   await montar(page, { conSesion: true });
   await misEstudios(page, () => ({ status: 200, body: { estudios: [], nombre: null } }));
   await page.goto('/app');
-  await expect(page.getByRole('heading', { name: 'Aún no tienes estudio' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Aún no tenés estudio' })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('button', { name: 'Entrar con otro email' })).toBeVisible();
   await expect(page.getByLabel('Nombre del estudio')).toBeVisible();
 });

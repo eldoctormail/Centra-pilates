@@ -114,21 +114,21 @@ export function receta(plataforma: PlataformaWeb | null, w: WidgetDisponible): R
       // solo y la integración sin marco no ve el dominio de la web.
       desactivados.popup = 'En Wix, el código va dentro de una caja de alto fijo y la ventana se abriría dentro de ella.';
       desactivados.nativa = 'En Wix, el código va dentro de una caja aparte y la integración sin marco no puede funcionar.';
-      avisos.iframe = 'Si lo pones dentro de la página, estira la caja de Wix hasta que quepa entero: si no, se cortará.';
+      avisos.iframe = 'Si lo ponés dentro de la página, estira la caja de Wix hasta que quepa entero: si no, se cortará.';
       if (w.metodos.includes('boton')) {
         recomendado = 'boton';
         motivo = 'En Wix te recomendamos un botón de tu propia web con tu enlace: Wix mete el código en una caja de alto fijo y lo de dentro se cortaría. Y así el botón es igual que el resto de tu web.';
       }
       break;
     case 'squarespace':
-      avisos.iframe = avisos.popup = 'Si tu plan de Squarespace no te deja añadir un bloque «Código», usa el botón que lleva a tu página o el enlace.';
+      avisos.iframe = avisos.popup = 'Si tu plan de Squarespace no te deja agregar un bloque «Código», usa el botón que lleva a tu página o el enlace.';
       if (recomendado === 'iframe') motivo = 'En Squarespace va dentro de la página, con un bloque «Código».';
       break;
     case 'webflow':
       if (recomendado === 'iframe') motivo = 'En Webflow va dentro de la página, con un elemento «Code Embed». Solo se ve en la web publicada, no en el editor.';
       break;
     case 'agencia':
-      motivo = `${MOTIVO_POR_FORMA[recomendado]} Elige cómo lo quieres y se lo mandas con los pasos.`;
+      motivo = `${MOTIVO_POR_FORMA[recomendado]} Elige cómo lo querés y se lo mandás con los pasos.`;
       break;
     case 'sinweb':
       for (const m of ['iframe', 'nativa', 'popup', 'boton'] as const) desactivados[m] = 'Sin web no hay dónde pegarlo.';
@@ -208,37 +208,37 @@ export interface PasoConDibujo { texto: string; dibujo: DibujoPaso }
 export function pasosConDibujo(plataforma: PlataformaWeb | null, metodo: MetodoIntegracion): PasoConDibujo[] {
   if (metodo === 'enlace') {
     return [
-      { texto: 'Pulsa «Copiar enlace».', dibujo: 'copiar' },
+      { texto: 'Tocá «Copiar enlace».', dibujo: 'copiar' },
       plataforma === 'sinweb'
-        ? { texto: 'Pégalo en la bio de Instagram, en WhatsApp o en tu newsletter.', dibujo: 'compartir' }
-        : { texto: 'Pégalo en la bio de Instagram, en WhatsApp, en tu newsletter o en cualquier botón de tu web.', dibujo: 'compartir' },
+        ? { texto: 'Pegalo en la bio de Instagram, en WhatsApp o en tu newsletter.', dibujo: 'compartir' }
+        : { texto: 'Pegalo en la bio de Instagram, en WhatsApp, en tu newsletter o en cualquier botón de tu web.', dibujo: 'compartir' },
     ];
   }
   if (metodo === 'boton' && usaBotonPropio(plataforma)) {
     switch (plataforma) {
       case 'wordpress':
         return [
-          { texto: 'Abre la página donde lo quieres y añade un bloque «Botones».', dibujo: 'boton' },
-          { texto: 'Escribe el texto (por ejemplo «Reservar clase»), pulsa el icono del enlace y pega tu enlace.', dibujo: 'enlace' },
-          { texto: 'Pulsa «Actualizar».', dibujo: 'publicar' },
+          { texto: 'Abrí la página donde lo querés y agregá un bloque «Botones».', dibujo: 'boton' },
+          { texto: 'Escribí el texto (por ejemplo «Reservar clase»), tocá el icono del enlace y pegá tu enlace.', dibujo: 'enlace' },
+          { texto: 'Tocá «Actualizar».', dibujo: 'publicar' },
         ];
       case 'wix':
         return [
-          { texto: 'En el editor de Wix, añade un botón donde lo quieras.', dibujo: 'boton' },
-          { texto: 'Escribe el texto y, en su enlace, elige «Dirección web» y pega tu enlace.', dibujo: 'enlace' },
-          { texto: 'Publica tu web.', dibujo: 'publicar' },
+          { texto: 'En el editor de Wix, agrega un botón donde lo quieras.', dibujo: 'boton' },
+          { texto: 'Escribí el texto y, en su enlace, elegí «Dirección web» y pegá tu enlace.', dibujo: 'enlace' },
+          { texto: 'Publicá tu web.', dibujo: 'publicar' },
         ];
       case 'squarespace':
         return [
-          { texto: 'Edita la página y añade un bloque «Botón».', dibujo: 'boton' },
-          { texto: 'Escribe el texto y pega tu enlace como destino.', dibujo: 'enlace' },
-          { texto: 'Guarda y publica.', dibujo: 'publicar' },
+          { texto: 'Editá la página y agregá un bloque «Botón».', dibujo: 'boton' },
+          { texto: 'Escribí el texto y pegá tu enlace como destino.', dibujo: 'enlace' },
+          { texto: 'Guardá y publicá.', dibujo: 'publicar' },
         ];
       default:
         return [
-          { texto: 'Arrastra un elemento «Button» donde lo quieras.', dibujo: 'boton' },
+          { texto: 'Arrastrá un elemento «Button» donde lo quieras.', dibujo: 'boton' },
           { texto: 'En sus ajustes de enlace, elige «URL» y pega tu enlace.', dibujo: 'enlace' },
-          { texto: 'Publica el sitio.', dibujo: 'publicar' },
+          { texto: 'Publicá el sitio.', dibujo: 'publicar' },
         ];
     }
   }
@@ -247,34 +247,34 @@ export function pasosConDibujo(plataforma: PlataformaWeb | null, metodo: MetodoI
   switch (plataforma) {
     case 'wordpress':
       return [
-        { texto: 'Abre la página donde lo quieres y añade un bloque «HTML personalizado».', dibujo: 'bloque' },
-        { texto: 'Pega el código y pulsa «Actualizar».', dibujo: 'pegar' },
+        { texto: 'Abrí la página donde lo querés y agregá un bloque «HTML personalizado».', dibujo: 'bloque' },
+        { texto: 'Pegá el código y tocá «Actualizar».', dibujo: 'pegar' },
         conScript
-          ? { texto: 'Si no aparece, pega la línea <script …> en el pie de tu tema: algunos constructores de páginas no ejecutan scripts dentro de un bloque.', dibujo: 'script' }
-          : { texto: 'Ábrelo en tu web publicada: en el editor no siempre se ve.', dibujo: 'comprobar' },
+          ? { texto: 'Si no aparece, pegá la línea <script …> en el pie de tu tema: algunos constructores de páginas no ejecutan scripts dentro de un bloque.', dibujo: 'script' }
+          : { texto: 'Abrilo en tu web publicada: en el editor no siempre se ve.', dibujo: 'comprobar' },
       ];
     case 'wix':
       return [
-        { texto: 'En el editor de Wix, añade un elemento para insertar código HTML donde lo quieras.', dibujo: 'bloque' },
-        { texto: 'Pega el código y guarda.', dibujo: 'pegar' },
-        { texto: metodo === 'iframe' ? 'Estira la caja hasta que quepa entero y publica tu web.' : 'Publica tu web.', dibujo: 'publicar' },
+        { texto: 'En el editor de Wix, agrega un elemento para insertar código HTML donde lo quieras.', dibujo: 'bloque' },
+        { texto: 'Pegá el código y guardá.', dibujo: 'pegar' },
+        { texto: metodo === 'iframe' ? 'Estira la caja hasta que quepa entero y publica tu web.' : 'Publicá tu web.', dibujo: 'publicar' },
       ];
     case 'squarespace':
       return [
-        { texto: 'Edita la página y añade un bloque «Código» (no el de «Insertar»).', dibujo: 'bloque' },
-        { texto: 'Pega el código y guarda.', dibujo: 'pegar' },
-        { texto: 'Con la sesión abierta puede no verse: compruébalo en una ventana privada.', dibujo: 'comprobar' },
+        { texto: 'Editá la página y agregá un bloque «Código» (no el de «Insertar»).', dibujo: 'bloque' },
+        { texto: 'Pegá el código y guardá.', dibujo: 'pegar' },
+        { texto: 'Con la sesión abierta puede no verse: comprobalo en una ventana privada.', dibujo: 'comprobar' },
       ];
     case 'webflow':
       return [
-        { texto: 'Arrastra un elemento «Code Embed» donde lo quieras.', dibujo: 'bloque' },
-        { texto: 'Pega el código y pulsa «Save & Close».', dibujo: 'pegar' },
-        { texto: 'Publica el sitio: en el editor no se ve, solo en la web publicada.', dibujo: 'publicar' },
+        { texto: 'Arrastrá un elemento «Code Embed» donde lo quieras.', dibujo: 'bloque' },
+        { texto: 'Pegá el código y tocá «Save & Close».', dibujo: 'pegar' },
+        { texto: 'Publicá el sitio: en el editor no se ve, solo en la web publicada.', dibujo: 'publicar' },
       ];
     default:
       return [
-        { texto: 'Pega el código en el HTML de tu página, donde quieras que aparezca.', dibujo: 'pegar' },
-        { texto: 'Sube el cambio a tu web. No hace falta nada más.', dibujo: 'publicar' },
+        { texto: 'Pegá el código en el HTML de tu página, donde quieras que aparezca.', dibujo: 'pegar' },
+        { texto: 'Subí el cambio a tu web. No hace falta nada más.', dibujo: 'publicar' },
       ];
   }
 }
@@ -308,7 +308,7 @@ export function mensajeParaTuWeb(d: {
   return {
     asunto: `Para la web de ${d.estudio}: ${d.queEs.toLowerCase()}`,
     cuerpo: [
-      `Hola, ¿puedes poner esto en la web de ${d.estudio}? Es ${d.queEs.toLowerCase()} de Centra (${d.forma.toLowerCase()}).`,
+      `Hola, ¿podés poner esto en la web de ${d.estudio}? Es ${d.queEs.toLowerCase()} de Centra (${d.forma.toLowerCase()}).`,
       `${d.esEnlace ? 'El enlace' : 'El código'}:\n${d.codigo}`,
       `Pasos:\n${pasos}`,
       `Guía: ${d.guia}`,

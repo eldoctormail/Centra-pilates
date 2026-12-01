@@ -96,12 +96,12 @@ function Seccion({ titulo, detalle, orden = 0, children, enAsistente = false }: 
 // Publicar hace lo de siempre; mientras hay cambios sin publicar, se dice.
 type PasoAsistente = 'estilo' | 'color' | 'letra' | 'entrada' | 'fotos' | 'instalar';
 const PASOS: { id: PasoAsistente; corto: string; titulo: string; sub: string }[] = [
-  { id: 'estilo', corto: 'Estilo', titulo: 'Elige el estilo de tu app', sub: 'El fondo, las tarjetas y la forma de las esquinas y los botones. Los ocho se leen bien con cualquier color, también en oscuro.' },
-  { id: 'color', corto: 'Colores', titulo: 'Tus colores', sub: 'Empieza con una paleta y afina el color a tu gusto. Sale en los botones, los avisos y la tarjeta de la próxima clase.' },
+  { id: 'estilo', corto: 'Estilo', titulo: 'Elegí el estilo de tu app', sub: 'El fondo, las tarjetas y la forma de las esquinas y los botones. Los ocho se leen bien con cualquier color, también en oscuro.' },
+  { id: 'color', corto: 'Colores', titulo: 'Tus colores', sub: 'Empezá con una paleta y afina el color a tu gusto. Sale en los botones, los avisos y la tarjeta de la próxima clase.' },
   { id: 'letra', corto: 'Tipografía', titulo: 'La tipografía', sub: 'Una letra para los títulos y otra para el texto, pensadas para ir juntas.' },
-  { id: 'entrada', corto: 'Entrada', titulo: 'Pantalla de entrada', sub: 'La primera impresión al entrar: tu foto de portada y la frase que escribes tú.' },
+  { id: 'entrada', corto: 'Entrada', titulo: 'Pantalla de entrada', sub: 'La primera impresión al entrar: tu foto de portada y la frase que escribís vos.' },
   { id: 'fotos', corto: 'Fotos', titulo: 'Tus fotos', sub: 'Se guardan al subirlas, sin esperar a publicar: tus clientes las ven al momento.' },
-  { id: 'instalar', corto: 'Tu app', titulo: 'Tu app en el móvil de tus clientes', sub: 'Cómo la instalan y cómo se la haces llegar.' },
+  { id: 'instalar', corto: 'Tu app', titulo: 'Tu app en el celular de tus clientes', sub: 'Cómo la instalan y cómo se la hacés llegar.' },
 ];
 
 // Las paletas listas (Bonsai b-32: primero eliges una con nombre, luego afinas)
@@ -207,7 +207,7 @@ function AvisoPaginaOculta() {
     <div role="note" data-testid="aviso-pagina-oculta-apariencia" className="mb-3 flex max-w-[332px] items-start gap-2.5 rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-foreground">
       <EyeOff size={15} className="mt-0.5 shrink-0 text-warning" aria-hidden />
       <p className="text-pretty">
-        <strong className="font-semibold">Tu página está oculta</strong>, así que aquí (y a tus clientes) se ve «Estamos preparando esta página» en vez de tu app. Lo que publiques se verá en cuanto la hagas visible.{' '}
+        <strong className="font-semibold">Tu página está oculta</strong>, así que acá (y a tus clientes) se ve «Estamos preparando esta página» en vez de tu app. Lo que publiques se verá en cuanto la hagas visible.{' '}
         <Link href={hrefDeTarjeta('pagina-publica')} className="inline-flex items-center gap-0.5 font-medium underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           Cambiarlo<ArrowUpRight size={12} aria-hidden />
         </Link>
@@ -413,8 +413,8 @@ export function EditorAparienciaApp() {
           </p>
         ) : (<>
         <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground text-pretty">
-          Cómo ven tus clientes su app: el estilo, tu color, la tipografía y tus fotos. Pruébalo aquí y mira el
-          resultado en el móvil de la derecha; nadie lo ve hasta que publiques.
+          Cómo ven tus clientes su app: el estilo, tu color, la tipografía y tus fotos. Probalo acá y mirá el
+          resultado en el celular de la derecha; nadie lo ve hasta que publiques.
         </p>
         {/* Desde el 27-sep-2026 /reservar toma este mismo estilo (lib/reservar/tema-app.ts),
             pero no todo: ver `TEXTO_RESERVAS_Y_WIDGET`. */}
@@ -424,12 +424,12 @@ export function EditorAparienciaApp() {
         </>)}
         {!soyPropietaria && (
           <p className="mt-3 rounded-lg bg-muted px-3 py-2 text-[13px] text-foreground">
-            Puedes probar estilos, pero solo la propietaria del estudio puede publicarlos.
+            Podés probar estilos, pero solo la propietaria del estudio puede publicarlos.
           </p>
         )}
         {soyPropietaria && !incluidoEnPlan && (
           <p className="mt-3 rounded-lg bg-muted px-3 py-2 text-[13px] text-foreground">
-            Puedes probarlo todo. Para publicarlo necesitas una suscripción activa: la app con tu marca va incluida en todos los planes.{' '}
+            Podés probarlo todo. Para publicarlo necesitás una suscripción activa: la app con tu marca va incluida en todos los planes.{' '}
             <Link href="/suscripcion" className="font-medium underline underline-offset-2">Elegir plan</Link>
           </p>
         )}
@@ -501,7 +501,7 @@ export function EditorAparienciaApp() {
                       );
                     })}
                   </div>
-                  <p className="mt-3 text-[13px] font-semibold text-foreground">O afínalo tú</p>
+                  <p className="mt-3 text-[13px] font-semibold text-foreground">O afinalo vos</p>
                 </div>
               )}
               <CampoColor
@@ -510,7 +510,7 @@ export function EditorAparienciaApp() {
                 onChange={v => { setAviso(null); setBorrador(b => (b ? { ...b, primary: v } : b)); }}
               />
               {!coloresValidos && (
-                <p role="alert" className="text-sm text-destructive">Escríbelo como #RRGGBB: seis cifras, por ejemplo #7C3AED.</p>
+                <p role="alert" className="text-sm text-destructive">Escribilo como #RRGGBB: seis cifras, por ejemplo #7C3AED.</p>
               )}
               <div className="flex flex-col gap-2">
                 <p className="text-[13px] font-medium text-foreground">Intensidad</p>
@@ -590,7 +590,7 @@ export function EditorAparienciaApp() {
 
           {(!panelNuevo || paso === 'entrada') && <Seccion enAsistente={panelNuevo}
             titulo="La entrada" orden={3}
-            detalle="La primera pantalla, donde tus clientes entran o se registran. La foto es la de portada; el titular lo escribes tú."
+            detalle="La primera pantalla, donde tus clientes entran o se registran. La foto es la de portada; el titular lo escribís vos."
           >
             <div className="flex flex-col gap-3">
               <label htmlFor="titulo-acceso" className="text-[13px] font-medium text-foreground">
@@ -606,7 +606,7 @@ export function EditorAparienciaApp() {
                 className={cn(inputCls, 'min-h-24 resize-y leading-relaxed')}
               />
               <p className="text-[12px] leading-relaxed text-muted-foreground">
-                Una frase corta, en tres renglones como mucho: cada salto de línea se respeta. Si lo dejas vacío,
+                Una frase corta, en tres renglones como mucho: cada salto de línea se respeta. Si lo dejás vacío,
                 se lee «{TITULO_ACCESO_POR_DEFECTO.replace(/\n/g, ' ')}».
               </p>
               <div className="flex items-center gap-2">
@@ -673,7 +673,7 @@ export function EditorAparienciaApp() {
               </div>
               <ul className="divide-y divide-border rounded-xl border border-border">
                 {[
-                  { href: '/configuracion?tab=marca#logo-y-favicon', titulo: 'Logo', detalle: 'En la cabecera de la app y en el icono del móvil' },
+                  { href: '/configuracion?tab=marca#logo-y-favicon', titulo: 'Logo', detalle: 'En la cabecera de la app y en el icono del celular' },
                   { href: '/configuracion?tab=clases', titulo: 'Fotos de tus clases', detalle: 'Una por tipo de clase, en el horario y en cada reserva' },
                   { href: '/equipo', titulo: 'Fotos de tu equipo', detalle: 'En la ficha de cada instructora' },
                 ].map(f => (
@@ -694,7 +694,7 @@ export function EditorAparienciaApp() {
           {studio.slug && (!panelNuevo || paso === 'instalar') && (
             <Seccion
               enAsistente={panelNuevo}
-              titulo="Instalar en el móvil"
+              titulo="Instalar en el celular"
               orden={5}
               detalle="Cómo se instala la app de tu estudio y cómo hacérselo llegar a tus clientes."
             >
@@ -758,11 +758,11 @@ export function EditorAparienciaApp() {
             >
               {studio.slug
                 ? <VistaPrevia slug={studio.slug} css={css} recarga={recarga} pantalla={pantalla} onPantalla={setPantalla} paginaOculta={paginaOculta} />
-                : <p className="max-w-xs rounded-2xl bg-card/90 p-4 text-[13px] text-foreground">Tu estudio aún no tiene dirección propia, así que no hay app que enseñar. Se la pones en «Mi app y mi web».</p>}
+                : <p className="max-w-xs rounded-2xl bg-card/90 p-4 text-[13px] text-foreground">Tu estudio aún no tiene dirección propia, así que no hay app que enseñar. Se la ponés en «Mi app y mi web».</p>}
             </div>
           ) : (studio.slug
             ? <VistaPrevia slug={studio.slug} css={css} recarga={recarga} pantalla={pantalla} onPantalla={setPantalla} paginaOculta={paginaOculta} />
-            : <p className="max-w-xs text-[13px] text-muted-foreground">Tu estudio aún no tiene dirección propia, así que no hay app que enseñar. Se la pones en «Mi app y mi web».</p>)}
+            : <p className="max-w-xs text-[13px] text-muted-foreground">Tu estudio aún no tiene dirección propia, así que no hay app que enseñar. Se la ponés en «Mi app y mi web».</p>)}
         </div>
       </div>
 
@@ -782,7 +782,7 @@ export function EditorAparienciaApp() {
             )}
           >
             {reciénPublicado && <Check size={15} className="shrink-0" aria-hidden />}
-            {aviso?.texto ?? (cambios.length > 0 ? 'Tienes cambios sin publicar.' : 'Todo publicado.')}
+            {aviso?.texto ?? (cambios.length > 0 ? 'Tenés cambios sin publicar.' : 'Todo publicado.')}
           </p>
           <div className="flex items-center gap-2">
             <button

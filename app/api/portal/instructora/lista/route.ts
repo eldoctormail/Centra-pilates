@@ -54,6 +54,6 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ ok: true, estado: r.estado });
   } catch (err) {
-    return errorInterno('portal/instructora/lista:POST', err, 'No hemos podido guardar la lista. Vuelve a intentarlo.');
+    return errorInterno('portal/instructora/lista:POST', err, 'No hemos podido guardar la lista. Volvé a intentarlo.');
   }
 }

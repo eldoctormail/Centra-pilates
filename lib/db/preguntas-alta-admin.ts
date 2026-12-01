@@ -99,7 +99,7 @@ export async function guardarRespuestasAlta(
   const { activa, preguntas } = await preguntasDelEstudio(admin, studioId);
   if (!activa) return { ok: false, status: 409, error: 'El estudio ya no pide estas preguntas.' };
   const r = validarRespuestas(preguntas, entrada);
-  if (!r.ok) return { ok: false, status: 400, error: 'Revisa las respuestas marcadas.', errores: r.errores };
+  if (!r.ok) return { ok: false, status: 400, error: 'Revisá las respuestas marcadas.', errores: r.errores };
 
   const extra = await extraDeLaSocia(admin, studioId, socioId);
   const { error } = await admin
@@ -138,7 +138,7 @@ export async function bloqueoPorPreguntasAlta(
     return null;
   }
   return NextResponse.json({
-    error: `Antes de ${que} tienes que contestar unas preguntas del estudio. Te salen al abrir la app del estudio.`,
+    error: `Antes de ${que} tenés que contestar unas preguntas del estudio. Te salen al abrir la app del estudio.`,
     codigo: CODIGO_FALTAN_PREGUNTAS,
   }, { status: 409 });
 }

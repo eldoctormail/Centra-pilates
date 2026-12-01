@@ -4,18 +4,18 @@ import { abrirCajon, abrirSeccion, cajon, cerrarCajon, interruptor } from './ayu
 export const altas: Capitulo = {
   id: 'altas',
   titulo: 'Alta de clientes',
-  frase: 'Lo que acepta y rellena un cliente nuevo, y qué datos guardas de cada una.',
+  frase: 'Lo que acepta y rellena un cliente nuevo, y qué datos guardás de cada una.',
   async guion(g, pos) {
     const { page } = g;
     await abrirSeccion(g, pos, 'altas', 'Alta de clientes', 'Lo que acepta y rellena un cliente nuevo.',
-      'Quinto capítulo: el alta de clientes. Qué acepta y qué rellena un cliente nuevo, y qué datos guardas de cada una.');
+      'Quinto capítulo: el alta de clientes. Qué acepta y qué rellena un cliente nuevo, y qué datos guardás de cada una.');
 
     g.momento('contrato-y-privacidad');
     await g.mientras('Contrato y privacidad. Son los textos que acepta cada cliente al darse de alta. Se guarda qué aceptó, cuándo y con qué nombre. Vienen con los textos de Tentare, que cubren lo habitual.', async () => {
       await abrirCajon(g, 'contrato-y-privacidad');
       await g.ir(cajon(page).getByLabel('Política de privacidad'));
     });
-    await g.mientras('Puedes dejarlos así o escribir los tuyos. Los dejamos como están y cerramos.', async () => {
+    await g.mientras('Podés dejarlos así o escribir los tuyos. Los dejamos como están y cerramos.', async () => {
       await g.ir(cajon(page).getByLabel('Términos y condiciones'));
       await cerrarCajon(g);
     });
@@ -31,12 +31,12 @@ export const altas: Capitulo = {
     });
 
     g.momento('datos-extra-de-la-ficha');
-    await g.mientras('Datos extra de la ficha. Son preguntas tuyas, como su objetivo o cómo te conoció. Salen en el alta, en su ficha y, si quieres, en su app. Añadimos una: cómo nos ha conocido.', async () => {
+    await g.mientras('Datos extra de la ficha. Son preguntas tuyas, como su objetivo o cómo te conoció. Salen en el alta, en su ficha y, si querés, en su app. Agregamos una: cómo nos ha conocido.', async () => {
       await abrirCajon(g, 'datos-extra-de-la-ficha');
-      await g.escribe(cajon(page).getByLabel('Qué preguntas'), 'Cómo nos has conocido');
+      await g.escribe(cajon(page).getByLabel('Qué preguntas'), 'Cómo nos conociste');
     });
-    await g.mientras('El tipo de respuesta es texto, y puedes marcarla como obligatoria al dar de alta. Pulsamos añadir dato.', async () => {
-      await g.clic(cajon(page).getByRole('button', { name: 'Añadir dato' }));
+    await g.mientras('El tipo de respuesta es texto, y podés marcarla como obligatoria al dar de alta. Tocamos agregar dato.', async () => {
+      await g.clic(cajon(page).getByRole('button', { name: 'Agregar dato' }));
       await g.pausa(700);
     });
     await g.mientras('Ya está en la lista. Cerramos.', async () => {
@@ -44,20 +44,20 @@ export const altas: Capitulo = {
     });
 
     g.momento('preguntas-en-su-app');
-    await g.mientras('Preguntar los datos extra en su app. Si lo enciendes, el cliente contesta tus preguntas en su app antes de reservar o comprar. Las obligatorias no se saltan. Se guarda al tocarlo.', async () => {
+    await g.mientras('Preguntar los datos extra en su app. Si lo encendés, el cliente contesta tus preguntas en su app antes de reservar o comprar. Las obligatorias no se saltan. Se guarda al tocarlo.', async () => {
       await g.clic(interruptor(page, /Preguntar los datos extra/));
     });
 
     g.momento('valoracion-inicial');
-    await g.mientras('Valoración inicial. Tus clientes te cuentan qué buscan antes de sus primeras clases, y así llegas a la primera sesión sabiendo para qué vienen. También se guarda al tocarlo.', async () => {
+    await g.mientras('Valoración inicial. Tus clientes te cuentan qué buscan antes de sus primeras clases, y así llegás a la primera sesión sabiendo para qué vienen. También se guarda al tocarlo.', async () => {
       await g.clic(interruptor(page, /Valoración inicial/));
     });
 
     g.momento('cuestionario-de-salud');
-    await g.mientras('Cuestionario de salud. Son preguntas de salud, como lesiones, que rellenáis tú o tus instructoras en la ficha de cada cliente. Ella no lo rellena. Añadimos una pregunta.', async () => {
+    await g.mientras('Cuestionario de salud. Son preguntas de salud, como lesiones, que rellenáis vos o tus instructoras en la ficha de cada cliente. Ella no lo rellena. Agregamos una pregunta.', async () => {
       await abrirCajon(g, 'cuestionario-de-salud');
-      await g.escribe(cajon(page).getByRole('textbox', { name: 'Pregunta', exact: true }), '¿Tienes alguna lesión o molestia?');
-      await g.clic(cajon(page).getByRole('button', { name: 'Añadir pregunta' }));
+      await g.escribe(cajon(page).getByRole('textbox', { name: 'Pregunta', exact: true }), '¿Tenés alguna lesión o molestia?');
+      await g.clic(cajon(page).getByRole('button', { name: 'Agregar pregunta' }));
       await g.pausa(700);
     });
     await g.mientras('Ya forma parte del cuestionario de todas tus clientes. Cerramos.', async () => {

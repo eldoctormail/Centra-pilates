@@ -117,7 +117,7 @@ test.describe('El aforo sabe cuántos lugares tiene la sala', () => {
     await expect(aforo, 'la de mat tiene 25').toHaveValue('25');
   });
 
-  test('si lo escribes a mano, cambiar de sala ya no te lo pisa', async ({ page }) => {
+  test('si lo escribís a mano, cambiar de sala ya no te lo pisa', async ({ page }) => {
     // Una clase deliberadamente más pequeña (una recuperación, un taller) es
     // decisión del estudio. Heredar está bien; sobrescribir lo que alguien
     // acaba de escribir, no.
@@ -136,7 +136,7 @@ test.describe('El aforo sabe cuántos lugares tiene la sala', () => {
     await expect(aforo, 'lo escrito a mano manda').toHaveValue('6');
   });
 
-  test('pasarse de la capacidad de la sala se avisa mientras escribes', async ({ page }) => {
+  test('pasarse de la capacidad de la sala se avisa mientras escribís', async ({ page }) => {
     await mockBackend(page);
     await seedSesionDeDuena(page);
     await abrirNuevaClase(page);

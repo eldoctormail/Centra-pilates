@@ -102,7 +102,7 @@ export default function AusenciasInstructoraPage() {
       <div className="px stack" style={{ ['--gap' as string]: 'var(--s-5)', marginTop: 14, paddingBottom: 24 }}>
         <p className="t-small t-dim">
           Mientras estés fuera, el estudio no te pedirá que cubras clases. Tus clases de esas fechas siguen a tu
-          nombre: si necesitas que alguien las dé, pide la baja desde cada clase.
+          nombre: si necesitás que alguien las dé, pedí la baja desde cada clase.
         </p>
 
         <section className="card stack" style={{ ['--gap' as string]: 'var(--s-3)', padding: 'var(--s-4)' }} aria-labelledby="nueva-ausencia">
@@ -144,7 +144,7 @@ export default function AusenciasInstructoraPage() {
             label="Motivo (opcional)"
             value={motivo}
             maxLength={300}
-            placeholder="Si quieres añadir contexto"
+            placeholder="Si querés agregar contexto"
             hint="No hace falta dar detalles de salud."
             onChange={(e) => setMotivo(e.target.value)}
             style={SIN_ZOOM}
@@ -165,9 +165,9 @@ export default function AusenciasInstructoraPage() {
           <h2 id="mis-ausencias" className="t-label">Próximas y en curso</h2>
           {estado === 'loading' && <ListSkeleton n={2} h={64} />}
           {estado === 'error' && <ErrorState cuerpo="No hemos podido cargar tus ausencias." onRetry={reintentar} />}
-          {estado === 'offline' && <OfflineState cuerpo="Para ver y cambiar tus ausencias necesitas conexión." />}
+          {estado === 'offline' && <OfflineState cuerpo="Para ver y cambiar tus ausencias necesitás conexión." />}
           {data && vigentes.length === 0 && (
-            <p className="t-small t-dim">No tienes ninguna ausencia registrada.</p>
+            <p className="t-small t-dim">No tenés ninguna ausencia registrada.</p>
           )}
           {vigentes.map((a) => (
             <div

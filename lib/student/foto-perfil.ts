@@ -56,7 +56,7 @@ export async function subirFoto(studioId: string, file: File): Promise<Resultado
     }
     return { ok: true, url: cuerpo.url };
   } catch {
-    return { ok: false, error: 'No hemos podido guardar la foto. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido guardar la foto. Comprobá tu conexión.' };
   }
 }
 
@@ -70,6 +70,6 @@ export async function quitarFoto(studioId: string): Promise<{ ok: boolean; error
     const cuerpo = (await res.json().catch(() => null)) as { error?: string } | null;
     return { ok: false, error: cuerpo?.error ?? 'No hemos podido quitar la foto.' };
   } catch {
-    return { ok: false, error: 'No hemos podido quitar la foto. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido quitar la foto. Comprobá tu conexión.' };
   }
 }

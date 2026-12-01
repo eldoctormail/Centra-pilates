@@ -55,7 +55,7 @@ export async function prepararPagoDeClase(admin: SupabaseClient, stripe: Stripe,
       .in('estado', ['ABIERTO', 'PAGADO']).limit(1);
     if (errLeer) {
       if (sinTabla(errLeer)) return { tipo: 'sin-tabla' };
-      return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido preparar el pago. Inténtalo en un momento: no te hemos cobrado nada.' };
+      return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido preparar el pago. Intentalo en un momento: no te hemos cobrado nada.' };
     }
     const fila = ((vivas ?? [])[0] as FilaPagoClase | undefined) ?? null;
 
@@ -81,10 +81,10 @@ export async function prepararPagoDeClase(admin: SupabaseClient, stripe: Stripe,
       case 'preparandose':
         return { tipo: 'rechazo', status: 409, codigo: 'pago-preparandose', error: MENSAJE_PAGO_PREPARANDOSE };
       case 'no-se-sabe':
-        return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido comprobar el pago que ya tenías abierto. Inténtalo en un momento: no te hemos cobrado nada.' };
+        return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido comprobar el pago que ya tenías abierto. Intentalo en un momento: no te hemos cobrado nada.' };
       case 'reutilizar':
         if (fila && pi) return { tipo: 'reutilizar', fila, pi };
-        return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido preparar el pago. Inténtalo en un momento: no te hemos cobrado nada.' };
+        return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido preparar el pago. Intentalo en un momento: no te hemos cobrado nada.' };
       case 'recrear':
         if (fila) return { tipo: 'recrear', fila };
         break;
@@ -94,7 +94,7 @@ export async function prepararPagoDeClase(admin: SupabaseClient, stripe: Stripe,
         if (cerrado !== 'cerrado') {
           return cerrado === 'pagado'
             ? { tipo: 'rechazo', status: 409, codigo: CODIGO_PAGO_EN_CURSO, error: MENSAJE_PAGO_DE_CLASE_EN_CURSO, ...(fila.payment_intent_id ? { pi: fila.payment_intent_id } : {}) }
-            : { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido cerrar el pago que ya tenías abierto. Inténtalo en un momento: no te hemos cobrado nada.' };
+            : { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido cerrar el pago que ya tenías abierto. Intentalo en un momento: no te hemos cobrado nada.' };
         }
         // Cerrado: la siguiente vuelta ya no lo ve vivo y crea uno nuevo.
         continue;
@@ -116,7 +116,7 @@ export async function prepararPagoDeClase(admin: SupabaseClient, stripe: Stripe,
     if (!errCrear && creada) return { tipo: 'crear', fila: creada as FilaPagoClase };
     if (sinTabla(errCrear)) return { tipo: 'sin-tabla' };
     if (errCrear?.code !== '23505') {
-      return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido preparar el pago. Inténtalo en un momento: no te hemos cobrado nada.' };
+      return { tipo: 'rechazo', status: 503, codigo: 'error', error: 'No hemos podido preparar el pago. Intentalo en un momento: no te hemos cobrado nada.' };
     }
     // Otra petición la ha creado a la vez: se vuelve a leer y se decide sobre ella.
   }

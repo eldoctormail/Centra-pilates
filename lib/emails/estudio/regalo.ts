@@ -25,7 +25,7 @@ export function correoRegaloDestinataria(p: DatosCorreoRegalo): string {
     titular: `${p.compradorNombre} te ha hecho un regalo`,
     parrafos: [
       `Hola ${p.destinatarioNombre}, ${p.compradorNombre} te regala una tarjeta de ${p.importeTexto} para usar en ${estudio}.`,
-      'Para canjearla, entra en la app del estudio, abre tu perfil y escribe el código. También puedes dárselo al equipo en recepción. El saldo se puede gastar en varias veces.',
+      'Para canjearla, entra en la app del estudio, abre tu perfil y escribe el código. También podés dárselo al equipo en recepción. El saldo se puede gastar en varias veces.',
     ],
     // Sus palabras van aparte, en cita y con su firma: no se leen como una frase del estudio.
     cita: p.mensaje?.trim() ? { texto: p.mensaje, autor: p.compradorNombre } : null,
@@ -35,7 +35,7 @@ export function correoRegaloDestinataria(p: DatosCorreoRegalo): string {
       { label: 'Válida hasta', value: p.caducaTexto },
     ] },
     boton: p.urlCanje ? { href: p.urlCanje, texto: 'Canjear mi regalo' } : null,
-    nota: p.terminos ?? 'Guarda este correo: el código es la llave de la tarjeta y quien lo tenga puede usarla.',
+    nota: p.terminos ?? 'Guardá este correo: el código es la llave de la tarjeta y quien lo tenga puede usarla.',
     conPortada: false,
     firma: `El equipo de ${estudio}`,
   });
@@ -50,14 +50,14 @@ export function correoRegaloJustificante(p: Omit<DatosCorreoRegalo, 'mensaje' | 
     titular: 'Tu regalo está en camino',
     parrafos: [
       `Gracias por tu compra. Hemos enviado la tarjeta regalo de ${p.importeTexto} a ${p.destinatarioNombre} (${p.destinatarioEmail}).`,
-      'Te dejamos aquí el código por si prefieres dárselo en mano o imprimir este correo.',
+      'Te dejamos acá el código por si preferís dárselo en mano o imprimir este correo.',
     ],
     detalle: { filas: [
       { label: 'Código', value: p.codigo, destacado: true, codigo: true },
       { label: 'Importe', value: p.importeTexto },
       { label: 'Válida hasta', value: p.caducaTexto },
     ] },
-    nota: p.terminos ?? 'Este correo no es una factura. Si necesitas una, pídesela al estudio.',
+    nota: p.terminos ?? 'Este correo no es una factura. Si necesitás una, pedísela al estudio.',
     conPortada: false,
     firma: `El equipo de ${estudio}`,
   });

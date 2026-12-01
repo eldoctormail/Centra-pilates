@@ -53,7 +53,7 @@ for (const rel of RUTAS_DE_CAJA) {
       assert.ok(
         cuerpo.includes('puedeMoverDinero(sesion.rol)'),
         `${metodo} de ${rel} no comprueba el rol. La ruta usa service-role (sin RLS ` +
-        'debajo), así que un INSTRUCTOR o un MANAGER llegaría a la caja. Copia el ' +
+        'debajo), así que un INSTRUCTOR o un MANAGER llegaría a la caja. Copiá el ' +
         'guardia de /api/terminal/cobrar.',
       );
       const guardia = cuerpo.indexOf('puedeMoverDinero(sesion.rol)');

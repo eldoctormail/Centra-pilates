@@ -164,7 +164,7 @@ export function FeatureShell({
         {relacionadas.length > 0 && (
           <section className="ft-rel-zona">
             <div className="hx-rel">
-              <h2 className="hx-rel-titulo">Sigue por aquí</h2>
+              <h2 className="hx-rel-titulo">Seguí por acá</h2>
               <div className="hx-rel-rejilla">
                 {relacionadas.map((r) => (
                   <Link key={r.path} href={r.path} className="hx-rel-card">

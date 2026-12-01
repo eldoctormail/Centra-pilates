@@ -99,7 +99,7 @@ export function normalizarRevision(x: unknown): RevisionVista | null {
 export function textoRevision(r: RevisionVista | null): { titulo: string; nota: string | null } | null {
   if (!r || r.estado === 'PENDIENTE') return null;
   return {
-    titulo: r.estado === 'EN_ORDEN' ? 'El estudio lo ha revisado: todo en orden' : 'El estudio quiere hablarlo contigo',
+    titulo: r.estado === 'EN_ORDEN' ? 'El estudio lo ha revisado: todo en orden' : 'El estudio quiere hablarlo con vos',
     nota: r.nota,
   };
 }

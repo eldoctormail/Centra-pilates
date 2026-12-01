@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null) as { confirmacion?: unknown } | null;
   const confirmacion = typeof body?.confirmacion === 'string' ? body.confirmacion : '';
   if (!g.estudio.nombre || normalizar(confirmacion) !== normalizar(g.estudio.nombre)) {
-    return NextResponse.json({ error: 'Escribe el nombre del estudio tal y como aparece para confirmar.' }, { status: 400 });
+    return NextResponse.json({ error: 'Escribí el nombre del estudio tal y como aparece para confirmar.' }, { status: 400 });
   }
 
   // Solo si sigue terminado en el momento de escribir: una reactivación entre

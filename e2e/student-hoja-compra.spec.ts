@@ -296,7 +296,7 @@ test.describe('Student PWA · hoja de compra · después de pagar (P01)', () => 
     expect(peticiones.length).toBeGreaterThanOrEqual(3);
   });
 
-  test('sesión caducada al confirmar: vuelve a entrar, y el pago no se da por perdido', async ({ page }) => {
+  test('sesión caducada al confirmar: volvé a entrar, y el pago no se da por perdido', async ({ page }) => {
     const peticiones = await pagarYEsperar(page, () => ({ status: 401, body: { error: 'Tu sesión ha caducado' } }));
     await expect(page.getByText(/tu pago está hecho y no se pierde/)).toBeVisible({ timeout: 20_000 });
     await expect(page.getByRole('button', { name: 'Volver a entrar' })).toBeVisible();

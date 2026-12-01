@@ -69,7 +69,7 @@ test('«Trabaja con Tenti» abre de verdad el asistente (y cuenta cuántas veces
   expect(new URL(page.url()).search).not.toContain('Cómo');
 });
 
-test('al pasar el ratón las capas de la ilustración se mueven y sin cursor vuelven', async ({ page }) => {
+test('al pasar el mouse las capas de la ilustración se mueven y sin cursor vuelven', async ({ page }) => {
   await montar(page);
   await expect(rejilla(page)).toBeVisible({ timeout: 240_000 });
   const t = rejilla(page).locator('[data-tarjeta-inicio="salas"]');
@@ -93,7 +93,7 @@ test('saltar un paso saltable lo deja «saltado» sin darlo por hecho', async ({
   await expect(t).toHaveAttribute('data-estado', 'saltada');
 });
 
-test('en el móvil la rejilla es de una columna y no desborda', async ({ page }) => {
+test('en el celular la rejilla es de una columna y no desborda', async ({ page }) => {
   await montar(page, 390, 844);
   await expect(rejilla(page)).toBeVisible({ timeout: 240_000 });
   const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

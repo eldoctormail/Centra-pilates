@@ -80,7 +80,7 @@ function reglaI1(clave: string, franja: FranjaRecurrente, s: SnapshotEstudio, id
   });
   if (!confianza) return null;
 
-  const motivoMotor = `Llevas ${semanasConsecutivas} semanas con gente en lista de espera. Si abrimos una segunda sesión, creo que también se llenaría. Serían unos +${conMoneda(valor, '')}/mes.`;
+  const motivoMotor = `Llevás ${semanasConsecutivas} semanas con gente en lista de espera. Si abrimos una segunda sesión, creo que también se llenaría. Serían unos +${conMoneda(valor, '')}/mes.`;
 
   return {
     especialista: 'INGRESOS',
@@ -169,7 +169,7 @@ function reglaI3(socioId: string, recibos: Recibo[], idx: IndicesSenal, now: Dat
 
   const motivoMotor = recibos.length === 1
     ? `Tiene un recibo de ${conMoneda(total, '')} sin pagar desde hace ${diasMaxVencido} días y no hay tarjeta para reintentarlo. Habría que reclamárselo directamente.`
-    : `Acumula ${recibos.length} recibos sin pagar (${conMoneda(total, '')} en total) y no hay tarjeta guardada para cobrarlos solos. Toca reclamarle a mano.`;
+    : `Acumula ${recibos.length} recibos sin pagar (${conMoneda(total, '')} en total) y no hay tarjeta guardada para cobrarlos solos. Tocá reclamarle a mano.`;
 
   return {
     especialista: 'INGRESOS',

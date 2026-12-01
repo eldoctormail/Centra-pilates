@@ -91,7 +91,7 @@ test('sin datos personales en embudo_alta: ni cuenta, ni correo, ni IP, ni texto
   assert.doesNotMatch(devuelve, /\bemail text\b|nombre|auth_user_id/);
 });
 
-test('el navegador solo puede apuntar «enlace compartido» (con su canal), pedir «Tu estudio» y marcar lo que enseña', () => {
+test('el navegador solo puede anotar «enlace compartido» (con su canal), pedir «Tu estudio» y marcar lo que enseña', () => {
   for (const detalle of DETALLES_EMBUDO) {
     assert.deepEqual(leerPasoDelNavegador({ paso: 'enlace_compartido', detalle }), { paso: 'enlace_compartido', detalle });
   }

@@ -81,8 +81,8 @@ export function borradorVentaEtapa(e: Pick<EtapaVista, 'etapa' | 'planNombre' | 
   const plazas = e.limitePlazas !== null ? ` Hay ${e.limitePlazas} lugares.` : '';
   return {
     segmento: 'ETAPA:INTERESADA',
-    asunto: `${nombreEstudio}: ya puedes conseguir tu lugar ${nombre.toLowerCase()}`,
-    mensaje: `Hola:\n\nYa está abierta la etapa ${nombre}${e.planNombre ? ` con «${e.planNombre}»` : ''}, hasta el ${fechaLarga(e.hasta)}.${plazas}\n\nPuedes hacerte con la tuya aquí: ${enlaceApp}\n\nTe esperamos.`,
+    asunto: `${nombreEstudio}: ya podés conseguir tu lugar ${nombre.toLowerCase()}`,
+    mensaje: `Hola:\n\nYa está abierta la etapa ${nombre}${e.planNombre ? ` con «${e.planNombre}»` : ''}, hasta el ${fechaLarga(e.hasta)}.${plazas}\n\nPodés hacerte con la tuya acá: ${enlaceApp}\n\nTe esperamos.`,
   };
 }
 
@@ -93,7 +93,7 @@ export function borradorFinEtapa(e: Pick<EtapaVista, 'etapa' | 'planNombre' | 'h
   return {
     segmento: 'ETAPA:INTERESADA',
     asunto: `${nombreEstudio}: la etapa ${nombre} termina el ${fechaLarga(e.hasta)}`,
-    mensaje: `Hola:\n\nLa etapa ${nombre}${e.planNombre ? ` («${e.planNombre}»)` : ''} termina el ${fechaLarga(e.hasta)}.${quedan}\n\nSi quieres la tuya, es aquí: ${enlaceApp}`,
+    mensaje: `Hola:\n\nLa etapa ${nombre}${e.planNombre ? ` («${e.planNombre}»)` : ''} termina el ${fechaLarga(e.hasta)}.${quedan}\n\nSi querés la tuya, es acá: ${enlaceApp}`,
   };
 }
 
@@ -102,7 +102,7 @@ export function borradorInvitadas(fechaApertura: string, nombreEstudio: string, 
   return {
     segmento: 'ETIQUETA:apertura-suave',
     asunto: `${nombreEstudio}: estás invitada a nuestra apertura suave`,
-    mensaje: `Hola:\n\nAntes de abrir a todo el mundo el ${fechaLarga(fechaApertura)}, abrimos unos días solo para ti y unas pocas personas más. Ya puedes reservar tu clase aquí: ${enlaceApp}\n\nNos hace mucha ilusión verte.`,
+    mensaje: `Hola:\n\nAntes de abrir a todo el mundo el ${fechaLarga(fechaApertura)}, abrimos unos días solo para vos y unas pocas personas más. Ya podés reservar tu clase acá: ${enlaceApp}\n\nNos hace mucha ilusión verte.`,
   };
 }
 

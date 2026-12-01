@@ -111,7 +111,7 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
           <div className="rounded-lg border border-border px-3 py-2.5">
             <p className="text-[11.5px] font-semibold uppercase tracking-wide text-muted-foreground">Cómo se le puede cobrar</p>
             {medio.estado === 'COMPROBANDO' && <p className="mt-1 text-[13px] text-muted-foreground">Comprobando sus datos de pago…</p>}
-            {medio.estado === 'SIN_LEER' && <p className="mt-1 text-[13px] text-muted-foreground">No hemos podido leer sus datos de pago. Recarga la página para verlos.</p>}
+            {medio.estado === 'SIN_LEER' && <p className="mt-1 text-[13px] text-muted-foreground">No hemos podido leer sus datos de pago. Recargá la página para verlos.</p>}
             {medio.estado === 'LISTO' && (
               <ul className="mt-1 space-y-0.5">
                 {medio.lineas.map(l => (
@@ -127,7 +127,7 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
             {medio.estado === 'LISTO' && medio.aviso && (
               <p className="mt-1.5 flex items-start gap-1.5 text-[12.5px] text-foreground">
                 <AlertTriangle size={13} className="mt-0.5 shrink-0 text-warning" aria-hidden />
-                {medio.aviso}: con la tarjeta caducada no se le puede cobrar sin ella. Pídele una nueva.
+                {medio.aviso}: con la tarjeta caducada no se le puede cobrar sin ella. Pedile una nueva.
               </p>
             )}
             {seCobraSolo?.x?.tipo === 'SE_COBRA_SOLO' && (
@@ -153,11 +153,11 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
             {cobrando && <Loader2 size={15} className="animate-spin" aria-hidden />}
             Cobrar <CifraPrivada inline>{formatEuro(totalACobrar)}</CifraPrivada>
           </button>
-          <p className="-mt-1 text-[12px] text-muted-foreground">Eliges cómo te paga: efectivo, tarjeta del mostrador, {METODO_MOVIL.etiqueta} o transferencia.</p>
+          <p className="-mt-1 text-[12px] text-muted-foreground">Elegís cómo te paga: efectivo, tarjeta del mostrador, {METODO_MOVIL.etiqueta} o transferencia.</p>
           {conPagoAbierto && (
             <p className="-mt-1 flex items-start gap-1.5 text-[12px] text-muted-foreground">
               <AlertTriangle size={13} className="mt-0.5 shrink-0 text-warning" aria-hidden />
-              Si tiene abierto un enlace de pago o un cobro en el datáfono, al cobrarlo aquí se cierra. Si ya lo había pagado, no se cobra otra vez.
+              Si tiene abierto un enlace de pago o un cobro en el datáfono, al cobrarlo acá se cierra. Si ya lo había pagado, no se cobra otra vez.
             </p>
           )}
           {medio?.estado === 'LISTO' && medio.online && cobrablesSinElla.length > 0 && (

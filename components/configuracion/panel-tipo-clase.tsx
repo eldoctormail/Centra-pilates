@@ -368,7 +368,7 @@ function Previsualizacion({ form, fotoUrl, logoUrl, onEditarImagenes, esNueva }:
       <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p className="text-[10.5px] text-muted-foreground">
           {esNueva
-            ? 'La foto de abajo es de muestra, no la de tu clase. Cuando la crees, ábrela con «Editar» para poner tu logo y tu banner.'
+            ? 'La foto de abajo es de muestra, no la de tu clase. Cuando la crees, abrila con «Editar» para poner tu logo y tu banner.'
             : 'Arriba, en el horario. Abajo, al abrir la clase.'}
         </p>
         {onEditarImagenes && (
@@ -495,8 +495,8 @@ export function PanelTipoClase({
   const duracionInvalida = !form.duracionMinutos.trim() || !Number.isFinite(duracion) || duracion < 5;
   const ventanaImposible = hayVentanaImposible(form);
 
-  const errorNombre = intentado && nombreVacio ? 'Ponle un nombre a la clase — es lo primero que ve tu cliente.' : null;
-  const errorDuracion = intentado && duracionInvalida ? 'Dinos cuánto dura: al menos 5 minutos.' : null;
+  const errorNombre = intentado && nombreVacio ? 'Ponele un nombre a la clase — es lo primero que ve tu cliente.' : null;
+  const errorDuracion = intentado && duracionInvalida ? 'Decinos cuánto dura: al menos 5 minutos.' : null;
 
   async function intentarGuardar(otra = false) {
     setIntentado(true);
@@ -532,7 +532,7 @@ export function PanelTipoClase({
             {modo === 'nueva' ? 'Nuevo tipo de clase' : 'Editar tipo de clase'}
           </h2>
           <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-            Define cómo es esta clase y cómo la verán tus clientes. Lo demás lo hereda de tu estudio.
+            Definí cómo es esta clase y cómo la verán tus clientes. Lo demás lo hereda de tu estudio.
           </p>
         </div>
         <button
@@ -579,7 +579,7 @@ export function PanelTipoClase({
 
           <Campo
             label="¿Cuánto dura?"
-            ayuda="La duración de partida. Al programarla en la agenda puedes ajustarla."
+            ayuda="La duración de partida. Al programarla en la agenda podés ajustarla."
             error={errorDuracion}
           >
             <Segmentado
@@ -629,7 +629,7 @@ export function PanelTipoClase({
 
           <Campo
             label="¿Cuántos clientes caben?"
-            ayuda="Los lugares con las que sale cada sesión. Si lo dejas vacío se usan las de la sala donde la programes."
+            ayuda="Los lugares con las que sale cada sesión. Si lo dejás vacío se usan las de la sala donde la programes."
           >
             <div className="flex items-center gap-2">
               <input
@@ -697,7 +697,7 @@ export function PanelTipoClase({
             <>
               <Campo
                 label="Logo"
-                ayuda="El icono cuadrado que acompaña a esta clase en el horario de tus clientes. Si no pones ninguno, la fila se queda sin icono — mejor eso que el mismo dibujo repetido en todas."
+                ayuda="El icono cuadrado que acompaña a esta clase en el horario de tus clientes. Si no ponés ninguno, la fila se queda sin icono — mejor eso que el mismo dibujo repetido en todas."
               >
                 <CampoImagen
                   etiqueta={`logo de ${form.nombre || 'la clase'}`}
@@ -784,13 +784,13 @@ export function PanelTipoClase({
         {/* NIVEL 3 — reservas */}
         <Seccion
           titulo="Reservas"
-          ayuda="Cuándo y cómo puede tu cliente coger sitio en esta clase. Sin tocar nada, valen las reglas de tu estudio."
+          ayuda="Cuándo y cómo puede tu cliente tomar sitio en esta clase. Sin tocar nada, valen las reglas de tu estudio."
           resumen={resumenSeccionReservas(form, studio)}
         >
           {reglasDeDinero ? (
             <CampoHeredado
               label="¿Hace falta bono o plan para reservar?"
-              ayuda="Si no hace falta, cualquiera con ficha puede coger sitio y ya lo cobras tú aparte."
+              ayuda="Si no hace falta, cualquiera con ficha puede tomar sitio y ya lo cobrás vos aparte."
               heredado={form.reservaExigirPlan === 'hereda'}
               onHeredar={() => setForm(f => ({ ...f, reservaExigirPlan: 'hereda' }))}
               onPersonalizar={() =>
@@ -870,15 +870,15 @@ export function PanelTipoClase({
           </CampoHeredado>
 
           <CampoHeredado
-            label="¿Apruebas tú cada reserva?"
-            ayuda="La reserva queda pendiente hasta que la aceptas o la rechazas desde el calendario."
+            label="¿Aprobás vos cada reserva?"
+            ayuda="La reserva queda pendiente hasta que la aceptás o la rechazás desde el calendario."
             heredado={form.requiereAprobacion === 'hereda'}
             onHeredar={() => setForm(f => ({ ...f, requiereAprobacion: 'hereda' }))}
             onPersonalizar={() => setForm(f => ({ ...f, requiereAprobacion: studio?.requiereAprobacion ? 'si' : 'no' }))}
-            resumenEstudio={resumenSiNo(studio?.requiereAprobacion ?? false, 'las apruebas tú', 'se confirman solas')}
+            resumenEstudio={resumenSiNo(studio?.requiereAprobacion ?? false, 'las aprobás vos', 'se confirman solas')}
           >
             <SiNo
-              etiquetaGrupo="¿Apruebas tú cada reserva?"
+              etiquetaGrupo="¿Aprobás vos cada reserva?"
               value={form.requiereAprobacion === 'si' ? 'si' : 'no'}
               onChange={v => setForm(f => ({ ...f, requiereAprobacion: v }))}
               etiquetaSi="Las apruebo yo"
@@ -901,7 +901,7 @@ export function PanelTipoClase({
                 <span className="text-[13px] font-semibold text-foreground block">Solo para clientes autorizados</span>
                 <span className="text-[12px] text-muted-foreground block mt-0.5">
                   Para clases con nivel o requisitos. Nadie puede reservarla salvo que se la abras
-                  desde su ficha, una a una. Si lo dejas apagado, la reserva cualquiera con plan.
+                  desde su ficha, una a una. Si lo dejás apagado, la reserva cualquiera con plan.
                 </span>
               </span>
             </label>
@@ -963,7 +963,7 @@ export function PanelTipoClase({
             ayuda={(studio?.cancelacionClaseDevuelveBono ?? true)
               ? 'Si a 2 horas del inicio no se llega, la clase se cancela sola y se les devuelve la sesión.'
               : reglasDeDinero
-                ? 'Si a 2 horas del inicio no se llega, la clase se cancela sola, sin devolverles la sesión: lo tienes así en Configuración → Cómo reservan mis clientes.'
+                ? 'Si a 2 horas del inicio no se llega, la clase se cancela sola, sin devolverles la sesión: lo tenés así en Configuración → Cómo reservan mis clientes.'
                 : 'Si a 2 horas del inicio no se llega, la clase se cancela sola, sin devolverles la sesión: así lo tiene puesto el estudio.'}
             heredado={form.minimoAsistentesPorClase.trim() === ''}
             onHeredar={() => setForm(f => ({ ...f, minimoAsistentesPorClase: '' }))}
@@ -996,7 +996,7 @@ export function PanelTipoClase({
               créditos igual. */}
           <CampoHeredado
             label="¿Hay que pasar lista en esta clase?"
-            ayuda="Si la pasas, alguien tiene que confirmar quién vino: leyendo su pase (QR o código) o marcándola en Asistentes. Si no, todo cliente con reserva confirmada cuenta como asistida en cuanto termina la clase."
+            ayuda="Si la pasás, alguien tiene que confirmar quién vino: leyendo su pase (QR o código) o marcándola en Asistentes. Si no, todo cliente con reserva confirmada cuenta como asistida en cuanto termina la clase."
             heredado={form.requiereCheckinQr === 'hereda'}
             onHeredar={() => setForm(f => ({ ...f, requiereCheckinQr: 'hereda' }))}
             onPersonalizar={() =>
@@ -1023,7 +1023,7 @@ export function PanelTipoClase({
               {form.requiereCheckinQr === 'no' && !!studio?.penalizacionImporteEur && studio?.penalizacionAplicaNoShow && (
                 <p className="text-[12px] text-amber-600">
                   Con el cargo por no venir sin avisar activo, en esta clase nunca vas a poder cobrarlo:
-                  todas cuentan como asistidas. Puedes seguir marcando «No asistió» a mano desde Asistentes.
+                  todas cuentan como asistidas. Podés seguir marcando «No asistió» a mano desde Asistentes.
                 </p>
               )}
             </div>
@@ -1080,9 +1080,9 @@ export function PanelTipoClase({
           {reglasDeDinero && FUNCIONES_DE_ESPANA && <CampoHeredado
             label="¿Se cobra el cargo por cancelar tarde o no venir?"
             hint={
-              <InfoTip label="Qué decides aquí">
+              <InfoTip label="Qué decidís acá">
                 El importe, a qué se aplica (cancelar tarde, no venir sin avisar, o ambos) y si se cobra solo o
-                espera tu aprobación se deciden en Configuración → Cómo reservan mis clientes. Aquí solo eliges si en
+                espera tu aprobación se deciden en Configuración → Cómo reservan mis clientes. Acá solo elegís si en
                 esta clase se aplica o no.
               </InfoTip>
             }
@@ -1116,7 +1116,7 @@ export function PanelTipoClase({
           {reglasDeDinero && (form.ventanaCancelacionHoras.trim() !== '' || form.penalizacionImporteEur.trim() !== '') && (
             <p className="text-[12px] text-muted-foreground">
               Solo se cobra lo que recoge el contrato que aceptan tus clientes, que usa el plazo y el importe del
-              estudio: con otro importe aquí, o una cancelación tardía solo por el plazo de esta clase, no se cobra.
+              estudio: con otro importe acá, o una cancelación tardía solo por el plazo de esta clase, no se cobra.
             </p>
           )}
         </Seccion>
@@ -1125,7 +1125,7 @@ export function PanelTipoClase({
         {plataformasActivas.length > 0 && (
           <Seccion
             titulo="Plataformas que venden esta clase"
-            ayuda={FUNCIONES_DE_ESPANA ? 'Cuántos lugares de cada clase de este tipo pones a la venta en ClassPass, Urban Sports Club o Wellhub.' : 'Cuántos lugares de cada clase de este tipo pones a la venta en ClassPass o Wellhub.'}
+            ayuda={FUNCIONES_DE_ESPANA ? 'Cuántos lugares de cada clase de este tipo ponés a la venta en ClassPass, Urban Sports Club o Wellhub.' : 'Cuántos lugares de cada clase de este tipo ponés a la venta en ClassPass o Wellhub.'}
           >
             <PlazasPlataformasTipo
               tipoClaseId={editando?.id ?? null}
@@ -1144,7 +1144,7 @@ export function PanelTipoClase({
                 {zoomConectado
                   ? 'Cada sesión tendrá su propio enlace de Zoom, generado automáticamente.'
                   : reglasDeDinero
-                    ? 'Necesitas conectar tu cuenta de Zoom en Configuración → Integraciones.'
+                    ? 'Necesitás conectar tu cuenta de Zoom en Configuración → Integraciones.'
                     : 'La cuenta de Zoom la conecta la propietaria en Configuración → Integraciones.'}
               </p>
             </div>
@@ -1164,10 +1164,10 @@ export function PanelTipoClase({
         {/* NIVEL 4 — instructoras / Network */}
         <Seccion
           titulo="Instructoras y sustituciones"
-          ayuda="Solo entra en juego cuando te falta instructora para esta clase y quieres que Centra te sugiera a alguien de fuera de tu equipo."
+          ayuda="Solo entra en juego cuando te falta instructora para esta clase y querés que Centra te sugiera a alguien de fuera de tu equipo."
           resumen={
             form.especialidadNetwork
-              ? `Busca ${ESPECIALIDAD_LABEL[form.especialidadNetwork]} en Network`
+              ? `Buscá ${ESPECIALIDAD_LABEL[form.especialidadNetwork]} en Network`
               : 'No sugiere a nadie de Network'
           }
         >
@@ -1224,7 +1224,7 @@ export function PanelTipoClase({
               onClick={() => intentarGuardar(true)}
               disabled={guardando}
             >
-              Crear y añadir otra
+              Crear y agregar otra
             </button>
           )}
           <button
@@ -1247,7 +1247,7 @@ function resumenSeccionReservas(form: ClaseForm, studio: Studio | null): string 
     form.reservaExigirPlan !== 'hereda' && (form.reservaExigirPlan === 'si' ? 'exige bono' : 'sin bono'),
     form.reservaVentanaMinimaMinutos.trim() !== '' && 'cierre propio',
     form.reservaAntelacionMaximaDias.trim() !== '' && 'apertura propia',
-    form.requiereAprobacion !== 'hereda' && (form.requiereAprobacion === 'si' ? 'apruebas tú' : 'sin aprobar'),
+    form.requiereAprobacion !== 'hereda' && (form.requiereAprobacion === 'si' ? 'aprobás vos' : 'sin aprobar'),
     form.permiteListaEspera !== 'hereda' && (form.permiteListaEspera === 'si' ? 'con espera' : 'sin espera'),
     form.listaEsperaPlazoAceptacionMinutos.trim() !== '' && 'plazo propio',
     form.minimoAsistentesPorClase.trim() !== '' && 'mínimo propio',

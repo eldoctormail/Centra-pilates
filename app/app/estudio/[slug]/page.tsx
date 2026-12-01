@@ -57,8 +57,8 @@ export default async function FichaEstudio({ params }: { params: Promise<{ slug:
           {ciudad && <p className="t-meta" style={{ marginTop: 4 }}>{ciudad}</p>}
         </div>
         <Link href={`/reservar/${encodeURIComponent(slug)}`} className="btn btn--primary btn--full" data-testid="ver-horario">Ver horario</Link>
-        <Link href={`/app?estudio=${encodeURIComponent(slug)}`} className="btn btn--secondary btn--full" data-testid="ya-voy">Ya voy aquí: entrar</Link>
-        <p className="t-meta" style={{ margin: 0 }}>Puedes mirar las clases sin cuenta. Te la pedimos al reservar.</p>
+        <Link href={`/app?estudio=${encodeURIComponent(slug)}`} className="btn btn--secondary btn--full" data-testid="ya-voy">Ya voy acá: entrar</Link>
+        <p className="t-meta" style={{ margin: 0 }}>Podés mirar las clases sin cuenta. Te la pedimos al reservar.</p>
       </div>
     </main>
   );

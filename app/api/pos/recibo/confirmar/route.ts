@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
           extra: { reciboId, studioId: sesion.studioId, pi: recibo.cobro_mostrador_pi, meta },
         });
         return responder('ERROR', {
-          motivo: 'Ese cobro no corresponde a este recibo. No lo damos por bueno; revísalo.',
+          motivo: 'Ese cobro no corresponde a este recibo. No lo damos por bueno; revisalo.',
         });
       }
 
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
           extra: { reciboId, esperado, cobrado: est.importeCentimos },
         });
         return responder('ERROR', {
-          motivo: `Se han cobrado ${conMoneda((est.importeCentimos / 100).toFixed(2))} pero el recibo son ${conMoneda(Number(recibo.importe).toFixed(2))}. No lo damos por bueno; revísalo.`,
+          motivo: `Se han cobrado ${conMoneda((est.importeCentimos / 100).toFixed(2))} pero el recibo son ${conMoneda(Number(recibo.importe).toFixed(2))}. No lo damos por bueno; revisalo.`,
         });
       }
 
@@ -176,7 +176,7 @@ export async function POST(req: NextRequest) {
       });
       if (!res.ok) {
         return errorInterno('[pos/recibo] cobro bueno sin poder cerrarlo', res.error,
-          'El cobro salió bien pero no hemos podido cerrarlo. Avísanos antes de volver a cobrar.');
+          'El cobro salió bien pero no hemos podido cerrarlo. Avisanos antes de volver a cobrar.');
       }
 
       // Solo si sigue siendo ESTE cobro: si entre medias empezó otro intento (otro

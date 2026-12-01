@@ -118,7 +118,7 @@ export function diasSinActividad(f: FilaAtascada, hoy: string): number {
  */
 export function motivoProbable(f: FilaAtascada): string | null {
   const estado = estadoAtasco(f);
-  if (f.errorEstudioEn && !f.estudioCreadoEn) return 'Falló al montar su estudio: es un fallo nuestro, escríbele cuanto antes.';
+  if (f.errorEstudioEn && !f.estudioCreadoEn) return 'Falló al montar su estudio: es un fallo nuestro, escribile cuanto antes.';
   switch (estado) {
     case 'sin_confirmar':
       return 'No ha escrito el código de 6 cifras: puede que el correo no le haya llegado o que haya ido a spam.';
@@ -300,9 +300,9 @@ export function mailtoContacto(a: AlertaAtascada): string | null {
   const cuerpo = [
     'Hola,',
     '',
-    `Te escribo del equipo de Centra. He visto que empezaste a montar ${estudio} y quería saber si te has atascado en algo o si puedo ayudarte a dejarlo listo.`,
+    `Te escribo del equipo de Centra. He visto que empezaste a montar ${estudio} y quería saber si te atascaste en algo o si puedo ayudarte a dejarlo listo.`,
     '',
-    'Si te viene mejor, dime un hueco y lo hacemos juntos en 10 minutos.',
+    'Si te viene mejor, decime un hueco y lo hacemos juntos en 10 minutos.',
     '',
     'Un abrazo,',
     'El equipo de Centra',

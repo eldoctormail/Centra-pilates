@@ -27,7 +27,7 @@ function Revision({ r, onAccion }: { r: RepresentacionVerifactuInterna; onAccion
         Poder {r.tramite} a {r.apoderado_nombre} ({r.apoderado_nif}), otorgado el {r.otorgado_en} por {r.otorgante_nombre} ({r.otorgante_nif}, {r.otorgante_cargo}), vale hasta {r.vigente_hasta}.
       </p>
       <p>CSV declarado: <code className="break-all">{r.csv_aeat}</code></p>
-      <p className="text-[12px] text-muted-foreground">Compruébalo en la sede: «Consulta, confirmación, prórroga y renuncia de apoderamientos recibidos» y coteja el CSV en «Cotejo de documentos mediante CSV».</p>
+      <p className="text-[12px] text-muted-foreground">Comprobalo en la sede: «Consulta, confirmación, prórroga y renuncia de apoderamientos recibidos» y coteja el CSV en «Cotejo de documentos mediante CSV».</p>
       <div className="flex flex-wrap items-end gap-2">
         <label className="text-[12px] font-semibold">Referencia del apoderamiento en la sede
           <input value={referencia} onChange={e => setReferencia(e.target.value)} className="mt-1 block rounded-lg border border-border bg-background px-2 py-1.5 text-[13px] font-normal" />
@@ -195,7 +195,7 @@ export default function VerifactuInternoPage() {
                 </label>
               </div>
               <p className="text-[12.5px] text-muted-foreground">
-                Al suscribirla declaras, como productor, que esta versión del sistema cumple el art. 29.2.j) LGT, el RD 1007/2023 y la Orden HAC/1177/2024. Queda guardada tal cual, con su huella, y no se puede editar: si cambia algo, se suscribe otra.
+                Al suscribirla declarás, como productor, que esta versión del sistema cumple el art. 29.2.j) LGT, el RD 1007/2023 y la Orden HAC/1177/2024. Queda guardada tal cual, con su huella, y no se puede editar: si cambia algo, se suscribe otra.
               </p>
               <button type="button" onClick={() => void suscribir()} disabled={guardando || faltaProductor.length > 0 || !lugar.trim()}
                 className="rounded-xl bg-brand px-4 py-2 text-[13.5px] font-bold text-brand-foreground disabled:opacity-50">

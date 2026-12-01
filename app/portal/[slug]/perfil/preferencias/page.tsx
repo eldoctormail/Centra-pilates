@@ -140,7 +140,7 @@ export default function PreferenciasPage() {
       <div className="px" style={{ marginTop: 14, maxWidth: 520 }}>
         {estado === 'loading' && <ListSkeleton n={2} h={120} />}
         {estado === 'error' && <ErrorState onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Necesitas conexión para cambiar tus avisos." />}
+        {estado === 'offline' && <OfflineState cuerpo="Necesitás conexión para cambiar tus avisos." />}
 
         {estado === 'ready' && (
           <>
@@ -189,9 +189,9 @@ export default function PreferenciasPage() {
               </div>
             )}
 
-            <p className="t-label" style={{ margin: '16px 0 7px' }}>Avisos en el móvil</p>
+            <p className="t-label" style={{ margin: '16px 0 7px' }}>Avisos en el celular</p>
             <p className="t-meta" style={{ margin: '0 0 12px', lineHeight: 1.5 }}>
-              Elige qué te avisamos al móvil. Lo que apagues seguirá apareciendo en tus avisos dentro de la app.
+              Elegí qué te avisamos al celular. Lo que apagues seguirá apareciendo en tus avisos dentro de la app.
             </p>
             {pushInicial && <PushPorTipo rol="SOCIA" studioId={estudio.id} inicial={pushInicial} online={online} />}
 
@@ -206,7 +206,7 @@ export default function PreferenciasPage() {
               {marketing !== null && (
                 <Interruptor
                   label={`Novedades y ofertas de ${estudio.nombre}`}
-                  sub="Promociones y noticias del estudio. Puedes cambiarlo cuando quieras."
+                  sub="Promociones y noticias del estudio. Podés cambiarlo cuando quieras."
                   on={marketing}
                   disabled={!online}
                   onChange={(v) => void cambiarMarketing(v)}

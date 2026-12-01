@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     html,
   });
   if (error) {
-    return errorInterno('automatizaciones:prueba', error, 'No se ha podido enviar la prueba. Inténtalo de nuevo.');
+    return errorInterno('automatizaciones:prueba', error, 'No se ha podido enviar la prueba. Intentalo de nuevo.');
   }
   return NextResponse.json({ ok: true, enviadoA: sesion.email });
 }

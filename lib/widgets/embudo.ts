@@ -62,7 +62,7 @@ const cifra = (n: number, uno: string, varios: string) => `${n.toLocaleString(LO
  * cuenta reservas: «0 reservas» en un widget de precios diría lo mismo.
  */
 export function textoMes(r: EmbudoWidget | null): string {
-  if (!r || r.visitas === 0) return 'Aún no ha llegado nadie desde aquí este mes';
+  if (!r || r.visitas === 0) return 'Aún no ha llegado nadie desde acá este mes';
   const partes = [cifra(r.visitas, 'visita', 'visitas')];
   // `conversion` es null con visitas solo si el widget no tiene reserva que medir.
   if (r.conversion !== null) partes.push(cifra(r.reservasCompletadas, 'reserva', 'reservas'));

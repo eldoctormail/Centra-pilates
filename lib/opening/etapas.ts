@@ -43,8 +43,8 @@ const esFecha = (f: unknown): f is string => {
 /** Valida lo que llega del formulario. Devuelve la etapa limpia o el primer error legible. */
 export function validarEtapa(b: unknown): { ok: true; etapa: EntradaEtapa } | { ok: false; error: string } {
   const x = (b ?? {}) as Record<string, unknown>;
-  if (!TIPOS_ETAPA.includes(x.etapa as TipoEtapa)) return { ok: false, error: 'Elige el tipo de etapa' };
-  if (typeof x.planId !== 'string' || !x.planId) return { ok: false, error: 'Elige el plan que se vende en esta etapa' };
+  if (!TIPOS_ETAPA.includes(x.etapa as TipoEtapa)) return { ok: false, error: 'Elegí el tipo de etapa' };
+  if (typeof x.planId !== 'string' || !x.planId) return { ok: false, error: 'Elegí el plan que se vende en esta etapa' };
   if (!esFecha(x.desde) || !esFecha(x.hasta)) return { ok: false, error: 'Fechas no válidas' };
   if (x.hasta < x.desde) return { ok: false, error: 'La fecha de fin no puede ser anterior a la de inicio' };
   let limite: number | null = null;

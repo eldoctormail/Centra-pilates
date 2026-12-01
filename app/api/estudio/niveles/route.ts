@@ -110,7 +110,7 @@ export async function PUT(req: NextRequest) {
     // la app de la alumna, no son secretos). Lo vigila ruta-niveles-contrato.test.ts.
     const deEsteEstudio = new Set(antes.map((n) => n.id));
     if (v.niveles.some((n) => n.id && !deEsteEstudio.has(n.id))) {
-      return NextResponse.json({ error: 'Uno de los niveles ya no existe. Recarga la página.' }, { status: 409 });
+      return NextResponse.json({ error: 'Uno de los niveles ya no existe. Recargá la página.' }, { status: 409 });
     }
     // Los nuevos, con su id definitivo ya: así la comparación y el guardado usan el mismo.
     const niveles = v.niveles.map((n) => ({ ...n, id: n.id ?? `lvl-${uid()}` }));
@@ -158,7 +158,7 @@ export async function PUT(req: NextRequest) {
     if (eGuardar) {
       return NextResponse.json({
         error: quitados.length > 0
-          ? 'No se han podido guardar los niveles (los que quitaste, sin clientes, sí se han quitado). Vuelve a intentarlo.'
+          ? 'No se han podido guardar los niveles (los que quitaste, sin clientes, sí se han quitado). Volvé a intentarlo.'
           : 'No se han podido guardar los niveles. No se ha cambiado nada.',
       }, { status: 503 });
     }

@@ -42,7 +42,7 @@ test('el servidor comprueba que el hilo es suyo antes de escribir, y bloquear so
   const denunciar = s.slice(s.indexOf('export async function denunciarMensaje'), s.indexOf('export async function bloquearEnChat'));
   assert.ok(denunciar.indexOf('hiloModerable(') < denunciar.indexOf('registrarDenuncia('), 'primero el hilo, luego la denuncia');
   assert.match(denunciar, /\.eq\('conversacion_id', p\.conversacionId\)\.eq\('studio_id', p\.studioId\)/, 'el mensaje es de ese hilo y ese estudio');
-  assert.match(denunciar, /No puedes denunciar un mensaje tuyo/);
+  assert.match(denunciar, /No podés denunciar un mensaje tuyo/);
 
   const bloquear = s.slice(s.indexOf('export async function bloquearEnChat'), s.indexOf('export async function alumnaMenorParaChat'));
   assert.ok(bloquear.indexOf('hiloModerable(') < bloquear.indexOf('.update('), 'primero el hilo, luego el UPDATE');

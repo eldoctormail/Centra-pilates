@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
     // tamaño, pero esa comprobación es un adorno: cualquiera puede llamar a esta
     // ruta con un token válido y saltársela.
     if (!TIPOS_FOTO_PERFIL.includes(archivo.type)) {
-      return conCorsWidget(req, NextResponse.json({ error: 'Ese formato de imagen no vale. Usa JPG, PNG o WebP.' }, { status: 400 }));
+      return conCorsWidget(req, NextResponse.json({ error: 'Ese formato de imagen no vale. Usá JPG, PNG o WebP.' }, { status: 400 }));
     }
     if (archivo.size > FOTO_PERFIL_MAX_BYTES) {
       return conCorsWidget(req, NextResponse.json({ error: 'La imagen no puede superar 5 MB.' }, { status: 400 }));
@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
       .createSignedUrl(r.socioId, 3600);
     if (errorFirma || !firmada) {
       Sentry.captureException(errorFirma ?? new Error('sin URL firmada tras subir'), { tags: { area: 'foto-perfil', paso: 'firmar-tras-subir' } });
-      return conCorsWidget(req, errorInterno('public/foto-perfil:POST:firma', errorFirma ?? new Error('sin URL'), 'La foto se guardó, pero no se pudo mostrar. Recarga la página.'));
+      return conCorsWidget(req, errorInterno('public/foto-perfil:POST:firma', errorFirma ?? new Error('sin URL'), 'La foto se guardó, pero no se pudo mostrar. Recargá la página.'));
     }
 
     return conCorsWidget(req, NextResponse.json({ url: firmada.signedUrl }));

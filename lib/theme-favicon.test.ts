@@ -22,7 +22,7 @@ test('forma: solo https, sin credenciales y acotada', () => {
   assert.equal(faviconConFormaValida(larga), false, 'pasa del tope');
 });
 
-test('del estudio: sus tres ficheros de marca en nuestro Storage, con o sin cache-bust', () => {
+test('del estudio: sus tres archivos de marca en nuestro Storage, con o sin cache-bust', () => {
   assert.equal(esFaviconDelEstudio(`${PUBLICO}/favicon-s1?v=1726400000000`, 's1', BASE), true);
   assert.equal(esFaviconDelEstudio(`${PUBLICO}/favicon-borrador-s1?v=1`, 's1', BASE), true);
   assert.equal(esFaviconDelEstudio(`${PUBLICO}/logo-s1`, 's1', BASE), true, 'el logo que pone la bienvenida');
@@ -32,7 +32,7 @@ test('del estudio: sus tres ficheros de marca en nuestro Storage, con o sin cach
 test('del estudio: nada fuera de su sitio exacto', () => {
   const casos: [string, string][] = [
     [`${PUBLICO}/favicon-s2`, 'de otro estudio'],
-    [`${PUBLICO}/favicon-s1-otra`, 'sufijo añadido'],
+    [`${PUBLICO}/favicon-s1-otra`, 'sufijo agregado'],
     [`${PUBLICO}/portal-s1-banner`, 'otra pieza del estudio'],
     [`${BASE}/storage/v1/object/public/otro-bucket/favicon-s1`, 'otro bucket'],
     [`${PUBLICO}/favicon-s1/../favicon-s2`, 'ruta con ..'],

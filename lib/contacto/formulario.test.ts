@@ -80,5 +80,5 @@ test('vías de contacto: email a mailto y teléfono a tel con solo dígitos y el
 test('vías de contacto: lo vacío o sin dígitos no se ofrece', () => {
   assert.deepEqual(viasDeContacto(null, null), []);
   assert.deepEqual(viasDeContacto('  ', ''), []);
-  assert.deepEqual(viasDeContacto(' hola@example.com ', 'llámanos'), [{ texto: 'hola@example.com', href: 'mailto:hola@example.com' }]);
+  assert.deepEqual(viasDeContacto(' hola@example.com ', 'llamanos'), [{ texto: 'hola@example.com', href: 'mailto:hola@example.com' }]);
 });

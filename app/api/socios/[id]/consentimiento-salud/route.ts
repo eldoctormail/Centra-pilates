@@ -40,7 +40,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const body = (await req.json().catch(() => null)) as { firma?: unknown; firmante?: unknown } | null;
   const firma = normalizarFirma(body?.firma);
   if (!firma) {
-    return NextResponse.json({ error: 'Escribe el nombre completo de quien autoriza.' }, { status: 400 });
+    return NextResponse.json({ error: 'Escribí el nombre completo de quien autoriza.' }, { status: 400 });
   }
 
   const acceso = await comprobarAccesoSaludSocia(sesion, socioId, { exigirConsentimiento: false });

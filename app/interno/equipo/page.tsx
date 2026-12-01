@@ -38,7 +38,7 @@ function diasSin(iso: string | null): number | null {
  * una casilla en gris sin explicación se lee como un fallo de la aplicación.
  */
 function vetoDe(mis: readonly string[], p: Permiso): string | null {
-  if (!tienePermiso(mis, p)) return 'No puedes conceder un permiso que tú no tienes.';
+  if (!tienePermiso(mis, p)) return 'No podés conceder un permiso que vos no tenés.';
   if (PERMISOS_SOLO_CEO.includes(p) && !mis.includes('admin.full')) {
     return 'Este permiso no se delega: solo lo concede quien tiene acceso total.';
   }
@@ -98,7 +98,7 @@ function Presets({ mis, onElegir }: { mis: readonly string[]; onElegir: (p: stri
         return (
           <button
             key={nombre} type="button" disabled={off}
-            title={off ? 'Incluye permisos que tú no puedes conceder.' : preset.descripcion}
+            title={off ? 'Incluye permisos que vos no podés conceder.' : preset.descripcion}
             onClick={() => onElegir([...preset.permisos])}
             className="rounded-lg border border-border px-2.5 py-1 text-[12px] font-semibold text-foreground disabled:opacity-40"
           >
@@ -144,7 +144,7 @@ function Ficha({ m, mis, soyYo, onGuardado }: {
         <div>
           <p className="text-[14px] font-bold text-foreground">
             {m.nombre}
-            {soyYo && <span className="ml-1.5 text-[11.5px] font-semibold text-muted-foreground">(tú)</span>}
+            {soyYo && <span className="ml-1.5 text-[11.5px] font-semibold text-muted-foreground">(vos)</span>}
             {m.permisos.includes('admin.full') && (
               <ShieldCheck className="ml-1.5 inline size-3.5 text-brand-medio" aria-label="Acceso total" />
             )}
@@ -180,7 +180,7 @@ function Ficha({ m, mis, soyYo, onGuardado }: {
           Se dice, en vez de esconder el botón y que parezca que falta algo. */}
       {soyYo ? (
         <p className="mt-2.5 text-[12px] text-muted-foreground">
-          No puedes cambiar tu propio acceso. Que te lo cambie otra persona del equipo.
+          No podés cambiar tu propio acceso. Que te lo cambie otra persona del equipo.
         </p>
       ) : !abierto ? (
         <button
@@ -264,13 +264,13 @@ function Alta({ mis, onCreado }: { mis: readonly string[]; onCreado: () => void 
   if (entregar) {
     return (
       <div data-testid="credenciales" className="rounded-2xl border border-brand-medio/40 bg-card px-4 py-3.5">
-        <p className="text-[14px] font-bold text-foreground">Cuenta creada. Pásale estos datos.</p>
+        <p className="text-[14px] font-bold text-foreground">Cuenta creada. Pasale estos datos.</p>
         <p className="mt-1 text-[12px] text-muted-foreground">
-          Esta contraseña no se puede volver a ver desde aquí: se guarda cifrada. Si se
+          Esta contraseña no se puede volver a ver desde acá: se guarda cifrada. Si se
           pierde, la persona entra con «He olvidado mi contraseña».
         </p>
         <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
-          <dt className="text-muted-foreground">Entra en</dt>
+          <dt className="text-muted-foreground">Entrá en</dt>
           <dd className="font-mono text-foreground">tentare.app/login</dd>
           <dt className="text-muted-foreground">Email</dt>
           <dd className="font-mono text-foreground">{entregar.email}</dd>
@@ -278,8 +278,8 @@ function Alta({ mis, onCreado }: { mis: readonly string[]; onCreado: () => void 
           <dd className="font-mono text-foreground">{entregar.password}</dd>
         </dl>
         <p className="mt-2.5 text-[12px] text-muted-foreground">
-          Dile que la cambie en Mi perfil en cuanto entre: mientras no lo
-          haga, tú también conoces su contraseña y sus acciones no son del todo suyas.
+          Decile que la cambie en Mi perfil en cuanto entre: mientras no lo
+          haga, vos también conocés su contraseña y sus acciones no son del todo suyas.
         </p>
         <button
           type="button" onClick={() => setEntregar(null)}
@@ -297,7 +297,7 @@ function Alta({ mis, onCreado }: { mis: readonly string[]; onCreado: () => void 
         type="button" onClick={() => setAbierto(true)}
         className="flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-[13px] font-bold text-brand-foreground"
       >
-        <UserPlus className="size-4" /> Añadir a alguien
+        <UserPlus className="size-4" /> Agregar a alguien
       </button>
     );
   }
@@ -307,7 +307,7 @@ function Alta({ mis, onCreado }: { mis: readonly string[]; onCreado: () => void 
   return (
     <div className="rounded-2xl border border-border bg-card px-4 py-3.5">
       <div className="flex items-center justify-between">
-        <p className="text-[14px] font-bold text-foreground">Añadir a alguien al equipo</p>
+        <p className="text-[14px] font-bold text-foreground">Agregar a alguien al equipo</p>
         <button type="button" onClick={() => setAbierto(false)} aria-label="Cerrar">
           <X className="size-4 text-muted-foreground" />
         </button>
@@ -328,7 +328,7 @@ function Alta({ mis, onCreado }: { mis: readonly string[]; onCreado: () => void 
         placeholder="Contraseña inicial (mínimo 8 caracteres)"
       />
       <p className="mt-1.5 text-[11.5px] text-muted-foreground">
-        Se le crea la cuenta con esa contraseña y le pasas los datos para que entre.
+        Se le crea la cuenta con esa contraseña y le pasás los datos para que entre.
         Si ese email ya tiene cuenta en Centra, se enlaza la suya y la contraseña
         se ignora.
       </p>

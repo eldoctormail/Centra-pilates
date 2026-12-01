@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
   const sesionStaff = await verificarSesionStaff(req);
   if (!sesionStaff) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesionStaff.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para importar reservas' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar reservas' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { rows?: FilaReserva[]; batchId?: string; aforo?: unknown } | null;
@@ -222,7 +222,7 @@ export async function POST(req: NextRequest) {
       .update({ aforo_maximo: a.nuevoAforo }).eq('id', a.sesionId).eq('studio_id', studioId);
     if (errAforo) {
       return errorInterno('reservas:import:aforo', errAforo,
-        `No se ha podido ampliar el aforo de una clase (${aforoAmpliado} ampliadas) y no se ha importado ninguna reserva. Vuelve a intentarlo.`);
+        `No se ha podido ampliar el aforo de una clase (${aforoAmpliado} ampliadas) y no se ha importado ninguna reserva. Volvé a intentarlo.`);
     }
     aforoAmpliado++;
   }
@@ -251,7 +251,7 @@ export async function POST(req: NextRequest) {
       }
       return errorInterno('reservas:import', error,
         `Se han importado ${importadas} reservas y el proceso se ha detenido ahí. `
-        + 'Comprueba que las socias y las clases del archivo existan ya en tu cuenta, y vuelve a subirlo.',
+        + 'Comprobá que las socias y las clases del archivo existan ya en tu cuenta, y volvé a subirlo.',
         500, { importadas });
     }
     idsCreados.push(...lote.map(l => l.id));

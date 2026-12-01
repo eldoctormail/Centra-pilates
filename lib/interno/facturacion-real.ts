@@ -165,7 +165,7 @@ export function lineaMercadoPago(
     motivo = 'No se pudo preguntar a Mercado Pago por esta suscripción';
   } else if (!pre) {
     estado = creeQueTieneAcceso ? 'descuadre' : 'cancelado';
-    if (creeQueTieneAcceso) motivo = 'Mercado Pago no encuentra la suscripción y aquí sigue con acceso';
+    if (creeQueTieneAcceso) motivo = 'Mercado Pago no encuentra la suscripción y acá sigue con acceso';
   } else if (pre.status === 'authorized') {
     if (estadoBd === 'gratis') {
       estado = 'descuadre';
@@ -279,7 +279,7 @@ export function cruzarFacturacion(
         : 'Tiene acceso en la base y no hay nada en Stripe';
     }
     if (sub && !COBRANDO.has(sub.status) && !EN_PRUEBA.has(sub.status) && creeQueTieneAcceso) {
-      motivo = `Stripe dice «${sub.status}» y aquí sigue con acceso`;
+      motivo = `Stripe dice «${sub.status}» y acá sigue con acceso`;
     }
 
     const renueva = iso(

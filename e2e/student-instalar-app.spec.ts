@@ -115,7 +115,7 @@ test.describe('Student PWA · instalar la app', () => {
       await expect(fila).toHaveAttribute('data-estado', 'ios-guia');
       await fila.click();
       await expect(page.getByTestId('pasos-instalar').getByRole('listitem')).toHaveCount(3);
-      await expect(page.getByTestId('pasos-instalar')).toContainText('Añadir a pantalla de inicio');
+      await expect(page.getByTestId('pasos-instalar')).toContainText('Agregar a pantalla de inicio');
       await expect(page.getByTestId('instalar-app')).toHaveCount(0);
     });
   });

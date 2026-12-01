@@ -75,8 +75,8 @@ test.describe('Etiquetas de clientes', () => {
       return r.fulfill({ status: 204 });
     });
     await ir(page, 'clientas/soc-1');
-    await page.getByRole('button', { name: 'Añadir', exact: true }).click();
-    const dialogo = page.getByRole('dialog').filter({ hasText: 'Añadir etiqueta' });
+    await page.getByRole('button', { name: 'Agregar', exact: true }).click();
+    const dialogo = page.getByRole('dialog').filter({ hasText: 'Agregar etiqueta' });
     // Se ofrece la del catálogo (VIP) y las sugeridas de serie que el estudio aún no tiene, no las que ya lleva.
     await expect(dialogo.getByRole('button', { name: 'VIP', exact: true })).toBeVisible();
     await expect(dialogo.getByRole('button', { name: 'Lesión', exact: true })).toBeVisible();
@@ -106,7 +106,7 @@ test.describe('Etiquetas de clientes', () => {
     await abrirCajon(page);
     await cajon(page).getByLabel('Nombre de la etiqueta').fill('  Mamás  ');
     await cajon(page).getByRole('radio', { name: 'Verde' }).first().click();
-    await cajon(page).getByRole('button', { name: 'Añadir etiqueta' }).click();
+    await cajon(page).getByRole('button', { name: 'Agregar etiqueta' }).click();
     await expect(fila(page, 'Mamás')).toBeVisible();
     expect(rastro.creadas).toHaveLength(1);
     expect(rastro.creadas[0]).toMatchObject({ nombre: 'Mamás', color: 'verde' });
@@ -118,7 +118,7 @@ test.describe('Etiquetas de clientes', () => {
     const rastro = await abrir(page);
     await abrirCajon(page);
     await cajon(page).getByLabel('Nombre de la etiqueta').fill('vip');
-    await cajon(page).getByRole('button', { name: 'Añadir etiqueta' }).click();
+    await cajon(page).getByRole('button', { name: 'Agregar etiqueta' }).click();
     await expect(cajon(page).getByRole('alert')).toHaveText('Ya hay una etiqueta con ese nombre.');
     expect(rastro.creadas, 'no debería haber llegado al servidor').toHaveLength(0);
   });
@@ -127,7 +127,7 @@ test.describe('Etiquetas de clientes', () => {
     const rastro = await abrir(page, { crear: 'repetida' });
     await abrirCajon(page);
     await cajon(page).getByLabel('Nombre de la etiqueta').fill('Mañanas');
-    await cajon(page).getByRole('button', { name: 'Añadir etiqueta' }).click();
+    await cajon(page).getByRole('button', { name: 'Agregar etiqueta' }).click();
     await expect(cajon(page).getByRole('alert')).toHaveText('Ya hay una etiqueta con ese nombre.');
     expect(rastro.creadas.length, 'se intentó crearla').toBeGreaterThan(0);
     await expect(fila(page, 'Mañanas')).toHaveCount(0);

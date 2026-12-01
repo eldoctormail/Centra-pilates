@@ -66,7 +66,7 @@ test.describe('Crear un estudio de principio a fin', () => {
     await page.getByRole('button', { name: /días gratis/ }).click();
 
     await expect.poll(() => altas).toBe(1);
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
 
     // El estudio y el plan viajan en la metadata del usuario: es lo único que
     // hace que el alta sobreviva a confirmar el email desde OTRO dispositivo.
@@ -89,7 +89,7 @@ test.describe('Crear un estudio de principio a fin', () => {
     await rellenarPaso3(page);
     await page.getByRole('button', { name: /días gratis/ }).click();
 
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
     const pendiente = (metadata as { pending_studio?: Record<string, unknown> } | null)?.pending_studio;
     expect(pendiente).toMatchObject({ plan: 'BASE' });
   });
@@ -131,11 +131,11 @@ test.describe('Cuando algo va mal', () => {
   test('sin nombre de estudio no deja pasar de paso', async ({ page }) => {
     await page.goto('/crear-estudio');
     await page.getByRole('button', { name: 'Continuar' }).click();
-    await expect(page.getByText('Escribe el nombre de tu estudio.')).toBeVisible();
+    await expect(page.getByText('Escribí el nombre de tu estudio.')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Tu estudio' })).toBeVisible();
   });
 
-  test('una contraseña corta se avisa aquí, sin gastar un viaje al servidor', async ({ page }) => {
+  test('una contraseña corta se avisa acá, sin gastar un viaje al servidor', async ({ page }) => {
     let altas = 0;
     await page.route('**/auth/v1/signup**', route => { altas += 1; return json(route, ALTA_PENDIENTE_DE_EMAIL); });
 
@@ -167,7 +167,7 @@ test.describe('Cuando algo va mal', () => {
     // El contador es lo que hace este test real: sin él, «no dijo éxito»
     // también sería cierto si el botón no hubiera enviado nada.
     await expect.poll(() => intentos).toBeGreaterThan(0);
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Tu cuenta' })).toBeVisible();
   });
 
@@ -199,7 +199,7 @@ test.describe('Cuando algo va mal', () => {
     await expect(page.getByText(/filtraciones de datos/)).toBeVisible();
     await expect(page.getByText(/al menos 6 caracteres/)).toHaveCount(0);
     await expect(page.getByText(/demasiado corta/)).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toHaveCount(0);
     // Y el botón vuelve a estar disponible para probar con otra.
     await expect(page.getByRole('button', { name: /días gratis/ })).toBeEnabled();
   });
@@ -215,7 +215,7 @@ test.describe('Cuando algo va mal', () => {
     await page.getByRole('button', { name: /días gratis/ }).click();
 
     await expect.poll(() => intentos).toBeGreaterThan(0);
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toHaveCount(0);
     // Y el botón vuelve a estar disponible: un alta que falla y deja el botón
     // girando para siempre es un abandono garantizado.
     await expect(page.getByRole('button', { name: /días gratis/ })).toBeEnabled();
@@ -234,11 +234,11 @@ test.describe('Cuando algo va mal', () => {
     await page.getByRole('button', { name: /días gratis/ }).click();
 
     await expect(page.getByText(/Ya hay una cuenta con este email/)).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toHaveCount(0);
   });
 });
 
-test.describe('En el móvil', () => {
+test.describe('En el celular', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
   test('los tres pasos caben y se puede llegar hasta el final', async ({ page }) => {
@@ -257,7 +257,7 @@ test.describe('En el móvil', () => {
     const boton = page.getByRole('button', { name: /días gratis/ });
     await expect(boton).toBeVisible();
     await boton.click();
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
   });
 
   test('la página no se desborda a lo ancho', async ({ page }) => {
@@ -266,7 +266,7 @@ test.describe('En el móvil', () => {
     // El paso del plan es el más ancho (tres tarjetas): si algo se sale, es aquí.
     const desborda = await page.evaluate(() =>
       document.documentElement.scrollWidth > document.documentElement.clientWidth);
-    expect(desborda, 'la pantalla del plan se sale a lo ancho en móvil').toBe(false);
+    expect(desborda, 'la pantalla del plan se sale a lo ancho en el celular').toBe(false);
   });
 });
 
@@ -541,9 +541,9 @@ test.describe('El servidor sabe en qué paso se quedó el alta', () => {
     await pasarDelPlan(page);
     await rellenarPaso3(page);
     await page.getByRole('button', { name: /días gratis/ }).click();
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
 
     expect(altas, 'la cuenta se pidió de verdad').toBe(1);
-    expect(llamadas, 'sin sesión no hay cuenta a la que apuntar nada').toBe(0);
+    expect(llamadas, 'sin sesión no hay cuenta a la que anotar nada').toBe(0);
   });
 });

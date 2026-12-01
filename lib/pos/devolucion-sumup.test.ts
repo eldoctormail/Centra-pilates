@@ -45,9 +45,9 @@ test('⚠️ la ruta: el dinero sale antes que el libro; si el libro falla con S
   assert.match(f, /yaEstaba: sumup\?\.yaEstaba \?\? false,/, 'si no salió dinero nuevo, la pantalla lo sabe');
 });
 
-test('la pantalla de Ventas no dice «devuelto a su tarjeta» cuando no salió dinero, y ofrece apuntar sin devolver', () => {
+test('la pantalla de Ventas no dice «devuelto a su tarjeta» cuando no salió dinero, y ofrece anotar sin devolver', () => {
   const f = leer('components/pos/hoja-ventas.tsx');
-  assert.match(f, /r\.yaEstaba\n\s+\/\/[^\n]*\n\s+\/\/[^\n]*\n\s+\? `Apuntada la devolución/);
+  assert.match(f, /r\.yaEstaba\n\s+\/\/[^\n]*\n\s+\/\/[^\n]*\n\s+\? `Anotada la devolución/);
   assert.match(f, /setPuedeSoloApuntar\(r\.codigo === 'SUMUP_YA_DEVUELTO'\)/);
   assert.match(leer('lib/pos/sumup-devolucion.ts'), /export const CODIGO_SUMUP_YA_DEVUELTO = 'SUMUP_YA_DEVUELTO';/);
 });

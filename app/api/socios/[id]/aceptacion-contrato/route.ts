@@ -23,7 +23,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para registrar el contrato de un cliente.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para registrar el contrato de un cliente.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'socios-aceptacion-contrato', { max: 30, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const { id: socioId } = await params;
   const body = (await req.json().catch(() => null)) as { firma?: unknown; versionTexto?: unknown } | null;
   const firma = normalizarFirma(body?.firma);
-  if (!firma) return NextResponse.json({ error: 'Escribe el nombre completo de quien firma.' }, { status: 400 });
+  if (!firma) return NextResponse.json({ error: 'Escribí el nombre completo de quien firma.' }, { status: 400 });
 
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 500 });

@@ -47,7 +47,7 @@ export function ElegirHueco({ spots, ocupados, elegido, onElegir }: {
 }) {
   return (
     <div style={{ marginTop: 12 }}>
-      <p className="t-label" style={{ marginBottom: 7 }}>Elige tu sitio</p>
+      <p className="t-label" style={{ marginBottom: 7 }}>Elegí tu sitio</p>
       <div
         style={{
           // El puente de tokens: el selector es del widget y habla su paleta.
@@ -69,7 +69,7 @@ export function ElegirHueco({ spots, ocupados, elegido, onElegir }: {
       {/* Opcional a propósito: sin elegir, el estudio le asigna uno. Decirlo
           evita que se quede atascada creyendo que hace falta. */}
       <p className="t-meta" style={{ marginTop: 7, textAlign: 'center' }}>
-        {elegido ? 'Puedes tocarlo otra vez para quitarlo.' : 'Si no eliges, te asignan uno al llegar.'}
+        {elegido ? 'Podés tocarlo otra vez para quitarlo.' : 'Si no elegís, te asignan uno al llegar.'}
       </p>
     </div>
   );

@@ -42,8 +42,8 @@ export async function POST(req: NextRequest) {
   if (!puedeComprarPacks(sesion.rol)) {
     return NextResponse.json({
       error: puedeUsarAsistente(sesion.rol)
-        ? 'Solo la propietaria puede comprar consultas. Pídeselo a ella.'
-        : 'No tienes permiso para esto',
+        ? 'Solo la propietaria puede comprar consultas. Pedíselo a ella.'
+        : 'No tenés permiso para esto',
       codigo: 'SOLO_PROPIETARIA',
     }, { status: 403 });
   }
@@ -66,6 +66,6 @@ export async function POST(req: NextRequest) {
     if ('error' in r) return NextResponse.json({ error: 'Estudio no encontrado' }, { status: 404 });
     return NextResponse.json({ url: r.url }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {
-    return errorInterno('asistente/packs:POST', err, 'No se pudo abrir el pago. Inténtalo de nuevo en un momento: no se ha cobrado nada.');
+    return errorInterno('asistente/packs:POST', err, 'No se pudo abrir el pago. Intentalo de nuevo en un momento: no se ha cobrado nada.');
   }
 }

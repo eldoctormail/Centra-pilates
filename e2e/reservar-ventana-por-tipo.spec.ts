@@ -113,8 +113,8 @@ test.describe('La ventana de cancelación que se enseña es la de la clase, no s
     await mockBackend(page);
     await page.goto(`/reservar/${SLUG}`);
     await expect(page.getByText('CÓMO FUNCIONA')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('Cancela gratis hasta 24 h antes, según la clase.')).toBeVisible();
-    await expect(page.getByText(/Cancela gratis hasta 12/)).toHaveCount(0);
+    await expect(page.getByText('Cancelá gratis hasta 24 h antes, según la clase.')).toBeVisible();
+    await expect(page.getByText(/Cancelá gratis hasta 12/)).toHaveCount(0);
   });
 
   // ⚠️ Misma familia de fallo que la de arriba, en la otra dirección. El tope

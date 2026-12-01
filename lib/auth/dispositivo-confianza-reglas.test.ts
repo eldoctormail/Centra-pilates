@@ -70,7 +70,7 @@ test('nombre del dispositivo: lo que la persona reconoce en la lista', () => {
   assert.equal(nombreDispositivo(chromeWin), 'Windows · Chrome');
   assert.equal(nombreDispositivo(edge), 'Windows · Edge');
   assert.equal(nombreDispositivo(android), 'Móvil Android · Chrome');
-  assert.equal(nombreDispositivo(null), 'Ordenador');
+  assert.equal(nombreDispositivo(null), 'Computadora');
 });
 
 test('IP: se guarda para enseñarla, nunca «unknown»', () => {

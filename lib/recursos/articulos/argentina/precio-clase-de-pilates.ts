@@ -28,7 +28,7 @@ const articulo: Articulo = {
   respuesta:
     'En noviembre de 2026, las tarifas que publican los estudios de pilates reformer en Argentina van de unos $16.000 a $22.000 por clase dentro de un pack, y de $20.000 a $25.000 la clase suelta o de prueba. Un estudio de Recoleta cobra $88.000 el pack de 4 clases y $199.000 el de 12. Con la inflación, estas cifras caducan rápido: compara siempre con estudios de tu zona y con la fecha a la vista.',
   entradilla:
-    'Poner precio a una clase de pilates en Argentina tiene un problema que en otros países no existe: lo que hoy es caro, en seis meses es barato. Aquí tienes tarifas reales publicadas por estudios, con la fecha en que se consultaron, y una forma de calcular la tuya que aguanta las actualizaciones.',
+    'Poner precio a una clase de pilates en Argentina tiene un problema que en otros países no existe: lo que hoy es caro, en seis meses es barato. Acá tenés tarifas reales publicadas por estudios, con la fecha en que se consultaron, y una forma de calcular la tuya que aguanta las actualizaciones.',
   secciones: [
     {
       id: 'precios-publicados',
@@ -62,7 +62,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un blog de SyncroFitness, un software de gestión para gimnasios argentino, publicó en abril de 2026 una guía de precios con rangos por tipo de estudio. No explica de dónde salen, y es de un proveedor del sector, así que tómala como orientación y no como estadística:',
+            'Un blog de SyncroFitness, un software de gestión para gimnasios argentino, publicó en abril de 2026 una guía de precios con rangos por tipo de estudio. No explica de dónde salen, y es de un proveedor del sector, así que tomala como orientación y no como estadística:',
         },
         {
           t: 'tabla',
@@ -77,7 +77,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Que el pack de 8 de Aditi esté en $144.000 en noviembre, por encima del rango premium de abril, no quiere decir que sea caro: dice cuánto envejece un precio en siete meses. Por eso aquí cada cifra lleva su fecha.',
+            'Que el pack de 8 de Aditi esté en $144.000 en noviembre, por encima del rango premium de abril, no quiere decir que sea caro: dice cuánto envejece un precio en siete meses. Por eso acá cada cifra lleva su fecha.',
         },
       ],
     },
@@ -93,7 +93,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'El motivo es la comisión que cobra el medio de pago con tarjeta o billetera, y el tiempo que tarda en acreditarse. Si lo haces, anúncialo claro y en todos lados igual, y registra también esos cobros: el efectivo que no se apunta es el que después no cuadra.',
+            'El motivo es la comisión que cobra el medio de pago con tarjeta o billetera, y el tiempo que tarda en acreditarse. Si lo hacés, anuncialo claro y en todos lados igual, y registrá también esos cobros: el efectivo que no se apunta es el que después no cuadra.',
         },
         {
           t: 'llamada',
@@ -109,17 +109,17 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Suma tus costos fijos del mes', texto: 'Alquiler, expensas, servicios, la instructora, el monotributo o tus impuestos, el software y el mantenimiento de los reformers.' },
-            { titulo: 'Calcula las plazas que de verdad vendes', texto: 'Clases por semana, por plazas por clase, por la ocupación real (no la ideal). Un 60 % o 70 % es una base prudente para empezar.' },
-            { titulo: 'Divide', texto: 'Costos del mes entre plazas vendidas: ese es tu costo por plaza. Tu precio por clase dentro del pack tiene que estar por encima, con margen.' },
-            { titulo: 'Compara con tu zona', texto: 'Mira tres o cuatro estudios cerca del tuyo, con la fecha en que miras. Si estás muy por encima, tiene que verse por qué.' },
-            { titulo: 'Decide cuándo actualizas', texto: 'Fija de antemano cada cuánto revisas precios (por ejemplo, cada dos o tres meses) y avísalo a tus alumnas con tiempo.' },
+            { titulo: 'Sumá tus costos fijos del mes', texto: 'Alquiler, expensas, servicios, la instructora, el monotributo o tus impuestos, el software y el mantenimiento de los reformers.' },
+            { titulo: 'Calculá las plazas que de verdad vendés', texto: 'Clases por semana, por plazas por clase, por la ocupación real (no la ideal). Un 60 % o 70 % es una base prudente para empezar.' },
+            { titulo: 'Dividí', texto: 'Costos del mes entre plazas vendidas: ese es tu costo por plaza. Tu precio por clase dentro del pack tiene que estar por encima, con margen.' },
+            { titulo: 'Compará con tu zona', texto: 'Mirá tres o cuatro estudios cerca del tuyo, con la fecha en que mirás. Si estás muy por encima, tiene que verse por qué.' },
+            { titulo: 'Decidí cuándo actualizás', texto: 'Fija de antemano cada cuánto revisás precios (por ejemplo, cada dos o tres meses) y avisalo a tus alumnas con tiempo.' },
           ],
         },
         {
           t: 'p',
           texto:
-            'Si eres responsable inscripta, recuerda que el precio que cobra la alumna incluye el IVA: está explicado en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates). Para el cálculo completo de ingresos y costos, [la rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates) tiene una calculadora.',
+            'Si sos responsable inscripta, recuerda que el precio que cobra la alumna incluye el IVA: está explicado en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates). Para el cálculo completo de ingresos y costos, [la rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates) tiene una calculadora.',
         },
       ],
     },
@@ -154,15 +154,15 @@ const articulo: Articulo = {
     },
     {
       q: '¿Conviene dar descuento por efectivo?',
-      a: 'Muchos estudios lo hacen, del orden del 10 %, para compensar la comisión de la tarjeta o la billetera. Si lo das, anúncialo igual en todos lados y registra esos cobros.',
+      a: 'Muchos estudios lo hacen, del orden del 10 %, para compensar la comisión de la tarjeta o la billetera. Si lo das, anuncialo igual en todos lados y registrá esos cobros.',
     },
     {
       q: '¿Cada cuánto actualizo el precio?',
-      a: 'Decide una frecuencia fija, por ejemplo cada dos o tres meses, y avisa con tiempo. Con packs de vencimiento corto, el precio nuevo entra en la siguiente renovación.',
+      a: 'Decidí una frecuencia fija, por ejemplo cada dos o tres meses, y avisá con tiempo. Con packs de vencimiento corto, el precio nuevo entra en la siguiente renovación.',
     },
     {
       q: '¿El precio lleva IVA?',
-      a: 'Si eres monotributista, no lo sumas aparte. Si eres responsable inscripta, la clase lleva el 21 % de IVA.',
+      a: 'Si sos monotributista, no lo sumás aparte. Si sos responsable inscripta, la clase lleva el 21 % de IVA.',
     },
   ],
   fuentes: [
@@ -179,7 +179,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Packs, abonos y clases sueltas en un mismo sitio',
     texto:
-      'En Centra configuras packs, abonos mensuales y clases sueltas con su vencimiento, y tus alumnas reservan y pagan con Mercado Pago desde el teléfono. Empieza gratis, sin tarjeta.',
+      'En Centra configurás packs, abonos mensuales y clases sueltas con su vencimiento, y tus alumnas reservan y pagan con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Las tarifas cambian cada pocos meses con la inflación: revisar las de Aditi y Allegra (y su fecha) antes de cada actualización del artículo.',

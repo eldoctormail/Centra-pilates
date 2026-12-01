@@ -64,7 +64,7 @@ test('si el saldo no cuadra con el ledger, se avisa de que manda el saldo', asyn
   })));
   await page.goto(`${BONOS}/sus-1`, { waitUntil: 'domcontentloaded' });
   await expect(page.getByTestId('movimientos-no-cuadra')).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByTestId('movimientos-bono')).toContainText('Apuntamos cada movimiento desde el dom 2 ago');
+  await expect(page.getByTestId('movimientos-bono')).toContainText('Anotamos cada movimiento desde el dom 2 ago');
   expect(cuerpos.length).toBeGreaterThan(0);
 });
 
@@ -94,7 +94,7 @@ test('cuota con tope: «Esta semana 2 de 2» cuenta también la de recuperación
   await page.goto(BONOS, { waitUntil: 'domcontentloaded' });
   const semana = page.getByTestId('cuota-hero');
   await expect(semana.getByTestId('semana-cifra')).toHaveText('2 de 2', { timeout: 60_000 });
-  await expect(semana.getByTestId('semana-queda')).toHaveText('Ya tienes todas las de esta semana.');
+  await expect(semana.getByTestId('semana-queda')).toHaveText('Ya tenés todas las de esta semana.');
   await expect(semana).toContainText('1 de ellas, con recuperación');
   expect(cuerpos.some((c) => (c.semanaDe as string[] | undefined)?.includes('sus-mes'))).toBe(true);
   // Una cuota no tiene movimientos de sesiones.

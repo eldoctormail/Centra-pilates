@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeVerFinanzas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver los pagos importados' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver los pagos importados' }, { status: 403 });
   }
   const resumen = await dbResumenPagosHistoricosPorDia(sesion.studioId);
   if (!resumen) return NextResponse.json({ error: 'No se han podido leer los pagos importados' }, { status: 500 });

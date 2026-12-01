@@ -13,7 +13,7 @@ const raiz = join(import.meta.dirname, '..', '..');
 const leer = (p: string) => readFileSync(join(raiz, p), 'utf8');
 const sinComentarios = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 
-test('cobrarReciboOffSession: comprueba la cuenta, RESERVA el recibo y solo entonces llama a Stripe', () => {
+test('cobrarReciboOffSession: comprobá la cuenta, RESERVA el recibo y solo entonces llama a Stripe', () => {
   const s = sinComentarios(leer('lib/billing/stripe-cobros.ts'));
   const cuenta = s.indexOf('estadoCobroCuenta(');
   const reserva = s.indexOf('reservarCobroOffSession(');

@@ -8,17 +8,17 @@ import { AyudaPlataformas } from '@/components/ayuda/AyudaPlataformas';
 export default function Contenido() {
   return (
     <>
-      <AyudaPaso numero={1} titulo="Ve a Paquetes">
+      <AyudaPaso numero={1} titulo="Andá a Paquetes">
         <AyudaPlataformas
           escritorio={<p>En el menú de la izquierda, <strong>Paquetes</strong>.</p>}
-          movil={<p>Pulsa el botón de menú de la barra de abajo (<strong>Abrir el menú</strong>) y elige <strong>Paquetes</strong>.</p>}
+          movil={<p>Tocá el botón de menú de la barra de abajo (<strong>Abrir el menú</strong>) y elige <strong>Paquetes</strong>.</p>}
         />
         <p style={{ marginTop: 10 }}>
-          Ahí tienes tus tarifas separadas en Suscripciones, Bonos y Bajo demanda, y el botón <strong>Crear</strong> para una nueva.
+          Ahí tenés tus tarifas separadas en Suscripciones, Bonos y Bajo demanda, y el botón <strong>Crear</strong> para una nueva.
         </p>
       </AyudaPaso>
 
-      <AyudaPaso numero={2} titulo="Elige el tipo y complétalo">
+      <AyudaPaso numero={2} titulo="Elegí el tipo y completalo">
         <p style={{ margin: 0 }}>
           Primero el tipo —Cuota, Bono de sesiones o Clase suelta, ver{' '}
           <Link href="/ayuda/bonos/tipos-de-bono" style={{ color: 'inherit', textDecoration: 'underline' }}>tipos de bono</Link>—; luego nombre, precio, sesiones, caducidad o cada cuánto se cobra según el tipo, y en qué clases vale.
@@ -26,7 +26,7 @@ export default function Contenido() {
       </AyudaPaso>
 
       <AyudaResultado>
-        En cuanto lo guardas con «Disponible para vender» encendido (viene así), el plan ya está disponible para
+        En cuanto lo guardás con «Disponible para vender» encendido (viene así), el plan ya está disponible para
         asignar a un cliente o para que ella lo compre desde el checkout de tu portal.
       </AyudaResultado>
     </>

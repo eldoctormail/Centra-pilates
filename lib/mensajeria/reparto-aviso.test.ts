@@ -15,7 +15,7 @@ import { leerHasta } from './avisos-leidos.ts';
 const RECEPCION: FichaEquipo = { id: 'ins-rec', auth_user_id: 'recepcion', rol: 'RECEPCION', activo: true };
 const PROFE: FichaEquipo = { id: 'ins-profe', auth_user_id: 'profe', rol: 'INSTRUCTOR', activo: true };
 
-test('mostrador: escribe el cliente → la dueña como PROPIETARIO aunque sea socia del estudio, y recepción con su rol', () => {
+test('mostrador: escribí el cliente → la dueña como PROPIETARIO aunque sea socia del estudio, y recepción con su rol', () => {
   const r = repartirAvisoMensaje({
     tipo: 'ALUMNA_MOSTRADOR', remitente: 'ana',
     socia: { socioId: 'soc-ana', cuenta: 'ana' },

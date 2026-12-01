@@ -54,18 +54,18 @@ test('un pago devuelto entero es un intento nuevo; uno cobrado, no', () => {
 });
 
 // Revisión del 5-oct (#10): «te llegará la confirmación» solo si es verdad.
-test('«ya has pagado esta clase» dice lo que tiene: lugar, cola, pendiente, preparando o sin lugar', () => {
+test('«ya pagaste esta clase» dice lo que tiene: lugar, cola, pendiente, preparando o sin lugar', () => {
   const m = (reserva: string | null, entregado = true, cobro: 'cobrado' | 'procesando' = 'cobrado') => mensajeClaseYaPagada({ cobro, entregado, reserva });
-  assert.match(m('CONFIRMADA'), /tienes tu lugar/);
-  assert.match(m('ASISTIDA'), /tienes tu lugar/);
+  assert.match(m('CONFIRMADA'), /tenés tu lugar/);
+  assert.match(m('ASISTIDA'), /tenés tu lugar/);
   assert.match(m('LISTA_ESPERA'), /lista de espera/);
   assert.match(m('PENDIENTE_APROBACION'), /pendiente de que el estudio la apruebe/);
   assert.match(m(null, false), /estamos preparando tu reserva/);
   // Pagó y no tiene plaza (llena, tope semanal, la canceló): nunca «te llegará la confirmación».
   for (const sin of [null, 'CANCELADA']) {
     const t = m(sin);
-    assert.match(t, /no tienes lugar/);
-    assert.doesNotMatch(t, /confirmación|tienes tu lugar/);
+    assert.match(t, /no tenés lugar/);
+    assert.doesNotMatch(t, /confirmación|tenés tu lugar/);
   }
   assert.match(m(null, false, 'procesando'), /se está procesando/);
 });
@@ -151,7 +151,7 @@ test('cada repetición (también la de una clave derivada) se mira contra el cob
   assert.match(bucle, /if \(que === 'usar' && actual\) \{ paymentIntent = actual; break; \}/);
 });
 
-test('«ya has pagado» se responde con lo que dice su reserva, en las dos rutas', () => {
+test('«ya pagaste» se responde con lo que dice su reserva, en las dos rutas', () => {
   const emb = leer('app/api/public/checkout-embebido/route.ts');
   assert.doesNotMatch(emb, /MENSAJE_CLASE_YA_PAGADA/);
   assert.match(emb, /const error = mensajeClaseYaPagada\(\{/);

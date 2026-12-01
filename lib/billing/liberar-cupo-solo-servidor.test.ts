@@ -51,7 +51,7 @@ test('⚠️ `liberar_cupo_matricula` solo se llama desde servidor', () => {
     .filter(ruta => ruta !== 'lib/billing/matricula-online.ts');
 
   assert.deepEqual(culpables, [],
-    'estos ficheros nombran la RPC directamente; `authenticated` no tiene EXECUTE '
+    'estos archivos nombran la RPC directamente; `authenticated` no tiene EXECUTE '
     + 'sobre ella desde 20260912002351, así que desde el navegador daría '
     + '«permission denied for function». Pasa por `liberarCupoMatricula` con el cliente admin.');
 });

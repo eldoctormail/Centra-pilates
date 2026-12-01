@@ -104,7 +104,7 @@ test.describe('Liquidar por horas fichadas', () => {
     });
     const select = page.getByLabel('Relación de Marta Ruiz con el estudio');
     await expect(select).toHaveValue('', { timeout: 30_000 });
-    await expect(page.getByTestId('relacion-explicacion')).toContainText('Indica si trabaja contratada');
+    await expect(page.getByTestId('relacion-explicacion')).toContainText('Indicá si trabaja contratada');
     await select.selectOption('AUTONOMA');
     await expect(page.getByText('Guardado: como autónoma no fichará jornada, confirmará sus clases.')).toBeVisible({ timeout: 30_000 });
     await expect(select).toHaveValue('AUTONOMA');

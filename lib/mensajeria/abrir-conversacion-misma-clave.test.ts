@@ -61,7 +61,7 @@ function bloqueMostrador(sql: string): string {
 
 const { fichero, sql } = ultimaDefinicion();
 
-test('se ha leído una definición de verdad, no un fichero vacío', () => {
+test('se ha leído una definición de verdad, no un archivo vacío', () => {
   // Sin esto, un cambio de forma dejaría el test comparando cadenas vacías.
   assert.ok(sql.length > 1500, `${fichero} parece demasiado corto para definir la función`);
   assert.match(sql, /ALUMNA_MOSTRADOR/);

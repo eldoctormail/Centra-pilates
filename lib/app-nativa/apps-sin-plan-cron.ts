@@ -52,14 +52,14 @@ export async function revisarAppsSinPlan(admin: SupabaseClient, ahora = new Date
     } else if (accion.tipo === 'vuelve' && f.sin_plan_desde) {
       const cambios: Record<string, unknown> = { sin_plan_desde: null };
       // Pausada por no pagar y ahora vuelve a pagar: quien tramita la retoma (y la vuelve a publicar).
-      if (f.estado === 'PAUSADA') cambios.nota_interna = conNota(f.nota_interna, `${fechaMadrid(ahora)}: vuelve a pagar Estudio/Cadena. Retomarla (y volver a publicarla si se retiró).`);
+      if (f.estado === 'PAUSADA') cambios.nota_interna = conNota(f.nota_interna, `${fechaMadrid(ahora)}: volvé a pagar Estudio/Cadena. Retomarla (y volver a publicarla si se retiró).`);
       const { data: hecho } = await admin.from('apps_estudio').update(cambios)
         .eq('studio_id', f.studio_id).eq('sin_plan_desde', f.sin_plan_desde).select('studio_id');
       if (hecho?.length) {
         r.vuelven++;
         if (f.estado === 'PAUSADA') {
-          await avisarEquipoApps(`App de ${f.studios?.nombre ?? f.studio_id}: vuelve a pagar`,
-            'Su estudio vuelve a pagar Estudio o Cadena. Retómala en /interno → Apps de estudio y, si se retiró de la venta, vuelve a ponerla a la venta en App Store Connect.');
+          await avisarEquipoApps(`App de ${f.studios?.nombre ?? f.studio_id}: volvé a pagar`,
+            'Su estudio vuelve a pagar Estudio o Cadena. Retomala en /interno → Apps de estudio y, si se retiró de la venta, volvé a ponerla a la venta en App Store Connect.');
         }
       }
     } else if (accion.tipo === 'retirar' && f.sin_plan_desde) {

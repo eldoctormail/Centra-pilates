@@ -104,7 +104,7 @@ test('una columna nueva de ingresos_manuales obliga a decidir si el libro la cop
   assert.deepEqual(
     seCopian,
     ['base_imponible', 'concepto', 'creado_en', 'cuota_iva', 'fecha', 'id', 'studio_id', 'tipo_iva', 'total'],
-    'ingresos_manuales tiene una columna nueva: ¿lleva datos de un tercero? Si sí, exclúyela; si no, añádela a esta lista',
+    'ingresos_manuales tiene una columna nueva: ¿lleva datos de un tercero? Si sí, excluila; si no, agregala a esta lista',
   );
 });
 

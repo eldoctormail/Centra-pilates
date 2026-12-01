@@ -1637,7 +1637,7 @@ async function procesarEvento(
           const r = await anularRegaloPorPago(adminRegalo, studioRegalo, piId, 'Reembolso total en Stripe');
           if (!r.ok) return NextResponse.json({ error: 'Fallo al anular la tarjeta regalo' }, { status: 500 });
         } else {
-          Sentry.captureMessage('[stripe webhook] reembolso parcial de una tarjeta regalo: decide el estudio', {
+          Sentry.captureMessage('[stripe webhook] reembolso parcial de una tarjeta regalo: decidí el estudio', {
             level: 'warning', tags: { area: 'cobros', tipo: 'regalo' }, extra: { paymentIntentId: piId, studioId: studioRegalo },
           });
         }
@@ -2040,7 +2040,7 @@ async function procesarEvento(
         let sesionesTexto = '';
         if (fila?.estado === 'REVERTIDA' && fila.aplicado?.automatica === true) {
           // PR-14: la reversión la hizo Centra sola (clase pagada que se quedó sin plaza), no la propietaria.
-          sesionesTexto = ' Al ver la devolución, Centra le retiró el bono de esa compra y su sitio en la lista de espera: si no vas a devolverle el dinero, devuélveselo a mano.';
+          sesionesTexto = ' Al ver la devolución, Centra le retiró el bono de esa compra y su sitio en la lista de espera: si no vas a devolverle el dinero, devolvéselo a mano.';
         } else if (fila?.estado === 'REVERTIDA') {
           const delta = rec.entrega_tipo === 'BONO'
             && typeof rec.entrega_sesiones_antes === 'number'
@@ -2048,8 +2048,8 @@ async function procesarEvento(
             ? rec.entrega_sesiones_despues - rec.entrega_sesiones_antes
             : null;
           sesionesTexto = delta
-            ? ` Además ya habías revertido la entrega (−${delta} sesiones): devuélveselas a mano.`
-            : ' Además ya habías revertido la entrega de este cobro: devuélvesela a mano.';
+            ? ` Además ya habías revertido la entrega (−${delta} sesiones): devolvéselas a mano.`
+            : ' Además ya habías revertido la entrega de este cobro: devolvésela a mano.';
         }
         const { emitirDevolucionFallida } = await import('@/lib/notifications/emit');
         await emitirDevolucionFallida(admin, {

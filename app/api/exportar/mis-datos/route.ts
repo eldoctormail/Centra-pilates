@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
 
   const tabla = req.nextUrl.searchParams.get('tabla') as Tabla | null;
   if (!tabla || !TABLAS.includes(tabla)) {
-    return NextResponse.json({ error: `Tabla inválida. Usa una de: ${TABLAS.join(', ')}` }, { status: 400 });
+    return NextResponse.json({ error: `Tabla inválida. Usá una de: ${TABLAS.join(', ')}` }, { status: 400 });
   }
 
   const admin = getSupabaseAdmin();
@@ -215,7 +215,7 @@ async function exportarSaludYNotas(
       studio_id: studioId, socio_id: socioId,
       leido_por_user_id: sesion.userId, leido_por_nombre: sesion.nombre, leido_por_rol: sesion.rol,
     })));
-    if (error) return errorInterno('exportar/mis-datos:lectura-salud', error, 'No se ha podido registrar el acceso a la ficha de salud. Inténtalo de nuevo.');
+    if (error) return errorInterno('exportar/mis-datos:lectura-salud', error, 'No se ha podido registrar el acceso a la ficha de salud. Intentalo de nuevo.');
   }
 
   return csvResponse(`${tabla.replace('_', '-')}.csv`, csv.headers, csv.rows);

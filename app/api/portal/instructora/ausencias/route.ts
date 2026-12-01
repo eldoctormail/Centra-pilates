@@ -59,6 +59,6 @@ export async function POST(req: NextRequest) {
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return errorInterno('portal/instructora/ausencias:POST', err, 'No hemos podido guardar tu ausencia. Vuelve a intentarlo.');
+    return errorInterno('portal/instructora/ausencias:POST', err, 'No hemos podido guardar tu ausencia. Volvé a intentarlo.');
   }
 }

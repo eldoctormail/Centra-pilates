@@ -95,7 +95,7 @@ test('la calculadora de bonos arranca con el ejemplo del artículo y avisa de lo
   await expect(calc).toContainText('por debajo de tu coste');
 });
 
-test('en el móvil, una tabla de más de tres columnas se lee como tarjetas, sin deslizarla de lado', async ({ page }) => {
+test('en el celular, una tabla de más de tres columnas se lee como tarjetas, sin deslizarla de lado', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/recursos/reducir-cancelaciones-ultima-hora', { waitUntil: 'domcontentloaded' });
   const tabla = page.locator('table.art-tabla--ancha').first();

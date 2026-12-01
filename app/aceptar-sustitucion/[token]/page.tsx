@@ -29,11 +29,11 @@ export default async function AceptarPage({ params }: { params: Promise<{ token:
   const { token } = await params;
   const claim = verificarTokenInstructora(token, 'aceptar_sustitucion');
   if (!claim || !claim.ref) {
-    return <Aviso icono={Lock} titulo="Enlace no válido o caducado" texto="Pide a tu estudio que te avise de otra forma." />;
+    return <Aviso icono={Lock} titulo="Enlace no válido o caducado" texto="Pedí a tu estudio que te avise de otra forma." />;
   }
 
   const admin = getSupabaseAdmin();
-  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Inténtalo de nuevo en unos minutos." />;
+  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Intentalo de nuevo en unos minutos." />;
 
   const { data: sust } = await admin
     .from('sustituciones')
@@ -55,15 +55,15 @@ export default async function AceptarPage({ params }: { params: Promise<{ token:
   const respondida = ultimaRespuestaDe((contactos ?? []) as ContactoFila[]);
   if (respondida === 'rechazado') {
     return <Aviso icono={ThumbsUp} titulo="Ya nos contestaste"
-      texto="Nos dijiste que esta no podías cubrirla. Estamos buscando a otra persona — no tienes que hacer nada más." />;
+      texto="Nos dijiste que esta no podías cubrirla. Estamos buscando a otra persona — no tenés que hacer nada más." />;
   }
   if (respondida === 'aceptado') {
     return <Aviso icono={PartyPopper} tono="exito" titulo="Esta clase ya es tuya"
-      texto="Confirmaste que la cubres. La tienes en tu calendario." />;
+      texto="Confirmaste que la cubrís. La tenés en tu calendario." />;
   }
 
   if (!EN_JUEGO.includes(sust.estado as string)) {
-    return <Aviso icono={CheckCircle2} titulo="Ya está cubierta" texto="Otra persona la cogió antes. ¡Gracias igualmente!" />;
+    return <Aviso icono={CheckCircle2} titulo="Ya está cubierta" texto="Otra persona la tomó antes. ¡Gracias igualmente!" />;
   }
 
   const ses = (Array.isArray(sust.sesiones) ? sust.sesiones[0] : sust.sesiones) as

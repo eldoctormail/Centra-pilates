@@ -38,7 +38,7 @@ const interruptor = (page: Page) => page.getByRole('switch', { name: /Novedades 
 test('sin poder leer el estado, no se enseña un interruptor a ciegas', async ({ page }) => {
   await montarPreferencias(page, { inicial: null });
   await page.goto(PREFS);
-  await expect(page.getByText('Avisos en el móvil')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Avisos en el celular')).toBeVisible({ timeout: 30_000 });
   await expect(interruptor(page)).toHaveCount(0);
 });
 

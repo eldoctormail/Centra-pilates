@@ -24,7 +24,7 @@ export const TEXTO_CERRADA_PANEL = 'Esta conversación está cerrada: ya no admi
  * app (también si intenta rodearlo por el hilo del estudio).
  */
 export const TEXTO_BLOQUEO_PANEL =
-  'No puedes escribirle: hay un bloqueo entre vosotras en el chat de la app. Que le escriba otra persona del estudio.';
+  'No podés escribirle: hay un bloqueo entre ustedes en el chat de la app. Que le escriba otra persona del estudio.';
 
 /**
  * Horas que tiene el estudio para revisar una denuncia antes de que la pueda

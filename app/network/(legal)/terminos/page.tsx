@@ -20,7 +20,7 @@ export default function TerminosNetwork() {
       <p className="lead">
         Condiciones que regulan el uso de Centra Network, la red profesional que conecta instructoras de
         Pilates y Yoga con estudios. Distintas de los <a href="/terminos">Términos de Centra</a> (el software
-        de gestión para estudios): aquí la relación es entre instructora y estudio, no una suscripción SaaS.
+        de gestión para estudios): acá la relación es entre instructora y estudio, no una suscripción SaaS.
       </p>
 
       <h2>1. Qué es Centra Network</h2>
@@ -43,7 +43,7 @@ export default function TerminosNetwork() {
       <p>
         Para publicar un perfil de instructora hace falta una cuenta con información veraz: nombre, ciudad,
         especialidades, experiencia y disponibilidad real. Un perfil se publica por persona — no en nombre de
-        un estudio ni de un colectivo. Puedes ocultar tu perfil cuando quieras sin perder los datos que ya
+        un estudio ni de un colectivo. Podés ocultar tu perfil cuando quieras sin perder los datos que ya
         rellenaste, y volver a publicarlo después.
       </p>
 
@@ -51,15 +51,15 @@ export default function TerminosNetwork() {
       <p>
         Verificamos el email de cada perfil antes de publicarlo. La experiencia en un estudio concreto solo se
         marca como <strong>verificada</strong> si ese estudio, desde su propia cuenta en Centra, confirma que
-        trabajaste ahí — nunca es algo que se autodeclare. Si subes un documento de identidad para verificar tu
+        trabajaste ahí — nunca es algo que se autodeclare. Si subís un documento de identidad para verificar tu
         perfil, se usa exclusivamente para ese fin (ver <Link href="/network/privacidad">Privacidad de Network</Link>).
       </p>
 
       <h2>5. Contacto entre instructora y estudio</h2>
       <p>
-        Tu teléfono y tu email quedan privados hasta que aceptas una solicitud de contacto. A partir de ahí, la
-        conversación sale de Centra Network: no supervisamos ni almacenamos lo que os digáis fuera de la
-        plataforma. Puedes rechazar cualquier solicitud sin dar explicaciones.
+        Tu teléfono y tu email quedan privados hasta que aceptás una solicitud de contacto. A partir de ahí, la
+        conversación sale de Centra Network: no supervisamos ni almacenamos lo que se digan fuera de la
+        plataforma. Podés rechazar cualquier solicitud sin dar explicaciones.
       </p>
 
       <h2>6. Uso aceptable y moderación</h2>
@@ -93,7 +93,7 @@ export default function TerminosNetwork() {
 
       <h2>10. Eliminar tu cuenta</h2>
       <p>
-        Puedes ocultar tu perfil tú misma desde «Mi perfil» cuando quieras. Para eliminar la cuenta por
+        Podés ocultar tu perfil vos misma desde «Mi perfil» cuando quieras. Para eliminar la cuenta por
         completo, escribe a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
       </p>
 

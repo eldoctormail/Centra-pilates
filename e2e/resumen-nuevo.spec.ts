@@ -56,7 +56,7 @@ test('encendido: cifras arriba, accesos rápidos y la agenda en su tarjeta', asy
   expect(await home.getByText(/no hay clases/i).count()).toBeLessThanOrEqual(1);
 });
 
-test('un estudio recién creado ve «Pon en marcha tu estudio» con sus seis pasos', async ({ page }) => {
+test('un estudio recién creado ve «Poné en marcha tu estudio» con sus seis pasos', async ({ page }) => {
   await preparar(page, { nuevo: true, vacio: true });
   await ir(page, 'dashboard');
   const tarjeta = page.getByTestId('primeros-pasos');
@@ -69,7 +69,7 @@ test('un estudio recién creado ve «Pon en marcha tu estudio» con sus seis pas
   await expect(page.getByRole('link', { name: 'Programar mis clases' })).toHaveAttribute('href', '/calendario?nueva=1');
 });
 
-test('ocultar «Pon en marcha»: si el servidor dice que no, la tarjeta se queda y lo dice', async ({ page }) => {
+test('ocultar «Poné en marcha»: si el servidor dice que no, la tarjeta se queda y lo dice', async ({ page }) => {
   await preparar(page, { nuevo: true, vacio: true });
   let escrituras = 0;
   await page.route('**/rest/v1/studios**', (r) => {
@@ -84,6 +84,6 @@ test('ocultar «Pon en marcha»: si el servidor dice que no, la tarjeta se queda
   await expect(tarjeta).toBeVisible();
   await tarjeta.getByRole('button', { name: /Ocultar/ }).click();
   await expect.poll(() => escrituras).toBeGreaterThan(0);
-  await expect(tarjeta.getByText('No se ha podido ocultar. Inténtalo otra vez.')).toBeVisible();
+  await expect(tarjeta.getByText('No se ha podido ocultar. Intentalo otra vez.')).toBeVisible();
   await expect(tarjeta).toBeVisible();
 });

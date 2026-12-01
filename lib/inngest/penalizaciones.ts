@@ -415,7 +415,7 @@ async function soltarRecibosDePenalizacionesAnuladas(admin: SupabaseClient) {
           borrarRecibo: () => borrarReciboDePenalizacionSinCobro(admin, { studioId: fila.studio_id, reciboId }),
           volverAApuntar: () => cas(admin.from('penalizaciones').update({ recibo_id: reciboId })
             .eq('id', fila.id).eq('studio_id', fila.studio_id).is('recibo_id', null).select('id'),
-          'volver a apuntar el recibo de la penalización anulada'),
+          'volver a anotar el recibo de la penalización anulada'),
           alertar: (motivo) => {
             // Solo ids: ni nombre, ni email, ni importe de la socia.
             Sentry.captureMessage(`[penalizaciones] ${motivo}`, {

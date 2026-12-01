@@ -40,6 +40,6 @@ export async function POST(req: NextRequest) {
     const r = await aplicarCatalogoCadena({ cadenaId: origen.cadena_id as string, studioId });
     return NextResponse.json(r);
   } catch (err) {
-    return errorInterno('cadena/tipos-clase/aplicar:POST', err, 'No se pudo aplicar el catálogo. Inténtalo de nuevo.');
+    return errorInterno('cadena/tipos-clase/aplicar:POST', err, 'No se pudo aplicar el catálogo. Intentalo de nuevo.');
   }
 }

@@ -143,8 +143,8 @@ export default function LayoutInterno({ children }: { children: React.ReactNode 
           {conCuentaAjena ? (
             <>
               <p className="text-[13.5px] text-muted-foreground">
-                Has entrado como <strong className="text-foreground">{user?.email}</strong>, que no es una cuenta
-                del equipo de Centra. Entra con tu cuenta de empresa.
+                Entraste como <strong className="text-foreground">{user?.email}</strong>, que no es una cuenta
+                del equipo de Centra. Entrá con tu cuenta de empresa.
               </p>
               <button
                 type="button"

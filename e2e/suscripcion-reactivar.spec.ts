@@ -63,10 +63,10 @@ test('con el plazo pasado, abrir el panel lleva a la pantalla de reactivación y
   await page.goto('/dashboard');
 
   await expect(page).toHaveURL(new RegExp(`${RUTA}$`), { timeout: 120_000 });
-  await expect(page.getByRole('heading', { name: 'Retoma tu estudio por 29 €' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Retomá tu estudio por 29 €' })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('Founding Studio · IVA incluido')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continuar al pago' })).toBeVisible();
-  await expect(page.getByText(/aceptas pagar 29\s€\/mes/)).toBeVisible();
+  await expect(page.getByText(/aceptás pagar 29\s€\/mes/)).toBeVisible();
   await expect(page.getByText(/se contratan aparte/)).toBeVisible();
   expect(pedidos).toEqual([{ plan: 'BASE', incrustado: true }]);
 });
@@ -95,7 +95,7 @@ test('si el formulario de Stripe no carga, se puede pagar en su página', async 
 test('si el servidor dice que no, se dice por qué y se puede reintentar', async ({ page }) => {
   await montar(page);
   const pedidos = await cobro(page,
-    { status: 409, body: { error: 'Ya hay un pago en marcha para esta suscripción. Espera unos segundos y vuelve a intentarlo.' } },
+    { status: 409, body: { error: 'Ya hay un pago en marcha para esta suscripción. Esperá unos segundos y volvé a intentarlo.' } },
     { status: 200, body: { alojado: true } });
   await page.goto(RUTA);
 

@@ -42,12 +42,12 @@ export function correoInvitacionEquipo(p: {
     destacado: {
       titulo: 'Este enlace es tuyo',
       texto: esApp
-        ? `Te lleva a la app de ${p.estudioNombre}. Entra con la cuenta que ya tengas o créala allí —con Google o con un enlace a tu correo— y elige «Como instructora».`
-        : 'Al crear tu cuenta, o entrar con la que ya tienes, queda vinculada a tu ficha, uses el correo que uses. No hace falta ningún código.',
+        ? `Te lleva a la app de ${p.estudioNombre}. Entrá con la cuenta que ya tengas o creala allí —con Google o con un enlace a tu correo— y elegí «Como instructora».`
+        : 'Al crear tu cuenta, o entrar con la que ya tenés, queda vinculada a tu ficha, uses el correo que uses. No hace falta ningún código.',
     },
     boton: { href: p.url, texto: esApp ? 'Aceptar invitación' : 'Crear mi cuenta o entrar' },
-    nota: 'Si no esperabas esta invitación, puedes ignorar este correo.',
-    motivo: `Te escribimos porque ${p.propietariaNombre} te ha añadido al equipo de ${p.estudioNombre}.`,
+    nota: 'Si no esperabas esta invitación, podés ignorar este correo.',
+    motivo: `Te escribimos porque ${p.propietariaNombre} te ha agregado al equipo de ${p.estudioNombre}.`,
   });
 }
 
@@ -60,12 +60,12 @@ export function correoSolicitudDisponibilidad(p: {
   return correoTentare({
     preheader: `${p.propietariaNombre} te pide tu disponibilidad`,
     antetitulo: p.estudioNombre,
-    titular: '¿Cuándo puedes cubrir clases?',
-    parrafos: [`Hola ${p.nombre}, ${p.propietariaNombre} necesita saber cuándo puedes cubrir una clase si hace falta una sustituta en ${p.estudioNombre}.`],
+    titular: '¿Cuándo podés cubrir clases?',
+    parrafos: [`Hola ${p.nombre}, ${p.propietariaNombre} necesita saber cuándo podés cubrir una clase si hace falta una sustituta en ${p.estudioNombre}.`],
     agenda: { titulo: 'Cómo se hace', filas: [
-      { cuando: 'Desde el móvil', que: 'Sin contraseña ni instalar nada.' },
+      { cuando: 'Desde el celular', que: 'Sin contraseña ni instalar nada.' },
       { cuando: 'Un toque por franja', que: 'Menos de un minuto.' },
-      { cuando: 'Cuando quieras', que: 'Vuelve al mismo enlace para actualizarla.' },
+      { cuando: 'Cuando quieras', que: 'Volvé al mismo enlace para actualizarla.' },
     ] },
     boton: { href: p.url, texto: 'Marcar mi disponibilidad' },
     motivo: `Te escribimos porque formas parte del equipo de ${p.estudioNombre}.`,
@@ -83,16 +83,16 @@ export function correoContactoSustituta(p: {
 }): string {
   const intro = p.recordatorio
     ? 'Te escribimos hace un rato para cubrir una clase y aún no tenemos tu respuesta. Sigue disponible.'
-    : `${p.estudioNombre} necesita cubrir una clase y has salido como la mejor opción.`;
+    : `${p.estudioNombre} necesita cubrir una clase y saliste como la mejor opción.`;
   return correoTentare({
     preheader: intro,
     antetitulo: p.recordatorio ? 'Recordatorio' : p.estudioNombre,
-    titular: `¿Puedes cubrir ${p.claseNombre}?`,
+    titular: `¿Podés cubrir ${p.claseNombre}?`,
     parrafos: [`Hola ${p.toName}, ${intro.charAt(0).toLowerCase()}${intro.slice(1)}`],
     destacado: { titulo: p.claseNombre, texto: p.cuando },
     boton: { href: p.url, texto: 'Ver la clase y responder' },
-    nota: 'Un solo toque, sin instalar nada. Si otra persona la coge antes, te avisamos.',
-    motivo: `Te escribimos porque eres instructora de ${p.estudioNombre}.`,
+    nota: 'Un solo toque, sin instalar nada. Si otra persona la toma antes, te avisamos.',
+    motivo: `Te escribimos porque sos instructora de ${p.estudioNombre}.`,
   });
 }
 
@@ -122,15 +122,15 @@ export function correoAlertaPropietaria(p: {
         : `${p.candidataNombre ?? 'La candidata'} aún no responde`;
   const cuerpo = baja
     ? (p.yaContactando
-        ? 'Nos lo ha dicho desde su móvil y ya estamos avisando a las candidatas por ti. Te escribimos en cuanto alguna confirme: no tienes que hacer nada ahora mismo.'
-        : 'Nos lo ha dicho desde su móvil. Ya tenemos las candidatas ordenadas y listas: solo falta tu visto bueno en el panel para que empecemos a avisarlas.')
+        ? 'Nos lo ha dicho desde su celular y ya estamos avisando a las candidatas por vos. Te escribimos en cuanto alguna confirme: no tenés que hacer nada ahora mismo.'
+        : 'Nos lo ha dicho desde su celular. Ya tenemos las candidatas ordenadas y listas: solo falta tu visto bueno en el panel para que empecemos a avisarlas.')
     : agotada
-      ? 'Hemos avisado a todas las candidatas disponibles y ninguna ha confirmado. La clase sigue sin sustituta y necesita tu decisión: avisar a alguien por tu cuenta o cancelarla (avisamos a los clientes por ti).'
+      ? 'Hemos avisado a todas las candidatas disponibles y ninguna ha confirmado. La clase sigue sin sustituta y necesita tu decisión: avisar a alguien por tu cuenta o cancelarla (avisamos a los clientes por vos).'
       : sinSustituta
         // Cierre por barrido, con la hora de clase ya pasada: aviso de qué ha
         // pasado, no una llamada a la acción antes de que sea tarde.
-        ? 'Esta clase ya ha llegado a su hora sin que nadie confirmara cubrirla, y puede que nunca llegara a avisarse a ninguna candidata. Revisa el panel para ver qué pasó y avisar a los clientes si hace falta.'
-        : `Avisamos a ${p.candidataNombre ?? 'la candidata'} y aún no ha respondido. Puedes esperar, avisar a otra candidata o cancelar la clase desde el panel.`;
+        ? 'Esta clase ya ha llegado a su hora sin que nadie confirmara cubrirla, y puede que nunca llegara a avisarse a ninguna candidata. Revisá el panel para ver qué pasó y avisar a los clientes si hace falta.'
+        : `Avisamos a ${p.candidataNombre ?? 'la candidata'} y aún no ha respondido. Podés esperar, avisar a otra candidata o cancelar la clase desde el panel.`;
   return correoTentare({
     preheader: cuerpo.slice(0, 90),
     antetitulo: 'Sustituciones',
@@ -142,7 +142,7 @@ export function correoAlertaPropietaria(p: {
     // estamos en ello». El rojo se reserva para cuando tiene que actuar ya —
     // si todo pinta urgente, nada lo parece.
     acento: agotada || sinSustituta ? TENTARE.alerta : null,
-    motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre}.`,
+    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre}.`,
   });
 }
 
@@ -160,7 +160,7 @@ export function correoCierreGestoria(p: CierreGestoriaProps): string {
   const periodo = p.trimestre ? `T${p.trimestre} ${p.anio}` : `año ${p.anio}`;
   const filas = p.trimestre ? p.trimestres.filter(t => t.trimestre === p.trimestre) : p.trimestres;
   const manuales = p.totales.numManuales
-    ? ` y ${p.totales.numManuales} ingreso(s) añadido(s) a mano (cobrados fuera de la plataforma)`
+    ? ` y ${p.totales.numManuales} ingreso(s) agregado(s) a mano (cobrados fuera de la plataforma)`
     : '';
   return correoTentare({
     preheader: `Resumen fiscal ${periodo} de ${p.estudioNombre} — ${formatEuro(p.totales.total)} facturado`,
@@ -183,7 +183,7 @@ export function correoCierreGestoria(p: CierreGestoriaProps): string {
         que: `Base ${formatEuro(t.base)} · IVA ${formatEuro(t.cuota)} · Total ${formatEuro(t.total)}`,
       })),
     },
-    nota: `Incluye ${p.totales.numFacturas} factura(s) emitida(s) en Centra Manager${manuales}. Este resumen recopila ingresos y el IVA repercutido a partir de las facturas del estudio. No incluye gastos ni IVA soportado, y no sustituye la presentación de impuestos. Puedes responder a este correo para contactar con el estudio.`,
+    nota: `Incluye ${p.totales.numFacturas} factura(s) emitida(s) en Centra Manager${manuales}. Este resumen recopila ingresos y el IVA repercutido a partir de las facturas del estudio. No incluye gastos ni IVA soportado, y no sustituye la presentación de impuestos. Podés responder a este correo para contactar con el estudio.`,
     motivo: `Te lo envía ${p.estudioNombre} desde Centra Manager.`,
   });
 }
@@ -201,10 +201,10 @@ export function correoReferenciaSolicitud(p: {
     titular: 'Te piden una referencia profesional',
     parrafos: [
       `Hola ${p.nombreReferente}, ${p.profesionalNombre} te ha puesto como referencia profesional${relacion} en su perfil de Centra Network, la red de instructoras de Pilates y estudios que usan Centra.`,
-      'Solo te pedimos que confirmes que la conoces por haber trabajado con ella. No hace falta crear ninguna cuenta.',
+      'Solo te pedimos que confirmes que la conocés por haber trabajado con ella. No hace falta crear ninguna cuenta.',
     ],
     boton: { href: p.url, texto: 'Responder a la solicitud' },
-    nota: `Este enlace caduca en 7 días. Si no reconoces a ${p.profesionalNombre}, puedes ignorar este correo o rechazar la solicitud.`,
+    nota: `Este enlace caduca en 7 días. Si no reconocés a ${p.profesionalNombre}, podés ignorar este correo o rechazar la solicitud.`,
     motivo: `Te escribimos porque ${p.profesionalNombre} te ha dado como referencia.`,
   });
 }

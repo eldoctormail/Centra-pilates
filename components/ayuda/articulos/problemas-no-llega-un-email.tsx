@@ -18,9 +18,9 @@ export default function Contenido() {
       ]} />
 
       <ComoSolucionarlo>
-        <p style={{ margin: '0 0 12px' }}>Pide que revise spam y promociones antes que nada — es la causa más común, con diferencia.</p>
-        <p style={{ margin: '0 0 12px' }}>Mira su ficha: si el correo rebotó, sale un aviso con el motivo. Comprueba que el email guardado está bien escrito y corrígelo en «Editar».</p>
-        <p style={{ margin: 0 }}>Si es un correo repetitivo (recordatorios, por ejemplo) que nunca llega a esa persona en concreto, prueba a que marque tu remitente como seguro o añada tu dirección a sus contactos.</p>
+        <p style={{ margin: '0 0 12px' }}>Pedí que revise spam y promociones antes que nada — es la causa más común, con diferencia.</p>
+        <p style={{ margin: '0 0 12px' }}>Mira su ficha: si el correo rebotó, sale un aviso con el motivo. Comprobá que el email guardado está bien escrito y corregilo en «Editar».</p>
+        <p style={{ margin: 0 }}>Si es un correo repetitivo (recordatorios, por ejemplo) que nunca llega a esa persona en concreto, prueba a que marque tu remitente como seguro o agregue tu dirección a sus contactos.</p>
       </ComoSolucionarlo>
 
       <AyudaResultado>

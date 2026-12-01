@@ -10,14 +10,14 @@ export function mensajeErrorCodigoApp(e: { code?: string } | null | undefined): 
   switch (e?.code) {
     case 'mfa_verification_failed':
     case 'mfa_verification_rejected':
-      return 'Código incorrecto. Comprueba que la hora del móvil es la correcta y prueba con el siguiente.';
+      return 'Código incorrecto. Comprobá que la hora del celular es la correcta y probá con el siguiente.';
     case 'mfa_challenge_expired':
-      return 'El código ha caducado. Escribe el que muestra ahora la app.';
+      return 'El código ha caducado. Escribí el que muestra ahora la app.';
     case 'over_request_rate_limit':
     case 'too_many_requests':
-      return 'Demasiados intentos. Espera un minuto y vuelve a probar.';
+      return 'Demasiados intentos. Esperá un minuto y volvé a probar.';
     default:
-      return 'No se ha podido comprobar el código. Vuelve a intentarlo.';
+      return 'No se ha podido comprobar el código. Volvé a intentarlo.';
   }
 }
 

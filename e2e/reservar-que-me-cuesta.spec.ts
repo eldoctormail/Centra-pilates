@@ -135,7 +135,7 @@ test('sin sesión no se afirma nada sobre el saldo de nadie', async ({ page }) =
   // de un bono no): aquí no se afirma nada sobre dinero de nadie hasta que
   // se identifica.
   await page.getByRole('button', { name: /Reformer a las 10:00/ }).click();
-  await expect(page.getByRole('heading', { name: /entra para reservar/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: /entrá para reservar/i })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/te quedarán/)).toHaveCount(0);
   await expect(page.getByText(/tu Bono/)).toHaveCount(0);
   await expect(page.getByText(/15\s?€/)).toHaveCount(0);

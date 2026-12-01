@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
   if (cayoEnLaTrampa(body[CAMPO_TRAMPA])) return json({ ok: true });
 
   const v = validarDatosDemo(body);
-  if (!v.ok) return json({ error: 'Revisa los campos marcados.', errores: v.errores }, 400);
+  if (!v.ok) return json({ error: 'Revisá los campos marcados.', errores: v.errores }, 400);
   const { datos } = v;
 
   // Sin TURNSTILE_SECRET_KEY `verificarCaptcha` dice «ok» sin comprobar nada. Aquí es
@@ -49,11 +49,11 @@ export async function POST(req: NextRequest) {
   // barreras —trampa, topes por IP, buzón y global— siguen activas.
   const captcha = await verificarCaptcha(typeof body.captcha === 'string' ? body.captcha : undefined, { ip: clientIp(req) });
   if (captcha !== 'ok') {
-    return json({ error: 'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo; si sigue fallando, recarga la página.' }, 400);
+    return json({ error: 'No hemos podido comprobar que no sos un robot. Volvé a intentarlo; si sigue fallando, recargá la página.' }, 400);
   }
 
   const porBuzon = await rateLimit(`demo-buzon:${buzonDeDemo(datos.email)}`, { max: 8, windowSeconds: 86_400 });
-  if (!porBuzon.allowed) return json({ error: 'Ya has pedido varias demos hoy con este correo. Vuelve mañana o escríbenos.' }, 429);
+  if (!porBuzon.allowed) return json({ error: 'Ya pediste varias demos hoy con este correo. Volvé mañana o escribinos.' }, 429);
   const global = await rateLimit('demo-global', { max: TOPE_GLOBAL_DIARIO, windowSeconds: 86_400 });
   if (!global.allowed) {
     if (!avisadoTope) {

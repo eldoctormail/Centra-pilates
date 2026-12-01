@@ -70,7 +70,7 @@ export async function getClasesComoAlumna(slug: string, desde: string, hasta: st
   return filas;
 }
 
-const SESION_CADUCADA = 'Tu sesión ha caducado. Vuelve a entrar.';
+const SESION_CADUCADA = 'Tu sesión ha caducado. Volvé a entrar.';
 
 export type ResultadoPedirBaja =
   | { ok: true; yaAvisada: boolean }
@@ -95,7 +95,7 @@ export async function pedirBaja(
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
     const d = await res.json().catch(() => ({})) as { ok?: boolean; yaAvisada?: boolean; error?: string };
     if (!res.ok || !d.ok) {
-      return { ok: false, error: d.error || 'No hemos podido avisar al estudio. Tu clase sigue a tu nombre: inténtalo de nuevo.' };
+      return { ok: false, error: d.error || 'No hemos podido avisar al estudio. Tu clase sigue a tu nombre: intentalo de nuevo.' };
     }
     return { ok: true, yaAvisada: Boolean(d.yaAvisada) };
   } catch {
@@ -142,10 +142,10 @@ export async function guardarDisponibilidadInstructora(
     const res = await postDisponibilidad(slug, { accion: 'guardar', celdas });
     const d = await res.json().catch(() => ({})) as { ok?: boolean; error?: string };
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA };
-    if (!res.ok || !d.ok) return { ok: false, error: d.error || 'No hemos podido guardar tu disponibilidad. Vuelve a intentarlo.' };
+    if (!res.ok || !d.ok) return { ok: false, error: d.error || 'No hemos podido guardar tu disponibilidad. Volvé a intentarlo.' };
     return { ok: true };
   } catch {
-    return { ok: false, error: 'Sin conexión: no se ha guardado. Vuelve a intentarlo cuando tengas cobertura.' };
+    return { ok: false, error: 'Sin conexión: no se ha guardado. Volvé a intentarlo cuando tengas cobertura.' };
   }
 }
 
@@ -186,7 +186,7 @@ export async function responderOferta(
     if (!res.ok || !d.ok) {
       return {
         ok: false,
-        error: d.error || 'No hemos podido enviar tu respuesta. Vuelve a intentarlo.',
+        error: d.error || 'No hemos podido enviar tu respuesta. Volvé a intentarlo.',
         motivo: typeof d.motivo === 'string' ? d.motivo : undefined,
       };
     }
@@ -221,7 +221,7 @@ export async function marcarAsistenciaEnLista(
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
     const d = await res.json().catch(() => ({})) as { ok?: boolean; estado?: string; error?: string };
     if (!res.ok || !d.ok || (d.estado !== 'asistio' && d.estado !== 'por-marcar')) {
-      return { ok: false, error: d.error || 'No se ha guardado. Vuelve a intentarlo.' };
+      return { ok: false, error: d.error || 'No se ha guardado. Volvé a intentarlo.' };
     }
     return { ok: true, estado: d.estado };
   } catch {
@@ -245,7 +245,7 @@ async function postEscaner<T>(cuerpo: Record<string, unknown>): Promise<Resultad
     const res = await postInstructora('escanear', cuerpo);
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
     const d = await res.json().catch(() => null) as (T & { error?: string }) | null;
-    if (!res.ok || !d) return { ok: false, error: mensajeSeguro(d?.error, 'No hemos podido comprobar el QR. Vuelve a intentarlo.') };
+    if (!res.ok || !d) return { ok: false, error: mensajeSeguro(d?.error, 'No hemos podido comprobar el QR. Volvé a intentarlo.') };
     return { ok: true, datos: d };
   } catch {
     return { ok: false, error: 'Sin conexión: no hemos podido comprobar el QR.' };
@@ -293,7 +293,7 @@ export async function crearAusenciaInstructora(
     const res = await postInstructora('ausencias', { slug, accion: 'crear', ...datos, motivo: datos.motivo.trim() || null });
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
     const d = await res.json().catch(() => ({})) as { ok?: boolean; clasesAfectadas?: unknown; error?: string };
-    if (!res.ok || !d.ok) return { ok: false, error: d.error || 'No hemos podido guardar tu ausencia. Vuelve a intentarlo.' };
+    if (!res.ok || !d.ok) return { ok: false, error: d.error || 'No hemos podido guardar tu ausencia. Volvé a intentarlo.' };
     return { ok: true, clasesAfectadas: typeof d.clasesAfectadas === 'number' ? d.clasesAfectadas : 0 };
   } catch {
     return { ok: false, error: 'Sin conexión: no se ha guardado tu ausencia.' };
@@ -309,7 +309,7 @@ export async function borrarAusenciaInstructora(
     const res = await postInstructora('ausencias', { slug, accion: 'borrar', id });
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
     const d = await res.json().catch(() => ({})) as { ok?: boolean; error?: string };
-    if (!res.ok || !d.ok) return { ok: false, error: d.error || 'No hemos podido quitar la ausencia. Vuelve a intentarlo.' };
+    if (!res.ok || !d.ok) return { ok: false, error: d.error || 'No hemos podido quitar la ausencia. Volvé a intentarlo.' };
     return { ok: true };
   } catch {
     return { ok: false, error: 'Sin conexión: la ausencia sigue guardada.' };
@@ -343,7 +343,7 @@ export async function crearClaseInstructora(
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
     const d = await res.json().catch(() => ({})) as { ok?: boolean; sesionId?: unknown; error?: string };
     if (!res.ok || !d.ok || typeof d.sesionId !== 'string') {
-      return { ok: false, error: d.error || 'No hemos podido crear la clase. Vuelve a intentarlo.' };
+      return { ok: false, error: d.error || 'No hemos podido crear la clase. Volvé a intentarlo.' };
     }
     return { ok: true, sesionId: d.sesionId };
   } catch {
@@ -407,10 +407,10 @@ export async function guardarNotaSesion(
     const res = await postInstructora('alumnas', { slug, accion: 'nota', socioId, nota });
     const d = await res.json().catch(() => ({})) as { ok?: boolean; error?: string; nota?: SaludNota };
     if (res.status === 401) return { ok: false, error: SESION_CADUCADA };
-    if (!res.ok || !d.ok || !d.nota) return { ok: false, error: d.error || 'No hemos podido guardar la nota. Vuelve a intentarlo.' };
+    if (!res.ok || !d.ok || !d.nota) return { ok: false, error: d.error || 'No hemos podido guardar la nota. Volvé a intentarlo.' };
     return { ok: true, nota: d.nota };
   } catch {
-    return { ok: false, error: 'Sin conexión: la nota no se ha guardado. Vuelve a intentarlo cuando tengas cobertura.' };
+    return { ok: false, error: 'Sin conexión: la nota no se ha guardado. Volvé a intentarlo cuando tengas cobertura.' };
   }
 }
 
@@ -439,7 +439,7 @@ export async function escribirAAlumna(slug: string, socioId: string): Promise<Re
     const d = await res.json() as { id?: string };
     return d.id ? { ok: true, id: d.id } : { ok: false, error: 'No hemos podido abrir la conversación.' };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -460,7 +460,7 @@ async function moderarEnHilo(cuerpo: Record<string, unknown>, respaldo: string):
     const d = await res.json().catch(() => ({})) as { mensaje?: string; estado?: unknown };
     return { ok: true, mensaje: d.mensaje, estado: d.estado === undefined ? undefined : estadoDeRespuesta(d.estado) };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -486,7 +486,7 @@ export async function enviarEnHiloInstructora(slug: string, conversacionId: stri
     const d = await res.json() as { mensaje: RowMensajes };
     return { ok: true, mensaje: d.mensaje };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 

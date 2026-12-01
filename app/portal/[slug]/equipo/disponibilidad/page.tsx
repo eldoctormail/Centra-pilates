@@ -141,15 +141,15 @@ export default function DisponibilidadInstructoraPage() {
   return (
     <StudentShell modo="instructora" sinNav={primera}>
       {primera
-        ? <PageHeader titulo="Tus horarios" sub="Antes de empezar, marca cuándo puedes dar clase" />
-        : <PageHeader titulo="Tu disponibilidad" sub="Cuándo puedes cubrir una clase" back />}
+        ? <PageHeader titulo="Tus horarios" sub="Antes de empezar, marcá cuándo podés dar clase" />
+        : <PageHeader titulo="Tu disponibilidad" sub="Cuándo podés cubrir una clase" back />}
 
       <div className="px stack" style={{ ['--gap' as string]: 'var(--s-4)', marginTop: 14, paddingBottom: hayCambios || primera ? 110 : 0 }}>
         {estado === 'loading' && <ListSkeleton n={4} h={52} />}
         {estado === 'error' && (
           <ErrorState cuerpo="No hemos podido cargar tu disponibilidad." onRetry={reintentar} />
         )}
-        {estado === 'offline' && <OfflineState cuerpo="Para ver y cambiar tu disponibilidad necesitas conexión." />}
+        {estado === 'offline' && <OfflineState cuerpo="Para ver y cambiar tu disponibilidad necesitás conexión." />}
 
         {data && (
           <>
@@ -157,7 +157,7 @@ export default function DisponibilidadInstructoraPage() {
                 nunca, y eso tiene que verse antes que la rejilla, no en un párrafo. */}
             {primera && (
               <p className="t-body" data-testid="horarios-obligatorios" style={{ margin: 0, lineHeight: 1.5 }}>
-                {estudio.nombre} necesita saber cuándo puedes dar clase o cubrir a una compañera. Marca al menos una franja para entrar; luego la cambias cuando quieras desde «Disponible», en Hoy.
+                {estudio.nombre} necesita saber cuándo podés dar clase o cubrir a una compañera. Marcá al menos una franja para entrar; luego la cambiás cuando quieras desde «Disponible», en Hoy.
               </p>
             )}
             {textoResumen ? (
@@ -172,12 +172,12 @@ export default function DisponibilidadInstructoraPage() {
               </div>
             ) : !primera && (
               <p className="note note--warn" data-testid="resumen-disponibilidad" style={{ margin: 0 }}>
-                No tienes ninguna franja marcada: el estudio no puede proponerte para cubrir clases.
+                No tenés ninguna franja marcada: el estudio no puede proponerte para cubrir clases.
               </p>
             )}
 
             <p className="t-small t-dim" style={{ lineHeight: 1.5, margin: 0 }}>
-              Toca las franjas en las que podrías cubrir a una compañera. Tocando el día, lo marcas entero.
+              Tocá las franjas en las que podrías cubrir a una compañera. Tocando el día, lo marcás entero.
             </p>
 
             {data.desdeClases.length > 0 && (
@@ -239,7 +239,7 @@ export default function DisponibilidadInstructoraPage() {
                 className="tap t-meta"
                 style={{ alignSelf: 'center', border: 'none', background: 'none', fontFamily: 'inherit', padding: '8px 12px', color: 'var(--subtle-foreground)', textDecoration: 'underline' }}
               >
-                ¿No eres tú? Salir
+                ¿No sos vos? Salir
               </button>
             )}
           </>
@@ -260,10 +260,10 @@ export default function DisponibilidadInstructoraPage() {
             {primera ? 'Guardar y entrar' : 'Guardar disponibilidad'}
           </Button>
           <p className="t-meta" style={{ marginTop: 6, textAlign: 'center' }}>
-            {!online ? 'Sin conexión: guárdalo cuando vuelvas a tener cobertura'
-              : ninguna ? 'Marca al menos una franja'
+            {!online ? 'Sin conexión: guardalo cuando vuelvas a tener cobertura'
+              : ninguna ? 'Marcá al menos una franja'
                 : primera ? 'Podrás cambiarlo cuando quieras'
-                  : 'Tienes cambios sin guardar'}
+                  : 'Tenés cambios sin guardar'}
           </p>
         </div>
       )}

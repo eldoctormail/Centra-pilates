@@ -54,7 +54,7 @@ export async function toggleLikePost(studioId: string, postId: string): Promise<
     if (!res.ok) return { ok: false, error: cuerpo?.error ?? 'No se ha podido guardar.' };
     return { ok: true, liked: cuerpo?.liked === true, likes: cuerpo?.likes ?? 0 };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -86,7 +86,7 @@ export async function postComentario(studioId: string, postId: string, texto: st
     if (!res.ok || !cuerpo?.comentario) return { ok: false, error: cuerpo?.error ?? 'No se ha podido publicar el comentario.', codigo: cuerpo?.codigo };
     return { ok: true, comentario: cuerpo.comentario };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -107,7 +107,7 @@ async function enComentario(
     if (!res.ok) return { ok: false, error: cuerpo?.error ?? respaldo };
     return { ok: true, mensaje: cuerpo?.mensaje };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -132,6 +132,6 @@ export async function rsvpEvento(studioId: string, postId: string, apuntar: bool
     if (!res.ok) return { ok: false, error: cuerpo?.error ?? 'No se ha podido guardar.' };
     return { ok: true, apuntada: cuerpo?.apuntada === true, totalAsistentes: cuerpo?.totalAsistentes ?? 0 };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }

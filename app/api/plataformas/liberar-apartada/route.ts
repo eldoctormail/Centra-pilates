@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarCalendario(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para cambiar los lugares de esta clase.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para cambiar los lugares de esta clase.' }, { status: 403 });
   }
 
   const cuerpo = await req.json().catch(() => null) as { sesionId?: unknown } | null;
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     }
     if (error.message.includes('SESION_NO_ENCONTRADA')) return NextResponse.json({ error: 'No encontramos esta clase.' }, { status: 404 });
     console.error('[plataformas:liberar-apartada]', error.message);
-    return NextResponse.json({ error: 'No se ha podido liberar el lugar. Inténtalo de nuevo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido liberar el lugar. Intentalo de nuevo.' }, { status: 500 });
   }
 
   const { error: errLog } = await admin.from('actividad_reciente').insert({

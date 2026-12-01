@@ -305,7 +305,7 @@ export async function enviarWhatsAppRecordatorio(
       ])
     : await enviarWhatsAppTexto(
         envio.whatsapp, envio.telefono,
-        `Recordatorio · ${estudio}\nTienes ${d.claseNombre} el ${d.fecha} a las ${d.hora}${d.sala ? ` en ${d.sala}` : ''}.`,
+        `Recordatorio · ${estudio}\nTenés ${d.claseNombre} el ${d.fecha} a las ${d.hora}${d.sala ? ` en ${d.sala}` : ''}.`,
       );
   return res.ok ? { ok: true } : { ok: false, error: res.error };
 }

@@ -85,12 +85,12 @@ export async function prepararVentaClaseSuelta(admin: SupabaseClient, p: {
     // pasarela con el INSERT ya hecho): una clase suelta ACTIVA sin recibo es
     // una clase gratis que nadie ve. Se deshace por si acaso (compare-and-set:
     // si no llegó a guardarse, no toca nada).
-    if (errSus.code !== YA_EXISTIA) return deshacer(500, 'No se ha podido apuntar la clase suelta. Inténtalo otra vez.');
+    if (errSus.code !== YA_EXISTIA) return deshacer(500, 'No se ha podido anotar la clase suelta. Intentalo otra vez.');
     // Reintento: tiene que ser la clase suelta de ESTA clienta.
     const { data: previa } = await admin.from('suscripciones').select('socio_id, plan_id')
       .eq('id', suscripcionId).eq('studio_id', p.studioId).maybeSingle();
     if (!previa || previa.socio_id !== p.socioId) {
-      return { ok: false, status: 409, error: 'Esta reserva ya tiene otra clase suelta apuntada. Revísala en la ficha del cliente.', queda: 'nada' };
+      return { ok: false, status: 409, error: 'Esta reserva ya tiene otra clase suelta anotada. Revisala en la ficha del cliente.', queda: 'nada' };
     }
   }
 
@@ -107,7 +107,7 @@ export async function prepararVentaClaseSuelta(admin: SupabaseClient, p: {
   });
   if (errRec) {
     // Sin recibo, la clase suelta sería una clase gratis que nadie ve: fuera.
-    if (errRec.code !== YA_EXISTIA) return deshacer(500, 'No se ha podido apuntar la clase suelta. Inténtalo otra vez.');
+    if (errRec.code !== YA_EXISTIA) return deshacer(500, 'No se ha podido anotar la clase suelta. Intentalo otra vez.');
     const { data: previo } = await admin.from('recibos')
       .select('estado, importe, socio_id, importe_devuelto, reembolso_stripe_id, reembolso_solicitado_en')
       .eq('id', reciboId).eq('studio_id', p.studioId).maybeSingle();
@@ -118,7 +118,7 @@ export async function prepararVentaClaseSuelta(admin: SupabaseClient, p: {
         reembolsoStripeId: (previo.reembolso_stripe_id as string | null) ?? null,
         reembolsoSolicitadoEn: (previo.reembolso_solicitado_en as string | null) ?? null,
       }, { socioId: p.socioId, importe: p.importe }, 'clase')
-      : { tipo: 'revisar' as const, error: 'No se ha podido comprobar el recibo de esta clase. Revísalo en «Quién me debe».' };
+      : { tipo: 'revisar' as const, error: 'No se ha podido comprobar el recibo de esta clase. Revisalo en «Quién me debe».' };
     if (decision.tipo === 'revisar') {
       // La suscripción que ESTA llamada acaba de crear sobra (si no, sería una
       // clase gratis). El recibo que ya había no es suyo: se manda a revisar.

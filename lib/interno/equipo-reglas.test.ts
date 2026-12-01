@@ -31,7 +31,7 @@ test('con users.create no se fabrica un admin.full', () => {
   // o me asciendo a través de él.
   const r = puedeConceder(RRHH, ['admin.full']);
   assert.equal(r.ok, false);
-  assert.match(r.ok === false ? r.motivo : '', /no lo tienes/);
+  assert.match(r.ok === false ? r.motivo : '', /no lo tenés/);
 });
 
 test('solo se concede lo que uno tiene', () => {

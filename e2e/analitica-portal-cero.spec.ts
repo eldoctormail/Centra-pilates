@@ -72,7 +72,7 @@ test.describe('analítica: nada sale de lo que ve el cliente', () => {
     await page.goto('/');
     await expect.poll(() => envios.n, {
       timeout: 90_000,
-      message: 'PostHog no ha enviado nada ni en la web comercial: el build no lleva NEXT_PUBLIC_POSTHOG_KEY y el resto de este fichero no probaría nada.',
+      message: 'PostHog no ha enviado nada ni en la web comercial: el build no lleva NEXT_PUBLIC_POSTHOG_KEY y el resto de este archivo no probaría nada.',
     }).toBeGreaterThan(0);
   });
 

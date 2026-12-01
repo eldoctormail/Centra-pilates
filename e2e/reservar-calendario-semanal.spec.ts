@@ -101,7 +101,7 @@ test('con `presentacion=semana` el calendario ocupa el sitio de la lista, y se n
 test('invitada: tocar la clase lleva a sus pasos, como la tarjeta, y Atrás vuelve al calendario', async ({ page }) => {
   await abrirComoInvitada(page, '&presentacion=semana');
   await chipReformer(page).click();
-  await expect(page.getByRole('heading', { name: 'Entra para reservar' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Entrá para reservar' })).toBeVisible({ timeout: 30_000 });
   await expect.poll(() => new URL(page.url()).searchParams.get('paso'), { timeout: 10_000 }).toBe('login');
   expect(new URL(page.url()).searchParams.get('clase')).toBe('ses-r');
 

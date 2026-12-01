@@ -15,7 +15,7 @@ import { capturarEvento } from '@/lib/posthog-cliente';
 const EJEMPLO: EntradaBonos = { suelta: 25, descuentoBono5: 12, descuentoBono10: 20, descuentoCuota1: 25, descuentoCuota2: 35, costePorPlaza: 0 };
 
 const CAMPOS: { clave: keyof EntradaBonos; etiqueta: string; ayuda: string; paso: number; sufijo: string }[] = [
-  { clave: 'suelta', etiqueta: 'Precio de la clase suelta', ayuda: 'Lo que cobras por venir un día, con IVA', paso: 0.5, sufijo: '€' },
+  { clave: 'suelta', etiqueta: 'Precio de la clase suelta', ayuda: 'Lo que cobrás por venir un día, con IVA', paso: 0.5, sufijo: '€' },
   { clave: 'descuentoBono5', etiqueta: 'Descuento del bono de 5', ayuda: 'Por sesión, frente a la suelta (en la muestra, del 7 % al 20 %)', paso: 1, sufijo: '%' },
   { clave: 'descuentoBono10', etiqueta: 'Descuento del bono de 10', ayuda: 'Por sesión, frente a la suelta (en la muestra, del 7 % al 33 %)', paso: 1, sufijo: '%' },
   { clave: 'descuentoCuota1', etiqueta: 'Descuento de la cuota de 1 clase', ayuda: 'Por sesión, frente a la suelta: 4 clases al mes', paso: 1, sufijo: '%' },
@@ -43,7 +43,7 @@ function CalculadoraBonosEspana() {
   return (
     <section aria-labelledby={`${id}-t`} style={{ background: '#fff', border: '1px solid #E0E5D0', borderRadius: 20, padding: 'clamp(18px,3vw,26px)', margin: '26px 0' }}>
       <h3 id={`${id}-t`} style={{ margin: '0 0 4px', fontSize: 19, fontWeight: 800, letterSpacing: '-.02em' }}>Calculadora de precios de bonos</h3>
-      <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#5A5A52' }}>Los números de partida son los del ejemplo de arriba (medianas de reformer en grupo en 32 estudios españoles): cámbialos por los tuyos.</p>
+      <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#5A5A52' }}>Los números de partida son los del ejemplo de arriba (medianas de reformer en grupo en 32 estudios españoles): cambialos por los tuyos.</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 14 }}>
         {CAMPOS.map((c) => (
           <label key={c.clave} htmlFor={`${id}-${c.clave}`} style={{ display: 'block' }}>
@@ -87,11 +87,11 @@ function CalculadoraBonosEspana() {
       </div>
       {r.bonoCanibalizaCuota && (
         <p style={{ margin: '12px 0 0', fontSize: 13.5, lineHeight: 1.5, color: '#7A3B2A' }}>
-          El bono de 10 sale más barato por sesión que la cuota de una clase semanal: así empujas a tus clientes fuera de la cuota. Sube un poco el bono o rebaja la cuota.
+          El bono de 10 sale más barato por sesión que la cuota de una clase semanal: así empujas a tus clientes fuera de la cuota. Subí un poco el bono o rebaja la cuota.
         </p>
       )}
       <p style={{ margin: '12px 0 0', fontSize: 12, color: '#6B6B63', lineHeight: 1.5 }}>
-        Cuotas con 4 y 8 sesiones al mes, la cuenta que enseñan los propios estudios. Para compararlo con tu coste se le quita al precio el 21 % de IVA. Precios redondeados al céntimo: redondéalos tú a una cifra fácil de recordar.
+        Cuotas con 4 y 8 sesiones al mes, la cuenta que enseñan los propios estudios. Para compararlo con tu coste se le quita al precio el 21 % de IVA. Precios redondeados al céntimo: redondealos vos a una cifra fácil de recordar.
       </p>
     </section>
   );
@@ -103,7 +103,7 @@ function CalculadoraBonosEspana() {
 const EJEMPLO_AR: EntradaPacks = { suelta: 25000, descuentoPack4: 12, descuentoPack8: 28, descuentoPack12: 34, costePorPlaza: 0, responsableInscripto: false };
 
 const CAMPOS_AR: { clave: Exclude<keyof EntradaPacks, 'responsableInscripto'>; etiqueta: string; ayuda: string; paso: number; sufijo: string }[] = [
-  { clave: 'suelta', etiqueta: 'Precio de la clase suelta', ayuda: 'O de la clase de prueba: lo que cobras por venir un día', paso: 500, sufijo: '$' },
+  { clave: 'suelta', etiqueta: 'Precio de la clase suelta', ayuda: 'O de la clase de prueba: lo que cobrás por venir un día', paso: 500, sufijo: '$' },
   { clave: 'descuentoPack4', etiqueta: 'Descuento del pack de 4', ayuda: 'Por clase, frente a la suelta', paso: 1, sufijo: '%' },
   { clave: 'descuentoPack8', etiqueta: 'Descuento del pack de 8', ayuda: 'Por clase, frente a la suelta', paso: 1, sufijo: '%' },
   { clave: 'descuentoPack12', etiqueta: 'Descuento del pack de 12', ayuda: 'Por clase, frente a la suelta', paso: 1, sufijo: '%' },
@@ -129,7 +129,7 @@ function CalculadoraPacks() {
   return (
     <section aria-labelledby={`${id}-t`} style={{ background: '#fff', border: '1px solid #E0E5D0', borderRadius: 20, padding: 'clamp(18px,3vw,26px)', margin: '26px 0' }}>
       <h3 id={`${id}-t`} style={{ margin: '0 0 4px', fontSize: 19, fontWeight: 800, letterSpacing: '-.02em' }}>Calculadora de precios de packs</h3>
-      <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#5A5A52' }}>Los números de partida son los del ejemplo de arriba (tarifas publicadas por un estudio de CABA en noviembre de 2026): cámbialos por los tuyos.</p>
+      <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#5A5A52' }}>Los números de partida son los del ejemplo de arriba (tarifas publicadas por un estudio de CABA en noviembre de 2026): cambialos por los tuyos.</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 14 }}>
         {CAMPOS_AR.map((c) => (
           <label key={c.clave} htmlFor={`${id}-${c.clave}`} style={{ display: 'block' }}>
@@ -182,11 +182,11 @@ function CalculadoraPacks() {
       </div>
       {r.escaleraNoBaja && (
         <p style={{ margin: '12px 0 0', fontSize: 13.5, lineHeight: 1.5, color: '#7A3B2A' }}>
-          Algún pack sale igual o más caro por clase que el anterior: así nadie tiene motivo para comprar el más grande. Sube el descuento de ese pack.
+          Algún pack sale igual o más caro por clase que el anterior: así nadie tiene motivo para comprar el más grande. Subí el descuento de ese pack.
         </p>
       )}
       <p style={{ margin: '12px 0 0', fontSize: 12, color: '#6B6B63', lineHeight: 1.5 }}>
-        Packs de un mes, con una, dos o tres clases por semana. Si eres monotributista, el precio se compara tal cual con tu costo; si eres responsable inscripto, se le quita antes el 21 % de IVA. Redondea tú los precios a una cifra fácil de recordar.
+        Packs de un mes, con una, dos o tres clases por semana. Si sos monotributista, el precio se compara tal cual con tu costo; si sos responsable inscripto, se le quita antes el 21 % de IVA. Redondea vos los precios a una cifra fácil de recordar.
       </p>
     </section>
   );

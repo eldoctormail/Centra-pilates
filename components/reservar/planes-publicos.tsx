@@ -94,7 +94,7 @@ export function PlanesPublicos({ planes, destacadoId, precioClaseSuelta, cargand
                   <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--portal-ink)', lineHeight: 1.25 }}>{p.nombre}</div>
                   <div style={{ fontSize: 12.5, color: 'var(--portal-muted)', marginTop: 3 }}>{detalle}</div>
                   {ahorro !== null && (
-                    <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--portal-accent)', marginTop: 3 }}>Ahorras un {ahorro} %</div>
+                    <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--portal-accent)', marginTop: 3 }}>Ahorrás un {ahorro} %</div>
                   )}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, flex: '0 0 auto' }}>
@@ -145,7 +145,7 @@ export function PlanesPublicos({ planes, destacadoId, precioClaseSuelta, cargand
               <div style={{ fontSize: 13, color: 'var(--portal-muted)', marginTop: 2 }}>{r.vigencia}</div>
               {ahorro !== null && (
                 <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--portal-accent)', marginTop: 6 }}>
-                  Ahorras un {ahorro} % frente a clases sueltas
+                  Ahorrás un {ahorro} % frente a clases sueltas
                 </div>
               )}
             </div>

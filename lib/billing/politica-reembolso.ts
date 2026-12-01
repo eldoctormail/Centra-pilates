@@ -119,7 +119,7 @@ export function evaluarReembolso(
 ): Veredicto {
   if (!politica.activos) {
     return no('DESACTIVADA',
-      'Las devoluciones desde Centra están desactivadas. Puedes activarlas en Configuración → Cobros y facturas → Devoluciones, o devolver desde Stripe.');
+      'Las devoluciones desde Centra están desactivadas. Podés activarlas en Configuración → Cobros y facturas → Devoluciones, o devolver desde Stripe.');
   }
 
   // DEVUELTO antes que el resto: es el caso que más se intenta dos veces (dos
@@ -130,7 +130,7 @@ export function evaluarReembolso(
   }
   if (recibo.estado !== 'COBRADO') {
     return no('NO_COBRADO',
-      'Solo se puede devolver un recibo que esté cobrado. Si está pendiente, lo que quieres es anularlo, no devolverlo.');
+      'Solo se puede devolver un recibo que esté cobrado. Si está pendiente, lo que querés es anularlo, no devolverlo.');
   }
   if (recibo.importe <= 0) {
     return no('SIN_IMPORTE', 'Este recibo no tiene importe que devolver.');
@@ -140,7 +140,7 @@ export function evaluarReembolso(
     // Un COBRADO sin fecha es un dato incoherente, no un caso de negocio: no se
     // puede medir el plazo, así que no se decide por él.
     return no('SIN_FECHA_COBRO',
-      'Este recibo consta cobrado pero sin fecha de cobro, así que no se puede comprobar el plazo. Devuélvelo desde Stripe.');
+      'Este recibo consta cobrado pero sin fecha de cobro, así que no se puede comprobar el plazo. Devolvelo desde Stripe.');
   }
 
   if (politica.plazoDias > 0) {

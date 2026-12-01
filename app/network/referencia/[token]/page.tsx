@@ -19,7 +19,7 @@ export default async function ReferenciaPage({ params }: { params: Promise<{ tok
   const { token } = await params;
 
   const admin = getSupabaseAdmin();
-  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Inténtalo de nuevo en unos minutos." />;
+  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Intentalo de nuevo en unos minutos." />;
 
   const { data: referencia } = await admin
     .from('red_referencias')
@@ -35,7 +35,7 @@ export default async function ReferenciaPage({ params }: { params: Promise<{ tok
     return <Aviso icono={ThumbsUp} titulo="Ya respondiste" texto="Nos dijiste que no podías confirmar esta referencia. Gracias por avisar." />;
   }
   if (referencia.estado === 'expirada' || referenciaCaducada(referencia.token_expira_en as string)) {
-    return <Aviso icono={CheckCircle2} titulo="Este enlace ha caducado" texto="Pide a la profesional que te envíe la solicitud de nuevo si sigue interesándole." />;
+    return <Aviso icono={CheckCircle2} titulo="Este enlace ha caducado" texto="Pedí a la profesional que te envíe la solicitud de nuevo si sigue interesándole." />;
   }
 
   const { data: perfil } = await admin.from('red_perfiles').select('nombre').eq('id', referencia.perfil_id).maybeSingle();

@@ -73,7 +73,7 @@ export function FotoPerfil({ studioId, url, iniciales, onCambio, subir, quitar: 
         type="button"
         onClick={() => input.current?.click()}
         disabled={subiendo}
-        aria-label={mostrada ? 'Cambiar tu foto' : 'Añadir una foto'}
+        aria-label={mostrada ? 'Cambiar tu foto' : 'Agregar una foto'}
         data-testid="avatar-boton"
         className="avatar tap tap--icono"
         style={{

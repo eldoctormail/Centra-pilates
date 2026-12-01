@@ -126,8 +126,8 @@ export function PildoraPrueba({ className = '' }: { className?: string }) {
         {margen && <span className="tabular-nums">{gratis.diasRestantes} {gratis.diasRestantes === 1 ? 'día' : 'días'}</span>}
         <span className="sr-only">
           {margen
-            ? `Has pasado un límite del plan gratis. Te quedan ${gratis.diasRestantes} días para pasarte a Founding Studio de pago. Pulsa para verlo.`
-            : 'Te acercas a un límite del plan gratis. Pulsa para ver lo que usas.'}
+            ? `Pasaste un límite del plan gratis. Te quedan ${gratis.diasRestantes} días para pasarte a Founding Studio de pago. Tocá para verlo.`
+            : 'Te acercás a un límite del plan gratis. Tocá para ver lo que usás.'}
         </span>
       </Link>
     );
@@ -180,8 +180,8 @@ export function PildoraPrueba({ className = '' }: { className?: string }) {
         <span className="tabular-nums">{etiqueta}</span>
         <span className="sr-only">
           {expirada
-            ? 'Tu prueba gratuita ha terminado. Pulsa para elegir un plan.'
-            : `Te quedan ${trial.diasRestantes} de ${TRIAL_DIAS} días de prueba gratuita. Pulsa para ver el detalle.`}
+            ? 'Tu prueba gratuita ha terminado. Tocá para elegir un plan.'
+            : `Te quedan ${trial.diasRestantes} de ${TRIAL_DIAS} días de prueba gratuita. Tocá para ver el detalle.`}
         </span>
       </button>
 
@@ -223,8 +223,8 @@ export function PildoraPrueba({ className = '' }: { className?: string }) {
 
           <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
             {expirada
-              ? 'Tus datos están intactos, no se ha borrado nada. Elige un plan y sigues justo donde lo dejaste.'
-              : `Estás probando el plan ${plan.nombre} con todo abierto. No hemos pedido tarjeta y no se te va a cobrar nada al terminar: si no eliges plan, simplemente se pausa.`}
+              ? 'Tus datos están intactos, no se ha borrado nada. Elegí un plan y seguís justo donde lo dejaste.'
+              : `Estás probando el plan ${plan.nombre} con todo abierto. No hemos pedido tarjeta y no se te va a cobrar nada al terminar: si no elegís plan, simplemente se pausa.`}
           </p>
 
           {!expirada && (

@@ -19,9 +19,9 @@ const articulo: Articulo = {
     'nombres para estudio de barre',
   ],
   respuesta:
-    'Un buen nombre para un estudio de pilates es corto, se entiende a la primera por teléfono, no te encasilla si mañana das barre o abres otra sede y está libre como marca, como dominio .es y en Instagram. Abajo tienes más de 100 ideas por estilos. Ninguna está comprobada: antes de enamorarte, búscala gratis en el Localizador de Marcas de la OEPM y, si vas a crear una sociedad, pide la certificación negativa del Registro Mercantil Central.',
+    'Un buen nombre para un estudio de pilates es corto, se entiende a la primera por teléfono, no te encasilla si mañana das barre o abrís otra sede y está libre como marca, como dominio .es y en Instagram. Abajo tenés más de 100 ideas por estilos. Ninguna está comprobada: antes de enamorarte, buscala gratis en el Localizador de Marcas de la OEPM y, si vas a crear una sociedad, pedí la certificación negativa del Registro Mercantil Central.',
   entradilla:
-    'El nombre de tu estudio de pilates es lo primero que dicen tus alumnas y lo que más cuesta cambiar después. Aquí tienes ideas de nombres para arrancar, cómo filtrarlas y cómo comprobar que nadie tiene ya el tuyo.',
+    'El nombre de tu estudio de pilates es lo primero que dicen tus alumnas y lo que más cuesta cambiar después. Acá tenés ideas de nombres para arrancar, cómo filtrarlas y cómo comprobar que nadie tiene ya el tuyo.',
   secciones: [
     {
       id: 'como-elegir-el-nombre',
@@ -30,7 +30,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Antes de mirar listas, ten claros los filtros. Un nombre bonito que nadie sabe escribir, que ya tiene otra empresa o que no puedes registrar te sale caro: cartel, web, redes y boca a boca, todo a rehacer.',
+            'Antes de mirar listas, ten claros los filtros. Un nombre bonito que nadie sabe escribir, que ya tiene otra empresa o que no podés registrar te sale caro: cartel, web, redes y boca a boca, todo a rehacer.',
         },
         {
           t: 'pasos',
@@ -38,32 +38,32 @@ const articulo: Articulo = {
             {
               titulo: 'Que se diga y se escriba igual',
               texto:
-                'Haz la prueba del teléfono: díselo a alguien y pídele que lo escriba. Si duda con una tilde, una h o una letra doble, lo escribirán mal al buscarte en Google o en Instagram.',
+                'Hacé la prueba del teléfono: díselo a alguien y pedile que lo escriba. Si duda con una tilde, una h o una letra doble, lo escribirán mal al buscarte en Google o en Instagram.',
             },
             {
               titulo: 'Que no te encasille',
               texto:
-                '«Reformer» en el nombre te ata a las máquinas, y el nombre de tu calle, al local. Si piensas dar barre o yoga, o abrir otra sede, elige algo que aguante el cambio.',
+                '«Reformer» en el nombre te ata a las máquinas, y el nombre de tu calle, al local. Si pensás dar barre o yoga, o abrir otra sede, elegí algo que aguante el cambio.',
             },
             {
               titulo: 'Que no sea solo una descripción',
               texto:
-                'La Ley de Marcas no deja registrar signos sin carácter distintivo o formados solo por indicaciones del tipo de servicio o de su procedencia geográfica (artículo 5.1). «Pilates Sevilla» se entiende, pero es difícil de proteger; añade una palabra propia, que será la que registres.',
+                'La Ley de Marcas no deja registrar signos sin carácter distintivo o formados solo por indicaciones del tipo de servicio o de su procedencia geográfica (artículo 5.1). «Pilates Sevilla» se entiende, pero es difícil de proteger; agregá una palabra propia, que será la que registres.',
             },
             {
-              titulo: 'Que no prometa lo que no eres',
+              titulo: 'Que no prometa lo que no sos',
               texto:
-                'Si no eres un centro sanitario, evita «clínica», «fisio» o «terapéutico»: la misma ley excluye los signos que pueden inducir a error sobre la naturaleza del servicio.',
+                'Si no sos un centro sanitario, evita «clínica», «fisio» o «terapéutico»: la misma ley excluye los signos que pueden inducir a error sobre la naturaleza del servicio.',
             },
             {
               titulo: 'Que funcione en Instagram y como dominio',
               texto:
-                'Tiene que estar libre como usuario de Instagram y como dominio. Un .es admite letras de las lenguas españolas, incluidas la ñ y las vocales con tilde, números y guiones, entre 3 y 63 caracteres; aun así, sin tildes ni ñ te ahorras errores al teclearlo.',
+                'Tiene que estar libre como usuario de Instagram y como dominio. Un .es admite letras de las lenguas españolas, incluidas la ñ y las vocales con tilde, números y guiones, entre 3 y 63 caracteres; aun así, sin tildes ni ñ te ahorrás errores al teclearlo.',
             },
             {
               titulo: 'Que se lea bien bajo un icono',
               texto:
-                'Con Centra, tus alumnas instalan la app de tu estudio en la pantalla de inicio del móvil, con tu nombre y tu icono. Un nombre corto se lee mejor ahí, en el cartel y en la web.',
+                'Con Centra, tus alumnas instalan la app de tu estudio en la pantalla de inicio del celular, con tu nombre y tu icono. Un nombre corto se lee mejor ahí, en el cartel y en la web.',
             },
           ],
         },
@@ -133,7 +133,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Una sola palabra se recuerda y se convierte en logotipo con facilidad, pero es la que más probabilidades tiene de estar ya cogida: compruébala la primera.',
+            'Una sola palabra se recuerda y se convierte en logotipo con facilidad, pero es la que más probabilidades tiene de estar ya tomada: comprobala la primera.',
         },
         {
           t: 'lista',
@@ -165,7 +165,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             'Pilatea',
-            'Estírate',
+            'Estirate',
             'Reformadas',
             'Vértebra a Vértebra',
             'Suelo Firme',
@@ -216,7 +216,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con tu nombre ganas cercanía, pero el estudio queda atado a ti: si algún día quieres venderlo o que otra instructora lleve el peso, cuesta más. Y si usas el nombre de tu barrio, recuerda que la procedencia geográfica sola no se puede registrar como marca.',
+            'Con tu nombre ganas cercanía, pero el estudio queda atado a vos: si algún día querés venderlo o que otra instructora lleve el peso, cuesta más. Y si usás el nombre de tu barrio, recuerda que la procedencia geográfica sola no se puede registrar como marca.',
         },
       ],
     },
@@ -227,7 +227,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un nombre en otro idioma puede sonar bien si se pronuncia y se escribe sin dudas en español. Si tienes que deletrearlo cada vez, descártalo.',
+            'Un nombre en otro idioma puede sonar bien si se pronuncia y se escribe sin dudas en español. Si tenés que deletrearlo cada vez, descartalo.',
         },
         {
           t: 'lista',
@@ -259,7 +259,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'El barre bebe del ballet, y su vocabulario da mucho juego. Evita parecerte a las cadenas de barre conocidas y comprueba cada idea como las demás:',
+            'El barre bebe del ballet, y su vocabulario da mucho juego. Evitá parecerte a las cadenas de barre conocidas y comprobá cada idea como las demás:',
         },
         {
           t: 'lista',
@@ -301,35 +301,35 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             {
-              titulo: 'Búscalo en el Localizador de Marcas de la OEPM',
+              titulo: 'Buscalo en el Localizador de Marcas de la OEPM',
               texto:
                 'El [Localizador de Marcas](https://consultas2.oepm.es/LocalizadorWeb/) de la Oficina Española de Patentes y Marcas es gratuito y busca marcas y nombres comerciales con efectos en España. No filtra por clase, así que mira en qué sectores está registrado lo que te salga: según la clasificación de Niza que publica la OEPM, la instrucción de pilates va en la clase 41 y el pilates terapéutico, en la 44. Para marcas de otros países y de la Unión Europea, la OEPM enlaza TMview.',
             },
             {
-              titulo: 'Si está libre, regístralo',
+              titulo: 'Si está libre, registralo',
               texto:
-                'En España, por regla general, el derecho sobre una marca o un nombre comercial se adquiere al registrarlo (artículo 2 de la Ley de Marcas), no por usarlo antes. Puedes pedirlo como marca, que distingue tus servicios, o como nombre comercial, que distingue a tu empresa. Desde el 1 de abril de 2026 la tasa es de 127,88 € por internet para la primera clase y 82,84 € por cada clase más (150,45 € y 97,48 € si no es electrónica), y el registro dura diez años renovables.',
+                'En España, por regla general, el derecho sobre una marca o un nombre comercial se adquiere al registrarlo (artículo 2 de la Ley de Marcas), no por usarlo antes. Podés pedirlo como marca, que distingue tus servicios, o como nombre comercial, que distingue a tu empresa. Desde el 1 de abril de 2026 la tasa es de 127,88 € por internet para la primera clase y 82,84 € por cada clase más (150,45 € y 97,48 € si no es electrónica), y el registro dura diez años renovables.',
             },
             {
-              titulo: 'Si vas a crear una sociedad, pide la certificación negativa',
+              titulo: 'Si vas a crear una sociedad, pedí la certificación negativa',
               texto:
-                'Para constituir una sociedad, el notario te pedirá la certificación del Registro Mercantil Central de que la denominación no está registrada (artículo 413 del Reglamento del Registro Mercantil). En la solicitud puedes poner hasta cinco nombres por orden de preferencia; el concedido queda reservado seis meses y la certificación vale tres meses para firmar la escritura. El Registro considera idénticos los nombres que solo cambian el orden, el género, el número o una palabra genérica. Y ojo: la denominación social no protege tu marca, son registros distintos.',
+                'Para constituir una sociedad, el notario te pedirá la certificación del Registro Mercantil Central de que la denominación no está registrada (artículo 413 del Reglamento del Registro Mercantil). En la solicitud podés poner hasta cinco nombres por orden de preferencia; el concedido queda reservado seis meses y la certificación vale tres meses para firmar la escritura. El Registro considera idénticos los nombres que solo cambian el orden, el género, el número o una palabra genérica. Y ojo: la denominación social no protege tu marca, son registros distintos.',
             },
             {
-              titulo: 'Comprueba el dominio .es y el usuario de Instagram',
+              titulo: 'Comprobá el dominio .es y el usuario de Instagram',
               texto:
-                'Busca el dominio en [dominios.es](https://www.dominios.es/es), el registro de Red.es. Los .es se asignan por orden de solicitud, así que si está libre, regístralo ya con un agente registrador. En Instagram, busca el nombre: cada usuario es único y solo puedes cogerlo si está disponible. Si tienes que añadir números o signos para que esté libre, piensa si se entiende al decirlo en voz alta.',
+                'Buscá el dominio en [dominios.es](https://www.dominios.es/es), el registro de Red.es. Los .es se asignan por orden de solicitud, así que si está libre, registralo ya con un agente registrador. En Instagram, busca el nombre: cada usuario es único y solo podés tomarlo si está disponible. Si tenés que agregar números o signos para que esté libre, piensa si se entiende al decirlo en voz alta.',
             },
           ],
         },
         {
           t: 'p',
           texto:
-            'Con el nombre y el dominio asegurados, lleva las reservas a tu web: con el widget de Centra pegas un código y tus alumnas reservan desde tu propia página ([reservas en tu web](/recursos/reservas-en-tu-web)). Si estás en plena apertura, sigue con [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates) y con [los requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates). Y si dudas entre marca propia o franquicia, compáralo en [franquicia de pilates](/recursos/franquicia-de-pilates).',
+            'Con el nombre y el dominio asegurados, lleva las reservas a tu web: con el widget de Centra pegas un código y tus alumnas reservan desde tu propia página ([reservas en tu web](/recursos/reservas-en-tu-web)). Si estás en plena apertura, sigue con [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates) y con [los requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates). Y si dudás entre marca propia o franquicia, comparalo en [franquicia de pilates](/recursos/franquicia-de-pilates).',
         },
         {
           t: 'llamada',
-          texto: 'Con el nombre elegido, tus alumnas reservan desde el móvil e instalan la app de tu estudio con tu nombre y tu icono.',
+          texto: 'Con el nombre elegido, tus alumnas reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono.',
         },
       ],
     },
@@ -337,15 +337,15 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Cómo elijo el nombre para mi estudio de pilates?',
-      a: 'Que sea corto, que se escriba como se dice, que no te ate a una sola disciplina ni a una calle, que no sea solo una descripción y que esté libre como marca, dominio .es y usuario de Instagram. Haz una lista corta y compruébala antes de diseñar nada.',
+      a: 'Que sea corto, que se escriba como se dice, que no te ate a una sola disciplina ni a una calle, que no sea solo una descripción y que esté libre como marca, dominio .es y usuario de Instagram. Hacé una lista corta y comprobala antes de diseñar nada.',
     },
     {
       q: '¿Puedo usar la palabra «pilates» en el nombre?',
-      a: 'Sí, pero no como único elemento. «Pilates» describe el servicio, y la Ley de Marcas no deja registrar signos formados solo por indicaciones del tipo de servicio. Acompáñala de una palabra propia, que será la que protejas.',
+      a: 'Sí, pero no como único elemento. «Pilates» describe el servicio, y la Ley de Marcas no deja registrar signos formados solo por indicaciones del tipo de servicio. Acompañala de una palabra propia, que será la que protejas.',
     },
     {
       q: '¿Cómo sé si el nombre de mi estudio ya está registrado?',
-      a: 'Búscalo gratis en el Localizador de Marcas de la OEPM y en TMview para marcas extranjeras y europeas. Si vas a crear una sociedad, pide además la certificación negativa al Registro Mercantil Central, y comprueba el dominio en dominios.es.',
+      a: 'Buscalo gratis en el Localizador de Marcas de la OEPM y en TMview para marcas extranjeras y europeas. Si vas a crear una sociedad, pedí además la certificación negativa al Registro Mercantil Central, y comprobá el dominio en dominios.es.',
     },
     {
       q: '¿Cuánto cuesta registrar el nombre de un estudio de pilates?',
@@ -353,11 +353,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Hace falta registrar el nombre si soy autónoma?',
-      a: 'No es obligatorio para abrir, pero sin registro no tienes derecho de marca sobre él y otra persona podría registrarlo antes. La certificación del Registro Mercantil Central solo hace falta si creas una sociedad.',
+      a: 'No es obligatorio para abrir, pero sin registro no tenés derecho de marca sobre él y otra persona podría registrarlo antes. La certificación del Registro Mercantil Central solo hace falta si creás una sociedad.',
     },
     {
       q: '¿Qué nombre le pongo a un estudio de barre?',
-      a: 'El vocabulario del ballet da mucho juego: Plié, Relevé, Media Punta, Port de Bras o Barra Libre. Evita parecerte a cadenas de barre conocidas y comprueba siempre que el nombre está libre.',
+      a: 'El vocabulario del ballet da mucho juego: Plié, Relevé, Media Punta, Port de Bras o Barra Libre. Evitá parecerte a cadenas de barre conocidas y comprobá siempre que el nombre está libre.',
     },
   ],
   fuentes: [
@@ -432,7 +432,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Con el nombre elegido, abre tu estudio en Centra',
     texto:
-      'Tus alumnas reservan desde el móvil e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+      'Tus alumnas reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Antes de publicar, pasar las 117 ideas por el Localizador de Marcas de la OEPM para descartar coincidencias con marcas conocidas del sector.',

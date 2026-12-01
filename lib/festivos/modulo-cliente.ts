@@ -9,7 +9,7 @@
 import { authHeader } from '@/lib/api-client';
 import type { Ambito, FestivoDeLaLista, FestivoPropuesto, Origen } from './lista';
 
-const SIN_RED = 'No se ha podido conectar. Inténtalo de nuevo.';
+const SIN_RED = 'No se ha podido conectar. Intentalo de nuevo.';
 const AMBITOS = new Set(['nacional', 'autonomico', 'local', 'propio']);
 const ORIGENES = new Set(['oficial', 'ia', 'manual']);
 
@@ -86,12 +86,12 @@ export interface Busqueda {
 
 export async function buscarFestivos(localidad: string): Promise<Resultado<Busqueda>> {
   const r = await pedir('/api/festivos/buscar', { method: 'POST', body: JSON.stringify({ localidad }) });
-  if (!r?.res.ok) return fallo(r, 'No se han podido buscar los feriados. Inténtalo de nuevo.');
+  if (!r?.res.ok) return fallo(r, 'No se han podido buscar los feriados. Intentalo de nuevo.');
   const d = r.cuerpo;
   const listas = d && Array.isArray(d.propuestos) && Array.isArray(d.sinCalendario) && Array.isArray(d.avisos);
   if (!d || !listas || !(d.propuestos as unknown[]).every(esPropuesto)
     || (d.ia !== 'ok' && d.ia !== 'tope' && d.ia !== 'error') || typeof d.localidad !== 'string') {
-    return { ok: false, error: 'No se han podido buscar los feriados. Inténtalo de nuevo.' };
+    return { ok: false, error: 'No se han podido buscar los feriados. Intentalo de nuevo.' };
   }
   return {
     ok: true,
@@ -118,18 +118,18 @@ export interface FestivoParaGuardar {
 /** `localidad`: la que se buscó (el servidor comprueba contra ella los oficiales). */
 export async function guardarFestivos(festivos: FestivoParaGuardar[], localidad?: string): Promise<Resultado<{ creados: string[]; yaEstaban: number }>> {
   const r = await pedir('/api/festivos/estudio', { method: 'POST', body: JSON.stringify({ localidad, festivos }) });
-  if (!r?.res.ok) return fallo(r, 'No se han podido guardar. Inténtalo de nuevo.');
+  if (!r?.res.ok) return fallo(r, 'No se han podido guardar. Intentalo de nuevo.');
   const d = r.cuerpo;
   if (!d || d.ok !== true || !Array.isArray(d.creados) || typeof d.yaEstaban !== 'number') {
-    return { ok: false, error: 'No sabemos si se han guardado. Recarga la página para verlo.' };
+    return { ok: false, error: 'No sabemos si se han guardado. Recargá la página para verlo.' };
   }
   return { ok: true, datos: { creados: (d.creados as unknown[]).filter((f): f is string => typeof f === 'string'), yaEstaban: d.yaEstaban } };
 }
 
 export async function quitarFestivos(ids: string[]): Promise<Resultado<{ quitados: number }>> {
   const r = await pedir('/api/festivos/estudio', { method: 'DELETE', body: JSON.stringify({ ids }) });
-  if (!r?.res.ok) return fallo(r, 'No se han podido quitar. Inténtalo de nuevo.');
+  if (!r?.res.ok) return fallo(r, 'No se han podido quitar. Intentalo de nuevo.');
   const d = r.cuerpo;
-  if (!d || d.ok !== true || typeof d.quitados !== 'number') return { ok: false, error: 'No sabemos si se han quitado. Recarga la página para verlo.' };
+  if (!d || d.ok !== true || typeof d.quitados !== 'number') return { ok: false, error: 'No sabemos si se han quitado. Recargá la página para verlo.' };
   return { ok: true, datos: { quitados: d.quitados } };
 }

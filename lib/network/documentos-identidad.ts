@@ -18,7 +18,7 @@ const TIPOS_ACEPTADOS = ['image/png', 'image/jpeg', 'image/webp', 'application/p
 const TAMANO_MAXIMO = 10 * 1024 * 1024;
 
 export function validarDocumentoIdentidad(file: File): string | null {
-  if (!TIPOS_ACEPTADOS.includes(file.type)) return 'Formato no admitido. Sube un PDF, PNG, JPG o WEBP.';
+  if (!TIPOS_ACEPTADOS.includes(file.type)) return 'Formato no admitido. Subí un PDF, PNG, JPG o WEBP.';
   if (file.size > TAMANO_MAXIMO) return 'El archivo pesa demasiado (máximo 10 MB).';
   return null;
 }

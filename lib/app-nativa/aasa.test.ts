@@ -20,7 +20,7 @@ test('abre en la app la entrada y la app de cada estudio, nada más', () => {
   assert.deepEqual(c.webcredentials.apps, ['T.app.tentare']);
 });
 
-test('sin apps de estudio, el fichero es el de siempre: una sola entrada', () => {
+test('sin apps de estudio, el archivo es el de siempre: una sola entrada', () => {
   assert.equal(contenidoAasa(['T.app.tentare']).applinks.details.length, 1);
   assert.equal(contenidoAasa(['T.app.tentare'], []).applinks.details.length, 1);
 });

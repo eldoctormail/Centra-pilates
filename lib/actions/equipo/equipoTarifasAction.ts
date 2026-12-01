@@ -58,7 +58,7 @@ async function getTarifas(
   // retirado (14-sep-2026) la ve en la app del estudio, por su ruta de servidor
   // (`/api/portal/instructora/perfil`): aquí, 403 como cualquier rol sin permiso.
   if (!puedeGestionarEquipo(sesion.rol)) {
-    throw new ErrorAccion('No tienes permiso para ver tarifas', 403);
+    throw new ErrorAccion('No tenés permiso para ver tarifas', 403);
   }
 
   const { data } = await admin
@@ -83,7 +83,7 @@ async function patchTarifa(
   body: Record<string, unknown>,
 ) {
   if (!puedeGestionarEquipo(sesion.rol)) {
-    throw new ErrorAccion('No tienes permiso para fijar tarifas', 403);
+    throw new ErrorAccion('No tenés permiso para fijar tarifas', 403);
   }
 
   const instructorId = typeof body?.instructorId === 'string' ? body.instructorId : null;
@@ -158,7 +158,7 @@ async function patchTarifa(
   if (!ficha) throw new ErrorAccion('Instructora no encontrada', 404);
 
   if (sesion.rol === 'MANAGER' && !puedeGestionarFichaDe(sesion.rol, ficha.rol as Rol)) {
-    throw new ErrorAccion('No puedes fijar la tarifa de esta persona.', 403);
+    throw new ErrorAccion('No podés fijar la tarifa de esta persona.', 403);
   }
 
   const { error } = await admin.from('instructor_tarifas').upsert({

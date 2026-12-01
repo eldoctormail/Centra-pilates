@@ -141,12 +141,12 @@ export function FormHorario({ onGuardado }: PropsFormularioCajon) {
                 {f.abierto ? (
                   <span className="flex min-w-0 flex-1 items-center gap-1">
                     <input
-                      type="time" aria-label={`Abre el ${dia}`} value={f.horaApertura}
+                      type="time" aria-label={`Abrí el ${dia}`} value={f.horaApertura}
                       onChange={e => cambiar(local, { horaApertura: e.target.value })} className={INPUT_HORA}
                     />
                     <span aria-hidden className="shrink-0 text-muted-foreground">–</span>
                     <input
-                      type="time" aria-label={`Cierra el ${dia}`} value={f.horaCierre}
+                      type="time" aria-label={`Cerrá el ${dia}`} value={f.horaCierre}
                       onChange={e => cambiar(local, { horaCierre: e.target.value })} className={INPUT_HORA}
                     />
                   </span>
@@ -214,7 +214,7 @@ export function ListaCierres({ cierres, clases, hoy, showToast, onQuitado }: {
   if (cierres === null) {
     return (
       <p role="alert" className="mb-5 rounded-lg bg-destructive/10 px-3 py-2.5 text-sm text-destructive text-pretty">
-        No hemos podido leer tus cierres. Recarga la página para verlos.
+        No hemos podido leer tus cierres. Recargá la página para verlos.
       </p>
     );
   }
@@ -289,7 +289,7 @@ export function ListaCierres({ cierres, clases, hoy, showToast, onQuitado }: {
       <section aria-labelledby="cierres-que-vienen" className="mb-5 border-b border-border pb-5">
         <h3 id="cierres-que-vienen" className="text-sm font-semibold text-foreground">Cierres que vienen</h3>
         {proximos.length === 0
-          ? <p className="mt-1 text-sm text-muted-foreground">No tienes ningún cierre puesto.</p>
+          ? <p className="mt-1 text-sm text-muted-foreground">No tenés ningún cierre puesto.</p>
           : <ul className="mt-1 divide-y divide-border">{proximos.map(fila)}</ul>}
         {error && (
           <p role="alert" className="mt-2 rounded-lg bg-destructive/10 px-3 py-2.5 text-sm text-destructive text-pretty">{error}</p>
@@ -330,7 +330,7 @@ export function FormCerrarElCentro({ onGuardado }: PropsFormularioCajon) {
   const rangoInvalido = !!desde && !!hasta && hasta < desde;
   const listo = !!desde && !!hasta && !rangoInvalido;
   const bloqueo = rangoInvalido ? 'La fecha de fin no puede ser anterior a la de inicio.'
-    : !listo ? 'Elige el primer y el último día que cierras.' : null;
+    : !listo ? 'Elegí el primer y el último día que cerrás.' : null;
   const dias = listo ? Math.round((Date.parse(hasta) - Date.parse(desde)) / 86_400_000) + 1 : 0;
   const rango = listo ? rangoDeFechas(desde, hasta) : '';
 

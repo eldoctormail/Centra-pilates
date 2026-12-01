@@ -85,7 +85,7 @@ test('reservar_plaza: toda llamada nombra el argumento que desambigua la sobreca
     .filter(l => !l.claves.includes('p_exigir_entitlement'))
     .map(l => `línea ${l.linea}`);
   assert.deepEqual(sinDesambiguar, [],
-    'Añade `p_exigir_entitlement` explícito (false en mostrador y tras-pago: ' +
+    'Agregá `p_exigir_entitlement` explícito (false en mostrador y tras-pago: ' +
     'ese dinero ya está cobrado o comprobado en caja).');
 });
 
@@ -100,5 +100,5 @@ test('migraciones: ningún cuerpo SQL usa el `??` de JavaScript', () => {
     const sql = sinComentarios(readFileSync(join(DIR, fichero), 'utf8'));
     if (/\?\?/.test(sql)) fallos.push(fichero);
   }
-  assert.deepEqual(fallos, [], 'Usa `coalesce(x, y)`, no `x ?? y`.');
+  assert.deepEqual(fallos, [], 'Usá `coalesce(x, y)`, no `x ?? y`.');
 });

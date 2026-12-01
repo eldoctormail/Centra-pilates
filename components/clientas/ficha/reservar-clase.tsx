@@ -90,7 +90,7 @@ function Contenido({ socio, lo, onCerrar, onHecho }: { socio: Socio; lo: string;
       const cuando = `${etiquetaDia(seleccion.dia, hoy)} a las ${hora(seleccion.sesion.inicio)}`;
       onHecho(r.estado === 'LISTA_ESPERA'
         ? `${socio.nombre} está en la lista de espera de ${seleccion.tipo}, ${cuando}. Le llega el aviso.`
-        : `${socio.nombre} apuntada a ${seleccion.tipo}, ${cuando}. Le llega el aviso.`);
+        : `${socio.nombre} anotada a ${seleccion.tipo}, ${cuando}. Le llega el aviso.`);
     } finally {
       setEnviando(false);
     }
@@ -100,14 +100,14 @@ function Contenido({ socio, lo, onCerrar, onHecho }: { socio: Socio; lo: string;
     <Dialog open onOpenChange={o => { if (!o && !enviando) onCerrar(); }}>
       <DialogContent className="flex max-h-[90dvh] max-w-lg flex-col gap-0 overflow-hidden p-0">
         <div className="border-b border-border px-5 pb-3 pt-5">
-          <DialogTitle className="text-base font-semibold text-foreground">Apuntar a {socio.nombre} a una clase</DialogTitle>
+          <DialogTitle className="text-base font-semibold text-foreground">Anotar a {socio.nombre} a una clase</DialogTitle>
           <DialogDescription className="mt-0.5 text-[13px] text-muted-foreground">
             Las clases de los próximos {DIAS} días. Le llega el aviso de su reserva.
           </DialogDescription>
           {sinNingunPlan && (
             <p className="mt-2 flex items-start gap-2 rounded-lg bg-warning/10 px-3 py-2 text-[12.5px] text-foreground">
               <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" aria-hidden />
-              <span>No tiene ningún plan ni bono con el que reservar. Para apuntar{lo} con una clase suelta, hazlo desde el <Link href="/calendario" className="font-semibold underline underline-offset-2">calendario</Link>, que te deja cobrársela.</span>
+              <span>No tiene ningún plan ni bono con el que reservar. Para anotar{lo} con una clase suelta, hacelo desde el <Link href="/calendario" className="font-semibold underline underline-offset-2">calendario</Link>, que te deja cobrársela.</span>
             </p>
           )}
         </div>
@@ -176,7 +176,7 @@ function Contenido({ socio, lo, onCerrar, onHecho }: { socio: Socio; lo: string;
               className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:brightness-95 disabled:opacity-50"
             >
               <CalendarPlus size={15} aria-hidden />
-              {enviando ? 'Apuntando…' : decision?.estado === 'LISTA_ESPERA' ? 'Apuntar a la lista de espera' : `Apuntar${lo}`}
+              {enviando ? 'Anotando…' : decision?.estado === 'LISTA_ESPERA' ? 'Anotar a la lista de espera' : `Anotar${lo}`}
             </button>
           </div>
         </div>

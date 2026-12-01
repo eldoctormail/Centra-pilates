@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as { archivos?: ArchivoEntrada[] } | null;
   const archivos = Array.isArray(body?.archivos) ? body.archivos : [];
-  if (archivos.length === 0) return NextResponse.json({ error: 'No has adjuntado ningún archivo' }, { status: 400 });
+  if (archivos.length === 0) return NextResponse.json({ error: 'No adjuntaste ningún archivo' }, { status: 400 });
   if (archivos.length > MAX_ARCHIVOS) {
     return NextResponse.json({ error: `Máximo ${MAX_ARCHIVOS} archivos por análisis` }, { status: 400 });
   }
@@ -64,6 +64,6 @@ export async function POST(req: NextRequest) {
     });
     return NextResponse.json(plan);
   } catch (err) {
-    return errorInterno('migracion/analizar:POST', err, 'No se han podido analizar los archivos. Vuelve a intentarlo.');
+    return errorInterno('migracion/analizar:POST', err, 'No se han podido analizar los archivos. Volvé a intentarlo.');
   }
 }

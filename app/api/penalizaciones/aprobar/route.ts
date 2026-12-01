@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
     .eq('id', pen.socio_id).eq('studio_id', sesion.studioId).maybeSingle();
   if (errReserva || errClase || errStudio || errSocio || !studio) {
     return NextResponse.json(
-      { error: 'No hemos podido comprobar el contrato que aceptó. No se ha cobrado: puedes reintentar.' },
+      { error: 'No hemos podido comprobar el contrato que aceptó. No se ha cobrado: podés reintentar.' },
       { status: 503 },
     );
   }

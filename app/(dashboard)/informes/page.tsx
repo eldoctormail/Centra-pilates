@@ -454,7 +454,7 @@ export default function Informes() {
         title="Informes"
         // Marco a sangre: «Se actualizó hoy a las HH:MM» junto al título, como el encabezado de Informes y estadísticas de Shopify.
         badge={<span data-actualizado className="hidden text-[13px] font-normal text-muted-foreground">Se actualizó hoy a las {horaDeCarga}</span>}
-        description="Cuánto has cobrado, cómo se llenan las clases y quién viene, frente al mismo tramo del periodo anterior."
+        description="Cuánto cobraste, cómo se llenan las clases y quién viene, frente al mismo tramo del periodo anterior."
         actions={(
           <div className="flex items-center gap-2 print:hidden">
             <Link href="/cierre" className="zona-tactil inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted">
@@ -473,7 +473,7 @@ export default function Informes() {
               acciones={[
                 {
                   texto: 'Lo cobrado (para Excel)', icono: Download, desactivada: descargas.ocupado,
-                  nota: 'El mismo fichero que Cobros, con los cobros del periodo que ves.',
+                  nota: 'El mismo archivo que Cobros, con los cobros del periodo que ves.',
                   onClick: () => void descargas.descargar(visible),
                 },
                 { texto: 'Imprimir / guardar PDF', icono: Printer, onClick: () => setTimeout(() => window.print(), 50) },
@@ -522,7 +522,7 @@ export default function Informes() {
       {datosIncompletos.some(t => ['recibos', 'sesiones', 'reservas', 'suscripciones'].includes(t)) && (
         <p role="alert" className="rounded-xl bg-warning/10 px-4 py-3 text-[13px] font-medium text-foreground">
           Algunos datos no se han podido cargar del todo por un fallo de conexión: las cifras de esta página pueden estar
-          incompletas. Recarga la página; si sigue pasando, contacta con soporte.
+          incompletas. Recargá la página; si sigue pasando, contactá con soporte.
         </p>
       )}
 

@@ -55,7 +55,7 @@ export const CATALOGO = {
       'clasesReservadas (1-5, ≤ limiteSemanal): clases que reservó esa semana.',
       'clasesCanceladas (1-5, ≤ clasesReservadas): cuántas cancela.',
       'avisoHorasAntes (1-72) y ventanaCancelacionHoras (0-48): igual que en el otro escenario.',
-      'vuelveAReservarLaMisma (true/false): si luego vuelve a apuntarse a una clase que canceló.',
+      'vuelveAReservarLaMisma (true/false): si luego vuelve a anotarse a una clase que canceló.',
       'repartoAutomatico (true/false): «dar recuperaciones solas al cerrar la semana».',
       'soloEnLaSemana (true/false): «la semana es la ventana»: sin recuperaciones al cancelar.',
     ].join('\n'),

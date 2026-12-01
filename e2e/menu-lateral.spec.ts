@@ -52,7 +52,7 @@ test('teclado: al enfocar un módulo se despliegan sus vistas', async ({ page })
   await expect(bloque.getByRole('link', { name: 'Lugares libres' })).toBeFocused();
 });
 
-test('⌘B pliega a 60 px; con el ratón salen la tarjeta de vistas y el rótulo; con el teclado se recorren', async ({ page }) => {
+test('⌘B pliega a 60 px; con el mouse salen la tarjeta de vistas y el rótulo; con el teclado se recorren', async ({ page }) => {
   await abrir(page, 'dashboard');
   expect(await ancho(page)).toBe('220px');
   await page.getByRole('button', { name: 'Contraer el menú' }).hover(); // vive en la cabecera del logo

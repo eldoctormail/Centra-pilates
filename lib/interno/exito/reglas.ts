@@ -103,7 +103,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
         `Abrió el pago y no llegó a tener suscripción (hace ${dias} ${plural(dias, 'día', 'días')}).`,
         c.visitasDias14d > 0 ? `Ha visto sus planes ${c.visitasDias14d} ${plural(c.visitasDias14d, 'día', 'días distintos')} en las últimas dos semanas.` : 'No ha vuelto a ver sus planes en las últimas dos semanas.',
       ],
-      accion: 'Escríbele o llámale para preguntar si algo le frenó (precio, tarjeta, dudas). No le mandes nada automático.',
+      accion: 'Escribile o llamale para preguntar si algo le frenó (precio, tarjeta, dudas). No le mandes nada automático.',
       href: fichaDe(c.estudioId), eurosMes: null,
     });
   }
@@ -118,7 +118,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
           i.motivo ?? 'El banco no ha dicho el motivo.',
           i.avisosDias.length > 0 ? `Ya se le avisó por correo (días ${i.avisosDias.join(', ')}).` : 'Todavía no se le ha avisado por correo.',
         ],
-        accion: 'Es un cliente que quería pagar: ofrécele ayuda para probar otra tarjeta. Es la alerta con más probabilidad de recuperarse.',
+        accion: 'Es un cliente que quería pagar: ofrecele ayuda para probar otra tarjeta. Es la alerta con más probabilidad de recuperarse.',
         href: '/interno/facturacion', eurosMes: null,
       });
     } else if (i.diasAbierto >= DIAS_IMPAGO_PERSISTENTE) {
@@ -130,7 +130,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
           i.motivo ?? 'El banco no ha dicho el motivo.',
           i.avisosDias.length > 0 ? `Avisada por correo los días ${i.avisosDias.join(', ')}.` : 'Sin avisos por correo todavía.',
         ],
-        accion: 'Llámale antes de que Stripe agote los reintentos y cancele la suscripción. Suspender el estudio es una decisión tuya, desde su ficha: aquí no se hace nada solo.',
+        accion: 'Llamale antes de que Stripe agote los reintentos y cancele la suscripción. Suspender el estudio es una decisión tuya, desde su ficha: acá no se hace nada solo.',
         href: '/interno/facturacion', eurosMes: null,
       });
     }
@@ -141,7 +141,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
       id: `baja-programada:${b.estudioId ?? b.nombre}`, tipo: 'baja-programada', familia: 'retencion', severidad: 'alta',
       estudioId: b.estudioId, nombre: b.nombre, titulo: `${b.nombre} ha programado su baja para el ${dia(b.hasta)}`,
       contexto: [`Plan ${nombrePlan(b.plan)} · ${eur(b.eurosMes)} al mes en juego.`, 'Sigue teniendo acceso hasta esa fecha y puede reactivarla sin coste.'],
-      accion: 'Pregúntale por qué se va mientras aún está a tiempo. Si es por precio o por algo que falta, es información valiosa aunque no se quede.',
+      accion: 'Preguntale por qué se va mientras aún está a tiempo. Si es por precio o por algo que falta, es información valiosa aunque no se quede.',
       href: fichaDe(b.estudioId), eurosMes: b.eurosMes,
     });
   }
@@ -156,8 +156,8 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
       estudioId: r.estudioId, nombre: r.nombre, titulo: `La renovación de ${r.nombre} (${dia(r.fecha)}) está en riesgo`,
       contexto: [`Plan ${nombrePlan(r.plan)} · ${eur(r.eurosMes)} al mes.`, `Motivo: ${motivos.join(' y ')}.`],
       accion: r.tarjetaCaducaAntes
-        ? 'Avísale de que actualice la tarjeta antes de esa fecha: es un impago que se puede evitar.'
-        : 'Mira cómo va su uso y escríbele para ver si le está sirviendo antes de que renueve.',
+        ? 'Avisale de que actualice la tarjeta antes de esa fecha: es un impago que se puede evitar.'
+        : 'Mirá cómo va su uso y escribile para ver si le está sirviendo antes de que renueve.',
       href: fichaDe(r.estudioId), eurosMes: r.eurosMes,
     });
   }
@@ -171,7 +171,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
         `Ha visto la pantalla de planes en ${v.diasConVisita14d} días distintos de las últimas dos semanas.`,
         'Cuenta solo la pantalla de planes dentro de su panel: la web pública de precios no se puede atribuir a un estudio.',
       ],
-      accion: 'Está interesado pero algo le frena. Ofrécele resolver dudas o una demo del plan que miraba.',
+      accion: 'Está interesado pero algo le frena. Ofrecele resolver dudas o una demo del plan que miraba.',
       href: fichaDe(v.estudioId), eurosMes: null,
     });
   }
@@ -181,7 +181,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
       id: `sin-uso:${s.estudioId ?? s.nombre}`, tipo: 'sin-uso', familia: 'retencion', severidad: s.diasSinEntrar >= 30 ? 'alta' : 'media',
       estudioId: s.estudioId, nombre: s.nombre, titulo: `${s.nombre}, cliente de pago, no entra desde hace ${s.diasSinEntrar} días`,
       contexto: [`Plan ${nombrePlan(s.plan)} · ${eur(s.eurosMes)} al mes.`, 'Un cliente que paga y no usa el producto es quien cancela después.'],
-      accion: 'Escríbele para ver si necesita ayuda con algo; si dejó de usarlo, pregunta por qué.',
+      accion: 'Escribile para ver si necesita ayuda con algo; si dejó de usarlo, pregunta por qué.',
       href: fichaDe(s.estudioId), eurosMes: s.eurosMes,
     });
   }
@@ -197,7 +197,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
         l.reservas30d !== null ? `${l.reservas30d} reservas en 30 días (el plan gratis llega a ${l.limiteReservas}).` : 'Pasó el límite de reservas del plan gratis.',
         cerrado ? 'Su panel está cerrado hasta que elija un plan de pago.' : `Le quedan ${l.diasRestantes ?? '—'} ${plural(l.diasRestantes ?? 0, 'día', 'días')} de margen antes de que se cierre el panel.`,
       ],
-      accion: `Es un estudio que usa el producto de verdad. Propónle ${PLAN_INFO.BASE.nombre} (${precio(PLAN_INFO.BASE.precioMes)}/mes, sin límite de reservas) antes de que se cierre su panel.`,
+      accion: `Es un estudio que usa el producto de verdad. Proponele ${PLAN_INFO.BASE.nombre} (${precio(PLAN_INFO.BASE.precioMes)}/mes, sin límite de reservas) antes de que se cierre su panel.`,
       href: fichaDe(l.estudioId), eurosMes: PLAN_INFO.BASE.precioMes,
     });
   }
@@ -209,7 +209,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
       estudioId: s.estudios[0]!.id, nombre: s.estudios.map((x) => x.nombre).join(' + '),
       titulo: `Una misma propietaria lleva ${s.estudios.length} estudios por separado`,
       contexto: [`Estudios: ${s.estudios.map((x) => x.nombre).join(', ')}.`, `Ninguno está en una cadena; ${PLAN_INFO.CADENA.nombre} es ${precio(PLAN_INFO.CADENA.precioMes)}/mes para varias sedes.`],
-      accion: `Pregúntale si son sedes de un mismo negocio: ${PLAN_INFO.CADENA.nombre} las junta con un solo plan y un solo cobro. Si son negocios distintos, no hagas nada.`,
+      accion: `Preguntale si son sedes de un mismo negocio: ${PLAN_INFO.CADENA.nombre} las junta con un solo plan y un solo cobro. Si son negocios distintos, no hagas nada.`,
       href: fichaDe(s.estudios[0]!.id), eurosMes: null,
     });
   }
@@ -220,7 +220,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
       id: `asistente-sin-saldo:${a.estudioId}`, tipo: 'asistente-sin-saldo', familia: 'oportunidad', severidad: 'baja',
       estudioId: a.estudioId, nombre: a.nombre, titulo: `${a.nombre} se ha quedado sin consultas del asistente ${a.veces30d} veces`,
       contexto: [`${a.veces30d} consultas rechazadas por falta de saldo en 30 días (${nombrePlan(a.plan)}).`, 'Lo usa lo bastante como para chocar con su cuota.'],
-      accion: `Cuéntale que ${PLAN_INFO.ESTUDIO.nombre} incluye más consultas, o que puede comprar un pack. Que elija ella.`,
+      accion: `Contale que ${PLAN_INFO.ESTUDIO.nombre} incluye más consultas, o que puede comprar un pack. Que elija ella.`,
       href: fichaDe(a.estudioId), eurosMes: null,
     });
   }
@@ -230,14 +230,14 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
     const estudio = PLAN_INFO.ESTUDIO.precioMes;
     out.push({
       id: `complementos-por-estudio:${c.estudioId}`, tipo: 'complementos-por-estudio', familia: 'oportunidad', severidad: 'baja',
-      estudioId: c.estudioId, nombre: c.nombre, titulo: `${c.nombre} paga ${c.addons.length} complementos: mira si le compensa ${PLAN_INFO.ESTUDIO.nombre}`,
+      estudioId: c.estudioId, nombre: c.nombre, titulo: `${c.nombre} paga ${c.addons.length} complementos: mirá si le compensa ${PLAN_INFO.ESTUDIO.nombre}`,
       contexto: [
-        `Paga ${eur(c.costeMensualEuros)} al mes (${PLAN_INFO.BASE.nombre} + ${c.addons.join(', ')}).`,
+        `Pagá ${eur(c.costeMensualEuros)} al mes (${PLAN_INFO.BASE.nombre} + ${c.addons.join(', ')}).`,
         `${PLAN_INFO.ESTUDIO.nombre} cuesta ${eur(estudio)} al mes con los tres complementos incluidos y más consultas del asistente.`,
       ],
       accion: c.costeMensualEuros >= estudio
-        ? `Ya paga lo mismo o más que ${PLAN_INFO.ESTUDIO.nombre}: ofrécele el cambio, sale ganando.`
-        : `Pagaría ${eur(estudio - c.costeMensualEuros)} más al mes y tendría todo incluido: ofrécelo solo si le falta alguno de los complementos.`,
+        ? `Ya paga lo mismo o más que ${PLAN_INFO.ESTUDIO.nombre}: ofrecele el cambio, sale ganando.`
+        : `Pagaría ${eur(estudio - c.costeMensualEuros)} más al mes y tendría todo incluido: ofrecelo solo si le falta alguno de los complementos.`,
       href: fichaDe(c.estudioId), eurosMes: c.costeMensualEuros >= estudio ? null : estudio - c.costeMensualEuros,
     });
   }

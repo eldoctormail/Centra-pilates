@@ -24,8 +24,8 @@ function useCompartirClase(clase: ClaseCompartida, socioId: string | null) {
   const alPulsar = async () => {
     const url = enlaceCompartirClase(window.location.origin, estudio.slug, { sesionId: clase.id, invita: socioId });
     const r = await compartir({ titulo: `${clase.nombre} · ${estudio.nombre}`, texto: textoCompartirClase(clase, hoyISO()), url });
-    if (r === 'copiado') toast('Enlace copiado. Pégalo donde quieras.');
-    else if (r === 'no-copiado') toast('No hemos podido copiarlo. Inténtalo de nuevo.', { variant: 'error' });
+    if (r === 'copiado') toast('Enlace copiado. Pegalo donde quieras.');
+    else if (r === 'no-copiado') toast('No hemos podido copiarlo. Intentalo de nuevo.', { variant: 'error' });
   };
   return { hayHoja, alPulsar };
 }
@@ -67,7 +67,7 @@ export function InvitarAClaseFila({ clase, socioId, premio }: { clase: ClaseComp
     >
       <span aria-hidden style={{ display: 'flex', flexShrink: 0, marginTop: 1, color: 'var(--accent)' }}><Icono nombre="compartir" tamano={20} /></span>
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span className="t-small" style={{ display: 'block', fontWeight: 800 }}>Invita a una amiga a esta clase</span>
+        <span className="t-small" style={{ display: 'block', fontWeight: 800 }}>Invitá a una amiga a esta clase</span>
         <span className="t-meta" style={{ display: 'block', marginTop: 2 }}>{premio}</span>
       </span>
       <span aria-hidden className="t-faint" style={{ display: 'flex', alignSelf: 'center' }}><Icono nombre="chevron-derecha" tamano={18} /></span>

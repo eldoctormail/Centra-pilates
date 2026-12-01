@@ -129,9 +129,9 @@ export function ListaPlanes({
         <p style={{ fontSize: 12.5, color: t.muted }}>
           {onIniciarSesion ? (
             <button type="button" onClick={onIniciarSesion} style={{ background: 'none', border: 'none', color: 'var(--portal-brand)', fontSize: 12.5, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3, padding: 0 }}>
-              Inicia sesión
+              Iniciá sesión
             </button>
-          ) : 'Inicia sesión'} para comprar un plan.
+          ) : 'Iniciá sesión'} para comprar un plan.
         </p>
       )}
       {error && (

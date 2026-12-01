@@ -125,7 +125,7 @@ test('activar Veri*Factu pregunta antes, con la consecuencia, y lo guarda el ser
 
   const pregunta = page.getByRole('dialog', { name: '¿Enviar tus facturas a la AEAT?' });
   await expect(pregunta).toContainText('rectificativa');
-  await expect(pregunta).toContainText('confírmalo con tu asesoría');
+  await expect(pregunta).toContainText('confirmalo con tu asesoría');
   expect(envios).toHaveLength(0);
   await pregunta.getByRole('button', { name: 'Sí, activar Veri*Factu' }).click();
 
@@ -140,7 +140,7 @@ test('sin un NIF válido no se deja activar Veri*Factu (0 peticiones)', async ({
   const { patches, envios } = await montar(page, '/configuracion?tab=cobros#facturacion');
   await expect(emitir(page)).toBeVisible({ timeout: 30_000 });
   await emitir(page).click();
-  await expect(page.getByText('Pon un NIF válido en «Datos fiscales e IVA» para emitir facturas.').first()).toBeVisible();
+  await expect(page.getByText('Poné un NIF válido en «Datos fiscales e IVA» para emitir facturas.').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeDisabled();
   await page.waitForTimeout(400);
   expect(patches).toHaveLength(0);
@@ -160,7 +160,7 @@ test('si el servidor no lo guarda, no dice que Veri*Factu está activado', async
   await expect(emitir(page)).toHaveAttribute('aria-checked', 'true');
 });
 
-test('la propietaria puede apagar Veri*Factu: avisa de lo ya enviado y de la permanencia hasta el 31-dic, y las facturas siguen', async ({ page }) => {
+test('la propietaria puede apagar Veri*Factu: avisá de lo ya enviado y de la permanencia hasta el 31-dic, y las facturas siguen', async ({ page }) => {
   const { envios } = await montar(page, '/configuracion?tab=cobros#facturacion', { fila: { ...FILA, nif: NIF, modo_facturacion: 'verifactu' }, envio: ENVIO_ACTIVO });
   const sinEnvio = page.getByRole('radiogroup', { name: 'Facturación' }).getByRole('radio', { name: /Facturas, sin envío a la AEAT/ });
   await expect(sinEnvio).toBeVisible({ timeout: 30_000 });
@@ -179,7 +179,7 @@ test('Facturas sin Veri*Factu: la pestaña es «Facturas», avisa de 2027 sin pr
   await montar(page, '/facturas');
   await expect(page.getByRole('button', { name: 'Facturas', exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('aviso-verifactu-apagado')).toContainText('1 de enero de 2027');
-  await expect(page.getByTestId('aviso-verifactu-apagado')).toContainText('Confírmalo con tu asesoría');
+  await expect(page.getByTestId('aviso-verifactu-apagado')).toContainText('Confirmalo con tu asesoría');
   await expect(page.getByText('No se está emitiendo ninguna factura')).toBeVisible();
 });
 
@@ -232,7 +232,7 @@ test('sin el envío activo no se deja encender y dice por qué (0 peticiones)', 
   await expect(page.getByText('Se podrá activar cuando tu envío a la AEAT esté activo.').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeDisabled();
   // Con el alta abierta (5-oct-2026), también a quien no la ha empezado.
-  await expect(page.getByText('Todavía no has autorizado el envío a la AEAT.')).toBeVisible();
+  await expect(page.getByText('Todavía no autorizaste el envío a la AEAT.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Dar de alta el envío' })).toHaveAttribute('href', '/configuracion/verifactu');
   await page.waitForTimeout(400);
   expect(patches).toHaveLength(0);

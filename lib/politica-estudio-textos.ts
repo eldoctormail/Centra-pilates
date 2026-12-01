@@ -85,7 +85,7 @@ export function frasesPoliticaEstudio(p: PoliticaEstudio): FrasePolitica[] {
     // Sin ventana no hay cancelación tardía: «devolver en tardías» no decide nada.
     frases.push({
       id: 'cancela-a-tiempo',
-      texto: 'Recupera la sesión cancele cuando cancele: no hay plazo de cancelación.',
+      texto: 'Recuperá la sesión cancele cuando cancele: no hay plazo de cancelación.',
       respaldo: ['cancelacionVentanaHoras'],
       tarjeta: 'cancelar-y-recuperar',
     });
@@ -94,8 +94,8 @@ export function frasesPoliticaEstudio(p: PoliticaEstudio): FrasePolitica[] {
   frases.push({
     id: 'estudio-cancela',
     texto: p.cancelacionClaseDevuelveBono
-      ? 'Si se cancela una clase entera —la cancelas tú, por el mínimo o por un cierre—, devuelve la sesión.'
-      : 'Si se cancela una clase entera —la cancelas tú, por el mínimo o por un cierre—, no devuelve la sesión.',
+      ? 'Si se cancela una clase entera —la cancelás vos, por el mínimo o por un cierre—, devuelve la sesión.'
+      : 'Si se cancela una clase entera —la cancelás vos, por el mínimo o por un cierre—, no devuelve la sesión.',
     respaldo: ['cancelacionClaseDevuelveBono'],
     tarjeta: 'si-se-cancela-una-clase',
   });
@@ -103,7 +103,7 @@ export function frasesPoliticaEstudio(p: PoliticaEstudio): FrasePolitica[] {
   if (!p.permiteListaEspera) {
     frases.push({
       id: 'plaza-liberada',
-      texto: 'Con la clase llena, nadie más puede apuntarse a la lista de espera.',
+      texto: 'Con la clase llena, nadie más puede anotarse a la lista de espera.',
       respaldo: ['permiteListaEspera'],
       tarjeta: 'lista-de-espera',
     });
@@ -123,7 +123,7 @@ export function frasesPoliticaEstudio(p: PoliticaEstudio): FrasePolitica[] {
     frases.push({
       id: 'cambia-la-clase',
       texto: p.avisarAlumnas
-        ? 'Si una clase cambia de instructora, se mueve o se cancela en Sustituciones, avisa a sus clientes por email y en su app.'
+        ? 'Si una clase cambia de instructora, se mueve o se cancela en Sustituciones, avisá a sus clientes por email y en su app.'
         : 'Si una clase cambia de instructora, se mueve o se cancela en Sustituciones, no avisa a sus clientes.',
       respaldo: ['avisarAlumnas'],
       tarjeta: 'ajuste-avisar-alumnas',

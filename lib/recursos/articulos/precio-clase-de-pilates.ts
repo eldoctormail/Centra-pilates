@@ -21,7 +21,7 @@ const articulo: Articulo = {
     'cuánto cobrar por una clase de pilates',
   ],
   respuesta: 'Según las tarifas que publican 32 estudios de 8 ciudades españolas (consultadas el 25 de septiembre de 2026), el precio de una clase de pilates depende sobre todo del formato: la clase suelta de reformer en grupo va de 17 a 35 € (mediana: 25 €), la de suelo, de 12 a 25 € (mediana: 16 €), y la privada, de 40 a 75 € (mediana: 53,50 €). Con cuota de una clase semanal, la sesión de reformer baja a 18,75 €.',
-  entradilla: 'Casi todo lo que circula sobre el precio de una clase de pilates son horquillas sin fuente. Aquí tienes lo que cobran de verdad 32 estudios que publican sus tarifas: clase suelta, cuotas y bonos de reformer, suelo y privada, qué explica las diferencias y cómo fijar tu precio.',
+  entradilla: 'Casi todo lo que circula sobre el precio de una clase de pilates son horquillas sin fuente. Acá tenés lo que cobran de verdad 32 estudios que publican sus tarifas: clase suelta, cuotas y bonos de reformer, suelo y privada, qué explica las diferencias y cómo fijar tu precio.',
   secciones: [
     {
       id: 'precio-de-una-clase-de-pilates-en-2026',
@@ -58,7 +58,7 @@ const articulo: Articulo = {
       bloques: [
         { t: 'p', texto: 'El reformer —junto con las demás máquinas: torre, cadillac, silla— es el formato con más oferta: 26 de los 32 estudios lo venden en grupo. La clase suelta va de 17 a 35 € y dos de cada tres estudios cobran entre 25 y 30 €. En cuota mensual, una clase a la semana cuesta **75 € de mediana** y dos clases, **130 €** (de 105 a 200 €).' },
         { t: 'p', texto: 'El tamaño del grupo cambia mucho de un estudio a otro: los hay con un máximo de 4 personas por clase y uno con hasta 12 reformers por sesión. Y el precio no sigue una regla fija con el tamaño: solo entre los estudios con grupos de 4 o 5 personas hay cuotas de 70 y de 133 € al mes por una clase semanal.' },
-        { t: 'p', texto: 'Los bonos de 10 sesiones de reformer cuestan entre 179 y 280 € (mediana: 211 €), es decir, entre 17,90 y 28 € la sesión. Comparado con la clase suelta del mismo estudio, el bono de 10 ahorra entre un 7 % y un 33 % (mediana: 21 %). Si estás montando los tuyos, en [cómo diseñar bonos de pilates](/recursos/bonos-de-pilates) tienes la escalera completa y las caducidades que usan estos estudios.' },
+        { t: 'p', texto: 'Los bonos de 10 sesiones de reformer cuestan entre 179 y 280 € (mediana: 211 €), es decir, entre 17,90 y 28 € la sesión. Comparado con la clase suelta del mismo estudio, el bono de 10 ahorra entre un 7 % y un 33 % (mediana: 21 %). Si estás montando los tuyos, en [cómo diseñar bonos de pilates](/recursos/bonos-de-pilates) tenés la escalera completa y las caducidades que usan estos estudios.' },
         { t: 'p', texto: 'Algunos estudios venden además tarifa ilimitada de reformer: en la muestra, 185, 195 y 250 € al mes.' },
       ],
     },
@@ -98,7 +98,7 @@ const articulo: Articulo = {
           ],
           nota: 'Cuota mensual de reformer o máquinas en grupo con una clase a la semana (o 4 clases al mes). Con tan pocos estudios por ciudad, las medianas son orientativas; con dos, se dan los valores. Misma muestra de 32 estudios, 25-sep-2026.',
         },
-        { t: 'p', texto: 'Madrid y Barcelona salen algo por encima (79,50 y 84,50 € frente a 75 €), pero la diferencia entre ciudades es menor que dentro de una misma ciudad: en Barcelona hay cuotas de 69 y de 133 € por una clase semanal. Pesan más el tamaño del grupo y el tipo de estudio que la ciudad: compárate con los estudios de tu zona y tu formato, no con una media nacional.' },
+        { t: 'p', texto: 'Madrid y Barcelona salen algo por encima (79,50 y 84,50 € frente a 75 €), pero la diferencia entre ciudades es menor que dentro de una misma ciudad: en Barcelona hay cuotas de 69 y de 133 € por una clase semanal. Pesan más el tamaño del grupo y el tipo de estudio que la ciudad: comparate con los estudios de tu zona y tu formato, no con una media nacional.' },
       ],
     },
     {
@@ -126,19 +126,19 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Calcula tu suelo', texto: 'Suma lo que te cuesta cada clase (instructora, local, máquinas, comisiones) y divídelo entre las plazas que llenas de verdad: por debajo, pierdes dinero aunque la clase esté llena. Paso a paso en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates).' },
-            { titulo: 'Mira tu zona y tu formato', texto: 'Abre las tarifas de cinco a diez estudios cercanos con tu formato y grupos parecidos. La mediana nacional solo te dice si estás muy lejos del mercado.' },
-            { titulo: 'Elige tu producto estrella', texto: 'Casi siempre, una cuota mensual: 31 de los 32 estudios publican alguna. Decide si empujas la de una o la de dos clases semanales y construye el resto alrededor.' },
+            { titulo: 'Calculá tu suelo', texto: 'Suma lo que te cuesta cada clase (instructora, local, máquinas, comisiones) y dividilo entre las plazas que llenas de verdad: por debajo, perdés dinero aunque la clase esté llena. Paso a paso en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates).' },
+            { titulo: 'Mirá tu zona y tu formato', texto: 'Abrí las tarifas de cinco a diez estudios cercanos con tu formato y grupos parecidos. La mediana nacional solo te dice si estás muy lejos del mercado.' },
+            { titulo: 'Elegí tu producto estrella', texto: 'Casi siempre, una cuota mensual: 31 de los 32 estudios publican alguna. Decidí si empujas la de una o la de dos clases semanales y construye el resto alrededor.' },
             { titulo: 'Escalona el precio por sesión', texto: 'Suelta arriba, bonos en medio y la cuota con más clases abajo, con descuentos parecidos a los de la muestra. Detalles en [bonos de pilates: cómo diseñarlos](/recursos/bonos-de-pilates).' },
-            { titulo: 'Separa máquinas y suelo', texto: 'Si das los dos, que se note: la máquina cuesta 1,6 veces el suelo de mediana.' },
-            { titulo: 'Protege el precio', texto: 'Un buen precio con huecos vacíos rinde menos que uno algo más bajo con la clase llena. Ventana de cancelación y lista de espera: mira [cómo reducir las cancelaciones de última hora](/recursos/reducir-cancelaciones-ultima-hora).' },
-            { titulo: 'Publícalo bien', texto: 'Precio por sesión al lado de cada cuota y precio final: la ley de consumidores obliga a informar del precio total, con impuestos, antes de contratar. Si tus clases llevan IVA, lo explicamos en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates).' },
+            { titulo: 'Separá máquinas y suelo', texto: 'Si das los dos, que se note: la máquina cuesta 1,6 veces el suelo de mediana.' },
+            { titulo: 'Protege el precio', texto: 'Un buen precio con huecos vacíos rinde menos que uno algo más bajo con la clase llena. Ventana de cancelación y lista de espera: mirá [cómo reducir las cancelaciones de última hora](/recursos/reducir-cancelaciones-ultima-hora).' },
+            { titulo: 'Publicalo bien', texto: 'Precio por sesión al lado de cada cuota y precio final: la ley de consumidores obliga a informar del precio total, con impuestos, antes de contratar. Si tus clases llevan IVA, lo explicamos en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates).' },
           ],
         },
-        { t: 'p', texto: 'Cuando tengas la escalera decidida, llevarla a un programa evita errores en recepción. En Centra configuras [bonos, cuotas mensuales y clases sueltas](/funcionalidades/bonos-y-membresias), con la caducidad de cada bono y reglas distintas por tipo de clase, y tus alumnas reservan y cancelan solas desde el móvil.' },
+        { t: 'p', texto: 'Cuando tengas la escalera decidida, llevarla a un programa evita errores en recepción. En Centra configurás [bonos, cuotas mensuales y clases sueltas](/funcionalidades/bonos-y-membresias), con la caducidad de cada bono y reglas distintas por tipo de clase, y tus alumnas reservan y cancelan solas desde el celular.' },
         {
           t: 'llamada',
-          texto: 'Con el precio decidido, queda ofrecerlo en bonos, cuotas y clases sueltas: en Centra los configuras con su caducidad y reglas por tipo de clase.',
+          texto: 'Con el precio decidido, queda ofrecerlo en bonos, cuotas y clases sueltas: en Centra los configurás con su caducidad y reglas por tipo de clase.',
         },
       ],
     },
@@ -153,10 +153,10 @@ const articulo: Articulo = {
             '**Formatos:** reformer o máquinas en grupo (de 4 a 12 personas), suelo en grupo y privada. Dúos y tríos, fuera de las tablas.',
             '**Fuera:** clases de prueba, packs de bienvenida, promociones, cuotas que mezclan formatos o incluyen otras actividades, y estudios con formato poco claro o precios solo en imagen.',
             '**Precio por sesión:** cuota de N clases a la semana entre 4N; de N clases al mes, entre N; bono, entre sus sesiones.',
-            '**Qué no es:** una muestra aleatoria. Solo están los estudios que enseñan sus precios: tómalo como una foto del mercado visible, no como una estadística oficial.',
+            '**Qué no es:** una muestra aleatoria. Solo están los estudios que enseñan sus precios: tomalo como una foto del mercado visible, no como una estadística oficial.',
           ],
         },
-        { t: 'p', texto: 'Todos los estudios, con su enlace, están en las fuentes. Las tarifas cambian: compruébalas antes de usarlas en tu plan de negocio.' },
+        { t: 'p', texto: 'Todos los estudios, con su enlace, están en las fuentes. Las tarifas cambian: comprobalas antes de usarlas en tu plan de negocio.' },
       ],
     },
   ],
@@ -166,8 +166,8 @@ const articulo: Articulo = {
     { q: '¿Cuánto cuesta una clase particular de pilates?', a: 'Entre 40 y 75 € la sesión suelta (mediana: 53,50 €) y entre 30 y 55 € por sesión con bono de 8 a 10 (mediana: 44,13 €). Suele costar unas dos veces la clase de reformer en grupo del mismo estudio.' },
     { q: '¿Por qué el pilates reformer es más caro que el de suelo?', a: 'Porque el aforo lo marca el número de máquinas y cada una es inversión y mantenimiento; en suelo, otra esterilla cabe casi sin coste. En el mismo estudio, la máquina cuesta entre 1,27 y 2,2 veces el suelo.' },
     { q: '¿Es más barato pagar una cuota mensual que clases sueltas?', a: 'Casi siempre: la cuota de una clase semanal de reformer sale una mediana del 20 % más barata por sesión que la suelta del mismo estudio (entre el 4 % y el 29 %). A cambio, la alumna se compromete un mes.' },
-    { q: '¿Cuánto debería cobrar si abro un estudio de pilates?', a: 'Calcula primero tu coste por plaza ocupada y luego compárate con los estudios de tu zona que dan tu formato. Como referencia, la sesión con cuota de una clase semanal está en 18,75 € de mediana en reformer y en 13,75 € en suelo.' },
-    { q: '¿Los precios de las clases de pilates llevan IVA?', a: 'A una particular hay que anunciarle el precio total, con todos los impuestos incluidos (artículo 60 de la ley de consumidores). Si tus clases llevan IVA y a qué tipo depende de tu caso: confírmalo con tu gestoría.' },
+    { q: '¿Cuánto debería cobrar si abro un estudio de pilates?', a: 'Calculá primero tu coste por plaza ocupada y luego comparate con los estudios de tu zona que dan tu formato. Como referencia, la sesión con cuota de una clase semanal está en 18,75 € de mediana en reformer y en 13,75 € en suelo.' },
+    { q: '¿Los precios de las clases de pilates llevan IVA?', a: 'A una particular hay que anunciarle el precio total, con todos los impuestos incluidos (artículo 60 de la ley de consumidores). Si tus clases llevan IVA y a qué tipo depende de tu caso: confirmalo con tu gestoría.' },
   ],
   fuentes: [
     { titulo: 'Estudio A Pilates (Madrid): precios', url: 'https://estudioapilates.com/pages/precios', consultada: '2026-09-25' },
@@ -212,7 +212,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Bonos, cuotas y clases sueltas en un mismo sitio',
-    texto: 'En Centra configuras bonos, cuotas mensuales y clases sueltas con su caducidad y reglas por tipo de clase, y tus alumnas reservan y cancelan solas desde el móvil. Empieza gratis, sin tarjeta.',
+    texto: 'En Centra configurás bonos, cuotas mensuales y clases sueltas con su caducidad y reglas por tipo de clase, y tus alumnas reservan y cancelan solas desde el celular. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Muestra no aleatoria: solo estudios que publican precios en su web. Las tarifas cambian; revisar las cifras antes de cada actualización del artículo.',

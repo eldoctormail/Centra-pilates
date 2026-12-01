@@ -37,6 +37,6 @@ export async function PUT(req: NextRequest) {
 
   const { error } = await requireSupabaseAdmin()
     .from('studios').update({ pedir_confirmacion_riesgo: body.activo }).eq('id', g.studioId);
-  if (error) return errorInterno('decisiones/confirmacion-riesgo:put', error, 'No se ha podido guardar el cambio. Inténtalo de nuevo.');
+  if (error) return errorInterno('decisiones/confirmacion-riesgo:put', error, 'No se ha podido guardar el cambio. Intentalo de nuevo.');
   return NextResponse.json({ activo: body.activo });
 }

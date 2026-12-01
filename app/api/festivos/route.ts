@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     .eq('studio_id', sesion.studioId).lte('desde', festivo.fecha).gte('hasta', festivo.fecha).limit(1);
   if (errCierre) return NextResponse.json({ error: 'No se ha podido comprobar el feriado' }, { status: 500 });
   if ((cierre ?? []).length > 0) {
-    return NextResponse.json({ error: 'Ese día ya está cerrado. Si quieres abrirlo, quita el cierre en Configuración › Mi estudio.' }, { status: 409 });
+    return NextResponse.json({ error: 'Ese día ya está cerrado. Si querés abrirlo, quitá el cierre en Configuración › Mi estudio.' }, { status: 409 });
   }
 
   // Idempotente: decidir dos veces el mismo festivo no duplica ni falla.
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
   if (error) {
     if (esTablaQueFalta(error)) return NextResponse.json({ error: 'No disponible' }, { status: 404 });
     console.error('[festivos:abrir]', error);
-    return NextResponse.json({ error: 'No se ha podido guardar. Inténtalo de nuevo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido guardar. Intentalo de nuevo.' }, { status: 500 });
   }
   return NextResponse.json({ ok: true, fecha: festivo.fecha, nombre: festivo.nombre });
 }

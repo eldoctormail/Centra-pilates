@@ -125,6 +125,6 @@ export async function GET(req: NextRequest) {
     return redirigir('stripe_connected=1');
   } catch (err) {
     console.error('[stripe/connect/callback]', err instanceof Error ? err.message : err);
-    return redirigir(`stripe_connect_error=${encodeURIComponent('No se pudo completar la conexión con Stripe. Inténtalo de nuevo.')}`);
+    return redirigir(`stripe_connect_error=${encodeURIComponent('No se pudo completar la conexión con Stripe. Intentalo de nuevo.')}`);
   }
 }

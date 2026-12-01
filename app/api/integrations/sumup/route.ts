@@ -28,7 +28,7 @@ export async function DELETE(req: NextRequest) {
     .eq('id', sesion.studioId).maybeSingle();
   if (errLeer || !studio) {
     return errorInterno('sumup:desconectar:leer', errLeer ?? new Error('sin estudio'),
-      'No se ha podido leer tu estudio. Inténtalo de nuevo en unos segundos.');
+      'No se ha podido leer tu estudio. Intentalo de nuevo en unos segundos.');
   }
   if (!puedeCambiarCuentaDeCobro({ rol: sesion.rol, esDuena: studio.owner_auth_user_id === sesion.userId })) {
     return NextResponse.json({ error: 'Solo la dueña del estudio puede desconectar la cuenta donde se cobra.' }, { status: 403 });

@@ -27,7 +27,7 @@ import { NW_FONDO, NW_TINTA, NW_MUTED, NW_SAND_2, NW_PRODUCTO } from '@/componen
 // de estudios vacío.
 export const metadata: Metadata = {
   title: 'Estudios de Pilates y Yoga | Centra Network',
-  description: 'Descubre estudios de Pilates y Yoga en el directorio de Centra Network.',
+  description: 'Descubrí estudios de Pilates y Yoga en el directorio de Centra Network.',
 };
 
 export default async function MarketplaceEstudiosPage({
@@ -81,7 +81,7 @@ export default async function MarketplaceEstudiosPage({
         {estudios.length === 0 && (
           <div className="mt-8 rounded-[22px] p-10 text-center" style={{ background: NW_SAND_2 }}>
             <p className="text-[22px] font-extrabold">
-              Todavía no hay estudios publicados aquí.
+              Todavía no hay estudios publicados acá.
             </p>
             <p className="mt-2 text-[14px]" style={{ color: NW_MUTED }}>
               Estamos empezando por Barcelona y Madrid — mientras tanto, explora las instructoras ya disponibles.

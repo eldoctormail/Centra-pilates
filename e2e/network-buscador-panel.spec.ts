@@ -105,7 +105,7 @@ test.describe.skip('Buscador de Network (panel del estudio)', () => {
     await expect(page).toHaveURL(/\/network\/red-perfil-1/, { timeout: 20_000 });
 
     await page.getByRole('button', { name: /^Contactar$/ }).click();
-    await page.getByPlaceholder(/Cuéntale por qué la contactas/i).fill('Buscamos sustituta para reformer los martes.');
+    await page.getByPlaceholder(/Contale por qué la contactas/i).fill('Buscamos sustituta para reformer los martes.');
     await page.getByRole('button', { name: /Enviar solicitud/i }).click();
 
     // F1: tras enviar con éxito, la solicitud queda 'pendiente' y la UI ya
@@ -121,7 +121,7 @@ test.describe.skip('Buscador de Network (panel del estudio)', () => {
 
     await page.getByRole('link', { name: /Ana Gil/i }).click();
     await page.getByRole('button', { name: /^Contactar$/ }).click();
-    await page.getByPlaceholder(/Cuéntale por qué la contactas/i).fill('Hola.');
+    await page.getByPlaceholder(/Contale por qué la contactas/i).fill('Hola.');
     await page.getByRole('button', { name: /Enviar solicitud/i }).click();
 
     // Nunca "Solicitud enviada" con un 500 real detrás.

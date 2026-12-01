@@ -7,12 +7,12 @@ export default function Contenido() {
     <>
       <AyudaAntesDeEmpezar>
         Dar de alta a una instructora crea su ficha en tu equipo. Su acceso lo crea ella —con la invitación por
-        email o entrando con ese mismo correo—, así que no comparte usuario contigo ni con el resto del equipo.
-        La invitación solo vale con el correo de su ficha: si prefiere entrar con otro, cámbialo en su ficha y
-        reenvíale la invitación. Cada reenvío deja sin valor el enlace anterior.
+        email o entrando con ese mismo correo—, así que no comparte usuario con vos ni con el resto del equipo.
+        La invitación solo vale con el correo de su ficha: si prefiere entrar con otro, cambialo en su ficha y
+        reenviale la invitación. Cada reenvío deja sin valor el enlace anterior.
       </AyudaAntesDeEmpezar>
 
-      <AyudaPaso numero={1} titulo="Ve a Equipo y añade una persona nueva">
+      <AyudaPaso numero={1} titulo="Andá a Equipo y agregá una persona nueva">
         <p>Su nombre, email y el rol que le corresponde: instructora, recepción o responsable de sede.</p>
         <AyudaCaptura
           src="/help/instructores/equipo-nuevo-miembro.png"

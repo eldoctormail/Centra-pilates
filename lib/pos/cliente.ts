@@ -77,7 +77,7 @@ async function pedir<T>(url: string, init?: RequestInit): Promise<T | ErrorPOS> 
     }
     return data as T;
   } catch {
-    return { error: 'No hemos podido conectar. Comprueba la conexión.' };
+    return { error: 'No hemos podido conectar. Comprobá la conexión.' };
   }
 }
 

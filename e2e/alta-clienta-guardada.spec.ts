@@ -78,7 +78,7 @@ async function montar(page: Page, opts: { rechazarSocia?: boolean } = {}) {
 }
 
 async function rellenarAlta(page: Page, conPlan: boolean) {
-  await page.getByRole('button', { name: /Nuevo cliente|Añadir primer cliente/ }).first().click({ timeout: 30_000 });
+  await page.getByRole('button', { name: /Nuevo cliente|Agregar primer cliente/ }).first().click({ timeout: 30_000 });
   // Regex anclada: con el alta en un paso, la firma («Nombre completo de la
   // clienta…») está en la misma pantalla y `name: 'Nombre'` es subcadena.
   await page.getByRole('textbox', { name: /^Nombre\s*\*?$/ }).fill('María');
@@ -99,7 +99,7 @@ test.describe('El alta de un cliente solo cuenta si se guarda', () => {
 
     // Se explica el fallo y el formulario sigue ahí con los datos puestos.
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByRole('dialog')).toContainText(/no se ha podido guardar|permiso|inténtalo/i, { timeout: 15_000 });
+    await expect(page.getByRole('dialog')).toContainText(/no se ha podido guardar|permiso|intentalo/i, { timeout: 15_000 });
 
     // Y lo esencial: NO se ha creado bono ni recibo colgando de una socia que no existe.
     expect(escrituras).not.toContain('suscripciones');
@@ -111,7 +111,7 @@ test.describe('El alta de un cliente solo cuenta si se guarda', () => {
     await expect(page.getByText('María Soler Puig')).toHaveCount(0);
   });
 
-  test('si la BD acepta, guarda en orden: primero la socia, luego su bono', async ({ page }) => {
+  test('si la BD acepta, guardá en orden: primero la socia, luego su bono', async ({ page }) => {
     const escrituras = await montar(page);
     await rellenarAlta(page, true);
 

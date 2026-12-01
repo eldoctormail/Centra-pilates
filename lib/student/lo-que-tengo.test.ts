@@ -31,7 +31,7 @@ test('un bono renovado no dice «de 10»: «de M» solo cuando es verdad', () =>
   assert.deepEqual(t.saldo, { quedan: 11, de: null });
 });
 
-test('cuota y bono: la cuota manda y el bono es lo que «también tienes»', () => {
+test('cuota y bono: la cuota manda y el bono es lo que «también tenés»', () => {
   const t = loQueTengo({ bonos: [bono(), cuota()] });
   assert.equal(t.cuota?.id, 'q1');
   assert.equal(t.bono?.id, 'b1');

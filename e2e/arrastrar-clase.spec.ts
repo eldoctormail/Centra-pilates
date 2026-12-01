@@ -269,7 +269,7 @@ test.describe('Arrastrar a otro día en la Semana por franjas', () => {
     expect(dia).toBe('2026-08-07');
   });
 
-  test('con clientes apuntados, la pregunta dice a qué día y a qué hora', async ({ page }) => {
+  test('con clientes anotados, la pregunta dice a qué día y a qué hora', async ({ page }) => {
     const reservas = [{ id: 'r1', studio_id: STUDIO_ID, sesion_id: 'ses-1', socio_id: 's1', estado: 'CONFIRMADA', creada_en: `${HOY}T08:00:00+00:00` }];
     const { patchBody } = await montar(page, { reservas });
     await page.getByRole('button', { name: 'Semana', exact: true }).click();
@@ -290,7 +290,7 @@ test.describe('Arrastrar a otro día en la Semana por franjas', () => {
 });
 
 test.describe('Arrastrar y soltar una clase', () => {
-  test('arrastra a otra hora, sin gente apuntada: mueve directo, sin confirmar', async ({ page }) => {
+  test('arrastra a otra hora, sin gente anotada: mueve directo, sin confirmar', async ({ page }) => {
     const { patchBody } = await montar(page, { reservas: [] });
 
     await arrastrarA(page, 13 * 60); // 13:00
@@ -300,7 +300,7 @@ test.describe('Arrastrar y soltar una clase', () => {
     expect(horaEnEstudio(patchBody.valor.inicio)).toBe(13);
   });
 
-  test('con clientes apuntados, pide confirmación antes de mover y avisar', async ({ page }) => {
+  test('con clientes anotados, pide confirmación antes de mover y avisar', async ({ page }) => {
     const reservas = [{ id: 'r1', studio_id: STUDIO_ID, sesion_id: 'ses-1', socio_id: 's1', estado: 'CONFIRMADA', creada_en: `${HOY}T08:00:00+00:00` }];
     const { patchBody } = await montar(page, { reservas });
 
@@ -317,7 +317,7 @@ test.describe('Arrastrar y soltar una clase', () => {
   // Una clase llevada a una hora que ya pasó se quedaba con sus reservas
   // CONFIRMADA en el pasado, y el cron de plantones las pasaba a «no vino» (con
   // la penalización, si el estudio la cobra) sin que nadie hubiera faltado.
-  test('no se puede llevar a una hora que ya ha pasado: avisa y no mueve nada', async ({ page }) => {
+  test('no se puede llevar a una hora que ya ha pasado: avisá y no mueve nada', async ({ page }) => {
     // En `montar` son las 09:00 en el estudio; las 08:00 ya pasaron.
     const { patchBody } = await montar(page, { reservas: [] });
 
@@ -340,7 +340,7 @@ test.describe('Arrastrar y soltar una clase', () => {
     await expect(page.getByRole('button', { name: 'Más acciones de la clase' })).toBeVisible();
   });
 
-  test('arrastrar a un hueco ya ocupado por otra clase: avisa del conflicto y no mueve nada', async ({ page }) => {
+  test('arrastrar a un hueco ya ocupado por otra clase: avisá del conflicto y no mueve nada', async ({ page }) => {
     // Segunda clase de la misma sala EN EL DESTINO del arrastre, para que choque.
     // ⚠️ `sesionRow` escribe la hora en UTC y `arrastrarA` apunta a una hora de
     // la REJILLA, que va en hora del estudio: las 13:00 de la rejilla son las

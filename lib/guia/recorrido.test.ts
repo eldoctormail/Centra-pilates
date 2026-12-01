@@ -11,8 +11,8 @@ const leer = (f: string) => readFileSync(join(RAIZ, f), 'utf8');
 
 test('tres paradas, con las preguntas de la maqueta', () => {
   assert.deepEqual(PARADAS_RECORRIDO.map(p => p.titulo), ['¿Qué es esta lista?', '¿Dónde está mi horario?', '¿Y si me atasco?']);
-  assert.equal(PARADAS_RECORRIDO[0].texto, 'Lo que falta para abrir tu estudio, en orden. Se marca sola cuando lo haces: no tienes que tachar nada.');
-  assert.equal(PARADAS_RECORRIDO[1].texto, 'En Calendario. Ahí creas y mueves tus clases, y ves quién viene a cada una.');
+  assert.equal(PARADAS_RECORRIDO[0].texto, 'Lo que falta para abrir tu estudio, en orden. Se marca sola cuando lo hacés: no tenés que tachar nada.');
+  assert.equal(PARADAS_RECORRIDO[1].texto, 'En Calendario. Ahí creas y movés tus clases, y ves quién viene a cada una.');
 });
 
 test('cada parada señala algo que existe en el código', () => {
@@ -55,7 +55,7 @@ test('si no cabe a la derecha, debajo; si tampoco, encima; siempre dentro de la 
   assert.ok(esquina.left >= 8 && esquina.left + TAM.ancho <= VENTANA.ancho - 8);
 });
 
-test('en un móvil, el Calendario de la barra de abajo: encima', () => {
+test('en un celular, el Calendario de la barra de abajo: encima', () => {
   const r = colocarBocadillo({ top: 760, left: 90, width: 70, height: 52 }, { ancho: 375, alto: 812 }, { ancho: 290, alto: 140 });
   assert.equal(r.lado, 'arriba');
   assert.ok(r.left >= 8 && r.left + 290 <= 375 - 8);

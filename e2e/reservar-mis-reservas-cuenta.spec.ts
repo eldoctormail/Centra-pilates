@@ -304,13 +304,13 @@ test('móvil: cancelar pide confirmación en línea, y «No, mantener» la cierr
   // Dentro de la misma tarjeta, no en un modal aparte. La clase es a las 10:00
   // y son las 08:00: dentro de las 12 h, así que avisa de que la sesión del
   // bono no vuelve (el texto de siempre, sin tocar).
-  await expect(primera.getByText(/¿Quieres cancelar esta reserva\? Con menos de 12h de antelación no se te devolverá la sesión del bono\./)).toBeVisible();
+  await expect(primera.getByText(/¿Querés cancelar esta reserva\? Con menos de 12h de antelación no se te devolverá la sesión del bono\./)).toBeVisible();
   await expect(primera.getByRole('button', { name: 'Sí, cancelar' })).toBeVisible();
   // Mientras se decide, la acción de la tarjeta se retira: no hay dos «cancelar».
   await expect(primera.getByRole('button', { name: 'Cancelar reserva' })).toHaveCount(0);
 
   await primera.getByRole('button', { name: 'No, mantener' }).click();
-  await expect(primera.getByText(/¿Quieres cancelar esta reserva\?/)).toHaveCount(0);
+  await expect(primera.getByText(/¿Querés cancelar esta reserva\?/)).toHaveCount(0);
   await expect(primera.getByRole('button', { name: 'Cancelar reserva' })).toBeVisible();
   await expect(primera.getByText('Reservada', { exact: true })).toBeVisible();
   expect(cancelaciones).toEqual([]);
@@ -364,7 +364,7 @@ test('sin haber entrado, «Mis reservas» invita a acceder', async ({ page }) =>
   await montar(page, 'tentare', MOVIL, false);
   await abrirHorario(page, '/reservar/tentare?tab=clases');
   const hoja = await abrirMisReservas(page, MOVIL);
-  await expect(hoja.getByRole('heading', { name: 'Identifícate para ver tus reservas' })).toBeVisible();
+  await expect(hoja.getByRole('heading', { name: 'Identificate para ver tus reservas' })).toBeVisible();
   await expect(hoja.getByRole('button', { name: 'Acceder' })).toBeVisible();
   // Sin sesión no hay nada que partir en próximas y pasadas.
   await expect(hoja.getByRole('button', { name: 'Pasadas' })).toHaveCount(0);
@@ -437,7 +437,7 @@ test('incrustada (embed=1&tab=misreservas): sigue saliendo, sin la píldora que 
   await expect(page.locator('#horario button')).toHaveCount(0);
   // «+ Calendario» sí se ofrece también incrustada: es de la reserva, no de la
   // página.
-  await expect(page.getByRole('button', { name: 'Añadir al calendario' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Agregar al calendario' })).toBeVisible();
 });
 
 test('incrustada (embed=1&tab=cuenta): sigue saliendo con los bonos, y sin «Reservar una clase»', async ({ page }) => {

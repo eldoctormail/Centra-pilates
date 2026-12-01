@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
   if (!clase) return NextResponse.json({ ok: false, error: 'Reserva no encontrada' }, { status: 404 });
 
   if (!puedeOperarClase(sesion.rol)) {
-    return NextResponse.json({ ok: false, error: 'No tienes permiso para abrir la puerta.' }, { status: 403 });
+    return NextResponse.json({ ok: false, error: 'No tenés permiso para abrir la puerta.' }, { status: 403 });
   }
 
   const ahora = Date.now();

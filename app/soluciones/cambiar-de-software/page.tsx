@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: pagina.titulo,
-    description: 'Se hace tú misma en el panel. Nada se importa sin que lo revises antes.',
+    description: 'Se hace vos misma en el panel. Nada se importa sin que lo revises antes.',
     url: urlDe(PATH),
   },
 };
@@ -68,10 +68,10 @@ const LOGOS = [
 ] as const;
 
 const PASOS = [
-  { titulo: 'Sube tus datos', texto: 'Los CSV que exporta tu programa actual.' },
-  { titulo: 'Revisa la vista previa', texto: 'Qué se va a crear, qué queda en cuarentena y por qué.' },
-  { titulo: 'Confirma', texto: 'Se importa con acta, y cada lote tiene botón de deshacer.' },
-  { titulo: 'Empieza a trabajar', texto: 'Tu programa anterior sigue funcionando hasta que tú decidas.' },
+  { titulo: 'Subí tus datos', texto: 'Los CSV que exporta tu programa actual.' },
+  { titulo: 'Revisá la vista previa', texto: 'Qué se va a crear, qué queda en cuarentena y por qué.' },
+  { titulo: 'Confirmá', texto: 'Se importa con acta, y cada lote tiene botón de deshacer.' },
+  { titulo: 'Empezá a trabajar', texto: 'Tu programa anterior sigue funcionando hasta que vos decidas.' },
 ] as const;
 
 // La misma puerta que el pie (PieWeb): el WhatsApp de soporte, con la pregunta ya empezada.
@@ -100,7 +100,7 @@ const FAQ = [
   },
   {
     q: '¿Tengo que dejar de usar mi software actual mientras migro?',
-    a: 'No. Tu software actual sigue funcionando exactamente igual mientras preparas el cambio — no hay un corte ni una ventana de mantenimiento.',
+    a: 'No. Tu software actual sigue funcionando exactamente igual mientras preparás el cambio — no hay un corte ni una ventana de mantenimiento.',
   },
 ];
 
@@ -181,9 +181,9 @@ export default function CambiarDeSoftwarePage() {
         <div className="cs-ancho cs-heroe-rejilla">
           <div>
             <p className="cs-pildora">Cambiarte de software</p>
-            <h1 className="cs-h1">Cámbiate a Centra, <span>sin perder nada.</span></h1>
+            <h1 className="cs-h1">Cambiate a Centra, <span>sin perder nada.</span></h1>
             <p className="cs-entrada">
-              Tu <strong>estudio de Pilates</strong> se lleva sus clientas, sus bonos, su calendario y su historial. Lo haces tú misma en
+              Tu <strong>estudio de Pilates</strong> se lleva sus clientas, sus bonos, su calendario y su historial. Lo hacés vos misma en
               el panel, sin parar el estudio.
             </p>
             <div className="cs-acciones">
@@ -199,7 +199,7 @@ export default function CambiarDeSoftwarePage() {
           <Portatil />
         </div>
         <div className="cs-ancho cs-logos">
-          <p>Trae el CSV que exporta tu programa actual</p>
+          <p>Traé el CSV que exporta tu programa actual</p>
           <ul>
             {LOGOS.map((l) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -213,9 +213,9 @@ export default function CambiarDeSoftwarePage() {
       <section className="cs-seccion">
         <div className="cs-ancho cs-llevas">
           <div>
-            <p className="cs-pildora">Todo lo que te llevas</p>
+            <p className="cs-pildora">Todo lo que te llevás</p>
             <h2 className="cs-h2">Misma información. <span>Más control.</span></h2>
-            <p className="cs-lead">Trae tus datos y empieza a trabajar desde el primer día.</p>
+            <p className="cs-lead">Traé tus datos y empezá a trabajar desde el primer día.</p>
             <ul className="cs-llevas-lista">
               {LO_QUE_TE_LLEVAS.map(({ titulo, texto, icono: Icono }) => (
                 <li key={titulo}>
@@ -241,7 +241,7 @@ export default function CambiarDeSoftwarePage() {
             </picture>
             <figcaption className="cs-foto-ficha">
               <span className="cs-candado"><Check size={16} strokeWidth={2.6} /></span>
-              <span><b>Nada se importa sin tu visto bueno</b>Primero ves la muestra; luego confirmas.</span>
+              <span><b>Nada se importa sin tu visto bueno</b>Primero ves la muestra; luego confirmás.</span>
             </figcaption>
           </figure>
         </div>
@@ -251,10 +251,10 @@ export default function CambiarDeSoftwarePage() {
         <div className="cs-ancho">
           <Reveal className="cs-panel">
             <div>
-              <h2 className="cs-h3">Tú misma, en el panel.</h2>
+              <h2 className="cs-h3">Vos misma, en el panel.</h2>
               <p>
-                Subes tus exports en CSV y el sistema te enseña el plan antes de tocar nada: una muestra de lo que va a crear, qué filas
-                quedan en cuarentena y qué avisos hay. Solo cuando lo confirmas, se ejecuta — con acta y botón de deshacer.
+                Subís tus exports en CSV y el sistema te enseña el plan antes de tocar nada: una muestra de lo que va a crear, qué filas
+                quedan en cuarentena y qué avisos hay. Solo cuando lo confirmás, se ejecuta — con acta y botón de deshacer.
               </p>
               <Link href="/ayuda/clientes/importar-clientes" className="cs-boton cs-boton-oscuro">Ver cómo funciona <ArrowRight size={16} /></Link>
             </div>
@@ -284,7 +284,7 @@ export default function CambiarDeSoftwarePage() {
           <p className="cs-pildora">Preguntas frecuentes</p>
           <div className="cs-faq-cab">
             <h2 className="cs-h2 cs-h2-medio">Resolvemos tus dudas.</h2>
-            <a href={ENLACE_WA} target="_blank" rel="noopener noreferrer" className="cs-enlace">¿Tienes otra pregunta? Escríbenos <ArrowRight size={15} /></a>
+            <a href={ENLACE_WA} target="_blank" rel="noopener noreferrer" className="cs-enlace">¿Tenés otra pregunta? Escribinos <ArrowRight size={15} /></a>
           </div>
           <ArticleFaq items={FAQ} />
         </div>
@@ -294,8 +294,8 @@ export default function CambiarDeSoftwarePage() {
         <div className="cs-ancho">
           <div className="cs-final">
             <div>
-              <h2 className="cs-h2">¿Prefieres verlo antes de decidir?</h2>
-              <p>Compara Centra con tu software actual, punto por punto.</p>
+              <h2 className="cs-h2">¿Preferís verlo antes de decidir?</h2>
+              <p>Compará Centra con tu software actual, punto por punto.</p>
               <Link href="/comparativa" className="cs-boton cs-boton-claro">Ver la comparativa <ArrowRight size={16} /></Link>
             </div>
             {/* Programas de España: en Argentina sus comparativas no se publican (lib/seo/paginas.ts). */}
@@ -316,7 +316,7 @@ export default function CambiarDeSoftwarePage() {
       {relacionadas.length > 0 && (
         <section className="cs-seccion-corta">
           <div className="cs-ancho">
-            <h2 className="cs-sigue">Sigue por aquí</h2>
+            <h2 className="cs-sigue">Seguí por acá</h2>
             <div className="cs-rel">
               {relacionadas.map((r) => (
                 <Link key={r.path} href={r.path} className="cs-rel-card">

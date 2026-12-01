@@ -33,7 +33,7 @@ test('sin clases próximas, sin reservas o con cobros fallidos: atención, con e
 test('una consulta que falla no se lee como cero', () => {
   const s = evaluarSalud({ ...sano, reservas7d: null }, AHORA);
   assert.equal(s.nivel, 'atencion');
-  assert.deepEqual(s.avisos, ['No se han podido leer todos los datos: revisa la ficha']);
+  assert.deepEqual(s.avisos, ['No se han podido leer todos los datos: revisá la ficha']);
 });
 
 test('de pago = con suscripción de Stripe; el acceso dado a mano no cuenta', () => {

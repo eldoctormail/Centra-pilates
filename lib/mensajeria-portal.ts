@@ -67,7 +67,7 @@ export async function fetchConversaciones(
     if (!body || !Array.isArray(body.conversaciones)) return { error: 'No se han podido cargar tus conversaciones.' };
     return { conversaciones: body.conversaciones as ConversacionConResumen[] };
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -83,7 +83,7 @@ export async function abrirConversacion(
     if (!res.ok) return { error: await leerError(res, 'No se ha podido abrir la conversación.') };
     return await res.json() as { id: string; creada: boolean };
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -96,7 +96,7 @@ export async function fetchMensajes(
     if (!res.ok) return { error: await leerError(res, 'No se han podido cargar los mensajes.') };
     return await res.json() as { mensajes: RowMensajes[] };
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -112,7 +112,7 @@ export async function enviarMensaje(
     if (!res.ok) return { error: await leerError(res, 'No se ha podido enviar el mensaje.') };
     return await res.json() as { mensaje: RowMensajes };
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 

@@ -142,7 +142,7 @@ test('traeBotonDePopup: el botón que llega, o un bloque que lo trae dentro (a c
   assert.equal(traeBotonDePopup(el([], [TEXTO, el(['class'], [el(['data-tentare-popup'])])])), true);
 });
 
-test('⚠️ traeBotonDePopup: lo demás que añade su web, y lo que añade el propio script, no vuelve a barrer', () => {
+test('⚠️ traeBotonDePopup: lo demás que agrega su web, y lo que agrega el propio script, no vuelve a barrer', () => {
   // Un bloque cualquiera, un texto, un comentario.
   assert.equal(traeBotonDePopup(el(['class'], [el(['class']), TEXTO])), false);
   assert.equal(traeBotonDePopup(TEXTO), false);

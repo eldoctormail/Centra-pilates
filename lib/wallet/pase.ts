@@ -116,7 +116,7 @@ export function paseJson(d: DatosPase): Record<string, unknown> {
       primaryFields: [{ key: 'alumna', label: 'Cliente', value: d.alumna.nombre || 'Tu acceso' }],
       secondaryFields: [{ key: 'estudio', label: 'Estudio', value: d.estudio.nombre }],
       backFields: [
-        { key: 'uso', label: 'Cómo se usa', value: 'Enséñalo al llegar al estudio. Es el mismo QR que el de tu app: si generas uno nuevo allí, este deja de valer y tendrás que volver a añadirlo.' },
+        { key: 'uso', label: 'Cómo se usa', value: 'Enseñalo al llegar al estudio. Es el mismo QR que el de tu app: si generás uno nuevo allí, este deja de valer y tendrás que volver a agregarlo.' },
         ...(d.estudio.direccion ? [{ key: 'direccion', label: 'Dirección', value: d.estudio.direccion }] : []),
       ],
     },

@@ -23,7 +23,7 @@ test('recoge los apartados opcionales y la clase', () => {
 });
 
 test('sin «qué tal ha ido» no se guarda', () => {
-  assert.deepEqual(leerNotaDeSesion({ textoLibre: '   ', progreso: 'Algo' }), { ok: false, error: 'Cuenta qué tal ha ido la clase.' });
+  assert.deepEqual(leerNotaDeSesion({ textoLibre: '   ', progreso: 'Algo' }), { ok: false, error: 'Contá qué tal ha ido la clase.' });
   assert.equal(leerNotaDeSesion(null).ok, false);
 });
 

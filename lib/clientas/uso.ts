@@ -235,6 +235,6 @@ export const DEFINICION_SALDO =
   'Suma de las sesiones de sus bonos y clases sueltas vigentes, como el «Quedan» de su fila. Las cuotas y los bonos sin límite no cuentan.';
 
 export const DEFINICION_NUNCA_COMPRO =
-  'Ni cuota, ni bono, ni clase suelta. La clase de prueba no cuenta como compra. Incluye a las interesadas; no a las que llegaron importadas de otra plataforma, porque lo que compraron allí no está aquí.';
+  'Ni cuota, ni bono, ni clase suelta. La clase de prueba no cuenta como compra. Incluye a las interesadas; no a las que llegaron importadas de otra plataforma, porque lo que compraron allí no está acá.';
 export const DEFINICION_VARIOS_PLANES =
   'Dos o más planes o bonos distintos vivos a la vez (activos o en pausa), los que su fila suma con «+1», «+2»… Una cuota con un bono también cuenta.';

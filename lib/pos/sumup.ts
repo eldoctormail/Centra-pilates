@@ -84,11 +84,11 @@ export type FalloConexionSumup = 'cancelado' | 'caducado' | 'cobro-en-marcha' | 
  */
 export function textoFalloConexionSumup(codigo: string | null): string {
   switch (codigo) {
-    case 'cancelado': return 'Has cancelado la conexión en SumUp. Puedes volver a intentarlo cuando quieras.';
-    case 'caducado': return 'La conexión con SumUp ha caducado. Vuelve a pulsar «Conectar mi cuenta de SumUp».';
-    case 'cobro-en-marcha': return 'Hay un cobro en marcha con el datáfono de SumUp. Cuando termine, vuelve a conectar la cuenta.';
+    case 'cancelado': return 'Cancelaste la conexión en SumUp. Podés volver a intentarlo cuando quieras.';
+    case 'caducado': return 'La conexión con SumUp ha caducado. Volvé a tocar «Conectar mi cuenta de SumUp».';
+    case 'cobro-en-marcha': return 'Hay un cobro en marcha con el datáfono de SumUp. Cuando termine, volvé a conectar la cuenta.';
     case 'no-disponible': return 'El datáfono de SumUp todavía no está disponible para tu estudio.';
-    default: return 'No se ha podido conectar la cuenta de SumUp. Inténtalo de nuevo.';
+    default: return 'No se ha podido conectar la cuenta de SumUp. Intentalo de nuevo.';
   }
 }
 
@@ -251,8 +251,8 @@ export function importeCoincide(t: Pick<TransaccionSumup, 'amount' | 'currency' 
  * El código que enseña el Solo para emparejarlo (Conexiones > API > Conectar):
  * 8 o 9 letras y números. No tiene la forma de las tres palabras de Stripe.
  */
-export const MENSAJE_CODIGO_SUMUP_MAL_ESCRITO = 'Escribe el código tal como sale en el Solo: 8 o 9 letras y números.';
-export const MENSAJE_CODIGO_SUMUP_NO_VALE = 'Ese código no vale o ha caducado. Vuelve a pulsar Conectar en el Solo y escribe el nuevo.';
+export const MENSAJE_CODIGO_SUMUP_MAL_ESCRITO = 'Escribí el código tal como sale en el Solo: 8 o 9 letras y números.';
+export const MENSAJE_CODIGO_SUMUP_NO_VALE = 'Ese código no vale o ha caducado. Volvé a tocar Conectar en el Solo y escribí el nuevo.';
 
 export function normalizarCodigoSumup(texto: unknown): string | null {
   if (typeof texto !== 'string') return null;

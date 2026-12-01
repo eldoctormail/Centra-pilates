@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   // falló (y ya avisa a Sentry). Sincronizar media lista y responder «hecho»
   // sería peor que fallar: nadie volvería a darle.
   if (errSocios) {
-    return NextResponse.json({ error: 'No hemos podido leer tus clientes completas. Inténtalo de nuevo en un momento.' }, { status: 502 });
+    return NextResponse.json({ error: 'No hemos podido leer tus clientes completas. Intentalo de nuevo en un momento.' }, { status: 502 });
   }
   const filas = socios ?? [];
   const perfiles: PerfilSincronizar[] = filas
@@ -64,6 +64,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, sincronizadas, errores, total: filas.length });
   } catch (err) {
     console.error('[integrations/mailchimp/sync]', err instanceof Error ? err.message : err);
-    return NextResponse.json({ error: 'No se ha podido sincronizar con Mailchimp. Comprueba tu clave API desde Configuración → Integraciones.' }, { status: 502 });
+    return NextResponse.json({ error: 'No se ha podido sincronizar con Mailchimp. Comprobá tu clave API desde Configuración → Integraciones.' }, { status: 502 });
   }
 }

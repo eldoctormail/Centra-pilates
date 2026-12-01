@@ -124,7 +124,7 @@ export default function ReciboPage() {
             // «procesando» y le prometía a la alumna un aviso que nadie iba a
             // mandarle: no hay ningún cobro en marcha que confirmar.
             <p className="note note--warn" style={{ marginTop: 'var(--s-3)', textAlign: 'left' }}>
-              {data.cobro ? (textoCobro(data.cobro, hoyISO()) ?? 'Este recibo todavía está sin cobrar. Puedes pagarlo desde Recibos.') : 'Este recibo todavía está sin cobrar. Lo gestiona el estudio.'}
+              {data.cobro ? (textoCobro(data.cobro, hoyISO()) ?? 'Este recibo todavía está sin cobrar. Podés pagarlo desde Recibos.') : 'Este recibo todavía está sin cobrar. Lo gestiona el estudio.'}
             </p>
           )}
           {data.estado === 'processing' && (
@@ -134,7 +134,7 @@ export default function ReciboPage() {
           )}
           {data.estado === 'failed' && (
             <p className="note note--danger" style={{ marginTop: 'var(--s-3)', textAlign: 'left' }}>
-              El pago no se completó y no se ha hecho ningún cargo. {data.cobro?.como === 'APP' ? 'Puedes pagarlo desde Recibos.' : 'Habla con el estudio para volver a intentarlo.'}
+              El pago no se completó y no se ha hecho ningún cargo. {data.cobro?.como === 'APP' ? 'Podés pagarlo desde Recibos.' : 'Hablá con el estudio para volver a intentarlo.'}
             </p>
           )}
           {/* ⚠️ `refunded` NO es «te devolvimos el dinero»: sale de
@@ -146,12 +146,12 @@ export default function ReciboPage() {
               mientras el sistema no la dejaba reservar por deberlo. */}
           {data.estado === 'reimbursed' && (
             <p className="note note--info" style={{ marginTop: 'var(--s-3)', textAlign: 'left' }}>
-              El estudio te devolvió este importe. No tienes nada pendiente por este pago.
+              El estudio te devolvió este importe. No tenés nada pendiente por este pago.
             </p>
           )}
           {data.estado === 'refunded' && (
             <p className="note note--danger" style={{ marginTop: 'var(--s-3)', textAlign: 'left' }}>
-              El banco devolvió este recibo, así que el pago no llegó a completarse. Habla con el estudio para resolverlo.
+              El banco devolvió este recibo, así que el pago no llegó a completarse. Hablá con el estudio para resolverlo.
             </p>
           )}
         </div>
@@ -206,7 +206,7 @@ export default function ReciboPage() {
           <p className="t-meta" style={{ textAlign: 'center', lineHeight: 1.5 }}>
             {/* El contacto, de una pieza: un correo con guion («hola@mi-estudio.es») se partía por el guion y no se podía
                 leer ni copiar entero. Solo se corta si no cabe ni en su propia línea. */}
-            ¿Necesitas la factura? Pídesela al estudio:{' '}
+            ¿Necesitás la factura? Pedísela al estudio:{' '}
             <span style={{ display: 'inline-block', maxWidth: '100%', overflowWrap: 'anywhere' }}>{estudio.email || estudio.telefono || estudio.nombre}.</span>
           </p>
         )}

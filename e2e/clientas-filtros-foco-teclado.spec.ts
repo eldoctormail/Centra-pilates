@@ -105,7 +105,7 @@ for (const oscuro of [false, true]) {
       expect((await anillo(plan)).sombra).toBe('none');
     });
 
-    test('pinchar con el ratón no enciende el anillo; volver con el teclado, sí', async ({ page }) => {
+    test('pinchar con el mouse no enciende el anillo; volver con el teclado, sí', async ({ page }) => {
       await montar(page, oscuro);
       const buscador = page.getByRole('searchbox', { name: 'Buscar clientes' });
       const plan = page.getByRole('combobox', { name: 'Plan', exact: true });

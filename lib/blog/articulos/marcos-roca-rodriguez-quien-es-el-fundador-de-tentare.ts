@@ -46,7 +46,7 @@ const articulo: ArticuloBlog = {
         {
           t: 'p',
           texto:
-            'Este blog es su espacio personal. Aquí escribe sobre emprendimiento, tecnología, startups, SaaS, desarrollo de producto y negocios, y sobre cómo se construye Centra.',
+            'Este blog es su espacio personal. Acá escribe sobre emprendimiento, tecnología, startups, SaaS, desarrollo de producto y negocios, y sobre cómo se construye Centra.',
         },
       ],
     },
@@ -75,7 +75,7 @@ const articulo: ArticuloBlog = {
           t: 'lista',
           items: [
             '**Precio público.** Los planes cuestan lo que dice la página de precios, IVA incluido. No hay que pedir presupuesto.',
-            '**Sin permanencia.** Se paga mes a mes, y si te vas puedes exportar tus datos.',
+            '**Sin permanencia.** Se paga mes a mes, y si te vas podés exportar tus datos.',
             '**Una persona al otro lado.** El soporte es por WhatsApp o por email, en español.',
             '**Lo que se dice, se cumple.** Cuando una función está en desarrollo se escribe así, y cuando algo no se hace, también.',
           ],
@@ -84,12 +84,12 @@ const articulo: ArticuloBlog = {
     },
     {
       id: 'que-viene',
-      titulo: 'Qué vas a encontrar aquí',
+      titulo: 'Qué vas a encontrar acá',
       bloques: [
         {
           t: 'p',
           texto:
-            'Los próximos artículos irán contando cómo se construye Centra y lo que se aprende emprendiendo desde Barcelona. Si quieres seguir el blog, tienes el [RSS](/blog/feed.xml) y la página del [autor](/blog/marcos-roca).',
+            'Los próximos artículos irán contando cómo se construye Centra y lo que se aprende emprendiendo desde Barcelona. Si querés seguir el blog, tenés el [RSS](/blog/feed.xml) y la página del [autor](/blog/marcos-roca).',
         },
       ],
     },

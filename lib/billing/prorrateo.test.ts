@@ -274,7 +274,7 @@ test('la renovación solo realinea cuotas que acaban en fin de mes (las de anive
 const planes = [{ id: 'p-mensual', tipo: 'MENSUAL', periodicidadMeses: 1 }, { id: 'p-bono', tipo: 'BONO' }, { id: 'p-tri', tipo: 'MENSUAL', periodicidadMeses: 3 }];
 const cancelada = (o: Record<string, unknown> = {}) => ({ id: 's1', socioId: 'soc', planId: 'p-mensual', estado: 'CANCELADA', fechaFin: '2026-10-31', ...o });
 
-test('cancelar → volver a apuntarla con el mes cobrado: el periodo ya está pagado (no se cobra otra vez)', () => {
+test('cancelar → volver a anotarla con el mes cobrado: el periodo ya está pagado (no se cobra otra vez)', () => {
   const r = periodoDeCuotaAnterior({ socioId: 'soc', suscripciones: [cancelada()], recibos: [{ suscripcionId: 's1', estado: 'COBRADO' }], planes, hoyISO: '2026-10-20' });
   assert.deepEqual(r, { fechaFin: '2026-10-31', estado: 'pagado' });
   const alta = cicloYCobroDeAlta(mensual(50), '2026-10-20T10:00:00Z', '2026-10-20', true, 3, r);
@@ -335,7 +335,7 @@ test('gramática: 1 día, no «1 días»; y la frase no contradice la cuota con 
   const ultimo = prorrateoDeAlta(mensual(62), '2026-10-31', 0)!;
   assert.doesNotMatch(ultimo.frase + ultimo.texto, /\b1 días/);
   assert.match(ultimo.texto, /1 de 31 días/);
-  assert.doesNotMatch(prorrateoDeAlta(mensual(50), '2026-10-15')!.frase, /Hoy pagas/);
+  assert.doesNotMatch(prorrateoDeAlta(mensual(50), '2026-10-15')!.frase, /Hoy pagás/);
   assert.match(prorrateoDeAlta(mensual(50), '2026-10-30', 3, 'online')!.frase, /Cuota de hoy: 50 €, que incluye 2 días/);
   assert.match(prorrateoDeAlta(mensual(50), '2026-10-31', 3, 'online')!.frase, /que incluye 1 día que queda de octubre/);
 });

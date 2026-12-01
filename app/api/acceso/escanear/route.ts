@@ -19,7 +19,7 @@ import { marcadoresDelPanel } from '@/lib/acceso/marcadores-panel';
 async function actorDelPanel(req: NextRequest): Promise<Actor | NextResponse> {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeGestionarCalendario(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeGestionarCalendario(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
   return { uid: sesion.userId, rol: sesion.rol, studioId: sesion.studioId, origen: 'PANEL', puedeAprobar: true };
 }
 

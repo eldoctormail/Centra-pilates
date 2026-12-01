@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 // Una versión anterior de esta tabla atribuía al competidor datos que nadie había
 // comprobado (contratos, comisiones, dónde aloja los datos): eso no vuelve a entrar.
 const ROWS: ComparativaRow[] = [
-  { feature: 'Precio de entrada', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasas de ahí, 29 €/mes con IVA'], them: ['yes', 'Plan gratis (con un 3 % extra por cobro) o Starter desde 29 €/mes + IVA con pago anual (39 € mes a mes)'] },
+  { feature: 'Precio de entrada', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA'], them: ['yes', 'Plan gratis (con un 3 % extra por cobro) o Starter desde 29 €/mes + IVA con pago anual (39 € mes a mes)'] },
   { feature: 'Sin permanencia', tentare: ['yes', 'Sí, mes a mes'], them: ['partial', 'Mensual sin compromiso; el plan anual se paga por adelantado'] },
   { feature: 'Comisión de la plataforma por cobro', tentare: ['yes', 'Ninguna de Centra (solo la de Stripe)'], them: ['partial', '3 % extra en el plan gratis; ninguna en los de pago'] },
   { feature: 'Datos alojados en la UE', tentare: ['yes', 'Base de datos en la UE; algunos proveedores, fuera (ver privacidad)'], them: ['yes', 'Servidores en la UE, según sus condiciones'] },
@@ -33,8 +33,8 @@ const ROWS: ComparativaRow[] = [
   // Nuevos ejes (mybonsai.app/precios y mybonsai.app/faqs, revisados el 29-sep-2026):
   { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, bono exigido y lista de espera se fijan por tipo de clase; lo que no se toca hereda del estudio'], them: ['partial', 'Permite fijar cuántos cambios o recuperaciones puede hacer cada alumna y activar lista de espera automática; no consta que la antelación de reserva se configure por tipo de clase'] },
   { feature: 'App instalable con la marca del estudio', tentare: ['yes', 'Instalable desde el navegador con el nombre, el icono y los colores del estudio; no pasa por App Store ni Google Play'], them: ['partial', 'App nativa con tu marca solo en Premium (precio a medida); los demás planes traen una app «personalizable»'] },
-  { feature: 'Empezar gratis, sin tarjeta', tentare: ['yes', 'Sí: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta'], them: ['yes', '«No necesitas tarjeta de crédito para empezar tu prueba gratuita», según su web'] },
-  { feature: 'Varias sedes en un panel único', tentare: ['yes', 'Una sola suscripción y un solo acceso, con datos aislados por sede (plan Cadena)'], them: ['partial', 'Según su FAQ, con el plan Premium «puedes gestionar múltiples ubicaciones desde una única cuenta»; no confirma si es una sola suscripción o si hay coste adicional por sede'] },
+  { feature: 'Empezar gratis, sin tarjeta', tentare: ['yes', 'Sí: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta'], them: ['yes', '«No necesitás tarjeta de crédito para empezar tu prueba gratuita», según su web'] },
+  { feature: 'Varias sedes en un panel único', tentare: ['yes', 'Una sola suscripción y un solo acceso, con datos aislados por sede (plan Cadena)'], them: ['partial', 'Según su FAQ, con el plan Premium «podés gestionar múltiples ubicaciones desde una única cuenta»; no confirma si es una sola suscripción o si hay coste adicional por sede'] },
 ];
 
 
@@ -43,11 +43,11 @@ const ROWS: ComparativaRow[] = [
 const FAQ = [
   {
     q: '¿Cuánto cuesta Bonsai?',
-    a: 'Tiene un plan Seed gratuito (con un 3 % extra por transacción y límites: hasta 100 reservas grupales al mes y 30 cuotas activas), Starter a 39 €/mes, o 29 €/mes con pago anual (500 reservas al mes), Pro a 69 €/mes, o 49 €/mes con pago anual, y Premium a medida. Los precios de Bonsai no incluyen IVA. Los de Centra sí: Founding Studio gratis (hasta 150 reservas al mes; si pasas de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes.',
+    a: 'Tiene un plan Seed gratuito (con un 3 % extra por transacción y límites: hasta 100 reservas grupales al mes y 30 cuotas activas), Starter a 39 €/mes, o 29 €/mes con pago anual (500 reservas al mes), Pro a 69 €/mes, o 49 €/mes con pago anual, y Premium a medida. Los precios de Bonsai no incluyen IVA. Los de Centra sí: Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes.',
   },
   {
     q: '¿Puedo pasar mis datos de Bonsai a Centra?',
-    a: 'El importador de Centra lee ficheros de Excel y las exportaciones de otros programas; te enseña un acta con lo importado y puedes deshacerlo.',
+    a: 'El importador de Centra lee archivos de Excel y las exportaciones de otros programas; te enseña un acta con lo importado y podés deshacerlo.',
   },
 ];
 
@@ -67,9 +67,9 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: '¿Bonsai es gratis de verdad?',
     cuerpo: (
       <>
-        <p>El plan Seed de Bonsai no tiene cuota, pero cobra un 3 % extra en cada transacción y tiene límites: hasta 100 reservas grupales al mes y 30 cuotas activas. Si cobras 3.000 € al mes a través de la plataforma, ese 3 % son 90 € al mes: más que sus planes Starter y Pro, incluso con IVA.</p>
+        <p>El plan Seed de Bonsai no tiene cuota, pero cobra un 3 % extra en cada transacción y tiene límites: hasta 100 reservas grupales al mes y 30 cuotas activas. Si cobrás 3.000 € al mes a través de la plataforma, ese 3 % son 90 € al mes: más que sus planes Starter y Pro, incluso con IVA.</p>
         <p>Los de pago, sin IVA: Starter 39 €/mes (29 € pagando el año, hasta 500 reservas al mes), Pro 69 €/mes (49 € anual) y Premium a medida. Con IVA, el Starter mensual sale a 47,19 €.</p>
-        <p>Centra Founding Studio también es gratis, con límites (hasta 150 reservas al mes), pero sin el 3 % extra sobre tus cobros; si pasas de ahí, 29 €/mes con IVA y ya sin límite de reservas. <Link href="/precios">Ver los planes</Link>.</p>
+        <p>Centra Founding Studio también es gratis, con límites (hasta 150 reservas al mes), pero sin el 3 % extra sobre tus cobros; si pasás de ahí, 29 €/mes con IVA y ya sin límite de reservas. <Link href="/precios">Ver los planes</Link>.</p>
       </>
     ),
   },
@@ -85,7 +85,7 @@ const ANALISIS: SeccionAnalisis[] = [
   {
     titulo: 'Cómo cambiarte de Bonsai a Centra',
     cuerpo: (
-      <p>Exporta tus alumnas y bonos de Bonsai en Excel o CSV y súbelos al importador de Centra: te enseña un acta antes de guardar y lo puedes deshacer con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
+      <p>Exportá tus alumnas y bonos de Bonsai en Excel o CSV y subilos al importador de Centra: te enseña un acta antes de guardar y lo podés deshacer con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
     ),
   },
 ];
@@ -100,7 +100,7 @@ export default function TentareVsBonsaiPage() {
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}
-      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: sustituciones de instructoras, plazas fijas y cobros que se reintentan solos, con precio público y sin que la plataforma se quede nada de tus cobros. Empieza gratis, sin tarjeta.</>}
+      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: sustituciones de instructoras, plazas fijas y cobros que se reintentan solos, con precio público y sin que la plataforma se quede nada de tus cobros. Empezá gratis, sin tarjeta.</>}
       footnote="Basado en la información pública de Bonsai (mybonsai.app) a 7 de octubre de 2026. «No consta» significa que su web pública no lo indica, no que no exista. Las funciones y precios cambian con el tiempo; verifica siempre con la fuente actual. Bonsai es marca de su respectivo propietario; esta comparación es orientativa y sin ánimo de menoscabo."
       faq={FAQ}
     />

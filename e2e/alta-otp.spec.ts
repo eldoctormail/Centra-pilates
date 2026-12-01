@@ -60,7 +60,7 @@ test.describe('Después de registrarse se pide el CÓDIGO, no un enlace', () => 
     await page.route('**/auth/v1/signup**', route => json(route, ALTA_PENDIENTE));
     await llegarAlCodigo(page);
 
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Código de verificación de 6 dígitos' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Verificar correo' })).toBeVisible();
 
@@ -126,7 +126,7 @@ test.describe('Cuando el código no cuela', () => {
     await page.route('**/auth/v1/signup**', route => json(route, ALTA_PENDIENTE));
     await page.route('**/api/auth/otp/verificar', route => {
       intentos += 1;
-      return json(route, { error: 'El código no es correcto o ha caducado. Comprueba el código o solicita uno nuevo.', errorCode: 'INVALIDO' }, 400);
+      return json(route, { error: 'El código no es correcto o ha caducado. Comprobá el código o solicitá uno nuevo.', errorCode: 'INVALIDO' }, 400);
     });
 
     await llegarAlCodigo(page);
@@ -144,7 +144,7 @@ test.describe('Cuando el código no cuela', () => {
   test('demasiados intentos: lo dice y bloquea el botón', async ({ page }) => {
     await page.route('**/auth/v1/signup**', route => json(route, ALTA_PENDIENTE));
     await page.route('**/api/auth/otp/verificar', route =>
-      json(route, { error: 'Demasiados intentos. Solicita un código nuevo en unos minutos.', errorCode: 'DEMASIADOS_INTENTOS' }, 429));
+      json(route, { error: 'Demasiados intentos. Solicitá un código nuevo en unos minutos.', errorCode: 'DEMASIADOS_INTENTOS' }, 429));
 
     await llegarAlCodigo(page);
     await escribirCodigo(page, '111111');
@@ -168,7 +168,7 @@ test.describe('Cuando el código no cuela', () => {
     await expect(page.getByText(/Reenviar código en/)).toBeVisible();
   });
 
-  test('cambiar de email: vuelve al paso de la cuenta con TODO lo escrito', async ({ page }) => {
+  test('cambiar de email: volvé al paso de la cuenta con TODO lo escrito', async ({ page }) => {
     await page.route('**/auth/v1/signup**', route => json(route, ALTA_PENDIENTE));
     await llegarAlCodigo(page);
 
@@ -189,11 +189,11 @@ test.describe('Cuando el código no cuela', () => {
     // gotrue ya tiene, y acabaría en «ya hay una cuenta».
     await page.route('**/auth/v1/signup**', route => json(route, ALTA_PENDIENTE));
     await llegarAlCodigo(page);
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
 
     await page.reload();
 
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
     await expect(page.getByText('ana@example.com').first()).toBeVisible();
   });
 
@@ -256,10 +256,10 @@ test.describe('Cuando montar el estudio falla tras verificar el código', () => 
     await expect(reintentar).toBeVisible();
     // Sigue en la MISMA pantalla del código (no hay ningún `router.push`/salto
     // a otra ruta): el botón se limita a repetir `montarEstudio()` in situ.
-    await expect(page.getByRole('heading', { name: /Escribe el código/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Escribí el código/ })).toBeVisible();
   });
 
-  test('pulsar «Reintentar» repite la creación y esta vez llega a "ya está en marcha"', async ({ page }) => {
+  test('tocar «Reintentar» repite la creación y esta vez llega a "ya está en marcha"', async ({ page }) => {
     const intentos = await llegarConCodigoVerificado(page, { primerIntentoFalla: true });
     await expect(page.getByRole('button', { name: 'Reintentar ahora' })).toBeVisible({ timeout: 15_000 });
 
@@ -270,7 +270,7 @@ test.describe('Cuando montar el estudio falla tras verificar el código', () => 
   });
 });
 
-test.describe('En el móvil', () => {
+test.describe('En el celular', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
   test('la pantalla del código cabe y se puede escribir', async ({ page }) => {
@@ -283,6 +283,6 @@ test.describe('En el móvil', () => {
 
     const desborda = await page.evaluate(() =>
       document.documentElement.scrollWidth > document.documentElement.clientWidth);
-    expect(desborda, 'la pantalla del código se sale a lo ancho en móvil').toBe(false);
+    expect(desborda, 'la pantalla del código se sale a lo ancho en el celular').toBe(false);
   });
 });

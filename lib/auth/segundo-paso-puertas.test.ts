@@ -38,7 +38,7 @@ test('nadie identifica a una persona con getUser sin pasar por el segundo paso',
     .filter((p) => !p.endsWith('lib/auth-server.ts'))
     .filter((p) => !/pasoDeLaSesion\(/.test(sinComentarios(readFileSync(p, 'utf8'))))
     .map((p) => relative(RAIZ, p));
-  assert.deepEqual(sueltos, [], 'Usa verificarUsuarioSupabase, o pasoDeLaSesion tras getUser (lib/auth-server.ts).');
+  assert.deepEqual(sueltos, [], 'Usá verificarUsuarioSupabase, o pasoDeLaSesion tras getUser (lib/auth-server.ts).');
 });
 
 test('saltarse el segundo paso es una lista cerrada', () => {

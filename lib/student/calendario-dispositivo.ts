@@ -31,12 +31,12 @@ function datosDe(c: Clase, e: DatosEstudio, instructora?: string): EventoCalenda
 }
 
 /** `añadida`: la añadió con la hoja de iOS. `otro`: el camino de siempre, o la cerró sin añadir. */
-export type ResultadoCalendario = 'añadida' | 'otro';
+export type ResultadoCalendario = 'agregada' | 'otro';
 
 export async function alCalendario(e: DatosEstudio, c: Clase, instructora?: string): Promise<ResultadoCalendario> {
   if (esAppNativa() && hojaDeCalendarioSinPermiso(navigator.userAgent)) {
     const r = await crearEventoConHoja(datosDe(c, e, instructora));
-    if (r === true) return 'añadida';
+    if (r === true) return 'agregada';
     if (r === false) return 'otro'; // la cerró sin añadir: no es un error
     // `null`: la hoja no se pudo abrir. Al .ics de siempre.
   }

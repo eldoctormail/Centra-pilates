@@ -54,7 +54,7 @@ export function PasoFoco({ studio, onAtras, onListo }: { studio: Studio; onAtras
       <CabeceraPaso
         etiqueta="Una última pregunta · opcional"
         titulo="¿En qué te podemos ayudar?"
-        sub="Elige todo lo que quieras. Con esto subimos lo que más te importa en tu Resumen; lo puedes cambiar cuando quieras."
+        sub="Elegí todo lo que quieras. Con esto subimos lo que más te importa en tu Resumen; lo podés cambiar cuando quieras."
         masTarde={{ onClick: onListo, disabled: ocupado, texto: 'Omitir' }}
         tituloRef={titulo}
       />

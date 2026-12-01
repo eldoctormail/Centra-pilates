@@ -52,7 +52,7 @@ for (const t of TAMANOS) {
       await foto(page, '01-logo');
       await saltarLogo(page);
       await foto(page, '02-tu-estudio');
-      await page.getByLabel('¿Con qué lo llevas ahora?').selectOption('Bsport');
+      await page.getByLabel('¿Con qué lo llevás ahora?').selectOption('Bsport');
       await foto(page, '03-tu-estudio-migrable');
       await page.getByRole('button', { name: 'Continuar' }).click();
       await page.getByRole('heading', { name: 'Tus clases y tu sala' }).waitFor();

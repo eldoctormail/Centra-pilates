@@ -32,7 +32,7 @@ test('B — lugar fijo: 🟢 PLAZA_FIJA (la reconoce por el id que pone el motor
   assert.equal(r.tipoAcceso, 'PLAZA_FIJA');
 });
 
-test('C — reservó y canceló: mira el estado ACTUAL, no que alguna vez existiera', () => {
+test('C — reservó y canceló: mirá el estado ACTUAL, no que alguna vez existiera', () => {
   const r = evaluarAcceso(entrada({ reservas: [reserva({ sesionId: 'ses-reformer', estado: 'CANCELADA' })] }));
   assert.equal(r.veredicto, 'DENEGADO');
   assert.equal(r.motivo, 'RESERVA_CANCELADA');

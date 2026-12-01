@@ -23,9 +23,9 @@ test('una pregunta con herramienta: los momentos de Tenti en orden, el texto y l
   s = aplicar(s, ev({ t: 'bloque', id: 'tu-0', bloque: { tipo: 'metricas', titulo: 'x', metricas: [] } }));
   assert.equal(s.momento, 'esperando');
   s = aplicar(s, ev({ t: 'referencias', refs: { EQUIPO_1: { nombre: 'Marta', href: null } } }));
-  s = aplicar(s, ev({ t: 'texto', delta: 'Tienes 6 ' }), ev({ t: 'texto', delta: 'clases.' }));
+  s = aplicar(s, ev({ t: 'texto', delta: 'Tenés 6 ' }), ev({ t: 'texto', delta: 'clases.' }));
   assert.equal(s.momento, 'respondiendo');
-  assert.equal(s.turnos[0].texto, 'Tienes 6 clases.');
+  assert.equal(s.turnos[0].texto, 'Tenés 6 clases.');
   assert.equal(s.turnos[0].estado, null);
   s = aplicar(s, ev({ t: 'aviso', codigo: 'CIFRA_SIN_RESPALDO' }), ev({ t: 'aviso', codigo: 'CIFRA_SIN_RESPALDO' }));
   assert.deepEqual(s.turnos[0].avisos, ['CIFRA_SIN_RESPALDO']);
@@ -47,11 +47,11 @@ test('sin tarjetas termina en listo (no celebra); una aclaración pone cara de p
 });
 
 test('errores: el evento de error y una red cortada dejan lo que ya llegó y ponen Tenti en fallo', () => {
-  const base = aplicar(ESTADO_INICIAL, { tipo: 'preguntar', id: 't1', pregunta: 'x' }, ev({ t: 'texto', delta: 'Tienes ' }));
+  const base = aplicar(ESTADO_INICIAL, { tipo: 'preguntar', id: 't1', pregunta: 'x' }, ev({ t: 'texto', delta: 'Tenés ' }));
   const e = aplicar(base, ev({ t: 'error', codigo: 'IA_NO_DISPONIBLE', mensaje: 'x' }));
   assert.equal(e.momento, 'fallo');
   assert.equal(e.turnos[0].error?.mensaje, TEXTOS.IA);
-  assert.equal(e.turnos[0].texto, 'Tienes ');
+  assert.equal(e.turnos[0].texto, 'Tenés ');
   const red = aplicar(base, { tipo: 'cortado', error: { codigo: 'RED', mensaje: TEXTOS.RED, reintentar: true, nueva: false } });
   assert.equal(red.momento, 'fallo');
   assert.equal(red.turnos[0].fase, 'error');
@@ -76,14 +76,14 @@ test('reabrir: los turnos guardados, ya terminados y con sus tarjetas', () => {
 });
 
 test('los textos de error exactos de la spec (§5.5)', () => {
-  assert.equal(errorDeRespuesta(429, { codigo: 'SIN_SALDO' }, '2026-10-06', null).mensaje, 'Has usado las consultas de este mes. Vuelven el 1 de noviembre.');
-  assert.equal(textoSinSaldo('2026-12-20', null), 'Has usado las consultas de este mes. Vuelven el 1 de enero.');
-  assert.equal(textoSinSaldo('2026-10-06', { renuevaEl: '2026-11-01' }), 'Has usado las consultas de este mes. Vuelven el 1 de noviembre.');
+  assert.equal(errorDeRespuesta(429, { codigo: 'SIN_SALDO' }, '2026-10-06', null).mensaje, 'Usaste las consultas de este mes. Vuelven el 1 de noviembre.');
+  assert.equal(textoSinSaldo('2026-12-20', null), 'Usaste las consultas de este mes. Vuelven el 1 de enero.');
+  assert.equal(textoSinSaldo('2026-10-06', { renuevaEl: '2026-11-01' }), 'Usaste las consultas de este mes. Vuelven el 1 de noviembre.');
   assert.match(textoSinSaldo('2026-10-06', { enPrueba: true }), /prueba gratuita/);
   assert.equal(errorDeRespuesta(429, { codigo: 'TOPE_DIARIO_GLOBAL' }, '2026-10-06', null).mensaje, 'Por hoy no puedo responder más. Mañana vuelvo a estar disponible.');
-  assert.equal(errorDeRespuesta(429, null, '2026-10-06', null).mensaje, 'Vas muy rápido: espera unos segundos y vuelve a preguntar.');
+  assert.equal(errorDeRespuesta(429, null, '2026-10-06', null).mensaje, 'Vas muy rápido: esperá unos segundos y volvé a preguntar.');
   const llena = errorDeRespuesta(409, { codigo: 'CONVERSACION_LLENA' }, '2026-10-06', null);
-  assert.equal(llena.mensaje, 'Esta conversación ya es muy larga. Empieza una nueva para seguir.');
+  assert.equal(llena.mensaje, 'Esta conversación ya es muy larga. Empezá una nueva para seguir.');
   assert.ok(llena.nueva && !llena.reintentar);
   assert.equal(errorDeRespuesta(409, { codigo: 'OTRA_PREGUNTA_EN_CURSO' }, '2026-10-06', null).mensaje, 'Ya estoy respondiendo otra pregunta en otra pestaña.');
   assert.equal(errorDeRespuesta(503, { codigo: 'NO_DISPONIBLE' }, '2026-10-06', null).mensaje, 'No he podido responder ahora. No se ha descontado ninguna consulta.');
@@ -99,8 +99,8 @@ test('las sugerencias: las de dinero solo a quien lo ve', () => {
 });
 
 test('el texto se trocea en marcas de persona e importes (para el chip y CifraPrivada)', () => {
-  assert.deepEqual(trocearTexto('Con [ALUMNA_3] llevas 1.234,50 € y 40 € más.'), [
-    { tipo: 'texto', texto: 'Con ' }, { tipo: 'ref', ref: 'ALUMNA_3' }, { tipo: 'texto', texto: ' llevas ' },
+  assert.deepEqual(trocearTexto('Con [ALUMNA_3] llevás 1.234,50 € y 40 € más.'), [
+    { tipo: 'texto', texto: 'Con ' }, { tipo: 'ref', ref: 'ALUMNA_3' }, { tipo: 'texto', texto: ' llevás ' },
     { tipo: 'euros', texto: '1.234,50 €' }, { tipo: 'texto', texto: ' y ' }, { tipo: 'euros', texto: '40 €' }, { tipo: 'texto', texto: ' más.' },
   ]);
   assert.deepEqual(trocearTexto('Nada que marcar'), [{ tipo: 'texto', texto: 'Nada que marcar' }]);

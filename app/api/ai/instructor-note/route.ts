@@ -25,7 +25,7 @@ const client = new Anthropic();
 // (`lib/ai/seudonimizar.ts`). Lo que se guarda y lo que ve la instructora es
 // el texto de verdad; a Anthropic solo llega el seudonimizado.
 
-const SYSTEM_PROMPT = `Eres un asistente para instructores de pilates.
+const SYSTEM_PROMPT = `Sos un asistente para instructores de pilates.
 Tu tarea es convertir notas de texto libre (dictadas por voz o escritas rápidamente) en una nota de progreso estructurada.
 
 Responde SIEMPRE con un JSON válido con esta estructura exacta:
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeVerFichaClinica(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para crear notas de salud' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para crear notas de salud' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'ai-instructor-note', { max: 20, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;

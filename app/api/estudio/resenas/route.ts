@@ -92,7 +92,7 @@ export async function PUT(req: NextRequest) {
     resena_premio_valor: v.ajustes.premioValor,
     resena_premio_dias: v.ajustes.premioDias,
   }).eq('id', g.sesion.studioId);
-  if (error) return errorInterno('estudio/resenas:PUT', error, 'No se ha podido guardar. Inténtalo de nuevo.');
+  if (error) return errorInterno('estudio/resenas:PUT', error, 'No se ha podido guardar. Intentalo de nuevo.');
 
   try {
     return NextResponse.json(await leer(g.admin, g.sesion.studioId));

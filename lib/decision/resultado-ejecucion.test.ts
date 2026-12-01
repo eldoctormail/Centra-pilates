@@ -8,7 +8,7 @@ import {
 // Lo que devuelve `cobrarReciboOffSession` (lib/billing/stripe-cobros.ts) en cada caso.
 const COBRADO = (importe: number): IntentoCobro => ({ ok: true, status: 'succeeded', importe });
 const SEPA = (importe: number): IntentoCobro => ({ ok: true, status: 'processing', importe });
-const RECHAZADA: IntentoCobro = { ok: false, errorCode: 'FALLO_COBRO', error: 'No se pudo completar el cobro. Inténtalo de nuevo más tarde.' };
+const RECHAZADA: IntentoCobro = { ok: false, errorCode: 'FALLO_COBRO', error: 'No se pudo completar el cobro. Intentalo de nuevo más tarde.' };
 const SIN_TARJETA: IntentoCobro = { ok: false, errorCode: 'SIN_TARJETA', error: 'La socia no tiene método de pago guardado' };
 const YA_PAGADO: IntentoCobro = { ok: false, errorCode: 'NO_PENDIENTE', error: 'Este recibo ya no está pendiente' };
 const SIN_RESPUESTA: IntentoCobro = {
@@ -24,7 +24,7 @@ const PROCESANDO: IntentoCobro = {
 // cargo (`otro_cobro`, un doble cobro de verdad). Llega con `ok: true`.
 const SIN_PERSISTIR = (importe: number): IntentoCobro => ({
   ok: true, status: 'succeeded', importe, aviso: 'COBRADO_SIN_PERSISTIR',
-  error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revísalo manualmente.',
+  error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revisalo manualmente.',
 });
 
 test('un recibo cobrado: «Cobrado» con lo que entró, y EJECUTADA', () => {
@@ -41,7 +41,7 @@ test('el caso de la revisión: 5 recibos, 1 cobrado, 2 rechazados y 2 ya pagados
   assert.equal(r.yaNoPendientes, 2);
   assert.equal(detalleCobro(r),
     'Cobrados 1 de 5 recibos: 30 €. 2 ya no estaban pendientes al ir a cobrarlos. '
-    + '2 no se han podido cobrar. No se pudo completar el cobro. Inténtalo de nuevo más tarde. La socia no tiene método de pago guardado.');
+    + '2 no se han podido cobrar. No se pudo completar el cobro. Intentalo de nuevo más tarde. La socia no tiene método de pago guardado.');
   // Entró dinero: EJECUTADA, y el desglose dice lo que no entró.
   assert.equal(cobroEjecutado(r), true);
 });
@@ -102,8 +102,8 @@ test('cobrado en Stripe sin quedar cobrado el recibo: su propio grupo, con su im
   assert.equal(r.importeCobradoEur, 0);
   assert.equal(r.sinRegistrar, 1);
   assert.equal(r.importeSinRegistrarEur, 89);
-  assert.deepEqual(r.motivosSinRegistrar, ['El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revísalo manualmente.']);
-  assert.equal(detalleCobro(r), 'Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.');
+  assert.deepEqual(r.motivosSinRegistrar, ['El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revisalo manualmente.']);
+  assert.equal(detalleCobro(r), 'Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.');
   assert.doesNotMatch(detalleCobro(r), /^Cobrado:/);
   // No es un éxito limpio: FALLIDA (lo mismo que anota Automatizaciones), ni enlace a Cobros.
   assert.equal(desenlaceCobro(r), 'A_REVISAR');
@@ -120,12 +120,12 @@ test('cobrado sin registrar junto a cobros limpios: manda revisarlo, y el desglo
   assert.equal(cobroEjecutado(r), false);
   assert.equal(enlazaACobros(r), false);
   assert.equal(detalleCobro(r),
-    'Cobrados 2 de 3 recibos: 60 €. Uno se ha cobrado en Stripe (30 €), pero su recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.');
+    'Cobrados 2 de 3 recibos: 60 €. Uno se ha cobrado en Stripe (30 €), pero su recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.');
   const dos = resumirCobro([SIN_PERSISTIR(10), SIN_PERSISTIR(20), SIN_TARJETA]);
-  assert.match(detalleCobro(dos), /^2 se han cobrado en Stripe \(30 €\), pero sus recibos no han quedado cobrados: revísalos antes de volver a cobrarlos\./);
+  assert.match(detalleCobro(dos), /^2 se han cobrado en Stripe \(30 €\), pero sus recibos no han quedado cobrados: revisalos antes de volver a cobrarlos\./);
   // Sin importe conocido no se inventa un «(0 €)».
   assert.equal(detalleCobro(resumirCobro([{ ok: true, status: 'succeeded', aviso: 'COBRADO_SIN_PERSISTIR' }])),
-    'Cobrado en Stripe, pero el recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.');
+    'Cobrado en Stripe, pero el recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.');
 });
 
 test('«Lo ves en Cobros» solo si allí hay algo que ver de este cobro', () => {
@@ -182,10 +182,10 @@ test('pudoMoverDinero: lo cobrado, lo que va de camino, lo cobrado sin registrar
 });
 
 test('una ejecución interrumpida dice qué revisar antes de repetirla, según lo que hacía el botón', () => {
-  assert.equal(detalleInterrumpida('COBRAR_RECIBOS', 'COBRAR'), 'No se ha podido terminar; revisa Cobros antes de volver a cobrar.');
-  assert.equal(detalleInterrumpida('COBRAR_RECIBOS'), 'No se ha podido terminar; revisa Cobros antes de volver a cobrar.', 'el piloto no manda efecto');
-  assert.match(detalleInterrumpida('CONTACTO_MANUAL', 'ENVIAR_MENSAJE'), /comprueba si le ha llegado el mensaje antes de volver a escribirle/);
-  assert.match(detalleInterrumpida('ENVIAR_EMAIL', 'ENVIAR_EMAIL'), /comprueba si le ha llegado el mensaje/);
+  assert.equal(detalleInterrumpida('COBRAR_RECIBOS', 'COBRAR'), 'No se ha podido terminar; revisá Cobros antes de volver a cobrar.');
+  assert.equal(detalleInterrumpida('COBRAR_RECIBOS'), 'No se ha podido terminar; revisá Cobros antes de volver a cobrar.', 'el piloto no manda efecto');
+  assert.match(detalleInterrumpida('CONTACTO_MANUAL', 'ENVIAR_MENSAJE'), /comprobá si le ha llegado el mensaje antes de volver a escribirle/);
+  assert.match(detalleInterrumpida('ENVIAR_EMAIL', 'ENVIAR_EMAIL'), /comprobá si le ha llegado el mensaje/);
   // Con «Hecho» no se mandó ni se cobró nada: no se le pide que compruebe un mensaje que no salió.
   assert.equal(detalleInterrumpida('CONTACTO_MANUAL', 'MARCAR'), 'No se ha podido terminar; si sigue haciendo falta, volverá a aparecer.');
   assert.equal(detalleInterrumpida('MARCAR_GESTIONADO'), 'No se ha podido terminar; si sigue haciendo falta, volverá a aparecer.');
@@ -196,14 +196,14 @@ test('la línea de Actividad: un cobro y una ejecución interrumpida se describe
   const sinPersistir = resumirCobro([SIN_PERSISTIR(89)]);
   assert.equal(
     lineaActividad({ titulo, nombreSocia: null, ok: false, resultado: { detalle: detalleCobro(sinPersistir), cobro: sinPersistir } }),
-    `${titulo} — Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.`);
+    `${titulo} — Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.`);
   const sinConfirmar = resumirCobro([SIN_RESPUESTA]);
   assert.match(lineaActividad({ titulo, nombreSocia: null, ok: false, resultado: { detalle: detalleCobro(sinConfirmar), cobro: sinConfirmar } }),
     /^Se quedaron 2 pagos sin completar — Sin confirmar todavía: Stripe no respondió/);
   assert.equal(lineaActividad({ titulo, nombreSocia: 'Laura', ok: true, resultado: { detalle: 'Cobrado: 89 €.', cobro: resumirCobro([COBRADO(89)]) } }),
     'Laura: Cobrado: 89 €.');
   assert.equal(lineaActividad({ titulo, nombreSocia: null, ok: false, resultado: { detalle: detalleInterrumpida('COBRAR_RECIBOS'), interrumpida: true } }),
-    `${titulo} — No se ha podido terminar; revisa Cobros antes de volver a cobrar.`);
+    `${titulo} — No se ha podido terminar; revisá Cobros antes de volver a cobrar.`);
   // Lo de siempre fuera de un cobro.
   assert.equal(lineaActividad({ titulo: 'Bea lleva 6 semanas sin venir', nombreSocia: null, ok: false, resultado: { detalle: 'No se le ha enviado nada: no tiene email.' } }),
     'No se pudo completar: Bea lleva 6 semanas sin venir — No se le ha enviado nada: no tiene email.');

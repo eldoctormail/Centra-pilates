@@ -63,7 +63,7 @@ export function PostCard({ post, studioId, delay = 0, ahora = new Date() }: { po
     setOcupado(false);
     if (!r.ok) { setLocal({ apuntada, total }); toast(r.error, { variant: 'error' }); return; }
     setLocal({ apuntada: r.apuntada, total: r.totalAsistentes });
-    toast(r.apuntada ? '¡Apuntada! Te esperamos.' : 'Te has borrado del evento.');
+    toast(r.apuntada ? '¡Anotada! Te esperamos.' : 'Te borraste del evento.');
   };
 
   // ── Me gusta ────────────────────────────────────────────────────────────
@@ -218,7 +218,7 @@ export function PostCard({ post, studioId, delay = 0, ahora = new Date() }: { po
               </span>
               <div style={{ flex: 1, minWidth: 0, background: 'var(--muted)', borderRadius: 12, padding: '7px 10px' }}>
                 <p style={{ margin: 0, fontSize: 'var(--t-small)', fontWeight: 800 }}>
-                  {c.autorNombre} {c.esMio && <span className="t-meta" style={{ fontWeight: 600 }}>(tú)</span>}
+                  {c.autorNombre} {c.esMio && <span className="t-meta" style={{ fontWeight: 600 }}>(vos)</span>}
                   {c.oculto && <span className="t-meta" style={{ fontWeight: 600 }}> · Retirado por el estudio</span>}
                 </p>
                 <p style={{ margin: '2px 0 0', fontSize: 'var(--t-small)', lineHeight: 1.45, whiteSpace: 'pre-wrap' }}>{c.texto}</p>
@@ -233,8 +233,8 @@ export function PostCard({ post, studioId, delay = 0, ahora = new Date() }: { po
                 if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void enviarComentario(); }
               }}
               rows={1}
-              placeholder="Escribe un comentario…"
-              aria-label="Escribe un comentario"
+              placeholder="Escribí un comentario…"
+              aria-label="Escribí un comentario"
               className="input"
               style={{ flex: 1, resize: 'none', fontSize: 'var(--t-small)', minHeight: 36, padding: '8px 10px' }}
             />
@@ -282,7 +282,7 @@ function HojaComentario({ comentario, studioId, onClose, onHecho }: {
     if (!r.ok) { toast(r.error, { variant: 'error' }); return; }
     if (accion === 'borrar') { toast('Comentario borrado.'); onHecho('borrado'); }
     if (accion === 'denunciar') toast(r.mensaje ?? TEXTO_GRACIAS_DENUNCIA);
-    if (accion === 'bloquear') { toast(`Has bloqueado a ${comentario.autorNombre}.`); onHecho('bloqueada'); }
+    if (accion === 'bloquear') { toast(`Bloqueaste a ${comentario.autorNombre}.`); onHecho('bloqueada'); }
     onClose();
   };
 
@@ -323,7 +323,7 @@ function HojaComentario({ comentario, studioId, onClose, onHecho }: {
           <>
             <h3 className="t-h2" style={{ margin: 0 }}>¿Bloquear a {comentario.autorNombre}?</h3>
             <p className="t-meta" style={{ margin: '6px 0 0', lineHeight: 1.5 }}>
-              En el tablón de este estudio dejaréis de ver vuestros comentarios. El estudio lo sabrá para revisarlo. Puedes desbloquearla en Perfil › Privacidad y datos.
+              En el tablón de este estudio dejan de ver los comentarios de la otra. El estudio lo sabrá para revisarlo. Podés desbloquearla en Perfil › Privacidad y datos.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
               <Button full variant="danger" loading={ocupado} onClick={() => void hacer('bloquear')}>Bloquear</Button>

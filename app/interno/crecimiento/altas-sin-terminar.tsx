@@ -85,7 +85,7 @@ export function AltasSinTerminarSeccion() {
 
       {d.filas.length === 0 ? (
         <p className="rounded-2xl border border-border bg-card px-4 py-3.5 text-[12.5px] text-muted-foreground">
-          Todavía no hay ninguna alta registrada. Aparecen aquí en cuanto alguien crea su cuenta desde «Crear estudio».
+          Todavía no hay ninguna alta registrada. Aparecen acá en cuanto alguien crea su cuenta desde «Crear estudio».
         </p>
       ) : (
         <div className="rounded-2xl border border-border bg-card">

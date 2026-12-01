@@ -222,7 +222,7 @@ export async function guardarDatos(
     invalidarCatalogo(slug);
     return { ok: true };
   } catch {
-    return { ok: false, error: 'No hemos podido guardar. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido guardar. Comprobá tu conexión.' };
   }
 }
 

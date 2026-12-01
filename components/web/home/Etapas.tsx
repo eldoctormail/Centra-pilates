@@ -44,8 +44,8 @@ export function Etapas() {
             <FotoEtapa foto={FOTOS.selfie} alt={FOTOS.selfie.alt} />
             <div className="wh-etapa-cuerpo">
               <p className="wh-etapa-et">Voy a abrir mi estudio</p>
-              <h3 className="wh-h3"><Link href="/recursos/como-abrir-un-estudio-de-pilates">Abre con tus reservas listas desde el primer día.</Link></h3>
-              <p className="wh-texto">Empieza gratis y apóyate en las guías: lo que cuesta abrir, lo que pide la ley y cuánto cobrar.</p>
+              <h3 className="wh-h3"><Link href="/recursos/como-abrir-un-estudio-de-pilates">Abrí con tus reservas listas desde el primer día.</Link></h3>
+              <p className="wh-texto">Empezá gratis y apoyate en las guías: lo que cuesta abrir, lo que pide la ley y cuánto cobrar.</p>
               <p className="wh-etapa-enlaces">
                 <Link href="/recursos/como-abrir-un-estudio-de-pilates" className="wh-enlace-flecha">Abrir un estudio de Pilates <span aria-hidden="true">→</span></Link>
                 <Link href="/recursos/como-abrir-un-estudio-de-yoga" className="wh-enlace-flecha">Abrir un estudio de yoga <span aria-hidden="true">→</span></Link>
@@ -56,11 +56,11 @@ export function Etapas() {
             <FotoEtapa foto={FOTOS.plazas} alt={FOTOS.plazas.alt} />
             <div className="wh-etapa-cuerpo">
               <p className="wh-etapa-et">Ya tengo estudio y quiero cambiar</p>
-              <h3 className="wh-h3"><Link href="/soluciones/cambiar-de-software">Trae tus datos y sigue donde estabas.</Link></h3>
-              <p className="wh-texto">Alumnas, bonos, horario y reservas desde tu programa actual, tú misma o con nuestra ayuda.</p>
+              <h3 className="wh-h3"><Link href="/soluciones/cambiar-de-software">Traé tus datos y seguí donde estabas.</Link></h3>
+              <p className="wh-texto">Alumnas, bonos, horario y reservas desde tu programa actual, vos misma o con nuestra ayuda.</p>
               {/* Programas de España: en Argentina sus comparativas no se publican (lib/seo/paginas.ts). */}
               {FUNCIONES_DE_ESPANA && (
-                <p className="wh-etapa-vienes">¿Vienes de…?{' '}
+                <p className="wh-etapa-vienes">¿Venís de…?{' '}
                   {COMPARATIVAS.map(([slug, nombre], i) => (
                     <span key={slug}>{i > 0 && <span aria-hidden="true"> · </span>}<Link href={`/comparativa/tentare-vs-${slug}`}>{nombre}</Link></span>
                   ))}
@@ -73,7 +73,7 @@ export function Etapas() {
             <div className="wh-etapa-cuerpo">
               <p className="wh-etapa-et">Tengo varias sedes</p>
               <h3 className="wh-h3"><Link href="/funcionalidades/multi-centro">Todas tus sedes, con un solo acceso.</Link></h3>
-              <p className="wh-texto">Cambias de sede con un selector y cada una guarda sus datos separados. Con el plan Cadena.</p>
+              <p className="wh-texto">Cambiás de sede con un selector y cada una guarda sus datos separados. Con el plan Cadena.</p>
               <p className="wh-etapa-enlaces">
                 <Link href="/funcionalidades/multi-centro" className="wh-enlace-flecha">Ver varias sedes <span aria-hidden="true">→</span></Link>
               </p>

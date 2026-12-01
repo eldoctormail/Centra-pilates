@@ -748,6 +748,6 @@ test('sin las columnas de encender/apagar (migración sin aplicar) el barrido NO
     const r = await barrerRecordatoriosClase(m.admin, puertos, AHORA);
     assert.equal(lecturasEstudios, 2, 'se volvió a leer sin las columnas nuevas');
     assert.equal(r.emails.enviados, 1, 'y el recordatorio salió: con todos encendidos, que es lo de siempre');
-    assert.ok(m.eventos.length >= 1, 'también el aviso al móvil');
+    assert.ok(m.eventos.length >= 1, 'también el aviso al celular');
   } finally { m.desmontar(); }
 });

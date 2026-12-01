@@ -44,6 +44,6 @@ export async function desbloquearPersona(studioId: string, p: PersonaBloqueada):
     }
     return { ok: true };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }

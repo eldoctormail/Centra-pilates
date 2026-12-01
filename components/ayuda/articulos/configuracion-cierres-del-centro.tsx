@@ -16,7 +16,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Cierras en agosto, cae un puente o tienes la sala en obras. En vez de ir clase por clase cancelando y luego
+        Cerrás en agosto, cae un puente o tenés la sala en obras. En vez de ir clase por clase cancelando y luego
         acordarte de compensar los bonos, marcas las fechas una vez y Centra hace las tres cosas: cancela, avisa y
         alarga los bonos.
       </AyudaAntesDeEmpezar>
@@ -46,24 +46,24 @@ export default function Contenido() {
         </li>
         <li>
           <strong>Los bonos y las recuperaciones duran esos días más</strong>. Y no solo los de quien tenía clase
-          reservada: los de <strong>todas</strong> tus clientes. Si cierras siete días, cualquier bono pierde siete
+          reservada: los de <strong>todas</strong> tus clientes. Si cerrás siete días, cualquier bono pierde siete
           días de vigencia, hubiera reservado o no.
         </li>
       </ul>
       <p>
-        Los días se suman <strong>una sola vez</strong>. Si vuelves a cerrar unas fechas que ya habías cerrado —o
+        Los días se suman <strong>una sola vez</strong>. Si volvés a cerrar unas fechas que ya habías cerrado —o
         amplías un cierre existente—, a los bonos no se les regala dos veces: Centra lleva la cuenta de qué días ya
         se prorrogaron y te lo dice en el resultado.
       </p>
       <p>
-        Al terminar te dice cuántos días has cerrado, cuántas clases se han cancelado y cuántos bonos se han
+        Al terminar te dice cuántos días cerraste, cuántas clases se han cancelado y cuántos bonos se han
         prorrogado.
       </p>
 
       <h2 style={h2}>Ver, quitar y reabrir</h2>
       <p>
-        En esa misma fila tienes <strong>«Cierres que vienen»</strong>, con las fechas de cada uno, su motivo y
-        cuántas clases canceló; los ya pasados están plegados. Según cuándo sea el cierre puedes hacer una cosa u
+        En esa misma fila tenés <strong>«Cierres que vienen»</strong>, con las fechas de cada uno, su motivo y
+        cuántas clases canceló; los ya pasados están plegados. Según cuándo sea el cierre podés hacer una cosa u
         otra:
       </p>
       <ul style={lista}>
@@ -78,9 +78,9 @@ export default function Contenido() {
         esos días, y vuelven a funcionar ahí las clases fijas y la renovación de series. Pero:
       </p>
       <ul style={lista}>
-        <li><strong>Las clases canceladas no vuelven, ni sus reservas.</strong> Si las quieres, se crean otra vez.</li>
+        <li><strong>Las clases canceladas no vuelven, ni sus reservas.</strong> Si las querés, se crean otra vez.</li>
         <li><strong>Los bonos se quedan con sus días de más</strong>, y no se avisa a nadie de que el cierre se ha quitado.</li>
-        <li>Si vuelves a cerrar esas mismas fechas, a los bonos <strong>no</strong> se les suman otra vez.</li>
+        <li>Si volvés a cerrar esas mismas fechas, a los bonos <strong>no</strong> se les suman otra vez.</li>
       </ul>
 
       <h2 style={h2}>Cierres y clases que se repiten</h2>
@@ -95,8 +95,8 @@ export default function Contenido() {
       <h2 style={h2}>Los feriados, avisados antes</h2>
       <p>
         No hace falta acordarse de cada feriado. En <strong>Resumen</strong>, entre lo que espera tu visto bueno,
-        aparecen los <strong>feriados oficiales de tu comunidad</strong> de los próximos 21 días en los que tienes
-        clases: «El martes 8 de diciembre (Inmaculada) tienes 6 clases y 14 reservas confirmadas». Para
+        aparecen los <strong>feriados oficiales de tu comunidad</strong> de los próximos 21 días en los que tenés
+        clases: «El martes 8 de diciembre (Inmaculada) tenés 6 clases y 14 reservas confirmadas». Para
         cada uno, dos botones:
       </p>
       <ul style={lista}>
@@ -106,16 +106,16 @@ export default function Contenido() {
       <p>
         Con <strong>«Ver todos los feriados con clases»</strong> ves los que quedan más allá de esas tres semanas.
         La comunidad sale de la <strong>dirección de tu estudio</strong> (el código postal o la ciudad); si no se
-        sabe, no se avisa de ninguno. Las <strong>fiestas locales de tu municipio</strong> no vienen solas: añádelas
-        en <strong>Estudio › Feriados</strong> (las busca la IA y tú eliges cuáles) y desde entonces cuentan aquí
+        sabe, no se avisa de ninguno. Las <strong>fiestas locales de tu municipio</strong> no vienen solas: agregalas
+        en <strong>Estudio › Feriados</strong> (las busca la IA y vos elegís cuáles) y desde entonces cuentan acá
         también. Lo ven la propietaria y la gerencia.
       </p>
 
       <AyudaResultado>
-        Si solo quieres regalar días de bono sin cerrar —una compensación, un detalle con un grupo—, eso es otra
+        Si solo querés regalar días de bono sin cerrar —una compensación, un detalle con un grupo—, eso es otra
         cosa: se hace desde{' '}
         <Link href="/ayuda/bonos/ampliar-caducidades-en-lote" style={enlace}>Clientes, ampliando la caducidad</Link>{' '}
-        a quien tú elijas. El cierre es para cuando de verdad no hay clases.
+        a quien vos elijas. El cierre es para cuando de verdad no hay clases.
       </AyudaResultado>
     </>
   );

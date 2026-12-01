@@ -292,14 +292,14 @@ export async function resolverDenuncia(
   const { data: d, error: errLeer } = await admin.from('denuncias').select('ambito, mensaje_id, comentario_id')
     .eq('id', p.denunciaId).eq('studio_id', p.studioId).maybeSingle();
   if (errLeer) throw new Error(`denuncias: ${errLeer.message}`);
-  if (!d) return { ok: false, status: 404, error: 'Esta denuncia ya no está pendiente para ti.' };
+  if (!d) return { ok: false, status: 404, error: 'Esta denuncia ya no está pendiente para vos.' };
   const ambito = d.ambito as AmbitoDenuncia;
   if (p.revisor.tipo === 'ESTUDIO' && !puedeRevisarDenuncia(p.revisor.rol, ambito)) {
-    return { ok: false, status: 404, error: 'Esta denuncia ya no está pendiente para ti.' };
+    return { ok: false, status: 404, error: 'Esta denuncia ya no está pendiente para vos.' };
   }
   const quien = p.revisor.tipo === 'ESTUDIO' ? p.revisor.rol : 'TENTARE';
   const posibles = accionesPosibles(quien, { ambito, tieneContenido: Boolean(d.mensaje_id || d.comentario_id) });
-  if (!posibles.includes(p.accion)) return { ok: false, status: 403, error: 'Esa decisión no la puedes tomar tú.' };
+  if (!posibles.includes(p.accion)) return { ok: false, status: 403, error: 'Esa decisión no la podés tomar vos.' };
   const { data, error } = await admin.rpc('resolver_denuncia', {
     p_denuncia_id: p.denunciaId, p_studio_id: p.studioId, p_accion: p.accion, p_revisor: p.revisor.tipo, p_por: p.revisor.userId,
   });
@@ -381,9 +381,9 @@ export async function retirarComentario(
     p_comentario_id: p.comentarioId, p_studio_id: p.studioId, p_ocultar: p.retirar, p_por: p.userId, p_revisor: 'ESTUDIO',
   });
   if (error) {
-    if (error.message.includes('ES_AUTORA')) return { ok: false, status: 403, error: 'No puedes moderar un comentario tuyo.' };
+    if (error.message.includes('ES_AUTORA')) return { ok: false, status: 403, error: 'No podés moderar un comentario tuyo.' };
     if (error.message.includes('RETIRADO_POR_TENTARE')) {
-      return { ok: false, status: 409, error: 'Lo retiró Centra al revisar una denuncia: no se puede volver a mostrar desde aquí.' };
+      return { ok: false, status: 409, error: 'Lo retiró Centra al revisar una denuncia: no se puede volver a mostrar desde acá.' };
     }
     throw new Error(`ocultar_comentario_comunidad: ${error.message}`);
   }
@@ -412,10 +412,10 @@ export async function cerrarConversacion(
   if (!conv) return { ok: true, cambiado: false };
   const partes = (conv.conversacion_participantes ?? []) as { rol_en_conversacion: string; auth_user_id: string | null }[];
   if (partes.some((x) => x.auth_user_id === p.userId)) {
-    return { ok: false, status: 403, error: 'Eres parte de esta conversación: no puedes cerrarla ni reabrirla tú.' };
+    return { ok: false, status: 403, error: 'Sos parte de esta conversación: no podés cerrarla ni reabrirla vos.' };
   }
   if (!p.cerrar && conv.cerrada_en && conv.cerrada_revisor === 'TENTARE') {
-    return { ok: false, status: 409, error: 'La cerró Centra al revisar una denuncia: no se puede reabrir desde aquí.' };
+    return { ok: false, status: 409, error: 'La cerró Centra al revisar una denuncia: no se puede reabrir desde acá.' };
   }
   let q = admin.from('conversaciones')
     .update(p.cerrar

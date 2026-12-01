@@ -43,8 +43,8 @@ export function SelectorDeSede() {
         ))}
       </div>
       <p style={{ margin: '15px 0 0', fontSize: 12, lineHeight: 1.5, color: 'rgba(255,255,255,.5)' }}>
-        El rol va junto al nombre a propósito: puedes ser propietaria en una sede y solo instructora en otra, y cambiar de
-        sede cambia lo que puedes hacer.
+        El rol va junto al nombre a propósito: podés ser propietaria en una sede y solo instructora en otra, y cambiar de
+        sede cambia lo que podés hacer.
       </p>
     </PanelOscuro>
   );

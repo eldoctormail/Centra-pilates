@@ -55,7 +55,7 @@ async function postModeracion(url: string, cuerpo: Record<string, unknown>, resp
     const d = await res.json().catch(() => ({})) as { mensaje?: string; estado?: unknown };
     return { ok: true, mensaje: d.mensaje, estado: d.estado === undefined ? undefined : estadoDeRespuesta(d.estado) };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -103,7 +103,7 @@ export async function abrirConversacionConEstudio(studioId: string): Promise<Res
     const cuerpo = await res.json() as { id: string };
     return { ok: true, id: cuerpo.id };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -136,7 +136,7 @@ export async function enviarMensaje(studioId: string, conversacionId: string, cu
     const body = await res.json() as { mensaje: RowMensajes };
     return { ok: true, mensaje: body.mensaje };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 

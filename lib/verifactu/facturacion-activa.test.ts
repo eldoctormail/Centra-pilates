@@ -11,7 +11,7 @@ test('envioActivado: solo con fecha de primera activación', () => {
 });
 
 test('ofrecerAlta: con el alta abierta, a cualquier estudio, también al que no la ha empezado', () => {
-  assert.equal(ALTA_ABIERTA_A_ESTUDIOS, true, 'si se cierra, revisa los textos de Facturación y del alta');
+  assert.equal(ALTA_ABIERTA_A_ESTUDIOS, true, 'si se cierra, revisá los textos de Facturación y del alta');
   for (const e of ['SIN_CONFIGURAR', 'PENDIENTE_AUTORIZACION', 'AUTORIZACION_EN_REVISION', 'VERIFICADO'] as const) assert.equal(ofrecerAlta(e), true, e);
 });
 

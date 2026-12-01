@@ -11,7 +11,7 @@ import { join } from 'node:path';
 const raiz = join(import.meta.dirname, '..', '..');
 const leer = (f: string) => readFileSync(join(raiz, f), 'utf8');
 
-test('la migración añade la columna apagada de serie y la deja guardar desde Configuración', () => {
+test('la migración agrega la columna apagada de serie y la deja guardar desde Configuración', () => {
   const sql = leer('supabase/migrations/20261026234549_recuperacion_solo_en_la_semana.sql').replace(/--.*$/gm, '');
   assert.match(sql, /add column if not exists recuperacion_solo_en_la_semana boolean not null default false/);
   assert.match(sql, /grant update \(recuperacion_solo_en_la_semana\) on public\.studios to authenticated/);

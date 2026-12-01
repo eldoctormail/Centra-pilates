@@ -146,7 +146,7 @@ test.describe('Crecimiento no deja que una señal se pierda ni infla las que hay
     await seedSesion(page);
     await page.goto('/interno/crecimiento');
 
-    await expect(page.getByText(/Los del formulario de migración de la landing\s+entran aquí solos/))
+    await expect(page.getByText(/Los del formulario de migración de la landing\s+entran acá solos/))
       .toBeVisible({ timeout: 30_000 });
   });
 });

@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
   const puede = puedeValorarReserva(res?.estado);
   if (!puede.ok) {
     return NextResponse.json({
-      error: puede.motivo === 'sin-reserva' ? 'No tienes reserva en esta clase.' : 'Solo puedes valorar una clase a la que hayas asistido.',
+      error: puede.motivo === 'sin-reserva' ? 'No tenés reserva en esta clase.' : 'Solo podés valorar una clase a la que hayas asistido.',
       motivo: puede.motivo,
     }, { status: 403 });
   }

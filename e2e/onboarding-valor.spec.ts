@@ -59,9 +59,9 @@ export async function montarBienvenida(page: Page, { estudio = {} }: { estudio?:
 // primer horario. Solo queda la pantalla del logo, que es la única que pide algo.
 test('la primera pantalla es el logo, sin baraja de valor ni preguntas', async ({ page }) => {
   await montarBienvenida(page);
-  await expect(page.getByRole('heading', { name: 'Ponle tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Ponele tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('heading', { name: 'Tus clientes reservan solas, a cualquier hora' })).toHaveCount(0);
-  await expect(page.getByText('¿Cuántos centros tienes?')).toHaveCount(0);
+  await expect(page.getByText('¿Cuántos centros tenés?')).toHaveCount(0);
   // Una sola pantalla: ni «1 de N» ni riel de avance.
   await expect(page.getByText(/^1 de \d/)).toHaveCount(0);
 });
@@ -72,8 +72,8 @@ test('se puede saltar el logo desde la primera pantalla', async ({ page }) => {
   await montarBienvenida(page);
   await expect(page.getByRole('button', { name: 'Saltar' })).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: 'Saltar' }).click();
-  await expect(page.getByRole('heading', { name: 'Ponle tu logo y ya es tuyo' })).toHaveCount(0);
-  await expect(page.getByText('¿Cuántos centros tienes?')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ponele tu logo y ya es tuyo' })).toHaveCount(0);
+  await expect(page.getByText('¿Cuántos centros tenés?')).toBeVisible();
 });
 
 // Tenti es el blob de canvas, el único: el yogui SVG de #1333 se retiró
@@ -83,7 +83,7 @@ test('se puede saltar el logo desde la primera pantalla', async ({ page }) => {
 // pueden haberse colado en el DOM.
 test('Tenti se pinta con los colores de marca, no con el índigo del kit', async ({ page }) => {
   await montarBienvenida(page);
-  await expect(page.getByRole('heading', { name: 'Ponle tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Ponele tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
   const tenti = page.locator('canvas[data-tenti]');
   await expect(tenti).toHaveCount(1);
   await expect(tenti).toHaveAttribute('data-paleta', 'tokens');
@@ -105,7 +105,7 @@ test('no hay dos bienvenidas: tras el logo se pregunta, no se saluda otra vez', 
   await expect(page.getByRole('button', { name: 'Saltar' })).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: 'Saltar' }).click();
 
-  await expect(page.getByText('¿Cuántos centros tienes?')).toBeVisible();
+  await expect(page.getByText('¿Cuántos centros tenés?')).toBeVisible();
   // Ni la frase de la intro vieja ni su botón.
   await expect(page.getByText('Tu estudio ya está en marcha')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Empezar' })).toHaveCount(0);
@@ -115,11 +115,11 @@ test('no hay dos bienvenidas: tras el logo se pregunta, no se saluda otra vez', 
 // ningún sitio: ni en el alta ni en las once preguntas del asistente.
 test('se pide el logo y se puede seguir sin ponerlo', async ({ page }) => {
   await montarBienvenida(page);
-  await expect(page.getByRole('heading', { name: 'Ponle tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('button', { name: 'Elige tu logo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ponele tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Elegí tu logo' })).toBeVisible();
   // No bloquea: se entra al asistente sin haber subido nada.
   await page.getByRole('button', { name: 'Montar mi estudio' }).click();
-  await expect(page.getByText('¿Cuántos centros tienes?')).toBeVisible();
+  await expect(page.getByText('¿Cuántos centros tenés?')).toBeVisible();
 });
 
 // ── Perfil: tres preguntas en una pantalla ──────────────────────────────────
@@ -131,8 +131,8 @@ test('las tres preguntas de perfil caben en una sola pantalla', async ({ page })
   await montarBienvenida(page);
   await page.getByRole('button', { name: 'Saltar' }).click({ timeout: 30_000 });
 
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible();
-  for (const etiqueta of ['¿Cuántos centros tienes?', '¿Con qué lo llevas ahora?', '¿Cuántos clientes activos tienes?']) {
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible();
+  for (const etiqueta of ['¿Cuántos centros tenés?', '¿Con qué lo llevás ahora?', '¿Cuántos clientes activos tenés?']) {
     await expect(page.getByLabel(etiqueta)).toBeVisible();
   }
   // Y ya no son tres pasos: el asistente son TRES pantallas, no once preguntas.
@@ -144,10 +144,10 @@ test('las tres preguntas de perfil caben en una sola pantalla', async ({ page })
 test('se puede pasar del perfil sin contestar nada', async ({ page }) => {
   await montarBienvenida(page);
   await page.getByRole('button', { name: 'Saltar' }).click({ timeout: 30_000 });
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible();
   await page.getByRole('button', { name: 'Continuar' }).click();
   // Pasa a la siguiente pantalla, que ya es de las que SÍ configuran algo.
-  await expect(page.getByText('¿Cuántas salas tienes?')).toBeVisible();
+  await expect(page.getByText('¿Cuántas salas tenés?')).toBeVisible();
 });
 
 // Los desplegables no responden a atajos numéricos (el asistente anterior sí los
@@ -155,11 +155,11 @@ test('se puede pasar del perfil sin contestar nada', async ({ page }) => {
 test('los atajos numéricos no disparan nada en la pantalla de perfil', async ({ page }) => {
   await montarBienvenida(page);
   await page.getByRole('button', { name: 'Saltar' }).click({ timeout: 30_000 });
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible();
   await page.keyboard.press('2');
   // Sigue en la misma pantalla y sin nada seleccionado.
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible();
-  await expect(page.getByLabel('¿Cuántos centros tienes?')).toHaveValue('');
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible();
+  await expect(page.getByLabel('¿Cuántos centros tenés?')).toHaveValue('');
 });
 
 // ── Tenti: cuándo saluda y cuándo se alegra ─────────────────────────────────
@@ -266,7 +266,7 @@ async function subirLogo(page: Page, filasDelPatch: unknown[]) {
     patches.n++;
     return json(route, filasDelPatch);
   });
-  await expect(page.getByRole('button', { name: 'Elige tu logo' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Elegí tu logo' })).toBeVisible({ timeout: 30_000 });
   await page.locator('input[type="file"]').setInputFiles({
     name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from(PNG_16, 'base64'),
   });
@@ -299,7 +299,7 @@ test('si el logo no se guarda, Tenti no se alegra', async ({ page }) => {
 // el texto, y en el CI (Linux) parte una más que en un Mac y el botón quedaba
 // 17 px más abajo sin que Tenti tuviera nada que ver. Se mide lo que sí es suyo:
 // entre el pie del logo y el botón no hay ningún bloque.
-test('en el móvil Tenti va en la fila del botón y no lo empuja hacia abajo', async ({ page }) => {
+test('en el celular Tenti va en la fila del botón y no lo empuja hacia abajo', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await montarBienvenida(page);
   const boton = page.getByRole('button', { name: 'Montar mi estudio' });
@@ -333,10 +333,10 @@ test('en el móvil Tenti va en la fila del botón y no lo empuja hacia abajo', a
 test('sin canvas 2D no hay Tenti y la bienvenida sigue entera', async ({ page }) => {
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
   await montarBienvenida(page);
-  await expect(page.getByRole('heading', { name: 'Ponle tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('button', { name: 'Elige tu logo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ponele tu logo y ya es tuyo' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Elegí tu logo' })).toBeVisible();
   await expect(page.locator('canvas[data-tenti]')).toHaveCount(0);
   await expect(page.getByText('Algo ha ido mal')).toHaveCount(0);
   await page.getByRole('button', { name: 'Montar mi estudio' }).click();
-  await expect(page.getByText('¿Cuántos centros tienes?')).toBeVisible();
+  await expect(page.getByText('¿Cuántos centros tenés?')).toBeVisible();
 });

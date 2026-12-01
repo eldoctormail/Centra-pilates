@@ -27,7 +27,7 @@ test('la lista de espera sin lugar distingue el bono de la clase suelta', () => 
 
   // Con una clase suelta el crédito es el importe entero: por eso ahí, y solo
   // ahí, se le dice a quién escribir sobre su pago.
-  assert.match(suelta, /tienes una sesión disponible/);
+  assert.match(suelta, /tenés una sesión disponible/);
   assert.match(suelta, /duda sobre tu pago/);
 
   assert.match(bono, /te quedan 7 sesiones/);
@@ -52,9 +52,9 @@ test('la caducidad se dice si la hay, y no se inventa un «no caduca» si no', (
 
 test('la dirección del estudio solo se ofrece si la hay', () => {
   const base = { socioNombre: 'Ana', ...CLASE, marca: MARCA, sesionesRestantes: 1 };
-  assert.match(correoEsperaSinPlaza({ ...base, emailEstudio: 'hola@example.com' }), /escríbenos a hola@example\.com/);
+  assert.match(correoEsperaSinPlaza({ ...base, emailEstudio: 'hola@example.com' }), /escribinos a hola@example\.com/);
   // Sin dirección no hay a quién escribir: «contéstanos» no llegaría al estudio.
-  assert.ok(!correoEsperaSinPlaza(base).includes('escríbenos'));
+  assert.ok(!correoEsperaSinPlaza(base).includes('escribinos'));
 });
 
 test('el mensaje de una automatización se parte en párrafos, no en una parrafada', () => {

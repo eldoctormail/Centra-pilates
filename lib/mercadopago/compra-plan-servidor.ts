@@ -108,11 +108,11 @@ export async function decidirCompraDePlan(
   // Sin sesión y sin datos con los que crear la ficha (comprar un plan en /reservar sin haber entrado):
   // Stripe pide el email en su página; aquí se pide entrar antes.
   if (!req.headers.get('authorization') && !p.invitada) {
-    return { ok: false, rechazo: { status: 409, error: 'Entra con tu email para comprar. No te hemos cobrado nada.', necesitaRegistro: true } };
+    return { ok: false, rechazo: { status: 409, error: 'Entrá con tu email para comprar. No te hemos cobrado nada.', necesitaRegistro: true } };
   }
   if (req.headers.get('authorization')) {
     const usuario = await verificarUsuarioSupabase(req);
-    if (!usuario) return { ok: false, rechazo: { status: 401, error: 'Tu sesión ha caducado. Vuelve a entrar: no se te ha cobrado nada.' } };
+    if (!usuario) return { ok: false, rechazo: { status: 401, error: 'Tu sesión ha caducado. Volvé a entrar: no se te ha cobrado nada.' } };
     socioId = await socioAutenticado(usuario.userId, p.studioId);
     if (!socioId) return { ok: false, rechazo: { status: 403, error: 'No autorizado' } };
     emailSesion = usuario.email ?? null;
@@ -130,7 +130,7 @@ export async function decidirCompraDePlan(
     if (!p.sesionId) {
       const { data: cfg } = await admin.from('studios').select('compra_publica_modo').eq('id', p.studioId).maybeSingle();
       if ((cfg?.compra_publica_modo ?? 'EXIGIR_REGISTRO') === 'EXIGIR_REGISTRO') {
-        return { ok: false, rechazo: { status: 409, error: 'Regístrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true } };
+        return { ok: false, rechazo: { status: 409, error: 'Registrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true } };
       }
     }
   }
@@ -140,7 +140,7 @@ export async function decidirCompraDePlan(
     .select('nombre, precio, studio_id, activo, matricula, tipo, es_prueba, periodicidad_meses')
     .eq('id', p.planId)
     .maybeSingle();
-  if (error) return { ok: false, rechazo: { status: 503, error: 'No hemos podido leer el plan. Inténtalo en un momento.' } };
+  if (error) return { ok: false, rechazo: { status: 503, error: 'No hemos podido leer el plan. Intentalo en un momento.' } };
   if (!plan) return { ok: false, rechazo: { status: 404, error: 'Plan no encontrado' } };
   if (plan.studio_id !== p.studioId) return { ok: false, rechazo: { status: 403, error: 'Ese plan no pertenece a este estudio' } };
   if (!plan.activo) return { ok: false, rechazo: { status: 409, error: 'Ese plan ya no está disponible' } };
@@ -209,13 +209,13 @@ export async function decidirCompraDePlan(
   const { sellarCondicionesVigentes } = await import('../legal-sellado.ts');
   const { exigeAceptacionExplicita } = await import('../legal-aceptacion.ts');
   if (await exigeAceptacionExplicita(admin, p.studioId) && p.aceptaCondiciones !== true) {
-    return { ok: false, rechazo: { status: 409, error: 'Debes aceptar las condiciones del servicio y la política de privacidad.', codigo: 'condiciones' } };
+    return { ok: false, rechazo: { status: 409, error: 'Debés aceptar las condiciones del servicio y la política de privacidad.', codigo: 'condiciones' } };
   }
   const sello = await sellarCondicionesVigentes(admin, p.studioId);
 
-  if (!(importe > 0)) return { ok: false, rechazo: { status: 409, error: 'Ese código deja la compra sin importe. Pide a tu estudio que te dé el plan directamente.' } };
+  if (!(importe > 0)) return { ok: false, rechazo: { status: 409, error: 'Ese código deja la compra sin importe. Pedí a tu estudio que te dé el plan directamente.' } };
   if (importe < IMPORTE_MINIMO_EUR) {
-    return { ok: false, rechazo: { status: 409, error: 'Ese importe es demasiado bajo para pagarlo online. Pide a tu estudio que te lo dé directamente.', codigo: 'importe-minimo' } };
+    return { ok: false, rechazo: { status: 409, error: 'Ese importe es demasiado bajo para pagarlo online. Pedí a tu estudio que te lo dé directamente.', codigo: 'importe-minimo' } };
   }
 
   return {
@@ -243,7 +243,7 @@ async function comprobarClase(
   const { data: sesion, error } = await admin
     .from('sesiones').select('inicio, cancelada, tipo_clase_id, precio_puntual')
     .eq('id', p.sesionId).eq('studio_id', p.studioId).maybeSingle();
-  if (error) return no(503, 'No hemos podido leer la clase. Inténtalo en un momento.');
+  if (error) return no(503, 'No hemos podido leer la clase. Intentalo en un momento.');
   if (!sesion) return no(404, 'Clase no encontrada');
   if (sesion.cancelada) return no(409, 'Esta clase está cancelada');
   const inicio = sesion.inicio as string;
@@ -266,7 +266,7 @@ async function comprobarClase(
     const { data: planRows } = await admin.from('planes_tarifa').select('*').eq('studio_id', p.studioId);
     const planesEstudio = await hidratarTiposDePlanes(admin as never, p.studioId, ((planRows ?? []) as RowPlanesTarifa[]).map(mapPlanTarifa));
     if (tienePrecioEspecial(precioPuntual, planDeClaseSuelta(planesEstudio, tipoClaseId))) {
-      return no(409, 'Esta clase tiene un precio especial: resérvala en el estudio. No te hemos cobrado nada.', 'precio-especial');
+      return no(409, 'Esta clase tiene un precio especial: reservala en el estudio. No te hemos cobrado nada.', 'precio-especial');
     }
   }
 

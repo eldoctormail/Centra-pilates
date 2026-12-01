@@ -65,7 +65,7 @@ test('el motivo de la BD coincide con los que devuelve la migración', async () 
   const cuerpo = sql.slice(sql.indexOf('function public.correo_doble_factor_disponible'), sql.indexOf('comment on function public.correo_doble_factor_disponible'));
   const devueltos = [...cuerpo.matchAll(/then '([a-z_]+)'/g)].map(m => m[1]).sort();
   assert.deepEqual(devueltos, ['bloqueado', 'sin_contrasena', 'sin_sesion', 'sin_verificacion']);
-  for (const d of devueltos) assert.equal(motivoDeLaBd(d, null), d, `la BD devuelve «${d}» y aquí no se conoce`);
+  for (const d of devueltos) assert.equal(motivoDeLaBd(d, null), d, `la BD devuelve «${d}» y acá no se conoce`);
 });
 
 test('reenviar: hay que esperar 30 segundos desde el último envío', () => {

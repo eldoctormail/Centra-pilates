@@ -101,7 +101,7 @@ test.describe('Se puede recuperar la contraseña sin poder entrar', () => {
       return;
     }
     await page.getByRole('button', { name: 'He olvidado mi contraseña' }).click({ timeout: 30_000 });
-    await expect(page.getByText('Escribe tu email arriba y vuelve a pulsar.')).toBeVisible();
+    await expect(page.getByText('Escribí tu email arriba y volvé a tocar.')).toBeVisible();
   });
 
   test('pide el enlace y NO revela si ese email tiene cuenta', async ({ page }) => {
@@ -148,7 +148,7 @@ test.describe('La pantalla de contraseña nueva', () => {
     await page.route('**/rest/v1/**', route => json(route, []));
     await irConEnlaceDeRecuperacion(page, 'cloe@example.com');
 
-    await expect(page.getByText('Elige tu contraseña nueva')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Elegí tu contraseña nueva')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('cloe@example.com')).toBeVisible();
     await expect(page.getByPlaceholder('Contraseña nueva')).toBeVisible();
     await expect(page.getByPlaceholder(/actual/i)).toHaveCount(0);
@@ -159,7 +159,7 @@ test.describe('La pantalla de contraseña nueva', () => {
     await irConEnlaceDeRecuperacion(page, 'cloe@example.com');
 
     await page.getByPlaceholder('Contraseña nueva').fill('unaClaveLarga1');
-    await page.getByPlaceholder('Repite la contraseña').fill('otraDistinta1');
+    await page.getByPlaceholder('Repetí la contraseña').fill('otraDistinta1');
     await page.getByRole('button', { name: 'Guardar contraseña' }).click({ timeout: 30_000 });
 
     await expect(page.getByText('Las contraseñas no coinciden.')).toBeVisible();
@@ -323,6 +323,6 @@ test.describe('Un fallo de captcha ya no se cuenta como contraseña equivocada',
 
     // Lo que decía antes, y era mentira.
     await expect(page.getByText('La contraseña actual no es correcta.')).toHaveCount(0);
-    await expect(page.getByText(/no eres un robot/i)).toBeVisible();
+    await expect(page.getByText(/no sos un robot/i)).toBeVisible();
   });
 });

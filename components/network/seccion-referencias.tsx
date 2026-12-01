@@ -47,8 +47,8 @@ export function SeccionReferenciasNetwork({
 
   async function guardar() {
     setError('');
-    if (!form.nombreReferente.trim()) { setError('Indica el nombre del referente.'); return; }
-    if (!form.emailReferente.trim() || !form.emailReferente.includes('@')) { setError('Indica un email válido.'); return; }
+    if (!form.nombreReferente.trim()) { setError('Indicá el nombre del referente.'); return; }
+    if (!form.emailReferente.trim() || !form.emailReferente.includes('@')) { setError('Indicá un email válido.'); return; }
     setGuardando(true);
     const res = await crearReferenciaNetwork(form);
     setGuardando(false);
@@ -74,18 +74,18 @@ export function SeccionReferenciasNetwork({
         <div>
           <h3 className="text-[14px] font-semibold text-foreground">Referencias profesionales</h3>
           <p className="text-[12px] text-muted-foreground mt-0.5">
-            Alguien que ya trabajó contigo — no hace falta que use Centra.
+            Alguien que ya trabajó con vos — no hace falta que use Centra.
           </p>
         </div>
         {!formAbierto && (
           <button onClick={() => setFormAbierto(true)} className="text-[12px] font-medium text-brand flex items-center gap-1 shrink-0">
-            <Plus size={14} /> Añadir
+            <Plus size={14} /> Agregar
           </button>
         )}
       </div>
 
       {referencias.length === 0 && !formAbierto && (
-        <p className="text-[12px] text-muted-foreground">Todavía no has pedido ninguna referencia.</p>
+        <p className="text-[12px] text-muted-foreground">Todavía no pediste ninguna referencia.</p>
       )}
 
       {referencias.map(ref => {

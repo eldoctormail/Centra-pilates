@@ -15,7 +15,7 @@ test('pendiente de aprobación: mensaje de pendiente', () => {
 // F-16 (auditoría 20ª pasada): el caso que dos de las tres pantallas callaban.
 test('confirmada, eligió sitio, el servidor no lo pudo dar: se dice', () => {
   const s = mensajeConfirmarReserva({ estado: 'CONFIRMADA', spotAsignado: null }, 'spot-3');
-  assert.match(s, /lo cogieron antes/);
+  assert.match(s, /lo tomaron antes/);
 });
 
 test('confirmada, eligió sitio, se lo dieron: mensaje normal', () => {

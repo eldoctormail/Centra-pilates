@@ -82,7 +82,7 @@ export default function RegistroPage() {
     if (isLoading) return <p className="t-meta" role="status" aria-busy>Un momento…</p>;
     return (
       <PuertaDeEntrada
-        titulo={`Únete a ${estudio.nombre}`}
+        titulo={`Unite a ${estudio.nombre}`}
         subtitulo="Te mandamos un código a tu correo. Después solo te pedimos tu nombre."
         destino={href()}
       />
@@ -148,11 +148,11 @@ function TusDatos({ viaCodigo, autenticado, online, entrarConGoogle, alTerminar 
    */
   const firmarYSeguir = async () => {
     const e: Record<string, string> = {};
-    if (!f.nombre.trim()) e.nombre = 'Escribe tu nombre';
+    if (!f.nombre.trim()) e.nombre = 'Escribí tu nombre';
     if (!f.acepto) e.acepto = 'Necesitamos tu consentimiento';
     setErr(e); setGlobal('');
     if (Object.keys(e).length) return;
-    if (!textoLegal) { setGlobal('Estamos cargando las condiciones. Inténtalo en un segundo.'); return; }
+    if (!textoLegal) { setGlobal('Estamos cargando las condiciones. Intentalo en un segundo.'); return; }
 
     setCargando(true);
     guardarFirma(slug, {
@@ -168,7 +168,7 @@ function TusDatos({ viaCodigo, autenticado, online, entrarConGoogle, alTerminar 
     // pantallas se rebotarían en bucle.
     if (!leerFirma(slug)) {
       setCargando(false);
-      setGlobal('Tu navegador no nos deja guardar el consentimiento. Prueba a salir del modo privado y vuelve a intentarlo.');
+      setGlobal('Tu navegador no nos deja guardar el consentimiento. Probá a salir del modo privado y volvé a intentarlo.');
       return;
     }
 

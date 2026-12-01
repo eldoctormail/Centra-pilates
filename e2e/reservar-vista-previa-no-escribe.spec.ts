@@ -110,7 +110,7 @@ for (const caso of [{ previa: true }, { previa: false }]) {
     });
     await abrir(page, caso.previa ? PREVIA : '');
     await page.getByRole('button', { name: /Reformer a las 10:00/ }).click();
-    await expect(page.getByText('Entra para reservar')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Entrá para reservar')).toBeVisible({ timeout: 30_000 });
     await page.getByPlaceholder(/tu email/i).fill('amiga@example.com');
     await page.getByRole('button', { name: /Continuar/ }).click();
     if (caso.previa) {

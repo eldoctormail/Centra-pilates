@@ -59,7 +59,7 @@ export function TabRecompensas({ showToast }: { showToast: MostrarToast }) {
       limitePorSocia: null, disponibleDesde: null, disponibleHasta: null,
     });
     setAnadiendo(null);
-    if (res.ok) showToast(`«${sg.nombre}» añadida al catálogo`);
+    if (res.ok) showToast(`«${sg.nombre}» agregada al catálogo`);
     else showToast(res.error, { variant: 'error' });
   }
 
@@ -121,13 +121,13 @@ export function TabRecompensas({ showToast }: { showToast: MostrarToast }) {
             <p className="text-[13px] text-foreground font-semibold">Aún no hay recompensas en el catálogo.</p>
             {sugeridas.length === 0 ? (
               <p className="text-[12px] text-muted-foreground mt-1">
-                Enciende los {moneda} por asistir en «Créditos por acción», en Motivación, y aquí te propondremos por dónde empezar.
+                Encendé los {moneda} por asistir en «Créditos por acción», en Motivación, y acá te propondremos por dónde empezar.
               </p>
             ) : (
               <>
                 <p className="text-[12px] text-muted-foreground mt-1 mb-3">
                   Tus clientes ya están acumulando {moneda}. Estas tres son un punto de partida —
-                  puedes editarlas o borrarlas después.
+                  podés editarlas o borrarlas después.
                 </p>
                 <div className="grid grid-cols-1 @xl/config:grid-cols-3 gap-3">
                   {sugeridas.map(sg => (
@@ -144,7 +144,7 @@ export function TabRecompensas({ showToast }: { showToast: MostrarToast }) {
                         disabled={anadiendo === sg.nombre}
                         className={cn(btnSecondary, 'mt-1 disabled:opacity-50')}
                       >
-                        <Plus size={13} /> Añadir
+                        <Plus size={13} /> Agregar
                       </button>
                     </div>
                   ))}
@@ -266,14 +266,14 @@ export function TabRecompensas({ showToast }: { showToast: MostrarToast }) {
               </div>
             </div>
             <Field label="Qué pasa al canjearla"
-              description="«Clase gratis» se entrega sola: el cliente recibe una recuperación y puede reservar con ella cuando quiera. El resto se lo das tú en el estudio."
+              description="«Clase gratis» se entrega sola: el cliente recibe una recuperación y puede reservar con ella cuando quiera. El resto se lo das vos en el estudio."
             >
               <select
                 className={inputCls}
                 value={form.efecto}
                 onChange={e => setForm(f => ({ ...f, efecto: e.target.value as EfectoRecompensa }))}
               >
-                <option value="MANUAL">Se la entregas tú en el estudio</option>
+                <option value="MANUAL">Se la entregás vos en el estudio</option>
                 <option value="CLASE_GRATIS">Una clase gratis (automático)</option>
               </select>
             </Field>
@@ -288,7 +288,7 @@ export function TabRecompensas({ showToast }: { showToast: MostrarToast }) {
                   onClick={guardar}
                   disabled={!form.nombre.trim() || form.costeCreditos <= 0 || ventanaInvertida}
                   className={btnPrimary}
-                  title={!form.nombre.trim() ? 'Ponle un nombre a la recompensa'
+                  title={!form.nombre.trim() ? 'Ponele un nombre a la recompensa'
                     : ventanaInvertida ? 'La fecha de fin es anterior a la de inicio' : undefined}
                 >
                   <Check size={14} /> Guardar
@@ -320,7 +320,7 @@ export function TabRecompensas({ showToast }: { showToast: MostrarToast }) {
                 {pendientes > 0
                   ? `Tiene ${pendientes} ${pendientes === 1 ? 'canje pendiente' : 'canjes pendientes'} de entregar. Seguirán en «Canjes» y podrás entregarlos o cancelarlos. `
                   : ''}
-                {`Sus ${canjes.length === 1 ? '1 canje' : `${canjes.length} canjes`} quedan en el historial. Si solo quieres que no se pueda canjear, ocúltala en vez de eliminarla.`}
+                {`Sus ${canjes.length === 1 ? '1 canje' : `${canjes.length} canjes`} quedan en el historial. Si solo querés que no se pueda canjear, ocultala en vez de eliminarla.`}
               </p>
             );
           })()}

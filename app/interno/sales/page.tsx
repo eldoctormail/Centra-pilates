@@ -40,7 +40,7 @@ export default function PageSalesOS() {
       if (!resp.ok) {
         const cuerpo = await resp.json().catch(() => null) as { error?: string } | null;
         setError(resp.status === 403
-          ? (cuerpo?.error ?? 'No tienes permiso para ver los leads.')
+          ? (cuerpo?.error ?? 'No tenés permiso para ver los leads.')
           : 'No se han podido cargar los leads.');
         setLeads([]);
         return;

@@ -101,7 +101,7 @@ test.describe('Apariencia de tu app', () => {
 
     await page.getByRole('radio', { name: /Arena/ }).click();
     await page.getByRole('radio', { name: /Serena/ }).click();
-    await expect(page.getByText('Tienes cambios sin publicar.')).toBeVisible();
+    await expect(page.getByText('Tenés cambios sin publicar.')).toBeVisible();
     await expect.poll(() => fondoDeLaApp(page)).toBe('#F4EEE5');
 
     await page.getByRole('button', { name: 'Publicar' }).click();
@@ -113,7 +113,7 @@ test.describe('Apariencia de tu app', () => {
     });
   });
 
-  test('«Instalar en el móvil»: enseña el nombre, el enlace del estudio y su QR, y «Copiar» copia de verdad', async ({ page, context }) => {
+  test('«Instalar en el celular»: enseña el nombre, el enlace del estudio y su QR, y «Copiar» copia de verdad', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await preparar(page, () => ({ status: 200, cuerpo: DEFAULT_THEME }));
     await ir(page, 'configuracion/apariencia');

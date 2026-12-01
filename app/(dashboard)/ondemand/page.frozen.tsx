@@ -109,7 +109,7 @@ function UploadModal({ onClose, onSave, instructores }: { onClose: () => void; o
       setSubiendo(false);
       if (prep.status === 503) {
         // Stream no configurado: se ofrece guardar solo la ficha, sin bloquear.
-        setAviso('El hosting de vídeo (Cloudflare Stream) aún no está configurado. Puedes guardar la ficha y subir el vídeo cuando esté listo.');
+        setAviso('El hosting de vídeo (Cloudflare Stream) aún no está configurado. Podés guardar la ficha y subir el vídeo cuando esté listo.');
       } else {
         setAviso(prep.error);
       }
@@ -118,7 +118,7 @@ function UploadModal({ onClose, onSave, instructores }: { onClose: () => void; o
     const ok = await subirVideoAStream(prep.uploadURL, file);
     setSubiendo(false);
     if (!ok) {
-      setAviso('No se pudo subir el vídeo a Cloudflare. Inténtalo de nuevo.');
+      setAviso('No se pudo subir el vídeo a Cloudflare. Intentalo de nuevo.');
       return;
     }
     onSave(form, prep.uid);
@@ -150,7 +150,7 @@ function UploadModal({ onClose, onSave, instructores }: { onClose: () => void; o
             <textarea id={`${uid}-2`}
               value={form.descripcion}
               onChange={e => setForm(f => ({ ...f, descripcion: e.target.value }))}
-              placeholder="Describe el contenido del vídeo..."
+              placeholder="Describí el contenido del vídeo..."
               rows={3}
               className="w-full px-3 py-2 rounded-lg border border-border text-[13px] placeholder:text-muted-foreground text-foreground outline-none focus:border-foreground transition-colors resize-none"
             />
@@ -170,9 +170,9 @@ function UploadModal({ onClose, onSave, instructores }: { onClose: () => void; o
               className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-border text-[13px] text-muted-foreground hover:border-foreground hover:text-foreground transition-colors"
             >
               <Upload size={14} />
-              <span className="truncate">{file ? file.name : 'Seleccionar fichero de vídeo (opcional)'}</span>
+              <span className="truncate">{file ? file.name : 'Seleccionar archivo de vídeo (opcional)'}</span>
             </button>
-            <p className="text-[11px] text-muted-foreground mt-1">Si no subes fichero, se guarda solo la ficha del vídeo.</p>
+            <p className="text-[11px] text-muted-foreground mt-1">Si no subís archivo, se guarda solo la ficha del vídeo.</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -292,7 +292,7 @@ function VideoCard({
           {/* Play button — solo reproduce si el vídeo está alojado (streamUid) */}
           <button
             onClick={() => tieneVideo && setReproduciendo(true)}
-            title={tieneVideo ? 'Reproducir' : 'Este vídeo aún no tiene fichero subido'}
+            title={tieneVideo ? 'Reproducir' : 'Este vídeo aún no tiene archivo subido'}
             className={cn(
               'w-12 h-12 rounded-full flex items-center justify-center shadow transition-colors',
               tieneVideo ? 'bg-card/80 hover:bg-card cursor-pointer' : 'bg-card/50 cursor-not-allowed',

@@ -18,7 +18,7 @@
 
 /** Traducción por código. Las claves son los `raise exception` de la RPC. */
 export const MENSAJE_RESERVA_RPC: Record<string, string> = {
-  YA_RESERVADA: 'Ya está apuntada a esta clase.',
+  YA_RESERVADA: 'Ya está anotada a esta clase.',
   CONFLICTO_HORARIO: 'Ya tiene otra clase o cita a esa misma hora.',
   AFORO_LLENO_SIN_ESPERA: 'La clase está llena y este tipo de clase no admite lista de espera.',
   LIMITE_SEMANAL: 'Ha alcanzado el máximo de clases por semana de su plan.',
@@ -27,22 +27,22 @@ export const MENSAJE_RESERVA_RPC: Record<string, string> = {
   // la otra.
   LIMITE_SEMANAL_ACTIVIDAD: 'Ha alcanzado el máximo semanal de esa actividad. Puede que aún le queden clases de otra.',
   MAX_POR_DIA: 'La alumna ya ha alcanzado el máximo de clases por día de este estudio.',
-  NECESITA_AUTORIZACION: 'Esta clase es solo para clientes autorizados. Autorízala en su ficha y vuelve a apuntarla.',
-  RESERVA_BLOQUEADA_IMPAGO: 'Tiene un recibo sin cobrar. Márcalo como cobrado desde Cobros y vuelve a apuntarla.',
+  NECESITA_AUTORIZACION: 'Esta clase es solo para clientes autorizados. Autorizala en su ficha y volvé a anotarla.',
+  RESERVA_BLOQUEADA_IMPAGO: 'Tiene un recibo sin cobrar. Marcalo como cobrado desde Cobros y volvé a anotarla.',
   // RES-4: Verificación de entitlement ahora atómica dentro del lock.
   // Si la socia no tiene plan/bono activo, la RPC rechaza dentro de la
   // transacción en lugar de en TypeScript.
-  SIN_ENTITLEMENT: 'No tiene un plan o bono activo que incluya esta clase. Vende un plan y vuelve a apuntarla.',
-  ESTUDIO_CERRADO: 'El estudio está cerrado ese día. Quita el cierre desde Configuración → Horario si de verdad abrís.',
-  SPOT_OCUPADO: 'Ese sitio lo acaba de coger otra persona.',
+  SIN_ENTITLEMENT: 'No tiene un plan o bono activo que incluya esta clase. Vendé un plan y volvé a anotarla.',
+  ESTUDIO_CERRADO: 'El estudio está cerrado ese día. Quitá el cierre desde Configuración → Horario si de verdad abrís.',
+  SPOT_OCUPADO: 'Ese sitio lo acaba de tomar otra persona.',
   SPOT_NO_DISPONIBLE: 'Ese sitio no está disponible.',
   SPOT_NO_PERTENECE_A_LA_SALA: 'Ese sitio no es de esta sala.',
-  SESION_NO_ENCONTRADA: 'Esa clase ya no existe. Recarga el calendario.',
+  SESION_NO_ENCONTRADA: 'Esa clase ya no existe. Recargá el calendario.',
   // Los tres de abajo son fallos de programa o de sesión, no del mostrador: no
   // se le cuenta el detalle interno, pero tampoco se le enseña el código.
-  NO_AUTORIZADO: 'No tienes permiso para apuntar a nadie en esta clase.',
-  STUDIO_MISMATCH: 'Esa clase no es de este estudio. Recarga la página.',
-  SOCIO_NO_PERTENECE_AL_STUDIO: 'Ese cliente no es de este estudio. Recarga la página.',
+  NO_AUTORIZADO: 'No tenés permiso para anotar a nadie en esta clase.',
+  STUDIO_MISMATCH: 'Esa clase no es de este estudio. Recargá la página.',
+  SOCIO_NO_PERTENECE_AL_STUDIO: 'Ese cliente no es de este estudio. Recargá la página.',
 };
 
 /**

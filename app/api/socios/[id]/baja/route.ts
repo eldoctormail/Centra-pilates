@@ -43,7 +43,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para dar de baja a un cliente.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para dar de baja a un cliente.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'socios-baja', { max: 30, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
@@ -53,11 +53,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const cancelarReservas = body?.cancelarReservas === true;
   // El motivo es obligatorio y se comprueba ANTES de tocar nada.
   if (!esMotivoBaja(body?.motivo)) {
-    return NextResponse.json({ error: 'Elige por qué se da de baja.' }, { status: 400 });
+    return NextResponse.json({ error: 'Elegí por qué se da de baja.' }, { status: 400 });
   }
   const motivo = body.motivo;
   if (cancelarReservas && !puedeGestionarCalendario(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para cancelar sus reservas.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para cancelar sus reservas.' }, { status: 403 });
   }
 
   const admin = getSupabaseAdmin();
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       .select('id, nombre, apellidos')
       .eq('id', socioId).eq('studio_id', sesion.studioId).is('borrado_en', null)
       .maybeSingle();
-    if (errSocia) return errorInterno('socios:baja:leer', errSocia, 'No se ha podido leer la ficha. Vuelve a intentarlo.');
+    if (errSocia) return errorInterno('socios:baja:leer', errSocia, 'No se ha podido leer la ficha. Volvé a intentarlo.');
     if (!socia) return NextResponse.json({ error: 'No se encuentra este cliente.' }, { status: 404 });
 
     const [cuotasRes, plazasRes] = await Promise.all([
@@ -121,7 +121,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     for (const plazaId of plan.plazas) {
       const r = await cambiarEstadoPlazaFijaStaff(admin, { studioId: sesion.studioId, plazaId, estado: 'BAJA' });
       if ('error' in r) {
-        return errorInterno('socios:baja:plaza-fija', new Error(r.error), 'No se ha podido quitar su clase fija. No se ha dado de baja; vuelve a intentarlo.');
+        return errorInterno('socios:baja:plaza-fija', new Error(r.error), 'No se ha podido quitar su clase fija. No se ha dado de baja; volvé a intentarlo.');
       }
       reservasDePlazaRetiradas.push(...r.canceladas);
     }
@@ -165,7 +165,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         ? await admin.from('bajas_clienta').update(baja)
           .eq('studio_id', sesion.studioId).eq('socio_id', socioId).is('alta_en', null)
         : { error: errMotivo };
-      if (errActualizar) return errorInterno('socios:baja:motivo', errActualizar, 'Se ha parado su cuota pero no se ha podido guardar el motivo. No se ha dado de baja: vuelve a intentarlo.');
+      if (errActualizar) return errorInterno('socios:baja:motivo', errActualizar, 'Se ha parado su cuota pero no se ha podido guardar el motivo. No se ha dado de baja: volvé a intentarlo.');
     }
 
     // 5) La marca.
@@ -173,7 +173,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       .update({ activo: false })
       .eq('id', socioId).eq('studio_id', sesion.studioId).is('borrado_en', null)
       .select('id');
-    if (errMarca) return errorInterno('socios:baja:marca', errMarca, 'Se ha parado su cuota pero no se ha podido marcar de baja. Vuelve a intentarlo.');
+    if (errMarca) return errorInterno('socios:baja:marca', errMarca, 'Se ha parado su cuota pero no se ha podido marcar de baja. Volvé a intentarlo.');
     if (!marcada || marcada.length === 0) return NextResponse.json({ error: 'No se encuentra este cliente.' }, { status: 404 });
 
     await registrar(admin, sesion, socioId, `${sesion.nombre} dio de baja a ${nombreDe(socia)}`);
@@ -189,7 +189,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     };
     return NextResponse.json(respuesta);
   } catch (e) {
-    return errorInterno('socios:baja', e, 'No se ha podido dar de baja. Vuelve a intentarlo.');
+    return errorInterno('socios:baja', e, 'No se ha podido dar de baja. Volvé a intentarlo.');
   }
 }
 
@@ -197,7 +197,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para dar de alta a un cliente.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para dar de alta a un cliente.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'socios-baja', { max: 30, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
@@ -211,7 +211,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
       .update({ activo: true })
       .eq('id', socioId).eq('studio_id', sesion.studioId).is('borrado_en', null)
       .select('id, nombre, apellidos');
-    if (error) return errorInterno('socios:alta', error, 'No se ha podido dar de alta. Vuelve a intentarlo.');
+    if (error) return errorInterno('socios:alta', error, 'No se ha podido dar de alta. Volvé a intentarlo.');
     const socia = data?.[0];
     if (!socia) return NextResponse.json({ error: 'No se encuentra este cliente.' }, { status: 404 });
 
@@ -232,7 +232,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     await registrar(admin, sesion, socioId, `${sesion.nombre} volvió a dar de alta a ${nombreDe(socia)}`);
     return NextResponse.json({ ok: true, cuotasSinRenovar: (sinRenovar ?? []).length });
   } catch (e) {
-    return errorInterno('socios:alta', e, 'No se ha podido dar de alta. Vuelve a intentarlo.');
+    return errorInterno('socios:alta', e, 'No se ha podido dar de alta. Volvé a intentarlo.');
   }
 }
 

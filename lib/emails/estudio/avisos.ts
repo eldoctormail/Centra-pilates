@@ -62,7 +62,7 @@ export function correoCambioClase(p: PropsCambioClase): string {
     detalle: { titulo: p.claseNombre, filas },
     conPortada: false,
     acento: ACENTO.aviso,
-    nota: 'No tienes que hacer nada: tu lugar sigue reservado. Si no te viene bien, puedes cancelar desde tu app.',
+    nota: 'No tenés que hacer nada: tu lugar sigue reservado. Si no te viene bien, podés cancelar desde tu app.',
   });
 }
 
@@ -108,7 +108,7 @@ export function correoAvisoSustitucion(p: PropsAvisoSustitucion): string {
         ...comun,
         preheader: `${p.claseNombre} la dará ${p.aviso.sustituta}`,
         titular: 'Tu clase sigue en pie',
-        parrafos: [`Hola ${p.toName}, tu clase del ${p.cuando} sigue en pie. La dará ${p.aviso.sustituta}. No tienes que hacer nada.`],
+        parrafos: [`Hola ${p.toName}, tu clase del ${p.cuando} sigue en pie. La dará ${p.aviso.sustituta}. No tenés que hacer nada.`],
       });
     case 'reprogramada':
       return correoEstudio({
@@ -120,7 +120,7 @@ export function correoAvisoSustitucion(p: PropsAvisoSustitucion): string {
           { label: 'Antes', value: p.cuando, tachado: true },
           { label: 'Ahora', value: p.aviso.cuandoNuevo },
         ] },
-        parrafos: [`Hola ${p.toName}, tu clase cambia de horario. Tu lugar se mantiene — si el nuevo horario no te viene bien, puedes cancelarla desde tu app como siempre.`],
+        parrafos: [`Hola ${p.toName}, tu clase cambia de horario. Tu lugar se mantiene — si el nuevo horario no te viene bien, podés cancelarla desde tu app como siempre.`],
       });
     case 'cancelada':
       return correoEstudio({
@@ -145,7 +145,7 @@ export interface PropsConfirmacion {
   url?: string;
 }
 
-const NOTA_CORTE = 'Si no confirmas, liberaremos tu lugar para que otra persona pueda venir.';
+const NOTA_CORTE = 'Si no confirmás, liberaremos tu lugar para que otra persona pueda venir.';
 
 function confirmacion(p: PropsConfirmacion, titular: string, preheader: string, parrafo: string): string {
   return correoEstudio({
@@ -163,15 +163,15 @@ function confirmacion(p: PropsConfirmacion, titular: string, preheader: string, 
 export function correoPedirConfirmacion(p: PropsConfirmacion): string {
   // Un solo botón, sin vueltas: lo validado en las entrevistas del módulo es
   // que sea un toque, no un formulario.
-  return confirmacion(p, '¿Sigues viniendo a tu clase?', `Confírmanos tu clase de ${p.claseNombre}`,
-    '¿sigues viniendo a tu clase? Confírmanoslo en un toque.');
+  return confirmacion(p, '¿Seguís viniendo a tu clase?', `Confirmanos tu clase de ${p.claseNombre}`,
+    '¿seguís viniendo a tu clase? Confirmánoslo en un toque.');
 }
 
 export function correoRecordatorioConfirmacion(p: PropsConfirmacion): string {
   // Reconoce que ya se avisó antes: repetir el mensaje como si fuera la primera
   // vez es lo que hace que el segundo correo se ignore igual que el primero.
-  return confirmacion(p, '¿Nos falta tu confirmación?', `Todavía no hemos sabido de ti para ${p.claseNombre}`,
-    'te escribimos ayer y todavía no hemos sabido de ti — por si se te pasó. ¿Sigues viniendo?');
+  return confirmacion(p, '¿Nos falta tu confirmación?', `Todavía no hemos sabido de vos para ${p.claseNombre}`,
+    'te escribimos ayer y todavía no hemos sabido de vos — por si se te pasó. ¿Seguís viniendo?');
 }
 
 export function correoPlazaLiberadaSinConfirmar(p: PropsConfirmacion): string {

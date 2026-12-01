@@ -38,7 +38,7 @@ test('el contacto a una sustituta y su recordatorio no dicen lo mismo', () => {
   const base = { toName: 'Marta', estudioNombre: 'Casa Pilates', claseNombre: 'Reformer', cuando: 'lunes · 18:00', url: URL };
   const primero = correoContactoSustituta(base);
   const segundo = correoContactoSustituta({ ...base, recordatorio: true });
-  assert.match(primero, /has salido como la mejor opción/);
+  assert.match(primero, /saliste como la mejor opción/);
   assert.match(segundo, /aún no tenemos tu respuesta/);
   assert.notEqual(primero, segundo);
 });
@@ -49,7 +49,7 @@ test('una baja recién avisada no se pinta como alarma; una clase sin cubrir sí
   const agotada = correoAlertaPropietaria({ ...base, tipo: 'agotada', nNetwork: 2 });
   const sinCubrir = correoAlertaPropietaria({ ...base, tipo: 'sin_sustituta' });
   assert.ok(!conReglaAlerta(baja), 'si todo pinta urgente, nada lo parece');
-  assert.match(baja, /no tienes que hacer nada ahora mismo/);
+  assert.match(baja, /no tenés que hacer nada ahora mismo/);
   assert.ok(conReglaAlerta(agotada));
   assert.ok(conReglaAlerta(sinCubrir));
 });
@@ -75,7 +75,7 @@ test('el cierre para la gestoría lleva cifras con dos decimales y filtra el tri
   assert.ok(!html.includes('>T2<') && !html.includes('>T3<'), 'un envío trimestral no repite en agenda lo que ya dicen las cifras');
   assert.match(html, /10\.000,00 €/);
   assert.match(html, /font-size:17px;[^"]*white-space:nowrap;">10\.000,00 €/, 'la cifra larga baja de cuerpo y no se parte');
-  assert.match(html, /3 ingreso\(s\) añadido\(s\) a mano/);
+  assert.match(html, /3 ingreso\(s\) agregado\(s\) a mano/);
   assert.match(html, /no sustituye la presentación de impuestos/);
 });
 

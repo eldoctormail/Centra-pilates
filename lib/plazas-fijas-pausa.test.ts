@@ -38,10 +38,10 @@ test('validarPausa', () => {
   assert.equal(validarPausa('2026-08-10', '2026-08-23', HOY), null);
   // Cambiar una pausa que ya empezó: «desde» en el pasado vale.
   assert.equal(validarPausa('2026-08-01', '2026-08-10', HOY), null);
-  assert.equal(validarPausa('', '2026-08-23', HOY), 'Elige las dos fechas de la pausa.');
-  assert.equal(validarPausa('2026-02-30', '2026-03-02', '2026-01-01'), 'Elige las dos fechas de la pausa.');
+  assert.equal(validarPausa('', '2026-08-23', HOY), 'Elegí las dos fechas de la pausa.');
+  assert.equal(validarPausa('2026-02-30', '2026-03-02', '2026-01-01'), 'Elegí las dos fechas de la pausa.');
   assert.equal(validarPausa('2026-08-23', '2026-08-10', HOY), '«Hasta» no puede ser anterior a «Desde».');
-  assert.equal(validarPausa('2026-07-01', '2026-08-04', HOY), 'Esa pausa ya habría terminado: elige fechas de hoy en adelante.');
+  assert.equal(validarPausa('2026-07-01', '2026-08-04', HOY), 'Esa pausa ya habría terminado: elegí fechas de hoy en adelante.');
   assert.equal(validarPausa(HOY, '2027-08-05', HOY), null); // 366 días justos
   assert.match(validarPausa(HOY, '2027-08-06', HOY) ?? '', /no puede pasar de un año/);
   assert.match(validarPausa('2099-01-01', '2099-01-10', HOY) ?? '', /dentro de más de un año/);
@@ -55,7 +55,7 @@ test('textoTrasPausa cuenta lo que ha hecho el servidor', () => {
   );
   assert.equal(
     textoTrasPausa({ canceladas: 0, mantenidas: 0, fallidas: 1, creadas: 0 }, pausa),
-    'Clase fija en pausa del 10/08/2026 al 23/08/2026 · 1 no se pudo cancelar: revísala en el calendario',
+    'Clase fija en pausa del 10/08/2026 al 23/08/2026 · 1 no se pudo cancelar: revisala en el calendario',
   );
   assert.equal(
     textoTrasPausa({ canceladas: 1, mantenidas: 0, fallidas: 0, creadas: 0, sitioLibre: true }, pausa),

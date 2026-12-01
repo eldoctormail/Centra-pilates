@@ -23,16 +23,16 @@ test('un texto sin marcas es un solo nodo — lo guardado antes no cambia', () =
 });
 
 test('negrita, cursiva y enlace', () => {
-  assert.deepEqual(parsearTextoRico('Ven a **Pilates**', href), [
-    { tipo: 'texto', texto: 'Ven a ' },
+  assert.deepEqual(parsearTextoRico('Vení a **Pilates**', href), [
+    { tipo: 'texto', texto: 'Vení a ' },
     { tipo: 'negrita', texto: 'Pilates' },
   ]);
   assert.deepEqual(parsearTextoRico('Es *suave*', href), [
     { tipo: 'texto', texto: 'Es ' },
     { tipo: 'cursiva', texto: 'suave' },
   ]);
-  assert.deepEqual(parsearTextoRico('Mira [las clases](/clases) ya', href), [
-    { tipo: 'texto', texto: 'Mira ' },
+  assert.deepEqual(parsearTextoRico('Mirá [las clases](/clases) ya', href), [
+    { tipo: 'texto', texto: 'Mirá ' },
     { tipo: 'enlace', texto: 'las clases', href: '/clases' },
     { tipo: 'texto', texto: ' ya' },
   ]);
@@ -113,8 +113,8 @@ test('alternarMarca sin selección no toca nada', () => {
 });
 
 test('insertarEnlace deja seleccionado el DESTINO, que es lo que hay que cambiar', () => {
-  const r = insertarEnlace('Mira aquí', 5, 9);
-  assert.equal(r.texto, 'Mira [aquí](/clases)');
+  const r = insertarEnlace('Mirá acá', 5, 9);
+  assert.equal(r.texto, 'Mirá [acá](/clases)');
   assert.equal(r.texto.slice(r.desde, r.hasta), '/clases');
 });
 

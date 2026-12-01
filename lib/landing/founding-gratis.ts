@@ -56,7 +56,7 @@ export const GRATIS_CON_LIMITES = `Gratis ${LIMITES_GRATIS}`;
 export const precioFoundingPago = (): number => PLAN_INFO.BASE.precioMes;
 
 /** «si pasas de ahí, 29 €/mes»: lo que viene después del «gratis hasta…». */
-export const siPasas = (): string => `si pasas de ahí, ${precio(precioFoundingPago())}/mes`;
+export const siPasas = (): string => `si pasás de ahí, ${precio(precioFoundingPago())}/mes`;
 /**
  * Desde #2784 (20-oct-2026), el Founding Studio DE PAGO no incluye tres cosas: van
  * aparte como complementos (`ADDONS`). El gratis y la prueba siguen con todo, y

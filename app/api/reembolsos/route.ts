@@ -141,8 +141,8 @@ export async function POST(req: NextRequest) {
     // encontramos el cobro" cuando hay dos es lo peor que se puede responder
     // aquí: es justo el caso en el que hay que devolver dinero con urgencia.
     return NextResponse.json({
-      error: 'Este recibo tiene MÁS DE UN COBRO en Stripe, así que aquí no podemos elegir cuál devolver. '
-        + 'Ábrelos en Stripe y devuelve el que sobra: ' + duplicados.join(', ') + '. '
+      error: 'Este recibo tiene MÁS DE UN COBRO en Stripe, así que acá no podemos elegir cuál devolver. '
+        + 'Abrilos en Stripe y devuelve el que sobra: ' + duplicados.join(', ') + '. '
         + 'Centra detectará la devolución igual y te ofrecerá quitar el bono.',
       motivo: 'VARIOS_COBROS',
       paymentIntents: duplicados,
@@ -154,8 +154,8 @@ export async function POST(req: NextRequest) {
     // una compra web no dejaban rastro. No es un error del estudio y el mensaje
     // no debe sonar a fallo suyo.
     return NextResponse.json({
-      error: 'No encontramos el cobro de este recibo en Stripe, así que no se puede devolver desde aquí. '
-        + 'Búscalo en Stripe por el importe y la fecha y devuélvelo allí: Centra lo detectará igual y '
+      error: 'No encontramos el cobro de este recibo en Stripe, así que no se puede devolver desde acá. '
+        + 'Buscalo en Stripe por el importe y la fecha y devolvelo allí: Centra lo detectará igual y '
         + 'te ofrecerá quitar el bono.',
       motivo: 'SIN_RASTRO_STRIPE',
     }, { status: 409 });
@@ -255,7 +255,7 @@ export async function POST(req: NextRequest) {
     });
     return NextResponse.json({
       // El mensaje de Stripe es para el log, no para quien está en el mostrador.
-      error: 'No se pudo completar la devolución. Vuelve a intentarlo; si sigue fallando, hazla desde Stripe.',
+      error: 'No se pudo completar la devolución. Volvé a intentarlo; si sigue fallando, hacela desde Stripe.',
     }, { status: 502 });
   }
 }

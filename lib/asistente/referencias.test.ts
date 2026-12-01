@@ -43,7 +43,7 @@ test('un nombre que llevan varias se marca, pero no se ata a ninguna (PERSONA_n 
 
 test('ningún nombre de las fixtures llega a lo que va a Anthropic, ni correos ni teléfonos', () => {
   const t = tablaReferencias();
-  const r = marcarPersonasEnPregunta('Escríbele a lucia.f@example.com o al 612 345 678: Lucía Ferrándiz Olmo, Ana Quintero y Begoña Arrieta', PERSONAS, t);
+  const r = marcarPersonasEnPregunta('Escribile a lucia.f@example.com o al 612 345 678: Lucía Ferrándiz Olmo, Ana Quintero y Begoña Arrieta', PERSONAS, t);
   const enviado = JSON.stringify({ pregunta: r.texto, referencias: t.aJson() });
   for (const nombre of ['Lucía', 'Ferrándiz', 'Olmo', 'Quintero', 'Begoña', 'Arrieta', 'example.com', '612']) {
     assert.ok(!enviado.includes(nombre), `«${nombre}» se ha colado: ${enviado}`);

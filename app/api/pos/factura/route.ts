@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ factura: null, motivo: 'Esa venta no está cobrada, así que no tiene factura.' });
   }
   if (!venta.recibo_id) {
-    return NextResponse.json({ factura: null, motivo: 'Esa venta no llegó a generar recibo. Avisa a soporte.' });
+    return NextResponse.json({ factura: null, motivo: 'Esa venta no llegó a generar recibo. Avisá a soporte.' });
   }
 
   const { data: fila } = await admin.from('facturas')

@@ -70,17 +70,17 @@ const COMPLEMENTOS: AppDeTienda[] = LISTA_ADDONS.map((a): AppDeTienda => ({
 
 const INTEGRACIONES: AppDeTienda[] = ([
   { id: 'mercadopago', nombre: 'Mercado Pago', frase: 'Cobrá bonos, cuotas y clases online en tu propia cuenta de Mercado Pago.', categoria: 'cobros', pestana: 'mercadopago' },
-  { id: 'stripe', nombre: 'Stripe', frase: 'Cobra bonos y cuotas con tarjeta en tu propia cuenta: el dinero entra directo en ella.', categoria: 'cobros', pestana: 'stripe' },
-  { id: 'datafono', nombre: 'Datáfono', frase: 'Mandas el importe desde la Caja y la venta queda cobrada sola.', categoria: 'cobros', pestana: 'datafono' },
+  { id: 'stripe', nombre: 'Stripe', frase: 'Cobrá bonos y cuotas con tarjeta en tu propia cuenta: el dinero entra directo en ella.', categoria: 'cobros', pestana: 'stripe' },
+  { id: 'datafono', nombre: 'Datáfono', frase: 'Mandás el importe desde la Caja y la venta queda cobrada sola.', categoria: 'cobros', pestana: 'datafono' },
   // En Argentina los botones «WhatsApp» del panel abren tu propio WhatsApp con el mensaje escrito (wa.me) sin conectar
   // nada; conectar WhatsApp Business (API de Meta) es opcional (decisiones del 27-nov-2026). Ver WHATSAPP_CON_ENLACE.
   { id: 'whatsapp', nombre: 'WhatsApp', frase: esArgentina() ? 'Escribile desde tu WhatsApp con el mensaje escrito, o conectá Business para avisos solos.' : 'Recordatorios y avisos desde tu número de WhatsApp Business.', categoria: 'comunicacion', pestana: 'whatsapp' },
-  { id: 'google-calendar', nombre: 'Google Calendar', frase: 'Copia tus clases de las próximas semanas a tu calendario.', categoria: 'agenda', pestana: 'google-calendar' },
-  { id: 'zoom', nombre: 'Zoom', frase: 'Crea una reunión de Zoom para cada clase de los tipos marcados como online.', categoria: 'agenda', pestana: 'zoom' },
-  { id: 'kisi', nombre: 'Kisi', frase: 'Abre la puerta de tu estudio sola con cada check-in de tus clientes.', categoria: 'agenda', pestana: 'kisi' },
+  { id: 'google-calendar', nombre: 'Google Calendar', frase: 'Copiá tus clases de las próximas semanas a tu calendario.', categoria: 'agenda', pestana: 'google-calendar' },
+  { id: 'zoom', nombre: 'Zoom', frase: 'Creá una reunión de Zoom para cada clase de los tipos marcados como online.', categoria: 'agenda', pestana: 'zoom' },
+  { id: 'kisi', nombre: 'Kisi', frase: 'Abrí la puerta de tu estudio sola con cada check-in de tus clientes.', categoria: 'agenda', pestana: 'kisi' },
   { id: 'klaviyo', nombre: 'Klaviyo', frase: 'Lleva a Klaviyo los clientes que aceptaron recibir marketing.', categoria: 'marketing', pestana: 'klaviyo' },
   { id: 'mailchimp', nombre: 'Mailchimp', frase: 'Lleva a tu audiencia de Mailchimp los clientes que aceptaron recibir marketing.', categoria: 'marketing', pestana: 'mailchimp' },
-  { id: 'zapier', nombre: 'Zapier', frase: 'Conecta Centra con miles de apps. La conexión se autoriza desde Zapier.', categoria: 'automatizar', pestana: 'zapier' },
+  { id: 'zapier', nombre: 'Zapier', frase: 'Conectá Centra con miles de apps. La conexión se autoriza desde Zapier.', categoria: 'automatizar', pestana: 'zapier' },
 ] as const).map((i): AppDeTienda => ({ ...i, origen: 'integracion', precio: { tipo: 'incluida' }, href: hrefIntegracion(i.pestana) }));
 
 const PLATAFORMAS: AppDeTienda[] = ([
@@ -100,7 +100,7 @@ const PLATAFORMAS: AppDeTienda[] = ([
 const FUNCIONES: AppDeTienda[] = [
   {
     id: 'tarjeta-regalo', nombre: 'Tarjeta regalo',
-    frase: 'Vende tarjetas regalo desde tu página de reservas y gestiona el saldo desde Productos.',
+    frase: 'Vendé tarjetas regalo desde tu página de reservas y gestioná el saldo desde Productos.',
     categoria: 'cobros', origen: 'funcion', precio: { tipo: 'disponible' }, href: '/productos?tab=regalo',
   },
 ];
@@ -109,7 +109,7 @@ const FUNCIONES: AppDeTienda[] = [
 const PROXIMAMENTE: AppDeTienda[] = [
   {
     id: 'proximamente-datafono-banco', nombre: 'Datáfono de tu banco',
-    frase: 'Hoy cobras con el lector de Stripe; el del banco llega más adelante.',
+    frase: 'Hoy cobrás con el lector de Stripe; el del banco llega más adelante.',
     categoria: 'cobros',
   },
   {

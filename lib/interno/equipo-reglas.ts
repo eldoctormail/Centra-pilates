@@ -44,7 +44,7 @@ const no = (motivo: string): Veredicto => ({ ok: false, motivo });
 /** Regla 1. Se comprueba por `userId`, no por email: el email se puede cambiar. */
 export function puedeTocarA(actor: ActorInterno, objetivoUserId: string): Veredicto {
   if (actor.userId === objetivoUserId) {
-    return no('No puedes cambiar tu propio acceso. Que te lo cambie otra persona del equipo.');
+    return no('No podés cambiar tu propio acceso. Que te lo cambie otra persona del equipo.');
   }
   return OK;
 }
@@ -55,7 +55,7 @@ export function puedeConceder(actor: ActorInterno, permisos: readonly Permiso[])
 
   for (const p of permisos) {
     if (!tienePermiso(actor.permisos, p)) {
-      return no(`No puedes conceder "${p}" porque tú no lo tienes.`);
+      return no(`No podés conceder "${p}" porque vos no lo tenés.`);
     }
     if (PERMISOS_SOLO_CEO.includes(p) && !esCeo) {
       return no(`"${p}" no se delega: solo lo concede quien tiene acceso total.`);

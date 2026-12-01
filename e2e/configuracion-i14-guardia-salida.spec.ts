@@ -58,18 +58,18 @@ test.describe('I-14: los textos de tu app entran en la guardia de salida', () =>
   test('editar un texto sin guardar avisa al salir — antes su barra imitaba el aviso sin darlo', async ({ page }) => {
     await montar(page);
     await ir(page, 'configuracion?tab=marca#textos-de-tu-app');
-    await expect(page.getByRole('heading', { level: 2, name: 'Cómo te presentas', exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 2, name: 'Cómo te presentás', exact: true })).toBeVisible({ timeout: 30_000 });
 
     expect(await pideConfirmarAlSalir(page), 'sin tocar nada, no pregunta').toBe(false);
     await expect(barra(page)).toHaveCount(0);
 
     await page.getByLabel('Tu lema').fill('Cuerpo, mente, equilibrio');
-    await expect(barra(page)).toContainText('Cambios sin guardar en: Cómo te presentas');
+    await expect(barra(page)).toContainText('Cambios sin guardar en: Cómo te presentás');
     expect(await pideConfirmarAlSalir(page), 'con el lema sin guardar, sí pregunta').toBe(true);
 
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
     await expect(dialogoSalir(page)).toBeVisible();
-    await expect(dialogoSalir(page)).toContainText('Los cambios de «Cómo te presentas» se perderán.');
+    await expect(dialogoSalir(page)).toContainText('Los cambios de «Cómo te presentás» se perderán.');
     await dialogoSalir(page).getByRole('button', { name: 'Salir sin guardar' }).click();
     await expect(page).toHaveURL(/\?tab=marca$/);
     expect(await pideConfirmarAlSalir(page), 'lo descartado ya no pregunta').toBe(false);

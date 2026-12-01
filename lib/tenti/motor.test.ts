@@ -518,7 +518,7 @@ test('al destruirse mirando, suelta el turno: el siguiente no se queda esperando
   let maximo = 0;
   for (let j = 0; j < 12_000 / 16; j++) { correr(b, 16); maximo = Math.max(maximo, Math.abs(yaw(b))); }
   b.destruir();
-  assert.ok(maximo > 0.2, 'el turno se ha quedado cogido por un Tenti desmontado');
+  assert.ok(maximo > 0.2, 'el turno se ha quedado tomado por un Tenti desmontado');
 });
 
 test('a medio ritmo solo el ambiente: un estado, una emoción o el cursor van a ritmo completo', () => {

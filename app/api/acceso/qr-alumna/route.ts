@@ -21,7 +21,7 @@ import { regenerarQr } from '@/lib/acceso/qr-alumna-servidor';
 async function contexto(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { res: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) };
-  if (!puedeGestionarCalendario(sesion.rol)) return { res: NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 }) };
+  if (!puedeGestionarCalendario(sesion.rol)) return { res: NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 }) };
   const admin = getSupabaseAdmin();
   if (!admin) return { res: errorInterno('acceso/qr-alumna', new Error('sin service-role'), 'No hemos podido completar la acción.') };
   return { sesion, admin };

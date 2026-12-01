@@ -24,7 +24,7 @@ test('I-5: conciliarReembolsos está definido, registrado y usa {stripeAccount} 
   assert.ok(fuente.includes("cron: '0 */2 * * *'"), 'cadencia debe ser cada 2 horas');
   // El bug original #1: llamaba a Stripe sin `{stripeAccount}` — invisible
   // para los direct charges de Connect. Ahora tiene que iterar por estudio.
-  assert.ok(fuente.includes('stripeAccount: studio.stripe_account_id'), 'debe apuntar a la cuenta CONECTADA de cada estudio');
+  assert.ok(fuente.includes('stripeAccount: studio.stripe_account_id'), 'debe anotar a la cuenta CONECTADA de cada estudio');
   assert.ok(fuente.includes('procesarChargeRefunded'), 'debe aplicar el efecto real, no solo marcar "visto"');
   assert.ok(fuente.includes('procesarDisputeClosed'), 'debe aplicar el efecto real de una disputa perdida');
 });
@@ -131,7 +131,7 @@ function fakeAdmin(opts: { reciboYaDevuelto?: boolean; devolucionYaExistia?: boo
   return { admin: admin as never, updates, inserts };
 }
 
-test('un reembolso TOTAL: marca el recibo DEVUELTO y anota la devolución', async () => {
+test('un reembolso TOTAL: marcá el recibo DEVUELTO y anotá la devolución', async () => {
   const { admin, updates, inserts } = fakeAdmin();
   const r = await procesarChargeRefunded(admin, {
     studioId: 'studio-1', reciboId: 'rec-1', origenPi: 'tarjeta_recibo',

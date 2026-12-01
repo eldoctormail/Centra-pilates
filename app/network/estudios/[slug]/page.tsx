@@ -143,7 +143,7 @@ export default async function FichaEstudioPage({ params }: { params: Promise<{ s
             </div>
 
             <p className="mt-6 text-[15px] leading-[1.7] max-w-[640px]" style={{ color: '#4A5347' }}>
-              {estudio.descripcion ?? `${estudio.nombre} todavía no ha añadido una descripción de su estudio en Centra Network.`}
+              {estudio.descripcion ?? `${estudio.nombre} todavía no ha agregado una descripción de su estudio en Centra Network.`}
             </p>
 
             <Link

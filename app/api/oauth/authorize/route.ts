@@ -84,7 +84,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       error: 'access_denied',
       detalle: fueraPorRol.length > 0
-        ? 'Tu rol no puede dar ninguno de los permisos que pide esta app. Pídeselo a la propietaria del estudio.'
+        ? 'Tu rol no puede dar ninguno de los permisos que pide esta app. Pedíselo a la propietaria del estudio.'
         : 'Esta aplicación pide permisos que Centra no le deja pedir.',
     }, { status: 403 });
   }

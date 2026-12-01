@@ -48,7 +48,7 @@ export type ResultadoCancelar =
 export async function cancelarReserva(
   slug: string, studioId: string, reservaId: string, opts: { online?: boolean } = {},
 ): Promise<ResultadoCancelar> {
-  if (opts.online === false) return { ok: false, error: 'Sin conexión. Vuelve a intentarlo cuando tengas red.' };
+  if (opts.online === false) return { ok: false, error: 'Sin conexión. Volvé a intentarlo cuando tengas red.' };
 
   try {
     const auth = await portalAuthHeader();
@@ -59,7 +59,7 @@ export async function cancelarReserva(
     });
 
     if (res.status === 401) {
-      return { ok: false, error: 'Tu sesión ha caducado. Vuelve a entrar.', sesionCaducada: true };
+      return { ok: false, error: 'Tu sesión ha caducado. Volvé a entrar.', sesionCaducada: true };
     }
 
     const cuerpo = (await res.json().catch(() => null)) as
@@ -87,7 +87,7 @@ export async function cancelarReserva(
     // Se cayó la red a mitad. No sabemos si llegó a cancelarse, así que NO se
     // anuncia como cancelada: se pide reintentar y al recargar se verá la
     // verdad.
-    return { ok: false, error: 'No hemos podido cancelar. Comprueba tu conexión y vuelve a intentarlo.' };
+    return { ok: false, error: 'No hemos podido cancelar. Comprobá tu conexión y volvé a intentarlo.' };
   }
 }
 
@@ -109,7 +109,7 @@ export type ResultadoAceptarOferta =
 export async function aceptarOfertaEspera(
   slug: string, studioId: string, reservaId: string, opts: { online?: boolean } = {},
 ): Promise<ResultadoAceptarOferta> {
-  if (opts.online === false) return { ok: false, error: 'Sin conexión. Vuelve a intentarlo cuando tengas red.' };
+  if (opts.online === false) return { ok: false, error: 'Sin conexión. Volvé a intentarlo cuando tengas red.' };
 
   try {
     const auth = await portalAuthHeader();
@@ -120,7 +120,7 @@ export async function aceptarOfertaEspera(
     });
 
     if (res.status === 401) {
-      return { ok: false, error: 'Tu sesión ha caducado. Vuelve a entrar.', sesionCaducada: true };
+      return { ok: false, error: 'Tu sesión ha caducado. Volvé a entrar.', sesionCaducada: true };
     }
 
     const cuerpo = (await res.json().catch(() => null)) as { ok?: true; estado?: string; error?: string } | null;
@@ -133,6 +133,6 @@ export async function aceptarOfertaEspera(
   } catch {
     // Se cayó la red a mitad: no sabemos si llegó a confirmarse, así que no se
     // anuncia éxito. Al recargar se verá la verdad (mismo criterio que cancelar).
-    return { ok: false, error: 'No hemos podido aceptar el lugar. Comprueba tu conexión y vuelve a intentarlo.' };
+    return { ok: false, error: 'No hemos podido aceptar el lugar. Comprobá tu conexión y volvé a intentarlo.' };
   }
 }

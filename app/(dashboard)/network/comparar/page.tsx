@@ -55,7 +55,7 @@ export default function CompararPerfilesPage({ searchParams }: { searchParams: P
           <EmptyState
             compacto
             titulo="No hay perfiles que comparar."
-            descripcion="Vuelve al buscador y selecciona entre 2 y 3 profesionales."
+            descripcion="Volvé al buscador y seleccioná entre 2 y 3 profesionales."
           />
         </div>
       ) : (

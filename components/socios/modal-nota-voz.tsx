@@ -42,7 +42,7 @@ export function ModalNotaVoz({ socioId, nombreSocia, instructorId, sesionId, onC
       const r = await estructurarNotaIA({ texto: transcripcion, socioId, instructorId, sesionId });
       setResultado(r);
     } catch (err) {
-      setErrorAccion(err instanceof Error && err.message ? err.message : 'No se pudo procesar la nota. Inténtalo de nuevo.');
+      setErrorAccion(err instanceof Error && err.message ? err.message : 'No se pudo procesar la nota. Intentalo de nuevo.');
       Sentry.captureMessage('piloto-voz: fallo al estructurar nota', { tags: { motivo: 'estructurar-ia' } });
     } finally {
       setProcesando(false);
@@ -62,7 +62,7 @@ export function ModalNotaVoz({ socioId, nombreSocia, instructorId, sesionId, onC
       planProximaSesion: resultado.planProximaSesion,
       ejerciciosCasa: resultado.ejerciciosCasa,
     });
-    if (!res.ok) { setErrorAccion('No se ha podido guardar la nota. Inténtalo de nuevo.'); return; }
+    if (!res.ok) { setErrorAccion('No se ha podido guardar la nota. Intentalo de nuevo.'); return; }
     onClose();
     } finally { setGuardandoNota(false); }
   }
@@ -76,7 +76,7 @@ export function ModalNotaVoz({ socioId, nombreSocia, instructorId, sesionId, onC
 
         {!tieneConsentimiento ? (
           <p role="alert" className="text-sm text-muted-foreground">
-            Registra primero el consentimiento de salud de este cliente desde su ficha. Sin él no se pueden guardar notas de sesión.
+            Registrá primero el consentimiento de salud de este cliente desde su ficha. Sin él no se pueden guardar notas de sesión.
           </p>
         ) : !disponible ? (
           <p className="text-sm text-muted-foreground">
@@ -87,13 +87,13 @@ export function ModalNotaVoz({ socioId, nombreSocia, instructorId, sesionId, onC
             <div className="rounded-xl border border-border p-3 min-h-20 text-sm text-foreground bg-muted">
               {transcripcion || (
                 <span className="text-muted-foreground">
-                  {grabando ? 'Escuchando…' : 'Pulsa grabar y cuenta cómo fue la sesión.'}
+                  {grabando ? 'Escuchando…' : 'Tocá grabar y contá cómo fue la sesión.'}
                 </span>
               )}
             </div>
             {error && (
               <p className="text-xs text-destructive">
-                No se ha podido grabar ({error}). Prueba de nuevo o usa el teclado.
+                No se ha podido grabar ({error}). Probá de nuevo o usá el teclado.
               </p>
             )}
             <div className="flex gap-2">

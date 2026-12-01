@@ -12,15 +12,15 @@ import { CierreCta, Entradilla, FeatureFaq, Limite, Seccion, Tabla } from '@/com
 const FAQ = [
   {
     q: '¿Las facturas salen solas?',
-    a: 'No: se emiten desde el recibo cobrado, con un botón. Eliges la condición frente al IVA de la alumna y Centra le pide el CAE a ARCA. La pantalla solo dice «emitida» cuando ARCA devolvió el CAE.',
+    a: 'No: se emiten desde el recibo cobrado, con un botón. Elegís la condición frente al IVA de la alumna y Centra le pide el CAE a ARCA. La pantalla solo dice «emitida» cuando ARCA devolvió el CAE.',
   },
   {
     q: '¿Qué necesito para empezar?',
-    a: 'Tu CUIT, tu punto de venta de factura electrónica y tu certificado de ARCA. Centra te prepara el pedido de certificado (el CSR) desde el panel; lo subes en ARCA y pegas el certificado que te da.',
+    a: 'Tu CUIT, tu punto de venta de factura electrónica y tu certificado de ARCA. Centra te prepara el pedido de certificado (el CSR) desde el panel; lo subís en ARCA y pegas el certificado que te da.',
   },
   {
     q: '¿Qué factura emite, A, B o C?',
-    a: 'La que corresponde según tu condición y la de la alumna: si eres monotributista, factura C; si eres responsable inscripto, A o B según la alumna.',
+    a: 'La que corresponde según tu condición y la de la alumna: si sos monotributista, factura C; si sos responsable inscripto, A o B según la alumna.',
   },
   {
     q: '¿Puedo probar sin que valga?',
@@ -38,17 +38,17 @@ export function FacturacionArgentina({ path }: { path: string }) {
       path={path}
       busqueda="Factura electrónica de ARCA para estudios de Pilates y yoga"
       h1={<>Cada cobro, su factura de ARCA.</>}
-      intro={<>Desde el recibo cobrado emites la factura electrónica con su CAE, sin entrar a la web de ARCA. Con tu propio certificado y tu punto de venta.</>}
+      intro={<>Desde el recibo cobrado emitís la factura electrónica con su CAE, sin entrar a la web de ARCA. Con tu propio certificado y tu punto de venta.</>}
       chips={['Factura A, B o C', 'CAE y QR de ARCA', 'Entorno de prueba']}
     >
       <Seccion id="contexto" titulo="La factura, sin salir del panel">
         <Entradilla>
-          Cobrar en un sitio y facturar en otro es donde se pierden las horas: a fin de mes hay que cuadrar los dos. Aquí la
+          Cobrar en un sitio y facturar en otro es donde se pierden las horas: a fin de mes hay que cuadrar los dos. Acá la
           factura sale del mismo recibo que registra el{' '}
           <Link href="/funcionalidades/cobros-recurrentes">cobro</Link>.
         </Entradilla>
         <p>
-          Centra habla con ARCA por el servicio de factura electrónica (WSFEv1): pide el último número autorizado de tu
+          Centra habla con ARCA por el servicio de factura electrónica (WSFEv1): pedí el último número autorizado de tu
           punto de venta, toma el siguiente y solicita el CAE. Si ARCA no contesta, el comprobante queda pendiente y el
           siguiente intento lo resuelve con el mismo número, sin saltarse ninguno ni emitirlo dos veces.
         </p>
@@ -71,8 +71,8 @@ export function FacturacionArgentina({ path }: { path: string }) {
           ]}
         />
         <Limite titulo="Dónde está el límite, dicho claro">
-          Hoy la factura se emite a mano desde cada recibo cobrado, y las notas de crédito todavía no están: si devuelves un
-          pago, la nota de crédito la haces desde ARCA. Nada de esto es asesoramiento fiscal; el encaje con tu situación lo
+          Hoy la factura se emite a mano desde cada recibo cobrado, y las notas de crédito todavía no están: si devolvés un
+          pago, la nota de crédito la hacés desde ARCA. Nada de esto es asesoramiento fiscal; el encaje con tu situación lo
           confirma tu contador.
         </Limite>
       </Seccion>
@@ -83,7 +83,7 @@ export function FacturacionArgentina({ path }: { path: string }) {
 
       <CierreCta
         titulo="Factura sin cambiar de pantalla"
-        body="Conecta tu certificado de ARCA y emite la factura electrónica desde el mismo recibo que registra el cobro."
+        body="Conectá tu certificado de ARCA y emite la factura electrónica desde el mismo recibo que registra el cobro."
       />
     </FeatureShell>
   );

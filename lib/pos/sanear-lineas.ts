@@ -23,7 +23,7 @@ export function saneaLineas(bruto: unknown): { lineas: LineaVentaPeticion[] } | 
     if (tipo === 'LIBRE') {
       const nombre = String(l.nombre ?? '').trim();
       const precio = Number(l.precio);
-      if (!nombre) return { error: 'Pon un concepto al importe libre.' };
+      if (!nombre) return { error: 'Poné un concepto al importe libre.' };
       if (!Number.isFinite(precio) || precio < 0 || precio > IMPORTE_LIBRE_MAX) return { error: 'Ese importe libre no es válido: revisá que no sobre ningún cero.' };
       lineas.push({ tipo, cantidad, nombre: nombre.slice(0, 120), precio, referenciaId: null });
       continue;

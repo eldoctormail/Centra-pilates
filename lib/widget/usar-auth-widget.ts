@@ -114,7 +114,7 @@ export function useAuthWidget(slug: string, baseUrl: string, alResultadoTardio?:
           // Se recargó con la contraseña ya enviada y sin contestar: no hay con
           // qué repetirlo. Se cierra y se pide volver a pulsar.
           intento.ventana.close();
-          terminar({ error: 'Se ha recargado la ventana para entrar. Vuelve a pulsar «Entrar».' });
+          terminar({ error: 'Se ha recargado la ventana para entrar. Volvé a tocar «Entrar».' });
           return;
         }
         // Ya contestó (el correo salió): solo el email, para el código.
@@ -151,7 +151,7 @@ export function useAuthWidget(slug: string, baseUrl: string, alResultadoTardio?:
         access_token: resultado.access_token, refresh_token: resultado.refresh_token,
       });
       resolver?.(error
-        ? { error: mensajeSeguro(error.message, 'No se ha podido iniciar sesión. Inténtalo de nuevo en unos segundos.') }
+        ? { error: mensajeSeguro(error.message, 'No se ha podido iniciar sesión. Intentalo de nuevo en unos segundos.') }
         : { ok: true });
     }
     window.addEventListener('message', onMessage);

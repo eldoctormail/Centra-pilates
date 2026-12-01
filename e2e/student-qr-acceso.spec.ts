@@ -30,7 +30,7 @@ test.describe('Student PWA · QR de acceso', () => {
     // La cámara lee contraste: el QR va sobre blanco macizo.
     await expect(qr).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(page.getByText('¿Para qué sirve este QR?')).toBeVisible();
-    await expect(page.getByText('Tu QR permite al estudio comprobar rápidamente si tienes una clase reservada')).toBeVisible();
+    await expect(page.getByText('Tu QR permite al estudio comprobar rápidamente si tenés una clase reservada')).toBeVisible();
     expect(sinMockear()).toEqual([]);
   });
 
@@ -44,7 +44,7 @@ test.describe('Student PWA · QR de acceso', () => {
 
     const qr = page.getByTestId('qr-acceso');
     await expect(qr).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('Muéstralo al llegar al estudio')).toBeVisible();
+    await expect(page.getByText('Mostralo al llegar al estudio')).toBeVisible();
     expect(cuerpos.length).toBeGreaterThan(0);
     expect(JSON.parse(cuerpos[0])).toMatchObject({ slug: SLUG, regenerar: false });
     expect(pedidosPase).toHaveLength(0);

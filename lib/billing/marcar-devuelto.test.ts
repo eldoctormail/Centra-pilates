@@ -147,14 +147,14 @@ test('un cobro con algo ya devuelto no se da por devuelto por el banco', async (
   assert.equal(m.updates.length, 0);
 });
 
-test('`desde`: si el recibo ya no está como lo vio quien pulsó, no se toca', async () => {
+test('`desde`: si el recibo ya no está como lo vio quien tocó, no se toca', async () => {
   const m = montar({ recibo: { estado: 'COBRADO', metodo_cobro: 'TARJETA' } });
   const r = await marcarReciboDevuelto(m.admin, { ...P, desde: 'PENDIENTE' }, m.seguir);
   assert.deepEqual(r, { ok: false, http: 409, error: TEXTO_RECIBO_CAMBIADO });
   assert.equal(m.updates.length, 0);
 });
 
-test('`desde` sobre uno que ya está DEVUELTO: si quien pulsó lo veía cobrado, no se le dice que sí', async () => {
+test('`desde` sobre uno que ya está DEVUELTO: si quien tocó lo veía cobrado, no se le dice que sí', async () => {
   // Otra pestaña acaba de registrar «Le he devuelto el dinero»: contestar «hecho»
   // haría pintar una deuda que no existe.
   const m = montar({ recibo: { estado: 'DEVUELTO', fecha_devolucion: '2026-09-10', importe_devuelto: 45 } });
@@ -166,7 +166,7 @@ test('`desde` sobre uno que ya está DEVUELTO: si quien pulsó lo veía cobrado,
 test('una venta de la caja no se marca devuelta desde Cobros: se devuelve desde la caja', async () => {
   const m = montar({ recibo: { estado: 'COBRADO', metodo_cobro: 'TARJETA' }, venta: true });
   const r = await marcarReciboDevuelto(m.admin, P, m.seguir);
-  assert.deepEqual(r, { ok: false, http: 409, error: 'Este cobro es una venta de la caja: devuélvela desde la caja.' });
+  assert.deepEqual(r, { ok: false, http: 409, error: 'Este cobro es una venta de la caja: devolvela desde la caja.' });
   assert.equal(m.updates.length + m.seguidos.length, 0);
 });
 
@@ -413,7 +413,7 @@ function montarReintento(o: {
 const DEVUELTO_POR_EL_BANCO = { estado: 'DEVUELTO', importe: 45, importe_devuelto: 0, reembolso_stripe_id: null, reembolso_solicitado_en: null, socio_id: 'soc-1', intentos_reintento: 1, concepto: 'Mensual' };
 const PR = { studioId: 'studio-1', reciboId: 'rec-1', actor: ACTOR };
 
-test('reintentar por el banco: vuelve a PENDIENTE para la próxima remesa, con compare-and-set y su entrada en el libro', async () => {
+test('reintentar por el banco: volvé a PENDIENTE para la próxima remesa, con compare-and-set y su entrada en el libro', async () => {
   const m = montarReintento({ recibo: DEVUELTO_POR_EL_BANCO, mandatos: [{ id: 'm-1' }] });
   const r = await reintentarPorElBanco(m.admin, PR, m.registrar);
   assert.deepEqual(r, { ok: true, intentosReintento: 2 });

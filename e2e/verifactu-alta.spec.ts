@@ -108,7 +108,7 @@ test('autónoma: confirma sus datos con un clic y solo pega el código de la AEA
   await enviar.click();
 
   await expect(page.getByRole('heading', { name: 'Comprobando tu autorización' })).toBeVisible();
-  await expect(page.getByText('no tienes que hacer nada más')).toBeVisible();
+  await expect(page.getByText('no tenés que hacer nada más')).toBeVisible();
   expect(posts).toHaveLength(2);
   expect(posts[1]).toMatchObject({
     accion: 'autorizar', csv: 'ABCD1234EFGH5678', tramite: 'IZ860', aceptaMandato: true, mandatoVersion: '2026-09-30.2',

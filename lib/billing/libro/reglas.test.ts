@@ -158,7 +158,7 @@ test('una disputa solo devuelve dinero si se PIERDE', () => {
   assert.equal(devolucionDeEvento('charge.dispute.created', { amount: 7900, status: 'needs_response', payment_intent: 'pi_1' }), null, 'una disputa abierta aún no se sabe quién gana');
 });
 
-test('sin PaymentIntent, sin importe o con otro evento no hay devolución que apuntar', () => {
+test('sin PaymentIntent, sin importe o con otro evento no hay devolución que anotar', () => {
   assert.equal(devolucionDeEvento('charge.refunded', { amount_refunded: 2900, payment_intent: null }), null);
   assert.equal(devolucionDeEvento('charge.refunded', { amount_refunded: 0, payment_intent: 'pi_1' }), null);
   assert.equal(devolucionDeEvento('invoice.paid', { amount_refunded: 2900, payment_intent: 'pi_1' }), null);

@@ -22,7 +22,7 @@ export function SeccionBusquedas() {
   if (error) return <p role="alert" className="text-sm text-destructive">{error}</p>;
   if (!datos) return <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 size={16} className="animate-spin" /> Cargando búsquedas…</div>;
   if (datos.sinTabla) return <p className="text-[13px] text-muted-foreground">Falta aplicar la migración de Academy: hasta entonces no se guardan búsquedas.</p>;
-  if (datos.terminos.length === 0) return <p className="text-[13.5px] text-muted-foreground">Todavía no hay búsquedas sin resultado. Cuando alguien busque algo que no se encuentre, aparecerá aquí.</p>;
+  if (datos.terminos.length === 0) return <p className="text-[13.5px] text-muted-foreground">Todavía no hay búsquedas sin resultado. Cuando alguien busque algo que no se encuentre, aparecerá acá.</p>;
 
   return (
     <div className="flex flex-col gap-3">

@@ -32,7 +32,7 @@ function reglaC1(socio: SnapshotEstudio['socios'][number], estado: ResultadoEsta
   const confianza = confianzaContactarLead({ leadMadurado, sinContactoReciente });
   if (!confianza) return null;
 
-  const motivoMotor = `${socio.nombre} se dio de alta hace ${diasAntiguedad} días y todavía no ha venido ni comprado nada. Un mensaje ahora, mientras aún se acuerda de ti, marca la diferencia.`;
+  const motivoMotor = `${socio.nombre} se dio de alta hace ${diasAntiguedad} días y todavía no ha venido ni comprado nada. Un mensaje ahora, mientras aún se acuerda de vos, marca la diferencia.`;
 
   return {
     especialista: 'CAPTACION',
@@ -70,10 +70,10 @@ function reglaC2(socio: SnapshotEstudio['socios'][number], estado: ResultadoEsta
   // estudios no pasan lista.
   const asistidas = idx.asistidasPorSocio.get(socio.id)?.length ?? 0;
   const motivoMotor = asistidas > 1
-    ? `${socio.nombre} vino a su clase de prueba hace ${diasAntiguedad} días y ya ha venido ${asistidas} veces, pero no ha cogido plan. Es el momento de proponérselo.`
+    ? `${socio.nombre} vino a su clase de prueba hace ${diasAntiguedad} días y ya ha venido ${asistidas} veces, pero no ha tomado plan. Es el momento de proponérselo.`
     : vino || asistidas === 1
-      ? `${socio.nombre} vino a su clase de prueba hace ${diasAntiguedad} días y aún no ha cogido plan. Es el momento de proponérselo.`
-      : `${socio.nombre} tenía su clase de prueba hace ${diasAntiguedad} días y aún no ha cogido plan. Un empujón amable antes de que se enfríe.`;
+      ? `${socio.nombre} vino a su clase de prueba hace ${diasAntiguedad} días y aún no ha tomado plan. Es el momento de proponérselo.`
+      : `${socio.nombre} tenía su clase de prueba hace ${diasAntiguedad} días y aún no ha tomado plan. Un empujón amable antes de que se enfríe.`;
 
   return {
     especialista: 'CAPTACION',
@@ -131,7 +131,7 @@ function reglaC3(s: SnapshotEstudio, now: Date): Candidata | null {
 
   const pctHabitual = Math.round(prior * 100);
   const pctReciente = Math.round(prediccion.probabilidad * 100);
-  const motivoMotor = `Normalmente ${pctHabitual}% de quienes empiezan a pagar en tu web terminan la reserva, pero en los últimos ${14} días ha bajado a ${pctReciente}% (${prediccion.base}). Algo en el paso de pago está frenando a gente que ya había decidido apuntarse — merece la pena revisarlo.`;
+  const motivoMotor = `Normalmente ${pctHabitual}% de quienes empiezan a pagar en tu web terminan la reserva, pero en los últimos ${14} días ha bajado a ${pctReciente}% (${prediccion.base}). Algo en el paso de pago está frenando a gente que ya había decidido anotarse — merece la pena revisarlo.`;
 
   return {
     especialista: 'CAPTACION',

@@ -35,7 +35,7 @@ test('diaMadrid acepta día suelto e instante', () => {
   assert.equal(diaMadrid('2026-10-16T22:30:00Z'), '2026-10-17');
 });
 
-test('un reto con inscripción solo se evalúa para quien se apuntó y no se dio de baja', () => {
+test('un reto con inscripción solo se evalúa para quien se anotó y no se dio de baja', () => {
   assert.equal(leCuentaElReto('INSCRIPCION', null), false);
   assert.equal(leCuentaElReto('INSCRIPCION', undefined), false);
   assert.equal(leCuentaElReto('INSCRIPCION', { creadaEn: '2026-10-18T10:00:00Z' }), true);
@@ -44,7 +44,7 @@ test('un reto con inscripción solo se evalúa para quien se apuntó y no se dio
   assert.equal(leCuentaElReto('ESTUDIO', null), true);
 });
 
-test('la ventana empieza al apuntarse, nunca antes del inicio ni después del fin', () => {
+test('la ventana empieza al anotarse, nunca antes del inicio ni después del fin', () => {
   const sin = ventanaDelReto(RETO);
   assert.equal(sin.desde.toISOString(), '2026-10-16T22:00:00.000Z'); // 00:00 de Madrid del 17
   assert.equal(sin.hasta.toISOString(), '2026-10-23T22:00:00.000Z'); // fin del día 23 en Madrid
@@ -119,7 +119,7 @@ test('una inscripción dada de baja y repetida conserva su fecha original', () =
   assert.equal(leCuentaElReto('INSCRIPCION', { creadaEn: '2026-10-18T10:00:00Z', bajaEn: null }), true);
 });
 
-test('apuntarse: solo a un reto activo, con inscripción y sin terminar', () => {
+test('anotarse: solo a un reto activo, con inscripción y sin terminar', () => {
   const ok = { ...RETO, activo: true, alcance: 'INSCRIPCION' as const };
   const ahora = new Date('2026-10-20T10:00:00Z');
   assert.deepEqual(puedeApuntarse(ok, ahora), { ok: true });

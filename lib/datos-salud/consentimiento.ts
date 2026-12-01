@@ -40,7 +40,7 @@ export interface RespuestaCambio {
 }
 
 export const MENSAJE_MENOR_CONSENTIMIENTO_PORTAL =
-  `Como tienes menos de ${EDAD_MINIMA_CONSENTIMIENTO_SALUD} años, esta autorización no la puedes dar tú desde la app: la gestiona el estudio con tu padre, madre o tutor legal.`;
+  `Como tenés menos de ${EDAD_MINIMA_CONSENTIMIENTO_SALUD} años, esta autorización no la podés dar vos desde la app: la gestiona el estudio con tu padre, madre o tutor legal.`;
 export const MENSAJE_FALTA_FECHA_NACIMIENTO =
   'Antes de autorizarlo necesitamos tu fecha de nacimiento.';
 
@@ -129,6 +129,6 @@ export function decidirFirmantePanel(
   if (porEdad === 'PUEDE' || declarado === 'SOCIA') return { ok: true, firmante: 'SOCIA' };
   return {
     ok: false, status: 400, codigo: 'FALTA_FIRMANTE',
-    error: 'No consta su fecha de nacimiento: indica si autoriza el propio cliente o su tutor legal.',
+    error: 'No consta su fecha de nacimiento: indicá si autoriza el propio cliente o su tutor legal.',
   };
 }

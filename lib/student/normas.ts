@@ -20,8 +20,8 @@ export async function aceptarNormasComunidad(): Promise<ResultadoNormas> {
     });
     if (res.ok) return { ok: true };
     const cuerpo = await res.json().catch(() => null) as { error?: string } | null;
-    return { ok: false, error: mensajeSeguro(cuerpo?.error, 'No se han podido guardar. Inténtalo otra vez.') };
+    return { ok: false, error: mensajeSeguro(cuerpo?.error, 'No se han podido guardar. Intentalo otra vez.') };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }

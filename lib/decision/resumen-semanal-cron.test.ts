@@ -39,7 +39,7 @@ test('resumen-semanal: un choque de la reclamación (23505) no reenvía', () => 
 // ── Sin actividad no hay «semana tranquila» (tope diario de Resend: 100/día) ──
 const fuenteDb = readFileSync(join(import.meta.dirname, 'db.ts'), 'utf8');
 
-test('resumen-semanal: mira la actividad ANTES de reclamar la fila de dedup (un estudio vacío no la gasta)', () => {
+test('resumen-semanal: mirá la actividad ANTES de reclamar la fila de dedup (un estudio vacío no la gasta)', () => {
   const idxActividad = fuente.indexOf('dbSemanaTuvoActividad(studioId');
   const idxInsert = fuente.indexOf(".from('resumen_semanal_envios')");
   assert.ok(idxActividad > 0, 'no encuentro la comprobación de actividad en el barrido');

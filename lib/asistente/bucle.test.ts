@@ -76,13 +76,13 @@ const textoEmitido = (ev: EventoAsistente[]) => ev.filter((e): e is Extract<Even
 test('pregunta → herramienta → respuesta: resultados en UN mensaje, tarjeta al navegador y texto filtrado', async () => {
   const m = montar([
     { herramientas: [{ id: 'tu_1', name: 'contar_alumnas', input: {} }] },
-    { texto: 'Tienes 84 clientes activos y 6 de prueba.' },
+    { texto: 'Tenés 84 clientes activos y 6 de prueba.' },
   ]);
   const r = await ejecutarTurno(m.deps, m.entrada);
   assert.equal(r.motivo, 'OK');
   assert.equal(r.nLlamadas, 2);
   assert.deepEqual(r.herramientasUsadas, ['contar_alumnas']);
-  assert.equal(textoEmitido(m.eventos), 'Tienes 84 clientes activos y 6 de prueba.');
+  assert.equal(textoEmitido(m.eventos), 'Tenés 84 clientes activos y 6 de prueba.');
   assert.ok(m.eventos.some(e => e.t === 'bloque'));
   assert.ok(m.eventos.some(e => e.t === 'herramienta' && e.etiqueta === 'Mirando contar_alumnas…'));
   // Historial válido: pregunta, tool_use, tool_result, respuesta.
@@ -156,28 +156,28 @@ test('max_tokens con un tool_use a medias: no se ejecuta una entrada truncada', 
 test('una cifra inventada no llega a la pantalla, se avisa, y no se guarda para el turno siguiente', async () => {
   const m = montar([
     { herramientas: [{ id: 'tu_1', name: 'contar_alumnas', input: {} }] },
-    { texto: 'Tienes 84 activas. Son un 12 % más que en septiembre. Y 6 de prueba.' },
+    { texto: 'Tenés 84 activas. Son un 12 % más que en septiembre. Y 6 de prueba.' },
   ]);
   const r = await ejecutarTurno(m.deps, m.entrada);
-  assert.equal(textoEmitido(m.eventos), 'Tienes 84 activas. Y 6 de prueba.');
+  assert.equal(textoEmitido(m.eventos), 'Tenés 84 activas. Y 6 de prueba.');
   assert.ok(m.eventos.some(e => e.t === 'aviso' && e.codigo === 'CIFRA_SIN_RESPALDO'));
   assert.doesNotMatch(JSON.stringify(r.mensajesNuevos), /12 %/);
 });
 
-test('«Pulsa Confirmar» sin ninguna tarjeta: se avisa de que no hay nada que confirmar', async () => {
-  const m = montar([{ texto: 'Propongo una clase de Secret Burn Pilates el viernes a las 20:00. Pulsa Confirmar para crearla.' }]);
+test('«Tocá Confirmar» sin ninguna tarjeta: se avisa de que no hay nada que confirmar', async () => {
+  const m = montar([{ texto: 'Propongo una clase de Secret Burn Pilates el viernes a las 20:00. Tocá Confirmar para crearla.' }]);
   await ejecutarTurno(m.deps, m.entrada);
   assert.ok(m.eventos.some(e => e.t === 'aviso' && e.codigo === 'PROPUESTA_SIN_TARJETA'));
 });
 
 test('una respuesta normal no dispara el aviso de propuesta sin tarjeta', async () => {
-  const m = montar([{ texto: 'Tienes 84 clientes activos.' }]);
+  const m = montar([{ texto: 'Tenés 84 clientes activos.' }]);
   await ejecutarTurno(m.deps, m.entrada);
   assert.ok(!m.eventos.some(e => e.t === 'aviso' && e.codigo === 'PROPUESTA_SIN_TARJETA'));
 });
 
 test('sin herramientas y acabando en «?»: es una aclaración', async () => {
-  const m = montar([{ texto: '¿De qué mes quieres saberlo?' }]);
+  const m = montar([{ texto: '¿De qué mes querés saberlo?' }]);
   assert.equal((await ejecutarTurno(m.deps, m.entrada)).motivo, 'ACLARACION');
 });
 
@@ -225,15 +225,15 @@ test('conPuntoDeCache no toca el historial original', () => {
 });
 
 test('una cifra de una respuesta pasada (ya filtrada) está respaldada; una nueva sin respaldo, no', async () => {
-  const m = montar([{ texto: 'Como te decía, tienes 84 activas. Y además 97 en espera.' }]);
+  const m = montar([{ texto: 'Como te decía, tenés 84 activas. Y además 97 en espera.' }]);
   m.entrada.historial = [
     { role: 'user', content: [{ type: 'text', text: '¿Cuántas activas tengo?' }] },
-    { role: 'assistant', content: [{ type: 'text', text: 'Tienes 84 clientes activos.' }] },
+    { role: 'assistant', content: [{ type: 'text', text: 'Tenés 84 clientes activos.' }] },
   ];
   m.entrada.pregunta = '¿Y eso es mucho?';
   const r = await ejecutarTurno(m.deps, m.entrada);
   assert.equal(r.motivo, 'OK');
-  assert.equal(textoEmitido(m.eventos).trim(), 'Como te decía, tienes 84 activas.');
+  assert.equal(textoEmitido(m.eventos).trim(), 'Como te decía, tenés 84 activas.');
   assert.ok(m.eventos.some(e => e.t === 'aviso' && e.codigo === 'CIFRA_SIN_RESPALDO'));
 });
 
@@ -246,7 +246,7 @@ test('una sola propuesta por turno: la segunda proponer_* del mismo turno NO se 
       { id: 'l1', name: 'contar_alumnas', input: {} },
     ] },
     { herramientas: [{ id: 'p3', name: 'proponer_cita', input: {} }] },
-    { texto: 'Te propongo la sala; confirma.' },
+    { texto: 'Te propongo la sala; confirmá.' },
   ], async (nombre) => {
     ejecutadas.push(nombre);
     return nombre.startsWith('proponer_')
@@ -300,7 +300,7 @@ test('un corte de red sin status deja pista de qué fue (antes «ASISTENTE_ANTHR
 const fallo404 = () => { throw new Anthropic.NotFoundError(404, { type: 'error', error: { type: 'not_found_error', message: 'model: claude-haiku-5-5' } }, 'x', new Headers()); };
 
 test('modelo no encontrado (404): la misma vuelta se repite con Haiku 4.5, con SUS parámetros, y se avisa solo con códigos', async () => {
-  const m = montar([fallo404, { texto: 'Tienes muchos clientes activos.', usage: { input_tokens: 1_000_000, output_tokens: 0, cache_read_input_tokens: 0 } }]);
+  const m = montar([fallo404, { texto: 'Tenés muchos clientes activos.', usage: { input_tokens: 1_000_000, output_tokens: 0, cache_read_input_tokens: 0 } }]);
   const avisos: { c: string; d?: Record<string, unknown> }[] = [];
   m.deps.avisar = (c, _n, d) => { avisos.push({ c, d }); };
   const r = await ejecutarTurno(m.deps, m.entrada);
@@ -316,7 +316,7 @@ test('modelo no encontrado (404): la misma vuelta se repite con Haiku 4.5, con S
   // La llamada fallida no cuenta: 1 llamada contada, y su coste a precios de Haiku 4.5 (1 M de entrada = 1 $).
   assert.equal(r.nLlamadas, 1);
   assert.equal(r.costeUsd, 1);
-  assert.equal(textoEmitido(m.eventos), 'Tienes muchos clientes activos.');
+  assert.equal(textoEmitido(m.eventos), 'Tenés muchos clientes activos.');
   assert.equal(avisos.length, 1);
   assert.equal(avisos[0].c, 'ASISTENTE_MODELO_RESPALDO');
   assert.deepEqual(avisos[0].d, { status: 404, tipo: 'not_found_error', de: 'claude-haiku-5-5', a: 'claude-haiku-4-5' });
@@ -325,7 +325,7 @@ test('modelo no encontrado (404): la misma vuelta se repite con Haiku 4.5, con S
 });
 
 test('el respaldo es para el resto de la pregunta: las vueltas siguientes ya van con Haiku 4.5', async () => {
-  const m = montar([fallo404, { herramientas: [{ id: 't', name: 'contar_alumnas', input: {} }] }, { texto: 'Tienes 84 clientes activos.' }]);
+  const m = montar([fallo404, { herramientas: [{ id: 't', name: 'contar_alumnas', input: {} }] }, { texto: 'Tenés 84 clientes activos.' }]);
   const r = await ejecutarTurno(m.deps, m.entrada);
   assert.deepEqual(m.peticiones.map(p => p.model), ['claude-haiku-5-5', 'claude-haiku-4-5', 'claude-haiku-4-5']);
   assert.equal(r.nLlamadas, 2);
@@ -363,7 +363,7 @@ test('un 429, un 500, una caída de red o una clave mala NO cambian de modelo (l
 
 test('si el modelo ya había empezado a contestar, no se repite con otro (se duplicaría el texto)', async () => {
   const m = montar([() => {
-    const buena = respuesta({ texto: 'Tienes 84 ' });
+    const buena = respuesta({ texto: 'Tenés 84 ' });
     return {
       async *[Symbol.asyncIterator]() { for await (const e of buena) yield e; throw Anthropic.APIError.generate(529, undefined, 'x', new Headers()); },
       finalMessage: buena.finalMessage,
@@ -387,7 +387,7 @@ test('el coste de la pregunta suma el de cada llamada con la tarifa de SU prompt
   // Dos llamadas de 60.000 tokens de entrada: cada una paga la tarifa corriente (0,10 $/M); sumadas serían 120.000 (tarifa larga).
   const m = montar([
     { herramientas: [{ id: 't', name: 'contar_alumnas', input: {} }], usage: { input_tokens: 60_000, output_tokens: 0, cache_read_input_tokens: 0 } },
-    { texto: 'Tienes 84 clientes activos.', usage: { input_tokens: 60_000, output_tokens: 0, cache_read_input_tokens: 0 } },
+    { texto: 'Tenés 84 clientes activos.', usage: { input_tokens: 60_000, output_tokens: 0, cache_read_input_tokens: 0 } },
   ]);
   const r = await ejecutarTurno(m.deps, m.entrada);
   assert.equal(r.costeUsd, 0.012);

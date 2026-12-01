@@ -27,9 +27,9 @@ const plural = (n: number, uno: string, varios: string) => (n === 1 ? `1 ${uno}`
 export function fraseFestivo(f: FestivoConClases, hoy: string): string {
   const cuando = `El ${fechaDelFestivo(f.fecha, hoy)} (${f.nombre})`;
   const clases = plural(f.clases, 'clase', 'clases');
-  if (f.reservas === null) return `${cuando} tienes ${clases}.`;
-  if (f.reservas === 0) return `${cuando} tienes ${clases}, todavía sin reservas.`;
-  return `${cuando} tienes ${clases} y ${plural(f.reservas, 'reserva confirmada', 'reservas confirmadas')}.`;
+  if (f.reservas === null) return `${cuando} tenés ${clases}.`;
+  if (f.reservas === 0) return `${cuando} tenés ${clases}, todavía sin reservas.`;
+  return `${cuando} tenés ${clases} y ${plural(f.reservas, 'reserva confirmada', 'reservas confirmadas')}.`;
 }
 
 /** El motivo que se guarda en el cierre, para que en «Cierres» se lea qué era. */

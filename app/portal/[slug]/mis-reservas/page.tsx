@@ -103,7 +103,7 @@ export default function MisReservasPage() {
   // «+ Calendario»: en la app (iOS 17+), la hoja de iOS ya rellena; si no, el
   // .ics / Google de siempre (lib/student/calendario-dispositivo.ts).
   const alCal = (c: Clase, instructora?: string) => void alCalendario({ slug: estudio.slug, nombre: estudio.nombre, direccion: estudio.direccion }, c, instructora)
-    .then((r) => { if (r === 'añadida') toast('Añadida a tu calendario'); });
+    .then((r) => { if (r === 'agregada') toast('Agregada a tu calendario'); });
   const actualizar = useCallback(async () => {
     invalidarCatalogo(estudio.slug, { conservarVistas: true });
     await refrescar();
@@ -203,7 +203,7 @@ export default function MisReservasPage() {
       if (!vivo) return;
       const orden = tomarAccionPendiente(estudio.slug);
       if (!orden) return;
-      if (!frescos) { toast('No hemos podido comprobar esa clase. Revisa tu conexión y vuelve a intentarlo.', { variant: 'error' }); return; }
+      if (!frescos) { toast('No hemos podido comprobar esa clase. Revisá tu conexión y volvé a intentarlo.', { variant: 'error' }); return; }
       // La pantalla, con lo mismo que se ha leído (sale del catálogo recién traído: no pide otra vez).
       await refrescar();
       if (vivo) setOrdenAviso({ orden, reservas: frescos.reservas });
@@ -341,8 +341,8 @@ export default function MisReservasPage() {
             prox.length === 0 ? (
               <EmptyState
                 ilustracion="postura"
-                titulo="No tienes clases próximas"
-                cuerpo="Reserva tu siguiente sesión — puede que hoy queden lugares."
+                titulo="No tenés clases próximas"
+                cuerpo="Reservá tu siguiente sesión — puede que hoy queden lugares."
                 accion="Ver horario"
                 href={href('/reservar')}
               />
@@ -371,7 +371,7 @@ export default function MisReservasPage() {
                   enCurso={estaEnCurso(siguiente.c, ahoraMs)}
                   esFija={siguiente.r.estado !== 'en-espera' && esClaseFija(siguiente.r.id)}
                   puedeCancelar={online && avisoCancelacion(siguiente.c, estudio.politicaCancelacionHoras).puede}
-                  motivoNoCancelar={!online ? 'Necesitas conexión' : 'La clase ya ha empezado'}
+                  motivoNoCancelar={!online ? 'Necesitás conexión' : 'La clase ya ha empezado'}
                   onCalendario={() => alCal(siguiente.c, data.instructoras.find((x) => x.id === siguiente.c.instructoraId)?.nombre)}
                   onCancelar={() => setCancelId(siguiente.r.id)}
                 />
@@ -388,7 +388,7 @@ export default function MisReservasPage() {
                         enCurso={estaEnCurso(c, ahoraMs)}
                         esFija={r.estado !== 'en-espera' && esClaseFija(r.id)}
                         puedeCancelar={online && avisoCancelacion(c, estudio.politicaCancelacionHoras).puede}
-                        motivoNoCancelar={!online ? 'Necesitas conexión' : 'La clase ya ha empezado'}
+                        motivoNoCancelar={!online ? 'Necesitás conexión' : 'La clase ya ha empezado'}
                         onCancelar={() => setCancelId(r.id)}
                       />
                     ))}
@@ -404,7 +404,7 @@ export default function MisReservasPage() {
             )
           ) : (
             hist.length === 0 ? (
-              <EmptyState ilustracion="recibo" titulo="Aún no hay historial" cuerpo="Aquí verás las clases a las que has ido." />
+              <EmptyState ilustracion="recibo" titulo="Aún no hay historial" cuerpo="Acá verás las clases a las que fuiste." />
             ) : (
               hist.map(({ r, c }) => (
                 <Link
@@ -528,15 +528,15 @@ function TarjetaOferta({ r, c, instructora, online, aceptando, onAceptar, onSali
         <Badge tone="few">¡Lugar libre!</Badge>
       </div>
       <p style={{ margin: '6px 0 0', fontSize: 'var(--t-small)', fontWeight: 700, color: 'var(--warning-foreground)' }}>
-        Tienes hasta las {new Date(r.ofertaExpiraEn as string).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })} para aceptarla — si no, pasa a la siguiente de la lista.
+        Tenés hasta las {new Date(r.ofertaExpiraEn as string).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })} para aceptarla — si no, pasa a la siguiente de la lista.
       </p>
       <p style={{ margin: '6px 0 0', fontSize: 'var(--t-body)', fontWeight: 700 }}>{c.nombre}</p>
       <p className="t-meta" style={{ marginTop: 2 }}>{unirMeta(instructora, c.sala)}</p>
       <div style={{ display: 'flex', gap: 7, marginTop: 10, flexWrap: 'wrap' }}>
-        <button type="button" className="btn btn--primary btn--sm tap" style={{ height: 34 }} disabled={!online || aceptando} title={!online ? 'Necesitas conexión' : undefined} onClick={onAceptar}>
+        <button type="button" className="btn btn--primary btn--sm tap" style={{ height: 34 }} disabled={!online || aceptando} title={!online ? 'Necesitás conexión' : undefined} onClick={onAceptar}>
           {aceptando ? 'Aceptando…' : 'Aceptar lugar'}
         </button>
-        <button type="button" className="btn btn--light btn--sm tap" style={{ height: 34 }} disabled={!online || aceptando} title={!online ? 'Necesitas conexión' : undefined} onClick={onSalir}>
+        <button type="button" className="btn btn--light btn--sm tap" style={{ height: 34 }} disabled={!online || aceptando} title={!online ? 'Necesitás conexión' : undefined} onClick={onSalir}>
           Salir de la lista
         </button>
       </div>

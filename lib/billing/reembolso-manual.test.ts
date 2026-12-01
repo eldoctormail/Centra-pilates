@@ -112,7 +112,7 @@ test('efectos, en orden: la devolución (marca de este camino), la penalización
   assert.deepEqual(m.entradas[0].sesion, { userId: ACTOR.userId, rol: 'RECEPCION', studioId: 'studio-1' });
 });
 
-test('la caja: una transferencia no pasa por el cajón; sin caja abierta no se apunta; un 23505 es «ya apuntado»', async () => {
+test('la caja: una transferencia no pasa por el cajón; sin caja abierta no se apunta; un 23505 es «ya anotado»', async () => {
   const transferencia = montar({ recibo: COBRO, cajaAbierta: true });
   assert.equal((await reembolsarReciboAMano(transferencia.admin, { ...P, metodo: 'TRANSFERENCIA' }, transferencia.deps) as { caja: string }).caja, 'FUERA_DE_CAJA');
   assert.equal(transferencia.rpcs.length, 0);
@@ -125,7 +125,7 @@ test('la caja: una transferencia no pasa por el cajón; sin caja abierta no se a
   assert.deepEqual(r, { ok: true, yaEstaba: false, importe: 45, caja: 'NO_APUNTADA' }, 'el recibo ya dice la verdad: la caja no lo tumba');
 });
 
-test('lo que no se devuelve aquí: lo que entró por Stripe, una venta de la caja, lo no cobrado o con algo ya devuelto', async () => {
+test('lo que no se devuelve acá: lo que entró por Stripe, una venta de la caja, lo no cobrado o con algo ya devuelto', async () => {
   const casos: [string, Parameters<typeof montar>[0]][] = [
     ['por Stripe', { recibo: { ...COBRO, metodo_cobro: 'TARJETA', stripe_payment_intent_id: 'pi_1' } }],
     ['venta de la caja', { recibo: COBRO, venta: true }],
@@ -183,7 +183,7 @@ test('⚠️ ya devuelto por OTRO camino (Stripe, la caja): no se toca nada, y m
     const m = montar({ ...o, cajaAbierta: true });
     const r = await reembolsarReciboAMano(m.admin, P, m.deps);
     assert.deepEqual(r, { ok: true, yaEstaba: true, importe: 45, caja: 'FUERA_DE_CAJA' }, nombre);
-    assert.equal(m.updates.length + m.rpcs.length + m.llamadas.length + m.entradas.length, 0, `${nombre}: apuntar aquí una salida de caja sería inventarla`);
+    assert.equal(m.updates.length + m.rpcs.length + m.llamadas.length + m.entradas.length, 0, `${nombre}: anotar acá una salida de caja sería inventarla`);
   }
 });
 

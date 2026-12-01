@@ -37,7 +37,7 @@ export interface EncajeCandidata {
   respaldo: string | null;
 }
 
-const ETIQUETA = { ALTA: 'Suele aceptar', MEDIA: 'Responde a veces', BAJA: 'Rara vez acepta' } as const;
+const ETIQUETA = { ALTA: 'Suele aceptar', MEDIA: 'Respondé a veces', BAJA: 'Rara vez acepta' } as const;
 
 export function encajeDe(c: CandidataRanking): EncajeCandidata {
   const barra = Math.max(0, Math.min(100, Math.round(c.compatibilidad ?? 0)));

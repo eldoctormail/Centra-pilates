@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (!tienePermiso(res.admin.permisos, 'crm.update')) {
-      return Response.json({ error: 'No tienes permiso para ver leads' }, { status: 403 });
+      return Response.json({ error: 'No tenés permiso para ver leads' }, { status: 403 });
     }
 
     const { searchParams } = new URL(request.url);
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (!tienePermiso(res.admin.permisos, 'crm.update')) {
-      return Response.json({ error: 'No tienes permiso para crear leads' }, { status: 403 });
+      return Response.json({ error: 'No tenés permiso para crear leads' }, { status: 403 });
     }
 
     const body = await request.json();

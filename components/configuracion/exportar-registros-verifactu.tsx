@@ -49,7 +49,7 @@ export function ExportarRegistrosVerifactu() {
       }
       descargarBlob(await res.blob(), nombreDeDescarga(res, `registros-verifactu.${formato}`));
     } catch {
-      setError('No se han podido descargar tus registros. Revisa tu conexión y vuelve a intentarlo.');
+      setError('No se han podido descargar tus registros. Revisá tu conexión y volvé a intentarlo.');
     } finally {
       setBajando(null);
     }

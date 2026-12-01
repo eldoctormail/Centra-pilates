@@ -215,7 +215,7 @@ test.describe('Borrar una sala', () => {
     // Aviso claro con el motivo y qué hacer...
     await expect(page.getByText('No se puede borrar la sala')).toBeVisible();
     await expect(page.getByText(/Hay 1 clase asociada a «Sala Reformer»/)).toBeVisible();
-    await expect(page.getByText(/Reasígnalas a otra sala o elimínalas primero/)).toBeVisible();
+    await expect(page.getByText(/Reasignalas a otra sala o eliminalas primero/)).toBeVisible();
     // ...y NUNCA el diálogo destructivo ni un intento de borrado.
     await expect(page.getByText('¿Eliminar sala?')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Eliminar', exact: true })).toHaveCount(0);
@@ -269,10 +269,10 @@ test.describe('Borrar una sala', () => {
     await expect.poll(() => intentosBorrar.length, { timeout: 20_000 }).toBeGreaterThan(0);
     // El mensaje propio del borrado, como error (rojo, `alert`), nunca con el ✓
     // verde del éxito (P0.3: antes salía como «status» durante 3 s).
-    await expect(page.getByRole('alert').filter({ hasText: /No puedes borrar una sala con clases asignadas/ })).toBeVisible();
-    await expect(page.getByRole('status').filter({ hasText: /No puedes borrar una sala/ })).toHaveCount(0);
+    await expect(page.getByRole('alert').filter({ hasText: /No podés borrar una sala con clases asignadas/ })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: /No podés borrar una sala/ })).toHaveCount(0);
     // ...y NUNCA el texto pensado para un INSERT ("vuelve a crearlo").
-    await expect(page.getByText(/vuelve a crearlo/i)).toHaveCount(0);
+    await expect(page.getByText(/volvé a crearlo/i)).toHaveCount(0);
     // La sala sigue en la tabla: el borrado no se dio por bueno.
     await expect(page.getByRole('cell', { name: 'Sala X' })).toBeVisible();
   });

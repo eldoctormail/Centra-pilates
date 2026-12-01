@@ -83,7 +83,7 @@ export default function ElegirComoEntrar() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div>
-        <h2 className="t-h1">¿Cómo quieres entrar?</h2>
+        <h2 className="t-h1">¿Cómo querés entrar?</h2>
         <p className="t-meta" style={{ marginTop: 4, lineHeight: 1.5 }}>
           {porInvitacion
             ? <>{estudio.nombre} te ha invitado a su equipo. Estás entrando con <b>{usuarioEmail ?? 'tu cuenta'}</b>.</>
@@ -101,7 +101,7 @@ export default function ElegirComoEntrar() {
         testId="entrar-como-instructora"
         icono="instructoras"
         titulo="Como instructora"
-        texto="Tu agenda, tus clientes y cuándo puedes dar clase."
+        texto="Tu agenda, tus clientes y cuándo podés dar clase."
         ocupada={enviando === 'instructora'}
         bloqueada={enviando !== null}
         onClick={() => void comoInstructora()}
@@ -117,7 +117,7 @@ export default function ElegirComoEntrar() {
       />
 
       <p className="t-meta" style={{ margin: 0, lineHeight: 1.5 }}>
-        Si entras como cliente, tu parte de instructora te sigue esperando: entra con el enlace del correo que te mandó el estudio.
+        Si entrás como cliente, tu parte de instructora te sigue esperando: entra con el enlace del correo que te mandó el estudio.
       </p>
 
       <button
@@ -126,7 +126,7 @@ export default function ElegirComoEntrar() {
         className="tap t-meta"
         style={{ alignSelf: 'center', border: 'none', background: 'none', fontFamily: 'inherit', padding: '8px 12px', color: 'var(--subtle-foreground)', textDecoration: 'underline' }}
       >
-        ¿No eres tú? Salir
+        ¿No sos vos? Salir
       </button>
     </div>
   );

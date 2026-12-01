@@ -36,7 +36,7 @@ export default function VacantesNetworkPage() {
     <div className="space-y-5 max-w-2xl">
       <PageHeader
         title="Mis vacantes"
-        description="Publica lo que buscas y recibe candidaturas directamente."
+        description="Publicá lo que buscás y recibe candidaturas directamente."
         actions={(
           <Link
             href="/network/vacantes/nueva"
@@ -52,7 +52,7 @@ export default function VacantesNetworkPage() {
           <Loader2 size={18} className="animate-spin text-muted-foreground" />
         </div>
       ) : vacantes.length === 0 ? (
-        <EmptyState icono={Briefcase} titulo="Todavía no has publicado ninguna vacante." />
+        <EmptyState icono={Briefcase} titulo="Todavía no publicaste ninguna vacante." />
       ) : (
         <div className="space-y-2.5">
           {vacantes.map(v => (

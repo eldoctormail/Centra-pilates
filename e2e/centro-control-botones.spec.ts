@@ -26,10 +26,10 @@ import { montar, ir } from './panel-sembrado';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const STUDIO_ID = 'studio-test';
-const EN_MARCHA = 'Cobro en marcha. En cuanto termine, verás aquí cómo ha ido.';
+const EN_MARCHA = 'Cobro en marcha. En cuanto termine, verás acá cómo ha ido.';
 const TARDANDO = 'El cobro está tardando más de lo normal. Cuando termine, verás cómo ha ido en Actividad.';
-const ERROR_SERVIDOR = 'No se ha podido poner en marcha. Vuelve a intentarlo en un momento.';
-const ERROR_RED = 'No se ha podido conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.';
+const ERROR_SERVIDOR = 'No se ha podido poner en marcha. Volvé a intentarlo en un momento.';
+const ERROR_RED = 'No se ha podido conectar con el servidor. Comprobá tu conexión y volvé a intentarlo.';
 
 const json = (r: Route, b: unknown, s = 200) =>
   r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(b) });
@@ -114,14 +114,14 @@ const RECHAZADO = {
 };
 // Stripe cobró y el recibo no quedó cobrado (`aviso: 'COBRADO_SIN_PERSISTIR'`):
 // el ejecutor la cierra FALLIDA, y no es ni un éxito ni un fallo.
-const A_REVISAR = 'Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.';
+const A_REVISAR = 'Cobrado en Stripe (89 €), pero el recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.';
 const SIN_PERSISTIR = {
   estado: 'FALLIDA',
   resultado: {
     detalle: A_REVISAR,
     cobro: resumenCobro({
       sinRegistrar: 1, importeSinRegistrarEur: 89,
-      motivosSinRegistrar: ['El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revísalo manualmente.'],
+      motivosSinRegistrar: ['El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revisalo manualmente.'],
     }),
   },
 };
@@ -213,7 +213,7 @@ test('cada botón principal dice lo que hace, en el veredicto y en las filas', a
   await expect(v.getByRole('button', { name: 'Enviarle el mensaje' })).toBeVisible();
   await expect(v.getByRole('button', { name: 'Ya la he contactado' })).toBeVisible();
   await expect(v.getByRole('button', { name: 'Ya lo sé' })).toBeVisible();
-  await expect(v.getByRole('button', { name: 'Recuérdamelo' })).toBeVisible();
+  await expect(v.getByRole('button', { name: 'Recordámelo' })).toBeVisible();
   // El «Hecho» genérico ya no está: aprobar esta le manda un mensaje a Bea.
   await expect(v.getByRole('button', { name: 'Hecho', exact: true })).toHaveCount(0);
 
@@ -282,7 +282,7 @@ test('«Ya la he contactado» la marca por /gestionada y NUNCA pasa por /aprobar
 });
 
 test('«Ya la he contactado» con un no del servidor: la tarjeta sigue y se dice por qué', async ({ page }) => {
-  const NO = 'Ya no estaba pendiente: se ha resuelto por otra vía. Recarga la página para ver cómo ha quedado.';
+  const NO = 'Ya no estaba pendiente: se ha resuelto por otra vía. Recargá la página para ver cómo ha quedado.';
   await centro(page, MENSAJE);
   const gestionadas = await contar(page, 'gestionada', (r) => json(r, { error: NO }, 409));
   await ir(page, 'centro-de-control');
@@ -307,7 +307,7 @@ test.describe('cobrar no es optimista', () => {
     await expect.poll(() => aprobaciones.rutas.length).toBe(1);
     await expect(v.getByRole('button', { name: 'Cobrar ahora' })).toBeDisabled();
     await expect(v.getByRole('button', { name: 'Ya lo sé' })).toBeDisabled();
-    await expect(v.getByRole('button', { name: 'Recuérdamelo' })).toBeDisabled();
+    await expect(v.getByRole('button', { name: 'Recordámelo' })).toBeDisabled();
 
     soltar();
     // Sin prometer nada en Cobros todavía: un rechazo no deja rastro allí.

@@ -49,7 +49,7 @@ async function montar(page: Page, plan: 'cuota' | 'bono', opciones: { laTiene?: 
     const respuesta = cuerpo.accion === 'dejar_plaza'
       ? { ok: true, plazas: 1, canceladas: 3, mantenidas: 1, fallidas: 0, sinDejar: 0 }
       : process.env.E2E_CAPTURAS_RESUELTA
-        ? { ok: true, solicitudId: 'spf-9', resuelta: true, mensaje: 'Tu clase fija de los miércoles está confirmada. Ya tienes reservada la próxima clase.' }
+        ? { ok: true, solicitudId: 'spf-9', resuelta: true, mensaje: 'Tu clase fija de los miércoles está confirmada. Ya tenés reservada la próxima clase.' }
         : { ok: true, solicitudId: 'spf-9' };
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(respuesta) });
   });
@@ -127,7 +127,7 @@ test.describe('captura: Clase fija', () => {
   });
 });
 
-test.describe('captura: Clase fija en un móvil pequeño', () => {
+test.describe('captura: Clase fija en un celular pequeño', () => {
   test.describe.configure({ timeout: 180_000 });
   test.use({ viewport: { width: 375, height: 667 }, deviceScaleFactor: 2 });
 

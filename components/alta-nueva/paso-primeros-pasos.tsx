@@ -41,7 +41,7 @@ export function PasoPrimerosPasos({ onAtras, onEmpezar, onOmitir, saliendo }: {
       <CabeceraPaso
         etiqueta="Tu estudio, listo · ahora, en tu panel"
         titulo="Ahora, tus primeros pasos"
-        sub="Lo que falta para tu primera reserva, en este orden. Te esperan en tu panel, en «Pon en marcha tu estudio»: al terminar uno se te ofrece el siguiente, y cualquiera lo puedes omitir."
+        sub="Lo que falta para tu primera reserva, en este orden. Te esperan en tu panel, en «Poné en marcha tu estudio»: al terminar uno se te ofrece el siguiente, y cualquiera lo podés omitir."
         tituloRef={titulo}
       />
 

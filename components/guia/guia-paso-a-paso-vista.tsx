@@ -158,7 +158,7 @@ export function GuiaPasoAPasoVista({ ruta, paso, onSaltar, onCompartir, ayudaHre
   return (
     <div className="mx-auto w-full max-w-5xl pb-36 lg:pb-8" data-testid="guia-paso-a-paso" data-paso={paso.id}>
       <header>
-        <p className="font-t-mono text-[12px] uppercase tracking-[0.06em] text-muted-foreground">Pon en marcha tu estudio</p>
+        <p className="font-t-mono text-[12px] uppercase tracking-[0.06em] text-muted-foreground">Poné en marcha tu estudio</p>
         <div className="mt-2 flex items-baseline justify-between gap-3">
           <b className="text-[15px] font-semibold text-foreground" data-testid="guia-etiqueta">{ruta.etiqueta}</b>
           <span className="font-t-mono text-[12px] text-muted-foreground">{ruta.hechos} hechos</span>
@@ -201,7 +201,7 @@ export function GuiaPasoAPasoVista({ ruta, paso, onSaltar, onCompartir, ayudaHre
           {paso.estado === 'bloqueado' && (
             <p className="mt-5 flex items-start gap-2 rounded-xl border border-border px-3 py-2.5 text-[15px] text-foreground" data-testid="guia-bloqueado">
               <Lock size={16} aria-hidden className="mt-1 shrink-0 text-muted-foreground" />
-              <span>Antes necesitas: {paso.faltaAntes.map(p => p.titulo.toLowerCase()).join(', ')}.</span>
+              <span>Antes necesitás: {paso.faltaAntes.map(p => p.titulo.toLowerCase()).join(', ')}.</span>
             </p>
           )}
 
@@ -233,7 +233,7 @@ export function GuiaPasoAPasoVista({ ruta, paso, onSaltar, onCompartir, ayudaHre
 
           {!hecho && paso.saltable && paso.siSaltas && (
             <p className="mt-5 text-[14.5px] leading-[22px] text-muted-foreground text-pretty" data-testid="guia-si-saltas">
-              <b className="font-semibold text-foreground">Si lo saltas: </b>{paso.siSaltas}
+              <b className="font-semibold text-foreground">Si lo saltás: </b>{paso.siSaltas}
             </p>
           )}
 
@@ -251,7 +251,7 @@ export function GuiaPasoAPasoVista({ ruta, paso, onSaltar, onCompartir, ayudaHre
             ) : <span />}
             {ayudaHref && (
               <a href={ayudaHref} target="_blank" rel="noreferrer" className="zona-tactil inline-flex min-h-11 items-center rounded-full px-3 font-medium text-[color:var(--t-text-link)] hover:bg-muted">
-                ¿Te atascas? Escríbenos
+                ¿Te atascás? Escribinos
               </a>
             )}
           </div>

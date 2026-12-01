@@ -34,7 +34,7 @@ export function AnadirReservaPlataforma({
   async function apuntar() {
     if (enviando) return;
     const limpio = nombre.trim();
-    if (!limpio) { setError('Escribe el nombre de la persona.'); return; }
+    if (!limpio) { setError('Escribí el nombre de la persona.'); return; }
     setEnviando(true);
     setError(null);
     try {
@@ -46,16 +46,16 @@ export function AnadirReservaPlataforma({
       const datos = await res.json().catch(() => null) as { ok?: boolean; error?: string; aviso?: string | null } | null;
       if (!res.ok || !datos?.ok) {
         // No se dice «apuntada» si el servidor no la ha apuntado.
-        setError(datos?.error ?? 'No se ha podido apuntar. Inténtalo otra vez.');
+        setError(datos?.error ?? 'No se ha podido anotar. Intentalo otra vez.');
         return;
       }
       setNombre('');
       setCodigo('');
       setReservaId(`res-${uid()}`);
-      showToast(datos.aviso ?? `${limpio} apuntada (${nombrePlataforma})`);
+      showToast(datos.aviso ?? `${limpio} anotada (${nombrePlataforma})`);
       await onHecho();
     } catch {
-      setError('Sin conexión. Inténtalo otra vez.');
+      setError('Sin conexión. Intentalo otra vez.');
     } finally {
       setEnviando(false);
     }
@@ -97,7 +97,7 @@ export function AnadirReservaPlataforma({
         className="w-full rounded-xl py-2.5 text-xs font-bold disabled:opacity-60"
         style={{ background: 'var(--brand)', color: 'var(--brand-foreground)' }}
       >
-        {enviando ? 'Apuntando…' : `Apuntar reserva de ${nombrePlataforma}`}
+        {enviando ? 'Anotando…' : `Anotar reserva de ${nombrePlataforma}`}
       </button>
       <p className="text-[10px] text-muted-foreground">
         Ocupa un lugar de la clase. No gasta bonos ni pasa por tus cobros.

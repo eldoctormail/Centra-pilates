@@ -229,7 +229,7 @@ export function validarNiveles(entrada: unknown): { ok: true; niveles: NivelGuar
     if (x.activo !== false && umbrales.has(umbral)) return { ok: false, error: 'Dos niveles activos no pueden empezar en el mismo punto.' };
     if (x.activo !== false) umbrales.add(umbral);
     const id = typeof x?.id === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(x.id) ? x.id : undefined;
-    if (id && ids.has(id)) return { ok: false, error: 'Un nivel viene repetido. Recarga la página.' };
+    if (id && ids.has(id)) return { ok: false, error: 'Un nivel viene repetido. Recargá la página.' };
     if (id) ids.add(id);
     const beneficios = typeof x?.beneficios === 'string' ? x.beneficios.trim() : '';
     if (typeof x?.icono === 'string' && Array.from(x.icono.trim()).length > 8) return { ok: false, error: `«${nombre}»: el icono, como mucho 8 caracteres.` };

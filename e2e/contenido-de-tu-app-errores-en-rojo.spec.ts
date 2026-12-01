@@ -25,7 +25,7 @@ test('si el banner no se puede crear, se dice en rojo y como alert', async ({ pa
   });
   await page.goto('/configuracion?tab=descubre', { waitUntil: 'domcontentloaded' });
 
-  const anadir = page.getByRole('button', { name: 'Añadir banner' });
+  const anadir = page.getByRole('button', { name: 'Agregar banner' });
   await expect(anadir).toBeVisible({ timeout: 60_000 });
   await anadir.click();
 

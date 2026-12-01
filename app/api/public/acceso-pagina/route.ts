@@ -71,6 +71,6 @@ export async function POST(req: NextRequest) {
     return res;
   } catch (e) {
     return errorInterno('acceso-pagina:comprobar', e,
-      'No se ha podido comprobar la clave. Vuelve a intentarlo.');
+      'No se ha podido comprobar la clave. Volvé a intentarlo.');
   }
 }

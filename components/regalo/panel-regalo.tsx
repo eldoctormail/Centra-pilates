@@ -48,7 +48,7 @@ async function llamar(url: string, metodo: 'GET' | 'PUT' | 'POST', cuerpo?: unkn
       ...(cuerpo === undefined ? {} : { body: JSON.stringify(cuerpo) }),
     });
     return { ok: r.ok, status: r.status, json: (await r.json().catch(() => ({}))) as Record<string, unknown> };
-  } catch { return { ok: false, status: 0, json: { error: 'Sin conexión. Inténtalo de nuevo.' } }; }
+  } catch { return { ok: false, status: 0, json: { error: 'Sin conexión. Intentalo de nuevo.' } }; }
 }
 
 /** «12», «12,5» o «12.50» → euros con 2 decimales; NaN si no es un importe. */
@@ -149,7 +149,7 @@ export function PanelRegalo() {
           <p id="rg-pasivo" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Saldo pendiente de usar</p>
           <p className="text-3xl font-extrabold mt-1 tabular-nums text-foreground" data-testid="pasivo-vivo">{formatearEuros(datos.pasivoVivo)}</p>
           <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed">
-            Dinero cobrado por clases que aún no has dado: <b className="text-foreground">no es ingreso</b> hasta que se gasta y no sale en Cobros ni en Informes. Cómo declararlo lo decide tu gestoría.
+            Dinero cobrado por clases que aún no diste: <b className="text-foreground">no es ingreso</b> hasta que se gasta y no sale en Cobros ni en Informes. Cómo declararlo lo decide tu gestoría.
           </p>
         </section>
         <section className="bg-card rounded-2xl border border-border p-5">
@@ -187,8 +187,8 @@ export function PanelRegalo() {
           icono={Gift}
           titulo="Aún no se ha vendido ninguna tarjeta regalo"
           descripcion={a.activo
-            ? 'Tus clientes ya pueden regalarlas desde tu página de reservas. También puedes vender una en el mostrador cuando alguien pague en persona.'
-            : 'Actívalas para vender saldo que se regala por correo y se gasta en varias veces. Mientras tanto, puedes venderlas en el mostrador.'}
+            ? 'Tus clientes ya pueden regalarlas desde tu página de reservas. También podés vender una en el mostrador cuando alguien pague en persona.'
+            : 'Activalas para vender saldo que se regala por correo y se gasta en varias veces. Mientras tanto, podés venderlas en el mostrador.'}
           cta={!a.activo && datos.puedeEditarAjustes
             ? { label: 'Activar tarjetas regalo', onClick: () => abrir({ t: 'ajustes' }), icono: Gift }
             : mueveDinero ? { label: 'Vender la primera', onClick: () => abrir({ t: 'vender' }), icono: Plus } : undefined}
@@ -275,17 +275,17 @@ export function PanelRegalo() {
         </Lateral>
       )}
       {hoja?.t === 'anular' && (
-        <Lateral abierta={abierta} onCerrar={cerrar} titulo="Anular tarjeta" sub="Deja la tarjeta sin saldo para siempre.">
+        <Lateral abierta={abierta} onCerrar={cerrar} titulo="Anular tarjeta" sub="Dejá la tarjeta sin saldo para siempre.">
           <FormAnular key={hoja.clave} t={hoja.tarjeta} onCerrar={cerrar} onHecho={avisar} />
         </Lateral>
       )}
       {hoja?.t === 'codigo' && (
-        <Lateral abierta={abierta} onCerrar={cerrar} titulo="Cobrar con un código" sub="Escribe el código del correo del cliente.">
+        <Lateral abierta={abierta} onCerrar={cerrar} titulo="Cobrar con un código" sub="Escribí el código del correo del cliente.">
           <BuscarCodigo key={hoja.clave} onCerrar={cerrar} onElegida={(t) => abrir({ t: 'gastar', tarjeta: t })} />
         </Lateral>
       )}
       {hoja?.t === 'vender' && (
-        <Lateral abierta={abierta} onCerrar={cerrar} titulo="Vender en el mostrador" sub="Para una tarjeta que ya has cobrado fuera de Centra.">
+        <Lateral abierta={abierta} onCerrar={cerrar} titulo="Vender en el mostrador" sub="Para una tarjeta que ya cobraste fuera de Centra.">
           <FormVender key={hoja.clave} ajustes={a} onCerrar={cerrar} onVendida={avisar} />
         </Lateral>
       )}
@@ -412,7 +412,7 @@ function FormGastar({ t, onCerrar, onHecho }: { t: Vista; onCerrar: () => void; 
               <button key={v} type="button" className={`${chip} bg-background border-border hover:bg-muted tabular-nums`} onClick={() => setTexto(String(v))}>{formatearEuros(v)}</button>
             ))}
           </div>
-          {invalido && <ErrorLinea id="rg-gastar-e">Escribe un importe, por ejemplo 12 o 12,50.</ErrorLinea>}
+          {invalido && <ErrorLinea id="rg-gastar-e">Escribí un importe, por ejemplo 12 o 12,50.</ErrorLinea>}
           {excede && <ErrorLinea id="rg-gastar-e">Supera el saldo de la tarjeta ({formatearEuros(t.saldo)}).</ErrorLinea>}
         </div>
 
@@ -424,7 +424,7 @@ function FormGastar({ t, onCerrar, onHecho }: { t: Vista; onCerrar: () => void; 
 
         <div className="rounded-xl border border-border px-4 py-3 text-sm" aria-live="polite">
           {quedara === null
-            ? <span className="text-muted-foreground">Escribe un importe para ver cuánto quedará.</span>
+            ? <span className="text-muted-foreground">Escribí un importe para ver cuánto quedará.</span>
             : quedara === 0
               ? <span className="text-foreground">La tarjeta quedará <b>gastada del todo</b>.</span>
               : <span className="text-foreground">Después de esto quedarán <b className="tabular-nums">{formatearEuros(quedara)}</b>.</span>}
@@ -569,11 +569,11 @@ function FormVender({ ajustes, onCerrar, onVendida }: { ajustes: AjustesRegalo; 
 
   const importe = Number(f.importeEur);
   const e = {
-    importe: !f.importeEur || !Number.isInteger(importe) || importe < 1 ? 'Indica el importe.'
+    importe: !f.importeEur || !Number.isInteger(importe) || importe < 1 ? 'Indicá el importe.'
       : importe < ajustes.importeMinEur || importe > ajustes.importeMaxEur
         ? `Tiene que estar entre ${conMoneda(ajustes.importeMinEur)} y ${conMoneda(ajustes.importeMaxEur)}.` : null,
-    de: f.compradorNombre.trim() ? null : 'Escribe quién la compra.',
-    para: f.destinatarioNombre.trim() ? null : 'Escribe para quién es.',
+    de: f.compradorNombre.trim() ? null : 'Escribí quién la compra.',
+    para: f.destinatarioNombre.trim() ? null : 'Escribí para quién es.',
     emailC: f.compradorEmail && !EMAIL_VALIDO.test(f.compradorEmail.trim()) ? 'Ese email no parece válido.' : null,
     emailD: f.destinatarioEmail && !EMAIL_VALIDO.test(f.destinatarioEmail.trim()) ? 'Ese email no parece válido.' : null,
   };
@@ -612,15 +612,15 @@ function FormVender({ ajustes, onCerrar, onVendida }: { ajustes: AjustesRegalo; 
             <p className="mt-2 font-mono text-[22px] font-extrabold tracking-wider text-foreground break-all select-all" data-testid="codigo-nuevo">{hecha.codigo}</p>
             <Button type="button" variant="outline" className="mt-3" onClick={() => void copiar(hecha.codigo)}><Copy aria-hidden /> Copiar código</Button>
             <p role="status" className="text-[12.5px] mt-2 min-h-5 text-muted-foreground">
-              {copiado === 'si' && 'Código copiado.'}{copiado === 'no' && 'No se ha podido copiar: selecciónalo y cópialo a mano.'}
+              {copiado === 'si' && 'Código copiado.'}{copiado === 'no' && 'No se ha podido copiar: seleccionalo y copialo a mano.'}
             </p>
           </div>
           <p className="text-[13.5px] text-foreground leading-relaxed">
             {f.destinatarioEmail.trim()
               ? hecha.correoEnviado
                 ? <>Hemos enviado el regalo a <b>{f.destinatarioEmail.trim()}</b>.</>
-                : <>No hemos podido enviar el correo a <b>{f.destinatarioEmail.trim()}</b>. Puedes reenviarlo desde la lista.</>
-              : <>No has indicado email: dale el código en mano o apúntalo.</>}
+                : <>No hemos podido enviar el correo a <b>{f.destinatarioEmail.trim()}</b>. Podés reenviarlo desde la lista.</>
+              : <>No indicaste email: dale el código en mano o anotalo.</>}
             {' '}El código solo se enseña ahora.
           </p>
         </div>
@@ -698,7 +698,7 @@ function FormVender({ ajustes, onCerrar, onVendida }: { ajustes: AjustesRegalo; 
             {ver('emailC') && <ErrorLinea id="rg-v-de-mail-e">{ver('emailC')}</ErrorLinea>}
           </div>
         </section>
-        <p className="text-[12px] text-muted-foreground">Registra una tarjeta que ya has cobrado fuera (esta versión no pasa por la Caja). Queda anotado quién la creó y cómo se cobró.</p>
+        <p className="text-[12px] text-muted-foreground">Registrá una tarjeta que ya cobraste fuera (esta versión no pasa por la Caja). Queda anotado quién la creó y cómo se cobró.</p>
         {error && <ErrorLinea id="rg-v-srv">{error}</ErrorLinea>}
       </div>
       <div className={PIE}>
@@ -757,7 +757,7 @@ function FormAjustes({ datos, onCerrar, onGuardado }: { datos: Datos; onCerrar: 
           <label htmlFor="rg-a-importes" className={etiqueta}>Importes sugeridos ({MONEDA_SIMBOLO}, separados por comas)</label>
           <input id="rg-a-importes" className={campo} value={importes} disabled={!editable} onChange={ev => setImportes(ev.target.value)} placeholder="25, 50, 100" />
           <div className="flex flex-wrap gap-1.5 mt-2" aria-label="Así los verá quien compra">
-            {lista.length === 0 ? <span className="text-[12px] text-muted-foreground">Escribe al menos un importe.</span>
+            {lista.length === 0 ? <span className="text-[12px] text-muted-foreground">Escribí al menos un importe.</span>
               : lista.map(v => <span key={v} className="px-2.5 h-7 inline-flex items-center rounded-full bg-muted text-[12.5px] font-semibold tabular-nums">{formatearEuros(v)}</span>)}
           </div>
         </div>

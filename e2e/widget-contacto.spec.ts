@@ -60,7 +60,7 @@ async function abrir(page: Page, query: string, o: { disponible?: boolean } = {}
   });
   for (let i = 0; i < 3; i++) {
     await page.goto(`/reservar/${SLUG}?${query}`);
-    if (await page.getByRole('heading', { name: '¿Tienes alguna duda?' }).waitFor({ timeout: 40_000 }).then(() => true, () => false)) break;
+    if (await page.getByRole('heading', { name: '¿Tenés alguna duda?' }).waitFor({ timeout: 40_000 }).then(() => true, () => false)) break;
   }
   return {
     intentos: () => intentos,
@@ -90,7 +90,7 @@ test('incrustado: el formulario y nada más (ni horario, ni bonos, ni pie)', asy
   await expect(page.getByPlaceholder('tu@email.com')).toBeVisible();
 });
 
-test('en el móvil la foto es una banda arriba; con sitio, el fondo de la tarjeta', async ({ page }) => {
+test('en el celular la foto es una banda arriba; con sitio, el fondo de la tarjeta', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await abrir(page, 'embed=1&tab=contacto');
   const foto = page.locator('.contacto-foto');
@@ -132,9 +132,9 @@ test('enviar: manda los campos con la privacidad aceptada y la etiqueta, y lo di
 
 for (const [nombre, fallo, texto] of [
   ['un 400', { status: 400, body: { error: 'El teléfono no parece válido.' } }, 'El teléfono no parece válido.'],
-  ['un 429', { status: 429, body: { error: 'Ya has enviado varios mensajes hoy. El estudio te responderá en cuanto pueda.' } }, 'Ya has enviado varios mensajes hoy'],
+  ['un 429', { status: 429, body: { error: 'Ya enviaste varios mensajes hoy. El estudio te responderá en cuanto pueda.' } }, 'Ya enviaste varios mensajes hoy'],
   ['un 503', { status: 503, body: { error: 'x' } }, 'No hemos podido enviar tu mensaje.'],
-  ['la red caída', 'red', 'Revisa tu conexión'],
+  ['la red caída', 'red', 'Revisá tu conexión'],
 ] as const) {
   test(`⚠️ ${nombre}: no se anuncia como enviado y lo escrito sigue ahí`, async ({ page }) => {
     const api = await abrir(page, 'embed=1&tab=contacto');
@@ -176,7 +176,7 @@ test('email con errata: se dice antes de enviar, sin gastar el captcha', async (
   await rellenar(page);
   await page.getByLabel('Email', { exact: true }).fill('nueva@example');
   await page.getByRole('button', { name: 'Enviar mensaje' }).click();
-  await expect(page.getByRole('alert').filter({ hasText: 'Escribe un email válido' })).toBeVisible();
+  await expect(page.getByRole('alert').filter({ hasText: 'Escribí un email válido' })).toBeVisible();
   await expect(page.getByLabel('Email', { exact: true })).toBeFocused();
   expect(api.intentos()).toBe(0);
 });

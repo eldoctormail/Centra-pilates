@@ -45,7 +45,7 @@ const guardar = (page: Page) => page.getByRole('button', { name: 'Guardar', exac
 test.describe('Cobrar a partir de la falta N', () => {
   test('por defecto cobra desde la primera, y elegir otra pide los días y se guarda en sus dos columnas', async ({ page }) => {
     const { patches } = await abrir(page, 'configuracion?tab=reservas');
-    await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · lo apruebas tú', { timeout: 30_000 });
+    await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · lo aprobás vos', { timeout: 30_000 });
     await page.locator('#si-cancela-tarde-o-no-viene').click();
     const desde = cajon(page).getByLabel('Cobrar desde');
     await expect(desde).toHaveValue('1');
@@ -67,7 +67,7 @@ test.describe('Cobrar a partir de la falta N', () => {
 
   test('la fila dice desde qué falta se cobra', async ({ page }) => {
     await abrir(page, 'configuracion?tab=reservas', { fila: { penalizacion_umbral_faltas: 2 } });
-    await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · desde la falta 2 · lo apruebas tú', { timeout: 30_000 });
+    await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · desde la falta 2 · lo aprobás vos', { timeout: 30_000 });
   });
 
   test('si el servidor dice que no, se dice y los cambios siguen ahí', async ({ page }) => {
@@ -77,7 +77,7 @@ test.describe('Cobrar a partir de la falta N', () => {
     await cajon(page).getByLabel('Cobrar desde').selectOption('2');
     await guardar(page).click();
     await page.getByRole('button', { name: 'Sí, guardarlo' }).click();
-    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen aquí\.$/);
+    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen acá\.$/);
     expect(patches.length, 'se intentó guardar').toBeGreaterThan(0);
     await expect(cajon(page).getByLabel('Cobrar desde')).toHaveValue('2');
   });

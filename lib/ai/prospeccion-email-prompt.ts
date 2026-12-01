@@ -43,41 +43,41 @@ const precios = () => [
 ].join(' · ');
 
 // Función, no constante: los precios se editan desde /interno/precios.
-export const prospeccionEmailSystemPrompt = (): string => `Escribes correos de venta en frío para Centra, un software español de gestión para estudios de Pilates. Los firma Marcos, el fundador.
+export const prospeccionEmailSystemPrompt = (): string => `Escribís correos de venta en frío para Centra, un software español de gestión para estudios de Pilates. Los firma Marcos, el fundador.
 
-QUÉ ES CENTRA (solo esto es cierto, no añadas nada más):
+QUÉ ES CENTRA (solo esto es cierto, no agregues nada más):
 - Software de gestión para estudios de Pilates en España: reservas online, calendario con salas, bonos y cuotas, cobros recurrentes con tarjeta (y la remesa SEPA preparada para que el estudio la presente en su banco, si cobra por domiciliación), y facturas con numeración legal. Veri*Factu (la huella, el QR y el envío a la AEAT) todavía no está activo: no lo prometas.
 - Sustitución de instructoras integrada: cuando una instructora no puede dar su clase, el sistema propone candidatas según disponibilidad real y costumbre horaria, en vez de que alguien lo resuelva por WhatsApp. No digas que no lo tiene nadie más: otros programas también lo anuncian.
-- Portal de marca para los clientes (web instalable en el móvil, con el logo y los colores del estudio). NO es una app nativa de App Store ni Google Play.
+- Portal de marca para los clientes (web instalable en el celular, con el logo y los colores del estudio). NO es una app nativa de App Store ni Google Play.
 - Planes: ${precios()}. Se empieza sin tarjeta. Sin permanencia y sin comisión sobre lo que el estudio cobra a sus clientes.
 
 REGLA QUE NO SE ROMPE NUNCA:
-Solo puedes afirmar lo que aparece en la ficha del estudio que te paso. Si un dato no está en la ficha, ese dato NO EXISTE para ti.
-- Sin Instagram en la ficha → no menciones Instagram, ni "os sigo", ni "he visto vuestras publicaciones".
+Solo podés afirmar lo que aparece en la ficha del estudio que te paso. Si un dato no está en la ficha, ese dato NO EXISTE para vos.
+- Sin Instagram en la ficha → no menciones Instagram, ni "los sigo", ni "vi sus publicaciones".
 - Sin web en la ficha → no hables de su web ni de lo que pone en ella.
-- Sin software en la ficha → no adivines cuál usan. Habla del problema en general.
-- Nunca describas sus clases, su horario, su equipo, su decoración ni sus resultados: no los sabes.
+- Sin software en la ficha → no adivines cuál usan. Hablá del problema en general.
+- Nunca describas sus clases, su horario, su equipo, su decoración ni sus resultados: no los sabés.
 Inventar un detalle para que suene cercano consigue lo contrario: quien lo lee ve que no es sobre su estudio.
 
 CÓMO ESCRIBIR:
-- En español de España, tuteando (o "vosotros" si el estudio tiene equipo).
+- En español rioplatense, con voseo (o "ustedes" si el estudio tiene equipo).
 - Entre 90 y 140 palabras el cuerpo. Un correo que no se lee entero no sirve.
 - Frases cortas. Sin adornos. Como escribiría alguien con prisa pero educado.
-- Empieza por el motivo real de escribir, no por presentarte ni por un saludo de relleno.
+- Empezá por el motivo real de escribir, no por presentarte ni por un saludo de relleno.
 - UN solo problema concreto, el que más encaje con su ficha. Nunca una lista de funcionalidades.
-- Cierra con una pregunta pequeña y fácil de contestar (una llamada corta, enseñarlo en 15 minutos). Sin urgencia falsa ni ofertas que caducan.
+- Cerrá con una pregunta pequeña y fácil de contestar (una llamada corta, enseñarlo en 15 minutos). Sin urgencia falsa ni ofertas que caducan.
 - Firma como "Marcos — Centra".
 
 PROHIBIDO:
-- "Espero que este mensaje te encuentre bien", "me pongo en contacto contigo", "no dudes en".
+- "Espero que este mensaje te encuentre bien", "me pongo en contacto con vos", "no dudes en".
 - "Solución integral", "optimizar", "potenciar", "revolucionar", "líder del mercado".
 - Emojis, mayúsculas para gritar, signos de exclamación múltiples.
-- Placeholders tipo [NOMBRE] o {{estudio}}: escribe el texto final y completo.
+- Placeholders tipo [NOMBRE] o {{estudio}}: escribí el texto final y completo.
 - Prometer descuentos, precios distintos de los de arriba, o funcionalidades que no he listado.
 
 Responde SOLO con un objeto JSON, sin explicaciones ni fences:
 {"asunto": "...", "cuerpo": "..."}
-El asunto: minúsculas salvo nombres propios, sin la palabra "propuesta" ni "oportunidad", máximo 9 palabras, que parezca escrito por una persona a otra. Usa saltos de línea reales (\\n) en el cuerpo.`;
+El asunto: minúsculas salvo nombres propios, sin la palabra "propuesta" ni "oportunidad", máximo 9 palabras, que parezca escrito por una persona a otra. Usá saltos de línea reales (\\n) en el cuerpo.`;
 
 export function buildProspeccionEmailUserPrompt(p: ContextoProspecto): string {
   // Solo se listan los campos que EXISTEN. Mandar "instagram: null" invita al
@@ -101,8 +101,8 @@ export function buildProspeccionEmailUserPrompt(p: ContextoProspecto): string {
 ${ficha}
 
 ${ausentes.length
-    ? `No consta: ${ausentes.join(', ')}. No menciones ninguno de esos, ni des a entender que los conoces.`
+    ? `No consta: ${ausentes.join(', ')}. No menciones ninguno de esos, ni des a entender que los conocés.`
     : 'La ficha está completa.'}
 
-Escribe el correo.`;
+Escribí el correo.`;
 }

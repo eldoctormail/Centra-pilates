@@ -21,9 +21,9 @@ import type { CredencialesUsc, ResultadoUsc, UbicacionUsc } from './cliente.ts';
 const RE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const MENSAJE_IDS_USC_NO_VALIDOS =
-  'No hemos podido conectar con esos IDs de Urban Sports Club. Revísalos con ellos o escríbenos.';
+  'No hemos podido conectar con esos IDs de Urban Sports Club. Revisalos con ellos o escribinos.';
 const MENSAJE_FORMATO = 'Los dos IDs tienen este formato: 8-4-4-4-12 letras y números, separados por guiones.';
-const MENSAJE_SIN_COMPROBAR = 'No hemos podido comprobar los IDs con Urban Sports Club ahora mismo. No hemos cambiado nada: inténtalo de nuevo en un momento.';
+const MENSAJE_SIN_COMPROBAR = 'No hemos podido comprobar los IDs con Urban Sports Club ahora mismo. No hemos cambiado nada: intentalo de nuevo en un momento.';
 
 const texto = (v: unknown) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
 

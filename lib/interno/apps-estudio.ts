@@ -91,7 +91,7 @@ export function leerCambio(entrada: unknown, actual: AppActual): ResultadoCambio
   }
   if (estado === 'PUBLICADA' && !url) return { ok: false, error: 'Una app publicada necesita el enlace de la App Store.' };
   if (estado === 'PUBLICADA' && !activa) return { ok: false, error: 'Una app publicada tiene que estar activa: si no, no abre su estudio.' };
-  if (activa && estado === 'PEDIDA') return { ok: false, error: 'Antes de activarla, pásala a «En preparación»: aún no existe en App Store Connect.' };
+  if (activa && estado === 'PEDIDA') return { ok: false, error: 'Antes de activarla, pasala a «En preparación»: aún no existe en App Store Connect.' };
   return { ok: true, cambio };
 }
 

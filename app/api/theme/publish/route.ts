@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Solo el propietario puede publicar la marca' }, { status: 403 });
   // Gate de plan (mismo criterio que el PUT del borrador).
   if (!(await featureDeEstudio(sesion.studioId, 'marca')))
-    return NextResponse.json({ error: 'La app con tu marca está incluida en todos los planes. Activa tu suscripción para publicarla.' }, { status: 403 });
+    return NextResponse.json({ error: 'La app con tu marca está incluida en todos los planes. Activá tu suscripción para publicarla.' }, { status: 403 });
 
   const cuerpo = (await req.json().catch(() => null)) as { campos?: unknown } | null;
   let campos: CamposPublicables | null = null;
@@ -67,6 +67,6 @@ export async function POST(req: NextRequest) {
     if (e instanceof ConflictoTheme)
       return NextResponse.json({ error: MENSAJE_CONFLICTO_THEME }, { status: 409 });
     return errorInterno(campos ? 'theme:publicar-campos' : 'theme:publicar', e,
-      'No se han podido publicar los cambios de marca. Vuelve a intentarlo.');
+      'No se han podido publicar los cambios de marca. Volvé a intentarlo.');
   }
 }

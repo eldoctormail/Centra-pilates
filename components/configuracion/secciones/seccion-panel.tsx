@@ -96,7 +96,7 @@ export function SeccionPanel({ showToast }: { showToast: (m: string) => void }) 
       <BarraGuardar
         seccion="panel"
         cambios={hayCambios ? [tarjetaPorId(id).titulo] : []}
-        bloqueo={p.estado === 'error' ? 'No se puede guardar: no hemos podido leer cómo tienes el panel.' : null}
+        bloqueo={p.estado === 'error' ? 'No se puede guardar: no hemos podido leer cómo tenés el panel.' : null}
         onGuardar={async () => {
           const fallo = await p.guardar();
           if (!fallo) { cerrar(); showToast('Tu panel, guardado y aplicado'); }
@@ -113,8 +113,8 @@ export function SeccionPanel({ showToast }: { showToast: (m: string) => void }) 
     <>
       {p.estado === 'error' && (
         <p role="alert" className="max-w-2xl rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-          No hemos podido leer cómo tienes montado el panel, así que no se puede guardar encima: borraría lo que ya
-          tuvieras. Recarga la página para intentarlo de nuevo.
+          No hemos podido leer cómo tenés montado el panel, así que no se puede guardar encima: borraría lo que ya
+          tuvieras. Recargá la página para intentarlo de nuevo.
         </p>
       )}
 
@@ -125,7 +125,7 @@ export function SeccionPanel({ showToast }: { showToast: (m: string) => void }) 
               <span className="min-w-0 flex-1">
                 <TituloFila titulo="Módulos" />
                 <span className="mt-0.5 block text-[13px] text-muted-foreground text-pretty">
-                  Qué sale en el menú de tu equipo: activa los módulos que usas y oculta los que no, sin borrar nada.
+                  Qué sale en el menú de tu equipo: activá los módulos que usás y oculta los que no, sin borrar nada.
                 </span>
               </span>
               <CajaValor valor={listo ? `${enElMenu} de ${modulosDelPanel.length} activos` : null} />
@@ -139,7 +139,7 @@ export function SeccionPanel({ showToast }: { showToast: (m: string) => void }) 
           valor={panelNuevo
             ? null
             : resumenMenuPanel(listo ? { total: p.grupos.reduce((n, g) => n + g.items.length, 0), ocultos: p.modulosOcultos.size } : null)}
-          frase={panelNuevo ? 'Ordena los módulos de tu menú dentro de su grupo. Cuáles salen se elige en Módulos.' : undefined}
+          frase={panelNuevo ? 'Ordená los módulos de tu menú dentro de su grupo. Cuáles salen se elige en Módulos.' : undefined}
           onAbrir={abrirSiLibre}
         />
         <FilaAjuste
@@ -156,7 +156,7 @@ export function SeccionPanel({ showToast }: { showToast: (m: string) => void }) 
         />
       </GrupoFilas>
 
-      <GrupoFilas titulo="Solo para ti">
+      <GrupoFilas titulo="Solo para vos">
         {/* De este navegador y de nadie más: no pasa por el servidor, así que no
             hay respuesta que esperar y nunca falla. */}
         <FilaInterruptor id="claro-u-oscuro" icono={Moon} on={dark} onCambiar={async v => { setDark(v); return null; }} />
@@ -185,7 +185,7 @@ export function SeccionPanel({ showToast }: { showToast: (m: string) => void }) 
             <div className="flex flex-col gap-4 pb-6">
               {panelNuevo && (
                 <p className="px-1 text-[13px] text-muted-foreground text-pretty">
-                  Aquí ordenas lo que sale en tu menú. Para activar u ocultar un módulo, ve a{' '}
+                  Acá ordenas lo que sale en tu menú. Para activar u ocultar un módulo, andá a{' '}
                   <Link href={HREF_MODULOS} className="font-semibold text-foreground underline underline-offset-2">Módulos</Link>.
                 </p>
               )}

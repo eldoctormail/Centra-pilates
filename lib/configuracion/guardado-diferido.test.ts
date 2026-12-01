@@ -64,9 +64,9 @@ test('si el servidor dice que no, lo no guardado se queda, se dice, y sale con e
   const g = new GuardadoDiferido<{ titulo: string; texto: string }>(s.guardar, (e) => { ultimo = e; }, 600, relojes);
   g.cambiar({ titulo: 'Bono' });
   avanzar();
-  s.llamadas[0].responder({ ok: false, error: 'No tienes permiso.' });
+  s.llamadas[0].responder({ ok: false, error: 'No tenés permiso.' });
   await tick();
-  assert.deepEqual(ultimo, { e: 'error', error: 'No tienes permiso.' });
+  assert.deepEqual(ultimo, { e: 'error', error: 'No tenés permiso.' });
   assert.equal(g.ocupado(), true);
   assert.equal(s.llamadas.length, 1, 'nunca se reintenta solo');
   g.cambiar({ texto: 'Diez' });

@@ -137,7 +137,7 @@ export function avisoCobrosEnMarchaFueraDeRemesa(f: Omit<RemesaSinCobroEnMarcha<
     partes.push(`${recibos(enEspera)} no ${enEspera === 1 ? 'entra' : 'entran'}: ${enEspera === 1 ? 'es la renovación' : 'son renovaciones'} de una cuota que todavía no toca cobrar (sin vencer, en pausa o cancelada).`);
   }
   if (f.fueraSinComprobar > 0) {
-    partes.push(`${recibos(f.fueraSinComprobar)} no ${f.fueraSinComprobar === 1 ? 'entra' : 'entran'}: no hemos podido comprobar si ya se ${f.fueraSinComprobar === 1 ? 'está' : 'están'} cobrando. Vuelve a prepararlo en un momento.`);
+    partes.push(`${recibos(f.fueraSinComprobar)} no ${f.fueraSinComprobar === 1 ? 'entra' : 'entran'}: no hemos podido comprobar si ya se ${f.fueraSinComprobar === 1 ? 'está' : 'están'} cobrando. Volvé a prepararlo en un momento.`);
   }
   return partes.length > 0 ? partes.join(' ') : null;
 }
@@ -209,8 +209,8 @@ export async function prepararRemesa(candidatos: readonly string[], io: IoRemesa
 
 /** Lo que dice la pantalla cuando el fichero falla después de marcar (o no llega el día de cargo). */
 export function avisoXmlFallido(sinDeshacer: number): string {
-  if (sinDeshacer === 0) return 'No se pudo generar el fichero de la remesa. Los recibos siguen pendientes: inténtalo de nuevo.';
-  return `No se pudo generar el fichero de la remesa, y ${recibos(sinDeshacer)} ${sinDeshacer === 1 ? 'se ha quedado' : 'se han quedado'} como enviados al banco sin fichero. Usa «No llegó a ir al banco» en ${sinDeshacer === 1 ? 'él' : 'ellos'} para devolverlos a pendientes, y no los subas ni los cobres por otro lado.`;
+  if (sinDeshacer === 0) return 'No se pudo generar el archivo de la remesa. Los recibos siguen pendientes: intentalo de nuevo.';
+  return `No se pudo generar el archivo de la remesa, y ${recibos(sinDeshacer)} ${sinDeshacer === 1 ? 'se ha quedado' : 'se han quedado'} como enviados al banco sin archivo. Usá «No llegó a ir al banco» en ${sinDeshacer === 1 ? 'él' : 'ellos'} para devolverlos a pendientes, y no los subas ni los cobres por otro lado.`;
 }
 
 // ── Vista previa ─────────────────────────────────────────────────────────────

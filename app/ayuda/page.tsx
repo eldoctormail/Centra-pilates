@@ -45,7 +45,7 @@ export default function AyudaHomePage() {
               <input
                 autoFocus
                 aria-label="Buscar en la ayuda de Centra"
-                placeholder="Haz una pregunta"
+                placeholder="Hacé una pregunta"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
@@ -103,7 +103,7 @@ export default function AyudaHomePage() {
                   ))}
                 </div>
                 <p className="ay-contacto">
-                  ¿No encuentras lo que buscas? Escríbenos a <a href={`mailto:${LEGAL.emailSoporte}`}>{LEGAL.emailSoporte}</a>.
+                  ¿No encontrás lo que buscás? Escribinos a <a href={`mailto:${LEGAL.emailSoporte}`}>{LEGAL.emailSoporte}</a>.
                 </p>
               </section>
             )}

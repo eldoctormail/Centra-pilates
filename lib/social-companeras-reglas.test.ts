@@ -66,7 +66,7 @@ test('reservas de terceras o sin sesión no fabrican una coincidencia', () => {
 });
 
 // ── Quién puede solicitar ──────────────────────────────────────────────────
-test('solo se solicita a quien es visible en clase o comparte clase contigo', () => {
+test('solo se solicita a quien es visible en clase o comparte clase con vos', () => {
   const invisible = { id: 'B', visibleEnClase: false };
   const visible = { id: 'B', visibleEnClase: true };
   assert.equal(puedeSolicitarCompanera({ solicitanteId: 'A', destinataria: invisible, compartenClase: false }), false, 'el caso de H3');

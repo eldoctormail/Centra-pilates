@@ -166,7 +166,7 @@ test('cancelar el diálogo no borra nada', async ({ page }) => {
 
 test('«Marcar todas las de esta vista» marca las tres sin tocarlas', async ({ page }) => {
   await montar(page, [], []);
-  await expect(page.getByText('Toca las clases que quieras cambiar')).toBeVisible();
+  await expect(page.getByText('Tocá las clases que quieras cambiar')).toBeVisible();
   await page.getByRole('button', { name: 'Marcar todas las de esta vista' }).click();
   await expect(page.getByText('3 clases marcadas')).toBeVisible();
 });

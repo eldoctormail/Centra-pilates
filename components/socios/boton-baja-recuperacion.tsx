@@ -15,7 +15,7 @@ import { enlaceWhatsApp } from '@/lib/decision/mensajes-socia';
 // Mensaje-plantilla del aviso de recuperación (dueña-first).
 function mensajeRecuperacion(nombre: string, caducaEl: string | null): string {
   const hasta = caducaEl
-    ? ` La puedes recuperar hasta el ${new Date(caducaEl.slice(0, 10) + 'T00:00:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' })}.`
+    ? ` La podés recuperar hasta el ${new Date(caducaEl.slice(0, 10) + 'T00:00:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' })}.`
     : '';
   return `¡Hola ${nombre}! Te he guardado una recuperación por la clase que no vas a poder usar.${hasta} ¡Un abrazo!`;
 }
@@ -55,7 +55,7 @@ export function BotonBajaRecuperacion({ reserva, socio }: { reserva: Reserva; so
   }
   if (estado === 'tope') return <span className="text-[11px] font-medium text-warning shrink-0">Ya tiene {tope} {tope === 1 ? 'recuperación' : 'recuperaciones'}</span>;
   if (estado === 'sin-tel') return <span className="text-[11px] font-medium text-success shrink-0">Recuperación guardada</span>;
-  if (estado === 'sin-confirmar') return <span role="alert" className="text-[11px] font-medium text-warning shrink-0">Sin confirmar: mira la reserva antes de repetir</span>;
+  if (estado === 'sin-confirmar') return <span role="alert" className="text-[11px] font-medium text-warning shrink-0">Sin confirmar: mirá la reserva antes de repetir</span>;
   if (estado === 'error') return <span className="text-[11px] font-medium text-destructive shrink-0">Error, reintenta</span>;
 
   return (

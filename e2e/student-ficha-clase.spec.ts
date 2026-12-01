@@ -37,7 +37,7 @@ test.describe('Student PWA · ficha de una clase', () => {
   test.describe.configure({ timeout: 120_000 });
   test.use({ viewport: MOVIL });
 
-  test('con bono: la foto sola arriba, el título debajo, «Cómo vienes» con su saldo y las cinco filas', async ({ page }) => {
+  test('con bono: la foto sola arriba, el título debajo, «Cómo venís» con su saldo y las cinco filas', async ({ page }) => {
     const a = await abrir(page, { reglasCreditos: [{ trigger: 'ASISTENCIA_CLASE', creditos: 10 }] });
     const heroe = await page.getByTestId('ficha-heroe').boundingBox();
     const titulo = await page.getByRole('heading', { level: 1 }).boundingBox();
@@ -49,7 +49,7 @@ test.describe('Student PWA · ficha de una clase', () => {
     await expect(cv).toContainText('Te quedan 5');
     // En la primera pantalla, sin hacer scroll.
     const caja = await cv.boundingBox();
-    expect(caja!.y, '«Cómo vienes» empieza fuera de la primera pantalla').toBeLessThan(MOVIL.height);
+    expect(caja!.y, '«Cómo venís» empieza fuera de la primera pantalla').toBeLessThan(MOVIL.height);
     await expect(cv.getByRole('link', { name: /Ver/ })).toHaveAttribute('href', `${base}/bonos/sus-1`);
     // El bono se nombra en su tarjeta, no también en la fila corta de arriba.
     await expect(page.getByTestId('pago-corto')).toHaveCount(0);
@@ -111,7 +111,7 @@ test.describe('Student PWA · ficha de una clase', () => {
     // A quien viene con su cuota no se le habla de sesiones devueltas.
     await expect(page.locator('[data-fila="cancelacion"]')).not.toContainText('sesión');
     await page.getByRole('button', { name: /^Reservar clase$/ }).click();
-    await expect(page.getByText('Incluida en tu cuota. No pagas nada hoy.')).toBeVisible();
+    await expect(page.getByText('Incluida en tu cuota. No pagás nada hoy.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Confirmar 10:00 con tu cuota' })).toBeVisible();
     await expect(page.getByText(/Te quedan/)).toHaveCount(0);
   });
@@ -159,7 +159,7 @@ test.describe('Student PWA · ficha de una clase', () => {
     expect(url).toMatch(/^https:\/\/maps\.(apple|google)\.com\/\?q=Calle%20Test%201%2C%20M%C3%A1laga$/);
   });
 
-  test('«Escribe al estudio» lleva a la bandeja de mensajes', async ({ page }) => {
+  test('«Escribí al estudio» lleva a la bandeja de mensajes', async ({ page }) => {
     await abrir(page);
     await expect(page.getByTestId('escribe-al-estudio')).toHaveAttribute('href', `${base}/mensajes`);
   });

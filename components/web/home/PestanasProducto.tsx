@@ -69,7 +69,7 @@ export const PESTANAS_PRODUCTO: readonly PestanaProducto[] = [
   {
     id: 'equipo',
     etiqueta: 'Equipo',
-    titulo: 'Tu equipo, coordinado desde su móvil.',
+    titulo: 'Tu equipo, coordinado desde su celular.',
     puntos: [
       'Cada instructora ve su agenda, pasa lista y marca su disponibilidad y sus ausencias en la app del estudio.',
       'La tarifa por hora de cada instructora, a la vista solo de quien debe verla.',
@@ -155,11 +155,11 @@ export function PestanasProducto() {
       <div className="wh-contenedor">
         <div className="wh-cabecera lp-rv">
           <h2 id="wh-tabs-h" className="wh-h2">Así se ve tu estudio por dentro.</h2>
-          <p className="wh-lead">Elige un área y mira lo que Centra hace en ella.</p>
+          <p className="wh-lead">Elegí un área y mirá lo que Centra hace en ella.</p>
         </div>
         <PestanasCliente pestanas={pestanas} etiqueta="Áreas de Centra" />
         <div className="wh-video">
-          <p className="wh-video-titulo">¿Prefieres verlo en marcha? Centra por dentro, en 78 segundos.</p>
+          <p className="wh-video-titulo">¿Preferís verlo en marcha? Centra por dentro, en 78 segundos.</p>
           <VideoProducto />
         </div>
       </div>

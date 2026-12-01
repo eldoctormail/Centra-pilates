@@ -21,8 +21,8 @@ test('se pinta entero, lleva a «Hoy» y no dice qué decidió el estudio', () =
   const datos = { clase: 'Pilates Mat', cuando: 'jueves 18 sep, 10:00', sala: ' en Sala Mat', slug: 'pilates-boutique', sesionId: 's-1' };
   const texto = `${render(p.title, datos)} ${render(p.body, datos)}`;
   assert.equal(render(p.title, datos), 'El estudio ha revisado tu aviso');
-  assert.equal(render(p.body, datos), 'Sobre tu clase de Pilates Mat del jueves 18 sep, 10:00. Lo tienes en la app.');
-  assert.doesNotMatch(texto, /orden|habla|nota|justific|sanci|penaliz|motivo|salud/i);
+  assert.equal(render(p.body, datos), 'Sobre tu clase de Pilates Mat del jueves 18 sep, 10:00. Lo tenés en la app.');
+  assert.doesNotMatch(texto, /orden|hablá|nota|justific|sanci|penaliz|motivo|salud/i);
   assert.equal(p.deepLink?.(datos), '/portal/pilates-boutique/equipo');
 });
 

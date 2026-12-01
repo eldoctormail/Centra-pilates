@@ -108,7 +108,7 @@ test.describe('Tiempo trabajado del equipo', () => {
     await fila.getByLabel('Hora de salida').fill('19:00');
 
     await fila.getByRole('button', { name: 'Guardar corrección' }).click();
-    await expect(page.getByText('Indica el motivo del cambio')).toBeVisible();
+    await expect(page.getByText('Indicá el motivo del cambio')).toBeVisible();
     expect(patches).toHaveLength(0);
 
     await fila.getByPlaceholder('Ej.: olvidó fichar la salida').fill('Olvidó fichar la salida');
@@ -153,7 +153,7 @@ test.describe('Tiempo trabajado del equipo', () => {
     expect(lineas).toContain('Marta Ruiz;2026-09-16;09:00;;;;Por revisar;No');
   });
 
-  test('en el móvil se lee sin salirse de lado', async ({ page }) => {
+  test('en el celular se lee sin salirse de lado', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await abrir(page);
     const t = tarjeta(page);

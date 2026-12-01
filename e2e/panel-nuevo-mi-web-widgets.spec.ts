@@ -91,25 +91,25 @@ test('panel nuevo: la web ya contestada abre «Qué y dónde» con su línea de 
   await montar(page, { panelNuevo: true, plataforma: 'wordpress' });
   const pasos = page.getByRole('list', { name: 'Pasos' });
   await expect(pasos).toBeVisible({ timeout: 60_000 });
-  await expect(pasos.getByRole('button')).toHaveText([/Qué y dónde/, /Cómo se ve/, /Ponlo en tu web/]);
+  await expect(pasos.getByRole('button')).toHaveText([/Qué y dónde/, /Cómo se ve/, /Ponelo en tu web/]);
   await expect(pasos.getByRole('button', { name: 'Qué y dónde' })).toHaveAttribute('aria-current', 'step');
-  await expect(page.getByRole('heading', { name: 'Elige qué enseñas y dónde' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Elegí qué enseñás y dónde' })).toBeVisible();
   // El widget real sigue ahí: «Así lo verá tu alumna» y el cambio de dispositivo.
   await expect(page.getByRole('heading', { name: 'Así lo verá tu cliente' })).toBeVisible();
-  await expect(page.getByRole('group', { name: 'Dispositivo de la vista previa' }).getByRole('button')).toHaveText(['Ordenador', 'Móvil']);
+  await expect(page.getByRole('group', { name: 'Dispositivo de la vista previa' }).getByRole('button')).toHaveText(['Computadora', 'Móvil']);
   // «Primeros pasos» flota abajo a la derecha y taparía la vista previa: mientras se ve, se esconde.
   await expect(page.locator('[data-primeros-pasos]:visible')).toHaveCount(0);
-  await expect(page.getByRole('radiogroup', { name: 'Qué quieres poner en tu web' })).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'Qué querés poner en tu web' })).toBeVisible();
   await captura(page, 'widgets-1-que');
 
   await page.getByRole('button', { name: /Siguiente: cómo se ve/ }).click();
   await expect(pasos.getByRole('button', { name: 'Cómo se ve' })).toHaveAttribute('aria-current', 'step');
   await expect(page.getByRole('heading', { name: 'Cómo se ve', exact: true })).toBeVisible();
-  await expect(page.getByText('¿Cómo quieres que se vea?')).toBeVisible();
+  await expect(page.getByText('¿Cómo querés que se vea?')).toBeVisible();
   await captura(page, 'widgets-2-como');
 
-  await page.getByRole('button', { name: /Siguiente: ponlo en tu web/ }).click();
-  await expect(page.getByRole('heading', { name: 'Ponlo en tu web', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /Siguiente: ponelo en tu web/ }).click();
+  await expect(page.getByRole('heading', { name: 'Ponelo en tu web', exact: true })).toBeVisible();
   // El código sigue en el DOM (los tres pasos siempre montados).
   await expect(page.locator('pre')).toHaveCount(1);
   await expect(page.locator('pre')).toContainText(`/reservar/${SLUG}`);
@@ -134,9 +134,9 @@ test('panel nuevo: las dos vistas se cambian con las píldoras y la primera preg
   await captura(page, 'widgets-4-como-le-va');
 });
 
-test('panel nuevo: con algo copiado, la portada «Lo que tienes en tu web» y su botón para poner otra cosa', async ({ page }) => {
+test('panel nuevo: con algo copiado, la portada «Lo que tenés en tu web» y su botón para poner otra cosa', async ({ page }) => {
   await montar(page, { panelNuevo: true, plataforma: 'wordpress', copiados: true });
-  const portada = page.getByRole('region', { name: 'Lo que tienes en tu web' });
+  const portada = page.getByRole('region', { name: 'Lo que tenés en tu web' });
   await expect(portada).toBeVisible({ timeout: 60_000 });
   await expect(portada.getByRole('button', { name: 'Poner otra cosa en tu web' })).toBeVisible();
   await captura(page, 'widgets-5-tienes');
@@ -153,14 +153,14 @@ test('sin el panel nuevo: el constructor es el de siempre (navegación «Pasos»
   await montar(page, { panelNuevo: false, plataforma: 'wordpress' });
   await expect(page.getByRole('navigation', { name: 'Pasos' })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('list', { name: 'Pasos' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Elige qué enseñas y dónde' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Elegí qué enseñás y dónde' })).toHaveCount(0);
   await captura(page, 'widgets-antes-que');
 });
 
 test('panel nuevo: «Contenido de tu app» con el marco del panel nuevo y sus textos de siempre', async ({ page }) => {
   await page.setViewportSize({ width: Number(process.env.ANCHO ?? 1440), height: Number(process.env.ALTO ?? 900) });
   await montar(page, { panelNuevo: true, plataforma: 'wordpress', destino: '/configuracion?tab=web&abrir=contenido-de-tu-app' });
-  await expect(page.getByText(/Si no publicas ninguna tarjeta/)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/Si no publicás ninguna tarjeta/)).toBeVisible({ timeout: 60_000 });
   await captura(page, 'contenido-de-tu-app');
 });
 
@@ -207,23 +207,23 @@ for (const t of TAMANOS) {
       if (oscuro) await page.addInitScript(() => localStorage.setItem('panel-dark-mode', '1'));
       await montar(page, { panelNuevo: true, plataforma: 'wordpress', copiados: true });
       // 5 · lo que tienes (portada)
-      await expect(page.getByRole('region', { name: 'Lo que tienes en tu web' })).toBeVisible({ timeout: 90_000 });
-      await sinDesborde(page, 'lo que tienes');
+      await expect(page.getByRole('region', { name: 'Lo que tenés en tu web' })).toBeVisible({ timeout: 90_000 });
+      await sinDesborde(page, 'lo que tenés');
       // 1 · qué y dónde
       await page.getByRole('button', { name: 'Poner otra cosa en tu web' }).click();
-      await expect(page.getByRole('heading', { name: 'Elige qué enseñas y dónde' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Elegí qué enseñás y dónde' })).toBeVisible();
       await previaCargada(page);
       await sinDesborde(page, 'qué y dónde');
       // 2 · cómo se ve
       await page.getByRole('button', { name: /Siguiente: cómo se ve/ }).click();
-      await expect(page.getByText('¿Cómo quieres que se vea?')).toBeVisible();
+      await expect(page.getByText('¿Cómo querés que se vea?')).toBeVisible();
       await previaCargada(page);
       await sinDesborde(page, 'cómo se ve');
       // 3 · ponlo en tu web
-      await page.getByRole('button', { name: /Siguiente: ponlo en tu web/ }).click();
-      await expect(page.getByRole('heading', { name: 'Ponlo en tu web', exact: true })).toBeVisible();
+      await page.getByRole('button', { name: /Siguiente: ponelo en tu web/ }).click();
+      await expect(page.getByRole('heading', { name: 'Ponelo en tu web', exact: true })).toBeVisible();
       await previaCargada(page);
-      await sinDesborde(page, 'ponlo en tu web');
+      await sinDesborde(page, 'ponelo en tu web');
       // 4 · cómo le va
       const vistas = page.getByRole('group', { name: 'Qué ver' });
       await vistas.getByRole('button', { name: 'Cómo le va a tu página' }).click();
@@ -265,18 +265,18 @@ for (const t of [{ ancho: 1440, alto: 900 }, { ancho: 375, alto: 812 }]) {
     await montar(page, { panelNuevo: true, plataforma: 'wordpress', copiados: true });
     const abajo = () => page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     // 5 · portada → 1 · qué y dónde
-    await expect(page.getByRole('region', { name: 'Lo que tienes en tu web' })).toBeVisible({ timeout: 90_000 });
+    await expect(page.getByRole('region', { name: 'Lo que tenés en tu web' })).toBeVisible({ timeout: 90_000 });
     await abajo();
     await page.getByRole('button', { name: 'Poner otra cosa en tu web' }).click();
-    await tituloALaVista(page.getByRole('heading', { name: 'Elige qué enseñas y dónde' }), 'qué y dónde');
+    await tituloALaVista(page.getByRole('heading', { name: 'Elegí qué enseñás y dónde' }), 'qué y dónde');
     // 2 · cómo se ve (con «Siguiente», al final de la página)
     await abajo();
     await page.getByRole('button', { name: /Siguiente: cómo se ve/ }).click();
     await tituloALaVista(page.getByRole('heading', { name: 'Cómo se ve', exact: true }), 'cómo se ve');
     // 3 · ponlo en tu web
     await abajo();
-    await page.getByRole('button', { name: /Siguiente: ponlo en tu web/ }).click();
-    await tituloALaVista(page.getByRole('heading', { name: 'Ponlo en tu web', exact: true }), 'ponlo en tu web');
+    await page.getByRole('button', { name: /Siguiente: ponelo en tu web/ }).click();
+    await tituloALaVista(page.getByRole('heading', { name: 'Ponelo en tu web', exact: true }), 'ponelo en tu web');
     // Un paso de la línea de pasos, desde abajo
     await abajo();
     await page.getByRole('list', { name: 'Pasos' }).getByRole('button', { name: 'Cómo se ve' }).click();

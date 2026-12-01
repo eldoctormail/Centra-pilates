@@ -100,7 +100,7 @@ export const SECCIONES = [
     id: 'estudio',
     titulo: 'Mi estudio',
     resumen: 'Datos, horario, salas y sedes',
-    frase: 'Quién eres, dónde estás y cuándo abres: lo que ven tus clientes y lo que usa la agenda.',
+    frase: 'Quién sos, dónde estás y cuándo abrís: lo que ven tus clientes y lo que usa la agenda.',
     roles: SEDE,
     // Cada tarjeta de Mi estudio es una FILA con su valor de hoy, y se cambia en
     // su cajón (15-sep, v2). «Datos y contacto» eran siete campos y un cajón
@@ -109,10 +109,10 @@ export const SECCIONES = [
     tarjetas: [
       { id: 'nombre-y-direccion', titulo: 'Nombre y dirección', frase: 'Cómo se llama tu estudio y dónde está: sale en tu página de reservas y en tus correos.', guardado: 'barra', palabras: ['nombre', 'dirección', 'ciudad', 'código postal'] },
       { id: 'contacto', titulo: 'Contacto', frase: 'Dónde te escriben o te llaman tus clientes, y tu web.', guardado: 'barra', palabras: ['teléfono', 'email', 'web'] },
-      { id: 'horario', titulo: 'Horario', frase: 'Cuándo abres cada día: la agenda distingue un día cerrado de uno sin clases.', guardado: 'barra', roles: SEDE, palabras: ['apertura', 'abrir', 'días'] },
-      { id: 'cerrar-el-centro', titulo: 'Cerrar el centro', frase: 'Vacaciones, un puente o una reforma: se cancelan sus clases, y aquí ves y quitas los cierres que pusiste.', guardado: 'barra', roles: SEDE, palabras: ['vacaciones', 'feriados', 'festivos', 'cierre'] },
+      { id: 'horario', titulo: 'Horario', frase: 'Cuándo abrís cada día: la agenda distingue un día cerrado de uno sin clases.', guardado: 'barra', roles: SEDE, palabras: ['apertura', 'abrir', 'días'] },
+      { id: 'cerrar-el-centro', titulo: 'Cerrar el centro', frase: 'Vacaciones, un puente o una reforma: se cancelan sus clases, y acá ves y quitás los cierres que pusiste.', guardado: 'barra', roles: SEDE, palabras: ['vacaciones', 'feriados', 'festivos', 'cierre'] },
       { id: 'salas', titulo: 'Salas', frase: 'Tus salas y cuántas personas caben: esa cifra es el tope de lugares de cada clase.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'salas', roles: SEDE, palabras: ['aforo', 'capacidad', 'lugares', 'cupos', 'plazas', 'averías', 'máquinas'] },
-      { id: 'sedes', titulo: 'Sedes', frase: 'Tus otras sedes: cámbiate a una o añade otra.', guardado: 'accion', condicion: 'multiSede', palabras: ['cambiar de sede', 'centros', 'cadena'] },
+      { id: 'sedes', titulo: 'Sedes', frase: 'Tus otras sedes: cambiate a una o agregá otra.', guardado: 'accion', condicion: 'multiSede', palabras: ['cambiar de sede', 'centros', 'cadena'] },
       { id: 'certificado', titulo: 'Certificado Centra Verified Studio', frase: 'Un certificado oficial y verificable de que tu estudio está al día con Centra: para imprimir o compartir.', guardado: 'accion', palabras: ['certificación', 'verificado', 'diploma', 'sello'] },
     ],
   },
@@ -120,13 +120,13 @@ export const SECCIONES = [
     id: 'clases',
     titulo: 'Mis clases y citas',
     resumen: 'Tipos de clase y citas individuales',
-    frase: 'Lo que ofreces: los tipos de clase que programas en la agenda y las citas individuales.',
+    frase: 'Lo que ofrecés: los tipos de clase que programás en la agenda y las citas individuales.',
     roles: SEDE,
     // Los servicios de cita llevan precio y el catálogo de la cadena es de todas
     // las sedes: solo la propietaria.
     tarjetas: [
-      { id: 'tipos-de-clase', titulo: 'Tipos de clase', frase: 'Reformer, Suelo, Embarazadas…: nombre, duración, lugares y, si quieres, sus propias reglas de reserva.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'tipos-de-clase', roles: SEDE, palabras: ['reformer', 'suelo', 'mat', 'duración'] },
-      { id: 'catalogo-de-la-cadena', titulo: 'Catálogo de la cadena', frase: 'Tipos de clase comunes a tus sedes. Se copian a cada sede al crearla o al pulsar «Aplicar catálogo».', guardado: 'catalogo', condicion: 'cadena' },
+      { id: 'tipos-de-clase', titulo: 'Tipos de clase', frase: 'Reformer, Suelo, Embarazadas…: nombre, duración, lugares y, si querés, sus propias reglas de reserva.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'tipos-de-clase', roles: SEDE, palabras: ['reformer', 'suelo', 'mat', 'duración'] },
+      { id: 'catalogo-de-la-cadena', titulo: 'Catálogo de la cadena', frase: 'Tipos de clase comunes a tus sedes. Se copian a cada sede al crearla o al tocar «Aplicar catálogo».', guardado: 'catalogo', condicion: 'cadena' },
       { id: 'servicios-de-cita', titulo: 'Servicios de cita', frase: 'Sesiones individuales, como una clase privada o una valoración.', guardado: 'catalogo', ancho: 'amplio' },
       { id: 'horario-de-citas', titulo: 'Horario de citas', frase: 'Las horas en que cada instructora acepta citas.', guardado: 'barra', ancho: 'amplio', roles: SEDE },
     ],
@@ -148,12 +148,12 @@ export const SECCIONES = [
       { id: 'recuperaciones', titulo: 'Recuperaciones', frase: 'Cuántas recuperaciones sin usar guarda cada cliente, cuándo caducan y si se dan solas al cerrar la semana.', guardado: 'barra', palabras: ['caducidad', 'tope', 'recuperar clase', 'clases pendientes'] },
       { id: 'si-se-cancela-una-clase', titulo: 'Si se cancela una clase entera', frase: 'Si tus clientes recuperan la sesión cuando una clase no sale, y cuántas hacen falta para que salga.', guardado: 'barra', palabras: ['mínimo de asistentes', 'clase cancelada'] },
       { id: 'lista-de-espera', titulo: 'Lista de espera', frase: 'Si una clase llena admite lista de espera y cuánto tiempo hay para aceptar un lugar que se libera.', guardado: 'barra', palabras: ['lugar libre', 'clase llena'] },
-      { id: 'asistencia', titulo: 'Asistencia y acceso', frase: 'Si pasas lista, si tus clientes entran con su QR y si pides confirmación a quien suele faltar.', guardado: 'barra', palabras: ['pasar lista', 'check-in', 'qr', 'control de acceso', 'escanear'] },
+      { id: 'asistencia', titulo: 'Asistencia y acceso', frase: 'Si pasás lista, si tus clientes entran con su QR y si pedís confirmación a quien suele faltar.', guardado: 'barra', palabras: ['pasar lista', 'check-in', 'qr', 'control de acceso', 'escanear'] },
       { id: 'si-cancela-tarde-o-no-viene', titulo: 'Si cancela tarde o no viene', frase: 'Un cargo fijo a su tarjeta guardada, si tiene una, cuando cancela tarde o no viene sin avisar.', guardado: 'barra', palabras: ['penalización', 'cargo', 'falta sin avisar'] },
       { id: 'si-se-queda-sin-cuota', titulo: 'Si se queda sin cuota', frase: 'Qué pasa con su clase fija cuando su cuota se cancela, se pausa o no se renueva.', guardado: 'barra', palabras: ['clase fija', 'clases fijas', 'lugar fijo', 'cuota', 'baja', 'impago', 'pausa'] },
-      { id: 'plaza-fija-desde-la-app', titulo: 'Peticiones desde su app', frase: 'Si tus clientes pueden pedir una clase fija o una pausa desde su app, y si las apruebas tú o se dan solas.', guardado: 'barra', palabras: ['clase fija', 'lugar fijo', 'pausa', 'app', 'autoservicio', 'pedir', 'aprobación automática', 'aprobar'] },
+      { id: 'plaza-fija-desde-la-app', titulo: 'Peticiones desde su app', frase: 'Si tus clientes pueden pedir una clase fija o una pausa desde su app, y si las aprobás vos o se dan solas.', guardado: 'barra', palabras: ['clase fija', 'lugar fijo', 'pausa', 'app', 'autoservicio', 'pedir', 'aprobación automática', 'aprobar'] },
       { id: 'si-pausa-su-plaza-fija', titulo: 'Si pausa su clase fija', frase: 'Si durante una pausa su sitio queda libre para otro cliente, y qué pasa al terminar.', guardado: 'barra', palabras: ['clase fija', 'lugar fijo', 'pausa', 'vacaciones', 'sitio', 'volver'] },
-      { id: 'ajuste-avisar-alumnas', titulo: 'Avisos a los clientes', frase: 'Si por una baja una clase cambia de instructora, se mueve o se cancela, avisa a sus clientes por email y en su app.', guardado: 'al-pulsar', palabras: ['sustitución', 'cambio de instructora'] },
+      { id: 'ajuste-avisar-alumnas', titulo: 'Avisos a los clientes', frase: 'Si por una baja una clase cambia de instructora, se mueve o se cancela, avisá a sus clientes por email y en su app.', guardado: 'al-pulsar', palabras: ['sustitución', 'cambio de instructora'] },
     ],
   },
   {
@@ -163,33 +163,33 @@ export const SECCIONES = [
     frase: 'Cómo te pagan tus clientes y qué sale en tus facturas.',
     roles: SOLO_PROPIETARIA,
     tarjetas: [
-      { id: 'facturacion', titulo: 'Facturación', frase: FUNCIONES_DE_ESPANA ? 'Si Centra emite una factura en cada cobro, con su registro para Veri*Factu, o si tus facturas las haces fuera.' : 'Si Centra genera un comprobante interno en cada cobro. La factura legal de ARCA va en su propia fila.', guardado: 'barra', palabras: ['verifactu', 'aeat', 'justificante', 'gestoría', 'factura'] },
+      { id: 'facturacion', titulo: 'Facturación', frase: FUNCIONES_DE_ESPANA ? 'Si Centra emite una factura en cada cobro, con su registro para Veri*Factu, o si tus facturas las hacés fuera.' : 'Si Centra genera un comprobante interno en cada cobro. La factura legal de ARCA va en su propia fila.', guardado: 'barra', palabras: ['verifactu', 'aeat', 'justificante', 'gestoría', 'factura'] },
       { id: 'factura-electronica', titulo: 'Factura electrónica de ARCA', frase: 'Tu CUIT, punto de venta y certificado para emitir facturas con CAE desde cada recibo cobrado.', guardado: 'accion', palabras: ['arca', 'afip', 'cae', 'factura c', 'factura b', 'monotributo', 'certificado'] },
       { id: 'datos-fiscales', titulo: 'Datos fiscales e IVA', frase: FUNCIONES_DE_ESPANA ? 'Razón social, NIF e IVA de tus facturas. Cambiar el IVA solo afecta a las facturas nuevas.' : 'Razón social, CUIT e IVA de tus comprobantes. Cambiar el IVA solo afecta a los nuevos.', guardado: 'barra', palabras: ['nif', 'cif', 'cuit', 'razón social', 'facturas', 'impuestos'] },
       { id: 'cuando-se-cobra-la-cuota', titulo: 'Cuándo se cobra la cuota mensual', frase: 'Cada cliente en su aniversario, o todas el día 1 de cada mes.', guardado: 'barra', palabras: ['día 1', 'fecha de cobro', 'aniversario', 'mensual'] },
-      { id: 'domiciliaciones', titulo: 'Domiciliaciones bancarias', frase: 'Los datos que pide tu banco para cobrar recibos domiciliados. Con ellos generas la remesa en Cobros.', guardado: 'barra', palabras: ['sepa', 'banco', 'remesa', 'recibos'] },
+      { id: 'domiciliaciones', titulo: 'Domiciliaciones bancarias', frase: 'Los datos que pide tu banco para cobrar recibos domiciliados. Con ellos generás la remesa en Cobros.', guardado: 'barra', palabras: ['sepa', 'banco', 'remesa', 'recibos'] },
       { id: 'devoluciones', titulo: 'Devoluciones', frase: FUNCIONES_DE_ESPANA ? 'Permite devolver un cobro desde la ficha del cliente; el dinero vuelve a su tarjeta.' : 'Permite devolver un cobro de Mercado Pago desde la ficha del cliente; el dinero vuelve por donde pagó.', guardado: 'barra', palabras: ['reembolso', 'devolver'] },
       { id: 'si-se-cancela-una-cuota', titulo: 'Si se cancela una cuota', frase: 'Qué pasa con su recibo pendiente al cancelarla, y si el cliente puede renovarla sola desde su app.', guardado: 'barra', palabras: ['recibo pendiente', 'deuda', 'anular recibo', 'reintentos', 'impago', 'renovar'] },
       { id: 'congelar-una-cuota', titulo: 'Congelar una cuota o un bono', frase: 'Si se puede congelar una cuota o un bono, y cuántos días como máximo alarga su fecha de fin.', guardado: 'barra', palabras: ['congelar', 'congelación', 'pausar', 'pausa', 'vacaciones', 'baja temporal', 'descongelar'] },
       // Salió de Motivación el 20-oct: un descuento es dinero, no constancia, y no
       // depende del plan de gamificación.
-      { id: 'codigos-descuento', titulo: 'Códigos de descuento', frase: 'Códigos que tus clientes usan al pagar, o que canjeas tú en el mostrador.', guardado: 'catalogo', herramienta: 'codigos-descuento', palabras: ['descuento', 'promoción', 'cupón', 'oferta'] },
+      { id: 'codigos-descuento', titulo: 'Códigos de descuento', frase: 'Códigos que tus clientes usan al pagar, o que canjeas vos en el mostrador.', guardado: 'catalogo', herramienta: 'codigos-descuento', palabras: ['descuento', 'promoción', 'cupón', 'oferta'] },
     ],
   },
   {
     id: 'altas',
     titulo: 'Alta de clientes',
     resumen: 'Contrato, compra, ficha, etiquetas y salud',
-    frase: 'Lo que acepta y rellena un cliente nuevo, y qué datos guardas de cada una.',
+    frase: 'Lo que acepta y rellena un cliente nuevo, y qué datos guardás de cada una.',
     roles: SOLO_PROPIETARIA,
     tarjetas: [
       { id: 'contrato-y-privacidad', titulo: 'Contrato y privacidad', frase: 'Los textos que acepta cada cliente al darse de alta. Se guarda qué aceptó, cuándo y con qué nombre.', guardado: 'barra', palabras: ['términos', 'condiciones', 'rgpd', 'firma'] },
       { id: 'compra-desde-tu-enlace', titulo: 'Compra desde tu enlace', frase: 'Si alguien que aún no es cliente compra un bono en tu página: que se registre antes de pagar o que pague directamente.', guardado: 'barra', palabras: ['registro', 'comprar un bono'] },
-      { id: 'datos-extra-de-la-ficha', titulo: 'Datos extra de la ficha', frase: 'Preguntas tuyas, como su objetivo o cómo te conoció. Salen en el alta, en su ficha y, si quieres, en su app.', guardado: 'catalogo', palabras: ['campos', 'preguntas'] },
+      { id: 'datos-extra-de-la-ficha', titulo: 'Datos extra de la ficha', frase: 'Preguntas tuyas, como su objetivo o cómo te conoció. Salen en el alta, en su ficha y, si querés, en su app.', guardado: 'catalogo', palabras: ['campos', 'preguntas'] },
       { id: 'preguntas-en-su-app', titulo: 'Preguntar los datos extra en su app', frase: 'Tu cliente contesta tus «Datos extra» en su app antes de reservar o comprar. Las obligatorias no se saltan.', guardado: 'al-pulsar', palabras: ['preguntas', 'obligatorias', 'registro', 'alta', 'formulario'] },
       { id: 'valoracion-inicial', titulo: 'Valoración inicial', frase: 'Tus clientes te cuentan qué buscan antes de sus primeras clases.', guardado: 'al-pulsar', palabras: ['objetivos'] },
-      { id: 'cuestionario-de-salud', titulo: 'Cuestionario de salud', frase: 'Preguntas de salud que rellenáis tú o tus instructoras en la ficha de cada cliente; ella no lo rellena.', guardado: 'catalogo', palabras: ['lesiones'] },
-      { id: 'etiquetas', titulo: 'Etiquetas', frase: 'Agrupa a tus clientes a tu manera, como «Mamás»: las pones en su ficha y filtras por ellas.', guardado: 'catalogo', palabras: ['etiqueta', 'vip', 'grupo', 'grupos', 'agrupar', 'segmento', 'color', 'colores'] },
+      { id: 'cuestionario-de-salud', titulo: 'Cuestionario de salud', frase: 'Preguntas de salud que rellenáis vos o tus instructoras en la ficha de cada cliente; ella no lo rellena.', guardado: 'catalogo', palabras: ['lesiones'] },
+      { id: 'etiquetas', titulo: 'Etiquetas', frase: 'Agrupá a tus clientes a tu manera, como «Mamás»: las ponés en su ficha y filtras por ellas.', guardado: 'catalogo', palabras: ['etiqueta', 'vip', 'grupo', 'grupos', 'agrupar', 'segmento', 'color', 'colores'] },
     ],
   },
   {
@@ -199,10 +199,10 @@ export const SECCIONES = [
     frase: 'Los correos que Centra envía sola a tus clientes y los canales para escribirles.',
     roles: SOLO_PROPIETARIA,
     tarjetas: [
-      { id: 'correos-automaticos', titulo: 'Correos automáticos', frase: 'Bienvenida, reserva, recordatorio, cancelación…: apaga los que no quieras o cambia lo que dicen.', guardado: 'catalogo', herramienta: 'correos-automaticos', palabras: ['emails', 'recordatorio', 'bienvenida', 'plantillas'] },
-      { id: 'avisos-del-movil', titulo: 'Avisos en el móvil', frase: 'Cuándo le llega a cada cliente el recordatorio de su clase y qué dicen los avisos de su móvil, con tus palabras.', guardado: 'catalogo', herramienta: 'avisos-del-movil', palabras: ['push', 'notificaciones', 'antelación', 'recordatorio de clase', 'textos'] },
-      { id: 'pedir-valoraciones-email', titulo: 'Pedir valoración por email', frase: 'Envía un correo después de cada clase asistida. Los avisos dentro de la app siguen activos.', guardado: 'al-pulsar', palabras: ['emails de valoración', 'desactivar valoración', 'encuesta de clase'] },
-      { id: 'resenas-y-premio', titulo: 'Reseñas y premio', frase: 'El enlace de tu página de reseñas y, si quieres, un descuento para quien valora una clase.', guardado: 'barra', palabras: ['reseñas', 'reseña', 'opiniones', 'google', 'valoración', 'valorar', 'premio', 'descuento', 'enlace de reseñas'] },
+      { id: 'correos-automaticos', titulo: 'Correos automáticos', frase: 'Bienvenida, reserva, recordatorio, cancelación…: apagá los que no quieras o cambiá lo que dicen.', guardado: 'catalogo', herramienta: 'correos-automaticos', palabras: ['emails', 'recordatorio', 'bienvenida', 'plantillas'] },
+      { id: 'avisos-del-movil', titulo: 'Avisos en el celular', frase: 'Cuándo le llega a cada cliente el recordatorio de su clase y qué dicen los avisos de su celular, con tus palabras.', guardado: 'catalogo', herramienta: 'avisos-del-movil', palabras: ['push', 'notificaciones', 'antelación', 'recordatorio de clase', 'textos'] },
+      { id: 'pedir-valoraciones-email', titulo: 'Pedir valoración por email', frase: 'Enviá un correo después de cada clase asistida. Los avisos dentro de la app siguen activos.', guardado: 'al-pulsar', palabras: ['emails de valoración', 'desactivar valoración', 'encuesta de clase'] },
+      { id: 'resenas-y-premio', titulo: 'Reseñas y premio', frase: 'El enlace de tu página de reseñas y, si querés, un descuento para quien valora una clase.', guardado: 'barra', palabras: ['reseñas', 'reseña', 'opiniones', 'google', 'valoración', 'valorar', 'premio', 'descuento', 'enlace de reseñas'] },
       { id: 'integracion-resend', titulo: 'Nombre y respuesta de tus correos', frase: 'El nombre que ven tus clientes como remitente y la dirección donde llegan sus respuestas.', guardado: 'catalogo', palabras: ['remitente', 'emails'] },
     ],
   },
@@ -222,7 +222,7 @@ export const SECCIONES = [
       { id: 'reglas', titulo: 'Cómo funcionan tus créditos', frase: 'Cómo se llaman, cuánto duran y cuántas clases por semana mantienen la racha de un cliente.', guardado: 'barra', palabras: ['racha', 'puntos', 'caducidad'] },
       { id: 'creditos-por-accion', titulo: 'Créditos por acción', frase: 'Cuántos créditos gana un cliente con cada cosa: asistir, renovar, traer a alguien o comprar.', guardado: 'barra', palabras: ['referidos', 'asistencia', 'compra'] },
       { id: 'recompensas', titulo: 'Recompensas', frase: 'Lo que tus clientes pueden canjear con sus créditos.', guardado: 'catalogo', palabras: ['premios'] },
-      { id: 'logros', titulo: 'Logros', frase: 'Lo que desbloquean tus clientes al llegar a una cifra que eliges, como 10 clases.', guardado: 'catalogo', palabras: ['insignias'] },
+      { id: 'logros', titulo: 'Logros', frase: 'Lo que desbloquean tus clientes al llegar a una cifra que elegís, como 10 clases.', guardado: 'catalogo', palabras: ['insignias'] },
       { id: 'niveles', titulo: 'Niveles', frase: 'El nivel sube con los créditos ganados en total; canjear nunca lo hace bajar.', guardado: 'catalogo' },
       { id: 'retos', titulo: 'Retos', frase: 'Objetivos con fecha de inicio y fin: solo cuenta lo que pasa dentro de ese periodo.', guardado: 'catalogo', palabras: ['desafíos'] },
       { id: 'canjes', titulo: 'Canjes', frase: 'Las recompensas que han pedido tus clientes: las que faltan por entregar y su historial.', guardado: 'accion', herramienta: 'canjes', palabras: ['entregar', 'pedidos'] },
@@ -234,7 +234,7 @@ export const SECCIONES = [
     id: 'marca',
     titulo: 'Marca',
     resumen: 'Logo, color y textos de tu app',
-    frase: 'Cómo te reconocen tus clientes: tu logo, tu color y cómo te presentas en su app.',
+    frase: 'Cómo te reconocen tus clientes: tu logo, tu color y cómo te presentás en su app.',
     roles: SOLO_PROPIETARIA,
     palabras: ['imagen', 'identidad'],
     // Filas con su valor de hoy (16-sep, v2). Convivían TRES formas de guardar en
@@ -251,10 +251,10 @@ export const SECCIONES = [
       // Su id se queda (enlaces de la guía y de correos ya enviados), pero desde el
       // 22-sep es una pantalla propia: el estilo, el color, la tipografía y la
       // portada de la app de la alumna (/configuracion/apariencia).
-      { id: 'color-de-marca', titulo: 'Apariencia de tu app', frase: 'El estilo, tu color, la tipografía y la portada de la app de tus clientes, probados en un móvil antes de publicar.', guardado: 'accion', palabras: ['colores', 'color', 'tema', 'apariencia', 'estilo', 'tipografía', 'fuente', 'portada'] },
+      { id: 'color-de-marca', titulo: 'Apariencia de tu app', frase: 'El estilo, tu color, la tipografía y la portada de la app de tus clientes, probados en un celular antes de publicar.', guardado: 'accion', palabras: ['colores', 'color', 'tema', 'apariencia', 'estilo', 'tipografía', 'fuente', 'portada'] },
       // Su ancla y su id se quedan: los llevan enlaces de la guía, de la ayuda y
       // de correos ya enviados.
-      { id: 'textos-de-tu-app', titulo: 'Cómo te presentas', frase: 'Tu descripción, tu lema, tu año de apertura y las normas de tu centro.', guardado: 'barra', palabras: ['presentación', 'lema', 'normas', 'textos de tu app'] },
+      { id: 'textos-de-tu-app', titulo: 'Cómo te presentás', frase: 'Tu descripción, tu lema, tu año de apertura y las normas de tu centro.', guardado: 'barra', palabras: ['presentación', 'lema', 'normas', 'textos de tu app'] },
       { id: 'textos-de-bienvenida', titulo: 'Textos de bienvenida', frase: 'Las frases que lee tu cliente al abrir su app: bajo el saludo, en la portada y a mano.', guardado: 'barra', palabras: ['bienvenida', 'frase a mano', 'portada'] },
     ],
   },
@@ -268,12 +268,12 @@ export const SECCIONES = [
       { id: 'direccion-y-enlaces', titulo: 'Dirección y enlaces', frase: 'El enlace de la app de tus clientes, el de tu página de reservas (para tu web) y el QR de cada uno para imprimir.', guardado: 'accion', palabras: ['enlace', 'app', 'portal', 'página de reservas', 'url', 'qr', 'código qr', 'cartel', 'escaparate'] },
       // «Mi web» guiada (21-oct-2026, decisión 4 de «Mi app»): la descripción sale en tu página de
       // reservas y en Network, no en la app. El dato es el mismo que el de «Cómo te presentas» de «Mi app».
-      { id: 'presentacion-web', titulo: 'Cómo te presentas', frase: 'Dos o tres frases sobre tu estudio. Salen en tu página de reservas y en Centra Network.', guardado: 'barra', condicion: 'miWebNueva', palabras: ['descripción', 'presentación', 'sobre nosotros'] },
-      { id: 'pagina-publica', titulo: 'Ocultar tu página', frase: 'Mientras la preparas, tu página de reservas y la app de tus clientes enseñan un aviso en vez de tus clases.', guardado: 'barra', palabras: ['ocultar', 'privada', 'visible', 'esconder', 'clave'] },
+      { id: 'presentacion-web', titulo: 'Cómo te presentás', frase: 'Dos o tres frases sobre tu estudio. Salen en tu página de reservas y en Centra Network.', guardado: 'barra', condicion: 'miWebNueva', palabras: ['descripción', 'presentación', 'sobre nosotros'] },
+      { id: 'pagina-publica', titulo: 'Ocultar tu página', frase: 'Mientras la preparás, tu página de reservas y la app de tus clientes enseñan un aviso en vez de tus clases.', guardado: 'barra', palabras: ['ocultar', 'privada', 'visible', 'esconder', 'clave'] },
       // El directorio NO mira si la página está oculta (lib/configuracion/pagina-publica.ts):
       // se dice aquí, que es donde las dos filas conviven, y no solo dentro del cajón de ocultarla.
       { id: 'network', titulo: 'Aparecer en Centra Network', frase: 'Tu estudio sale en el buscador de estudios de Centra. Aunque ocultes tu página, seguirá saliendo ahí.', guardado: 'al-pulsar', palabras: ['directorio', 'buscador de estudios'] },
-      { id: 'contenido-de-tu-app', titulo: 'Contenido de tu app', frase: 'Las tarjetas de «Descubre» de su app; el mensaje destacado y los avisos de aquí se guardan, pero hoy no salen.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'contenido-de-tu-app', palabras: ['descubre', 'tablón', 'mensaje destacado'] },
+      { id: 'contenido-de-tu-app', titulo: 'Contenido de tu app', frase: 'Las tarjetas de «Descubrí» de su app; el mensaje destacado y los avisos de acá se guardan, pero hoy no salen.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'contenido-de-tu-app', palabras: ['descubre', 'tablón', 'mensaje destacado'] },
       { id: 'widgets', titulo: 'Widgets para tu web', frase: 'Tu horario, tus precios y la cuenta de tus clientes dentro de tu propia web, con un código para pegar.', guardado: 'accion', ancho: 'amplio', herramienta: 'widgets', palabras: ['incrustar', 'código', 'visitas'] },
     ],
   },
@@ -281,7 +281,7 @@ export const SECCIONES = [
     id: 'equipo',
     titulo: 'Mi equipo',
     resumen: 'Roles, sustituciones, pagos y la app de tus instructoras',
-    frase: 'Qué puede hacer cada persona de tu equipo, cómo se cubren las bajas y cómo les pagas.',
+    frase: 'Qué puede hacer cada persona de tu equipo, cómo se cubren las bajas y cómo les pagás.',
     roles: SOLO_PROPIETARIA,
     // Filas con su valor de hoy (16-sep, v2), como el resto: el sí/no de crear
     // clases se guarda al tocarlo, y lo que se gestiona en otra pantalla
@@ -292,7 +292,7 @@ export const SECCIONES = [
     tarjetas: [
       // «siempre pueden editar las suyas» dejó de ser verdad al retirarse Centra
       // Core (14-sep): la instructora solo trabaja en la app, y allí no edita clases.
-      { id: 'ajuste-instructoras-crean-clases', titulo: 'Las instructoras crean sus clases', frase: 'Si pueden crear clases suyas desde su app o solo dan las que tú les asignas.', guardado: 'al-pulsar', palabras: ['profesoras', 'nueva clase'] },
+      { id: 'ajuste-instructoras-crean-clases', titulo: 'Las instructoras crean sus clases', frase: 'Si pueden crear clases suyas desde su app o solo dan las que vos les asignás.', guardado: 'al-pulsar', palabras: ['profesoras', 'nueva clase'] },
       { id: 'app-de-tus-instructoras', titulo: 'La app de tus instructoras', frase: 'El enlace para que entren con su cuenta a su agenda, sus bajas, su disponibilidad y sus clientes.', guardado: 'accion', palabras: ['app instructoras', 'profesoras', 'enlace'] },
     ],
   },
@@ -300,7 +300,7 @@ export const SECCIONES = [
     id: 'conexiones',
     titulo: 'Integraciones',
     resumen: 'Cobros, WhatsApp, calendario, plataformas y API',
-    frase: 'Cobrar, escribir, tu agenda, marketing, plataformas y tu API: todo lo que conectas.',
+    frase: 'Cobrar, escribir, tu agenda, marketing, plataformas y tu API: todo lo que conectás.',
     roles: SOLO_PROPIETARIA,
     // El módulo de integraciones (16-oct-2026, petición del fundador): una fila
     // por conexión con UN estado, agrupadas por la pregunta que se hace la
@@ -311,18 +311,18 @@ export const SECCIONES = [
     // dejan una fila que lo dice. El id de sección sigue siendo `conexiones`
     // para no romper `?tab=conexiones`, marcadores ni callbacks de OAuth.
     tarjetas: [
-      { id: 'integracion-stripe', titulo: 'Cobro con tarjeta (Stripe)', frase: 'Cobra bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.', guardado: 'accion', palabras: ['pago online', 'tarjeta'] },
-      { id: 'datafono', titulo: 'Datáfono', frase: 'Mandas el importe desde la Caja y la venta queda cobrada sola. Hoy, el de Stripe; SumUp y el de tu banco, próximamente.', guardado: 'accion', palabras: ['tpv', 'lector', 'terminal', 'stripe terminal', 'sumup', 'datáfono del banco', 'tarjeta', 'caja', 'mostrador'] },
+      { id: 'integracion-stripe', titulo: 'Cobro con tarjeta (Stripe)', frase: 'Cobrá bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.', guardado: 'accion', palabras: ['pago online', 'tarjeta'] },
+      { id: 'datafono', titulo: 'Datáfono', frase: 'Mandás el importe desde la Caja y la venta queda cobrada sola. Hoy, el de Stripe; SumUp y el de tu banco, próximamente.', guardado: 'accion', palabras: ['tpv', 'lector', 'terminal', 'stripe terminal', 'sumup', 'datáfono del banco', 'tarjeta', 'caja', 'mostrador'] },
       { id: 'integracion-whatsapp', titulo: 'WhatsApp', frase: 'Recordatorios y avisos desde tu número de WhatsApp Business.', guardado: 'accion', palabras: ['mensajes'] },
-      { id: 'integracion-gmail', titulo: 'Gmail (ya no se usa)', frase: 'Ya no trae contactos. Si lo tenías conectado, desconéctalo desde aquí.', guardado: 'accion', condicion: 'gmailConectado' },
-      { id: 'integracion-google_calendar', titulo: 'Google Calendar', frase: 'Copia las clases de las próximas 4 semanas a tu calendario al pulsar «Sincronizar ahora»; no se actualiza solo.', guardado: 'accion', palabras: ['calendario'] },
-      { id: 'integracion-zoom', titulo: 'Zoom', frase: 'Crea una reunión de Zoom para cada clase de los tipos marcados como online.', guardado: 'accion', palabras: ['online', 'videollamada'] },
-      { id: 'integracion-kisi', titulo: 'Kisi', frase: 'Abre la puerta de tu estudio sola con cada check-in de tus clientes.', guardado: 'accion', palabras: ['puerta', 'cerradura'] },
-      { id: 'integracion-klaviyo', titulo: 'Klaviyo', frase: 'Lleva a Klaviyo los clientes que aceptaron recibir marketing, cada vez que pulsas «Sincronizar ahora».', guardado: 'accion', palabras: ['marketing', 'listas'] },
-      { id: 'integracion-mailchimp', titulo: 'Mailchimp', frase: 'Lleva a tu audiencia de Mailchimp los clientes que aceptaron recibir marketing, al pulsar «Sincronizar ahora».', guardado: 'accion', palabras: ['marketing', 'newsletter', 'audiencia'] },
-      { id: 'plataformas-externas', titulo: FUNCIONES_DE_ESPANA ? 'ClassPass, Urban Sports Club y Wellhub' : 'ClassPass y Wellhub', frase: 'Si vendes lugares en estas plataformas, apunta sus reservas en la clase para no vender dos veces el mismo hueco.', guardado: 'accion', palabras: ['classpass', 'urban sports club', 'usc', 'wellhub', 'gympass', 'plataformas', 'agregadores'] },
-      { id: 'integracion-zapier', titulo: 'Zapier', frase: 'Conecta Centra con miles de apps. La conexión se autoriza desde Zapier, no desde aquí.', guardado: 'accion', palabras: ['automatizar', 'apps'] },
-      { id: 'aplicaciones-con-acceso', titulo: 'Aplicaciones con acceso', frase: 'Apps como Zapier con permiso para ver datos de tu estudio; puedes quitárselo.', guardado: 'accion', palabras: ['zapier', 'permisos'] },
+      { id: 'integracion-gmail', titulo: 'Gmail (ya no se usa)', frase: 'Ya no trae contactos. Si lo tenías conectado, desconectalo desde acá.', guardado: 'accion', condicion: 'gmailConectado' },
+      { id: 'integracion-google_calendar', titulo: 'Google Calendar', frase: 'Copiá las clases de las próximas 4 semanas a tu calendario al tocar «Sincronizar ahora»; no se actualiza solo.', guardado: 'accion', palabras: ['calendario'] },
+      { id: 'integracion-zoom', titulo: 'Zoom', frase: 'Creá una reunión de Zoom para cada clase de los tipos marcados como online.', guardado: 'accion', palabras: ['online', 'videollamada'] },
+      { id: 'integracion-kisi', titulo: 'Kisi', frase: 'Abrí la puerta de tu estudio sola con cada check-in de tus clientes.', guardado: 'accion', palabras: ['puerta', 'cerradura'] },
+      { id: 'integracion-klaviyo', titulo: 'Klaviyo', frase: 'Lleva a Klaviyo los clientes que aceptaron recibir marketing, cada vez que tocás «Sincronizar ahora».', guardado: 'accion', palabras: ['marketing', 'listas'] },
+      { id: 'integracion-mailchimp', titulo: 'Mailchimp', frase: 'Lleva a tu audiencia de Mailchimp los clientes que aceptaron recibir marketing, al tocar «Sincronizar ahora».', guardado: 'accion', palabras: ['marketing', 'newsletter', 'audiencia'] },
+      { id: 'plataformas-externas', titulo: FUNCIONES_DE_ESPANA ? 'ClassPass, Urban Sports Club y Wellhub' : 'ClassPass y Wellhub', frase: 'Si vendés lugares en estas plataformas, apunta sus reservas en la clase para no vender dos veces el mismo hueco.', guardado: 'accion', palabras: ['classpass', 'urban sports club', 'usc', 'wellhub', 'gympass', 'plataformas', 'agregadores'] },
+      { id: 'integracion-zapier', titulo: 'Zapier', frase: 'Conectá Centra con miles de apps. La conexión se autoriza desde Zapier, no desde acá.', guardado: 'accion', palabras: ['automatizar', 'apps'] },
+      { id: 'aplicaciones-con-acceso', titulo: 'Aplicaciones con acceso', frase: 'Apps como Zapier con permiso para ver datos de tu estudio; podés quitárselo.', guardado: 'accion', palabras: ['zapier', 'permisos'] },
       { id: 'api-publica', titulo: 'API para tu contabilidad', frase: 'Claves para que tu programa de contabilidad (u otro) lea tus cobros, facturas y clientes.', guardado: 'accion', palabras: ['api', 'contabilidad', 'gestoría', 'clave', 'integración', 'holded', 'a3', 'sage'] },
     ],
   },
@@ -330,7 +330,7 @@ export const SECCIONES = [
     id: 'datos',
     titulo: 'Datos y seguridad',
     resumen: 'Exportar tus datos, IA y acceso',
-    frase: 'Llévate una copia de los datos de tu estudio y decide cómo se tratan.',
+    frase: 'Llevate una copia de los datos de tu estudio y decidí cómo se tratan.',
     roles: SOLO_PROPIETARIA,
     tarjetas: [
       // La única forma de llevarte tus datos: «Exportar a Excel» se retiró el
@@ -340,8 +340,8 @@ export const SECCIONES = [
       // sola con datos de sus alumnas (lib/decision/redaccion-ia.ts).
       // Verificación en dos pasos (2-oct-2026): cada persona la activa en «Mi
       // perfil»; aquí la propietaria la exige a todo el equipo del panel.
-      { id: 'doble-factor-equipo', titulo: 'Verificación en dos pasos para todo el equipo', frase: 'Quien entra al panel la activará con una app de autenticación y, al entrar, escribirá un código del correo o de la app. Actívala antes para ti en «Mi perfil».', guardado: 'al-pulsar', palabras: ['doble factor', '2fa', 'mfa', 'seguridad', 'código', 'contraseña', 'autenticación'] },
-      { id: 'redaccion-ia', titulo: 'Redactar con IA', frase: 'Las sugerencias del Centro de Control y los mensajes de tus automatizaciones se redactan con IA. Si lo apagas, salen con su texto de serie y no se envía ningún dato de tus clientes a la IA.', guardado: 'al-pulsar', palabras: ['inteligencia artificial', 'ia', 'anthropic', 'privacidad', 'rgpd'] },
+      { id: 'doble-factor-equipo', titulo: 'Verificación en dos pasos para todo el equipo', frase: 'Quien entra al panel la activará con una app de autenticación y, al entrar, escribirá un código del correo o de la app. Activala antes para vos en «Mi perfil».', guardado: 'al-pulsar', palabras: ['doble factor', '2fa', 'mfa', 'seguridad', 'código', 'contraseña', 'autenticación'] },
+      { id: 'redaccion-ia', titulo: 'Redactar con IA', frase: 'Las sugerencias del Centro de Control y los mensajes de tus automatizaciones se redactan con IA. Si lo apagás, salen con su texto de serie y no se envía ningún dato de tus clientes a la IA.', guardado: 'al-pulsar', palabras: ['inteligencia artificial', 'ia', 'anthropic', 'privacidad', 'rgpd'] },
     ],
   },
   // «Plan de Centra» vivía en /suscripcion, fuera de Configuración (fundador, 22-nov-2026: «bórralo del menú y
@@ -350,8 +350,8 @@ export const SECCIONES = [
   {
     id: 'plan',
     titulo: 'Plan de Centra',
-    resumen: 'Lo que pagas tú a Centra, no tus clientes',
-    frase: 'Tu plan de Centra, tus facturas, tu tarjeta y los complementos: lo que pagas tú, no lo que cobras a tus clientes.',
+    resumen: 'Lo que pagás vos a Centra, no tus clientes',
+    frase: 'Tu plan de Centra, tus facturas, tu tarjeta y los complementos: lo que pagás vos, no lo que cobrás a tus clientes.',
     roles: SOLO_PROPIETARIA,
     palabras: ['suscripción', 'suscripcion', 'prueba gratuita', 'precio', 'facturas', 'tarjeta', 'complementos'],
     tarjetas: [
@@ -365,7 +365,7 @@ export const SECCIONES = [
     id: 'avisos',
     titulo: 'Mis avisos',
     resumen: 'Qué avisos te llegan y por dónde',
-    frase: 'Los avisos que te llegan a ti, no los de tus clientes.',
+    frase: 'Los avisos que te llegan a vos, no los de tus clientes.',
     roles: SOLO_PROPIETARIA,
     palabras: ['notificaciones', 'alertas'],
     // La sección era el componente de preferencias entero, sin una sola línea
@@ -373,14 +373,14 @@ export const SECCIONES = [
     // tabla se abre en su pantalla (`?tab=avisos&abrir=tus-avisos`): ahí cada
     // interruptor se guarda al tocarlo, sin mezclarse con el «Guardar» de un cajón.
     tarjetas: [
-      { id: 'tus-avisos', titulo: 'Tipos de aviso', frase: 'Enciende o apaga cada tipo de aviso, dentro del panel o como notificación push.', guardado: 'al-pulsar', herramienta: 'tus-avisos', palabras: ['push', 'móvil'] },
+      { id: 'tus-avisos', titulo: 'Tipos de aviso', frase: 'Encendé o apagá cada tipo de aviso, dentro del panel o como notificación push.', guardado: 'al-pulsar', herramienta: 'tus-avisos', palabras: ['push', 'móvil'] },
     ],
   },
   {
     id: 'panel',
     titulo: 'Tu panel',
     resumen: 'Menú, Resumen y modo claro u oscuro',
-    frase: 'Cómo se ordena tu panel: el menú y el Resumen los ve tu equipo; el modo oscuro, solo tú.',
+    frase: 'Cómo se ordena tu panel: el menú y el Resumen los ve tu equipo; el modo oscuro, solo vos.',
     roles: SOLO_PROPIETARIA,
     palabras: ['personalizar'],
     // Filas con su valor de hoy (16-sep, v2): era la ÚLTIMA sección con barra de
@@ -388,10 +388,10 @@ export const SECCIONES = [
     // (`studio_layout`), así que cada cajón manda solo el suyo gracias a que solo
     // se abre uno a la vez y cerrar sin guardar descarta (seccion-panel.tsx).
     tarjetas: [
-      { id: 'menu-del-panel', titulo: 'Tu menú', frase: 'Ordena los módulos dentro de su grupo y esconde los que no uses. Resumen y Configuración no se esconden.', guardado: 'barra', palabras: ['módulos', 'ocultar', 'orden'] },
-      { id: 'inicio-del-panel', titulo: 'Tu Resumen', frase: 'Ordena y esconde las secciones de tu pantalla de Resumen. Los avisos de estado van siempre arriba.', guardado: 'barra', palabras: ['secciones', 'pantalla principal', 'inicio'] },
-      { id: 'posicion-del-menu', titulo: 'Dónde va el menú', frase: 'A la izquierda o arriba, en el ordenador. En el móvil el menú no cambia.', guardado: 'barra', palabras: ['izquierda', 'arriba'] },
-      { id: 'claro-u-oscuro', titulo: 'Claro u oscuro', frase: 'Solo para ti y en este navegador: no cambia nada a nadie más de tu equipo.', guardado: 'al-pulsar', palabras: ['modo oscuro', 'noche'] },
+      { id: 'menu-del-panel', titulo: 'Tu menú', frase: 'Ordená los módulos dentro de su grupo y esconde los que no uses. Resumen y Configuración no se esconden.', guardado: 'barra', palabras: ['módulos', 'ocultar', 'orden'] },
+      { id: 'inicio-del-panel', titulo: 'Tu Resumen', frase: 'Ordená y esconde las secciones de tu pantalla de Resumen. Los avisos de estado van siempre arriba.', guardado: 'barra', palabras: ['secciones', 'pantalla principal', 'inicio'] },
+      { id: 'posicion-del-menu', titulo: 'Dónde va el menú', frase: 'A la izquierda o arriba, en la computadora. En el celular el menú no cambia.', guardado: 'barra', palabras: ['izquierda', 'arriba'] },
+      { id: 'claro-u-oscuro', titulo: 'Claro u oscuro', frase: 'Solo para vos y en este navegador: no cambia nada a nadie más de tu equipo.', guardado: 'al-pulsar', palabras: ['modo oscuro', 'noche'] },
       // «Sonidos de Tenti» ya no está: Tenti no suena (fundador, 6-oct-2026).
     ],
   },
@@ -400,7 +400,7 @@ export const SECCIONES = [
 export type TarjetaId = (typeof SECCIONES)[number]['tarjetas'][number]['id'];
 
 /** «Mi cuenta» no es una sección: es la última fila, que lleva a /mi-perfil. */
-export const MI_CUENTA = { titulo: 'Mi cuenta', resumen: 'Tu nombre, tu foto y cómo entras.', href: '/mi-perfil' } as const;
+export const MI_CUENTA = { titulo: 'Mi cuenta', resumen: 'Tu nombre, tu foto y cómo entrás.', href: '/mi-perfil' } as const;
 
 export type FilaExternaId = 'mi-cuenta';
 
@@ -422,7 +422,7 @@ export interface FilaExterna {
  */
 export const FILAS_EXTERNAS: Readonly<Record<FilaExternaId, FilaExterna>> = {
   // Su propio perfil: a /mi-perfil llega todo el personal del panel.
-  'mi-cuenta': { id: 'mi-cuenta', ...MI_CUENTA, resumen: 'Tu nombre, tu foto y cómo entras', palabras: ['perfil', 'foto'], roles: ['PROPIETARIO', 'MANAGER', 'RECEPCION'] },
+  'mi-cuenta': { id: 'mi-cuenta', ...MI_CUENTA, resumen: 'Tu nombre, tu foto y cómo entrás', palabras: ['perfil', 'foto'], roles: ['PROPIETARIO', 'MANAGER', 'RECEPCION'] },
 };
 
 /**
@@ -441,11 +441,11 @@ export interface FilaAOtraPantalla {
 export const FILAS_A_OTRA_PANTALLA = [
   { id: 'fila-paquetes', seccion: 'cobros', titulo: 'Paquetes', resumen: 'Tus planes, bonos y precios', href: '/productos' },
   { id: 'fila-cobros', seccion: 'cobros', titulo: 'Cobros', resumen: 'Quién te debe, lo cobrado y tus facturas', href: '/cobros' },
-  { id: 'fila-automatizaciones', seccion: 'comunicacion', titulo: 'Automatizaciones', resumen: 'Lo que Centra hace solo y las reglas que enciendes tú', href: '/automatizaciones' },
+  { id: 'fila-automatizaciones', seccion: 'comunicacion', titulo: 'Automatizaciones', resumen: 'Lo que Centra hace solo y las reglas que encendés vos', href: '/automatizaciones' },
   // El modo de autonomía y la tarifa se cambian en su pantalla: su único
   // escritor es su ruta de servidor (`/api/sustituciones`, `/api/equipo/tarifas`).
   { id: 'fila-sustituciones', seccion: 'equipo', titulo: 'Sustituciones', resumen: 'Cuánto decide Centra cuando alguien no puede dar su clase', href: '/sustituciones' },
-  { id: 'fila-liquidaciones', seccion: 'equipo', titulo: 'Tarifas y liquidaciones', resumen: 'Lo que cobra cada instructora y lo que le debes cada mes', href: '/equipo/liquidaciones' },
+  { id: 'fila-liquidaciones', seccion: 'equipo', titulo: 'Tarifas y liquidaciones', resumen: 'Lo que cobra cada instructora y lo que le debés cada mes', href: '/equipo/liquidaciones' },
   { id: 'fila-equipo', seccion: 'equipo', titulo: 'Equipo', resumen: 'Da de alta a cada persona y elige su rol', href: '/equipo' },
 ] as const satisfies readonly FilaAOtraPantalla[];
 
@@ -490,11 +490,11 @@ export interface GrupoPanelNuevo extends GrupoConfiguracion {
 
 export const GRUPOS_PANEL_NUEVO: readonly GrupoPanelNuevo[] = [
   { id: 'tu-estudio', titulo: 'Tu estudio', frase: 'Datos, horario, salas, tipos de clase y tu equipo.', secciones: ['estudio', 'clases', 'equipo'] },
-  { id: 'reservas-y-cobros', titulo: 'Reservas y cobros', frase: 'Las reglas para reservar y cancelar, y cómo cobras y facturas.', secciones: ['reservas', 'cobros'] },
+  { id: 'reservas-y-cobros', titulo: 'Reservas y cobros', frase: 'Las reglas para reservar y cancelar, y cómo cobrás y facturas.', secciones: ['reservas', 'cobros'] },
   { id: 'tus-alumnas', titulo: 'Tus clientes', frase: 'Cómo se dan de alta, qué les llega y lo que las anima a volver.', secciones: ['altas', 'comunicacion', 'motivacion'] },
   { id: 'tu-app-y-tu-web', titulo: 'Tu app y tu web', frase: 'Tu logo, cómo se ve tu app y dónde te encuentran.', secciones: ['marca', 'web'] },
-  { id: 'conexiones-y-datos', titulo: 'Conectar y proteger', frase: 'Todo lo que conectas con otras herramientas, tus datos y la seguridad.', secciones: ['conexiones', 'datos'] },
-  { id: 'tu-cuenta', titulo: 'Tu cuenta', frase: 'Tu plan de Centra, los avisos que te llegan a ti y cómo ves tu panel.', secciones: ['plan', 'avisos', 'panel'], externas: ['mi-cuenta'] },
+  { id: 'conexiones-y-datos', titulo: 'Conectar y proteger', frase: 'Todo lo que conectás con otras herramientas, tus datos y la seguridad.', secciones: ['conexiones', 'datos'] },
+  { id: 'tu-cuenta', titulo: 'Tu cuenta', frase: 'Tu plan de Centra, los avisos que te llegan a vos y cómo ves tu panel.', secciones: ['plan', 'avisos', 'panel'], externas: ['mi-cuenta'] },
 ];
 
 /**
@@ -602,11 +602,11 @@ export const HERRAMIENTAS: readonly HerramientaConfiguracion[] = [
   deTarjeta('salas', 'Tus salas, su aforo y las máquinas en avería'),
   deTarjeta('tipos-de-clase', 'Nombre, duración, lugares y sus propias reglas'),
   deTarjeta('codigos-descuento', 'Códigos que usan tus clientes al pagar'),
-  deTarjeta('correos-automaticos', 'Apágalos o cambia lo que dicen'),
+  deTarjeta('correos-automaticos', 'Apagalos o cambiá lo que dicen'),
   deTarjeta('canjes', 'Lo que falta por entregar y el historial'),
   deTarjeta('contenido-de-tu-app', 'Mensaje destacado, tarjetas y avisos del tablón'),
   deTarjeta('widgets', 'Tu horario y tus reservas dentro de tu web'),
-  deTarjeta('tus-avisos', 'Cada tipo de aviso, en el panel y en el móvil'),
+  deTarjeta('tus-avisos', 'Cada tipo de aviso, en el panel y en el celular'),
   deTarjeta('avisos-del-movil', 'Cuándo llega el recordatorio y qué dice cada aviso'),
 ];
 

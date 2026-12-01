@@ -113,14 +113,14 @@ test.describe('Student PWA · comunidad', () => {
     await page.goto(`${base}/comunidad`);
     const tarjeta = post(page, 'p-txt');
     await tarjeta.getByRole('button', { name: 'Comentar' }).click({ timeout: 30_000 });
-    await tarjeta.getByPlaceholder('Escribe un comentario…').fill('¡Qué bonita!');
+    await tarjeta.getByPlaceholder('Escribí un comentario…').fill('¡Qué bonita!');
     await tarjeta.getByRole('button', { name: 'Enviar' }).click();
     const hoja = page.getByTestId('hoja-normas');
     await expect(hoja).toBeInViewport({ timeout: 15_000 });
     await hoja.getByRole('button', { name: 'Acepto las normas' }).click();
     // El mismo comentario, repetido una sola vez tras aceptar; publicado, el cuadro se vacía.
     await expect.poll(() => cuenta.envios, { timeout: 15_000 }).toBe(2);
-    await expect(tarjeta.getByPlaceholder('Escribe un comentario…')).toHaveValue('', { timeout: 15_000 });
+    await expect(tarjeta.getByPlaceholder('Escribí un comentario…')).toHaveValue('', { timeout: 15_000 });
     await expect(tarjeta.locator('p', { hasText: '¡Qué bonita!' })).toHaveCount(1);
     expect(cuenta).toEqual({ envios: 2, aceptar: 1 });
   });
@@ -168,7 +168,7 @@ test.describe('Student PWA · comentarios del tablón: borrar, denunciar y bloqu
       const req = r.request();
       const ruta = new URL(req.url()).pathname.replace('/api/public/comunidad/comentarios/', '');
       llamadas.push({ metodo: req.method(), ruta, cuerpo: req.postDataJSON() });
-      if (o.falla) return r.fulfill(json({ error: 'No se ha podido enviar la denuncia. Inténtalo otra vez.' }, 500));
+      if (o.falla) return r.fulfill(json({ error: 'No se ha podido enviar la denuncia. Intentalo otra vez.' }, 500));
       if (ruta === 'c-mio' && req.method() === 'DELETE') lista = lista.filter((c) => c.id !== 'c-mio');
       if (ruta === 'c-otra/bloquear') lista = lista.filter((c) => c.id !== 'c-otra');
       return r.fulfill(json(ruta.endsWith('/denunciar') ? { ok: true, mensaje: 'Gracias. Lo revisaremos.' } : { ok: true }));

@@ -81,7 +81,7 @@ test.describe('Instructora dada de alta con su correo', () => {
     await page.goto(`/portal/${SLUG}/acceso/verificar`);
 
     await expect(page).toHaveURL(new RegExp(`/portal/${SLUG}/acceso/elegir$`), { timeout: 60_000 });
-    await expect(page.getByRole('heading', { name: '¿Cómo quieres entrar?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '¿Cómo querés entrar?' })).toBeVisible();
     // Preguntó (el camino que debía ocurrir)… y no la dio de alta como alumna.
     expect(contador.sesion).toBeGreaterThan(0);
     expect(contador.altaAlumna).toBe(0);
@@ -136,7 +136,7 @@ test.describe('Instructora dada de alta con su correo', () => {
     await expect(page).not.toHaveURL(/\/acceso\/elegir/);
   });
 
-  test('desde el correo de invitación: elige, se une con el enlace y va a sus horarios', async ({ page }) => {
+  test('desde el correo de invitación: elegí, se une con el enlace y va a sus horarios', async ({ page }) => {
     test.setTimeout(120_000);
     // Sin ficha pendiente por correo: la invitación es lo único que la trae aquí
     // (entra con otra cuenta, o su cuenta es la de un estudio).

@@ -98,7 +98,7 @@ test('una prueba en curso suma a su fecha de fin, no a hoy', async () => {
 test('si otro escribió entre medias (0 filas), 409 y NO dice que amplió', async () => {
   const { db } = montar({ estudio: VENCIDO, escritas: [] });
   const r = await ampliarPruebaEstudio(db, 'studio-1', { ahora: AHORA, purgaActiva: false });
-  assert.deepEqual(r, { ok: false, status: 409, error: 'El estudio ha cambiado mientras tanto. Recarga y vuelve a intentarlo.' });
+  assert.deepEqual(r, { ok: false, status: 409, error: 'El estudio ha cambiado mientras tanto. Recargá y volvé a intentarlo.' });
 });
 
 test('con suscripción de Stripe (aunque esté cancelada) no escribe NADA', async () => {
@@ -162,7 +162,7 @@ test('estudio que no existe: 404 sin escribir', async () => {
 
 // ── Sus datos: purga hecha, a medias o en curso ─────────────────────────────
 
-test('con una purga apuntada como hecha no amplía (aunque el borrado esté apagado)', async () => {
+test('con una purga anotada como hecha no amplía (aunque el borrado esté apagado)', async () => {
   const { db, escrituras } = montar({
     estudio: VENCIDO,
     ciclo: [{ fase: 'purga', trial_ends_at: FIN_AYER, ejecutada_en: '2026-09-10T00:00:00+00:00', cancelada_en: null }],

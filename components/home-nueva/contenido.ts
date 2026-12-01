@@ -29,11 +29,11 @@ export const HERO = {
   etiqueta: 'Gestión de estudios, reinventada',
   // El <h1> ACTUAL de la home (components/web/home/Heroe.tsx): la categoría que se busca, en pequeño, y la promesa del fundador, en grande.
   categoria: 'Software de gestión para estudios de Pilates y yoga',
-  promesa: ['Tu estudio sigue funcionando', 'aunque sueltes el móvil.'],
+  promesa: ['Tu estudio sigue funcionando', 'aunque sueltes el celular.'],
   texto: 'Reservas, cuotas, cobros y comunidad en una sola plataforma para estudios de pilates, yoga y bienestar.',
   // El botón principal es empezar gratis; la demo queda como enlace pequeño debajo.
   empezar: { texto: 'Empezar gratis', href: '/crear-estudio' },
-  demo: { texto: '¿Prefieres que te lo enseñe?', href: '#contacto' },
+  demo: { texto: '¿Preferís que te lo enseñe?', href: '#contacto' },
   como: { texto: 'Ver cómo funciona', href: '#funciones' },
   panel: 'El panel de Centra: las clases de hoy, sus plazas y lo que falta por hacer',
 } as const;
@@ -47,7 +47,7 @@ export const FUNCIONES = {
   titulo: 'Todo lo que tu estudio necesita, en un solo lugar.',
   reservas: {
     titulo: 'Reservas sin complicaciones',
-    texto: 'Tus alumnas reservan cuando quieren. Tú gestionas las reservas y los cambios, y siempre lo tienes bajo control.',
+    texto: 'Tus alumnas reservan cuando quieren. Vos gestionás las reservas y los cambios, y siempre lo tenés bajo control.',
     chips: ['Reservas', 'Cambios de clase', 'Pagos', 'Recordatorios'],
     instantanea: 'Reserva al instante',
     recordatorios: 'Recordatorios automáticos',
@@ -58,7 +58,7 @@ export const FUNCIONES = {
   },
   clases: {
     titulo: 'Clases a tu ritmo',
-    texto: 'Organiza tus clases y sigue cada sesión con una agenda que se adapta al ritmo de tu estudio.',
+    texto: 'Organizá tus clases y sigue cada sesión con una agenda que se adapta al ritmo de tu estudio.',
     chips: ['Clases', 'Horario', 'Instructoras', 'Sesiones', 'Disponibilidad'],
     panel: 'Mis clases',
     pestanas: ['Próximas', 'En curso', 'Completadas'],
@@ -71,7 +71,7 @@ export const FUNCIONES = {
   },
   clientes: {
     titulo: 'Cada alumna, más cerca',
-    texto: 'Su ficha, su plan, su asistencia y sus reservas, juntos: conoces a cada alumna y la acompañas mejor.',
+    texto: 'Su ficha, su plan, su asistencia y sus reservas, juntos: conocés a cada alumna y la acompañas mejor.',
     chips: ['Fichas', 'Cuotas y bonos', 'Asistencia', 'Reservas', 'Constancia'],
     lateral: 'Alumna',
     central: 'Alumna',
@@ -110,14 +110,14 @@ export const BENEFICIOS = {
   texto: 'Tu trabajo es cuidar de cada persona que entra en tu estudio. Deja que la gestión encuentre su propio ritmo.',
   lista: [
     { titulo: 'Simplifica tu día a día.', detalle: null },
-    { titulo: 'Crea mejores experiencias para tus alumnas.', detalle: 'Haz que cada interacción sea más fluida, más sencilla y más agradable para quienes atiendes.' },
-    { titulo: 'Ordena la gestión de tu estudio.', detalle: null },
+    { titulo: 'Creá mejores experiencias para tus alumnas.', detalle: 'Hacé que cada interacción sea más fluida, más sencilla y más agradable para quienes atendés.' },
+    { titulo: 'Ordená la gestión de tu estudio.', detalle: null },
     { titulo: 'Haz crecer tu negocio con confianza.', detalle: null },
   ],
 } as const;
 
 export const CTA = {
-  etiqueta: 'Empieza hoy',
+  etiqueta: 'Empezá hoy',
   titulo: 'Tu estudio merece una forma mejor de gestionarse.',
   texto: 'Una experiencia de reserva a la altura de tus clases, desde la primera reserva hasta la última sesión.',
   boton: { texto: 'Empezar hoy', href: '/crear-estudio' },
@@ -147,13 +147,13 @@ export const PRECIOS = {
 
 export const FAQ = {
   etiqueta: 'Preguntas frecuentes',
-  titulo: '¿Tienes dudas? Tenemos respuestas.',
-  texto: '¿Quieres saber más sobre Centra? Aquí tienes algunas respuestas para empezar.',
+  titulo: '¿Tenés dudas? Tenemos respuestas.',
+  texto: '¿Querés saber más sobre Centra? Acá tenés algunas respuestas para empezar.',
   boton: { texto: 'Ver planes', href: '#precio' },
   preguntas: [
     { q: '¿Pueden mis alumnas reservar clases online?', a: 'Sí. Reservan desde la página de tu estudio o desde su propia app, a cualquier hora del día.' },
-    { q: '¿Cómo se gestionan los pagos?', a: 'Puedes consultar el estado de los pagos y de las cuotas desde tu panel. Las opciones de pago disponibles dependen de cómo tengas configurado tu estudio.' },
-    { q: '¿Cuánto se tarda en configurar mi estudio?', a: 'Puedes empezar gratis y añadir tus clases, tus salas y tus planes a tu ritmo. No te ata a nada.' },
+    { q: '¿Cómo se gestionan los pagos?', a: 'Podés consultar el estado de los pagos y de las cuotas desde tu panel. Las opciones de pago disponibles dependen de cómo tengas configurado tu estudio.' },
+    { q: '¿Cuánto se tarda en configurar mi estudio?', a: 'Podés empezar gratis y agregar tus clases, tus salas y tus planes a tu ritmo. No te ata a nada.' },
     { q: '¿Puedo gestionar cuotas y bonos?', a: 'Sí. Cuotas, bonos y clases sueltas viven en el mismo sitio, cada uno con sus propias reglas.' },
     { q: '¿Dónde encuentro la información de mis alumnas?', a: 'En la ficha de cada alumna: su plan, sus reservas, su asistencia y sus pagos, todo junto.' },
   ],
@@ -163,7 +163,7 @@ export const FAQ = {
 export const CONTACTO = {
   etiqueta: 'Contacto',
   titulo: 'Hablemos de tu estudio.',
-  texto: 'Cuéntanos un poco cómo trabajas. Te enseñaremos cómo puede encajar Centra en tu estudio y con tus alumnas.',
+  texto: 'Contanos un poco cómo trabajás. Te enseñaremos cómo puede encajar Centra en tu estudio y con tus alumnas.',
   listos: '¿Listo para simplificar la gestión de tu estudio? Busquemos juntos la solución adecuada.',
   boton: { texto: 'Escribir al equipo', href: `mailto:${LEGAL.email}` },
   formulario: {
@@ -171,22 +171,22 @@ export const CONTACTO = {
     nombre: { etiqueta: 'Nombre', marcador: 'Tu nombre' },
     estudio: { etiqueta: 'Nombre del estudio', marcador: 'El nombre de tu estudio' },
     email: { etiqueta: 'Correo electrónico', marcador: 'Tu correo electrónico' },
-    tamano: { etiqueta: 'Tamaño del estudio', marcador: 'Elige el tamaño', opciones: ['Solo yo', 'De 2 a 5 personas', 'De 6 a 15 personas', 'Más de 15', 'Varias sedes'] },
-    mensaje: { etiqueta: 'Mensaje', marcador: 'Cuéntanos sobre tu estudio y lo que necesitas…' },
+    tamano: { etiqueta: 'Tamaño del estudio', marcador: 'Elegí el tamaño', opciones: ['Solo yo', 'De 2 a 5 personas', 'De 6 a 15 personas', 'Más de 15', 'Varias sedes'] },
+    mensaje: { etiqueta: 'Mensaje', marcador: 'Contanos sobre tu estudio y lo que necesitás…' },
     enviar: 'Pedir una demo',
     nota: 'Tus datos solo se usarán para responder a tu consulta.',
     aviso: 'Se abre tu correo con el mensaje listo para enviar.',
     enviando: 'Enviando…',
     enviadoTitulo: 'Recibido. Te escribimos pronto.',
-    enviadoTexto: 'Hemos recibido tu mensaje. Te responderemos al correo que nos has dado, normalmente en un día laborable.',
-    errorEnvio: `No hemos podido enviar tu mensaje. Escríbenos a ${LEGAL.email}.`,
-    errorRed: 'No hemos podido enviarlo. Revisa tu conexión y vuelve a intentarlo.',
+    enviadoTexto: 'Hemos recibido tu mensaje. Te responderemos al correo que nos diste, normalmente en un día laborable.',
+    errorEnvio: `No hemos podido enviar tu mensaje. Escribinos a ${LEGAL.email}.`,
+    errorRed: 'No hemos podido enviarlo. Revisá tu conexión y volvé a intentarlo.',
   },
 } as const;
 
 export const PIE = {
   lema: 'Tu estudio. Tu gente. A tu manera.',
-  texto: 'Gestiona tu estudio con claridad, conecta con tus alumnas y haz más sitio para crecer.',
+  texto: 'Gestioná tu estudio con claridad, conectá con tus alumnas y haz más sitio para crecer.',
   columnas: [
     { titulo: 'PRODUCTO', enlaces: [{ t: 'Funciones', h: '/funcionalidades' }, { t: 'Precios', h: '/precios' }, { t: 'Soluciones', h: '/soluciones' }, { t: 'Pedir una demo', h: '#contacto' }] },
     { titulo: 'EMPRESA', enlaces: [{ t: 'Contacto', h: '#contacto' }, { t: 'Seguridad', h: '/seguridad' }, { t: 'Privacidad', h: '/privacidad' }, { t: 'Cookies', h: '/cookies' }] },
@@ -199,10 +199,10 @@ export const PIE = {
 // Textos alternativos de las fotos (las que dejó el fundador en el escritorio; derivadas en public/landing-nueva/).
 export const ALT = {
   hierba: '',
-  alumna1: 'Una alumna de pilates ante el espejo de un estudio, con su móvil',
-  alumna2: 'Una alumna con su móvil en una sala de entrenamiento',
+  alumna1: 'Una alumna de pilates ante el espejo de un estudio, con su celular',
+  alumna2: 'Una alumna con su celular en una sala de entrenamiento',
   alumna3: 'Una alumna sobre un reformer de pilates, ante el espejo',
-  cobros: 'Una alumna consulta en su móvil el pago de una clase',
+  cobros: 'Una alumna consulta en su celular el pago de una clase',
   postura: 'Una alumna en una postura de pilates, con luz cálida de estudio',
   meditacion: 'Dos alumnas meditando sobre sus esterillas, con luz cálida de estudio',
   retrato: 'Una alumna con auriculares, con los ojos cerrados y luz natural',

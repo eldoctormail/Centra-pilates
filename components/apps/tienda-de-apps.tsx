@@ -285,13 +285,13 @@ export function TiendaDeApps() {
           </p>
         )}
         {!esPropietaria && (
-          <p className="px-1 text-[13px] text-muted-foreground">Activar un complemento o conectar una herramienta es cosa de la propietaria del estudio. Tú puedes verlo todo.</p>
+          <p className="px-1 text-[13px] text-muted-foreground">Activar un complemento o conectar una herramienta es cosa de la propietaria del estudio. Vos podés verlo todo.</p>
         )}
       </div>
 
       {total === 0 ? (
         <p className="rounded-[22px] border border-dashed border-border bg-card px-4 py-12 text-center text-[14px] text-muted-foreground" data-testid="tienda-vacia">
-          {filtro === 'activas' ? 'Todavía no has encendido ninguna app. Empieza por «Complementos» o «Integraciones».' : 'Ninguna app se llama así. Prueba con otra palabra: «zoom», «cobros», «equipo»…'}
+          {filtro === 'activas' ? 'Todavía no encendiste ninguna app. Empezá por «Complementos» o «Integraciones».' : 'Ninguna app se llama así. Probá con otra palabra: «zoom», «cobros», «equipo»…'}
         </p>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">

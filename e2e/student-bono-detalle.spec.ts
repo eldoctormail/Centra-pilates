@@ -46,7 +46,7 @@ test.describe('Student PWA · ficha de un bono', () => {
     // Lo que de verdad falló: decir 3 usadas y 0 usadas en la misma pantalla.
     expect(texto).toContain('3 / 8');
     expect(texto, 'la ficha vuelve a afirmar que no ha usado ninguna, con 3 gastadas')
-      .not.toMatch(/no has usado ninguna/i);
+      .not.toMatch(/no usaste ninguna/i);
   });
 
   test('«5 de 8» decía lo contrario de lo que parecía: son las que QUEDAN', async ({ page }) => {

@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   const ahora = new Date();
   const recientes = await dbListSesionesRecientes(sesion.studioId, ahora);
   if (recientes === undefined) {
-    return NextResponse.json({ error: 'No se ha podido comprobar si ya hay un análisis en marcha. Vuelve a intentarlo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido comprobar si ya hay un análisis en marcha. Volvé a intentarlo.' }, { status: 500 });
   }
   const noAhora = motivoParaNoAnalizar(recientes, ahora);
   if (noAhora) return NextResponse.json(noAhora, { status: 429 });

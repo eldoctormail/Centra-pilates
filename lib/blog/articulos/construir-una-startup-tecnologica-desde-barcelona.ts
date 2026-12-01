@@ -13,13 +13,13 @@ const articulo: ArticuloBlog = {
     'Qué ayuda y qué estorba del entorno en la práctica',
     'Las comunidades y los espacios que han servido',
     'Trabajar en remoto con clientes de toda España',
-    'Lo que recomendarías a quien empieza aquí',
+    'Lo que recomendarías a quien empieza acá',
   ],
   preguntas: [
     '¿Por qué Barcelona y no otra ciudad?',
-    '¿Qué ventajas y qué trabas concretas has notado (contactos, trámites, costes, talento)?',
+    '¿Qué ventajas y qué trabas concretas notaste (contactos, trámites, costes, talento)?',
     '¿Qué comunidades, eventos o espacios te han servido de verdad?',
-    '¿Trabajas solo o con un equipo, y cómo lo organizas?',
+    '¿Trabajás solo o con un equipo, y cómo lo organizás?',
     '¿Qué harías distinto si empezaras hoy?',
   ],
 };

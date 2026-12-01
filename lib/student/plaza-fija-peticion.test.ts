@@ -113,11 +113,11 @@ test('proyectarPlazasFijas: dice si el lugar viene de una clase fija con nombre 
 
 test('dejada: dice lo que ha pasado de verdad, con las cifras del servidor, en singular y plural', () => {
   const d = TEXTOS_PLAZA_FIJA.dejada;
-  assert.equal(d({ plazas: 1, canceladas: 0, mantenidas: 0, sinDejar: 0 }), 'Has dejado tu clase fija.');
-  assert.equal(d({ plazas: 1, canceladas: 1, mantenidas: 0, sinDejar: 0 }), 'Has dejado tu clase fija · se ha cancelado 1 clase reservada.');
+  assert.equal(d({ plazas: 1, canceladas: 0, mantenidas: 0, sinDejar: 0 }), 'Dejaste tu clase fija.');
+  assert.equal(d({ plazas: 1, canceladas: 1, mantenidas: 0, sinDejar: 0 }), 'Dejaste tu clase fija · se ha cancelado 1 clase reservada.');
   assert.equal(d({ plazas: 2, canceladas: 5, mantenidas: 1, sinDejar: 0 }),
-    'Has dejado tus clases fijas · se han cancelado 5 clases reservadas · mantienes 1 clase, que ya está dentro del plazo de cancelación.');
-  assert.match(d({ plazas: 1, canceladas: 0, mantenidas: 2, sinDejar: 1 }), /mantienes 2 clases.*alguna no se ha podido dejar: habla con tu estudio\.$/);
+    'Dejaste tus clases fijas · se han cancelado 5 clases reservadas · mantenés 1 clase, que ya está dentro del plazo de cancelación.');
+  assert.match(d({ plazas: 1, canceladas: 0, mantenidas: 2, sinDejar: 1 }), /mantenés 2 clases.*alguna no se ha podido dejar: habla con tu estudio\.$/);
 });
 
 test('dejarCancela: nombra la ventana real del estudio y no promete devolver nada', () => {

@@ -82,7 +82,7 @@ export function PasoCuenta({
       <h1 className="text-[30px] font-extrabold" style={{ color: NW_TINTA }}>
         Tu <span style={{ color: NW_PRODUCTO }}>cuenta</span>
       </h1>
-      <p className="mt-2 text-[14px] mb-6" style={{ color: NW_MUTED }}>Crea tu cuenta gratis. Es el primer paso para publicar tu perfil.</p>
+      <p className="mt-2 text-[14px] mb-6" style={{ color: NW_MUTED }}>Creá tu cuenta gratis. Es el primer paso para publicar tu perfil.</p>
 
       <button
         type="button"
@@ -117,7 +117,7 @@ export function PasoCuenta({
         {infoCuenta && (
           <p className="text-[13px] rounded-lg px-3 py-2" style={{ background: NW_SAGE, color: NW_TINTA }}>
             {infoCuenta}{cuentaExistente && (
-              <> <Link href="/network/acceso" className="font-semibold underline" style={{ color: NW_TINTA }}>Inicia sesión</Link>.</>
+              <> <Link href="/network/acceso" className="font-semibold underline" style={{ color: NW_TINTA }}>Iniciá sesión</Link>.</>
             )}
           </p>
         )}
@@ -127,7 +127,7 @@ export function PasoCuenta({
         </button>
       </form>
       <p className="text-center text-[12px] mt-5" style={{ color: NW_MUTED_2 }}>
-        ¿Ya tienes cuenta? <Link href="/network/acceso" className="font-semibold underline" style={{ color: NW_TINTA }}>Inicia sesión</Link>
+        ¿Ya tenés cuenta? <Link href="/network/acceso" className="font-semibold underline" style={{ color: NW_TINTA }}>Iniciá sesión</Link>
       </p>
     </ShellCentrado>
   );

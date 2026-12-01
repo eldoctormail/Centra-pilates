@@ -452,7 +452,7 @@ export function PantallaReserva({
                     Tus datos
                   </h2>
                   <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--portal-muted-2)', lineHeight: 1.5 }}>
-                    No necesitas crear una cuenta: al reservar te creamos el acceso para gestionar tus próximas clases.
+                    No necesitás crear una cuenta: al reservar te creamos el acceso para gestionar tus próximas clases.
                   </p>
                 </div>
 
@@ -494,7 +494,7 @@ export function PantallaReserva({
                         display: 'flex', alignItems: 'center', gap: 5, minHeight: 32, border: 'none', background: 'none',
                         padding: 0, fontFamily: sans, fontSize: 13, fontWeight: 700, color: 'var(--portal-muted)', cursor: 'pointer',
                       }}>
-                      + Cuéntanos un poco más <span style={{ fontWeight: 500 }}>(opcional)</span>
+                      + Contanos un poco más <span style={{ fontWeight: 500 }}>(opcional)</span>
                     </button>
                   )}
                   {/* ⚠️ Intentado y revertido (2026-08-29): cambiar a
@@ -508,7 +508,7 @@ export function PantallaReserva({
                       <CampoSelect placeholder="Género" value={infoAdicional.genero}
                         onChange={v => onChangeInfoAdicional({ genero: v })}
                         opciones={[['mujer', 'Mujer'], ['hombre', 'Hombre'], ['prefiero-no-decirlo', 'Prefiero no decirlo']]} />
-                      <CampoSelect placeholder="¿Cómo nos has conocido?" value={infoAdicional.comoConociste}
+                      <CampoSelect placeholder="¿Cómo nos conociste?" value={infoAdicional.comoConociste}
                         onChange={v => onChangeInfoAdicional({ comoConociste: v })}
                         opciones={[['instagram', 'Instagram'], ['google', 'Google'], ['amiga', 'Una amiga'], ['paso-por-delante', 'Paso por delante']]} />
                       <CampoTexto placeholder="Código postal" value={infoAdicional.codigoPostal}
@@ -526,7 +526,7 @@ export function PantallaReserva({
                 {spotPicker && (
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginBottom: 8 }}>
-                      <p style={etiqueta}>Elige tu lugar</p>
+                      <p style={etiqueta}>Elegí tu lugar</p>
                       <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--portal-muted)' }}>
                         {spotPicker.spots.length - spotPicker.takenIds.size === 0
                           ? 'clase completa'
@@ -608,11 +608,11 @@ export function PantallaReserva({
                       fontFamily: sans, fontSize: 13, fontWeight: 600, color: 'var(--portal-muted-2)',
                     }}>
                     <Tag size={14} aria-hidden />
-                    ¿Tienes un código promocional?
+                    ¿Tenés un código promocional?
                   </button>
                 ) : (
                   <div>
-                    <label htmlFor={idCodigo} style={{ ...etiqueta, display: 'block', marginBottom: 8 }}>¿Tienes un código?</label>
+                    <label htmlFor={idCodigo} style={{ ...etiqueta, display: 'block', marginBottom: 8 }}>¿Tenés un código?</label>
                     <div className="pantalla-reserva-codigo" style={{
                       borderColor: codigoEstadoMostrado === 'valido' ? `color-mix(in srgb, ${colorOk} 45%, var(--portal-line))`
                         : codigoEstadoMostrado === 'invalido' ? `color-mix(in srgb, ${colorError} 40%, var(--portal-line))`
@@ -709,7 +709,7 @@ export function PantallaReserva({
                     // La regla de `primeraVezConPlan` (lib/billing/matricula-online.ts): se
                     // cobra hasta su primer bono o cuota; las sueltas y la prueba no cuentan.
                     <p style={{ margin: '6px 0 0', fontSize: 12, lineHeight: 1.4, color: 'var(--portal-muted)' }}>
-                      Se cobra si aún no has tenido un bono o una cuota en este estudio (las clases sueltas y la de prueba no cuentan), salvo que haya una promoción. Antes de pagar verás el importe exacto.
+                      Se cobra si aún no tuviste un bono o una cuota en este estudio (las clases sueltas y la de prueba no cuentan), salvo que haya una promoción. Antes de pagar verás el importe exacto.
                     </p>
                   )}
 
@@ -764,7 +764,7 @@ export function PantallaReserva({
                     botón ya enseña el precio sin descuento. */}
                 {pago.avisoCodigo && (
                   <p role="status" style={{ color: colorAviso, fontSize: 13, margin: 0 }}>
-                    {`${pago.avisoCodigo.replace(/\.$/, '')}. Pagas el precio normal.`}
+                    {`${pago.avisoCodigo.replace(/\.$/, '')}. Pagás el precio normal.`}
                   </p>
                 )}
                 <CheckoutEmbebido

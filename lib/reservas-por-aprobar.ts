@@ -87,8 +87,8 @@ export interface ResultadoDecision {
   error?: true;
 }
 
-export const SIN_GUARDAR = 'No se ha podido guardar. Vuelve a intentarlo';
-export const YA_NO_PENDIENTE = 'Esta reserva ya no está pendiente de aprobación. Mira la clase para ver cómo ha quedado';
+export const SIN_GUARDAR = 'No se ha podido guardar. Volvé a intentarlo';
+export const YA_NO_PENDIENTE = 'Esta reserva ya no está pendiente de aprobación. Mirá la clase para ver cómo ha quedado';
 
 /**
  * Qué se le dice a quien pulsa y si la fila se va, según la respuesta real.

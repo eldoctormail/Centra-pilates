@@ -69,7 +69,7 @@ type AuthContextType = {
 // Con la verificación en dos pasos activada y una sesión que entró sin código
 // (dispositivo recordado, lib/auth/dispositivo-confianza-reglas.ts), GoTrue
 // puede negarse a cambiar email o contraseña hasta escribirlo.
-const FALTA_EL_CODIGO = 'Para hacer esto, escribe antes el código de tu app: «Mi perfil» → «Verificación en dos pasos» → «Escribir el código».';
+const FALTA_EL_CODIGO = 'Para hacer esto, escribí antes el código de tu app: «Mi perfil» → «Verificación en dos pasos» → «Escribir el código».';
 function faltaElCodigo(error: { message?: string; code?: string }): boolean {
   return error.code === 'insufficient_aal' || /aal2/i.test(error.message ?? '');
 }
@@ -207,10 +207,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // intercepte (comprobado por sustring "confirmar tu email" — ver
       // app/login/page.tsx y app/network/acceso/page.tsx). Ya no dice "pulsa
       // el enlace": desde la migración a OTP no hay ningún enlace que pulsar.
-      return 'Te falta confirmar tu email. Busca el código que te mandamos (mira también en spam).';
+      return 'Te falta confirmar tu email. Buscá el código que te mandamos (mira también en spam).';
     }
     if (m.includes('user already registered')) {
-      return 'Ya hay una cuenta con ese email. Inicia sesión, o usa «he olvidado mi contraseña».';
+      return 'Ya hay una cuenta con ese email. Iniciá sesión, o usá «he olvidado mi contraseña».';
     }
     // ⚠️ NO un `m.includes('password')` a secas: tapaba el motivo real. El 9-oct
     // el alta decía «al menos 6 caracteres» (el servidor exige 8) a quien probaba
@@ -224,10 +224,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return 'Esta cuenta de Google ya está conectada a otra cuenta de Centra.';
     }
     if (m.includes('manual linking is disabled')) {
-      return 'Conectar cuentas no está disponible ahora mismo. Prueba de nuevo en unos minutos.';
+      return 'Conectar cuentas no está disponible ahora mismo. Probá de nuevo en unos minutos.';
     }
     if (m.includes('unlink_identity_not_allowed') || m.includes('single identity')) {
-      return 'No puedes desconectar tu único método de acceso — añade otro antes de quitar este.';
+      return 'No podés desconectar tu único método de acceso — agrega otro antes de quitar este.';
     }
     if (m.includes('provider is not enabled') || m.includes('unsupported provider')) {
       return 'Iniciar sesión con Google no está disponible ahora mismo.';
@@ -235,10 +235,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Inglés crudo del navegador o de gotrue, sin salida: sin red, o una sesión
     // que ya no se puede abrir (refresco caducado o token ilegible).
     if (/failed to fetch|load failed|network ?error|network request failed/.test(m)) {
-      return 'No hemos podido conectar. Revisa tu conexión e inténtalo otra vez.';
+      return 'No hemos podido conectar. Revisá tu conexión e intentalo otra vez.';
     }
     if (/refresh token|invalid jwt|jwt expired/.test(m)) {
-      return 'Tu sesión ha caducado. Pide un código nuevo e inténtalo otra vez.';
+      return 'Tu sesión ha caducado. Pedí un código nuevo e intentalo otra vez.';
     }
     return error.message;
   }
@@ -489,7 +489,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       | { error: string; errorCode: OtpErrorCode }
       | null;
     if (!data || 'error' in data) {
-      return { error: data?.error ?? 'No se ha podido verificar el código. Inténtalo de nuevo.', errorCode: data?.errorCode ?? null };
+      return { error: data?.error ?? 'No se ha podido verificar el código. Intentalo de nuevo.', errorCode: data?.errorCode ?? null };
     }
     const { error } = await supabase.auth.setSession(data.session);
     if (error) return { error: mensajeDeError(error), errorCode: null };

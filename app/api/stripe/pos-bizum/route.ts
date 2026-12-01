@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
     .eq('id', sesion.studioId)
     .single();
   if (!studio?.stripe_account_id) {
-    return NextResponse.json({ error: 'Conecta tu cuenta de Stripe antes de cobrar por Bizum.' }, { status: 409 });
+    return NextResponse.json({ error: 'Conectá tu cuenta de Stripe antes de cobrar por Bizum.' }, { status: 409 });
   }
 
   const stripe = new Stripe(key, { apiVersion: '2026-06-24.dahlia' });

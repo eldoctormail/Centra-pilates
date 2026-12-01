@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   // manager cualquiera, la instructora solo la suya (`puedeOperarClase`).
   const r = await clasesParaAviso(admin, staff, [sesionId]);
   if (!r) return NextResponse.json({ error: 'No se ha podido comprobar la clase.' }, { status: 500 });
-  if (r.ajenas > 0) return NextResponse.json({ error: 'No tienes permiso para avisar de esta clase.' }, { status: 403 });
+  if (r.ajenas > 0) return NextResponse.json({ error: 'No tenés permiso para avisar de esta clase.' }, { status: 403 });
   const clase = r.clases[0];
   if (!clase) return NextResponse.json({ error: 'Sesión no encontrada' }, { status: 404 });
 

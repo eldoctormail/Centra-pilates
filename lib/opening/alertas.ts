@@ -48,7 +48,7 @@ export function detectarAlertas(e: EntradaAlertas): AlertaApertura[] {
       severidad: 'CRITICA',
       titulo: 'Aún no hay clases publicadas',
       descripcion: d >= 0
-        ? `Abres en ${dias(d)} y no hay horario en las próximas ${Math.round(a.ventana.dias / 7)} semanas: nadie puede reservar.`
+        ? `Abrís en ${dias(d)} y no hay horario en las próximas ${Math.round(a.ventana.dias / 7)} semanas: nadie puede reservar.`
         : `No hay horario en las próximas ${Math.round(a.ventana.dias / 7)} semanas: nadie puede reservar.`,
       href: '/calendario',
     });
@@ -60,9 +60,9 @@ export function detectarAlertas(e: EntradaAlertas): AlertaApertura[] {
     out.push({
       tipo: 'APERTURA_NO_LISTA',
       severidad: 'CRITICA',
-      titulo: d >= 0 ? `Abres en ${dias(d)} y aún falta algo imprescindible` : 'Aún falta algo imprescindible para funcionar',
+      titulo: d >= 0 ? `Abrís en ${dias(d)} y aún falta algo imprescindible` : 'Aún falta algo imprescindible para funcionar',
       // Sin cifra: la alerta queda abierta mientras falte algo y la lista cambia.
-      descripcion: 'Mira «¿Lista para abrir?» en Resumen: te dice qué falta y dónde se arregla.',
+      descripcion: 'Mirá «¿Lista para abrir?» en Resumen: te dice qué falta y dónde se arregla.',
       href: `/dashboard#${ANCLA_LISTO}`,
     });
   }
@@ -72,7 +72,7 @@ export function detectarAlertas(e: EntradaAlertas): AlertaApertura[] {
       tipo: 'CAPACIDAD_LLENA',
       severidad: 'ALTA',
       titulo: 'Tus clases se van a llenar',
-      descripcion: `Ocupación prevista ${pct(a.ocupacionPrevista)}: ${a.demandaComprometida} lugares para ${a.capacidadPublicada} publicados. Publica más horarios antes de que alguien se quede fuera.`,
+      descripcion: `Ocupación prevista ${pct(a.ocupacionPrevista)}: ${a.demandaComprometida} lugares para ${a.capacidadPublicada} publicados. Publicá más horarios antes de que alguien se quede fuera.`,
       href: '/calendario',
     });
   }
@@ -96,7 +96,7 @@ export function detectarAlertas(e: EntradaAlertas): AlertaApertura[] {
       tipo: `ETAPA_TERMINA:${et.id}`,
       severidad: 'BAJA',
       titulo: `La etapa ${NOMBRE_ETAPA[et.etapa]} termina ${d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${dias(d)}`}`,
-      descripcion: `Aún no se ha llenado${quedan}. Si quieres, recuérdaselo a tus interesadas: el correo ya está escrito.`,
+      descripcion: `Aún no se ha llenado${quedan}. Si querés, recordáselo a tus interesadas: el correo ya está escrito.`,
       href: '/dashboard#etapas-lanzamiento',
     });
   }
@@ -108,7 +108,7 @@ export function detectarAlertas(e: EntradaAlertas): AlertaApertura[] {
         tipo: `ETAPA_LLENA:${et.id}`,
         severidad: 'MEDIA',
         titulo: `La etapa ${NOMBRE_ETAPA[et.etapa]} se ha llenado`,
-        descripcion: `${et.ventas} de ${et.limitePlazas} vendidas y ${et.planNombre ? `«${et.planNombre}»` : 'el plan'} sigue a la venta. Desactívalo si no quieres vender más a ese precio.`,
+        descripcion: `${et.ventas} de ${et.limitePlazas} vendidas y ${et.planNombre ? `«${et.planNombre}»` : 'el plan'} sigue a la venta. Desactivalo si no querés vender más a ese precio.`,
         href: '/productos',
       });
     }

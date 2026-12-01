@@ -90,7 +90,7 @@ test('una fecha anterior a hoy se rechaza con su motivo y no se escribe nada', a
   await page.getByTestId('fecha-renovacion-nueva').fill(enDias(-3));
   await page.getByTestId('guardar-fecha-renovacion').click();
   await expect(page.getByTestId('error-fecha-renovacion')).toContainText('anterior a hoy');
-  expect(patches, 'se rechaza antes de escribir: aquí la ausencia de escrituras ES lo correcto').toHaveLength(0);
+  expect(patches, 'se rechaza antes de escribir: acá la ausencia de escrituras ES lo correcto').toHaveLength(0);
 });
 
 test('si la base de datos dice que no, lo dice y la fecha se queda como estaba', async ({ page }) => {

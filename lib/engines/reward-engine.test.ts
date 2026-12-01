@@ -149,10 +149,10 @@ test('límite: se comprueba ANTES que el stock y que el saldo', () => {
   // faltan 90 créditos» y se pondría a ahorrar para algo que no puede canjear.
   const i = item({ costeCreditos: 100, limitePorSocia: 1, stock: 0 });
   const r = validarCanje(i, 0, { canjesPrevios: 1 });
-  assert.ok('error' in r && /canjeado/i.test(r.error), r);
+  assert.ok('error' in r && /canjeaste/i.test(r.error), r);
 });
 
-test('vigencia manda sobre el límite: una recompensa vencida no dice «ya la has canjeado»', () => {
+test('vigencia manda sobre el límite: una recompensa vencida no dice «ya la canjeaste»', () => {
   const i = item({ costeCreditos: 10, limitePorSocia: 1, disponibleHasta: '2020-01-01' });
   const r = validarCanje(i, 99, { hoy: '2026-09-08', canjesPrevios: 1 });
   assert.ok('error' in r && /ya no está disponible/i.test(r.error), r);

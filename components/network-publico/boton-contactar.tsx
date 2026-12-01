@@ -51,7 +51,7 @@ export function BotonContactar({ perfilId, nombre, compacto = false }: { perfilI
         href="/login"
         className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-brand text-brand-foreground text-[13.5px] font-semibold hover:brightness-110 transition-all whitespace-nowrap"
       >
-        {compacto ? 'Inicia sesión' : `Inicia sesión para contactar con ${nombre.split(' ')[0]}`}
+        {compacto ? 'Iniciá sesión' : `Iniciá sesión para contactar con ${nombre.split(' ')[0]}`}
       </a>
     );
   }
@@ -89,11 +89,11 @@ export function BotonContactar({ perfilId, nombre, compacto = false }: { perfilI
                 <textarea
                   value={mensaje}
                   onChange={e => setMensaje(e.target.value)}
-                  placeholder="Preséntate y cuéntale qué buscas…"
+                  placeholder="Presentate y contale qué buscás…"
                   className="w-full min-h-24 px-3.5 py-2.5 rounded-xl border border-[#E7E7E0] text-[13.5px] text-[#1A1A1A] resize-y focus:outline-none focus:ring-2 focus:ring-brand/15"
                 />
                 <p className="mt-2 text-[12px] text-[#8E8E86]">
-                  {nombre.split(' ')[0]} verá el nombre de tu estudio con tu mensaje. Su email y teléfono solo se comparten contigo si acepta responder.
+                  {nombre.split(' ')[0]} verá el nombre de tu estudio con tu mensaje. Su email y teléfono solo se comparten con vos si acepta responder.
                 </p>
                 {error && <p className="text-[12.5px] text-destructive mt-2">{error}</p>}
                 <button

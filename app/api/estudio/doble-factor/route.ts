@@ -46,13 +46,13 @@ export async function PUT(req: NextRequest) {
   if (nivelAutenticacion(token) !== 'aal2') {
     return NextResponse.json({
       error: body.exigir
-        ? 'Actívala primero para ti en «Mi perfil» y entra con ella: así no te quedas fuera del panel.'
-        : 'Para quitarla, escribe antes el código de tu app: «Mi perfil» → «Verificación en dos pasos» → «Escribir el código».',
+        ? 'Activala primero para vos en «Mi perfil» y entrá con ella: así no te quedás fuera del panel.'
+        : 'Para quitarla, escribí antes el código de tu app: «Mi perfil» → «Verificación en dos pasos» → «Escribir el código».',
     }, { status: 409 });
   }
 
   const { data, error } = await g.admin.from('studios').update({ exigir_doble_factor: body.exigir })
     .eq('id', g.sesion.studioId).select('exigir_doble_factor').single();
-  if (error || !data) return errorInterno('estudio/doble-factor:PUT', error, 'No se ha podido guardar. Inténtalo de nuevo.');
+  if (error || !data) return errorInterno('estudio/doble-factor:PUT', error, 'No se ha podido guardar. Intentalo de nuevo.');
   return NextResponse.json({ exigir: data.exigir_doble_factor === true });
 }

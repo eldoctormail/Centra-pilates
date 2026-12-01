@@ -4,20 +4,20 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Es lo que tu gestoría te pide cada trimestre y cada enero: cuánto has facturado y cuánto IVA has
+        Es lo que tu gestoría te pide cada trimestre y cada enero: cuánto facturaste y cuánto IVA has
         repercutido. Sale de tus facturas ya emitidas y selladas, así que no hay nada que rehacer ni ningún Excel
         que montar.
       </AyudaAntesDeEmpezar>
 
-      <AyudaPaso numero={1} titulo="Mira el año, o el trimestre">
+      <AyudaPaso numero={1} titulo="Mirá el año, o el trimestre">
         <p style={{ margin: 0 }}>
-          Arriba tienes las tres cifras: base imponible, IVA repercutido y total facturado. Debajo, el desglose{' '}
+          Arriba tenés las tres cifras: base imponible, IVA repercutido y total facturado. Debajo, el desglose{' '}
           <strong>por trimestre</strong> —porque el modelo 303 es trimestral, no anual— y el IVA separado por
           tipo.
         </p>
       </AyudaPaso>
 
-      <AyudaPaso numero={2} titulo="Añade lo que cobraste fuera de Centra">
+      <AyudaPaso numero={2} titulo="Agregá lo que cobraste fuera de Centra">
         <p style={{ margin: 0 }}>
           ¿Un taller que cobraste por transferencia antes de usar Centra, un alquiler de sala? Se apunta a mano
           con su fecha, concepto, NIF y tipo de IVA, y entra en los totales. Así el resumen es el de tu negocio,
@@ -25,9 +25,9 @@ export default function Contenido() {
         </p>
       </AyudaPaso>
 
-      <AyudaPaso numero={3} titulo="Mándaselo a tu gestoría">
+      <AyudaPaso numero={3} titulo="Mandáselo a tu gestoría">
         <p>
-          Puedes descargarlo en CSV, imprimirlo o guardarlo en PDF, y enviarlo por correo desde aquí mismo —el año
+          Podés descargarlo en CSV, imprimirlo o guardarlo en PDF, y enviarlo por correo desde acá mismo —el año
           entero o solo un trimestre.
         </p>
         <p style={{ margin: 0 }}>

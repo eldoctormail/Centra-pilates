@@ -186,7 +186,7 @@ function CierreDeAnoPage() {
         return enAnio ? [...sin, ing].sort((a, b) => (a.fecha < b.fecha ? -1 : 1)) : sin;
       });
       setMostrarForm(false);
-    } catch { setErrorForm('Error de red. Inténtalo de nuevo.'); }
+    } catch { setErrorForm('Error de red. Intentalo de nuevo.'); }
     finally { setGuardando(false); }
   };
 
@@ -208,7 +208,7 @@ function CierreDeAnoPage() {
       });
       if (!res.ok) {
         setManuales(prev => [...prev, eliminado].sort((a, b) => (a.fecha < b.fecha ? -1 : 1)));
-        showToastError('No se ha podido eliminar el ingreso. Inténtalo de nuevo.');
+        showToastError('No se ha podido eliminar el ingreso. Intentalo de nuevo.');
       }
     } catch {
       setManuales(prev => [...prev, eliminado].sort((a, b) => (a.fecha < b.fecha ? -1 : 1)));
@@ -264,7 +264,7 @@ function CierreDeAnoPage() {
       <tfoot><tr><td>Año ${anio}</td><td class="r">${cierre.totales.numFacturas + cierre.totales.numManuales}</td><td class="r">${eur(cierre.totales.base)}</td><td class="r">${eur(cierre.totales.cuota)}</td><td class="r">${eur(cierre.totales.total)}</td></tr></tfoot></table>
       <h2>IVA por tipo</h2>
       <table><thead><tr><th>Tipo</th><th class="r">Base</th><th class="r">Cuota</th></tr></thead><tbody>${ivas}</tbody></table>
-      <p class="note">Incluye ${cierre.totales.numFacturas} facturas emitidas en Tentare${cierre.totales.numManuales ? ` y ${cierre.totales.numManuales} ingreso(s) añadido(s) a mano` : ''}. Recopilación de ingresos y de IVA repercutido — no incluye gastos ni IVA soportado, y no sustituye la presentación de impuestos, que realiza la gestoría.</p>
+      <p class="note">Incluye ${cierre.totales.numFacturas} facturas emitidas en Tentare${cierre.totales.numManuales ? ` y ${cierre.totales.numManuales} ingreso(s) agregado(s) a mano` : ''}. Recopilación de ingresos y de IVA repercutido — no incluye gastos ni IVA soportado, y no sustituye la presentación de impuestos, que realiza la gestoría.</p>
       </body></html>`;
     const w = window.open('', '_blank');
     if (!w) return;
@@ -295,7 +295,7 @@ function CierreDeAnoPage() {
       const data = await res.json();
       if (!res.ok) { setEnvResult({ ok: false, msg: data.error ?? 'No se ha podido enviar.' }); return; }
       setEnvResult({ ok: true, msg: `Enviado a ${data.email}` });
-    } catch { setEnvResult({ ok: false, msg: 'Error de red. Inténtalo de nuevo.' }); }
+    } catch { setEnvResult({ ok: false, msg: 'Error de red. Intentalo de nuevo.' }); }
     finally { setEnviando(false); }
   };
 
@@ -321,7 +321,7 @@ function CierreDeAnoPage() {
     <div data-tour="cierre-vista" className="space-y-6" style={{ minHeight: '100%', padding: '0 0 40px' }}>
       <PageHeader
         title="Cierre de año"
-        description="Todo lo facturado y el IVA que repercutiste en el año, cuadrado y listo para tu gestoría. Sale de las facturas emitidas desde Centra y de los ingresos que añades a mano — no tienes que rehacer ningún Excel."
+        description="Todo lo facturado y el IVA que repercutiste en el año, cuadrado y listo para tu gestoría. Sale de las facturas emitidas desde Centra y de los ingresos que agregás a mano — no tenés que rehacer ningún Excel."
         actions={
           panelNuevo ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -346,7 +346,7 @@ function CierreDeAnoPage() {
         <div role="note" className="rounded-xl border border-border bg-muted/60 p-4 text-sm">
           <p className="font-bold text-foreground m-0">Centra no emite tus facturas</p>
           <p className="text-muted-foreground mt-1 mb-0">
-            Este cierre solo recoge las facturas emitidas desde aquí. Para tu gestoría, descarga lo que has cobrado
+            Este cierre solo recoge las facturas emitidas desde acá. Para tu gestoría, descarga lo que cobraste
             en {anio} (o un trimestre en <Link href="/cobros?tab=facturas" className="font-semibold text-foreground underline underline-offset-2 hover:no-underline">Cobros → Para tu gestoría</Link>).
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -360,7 +360,7 @@ function CierreDeAnoPage() {
             </Button>
             )}
             {descargandoCobrado === 'error' && (
-              <span role="alert" className="text-[13px] text-destructive">No se ha podido preparar el fichero. Inténtalo otra vez.</span>
+              <span role="alert" className="text-[13px] text-destructive">No se ha podido preparar el archivo. Intentalo otra vez.</span>
             )}
           </div>
         </div>
@@ -404,8 +404,8 @@ function CierreDeAnoPage() {
             <p className="m-0 mt-1">
               {sinRectificar.length === 1 ? 'Sigue' : 'Siguen'} sumando en este cierre, IVA incluido, aunque ese dinero ya no es tuyo,
               y {sinRectificar.length === 1 ? 'necesita' : 'necesitan'} una factura rectificativa antes de que tu gestoría presente el IVA del trimestre.
-              Si el cobro se devolvió entero, la emites desde los pagos de la ficha del cliente; si se devolvió solo una parte,
-              pídesela a tu gestoría:{' '}
+              Si el cobro se devolvió entero, la emitís desde los pagos de la ficha del cliente; si se devolvió solo una parte,
+              pedísela a tu gestoría:{' '}
               {sinRectificar.map((f, i) => (
                 <span key={f.id}>
                   {i > 0 ? ', ' : ''}
@@ -440,7 +440,7 @@ function CierreDeAnoPage() {
         <div className="rounded-xl border border-border bg-card p-5">
           <div className="text-xs font-medium text-muted-foreground">Base imponible</div>
           <div className="text-2xl font-extrabold tracking-tight mt-2 tabular-nums">{eur(cierre.totales.base)}</div>
-          <div className="text-xs text-muted-foreground mt-0.5">lo que declaras como ingreso</div>
+          <div className="text-xs text-muted-foreground mt-0.5">lo que declarás como ingreso</div>
         </div>
         <div className="rounded-xl border border-border bg-card p-5">
           <div className="text-xs font-medium text-muted-foreground">IVA repercutido</div>
@@ -593,19 +593,19 @@ function CierreDeAnoPage() {
               tono="verde"
               Icono={Wallet}
               titulo="Ingresos cobrados fuera de Centra"
-              sub="¿Cobraste algo en efectivo, por transferencia o en otra plataforma? Añádelo a mano para que el cierre esté completo. Se suma a los totales, marcado como manual (sin factura de Centra)."
+              sub="¿Cobraste algo en efectivo, por transferencia o en otra plataforma? Agregalo a mano para que el cierre esté completo. Se suma a los totales, marcado como manual (sin factura de Centra)."
             />
             {!mostrarForm && (
-              <button type="button" onClick={abrirNuevo} className={cn(BOTON_BORDE, 'mt-3 sm:ml-11')}><Plus className="size-4" aria-hidden /> Añadir ingreso</button>
+              <button type="button" onClick={abrirNuevo} className={cn(BOTON_BORDE, 'mt-3 sm:ml-11')}><Plus className="size-4" aria-hidden /> Agregar ingreso</button>
             )}
           </div>
         ) : (
         <div className="flex items-center justify-between gap-3 flex-wrap px-5 py-4 border-b border-border">
           <div>
             <h2 className="text-base font-bold m-0">Ingresos cobrados fuera de Centra</h2>
-            <p className="text-xs text-muted-foreground mt-1 mb-0 max-w-lg">¿Cobraste algo en efectivo, por transferencia o en otra plataforma? Añádelo a mano para que el cierre esté completo. Se suma a los totales, marcado como manual (sin factura de Centra).</p>
+            <p className="text-xs text-muted-foreground mt-1 mb-0 max-w-lg">¿Cobraste algo en efectivo, por transferencia o en otra plataforma? Agregalo a mano para que el cierre esté completo. Se suma a los totales, marcado como manual (sin factura de Centra).</p>
           </div>
-          {!mostrarForm && <Button variant="outline" onClick={abrirNuevo}><Plus className="size-4" /> Añadir ingreso</Button>}
+          {!mostrarForm && <Button variant="outline" onClick={abrirNuevo}><Plus className="size-4" /> Agregar ingreso</Button>}
         </div>
         )}
 
@@ -644,7 +644,7 @@ function CierreDeAnoPage() {
             )}
             {errorForm && <p className="text-xs text-destructive mt-2 mb-0">{errorForm}</p>}
             <div className="flex gap-2 mt-4">
-              <Button onClick={guardar} disabled={guardando}>{guardando ? 'Guardando…' : form.id ? 'Guardar cambios' : 'Añadir'}</Button>
+              <Button onClick={guardar} disabled={guardando}>{guardando ? 'Guardando…' : form.id ? 'Guardar cambios' : 'Agregar'}</Button>
               <Button variant="ghost" onClick={() => setMostrarForm(false)} disabled={guardando}>Cancelar</Button>
             </div>
           </div>
@@ -659,7 +659,7 @@ function CierreDeAnoPage() {
             <Button variant="ghost" className="mt-3" onClick={() => void cargarManuales(anio)}>Reintentar</Button>
           </div>
         ) : manuales.length === 0 ? (
-          <div className="px-5 py-8 text-center text-sm text-muted-foreground">Nada añadido para {anio}. Todo lo que cobraste fuera de Centra va aquí.</div>
+          <div className="px-5 py-8 text-center text-sm text-muted-foreground">Nada agregado para {anio}. Todo lo que cobraste fuera de Centra va acá.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm tabular-nums">
@@ -788,7 +788,7 @@ function CierreDeAnoPage() {
       )}
 
       <p className="text-xs text-muted-foreground/80 leading-relaxed max-w-3xl">
-        <b className="text-muted-foreground">De dónde sale cada dato:</b> se calcula en vivo a partir de tus facturas emitidas en Centra (base imponible, tipo y cuota de IVA, fecha, NIF y sello Verifactu) más los ingresos que añades a mano. Centra <b>no</b> presenta impuestos ni sustituye a tu asesor: registra ingresos, no gastos ni IVA soportado.
+        <b className="text-muted-foreground">De dónde sale cada dato:</b> se calcula en vivo a partir de tus facturas emitidas en Centra (base imponible, tipo y cuota de IVA, fecha, NIF y sello Verifactu) más los ingresos que agregás a mano. Centra <b>no</b> presenta impuestos ni sustituye a tu asesor: registra ingresos, no gastos ni IVA soportado.
       </p>
 
       <ConfirmDialog
@@ -808,7 +808,7 @@ function CierreDeAnoPage() {
             <DialogTitle>Enviar el cierre {envTrimestre ? `T${envTrimestre} ${anio}` : anio} a tu gestoría</DialogTitle>
             <DialogDescription>
               {envTrimestre
-                ? 'Para el modelo 303 no hace falta esperar al cierre de año: elige el trimestre y el libro de facturas llegará acotado a esos 3 meses.'
+                ? 'Para el modelo 303 no hace falta esperar al cierre de año: elegí el trimestre y el libro de facturas llegará acotado a esos 3 meses.'
                 : 'Le llegará el resumen del año (' + eur(cierre.totales.total) + ' facturado) y el libro de facturas emitidas en CSV. Podrá responder directamente a tu estudio.'}
             </DialogDescription>
           </DialogHeader>
@@ -840,7 +840,7 @@ function CierreDeAnoPage() {
                 {esPropietaria ? (
                   <>
                     <Input id="gest-email" type="email" value={gestEmail} onChange={(e) => setGestEmail(e.target.value)} placeholder="gestoria@ejemplo.com" autoFocus />
-                    {studio?.gestoriaEmail && <p className="text-xs text-muted-foreground mt-0.5">Guardado la última vez. Puedes cambiarlo.</p>}
+                    {studio?.gestoriaEmail && <p className="text-xs text-muted-foreground mt-0.5">Guardado la última vez. Podés cambiarlo.</p>}
                   </>
                 ) : (
                   // Recepción reenvía, no elige: el destinatario es el que guardó
@@ -850,7 +850,7 @@ function CierreDeAnoPage() {
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {studio?.gestoriaEmail
                         ? 'Es el email que ha guardado la propietaria. Solo ella puede cambiarlo.'
-                        : 'Todavía no hay un email de gestoría guardado. Pide a la propietaria que lo configure enviando el primer cierre.'}
+                        : 'Todavía no hay un email de gestoría guardado. Pedí a la propietaria que lo configure enviando el primer cierre.'}
                     </p>
                   </>
                 )}
@@ -867,7 +867,7 @@ function CierreDeAnoPage() {
                     onChange={(e) => activarEnvioAutomatico(e.target.checked)}
                   />
                   <span className="text-foreground/85 leading-snug">
-                    <b>Enviar cada trimestre automáticamente</b>, sin que tengas que volver aquí — el día 1 tras cerrar cada trimestre, a {studio.gestoriaEmail}.
+                    <b>Enviar cada trimestre automáticamente</b>, sin que tengas que volver acá — el día 1 tras cerrar cada trimestre, a {studio.gestoriaEmail}.
                   </span>
                 </label>
               )}

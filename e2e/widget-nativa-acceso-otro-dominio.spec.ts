@@ -160,7 +160,7 @@ async function enLaWebDelEstudio(page: Page, context: BrowserContext, app: strin
   }));
   await page.goto(`${origen}/horarios`);
   await page.getByRole('button', { name: 'Iniciar sesión' }).click({ timeout: 60_000 });
-  await expect(page.getByText('Inicia sesión para reservar')).toBeVisible();
+  await expect(page.getByText('Iniciá sesión para reservar')).toBeVisible();
   return c;
 }
 
@@ -185,7 +185,7 @@ test('con contraseña: la ventana de Centra entra (desde tentare, no desde la we
   // Se cierra sola en cuanto entrega la sesión, y el widget queda dentro.
   await ventana.waitForEvent('close', { timeout: 90_000 });
   await expect(page.getByRole('button', { name: 'Mi cuenta' })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText('Inicia sesión para reservar')).toHaveCount(0);
+  await expect(page.getByText('Iniciá sesión para reservar')).toHaveCount(0);
 
   // UNA petición de acceso, y salió de la ventana de Centra, no de la web del estudio.
   expect(c.acceso).toHaveLength(1);
@@ -234,7 +234,7 @@ test('sin contraseña: la ventana manda el correo con su captcha y vuelve a sí 
   await page.getByRole('button', { name: 'Enviarme un enlace por email' }).click();
   const ventana = await ventanaPromesa;
   await expect(page.getByText('Te hemos escrito a')).toBeVisible({ timeout: 90_000 });
-  await expect(ventana.getByRole('heading', { name: 'Revisa tu correo' })).toBeVisible();
+  await expect(ventana.getByRole('heading', { name: 'Revisá tu correo' })).toBeVisible();
   await expect(ventana.getByText('nueva@example.com')).toBeVisible();
 
   expect(c.acceso).toHaveLength(1);
@@ -342,7 +342,7 @@ test('si el servidor no contesta a «¿es de equipo?»: no se entrega nada (fall
   const ventana = await ventanaPromesa;
   await ventana.waitForEvent('close', { timeout: 90_000 });
 
-  await expect(page.getByRole('alert')).toHaveText('No se ha podido iniciar sesión. Inténtalo de nuevo en unos segundos.');
+  await expect(page.getByRole('alert')).toHaveText('No se ha podido iniciar sesión. Intentalo de nuevo en unos segundos.');
   await expect(page.getByRole('button', { name: 'Mi cuenta' })).toHaveCount(0);
   expect(c.cuenta.length).toBeGreaterThan(0);
   expect(c.sesionEnLaWeb).toBe(0);

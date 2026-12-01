@@ -29,7 +29,7 @@ const articulo: Articulo = {
   respuesta:
     'En noviembre de 2026, una cama reformer de fabricante argentino se publica entre $1.700.000 y $4.200.000, así que seis máquinas van de unos $10 a $25 millones. A eso se suma el local: el alquiler comercial medio en CABA ronda $1,15 millones al mes, y entrar pide unos $2,3 millones entre primer mes y depósito. Después, cada mes, instructoras, servicios, impuestos y software.',
   entradilla:
-    'Las máquinas son la partida más grande, pero no la única: el local, la obra, los trámites y lo que cuesta cada mes deciden si el estudio aguanta los primeros meses. Aquí tienes cada partida con precios publicados y su fecha, para armar tu propio presupuesto.',
+    'Las máquinas son la partida más grande, pero no la única: el local, la obra, los trámites y lo que cuesta cada mes deciden si el estudio aguanta los primeros meses. Acá tenés cada partida con precios publicados y su fecha, para armar tu propio presupuesto.',
   secciones: [
     {
       id: 'partidas',
@@ -38,7 +38,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Separa siempre lo que pagas **una vez** (máquinas, entrada al local, obra, alta en los organismos) de lo que pagas **cada mes** (alquiler, sueldos u honorarios, servicios, impuestos, software). El primer grupo decide cuánto necesitas para abrir; el segundo, cuántas alumnas necesitas para no perder plata.',
+            'Separá siempre lo que pagás **una vez** (máquinas, entrada al local, obra, alta en los organismos) de lo que pagás **cada mes** (alquiler, sueldos u honorarios, servicios, impuestos, software). El primer grupo decide cuánto necesitás para abrir; el segundo, cuántas alumnas necesitás para no perder plata.',
         },
         {
           t: 'lista',
@@ -72,12 +72,12 @@ const articulo: Articulo = {
             ['Xtend, Max Reformer con medio trapecio', '$5.700.000', 'Reformer con media torre'],
             ['Xtend, Max Reformer con trapecio completo', '$6.900.000', 'Reformer con cadillac'],
           ],
-          nota: 'Precios de lista publicados en la tienda de cada fabricante, consultados el 27-nov-2026. iProfe muestra un precio rebajado sobre uno anterior de $1.900.000 o $3.500.000 y pide una seña del 30 % o del 50 % para reservar. Todos dan un año de garantía. Pregunta siempre si el envío y el armado están incluidos.',
+          nota: 'Precios de lista publicados en la tienda de cada fabricante, consultados el 27-nov-2026. iProfe muestra un precio rebajado sobre uno anterior de $1.900.000 o $3.500.000 y pide una seña del 30 % o del 50 % para reservar. Todos dan un año de garantía. Preguntá siempre si el envío y el armado están incluidos.',
         },
         {
           t: 'p',
           texto:
-            'La diferencia entre el más barato y el más caro es de más del doble por máquina. Antes de elegir solo por precio, prueba la máquina: el carro, los resortes y el tapizado son lo que usan tus alumnas en cada clase, y lo que más se nota con el uso diario.',
+            'La diferencia entre el más barato y el más caro es de más del doble por máquina. Antes de elegir solo por precio, probá la máquina: el carro, los resortes y el tapizado son lo que usan tus alumnas en cada clase, y lo que más se nota con el uso diario.',
         },
       ],
     },
@@ -126,17 +126,17 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'El alta en ARCA y en el monotributo es gratuita, pero desde el primer mes pagas la cuota de tu categoría, que en CABA incluye desde 2026 los Ingresos Brutos. Ojo: la categoría no depende solo de lo que facturas, también de la superficie del local, la luz que consumes y el alquiler que pagas, así que un local grande puede subirte de categoría desde el principio. Haz la cuenta con tu contador antes de elegir local.',
+            'El alta en ARCA y en el monotributo es gratuita, pero desde el primer mes pagás la cuota de tu categoría, que en CABA incluye desde 2026 los Ingresos Brutos. Ojo: la categoría no depende solo de lo que facturás, también de la superficie del local, la luz que consumís y el alquiler que pagás, así que un local grande puede subirte de categoría desde el principio. Hacé la cuenta con tu contador antes de elegir local.',
         },
         {
           t: 'p',
           texto:
-            'La habilitación municipal tiene su propio costo, que cambia mucho según la ciudad, y a veces pide planos firmados por un profesional. Pide el presupuesto al municipio y al gestor antes de comprometerte.',
+            'La habilitación municipal tiene su propio costo, que cambia mucho según la ciudad, y a veces pide planos firmados por un profesional. Pedí el presupuesto al municipio y al gestor antes de comprometerte.',
         },
         {
           t: 'p',
           texto:
-            'Si pasas música en clase, un gimnasio sigue pagando derechos de autor e intérpretes: SADAIC por la música y AADI-CAPIF por intérpretes y productores. Desde los cambios de 2024 y 2025 la tarifa se fija por categoría (superficie, capacidad, equipos), sin un número único: pídela por escrito antes de abrir.',
+            'Si pasás música en clase, un gimnasio sigue pagando derechos de autor e intérpretes: SADAIC por la música y AADI-CAPIF por intérpretes y productores. Desde los cambios de 2024 y 2025 la tarifa se fija por categoría (superficie, capacidad, equipos), sin un número único: pedila por escrito antes de abrir.',
         },
       ],
     },
@@ -147,12 +147,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La partida mensual más grande, después del local, es el equipo. Si contratas en relación de dependencia, el convenio de gimnasios (UTEDYC, CCT 738/16) fija en octubre de 2026 un básico de **$1.351.856 a $1.547.040 al mes** por 176 horas, según la categoría, más presentismo, antigüedad, aguinaldo y cargas sociales. Si tus instructoras facturan como monotributistas, pagas la hora que acuerden. El detalle está en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
+            'La partida mensual más grande, después del local, es el equipo. Si contratás en relación de dependencia, el convenio de gimnasios (UTEDYC, CCT 738/16) fija en octubre de 2026 un básico de **$1.351.856 a $1.547.040 al mes** por 176 horas, según la categoría, más presentismo, antigüedad, aguinaldo y cargas sociales. Si tus instructoras facturan como monotributistas, pagás la hora que acuerden. El detalle está en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
         },
         {
           t: 'p',
           texto:
-            'Suma también el seguro de responsabilidad civil, el servicio de emergencias médicas (obligatorio en CABA por la Ley 139), la limpieza, el mantenimiento de las máquinas (resortes y tapizado se gastan), la comisión de lo que cobras con tarjeta o Mercado Pago y el software de reservas y cobros.',
+            'Sumá también el seguro de responsabilidad civil, el servicio de emergencias médicas (obligatorio en CABA por la Ley 139), la limpieza, el mantenimiento de las máquinas (resortes y tapizado se gastan), la comisión de lo que cobrás con tarjeta o Mercado Pago y el software de reservas y cobros.',
         },
         {
           t: 'llamada',
@@ -183,7 +183,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Guarda además el equivalente a **tres meses de gastos fijos**: los primeros meses casi ningún estudio llena sus clases, y lo que se paga igual (alquiler, sueldos, servicios) no espera. Con la inflación, vuelve a pedir precios justo antes de comprar: los de este artículo pueden haber cambiado en pocas semanas.',
+            'Guardá además el equivalente a **tres meses de gastos fijos**: los primeros meses casi ningún estudio llena sus clases, y lo que se paga igual (alquiler, sueldos, servicios) no espera. Con la inflación, vuelve a pedir precios justo antes de comprar: los de este artículo pueden haber cambiado en pocas semanas.',
         },
         { t: 'herramienta', id: 'calculadora-rentabilidad' },
       ],
@@ -196,7 +196,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuántos reformers necesito para abrir?',
-      a: 'Depende del local y de cuántas alumnas quieres por clase: cada reformer es una plaza. Haz la cuenta al revés, desde las plazas que necesitas llenar para cubrir los gastos del mes, con la calculadora de este artículo.',
+      a: 'Depende del local y de cuántas alumnas querés por clase: cada reformer es una plaza. Hacé la cuenta al revés, desde las plazas que necesitás llenar para cubrir los gastos del mes, con la calculadora de este artículo.',
     },
     {
       q: '¿Cuánto cuesta alquilar un local para un estudio en Buenos Aires?',
@@ -204,11 +204,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Tengo que pagar SADAIC si pongo música en clase?',
-      a: 'Si el estudio pasa música a sus alumnas, sí: SADAIC y AADI-CAPIF cobran a los gimnasios. La tarifa depende de la categoría del local; pídela por escrito.',
+      a: 'Si el estudio pasa música a sus alumnas, sí: SADAIC y AADI-CAPIF cobran a los gimnasios. La tarifa depende de la categoría del local; pedila por escrito.',
     },
     {
       q: '¿Puedo empezar con mat y sin máquinas?',
-      a: 'Sí, y la inversión baja mucho: necesitas colchonetas y material chico en lugar de reformers. Lo que no baja es el local, los trámites ni los gastos del mes.',
+      a: 'Sí, y la inversión baja mucho: necesitás colchonetas y material chico en lugar de reformers. Lo que no baja es el local, los trámites ni los gastos del mes.',
     },
   ],
   fuentes: [
@@ -232,9 +232,9 @@ const articulo: Articulo = {
     '/precios',
   ],
   cta: {
-    titulo: 'Comprueba desde el primer mes si cada clase se paga',
+    titulo: 'Comprobá desde el primer mes si cada clase se paga',
     texto:
-      'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora) y cobra packs y abonos con Mercado Pago desde el primer día. Empieza gratis, sin tarjeta.',
+      'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora) y cobra packs y abonos con Mercado Pago desde el primer día. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Precios de reformers (iProfe, Xtend) del 27-nov-2026: con la inflación cambian cada pocas semanas, revisarlos en cada actualización.',

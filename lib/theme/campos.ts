@@ -331,20 +331,20 @@ export function agruparCampos(
  */
 export function validarCampo(campo: CampoSchema, valor: unknown): string | null {
   if (campo.tipo === 'url' && typeof valor === 'string' && valor.trim() !== '' && !VALIDADORES.href(valor)) {
-    return 'Escribe una ruta que empiece por / o un enlace https://';
+    return 'Escribí una ruta que empiece por / o un enlace https://';
   }
   if (campo.tipo === 'color' && typeof valor === 'string' && !HEX.test(valor)) {
-    return 'Usa un color en formato #RRGGBB';
+    return 'Usá un color en formato #RRGGBB';
   }
   if (campo.tipo === 'colorHeredado' && valor != null && (typeof valor !== 'string' || !HEX.test(valor))) {
-    return 'Usa un color en formato #RRGGBB, o déjalo vacío para heredar del tema';
+    return 'Usá un color en formato #RRGGBB, o dejalo vacío para heredar del tema';
   }
   if ((campo.tipo === 'numero' || campo.tipo === 'numeroHeredado') && typeof valor === 'number') {
     if (campo.min != null && valor < campo.min) return `El mínimo es ${campo.min}`;
     if (campo.max != null && valor > campo.max) return `El máximo es ${campo.max}`;
   }
   if (campo.tipo === 'numeroHeredado' && valor != null && typeof valor !== 'number') {
-    return 'Escribe un número, o déjalo vacío para heredar';
+    return 'Escribí un número, o dejalo vacío para heredar';
   }
   if ((campo.tipo === 'texto' || campo.tipo === 'textoLargo' || campo.tipo === 'textoRico') && campo.maxLargo != null) {
     if (typeof valor === 'string' && valor.length > campo.maxLargo) {

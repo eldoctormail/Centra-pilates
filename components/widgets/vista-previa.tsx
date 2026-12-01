@@ -151,7 +151,7 @@ export function VistaPrevia({ contenido, falta, forma, web, paginaDeReservas, an
   const tinta = v2 ? 'text-foreground/85' : 'text-muted-foreground';
 
   const opciones = [
-    { valor: 'escritorio' as const, nombre: 'Ordenador', icono: <Monitor size={13} aria-hidden /> },
+    { valor: 'escritorio' as const, nombre: 'Computadora', icono: <Monitor size={13} aria-hidden /> },
     { valor: 'movil' as const, nombre: 'Móvil', icono: <Smartphone size={13} aria-hidden /> },
   ];
 
@@ -249,7 +249,7 @@ export function VistaPrevia({ contenido, falta, forma, web, paginaDeReservas, an
           {v2
             ? (
               <>
-                {ventanaEstrecha && 'Así se ve en una ventana estrecha de ordenador. '}
+                {ventanaEstrecha && 'Así se ve en una ventana estrecha de computadora. '}
                 <strong className="font-semibold">Es un ejemplo de página</strong> con el nombre y el color de tu estudio: tu web real puede verse distinta. El widget sí es el de verdad, con tus clases de hoy.
               </>
             )
@@ -288,7 +288,7 @@ export function VistaPrevia({ contenido, falta, forma, web, paginaDeReservas, an
         >
           <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
             <div className="min-w-0">
-              <p className="text-[14px] font-semibold text-foreground">A tamaño real, en un ordenador</p>
+              <p className="text-[14px] font-semibold text-foreground">A tamaño real, en una computadora</p>
               <p className="text-[12px] text-muted-foreground">Tu web a {ANCHO_ESCRITORIO} px de ancho, como la verá tu cliente en una pantalla grande.</p>
             </div>
             <button

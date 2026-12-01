@@ -99,7 +99,7 @@ test('ningún enlace interno de la home ni de su armazón apunta a una ruta que 
     .filter((f) => /^Seccion.*\.tsx$/.test(f) || ['enlaces.ts', 'data.ts', 'PopupEmpezar.tsx', 'BandaPrueba.tsx', 'LandingCliente.tsx'].includes(f))
     .map((f) => join(DIR_LANDING, f));
   const ficheros = [...deLaHome, ...delArmazon];
-  assert.ok(deLaHome.length >= 9, `solo se leyeron ${deLaHome.length} ficheros de la home`);
+  assert.ok(deLaHome.length >= 9, `solo se leyeron ${deLaHome.length} archivos de la home`);
   const rotos: string[] = [];
   for (const f of ficheros) {
     for (const h of enlacesInternos(readFileSync(f, 'utf8'))) {

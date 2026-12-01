@@ -11,13 +11,13 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Qué pasa en cada renovación</h2>
       <p>
-        Si su plan es mensual, la tarjeta guardada se carga sola en la fecha de renovación. No hace falta que tú
+        Si su plan es mensual, la tarjeta guardada se carga sola en la fecha de renovación. No hace falta que vos
         hagas nada: el cobro, la factura y el aviso al cliente salen solos.
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Si quiere cambiar de tarjeta</h2>
       <p>
-        Desde su app puede quitar la tarjeta guardada, sin pedírtelo a ti; la nueva queda guardada la próxima vez
+        Desde su app puede quitar la tarjeta guardada, sin pedírtelo a vos; la nueva queda guardada la próxima vez
         que pague online, y a partir de ahí las renovaciones usan esa.
       </p>
 

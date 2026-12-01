@@ -46,7 +46,7 @@ export function leerPeticionReservaExterna(body: unknown):
   }
   if (!esPlataforma(b.plataforma)) return { ok: false, error: 'Plataforma no válida' };
   const nombre = typeof b.nombre === 'string' ? b.nombre.trim().replace(/\s+/g, ' ') : '';
-  if (!nombre) return { ok: false, error: 'Escribe el nombre de la persona' };
+  if (!nombre) return { ok: false, error: 'Escribí el nombre de la persona' };
   if (nombre.length > MAX_NOMBRE) return { ok: false, error: 'El nombre es demasiado largo' };
   const codigoBruto = typeof b.codigo === 'string' ? b.codigo.trim() : '';
   if (codigoBruto.length > MAX_CODIGO) return { ok: false, error: 'El código de reserva es demasiado largo' };
@@ -65,23 +65,23 @@ export function mensajeErrorReservaExterna(mensaje: string, plataforma: Platafor
   const nombre = NOMBRE_PLATAFORMA[plataforma];
   // Antes que AFORO_LLENO, que también está dentro de este código.
   if (mensaje.includes('AFORO_LLENO_APARTADAS')) {
-    return { status: 409, error: `Los lugares que quedan están apartados para ClassPass hasta que se liberan: aquí no hay sitio para ${nombre}.` };
+    return { status: 409, error: `Los lugares que quedan están apartados para ClassPass hasta que se liberan: acá no hay sitio para ${nombre}.` };
   }
   if (mensaje.includes('AFORO_LLENO')) {
-    return { status: 409, error: `La clase está completa. Si ${nombre} ya se la ha vendido, cancélala allí: aquí no queda lugar.` };
+    return { status: 409, error: `La clase está completa. Si ${nombre} ya se la ha vendido, cancelala allí: acá no queda lugar.` };
   }
   if (mensaje.includes('CUPO_PLATAFORMA_AGOTADO')) {
-    return { status: 409, error: `Ya están cubiertas todos los lugares que cedes a ${nombre} en esta clase.` };
+    return { status: 409, error: `Ya están cubiertas todos los lugares que cedés a ${nombre} en esta clase.` };
   }
   if (mensaje.includes('SESION_NO_ENCONTRADA')) return { status: 404, error: 'No encontramos esta clase.' };
   if (mensaje.includes('SESION_CANCELADA')) return { status: 400, error: 'Esta clase está cancelada.' };
   if (mensaje.includes('SESION_TERMINADA')) return { status: 400, error: 'Esta clase ya ha terminado.' };
   if (mensaje.includes('ESTUDIO_CERRADO')) return { status: 400, error: 'El estudio está cerrado ese día.' };
   if (mensaje.includes('TIPO_REQUIERE_AUTORIZACION')) {
-    return { status: 400, error: 'Esta clase exige autorización previa: no se puede apuntar a alguien de fuera.' };
+    return { status: 400, error: 'Esta clase exige autorización previa: no se puede anotar a alguien de fuera.' };
   }
-  if (mensaje.includes('YA_RESERVADA')) return { status: 409, error: 'Esta persona ya está apuntada a la clase.' };
-  if (mensaje.includes('NOMBRE_REQUERIDO')) return { status: 400, error: 'Escribe el nombre de la persona.' };
+  if (mensaje.includes('YA_RESERVADA')) return { status: 409, error: 'Esta persona ya está anotada a la clase.' };
+  if (mensaje.includes('NOMBRE_REQUERIDO')) return { status: 400, error: 'Escribí el nombre de la persona.' };
   return null;
 }
 
@@ -91,5 +91,5 @@ export function mensajeErrorReservaExterna(mensaje: string, plataforma: Platafor
  */
 export function avisoCupoTrasApuntar(plataforma: Plataforma, cupo: number | null, usado: number): string | null {
   if (cupo == null || usado <= cupo) return null;
-  return `Ojo: ya hay ${usado} de ${NOMBRE_PLATAFORMA[plataforma]} y solo cedes ${cupo}. Revisa cuántos lugares tienes publicados allí.`;
+  return `Ojo: ya hay ${usado} de ${NOMBRE_PLATAFORMA[plataforma]} y solo cedés ${cupo}. Revisá cuántos lugares tenés publicados allí.`;
 }

@@ -77,7 +77,7 @@ test.describe('«Hoy» de la instructora con pocas clases', () => {
     await page.goto(`/portal/${SLUG}/equipo`);
 
     const mensajes = page.getByTestId('mensajes-hoy');
-    await expect(mensajes).toContainText('Escríbele desde su ficha', { timeout: 30_000 });
+    await expect(mensajes).toContainText('Escribile desde su ficha', { timeout: 30_000 });
     await expect(mensajes).not.toContainText('sin leer');
   });
 

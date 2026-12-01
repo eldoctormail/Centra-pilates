@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
   if (!usuario) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('Crea tu perfil antes de añadir fotos.', 404);
+  if (!perfilId) return errorPeticion('Creá tu perfil antes de agregar fotos.', 404);
 
   const body = (await req.json().catch(() => null)) as { path?: unknown } | null;
   const path = typeof body?.path === 'string' ? body.path : '';
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
     .select('id', { count: 'exact', head: true })
     .eq('perfil_id', perfilId);
   if (errConteo) return errorInterno('network:portfolio:POST:conteo', errConteo, 'No se ha podido guardar la foto.');
-  if ((count ?? 0) >= PORTFOLIO_MAX_FOTOS) return errorPeticion(`Ya tienes el máximo de ${PORTFOLIO_MAX_FOTOS} fotos.`, 409);
+  if ((count ?? 0) >= PORTFOLIO_MAX_FOTOS) return errorPeticion(`Ya tenés el máximo de ${PORTFOLIO_MAX_FOTOS} fotos.`, 409);
 
   const { data, error } = await admin
     .from('red_perfil_media')
@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
   if (error) return errorInterno('network:portfolio:POST', error, 'No se ha podido guardar la foto.');
 
   const [foto] = await firmarFotos(admin, [data as unknown as FilaRedPerfilMedia]);
-  if (!foto) return errorInterno('network:portfolio:POST:firma', new Error('sin URL firmada'), 'La foto se guardó pero no se ha podido mostrar. Recarga la página.');
+  if (!foto) return errorInterno('network:portfolio:POST:firma', new Error('sin URL firmada'), 'La foto se guardó pero no se ha podido mostrar. Recargá la página.');
 
   return NextResponse.json({ foto });
 }
@@ -120,7 +120,7 @@ export async function DELETE(req: NextRequest) {
   if (!id) return errorPeticion('Falta el id.');
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('No tienes ningún perfil.', 404);
+  if (!perfilId) return errorPeticion('No tenés ningún perfil.', 404);
 
   // La RLS de la tabla ya acota el UPDATE/DELETE a la dueña, pero el mensaje
   // de error para "esto no es tuyo" debe ser claro, no un 500 genérico — se

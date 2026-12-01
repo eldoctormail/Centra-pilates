@@ -56,6 +56,6 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (e) {
-    return errorInterno('public/mis-datos:GET', e, 'No hemos podido preparar tus datos. Inténtalo de nuevo en un rato.');
+    return errorInterno('public/mis-datos:GET', e, 'No hemos podido preparar tus datos. Intentalo de nuevo en un rato.');
   }
 }

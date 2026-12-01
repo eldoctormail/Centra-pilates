@@ -151,7 +151,7 @@ export function FormularioAccesoNetwork() {
             <LogoTentare formato="horizontal" tinta="tinta" producto="network" titulo="Centra Network" alto={24} decorativo />
           </Link>
           <h1 className="text-[34px] font-extrabold leading-[1.05] tracking-tight" style={{ color: NW_TINTA }}>
-            Entra en <span style={{ color: NW_PRODUCTO }}>Centra Network</span>
+            Entrá en <span style={{ color: NW_PRODUCTO }}>Centra Network</span>
           </h1>
           <p className="mt-2 text-[14.5px]" style={{ color: NW_MUTED }}>
             La red profesional de Pilates y Yoga.
@@ -169,8 +169,8 @@ export function FormularioAccesoNetwork() {
                 Crear perfil
               </Link>
               <p className="mt-3 text-[12.5px]" style={{ color: NW_MUTED }}>
-                ¿Ya tienes perfil?{' '}
-                <a href="#login" className="font-bold underline" style={{ color: NW_TINTA }}>Inicia sesión</a>
+                ¿Ya tenés perfil?{' '}
+                <a href="#login" className="font-bold underline" style={{ color: NW_TINTA }}>Iniciá sesión</a>
               </p>
             </div>
 
@@ -203,7 +203,7 @@ export function FormularioAccesoNetwork() {
             <p className="text-[16px] font-bold" style={{ color: NW_TINTA }}>Esta cuenta es de Centra Software</p>
             <p className="mt-1.5 text-[13.5px] leading-relaxed" style={{ color: NW_MUTED }}>
               El email y la contraseña son correctos, pero esta cuenta pertenece a Centra Software, no a Centra
-              Network — son dos productos independientes. Para tu perfil profesional necesitas una cuenta de
+              Network — son dos productos independientes. Para tu perfil profesional necesitás una cuenta de
               Network.
             </p>
             <Link
@@ -237,7 +237,7 @@ export function FormularioAccesoNetwork() {
           />
         ) : (
         <>
-          <p className="text-[20px] font-extrabold" style={{ color: NW_TINTA }}>¿Ya tienes cuenta?</p>
+          <p className="text-[20px] font-extrabold" style={{ color: NW_TINTA }}>¿Ya tenés cuenta?</p>
 
           <button
             type="button"
@@ -299,10 +299,10 @@ export function FormularioAccesoNetwork() {
             </button>
           </form>
           <div className="mt-5 flex flex-col gap-2 text-[13px]" style={{ color: NW_MUTED }}>
-            <Link href="/login" className="font-semibold" style={{ color: NW_TINTA }}>¿Has olvidado tu clave?</Link>
+            <Link href="/login" className="font-semibold" style={{ color: NW_TINTA }}>¿Olvidaste tu clave?</Link>
           </div>
           <div className="mt-8 rounded-xl p-4 text-[12.5px]" style={{ background: NW_SAGE, color: NW_TINTA }}>
-            Esta cuenta es solo de Centra Network. Si gestionas un estudio, entra en tentare.app.
+            Esta cuenta es solo de Centra Network. Si gestionás un estudio, entra en tentare.app.
           </div>
         </>
         )}

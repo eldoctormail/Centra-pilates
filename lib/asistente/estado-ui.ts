@@ -153,8 +153,8 @@ export const TEXTOS = {
   IA: 'No he podido responder ahora. No se ha descontado ninguna consulta.',
   RED: 'Se ha cortado la conexión.',
   TOPE_DIA: 'Por hoy no puedo responder más. Mañana vuelvo a estar disponible.',
-  RAFAGA: 'Vas muy rápido: espera unos segundos y vuelve a preguntar.',
-  LLENA: 'Esta conversación ya es muy larga. Empieza una nueva para seguir.',
+  RAFAGA: 'Vas muy rápido: esperá unos segundos y volvé a preguntar.',
+  LLENA: 'Esta conversación ya es muy larga. Empezá una nueva para seguir.',
   OTRA_EN_CURSO: 'Ya estoy respondiendo otra pregunta en otra pestaña.',
   PLAN: 'Tu plan no incluye el asistente.',
   NO_DISPONIBLE: 'El asistente no está disponible ahora mismo.',
@@ -162,12 +162,12 @@ export const TEXTOS = {
 
 /** «Vuelven el 1 de noviembre.»: el día 1 del mes siguiente al de `hoy` (YYYY-MM-DD, Madrid), o `renuevaEl` si llega. */
 export function textoSinSaldo(hoy: string, saldo: { enPrueba?: boolean; renuevaEl?: string | null } | null): string {
-  if (saldo?.enPrueba) return 'Has usado las consultas de tu prueba gratuita. Vuelven cada mes cuando elijas tu plan.';
+  if (saldo?.enPrueba) return 'Usaste las consultas de tu prueba gratuita. Vuelven cada mes cuando elijas tu plan.';
   // Solo hace falta el MES: el día 1 del siguiente (o el de `renuevaEl`).
   const m = saldo?.renuevaEl && /^\d{4}-\d{2}-\d{2}/.test(saldo.renuevaEl)
     ? Number(saldo.renuevaEl.slice(5, 7))
     : (Number(hoy.slice(5, 7)) % 12) + 1;
-  return `Has usado las consultas de este mes. Vuelven el 1 de ${MESES[m - 1]}.`;
+  return `Usaste las consultas de este mes. Vuelven el 1 de ${MESES[m - 1]}.`;
 }
 
 /** Una respuesta no-200 de POST /api/asistente, en lo que ve la propietaria. */
@@ -183,7 +183,7 @@ export function errorDeRespuesta(
   if (status === 409 && c === 'CONVERSACION_LLENA') return { codigo: 'LLENA', mensaje: TEXTOS.LLENA, reintentar: false, nueva: true };
   if (status === 409) return { codigo: 'OTRA_EN_CURSO', mensaje: TEXTOS.OTRA_EN_CURSO, reintentar: true, nueva: false };
   // Una conversación que ya no existe (purgada a los 90 días): se sigue en una nueva.
-  if (status === 404 && c !== 'NO_DISPONIBLE') return { codigo: 'LLENA', mensaje: 'Esa conversación ya no está. Empieza una nueva para seguir.', reintentar: false, nueva: true };
+  if (status === 404 && c !== 'NO_DISPONIBLE') return { codigo: 'LLENA', mensaje: 'Esa conversación ya no está. Empezá una nueva para seguir.', reintentar: false, nueva: true };
   if (status === 404) return { codigo: 'NO_DISPONIBLE', mensaje: TEXTOS.NO_DISPONIBLE, reintentar: false, nueva: false };
   if (status === 403) return { codigo: 'PLAN', mensaje: TEXTOS.PLAN, reintentar: false, nueva: false };
   return { codigo: 'IA', mensaje: TEXTOS.IA, reintentar: true, nueva: false };
@@ -205,7 +205,7 @@ export const SUGERENCIAS: readonly Sugerencia[] = [
   { texto: '¿Qué pagos tengo pendientes?', dinero: true },
   { texto: '¿Qué franja va peor este mes?', dinero: false },
   { texto: '¿Qué bonos caducan esta semana?', dinero: false },
-  { texto: 'Hazme un resumen del estudio', dinero: false },
+  { texto: 'Haceme un resumen del estudio', dinero: false },
   { texto: 'Quiero hacer un taller: ¿qué día me conviene?', dinero: false },
 ];
 

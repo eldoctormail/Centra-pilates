@@ -10,7 +10,7 @@ const articulo: Articulo = {
   slug: 'como-gestionar-un-estudio-de-pilates',
   titulo: 'Cómo gestionar un estudio de Pilates: los cinco sistemas y la rutina semanal que lo sostienen',
   tituloSeo: 'Cómo gestionar un estudio de Pilates: 5 sistemas',
-  descripcion: 'Cómo gestionar un estudio de Pilates sin vivir pegada al móvil: horario y aforo, reservas, bonos y cobros, equipo y los números que miras cada semana.',
+  descripcion: 'Cómo gestionar un estudio de Pilates sin vivir pegada al celular: horario y aforo, reservas, bonos y cobros, equipo y los números que mirás cada semana.',
   resumen: 'Los cinco sistemas que mantienen un estudio de Pilates en marcha (horario, reservas, cobros, equipo y números), con cifras de estudios españoles y una rutina semanal de media hora.',
   categoria: 'operacion',
   seccion: 'Operación',
@@ -25,9 +25,9 @@ const articulo: Articulo = {
     'qué hay que controlar en un estudio de pilates',
   ],
   respuesta:
-    'Gestionar un estudio de Pilates es mantener cinco sistemas en marcha a la vez: el horario y el aforo de cada clase, las reservas con su política de cancelación y su lista de espera, la venta y el cobro de bonos y cuotas, el equipo de instructoras con un plan para las bajas, y unos pocos números que miras cada semana: ocupación, cobros pendientes y margen por clase. Lo que se repite cada día conviene automatizarlo; tu criterio, para lo que no se repite.',
+    'Gestionar un estudio de Pilates es mantener cinco sistemas en marcha a la vez: el horario y el aforo de cada clase, las reservas con su política de cancelación y su lista de espera, la venta y el cobro de bonos y cuotas, el equipo de instructoras con un plan para las bajas, y unos pocos números que mirás cada semana: ocupación, cobros pendientes y margen por clase. Lo que se repite cada día conviene automatizarlo; tu criterio, para lo que no se repite.',
   entradilla:
-    'Un estudio de Pilates rara vez se complica por las clases. Se complica por todo lo que pasa alrededor: el mensaje de las once de la noche para cambiar una reserva, el bono que caducó sin que nadie avisara, la instructora que se pone mala a primera hora o el recibo que no entró. Aquí tienes la gestión ordenada en cinco sistemas y una rutina semanal, con cifras de estudios españoles.',
+    'Un estudio de Pilates rara vez se complica por las clases. Se complica por todo lo que pasa alrededor: el mensaje de las once de la noche para cambiar una reserva, el bono que caducó sin que nadie avisara, la instructora que se pone mala a primera hora o el recibo que no entró. Acá tenés la gestión ordenada en cinco sistemas y una rutina semanal, con cifras de estudios españoles.',
   secciones: [
     {
       id: 'cinco-sistemas',
@@ -42,8 +42,8 @@ const articulo: Articulo = {
           items: [
             { titulo: 'Horario y aforo', texto: '¿Qué clases doy, a qué hora, en qué sala, con cuántas plazas y quién las da? Es la base de todo lo demás.' },
             { titulo: 'Reservas y cancelaciones', texto: '¿Quién viene a cada clase, hasta cuándo puede cancelar sin perder la sesión y qué pasa con la plaza que se libera?' },
-            { titulo: 'Bonos, cuotas y cobros', texto: '¿Qué vendes, cuánto cuesta cada sesión, cuándo caduca y cómo entra el dinero sin perseguir a nadie?' },
-            { titulo: 'Equipo', texto: '¿Quién puede dar cada clase, cuánto te cuesta y qué haces cuando alguien no puede venir?' },
+            { titulo: 'Bonos, cuotas y cobros', texto: '¿Qué vendés, cuánto cuesta cada sesión, cuándo caduca y cómo entra el dinero sin perseguir a nadie?' },
+            { titulo: 'Equipo', texto: '¿Quién puede dar cada clase, cuánto te cuesta y qué hacés cuando alguien no puede venir?' },
             { titulo: 'Números', texto: '¿Qué clases se llenan, cuáles no, qué te deben y cuánto deja cada clase después de pagar a la instructora?' },
           ],
         },
@@ -60,7 +60,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Monta el horario como una serie**, la semana tipo que se repite, y revísalo por trimestre: no clase a clase.',
+            '**Monta el horario como una serie**, la semana tipo que se repite, y revisalo por trimestre: no clase a clase.',
             '**Separa las franjas que se llenan de las que no.** La primera hora de la mañana y la tarde suelen llenarse; las de media mañana, menos. Qué hacer con estas, en [cómo llenar las clases valle](/recursos/ocupacion-clases-valle).',
             '**Decide quién da cada clase** con la disponibilidad real de tu equipo delante, no de memoria.',
             '**Deja hueco para lo excepcional**: festivos, el cierre de agosto, un taller. Mejor marcarlo en el calendario que avisar clase a clase.',
@@ -86,7 +86,7 @@ const articulo: Articulo = {
           filas: [
             ['Ventana de cancelación', 'Con cuántas horas se cancela sin perder la sesión', 'Entre 2 y 24 horas en los estudios españoles revisados'],
             ['Lista de espera', 'Si la plaza se da sola a la siguiente y con qué plazo para aceptarla', 'Sin plazo, la plaza se confirma sola; con plazo, la alumna la acepta (corto si la clase empieza pronto)'],
-            ['Faltas sin avisar', 'Si se pierde la sesión y si cobras algo más', 'Perder la sesión es lo habitual; una penalización tiene que ser moderada'],
+            ['Faltas sin avisar', 'Si se pierde la sesión y si cobrás algo más', 'Perder la sesión es lo habitual; una penalización tiene que ser moderada'],
           ],
           nota: 'Ventanas publicadas por seis estudios de pilates y yoga, consultadas el 25-sep-2026: ver nuestra guía de la política de cancelación de clases.',
         },
@@ -119,7 +119,7 @@ const articulo: Articulo = {
           items: [
             '**Cobra con tarjeta guardada o por domiciliación.** Lo que se cobra solo y se reintenta solo no hay que perseguirlo.',
             '**Las clases llevan un 21 % de IVA** salvo casos concretos: cuáles, en [¿las clases de pilates llevan IVA?](/recursos/iva-clases-de-pilates).',
-            '**Factura desde el primer cobro.** El programa de facturación tiene que estar adaptado a Veri*Factu antes del 1 de enero de 2027 si eres sociedad, y del 1 de julio de 2027 si eres autónoma: [qué cambia](/recursos/facturacion-electronica-verifactu).',
+            '**Factura desde el primer cobro.** El programa de facturación tiene que estar adaptado a Veri*Factu antes del 1 de enero de 2027 si sos sociedad, y del 1 de julio de 2027 si sos autónoma: [qué cambia](/recursos/facturacion-electronica-verifactu).',
           ],
         },
         {
@@ -128,7 +128,7 @@ const articulo: Articulo = {
         },
         {
           t: 'llamada',
-          texto: 'Con Stripe conectado, Centra cobra las cuotas solas con la tarjeta guardada, reintenta lo que falla y te avisa de lo que queda pendiente; si cobras por domiciliación, te prepara la remesa SEPA para tu banco; los bonos los compra la alumna desde su app.',
+          texto: 'Con Stripe conectado, Centra cobra las cuotas solas con la tarjeta guardada, reintenta lo que falla y te avisa de lo que queda pendiente; si cobrás por domiciliación, te prepara la remesa SEPA para tu banco; los bonos los compra la alumna desde su app.',
         },
       ],
     },
@@ -161,7 +161,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'No hacen falta veinte indicadores. Con cinco ves venir casi todos los problemas, y todos se calculan con lo que ya apuntas al reservar y al cobrar:',
+          texto: 'No hacen falta veinte indicadores. Con cinco ves venir casi todos los problemas, y todos se calculan con lo que ya anotás al reservar y al cobrar:',
         },
         {
           t: 'tabla',
@@ -176,7 +176,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Para saber a partir de qué ocupación ganas dinero, haz la cuenta con tus números en la calculadora de [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). En su ejemplo, seis reformers con 30 clases a la semana a 18,75 € la sesión cubren gastos hacia el 53 % de ocupación y necesitan cerca del 70 % para dejarte además un sueldo de 2.000 € al mes.',
+          texto: 'Para saber a partir de qué ocupación ganas dinero, hacé la cuenta con tus números en la calculadora de [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). En su ejemplo, seis reformers con 30 clases a la semana a 18,75 € la sesión cubren gastos hacia el 53 % de ocupación y necesitan cerca del 70 % para dejarte además un sueldo de 2.000 € al mes.',
         },
       ],
     },
@@ -191,7 +191,7 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Lunes: la semana que empieza', texto: 'Clases con poca ocupación, bajas previstas del equipo y avisos que haya que mandar. Si una clase va casi vacía, decide hoy si la mueves, la anuncias o la juntas con otra.' },
+            { titulo: 'Lunes: la semana que empieza', texto: 'Clases con poca ocupación, bajas previstas del equipo y avisos que haya que mandar. Si una clase va casi vacía, decidí hoy si la movés, la anunciás o la juntas con otra.' },
             { titulo: 'Miércoles: el dinero', texto: 'Recibos que han fallado, bonos que caducan este mes y alumnas a las que les queda una sesión. Es el mejor momento para ofrecer la renovación.' },
             { titulo: 'Viernes: la semana que viene', texto: 'Lista de espera de las clases llenas, horario de la semana siguiente y cualquier cambio de instructora ya cerrado y avisado.' },
             { titulo: 'Fin de mes: el cierre', texto: 'Ingresos, altas y bajas, ocupación por franja y margen por clase. Las facturas, a tu gestoría. Y una sola decisión para el mes siguiente.' },
@@ -206,17 +206,17 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'La regla es sencilla: lo que se repite igual cada vez, que lo haga el sistema; lo que depende de la persona o del momento, tú.',
+          texto: 'La regla es sencilla: lo que se repite igual cada vez, que lo haga el sistema; lo que depende de la persona o del momento, vos.',
         },
         {
           t: 'tabla',
-          cabecera: ['Que lo haga el sistema', 'Que lo decidas tú'],
+          cabecera: ['Que lo haga el sistema', 'Que lo decidas vos'],
           filas: [
             ['Reservar y cancelar con tus reglas', 'El horario y los precios'],
             ['Dar la plaza libre a la lista de espera', 'Las excepciones a tu política'],
             ['Recordar la clase del día siguiente', 'Quién entra en tu equipo'],
-            ['Cobrar y reintentar lo que falla', 'Cómo hablas con una alumna que deja de venir'],
-            ['Avisar del bono que se acaba', 'Qué clase abres o cierras'],
+            ['Cobrar y reintentar lo que falla', 'Cómo hablás con una alumna que deja de venir'],
+            ['Avisar del bono que se acaba', 'Qué clase abrís o cerrás'],
           ],
         },
         {
@@ -229,8 +229,8 @@ const articulo: Articulo = {
   ],
   faq: [
     {
-      q: '¿Qué tiene que hacer el programa con el que llevas el estudio?',
-      a: 'Uno que reserve con el aforo de cada clase o de cada máquina, que cobre bonos y cuotas solo (con tarjeta o domiciliación), que dé a tus alumnas una app para reservar y cancelar, y que lleve el horario de tu equipo. Comprueba también que publique su precio y si tiene permanencia; los programas comparados, en la guía del mejor software para estudios de pilates.',
+      q: '¿Qué tiene que hacer el programa con el que llevás el estudio?',
+      a: 'Uno que reserve con el aforo de cada clase o de cada máquina, que cobre bonos y cuotas solo (con tarjeta o domiciliación), que dé a tus alumnas una app para reservar y cancelar, y que lleve el horario de tu equipo. Comprobá también que publique su precio y si tiene permanencia; los programas comparados, en la guía del mejor software para estudios de pilates.',
     },
     {
       q: '¿A partir de qué ocupación es rentable un estudio de Pilates?',
@@ -250,13 +250,13 @@ const articulo: Articulo = {
     },
     {
       q: '¿Tengo que adaptar la facturación a Veri*Factu?',
-      a: 'Si facturas con un programa, sí. Tiene que estar adaptado antes del 1 de enero de 2027 si eres una sociedad y antes del 1 de julio de 2027 si eres autónoma. Quien tributa por módulos y en el régimen simplificado del IVA, con carácter general, no; y en el País Vasco y Navarra rige el sistema de su hacienda foral.',
+      a: 'Si facturás con un programa, sí. Tiene que estar adaptado antes del 1 de enero de 2027 si sos una sociedad y antes del 1 de julio de 2027 si sos autónoma. Quien tributa por módulos y en el régimen simplificado del IVA, con carácter general, no; y en el País Vasco y Navarra rige el sistema de su hacienda foral.',
     },
   ],
   fuentes: [
     { titulo: 'Resolución de 16 de enero de 2024: V Convenio colectivo estatal de instalaciones deportivas y gimnasios (BOE)', url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-1506', consultada: '2026-09-25' },
     { titulo: 'Real Decreto 126/2026, por el que se fija el salario mínimo interprofesional para 2026 (BOE)', url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3815', consultada: '2026-09-25' },
-    { titulo: 'Ley 37/1992, del Impuesto sobre el Valor Añadido (texto consolidado, BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740', consultada: '2026-09-25' },
+    { titulo: 'Ley 37/1992, del Impuesto sobre el Valor Agregado (texto consolidado, BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740', consultada: '2026-09-25' },
     { titulo: 'Real Decreto 1007/2023, sistemas informáticos de facturación: plazos en la disposición final cuarta (BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2023-24840', consultada: '2026-09-25' },
     { titulo: 'Real Decreto Legislativo 1/2007, Ley General para la Defensa de los Consumidores y Usuarios (BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555', consultada: '2026-09-25' },
   ],
@@ -271,7 +271,7 @@ const articulo: Articulo = {
     texto: 'Horario, reservas, cobros, equipo y números en un panel, con una app con tu marca para tus alumnas. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
-    'Cifras de precios y bonos: de los artículos de precio y bonos (25-sep-2026); si se actualizan, cambiar aquí.',
+    'Cifras de precios y bonos: de los artículos de precio y bonos (25-sep-2026); si se actualizan, cambiar acá.',
     'Salarios: tablas del convenio de 2025 y SMI 2026; revisar cuando se publique el VI convenio.',
   ],
 };

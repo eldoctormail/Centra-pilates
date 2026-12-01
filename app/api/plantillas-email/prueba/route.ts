@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey || apiKey.startsWith('re_XXXX')) {
-    return NextResponse.json({ error: 'Resend no configurado. Añade RESEND_API_KEY en .env.local' }, { status: 503 });
+    return NextResponse.json({ error: 'Resend no configurado. Agregá RESEND_API_KEY en .env.local' }, { status: 503 });
   }
 
   const body = await req.json() as { tipo?: string } & BorradorPlantilla;
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   });
   if (error) {
     return errorInterno('plantillas-email:prueba', error,
-      'No se ha podido enviar la prueba. Inténtalo de nuevo.');
+      'No se ha podido enviar la prueba. Intentalo de nuevo.');
   }
 
   return NextResponse.json({ ok: true, enviadoA: sesion.email });

@@ -201,7 +201,7 @@ test('tablas: las 54 tablas de negocio pierden todo privilegio de anon', () => {
   // Lo único que les quedaba a estas dos era MAINTAIN; las columnas públicas de
   // `studios` son privilegio de columna y se quedan.
   assert.match(TABLAS, /revoke maintain on table public\.studios, public\.tipos_clase from anon;/);
-  assert.doesNotMatch(TABLAS, /revoke[^;]*\(\s*\w[^;]*on\s+(table\s+)?public\.studios/i, 'no revocar columnas de studios aquí');
+  assert.doesNotMatch(TABLAS, /revoke[^;]*\(\s*\w[^;]*on\s+(table\s+)?public\.studios/i, 'no revocar columnas de studios acá');
 });
 
 test('políticas: las que eran TO public pasan a TO authenticated sin reescribir su condición', () => {
@@ -223,8 +223,8 @@ test('migraciones nuevas: ninguna guardia lee «uid nulo» como servidor', () =>
     }
   }
   assert.deepEqual(fallos, [],
-    'Usa public.es_llamada_servicio() (o `if auth.uid() is null then raise` si lo que quieres es exigir sesión). ' +
-    'Si partiste del texto de una migración anterior, copia la definición viva de prod.');
+    'Usá public.es_llamada_servicio() (o `if auth.uid() is null then raise` si lo que querés es exigir sesión). ' +
+    'Si partiste del texto de una migración anterior, copiá la definición viva de prod.');
 });
 
 test('migraciones nuevas: toda función SECURITY DEFINER decide por escrito sobre anon', () => {
@@ -235,7 +235,7 @@ test('migraciones nuevas: toda función SECURITY DEFINER decide por escrito sobr
     }
   }
   assert.deepEqual(fallos, [],
-    'Añade en la misma migración `revoke all on function public.<fn>(<args>) from public, anon;` ' +
+    'Agregá en la misma migración `revoke all on function public.<fn>(<args>) from public, anon;` ' +
     '(o un `grant execute … to anon` si de verdad es pública) y comprueba has_function_privilege tras aplicarla.');
 });
 

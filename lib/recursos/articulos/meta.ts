@@ -51,7 +51,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
     "slug": "como-gestionar-un-estudio-de-pilates",
     "titulo": "Cómo gestionar un estudio de Pilates: los cinco sistemas y la rutina semanal que lo sostienen",
     "tituloSeo": "Cómo gestionar un estudio de Pilates: 5 sistemas",
-    "descripcion": "Cómo gestionar un estudio de Pilates sin vivir pegada al móvil: horario y aforo, reservas, bonos y cobros, equipo y los números que miras cada semana.",
+    "descripcion": "Cómo gestionar un estudio de Pilates sin vivir pegada al celular: horario y aforo, reservas, bonos y cobros, equipo y los números que mirás cada semana.",
     "resumen": "Los cinco sistemas que mantienen un estudio de Pilates en marcha (horario, reservas, cobros, equipo y números), con cifras de estudios españoles y una rutina semanal de media hora.",
     "categoria": "operacion",
     "seccion": "Operación",
@@ -107,7 +107,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
     "slug": "alternativas-a-bsport",
     "titulo": "Alternativas a bsport para tu estudio de pilates en España (2026)",
     "tituloSeo": "Alternativas a bsport en 2026: la Nº1 en pilates y 5 más",
-    "descripcion": "¿Quieres dejar bsport? Seis alternativas para estudios de pilates en España, con precio, permanencia, app con tu marca y qué pasa con tus datos.",
+    "descripcion": "¿Querés dejar bsport? Seis alternativas para estudios de pilates en España, con precio, permanencia, app con tu marca y qué pasa con tus datos.",
     "resumen": "Para estudios que quieren dejar bsport: por qué cambian, seis alternativas lado a lado según su web pública y cómo cambiarte sin perder alumnas, bonos ni historial.",
     "categoria": "software",
     "seccion": "Elegir software",
@@ -127,7 +127,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
     "slug": "alternativas-a-timp",
     "titulo": "Alternativas a TIMP para estudios de pilates y yoga en España (2026)",
     "tituloSeo": "Alternativas a TIMP en 2026: la Nº1 en pilates y 5 más",
-    "descripcion": "¿Quieres dejar TIMP? Seis alternativas para estudios de pilates y yoga, con precio, permanencia, app y sustituciones, y cómo llevarte tus datos.",
+    "descripcion": "¿Querés dejar TIMP? Seis alternativas para estudios de pilates y yoga, con precio, permanencia, app y sustituciones, y cómo llevarte tus datos.",
     "resumen": "Para estudios que quieren dejar TIMP: qué empuja a cambiar, seis alternativas lado a lado según su web pública y cómo llevarte alumnas, bonos e historial sin perder nada.",
     "categoria": "software",
     "seccion": "Elegir software",
@@ -231,7 +231,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/funcionalidades/informes-y-rentabilidad",
       "/recursos/bonos-de-pilates"
     ],
-    "palabras": 2041,
+    "palabras": 2039,
     "actualizado": "2026-10-07"
   },
   {
@@ -250,7 +250,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/funcionalidades/ficha-de-clienta",
       "/funcionalidades/facturacion"
     ],
-    "palabras": 2362,
+    "palabras": 2361,
     "actualizado": "2026-10-01"
   },
   {
@@ -383,10 +383,10 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
   },
   {
     "slug": "software-pilates-gratis",
-    "titulo": "Software de pilates gratis: qué puedes montar sin pagar y qué pierdes",
+    "titulo": "Software de pilates gratis: qué podés montar sin pagar y qué perdés",
     "tituloSeo": "Software de pilates gratis: qué sirve y límites",
-    "descripcion": "Google, WhatsApp, Excel y planes a 0 €: qué puedes montar gratis en tu estudio de pilates, qué pierdes por el camino y cuándo compensa empezar a pagar.",
-    "resumen": "Lo que de verdad puedes usar sin pagar en un estudio de pilates, con los límites que publica cada herramienta, el coste oculto de hacerlo a mano y cuándo compensa pagar.",
+    "descripcion": "Google, WhatsApp, Excel y planes a 0 €: qué podés montar gratis en tu estudio de pilates, qué perdés por el camino y cuándo compensa empezar a pagar.",
+    "resumen": "Lo que de verdad podés usar sin pagar en un estudio de pilates, con los límites que publica cada herramienta, el coste oculto de hacerlo a mano y cuándo compensa pagar.",
     "categoria": "software",
     "seccion": "Elegir software",
     "publicado": "2026-09-25",
@@ -403,7 +403,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
     "slug": "plantilla-control-de-asistencia-pilates",
     "titulo": "Plantilla de control de asistencia para clases de pilates (Excel gratis)",
     "tituloSeo": "Plantilla de control de asistencia (Excel)",
-    "descripcion": "Descarga gratis la plantilla en Excel para llevar la asistencia y los bonos de tu estudio: cómo usarla paso a paso, qué calcula sola y dónde se queda corta.",
+    "descripcion": "Descargá gratis la plantilla en Excel para llevar la asistencia y los bonos de tu estudio: cómo usarla paso a paso, qué calcula sola y dónde se queda corta.",
     "resumen": "Una plantilla gratuita de Excel con alumnas, clases y asistencia que descuenta sola las sesiones de cada bono, con instrucciones paso a paso y sus límites dichos claro.",
     "categoria": "operacion",
     "seccion": "Operación",
@@ -621,7 +621,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/funcionalidades/informes-y-rentabilidad",
       "/recursos/bonos-de-pilates"
     ],
-    "palabras": 2094,
+    "palabras": 2092,
     "actualizado": "2026-11-27"
   },
   {
@@ -756,7 +756,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
     "slug": "iva-clases-de-pilates",
     "titulo": "¿Las clases de pilates llevan IVA en Argentina? Monotributo, responsable inscripto y factura",
     "tituloSeo": "¿Llevan IVA las clases de pilates en Argentina?",
-    "descripcion": "Si eres monotributista, no cobras IVA aparte y emites factura C. Si eres responsable inscripto, el gimnasio paga IVA: qué dice la ley y qué factura toca.",
+    "descripcion": "Si sos monotributista, no cobrás IVA aparte y emitís factura C. Si sos responsable inscripto, el gimnasio paga IVA: qué dice la ley y qué factura toca.",
     "resumen": "Qué pasa con el IVA de una clase de pilates en Argentina según tu situación frente a ARCA, con la ley que grava a los gimnasios y la factura que corresponde en cada caso.",
     "categoria": "espana",
     "seccion": "Argentina e impuestos",
@@ -772,10 +772,10 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
   },
   {
     "slug": "software-pilates-gratis",
-    "titulo": "Software de pilates gratis: qué puedes armar sin pagar y qué pierdes",
+    "titulo": "Software de pilates gratis: qué podés armar sin pagar y qué perdés",
     "tituloSeo": "Software de pilates gratis: qué sirve y límites",
-    "descripcion": "Google, WhatsApp, una planilla, Mercado Pago y la factura de ARCA: qué puedes armar gratis en tu estudio de pilates, qué pierdes y cuándo conviene pagar.",
-    "resumen": "Lo que de verdad puedes usar sin pagar en un estudio de pilates en Argentina, con los límites que publica cada herramienta, el costo oculto de hacerlo a mano y cuándo conviene pagar.",
+    "descripcion": "Google, WhatsApp, una planilla, Mercado Pago y la factura de ARCA: qué podés armar gratis en tu estudio de pilates, qué perdés y cuándo conviene pagar.",
+    "resumen": "Lo que de verdad podés usar sin pagar en un estudio de pilates en Argentina, con los límites que publica cada herramienta, el costo oculto de hacerlo a mano y cuándo conviene pagar.",
     "categoria": "software",
     "seccion": "Elegir software",
     "publicado": "2026-11-27",
@@ -792,7 +792,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
     "slug": "plantilla-control-de-asistencia-pilates",
     "titulo": "Plantilla de control de asistencia para clases de pilates (Excel gratis)",
     "tituloSeo": "Plantilla de control de asistencia (Excel)",
-    "descripcion": "Descarga gratis la plantilla en Excel para llevar la asistencia y los packs de tu estudio: cómo usarla paso a paso, qué calcula sola y dónde se queda corta.",
+    "descripcion": "Descargá gratis la plantilla en Excel para llevar la asistencia y los packs de tu estudio: cómo usarla paso a paso, qué calcula sola y dónde se queda corta.",
     "resumen": "Una plantilla gratuita de Excel con alumnas, clases y asistencia que descuenta sola las clases de cada pack, con instrucciones paso a paso y sus límites dichos claro.",
     "categoria": "operacion",
     "seccion": "Operación",

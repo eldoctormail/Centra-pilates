@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   if (!usuario) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('Crea tu perfil (paso 1) antes de continuar.', 404);
+  if (!perfilId) return errorPeticion('Creá tu perfil (paso 1) antes de continuar.', 404);
 
   const body = (await req.json().catch(() => null)) as { documentoPath?: unknown; documentoPathReverso?: unknown } | null;
   const documentoPath = typeof body?.documentoPath === 'string' ? body.documentoPath : '';
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
     .eq('perfil_id', perfilId)
     .in('estado', ['pendiente', 'en_revision'])
     .maybeSingle();
-  if (viva) return errorPeticion('Ya tienes una verificación en curso.');
+  if (viva) return errorPeticion('Ya tenés una verificación en curso.');
 
   const { data, error } = await admin
     .from('red_verificaciones_identidad')

@@ -62,8 +62,8 @@ export function InterruptorAvisarAlumnas({ guardado, onGuardado, className }: {
         {enviando
           ? 'Guardando…'
           : guardado === null
-            ? 'No hemos podido leer este ajuste. Recarga la página para cambiarlo.'
-            : resultado && 'ok' in resultado ? 'Guardado.' : 'Se guarda al pulsar.'}
+            ? 'No hemos podido leer este ajuste. Recargá la página para cambiarlo.'
+            : resultado && 'ok' in resultado ? 'Guardado.' : 'Se guarda al tocar.'}
       </p>
       {resultado && 'error' in resultado && (
         <p role="alert" className="text-xs text-destructive">No se ha guardado: {resultado.error}</p>

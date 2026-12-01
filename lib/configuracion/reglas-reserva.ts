@@ -192,10 +192,10 @@ export function reglasAGuardar(
   guardado: ReglasReserva,
 ): { ok: true; reglas: ReglasReserva } | { ok: false; problema: Problema } {
   if (antelacionImposible(form.reservaVentanaMinimaMinutos, form.reservaAntelacionMaximaDias, form.reservaAntelacionHora)) {
-    return { ok: false, problema: { tarjeta: 'reservar', texto: 'Revisa «Reservar»: la reserva se cerraría antes de abrirse.' } };
+    return { ok: false, problema: { tarjeta: 'reservar', texto: 'Revisá «Reservar»: la reserva se cerraría antes de abrirse.' } };
   }
   const lista = valoresDeListaEspera(form.listaEspera, guardado);
-  if (!lista.ok) return { ok: false, problema: { tarjeta: 'lista-de-espera', texto: `Revisa «Lista de espera»: ${lista.error}` } };
+  if (!lista.ok) return { ok: false, problema: { tarjeta: 'lista-de-espera', texto: `Revisá «Lista de espera»: ${lista.error}` } };
   const { listaEspera: _elegida, ...resto } = form;
   return { ok: true, reglas: { ...resto, ...lista.valores } };
 }
@@ -211,26 +211,26 @@ export function reglasDeTarjetaAGuardar(
   guardado: ReglasReserva,
 ): { ok: true; cambios: Partial<ReglasReserva> } | { ok: false; texto: string } {
   if (tarjeta === 'reservar' && antelacionImposible(form.reservaVentanaMinimaMinutos, form.reservaAntelacionMaximaDias, form.reservaAntelacionHora)) {
-    return { ok: false, texto: 'La reserva se cerraría antes de abrirse: cambia los días o los minutos.' };
+    return { ok: false, texto: 'La reserva se cerraría antes de abrirse: cambiá los días o los minutos.' };
   }
   // 0 días a la hora de la clase: se abriría cuando ya ha empezado. Con hora fija
   // sí vale («el mismo día a las 08:00»).
   if (tarjeta === 'reservar' && form.reservaAntelacionMaximaDias === 0 && form.reservaAntelacionHora == null) {
-    return { ok: false, texto: 'Con 0 días a la hora de la clase, la reserva se abriría cuando ya ha empezado: pon al menos 1 día o una hora fija.' };
+    return { ok: false, texto: 'Con 0 días a la hora de la clase, la reserva se abriría cuando ya ha empezado: poné al menos 1 día o una hora fija.' };
   }
   if (tarjeta === 'reservar' && form.reservaAntelacionHora != null && !/^([01]\d|2[0-3]):[0-5]\d$/.test(form.reservaAntelacionHora)) {
-    return { ok: false, texto: 'Pon la hora a la que se abre, como 20:00.' };
+    return { ok: false, texto: 'Poné la hora a la que se abre, como 20:00.' };
   }
   // Los mismos rangos que los CHECK de `studios`: un 0 no es «sin tope» (eso es
   // dejarlo vacío) y la base de datos lo rechazaría con un error sin explicar.
   if (tarjeta === 'reservar' && form.reservaMaxSimultaneas != null && (form.reservaMaxSimultaneas < 1 || form.reservaMaxSimultaneas > 50)) {
-    return { ok: false, texto: 'Las reservas a la vez van de 1 a 50. Déjalo vacío para no poner límite.' };
+    return { ok: false, texto: 'Las reservas a la vez van de 1 a 50. Dejalo vacío para no poner límite.' };
   }
   if (tarjeta === 'recuperaciones' && !(Number.isInteger(form.recuperacionMaxVivas) && form.recuperacionMaxVivas >= 1 && form.recuperacionMaxVivas <= 20)) {
     return { ok: false, texto: 'Las recuperaciones sin usar a la vez van de 1 a 20.' };
   }
   if (tarjeta === 'reservar' && form.reservaMaxPorDia != null && (form.reservaMaxPorDia < 1 || form.reservaMaxPorDia > 20)) {
-    return { ok: false, texto: 'Las clases al día van de 1 a 20. Déjalo vacío para no poner límite.' };
+    return { ok: false, texto: 'Las clases al día van de 1 a 20. Dejalo vacío para no poner límite.' };
   }
   // El mismo rango que el CHECK de `studios`: la base lo rechazaría con un error sin explicar.
   if (tarjeta === 'plaza-fija-desde-la-app' && form.plazaFijaAprobacion === 'AUTOMATICA'
@@ -380,7 +380,7 @@ export function queCambiaElTipo(tarjeta: TarjetaReglasId, t: TipoConReglas, e: R
       const plan = heredaOverride(t.reservaExigirPlan, e.reservaExigirPlan);
       if (plan !== e.reservaExigirPlan) partes.push(plan ? 'con plan o bono' : 'sin plan ni bono');
       const aprobar = heredaOverride(t.requiereAprobacion, e.requiereAprobacion);
-      if (aprobar !== e.requiereAprobacion) partes.push(aprobar ? 'la apruebas tú' : 'sin aprobarla');
+      if (aprobar !== e.requiereAprobacion) partes.push(aprobar ? 'la aprobás vos' : 'sin aprobarla');
       return partes.join(', ');
     }
     case 'cancelar-y-recuperar': {
@@ -437,8 +437,8 @@ export function consecuenciaRegla(tarjeta: TarjetaReglasId, r: ReglasReserva): s
       return frase('cancela-tarde') || frase('cancela-a-tiempo');
     case 'recuperaciones': {
       const n = r.recuperacionMaxVivas;
-      if (r.recuperacionSoloEnLaSemana) return 'Quien cancela a tiempo solo puede reservar otra clase de esa misma semana (lunes a domingo): si no la usa, la pierde, y no se le da recuperación. Las que des tú a mano siguen valiendo.';
-      return `Con ${n} sin usar, no se le da otra hasta que use o le caduque una. Si bajas el número, quien ya tenga más las conserva.`;
+      if (r.recuperacionSoloEnLaSemana) return 'Quien cancela a tiempo solo puede reservar otra clase de esa misma semana (lunes a domingo): si no la usa, la pierde, y no se le da recuperación. Las que des vos a mano siguen valiendo.';
+      return `Con ${n} sin usar, no se le da otra hasta que use o le caduque una. Si bajás el número, quien ya tenga más las conserva.`;
     }
     case 'si-se-cancela-una-clase': {
       const minimo = cifra(r.minimoAsistentesPorClase);
@@ -460,7 +460,7 @@ export function consecuenciaRegla(tarjeta: TarjetaReglasId, r: ReglasReserva): s
       const ventana = cifra(r.cancelacionVentanaHoras);
       const tarde = r.penalizacionAplicaCancelacionTardia && ventana > 0 ? `cancela con menos de ${ventana} h` : null;
       const falta = r.penalizacionAplicaNoShow ? 'no viene sin avisar' : null;
-      if (!tarde && !falta) return `Tal como está, nunca se cobran los ${euros(importe)}: elige cuándo se aplican.`;
+      if (!tarde && !falta) return `Tal como está, nunca se cobran los ${euros(importe)}: elegí cuándo se aplican.`;
       const cobra = `Si ${[tarde, falta].filter(Boolean).join(' o ')}, se le cobran ${euros(importe)} ${r.penalizacionCobroAutomatico ? 'sin esperar a que lo apruebes' : 'cuando lo apruebes'}.`;
       const umbral = cifra(r.penalizacionUmbralFaltas);
       // Las primeras faltas se dejan pasar: el cargo empieza en la N-ésima de los últimos días.
@@ -487,7 +487,7 @@ export function consecuenciaRegla(tarjeta: TarjetaReglasId, r: ReglasReserva): s
       // Solo la plaza fija suelta se aprueba sola; la pausa la decide siempre el estudio.
       const sola = r.plazaFijaSolicitarDesdeApp && r.plazaFijaAprobacion === 'AUTOMATICA';
       if (sola) {
-        return `Desde su app pueden pedir ${puede.join(' o ')}. La clase fija se da sola si cumple tus reglas y no pasa del ${r.plazaFijaAutoTopePct} % del aforo de la clase; si no, te llega a Resumen.${r.plazaFijaPausaDesdeApp ? ' Las pausas las apruebas tú.' : ''}`;
+        return `Desde su app pueden pedir ${puede.join(' o ')}. La clase fija se da sola si cumple tus reglas y no pasa del ${r.plazaFijaAutoTopePct} % del aforo de la clase; si no, te llega a Resumen.${r.plazaFijaPausaDesdeApp ? ' Las pausas las aprobás vos.' : ''}`;
       }
       return `Desde su app pueden pedir ${puede.join(' o ')}. No cambia nada hasta que lo apruebes en Resumen.`;
     }
@@ -508,7 +508,7 @@ export function consecuenciaRegla(tarjeta: TarjetaReglasId, r: ReglasReserva): s
 
 /** Lo que se lee arriba del cajón: cuándo se aplica y qué no cambia nunca. */
 export const EXPLICACION_PLAZA_FIJA_SIN_CUOTA =
-  'Cuando la cuota de un cliente con clase fija deja de estar activa —la cancelas, la pausas, termina tras darse de baja o se cancela porque no se pudo cobrar— su clase fija sigue guardada y no se le reservan clases nuevas. Aquí eliges qué pasa con las que ya tenía reservadas. Mientras la renovación solo esté pendiente de cobro, su cuota sigue activa. Las clases que ya pasaron no se tocan nunca.';
+  'Cuando la cuota de un cliente con clase fija deja de estar activa —la cancelás, la pausás, termina tras darse de baja o se cancela porque no se pudo cobrar— su clase fija sigue guardada y no se le reservan clases nuevas. Acá elegís qué pasa con las que ya tenía reservadas. Mientras la renovación solo esté pendiente de cobro, su cuota sigue activa. Las clases que ya pasaron no se tocan nunca.';
 
 export const OPCIONES_PLAZA_FIJA_SIN_CUOTA: readonly { valor: PoliticaPlazaFijaSinCuota; titulo: string; detalle: string }[] = [
   {
@@ -537,15 +537,15 @@ export const OPCIONES_PLAZA_FIJA_SIN_CUOTA: readonly { valor: PoliticaPlazaFijaS
 // apagada.
 
 export const EXPLICACION_PLAZA_FIJA_DESDE_APP =
-  'Una clase fija es un lugar que tu cliente deja reservada cada semana. De serie, tus clientes pueden hacer suya una clase que se repite desde su app: en la ficha de la clase activan «Clase fija» y eligen cuánto tiempo. Solo la piden las que tienen una cuota que incluya esa clase (con bono se reserva clase a clase). Si lo apagas, las clases fijas las das tú en recepción.';
+  'Una clase fija es un lugar que tu cliente deja reservada cada semana. De serie, tus clientes pueden hacer suya una clase que se repite desde su app: en la ficha de la clase activan «Clase fija» y eligen cuánto tiempo. Solo la piden las que tienen una cuota que incluya esa clase (con bono se reserva clase a clase). Si lo apagás, las clases fijas las das vos en recepción.';
 
 export const OPCIONES_APROBACION_PLAZA_FIJA: readonly { valor: ReglasReserva['plazaFijaAprobacion']; titulo: string; detalle: string }[] = [
-  { valor: 'MANUAL', titulo: 'La apruebo yo', detalle: 'Recibes un aviso y decides tú en Resumen. Hasta entonces, su lugar no cambia. Es lo más seguro.' },
-  { valor: 'AUTOMATICA', titulo: 'Se da sola si cumple mis reglas', detalle: 'Si tiene cuota, nivel y hueco en la clase, se le da al momento sin que hagas nada. Si algo no cuadra, te llega a ti para decidir.' },
+  { valor: 'MANUAL', titulo: 'La apruebo yo', detalle: 'Recibís un aviso y decidís vos en Resumen. Hasta entonces, su lugar no cambia. Es lo más seguro.' },
+  { valor: 'AUTOMATICA', titulo: 'Se da sola si cumple mis reglas', detalle: 'Si tiene cuota, nivel y hueco en la clase, se le da al momento sin que hagas nada. Si algo no cuadra, te llega a vos para decidir.' },
 ];
 
 export const EXPLICACION_PAUSA_PLAZA_FIJA =
-  'Vale para las pausas nuevas, las pongas tú o las pida ella; las que ya están puestas siguen como estaban. Las clases de esas fechas se cancelan sin penalización y las que ya pasaron no se tocan.';
+  'Vale para las pausas nuevas, las pongas vos o las pida ella; las que ya están puestas siguen como estaban. Las clases de esas fechas se cancelan sin penalización y las que ya pasaron no se tocan.';
 
 export const OPCIONES_FIN_PAUSA: readonly { valor: PoliticaFinPausa; titulo: string; detalle: string }[] = [
   { valor: 'RECUPERAR_SI_LIBRE', titulo: 'Vuelve sola si puede', detalle: 'Si su sitio sigue libre, tiene cuota y no pasa de su límite por semana. Si no, te pregunta en Resumen.' },

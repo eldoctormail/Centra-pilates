@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
   if (!experienciaId || !studioId) return errorPeticion('Faltan datos.');
 
   const { data: perfil } = await admin.from('red_perfiles').select('id, nombre').eq('auth_user_id', usuario.userId).maybeSingle();
-  if (!perfil) return errorPeticion('No tienes ningún perfil.', 404);
+  if (!perfil) return errorPeticion('No tenés ningún perfil.', 404);
 
   const { data: experiencia } = await admin
     .from('red_experiencias')
@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
     gestionaElEstudio: (gestion ?? []).length > 0,
   });
   if (motivo) {
-    return errorPeticion('No puedes pedir la verificación a un estudio que es tuyo o que gestionas. Pídesela al estudio donde trabajaste.', 403);
+    return errorPeticion('No podés pedir la verificación a un estudio que es tuyo o que gestionás. Pedísela al estudio donde trabajaste.', 403);
   }
 
   const { error: errUpdate } = await admin

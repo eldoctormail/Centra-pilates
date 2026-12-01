@@ -6,7 +6,7 @@ export default function Contenido() {
     <>
       <p>
         Tus clientes no instalan ninguna app de tienda de aplicaciones: entran desde el navegador a{' '}
-        <Link href="/ayuda/portal/que-es-el-portal" style={{ color: 'inherit', textDecoration: 'underline' }}>su portal</Link>, pensado para móvil desde el primer diseño, y pueden añadirlo a su pantalla de inicio como si fuera una app.
+        <Link href="/ayuda/portal/que-es-el-portal" style={{ color: 'inherit', textDecoration: 'underline' }}>su portal</Link>, pensado para celular desde el primer diseño, y pueden agregarlo a su pantalla de inicio como si fuera una app.
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Qué encuentra ahí</h2>

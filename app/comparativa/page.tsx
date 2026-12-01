@@ -101,9 +101,9 @@ const ROWS: {
 }[] = [
   {
     feature: 'Precio público en la web',
-    tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasas de ahí, 29 €/mes con IVA'],
-    bsport: ['no', 'Pide presupuesto'],
-    momence: ['no', 'Pide hablar con ellos'],
+    tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA'],
+    bsport: ['no', 'Pedí presupuesto'],
+    momence: ['no', 'Pedí hablar con ellos'],
     eversports: ['yes', 'Desde 33 €/mes + IVA'],
     mindbody: ['partial', 'Desde 99 €/mes por ubicación'],
     timp: ['yes', 'Desde 50 €/mes'],
@@ -124,14 +124,14 @@ const ROWS: {
     eversports: ['partial', 'No consta; el plan anual se factura por año'],
     mindbody: ['partial', 'Depende del plan'],
     timp: ['partial', 'Mínimo de 3 meses en la mayoría de planes'],
-    lorari: ['yes', 'Cancela cuando quieras'],
+    lorari: ['yes', 'Cancelá cuando quieras'],
     bonsai: ['partial', 'Mensual sin compromiso; anual por adelantado'],
     glofox: ['partial', 'No consta'],
     viday: ['yes', 'Sí'],
     gesyoga: ['partial', 'No consta'],
     bookyway: ['yes', 'Sin suscripción'],
     deporweb: ['partial', 'No consta'],
-    flowstark: ['yes', 'Cancela cuando quieras'],
+    flowstark: ['yes', 'Cancelá cuando quieras'],
   },
   {
     feature: 'Facturación España (Veri*factu)',
@@ -246,8 +246,8 @@ const PREGUNTAS = FAQ_ITEMS.filter((p) => /traer mis alumnas|permanencia|datos d
 
 const AYUDAS = [
   { href: '/ayuda', titulo: 'Centro de ayuda', texto: 'Guías paso a paso de cada parte del panel.', Icono: CircleHelp },
-  { href: '/soporte', titulo: 'Soporte', texto: 'Escríbenos por WhatsApp o correo: te responde una persona.', Icono: Headset },
-  { href: '/academy', titulo: 'Academy', texto: 'Aprende a usar Centra con los datos de tu estudio.', Icono: GraduationCap },
+  { href: '/soporte', titulo: 'Soporte', texto: 'Escribinos por WhatsApp o correo: te responde una persona.', Icono: Headset },
+  { href: '/academy', titulo: 'Academy', texto: 'Aprendé a usar Centra con los datos de tu estudio.', Icono: GraduationCap },
   { href: '/soluciones/cambiar-de-software', titulo: 'Cambiar de software', texto: 'Qué se puede traer de tu programa actual y qué no.', Icono: ArrowRightLeft },
 ];
 
@@ -266,10 +266,10 @@ export default async function ComparativaPage() {
   const estudios = await logosClientesLanding();
   const demoHref = estadoDemo(process.env.DEMO_PERSONALIZADA).boton ? '/demo' : '/#contacto';
   const cifras = [
-    { n: '0 %', t: 'de comisión sobre tus cobros', d: 'Pagas la tarifa de Stripe por procesar cada pago; Centra no añade nada.', nota: 1 },
-    { n: String(GRATIS_RESERVAS_MES), t: 'reservas al mes gratis', d: `Si pasas de ahí, ${precio(precioFoundingPago())} al mes con IVA.`, nota: 2 },
+    { n: '0 %', t: 'de comisión sobre tus cobros', d: 'Pagás la tarifa de Stripe por procesar cada pago; Centra no agrega nada.', nota: 1 },
+    { n: String(GRATIS_RESERVAS_MES), t: 'reservas al mes gratis', d: `Si pasás de ahí, ${precio(precioFoundingPago())} al mes con IVA.`, nota: 2 },
     { n: String(COMPETITORS.length), t: 'programas comparados', d: 'Cada dato, con su fuente en la página de cada comparativa.', nota: 3 },
-    { n: '0', t: 'meses de permanencia', d: 'Pagas mes a mes y te vas cuando quieras, con tus datos.', nota: 2 },
+    { n: '0', t: 'meses de permanencia', d: 'Pagás mes a mes y te vas cuando quieras, con tus datos.', nota: 2 },
   ];
 
   return (
@@ -291,13 +291,13 @@ export default async function ComparativaPage() {
                 <span className="cm-categoria">Comparativa de software para estudios de Pilates: precios y funciones</span>{' '}
                 Centra frente a los 13 software con los que más se compara.
               </h1>
-              <p className="cm-sub">Para un <strong>estudio de pilates en España</strong>, Centra gana donde se nota cada día y cada fin de mes: precio público, sin comisión sobre tus cobros, sustituciones de instructoras y plazas fijas. Compáralo tú misma.</p>
+              <p className="cm-sub">Para un <strong>estudio de pilates en España</strong>, Centra gana donde se nota cada día y cada fin de mes: precio público, sin comisión sobre tus cobros, sustituciones de instructoras y plazas fijas. Comparalo vos misma.</p>
               <div className="cm-acciones">
                 <Link href={ALTA} className="cm-boton cm-negro">{CTA_ALTA}</Link>
                 <Link href={demoHref} className="cm-boton">Pedir una demo</Link>
               </div>
               <p className="cm-guia">
-                ¿Prefieres una guía con criterios para elegir, programa por programa? Lee{' '}
+                ¿Preferís una guía con criterios para elegir, programa por programa? Lee{' '}
                 <Link href="/recursos/mejor-software-para-estudios-de-pilates" className="cm-enlace">el mejor software para estudios de Pilates en 2026</Link>.
               </p>
             </div>
@@ -349,8 +349,8 @@ export default async function ComparativaPage() {
             <div className="cm-cambia">
               <span className="cm-circulo"><ArrowRight size={24} aria-hidden /></span>
               <div>
-                <h4>Cambia sin empezar de cero</h4>
-                <p>El importador lee los CSV o Excel de tu programa actual: alumnas, bonos, reservas y clases. Revisas un acta y, si algo no cuadra, lo deshaces. Las tarjetas guardadas no se pueden pasar.</p>
+                <h4>Cambiá sin empezar de cero</h4>
+                <p>El importador lee los CSV o Excel de tu programa actual: alumnas, bonos, reservas y clases. Revisás un acta y, si algo no cuadra, lo deshacés. Las tarjetas guardadas no se pueden pasar.</p>
               </div>
               <Link href="/soluciones/cambiar-de-software" className="cm-boton cm-chico">Cómo cambiar de software</Link>
             </div>
@@ -365,7 +365,7 @@ export default async function ComparativaPage() {
 
             <div className="cm-bloque">
               <figure className="cm-visual">
-                <Image className="cm-foto" src="/landing-nueva/cobros-960.webp" alt="Una alumna consulta su móvil" width={960} height={1349} sizes="(max-width: 1000px) 80vw, 460px" />
+                <Image className="cm-foto" src="/landing-nueva/cobros-960.webp" alt="Una alumna consulta su celular" width={960} height={1349} sizes="(max-width: 1000px) 80vw, 460px" />
                 <div className="cm-flota cm-arriba" aria-hidden="true"><b>Plaza libre</b><span>La siguiente de la lista sube sola</span></div>
                 <div className="cm-flota cm-abajo" aria-hidden="true"><b>Reserva confirmada</b><span>Reformer · jueves 18:00</span></div>
               </figure>
@@ -397,12 +397,12 @@ export default async function ComparativaPage() {
               <div className="cm-texto">
                 <h3>Tu estudio de un vistazo</h3>
                 <Punto titulo="Lo que necesita tu atención" texto="Qué falta por cobrar, qué clases van vacías y quién lleva semanas sin venir." enlace="Ver informes" href="/funcionalidades/informes-y-rentabilidad" />
-                <Punto titulo="Pregúntale a Centra" texto="Responde con los datos de tu estudio y no cambia nada sin tu visto bueno." enlace="Ver precios y planes" href="/precios" />
+                <Punto titulo="Preguntale a Centra" texto="Responde con los datos de tu estudio y no cambia nada sin tu visto bueno." enlace="Ver precios y planes" href="/precios" />
               </div>
             </div>
 
             <div className="cm-negra">
-              <p>Compruébalo con tu propio estudio.<small>Sin permanencia. Sin sorpresas.</small></p>
+              <p>Comprobalo con tu propio estudio.<small>Sin permanencia. Sin sorpresas.</small></p>
               <Link href={ALTA} className="cm-boton cm-chico">{CTA_ALTA}</Link>
             </div>
           </div>
@@ -444,7 +444,7 @@ export default async function ComparativaPage() {
           <div className="cm-ancho">
             <h2 id="cm-tabla-t">Centra frente a los demás, dato por dato</h2>
             <p className="cm-sub">✓ sí · ✗ no · ≈ con matices, o no consta en su web.</p>
-            <p className="cm-desliza">Desliza la tabla para ver todo →</p>
+            <p className="cm-desliza">Deslizá la tabla para ver todo →</p>
             <div className="cm-envuelve" role="region" aria-labelledby="cm-tabla-t" tabIndex={0}>
               <table>
                 <thead>
@@ -476,14 +476,14 @@ export default async function ComparativaPage() {
             <div className="cm-nohay">
               <article>
                 <h4>App nativa para tus alumnas</h4>
-                <p>Hoy tus alumnas usan una app web (funciona en cualquier móvil, sin pasar por la App Store). Bsport, Eversports, Mindbody y otros ofrecen apps propias para los clientes del estudio; la de Centra se instala desde el navegador, con el nombre, el icono, el logo y los colores de tu estudio en todos los planes, pero no está en las tiendas de aplicaciones.</p>
+                <p>Hoy tus alumnas usan una app web (funciona en cualquier celular, sin pasar por la App Store). Bsport, Eversports, Mindbody y otros ofrecen apps propias para los clientes del estudio; la de Centra se instala desde el navegador, con el nombre, el icono, el logo y los colores de tu estudio en todos los planes, pero no está en las tiendas de aplicaciones.</p>
               </article>
               <article>
                 <h4>Un marketplace que te traiga clientas</h4>
                 <p>Mindbody y Eversports tienen su propio marketplace de captación (Mindbody cobra hasta un 20 %, con tope, en la primera compra de cada clienta nueva). Centra no tiene marketplace, y tampoco cobra comisión por clienta nueva.</p>
               </article>
             </div>
-            <p className="cm-franqueza">Preferimos decírtelo antes de que lo descubras. Si algo de esto es imprescindible para ti hoy, escríbenos antes de probar y te decimos con franqueza si Centra te sirve.</p>
+            <p className="cm-franqueza">Preferimos decírtelo antes de que lo descubras. Si algo de esto es imprescindible para vos hoy, escribinos antes de probar y te decimos con franqueza si Centra te sirve.</p>
           </div>
         </section>
 
@@ -501,7 +501,7 @@ export default async function ComparativaPage() {
           </div>
         </section>
 
-        <div className="cm-ancho"><h2 className="cm-ayuda-titulo">La ayuda que necesitas para empezar</h2></div>
+        <div className="cm-ancho"><h2 className="cm-ayuda-titulo">La ayuda que necesitás para empezar</h2></div>
         <div className="cm-cola">
           <ul className="cm-ancho cm-ayudas">
             {AYUDAS.map((a) => (

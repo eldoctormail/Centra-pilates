@@ -41,7 +41,7 @@ async function montar(page: Page, addons: (route: Route) => Promise<void>) {
 const fila = (page: Page, id: string) => page.locator(`[data-complemento="${id}"]`);
 
 test.describe('Complementos de Founding Studio', () => {
-  test('activar: confirma con el total nuevo y solo cambia con lo que dice el servidor', async ({ page }) => {
+  test('activar: confirmá con el total nuevo y solo cambia con lo que dice el servidor', async ({ page }) => {
     const intentos = await montar(page, (route) => json(route, { ok: true, addons: ['decisiones'] }));
     await expect(page.getByText('Total al mes:')).toContainText('29€');
 

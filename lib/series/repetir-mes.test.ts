@@ -44,7 +44,7 @@ const propuesta: PropuestaRepetir = {
 test('de serie: marcadas las que siguen; fuera «no renovar», terminadas, con error o ya creadas', () => {
   assert.deepEqual([...seriesMarcadasDeSerie(propuesta)].sort(), ['a', 'b']);
   assert.equal(motivoDesmarcada(propuesta.series[2]), 'Marcada «no renovar»');
-  assert.equal(motivoDesmarcada(propuesta.series[3]), 'Su última clase del mes fue antes del final: márcala si sigue');
+  assert.equal(motivoDesmarcada(propuesta.series[3]), 'Su última clase del mes fue antes del final: marcala si sigue');
   assert.match(motivoDesmarcada(propuesta.series[4]) ?? '', /archivado/);
   assert.equal(motivoDesmarcada(propuesta.series[5]), 'Ya está creada o no se puede crear');
   assert.equal(motivoDesmarcada(propuesta.series[0]), null);
@@ -109,8 +109,8 @@ test('el texto final dice lo que pasó, también a medias', () => {
 
 test('el texto final avisa de las clases que quedan sin instructora', () => {
   assert.equal(textoTrasRepetir(res({ creadas: 4, pedidas: 4, sinInstructora: 2 }), '2026-12'),
-    '4 clases creadas en diciembre · 2 quedan sin instructora: asígnalas en el calendario');
-  assert.match(textoTrasRepetir(res({ creadas: 4, pedidas: 4, sinInstructora: 1 }), '2026-12'), /1 queda sin instructora: asígnala/);
+    '4 clases creadas en diciembre · 2 quedan sin instructora: asignalas en el calendario');
+  assert.match(textoTrasRepetir(res({ creadas: 4, pedidas: 4, sinInstructora: 1 }), '2026-12'), /1 queda sin instructora: asignala/);
 });
 
 test('«terminó antes de acabar el mes» no confunde un feriado o un día cerrado con un final', () => {

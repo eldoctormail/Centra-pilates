@@ -9,7 +9,7 @@ import type { ResultadoRenovarSerie, SeriePorRenovar } from '@/lib/series-renova
 export type RespuestaRenovar = { ok: true; resultado: ResultadoRenovarSerie } | { ok: false; error: string };
 
 const RUTA = '/api/series/renovar';
-const SIN_RED = 'No se ha podido conectar. Inténtalo de nuevo.';
+const SIN_RED = 'No se ha podido conectar. Intentalo de nuevo.';
 
 async function post(cuerpo: Record<string, unknown>): Promise<{ ok: boolean; datos: Record<string, unknown> | null }> {
   const respuesta = await fetch(RUTA, {

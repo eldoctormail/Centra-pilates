@@ -34,8 +34,8 @@ export function CentroNoIncluido({ pruebaVencida, complemento = false }: { prueb
         </h1>
         <p className="text-[14.5px] leading-relaxed text-muted-foreground text-pretty">
           {pruebaVencida
-            ? 'Elige un plan para volver a entrar. Tus datos siguen guardados tal como los dejaste.'
-            : 'Cada día te dice lo único que merece tu atención —un impago, una clase que no se llena, un cliente que se te va— y, si quieres, hace solo lo que ya has aprobado muchas veces.'}
+            ? 'Elegí un plan para volver a entrar. Tus datos siguen guardados tal como los dejaste.'
+            : 'Cada día te dice lo único que merece tu atención —un impago, una clase que no se llena, un cliente que se te va— y, si querés, hace solo lo que ya aprobaste muchas veces.'}
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
@@ -45,7 +45,7 @@ export function CentroNoIncluido({ pruebaVencida, complemento = false }: { prueb
           <Link href="/suscripcion" className={buttonVariants()}>{pruebaVencida ? 'Elegir mi plan' : 'Ver planes y precios'}</Link>
         )}
         {puertaAsistente && (
-          <Button variant="outline" onClick={() => abrir()}>Pregúntale a Centra</Button>
+          <Button variant="outline" onClick={() => abrir()}>Preguntale a Centra</Button>
         )}
       </div>
     </div>

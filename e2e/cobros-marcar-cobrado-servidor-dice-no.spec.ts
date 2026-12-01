@@ -136,7 +136,7 @@ test('⚠️ 403: dice por qué y el recibo sigue sin cobrar', async ({ page }) 
 
 test('⚠️ 409 no_cobrable: dice el motivo del servidor y no lo pinta cobrado', async ({ page }) => {
   const c = await montar(page, route => json(route, {
-    resultados: [{ reciboId: 'rec-1', resultado: 'no_cobrable', selladoOk: true, error: 'Este recibo tiene un cobro en curso (banco o tarjeta). Espera a que se resuelva antes de marcarlo a mano.' }],
+    resultados: [{ reciboId: 'rec-1', resultado: 'no_cobrable', selladoOk: true, error: 'Este recibo tiene un cobro en curso (banco o tarjeta). Esperá a que se resuelva antes de marcarlo a mano.' }],
   }, 409));
   await cobrarEnEfectivo(page);
   await expect(page.getByText(/tiene un cobro en curso/)).toBeVisible({ timeout: 15_000 });

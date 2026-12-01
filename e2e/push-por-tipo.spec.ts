@@ -104,7 +104,7 @@ test.describe('Instructora · push por tipo de aviso', () => {
   test('llega desde su perfil y apaga un tipo sin tocar el resto', async ({ page }) => {
     const puts = await montar(page);
     await page.goto(`/portal/${SLUG}/equipo/perfil`);
-    await page.getByRole('link', { name: /Avisos en el móvil/ }).click();
+    await page.getByRole('link', { name: /Avisos en el celular/ }).click();
     await expect(page).toHaveURL(new RegExp(`/portal/${SLUG}/equipo/perfil/avisos`), { timeout: 30_000 });
 
     const cubrir = interruptor(page, 'Te piden cubrir una clase');

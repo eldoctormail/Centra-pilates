@@ -105,7 +105,7 @@ test('la hoja de caja, con un `{}`: dice qué falta y no ofrece ni abrir caja ni
   expect(cuenta.escrituras).toEqual([]);
 });
 
-test('la hoja de caja, si la recarga tras apuntar un movimiento falla: no deja a la vista el «esperado» de antes', async ({ page }) => {
+test('la hoja de caja, si la recarga tras anotar un movimiento falla: no deja a la vista el «esperado» de antes', async ({ page }) => {
   let leer: 'bien' | '500' = 'bien';
   const cuenta = { movimientos: 0 };
   await montar(page);
@@ -125,7 +125,7 @@ test('la hoja de caja, si la recarga tras apuntar un movimiento falla: no deja a
   await page.getByRole('button', { name: /Meter dinero/ }).click();
   await page.getByPlaceholder('0,00').fill('10');
   await page.getByPlaceholder(/¿De qué es\?/).fill('Cambio');
-  await page.getByRole('button', { name: 'Apuntar' }).click();
+  await page.getByRole('button', { name: 'Anotar' }).click();
   await expect(page.getByText('No hemos podido leer la caja.')).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText('Debería haber en el cajón')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Abrir caja/ })).toHaveCount(0);

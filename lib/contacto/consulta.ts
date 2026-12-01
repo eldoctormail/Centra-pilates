@@ -42,19 +42,19 @@ export function validarConsulta(body: Record<string, unknown>): ResultadoConsult
   if (!slug || slug.length > 120) return { ok: false, error: 'Estudio no válido.' };
 
   const nombre = texto(body.nombre).replace(/\s+/g, ' ');
-  if (!nombre) return { ok: false, error: 'Escribe tu nombre.' };
+  if (!nombre) return { ok: false, error: 'Escribí tu nombre.' };
   if (nombre.length > LIMITES_CONSULTA.nombre) return { ok: false, error: 'El nombre es demasiado largo.' };
 
   const email = texto(body.email).toLowerCase();
   if (!EMAIL_VALIDO.test(email) || email.length > LIMITES_CONSULTA.email) {
-    return { ok: false, error: 'Escribe un email válido para que te puedan responder.' };
+    return { ok: false, error: 'Escribí un email válido para que te puedan responder.' };
   }
 
   const tel = texto(body.telefono);
   if (tel && !TELEFONO_VALIDO.test(tel)) return { ok: false, error: 'El teléfono no parece válido.' };
 
   const mensaje = texto(body.mensaje);
-  if (!mensaje) return { ok: false, error: 'Escribe tu mensaje.' };
+  if (!mensaje) return { ok: false, error: 'Escribí tu mensaje.' };
   if (mensaje.length > LIMITES_CONSULTA.mensaje) {
     return { ok: false, error: `El mensaje puede tener como mucho ${LIMITES_CONSULTA.mensaje} caracteres.` };
   }
@@ -62,7 +62,7 @@ export function validarConsulta(body: Record<string, unknown>): ResultadoConsult
   // El servidor lo exige aunque el formulario ya lo pida: sin esto, una llamada
   // directa a la API guardaría datos sin haber informado a nadie.
   if (body.aceptaPrivacidad !== true) {
-    return { ok: false, error: 'Tienes que leer la información sobre privacidad.' };
+    return { ok: false, error: 'Tenés que leer la información sobre privacidad.' };
   }
 
   // La etiqueta del widget (?ref=). Si no cumple el formato, se descarta: no es
@@ -136,10 +136,10 @@ export function validarConsultaManual(body: Record<string, unknown>): { ok: true
   if (!emailBruto && !tel) return { ok: false, error: 'Hace falta un teléfono o un email para poder contestarle.' };
 
   const canal = CANALES_CONSULTA_MANUAL.find(c => c === body.canal);
-  if (!canal) return { ok: false, error: 'Elige por dónde llegó.' };
+  if (!canal) return { ok: false, error: 'Elegí por dónde llegó.' };
 
   const mensaje = texto(body.mensaje);
-  if (!mensaje) return { ok: false, error: 'Apunta qué preguntó.' };
+  if (!mensaje) return { ok: false, error: 'Apuntá qué preguntó.' };
   if (mensaje.length > LIMITES_CONSULTA.mensaje) return { ok: false, error: `Como mucho ${LIMITES_CONSULTA.mensaje} caracteres.` };
 
   return { ok: true, consulta: { nombre, email: emailBruto || null, telefono: tel || null, canal, mensaje } };

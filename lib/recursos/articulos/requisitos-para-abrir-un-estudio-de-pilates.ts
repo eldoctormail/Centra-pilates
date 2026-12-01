@@ -19,8 +19,8 @@ const articulo: Articulo = {
     'seguro para estudio de pilates',
     'titulación para dar clases de pilates',
   ],
-  respuesta: 'Para abrir un estudio de pilates en España necesitas: alta en Hacienda con el modelo 036 en el epígrafe 967.2 del IAE; alta en la Seguridad Social, como autónoma o como sociedad; licencia de actividad o declaración responsable, según tu ayuntamiento; seguro de responsabilidad civil; cumplir el RGPD con los datos de salud de tus alumnas; hojas de reclamaciones de tu comunidad; y que quien dé las clases tenga la titulación que exija tu comunidad autónoma.',
-  entradilla: 'Los requisitos para abrir un estudio de pilates no están en una sola ley: se los reparten Hacienda, la Seguridad Social, tu ayuntamiento y tu comunidad autónoma. Aquí los tienes en orden, con la norma o la fuente oficial de cada uno, y marcado lo que cambia según dónde abras.',
+  respuesta: 'Para abrir un estudio de pilates en España necesitás: alta en Hacienda con el modelo 036 en el epígrafe 967.2 del IAE; alta en la Seguridad Social, como autónoma o como sociedad; licencia de actividad o declaración responsable, según tu ayuntamiento; seguro de responsabilidad civil; cumplir el RGPD con los datos de salud de tus alumnas; hojas de reclamaciones de tu comunidad; y que quien dé las clases tenga la titulación que exija tu comunidad autónoma.',
+  entradilla: 'Los requisitos para abrir un estudio de pilates no están en una sola ley: se los reparten Hacienda, la Seguridad Social, tu ayuntamiento y tu comunidad autónoma. Acá los tenés en orden, con la norma o la fuente oficial de cada uno, y marcado lo que cambia según dónde abras.',
   secciones: [
     {
       id: 'lista-de-requisitos',
@@ -39,7 +39,7 @@ const articulo: Articulo = {
             ['Alta en la Seguridad Social', 'Tesorería General de la Seguridad Social', 'Antes de empezar, como mucho 60 días antes', 'Estado'],
             ['Licencia de actividad o declaración responsable', 'Ayuntamiento', 'Antes de abrir al público', 'Municipio'],
             ['Seguro de responsabilidad civil', 'Aseguradora', 'Antes de la primera clase', 'Comunidad autónoma'],
-            ['Datos de salud (RGPD)', 'Tú, como responsable', 'Antes de pedir la primera ficha', 'Unión Europea'],
+            ['Datos de salud (RGPD)', 'Vos, como responsable', 'Antes de pedir la primera ficha', 'Unión Europea'],
             ['Hojas de reclamaciones', 'Comunidad autónoma', 'Antes de abrir', 'Comunidad autónoma'],
             ['Titulación de quien da clase', 'Dirección general de deportes', 'Antes de contratar', 'Comunidad autónoma'],
             ['Inscripción como empresa', 'Tesorería General de la Seguridad Social', 'Antes de la primera contratación', 'Estado'],
@@ -54,11 +54,11 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'El alta se hace con el **modelo 036**; el 037 que aún citan muchas guías lo suprimió la Orden HAC/1526/2024 desde el 3 de febrero de 2025. El plazo llega antes de lo que parece: el alta va antes del inicio de la actividad, y para la Agencia Tributaria la actividad empieza con cualquier compra, pago o cobro del negocio. Date de alta antes de pagar las máquinas o la fianza, no el día que abres.',
+          texto: 'El alta se hace con el **modelo 036**; el 037 que aún citan muchas guías lo suprimió la Orden HAC/1526/2024 desde el 3 de febrero de 2025. El plazo llega antes de lo que parece: el alta va antes del inicio de la actividad, y para la Agencia Tributaria la actividad empieza con cualquier compra, pago o cobro del negocio. Date de alta antes de pagar las máquinas o la fianza, no el día que abrís.',
         },
         {
           t: 'p',
-          texto: 'En el 036 declaras el epígrafe del IAE. La Dirección General de Tributos distinguió dos casos en la consulta vinculante V2661-14, sobre una persona que iba a dar clases de pilates en un local alquilado:',
+          texto: 'En el 036 declarás el epígrafe del IAE. La Dirección General de Tributos distinguió dos casos en la consulta vinculante V2661-14, sobre una persona que iba a dar clases de pilates en un local alquilado:',
         },
         {
           t: 'lista',
@@ -90,7 +90,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**93.13, «Actividades de los centros deportivos».** Incluye expresamente «las actividades de estudios de pilates» y la instrucción que se imparte en ellos. Es el código de tu estudio.',
-            '**85.51, «Educación deportiva y recreativa».** Incluye «las clases de yoga o pilates» y la actividad de instructores y entrenadores; el INE manda aquí la formación que dan profesoras individuales. Es el de la instructora que trabaja por su cuenta.',
+            '**85.51, «Educación deportiva y recreativa».** Incluye «las clases de yoga o pilates» y la actividad de instructores y entrenadores; el INE manda acá la formación que dan profesoras individuales. Es el de la instructora que trabaja por su cuenta.',
           ],
         },
       ],
@@ -105,11 +105,11 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Si es tu primera vez como autónoma, o no has estado de alta en los dos años anteriores (tres si ya tuviste la reducción), puedes pedir la **cuota reducida o tarifa plana**: 80 € al mes durante 12 meses, ampliable otros 12 si tus rendimientos netos previstos no llegan al salario mínimo interprofesional. Ojo: el Real Decreto-ley 13/2022 fijó esos 80 € para 2023-2025 y remite la cuantía de 2026 en adelante a los Presupuestos: confirma la vigente al darte de alta.',
+          texto: 'Si es tu primera vez como autónoma, o no estuviste de alta en los dos años anteriores (tres si ya tuviste la reducción), podés pedir la **cuota reducida o tarifa plana**: 80 € al mes durante 12 meses, ampliable otros 12 si tus rendimientos netos previstos no llegan al salario mínimo interprofesional. Ojo: el Real Decreto-ley 13/2022 fijó esos 80 € para 2023-2025 y remite la cuantía de 2026 en adelante a los Presupuestos: confirmá la vigente al darte de alta.',
         },
         {
           t: 'p',
-          texto: 'Una sociedad limitada se puede constituir con 1 € de capital desde la Ley 18/2022. Por debajo de 3.000 € hay condiciones: destinar al menos el 20 % del beneficio a reserva legal hasta llegar a esa cifra y, si la sociedad se liquida sin bienes suficientes, responder las socias de la diferencia. Qué forma te conviene lo decides con tu gestoría y tus números.',
+          texto: 'Una sociedad limitada se puede constituir con 1 € de capital desde la Ley 18/2022. Por debajo de 3.000 € hay condiciones: destinar al menos el 20 % del beneficio a reserva legal hasta llegar a esa cifra y, si la sociedad se liquida sin bienes suficientes, responder las socias de la diferencia. Qué forma te conviene lo decidís con tu gestoría y tus números.',
         },
         {
           t: 'p',
@@ -127,7 +127,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Así que decide tu ayuntamiento. Según el municipio y el local, bastará una **declaración responsable** (presentas la documentación, abres y la inspección llega después) o hará falta **licencia de actividad** con proyecto técnico, que suele incluir memoria de la actividad, planos a escala y la justificación de la normativa, firmados por una técnica. Antes de firmar el alquiler, comprueba:',
+          texto: 'Así que decide tu ayuntamiento. Según el municipio y el local, bastará una **declaración responsable** (presentás la documentación, abrís y la inspección llega después) o hará falta **licencia de actividad** con proyecto técnico, que suele incluir memoria de la actividad, planos a escala y la justificación de la normativa, firmados por una técnica. Antes de firmar el alquiler, comprueba:',
         },
         {
           t: 'lista',
@@ -135,7 +135,7 @@ const articulo: Articulo = {
             'Que el planeamiento permite un uso deportivo en ese local.',
             'Qué vía te toca y qué documentación te pedirán.',
             'Si el local cumple el Código Técnico de la Edificación en accesibilidad y seguridad de utilización (DB-SUA) y en caso de incendio (DB-SI), o qué obra haría falta. Las obras llevan su propio permiso.',
-            'Cuánto es la tasa, que fija la ordenanza fiscal: súmala a [lo que cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
+            'Cuánto es la tasa, que fija la ordenanza fiscal: sumala a [lo que cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
           ],
         },
         {
@@ -151,11 +151,11 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: '**Seguro de responsabilidad civil.** Según el Consejo COLEF (mayo de 2024), la mayoría de las leyes autonómicas del deporte obligan a las profesionales a tenerlo: en su recuento, 13 comunidades, entre ellas Andalucía, Cataluña, Madrid y la Comunitat Valenciana. Aunque en la tuya no lo fuera, contrátalo: que cubra la responsabilidad profesional (una lesión en clase) y la del local (una caída en el vestuario), y que alcance a todas las instructoras.',
+          texto: '**Seguro de responsabilidad civil.** Según el Consejo COLEF (mayo de 2024), la mayoría de las leyes autonómicas del deporte obligan a las profesionales a tenerlo: en su recuento, 13 comunidades, entre ellas Andalucía, Cataluña, Madrid y la Comunitat Valenciana. Aunque en la tuya no lo fuera, contratalo: que cubra la responsabilidad profesional (una lesión en clase) y la del local (una caída en el vestuario), y que alcance a todas las instructoras.',
         },
         {
           t: 'p',
-          texto: '**Datos de salud.** Un cuestionario de salud (lesiones, embarazo, patologías) contiene datos de categoría especial para el RGPD: su tratamiento está prohibido salvo que se dé una excepción del artículo 9, como el consentimiento explícito de la alumna (AEPD). Pide solo lo que vayas a usar, explica para qué y guárdalo bien. En Centra, la ficha de cada alumna guarda su información de salud junto con el consentimiento que dio para tratarla; qué preguntas y para qué las usas lo decide el estudio, que es el responsable del tratamiento.',
+          texto: '**Datos de salud.** Un cuestionario de salud (lesiones, embarazo, patologías) contiene datos de categoría especial para el RGPD: su tratamiento está prohibido salvo que se dé una excepción del artículo 9, como el consentimiento explícito de la alumna (AEPD). Pedí solo lo que vayas a usar, explicá para qué y guardalo bien. En Centra, la ficha de cada alumna guarda su información de salud junto con el consentimiento que dio para tratarla; qué preguntas y para qué las usás lo decide el estudio, que es el responsable del tratamiento.',
         },
         {
           t: 'p',
@@ -163,7 +163,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: '**Música.** Si pones música grabada en clase, necesitas licencia: la SGAE tiene una para gimnasios y academias de baile, y los derechos de productores y artistas se licencian aparte con Somos Música (AGEDI y AIE), que incluye expresamente a los gimnasios.',
+          texto: '**Música.** Si ponés música grabada en clase, necesitás licencia: la SGAE tiene una para gimnasios y academias de baile, y los derechos de productores y artistas se licencian aparte con Somos Música (AGEDI y AIE), que incluye expresamente a los gimnasios.',
         },
       ],
     },
@@ -177,12 +177,12 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Lo que sí puede obligar es tu comunidad. Según el Consejo COLEF, diez tienen ley que ordena las profesiones del deporte: Cataluña (3/2008 y 7/2015), La Rioja (1/2015), Extremadura (15/2015), Andalucía (5/2016), Madrid (6/2016, modificada por la 1/2019), Murcia (3/2018), Castilla y León (3/2019), Navarra (Ley Foral 18/2019), País Vasco (8/2022) y Comunitat Valenciana (2/2022). Exigen titulación o habilitación para las profesiones que regulan; si el pilates entra y con qué títulos, depende de cada texto. Pregúntalo a la dirección general de deportes de tu comunidad antes de contratar.',
+          texto: 'Lo que sí puede obligar es tu comunidad. Según el Consejo COLEF, diez tienen ley que ordena las profesiones del deporte: Cataluña (3/2008 y 7/2015), La Rioja (1/2015), Extremadura (15/2015), Andalucía (5/2016), Madrid (6/2016, modificada por la 1/2019), Murcia (3/2018), Castilla y León (3/2019), Navarra (Ley Foral 18/2019), País Vasco (8/2022) y Comunitat Valenciana (2/2022). Exigen titulación o habilitación para las profesiones que regulan; si el pilates entra y con qué títulos, depende de cada texto. Preguntalo a la dirección general de deportes de tu comunidad antes de contratar.',
         },
         {
           t: 'nota',
-          titulo: 'Si contratas instructoras',
-          texto: 'Guarda copia de su titulación y de su seguro. Si te facturan como autónomas, revisa con tu gestoría que no sea un contrato laboral encubierto.',
+          titulo: 'Si contratás instructoras',
+          texto: 'Guardá copia de su titulación y de su seguro. Si te facturan como autónomas, revisá con tu gestoría que no sea un contrato laboral encubierto.',
         },
       ],
     },
@@ -192,21 +192,21 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Ningún trámite te obliga a tenerlo, pero desde la primera semana vas a necesitar un sitio donde tus alumnas reserven, donde se cobren las cuotas y los bonos y desde donde salgan las facturas. Con hojas de cálculo y WhatsApp funciona mientras tienes diez alumnas; con cincuenta, se te comen las tardes.',
+          texto: 'Ningún trámite te obliga a tenerlo, pero desde la primera semana vas a necesitar un sitio donde tus alumnas reserven, donde se cobren las cuotas y los bonos y desde donde salgan las facturas. Con hojas de cálculo y WhatsApp funciona mientras tenés diez alumnas; con cincuenta, se te comen las tardes.',
         },
         {
           t: 'lista',
           items: [
-            '**Reservas y aforo**: que cada alumna reserve y cancele desde el móvil, con lista de espera cuando la clase se llena.',
+            '**Reservas y aforo**: que cada alumna reserve y cancele desde el celular, con lista de espera cuando la clase se llena.',
             '**Cobros**: cuotas y bonos que se cobran solos, con tarjeta o domiciliación SEPA.',
-            '**Facturas**: numeradas como exige la ley desde la primera clase que cobras.',
+            '**Facturas**: numeradas como exige la ley desde la primera clase que cobrás.',
             '**Datos de salud**: el cuestionario y el consentimiento de cada alumna, guardados y con acceso restringido.',
           ],
         },
         {
           t: 'producto',
           titulo: 'Centra, el software de gestión para estudios de Pilates',
-          texto: 'Reservas, lista de espera, bonos, cobros y facturas desde el primer día, y cuando una instructora no puede venir busca sustituta por ti. Empieza gratis, sin tarjeta.',
+          texto: 'Reservas, lista de espera, bonos, cobros y facturas desde el primer día, y cuando una instructora no puede venir busca sustituta por vos. Empezá gratis, sin tarjeta.',
         },
       ],
     },
@@ -216,7 +216,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Con la primera clase cobrada empiezas a facturar, y tu programa de facturación tendrá que adaptarse al reglamento de sistemas informáticos de facturación (Veri*Factu). Tras el aplazamiento del Real Decreto-ley 15/2025, la Agencia Tributaria fija estos plazos: antes del 1 de enero de 2027 si tributas en el Impuesto sobre Sociedades (una SL) y antes del 1 de julio de 2027 para el resto, autónomas incluidas. El detalle, en [facturación electrónica y Veri*Factu](/recursos/facturacion-electronica-verifactu).',
+          texto: 'Con la primera clase cobrada empezás a facturar, y tu programa de facturación tendrá que adaptarse al reglamento de sistemas informáticos de facturación (Veri*Factu). Tras el aplazamiento del Real Decreto-ley 15/2025, la Agencia Tributaria fija estos plazos: antes del 1 de enero de 2027 si tributás en el Impuesto sobre Sociedades (una SL) y antes del 1 de julio de 2027 para el resto, autónomas incluidas. El detalle, en [facturación electrónica y Veri*Factu](/recursos/facturacion-electronica-verifactu).',
         },
         {
           t: 'p',
@@ -236,11 +236,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Hace falta licencia de apertura para un estudio de pilates?',
-      a: 'Depende de tu ayuntamiento: según el municipio y el local, basta una declaración responsable o hace falta licencia de actividad con proyecto técnico. Pregúntalo en urbanismo antes de firmar el alquiler.',
+      a: 'Depende de tu ayuntamiento: según el municipio y el local, basta una declaración responsable o hace falta licencia de actividad con proyecto técnico. Preguntalo en urbanismo antes de firmar el alquiler.',
     },
     {
       q: '¿Es obligatorio el seguro de responsabilidad civil para un estudio de pilates?',
-      a: 'Para las profesionales del deporte, en la mayoría de comunidades con ley propia sí: el Consejo COLEF cuenta 13 que lo exigen, entre ellas Madrid y Cataluña. Aunque en la tuya no lo fuera, contrátalo: una reclamación por una lesión la pagarías tú.',
+      a: 'Para las profesionales del deporte, en la mayoría de comunidades con ley propia sí: el Consejo COLEF cuenta 13 que lo exigen, entre ellas Madrid y Cataluña. Aunque en la tuya no lo fuera, contratalo: una reclamación por una lesión la pagarías vos.',
     },
     {
       q: '¿Qué titulación hace falta para dar clases de pilates?',
@@ -293,7 +293,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Con los papeles en regla, que la gestión no te quite horas',
-    texto: 'Centra lleva las reservas, los bonos, los cobros y las facturas de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empieza gratis, sin tarjeta.',
+    texto: 'Centra lleva las reservas, los bonos, los cobros y las facturas de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'La DGT publicó en mayo de 2026 la consulta V1288-26 (967.2 frente a actividad profesional, en entrenamiento personal); no se pudo leer el texto oficial porque la base de datos de la DGT no respondía. Revisar si matiza el criterio de V2661-14.',

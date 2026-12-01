@@ -16,10 +16,10 @@ const articulo: ArticuloBlog = {
     'Dónde está la oportunidad',
   ],
   preguntas: [
-    '¿Qué has visto en los estudios con los que has hablado que debamos contar (sin nombres)?',
-    '¿Qué datos públicos quieres citar? Cada cifra llevará su fuente y su fecha.',
+    '¿Qué viste en los estudios con los que hablaste que debamos contar (sin nombres)?',
+    '¿Qué datos públicos querés citar? Cada cifra llevará su fuente y su fecha.',
     '¿Qué le piden las propietarias que el software actual no da?',
-    '¿Qué mito del sector quieres desmontar?',
+    '¿Qué mito del sector querés desmontar?',
     '¿Hay algo que Centra no vaya a hacer y quieras decirlo?',
   ],
 };

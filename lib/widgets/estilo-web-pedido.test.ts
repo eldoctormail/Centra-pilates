@@ -174,5 +174,5 @@ test('el servidor mide el contraste del ESTILO, no del tema entero, y escribe si
   }
   // Un tema publicado antiguo que incumpla el contraste del tema entero no
   // puede bloquear un cambio que no toca ninguno de sus colores.
-  assert.ok(!cuerpo.includes('validarContrasteTheme'), 'el contraste del tema entero no pinta nada aquí');
+  assert.ok(!cuerpo.includes('validarContrasteTheme'), 'el contraste del tema entero no pinta nada acá');
 });

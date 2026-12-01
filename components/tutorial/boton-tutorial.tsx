@@ -54,8 +54,8 @@ export function BotonTutorial({ ruta, abrirSolo = true }: {
       <button
         type="button"
         onClick={() => tutorial.abrir(t.ruta)}
-        aria-label={`Enséñame «${nombre}» paso a paso`}
-        title={`Enséñame «${nombre}» paso a paso`}
+        aria-label={`Enseñame «${nombre}» paso a paso`}
+        title={`Enseñame «${nombre}» paso a paso`}
         data-testid="boton-tutorial"
         className="zona-tactil inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
@@ -69,8 +69,8 @@ export function BotonTutorial({ ruta, abrirSolo = true }: {
     <button
       type="button"
       onClick={() => tutorial.abrir(t.ruta)}
-      aria-label={`Enséñame «${nombre}» paso a paso`}
-      title={`Enséñame «${nombre}» paso a paso`}
+      aria-label={`Enseñame «${nombre}» paso a paso`}
+      title={`Enseñame «${nombre}» paso a paso`}
       data-testid="boton-tutorial"
       // 40 px de zona táctil en el móvil sin estirar la fila del título (-my-1); 32 en escritorio.
       className="zona-tactil -my-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 lg:my-0 lg:size-8"

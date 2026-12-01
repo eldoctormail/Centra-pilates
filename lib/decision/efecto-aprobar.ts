@@ -177,8 +177,8 @@ export function mismosRecibos(vistos: unknown, actuales: readonly string[]): boo
   return a.size === b.size && [...a].every(x => b.has(x));
 }
 
-export const PANTALLA_DESACTUALIZADA = 'La pantalla está desactualizada: recárgala para ver qué hace ahora este botón.';
-export const RECIBOS_CAMBIADOS = 'Lo que hay que cobrar ha cambiado desde que abriste la pantalla: recárgala para ver qué se cobraría ahora.';
+export const PANTALLA_DESACTUALIZADA = 'La pantalla está desactualizada: recargala para ver qué hace ahora este botón.';
+export const RECIBOS_CAMBIADOS = 'Lo que hay que cobrar ha cambiado desde que abriste la pantalla: recargala para ver qué se cobraría ahora.';
 
 /**
  * Lo que /aprobar comprueba antes de aprobar nada: que el botón que vio la
@@ -239,7 +239,7 @@ export function sigueAbierta(estado: string | null | undefined): boolean {
 }
 
 /** Lo que la pantalla sabe de un cobro aprobado mientras pregunta cómo ha ido (use-decisiones.ts). */
-export const TEXTO_COBRO_EN_MARCHA = 'Cobro en marcha. En cuanto termine, verás aquí cómo ha ido.';
+export const TEXTO_COBRO_EN_MARCHA = 'Cobro en marcha. En cuanto termine, verás acá cómo ha ido.';
 export const TEXTO_COBRO_TARDANDO = 'El cobro está tardando más de lo normal. Cuando termine, verás cómo ha ido en Actividad.';
 
 export type TipoTrasDecidir =

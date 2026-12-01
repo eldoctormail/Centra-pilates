@@ -18,7 +18,7 @@ const texto = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().sli
 
 export function validarSolicitudDemo(body: Record<string, unknown>): ResultadoSolicitud {
   const email = texto(body.email, 200).toLowerCase();
-  if (!EMAIL.test(email)) return { ok: false, error: 'Escribe un correo electrónico válido.' };
+  if (!EMAIL.test(email)) return { ok: false, error: 'Escribí un correo electrónico válido.' };
   return {
     ok: true,
     solicitud: {

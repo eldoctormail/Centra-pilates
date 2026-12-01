@@ -130,7 +130,7 @@ for (const vista of VISTAS) {
       expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(vista.tactil);
     });
 
-    test('1-3 · nada se sale de lado, y con el dedo los campos van a 16 px y lo que se pulsa a 44', async ({ page }) => {
+    test('1-3 · nada se sale de lado, y con el dedo los campos van a 16 px y lo que se toca a 44', async ({ page }) => {
       test.setTimeout(240_000);
       await panel(page);
 
@@ -182,7 +182,7 @@ for (const vista of VISTAS) {
         const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         return !!el && boton.contains(el);
       });
-      expect(alcanzable, '«Guardar» se puede pulsar').toBe(true);
+      expect(alcanzable, '«Guardar» se puede tocar').toBe(true);
 
       // Campo a campo con el teclado, por el cajón: ninguno queda tapado por la barra.
       await cajon.locator('input').first().focus();

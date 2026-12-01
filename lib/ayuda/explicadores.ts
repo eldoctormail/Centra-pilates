@@ -47,7 +47,7 @@ export const EXPLICADORES: Record<IdExplicador, Explicador> = {
         lineas: [
           `Ana pagó ${conMoneda('60')} en el periodo y vino 4 veces: cada clase suya aporta ${conMoneda('15')}.`,
           `Marta compró en el periodo un bono de ${conMoneda('80')} y vino 4 veces: ${conMoneda('20')} cada una.`,
-          `Quien viene con un bono comprado antes ocupa su lugar, pero aquí aporta ${conMoneda('0')}.`,
+          `Quien viene con un bono comprado antes ocupa su lugar, pero acá aporta ${conMoneda('0')}.`,
         ],
       },
       {

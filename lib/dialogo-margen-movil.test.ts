@@ -37,11 +37,11 @@ function anchosPisados(codigo: string): string[] {
     .filter(clases => PISA_EL_ANCHO.test(clases));
 }
 
-test('la base del diálogo lleva el margen del móvil en el ancho, no en el tope', () => {
+test('la base del diálogo lleva el margen del celular en el ancho, no en el tope', () => {
   const src = readFileSync(join(raiz, 'components/ui/dialog.tsx'), 'utf8');
   const base = src.match(/"panel-dialogo [^"]*"/)?.[0] ?? '';
   assert.match(base, /\bw-\[calc\(100%-2rem\)\]/,
-    'Sin el margen en el ancho, el `max-w-*` de cada diálogo vuelve a pegarlo a los bordes del móvil.');
+    'Sin el margen en el ancho, el `max-w-*` de cada diálogo vuelve a pegarlo a los bordes del celular.');
   assert.doesNotMatch(base, /max-w-\[[^\]]*calc/,
     'Un margen dentro del tope se pierde en cuanto un diálogo pone su `max-w-*`.');
 });
@@ -50,7 +50,7 @@ test('ningún diálogo pisa el ancho de la base', () => {
   const culpables = ['app', 'components'].flatMap(d => tsx(d))
     .flatMap(f => anchosPisados(readFileSync(join(raiz, f), 'utf8')).map(c => `${f}: "${c}"`));
   assert.deepEqual(culpables, [],
-    'Un `w-*` en <DialogContent> quita el margen del móvil: elige solo el tope (`max-w-md`, `sm:max-w-lg`…).');
+    'Un `w-*` en <DialogContent> quita el margen del celular: elegí solo el tope (`max-w-md`, `sm:max-w-lg`…).');
 });
 
 test('la guardia ve un ancho pisado y deja pasar el tope y el prefijo de pantalla grande', () => {

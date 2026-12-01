@@ -12,8 +12,8 @@
 
 export const OBJETIVOS = [
   { id: 'empezar', label: 'Empezar desde cero', ayuda: 'Nunca ha hecho Pilates, o vuelve después de mucho tiempo.' },
-  { id: 'fuerza', label: 'Mejorar fuerza', ayuda: 'Busca tonificar y ganar potencia.' },
-  { id: 'movilidad', label: 'Mejorar movilidad', ayuda: 'Busca soltura, postura y rango de movimiento.' },
+  { id: 'fuerza', label: 'Mejorar fuerza', ayuda: 'Buscá tonificar y ganar potencia.' },
+  { id: 'movilidad', label: 'Mejorar movilidad', ayuda: 'Buscá soltura, postura y rango de movimiento.' },
   { id: 'reformer', label: 'Reformer', ayuda: 'Clases en máquina.' },
   { id: 'suelo', label: 'Pilates suelo', ayuda: 'Clases de mat, sin máquina.' },
   { id: 'avanzado', label: 'Entrenamiento avanzado', ayuda: 'Ya tiene base y quiere exigencia.' },

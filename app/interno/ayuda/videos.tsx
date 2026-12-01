@@ -81,7 +81,7 @@ export function SeccionVideos() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-[13px] text-muted-foreground">
-        {publicados} de {guias.length} guías con vídeo publicado. Un borrador no se ve en ninguna parte. Pega el enlace de Vimeo (si el vídeo es «no listado», el enlace completo lleva un código al final).
+        {publicados} de {guias.length} guías con vídeo publicado. Un borrador no se ve en ninguna parte. Pegá el enlace de Vimeo (si el vídeo es «no listado», el enlace completo lleva un código al final).
       </p>
       {sinTabla && <p role="alert" className="rounded-xl border border-border bg-muted p-3 text-[13px] text-foreground">Falta aplicar la migración de Academy: hasta entonces no se pueden guardar vídeos.</p>}
       {error && <p role="alert" className="text-[13px] text-destructive">{error}</p>}

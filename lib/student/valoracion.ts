@@ -46,10 +46,10 @@ async function enviar(cuerpo: Record<string, unknown>): Promise<ResultadoGuardad
     // ⚠️ Se mira `res.ok`, no solo que la petición no lanzara. Anunciar
     // «guardado» con el servidor diciendo 400 es el bug más repetido de este
     // repo, y aquí costaría que se creyera que su valoración está entregada.
-    if (!res.ok) return { error: datos?.error ?? 'No hemos podido guardar. Inténtalo de nuevo.', falta: datos?.falta, codigo: datos?.codigo };
+    if (!res.ok) return { error: datos?.error ?? 'No hemos podido guardar. Intentalo de nuevo.', falta: datos?.falta, codigo: datos?.codigo };
     return { ok: true };
   } catch {
-    return { error: 'No hemos podido guardar. Comprueba tu conexión.' };
+    return { error: 'No hemos podido guardar. Comprobá tu conexión.' };
   }
 }
 

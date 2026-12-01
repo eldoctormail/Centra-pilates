@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
   const { data: fila, error: eFila } = await admin
     .from('studios').select(`id, cadena_id, subscription_id, ${COLUMNAS_PLAN}`)
     .eq('id', sesion.studioId).maybeSingle();
-  if (eFila) return errorInterno('billing/addons:leer', eFila, 'No se ha podido comprobar tu plan. Vuelve a intentarlo.');
+  if (eFila) return errorInterno('billing/addons:leer', eFila, 'No se ha podido comprobar tu plan. Volvé a intentarlo.');
   if (!fila) return NextResponse.json({ error: 'Estudio no encontrado' }, { status: 404 });
   const studio = { ...planDeFila(fila), cadenaId: fila.cadena_id as string | null, subscriptionId: fila.subscription_id as string | null };
   const motivo = motivoNoAddon(studio, activar);
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
 
   const claveLock = claveCheckoutLock('studio', fila.id as string);
   if (!(await reclamarCheckoutLock(admin, claveLock))) {
-    return NextResponse.json({ error: 'Ya hay un cambio de tu suscripción en marcha. Espera unos segundos.' }, { status: 409 });
+    return NextResponse.json({ error: 'Ya hay un cambio de tu suscripción en marcha. Esperá unos segundos.' }, { status: 409 });
   }
   try {
     const stripe = new Stripe(key, { apiVersion: '2026-06-24.dahlia' });
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
     const intervalo = intervaloDePrice(lineas.find((l) => planDePriceId(l.price?.id) === 'BASE')?.price?.recurring);
     const price = priceIdDeAddon(addon, intervalo);
     if (!price && !(!activar && linea)) {
-      return NextResponse.json({ error: `«${ADDONS[addon].nombre}» todavía no se puede contratar. Escríbenos y lo activamos.` }, { status: 503 });
+      return NextResponse.json({ error: `«${ADDONS[addon].nombre}» todavía no se puede contratar. Escribinos y lo activamos.` }, { status: 503 });
     }
     if (activar) {
       // Lo que manda es Stripe, no la fila (que puede ir por detrás del webhook):
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
     );
     // Si Stripe no quedó como se pidió, se dice: nunca un «hecho» que no lo es.
     if (addons.includes(addon) !== activar) {
-      return NextResponse.json({ error: 'No se ha podido aplicar el cambio. Vuelve a intentarlo en unos segundos.', addons }, { status: 409 });
+      return NextResponse.json({ error: 'No se ha podido aplicar el cambio. Volvé a intentarlo en unos segundos.', addons }, { status: 409 });
     }
     const { error: eGuardar } = await admin.from('studios').update({ addons }).eq('id', fila.id);
     if (eGuardar) {
@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ ok: true, addons });
   } catch (err) {
-    return errorInterno('billing/addons:POST', err, 'No se ha podido cambiar el complemento. No se te ha cobrado nada; vuelve a intentarlo.');
+    return errorInterno('billing/addons:POST', err, 'No se ha podido cambiar el complemento. No se te ha cobrado nada; volvé a intentarlo.');
   } finally {
     await liberarCheckoutLock(admin, claveLock);
   }

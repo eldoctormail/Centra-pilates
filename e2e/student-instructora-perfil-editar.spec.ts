@@ -74,7 +74,7 @@ test.describe('La instructora cambia sus datos desde la app', () => {
     await page.goto(`/portal/${SLUG}/equipo/perfil/datos`);
 
     await expect(page.getByLabel('Nombre', { exact: true })).toHaveValue('Ana Ferrer', { timeout: 30_000 });
-    await page.getByLabel('Teléfono', { exact: true }).fill('llámame');
+    await page.getByLabel('Teléfono', { exact: true }).fill('llamame');
     await page.getByRole('button', { name: 'Guardar cambios', exact: true }).click();
 
     await expect(page.getByRole('alert').filter({ hasText: 'Ese teléfono no parece válido.' })).toBeVisible({ timeout: 15_000 });
@@ -91,7 +91,7 @@ test.describe('La instructora cambia sus datos desde la app', () => {
     await nombre.fill('   ');
     await page.getByRole('button', { name: 'Guardar cambios', exact: true }).click();
 
-    await expect(page.getByRole('alert').filter({ hasText: 'Escribe tu nombre.' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: 'Escribí tu nombre.' })).toBeVisible();
     expect(contador.guardar).toBe(0);
   });
 

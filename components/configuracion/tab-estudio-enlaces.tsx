@@ -68,7 +68,7 @@ export function BotonCopiar({ texto, que, showToast, compacto, className }: {
 
   async function copiar() {
     if (!(await copiarAlPortapapeles(texto))) {
-      showToast('No se ha podido copiar. Selecciona el enlace y cópialo a mano.', { variant: 'error' });
+      showToast('No se ha podido copiar. Seleccioná el enlace y copialo a mano.', { variant: 'error' });
       return;
     }
     setCopiado(true);
@@ -226,7 +226,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
       <div className="flex flex-col gap-6 pb-6">
         {hecho && (
           <p role="status" className="rounded-lg bg-muted px-3 py-2.5 text-sm text-foreground text-pretty">
-            Hecho. <b>/portal/{hecho}</b> y <b>/reservar/{hecho}</b> siguen llevando aquí, así que lo que ya habías compartido sigue funcionando.
+            Hecho. <b>/portal/{hecho}</b> y <b>/reservar/{hecho}</b> siguen llevando acá, así que lo que ya habías compartido sigue funcionando.
           </p>
         )}
         <Campo
@@ -235,7 +235,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
           ayuda={(
             <>
               {propuesto && propuesto !== valor && <>Quedará así: <b>/portal/{propuesto}</b> (y tu página de reservas, <b>/reservar/{propuesto}</b>). </>}
-              La de ahora, <b>/portal/{slug}</b>, seguirá funcionando: lo que ya has compartido no deja de servir.
+              La de ahora, <b>/portal/{slug}</b>, seguirá funcionando: lo que ya compartiste no deja de servir.
             </>
           )}
         >
@@ -264,7 +264,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
             <EnlacePublico
               icono={Smartphone}
               titulo="App de tus clientes"
-              detalle="El enlace que compartes con tus clientes: Instagram, WhatsApp, la puerta o tus folletos. Entran con su email, reservan, ven su bono y su progreso, y se instala en el móvil."
+              detalle="El enlace que compartís con tus clientes: Instagram, WhatsApp, la puerta o tus folletos. Entran con su email, reservan, ven su bono y su progreso, y se instala en el celular."
               nota={miWebNueva ? (
                 <>Cómo se instala y cómo se ve, en{' '}
                   <Link href="/configuracion/apariencia?paso=instalar" className="font-medium text-foreground underline underline-offset-2 hover:no-underline">Mi app → Compártela</Link>.</>
@@ -279,7 +279,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
             <EnlacePublico
               icono={CalendarLinkIcon}
               titulo="Página de reservas"
-              detalle="Para tu web: la que se integra en tu web, con un botón o un widget. No es el enlace que repartes a tus clientes, ese es el de su app."
+              detalle="Para tu web: la que se integra en tu web, con un botón o un widget. No es el enlace que repartís a tus clientes, ese es el de su app."
               nota={(
                 <>Cómo ponerla en tu web, en{' '}
                   <Link href="/configuracion?tab=web&abrir=widgets" className="font-medium text-foreground underline underline-offset-2 hover:no-underline">Widgets para tu web</Link>.</>
@@ -294,7 +294,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
               <EnlacePublico
                 icono={Globe}
                 titulo="Tu web"
-                detalle="La que tienes en Contacto. Para quien quiere conocer el estudio antes de venir."
+                detalle="La que tenés en Contacto. Para quien quiere conocer el estudio antes de venir."
                 url={web}
                 que="El enlace de tu web"
                 abrir
@@ -307,7 +307,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-foreground">Tu web</span>
                   <span className="block text-sm text-muted-foreground text-pretty">
-                    Si tienes web propia, añádela en Mi estudio → Contacto y aquí tendrás también su enlace y su código QR.
+                    Si tenés web propia, agregala en Mi estudio → Contacto y acá tendrás también su enlace y su código QR.
                   </span>
                 </span>
               </li>
@@ -318,7 +318,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
       <BarraGuardar
         seccion="web"
         cambios={cambia ? [tarjetaPorId('direccion-y-enlaces').titulo] : []}
-        bloqueo={motivo ? 'Corrige la dirección para poder guardar.' : null}
+        bloqueo={motivo ? 'Corregí la dirección para poder guardar.' : null}
         onGuardar={alGuardar}
         onDescartar={() => setValor(slug)}
       />

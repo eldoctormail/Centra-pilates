@@ -36,7 +36,7 @@ test('ninguna migración desde el cierre vuelve a abrir la escritura amplia del 
       }
     }
     assert.doesNotMatch(sql, /grant\s+[^;]*\b(update|delete|truncate|all)\b[^;]*on\s+(?:table\s+)?(?:public\.)?achievement_history\s+to\s+[^;]*\b(authenticated|anon)\b/i,
-      `${f}: vuelve a conceder modificar o borrar historial al navegador`);
+      `${f}: volvé a conceder modificar o borrar historial al navegador`);
   }
 });
 

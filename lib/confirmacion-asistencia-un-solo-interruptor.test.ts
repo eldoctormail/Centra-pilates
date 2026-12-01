@@ -36,7 +36,7 @@ const PLANTON = 'components/decision/riesgo-planton.tsx';
 test('el ajuste se ofrece entre las reglas de reserva', () => {
   const src = leerCodigo(RESERVAS);
   assert.match(src, /Pedir confirmación a quien suele no venir/,
-    'Si no está aquí, vuelve a estar donde nadie lo encuentra.');
+    'Si no está acá, vuelve a estar donde nadie lo encuentra.');
   assert.match(src, /obtenerConfirmacionRiesgo|actualizarConfirmacionRiesgo/,
     'Tiene que leerse y escribirse por su endpoint, no por la política del estudio.');
 });

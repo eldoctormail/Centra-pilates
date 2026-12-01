@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as { email?: unknown } | null;
   const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (!EMAIL_VALIDO.test(email) || email.length > 200) {
-    return NextResponse.json({ error: 'Escribe un email válido.' }, { status: 400 });
+    return NextResponse.json({ error: 'Escribí un email válido.' }, { status: 400 });
   }
 
   const admin = getSupabaseAdmin();

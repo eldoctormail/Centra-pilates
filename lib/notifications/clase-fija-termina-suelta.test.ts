@@ -35,7 +35,7 @@ test('el emisor da la misma frase y destino a todas, y la clave de siempre (no s
   const f = emit.slice(emit.indexOf('export async function emitirClaseFijaTerminaPronto'), emit.indexOf('// Reserva pendiente de aprobar'));
   assert.match(f, /cierre: 'Cuando termine, podrás volver a activarla desde su ficha\.'/);
   assert.match(f, /destino: 'mis-clases'/);
-  assert.doesNotMatch(f, /Amplíala/);
+  assert.doesNotMatch(f, /Ampliala/);
   assert.match(f, /`clase-fija-termina-pronto:\$\{p\.claseFijaId\}:\$\{p\.socioId\}:\$\{p\.hasta\}`/);
   assert.match(f, /`plaza-fija-termina-pronto:\$\{p\.socioId\}:\$\{p\.hasta\}:\$\{\(p\.plazaIds \?\? \[\]\)\.join\(','\)\}`/);
 });

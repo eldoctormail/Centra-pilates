@@ -21,7 +21,7 @@ test('vender la clase suelta viaja con lo que dice el botón; un importe raro se
   }
 });
 
-test('vender una clase suelta exige poder mover dinero, además de apuntar', () => {
+test('vender una clase suelta exige poder mover dinero, además de anotar', () => {
   assert.equal(puedeVenderClaseSuelta('PROPIETARIO'), true);
   assert.equal(puedeVenderClaseSuelta('RECEPCION'), true);
   assert.equal(puedeVenderClaseSuelta('INSTRUCTOR'), false);
@@ -99,7 +99,7 @@ test('⚠️ un dueño por hecho: solo los tres dueños descuentan bono en servi
   const llamadas = [...ADMIN.matchAll(/consumirBonoServidor\(/g)]
     .map(m => m.index!)
     .filter(i => !ADMIN.slice(Math.max(0, i - 'function '.length), i).endsWith('function '));
-  assert.ok(llamadas.length >= 3, 'no se encuentran las llamadas de los dueños: revisa este guardián');
+  assert.ok(llamadas.length >= 3, 'no se encuentran las llamadas de los dueños: revisá este guardián');
   for (const i of llamadas) {
     const dentro = funcionQueContiene(ADMIN, i);
     assert.ok(duenos.has(dentro ?? ''),
@@ -133,9 +133,9 @@ test('⚠️ la ruta del mostrador saca el estudio de la sesión y comprueba el 
 // devolvía este mismo error SIEMPRE, porque `inicio <= now()` es verdad toda
 // la clase. El corte correcto es `fin`: sigue bloqueando la clase de ayer y
 // deja apuntar mientras la clase sigue en curso.
-test('⚠️ el mostrador NO puede apuntar a nadie a una clase que ya terminó', () => {
+test('⚠️ el mostrador NO puede anotar a nadie a una clase que ya terminó', () => {
   const i = ADMIN.indexOf('export async function crearReservaMostrador');
-  assert.ok(i > 0, 'no se encuentra crearReservaMostrador: revisa este guardián');
+  assert.ok(i > 0, 'no se encuentra crearReservaMostrador: revisá este guardián');
   // Solo el cuerpo de la función, hasta la llamada a la RPC: el guard tiene que
   // estar ANTES de reservar, no después.
   const hastaLaRpc = ADMIN.slice(i, ADMIN.indexOf("admin.rpc('reservar_plaza'", i));
@@ -176,12 +176,12 @@ test('⚠️ el guard de clase terminada del mostrador rechaza con 400, no con 5
 // pulsara el botón») y este efecto se había quedado fuera de él.
 test('⚠️ «Primera reserva» se otorga en trasReservaCreada, común a los tres caminos', () => {
   const i = ADMIN.indexOf('async function trasReservaCreada');
-  assert.ok(i > 0, 'no se encuentra trasReservaCreada: revisa este guardián');
+  assert.ok(i > 0, 'no se encuentra trasReservaCreada: revisá este guardián');
   const fin = ADMIN.indexOf('\nexport async function crearReservaPublica', i);
   const cuerpo = ADMIN.slice(i, fin > 0 ? fin : i + 20_000);
   assert.ok(
     cuerpo.includes('otorgarPrimeraReservaSiToca(admin, p.studioId, p.socioId)'),
-    'si esto no está aquí, el premio vuelve a depender de quién pulse el botón',
+    'si esto no está acá, el premio vuelve a depender de quién pulse el botón',
   );
 });
 
@@ -192,6 +192,6 @@ test('⚠️ y NO se otorga además desde crearReservaMostrador (sería el gemel
   const cuerpo = ADMIN.slice(i, fin > 0 ? fin : i + 20_000);
   assert.doesNotMatch(
     cuerpo, /await otorgarPrimeraReservaSiToca\(/,
-    'el mostrador ya pasa por trasReservaCreada; llamarlo aquí duplica la vía',
+    'el mostrador ya pasa por trasReservaCreada; llamarlo acá duplica la vía',
   );
 });

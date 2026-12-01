@@ -56,7 +56,7 @@ export default function TentiPagina() {
       <header>
         <h1 className="text-[22px] font-bold text-foreground">Tenti</h1>
         <p className="mt-1 max-w-2xl text-[13.5px] text-muted-foreground">
-          La mascota de Centra. Mueve los ojos hacia el cursor, parpadea sola, se aplasta si la tocas y se marea si insistes.
+          La mascota de Centra. Mové los ojos hacia el cursor, parpadea sola, se aplasta si la tocás y se marea si insistís.
           Así se comporta también en el panel, en todos sus sitios; abajo, las dos primeras veces de la propietaria.
         </p>
       </header>
@@ -148,12 +148,12 @@ function MaquetaBienvenida() {
   const tenti = useRef<TentiControl>(null);
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
-      <p className="text-[11.5px] font-semibold text-muted-foreground">Bienvenida · el logo · 104 px (64 px junto al botón en el móvil) · reposo</p>
+      <p className="text-[11.5px] font-semibold text-muted-foreground">Bienvenida · el logo · 104 px (64 px junto al botón en el celular) · reposo</p>
       <div className="mt-3 grid gap-4 rounded-xl bg-background p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,220px)]">
         <div>
-          <h3 className="text-[22px] font-bold leading-tight tracking-tight text-foreground">Ponle tu logo y ya es tuyo</h3>
+          <h3 className="text-[22px] font-bold leading-tight tracking-tight text-foreground">Ponele tu logo y ya es tuyo</h3>
           <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-            Es lo único que te pedimos ahora. Tu color y tus textos los cambias cuando quieras desde Configuración.
+            Es lo único que te pedimos ahora. Tu color y tus textos los cambiás cuando quieras desde Configuración.
           </p>
           <div className="mt-4 flex items-center gap-3">
             <span className="text-[13px] font-semibold text-muted-foreground">Saltar</span>
@@ -162,7 +162,7 @@ function MaquetaBienvenida() {
         </div>
         <div className="flex flex-col items-center gap-2.5">
           <div className="grid w-full place-items-center rounded-xl border border-dashed border-border bg-card px-3 py-6 text-[13px] font-semibold text-foreground">
-            Elige tu logo
+            Elegí tu logo
           </div>
           <div className="self-end" style={{ pointerEvents: 'none' }}>
             <Tenti ref={tenti} estado="reposo" tamano={104} />
@@ -200,7 +200,7 @@ function MaquetaListo() {
             </div>
             <h3 className="text-[17px] font-bold leading-tight tracking-tight text-foreground">Tu estudio ya puede recibir reservas</h3>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
-              Has dejado <strong className="text-foreground">1 clase</strong> programada. Tu app está abierta: cualquiera con este enlace puede entrar con su email y reservar.
+              Dejaste <strong className="text-foreground">1 clase</strong> programada. Tu app está abierta: cualquiera con este enlace puede entrar con su email y reservar.
             </p>
           </div>
         ))}

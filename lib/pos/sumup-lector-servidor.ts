@@ -30,7 +30,7 @@ export function sumupDisponible(studioId: string, env: NodeJS.ProcessEnv = proce
 }
 
 export const MENSAJE_COBRO_SUMUP_EN_MARCHA =
-  'Hay un cobro en marcha con el datáfono de SumUp. Espera a que termine (o cancélalo en la Caja) y vuelve a intentarlo.';
+  'Hay un cobro en marcha con el datáfono de SumUp. Esperá a que termine (o cancelalo en la Caja) y volvé a intentarlo.';
 
 /**
  * ¿Cuántos cobros de SumUp hay EN VUELO en el estudio (ventas sin cerrar y recibos
@@ -110,7 +110,7 @@ export async function conectarLectorSumup(
   const k = await cliente(studioId);
   if (!k.ok) {
     return k.motivo === 'no-disponible'
-      ? { ok: false, status: 503, error: 'SumUp no responde ahora mismo. Inténtalo en un momento.' }
+      ? { ok: false, status: 503, error: 'SumUp no responde ahora mismo. Intentalo en un momento.' }
       : { ok: false, status: 409, error: k.motivo === 'reconectar' ? MENSAJE_RECONECTAR : 'Primero hay que conectar la cuenta de SumUp del estudio.', falta: 'cuenta' };
   }
   const nombre = normalizarEtiqueta(p.nombre);
@@ -123,7 +123,7 @@ export async function conectarLectorSumup(
     if (err instanceof ErrorSumup && err.status >= 400 && err.status < 500) {
       return { ok: false, status: 400, error: MENSAJE_CODIGO_SUMUP_NO_VALE, falta: 'codigo' };
     }
-    return { ok: false, status: 502, error: 'No se ha podido conectar con SumUp. Inténtalo otra vez en un momento.' };
+    return { ok: false, status: 502, error: 'No se ha podido conectar con SumUp. Intentalo otra vez en un momento.' };
   }
   if (lector.estado === 'expired') return { ok: false, status: 400, error: MENSAJE_CODIGO_SUMUP_NO_VALE, falta: 'codigo' };
 
@@ -135,7 +135,7 @@ export async function conectarLectorSumup(
     // reintento no choque con un lector a medias.
     await k.c.borrarLector(k.mc, lector.id).catch(() => {});
     console.error('[sumup:guardar-lector]', error.message);
-    return { ok: false, status: 500, error: 'No se ha podido guardar el datáfono. Vuelve a pulsar Conectar en el Solo y escribe el código nuevo.' };
+    return { ok: false, status: 500, error: 'No se ha podido guardar el datáfono. Volvé a tocar Conectar en el Solo y escribí el código nuevo.' };
   }
   if (p.anterior && p.anterior !== lector.id) {
     await k.c.borrarLector(k.mc, p.anterior).catch(err => console.error('[sumup:baja-anterior]', err instanceof Error ? err.message : err));
@@ -153,7 +153,7 @@ export async function renombrarLectorSumup(
   } catch (err) {
     console.error('[sumup:renombrar]', err instanceof Error ? err.message : err);
     if (err instanceof ErrorSumup && err.status === 404) return { ok: false, status: 404, error: 'Ese datáfono ya no está conectado.' };
-    return { ok: false, status: 502, error: 'No se ha podido cambiar el nombre. Inténtalo otra vez.' };
+    return { ok: false, status: 502, error: 'No se ha podido cambiar el nombre. Intentalo otra vez.' };
   }
 }
 
@@ -171,15 +171,15 @@ export async function desconectarLectorSumup(
       await k.c.borrarLector(k.mc, readerId);
     } catch (err) {
       console.error('[sumup:desconectar]', err instanceof Error ? err.message : err);
-      return { ok: false, status: 502, error: 'SumUp no ha respondido. Inténtalo otra vez en un momento.' };
+      return { ok: false, status: 502, error: 'SumUp no ha respondido. Intentalo otra vez en un momento.' };
     }
   } else if (k.motivo === 'no-disponible') {
-    return { ok: false, status: 503, error: 'SumUp no responde ahora mismo. Inténtalo en un momento.' };
+    return { ok: false, status: 503, error: 'SumUp no responde ahora mismo. Intentalo en un momento.' };
   }
   const { error } = await admin.from('studios')
     .update({ sumup_reader_id: null })
     .eq('id', studioId).eq('sumup_reader_id', readerId);
-  if (error) return { ok: false, status: 500, error: 'No se ha podido guardar. Inténtalo otra vez.' };
+  if (error) return { ok: false, status: 500, error: 'No se ha podido guardar. Intentalo otra vez.' };
   return { ok: true };
 }
 
@@ -191,17 +191,17 @@ export async function desconectarCuentaSumup(
   admin: SupabaseClient, studioId: string, readerId: string | null,
 ): Promise<{ ok: true } | { ok: false; status: number; error: string }> {
   const enVuelo = await cobrosSumupEnVuelo(admin, studioId);
-  if (enVuelo === null) return { ok: false, status: 503, error: 'No hemos podido comprobar los cobros en marcha. Inténtalo otra vez.' };
+  if (enVuelo === null) return { ok: false, status: 503, error: 'No hemos podido comprobar los cobros en marcha. Intentalo otra vez.' };
   if (enVuelo > 0) return { ok: false, status: 409, error: MENSAJE_COBRO_SUMUP_EN_MARCHA };
   if (readerId) {
     const r = await desconectarLectorSumup(admin, studioId, readerId);
     // Sin poder dar de baja el Solo, se olvida igual: sin cuenta no se le puede mandar nada.
     if (!r.ok) {
       const { error } = await admin.from('studios').update({ sumup_reader_id: null }).eq('id', studioId).eq('sumup_reader_id', readerId);
-      if (error) return { ok: false, status: 500, error: 'No se ha podido guardar. Inténtalo otra vez.' };
+      if (error) return { ok: false, status: 500, error: 'No se ha podido guardar. Intentalo otra vez.' };
     }
   }
   const borrada = await dbDeleteSumupCredenciales(studioId);
-  if (!borrada) return { ok: false, status: 500, error: 'No se ha podido desconectar la cuenta. Inténtalo otra vez.' };
+  if (!borrada) return { ok: false, status: 500, error: 'No se ha podido desconectar la cuenta. Intentalo otra vez.' };
   return { ok: true };
 }

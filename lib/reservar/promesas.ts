@@ -80,11 +80,11 @@ export function frasePlazoCancelacion(
   const max = Math.max(...horas);
   // Cero significa «sin plazo», no «cero horas»: si NINGUNA clase lo exige, no
   // hay nada que avisar.
-  if (max <= 0) return 'Cancela gratis cuando quieras.';
+  if (max <= 0) return 'Cancelá gratis cuando quieras.';
   const varia = new Set(horas).size > 1;
   return varia
-    ? `Cancela gratis hasta ${max} h antes, según la clase.`
-    : `Cancela gratis hasta ${max} h antes.`;
+    ? `Cancelá gratis hasta ${max} h antes, según la clase.`
+    : `Cancelá gratis hasta ${max} h antes.`;
 }
 
 /**
@@ -107,8 +107,8 @@ export function fraseAntelacionMinima(
   const varia = new Set(minutos).size > 1;
   const cuanto = enHorasOMinutos(max);
   return varia
-    ? `Reserva con al menos ${cuanto} de antelación, según la clase.`
-    : `Reserva con al menos ${cuanto} de antelación.`;
+    ? `Reservá con al menos ${cuanto} de antelación, según la clase.`
+    : `Reservá con al menos ${cuanto} de antelación.`;
 }
 
 /**

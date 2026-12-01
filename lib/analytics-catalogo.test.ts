@@ -103,9 +103,9 @@ test('1a · cada evento que emite el navegador está en EVENTOS_NAVEGADOR', () =
     });
   }
   assert.ok(vistos > 20, `La guardia solo ha visto ${vistos} eventos del navegador: se ha quedado ciega (¿cambió el nombre de capturarEvento()?).`);
-  assert.deepEqual(fuera, [], `Evento fuera del catálogo del navegador. Añádelo a lib/analytics-navegador.ts con sus props, o no lo emitas:\n${fuera.join('\n')}`);
+  assert.deepEqual(fuera, [], `Evento fuera del catálogo del navegador. Agregalo a lib/analytics-navegador.ts con sus props, o no lo emitas:\n${fuera.join('\n')}`);
   const sinMotivo = [...dinamicos].filter(f => !(f in NOMBRE_DINAMICO_PERMITIDO));
-  assert.deepEqual(sinMotivo, [], `Llamada con un nombre de evento que esta guardia no puede leer. Usa un literal, o añádela a NOMBRE_DINAMICO_PERMITIDO con su motivo:\n${sinMotivo.join('\n')}`);
+  assert.deepEqual(sinMotivo, [], `Llamada con un nombre de evento que esta guardia no puede leer. Usá un literal, o agregala a NOMBRE_DINAMICO_PERMITIDO con su motivo:\n${sinMotivo.join('\n')}`);
 });
 
 test('1b · cada evento que emite el servidor está en PROPS_PERMITIDAS', () => {
@@ -169,7 +169,7 @@ test('4 · nada de lo que ve el cliente importa la analítica del navegador', ()
     .map(rel);
   assert.deepEqual(fuera, [], `Analítica importada en una pantalla del cliente:\n${fuera.join('\n')}`);
   // Y que la lista no se haya quedado mirando carpetas que ya no existen.
-  assert.ok(ficheros(join(raiz, 'app/portal')).length > 0, 'app/portal no tiene ficheros: revisa DE_LA_ALUMNA');
+  assert.ok(ficheros(join(raiz, 'app/portal')).length > 0, 'app/portal no tiene archivos: revisá DE_LA_ALUMNA');
 });
 
 test('5 · lo que se aparca en /login está en el catálogo', () => {

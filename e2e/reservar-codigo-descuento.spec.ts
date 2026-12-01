@@ -35,7 +35,7 @@ async function hastaElPago(page: Page, respuesta: Record<string, unknown>, fixtu
   await page.getByPlaceholder('Nombre y apellido').fill('Persona Prueba');
   await page.getByPlaceholder('Email').fill('persona@example.com');
   await page.getByPlaceholder('Móvil').fill('+34 600 123 456');
-  await page.getByRole('button', { name: '¿Tienes un código promocional?' }).click();
+  await page.getByRole('button', { name: '¿Tenés un código promocional?' }).click();
   await page.getByPlaceholder('Código promocional').fill('VERANO');
   await page.getByRole('checkbox', { name: /política de privacidad/i }).check();
   await page.getByRole('button', { name: /Continuar al pago/ }).click();
@@ -51,14 +51,14 @@ test('con el código aplicado, el botón dice lo que cobra Stripe, no el precio 
 
 test('un código que el servidor no aplica: se dice por qué, y el botón pide el precio entero', async ({ page }) => {
   await hastaElPago(page, { importe: 18, descuento: 0, codigoAplicado: false, matricula: 0, total: 18, motivoCodigo: 'Ese código ya ha caducado' });
-  await expect(page.getByRole('status').filter({ hasText: 'Ese código ya ha caducado. Pagas el precio normal.' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('status').filter({ hasText: 'Ese código ya ha caducado. Pagás el precio normal.' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('button', { name: 'Pagar 18 € y reservar' })).toBeVisible();
 });
 
 test('un servidor que no manda el total: el botón sigue con el precio del plan (como antes)', async ({ page }) => {
   await hastaElPago(page, {});
   await expect(page.getByRole('button', { name: 'Pagar 18 € y reservar' })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByRole('status').filter({ hasText: 'Pagas el precio normal' })).toHaveCount(0);
+  await expect(page.getByRole('status').filter({ hasText: 'Pagás el precio normal' })).toHaveCount(0);
 });
 
 // ── La pestaña de planes (el widget «Planes y precios») ─────────────────────
@@ -91,13 +91,13 @@ test('planes: un código caducado se dice ANTES de ir a Stripe, y no se sale a p
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ url: 'https://checkout.stripe.com/c/pay/e2e' }) });
   });
 
-  await page.getByRole('button', { name: '¿Tienes un código de descuento?' }).click();
+  await page.getByRole('button', { name: '¿Tenés un código de descuento?' }).click();
   await page.getByPlaceholder('Código de descuento').fill('VERANO');
   await page.getByRole('button', { name: 'Contratar' }).first().click();
 
   await expect.poll(() => comprobaciones.length, { timeout: 15_000 }).toBeGreaterThan(0);
   expect(comprobaciones[0]).toMatchObject({ studioId: STUDIO_ID, codigo: 'VERANO' });
-  await expect(page.getByText('Ese código ya ha caducado. Bórralo para pagar sin descuento o prueba otro.')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Ese código ya ha caducado. Borralo para pagar sin descuento o probá otro.')).toBeVisible({ timeout: 15_000 });
   expect(checkouts).toBe(0);
 });
 
@@ -112,7 +112,7 @@ test('planes: con un código válido se va a pagar como siempre', async ({ page 
     return r.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'Stripe de prueba' }) });
   });
 
-  await page.getByRole('button', { name: '¿Tienes un código de descuento?' }).click();
+  await page.getByRole('button', { name: '¿Tenés un código de descuento?' }).click();
   await page.getByPlaceholder('Código de descuento').fill('VERANO');
   await page.getByRole('button', { name: 'Contratar' }).first().click();
 
@@ -133,7 +133,7 @@ test('planes: si el código no se puede comprobar (límite, servidor caído), se
     return r.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'Stripe de prueba' }) });
   });
 
-  await page.getByRole('button', { name: '¿Tienes un código de descuento?' }).click();
+  await page.getByRole('button', { name: '¿Tenés un código de descuento?' }).click();
   await page.getByPlaceholder('Código de descuento').fill('VERANO');
   await page.getByRole('button', { name: 'Contratar' }).first().click();
 
@@ -164,14 +164,14 @@ test('con matrícula, el «Total a pagar» de tus datos la suma, y un código v�
   await expect(page.getByTestId('linea-matricula')).toContainText('Matrícula de alta');
   await expect(page.getByTestId('linea-matricula')).toContainText('+20 €');
   await expect(page.getByTestId('total-a-pagar')).toHaveText('38 €');
-  await expect(page.getByText('Se cobra si aún no has tenido un bono o una cuota en este estudio')).toBeVisible();
+  await expect(page.getByText('Se cobra si aún no tuviste un bono o una cuota en este estudio')).toBeVisible();
 
   let validaciones = 0;
   await page.route('**/api/public/validar-codigo-descuento', (r) => {
     validaciones++;
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, descuento: 3 }) });
   });
-  await page.getByRole('button', { name: '¿Tienes un código promocional?' }).click();
+  await page.getByRole('button', { name: '¿Tenés un código promocional?' }).click();
   await page.getByPlaceholder('Código promocional').fill('VERANO');
   await expect.poll(() => validaciones, { timeout: 15_000 }).toBeGreaterThan(0);
   // 18 − 3 + 20: el descuento sale del precio, la matrícula se suma entera.
@@ -184,7 +184,7 @@ test('sin matrícula, el paso de datos se queda como estaba', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Tus datos' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('total-a-pagar')).toHaveText('18 €');
   await expect(page.getByTestId('linea-matricula')).toHaveCount(0);
-  await expect(page.getByText('Se cobra si aún no has tenido un bono o una cuota')).toHaveCount(0);
+  await expect(page.getByText('Se cobra si aún no tuviste un bono o una cuota')).toHaveCount(0);
 });
 
 // ── El botón de pago, con matrícula: dice lo que cobra el PaymentIntent (condición del fundador) ──

@@ -63,22 +63,22 @@ const PANTALLAS_RETIRADAS = ['clase', 'publicada'];
  */
 export const PRIMEROS_PASOS_DEL_ALTA: readonly { titulo: string; que: string; cuanto: string }[] = [
   {
-    titulo: 'Crea tu primera clase',
+    titulo: 'Creá tu primera clase',
     que: 'Qué clase es, cuándo, quién la da, en qué sala y cuántas caben, y su precio. En un solo formulario, y se crea todo a la vez.',
     cuanto: '≈ 5 min',
   },
   {
-    titulo: 'Comparte el enlace de tu app',
+    titulo: 'Compartí el enlace de tu app',
     que: 'Por WhatsApp, en Instagram o con el QR en recepción. Con eso ya te pueden reservar.',
     cuanto: '≈ 2 min',
   },
   {
-    titulo: 'Trae a tus clientes',
-    que: 'Impórtalas de tu programa o de tu Excel, o añádelas una a una.',
+    titulo: 'Traé a tus clientes',
+    que: 'Importalas de tu programa o de tu Excel, o agregalas una a una.',
     cuanto: '≈ 3 min',
   },
   {
-    titulo: 'Recibe tu primera reserva',
+    titulo: 'Recibí tu primera reserva',
     que: 'Se marca sola cuando un cliente reserve desde tu app.',
     cuanto: 'sola',
   },
@@ -245,8 +245,8 @@ export function queExportar(programa: string): string {
   const reconocido = (PROGRAMAS_RECONOCIDOS as readonly string[]).includes(programa);
   const nombre = programa === OTRO_SOFTWARE ? 'tu programa' : PROGRAMAS.find(p => p.valor === programa)?.etiqueta ?? 'tu programa';
   return reconocido
-    ? `Busca en ${nombre} la opción de exportar tus clientes a CSV o Excel (y, si la tiene, sus bonos y cuotas). Sus columnas las reconocemos solas.`
-    : `Busca en ${nombre} la opción de exportar tus clientes a CSV o Excel. Si alguna columna no la reconocemos, eliges tú qué es cada una antes de importar nada.`;
+    ? `Buscá en ${nombre} la opción de exportar tus clientes a CSV o Excel (y, si la tiene, sus bonos y cuotas). Sus columnas las reconocemos solas.`
+    : `Buscá en ${nombre} la opción de exportar tus clientes a CSV o Excel. Si alguna columna no la reconocemos, elegís vos qué es cada una antes de importar nada.`;
 }
 
 /** «Momence, Eversports y Mindbody», para la frase de la tarjeta. */

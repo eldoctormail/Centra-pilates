@@ -48,7 +48,7 @@ export function ConfirmarReservaForm({
     return (
       <Pantalla icono={CheckCircle2} tono="exito" titulo="¡Confirmado!">
         <p className="mt-2 text-sm text-slate-500">
-          {estudioNombre ? `${estudioNombre} ya sabe` : 'Ya sabemos'} que vienes a <span className="font-medium text-slate-700">{claseNombre}</span>
+          {estudioNombre ? `${estudioNombre} ya sabe` : 'Ya sabemos'} que venís a <span className="font-medium text-slate-700">{claseNombre}</span>
           {cuando ? ` (${cuando})` : ''}. Nos vemos allí.
         </p>
       </Pantalla>
@@ -59,7 +59,7 @@ export function ConfirmarReservaForm({
     return (
       <Pantalla icono={CalendarX} titulo="Tu lugar ya se liberó">
         <p className="mt-2 text-sm text-slate-500">
-          No llegamos a tiempo con tu confirmación y ya se la ofrecimos a otra persona. Si quieres, reserva otra clase desde el portal de tu estudio.
+          No llegamos a tiempo con tu confirmación y ya se la ofrecimos a otra persona. Si querés, reserva otra clase desde el portal de tu estudio.
         </p>
       </Pantalla>
     );
@@ -72,7 +72,7 @@ export function ConfirmarReservaForm({
           <h1 className="text-lg font-semibold text-slate-900">
             {socioNombre ? `Hola, ${socioNombre}` : 'Hola'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">¿Sigues viniendo a tu clase?</p>
+          <p className="mt-1 text-sm text-slate-500">¿Seguís viniendo a tu clase?</p>
 
           <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <p className="text-base font-semibold text-slate-900">{claseNombre}</p>
@@ -87,10 +87,10 @@ export function ConfirmarReservaForm({
             {estado === 'enviando' ? 'Confirmando…' : 'Sí, voy a venir'}
           </button>
           {estado === 'error' && (
-            <p className="mt-2 text-sm text-destructive">{motivoError ?? 'No se pudo confirmar. Revisa tu conexión e inténtalo otra vez.'}</p>
+            <p className="mt-2 text-sm text-destructive">{motivoError ?? 'No se pudo confirmar. Revisá tu conexión e intentalo otra vez.'}</p>
           )}
           <p className="mt-3 text-xs text-slate-400">
-            Si no confirmas, liberaremos tu lugar para que otra persona pueda venir.
+            Si no confirmás, liberaremos tu lugar para que otra persona pueda venir.
           </p>
         </div>
       </div>

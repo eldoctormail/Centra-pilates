@@ -48,5 +48,5 @@ test('ninguna migración posterior a la revocación le devuelve DELETE a authent
 
   assert.deepEqual(reintroducciones, [],
     'Una migración posterior concede DELETE/ALL sobre instructores a authenticated otra vez — ' +
-    'revísala: la app da de baja con `activo = false` vía service_role, nunca con DELETE directo.');
+    'revisala: la app da de baja con `activo = false` vía service_role, nunca con DELETE directo.');
 });

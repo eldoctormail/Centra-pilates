@@ -232,7 +232,7 @@ export function avisoNif(guardado: string | null): Pick<AvisoConfiguracion, 'tex
   if (!nifEmisorValido(nif)) return { texto: `Tu ${id} no es válido: tus cobros se quedan sin factura`, etiqueta: `${id} no válido`, tono: 'problema' };
   // Con formato de NIF pero la letra o el dígito de control no cuadran: la
   // factura sale, con un NIF que Hacienda no reconoce.
-  if (!nifValido(nif)) return { texto: `Revisa tu ${id}: la letra o el dígito de control no cuadran`, etiqueta: `Revisa el ${id}`, tono: 'pendiente' };
+  if (!nifValido(nif)) return { texto: `Revisá tu ${id}: la letra o el dígito de control no cuadran`, etiqueta: `Revisá el ${id}`, tono: 'pendiente' };
   return null;
 }
 
@@ -275,7 +275,7 @@ export function avisosDeConfiguracion(d: DatosConfiguracion): AvisoConfiguracion
     && avisoVentaOnline({ stripeAccountId: s.stripeAccountId, reservaExigirPlan: s.reservaExigirPlan, numPlanesActivos: d.numPlanesActivos })) {
     avisos.push({
       id: 'venta-online',
-      texto: 'Un cliente nuevo no puede comprar online el bono que pides para reservar',
+      texto: 'Un cliente nuevo no puede comprar online el bono que pedís para reservar',
       etiqueta: 'Sin venta online',
       tono: 'pendiente',
       ...en(d.stripeDisponible ? 'integracion-stripe' : 'reservar'),
@@ -619,7 +619,7 @@ export function resumenHorarioSemana(dias: readonly DiaHorario[] | undefined): s
     .join(' · ');
   if (texto.length <= MAX_RESUMEN) return texto;
   const abiertos = tramos.filter(t => t.franja !== 'cerrado').reduce((n, t) => n + t.hasta - t.desde + 1, 0);
-  return `Abre ${contar(abiertos, 'día', 'días')} a la semana`;
+  return `Abrí ${contar(abiertos, 'día', 'días')} a la semana`;
 }
 
 const MES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -694,7 +694,7 @@ export function resumenDatosFiscales(s: Partial<Pick<Studio, 'razonSocial' | 'ni
   }
   if (aviso) {
     return {
-      valor: aviso.tono === 'pendiente' ? 'Revisa el NIF: tus facturas salen con uno que Hacienda no reconoce' : aviso.texto,
+      valor: aviso.tono === 'pendiente' ? 'Revisá el NIF: tus facturas salen con uno que Hacienda no reconoce' : aviso.texto,
       estado: { tono: aviso.tono, etiqueta: aviso.etiqueta },
     };
   }
@@ -725,7 +725,7 @@ export function resumenStripe(e: {
     const valor = e.bizum === 'active' ? 'Tarjeta y Bizum' : e.bizum ? 'Tarjeta · Bizum sin activar' : 'Cuenta de Stripe conectada';
     return { valor, estado: { tono: 'activo', etiqueta: 'Conectado' } };
   }
-  if (e.disponible) return { valor: 'Conéctalo para cobrar con tarjeta', estado: { tono: 'neutro', etiqueta: 'Sin conectar' } };
+  if (e.disponible) return { valor: 'Conectalo para cobrar con tarjeta', estado: { tono: 'neutro', etiqueta: 'Sin conectar' } };
   return { valor: 'Lo estamos terminando de conectar por nuestro lado', estado: { tono: 'neutro', etiqueta: 'No disponible todavía' } };
 }
 
@@ -751,8 +751,8 @@ export function resumenDatafono(e: {
   if (e.lector === null || (e.lector === undefined && e.emparejado === false)) {
     return {
       valor: e.emparejado
-        ? `Ya no está en tu cuenta de ${deSumup ? 'SumUp' : 'Stripe'}: vuelve a conectarlo`
-        : 'Conéctalo para cobrar con tarjeta en la Caja',
+        ? `Ya no está en tu cuenta de ${deSumup ? 'SumUp' : 'Stripe'}: volvé a conectarlo`
+        : 'Conectalo para cobrar con tarjeta en la Caja',
       estado: { tono: 'neutro', etiqueta: 'Sin conectar' },
     };
   }
@@ -793,7 +793,7 @@ export function resumenFacturacion(s: Partial<Pick<Studio, 'modoFacturacion' | '
 
 export function resumenDevoluciones(s: Partial<Pick<Studio, 'reembolsosActivos' | 'reembolsoPlazoDias' | 'reembolsoSoloSinUsar'>>): string | null {
   if (s.reembolsosActivos === undefined) return null;
-  if (!s.reembolsosActivos) return FUNCIONES_DE_ESPANA ? 'Apagadas: devuelves desde Stripe' : 'Apagadas: devuelves desde Mercado Pago';
+  if (!s.reembolsosActivos) return FUNCIONES_DE_ESPANA ? 'Apagadas: devolvés desde Stripe' : 'Apagadas: devolvés desde Mercado Pago';
   // Los mismos valores por defecto que lee el servidor (app/api/reembolsos).
   const plazo = s.reembolsoPlazoDias ?? 14;
   return unir([
@@ -855,7 +855,7 @@ export function resumenContrato(e: {
 /** El modo de «Compra desde tu enlace». */
 export function resumenCompraPublica(modo: Studio['compraPublicaModo'] | undefined): string | null {
   if (modo === 'EXIGIR_REGISTRO') return 'Se registra antes de pagar';
-  if (modo === 'CREAR_FICHA') return 'Paga sin registrarse antes';
+  if (modo === 'CREAR_FICHA') return 'Pagá sin registrarse antes';
   return null;
 }
 
@@ -928,7 +928,7 @@ export function resumenRegla(
         r.reservaMaxSimultaneas ? `máx. ${r.reservaMaxSimultaneas} a la vez` : null,
         r.reservaMaxPorDia ? `máx. ${r.reservaMaxPorDia} al día` : null,
         // Aprobar a mano cambia más la vida de la alumna que pedir bono: va antes.
-        r.requiereAprobacion ? 'la apruebas tú' : null,
+        r.requiereAprobacion ? 'la aprobás vos' : null,
         !r.reservaExigirPlan ? 'sin plan ni bono' : e.nadaALaVenta ? 'sin plan ni bono hasta que vendas uno' : 'con plan o bono',
         r.bloquearReservaImpago ? 'no con un pago fallido' : null,
       ]);
@@ -982,7 +982,7 @@ export function resumenRegla(
         euros(importe),
         conOtroCargo,
         r.penalizacionUmbralFaltas > 1 ? `desde la falta ${r.penalizacionUmbralFaltas}` : null,
-        r.penalizacionCobroAutomatico ? 'se cobra solo' : 'lo apruebas tú',
+        r.penalizacionCobroAutomatico ? 'se cobra solo' : 'lo aprobás vos',
         tarde && falta ? null : tarde ? 'solo si cancela tarde' : falta ? 'solo si no viene' : 'sin aplicar a nada',
       ]);
     }
@@ -1029,9 +1029,9 @@ export function resumenWhatsapp(s: SaludIntegracion): ResumenFila {
       // En Argentina funciona sin conectar (WHATSAPP_CON_ENLACE): los botones de WhatsApp abren el de la propietaria.
       return WHATSAPP_CON_ENLACE
         ? { valor: 'Los botones de WhatsApp del panel abren tu WhatsApp con el mensaje ya escrito', estado: { tono: 'activo', etiqueta: 'Con tu WhatsApp' } }
-        : { valor: 'Conéctalo para mandar recordatorios por WhatsApp', estado: { tono: 'neutro', etiqueta: 'Sin conectar' } };
+        : { valor: 'Conectalo para mandar recordatorios por WhatsApp', estado: { tono: 'neutro', etiqueta: 'Sin conectar' } };
     case 'SIN_PROBAR':
-      return { valor: 'Guardado, pero aún sin usar: pruébalo', estado: { tono: 'pendiente', etiqueta: 'Sin probar' } };
+      return { valor: 'Guardado, pero aún sin usar: probalo', estado: { tono: 'pendiente', etiqueta: 'Sin probar' } };
     case 'FUNCIONA':
       return { valor: `Funciona · última vez el ${cuando(s.desde)}`, estado: { tono: 'activo', etiqueta: 'Conectado' } };
     case 'FALLANDO':
@@ -1046,7 +1046,7 @@ export function resumenWhatsapp(s: SaludIntegracion): ResumenFila {
 export function resumenGmail(e: { email: string | null | undefined }): ResumenFila {
   const email = limpio(e.email);
   if (!email) return NADA;
-  return { valor: `${email} · ya no se usa: desconéctalo`, estado: { tono: 'pendiente', etiqueta: 'Sin uso' } };
+  return { valor: `${email} · ya no se usa: desconectalo`, estado: { tono: 'pendiente', etiqueta: 'Sin uso' } };
 }
 
 const EMAIL_VALIDO = /^[^@\s]+@[^@\s.]+\.[^@\s]+$/;
@@ -1099,25 +1099,25 @@ export function resumenPlan(e: EstadoPlanResumible | null | undefined): ResumenS
         // los días que quedan, que es justo lo que importa.
         valor: unir([nombre ? `${nombre} en prueba` : 'en prueba', quedan]),
         // Solo el último día: antes la píldora de la barra ya lo cuenta sin alarmar.
-        estado: fase === 'ULTIMO_DIA' ? { tono: 'pendiente', etiqueta: 'Elige tu plan' } : null,
+        estado: fase === 'ULTIMO_DIA' ? { tono: 'pendiente', etiqueta: 'Elegí tu plan' } : null,
       };
     }
     case 'EXPIRADA':
-      return { valor: 'Prueba terminada', estado: { tono: 'problema', etiqueta: 'Elige un plan' } };
+      return { valor: 'Prueba terminada', estado: { tono: 'problema', etiqueta: 'Elegí un plan' } };
     case 'SUSCRITO': {
       if (!nombre) return nada;
       if (e.subscriptionStatus === 'active') return { valor: `Plan ${nombre} · activo`, estado: null };
       if (e.subscriptionStatus === 'trialing') return { valor: `Plan ${nombre} · en prueba`, estado: null };
       // Stripe no pudo cobrar la cuota y lo está reintentando.
       if (e.subscriptionStatus === 'past_due') {
-        return { valor: `Plan ${nombre} · falló el último cobro`, estado: { tono: 'problema', etiqueta: 'Revisa el pago' } };
+        return { valor: `Plan ${nombre} · falló el último cobro`, estado: { tono: 'problema', etiqueta: 'Revisá el pago' } };
       }
       return nada;
     }
     case 'SIN_PRUEBA':
       // Founding Studio gratis (plan-gratis.ts): sin prueba que contar.
       if (e.subscriptionStatus === 'gratis') return { valor: 'Founding Studio · gratis', estado: null };
-      if (e.subscriptionStatus === 'gratis_cerrado') return { valor: 'Founding Studio · tu estudio ha crecido', estado: { tono: 'problema', etiqueta: 'Elige Estudio' } };
+      if (e.subscriptionStatus === 'gratis_cerrado') return { valor: 'Founding Studio · tu estudio ha crecido', estado: { tono: 'problema', etiqueta: 'Elegí Estudio' } };
       return nada;
   }
 }
@@ -1155,7 +1155,7 @@ export function resumenConexion(e: {
   if (conectada) {
     const ultima = salud.estado === 'FUNCIONA' ? `última vez el ${cuando(salud.desde)}` : null;
     if (cuenta) return { valor: ultima ? `${cuenta} · ${ultima}` : cuenta, estado: { tono: 'activo', etiqueta: 'Conectado' } };
-    if (salud.estado === 'SIN_PROBAR') return { valor: 'Guardado, pero aún sin usar: pruébalo', estado: { tono: 'pendiente', etiqueta: 'Sin probar' } };
+    if (salud.estado === 'SIN_PROBAR') return { valor: 'Guardado, pero aún sin usar: probalo', estado: { tono: 'pendiente', etiqueta: 'Sin probar' } };
     return { valor: `Funciona · ${ultima}`, estado: { tono: 'activo', etiqueta: 'Conectado' } };
   }
   if (e.disponible) return { valor: e.paraQue, estado: { tono: 'neutro', etiqueta: 'Sin conectar' } };
@@ -1179,9 +1179,9 @@ export function resumenPlataformaVenta(p: {
   if (p.activa && p.conectada && p.ventaCortada) {
     return { valor: `Sin publicar · ${porQueSinVentaExterna(p.ventaCortada)}`, estado: { tono: 'problema', etiqueta: 'En pausa' } };
   }
-  const uso = !p.activa ? 'No vendo aquí'
-    : p.conectada ? 'Vendo aquí · el horario y las reservas van solos'
-    : 'Vendo aquí · apunto yo las reservas';
+  const uso = !p.activa ? 'No vendo acá'
+    : p.conectada ? 'Vendo acá · el horario y las reservas van solos'
+    : 'Vendo acá · apunto yo las reservas';
   if (p.activa && p.conectada) return { valor: uso, estado: { tono: 'activo', etiqueta: 'Conectado' } };
   if (p.conexionDisponible) return { valor: uso, estado: { tono: 'neutro', etiqueta: 'Sin conectar' } };
   if (p.proximamente && !p.activa) return { valor: uso, estado: { tono: 'neutro', etiqueta: 'Próximamente' } };
@@ -1375,8 +1375,8 @@ export function resumenTarifas(
 }
 
 const MODO_SUSTITUCIONES: Record<string, { nombre: string; valor: string }> = {
-  manual: { nombre: 'Manual', valor: 'Manual: tú das cada paso' },
-  asistido: { nombre: 'Asistido', valor: 'Asistido: tú apruebas con un toque' },
+  manual: { nombre: 'Manual', valor: 'Manual: vos das cada paso' },
+  asistido: { nombre: 'Asistido', valor: 'Asistido: vos aprobás con un toque' },
   autonomo: { nombre: 'Autónomo', valor: 'Autónomo: cubre las bajas y te lo cuenta' },
   vacaciones: { nombre: 'Vacaciones', valor: 'Vacaciones: lo resuelve sin molestarte' },
 };

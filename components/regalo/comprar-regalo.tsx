@@ -171,12 +171,12 @@ export function ComprarRegalo({ slug }: { slug: string }) {
   if (info) {
     if (libreActivo && info.permiteImporteLibre && !info.importesEur.includes(Number(libre))
       && (Number(libre) < info.importeMinEur || Number(libre) > info.importeMaxEur)) {
-      errores.libre = `Elige un importe entre ${conMoneda(info.importeMinEur)} y ${conMoneda(info.importeMaxEur)}.`;
+      errores.libre = `Elegí un importe entre ${conMoneda(info.importeMinEur)} y ${conMoneda(info.importeMaxEur)}.`;
     }
-    if (!f.destinatarioNombre.trim()) errores.destinatarioNombre = 'Escribe el nombre de quien recibe el regalo.';
-    if (!EMAIL_VALIDO.test(f.destinatarioEmail.trim())) errores.destinatarioEmail = 'Escribe un email válido para enviarle el regalo.';
-    if (!f.compradorNombre.trim()) errores.compradorNombre = 'Escribe tu nombre.';
-    if (!EMAIL_VALIDO.test(f.compradorEmail.trim())) errores.compradorEmail = 'Escribe tu email para enviarte el justificante.';
+    if (!f.destinatarioNombre.trim()) errores.destinatarioNombre = 'Escribí el nombre de quien recibe el regalo.';
+    if (!EMAIL_VALIDO.test(f.destinatarioEmail.trim())) errores.destinatarioEmail = 'Escribí un email válido para enviarle el regalo.';
+    if (!f.compradorNombre.trim()) errores.compradorNombre = 'Escribí tu nombre.';
+    if (!EMAIL_VALIDO.test(f.compradorEmail.trim())) errores.compradorEmail = 'Escribí tu email para enviarte el justificante.';
   }
   const verError = (c: Campo) => ((intentado || tocados[c]) ? errores[c] : undefined);
   const tocar = (c: Campo) => () => setTocados(t => ({ ...t, [c]: true }));
@@ -190,7 +190,7 @@ export function ComprarRegalo({ slug }: { slug: string }) {
     setIntentado(true); setError(null);
     const primero = (['libre', 'destinatarioNombre', 'destinatarioEmail', 'compradorNombre', 'compradorEmail'] as Campo[]).find(c => errores[c]);
     if (primero || !importeFinal) {
-      if (!importeFinal) { setVerLibre(true); setError('Elige un importe para el regalo.'); return; }
+      if (!importeFinal) { setVerLibre(true); setError('Elegí un importe para el regalo.'); return; }
       document.getElementById(ID_CAMPO[primero!])?.focus();
       return;
     }
@@ -205,9 +205,9 @@ export function ComprarRegalo({ slug }: { slug: string }) {
         body: JSON.stringify({ slug, importeEur: importeFinal, ...f, captchaToken: token, [CAMPO_TRAMPA]: trampa }),
       });
       const j = (await r.json().catch(() => ({}))) as { url?: string | null; error?: string };
-      if (!r.ok || !j.url) { setError(j.error ?? 'No hemos podido abrir el pago. Inténtalo de nuevo.'); return; }
+      if (!r.ok || !j.url) { setError(j.error ?? 'No hemos podido abrir el pago. Intentalo de nuevo.'); return; }
       window.location.assign(j.url);
-    } catch { setError('No hemos podido abrir el pago. Revisa tu conexión e inténtalo de nuevo.'); }
+    } catch { setError('No hemos podido abrir el pago. Revisá tu conexión e intentalo de nuevo.'); }
     finally { setEnviando(false); }
   }
 
@@ -232,15 +232,15 @@ export function ComprarRegalo({ slug }: { slug: string }) {
         {estado === 'comprobando' && <p style={{ fontSize: 17, fontWeight: 700, margin: 0 }}>Estamos comprobando tu pago…</p>}
         {estado === 'pagado' && (<>
           <h1 className="rg-h1">¡Regalo enviado!</h1>
-          <p className="rg-lead">Hemos enviado la tarjeta{vuelta.para ? ` a ${vuelta.para}` : ''} por correo, y a ti te hemos mandado el justificante.</p>
+          <p className="rg-lead">Hemos enviado la tarjeta{vuelta.para ? ` a ${vuelta.para}` : ''} por correo, y a vos te hemos mandado el justificante.</p>
         </>)}
         {estado === 'pendiente' && (<>
           <h1 className="rg-h1">Tu pago está en camino</h1>
-          <p className="rg-lead">Todavía no nos ha llegado la confirmación. No vuelvas a pagar: en unos minutos recibirás el correo. Si no llega, escribe al estudio.</p>
+          <p className="rg-lead">Todavía no nos ha llegado la confirmación. No vuelvas a pagar: en unos minutos recibirás el correo. Si no llega, escribí al estudio.</p>
         </>)}
         {estado === 'revisar' && (<>
           <h1 className="rg-h1">Revisaremos tu regalo</h1>
-          <p className="rg-lead">Tu pago se ha recibido pero hay que revisar la tarjeta a mano. Escribe al estudio y lo resolverá.</p>
+          <p className="rg-lead">Tu pago se ha recibido pero hay que revisar la tarjeta a mano. Escribí al estudio y lo resolverá.</p>
         </>)}
         <p style={{ marginTop: 22 }}>{volver}</p>
       </div>, true);
@@ -250,7 +250,7 @@ export function ComprarRegalo({ slug }: { slug: string }) {
     return envoltorio(
       <div className="rg-centro">
         <div className="rg-sello" data-t="aviso" aria-hidden><AlertCircle size={28} /></div>
-        <p role="alert" className="rg-lead" style={{ color: 'var(--portal-ink)', fontWeight: 700 }}>No hemos podido cargar esta página. Inténtalo de nuevo en un rato.</p>
+        <p role="alert" className="rg-lead" style={{ color: 'var(--portal-ink)', fontWeight: 700 }}>No hemos podido cargar esta página. Intentalo de nuevo en un rato.</p>
         <button type="button" className="rg-reintento" onClick={cargarInfo}>Reintentar</button>
       </div>);
   }
@@ -271,7 +271,7 @@ export function ComprarRegalo({ slug }: { slug: string }) {
       <div className="rg-centro">
         <div className="rg-sello" data-t="aviso" aria-hidden><Gift size={28} /></div>
         <h1 className="rg-h1">Tarjeta regalo</h1>
-        <p className="rg-lead">{info.nombreEstudio} no vende tarjetas regalo por internet por ahora. Pregúntales en el estudio.</p>
+        <p className="rg-lead">{info.nombreEstudio} no vende tarjetas regalo por internet por ahora. Preguntales en el estudio.</p>
         <p style={{ marginTop: 22 }}>{volver}</p>
       </div>);
   }
@@ -319,7 +319,7 @@ export function ComprarRegalo({ slug }: { slug: string }) {
             </div>
           </div>
           <div className="rg-nota">
-            <q className={mensaje ? '' : 'rg-vacio'}>{mensaje || 'Tu mensaje aparecerá aquí.'}</q>
+            <q className={mensaje ? '' : 'rg-vacio'}>{mensaje || 'Tu mensaje aparecerá acá.'}</q>
             <small>{de ? `— ${de}` : '— Tu nombre'}</small>
           </div>
         </div>
@@ -393,7 +393,7 @@ export function ComprarRegalo({ slug }: { slug: string }) {
               ? <><Loader2 size={18} className="rg-giro" aria-hidden />Un momento…</>
               : <><Lock size={17} aria-hidden />{`Pagar ${montoValido ? formatearEuros(importeFinal!) : ''}`}</>}
           </button>
-          <p className="rg-seguro"><MailCheck size={14} aria-hidden />Pagas en la página segura de {pasarelaEsMercadoPago() ? 'Mercado Pago' : 'Stripe'}. No necesitas cuenta.</p>
+          <p className="rg-seguro"><MailCheck size={14} aria-hidden />Pagás en la página segura de {pasarelaEsMercadoPago() ? 'Mercado Pago' : 'Stripe'}. No necesitás cuenta.</p>
         </div>
         <p className="rg-legal">
           {info.terminos ?? 'El saldo no se canjea por dinero. Tras la fecha de caducidad la tarjeta deja de poder usarse.'}

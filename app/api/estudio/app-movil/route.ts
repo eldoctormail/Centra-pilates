@@ -75,7 +75,7 @@ async function contexto(req: NextRequest) {
   if (!sesion) return { error: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) };
   if (!pedirAppEncendido(sesion.studioId)) return { error: NextResponse.json({ error: 'No disponible' }, { status: 404 }) };
   if (req.nextUrl.searchParams.get('estudio') !== sesion.studioId) {
-    return { error: NextResponse.json({ error: 'Has cambiado de sede en otra pestaña: recarga la página.' }, { status: 409 }) };
+    return { error: NextResponse.json({ error: 'Cambiaste de sede en otra pestaña: recargá la página.' }, { status: 409 }) };
   }
   const limitado = await enforceRateLimit(req, 'estudio-app-movil', { max: 30, windowSeconds: 60 }, sesion.studioId);
   if (limitado) return { error: limitado };
@@ -137,12 +137,12 @@ export async function POST(req: NextRequest) {
     const { data: existente, error: errExiste } = await admin.from('apps_estudio')
       .select('bundle_id, nombre_app, estado, url_tienda, pedida_en').eq('studio_id', studioIdApp).maybeSingle();
     if (errExiste) throw errExiste;
-    if (existente) return NextResponse.json({ error: 'Ya has pedido tu app.', app: aApp(existente as FilaApp) }, { status: 409 });
+    if (existente) return NextResponse.json({ error: 'Ya pediste tu app.', app: aApp(existente as FilaApp) }, { status: 409 });
 
     // Primero un hueco del lote (la app ya existe en App Store Connect); si no queda ninguno, el
     // identificador sale del slug y, si ya estaba cogido por otro estudio, con un sufijo.
     const candidatos = bundlesCandidatos(await cupoDelLote(admin, studioIdApp), plan.estudio.slug ?? studioIdApp);
-    if (candidatos.length === 0) return NextResponse.json({ error: 'Tu estudio no tiene una dirección válida para la app. Escríbenos.' }, { status: 422 });
+    if (candidatos.length === 0) return NextResponse.json({ error: 'Tu estudio no tiene una dirección válida para la app. Escribinos.' }, { status: 422 });
     for (const bundle of candidatos) {
       const { data: creada, error } = await admin.from('apps_estudio').insert({
         studio_id: studioIdApp, bundle_id: bundle, nombre_app: nombre.nombre,
@@ -152,11 +152,11 @@ export async function POST(req: NextRequest) {
         // Al equipo: con hueco, la automatización la prepara sola; sin hueco, hay que crearla a mano.
         // Y cuántos huecos quedan: crear un lote nuevo es trabajo a mano en la web de Apple.
         const { count: libres } = await admin.from('apps_estudio_cupos').select('bundle_id', { count: 'exact', head: true }).is('studio_id', null);
-        const quedan = typeof libres === 'number' ? ` Quedan ${libres} hueco${libres === 1 ? '' : 's'} libre${libres === 1 ? '' : 's'}${libres <= 2 ? ': toca preparar otro lote.' : '.'}` : '';
+        const quedan = typeof libres === 'number' ? ` Quedan ${libres} hueco${libres === 1 ? '' : 's'} libre${libres === 1 ? '' : 's'}${libres <= 2 ? ': tocá preparar otro lote.' : '.'}` : '';
         await avisarEquipoApps(
           `${plan.estudio.nombre ?? plan.estudio.slug ?? studioIdApp} pide su app «${nombre.nombre}»`,
           (esCupo(bundle)
-            ? `Se le ha dado el hueco ${bundle}. La automatización le pone el nombre, la compila y la sube a TestFlight sola; enviarla a revisión es decisión vuestra.`
+            ? `Se le ha dado el hueco ${bundle}. La automatización le pone el nombre, la compila y la sube a TestFlight sola; enviarla a revisión es decisión de ustedes.`
             : `No quedaba ningún hueco: hay que crear la app ${bundle} a mano en App Store Connect y preparar otro lote.`) + quedan,
         );
         return NextResponse.json({ app: aApp(creada as FilaApp) }, { status: 201 });
@@ -164,9 +164,9 @@ export async function POST(req: NextRequest) {
       // 23505: o ya la había pedido otra pestaña (clave del estudio) o el bundle estaba cogido.
       if (error.code !== '23505') throw error;
       const { data: ya } = await admin.from('apps_estudio').select('bundle_id, nombre_app, estado, url_tienda, pedida_en').eq('studio_id', studioIdApp).maybeSingle();
-      if (ya) return NextResponse.json({ error: 'Ya has pedido tu app.', app: aApp(ya as FilaApp) }, { status: 409 });
+      if (ya) return NextResponse.json({ error: 'Ya pediste tu app.', app: aApp(ya as FilaApp) }, { status: 409 });
     }
-    return NextResponse.json({ error: 'No hemos podido reservar un identificador para tu app. Escríbenos.' }, { status: 409 });
+    return NextResponse.json({ error: 'No hemos podido reservar un identificador para tu app. Escribinos.' }, { status: 409 });
   } catch (err) {
     return errorInterno('[estudio/app-movil] pedir', err);
   }

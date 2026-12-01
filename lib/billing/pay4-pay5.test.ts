@@ -241,7 +241,7 @@ test('PAY-2: el camino off-session también escribe en el libro de cobros', () =
   const owner = readFileSync(new URL('./confirmar-cobro.ts', import.meta.url), 'utf8');
   const ini = owner.indexOf('export async function confirmarCobroExitoso');
   const fin = owner.indexOf('export type CierreOffSession');
-  assert.ok(ini > 0 && fin > ini, 'no se encuentra confirmarCobroExitoso: revisa este guardián');
+  assert.ok(ini > 0 && fin > ini, 'no se encuentra confirmarCobroExitoso: revisá este guardián');
   const exitoso = owner.slice(ini, fin);
   assert.ok(
     exitoso.includes('registrarIntentoCobro') && /origen: 'off_session'/.test(exitoso),
@@ -260,7 +260,7 @@ test('PAY-2: el camino off-session también escribe en el libro de cobros', () =
 test('⚠️ el dunning no cobra un recibo con un enlace de pago abierto', () => {
   const dunning = readFileSync(new URL('../inngest/dunning.ts', import.meta.url), 'utf8');
   const i = dunning.indexOf("step.run('lecturas'");
-  assert.ok(i > 0, 'no se encuentra el step de lecturas del dunning: revisa este guardián');
+  assert.ok(i > 0, 'no se encuentra el step de lecturas del dunning: revisá este guardián');
   const hastaElLimite = dunning.slice(i, dunning.indexOf('.limit(200)', i));
   assert.match(
     hastaElLimite, /\.is\('checkout_session_id', null\)/,
@@ -288,7 +288,7 @@ test('⚠️ la detección de segundo cargo cubre SEPA, no solo tarjeta', () => 
   const fuente = readFileSync(new URL('./confirmar-cobro.ts', import.meta.url), 'utf8');
   const ini = fuente.indexOf("case 'otro_cobro':");
   const fin = fuente.indexOf("case 'no_cobrable':");
-  assert.ok(ini > 0 && fin > ini, "no se encuentra la rama 'otro_cobro': revisa este guardián");
+  assert.ok(ini > 0 && fin > ini, "no se encuentra la rama 'otro_cobro': revisá este guardián");
   const rama = fuente.slice(ini, fin);
   assert.ok(rama.includes('SEGUNDO cobro del mismo recibo'), 'el aviso de segundo cobro sigue en su rama');
   assert.ok(

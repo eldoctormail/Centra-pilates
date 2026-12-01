@@ -18,7 +18,7 @@ async function sesionConPermiso(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { error: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) } as const;
   if (!puedeGestionarClientas(sesion.rol)) {
-    return { error: NextResponse.json({ error: 'No tienes permiso para gestionar el acceso de un cliente.' }, { status: 403 }) } as const;
+    return { error: NextResponse.json({ error: 'No tenés permiso para gestionar el acceso de un cliente.' }, { status: 403 }) } as const;
   }
   const admin = getSupabaseAdmin();
   if (!admin) return { error: NextResponse.json({ error: 'Servidor no configurado' }, { status: 500 }) } as const;
@@ -40,7 +40,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       activa: e.activa,
       sePuedeQuitar: sePuedeQuitar && tienePermiso,
       motivo: e.activa && !sePuedeQuitar && e.motivo ? MENSAJE_NO_QUITAR[e.motivo]
-        : sePuedeQuitar && !tienePermiso ? 'Solo la propietaria o la gerencia del estudio pueden quitársela. Pídeselo a ellas.'
+        : sePuedeQuitar && !tienePermiso ? 'Solo la propietaria o la gerencia del estudio pueden quitársela. Pedíselo a ellas.'
           : null,
     });
   } catch (e) {
@@ -70,6 +70,6 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     }
     return NextResponse.json({ ok: true, avisada: res.avisada });
   } catch (e) {
-    return errorInterno('socios/doble-factor:DELETE', e, 'No hemos podido quitar la verificación. Vuelve a intentarlo.');
+    return errorInterno('socios/doble-factor:DELETE', e, 'No hemos podido quitar la verificación. Volvé a intentarlo.');
   }
 }

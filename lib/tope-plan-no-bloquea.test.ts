@@ -54,5 +54,5 @@ test('el tope del plan solo se lee para enseñarlo', () => {
     .filter(f => /\bmaxSocios\b/.test(readFileSync(f, 'utf8')))
     .map(f => relative(RAIZ, f))
     .filter(f => !(f in LEEN_EL_TOPE));
-  assert.deepEqual(nuevos, [], `Leen el tope del plan (maxSocios) sin estar en LEEN_EL_TOPE: ${nuevos.join(', ')}. Si es para enseñarlo, añádelos con su motivo; si es para frenar altas, eso no se hace hoy (decisión del 1-oct-2026, .claude/tentare-os.md).`);
+  assert.deepEqual(nuevos, [], `Leen el tope del plan (maxSocios) sin estar en LEEN_EL_TOPE: ${nuevos.join(', ')}. Si es para enseñarlo, agregalos con su motivo; si es para frenar altas, eso no se hace hoy (decisión del 1-oct-2026, .claude/tentare-os.md).`);
 });

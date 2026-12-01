@@ -113,7 +113,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'resumen_del_estudio',
     clase: 'lectura',
-    descripcion: 'Resumen general del estudio ahora mismo: clientes activos y de prueba, cuántas llevan más de 30 días sin venir, las clases de hoy (cuántas, clientes apuntados, huecos libres) y lo que espera una decisión. Si quien pregunta puede ver el dinero, añade lo cobrado en lo que va de mes frente al mismo tramo del mes anterior y lo pendiente de cobro. Úsala para «hazme un resumen», «¿cómo va el estudio?» o como primera mirada cuando la pregunta es general.',
+    descripcion: 'Resumen general del estudio ahora mismo: clientes activos y de prueba, cuántas llevan más de 30 días sin venir, las clases de hoy (cuántas, clientes anotados, huecos libres) y lo que espera una decisión. Si quien pregunta puede ver el dinero, agregá lo cobrado en lo que va de mes frente al mismo tramo del mes anterior y lo pendiente de cobro. Usala para «haceme un resumen», «¿cómo va el estudio?» o como primera mirada cuando la pregunta es general.',
     esquema: objeto({}),
     zod: sinEntrada,
     permitida: rol => delAsistente(rol) && puedeGestionarClientas(rol) && puedeGestionarCalendario(rol),
@@ -122,7 +122,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'que_revisar_hoy',
     clase: 'lectura',
-    descripcion: 'Lo que espera el visto bueno de quien pregunta (sustituciones por decidir, reservas por aprobar, cobros fallidos, renovaciones que nadie cobrará solas, bajas por revisar, series por renovar…) y lo que Centra tiene en marcha, con cuántas hay de cada cosa. Es la misma bandeja que la home del panel. Si la propietaria tiene el Centro de Control, incluye además el mensaje del día. Úsala para «¿qué debería revisar hoy?», «¿tengo algo pendiente?» o «¿qué hay por decidir?».',
+    descripcion: 'Lo que espera el visto bueno de quien pregunta (sustituciones por decidir, reservas por aprobar, cobros fallidos, renovaciones que nadie cobrará solas, bajas por revisar, series por renovar…) y lo que Centra tiene en marcha, con cuántas hay de cada cosa. Es la misma bandeja que la home del panel. Si la propietaria tiene el Centro de Control, incluye además el mensaje del día. Usala para «¿qué debería revisar hoy?», «¿tengo algo pendiente?» o «¿qué hay por decidir?».',
     esquema: objeto({}),
     zod: sinEntrada,
     permitida: rol => delAsistente(rol),
@@ -131,7 +131,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'contar_alumnas',
     clase: 'lectura',
-    descripcion: 'Cuántos clientes hay en cada estado (activa, de prueba, sin renovar, pausada, inactiva, de baja, interesada), con la definición de cada estado. Son las mismas cifras que el chip de Clientes y que «Clientes activos» del Resumen. Úsala para «¿cuántos clientes activos tengo?», «¿cuántas están de prueba?» o «¿cuántas se me han ido?».',
+    descripcion: 'Cuántos clientes hay en cada estado (activa, de prueba, sin renovar, pausada, inactiva, de baja, interesada), con la definición de cada estado. Son las mismas cifras que el chip de Clientes y que «Clientes activos» del Resumen. Usala para «¿cuántos clientes activos tengo?», «¿cuántas están de prueba?» o «¿cuántas se me han ido?».',
     esquema: objeto({}),
     zod: sinEntrada,
     permitida: rol => delAsistente(rol) && puedeGestionarClientas(rol),
@@ -140,7 +140,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'alumnas_sin_venir',
     clase: 'lectura',
-    descripcion: 'Los clientes que llevan más de 30 días sin venir a clase (desde su última clase, o desde su alta si nunca han venido; las interesadas no cuentan). Es la misma lista que «Sin venir 30d» del Resumen. Devuelve el total y hasta 20, con los días que llevan sin venir y su estado. Úsala para «¿quién lleva más de un mes sin venir?» o «¿a quién debería escribir?».',
+    descripcion: 'Los clientes que llevan más de 30 días sin venir a clase (desde su última clase, o desde su alta si nunca han venido; las interesadas no cuentan). Es la misma lista que «Sin venir 30d» del Resumen. Devuelve el total y hasta 20, con los días que llevan sin venir y su estado. Usala para «¿quién lleva más de un mes sin venir?» o «¿a quién debería escribir?».',
     esquema: objeto({ orden: enumerado(['mas_recientes', 'mas_antiguas'], 'mas_recientes: primero las que dejaron de venir hace menos (más fáciles de recuperar); mas_antiguas: primero las que llevan más tiempo.') }),
     zod: zSinVenir,
     permitida: rol => delAsistente(rol) && puedeGestionarClientas(rol),
@@ -149,7 +149,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'agenda_del_dia',
     clase: 'lectura',
-    descripcion: 'Las clases de un día con su ocupación: hora, tipo de clase, sala, instructora, lugares ocupados sobre el aforo, lista de espera y si piden atención (sin instructora, huecos con gente esperando, falta pasar lista…). Incluye un resumen del día. Solo hasta 60 días antes o después de hoy. Úsala para «¿qué clases hay mañana?», «¿cómo va hoy?» o «¿qué tengo el jueves?».',
+    descripcion: 'Las clases de un día con su ocupación: hora, tipo de clase, sala, instructora, lugares ocupados sobre el aforo, lista de espera y si piden atención (sin instructora, huecos con gente esperando, falta pasar lista…). Incluye un resumen del día. Solo hasta 60 días antes o después de hoy. Usala para «¿qué clases hay mañana?», «¿cómo va hoy?» o «¿qué tengo el jueves?».',
     esquema: objeto({
       dia: enumerado(['hoy', 'manana', 'fecha'], 'hoy, mañana, o fecha para un día concreto (entonces rellena fecha).'),
       fecha: { type: 'string', description: "El día en formato AAAA-MM-DD si dia es 'fecha'; cadena vacía si no." },
@@ -164,7 +164,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'clases_proximas_con_huecos',
     clase: 'lectura',
-    descripcion: 'Las clases de los próximos días que van flojas (con la mitad del aforo o más libre) o que van llenas (sin sitio o con lista de espera), con su ocupación. Hasta 20 clases, de la más próxima a la más lejana. Úsala para «¿qué clases van flojas esta semana?», «¿dónde tengo sitio?» o «¿qué clases se llenan?».',
+    descripcion: 'Las clases de los próximos días que van flojas (con la mitad del aforo o más libre) o que van llenas (sin sitio o con lista de espera), con su ocupación. Hasta 20 clases, de la más próxima a la más lejana. Usala para «¿qué clases van flojas esta semana?», «¿dónde tengo sitio?» o «¿qué clases se llenan?».',
     esquema: objeto({
       dias: enumerado([3, 7, 14], 'Cuántos días mirar desde hoy.'),
       cuales: enumerado(['flojas', 'llenas'], 'flojas: con la mitad del aforo o más libre; llenas: sin huecos o con lista de espera.'),
@@ -176,7 +176,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'ocupacion_por_franja',
     clase: 'lectura',
-    descripcion: 'La ocupación de cada franja recurrente (día de la semana + hora + tipo de clase) en un periodo ya transcurrido, ordenada de peor a mejor o al revés, y la ocupación global. Solo franjas con 2 clases o más. Es la misma cifra que Informes › Clases. Úsala para «¿qué franja va peor este mes?», «¿qué horario funciona mejor?» o «¿qué clase debería quitar?».',
+    descripcion: 'La ocupación de cada franja recurrente (día de la semana + hora + tipo de clase) en un periodo ya transcurrido, ordenada de peor a mejor o al revés, y la ocupación global. Solo franjas con 2 clases o más. Es la misma cifra que Informes › Clases. Usala para «¿qué franja va peor este mes?», «¿qué horario funciona mejor?» o «¿qué clase debería quitar?».',
     esquema: objeto({
       periodo: enumerado(PERIODO, 'El periodo.'),
       cual: enumerado(CUAL, 'actual: el periodo en curso, hasta hoy; anterior: el periodo anterior entero.'),
@@ -189,7 +189,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'actividad_del_periodo',
     clase: 'lectura',
-    descripcion: 'La actividad de un periodo: clases dadas, ocupación, cuántos clientes distintas vinieron y las 5 que más vinieron, comparado con el mismo tramo del periodo anterior. Es la misma cifra que Informes. Úsala para «¿cómo ha ido la semana?», «¿viene más gente que el mes pasado?» o «¿quién viene más?».',
+    descripcion: 'La actividad de un periodo: clases dadas, ocupación, cuántos clientes distintas vinieron y las 5 que más vinieron, comparado con el mismo tramo del periodo anterior. Es la misma cifra que Informes. Usala para «¿cómo ha ido la semana?», «¿viene más gente que el mes pasado?» o «¿quién viene más?».',
     esquema: objeto({
       periodo: enumerado(PERIODO, 'El periodo.'),
       cual: enumerado(CUAL, 'actual: el periodo en curso, hasta hoy; anterior: el periodo anterior entero.'),
@@ -201,7 +201,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'facturacion_del_periodo',
     clase: 'lectura',
-    descripcion: 'Lo cobrado en un periodo (bruto con IVA, antes de comisiones, neto de devoluciones, por la fecha de cobro), el número de cobros, el desglose por motivo (cuotas, bonos, clases sueltas, sesiones privadas, caja, otros), cuántos clientes pagaron y el ingreso medio por cliente, comparado con el mismo tramo del periodo anterior. Es la misma cifra que «Lo que he cobrado» y que Informes › Dinero. Úsala para «¿cuánto he facturado este mes?» o «¿cuánto cobré el trimestre pasado?».',
+    descripcion: 'Lo cobrado en un periodo (bruto con IVA, antes de comisiones, neto de devoluciones, por la fecha de cobro), el número de cobros, el desglose por motivo (cuotas, bonos, clases sueltas, sesiones privadas, caja, otros), cuántos clientes pagaron y el ingreso medio por cliente, comparado con el mismo tramo del periodo anterior. Es la misma cifra que «Lo que he cobrado» y que Informes › Dinero. Usala para «¿cuánto he facturado este mes?» o «¿cuánto cobré el trimestre pasado?».',
     esquema: objeto({
       periodo: enumerado(PERIODO_CON_ANIO, 'El periodo (anio = año natural).'),
       cual: enumerado(CUAL, 'actual: el periodo en curso, hasta hoy; anterior: el periodo anterior entero.'),
@@ -213,7 +213,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'pagos_pendientes',
     clase: 'lectura',
-    descripcion: 'Lo que está sin cobrar: lo que se debe (por cobrar más impagado), aparte lo que está en el banco sin confirmar, cuántos clientes deben algo y hasta 20 recibos con su importe, su situación y su vencimiento. Es la misma lista que «Sin cobrar» de Cobros. Úsala para «¿qué pagos tengo pendientes?» o «¿quién me debe dinero?».',
+    descripcion: 'Lo que está sin cobrar: lo que se debe (por cobrar más impagado), aparte lo que está en el banco sin confirmar, cuántos clientes deben algo y hasta 20 recibos con su importe, su situación y su vencimiento. Es la misma lista que «Sin cobrar» de Cobros. Usala para «¿qué pagos tengo pendientes?» o «¿quién me debe dinero?».',
     esquema: objeto({ orden: enumerado(['mas_antiguos', 'mayor_importe'], 'mas_antiguos: primero los que vencieron antes; mayor_importe: primero los más grandes.') }),
     zod: zPendientes,
     permitida: rol => delAsistente(rol) && puedeVerFinanzas(rol),
@@ -222,7 +222,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'bonos_por_caducar',
     clase: 'lectura',
-    descripcion: 'Los bonos activos con sesiones sin gastar que caducan en los próximos días: de quién son, de qué plan, cuántas sesiones les quedan y cuándo caducan. Hasta 20, el que antes caduca primero. Úsala para «¿qué bonos caducan esta semana?» o «¿a quién se le va a perder el bono?».',
+    descripcion: 'Los bonos activos con sesiones sin gastar que caducan en los próximos días: de quién son, de qué plan, cuántas sesiones les quedan y cuándo caducan. Hasta 20, el que antes caduca primero. Usala para «¿qué bonos caducan esta semana?» o «¿a quién se le va a perder el bono?».',
     esquema: objeto({ dias: enumerado([7, 14, 30], 'Cuántos días mirar desde hoy.') }),
     zod: zBonos,
     permitida: rol => delAsistente(rol) && puedeGestionarClientas(rol),
@@ -231,7 +231,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'datos_para_un_evento',
     clase: 'lectura',
-    descripcion: 'Datos para elegir cuándo hacer algo especial (un taller, una masterclass, una clase nueva): las franjas con más demanda en las últimas semanas (ocupación del 85 % o más, o con lista de espera), las más flojas, y los días de la semana con menos clases programadas en las próximas semanas dentro del horario de apertura. Úsala para «quiero hacer un taller: ¿qué día me conviene?» o «¿dónde abro otra clase?».',
+    descripcion: 'Datos para elegir cuándo hacer algo especial (un taller, una masterclass, una clase nueva): las franjas con más demanda en las últimas semanas (ocupación del 85 % o más, o con lista de espera), las más flojas, y los días de la semana con menos clases programadas en las próximas semanas dentro del horario de apertura. Usala para «quiero hacer un taller: ¿qué día me conviene?» o «¿dónde abro otra clase?».',
     esquema: objeto({
       semanas_historial: enumerado([4, 8], 'Cuántas semanas hacia atrás mirar la demanda.'),
       semanas_vista: enumerado([2, 4], 'Cuántas semanas hacia delante mirar lo programado.'),
@@ -244,7 +244,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'proponer_clase',
     clase: 'accion',
-    descripcion: 'Prepara (no crea) UNA clase suelta para que la propietaria la confirme. Nombres de tipo de clase y sala tal como los dice ella; instructora con su marca [EQUIPO_n] o "" si no dice ninguna; aforo solo si lo dice (si no, omítelo). Si falta tipo, sala, fecha u hora: pregunta, no llames. Errores: dilos y pregunta lo que falte.',
+    descripcion: 'Prepará (no crea) UNA clase suelta para que la propietaria la confirme. Nombres de tipo de clase y sala tal como los dice ella; instructora con su marca [EQUIPO_n] o "" si no dice ninguna; aforo solo si lo dice (si no, omítelo). Si falta tipo, sala, fecha u hora: pregunta, no llames. Errores: decilos y pregunta lo que falte.',
     esquema: objeto({
       tipo_clase: { type: 'string', description: 'Nombre del tipo de clase.' },
       fecha: { type: 'string', description: 'AAAA-MM-DD.' },
@@ -260,7 +260,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'proponer_sala',
     clase: 'accion',
-    descripcion: 'Prepara (no crea) una sala nueva para que la propietaria la confirme.',
+    descripcion: 'Prepará (no crea) una sala nueva para que la propietaria la confirme.',
     esquema: objeto({ nombre: { type: 'string', description: 'No vacío.' }, capacidad: { type: 'integer', description: 'Lugares (al menos 1) que dice la persona; si no las dijo, pregunta (no pongas 0).' } }),
     zod: zSala,
     permitida: rol => puedeEjecutarAccion(rol, 'CREAR_SALA'),
@@ -269,7 +269,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'proponer_evento',
     clase: 'accion',
-    descripcion: 'Prepara (no publica) un evento o taller para la Comunidad de la app (avisa a los clientes al confirmar). texto = el anuncio, sin nombres de clientes; aforo y lugar solo si los dice (si no, omítelos).',
+    descripcion: 'Prepará (no publica) un evento o taller para la Comunidad de la app (avisa a los clientes al confirmar). texto = el anuncio, sin nombres de clientes; aforo y lugar solo si los dice (si no, omítelos).',
     esquema: objeto({
       texto: { type: 'string', description: 'El anuncio.' },
       fecha: { type: 'string', description: 'AAAA-MM-DD.' },
@@ -284,7 +284,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'proponer_cita',
     clase: 'accion',
-    descripcion: 'Prepara (no crea) una cita 1:1, sin precio ni cobro, para que la propietaria la confirme. cliente e instructora con su marca exacta ([ALUMNA_n], [EQUIPO_n]); duracion_min solo si la dice (si no, omítela: 60).',
+    descripcion: 'Prepará (no crea) una cita 1:1, sin precio ni cobro, para que la propietaria la confirme. cliente e instructora con su marca exacta ([ALUMNA_n], [EQUIPO_n]); duracion_min solo si la dice (si no, omítela: 60).',
     esquema: objeto({
       alumna: { type: 'string', description: '[ALUMNA_n].' },
       instructora: { type: 'string', description: '[EQUIPO_n].' },
@@ -301,7 +301,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'proponer_clases',
     clase: 'accion',
-    descripcion: `Prepara (no crea) VARIAS clases del mismo tipo, sala e instructora en días y horas distintos (entre 2 y ${MAX_CLASES_LOTE}), para que la propietaria las confirme de una vez. Úsala para «todos los lunes de octubre a las 18:00»: tú calculas cada fecha con la lista de días de hoy. Una sola clase: proponer_clase. Todo o nada: si una no se puede, no propone ninguna y te dice cuál.`,
+    descripcion: `Prepará (no crea) VARIAS clases del mismo tipo, sala e instructora en días y horas distintos (entre 2 y ${MAX_CLASES_LOTE}), para que la propietaria las confirme de una vez. Usala para «todos los lunes de octubre a las 18:00»: vos calculás cada fecha con la lista de días de hoy. Una sola clase: proponer_clase. Todo o nada: si una no se puede, no propone ninguna y te dice cuál.`,
     esquema: objeto({
       tipo_clase: { type: 'string', description: 'Nombre del tipo de clase.' },
       sala: { type: 'string', description: 'Nombre de la sala.' },
@@ -319,7 +319,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'ocupacion_por_tipo_de_clase',
     clase: 'lectura',
-    descripcion: 'La ocupación de cada TIPO de clase (Reformer, Mat, Yoga…) en un periodo, de la que más se llena a la que menos, con las clases dadas de cada tipo y comparada con el mismo tramo del periodo anterior. Es la misma cifra que Informes › Clases. Úsala para «¿qué tipo de clase funciona mejor?», «¿se llena más el reformer que el mat?», «¿qué clase debería quitar?» o «¿en qué clase invierto mejor mi tiempo?».',
+    descripcion: 'La ocupación de cada TIPO de clase (Reformer, Mat, Yoga…) en un periodo, de la que más se llena a la que menos, con las clases dadas de cada tipo y comparada con el mismo tramo del periodo anterior. Es la misma cifra que Informes › Clases. Usala para «¿qué tipo de clase funciona mejor?», «¿se llena más el reformer que el mat?», «¿qué clase debería quitar?» o «¿en qué clase invierto mejor mi tiempo?».',
     esquema: objeto({
       periodo: enumerado(PERIODO, 'El periodo.'),
       cual: enumerado(CUAL, 'actual: el periodo en curso, hasta hoy; anterior: el periodo anterior entero.'),
@@ -331,7 +331,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'eventos_proximos',
     clase: 'lectura',
-    descripcion: 'Los eventos de la comunidad publicados que aún no han pasado (talleres, quedadas, clases especiales): de qué es cada uno, el día y la hora, el lugar, el aforo y cuántos clientes se han apuntado. Hasta 10, el más próximo primero. Úsala para «¿cuántos eventos tengo?», «¿cómo va el taller del sábado?» o «¿qué eventos hay esta semana?».',
+    descripcion: 'Los eventos de la comunidad publicados que aún no han pasado (talleres, quedadas, clases especiales): de qué es cada uno, el día y la hora, el lugar, el aforo y cuántos clientes se han anotado. Hasta 10, el más próximo primero. Usala para «¿cuántos eventos tengo?», «¿cómo va el taller del sábado?» o «¿qué eventos hay esta semana?».',
     esquema: objeto({}),
     zod: sinEntrada,
     permitida: rol => delAsistente(rol) && puedeModerarComunidad(rol),

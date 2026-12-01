@@ -1816,7 +1816,7 @@ export default function ReservarPage() {
           ? tieneEntitlementActivo(socioId, suscripciones, planesTarifa, hoyEnEstudio(now))
           : false;
         return tieneAlguno
-          ? 'Tu bono no incluye este tipo de clase. Puedes reservarla pagando la clase suelta.'
+          ? 'Tu bono no incluye este tipo de clase. Podés reservarla pagando la clase suelta.'
           // ⚠️ Este mensaje ya ha mandado dos veces a un sitio que no existía:
           // primero a «la pestaña El estudio», después a «más abajo, en Bonos
           // y membresías» — una sección que solo se pinta si el estudio la
@@ -1829,7 +1829,7 @@ export default function ReservarPage() {
     if (studio.reservaMaxSimultaneas != null && socioId) {
       const n = contarReservasActivasFuturas(socioId, reservas, sesiones, now);
       if (n >= studio.reservaMaxSimultaneas) {
-        return `Has alcanzado el máximo de ${studio.reservaMaxSimultaneas} reservas activas. Cancela una para reservar otra.`;
+        return `Alcanzaste el máximo de ${studio.reservaMaxSimultaneas} reservas activas. Cancelá una para reservar otra.`;
       }
     }
     return null;
@@ -2086,7 +2086,7 @@ export default function ReservarPage() {
         trackEventoWidget(studio.id, 'checkout_started', { origen: searchParams.get('ref'), socioId: null });
         (window.top ?? window).location.href = data.url;
       } catch {
-        setDatosError('Error de conexión. Inténtalo de nuevo.');
+        setDatosError('Error de conexión. Intentalo de nuevo.');
       } finally {
         setDatosCargando(false);
       }
@@ -2138,7 +2138,7 @@ export default function ReservarPage() {
       trackEventoWidget(studio.id, 'checkout_started', { origen: searchParams.get('ref'), socioId: null });
       setLoginStep('pago');
     } catch {
-      setDatosError('Error de conexión. Inténtalo de nuevo.');
+      setDatosError('Error de conexión. Intentalo de nuevo.');
     } finally {
       setDatosCargando(false);
     }
@@ -2201,7 +2201,7 @@ export default function ReservarPage() {
         setDatosError(data.error ?? 'No se ha podido iniciar el pago.');
       }
     } catch {
-      setDatosError('Error de conexión. Inténtalo de nuevo.');
+      setDatosError('Error de conexión. Intentalo de nuevo.');
     } finally {
       setDatosCargando(false);
     }
@@ -2506,7 +2506,7 @@ export default function ReservarPage() {
       if (codigo && studio?.id && plan.esPrueba !== true) {
         const r = await comprobarCodigo(studio.id, codigo, Number(plan.precio), socia?.socioId ?? null);
         if (!r.ok && !r.sinRespuesta) {
-          setStripeError(`${r.motivo.replace(/\.$/, '')}. Bórralo para pagar sin descuento o prueba otro.`);
+          setStripeError(`${r.motivo.replace(/\.$/, '')}. Borralo para pagar sin descuento o probá otro.`);
           // En el móvil el error sale arriba, lejos del plan que se pulsó: se lleva
           // la vista (y el foco) al campo del código.
           campoCodigoRef.current?.focus();
@@ -2572,7 +2572,7 @@ export default function ReservarPage() {
         setStripeError(data.error ?? 'Error al procesar el pago');
       }
     } catch {
-      setStripeError('Error de conexión. Inténtalo de nuevo.');
+      setStripeError('Error de conexión. Intentalo de nuevo.');
     } finally {
       setStripeLoading(null);
     }
@@ -2684,7 +2684,7 @@ export default function ReservarPage() {
       const socioIdActual = socia?.socioId ?? null;
       if (socioIdActual && tieneEntitlementActivo(socioIdActual, suscripciones, planesTarifa, hoyEnEstudio(now), tipoClaseId ?? undefined)) return null;
       return {
-        texto: 'Para reservar necesitas un bono o plan activo.',
+        texto: 'Para reservar necesitás un bono o plan activo.',
         href: `/portal/${slug}/comprar`,
         cta: 'Ver bonos y precios',
       };
@@ -2860,7 +2860,7 @@ export default function ReservarPage() {
               No hemos podido cargar el horario
             </h1>
             <p style={{ fontSize: 14, lineHeight: 1.5, color: tokensCalendario.muted, marginBottom: 22 }}>
-              Ha sido un problema nuestro, no del enlace. Vuelve a intentarlo en un momento.
+              Ha sido un problema nuestro, no del enlace. Volvé a intentarlo en un momento.
             </p>
             <button
               type="button"
@@ -2916,7 +2916,7 @@ export default function ReservarPage() {
             onClick={() => setMostrarCodigo(true)}
             style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--portal-muted-2)', textDecoration: 'underline' }}
           >
-            ¿Tienes un código de descuento?
+            ¿Tenés un código de descuento?
           </button>
         ) : (
           <div style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
@@ -3005,7 +3005,7 @@ export default function ReservarPage() {
         {titulo}
       </h3>
       <p style={{ margin: 0, maxWidth: 300, fontSize: 13, lineHeight: 1.5, color: 'var(--portal-muted)' }}>
-        Escribe tu email y te mandamos un correo para entrar.
+        Escribí tu email y te mandamos un correo para entrar.
       </p>
       <button type="button" onClick={() => openBooking('')} className="reservar-boton reservar-foco" style={{
         marginTop: 14, minHeight: 48, padding: '0 30px', border: 'none', cursor: 'pointer',
@@ -3058,7 +3058,7 @@ export default function ReservarPage() {
       )}
 
       <div style={{ marginTop: 14 }}>
-        {!socia ? puertaAcceso('Identifícate para ver tus reservas') : misReservasVista.length === 0 ? (
+        {!socia ? puertaAcceso('Identificate para ver tus reservas') : misReservasVista.length === 0 ? (
           <div style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center',
             padding: '36px 24px 32px', background: 'var(--portal-surface)', border: '1px solid var(--portal-line)',
@@ -3072,10 +3072,10 @@ export default function ReservarPage() {
               <Calendar size={22} />
             </span>
             <p style={{ margin: 0, fontSize: 16, fontWeight: 800, lineHeight: 1.3, color: 'var(--portal-ink)' }}>
-              {misReservasTab === 'proximas' ? 'No tienes reservas próximas' : 'Aún no tienes reservas pasadas'}
+              {misReservasTab === 'proximas' ? 'No tenés reservas próximas' : 'Aún no tenés reservas pasadas'}
             </p>
             <p style={{ margin: 0, maxWidth: 300, fontSize: 13, lineHeight: 1.5, color: 'var(--portal-muted)' }}>
-              {misReservasTab === 'proximas' ? 'Cuando reserves una clase, la verás aquí.' : 'Aquí verás tus clases ya pasadas.'}
+              {misReservasTab === 'proximas' ? 'Cuando reserves una clase, la verás acá.' : 'Acá verás tus clases ya pasadas.'}
             </p>
             {/* Fuera de `embedMode` saltar a «Clases» tiene sentido (misma
                 página). En el widget embebido «Mis reservas» no existe una
@@ -3120,7 +3120,7 @@ export default function ReservarPage() {
                   const res = await aceptarOfertaEspera(r.id);
                   if (!res.ok) setErrorOferta({ reservaId: r.id, texto: res.error });
                 } catch {
-                  setErrorOferta({ reservaId: r.id, texto: 'No hemos podido conectar. Inténtalo de nuevo.' });
+                  setErrorOferta({ reservaId: r.id, texto: 'No hemos podido conectar. Intentalo de nuevo.' });
                 } finally {
                   setAceptandoOferta(null);
                 }
@@ -3144,7 +3144,7 @@ export default function ReservarPage() {
                           <BotonPildora
                             t={tokensCalendario}
                             onClick={() => anadirAlCalendario(s)}
-                            etiqueta="Añadir al calendario"
+                            etiqueta="Agregar al calendario"
                             icono={<CalendarPlus size={14} strokeWidth={2.25} aria-hidden="true" />}
                           >
                             Calendario
@@ -3163,7 +3163,7 @@ export default function ReservarPage() {
                         background: `color-mix(in oklab, ${ambarCuenta} 12%, var(--portal-surface))`,
                       }}>
                         <p style={{ margin: 0, fontSize: 13, fontWeight: 700, lineHeight: 1.5, color: 'var(--portal-ink)' }}>
-                          ¡Se ha liberado un lugar! Tienes {limiteOferta(r.ofertaExpiraEn!, hoyCuenta)} para aceptarlo.
+                          ¡Se ha liberado un lugar! Tenés {limiteOferta(r.ofertaExpiraEn!, hoyCuenta)} para aceptarlo.
                         </p>
                         {errorOferta?.reservaId === r.id && (
                           <p role="alert" style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.45, color: 'var(--portal-ink)', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
@@ -3409,7 +3409,7 @@ export default function ReservarPage() {
             // incrusta en su propia web. Ahora los escribe cada estudio en su
             // tema; vacíos dejan los de siempre. El subtítulo propio gana a la
             // descripción del estudio: se ha escrito para ESTA página.
-            titular={textosReservar.titular || 'Encuentra tu próxima clase'}
+            titular={textosReservar.titular || 'Encontrá tu próxima clase'}
             subtitulo={textosReservar.subtitulo || studio?.descripcion || null}
             cta={textosReservar.cta || 'Ver el horario'}
             onCta={() => { setTab('clases'); irAlHorario(); }}
@@ -3452,7 +3452,7 @@ export default function ReservarPage() {
             {tab !== 'estudio' && tab !== 'contacto' && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11.5, color: 'var(--portal-muted)', whiteSpace: 'nowrap' }}>
                 <span style={{ width: 6, height: 6, borderRadius: 999, background: 'var(--success)' }} />
-                {socia ? socia.email : 'Reserva sin registro'}
+                {socia ? socia.email : 'Reservá sin registro'}
               </div>
             )}
           </div>
@@ -3554,7 +3554,7 @@ export default function ReservarPage() {
             <span>
               {pagoAviso === 'ok'
                 ? '¡Pago recibido! En unos segundos verás tu plan activo.'
-                : 'Pago cancelado — puedes intentarlo de nuevo cuando quieras.'}
+                : 'Pago cancelado — podés intentarlo de nuevo cuando quieras.'}
             </span>
             <button onClick={() => setPagoAviso(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: 16, lineHeight: 1 }} aria-label="Cerrar aviso">×</button>
           </div>
@@ -3571,7 +3571,7 @@ export default function ReservarPage() {
             className="text-[var(--portal-muted)] bg-[var(--portal-surface-2)] border-[var(--portal-line)]"
             style={{ border: '1px solid', borderRadius: 14, padding: '10px 16px', fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}
           >
-            <span>Si has confirmado el pago con tu banco, en unos segundos verás tu reserva por email.</span>
+            <span>Si confirmaste el pago con tu banco, en unos segundos verás tu reserva por email.</span>
             <button onClick={() => setAvisoPagoRetorno(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: 16, lineHeight: 1 }} aria-label="Cerrar aviso">×</button>
           </div>
         </div>
@@ -3686,12 +3686,12 @@ export default function ReservarPage() {
                 {ofertasPrueba[0].descripcion && (
                   <p style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--portal-muted)', marginTop: 6 }}>{ofertasPrueba[0].descripcion}</p>
                 )}
-                <p style={{ fontSize: 12.5, color: 'var(--portal-muted-2)', marginTop: 8 }}>Elige tu clase. Si ya has venido antes, reserva desde el horario de siempre.</p>
+                <p style={{ fontSize: 12.5, color: 'var(--portal-muted-2)', marginTop: 8 }}>Elegí tu clase. Si ya viniste antes, reserva desde el horario de siempre.</p>
               </div>
             ) : (
               <div role="status" style={{ borderRadius: R.card, background: 'var(--portal-surface)', border: '1px solid var(--portal-line)', padding: '28px 22px', textAlign: 'center' }}>
                 <p style={{ fontFamily: serif, fontSize: 20, color: 'var(--portal-ink)' }}>Ahora no hay clase de prueba</p>
-                <p style={{ fontSize: 13, color: 'var(--portal-muted)', marginTop: 6 }}>Puedes reservar cualquier clase del horario.</p>
+                <p style={{ fontSize: 13, color: 'var(--portal-muted)', marginTop: 6 }}>Podés reservar cualquier clase del horario.</p>
                 <a
                   href={`/reservar/${slug}?${(() => { const q = new URLSearchParams(searchParams.toString()); q.delete('prueba'); return q.toString(); })()}`}
                   style={{ display: 'inline-flex', marginTop: 14, height: 44, alignItems: 'center', padding: '0 22px', borderRadius: R.pillBtnSm, background: 'var(--portal-brand)', color: 'var(--portal-brand-foreground)', fontSize: 13.5, fontWeight: 600, textDecoration: 'none' }}
@@ -3740,7 +3740,7 @@ export default function ReservarPage() {
                   error={dataLoaded && errorPublico ? { onReintentar: recargarPublico } : undefined}
                   vacio={{
                     titulo: textosReservar.vacioTitulo || 'Sin clases disponibles',
-                    cuerpo: textosReservar.vacioTexto || 'Prueba con otra semana o cambia el filtro',
+                    cuerpo: textosReservar.vacioTexto || 'Probá con otra semana o cambiá el filtro',
                   }}
                 />
               </div>
@@ -3798,7 +3798,7 @@ export default function ReservarPage() {
                 ventanaPorTipo={ventanaPorTipo}
                 vacio={{
                   titulo: textosReservar.vacioTitulo || 'Sin clases disponibles',
-                  cuerpo: textosReservar.vacioTexto || 'Prueba con otra semana o cambia el filtro',
+                  cuerpo: textosReservar.vacioTexto || 'Probá con otra semana o cambiá el filtro',
                 }}
                 // Fase 4 del rediseño (docs/widget-reservas-fase4-brief-diseno.md,
                 // captura 21): la carga pública falló de verdad, no es que no
@@ -3834,7 +3834,7 @@ export default function ReservarPage() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 28px', marginTop: 16 }}>
                 {[
                   'Elige el día y la clase.',
-                  ...(antelacionMinima ? [antelacionMinima] : ['Reserva tu lugar en la sala.']),
+                  ...(antelacionMinima ? [antelacionMinima] : ['Reservá tu lugar en la sala.']),
                   plazoCancelacion,
                 ].map((paso, i) => (
                   <div key={i} style={{ display: 'flex', gap: 10, flex: '1 1 200px', minWidth: 0 }}>
@@ -4044,7 +4044,7 @@ export default function ReservarPage() {
                 }}>
                   Mi cuenta
                 </h2>
-                {puertaAcceso('Identifícate para ver tu cuenta')}
+                {puertaAcceso('Identificate para ver tu cuenta')}
               </>
             ) : (
               (() => {
@@ -4237,7 +4237,7 @@ export default function ReservarPage() {
               redes sociales, que ya se resuelven más abajo. */}
           {(studio?.telefono || studio?.email) && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 16, fontSize: 12.5 }}>
-              <span style={{ color: 'var(--portal-muted)' }}>{textosReservar.ayuda || '¿Dudas? Estamos aquí para ayudarte:'}</span>
+              <span style={{ color: 'var(--portal-muted)' }}>{textosReservar.ayuda || '¿Dudas? Estamos acá para ayudarte:'}</span>
               {studio?.telefono && (
                 <a href={`tel:${studio.telefono.replace(/\s+/g, '')}`} style={{ color: 'var(--portal-ink)', fontWeight: 600, textDecoration: 'none' }}>
                   {studio.telefono}
@@ -4315,11 +4315,11 @@ export default function ReservarPage() {
           loginStep === 'done' ? (pagoWebSinLogin ? tituloPagoWeb : (textosReservar.confirmacion || '¡Reserva confirmada!'))
           : loginStep === 'espera' ? '¡En lista de espera!'
           : loginStep === 'pendiente' ? 'Pendiente de aprobación'
-          : loginStep === 'login' ? (enlaceEnviado ? 'Revisa tu email' : 'Entra para reservar')
+          : loginStep === 'login' ? (enlaceEnviado ? 'Revisá tu email' : 'Entrá para reservar')
           : loginStep === 'datos' ? 'Tus datos'
           : loginStep === 'pago' ? 'Pagar y reservar'
-          : loginStep === 'registro' ? '¿Cómo te llamas?'
-          : loginStep === 'contrato' ? 'Acepta los términos'
+          : loginStep === 'registro' ? '¿Cómo te llamás?'
+          : loginStep === 'contrato' ? 'Aceptá los términos'
           : 'Confirmar reserva'
         }
         // Rediseño "sin popup" (pedido explícito: eliminar el modal de
@@ -4537,13 +4537,13 @@ export default function ReservarPage() {
                         llega en unos minutos, escribe al estudio y te lo resuelven.</>
                       )}
                       {confirmacionPago === 'ya_tenia_plaza' && reservaPrevia === 'confirmada' && (
-                        <>Ya estabas apuntada a esta clase, así que este pago no se ha usado
+                        <>Ya estabas anotada a esta clase, así que este pago no se ha usado
                         para reservarla otra vez: queda a tu favor para otra clase. El estudio
-                        ya está avisado; si prefieres que te lo devuelvan, escríbeles.</>
+                        ya está avisado; si preferís que te lo devuelvan, escribiles.</>
                       )}
                       {confirmacionPago === 'ya_tenia_plaza' && reservaPrevia === 'lista_espera' && (
                         <>Ya estabas en la lista de espera de esta clase, así que este pago no te
-                        da lugar: queda a tu favor. Si se libera un sitio, entras con tu lugar
+                        da lugar: queda a tu favor. Si se libera un sitio, entrás con tu lugar
                         en la cola y te avisaremos a{' '}
                         <span className="font-semibold">{loginForm.email}</span>. El estudio ya está avisado.</>
                       )}
@@ -4556,14 +4556,14 @@ export default function ReservarPage() {
                       {confirmacionPago === 'fallida' && (
                         <>El pago está recibido, pero no hemos podido asignarte el lugar en
                         esta clase. El estudio ya está avisado y se pondrá en contacto
-                        contigo para darte una solución.</>
+                        con vos para darte una solución.</>
                       )}
                     </p>
                   </div>
                 )}
                 {(!pagoWebSinLogin || confirmacionPago === 'confirmada' || yaTeniaPlazaConfirmada) && (
                 <div className="w-full space-y-2.5 mt-1">
-                  <p className="text-[var(--portal-muted)] text-xs font-semibold uppercase tracking-wide">Añadir a tu calendario</p>
+                  <p className="text-[var(--portal-muted)] text-xs font-semibold uppercase tracking-wide">Agregar a tu calendario</p>
                   {/* ⚠️ Estos dos botones tenían jerarquía invertida y fuera de
                       marca: el de Google iba en `#4285F4` —azul de Google, un
                       hex fijo que no es de este estudio ni de ningún otro— y
@@ -4615,7 +4615,7 @@ export default function ReservarPage() {
                       <>
                         <a href={`/portal/${slug}/acceso/login`} className="font-bold underline" style={{ color: PRIMARY }}
                           {...(embedMode ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                          Entra con tu contraseña
+                          Entrá con tu contraseña
                         </a>{' '}
                         cuando quieras.
                       </>
@@ -4629,7 +4629,7 @@ export default function ReservarPage() {
                       <>
                         <a href={`/portal/${slug}/acceso/login`} className="font-bold underline" style={{ color: PRIMARY }}
                           {...(embedMode ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                          Entra con tu correo
+                          Entrá con tu correo
                         </a>{' '}
                         cuando quieras: te mandamos un código, sin contraseña.
                       </>
@@ -4651,7 +4651,7 @@ export default function ReservarPage() {
                 <div>
                   <p className="text-[var(--portal-ink)] font-extrabold text-xl">¡En lista de espera!</p>
                   {esperaPos && (
-                    <p className="text-[var(--portal-muted-2)] text-sm mt-1">Eres la <span className="font-bold text-[var(--portal-ink)]">nº {esperaPos}</span> en la lista.</p>
+                    <p className="text-[var(--portal-muted-2)] text-sm mt-1">Sos la <span className="font-bold text-[var(--portal-ink)]">nº {esperaPos}</span> en la lista.</p>
                   )}
                   <p className="text-[var(--portal-muted-2)] text-sm mt-1">{textosReservar.listaEspera || 'Si se libera un lugar, te avisaremos por email.'}</p>
                 </div>
@@ -4684,9 +4684,9 @@ export default function ReservarPage() {
               <div className="paso-anim">
                 {!enlaceEnviado ? (
                   <>
-                    <h2 className="text-[var(--portal-ink)] font-[var(--font-display),Georgia,serif] font-normal text-lg mb-1">Entra para reservar</h2>
+                    <h2 className="text-[var(--portal-ink)] font-[var(--font-display),Georgia,serif] font-normal text-lg mb-1">Entrá para reservar</h2>
                     <p className="text-[var(--portal-muted-2)] text-sm mb-5">
-                      Escribe tu contraseña si ya la tienes, o solo tu email y te enviamos un correo para entrar.
+                      Escribí tu contraseña si ya la tenés, o solo tu email y te enviamos un correo para entrar.
                     </p>
                     <input type="email"
                       aria-label="Tu email"
@@ -4699,7 +4699,7 @@ export default function ReservarPage() {
                       style={{ backgroundColor: 'var(--portal-surface-2)' }} />
                     <input type="password"
                       aria-label="Tu contraseña"
-                      placeholder="Tu contraseña (si la tienes)"
+                      placeholder="Tu contraseña (si la tenés)"
                       value={loginPassword}
                       onChange={e => { setLoginPassword(e.target.value); setLoginError(''); }}
                       onKeyDown={e => e.key === 'Enter' && handleContinuarAcceso()}
@@ -4718,10 +4718,10 @@ export default function ReservarPage() {
                       <Mail size={28} style={{ color: PRIMARY }} />
                     </div>
                     <div>
-                      <p className="text-[var(--portal-ink)] font-extrabold text-xl">Revisa tu email</p>
+                      <p className="text-[var(--portal-ink)] font-extrabold text-xl">Revisá tu email</p>
                       <p className="text-[var(--portal-muted-2)] text-sm mt-1">
                         Te hemos escrito a <span className="font-semibold text-[var(--portal-ink)]">{loginForm.email}</span>.
-                        Si te llega un enlace, ábrelo en este dispositivo. Si te llega un código de 6 cifras, escríbelo aquí:
+                        Si te llega un enlace, abrilo en este dispositivo. Si te llega un código de 6 cifras, escribilo acá:
                       </p>
                     </div>
                     <form
@@ -4880,8 +4880,8 @@ export default function ReservarPage() {
             {loginStep === 'registro' && (
               <div className="paso-anim">
                 <div className="mb-3"><IndicadorPasos recorrido={recorridoDe('registro')!} /></div>
-                <h2 className="text-[var(--portal-ink)] font-[var(--font-display),Georgia,serif] font-normal text-lg mb-1">¿Cómo te llamas?</h2>
-                <p className="text-[var(--portal-muted-2)] text-sm mb-3">Completa tus datos para tu primera reserva — el estudio los usará para avisarte de cualquier cambio en tus clases.</p>
+                <h2 className="text-[var(--portal-ink)] font-[var(--font-display),Georgia,serif] font-normal text-lg mb-1">¿Cómo te llamás?</h2>
+                <p className="text-[var(--portal-muted-2)] text-sm mb-3">Completá tus datos para tu primera reserva — el estudio los usará para avisarte de cualquier cambio en tus clases.</p>
                 {/* El requisito de bono se dice AQUÍ, en el primer paso, y no
                     al final: sin esto se pedían nombre, teléfono y la firma del
                     contrato para rechazar la reserva dos pantallas después. */}
@@ -4926,7 +4926,7 @@ export default function ReservarPage() {
                 <div className="mb-3"><IndicadorPasos recorrido={recorridoDe('contrato')!} /></div>
                 <div className="flex items-center gap-2 mb-1">
                   <FileText size={16} style={{ color: PRIMARY }} className="shrink-0" />
-                  <h2 className="text-[var(--portal-ink)] font-[var(--font-display),Georgia,serif] font-normal text-lg">Acepta los términos</h2>
+                  <h2 className="text-[var(--portal-ink)] font-[var(--font-display),Georgia,serif] font-normal text-lg">Aceptá los términos</h2>
                 </div>
                 <p className="text-[var(--portal-muted-2)] text-sm mb-4">
                   Antes de tu primera reserva, lee y acepta las condiciones y la política de privacidad.
@@ -4986,7 +4986,7 @@ export default function ReservarPage() {
                     la instructora, y debajo lo que hay que saber. El botón de
                     abajo sigue diciendo «Confirmar reserva». */}
                 <h2 style={{ margin: '0 0 14px', fontFamily: serif, fontWeight: pesoTitular(800), fontSize: 22, lineHeight: 1.15, letterSpacing: '-.02em', color: 'var(--portal-ink)' }}>
-                  Confirma tu lugar
+                  Confirmá tu lugar
                 </h2>
                 <div className="flex items-center gap-3 mb-3" style={{ padding: '12px 14px', borderRadius: R.chipCard, background: 'var(--portal-surface)', border: '1px solid var(--portal-line)' }}>
                   <span aria-hidden="true" className="shrink-0 flex items-center justify-center rounded-full" style={{ width: 40, height: 40, background: 'var(--portal-surface-2)', border: '1px solid var(--portal-line)', color: 'var(--portal-muted)', fontSize: 13, fontWeight: 800 }}>
@@ -5015,7 +5015,7 @@ export default function ReservarPage() {
                     const ventana = bookingSesion.tipo?.ventanaCancelacionHoras ?? studio?.cancelacionVentanaHoras ?? 0;
                     return ventana > 0 && (
                       <p className="text-[var(--portal-muted)] text-xs text-center">
-                        Cancela con al menos {ventana}h de antelación para recuperar tu sesión.
+                        Cancelá con al menos {ventana}h de antelación para recuperar tu sesión.
                       </p>
                     );
                   })()}
@@ -5035,7 +5035,7 @@ export default function ReservarPage() {
                   return (
                     <div className="mb-4">
                       <p className="text-[var(--portal-ink)] text-xs font-semibold mb-2">
-                        Elige tu sitio <span className="text-[var(--portal-muted)] font-normal">(opcional)</span>
+                        Elegí tu sitio <span className="text-[var(--portal-muted)] font-normal">(opcional)</span>
                       </p>
                       <SpotPickerPublico
                         spots={spotsSala}
@@ -5126,7 +5126,7 @@ export default function ReservarPage() {
                     // puede prometer una plaza confirmada cuando en realidad
                     // apunta a lista de espera. Ver docs/cro-analytics-widget-diseno.md §5.3.
                     : bookingSesion.ocupadas >= bookingSesion.aforoMaximo
-                      ? 'Avísame si se libera un hueco'
+                      ? 'Avisame si se libera un hueco'
                       : 'Confirmar reserva'}
                 </button>
               </div>

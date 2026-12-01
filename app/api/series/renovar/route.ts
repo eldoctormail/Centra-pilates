@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarCalendario(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para renovar clases' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para renovar clases' }, { status: 403 });
   }
   // Por estudio y detrás de la sesión: la propietaria y recepción suelen salir
   // por la misma IP, y cada cambio de semanas en el diálogo es una simulación.
@@ -73,11 +73,11 @@ export async function POST(req: NextRequest) {
 
     const semanas = body?.semanas == null ? null : Number(body.semanas);
     if (semanas !== null && !semanasValidas(semanas)) {
-      return NextResponse.json({ error: `Elige entre 1 y ${MAX_SEMANAS_RENOVACION} semanas.` }, { status: 400 });
+      return NextResponse.json({ error: `Elegí entre 1 y ${MAX_SEMANAS_RENOVACION} semanas.` }, { status: 400 });
     }
     const periodoVisto = typeof body?.periodoVisto === 'number' && Number.isInteger(body.periodoVisto) ? body.periodoVisto : null;
     if (accion === 'renovar' && periodoVisto === null) {
-      return NextResponse.json({ error: 'Revisa la renovación antes de confirmarla' }, { status: 400 });
+      return NextResponse.json({ error: 'Revisá la renovación antes de confirmarla' }, { status: 400 });
     }
 
     const { data, error } = await admin.rpc('renovar_serie', {
@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarCalendario(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para renovar clases' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para renovar clases' }, { status: 403 });
   }
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });

@@ -195,14 +195,14 @@ test('⚠️ sincronizarTiposDePlan no borra la cobertura entera antes de escrib
   }
 });
 
-test('sincronizarTiposDePlan añade antes de quitar', () => {
+test('sincronizarTiposDePlan agrega antes de quitar', () => {
   // El orden es lo que hace que falle del lado seguro: si el insert no sale, el
   // plan conserva su cobertura anterior en vez de quedarse abierto.
   const cuerpo = cuerpoDe('async function sincronizarTiposDePlan');
   const iInsert = cuerpo.indexOf('.insert(');
   const iDelete = cuerpo.indexOf('.delete()');
   assert.ok(iInsert !== -1 && iDelete !== -1, 'faltan insert o delete: actualiza este test');
-  assert.ok(iInsert < iDelete, 'quitar antes de añadir reabre la ventana de «sin filas»');
+  assert.ok(iInsert < iDelete, 'quitar antes de agregar reabre la ventana de «sin filas»');
 });
 
 test('⚠️ un fallo al guardar la cobertura NO se canta como éxito', () => {

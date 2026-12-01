@@ -90,7 +90,7 @@ test('un valor fuera de rango (CHECK, I-17) llega entero y se traduce a un aviso
   const r = await actualizarFilaStudio(db, 'studio-1', { iva_por_defecto: -5 });
   assert.equal(r.ok, false);
   assert.equal(!r.ok && (r.error as { code?: string }).code, '23514');
-  assert.equal(!r.ok && mensajeDeFalloAlGuardar(r.error), 'Alguno de los datos no es válido. Revísalo y vuelve a intentarlo.');
+  assert.equal(!r.ok && mensajeDeFalloAlGuardar(r.error), 'Alguno de los datos no es válido. Revisalo y volvé a intentarlo.');
 });
 
 test('sin columnas que escribir no hace petición y no es un fallo', async () => {
@@ -103,7 +103,7 @@ test('sin columnas que escribir no hace petición y no es un fallo', async () =>
   assert.equal(peticiones.length, 0);
 });
 
-test('las escrituras de `studios` del panel pasan por aquí, no por un update a pelo', () => {
+test('las escrituras de `studios` del panel pasan por acá, no por un update a pelo', () => {
   // `lib/supabase-data.ts` no se puede importar desde node --test (alias `@/`,
   // cliente de navegador), así que se comprueba en el fuente que las dos
   // funciones usan el helper probado arriba y que no queda otro UPDATE directo.

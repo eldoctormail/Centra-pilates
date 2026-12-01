@@ -94,7 +94,7 @@ test('recién llegada: bienvenida, la cifra real de clases con lugar y su primer
   // Sin «Tu ritmo» ni sus ceros; lo de siempre sigue.
   await expect(page.getByRole('region', { name: 'Lo tuyo' })).toHaveCount(0);
   await expect(page.getByText('Sin bono activo')).toHaveCount(0);
-  await expect(page.getByText('No tienes clases próximas')).toHaveCount(0);
+  await expect(page.getByText('No tenés clases próximas')).toHaveCount(0);
   await expect(page.getByRole('navigation', { name: 'Accesos rápidos' })).toBeVisible();
 
   await tarjeta.getByRole('link', { name: 'Elegir mi primera clase' }).click();
@@ -134,7 +134,7 @@ test('una reserva CANCELADA no cuenta (sigue siendo recién llegada); una pendie
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   const otra = await montar(page, { payload: reserva('PENDIENTE_APROBACION') });
   await abrir(page);
-  await expect(page.getByText('No tienes clases próximas')).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText('No tenés clases próximas')).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId('primera-clase')).toHaveCount(0);
   expect(otra.pedidas()).toBeGreaterThan(0);
 });
@@ -155,7 +155,7 @@ for (const [titulo, payload] of [
   test(`${titulo}: no se sabe quién es, así que Inicio queda como siempre`, async ({ page }) => {
     const { pedidas } = await montar(page, { payload });
     await abrir(page);
-    await expect(page.getByText('No tienes clases próximas')).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByText('No tenés clases próximas')).toBeVisible({ timeout: 45_000 });
     await expect(page.getByTestId('primera-clase')).toHaveCount(0);
     expect(pedidas()).toBeGreaterThan(0);
   });
@@ -164,7 +164,7 @@ for (const [titulo, payload] of [
 test('alta de hace años (importada con su fecha): no es recién llegada', async ({ page }) => {
   const { a, pedidas } = await montar(page, { payload: (f) => { ((f.socia as Record<string, unknown>).socio as Record<string, unknown>).fechaAlta = '2019-03-04'; } });
   await abrir(page);
-  await expect(page.getByText('No tienes clases próximas')).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText('No tenés clases próximas')).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId('primera-clase')).toHaveCount(0);
   // Sin clase asistida ni bono, «Tu ritmo» se esconde igual: eran ceros.
   await expect(page.getByRole('region', { name: 'Lo tuyo' })).toHaveCount(0);
@@ -176,7 +176,7 @@ test('alta de hace años (importada con su fecha): no es recién llegada', async
 test('con su bono: ni tarjeta de bienvenida ni «Lo tuyo» en Inicio', async ({ page }) => {
   const { a, pedidas } = await montar(page, { bono: 5 });
   await abrir(page);
-  await expect(page.getByText('No tienes clases próximas')).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText('No tenés clases próximas')).toBeVisible({ timeout: 45_000 });
   await expect(page.getByRole('region', { name: 'Lo tuyo' })).toHaveCount(0);
   await expect(page.getByTestId('primera-clase')).toHaveCount(0);
   expect(pedidas()).toBeGreaterThan(0);

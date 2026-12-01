@@ -75,7 +75,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   const audiencia = (cargado.post.audiencia as DestinatariosCampana | null) ?? 'TODAS';
   const enAudiencia = await socioEnLaAudiencia(admin, { studioId, socioId, audiencia });
-  if (!enAudiencia) return NextResponse.json({ error: 'Este evento no está dirigido a ti' }, { status: 403 });
+  if (!enAudiencia) return NextResponse.json({ error: 'Este evento no está dirigido a vos' }, { status: 403 });
 
   const { data, error } = await admin.rpc('apuntarse_evento_comunidad', {
     p_post_id: postId,
@@ -83,7 +83,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   });
 
   if (error) {
-    return errorInterno('public/comunidad/posts/asistentes:POST', error, 'No se ha podido apuntar al evento.');
+    return errorInterno('public/comunidad/posts/asistentes:POST', error, 'No se ha podido anotar al evento.');
   }
 
   // La RPC (`apuntarse_evento_comunidad`, migración `20260826210000`) devuelve

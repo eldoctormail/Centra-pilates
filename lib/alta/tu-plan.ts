@@ -50,8 +50,8 @@ export function tarjetaDelPlan(p: { gratis: EstadoGratisApi | null | undefined; 
   const varias = p.sedes?.tipo === 'varias' ? p.sedes : null;
   const cadena = PLAN_INFO.CADENA;
   const texto = varias
-    ? `Mientras no pases de ahí, no pagas nada. Para abrir ${varias.total === 2 ? 'tu otra sede' : `tus otras ${otrasSedes(varias.total)} sedes`} en este panel: plan ${cadena.nombre}, ${precio(cadena.precioMes)}/mes, una sola suscripción para toda la cadena.`
-    : `Mientras no pases de ahí, no pagas nada. Si un día pasas, tienes ${GRATIS_MARGEN_DIAS} días para pasar a ${founding} de pago: ${precio(precioFoundingPago())}/mes, sin tope y sin permanencia, con ${COMPLEMENTOS_CORTO} aparte.`;
+    ? `Mientras no pases de ahí, no pagás nada. Para abrir ${varias.total === 2 ? 'tu otra sede' : `tus otras ${otrasSedes(varias.total)} sedes`} en este panel: plan ${cadena.nombre}, ${precio(cadena.precioMes)}/mes, una sola suscripción para toda la cadena.`
+    : `Mientras no pases de ahí, no pagás nada. Si un día pasás, tenés ${GRATIS_MARGEN_DIAS} días para pasar a ${founding} de pago: ${precio(precioFoundingPago())}/mes, sin tope y sin permanencia, con ${COMPLEMENTOS_CORTO} aparte.`;
   return {
     subtitulo: varias ? `${founding} · gratis · 1 sede` : `${founding} · gratis`,
     cifras: [

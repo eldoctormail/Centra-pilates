@@ -28,7 +28,7 @@ export function AvisoControlHorario({ pendientes, enLiquidaciones = false }: {
         </span>
         <div className="min-w-0 space-y-2">
           <h2 id="aviso-control-horario-titulo" className="text-[14px] font-semibold text-foreground">
-            Control horario: dinos cómo trabaja cada instructora
+            Control horario: decinos cómo trabaja cada instructora
           </h2>
           <p className="text-muted-foreground">
             Tus instructoras empiezan cada clase desde su app («Empezar clase») y Centra anota si la dieron y a qué hora.
@@ -37,10 +37,10 @@ export function AvisoControlHorario({ pendientes, enLiquidaciones = false }: {
           </p>
           <p className="text-muted-foreground">
             A fin de mes, una clase que terminó sin saberse si se dio no deja confirmar la liquidación: lo confirma ella
-            desde su app, o tú en <Link href="/equipo/tiempo-trabajado" className="underline">Tiempo trabajado</Link>.
+            desde su app, o vos en <Link href="/equipo/tiempo-trabajado" className="underline">Tiempo trabajado</Link>.
           </p>
           <p className="text-foreground" data-testid="aviso-control-horario-faltan">
-            {enLiquidaciones ? 'Elige la relación en su tarjeta, aquí abajo. ' : ''}
+            {enLiquidaciones ? 'Elegí la relación en su tarjeta, acá abajo. ' : ''}
             Falta decirlo de {pendientes.length === 1 ? 'una instructora' : `${pendientes.length} instructoras`}: {nombres}.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">

@@ -27,7 +27,7 @@ test('el separador no permite construir una colisión moviendo texto entre campo
 
 test('forma de la clave: 8-80 caracteres seguros; lo demás se rechaza', () => {
   assert.equal(claveCanjeValida('abcdEFGH-12_34'), true);
-  for (const mala of ['corta', 'con espacios aquí', 'x'.repeat(81), '', null, undefined, 42, 'ñandú-ñandú', "'; drop table"]) {
+  for (const mala of ['corta', 'con espacios acá', 'x'.repeat(81), '', null, undefined, 42, 'ñandú-ñandú', "'; drop table"]) {
     assert.equal(claveCanjeValida(mala), false, String(mala));
   }
 });

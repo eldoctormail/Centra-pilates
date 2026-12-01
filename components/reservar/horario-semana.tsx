@@ -181,7 +181,7 @@ export function HorarioSemana({ slots, hoy, lunes, onCambiarSemana, onElegir, fi
           </span>
           <p style={{ fontFamily: serif, fontSize: 20, fontWeight: pesoTitular(800), margin: '16px 0 0', color: 'var(--portal-ink)' }}>No hemos podido cargar el horario</p>
           <p style={{ fontSize: 13, color: 'var(--portal-muted)', margin: '6px auto 0', maxWidth: 300 }}>
-            Parece un problema de conexión. Inténtalo de nuevo en unos segundos.
+            Parece un problema de conexión. Intentalo de nuevo en unos segundos.
           </p>
           <button type="button" className="reserva-semana-foco" onClick={error.onReintentar} style={{
             marginTop: 18, minHeight: 44, padding: '0 22px', borderRadius: 999, border: 0, cursor: 'pointer',
@@ -212,7 +212,7 @@ export function HorarioSemana({ slots, hoy, lunes, onCambiarSemana, onElegir, fi
             </button>
           ) : (
             <p style={{ fontSize: 13, color: 'var(--portal-muted)', margin: '6px auto 0', maxWidth: 320 }}>
-              {slots.length === 0 ? vacio.cuerpo : 'Prueba con otra semana o cambia el filtro.'}
+              {slots.length === 0 ? vacio.cuerpo : 'Probá con otra semana o cambiá el filtro.'}
             </p>
           )}
         </div>

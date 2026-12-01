@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     .in('id', reservaIds).eq('studio_id', sesion.studioId);
   if (errReservas) {
     console.error('[devolver-bonos] no se pudieron leer las reservas', errReservas.message);
-    return NextResponse.json({ error: 'No se ha podido devolver el bono. Vuelve a intentarlo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido devolver el bono. Volvé a intentarlo.' }, { status: 500 });
   }
   // Tres filtros, y los tres importan:
   //  · `CANCELADA` — la devolución es el remate de una cancelación.
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
     .in('id', sesionIds).eq('studio_id', sesion.studioId);
   if (errSesiones) {
     console.error('[devolver-bonos] no se pudieron leer las sesiones', errSesiones.message);
-    return NextResponse.json({ error: 'No se ha podido devolver el bono. Vuelve a intentarlo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido devolver el bono. Volvé a intentarlo.' }, { status: 500 });
   }
   // Sin la sesión no se puede resolver el tipo de clase, y sin el tipo
   // `bonoDevolvible` elige el bono que caduque antes: con dos bonos vivos eso
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
   // NO es "seguir sin tipo": es un fallo.
   if ((sesiones ?? []).length !== sesionIds.length) {
     console.error('[devolver-bonos] faltan sesiones', { sesionIds, encontradas: (sesiones ?? []).length });
-    return NextResponse.json({ error: 'No se ha podido devolver el bono. Vuelve a intentarlo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido devolver el bono. Volvé a intentarlo.' }, { status: 500 });
   }
   const canceladasEnBD = new Set((sesiones ?? []).filter(s => s.cancelada === true).map(s => s.id as string));
   const canceladas = candidatas.filter(r => canceladasEnBD.has(r.sesion_id as string));

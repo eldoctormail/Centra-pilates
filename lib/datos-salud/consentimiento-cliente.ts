@@ -20,10 +20,10 @@ async function enviar(url: string, body: unknown): Promise<ResultadoConsentimien
     const data = (await res.json().catch(() => ({}))) as {
       ok?: boolean; error?: string; consentimiento?: ConsentimientoSaludVigente | null;
     };
-    if (!res.ok || !data.ok) return { ok: false, error: data.error ?? 'No se ha podido guardar. Inténtalo de nuevo.' };
+    if (!res.ok || !data.ok) return { ok: false, error: data.error ?? 'No se ha podido guardar. Intentalo de nuevo.' };
     return { ok: true, consentimiento: data.consentimiento ?? null };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 

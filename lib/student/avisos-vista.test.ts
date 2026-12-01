@@ -96,8 +96,8 @@ test('los eventos con botón existen en el catálogo y son del cliente', () => {
 test('el plazo de la oferta: hasta qué hora y cuánto queda; caducada, nada', () => {
   const hora = () => '18:36';
   const ahora = new Date('2026-10-05T16:12:00Z').getTime();
-  assert.equal(plazoDeOferta('2026-10-05T16:36:00Z', ahora, hora), 'Tienes hasta las 18:36 · quedan 24 min');
-  assert.equal(plazoDeOferta('2026-10-05T17:42:00Z', ahora, hora), 'Tienes hasta las 18:36 · quedan 1 h 30 min');
+  assert.equal(plazoDeOferta('2026-10-05T16:36:00Z', ahora, hora), 'Tenés hasta las 18:36 · quedan 24 min');
+  assert.equal(plazoDeOferta('2026-10-05T17:42:00Z', ahora, hora), 'Tenés hasta las 18:36 · quedan 1 h 30 min');
   assert.equal(plazoDeOferta('2026-10-05T16:12:00Z', ahora, hora), null);
   assert.equal(plazoDeOferta('no es fecha', ahora, hora), null);
 });

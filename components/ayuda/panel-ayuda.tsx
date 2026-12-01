@@ -166,7 +166,7 @@ function Resultados({ consulta }: { consulta: string }) {
     return () => registro.current?.cancelar();
   }, [consulta, res.length]);
   if (res.length === 0) {
-    return <p className="px-5 py-8 text-center text-[13.5px] text-muted-foreground text-pretty">No hay guías para «{consulta.trim()}». Prueba con otra palabra o escríbenos desde Mensajes.</p>;
+    return <p className="px-5 py-8 text-center text-[13.5px] text-muted-foreground text-pretty">No hay guías para «{consulta.trim()}». Probá con otra palabra o escribinos desde Mensajes.</p>;
   }
   return (
     <div className="px-4 pb-4 pt-3">
@@ -223,8 +223,8 @@ function Inicio({ ruta, conTentare, onPestana, onPreguntar }: {
           <input
             value={texto}
             onChange={e => setTexto(e.target.value)}
-            placeholder="Pregúntale a Centra…"
-            aria-label="Pregúntale a Centra"
+            placeholder="Preguntale a Centra…"
+            aria-label="Preguntale a Centra"
             className="min-w-0 flex-1 bg-transparent text-[14.5px] outline-none placeholder:text-muted-foreground"
           />
           <button type="submit" disabled={!texto.trim()} aria-label="Preguntar" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-opacity disabled:opacity-30">
@@ -264,7 +264,7 @@ function Inicio({ ruta, conTentare, onPestana, onPreguntar }: {
             <button type="button" onClick={() => onPestana('mensajes')} className={FILA}>
               <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px]" style={{ backgroundColor: 'rgba(37,211,102,.14)' }}><WhatsAppIcon size={20} /></span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-semibold">Escríbenos</span>
+                <span className="block text-[14px] font-semibold">Escribinos</span>
                 <span className="block text-[12.5px] text-muted-foreground">Te responde una persona, no una IA</span>
               </span>
               <ChevronRight size={16} aria-hidden className="shrink-0 text-muted-foreground" />
@@ -333,7 +333,7 @@ function Novedades({ onCerrar, onNovedadVista }: { onCerrar: () => void; onNoved
     <div className="pb-4">
       <Cabecera titulo="Novedades" />
       <div className="space-y-3 px-4 pt-4">
-        {fallo && <p role="alert" className="py-8 text-center text-[13.5px] text-muted-foreground">No hemos podido cargar las novedades. Vuelve a abrirlas en un momento.</p>}
+        {fallo && <p role="alert" className="py-8 text-center text-[13.5px] text-muted-foreground">No hemos podido cargar las novedades. Volvé a abrirlas en un momento.</p>}
         {!fallo && versiones === null && [0, 1].map(i => <div key={i} aria-hidden className="h-28 animate-pulse rounded-2xl bg-muted" />)}
         {versiones?.length === 0 && <p className="py-8 text-center text-[13.5px] text-muted-foreground">Todavía no hemos publicado ninguna versión.</p>}
         {versiones?.map(v => {
@@ -406,7 +406,7 @@ function Mensajes() {
     setEnviando(false);
     if (!r.ok) {
       // Se conserva lo escrito: es lo que costaría volver a teclear.
-      setError('No hemos podido enviar tu mensaje. Revisa la conexión y vuelve a intentarlo: no se ha borrado lo que has escrito.');
+      setError('No hemos podido enviar tu mensaje. Revisá la conexión y volvé a intentarlo: no se ha borrado lo que escribiste.');
       return;
     }
     setMensaje('');
@@ -430,7 +430,7 @@ function Mensajes() {
         </a>
         <p className="text-center text-[12px] text-muted-foreground">Te responde una persona, no una IA.</p>
 
-        <p className={ETIQUETA}>O déjanos un mensaje</p>
+        <p className={ETIQUETA}>O dejanos un mensaje</p>
         <div className={cn(TARJETA, 'space-y-2.5 p-3.5')}>
           {enviado ? (
             <div role="status" className="space-y-2.5 py-2 text-center">
@@ -457,7 +457,7 @@ function Mensajes() {
               <textarea
                 value={mensaje}
                 onChange={e => setMensaje(e.target.value)}
-                placeholder="Cuéntanos qué necesitas"
+                placeholder="Contanos qué necesitás"
                 aria-label="Mensaje"
                 rows={4}
                 className="w-full resize-none rounded-[14px] border border-border bg-muted px-3 py-2.5 text-[14px] outline-none focus:border-foreground/40"

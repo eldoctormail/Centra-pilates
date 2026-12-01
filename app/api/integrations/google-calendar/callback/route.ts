@@ -45,6 +45,6 @@ export async function GET(req: NextRequest) {
     return redirigir('google_calendar_connected=1');
   } catch (err) {
     console.error('[integrations/google-calendar/callback]', err instanceof Error ? err.message : err);
-    return redirigir(`google_calendar_error=${encodeURIComponent('No se pudo completar la conexión con Google Calendar. Inténtalo de nuevo.')}`);
+    return redirigir(`google_calendar_error=${encodeURIComponent('No se pudo completar la conexión con Google Calendar. Intentalo de nuevo.')}`);
   }
 }

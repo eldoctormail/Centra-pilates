@@ -29,10 +29,10 @@ function diaMes(ymd: string | null): string {
 }
 
 function quePide(p: PeticionPlazaFija): string {
-  if (p.tipo === 'CREAR') return 'Pide clase fija';
-  if (p.tipo === 'CREAR_CLASE_FIJA') return 'Pide una clase fija';
-  if (p.tipo === 'AMPLIAR_CLASE_FIJA') return 'Pide ampliar su clase fija';
-  if (p.tipo === 'PAUSAR') return 'Pide pausar su clase fija';
+  if (p.tipo === 'CREAR') return 'Pedí clase fija';
+  if (p.tipo === 'CREAR_CLASE_FIJA') return 'Pedí una clase fija';
+  if (p.tipo === 'AMPLIAR_CLASE_FIJA') return 'Pedí ampliar su clase fija';
+  if (p.tipo === 'PAUSAR') return 'Pedí pausar su clase fija';
   return 'Vuelta de su pausa';
 }
 
@@ -133,8 +133,8 @@ export function PlazasFijasPorDecidir({ onToast }: { onToast: MostrarToast }) {
                 onChange={(e) => setMotivos((prev) => ({ ...prev, [p.id]: e.target.value }))}
                 maxLength={MAX_MOTIVO}
                 disabled={enviando === p.id}
-                placeholder="Motivo si no la apruebas (opcional, lo verá ella)"
-                aria-label={`Motivo si no la apruebas (opcional): ${p.socia}`}
+                placeholder="Motivo si no la aprobás (opcional, lo verá ella)"
+                aria-label={`Motivo si no la aprobás (opcional): ${p.socia}`}
                 className="h-9 min-w-0 rounded-lg border border-border bg-background px-3 text-[13px] placeholder:text-muted-foreground"
               />
               {confirmandoQuitar === p.id ? (

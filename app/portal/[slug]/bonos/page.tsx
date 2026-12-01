@@ -86,7 +86,7 @@ function MiPlan() {
       toast(r === 'confirmada'
         ? 'Compra confirmada · ya está en Mi plan ✓'
         // NO es un error: el webhook puede completarla en un minuto.
-        : r === 'tardando' ? 'Pago recibido. Aparecerá en Mi plan en unos instantes.' : 'Pago recibido. Mira Mi plan en un momento.');
+        : r === 'tardando' ? 'Pago recibido. Aparecerá en Mi plan en unos instantes.' : 'Pago recibido. Mirá Mi plan en un momento.');
       reintentar();
     });
   }, [aviso, sp, estudio.slug, toast, reintentar]);
@@ -183,7 +183,7 @@ function MiPlan() {
               />
             )}
 
-            {t.otros.length > 0 && (t.cuota || t.bono) && <p className="t-label" style={{ margin: 'var(--s-1) 0 0' }}>{t.cuota && t.bono ? 'Otros' : 'También tienes'}</p>}
+            {t.otros.length > 0 && (t.cuota || t.bono) && <p className="t-label" style={{ margin: 'var(--s-1) 0 0' }}>{t.cuota && t.bono ? 'Otros' : 'También tenés'}</p>}
             {t.otros.map((b) => <CreditCard key={b.id} bono={b} />)}
 
             {recup && (
@@ -227,10 +227,10 @@ function MiPlan() {
                 // La recién llegada: no se le promete nada que su estudio no venda.
                 <EmptyState
                   ilustracion="bono"
-                  titulo="Aún no tienes cuota ni bono"
+                  titulo="Aún no tenés cuota ni bono"
                   cuerpo={tienda
-                    ? 'Cuando compres una cuota o un bono, aquí verás lo que te queda y hasta cuándo.'
-                    : 'Cuando tu estudio te dé una cuota o un bono, aquí verás lo que te queda y hasta cuándo.'}
+                    ? 'Cuando compres una cuota o un bono, acá verás lo que te queda y hasta cuándo.'
+                    : 'Cuando tu estudio te dé una cuota o un bono, acá verás lo que te queda y hasta cuándo.'}
                   accion={tienda ? 'Ver la tienda' : undefined}
                   href={tienda ? href('/comprar') : undefined}
                 />
@@ -255,7 +255,7 @@ function MiPlan() {
               )}
               <FilaAccion
                 icono="recibo" titulo="Recibos" href={href('/pagos')} testId="mi-plan-recibos"
-                detalle={ultimo ? [ultimo.fecha ? `Último: ${diaMes(ultimo.fecha)}` : 'Último', euros(ultimo.importe), ESTADO_PAGO[ultimo.estado].txt].join(' · ') : 'Aún no tienes ninguno'}
+                detalle={ultimo ? [ultimo.fecha ? `Último: ${diaMes(ultimo.fecha)}` : 'Último', euros(ultimo.importe), ESTADO_PAGO[ultimo.estado].txt].join(' · ') : 'Aún no tenés ninguno'}
               />
             </section>
 

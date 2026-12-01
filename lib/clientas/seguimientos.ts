@@ -26,7 +26,7 @@ export const ES_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f
 
 /** Un día real ('2026-02-30' no lo es) entre hoy y dentro de un año. */
 export function validarFechaSeguimiento(venceEl: unknown, hoyISO: string): { ok: true; venceEl: string } | { ok: false; error: string } {
-  if (typeof venceEl !== 'string' || !ES_DIA.test(venceEl)) return { ok: false, error: 'Elige para cuándo.' };
+  if (typeof venceEl !== 'string' || !ES_DIA.test(venceEl)) return { ok: false, error: 'Elegí para cuándo.' };
   const d = new Date(`${venceEl}T12:00:00Z`);
   if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== venceEl) return { ok: false, error: 'Esa fecha no existe.' };
   const n = diasEntre(hoyISO, venceEl);
@@ -39,7 +39,7 @@ export function validarSeguimiento(cuerpo: unknown, hoyISO: string): { ok: true;
   const c = (cuerpo && typeof cuerpo === 'object' ? cuerpo : {}) as Record<string, unknown>;
   if (typeof c.socioId !== 'string' || !c.socioId) return { ok: false, error: 'Falta el cliente.' };
   const titulo = typeof c.titulo === 'string' ? c.titulo.trim() : '';
-  if (!titulo) return { ok: false, error: 'Escribe qué hay que hacer.' };
+  if (!titulo) return { ok: false, error: 'Escribí qué hay que hacer.' };
   if (titulo.length > TITULO_SEGUIMIENTO_MAX) return { ok: false, error: `Como mucho ${TITULO_SEGUIMIENTO_MAX} caracteres.` };
   const fecha = validarFechaSeguimiento(c.venceEl, hoyISO);
   if (!fecha.ok) return fecha;

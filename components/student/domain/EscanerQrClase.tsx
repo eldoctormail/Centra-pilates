@@ -63,7 +63,7 @@ export function EscanerQrClase({ slug, sesionId, onAsistio, onSesionCaducada }: 
       // Solo van al servidor los QR de acceso de Centra: el código de una caja
       // o de un cartel no es un intento de entrar.
       if (!leerTokenQr(valor)) {
-        setError('Ese código no es un QR de acceso. Pídele que abra Perfil → QR de acceso en su app.');
+        setError('Ese código no es un QR de acceso. Pedile que abra Perfil → QR de acceso en su app.');
         return;
       }
       void escanear(valor);
@@ -130,7 +130,7 @@ export function EscanerQrClase({ slug, sesionId, onAsistio, onSesionCaducada }: 
             {camara === 'pidiendo' && <p className="t-meta">Pidiendo permiso…</p>}
             {camara === 'sin-permiso' && (
               <p className="t-meta" style={{ lineHeight: 1.5 }}>
-                No hay permiso para usar la cámara. Actívalo en los ajustes del móvil, o márcala en la lista.
+                No hay permiso para usar la cámara. Activalo en los ajustes del celular, o marcala en la lista.
               </p>
             )}
           </div>
@@ -184,7 +184,7 @@ function Resultado({ r, decidiendo, onDecidir, onOtra }: {
         )}
         {detalles.map(d => <p key={d} className="t-small" style={{ margin: 0, fontWeight: 600 }}>{d}</p>)}
         {r.motivo === 'PENDIENTE_APROBACION' && (
-          <p className="t-small t-dim" style={{ margin: 0 }}>Aprobarla es cosa del estudio: avísales si tiene que entrar.</p>
+          <p className="t-small t-dim" style={{ margin: 0 }}>Aprobarla es cosa del estudio: avisales si tiene que entrar.</p>
         )}
         {r.asistenciaMarcada && <p className="t-meta" style={{ margin: 0 }}>Marcada en la lista.</p>}
         {r.asistenciaAlTerminar && <p className="t-meta" style={{ margin: 0 }}>Esta clase no pasa lista: su asistencia se marca sola al terminar.</p>}

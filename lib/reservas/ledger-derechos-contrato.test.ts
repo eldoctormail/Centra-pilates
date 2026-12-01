@@ -108,7 +108,7 @@ test('⚠️ consumir_bono_interno: «sin saldo» se mira con `v_saldo is null`,
   assert.match(trasElUpdate.slice(0, hasta), /if v_saldo is null then/);
 });
 
-test('las funciones del motor conservan SUS guardas (solo ganan el contexto)', () => {
+test('las funciones del motor conservan SUS guardás (solo ganan el contexto)', () => {
   const sql = migracion();
   const consumir = cuerpoDe(sql, 'consumir_bono_interno');
   for (const guarda of [

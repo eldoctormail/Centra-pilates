@@ -27,5 +27,5 @@ export function textoNoAbrir(motivo: MotivoNoAbrir): string {
   if (motivo === 'MENOR') return TEXTO_MENOR_CHAT;
   return motivo === 'SIN_CUENTA'
     ? 'Este cliente todavía no usa la app, así que no puede recibir mensajes.'
-    : 'Podrás escribirle cuando tenga una clase confirmada contigo.';
+    : 'Podrás escribirle cuando tenga una clase confirmada con vos.';
 }

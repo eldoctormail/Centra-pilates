@@ -43,7 +43,7 @@ test('el teléfono es opcional, pero si viene tiene que parecer un teléfono', (
   const sin = validarConsulta({ ...base, telefono: '' });
   assert.ok(sin.ok);
   assert.equal(sin.consulta.telefono, null);
-  assert.equal(validarConsulta({ ...base, telefono: 'llámame' }).ok, false);
+  assert.equal(validarConsulta({ ...base, telefono: 'llamame' }).ok, false);
 });
 
 test('una etiqueta de origen que no cumple el formato se descarta, sin perder la consulta', () => {
@@ -100,7 +100,7 @@ test('la purga VIGENTE (la última que la programa) borra también las descartad
   assert.ok(!/grant\s+insert[^;]*on table public\.consultas_contacto to authenticated/.test(ultima));
 });
 
-test('una interesada apuntada a mano: nombre, un teléfono o un email, de dónde vino y qué preguntó', () => {
+test('una interesada anotada a mano: nombre, un teléfono o un email, de dónde vino y qué preguntó', () => {
   const ok = validarConsultaManual({ nombre: '  Rocío   Lara ', telefono: '600 111 222', canal: 'INSTAGRAM', mensaje: ' ¿Hay clases por la tarde? ' });
   assert.deepEqual(ok, { ok: true, consulta: { nombre: 'Rocío Lara', email: null, telefono: '600 111 222', canal: 'INSTAGRAM', mensaje: '¿Hay clases por la tarde?' } });
   // Sin ninguna forma de contestarle, no.

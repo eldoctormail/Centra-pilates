@@ -183,9 +183,9 @@ export function estadoPaginaDesdeLectura(lectura: {
   error: unknown;
 }): EstadoPaginaRespuesta {
   if (lectura.error)
-    return { status: 503, body: { error: 'No se ha podido leer la visibilidad de tu página. Vuelve a intentarlo.' } };
+    return { status: 503, body: { error: 'No se ha podido leer la visibilidad de tu página. Volvé a intentarlo.' } };
   if (!lectura.data)
-    return { status: 404, body: { error: 'No se ha encontrado tu estudio. Recarga la página y vuelve a intentarlo.' } };
+    return { status: 404, body: { error: 'No se ha encontrado tu estudio. Recargá la página y volvé a intentarlo.' } };
   return {
     status: 200,
     body: {
@@ -290,6 +290,6 @@ export function respuestaPuertaPublica(puerta: PuertaPublica):
   | { status: 503; body: { error: string } }
   | null {
   if (puerta === 'cerrada') return { status: 403, body: { error: MENSAJE_NO_ACEPTA_RESERVAS, codigo: 'PAGINA_OCULTA' } };
-  if (puerta === 'sin-leer') return { status: 503, body: { error: 'No se ha podido comprobar el estudio. Vuelve a intentarlo.' } };
+  if (puerta === 'sin-leer') return { status: 503, body: { error: 'No se ha podido comprobar el estudio. Volvé a intentarlo.' } };
   return null;
 }

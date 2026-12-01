@@ -97,7 +97,7 @@ async function subirConTeclado(page: Page, nombre: string, puestos: number) {
   const desde = nombres.indexOf(nombre) + 1;
   await asa.focus();
   await page.keyboard.press('Space');
-  await expect(anuncio).toHaveText(`Has cogido ${nombre}. Está en el puesto ${desde} de ${total}.`);
+  await expect(anuncio).toHaveText(`Tomaste ${nombre}. Está en el puesto ${desde} de ${total}.`);
   // dnd-kit empieza a escuchar las flechas en un `setTimeout` tras coger el
   // elemento: una vuelta del bucle de eventos basta para que ya esté (una
   // persona nunca pulsa tan rápido; el test, sí).
@@ -123,7 +123,7 @@ test.describe('Ordenar los tipos de clase', () => {
     // Sin ninguno colocado: por nombre, como siempre, y sin prometer que la
     // alumna los vea así.
     await expect.poll(() => ordenEnPantalla(page)).toEqual(['Barre', 'Mat', 'Reformer']);
-    await expect(page.getByText('Arrástralos por el asa para decidir en qué orden los ve tu cliente al reservar.')).toBeVisible();
+    await expect(page.getByText('Arrastralos por el asa para decidir en qué orden los ve tu cliente al reservar.')).toBeVisible();
 
     await subirConTeclado(page, 'Reformer', 2);
 
@@ -134,7 +134,7 @@ test.describe('Ordenar los tipos de clase', () => {
       ['tc-mat', { orden: 2 }],
       ['tc-reformer', { orden: 0 }],
     ]);
-    await expect(page.getByText('En este orden los ve tu cliente al reservar. Arrástralos por el asa para cambiarlo.')).toBeVisible();
+    await expect(page.getByText('En este orden los ve tu cliente al reservar. Arrastralos por el asa para cambiarlo.')).toBeVisible();
   });
 
   test('ya ordenados: solo se escriben las filas que cambian de sitio', async ({ page }) => {
@@ -156,7 +156,7 @@ test.describe('Ordenar los tipos de clase', () => {
     expect(patches.map(p => [p.id, p.body]).sort()).toEqual([['b', { orden: 2 }], ['c', { orden: 1 }]]);
   });
 
-  test('también arrastrando con el ratón', async ({ page }) => {
+  test('también arrastrando con el mouse', async ({ page }) => {
     const { patches } = await montar(page, {
       tipos: [
         { id: 'a', nombre: 'Aéreo', orden: 0 },

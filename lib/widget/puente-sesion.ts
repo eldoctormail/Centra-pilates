@@ -268,7 +268,7 @@ export function olvidarSesionDelPuente(almacen: Pick<Storage, 'removeItem'> | nu
 export const RUTA_CUENTA_DE_EQUIPO = '/api/auth/cuenta-de-equipo';
 export const MOTIVO_CUENTA_DE_EQUIPO = 'cuenta_de_equipo';
 export const MENSAJE_CUENTA_DE_EQUIPO = 'Esta cuenta es de un equipo de Centra: entra desde tentare.app.';
-export const ERROR_COMPROBAR_CUENTA = 'No se ha podido iniciar sesión. Inténtalo de nuevo en unos segundos.';
+export const ERROR_COMPROBAR_CUENTA = 'No se ha podido iniciar sesión. Intentalo de nuevo en unos segundos.';
 
 export type VeredictoCuenta = 'alumna' | 'equipo' | 'sin-respuesta';
 

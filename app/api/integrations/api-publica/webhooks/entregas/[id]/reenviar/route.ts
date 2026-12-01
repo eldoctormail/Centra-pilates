@@ -22,7 +22,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!e) return NextResponse.json({ error: 'Entrega no encontrada' }, { status: 404 });
   const w = (Array.isArray(e.api_webhooks) ? e.api_webhooks[0] : e.api_webhooks) as { desactivado_en: string | null; borrado_en: string | null } | null;
   if (!w || w.borrado_en) return NextResponse.json({ error: 'Entrega no encontrada' }, { status: 404 });
-  if (w.desactivado_en) return NextResponse.json({ error: 'Activa el webhook antes de reenviar.' }, { status: 409 });
+  if (w.desactivado_en) return NextResponse.json({ error: 'Activá el webhook antes de reenviar.' }, { status: 409 });
   if (e.estado === 'PENDIENTE') return NextResponse.json({ error: 'Ya está en cola.' }, { status: 409 });
   const { error } = await g.admin.from('api_webhook_entregas')
     .update({ estado: 'PENDIENTE', intentos: 0, proximo_intento_en: new Date().toISOString(), ultimo_error: null })

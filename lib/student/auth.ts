@@ -49,7 +49,7 @@ export function useAuthStudent(slug: string) {
     // para ofrecer la salida correcta, y comparar mensajes traducidos sería
     // atarla a la redacción.
     return {
-      error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido iniciar sesión. Inténtalo de nuevo en unos segundos.')),
+      error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido iniciar sesión. Intentalo de nuevo en unos segundos.')),
       codigo: codigoDeError(error.message),
     };
   }, []);
@@ -70,7 +70,7 @@ export function useAuthStudent(slug: string) {
     if (!error) return { ok: true };
     const esperaS = segundosHastaOtroCorreo(error.message);
     return {
-      error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No hemos podido mandarte el código. Inténtalo de nuevo en unos segundos.')),
+      error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No hemos podido mandarte el código. Intentalo de nuevo en unos segundos.')),
       ...(esperaS !== null ? { esperaS } : {}),
     };
   }, [base]);
@@ -88,7 +88,7 @@ export function useAuthStudent(slug: string) {
       options: { emailRedirectTo: `${window.location.origin}${base}/acceso/verificar`, captchaToken },
     });
     if (captchaToken) captchaGastado();
-    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido crear la cuenta. Inténtalo de nuevo en unos segundos.')) } : { ok: true };
+    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido crear la cuenta. Intentalo de nuevo en unos segundos.')) } : { ok: true };
   }, [base]);
 
   /**
@@ -102,7 +102,7 @@ export function useAuthStudent(slug: string) {
       options: { emailRedirectTo: `${window.location.origin}${base}/acceso/verificar`, captchaToken },
     });
     if (captchaToken) captchaGastado();
-    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido enviar otro código. Inténtalo de nuevo en unos segundos.')) } : { ok: true };
+    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido enviar otro código. Intentalo de nuevo en unos segundos.')) } : { ok: true };
   }, [base]);
 
   /**
@@ -115,7 +115,7 @@ export function useAuthStudent(slug: string) {
    */
   const fijarPassword = useCallback(async (password: string): Promise<ResultadoAuth> => {
     const { error } = await supabasePortal.auth.updateUser({ password });
-    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido guardar la contraseña. Inténtalo de nuevo.')) } : { ok: true };
+    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido guardar la contraseña. Intentalo de nuevo.')) } : { ok: true };
   }, []);
 
   /**
@@ -146,7 +146,7 @@ export function useAuthStudent(slug: string) {
     if (crudo.includes('current password') || crudo.includes('invalid') || crudo.includes('credentials')) {
       return { error: 'La contraseña actual no es correcta.' };
     }
-    return { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido cambiar la contraseña. Inténtalo de nuevo.')) };
+    return { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido cambiar la contraseña. Intentalo de nuevo.')) };
   }, []);
 
   /**
@@ -175,7 +175,7 @@ export function useAuthStudent(slug: string) {
       // texto lo pone aquí y no `traducirAuth` porque al registrarse el mismo
       // fallo pide otra salida distinta.
       if (emailYaEnUso(error.message)) return { error: 'Ese email ya está en uso en otra cuenta.' };
-      return { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido cambiar el email. Inténtalo de nuevo.')) };
+      return { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido cambiar el email. Intentalo de nuevo.')) };
     }
     // Si el usuario devuelto sigue con el email viejo, quedó pendiente de que
     // abra el enlace. Es el caso NORMAL con la confirmación segura activada.
@@ -189,7 +189,7 @@ export function useAuthStudent(slug: string) {
       captchaToken,
     });
     if (captchaToken) captchaGastado();
-    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido enviar el enlace. Inténtalo de nuevo en unos segundos.')) } : { ok: true };
+    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido enviar el enlace. Intentalo de nuevo en unos segundos.')) } : { ok: true };
   }, [base]);
 
   /**

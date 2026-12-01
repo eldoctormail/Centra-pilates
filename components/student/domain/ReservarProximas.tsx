@@ -86,12 +86,12 @@ export function ReservarProximas({ sesionId, saldo, ventanaCancelacionHoras, onR
         : { padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}
     >
       <div>
-        <p style={{ margin: 0, fontSize: 'var(--t-body)', fontWeight: 800 }}>{embebido ? 'Reservar las próximas' : 'Reserva las próximas clases con tu bono'}</p>
+        <p style={{ margin: 0, fontSize: 'var(--t-body)', fontWeight: 800 }}>{embebido ? 'Reservar las próximas' : 'Reservá las próximas clases con tu bono'}</p>
         {/* El saldo es el de ANTES de reservar: con las clases ya reservadas, el resumen de abajo dice cuántas quedan, y
             dejar esta frase decía «Tienes 8» justo encima de «te quedan 4». */}
         {!hecho && (
           <p className="t-meta" style={{ margin: '3px 0 0' }}>
-            Una clase cada semana, a la misma hora.{embebido ? '' : ` Tienes ${saldo === 1 ? '1 sesión' : `${saldo} sesiones`} en tu bono.`}
+            Una clase cada semana, a la misma hora.{embebido ? '' : ` Tenés ${saldo === 1 ? '1 sesión' : `${saldo} sesiones`} en tu bono.`}
           </p>
         )}
       </div>

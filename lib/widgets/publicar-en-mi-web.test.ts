@@ -35,7 +35,7 @@ test('⚠️ lo que va en el HTML (ancho, carga, botón) NUNCA está sin publica
     const cambio: Record<string, unknown> = {};
     for (const k of g.campos) {
       const v = CONFIG_POR_DEFECTO[k];
-      cambio[k] = typeof v === 'boolean' ? !v : k === 'ancho' ? 'compacto' : k === 'estiloBoton' ? 'contorno' : k === 'abrirEn' ? 'misma' : 'Ven a probar';
+      cambio[k] = typeof v === 'boolean' ? !v : k === 'ancho' ? 'compacto' : k === 'estiloBoton' ? 'contorno' : k === 'abrirEn' ? 'misma' : 'Vení a probar';
     }
     const p = pendientes({ ahora: { horario: conf(cambio as Partial<ConfigConstructor>) } });
     assert.deepEqual(p.piezas, [], g.nombre);
@@ -92,9 +92,9 @@ test('resumenPublicacion: todo bien, a medias y todo mal; nunca «Publicado» a 
   assert.equal(resumenPublicacion([]), null);
   assert.deepEqual(resumenPublicacion([{ que: estilo, ok: true }, { que: horario, ok: true }]), { tono: 'ok', texto: 'Publicado. Tu web lo enseñará en unos minutos.' });
 
-  const parcial = resumenPublicacion([{ que: estilo, ok: true }, { que: precios, ok: false, error: 'No se han podido aplicar los cambios. Vuelve a intentarlo.' }])!;
+  const parcial = resumenPublicacion([{ que: estilo, ok: true }, { que: precios, ok: false, error: 'No se han podido aplicar los cambios. Volvé a intentarlo.' }])!;
   assert.equal(parcial.tono, 'parcial');
-  assert.equal(parcial.texto, 'Publicado el estilo. «Tus precios» no se ha podido publicar: No se han podido aplicar los cambios. Vuelve a intentarlo.');
+  assert.equal(parcial.texto, 'Publicado el estilo. «Tus precios» no se ha podido publicar: No se han podido aplicar los cambios. Volvé a intentarlo.');
 
   const dos = resumenPublicacion([{ que: estilo, ok: true }, { que: precios, ok: false, error: 'x' }, { que: horario, ok: false, error: 'x' }])!;
   assert.match(dos.texto, /«Tus precios» y «Tu horario» no se han podido publicar/);
@@ -105,7 +105,7 @@ test('resumenPublicacion: todo bien, a medias y todo mal; nunca «Publicado» a 
 });
 
 test('un 409 se dice como lo que es: otra pestaña publicó, se ha vuelto a leer y no se reintenta solo', () => {
-  const r = resumenPublicacion([{ que: { tipo: 'pieza', id: 'horario', nombre: 'Tu horario' }, ok: false, error: 'Recarga la página…', motivo: 'cambiado' }])!;
+  const r = resumenPublicacion([{ que: { tipo: 'pieza', id: 'horario', nombre: 'Tu horario' }, ok: false, error: 'Recargá la página…', motivo: 'cambiado' }])!;
   assert.equal(r.tono, 'error');
   assert.match(r.texto, /^«Tu horario» acaba de cambiar desde otra pestaña\. Hemos vuelto a leer/);
   const e = resumenPublicacion([{ que: { tipo: 'estilo' }, ok: false, error: 'x', motivo: 'cambiado' }])!;

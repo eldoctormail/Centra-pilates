@@ -71,7 +71,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
 
   // Las pantallas REALES del panel que enseña cada paso (lib/demo/panel): Configuración con SUS reglas y el calendario.
   const reglasPanel = { ventanaCancelacionHoras: p.ventanaCancelacionHoras, recuperacionAutoSemanal: p.repartoAutomatico, recuperacionSoloEnLaSemana: p.soloEnLaSemana };
-  const config = (titular: string, detalle: string) => ({ ruta: '/configuracion?tab=reservas', reglas: reglasPanel, foco: ['Dar recuperaciones solas al cerrar la semana', 'Recuperaciones'], pistas: ['Aquí se decide si las recuperaciones se dan solas al cerrar la semana.', 'Pulsa «Recuperaciones»: ahí se decide si se dan solas y cuánto duran.'], titular, detalle });
+  const config = (titular: string, detalle: string) => ({ ruta: '/configuracion?tab=reservas', reglas: reglasPanel, foco: ['Dar recuperaciones solas al cerrar la semana', 'Recuperaciones'], pistas: ['Acá se decide si las recuperaciones se dan solas al cerrar la semana.', 'Tocá «Recuperaciones»: ahí se decide si se dan solas y cuánto duran.'], titular, detalle });
   // La semana de la alumna se ve en SU ficha (sus próximas clases), no en el calendario de todo el estudio.
   const calendario = (titular: string, detalle: string) => ({ ruta: '/clientas/soc-1', foco: ['Próximas clases'], titular, detalle });
 
@@ -85,7 +85,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
       fuente: 'derechoDeRecuperaciones',
     },
     vuelve: {
-      texto: 'Si vuelve a apuntarse a la misma clase, no ha perdido nada y no se le da recuperación.',
+      texto: 'Si vuelve a anotarse a la misma clase, no ha perdido nada y no se le da recuperación.',
       fuente: 'canceladasCompensables',
     },
     barrido: {
@@ -135,7 +135,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
     },
     {
       pantalla: calendario(algunaATiempo ? 'Cancelación a tiempo' : 'Cancelación tardía', algunaATiempo ? 'El hueco de la semana queda libre para otra clase.' : 'Es tardía: no se compensa con ninguna recuperación.'),
-      id: 'aviso', titulo: 'Avisa de que no puede ir',
+      id: 'aviso', titulo: 'Avisá de que no puede ir',
       proposito: 'Cancela desde su app. Que sea a tiempo o tarde decide todo lo demás.',
       bloques: [
         { tipo: 'semana', dias: DIAS.map((d) => {
@@ -162,7 +162,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
         { k: 'Límite semanal', v: String(p.limiteSemanal) },
         { k: 'Clases que cuentan (reservadas y no canceladas)', v: String(usadas) },
         { k: 'Hueco sin usar', v: String(huecoLibre), tono: huecoLibre ? 'ok' : 'neutro' },
-        ...(p.vuelveAReservarLaMisma ? [{ k: 'Vuelve a apuntarse a la misma clase', v: 'Sí: no pierde nada', tono: 'ok' as const }] : []),
+        ...(p.vuelveAReservarLaMisma ? [{ k: 'Volvé a anotarse a la misma clase', v: 'Sí: no pierde nada', tono: 'ok' as const }] : []),
       ] }],
       porQue: [regla.hueco, regla.vuelve],
     },
@@ -184,7 +184,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
             : p.soloEnLaSemana
               ? 'La semana es la ventana: el hueco solo servía dentro de esa semana y no genera recuperación.'
               : derecho === 0
-                ? p.vuelveAReservarLaMisma ? 'Volvió a apuntarse a esa clase: no perdió ninguna.' : huecoLibre === 0 ? 'No le queda hueco sin usar, así que no se compensa nada.' : 'Ninguna de sus cancelaciones compensa.'
+                ? p.vuelveAReservarLaMisma ? 'Volvió a anotarse a esa clase: no perdió ninguna.' : huecoLibre === 0 ? 'No le queda hueco sin usar, así que no se compensa nada.' : 'Ninguna de sus cancelaciones compensa.'
                 : 'Canceló a tiempo y se quedó con hueco sin usar: se le compensa.',
           tono: recuperaciones > 0 ? 'ok' : 'neutro' },
       ],

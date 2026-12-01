@@ -21,7 +21,7 @@ const articulo: Articulo = {
   respuesta:
     'bsport vs TIMP: los dos cubren reservas, bonos, cobros y app para tus alumnas. bsport está hecho para estudios boutique: no publica precios y reserva la app con tu marca y las sustituciones automáticas a sus planes altos. TIMP sirve a muchos negocios de clases y citas: de 50 a 170 € al mes por centro, 3 meses mínimos en la mayoría de planes y 15 días de prueba. Como alternativa con precio publicado, Centra es gratis hasta 150 reservas al mes, sin permanencia, y la app con tu marca va en todos los planes.',
   entradilla:
-    'Si estás evaluando bsport para tu estudio de pilates y te han hablado de TIMP, aquí tienes bsport vs TIMP lado a lado, con lo que consta hoy en la web de cada uno, para quién encaja cada uno y qué preguntar en la demo. Lo escribe Centra, que no es ninguno de los dos.',
+    'Si estás evaluando bsport para tu estudio de pilates y te han hablado de TIMP, acá tenés bsport vs TIMP lado a lado, con lo que consta hoy en la web de cada uno, para quién encaja cada uno y qué preguntar en la demo. Lo escribe Centra, que no es ninguno de los dos.',
   secciones: [
     {
       id: 'bsport-vs-timp-dos-enfoques',
@@ -35,7 +35,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En un estudio boutique de pilates, la diferencia se nota en cuatro cosas: si sabes el precio antes de hablar con ventas, cuánto te atas, qué app instalan tus alumnas y qué pasa con la clase cuando falla una instructora.',
+            'En un estudio boutique de pilates, la diferencia se nota en cuatro cosas: si sabés el precio antes de hablar con ventas, cuánto te atas, qué app instalan tus alumnas y qué pasa con la clase cuando falla una instructora.',
         },
         {
           t: 'nota',
@@ -70,7 +70,7 @@ const articulo: Articulo = {
               '3 meses mínimos «en la mayoría de planes»; la baja, con 15 días de preaviso',
             ],
             [
-              'Prueba gratis',
+              'Probá gratis',
               'No hay prueba estándar; periodo inicial gratuito para estudios nuevos, dentro del contrato',
               '15 días gratis y sin compromiso, más un panel de prueba',
             ],
@@ -81,7 +81,7 @@ const articulo: Articulo = {
             ],
             [
               'Cobros',
-              'Tarjeta, Apple Pay, Google Pay, PayPal y SEPA; reintenta los cobros fallidos; el porcentaje de comisión no consta',
+              'Tarjeta, Apple Pay, Google Pay, PayPal y SEPA; reintentá los cobros fallidos; el porcentaje de comisión no consta',
               'Con Stripe: tarjeta, domiciliación y remesas SEPA; comisión publicada de 0,65-1,05 % + 0,15 € por tarjeta y 0,40 € por recibo de remesa, más IVA',
             ],
             [
@@ -119,12 +119,12 @@ const articulo: Articulo = {
             {
               titulo: 'Saber lo que vas a pagar',
               texto:
-                'En TIMP el plan depende de cuántas profesionales trabajan en el centro: por ejemplo, con cuatro instructoras ya no te vale Basic y pasas a Pro, 130 € al mes. En bsport la cifra llega en la demo; su web asegura que no obliga a subir de plan ni oculta gastos.',
+                'En TIMP el plan depende de cuántas profesionales trabajan en el centro: por ejemplo, con cuatro instructoras ya no te vale Basic y pasás a Pro, 130 € al mes. En bsport la cifra llega en la demo; su web asegura que no obliga a subir de plan ni oculta gastos.',
             },
             {
               titulo: 'Cuánto te atas',
               texto:
-                'TIMP pide 3 meses mínimos en la mayoría de planes y 15 días de preaviso antes del siguiente cobro. En bsport, la duración del contrato no consta: pídela por escrito.',
+                'TIMP pide 3 meses mínimos en la mayoría de planes y 15 días de preaviso antes del siguiente cobro. En bsport, la duración del contrato no consta: pedila por escrito.',
             },
             {
               titulo: 'La app de tus alumnas',
@@ -134,12 +134,12 @@ const articulo: Articulo = {
             {
               titulo: 'Reformer: elegir máquina',
               texto:
-                'bsport dice que la alumna puede reservar «su reformer o esterilla favorita», con la función «Elige tu estudio» del plan Elevate. TIMP usa «recursos», como una sala o una máquina, para limitar el aforo, pero no consta que la alumna elija máquina.',
+                'bsport dice que la alumna puede reservar «su reformer o esterilla favorita», con la función «Elegí tu estudio» del plan Elevate. TIMP usa «recursos», como una sala o una máquina, para limitar el aforo, pero no consta que la alumna elija máquina.',
             },
             {
               titulo: 'La clase sin instructora',
               texto:
-                'bsport anuncia sustitución automática en Elevate: la herramienta «sigue buscando hasta encontrar un sustituto»; su centro de ayuda la trata como un complemento que activa el gestor de cuenta. En TIMP cambias tú el profesional de la sesión. Con cualquiera, ten un protocolo: [cómo cubrir la baja de una instructora](/recursos/cubrir-baja-instructora).',
+                'bsport anuncia sustitución automática en Elevate: la herramienta «sigue buscando hasta encontrar un sustituto»; su centro de ayuda la trata como un complemento que activa el gestor de cuenta. En TIMP cambiás vos el profesional de la sesión. Con cualquiera, ten un protocolo: [cómo cubrir la baja de una instructora](/recursos/cubrir-baja-instructora).',
             },
             {
               titulo: 'Facturas y Veri*Factu',
@@ -162,21 +162,21 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            'Das reformer y quieres que la alumna elija su máquina al reservar.',
-            'Quieres una app nativa con el nombre de tu estudio en las tiendas.',
-            'Tienes varias instructoras y quieres que la sustituta se busque sola.',
+            'Das reformer y querés que la alumna elija su máquina al reservar.',
+            'Querés una app nativa con el nombre de tu estudio en las tiendas.',
+            'Tenés varias instructoras y querés que la sustituta se busque sola.',
             'Vas a abrir: da acceso gratuito a los estudios nuevos durante la puesta en marcha.',
-            'Prefieres un gestor de cuenta que te acompañe, aunque el precio llegue en la demo.',
+            'Preferís un gestor de cuenta que te acompañe, aunque el precio llegue en la demo.',
           ],
         },
         { t: 'p', texto: '**TIMP encaja si…**' },
         {
           t: 'lista',
           items: [
-            'Quieres saber el precio antes de hablar con nadie.',
-            'Prefieres probarlo tú: 15 días gratis y un panel de prueba.',
+            'Querés saber el precio antes de hablar con nadie.',
+            'Preferís probarlo vos: 15 días gratis y un panel de prueba.',
             'Te basta una app instalable con tu logo, incluida en todos los planes.',
-            'Combinas pilates con fisioterapia u otras citas, o quieres historiales clínicos (desde Basic).',
+            'Combinás pilates con fisioterapia u otras citas, o querés historiales clínicos (desde Basic).',
             'Tu estudio está en el País Vasco: dice que ya trabajaba con TicketBAI antes de Verifactu.',
           ],
         },
@@ -217,7 +217,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Y a los dos: qué se migra (alumnas, bonos vivos, historial), qué pasa con las tarjetas guardadas y cómo te llevas tus datos si te vas. Más en [cómo cambiar de programa sin perder datos](/soluciones/cambiar-de-software).',
+            'Y a los dos: qué se migra (alumnas, bonos vivos, historial), qué pasa con las tarjetas guardadas y cómo te llevás tus datos si te vas. Más en [cómo cambiar de programa sin perder datos](/soluciones/cambiar-de-software).',
         },
       ],
     },
@@ -233,12 +233,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Centra es un software de gestión para estudios de pilates y yoga en España, con precio público (Founding Studio gratis hasta 150 reservas al mes (si pasas de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido), sin permanencia y sin pedir tarjeta. Tus alumnas reservan y cancelan solas desde el móvil e instalan la app del estudio en su pantalla de inicio, con su nombre, su icono, su logo y sus colores, en todos los planes. Las sustituciones de instructoras son asistidas en todos los planes, y autónomas en el plan gratis, Estudio y Cadena o con un complemento de 12 €/mes. Lo que aún no tiene: el envío automático de facturas a la AEAT está en desarrollo y la app no está en las tiendas. Si vienes de bsport o de TIMP, el importador trae tus datos con acta y botón de deshacer; las tarjetas guardadas no se migran.',
+            'Centra es un software de gestión para estudios de pilates y yoga en España, con precio público (Founding Studio gratis hasta 150 reservas al mes (si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido), sin permanencia y sin pedir tarjeta. Tus alumnas reservan y cancelan solas desde el celular e instalan la app del estudio en su pantalla de inicio, con su nombre, su icono, su logo y sus colores, en todos los planes. Las sustituciones de instructoras son asistidas en todos los planes, y autónomas en el plan gratis, Estudio y Cadena o con un complemento de 12 €/mes. Lo que aún no tiene: el envío automático de facturas a la AEAT está en desarrollo y la app no está en las tiendas. Si venís de bsport o de TIMP, el importador trae tus datos con acta y botón de deshacer; las tarjetas guardadas no se migran.',
         },
         {
           t: 'p',
           texto:
-            'Para ver más opciones, en [el mejor software para estudios de pilates](/recursos/mejor-software-para-estudios-de-pilates) comparamos 13 programas con el mismo criterio, y tienes a Centra frente a cada uno en [Centra vs bsport](/comparativa/tentare-vs-bsport) y [Centra vs TIMP](/comparativa/tentare-vs-timp).',
+            'Para ver más opciones, en [el mejor software para estudios de pilates](/recursos/mejor-software-para-estudios-de-pilates) comparamos 13 programas con el mismo criterio, y tenés a Centra frente a cada uno en [Centra vs bsport](/comparativa/tentare-vs-bsport) y [Centra vs TIMP](/comparativa/tentare-vs-timp).',
         },
       ],
     },
@@ -250,15 +250,15 @@ const articulo: Articulo = {
     },
     {
       q: '¿bsport o TIMP para un estudio de pilates boutique?',
-      a: 'Si das reformer y quieres que la alumna elija máquina, sustituciones automáticas o una app en las tiendas con tu nombre, bsport lo anuncia en su web. Si prefieres precio público y probarlo antes de pagar, TIMP te lo pone más fácil. Pide a los dos la cifra final con IVA.',
+      a: 'Si das reformer y querés que la alumna elija máquina, sustituciones automáticas o una app en las tiendas con tu nombre, bsport lo anuncia en su web. Si preferís precio público y probarlo antes de pagar, TIMP te lo pone más fácil. Pedí a los dos la cifra final con IVA.',
     },
     {
       q: '¿Cuál es más barato, bsport o TIMP?',
-      a: 'No se puede saber sin presupuesto, porque bsport no publica precios. TIMP cuesta de 50 a 170 € al mes por centro según el número de profesionales, un 10 % menos en pago anual, y su web no aclara si lleva IVA. Suma a los dos las comisiones por cobro.',
+      a: 'No se puede saber sin presupuesto, porque bsport no publica precios. TIMP cuesta de 50 a 170 € al mes por centro según el número de profesionales, un 10 % menos en pago anual, y su web no aclara si lleva IVA. Sumá a los dos las comisiones por cobro.',
     },
     {
       q: '¿bsport o TIMP tienen permanencia?',
-      a: 'TIMP pide 3 meses mínimos en la mayoría de planes y un preaviso de 15 días para la baja. En la web pública de bsport no consta la duración del contrato: pregúntala por escrito.',
+      a: 'TIMP pide 3 meses mínimos en la mayoría de planes y un preaviso de 15 días para la baja. En la web pública de bsport no consta la duración del contrato: preguntala por escrito.',
     },
     {
       q: '¿Se pueden probar gratis bsport y TIMP?',
@@ -289,7 +289,7 @@ const articulo: Articulo = {
     { titulo: 'TIMP: preguntas frecuentes', url: 'https://timp.pro/faqs/', consultada: '2026-09-25' },
     { titulo: 'TIMP: página principal', url: 'https://timp.pro/', consultada: '2026-09-25' },
     { titulo: 'TIMP: términos y condiciones (prueba de 15 días, baja y empresa)', url: 'https://timp.pro/terminos-y-condiciones/', consultada: '2026-09-25' },
-    { titulo: 'TIMP: pagos desde el móvil (Stripe)', url: 'https://timp.pro/pagos-desde-el-movil/', consultada: '2026-09-25' },
+    { titulo: 'TIMP: pagos desde el celular (Stripe)', url: 'https://timp.pro/pagos-desde-el-movil/', consultada: '2026-09-25' },
     { titulo: 'TIMP Centro de Ayuda: comisiones de pagos in-app', url: 'https://help.timp.pro/es/articles/10098194-comisiones-de-pagos-in-app', consultada: '2026-09-25' },
     { titulo: 'TIMP Centro de Ayuda: remesa', url: 'https://help.timp.pro/es/articles/1801968-remesa', consultada: '2026-09-25' },
     { titulo: 'TIMP Centro de Ayuda: facturación electrónica (Verifactu y TicketBAI)', url: 'https://help.timp.pro/es/articles/12301349-facturacion-electronica', consultada: '2026-09-25' },

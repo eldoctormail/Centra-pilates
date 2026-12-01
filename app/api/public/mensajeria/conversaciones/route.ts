@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     if (error.message.includes('SIN_RELACION_VALIDA')) {
-      return errorPeticion('No tienes ninguna clase con esta instructora, no se puede abrir la conversación.');
+      return errorPeticion('No tenés ninguna clase con esta instructora, no se puede abrir la conversación.');
     }
     if (error.message.includes('PARTICIPANTE_SIN_CUENTA')) {
       return errorPeticion('Esa instructora todavía no tiene cuenta vinculada.');

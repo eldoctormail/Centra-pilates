@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     resultado = await aplicarEstiloWebTheme(sesion.studioId, validado.pedido);
   } catch (e) {
     if (e instanceof ConflictoTheme) return responder({ tipo: 'cambiado' });
-    return errorInterno('estudio:widget-estilo', e, 'No se ha podido aplicar el estilo. Vuelve a intentarlo.');
+    return errorInterno('estudio:widget-estilo', e, 'No se ha podido aplicar el estilo. Volvé a intentarlo.');
   }
   if (resultado.tipo !== 'aplicado') return responder(resultado);
 

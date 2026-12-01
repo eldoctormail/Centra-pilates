@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
     const r = await usuarioSupabaseConPaso(req);
     if (!r) {
       return conCorsWidget(req, NextResponse.json(
-        { error: 'Tu sesión ha caducado. Vuelve a entrar: tu pago no se pierde.' }, { status: 401, headers: NO_STORE },
+        { error: 'Tu sesión ha caducado. Volvé a entrar: tu pago no se pierde.' }, { status: 401, headers: NO_STORE },
       ));
     }
     if (r.paso === 'doble_factor') {

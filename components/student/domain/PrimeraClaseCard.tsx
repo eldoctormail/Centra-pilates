@@ -33,7 +33,7 @@ export function PrimeraClaseCard({ estudio, genero, clasesConPlaza, soloConBono,
       <p className="t-body t-dim" style={{ margin: 0 }} data-testid="primera-clase-cifra">
         {clasesConPlaza > 0
           ? `En los próximos 7 días hay ${clasesConPlaza} ${clasesConPlaza === 1 ? 'clase' : 'clases'} con lugar.`
-          : 'Mira el horario y elige tu primera clase.'}
+          : 'Mirá el horario y elegí tu primera clase.'}
       </p>
       {soloConBono && (
         <p className="t-meta" style={{ margin: 0 }}>Para reservarlas hace falta un bono o una cuota.</p>

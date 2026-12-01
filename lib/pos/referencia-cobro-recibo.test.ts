@@ -38,7 +38,7 @@ test('recibo cambiado, tras cancelar: solo un final sin cobrar dice que se ha ca
 test('⚠️ error al guardar, cancelado de verdad → 503 y a reintentar', () => {
   for (const estado of ['CANCELADO', 'EXPIRADO', 'RECHAZADO'] as EstadoPagoPOS[]) {
     assert.deepEqual(respuestaTrasCancelar(estado, 'ERROR_AL_GUARDAR'),
-      { confirmado: true, http: 503, mensaje: 'No se ha podido iniciar el cobro: vuelve a intentarlo.' });
+      { confirmado: true, http: 503, mensaje: 'No se ha podido iniciar el cobro: volvé a intentarlo.' });
   }
 });
 
@@ -47,7 +47,7 @@ test('⚠️ tras cancelar: con el pago dentro no se dice que se canceló, y se 
     const r = respuestaTrasCancelar('PAGADO', motivo);
     assert.equal(r.confirmado, false);
     assert.equal(r.http, http);
-    assert.doesNotMatch(r.mensaje, /Hemos cancelado|vuelve a intentarlo/);
+    assert.doesNotMatch(r.mensaje, /Hemos cancelado|volvé a intentarlo/);
     assert.match(r.mensaje, /no lo vuelvas a cobrar/);
   }
 });
@@ -57,7 +57,7 @@ test('⚠️ tras cancelar: sin confirmación del proveedor no se promete nada',
     for (const estado of ['PENDIENTE', 'PROCESANDO', 'ERROR'] as EstadoPagoPOS[]) {
       const r = respuestaTrasCancelar(estado, motivo);
       assert.equal(r.confirmado, false, `${motivo} ${estado}`);
-      assert.doesNotMatch(r.mensaje, /Hemos cancelado|vuelve a intentarlo/, `${motivo} ${estado}`);
+      assert.doesNotMatch(r.mensaje, /Hemos cancelado|volvé a intentarlo/, `${motivo} ${estado}`);
       assert.match(r.mensaje, /no podemos confirmarlo/, `${motivo} ${estado}`);
     }
   }
@@ -102,7 +102,7 @@ test('⚠️ la clave del cobro de un recibo es la del INTENTO: dos intentos, do
   const b = claveCobroRecibo('rec-1', 'DATAFONO', '4a5b6c7d-8e9f-4a0b-8c1d-2e3f4a5b6c7d');
   assert.ok(a && b && a !== b, 'tras cancelar o un rechazo, el intento siguiente no recibe el cobro muerto');
   assert.equal(claveCobroRecibo('rec-1', 'DATAFONO', 'b7e1c2d4-0f3a-4c5e-9a1b-2c3d4e5f6a7b'), a);
-  for (const malo of [undefined, null, '', 'corto', 'con espacios aquí', 'x'.repeat(65), 42, { a: 1 }]) {
+  for (const malo of [undefined, null, '', 'corto', 'con espacios acá', 'x'.repeat(65), 42, { a: 1 }]) {
     assert.equal(claveCobroRecibo('rec-1', 'DATAFONO', malo), null, String(malo));
   }
 });
@@ -186,7 +186,7 @@ test('⚠️ enlace online: solo un cobro de la Caja vivo (o que entró) lo fren
   assert.equal(vidaDelCobroDeLaCaja('ERROR'), 'no-se-sabe');
   // Uno solo y sin decir que está en el estudio: la ruta es pública (basta el enlace del recibo).
   assert.doesNotMatch(MENSAJE_PAGO_ONLINE_CON_COBRO_DE_LA_CAJA, /estudio|mostrador|datáfono|pagado/);
-  assert.match(MENSAJE_PAGO_ONLINE_CON_COBRO_DE_LA_CAJA, /Vuelve a mirarlo en unos minutos/);
+  assert.match(MENSAJE_PAGO_ONLINE_CON_COBRO_DE_LA_CAJA, /Volvé a mirarlo en unos minutos/);
 });
 
 test('⚠️ el enlace online mira el cobro de la Caja ANTES de reutilizar o crear una sesión, y al guardarla exige el mismo', () => {

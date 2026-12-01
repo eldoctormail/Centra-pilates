@@ -99,11 +99,11 @@ const triggerLabels: Record<string, string> = {
 // fuego en ningún sitio.
 const REGLAS_SUGERIDAS: Omit<AutomationRule, 'id' | 'studioId' | 'ejecutadaVeces' | 'ultimaEjecucion' | 'creadaEn'>[] = [
   {
-    nombre: 'Cliente ausente', descripcion: 'Recuerda a los clientes que llevan días sin venir, pregunta cómo están a las 2 semanas, y ofrece una vuelta con descuento si la ausencia se alarga',
+    nombre: 'Cliente ausente', descripcion: 'Recordá a los clientes que llevan días sin venir, preguntá cómo están a las 2 semanas, y ofrecé una vuelta con descuento si la ausencia se alarga',
     icono: '👤', trigger: 'AUSENCIA_DIAS', condicion: { dias: 7, diasCheckin: 14, diasCritico: 25, descuentoPct: 15 }, pasos: [], activa: false,
   },
   {
-    nombre: 'Pago pendiente', descripcion: 'Persigue pagos vencidos con dos avisos escalados — cobra directo si hay tarjeta guardada (con tu aprobación) o te avisa a ti si tras dos avisos sigue sin resolverse',
+    nombre: 'Pago pendiente', descripcion: 'Persigue pagos vencidos con dos avisos escalados — cobra directo si hay tarjeta guardada (con tu aprobación) o te avisa a vos si tras dos avisos sigue sin resolverse',
     icono: '💳', trigger: 'PAGO_PENDIENTE_DIAS', condicion: { dias: 3, diasSegundo: 8, diasEscalada: 15 }, pasos: [], activa: false,
   },
   // «Recordatorio de clase» (CLASE_MANANA) ya NO se ofrece: el recordatorio lo
@@ -120,11 +120,11 @@ const REGLAS_SUGERIDAS: Omit<AutomationRule, 'id' | 'studioId' | 'ejecutadaVeces
     icono: '🔁', trigger: 'BONO_SESIONES_BAJAS', condicion: { comprasSeguidas: 3 }, pasos: [], activa: false,
   },
   {
-    nombre: 'Seguimiento de cliente nuevo', descripcion: 'Si no ha reservado en 2 días le anima a hacerlo; si a los 10 días sigue sin venir a ninguna clase, te avisa a ti para que la llames',
+    nombre: 'Seguimiento de cliente nuevo', descripcion: 'Si no ha reservado en 2 días le anima a hacerlo; si a los 10 días sigue sin venir a ninguna clase, te avisa a vos para que la llames',
     icono: '🌱', trigger: 'NUEVA_SOCIA', condicion: { diasSinReservar: 2, diasSinAsistir: 10 }, pasos: [], activa: false,
   },
   {
-    nombre: 'Renovación confirmada', descripcion: 'Confirma automáticamente cada renovación cobrada, con un detalle extra en los hitos de antigüedad',
+    nombre: 'Renovación confirmada', descripcion: 'Confirmá automáticamente cada renovación cobrada, con un detalle extra en los hitos de antigüedad',
     icono: '✅', trigger: 'RENOVACION_COBRADA', condicion: { hitoMeses: 6 }, pasos: [], activa: false,
   },
 ];
@@ -168,12 +168,12 @@ const TRIGGERS_QUE_ESCRIBEN_A_CLIENTAS = new Set<AutomationRule['trigger']>([
 //   · reintento de cobros → lib/inngest/dunning.ts (con tarjeta guardada; el SEPA de Stripe se retiró en F-7)
 //   · valoración después de clase → lib/inngest/valoraciones.ts
 const HECHO_DE_SERIE: string[] = [
-  'Recuerda cada clase a quien ha reservado: 24 h antes por email y en su app (y por WhatsApp si lo tienes conectado), y 1 h antes en su app. Si reserva con menos de 24 h, el email y el WhatsApp le llegan poco después de reservar (si falta más de 1 h y cuarto).',
-  'Confirma cada reserva en la app del cliente en cuanto la hace.',
+  'Recordá cada clase a quien ha reservado: 24 h antes por email y en su app (y por WhatsApp si lo tenés conectado), y 1 h antes en su app. Si reserva con menos de 24 h, el email y el WhatsApp le llegan poco después de reservar (si falta más de 1 h y cuarto).',
+  'Confirmá cada reserva en la app del cliente en cuanto la hace.',
   'Cuando alguien cancela, pasa el lugar a la siguiente de la lista de espera y se lo cuenta.',
-  'Avisa al cliente cuando su bono se queda sin clases o está a punto de caducar.',
-  'Reintenta los cobros con tarjeta guardada que fallan, y avisa al cliente.',
-  'Pide una valoración después de clase.',
+  'Avisá al cliente cuando su bono se queda sin clases o está a punto de caducar.',
+  'Reintentá los cobros con tarjeta guardada que fallan, y avisá al cliente.',
+  'Pedí una valoración después de clase.',
 ];
 
 function HechoPorTentare() {
@@ -189,7 +189,7 @@ function HechoPorTentare() {
         ))}
       </ul>
       <p className="mt-3 border-t border-border pt-2.5 text-xs text-muted-foreground">
-        Las reglas de abajo son para lo que depende de cómo trabajas tú: a quién escribir cuando deja de venir, cómo perseguir un pago sin tarjeta…
+        Las reglas de abajo son para lo que depende de cómo trabajás vos: a quién escribir cuando deja de venir, cómo perseguir un pago sin tarjeta…
       </p>
     </div>
   );
@@ -325,14 +325,14 @@ function pasosDeRegla(rule: AutomationRule): PasoVisible[] {
       return [
         { accion: 'ENVIAR_EMAIL', cuando: `A los ${n('dias', 7)} días sin venir — "te echamos de menos"` },
         { accion: 'ENVIAR_EMAIL', cuando: `A los ${n('diasCheckin', 14)} días — pregunta qué tal, sin ofrecerle nada` },
-        { accion: 'OFRECER_DESCUENTO', cuando: `A los ${n('diasCritico', 25)} días — te propone una oferta del ${n('descuentoPct', 15)}%. No se envía sin que tú lo apruebes` },
+        { accion: 'OFRECER_DESCUENTO', cuando: `A los ${n('diasCritico', 25)} días — te propone una oferta del ${n('descuentoPct', 15)}%. No se envía sin que vos lo apruebes` },
       ];
     case 'PAGO_PENDIENTE_DIAS':
       return [
         { accion: 'COBRAR_RECIBO', cuando: 'Si tiene tarjeta guardada, te propone cobrarlo. Nunca cobra sin tu aprobación' },
         { accion: 'ENVIAR_EMAIL', cuando: `Sin tarjeta: primer aviso a los ${n('dias', 3)} días del vencimiento` },
         { accion: 'ENVIAR_EMAIL', cuando: `Segundo aviso a los ${n('diasSegundo', 8)} días` },
-        { accion: 'NOTIFICAR_ADMIN', cuando: `A los ${n('diasEscalada', 15)} días deja de insistir y te avisa para que la llames tú` },
+        { accion: 'NOTIFICAR_ADMIN', cuando: `A los ${n('diasEscalada', 15)} días deja de insistir y te avisa para que la llames vos` },
       ];
     case 'CLASE_MANANA':
       return [
@@ -345,16 +345,16 @@ function pasosDeRegla(rule: AutomationRule): PasoVisible[] {
       ];
     case 'BONO_SESIONES_BAJAS':
       return [
-        { accion: 'PROPONER_PLAN', cuando: `Tras ${n('comprasSeguidas', 3)} bonos iguales seguidos, te propone ofrecerle un plan ilimitado. Lo apruebas tú` },
+        { accion: 'PROPONER_PLAN', cuando: `Tras ${n('comprasSeguidas', 3)} bonos iguales seguidos, te propone ofrecerle un plan ilimitado. Lo aprobás vos` },
       ];
     case 'NUEVA_SOCIA':
       return [
         { accion: 'ENVIAR_EMAIL', cuando: `Si a los ${n('diasSinReservar', 2)} días no ha reservado, le anima a hacerlo` },
-        { accion: 'NOTIFICAR_ADMIN', cuando: `Si a los ${n('diasSinAsistir', 10)} días sigue sin venir, te avisa para que la llames tú` },
+        { accion: 'NOTIFICAR_ADMIN', cuando: `Si a los ${n('diasSinAsistir', 10)} días sigue sin venir, te avisa para que la llames vos` },
       ];
     case 'RENOVACION_COBRADA':
       return [
-        { accion: 'ENVIAR_EMAIL', cuando: `Confirma cada renovación cobrada, con un detalle extra cada ${n('hitoMeses', 6)} meses de antigüedad` },
+        { accion: 'ENVIAR_EMAIL', cuando: `Confirmá cada renovación cobrada, con un detalle extra cada ${n('hitoMeses', 6)} meses de antigüedad` },
       ];
     case 'CUMPLEANOS':
       return [
@@ -371,8 +371,8 @@ function RuleCard({
   rule,
   onToggle,
   soloLectura = false,
-  textoAnadir = 'Añadir las reglas sugeridas para poder activar',
-  tituloAnadir = 'Añádelas primero para poder encenderla',
+  textoAnadir = 'Agregar las reglas sugeridas para poder activar',
+  tituloAnadir = 'Agregalas primero para poder encenderla',
   idInterruptor,
 }: {
   rule: AutomationRule;
@@ -419,7 +419,7 @@ function RuleCard({
                 ? { color: 'var(--brand)', background: 'color-mix(in srgb, var(--brand) 12%, var(--card))' }
                 : { color: 'var(--muted-foreground)', background: 'var(--muted)' }}
             >
-              {soloLectura ? 'Sin añadir' : rule.activa ? 'Activada' : 'Desactivada'}
+              {soloLectura ? 'Sin agregar' : rule.activa ? 'Activada' : 'Desactivada'}
             </span>
             <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full border">
               {triggerLabels[rule.trigger] ?? rule.trigger}
@@ -533,7 +533,7 @@ function EditorMensaje({ rule, def, soloLectura }: {
     setAvisoPrueba(null);
     const res = await enviarPruebaAutomatizacion({ ruleId: rule.id, clave: def.clave, texto });
     setProbando(false);
-    setAvisoPrueba('error' in res ? res.error : `Enviada a ${res.enviadoA}. Mira tu bandeja de entrada.`);
+    setAvisoPrueba('error' in res ? res.error : `Enviada a ${res.enviadoA}. Mirá tu bandeja de entrada.`);
   }
 
   async function guardar(texto: string | null) {
@@ -617,7 +617,7 @@ function EditorMensaje({ rule, def, soloLectura }: {
           {rule.trigger === 'CUMPLEANOS' && (
             <p className="text-[11px] text-muted-foreground">
               Este correo no regala ni descuenta nada. Si en el texto prometes algo (una clase, un
-              descuento), tendrás que dárselo tú en el estudio: Centra no lo aplica.
+              descuento), tendrás que dárselo vos en el estudio: Centra no lo aplica.
             </p>
           )}
           {error && <p role="alert" className="text-[11px] text-destructive">{error}</p>}
@@ -790,7 +790,7 @@ function AlcanceDelCumple({ alcance }: { alcance: AlcanceCumpleCliente | null })
       ) : alcance.activas === 0 ? (
         <p>
           Ahora mismo <span className="font-semibold text-foreground">no felicitaría a nadie</span>: todavía
-          no tienes clientes.
+          no tenés clientes.
         </p>
       ) : (
         <p>
@@ -801,8 +801,8 @@ function AlcanceDelCumple({ alcance }: { alcance: AlcanceCumpleCliente | null })
           {alcance.conFecha === 0 || alcance.conConsentimiento === 0
             ? 'Hacen falta las dos cosas, y ser mayor de edad.'
             : 'Ninguna cumple todo a la vez: fecha, consentimiento, ser mayor de edad y un correo que funcione.'}{' '}
-          Si la activas, empezará a escribir en cuanto alguna lo cumpla. La fecha llega cuando el
-          cliente la pone al apuntarse desde tu web o al firmar su ficha de salud, o si la importas.
+          Si la activás, empezará a escribir en cuanto alguna lo cumpla. La fecha llega cuando el
+          cliente la pone al anotarse desde tu web o al firmar su ficha de salud, o si la importás.
         </p>
       )}
     </>
@@ -857,7 +857,7 @@ function HechoPorTentareNuevo() {
         Icono={CheckCircle2}
         titulo="Esto ya lo hace Centra, sin que configures nada"
         id="hecho-de-serie"
-        sub="Las reglas de abajo son para lo que depende de cómo trabajas tú."
+        sub="Las reglas de abajo son para lo que depende de cómo trabajás vos."
       />
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {HECHO_DE_SERIE_NUEVO.map((h, i) => (
@@ -879,7 +879,7 @@ function CifrasAutomatizaciones({ logs, reglas }: { logs: AutomationLog[]; regla
   const encendidas = reglas.filter(r => r.activa).length;
   return (
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
-      <TarjetaCifra etiqueta="Reglas encendidas" tono="indigo" Icono={Zap} href={null} valor={String(encendidas)} abajo={reglas.length === 0 ? 'Aún no tienes reglas' : `de ${reglas.length} ${reglas.length === 1 ? 'regla' : 'reglas'}`} />
+      <TarjetaCifra etiqueta="Reglas encendidas" tono="indigo" Icono={Zap} href={null} valor={String(encendidas)} abajo={reglas.length === 0 ? 'Aún no tenés reglas' : `de ${reglas.length} ${reglas.length === 1 ? 'regla' : 'reglas'}`} />
       <TarjetaCifra etiqueta="Acciones hoy" tono="azul" Icono={Play} href={null} valor={String(ejecutadas)} abajo="hechas solas hoy" />
       <TarjetaCifra
         etiqueta="Esperan tu visto bueno"
@@ -887,7 +887,7 @@ function CifrasAutomatizaciones({ logs, reglas }: { logs: AutomationLog[]; regla
         Icono={AlertTriangle}
         href={null}
         valor={String(esperando)}
-        arriba={esperando > 0 ? <span style={{ color: 'var(--warning)' }}>Míralas abajo</span> : undefined}
+        arriba={esperando > 0 ? <span style={{ color: 'var(--warning)' }}>Miralas abajo</span> : undefined}
         abajo={esperando > 0 ? 'en «Requiere tu intervención»' : 'nada pendiente'}
       />
       <TarjetaCifra
@@ -896,7 +896,7 @@ function CifrasAutomatizaciones({ logs, reglas }: { logs: AutomationLog[]; regla
         Icono={XCircle}
         href={null}
         valor={String(fallidas)}
-        arriba={fallidas > 0 ? <span style={{ color: 'var(--destructive)' }}>Revisa el registro</span> : undefined}
+        arriba={fallidas > 0 ? <span style={{ color: 'var(--destructive)' }}>Revisá el registro</span> : undefined}
         abajo={fallidas > 0 ? 'p. ej., un cliente sin email' : 'todo salió bien'}
       />
     </div>
@@ -941,8 +941,8 @@ function PasoFlujo({ numero, tipo, titulo, texto, Icono, color, ultimo }: {
 }
 
 function RuleCardNueva({
-  rule, onToggle, soloLectura = false, textoAnadir = 'Añadir las reglas sugeridas para poder activar',
-  tituloAnadir = 'Añádelas primero para poder encenderla', idInterruptor,
+  rule, onToggle, soloLectura = false, textoAnadir = 'Agregar las reglas sugeridas para poder activar',
+  tituloAnadir = 'Agregalas primero para poder encenderla', idInterruptor,
 }: {
   rule: AutomationRule; onToggle: () => void; soloLectura?: boolean; textoAnadir?: string; tituloAnadir?: string; idInterruptor?: string;
 }) {
@@ -965,7 +965,7 @@ function RuleCardNueva({
                 ? { color: 'var(--success)', backgroundColor: 'color-mix(in srgb, var(--success) 14%, transparent)' }
                 : { color: 'var(--muted-foreground)', backgroundColor: 'var(--muted)' }}
             >
-              {soloLectura ? 'Sin añadir' : rule.activa ? 'Encendida' : 'Apagada'}
+              {soloLectura ? 'Sin agregar' : rule.activa ? 'Encendida' : 'Apagada'}
             </span>
           </div>
           <p className="mt-1 text-[13px] leading-snug text-muted-foreground text-pretty">{rule.descripcion}</p>
@@ -1115,12 +1115,12 @@ export default function AutomatizacionesPage() {
     if (anadiendoCumple) return;
     setAnadiendoCumple(true);
     addAutomationRule(REGLA_CUMPLEANOS)
-      .catch(() => ({ ok: false as const, error: 'No se ha podido añadir la regla. Inténtalo de nuevo.' }))
+      .catch(() => ({ ok: false as const, error: 'No se ha podido agregar la regla. Intentalo de nuevo.' }))
       .then(res => {
         setAnadiendoCumple(false);
         if (!res.ok) { showError(res.error); return; }
         enfocarCumple.current = true;
-        showToast('Añadida. Está apagada: enciéndela cuando quieras.');
+        showToast('Agregada. Está apagada: encendela cuando quieras.');
       });
   }
 
@@ -1221,7 +1221,7 @@ export default function AutomatizacionesPage() {
         <>
           <PageHeader
             title="Automatizaciones"
-            description="Lo que Centra hace solo por ti cada día, y las reglas que decides tú."
+            description="Lo que Centra hace solo por vos cada día, y las reglas que decidís vos."
             actions={
               <button
                 onClick={handleRunNow}
@@ -1331,25 +1331,25 @@ export default function AutomatizacionesPage() {
               tono="indigo"
               Icono={Zap}
               titulo="Automatiza tu estudio"
-              texto="Reglas que trabajan por ti cada mañana. Llegan apagadas: lees qué envía cada una y enciendes solo las que quieras."
+              texto="Reglas que trabajan por vos cada mañana. Llegan apagadas: leés qué envía cada una y encendés solo las que quieras."
               ejemplos={[
-                { accion: 'Escribe a quien lleva 7 días sin venir', cuando: 'y le pregunta qué tal a las dos semanas' },
-                { accion: 'Persigue un pago pendiente', cuando: 'con dos avisos, y te avisa a ti si sigue sin pagar' },
+                { accion: 'Escribí a quien lleva 7 días sin venir', cuando: 'y le pregunta qué tal a las dos semanas' },
+                { accion: 'Persigue un pago pendiente', cuando: 'con dos avisos, y te avisa a vos si sigue sin pagar' },
                 { accion: 'Anima a reservar a quien se acaba de dar de alta', cuando: 'si a los 2 días no ha reservado' },
               ]}
-              accion={{ label: `Añadir las ${REGLAS_SUGERIDAS.length} reglas`, Icono: Zap, onClick: handleCargarSugeridas }}
+              accion={{ label: `Agregar las ${REGLAS_SUGERIDAS.length} reglas`, Icono: Zap, onClick: handleCargarSugeridas }}
             />
           )}
           {panelNuevo && reglasVisibles.length === 0 && <HechoPorTentareNuevo />}
           {reglasVisibles.length === 0 ? (
             <>
               {panelNuevo ? (
-                <h2 className="pt-2 text-[16px] font-semibold text-foreground">Las reglas que se añadirán</h2>
+                <h2 className="pt-2 text-[16px] font-semibold text-foreground">Las reglas que se agregarán</h2>
               ) : (
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs text-muted-foreground max-w-xl">
-                  Esto es lo que Centra puede hacer solo por ti. Añádelas cuando quieras:
-                  llegan <strong className="text-foreground">apagadas</strong>, y las enciendes una a una
+                  Esto es lo que Centra puede hacer solo por vos. Agregalas cuando quieras:
+                  llegan <strong className="text-foreground">apagadas</strong>, y las encendés una a una
                   después de leer qué envía cada una.
                 </p>
                 <button
@@ -1357,7 +1357,7 @@ export default function AutomatizacionesPage() {
                   className="flex items-center gap-1.5 shrink-0 text-sm font-semibold px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   <Zap size={13} />
-                  Añadir estas {REGLAS_SUGERIDAS.length} reglas
+                  Agregar estas {REGLAS_SUGERIDAS.length} reglas
                 </button>
               </div>
               )}
@@ -1383,20 +1383,20 @@ export default function AutomatizacionesPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <div>
                     <h2 className="text-[16px] font-semibold text-foreground">Tus reglas</h2>
-                    <p className="text-[12.5px] text-muted-foreground">Ábrelas para ver qué envía cada una y enciende solo las que quieras.</p>
+                    <p className="text-[12.5px] text-muted-foreground">Abrilas para ver qué envía cada una y encendé solo las que quieras.</p>
                   </div>
                   <button
                     onClick={handleCargarSugeridas}
                     className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-[13px] font-semibold text-foreground transition-colors hover:bg-muted"
                   >
                     <Zap size={14} />
-                    Añadir las que faltan
+                    Agregar las que faltan
                   </button>
                 </div>
               ) : (
               <div className="flex items-center justify-between gap-4">
                 <p className="text-xs text-muted-foreground">
-                  Las reglas llegan <strong className="text-foreground">desactivadas</strong>. Ábrelas para ver
+                  Las reglas llegan <strong className="text-foreground">desactivadas</strong>. Abrilas para ver
                   qué envía cada una y enciende solo las que quieras.
                 </p>
                 <button
@@ -1422,7 +1422,7 @@ export default function AutomatizacionesPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="max-w-xl">
                   <h2 id="reglas-opcionales" className="text-sm font-semibold text-foreground">
-                    {reglasCumple.length > 0 ? 'Cumpleaños' : 'También puedes añadir'}
+                    {reglasCumple.length > 0 ? 'Cumpleaños' : 'También podés agregar'}
                   </h2>
                   {reglasCumple.length === 0 && (
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -1437,7 +1437,7 @@ export default function AutomatizacionesPage() {
                     className="flex items-center gap-1.5 shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg border border-border text-foreground hover:bg-muted transition-colors disabled:opacity-50"
                   >
                     {anadiendoCumple ? <Loader2 size={12} className="animate-spin" /> : <Zap size={12} />}
-                    Añadir esta regla
+                    Agregar esta regla
                   </button>
                 )}
               </div>
@@ -1453,8 +1453,8 @@ export default function AutomatizacionesPage() {
                   key="cumpleanos"
                   rule={{ ...REGLA_CUMPLEANOS, id: 'opcional-cumpleanos', studioId: '', ejecutadaVeces: 0, ultimaEjecucion: null, creadaEn: '' }}
                   soloLectura
-                  textoAnadir="Añadir la regla"
-                  tituloAnadir="Añádela primero para poder encenderla"
+                  textoAnadir="Agregar la regla"
+                  tituloAnadir="Agregala primero para poder encenderla"
                   onToggle={handleAnadirCumple}
                 />
               )}
@@ -1532,13 +1532,13 @@ export default function AutomatizacionesPage() {
             )}
             {confirmarEncender?.trigger === 'AUSENCIA_DIAS' && inactividad30dActiva && (
               <p className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-foreground">
-                Ya tienes activa <span className="font-semibold">&quot;Sin actividad 45 días&quot;</span> en
+                Ya tenés activa <span className="font-semibold">&quot;Sin actividad 45 días&quot;</span> en
                 Marketing → Automatizaciones. Se solapa con esta secuencia (días 7/14/25): una
-                socia inactiva podría recibir avisos de las dos. Puedes tener ambas si lo prefieres —
+                socia inactiva podría recibir avisos de las dos. Podés tener ambas si lo preferís —
                 el sistema evita que coincidan el mismo día.
               </p>
             )}
-            <p>Puedes pausarla cuando quieras desde esta misma pantalla.</p>
+            <p>Podés pausarla cuando quieras desde esta misma pantalla.</p>
           </div>
           <div className="flex gap-2 mt-4">
             <button

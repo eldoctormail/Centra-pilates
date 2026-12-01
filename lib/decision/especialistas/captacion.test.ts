@@ -153,7 +153,7 @@ test('CAPTACION: interesada recién creada (2 días) aún no madura, pero sin co
   assert.equal(c[0]?.confianza.nivel, 'BAJA');
 });
 
-test('CAPTACION: si dijo que no quiere seguir (contacto apuntado), no se le insiste', () => {
+test('CAPTACION: si dijo que no quiere seguir (contacto anotado), no se le insiste', () => {
   const c = detectar(snap([socio({ id: 'l5', nombre: 'No' })], [], [], {
     contactosManuales: [{ socioId: 'l5', en: diasAntes(2), resultado: 'NO_QUIERE_SEGUIR' }],
   }));

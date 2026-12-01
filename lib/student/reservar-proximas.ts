@@ -28,17 +28,17 @@ async function enviar(cuerpo: Record<string, unknown>): Promise<ResultadoProxima
     const res = await fetch('/api/public/reserva-proximas', {
       method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify(cuerpo),
     });
-    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado: vuelve a entrar.', sesionCaducada: true };
+    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado: volvé a entrar.', sesionCaducada: true };
     const d = (await res.json().catch(() => null)) as (Partial<DatosProximas> & { error?: unknown; codigo?: unknown }) | null;
     if (!res.ok || !d || !Array.isArray(d.ocurrencias)) {
       const codigo = typeof d?.codigo === 'string' ? d.codigo : undefined;
       if (codigo === 'faltan-preguntas') avisarFaltanPreguntas();
-      return { ok: false, error: typeof d?.error === 'string' && d.error ? d.error : 'No se han podido reservar las clases. Inténtalo de nuevo.', codigo };
+      return { ok: false, error: typeof d?.error === 'string' && d.error ? d.error : 'No se han podido reservar las clases. Intentalo de nuevo.', codigo };
     }
     return { ok: true, datos: d as DatosProximas };
   } catch {
     // Falló la red: en `reservar` NO se sabe qué llegó a hacerse. Se dice la verdad e invita a mirar, no a reintentar a ciegas.
-    return { ok: false, error: 'Sin conexión: no sabemos si se ha reservado alguna. Comprueba «Actividad» antes de volver a intentarlo.', sinConexion: true };
+    return { ok: false, error: 'Sin conexión: no sabemos si se ha reservado alguna. Comprobá «Actividad» antes de volver a intentarlo.', sinConexion: true };
   }
 }
 

@@ -73,7 +73,7 @@ const E = { subscriptionId: 'sub_1', customerId: 'cus_1', esCadena: false };
 
 // ── Vista previa ────────────────────────────────────────────────────────────
 
-test('vista previa de anual: pide a Stripe la factura con los precios anuales, cobra «ahora» y no escribe nada', async () => {
+test('vista previa de anual: pedí a Stripe la factura con los precios anuales, cobrá «ahora» y no escribe nada', async () => {
   const f = falso(suscripcion(['base_m', 'ia_m']));
   // Con un complemento, el anual exige su precio anual: sin él, no se puede (no hay anual a medias).
   assert.equal((await vistaPrevia(f.stripe, { ...E, cambio: 'anual' })).status, 409);
@@ -226,7 +226,7 @@ test('programar la baja también vale con impago: no se le quita a nadie la sali
   assert.equal((await cambiarBaja(f.stripe, { ...E, accion: 'programar' })).status, 200);
 });
 
-test('reactivar: quita la baja y, si estaba puesta con fecha concreta, borra también `cancel_at`', async () => {
+test('reactivar: quitá la baja y, si estaba puesta con fecha concreta, borrá también `cancel_at`', async () => {
   const f = falso(suscripcion(['base_m'], { cancel_at_period_end: true }));
   const r = await cambiarBaja(f.stripe, { ...E, accion: 'reactivar' });
   assert.deepEqual(r, { status: 200, body: { ok: true, bajaProgramada: false, accesoHasta: null } });

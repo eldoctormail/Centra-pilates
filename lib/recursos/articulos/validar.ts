@@ -94,7 +94,7 @@ export function validarArticulo(a: Articulo, rutasValidas: Set<string>): string[
   ok(RE_SLUG.test(a.slug), `slug no es kebab-case: ${a.slug}`);
   ok(a.titulo.length >= 30 && a.titulo.length <= 100, `titulo: ${a.titulo.length} caracteres (30-100)`);
   ok(a.tituloSeo.length >= 30 && a.tituloSeo.length <= 62, `tituloSeo: ${a.tituloSeo.length} caracteres (30-62)`);
-  ok(!/tentare/i.test(a.tituloSeo), 'tituloSeo no lleva la marca: se añade sola');
+  ok(!/tentare/i.test(a.tituloSeo), 'tituloSeo no lleva la marca: se agrega sola');
   ok(a.descripcion.length >= 110 && a.descripcion.length <= 160, `descripcion: ${a.descripcion.length} caracteres (110-160)`);
   ok(a.resumen.length >= 60 && a.resumen.length <= 220, `resumen: ${a.resumen.length} caracteres (60-220)`);
   ok(RE_FECHA.test(a.publicado), 'publicado: AAAA-MM-DD');

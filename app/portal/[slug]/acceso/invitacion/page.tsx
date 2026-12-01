@@ -48,7 +48,7 @@ function Invitacion() {
         <div>
           <h2 className="t-h1">Esta invitación no vale</h2>
           <p className="t-meta" style={{ marginTop: 4, lineHeight: 1.5 }}>
-            Abre de nuevo el enlace del correo, o pídele a {estudio.nombre} que te lo envíe otra vez.
+            Abrí de nuevo el enlace del correo, o pedile a {estudio.nombre} que te lo envíe otra vez.
           </p>
         </div>
       </div>
@@ -64,11 +64,11 @@ function Invitacion() {
       <div>
         <h2 className="t-h1">Te han invitado al equipo</h2>
         <p className="t-meta" style={{ marginTop: 4, lineHeight: 1.5 }}>
-          {estudio.nombre} te ha dado de alta como instructora. Entra con el correo en el que has recibido la invitación y elige «Como instructora».
+          {estudio.nombre} te ha dado de alta como instructora. Entrá con el correo en el que recibiste la invitación y elegí «Como instructora».
         </p>
       </div>
       <p className="t-meta" style={{ margin: 0, lineHeight: 1.5 }}>
-        ¿No tienes cuenta o no recuerdas la contraseña? En la siguiente pantalla escribe tu correo y te mandamos un código, o usa «Continuar con Google»: sirven igual si ya tenías cuenta que si no.
+        ¿No tenés cuenta o no recordás la contraseña? En la siguiente pantalla escribe tu correo y te mandamos un código, o usa «Continuar con Google»: sirven igual si ya tenías cuenta que si no.
       </p>
       <Button full data-testid="invitacion-entrar" onClick={() => r.push(href('/acceso/login'))}>
         Entrar

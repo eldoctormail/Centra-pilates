@@ -50,7 +50,7 @@ test('sin slug no hay enlace a la app: mejor sin botón que con uno a ninguna pa
 test('el logo de nuestro Storage viaja reducido y en su formato, nunca en WEBP', () => {
   const url = logoDeCorreo('https://abcd1234.supabase.co/storage/v1/object/public/avatars/logo-studio-x?v=17');
   assert.ok(url!.startsWith('https://abcd1234.supabase.co/storage/v1/render/image/public/avatars/logo-studio-x?'),
-    'una foto de móvil de 1 MB no puede ir entera a pintarse a 72 px');
+    'una foto de celular de 1 MB no puede ir entera a pintarse a 72 px');
   const q = new URL(url!).searchParams;
   assert.equal(q.get('v'), '17', 'sin la versión, el proxy de Gmail seguiría sirviendo el logo viejo');
   assert.equal(q.get('resize'), 'contain', 'recortar un logo se come letras');

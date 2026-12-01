@@ -222,7 +222,7 @@ function Verificar() {
       // (Antes el caso realista era el tope de socias del plan; desde el
       // 1-oct-2026 el tope no bloquea altas, pero el servidor puede seguir
       // rechazando por otros motivos.)
-      setGlobal('No hemos podido darte de alta en este estudio. Habla con el estudio o inténtalo de nuevo en un rato.');
+      setGlobal('No hemos podido darte de alta en este estudio. Hablá con el estudio o intentalo de nuevo en un rato.');
     })();
     // `firmarAlta` se recrea en cada render y meterlo en las dependencias
     // volvería a lanzarlo en bucle; lo que decide es el estado de sesión.
@@ -266,8 +266,8 @@ function Verificar() {
         return;
       }
       setGlobal(alta.motivo === 'sin-sesion'
-        ? 'Tu contraseña se ha guardado, pero tu sesión ha caducado. Vuelve a entrar.'
-        : 'Tu contraseña se ha guardado, pero no hemos podido completar el alta. Inténtalo de nuevo.');
+        ? 'Tu contraseña se ha guardado, pero tu sesión ha caducado. Volvé a entrar.'
+        : 'Tu contraseña se ha guardado, pero no hemos podido completar el alta. Intentalo de nuevo.');
       return;
     }
     setListo(true);
@@ -281,7 +281,7 @@ function Verificar() {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div>
-          <h2 className="t-h1">No has entrado</h2>
+          <h2 className="t-h1">No entraste</h2>
           <p className="t-meta" style={{ marginTop: 4, lineHeight: 1.5 }}>
             {errorOAuth.mensaje}
           </p>
@@ -317,9 +317,9 @@ function Verificar() {
         noValidate
       >
         <div>
-          <h2 className="t-h1">Mira tu correo</h2>
+          <h2 className="t-h1">Mirá tu correo</h2>
           <p className="t-meta" style={{ marginTop: 4, lineHeight: 1.5 }}>
-            Te hemos enviado un código de 6 cifras a <b>{emailMostrado}</b>. Caduca a los {MINUTOS_CADUCIDAD_CODIGO} minutos. Mira también en spam o promociones.
+            Te hemos enviado un código de 6 cifras a <b>{emailMostrado}</b>. Caduca a los {MINUTOS_CADUCIDAD_CODIGO} minutos. Mirá también en spam o promociones.
           </p>
         </div>
 
@@ -390,9 +390,9 @@ function Verificar() {
   return (
     <form onSubmit={(e) => { e.preventDefault(); void guardar(); }} style={{ display: 'flex', flexDirection: 'column', gap: 14 }} noValidate>
       <div>
-        <h2 className="t-h1">Elige tu contraseña</h2>
+        <h2 className="t-h1">Elegí tu contraseña</h2>
         <p className="t-meta" style={{ marginTop: 4, lineHeight: 1.5 }}>
-          Ya has verificado <b>{emailMostrado}</b>. Con una contraseña entras sin esperar al correo.
+          Ya verificaste <b>{emailMostrado}</b>. Con una contraseña entrás sin esperar al correo.
         </p>
       </div>
 

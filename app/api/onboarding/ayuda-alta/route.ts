@@ -10,7 +10,7 @@ import { NextResponse } from 'next/server';
 // fundador las atiende en /interno/llamadas. Sin efectos: no guarda ni avisa.
 export function POST() {
   return NextResponse.json(
-    { error: 'Esta opción ya no existe. Recarga la página para seguir.' },
+    { error: 'Esta opción ya no existe. Recargá la página para seguir.' },
     { status: 410 },
   );
 }

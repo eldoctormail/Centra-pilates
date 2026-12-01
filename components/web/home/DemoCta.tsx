@@ -15,8 +15,8 @@ export function DemoCta() {
     <section className="wh-seccion" aria-labelledby="wh-demo-h" data-demo-cta>
       <div className="wh-contenedor">
         <div className="wh-cabecera wh-cabecera-centro" style={{ marginBottom: 0 }}>
-          <h2 id="wh-demo-h" className="wh-h2">¿Quieres ver Centra por dentro?</h2>
-          <p className="wh-lead">Cuéntanos qué necesitas resolver y descubre cómo funcionaría en tu estudio.</p>
+          <h2 id="wh-demo-h" className="wh-h2">¿Querés ver Centra por dentro?</h2>
+          <p className="wh-lead">Contanos qué necesitás resolver y descubrí cómo funcionaría en tu estudio.</p>
           <div style={{ marginTop: 28 }}>
             <Link href="/demo" className="wh-boton wh-boton-demo" data-demo-cta-boton>DEMO PERSONALIZADA</Link>
           </div>

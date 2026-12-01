@@ -96,14 +96,14 @@ export default function OportunidadDetalleNetworkPage({ params }: { params: Prom
       <div className="rounded-2xl p-6" style={{ background: '#fff', border: `1px solid ${NW_BORDE}` }}>
         {enviado || yaAplico ? (
           <p className="text-[13px] flex items-center gap-1.5" style={{ color: NW_TINTA }}>
-            <Check size={14} style={{ color: NW_PRODUCTO }} /> Ya has aplicado a esta vacante.
+            <Check size={14} style={{ color: NW_PRODUCTO }} /> Ya aplicaste a esta vacante.
           </p>
         ) : (
           <>
             <p className="text-[13px] font-bold mb-2" style={{ color: NW_TINTA }}>Aplicar</p>
             <textarea
               value={mensaje} onChange={e => setMensaje(e.target.value)} rows={3}
-              placeholder="Cuéntale al estudio por qué encajas (opcional)"
+              placeholder="Contale al estudio por qué encajas (opcional)"
               className="w-full px-3.5 py-2.5 rounded-xl text-[13.5px] outline-none resize-y"
               style={{ border: `1px solid ${NW_BORDE}`, color: NW_TINTA }}
             />

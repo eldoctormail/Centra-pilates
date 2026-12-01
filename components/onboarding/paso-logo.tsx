@@ -57,7 +57,7 @@ export function PasoLogo({
     } catch {
       // Mensaje en la voz del producto: qué ha pasado y qué hacer, sin
       // disculparse y sin un código que no le dice nada a nadie.
-      setError('No hemos podido subir la imagen. Prueba otra vez o hazlo luego desde Configuración.');
+      setError('No hemos podido subir la imagen. Probá otra vez o hacelo luego desde Configuración.');
     } finally {
       setSubiendo(false);
     }
@@ -109,10 +109,10 @@ export function PasoLogo({
           <>
             <ImagePlus size={24} style={{ color: 'var(--valor-marca)' }} aria-hidden />
             <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--valor-tinta)' }}>
-              Elige tu logo
+              Elegí tu logo
             </span>
             <span style={{ fontSize: 12, color: 'var(--valor-tenue)', textAlign: 'center', lineHeight: 1.45 }}>
-              PNG, JPG o WebP, hasta 2 MB.<br />Si tienes tu logo en SVG, expórtalo como PNG con fondo transparente.
+              PNG, JPG o WebP, hasta 2 MB.<br />Si tenés tu logo en SVG, exportalo como PNG con fondo transparente.
             </span>
           </>
         )}

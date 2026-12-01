@@ -82,14 +82,14 @@ export function SeccionPortfolioNetwork({ authUserId }: { authUserId: string }) 
             className="text-[12px] font-medium text-brand flex items-center gap-1 shrink-0 disabled:opacity-60"
           >
             {subiendo ? <Loader2 size={14} className="animate-spin" /> : <ImagePlus size={14} />}
-            Añadir
+            Agregar
           </button>
         )}
         <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
       </div>
 
       {fotos.length === 0 && (
-        <p className="text-[12px] text-muted-foreground">Todavía no has subido ninguna foto.</p>
+        <p className="text-[12px] text-muted-foreground">Todavía no subiste ninguna foto.</p>
       )}
 
       {fotos.length > 0 && (

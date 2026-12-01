@@ -74,8 +74,8 @@ const estiloBotonSecundario: React.CSSProperties = {
 function errorDeAcceso(mensaje: string): string {
   const msg = mensaje.toLowerCase();
   if (msg.includes('invalid login credentials')) return 'Email o contraseña incorrectos.';
-  if (msg.includes('rate limit') || msg.includes('too many')) return 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.';
-  return mensajeSeguro(mensaje, 'No se ha podido iniciar sesión. Inténtalo de nuevo en unos segundos.');
+  if (msg.includes('rate limit') || msg.includes('too many')) return 'Demasiados intentos. Esperá un minuto y volvé a intentarlo.';
+  return mensajeSeguro(mensaje, 'No se ha podido iniciar sesión. Intentalo de nuevo en unos segundos.');
 }
 
 /** Si esta carga de la página ya le dijo «listo» al widget (ver el efecto). */
@@ -116,7 +116,7 @@ export function WidgetAuthRetornoCliente({ slug, destino, nonce, abiertoEn }: {
     typeof window === 'undefined' || !destino || !nonce ? undefined : clientePuente()));
   const codigo = useCodigoDelCorreo(
     email,
-    async () => ({ error: 'Pídelo otra vez desde la web del estudio.' }),
+    async () => ({ error: 'Pedilo otra vez desde la web del estudio.' }),
     () => setCodigoAceptado(true),
     { cliente },
   );
@@ -212,7 +212,7 @@ export function WidgetAuthRetornoCliente({ slug, destino, nonce, abiertoEn }: {
         if (captchaToken) captchaGastado();
         if (error || !data.session) { fallar(errorDeAcceso(error?.message ?? '')); return; }
         if (!sesionPorContrasenaDespuesDe(data.session.access_token, abiertoEn)) {
-          fallar('No se ha podido iniciar sesión. Inténtalo de nuevo en unos segundos.');
+          fallar('No se ha podido iniciar sesión. Intentalo de nuevo en unos segundos.');
           return;
         }
         await entregar(data.session, clienteEfimero(), false);
@@ -227,7 +227,7 @@ export function WidgetAuthRetornoCliente({ slug, destino, nonce, abiertoEn }: {
       if (captchaToken) captchaGastado();
       if (cancelado) return;
       if (error) {
-        fallar(mensajeSeguro(error.message, 'No se ha podido enviar el enlace. Inténtalo de nuevo en unos segundos.'));
+        fallar(mensajeSeguro(error.message, 'No se ha podido enviar el enlace. Intentalo de nuevo en unos segundos.'));
         return;
       }
       alWidget({ tipo: TIPO_ENLACE_ENVIADO });
@@ -324,7 +324,7 @@ export function WidgetAuthRetornoCliente({ slug, destino, nonce, abiertoEn }: {
           <h1 style={{ fontSize: 20, margin: 0 }}>No hemos podido conectar con la web del estudio</h1>
           {enlaceReservar && (
             <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: '#555' }}>
-              Puedes <a href={enlaceReservar} style={{ color: '#1a1a1a' }}>entrar desde la página de reservas del estudio</a>.
+              Podés <a href={enlaceReservar} style={{ color: '#1a1a1a' }}>entrar desde la página de reservas del estudio</a>.
             </p>
           )}
           <button type="button" onClick={() => window.close()} style={estiloBotonSecundario}>Cerrar</button>
@@ -332,11 +332,11 @@ export function WidgetAuthRetornoCliente({ slug, destino, nonce, abiertoEn }: {
       )}
       {esperandoCorreo && (sinVentanaMadre || codigoAceptado) && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', textAlign: 'center', maxWidth: 340 }}>
-          <h1 style={{ fontSize: 20, margin: 0 }}>{codigoAceptado ? 'Correo confirmado' : 'Ya puedes volver'}</h1>
+          <h1 style={{ fontSize: 20, margin: 0 }}>{codigoAceptado ? 'Correo confirmado' : 'Ya podés volver'}</h1>
           <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: '#555' }}>
             {codigoAceptado
-              ? 'Vuelve a la web del estudio para seguir.'
-              : 'Vuelve a la web del estudio. Si has abierto el enlace del correo, allí ya habrás entrado.'}
+              ? 'Volvé a la web del estudio para seguir.'
+              : 'Volvé a la web del estudio. Si abriste el enlace del correo, allí ya habrás entrado.'}
           </p>
           <button type="button" onClick={() => window.close()} style={estiloBotonSecundario}>Cerrar</button>
         </div>
@@ -347,10 +347,10 @@ export function WidgetAuthRetornoCliente({ slug, destino, nonce, abiertoEn }: {
           style={{ width: '100%', maxWidth: 340, display: 'flex', flexDirection: 'column', gap: 12, textAlign: 'center' }}
           noValidate
         >
-          <h1 style={{ fontSize: 20, margin: 0 }}>Revisa tu correo</h1>
+          <h1 style={{ fontSize: 20, margin: 0 }}>Revisá tu correo</h1>
           <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: '#555' }}>
             {emailDelWidget && <>Te hemos escrito a <strong>{email}</strong>. </>}
-            Si te llega un código de 6 cifras, escríbelo aquí. Si te llega un enlace, ábrelo: esta ventana se cerrará sola.
+            Si te llega un código de 6 cifras, escribilo acá. Si te llega un enlace, abrilo: esta ventana se cerrará sola.
           </p>
           {!emailDelWidget && (
             <input
@@ -379,7 +379,7 @@ export function WidgetAuthRetornoCliente({ slug, destino, nonce, abiertoEn }: {
           </button>
         </form>
       )}
-      {fase === 'enviado' && <p>Ya puedes cerrar esta ventana.</p>}
+      {fase === 'enviado' && <p>Ya podés cerrar esta ventana.</p>}
       {fase === 'error' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center', textAlign: 'center' }}>
           <p>No hemos podido confirmar el acceso automáticamente.</p>

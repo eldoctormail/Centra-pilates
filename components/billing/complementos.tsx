@@ -64,7 +64,7 @@ export function Complementos({
     <section id="complementos" aria-labelledby="complementos-titulo" className={cn('rounded-2xl border border-border bg-card p-6 sm:p-7', className)}>
       <h2 id="complementos-titulo" className="text-[19px] font-extrabold tracking-tight text-foreground">Complementos</h2>
       <p className="mt-1 text-[13.5px] text-muted-foreground text-pretty">
-        Se suman a tu {PLAN_INFO.BASE.nombre}. Los quitas cuando quieras: este mes solo se cobra la parte proporcional, en tu próxima factura.
+        Se suman a tu {PLAN_INFO.BASE.nombre}. Los quitás cuando quieras: este mes solo se cobra la parte proporcional, en tu próxima factura.
       </p>
 
       <ul className="mt-4 divide-y divide-border">
@@ -144,7 +144,7 @@ export function Complementos({
         {intervalo === 'anual' ? 'Total al año' : 'Total al mes'}: <strong className="text-foreground tabular-nums">{precio(total, '')}</strong>, IVA incluido.
         {/* Con dos o más, Estudio empieza a salir a cuenta: se dice, sin empujar. */}
         {contratados.length >= 2 && (
-          <> Con {PLAN_INFO.ESTUDIO.nombre} ({imp(PLAN_INFO.ESTUDIO.precioMes)}) los tienes todos incluidos.</>
+          <> Con {PLAN_INFO.ESTUDIO.nombre} ({imp(PLAN_INFO.ESTUDIO.precioMes)}) los tenés todos incluidos.</>
         )}
       </p>
       {/* Pasar a Estudio: con complementos, el portal de Stripe no puede hacerlo
@@ -154,7 +154,7 @@ export function Complementos({
           {!confirmarEstudio ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-[13px] text-muted-foreground text-pretty">
-                ¿Prefieres {PLAN_INFO.ESTUDIO.nombre}? Incluye todos los complementos.
+                ¿Preferís {PLAN_INFO.ESTUDIO.nombre}? Incluye todos los complementos.
               </p>
               <button
                 type="button"

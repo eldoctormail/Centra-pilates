@@ -62,11 +62,11 @@ export default function RegaloPage() {
       const j = (await r.json().catch(() => ({}))) as { error?: string; saldo?: number };
       if (!r.ok) { setError(j.error ?? 'No hemos podido canjear la tarjeta.'); return; }
       setCodigo('');
-      toast(`Tarjeta añadida a tu cuenta · ${euros(j.saldo ?? 0)}`);
+      toast(`Tarjeta agregada a tu cuenta · ${euros(j.saldo ?? 0)}`);
       const antes = new Set((tarjetas ?? []).map(t => t.id));
       const lista = await cargar();
       setNuevaId(lista?.find(t => !antes.has(t.id))?.id ?? null);
-    } catch { setError('No hemos podido canjear la tarjeta. Inténtalo de nuevo.'); }
+    } catch { setError('No hemos podido canjear la tarjeta. Intentalo de nuevo.'); }
     finally { setEnviando(false); }
   }
 
@@ -78,13 +78,13 @@ export default function RegaloPage() {
     <section aria-labelledby="rg-canje" className="card stack" style={{ ['--gap' as string]: 'var(--s-3)', padding: 'var(--s-4)' }}>
       <div>
         <p id="rg-canje" className="t-card-title">{sinTarjetas || !tarjetas ? 'Tengo un código' : 'Canjear otra tarjeta'}</p>
-        <p className="t-small t-dim" style={{ marginTop: 2 }}>Escríbelo tal como viene en el correo del regalo.</p>
+        <p className="t-small t-dim" style={{ marginTop: 2 }}>Escribilo tal como viene en el correo del regalo.</p>
       </div>
       <Input
         label="Código de la tarjeta" value={codigo} onChange={(e) => { setCodigo(e.target.value); setError(null); }}
         placeholder="RG-XXXX-XXXX-XXXX-XXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false}
         style={{ textTransform: 'uppercase', letterSpacing: '.04em', fontFamily: 'var(--font-mono)' }}
-        error={error ?? undefined} hint="Lo tienes en el correo del regalo."
+        error={error ?? undefined} hint="Lo tenés en el correo del regalo."
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void canjear(); } }}
       />
       {widget}
@@ -97,7 +97,7 @@ export default function RegaloPage() {
       <PageHeader titulo="Tarjeta regalo" sub="Tu saldo para gastar en el estudio" back />
       <div className="px" style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingTop: 12, paddingBottom: 24 }}>
         {!tarjetas && !fallo && <ListSkeleton n={2} h={150} />}
-        {fallo && !tarjetas && <ErrorState titulo="No hemos podido cargar tus tarjetas" cuerpo="Revisa tu conexión e inténtalo de nuevo." onRetry={() => void cargar()} />}
+        {fallo && !tarjetas && <ErrorState titulo="No hemos podido cargar tus tarjetas" cuerpo="Revisá tu conexión e intentalo de nuevo." onRetry={() => void cargar()} />}
         {fallo && tarjetas && (
           <p className="t-meta" role="alert">No hemos podido actualizar tus tarjetas. <button type="button" className="tap" onClick={() => void cargar()} style={{ fontWeight: 800 }}>Reintentar</button></p>
         )}
@@ -105,8 +105,8 @@ export default function RegaloPage() {
         {sinTarjetas && !fallo && (
           <EmptyState
             ilustracion="tarjeta"
-            titulo="Aún no tienes ninguna tarjeta regalo"
-            cuerpo={`Si alguien te ha regalado una de ${estudio.nombre}, canjea aquí su código y el saldo quedará guardado en tu cuenta.`}
+            titulo="Aún no tenés ninguna tarjeta regalo"
+            cuerpo={`Si alguien te ha regalado una de ${estudio.nombre}, canjea acá su código y el saldo quedará guardado en tu cuenta.`}
           />
         )}
 
@@ -163,7 +163,7 @@ export default function RegaloPage() {
             <p id="rg-como" className="t-card-title">Cómo se gasta</p>
             <ol className="stack" style={{ ['--gap' as string]: 'var(--s-3)', listStyle: 'none', margin: 0, padding: 0 }}>
               {[
-                sinTarjetas ? 'Canjea el código de tu regalo para guardarlo en tu cuenta.' : 'Tu saldo está guardado en tu cuenta.',
+                sinTarjetas ? 'Canjeá el código de tu regalo para guardarlo en tu cuenta.' : 'Tu saldo está guardado en tu cuenta.',
                 `Cuando vayas a pagar en ${estudio.nombre}, díselo al equipo.`,
                 'Descuentan lo que uses de la tarjeta. Lo que sobre se queda para otro día, hasta que caduque.',
               ].map((txt, i) => (

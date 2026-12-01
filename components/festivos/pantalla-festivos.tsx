@@ -102,7 +102,7 @@ export function PantallaFestivos() {
     if (r.creados > 0) setDisparo(n => n + 1);
     toast.show(r.creados === 0
       ? 'Ya los tenías todos en tu lista.'
-      : r.creados === 1 ? '1 feriado añadido a tu lista' : `${r.creados} feriados añadidos a tu lista`);
+      : r.creados === 1 ? '1 feriado agregado a tu lista' : `${r.creados} feriados agregados a tu lista`);
     invalidarEstadoEstudio();
     void cargar();
     // Deja ver las filas en verde un momento antes de cerrar, como Bonsai.
@@ -137,7 +137,7 @@ export function PantallaFestivos() {
       if (!r.ok) { toast.showError(r.error); return; }
       const cuando = fechaDelFestivo(f.fecha, hoy);
       toast.show(accion === 'abrir'
-        ? `Apuntado: el ${cuando} abres.`
+        ? `Anotado: el ${cuando} abrís.`
         : `${cuando.charAt(0).toUpperCase()}${cuando.slice(1)}: ${'texto' in r ? r.texto : 'día cerrado'}`);
       invalidarEstadoEstudio();
       await cargar();
@@ -152,7 +152,7 @@ export function PantallaFestivos() {
       <button type="button" className={BOTON_BORDE} onClick={() => setComprobar(true)} disabled={estado !== 'listo'}>
         <CalendarCheck2 size={15} aria-hidden /> Comprobar clases
       </button>
-      <BotonVivo label="Añadir feriados" Icono={Plus} onClick={() => setPanel('buscar')} disabled={estado !== 'listo'} />
+      <BotonVivo label="Agregar feriados" Icono={Plus} onClick={() => setPanel('buscar')} disabled={estado !== 'listo'} />
     </>
   );
 
@@ -160,7 +160,7 @@ export function PantallaFestivos() {
     <div className="space-y-5" data-testid="pantalla-festivos">
       <PageHeader
         title="Feriados"
-        description="Los días que tu estudio no abre: los oficiales ya están; añade los de tu localidad y decide qué pasa con sus clases."
+        description="Los días que tu estudio no abre: los oficiales ya están; agregá los de tu localidad y decidí qué pasa con sus clases."
         actions={estado === 'no_disponible' ? undefined : <div className="flex flex-wrap items-center gap-2">{acciones}</div>}
       />
 
@@ -209,17 +209,17 @@ export function PantallaFestivos() {
               imagen="calendario"
               tono="magenta"
               Icono={PartyPopper}
-              titulo="Pon los feriados de tu estudio"
+              titulo="Poné los feriados de tu estudio"
               texto={datos.comunidad
-                ? 'Busca los de tu localidad: te enseñamos todos, los del boletín oficial y las fiestas locales, y añades los que quieras.'
-                : 'No sabemos tu comunidad por la dirección del estudio, así que aún no tienes los oficiales. Busca los de tu localidad: te enseñamos todos, los del boletín oficial y las fiestas locales, y añades los que quieras.'}
+                ? 'Buscá los de tu localidad: te enseñamos todos, los del boletín oficial y las fiestas locales, y agregás los que quieras.'
+                : 'No sabemos tu comunidad por la dirección del estudio, así que aún no tenés los oficiales. Buscá los de tu localidad: te enseñamos todos, los del boletín oficial y las fiestas locales, y agregás los que quieras.'}
               ejemplos={[
-                { accion: 'Buscar los de tu localidad', cuando: 'y añadirlos de una vez' },
+                { accion: 'Buscar los de tu localidad', cuando: 'y agregarlos de una vez' },
                 { accion: 'Ver qué clases caen en feriado', cuando: 'antes de que llegue el día' },
                 { accion: 'Cerrar ese día o abrir igualmente', cuando: 'sin cancelar nada sin que lo digas' },
               ]}
               accion={{ label: 'Buscar los feriados de mi localidad', onClick: () => setPanel('buscar'), Icono: Sparkles }}
-              secundaria={{ label: 'Añadir uno a mano', onClick: () => setPanel('manual') }}
+              secundaria={{ label: 'Agregar uno a mano', onClick: () => setPanel('manual') }}
             />
           ) : !localesGuardados && (
             <section
@@ -232,7 +232,7 @@ export function PantallaFestivos() {
                   <Sparkles size={16} style={{ color: 'var(--t-magenta-500)' }} aria-hidden /> Faltan las fiestas locales{datos.localidad ? ` de ${datos.localidad}` : ''}
                 </p>
                 <p className="mt-1 text-[13px] text-muted-foreground text-pretty">
-                  Cada municipio tiene dos al año y no vienen en el boletín de tu comunidad. La IA las busca y te las propone con su fuente: tú eliges cuáles añadir.
+                  Cada municipio tiene dos al año y no vienen en el boletín de tu comunidad. La IA las busca y te las propone con su fuente: vos elegís cuáles agregar.
                 </p>
               </div>
               <BotonBordeVivo onClick={() => setPanel('buscar')} className="shrink-0">
@@ -323,9 +323,9 @@ export function PantallaFestivos() {
 
                   <p className="text-[12px] text-muted-foreground text-pretty">
                     {datos.comunidad
-                      ? `Los oficiales de ${datos.comunidad} salen del boletín oficial (el BOE y el de la comunidad), según la dirección de tu estudio, y no se pueden quitar: si un día abres, dilo con «Abrimos igualmente». `
-                      : 'No sabemos tu comunidad por la dirección del estudio: los feriados de la lista son los que has añadido. '}
-                    Añadir o quitar un feriado no cancela ninguna clase.
+                      ? `Los oficiales de ${datos.comunidad} salen del boletín oficial (el BOE y el de la comunidad), según la dirección de tu estudio, y no se pueden quitar: si un día abrís, decilo con «Abrimos igualmente». `
+                      : 'No sabemos tu comunidad por la dirección del estudio: los feriados de la lista son los que agregaste. '}
+                    Agregar o quitar un feriado no cancela ninguna clase.
                   </p>
                 </section>
               ) : (
@@ -437,7 +437,7 @@ function FilaFestivo({ f, hoy, seleccionado, onSeleccionar, ocupado, onAbrir, on
         </p>
       </div>
       {f.estado === 'cerrado' && <Chapa color="var(--muted-foreground)"><CalendarX2 size={11} aria-hidden /> Cerrado</Chapa>}
-      {f.estado === 'abierto' && <Chapa color="var(--success)"><Check size={11} aria-hidden /> Abres</Chapa>}
+      {f.estado === 'abierto' && <Chapa color="var(--success)"><Check size={11} aria-hidden /> Abrís</Chapa>}
       {acciones.length > 0 ? (
         <MenuAcciones acciones={acciones} titulo={f.nombre} etiqueta={`Acciones de ${f.nombre}`} claseBoton={cn(BOTON_MENU, 'shrink-0', ocupado && 'pointer-events-none opacity-50')} />
       ) : <span className="w-9 shrink-0" aria-hidden />}
@@ -455,7 +455,7 @@ function Configuracion({ datos, rol, devuelveSesion }: { datos: ListaDelEstudio;
   const filas: { titulo: string; texto: string; valor: string; tono?: 'si' | 'no'; accion?: ReactNode }[] = [
     {
       titulo: 'Tu localidad',
-      texto: datos.comunidad ? `Los feriados oficiales son los de ${datos.comunidad}.` : 'No sabemos tu comunidad: añade tus feriados buscándolos o a mano.',
+      texto: datos.comunidad ? `Los feriados oficiales son los de ${datos.comunidad}.` : 'No sabemos tu comunidad: agregá tus feriados buscándolos o a mano.',
       valor: datos.localidad || 'Sin ciudad en la dirección',
       accion: enlace('nombre-y-direccion'),
     },
@@ -478,7 +478,7 @@ function Configuracion({ datos, rol, devuelveSesion }: { datos: ListaDelEstudio;
   return (
     <section aria-label="Configuración de feriados" className="space-y-4">
       <div className="rounded-t-card border border-border bg-card p-4 shadow-t-card sm:p-5">
-        <CabeceraTarjeta tono="magenta" Icono={CalendarX2} titulo="Si cierras un feriado" sub="Lo que pasa con sus clases. Cerrar siempre te lo pregunta antes." />
+        <CabeceraTarjeta tono="magenta" Icono={CalendarX2} titulo="Si cerrás un feriado" sub="Lo que pasa con sus clases. Cerrar siempre te lo pregunta antes." />
         <ul className="mt-4 divide-y divide-border">
           {filas.map(f => (
             <li key={f.titulo} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
@@ -499,7 +499,7 @@ function Configuracion({ datos, rol, devuelveSesion }: { datos: ListaDelEstudio;
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-card border border-border bg-card p-4 shadow-t-card sm:p-5">
         <div className="min-w-0">
-          <p className="text-[14px] font-semibold text-foreground">¿Cierras varios días seguidos?</p>
+          <p className="text-[14px] font-semibold text-foreground">¿Cerrás varios días seguidos?</p>
           <p className="text-[12.5px] text-muted-foreground">Vacaciones, un puente largo o una reforma: eso es «Cerrar el centro».</p>
         </div>
         {tarjetaVisible('cerrar-el-centro', rol) && (

@@ -16,7 +16,7 @@ test('public/demo-panel.js es exactamente lo que sale de compilar lib/demo/panel
   });
   const esperado = r.outputFiles[0].text;
   const actual = readFileSync(join(raiz, 'public/demo-panel.js'), 'utf8');
-  assert.equal(actual, esperado, 'public/demo-panel.js está desactualizado: ejecuta `node scripts/build-demo-panel.mjs` y súbelo');
+  assert.equal(actual, esperado, 'public/demo-panel.js está desactualizado: ejecuta `node scripts/build-demo-panel.mjs` y subilo');
 });
 
 test('el paquete no lleva ninguna URL, clave ni secreto de ningún entorno', () => {

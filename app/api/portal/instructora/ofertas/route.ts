@@ -58,6 +58,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     return errorInterno('portal/instructora/ofertas:POST', err,
-      'No hemos podido registrar tu respuesta. Vuelve a intentarlo en unos segundos.');
+      'No hemos podido registrar tu respuesta. Volvé a intentarlo en unos segundos.');
   }
 }

@@ -65,7 +65,7 @@ test('cobro: 200 con el importe del servidor; sin clientSecret es un error que n
 });
 
 test('cobro: pago en curso, preparándose, rechazo con texto del servidor; un 500 no enseña su texto', () => {
-  assert.deepEqual(leerInicioPagoClase(409, { codigo: 'pago-en-curso', pi: 'pi_9', error: 'Ya has pagado.' }), { tipo: 'pago-en-curso', pi: 'pi_9', mensaje: 'Ya has pagado.' });
+  assert.deepEqual(leerInicioPagoClase(409, { codigo: 'pago-en-curso', pi: 'pi_9', error: 'Ya pagaste.' }), { tipo: 'pago-en-curso', pi: 'pi_9', mensaje: 'Ya pagaste.' });
   assert.equal(leerInicioPagoClase(409, { codigo: 'pago-en-curso' }).tipo, 'pago-en-curso');
   assert.deepEqual(leerInicioPagoClase(409, { codigo: 'pago-preparandose', error: 'x' }), { tipo: 'preparandose' });
   assert.deepEqual(leerInicioPagoClase(409, { codigo: 'llena-con-espera', error: 'Se ha llenado. No te hemos cobrado nada.' }),
@@ -97,7 +97,7 @@ test('la espera entre consultas es la de /reservar y se acaba', () => {
 test('compensación: dice la posición real, lo que tiene a su favor y «el estudio ya lo sabe» solo si lo sabe', () => {
   const t = textoCompensacion({ motivo: 'EN_ESPERA', enEspera: true, posicion: 1, bono: { nombre: 'Clase suelta', sesionesRestantes: 1, fechaFin: '2026-11-06' }, estudioAvisado: true }, (f) => f);
   assert.equal(t.titulo, 'Estás la 1.ª en la lista de espera');
-  assert.match(t.cuerpo, /Tienes 1 clase en Clase suelta hasta el 2026-11-06/);
+  assert.match(t.cuerpo, /Tenés 1 clase en Clase suelta hasta el 2026-11-06/);
   assert.match(t.cuerpo, /El estudio ya lo sabe/);
   // El puesto real y nada más: «es tuya» sería falso yendo 2.ª o con plazo para aceptar.
   assert.doesNotMatch(t.cuerpo, /es tuya/);

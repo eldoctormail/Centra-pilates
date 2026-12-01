@@ -22,14 +22,14 @@ export function correoFalloPagoSaas(p: {
     agenda: p.proximoIntento
       ? { titulo: 'Qué pasa ahora', filas: [
           { cuando: p.proximoIntento, que: 'Stripe lo vuelve a intentar solo.' },
-          { cuando: 'Antes de esa fecha', que: 'Actualiza la tarjeta para que no se interrumpa tu cuenta.' },
+          { cuando: 'Antes de esa fecha', que: 'Actualizá la tarjeta para que no se interrumpa tu cuenta.' },
         ] }
       : null,
     boton: { href: p.urlSuscripcion, texto: 'Actualizar la tarjeta' },
     // ⚠️ La ruta de verdad. Antes decía «Ajustes → Facturación», que no existe.
     nota: 'También desde tu panel: Suscripción → «Facturas, tarjeta y cambio de plan».',
     acento: TENTARE.alerta,
-    motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre} en Centra.`,
+    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre} en Centra.`,
   });
 }
 
@@ -60,10 +60,10 @@ export function correoImpagoSaas(p: {
       preheader: 'Tu suscripción está al día',
       antetitulo: 'Tu suscripción',
       titular: 'Tu suscripción está al día',
-      parrafos: [`Hemos podido cobrar la suscripción de ${p.estudioNombre} al plan ${p.plan}${importe}. No tienes que hacer nada más.`],
+      parrafos: [`Hemos podido cobrar la suscripción de ${p.estudioNombre} al plan ${p.plan}${importe}. No tenés que hacer nada más.`],
       boton: null,
       acento: TENTARE.realce,
-      motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre} en Centra.`,
+      motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre} en Centra.`,
     });
   }
   const titulares = {
@@ -88,13 +88,13 @@ export function correoImpagoSaas(p: {
     agenda: p.proximoIntento
       ? { titulo: 'Qué pasa ahora', filas: [
           { cuando: p.proximoIntento, que: 'Stripe lo vuelve a intentar solo.' },
-          { cuando: 'Antes de esa fecha', que: 'Actualiza la tarjeta para que el cobro salga.' },
+          { cuando: 'Antes de esa fecha', que: 'Actualizá la tarjeta para que el cobro salga.' },
         ] }
       : null,
     boton: { href: p.urlActualizar, texto: 'Actualizar la tarjeta' },
     nota: 'También desde tu panel: Suscripción → «Facturas, tarjeta y cambio de plan».',
     acento: TENTARE.alerta,
-    motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre} en Centra.`,
+    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre} en Centra.`,
   });
 }
 
@@ -123,7 +123,7 @@ export function correoEstudioVencido(p: {
   const queDiceLaFecha = !final
     ? baja
       ? p.purgaArmada
-        ? `Hasta ese día puedes descargar todos los datos del estudio. Después borraremos ${queSeBorra}.`
+        ? `Hasta ese día podés descargar todos los datos del estudio. Después borraremos ${queSeBorra}.`
         : 'Conservamos sus datos hasta ese día para que puedas descargarlos. Desde hoy ya no hacemos copias de seguridad nuevas del estudio.'
       : 'Conservamos sus datos hasta ese día. Desde hoy ya no hacemos copias de seguridad nuevas del estudio.'
     : p.purgaArmada
@@ -135,12 +135,12 @@ export function correoEstudioVencido(p: {
   const exportar = { href: p.urlExportar, texto: 'Descargar los datos del estudio' };
   return correoTentare({
     preheader: baja
-      ? `Datos de ${p.estudioNombre}: puedes descargarlos hasta el ${p.fechaPurga}`
+      ? `Datos de ${p.estudioNombre}: podés descargarlos hasta el ${p.fechaPurga}`
       : `Datos de ${p.estudioNombre}: se conservarán hasta el ${p.fechaPurga}`,
     antetitulo: final ? 'Último aviso' : 'Tu estudio',
     titular: final
       ? 'Último aviso sobre los datos de tu estudio'
-      : baja ? 'Descarga los datos de tu estudio' : 'Tus datos se conservarán hasta una fecha',
+      : baja ? 'Descargá los datos de tu estudio' : 'Tus datos se conservarán hasta una fecha',
     parrafos: [baja
       ? `La suscripción de ${p.estudioNombre} a Centra ha terminado.`
       : `La prueba gratuita de ${p.estudioNombre} terminó y el estudio no tiene un plan activo.`],
@@ -150,9 +150,9 @@ export function correoEstudioVencido(p: {
     enlace: baja ? { href: p.urlSuscripcion, texto: 'Reactivar la suscripción' } : exportar,
     nota: baja
       ? `La descarga es ${queLleva}. Si reactivas la suscripción antes de esa fecha, todo queda como estaba. Las facturas y lo que la ley obliga a guardar se conservan durante el plazo legal.`
-      : `Si eliges un plan, todo queda como estaba. Si no, descarga tus datos antes de esa fecha: ${queLleva}. Las facturas y lo que la ley obliga a guardar se conservan durante el plazo legal.`,
+      : `Si elegís un plan, todo queda como estaba. Si no, descargá tus datos antes de esa fecha: ${queLleva}. Las facturas y lo que la ley obliga a guardar se conservan durante el plazo legal.`,
     acento: final ? TENTARE.alerta : null,
-    motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre} en Centra.`,
+    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre} en Centra.`,
   });
 }
 
@@ -169,8 +169,8 @@ export function correoDatosBorrados(p: { estudioNombre: string; fecha: string })
     parrafos: [
       `El ${p.fecha} borramos de Centra los datos personales de los clientes y del equipo de ${p.estudioNombre}: sus fichas quedan anonimizadas, y se han borrado la salud, las notas, los mensajes, las credenciales de las integraciones y las copias de seguridad.`,
     ],
-    nota: 'Conservamos bloqueados, solo durante el plazo que marca la ley, las facturas, los recibos, los registros de facturación y los mandatos SEPA. Este correo es la confirmación del borrado: guárdalo si lo necesitas.',
-    motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre} en Centra.`,
+    nota: 'Conservamos bloqueados, solo durante el plazo que marca la ley, las facturas, los recibos, los registros de facturación y los mandatos SEPA. Este correo es la confirmación del borrado: guardalo si lo necesitás.',
+    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre} en Centra.`,
   });
 }
 
@@ -208,7 +208,7 @@ export function correoAccesoActivado(p: {
     destacado: p.emailCuenta ? { titulo: 'Ha entrado con este correo', texto: p.emailCuenta } : null,
     boton: { href: p.urlEquipo, texto: 'Ver mi equipo' },
     nota: 'Si no esperabas este acceso, entra en Equipo y dale de baja: se le retira al momento.',
-    motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre} en Centra.`,
+    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre} en Centra.`,
   });
 }
 
@@ -224,9 +224,9 @@ export function correoCodigoAcceso(p: { codigo: string; minutos: number }): stri
     preheader: `Para terminar de entrar a tu panel. Caduca en ${p.minutos} minutos.`,
     antetitulo: 'Tu acceso',
     titular: 'Tu código para entrar',
-    parrafos: [`Escríbelo en la pantalla de Centra para terminar de entrar al panel. Caduca en ${p.minutos} minutos y solo sirve una vez.`],
+    parrafos: [`Escribilo en la pantalla de Centra para terminar de entrar al panel. Caduca en ${p.minutos} minutos y solo sirve una vez.`],
     destacado: { titulo: 'Código', texto: legible },
-    nota: 'Si no estabas entrando tú, alguien tiene tu contraseña: cámbiala ya con «He olvidado mi contraseña» en la pantalla de entrar. No compartas este código: nadie de Centra te lo pedirá nunca.',
+    nota: 'Si no estabas entrando vos, alguien tiene tu contraseña: cambiala ya con «He olvidado mi contraseña» en la pantalla de entrar. No compartas este código: nadie de Centra te lo pedirá nunca.',
     motivo: 'Te escribimos porque alguien acaba de entrar con tu contraseña a tu cuenta de Centra, que tiene la verificación en dos pasos activada.',
   });
 }
@@ -252,7 +252,7 @@ export function correoResumenSemanal(p: {
       ? [{ valor: `+${p.crecimientoPct} %`, etiqueta: 'Ingresos frente a la semana anterior' }]
       : null,
     boton: { href: p.urlCentroDeControl, texto: 'Abrir Centro de Control' },
-    nota: 'Es el único aviso que mandamos cuando una semana ha sido así de tranquila. Puedes desactivarlo desde Centro de Control.',
-    motivo: `Te escribimos porque eres la propietaria de ${p.estudioNombre} en Centra.`,
+    nota: 'Es el único aviso que mandamos cuando una semana ha sido así de tranquila. Podés desactivarlo desde Centro de Control.',
+    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre} en Centra.`,
   });
 }

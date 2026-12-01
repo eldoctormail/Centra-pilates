@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
 
   const limite = await rateLimit(`prueba-push:${sesion.userId}`, { max: 10, windowSeconds: 600 });
   if (!limite.allowed) {
-    return NextResponse.json({ error: 'Has enviado muchas pruebas seguidas. Espera unos minutos.' }, { status: 429 });
+    return NextResponse.json({ error: 'Enviaste muchas pruebas seguidas. Esperá unos minutos.' }, { status: 429 });
   }
 
   const b = (await req.json().catch(() => null)) as { evento?: string; title?: string; body?: string } | null;
@@ -67,9 +67,9 @@ export async function POST(req: NextRequest) {
   }
   if (res.error === 'sin suscripción push' || res.error === 'sin endpoints válidos') {
     return NextResponse.json({
-      error: 'No tienes los avisos activados en ningún dispositivo. Actívalos en Configuración › Mis avisos o en la app de tu estudio, y vuelve a probar.',
+      error: 'No tenés los avisos activados en ningún dispositivo. Activalos en Configuración › Mis avisos o en la app de tu estudio, y volvé a probar.',
     }, { status: 409 });
   }
-  if (res.status === 'SKIPPED') return NextResponse.json({ error: 'Los avisos al móvil no están configurados en este servidor.' }, { status: 503 });
-  return errorInterno('notifications/prueba-push', new Error(res.error ?? 'push fallido'), 'No se ha podido enviar la prueba. Inténtalo de nuevo.');
+  if (res.status === 'SKIPPED') return NextResponse.json({ error: 'Los avisos al celular no están configurados en este servidor.' }, { status: 503 });
+  return errorInterno('notifications/prueba-push', new Error(res.error ?? 'push fallido'), 'No se ha podido enviar la prueba. Intentalo de nuevo.');
 }

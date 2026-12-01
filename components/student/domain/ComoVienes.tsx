@@ -24,7 +24,7 @@ export function ComoVienes({ vista, claseId, children }: {
   const cara = CARA[vista.tono];
   const enlace = vista.enlace;
   return (
-    <section className="card" data-testid="como-vienes" data-caso={vista.caso} aria-label="Cómo vienes" style={{ padding: '12px 14px' }}>
+    <section className="card" data-testid="como-vienes" data-caso={vista.caso} aria-label="Cómo venís" style={{ padding: '12px 14px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
       <span aria-hidden className={'note note--simbolo ' + cara.clase} style={{ padding: 0, background: 'transparent', border: 'none', flexShrink: 0 }}>
         <span className="note-simbolo"><span style={{ display: 'flex' }}><Icono nombre={cara.icono} tamano={14} grosor={2} /></span></span>

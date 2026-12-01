@@ -52,7 +52,7 @@ export default function Privacidad() {
           <tr><td>Datos de uso y registros técnicos</td><td>Seguridad, prevención del fraude y mejora del servicio</td><td>Interés legítimo</td></tr>
           <tr><td>Comunicaciones y soporte</td><td>Atender tus consultas e informarte del servicio</td><td>Ejecución del contrato / interés legítimo</td></tr>
           <tr><td>Comunicaciones comerciales</td><td>Enviarte novedades del producto</td><td>Consentimiento (revocable)</td></tr>
-          <tr><td>Descarga de plantillas (email y, si lo indicas, el nombre de tu estudio)</td><td>Enviarte la plantilla que pides y, solo si marcas la casilla y lo confirmas desde el correo, novedades y guías de Centra</td><td>Tu solicitud / consentimiento (revocable en cualquier momento)</td></tr>
+          <tr><td>Descarga de plantillas (email y, si lo indicas, el nombre de tu estudio)</td><td>Enviarte la plantilla que pedís y, solo si marcás la casilla y lo confirmás desde el correo, novedades y guías de Centra</td><td>Tu solicitud / consentimiento (revocable en cualquier momento)</td></tr>
         </tbody>
       </table>
       <p>
@@ -61,7 +61,7 @@ export default function Privacidad() {
         estudio, la cancelación de una clase que no alcanza el mínimo de asistentes fijado por el estudio, o una
         penalización por cancelar tarde o no presentarse, que el estudio puede configurar para que se cobre
         automáticamente. Esas reglas las decide el estudio como responsable del tratamiento; si te afecta una de
-        ellas, puedes pedir al estudio que la revise una persona.
+        ellas, podés pedir al estudio que la revise una persona.
       </p>
       <p>
         No se tratan categorías especiales de datos de las cuentas; los datos de salud que un estudio pueda registrar
@@ -76,8 +76,8 @@ export default function Privacidad() {
       </p>
       <ul>
         <li>
-          <strong>Quién lee lo que escribes.</strong> Un mensaje al estudio lo lee el equipo del estudio que atiende
-          los mensajes. Un mensaje a tu instructora lo leéis tu instructora y tú, y también lo puede leer la persona
+          <strong>Quién lee lo que escribís.</strong> Un mensaje al estudio lo lee el equipo del estudio que atiende
+          los mensajes. Un mensaje a tu instructora lo leéis tu instructora y vos, y también lo puede leer la persona
           responsable del estudio; te lo avisamos en la propia conversación. Un comentario en el tablón lo ve quien
           puede ver esa publicación; en las publicaciones dirigidas solo a un grupo de alumnas, cada alumna ve
           únicamente sus comentarios y los del estudio.
@@ -87,7 +87,7 @@ export default function Privacidad() {
           apellido (por ejemplo, «Lucía M.»), nunca con tus apellidos completos.
         </li>
         <li>
-          <strong>Avisos.</strong> Cuando te escriben, el aviso del móvil no muestra el texto del mensaje.
+          <strong>Avisos.</strong> Cuando te escriben, el aviso del celular no muestra el texto del mensaje.
         </li>
         <li>
           <strong>Normas de la comunidad y filtro.</strong> Antes de escribir por primera vez te pedimos que aceptes
@@ -95,7 +95,7 @@ export default function Privacidad() {
           mensaje o un comentario contiene palabras que las normas no permiten, no se publica.
         </li>
         <li>
-          <strong>Denuncias.</strong> Puedes denunciar un mensaje o un comentario. Guardamos quién denunció, qué se
+          <strong>Denuncias.</strong> Podés denunciar un mensaje o un comentario. Guardamos quién denunció, qué se
           denunció y quién lo escribió, lo que nos cuentes, la fecha y la decisión que se tomó. La denuncia la revisa
           el estudio; la revisa {LEGAL.marca}, como responsable de la app, cuando va contra el propio estudio o
           cuando el estudio no la ha revisado en 24 horas. Para revisarla, quien la revisa lee el contenido
@@ -103,14 +103,14 @@ export default function Privacidad() {
           se retira o que se cierra la conversación.
         </li>
         <li>
-          <strong>Bloqueos.</strong> Puedes bloquear a tu instructora en el chat, o a una compañera en el tablón. El
-          estudio recibe un aviso para revisarlo, y puedes desbloquearla cuando quieras en Perfil › Privacidad y
+          <strong>Bloqueos.</strong> Podés bloquear a tu instructora en el chat, o a una compañera en el tablón. El
+          estudio recibe un aviso para revisarlo, y podés desbloquearla cuando quieras en Perfil › Privacidad y
           datos. Quien ha sido bloqueada no recibe ningún aviso de ello.
         </li>
       </ul>
       <p>
         <strong>Cuánto tiempo se guardan.</strong> Los mensajes y comentarios, mientras exista tu ficha en el
-        estudio o hasta que los borres (tus comentarios del tablón los puedes borrar tú en cualquier momento). Si
+        estudio o hasta que los borres (tus comentarios del tablón los podés borrar vos en cualquier momento). Si
         el estudio retira un contenido por las normas, deja de verse, pero se conserva junto a la denuncia mientras
         esta exista. Las denuncias resueltas se borran automáticamente 12 meses después de resolverse; las que
         siguen sin resolver no caducan, y pasan a {LEGAL.marca} a las 24 horas. Si se borra lo denunciado (porque
@@ -123,8 +123,8 @@ export default function Privacidad() {
         tablón (también los retirados), tus «me gusta», las denuncias que hiciste y qué se decidió, a quién
         bloqueaste (solo dónde y desde cuándo, sin datos de la otra persona) y las versiones de las normas que
         aceptaste. «Borrar mi cuenta» borra al momento tu cuenta, tus «me gusta» y las normas aceptadas; tus
-        mensajes y comentarios se quedan en el estudio con tu nombre, como parte de tu ficha. Si quieres que el
-        estudio los borre también, pídeselo con «Solicitar la eliminación de mis datos»: al suprimirse tu ficha se
+        mensajes y comentarios se quedan en el estudio con tu nombre, como parte de tu ficha. Si querés que el
+        estudio los borre también, pedíselo con «Solicitar la eliminación de mis datos»: al suprimirse tu ficha se
         borran tus mensajes, comentarios, «me gusta» y bloqueos.
       </p>
 
@@ -164,11 +164,11 @@ export default function Privacidad() {
 
       <h2>7. Tus derechos</h2>
       <p>
-        Puedes ejercer los derechos de <strong>acceso, rectificación, supresión, oposición, limitación del
+        Podés ejercer los derechos de <strong>acceso, rectificación, supresión, oposición, limitación del
         tratamiento y portabilidad</strong>, así como retirar el consentimiento prestado, escribiendo a{' '}
-        <a href={`mailto:${LEGAL.emailPrivacidad}`}>{LEGAL.emailPrivacidad}</a>. Si consideras que el
-        tratamiento no se ajusta a la normativa, puedes reclamar ante la Agencia Española de Protección de
-        Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">aepd.es</a>). Si eres
+        <a href={`mailto:${LEGAL.emailPrivacidad}`}>{LEGAL.emailPrivacidad}</a>. Si considerás que el
+        tratamiento no se ajusta a la normativa, podés reclamar ante la Agencia Española de Protección de
+        Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">aepd.es</a>). Si sos
         clienta de un estudio, dirige tu solicitud al estudio como responsable; te ayudaremos a canalizarla.
       </p>
 

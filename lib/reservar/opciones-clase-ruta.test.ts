@@ -25,7 +25,7 @@ test('límite por IP primero, luego la sesión (con su segundo paso) y la socia 
   assert.doesNotMatch(f, /body\.socioId/, 'la socia sale del token, nunca del cuerpo');
 });
 
-test('lo que el cobro mira, aquí también: modo de Stripe, suscripción del estudio, preguntas, ventana y lugar', () => {
+test('lo que el cobro mira, acá también: modo de Stripe, suscripción del estudio, preguntas, ventana y lugar', () => {
   for (const s of ['comprobarModoStripe()', 'bloqueoPorSuscripcion(studioId)', "bloqueoPorPreguntasAlta(studioId, socioId, 'comprar')",
     'comprobarVentanaReserva(admin', 'comprobarPlazaAntesDeCobrar(admin', 'opcionesDeClase(']) pos(s);
   // Un pago suyo ya cobrado de esta clase se confirma; no se le ofrece pagar otra vez.

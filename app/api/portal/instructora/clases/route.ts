@@ -131,9 +131,9 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     return errorInterno(
       `portal/instructora/clases:${accion}`, err,
-      accion === 'crear' ? 'No hemos podido crear la clase. Vuelve a intentarlo.'
+      accion === 'crear' ? 'No hemos podido crear la clase. Volvé a intentarlo.'
         : accion === 'opciones' ? 'No hemos podido cargar los tipos de clase y las salas.'
-          : 'No hemos podido guardarlo. Inténtalo de nuevo.',
+          : 'No hemos podido guardarlo. Intentalo de nuevo.',
     );
   }
 }

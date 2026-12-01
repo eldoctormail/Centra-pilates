@@ -66,7 +66,7 @@ export function evaluarSalud(s: SenalesEstudio, ahora: Date = new Date()): Salud
   }
 
   if (s.reservas7d === null || s.clasesProximas7d === null || s.cobrosFallidos30d === null) {
-    avisos.push('No se han podido leer todos los datos: revisa la ficha');
+    avisos.push('No se han podido leer todos los datos: revisá la ficha');
   }
 
   return { nivel: riesgo ? 'riesgo' : avisos.length ? 'atencion' : 'bien', avisos, diasSinEntrar };

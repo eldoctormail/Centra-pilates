@@ -69,10 +69,10 @@ export async function POST(req: NextRequest) {
   if (endpointNativo && bundleNativo && bundleNativo !== BUNDLE_TENTARE) {
     let duenaId: string;
     try { duenaId = (await estudioDeLaApp(admin, b.studioId)).studioId; }
-    catch (e) { return errorInterno('notifications/subscribe:cadena', e, 'No se ha podido guardar la suscripción. Inténtalo de nuevo.'); }
+    catch (e) { return errorInterno('notifications/subscribe:cadena', e, 'No se ha podido guardar la suscripción. Intentalo de nuevo.'); }
     const { data: app, error: errApp } = await admin.from('apps_estudio').select('studio_id')
       .eq('bundle_id', bundleNativo).eq('studio_id', duenaId).eq('activa', true).maybeSingle();
-    if (errApp) return errorInterno('notifications/subscribe:app', errApp, 'No se ha podido guardar la suscripción. Inténtalo de nuevo.');
+    if (errApp) return errorInterno('notifications/subscribe:app', errApp, 'No se ha podido guardar la suscripción. Intentalo de nuevo.');
     if (!app) return NextResponse.json({ error: 'Esa app no es de este estudio' }, { status: 403 });
   }
 
@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
     failure_count: 0,
     last_used_at: new Date().toISOString(),
   }, { onConflict: 'endpoint' });
-  if (error) return errorInterno('notifications/subscribe:post', error, 'No se ha podido guardar la suscripción. Inténtalo de nuevo.');
+  if (error) return errorInterno('notifications/subscribe:post', error, 'No se ha podido guardar la suscripción. Intentalo de nuevo.');
 
   // Las suscripciones viejas del MISMO dispositivo (misma cuenta, estudio y
   // navegador) que nadie ha confirmado en una semana se retiran: el servicio

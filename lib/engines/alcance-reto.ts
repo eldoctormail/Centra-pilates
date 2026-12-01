@@ -123,7 +123,7 @@ export function puedeApuntarse(
   reto: RetoFechas & { activo: boolean; alcance: AlcanceReto }, ahora: Date,
 ): { ok: true } | { ok: false; error: string } {
   if (!reto.activo) return { ok: false, error: 'Ese reto no existe.' };
-  if (reto.alcance !== 'INSCRIPCION') return { ok: false, error: 'Este reto cuenta para todo el estudio: no hace falta apuntarse.' };
+  if (reto.alcance !== 'INSCRIPCION') return { ok: false, error: 'Este reto cuenta para todo el estudio: no hace falta anotarse.' };
   if (retoTerminado(reto, ahora)) return { ok: false, error: 'Este reto ya ha terminado.' };
   return { ok: true };
 }

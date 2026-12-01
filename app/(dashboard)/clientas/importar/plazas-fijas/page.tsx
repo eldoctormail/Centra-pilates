@@ -66,7 +66,7 @@ export default function ImportarPlazasFijasPage() {
   async function cargarArchivo(file: File) {
     setErrorCarga(null);
     if (!/\.csv$/i.test(file.name) && file.type !== 'text/csv') {
-      setErrorCarga('Sube un archivo .csv. Si tienes Excel, expórtalo como CSV primero.');
+      setErrorCarga('Subí un archivo .csv. Si tenés Excel, exportalo como CSV primero.');
       return;
     }
     try {
@@ -114,7 +114,7 @@ export default function ImportarPlazasFijasPage() {
       <PageHeader
         back={{ href: '/clientas/importar', label: 'Volver a importar clientes' }}
         title="Importar clases fijas"
-        description="Trae las clases fijas (el hueco semanal de cada cliente) desde un CSV."
+        description="Traé las clases fijas (el hueco semanal de cada cliente) desde un CSV."
       />
 
       <div className="flex items-start gap-2 text-[12.5px] rounded-xl px-4 py-3 border max-w-2xl" style={{ backgroundColor: 'color-mix(in srgb, var(--primary) 6%, transparent)', borderColor: 'var(--border)', color: 'var(--muted-foreground)' }}>
@@ -152,7 +152,7 @@ export default function ImportarPlazasFijasPage() {
           >
             <input ref={inputRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) cargarArchivo(f); }} />
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4"><Upload size={22} className="text-primary" /></div>
-            <p className="text-[15px] font-semibold text-foreground">Arrastra tu CSV aquí</p>
+            <p className="text-[15px] font-semibold text-foreground">Arrastrá tu CSV acá</p>
             <p className="text-[13px] text-muted-foreground mt-1">o haz clic para seleccionarlo</p>
           </div>
 
@@ -182,7 +182,7 @@ export default function ImportarPlazasFijasPage() {
 
           <div className="bg-card border border-border rounded-2xl p-5">
             <h2 className="text-[13px] font-semibold text-foreground mb-1">Relaciona tus columnas</h2>
-            <p className="text-[12px] text-muted-foreground mb-4">Hemos intentado adivinarlas. Ajusta lo que haga falta.</p>
+            <p className="text-[12px] text-muted-foreground mb-4">Hemos intentado adivinarlas. Ajustá lo que haga falta.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {CAMPOS_PLAZA_FIJA.map(({ campo, etiqueta, obligatorio }) => (
                 <div key={campo} className="space-y-1.5">

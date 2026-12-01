@@ -19,7 +19,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const { id } = await params;
   const estado = await dbGetEstadoRecomendacion(id, sesion.studioId);
-  if (estado === undefined) return NextResponse.json({ error: 'No se ha podido leer. Vuelve a intentarlo.' }, { status: 500 });
+  if (estado === undefined) return NextResponse.json({ error: 'No se ha podido leer. Volvé a intentarlo.' }, { status: 500 });
   if (estado === null) return NextResponse.json({ error: 'No encontrada' }, { status: 404 });
   return NextResponse.json(estado);
 }

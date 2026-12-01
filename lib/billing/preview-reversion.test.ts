@@ -52,7 +52,7 @@ test('la fecha del mensual se ha movido desde la entrega: no se adivina', () => 
 
 // ── Cuándo sí, y con qué números ────────────────────────────────────────────
 
-test('bono sin tocar: vuelve a 0 y restaura el estado anterior', () => {
+test('bono sin tocar: volvé a 0 y restaura el estado anterior', () => {
   const r = calcularReversion({ snapshot: BONO_ENTREGADO, actual: actual({ sesionesRestantes: 10 }) });
   assert.equal(r.posible, true);
   assert.equal(r.objetivo?.sesionesRestantes, 0);
@@ -109,7 +109,7 @@ test('⚠️ suscripción PAUSADA: se ajusta el saldo pero NO se descongela', ()
 
 // ── La huella, que evita escribir algo que no se enseñó ─────────────────────
 
-test('si los números cambian entre pintar y pulsar, la huella difiere', () => {
+test('si los números cambian entre pintar y tocar, la huella difiere', () => {
   const antes = calcularReversion({ snapshot: BONO_ENTREGADO, actual: actual({ sesionesRestantes: 10 }) });
   const despues = calcularReversion({ snapshot: BONO_ENTREGADO, actual: actual({ sesionesRestantes: 7 }) });
   // Mismo objetivo (0) en los dos, así que la huella coincide: lo que cambió es

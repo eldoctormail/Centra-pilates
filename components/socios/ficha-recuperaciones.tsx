@@ -72,7 +72,7 @@ export function FichaRecuperaciones({ socioId, onToast }: { socioId: string; onT
     const r = await darRecuperacion(socioId, motivo.trim() || null, caducaEl || null);
     setGuardando(false);
     if (r === 'TOPE') { setAviso(`Ya tiene ${tope} ${tope === 1 ? 'recuperación viva' : 'recuperaciones vivas'} (el máximo de tu estudio).`); return; }
-    if (r === 'ERROR') { setAviso('No se pudo crear. Inténtalo de nuevo.'); return; }
+    if (r === 'ERROR') { setAviso('No se pudo crear. Intentalo de nuevo.'); return; }
     setMotivo('');
     setCaducaEl('');
     setDialogOpen(false);
@@ -85,7 +85,7 @@ export function FichaRecuperaciones({ socioId, onToast }: { socioId: string; onT
           <p className="text-sm font-bold text-foreground flex items-center gap-1.5">
             <Ticket size={15} className="text-muted-foreground shrink-0" /> Recuperaciones
           </p>
-          <p className="text-xs text-muted-foreground">Clases a recuperar que le has concedido. {vivas} viva(s).</p>
+          <p className="text-xs text-muted-foreground">Clases a recuperar que le concediste. {vivas} viva(s).</p>
         </div>
         {puedeTocar && (
         <button
@@ -98,7 +98,7 @@ export function FichaRecuperaciones({ socioId, onToast }: { socioId: string; onT
       </div>
 
       {mias.length === 0 ? (
-        <p className="text-xs text-muted-foreground py-2">Sin recuperaciones. Concédele una si un día no pudo venir.</p>
+        <p className="text-xs text-muted-foreground py-2">Sin recuperaciones. Concedele una si un día no pudo venir.</p>
       ) : (
         <div className="space-y-2">
           {mias.map(r => {
@@ -128,7 +128,7 @@ export function FichaRecuperaciones({ socioId, onToast }: { socioId: string; onT
         <DialogContent className="max-w-md">
           <DialogHeader><DialogTitle>Dar recuperación</DialogTitle></DialogHeader>
           <div className="space-y-3">
-            <p className="text-xs text-muted-foreground">Le concedes una clase a recuperar. Si no pones fecha, caduca según la política del estudio (Configuración → Cómo reservan mis clientes).</p>
+            <p className="text-xs text-muted-foreground">Le concedés una clase a recuperar. Si no ponés fecha, caduca según la política del estudio (Configuración → Cómo reservan mis clientes).</p>
             <div>
               <label htmlFor="recup-motivo" className={labelCls}>Motivo (opcional)</label>
               <input id="recup-motivo" className={inputCls} value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="Ej: avisó que el martes no podía" />
@@ -163,7 +163,7 @@ export function FichaRecuperaciones({ socioId, onToast }: { socioId: string; onT
         open={anulando !== null}
         onOpenChange={abierto => { if (!abierto) setAnulando(null); }}
         titulo="¿Anular esta recuperación?"
-        descripcion="El cliente la perderá y no se puede recuperar. Si fue un error al concederla, puedes volver a dársela."
+        descripcion="El cliente la perderá y no se puede recuperar. Si fue un error al concederla, podés volver a dársela."
         textoConfirmar="Sí, anularla"
         destructivo
         onConfirm={async () => {

@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
   const fechaPublicacion = (cuerpo?.fechaPublicacion ?? '').trim();
 
   if (!VERSION_RE.test(version)) return NextResponse.json({ error: 'La versión tiene que tener forma "0.92" o "1.0.3".' }, { status: 400 });
-  if (titulo.length < 3) return NextResponse.json({ error: 'Ponle un título a la versión.' }, { status: 400 });
+  if (titulo.length < 3) return NextResponse.json({ error: 'Ponele un título a la versión.' }, { status: 400 });
   if (!fechaPublicacion) return NextResponse.json({ error: 'Falta la fecha de publicación.' }, { status: 400 });
 
   const { data, error } = await db.from('changelog_versiones')

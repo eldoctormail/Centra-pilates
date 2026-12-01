@@ -18,8 +18,8 @@ const articulo: Articulo = {
     'requisitos para abrir un centro de yoga',
     'es rentable un estudio de yoga',
   ],
-  respuesta: 'Para abrir un estudio de yoga, elige primero los estilos, porque deciden el local: el aéreo necesita anclajes al techo calculados por una técnica, y el de sala caliente, una instalación de calefacción, humedad y ventilación con su documentación. Después: material para tu aforo, altas en Hacienda (epígrafe 967.2 del IAE) y en la Seguridad Social, licencia o declaración responsable, seguro, profesoras formadas (la referencia oficial es la cualificación «Instrucción en yoga») y precios: en nuestra muestra, 17,50 € la clase suelta y 50 € al mes la clase semanal.',
-  entradilla: 'Cómo abrir un estudio de yoga sin pagar dos veces: antes que el alquiler, mira si el techo aguanta una hamaca, si la sala caliente tendrá la instalación que pide el reglamento y si tus profesoras tienen la formación que crees. Aquí va lo propio del yoga, con sus fuentes; lo que comparte con cualquier estudio, resumido y enlazado.',
+  respuesta: 'Para abrir un estudio de yoga, elegí primero los estilos, porque deciden el local: el aéreo necesita anclajes al techo calculados por una técnica, y el de sala caliente, una instalación de calefacción, humedad y ventilación con su documentación. Después: material para tu aforo, altas en Hacienda (epígrafe 967.2 del IAE) y en la Seguridad Social, licencia o declaración responsable, seguro, profesoras formadas (la referencia oficial es la cualificación «Instrucción en yoga») y precios: en nuestra muestra, 17,50 € la clase suelta y 50 € al mes la clase semanal.',
+  entradilla: 'Cómo abrir un estudio de yoga sin pagar dos veces: antes que el alquiler, mira si el techo aguanta una hamaca, si la sala caliente tendrá la instalación que pide el reglamento y si tus profesoras tienen la formación que crees. Acá va lo propio del yoga, con sus fuentes; lo que comparte con cualquier estudio, resumido y enlazado.',
   secciones: [
     {
       id: 'que-necesitas',
@@ -34,7 +34,7 @@ const articulo: Articulo = {
           cabecera: ['Paso', 'Lo propio del yoga'],
           filas: [
             ['1. Estilos', 'El aéreo y el de sala caliente condicionan el local'],
-            ['2. Local', 'Metros por esterilla; anclajes calculados o instalación térmica, si los necesitas'],
+            ['2. Local', 'Metros por esterilla; anclajes calculados o instalación térmica, si los necesitás'],
             ['3. Material', 'Esterillas, bloques, cinturones, mantas, bolsters y cojines para todo el aforo'],
             ['4. Trámites', 'Los de cualquier estudio, con el epígrafe 967.2 del IAE y el CNAE 93.13'],
             ['5. Profesoras', 'La cualificación oficial «Instrucción en yoga» o lo que pida tu comunidad'],
@@ -68,11 +68,11 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: '**Yoga en sala caliente.** La instaladora de un estudio de hot yoga de Madrid describe el objetivo: 40 ºC, 50 % de humedad y aire limpio. Es una instalación térmica: el Reglamento de Instalaciones Térmicas en los Edificios (RITE) pide un proyecto firmado por una técnica titulada por encima de 70 kW y una memoria técnica entre 5 y 70 kW, y fija el aire exterior que hay que renovar en los locales para el deporte (categoría IDA 3). Pide el cálculo antes de firmar el alquiler.',
+          texto: '**Yoga en sala caliente.** La instaladora de un estudio de hot yoga de Madrid describe el objetivo: 40 ºC, 50 % de humedad y aire limpio. Es una instalación térmica: el Reglamento de Instalaciones Térmicas en los Edificios (RITE) pide un proyecto firmado por una técnica titulada por encima de 70 kW y una memoria técnica entre 5 y 70 kW, y fija el aire exterior que hay que renovar en los locales para el deporte (categoría IDA 3). Pedí el cálculo antes de firmar el alquiler.',
         },
         {
           t: 'p',
-          texto: '**Metros por alumna, un ejemplo.** Una esterilla estándar mide 183 × 61 cm. Si reservas para cada una 2,4 × 1,2 m (unos 30 cm de paso alrededor: una decisión tuya, no una norma), cada puesto ocupa casi 2,9 m², y una clase de 15 pide unos 43 m², sin contar el sitio de la profesora, el almacén ni los vestuarios.',
+          texto: '**Metros por alumna, un ejemplo.** Una esterilla estándar mide 183 × 61 cm. Si reservás para cada una 2,4 × 1,2 m (unos 30 cm de paso alrededor: una decisión tuya, no una norma), cada puesto ocupa casi 2,9 m², y una clase de 15 pide unos 43 m², sin contar el sitio de la profesora, el almacén ni los vestuarios.',
         },
       ],
     },
@@ -92,7 +92,7 @@ const articulo: Articulo = {
             ['Bolster', '46,00 € (23 × 65 cm)', 'Desde 75,00 € (23 × 64 cm)'],
             ['Cojín de meditación (zafu)', '32,00 €', 'Desde 43,90 €'],
           ],
-          nota: 'Precios publicados en yogaes.com y zafuki.es, impuestos incluidos, consultados el 25-sep-2026. Las dos tiendas anuncian condiciones para centros: pide presupuesto antes de equipar la sala.',
+          nota: 'Precios publicados en yogaes.com y zafuki.es, impuestos incluidos, consultados el 25-sep-2026. Las dos tiendas anuncian condiciones para centros: pedí presupuesto antes de equipar la sala.',
         },
         {
           t: 'tabla',
@@ -125,7 +125,7 @@ const articulo: Articulo = {
             '**Epígrafe del IAE: 967.2.** En la consulta vinculante V1236-11 (2011), sobre una escuela de yoga, la Dirección General de Tributos (DGT) resolvió: epígrafe 967.2 de la sección primera, «Escuelas y servicios de perfeccionamiento del deporte», si las clases se dan dentro de una organización empresarial; epígrafe 826 de la sección segunda si una profesora las da por su cuenta. Las personas físicas no pagan el impuesto, pero lo declaran en el alta.',
             '**CNAE: 93.13.** La CNAE-2025 del INE incluye expresamente «las actividades de estudios de yoga» en la clase 93.13, «Actividades de los centros deportivos»; la profesora que trabaja por su cuenta va a la 85.51, que recoge «las clases de yoga o pilates».',
             '**IVA: 21 %.** La Resolución de la DGT de 2 de agosto de 2012 cita las clases de yoga entre las que pasaron al tipo general, y la DGT lo repitió en la consulta V1845-25 (2025). En Canarias, el IGIC grava la práctica del deporte, «incluido el pilates y el yoga», al 3 %.',
-            '**Formación de profesoras.** La DGT ha considerado exentos de IVA los cursos que preparan para la cualificación oficial de instrucción en yoga (consultas V2433-18 y V0957-26); las clases normales siguen al 21 %. Antes de facturar una formación sin IVA, confírmalo con tu gestoría.',
+            '**Formación de profesoras.** La DGT ha considerado exentos de IVA los cursos que preparan para la cualificación oficial de instrucción en yoga (consultas V2433-18 y V0957-26); las clases normales siguen al 21 %. Antes de facturar una formación sin IVA, confirmalo con tu gestoría.',
           ],
         },
         { t: 'p', texto: 'Asociaciones, sesiones con fisioterapeutas y cómo poner el IVA en tus facturas: en [IVA en las clases de pilates](/recursos/iva-clases-de-pilates), que vale también para el yoga.' },
@@ -149,7 +149,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Lo que sí puede obligar es tu comunidad: varias tienen ley de profesiones del deporte, y si el yoga entra y con qué título depende de cada texto. Pregúntalo en su dirección general de deportes antes de contratar.',
+          texto: 'Lo que sí puede obligar es tu comunidad: varias tienen ley de profesiones del deporte, y si el yoga entra y con qué título depende de cada texto. Preguntalo en su dirección general de deportes antes de contratar.',
         },
       ],
     },
@@ -157,7 +157,7 @@ const articulo: Articulo = {
       id: 'precios-de-clases-de-yoga',
       titulo: 'Cuánto cobrar: precios de clases de yoga en 14 estudios',
       bloques: [
-        { t: 'p', texto: 'Estas son las tarifas que publican 14 estudios de yoga de 9 ciudades. Es una muestra pequeña y no aleatoria (estudios con precios claros en su web): tómala como referencia, no como estadística del mercado.' },
+        { t: 'p', texto: 'Estas son las tarifas que publican 14 estudios de yoga de 9 ciudades. Es una muestra pequeña y no aleatoria (estudios con precios claros en su web): tomala como referencia, no como estadística del mercado.' },
         {
           t: 'tabla',
           cabecera: ['Estudio', 'Ciudad', 'Clase suelta', 'Una clase semanal, al mes'],
@@ -191,7 +191,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Con la cuota mediana, cada clase sale a 12,50 € si cuentas cuatro al mes, y la rebaja frente a la suelta va del 17 % al 45 %. El aéreo se cobra más: en Prana (Alicante), 55 € al mes la clase semanal, frente a 45 € la general. Cómo montar la escalera de bonos y cuotas, en [bonos de pilates](/recursos/bonos-de-pilates); qué pasa cuando alguien falta, en tu [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
+          texto: 'Con la cuota mediana, cada clase sale a 12,50 € si contás cuatro al mes, y la rebaja frente a la suelta va del 17 % al 45 %. El aéreo se cobra más: en Prana (Alicante), 55 € al mes la clase semanal, frente a 45 € la general. Cómo montar la escalera de bonos y cuotas, en [bonos de pilates](/recursos/bonos-de-pilates); qué pasa cuando alguien falta, en tu [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
         },
       ],
     },
@@ -210,7 +210,7 @@ const articulo: Articulo = {
         {
           t: 'nota',
           titulo: 'Ejemplo con cifras inventadas',
-          texto: 'Con la cuota mediana de la muestra (50 € al mes con IVA, 41,32 € sin IVA), si tus gastos fijos, profesoras incluidas, fueran 3.500 € al mes, necesitarías 85 alumnas con una clase semanal: unas seis clases llenas de 15 cada semana. No son cifras de mercado: cámbialas por las tuyas.',
+          texto: 'Con la cuota mediana de la muestra (50 € al mes con IVA, 41,32 € sin IVA), si tus gastos fijos, profesoras incluidas, fueran 3.500 € al mes, necesitarías 85 alumnas con una clase semanal: unas seis clases llenas de 15 cada semana. No son cifras de mercado: cambialas por las tuyas.',
         },
       ],
     },
@@ -220,7 +220,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Tus alumnas tienen que poder reservar y cancelar sin escribirte, y los bonos, descontarse y caducar sin hojas de cálculo. En Centra reservan y cancelan desde el móvil, con la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática, y las cuotas se cobran con tarjeta a través de Stripe, con dos reintentos si un cobro falla, o por domiciliación con la remesa SEPA para tu banco. Founding Studio gratis (hasta 150 reservas al mes; si pasas de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
+          texto: 'Tus alumnas tienen que poder reservar y cancelar sin escribirte, y los bonos, descontarse y caducar sin hojas de cálculo. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática, y las cuotas se cobran con tarjeta a través de Stripe, con dos reintentos si un cobro falla, o por domiciliación con la remesa SEPA para tu banco. Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
         },
         {
           t: 'llamada',
@@ -236,7 +236,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuánto cuesta abrir un estudio de yoga?',
-      a: 'Depende sobre todo del local y de la obra. El material para 15 alumnas cuesta entre 2.039 y 3.009 € en nuestro ejemplo con precios de dos tiendas españolas; súmale fianza, obra, licencias, seguros y un colchón.',
+      a: 'Depende sobre todo del local y de la obra. El material para 15 alumnas cuesta entre 2.039 y 3.009 € en nuestro ejemplo con precios de dos tiendas españolas; sumale fianza, obra, licencias, seguros y un colchón.',
     },
     {
       q: '¿Qué epígrafe del IAE corresponde a un centro de yoga?',
@@ -252,7 +252,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Es rentable un estudio de yoga?',
-      a: 'Puede serlo si llenas las clases: sin máquinas la inversión es menor, pero la cuota también (50 € al mes de mediana en nuestra muestra). Calcula cuántas alumnas necesitas antes de firmar el alquiler.',
+      a: 'Puede serlo si llenas las clases: sin máquinas la inversión es menor, pero la cuota también (50 € al mes de mediana en nuestra muestra). Calculá cuántas alumnas necesitás antes de firmar el alquiler.',
     },
     {
       q: '¿Cuánto cobrar por una clase de yoga?',
@@ -309,14 +309,14 @@ const articulo: Articulo = {
     '/recursos/politica-de-cancelacion-de-clases',
   ],
   cta: {
-    titulo: 'Abre tu estudio de yoga con las reservas resueltas',
-    texto: 'Centra deja listos las reservas, los bonos, las cuotas y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus alumnas. Empieza gratis, sin tarjeta.',
+    titulo: 'Abrí tu estudio de yoga con las reservas resueltas',
+    texto: 'Centra deja listos las reservas, los bonos, las cuotas y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus alumnas. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Precios de material (Yogaes y Zafuki) y tarifas de los 14 estudios consultados el 25-sep-2026: cambian a menudo, revisarlos antes de publicar. La mayoría de los estudios no dice si sus precios incluyen IVA.',
     'Cargas del yoga aéreo: son de un fabricante estadounidense (Uplift Active), publicadas en libras y convertidas a kg redondeando. No se ha encontrado norma española específica para anclajes de yoga aéreo.',
     'Sala caliente: los 40 ºC y 50 % de humedad son los que publica la instaladora de un estudio de Madrid, no una norma.',
-    'Formación de profesoras exenta de IVA (V2433-18 y V0957-26): que la revise una asesora fiscal antes de publicar; depende de requisitos del centro que no se desarrollan aquí.',
+    'Formación de profesoras exenta de IVA (V2433-18 y V0957-26): que la revise una asesora fiscal antes de publicar; depende de requisitos del centro que no se desarrollan acá.',
     'Dotación de ejemplo: cantidades elegidas por nosotras; los importes de Zafuki usan el precio «desde» del bolster y del zafu.',
   ],
 };

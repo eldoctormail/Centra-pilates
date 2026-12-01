@@ -33,6 +33,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
     return NextResponse.json({ ok: true });
   } catch (e) {
-    return errorInterno('public/comunidad/bloquear:POST', e, 'No se ha podido bloquear. Inténtalo otra vez.');
+    return errorInterno('public/comunidad/bloquear:POST', e, 'No se ha podido bloquear. Intentalo otra vez.');
   }
 }

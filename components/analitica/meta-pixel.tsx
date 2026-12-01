@@ -75,7 +75,7 @@ export function MetaPixel() {
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-t-card border border-border bg-card p-4 shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[26rem]"
     >
       <p className="text-[14px] leading-relaxed text-foreground">
-        Usamos una cookie de Meta para saber qué anuncios nos traen estudios. Solo si aceptas.
+        Usamos una cookie de Meta para saber qué anuncios nos traen estudios. Solo si aceptás.
         Qué guarda y cómo retirarla, en la{' '}
         <Link href="/cookies" className="underline underline-offset-2">política de cookies</Link>.
       </p>

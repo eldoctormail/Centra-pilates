@@ -131,7 +131,7 @@ test.describe('Archivar un tipo de clase', () => {
     const dialogo = page.getByRole('dialog', { name: 'Archivar «Mat»' });
     await expect(dialogo).toBeVisible();
     await expect(dialogo).toContainText('No podrás programar más clases de este tipo hasta que lo recuperes.');
-    await expect(dialogo).toContainText('Tiene 2 clases programadas, la última el 12 de octubre, con 2 clientes apuntados. Se quedan como están y se pueden seguir reservando.');
+    await expect(dialogo).toContainText('Tiene 2 clases programadas, la última el 12 de octubre, con 2 clientes anotados. Se quedan como están y se pueden seguir reservando.');
     await expect(dialogo).toContainText('Su clase que se repite deja de renovarse: termina con la última fecha que ya tiene.');
     await expect(dialogo).toContainText('«Bono Mat» solo sirve para este tipo');
     await expect(dialogo).toContainText('Su historial (asistencias, informes, cobros) no se toca.');
@@ -179,7 +179,7 @@ test.describe('Archivar un tipo de clase', () => {
     await dialogo.getByRole('button', { name: 'Archivar', exact: true }).click();
 
     await expect(dialogo.getByRole('alert')).toHaveText(
-      'No tienes permiso para cambiar los tipos de clase. Pídeselo a la propietaria o a la responsable de sede.',
+      'No tenés permiso para cambiar los tipos de clase. Pedíselo a la propietaria o a la responsable de sede.',
     );
     expect(patches.length, 'tiene que haberlo intentado').toBeGreaterThan(0);
     // No se ha anunciado nada y, al cerrar, sigue donde estaba.
@@ -196,7 +196,7 @@ test.describe('Archivar un tipo de clase', () => {
     const tarjeta = page.locator('div').filter({ has: page.getByRole('button', { name: 'Archivar Mat' }) }).last();
     await tarjeta.getByRole('button', { name: 'Eliminar' }).click();
     const aviso = page.getByRole('dialog', { name: '«Mat» tiene clases' });
-    await expect(aviso).toContainText('Si ya no la das, archívalo');
+    await expect(aviso).toContainText('Si ya no la das, archivalo');
     await aviso.getByRole('button', { name: 'Archivar' }).click();
 
     await expect(page.getByRole('dialog', { name: 'Archivar «Mat»' })).toBeVisible();
@@ -218,7 +218,7 @@ test('eliminar un tipo que la base de datos no deja borrar: aviso en ROJO y el t
   // El fallo, en un `alert` (el toast de error), nunca con el ✓ del éxito.
   // El toast de ERROR (`components/ui/toast.tsx`, `alert` + `assertive`) con el motivo de un 403 de permisos.
   // Filtrado por texto: el anunciador de rutas de Next también es `alert` + `assertive`.
-  await expect(page.locator('[role="alert"][aria-live="assertive"]').filter({ hasText: 'No tienes permiso' })).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('[role="alert"][aria-live="assertive"]').filter({ hasText: 'No tenés permiso' })).toBeVisible({ timeout: 10_000 });
   await expect(page.getByRole('status').filter({ hasText: 'Tipo de clase eliminado' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Archivar Reformer' })).toBeVisible();
 });

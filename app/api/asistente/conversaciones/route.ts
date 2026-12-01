@@ -19,7 +19,7 @@ type Fila = { id: string; titulo: string | null; referencias: unknown; ultima_en
 export async function GET(req: NextRequest) {
   const sesionStaff = await verificarSesionStaff(req);
   if (!sesionStaff) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeUsarAsistente(sesionStaff.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeUsarAsistente(sesionStaff.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
   if (!asistenteEncendido(sesionStaff.studioId)) return NextResponse.json({ error: 'El asistente no está disponible', codigo: 'NO_DISPONIBLE' }, { status: 404 });
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });

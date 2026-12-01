@@ -61,10 +61,10 @@ test('sumarDias no se mueve con el cambio de hora de octubre', () => {
 test('la frase, con sus plurales y sin inventar reservas', () => {
   const hoy = '2026-11-20';
   const f = { fecha: '2026-12-08', nombre: 'Inmaculada' };
-  assert.equal(fraseFestivo({ ...f, clases: 6, reservas: 41 }, hoy), 'El martes 8 de diciembre (Inmaculada) tienes 6 clases y 41 reservas confirmadas.');
-  assert.equal(fraseFestivo({ ...f, clases: 1, reservas: 1 }, hoy), 'El martes 8 de diciembre (Inmaculada) tienes 1 clase y 1 reserva confirmada.');
-  assert.equal(fraseFestivo({ ...f, clases: 2, reservas: 0 }, hoy), 'El martes 8 de diciembre (Inmaculada) tienes 2 clases, todavía sin reservas.');
-  assert.equal(fraseFestivo({ ...f, clases: 2, reservas: null }, hoy), 'El martes 8 de diciembre (Inmaculada) tienes 2 clases.');
+  assert.equal(fraseFestivo({ ...f, clases: 6, reservas: 41 }, hoy), 'El martes 8 de diciembre (Inmaculada) tenés 6 clases y 41 reservas confirmadas.');
+  assert.equal(fraseFestivo({ ...f, clases: 1, reservas: 1 }, hoy), 'El martes 8 de diciembre (Inmaculada) tenés 1 clase y 1 reserva confirmada.');
+  assert.equal(fraseFestivo({ ...f, clases: 2, reservas: 0 }, hoy), 'El martes 8 de diciembre (Inmaculada) tenés 2 clases, todavía sin reservas.');
+  assert.equal(fraseFestivo({ ...f, clases: 2, reservas: null }, hoy), 'El martes 8 de diciembre (Inmaculada) tenés 2 clases.');
 });
 
 test('el año solo cuando no es el de hoy', () => {

@@ -25,14 +25,14 @@ test('el primer fallo y el definitivo no dicen lo mismo ni se ven igual', () => 
   const primero = correoImpago({ socioNombre: 'Ana', concepto: 'Cuota de agosto', importe: 45, definitivo: false, marca: MARCA });
   const ultimo = correoImpago({ socioNombre: 'Ana', concepto: 'Cuota de agosto', importe: 45, definitivo: true, marca: MARCA });
 
-  assert.match(primero, /no tienes que hacer nada/);
+  assert.match(primero, /no tenés que hacer nada/);
   assert.ok(primero.includes(ACENTO.aviso), 'el primer fallo debería ir en ámbar');
 
   assert.match(ultimo, /No hemos podido cobrar tu cuota/);
-  assert.match(ultimo, /Ponte en contacto con el estudio/);
+  assert.match(ultimo, /Ponete en contacto con el estudio/);
   assert.ok(ultimo.includes(ACENTO.alerta), 'el fallo definitivo debería ir en rojo');
   // Decirle «no hagas nada» cuando ya no quedan intentos es como no avisarla.
-  assert.ok(!ultimo.includes('no tienes que hacer nada'));
+  assert.ok(!ultimo.includes('no tenés que hacer nada'));
 });
 
 test('el importe sale con dos decimales y en euros', () => {
@@ -69,7 +69,7 @@ test('sin enlace a su app, el justificante sale sin botón', () => {
 test('el impago admite la personalización del estudio; el justificante no', () => {
   const html = correoImpago({
     socioNombre: 'Ana', concepto: 'Cuota', importe: 45, definitivo: false, marca: MARCA,
-    personalizacion: { cuerpo: '# Un aviso\n\nRevisa tu tarjeta.\n\n{datos}', colorCabecera: '#8C6A4A' },
+    personalizacion: { cuerpo: '# Un aviso\n\nRevisá tu tarjeta.\n\n{datos}', colorCabecera: '#8C6A4A' },
   });
   assert.match(html, /Un aviso/);
   assert.match(html, /Cuota/);

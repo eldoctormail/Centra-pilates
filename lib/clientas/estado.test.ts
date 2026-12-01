@@ -169,7 +169,7 @@ test('con solo una reserva futura y sin plan: Interesada', () => {
   assert.equal(estado({ primeraReserva: clase(-4) }).estado, 'INTERESADA');
 });
 
-test('importada con historial y sin datos aquí: Inactiva, no Interesada', () => {
+test('importada con historial y sin datos acá: Inactiva, no Interesada', () => {
   assert.equal(estado({ historialPrevio: true }).estado, 'INACTIVA');
 });
 

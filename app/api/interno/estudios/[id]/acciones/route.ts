@@ -99,7 +99,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // intente entrar, y es lo que queda en la auditoría meses después.
     if (motivo.length < 10) {
       return NextResponse.json(
-        { error: 'Escribe un motivo de al menos 10 caracteres: se le muestra al cliente.' },
+        { error: 'Escribí un motivo de al menos 10 caracteres: se le muestra al cliente.' },
         { status: 400 },
       );
     }
@@ -144,7 +144,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const reabiertos: string[] = [];
     for (const nuevo of heredaron) {
       const r = await reabrirPlanGratis(db, nuevo);
-      if (r === null) return NextResponse.json({ error: 'Desvinculado, pero no se ha podido reabrir el estudio. Vuelve a intentarlo.' }, { status: 500 });
+      if (r === null) return NextResponse.json({ error: 'Desvinculado, pero no se ha podido reabrir el estudio. Volvé a intentarlo.' }, { status: 500 });
       reabiertos.push(...r);
     }
     const motivos = [...new Set(descartados.map(d => d.motivo))];
@@ -260,10 +260,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         }
         if (!productoId && presenciales.length === 1) productoId = String(presenciales[0].id);
         if (!productoId) {
-          return NextResponse.json({ error: `Elige el producto: ${productos.valor.map(x => `${x.id} (${x.nombre})`).join(', ') || 'ese gym no tiene ninguno'}.` }, { status: 400 });
+          return NextResponse.json({ error: `Elegí el producto: ${productos.valor.map(x => `${x.id} (${x.nombre})`).join(', ') || 'ese gym no tiene ninguno'}.` }, { status: 400 });
         }
       } else if (!productoId) {
-        return NextResponse.json({ error: `No se han podido leer los productos de Wellhub (${productos.error}): pon el producto a mano.` }, { status: 502 });
+        return NextResponse.json({ error: `No se han podido leer los productos de Wellhub (${productos.error}): poné el producto a mano.` }, { status: 502 });
       }
     }
     const { error } = await db.from('plataforma_conexiones').upsert({
@@ -320,7 +320,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       const { data: filas, error: errRevocar } = await db.from('api_claves')
         .update({ revocada_en: new Date().toISOString(), revocada_por: g.admin.userId })
         .or(filtroClavesQueLleganA({ studioId: id, cadenaId: (antes.cadena_id as string | null) ?? null })).is('revocada_en', null).select('id');
-      if (errRevocar) return NextResponse.json({ error: 'API desactivada, pero no se han podido revocar sus claves. Vuelve a intentarlo.' }, { status: 500 });
+      if (errRevocar) return NextResponse.json({ error: 'API desactivada, pero no se han podido revocar sus claves. Volvé a intentarlo.' }, { status: 500 });
       revocadas = filas?.length ?? 0;
     }
 
@@ -333,7 +333,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       const { data: filas, error: errWebhooks } = await db.from('api_webhooks')
         .update({ desactivado_en: ahora, desactivado_por: g.admin.userId, desactivado_motivo: 'api_desactivada' })
         .eq('studio_id', id).is('desactivado_en', null).select('id');
-      if (errWebhooks) return NextResponse.json({ error: 'API desactivada, pero no se han podido desactivar sus webhooks. Vuelve a intentarlo.' }, { status: 500 });
+      if (errWebhooks) return NextResponse.json({ error: 'API desactivada, pero no se han podido desactivar sus webhooks. Volvé a intentarlo.' }, { status: 500 });
       webhooksDesactivados = filas?.length ?? 0;
       await db.from('api_webhook_entregas').update({ estado: 'DESCARTADA', ultimo_error: 'Se desactivó la API del estudio.' })
         .eq('studio_id', id).eq('estado', 'PENDIENTE');

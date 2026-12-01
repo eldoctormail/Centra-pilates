@@ -31,7 +31,7 @@ test('el resumen dice duración, fin y lugares, o por qué no se puede', () => {
 });
 
 test('un choque se explica según quién choca', () => {
-  assert.match(mensajeSolapeNuevaClase('conflicting key value violates exclusion constraint "sesiones_instructor_sin_solape"'), /Ya tienes una clase/);
+  assert.match(mensajeSolapeNuevaClase('conflicting key value violates exclusion constraint "sesiones_instructor_sin_solape"'), /Ya tenés una clase/);
   assert.match(mensajeSolapeNuevaClase('... "sesiones_sala_sin_solape"'), /La sala está ocupada/);
   assert.match(mensajeSolapeNuevaClase('otra cosa'), /choca con otra clase/);
 });

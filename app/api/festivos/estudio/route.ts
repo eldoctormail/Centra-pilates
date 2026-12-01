@@ -29,7 +29,7 @@ export const dynamic = 'force-dynamic';
 async function puerta(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { error: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) };
-  if (!puedeGestionarSede(sesion.rol)) return { error: NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 }) };
+  if (!puedeGestionarSede(sesion.rol)) return { error: NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 }) };
   const admin = getSupabaseAdmin();
   if (!admin) return { error: NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 }) };
   return { sesion, admin };
@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as { localidad?: unknown; festivos?: unknown } | null;
   const ubicacion = await ubicacionDelEstudio(p.admin, p.sesion.studioId);
-  if (ubicacion === 'error') return NextResponse.json({ error: 'No se han podido guardar. Inténtalo de nuevo.' }, { status: 500 });
+  if (ubicacion === 'error') return NextResponse.json({ error: 'No se han podido guardar. Intentalo de nuevo.' }, { status: 500 });
   // Las comunidades las decide el servidor: la de la dirección (lo que la lista
   // ya trae) y la de la localidad buscada (contra la que se comprueba un oficial).
   const localidad = limpiarLocalidad(body?.localidad);
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
 
   const r = await guardarFestivos(p.admin, p.sesion.studioId, p.sesion.userId ?? null, preparado.filas);
   if (r === 'no_disponible') return NO_DISPONIBLE();
-  if (r === 'error') return NextResponse.json({ error: 'No se han podido guardar. Inténtalo de nuevo.' }, { status: 500 });
+  if (r === 'error') return NextResponse.json({ error: 'No se han podido guardar. Intentalo de nuevo.' }, { status: 500 });
   return NextResponse.json({ ok: true, creados: r.creados, yaEstaban: r.yaEstaban + preparado.omitidos });
 }
 
@@ -90,10 +90,10 @@ export async function DELETE(req: NextRequest) {
   const crudos = Array.isArray(body?.ids) ? body.ids : [];
   const ids = crudos.filter((x): x is string => typeof x === 'string' && UUID.test(x));
   if (ids.length === 0 || ids.length !== crudos.length || ids.length > MAX_POR_GUARDADO) {
-    return NextResponse.json({ error: 'Elige qué feriados quitar' }, { status: 400 });
+    return NextResponse.json({ error: 'Elegí qué feriados quitar' }, { status: 400 });
   }
   const r = await quitarFestivos(p.admin, p.sesion.studioId, ids);
   if (r === 'no_disponible') return NO_DISPONIBLE();
-  if (r === 'error') return NextResponse.json({ error: 'No se han podido quitar. Inténtalo de nuevo.' }, { status: 500 });
+  if (r === 'error') return NextResponse.json({ error: 'No se han podido quitar. Intentalo de nuevo.' }, { status: 500 });
   return NextResponse.json({ ok: true, quitados: r });
 }

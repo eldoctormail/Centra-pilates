@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
   const traducirFallo = (e: { message: string }, contexto: string) => {
     const codigo = codigoDeErrorPg(e.message);
     const frase = mensajeErrorVenta(codigo);
-    if (codigo && frase !== 'No se ha podido completar la operación. Inténtalo de nuevo.') {
+    if (codigo && frase !== 'No se ha podido completar la operación. Intentalo de nuevo.') {
       return NextResponse.json({ error: frase, codigo }, { status: 409 });
     }
     return errorInterno(contexto, e, 'No se ha podido registrar la devolución.');
@@ -170,13 +170,13 @@ export async function POST(req: NextRequest) {
     const reclamo = await reclamarOperacion(admin, candadoStripe, 'pos.devolucion', 600);
     if (reclamo.estado === 'error') {
       return NextResponse.json({
-        error: 'No hemos podido comprobar si hay otra devolución en marcha. No se ha devuelto nada: inténtalo en un momento.',
+        error: 'No hemos podido comprobar si hay otra devolución en marcha. No se ha devuelto nada: intentalo en un momento.',
         importe, dineroDevuelto: false,
       }, { status: 503 });
     }
     if (reclamo.estado === 'ocupada') {
       return NextResponse.json({
-        error: 'Ya hay una devolución de esta venta en marcha. Espera unos segundos y vuelve a abrirla antes de repetirla.',
+        error: 'Ya hay una devolución de esta venta en marcha. Esperá unos segundos y volvé a abrirla antes de repetirla.',
         importe, dineroDevuelto: false,
       }, { status: 409 });
     }
@@ -199,7 +199,7 @@ export async function POST(req: NextRequest) {
       });
       // Nada escrito: se puede reintentar tal cual.
       return NextResponse.json({
-        error: `No se ha podido devolver el dinero: ${msg}. No se ha apuntado nada, puedes volver a intentarlo.`,
+        error: `No se ha podido devolver el dinero: ${msg}. No se ha anotado nada, podés volver a intentarlo.`,
         importe, dineroDevuelto: false,
       }, { status: 502 });
     }
@@ -239,7 +239,7 @@ export async function POST(req: NextRequest) {
       });
       await fallarWebhookEvent(admin, sumup.candado);
       return NextResponse.json({
-        error: 'El dinero se ha devuelto en SumUp, pero no hemos podido apuntarlo aquí. Vuelve a pulsar Devolver con lo mismo: solo se apuntará, no se devolverá otra vez.',
+        error: 'El dinero se ha devuelto en SumUp, pero no hemos podido anotarlo acá. Volvé a tocar Devolver con lo mismo: solo se apuntará, no se devolverá otra vez.',
         importe, dineroDevuelto: true,
       }, { status: 500 });
     }

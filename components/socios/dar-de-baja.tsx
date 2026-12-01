@@ -53,8 +53,8 @@ export function resumenDeBaja(nombre: string, r: RespuestaBaja): string {
   if (canceladas > 0) partes.push(canceladas === 1 ? '1 reserva cancelada.' : `${canceladas} reservas canceladas.`);
   if (r.reservasSinCancelar > 0) {
     partes.push(r.reservasSinCancelar === 1
-      ? '1 reserva no se ha podido cancelar: revísala en sus reservas.'
-      : `${r.reservasSinCancelar} reservas no se han podido cancelar: revísalas en sus reservas.`);
+      ? '1 reserva no se ha podido cancelar: revisala en sus reservas.'
+      : `${r.reservasSinCancelar} reservas no se han podido cancelar: revisalas en sus reservas.`);
   }
   return partes.join(' ');
 }
@@ -117,7 +117,7 @@ function ContenidoBaja({ socio, onCerrar, onHecho }: { socio: Socio; onCerrar: (
 
   async function confirmar() {
     if (enviando) return;
-    if (!motivo) { setError('Elige por qué se da de baja.'); return; }
+    if (!motivo) { setError('Elegí por qué se da de baja.'); return; }
     setEnviando(true);
     setError(null);
     try {
@@ -138,7 +138,7 @@ function ContenidoBaja({ socio, onCerrar, onHecho }: { socio: Socio; onCerrar: (
           <div className="min-w-0">
             <DialogTitle className="text-base font-semibold text-foreground">Dar de baja a {nombre}</DialogTitle>
             <DialogDescription className="mt-0.5 text-[13px] text-muted-foreground text-pretty">
-              Se puede deshacer: sigue en tu lista como «De baja» y la puedes volver a dar de alta cuando quieras.
+              Se puede deshacer: sigue en tu lista como «De baja» y la podés volver a dar de alta cuando quieras.
             </DialogDescription>
           </div>
         </div>
@@ -163,7 +163,7 @@ function ContenidoBaja({ socio, onCerrar, onHecho }: { socio: Socio; onCerrar: (
             ))}
           </div>
           {motivo === 'OTRO' && (
-            <p className="mt-1.5 text-[12px] text-muted-foreground">Si quieres contar más, déjalo en una nota de su ficha.</p>
+            <p className="mt-1.5 text-[12px] text-muted-foreground">Si querés contar más, dejalo en una nota de su ficha.</p>
           )}
           {motivo === 'PERSONAL' && (
             <p className="mt-1.5 text-[12px] text-muted-foreground text-pretty">Sin detalles: si tiene que ver con su salud, va en su pestaña Salud, que no ve todo el equipo.</p>
@@ -186,7 +186,7 @@ function ContenidoBaja({ socio, onCerrar, onHecho }: { socio: Socio; onCerrar: (
               </Linea>
             ))}
             {plan.plazas.length > 0 && (
-              <Linea>Su clase fija se quita: deja de apuntarla cada semana.</Linea>
+              <Linea>Su clase fija se quita: deja de anotarla cada semana.</Linea>
             )}
             {plan.intactas.length > 0 && (
               <Linea>
@@ -219,7 +219,7 @@ function ContenidoBaja({ socio, onCerrar, onHecho }: { socio: Socio; onCerrar: (
         ))}
 
         <p className="text-[12.5px] text-muted-foreground text-pretty">
-          ¿Lo que quieres es borrar sus datos? Eso es otra cosa, y no se puede deshacer: «Borrar sus datos», en esta misma ficha{rol === 'PROPIETARIO' ? '' : ' (solo la propietaria)'}.
+          ¿Lo que querés es borrar sus datos? Eso es otra cosa, y no se puede deshacer: «Borrar sus datos», en esta misma ficha{rol === 'PROPIETARIO' ? '' : ' (solo la propietaria)'}.
         </p>
 
         {error && (

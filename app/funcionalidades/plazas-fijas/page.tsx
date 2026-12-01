@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Qué es una plaza fija?',
-    a: 'Es el sitio de una alumna en una clase que se repite todas las semanas: mismo día, misma hora y misma sala. Centra le reserva esa clase sola cada semana, sin que ella tenga que entrar a reservar ni tú apuntarla a mano.',
+    a: 'Es el sitio de una alumna en una clase que se repite todas las semanas: mismo día, misma hora y misma sala. Centra le reserva esa clase sola cada semana, sin que ella tenga que entrar a reservar ni vos anotarla a mano.',
   },
   {
     q: '¿Hace falta que tenga cuota?',
@@ -30,15 +30,15 @@ const FAQ = [
   },
   {
     q: 'Durante la pausa, ¿su sitio se queda vacío?',
-    a: 'Tú decides. De serie conserva su sitio, que es lo que espera casi todo el mundo. Si prefieres aprovecharlo, puedes activar que las pausas largas lo liberen para otra alumna: entonces, una semana antes de que acabe, Centra le devuelve la plaza si su sitio sigue libre, y si no te lo pregunta a ti.',
+    a: 'Vos decidís. De serie conserva su sitio, que es lo que espera casi todo el mundo. Si preferís aprovecharlo, podés activar que las pausas largas lo liberen para otra alumna: entonces, una semana antes de que acabe, Centra le devuelve la plaza si su sitio sigue libre, y si no te lo pregunta a vos.',
   },
   {
     q: 'Si se queda sin cuota, ¿pierde las clases que ya tenía reservadas?',
-    a: 'Lo eliges tú, en Configuración. Puedes conservarlas con tus reglas de siempre, conservarlas sin penalización si falta, o liberarlas para que entre otra persona. En las tres, su plaza se queda guardada y las clases que ya pasaron no se tocan.',
+    a: 'Lo elegís vos, en Configuración. Podés conservarlas con tus reglas de siempre, conservarlas sin penalización si falta, o liberarlas para que entre otra persona. En las tres, su plaza se queda guardada y las clases que ya pasaron no se tocan.',
   },
   {
     q: '¿Pueden pedirla ellas desde la app?',
-    a: 'Solo si lo activas. Con ese ajuste encendido, una alumna pide la plaza fija desde una clase que se repite, o pide una pausa de la suya, y tú lo apruebas o lo rechazas desde Resumen. Hasta que decides, su plaza no cambia.',
+    a: 'Solo si lo activás. Con ese ajuste encendido, una alumna pide la plaza fija desde una clase que se repite, o pide una pausa de la suya, y vos lo aprobás o lo rechazás desde Resumen. Hasta que decidís, su plaza no cambia.',
   },
   {
     q: '¿Puede tener dos plazas fijas?',
@@ -53,7 +53,7 @@ export default function PlazasFijasPage() {
       busqueda="Plazas fijas para las alumnas de tu estudio de Pilates"
       h1={<>Su sitio de los martes, reservado sin que nadie lo pida.</>}
       intro={<>La alumna que viene siempre a la misma clase no debería tener que reservarla cada semana. Le das su plaza una vez y Centra se la reserva, la pausa cuando se va de vacaciones y la suelta si deja de tener cuota.</>}
-      chips={['Reserva automática cada semana', 'Pausa con fechas', 'Reglas que eliges tú']}
+      chips={['Reserva automática cada semana', 'Pausa con fechas', 'Reglas que elegís vos']}
       visual={
         <PanelClaro titulo="La semana de una plaza fija" nota="Seis semanas por delante, siempre">
           <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8 }}>
@@ -72,7 +72,7 @@ export default function PlazasFijasPage() {
         </Entradilla>
         <p>
           Eso tiene dos costes. El primero es suyo: si un martes se le olvida, pierde su sitio de siempre con alguien que
-          reservó antes. El segundo es tuyo, y es peor — acabas apuntándolas tú a mano, semana tras semana, o guardando
+          reservó antes. El segundo es tuyo, y es peor — acabás apuntándolas vos a mano, semana tras semana, o guardando
           plazas de palabra en una lista que solo existe en tu cabeza.
         </p>
         <p>
@@ -83,7 +83,7 @@ export default function PlazasFijasPage() {
 
       <Seccion id="como" titulo="Cómo se da una plaza fija">
         <p>
-          Desde la ficha de la alumna o desde el calendario, <strong>eligiendo la clase</strong> en la que quieres que
+          Desde la ficha de la alumna o desde el calendario, <strong>eligiendo la clase</strong> en la que querés que
           entre. El día, la hora y la sala se sacan de esa clase: no se escriben a mano, así que no hay forma de crear una
           plaza en un hueco donde no hay clase.
         </p>
@@ -95,20 +95,20 @@ export default function PlazasFijasPage() {
             },
             {
               titulo: 'Y sigue sola cada noche',
-              body: 'Centra mantiene reservadas todas las clases que ya tienes programadas, hasta unos seis meses por delante. Cuando creas una clase nueva, su sitio se aparta en el momento.',
+              body: 'Centra mantiene reservadas todas las clases que ya tenés programadas, hasta unos seis meses por delante. Cuando creás una clase nueva, su sitio se aparta en el momento.',
             },
             {
               titulo: 'Con su cuota por delante',
-              body: 'Solo se da a quien tiene una cuota activa que cubra esa clase. Si va a pasarse de su límite semanal, te avisa antes y decides tú.',
+              body: 'Solo se da a quien tiene una cuota activa que cubra esa clase. Si va a pasarse de su límite semanal, te avisa antes y decidís vos.',
             },
             {
-              titulo: 'Y su sitio, si lo usas',
+              titulo: 'Y su sitio, si lo usás',
               body: 'Si tu sala tiene sitios numerados —reformers, camas—, la plaza puede llevar el suyo, y nadie más lo ocupa.',
             },
           ]}
         />
         <p>
-          Al asignar una cuota a una clienta, Centra te pregunta si quieres darle también plaza fija. Es el momento en que
+          Al asignar una cuota a una clienta, Centra te pregunta si querés darle también plaza fija. Es el momento en que
           se decide de verdad, y hasta ahora había que acordarse aparte.
         </p>
       </Seccion>
@@ -124,7 +124,7 @@ export default function PlazasFijasPage() {
             ['Durante la pausa', 'Nadie ocupa su sitio', 'Otra alumna puede tener esa plaza'],
             ['Cuándo se suelta', '—', 'Al empezar la pausa, si dura más de una semana'],
             ['Al terminar', 'Vuelve sola', 'Vuelve si su sitio sigue libre; si no, te lo pregunta'],
-            ['Quién decide', 'Tú, en Configuración', 'Tú, en Configuración'],
+            ['Quién decide', 'Vos, en Configuración', 'Vos, en Configuración'],
           ]}
         />
         <p>
@@ -136,7 +136,7 @@ export default function PlazasFijasPage() {
       <Seccion id="sin-cuota" titulo="Qué pasa cuando deja de tener cuota">
         <p>
           Una cuota se cancela, se pausa, vence o se cambia por un bono. Su plaza fija sigue guardada y Centra deja de
-          reservarle clases nuevas. Con las que ya tenía reservadas, eliges entre tres comportamientos:
+          reservarle clases nuevas. Con las que ya tenía reservadas, elegís entre tres comportamientos:
         </p>
         <Tabla
           cabeceras={['Opción', 'Qué pasa con sus clases futuras']}
@@ -153,26 +153,26 @@ export default function PlazasFijasPage() {
         </p>
       </Seccion>
 
-      <Seccion id="autoservicio" titulo="Que la pidan ellas, si tú quieres">
+      <Seccion id="autoservicio" titulo="Que la pidan ellas, si vos querés">
         <p>
-          De serie, las plazas fijas se dan en recepción. Si lo activas, tus alumnas pueden <strong>pedirlas</strong> desde
+          De serie, las plazas fijas se dan en recepción. Si lo activás, tus alumnas pueden <strong>pedirlas</strong> desde
           su app: la plaza, desde una clase que se repite, o una pausa de la que ya tienen.
         </p>
         <PanelClaro titulo="Una petición, paso a paso">
           <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8 }}>
             <li>Ella la pide desde su app. Su plaza no cambia.</li>
-            <li>A ti te llega un aviso y la petición espera en Resumen.</li>
+            <li>A vos te llega un aviso y la petición espera en Resumen.</li>
             <li>Si pasaría del límite de clases por semana de su cuota, te lo dice ahí.</li>
-            <li>Al aprobarla, la plaza se crea con las mismas reglas que si la dieras tú.</li>
-            <li>Ella recibe tu respuesta en su app, con el motivo si dices que no.</li>
+            <li>Al aprobarla, la plaza se crea con las mismas reglas que si la dieras vos.</li>
+            <li>Ella recibe tu respuesta en su app, con el motivo si decís que no.</li>
           </ol>
         </PanelClaro>
       </Seccion>
 
       <Seccion id="casos" titulo="Tres situaciones de una semana normal">
         <div style={{ margin: '24px 0 0' }}>
-          <CasoDeUso hora="Martes" titulo="Cancela una suelta">
-            Avisa de que este martes no puede. Se cancela solo esa clase; su plaza del martes siguiente sigue intacta. Si
+          <CasoDeUso hora="Martes" titulo="Cancelá una suelta">
+            Avisá de que este martes no puede. Se cancela solo esa clase; su plaza del martes siguiente sigue intacta. Si
             cancela a tiempo y su cuota tiene límite semanal, se le guarda una recuperación.
           </CasoDeUso>
           <CasoDeUso hora="1 de agosto" titulo="Se va tres semanas">
@@ -193,7 +193,7 @@ export default function PlazasFijasPage() {
           A partir de la semana siguiente, todo normal.
         </Limite>
         <Limite titulo="La plaza está anclada al día y la hora, no a la serie">
-          Si mueves una clase suelta a otra hora, la plaza fija no se mueve con ella: sigue anclada a su franja de siempre.
+          Si movés una clase suelta a otra hora, la plaza fija no se mueve con ella: sigue anclada a su franja de siempre.
           Para cambiarle el horario a una alumna, se edita su plaza fija.
         </Limite>
         <p>
@@ -221,8 +221,8 @@ export default function PlazasFijasPage() {
       </Seccion>
 
       <CierreCta
-        titulo="Deja de apuntar a mano a las de siempre"
-        body="Dales su plaza una vez y olvídate: Centra se la reserva cada semana, con tus reglas."
+        titulo="Deja de anotar a mano a las de siempre"
+        body="Dales su plaza una vez y olvidate: Centra se la reserva cada semana, con tus reglas."
       />
     </FeatureShell>
   );

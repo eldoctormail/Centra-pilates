@@ -28,7 +28,7 @@ export async function pedirOpcionesClase(studioId: string, sesionId: string, spo
     if (l.tipo === 'faltan-preguntas') avisarFaltanPreguntas();
     return l;
   } catch {
-    return { tipo: 'error', mensaje: 'No hemos podido comprobar la clase. Revisa tu conexión: no se te ha cobrado nada.' };
+    return { tipo: 'error', mensaje: 'No hemos podido comprobar la clase. Revisá tu conexión: no se te ha cobrado nada.' };
   }
 }
 
@@ -49,7 +49,7 @@ export async function iniciarPagoDeClase(p: {
     if (l.tipo === 'faltan-preguntas') avisarFaltanPreguntas();
     return l;
   } catch {
-    return { tipo: 'error', mensaje: 'No hemos podido iniciar el pago. Comprueba tu conexión — no se te ha cobrado nada.' };
+    return { tipo: 'error', mensaje: 'No hemos podido iniciar el pago. Comprobá tu conexión — no se te ha cobrado nada.' };
   }
 }
 
@@ -73,7 +73,7 @@ export async function iniciarPagoDeClaseMercadoPago(p: {
     if (l.tipo === 'faltan-preguntas') avisarFaltanPreguntas();
     return l;
   } catch {
-    return { tipo: 'error', mensaje: 'No hemos podido iniciar el pago. Comprueba tu conexión — no se te ha cobrado nada.' };
+    return { tipo: 'error', mensaje: 'No hemos podido iniciar el pago. Comprobá tu conexión — no se te ha cobrado nada.' };
   }
 }
 
@@ -150,7 +150,7 @@ export async function reservarPruebaGratis(p: {
     return leerReservaPrueba(res.status, cuerpo);
   } catch {
     // No se sabe si llegó: el texto honesto es mirar sus reservas antes de reintentar.
-    return { tipo: 'error', mensaje: 'Se ha cortado la conexión. Mira «Mis reservas» antes de volver a intentarlo.' };
+    return { tipo: 'error', mensaje: 'Se ha cortado la conexión. Mirá «Mis reservas» antes de volver a intentarlo.' };
   }
 }
 

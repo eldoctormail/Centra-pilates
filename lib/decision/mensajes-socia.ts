@@ -48,7 +48,7 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
       return {
         comercial: true,
         asunto: `Te echamos de menos en ${estudio}`,
-        cuerpo: `¡Hola ${nombre}! Te hemos echado de menos estas semanas en ${estudio}. ¿Va todo bien? Nos encantaría volver a verte pronto — dime y te guardo sitio en la próxima clase.`,
+        cuerpo: `¡Hola ${nombre}! Te hemos echado de menos estas semanas en ${estudio}. ¿Va todo bien? Nos encantaría volver a verte pronto — decime y te guardo sitio en la próxima clase.`,
       };
     // Una interesada no es clienta: sin su consentimiento no hay excepción que valga.
     case 'CONTACTAR_LEAD':
@@ -61,7 +61,7 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
       return {
         comercial: true,
         asunto: `¿Seguimos, ${nombre}?`,
-        cuerpo: `¡Hola ${nombre}! ¿Qué tal te está resultando la prueba en ${estudio}? Si te apetece seguir, te preparo un plan a tu medida para que no pierdas el ritmo. Cuéntame y lo vemos.`,
+        cuerpo: `¡Hola ${nombre}! ¿Qué tal te está resultando la prueba en ${estudio}? Si te apetece seguir, te preparo un plan a tu medida para que no pierdas el ritmo. Contame y lo vemos.`,
       };
     // Este tipo lo emiten DOS reglas distintas con historias opuestas, y comparten
     // `tipo` a propósito (misma dedupeKey: a la socia no se le escribe dos veces
@@ -84,13 +84,13 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
         return {
           comercial: false,
           asunto: `Te quedan ${restantes} clases por usar, ${nombre}`,
-          cuerpo: `¡Hola ${nombre}! Te quedan ${restantes} clases de tu bono en ${estudio} y caduca ${cuando}. No quiero que las pierdas habiéndolas pagado — dime qué días te vienen bien y te guardo sitio.`,
+          cuerpo: `¡Hola ${nombre}! Te quedan ${restantes} clases de tu bono en ${estudio} y caduca ${cuando}. No quiero que las pierdas habiéndolas pagado — decime qué días te vienen bien y te guardo sitio.`,
         };
       }
       return {
         comercial: true,
         asunto: `¿Renovamos tu bono, ${nombre}?`,
-        cuerpo: `¡Hola ${nombre}! Se te está acabando el bono en ${estudio}. ¿Te preparo uno nuevo para que no pierdas el ritmo? Dime y lo dejamos listo.`,
+        cuerpo: `¡Hola ${nombre}! Se te está acabando el bono en ${estudio}. ¿Te preparo uno nuevo para que no pierdas el ritmo? Decime y lo dejamos listo.`,
       };
     }
     // ENVIAR_REACTIVACION es el tipo con MÁS autonomía declarada (2) y acción
@@ -121,14 +121,14 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
       return {
         comercial: false,
         asunto: `¿Te viene bien una pausa, ${nombre}?`,
-        cuerpo: `¡Hola ${nombre}! Hemos notado que llevas un tiempo sin poder venir a ${estudio}. Si ahora te va mal, podemos congelarte la cuota una temporada — así no pagas de más y retomas cuando quieras, sin perder tu sitio. ¿Te lo preparo?`,
+        cuerpo: `¡Hola ${nombre}! Hemos notado que llevás un tiempo sin poder venir a ${estudio}. Si ahora te va mal, podemos congelarte la cuota una temporada — así no pagás de más y retomas cuando quieras, sin perder tu sitio. ¿Te lo preparo?`,
       };
     case 'COBRAR_PENDIENTE': {
       const total = typeof datos.total === 'number' ? datos.total : null;
       return {
         comercial: false,
         asunto: `Un recordatorio de ${estudio}`,
-        cuerpo: `¡Hola ${nombre}! Un recordatorio suave: te quedó un pago pendiente${total ? ` de ${conMoneda(total, '')}` : ''} en ${estudio}. ¿Lo dejamos resuelto? Si necesitas cualquier cosa, aquí estoy.`,
+        cuerpo: `¡Hola ${nombre}! Un recordatorio suave: te quedó un pago pendiente${total ? ` de ${conMoneda(total, '')}` : ''} en ${estudio}. ¿Lo dejamos resuelto? Si necesitás cualquier cosa, acá estoy.`,
       };
     }
     default:

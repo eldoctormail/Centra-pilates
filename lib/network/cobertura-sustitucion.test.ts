@@ -35,7 +35,7 @@ test('pendiente: solicitada, y sabe si se pidió desde ESTA sustitución', () =>
   );
 });
 
-test('aceptada sin ficha en el equipo: toca formalizar, con el id del hilo', () => {
+test('aceptada sin ficha en el equipo: tocá formalizar, con el id del hilo', () => {
   assert.deepEqual(
     estadoCoberturaNetwork({ ...base, solicitudes: [sol({ id: 'redcontacto-9', estado: 'aceptada' })], instructor: null }),
     { tipo: 'aceptada', solicitudId: 'redcontacto-9' },

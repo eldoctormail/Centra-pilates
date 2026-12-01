@@ -48,6 +48,6 @@ export async function PUT(req: NextRequest) {
     id: uid(), studio_id: g.sesion.studioId, flag: FLAG_REDACCION_IA, activo: body.activo,
     activado_en: new Date().toISOString(), activado_por: g.sesion.userId,
   }, { onConflict: 'studio_id,flag' }).select('activo').single();
-  if (error || !data) return errorInterno('estudio/redaccion-ia:PUT', error, 'No se ha podido guardar. Inténtalo de nuevo.');
+  if (error || !data) return errorInterno('estudio/redaccion-ia:PUT', error, 'No se ha podido guardar. Intentalo de nuevo.');
   return NextResponse.json({ activo: data.activo as boolean });
 }

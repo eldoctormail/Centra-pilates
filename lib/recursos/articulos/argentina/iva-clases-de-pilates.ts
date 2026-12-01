@@ -10,7 +10,7 @@ const articulo: Articulo = {
   titulo: '¿Las clases de pilates llevan IVA en Argentina? Monotributo, responsable inscripto y factura',
   tituloSeo: '¿Llevan IVA las clases de pilates en Argentina?',
   descripcion:
-    'Si eres monotributista, no cobras IVA aparte y emites factura C. Si eres responsable inscripto, el gimnasio paga IVA: qué dice la ley y qué factura toca.',
+    'Si sos monotributista, no cobrás IVA aparte y emitís factura C. Si sos responsable inscripto, el gimnasio paga IVA: qué dice la ley y qué factura toca.',
   resumen:
     'Qué pasa con el IVA de una clase de pilates en Argentina según tu situación frente a ARCA, con la ley que grava a los gimnasios y la factura que corresponde en cada caso.',
   categoria: 'espana',
@@ -26,9 +26,9 @@ const articulo: Articulo = {
     'clases de pilates exentas de IVA',
   ],
   respuesta:
-    'Depende de tu situación en ARCA. Si eres monotributista, el IVA va dentro de la cuota mensual del monotributo: no lo sumas al precio y emites factura C. Si eres responsable inscripto, la Ley de IVA grava los servicios de gimnasios, así que la clase lleva IVA y emites factura B a la alumna consumidora final. La exención de la ley es para la enseñanza incorporada a planes oficiales; si encaja con tu estudio lo confirma tu contador.',
+    'Depende de tu situación en ARCA. Si sos monotributista, el IVA va dentro de la cuota mensual del monotributo: no lo sumás al precio y emitís factura C. Si sos responsable inscripto, la Ley de IVA grava los servicios de gimnasios, así que la clase lleva IVA y emitís factura B a la alumna consumidora final. La exención de la ley es para la enseñanza incorporada a planes oficiales; si encaja con tu estudio lo confirma tu contador.',
   entradilla:
-    'La pregunta por el IVA de una clase de pilates tiene en Argentina una respuesta que empieza por otra pregunta: ¿eres monotributista o responsable inscripto? De eso depende si sumas el impuesto al precio, qué factura emites y qué tienes que presentar cada mes.',
+    'La pregunta por el IVA de una clase de pilates tiene en Argentina una respuesta que empieza por otra pregunta: ¿sos monotributista o responsable inscripto? De eso depende si sumás el impuesto al precio, qué factura emitís y qué tenés que presentar cada mes.',
   secciones: [
     {
       id: 'depende-de-tu-situacion',
@@ -54,7 +54,7 @@ const articulo: Articulo = {
     },
     {
       id: 'monotributo',
-      titulo: 'Si eres monotributista: el IVA va dentro de la cuota',
+      titulo: 'Si sos monotributista: el IVA va dentro de la cuota',
       bloques: [
         {
           t: 'p',
@@ -64,24 +64,24 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La factura que emite una monotributista es siempre la **C**, sea quien sea la alumna. La página de comprobantes de ARCA la define como la que emiten «monotributistas o sujetos exentos en el impuesto al valor agregado por todas sus operaciones», salvo exportaciones. El precio que pones es el precio final: lo que cobras es lo que figura en la factura.',
+            'La factura que emite una monotributista es siempre la **C**, sea quien sea la alumna. La página de comprobantes de ARCA la define como la que emiten «monotributistas o sujetos exentos en el impuesto al valor agregado por todas sus operaciones», salvo exportaciones. El precio que ponés es el precio final: lo que cobrás es lo que figura en la factura.',
         },
         {
           t: 'p',
           texto:
-            'Lo que sí tienes que vigilar es la categoría. Cada semestre se recategoriza según lo facturado en los últimos doce meses, la superficie del local, la energía y el alquiler. Si te pasas del tope de la categoría más alta, sales del monotributo y pasas al régimen general, y desde ahí tus clases llevan IVA. Los topes y cuotas vigentes están en [los requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates).',
+            'Lo que sí tenés que vigilar es la categoría. Cada semestre se recategoriza según lo facturado en los últimos doce meses, la superficie del local, la energía y el alquiler. Si te pasás del tope de la categoría más alta, sales del monotributo y pasás al régimen general, y desde ahí tus clases llevan IVA. Los topes y cuotas vigentes están en [los requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates).',
         },
         {
           t: 'nota',
           titulo: 'Un detalle que confunde',
           texto:
-            'Si una empresa te paga clases para su equipo y te pide factura A, como monotributista no puedes emitirla: tu comprobante es la C. La empresa no podrá tomarse crédito fiscal por esa factura, y eso no lo arreglas tú cambiando la letra.',
+            'Si una empresa te paga clases para su equipo y te pide factura A, como monotributista no podés emitirla: tu comprobante es la C. La empresa no podrá tomarse crédito fiscal por esa factura, y eso no lo arreglas vos cambiando la letra.',
         },
       ],
     },
     {
       id: 'responsable-inscripto',
-      titulo: 'Si eres responsable inscripta: la ley grava a los gimnasios',
+      titulo: 'Si sos responsable inscripta: la ley grava a los gimnasios',
       bloques: [
         {
           t: 'p',
@@ -91,7 +91,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La tasa general del IVA es del **21 %**; existen además una reducida del 10,5 % y una incrementada del 27 % para casos concretos que no incluyen a los gimnasios. Así, si tu abono mensual cuesta $100.000 más IVA, la alumna paga $121.000; si prefieres anunciar precios finales, en $100.000 de precio van unos $82.645 de neto y unos $17.355 de IVA.',
+            'La tasa general del IVA es del **21 %**; existen además una reducida del 10,5 % y una incrementada del 27 % para casos concretos que no incluyen a los gimnasios. Así, si tu abono mensual cuesta $100.000 más IVA, la alumna paga $121.000; si preferís anunciar precios finales, en $100.000 de precio van unos $82.645 de neto y unos $17.355 de IVA.',
         },
         {
           t: 'tabla',
@@ -105,12 +105,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Como responsable inscripta presentas la declaración jurada de IVA cada mes: el IVA que cobraste en tus facturas, menos el que pagaste en tus compras (alquiler con factura A, equipamiento, servicios). Si compras reformers o pagas el alquiler con factura A, ese IVA lo descuentas; con el monotributo, no.',
+            'Como responsable inscripta presentás la declaración jurada de IVA cada mes: el IVA que cobraste en tus facturas, menos el que pagaste en tus compras (alquiler con factura A, equipamiento, servicios). Si comprás reformers o pagás el alquiler con factura A, ese IVA lo descontás; con el monotributo, no.',
         },
         {
           t: 'p',
           texto:
-            'A la alumna, que casi siempre es consumidora final, le emites **factura B**. A otro responsable inscripto o a una monotributista, **factura A**. Así lo dice la tabla de comprobantes de ARCA.',
+            'A la alumna, que casi siempre es consumidora final, le emitís **factura B**. A otro responsable inscripto o a una monotributista, **factura A**. Así lo dice la tabla de comprobantes de ARCA.',
         },
       ],
     },
@@ -126,7 +126,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Puede haber casos distintos, como una formación de instructoras que forme parte de un plan reconocido, o un servicio de salud prestado por una profesional del área. Son situaciones que dependen de cómo estás inscripta y de qué vendes exactamente: confírmalas con tu contador antes de facturar sin IVA, porque una exención mal aplicada se paga después con intereses.',
+            'Puede haber casos distintos, como una formación de instructoras que forme parte de un plan reconocido, o un servicio de salud prestado por una profesional del área. Son situaciones que dependen de cómo estás inscripta y de qué vendés exactamente: confirmalas con tu contador antes de facturar sin IVA, porque una exención mal aplicada se paga después con intereses.',
         },
       ],
     },
@@ -138,8 +138,8 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Monotributo**: una cuota fija por mes, precios finales sin IVA y factura C. Te conviene mientras tu facturación y tu local entren en una categoría, y si tus alumnas son consumidoras finales.',
-            '**Régimen general**: IVA del 21 % sobre tus clases, declaración mensual y Ganancias aparte, pero descuentas el IVA de tus compras. Llegas ahí si superas el monotributo o si abres una sociedad.',
-            'Cambiar de régimen cambia tus precios: si pasas al régimen general y no subes nada, el 21 % lo pagas tú. Haz la cuenta antes de la recategorización, no después.',
+            '**Régimen general**: IVA del 21 % sobre tus clases, declaración mensual y Ganancias aparte, pero descontás el IVA de tus compras. Llegás ahí si superás el monotributo o si abrís una sociedad.',
+            'Cambiar de régimen cambia tus precios: si pasás al régimen general y no subís nada, el 21 % lo pagás vos. Hacé la cuenta antes de la recategorización, no después.',
           ],
         },
         {
@@ -157,7 +157,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Desde el primer cobro, en Argentina se factura de forma electrónica: cada comprobante lleva su **CAE**, el código de autorización que devuelve ARCA, con su fecha de vencimiento. Puedes hacerlo desde la web de ARCA o desde un sistema conectado a su servicio de factura electrónica, con tu certificado y tu punto de venta.',
+            'Desde el primer cobro, en Argentina se factura de forma electrónica: cada comprobante lleva su **CAE**, el código de autorización que devuelve ARCA, con su fecha de vencimiento. Podés hacerlo desde la web de ARCA o desde un sistema conectado a su servicio de factura electrónica, con tu certificado y tu punto de venta.',
         },
         {
           t: 'lista',
@@ -178,7 +178,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Tengo que cobrar IVA si soy monotributista?',
-      a: 'No como un importe aparte. El monotributo unifica el IVA y Ganancias en tu cuota mensual, así que pones el precio final y emites factura C.',
+      a: 'No como un importe aparte. El monotributo unifica el IVA y Ganancias en tu cuota mensual, así que ponés el precio final y emitís factura C.',
     },
     {
       q: '¿Qué tasa de IVA lleva una clase de pilates si soy responsable inscripta?',
@@ -186,11 +186,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué factura le doy a una alumna?',
-      a: 'Si eres monotributista, factura C. Si eres responsable inscripta y la alumna es consumidora final, factura B.',
+      a: 'Si sos monotributista, factura C. Si sos responsable inscripta y la alumna es consumidora final, factura B.',
     },
     {
       q: '¿Una empresa me puede pedir factura A?',
-      a: 'Solo si eres responsable inscripta. Como monotributista tu comprobante es siempre la factura C.',
+      a: 'Solo si sos responsable inscripta. Como monotributista tu comprobante es siempre la factura C.',
     },
     {
       q: '¿Las clases de pilates pueden estar exentas?',
@@ -213,7 +213,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Cada cobro con su factura de ARCA',
     texto:
-      'Centra lleva las reservas, los abonos y los cobros con Mercado Pago, y emite la factura electrónica desde el mismo recibo. Empieza gratis, sin tarjeta y sin permanencia.',
+      'Centra lleva las reservas, los abonos y los cobros con Mercado Pago, y emite la factura electrónica desde el mismo recibo. Empezá gratis, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Tasa general del 21 %: la fuente es BBVA Argentina; confirmarla contra el art. 28 del texto vigente de la Ley de IVA antes de publicar.',

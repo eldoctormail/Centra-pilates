@@ -11,7 +11,7 @@ test('el token es opaco: prefijo y 22 caracteres, sin el id de la fila dentro', 
   assert.ok(!token.includes(id.slice(4, 12)), 'el id no puede leerse en el QR');
 });
 
-test('el mismo id da siempre el mismo QR (el móvil nuevo ve el mismo); otro id, otro QR', () => {
+test('el mismo id da siempre el mismo QR (el celular nuevo ve el mismo); otro id, otro QR', () => {
   assert.equal(tokenQrDeFila('qra-1'), tokenQrDeFila('qra-1'));
   assert.notEqual(tokenQrDeFila('qra-1'), tokenQrDeFila('qra-2'));
 });

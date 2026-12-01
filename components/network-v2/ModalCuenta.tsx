@@ -63,7 +63,7 @@ export function ModalCuenta({ onClose }: { onClose: () => void }) {
           <div style={{ borderTop: `1px solid ${NW_BORDE}` }} className="pt-5">
             <p className="text-[13px] font-bold mb-1" style={{ color: NW_TINTA }}>Email</p>
             <p className="text-[12px] mb-3" style={{ color: NW_MUTED }}>
-              Entras con <span className="font-semibold" style={{ color: NW_TINTA }}>{user?.email}</span>.
+              Entrás con <span className="font-semibold" style={{ color: NW_TINTA }}>{user?.email}</span>.
             </p>
             <div className="flex gap-2">
               <input
@@ -128,7 +128,7 @@ export function ModalCuenta({ onClose }: { onClose: () => void }) {
 
           <div style={{ borderTop: `1px solid ${NW_BORDE}` }} className="pt-5">
             <p className="text-[13px] font-bold mb-1" style={{ color: NW_TINTA }}>Métodos de acceso</p>
-            <p className="text-[12px] mb-3" style={{ color: NW_MUTED }}>Cómo puedes entrar en tu cuenta. Puedes tener varios a la vez.</p>
+            <p className="text-[12px] mb-3" style={{ color: NW_MUTED }}>Cómo podés entrar en tu cuenta. Podés tener varios a la vez.</p>
             <div className="space-y-2">
               <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl" style={{ border: `1px solid ${NW_BORDE}` }}>
                 <div className="flex items-center gap-2.5">
@@ -161,7 +161,7 @@ export function ModalCuenta({ onClose }: { onClose: () => void }) {
                       {conectandoAcceso ? 'Un momento…' : 'Desconectar'}
                     </button>
                   ) : (
-                    <span className="text-[11px]" style={{ color: NW_MUTED_2 }} title="Añade otro método antes de desconectar este">
+                    <span className="text-[11px]" style={{ color: NW_MUTED_2 }} title="Agregá otro método antes de desconectar este">
                       <Check size={12} className="inline mr-1" />Conectado
                     </span>
                   )

@@ -27,11 +27,11 @@ test('matriz: exige plan × pagos online × algo a la venta', () => {
 
 test('la nota de cada caso: muro, coste o la de siempre', () => {
   assert.equal(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'sin-pagos-online' }, false)?.texto,
-    'Para esta clase necesitas un bono. Este estudio no vende online: pídelo en recepción.');
+    'Para esta clase necesitás un bono. Este estudio no vende online: pedilo en recepción.');
   assert.equal(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'sin-pagos-online' }, false)?.tono, 'bloqueo');
   assert.match(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'sin-pagos-online' }, true)!.texto, /^Tu bono no incluye este tipo de clase\./);
   assert.match(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'precio-especial' }, false)!.texto, /precio especial/);
-  assert.equal(notaSinBono({ caso: 'PAGA_EN_ESTUDIO', importe: 15 }, false)?.texto, 'Pagas 15 € en el estudio, el día de la clase.');
+  assert.equal(notaSinBono({ caso: 'PAGA_EN_ESTUDIO', importe: 15 }, false)?.texto, 'Pagás 15 € en el estudio, el día de la clase.');
   assert.match(notaSinBono({ caso: 'PAGA_AQUI', desde: 12 }, false)!.texto, /desde 12 €/);
   // Antes `null`, y la hoja caía en «Esta clase solo se reserva con bono o cuota» sobre «Confirmar 10:00» (6-oct-2026).
   assert.deepEqual(notaSinBono({ caso: 'RESERVA_SIN_PAGAR' }, false), { texto: 'Reservas sin pagar nada ahora.', tono: 'ok' });

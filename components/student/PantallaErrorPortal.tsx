@@ -79,7 +79,7 @@ export function PantallaErrorPortal({ error, onReintentar, operacion }: {
       </h1>
 
       <p style={{ margin: 0, fontSize: 'var(--t-body, 13.5px)', lineHeight: 1.55, maxWidth: '32ch', color: 'var(--muted-foreground, #5A5A52)' }}>
-        Es un problema nuestro, no tuyo. Vuelve a intentarlo en un momento; si sigue pasando, escríbenos y lo miramos.
+        Es un problema nuestro, no tuyo. Volvé a intentarlo en un momento; si sigue pasando, escribinos y lo miramos.
       </p>
 
       <button

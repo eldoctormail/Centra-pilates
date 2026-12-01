@@ -47,10 +47,10 @@ export function OfertaAvisosTrasReserva({ estudioId, slug }: { estudioId: string
       ) : (
         <>
           <p className="t-small" style={{ margin: 0, fontWeight: 700 }}>¿Te avisamos antes de tu clase?</p>
-          <p className="t-meta" style={{ margin: '2px 0 0' }}>Un aviso al móvil, aunque tengas la app cerrada. Lo apagas cuando quieras.</p>
+          <p className="t-meta" style={{ margin: '2px 0 0' }}>Un aviso al celular, aunque tengas la app cerrada. Lo apagás cuando quieras.</p>
           {fase === 'error' && (
             <p role="alert" className="t-meta" style={{ margin: '6px 0 0', color: 'var(--destructive)' }}>
-              No hemos podido activarlos. Puedes probar otra vez desde Avisos.
+              No hemos podido activarlos. Podés probar otra vez desde Avisos.
             </p>
           )}
           <button type="button" className="btn btn--secondary btn--sm tap" style={{ marginTop: 10 }}

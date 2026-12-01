@@ -239,7 +239,7 @@ test.describe('La barra de guardar de los cajones de «Cómo reservan mis client
     const alDia = page.getByLabel('Clases al día por cliente');
 
     await alDia.fill('0');
-    await expect(barra(page).getByRole('alert')).toHaveText('Las clases al día van de 1 a 20. Déjalo vacío para no poner límite.');
+    await expect(barra(page).getByRole('alert')).toHaveText('Las clases al día van de 1 a 20. Dejalo vacío para no poner límite.');
     await expect(guardar(page)).toBeDisabled();
 
     await alDia.fill('1');
@@ -337,7 +337,7 @@ test.describe('La barra de guardar de los cajones de «Cómo reservan mis client
 
     await page.getByLabel('Días antes de la clase en que se abre la reserva').fill('0');
     await expect(page.getByRole('dialog').locator('[data-consecuencia]')).toContainText('se cerraría antes de abrirse');
-    await expect(barra(page).getByRole('alert')).toHaveText('La reserva se cerraría antes de abrirse: cambia los días o los minutos.');
+    await expect(barra(page).getByRole('alert')).toHaveText('La reserva se cerraría antes de abrirse: cambiá los días o los minutos.');
     await expect(guardar(page)).toBeDisabled();
     // El cajón entra deslizándose (#2138) y `force` se salta la espera de
     // estabilidad: el clic caía a media animación, con «Guardar» aún fuera de
@@ -375,7 +375,7 @@ test.describe('La barra de guardar de los cajones de «Cómo reservan mis client
       await guardar(page).click();
 
       await expect.poll(() => patches.length, { timeout: 15_000 }).toBeGreaterThan(0);
-      await expect(barra(page).getByRole('alert')).toContainText(/No se ha guardado: .+\. Tus cambios siguen aquí\./, { timeout: 15_000 });
+      await expect(barra(page).getByRole('alert')).toContainText(/No se ha guardado: .+\. Tus cambios siguen acá\./, { timeout: 15_000 });
       await expect(guardar(page)).toBeEnabled();
       await expect(ventana(page)).toHaveValue('6');
       await expect(barra(page)).toContainText('Cambios sin guardar en: Cancelar y recuperar');
@@ -542,7 +542,7 @@ for (const vista of VISTAS) {
     // la navegación del móvil, así que lo que hay que medir no es que quede por
     // encima de ella, sino que entra entera en la pantalla y que «Guardar» no lo
     // tapa nada — que es lo que de verdad dejaba a la propietaria sin guardar.
-    test('entra entera en la pantalla y «Guardar» se puede pulsar, arriba y al final', async ({ page }) => {
+    test('entra entera en la pantalla y «Guardar» se puede tocar, arriba y al final', async ({ page }) => {
       await tuPanel(page);
       await fijoArriba(page).click();
       await expect(barra(page)).toBeVisible();
@@ -564,7 +564,7 @@ for (const vista of VISTAS) {
           const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
           return !!el && boton.contains(el);
         });
-        expect(alcanzable, `${donde}: «Guardar» se puede pulsar`).toBe(true);
+        expect(alcanzable, `${donde}: «Guardar» se puede tocar`).toBe(true);
       }
     });
 
@@ -613,7 +613,7 @@ for (const vista of VISTAS) {
 test.describe('La barra de guardar en un portátil de 1024×768', () => {
   test.use({ viewport: { width: 1024, height: 768 } });
 
-  test('la burbuja se aparta y «Guardar» se puede pulsar', async ({ page }) => {
+  test('la burbuja se aparta y «Guardar» se puede tocar', async ({ page }) => {
     const { layouts } = await tuPanel(page);
     const burbuja = page.getByTestId('boton-ayuda');
     await expect(burbuja).toBeVisible();

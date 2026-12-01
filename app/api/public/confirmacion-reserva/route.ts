@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     .from('reservas').update({ confirmado_en: new Date().toISOString() })
     .eq('id', claim.reservaId).eq('estado', 'CONFIRMADA').is('confirmado_en', null)
     .select('id');
-  if (error) return errorInterno('public/confirmacion-reserva:post', error, 'No se ha podido confirmar la reserva. Inténtalo de nuevo.');
+  if (error) return errorInterno('public/confirmacion-reserva:post', error, 'No se ha podido confirmar la reserva. Intentalo de nuevo.');
   if (!actualizada || actualizada.length === 0) {
     return NextResponse.json({ ok: false, yaResuelta: true });
   }

@@ -41,7 +41,7 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
     // Fuente: lib/landing/founding-gratis.ts (TODO_MENOS_SEDES, complementosDePago) y
     // `ADDONS` en lib/billing/entitlements.ts (#2784: tres complementos en el Founding de pago).
     q: '¿Hay funciones que se pagan aparte?',
-    get a() { return `Mientras es gratis, no: Founding Studio incluye todas las funcionalidades menos varias sedes ${LIMITES_GRATIS}. Si pasas de ahí, cuesta ${precioFounding()}/mes, sin tope, y con ese plan ${complementosDePago()} se contratan aparte; el plan Estudio los incluye. Varias sedes es lo que añade el plan Cadena, de ${precioCadena()}/mes.`; },
+    get a() { return `Mientras es gratis, no: Founding Studio incluye todas las funcionalidades menos varias sedes ${LIMITES_GRATIS}. Si pasás de ahí, cuesta ${precioFounding()}/mes, sin tope, y con ese plan ${complementosDePago()} se contratan aparte; el plan Estudio los incluye. Varias sedes es lo que agrega el plan Cadena, de ${precioCadena()}/mes.`; },
   },
   {
     // Fuente: /funcionalidades/bonos-y-membresias (primera pregunta) y
@@ -56,15 +56,15 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
       ? '¿Puedo cobrar con tarjeta y por domiciliación SEPA? ¿Se lleva Centra comisión?'
       : '¿Puedo cobrar online y en el mostrador? ¿Se lleva Centra comisión?',
     a: ES
-      ? 'Sí a las dos cosas, y Centra no añade comisión propia. La tarjeta se cobra desde tu cuenta de Stripe, y lo único que pagas aparte es la comisión de Stripe. Para la domiciliación, Centra genera la remesa SEPA (el cuaderno 19.14 de tu banco) con los recibos del periodo y guarda los mandatos de tus alumnas; la presentas tú en tu banco.'
-      : 'Sí a las dos cosas, y Centra no añade comisión propia. Online, tus alumnas pagan con Mercado Pago desde su app y el dinero va a tu cuenta; lo único que pagas aparte es la comisión de Mercado Pago. En el mostrador apuntas efectivo, posnet, transferencia o QR.',
+      ? 'Sí a las dos cosas, y Centra no agrega comisión propia. La tarjeta se cobra desde tu cuenta de Stripe, y lo único que pagás aparte es la comisión de Stripe. Para la domiciliación, Centra genera la remesa SEPA (el cuaderno 19.14 de tu banco) con los recibos del periodo y guarda los mandatos de tus alumnas; la presentás vos en tu banco.'
+      : 'Sí a las dos cosas, y Centra no agrega comisión propia. Online, tus alumnas pagan con Mercado Pago desde su app y el dinero va a tu cuenta; lo único que pagás aparte es la comisión de Mercado Pago. En el mostrador anotás efectivo, posnet, transferencia o QR.',
   },
   {
     // Fuente: lib/notificaciones/recordatorio-clase.ts (24 h antes: app + email
     // + WhatsApp «si el estudio lo conectó», respetando la preferencia de la
     // alumna) y /funcionalidades/automatizaciones-y-avisos.
     q: '¿Los recordatorios de clase salen por WhatsApp?',
-    a: 'Sí, si conectas tu propio número de WhatsApp Business desde Configuración. El recordatorio de clase va de serie y entonces sale también por WhatsApp a quien no lo haya desactivado; sin WhatsApp conectado sigue saliendo por email y por notificación en la app.',
+    a: 'Sí, si conectás tu propio número de WhatsApp Business desde Configuración. El recordatorio de clase va de serie y entonces sale también por WhatsApp a quien no lo haya desactivado; sin WhatsApp conectado sigue saliendo por email y por notificación en la app.',
   },
   {
     // Fuente: /funcionalidades/facturacion y lib/factura-automatica.ts: viene
@@ -75,7 +75,7 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
       ? '¿Emite Centra las facturas por mí?'
       : '¿Emite Centra la factura electrónica de ARCA?',
     a: ES
-      ? 'Sí, y viene encendido: con tu NIF, cada cobro, salvo el efectivo, genera su factura con numeración correlativa, y el cierre de año sale listo para tu gestoría. Si te las hace la gestoría, apágalo en Configuración → Cobros y facturas. Veri*Factu (la huella, el QR y el envío a la AEAT) todavía no está activo en ningún estudio.'
+      ? 'Sí, y viene encendido: con tu NIF, cada cobro, salvo el efectivo, genera su factura con numeración correlativa, y el cierre de año sale listo para tu gestoría. Si te las hace la gestoría, apagalo en Configuración → Cobros y facturas. Veri*Factu (la huella, el QR y el envío a la AEAT) todavía no está activo en ningún estudio.'
       : 'Sí, desde cada recibo cobrado: Centra le pide el CAE a ARCA con tu certificado y tu punto de venta, y la factura (A, B o C) sale con el QR de ARCA. Se emite con un botón desde el recibo, no sola al cobrar.',
   },
   {
@@ -94,8 +94,8 @@ export const FAQ_SOLUCIONES: PreguntaFaq[] = [
     // Fuente: el entradilla de /soluciones («el mismo producto y el mismo precio
     // público») y la pregunta «¿Hay funciones pensadas solo para yoga?» de
     // /soluciones/estudio-de-yoga.
-    q: '¿Cambia el programa o el precio según sea Pilates, reformer o yoga?',
-    a: 'No. Es el mismo producto y el mismo precio público para todos los tipos de estudio. Lo que cambia es cómo lo configuras —tus tipos de clase, tus salas, tus bonos y tus reglas de reserva—, y cada página de esta sección cuenta Centra desde lo que más le importa a ese estudio.',
+    q: '¿Cambiá el programa o el precio según sea Pilates, reformer o yoga?',
+    a: 'No. Es el mismo producto y el mismo precio público para todos los tipos de estudio. Lo que cambia es cómo lo configurás —tus tipos de clase, tus salas, tus bonos y tus reglas de reserva—, y cada página de esta sección cuenta Centra desde lo que más le importa a ese estudio.',
   },
   {
     // Fuente: /soluciones/estudio-de-yoga y /soluciones/estudio-de-pilates-reformer
@@ -107,23 +107,23 @@ export const FAQ_SOLUCIONES: PreguntaFaq[] = [
     // Fuente: /precios y lib/landing/founding-gratis.ts; «con IVA» y «sin
     // permanencia» como en /soluciones/estudio-de-yoga y /precios.
     q: '¿Cuánto cuesta y hace falta tarjeta para empezar?',
-    get a() { return `Founding Studio es gratis ${LIMITES_GRATIS} con todas las funcionalidades menos varias sedes, y se empieza sin tarjeta; si pasas de ahí, ${precioFounding()}/mes, y con ese plan ${complementosDePago()} van aparte. Estudio cuesta ${precioEstudio()}/mes con IVA y Cadena, ${precioCadena()}/mes. Todos sin permanencia.`; },
+    get a() { return `Founding Studio es gratis ${LIMITES_GRATIS} con todas las funcionalidades menos varias sedes, y se empieza sin tarjeta; si pasás de ahí, ${precioFounding()}/mes, y con ese plan ${complementosDePago()} van aparte. Estudio cuesta ${precioEstudio()}/mes con IVA y Cadena, ${precioCadena()}/mes. Todos sin permanencia.`; },
   },
   {
     // Fuente: /soluciones/estudio-de-pilates-reformer y
     // /funcionalidades/app-para-alumnas («sin pasar por ninguna tienda»).
     q: '¿Mis alumnas tienen que descargarse una app?',
-    a: 'No hace falta. Reservan desde el navegador del móvil con el enlace de tu estudio y, si quieren, la añaden a su pantalla de inicio: se comporta como una app, con tu nombre, tu icono y tus colores.',
+    a: 'No hace falta. Reservan desde el navegador del celular con el enlace de tu estudio y, si quieren, la agregan a su pantalla de inicio: se comporta como una app, con tu nombre, tu icono y tus colores.',
   },
   {
     // Fuente: /soluciones/cambiar-de-software (acta, deshacer, tarjetas no se
     // migran) y /precios («la migración no se cobra aparte»).
     q: '¿Puedo traer mis alumnas y mis bonos desde otro programa?',
-    a: 'Sí. El importador lee archivos CSV o Excel de cualquier programa y te enseña lo que va a traer antes de guardarlo. Puedes deshacer la importación con un botón y la migración no se cobra aparte. Las tarjetas guardadas no se migran: cada alumna introduce la suya una vez.',
+    a: 'Sí. El importador lee archivos CSV o Excel de cualquier programa y te enseña lo que va a traer antes de guardarlo. Podés deshacer la importación con un botón y la migración no se cobra aparte. Las tarjetas guardadas no se migran: cada alumna introduce la suya una vez.',
   },
   {
     // Fuente: /funcionalidades/multi-centro (preguntas 1, 2 y 4) y /precios.
     q: '¿Y si tengo más de una sede?',
-    get a() { return `Con el plan Cadena, que cubre varios centros bajo la misma suscripción (${precioCadena()}/mes) y un solo acceso. Trabajas en una sede cada vez y los datos de las alumnas de cada sede están separados; no hay un panel que sume las cifras de todos los centros.`; },
+    get a() { return `Con el plan Cadena, que cubre varios centros bajo la misma suscripción (${precioCadena()}/mes) y un solo acceso. Trabajás en una sede cada vez y los datos de las alumnas de cada sede están separados; no hay un panel que sume las cifras de todos los centros.`; },
   },
 ];

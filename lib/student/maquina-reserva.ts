@@ -104,12 +104,12 @@ export type EstadoFinal = Exclude<BookingState, 'idle' | 'reviewing' | 'submitti
 export const COPY: Record<EstadoFinal, { titulo: string; cuerpo: string; tono: 'ok' | 'warn' | 'error' }> = {
   confirmed: { titulo: 'Reserva confirmada', cuerpo: 'Te esperamos. Te recordaremos la clase antes de que empiece.', tono: 'ok' },
   waitlisted: { titulo: 'Estás en la lista de espera', cuerpo: 'Te avisamos al momento si se libera un lugar.', tono: 'warn' },
-  full: { titulo: 'Se ha llenado mientras reservabas', cuerpo: 'Otro cliente ha cogido el último lugar. Puedes apuntarte a la lista de espera o elegir otra hora.', tono: 'warn' },
-  conflict: { titulo: 'Ya tienes una clase a esa hora', cuerpo: 'Coincide con otra reserva tuya. Cancela una de las dos para continuar.', tono: 'warn' },
-  duplicate: { titulo: 'Ya estabas apuntada', cuerpo: 'Esta clase ya está en tus reservas. No se ha creado ninguna nueva.', tono: 'warn' },
-  'session-expired': { titulo: 'Tu sesión ha caducado', cuerpo: 'Vuelve a iniciar sesión para reservar. No se ha hecho ningún cargo.', tono: 'error' },
-  offline: { titulo: 'Sin conexión', cuerpo: 'No podemos confirmar la reserva sin conexión. Inténtalo cuando vuelvas a tener red — no se ha hecho ningún cargo.', tono: 'error' },
-  error: { titulo: 'Algo no ha salido como esperábamos', cuerpo: 'Tu reserva no se ha completado y no se ha usado ninguna sesión. Inténtalo de nuevo.', tono: 'error' },
+  full: { titulo: 'Se ha llenado mientras reservabas', cuerpo: 'Otro cliente ha tomado el último lugar. Podés anotarte a la lista de espera o elegir otra hora.', tono: 'warn' },
+  conflict: { titulo: 'Ya tenés una clase a esa hora', cuerpo: 'Coincide con otra reserva tuya. Cancelá una de las dos para continuar.', tono: 'warn' },
+  duplicate: { titulo: 'Ya estabas anotada', cuerpo: 'Esta clase ya está en tus reservas. No se ha creado ninguna nueva.', tono: 'warn' },
+  'session-expired': { titulo: 'Tu sesión ha caducado', cuerpo: 'Volvé a iniciar sesión para reservar. No se ha hecho ningún cargo.', tono: 'error' },
+  offline: { titulo: 'Sin conexión', cuerpo: 'No podemos confirmar la reserva sin conexión. Intentalo cuando vuelvas a tener red — no se ha hecho ningún cargo.', tono: 'error' },
+  error: { titulo: 'Algo no ha salido como esperábamos', cuerpo: 'Tu reserva no se ha completado y no se ha usado ninguna sesión. Intentalo de nuevo.', tono: 'error' },
 };
 
 /**

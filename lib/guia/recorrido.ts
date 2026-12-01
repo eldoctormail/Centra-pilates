@@ -26,13 +26,13 @@ export const PARADAS_RECORRIDO: readonly ParadaRecorrido[] = [
   {
     id: 'lista',
     titulo: '¿Qué es esta lista?',
-    texto: 'Lo que falta para abrir tu estudio, en orden. Se marca sola cuando lo haces: no tienes que tachar nada.',
+    texto: 'Lo que falta para abrir tu estudio, en orden. Se marca sola cuando lo hacés: no tenés que tachar nada.',
     objetivos: ['[data-recorrido="lista"]'],
   },
   {
     id: 'calendario',
     titulo: '¿Dónde está mi horario?',
-    texto: 'En Calendario. Ahí creas y mueves tus clases, y ves quién viene a cada una.',
+    texto: 'En Calendario. Ahí creas y movés tus clases, y ves quién viene a cada una.',
     objetivos: ['[data-tour="menu-principal"] a[href="/calendario"]'],
   },
   {

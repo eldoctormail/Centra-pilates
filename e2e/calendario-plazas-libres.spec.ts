@@ -59,7 +59,7 @@ async function preparar(page: Page, opciones: { encendido?: boolean; datos?: 'ok
     }
     peticiones.datos++;
     if (opciones.encendido === false) return json(route, { disponible: false });
-    if (opciones.datos === '403') return json(route, { error: 'No tienes permiso para esto' }, 403);
+    if (opciones.datos === '403') return json(route, { error: 'No tenés permiso para esto' }, 403);
     if (opciones.datos === '500') return json(route, { error: 'x' }, 500);
     if (opciones.datos === 'red') return route.abort('failed');
     return json(route, respuesta(url.searchParams.get('desde')!, url.searchParams.get('hasta')!, opciones.cierre));

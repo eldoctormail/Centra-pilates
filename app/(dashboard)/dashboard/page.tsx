@@ -1113,7 +1113,7 @@ function Dashboard() {
                   nada con qué comparar, se dice eso y ya. */}
               <p className="mt-2 text-xs text-muted-foreground">
                 {ingresosMes === 0 && ingresosMTDPrev === 0 ? (
-                  'Aún no has cobrado nada este mes.'
+                  'Aún no cobraste nada este mes.'
                 ) : ingresosMTDPrev === 0 ? (
                   <>Es tu primer mes con cobros — todavía no hay mes anterior con el que compararlo.</>
                 ) : (

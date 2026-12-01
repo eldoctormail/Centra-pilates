@@ -86,7 +86,7 @@ test('desde un componente de cliente no se alcanza node:crypto ni crypto-browser
     culpables.push(cadena.map(x => relative(RAIZ, x)).join(' -> '));
   }
   assert.deepEqual([...new Set(culpables)].slice(0, 10), [],
-    'Un módulo de cliente alcanza node:crypto (polyfill de ~121 KB gz). Muévelo a un módulo con `import "server-only"` o usa crypto.subtle.');
+    'Un módulo de cliente alcanza node:crypto (polyfill de ~121 KB gz). Movelo a un módulo con `import "server-only"` o usá crypto.subtle.');
 });
 
 test('la huella del código de la tarjeta regalo vive en un módulo solo de servidor', () => {

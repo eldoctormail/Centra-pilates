@@ -131,7 +131,7 @@ test('varsDePreview: lo que el tema NO declara se neutraliza, no se omite', () =
   assert.equal(r['--portal-tabbar-bg'], 'initial');
 });
 
-test('varsDePreview: escribe TODAS las claves permitidas, siempre', () => {
+test('varsDePreview: escribí TODAS las claves permitidas, siempre', () => {
   // El listener recorre lo que devuelve esto: si una clave faltara, esa var se
   // quedaría con el valor del mensaje anterior o del tema publicado.
   const permitidas = new Set(['--a', '--b', '--c']);

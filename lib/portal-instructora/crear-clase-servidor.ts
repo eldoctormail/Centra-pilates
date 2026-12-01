@@ -69,7 +69,7 @@ export async function opcionesNuevaClase(p: { studioId: string }): Promise<Opcio
   };
 }
 
-const TIPO_ARCHIVADO = 'El estudio ha archivado ese tipo de clase: ya no se programan clases nuevas suyas. Elige otro.';
+const TIPO_ARCHIVADO = 'El estudio ha archivado ese tipo de clase: ya no se programan clases nuevas suyas. Elegí otro.';
 
 export type ResultadoCrearClase =
   | { ok: true; sesionId: string; inicio: string }
@@ -97,17 +97,17 @@ export async function crearClasePropia(
   if ((tipo as { archivado_en: string | null }).archivado_en) return { ok: false, status: 409, error: TIPO_ARCHIVADO };
 
   const inicio = instanteEnEstudio(p.fecha, p.hora);
-  if (!inicio) return { ok: false, status: 400, error: 'Elige un día y una hora que existan.' };
+  if (!inicio) return { ok: false, status: 400, error: 'Elegí un día y una hora que existan.' };
   const inicioMs = Date.parse(inicio);
   if (inicioMs <= ahoraMs) return { ok: false, status: 400, error: 'Esa hora ya ha pasado.' };
   if (inicioMs > ahoraMs + MAX_DIAS_ANTELACION_NUEVA_CLASE * 86_400_000) {
-    return { ok: false, status: 400, error: `Como mucho puedes crearla con ${MAX_DIAS_ANTELACION_NUEVA_CLASE} días de antelación.` };
+    return { ok: false, status: 400, error: `Como mucho podés crearla con ${MAX_DIAS_ANTELACION_NUEVA_CLASE} días de antelación.` };
   }
   const fila = tipo as { id: string; duracion_minutos: number | null; aforo_por_defecto: number | null };
   const duracion = Number(fila.duracion_minutos) || 60;
   const fin = new Date(inicioMs + duracion * 60_000).toISOString();
   if (fechaEnZona(fin) !== p.fecha) {
-    return { ok: false, status: 400, error: 'La clase terminaría pasada la medianoche: elige una hora antes.' };
+    return { ok: false, status: 400, error: 'La clase terminaría pasada la medianoche: elegí una hora antes.' };
   }
 
   const sesionId = `ses-${uid()}`;

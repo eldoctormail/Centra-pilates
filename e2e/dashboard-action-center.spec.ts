@@ -108,10 +108,10 @@ test.describe('El dashboard trae lo que necesita atención, sin ir a buscarlo', 
     await montarDashboard(page, {
       prioridades: [
         rec({
-          id: 'r-1', titulo: 'Manda el email', tipo: 'ENVIAR_REACTIVACION', accion: { tipo: 'ENVIAR_EMAIL' },
+          id: 'r-1', titulo: 'Mandá el email', tipo: 'ENVIAR_REACTIVACION', accion: { tipo: 'ENVIAR_EMAIL' },
           socioId: 'soc-1', datosUsados: { nombre: 'Laura' }, efecto: 'ENVIAR_EMAIL',
         }),
-        rec({ id: 'r-2', titulo: 'Cambia el horario', accion: { tipo: 'MARCAR_GESTIONADO' }, efecto: 'MARCAR' }),
+        rec({ id: 'r-2', titulo: 'Cambiá el horario', accion: { tipo: 'MARCAR_GESTIONADO' }, efecto: 'MARCAR' }),
         // Un contacto sin mensaje para la socia: allí el botón dice «Hecho» y
         // aprobarlo no le manda nada, así que tampoco es «con un toque».
         rec({

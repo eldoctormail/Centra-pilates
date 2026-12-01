@@ -59,7 +59,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Resumen',
     valor: 'Tu día de un vistazo: las clases de hoy, quién viene, qué falta por cobrar y a quién conviene escribir.',
     resumen:
-      'Lo que tienes hoy delante: las clases del día, quién ha reservado, qué falta por cobrar y a quién conviene escribir. Es la pantalla con la que se abre el estudio por la mañana.',
+      'Lo que tenés hoy delante: las clases del día, quién ha reservado, qué falta por cobrar y a quién conviene escribir. Es la pantalla con la que se abre el estudio por la mañana.',
     ahorra: 'Mirar en cuatro sitios distintos para saber cómo va el día.',
     destino: { categoria: 'empezar', slug: 'primera-semana-de-clases' },
   },
@@ -68,7 +68,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Calendario',
     valor: 'Tu semana entera: cada clase con su instructora, su sala y los clientes que han reservado.',
     resumen:
-      'Tu semana entera: cada clase con su instructora, su sala y los clientes que han reservado. Creas una clase, la repites cada semana si quieres, y cualquier cambio les llega a ellas sin que avises una por una.',
+      'Tu semana entera: cada clase con su instructora, su sala y los clientes que han reservado. Creas una clase, la repetís cada semana si querés, y cualquier cambio les llega a ellas sin que avises una por una.',
     ahorra: 'El cuadrante en papel y el «¿quién viene hoy?» de cada mañana.',
     destino: { categoria: 'reservas', slug: 'crear-una-clase' },
     tutorial: { version: 1 },
@@ -87,7 +87,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Clientes',
     valor: 'Cada cliente con lo que le queda, cuándo vino por última vez y quién lleva semanas sin venir. Su historial, en su ficha.',
     resumen:
-      'Todas tus clientes en una lista: qué le queda a cada una, cuándo vino por última vez y quién lleva semanas sin aparecer. Abres una ficha y tienes su historial entero, sus bonos y tus notas.',
+      'Todas tus clientes en una lista: qué le queda a cada una, cuándo vino por última vez y quién lleva semanas sin aparecer. Abrís una ficha y tenés su historial entero, sus bonos y tus notas.',
     ahorra: 'La libreta, y preguntar por WhatsApp «¿a esta le quedaban clases?».',
     destino: { categoria: 'clientes', slug: 'ficha-de-clienta' },
     tutorial: { version: 1 },
@@ -95,9 +95,9 @@ export const AYUDA_POR_PANTALLA = {
 
   '/mensajeria': {
     titulo: 'Mensajería',
-    valor: 'Lo que te escriben tus clientes y lo que les mandas tú, en un solo sitio y sin dar tu WhatsApp personal.',
+    valor: 'Lo que te escriben tus clientes y lo que les mandás vos, en un solo sitio y sin dar tu WhatsApp personal.',
     resumen:
-      'Las cuatro formas de hablar con tus clientes en un sitio: los avisos que te llegan a ti, el tablón, lo que te escriben ellas y los mensajes que mandas tú a un grupo.',
+      'Las cuatro formas de hablar con tus clientes en un sitio: los avisos que te llegan a vos, el tablón, lo que te escriben ellas y los mensajes que mandás vos a un grupo.',
     ahorra: 'Tener las conversaciones repartidas entre tu WhatsApp personal y el correo.',
     destino: { categoria: 'automatizaciones', slug: 'mensajeria' },
   },
@@ -105,7 +105,7 @@ export const AYUDA_POR_PANTALLA = {
   '/comunidad': {
     titulo: 'Comunidad',
     resumen:
-      'El tablón de tu estudio: publicas algo aquí y tus clientes lo ven en su portal. Un cambio de horario, el cierre de agosto, la foto de la clase del sábado.',
+      'El tablón de tu estudio: publicás algo acá y tus clientes lo ven en su portal. Un cambio de horario, el cierre de agosto, la foto de la clase del sábado.',
     ahorra: 'Montar un grupo de WhatsApp con ochenta personas para contar una cosa.',
     destino: { categoria: 'app', slug: 'comunidad' },
   },
@@ -114,7 +114,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Cobros',
     valor: 'Quién te debe y qué ha entrado. Con tarjeta guardada se cobra sola; las domiciliaciones van en tu remesa al banco.',
     resumen:
-      'El dinero en un solo sitio: quién te debe, lo que ya ha entrado y, según cómo factures, tus facturas o lo que necesita tu gestoría. Si una tarjeta falla, aparece aquí con el motivo y cómo volver a cobrarlo.',
+      'El dinero en un solo sitio: quién te debe, lo que ya ha entrado y, según cómo factures, tus facturas o lo que necesita tu gestoría. Si una tarjeta falla, aparece acá con el motivo y cómo volver a cobrarlo.',
     ahorra: 'Perseguir pagos uno a uno y encontrarte el descuadre a fin de mes.',
     destino: { categoria: 'pagos', slug: 'la-pantalla-de-cobros' },
     tutorial: { version: 1 },
@@ -122,18 +122,18 @@ export const AYUDA_POR_PANTALLA = {
 
   '/pos': {
     titulo: 'Caja',
-    valor: 'Cobras en el mostrador un bono, una clase suelta o un producto, en efectivo o con tarjeta, y queda apuntado con lo demás.',
+    valor: 'Cobrás en el mostrador un bono, una clase suelta o un producto, en efectivo o con tarjeta, y queda anotado con lo demás.',
     resumen:
-      'El mostrador: cobras un bono, una clase suelta o un producto en el momento, con tarjeta o en efectivo, y queda registrado como cualquier otro cobro, con su factura si Centra emite tus facturas.',
-    ahorra: 'Apuntar en una hoja lo que cobras a pie de mostrador para pasarlo luego.',
+      'El mostrador: cobrás un bono, una clase suelta o un producto en el momento, con tarjeta o en efectivo, y queda registrado como cualquier otro cobro, con su factura si Centra emite tus facturas.',
+    ahorra: 'Anotar en una hoja lo que cobrás a pie de mostrador para pasarlo luego.',
     destino: { categoria: 'pagos', slug: 'cobrar-en-la-caja' },
   },
 
   '/productos': {
     titulo: 'Paquetes',
-    valor: 'Lo que vendes: cuotas, bonos y clases sueltas, con su precio, cuánto duran y a qué clases dan derecho.',
+    valor: 'Lo que vendés: cuotas, bonos y clases sueltas, con su precio, cuánto duran y a qué clases dan derecho.',
     resumen:
-      'Lo que vendes: cuotas mensuales, bonos de sesiones y clases sueltas. Aquí pones el precio, cuánto dura, si se renueva solo y a qué clases da derecho.',
+      'Lo que vendés: cuotas mensuales, bonos de sesiones y clases sueltas. Acá ponés el precio, cuánto dura, si se renueva solo y a qué clases da derecho.',
     ahorra: 'Explicar por WhatsApp qué incluye cada bono y llevar las caducidades a mano.',
     destino: { categoria: 'bonos', slug: 'tipos-de-bono' },
     tutorial: { version: 1 },
@@ -152,7 +152,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Sustituciones',
     valor: 'Si una instructora no puede dar su clase, Centra busca quién la cubre y se lo pide por orden; de serie, con tu visto bueno.',
     resumen:
-      'Una instructora avisa desde la app (o lo marcas tú) de que no puede dar su clase y Centra busca por orden a las que encajan hasta que una dice que sí. Si no queda nadie, te lo dice para que decidas tú.',
+      'Una instructora avisa desde la app (o lo marcás vos) de que no puede dar su clase y Centra busca por orden a las que encajan hasta que una dice que sí. Si no queda nadie, te lo dice para que decidas vos.',
     ahorra: 'La cadena de WhatsApps a las once de la noche buscando quién cubre mañana.',
     destino: { categoria: 'instructores', slug: 'sustituciones' },
   },
@@ -162,7 +162,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Feriados',
     valor: 'Los feriados de tu localidad, con los locales buscados con IA, y qué hacer con las clases que caen ese día.',
     resumen:
-      'Los feriados oficiales de tu comunidad ya están, sacados del boletín por la dirección de tu estudio; las fiestas locales las buscas con IA y eliges cuáles añadir. Para cada feriado con clases decides si abres o cierras.',
+      'Los feriados oficiales de tu comunidad ya están, sacados del boletín por la dirección de tu estudio; las fiestas locales las buscás con IA y elegís cuáles agregar. Para cada feriado con clases decidís si abrís o cerrás.',
     ahorra: 'Buscar cada año el calendario laboral y descubrir el día antes que tenías clases un feriado.',
     destino: { categoria: 'configuracion', slug: 'cierres-del-centro' },
   },
@@ -170,9 +170,9 @@ export const AYUDA_POR_PANTALLA = {
   // «Apps e integraciones» (12-nov-2026): la puerta de la tienda, las conexiones y la API.
   '/apps': {
     titulo: 'Apps e integraciones',
-    valor: 'La tienda donde enciendes lo que Centra puede hacer por ti, y desde aquí mismo conectas tus herramientas y tu API.',
+    valor: 'La tienda donde encendés lo que Centra puede hacer por vos, y desde acá mismo conectás tus herramientas y tu API.',
     resumen:
-      'Tres páginas: la Tienda de apps, con lo que puedes activar y lo que cuesta; Integraciones de terceros, con una pestaña por herramienta (Stripe, Zoom, Google Calendar, Kisi, Klaviyo, Mailchimp, Zapier y las plataformas que venden tus clases); y la API de desarrollador, con tus claves y los datos que puede leer.',
+      'Tres páginas: la Tienda de apps, con lo que podés activar y lo que cuesta; Integraciones de terceros, con una pestaña por herramienta (Stripe, Zoom, Google Calendar, Kisi, Klaviyo, Mailchimp, Zapier y las plataformas que venden tus clases); y la API de desarrollador, con tus claves y los datos que puede leer.',
     ahorra: 'Buscar por Configuración dónde se conectaba cada cosa y qué complemento hacía falta para cada función.',
     destino: { categoria: 'integraciones', slug: 'integraciones-disponibles' },
   },
@@ -180,7 +180,7 @@ export const AYUDA_POR_PANTALLA = {
   '/apps/integraciones': {
     titulo: 'Integraciones de terceros',
     resumen:
-      'Cada pestaña dice qué hace esa herramienta, en qué estado está y qué te falta para conectarla. Lo que cambies afecta a todo tu estudio, no solo a tu usuario. Las claves y los permisos que das se guardan cifrados y los puedes quitar cuando quieras.',
+      'Cada pestaña dice qué hace esa herramienta, en qué estado está y qué te falta para conectarla. Lo que cambies afecta a todo tu estudio, no solo a tu usuario. Las claves y los permisos que das se guardan cifrados y los podés quitar cuando quieras.',
     ahorra: 'Ir buscando por Configuración dónde se conectaba cada herramienta.',
     destino: { categoria: 'integraciones', slug: 'integraciones-disponibles' },
   },
@@ -194,9 +194,9 @@ export const AYUDA_POR_PANTALLA = {
 
   '/informes': {
     titulo: 'Informes',
-    valor: 'Cuánto has cobrado, cómo se llena cada clase y quién viene, frente al periodo anterior. Sin montar un Excel.',
+    valor: 'Cuánto cobraste, cómo se llena cada clase y quién viene, frente al periodo anterior. Sin montar un Excel.',
     resumen:
-      'Las cifras del estudio sin montar un Excel: cuánto has cobrado, cómo se llena cada clase y quién viene, frente al mismo tramo del periodo anterior. Sale todo de lo que ya pasa en Centra, no hay que meter nada.',
+      'Las cifras del estudio sin montar un Excel: cuánto cobraste, cómo se llena cada clase y quién viene, frente al mismo tramo del periodo anterior. Sale todo de lo que ya pasa en Centra, no hay que meter nada.',
     ahorra: 'Decidir a ojo qué franja abrir y qué clase quitar.',
     destino: { categoria: 'informes', slug: 'informes-disponibles' },
   },
@@ -214,16 +214,16 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Libreta de clientes',
     valor: 'Una hoja para imprimir o guardar en PDF con cada cliente activo, su plan, lo que le queda y su clase fija. Por si cae internet.',
     resumen:
-      'Tus clientes en una hoja para imprimir, siempre al día. La sacas en papel o la guardas en PDF y la tienes a mano aunque te quedes sin internet.',
+      'Tus clientes en una hoja para imprimir, siempre al día. La sacas en papel o la guardás en PDF y la tenés a mano aunque te quedes sin internet.',
     ahorra: 'Quedarte sin saber a quién llamar el día que se cae la wifi.',
     destino: { categoria: 'clientes', slug: 'la-libreta' },
   },
 
   '/migracion': {
     titulo: 'Traer mis datos',
-    valor: 'Trae tus clientes y sus bonos del programa que usabas (Bsport, Momence u otro).',
+    valor: 'Traé tus clientes y sus bonos del programa que usabas (Bsport, Momence u otro).',
     resumen:
-      'Trae tu estudio desde el programa que usabas antes: arrastras lo que tengas, repasas el plan y confirmas. No se aplica nada hasta que lo apruebas, y se puede deshacer.',
+      'Traé tu estudio desde el programa que usabas antes: arrastrás lo que tengas, repasas el plan y confirmás. No se aplica nada hasta que lo aprobás, y se puede deshacer.',
     ahorra: 'Volver a teclear tus clientes y sus bonos una por una.',
     destino: { categoria: 'clientes', slug: 'importar-clientes' },
   },
@@ -233,8 +233,8 @@ export const AYUDA_POR_PANTALLA = {
   '/configuracion?tab=clases&abrir=tipos-de-clase': {
     titulo: 'Tipos de clase',
     resumen:
-      'Lo que ofreces: Reformer, Suelo, Embarazadas… con su duración y sus lugares. De aquí sale tu horario, y cada tipo puede tener sus propias reglas de reserva.',
-    ahorra: 'Repetir la duración y los lugares cada vez que programas una clase.',
+      'Lo que ofrecés: Reformer, Suelo, Embarazadas… con su duración y sus lugares. De acá sale tu horario, y cada tipo puede tener sus propias reglas de reserva.',
+    ahorra: 'Repetir la duración y los lugares cada vez que programás una clase.',
     destino: { categoria: 'reservas', slug: 'reglas-de-reserva-por-clase' },
     tutorial: { version: 1 },
   },
@@ -250,34 +250,34 @@ export const AYUDA_POR_PANTALLA = {
 
   '/configuracion': {
     titulo: 'Configuración',
-    valor: 'Las reglas de tu estudio: salas, tipos de clase, cómo reservan y cancelan tus clientes, cómo cobras y qué ven en su app.',
+    valor: 'Las reglas de tu estudio: salas, tipos de clase, cómo reservan y cancelan tus clientes, cómo cobrás y qué ven en su app.',
     resumen:
-      'Cómo funciona tu estudio, por preguntas: tus datos y salas, tus clases, cómo reservan tus clientes, cómo cobras y qué ven en su app. Se toca poco, pero de aquí salen las reglas del resto.',
-    ahorra: 'Repetir la misma configuración cada vez que creas una clase.',
+      'Cómo funciona tu estudio, por preguntas: tus datos y salas, tus clases, cómo reservan tus clientes, cómo cobrás y qué ven en su app. Se toca poco, pero de acá salen las reglas del resto.',
+    ahorra: 'Repetir la misma configuración cada vez que creás una clase.',
     destino: { categoria: 'configuracion', slug: 'datos-del-estudio' },
   },
 
   '/actualizaciones': {
     titulo: 'Actualizaciones',
     resumen:
-      'Todo lo que ha cambiado en Centra, versión a versión: lo que es nuevo, lo que hemos mejorado y lo que hemos corregido. Publicamos casi cada semana y aquí queda el registro completo, contado sin tecnicismos.',
+      'Todo lo que ha cambiado en Centra, versión a versión: lo que es nuevo, lo que hemos mejorado y lo que hemos corregido. Publicamos casi cada semana y acá queda el registro completo, contado sin tecnicismos.',
     ahorra: 'Enterarte de una función nueva meses después de tenerla.',
     destino: { categoria: 'empezar', slug: 'primera-semana-de-clases' },
   },
   '/notificaciones': {
     titulo: 'Notificaciones',
     resumen:
-      'El registro de los avisos que Centra ha enviado en tu nombre: a qué perfil, por qué canal y si llegó. Si algo no salió, aquí tienes el motivo y el botón para reintentarlo.',
+      'El registro de los avisos que Centra ha enviado en tu nombre: a qué perfil, por qué canal y si llegó. Si algo no salió, acá tenés el motivo y el botón para reintentarlo.',
     ahorra: 'Fiarte de que el recordatorio salió sin poder comprobarlo.',
     destino: { categoria: 'automatizaciones', slug: 'registro-de-envios' },
   },
 
   '/automatizaciones': {
     titulo: 'Automatizaciones',
-    valor: 'Lo que sale solo, como el recordatorio de clase, y reglas que enciendes tú, como escribir a quien lleva días sin venir.',
+    valor: 'Lo que sale solo, como el recordatorio de clase, y reglas que encendés vos, como escribir a quien lleva días sin venir.',
     resumen:
-      'Lo que Centra ya hace de serie —recordar la clase, avisar de un bono que se acaba, reintentar un cobro que falló— y las reglas que enciendes tú. Lo que mueve dinero te pide siempre el visto bueno.',
-    ahorra: 'Acordarte tú de cada aviso, todos los días.',
+      'Lo que Centra ya hace de serie —recordar la clase, avisar de un bono que se acaba, reintentar un cobro que falló— y las reglas que encendés vos. Lo que mueve dinero te pide siempre el visto bueno.',
+    ahorra: 'Acordarte vos de cada aviso, todos los días.',
     destino: { categoria: 'automatizaciones', slug: 'recordatorios-automaticos' },
   },
 
@@ -285,7 +285,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Plan de Centra',
     // Sin `valor`: ya no es una entrada del menú, es una sección de Configuración.
     resumen:
-      'Lo que le pagas tú a Centra: tu plan, tus facturas y la tarjeta con la que se cobra. Nada que ver con lo que cobras a tus clientes, que va por Cobros.',
+      'Lo que le pagás vos a Centra: tu plan, tus facturas y la tarjeta con la que se cobra. Nada que ver con lo que cobrás a tus clientes, que va por Cobros.',
     ahorra: 'Confundir tu cuota con el dinero de tu estudio.',
     destino: { categoria: 'pagos', slug: 'prueba-de-7-dias' },
   },
@@ -293,7 +293,7 @@ export const AYUDA_POR_PANTALLA = {
   '/mi-perfil': {
     titulo: 'Mi perfil',
     resumen:
-      'Tu nombre, tu foto y cómo entras a tu cuenta. Si das clase, también tu disponibilidad, tus ausencias y los estudios en los que trabajas.',
+      'Tu nombre, tu foto y cómo entrás a tu cuenta. Si das clase, también tu disponibilidad, tus ausencias y los estudios en los que trabajás.',
     ahorra: 'Pedirle a otra persona que te cambie tus propios datos.',
     destino: { categoria: 'instructores', slug: 'disponibilidad-y-tarifas' },
   },

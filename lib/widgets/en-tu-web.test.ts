@@ -165,7 +165,7 @@ test('estadoEnTuWeb 4: visto, con la fila más reciente y las otras webs sin con
   assert.equal(sinDireccion.tipo === 'visto' && sinDireccion.otrasWebs, 1);
 });
 
-test('estadoEnTuWeb 5: al día, anterior (solo si la copió desde aquí), distinta y dos versiones', () => {
+test('estadoEnTuWeb 5: al día, anterior (solo si la copió desde acá), distinta y dos versiones', () => {
   assert.equal(version(estado([fila({})])), 'al-dia');
 
   const anterior = estado([fila({ firma: 'c1vieja', ultimo: 4 * H })]);
@@ -254,11 +254,11 @@ const visto = (p: Partial<Extract<EstadoEnTuWeb, { tipo: 'visto' }>> = {}): Esta
 
 test('textosEnTuWeb: las frases exactas de cada estado', () => {
   assert.deepEqual(texto({ tipo: 'oculto' }), { linea: null, version: null });
-  assert.equal(texto({ tipo: 'no-medible' }).linea, 'De un botón o un enlace no vemos desde dónde llegan, solo cuántas visitas: las tienes en los resultados del mes.');
+  assert.equal(texto({ tipo: 'no-medible' }).linea, 'De un botón o un enlace no vemos desde dónde llegan, solo cuántas visitas: las tenés en los resultados del mes.');
   assert.equal(texto({ tipo: 'sin-dato' }).linea, 'Este mes ha tenido visitas, pero aún no sabemos desde qué web. Lo sabremos la próxima vez que alguien lo abra.');
-  assert.equal(texto({ tipo: 'sin-ver', forma: 'incrustado' }).linea, 'Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá aquí.');
-  assert.equal(texto({ tipo: 'sin-ver', forma: 'nativa' }).linea, 'Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá aquí.');
-  assert.equal(texto({ tipo: 'sin-ver', forma: 'ventana' }).linea, 'Aún no lo ha abierto nadie desde tu web. Cuando alguien pulse el botón, aparecerá aquí.');
+  assert.equal(texto({ tipo: 'sin-ver', forma: 'incrustado' }).linea, 'Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá acá.');
+  assert.equal(texto({ tipo: 'sin-ver', forma: 'nativa' }).linea, 'Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá acá.');
+  assert.equal(texto({ tipo: 'sin-ver', forma: 'ventana' }).linea, 'Aún no lo ha abierto nadie desde tu web. Cuando alguien pulse el botón, aparecerá acá.');
 
   assert.deepEqual(texto(visto()), { linea: 'Visto en albapilates.example.com hace 2 h', version: null });
   assert.equal(texto(visto({ otrasWebs: 1 })).linea, 'Visto en albapilates.example.com hace 2 h y en otra web más');
@@ -270,20 +270,20 @@ test('textosEnTuWeb: las frases exactas de cada estado', () => {
   assert.equal(texto(visto({ anfitrion: 'http://localhost:3000' })).linea, 'Visto en localhost:3000 hace 2 h');
 });
 
-test('textosEnTuWeb: la versión dice cuándo y dónde se vio; al día no añade nada', () => {
+test('textosEnTuWeb: la versión dice cuándo y dónde se vio; al día no agrega nada', () => {
   const laOtra = { anfitrion: WEB, ultimo: iso(AHORA - 3 * H) };
   assert.equal(texto(visto({ version: 'al-dia' })).version, null);
   assert.equal(
     texto(visto({ version: 'anterior', laOtra })).version,
-    'La última vez que lo vimos (hace 3 h, en albapilates.example.com), tu web tenía una versión anterior. Pega el código de ahora en lugar del que hay; cuando alguien lo abra, cambiará aquí.',
+    'La última vez que lo vimos (hace 3 h, en albapilates.example.com), tu web tenía una versión anterior. Pegá el código de ahora en lugar del que hay; cuando alguien lo abra, cambiará acá.',
   );
   assert.equal(
     texto(visto({ version: 'distinta', laOtra: { anfitrion: null, ultimo: laOtra.ultimo } })).version,
-    'La última vez que lo vimos (hace 3 h), tu web tenía una versión distinta de la de aquí. Si nadie la cambió a mano, pega el código de ahora en lugar del que hay.',
+    'La última vez que lo vimos (hace 3 h), tu web tenía una versión distinta de la de acá. Si nadie la cambió a mano, pegá el código de ahora en lugar del que hay.',
   );
   assert.equal(
     texto(visto({ version: 'dos-versiones', laOtra })).version,
-    'Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez hace 3 h, en albapilates.example.com). Si lo pegaste en varias páginas, cambia el código también en las demás.',
+    'Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez hace 3 h, en albapilates.example.com). Si lo pegaste en varias páginas, cambiá el código también en las demás.',
   );
 });
 
@@ -352,7 +352,7 @@ test('⚠️ piezaCopiada: manda lo que se ve (su web ya enseña la versión de 
   assert.equal(version(sinPegar.estado), null);
 });
 
-test('piezaCopiada: «anterior» con el historial de copias; «distinta» si nunca se copió desde aquí', () => {
+test('piezaCopiada: «anterior» con el historial de copias; «distinta» si nunca se copió desde acá', () => {
   const vieja = { ...CONFIG_POR_DEFECTO, mostrarPrecio: false };
   const copia = copiaDe(CONFIG_POR_DEFECTO, 'iframe', copiaDe(vieja, 'iframe'));
   assert.equal(version(pieza(copia, BASE, { vistos: [fila({ firma: firmaDe(vieja) })] }).estado), 'anterior');

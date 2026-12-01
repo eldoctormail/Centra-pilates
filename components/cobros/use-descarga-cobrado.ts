@@ -21,7 +21,7 @@ export function useDescargaCobrado(avisos: AvisosCobros) {
     const filas = await dbRecibosCobradosParaExport(t.desde, t.hasta);
     if (!filas) {
       setEstado(null);
-      avisos.error('No se ha podido preparar el fichero. Inténtalo otra vez en un momento.');
+      avisos.error('No se ha podido preparar el archivo. Intentalo otra vez en un momento.');
       return;
     }
     descargarCsv(csvLoCobrado(filas), `cobrado-${clave}.csv`);

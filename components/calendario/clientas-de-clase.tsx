@@ -110,7 +110,7 @@ export function ClientasDeClase(p: ClientasDeClaseProps) {
   const porMarcar = plan.vinieron.length + plan.noVinieron.length;
 
   if (visibles.length === 0) {
-    return <p className="px-5 py-8 text-center text-[13.5px] text-muted-foreground">Nadie apuntada todavía.</p>;
+    return <p className="px-5 py-8 text-center text-[13.5px] text-muted-foreground">Nadie anotada todavía.</p>;
   }
 
   function alternarNoVino(id: string) {
@@ -138,7 +138,7 @@ export function ClientasDeClase(p: ClientasDeClaseProps) {
     <div>
       {p.pasarLista && (
         <p className="px-5 pt-3 text-[13px] text-muted-foreground text-pretty">
-          Marca solo a quien <b className="font-semibold text-foreground">no vino</b>. Al guardar, las demás quedan como que vinieron.
+          Marcá solo a quien <b className="font-semibold text-foreground">no vino</b>. Al guardar, las demás quedan como que vinieron.
         </p>
       )}
       <ul className="divide-y divide-border pt-1">
@@ -170,19 +170,19 @@ export function ClientasDeClase(p: ClientasDeClaseProps) {
             menu.push({ texto: 'Marcar que no vino', icono: UserX, onClick: () => p.onNoShow?.(r.id), nota: 'Cuenta como ausencia' });
           }
           if (r.estado === 'ASISTIDA' && p.onDeshacerCheckin) {
-            menu.push({ texto: 'Deshacer el check-in', icono: RotateCcw, onClick: () => p.onDeshacerCheckin?.(r.id), nota: 'Vuelve a estar apuntada, sin marcar' });
+            menu.push({ texto: 'Deshacer el check-in', icono: RotateCcw, onClick: () => p.onDeshacerCheckin?.(r.id), nota: 'Vuelve a estar anotada, sin marcar' });
           }
           if (r.estado === 'NO_ASISTIO' && p.onRevertirNoShow) {
-            menu.push({ texto: 'Deshacer «no vino»', icono: RotateCcw, onClick: () => p.onRevertirNoShow?.(r.id), nota: 'Vuelve a estar apuntada, sin marcar' });
+            menu.push({ texto: 'Deshacer «no vino»', icono: RotateCcw, onClick: () => p.onRevertirNoShow?.(r.id), nota: 'Vuelve a estar anotada, sin marcar' });
           }
           if (r.estado === 'PENDIENTE_APROBACION' && p.onRechazar) {
             menu.push({ texto: 'Rechazar la reserva', icono: ThumbsDown, onClick: () => p.onRechazar?.(r.id), peligro: true, desactivada: p.resolviendoId != null });
           }
           if (r.estado === 'CONFIRMADA' && p.onRepetirSemanaSiguiente && fila.puedeRepetir) {
-            menu.push({ texto: 'Apuntarla la semana que viene', icono: CalendarPlus, onClick: () => p.onRepetirSemanaSiguiente?.(r.id), nota: 'A la misma clase, siete días después' });
+            menu.push({ texto: 'Anotarla la semana que viene', icono: CalendarPlus, onClick: () => p.onRepetirSemanaSiguiente?.(r.id), nota: 'A la misma clase, siete días después' });
           }
           if (r.estado === 'CONFIRMADA' && p.onHacerPlazaFija && fila.puedeHacerFija && !p.plazaFijaExistePara?.(r.socioId)) {
-            menu.push({ texto: 'Darle clase fija', icono: Pin, onClick: () => p.onHacerPlazaFija?.(r.id), nota: 'Que venga cada semana a este hueco, sin apuntarla clase a clase' });
+            menu.push({ texto: 'Darle clase fija', icono: Pin, onClick: () => p.onHacerPlazaFija?.(r.id), nota: 'Que venga cada semana a este hueco, sin anotarla clase a clase' });
           }
           if (r.estado === 'ASISTIDA' && p.onNotaVoz && !fila.plataforma) {
             menu.push({ texto: 'Nota de voz', icono: Mic, onClick: () => p.onNotaVoz?.(r.socioId), nota: 'Piloto' });
@@ -313,7 +313,7 @@ export function ClientasDeClase(p: ClientasDeClaseProps) {
                 onClick={() => setNoVinieron(new Set([...plan.vinieron, ...plan.noVinieron]))}
                 className="font-medium text-foreground underline underline-offset-2"
               >
-                Márcalas así
+                Marcalas así
               </button>
             </p>
           )}

@@ -164,6 +164,6 @@ test('panel: Conexiones dice que está en pausa en vez de «van solos», con el 
   assert.match(ruta, /ventaCortada: corte === 'error' \? null : corte/);
   const pantalla = leer('components/configuracion/plataformas-externas.tsx');
   assert.match(pantalla, /ventaCortada: p === USC \? usc\?\.ventaCortada : null/);
-  assert.match(pantalla, /porApi && cortada \? `Vendo aquí · en pausa: /);
+  assert.match(pantalla, /porApi && cortada \? `Vendo acá · en pausa: /);
   assert.match(pantalla, /conectada && ventaCortada\s*\? `En pausa: /);
 });

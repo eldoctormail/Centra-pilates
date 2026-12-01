@@ -60,7 +60,7 @@ export function AperturaSuave({ estado, fechaApertura, onGuardar }: {
           <span className="mt-0.5 block text-[11.5px] leading-snug text-muted-foreground">
             {fechaApertura
               ? `Antes del ${fechaLarga(fechaApertura)} solo reservan tus fundadoras y las invitadas. Ese día se abre a todas sin que hagas nada.`
-              : 'Pon la fecha de apertura para poder usarla.'}
+              : 'Poné la fecha de apertura para poder usarla.'}
           </span>
         </span>
         <input
@@ -127,10 +127,10 @@ export function AperturaSuave({ estado, fechaApertura, onGuardar }: {
           )}
           {copiado === false && studio?.slug && (
             <p className="text-[11px] text-muted-foreground">
-              Tu navegador no deja copiar: mándales este enlace por WhatsApp, <span className="select-all font-medium text-foreground">{enlaceApp(studio.slug)}</span>
+              Tu navegador no deja copiar: mandales este enlace por WhatsApp, <span className="select-all font-medium text-foreground">{enlaceApp(studio.slug)}</span>
             </p>
           )}
-          <p className="text-[11px] text-muted-foreground">Desde el mostrador puedes apuntar a cualquiera, esté o no en el grupo.</p>
+          <p className="text-[11px] text-muted-foreground">Desde el mostrador podés anotar a cualquiera, esté o no en el grupo.</p>
         </div>
       )}
       {error && <p role="alert" className="mt-2 text-[12px] text-destructive">{error}</p>}

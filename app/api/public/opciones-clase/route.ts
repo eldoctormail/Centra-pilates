@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   const sesionId = body.sesionId;
 
   const r = await usuarioSupabaseConPaso(req);
-  if (!r) return json({ error: 'Tu sesión ha caducado. Vuelve a entrar: no se te ha cobrado nada.' }, 401);
+  if (!r) return json({ error: 'Tu sesión ha caducado. Volvé a entrar: no se te ha cobrado nada.' }, 401);
   if (r.paso === 'doble_factor') return json({ error: 'Falta el segundo paso de la verificación', codigo: CODIGO_SEGUNDO_PASO }, 401);
   const socioId = await socioAutenticado(r.usuario.userId, studioId);
   if (!socioId) return json({ error: 'No autorizado' }, 403);
@@ -116,6 +116,6 @@ export async function POST(req: NextRequest) {
       opciones: plaza.ok ? [...opcionPrueba, ...(pagosOnline ? opciones : [])] : [],
     });
   } catch (err) {
-    return errorInterno('public/opciones-clase:POST', err, 'No hemos podido comprobar la clase. Inténtalo en un momento.');
+    return errorInterno('public/opciones-clase:POST', err, 'No hemos podido comprobar la clase. Intentalo en un momento.');
   }
 }

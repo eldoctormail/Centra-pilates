@@ -172,7 +172,7 @@ export function HiloConversacion({
         <div className="px" style={{ flex: 1, minHeight: 0, overflowY: 'auto', marginTop: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
           {estado === 'loading' && <ListSkeleton n={5} h={40} />}
           {estado === 'error' && <ErrorState onRetry={reintentar} />}
-          {estado === 'offline' && <OfflineState cuerpo="Necesitas conexión para ver este hilo." />}
+          {estado === 'offline' && <OfflineState cuerpo="Necesitás conexión para ver este hilo." />}
           {listo && dias.map((dia) => (
             <div key={dia.etiqueta}>
               <div style={{ display: 'flex', justifyContent: 'center', margin: '10px 0' }}>
@@ -237,7 +237,7 @@ export function HiloConversacion({
           <div data-testid="hilo-sin-compositor" style={{ flexShrink: 0, borderTop: '1px solid var(--border)', background: 'var(--card)' }}>
             <div className="px" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, flexWrap: 'wrap', paddingTop: 12, paddingBottom: 12, textAlign: 'center' }}>
               <p className="t-meta" style={{ margin: 0 }}>
-                {estadoHilo === 'BLOQUEADA_POR_MI' ? 'Has bloqueado esta conversación.' : TEXTO_NO_ADMITE}
+                {estadoHilo === 'BLOQUEADA_POR_MI' ? 'Bloqueaste esta conversación.' : TEXTO_NO_ADMITE}
               </p>
               {estadoHilo === 'BLOQUEADA_POR_MI' && bloquear && (
                 <Button size="sm" variant="secondary" onClick={() => void desbloquear()}>Desbloquear</Button>
@@ -256,8 +256,8 @@ export function HiloConversacion({
                   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void mandar(); }
                 }}
                 rows={1}
-                placeholder="Escribe un mensaje…"
-                aria-label="Escribe un mensaje"
+                placeholder="Escribí un mensaje…"
+                aria-label="Escribí un mensaje"
                 className="input"
                 style={{ flex: 1, resize: 'none', fontSize: 'var(--t-body)', minHeight: 42, maxHeight: 120, padding: '10px 14px', borderRadius: 21 }}
               />

@@ -101,7 +101,7 @@ export function NotasDelEquipo({ socioId, notas, rol, autoras, hoyISO, ella = 'e
           rows={2}
           value={texto}
           onChange={e => setTexto(e.target.value.slice(0, 4000))}
-          placeholder="Escribe una nota…"
+          placeholder="Escribí una nota…"
           aria-label={`Nueva nota sobre ${ella}`}
           className="w-full resize-none bg-transparent px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none [@media(pointer:fine)]:text-[13.5px]"
         />

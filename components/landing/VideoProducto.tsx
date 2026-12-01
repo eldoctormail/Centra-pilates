@@ -36,7 +36,7 @@ export function VideoProducto() {
       <div className="v5-prod-marco">
         <video controls preload="none" poster="/producto/tour-poster.jpg" width={ANCHO} height={ALTO} aria-label={ALT}>
           <source src="/producto/tour.mp4" type="video/mp4" />
-          Tu navegador no puede reproducir este vídeo. Puedes verlo directamente en{' '}
+          Tu navegador no puede reproducir este vídeo. Podés verlo directamente en{' '}
           <a href="/producto/tour.mp4">/producto/tour.mp4</a>.
         </video>
       </div>

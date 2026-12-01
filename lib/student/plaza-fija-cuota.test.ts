@@ -62,7 +62,7 @@ test('los textos llevan su día y su hora, en plural, y hablan de «clase fija»
   assert.equal(losDias(2), 'los martes');
   assert.equal(losDias(6), 'los sábados');
   assert.equal(losDias(0), 'los domingos');
-  assert.match(TEXTOS_PLAZA_FIJA.ofrecer(2, '10:00'), /¿Vienes los martes a las 10:00\?/);
+  assert.match(TEXTOS_PLAZA_FIJA.ofrecer(2, '10:00'), /¿Venís los martes a las 10:00\?/);
   assert.match(TEXTOS_PLAZA_FIJA.ofrecer(2, '10:00'), /Con una clase fija se te reserva sola cada semana/);
   assert.equal(TEXTOS_PLAZA_FIJA.autoTitulo, 'Clase fija', 'el interruptor se llama como lo llaman ellas y la pestaña «Fijas»');
   assert.match(TEXTOS_PLAZA_FIJA.noPuedoSolo(2), /Tu clase fija de los martes sigue activa/);

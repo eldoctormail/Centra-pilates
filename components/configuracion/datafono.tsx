@@ -132,7 +132,7 @@ export function DetalleDatafono({ d, onCambiar, onGuardado }: {
           </p>
           <p className="text-[13px] text-muted-foreground text-pretty">
             {sinConexion
-              ? (deSumup ? 'Comprueba que está encendido y con conexión (wifi o datos).' : 'Comprueba que está encendido y conectado al wifi del estudio.')
+              ? (deSumup ? 'Comprobá que está encendido y con conexión (wifi o datos).' : 'Comprobá que está encendido y conectado al wifi del estudio.')
               : lector?.modelo ?? (deSumup ? 'SumUp Solo' : 'Datáfono de Stripe')}
           </p>
           <button type="button" onClick={d.recargar} disabled={d.comprobando}
@@ -145,7 +145,7 @@ export function DetalleDatafono({ d, onCambiar, onGuardado }: {
 
       {lector && (
         <div>
-          <label htmlFor="datafono-nombre" className={labelCls}>Cómo lo llamas</label>
+          <label htmlFor="datafono-nombre" className={labelCls}>Cómo lo llamás</label>
           <div className="flex gap-2">
             <input id="datafono-nombre" value={nombre} onChange={(ev) => setNombre(ev.target.value)} maxLength={40} className={inputCls} />
             <button type="button" onClick={() => void guardarNombre()} disabled={!nombreCambiado || guardando} className={cn(btnPrimary, 'shrink-0')}>

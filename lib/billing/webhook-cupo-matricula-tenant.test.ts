@@ -71,7 +71,7 @@ test('⚠️ los dos eventos que liberan cupo le pasan el `event` (sin él no ha
   // `payment_intent.canceled` y `checkout.session.expired`.
   const llamadas = [...fuente.matchAll(/await liberarCupoMatriculaDelWebhook\(([^)]*)\)/g)];
   assert.equal(llamadas.length, 2,
-    'se esperaban exactamente 2 invocaciones (PI cancelado y sesión caducada); si aparece una tercera, revísala también');
+    'se esperaban exactamente 2 invocaciones (PI cancelado y sesión caducada); si aparece una tercera, revisala también');
   for (const l of llamadas) {
     assert.match(l[1], /\bevent\b/,
       'esta invocación no pasa el evento, así que la función no puede resolver la cuenta firmante');

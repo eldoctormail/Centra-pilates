@@ -25,9 +25,9 @@ const articulo: Articulo = {
     'nombres para estudio de barre',
   ],
   respuesta:
-    'Un buen nombre para un estudio de pilates es corto, se entiende a la primera por teléfono, no te encasilla si mañana das barre o abres otra sede y está libre como marca, como dominio .com.ar y en Instagram. Abajo tienes más de 100 ideas por estilos. Ninguna está comprobada: antes de enamorarte, búscala gratis en el buscador de marcas del INPI y en NIC Argentina.',
+    'Un buen nombre para un estudio de pilates es corto, se entiende a la primera por teléfono, no te encasilla si mañana das barre o abrís otra sede y está libre como marca, como dominio .com.ar y en Instagram. Abajo tenés más de 100 ideas por estilos. Ninguna está comprobada: antes de enamorarte, buscala gratis en el buscador de marcas del INPI y en NIC Argentina.',
   entradilla:
-    'El nombre de tu estudio de pilates es lo primero que dicen tus alumnas y lo que más cuesta cambiar después. Aquí tienes ideas de nombres para arrancar, cómo filtrarlas y cómo comprobar que nadie tiene ya el tuyo.',
+    'El nombre de tu estudio de pilates es lo primero que dicen tus alumnas y lo que más cuesta cambiar después. Acá tenés ideas de nombres para arrancar, cómo filtrarlas y cómo comprobar que nadie tiene ya el tuyo.',
   secciones: [
     {
       id: 'como-elegir-el-nombre',
@@ -36,7 +36,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Antes de mirar listas, ten claros los filtros. Un nombre bonito que nadie sabe escribir, que ya tiene otra empresa o que no puedes registrar te sale caro: cartel, web, redes y boca a boca, todo a rehacer.',
+            'Antes de mirar listas, ten claros los filtros. Un nombre bonito que nadie sabe escribir, que ya tiene otra empresa o que no podés registrar te sale caro: cartel, web, redes y boca a boca, todo a rehacer.',
         },
         {
           t: 'pasos',
@@ -44,12 +44,12 @@ const articulo: Articulo = {
             {
               titulo: 'Que se diga y se escriba igual',
               texto:
-                'Haz la prueba del teléfono: díselo a alguien y pídele que lo escriba. Si duda con una tilde, una h o una letra doble, lo escribirán mal al buscarte en Google o en Instagram.',
+                'Hacé la prueba del teléfono: díselo a alguien y pedile que lo escriba. Si duda con una tilde, una h o una letra doble, lo escribirán mal al buscarte en Google o en Instagram.',
             },
             {
               titulo: 'Que no te encasille',
               texto:
-                '«Reformer» en el nombre te ata a las máquinas, y el nombre de tu calle, al local. Si piensas dar barre o yoga, o abrir otra sede, elige algo que aguante el cambio.',
+                '«Reformer» en el nombre te ata a las máquinas, y el nombre de tu calle, al local. Si pensás dar barre o yoga, o abrir otra sede, elegí algo que aguante el cambio.',
             },
             {
               titulo: 'Que no sea solo una descripción',
@@ -57,19 +57,19 @@ const articulo: Articulo = {
                 'La Ley de Marcas (Ley 22.362) no considera marca a las palabras que son la designación habitual del servicio o que describen su naturaleza (artículo 2). «Pilates Palermo» se entiende, pero es difícil de proteger; suma una palabra propia, que será la que registres.',
             },
             {
-              titulo: 'Que no prometa lo que no eres',
+              titulo: 'Que no prometa lo que no sos',
               texto:
-                'Si no eres un centro de salud, evita «clínica», «kinesio» o «terapéutico»: la misma ley no deja registrar lo que puede inducir a error sobre la naturaleza del servicio (artículo 3).',
+                'Si no sos un centro de salud, evita «clínica», «kinesio» o «terapéutico»: la misma ley no deja registrar lo que puede inducir a error sobre la naturaleza del servicio (artículo 3).',
             },
             {
               titulo: 'Que funcione en Instagram y como dominio',
               texto:
-                'Tiene que estar libre como usuario de Instagram y como dominio .com.ar. Sin tildes ni ñ te ahorras errores al teclearlo y al dictarlo por teléfono.',
+                'Tiene que estar libre como usuario de Instagram y como dominio .com.ar. Sin tildes ni ñ te ahorrás errores al teclearlo y al dictarlo por teléfono.',
             },
             {
               titulo: 'Que se lea bien bajo un icono',
               texto:
-                'Con Centra, tus alumnas instalan la app de tu estudio en la pantalla de inicio del móvil, con tu nombre y tu icono. Un nombre corto se lee mejor ahí, en el cartel y en la web.',
+                'Con Centra, tus alumnas instalan la app de tu estudio en la pantalla de inicio del celular, con tu nombre y tu icono. Un nombre corto se lee mejor ahí, en el cartel y en la web.',
             },
           ],
         },
@@ -139,7 +139,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Una sola palabra se recuerda y se convierte en logotipo con facilidad, pero es la que más probabilidades tiene de estar ya cogida: compruébala la primera.',
+            'Una sola palabra se recuerda y se convierte en logotipo con facilidad, pero es la que más probabilidades tiene de estar ya tomada: comprobala la primera.',
         },
         {
           t: 'lista',
@@ -171,7 +171,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             'Pilatea',
-            'Estírate',
+            'Estirate',
             'Reformadas',
             'Vértebra a Vértebra',
             'Suelo Firme',
@@ -222,7 +222,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con tu nombre ganas cercanía, pero el estudio queda atado a ti: si algún día quieres venderlo o que otra instructora lleve el peso, cuesta más. Y si usas el nombre de tu barrio, recuerda que la procedencia geográfica sola no se puede registrar como marca.',
+            'Con tu nombre ganas cercanía, pero el estudio queda atado a vos: si algún día querés venderlo o que otra instructora lleve el peso, cuesta más. Y si usás el nombre de tu barrio, recuerda que la procedencia geográfica sola no se puede registrar como marca.',
         },
       ],
     },
@@ -233,7 +233,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un nombre en otro idioma puede sonar bien si se pronuncia y se escribe sin dudas en español. Si tienes que deletrearlo cada vez, descártalo.',
+            'Un nombre en otro idioma puede sonar bien si se pronuncia y se escribe sin dudas en español. Si tenés que deletrearlo cada vez, descartalo.',
         },
         {
           t: 'lista',
@@ -265,7 +265,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'El barre bebe del ballet, y su vocabulario da mucho juego. Evita parecerte a las cadenas de barre conocidas y comprueba cada idea como las demás:',
+            'El barre bebe del ballet, y su vocabulario da mucho juego. Evitá parecerte a las cadenas de barre conocidas y comprobá cada idea como las demás:',
         },
         {
           t: 'lista',
@@ -307,24 +307,24 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             {
-              titulo: 'Búscalo en el INPI',
+              titulo: 'Buscalo en el INPI',
               texto:
-                'El Instituto Nacional de la Propiedad Industrial (INPI) tiene en su web un buscador gratuito de marcas por denominación: escribe el nombre y marca «solo vigentes». Busca también variantes que suenen parecido, porque el buscador gratuito compara caracteres idénticos; el INPI ofrece además búsquedas fonéticas aranceladas. Mira en qué clase está registrado lo que te salga: según la clasificación de Niza, las clases de pilates van en la clase 41 y el pilates terapéutico, en la 44. Para marcas de otros países, está TMview.',
+                'El Instituto Nacional de la Propiedad Industrial (INPI) tiene en su web un buscador gratuito de marcas por denominación: escribí el nombre y marca «solo vigentes». Buscá también variantes que suenen parecido, porque el buscador gratuito compara caracteres idénticos; el INPI ofrece además búsquedas fonéticas aranceladas. Mirá en qué clase está registrado lo que te salga: según la clasificación de Niza, las clases de pilates van en la clase 41 y el pilates terapéutico, en la 44. Para marcas de otros países, está TMview.',
             },
             {
-              titulo: 'Si está libre, regístralo',
+              titulo: 'Si está libre, registralo',
               texto:
-                'En Argentina, la propiedad de una marca se obtiene con el registro (artículo 4 de la Ley 22.362), no por usarla antes, y el registro dura diez años renovables (artículo 5). Desde el 1 de abril de 2026 los aranceles del INPI se fijan en UMAPI: pedir una marca nueva cuesta 100 UMAPI, que en abril equivalían a $36.000. La UMAPI se actualiza cada mes con la inflación, así que mira el valor del día en la web del INPI antes de pagar. Si lo haces con un agente de propiedad industrial, a eso se suman sus honorarios.',
+                'En Argentina, la propiedad de una marca se obtiene con el registro (artículo 4 de la Ley 22.362), no por usarla antes, y el registro dura diez años renovables (artículo 5). Desde el 1 de abril de 2026 los aranceles del INPI se fijan en UMAPI: pedir una marca nueva cuesta 100 UMAPI, que en abril equivalían a $36.000. La UMAPI se actualiza cada mes con la inflación, así que mira el valor del día en la web del INPI antes de pagar. Si lo hacés con un agente de propiedad industrial, a eso se suman sus honorarios.',
             },
             {
               titulo: 'Si vas a armar una sociedad, reserva el nombre',
               texto:
-                'Para constituir una sociedad, el nombre (la denominación social) se reserva en el registro de comercio de tu provincia: en la Ciudad de Buenos Aires, la Inspección General de Justicia. Y ojo: la denominación social no protege tu marca, son registros distintos. Si eres monotributista y trabajas a tu nombre, no hace falta.',
+                'Para constituir una sociedad, el nombre (la denominación social) se reserva en el registro de comercio de tu provincia: en la Ciudad de Buenos Aires, la Inspección General de Justicia. Y ojo: la denominación social no protege tu marca, son registros distintos. Si sos monotributista y trabajás a tu nombre, no hace falta.',
             },
             {
-              titulo: 'Comprueba el dominio .com.ar y el usuario de Instagram',
+              titulo: 'Comprobá el dominio .com.ar y el usuario de Instagram',
               texto:
-                'Busca el dominio en [NIC Argentina](https://nic.ar), donde se registran los .ar: se hace con tu CUIT y clave fiscal desde Trámites a Distancia, y se renueva cada año. En Instagram, busca el nombre: cada usuario es único y solo puedes tomarlo si está disponible. Si tienes que sumar números o signos para que esté libre, piensa si se entiende al decirlo en voz alta.',
+                'Buscá el dominio en [NIC Argentina](https://nic.ar), donde se registran los .ar: se hace con tu CUIT y clave fiscal desde Trámites a Distancia, y se renueva cada año. En Instagram, busca el nombre: cada usuario es único y solo podés tomarlo si está disponible. Si tenés que sumar números o signos para que esté libre, piensa si se entiende al decirlo en voz alta.',
             },
           ],
         },
@@ -335,7 +335,7 @@ const articulo: Articulo = {
         },
         {
           t: 'llamada',
-          texto: 'Con el nombre elegido, tus alumnas reservan desde el móvil e instalan la app de tu estudio con tu nombre y tu icono.',
+          texto: 'Con el nombre elegido, tus alumnas reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono.',
         },
       ],
     },
@@ -343,15 +343,15 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Cómo elijo el nombre para mi estudio de pilates?',
-      a: 'Que sea corto, que se escriba como se dice, que no te ate a una sola disciplina ni a una calle, que no sea solo una descripción y que esté libre como marca, dominio .com.ar y usuario de Instagram. Haz una lista corta y compruébala antes de diseñar nada.',
+      a: 'Que sea corto, que se escriba como se dice, que no te ate a una sola disciplina ni a una calle, que no sea solo una descripción y que esté libre como marca, dominio .com.ar y usuario de Instagram. Hacé una lista corta y comprobala antes de diseñar nada.',
     },
     {
       q: '¿Puedo usar la palabra «pilates» en el nombre?',
-      a: 'Sí, pero no como único elemento. «Pilates» describe el servicio, y la Ley de Marcas no considera marca a lo que solo describe el servicio. Acompáñala de una palabra propia, que será la que protejas.',
+      a: 'Sí, pero no como único elemento. «Pilates» describe el servicio, y la Ley de Marcas no considera marca a lo que solo describe el servicio. Acompañala de una palabra propia, que será la que protejas.',
     },
     {
       q: '¿Cómo sé si el nombre de mi estudio ya está registrado?',
-      a: 'Búscalo gratis en el buscador de marcas del INPI, marcando solo las vigentes, y en TMview para marcas de otros países. Comprueba también el dominio en NIC Argentina y el usuario en Instagram.',
+      a: 'Buscalo gratis en el buscador de marcas del INPI, marcando solo las vigentes, y en TMview para marcas de otros países. Comprobá también el dominio en NIC Argentina y el usuario en Instagram.',
     },
     {
       q: '¿Cuánto cuesta registrar el nombre de un estudio de pilates?',
@@ -359,11 +359,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Hace falta registrar el nombre si soy monotributista?',
-      a: 'No es obligatorio para abrir, pero sin registro no tienes la propiedad de la marca y otra persona podría registrarla antes. La reserva de denominación solo hace falta si armas una sociedad.',
+      a: 'No es obligatorio para abrir, pero sin registro no tenés la propiedad de la marca y otra persona podría registrarla antes. La reserva de denominación solo hace falta si armas una sociedad.',
     },
     {
       q: '¿Qué nombre le pongo a un estudio de barre?',
-      a: 'El vocabulario del ballet da mucho juego: Plié, Relevé, Media Punta, Port de Bras o Barra Libre. Evita parecerte a cadenas de barre conocidas y comprueba siempre que el nombre está libre.',
+      a: 'El vocabulario del ballet da mucho juego: Plié, Relevé, Media Punta, Port de Bras o Barra Libre. Evitá parecerte a cadenas de barre conocidas y comprobá siempre que el nombre está libre.',
     },
   ],
   fuentes: [
@@ -383,7 +383,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Con el nombre elegido, abre tu estudio en Centra',
     texto:
-      'Tus alumnas reservan desde el móvil e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+      'Tus alumnas reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Antes de publicar, pasar las ideas por el buscador de marcas del INPI para descartar coincidencias con marcas conocidas del sector en Argentina.',

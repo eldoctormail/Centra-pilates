@@ -117,29 +117,29 @@ const estadoHoja = (page: Page) => page.evaluate(() => (window as unknown as { _
 test('volver del enlace mágico (?acceso=1): la hoja no se cierra sola', async ({ page }) => {
   // Mismo escenario que el test C de reservar-p6-callejones-y-doble-alta.spec.ts
   // —el que se quedó colgado en CI—: walk-in ya autenticada, sin ficha.
-  await montar(page, '¿Cómo te llamas?', 'walkin');
+  await montar(page, '¿Cómo te llamás?', 'walkin');
   await page.goto(`/reservar/${SLUG}?tab=clases&acceso=1`);
 
-  await expect(page.getByRole('heading', { name: '¿Cómo te llamas?' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: '¿Cómo te llamás?' })).toBeVisible({ timeout: 60_000 });
   // Sin esto el test podría pasar sin haber probado nada: el reloj tiene que
   // haberse disparado de verdad en el hueco.
   await expect.poll(async () => (await estadoHoja(page)).relojDisparado).toBe(true);
   await page.waitForTimeout(1_000);
 
-  await expect(page.getByRole('heading', { name: '¿Cómo te llamas?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '¿Cómo te llamás?' })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('paso')).toBe('registro');
   expect((await estadoHoja(page)).cierres, 'la hoja se cerró sola (aunque luego se reabriera)').toBe(0);
 });
 
 test('`?sesion=…&directo=1` (redirect del widget): el flujo de acceso no se cierra solo', async ({ page }) => {
-  await montar(page, 'Entra para reservar', 'invitada');
+  await montar(page, 'Entrá para reservar', 'invitada');
   await page.goto(`/reservar/${SLUG}?tab=clases&sesion=ses-r&directo=1`);
 
-  await expect(page.getByRole('heading', { name: 'Entra para reservar' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Entrá para reservar' })).toBeVisible({ timeout: 60_000 });
   await expect.poll(async () => (await estadoHoja(page)).relojDisparado).toBe(true);
   await page.waitForTimeout(1_000);
 
-  await expect(page.getByRole('heading', { name: 'Entra para reservar' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Entrá para reservar' })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('paso')).toBe('login');
   expect((await estadoHoja(page)).cierres, 'la hoja se cerró sola (aunque luego se reabriera)').toBe(0);
 });

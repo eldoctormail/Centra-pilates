@@ -127,7 +127,7 @@ export function cabeceraCookieBorrada(nombre: string, opciones: { segura: boolea
  */
 export function nombreDispositivo(userAgent: string | null | undefined, tactil = false): string {
   const ua = userAgent ?? '';
-  let sistema = 'Ordenador';
+  let sistema = 'Computadora';
   if (/iPad/.test(ua) || (/Macintosh/.test(ua) && tactil)) sistema = 'iPad';
   else if (/iPhone|iPod/.test(ua)) sistema = 'iPhone';
   else if (/Android/.test(ua)) sistema = /Mobile/.test(ua) ? 'Móvil Android' : 'Tablet Android';

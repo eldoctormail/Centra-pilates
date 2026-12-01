@@ -22,7 +22,7 @@ export default async function VerificarCertificadoPage({ params }: { params: Pro
         texto={
           certificado
             ? 'Este certificado ha sido revocado y ya no es válido.'
-            : 'No encontramos ningún certificado con ese número. Comprueba el enlace o el código QR.'
+            : 'No encontramos ningún certificado con ese número. Comprobá el enlace o el código QR.'
         }
       />
     );

@@ -155,7 +155,7 @@ test('el aviso de las 72 h sin reservas manda a compartir la app', () => {
   const i = catalogo.indexOf('EMBUDO_SIN_PRIMERA_RESERVA}#PROPIETARIO');
   assert.ok(i > 0);
   const entrada = catalogo.slice(i, i + 900);
-  assert.match(entrada, /Comparte el enlace de la app de tus clientes/);
+  assert.match(entrada, /Compartí el enlace de la app de tus clientes/);
   assert.doesNotMatch(entrada, /página de reservas/);
 });
 
@@ -197,7 +197,7 @@ test('ninguna pantalla que da el enlace para los clientes da la página de reser
   }
 });
 
-test('«Comparte el enlace de tu app» y «¡Listo!» comparten la app y su QR', () => {
+test('«Compartí el enlace de tu app» y «¡Listo!» comparten la app y su QR', () => {
   for (const f of ['components/guia/compartir-enlace.tsx', 'components/onboarding/listo-para-reservar.tsx', 'components/onboarding/estudio-listo.tsx']) {
     const codigo = sinComentarios(leer(f));
     assert.match(codigo, /rutaApp\(/, f);
@@ -205,7 +205,7 @@ test('«Comparte el enlace de tu app» y «¡Listo!» comparten la app y su QR',
   }
 });
 
-test('«¡Listo!» enseña la app REAL en el móvil (el marco de solo mirar), no la página de reservas en un iframe', () => {
+test('«¡Listo!» enseña la app REAL en el celular (el marco de solo mirar), no la página de reservas en un iframe', () => {
   const codigo = sinComentarios(leer('components/onboarding/listo-para-reservar.tsx'));
   assert.match(codigo, /<AppEnVivo/);
   assert.doesNotMatch(codigo, /<iframe/);
@@ -229,7 +229,7 @@ test('Configuración › Dirección y enlaces: la app va primero y la página de
 
 // ── Lo que se calcula: el paso «Abre las reservas», los borradores ───────────
 
-test('el paso «Abre las reservas» del checklist lleva a la app', () => {
+test('el paso «Abrí las reservas» del checklist lleva a la app', () => {
   const pasos = calcularPasosOnboarding({
     nif: 'B12345678', stripeAccountId: null, slug: 'estudio-alba', numInstructores: 1, numTiposClase: 1, numSesiones: 1, numSocios: 1,
   } as Parameters<typeof calcularPasosOnboarding>[0]);
@@ -246,6 +246,6 @@ test('los borradores de la apertura y «Dirección» llevan a la app', () => {
 test('la guía y la visita guiada hablan de «la app de tus clientes» como enlace, no de «tu enlace de reservas»', () => {
   for (const f of ['lib/guia/primeros-pasos.ts', 'lib/guia/curriculo.ts', 'lib/tour/capitulos.ts', 'lib/alta/bienvenida-nueva.ts', 'lib/onboarding.ts']) {
     const codigo = sinComentarios(leer(f));
-    assert.doesNotMatch(codigo, /(?:tu|el) enlace de reservas|Comparte tu enlace de reservas|Ver mi página de reservas/i, `${f}: «enlace de reservas» como el enlace a repartir`);
+    assert.doesNotMatch(codigo, /(?:tu|el) enlace de reservas|Compartí tu enlace de reservas|Ver mi página de reservas/i, `${f}: «enlace de reservas» como el enlace a repartir`);
   }
 });

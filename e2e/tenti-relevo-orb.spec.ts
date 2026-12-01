@@ -135,7 +135,7 @@ test.describe('Automatizaciones, sin Tenti: la baldosa del Zap de siempre', () =
     // Lo que cuenta son las automatizaciones que esperan tu visto bueno, no
     // «nada pendiente» en general (ese era el texto, y no era verdad).
     await expect(page.getByText(/^Ninguna automatización espera tu visto bueno\./)).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText(/Hoy no tienes nada pendiente/)).toHaveCount(0);
+    await expect(page.getByText(/Hoy no tenés nada pendiente/)).toHaveCount(0);
     await expect(briefing(page).locator('svg.lucide-zap')).toHaveCount(1);
     await expect(briefing(page).getByText('Sistema autónomo')).toBeVisible();
 
@@ -166,7 +166,7 @@ test.describe('Automatizaciones, sin Tenti: la baldosa del Zap de siempre', () =
 test('Importar clientes: el enlace a la migración automática lleva a Tenti, y ningún ✨', async ({ page }) => {
   await montar(page);
   await ir(page, 'clientas/importar');
-  const enlace = page.getByRole('link', { name: /Vienes de otro software/ });
+  const enlace = page.getByRole('link', { name: /Venís de otro software/ });
   await expect(enlace).toBeVisible({ timeout: 60_000 });
   await expect(enlace).toHaveAttribute('href', '/migracion');
   await expect(enlace.locator('[data-tenti-icono]')).toHaveCount(1);

@@ -164,7 +164,7 @@ async function dependenciasExternas(
     return {
       bloquea: true,
       motivo: `No se ha podido comprobar si hay datos posteriores que dependan de ${ETIQUETA[entidad]}. `
-        + 'No se ha borrado nada para no arriesgarnos a perder información. Inténtalo de nuevo o contacta con soporte.',
+        + 'No se ha borrado nada para no arriesgarnos a perder información. Intentalo de nuevo o contactá con soporte.',
     };
   }
   const filas = (data ?? []) as { tabla_hija: string; filas: number }[];
@@ -180,7 +180,7 @@ async function dependenciasExternas(
       + `${total === 1 ? 'registro creado' : 'registros creados'} después de migrar `
       + `(${nombres.slice(0, 4).join(', ')}${nombres.length > 4 ? '…' : ''}), `
       + 'y borrarlas se los llevaría por delante. '
-      + 'No se ha borrado nada. Contacta con soporte si aun así quieres deshacer la migración.',
+      + 'No se ha borrado nada. Contactá con soporte si aun así querés deshacer la migración.',
   };
 }
 
@@ -227,7 +227,7 @@ export async function deshacerBatch(
           .in('id', lista.slice(i, i + 500)).eq('studio_id', studioId)
           .or('email.not.is.null,auth_user_id.not.is.null,rol.neq.INSTRUCTOR');
         // Falla CERRADO, como el preflight: sin saberlo, no se borra nada.
-        if (error) return { ok: false, borrados, error: 'No se ha podido comprobar qué instructoras ya has completado. No se han borrado las instructoras; inténtalo de nuevo.' };
+        if (error) return { ok: false, borrados, error: 'No se ha podido comprobar qué instructoras ya completaste. No se han borrado las instructoras; intentalo de nuevo.' };
         for (const f of data ?? []) protegidas.add((f as { id: string }).id);
       }
       if (protegidas.size > 0) {
@@ -257,8 +257,8 @@ export async function deshacerBatch(
           ok: false,
           borrados,
           error: esFk
-            ? `No se puede deshacer del todo: hay datos nuevos (posteriores a la migración) que dependen de ${entidad.replace('_', ' ')} importados. Borra primero esos datos o contacta con soporte.`
-            : `Fallo al borrar ${entidad.replace('_', ' ')}: inténtalo de nuevo.`,
+            ? `No se puede deshacer del todo: hay datos nuevos (posteriores a la migración) que dependen de ${entidad.replace('_', ' ')} importados. Borrá primero esos datos o contactá con soporte.`
+            : `Fallo al borrar ${entidad.replace('_', ' ')}: intentalo de nuevo.`,
         };
       }
       total += (data ?? []).length;

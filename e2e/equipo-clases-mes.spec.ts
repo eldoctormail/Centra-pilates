@@ -94,7 +94,7 @@ test.describe('Clases del mes en Tiempo trabajado', () => {
     await expect(t.getByTestId('historial-clase')).toContainText('La empezó por Marta Ruiz');
   });
 
-  test('dar por dadas las sin confirmar: pide motivo, envía las dos y el aviso se va', async ({ page }) => {
+  test('dar por dadas las sin confirmar: pedí motivo, enviá las dos y el aviso se va', async ({ page }) => {
     const { patches } = await abrir(page);
     const t = tarjeta(page);
     page.once('dialog', (d) => void d.accept('Las dio, lo he visto'));
@@ -117,7 +117,7 @@ test.describe('Clases del mes en Tiempo trabajado', () => {
     await fila.getByLabel('Hora a la que empezó').fill('18:20');
     await fila.getByLabel('Hora a la que terminó').fill('19:00');
     await fila.getByRole('button', { name: 'Guardar corrección' }).click();
-    await expect(page.getByText('Indica el motivo del cambio')).toBeVisible();
+    await expect(page.getByText('Indicá el motivo del cambio')).toBeVisible();
     expect(patches).toHaveLength(0);
     await fila.getByPlaceholder('Ej.: la dio, se le olvidó empezarla').fill('Empezó tarde por un cliente');
     await fila.getByRole('button', { name: 'Guardar corrección' }).click();
@@ -171,7 +171,7 @@ test.describe('Clases del mes en Tiempo trabajado', () => {
     expect(lineas).toContain('Marta Ruiz;2026-09-26;Mat Pilates;18:00-18:55;Sin confirmar;;;;');
   });
 
-  test('en el móvil, con las clases abiertas y corrigiendo, no se sale de lado', async ({ page }) => {
+  test('en el celular, con las clases abiertas y corrigiendo, no se sale de lado', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await abrir(page);
     const t = tarjeta(page);
@@ -248,7 +248,7 @@ test.describe('Control horario explicado desde el minuto 1', () => {
     await page.route((u) => u.pathname === '/api/equipo/tarifas', (r) => json(r, { items: [] }));
     await ir(page, 'equipo');
     const aviso = page.getByTestId('aviso-control-horario');
-    await expect(aviso).toContainText('Control horario: dinos cómo trabaja cada instructora', { timeout: 30_000 });
+    await expect(aviso).toContainText('Control horario: decinos cómo trabaja cada instructora', { timeout: 30_000 });
     await expect(page.getByTestId('aviso-control-horario-faltan')).toHaveText('Falta decirlo de una instructora: Marta Ruiz.');
     await expect(aviso.getByRole('link', { name: 'Elegir contratada o autónoma' })).toHaveAttribute('href', '/equipo/liquidaciones');
     await expect(aviso.getByRole('link', { name: 'Cómo funciona' })).toHaveAttribute('href', '/ayuda/instructores/control-horario');
@@ -278,7 +278,7 @@ test.describe('Control horario explicado desde el minuto 1', () => {
     await abrirLiquidaciones(page, { ...LIQ, clasesSinConfirmar: 0 });
     await page.route((u) => u.pathname === '/api/equipo/tarifas', (r) =>
       r.request().method() === 'PATCH' ? json(r, { ok: true }) : json(r, { items: [] }));
-    await expect(page.getByTestId('aviso-control-horario')).toContainText('Elige la relación en su tarjeta', { timeout: 30_000 });
+    await expect(page.getByTestId('aviso-control-horario')).toContainText('Elegí la relación en su tarjeta', { timeout: 30_000 });
     await page.getByLabel('Relación de Marta Ruiz con el estudio').selectOption('CONTRATADA');
     await expect(page.getByTestId('aviso-control-horario')).toHaveCount(0);
   });

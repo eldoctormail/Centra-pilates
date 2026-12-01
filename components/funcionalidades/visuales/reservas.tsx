@@ -53,7 +53,7 @@ export function CicloDeReserva() {
   return (
     <PanelOscuro titulo="Una reserva, de principio a fin">
       <PasoVertical tono="oscuro" indice="1" titulo="Elige su clase">
-        Desde el enlace del estudio, en el móvil. Sin instalar nada.
+        Desde el enlace del estudio, en el celular. Sin instalar nada.
       </PasoVertical>
       <PasoVertical tono="oscuro" indice="2" titulo="Se comprueban las reglas">
         ¿Tiene bono? ¿Queda plaza? ¿Está dentro de la antelación permitida?
@@ -81,12 +81,12 @@ export function CicloDeLaOferta() {
           Queda un hueco en una clase que estaba llena.
         </PasoVertical>
         <PasoVertical indice="2" titulo="Se busca a la primera de la lista" color="#3E6B52">
-          Por orden de apuntada. No es una rifa.
+          Por orden de anotada. No es una rifa.
         </PasoVertical>
         <PasoVertical indice="3" titulo="Se le abre una oferta con plazo" color="#C79A2E">
-          Recibe el aviso en el móvil con el tiempo que tiene para aceptar. Su sitio en la cola no se toca todavía.
+          Recibe el aviso en el celular con el tiempo que tiene para aceptar. Su sitio en la cola no se toca todavía.
         </PasoVertical>
-        <PasoVertical indice="4a" titulo="Acepta → plaza confirmada" color="#4E9E7F">
+        <PasoVertical indice="4a" titulo="Aceptá → plaza confirmada" color="#4E9E7F">
           Se le descuenta el bono en ese momento, no antes.
         </PasoVertical>
         <PasoVertical indice="4b" titulo="No responde → pierde el sitio" color="#62736A" ultimo>
@@ -110,7 +110,7 @@ export function EsperaSinPlazo() {
         <div style={{ background: 'rgba(217,194,158,.1)', border: '1px solid rgba(217,194,158,.22)', borderRadius: 12, padding: '15px 16px' }}>
           <div style={{ fontWeight: 600, fontSize: 11.5, color: '#BFDCCB', marginBottom: 8 }}>Con plazo</div>
           <div style={{ fontSize: 14.5, fontWeight: 700, color: '#fff', marginBottom: 5 }}>Oferta con tiempo para aceptar</div>
-          <div style={{ fontSize: 13, lineHeight: 1.5, color: 'rgba(255,255,255,.65)' }}>Evita meter a alguien en una clase de dentro de una hora sin que se haya enterado — y que después no aparezca.</div>
+          <div style={{ fontSize: 13, lineHeight: 1.5, color: 'rgba(255,255,255,.65)' }}>Evitá meter a alguien en una clase de dentro de una hora sin que se haya enterado — y que después no aparezca.</div>
         </div>
       </div>
     </PanelOscuro>

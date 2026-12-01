@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
 
   if (!guardado && !puedeEnviar) {
     return NextResponse.json(
-      { error: `No se ha podido registrar tu solicitud. Escríbenos a ${LEGAL.email}.` },
+      { error: `No se ha podido registrar tu solicitud. Escribinos a ${LEGAL.email}.` },
       { status: 503 },
     );
   }

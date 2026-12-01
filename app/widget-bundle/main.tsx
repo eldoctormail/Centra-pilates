@@ -374,7 +374,7 @@ function WidgetApp({ slug, tema = TEMA, config = CONFIG_WIDGET_POR_DEFECTO, filt
     <div style={envoltorio as CSSProperties | undefined}>
       {avisoPago === 'retorno' && (
         <div style={{ marginBottom: 12, padding: '10px 14px', borderRadius: 12, background: 'var(--portal-velo-suave)', fontSize: 12.5, color: t.ink, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-          <span>Si has confirmado el pago con tu banco, en unos segundos verás el plan activo en Mi cuenta.</span>
+          <span>Si confirmaste el pago con tu banco, en unos segundos verás el plan activo en Mi cuenta.</span>
           <button type="button" onClick={() => setAvisoPago(null)} aria-label="Cerrar aviso" style={{ background: 'none', border: 'none', color: t.muted, cursor: 'pointer', fontSize: 16, lineHeight: 1 }}>×</button>
         </div>
       )}
@@ -434,7 +434,7 @@ function WidgetApp({ slug, tema = TEMA, config = CONFIG_WIDGET_POR_DEFECTO, filt
           )}
           {checkoutEstado === 'error' && (
             <p style={{ textAlign: 'center', fontSize: 12.5, color: t.muted, padding: '24px 0' }}>
-              No hemos podido cargar la compra online. Comprueba tu conexión e inténtalo de nuevo.
+              No hemos podido cargar la compra online. Comprobá tu conexión e intentalo de nuevo.
             </p>
           )}
         </HojaCuentaWidget>
@@ -466,7 +466,7 @@ function WidgetApp({ slug, tema = TEMA, config = CONFIG_WIDGET_POR_DEFECTO, filt
         onAntesDeAbrir={irAPaginaDeTentare}
         onCancelar={onCancelar}
         onAceptarOferta={onAceptarOferta}
-        vacio={{ titulo: 'No hay clases disponibles', cuerpo: 'Vuelve a mirar más tarde.' }}
+        vacio={{ titulo: 'No hay clases disponibles', cuerpo: 'Volvé a mirar más tarde.' }}
         // Fase 4 del rediseño, formato 06: rejilla de 7 columnas en neutros
         // fijos (ver comentario de `estiloDias` en reserva-calendario.tsx) en
         // vez de tira+un-día. `data-diseno="completo"` (config-widget.ts)

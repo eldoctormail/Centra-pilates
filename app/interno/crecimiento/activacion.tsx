@@ -142,7 +142,7 @@ export function ActivacionEstudiosNuevos() {
       {c.estado === 'error' && (
         <p role="alert" className="rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 text-[13px] text-foreground">
           <strong className="font-semibold">Faltan datos, no son ceros.</strong>{' '}
-          No se ha podido leer el embudo del alta: aquí no hay ninguna cifra en la que fiarse.
+          No se ha podido leer el embudo del alta: acá no hay ninguna cifra en la que fiarse.
         </p>
       )}
 
@@ -187,7 +187,7 @@ function ContenidoActivacion({ r }: { r: ResumenActivacion }) {
         <div className="mt-3 flex flex-col gap-2" data-testid="embudo-alta">
           {r.embudo.altas.map(p => <PasoDelEmbudo key={p.id} p={p} />)}
           <p className="mt-1.5 border-t border-dashed border-border pt-2.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-            Desde aquí, {r.embudo.nEstudios === 1 ? 'el estudio' : `los ${r.embudo.nEstudios} estudios`} (sin demos ni sedes de cadena)
+            Desde acá, {r.embudo.nEstudios === 1 ? 'el estudio' : `los ${r.embudo.nEstudios} estudios`} (sin demos ni sedes de cadena)
           </p>
           {r.embudo.estudios.map(p => <PasoDelEmbudo key={p.id} p={p} />)}
         </div>

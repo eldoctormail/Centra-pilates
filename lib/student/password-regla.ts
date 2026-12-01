@@ -14,7 +14,7 @@ export interface MotivoPassword {
 /** El motivo por el que no vale, o `null` si vale. */
 export function motivoPasswordInvalida(nueva: string, repetida: string, actual: string): MotivoPassword | null {
   if (nueva.length < MINIMO_PASSWORD) {
-    return { campo: 'nueva', texto: `Usa al menos ${MINIMO_PASSWORD} caracteres.` };
+    return { campo: 'nueva', texto: `Usá al menos ${MINIMO_PASSWORD} caracteres.` };
   }
   if (nueva !== repetida) {
     return { campo: 'repetida', texto: 'Las dos no coinciden.' };

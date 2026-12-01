@@ -21,18 +21,18 @@ const FAQ = [
   {
     q: '¿Cómo pagan mis alumnas al reservar?',
     a: ES
-      ? 'Con tarjeta a través de tu cuenta de Stripe. Si a una alumna le falta bono, lo compra en la propia página y reserva sin salir; Bizum también vale para bonos y pagos sueltos. Las cuotas mensuales se cobran con la tarjeta guardada o por domiciliación, con la remesa SEPA que presentas en tu banco, y el efectivo se registra como cobro de mostrador.'
+      ? 'Con tarjeta a través de tu cuenta de Stripe. Si a una alumna le falta bono, lo compra en la propia página y reserva sin salir; Bizum también vale para bonos y pagos sueltos. Las cuotas mensuales se cobran con la tarjeta guardada o por domiciliación, con la remesa SEPA que presentás en tu banco, y el efectivo se registra como cobro de mostrador.'
       : 'Online, a través de tu cuenta de Mercado Pago. Si a una alumna le falta bono, lo compra en la propia página y reserva sin salir. Las cuotas mensuales se renuevan desde la app de la alumna, y el efectivo, el posnet o la transferencia se registran como cobro de mostrador.',
   },
   {
     q: '¿Cuánto cuesta un software de reservas y pagos para un estudio de Pilates?',
     a: ES
-      ? 'Centra es gratis hasta 150 reservas al mes, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no añade comisión sobre lo que cobras: solo pagas la de Stripe por procesar cada pago con tarjeta. Los planes y límites exactos están en la página de precios.'
-      : 'Centra es gratis hasta 150 reservas al mes, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no añade comisión sobre lo que cobras: solo pagas la de Mercado Pago por procesar cada pago online. Los planes y límites exactos están en la página de precios.',
+      ? 'Centra es gratis hasta 150 reservas al mes, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no agrega comisión sobre lo que cobrás: solo pagás la de Stripe por procesar cada pago con tarjeta. Los planes y límites exactos están en la página de precios.'
+      : 'Centra es gratis hasta 150 reservas al mes, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no agrega comisión sobre lo que cobrás: solo pagás la de Mercado Pago por procesar cada pago online. Los planes y límites exactos están en la página de precios.',
   },
   {
     q: '¿Mis alumnas tienen que instalarse una app?',
-    a: 'No. Reservan desde el navegador del móvil con el enlace de tu estudio. Si quieren, pueden añadirlo a su pantalla de inicio y se comporta como una app, con notificaciones incluidas — pero no es un requisito para reservar.',
+    a: 'No. Reservan desde el navegador del celular con el enlace de tu estudio. Si quieren, pueden agregarlo a su pantalla de inicio y se comporta como una app, con notificaciones incluidas — pero no es un requisito para reservar.',
   },
   {
     q: '¿Puedo poner reglas distintas para el reformer y para el mat?',
@@ -40,15 +40,15 @@ const FAQ = [
   },
   {
     q: '¿Se puede reservar sin bono?',
-    a: 'Depende de cómo lo configures. Puedes exigir bono o plan activo en general y dejar una excepción para la clase de prueba, o al revés. La regla se aplica al reservar, no al llegar a la sala.',
+    a: 'Depende de cómo lo configures. Podés exigir bono o plan activo en general y dejar una excepción para la clase de prueba, o al revés. La regla se aplica al reservar, no al llegar a la sala.',
   },
   {
     q: '¿Qué pasa si dos alumnas reservan la última plaza a la vez?',
-    a: 'Entra una sola. La comprobación de aforo y la ocupación de la plaza se hacen en la misma operación en base de datos, con bloqueo, así que no hay ventana entre comprobar y reservar. La segunda ve que ya no hay hueco.',
+    a: 'Entrá una sola. La comprobación de aforo y la ocupación de la plaza se hacen en la misma operación en base de datos, con bloqueo, así que no hay ventana entre comprobar y reservar. La segunda ve que ya no hay hueco.',
   },
   {
     q: '¿Puedo revisar las reservas antes de aceptarlas?',
-    a: 'Sí, activando la aprobación manual. La reserva entra pendiente y no ocupa plaza ni consume bono hasta que la apruebas; al aprobarla se vuelve a comprobar el aforo en ese momento, porque puede haber cambiado.',
+    a: 'Sí, activando la aprobación manual. La reserva entra pendiente y no ocupa plaza ni consume bono hasta que la aprobás; al aprobarla se vuelve a comprobar el aforo en ese momento, porque puede haber cambiado.',
   },
 ];
 
@@ -58,7 +58,7 @@ export default function ReservasPage() {
       path={PATH}
       busqueda="Software de reservas y pagos para estudios de Pilates"
       h1={<>Reservan solas, a las siete de la mañana.</>}
-      intro={<>Tus alumnas reservan y cancelan desde el móvil sin escribirte. Y las reglas de tu estudio —qué se puede reservar, cuándo y con qué— se aplican solas, clase por clase.</>}
+      intro={<>Tus alumnas reservan y cancelan desde el celular sin escribirte. Y las reglas de tu estudio —qué se puede reservar, cuándo y con qué— se aplican solas, clase por clase.</>}
       chips={['Sin instalar nada', 'Reglas por tipo de clase', 'Aforo a prueba de carreras']}
       pieza={{ descripcion: 'Reservar en la app de una alumna, en un iPhone: las clases de mañana con su hora, su sala, su instructora y las plazas que quedan.', contenido: <AppAlumna captura="reservar" />, movil: true }}
     >
@@ -86,8 +86,8 @@ export default function ReservasPage() {
         </p>
         <ReglasQueSeHeredan />
         <p>
-          Siete reglas, dos niveles. Configuras el estudio una vez y escribes solo las excepciones. Que el valor vacío
-          signifique «hereda» y no «desactivado» es importante: sin esa distinción, cada vez que cambias la política general
+          Siete reglas, dos niveles. Configurás el estudio una vez y escribís solo las excepciones. Que el valor vacío
+          signifique «hereda» y no «desactivado» es importante: sin esa distinción, cada vez que cambiás la política general
           tendrías que repasar todos los tipos de clase.
         </p>
       </Seccion>
@@ -96,7 +96,7 @@ export default function ReservasPage() {
         <Rejilla
           columnas={2}
           items={[
-            { titulo: 'Lista, semana o día', body: 'Tres vistas de la misma agenda. En el móvil casi todo el mundo usa la de semana.' },
+            { titulo: 'Lista, semana o día', body: 'Tres vistas de la misma agenda. En el celular casi todo el mundo usa la de semana.' },
             { titulo: 'Filtros que se usan', body: 'Por tipo de clase e instructora.' },
             { titulo: 'Tu marca, no la nuestra', body: 'Colores, tipografía, logo y hasta el icono del navegador son de tu estudio.' },
             { titulo: 'Compra si le falta bono', body: 'Si no tiene sesiones, puede comprar ahí mismo y reservar sin salir.' },
@@ -117,13 +117,13 @@ export default function ReservasPage() {
       <Seccion id="pagos" titulo="Reservar y pagar en el mismo paso">
         <Entradilla>
           Un software de reservas y pagos deja que la alumna vea el horario, reserve plaza y pague —con bono, clase suelta
-          o cuota— sin pasar por WhatsApp, y que tú veas quién ha reservado, cuántas plazas quedan y qué se ha cobrado.
+          o cuota— sin pasar por WhatsApp, y que vos veas quién ha reservado, cuántas plazas quedan y qué se ha cobrado.
         </Entradilla>
         <p>
           En Centra la reserva comprueba el aforo y las reglas de la clase en la misma operación.{' '}
           {ES
-            ? 'El cobro con tarjeta va a través de tu cuenta de Stripe, de modo que el dinero va de tu alumna a tu cuenta y Centra no añade comisión; lo único aparte es la de Stripe. Si cobras por domiciliación, Centra te prepara la remesa SEPA para tu banco. Las facturas se emiten automáticamente, con numeración legal.'
-            : 'El cobro online va a través de tu cuenta de Mercado Pago, de modo que el dinero va de tu alumna a tu cuenta y Centra no añade comisión; lo único aparte es la de Mercado Pago. Desde cada cobro emites la factura electrónica de ARCA.'}{' '}
+            ? 'El cobro con tarjeta va a través de tu cuenta de Stripe, de modo que el dinero va de tu alumna a tu cuenta y Centra no agrega comisión; lo único aparte es la de Stripe. Si cobrás por domiciliación, Centra te prepara la remesa SEPA para tu banco. Las facturas se emiten automáticamente, con numeración legal.'
+            : 'El cobro online va a través de tu cuenta de Mercado Pago, de modo que el dinero va de tu alumna a tu cuenta y Centra no agrega comisión; lo único aparte es la de Mercado Pago. Desde cada cobro emitís la factura electrónica de ARCA.'}{' '}
           Gratis hasta 150 reservas al mes, y sin permanencia: los{' '}
           <Link href="/precios">planes y límites</Link> están en la página de precios.
         </p>
@@ -145,7 +145,7 @@ export default function ReservasPage() {
         </p>
         <p>
           Y al otro lado está qué pasa cuando alguien se cae: si recupera su sesión, si la plaza se libera igualmente y si
-          quieres cobrar por una cancelación a última hora. Eso tiene su propia página en{' '}
+          querés cobrar por una cancelación a última hora. Eso tiene su propia página en{' '}
           <Link href="/funcionalidades/cancelaciones-y-politicas">cancelaciones y no-shows</Link>.
         </p>
       </Seccion>
@@ -155,8 +155,8 @@ export default function ReservasPage() {
       </Seccion>
 
       <CierreCta
-        titulo="Que reservar deje de pasar por ti"
-        body="Publica tu horario, define tus reglas una vez y recupera las tardes de contestar mensajes."
+        titulo="Que reservar deje de pasar por vos"
+        body="Publicá tu horario, definí tus reglas una vez y recuperá las tardes de contestar mensajes."
       />
     </FeatureShell>
   );

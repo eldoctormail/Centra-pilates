@@ -100,7 +100,7 @@ export function turnstileConfigurado(): boolean {
 // recargar. Mandar a recargar de entrada le haría perder lo escrito a alguien
 // que solo necesita volver a pulsar.
 export const ERROR_CAPTCHA =
-  'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo; si sigue fallando, recarga la página.';
+  'No hemos podido comprobar que no sos un robot. Volvé a intentarlo; si sigue fallando, recargá la página.';
 
 /** Cuánto se espera a Cloudflare antes de rendirse. */
 const ESPERA_MS = 30_000;

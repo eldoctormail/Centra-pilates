@@ -99,7 +99,7 @@ test('sin las dos fechas no se puede disparar, y sin tocar nada no hay botón', 
 
   await page.getByLabel('Desde').fill('2026-08-10');
   await expect(guardar(page)).toBeDisabled();
-  await expect(cajon(page).getByRole('alert')).toContainText('Elige el primer y el último día');
+  await expect(cajon(page).getByRole('alert')).toContainText('Elegí el primer y el último día');
   expect(enviados).toEqual([]);
 });
 

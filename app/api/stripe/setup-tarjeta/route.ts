@@ -158,7 +158,7 @@ export async function POST(req: NextRequest) {
     const raw = err instanceof Stripe.errors.StripeError ? err.message : String(err ?? '');
     console.error('[setup-tarjeta]', raw);
     return NextResponse.json(
-      { error: 'No se ha podido abrir la página para guardar la tarjeta. Inténtalo de nuevo en un momento.' },
+      { error: 'No se ha podido abrir la página para guardar la tarjeta. Intentalo de nuevo en un momento.' },
       { status: 400 },
     );
   }

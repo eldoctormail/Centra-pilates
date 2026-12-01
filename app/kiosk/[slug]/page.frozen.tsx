@@ -159,7 +159,7 @@ export default function KioskPage() {
       <div className="fixed inset-0 bg-[#0A0A0A] text-white flex items-center justify-center p-6" style={{ fontFamily: 'var(--font-jakarta, system-ui)' }}>
         <div className="w-full max-w-sm">
           <h1 className="text-lg font-bold mb-1">Configurar kiosko</h1>
-          <p className="text-sm text-white/50 mb-4">Pega el token del kiosko (Configuración → Integraciones → Kiosko) para activar el check-in en este dispositivo.</p>
+          <p className="text-sm text-white/50 mb-4">Pegá el token del kiosko (Configuración → Integraciones → Kiosko) para activar el check-in en este dispositivo.</p>
           <input
             value={tokenInput}
             onChange={e => setTokenInput(e.target.value)}
@@ -252,7 +252,7 @@ export default function KioskPage() {
                 </>
               )}
               <span className="ml-auto flex items-center gap-1.5 text-sm font-bold" style={{ color: selectedSesion.isNow ? '#34D399' : 'rgba(255,255,255,0.5)' }}>
-                <Users size={14} />{selectedSesion.confirmadas} apuntadas
+                <Users size={14} />{selectedSesion.confirmadas} anotadas
                 {selectedSesion.aforoMaximo && <span className="font-normal text-white/40"> / {selectedSesion.aforoMaximo}</span>}
               </span>
             </div>
@@ -261,7 +261,7 @@ export default function KioskPage() {
             <div className="flex-1 overflow-y-auto">
               {asistentes.length === 0 ? (
                 <div className="flex items-center justify-center h-32">
-                  <p className="text-white/30 text-lg font-medium">Nadie apuntado aún.</p>
+                  <p className="text-white/30 text-lg font-medium">Nadie anotado aún.</p>
                 </div>
               ) : (
                 <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
@@ -335,7 +335,7 @@ export default function KioskPage() {
           </>
         ) : (
           <div className="flex-1 flex items-center justify-center">
-            <p className="text-white/30 text-xl font-medium">Selecciona una clase</p>
+            <p className="text-white/30 text-xl font-medium">Seleccioná una clase</p>
           </div>
         )}
       </div>

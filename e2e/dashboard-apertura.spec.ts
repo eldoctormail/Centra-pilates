@@ -102,7 +102,7 @@ test.describe('Apertura del estudio en la home', () => {
       trasGuardar: {
         visible: true, fechaApertura: '2026-10-15', diasHastaApertura: 14, fase: null, analisis: ANALISIS, supuestos: SUPUESTOS,
         onboarding: { completado: true, puntos: ['LOCAL'], objetivos: ['FUNDADORAS'], fechaAproximada: false },
-        recomendaciones: [{ id: 'fundadora', titulo: 'Crea tu etapa Fundadora', motivo: 'Elige el plan, las fechas y cuántos lugares vendes a ese precio.', href: '#etapas-lanzamiento' }],
+        recomendaciones: [{ id: 'fundadora', titulo: 'Creá tu etapa Fundadora', motivo: 'Elegí el plan, las fechas y cuántos lugares vendés a ese precio.', href: '#etapas-lanzamiento' }],
       },
     });
 
@@ -120,30 +120,30 @@ test.describe('Apertura del estudio en la home', () => {
     await page.getByLabel('Fecha de apertura').fill('2026-10-15');
     await page.getByRole('button', { name: 'Listo' }).click();
 
-    await expect(page.getByText('Abres en 14 días')).toBeVisible();
+    await expect(page.getByText('Abrís en 14 días')).toBeVisible();
     expect(peticiones.patch).toEqual([{ onboarding: { puntos: ['LOCAL'], objetivos: ['FUNDADORAS'], fechaTipo: 'EXACTA', fecha: '2026-10-15', mes: '' } }]);
     await expect(page.getByText('Tu siguiente paso')).toBeVisible();
-    await expect(page.getByRole('link', { name: /Crea tu etapa Fundadora/ })).toHaveAttribute('href', '#etapas-lanzamiento');
+    await expect(page.getByRole('link', { name: /Creá tu etapa Fundadora/ })).toHaveAttribute('href', '#etapas-lanzamiento');
 
     await expect(page.getByText('75 %')).toBeVisible();
     await expect(page.getByText('240 en 24 clases')).toBeVisible();
     await expect(page.getByText('15 de tus cuotas aún no tienen historial: las estimamos por su plan (los 3 bonos, repartiendo lo que les queda hasta que caducan; las 12 ilimitadas, a 2 clases por semana).')).toBeVisible();
     await expect(page.getByText(/tus 7 interesadas/)).toBeVisible();
     if (CAPTURAS) {
-      const tarjeta = page.getByText('Abres en 14 días').locator('xpath=ancestor::div[contains(@class,"rounded-2xl")][1]');
+      const tarjeta = page.getByText('Abrís en 14 días').locator('xpath=ancestor::div[contains(@class,"rounded-2xl")][1]');
       await tarjeta.screenshot({ path: `${CAPTURAS}/apertura-con-fecha.png` });
     }
   });
 
-  test('fecha aproximada: «Abres hacia…», sin cuenta atrás de días', async ({ page }) => {
+  test('fecha aproximada: «Abrís hacia…», sin cuenta atrás de días', async ({ page }) => {
     await montar(page, {
       inicial: {
         visible: true, fechaApertura: '2026-11-01', diasHastaApertura: 31, fase: null, analisis: ANALISIS, supuestos: SUPUESTOS,
         onboarding: { completado: true, puntos: ['PROYECTO'], objetivos: [], fechaAproximada: true },
       },
     });
-    await expect(page.getByText('Abres hacia noviembre de 2026')).toBeVisible({ timeout: ARRANQUE_MS });
-    await expect(page.getByText(/Abres en \d+ días/)).toHaveCount(0);
+    await expect(page.getByText('Abrís hacia noviembre de 2026')).toBeVisible({ timeout: ARRANQUE_MS });
+    await expect(page.getByText(/Abrís en \d+ días/)).toHaveCount(0);
   });
 
   test('si el servidor dice que no, lo dice y no finge que guardó', async ({ page }) => {
@@ -159,7 +159,7 @@ test.describe('Apertura del estudio en la home', () => {
 
     await expect(page.locator('p[role="alert"]')).toHaveText('No se pudo guardar');
     expect(peticiones.patch.length).toBeGreaterThan(0);
-    await expect(page.getByText('¿Cuándo quieres abrir?')).toBeVisible();
+    await expect(page.getByText('¿Cuándo querés abrir?')).toBeVisible();
   });
 
   test('«ya está abierto» la quita de la home', async ({ page }) => {
@@ -181,7 +181,7 @@ test.describe('Apertura del estudio en la home', () => {
         analisis: { ...ANALISIS, capacidadPublicada: 0, sesionesEnVentana: 0, ocupacionPrevista: null, riesgo: 'SIN_OFERTA' },
       },
     });
-    await expect(page.getByText('Abres en 14 días')).toBeVisible({ timeout: ARRANQUE_MS });
+    await expect(page.getByText('Abrís en 14 días')).toBeVisible({ timeout: ARRANQUE_MS });
     await expect(page.getByRole('link', { name: /Aún no hay clases publicadas/ })).toHaveAttribute('href', '/calendario');
     await expect(page.getByText('Ocupación prevista')).toHaveCount(0);
   });
@@ -191,7 +191,7 @@ test.describe('Apertura del estudio en la home', () => {
     await expect(page.getByText('Clientes hoy')).toBeVisible({ timeout: ARRANQUE_MS });
     // La petición sale al montar la sección, no a la vez que el resto de la home.
     await expect.poll(() => peticiones.get).toBeGreaterThan(0);
-    await expect(page.getByText(/Preparemos tu apertura|Abres en/)).toHaveCount(0);
+    await expect(page.getByText(/Preparemos tu apertura|Abrís en/)).toHaveCount(0);
   });
 
   test('recepción ni siquiera la pide', async ({ page }) => {
@@ -218,7 +218,7 @@ test.describe('Etapas de lanzamiento', () => {
       inicial: CON_FECHA,
       etapas: { antes: { hoy: '2026-10-03', puedeCerrarVenta: true, etapas: [], planes: PLANES }, despues: { hoy: '2026-10-03', puedeCerrarVenta: true, etapas: [ETAPA], planes: PLANES } },
     });
-    await page.getByRole('button', { name: 'Añadir etapa' }).click({ timeout: ARRANQUE_MS });
+    await page.getByRole('button', { name: 'Agregar etapa' }).click({ timeout: ARRANQUE_MS });
     await page.getByLabel('Plan que se vende').selectOption('p1');
     await page.getByLabel('Desde').fill('2026-10-01');
     await page.getByLabel('Hasta (incluido)').fill('2026-10-15');
@@ -245,7 +245,7 @@ test.describe('Etapas de lanzamiento', () => {
 
   test('quien no gestiona cobros no puede elegir cerrar la venta', async ({ page }) => {
     await montar(page, { inicial: CON_FECHA, etapas: { antes: { hoy: '2026-10-03', puedeCerrarVenta: false, etapas: [], planes: PLANES } } });
-    await page.getByRole('button', { name: 'Añadir etapa' }).click({ timeout: ARRANQUE_MS });
+    await page.getByRole('button', { name: 'Agregar etapa' }).click({ timeout: ARRANQUE_MS });
     await expect(page.getByLabel('Solo avisarme')).toBeChecked();
     await expect(page.getByLabel('Cerrar la venta del plan')).toHaveCount(0);
     await expect(page.getByText(/solo lo puede elegir quien gestiona los cobros/)).toBeVisible();
@@ -253,8 +253,8 @@ test.describe('Etapas de lanzamiento', () => {
 
   test('sin planes, manda a crear el plan en Paquetes', async ({ page }) => {
     await montar(page, { inicial: CON_FECHA });
-    await expect(page.getByText(/Crea primero el plan que quieres vender/).getByRole('link', { name: 'Paquetes' })).toHaveAttribute('href', '/productos', { timeout: ARRANQUE_MS });
-    await expect(page.getByRole('button', { name: 'Añadir etapa' })).toHaveCount(0);
+    await expect(page.getByText(/Creá primero el plan que querés vender/).getByRole('link', { name: 'Paquetes' })).toHaveAttribute('href', '/productos', { timeout: ARRANQUE_MS });
+    await expect(page.getByRole('button', { name: 'Agregar etapa' })).toHaveCount(0);
   });
 
   test('borrar pide confirmación antes de borrar', async ({ page }) => {
@@ -273,7 +273,7 @@ test.describe('Etapas de lanzamiento', () => {
     const errores: string[] = [];
     page.on('pageerror', e => errores.push(e.message));
     await montar(page, { inicial: CON_FECHA, etapas: { antes: {} } });
-    await expect(page.getByText('Abres en 14 días')).toBeVisible({ timeout: ARRANQUE_MS });
+    await expect(page.getByText('Abrís en 14 días')).toBeVisible({ timeout: ARRANQUE_MS });
     await expect(page.getByText('Etapas de lanzamiento')).toHaveCount(0);
     expect(errores).toEqual([]);
   });
@@ -291,7 +291,7 @@ test.describe('Alertas de apertura en la tarjeta', () => {
     const alerta = page.getByRole('link', { name: /Tus clases se van a llenar/ });
     await expect(alerta).toBeVisible({ timeout: ARRANQUE_MS });
     await expect(alerta).toHaveAttribute('href', '/calendario');
-    await expect(page.locator('#decidir-apertura')).toContainText('Abres en 14 días');
+    await expect(page.locator('#decidir-apertura')).toContainText('Abrís en 14 días');
   });
 
   test('sin horario: la alerta no se repite con el recuadro de «sin clases»', async ({ page }) => {
@@ -300,7 +300,7 @@ test.describe('Alertas de apertura en la tarjeta', () => {
         ...CON_FECHA,
         analisis: { ...ANALISIS, capacidadPublicada: 0, sesionesEnVentana: 0, ocupacionPrevista: null, riesgo: 'SIN_OFERTA' },
         alertas: [{ tipo: 'SIN_HORARIO', severidad: 'CRITICA', titulo: 'Aún no hay clases publicadas',
-          descripcion: 'Abres en 14 días y no hay horario en las próximas 6 semanas: nadie puede reservar.', href: '/calendario' }],
+          descripcion: 'Abrís en 14 días y no hay horario en las próximas 6 semanas: nadie puede reservar.', href: '/calendario' }],
       },
     });
     await expect(page.getByText('Aún no hay clases publicadas')).toBeVisible({ timeout: ARRANQUE_MS });
@@ -348,14 +348,14 @@ test.describe('¿Lista para abrir?', () => {
   const LISTO_A_MEDIAS = [
     ok('clases', 'Clases para tu apertura'),
     ok('pagina', 'Tu página de reservas'),
-    { id: 'antelacion', titulo: 'Reservas abiertas', detalle: 'Solo dejas reservar con 7 días de antelación.', estado: 'FALTA', bloquea: false, href: '/configuracion?tab=reservas#reservar' },
-    { id: 'stripe', titulo: 'Cobro online', detalle: 'Stripe no ha contestado. Vuelve a comprobarlo en un momento.', estado: 'SIN_COMPROBAR', bloquea: true, href: '/configuracion?tab=conexiones#integracion-stripe' },
+    { id: 'antelacion', titulo: 'Reservas abiertas', detalle: 'Solo dejás reservar con 7 días de antelación.', estado: 'FALTA', bloquea: false, href: '/configuracion?tab=reservas#reservar' },
+    { id: 'stripe', titulo: 'Cobro online', detalle: 'Stripe no ha contestado. Volvé a comprobarlo en un momento.', estado: 'SIN_COMPROBAR', bloquea: true, href: '/configuracion?tab=conexiones#integracion-stripe' },
     { id: 'fiscal', titulo: 'Datos fiscales', detalle: 'Falta: NIF válido. Sin ellos no se pueden emitir facturas.', estado: 'FALTA', bloquea: true, href: '/configuracion?tab=cobros#datos-fiscales' },
   ];
 
   test('enumera solo lo que falla, imprescindible primero, y «sin comprobar» nunca pasa por hecho', async ({ page }) => {
     const peticiones = await montar(page, {
-      inicial: { ...base, listo: LISTO_A_MEDIAS, alertas: [{ tipo: 'APERTURA_NO_LISTA', severidad: 'CRITICA', titulo: 'Abres en 5 días y aún falta algo imprescindible', descripcion: 'Mira «¿Lista para abrir?» en Resumen.', href: '/dashboard#lista-para-abrir' }] },
+      inicial: { ...base, listo: LISTO_A_MEDIAS, alertas: [{ tipo: 'APERTURA_NO_LISTA', severidad: 'CRITICA', titulo: 'Abrís en 5 días y aún falta algo imprescindible', descripcion: 'Mirá «¿Lista para abrir?» en Resumen.', href: '/dashboard#lista-para-abrir' }] },
     });
     const bloque = page.locator('#lista-para-abrir');
     await expect(bloque.getByText('¿Lista para abrir?')).toBeVisible({ timeout: ARRANQUE_MS });
@@ -369,10 +369,10 @@ test.describe('¿Lista para abrir?', () => {
     await expect(bloque.getByRole('link', { name: /Datos fiscales/ })).toHaveAttribute('href', '/configuracion?tab=cobros#datos-fiscales');
     await expect(bloque.getByText(/Todo lo imprescindible está listo/)).toHaveCount(0);
     // Su alerta no se repite encima: el bloque ya lo dice.
-    await expect(page.getByText('Abres en 5 días y aún falta algo imprescindible')).toHaveCount(0);
+    await expect(page.getByText('Abrís en 5 días y aún falta algo imprescindible')).toHaveCount(0);
     // «Primeros pasos» se esconde: daría Stripe por hecho solo con tener cuenta.
     await expect(page.getByRole('button', { name: 'Ocultar primeros pasos' })).toHaveCount(0);
-    if (CAPTURAS) await page.getByText('Abres en 5 días').locator('xpath=ancestor::div[contains(@class,"rounded-2xl")][1]').screenshot({ path: `${CAPTURAS}/lista-para-abrir.png` });
+    if (CAPTURAS) await page.getByText('Abrís en 5 días').locator('xpath=ancestor::div[contains(@class,"rounded-2xl")][1]').screenshot({ path: `${CAPTURAS}/lista-para-abrir.png` });
 
     // «Comprobar» vuelve a pedirlo al servidor y pinta lo nuevo.
     let comprobaciones = 0;
@@ -421,7 +421,7 @@ test.describe('Apertura suave', () => {
   test('sin fecha de apertura no se puede encender', async ({ page }) => {
     await montar(page, { inicial: { ...base, fechaApertura: null, diasHastaApertura: null, aperturaSuave: { activa: false, grupo: null } } });
     const bloque = page.locator('#apertura-suave');
-    await expect(bloque.getByText('Pon la fecha de apertura para poder usarla.')).toBeVisible({ timeout: ARRANQUE_MS });
+    await expect(bloque.getByText('Poné la fecha de apertura para poder usarla.')).toBeVisible({ timeout: ARRANQUE_MS });
     await expect(bloque.getByRole('switch', { name: 'Apertura suave' })).toBeDisabled();
   });
 });
@@ -455,11 +455,11 @@ test.describe('¿Cuánto necesito aguantar?', () => {
     // No se pide con la home: solo al abrirlo.
     expect(pedidas).toBe(0);
     await boton.click();
-    await expect(page.getByText('Si no vendes ni una cuota más, tu colchón aguanta 4 meses.')).toBeVisible();
+    await expect(page.getByText('Si no vendés ni una cuota más, tu colchón aguanta 4 meses.')).toBeVisible();
     expect(pedidas).toBeGreaterThan(0);
     const filas = page.getByRole('list', { name: 'Cuotas para cubrir gastos' }).getByRole('listitem');
     await expect(filas).toHaveCount(2);
-    await expect(filas.nth(0)).toContainText('Con este horario y estos precios no llegas');
+    await expect(filas.nth(0)).toContainText('Con este horario y estos precios no llegás');
     await expect(filas.nth(1)).toContainText('Llenarías el 67 % de tu horario (269 de 400 lugares al mes)');
     await expect(filas.nth(1)).toContainText('suma al menos 4 cuotas nuevas al mes');
     await expect(page.getByText('No incluye el coste de empresa (Seguridad Social)', { exact: false })).toBeVisible();
@@ -475,7 +475,7 @@ test.describe('¿Cuánto necesito aguantar?', () => {
       return json(r, { ...RESPUESTA, fijosMes: null, colchon: null, resultado: { ...RESPUESTA.resultado, faltan: ['fijos', 'colchon'], filas: [], deficitMes: null, mesesColchon: null } });
     });
     await page.getByRole('button', { name: /¿Cuánto necesito aguantar\?/ }).click({ timeout: ARRANQUE_MS });
-    await expect(page.getByText('Pon tus gastos fijos al mes para saber cuántas cuotas los cubren.')).toBeVisible();
+    await expect(page.getByText('Poné tus gastos fijos al mes para saber cuántas cuotas los cubren.')).toBeVisible();
     await page.getByLabel(/Gastos fijos al mes/).fill('2.400');
     await page.getByRole('button', { name: 'Calcular' }).click();
     await expect(page.getByRole('alert').filter({ hasText: 'Pon cantidades en euros' })).toBeVisible();
@@ -503,8 +503,8 @@ test.describe('Comunicaciones de la apertura', () => {
 
   test('Mensajería llega rellena desde un atajo, y enviar sigue siendo cosa de la propietaria', async ({ page }) => {
     await montar(page, { inicial: { visible: false } });
-    await page.goto('/mensajeria?segmento=ETAPA%3AINTERESADA&asunto=Ya+puedes+reservar&mensaje=Hola%3A%0A%0AYa+est%C3%A1+abierta');
-    await expect(page.getByRole('textbox', { name: /asunto/i })).toHaveValue('Ya puedes reservar', { timeout: ARRANQUE_MS });
+    await page.goto('/mensajeria?segmento=ETAPA%3AINTERESADA&asunto=Ya+podés+reservar&mensaje=Hola%3A%0A%0AYa+est%C3%A1+abierta');
+    await expect(page.getByRole('textbox', { name: /asunto/i })).toHaveValue('Ya podés reservar', { timeout: ARRANQUE_MS });
     await expect(page.getByRole('textbox', { name: /mensaje/i })).toHaveValue('Hola:\n\nYa está abierta');
     // La URL se limpia: recargar no vuelve a rellenar encima de lo que haya escrito.
     await expect.poll(() => new URL(page.url()).search).toBe('');

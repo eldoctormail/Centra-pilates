@@ -31,7 +31,7 @@ test('las tres cifras de quien tiene de todo: clases, bono y recuperación', () 
   }));
   assert.equal(r.sinCifras, null);
   assert.deepEqual(r.cifras.map((c) => [c.valor, c.texto, c.destino]), [
-    ['3', 'clases contigo', null],
+    ['3', 'clases con vos', null],
     ['5', 'sesiones de tu bono · hasta 12 nov', '/portal/e/bonos'],
     ['1', 'clase por recuperar', '/portal/e/bonos'],
   ]);
@@ -39,9 +39,9 @@ test('las tres cifras de quien tiene de todo: clases, bono y recuperación', () 
   assert.equal(r.cifras[2].etiqueta, '1 clase por recuperar');
 });
 
-test('singulares: 1 clase contigo, 1 sesión de tu bono, 2 clases por recuperar', () => {
+test('singulares: 1 clase con vos, 1 sesión de tu bono, 2 clases por recuperar', () => {
   const r = cifrasDeLaSocia(base({ reservas: [reserva('1', 'asistida')], bonos: [bono({ creditosUsados: 9 })], recuperacionesDisponibles: 2 }));
-  assert.deepEqual(r.cifras.map((c) => c.texto), ['clase contigo', 'sesión de tu bono · hasta 12 nov', 'clases por recuperar']);
+  assert.deepEqual(r.cifras.map((c) => c.texto), ['clase con vos', 'sesión de tu bono · hasta 12 nov', 'clases por recuperar']);
 });
 
 test('nunca una cifra en cero, y como mucho tres (los puntos solo si queda hueco)', () => {
@@ -110,16 +110,16 @@ test('una reservada que ya terminó no es «la próxima»', () => {
   assert.equal(r.sinCifras?.tipo, 'reservar');
 });
 
-test('«Aún no has venido a ninguna clase» SOLO con la regla de la recién llegada', () => {
+test('«Aún no viniste a ninguna clase» SOLO con la regla de la recién llegada', () => {
   const nueva = cifrasDeLaSocia(base({ recienLlegada: true }));
   assert.equal(nueva.sinCifras?.tipo, 'primera');
-  assert.equal(nueva.sinCifras?.texto, 'Aún no has venido a ninguna clase.');
+  assert.equal(nueva.sinCifras?.texto, 'Aún no viniste a ninguna clase.');
   assert.equal(nueva.sinCifras?.destino, '/portal/e/reservar');
   // Una que faltó a una clase y no tiene nada más NO es «aún no has venido»: el texto por defecto.
   const falto = cifrasDeLaSocia(base({ reservas: [reserva('1', 'no-asistida')] }));
   assert.equal(falto.sinCifras?.tipo, 'reservar');
-  assert.equal(falto.sinCifras?.texto, 'Reserva tu próxima clase');
-  assert.ok(!JSON.stringify(falto).includes('Aún no has venido'));
+  assert.equal(falto.sinCifras?.texto, 'Reservá tu próxima clase');
+  assert.ok(!JSON.stringify(falto).includes('Aún no viniste'));
 });
 
 test('ninguna cifra dice «te quedan» a secas: cada una dice de qué es (decisión del fundador, 6-oct-2026)', () => {

@@ -239,7 +239,7 @@ export async function generarLiquidacionBorrador(
     sesionesPropias = controladas.filter(s => !sesionesSustitucionIds.has(s.id));
     sesionesSustitucion = controladas.filter(s => sesionesSustitucionIds.has(s.id));
   } catch {
-    return { error: 'No se han podido leer el fichaje o las clases del mes. Inténtalo de nuevo.' };
+    return { error: 'No se han podido leer el fichaje o las clases del mes. Intentalo de nuevo.' };
   }
   const horasContrato = (tarifaRow as { horas_semanales_contrato?: number | string | null } | null)?.horas_semanales_contrato;
 
@@ -300,13 +300,13 @@ export async function transicionarLiquidacion(
     // se corrige antes de confirmar, no después.
     if (recalculado.row.modo === 'HORAS_FICHADAS' && recalculado.row.jornadasSinCerrar > 0) {
       const n = recalculado.row.jornadasSinCerrar;
-      return { error: `${n === 1 ? 'Hay una jornada' : `Hay ${n} jornadas`} de este mes sin cerrar. Corrígelas en Tiempo trabajado antes de confirmar.` };
+      return { error: `${n === 1 ? 'Hay una jornada' : `Hay ${n} jornadas`} de este mes sin cerrar. Corregilas en Tiempo trabajado antes de confirmar.` };
     }
     // Una clase sin confirmar se ha pagado por su horario a ciegas: primero se
     // sabe si la dio (ella desde su app, o quien gestiona desde Tiempo trabajado).
     if (recalculado.row.clasesSinConfirmar > 0) {
       const n = recalculado.row.clasesSinConfirmar;
-      return { error: `${n === 1 ? 'Hay una clase' : `Hay ${n} clases`} de este mes sin confirmar si se dieron. Revísalas en Tiempo trabajado antes de confirmar.` };
+      return { error: `${n === 1 ? 'Hay una clase' : `Hay ${n} clases`} de este mes sin confirmar si se dieron. Revisalas en Tiempo trabajado antes de confirmar.` };
     }
     // Compare-and-set (hallazgo #3): sin esto, dos PATCH casi simultáneos
     // podían superar ambos el chequeo en memoria de arriba.

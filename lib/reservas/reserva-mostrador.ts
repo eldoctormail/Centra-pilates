@@ -46,7 +46,7 @@ export interface CubiertaPor {
 }
 
 /** Una pestaña con el panel de antes de vender la clase suelta (#2467). */
-export const MENSAJE_PANEL_VIEJO = 'Hay una versión nueva del panel: recarga la página para cobrar la clase suelta.';
+export const MENSAJE_PANEL_VIEJO = 'Hay una versión nueva del panel: recargá la página para cobrar la clase suelta.';
 
 /** La clase suelta vendida al reservar: su recibo PENDIENTE, que se cobra después. */
 export interface VentaClaseSuelta {

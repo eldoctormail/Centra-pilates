@@ -50,7 +50,7 @@ export function AppEnElMovil({ nombre, slug, colorPrimario, faviconUrl, logoUrl 
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold text-foreground" data-testid="nombre-app">{nombre}</p>
           <p className="text-[12px] leading-relaxed text-muted-foreground">
-            Así la verá tu cliente en su pantalla de inicio. Si el nombre es largo, el móvil lo recorta bajo el icono.
+            Así la verá tu cliente en su pantalla de inicio. Si el nombre es largo, el celular lo recorta bajo el icono.
           </p>
         </div>
       </div>
@@ -74,7 +74,7 @@ export function AppEnElMovil({ nombre, slug, colorPrimario, faviconUrl, logoUrl 
             {enlace && <BotonQr destino="app" url={enlace} slug={slug} estudio={nombre} nombreEnlace="App de tus clientes" />}
             {copiado !== null && (
               <span role="status" className="text-[12px] text-muted-foreground" data-testid="copiado-app">
-                {copiado ? 'Copiado.' : 'No hemos podido copiarlo. Selecciónalo y cópialo a mano.'}
+                {copiado ? 'Copiado.' : 'No hemos podido copiarlo. Seleccionalo y copialo a mano.'}
               </span>
             )}
           </div>
@@ -83,16 +83,16 @@ export function AppEnElMovil({ nombre, slug, colorPrimario, faviconUrl, logoUrl 
 
       <ul className="flex flex-col gap-2 text-[13px] leading-relaxed text-foreground">
         <li>
-          <span className="font-medium">En iPhone:</span> abre el enlace en Safari, toca Compartir y elige «Añadir a pantalla de inicio».
+          <span className="font-medium">En iPhone:</span> abre el enlace en Safari, toca Compartir y elige «Agregar a pantalla de inicio».
         </li>
         <li>
-          <span className="font-medium">En Android:</span> abre el enlace en Chrome y elige «Instalar app» en su menú. Dentro de la app, en Perfil, también ven «Instala la app».
+          <span className="font-medium">En Android:</span> abre el enlace en Chrome y elige «Instalar app» en su menú. Dentro de la app, en Perfil, también ven «Instalá la app».
         </li>
       </ul>
 
       <p className="text-[12px] leading-relaxed text-muted-foreground">
         Es la app web de tu estudio: se abre a pantalla completa, con tu nombre y tu icono. No está en la App Store ni en Google Play.
-        En iPhone, los avisos al móvil de lugar libre y de recordatorio solo llegan con la app instalada.
+        En iPhone, los avisos al celular de lugar libre y de recordatorio solo llegan con la app instalada.
       </p>
     </div>
   );

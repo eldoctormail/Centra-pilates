@@ -166,7 +166,7 @@ export async function cobrarReciboOffSession(params: {
   if (cobro === 'NO_PUEDE') {
     return {
       ok: false, errorCode: 'CUENTA_NO_LISTA',
-      error: 'La cuenta de Stripe del estudio aún no puede cobrar. Completa el onboarding en Stripe (verificación de identidad y cuenta bancaria).',
+      error: 'La cuenta de Stripe del estudio aún no puede cobrar. Completá el onboarding en Stripe (verificación de identidad y cuenta bancaria).',
     };
   }
   if (cobro === 'SIN_RESPUESTA') {
@@ -386,8 +386,8 @@ export async function cobrarReciboOffSession(params: {
     return {
       ok: false, status: paymentIntent.status, errorCode: 'FALLO_COBRO',
       error: esSepa
-        ? `El adeudo SEPA no se pudo iniciar (estado: ${paymentIntent.status}). Revisa el mandato de la socia.`
-        : 'El banco pidió autenticación adicional (3DS) que no se puede completar sin la socia presente. Pídele que pague desde un enlace de cobro normal.',
+        ? `El adeudo SEPA no se pudo iniciar (estado: ${paymentIntent.status}). Revisá el mandato de la socia.`
+        : 'El banco pidió autenticación adicional (3DS) que no se puede completar sin la socia presente. Pedile que pague desde un enlace de cobro normal.',
     };
   } catch (err) {
     // El mensaje de Stripe/JS es para el log, nunca para la socia ni para quien
@@ -438,7 +438,7 @@ export async function cobrarReciboOffSession(params: {
     }
     // Rechazo de la tarjeta o petición inválida: el cargo no se hizo.
     await soltarMarca();
-    return { ok: false, error: 'No se pudo completar el cobro. Inténtalo de nuevo más tarde.', errorCode: 'FALLO_COBRO' };
+    return { ok: false, error: 'No se pudo completar el cobro. Intentalo de nuevo más tarde.', errorCode: 'FALLO_COBRO' };
   }
 }
 
@@ -448,7 +448,7 @@ function resultadoSinPermiso(motivo: MotivoSinCobro): ResultadoCobro {
     case 'ANULADO':
       return { ok: false, error: 'Este recibo está anulado: no se cobra', errorCode: 'RECIBO_ANULADO' };
     case 'CUOTA_PAUSADA':
-      return { ok: false, error: 'La suscripción está congelada: descongélala antes de cobrar este recibo', errorCode: 'SUSCRIPCION_PAUSADA' };
+      return { ok: false, error: 'La suscripción está congelada: descongelala antes de cobrar este recibo', errorCode: 'SUSCRIPCION_PAUSADA' };
     case 'CUOTA_CANCELADA':
       return { ok: false, error: 'La cuota de este recibo está cancelada: no se cobra sola', errorCode: 'CUOTA_CANCELADA' };
     case 'SIN_REINTENTOS':

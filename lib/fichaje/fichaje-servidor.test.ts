@@ -118,7 +118,7 @@ test('dos instructoras (y dos estudios) pueden tener cada una su jornada abierta
   assert.equal(abiertas(tablas).length, 3);
 });
 
-test('salida: cierra solo la jornada abierta de quien llama, con su duración', async () => {
+test('salida: cerrá solo la jornada abierta de quien llama, con su duración', async () => {
   const { admin, tablas } = crearAdmin();
   await registrarEntrada(admin, A, T0);
   await registrarEntrada(admin, { ...A, instructorId: 'i2', userId: 'u2' }, T0);
@@ -195,7 +195,7 @@ const cerrada = { id: 'j1', studio_id: 'sA', instructor_id: 'i1', status: 'CLOSE
 test('editar: sin motivo se rechaza y no se toca nada', async () => {
   const { admin, tablas } = crearAdmin({ instructor_work_sessions: [{ ...cerrada }] });
   const r = await editarJornada(admin, G, { id: 'j1', checkInAt: new Date('2026-09-20T07:00:00Z'), motivo: '  ' }, T0);
-  assert.deepEqual(r, { ok: false, status: 400, error: 'Indica el motivo del cambio' });
+  assert.deepEqual(r, { ok: false, status: 400, error: 'Indicá el motivo del cambio' });
   assert.equal(tablas.instructor_work_sessions[0].check_in_at, cerrada.check_in_at);
 });
 
@@ -214,7 +214,7 @@ test('editar: mismo valor que ya había = sin cambios y sin auditoría (aunque s
   assert.equal(tablas.work_session_audits.length, 0);
 });
 
-test('editar: guarda el valor anterior, el nuevo, quién y por qué; una fila por campo', async () => {
+test('editar: guardá el valor anterior, el nuevo, quién y por qué; una fila por campo', async () => {
   const { admin, tablas } = crearAdmin({ instructor_work_sessions: [{ ...cerrada }] });
   const r = await editarJornada(admin, G, {
     id: 'j1', checkInAt: new Date('2026-09-20T07:45:00Z'), checkOutAt: new Date('2026-09-20T12:30:00Z'), motivo: 'Olvidó fichar',

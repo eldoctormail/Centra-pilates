@@ -79,7 +79,7 @@ test('⚠️ regresión: sin parámetros nuevos, todo sigue exactamente igual', 
   // invitada aquí; el toggle que sí los sigue protegiendo está más abajo con
   // una fixture autenticada.
   await fila.click();
-  await expect(page.getByRole('heading', { name: 'Entra para reservar' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Entrá para reservar' })).toBeVisible({ timeout: 30_000 });
 });
 
 test('un filtro de tipo enseña SOLO ese tipo (listado y chips)', async ({ page }) => {

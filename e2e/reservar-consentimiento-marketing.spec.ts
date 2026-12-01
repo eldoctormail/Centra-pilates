@@ -59,11 +59,11 @@ async function llegarAAceptarTerminos(page: Page) {
   await page.route('**/api/public/session', r => r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }));
 
   await page.goto(`/reservar/${SLUG}?tab=clases&acceso=1`);
-  await expect(page.getByRole('heading', { name: '¿Cómo te llamas?' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: '¿Cómo te llamás?' })).toBeVisible({ timeout: 30_000 });
   await page.getByPlaceholder('Tu nombre completo').fill('Ana');
   await page.getByPlaceholder(/Tu teléfono/).fill('+34 600 000 000');
   await page.getByRole('button', { name: 'Continuar →' }).click();
-  await expect(page.getByRole('heading', { name: 'Acepta los términos' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Aceptá los términos' })).toBeVisible({ timeout: 30_000 });
 }
 
 test('nace desmarcada, aparte del contrato, y no bloquea el alta', async ({ page }) => {

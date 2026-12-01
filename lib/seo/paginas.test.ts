@@ -49,7 +49,7 @@ test('toda página pública de app/ está en el registro SEO', () => {
     faltan,
     [],
     `Estas páginas son rastreables pero no están en lib/seo/paginas.ts, así que no entran en el sitemap ` +
-    `ni en el interlinking: ${faltan.join(', ')}. Añádelas al registro o bloquéalas en PREFIJOS_NO_INDEXABLES.`,
+    `ni en el interlinking: ${faltan.join(', ')}. Agregalas al registro o bloquealas en PREFIJOS_NO_INDEXABLES.`,
   );
 });
 

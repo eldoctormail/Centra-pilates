@@ -47,14 +47,14 @@ export async function POST(req: NextRequest) {
     // empleada es justo lo que no hay que hacer. Confirma sus clases. Salir sí se
     // deja, por si tenía una abierta de antes de que el estudio la marcara.
     if (accion === 'entrada' && relacion === 'AUTONOMA') {
-      return NextResponse.json({ error: 'Como autónoma no fichas jornada: confirma tus clases desde Hoy.' }, { status: 409 });
+      return NextResponse.json({ error: 'Como autónoma no fichas jornada: confirmá tus clases desde Hoy.' }, { status: 409 });
     }
 
     if (accion === 'entrada' || accion === 'salida') {
       const r = accion === 'entrada' ? await registrarEntrada(admin, ctx) : await registrarSalida(admin, ctx);
       if (!r.ok) {
         return errorInterno(`portal/instructora/fichaje:${accion}`, new Error(r.error),
-          'No hemos podido registrarlo. Inténtalo de nuevo.');
+          'No hemos podido registrarlo. Intentalo de nuevo.');
       }
       if (!r.auditoriaOk) {
         Sentry.captureMessage('[fichaje] jornada registrada sin su fila de auditoría', {
@@ -67,6 +67,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ...extra, estado: { ...(await estadoFichaje(admin, ctx)), relacion } });
   } catch (err) {
     return errorInterno(`portal/instructora/fichaje:${accion}`, err,
-      'No hemos podido cargar tu fichaje. Inténtalo de nuevo.');
+      'No hemos podido cargar tu fichaje. Intentalo de nuevo.');
   }
 }

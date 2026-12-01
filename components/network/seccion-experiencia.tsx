@@ -63,7 +63,7 @@ function PickerEstudio({ onElegir, onCancelar, enviando, v2 }: {
           autoFocus className={`${v2 ? 'w-full px-3.5 py-2.5 rounded-xl text-[14px] outline-none' : inputCls} pl-8`}
           style={v2 ? { border: `1px solid ${NW_BORDE}`, color: NW_TINTA } : undefined}
           value={q} onChange={e => setQ(e.target.value)}
-          placeholder="Busca el estudio en Centra…"
+          placeholder="Buscá el estudio en Centra…"
         />
       </div>
       {buscando && (
@@ -167,8 +167,8 @@ export function SeccionExperienciaNetwork({
 
   async function guardar() {
     setError('');
-    if (!form.nombreEstudio.trim()) { setError('Indica el nombre del estudio.'); return; }
-    if (!form.fechaInicio) { setError('Indica cuándo empezaste.'); return; }
+    if (!form.nombreEstudio.trim()) { setError('Indicá el nombre del estudio.'); return; }
+    if (!form.fechaInicio) { setError('Indicá cuándo empezaste.'); return; }
     setGuardando(true);
     const res = await crearExperienciaNetwork({ ...form, fechaFin: actualLaboral ? null : form.fechaFin });
     setGuardando(false);
@@ -223,14 +223,14 @@ export function SeccionExperienciaNetwork({
             onClick={() => setFormAbierto(true)}
             className={cLinkAccion} style={sLinkAccion}
           >
-            <Plus size={14} /> Añadir
+            <Plus size={14} /> Agregar
           </button>
         )}
       </div>
 
       {experiencias.length === 0 && !formAbierto && (
         <p className={cMuted} style={sMuted}>
-          Todavía no has añadido ningún estudio donde hayas trabajado.
+          Todavía no agregaste ningún estudio donde hayas trabajado.
         </p>
       )}
 
@@ -308,7 +308,7 @@ export function SeccionExperienciaNetwork({
               />
               <label className={v2 ? 'flex items-center gap-1.5 mt-1.5 text-[11px]' : 'flex items-center gap-1.5 mt-1.5 text-[11px] text-muted-foreground'} style={v2 ? { color: NW_MUTED_2 } : undefined}>
                 <input type="checkbox" checked={actualLaboral} onChange={e => setActualLaboral(e.target.checked)} />
-                Sigo trabajando aquí
+                Sigo trabajando acá
               </label>
             </div>
           </div>

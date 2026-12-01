@@ -38,14 +38,14 @@ test('la salud solo sale de quien tiene el consentimiento vigente', () => {
       { socio_id: 's3', categoria: 'embarazo', etiqueta: 'Semana 20', zona: null, restricciones: [], severidad: 'BAJA', estado: 'ACTIVA', inicio: '2026-09-02', fin: null, notas: null },
     ],
     cuestionario: [{ socio_id: 's1', pregunta_id: 'p1', respuesta: '=1+1', actualizado_en: '2026-09-03' }],
-    preguntas: [{ id: 'p1', pregunta: '¿Tienes alguna lesión?' }],
+    preguntas: [{ id: 'p1', pregunta: '¿Tenés alguna lesión?' }],
     valoraciones: [],
     trasClase: [{ socio_id: 's2', respuesta: 'MAL', nota: 'me dolió', creado_en: '2026-09-04' }],
   });
   assert.equal(t.rows.length, 2);
   assert.ok(t.rows.every(r => r[0] === 'ana@example.com'));
   assert.deepEqual(t.socios, ['s1'], 'solo se registra la lectura de quien ha salido');
-  assert.ok(t.rows.some(r => r[4] === '¿Tienes alguna lesión?' && r[5] === `'=1+1`));
+  assert.ok(t.rows.some(r => r[4] === '¿Tenés alguna lesión?' && r[5] === `'=1+1`));
   assert.ok(t.rows.some(r => r[4] === 'lesion: Rodilla (izquierda)' && /Restricciones: saltos/.test(r[5])));
 });
 

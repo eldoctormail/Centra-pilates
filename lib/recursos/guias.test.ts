@@ -100,7 +100,7 @@ test('cada guía con enlace tiene portada con alt, crédito y consentimiento', (
     assert.ok(p.credito.autor && p.credito.fuente && p.credito.licencia, `${g.slug}: crédito incompleto`);
     assert.match(p.credito.fechaDescarga, ISO);
     assert.ok(['no-aplica', 'firmado'].includes(p.consentimiento));
-    assert.match(p.id, /^[a-z0-9]+(-[a-z0-9]+)+$/, `${g.slug}: id de fichero`);
+    assert.match(p.id, /^[a-z0-9]+(-[a-z0-9]+)+$/, `${g.slug}: id de archivo`);
   }
 });
 
@@ -126,7 +126,7 @@ test('el recorte solo quita el filete del borde, sin morder la foto', () => {
   }
 });
 
-test('existen todos los ficheros, a su tamaño, sin ampliar y dentro de presupuesto', () => {
+test('existen todos los archivos, a su tamaño, sin ampliar y dentro de presupuesto', () => {
   assert.equal(ANCHO_MAX_PORTADA, Math.max(...ANCHOS_PORTADA));
   for (const p of todasLasPortadas()) {
     assert.ok(ANCHO_MAX_PORTADA <= anchoUtil(p), `${p.id}: se pide más ancho que el original sin filete (${anchoUtil(p)})`);
@@ -150,7 +150,7 @@ test('existen todos los ficheros, a su tamaño, sin ampliar y dentro de presupue
   }
 });
 
-test('no quedan ficheros huérfanos en la carpeta de portadas', () => {
+test('no quedan archivos huérfanos en la carpeta de portadas', () => {
   const esperados = new Set(todasLasPortadas().flatMap((p) => derivadosPortada(p).map((d) => d.fichero)));
   assert.deepEqual(readdirSync(CARPETA).filter((f) => !esperados.has(f)), []);
 });

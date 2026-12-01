@@ -162,7 +162,7 @@ function mensajeError(codigo: string | undefined, detalle: string | undefined): 
     case 'access_denied': return detalle ?? 'Solo la propietaria o un manager pueden conectar aplicaciones.';
     case 'invalid_client': return 'Esta aplicación no está registrada.';
     case 'invalid_scope': return 'Esta aplicación pide permisos que no reconocemos.';
-    case 'login_required': return 'Inicia sesión primero.';
+    case 'login_required': return 'Iniciá sesión primero.';
     default: return detalle ?? 'No se pudo procesar la solicitud de conexión.';
   }
 }

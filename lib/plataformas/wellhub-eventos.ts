@@ -362,8 +362,8 @@ export function avisoValidacionWellhub(r: ResultadoValidacionWellhub): string | 
     case 'cancelado':
       return 'Canceló su check-in en la app de Wellhub.';
     case 'sin-permiso':
-      return 'Wellhub ha rechazado la conexión de Centra. Avísanos para revisarla.';
+      return 'Wellhub ha rechazado la conexión de Centra. Avisanos para revisarla.';
     case 'error':
-      return 'Wellhub no ha contestado. Vuelve a marcarla en un momento.';
+      return 'Wellhub no ha contestado. Volvé a marcarla en un momento.';
   }
 }

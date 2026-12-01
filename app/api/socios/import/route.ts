@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para importar miembros' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar miembros' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { rows?: FilaEntrada[]; batchId?: string } | null;
@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
       // importación le va a duplicar media cartera de clientas.
       return errorInterno('socios:import', error,
         `Se han importado ${importadas} clientes y el proceso se ha detenido ahí. `
-        + 'Suele deberse a un email repetido en el archivo. Revísalo y vuelve a subirlo: '
+        + 'Suele deberse a un email repetido en el archivo. Revisalo y volvé a subirlo: '
         + 'los que ya están importados se detectan y no se duplican.',
         500,
         { importadas, duplicadas, errores },

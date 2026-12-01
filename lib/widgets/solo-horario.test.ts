@@ -27,7 +27,7 @@ const aviso = (x: { copia?: Copiado | null; ahora?: ConfigConstructor; metodoAho
 test('el aviso de recuperarlo, con las palabras del fundador y sin llamar a la opción de otra manera', () => {
   const a = aviso({})!;
   assert.equal(a.modo, 'copiar');
-  assert.equal(a.texto, 'Si en tu web te salen los bonos y las cuotas debajo del horario, vuelve a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tienes pegado no cambia solo.');
+  assert.equal(a.texto, 'Si en tu web te salen los bonos y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.');
   assert.deepEqual(a.accion, { texto: 'Copiar el código nuevo', hace: 'copiar' });
   assert.equal(NOMBRE_SOLO_HORARIO, 'Tu horario, tus clases');
   // Ningún texto de este paso habla de «nada más debajo».
@@ -68,7 +68,7 @@ test('por id: se arregla publicando, no copiando; sin lo publicado leído, no se
   // Con la opción aún apagada aquí: el aviso trae su botón para encenderla.
   const a = aviso({ copia: porId, publicada: publicadaDeAntes, ahora: cfg({ soloHorario: false }) })!;
   assert.equal(a.modo, 'publicar');
-  assert.match(a.texto, /activa «Tu horario, tus clases» y pulsa «Publicar en mi web»: el código que ya tienes pegado no cambia/);
+  assert.match(a.texto, /activa «Tu horario, tus clases» y toca «Publicar en mi web»: el código que ya tenés pegado no cambia/);
   assert.deepEqual(a.accion, { texto: 'Activar «Tu horario, tus clases»', hace: 'activar-solo-horario' });
   // Ya encendida y a falta de publicar: sin botón (la barra «Publicar en mi web» está a la vista).
   assert.equal(aviso({ copia: porId, publicada: publicadaDeAntes, ahora: cfg({ soloHorario: true }) })!.accion, null);
@@ -94,7 +94,7 @@ test('leerCopiados marca lo de antes y lo conserva al guardar y volver a leer; u
   assert.equal(nuevaCopia(copiaDeAntes(), { firma: 'n3', en: ANTES.en, metodo: 'iframe', config: cfg(), contenido: null }).antesDeSolo, undefined);
 });
 
-test('lo ya copiado de antes NO se ve como «cambiado por ti» solo porque el código de ahora lleve la opción', () => {
+test('lo ya copiado de antes NO se ve como «cambiado por vos» solo porque el código de ahora lleve la opción', () => {
   const base: EntradaIntegracion = { widget: HORARIO, config: cfg({ soloHorario: true }), origen: 'https://www.tentare.app', slug: 'alba', colorEstudio: '#7A2E4F' };
   const antes = { ...base, config: cfg({ soloHorario: false }) };
   const k = copiaDeAntes({ firma: firmaCodigo({ ...antes, pieza: null }, 'iframe') });

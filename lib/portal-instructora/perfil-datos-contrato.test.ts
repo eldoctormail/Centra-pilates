@@ -24,7 +24,7 @@ test('sus datos: la ficha sale del token, y lee y escribe SU fila de SU estudio'
   assert.doesNotMatch(DATOS, /body\??\.(instructorId|instructor_id|id)\b/);
 });
 
-test('sus datos: escribe SOLO lo que devuelve leerCambiosPerfil, nunca el cuerpo', () => {
+test('sus datos: escribí SOLO lo que devuelve leerCambiosPerfil, nunca el cuerpo', () => {
   assert.match(DATOS, /const lectura = leerCambiosPerfil\(body\?\.cambios\);/);
   assert.match(DATOS, /\.update\(lectura\.cambios\)/);
   assert.equal(DATOS.match(/\.update\(/g)?.length, 1);
@@ -42,7 +42,7 @@ test('la foto: el objeto es instructor-<id del token> y nunca uno que venga en l
   assert.match(FOTO, /archivo\.size > FOTO_PERFIL_MAX_BYTES/);
 });
 
-test('quitar la foto: se deja de apuntar ANTES de borrar el fichero', () => {
+test('quitar la foto: se deja de anotar ANTES de borrar el archivo', () => {
   const del = FOTO.slice(FOTO.indexOf('export async function DELETE'));
   const apunta = del.indexOf('.update({ foto_url: null })');
   const borra = del.indexOf('.remove(');

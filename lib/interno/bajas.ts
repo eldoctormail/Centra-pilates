@@ -134,7 +134,7 @@ export interface RespuestaBajas {
 export const ESTADOS_CON_ERROR = [...ESTADOS_ESTUDIO, 'ERROR'] as const;
 
 export const ETIQUETA_ESTADO: Record<EstadoEstudio | 'ERROR', string> = {
-  ACTIVO_PAGO: 'Paga',
+  ACTIVO_PAGO: 'Pagá',
   PAGO_PENDIENTE: 'Pago pendiente',
   GRATIS: 'Gratis',
   GRATIS_EN_MARGEN: 'Gratis, en margen',

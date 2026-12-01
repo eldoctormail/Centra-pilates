@@ -33,7 +33,7 @@ test('«sin confirmar» tiene mensaje propio y ACCIONABLE, no un callejón', () 
   // ofrece el enlace mágico cuando el código es este.
   const t = traducirAuth('Email not confirmed')!;
   assert.match(t, /confirmar tu email/i);
-  assert.doesNotMatch(t, /mira tu correo/i);
+  assert.doesNotMatch(t, /mirá tu correo/i);
 });
 
 test('«ese email ya es de otra cuenta» se reconoce en las tres formas de gotrue', () => {

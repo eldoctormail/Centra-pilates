@@ -19,7 +19,7 @@ const articulo: Articulo = {
     'bono o mensualidad pilates',
   ],
   respuesta: 'Para diseñar bonos de pilates que funcionen, ofrece pocas opciones (clase suelta, bono de 5, bono de 10 y cuota mensual), haz que cada una salga más barata por sesión que la anterior y deja por escrito, antes de venderlos, la caducidad y qué pasa si se cancela tarde. En los estudios que hemos revisado, el bono de 10 de reformer ahorra una mediana del 21 % frente a la clase suelta y, en 8 de cada 10, caduca entre los 2 y los 4 meses.',
-  entradilla: 'Un bono mal diseñado no se nota el día que lo vendes, sino meses después: sesiones caducadas, discusiones por una cancelación tardía o un descuento que se come el margen. Así diseñan sus bonos de pilates 32 estudios españoles, y lo que puedes copiar de ellos.',
+  entradilla: 'Un bono mal diseñado no se nota el día que lo vendés, sino meses después: sesiones caducadas, discusiones por una cancelación tardía o un descuento que se come el margen. Así diseñan sus bonos de pilates 32 estudios españoles, y lo que podés copiar de ellos.',
   secciones: [
     {
       id: 'tipos-de-bono-de-clases-de-pilates',
@@ -30,10 +30,10 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Producto', 'Cómo funciona', 'Para quién', 'Riesgo para el estudio'],
           filas: [
-            ['Clase suelta', 'Paga cada sesión', 'Quien prueba o viene a ratos', 'Ingreso imprevisible'],
+            ['Clase suelta', 'Pagá cada sesión', 'Quien prueba o viene a ratos', 'Ingreso imprevisible'],
             ['Bono de sesiones', 'Compra varias clases y las gasta en un plazo', 'Quien tiene horarios cambiantes', 'Sesiones caducadas y reclamaciones si el plazo no estaba claro'],
-            ['Cuota mensual', 'Paga cada mes una, dos o tres clases semanales, a menudo con plaza fija', 'Quien quiere rutina', 'Faltas y recuperaciones que hay que ordenar'],
-            ['Tarifa ilimitada', 'Paga cada mes y viene cuanto quiere', 'Quien viene tres o más veces por semana', 'Si viene mucho, la sesión sale por debajo de tu coste'],
+            ['Cuota mensual', 'Pagá cada mes una, dos o tres clases semanales, a menudo con plaza fija', 'Quien quiere rutina', 'Faltas y recuperaciones que hay que ordenar'],
+            ['Tarifa ilimitada', 'Pagá cada mes y viene cuanto quiere', 'Quien viene tres o más veces por semana', 'Si viene mucho, la sesión sale por debajo de tu coste'],
           ],
         },
         { t: 'p', texto: 'En nuestra muestra de 32 estudios, 31 publican alguna cuota mensual y 18 venden además un bono de 10 sesiones. La ilimitada es menos común (en reformer, 185, 195 y 250 € al mes en tres estudios), y una cadena de Barcelona cobra cada 4 semanas: 13 cobros al año, no 12.' },
@@ -48,12 +48,12 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Cuota:** si trabajas con plazas fijas y quieres la semana llena con antelación.',
+            '**Cuota:** si trabajás con plazas fijas y querés la semana llena con antelación.',
             '**Bono:** para alumnas nuevas, turnos cambiantes o quien viaja.',
             '**Clase suelta:** precio de referencia alto que hace atractivos los otros dos.',
           ],
         },
-        { t: 'p', texto: 'Cobrar la cuota a mano es trabajo y deja huecos. En Centra, con Stripe conectado, las cuotas se cobran solas con la tarjeta guardada; si un cobro falla, se reintenta dos veces (a los 3 y a los 7 días) y te avisa. Si cobras por domiciliación, te prepara la remesa SEPA para tu banco. Los bonos y pagos puntuales admiten también Bizum; las cuotas, no. Más en [cobros recurrentes](/funcionalidades/cobros-recurrentes).' },
+        { t: 'p', texto: 'Cobrar la cuota a mano es trabajo y deja huecos. En Centra, con Stripe conectado, las cuotas se cobran solas con la tarjeta guardada; si un cobro falla, se reintenta dos veces (a los 3 y a los 7 días) y te avisa. Si cobrás por domiciliación, te prepara la remesa SEPA para tu banco. Los bonos y pagos puntuales admiten también Bizum; las cuotas, no. Más en [cobros recurrentes](/funcionalidades/cobros-recurrentes).' },
       ],
     },
     {
@@ -98,13 +98,13 @@ const articulo: Articulo = {
             '**Pon las condiciones junto al precio.** Caducidad, ventana de cancelación y si es personal e intransferible (como en Tout Suite y True Pilates), igual en la web y en el justificante.',
           ],
         },
-        { t: 'p', texto: 'Haz la cuenta con tus precios: la calculadora parte del ejemplo de la tabla y te avisa si un escalón queda por debajo de tu coste o si el bono le quita alumnas a la cuota.' },
+        { t: 'p', texto: 'Hacé la cuenta con tus precios: la calculadora parte del ejemplo de la tabla y te avisa si un escalón queda por debajo de tu coste o si el bono le quita alumnas a la cuota.' },
         { t: 'herramienta', id: 'calculadora-bonos' },
         { t: 'descarga', recurso: 'simulador-escalera-bonos' },
-        { t: 'p', texto: 'Después, llévalo a tu programa de reservas para no controlar caducidades a mano. En Centra configuras [bonos, cuotas mensuales y clases sueltas](/funcionalidades/bonos-y-membresias), con la caducidad de cada bono y reglas por tipo de clase; si de momento usas una hoja de cálculo, tienes la [plantilla de control de asistencia](/recursos/plantilla-control-de-asistencia-pilates).' },
+        { t: 'p', texto: 'Después, llevalo a tu programa de reservas para no controlar caducidades a mano. En Centra configurás [bonos, cuotas mensuales y clases sueltas](/funcionalidades/bonos-y-membresias), con la caducidad de cada bono y reglas por tipo de clase; si de momento usás una hoja de cálculo, tenés la [plantilla de control de asistencia](/recursos/plantilla-control-de-asistencia-pilates).' },
         {
           t: 'llamada',
-          texto: 'En Centra configuras bonos, cuotas y clases sueltas con su caducidad y reglas por tipo de clase, y cobras las cuotas solas.',
+          texto: 'En Centra configurás bonos, cuotas y clases sueltas con su caducidad y reglas por tipo de clase, y cobrás las cuotas solas.',
         },
       ],
     },
@@ -130,7 +130,7 @@ const articulo: Articulo = {
           nota: 'Plazos publicados en la web de cada estudio, consultada el 25-sep-2026. En Estudio Pilates Málaga, sus bonos «de larga caducidad».',
         },
         { t: 'p', texto: 'El patrón: la mayoría da de 2 a 4 meses al bono de 10, y unos pocos, un año. Un plazo corto empuja a venir; uno largo es más cómodo para quien viene a ratos. Que cuadre con el ritmo: 10 sesiones a una por semana piden al menos 10 semanas.' },
-        { t: 'nota', titulo: 'Lo que dice la ley, en general', texto: 'La ley estatal de consumidores obliga a informar antes de la compra, con claridad, de las condiciones económicas y del precio total con impuestos (artículo 60 del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios), y pide que las condiciones no negociadas sean claras y no abusivas (artículo 80). La caducidad es una de ellas: escríbela antes de vender. Para un plazo concreto o normas de tu comunidad autónoma, pregunta en su oficina de consumo o a tu gestoría.' },
+        { t: 'nota', titulo: 'Lo que dice la ley, en general', texto: 'La ley estatal de consumidores obliga a informar antes de la compra, con claridad, de las condiciones económicas y del precio total con impuestos (artículo 60 del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios), y pide que las condiciones no negociadas sean claras y no abusivas (artículo 80). La caducidad es una de ellas: escribila antes de vender. Para un plazo concreto o normas de tu comunidad autónoma, pregunta en su oficina de consumo o a tu gestoría.' },
       ],
     },
     {
@@ -141,14 +141,14 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**24 horas:** Tout Suite (Zaragoza) —si no, «la clase se descuenta del bono»—, True Pilates (Zaragoza) y Body Mechanics (Barcelona), que deja recuperar la sesión si avisas a tiempo.',
-            '**12 horas:** Estación Pilates (Madrid): «Si avisas con al menos 12 horas de antelación, la clase no se descuenta».',
+            '**24 horas:** Tout Suite (Zaragoza) —si no, «la clase se descuenta del bono»—, True Pilates (Zaragoza) y Body Mechanics (Barcelona), que deja recuperar la sesión si avisás a tiempo.',
+            '**12 horas:** Estación Pilates (Madrid): «Si avisás con al menos 12 horas de antelación, la clase no se descuenta».',
             '**6 horas:** Olimpia (Madrid), para sus socias; 12 para quien no lo es.',
             '**3 o 4 horas:** Corestudio (Sevilla), 3 en grupo (12 en privadas), y Pilates Estudio (Madrid), 4, con recuperación hasta 6 meses después.',
           ],
         },
         { t: 'p', texto: 'Cuanta más demanda tenga una clase, más larga conviene la ventana, y solo sirve si el hueco se ofrece enseguida a la lista de espera. Más en [cómo reducir las cancelaciones de última hora](/recursos/reducir-cancelaciones-ultima-hora).' },
-        { t: 'p', texto: 'Con las congelaciones, dos fórmulas reales: Olimpia deja a sus socias congelar la cuota hasta dos veces al año, y Body Mechanics cobra un 30 % de la mensualidad por guardarte la plaza, como máximo un mes. Escribe la tuya: cuántas veces, cuánto tiempo y con qué aviso.' },
+        { t: 'p', texto: 'Con las congelaciones, dos fórmulas reales: Olimpia deja a sus socias congelar la cuota hasta dos veces al año, y Body Mechanics cobra un 30 % de la mensualidad por guardarte la plaza, como máximo un mes. Escribí la tuya: cuántas veces, cuánto tiempo y con qué aviso.' },
         { t: 'p', texto: 'En Centra fijas reglas por tipo de clase, como la antelación para cancelar sin perder la sesión, y la lista de espera automática ofrece la plaza liberada al momento o con plazo para aceptarla: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).' },
       ],
     },
@@ -161,20 +161,20 @@ const articulo: Articulo = {
           items: [
             '**Bonos separados por formato.** Pilates Salud (Sevilla) vende el bono de 10 de máquinas a 280 € y el de suelo a 135 €, más uno de 5 + 5 a 205 €. Claro, y protege el precio de la máquina.',
             '**Un bono para todo.** Pilates Estudio (Madrid) vende 5 clases por 65 € para suelo, máquinas o estiramientos. Flexible, pero cobra igual la plaza de máquina que la de suelo.',
-            '**Un bono con créditos.** La sesión de reformer descuenta más créditos que la de suelo: mantienes la diferencia sin multiplicar productos. Lo explicamos en [reformer vs. mat](/recursos/precios-reformer-mat).',
+            '**Un bono con créditos.** La sesión de reformer descuenta más créditos que la de suelo: mantenés la diferencia sin multiplicar productos. Lo explicamos en [reformer vs. mat](/recursos/precios-reformer-mat).',
           ],
         },
-        { t: 'p', texto: 'En la muestra, la máquina cuesta 1,6 veces el suelo de mediana: con un bono único al mismo precio, regalas margen en el reformer o cobras de más el suelo.' },
+        { t: 'p', texto: 'En la muestra, la máquina cuesta 1,6 veces el suelo de mediana: con un bono único al mismo precio, regalás margen en el reformer o cobrás de más el suelo.' },
       ],
     },
   ],
   faq: [
     { q: '¿Cuánto cuesta un bono de 10 clases de pilates?', a: 'En reformer en grupo, entre 179 y 280 € en los 10 estudios de la muestra que lo publican (mediana: 211 €). En privadas, entre 300 y 550 € (mediana: 456 €). En suelo solo lo publican dos estudios: 125 y 135 €.' },
-    { q: '¿Es legal que caduque un bono de pilates?', a: 'La ley estatal de consumidores obliga a informar con claridad de las condiciones antes de la compra y prohíbe las cláusulas abusivas. Pon la caducidad por escrito y, para un plazo concreto, consulta con la oficina de consumo de tu comunidad.' },
+    { q: '¿Es legal que caduque un bono de pilates?', a: 'La ley estatal de consumidores obliga a informar con claridad de las condiciones antes de la compra y prohíbe las cláusulas abusivas. Poné la caducidad por escrito y, para un plazo concreto, consulta con la oficina de consumo de tu comunidad.' },
     { q: '¿Qué pasa si una alumna cancela tarde con bono?', a: 'Lo habitual es que la sesión se descuente. En los estudios revisados, la ventana para cancelar sin perderla va de 3 a 24 horas antes de la clase.' },
     { q: '¿Se puede congelar un bono o una cuota de pilates?', a: 'Depende de tu política: hay estudios que dejan congelar la cuota hasta dos veces al año y otros que cobran una parte de la cuota por guardar la plaza.' },
     { q: '¿Qué es mejor, bono o mensualidad de pilates?', a: 'Para quien viene cada semana, la mensualidad suele salir más barata por sesión; para horarios cambiantes, el bono. Al estudio, la cuota le da ingresos previsibles.' },
-    { q: '¿Cuántas clases debe tener un bono de pilates?', a: 'Con 5 y 10 sesiones cubres a casi todas las alumnas: son los tamaños más comunes (15 y 18 de 32 estudios). Ajusta la caducidad al ritmo real: 10 sesiones a una por semana piden al menos 10 semanas.' },
+    { q: '¿Cuántas clases debe tener un bono de pilates?', a: 'Con 5 y 10 sesiones cubrís a casi todas las alumnas: son los tamaños más comunes (15 y 18 de 32 estudios). Ajustá la caducidad al ritmo real: 10 sesiones a una por semana piden al menos 10 semanas.' },
   ],
   fuentes: [
     { titulo: 'PILAT3S Gràcia (Barcelona): estudio y precios', url: 'https://pilat3s.com/studio/pilat3s-gracia/', consultada: '2026-09-25' },
@@ -203,7 +203,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Tus bonos y cuotas, con sus reglas, en un solo sitio',
-    texto: 'En Centra configuras bonos, cuotas y clases sueltas con su caducidad y reglas por tipo de clase, y cobras las cuotas con tarjeta a través de Stripe o por remesa SEPA en tu banco. Empieza gratis, sin tarjeta.',
+    texto: 'En Centra configurás bonos, cuotas y clases sueltas con su caducidad y reglas por tipo de clase, y cobrás las cuotas con tarjeta a través de Stripe o por remesa SEPA en tu banco. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Escalera de ejemplo: la suelta (25 €) y las cuotas (75 y 130 €) son medianas del estudio de precios; los bonos de 5 (110 €) y 10 (200 €) están redondeados dentro de los descuentos observados, no son medianas.',

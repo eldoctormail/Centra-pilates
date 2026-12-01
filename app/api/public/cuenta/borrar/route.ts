@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as { confirmacion?: unknown } | null;
   if (!confirmaBorrarCuenta(body?.confirmacion)) {
-    return errorPeticion(`Escribe ${PALABRA_BORRAR_CUENTA} para confirmar.`);
+    return errorPeticion(`Escribí ${PALABRA_BORRAR_CUENTA} para confirmar.`);
   }
 
   const user = await verificarUsuarioSupabase(req);
@@ -38,10 +38,10 @@ export async function POST(req: NextRequest) {
       return errorInterno('public/cuenta/borrar:vinculos', new Error(`sin comprobar: ${r.vinculos?.join(', ')}`), MENSAJE_NO_BORRABLE.no_verificable, 503);
     }
     if (r.motivo === 'fallo') {
-      return errorInterno(`public/cuenta/borrar:${r.paso}`, new Error(r.error), 'No hemos podido borrar tu cuenta. Inténtalo de nuevo en unos minutos.');
+      return errorInterno(`public/cuenta/borrar:${r.paso}`, new Error(r.error), 'No hemos podido borrar tu cuenta. Intentalo de nuevo en unos minutos.');
     }
     return errorPeticion(MENSAJE_NO_BORRABLE[r.motivo], 409, { codigo: r.motivo });
   } catch (err) {
-    return errorInterno('public/cuenta/borrar', err, 'No hemos podido borrar tu cuenta. Inténtalo de nuevo en unos minutos.');
+    return errorInterno('public/cuenta/borrar', err, 'No hemos podido borrar tu cuenta. Intentalo de nuevo en unos minutos.');
   }
 }

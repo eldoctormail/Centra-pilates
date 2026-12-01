@@ -113,7 +113,7 @@ test.describe('Felicitar el cumpleaños (regla opcional)', () => {
     await dosFotogramas(page);
     expect(cuenta.sonda).toBeGreaterThan(0);
     await expect(page.getByText('Felicitar el cumpleaños')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'También puedes añadir' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'También podés agregar' })).toHaveCount(0);
   });
 
   for (const [caso, sonda] of [['un 500', { status: 500, body: { error: 'x' } }], ['la red caída', 'red']] as const) {
@@ -127,9 +127,9 @@ test.describe('Felicitar el cumpleaños (regla opcional)', () => {
     });
   }
 
-  test('encendida: se ofrece aparte, se lee qué envía y «Añadir» la crea apagada', async ({ page }) => {
+  test('encendida: se ofrece aparte, se lee qué envía y «Agregar» la crea apagada', async ({ page }) => {
     const { cuenta } = await montar(page, { sonda: { status: 200, body: { cumpleanos: { alcance: ALCANCE } } } });
-    const opcional = page.getByRole('region', { name: 'También puedes añadir' });
+    const opcional = page.getByRole('region', { name: 'También podés agregar' });
     await expect(opcional).toBeVisible({ timeout: 30_000 });
     await expect(opcional).toContainText('Felicitar el cumpleaños');
     await expect(opcional).toContainText('No regala ni descuenta nada');
@@ -139,7 +139,7 @@ test.describe('Felicitar el cumpleaños (regla opcional)', () => {
     await expect(opcional).toContainText('El día de su cumpleaños, por la mañana. Una vez al año');
     await expect(opcional).toContainText('¡Feliz cumpleaños, Elena!');
 
-    await opcional.getByRole('button', { name: 'Añadir esta regla' }).click();
+    await opcional.getByRole('button', { name: 'Agregar esta regla' }).click();
     await expect.poll(() => cuenta.inserciones.length).toBe(1);
     expect(cuenta.inserciones[0]).toMatchObject({ trigger: 'CUMPLEANOS', activa: false });
 
@@ -150,26 +150,26 @@ test.describe('Felicitar el cumpleaños (regla opcional)', () => {
     const interruptor = seccion.getByRole('switch', { name: /Activar la automatización Felicitar el cumpleaños/ });
     await expect(interruptor).toHaveAttribute('aria-checked', 'false');
     await expect(interruptor).toBeFocused();
-    await expect(seccion.getByRole('button', { name: 'Añadir esta regla' })).toHaveCount(0);
-    await expect(page.getByText('Añadida. Está apagada: enciéndela cuando quieras.')).toBeVisible();
+    await expect(seccion.getByRole('button', { name: 'Agregar esta regla' })).toHaveCount(0);
+    await expect(page.getByText('Agregada. Está apagada: encendela cuando quieras.')).toBeVisible();
     // Las sugeridas siguen ahí: añadir el cumpleaños no cambia el resto de la pantalla.
-    await expect(page.getByRole('button', { name: /Añadir estas \d+ reglas/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Agregar estas \d+ reglas/ })).toBeVisible();
   });
 
-  test('si la base de datos no la guarda, lo dice y no la pinta como añadida', async ({ page }) => {
+  test('si la base de datos no la guarda, lo dice y no la pinta como agregada', async ({ page }) => {
     const { cuenta } = await montar(page, {
       sonda: { status: 200, body: { cumpleanos: { alcance: ALCANCE } } },
       insertar: { status: 403, body: SIN_PERMISO },
     });
-    const opcional = page.getByRole('region', { name: 'También puedes añadir' });
-    await opcional.getByRole('button', { name: 'Añadir esta regla' }).click({ timeout: 30_000 });
+    const opcional = page.getByRole('region', { name: 'También podés agregar' });
+    await opcional.getByRole('button', { name: 'Agregar esta regla' }).click({ timeout: 30_000 });
     await expect.poll(() => cuenta.inserciones.length).toBeGreaterThan(0);
     // Primero la prueba de que la respuesta llegó (el error en rojo y el botón
     // de vuelta), y solo entonces lo que NO debe estar.
-    await expect(page.getByRole('alert').filter({ hasText: /no tienes permiso/i }).first()).toBeVisible();
-    await expect(opcional.getByRole('button', { name: 'Añadir esta regla' })).toBeEnabled();
+    await expect(page.getByRole('alert').filter({ hasText: /no tenés permiso/i }).first()).toBeVisible();
+    await expect(opcional.getByRole('button', { name: 'Agregar esta regla' })).toBeEnabled();
     await expect(page.getByRole('switch', { name: /Activar la automatización Felicitar el cumpleaños/ })).toHaveCount(0);
-    await expect(page.getByText('Añadida. Está apagada')).toHaveCount(0);
+    await expect(page.getByText('Agregada. Está apagada')).toHaveCount(0);
   });
 
   test('encenderla pide permiso con la cifra del servidor', async ({ page }) => {
@@ -197,7 +197,7 @@ test.describe('Felicitar el cumpleaños (regla opcional)', () => {
     await expect(dialogo).toContainText('no felicitaría a nadie');
     await expect(dialogo).toContainText('de tus 363 clientes, ninguna tiene guardada su fecha de nacimiento y 13 han aceptado recibir novedades');
     await expect(dialogo).toContainText('Hacen falta las dos cosas');
-    await expect(dialogo).toContainText('al apuntarse desde tu web o al firmar su ficha de salud, o si la importas');
+    await expect(dialogo).toContainText('al anotarse desde tu web o al firmar su ficha de salud, o si la importás');
   });
 
   test('si el servidor no ha podido contar, lo dice en vez de inventar un cero', async ({ page }) => {
@@ -252,7 +252,7 @@ test.describe('Felicitar el cumpleaños (regla opcional)', () => {
     await interruptor.click({ timeout: 30_000 });
     await page.getByRole('dialog').getByRole('button', { name: 'Sí, activarla' }).click();
     await expect.poll(() => cuenta.cambios.length).toBeGreaterThan(0);
-    await expect(page.getByText(/no tienes permiso/i).first()).toBeVisible();
+    await expect(page.getByText(/no tenés permiso/i).first()).toBeVisible();
     await expect(interruptor).toHaveAttribute('aria-checked', 'false');
   });
 

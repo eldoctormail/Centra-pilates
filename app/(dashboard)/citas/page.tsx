@@ -223,7 +223,7 @@ function CitaCard({
                 <CheckCircle2 size={16} className="text-success" />
               </span>
             ) : yaGenerado ? (
-              <span title="Cobro pendiente de confirmar: míralo en Cobros antes de volver a cobrar esta cita" aria-label="Cobro pendiente de confirmar">
+              <span title="Cobro pendiente de confirmar: miralo en Cobros antes de volver a cobrar esta cita" aria-label="Cobro pendiente de confirmar">
                 <Loader2 size={16} className="text-warning animate-spin" />
               </span>
             ) : puedeCobrar ? (
@@ -495,7 +495,7 @@ export default function CitasPage() {
       // Puede pasar si el precio se quitó/editó mientras el diálogo estaba
       // abierto — antes esto no daba ningún aviso y el botón "Confirmar
       // cobro" simplemente no hacía nada, sin explicar por qué.
-      setErrorCobro('Esta cita ya no tiene precio fijado. Ciérralo y edítala antes de cobrar.');
+      setErrorCobro('Esta cita ya no tiene precio fijado. Cerralo y editala antes de cobrar.');
       return;
     }
     // El id del recibo sale de la cita: así «esta cita ya tiene su recibo» lo sabe la base de datos y no
@@ -503,7 +503,7 @@ export default function CitasPage() {
     // el doble recibo): se dice que esa cita no se cobra desde aquí.
     const reciboId = idReciboDeCita(cita.id);
     if (!reciboId) {
-      setErrorCobro('Esta cita no se puede cobrar desde aquí. Cóbrala desde «Nuevo cobro» en Cobros.');
+      setErrorCobro('Esta cita no se puede cobrar desde acá. Cobrala desde «Nuevo cobro» en Cobros.');
       return;
     }
     setProcesandoCobro(true);
@@ -535,7 +535,7 @@ export default function CitasPage() {
       setProcesandoCobro(false);
       setCobrandoId(null);
       setAvisoDineroMovido(true);
-      setErrorLista(`No se ha podido confirmar el cobro de esta cita. ${res.error} No vuelvas a pulsar "Confirmar cobro".`);
+      setErrorLista(`No se ha podido confirmar el cobro de esta cita. ${res.error} No vuelvas a tocar "Confirmar cobro".`);
       return;
     }
     const rCita = await updateCita(cita.id, { pagada: true });
@@ -544,8 +544,8 @@ export default function CitasPage() {
     if (!res.ok) {
       setAvisoDineroMovido(true);
       setErrorLista(rCita.ok
-        ? 'El cobro se registró, pero hubo un problema al sellar la factura. Revísalo en Cobros.'
-        : `El cobro se registró, pero hubo un problema al sellar la factura Y al guardar el estado de la cita. Revísalo en Cobros — no vuelvas a pulsar "Confirmar cobro" para esta cita. (${rCita.error})`);
+        ? 'El cobro se registró, pero hubo un problema al sellar la factura. Revisalo en Cobros.'
+        : `El cobro se registró, pero hubo un problema al sellar la factura Y al guardar el estado de la cita. Revisalo en Cobros — no vuelvas a tocar "Confirmar cobro" para esta cita. (${rCita.error})`);
       return;
     }
     if (!rCita.ok) {
@@ -721,7 +721,7 @@ export default function CitasPage() {
             imagen="citas"
             tono="indigo"
             Icono={Clock}
-            titulo="Reserva tu primera cita"
+            titulo="Reservá tu primera cita"
             texto="Las sesiones de una en una, con su hueco en la agenda y su precio, aparte de las clases de grupo."
             ejemplos={[
               { accion: 'Valoración inicial', cuando: 'antes de que un cliente empiece en las clases de grupo' },
@@ -735,7 +735,7 @@ export default function CitasPage() {
           <EmptyState
             icono={Clock}
             titulo="No hay citas que mostrar"
-            descripcion="Prueba a cambiar el filtro o crear una nueva cita"
+            descripcion="Probá a cambiar el filtro o crear una nueva cita"
           />
         ) : (
           filtered.map((cita) => {
@@ -902,7 +902,7 @@ export default function CitasPage() {
                 <AlertTriangle size={14} className="shrink-0 mt-0.5 text-warning" />
                 <p>
                   <span className="font-bold">{getInstructor(form.instructorId)?.nombre ?? 'La instructora'}</span> ya
-                  tiene algo agendado: {conflictoInstructor.map((c) => `${formatHoraCorta(c.inicio)}–${formatHoraCorta(c.fin)}`).join(', ')}. Revisa antes de guardar.
+                  tiene algo agendado: {conflictoInstructor.map((c) => `${formatHoraCorta(c.inicio)}–${formatHoraCorta(c.fin)}`).join(', ')}. Revisá antes de guardar.
                 </p>
               </div>
             )}
@@ -951,7 +951,7 @@ export default function CitasPage() {
                   {emiteFacturas ? 'Se generará un recibo cobrado y una factura al contado por' : 'Se registrará un recibo cobrado por'}{' '}
                   <span className="font-semibold text-foreground">{cita.precio != null ? formatEuro(cita.precio) : ''}</span>
                   {' '}a nombre de <span className="font-semibold text-foreground">{socio ? `${socio.nombre} ${socio.apellidos}` : 'este cliente'}</span>.
-                  No se puede deshacer con un clic — si te has equivocado, gestiónalo después desde Cobros.
+                  No se puede deshacer con un clic — si te equivocaste, gestionalo después desde Cobros.
                 </p>
                 {errorCobro && (
                   <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">

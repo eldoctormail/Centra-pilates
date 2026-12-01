@@ -15,10 +15,10 @@ test('la hora de la pasada es la del cron del cobro automático', () => {
   const m = fuente.match(/id: 'dunning-dispatcher', triggers: \[\{ cron: '(\d+) (\d+) \* \* \*' \}\]/);
   assert.ok(m, 'no encuentro el cron del dispatcher del cobro automático');
   assert.deepEqual({ hora: Number(m[2]), minuto: Number(m[1]) }, { ...PASADA_COBRO_AUTOMATICO_UTC },
-    'si cambia la hora del cron, cambia lo que la pantalla promete');
+    'si cambia la hora del cron, cambiá lo que la pantalla promete');
 });
 
-test('la pasada coge lo vencido hasta su hora: un segundo después, al día siguiente', () => {
+test('la pasada toma lo vencido hasta su hora: un segundo después, al día siguiente', () => {
   assert.equal(primeraPasadaDesde(d('2026-10-06T08:00:00Z')).toISOString(), '2026-10-06T08:30:00.000Z');
   assert.equal(primeraPasadaDesde(d('2026-10-06T08:30:00Z')).toISOString(), '2026-10-06T08:30:00.000Z');
   // El reintento se guarda con la hora en que se procesó el fallo, unos segundos después de la pasada.
@@ -26,7 +26,7 @@ test('la pasada coge lo vencido hasta su hora: un segundo después, al día sigu
   assert.equal(primeraPasadaDesde(d('2026-10-31T23:59:00Z')).toISOString(), '2026-11-01T08:30:00.000Z', 'cambia de mes');
 });
 
-test('un reintento ya vencido que la pasada de hoy no cogió espera a la siguiente', () => {
+test('un reintento ya vencido que la pasada de hoy no tomó espera a la siguiente', () => {
   // Hoy a las 07:00 aún no ha pasado: lo coge la de hoy.
   assert.equal(pasadaQueLoCoge(d('2026-10-05T08:30:10Z'), d('2026-10-06T07:00:00Z')).toISOString(), '2026-10-06T08:30:00.000Z');
   // A las 12:00 la de hoy ya pasó (y no lo cogió): mañana.
@@ -40,7 +40,7 @@ const TARJETA = { stripeCustomerId: 'cus_1', stripePaymentMethodId: 'pm_1', tarj
 const AHORA = d('2026-10-06T12:00:00Z');
 const base = { recibo: RECIBO, cuota: { estado: 'ACTIVA' }, estudioConStripe: true, clienta: TARJETA, ahora: AHORA };
 
-test('se cobra sola: con su tarjeta, el día de la pasada que lo coge', () => {
+test('se cobra sola: con su tarjeta, el día de la pasada que lo toma', () => {
   assert.deepEqual(reintentoAutomatico(base), { tipo: 'SE_COBRA_SOLO', cuando: d('2026-10-10T08:30:00Z'), metodo: 'TARJETA' });
   // Domiciliación de Stripe preferida.
   const sepa = reintentoAutomatico({ ...base, clienta: { ...TARJETA, metodoPagoPreferido: 'SEPA', sepaPaymentMethodId: 'pm_sepa' } });

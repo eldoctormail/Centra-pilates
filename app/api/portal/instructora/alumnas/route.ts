@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'No ha dado su consentimiento para guardar datos de salud, así que no se puede guardar la nota.', code: 'SIN_CONSENTIMIENTO' }, { status: 409 });
       }
       if (r === 'CLASE_NO_VALIDA') {
-        return NextResponse.json({ error: 'Esa clase ya no cuenta como una suya contigo. Elige otra o «Sin una clase concreta».', code: 'CLASE_NO_VALIDA' }, { status: 400 });
+        return NextResponse.json({ error: 'Esa clase ya no cuenta como una suya con vos. Elegí otra o «Sin una clase concreta».', code: 'CLASE_NO_VALIDA' }, { status: 400 });
       }
       return NextResponse.json({ ok: true, nota: r }, { headers: { 'Cache-Control': 'no-store' } });
     }
@@ -76,10 +76,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(ficha);
   } catch (err) {
     if (accion === 'nota') {
-      return errorInterno('portal/instructora/alumnas:nota', err, 'No hemos podido guardar la nota. Vuelve a intentarlo.');
+      return errorInterno('portal/instructora/alumnas:nota', err, 'No hemos podido guardar la nota. Volvé a intentarlo.');
     }
     return accion === 'salud'
-      ? errorInterno('portal/instructora/alumnas:salud', err, 'No hemos podido abrir sus avisos de salud. Vuelve a intentarlo.')
-      : errorInterno('portal/instructora/alumnas:POST', err, 'No hemos podido cargar tus clientes. Vuelve a intentarlo.');
+      ? errorInterno('portal/instructora/alumnas:salud', err, 'No hemos podido abrir sus avisos de salud. Volvé a intentarlo.')
+      : errorInterno('portal/instructora/alumnas:POST', err, 'No hemos podido cargar tus clientes. Volvé a intentarlo.');
   }
 }

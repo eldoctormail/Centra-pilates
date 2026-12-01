@@ -54,7 +54,7 @@ export function cifrasDeLaSocia({
   // 1. Las clases a las que ha venido.
   const asistidas = reservas.filter((r) => r.estado === 'asistida').length;
   if (asistidas > 0) {
-    const texto = asistidas === 1 ? 'clase contigo' : 'clases contigo';
+    const texto = asistidas === 1 ? 'clase con vos' : 'clases con vos';
     cifras.push({ valor: String(asistidas), texto, destino: null, etiqueta: `${asistidas} ${texto}` });
   }
 
@@ -111,7 +111,7 @@ export function cifrasDeLaSocia({
     return { cifras, sinCifras: { tipo: 'proxima', texto: `Tu próxima clase: ${fechaCorta(proxima.c.fecha)} · ${proxima.c.hora}`, destino: href(`/mis-reservas/${proxima.r.id}`) } };
   }
   if (recienLlegada) {
-    return { cifras, sinCifras: { tipo: 'primera', texto: 'Aún no has venido a ninguna clase.', accion: 'Elegir mi primera clase', destino: href('/reservar') } };
+    return { cifras, sinCifras: { tipo: 'primera', texto: 'Aún no viniste a ninguna clase.', accion: 'Elegir mi primera clase', destino: href('/reservar') } };
   }
-  return { cifras, sinCifras: { tipo: 'reservar', texto: 'Reserva tu próxima clase', destino: href('/reservar') } };
+  return { cifras, sinCifras: { tipo: 'reservar', texto: 'Reservá tu próxima clase', destino: href('/reservar') } };
 }

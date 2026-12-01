@@ -121,8 +121,8 @@ export async function rechazoCompraPrueba(admin: SupabaseClient, p: {
   const enCurso = await pruebaEnCursoEnOtraClase(admin, p.studioId, quienPaga(p.socioId, p.email ?? null), p.sesionId, p.cerrarPagoAbierto);
   if (enCurso !== 'no') {
     return enCurso === 'si'
-      ? { status: 409, codigo: 'prueba-en-curso', error: 'Ya tienes tu clase de prueba a medio pagar en otra clase. No te hemos cobrado nada.' }
-      : { status: 409, codigo: 'prueba-no-disponible', error: 'No hemos podido comprobar tu clase de prueba. Inténtalo en un momento: no te hemos cobrado nada.' };
+      ? { status: 409, codigo: 'prueba-en-curso', error: 'Ya tenés tu clase de prueba a medio pagar en otra clase. No te hemos cobrado nada.' }
+      : { status: 409, codigo: 'prueba-no-disponible', error: 'No hemos podido comprobar tu clase de prueba. Intentalo en un momento: no te hemos cobrado nada.' };
   }
   return null;
 }

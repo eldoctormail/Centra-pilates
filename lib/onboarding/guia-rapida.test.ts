@@ -10,7 +10,7 @@ const vacio: DatosOnboarding = {
 };
 const guia = (d: Partial<DatosOnboarding>) => guiaRapida(calcularOnboarding({ ...vacio, ...d }).categorias);
 
-test('recién creado: 1 de 5, y solo «Crea tu estudio» está hecho', () => {
+test('recién creado: 1 de 5, y solo «Creá tu estudio» está hecho', () => {
   const g = guia({});
   assert.equal(g.total, 5);
   assert.equal(g.hechos, 1);

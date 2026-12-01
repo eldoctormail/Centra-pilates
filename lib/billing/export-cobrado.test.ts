@@ -6,7 +6,7 @@ const fila = (p: Partial<FilaCobrada>): FilaCobrada => ({
   fechaCobro: '2026-10-02', nombre: 'Ana Ruiz', concepto: 'Bono 10', importe: 100, importeDevuelto: 0, neto: 100, metodo: 'EFECTIVO', estado: 'COBRADO', ...p,
 });
 
-test('el fichero de la gestoría: BOM, cabecera, ordenado por fecha, con comillas escapadas', () => {
+test('el archivo de la gestoría: BOM, cabecera, ordenado por fecha, con comillas escapadas', () => {
   const csv = csvLoCobrado([
     fila({ fechaCobro: '2026-10-05', concepto: 'Clase "suelta"', importe: 15, neto: 15 }),
     fila({ fechaCobro: '2026-10-01', importe: 100, importeDevuelto: 20, neto: 80, metodo: null }),

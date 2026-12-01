@@ -22,7 +22,7 @@ export function CierreHome() {
       </div>
       <div className="wh-cierre-cuerpo">
         <h2 id="wh-cierre-h" className="wh-h2">Tu estudio, bajo control desde hoy.</h2>
-        <p className="wh-lead">Empieza gratis, sin tarjeta. Tu horario y tu página de reservas, listos en tu primera sesión. Y si no te convence, te llevas tus datos.</p>
+        <p className="wh-lead">Empezá gratis, sin tarjeta. Tu horario y tu página de reservas, listos en tu primera sesión. Y si no te convence, te llevás tus datos.</p>
         <div className="wh-cierre-acciones">
           <Link href={ALTA} className="wh-boton wh-boton-arena wh-cierre-boton">{CTA_ALTA}</Link>
           <Link href={HEROE_CAMBIARSE.href} className="wh-boton wh-boton-contorno-claro">{HEROE_CAMBIARSE.label}</Link>

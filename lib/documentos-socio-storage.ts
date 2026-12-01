@@ -14,7 +14,7 @@ const MIME_ADMITIDOS = ['application/pdf', 'image/png', 'image/jpeg'];
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB — igual que el límite del bucket.
 
 export function validarDocumentoSocio(file: File): string | null {
-  if (!MIME_ADMITIDOS.includes(file.type)) return 'Formato no admitido. Usa PDF, PNG o JPG.';
+  if (!MIME_ADMITIDOS.includes(file.type)) return 'Formato no admitido. Usá PDF, PNG o JPG.';
   if (file.size > MAX_BYTES) return 'El archivo pesa demasiado (máximo 10 MB).';
   return null;
 }

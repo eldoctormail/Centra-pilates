@@ -39,9 +39,9 @@ test('con ciudad pero sin especialidades, aterriza en el paso "Especialidades"',
   assert.equal(PASOS_ONBOARDING[idx].titulo, 'Especialidades');
 });
 
-test('con ciudad y especialidades pero sin tipo de trabajo, aterriza en "Cómo quieres trabajar" — NUNCA salta directo al final', () => {
+test('con ciudad y especialidades pero sin tipo de trabajo, aterriza en "Cómo querés trabajar" — NUNCA salta directo al final', () => {
   const idx = pasoIncompletoDe(perfil({ ciudad: 'Barcelona', especialidades: ['reformer'], tipoTrabajo: [], estado: 'draft' }));
-  assert.equal(PASOS_ONBOARDING[idx].titulo, 'Cómo quieres trabajar');
+  assert.equal(PASOS_ONBOARDING[idx].titulo, 'Cómo querés trabajar');
 });
 
 test('con tipo de trabajo pero sin horarios, aterriza en "Disponibilidad"', () => {

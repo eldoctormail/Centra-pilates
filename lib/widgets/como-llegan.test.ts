@@ -7,23 +7,23 @@ const boton = 'Publicar en mi web';
 test('dentro de una página, por id y con el estilo: lo de la maqueta aprobada', () => {
   assert.equal(
     fraseComoLlegan({ metodo: 'iframe', porId: true, sigueElEstilo: true, boton }),
-    'Lo pegas una vez. Tus clases, precios y lugares se actualizan solos; el estilo y lo que enseña llegan cuando pulsas «Publicar en mi web».',
+    'Lo pegás una vez. Tus clases, precios y lugares se actualizan solos; el estilo y lo que enseña llegan cuando tocás «Publicar en mi web».',
   );
 });
 
 test('un código de antes (sin id): lo que enseña pide pegarlo otra vez, y se dice', () => {
   const f = fraseComoLlegan({ metodo: 'popup', porId: false, sigueElEstilo: true, boton });
-  assert.match(f, /el estilo llega cuando pulsas «Publicar en mi web»/);
-  assert.match(f, /Si cambias lo que enseña, tendrás que pegarlo otra vez\./);
+  assert.match(f, /el estilo llega cuando tocás «Publicar en mi web»/);
+  assert.match(f, /Si cambiás lo que enseña, tendrás que pegarlo otra vez\./);
 });
 
 test('con un diseño propio, el estilo de tus widgets no le llega: nunca se promete', () => {
   const porId = fraseComoLlegan({ metodo: 'iframe', porId: true, sigueElEstilo: false, boton });
   assert.doesNotMatch(porId, /el estilo/);
-  assert.match(porId, /lo que enseña y su diseño propio llegan cuando pulsas/);
+  assert.match(porId, /lo que enseña y su diseño propio llegan cuando tocás/);
   const congelado = fraseComoLlegan({ metodo: 'nativa', porId: false, sigueElEstilo: false, boton });
   assert.doesNotMatch(congelado, /«Publicar en mi web»/);
-  assert.match(congelado, /Si cambias lo que enseña o su diseño propio, tendrás que pegarlo otra vez\./);
+  assert.match(congelado, /Si cambiás lo que enseña o su diseño propio, tendrás que pegarlo otra vez\./);
 });
 
 test('un enlace o un botón a la página: nada que publicar, la página se ve como su app', () => {

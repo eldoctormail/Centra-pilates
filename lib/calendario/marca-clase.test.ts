@@ -23,7 +23,7 @@ test('una sola marca, la más importante: sin cubrir gana a floja y a la lista d
 
 test('sin instructora dice en qué punto está la sustitución', () => {
   assert.equal(marcaDeClase(clase({ estado: 'SIN_INSTRUCTORA', sustitucionEstado: 'contactando' }), AHORA).aviso?.texto, 'Buscando sustituta');
-  assert.equal(marcaDeClase(clase({ estado: 'SIN_INSTRUCTORA', sustitucionEstado: 'pendiente_aprobacion' }), AHORA).aviso?.texto, 'Espera tu visto bueno');
+  assert.equal(marcaDeClase(clase({ estado: 'SIN_INSTRUCTORA', sustitucionEstado: 'pendiente_aprobacion' }), AHORA).aviso?.texto, 'Esperá tu visto bueno');
   assert.equal(marcaDeClase(clase({ estado: 'SIN_INSTRUCTORA', sustitucionEstado: 'agotada' }), AHORA).aviso?.texto, 'Nadie ha aceptado');
   assert.equal(
     marcaDeClase(clase({ estado: 'SIN_INSTRUCTORA', instructoraInactiva: true }), AHORA).aviso?.detalle,

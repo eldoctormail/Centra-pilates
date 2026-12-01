@@ -21,7 +21,7 @@ export function AvisoEdicion() {
   if (!ES || !enInicio || cerrado !== false) return null;
   return (
     <section data-aviso-edicion="" aria-label={`Novedad: ${EDICION.nombre} ${EDICION.temporada}`} className="relative mb-4">
-      <p className="mb-2 text-[13px] text-muted-foreground">Hemos estrenado panel nuevo. Mira todo lo que ha cambiado:</p>
+      <p className="mb-2 text-[13px] text-muted-foreground">Hemos estrenado panel nuevo. Mirá todo lo que ha cambiado:</p>
       <BannerEdicion className="ed-banner--aviso" />
       <button
         type="button"

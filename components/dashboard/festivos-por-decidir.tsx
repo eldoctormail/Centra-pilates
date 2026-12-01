@@ -52,7 +52,7 @@ export function FestivosPorDecidir({ onToast }: { onToast: (m: string) => void }
     const r = await listarFestivos(si ? 'todos' : 'aviso');
     setCargandoTodos(false);
     if (r) { setLista(r); setTodos(si); }
-    else setErrorTodos('No se han podido leer los feriados. Inténtalo de nuevo.');
+    else setErrorTodos('No se han podido leer los feriados. Intentalo de nuevo.');
   }
 
   async function decidir(f: FestivoConClases, accion: 'abrir' | 'cerrar') {
@@ -70,7 +70,7 @@ export function FestivosPorDecidir({ onToast }: { onToast: (m: string) => void }
       invalidarEstadoEstudio();
       const cuando = fechaDelFestivo(f.fecha, lista?.hoy ?? f.fecha);
       onToast(accion === 'abrir'
-        ? `Apuntado: el ${cuando} abres. No te lo volvemos a preguntar; si cambias de idea, ciérralo en Configuración › Mi estudio.`
+        ? `Anotado: el ${cuando} abrís. No te lo volvemos a preguntar; si cambiás de idea, cerralo en Configuración › Mi estudio.`
         : `${cuando.charAt(0).toUpperCase()}${cuando.slice(1)}: ${'texto' in r ? r.texto : 'día cerrado'}`);
     } finally {
       enviandoRef.current = false;
@@ -137,9 +137,9 @@ export function FestivosPorDecidir({ onToast }: { onToast: (m: string) => void }
       <p className="mt-2 text-[11px] text-muted-foreground text-pretty">
         {zona ? `Feriados oficiales de ${zona}, según la dirección de tu estudio. ` : ''}
         {/* Con festivos propios guardados (módulo Festivos), los locales que añadió también cuentan. */}
-        {lista.propios ? 'Y los que has añadido en Feriados.' : 'No incluye las fiestas locales de tu municipio.'}
+        {lista.propios ? 'Y los que agregaste en Feriados.' : 'No incluye las fiestas locales de tu municipio.'}
         {corrigeDireccion
-          ? <> Si la dirección no es la de tu sala, <Link href="/configuracion?tab=estudio#datos-y-contacto" className="underline underline-offset-2">corrígela</Link>.</>
+          ? <> Si la dirección no es la de tu sala, <Link href="/configuracion?tab=estudio#datos-y-contacto" className="underline underline-offset-2">corregila</Link>.</>
           : ' Si la dirección no es la de tu sala, puede corregirla la propietaria en Configuración.'}
       </p>
 

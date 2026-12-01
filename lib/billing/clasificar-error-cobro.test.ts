@@ -36,7 +36,7 @@ test('5xx de Stripe: desenlace desconocido, transitorio', () => {
   assert.equal(clasificarErrorCobro(err), 'ERROR_TRANSITORIO');
 });
 
-test('rate limit sostenido: transitorio (el SDK ya reintentó solo antes de llegar aquí)', () => {
+test('rate limit sostenido: transitorio (el SDK ya reintentó solo antes de llegar acá)', () => {
   const err = new Stripe.errors.StripeRateLimitError(raw('rate_limit_error') as never);
   assert.equal(clasificarErrorCobro(err), 'ERROR_TRANSITORIO');
 });

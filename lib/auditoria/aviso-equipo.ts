@@ -43,13 +43,13 @@ export const AVISO_PARA_LA_PERSONA =
 export const AVISO_AL_DAR_DE_ALTA =
   'Lo que esta persona haga con el dinero en el panel (recibos, cuotas, planes, reembolsos, ingresos) quedará '
   + `anotado: quién, cuándo y qué valor había antes. Solo lo ve la propietaria y se guarda ${PLAZO}. `
-  + 'El correo de invitación se lo cuenta; si no se lo envías, díselo tú.';
+  + 'El correo de invitación se lo cuenta; si no se lo enviás, díselo vos.';
 
 /** La nota fija de la pantalla de Equipo, para la propietaria. */
 export const AVISO_EN_LA_PANTALLA_DE_EQUIPO =
   'Los cambios de dinero de quien trabaja en el panel se anotan en Cobros → Cambios del equipo: quién, cuándo y '
-  + `qué valor había antes. Solo lo ves tú y se guarda ${PLAZO}. Quien invitas lo lee en su correo de invitación; `
-  + 'a quien ya trabaja contigo, avísale tú.';
+  + `qué valor había antes. Solo lo ves vos y se guarda ${PLAZO}. Quien invitás lo lee en su correo de invitación; `
+  + 'a quien ya trabaja con vos, avisale vos.';
 
 /** La frase de conservación que acompaña al propio historial. */
 export const AVISO_DE_CONSERVACION = `Cada entrada se guarda ${PLAZO} y después se borra sola.`;

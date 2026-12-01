@@ -18,8 +18,8 @@ const articulo: Articulo = {
     'inversión para un estudio de pilates',
     'cuánto cuesta montar un negocio de pilates',
   ],
-  respuesta: 'Cuánto cuesta abrir un estudio de pilates depende sobre todo de cuántos reformers compres y del local. Como referencia, un reformer profesional cuesta de 2.891,90 € a 6.037,90 € con IVA en la tienda oficial de Elina Pilates, así que seis máquinas suman de 17.351,40 € a 36.227,40 €. A eso se añaden la fianza del local (dos mensualidades por ley), la obra, las tasas, los seguros, el software, la cuota de autónoma y un colchón para los primeros meses.',
-  entradilla: 'Cuánto cuesta abrir un estudio de pilates depende de decisiones tuyas, pero casi cada partida tiene un precio que se puede consultar. Aquí están los que hemos verificado, con su fuente y su fecha, y cómo calcular los que dependen de tu local y de tu municipio.',
+  respuesta: 'Cuánto cuesta abrir un estudio de pilates depende sobre todo de cuántos reformers compres y del local. Como referencia, un reformer profesional cuesta de 2.891,90 € a 6.037,90 € con IVA en la tienda oficial de Elina Pilates, así que seis máquinas suman de 17.351,40 € a 36.227,40 €. A eso se agregan la fianza del local (dos mensualidades por ley), la obra, las tasas, los seguros, el software, la cuota de autónoma y un colchón para los primeros meses.',
+  entradilla: 'Cuánto cuesta abrir un estudio de pilates depende de decisiones tuyas, pero casi cada partida tiene un precio que se puede consultar. Acá están los que hemos verificado, con su fuente y su fecha, y cómo calcular los que dependen de tu local y de tu municipio.',
   secciones: [
     {
       id: 'partidas',
@@ -27,7 +27,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Separa la **inversión inicial**, lo que pagas una vez antes de abrir, de los **gastos fijos**, lo que pagas cada mes pase lo que pase. Donde no hay un precio público fiable, te decimos cómo sacar el tuyo.',
+          texto: 'Separá la **inversión inicial**, lo que pagás una vez antes de abrir, de los **gastos fijos**, lo que pagás cada mes pase lo que pase. Donde no hay un precio público fiable, te decimos cómo sacar el tuyo.',
         },
         {
           t: 'tabla',
@@ -42,12 +42,12 @@ const articulo: Articulo = {
             ['Registro de marca', 'Inversión', '127,88 € la primera clase, trámite electrónico (OEPM)'],
             ['Seguro de responsabilidad civil', 'Gasto fijo', 'Desde 155 €/año la de una monitora, según un comparador; la del estudio, a presupuesto'],
             ['Cuota de autónoma', 'Gasto fijo', 'Cuota reducida de 80 €/mes los 12 primeros meses (cuantía legal de 2023-2025)'],
-            ['Software de reservas y cobros', 'Gasto fijo', 'Centra: Founding Studio gratis (hasta 150 reservas al mes; si pasas de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido'],
+            ['Software de reservas y cobros', 'Gasto fijo', 'Centra: Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido'],
             ['Comisiones de cobro', 'Variable', 'Stripe: 1,5 % + 0,25 € por pago con tarjeta estándar del EEE'],
             ['Instructoras', 'Gasto fijo o variable', '[Cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates)'],
             ['Marketing de apertura', 'Inversión', 'Tu plan: web, fotos, anuncios y preventa'],
           ],
-          nota: 'Precios consultados el 25 de septiembre de 2026 en la web de cada fabricante, tienda u organismo; el detalle y la fuente de cada uno, en las secciones siguientes. Cambian: compruébalos antes de comprar.',
+          nota: 'Precios consultados el 25 de septiembre de 2026 en la web de cada fabricante, tienda u organismo; el detalle y la fuente de cada uno, en las secciones siguientes. Cambian: comprobalos antes de comprar.',
         },
       ],
     },
@@ -76,7 +76,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: '**Qué sube el precio de una máquina reformer.** El material (madera o aluminio), la altura de fisioterapia y los accesorios. La torre es el ejemplo más claro: en Elina Pilates, el HL1 cuesta 2.390 € sin IVA, y con torre, 3.150 €. Para un estudio, comprueba que la garantía cubre uso profesional: hay modelos que la marca vende solo para casa.',
+          texto: '**Qué sube el precio de una máquina reformer.** El material (madera o aluminio), la altura de fisioterapia y los accesorios. La torre es el ejemplo más claro: en Elina Pilates, el HL1 cuesta 2.390 € sin IVA, y con torre, 3.150 €. Para un estudio, comprobá que la garantía cubre uso profesional: hay modelos que la marca vende solo para casa.',
         },
         {
           t: 'p',
@@ -84,7 +84,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: '**Segunda mano.** Abarata la partida, pero sin precio de referencia fiable: depende del modelo, los años y el uso. Prueba la máquina, revisa muelles, cuerdas y ruedas del carro, y pregunta qué garantía tiene.',
+          texto: '**Segunda mano.** Abarata la partida, pero sin precio de referencia fiable: depende del modelo, los años y el uso. Probá la máquina, revisá muelles, cuerdas y ruedas del carro, y preguntá qué garantía tiene.',
         },
       ],
     },
@@ -94,25 +94,25 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'El alquiler cambia tanto de una calle a otra que una media nacional te serviría de poco. Calcula tu referencia así:',
+          texto: 'El alquiler cambia tanto de una calle a otra que una media nacional te serviría de poco. Calculá tu referencia así:',
         },
         {
           t: 'lista',
           ordenada: true,
           items: [
-            'Decide los metros: la sala (en el ejemplo de [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates), unos 36 m² para seis reformers con holgura) más recepción, vestuarios y aseos.',
-            'Busca en los portales inmobiliarios locales en alquiler de ese tamaño en tu zona y apunta precio y metros de al menos diez anuncios.',
-            'Divide cada precio entre sus metros y quédate con el valor del medio: es tu precio por m² al mes de referencia.',
-            'Multiplícalo por tus metros: esa es la renta que tiene que caber en tus números.',
+            'Decidí los metros: la sala (en el ejemplo de [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates), unos 36 m² para seis reformers con holgura) más recepción, vestuarios y aseos.',
+            'Buscá en los portales inmobiliarios locales en alquiler de ese tamaño en tu zona y apuntá precio y metros de al menos diez anuncios.',
+            'Dividí cada precio entre sus metros y quedate con el valor del medio: es tu precio por m² al mes de referencia.',
+            'Multiplicalo por tus metros: esa es la renta que tiene que caber en tus números.',
           ],
         },
         {
           t: 'p',
-          texto: 'Al firmar pagarás la **fianza legal de dos mensualidades**, que la Ley de Arrendamientos Urbanos fija para los alquileres de uso distinto de vivienda, y, si se pacta, una garantía adicional, como un aval. Negocia también meses de carencia: mientras haces la obra y tramitas la licencia pagas alquiler sin ingresar nada.',
+          texto: 'Al firmar pagarás la **fianza legal de dos mensualidades**, que la Ley de Arrendamientos Urbanos fija para los alquileres de uso distinto de vivienda, y, si se pacta, una garantía adicional, como un aval. Negocia también meses de carencia: mientras hacés la obra y tramitas la licencia pagás alquiler sin ingresar nada.',
         },
         {
           t: 'p',
-          texto: '**Obra.** Suelo, vestuarios, aseo accesible, climatización, iluminación, insonorización y lo que pida el Código Técnico de la Edificación en accesibilidad y seguridad. No hay un precio por metro que valga para cualquier local: pide varios presupuestos con el mismo alcance, y el proyecto técnico si tu ayuntamiento lo exige.',
+          texto: '**Obra.** Suelo, vestuarios, aseo accesible, climatización, iluminación, insonorización y lo que pida el Código Técnico de la Edificación en accesibilidad y seguridad. No hay un precio por metro que valga para cualquier local: pedí varios presupuestos con el mismo alcance, y el proyecto técnico si tu ayuntamiento lo exige.',
         },
       ],
     },
@@ -123,12 +123,12 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Tasas municipales.** La declaración responsable o la licencia llevan la tasa que fija la ordenanza fiscal de tu ayuntamiento; pídela antes de firmar el local y suma los honorarios de la técnica si necesitas proyecto. Qué trámites te tocan, en [requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates).',
-            '**Cuota de autónoma.** En tu primera alta, la cuota reducida: 80 € al mes durante 12 meses, ampliable otros 12 si tus rendimientos netos no llegan al salario mínimo. El Real Decreto-ley 13/2022 fijó esa cuantía para 2023-2025 y deja la de 2026 en adelante a los Presupuestos: confírmala en Import@ss. Después cotizarás según tus rendimientos.',
-            '**Sociedad limitada**, si la eliges: capital mínimo de 1 € desde la Ley 18/2022, más notaría, registro y gestoría.',
+            '**Tasas municipales.** La declaración responsable o la licencia llevan la tasa que fija la ordenanza fiscal de tu ayuntamiento; pedila antes de firmar el local y suma los honorarios de la técnica si necesitás proyecto. Qué trámites te tocan, en [requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates).',
+            '**Cuota de autónoma.** En tu primera alta, la cuota reducida: 80 € al mes durante 12 meses, ampliable otros 12 si tus rendimientos netos no llegan al salario mínimo. El Real Decreto-ley 13/2022 fijó esa cuantía para 2023-2025 y deja la de 2026 en adelante a los Presupuestos: confirmala en Import@ss. Después cotizarás según tus rendimientos.',
+            '**Sociedad limitada**, si la elegís: capital mínimo de 1 € desde la Ley 18/2022, más notaría, registro y gestoría.',
             '**Registro de marca.** 127,88 € la primera clase en trámite electrónico ante la OEPM (150,45 € en papel) y 82,84 € cada clase más, con las tasas vigentes desde el 1 de abril de 2026. Ideas de nombre, en [nombres para un estudio de pilates](/recursos/nombres-para-estudio-de-pilates).',
             '**Seguro de responsabilidad civil.** Un comparador de seguros publica la RC de una monitora deportiva con 300.000 € de cobertura desde 155 € al año (comparativa de septiembre de 2025). La póliza del estudio, que cubre también el local, te la tienen que presupuestar.',
-            '**Música.** Si pones música grabada en clase, suma las licencias de la SGAE y de Somos Música (AGEDI y AIE).',
+            '**Música.** Si ponés música grabada en clase, suma las licencias de la SGAE y de Somos Música (AGEDI y AIE).',
           ],
         },
       ],
@@ -139,11 +139,11 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'El software de reservas y cobros pesa poco al lado del alquiler, pero decide cuántas horas pasas contestando mensajes. Si buscas opciones gratuitas, las repasamos en [software de pilates gratis](/recursos/software-pilates-gratis); las de pago, comparadas, en [el mejor software para estudios de pilates](/recursos/mejor-software-para-estudios-de-pilates). Centra es gratis en el plan Founding Studio (hasta 150 reservas al mes; si pasas de ahí, 29 €) y cuesta 79 € al mes en el Estudio y 249 € en el Cadena, con IVA y sin permanencia ([precios](/precios)).',
+          texto: 'El software de reservas y cobros pesa poco al lado del alquiler, pero decide cuántas horas pasás contestando mensajes. Si buscás opciones gratuitas, las repasamos en [software de pilates gratis](/recursos/software-pilates-gratis); las de pago, comparadas, en [el mejor software para estudios de pilates](/recursos/mejor-software-para-estudios-de-pilates). Centra es gratis en el plan Founding Studio (hasta 150 reservas al mes; si pasás de ahí, 29 €) y cuesta 79 € al mes en el Estudio y 249 € en el Cadena, con IVA y sin permanencia ([precios](/precios)).',
         },
         {
           t: 'p',
-          texto: 'Súmale las **comisiones de cobro**. Stripe, por ejemplo, cobra en España un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo, un 2,8 % + 0,25 € con tarjeta premium y 0,35 € por adeudo directo SEPA, sin cuota mensual. En un bono de 100 € pagado con tarjeta estándar (ejemplo), la comisión sería de 1,75 €.',
+          texto: 'Sumale las **comisiones de cobro**. Stripe, por ejemplo, cobra en España un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo, un 2,8 % + 0,25 € con tarjeta premium y 0,35 € por adeudo directo SEPA, sin cuota mensual. En un bono de 100 € pagado con tarjeta estándar (ejemplo), la comisión sería de 1,75 €.',
         },
         {
           t: 'p',
@@ -171,7 +171,7 @@ const articulo: Articulo = {
             ['6 esterillas de estudio de 180 × 58 cm', '124,20 €', '6 × 20,70 € con IVA'],
             ['1 silla de pilates', '1.197,90 €', 'Elina Pilates, con IVA'],
             ['Registro de marca, 1 clase', '127,88 €', 'OEPM, trámite electrónico'],
-            ['Software: Founding Studio, si pasas de lo gratis, 12 meses', '348,00 €', '12 × 29 € con IVA (gratis hasta 150 reservas al mes)'],
+            ['Software: Founding Studio, si pasás de lo gratis, 12 meses', '348,00 €', '12 × 29 € con IVA (gratis hasta 150 reservas al mes)'],
             ['Cuota de autónoma, 12 meses', '960,00 €', '12 × 80 € de cuota reducida (confirma la vigente)'],
             ['**Subtotal con precio público**', '**20.109,38 €**', 'Suma de las filas anteriores'],
             ['Fianza del local', '2 × tu renta', 'Ley de Arrendamientos Urbanos'],
@@ -179,7 +179,7 @@ const articulo: Articulo = {
             ['Seguros', 'Tu presupuesto', 'Aseguradora o correduría'],
             ['Alquiler, instructoras y demás gastos hasta llenar', 'Tu previsión', '[Rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates)'],
           ],
-          nota: 'Ejemplo construido con precios publicados el 25 de septiembre de 2026 (Elina Pilates, OEPM, Centra y Seguridad Social). Incluye 12 meses de software y de cuota de autónoma. Comprueba si el precio de las máquinas incluye transporte y montaje.',
+          nota: 'Ejemplo construido con precios publicados el 25 de septiembre de 2026 (Elina Pilates, OEPM, Centra y Seguridad Social). Incluye 12 meses de software y de cuota de autónoma. Comprobá si el precio de las máquinas incluye transporte y montaje.',
         },
         {
           t: 'p',
@@ -187,11 +187,11 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: '**El IVA de la inversión.** Si tus clases llevan IVA, que es lo general (la DGT las consideró sujetas y no exentas en la consulta V2661-14; los matices, en [IVA en las clases de pilates](/recursos/iva-clases-de-pilates)), el IVA de lo que compras para el estudio se deduce, incluso el pagado antes de empezar la actividad si cumples los requisitos. Tu coste real en máquinas es entonces el precio sin IVA: 14.340 € por los seis HL1, aunque al comprar adelantes 17.351,40 €.',
+          texto: '**El IVA de la inversión.** Si tus clases llevan IVA, que es lo general (la DGT las consideró sujetas y no exentas en la consulta V2661-14; los matices, en [IVA en las clases de pilates](/recursos/iva-clases-de-pilates)), el IVA de lo que comprás para el estudio se deduce, incluso el pagado antes de empezar la actividad si cumplís los requisitos. Tu coste real en máquinas es entonces el precio sin IVA: 14.340 € por los seis HL1, aunque al comprar adelantes 17.351,40 €.',
         },
         {
           t: 'p',
-          texto: '**El colchón.** Cuenta con que el estudio no abrirá lleno: guarda caja para pagar los gastos fijos de los primeros meses mientras sube la ocupación. Cuántos meses, lo decide tu previsión, que puedes construir con [rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates).',
+          texto: '**El colchón.** Cuenta con que el estudio no abrirá lleno: guardá caja para pagar los gastos fijos de los primeros meses mientras sube la ocupación. Cuántos meses, lo decide tu previsión, que podés construir con [rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates).',
         },
       ],
     },
@@ -203,24 +203,24 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuánto cuesta poner un estudio de pilates reformer?',
-      a: 'Solo seis máquinas cuestan de 17.351,40 € a 36.227,40 € con IVA según el modelo (precios de Elina Pilates). A eso súmale la fianza del local, la obra, las tasas, los seguros, el software y un colchón para los primeros meses, que dependen de tu local y de tu municipio.',
+      a: 'Solo seis máquinas cuestan de 17.351,40 € a 36.227,40 € con IVA según el modelo (precios de Elina Pilates). A eso sumale la fianza del local, la obra, las tasas, los seguros, el software y un colchón para los primeros meses, que dependen de tu local y de tu municipio.',
     },
     {
       q: '¿Se puede abrir un estudio de pilates con poco dinero?',
-      a: 'Sí, si empiezas por mat: una esterilla de estudio cuesta desde 20,70 €, frente a los miles de euros de un reformer. O empieza con menos reformers y amplía cuando la ocupación lo pida. Lo que no conviene recortar es el seguro ni el colchón.',
+      a: 'Sí, si empezás por mat: una esterilla de estudio cuesta desde 20,70 €, frente a los miles de euros de un reformer. O empieza con menos reformers y amplía cuando la ocupación lo pida. Lo que no conviene recortar es el seguro ni el colchón.',
     },
     {
       q: '¿Los precios de los reformers llevan IVA?',
-      a: 'Depende de la tienda: Elina Pilates muestra los dos precios, sin IVA y con el 21 %. Si tu estudio repercute IVA en las clases, el IVA de las máquinas lo deduces en tus declaraciones, así que tu coste real es el precio sin IVA, aunque al comprar adelantes el total.',
+      a: 'Depende de la tienda: Elina Pilates muestra los dos precios, sin IVA y con el 21 %. Si tu estudio repercute IVA en las clases, el IVA de las máquinas lo deducís en tus declaraciones, así que tu coste real es el precio sin IVA, aunque al comprar adelantes el total.',
     },
     {
       q: '¿Cuánto cuesta el software para un estudio de pilates?',
-      a: 'Centra cuesta, según el plan: Founding Studio gratis (hasta 150 reservas al mes; si pasas de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido y sin permanencia. Aparte van las comisiones del procesador de pagos: con Stripe, un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo.',
+      a: 'Centra cuesta, según el plan: Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido y sin permanencia. Aparte van las comisiones del procesador de pagos: con Stripe, un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo.',
     },
     { q: '¿Cuánto cuesta montar un negocio de pilates?', a: 'Lo que tiene precio público suma unos 20.100 € en nuestro ejemplo: 6 reformers de gama de entrada, una silla, esterillas, el registro de la marca y 12 meses de software y de cuota de autónoma. Aparte van la fianza, la obra, las tasas y los seguros, que dependen de tu local y de tu municipio. Con reformers de gama alta, solo las máquinas pasan de 36.000 €.' },
     {
       q: '¿En cuánto tiempo se recupera la inversión de un estudio de pilates?',
-      a: 'No hay una cifra honesta que valga para todos: depende de la ocupación, de los precios y de los gastos fijos de tu local. Calcula cuántas plazas necesitas vender al mes para cubrir gastos y qué margen te queda por encima; con eso sale tu plazo.',
+      a: 'No hay una cifra honesta que valga para todos: depende de la ocupación, de los precios y de los gastos fijos de tu local. Calculá cuántas plazas necesitás vender al mes para cubrir gastos y qué margen te queda por encima; con eso sale tu plazo.',
     },
   ],
   fuentes: [
@@ -255,8 +255,8 @@ const articulo: Articulo = {
     '/precios',
   ],
   cta: {
-    titulo: 'Comprueba desde el primer mes si cada clase se paga',
-    texto: 'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora) y cobra bonos y cuotas online desde el primer día. Empieza gratis, sin tarjeta.',
+    titulo: 'Comprobá desde el primer mes si cada clase se paga',
+    texto: 'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora) y cobra bonos y cuotas online desde el primer día. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Los precios de equipamiento (Elina Pilates, Aerobic y Fitness, Merrithew) son del 25-sep-2026 y cambian a menudo: revisarlos antes de publicar.',

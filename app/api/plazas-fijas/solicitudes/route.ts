@@ -31,14 +31,14 @@ function sesionConPermiso(rol: Parameters<typeof puedeGestionarClientas>[0]) {
 export async function GET(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!sesionConPermiso(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!sesionConPermiso(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
   try {
     return NextResponse.json({ peticiones: await listarPeticionesPlazaFija(admin, sesion.studioId) });
   } catch (err) {
-    return errorInterno('plazas-fijas/solicitudes:GET', err, 'No se han podido cargar las peticiones de clase fija. Recarga la página.');
+    return errorInterno('plazas-fijas/solicitudes:GET', err, 'No se han podido cargar las peticiones de clase fija. Recargá la página.');
   }
 }
 
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!sesionConPermiso(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!sesionConPermiso(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const body = await req.json().catch(() => null) as { id?: unknown; aprobar?: unknown; motivo?: unknown; confirmarLimite?: unknown } | null;
   const id = typeof body?.id === 'string' ? body.id : null;
@@ -69,6 +69,6 @@ export async function POST(req: NextRequest) {
     if ('error' in r) return NextResponse.json({ error: r.error, codigo: r.codigo }, { status: r.status });
     return NextResponse.json(r);
   } catch (err) {
-    return errorInterno('plazas-fijas/solicitudes:POST', err, 'No se ha podido guardar la decisión. Inténtalo de nuevo.');
+    return errorInterno('plazas-fijas/solicitudes:POST', err, 'No se ha podido guardar la decisión. Intentalo de nuevo.');
   }
 }

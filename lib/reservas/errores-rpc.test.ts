@@ -51,7 +51,7 @@ test('cada código que lanza la RPC de reservar tiene traducción', () => {
     assert.ok(
       MENSAJE_RESERVA_RPC[codigo],
       `'${codigo}' lo lanza la RPC y no tiene traducción: saldría CRUDO en pantalla `
-      + `del mostrador. Añádelo a lib/reservas/errores-rpc.ts.`,
+      + `del mostrador. Agregalo a lib/reservas/errores-rpc.ts.`,
     );
   }
 });
@@ -83,7 +83,7 @@ test('un código no se confunde con otro que lo lleva dentro', () => {
   assert.equal(
     mensajeDeErrorReserva('LIMITE_SEMANAL_ACTIVIDAD'),
     MENSAJE_RESERVA_RPC.LIMITE_SEMANAL_ACTIVIDAD,
-    'Le estaría diciendo «has llegado a tu tope» a alguien a quien le quedan clases de la otra actividad.',
+    'Le estaría diciendo «llegaste a tu tope» a alguien a quien le quedan clases de la otra actividad.',
   );
   assert.equal(mensajeDeErrorReserva('LIMITE_SEMANAL'), MENSAJE_RESERVA_RPC.LIMITE_SEMANAL);
 });

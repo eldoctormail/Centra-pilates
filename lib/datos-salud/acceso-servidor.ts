@@ -23,7 +23,7 @@ export type ResultadoAcceso = { ok: true } | { ok: false; status: number; error:
 
 const DIA_MS = 24 * 60 * 60 * 1000;
 
-const NO_AUTORIZADO: ResultadoAcceso = { ok: false, status: 403, error: 'No tienes permiso para ver datos de salud.' };
+const NO_AUTORIZADO: ResultadoAcceso = { ok: false, status: 403, error: 'No tenés permiso para ver datos de salud.' };
 const SIN_SERVIDOR: ResultadoAcceso = { ok: false, status: 500, error: 'No se ha podido comprobar el acceso a los datos de salud.' };
 
 /**
@@ -101,7 +101,7 @@ export async function comprobarAccesoSaludSocia(
 
   if (opciones.exigirConsentimiento
     && (!socio.consentimiento_salud_fecha || socio.consentimiento_salud_revocado_en)) {
-    return { ok: false, status: 403, error: 'Registra primero el consentimiento de salud de este cliente.' };
+    return { ok: false, status: 403, error: 'Registrá primero el consentimiento de salud de este cliente.' };
   }
   return { ok: true };
 }

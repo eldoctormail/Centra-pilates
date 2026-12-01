@@ -108,7 +108,7 @@ test('salir del Calendario ampliado no deja el panel sin menú', async ({ page }
   expect(await page.evaluate(() => document.documentElement.hasAttribute('data-panel-ampliado'))).toBe(false);
 });
 
-test('la ventana flotante se arrastra y se queda donde la dejas, también en otra pantalla y al recargar', async ({ page }) => {
+test('la ventana flotante se arrastra y se queda donde la dejás, también en otra pantalla y al recargar', async ({ page }) => {
   await calendario(page);
   await page.getByRole('button', { name: 'Abrir en una ventana flotante' }).click();
   await quieta(page);
@@ -161,7 +161,7 @@ test('soltarla fuera de la pantalla la devuelve entera, y plegada ocupa solo la 
   await expect(ventana(page)).toBeInViewport({ ratio: 1 });
 });
 
-test('desde otra pantalla, pulsar una clase de la ventana abre esa clase en el Calendario', async ({ page }) => {
+test('desde otra pantalla, tocar una clase de la ventana abre esa clase en el Calendario', async ({ page }) => {
   await calendario(page);
   await page.getByRole('button', { name: 'Abrir en una ventana flotante' }).click();
   await menu(page).getByRole('link', { name: 'Clientes' }).first().click();

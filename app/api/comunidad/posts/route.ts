@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   // consumidor era la UI (components/comunidad/comunidad-feed.tsx). Publicar
   // además dispara un push a TODAS las socias del segmento elegido en el body.
   if (!puedeModerarComunidad(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para publicar en la comunidad' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para publicar en la comunidad' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as {

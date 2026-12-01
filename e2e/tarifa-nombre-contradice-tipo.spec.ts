@@ -159,7 +159,7 @@ test.describe('Lo que no se vende se ve, y una repetida avisa', () => {
     await abrirFormulario(page, [filaPlan('p1', 'Tarifa Clase Suelta', 'PUNTUAL', 23, true)]);
     await page.getByRole('radio', { name: /Clase suelta/ }).click();
     await page.getByPlaceholder('Ej. Mensual ilimitado').fill('tarifa clase suelta');
-    await expect(page.getByTestId('aviso-tarifa-repetida')).toContainText('Ya tienes «Tarifa Clase Suelta»');
+    await expect(page.getByTestId('aviso-tarifa-repetida')).toContainText('Ya tenés «Tarifa Clase Suelta»');
   });
 
   test('una cuota con precio pero sin poner a la venta lo dice y se pone a la venta de un clic', async ({ page }) => {

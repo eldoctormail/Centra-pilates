@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
     if (!sust) return errorPeticion('Esa sustitución no es de tu estudio.', 404);
     // 422 y no 409: en /sustituciones un 409 se lee como «ya le habías pedido contacto».
     if (!ESTADOS_EN_JUEGO.includes(sust.estado as string)) {
-      return errorPeticion('Esta sustitución ya está resuelta. Recarga la página.', 422);
+      return errorPeticion('Esta sustitución ya está resuelta. Recargá la página.', 422);
     }
   }
 
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
   }
   if (error || !solicitud) {
     if (!error) return errorInterno('network:contacto:POST', new Error('insert sin fila'), 'No se ha podido enviar la solicitud.');
-    if (error.code === '23505') return errorPeticion('Ya tienes una solicitud pendiente con esta profesional.', 409);
+    if (error.code === '23505') return errorPeticion('Ya tenés una solicitud pendiente con esta profesional.', 409);
     return errorInterno('network:contacto:POST', error, 'No se ha podido enviar la solicitud.');
   }
 

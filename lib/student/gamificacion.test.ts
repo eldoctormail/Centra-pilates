@@ -71,7 +71,7 @@ test('solo los retos vigentes hoy: ni terminados ni futuros', () => {
   assert.equal(v[0].diasRestantes, 25);
 });
 
-test('el reto lleva su progreso y si está apuntada; el que acaba antes va primero', () => {
+test('el reto lleva su progreso y si está anotada; el que acaba antes va primero', () => {
   const dos = [...retos, { id: 'r4', nombre: 'Acaba ya', descripcion: null, icono: '⚡', objetivo: 3, fechaInicio: '2026-09-01', fechaFin: '2026-09-07', creditosRecompensa: 10 }];
   const v = retosDe(dos, [{ challengeId: 'r1', progresoActual: 7, completado: false, completadoEn: null }], ['r1'], '2026-09-05');
   assert.deepEqual(v.map((x) => x.nombre), ['Acaba ya', 'Septiembre activo']);

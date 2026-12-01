@@ -52,7 +52,7 @@ const SAGE = '#F1F2EA';
 const MONO = "'IBM Plex Mono', ui-monospace, monospace";
 
 export const metadata: Metadata = {
-  title: 'Centra Network — Encuentra tu instructora de Pilates y Yoga',
+  title: 'Centra Network — Encontrá tu instructora de Pilates y Yoga',
   description: 'La red profesional de instructoras de Pilates y Yoga. Estudios buscan por especialidad, ciudad y disponibilidad, y contactan directamente.',
   alternates: { canonical: `${LEGAL.url}/network` },
   openGraph: {
@@ -65,39 +65,39 @@ export const metadata: Metadata = {
 };
 
 const PASOS_INSTRUCTORA = [
-  { n: '01', titulo: 'Crea tu perfil', desc: 'Experiencia, formación, especialidades, ciudad y disponibilidad. Unos minutos, no una hoja de cálculo.' },
-  { n: '02', titulo: 'Hazte visible', desc: 'Los estudios pueden encontrarte cuando buscan justo tu especialidad, o compartir tu perfil como tu CV online.' },
-  { n: '03', titulo: 'Conecta', desc: 'Si hay interés, respondes tú directamente. Verificamos el email de cada perfil antes de publicarlo.' },
+  { n: '01', titulo: 'Creá tu perfil', desc: 'Experiencia, formación, especialidades, ciudad y disponibilidad. Unos minutos, no una hoja de cálculo.' },
+  { n: '02', titulo: 'Hacete visible', desc: 'Los estudios pueden encontrarte cuando buscan justo tu especialidad, o compartir tu perfil como tu CV online.' },
+  { n: '03', titulo: 'Conectá', desc: 'Si hay interés, respondés vos directamente. Verificamos el email de cada perfil antes de publicarlo.' },
 ] as const;
 
 const PASOS_ESTUDIO = [
-  { n: '01', titulo: 'Cuéntanos qué necesitas', desc: 'Especialidad, ciudad, tipo de colaboración — una sustitución puntual o algo fijo.' },
-  { n: '02', titulo: 'Buscamos por ti', desc: 'Cruzamos tu petición contra la red de instructoras, no solo el directorio público — también las que ya trabajan en estudios Centra.' },
-  { n: '03', titulo: 'Te presentamos candidatas', desc: 'Hablas directamente con quien encaje. Sin comisión, sin intermediarios de por medio.' },
+  { n: '01', titulo: 'Contanos qué necesitás', desc: 'Especialidad, ciudad, tipo de colaboración — una sustitución puntual o algo fijo.' },
+  { n: '02', titulo: 'Buscamos por vos', desc: 'Cruzamos tu petición contra la red de instructoras, no solo el directorio público — también las que ya trabajan en estudios Centra.' },
+  { n: '03', titulo: 'Te presentamos candidatas', desc: 'Hablás directamente con quien encaje. Sin comisión, sin intermediarios de por medio.' },
 ] as const;
 
 const CONFIANZA_ITEMS = [
   { titulo: 'Sin agencia. Sin comisión.', texto: 'Instructora y estudio habláis directamente — Centra no se queda en medio ni cobra nada sobre lo que acordéis.' },
   { titulo: 'Email verificado', texto: 'Todo perfil confirma su email antes de publicarse.' },
-  { titulo: 'Experiencia confirmada', texto: 'Puedes pedir que un estudio que ya usa Centra confirme que trabajaste ahí — se marca como verificada en tu perfil.' },
-  { titulo: 'Actividad reciente', texto: 'Se nota si sigues buscando o si tu perfil lleva meses parado.' },
+  { titulo: 'Experiencia confirmada', texto: 'Podés pedir que un estudio que ya usa Centra confirme que trabajaste ahí — se marca como verificada en tu perfil.' },
+  { titulo: 'Actividad reciente', texto: 'Se nota si seguís buscando o si tu perfil lleva meses parado.' },
 ] as const;
 
 const CASOS_USO = [
-  { titulo: 'Necesitas una sustitución', texto: 'Un estudio se queda sin quien dé la clase de mañana y busca una instructora disponible en su zona.' },
-  { titulo: 'Buscas nuevas oportunidades', texto: 'Terminaste una certificación de Reformer y quieres que los estudios que buscan ese perfil te encuentren.' },
-  { titulo: 'Quieres incorporar una especialidad', texto: 'Tu estudio quiere ofrecer Yoga prenatal y hoy no tenéis a nadie formada en eso.' },
+  { titulo: 'Necesitás una sustitución', texto: 'Un estudio se queda sin quien dé la clase de mañana y busca una instructora disponible en su zona.' },
+  { titulo: 'Buscás nuevas oportunidades', texto: 'Terminaste una certificación de Reformer y querés que los estudios que buscan ese perfil te encuentren.' },
+  { titulo: 'Querés incorporar una especialidad', texto: 'Tu estudio quiere ofrecer Yoga prenatal y hoy no tenéis a nadie formada en eso.' },
 ] as const;
 
 const FAQ_ITEMS = [
   { q: '¿Cuesta dinero crear mi perfil?', a: 'No. Publicar tu perfil en Centra Network es gratis y sin comisión sobre lo que cobres a los estudios. Durante la beta no hay ningún plan de pago activo; si eso cambia alguna vez, te avisaremos antes de aplicar cualquier condición nueva a tu cuenta.' },
-  { q: '¿Tengo que dejar mi trabajo actual?', a: 'No. Puedes marcarte como "disponible para sustituciones" aunque ya trabajes en otro estudio, o "buscando trabajo" si es lo que necesitas ahora mismo. Cambias el estado cuando quieras.' },
-  { q: '¿Quién ve mi teléfono y mi email?', a: 'Nadie, hasta que tú aceptas una solicitud de contacto de un estudio. Antes de eso, solo ven tu perfil público: especialidad, experiencia, disponibilidad y tarifa orientativa.' },
-  { q: '¿Cómo saben los estudios que mi experiencia es real?', a: 'Puedes pedir que un estudio donde trabajaste, si usa Centra, confirme esa experiencia desde su propia cuenta — se marca como verificada en tu perfil, no es algo que rellenes tú misma.' },
-  { q: '¿Puedo ocultar mi perfil si dejo de buscar?', a: 'Sí, en cualquier momento, sin perder los datos que ya rellenaste. Vuelves a publicarlo cuando quieras.' },
+  { q: '¿Tengo que dejar mi trabajo actual?', a: 'No. Podés marcarte como "disponible para sustituciones" aunque ya trabajes en otro estudio, o "buscando trabajo" si es lo que necesitás ahora mismo. Cambiás el estado cuando quieras.' },
+  { q: '¿Quién ve mi teléfono y mi email?', a: 'Nadie, hasta que vos aceptás una solicitud de contacto de un estudio. Antes de eso, solo ven tu perfil público: especialidad, experiencia, disponibilidad y tarifa orientativa.' },
+  { q: '¿Cómo saben los estudios que mi experiencia es real?', a: 'Podés pedir que un estudio donde trabajaste, si usa Centra, confirme esa experiencia desde su propia cuenta — se marca como verificada en tu perfil, no es algo que rellenes vos misma.' },
+  { q: '¿Puedo ocultar mi perfil si dejo de buscar?', a: 'Sí, en cualquier momento, sin perder los datos que ya rellenaste. Volvés a publicarlo cuando quieras.' },
   { q: '¿Qué significa que Centra Network está en beta?', a: 'Que acabamos de abrir la red y estamos incorporando a las primeras instructoras y estudios. Entrar ahora significa formar parte desde el principio, no llegar tarde a algo ya lleno.' },
   { q: '¿En qué ciudades está disponible?', a: 'Empezamos con las primeras instructoras en Barcelona y Madrid, y vamos a sumar más ciudades según se una gente.' },
-  { q: '¿Cómo elimino mi cuenta o mi perfil?', a: 'Desde "Mi perfil" puedes ocultar tu perfil sin perder tus datos, o eliminarlo tú misma. Para borrar la cuenta por completo, escríbenos a hola@tentare.app.' },
+  { q: '¿Cómo elimino mi cuenta o mi perfil?', a: 'Desde "Mi perfil" podés ocultar tu perfil sin perder tus datos, o eliminarlo vos misma. Para borrar la cuenta por completo, escribinos a hola@tentare.app.' },
 ] as const;
 
 /** Titular en curvas con el trazo del acento — misma técnica que el mockup: `<text>` con `fill` = fondo de la sección (se camufla) y `stroke` = acento, `paint-order="stroke"`. */
@@ -203,7 +203,7 @@ export default function NetworkLandingPage() {
                 de abajo. */}
             <form action="/network/instructoras" method="GET" className="flex flex-wrap items-stretch gap-3.5 rounded-[22px] p-3 sm:py-3 sm:pr-3 sm:pl-[26px] transition-shadow duration-300 focus-within:shadow-[0_28px_68px_-20px_rgba(0,0,0,.6)]" style={{ background: PAPEL, boxShadow: '0 24px 60px -24px rgba(0,0,0,.5)' }}>
               <label className="flex-1 min-w-[130px] flex flex-col justify-center py-1.5 px-2 sm:px-2.5 rounded-2xl transition-colors duration-150 hover:bg-black/[.03] has-[:focus]:bg-black/[.05]">
-                <span className="text-[10px] uppercase tracking-[.14em] font-medium" style={{ fontFamily: MONO, color: GRIS_VERDOSO }}>¿Qué buscas?</span>
+                <span className="text-[10px] uppercase tracking-[.14em] font-medium" style={{ fontFamily: MONO, color: GRIS_VERDOSO }}>¿Qué buscás?</span>
                 <select name="especialidades" defaultValue="reformer" className="mt-[3px] text-[17px] font-semibold bg-transparent border-0 outline-none p-0 w-full cursor-pointer" style={{ color: MUTED_2 }}>
                   <option value="reformer">Reformer</option>
                   <option value="mat">Mat</option>
@@ -241,7 +241,7 @@ export default function NetworkLandingPage() {
                 <p className="m-0 text-[9px] xs:text-[11px] sm:text-[13px] font-semibold" style={{ color: '#5A5A52' }}>Buenas tardes, Laura</p>
                 <h3 className="m-0 mb-2 mt-0.5 text-[13px] xs:text-[16px] sm:text-[24px] font-extrabold tracking-[-.03em] leading-tight">¿Qué te apetece hoy?</h3>
                 <p className="m-0 flex items-center gap-1.5 rounded-full px-2.5 py-2 sm:px-4 sm:py-3.5 text-[8px] xs:text-[9.5px] sm:text-[13.5px] font-semibold" style={{ background: '#fff', border: `1px solid ${BORDE}`, color: GRIS_VERDOSO }}>Buscar clases o instructoras</p>
-                <p className="mt-2.5 mb-1.5 text-[9.5px] xs:text-[11px] sm:text-[16px] font-extrabold">Explora</p>
+                <p className="mt-2.5 mb-1.5 text-[9.5px] xs:text-[11px] sm:text-[16px] font-extrabold">Explorá</p>
                 <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5">
                   <span className="block h-[46px] xs:h-[58px] sm:h-[120px] rounded-lg sm:rounded-2xl" style={{ backgroundImage: 'url(/por-defecto/clase-reformer.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
                   <span className="block h-[46px] xs:h-[58px] sm:h-[120px] rounded-lg sm:rounded-2xl" style={{ backgroundImage: 'url(/por-defecto/clase-yoga.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
@@ -296,7 +296,7 @@ export default function NetworkLandingPage() {
               <h2 className="m-0 font-extrabold leading-[1.04] tracking-[-.035em] text-[clamp(30px,4.4vw,62px)]">Todo tu estudio.<br />En un solo lugar.</h2>
             </Reveal>
             <Reveal delayMs={120} className="flex-1 min-w-[280px] max-w-[560px]">
-              <p className="mt-1.5 text-[clamp(15px,1.4vw,18px)] leading-[1.65]" style={{ color: MUTED }}>Horario, reservas, bonos, pagos e instructoras — sin hojas de cálculo ni WhatsApp. Tú abres Centra por la mañana y ya sabes qué pasa hoy en tu estudio.</p>
+              <p className="mt-1.5 text-[clamp(15px,1.4vw,18px)] leading-[1.65]" style={{ color: MUTED }}>Horario, reservas, bonos, pagos e instructoras — sin hojas de cálculo ni WhatsApp. Vos abrís Centra por la mañana y ya sabés qué pasa hoy en tu estudio.</p>
               <div className="flex flex-wrap gap-[22px] mt-[22px]">
                 <p className="m-0 text-[13.5px] font-extrabold">Reservas <span className="block text-[12px] font-semibold" style={{ color: MUTED_2 }}>con lista de espera</span></p>
                 <p className="m-0 text-[13.5px] font-extrabold">Pagos <span className="block text-[12px] font-semibold" style={{ color: MUTED_2 }}>bonos y mensualidades</span></p>
@@ -312,7 +312,7 @@ export default function NetworkLandingPage() {
       <section id="automatiza" className="overflow-hidden mt-[clamp(56px,9vh,110px)] py-[clamp(64px,10vh,120px)] px-[clamp(18px,3.5vw,48px)]" style={{ background: OSCURO, color: PAPEL }}>
         <div className="max-w-[1340px] mx-auto">
           <Reveal>
-            <h2 className="m-0 font-extrabold leading-[1.1] tracking-[-.03em] text-[clamp(28px,3.8vw,54px)] max-w-[15ch]" style={{ color: NW_PRODUCTO_CLARO }}>Deja de hacerlo todo tú.</h2>
+            <h2 className="m-0 font-extrabold leading-[1.1] tracking-[-.03em] text-[clamp(28px,3.8vw,54px)] max-w-[15ch]" style={{ color: NW_PRODUCTO_CLARO }}>Deja de hacerlo todo vos.</h2>
           </Reveal>
           <div className="grid gap-3 mt-[clamp(28px,4vh,44px)]" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}>
             {[
@@ -366,7 +366,7 @@ export default function NetworkLandingPage() {
       <section id="app" className="scroll-mt-16 overflow-hidden mt-[clamp(56px,9vh,110px)] py-[clamp(64px,10vh,120px)] px-[clamp(18px,3.5vw,48px)]" style={{ background: OSCURO, color: PAPEL }}>
         <div className="max-w-[1340px] mx-auto">
           <Reveal>
-            <h2 className="m-0 font-extrabold leading-[1.1] tracking-[-.03em] text-[clamp(28px,3.8vw,54px)] max-w-[16ch]" style={{ color: NW_PRODUCTO_CLARO }}>Tus alumnas reservan solas.<br />Tú te dedicas a dar clase.</h2>
+            <h2 className="m-0 font-extrabold leading-[1.1] tracking-[-.03em] text-[clamp(28px,3.8vw,54px)] max-w-[16ch]" style={{ color: NW_PRODUCTO_CLARO }}>Tus alumnas reservan solas.<br />Vos te dedicás a dar clase.</h2>
           </Reveal>
           <div className="flex justify-start sm:justify-end mt-[clamp(30px,5vh,56px)]">
             <Reveal className="max-w-[560px]">
@@ -381,7 +381,7 @@ export default function NetworkLandingPage() {
         <div className="max-w-[1340px] mx-auto">
           <div className="flex flex-wrap gap-[clamp(26px,4vw,70px)] items-start">
             <Reveal className="flex-1 min-w-[280px]">
-              <h2 className="m-0 font-extrabold leading-[1.04] tracking-[-.035em] text-[clamp(30px,4.4vw,62px)]">Encuentra la instructora que necesitas.<br />O la oportunidad que buscas.</h2>
+              <h2 className="m-0 font-extrabold leading-[1.04] tracking-[-.035em] text-[clamp(30px,4.4vw,62px)]">Encontrá la instructora que necesitás.<br />O la oportunidad que buscás.</h2>
             </Reveal>
             <Reveal delayMs={120} className="flex-1 min-w-[280px] max-w-[560px]">
               <p className="mt-1.5 text-[clamp(15px,1.4vw,18px)] leading-[1.65]" style={{ color: MUTED }}>La red profesional de Pilates y Yoga donde los estudios encuentran instructoras y las instructoras encuentran sustituciones, vacantes y colaboraciones — perfiles verificados, disponibilidad real, contacto directo. <strong>Sin agencia. Sin comisión.</strong></p>
@@ -501,7 +501,7 @@ export default function NetworkLandingPage() {
             </h2>
           </Reveal>
           <Reveal delayMs={120}>
-            <p className="mt-6 italic font-semibold text-[clamp(15px,1.5vw,19px)]" style={{ color: 'rgba(250,249,245,.75)' }}>Descubre, gestiona y crece</p>
+            <p className="mt-6 italic font-semibold text-[clamp(15px,1.5vw,19px)]" style={{ color: 'rgba(250,249,245,.75)' }}>Descubrí, gestioná y crece</p>
           </Reveal>
           <Reveal delayMs={200} className="flex justify-center gap-4 mt-8 flex-wrap">
             <Link href="/network/crear-perfil" className="px-[34px] py-4 rounded-xl text-[16px] font-extrabold" style={{ background: NW_PRODUCTO, color: PAPEL }}>Empieza</Link>

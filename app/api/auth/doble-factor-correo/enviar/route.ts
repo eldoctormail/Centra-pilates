@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     if (!limite.allowed) {
       await anularCodigo(admin, r.user.id, sessionId as string);
       return NextResponse.json(
-        { error: 'Has pedido demasiados códigos. Espera unos minutos o usa tu app de autenticación.' },
+        { error: 'Pediste demasiados códigos. Esperá unos minutos o usá tu app de autenticación.' },
         { status: 429, headers: SIN_CACHE },
       );
     }

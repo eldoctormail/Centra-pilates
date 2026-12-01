@@ -225,7 +225,7 @@ export async function POST(req: NextRequest) {
       if (esEtapaAgotada(err)) {
         return NextResponse.json({ error: MENSAJE_ETAPA_AGOTADA, codigo: 'ETAPA_AGOTADA' }, { status: 409 });
       }
-      return errorInterno('pos:venta:plaza', err, 'No se ha podido registrar la venta. Inténtalo de nuevo.');
+      return errorInterno('pos:venta:plaza', err, 'No se ha podido registrar la venta. Intentalo de nuevo.');
     }
   }
 
@@ -269,10 +269,10 @@ export async function POST(req: NextRequest) {
       }, { status: 409 });
     }
     const conocido = mensajeErrorVenta(codigo);
-    if (codigo && conocido !== 'No se ha podido completar la operación. Inténtalo de nuevo.') {
+    if (codigo && conocido !== 'No se ha podido completar la operación. Intentalo de nuevo.') {
       return NextResponse.json({ error: conocido, codigo }, { status: 409 });
     }
-    return errorInterno('pos:venta', error, 'No se ha podido registrar la venta. Inténtalo de nuevo.');
+    return errorInterno('pos:venta', error, 'No se ha podido registrar la venta. Intentalo de nuevo.');
   }
 
   const fila = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | undefined;
@@ -313,7 +313,7 @@ export async function POST(req: NextRequest) {
         extra: { ventaId: base.ventaId, studioId: sesion.studioId, resultado },
       });
       return NextResponse.json(
-        { error: 'No se ha podido comprobar la venta. No se ha cobrado nada: vuelve a intentarlo.', ...cierre },
+        { error: 'No se ha podido comprobar la venta. No se ha cobrado nada: volvé a intentarlo.', ...cierre },
         { status: 503 },
       );
     }
@@ -333,7 +333,7 @@ export async function POST(req: NextRequest) {
       .eq('id', base.ventaId).eq('studio_id', sesion.studioId).maybeSingle();
     // Sin poder leerla no se dice nada: inventar PAGADA era decir «Cobrado» sin saberlo.
     if (errV || !v) {
-      return NextResponse.json({ error: 'No se ha podido comprobar la venta. Vuelve a intentarlo.' }, { status: 503 });
+      return NextResponse.json({ error: 'No se ha podido comprobar la venta. Volvé a intentarlo.' }, { status: 503 });
     }
     if (Math.round(total * 100) <= 0 && (v.estado === 'PENDIENTE_PAGO' || v.estado === 'PAGADA')) {
       return cerrarTicketACero();

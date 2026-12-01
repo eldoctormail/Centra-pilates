@@ -250,7 +250,7 @@ test.describe('Reserva pública (registro · reserva · pago)', () => {
     // puerta única sí sirve — su código sale por `signInWithOtp`, que CREA la
     // cuenta si no existe. Y el texto no promete contraseña: desde P08 esa
     // puerta deja dentro con el código, sin crear ninguna.
-    const alPortal = page.getByRole('link', { name: /entra con tu correo/i });
+    const alPortal = page.getByRole('link', { name: /entrá con tu correo/i });
     await expect(alPortal).toBeVisible();
     await expect(alPortal).toHaveAttribute('href', `/portal/${SLUG}/acceso/login`);
   });
@@ -281,7 +281,7 @@ test.describe('Reserva pública (registro · reserva · pago)', () => {
       intentos.push(token);
       return token === '482913'
         ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, session: { access_token: tokenDeSesion('auth-e2e'), refresh_token: 'e2e-refresh' } }) })
-        : route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'El código no es correcto o ha caducado. Comprueba el código o solicita uno nuevo.', errorCode: 'INVALIDO' }) });
+        : route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'El código no es correcto o ha caducado. Comprobá el código o solicitá uno nuevo.', errorCode: 'INVALIDO' }) });
     });
 
     await page.goto(`/reservar/${SLUG}`);
@@ -296,11 +296,11 @@ test.describe('Reserva pública (registro · reserva · pago)', () => {
     // Uno mal: lo dice y no deja pasar.
     await codigo.fill('000000');
     await expect(page.getByText(/no es correcto o ha caducado/i)).toBeVisible();
-    await expect(page.getByText('¿Cómo te llamas?')).toHaveCount(0);
+    await expect(page.getByText('¿Cómo te llamás?')).toHaveCount(0);
 
     // El bueno: entra y la reserva sigue en el paso que toca a una alumna nueva.
     await codigo.fill('482 913');
-    await expect(page.getByText('¿Cómo te llamas?').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('¿Cómo te llamás?').first()).toBeVisible({ timeout: 15_000 });
     expect(intentos, 'los dos códigos tenían que comprobarse en el servidor').toEqual(['000000', '482913']);
   });
 

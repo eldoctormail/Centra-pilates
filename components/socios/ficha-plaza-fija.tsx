@@ -45,7 +45,7 @@ function fechaCorta(iso: string | null | undefined): string {
   return `${d}/${m}/${y}`;
 }
 
-const AVISO_SIN_CLASE = 'No hay ninguna clase programada ese día a esa hora en esa sala en las próximas semanas. Si la clase se movió, cámbiala a la clase nueva.';
+const AVISO_SIN_CLASE = 'No hay ninguna clase programada ese día a esa hora en esa sala en las próximas semanas. Si la clase se movió, cambiala a la clase nueva.';
 
 // Lo que ha pasado de verdad al quitar la plaza, con las cifras del servidor.
 function textoPlazaQuitada(canceladas: number, mantenidas: number, fallidas: number): string {
@@ -58,8 +58,8 @@ function textoPlazaQuitada(canceladas: number, mantenidas: number, fallidas: num
   }
   if (fallidas > 0) {
     partes.push(fallidas === 1
-      ? '1 no se pudo cancelar: revísala en el calendario'
-      : `${fallidas} no se pudieron cancelar: revísalas en el calendario`);
+      ? '1 no se pudo cancelar: revisala en el calendario'
+      : `${fallidas} no se pudieron cancelar: revisalas en el calendario`);
   }
   return partes.join(' · ');
 }
@@ -101,19 +101,19 @@ export function FichaPlazaFija({ socioId, onToast }: { socioId: string; onToast:
             <CalendarClock size={15} className="shrink-0 text-muted-foreground" aria-hidden />
             Clase fija
           </p>
-          <p className="text-xs text-muted-foreground">Viene siempre a la misma clase: se le reserva sola cada semana, sin que tengas que apuntarla clase a clase.</p>
+          <p className="text-xs text-muted-foreground">Viene siempre a la misma clase: se le reserva sola cada semana, sin que tengas que anotarla clase a clase.</p>
         </div>
         <button
           onClick={() => setDialogo({ plaza: null })}
-          aria-label="Añadir clase fija"
+          aria-label="Agregar clase fija"
           className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg text-primary-foreground bg-primary hover:brightness-95 transition-colors shrink-0"
         >
-          <Plus size={14} /> Añadir
+          <Plus size={14} /> Agregar
         </button>
       </div>
 
       {mias.length === 0 ? (
-        <p className="text-xs text-muted-foreground py-2">Aún no tiene clase fija. Elige la clase a la que viene cada semana.</p>
+        <p className="text-xs text-muted-foreground py-2">Aún no tiene clase fija. Elegí la clase a la que viene cada semana.</p>
       ) : (
         <div className="space-y-2">
           {mias.map(p => {
@@ -164,7 +164,7 @@ export function FichaPlazaFija({ socioId, onToast }: { socioId: string; onToast:
                   {sinClase && (
                     <p role="status" title={AVISO_SIN_CLASE} className="text-[11px] font-medium text-warning mt-1 flex items-center gap-1">
                       <IconoAviso size={12} className="shrink-0" aria-hidden />
-                      Sin clase en este horario — cámbiala a la clase nueva
+                      Sin clase en este horario — cambiala a la clase nueva
                     </p>
                   )}
                   {sinCuota && (
@@ -238,7 +238,7 @@ export function FichaPlazaFija({ socioId, onToast }: { socioId: string; onToast:
         open={aBorrar !== null}
         onOpenChange={a => { if (!a) setABorrar(null); }}
         titulo={aBorrar ? `¿Quitar la clase fija del ${diaLabel(aBorrar.diaSemana)} ${aBorrar.horaInicio.slice(0, 5)}?` : ''}
-        descripcion="Deja de reservarle esa clase cada semana y cancela las que ya tenía apuntadas en ese horario, sin penalización; si hay alguien en lista de espera, entra en su lugar. Las que empiezan dentro del plazo de cancelación se mantienen."
+        descripcion="Deja de reservarle esa clase cada semana y cancela las que ya tenía anotadas en ese horario, sin penalización; si hay alguien en lista de espera, entra en su lugar. Las que empiezan dentro del plazo de cancelación se mantienen."
         textoConfirmar="Quitar"
         destructivo
         onConfirm={async () => {

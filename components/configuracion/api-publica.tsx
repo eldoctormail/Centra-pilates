@@ -96,7 +96,7 @@ export function resumenApiPublica(a: ApiPublica): string | null {
 const nombreScope = (s: ScopeOAuth) => DESCRIPCION_SCOPE[s] ?? s;
 
 export function DetalleApiPublica({ a, showToast }: { a: ApiPublica } & Pick<PropsFormularioCajon, 'showToast'>) {
-  if (a.error) return <p role="alert" className="pb-6 text-sm font-medium text-destructive text-pretty">No se ha podido cargar. Cierra y vuelve a intentarlo.</p>;
+  if (a.error) return <p role="alert" className="pb-6 text-sm font-medium text-destructive text-pretty">No se ha podido cargar. Cerrá y volvé a intentarlo.</p>;
   if (!a.datos) return <p role="status" className="pb-6 text-sm text-muted-foreground">Cargando…</p>;
   if (!a.datos.activada) return <SinActivar />;
   return <Activada datos={a.datos} recargar={a.recargar} showToast={showToast} />;
@@ -110,7 +110,7 @@ function SinActivar() {
         La API permite que tu programa de contabilidad (u otra herramienta) lea por su cuenta tus cobros, facturas, devoluciones,
         ventas de la caja y clientes, sin exportar nada a mano.
       </p>
-      <p className="text-sm text-foreground text-pretty">Centra la ha desactivado en tu estudio. Escríbenos y lo revisamos.</p>
+      <p className="text-sm text-foreground text-pretty">Centra la ha desactivado en tu estudio. Escribinos y lo revisamos.</p>
       {enlace && (
         <a href={enlace} target="_blank" rel="noopener noreferrer" className={cn(btnPrimary, 'self-start no-underline')}>
           Escribirnos por WhatsApp <ExternalLink size={14} aria-hidden />
@@ -129,7 +129,7 @@ function Activada({ datos, recargar, showToast }: { datos: Datos; recargar: () =
   return (
     <div className="flex flex-col gap-6 pb-6">
       <p className="text-sm text-muted-foreground text-pretty">
-        Cada clave da acceso de solo lectura a lo que elijas. Dásela a tu programa de contabilidad o a quien te lo configure, y revócala cuando ya no la necesite.
+        Cada clave da acceso de solo lectura a lo que elijas. Dásela a tu programa de contabilidad o a quien te lo configure, y revocala cuando ya no la necesite.
       </p>
 
       {nueva && <ClaveRecienCreada clave={nueva.clave} nombre={nueva.nombre} sedes={nueva.alcance === 'cadena' ? datos.sedesCadena : null} onCerrar={() => setNueva(null)} />}
@@ -253,7 +253,7 @@ function ClaveRecienCreada({ clave, nombre, sedes, onCerrar }: { clave: string; 
   const [copiada, setCopiada] = useState<'si' | 'no' | null>(null);
   return (
     <div role="status" className="flex flex-col gap-3 rounded-xl border border-success/40 bg-success/10 p-4">
-      <p className="text-sm font-semibold text-foreground m-0">Clave «{nombre}» creada. Cópiala ahora: no la volverás a ver.</p>
+      <p className="text-sm font-semibold text-foreground m-0">Clave «{nombre}» creada. Copiala ahora: no la volverás a ver.</p>
       <label htmlFor={`${id}-clave`} className="sr-only">Clave de API</label>
       {/* Seleccionable a mano: en algunos navegadores (Safari) copiar puede no
           funcionar, y el texto tiene que poder llevarse igual. */}
@@ -264,7 +264,7 @@ function ClaveRecienCreada({ clave, nombre, sedes, onCerrar }: { clave: string; 
         </button>
         <button type="button" className={btnSecondary} onClick={onCerrar}>Ya la he guardado</button>
       </div>
-      {copiada === 'no' && <p role="alert" className="text-sm text-foreground m-0">Tu navegador no deja copiarla: selecciónala en el recuadro y cópiala a mano.</p>}
+      {copiada === 'no' && <p role="alert" className="text-sm text-foreground m-0">Tu navegador no deja copiarla: seleccionala en el recuadro y copiala a mano.</p>}
       {sedes && <SedesDeLaClave sedes={sedes} abierto />}
     </div>
   );
@@ -335,7 +335,7 @@ function FilaClave({ c, sedesCadena, onCambio }: { c: ClaveApi; sedesCadena: Sed
       <ConfirmDialog
         open={pregunta === 'rotar'} onOpenChange={(o) => !o && setPregunta(null)}
         titulo={`¿Cambiar «${c.nombre}» por una nueva?`}
-        descripcion="Se crea una clave nueva con los mismos permisos. La de ahora sigue valiendo 24 horas, para que te dé tiempo a cambiarla en tu programa. Si crees que alguien más la tiene, mejor revócala: así deja de valer al momento."
+        descripcion="Se crea una clave nueva con los mismos permisos. La de ahora sigue valiendo 24 horas, para que te dé tiempo a cambiarla en tu programa. Si crees que alguien más la tiene, mejor revocala: así deja de valer al momento."
         textoConfirmar="Crear la nueva" onConfirm={() => { setPregunta(null); void rotar(); }}
       />
     </li>

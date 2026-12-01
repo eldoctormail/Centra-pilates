@@ -43,9 +43,9 @@ function inicial(nombre: string): string {
 
 /** El modo foco: una cosa por pantalla. */
 const PANTALLAS_MARCA = [
-  { titulo: 'Sube tu logo', sub: 'Es lo primero que ve un cliente al abrir tu app. Puedes cambiarlo cuando quieras.' },
-  { titulo: 'Elige tu color', sub: 'Lo llevan los botones de tu app y de tu página de reservas.' },
-  { titulo: '¿Cómo te llamas para tus clientes?', sub: 'Así sale tu estudio en la app.' },
+  { titulo: 'Subí tu logo', sub: 'Es lo primero que ve un cliente al abrir tu app. Podés cambiarlo cuando quieras.' },
+  { titulo: 'Elegí tu color', sub: 'Lo llevan los botones de tu app y de tu página de reservas.' },
+  { titulo: '¿Cómo te llamás para tus clientes?', sub: 'Así sale tu estudio en la app.' },
 ] as const;
 
 export function PasoMarca({ studio, onAtras, onListo, saliendo }: {
@@ -117,7 +117,7 @@ export function PasoMarca({ studio, onAtras, onListo, saliendo }: {
         } catch { /* el favicon no es el paso */ }
       })();
     } catch {
-      setErrorLogo('No hemos podido subir la imagen. Prueba otra vez o hazlo luego desde Configuración › Marca.');
+      setErrorLogo('No hemos podido subir la imagen. Probá otra vez o hacelo luego desde Configuración › Marca.');
     } finally {
       setSubiendo(false);
     }
@@ -139,7 +139,7 @@ export function PasoMarca({ studio, onAtras, onListo, saliendo }: {
   /** Guarda el nombre si ha cambiado. `false` si no se pudo (y lo dice). */
   async function guardarNombre(): Promise<boolean> {
     const limpio = nombre.replace(/\s+/g, ' ').trim();
-    if (!limpio) { setErrorNombre('Ponle un nombre a tu estudio.'); return false; }
+    if (!limpio) { setErrorNombre('Ponele un nombre a tu estudio.'); return false; }
     if (limpio === studio.nombre) return true;
     const res = await updateStudio({ nombre: limpio });
     if (!res.ok) { setErrorNombre(`No hemos podido guardar el nombre. ${res.error}`); return false; }
@@ -152,7 +152,7 @@ export function PasoMarca({ studio, onAtras, onListo, saliendo }: {
     e.preventDefault();
     if (ocupado || subiendo) return;
     setError(null);
-    if (color && !valido) { setError('Escribe el color como #RRGGBB: seis cifras, por ejemplo #2F6F8F.'); return; }
+    if (color && !valido) { setError('Escribí el color como #RRGGBB: seis cifras, por ejemplo #2F6F8F.'); return; }
     setTrabajando(true);
     try {
       if (!(await guardarNombre())) return;
@@ -169,7 +169,7 @@ export function PasoMarca({ studio, onAtras, onListo, saliendo }: {
       onListo();
     } catch (err) {
       capturarExcepcion(err instanceof Error ? err : new Error(String(err)), { tags: { area: 'onboarding' } });
-      setError(err instanceof Error && err.message ? err.message : 'No hemos podido publicar tu color. Vuelve a pulsar «Siguiente».');
+      setError(err instanceof Error && err.message ? err.message : 'No hemos podido publicar tu color. Volvé a tocar «Siguiente».');
     } finally {
       setTrabajando(false);
     }
@@ -213,7 +213,7 @@ export function PasoMarca({ studio, onAtras, onListo, saliendo }: {
               tituloRef={titulo}
             />
             <p className="mt-2.5 max-w-[48ch] text-[16px] leading-[25px] text-muted-foreground">
-              Tu logo y tu color en la app de tus clientes, y también en tu página de reservas. Lo cambias cuando quieras en Configuración › Marca.
+              Tu logo y tu color en la app de tus clientes, y también en tu página de reservas. Lo cambiás cuando quieras en Configuración › Marca.
             </p>
           </>
         )}
@@ -318,7 +318,7 @@ export function PasoMarca({ studio, onAtras, onListo, saliendo }: {
               )}
             </div>
             <p className={CLASE_AYUDA}>
-              {sinTema ? 'No hemos podido leer tu color de ahora: lo puedes cambiar luego en Configuración › Marca.' : 'Se publica al pulsar «Siguiente».'}
+              {sinTema ? 'No hemos podido leer tu color de ahora: lo podés cambiar luego en Configuración › Marca.' : 'Se publica al tocar «Siguiente».'}
             </p>
           </div>
 

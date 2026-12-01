@@ -43,7 +43,7 @@ async function montar(
     };
     if (cuerpo.accion === 'nota') {
       contador.notas.push(cuerpo as Record<string, unknown>);
-      if (opciones.notaFalla) return json(route, { error: 'No hemos podido guardar la nota. Vuelve a intentarlo.' }, 500);
+      if (opciones.notaFalla) return json(route, { error: 'No hemos podido guardar la nota. Volvé a intentarlo.' }, 500);
       const n = cuerpo.nota ?? {};
       return json(route, {
         ok: true,
@@ -66,7 +66,7 @@ async function montar(
     if (cuerpo.accion === 'salud') {
       contador.salud++;
       // Si el estudio no puede apuntar la lectura, el servidor no devuelve nada.
-      if (opciones.saludFalla) return json(route, { error: 'No hemos podido abrir sus avisos de salud. Vuelve a intentarlo.' }, 500);
+      if (opciones.saludFalla) return json(route, { error: 'No hemos podido abrir sus avisos de salud. Volvé a intentarlo.' }, 500);
       if (opciones.sinConsentimiento) return json(route, { consentimiento: 'SIN_CONSENTIMIENTO' });
       return json(route, {
         consentimiento: 'VIGENTE',
@@ -96,7 +96,7 @@ test.describe('«Tus clientes» en la app de la instructora', () => {
     const aina = page.getByTestId('alumna').filter({ hasText: 'Aina P.' });
     await expect(aina).toContainText('Primera clase', { timeout: 30_000 });
     await expect(aina).toContainText('Reformer');
-    await expect(page.getByTestId('alumna').filter({ hasText: 'Carmen L.' })).toContainText('Sin clases próximas contigo');
+    await expect(page.getByTestId('alumna').filter({ hasText: 'Carmen L.' })).toContainText('Sin clases próximas con vos');
 
     await aina.click();
     await expect(page.getByTestId('nombre-alumna')).toHaveText('Aina P.', { timeout: 30_000 });
@@ -120,7 +120,7 @@ test.describe('«Tus clientes» en la app de la instructora', () => {
     await page.goto(`/portal/${SLUG}/equipo/alumnas`);
 
     await expect(page.getByText('No hemos podido cargar tus clientes.')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('Todavía no tienes clientes')).toHaveCount(0);
+    await expect(page.getByText('Todavía no tenés clientes')).toHaveCount(0);
     expect(contador.listar).toBeGreaterThan(0);
   });
 
@@ -178,17 +178,17 @@ test.describe('«Tus clientes» en la app de la instructora', () => {
     const hoja = page.getByRole('dialog');
     // Por defecto, su última clase contigo.
     await expect(hoja.getByLabel('Clase')).toHaveValue('ses-0');
-    await hoja.getByLabel('¿Qué tal ha ido?').fill('Controla mejor la respiración');
+    await hoja.getByLabel('¿Qué tal ha ido?').fill('Controlá mejor la respiración');
     await hoja.getByLabel('Para la próxima sesión (opcional)').fill('Subir resistencia');
     await page.getByTestId('guardar-nota').click();
 
-    await expect(page.getByTestId('nota-propia').first()).toContainText('Controla mejor la respiración', { timeout: 30_000 });
+    await expect(page.getByTestId('nota-propia').first()).toContainText('Controlá mejor la respiración', { timeout: 30_000 });
     await expect(page.getByTestId('nota-propia').first()).toContainText('Próxima sesión: Subir resistencia');
     await expect(page.getByTestId('nota-propia')).toHaveCount(2);
     expect(contador.notas).toHaveLength(1);
     expect(contador.notas[0]).toMatchObject({
       accion: 'nota', socioId: 'soc-aina',
-      nota: { textoLibre: 'Controla mejor la respiración', planProximaSesion: 'Subir resistencia', sesionId: 'ses-0' },
+      nota: { textoLibre: 'Controlá mejor la respiración', planProximaSesion: 'Subir resistencia', sesionId: 'ses-0' },
     });
   });
 

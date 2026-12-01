@@ -208,18 +208,18 @@ export function DialogoPlazaFija({
         </DialogHeader>
         <p className="text-xs text-muted-foreground -mt-1">
           {varias
-            ? 'Marca las clases a las que viene cada semana (puedes elegir varias). '
-            : 'Elige la clase a la que viene cada semana. '}
+            ? 'Marcá las clases a las que viene cada semana (podés elegir varias). '
+            : 'Elegí la clase a la que viene cada semana. '}
           Se le reservan ya las clases programadas en ese horario, hasta unos seis meses por delante (menos las que empiezan dentro del plazo de cancelación), y después solas: cada
           noche y al crear una clase nueva. Hace falta una cuota activa que incluya esa clase; con bono se reserva clase a clase.
         </p>
         {(sinNingunaCuota || noCubiertas.length > 0) && (
           <p role="status" className="rounded-lg border border-warning/40 bg-warning/5 px-3 py-2 text-xs font-medium text-warning">
             {sinNingunaCuota
-              ? 'No tiene ninguna cuota activa, así que no se le puede dar clase fija todavía. Asígnale primero una cuota.'
+              ? 'No tiene ninguna cuota activa, así que no se le puede dar clase fija todavía. Asignale primero una cuota.'
               : elegidas.length > 1
-                ? `Su cuota no incluye ${enumerar(noCubiertas.map(etiquetaFranja))}: elige clases que cubra, o cámbiale la cuota.`
-                : 'Su cuota no incluye esta clase: elige una clase que cubra, o cámbiale la cuota.'}
+                ? `Su cuota no incluye ${enumerar(noCubiertas.map(etiquetaFranja))}: elegí clases que cubra, o cambiale la cuota.`
+                : 'Su cuota no incluye esta clase: elegí una clase que cubra, o cambiale la cuota.'}
           </p>
         )}
 
@@ -228,7 +228,7 @@ export function DialogoPlazaFija({
             <p id={`${uid}-clase`} className={labelCls}>{varias ? 'Clases' : 'Clase'}</p>
             {ahoraMs > 0 && franjas.length === 0 ? (
               <p className="text-sm text-muted-foreground rounded-lg border border-dashed border-border px-3 py-4">
-                No hay clases programadas en las próximas 6 semanas. Crea el horario en el calendario y vuelve aquí.
+                No hay clases programadas en las próximas 6 semanas. Creá el horario en el calendario y volvé acá.
               </p>
             ) : (
               <div role={varias ? 'group' : 'radiogroup'} aria-labelledby={`${uid}-clase`} className="max-h-72 overflow-y-auto rounded-lg border border-border">
@@ -384,7 +384,7 @@ export function DialogoPlazaFija({
 
           {plaza && (
             <p className="text-[11px] text-muted-foreground">
-              Si la cambias de clase, las que ya tenía reservadas en la anterior se cancelan sin penalización.
+              Si la cambiás de clase, las que ya tenía reservadas en la anterior se cancelan sin penalización.
             </p>
           )}
           {rangoInvertido && (

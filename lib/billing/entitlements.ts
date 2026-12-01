@@ -146,7 +146,7 @@ export const ADDONS: Record<Addon, InfoAddon> = {
   },
   sustituciones: {
     nombre: 'Sustituciones automáticas', get precioMes() { return precioMesDe('sustituciones'); },
-    resumen: 'Busca sustituta, avisa y cierra la sustitución sin ti (modos Autónomo y Vacaciones).',
+    resumen: 'Buscá sustituta, avisá y cerrá la sustitución sin vos (modos Autónomo y Vacaciones).',
     features: ['sustitucionesAutonomas'],
   },
   ia: {

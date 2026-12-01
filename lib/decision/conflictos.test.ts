@@ -15,17 +15,17 @@ function candidata(p: Partial<Candidata> = {}): Candidata {
 }
 
 test('detectarConflictos: ABRIR_SESION e FUSIONAR_SESIONES sobre la misma sala se marcan cruzadas, ninguna se oculta', () => {
-  const abrir = candidata({ especialista: 'INGRESOS', tipo: 'ABRIR_SESION', tituloMotor: 'Abre otra clase', salaId: 'sala-1' });
+  const abrir = candidata({ especialista: 'INGRESOS', tipo: 'ABRIR_SESION', tituloMotor: 'Abrí otra clase', salaId: 'sala-1' });
   const fusionar = candidata({ especialista: 'AGENDA', tipo: 'FUSIONAR_SESIONES', tituloMotor: 'Esta clase va vacía', salaId: 'sala-1' });
   const resultado = detectarConflictos([abrir, fusionar]);
   assert.equal(resultado.length, 2);
   assert.ok(String(resultado[0].datosUsados.conflictoCon).includes('Esta clase va vacía'));
-  assert.ok(String(resultado[1].datosUsados.conflictoCon).includes('Abre otra clase'));
+  assert.ok(String(resultado[1].datosUsados.conflictoCon).includes('Abrí otra clase'));
 });
 
 test('detectarConflictos: ABRIR_SESION y MOVER_HORARIO comparten instructora → se marcan', () => {
-  const abrir = candidata({ especialista: 'INGRESOS', tipo: 'ABRIR_SESION', tituloMotor: 'Abre otra clase', instructorId: 'ins-1' });
-  const mover = candidata({ especialista: 'AGENDA', tipo: 'MOVER_HORARIO', tituloMotor: 'Muévela de hora', instructorId: 'ins-1' });
+  const abrir = candidata({ especialista: 'INGRESOS', tipo: 'ABRIR_SESION', tituloMotor: 'Abrí otra clase', instructorId: 'ins-1' });
+  const mover = candidata({ especialista: 'AGENDA', tipo: 'MOVER_HORARIO', tituloMotor: 'Movela de hora', instructorId: 'ins-1' });
   const resultado = detectarConflictos([abrir, mover]);
   assert.ok(resultado.every(c => c.datosUsados.conflictoCon !== undefined));
 });

@@ -257,7 +257,7 @@ export default function HorarioPage() {
               <EmptyState
                 ilustracion="calendario"
                 titulo={vacioDelDia}
-                cuerpo={hayFiltro ? 'Prueba otro día o quita el filtro.' : 'Prueba otro día.'}
+                cuerpo={hayFiltro ? 'Probá otro día o quitá el filtro.' : 'Probá otro día.'}
                 accion={hayFiltro ? 'Quitar filtro' : undefined}
                 onAccion={quitarFiltros}
               />

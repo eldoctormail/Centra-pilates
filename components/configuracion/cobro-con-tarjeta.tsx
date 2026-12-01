@@ -59,7 +59,7 @@ export function useCobroConTarjeta(showToast: (m: string) => void): CobroConTarj
     const params = new URLSearchParams(window.location.search);
     const seccion = hrefDeSeccion(seccionDeTarjeta('integracion-stripe'));
     if (params.get('stripe_connected')) {
-      showToast('Stripe conectado — ya puedes cobrar en tu propia cuenta');
+      showToast('Stripe conectado — ya podés cobrar en tu propia cuenta');
       window.history.replaceState({}, '', seccion);
     } else if (params.get('stripe_connect_error')) {
       showToast(`Error al conectar Stripe: ${params.get('stripe_connect_error')}`);
@@ -111,7 +111,7 @@ export function useCobroConTarjeta(showToast: (m: string) => void): CobroConTarj
       const redirect = encodeURIComponent(`${appUrl}/api/stripe/connect/callback`);
       window.location.href = `https://connect.stripe.com/oauth/authorize?response_type=code&client_id=${clientId}&scope=read_write&redirect_uri=${redirect}&state=${encodeURIComponent(state)}`;
     } catch {
-      fallo('No se pudo iniciar la conexión con Stripe. Revisa tu conexión.');
+      fallo('No se pudo iniciar la conexión con Stripe. Revisá tu conexión.');
     }
   }
 
@@ -126,7 +126,7 @@ export function useCobroConTarjeta(showToast: (m: string) => void): CobroConTarj
       reflejarStudioGuardado({ stripeAccountId: null });
       return null;
     } catch {
-      return 'No se ha podido desconectar Stripe. Revisa tu conexión.';
+      return 'No se ha podido desconectar Stripe. Revisá tu conexión.';
     }
   }
 

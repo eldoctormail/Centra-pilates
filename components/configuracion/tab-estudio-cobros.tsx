@@ -132,7 +132,7 @@ function confirmacion(antes: DevolucionesForm, ahora: Politica) {
   if (!antes.activos && ahora.reembolsosActivos) {
     return {
       titulo: '¿Permitir devolver desde Centra?',
-      descripcion: `Tú y recepción veréis «Devolver» en los pagos de cada cliente (${politica.toLowerCase()}). Cada devolución mueve dinero de verdad a su forma de pago original.`,
+      descripcion: `Vos y recepción veréis «Devolver» en los pagos de cada cliente (${politica.toLowerCase()}). Cada devolución mueve dinero de verdad a su forma de pago original.`,
       textoConfirmar: 'Sí, permitirlo',
     };
   }
@@ -190,7 +190,7 @@ export function FormDevoluciones({ onGuardado }: PropsFormularioCajon) {
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-sm font-medium text-foreground">Permitir devolver desde Centra</p>
-            <p className="text-sm text-muted-foreground text-pretty">Tú y recepción veis «Devolver» en sus pagos.</p>
+            <p className="text-sm text-muted-foreground text-pretty">Vos y recepción veis «Devolver» en sus pagos.</p>
           </div>
           <Toggle on={form.activos} onChange={v => cambiar({ activos: v })} ariaLabel="Permitir devolver desde Centra" />
         </div>
@@ -200,7 +200,7 @@ export function FormDevoluciones({ onGuardado }: PropsFormularioCajon) {
             <Campo
               label="Plazo para devolver (días desde el cobro)"
               error={plazoInvalido ? `Tienen que ser días enteros, entre 0 y ${PLAZO_REEMBOLSO_MAX_DIAS}. 0 = sin límite.` : null}
-              ayuda={plazoDias ? `Pasados ${plazoDias} días ya no se podrá devolver desde aquí.` : '0 = sin límite: cualquier cobro, sea de cuando sea.'}
+              ayuda={plazoDias ? `Pasados ${plazoDias} días ya no se podrá devolver desde acá.` : '0 = sin límite: cualquier cobro, sea de cuando sea.'}
             >
               {id => (
                 <input
@@ -231,7 +231,7 @@ export function FormDevoluciones({ onGuardado }: PropsFormularioCajon) {
       <BarraGuardar
         seccion="cobros"
         cambios={hayCambios(form, base) ? ['Devoluciones'] : []}
-        bloqueo={plazoInvalido ? 'Corrige el plazo para poder guardar.' : null}
+        bloqueo={plazoInvalido ? 'Corregí el plazo para poder guardar.' : null}
         confirmar={confirmacion(base, politica)}
         onGuardar={alGuardar}
         onDescartar={() => setForm(base)}
@@ -259,11 +259,11 @@ function confirmacionCobroDia(f: CobroDiaForm, base: CobroDiaForm) {
   if (f.proporcional !== base.proporcional || (f.proporcional && f.diasMinimos !== base.diasMinimos)) {
     partes.push(f.proporcional && f.proporcional === base.proporcional ? {
       titulo: '¿Cambiar los días mínimos del cobro proporcional?',
-      descripcion: `Desde ahora, si al apuntarse un cliente quedan ${f.diasMinimos} días o menos del mes, desde el panel no se cobra nada hoy y su primera cuota es el día 1 del mes siguiente (online se cobra hoy la cuota entera, que cubre hasta el final del mes siguiente); con más días, la parte proporcional.`,
+      descripcion: `Desde ahora, si al anotarse un cliente quedan ${f.diasMinimos} días o menos del mes, desde el panel no se cobra nada hoy y su primera cuota es el día 1 del mes siguiente (online se cobra hoy la cuota entera, que cubre hasta el final del mes siguiente); con más días, la parte proporcional.`,
       textoConfirmar: 'Sí, cambiar',
     } : f.proporcional ? {
       titulo: '¿Cobrar la parte proporcional del primer mes?',
-      descripcion: 'Desde ahora, una cuota mensual que des de alta desde el panel a mitad de mes (alta de cliente o «Asignar plan») cobra solo los días que quedan de ese mes, y la primera renovación es el día 1 del mes siguiente por la cuota entera. Además, al cambiar a una cuota más cara a mitad de ciclo podrás cobrar la diferencia proporcional. Los clientes que ya tienes no cambian. Lo mismo vale cuando el cliente compra la cuota ella misma desde la web o la app (se le enseña antes de pagar). La caja, la clase de prueba, la importación y «pagar y reservar» una clase siguen cobrando el mes completo. La matrícula no se prorratea. Ojo con la compra online: con pocos días restantes no se puede aplazar el cobro, así que se cobra la cuota entera hoy y vale hasta el final del mes siguiente. Si quedan pocos días (3 de serie), a quien das de alta desde el panel no se le cobra nada hoy y su primera cuota entera se cobra el día 1.',
+      descripcion: 'Desde ahora, una cuota mensual que des de alta desde el panel a mitad de mes (alta de cliente o «Asignar plan») cobra solo los días que quedan de ese mes, y la primera renovación es el día 1 del mes siguiente por la cuota entera. Además, al cambiar a una cuota más cara a mitad de ciclo podrás cobrar la diferencia proporcional. Los clientes que ya tenés no cambian. Lo mismo vale cuando el cliente compra la cuota ella misma desde la web o la app (se le enseña antes de pagar). La caja, la clase de prueba, la importación y «pagar y reservar» una clase siguen cobrando el mes completo. La matrícula no se prorratea. Ojo con la compra online: con pocos días restantes no se puede aplazar el cobro, así que se cobra la cuota entera hoy y vale hasta el final del mes siguiente. Si quedan pocos días (3 de serie), a quien das de alta desde el panel no se le cobra nada hoy y su primera cuota entera se cobra el día 1.',
       textoConfirmar: 'Sí, cobrar la parte proporcional',
     } : {
       titulo: '¿Volver a cobrar el mes entero?',
@@ -274,7 +274,7 @@ function confirmacionCobroDia(f: CobroDiaForm, base: CobroDiaForm) {
   if (f.dia1 !== base.dia1 || partes.length === 0) {
     partes.push(f.dia1 ? {
       titulo: '¿Cobrar todas las cuotas el día 1?',
-      descripcion: 'Cada cuota mensual se realinea sola en su PRÓXIMA renovación, sin prorratear ni tocarla ahora: para un cliente que ya tienes puede tardar hasta un ciclo en caer exactamente el día 1. Las cuotas nuevas siguen naciendo en el día en que se apuntan.',
+      descripcion: 'Cada cuota mensual se realinea sola en su PRÓXIMA renovación, sin prorratear ni tocarla ahora: para un cliente que ya tenés puede tardar hasta un ciclo en caer exactamente el día 1. Las cuotas nuevas siguen naciendo en el día en que se apuntan.',
       textoConfirmar: 'Sí, cobrar el día 1',
     } : {
       titulo: '¿Volver al aniversario de cada cliente?',
@@ -340,7 +340,7 @@ export function FormCobroDia1({ onGuardado }: PropsFormularioCajon) {
           <span>
             <span className="block text-sm font-medium text-foreground">Todas el día 1 de cada mes</span>
             <span className="block text-sm text-muted-foreground text-pretty">
-              Cada cuota se realinea sola en su próxima renovación: un cliente a mitad de ciclo puede tardar hasta un mes en pasar a cobrarse el día 1. Una vez guardado, eliges si los clientes que ya tienes pagan la cuota entera (unos días gratis) o solo la parte proporcional.
+              Cada cuota se realinea sola en su próxima renovación: un cliente a mitad de ciclo puede tardar hasta un mes en pasar a cobrarse el día 1. Una vez guardado, elegís si los clientes que ya tenés pagan la cuota entera (unos días gratis) o solo la parte proporcional.
             </span>
           </span>
         </label>
@@ -363,8 +363,8 @@ export function FormCobroDia1({ onGuardado }: PropsFormularioCajon) {
               (alta el 15 de un mes de 31 días: 17 de 31). El mes siguiente se cobra entero, el día 1. La matrícula no se prorratea. Al cambiar a una cuota más cara a mitad de ciclo, «Cambiar plan» te deja cobrar la diferencia proporcional.
             </span>
             <span className="mt-1 block text-xs text-muted-foreground text-pretty">
-              Aplica a altas desde el panel y a la compra online (el cliente ve antes de pagar cuánto y por qué). No aplica a la caja, la clase de prueba, la importación ni «pagar y reservar», que cobran el mes entero.
-              Con «Todas el día 1», lo que pagan los clientes que ya tienes se elige aparte, después de guardar.
+              Aplicá a altas desde el panel y a la compra online (el cliente ve antes de pagar cuánto y por qué). No aplica a la caja, la clase de prueba, la importación ni «pagar y reservar», que cobran el mes entero.
+              Con «Todas el día 1», lo que pagan los clientes que ya tenés se elige aparte, después de guardar.
             </span>
           </span>
         </label>
@@ -524,7 +524,7 @@ const OPCIONES_RECIBO_AL_CANCELAR: readonly { valor: PoliticaRecibos; titulo: st
   {
     valor: 'MANTENER_SIN_REINTENTOS',
     titulo: 'Sigue debiéndolo, sin cobros automáticos',
-    detalle: 'El recibo sigue en «Quién me debe», pero solo se cobra si lo cobras tú o lo paga ella.',
+    detalle: 'El recibo sigue en «Quién me debe», pero solo se cobra si lo cobrás vos o lo paga ella.',
   },
   {
     valor: 'ANULAR',
@@ -576,8 +576,8 @@ export function FormAlCancelarCuota({ onGuardado }: PropsFormularioCajon) {
     <>
       <div className="space-y-5 pb-6">
         <p className="text-sm text-muted-foreground text-pretty">
-          Al cancelar una cuota —la cancelas tú, cambia de plan, termina tras darse de baja o se cancela porque no se pudo
-          cobrar— nunca se generan cobros nuevos de esa cuota. Aquí eliges qué pasa con el recibo que ya estaba pendiente.
+          Al cancelar una cuota —la cancelás vos, cambia de plan, termina tras darse de baja o se cancela porque no se pudo
+          cobrar— nunca se generan cobros nuevos de esa cuota. Acá elegís qué pasa con el recibo que ya estaba pendiente.
           Los que fallaron o se devolvieron no cambian.
         </p>
         <fieldset className="space-y-2">
@@ -696,7 +696,7 @@ function confirmacionFacturacion(ahora: ModoFacturacion, antes: ModoFacturacion,
   if (ahora === 'verifactu') {
     return {
       titulo: '¿Enviar tus facturas a la AEAT?',
-      descripcion: 'Desde ahora, cada factura lleva su huella y su QR, y su registro se envía a la AEAT. Las facturas emitidas no se borran: se corrigen con una rectificativa. Para las sociedades es obligatorio desde el 1 de enero de 2027 y para el resto desde el 1 de julio de 2027: confírmalo con tu asesoría.',
+      descripcion: 'Desde ahora, cada factura lleva su huella y su QR, y su registro se envía a la AEAT. Las facturas emitidas no se borran: se corrigen con una rectificativa. Para las sociedades es obligatorio desde el 1 de enero de 2027 y para el resto desde el 1 de julio de 2027: confirmalo con tu asesoría.',
       textoConfirmar: 'Sí, activar Veri*Factu',
     };
   }
@@ -755,13 +755,13 @@ function AjusteFacturaAutomatica({ onGuardado }: { onGuardado: (texto: string) =
       });
       const datos = (await res.json().catch(() => null)) as { activo?: boolean; error?: string } | null;
       if (!res.ok || typeof datos?.activo !== 'boolean') {
-        setError(datos?.error ?? 'No se ha podido guardar. Vuelve a intentarlo.');
+        setError(datos?.error ?? 'No se ha podido guardar. Volvé a intentarlo.');
       } else {
         reflejarStudioGuardado({ facturarAutomatico: datos.activo });
         onGuardado(datos.activo ? 'Las facturas saldrán solas al cobrar' : 'Las facturas se harán a mano');
       }
     } catch {
-      setError('No se ha podido guardar. Revisa la conexión y vuelve a intentarlo.');
+      setError('No se ha podido guardar. Revisá la conexión y volvé a intentarlo.');
     } finally {
       setGuardando(false);
     }
@@ -778,8 +778,8 @@ function AjusteFacturaAutomatica({ onGuardado }: { onGuardado: (texto: string) =
                 ? 'Cada cobro, salvo en efectivo, genera su comprobante al cobrarlo. En efectivo, solo si marcás «Hacerle factura».'
                 : 'No sale ningún comprobante solo. Cuando te lo pidan, lo hacés desde el recibo cobrado. Lo ya emitido no cambia.')
               : activo
-                ? 'Cada cobro, salvo en efectivo, genera su factura al cobrarlo. En efectivo solo si marcas «Hacerle factura».'
-                : 'No sale ninguna factura sola. Cuando te la pidan, la haces desde el recibo cobrado. Lo ya emitido no cambia.'}
+                ? 'Cada cobro, salvo en efectivo, genera su factura al cobrarlo. En efectivo solo si marcás «Hacerle factura».'
+                : 'No sale ninguna factura sola. Cuando te la pidan, la hacés desde el recibo cobrado. Lo ya emitido no cambia.'}
           </p>
         </div>
         <Toggle on={activo} onChange={v => void cambiar(v)} ariaLabel="Facturar automáticamente" />
@@ -819,7 +819,7 @@ export function FormFacturacion({ onGuardado }: PropsFormularioCajon) {
   const enciende = form.modo === 'verifactu' && base.modo !== 'verifactu';
   const bloqueoEnvio = !enciende || activo ? null
     : alta === 'cargando' ? 'Comprobando tu envío a la AEAT…'
-    : alta === 'error' ? 'No se ha podido comprobar tu envío a la AEAT. Vuelve a intentarlo en un momento.'
+    : alta === 'error' ? 'No se ha podido comprobar tu envío a la AEAT. Volvé a intentarlo en un momento.'
     : 'Se podrá activar cuando tu envío a la AEAT esté activo.';
 
   async function alGuardar(): Promise<string | null> {
@@ -832,10 +832,10 @@ export function FormFacturacion({ onGuardado }: PropsFormularioCajon) {
         body: JSON.stringify({ modo: enviado.modo }),
       });
       const datos = (await res.json().catch(() => null)) as { modo?: ModoFacturacion; error?: string } | null;
-      if (!res.ok || !datos?.modo) return datos?.error ?? 'No se ha podido guardar. Vuelve a intentarlo.';
+      if (!res.ok || !datos?.modo) return datos?.error ?? 'No se ha podido guardar. Volvé a intentarlo.';
       reflejarStudioGuardado({ modoFacturacion: datos.modo });
     } catch {
-      return 'No se ha podido guardar. Revisa la conexión y vuelve a intentarlo.';
+      return 'No se ha podido guardar. Revisá la conexión y volvé a intentarlo.';
     }
     setForm(f => sincronizarFormulario(f, enviado, enviado));
     setBase(enviado);
@@ -846,7 +846,7 @@ export function FormFacturacion({ onGuardado }: PropsFormularioCajon) {
   return (
     <>
       {studio?.modoFacturacion === 'sin_facturas' && (
-        <p className="pb-4 text-sm text-muted-foreground text-pretty">Hoy este estudio no emite facturas. Elige una opción y guarda para empezar.</p>
+        <p className="pb-4 text-sm text-muted-foreground text-pretty">Hoy este estudio no emite facturas. Elegí una opción y guardá para empezar.</p>
       )}
       {!FUNCIONES_DE_ESPANA && (
         <div className="mb-6 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm">
@@ -914,7 +914,7 @@ export function FormFacturacion({ onGuardado }: PropsFormularioCajon) {
       <BarraGuardar
         seccion="cobros"
         cambios={hayCambios(form, base) ? ['Facturación'] : []}
-        bloqueo={sinNif ? 'Pon un NIF válido en «Datos fiscales e IVA» para emitir facturas.' : bloqueoEnvio}
+        bloqueo={sinNif ? 'Poné un NIF válido en «Datos fiscales e IVA» para emitir facturas.' : bloqueoEnvio}
         confirmar={confirmacionFacturacion(form.modo, base.modo, activadoAlgunaVez)}
         onGuardar={alGuardar}
         onDescartar={() => setForm(base)}

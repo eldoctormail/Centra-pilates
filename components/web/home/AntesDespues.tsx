@@ -22,7 +22,7 @@ type Mensaje = { de: 'ella' | 'estudio'; texto: string; hora: string };
 const CHAT: readonly Mensaje[] = [
   { de: 'ella', texto: 'Hola! ¿Queda sitio mañana en el reformer de las 10:15?', hora: '09:02' },
   { de: 'estudio', texto: '¡Hola! Estoy en clase, en cuanto acabe lo miro y te digo', hora: '09:47' },
-  { de: 'ella', texto: 'Vale, gracias!', hora: '09:48' },
+  { de: 'ella', texto: 'Dale, gracias!', hora: '09:48' },
   { de: 'ella', texto: '¿Al final hay sitio?', hora: '13:20' },
   { de: 'estudio', texto: 'Perdona, se acaba de llenar. Te apunto por si alguien cancela', hora: '16:05' },
 ];
@@ -148,7 +148,7 @@ export function AntesDespues({ captura }: { captura: string }) {
             Antes, una plaza era una conversación: preguntar, esperar a que acabaras la clase y, a veces, llegar tarde.
             Ahora la alumna la ve libre y la reserva ella, a la hora que sea.
           </p>
-          <p className="wh-ad-pista">Desliza el móvil para comparar.</p>
+          <p className="wh-ad-pista">Deslizá el celular para comparar.</p>
         </div>
       </div>
     </section>

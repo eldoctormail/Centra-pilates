@@ -54,11 +54,11 @@ const cajon = (page: Page) => page.getByRole('dialog').first();
 
 test('crear un webhook propone los avisos de dinero y enseña el secreto una vez', async ({ page }) => {
   const { posts } = await abrir(page);
-  await cajon(page).getByRole('button', { name: /Añadir un webhook/ }).click();
+  await cajon(page).getByRole('button', { name: /Agregar un webhook/ }).click();
   await cajon(page).getByLabel('Dirección de tu programa (https)').fill('https://conta.example.com/tentare');
   await cajon(page).getByRole('button', { name: 'Crear el webhook' }).click();
 
-  await expect(cajon(page).getByText(/Copia el secreto de firma ahora: no lo volverás a ver/)).toBeVisible();
+  await expect(cajon(page).getByText(/Copiá el secreto de firma ahora: no lo volverás a ver/)).toBeVisible();
   await expect(cajon(page).getByLabel('Secreto de firma')).toHaveValue(SECRETO);
   expect(posts.length, 'la petición de crear tiene que salir').toBeGreaterThan(0);
   const cuerpo = posts[0] as { url: string; tipos: string[] };
@@ -79,7 +79,7 @@ test('un webhook que no consigue entregar lo dice, con el motivo', async ({ page
 
 test('si el servidor rechaza la dirección, se dice por qué y no aparece ningún secreto', async ({ page }) => {
   const { posts } = await abrir(page, { falloCrear: true });
-  await cajon(page).getByRole('button', { name: /Añadir un webhook/ }).click();
+  await cajon(page).getByRole('button', { name: /Agregar un webhook/ }).click();
   await cajon(page).getByLabel('Dirección de tu programa (https)').fill('https://interno.example.com/h');
   await cajon(page).getByRole('button', { name: 'Crear el webhook' }).click();
 

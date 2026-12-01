@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
 
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key || key.startsWith('sk_test_XXXX')) {
-    return conCorsWidget(req, NextResponse.json({ error: 'Stripe no configurado. Añade STRIPE_SECRET_KEY en .env.local' }, { status: 503 }));
+    return conCorsWidget(req, NextResponse.json({ error: 'Stripe no configurado. Agregá STRIPE_SECRET_KEY en .env.local' }, { status: 503 }));
   }
   // La otra puerta por la que entra dinero (la socia paga desde el portal o un
   // enlace). Mismo guardia que el cobro automático: con el `.env.local` de
@@ -316,7 +316,7 @@ export async function POST(req: NextRequest) {
       const { data: cuota, error: errCuota } = await admin.from('suscripciones')
         .select('estado').eq('id', recibo.suscripcion_id as string).eq('studio_id', body.studioId).maybeSingle();
       if (errCuota) {
-        return conCorsWidget(req, NextResponse.json({ error: 'No hemos podido comprobar tu plan. Inténtalo en un momento.' }, { status: 503 }));
+        return conCorsWidget(req, NextResponse.json({ error: 'No hemos podido comprobar tu plan. Intentalo en un momento.' }, { status: 503 }));
       }
       if (!pagoOnlineDeRenovacionPermitido({ es_renovacion: true }, (cuota?.estado as string | null) ?? null)) {
         return conCorsWidget(req, NextResponse.json({ error: MENSAJE_CUOTA_EN_PAUSA, codigo: CODIGO_CUOTA_EN_PAUSA }, { status: 409 }));
@@ -381,7 +381,7 @@ export async function POST(req: NextRequest) {
     if (incrustado && !pagadorVerificado) {
       return conCorsWidget(req, haySesion
         ? NextResponse.json({ error: 'Este recibo no es tuyo.' }, { status: 403 })
-        : NextResponse.json({ error: 'Tu sesión ha caducado. Vuelve a entrar: no se te ha cobrado nada.' }, { status: 401 }));
+        : NextResponse.json({ error: 'Tu sesión ha caducado. Volvé a entrar: no se te ha cobrado nada.' }, { status: 401 }));
     }
     // ¿Es el recibo de una CUOTA? `entrega_tipo` se escribe DESPUÉS de cobrar,
     // así que un pendiente casi nunca lo trae y se mira el plan de su
@@ -421,7 +421,7 @@ export async function POST(req: NextRequest) {
     if (body.socioId) {
       const usuario = await verificarUsuarioSupabase(req);
       if (!usuario) {
-        return conCorsWidget(req, NextResponse.json({ error: 'Inicia sesión para comprar.' }, { status: 401 }));
+        return conCorsWidget(req, NextResponse.json({ error: 'Iniciá sesión para comprar.' }, { status: 401 }));
       }
       socioId = await socioAutenticado(usuario.userId, body.studioId);
       if (!socioId) {
@@ -454,7 +454,7 @@ export async function POST(req: NextRequest) {
         .maybeSingle();
       if ((cfg?.compra_publica_modo ?? 'EXIGIR_REGISTRO') === 'EXIGIR_REGISTRO') {
         return conCorsWidget(req, NextResponse.json(
-          { error: 'Regístrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true },
+          { error: 'Registrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true },
           { status: 409 },
         ));
       }
@@ -586,7 +586,7 @@ export async function POST(req: NextRequest) {
         const planesEstudio = await hidratarTiposDePlanes(admin as never, body.studioId, ((planRows ?? []) as RowPlanesTarifa[]).map(mapPlanTarifa));
         if (tienePrecioEspecial(precioPuntual, planDeClaseSuelta(planesEstudio, (sesion.tipo_clase_id as string | null) ?? null))) {
           return conCorsWidget(req, NextResponse.json(
-            { error: 'Esta clase tiene un precio especial: resérvala en el estudio. No te hemos cobrado nada.', codigo: 'precio-especial' },
+            { error: 'Esta clase tiene un precio especial: reservala en el estudio. No te hemos cobrado nada.', codigo: 'precio-especial' },
             { status: 409 },
           ));
         }
@@ -630,7 +630,7 @@ export async function POST(req: NextRequest) {
     // decide si el checkout PINTA la casilla): los demás siguen igual.
     if (await exigeAceptacionExplicita(admin, body.studioId) && body.aceptaCondiciones !== true) {
       return conCorsWidget(req, NextResponse.json(
-        { error: 'Debes aceptar las condiciones del servicio y la política de privacidad.' },
+        { error: 'Debés aceptar las condiciones del servicio y la política de privacidad.' },
         { status: 409 },
       ));
     }
@@ -650,7 +650,7 @@ export async function POST(req: NextRequest) {
   // Por debajo de 0,50 € Stripe no cobra: se dice antes de crear nada (P06).
   if (body.planId && !body.reciboId && importe < IMPORTE_MINIMO_EUR) {
     return conCorsWidget(req, NextResponse.json(
-      { error: 'Ese importe es demasiado bajo para pagarlo online. Pide a tu estudio que te lo dé directamente.', codigo: 'importe-minimo' },
+      { error: 'Ese importe es demasiado bajo para pagarlo online. Pedí a tu estudio que te lo dé directamente.', codigo: 'importe-minimo' },
       { status: 409 },
     ));
   }
@@ -692,7 +692,7 @@ export async function POST(req: NextRequest) {
     .eq('id', body.studioId)
     .single();
   if (!studio?.stripe_account_id) {
-    return conCorsWidget(req, NextResponse.json({ error: 'Conecta tu cuenta de Stripe desde Configuración → Integraciones antes de cobrar.' }, { status: 409 }));
+    return conCorsWidget(req, NextResponse.json({ error: 'Conectá tu cuenta de Stripe desde Configuración → Integraciones antes de cobrar.' }, { status: 409 }));
   }
 
   // P-1 (auditoría 26ª pasada): la matrícula se cobra la PRIMERA vez que esta
@@ -798,7 +798,7 @@ export async function POST(req: NextRequest) {
       await liberarCupoMatricula(admin, cupoMatriculaReservado.planId, cupoMatriculaReservado.studioId);
     }
     return conCorsWidget(req, NextResponse.json(
-      { error: 'Bizum todavía no está disponible para este estudio. Paga con tarjeta mientras tanto.' },
+      { error: 'Bizum todavía no está disponible para este estudio. Pagá con tarjeta mientras tanto.' },
       { status: 409 },
     ));
   }
@@ -828,7 +828,7 @@ export async function POST(req: NextRequest) {
     const r = respuestaIncrustada(sesion);
     return conCorsWidget(req, r
       ? NextResponse.json(r)
-      : NextResponse.json({ error: 'No se pudo iniciar el cobro. Inténtalo de nuevo: no se te ha cobrado nada.' }, { status: 500 }));
+      : NextResponse.json({ error: 'No se pudo iniciar el cobro. Intentalo de nuevo: no se te ha cobrado nada.' }, { status: 500 }));
   };
   // Un solo «ahora» para la clave y el `expires_at` de la incrustada: los dos salen
   // del mismo minuto, y así dos peticiones del mismo intento mandan lo mismo.
@@ -921,7 +921,7 @@ export async function POST(req: NextRequest) {
       if (esEtapaAgotada(err)) {
         return conCorsWidget(req, NextResponse.json({ error: MENSAJE_ETAPA_AGOTADA }, { status: 409 }));
       }
-      return conCorsWidget(req, errorInterno('stripe/checkout:plaza', err, 'No se pudo iniciar el cobro. Inténtalo de nuevo.'));
+      return conCorsWidget(req, errorInterno('stripe/checkout:plaza', err, 'No se pudo iniciar el cobro. Intentalo de nuevo.'));
     }
     // Volátil: si la etapa empieza entre dos peticiones del mismo intento, la plaza
     // se liga por su referencia (`asignarRefPlaza`), no por la creación.
@@ -1112,7 +1112,7 @@ export async function POST(req: NextRequest) {
       } else if (cupoMatriculaReservado) {
         await liberarCupoMatricula(admin, cupoMatriculaReservado.planId, cupoMatriculaReservado.studioId);
       }
-      return conCorsWidget(req, NextResponse.json({ error: 'No se pudo iniciar el cobro. Inténtalo de nuevo.' }, { status: 500 }));
+      return conCorsWidget(req, NextResponse.json({ error: 'No se pudo iniciar el cobro. Intentalo de nuevo.' }, { status: 500 }));
     }
 
     // Mismo intento que ya creó esta sesión (`clavePlan`: doble clic, dos
@@ -1148,7 +1148,7 @@ export async function POST(req: NextRequest) {
           } catch (errExpirar) {
             console.error('[stripe/checkout] no se pudo cerrar la sesión sin datos', session.id, errExpirar);
           }
-          return conCorsWidget(req, errorInterno('stripe/checkout:datos', errDatos, 'No se pudo iniciar el cobro. Inténtalo de nuevo.'));
+          return conCorsWidget(req, errorInterno('stripe/checkout:datos', errDatos, 'No se pudo iniciar el cobro. Intentalo de nuevo.'));
         }
         // La de otra pestaña ya lleva los datos con los que se creó.
         Sentry.captureException(errDatos instanceof Error ? errDatos : new Error('actualizar datos de la sesión'), {
@@ -1229,7 +1229,7 @@ export async function POST(req: NextRequest) {
         }
         return conCorsWidget(req, reciboDesaparecido
           ? NextResponse.json({ error: 'Este recibo ya no está pendiente de cobro, o se está cobrando ahora mismo.' }, { status: 409 })
-          : NextResponse.json({ error: 'No se pudo iniciar el cobro. Inténtalo de nuevo.' }, { status: 500 }));
+          : NextResponse.json({ error: 'No se pudo iniciar el cobro. Intentalo de nuevo.' }, { status: 500 }));
       }
     }
 
@@ -1262,6 +1262,6 @@ export async function POST(req: NextRequest) {
     if (cupoMatriculaReservado) {
       await liberarCupoMatricula(admin, cupoMatriculaReservado.planId, cupoMatriculaReservado.studioId);
     }
-    return conCorsWidget(req, errorInterno('stripe/checkout:POST', err, 'No se pudo iniciar el cobro. Inténtalo de nuevo más tarde.'));
+    return conCorsWidget(req, errorInterno('stripe/checkout:POST', err, 'No se pudo iniciar el cobro. Intentalo de nuevo más tarde.'));
   }
 }

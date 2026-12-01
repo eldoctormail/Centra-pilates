@@ -61,7 +61,7 @@ test('Argentina: el IVA solo se resta al responsable inscripto', async () => {
   assert.deepEqual(ri.escalones.filter((e) => e.porDebajoDelCoste).map((e) => e.id), ['pack8', 'pack12']);
 });
 
-test('Argentina: avisa si un pack no baja el precio por clase', async () => {
+test('Argentina: avisá si un pack no baja el precio por clase', async () => {
   const { calcularPacks } = await import('./calculadora-bonos.ts');
   assert.equal(calcularPacks(EJEMPLO_AR).escaleraNoBaja, false);
   assert.equal(calcularPacks({ ...EJEMPLO_AR, descuentoPack8: 10 }).escaleraNoBaja, true);

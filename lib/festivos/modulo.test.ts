@@ -225,9 +225,9 @@ test('la vista: por año, en orden, con buscador sin tildes y ocultando lo pasad
 
 test('la hoja de calendario y los textos', () => {
   assert.deepEqual(hojaDeCalendario('2026-11-01'), { mes: 'NOV', dia: '01', semana: 'Domingo' });
-  assert.equal(textoAnadir(0), 'Marca los que quieras añadir');
-  assert.equal(textoAnadir(1), 'Añadir 1 feriado');
-  assert.equal(textoAnadir(14), 'Añadir 14 feriados');
+  assert.equal(textoAnadir(0), 'Marcá los que quieras agregar');
+  assert.equal(textoAnadir(1), 'Agregar 1 feriado');
+  assert.equal(textoAnadir(14), 'Agregar 14 feriados');
   assert.equal(dominioDe('https://www.barcelona.cat/a?b=c'), 'barcelona.cat');
   assert.equal(urlSegura('http://inseguro.es'), null);
   assert.equal(urlSegura('https://user:pass@x.es'), null);

@@ -57,6 +57,6 @@ export async function GET(req: NextRequest) {
     return redirigir('klaviyo_connected=1');
   } catch (err) {
     console.error('[integrations/klaviyo/callback]', err instanceof Error ? err.message : err);
-    return redirigir(`klaviyo_error=${encodeURIComponent('No se pudo completar la conexión con Klaviyo. Inténtalo de nuevo.')}`);
+    return redirigir(`klaviyo_error=${encodeURIComponent('No se pudo completar la conexión con Klaviyo. Intentalo de nuevo.')}`);
   }
 }

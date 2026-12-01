@@ -68,12 +68,12 @@ test.describe('Sin ?alta=nueva, el alta de siempre', () => {
     await page.goto('/crear-estudio');
     await expect(page.getByRole('heading', { name: 'Tu estudio' })).toBeVisible();
     await expect(page.getByLabel('Paso 1 de 3')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Crea tu estudio en Centra' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Creá tu estudio en Centra' })).toHaveCount(0);
   });
 
   test('con ?alta=nueva, la nueva: una pantalla con los tres campos', async ({ page }) => {
     await page.goto(ALTA);
-    await expect(page.getByRole('heading', { name: 'Crea tu estudio en Centra' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Creá tu estudio en Centra' })).toBeVisible();
     await expect(page.getByText('Paso 1 de 5 · unos 2 minutos')).toBeVisible();
     await expect(nombre(page)).toBeVisible();
     await expect(email(page)).toBeVisible();
@@ -97,34 +97,34 @@ test.describe('Validación en línea, campo a campo', () => {
     await expect(page.getByTestId('direccion-prevista')).toHaveText('tentare.app/portal/e');
 
     // Antes de salir del campo no se le riñe a nadie.
-    await expect(page.getByText('Escribe el nombre de tu estudio: al menos 2 letras.')).toHaveCount(0);
+    await expect(page.getByText('Escribí el nombre de tu estudio: al menos 2 letras.')).toHaveCount(0);
     await email(page).focus();
-    await expect(page.getByText('Escribe el nombre de tu estudio: al menos 2 letras.')).toBeVisible();
+    await expect(page.getByText('Escribí el nombre de tu estudio: al menos 2 letras.')).toBeVisible();
     await expect(nombre(page)).toHaveAttribute('aria-invalid', 'true');
 
     // Tras el primer error, se corrige mientras escribe.
     await nombre(page).fill('Estudio Alba');
-    await expect(page.getByText('Escribe el nombre de tu estudio: al menos 2 letras.')).toHaveCount(0);
+    await expect(page.getByText('Escribí el nombre de tu estudio: al menos 2 letras.')).toHaveCount(0);
     await expect(page.getByTestId('direccion-prevista')).toHaveText('tentare.app/portal/estudio-alba');
     // No se promete la dirección exacta: `dbCreateStudio` puede sumarle un número.
-    await expect(page.getByText('Si otro estudio ya la tiene, le añadimos un número al final.')).toBeVisible();
+    await expect(page.getByText('Si otro estudio ya la tiene, le agregamos un número al final.')).toBeVisible();
 
     await email(page).fill('lucia');
     await contrasena(page).focus();
-    await expect(page.getByText('A este email le falta algo. Revisa la @ y el final, como en nombre@example.com.')).toBeVisible();
+    await expect(page.getByText('A este email le falta algo. Revisá la @ y el final, como en nombre@example.com.')).toBeVisible();
     await email(page).fill('prueba-tentare@example.com');
     await expect(page.getByText(/A este email le falta algo/)).toHaveCount(0);
 
     await contrasena(page).fill('1234');
     await nombre(page).focus();
-    await expect(page.getByText('Usa 8 caracteres o más.')).toBeVisible();
+    await expect(page.getByText('Usá 8 caracteres o más.')).toBeVisible();
     await contrasena(page).fill('12345678');
-    await expect(page.getByText('Es fácil de adivinar. Prueba con una frase corta que recuerdes.')).toBeVisible();
+    await expect(page.getByText('Es fácil de adivinar. Probá con una frase corta que recuerdes.')).toBeVisible();
     // 20-nov-2026: ya NO se rechaza por parecerse al nombre del estudio (muchos estudios abandonaban por esto).
     await contrasena(page).fill('EstudioAlba2026');
-    await expect(page.getByText(/Es fácil de adivinar|Usa 8 caracteres/)).toHaveCount(0);
+    await expect(page.getByText(/Es fácil de adivinar|Usá 8 caracteres/)).toHaveCount(0);
     await contrasena(page).fill('mi perro come peras');
-    await expect(page.getByText(/Es fácil de adivinar|Usa 8 caracteres/)).toHaveCount(0);
+    await expect(page.getByText(/Es fácil de adivinar|Usá 8 caracteres/)).toHaveCount(0);
     expect(altas, 'validar no gasta viajes al servidor').toBe(0);
   });
 
@@ -151,7 +151,7 @@ test.describe('Validación en línea, campo a campo', () => {
     await expect(contrasena(page)).toHaveAttribute('type', 'password');
   });
 
-  test('pulsar con algo mal no envía nada y lleva el foco al primer campo que arreglar', async ({ page }) => {
+  test('tocar con algo mal no envía nada y lleva el foco al primer campo que arreglar', async ({ page }) => {
     let altas = 0;
     await page.route('**/auth/v1/signup**', (route) => { altas += 1; return json(route, ALTA_PENDIENTE); });
     await page.goto(ALTA);
@@ -162,7 +162,7 @@ test.describe('Validación en línea, campo a campo', () => {
 
     await expect(email(page)).toBeFocused();
     await expect(page.getByText(/A este email le falta algo/)).toBeVisible();
-    await expect(page.getByText('Usa 8 caracteres o más.')).toBeVisible();
+    await expect(page.getByText('Usá 8 caracteres o más.')).toBeVisible();
     await page.waitForTimeout(300);
     expect(altas, 'con un campo mal no se llama a gotrue').toBe(0);
   });
@@ -177,7 +177,7 @@ test.describe('Validación en línea, campo a campo', () => {
     await expect(sugerencia).toContainText('prueba-tentare.alba@gmail.com');
     // Sugerir no es cambiar: lo escrito sigue ahí hasta que se pulsa.
     await expect(email(page)).toHaveValue('prueba-tentare.alba@gmial.com');
-    await page.getByRole('button', { name: 'Sí, cámbialo' }).click();
+    await page.getByRole('button', { name: 'Sí, cambialo' }).click();
     await expect(email(page)).toHaveValue('prueba-tentare.alba@gmail.com');
     await expect(sugerencia).toHaveCount(0);
   });
@@ -197,10 +197,10 @@ test.describe('Lo que dice gotrue', () => {
     await rellenarTodo(page);
     await crear(page).click();
 
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toBeVisible();
     await expect(page.getByText('Paso 2 de 5 · menos de 1 minuto')).toBeVisible();
     await expect(page.getByText('prueba-tentare@example.com')).toBeVisible();
-    await expect(page.getByText(/Mira en Promociones o en Spam/)).toBeVisible();
+    await expect(page.getByText(/Mirá en Promociones o en Spam/)).toBeVisible();
     expect(altas).toBe(1);
     // `alta_nueva` PLANA (la lee la plantilla del correo); el estudio en
     // `pending_studio`, con la versión del alta y la de los textos legales.
@@ -226,7 +226,7 @@ test.describe('Lo que dice gotrue', () => {
     await rellenarTodo(page);
     await crear(page).click();
 
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toBeVisible();
     expect(pendiente).toMatchObject({ llegada: 'hero' });
   });
 
@@ -246,7 +246,7 @@ test.describe('Lo que dice gotrue', () => {
 
     await expect.poll(() => intentos).toBeGreaterThan(0);
     await expect(page.getByText(/filtraciones de datos/)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toHaveCount(0);
     await expect(crear(page)).toBeEnabled();
   });
 
@@ -265,7 +265,7 @@ test.describe('Lo que dice gotrue', () => {
     await expect(page.getByText(/No hemos podido (crear tu cuenta|mandarte el código)/)).toBeVisible();
     await expect(page.getByText('{}', { exact: true })).toHaveCount(0);
     await expect(page.getByText(/Error sending/)).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toHaveCount(0);
     await expect(crear(page)).toBeEnabled();
   });
 
@@ -277,14 +277,14 @@ test.describe('Lo que dice gotrue', () => {
     await crear(page).click();
 
     await expect.poll(() => intentos).toBeGreaterThan(0);
-    await expect(page.getByText(/Revisa tu conexión/)).toBeVisible();
+    await expect(page.getByText(/Revisá tu conexión/)).toBeVisible();
     // (Sin comprobar que «Failed to fetch» no exista en toda la página: el overlay de errores de `next dev` lo cita.)
     await expect(page.locator('form, main').getByText('Failed to fetch')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toHaveCount(0);
     await expect(crear(page)).toBeEnabled();
   });
 
-  test('pulsar «Crear mi estudio» dos veces seguidas manda una sola petición', async ({ page }) => {
+  test('tocar «Crear mi estudio» dos veces seguidas manda una sola petición', async ({ page }) => {
     let intentos = 0;
     await page.route('**/auth/v1/signup**', async (route) => {
       intentos += 1;
@@ -295,7 +295,7 @@ test.describe('Lo que dice gotrue', () => {
     await rellenarTodo(page);
     await crear(page).dblclick();
 
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toBeVisible({ timeout: 15_000 });
     expect(intentos, 'un doble clic no crea dos cuentas').toBe(1);
   });
 
@@ -308,7 +308,7 @@ test.describe('Lo que dice gotrue', () => {
 
     await expect.poll(() => intentos).toBeGreaterThan(0);
     await expect(page.getByText(/Ya hay una cuenta con este email/)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toHaveCount(0);
   });
 });
 
@@ -319,7 +319,7 @@ test.describe('El código y el estudio', () => {
     await page.goto(ALTA);
     await rellenarTodo(page);
     await crear(page).click();
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toBeVisible();
   }
 
   async function montarConSesion(page: Page, opts: { primerIntentoFalla: boolean }) {
@@ -351,7 +351,7 @@ test.describe('El código y el estudio', () => {
     await hastaElCodigo(page);
     await page.route('**/api/auth/otp/verificar', (route) => {
       intentos += 1;
-      return json(route, { error: 'El código no es correcto o ha caducado. Comprueba el código o solicita uno nuevo.', errorCode: 'INVALIDO' }, 400);
+      return json(route, { error: 'El código no es correcto o ha caducado. Comprobá el código o solicitá uno nuevo.', errorCode: 'INVALIDO' }, 400);
     });
     await page.route('**/rest/v1/studios**', (route) => { estudios += 1; return json(route, []); });
 
@@ -413,7 +413,7 @@ test.describe('El código y el estudio', () => {
   });
 });
 
-test.describe('Recargar y el móvil', () => {
+test.describe('Recargar y el celular', () => {
   test('recargar recupera el nombre y el email, nunca la contraseña', async ({ page }) => {
     await page.goto(ALTA);
     await rellenarTodo(page);
@@ -433,7 +433,7 @@ test.describe('Recargar y el móvil', () => {
     await page.goto(ALTA);
     await escribirNombre(page);
     const desborda = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
-    expect(desborda, 'el alta nueva se sale a lo ancho en el móvil').toBe(false);
+    expect(desborda, 'el alta nueva se sale a lo ancho en el celular').toBe(false);
   });
 });
 
@@ -450,13 +450,13 @@ test.describe('El iPhone de al lado: la app del cliente de verdad', () => {
     await expect(marco).toHaveAttribute('name', 'tentare-solo-mirar');
     await expect(marco).toHaveAttribute('inert', '');
     const app = page.frameLocator('[data-testid="app-de-muestra"] iframe');
-    await expect(app.getByRole('heading', { name: 'Entra en Tu estudio' })).toBeVisible({ timeout: 30_000 });
+    await expect(app.getByRole('heading', { name: 'Entrá en Tu estudio' })).toBeVisible({ timeout: 30_000 });
 
     await escribirNombre(page, 'Estudio Alba');
-    await expect(app.getByRole('heading', { name: 'Entra en Estudio Alba' })).toBeVisible();
+    await expect(app.getByRole('heading', { name: 'Entrá en Estudio Alba' })).toBeVisible();
     await expect(page.getByTestId('enlace-app-prevista')).toHaveText('tentare.app/portal/estudio-alba');
     // Ni rastro del dibujo de antes (la página de reservas pintada a mano).
-    await expect(page.getByText('Aquí saldrán tus clases')).toHaveCount(0);
+    await expect(page.getByText('Acá saldrán tus clases')).toHaveCount(0);
   });
 
   test('dentro del marco, la app lee pero no escribe nada', async ({ page }) => {
@@ -469,7 +469,7 @@ test.describe('El iPhone de al lado: la app del cliente de verdad', () => {
     if (!app) throw new Error('sin el marco de la app');
     await expect.poll(() => app.evaluate(() => document.documentElement.hasAttribute('data-solo-mirar')), { timeout: 30_000 }).toBe(true);
     const escribir = await app.evaluate(() => fetch('/api/public/reserva', { method: 'POST', body: '{}' }).then(() => 'salió', (e: Error) => e.message));
-    expect(escribir).toBe('Vista previa del alta: aquí no se escribe nada');
+    expect(escribir).toBe('Vista previa del alta: acá no se escribe nada');
     // Lo que lee con POST (el catálogo) sí sale: la cerradura no corta a ciegas.
     await app.evaluate(() => fetch('/api/public/studio-data', { method: 'POST', body: '{}' }).then(() => null, () => null));
     expect(intentos.lectura).toBeGreaterThan(0);
@@ -482,7 +482,7 @@ test.describe('El alta cabe entera en la ventana (sin bajar ni subir)', () => {
     test(`escritorio ${ancho}×${alto}: la tarjeta entera se ve sin desplazar la página`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await page.goto(ALTA);
-      await expect(page.getByRole('heading', { name: 'Crea tu estudio en Centra' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Creá tu estudio en Centra' })).toBeVisible();
       await expect(crear(page)).toBeVisible();
       // El HTML del servidor ya trae el titular, SIN encoger: el ajuste (`zoom`) llega al hidratar, y en WebKit con la
       // CI cargada eso tarda más que el `toBeVisible`. Se espera a que quede ajustado, no se mide en el primer instante
@@ -539,12 +539,12 @@ test.describe('La dirección que le toca, comprobada mientras escribe', () => {
     await expect(page.getByTestId('aviso-direccion')).not.toContainText('de otro estudio');
   });
 
-  test('si la comprobación falla no promete nada: vuelve al aviso de siempre (y sí se intentó)', async ({ page }) => {
+  test('si la comprobación falla no promete nada: volvé al aviso de siempre (y sí se intentó)', async ({ page }) => {
     let consultas = 0;
     await page.route('**/api/public/direccion-disponible**', (route) => { consultas += 1; return json(route, { error: 'x' }, 500); });
     await page.goto(ALTA);
     await primerNombre(page, 'Estudio Alba');
-    await expect(page.getByTestId('aviso-direccion')).toContainText('Si otro estudio ya la tiene, le añadimos un número al final.', { timeout: 15_000 });
+    await expect(page.getByTestId('aviso-direccion')).toContainText('Si otro estudio ya la tiene, le agregamos un número al final.', { timeout: 15_000 });
     await expect(page.getByTestId('aviso-direccion')).not.toContainText('Está libre');
     expect(consultas).toBeGreaterThan(0);
   });
@@ -594,7 +594,7 @@ test.describe('La dirección que le toca, comprobada mientras escribe', () => {
     await email(page).fill('prueba-tentare@example.com');
     await contrasena(page).fill('mi perro come peras');
     await crear(page).click();
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toBeVisible();
     expect((metadata as { pending_studio?: { slug?: string } } | null)?.pending_studio?.slug, 'la elegida viaja en la metadata').toBe('estudio-alba-4');
 
     // La sesión que sale de verificar el código lleva esa metadata, y el estudio se crea con ELLA.
@@ -638,7 +638,7 @@ test.describe('La dirección que le toca, comprobada mientras escribe', () => {
     await email(page).fill('prueba-tentare@example.com');
     await contrasena(page).fill('mi perro come peras');
     await crear(page).click();
-    await expect(page.getByRole('heading', { name: 'Revisa tu correo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Revisá tu correo' })).toBeVisible();
 
     const usuario = { ...USUARIO, user_metadata: metadata ?? {} };
     await page.route('**/api/auth/otp/verificar', (route) =>

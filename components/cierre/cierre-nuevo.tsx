@@ -60,7 +60,7 @@ export function CifrasCierre({ totales, sellado, conVerifactu, anio, eur }: {
         <TarjetaCifra
           etiqueta="Base imponible" tono="azul" Icono={Landmark} href={null}
           valor={<Importe texto={eur(totales.base)} />}
-          abajo="lo que declaras como ingreso"
+          abajo="lo que declarás como ingreso"
         />
       </div>
       <div className="@container grid min-w-0 grid-cols-1">

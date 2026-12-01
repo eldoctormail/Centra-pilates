@@ -88,7 +88,7 @@ test.describe('el tutorial de la pantalla', () => {
 
     await boton.click();
     await expect(titulo(page)).toHaveText('Suscripción, bono o clase suelta');
-    await expect(boton).toHaveAccessibleName('Enséñame «Paquetes» paso a paso');
+    await expect(boton).toHaveAccessibleName('Enseñame «Paquetes» paso a paso');
     // Abierto con el «?», el foco entra en la tarjeta (y las teclas van con él).
     await expect(tarjeta(page)).toBeFocused();
   });
@@ -116,7 +116,7 @@ test.describe('el tutorial de la pantalla', () => {
     await expect(tarjeta(page)).toBeVisible();
   });
 
-  test('gerencia ve los pasos que le tocan: sin el de crear tarifas ni «Hazlo conmigo»', async ({ page }) => {
+  test('gerencia ve los pasos que le tocan: sin el de crear tarifas ni «Hacelo conmigo»', async ({ page }) => {
     await comoRol(page, 'MANAGER');
     await ir(page, 'productos');
     await page.getByTestId('boton-tutorial').click({ timeout: 20_000 });
@@ -124,7 +124,7 @@ test.describe('el tutorial de la pantalla', () => {
     await tarjeta(page).getByRole('button', { name: /Siguiente/ }).click();
     await expect(titulo(page)).toHaveText('Borrador: no sale en tu página');
     await expect(tarjeta(page).getByRole('button', { name: 'Listo' })).toBeVisible();
-    await expect(tarjeta(page).getByRole('button', { name: 'Hazlo conmigo' })).toHaveCount(0);
+    await expect(tarjeta(page).getByRole('button', { name: 'Hacelo conmigo' })).toHaveCount(0);
   });
 
   test('con la visita guiada en marcha no hay tutoriales: ni se abre ni se pinta el «?»', async ({ page }) => {
@@ -220,7 +220,7 @@ test.describe('el tutorial de la pantalla', () => {
     expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   });
 
-  test('«Hazlo conmigo» del bono: el ejemplo va en gris y «Crear» sin escribir no escribe nada (y escribiendo, sí)', async ({ page }) => {
+  test('«Hacelo conmigo» del bono: el ejemplo va en gris y «Crear» sin escribir no escribe nada (y escribiendo, sí)', async ({ page }) => {
     await estudioNuevo(page);
     const altas: unknown[] = [];
     await page.route('**/rest/v1/planes_tarifa**', (r) => {
@@ -231,8 +231,8 @@ test.describe('el tutorial de la pantalla', () => {
     await expect(tarjeta(page)).toBeVisible({ timeout: 20_000 });
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    await expect(titulo(page)).toHaveText('Crea tu primer bono');
-    await tarjeta(page).getByRole('button', { name: 'Hazlo conmigo' }).click();
+    await expect(titulo(page)).toHaveText('Creá tu primer bono');
+    await tarjeta(page).getByRole('button', { name: 'Hacelo conmigo' }).click();
 
     const d = page.getByRole('dialog', { name: 'Nueva tarifa' });
     await expect(d).toBeVisible();
@@ -258,7 +258,7 @@ test.describe('el tutorial de la pantalla', () => {
     expect(altas).toHaveLength(1);
   });
 
-  test('«Hazlo conmigo» del tipo de clase: sin escribir no crea; escribiendo, sí; el siguiente «Nuevo» ya va sin ejemplo', async ({ page }) => {
+  test('«Hacelo conmigo» del tipo de clase: sin escribir no crea; escribiendo, sí; el siguiente «Nuevo» ya va sin ejemplo', async ({ page }) => {
     await estudioNuevo(page);
     const altas: unknown[] = [];
     await page.route('**/rest/v1/tipos_clase**', (r) => {
@@ -269,8 +269,8 @@ test.describe('el tutorial de la pantalla', () => {
     await expect(titulo(page)).toHaveText('Tu catálogo de clases', { timeout: 20_000 });
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    await expect(titulo(page)).toHaveText('Crea tu primer tipo de clase');
-    await tarjeta(page).getByRole('button', { name: 'Hazlo conmigo' }).click();
+    await expect(titulo(page)).toHaveText('Creá tu primer tipo de clase');
+    await tarjeta(page).getByRole('button', { name: 'Hacelo conmigo' }).click();
 
     const panel = page.getByRole('dialog', { name: 'Nuevo tipo de clase' });
     await expect(panel.getByTestId('banda-ejemplo')).toContainText('Nada se guarda hasta que pulses «Crear tipo de clase»');
@@ -308,7 +308,7 @@ test.describe('el arranque de un estudio nuevo (P1.4)', () => {
     return altas;
   }
 
-  test('tras crear el primer tipo de clase: «Ahora: Programa tus clases»; lo que ya estaba no se celebra; descartado, no vuelve', async ({ page }) => {
+  test('tras crear el primer tipo de clase: «Ahora: Programá tus clases»; lo que ya estaba no se celebra; descartado, no vuelve', async ({ page }) => {
     const altas = await sinTipos(page);
     await ir(page, TIPOS_CLASE);
     await expect(tarjeta(page)).toBeVisible({ timeout: 20_000 });
@@ -326,7 +326,7 @@ test.describe('el arranque de un estudio nuevo (P1.4)', () => {
 
     await expect(banda).toBeVisible({ timeout: 10_000 });
     await expect(banda).toContainText('Tu primer tipo de clase está creado.');
-    await expect(banda.getByRole('link', { name: /Programa tus clases/ })).toHaveAttribute('href', '/calendario');
+    await expect(banda.getByRole('link', { name: /Programá tus clases/ })).toHaveAttribute('href', '/calendario');
 
     await banda.getByRole('button', { name: 'Ocultar este aviso' }).click();
     await expect(banda).toHaveCount(0);
@@ -343,9 +343,9 @@ test.describe('el arranque de un estudio nuevo (P1.4)', () => {
     const lista = page.getByTestId('lista-arranque');
     await expect(lista).toBeVisible({ timeout: 20_000 });
     await expect(lista).toContainText('Tu estudio, listo para reservar');
-    const fila = lista.getByRole('listitem').filter({ hasText: 'Programa tus clases' });
+    const fila = lista.getByRole('listitem').filter({ hasText: 'Programá tus clases' });
     await expect(fila.getByRole('link', { name: 'Hacer' })).toHaveAttribute('href', '/calendario');
-    await expect(lista.getByRole('listitem').filter({ hasText: 'Crea tu primer tipo de clase' })).toContainText('hecho');
+    await expect(lista.getByRole('listitem').filter({ hasText: 'Creá tu primer tipo de clase' })).toContainText('hecho');
     await expect(page.getByTestId('siguiente-paso')).toHaveCount(0);
   });
 

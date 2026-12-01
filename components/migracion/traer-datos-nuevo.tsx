@@ -58,14 +58,14 @@ export function ZonaArrastreNueva({ arrastrando, onArrastrando, onFiles, inputRe
         <Upload size={28} strokeWidth={2} />
       </span>
       <h2 className="mt-5 max-w-md text-[20px] font-bold leading-tight text-foreground text-balance sm:text-[22px]">
-        {arrastrando ? 'Suéltalos aquí' : 'Arrastra aquí lo que exportes de tu programa anterior'}
+        {arrastrando ? 'Soltalos acá' : 'Arrastrá acá lo que exportes de tu programa anterior'}
       </h2>
       <p className="mt-2 max-w-md text-[14px] text-muted-foreground text-pretty">
         CSV o Excel: da igual el formato o cómo se llamen las columnas. Hasta 8 archivos a la vez.
       </p>
       <div className="mt-6 flex flex-col items-center gap-2">
         <BotonVivo label="Elegir archivos" Icono={Upload} grande onClick={abrir} />
-        <p className="text-[12.5px] text-muted-foreground">o suéltalos encima de este recuadro</p>
+        <p className="text-[12.5px] text-muted-foreground">o soltalos encima de este recuadro</p>
       </div>
       <input
         ref={inputRef} id={inputId} type="file" multiple accept=".csv,.xlsx,.xls,text/csv"
@@ -81,9 +81,9 @@ export function PasosMigracion({ esPropietaria }: { esPropietaria: boolean }) {
   // Deshacer es solo de la propietaria (/api/migracion/deshacer): a gerencia y
   // recepción no se les promete un botón que el servidor les va a negar.
   const pasos: { tono: Tono; Icono: ElementType; titulo: string; texto: string }[] = [
-    { tono: 'azul', Icono: Upload, titulo: 'Arrastras tus archivos', texto: 'Lo que puedas exportar de tu programa anterior. Analizarlos no importa nada todavía.' },
-    { tono: 'indigo', Icono: ListChecks, titulo: 'Revisas el plan', texto: 'Qué es cada archivo, cuántas filas entran y cuáles no y por qué. Si algo no está bien reconocido, lo corriges tú.' },
-    { tono: 'verde', Icono: CircleCheck, titulo: 'Confirmas', texto: 'Solo se importa cuando lo apruebas. Al terminar, un acta con lo que entró y lo que no.' },
+    { tono: 'azul', Icono: Upload, titulo: 'Arrastrás tus archivos', texto: 'Lo que puedas exportar de tu programa anterior. Analizarlos no importa nada todavía.' },
+    { tono: 'indigo', Icono: ListChecks, titulo: 'Revisás el plan', texto: 'Qué es cada archivo, cuántas filas entran y cuáles no y por qué. Si algo no está bien reconocido, lo corregís vos.' },
+    { tono: 'verde', Icono: CircleCheck, titulo: 'Confirmás', texto: 'Solo se importa cuando lo aprobás. Al terminar, un acta con lo que entró y lo que no.' },
     {
       tono: 'magenta', Icono: Undo2, titulo: 'Se puede deshacer',
       texto: esPropietaria
@@ -119,8 +119,8 @@ const QUE_TRAE: Record<EntidadMigracion, { tono: Tono; Icono: ElementType; texto
   clases: { tono: 'azul', Icono: CalendarDays, texto: 'Tu horario, semanal o por fechas, con instructora, sala y aforo.' },
   reservas: { tono: 'indigo', Icono: CalendarCheck, texto: 'Quién va a cada clase, y si asistió o canceló.' },
   citas: { tono: 'indigo', Icono: Clock, texto: 'Las sesiones de una en una, con su servicio, su instructora y su precio.' },
-  pagos: { tono: 'verde', Icono: Receipt, texto: 'Lo que cada cliente te pagó antes: queda en su ficha, aparte de lo que cobres aquí.' },
-  recuperaciones: { tono: 'magenta', Icono: RotateCcw, texto: 'Las clases que le debes a cada una, con su caducidad.' },
+  pagos: { tono: 'verde', Icono: Receipt, texto: 'Lo que cada cliente te pagó antes: queda en su ficha, aparte de lo que cobres acá.' },
+  recuperaciones: { tono: 'magenta', Icono: RotateCcw, texto: 'Las clases que le debés a cada una, con su caducidad.' },
 };
 
 /** Lo que se puede traer, en baldosas de color, y qué pasa con lo demás. */
@@ -128,8 +128,8 @@ export function QueSePuedeTraer() {
   const entidades = Object.keys(ENTIDADES) as EntidadMigracion[];
   return (
     <section aria-labelledby="migracion-que" className="rounded-t-card border border-border bg-card p-5 shadow-t-card sm:p-6">
-      <h2 id="migracion-que" className="text-[16px] font-semibold text-foreground">Lo que puedes traer</h2>
-      <p className="mt-0.5 text-[12.5px] text-muted-foreground">Sube solo lo que tengas: cada archivo se reconoce por sus columnas.</p>
+      <h2 id="migracion-que" className="text-[16px] font-semibold text-foreground">Lo que podés traer</h2>
+      <p className="mt-0.5 text-[12.5px] text-muted-foreground">Subí solo lo que tengas: cada archivo se reconoce por sus columnas.</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {entidades.map(e => {
           const q = QUE_TRAE[e];
@@ -149,7 +149,7 @@ export function QueSePuedeTraer() {
             <FileQuestion size={15} strokeWidth={2.2} />
           </span>
           <div className="min-w-0">
-            <p className="text-[14px] font-semibold leading-snug text-foreground">¿Tienes otra cosa?</p>
+            <p className="text-[14px] font-semibold leading-snug text-foreground">¿Tenés otra cosa?</p>
             <p className="mt-0.5 text-[12.5px] leading-snug text-muted-foreground text-pretty">
               Lo que no reconozcamos no se toca.
             </p>

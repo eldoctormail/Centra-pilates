@@ -59,7 +59,7 @@ export function BajaForm({ token }: { token: string }) {
       });
       if (!res.ok) {
         const j = (await res.json().catch(() => null)) as { error?: string } | null;
-        setErrorEnvio(j?.error ?? 'No se pudo avisar. Inténtalo otra vez.');
+        setErrorEnvio(j?.error ?? 'No se pudo avisar. Intentalo otra vez.');
         setEnviando(false);
         return;
       }
@@ -71,7 +71,7 @@ export function BajaForm({ token }: { token: string }) {
       setHecho(elegida);
       setEnviando(false);
     } catch {
-      setErrorEnvio('No se pudo avisar. Revisa tu conexión e inténtalo otra vez.');
+      setErrorEnvio('No se pudo avisar. Revisá tu conexión e intentalo otra vez.');
       setEnviando(false);
     }
   }
@@ -84,11 +84,11 @@ export function BajaForm({ token }: { token: string }) {
           <IconoDesenlace icono={CheckCircle2} tono="exito" />
           <h1 className="text-lg font-semibold text-slate-900">Avisado</h1>
           <p className="mt-2 text-sm text-slate-500">
-            {datos?.estudioNombre || 'Tu estudio'} ya sabe que no puedes dar{' '}
+            {datos?.estudioNombre || 'Tu estudio'} ya sabe que no podés dar{' '}
             <span className="font-medium text-slate-700">{hecho.nombre}</span> el {cuando(hecho.inicio)}.
           </p>
           <p className="mt-3 text-sm text-slate-500">
-            Nos encargamos de buscar quién la cubra. No tienes que llamar a nadie.
+            Nos encargamos de buscar quién la cubra. No tenés que llamar a nadie.
           </p>
           <button
             onClick={() => { setHecho(null); setElegida(null); setMotivo(''); }}
@@ -106,7 +106,7 @@ export function BajaForm({ token }: { token: string }) {
     return (
       <Pantalla>
         <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <h1 className="text-lg font-semibold text-slate-900">¿Avisamos de que no puedes?</h1>
+          <h1 className="text-lg font-semibold text-slate-900">¿Avisamos de que no podés?</h1>
 
           <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <p className="text-base font-semibold text-slate-900">{elegida.nombre}</p>
@@ -157,15 +157,15 @@ export function BajaForm({ token }: { token: string }) {
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             {datos?.estudioNombre ? `${datos.estudioNombre}. ` : ''}
-            Toca la clase que no puedes dar y nos encargamos de buscar sustituta.
+            Toca la clase que no podés dar y nos encargamos de buscar sustituta.
           </p>
         </header>
 
         {cargando && <Nota texto="Cargando tus clases…" />}
-        {errorCarga && <Nota texto="No hemos podido cargar tus clases. Revisa tu conexión e inténtalo otra vez." />}
+        {errorCarga && <Nota texto="No hemos podido cargar tus clases. Revisá tu conexión e intentalo otra vez." />}
 
         {datos && datos.clases.length === 0 && (
-          <Nota texto="No tienes clases programadas en los próximos 30 días." />
+          <Nota texto="No tenés clases programadas en los próximos 30 días." />
         )}
 
         {datos && datos.clases.length > 0 && (

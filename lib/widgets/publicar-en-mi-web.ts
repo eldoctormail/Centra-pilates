@@ -66,7 +66,7 @@ export function pendientesDePublicar(x: {
   const bloqueo = x.estilo.relectura === 'releyendo'
     ? 'Leyendo lo que hay ahora en tu web…'
     : x.estilo.relectura === 'fallo'
-      ? 'No hemos podido leer el estilo que hay ahora en tu web. Vuelve a leerlo antes de publicar.'
+      ? 'No hemos podido leer el estilo que hay ahora en tu web. Volvé a leerlo antes de publicar.'
       : x.estilo.pendiente && x.estilo.errores.length > 0
         ? x.estilo.errores[0].mensaje
         : null;
@@ -109,8 +109,8 @@ const nombreDe = (q: QuePublica) => (q.tipo === 'estilo' ? 'el estilo' : `«${q.
 function motivoDe(r: Extract<ResultadoPublicacion, { ok: false }>): string {
   if (r.motivo !== 'cambiado') return r.error;
   return r.que.tipo === 'estilo'
-    ? 'el estilo de tus widgets acaba de cambiar desde otra pestaña. Hemos vuelto a leer lo que hay en tu web: revísalo y vuelve a publicar.'
-    : `${nombreDe(r.que)} acaba de cambiar desde otra pestaña. Hemos vuelto a leer lo que hay en tu web: revísalo y vuelve a publicar.`;
+    ? 'el estilo de tus widgets acaba de cambiar desde otra pestaña. Hemos vuelto a leer lo que hay en tu web: revisalo y volvé a publicar.'
+    : `${nombreDe(r.que)} acaba de cambiar desde otra pestaña. Hemos vuelto a leer lo que hay en tu web: revisalo y volvé a publicar.`;
 }
 
 const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);

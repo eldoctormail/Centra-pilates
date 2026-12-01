@@ -226,10 +226,10 @@ export function detalleCobro(r: ResumenCobro): string {
     // El importe solo si se sabe: «(0 €)» sería falso.
     const cuanto = num(r.importeSinRegistrarEur) > 0 ? ` (${euros(num(r.importeSinRegistrarEur))})` : '';
     frases.push(total === 1
-      ? `Cobrado en Stripe${cuanto}, pero el recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.`
+      ? `Cobrado en Stripe${cuanto}, pero el recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.`
       : sinRegistrar === 1
-        ? `Uno se ha cobrado en Stripe${cuanto}, pero su recibo no ha quedado cobrado: revísalo antes de volver a cobrarlo.`
-        : `${sinRegistrar} se han cobrado en Stripe${cuanto}, pero sus recibos no han quedado cobrados: revísalos antes de volver a cobrarlos.`);
+        ? `Uno se ha cobrado en Stripe${cuanto}, pero su recibo no ha quedado cobrado: revisalo antes de volver a cobrarlo.`
+        : `${sinRegistrar} se han cobrado en Stripe${cuanto}, pero sus recibos no han quedado cobrados: revisalos antes de volver a cobrarlos.`);
   }
   if (yaNoPendientes > 0) {
     frases.push(total === 1
@@ -260,10 +260,10 @@ export function detalleCobro(r: ResumenCobro): string {
  */
 export function detalleInterrumpida(accionTipo: string, efecto?: string | null): string {
   if (efecto !== 'MARCAR' && accionTipo === 'COBRAR_RECIBOS') {
-    return 'No se ha podido terminar; revisa Cobros antes de volver a cobrar.';
+    return 'No se ha podido terminar; revisá Cobros antes de volver a cobrar.';
   }
   if (efecto !== 'MARCAR' && (accionTipo === 'ENVIAR_EMAIL' || accionTipo === 'CONTACTO_MANUAL')) {
-    return 'No se ha podido terminar; comprueba si le ha llegado el mensaje antes de volver a escribirle.';
+    return 'No se ha podido terminar; comprobá si le ha llegado el mensaje antes de volver a escribirle.';
   }
   return 'No se ha podido terminar; si sigue haciendo falta, volverá a aparecer.';
 }

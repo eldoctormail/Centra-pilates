@@ -96,7 +96,7 @@ export function WebhooksApi() {
       {datos && !secreto && (creando
         ? <FormularioWebhook permitidos={datos.tipos} onCancelar={() => setCreando(false)}
             onGuardado={(valor) => { setCreando(false); if (valor) setSecreto({ valor, titulo: 'Webhook creado.' }); recargar(); }} />
-        : <button type="button" onClick={() => { setCreando(true); setAviso(null); }} className={cn(btnSecondary, 'self-start inline-flex items-center gap-1.5')}><Bell size={14} aria-hidden /> Añadir un webhook</button>)}
+        : <button type="button" onClick={() => { setCreando(true); setAviso(null); }} className={cn(btnSecondary, 'self-start inline-flex items-center gap-1.5')}><Bell size={14} aria-hidden /> Agregar un webhook</button>)}
 
       {datos && datos.webhooks.length > 0 && (
         <ul className="flex flex-col divide-y divide-border">
@@ -192,7 +192,7 @@ function SecretoRecienCreado({ valor, titulo, onCerrar }: { valor: string; titul
         </button>
         <button type="button" className={btnSecondary} onClick={onCerrar}>Ya lo he guardado</button>
       </div>
-      {copiado === 'no' && <p role="alert" className="text-sm text-foreground m-0">Tu navegador no deja copiarlo: selecciónalo en el recuadro y cópialo a mano.</p>}
+      {copiado === 'no' && <p role="alert" className="text-sm text-foreground m-0">Tu navegador no deja copiarlo: seleccionalo en el recuadro y copialo a mano.</p>}
     </div>
   );
 }
@@ -288,7 +288,7 @@ function FilaWebhook({ w, permitidos, onCambio }: { w: Webhook; permitidos: Tipo
       <ConfirmDialog
         open={pregunta === 'desactivar'} onOpenChange={(o) => !o && setPregunta(null)}
         titulo={`¿Desactivar «${nombre}»?`}
-        descripcion="Deja de mandar avisos y lo que quedaba por mandar no se manda. Puedes reactivarlo cuando quieras; lo que pase mientras tanto no se le avisa."
+        descripcion="Deja de mandar avisos y lo que quedaba por mandar no se manda. Podés reactivarlo cuando quieras; lo que pase mientras tanto no se le avisa."
         textoConfirmar="Desactivar"
         onConfirm={() => { setPregunta(null); void accion(`${BASE}/${encodeURIComponent(w.id)}`, { method: 'PATCH', body: JSON.stringify({ activo: false }) }, () => onCambio(`«${nombre}» desactivado.`)); }}
       />

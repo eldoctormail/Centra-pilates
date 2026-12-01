@@ -134,7 +134,7 @@ export async function debeElegirComoEntrar(slug: string): Promise<boolean> {
 export async function unirseComoInstructora(slug: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const { data: { session } } = await supabasePortal.auth.getSession();
   const userId = session?.user?.id;
-  if (!session?.access_token || !userId) return { ok: false, error: 'Tu sesión ha caducado. Vuelve a entrar.' };
+  if (!session?.access_token || !userId) return { ok: false, error: 'Tu sesión ha caducado. Volvé a entrar.' };
   const enlace = invitacionDeLaCuenta(slug, userId);
   try {
     const res = await fetch('/api/portal/instructora/unirse', {
@@ -147,7 +147,7 @@ export async function unirseComoInstructora(slug: string): Promise<{ ok: true } 
       // Un enlace que el servidor rechaza no se reintenta solo: fuera, para que
       // no la vuelva a traer aquí cada vez que entre.
       if (enlace && [400, 404, 409].includes(res.status)) olvidarInvitacionApp(slug);
-      return { ok: false, error: cuerpo?.error || 'No hemos podido activar tu acceso. Inténtalo de nuevo en unos segundos.' };
+      return { ok: false, error: cuerpo?.error || 'No hemos podido activar tu acceso. Intentalo de nuevo en unos segundos.' };
     }
     olvidarInvitacionApp(slug);
     // Lo que se sabía de ella («no es instructora») ya no vale.
@@ -156,7 +156,7 @@ export async function unirseComoInstructora(slug: string): Promise<{ ok: true } 
     recordarNoEs(slug, userId, false);
     return { ok: true };
   } catch {
-    return { ok: false, error: 'Sin conexión. Vuelve a intentarlo cuando tengas cobertura.' };
+    return { ok: false, error: 'Sin conexión. Volvé a intentarlo cuando tengas cobertura.' };
   }
 }
 

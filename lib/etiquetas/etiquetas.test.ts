@@ -12,7 +12,7 @@ test('el nombre se guarda sin espacios de más', () => {
 });
 
 test('un nombre vale si no está vacío, cabe y no se repite (sin distinguir mayúsculas)', () => {
-  assert.match(motivoNombreNoValido('   ', []) ?? '', /Escribe/);
+  assert.match(motivoNombreNoValido('   ', []) ?? '', /Escribí/);
   assert.match(motivoNombreNoValido('x'.repeat(31), []) ?? '', /Máximo 30/);
   assert.equal(motivoNombreNoValido('x'.repeat(30), []), null);
   assert.match(motivoNombreNoValido('vip', ['VIP']) ?? '', /Ya hay/);

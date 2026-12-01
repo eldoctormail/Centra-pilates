@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bytesABase64, nombreDeFicheroSeguro } from './ficheros.ts';
 
-test('nombreDeFicheroSeguro: añade la extensión que pide el tipo, sin duplicarla', () => {
+test('nombreDeFicheroSeguro: agregá la extensión que pide el tipo, sin duplicarla', () => {
   assert.equal(nombreDeFicheroSeguro('Pilates martes', 'text/calendar;charset=utf-8'), 'Pilates martes.ics');
   assert.equal(nombreDeFicheroSeguro('clase.ics', 'text/calendar'), 'clase.ics');
   assert.equal(nombreDeFicheroSeguro('Factura 12', 'application/pdf'), 'Factura 12.pdf');
@@ -25,7 +25,7 @@ test('nombreDeFicheroSeguro: si no queda nada, «archivo»; y nunca más de 120 
   assert.equal(nombreDeFicheroSeguro('x'.repeat(500), 'application/pdf').length, 124);
 });
 
-test('bytesABase64: igual que Buffer, también con ficheros grandes (sin reventar la pila)', () => {
+test('bytesABase64: igual que Buffer, también con archivos grandes (sin reventar la pila)', () => {
   const pequeno = new TextEncoder().encode('BEGIN:VCALENDAR');
   assert.equal(bytesABase64(pequeno), Buffer.from(pequeno).toString('base64'));
   const grande = new Uint8Array(1_000_003).map((_, i) => i % 251);

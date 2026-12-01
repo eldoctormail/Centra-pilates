@@ -118,7 +118,7 @@ export function TabEtiquetas({ showToast }: { showToast: MostrarToast }) {
   return (
     <div className="space-y-6 pb-6">
       <p className="text-pretty text-sm text-muted-foreground">
-        Para agrupar a tus clientes a tu manera —«Mamás», «Mañanas», «Vienen con su pareja»—. Las pones en la ficha de cada una o a varias a la vez desde
+        Para agrupar a tus clientes a tu manera —«Mamás», «Mañanas», «Vienen con su pareja»—. Las ponés en la ficha de cada una o a varias a la vez desde
         Clientes, y en Clientes filtras por ellas.
       </p>
 
@@ -143,7 +143,7 @@ export function TabEtiquetas({ showToast }: { showToast: MostrarToast }) {
             <Colores valor={color} onElegir={setColor} etiqueta="Color de la etiqueta nueva" />
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => void crear()} className={btnPrimary}><Plus size={14} aria-hidden /> Añadir etiqueta</button>
+            <button type="button" onClick={() => void crear()} className={btnPrimary}><Plus size={14} aria-hidden /> Agregar etiqueta</button>
             {nombre.trim() !== '' && <Chip nombre={normalizarNombre(nombre)} color={color} />}
           </div>
         </section>
@@ -156,7 +156,7 @@ export function TabEtiquetas({ showToast }: { showToast: MostrarToast }) {
         {!etiquetasCargadas && lista.length === 0 ? (
           <p className="text-sm text-muted-foreground">Cargando…</p>
         ) : lista.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aún no tienes ninguna. Crea la primera arriba y úsala desde la ficha de un cliente.</p>
+          <p className="text-sm text-muted-foreground">Aún no tenés ninguna. Creá la primera arriba y usala desde la ficha de un cliente.</p>
         ) : (
           <ul className="divide-y divide-border rounded-lg border border-border">
             {lista.map(e => {

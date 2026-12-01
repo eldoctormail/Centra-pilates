@@ -62,7 +62,7 @@ export function DialogoArchivarTipo({ archivando, onArchivar, onCerrar }: {
           ))}
         </ul>
         <p className="text-[12.5px] text-muted-foreground text-pretty">
-          Su historial (asistencias, informes, cobros) no se toca. Puedes recuperarlo cuando quieras desde «Archivados».
+          Su historial (asistencias, informes, cobros) no se toca. Podés recuperarlo cuando quieras desde «Archivados».
         </p>
         {error && (
           <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-[13px] text-destructive">{error}</p>

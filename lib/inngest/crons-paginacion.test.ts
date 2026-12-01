@@ -67,7 +67,7 @@ for (const rel of CRONS_GLOBALES) {
         assert.ok(
           s.includes('.range('),
           `Lectura global de '${tabla}' sin .range() en ${rel}.\n` +
-          `PostgREST la truncará a 1.000 filas EN SILENCIO. Envuélvela en fetchAllRows.\n` +
+          `PostgREST la truncará a 1.000 filas EN SILENCIO. Envolvela en fetchAllRows.\n` +
           `Fragmento: ${s.trim().slice(0, 220)}`,
         );
       }
@@ -96,7 +96,7 @@ for (const rel of CRONS_POR_ESTUDIO) {
           s.includes('.range('),
           `Lectura de '${tabla}' sin .range() en ${rel}.\n` +
           `Acotarla a un estudio NO la salva: PostgREST la truncará a 1.000 filas EN ` +
-          `SILENCIO. Envuélvela en fetchAllRows.\n` +
+          `SILENCIO. Envolvela en fetchAllRows.\n` +
           `Fragmento: ${s.trim().slice(0, 220)}`,
         );
       }
@@ -135,7 +135,7 @@ for (const rel of DISPATCHERS) {
         s.includes('.range(') || s.includes('idsEstudios('),
         `Lista de estudios sin paginar en ${rel}.\n` +
         `Pasado el estudio 1.001, los de fuera del corte dejan de recibir este cron EN SILENCIO.\n` +
-        `Usa idsEstudios() (lib/inngest/estudios.ts) o fetchAllRows.\n` +
+        `Usá idsEstudios() (lib/inngest/estudios.ts) o fetchAllRows.\n` +
         `Fragmento: ${s.trim().slice(0, 220)}`,
       );
     }

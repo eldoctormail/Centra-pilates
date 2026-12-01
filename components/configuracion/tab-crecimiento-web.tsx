@@ -78,7 +78,7 @@ export function TabCrecimientoWeb({ showToast: _showToast, enfoque = null }: {
   }, [desde, puedeVer]);
 
   if (!puedeVer) {
-    return <p className="text-[13px] text-muted-foreground">No tienes acceso a esta pantalla.</p>;
+    return <p className="text-[13px] text-muted-foreground">No tenés acceso a esta pantalla.</p>;
   }
 
   if (!porTipo) {
@@ -152,7 +152,7 @@ export function TabCrecimientoWeb({ showToast: _showToast, enfoque = null }: {
       <p className="text-[11.5px] text-muted-foreground leading-relaxed">
         &ldquo;Reservas completadas&rdquo; mide la reserva de una clase
         suelta — la compra de un plan se confirma por webhook de Stripe, no
-        por el widget, y no está incluida aquí para no cruzar dos fuentes con
+        por el widget, y no está incluida acá para no cruzar dos fuentes con
         semánticas distintas. &ldquo;Abandonos totales&rdquo; es una
         estimación (inicios menos completados); &ldquo;motivo
         conocido&rdquo; son los casos que el widget puede identificar con
@@ -190,7 +190,7 @@ function TablaPorWidget({ filas, enfoque }: { filas: EmbudoWidget[] | null; enfo
   if (filas === null) {
     return (
       <div className={`${cardCls} p-5`}>
-        <p className="text-[12.5px] text-muted-foreground">No hemos podido leer el desglose por widget. Vuelve a intentarlo en un momento.</p>
+        <p className="text-[12.5px] text-muted-foreground">No hemos podido leer el desglose por widget. Volvé a intentarlo en un momento.</p>
       </div>
     );
   }
@@ -211,7 +211,7 @@ function TablaPorWidget({ filas, enfoque }: { filas: EmbudoWidget[] | null; enfo
         {filas.length > 0 && (
           <p className="mt-0.5 text-[12px] text-muted-foreground">
             {soloSinEtiqueta
-              ? 'Tus visitas llegan por códigos sin etiqueta. Vuelve a copiar el código de cada widget y reemplázalo en tu web para verlas separadas aquí.'
+              ? 'Tus visitas llegan por códigos sin etiqueta. Volvé a copiar el código de cada widget y reemplazalo en tu web para verlas separadas acá.'
               : 'Cada código copiado desde «Widgets» lleva la etiqueta de su widget. Los pegados antes salen juntos en «Sin etiqueta». En planes y bonos la compra se confirma con el pago, fuera de este embudo: por eso no llevan conversión.'}
           </p>
         )}

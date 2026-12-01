@@ -24,7 +24,7 @@ test('sin horario a 3 semanas o menos de abrir: crítica, con los días', () => 
   const [a] = detectarAlertas(entrada({ diasHastaApertura: 10, analisis: analisis({ capacidadPublicada: 0, ocupacionPrevista: null, riesgo: 'SIN_OFERTA' }) }));
   assert.equal(a.tipo, 'SIN_HORARIO');
   assert.equal(a.severidad, 'CRITICA');
-  assert.match(a.descripcion, /Abres en 10 días/);
+  assert.match(a.descripcion, /Abrís en 10 días/);
   assert.equal(a.href, '/calendario');
 });
 
@@ -32,7 +32,7 @@ test('sin horario a más de 3 semanas todavía no es alerta', () => {
   assert.deepEqual(tipos({ diasHastaApertura: 40, analisis: analisis({ ocupacionPrevista: null, riesgo: 'SIN_OFERTA' }) }), []);
 });
 
-test('capacidad en rojo: avisa con las cifras que la sostienen', () => {
+test('capacidad en rojo: avisá con las cifras que la sostienen', () => {
   const [a] = detectarAlertas(entrada({ analisis: analisis({ ocupacionPrevista: 0.9, riesgo: 'ROJO', demandaComprometida: 90 }) }));
   assert.equal(a.tipo, 'CAPACIDAD_LLENA');
   assert.match(a.descripcion, /90 %: 90 lugares para 100 publicados/);
@@ -51,7 +51,7 @@ const etapa = (p: Partial<EtapaVista>): EtapaVista => ({
   limitePlazas: 20, alCompletar: 'AVISAR', cerrada: true, cerradaMotivo: 'CUPO', ventas: 20, ...p,
 });
 
-test('etapa llena con «solo avisar» y el plan aún a la venta: avisa una vez por etapa', () => {
+test('etapa llena con «solo avisar» y el plan aún a la venta: avisá una vez por etapa', () => {
   const r = detectarAlertas(entrada({ etapas: [etapa({})], planActivo: new Map([['p1', true]]) }));
   assert.equal(r.length, 1);
   assert.equal(r[0].tipo, 'ETAPA_LLENA:e1');

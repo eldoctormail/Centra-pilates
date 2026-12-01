@@ -162,6 +162,6 @@ export async function marcarAsistencia(
     .eq('id', p.reservaId).eq('studio_id', p.studioId).eq('estado', 'ASISTIDA')
     .select('id');
   if (eUpd) throw eUpd;
-  if (!cambiadas?.length) return { ok: false, status: 409, error: 'La lista ha cambiado mientras tanto. Vuelve a cargarla.' };
+  if (!cambiadas?.length) return { ok: false, status: 409, error: 'La lista ha cambiado mientras tanto. Volvé a cargarla.' };
   return { ok: true, estado: 'por-marcar' };
 }

@@ -8,7 +8,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Si tienes instructoras contratadas por horas, la pregunta de cada mes es la misma: ¿le estoy dando lo que
+        Si tenés instructoras contratadas por horas, la pregunta de cada mes es la misma: ¿le estoy dando lo que
         le pago? Centra te la responde sin que lleves una hoja aparte.
       </AyudaAntesDeEmpezar>
 
@@ -19,11 +19,11 @@ export default function Contenido() {
         rejilla ni la ve el resto de compañeras.
       </p>
       <p>
-        Si la dejas en blanco no pasa nada: simplemente no se compara nada. Es lo normal en una autónoma que
+        Si la dejás en blanco no pasa nada: simplemente no se compara nada. Es lo normal en una autónoma que
         factura por clase.
       </p>
 
-      <h2 style={h2}>Mira el mes</h2>
+      <h2 style={h2}>Mirá el mes</h2>
       <p>
         En el menú de su tarjeta, <strong>«Horas del mes»</strong>. Verás tres cifras y, si tiene contrato, una
         cuarta línea con la diferencia:
@@ -43,7 +43,7 @@ export default function Contenido() {
       </p>
       <p>
         La diferencia se mide contra lo <strong>asignado</strong>, no contra lo ya dado: a mitad de mes lo que te
-        interesa saber es a cuánto te has comprometido, no cuánto lleva impartido.
+        interesa saber es a cuánto te comprometiste, no cuánto lleva impartido.
       </p>
 
       <h2 style={h2}>Asignadas no es lo mismo que dadas</h2>
@@ -57,8 +57,8 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Puedes exportar el desglose clase a clase en CSV desde el mismo diálogo, para pasárselo a tu gestoría.
-        Y si además le pagas por hora, lo tienes en{' '}
+        Podés exportar el desglose clase a clase en CSV desde el mismo diálogo, para pasárselo a tu gestoría.
+        Y si además le pagás por hora, lo tenés en{' '}
         <Link href="/ayuda/instructores/disponibilidad-y-tarifas" style={enlace}>tarifas y liquidación</Link>.
       </AyudaResultado>
     </>

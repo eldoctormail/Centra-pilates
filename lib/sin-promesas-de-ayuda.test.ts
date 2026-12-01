@@ -81,7 +81,7 @@ test('ninguna pantalla, correo ni página promete llamar, configurar o migrar po
       }
     });
   }
-  assert.deepEqual(infracciones, [], 'Vuelve una promesa de ayuda que nadie da. Quítala (o, si es verdad, ponla en EXCEPCIONES con su motivo):');
+  assert.deepEqual(infracciones, [], 'Vuelve una promesa de ayuda que nadie da. Quitala (o, si es verdad, ponela en EXCEPCIONES con su motivo):');
 });
 
 test('la lista se compara normalizada y cada excepción sigue haciendo falta', () => {
@@ -90,14 +90,14 @@ test('la lista se compara normalizada y cada excepción sigue haciendo falta', (
     const texto = normalizar(readFileSync(join(raiz, f), 'utf8'));
     for (const frase of frases) {
       assert.ok(FRASES.includes(frase), `${f}: «${frase}» no está en la lista`);
-      assert.ok(texto.includes(frase), `${f} ya no dice «${frase}»: quita la excepción`);
+      assert.ok(texto.includes(frase), `${f} ya no dice «${frase}»: quitá la excepción`);
     }
   }
 });
 
 test('la guardia ve la frase escrita con tildes y mayúsculas, y no ve la de un comentario', () => {
   assert.ok(normalizar('«Configuradlo por mí»').includes('configuradlo por mi'));
-  assert.ok(normalizar('Si prefieres, Te Lo Hacemos Nosotros.').includes('te lo hacemos nosotros'));
+  assert.ok(normalizar('Si preferís, Te Lo Hacemos Nosotros.').includes('te lo hacemos nosotros'));
   assert.equal(esComentario('  // fuera «que me llamen»'), true);
   assert.equal(esComentario('   * lo hacemos nosotros'), true);
   assert.equal(esComentario("  label: 'Prefiero que me llamen',"), false);

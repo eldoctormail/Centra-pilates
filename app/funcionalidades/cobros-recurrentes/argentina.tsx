@@ -12,15 +12,15 @@ import { PanelCobros } from '@/components/web/home/piezas';
 const FAQ = [
   {
     q: '¿Centra se lleva una comisión de lo que cobro?',
-    a: 'No. El dinero va de tu alumna a tu cuenta de Mercado Pago directamente; Centra no se interpone ni añade comisión propia. Lo único que pagas aparte es la comisión de Mercado Pago, que es suya y la ves en su panel.',
+    a: 'No. El dinero va de tu alumna a tu cuenta de Mercado Pago directamente; Centra no se interpone ni agrega comisión propia. Lo único que pagás aparte es la comisión de Mercado Pago, que es suya y la ves en su panel.',
   },
   {
     q: '¿Necesito una cuenta de Mercado Pago?',
-    a: 'Para cobrar online, sí: la propietaria la conecta desde Apps e integraciones con el Access Token de su cuenta. Sin ella puedes seguir apuntando cobros a mano (efectivo, posnet, transferencia), y el registro funciona igual.',
+    a: 'Para cobrar online, sí: la propietaria la conecta desde Apps e integraciones con el Access Token de su cuenta. Sin ella podés seguir anotando cobros a mano (efectivo, posnet, transferencia), y el registro funciona igual.',
   },
   {
     q: '¿Puedo devolver un pago desde el panel?',
-    a: 'Sí. La devolución se le pide a Mercado Pago desde el panel y el recibo cambia de estado cuando Mercado Pago la confirma, no cuando se pulsa el botón. Si la haces desde el panel de Mercado Pago, Centra también se entera.',
+    a: 'Sí. La devolución se le pide a Mercado Pago desde el panel y el recibo cambia de estado cuando Mercado Pago la confirma, no cuando se toca el botón. Si la hacés desde el panel de Mercado Pago, Centra también se entera.',
   },
   {
     q: '¿Y si un pago se aprueba pero no aparece?',
@@ -37,7 +37,7 @@ export function CobrosArgentina({ path }: { path: string }) {
     <FeatureShell
       path={path}
       busqueda="Cobros con Mercado Pago para estudios de Pilates"
-      h1={<>Cobra sin perseguir a nadie.</>}
+      h1={<>Cobrá sin perseguir a nadie.</>}
       intro={<>Tus alumnas compran el bono o pagan la cuota desde su app, con Mercado Pago. Lo que se paga en el mostrador se apunta en el momento, y lo que falta cobrar queda a la vista.</>}
       chips={['Mercado Pago desde la app', 'Efectivo, posnet y transferencia', 'Devoluciones desde el panel']}
       pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado y las próximas cuotas.', contenido: <PanelCobros completo /> }}
@@ -45,7 +45,7 @@ export function CobrosArgentina({ path }: { path: string }) {
       <Seccion id="problema" titulo="El dinero no se pierde de golpe, se pierde a goteo">
         <Entradilla>
           Casi ningún estudio tiene un problema de morosidad. Tiene un problema de fricción: dos cuotas que nadie reclamó y
-          un bono que se pagó en efectivo y no se apuntó.
+          un bono que se pagó en efectivo y no se anotó.
         </Entradilla>
         <p>
           No se arregla con disciplina: se arregla haciendo que pagar sea un toque en el teléfono de la alumna y que lo que
@@ -55,7 +55,7 @@ export function CobrosArgentina({ path }: { path: string }) {
 
       <Seccion id="mercadopago" titulo="Mercado Pago, desde la app de la alumna">
         <p>
-          Conectas tu cuenta de Mercado Pago y la alumna paga desde su app o desde la página de reservas de tu web, con lo
+          Conectás tu cuenta de Mercado Pago y la alumna paga desde su app o desde la página de reservas de tu web, con lo
           que tenga en Mercado Pago. El dinero va a tu cuenta. Cuando el pago se aprueba, el bono o la cuota quedan activos
           y, si estaba reservando, la plaza se confirma.
         </p>
@@ -72,21 +72,21 @@ export function CobrosArgentina({ path }: { path: string }) {
       <Seccion id="mostrador" titulo="Lo que se paga en el mostrador">
         <p>
           Efectivo, posnet, transferencia o un QR de Mercado Pago: se apunta en el momento, desde la caja o desde la ficha
-          de la alumna, y queda en el mismo histórico que lo que se pagó online. Desde cada cobro puedes emitir la{' '}
+          de la alumna, y queda en el mismo histórico que lo que se pagó online. Desde cada cobro podés emitir la{' '}
           <Link href="/funcionalidades/facturacion">factura electrónica de ARCA</Link>.
         </p>
       </Seccion>
 
       <Seccion id="casos" titulo="Tres situaciones de todos los meses">
         <div style={{ margin: '24px 0 0' }}>
-          <CasoDeUso hora="Día 1" titulo="Toca renovar">
+          <CasoDeUso hora="Día 1" titulo="Tocá renovar">
             A cada alumna le llega el aviso y paga desde su app. Nadie manda un recordatorio a mano.
           </CasoDeUso>
           <CasoDeUso hora="Día 2" titulo="Una paga en efectivo">
             Recepción lo apunta en la caja y la cuota queda pagada, igual que si hubiera pagado online.
           </CasoDeUso>
           <CasoDeUso hora="Día 5" titulo="Repasas lo que falta">
-            En Cobros ves quién no pagó todavía y le escribes. Es una conversación, no una lista en un cuaderno.
+            En Cobros ves quién no pagó todavía y le escribís. Es una conversación, no una lista en un cuaderno.
           </CasoDeUso>
         </div>
       </Seccion>
@@ -94,14 +94,14 @@ export function CobrosArgentina({ path }: { path: string }) {
       <Seccion id="faq" titulo="Preguntas frecuentes">
         <FeatureFaq items={FAQ} />
         <p style={{ marginTop: 26 }}>
-          Qué vendes exactamente —bonos, cuotas, plazas fijas— se configura en{' '}
+          Qué vendés exactamente —bonos, cuotas, plazas fijas— se configura en{' '}
           <Link href="/funcionalidades/bonos-y-membresias">bonos y membresías</Link>.
         </p>
       </Seccion>
 
       <CierreCta
         titulo="Que cobrar deje de ser una tarea"
-        body="Conecta tu cuenta de Mercado Pago, define tus planes y deja que tus alumnas paguen desde su app."
+        body="Conectá tu cuenta de Mercado Pago, definí tus planes y deja que tus alumnas paguen desde su app."
       />
     </FeatureShell>
   );

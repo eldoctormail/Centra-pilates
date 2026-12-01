@@ -120,12 +120,12 @@ test.describe('Cobros: cambiar el importe de un recibo pendiente', () => {
     await page.getByTestId('importe-nuevo').fill('abc');
     await page.getByTestId('confirmar-cambiar-importe').click();
     await expect(page.getByTestId('error-cambiar-importe')).toContainText('importe válido');
-    expect(llamadas, 'aquí la ausencia de peticiones ES lo correcto: se rechaza antes de enviar').toHaveLength(0);
+    expect(llamadas, 'acá la ausencia de peticiones ES lo correcto: se rechaza antes de enviar').toHaveLength(0);
     await expect(fila(page, 'rec-pend')).toContainText('45,00');
   });
 
   test('si el servidor dice que no, lo dice, deja el importe como estaba y no anuncia nada', async ({ page }) => {
-    const motivo = 'Este recibo acaba de cambiar (se ha cobrado o tiene un pago abierto). Recarga y vuelve a mirarlo.';
+    const motivo = 'Este recibo acaba de cambiar (se ha cobrado o tiene un pago abierto). Recargá y volvé a mirarlo.';
     const { llamadas } = await montar(page, [PENDIENTE], { status: 409, body: { error: motivo } });
     await abrirMenu(page, 'rec-pend');
     await page.getByRole('menuitem', { name: /^Cambiar el importe/ }).click();

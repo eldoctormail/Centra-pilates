@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
 
   const cambio = await intercambiarCodigoWhatsApp(code);
   if (!cambio.ok) {
-    return NextResponse.json({ ok: false, error: 'No hemos podido conectar tu WhatsApp. Vuelve a intentarlo.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'No hemos podido conectar tu WhatsApp. Volvé a intentarlo.' }, { status: 400 });
   }
 
   // La validación real: ¿el token que acabamos de obtener de verdad da
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   // navegador son solo una pista, nunca la fuente de verdad.
   const validacion = await validarConexionEmbeddedSignup(cambio.token, phoneNumberId, wabaId);
   if (!validacion.ok) {
-    return NextResponse.json({ ok: false, error: 'No hemos podido verificar tu número de WhatsApp. Vuelve a intentarlo.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'No hemos podido verificar tu número de WhatsApp. Volvé a intentarlo.' }, { status: 400 });
   }
 
   const guardado = await dbGuardarConexionWhatsappEmbeddedSignup(sesion.studioId, {

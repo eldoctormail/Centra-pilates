@@ -10,10 +10,10 @@ export const TITULO_SILENCIO = 'Hoy no te interrumpo con nada.';
 export const TITULO_RESPONDIDO = 'Ya respondiste al mensaje de hoy.';
 /** MENSAJE cuya recomendación el servidor no encuentra ni viva ni resuelta hoy. */
 export const TITULO_YA_NO_PENDIENTE = 'El mensaje de hoy ya no está pendiente.';
-export const TITULO_POSPUESTA = 'Lo has dejado para más adelante.';
+export const TITULO_POSPUESTA = 'Lo dejaste para más adelante.';
 export const SIGUE_EN_EL_DETALLE = 'Sigue en el detalle.';
 /** El análisis corre una vez al día, por la tarde (14:30 UTC): hasta entonces no hay mensaje de hoy. */
-export const TEXTO_SIN_ANALIZAR = 'Analizo tu estudio cada tarde y el de hoy aún no está. Si lo quieres ya, pulsa «Analizar ahora».';
+export const TEXTO_SIN_ANALIZAR = 'Analizo tu estudio cada tarde y el de hoy aún no está. Si lo querés ya, tocá «Analizar ahora».';
 
 const acciones = (n: number) => `${n} ${n === 1 ? 'acción' : 'acciones'}`;
 
@@ -40,6 +40,6 @@ export function lineaDelPiloto(ejecutadas: number, fallidas: number): string | n
 export function lineaEnSeguimiento(total: number): string | null {
   if (total <= 0) return null;
   return total === 1
-    ? 'Tienes 1 sugerencia en seguimiento; la ves en el detalle.'
-    : `Tienes ${total} sugerencias en seguimiento; las ves en el detalle.`;
+    ? 'Tenés 1 sugerencia en seguimiento; la ves en el detalle.'
+    : `Tenés ${total} sugerencias en seguimiento; las ves en el detalle.`;
 }

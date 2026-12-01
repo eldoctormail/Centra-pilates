@@ -82,10 +82,10 @@ export default function InicioAlumnaNetworkPage() {
               >
                 <div>
                   <p className="text-[13px] font-semibold" style={{ color: NW_TINTA }}>
-                    Ya eres socia de {e.nombre}
+                    Ya sos socia de {e.nombre}
                   </p>
                   <p className="text-[12.5px] mt-0.5" style={{ color: NW_MUTED }}>
-                    Tus reservas, bonos y datos viven en tu portal de este estudio, no aquí.
+                    Tus reservas, bonos y datos viven en tu portal de este estudio, no acá.
                   </p>
                 </div>
                 <Link
@@ -102,9 +102,9 @@ export default function InicioAlumnaNetworkPage() {
 
         <div className="p-5" style={{ borderRadius: NW_RADIO.tarjeta, background: NW_SAGE }}>
           <Users size={16} style={{ color: NW_MUTED }} className="mb-2" />
-          <p className="text-[13px] font-semibold" style={{ color: NW_TINTA }}>Descubre instructoras</p>
+          <p className="text-[13px] font-semibold" style={{ color: NW_TINTA }}>Descubrí instructoras</p>
           <p className="text-[12.5px] mt-0.5 mb-3" style={{ color: NW_MUTED }}>
-            Explora la network de profesionales de Pilates y Yoga.
+            Explorá la network de profesionales de Pilates y Yoga.
           </p>
           <Link
             href="/network/instructoras"
@@ -117,9 +117,9 @@ export default function InicioAlumnaNetworkPage() {
 
         <div className="p-5" style={{ borderRadius: NW_RADIO.tarjeta, background: NW_SAGE }}>
           <Building2 size={16} style={{ color: NW_MUTED }} className="mb-2" />
-          <p className="text-[13px] font-semibold" style={{ color: NW_TINTA }}>Descubre estudios</p>
+          <p className="text-[13px] font-semibold" style={{ color: NW_TINTA }}>Descubrí estudios</p>
           <p className="text-[12.5px] mt-0.5 mb-3" style={{ color: NW_MUTED }}>
-            Explora estudios de Pilates y Yoga en el directorio de Centra Network.
+            Explorá estudios de Pilates y Yoga en el directorio de Centra Network.
           </p>
           <Link
             href="/network/estudios"
@@ -142,7 +142,7 @@ export default function InicioAlumnaNetworkPage() {
           </div>
           {favoritos.estudios.length === 0 && favoritos.perfiles.length === 0 ? (
             <p className="text-[12.5px]" style={{ color: NW_MUTED }}>
-              Guarda estudios e instructoras que te interesen desde su ficha, con el corazón.
+              Guardá estudios e instructoras que te interesen desde su ficha, con el corazón.
             </p>
           ) : (
             <div className="space-y-2">

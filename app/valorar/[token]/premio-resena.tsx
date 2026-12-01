@@ -25,14 +25,14 @@ export function PremioResena({ premio, enlace }: { premio?: PremioResena | null;
     <div className="mt-5 space-y-3 text-left" data-testid="premio-valoracion">
       {enlace && (
         <div className="rounded-xl border border-slate-200 p-4" data-testid="enlace-resenas">
-          <p className="text-base font-bold text-slate-900">¿Te ha gustado? Cuéntalo en público</p>
+          <p className="text-base font-bold text-slate-900">¿Te ha gustado? Contalo en público</p>
           <p className="mt-1 text-xs text-slate-500">Son 30 segundos y ayuda a que más gente encuentre el estudio.</p>
           <a href={enlace} target="_blank" rel="noopener noreferrer" className="mt-3 block rounded-xl bg-brand py-3 text-center text-base font-semibold text-white shadow-sm">
             Dejar mi reseña
           </a>
         </div>
       )}
-      {premio?.canjeado && <p className="text-center text-sm text-slate-500">Ya has usado tu premio por valorar. ¡Gracias!</p>}
+      {premio?.canjeado && <p className="text-center text-sm text-slate-500">Ya usaste tu premio por valorar. ¡Gracias!</p>}
       {premio && !premio.canjeado && !premio.vigente && (
         <p className="text-center text-sm text-slate-500">Tu premio por valorar caducó{premio.expira ? ` el ${diaLargo(premio.expira)}` : ''}.</p>
       )}
@@ -46,9 +46,9 @@ export function PremioResena({ premio, enlace }: { premio?: PremioResena | null;
               {copiado === 'si' ? 'Copiado' : 'Copiar'}
             </button>
           </div>
-          {copiado === 'fallo' && <p className="mt-1.5 text-xs text-destructive" role="alert">No se ha podido copiar. Anótalo a mano.</p>}
+          {copiado === 'fallo' && <p className="mt-1.5 text-xs text-destructive" role="alert">No se ha podido copiar. Anotalo a mano.</p>}
           <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-            Úsalo al comprar un bono o un plan en la app del estudio, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
+            Usalo al comprar un bono o un plan en la app del estudio, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
           </p>
         </div>
       )}

@@ -34,25 +34,25 @@ export function mensajeGratis(g: EstadoGratisApi): { titulo: string; texto: stri
     case 'DENTRO':
       return {
         titulo: 'Te corresponde Founding Studio: gratis',
-        texto: `Todo Centra, sin pagar nada. Si un día pasas de ${textoLimite('reservas')}, pasas a ${precio(PLAN_INFO.BASE.precioMes)}/mes, sin límites; con ese plan, el Centro de Control, las sustituciones automáticas y la redacción con IA van aparte. Te avisamos antes y tienes ${g.margenDias} días para hacerlo.`,
+        texto: `Todo Centra, sin pagar nada. Si un día pasás de ${textoLimite('reservas')}, pasás a ${precio(PLAN_INFO.BASE.precioMes)}/mes, sin límites; con ese plan, el Centro de Control, las sustituciones automáticas y la redacción con IA van aparte. Te avisamos antes y tenés ${g.margenDias} días para hacerlo.`,
         tono: 'bien',
       };
     case 'CERCA':
-      return { titulo: 'Tu estudio está creciendo', texto: `Te acercas a ${textoLimites(g.motivos)}. Sigue siendo gratis; cuando lo pases tendrás ${g.margenDias} días para elegir.`, tono: 'aviso' };
+      return { titulo: 'Tu estudio está creciendo', texto: `Te acercás a ${textoLimites(g.motivos)}. Sigue siendo gratis; cuando lo pases tendrás ${g.margenDias} días para elegir.`, tono: 'aviso' };
     case 'MARGEN':
       return {
         titulo: `¡Felicidades, tu estudio ha crecido! Te quedan ${g.diasRestantes} ${g.diasRestantes === 1 ? 'día' : 'días'} en Founding Studio gratis`,
-        texto: `Has pasado de ${textoLimites(g.motivos)}. Tienes hasta el ${fechaLarga(g.cierraEl!)} para pasarte a ${destino()}, sin límites de reservas. ${alPagarFounding()} Si antes vuelves a estar por debajo, no tienes que hacer nada.`,
+        texto: `Pasaste de ${textoLimites(g.motivos)}. Tenés hasta el ${fechaLarga(g.cierraEl!)} para pasarte a ${destino()}, sin límites de reservas. ${alPagarFounding()} Si antes volvés a estar por debajo, no tenés que hacer nada.`,
         tono: 'aviso',
       };
     case 'CERRADO':
       return {
         titulo: 'Tu estudio ha crecido',
-        texto: `Pasaste de ${textoLimites(g.motivos)} y se acabaron los ${g.margenDias} días de margen. Pásate a ${destino()} para seguir usando el panel. ${alPagarFounding()} La app de tus clientes sigue funcionando: reservan y pagan como siempre.`,
+        texto: `Pasaste de ${textoLimites(g.motivos)} y se acabaron los ${g.margenDias} días de margen. Pasate a ${destino()} para seguir usando el panel. ${alPagarFounding()} La app de tus clientes sigue funcionando: reservan y pagan como siempre.`,
         tono: 'problema',
       };
     case 'SIN_MEDIR':
-      return { titulo: 'Estamos midiendo lo que usas', texto: 'Tarda un momento. Mientras tanto, todo sigue funcionando.', tono: 'neutro' };
+      return { titulo: 'Estamos midiendo lo que usás', texto: 'Tarda un momento. Mientras tanto, todo sigue funcionando.', tono: 'neutro' };
   }
 }
 
@@ -77,7 +77,7 @@ export function CabeceraPlanGratis({ className }: { className?: string }) {
           </p>
           <p className="mt-2 text-[15px] font-semibold text-foreground text-pretty">{FRASE_PLAN_GRATIS}</p>
           <p className="mt-1 text-[13.5px] text-muted-foreground text-pretty">
-            Todo Centra menos varias sedes, sin tarjeta y sin pagar nada, mientras tu estudio tenga hasta 150 reservas al mes. Si pasas de ahí, 29 €/mes, sin tope de reservas; con ese plan, el Centro de Control, las sustituciones automáticas y la redacción con IA van aparte.
+            Todo Centra menos varias sedes, sin tarjeta y sin pagar nada, mientras tu estudio tenga hasta 150 reservas al mes. Si pasás de ahí, 29 €/mes, sin tope de reservas; con ese plan, el Centro de Control, las sustituciones automáticas y la redacción con IA van aparte.
           </p>
         </div>
       </div>
@@ -123,9 +123,9 @@ export function UsoPlanGratis({ gratis, className }: { gratis: EstadoGratisApi; 
   const m = mensajeGratis(gratis);
   const u = gratis.uso;
   return (
-    <section aria-label="Lo que usas" className={cn('rounded-t-card border border-border bg-card p-5 shadow-t-card sm:p-6', className)}>
-      <h2 className="text-[16px] font-semibold text-foreground">Lo que usas</h2>
-      <p className="text-[12.5px] text-muted-foreground">Se mide solo, varias veces al día. Si tienes más de un estudio gratis, se suman.</p>
+    <section aria-label="Lo que usás" className={cn('rounded-t-card border border-border bg-card p-5 shadow-t-card sm:p-6', className)}>
+      <h2 className="text-[16px] font-semibold text-foreground">Lo que usás</h2>
+      <p className="text-[12.5px] text-muted-foreground">Se mide solo, varias veces al día. Si tenés más de un estudio gratis, se suman.</p>
 
       {u ? (
         <div className="mt-4 grid gap-5">

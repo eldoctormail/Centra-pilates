@@ -136,7 +136,7 @@ test('el refresco no pisa `pospuesta_en` ni `resultado`', () => {
   assert.doesNotMatch(f, /resultado/);
 });
 
-test('«Recuérdamelo» escribe `pospuesta_en`, acotado al estudio y solo si sigue PENDIENTE', () => {
+test('«Recordámelo» escribe `pospuesta_en`, acotado al estudio y solo si sigue PENDIENTE', () => {
   const f = cuerpoDe(leer('lib/decision/db.ts'), 'export async function dbPosponerRecomendacion(');
   assert.match(f, /pospuesta_en: pospuestaEn/);
   assert.match(f, /\.eq\('id', id\)\.eq\('studio_id', studioId\)\.eq\('estado', 'PENDIENTE'\)/);

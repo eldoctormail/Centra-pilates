@@ -49,7 +49,7 @@ test('los tres momentos: un verbo cada uno, sin cifras y sin nombrar nada congel
   const fuente = leer('components/web/home/Momentos.tsx');
   const verbos = [...fuente.matchAll(/verbo: '([^']+)'/g)].map((m) => m[1]);
   const textos = [...fuente.matchAll(/texto: '([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(verbos, ['Reserva.', 'Repite.', 'Cobra.']);
+  assert.deepEqual(verbos, ['Reserva.', 'Repetí.', 'Cobrá.']);
   assert.equal(textos.length, 3);
   for (const t of textos) {
     assert.doesNotMatch(t, CIFRA, t);
@@ -63,7 +63,7 @@ test('los tres momentos: un verbo cada uno, sin cifras y sin nombrar nada congel
 
 test('la migración tiene UNA vía, la real: el importador del panel, sin «te la hacemos nosotros»', () => {
   const pagina = leer('app/soluciones/cambiar-de-software/page.tsx');
-  assert.match(pagina, /Tú misma, en el panel/);
+  assert.match(pagina, /Vos misma, en el panel/);
   assert.doesNotMatch(pagina, /hacemos nosotros|ayudamos nosotros|ConciergeMigracionForm/);
 });
 
@@ -87,7 +87,7 @@ test('el botón de cierre de bloque dice «Empezar gratis» y lleva al alta', ()
 // Home v2: el bloque de beneficio que cierra con su botón (el bento y el comparador salieron).
 const BLOQUES_CON_BOTON = ['SeOcupaDelResto'];
 for (const b of BLOQUES_CON_BOTON) {
-  test(`${b}: cierra con el botón de bloque y no escribe otro botón al alta con otro texto`, () => {
+  test(`${b}: cerrá con el botón de bloque y no escribe otro botón al alta con otro texto`, () => {
     const fuente = leer(`components/web/home/${b}.tsx`);
     assert.match(fuente, /<BotonBloque\b/);
     assert.deepEqual(botonesFueraDeRegla(fuente), []);

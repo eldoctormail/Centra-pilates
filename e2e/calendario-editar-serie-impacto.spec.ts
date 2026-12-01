@@ -193,7 +193,7 @@ test.describe('Editar una serie: primero se ve qué va a pasar', () => {
     await abrirEdicion(page);
     await page.getByRole('textbox', { name: 'Hora inicio' }).fill('');
 
-    await expect(page.getByText('Elige la hora de inicio y la de fin.')).toBeVisible();
+    await expect(page.getByText('Elegí la hora de inicio y la de fin.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Guardar esta y las siguientes' })).toBeDisabled();
     await expect(page.getByRole('button', { name: 'Guardar solo esta clase' })).toBeDisabled();
     expect(c.rpc).toHaveLength(0);

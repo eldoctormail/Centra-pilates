@@ -90,24 +90,24 @@ export function accionesDeRecibo(r: ReciboParaAcciones, ctx: ContextoDeAcciones)
   };
 
   if (s === 'POR_COBRAR' || s === 'IMPAGADO') {
-    acciones.push({ id: 'COBRAR', texto: 'Cobrar solo este recibo', nota: 'Eliges cómo te ha pagado' });
+    acciones.push({ id: 'COBRAR', texto: 'Cobrar solo este recibo', nota: 'Elegís cómo te ha pagado' });
     // Si cobraste otra cantidad que la de la tarifa, se corrige ANTES de cobrar. La pantalla solo mira lo que sabe (estado, pagos del
     // propio recibo); el servidor comprueba el resto (sesiones de pago, datáfono) y dice por qué no, si no se puede.
     if (r.estado === 'PENDIENTE' && puedeCambiarImporte({
       id: r.id, estado: r.estado, importe: null, intentos_reintento: r.intentosReintento ?? 0,
       stripe_payment_intent_id: r.stripePaymentIntentId, sepa_estado: r.sepaEstado, enviado_al_banco_en: r.enviadoAlBancoEn,
     }).ok) {
-      acciones.push({ id: 'CAMBIAR_IMPORTE', texto: 'Cambiar el importe', nota: 'Si has cobrado otra cantidad que la de la tarifa: corrígela antes de cobrar' });
+      acciones.push({ id: 'CAMBIAR_IMPORTE', texto: 'Cambiar el importe', nota: 'Si cobraste otra cantidad que la de la tarifa: corregila antes de cobrar' });
     }
     if ((r.estado === 'PENDIENTE' || r.estado === 'FALLIDO') && r.socioId && ctx.cobroSinElla) {
       const motivo = ctx.cuota?.estado === 'PAUSADA' ? 'Su cuota está congelada: no se le cobra.'
         : ctx.seCobraSoloEl ? `Ya se cobra solo ${ctx.seCobraSoloEl}.` : null;
       acciones.push(motivo
         ? { id: 'COBRAR_SIN_ELLA', texto: ctx.cobroSinElla.boton, nota: motivo, desactivada: true }
-        : { id: 'COBRAR_SIN_ELLA', texto: ctx.cobroSinElla.boton, nota: 'Se le cobra ahora, sin ella delante. Pide confirmar.' });
+        : { id: 'COBRAR_SIN_ELLA', texto: ctx.cobroSinElla.boton, nota: 'Se le cobra ahora, sin ella delante. Pedí confirmar.' });
     }
     if (r.estado === 'DEVUELTO' && s === 'IMPAGADO' && ctx.estudioHaceRemesas && ctx.mandatoVigente) {
-      acciones.push({ id: 'REINTENTAR_POR_EL_BANCO', texto: 'Reintentar por el banco', nota: 'Vuelve a la próxima remesa que prepares' });
+      acciones.push({ id: 'REINTENTAR_POR_EL_BANCO', texto: 'Reintentar por el banco', nota: 'Volvé a la próxima remesa que prepares' });
     }
     if (dev.bancoLoDevolvio) {
       acciones.push({ id: 'EL_BANCO_LO_DEVOLVIO', texto: 'El banco lo devolvió', peligro: true, nota: 'Lo sigue debiendo' });
@@ -132,8 +132,8 @@ export function accionesDeRecibo(r: ReciboParaAcciones, ctx: ContextoDeAcciones)
       acciones.push({ id: 'EL_BANCO_LO_DEVOLVIO', texto: 'El banco lo devolvió', peligro: true, nota: 'Lo sigue debiendo' });
     }
     acciones.push(r.enviadoAlBancoEn
-      ? { id: 'NO_LLEGO_AL_BANCO', texto: 'No llegó a ir al banco', peligro: true, nota: 'Salió en un fichero: solo si no lo subiste, o el banco lo cargaría dos veces' }
-      : { id: 'NO_LLEGO_AL_BANCO', texto: 'No llegó a ir al banco', nota: 'Vuelve a «Sin cobrar»' });
+      ? { id: 'NO_LLEGO_AL_BANCO', texto: 'No llegó a ir al banco', peligro: true, nota: 'Salió en un archivo: solo si no lo subiste, o el banco lo cargaría dos veces' }
+      : { id: 'NO_LLEGO_AL_BANCO', texto: 'No llegó a ir al banco', nota: 'Volvé a «Sin cobrar»' });
     return acciones;
   }
 
@@ -150,7 +150,7 @@ export function accionesDeRecibo(r: ReciboParaAcciones, ctx: ContextoDeAcciones)
     } else if (ctx.factura) acciones.push({ id: 'VER_FACTURA', texto: `Ver factura ${ctx.factura.numero}` });
     else if (ctx.estudioFactura && s === 'COBRADO') acciones.push({ id: 'HACERLE_FACTURA', texto: 'Hacerle factura', nota: 'Con número fiscal' });
     if (dev.reembolsoAMano) acciones.push({ id: 'LE_HE_DEVUELTO_EL_DINERO', texto: 'Le he devuelto el dinero', nota: 'Ya no lo debe' });
-    if (dev.bancoLoDevolvio) acciones.push({ id: 'EL_BANCO_LO_DEVOLVIO', texto: 'El banco lo devolvió', peligro: true, nota: 'Vuelve a deberlo' });
+    if (dev.bancoLoDevolvio) acciones.push({ id: 'EL_BANCO_LO_DEVOLVIO', texto: 'El banco lo devolvió', peligro: true, nota: 'Volvé a deberlo' });
     // Un reembolso parcial por Stripe deja el resto devolvible: también desde su ficha.
     if (s === 'COBRADO' && r.socioId
         && cobroEntroPorStripe({ stripe_payment_intent_id: r.stripePaymentIntentId, metodo_cobro: r.metodoCobro, sepa_estado: r.sepaEstado })) {

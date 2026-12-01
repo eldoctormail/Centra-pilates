@@ -67,7 +67,7 @@ test.describe('Student PWA · instructora', () => {
 // Canarias— la socia veía como «próxima» una clase que ya había empezado, con
 // el desfase exacto de su zona. Con el navegador en hora de Madrid el fallo es
 // invisible: por eso se fuerza UTC.
-test.describe('Student PWA · «Conoce al equipo», con el móvil en otra zona', () => {
+test.describe('Student PWA · «Conocé al equipo», con el celular en otra zona', () => {
   test.use({ timezoneId: 'UTC' });
 
   test('la lista dice cuándo es la próxima clase de cada una, y calla la de quien no tiene', async ({ page }) => {

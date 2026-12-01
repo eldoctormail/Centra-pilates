@@ -43,7 +43,7 @@ test('lo que escribe dbUpdatePostComunidad está todo concedido (si no, editar f
   assert.ok(escritas.length >= 5, 'el parser no ve las columnas de dbUpdatePostComunidad');
   const concedidas = columnasConcedidas();
   const sinConceder = escritas.filter((c) => !concedidas.includes(c));
-  assert.deepEqual(sinConceder, [], 'columna que el panel escribe y la migración no concede: añádela al GRANT o llévala al servidor');
+  assert.deepEqual(sinConceder, [], 'columna que el panel escribe y la migración no concede: agregala al GRANT o llevala al servidor');
 });
 
 test('ninguna migración posterior devuelve al navegador el DELETE de posts ni la columna de la foto', () => {

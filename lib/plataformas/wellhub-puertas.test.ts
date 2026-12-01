@@ -63,7 +63,7 @@ test('reserva pedida: el lugar la decide la RPC de siempre con el cupo como lím
   assert.match(fn, /const reservaId = `res-wh-\$\{e\.bookingNumber\}`;/);
 });
 
-test('⚠️ confirmar: se coge la reserva ANTES del RESERVED y se decide con lo que contesta Wellhub, nunca con el reloj', () => {
+test('⚠️ confirmar: se toma la reserva ANTES del RESERVED y se decide con lo que contesta Wellhub, nunca con el reloj', () => {
   const s = leer('lib/plataformas/wellhub/servidor.ts');
   const fn = s.slice(s.indexOf('export async function sincronizarReservaWellhub'), s.indexOf('function sinRespuesta'));
   assert.match(fn, /accionReservaWellhub\(/);
@@ -85,7 +85,7 @@ test('⚠️ confirmar: se coge la reserva ANTES del RESERVED y se decide con lo
   assert.match(marcar, /q\.eq\('estado_externo_en', leido\.estado_externo_en\)/);
 });
 
-test('el estudio cancela aquí una reserva confirmada allí: se anula en Wellhub (si no, la socia la sigue viendo)', () => {
+test('el estudio cancela acá una reserva confirmada allí: se anula en Wellhub (si no, la socia la sigue viendo)', () => {
   const s = leer('lib/plataformas/wellhub/servidor.ts');
   assert.match(s, /\{ status: 'CANCELLED_BY_GYM', reason: /);
   const conciliar = s.slice(s.indexOf('export async function conciliarWellhub'));
@@ -93,7 +93,7 @@ test('el estudio cancela aquí una reserva confirmada allí: se anula en Wellhub
   assert.match(conciliar, /\.eq\('estado_externo', 'Confirming'\)\.lt\('estado_externo_en', iso\(ahora - CESION_CONFIRMACION_MS\)\)/);
 });
 
-test('cancelar aquí: una sola puerta (marca y después cancela), por el dueño único y sin penalización del estudio', () => {
+test('cancelar acá: una sola puerta (marca y después cancela), por el dueño único y sin penalización del estudio', () => {
   const s = leer('lib/plataformas/wellhub/servidor.ts');
   assert.equal((s.match(/ejecutarCancelacionReserva\(/g) ?? []).length, 1);
   assert.match(s, /ejecutarCancelacionReserva\(admin, \{ studioId, reservaId, socioId: null, omitirPenalizacion: true \}\)/);
@@ -132,7 +132,7 @@ test('cron: lo primero de cada pasada es conciliar (el tope de llamadas no puede
   assert.match(fn, /from\('plataforma_eventos'\)\.select\('studio_id'\)/);
 });
 
-test('cron: un slot creado que no se puede apuntar se borra allí (si no, sus reservas darían «clase no encontrada»)', () => {
+test('cron: un slot creado que no se puede anotar se borra allí (si no, sus reservas darían «clase no encontrada»)', () => {
   const s = leer('lib/plataformas/wellhub/horario-servidor.ts');
   const tramo = s.slice(s.indexOf("case 'crear-slot':"));
   assert.match(tramo, /if \(error\) \{[\s\S]*?borrarSlotWellhub\(cred, cfg\.gymId, claseId, creado\.valor\)/);

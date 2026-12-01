@@ -24,7 +24,7 @@ test('invitada: un email con comodines de ilike o sin forma no pasa', () => {
 });
 
 test('invitada: el teléfono que no encaja no viaja, pero no frena', () => {
-  const r = leerDatosInvitada({ ...base, socioTelefono: 'llámame' });
+  const r = leerDatosInvitada({ ...base, socioTelefono: 'llamame' });
   assert.ok(r.ok);
   assert.equal(r.datos.telefono, null);
   const ok = leerDatosInvitada(base);

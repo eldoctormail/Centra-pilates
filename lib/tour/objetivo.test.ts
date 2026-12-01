@@ -23,7 +23,7 @@ test('lo que nunca aparece: pasado el plazo, la tarjeta lo dice Y se avisa a Sen
   assert.equal(r.avisar, true);
 });
 
-test('lo que se vio y se fue (pulsar la fila, irse de la pantalla) NO es un fallo de la visita: nunca va a Sentry', () => {
+test('lo que se vio y se fue (tocar la fila, irse de la pantalla) NO es un fallo de la visita: nunca va a Sentry', () => {
   // JAVASCRIPT-NEXTJS-3J: la fila estuvo 10 s y la persona la pulsó. Antes, a los 30 ms ya se avisaba.
   const justoAlIrse = recorrer([[0, true], [10_000, true], [10_030, false]]);
   assert.deepEqual(justoAlIrse, { sinFoco: false, avisar: false, avisos: 0 });

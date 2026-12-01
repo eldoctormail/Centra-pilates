@@ -51,15 +51,15 @@ test('con los tres campos bien no hay nada que decir', () => {
 });
 
 test('el nombre: al menos 2 letras, y no más de lo que cabe', () => {
-  assert.equal(errorDeCampo('nombre', { ...BIEN, nombre: '' }), 'Escribe el nombre de tu estudio: al menos 2 letras.');
-  assert.equal(errorDeCampo('nombre', { ...BIEN, nombre: '  A  ' }), 'Escribe el nombre de tu estudio: al menos 2 letras.');
+  assert.equal(errorDeCampo('nombre', { ...BIEN, nombre: '' }), 'Escribí el nombre de tu estudio: al menos 2 letras.');
+  assert.equal(errorDeCampo('nombre', { ...BIEN, nombre: '  A  ' }), 'Escribí el nombre de tu estudio: al menos 2 letras.');
   assert.match(errorDeCampo('nombre', { ...BIEN, nombre: 'x'.repeat(121) }), /demasiado largo/);
   assert.equal(errorDeCampo('nombre', { ...BIEN, nombre: 'Om' }), '');
 });
 
 test('el email: vacío y mal escrito se dicen distinto', () => {
-  assert.equal(errorDeCampo('email', { ...BIEN, email: '' }), 'Escribe tu email: ahí te llega el código.');
-  const falta = 'A este email le falta algo. Revisa la @ y el final, como en nombre@example.com.';
+  assert.equal(errorDeCampo('email', { ...BIEN, email: '' }), 'Escribí tu email: ahí te llega el código.');
+  const falta = 'A este email le falta algo. Revisá la @ y el final, como en nombre@example.com.';
   for (const e of ['lucia', 'prueba-tentare@', 'prueba-tentare@gmail', 'prueba-tentare@gmail.c', 'prueba tentare@gmail.com']) {
     assert.equal(errorDeCampo('email', { ...BIEN, email: e }), falta, e);
   }
@@ -67,9 +67,9 @@ test('el email: vacío y mal escrito se dicen distinto', () => {
 });
 
 test('la contraseña: corta primero, fácil después', () => {
-  assert.equal(errorDeCampo('contrasena', { ...BIEN, contrasena: '1234' }), 'Usa 8 caracteres o más.');
+  assert.equal(errorDeCampo('contrasena', { ...BIEN, contrasena: '1234' }), 'Usá 8 caracteres o más.');
   assert.equal(errorDeCampo('contrasena', { ...BIEN, contrasena: '12345678' }),
-    'Es fácil de adivinar. Prueba con una frase corta que recuerdes.');
+    'Es fácil de adivinar. Probá con una frase corta que recuerdes.');
   assert.equal(primerCampoConError({ ...BIEN, email: 'x', contrasena: '1' }), 'email');
 });
 
@@ -139,7 +139,7 @@ test('un error crudo del servidor se dice en castellano; lo que ya lo está, se 
   assert.match(mensajeDeErrorAlta('{}'), /No hemos podido crear tu cuenta/);
   assert.match(mensajeDeErrorAlta(''), /No hemos podido crear tu cuenta/);
   assert.match(mensajeDeErrorAlta('Error sending confirmation email'), /No hemos podido mandarte el código/);
-  const bueno = 'Ya hay una cuenta con ese email. Inicia sesión, o usa «he olvidado mi contraseña».';
+  const bueno = 'Ya hay una cuenta con ese email. Iniciá sesión, o usá «he olvidado mi contraseña».';
   assert.equal(mensajeDeErrorAlta(bueno), bueno);
 });
 
@@ -233,7 +233,7 @@ test('la función sigue siendo solo de service_role, con los tres pasos y su com
 
 test('mensajeDeErrorAlta: un fallo de red del navegador se dice en castellano y con salida', () => {
   for (const crudo of ['Failed to fetch', 'Load failed', 'NetworkError when attempting to fetch resource.']) {
-    assert.equal(mensajeDeErrorAlta(crudo), 'No hemos podido conectar. Revisa tu conexión e inténtalo otra vez.');
+    assert.equal(mensajeDeErrorAlta(crudo), 'No hemos podido conectar. Revisá tu conexión e intentalo otra vez.');
   }
 });
 

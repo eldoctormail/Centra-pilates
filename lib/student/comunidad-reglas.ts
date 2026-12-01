@@ -25,7 +25,7 @@ export function estadoEvento(e: EventoMin, ahora: Date): EstadoEvento {
 export function plazasTexto(e: EventoMin): string {
   const n = e.totalAsistentes ?? 0;
   if (e.eventoAforo != null && e.eventoAforo > 0) return `${n} de ${e.eventoAforo} lugares`;
-  return n === 1 ? '1 apuntada' : `${n} apuntadas`;
+  return n === 1 ? '1 anotada' : `${n} anotadas`;
 }
 
 /** Se puede pulsar «Me apunto» / «Ya no voy». Quien ya está apuntada siempre puede bajarse de uno futuro. */

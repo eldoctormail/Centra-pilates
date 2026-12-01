@@ -40,7 +40,7 @@ export function AvisoErrorToken({
           <AlertCircle size={26} aria-hidden="true" />
         </div>
         <h1 className="text-lg font-semibold text-slate-900">No hemos podido cargar esta página</h1>
-        <p className="mt-2 text-sm text-slate-500">Parece un problema temporal. Vuelve a abrir el enlace en unos segundos.</p>
+        <p className="mt-2 text-sm text-slate-500">Parece un problema temporal. Volvé a abrir el enlace en unos segundos.</p>
       </div>
     </main>
   );

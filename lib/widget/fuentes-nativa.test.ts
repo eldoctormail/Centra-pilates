@@ -153,7 +153,7 @@ function deFuentesTs(): Map<string, Set<string>> {
   return out;
 }
 
-test('⚠️ paridad: de cada familia, los ficheros, pesos, estilos y rangos son EXACTAMENTE los de la app', () => {
+test('⚠️ paridad: de cada familia, los archivos, pesos, estilos y rangos son EXACTAMENTE los de la app', () => {
   const app = deFuentesTs();
   const deLaHoja = new Map<string, Set<string>>();
   for (const r of reglas) {

@@ -152,7 +152,7 @@ test.describe('Cobros y altas: guardar', () => {
     await razon.fill('Pilates Centro Almería SL');
     await guardar(page).click();
 
-    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen aquí\.$/);
+    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen acá\.$/);
     // «No dijo Guardado» también sería verdad si nunca se hubiera intentado.
     expect(patches.length, 'intentos de escribir').toBeGreaterThan(0);
     expect(Object.keys(patches[0]).sort()).toEqual(['iva_por_defecto', 'nif', 'razon_social']);
@@ -177,7 +177,7 @@ test.describe('Cobros y altas: guardar', () => {
 
   // «Preguntar los datos extra en su app» (petición de varios estudios, 25-sep):
   // apagado de serie; si el servidor dice que no, vuelve atrás y no dice «activado».
-  test('preguntar los datos extra en su app: si el servidor dice que no, vuelve atrás', async ({ page }) => {
+  test('preguntar los datos extra en su app: si el servidor dice que no, volvé atrás', async ({ page }) => {
     const { patches } = await abrir(page, 'configuracion?tab=altas', { fallo: 500 });
     const interruptor = page.getByRole('switch', { name: 'Preguntar los datos extra en su app' });
     await expect(interruptor).toHaveAttribute('aria-checked', 'false', { timeout: 30_000 });
@@ -197,7 +197,7 @@ test.describe('Cobros y altas: guardar', () => {
 
     await interruptor.click();
     // Sin preguntas activas en el estudio, el aviso dice que falta crearlas.
-    await expect(page.getByText(/Activado\. Añade alguna pregunta|Tus clientes contestarán tus preguntas en su app/)).toBeVisible();
+    await expect(page.getByText(/Activado\. Agregá alguna pregunta|Tus clientes contestarán tus preguntas en su app/)).toBeVisible();
     await expect(interruptor).toHaveAttribute('aria-checked', 'true');
     expect(patches).toEqual([{ preguntas_alta_activas: true }]);
   });

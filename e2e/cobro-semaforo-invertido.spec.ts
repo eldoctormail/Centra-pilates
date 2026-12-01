@@ -100,7 +100,7 @@ test.describe('El semáforo de "Aprobar y cobrar" dice lo que ha pasado de verda
       status: 202,
       body: {
         ok: true, status: 'succeeded', aviso: 'COBRADO_SIN_PERSISTIR',
-        error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revísalo manualmente.',
+        error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revisalo manualmente.',
       },
     });
 

@@ -428,7 +428,7 @@ export default async function PerfilInstructoraPage({ params }: { params: Promis
           <aside className="hidden lg:block self-start sticky top-24">
             <div className="bg-white rounded-[22px] p-6" style={{ border: `1px solid ${NW_BORDE}` }}>
               <p className="text-[17px] font-extrabold">
-                ¿Quieres contactar con {perfil.nombre.split(' ')[0]}?
+                ¿Querés contactar con {perfil.nombre.split(' ')[0]}?
               </p>
               <div className="mt-4">
                 <BotonContactar perfilId={perfil.id} nombre={perfil.nombre} />

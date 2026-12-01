@@ -79,7 +79,7 @@ const REGLAS: { patron: RegExp; motivo: string; salvo?: RegExp }[] = [
   { patron: /se cobran solas con la tarjeta guardada o por adeudo sepa|se cobran solas con tarjeta o sepa|por adeudo sepa\. si una falla, se reintenta/,
     motivo: 'por SEPA nada se cobra solo ni se reintenta: la remesa la presenta el estudio' },
   // Planes (W6, W7, W8).
-  { patron: /autonomas?,? en todos los planes|en todos los planes puede hacerlo sola|se cierra sin ti, en todos los planes|modo autonomo \(en todos los planes\)/,
+  { patron: /autonomas?,? en todos los planes|en todos los planes puede hacerlo sola|se cierra sin vos, en todos los planes|modo autonomo \(en todos los planes\)/,
     motivo: 'en Founding Studio de pago, Autónomo y Vacaciones son un complemento (ADDONS.sustituciones)' },
   { patron: /centro de control[^.]{0,60}\(en todos los planes\)/,
     motivo: 'en Founding Studio de pago, el Centro de Control es un complemento (ADDONS.decisiones)' },
@@ -109,10 +109,10 @@ const REGLAS: { patron: RegExp; motivo: string; salvo?: RegExp }[] = [
   { patron: /independiente del de la clase|lista de espera por aparato/, motivo: 'manda el aforo de la clase y la cola es por clase' },
   { patron: /tres momentos distintos/, motivo: 'son tres intentos en total: el cobro y dos reintentos' },
   { patron: /te vas con todo/, motivo: 'la exportación no lleva horario, planes, equipo ni adjuntos' },
-  { patron: /bajas que se cubren solas|la baja se cubre sola|tentare la cubre'/, motivo: 'el modo de serie es asistido: espera tu visto bueno' },
+  { patron: /bajas que se cubren solas|la baja se cubre sola|tentare la cubre'/, motivo: 'el modo de serie es asistido: esperá tu visto bueno' },
   { patron: /demostracion sin compromiso/, motivo: 'no hay forma de pedir una demo' },
   { patron: /rondan el 80|entre el 40 y el 60|la integracion que convierte mas|el motivo numero uno/, motivo: 'cifras del sector sin fuente' },
-  { patron: /una idea al mes para llenar tu estudio|sin spam — cancelas cuando quieras/, motivo: 'no existe ningún envío periódico' },
+  { patron: /una idea al mes para llenar tu estudio|sin spam — cancelás cuando quieras/, motivo: 'no existe ningún envío periódico' },
   { patron: /prueba de (7|siete) dias|lo que no tiene nadie mas/, motivo: 'ya no hay prueba de 7 días (15-oct-2026), y otros programas también tienen sustituciones' },
   { patron: /reconoce las exportaciones/, motivo: 'el importador lee CSV o Excel de cualquier programa; nunca se ha probado con un export real de bsport, Mindbody o TIMP' },
   { patron: /veri\*factu \(firma y envio a la aeat\)/, motivo: 'Veri*Factu no está activo: no hay firma ni envío a la AEAT' },
@@ -150,13 +150,13 @@ test('cada «complemento de N €/mes» de la web es el precio real de su comple
 test('CONTROL: la guardia ve las frases con tildes y deja pasar la verdad', () => {
   const caza = (s: string) => REGLAS.some((r) => r.patron.test(normalizar(s)) && !(r.salvo && r.salvo.test(normalizar(s))));
   assert.equal(caza('Las facturas se emiten con numeración legal y huella encadenada.'), true);
-  assert.equal(caza('Sí, si activas la facturación… Viene apagada, para que sigas con tu gestoría.'), true);
+  assert.equal(caza('Sí, si activás la facturación… Viene apagada, para que sigas con tu gestoría.'), true);
   assert.equal(caza('Se cobran solas con la tarjeta guardada o por adeudo SEPA.'), true);
   assert.equal(caza('La alumna reserva y paga sin salir de tu web.'), true);
   assert.equal(caza('Con la sesión iniciada, reserva y paga sin salir de tu web.'), false);
   assert.equal(caza('El detalle clínico solo lo ve la propietaria.'), true);
   assert.equal(caza('Asistidas y autónomas en todos los planes'), true);
   assert.equal(caza('Facturas con numeración legal correlativa'), false);
-  assert.equal(caza('Si cobras por domiciliación, Centra te prepara la remesa SEPA para que la presentes en tu banco.'), false);
+  assert.equal(caza('Si cobrás por domiciliación, Centra te prepara la remesa SEPA para que la presentes en tu banco.'), false);
   assert.equal(esComentario('  // decía «huella encadenada en cada factura»'), true);
 });

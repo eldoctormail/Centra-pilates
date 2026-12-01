@@ -158,14 +158,14 @@ export async function reembolsarReciboAMano(
   if (cobroEntroPorStripe(recibo)) {
     return {
       ok: false, http: 409,
-      error: 'Este cobro entró por Stripe: devuélvelo desde la ficha del cliente («Devolver»), y el recibo se marcará solo.',
+      error: 'Este cobro entró por Stripe: devolvelo desde la ficha del cliente («Devolver»), y el recibo se marcará solo.',
     };
   }
   if (recibo.reembolso_stripe_id || recibo.reembolso_solicitado_en || devuelto > 0) {
-    return { ok: false, http: 409, error: 'A este cobro ya se le ha devuelto dinero: revísalo en la ficha del cliente.' };
+    return { ok: false, http: 409, error: 'A este cobro ya se le ha devuelto dinero: revisalo en la ficha del cliente.' };
   }
   if (!(importe > 0)) return { ok: false, http: 409, error: 'Este recibo no tiene importe que devolver.' };
-  if (esVentaDeCaja) return { ok: false, http: 409, error: 'Este cobro es una venta de la caja: devuélvela desde la caja.' };
+  if (esVentaDeCaja) return { ok: false, http: 409, error: 'Este cobro es una venta de la caja: devolvela desde la caja.' };
 
   // 0. La penalización al día con su recibo COBRADO, antes de devolverlo: si no,
   //    se quedaría en RECIBO_CREADO y el barrido la dejaría FALLIDA.
@@ -190,7 +190,7 @@ export async function reembolsarReciboAMano(
     console.error('[reembolso-manual] no se pudo marcar el recibo', p.reciboId, error.message);
     return { ok: false, http: 500, error: 'No se ha podido registrar la devolución.' };
   }
-  if (!tocado) return { ok: false, http: 409, error: 'Este recibo acaba de cambiar. Recarga y vuelve a intentarlo.' };
+  if (!tocado) return { ok: false, http: 409, error: 'Este recibo acaba de cambiar. Recargá y volvé a intentarlo.' };
 
   const caja = await efectos(admin, p, recibo, importe, d);
   return { ok: true, yaEstaba: false, importe, caja };
@@ -239,11 +239,11 @@ async function efectos(
           p_metodo_pago: p.metodo, p_por: p.actor.userId, p_por_nombre: p.actor.nombre,
         });
         caja = !error ? 'APUNTADA' : (error as { code?: string }).code === '23505' ? 'YA_APUNTADA' : 'NO_APUNTADA';
-        if (error && caja === 'NO_APUNTADA') avisar('no se pudo apuntar la salida de caja', error.message);
+        if (error && caja === 'NO_APUNTADA') avisar('no se pudo anotar la salida de caja', error.message);
       }
     } catch (e) {
       caja = 'NO_APUNTADA';
-      avisar('no se pudo apuntar la salida de caja', e);
+      avisar('no se pudo anotar la salida de caja', e);
     }
   }
 

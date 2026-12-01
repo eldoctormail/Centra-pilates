@@ -73,7 +73,7 @@ test('una prueba que terminó ayer: confirmar «7 días más» la reabre, y la f
   const acciones = await montar(page, VENCIDA_AYER);
 
   await expect(page.getByText(/^La prueba terminó el/)).toBeVisible();
-  await page.getByRole('button', { name: 'Añadir 7 días…', exact: true }).click();
+  await page.getByRole('button', { name: 'Agregar 7 días…', exact: true }).click();
 
   // Abrir la confirmación dice hasta cuándo… y todavía no manda NADA.
   await expect(page.getByText(/^Quedará en prueba hasta el .+ sin cobrarle nada\.$/)).toBeVisible();
@@ -94,10 +94,10 @@ test('una prueba que terminó ayer: confirmar «7 días más» la reabre, y la f
 test('«Cancelar» en la confirmación no manda nada', async ({ page }) => {
   const acciones = await montar(page, VENCIDA_AYER);
 
-  await page.getByRole('button', { name: 'Añadir 7 días…', exact: true }).click();
+  await page.getByRole('button', { name: 'Agregar 7 días…', exact: true }).click();
   await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
 
-  await expect(page.getByRole('button', { name: 'Añadir 7 días…', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Agregar 7 días…', exact: true })).toBeVisible();
   expect(acciones).toHaveLength(0);
 });
 
@@ -105,6 +105,6 @@ test('con suscripción de Stripe no se ofrece: dice por qué y no manda nada', a
   const acciones = await montar(page, { finaliza: enDias(-1), estado: 'active', conSuscripcionStripe: true, esSede: false });
 
   await expect(page.getByText('Tiene suscripción en Stripe: los días gratis se dan en Stripe.')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Añadir .* días/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Agregar .* días/ })).toHaveCount(0);
   expect(acciones).toHaveLength(0);
 });

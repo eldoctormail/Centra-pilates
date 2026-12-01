@@ -179,7 +179,7 @@ async function rechazar(admin: SupabaseClient, p: RespuestaSustitucion, sesionId
     .update({ estado: 'pendiente_aprobacion' })
     .eq('id', sustitucionId).eq('studio_id', studioId).eq('estado', 'contactando');
   // Notification Engine: la dueña debe elegir a otra candidata.
-  await avisarRechazo('Busca otra opción.');
+  await avisarRechazo('Buscá otra opción.');
   return { ok: true, rechazado: true };
 }
 

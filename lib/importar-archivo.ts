@@ -12,7 +12,7 @@ import { parseCsv, type ParsedCsv } from './csv.ts';
 export const ACCEPT_ARCHIVO_TABULAR =
   '.csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';
 
-export const MENSAJE_ARCHIVO_NO_VALIDO = 'Sube un archivo .csv o .xlsx.';
+export const MENSAJE_ARCHIVO_NO_VALIDO = 'Subí un archivo .csv o .xlsx.';
 
 const RE_EXTENSION_EXCEL = /\.xlsx?$/i;
 const RE_EXTENSION_CSV = /\.csv$/i;

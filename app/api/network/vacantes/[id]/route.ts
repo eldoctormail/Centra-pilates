@@ -56,7 +56,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para editar vacantes.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para editar vacantes.' }, { status: 403 });
   }
 
   const { id } = await params;

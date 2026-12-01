@@ -44,7 +44,7 @@ export async function enviarEmailPedirConfirmacion(params: Marca & {
   to: string; toName: string; claseNombre: string; cuando: string; url: string;
 }): Promise<EnvioResultado> {
   const estudio = params.marca.estudioNombre;
-  return enviar(params.to, `¿Vienes a ${params.claseNombre}? — ${estudio}`, correoPedirConfirmacion(params), estudio, params.replyTo);
+  return enviar(params.to, `¿Venís a ${params.claseNombre}? — ${estudio}`, correoPedirConfirmacion(params), estudio, params.replyTo);
 }
 
 export async function enviarEmailRecordatorioConfirmacion(params: Marca & {

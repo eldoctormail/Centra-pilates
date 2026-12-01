@@ -481,7 +481,7 @@ export async function confirmarCobro(
           try {
             await d.apuntarCaja(admin, { studioId: p.studioId, reciboId: p.reciboId, actor: p.actor ?? null });
           } catch (e) {
-            Sentry.captureException(e instanceof Error ? e : new Error('Fallo al apuntar en caja un cobro ya confirmado'), {
+            Sentry.captureException(e instanceof Error ? e : new Error('Fallo al anotar en caja un cobro ya confirmado'), {
               level: 'warning', tags: { area: 'cobros', tipo: 'efecto-caja' },
               extra: { reciboId: p.reciboId, studioId: p.studioId, origen: p.origen },
             });
@@ -495,7 +495,7 @@ export async function confirmarCobro(
         // La marca hizo su trabajo: no es una avería, no se avisa.
         return {
           ok: false, codigo: 'NO_COBRABLE', estado: decision.estado, enMarcha: true,
-          error: 'Este recibo se está cobrando ahora mismo con su tarjeta o domiciliación guardada: no se ha cobrado aquí.',
+          error: 'Este recibo se está cobrando ahora mismo con su tarjeta o domiciliación guardada: no se ha cobrado acá.',
         };
       case 'otro_cobro':
         // Auditoría 2026-09-16 (PAY-2): sin cargo guardado, el caso más probable
@@ -744,7 +744,7 @@ export async function cerrarCobroOffSession(
   });
   return {
     aviso: 'COBRADO_SIN_PERSISTIR',
-    error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revísalo manualmente.',
+    error: 'El cobro se completó en Stripe pero no se pudo marcar el recibo como COBRADO. Revisalo manualmente.',
   };
 }
 

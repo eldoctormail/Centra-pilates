@@ -74,7 +74,7 @@ export async function montarAlta(
 /** Salta la pantalla del logo y llega a la primera del asistente. */
 export async function saltarLogo(page: Page) {
   await page.getByRole('button', { name: 'Saltar', exact: true }).click({ timeout: 30_000 });
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible();
 }
 
 /** Pantalla 1 → 3 con «Continuar». */

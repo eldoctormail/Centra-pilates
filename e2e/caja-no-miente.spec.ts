@@ -273,7 +273,7 @@ test('⚠️ tras un rechazo, «Probar otra vez» es un intento NUEVO: otra clav
     }),
     (route) => json(route, {
       ventaId: 'v1', numero: 1, estado: 'ANULADA', pagoEstado: 'RECHAZADO',
-      total: 25, motivo: 'El banco ha rechazado la tarjeta. No se ha cobrado nada: prueba con otra.',
+      total: 25, motivo: 'El banco ha rechazado la tarjeta. No se ha cobrado nada: probá con otra.',
     }),
   );
 
@@ -333,7 +333,7 @@ test('⚠️ el datáfono no respondía: con el intento CERRADO, «Probar otra v
   // datáfono ya encendido la Caja seguía diciendo «no responde».
   const c = await montar(page, (route) => (c.ventas === 1
     ? json(route, {
-      error: 'El datáfono Mostrador no responde. Comprueba que está encendido y conectado al wifi, y vuelve a intentarlo.',
+      error: 'El datáfono Mostrador no responde. Comprobá que está encendido y conectado al wifi, y volvé a intentarlo.',
       codigo: 'INTENTO_CERRADO',
     }, 409)
     : json(route, {
@@ -499,7 +499,7 @@ test('una CUOTA no se puede cobrar sin ficha: se bloquea, se explica, y no sale 
 
   await page.getByRole('button', { name: /Cuota mensual ilimitada/ }).click();
 
-  await expect(page.getByText('Una cuota necesita cliente: búscala arriba')).toBeVisible();
+  await expect(page.getByText('Una cuota necesita cliente: buscala arriba')).toBeVisible();
   await expect(page.getByText('Sin ficha: el bono quedará por asignar')).toHaveCount(0);
   const cobrar = page.getByRole('button', { name: /^Cobrar/ });
   await expect(cobrar).toBeDisabled();
@@ -617,7 +617,7 @@ test('el importe libre se cobra, y va como línea LIBRE con su concepto', async 
   await page.getByLabel('Concepto del importe libre').fill('Arreglo de cinta');
   // Exacto: «Concepto del importe libre» contiene esta misma cadena.
   await page.getByLabel('Importe libre', { exact: true }).fill('12');
-  await page.getByRole('button', { name: 'Añadir', exact: true }).click();
+  await page.getByRole('button', { name: 'Agregar', exact: true }).click();
 
   await expect(page.getByText('Arreglo de cinta')).toBeVisible();
   await page.getByRole('button', { name: /Cobrar/ }).click();
@@ -760,7 +760,7 @@ test('⚠️ recibo: pregunta con SU cobro, y si otro camino ya cerró el rechaz
     cuerpos.push(JSON.parse(route.request().postData() ?? '{}'));
     return json(route, {
       reciboId: 'rec-cuota', estado: 'PENDIENTE', pagoEstado: 'RECHAZADO', importe: 60,
-      motivo: 'La tarjeta no tiene saldo suficiente. No se ha cobrado nada: prueba con otra.',
+      motivo: 'La tarjeta no tiene saldo suficiente. No se ha cobrado nada: probá con otra.',
     });
   });
 

@@ -71,4 +71,4 @@ export function emiteFacturas(modo: ModoFacturacion | null | undefined): boolean
 
 /** Lo que se le dice a quien pide una factura con el estudio en 'sin_facturas'. */
 export const MENSAJE_SIN_FACTURAS =
-  'Las facturas de este estudio no están activas. Escríbenos y lo revisamos.';
+  'Las facturas de este estudio no están activas. Escribinos y lo revisamos.';

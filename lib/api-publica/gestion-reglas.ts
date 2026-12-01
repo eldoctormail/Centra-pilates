@@ -31,15 +31,15 @@ export function validarNuevaClave(cuerpo: unknown, permitidos: readonly ScopeOAu
 
   const nombre = typeof c.nombre === 'string' ? c.nombre.trim() : '';
   if (nombre.length < 1 || nombre.length > 80) {
-    return { ok: false, error: 'Ponle un nombre (hasta 80 caracteres) para saber para qué es, p. ej. «Contabilidad».' };
+    return { ok: false, error: 'Ponele un nombre (hasta 80 caracteres) para saber para qué es, p. ej. «Contabilidad».' };
   }
 
-  if (!Array.isArray(c.scopes) || c.scopes.length === 0) return { ok: false, error: 'Elige al menos un permiso.' };
+  if (!Array.isArray(c.scopes) || c.scopes.length === 0) return { ok: false, error: 'Elegí al menos un permiso.' };
   const pedidos = [...new Set(c.scopes.map(String))];
   const desconocidos = pedidos.filter((s) => !(SCOPES_VALIDOS as readonly string[]).includes(s));
   if (desconocidos.length) return { ok: false, error: `Permisos que no existen: ${desconocidos.join(', ')}.` };
   const noPermitidos = pedidos.filter((s) => !(permitidos as readonly string[]).includes(s));
-  if (noPermitidos.length) return { ok: false, error: `No puedes dar estos permisos: ${noPermitidos.join(', ')}.` };
+  if (noPermitidos.length) return { ok: false, error: `No podés dar estos permisos: ${noPermitidos.join(', ')}.` };
 
   let caducaEnDias: number | null = null;
   if (c.caducaEnDias !== null && c.caducaEnDias !== undefined) {

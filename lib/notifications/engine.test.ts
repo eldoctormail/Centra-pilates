@@ -81,7 +81,7 @@ test('canales: se usan los que declara la regla y el usuario no ha apagado', () 
   assert.deepEqual(canalesExtraDe(r, PREF({ push: false }), false), []);
 });
 
-test('canales: la preferencia NO puede añadir un canal que la regla no declara', () => {
+test('canales: la preferencia NO puede agregar un canal que la regla no declara', () => {
   const r = REGLAS[EVENTOS.PAGO_FALLIDO]; // canales: [PUSH] — el dunning ya manda su email
   assert.deepEqual(canalesExtraDe(r, PREF({ email: true, whatsapp: true, sms: true }), false), ['PUSH']);
 });

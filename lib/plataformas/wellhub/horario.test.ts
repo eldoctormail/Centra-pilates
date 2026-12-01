@@ -160,7 +160,7 @@ test('una clase de Wellhub por tipo aunque haya varias sesiones; y lo que quita 
   assert.deepEqual(ops.map(o => o.tipo), ['borrar-slot', 'crear-clase', 'crear-slot', 'crear-slot']);
 });
 
-test('⚠️ deja de ceder lugares con socias de Wellhub ya apuntadas: no se borra (cancelaría sus reservas), se deja de vender', () => {
+test('⚠️ deja de ceder lugares con socias de Wellhub ya anotadas: no se borra (cancelaría sus reservas), se deja de vender', () => {
   const s = sesion('s1');
   const { clase, slot } = guardados(s);
   const conDos = { ...s, cupo: null, ocupadas: 4, ocupadasWellhub: 2 };
@@ -185,7 +185,7 @@ test('⚠️ clase cancelada en Centra: su slot se borra aunque tenga socias de 
   assert.equal(ops[0].tipo, 'borrar-slot');
 });
 
-test('⚠️ cambia de tipo con socias de Wellhub ya apuntadas: el slot no se mueve (moverlo cancelaría sus reservas) y deja de vender', () => {
+test('⚠️ cambia de tipo con socias de Wellhub ya anotadas: el slot no se mueve (moverlo cancelaría sus reservas) y deja de vender', () => {
   const s = sesion('s1');
   const { clase, slot } = guardados(s);
   const claseMat: ClaseWellhubGuardada = { tipoClaseId: 'tc-mat', gymId: CFG.gymId, claseId: 'cl-2', visible: true, huella: null };

@@ -347,7 +347,7 @@ test('⚠️ literal fijo: el código por defecto de TODOS los widgets, métodos
     }
   }
   assert.equal(partes.length, 164);
-  assert.equal(huella(partes.join('\n\n')), '127yzd5');
+  assert.equal(huella(partes.join('\n\n')), '1p0f1qx');
 });
 
 
@@ -409,7 +409,7 @@ test('enlace: solo la dirección, y ninguna plataforma que elegir', () => {
 
 test('no se da un código que no vaya a funcionar', () => {
   const sinDominios = { dominiosAutorizados: [] as string[] };
-  assert.match(faltaParaGenerar(entrada('clase'), 'enlace', sinDominios) ?? '', /Elige la clase/);
+  assert.match(faltaParaGenerar(entrada('clase'), 'enlace', sinDominios) ?? '', /Elegí la clase/);
   assert.equal(faltaParaGenerar(entrada('clase', { sesion: 's' }), 'enlace', sinDominios), null);
   assert.match(faltaParaGenerar(entrada('horario'), 'nativa', sinDominios) ?? '', /dominio/);
   assert.equal(faltaParaGenerar(entrada('horario'), 'nativa', { dominiosAutorizados: ['https://a.com'] }), null);
@@ -554,11 +554,11 @@ test('firma: cambia con lo que va en el código', () => {
   // El «Ancho» solo toca el `style` del iframe: también cuenta.
   assert.notEqual(firmaCodigo(entrada('horario', { ancho: 'completo' }), 'iframe'), base);
   const popup = firmaCodigo(entrada('horario'), 'popup');
-  assert.notEqual(firmaCodigo(entrada('horario', { textoBoton: 'Ven a probar' }), 'popup'), popup);
+  assert.notEqual(firmaCodigo(entrada('horario', { textoBoton: 'Vení a probar' }), 'popup'), popup);
   assert.notEqual(firmaCodigo(entrada('horario', { estiloBoton: 'contorno' }), 'popup'), popup);
 });
 
-test('⚠️ firma: el color de marca del estudio (Apariencia) no cuenta como «has cambiado algo»', () => {
+test('⚠️ firma: el color de marca del estudio (Apariencia) no cuenta como «cambiaste algo»', () => {
   const popup = firmaCodigo(entrada('horario'), 'popup');
   assert.equal(firmaCodigo({ ...entrada('horario'), colorEstudio: '#123456' }, 'popup'), popup);
   // Ni un ajuste de botón que el iframe no lleva.
@@ -780,7 +780,7 @@ test('«Tu horario, tus clases» no llega a la integración sin marco', () => {
   assert.equal(nativa.some(([k]) => k === 'solo'), false);
 });
 
-test('el borrador de aquí enciende la opción cuando falta (código nuevo), pero lo guardado apagado o encendido manda', () => {
+test('el borrador de acá enciende la opción cuando falta (código nuevo), pero lo guardado apagado o encendido manda', () => {
   assert.equal(leerConfigs({ horario: { tipos: ['tc-r'] } }).horario.soloHorario, true);
   assert.equal(leerConfigs({ horario: { soloHorario: false } }).horario.soloHorario, false);
   assert.equal(leerConfigs({ horario: { soloHorario: true } }).horario.soloHorario, true);

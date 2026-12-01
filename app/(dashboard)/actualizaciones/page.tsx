@@ -196,7 +196,7 @@ export default function ActualizacionesPage() {
         <EmptyState
           icono={Megaphone}
           titulo="Todavía no hay actualizaciones publicadas"
-          descripcion="Cuando publiquemos una versión nueva, aparecerá aquí."
+          descripcion="Cuando publiquemos una versión nueva, aparecerá acá."
         />
       ) : (
         <>
@@ -209,7 +209,7 @@ export default function ActualizacionesPage() {
               compacto
               icono={Megaphone}
               titulo="Nada de este tipo, de momento"
-              descripcion="Prueba con otro filtro para ver el resto de actualizaciones."
+              descripcion="Probá con otro filtro para ver el resto de actualizaciones."
             />
           ) : (
             <ol className="relative">

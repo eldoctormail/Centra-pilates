@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   const sesionStaff = await verificarSesionStaff(req);
   if (!sesionStaff) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeVerFinanzas(sesionStaff.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para importar pagos' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar pagos' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { rows?: FilaPago[]; batchId?: string } | null;
@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
       }
       return errorInterno('pagos-historicos:import', error,
         `Se han importado ${importadas} pagos y el proceso se ha detenido ahí. `
-        + 'Comprueba que las socias del archivo existan ya en tu cuenta, y vuelve a subirlo: '
+        + 'Comprobá que las socias del archivo existan ya en tu cuenta, y volvé a subirlo: '
         + 'los que ya están importados se detectan y no se duplican.',
         500, { importadas, duplicadas });
     }

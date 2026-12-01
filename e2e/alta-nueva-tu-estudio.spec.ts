@@ -63,7 +63,7 @@ async function montarAltaNueva(page: Page, { estudio = {}, horarioFalla = false,
 }
 
 async function rellenarDonde(page: Page, { cp = '28003' }: { cp?: string } = {}) {
-  await page.getByLabel('Cómo te llamas').fill('Lucía');
+  await page.getByLabel('Cómo te llamás').fill('Lucía');
   await page.getByLabel('Dirección').fill('Calle de Ejemplo, 1');
   await page.getByLabel('Código postal').fill(cp);
   await page.getByLabel('Ciudad').fill('Madrid');
@@ -79,11 +79,11 @@ test.describe('el alta nueva en el panel', () => {
     await expect(linea.locator('li')).toHaveCount(5);
     await expect(linea.locator('li[data-estado="hecho"]')).toHaveCount(2);
     await expect(linea.locator('li[aria-current="step"]')).toContainText('03');
-    await expect(page.getByRole('link', { name: /¿Dudas\? Escríbenos/ })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+    await expect(page.getByRole('link', { name: /¿Dudas\? Escribinos/ })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
     await expect(page.getByText('Zona horaria: Madrid (peninsular)')).toBeVisible();
     // Nada de la bienvenida de siempre: ni la pantalla del logo ni el asistente.
     await expect(page.getByRole('button', { name: 'Saltar', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toHaveCount(0);
   });
 
   test('sin el alta nueva, la bienvenida de siempre', async ({ page }) => {
@@ -101,7 +101,7 @@ test.describe('el alta nueva en el panel', () => {
     await cp.fill('35001');
     await expect(page.getByTestId('provincia')).toHaveText(/Provincia: Las Palmas/);
     await expect(page.getByTestId('aviso-canarias')).toHaveText(
-      'Centra trabaja hoy en hora peninsular: en Canarias, los recordatorios y los cierres de reserva irían una hora antes. Escríbenos antes de abrir reservas.',
+      'Centra trabaja hoy en hora peninsular: en Canarias, los recordatorios y los cierres de reserva irían una hora antes. Escribinos antes de abrir reservas.',
     );
   });
 
@@ -144,7 +144,7 @@ test.describe('el alta nueva en el panel', () => {
     await page.getByRole('button', { name: 'Siguiente' }).click();
     await expect(page.getByRole('heading', { name: 'Cuándo abre tu estudio' })).toBeVisible();
     await page.getByRole('button', { name: 'Siguiente' }).click();
-    await expect(page.getByTestId('error-guardar')).toContainText('No hemos podido guardar los días que abres.');
+    await expect(page.getByTestId('error-guardar')).toContainText('No hemos podido guardar los días que abrís.');
     expect(escrito.horario.length).toBeGreaterThan(0);
     await expect(page.getByRole('heading', { name: 'Cuándo abre tu estudio' })).toBeVisible();
     expect(escrito.pasos, 'sin guardar, el embudo no apunta nada').toEqual([]);
@@ -172,7 +172,7 @@ test.describe('el alta nueva en el panel', () => {
     await page.getByRole('button', { name: 'Domingo' }).click();
     await page.getByRole('button', { name: 'Siguiente' }).click();
 
-    await expect(page.getByRole('heading', { name: '¿Traes clientes de otro sitio?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '¿Traés clientes de otro sitio?' })).toBeVisible();
     expect(pet.patches).toContainEqual({ hora_apertura: '08:30:00', hora_cierre: '20:00:00' });
     const filas = escrito.horario[0] as { dia_semana: number; abierto: boolean; hora_apertura: string | null }[];
     expect(filas).toHaveLength(7);
@@ -228,15 +228,15 @@ test.describe('el alta nueva en el panel', () => {
     expect(pet.patches).toContainEqual({ onb_prioridad: ['Gestionar reservas', 'Cobros'] });
   });
 
-  test('si recarga, vuelve a la pantalla en que estaba', async ({ page }) => {
+  test('si recarga, volvé a la pantalla en que estaba', async ({ page }) => {
     await montarAltaNueva(page);
     await rellenarDonde(page);
     await page.getByRole('button', { name: 'Siguiente' }).click();
     await expect(page.getByRole('heading', { name: 'Cuándo abre tu estudio' })).toBeVisible();
     await page.getByRole('button', { name: 'Siguiente' }).click();
-    await expect(page.getByRole('heading', { name: '¿Traes clientes de otro sitio?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '¿Traés clientes de otro sitio?' })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole('heading', { name: '¿Traes clientes de otro sitio?' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: '¿Traés clientes de otro sitio?' })).toBeVisible({ timeout: 30_000 });
     // «Más tarde» abajo, también.
     await page.getByRole('button', { name: 'Más tarde' }).last().click();
     await expect(page.getByRole('heading', { name: 'Que se vea tu estudio' })).toBeVisible();

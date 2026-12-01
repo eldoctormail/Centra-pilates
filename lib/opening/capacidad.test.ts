@@ -74,7 +74,7 @@ test('capacidad: solo sesiones no canceladas dentro de la ventana', () => {
   assert.equal(r.sesionesEnVentana, 1);
 });
 
-test('demanda y capacidad en la misma ventana; suscripciones no activas no cuentan', () => {
+test('demanda y capacidad en la misma ventana; suscripciones no activás no cuentan', () => {
   const r = analizarCapacidad(entrada({
     sesiones: Array.from({ length: 12 }, (_, i) => sesion(i * 3 + 1)),
     planes: [plan({ limiteSemanal: 2 })],

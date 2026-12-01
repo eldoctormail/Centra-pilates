@@ -78,14 +78,14 @@ test.describe('La instructora crea sus clases desde la app', () => {
 
   test('si choca con otra clase, lo explica y no sale de la pantalla', async ({ page }) => {
     const contador = await montar(page, {
-      crearResponde: { status: 409, body: { error: 'Ya tienes una clase a esa hora. Elige otro hueco.' } },
+      crearResponde: { status: 409, body: { error: 'Ya tenés una clase a esa hora. Elegí otro hueco.' } },
     });
     await page.goto(`/portal/${SLUG}/equipo/nueva-clase`);
 
     await rellenar(page, diaMas(2));
     await page.getByRole('button', { name: 'Crear clase', exact: true }).click();
 
-    await expect(page.getByRole('alert').filter({ hasText: 'Ya tienes una clase a esa hora' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('alert').filter({ hasText: 'Ya tenés una clase a esa hora' })).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(/Clase creada/)).toHaveCount(0);
     await expect(page).toHaveURL(/\/equipo\/nueva-clase/);
     expect(contador.crear).toBeGreaterThan(0);

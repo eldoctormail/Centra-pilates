@@ -92,7 +92,7 @@ for (const { ruta, titulo, guia } of PANTALLAS) {
   });
 }
 
-test('se abre también al pasar el ratón por encima', async ({ page }) => {
+test('se abre también al pasar el mouse por encima', async ({ page }) => {
   await montar(page, '/equipo');
   await page.getByRole('button', { name: 'Qué es Equipo' }).hover();
   await expect(page.locator('[data-slot="ayuda-pantalla"]')).toBeVisible();

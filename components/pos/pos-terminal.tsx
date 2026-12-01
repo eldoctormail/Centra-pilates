@@ -724,7 +724,7 @@ export function PosTerminal() {
                   disabled={!libreNombre.trim() || (parseFloat(libreImporte.replace(',', '.')) || 0) <= 0}
                   className="h-12 px-5 rounded-xl bg-brand text-brand-foreground text-[15px] font-bold disabled:opacity-40"
                 >
-                  Añadir
+                  Agregar
                 </button>
               </div>
             )}
@@ -854,7 +854,7 @@ export function PosTerminal() {
                   <ShoppingCart size={26} strokeWidth={1.5} className="text-muted-foreground" />
                 </div>
                 <p className="text-[15px] font-semibold text-foreground">Ticket vacío</p>
-                <p className="text-[13px] text-muted-foreground max-w-[220px]">Toca un artículo del catálogo para empezar.</p>
+                <p className="text-[13px] text-muted-foreground max-w-[220px]">Tocá un artículo del catálogo para empezar.</p>
               </div>
             ) : (
               <div className="py-2">
@@ -874,7 +874,7 @@ export function PosTerminal() {
                         <Minus size={15} />
                       </button>
                       <span className="w-8 text-center text-[15px] font-bold text-foreground tabular-nums">{l.cantidad}</span>
-                      <button onClick={() => cambiarCantidad(l.clave, 1)} aria-label={`Añadir una unidad de ${l.nombre}`}
+                      <button onClick={() => cambiarCantidad(l.clave, 1)} aria-label={`Agregar una unidad de ${l.nombre}`}
                         className="w-11 h-11 rounded-xl border border-border flex items-center justify-center text-foreground hover:bg-background active:scale-95 transition-all">
                         <Plus size={15} />
                       </button>
@@ -929,7 +929,7 @@ export function PosTerminal() {
                 <User size={15} className={cuotaSinFicha ? 'text-destructive' : bonoSinFicha ? 'text-warning' : 'text-muted-foreground'} />
                 <span className={cn('flex-1 text-[14px] truncate', cliente ? 'text-foreground font-medium' : cuotaSinFicha ? 'text-destructive font-medium' : bonoSinFicha ? 'text-warning font-medium' : 'text-muted-foreground')}>
                   {cliente ? `${cliente.nombre} ${cliente.apellidos ?? ''}`
-                    : cuotaSinFicha ? 'Una cuota necesita cliente: búscala arriba'
+                    : cuotaSinFicha ? 'Una cuota necesita cliente: buscala arriba'
                     : bonoSinFicha ? 'Sin ficha: el bono quedará por asignar' : 'Venta sin cliente'}
                 </span>
                 {cliente && (

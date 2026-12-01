@@ -84,7 +84,7 @@ const clave = (nombre: string) => nombre.toLocaleLowerCase('es');
  */
 export function motivoNombreNoValido(nombre: string, existentes: readonly string[], actual?: string): string | null {
   const n = normalizarNombre(nombre);
-  if (n.length === 0) return 'Escribe un nombre.';
+  if (n.length === 0) return 'Escribí un nombre.';
   if (n.length > MAX_NOMBRE_ETIQUETA) return `Máximo ${MAX_NOMBRE_ETIQUETA} caracteres.`;
   const k = clave(n);
   if (actual !== undefined && clave(actual) === k) return null;

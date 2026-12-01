@@ -120,7 +120,7 @@ test('solo VERI*FACTU: las funciones de trigger nuevas no se ejecutan desde el c
 const DECISIONES = readFileSync(join(DIR, '20260930180000_verifactu_decisiones_anteriores.sql'), 'utf8')
   .replace(/--[^\n]*/g, '');
 
-test('decisiones sobre las anteriores: RLS, sin cliente, sin borrar, solo añadir y solo antes de activar', () => {
+test('decisiones sobre las anteriores: RLS, sin cliente, sin borrar, solo agregar y solo antes de activar', () => {
   assert.match(DECISIONES, /alter table public\.verifactu_decisiones_anteriores enable row level security/);
   assert.match(DECISIONES, /revoke all on public\.verifactu_decisiones_anteriores from public, anon, authenticated/);
   assert.match(DECISIONES, /revoke update, delete, truncate on public\.verifactu_decisiones_anteriores from service_role/);

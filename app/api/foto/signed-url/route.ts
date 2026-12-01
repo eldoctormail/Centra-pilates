@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
   }
 
   if (!autorizado) {
-    return NextResponse.json({ error: 'No tienes permiso para esta foto' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para esta foto' }, { status: 403 });
   }
 
   // Generar URL firmada

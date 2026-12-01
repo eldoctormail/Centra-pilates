@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
   }
   // Por dónde salió el dinero: decide si se apunta en la caja, y puede no ser el del cobro.
   if (!esMetodoReembolsoManual(body.metodo)) {
-    return NextResponse.json({ error: 'Di cómo le has devuelto el dinero' }, { status: 400 });
+    return NextResponse.json({ error: 'Di cómo le devolviste el dinero' }, { status: 400 });
   }
 
   const admin = getSupabaseAdmin();

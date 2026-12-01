@@ -110,7 +110,7 @@ test('ningún texto del producto vuelve a prometer lo que no pasa', () => {
       }
     });
   }
-  assert.deepEqual(infracciones, [], 'Vuelve una frase falsa al producto. Cámbiala por lo que pasa de verdad (o, si allí es verdad, ponla en EXCEPCIONES con su motivo):');
+  assert.deepEqual(infracciones, [], 'Vuelve una frase falsa al producto. Cambiala por lo que pasa de verdad (o, si allí es verdad, ponela en EXCEPCIONES con su motivo):');
 });
 
 test('la lista se compara normalizada, cada excepción sigue haciendo falta y la web sigue fuera', () => {
@@ -120,7 +120,7 @@ test('la lista se compara normalizada, cada excepción sigue haciendo falta y la
     const texto = normalizar(readFileSync(join(raiz, f), 'utf8'));
     for (const frase of frases) {
       assert.ok(FRASES.includes(frase), `${f}: «${frase}» no está en la lista`);
-      assert.ok(texto.includes(frase), `${f} ya no dice «${frase}»: quita la excepción`);
+      assert.ok(texto.includes(frase), `${f} ya no dice «${frase}»: quitá la excepción`);
     }
   }
   // Lo compartido con el panel no es web, aunque /precios lo pinte también.

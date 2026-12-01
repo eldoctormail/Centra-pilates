@@ -80,7 +80,7 @@ export function BotonDevolverRecibo({
       res = await reembolsarRecibo(recibo.id);
     } catch {
       // `reembolsarRecibo` no lanza, pero este botón mueve dinero: si alguna vez lo hiciera, no se queda en «enviando» y se dice.
-      res = { error: 'No hemos podido confirmar la devolución. Mira el recibo antes de repetirla: puede haber salido.' };
+      res = { error: 'No hemos podido confirmar la devolución. Mirá el recibo antes de repetirla: puede haber salido.' };
     } finally {
       setEnviando(false);
       setAbierto(false);
@@ -119,7 +119,7 @@ export function BotonDevolverRecibo({
           `El dinero vuelve a la tarjeta con la que pagó (tarda unos días en aparecer en su banco) y el recibo `
           + `quedará marcado como devuelto. Esto no se puede deshacer desde Centra.`
           + (recibo.sesionesAlEntregar != null
-            ? ' Después te preguntaremos si quieres quitarle también las sesiones del bono.'
+            ? ' Después te preguntaremos si querés quitarle también las sesiones del bono.'
             : '')
         }
         textoConfirmar={enviando ? 'Devolviendo…' : 'Sí, devolver'}

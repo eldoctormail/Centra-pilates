@@ -79,7 +79,7 @@ test('al quitarla de la clase, dice qué pasa con su clase suelta según la pol�
   const pendiente = { estado: 'PENDIENTE', importe: 15, importeDevuelto: 0, suscripcionId: 'sus-suelta-r1' };
   const a = (recibo: typeof cobrado | null, bonoDevuelto: boolean, tardia: boolean) =>
     avisoClaseSueltaAlQuitar({ recibo, reservaId: 'r1', bonoDevuelto, tardia });
-  assert.match(a(cobrado, true, false)!, /^Recupera su clase suelta para otro día\. Si prefieres devolverle el dinero/);
+  assert.match(a(cobrado, true, false)!, /^Recupera su clase suelta para otro día\. Si preferís devolverle el dinero/);
   assert.match(a(pendiente, true, false)!, /Recupera su clase suelta para otro día, y sigue debiendo 15,00/);
   assert.equal(a(cobrado, false, true), 'Fuera de plazo: pierde la clase suelta');
   assert.match(a(pendiente, false, true)!, /pierde la clase suelta, y sigue debiendo 15,00/);
@@ -104,12 +104,12 @@ test('recibo y suscripción de una clase suelta se encuentran el uno al otro', (
 test('sin clase suelta que vender, el mostrador dice qué hacer: terminar el borrador antes que crear otra', () => {
   const borrador = plan({ id: 'b', nombre: 'Clase suelta', precio: 0, activo: false });
   assert.deepEqual(motivoSinClaseSuelta([borrador], 'tc-reformer', null),
-    { texto: 'Tu tarifa «Clase suelta» no tiene precio y está desactivada: ponle precio y actívala', aPaquetes: true });
-  assert.match(motivoSinClaseSuelta([plan({ id: 'b', nombre: 'Suelta', activo: false })], null, null).texto, /está desactivada: actívala$/);
-  assert.match(motivoSinClaseSuelta([plan({ id: 'b', nombre: 'Suelta', precio: 0 })], null, null).texto, /no tiene precio: pónselo$/);
+    { texto: 'Tu tarifa «Clase suelta» no tiene precio y está desactivada: ponele precio y activala', aPaquetes: true });
+  assert.match(motivoSinClaseSuelta([plan({ id: 'b', nombre: 'Suelta', activo: false })], null, null).texto, /está desactivada: activala$/);
+  assert.match(motivoSinClaseSuelta([plan({ id: 'b', nombre: 'Suelta', precio: 0 })], null, null).texto, /no tiene precio: ponéselo$/);
   assert.match(motivoSinClaseSuelta([plan({ id: 'mat', tiposClaseIds: ['tc-mat'] })], 'tc-reformer', null).texto, /no vale para este tipo de clase/);
-  assert.match(motivoSinClaseSuelta([], null, null).texto, /crea tu tarifa «Clase suelta»/);
-  assert.deepEqual(motivoSinClaseSuelta([], null, 0), { texto: 'Esta clase es gratuita: apúntala como cortesía.', aPaquetes: false });
+  assert.match(motivoSinClaseSuelta([], null, null).texto, /creá tu tarifa «Clase suelta»/);
+  assert.deepEqual(motivoSinClaseSuelta([], null, 0), { texto: 'Esta clase es gratuita: anotala como cortesía.', aPaquetes: false });
 });
 
 test('lo que se le dice a recepción cuando la clase suelta no queda vendida como se pidió', () => {

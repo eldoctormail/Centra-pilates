@@ -51,7 +51,7 @@ export function GraficaAltas({ socios, hoy, href }: { socios: readonly { fechaAl
         puntos={serie.map(m => ({ eje: ejeMes(m.clave), nombre: nombreMes(m.clave), valor: m.valor }))}
         formato={n => `${n} alta${n === 1 ? '' : 's'}`}
         enteros
-        vacio="Cada cliente que se dé de alta, en el mostrador o desde tu página, sumará aquí."
+        vacio="Cada cliente que se dé de alta, en el mostrador o desde tu página, sumará acá."
       />
       {/* La tira de Bonsai: cada día del mes, con su número encima si hubo altas. */}
       <p className="mt-4 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-foreground/55">Altas por día este mes</p>

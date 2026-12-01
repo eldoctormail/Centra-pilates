@@ -64,17 +64,17 @@ const GUIAS = [
 const FAQ = [
   {
     q: '¿Puedo montar Centra antes de abrir?',
-    a: 'Sí. Montas tus clases, tus salas, tus bonos y la app de tu estudio antes de la primera clase, y tu página de reservas puede aceptar reservas desde el día que la publiques.',
+    a: 'Sí. Montás tus clases, tus salas, tus bonos y la app de tu estudio antes de la primera clase, y tu página de reservas puede aceptar reservas desde el día que la publiques.',
   },
   {
     q: '¿Cuánto cuesta mientras empiezo?',
-    get a() { return `Nada: Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas al mes, sin tarjeta y sin permanencia. Si pasas de ahí, tienes ${GRATIS_MARGEN_DIAS} días de margen antes de pasar al plan de pago, de ${precio(precioFoundingPago())}/mes.`; },
+    get a() { return `Nada: Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas al mes, sin tarjeta y sin permanencia. Si pasás de ahí, tenés ${GRATIS_MARGEN_DIAS} días de margen antes de pasar al plan de pago, de ${precio(precioFoundingPago())}/mes.`; },
   },
   {
     q: '¿Puedo cobrar online desde el primer día?',
     a: ES
-      ? 'Sí, en cuanto conectas tu cuenta de Stripe: las alumnas pagan con tarjeta, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobras.'
-      : 'Sí, en cuanto conectas tu cuenta de Mercado Pago: las alumnas pagan desde la app, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobras.',
+      ? 'Sí, en cuanto conectás tu cuenta de Stripe: las alumnas pagan con tarjeta, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.'
+      : 'Sí, en cuanto conectás tu cuenta de Mercado Pago: las alumnas pagan desde la app, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.',
   },
   {
     q: '¿Centra me ayuda con los trámites de apertura?',
@@ -94,8 +94,8 @@ export default function AbrirUnEstudioPage() {
       <HeroSolucion
         miga="Abrir un estudio"
         busqueda="Software para abrir un estudio de Pilates o yoga"
-        titular={<>Abre tu estudio con las reservas listas desde el primer día.</>}
-        entrada={<>Antes de la primera clase ya tienes tu horario, tu página de reservas y la app con el nombre de tu estudio. Empiezas gratis y sin tarjeta, y solo pagas si el estudio crece.</>}
+        titular={<>Abrí tu estudio con las reservas listas desde el primer día.</>}
+        entrada={<>Antes de la primera clase ya tenés tu horario, tu página de reservas y la app con el nombre de tu estudio. Empezás gratis y sin tarjeta, y solo pagás si el estudio crece.</>}
         foto={{
           src: rutaFoto(foto, 'movil', 1170, 'webp'),
           srcAvif: rutaFoto(foto, 'movil', 1170, 'avif'),
@@ -115,23 +115,23 @@ export default function AbrirUnEstudioPage() {
         pregunta="¿Qué programa necesita un estudio que va a abrir?"
         datos={[
           { cifra: 'Gratis', texto: GRATIS_CON_LIMITES },
-          { cifra: '0 %', texto: 'Comisión de Centra sobre lo que cobras' },
+          { cifra: '0 %', texto: 'Comisión de Centra sobre lo que cobrás' },
           { cifra: '1 sesión', texto: 'Para tener tu horario, tus bonos y tu app listos' },
         ]}
       >
-        Uno que esté listo antes que el local: un horario que tus alumnas puedan reservar desde el móvil, bonos y
+        Uno que esté listo antes que el local: un horario que tus alumnas puedan reservar desde el celular, bonos y
         cuotas que se cobren solos y una app con el nombre de tu estudio. Centra lo monta en tu primera sesión, es
-        gratis mientras el estudio es pequeño y crece contigo cuando ya no lo es.
+        gratis mientras el estudio es pequeño y crece con vos cuando ya no lo es.
       </ResumenSolucion>
 
       <Situaciones
-        titulo="Las semanas en que abres"
+        titulo="Las semanas en que abrís"
         items={[
-          { hora: 'Antes de abrir', titulo: 'Publicas tu horario', texto: 'Creas tus clases, tus salas y tus bonos, y compartes el enlace de tu página de reservas en Instagram o en WhatsApp.' },
-          { hora: 'La semana de apertura', titulo: 'Las primeras reservas llegan solas', texto: 'Tus primeras alumnas reservan desde el móvil y, si una clase se llena, entran en la lista de espera.' },
+          { hora: 'Antes de abrir', titulo: 'Publicás tu horario', texto: 'Creas tus clases, tus salas y tus bonos, y compartís el enlace de tu página de reservas en Instagram o en WhatsApp.' },
+          { hora: 'La semana de apertura', titulo: 'Las primeras reservas llegan solas', texto: 'Tus primeras alumnas reservan desde el celular y, si una clase se llena, entran en la lista de espera.' },
           ES
-            ? { hora: 'El primer mes', titulo: 'Los bonos y las cuotas se cobran solos', texto: <>Con la tarjeta guardada y, si un cobro falla, se reintenta; por domiciliación, con la remesa SEPA que presentas en tu banco. Tú das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros recurrentes</Link>.</> }
-            : { hora: 'El primer mes', titulo: 'Los bonos y las cuotas se pagan desde la app', texto: <>Cuando toca renovar, a la alumna le llega el aviso y paga con Mercado Pago. Tú das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros</Link>.</> },
+            ? { hora: 'El primer mes', titulo: 'Los bonos y las cuotas se cobran solos', texto: <>Con la tarjeta guardada y, si un cobro falla, se reintenta; por domiciliación, con la remesa SEPA que presentás en tu banco. Vos das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros recurrentes</Link>.</> }
+            : { hora: 'El primer mes', titulo: 'Los bonos y las cuotas se pagan desde la app', texto: <>Cuando toca renovar, a la alumna le llega el aviso y paga con Mercado Pago. Vos das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros</Link>.</> },
         ]}
       />
 
@@ -140,19 +140,19 @@ export default function AbrirUnEstudioPage() {
         titulo="Tu horario, listo en tu primera sesión"
         pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos alumnas en lista de espera.', contenido: <AgendaDia /> }}
         puntos={[
-          'Clases semanales que programas una vez',
+          'Clases semanales que programás una vez',
           'Aforo por sala y lista de espera automática',
           'Reglas de reserva y cancelación para cada tipo de clase',
         ]}
         enlace={{ href: '/funcionalidades/reservas-online', texto: 'Reservas online' }}
       >
-        <p>Pones tus tipos de clase, tus salas y tus horas, y la semana se repite sola. Tu página de reservas enseña las plazas libres de cada clase en cuanto la publicas.</p>
+        <p>Ponés tus tipos de clase, tus salas y tus horas, y la semana se repite sola. Tu página de reservas enseña las plazas libres de cada clase en cuanto la publicás.</p>
       </FilaProducto>
 
       <FilaProducto
         invertida
         eyebrow="Tu app"
-        titulo="Tu estudio, en el móvil de tus primeras alumnas"
+        titulo="Tu estudio, en el celular de tus primeras alumnas"
         pieza={{ descripcion: 'La app de una alumna con la marca de su estudio, en un iPhone: su próxima clase, accesos a reservar y a su plan y su progreso de la semana.', contenido: <AppAlumna />, movil: true }}
         puntos={[
           'Con tu nombre, tu icono y tus colores',
@@ -161,7 +161,7 @@ export default function AbrirUnEstudioPage() {
         ]}
         enlace={{ href: '/funcionalidades/app-para-alumnas', texto: 'La app de tus alumnas' }}
       >
-        <p>Tus alumnas la añaden a la pantalla de inicio desde el navegador. Desde ahí reservan, cancelan, compran su bono y ven sus próximas clases.</p>
+        <p>Tus alumnas la agregan a la pantalla de inicio desde el navegador. Desde ahí reservan, cancelan, compran su bono y ven sus próximas clases.</p>
       </FilaProducto>
 
       <FilaProducto
@@ -171,13 +171,13 @@ export default function AbrirUnEstudioPage() {
         puntos={[
           'Clase suelta, bono y cuota mensual a la vez',
           ES ? 'Tarjeta guardada o remesa SEPA para tu banco' : 'Mercado Pago online, y efectivo, posnet o transferencia en el mostrador',
-          'Sin comisión de Centra sobre lo que cobras',
+          'Sin comisión de Centra sobre lo que cobrás',
         ]}
         enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Bonos y cuotas' }}
       >
         <p>{ES
-          ? 'Conectas tu cuenta de Stripe y el dinero entra en tu cuenta. Los bonos se descuentan solos al reservar y las cuotas se cobran cada mes.'
-          : 'Conectas tu cuenta de Mercado Pago y el dinero entra en tu cuenta. Los bonos se descuentan solos al reservar y las cuotas se renuevan cada mes desde la app.'}</p>
+          ? 'Conectás tu cuenta de Stripe y el dinero entra en tu cuenta. Los bonos se descuentan solos al reservar y las cuotas se cobran cada mes.'
+          : 'Conectás tu cuenta de Mercado Pago y el dinero entra en tu cuenta. Los bonos se descuentan solos al reservar y las cuotas se renuevan cada mes desde la app.'}</p>
       </FilaProducto>
 
       <section className="sol-zona">
@@ -198,13 +198,13 @@ export default function AbrirUnEstudioPage() {
         </div>
       </section>
 
-      <PlanesSolucion titulo="Lo que cuesta mientras empiezas" />
+      <PlanesSolucion titulo="Lo que cuesta mientras empezás" />
 
       <FaqSolucion titulo="Preguntas antes de abrir" items={FAQ} />
 
       <CierreSolucion
-        titulo="Monta tu estudio antes de abrirlo."
-        texto="Tu horario, tus bonos y tu app, listos en tu primera sesión. Empieza gratis, sin tarjeta y sin permanencia."
+        titulo="Montá tu estudio antes de abrirlo."
+        texto="Tu horario, tus bonos y tu app, listos en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />
     </SolucionShell>
   );

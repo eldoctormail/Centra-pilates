@@ -4,23 +4,23 @@ export default function Contenido() {
   return (
     <>
       <p>
-        Centra emite tus facturas: cada cobro que se completa (salvo en efectivo, donde la haces si te la piden)
-        genera su factura con número correlativo, sin que tengas que crearlas una a una. La encuentras en Cobros
+        Centra emite tus facturas: cada cobro que se completa (salvo en efectivo, donde la hacés si te la piden)
+        genera su factura con número correlativo, sin que tengas que crearlas una a una. La encontrás en Cobros
         &gt; Facturas, con opción de descargarla en PDF. Lo único que hace falta es tu NIF, en Configuración &gt; Cobros y
         facturas, en «Datos fiscales e IVA»: sin él no sale ninguna.
       </p>
       <p>
-        Veri*Factu va aparte y está desactivado de entrada: es lo que añade a cada factura su huella y su QR y envía su
+        Veri*Factu va aparte y está desactivado de entrada: es lo que agrega a cada factura su huella y su QR y envía su
         registro a la AEAT. Con el calendario publicado hoy, el reglamento de sistemas de facturación obliga desde el 1
-        de enero de 2027 a las sociedades y desde el 1 de julio de 2027 al resto: confírmalo con tu asesoría. Para
-        activarlo, tu envío a la AEAT tiene que estar activo: lo autorizas en la propia AEAT y Centra lo comprueba y lo
-        activa. En «Facturación» ves en qué punto está. Si retiras tu autorización o caduca, tus facturas siguen
+        de enero de 2027 a las sociedades y desde el 1 de julio de 2027 al resto: confirmalo con tu asesoría. Para
+        activarlo, tu envío a la AEAT tiene que estar activo: lo autorizás en la propia AEAT y Centra lo comprueba y lo
+        activa. En «Facturación» ves en qué punto está. Si retirás tu autorización o caduca, tus facturas siguen
         saliendo, sin envío, hasta que la renueves.
       </p>
       <p>
-        Puedes desactivar Veri*Factu cuando quieras, y lo ya enviado se queda como está. Pero la norma obliga a quien
+        Podés desactivar Veri*Factu cuando quieras, y lo ya enviado se queda como está. Pero la norma obliga a quien
         ya factura con Veri*Factu a seguir así hasta el 31 de diciembre de ese año: hasta entonces, tus facturas
-        tendrán que salir por otro sistema Veri*Factu. Háblalo antes con tu asesoría.
+        tendrán que salir por otro sistema Veri*Factu. Hablalo antes con tu asesoría.
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Veri*Factu</h2>
@@ -35,7 +35,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Datos fiscales</h2>
       <p>
         Los datos que aparecen en tus facturas (nombre fiscal, NIF, dirección) salen de lo que tengas configurado en
-        Configuración &gt; Cobros y facturas, en «Datos fiscales e IVA» — revísalos antes de tu primer cobro real.
+        Configuración &gt; Cobros y facturas, en «Datos fiscales e IVA» — revisalos antes de tu primer cobro real.
       </p>
 
       <AyudaResultado>

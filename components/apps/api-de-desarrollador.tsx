@@ -91,7 +91,7 @@ function FilaEndpoint({ e }: { e: EndpointApi }) {
         <div className="space-y-2.5 border-t border-border bg-muted/30 px-4 py-3.5">
           <p className="text-[13px] text-muted-foreground">
             {e.scope
-              ? <>Pide el permiso <code className="rounded bg-muted px-1 py-0.5">{e.scope}</code>: {DESCRIPCION_SCOPE[e.scope as ScopeOAuth] ?? 'ver el catálogo de permisos'}.</>
+              ? <>Pedí el permiso <code className="rounded bg-muted px-1 py-0.5">{e.scope}</code>: {DESCRIPCION_SCOPE[e.scope as ScopeOAuth] ?? 'ver el catálogo de permisos'}.</>
               : 'Basta con tener una clave válida.'}
           </p>
           <div className="relative">
@@ -122,7 +122,7 @@ export function ApiDeDesarrollador() {
         <h2 id="acceso-api" className="text-[18px] font-semibold tracking-[-0.01em] text-foreground">Tu acceso</h2>
         <p className="mt-1 max-w-2xl text-[14px] leading-[1.55] text-muted-foreground text-pretty">
           Con la API tu programa de contabilidad, tu web u otra herramienta lee (y en algunos casos crea) datos de tu estudio por su cuenta.
-          Cada clave tiene sus permisos y puedes quitarla cuando quieras.
+          Cada clave tiene sus permisos y podés quitarla cuando quieras.
         </p>
         <dl className="mt-4 grid gap-x-6 gap-y-3 text-[13.5px] sm:grid-cols-[9rem_1fr]">
           <dt className="font-semibold text-foreground">Dirección base</dt>
@@ -142,7 +142,7 @@ export function ApiDeDesarrollador() {
             Descargar la especificación (OpenAPI) <ExternalLink size={12} aria-hidden />
           </a>
           <Link href="/apps/integraciones?pestana=zapier" className="font-semibold underline-offset-2 hover:underline" style={{ color: 'var(--t-text-link)' }}>
-            ¿Usas Zapier? Se conecta desde su ficha
+            ¿Usás Zapier? Se conecta desde su ficha
           </Link>
         </div>
       </section>
@@ -153,7 +153,7 @@ export function ApiDeDesarrollador() {
           ? <ClavesDePropietaria showToast={toast.show} />
           : (
             <p className="rounded-[22px] border border-dashed border-border bg-card px-5 py-5 text-[13.5px] text-muted-foreground" data-testid="claves-solo-propietaria">
-              Crear y quitar claves es cosa de la propietaria. Tú puedes ver aquí cómo se usa cada endpoint.
+              Crear y quitar claves es cosa de la propietaria. Vos podés ver acá cómo se usa cada endpoint.
             </p>
           )}
       </section>
@@ -180,7 +180,7 @@ export function ApiDeDesarrollador() {
         </div>
 
         {grupos.length === 0 && (
-          <p className="rounded-[22px] border border-dashed border-border bg-card px-4 py-10 text-center text-[14px] text-muted-foreground">Ningún endpoint coincide. Prueba con «clientes», «reservas» o «facturas».</p>
+          <p className="rounded-[22px] border border-dashed border-border bg-card px-4 py-10 text-center text-[14px] text-muted-foreground">Ningún endpoint coincide. Probá con «clientes», «reservas» o «facturas».</p>
         )}
         <div className="space-y-5" data-testid="lista-endpoints">
           {grupos.map(({ g, items }) => (

@@ -122,7 +122,7 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
       >
         {marcada && (
           <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-foreground px-2 py-0.5 text-[11px] font-semibold text-background">
-            <Check size={11} aria-hidden /> Para ti
+            <Check size={11} aria-hidden /> Para vos
           </span>
         )}
         {contenido}
@@ -133,7 +133,7 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
         <Baldosa tono="azul" Icono={Repeat} />
         <h3 className="mt-1 text-[16px] font-semibold leading-[21px] text-foreground">Desde otro programa</h3>
         <p className="text-[13.5px] leading-5 text-muted-foreground">
-          Elige el tuyo y te decimos qué archivo sacar. Reconocemos las columnas de {listaReconocidos()}.
+          Elegí el tuyo y te decimos qué archivo sacar. Reconocemos las columnas de {listaReconocidos()}.
         </p>
         <div className="mt-auto grid gap-2 pt-1.5">
           <label htmlFor={`${id}-programa`} className="text-[13px] font-semibold text-foreground">Tu programa</label>
@@ -152,7 +152,7 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
         <Baldosa tono="indigo" Icono={Wand2} />
         <h3 className="mt-1 text-[16px] font-semibold leading-[21px] text-foreground">Migración Mágica</h3>
         <p className="text-[13.5px] leading-5 text-muted-foreground">
-          Sube lo que tengas, en CSV o Excel. Te enseñamos el plan con ejemplos antes de importar nada, y se puede deshacer.
+          Subí lo que tengas, en CSV o Excel. Te enseñamos el plan con ejemplos antes de importar nada, y se puede deshacer.
         </p>
         <div className="flex flex-wrap gap-1">
           {['Clientes', 'Bonos y cuotas', 'Clases', 'Reservas', 'Pagos', 'Recuperaciones'].map(c => (
@@ -170,7 +170,7 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
       <Baldosa tono="verde" Icono={FileSpreadsheet} />
       <h3 className="mt-1 text-[16px] font-semibold leading-[21px] text-foreground">Con nuestra plantilla</h3>
       <p className="text-[13.5px] leading-5 text-muted-foreground">
-        Descarga la plantilla, rellénala y súbela. Si una fila no vale, te decimos cuál y por qué.
+        Descargá la plantilla, rellenala y subila. Si una fila no vale, te decimos cuál y por qué.
       </p>
       <div className="mt-auto grid gap-2 pt-1.5">
         <div className="grid gap-1.5">
@@ -199,8 +199,8 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
           <CabeceraPaso
             key={sub}
             etiqueta={`Traer tus clientes · ${sub + 1} de 2`}
-            titulo={sub === 0 ? '¿Con qué lo llevas ahora?' : '¿Cómo las traes?'}
-            sub={sub === 0 ? 'Si empiezas de cero, elige «Empiezo de cero». Podrás importar cuando quieras desde Clientes.' : 'Elige la forma que te venga mejor. Tu programa anterior puede seguir funcionando mientras tanto.'}
+            titulo={sub === 0 ? '¿Con qué lo llevás ahora?' : '¿Cómo las traés?'}
+            sub={sub === 0 ? 'Si empezás de cero, elegí «Empiezo de cero». Podrás importar cuando quieras desde Clientes.' : 'Elegí la forma que te venga mejor. Tu programa anterior puede seguir funcionando mientras tanto.'}
             masTarde={{ onClick: () => void seguirIgual(onListo), disabled: ocupado }}
             tituloRef={titulo}
           />
@@ -210,8 +210,8 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
           <LineaDePasos actual={4} />
           <CabeceraPaso
             etiqueta="Paso 4 de 5 · opcional · unos 3 minutos"
-            titulo="¿Traes clientes de otro sitio?"
-            sub="Si empiezas de cero, salta este paso. Podrás importar cuando quieras desde Clientes."
+            titulo="¿Traés clientes de otro sitio?"
+            sub="Si empezás de cero, salta este paso. Podrás importar cuando quieras desde Clientes."
             masTarde={{ onClick: () => void seguirIgual(onListo), disabled: ocupado }}
             tituloRef={titulo}
           />
@@ -219,7 +219,7 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
       )}
 
       <fieldset hidden={foco && sub === 1} className="mt-6 min-w-0">
-        <legend id={`${id}-origen`} className={CLASE_ETIQUETA}>¿Con qué lo llevas ahora?</legend>
+        <legend id={`${id}-origen`} className={CLASE_ETIQUETA}>¿Con qué lo llevás ahora?</legend>
         <div role="radiogroup" aria-labelledby={`${id}-origen`} className="mt-2 flex flex-wrap gap-2">
           {ORIGENES.map(o => (
             <button
@@ -244,7 +244,7 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
         <div role="status" className="mt-6 flex gap-2.5 rounded-2xl border border-success/30 bg-success/10 px-4 py-3.5">
           <Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden />
           <p className="text-[14px] leading-[21px] text-foreground">
-            Empiezas de cero. Tus clientes se darán de alta solas al reservar con tu enlace; si un día quieres traer una lista, está en Clientes › Importar.
+            Empezás de cero. Tus clientes se darán de alta solas al reservar con tu enlace; si un día querés traer una lista, está en Clientes › Importar.
           </p>
         </div>
       ) : (

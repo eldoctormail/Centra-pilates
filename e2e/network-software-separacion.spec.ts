@@ -48,7 +48,7 @@ function sesionOk(email: string, id = 'auth-e2e-usuario') {
 // borran, y vuelven a correr solos en cuanto el interruptor pase a `false`.
 const MOTIVO_ACCESO_CERRADO =
   'Login de Centra Network en mantenimiento desde el 29-sep-2026 (decisión del fundador): '
-  + '/network/acceso enseña el aviso y no el formulario. Vuelve a correr cuando '
+  + '/network/acceso enseña el aviso y no el formulario. Volvé a correr cuando '
   + 'ACCESO_NETWORK_EN_MANTENIMIENTO (lib/network/mantenimiento.ts) sea false.';
 
 async function mockLoginOk(page: Page, email: string) {
@@ -174,7 +174,7 @@ test.describe('Login y alta de Network en mantenimiento (29-sep-2026)', () => {
 
     await expect(page.getByRole('heading', { name: 'Estamos en mantenimiento' })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('El acceso a Centra Network está temporalmente cerrado.')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'inicia sesión aquí' })).toHaveAttribute('href', '/login');
+    await expect(page.getByRole('link', { name: 'inicia sesión acá' })).toHaveAttribute('href', '/login');
     await expect(page.locator('input[type="password"]')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Continuar con Google/ })).toHaveCount(0);
   });
@@ -217,7 +217,7 @@ test.describe('/clave-nueva manda a donde la cuenta pertenece de verdad, no siem
 
     await page.goto(`/clave-nueva#${fragmentoDeRecuperacion(tokenDeSesion('auth-e2e-usuario'))}`);
     await page.getByPlaceholder('Contraseña nueva').fill('unaClaveLarga1');
-    await page.getByPlaceholder('Repite la contraseña').fill('unaClaveLarga1');
+    await page.getByPlaceholder('Repetí la contraseña').fill('unaClaveLarga1');
     await page.getByRole('button', { name: 'Guardar contraseña' }).click({ timeout: 30_000 });
 
     await page.waitForURL(/\/network\/inicio/, { timeout: 30_000, waitUntil: 'commit' });

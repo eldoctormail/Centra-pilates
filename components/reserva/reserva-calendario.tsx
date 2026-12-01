@@ -997,7 +997,7 @@ export function ReservaCalendario({
         error ? (
           <RejillaGridError t={t} titulo={error.titulo} onReintentar={error.onReintentar} />
         ) : siete.every(d => (slotsPorDiaGrid.get(localDayKey(d)) ?? []).length === 0) ? (
-          <RejillaGridVacio t={t} titulo={vistaInicial === 'hoy' ? 'Sin clases hoy' : 'Sin clases esta semana'} cuerpo="Vuelve a mirar en unos días." />
+          <RejillaGridVacio t={t} titulo={vistaInicial === 'hoy' ? 'Sin clases hoy' : 'Sin clases esta semana'} cuerpo="Volvé a mirar en unos días." />
         ) : (
           <div style={{ overflowX: 'auto' }}>
             {/* Con `vistaInicial='hoy'` la rejilla es de UNA columna: repetir 7
@@ -1082,7 +1082,7 @@ export function ReservaCalendario({
               </div>
             ) : totalDia === 0 ? (
               <div style={{ borderRadius: radius.card, background: t.surface, border: `1px solid ${t.line}` }}>
-                <EstadoVacio t={t} titulo="Sin clases este día" cuerpo="Prueba otro día de la semana" />
+                <EstadoVacio t={t} titulo="Sin clases este día" cuerpo="Probá otro día de la semana" />
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1129,7 +1129,7 @@ export function ReservaCalendario({
           {error ? (
             <EstadoErrorRed t={t} titulo={error.titulo} onReintentar={error.onReintentar} />
           ) : slotsDia.length === 0 ? (
-            <EstadoVacio t={t} titulo="Sin clases este día" cuerpo="Prueba otro día de la semana" />
+            <EstadoVacio t={t} titulo="Sin clases este día" cuerpo="Probá otro día de la semana" />
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {slotsDia.map(slot => (
@@ -1201,7 +1201,7 @@ export function ReservaCalendario({
             try {
               r = await onAceptarOferta(openSlot.miReservaId);
             } catch {
-              setErrorReserva('No hemos podido conectar. Inténtalo de nuevo.');
+              setErrorReserva('No hemos podido conectar. Intentalo de nuevo.');
               return;
             } finally {
               setEnviando(false);
@@ -1241,7 +1241,7 @@ export function ReservaCalendario({
             try {
               r = await posible;
             } catch {
-              setErrorReserva('No hemos podido conectar. Inténtalo de nuevo.');
+              setErrorReserva('No hemos podido conectar. Intentalo de nuevo.');
               return;
             } finally {
               setEnviando(false);
@@ -1260,7 +1260,7 @@ export function ReservaCalendario({
             try {
               r = await onCancelar(openSlot.miReservaId);
             } catch {
-              setErrorReserva('No hemos podido conectar. Inténtalo de nuevo.');
+              setErrorReserva('No hemos podido conectar. Intentalo de nuevo.');
               return;
             } finally {
               setEnviando(false);
@@ -1394,7 +1394,7 @@ function SlotRowImpl({ t, slot, onOpen }: { t: ModoTokens; slot: ReservaSlot; on
       onClick={onOpen}
       className="reserva-slot-row"
       aria-label={`${slot.claseNombre} a las ${fmtHora(slot.inicio)}${slot.instructorNombre ? `, con ${slot.instructorNombre}` : ''}, ${
-        slot.miEstado === 'CONFIRMADA' ? 'ya la tienes reservada'
+        slot.miEstado === 'CONFIRMADA' ? 'ya la tenés reservada'
         : slot.miEstado === 'LISTA_ESPERA' ? 'estás en lista de espera'
         : lleno ? 'completa' : `${libres} lugares`}`}
       style={{
@@ -1533,7 +1533,7 @@ function TarjetaClaseImpl({ t, slot, onOpen, ocultarPrecio, origenTentare = '' }
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }}
       className="reserva-slot-row"
       aria-label={`${slot.claseNombre} a las ${fmtHora(slot.inicio)}${slot.instructorNombre ? `, con ${slot.instructorNombre}` : ''}, ${
-        slot.miEstado === 'CONFIRMADA' ? 'ya la tienes reservada'
+        slot.miEstado === 'CONFIRMADA' ? 'ya la tenés reservada'
         : slot.miEstado === 'LISTA_ESPERA' ? 'estás en lista de espera'
         : lleno ? 'completa' : `${libres} lugares`}`}
       style={{
@@ -1706,7 +1706,7 @@ function BookingSheet({
   const label = tieneReserva
     ? (enEspera ? 'Salir de la lista de espera' : 'Cancelar reserva')
     : lleno
-      ? 'Apuntarme a la lista de espera'
+      ? 'Anotarme a la lista de espera'
       // "por", nunca un interpunto pegado al importe: "· 1 €" se lee como un
       // signo raro delante del precio (mismo criterio que el CTA de pago).
       // ⚠️ Auditoría de conversión (2026-08-31): `!= null` trataba un
@@ -1840,7 +1840,7 @@ function BookingSheet({
       {resultado === 'CONFIRMADA' && <Banner t={t} tipo="ok" texto="¡Reserva confirmada! Te esperamos en clase." />}
       {resultado === 'LISTA_ESPERA' && <Banner t={t} tipo="warn" texto="Estás en lista de espera. Te avisaremos si se libera un lugar." />}
       {resultado === 'CANCELADA' && <Banner t={t} tipo="warn" texto="Reserva cancelada." />}
-      {!resultado && yaReservada && <Banner t={t} tipo="ok" texto="Ya tienes esta clase reservada." />}
+      {!resultado && yaReservada && <Banner t={t} tipo="ok" texto="Ya tenés esta clase reservada." />}
       {!resultado && enEspera && !hayOferta && <Banner t={t} tipo="warn" texto="Estás en lista de espera para esta clase." />}
       {!resultado && aunNoAbre && <Banner t={t} tipo="warn" texto={`La reserva de esta clase se abre ${cuandoSeAbre(new Date(aunNoAbre), new Date())}.`} />}
       {avisoRequisitoCompra && !tieneReserva && (
@@ -2013,7 +2013,7 @@ function BookingSheet({
         {!resultado && hayOferta && (
           <div style={{ padding: '13px 15px', borderRadius: radioBloque, background: semantic.warning.soft }}>
             <p style={{ margin: '0 0 10px', fontSize: 13, fontWeight: 700, color: t.ink, lineHeight: 1.4 }}>
-              ¡Se ha liberado un lugar! Tienes hasta {fmtHoraOferta(slot.miOfertaExpiraEn!)} para aceptarlo.
+              ¡Se ha liberado un lugar! Tenés hasta {fmtHoraOferta(slot.miOfertaExpiraEn!)} para aceptarlo.
             </p>
             <button
               type="button"
@@ -2132,7 +2132,7 @@ function BookingSheet({
           <div>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginBottom: 6 }}>
               <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: t.ink }}>
-                Elige tu sitio <span style={{ color: t.muted, fontWeight: 600 }}>(opcional)</span>
+                Elegí tu sitio <span style={{ color: t.muted, fontWeight: 600 }}>(opcional)</span>
               </p>
               <button
                 type="button"
@@ -2294,7 +2294,7 @@ function EstadoErrorRed({ t, titulo = 'No hemos podido cargar el horario', onRei
       </div>
       <p style={{ fontFamily: serif, fontSize: 21, marginTop: 16, color: t.ink }}>{titulo}</p>
       <p style={{ fontSize: 13, color: t.muted, marginTop: 6, maxWidth: 300, marginInline: 'auto' }}>
-        Parece un problema de conexión. Inténtalo de nuevo en unos segundos.
+        Parece un problema de conexión. Intentalo de nuevo en unos segundos.
       </p>
       <button type="button" onClick={onReintentar} style={{
         marginTop: 18, height: 42, padding: '0 20px', borderRadius: 999, cursor: 'pointer', border: 'none',
@@ -2343,7 +2343,7 @@ function RejillaGridError({ t, titulo = 'No hemos podido cargar el horario', onR
       </div>
       <p style={{ fontSize: 17, fontWeight: 700, marginTop: 16, color: n.ink }}>{titulo}</p>
       <p style={{ fontSize: 13, color: n.mut, marginTop: 6, maxWidth: 300, marginInline: 'auto' }}>
-        Parece un problema de conexión. Inténtalo de nuevo en unos segundos.
+        Parece un problema de conexión. Intentalo de nuevo en unos segundos.
       </p>
       <button type="button" onClick={onReintentar} style={{
         marginTop: 18, height: 42, padding: '0 20px', borderRadius: 999, cursor: 'pointer', border: 'none',

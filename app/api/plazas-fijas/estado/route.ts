@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol) || !puedeGestionarCalendario(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para cambiar clases fijas' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para cambiar clases fijas' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { plazaId?: unknown; estado?: unknown; pausa?: unknown } | null;

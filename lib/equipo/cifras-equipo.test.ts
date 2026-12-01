@@ -30,7 +30,7 @@ test('quien más clases da, y cuántas más empatan con ella', () => {
   );
 });
 
-test('sin tarifa con horas: solo quien tiene horas este mes, está activa y no eres tú', () => {
+test('sin tarifa con horas: solo quien tiene horas este mes, está activa y no sos vos', () => {
   assert.equal(sinTarifaConHoras([
     miembro({ id: 'con-tarifa', horasMes: 10, costeMes: 200 }),
     miembro({ id: 'sin-tarifa', horasMes: 6, costeMes: null }),

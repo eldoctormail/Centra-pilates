@@ -68,7 +68,7 @@ async function montar(page: Page) {
   await page.route('**/api/public/session', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ socioId: SOCIO_ID, nombre: 'Marta E2E', email: 'socia-citas@test.com' }) }));
 }
 
-test('en móvil: elegir servicio, instructora y hueco reserva la cita de verdad', async ({ page }) => {
+test('en el celular: elegir servicio, instructora y hueco reserva la cita de verdad', async ({ page }) => {
   const peticiones: Record<string, unknown>[] = [];
   await montar(page);
   await page.route('**/api/public/citas**', async route => {
@@ -106,7 +106,7 @@ test('en móvil: elegir servicio, instructora y hueco reserva la cita de verdad'
   expect(peticiones[0]).toMatchObject({ accion: 'crear', studioId: S, servicioId: 'serv-1', instructorId: 'ins-1', inicioISO: HUECO_INICIO });
 });
 
-test('en móvil: un hueco que ya no está disponible se rechaza con el motivo real, no un error genérico', async ({ page }) => {
+test('en el celular: un hueco que ya no está disponible se rechaza con el motivo real, no un error genérico', async ({ page }) => {
   await montar(page);
   await page.route('**/api/public/citas**', async route => {
     const req = route.request();

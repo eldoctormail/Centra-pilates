@@ -121,7 +121,7 @@ export const ESTADOS = {
   mareado: { etiqueta: 'Mareado', col: '#F472B6', tint: 0.7, ojo: 'spiral', insignia: null },
   pensando: { etiqueta: 'Pensando', col: '#8B5CF6', tint: 0.72, ojo: 'pill', insignia: 'dots', mira: [0.55, 0.55] },
   buscando: { etiqueta: 'Buscando', col: '#6366F1', tint: 0.72, ojo: 'pill', insignia: 'dots', escanea: true },
-  esperaTuOk: { etiqueta: 'Espera tu visto bueno', col: '#F5A524', tint: 0.78, ojo: 'wide', insignia: 'bang', bota: true },
+  esperaTuOk: { etiqueta: 'Esperá tu visto bueno', col: '#F5A524', tint: 0.78, ojo: 'wide', insignia: 'bang', bota: true },
   pregunta: { etiqueta: 'Tiene una pregunta', col: '#22D3EE', tint: 0.75, ojo: 'pill', insignia: 'q', ladea: 0.17 },
   agobiado: { etiqueta: 'Agobiado', col: '#FB923C', tint: 0.72, ojo: 'tired', insignia: 'dot', suda: true },
   dormido: { etiqueta: 'Dormido', col: '#94A3B8', tint: 0.32, ojo: 'closed', insignia: null, respira: true, zz: true },

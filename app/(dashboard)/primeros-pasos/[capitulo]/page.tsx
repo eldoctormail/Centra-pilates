@@ -112,7 +112,7 @@ export default function CapituloPage({ params }: { params: Promise<{ capitulo: s
         <div className="rounded-2xl border border-border bg-card overflow-hidden">
           <div className="px-5 py-3.5 border-b border-border">
             <p className="text-[13px] font-semibold text-foreground">
-              {item.hechos === item.total ? 'Lo tienes hecho' : 'Lo que te falta de este capítulo'}
+              {item.hechos === item.total ? 'Lo tenés hecho' : 'Lo que te falta de este capítulo'}
             </p>
             <p className="text-[12px] text-muted-foreground mt-0.5">{item.hechos} de {item.total}</p>
           </div>

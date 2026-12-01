@@ -54,5 +54,5 @@ test('el «—» del explicador dice el mismo mínimo de clases que el mapa', ()
 
 test('sin vocabulario de costes ni órdenes: el mapa no mide beneficio ni decide por ella', () => {
   const texto = Object.values(EXPLICADORES).flatMap(e => [...e.pasos.flatMap(p => [p.titulo, ...p.lineas]), ...e.recetas]).join(' ');
-  assert.doesNotMatch(texto, /rentab|rinde|beneficio|ciérrala|cerrarías|más oscur/i);
+  assert.doesNotMatch(texto, /rentab|rinde|beneficio|cerrala|cerrarías|más oscur/i);
 });

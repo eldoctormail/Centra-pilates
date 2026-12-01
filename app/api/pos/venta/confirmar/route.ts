@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
       // (Bizum admite también tarjeta, #1744). `null` deja el de creación.
       p_metodo_pago: estadoProveedor.metodoReal ?? null,
     });
-    if (error) return errorInterno('pos:confirmar', error, 'El cobro salió bien pero no hemos podido cerrarlo. Avísanos antes de volver a cobrar.');
+    if (error) return errorInterno('pos:confirmar', error, 'El cobro salió bien pero no hemos podido cerrarlo. Avisanos antes de volver a cobrar.');
 
     const fila = Array.isArray(conf) ? conf[0] : conf;
     // Solo quien gana el compare-and-set entrega. Si `aplicado` es false, el

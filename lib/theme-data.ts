@@ -112,7 +112,7 @@ export const getThemeBorrador = cache(async (studioId: string): Promise<ThemeCon
 const INTENTOS_ESCRITURA = 3;
 
 export const MENSAJE_CONFLICTO_THEME =
-  'La marca acaba de cambiar desde otra pestaña. Recarga la página y vuelve a intentarlo.';
+  'La marca acaba de cambiar desde otra pestaña. Recargá la página y volvé a intentarlo.';
 
 /** Otra escritura ganó todos los intentos. Quien llama responde 409. */
 export class ConflictoTheme extends Error {

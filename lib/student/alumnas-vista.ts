@@ -43,7 +43,7 @@ export function resumenAsistencia(pasadas: ReadonlyArray<{ estado: string }>): R
 export function textoAsistencia(r: ResumenAsistencia): string | null {
   const marcadas = r.vino + r.noVino;
   if (marcadas === 0) return null;
-  return `Vino a ${r.vino} de ${marcadas} ${marcadas === 1 ? 'clase' : 'clases'} contigo`;
+  return `Vino a ${r.vino} de ${marcadas} ${marcadas === 1 ? 'clase' : 'clases'} con vos`;
 }
 
 export function agruparAlumnas<T extends AlumnaParaAgrupar>(

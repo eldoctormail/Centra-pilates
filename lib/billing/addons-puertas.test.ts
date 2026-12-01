@@ -30,7 +30,7 @@ test('ninguna puerta de un complemento decide con { plan, subscriptionStatus } a
       if (FEATURES.some((f) => new RegExp(`['"]${f}['"]|features\\.${f}\\b`).test(resto))) malas.push(relative(RAIZ, p));
     }
   }
-  assert.deepEqual(malas, [], 'Usa planDeFila(fila) con COLUMNAS_PLAN (lib/billing/entitlements.ts).');
+  assert.deepEqual(malas, [], 'Usá planDeFila(fila) con COLUMNAS_PLAN (lib/billing/entitlements.ts).');
 });
 
 test('quien decide un complemento no lee el plan sin las columnas de complementos', () => {
@@ -42,5 +42,5 @@ test('quien decide un complemento no lee el plan sin las columnas de complemento
     const decide = /bloqueoDelPlan\(/.test(src) || FEATURES.some((f) => new RegExp(`tieneFeature\\([^;]*['"]${f}['"]`).test(src));
     if (decide && /select\(['"`][^'"`]*\bplan, subscription_status\b(?![^'"`]*regimen_addons)/.test(src)) malas.push(relative(RAIZ, p));
   }
-  assert.deepEqual(malas, [], 'Lee el plan con COLUMNAS_PLAN (lib/billing/entitlements.ts).');
+  assert.deepEqual(malas, [], 'Leé el plan con COLUMNAS_PLAN (lib/billing/entitlements.ts).');
 });

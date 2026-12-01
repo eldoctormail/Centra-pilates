@@ -21,7 +21,7 @@ const AVISOS_DE_CLASE = [
 ];
 
 for (const rel of AVISOS_DE_CLASE) {
-  test(`${rel}: comprueba contra la BD quién puede avisar de la clase`, () => {
+  test(`${rel}: comprobá contra la BD quién puede avisar de la clase`, () => {
     const fuente = leer(rel);
     assert.ok(fuente.includes('clasesParaAviso('), 'sin clasesParaAviso cualquier rol avisa de cualquier clase');
     assert.ok(fuente.includes('status: 403'), 'tiene que cortar con 403');
@@ -57,7 +57,7 @@ const GUARDIAS: Array<[ruta: string, guardia: string]> = [
 ];
 
 for (const [rel, guardia] of GUARDIAS) {
-  test(`${rel}: comprueba el rol con ${guardia}`, () => {
+  test(`${rel}: comprobá el rol con ${guardia}`, () => {
     const fuente = leer(rel);
     assert.ok(fuente.includes(guardia), `falta ${guardia}`);
     const pos = fuente.indexOf(guardia);

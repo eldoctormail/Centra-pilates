@@ -137,7 +137,7 @@ test.describe('Student PWA · valoración inicial', () => {
     await page.getByRole('button', { name: /prefiero no contarlo/i }).click();
 
     // Y desde ahí se puede llegar al final sin haber dado ningún dato de salud.
-    await expect(page.getByRole('heading', { name: /te mueves fuera de aquí|cómo te gustaría sentirte|esto es lo que nos has contado/i }))
+    await expect(page.getByRole('heading', { name: /te movés fuera de acá|cómo te gustaría sentirte|esto es lo que nos contaste/i }))
       .toBeVisible({ timeout: 30_000 });
     expect(c.consentir).toBe(0);
   });
@@ -253,7 +253,7 @@ test.describe('Student PWA · valoración inicial', () => {
     }));
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     await expect(page.getByTestId('card-valoracion')).toBeVisible({ timeout: 90_000 });
-    await expect(page.getByTestId('card-valoracion')).toContainText(/cuéntanos cómo empiezas/i);
+    await expect(page.getByTestId('card-valoracion')).toContainText(/contanos cómo empezás/i);
   });
   // ── Volver cuando ya la has hecho ─────────────────────────────────────────
   //
@@ -305,7 +305,7 @@ test.describe('Student PWA · valoración inicial', () => {
     await montarYaHecha(page);
     await page.goto(`${base}/valoracion`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText(/esto es lo que nos contaste/i)).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText(/si está todo bien, no tienes que hacer nada/i)).toBeVisible();
+    await expect(page.getByText(/si está todo bien, no tenés que hacer nada/i)).toBeVisible();
   });
 
   test('⚠️ guardar SIN tocar nada no crea una versión nueva', async ({ page }) => {

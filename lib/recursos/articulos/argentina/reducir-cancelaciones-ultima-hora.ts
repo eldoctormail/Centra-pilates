@@ -60,7 +60,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga un abono o un pack y no viene, ya pagó. Lo que pierdes no es su dinero, es la plaza que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
+          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga un abono o un pack y no viene, ya pagó. Lo que perdés no es su dinero, es la plaza que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
         },
       ],
     },
@@ -92,7 +92,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**El recordatorio funciona, y es barato.** En la revisión Cochrane, el SMS consiguió casi lo mismo que una llamada (80,3 % de asistencia) costando bastante menos por cada persona que acabó yendo.',
-            '**Dos avisos funcionan mejor que uno.** El metaanálisis de BMJ Open encontró más efecto con varias notificaciones que con una sola. En la clínica pediátrica, añadir un SMS a la llamada que ya recibían bajó las ausencias del 38,1 % al 23,5 %, y Penn Medicine las bajó un poco más (del 11,3 % al 9,6 %) añadiendo una llamada a quien ya recibía el SMS.',
+            '**Dos avisos funcionan mejor que uno.** El metaanálisis de BMJ Open encontró más efecto con varias notificaciones que con una sola. En la clínica pediátrica, agregar un SMS a la llamada que ya recibían bajó las ausencias del 38,1 % al 23,5 %, y Penn Medicine las bajó un poco más (del 11,3 % al 9,6 %) agregando una llamada a quien ya recibía el SMS.',
             '**Mucha gente falta porque no se acuerda.** En la encuesta de Penn Medicine a 186 pacientes que faltaron, el motivo más repetido (22 %) fue no saber que tenían cita.',
           ],
         },
@@ -160,7 +160,7 @@ const articulo: Articulo = {
         {
           t: 'nota',
           titulo: 'Antes de cobrar por no venir',
-          texto: 'Empieza por los recordatorios y por cancelar desde el celular, que no molestan a nadie. Si al cabo de un mes sigues perdiendo plazas en las mismas clases, entonces plantéate endurecer la regla en esas clases, no en todas.',
+          texto: 'Empezá por los recordatorios y por cancelar desde el celular, que no molestan a nadie. Si al cabo de un mes seguís perdiendo plazas en las mismas clases, entonces planteate endurecer la regla en esas clases, no en todas.',
         },
       ],
     },
@@ -181,15 +181,15 @@ const articulo: Articulo = {
             ['Lugares recolocados', 'Plazas liberadas que acabó ocupando otra alumna', '9 de 24'],
             ['Lugares perdidos', 'Tardías no recolocadas + faltazos', '15 + 16 = 31'],
           ],
-          nota: 'Cifras de ejemplo para explicar la cuenta; pon las de tu estudio.',
+          nota: 'Cifras de ejemplo para explicar la cuenta; poné las de tu estudio.',
         },
         {
           t: 'p',
-          texto: 'La que manda es la última. Con 31 lugares perdidos al mes y un precio medio de $18.000 la clase, son $558.000 de lugares que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada plaza, mira la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
+          texto: 'La que manda es la última. Con 31 lugares perdidos al mes y un precio medio de $18.000 la clase, son $558.000 de lugares que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada plaza, mirá la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
         },
         {
           t: 'p',
-          texto: 'Mira también quién acumula los faltazos. Si son siempre las mismas cuatro alumnas, una conversación arregla más que cambiar la regla para las doscientas restantes.',
+          texto: 'Mirá también quién acumula los faltazos. Si son siempre las mismas cuatro alumnas, una conversación arregla más que cambiar la regla para las doscientas restantes.',
         },
       ],
     },
@@ -199,7 +199,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'En Centra el recordatorio de clase viene puesto desde el primer día y son dos: el largo, con aviso en la app de la alumna, correo y WhatsApp si conectas el WhatsApp Business de tu estudio, y el corto, con aviso en la app. Tú eliges la antelación de cada uno: el largo, medio día, un día o dos días antes; el corto, 30, 60 o 120 minutos antes.',
+          texto: 'En Centra el recordatorio de clase viene puesto desde el primer día y son dos: el largo, con aviso en la app de la alumna, correo y WhatsApp si conectás el WhatsApp Business de tu estudio, y el corto, con aviso en la app. Vos elegís la antelación de cada uno: el largo, medio día, un día o dos días antes; el corto, 30, 60 o 120 minutos antes.',
         },
         {
           t: 'p',
@@ -232,7 +232,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué hago con una alumna que siempre falla?',
-      a: 'Habla con ella antes de cambiar la regla para todas. A veces es un horario que ya no le encaja y prefiere otra franja; otras, simplemente no sabía cómo cancelar. Si sigue igual, aplícale la política como a cualquiera.',
+      a: 'Hablá con ella antes de cambiar la regla para todas. A veces es un horario que ya no le encaja y prefiere otra franja; otras, simplemente no sabía cómo cancelar. Si sigue igual, aplicale la política como a cualquiera.',
     },
     {
       q: '¿Sirve de algo la lista de espera si cancelan a último momento?',
@@ -258,12 +258,12 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Menos lugares perdidos, sin estar pendiente del celular',
-    texto: 'Empieza gratis con Centra, sin tarjeta: pon tu plazo de cancelación por tipo de clase, deja que los recordatorios salgan solos y que la lista de espera ocupe los lugares que se liberan.',
+    texto: 'Empezá gratis con Centra, sin tarjeta: poné tu plazo de cancelación por tipo de clase, deja que los recordatorios salgan solos y que la lista de espera ocupe los lugares que se liberan.',
   },
   revision: [
     'Reglas de SoulCycle, Barry\'s, CorePower y ClassPass: sus páginas, 7-oct-2026; cambian sin aviso, revisar cada seis meses.',
     'Precio medio de $18.000 del ejemplo de la medición: cifra para explicar la cuenta, cerca de la clase suelta de los estudios porteños de precio-clase-de-pilates (nov-2026).',
-    'Antelaciones del recordatorio (12/24/48 h y 30/60/120 min): lib/notificaciones/antelacion-recordatorio.ts; si cambian, cambiar aquí.',
+    'Antelaciones del recordatorio (12/24/48 h y 30/60/120 min): lib/notificaciones/antelacion-recordatorio.ts; si cambian, cambiar acá.',
   ],
 };
 

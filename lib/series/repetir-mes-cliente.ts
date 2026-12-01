@@ -8,7 +8,7 @@ import { authHeader } from '@/lib/api-client';
 import type { PropuestaRepetir, ResultadoRepetir } from './repetir-mes';
 
 const RUTA = '/api/series/repetir-mes';
-const SIN_RED = 'No se ha podido conectar. Inténtalo de nuevo.';
+const SIN_RED = 'No se ha podido conectar. Intentalo de nuevo.';
 
 export async function repetirMesDisponible(): Promise<boolean> {
   const res = await fetch(RUTA, { headers: await authHeader() }).catch(() => null);
@@ -57,8 +57,8 @@ export async function crearRepetirMes(
   if (r.datos === null) {
     return {
       ok: false, incierto: true,
-      error: 'Se ha cortado antes de terminar y puede que parte ya esté creada: míralo en el calendario. Volver a intentarlo no duplica nada.',
+      error: 'Se ha cortado antes de terminar y puede que parte ya esté creada: miralo en el calendario. Volver a intentarlo no duplica nada.',
     };
   }
-  return { ...error(r.datos, 'No se ha creado ninguna clase. Inténtalo de nuevo.'), incierto: false };
+  return { ...error(r.datos, 'No se ha creado ninguna clase. Intentalo de nuevo.'), incierto: false };
 }

@@ -40,7 +40,7 @@ export function ElegirClienta({ titulo, subtitulo, clientas, onElegir, onClose }
         <label htmlFor={`${uid}-buscar`} className="text-xs font-semibold text-muted-foreground">Cliente</label>
         <input
           id={`${uid}-buscar`} autoFocus type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)}
-          placeholder="Busca por nombre"
+          placeholder="Buscá por nombre"
           className="w-full text-sm rounded-lg border border-border bg-background px-3 py-2 focus:outline-none focus:ring-2 focus:ring-ring"
         />
         {resultados.length === 0 ? (
@@ -63,7 +63,7 @@ export function ElegirClienta({ titulo, subtitulo, clientas, onElegir, onClose }
           </ul>
         )}
         {total > resultados.length && (
-          <p className="text-xs text-muted-foreground -mt-2">Hay {total - resultados.length} más: busca por nombre.</p>
+          <p className="text-xs text-muted-foreground -mt-2">Hay {total - resultados.length} más: buscá por nombre.</p>
         )}
       </DialogContent>
     </Dialog>

@@ -52,14 +52,14 @@ test('el texto se guarda al salir del campo, y si el servidor no lo guarda se di
   await ir(page, 'configuracion?tab=comunicacion&abrir=avisos-del-movil');
   const texto = page.getByRole('textbox', { name: 'Texto del aviso' }).first();
   await expect(texto).toBeVisible({ timeout: 30_000 });
-  await texto.fill('Te esperamos en {clase}. Trae tus calcetines.');
+  await texto.fill('Te esperamos en {clase}. Traé tus calcetines.');
   await texto.blur();
   await expect.poll(() => intentos).toBeGreaterThan(0);
   await expect(page.getByRole('alert').filter({ hasText: 'No se ha podido guardar el texto' })).toBeVisible();
-  await expect(texto).toHaveValue('Te esperamos en {clase}. Trae tus calcetines.');
+  await expect(texto).toHaveValue('Te esperamos en {clase}. Traé tus calcetines.');
 });
 
-test('si el servidor no guarda la antelación, vuelve a la que había', async ({ page }) => {
+test('si el servidor no guarda la antelación, volvé a la que había', async ({ page }) => {
   await preparar(page);
   let intentos = 0;
   await page.route('**/rest/v1/studios**', async (r) => {
@@ -102,7 +102,7 @@ test('cada recordatorio se apaga por separado: se guarda solo ese, la tarjeta lo
   await expect(ultimo.getByRole('textbox', { name: 'Texto del aviso' })).toBeVisible();
 });
 
-test('si el servidor no guarda el interruptor, vuelve a como estaba y lo dice', async ({ page }) => {
+test('si el servidor no guarda el interruptor, volvé a como estaba y lo dice', async ({ page }) => {
   await preparar(page);
   let intentos = 0;
   await page.route('**/rest/v1/studios**', async (r) => {

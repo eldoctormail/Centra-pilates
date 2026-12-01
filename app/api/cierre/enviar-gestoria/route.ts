@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   const { data: studioRow, error: errorStudio } = await admin
     .from('studios').select('gestoria_email').eq('id', sid).maybeSingle();
   if (errorStudio) {
-    return errorInterno('cierre:enviar-gestoria:studio', errorStudio, 'No se ha podido preparar el envío. Inténtalo de nuevo.');
+    return errorInterno('cierre:enviar-gestoria:studio', errorStudio, 'No se ha podido preparar el envío. Intentalo de nuevo.');
   }
   const emailGuardado = (studioRow?.gestoria_email as string | null | undefined) ?? null;
 
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
     return errorInterno(
       'cierre:enviar-gestoria',
       r.error,
-      'No se ha podido generar o enviar el cierre. Inténtalo de nuevo.',
+      'No se ha podido generar o enviar el cierre. Intentalo de nuevo.',
     );
   }
   return NextResponse.json({ ok: true, email: decision.destinatario });

@@ -89,7 +89,7 @@ export function CajonAyuda({ ayuda, ruta, abierto, onCerrar }: {
                 onClick={() => { onCerrar(); tutorial.abrir(conTutorial.ruta); }}
                 className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-muted"
               >
-                <CirclePlay size={15} aria-hidden style={{ color: 'var(--t-magenta-500)' }} /> Enséñamelo en la pantalla
+                <CirclePlay size={15} aria-hidden style={{ color: 'var(--t-magenta-500)' }} /> Enseñámelo en la pantalla
               </button>
             )}
           </section>
@@ -130,7 +130,7 @@ export function CajonAyuda({ ayuda, ruta, abierto, onCerrar }: {
       </div>
 
       <div className="border-t border-border px-5 py-4">
-        <p className="text-[13px] font-semibold text-foreground">¿Sigues con dudas?</p>
+        <p className="text-[13px] font-semibold text-foreground">¿Seguís con dudas?</p>
         <p className="text-[12.5px] text-muted-foreground">Te responde una persona, no una IA.</p>
         {soporte && (
           <a
@@ -139,7 +139,7 @@ export function CajonAyuda({ ayuda, ruta, abierto, onCerrar }: {
             rel="noopener noreferrer"
             className="zona-tactil mt-2.5 inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-muted"
           >
-            <WhatsAppIcon size={16} /> Escríbenos por WhatsApp
+            <WhatsAppIcon size={16} /> Escribinos por WhatsApp
           </a>
         )}
       </div>

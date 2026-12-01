@@ -343,8 +343,8 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
   // Subir y guardar van separados: `CampoImagen` ofrece dos vías —archivo o
   // enlace pegado— y solo la primera pasa por Storage.
   const subirFotoDeClase = useCallback(async (file: File) => {
-    if (!editId) return { error: 'Guarda la clase antes de ponerle foto.' };
-    if (!file.type.startsWith('image/')) return { error: 'Elige un archivo de imagen' };
+    if (!editId) return { error: 'Guardá la clase antes de ponerle foto.' };
+    if (!file.type.startsWith('image/')) return { error: 'Elegí un archivo de imagen' };
     if (file.size > 5 * 1024 * 1024) return { error: 'La imagen no puede superar 5 MB' };
     setSubiendoFoto(true);
     const result = await subirFotoClase(editId, file);
@@ -369,8 +369,8 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
   // El logo va por su propia vía, igual que el banner: mismo par subir/guardar,
   // distinto prefijo de Storage y distinta columna.
   const subirLogoDeClase = useCallback(async (file: File) => {
-    if (!editId) return { error: 'Guarda la clase antes de ponerle logo.' };
-    if (!file.type.startsWith('image/')) return { error: 'Elige un archivo de imagen' };
+    if (!editId) return { error: 'Guardá la clase antes de ponerle logo.' };
+    if (!file.type.startsWith('image/')) return { error: 'Elegí un archivo de imagen' };
     if (file.size > 5 * 1024 * 1024) return { error: 'La imagen no puede superar 5 MB' };
     setSubiendoLogo(true);
     const result = await subirLogoClase(editId, file);
@@ -448,7 +448,7 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
       const res = await addTipoClase({ ...fields, fotoUrl: null, logoUrl: null });
       setGuardando(false);
       if (!res.ok) { setErrorGuardar(res.error); return; }
-      showToast(`"${fields.nombre}" ya está guardado. Para su logo y su banner, pulsa «Editar»`);
+      showToast(`"${fields.nombre}" ya está guardado. Para su logo y su banner, tocá «Editar»`);
       if (otra) {
         // Laura crea varias seguidas: la siguiente hereda lo que se repite
         // (duración, nivel, plazas, online) y empieza sin nombre.
@@ -512,7 +512,7 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
   const anuncios: Announcements = {
     onDragStart: ({ active }) => {
       recienCogido.current = true;
-      return `Has cogido ${nombreDe(active.id)}. Está en el puesto ${puestoDe(active.id)} de ${enLista.length}.`;
+      return `Tomaste ${nombreDe(active.id)}. Está en el puesto ${puestoDe(active.id)} de ${enLista.length}.`;
     },
     onDragOver: ({ active, over }) => {
       if (!over) return undefined;
@@ -578,8 +578,8 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
           {activos.length > 1 && (
             <p className="text-[12.5px] text-muted-foreground text-pretty">
               {hayOrden
-                ? 'En este orden los ve tu cliente al reservar. Arrástralos por el asa para cambiarlo.'
-                : 'Arrástralos por el asa para decidir en qué orden los ve tu cliente al reservar.'}
+                ? 'En este orden los ve tu cliente al reservar. Arrastralos por el asa para cambiarlo.'
+                : 'Arrastralos por el asa para decidir en qué orden los ve tu cliente al reservar.'}
             </p>
           )}
         </div>
@@ -596,7 +596,7 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
         <div data-tour="tipos-clase-lista" className={cn(cardCls, 'p-10 text-center text-[13px] text-muted-foreground')}>
           {archivados.length > 0
             ? 'Todos tus tipos de clase están archivados. Recupera uno de abajo o crea uno nuevo para volver a programar clases.'
-            : 'Crea aquí tu primer tipo de clase (Reformer, Suelo, Embarazadas…) y luego lo programarás en la agenda.'}
+            : 'Creá acá tu primer tipo de clase (Reformer, Suelo, Embarazadas…) y luego lo programarás en la agenda.'}
         </div>
       )}
 
@@ -609,7 +609,7 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
           accessibility={{
             announcements: anuncios,
             screenReaderInstructions: {
-              draggable: 'Para mover este tipo de clase, pulsa Espacio o Intro. Súbelo o bájalo con las flechas y vuelve a pulsar Espacio o Intro para dejarlo. Escape lo deja donde estaba.',
+              draggable: 'Para mover este tipo de clase, presioná Espacio o Intro. Subilo o bajalo con las flechas y volvé a presionar Espacio o Intro para dejarlo. Escape lo deja donde estaba.',
             },
           }}
         >
@@ -698,7 +698,7 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
         onOpenChange={open => !open && setConfirmDel(null)}
         titulo={clasesDelTipo > 0 ? `«${nombreABorrar}» tiene clases` : `¿Eliminar «${nombreABorrar}»?`}
         descripcion={clasesDelTipo > 0
-          ? `Tiene ${clasesDelTipo === 1 ? '1 clase' : `${clasesDelTipo} clases`} en tu horario o en tu historial, y eliminarlo las dejaría sin tipo: por eso no se puede.${estaArchivado(tipoABorrar) ? ' Ya está archivado: no se programan clases nuevas suyas y su historial se conserva.' : ' Si ya no la das, archívalo: no se podrán programar clases nuevas suyas y su historial se conserva.'}`
+          ? `Tiene ${clasesDelTipo === 1 ? '1 clase' : `${clasesDelTipo} clases`} en tu horario o en tu historial, y eliminarlo las dejaría sin tipo: por eso no se puede.${estaArchivado(tipoABorrar) ? ' Ya está archivado: no se programan clases nuevas suyas y su historial se conserva.' : ' Si ya no la das, archivalo: no se podrán programar clases nuevas suyas y su historial se conserva.'}`
           : 'No tiene clases en tu horario. Se eliminará y dejará de salir al programar clases.'}
         textoConfirmar={clasesDelTipo === 0 ? 'Eliminar' : estaArchivado(tipoABorrar) ? 'Entendido' : 'Archivar'}
         destructivo={clasesDelTipo === 0}

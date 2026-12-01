@@ -88,7 +88,7 @@ test('aplicarLayout: oculta módulos', () => {
   assert.deepEqual(aplicarLayout(TODOS, cfg), ['/dashboard', '/calendario', '/socios']);
 });
 
-test('aplicarLayout: reordena y añade el resto en orden natural', () => {
+test('aplicarLayout: reordena y agrega el resto en orden natural', () => {
   const cfg: OrdenVisibilidad = { orden: ['/socios', '/dashboard'], ocultos: [] };
   assert.deepEqual(aplicarLayout(TODOS, cfg), ['/socios', '/dashboard', '/calendario', '/pagos', '/pos']);
 });

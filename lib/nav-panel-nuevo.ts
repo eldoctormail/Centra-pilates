@@ -35,7 +35,7 @@ export const SECCIONES_PANEL_NUEVO: readonly SeccionPanelNuevo[] = [
   {
     href: '/explorar-funciones', label: 'Módulos', icon: LayoutGrid, grupo: 'Estudio',
     alias: ['modulos', 'explorar funciones', 'funciones', 'activar', 'ocultar del menu', 'esencial', 'todo el menu'],
-    frase: 'Qué sale en tu menú: activa los módulos que usas y oculta los que no, sin borrar nada.',
+    frase: 'Qué sale en tu menú: activá los módulos que usás y oculta los que no, sin borrar nada.',
   },
 ];
 

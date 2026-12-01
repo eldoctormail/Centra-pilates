@@ -86,7 +86,7 @@ test('un rechazo por falta de plan llega a la UI con SU mensaje, no como avería
   // esperábamos… inténtalo de nuevo» más un botón de reintentar que iba a
   // fallar igual, porque el rechazo del gate de derechos viajaba sin `codigo` y
   // el mensaje se tiraba por el camino.
-  const ERROR_SIN_PLAN = 'Necesitas un plan o bono activo para reservar';
+  const ERROR_SIN_PLAN = 'Necesitás un plan o bono activo para reservar';
   const d = desenlaceDeRespuesta({ error: ERROR_SIN_PLAN, codigo: 'sin-plan' });
   assert.equal(d.state, 'error');
   // `mensaje` es lo que BookingStatus pinta (`mensaje ?? c.cuerpo`): si se
@@ -99,7 +99,7 @@ test('un rechazo por falta de plan llega a la UI con SU mensaje, no como avería
 test('los otros dos rechazos del gate de derechos se comportan igual', () => {
   for (const [codigo, msg] of [
     ['bono-no-cubre', 'Tu bono no incluye este tipo de clase'],
-    ['max-simultaneas', 'Has alcanzado el máximo de 3 reservas activas'],
+    ['max-simultaneas', 'Alcanzaste el máximo de 3 reservas activas'],
   ] as Array<[string, string]>) {
     const d = desenlaceDeRespuesta({ error: msg, codigo });
     assert.equal(d.state, 'error', codigo);
@@ -123,7 +123,7 @@ test('las cuatro guardias de la sesión enseñan su motivo y no son avería', ()
     // los conocía. Van con assert propio —y no solo en el tipo— porque quitar
     // la entrada de CODIGOS_DE_NEGOCIO es lo que rompe el comportamiento, y
     // los tests estructurales no lo verían.
-    ['impago', 'Tienes un pago pendiente con el estudio. Escríbeles y lo resolvéis.'],
+    ['impago', 'Tenés un pago pendiente con el estudio. Escribiles y lo resolvéis.'],
     ['estudio-cerrado', 'El estudio está cerrado ese día'],
   ] as Array<[string, string]>) {
     const d = desenlaceDeRespuesta({ error: msg, codigo });
@@ -176,7 +176,7 @@ test('limite-semanal-actividad no se reporta como avería', () => {
 
 test('limite-semanal-actividad enseña el mensaje del servidor, no el genérico', () => {
   const d = desenlaceDeRespuesta({
-    error: 'Ya has hecho todas las clases de esta actividad que incluye tu cuota esta semana',
+    error: 'Ya hiciste todas las clases de esta actividad que incluye tu cuota esta semana',
     codigo: 'limite-semanal-actividad',
   });
   assert.equal(d.state, 'error');

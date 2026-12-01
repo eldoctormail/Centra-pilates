@@ -25,7 +25,7 @@ const Preview = () => (
           '',
           '{boton}',
           '',
-          'Si te surge algo, avísanos por [WhatsApp](https://wa.me/34600111222) y liberamos tu plaza.',
+          'Si te surge algo, avisanos por [WhatsApp](https://wa.me/34600111222) y liberamos tu plaza.',
         ].join('\n'),
         colorCabecera: '#8C6A4A',
         fuente: 'Georgia',

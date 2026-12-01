@@ -33,7 +33,7 @@ export interface CategoriaAyuda {
 }
 
 export const CATEGORIAS: CategoriaAyuda[] = [
-  { slug: 'empezar', titulo: 'Empezar con Centra', descripcion: 'Crea tu cuenta, configura tu estudio y prepara tu primera semana de clases.', icono: 'Sparkles' },
+  { slug: 'empezar', titulo: 'Empezar con Centra', descripcion: 'Creá tu cuenta, configurá tu estudio y prepará tu primera semana de clases.', icono: 'Sparkles' },
   { slug: 'reservas', titulo: 'Reservas y calendario', descripcion: 'Clases, horarios, lista de espera, cancelaciones y las reglas con las que reserva cada cliente.', icono: 'CalendarDays' },
   { slug: 'clientes', titulo: 'Clientes y CRM', descripcion: 'Ficha de cada cliente, historial, notas e importación desde tu software anterior.', icono: 'Users' },
   { slug: 'instructores', titulo: 'Instructoras y equipo', descripcion: 'Altas, disponibilidad, tarifas, permisos y sustituciones cuando alguien no puede dar su clase.', icono: 'UserRound' },
@@ -43,7 +43,7 @@ export const CATEGORIAS: CategoriaAyuda[] = [
   { slug: 'widget', titulo: 'Widget para tu web', descripcion: 'Incrusta las reservas de Centra en tu propia web, con WordPress, Webflow o HTML.', icono: 'CodeXml' },
   { slug: 'automatizaciones', titulo: 'Automatizaciones y avisos', descripcion: 'Recordatorios, avisos de bono a punto de acabar y lo que Centra avisa solo, en la app, por email y por WhatsApp.', icono: 'Zap' },
   { slug: 'integraciones', titulo: 'Integraciones', descripcion: 'Qué conecta con Centra hoy y cómo activarlo.', icono: 'Plug' },
-  { slug: 'app', titulo: 'App de tus clientes', descripcion: 'Lo que ve un cliente en su móvil: próxima clase, plan, progreso y recompensas.', icono: 'Smartphone' },
+  { slug: 'app', titulo: 'App de tus clientes', descripcion: 'Lo que ve un cliente en su celular: próxima clase, plan, progreso y recompensas.', icono: 'Smartphone' },
   { slug: 'configuracion', titulo: 'Configuración de tu cuenta', descripcion: 'Datos del estudio, usuarios y permisos, marca, idioma y seguridad.', icono: 'Settings2' },
   { slug: 'informes', titulo: 'Informes y analítica', descripcion: 'Ocupación, ingresos, retención y el rendimiento de cada instructora.', icono: 'BarChart3' },
   { slug: 'problemas', titulo: 'Problemas y soluciones', descripcion: 'Cuando algo no va: acceso, pagos, reservas y el widget.', icono: 'LifeBuoy' },
@@ -77,7 +77,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'crear-tu-cuenta', categoria: 'empezar', tipo: 'guia',
     titulo: 'Cómo crear tu cuenta y dar de alta tu estudio',
-    descripcion: 'Los tres pasos de /crear-estudio: nombre del estudio, tu plan y tu acceso. Sin tarjeta: empiezas gratis en Founding Studio.',
+    descripcion: 'Los tres pasos de /crear-estudio: nombre del estudio, tu plan y tu acceso. Sin tarjeta: empezás gratis en Founding Studio.',
     terminos: ['registro', 'alta', 'prueba gratis', 'trial', 'gratis', 'primer acceso'],
     actualizado: '2026-10-15',
     relacionados: ['empezar/configurar-tu-estudio', 'empezar/primera-semana-de-clases', 'pagos/prueba-de-7-dias'],
@@ -85,7 +85,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   },
   {
     slug: 'configurar-tu-estudio', categoria: 'empezar', tipo: 'guia',
-    titulo: 'Configura los datos de tu estudio',
+    titulo: 'Configurá los datos de tu estudio',
     descripcion: `Nombre, ${FUNCIONES_DE_ESPANA ? 'NIF' : 'CUIT'}, dirección, color de marca y logo — todo lo que ven tus clientes cuando reservan.`,
     terminos: ['datos fiscales', 'marca', 'logo', 'color'],
     actualizado: '2026-09-16',
@@ -94,7 +94,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   },
   {
     slug: 'primera-semana-de-clases', categoria: 'empezar', tipo: 'guia',
-    titulo: 'Prepara tu primera semana de clases',
+    titulo: 'Prepará tu primera semana de clases',
     descripcion: 'Salas, tipos de clase y tu primer horario, antes de invitar a tu primer cliente.',
     actualizado: '2026-09-15',
     relacionados: ['reservas/crear-una-clase', 'instructores/dar-de-alta-una-instructora'],
@@ -114,7 +114,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'editar-o-cancelar-una-clase', categoria: 'reservas', tipo: 'guia',
     titulo: 'Editar o cancelar una clase',
-    descripcion: 'Qué le llega a cada cliente con reserva cuando cambias la hora, la sala o cancelas la clase entera.',
+    descripcion: 'Qué le llega a cada cliente con reserva cuando cambiás la hora, la sala o cancelás la clase entera.',
     actualizado: '2026-09-15',
     relacionados: ['reservas/crear-una-clase', 'reservas/no-shows', 'problemas/una-reserva-no-aparece', 'reservas/clases-que-se-repiten'],
     estado: 'publicado',
@@ -140,7 +140,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'clases-con-requisito', categoria: 'reservas', tipo: 'guia',
     titulo: 'Clases solo para clientes autorizados',
-    descripcion: 'Marca una clase como avanzada o con requisitos y decide tú quién puede reservarla. Sin inventar niveles que tus actividades no tienen.',
+    descripcion: 'Marcá una clase como avanzada o con requisitos y decidí vos quién puede reservarla. Sin inventar niveles que tus actividades no tienen.',
     terminos: ['niveles', 'nivel', 'avanzado', 'intermedio', 'gentil', 'autorizar', 'permiso', 'requisitos'],
     actualizado: '2026-09-15',
     relacionados: ['reservas/reglas-de-reserva-por-clase', 'clientes/ficha-de-clienta'],
@@ -167,7 +167,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'clases-que-se-repiten', categoria: 'reservas', tipo: 'guia',
     titulo: 'Clases que se repiten: la serie y su renovación',
-    descripcion: 'Crea de una vez la clase de todas las semanas, mira hasta cuándo llega tu horario en la vista Horario, renuévala antes de que se acabe o repite el mes entero en el siguiente.',
+    descripcion: 'Creá de una vez la clase de todas las semanas, mirá hasta cuándo llega tu horario en la vista Horario, renovala antes de que se acabe o repetí el mes entero en el siguiente.',
     terminos: ['serie', 'recurrente', 'clase recurrente', 'repetir', 'renovar', 'horario', 'semanal', 'se acaba', 'repetir el mes', 'mes siguiente', 'copiar el mes'],
     actualizado: '2026-10-13',
     relacionados: ['reservas/crear-una-clase', 'reservas/editar-o-cancelar-una-clase', 'bonos/plazas-fijas', 'configuracion/cierres-del-centro'],
@@ -185,7 +185,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'ficha-de-clienta', categoria: 'clientes', tipo: 'guia',
     titulo: 'La ficha de cliente: historial, bonos y notas',
-    descripcion: 'Todo lo de cada cliente en un sitio — asistencia, plan activo, notas de progreso y, si la usas, su ficha de salud.',
+    descripcion: 'Todo lo de cada cliente en un sitio — asistencia, plan activo, notas de progreso y, si la usás, su ficha de salud.',
     terminos: ['crm', 'historial', 'notas de progreso', 'ficha clínica'],
     actualizado: '2026-09-14',
     relacionados: ['clientes/crear-una-clienta', 'bonos/tipos-de-bono'],
@@ -213,7 +213,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'dar-de-alta-una-instructora', categoria: 'instructores', tipo: 'guia',
     titulo: 'Dar de alta a una instructora',
-    descripcion: 'Su acceso, permisos y en qué sedes puede trabajar si tienes más de un centro.',
+    descripcion: 'Su acceso, permisos y en qué sedes puede trabajar si tenés más de un centro.',
     actualizado: '2026-09-14',
     relacionados: ['instructores/disponibilidad-y-tarifas', 'instructores/permisos-por-rol', 'instructores/la-app-de-tus-instructoras'],
     estado: 'publicado',
@@ -221,7 +221,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'disponibilidad-y-tarifas', categoria: 'instructores', tipo: 'guia',
     titulo: 'Disponibilidad, horario y tarifa por hora',
-    descripcion: 'Cada instructora pone su propia disponibilidad; tú fijas su tarifa para la liquidación mensual.',
+    descripcion: 'Cada instructora pone su propia disponibilidad; vos fijas su tarifa para la liquidación mensual.',
     actualizado: '2026-09-21',
     relacionados: ['instructores/dar-de-alta-una-instructora', 'instructores/sustituciones'],
     estado: 'publicado',
@@ -238,7 +238,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'horas-y-contrato', categoria: 'instructores', tipo: 'guia',
     titulo: 'Horas de contrato y horas de verdad',
-    descripcion: 'Apunta las horas semanales que tienes contratadas y mira cada mes las asignadas, las realizadas y la diferencia.',
+    descripcion: 'Apuntá las horas semanales que tenés contratadas y mirá cada mes las asignadas, las realizadas y la diferencia.',
     terminos: ['horas', 'contrato', 'nomina', 'jornada', 'asignadas', 'realizadas'],
     actualizado: '2026-09-21',
     relacionados: ['instructores/disponibilidad-y-tarifas', 'instructores/control-horario', 'instructores/pasar-clases-a-otra'],
@@ -247,7 +247,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'control-horario', categoria: 'instructores', tipo: 'guia',
     titulo: 'Control horario: jornadas y clases',
-    descripcion: 'Contratada o autónoma, cómo empieza cada clase la instructora, qué revisas tú en Tiempo trabajado y cómo afecta a la liquidación.',
+    descripcion: 'Contratada o autónoma, cómo empieza cada clase la instructora, qué revisás vos en Tiempo trabajado y cómo afecta a la liquidación.',
     terminos: ['fichaje', 'fichar', 'jornada', 'registro horario', 'empezar clase', 'retraso', 'autonoma', 'contratada', 'tiempo trabajado', 'no la di'],
     actualizado: '2026-09-21',
     relacionados: ['instructores/disponibilidad-y-tarifas', 'instructores/horas-y-contrato', 'instructores/la-app-de-tus-instructoras'],
@@ -274,7 +274,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'la-app-de-tus-instructoras', categoria: 'instructores', tipo: 'guia',
     titulo: 'La app de tus instructoras',
-    descripcion: 'Tu equipo trabaja desde el móvil: su agenda, pasar lista, su disponibilidad, sus clientes y los mensajes. Cómo entran la primera vez y qué ve cada una.',
+    descripcion: 'Tu equipo trabaja desde el celular: su agenda, pasar lista, su disponibilidad, sus clientes y los mensajes. Cómo entran la primera vez y qué ve cada una.',
     terminos: ['app instructora', 'equipo', 'pasar lista', 'agenda', 'móvil', 'invitación', 'cómo entra'],
     actualizado: '2026-09-21',
     relacionados: ['instructores/dar-de-alta-una-instructora', 'instructores/permisos-por-rol', 'instructores/disponibilidad-y-tarifas', 'instructores/sustituciones'],
@@ -313,7 +313,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
     slug: 'cobros-fallidos', categoria: 'pagos', tipo: 'problema',
     soloEspana: true,
     titulo: 'Un cobro ha fallado: qué hacer',
-    descripcion: 'Reintentos automáticos, cuándo se avisa al cliente y cómo reintentarlo tú a mano.',
+    descripcion: 'Reintentos automáticos, cuándo se avisa al cliente y cómo reintentarlo vos a mano.',
     actualizado: '2026-09-14',
     relacionados: ['pagos/reembolsos', 'problemas/el-pago-falla-en-el-checkout'],
     estado: 'publicado',
@@ -330,14 +330,14 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
     slug: 'facturas', categoria: 'pagos', tipo: 'guia',
     soloEspana: true,
     titulo: 'Facturas y Veri*Factu',
-    descripcion: 'Si Centra emite tus facturas o las haces fuera — cómo activarlo, dónde encontrarlas, cómo descargarlas y en qué punto está el envío a la AEAT.',
+    descripcion: 'Si Centra emite tus facturas o las hacés fuera — cómo activarlo, dónde encontrarlas, cómo descargarlas y en qué punto está el envío a la AEAT.',
     actualizado: '2026-09-30',
     relacionados: ['pagos/reembolsos', 'pagos/cobrar-en-la-caja'],
     estado: 'publicado',
   },
   {
     slug: 'la-pantalla-de-cobros', categoria: 'pagos', tipo: 'guia',
-    titulo: 'Cobros: quién te debe y qué has cobrado',
+    titulo: 'Cobros: quién te debe y qué cobraste',
     descripcion: 'Las tres pestañas de Cobros y para qué sirve cada una, incluida la de facturas.',
     terminos: ['cobros', 'deudas', 'pendiente de cobro', 'recibos', 'movimientos', 'quién me debe'],
     actualizado: '2026-09-16',
@@ -347,7 +347,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'cierre-de-ano', categoria: 'pagos', tipo: 'guia',
     soloEspana: true,
-    titulo: 'Cierre de año: lo que le pasas a tu gestoría',
+    titulo: 'Cierre de año: lo que le pasás a tu gestoría',
     descripcion: 'Ingresos e IVA repercutido, por trimestre y por tipo, en CSV o PDF — y el envío automático cada trimestre.',
     terminos: ['cierre', 'gestoría', 'IVA', 'modelo 303', 'trimestre', 'impuestos', 'contabilidad', 'asesoría'],
     actualizado: '2026-09-14',
@@ -385,7 +385,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'prueba-de-7-dias', categoria: 'pagos', tipo: 'guia',
     titulo: 'Founding Studio gratis: cómo funciona',
-    descripcion: 'Gratis hasta 150 reservas al mes, sin tarjeta. Qué pasa si te pasas y cómo se cuenta.',
+    descripcion: 'Gratis hasta 150 reservas al mes, sin tarjeta. Qué pasa si te pasás y cómo se cuenta.',
     terminos: ['prueba de 7 días', 'prueba gratis', 'trial', 'gratis', 'límite', 'reservas al mes', 'clientes activos', '29 €'],
     actualizado: '2026-10-15',
     relacionados: ['empezar/crear-tu-cuenta'],
@@ -419,7 +419,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   },
   {
     slug: 'recuperaciones', categoria: 'bonos', tipo: 'guia',
-    titulo: 'Recuperaciones: las clases que le debes a un cliente',
+    titulo: 'Recuperaciones: las clases que le debés a un cliente',
     descripcion: 'Qué son, cuándo nacen solas, cuánto duran y cómo ponerle otra fecha a un caso concreto.',
     terminos: ['recuperacion', 'recuperaciones', 'clase a recuperar', 'compensar', 'caducidad'],
     actualizado: '2026-09-15',
@@ -438,7 +438,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'ampliar-caducidades-en-lote', categoria: 'bonos', tipo: 'guia',
     titulo: 'Ampliar caducidades a varios clientes de una vez',
-    descripcion: 'Cierras una semana por vacaciones y nadie debería perder días de bono. Cómo ampliarlo a todas de golpe, y qué no se toca.',
+    descripcion: 'Cerrás una semana por vacaciones y nadie debería perder días de bono. Cómo ampliarlo a todas de golpe, y qué no se toca.',
     terminos: ['vacaciones', 'cierre', 'feriados', 'festivos', 'prorrogar', 'masivo', 'en lote', 'ampliar'],
     actualizado: '2026-09-14',
     relacionados: ['bonos/caducidad-de-un-bono', 'bonos/recuperaciones', 'configuracion/cierres-del-centro'],
@@ -457,7 +457,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'que-es-el-portal', categoria: 'portal', tipo: 'guia',
     titulo: 'La app de tus clientes y tu página de reservas',
-    descripcion: 'Qué enlace compartes con tus clientes (el de su app), cuál es el de tu web, y el código QR para el escaparate.',
+    descripcion: 'Qué enlace compartís con tus clientes (el de su app), cuál es el de tu web, y el código QR para el escaparate.',
     actualizado: '2026-10-22',
     relacionados: ['portal/acceso-de-una-clienta', 'portal/personalizar-tu-portal', 'widget/que-es-el-widget', 'portal/ocultar-tu-pagina'],
     estado: 'publicado',
@@ -474,7 +474,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'personalizar-tu-portal', categoria: 'portal', tipo: 'guia',
     titulo: 'Cambiar cómo se ve la app de tus clientes',
-    descripcion: 'Estilo, color, tipografía y foto de portada, probados en un móvil antes de publicarlos.',
+    descripcion: 'Estilo, color, tipografía y foto de portada, probados en un celular antes de publicarlos.',
     terminos: ['apariencia', 'estilo', 'tipografía', 'fuente', 'portada', 'colores', 'tema'],
     actualizado: '2026-09-22',
     relacionados: ['portal/que-es-el-portal', 'configuracion/marca', 'portal/ocultar-tu-pagina'],
@@ -483,8 +483,8 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
 
   {
     slug: 'ocultar-tu-pagina', categoria: 'portal', tipo: 'guia',
-    titulo: 'Ocultar tu página mientras la preparas',
-    descripcion: 'Tu página de reservas y la app de tus clientes enseñan un aviso en vez de tus clases. Con una clave puedes dejar entrar a quien tú quieras.',
+    titulo: 'Ocultar tu página mientras la preparás',
+    descripcion: 'Tu página de reservas y la app de tus clientes enseñan un aviso en vez de tus clases. Con una clave podés dejar entrar a quien vos quieras.',
     terminos: ['ocultar', 'privada', 'esconder', 'visible', 'clave', 'en construcción', 'todavía no abro'],
     actualizado: '2026-09-16',
     relacionados: ['portal/que-es-el-portal', 'portal/personalizar-tu-portal', 'widget/que-es-el-widget'],
@@ -520,7 +520,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'mensajeria', categoria: 'automatizaciones', tipo: 'guia',
     titulo: 'Mensajería: todo lo que se habla con tus clientes',
-    descripcion: 'Avisos para tu equipo, el tablón, las conversaciones y los mensajes que mandas tú a un grupo.',
+    descripcion: 'Avisos para tu equipo, el tablón, las conversaciones y los mensajes que mandás vos a un grupo.',
     terminos: ['mensajería', 'conversaciones', 'bandeja', 'enviar mensaje', 'hablar con clientes', 'chat'],
     actualizado: '2026-09-14',
     relacionados: ['automatizaciones/recordatorios-automaticos', 'app/comunidad', 'automatizaciones/registro-de-envios'],
@@ -558,7 +558,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'comunidad', categoria: 'app', tipo: 'guia',
     titulo: 'El tablón de tu estudio',
-    descripcion: 'Publicas algo desde Mensajería y lo ven en su app: avisos, fotos y eventos, con el público que tú elijas.',
+    descripcion: 'Publicás algo desde Mensajería y lo ven en su app: avisos, fotos y eventos, con el público que vos elijas.',
     terminos: ['comunidad', 'tablón', 'feed', 'publicar', 'post', 'evento', 'anuncio'],
     actualizado: '2026-09-14',
     relacionados: ['app/que-ve-una-alumna', 'automatizaciones/mensajeria'],
@@ -664,14 +664,14 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'una-reserva-no-aparece', categoria: 'problemas', tipo: 'problema',
     titulo: 'Una reserva no aparece',
-    descripcion: 'El cliente dice que ha reservado y tú no la ves — las causas más frecuentes.',
+    descripcion: 'El cliente dice que ha reservado y vos no la ves — las causas más frecuentes.',
     actualizado: '2026-08-28',
     relacionados: ['reservas/lista-de-espera', 'reservas/reglas-de-reserva-por-clase'],
     estado: 'publicado',
   },
   {
     slug: 'el-widget-no-carga', categoria: 'problemas', tipo: 'problema',
-    titulo: 'El widget no carga o no se adapta al móvil',
+    titulo: 'El widget no carga o no se adapta al celular',
     descripcion: 'Página en blanco, iframe cortado o que no cambia de tamaño con el contenido.',
     actualizado: '2026-09-15',
     relacionados: ['widget/instalar-con-html', 'widget/que-es-el-widget'],

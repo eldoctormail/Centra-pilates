@@ -98,7 +98,7 @@ function ladoProximas(p: ResumenProximas) {
   if (p.n === 0) return 'Ninguna cuota se renueva';
   const aviso = (texto: string) => <span style={{ color: 'var(--warning)' }}>{texto}</span>;
   if (p.tarjetaCaduca > 0) return aviso(p.tarjetaCaduca === 1 ? '1 tarjeta caduca antes' : `${p.tarjetaCaduca} tarjetas caducan antes`);
-  if (p.aMano > 0) return aviso(p.aMano === 1 ? '1 la cobras tú' : `${p.aMano} las cobras tú`);
+  if (p.aMano > 0) return aviso(p.aMano === 1 ? '1 la cobrás vos' : `${p.aMano} las cobrás vos`);
   return p.n === 1 ? 'se renueva' : 'se renuevan';
 }
 

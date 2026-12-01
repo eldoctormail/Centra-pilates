@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 const PRINCIPIOS = [
   { titulo: 'Precio público', texto: 'Los planes cuestan lo que dice la página de precios, IVA incluido. No hay que pedir presupuesto ni pasar por una demo para saberlo.' },
-  { titulo: 'Sin permanencia', texto: 'Pagas mes a mes o por años, como prefieras. Si te vas, exportas tus alumnas, reservas, suscripciones, recibos y pagos.' },
+  { titulo: 'Sin permanencia', texto: 'Pagás mes a mes o por años, como prefieras. Si te vas, exportás tus alumnas, reservas, suscripciones, recibos y pagos.' },
   { titulo: 'Una persona al otro lado', texto: 'El soporte es por WhatsApp o por email, en español, con alguien que sabe cómo funciona un estudio.' },
   { titulo: 'Lo que se dice, se cumple', texto: ES
     ? 'Cuando una función está en desarrollo lo escribimos así (por ejemplo, el envío automático de facturas a la AEAT), y cuando algo no lo hacemos, también.'
@@ -142,7 +142,7 @@ export default function SobreTentarePage() {
             {METODO.map((m) => <li key={m}>{m}</li>)}
           </ol>
           <p>
-            Si ves un dato desactualizado o un error, escríbenos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> y lo corregimos.
+            Si ves un dato desactualizado o un error, escribinos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> y lo corregimos.
           </p>
         </section>
 
@@ -162,7 +162,7 @@ export default function SobreTentarePage() {
         <section className="st-bloque">
           <h2>Contacto</h2>
           <p>
-            Escríbenos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> o por WhatsApp desde el botón de la web. Para la seguridad de tus datos, mira{' '}
+            Escribinos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> o por WhatsApp desde el botón de la web. Para la seguridad de tus datos, mirá{' '}
             <Link href="/seguridad">cómo los protegemos</Link>.
           </p>
         </section>
@@ -170,7 +170,7 @@ export default function SobreTentarePage() {
 
       <section style={{ padding: '0 var(--w-margen) clamp(64px,8vw,110px)' }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <CtaBlock title="Pruébalo con tu estudio de verdad." body={`${GRATIS_CON_LIMITES}, sin tarjeta y sin permanencia.`} cta={CTA_ALTA} />
+          <CtaBlock title="Probalo con tu estudio de verdad." body={`${GRATIS_CON_LIMITES}, sin tarjeta y sin permanencia.`} cta={CTA_ALTA} />
         </div>
       </section>
 

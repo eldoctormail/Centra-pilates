@@ -219,8 +219,8 @@ export async function GET(req: NextRequest) {
   };
   const tareas = tareasDeHoy(fuentes, ahora);
 
-  const sinPermisoDinero = 'No tienes permiso para ver la facturación.';
-  const sinPermisoEstudios = 'No tienes permiso para ver los estudios.';
+  const sinPermisoDinero = 'No tenés permiso para ver la facturación.';
+  const sinPermisoEstudios = 'No tenés permiso para ver los estudios.';
   const entradaCifras: EntradaCifras = {
     dinero: !puede('billing.read') ? { motivo: sinPermisoDinero }
       : !f ? { motivo: 'No se ha podido leer la facturación.' }

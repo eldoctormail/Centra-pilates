@@ -62,7 +62,7 @@ test('el panel: solo «Cobrar varias» y «Cobrar todos» mandan el lote; el cob
   assert.match(api, /\.\.\.\(lote \? \{ lote: true \} : \{\}\)/, 'el cuerpo solo lleva `lote` cuando lo es');
 });
 
-test('la lista blanca es la del diálogo «¿Cómo lo has cobrado?», ni más ni menos', () => {
+test('la lista blanca es la del diálogo «¿Cómo lo cobraste?», ni más ni menos', () => {
   const dialogo = leer('components/cobros/dialogo-metodo-cobro.tsx');
   const delDialogo = [...dialogo.matchAll(/metodo: '([A-Z_]+)'/g)].map(m => m[1]);
   // El hueco del «pago con el móvil» lo pone la región (lib/cobros/metodo-movil.ts):
@@ -204,7 +204,7 @@ test('cobrado pero sin poder entregar el plan: el servidor lo dice y el lote lo 
   const lote = resumenDeLote([d('aplicada', { renovacionFallida: true }), d('aplicada')]);
   assert.equal(lote.ok, true, 'el dinero entró: no es un lote fallido');
   assert.equal(lote.sinRenovar, 1);
-  assert.equal(textoLoteCobrado(lote), '2 recibos cobrados · 1 sin poder renovar el plan: renuévalo a mano desde la ficha');
+  assert.equal(textoLoteCobrado(lote), '2 recibos cobrados · 1 sin poder renovar el plan: renovalo a mano desde la ficha');
 });
 
 test('trocear reparte en lotes sin perder ni repetir', () => {
@@ -224,9 +224,9 @@ test('un lote sale bien solo si ninguno quedó sin cobrar ni sin confirmar', () 
   assert.equal(textoLoteCobrado(bien), '2 recibos cobrados · 2 ya estaban cobrados · 1 con la factura pendiente de sellar');
   assert.equal(textoLoteCobrado(resumenDeLote([d('aplicada')])), '1 recibo cobrado');
 
-  const mal = resumenDeLote([d('aplicada'), d('no_cobrable', { error: 'Este recibo ya no se puede cobrar.' }), d('sin_confirmar', { error: 'Compruébalo.' })]);
+  const mal = resumenDeLote([d('aplicada'), d('no_cobrable', { error: 'Este recibo ya no se puede cobrar.' }), d('sin_confirmar', { error: 'Comprobalo.' })]);
   assert.equal(mal.ok, false);
-  assert.equal(!mal.ok && mal.error, '1 de 3 cobrados. 1 sin cobrar: Este recibo ya no se puede cobrar. 1 sin confirmar: Compruébalo.');
+  assert.equal(!mal.ok && mal.error, '1 de 3 cobrados. 1 sin cobrar: Este recibo ya no se puede cobrar. 1 sin confirmar: Comprobalo.');
   assert.equal(resumenDeLote([]).ok, true);
 });
 

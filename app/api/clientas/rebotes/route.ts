@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   // Direcciones de TODAS las socias del estudio: quien gestiona clientas, no
   // cualquier persona con sesión de personal (la instructora no las necesita).
-  if (!puedeGestionarClientas(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeGestionarClientas(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });

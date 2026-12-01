@@ -69,7 +69,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'producto',
     name: 'App de marca instalable (PWA)',
     description:
-      'Aplicación web progresiva con el nombre, el logo y los colores del estudio, que una alumna puede instalar en la pantalla de inicio de su móvil desde el navegador, sin pasar por App Store ni Google Play. Se diferencia de una app nativa en que no requiere descarga desde una tienda de aplicaciones.',
+      'Aplicación web progresiva con el nombre, el logo y los colores del estudio, que una alumna puede instalar en la pantalla de inicio de su celular desde el navegador, sin pasar por App Store ni Google Play. Se diferencia de una app nativa en que no requiere descarga desde una tienda de aplicaciones.',
     guia: { href: '/funcionalidades/app-para-alumnas', label: 'App de marca instalable, no nativa' },
   },
   {
@@ -93,7 +93,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'modelo',
     name: 'Pilates reformer',
     description:
-      'Modalidad de pilates que se practica sobre una máquina con muelles y una plataforma deslizante — el "reformer" — que añade resistencia variable al ejercicio. Se diferencia del pilates mat (en el suelo, sin máquina) en el coste de la clase y el aforo por sala.',
+      'Modalidad de pilates que se practica sobre una máquina con muelles y una plataforma deslizante — el "reformer" — que agrega resistencia variable al ejercicio. Se diferencia del pilates mat (en el suelo, sin máquina) en el coste de la clase y el aforo por sala.',
     guia: { href: '/recursos/precios-reformer-mat', label: 'Reformer vs. mat: coste por plaza y precio' },
   },
   {
@@ -111,7 +111,7 @@ const TERMINOS_ESPANA: Termino[] = [
     name: 'Punto de equilibrio de un estudio',
     description:
       'Ocupación media a partir de la cual los ingresos de un estudio cubren sus costes fijos (local, suministros, seguros, software) y los variables (la instructora de cada clase). Por debajo, el estudio pierde dinero aunque sus clases parezcan llenas a ciertas horas.',
-    guia: { href: '/recursos/rentabilidad-estudio-de-pilates', label: 'Calcula el punto de equilibrio de tu estudio' },
+    guia: { href: '/recursos/rentabilidad-estudio-de-pilates', label: 'Calculá el punto de equilibrio de tu estudio' },
   },
   {
     slug: 'comision-por-reserva-marketplace',
@@ -126,7 +126,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'reservas',
     name: 'Lista de espera automática',
     description:
-      'Función de un software de reservas que, cuando una clase está completa y alguien cancela, ofrece automáticamente la plaza liberada a la siguiente persona apuntada en la lista de espera, sin que el estudio tenga que intervenir a mano.',
+      'Función de un software de reservas que, cuando una clase está completa y alguien cancela, ofrece automáticamente la plaza liberada a la siguiente persona anotada en la lista de espera, sin que el estudio tenga que intervenir a mano.',
     guia: { href: '/funcionalidades/lista-de-espera', label: 'Cómo funciona la lista de espera automática' },
   },
   {
@@ -428,7 +428,7 @@ export default function GlosarioPage() {
 
       <section style={{ padding: 'clamp(24px,4vw,40px) clamp(20px,4vw,44px) clamp(64px,8vw,110px)' }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <CtaBlock title="¿Quieres verlo en tu propio estudio?" body="Sin permanencia." />
+          <CtaBlock title="¿Querés verlo en tu propio estudio?" body="Sin permanencia." />
         </div>
       </section>
 

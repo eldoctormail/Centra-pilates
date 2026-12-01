@@ -88,7 +88,7 @@ async function abrirHoja(page: Page) {
   const reservar = page.getByRole('button', { name: /^Reservar clase$/ }).first();
   await expect(reservar).toBeVisible({ timeout: 30_000 });
   await reservar.click();
-  await expect(page.getByText('Confirma tu lugar')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Confirmá tu lugar')).toBeVisible({ timeout: 15_000 });
   return page.locator('[data-tono]').first();
 }
 
@@ -102,8 +102,8 @@ test.describe('Student PWA · hoja de confirmar la reserva', () => {
     await montar(page, { bonoALaVenta: true });
     const aviso = await abrirHoja(page);
     await expect(aviso).toHaveAttribute('data-tono', 'bloqueo');
-    await expect(aviso).toContainText('necesitas un bono');
-    await expect(aviso.locator('[data-icono]'), 'un ✓ encima de «no puedes reservar esto»').toHaveAttribute('data-icono', 'cerrar');
+    await expect(aviso).toContainText('necesitás un bono');
+    await expect(aviso.locator('[data-icono]'), 'un ✓ encima de «no podés reservar esto»').toHaveAttribute('data-icono', 'cerrar');
     const hoja = page.locator('[role="dialog"]').last();
     await expect(hoja.getByRole('button', { name: /^Confirmar/ })).toHaveCount(0);
   });
@@ -148,7 +148,7 @@ test.describe('Student PWA · hoja de confirmar la reserva', () => {
     await montar(page, { conBono: true });
     const aviso = await abrirHoja(page);
     await expect(aviso).toHaveAttribute('data-tono', 'ok');
-    await expect(aviso).toContainText('No pagas nada hoy');
+    await expect(aviso).toContainText('No pagás nada hoy');
     await expect(aviso.locator('[data-icono]')).toHaveAttribute('data-icono', 'hecho');
   });
 

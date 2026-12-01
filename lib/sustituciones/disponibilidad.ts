@@ -54,11 +54,11 @@ export async function guardarDisponibilidad(
   // se salga de su sede y arrastre la disponibilidad de otra.
   const del = await admin
     .from('instructora_disponibilidad').delete().eq('instructor_id', p.instructorId).eq('studio_id', p.studioId);
-  if (del.error) return { ok: false, error: 'No se ha podido guardar tu disponibilidad. Vuelve a intentarlo en unos segundos.' };
+  if (del.error) return { ok: false, error: 'No se ha podido guardar tu disponibilidad. Volvé a intentarlo en unos segundos.' };
 
   if (filas.length > 0) {
     const ins = await admin.from('instructora_disponibilidad').insert(filas);
-    if (ins.error) return { ok: false, error: 'No se ha podido guardar tu disponibilidad. Vuelve a intentarlo en unos segundos.' };
+    if (ins.error) return { ok: false, error: 'No se ha podido guardar tu disponibilidad. Volvé a intentarlo en unos segundos.' };
   }
 
   return { ok: true, guardadas: filas.length };

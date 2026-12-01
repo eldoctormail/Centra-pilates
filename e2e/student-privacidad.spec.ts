@@ -9,7 +9,7 @@ import { SLUG, sembrarSociaCompleta } from './socia-completa';
 // porque «no mintió» también es verdad de un botón que no intentó nada.
 
 const base = `/portal/${SLUG}`;
-const ETIQUETA = 'Escribe «Solicitar la eliminación de mis datos» para confirmar';
+const ETIQUETA = 'Escribí «Solicitar la eliminación de mis datos» para confirmar';
 const FRASE_SIN_TILDE = 'Solicitar la eliminacion de mis datos';
 
 const arriba = async (l: Locator) => (await l.boundingBox())?.y ?? Number.NaN;
@@ -134,8 +134,8 @@ test.describe('Student PWA · privacidad y datos', () => {
     // «¿Qué quieres pedir?» llevaba debajo un segundo título, «Elige una opción».
     await page.getByRole('button', { name: 'Limitar u oponerme al uso de mis datos', exact: true }).click();
     const elegir = page.getByRole('dialog', { name: 'Limitar u oponerme al uso de mis datos' });
-    await expect(elegir.getByRole('heading', { name: '¿Qué quieres pedir?' })).toBeVisible();
-    await expect.soft(elegir.getByText('Elige una opción', { exact: true })).toHaveCount(0);
+    await expect(elegir.getByRole('heading', { name: '¿Qué querés pedir?' })).toBeVisible();
+    await expect.soft(elegir.getByText('Elegí una opción', { exact: true })).toHaveCount(0);
     await elegir.getByRole('button', { name: 'Volver', exact: true }).click();
     // ⚠️ No `toBeHidden()`: la hoja del kit cerrada no se oculta, se desplaza
     // fuera de la pantalla y sigue «visible» para Playwright.
@@ -188,7 +188,7 @@ test.describe('Student PWA · personas bloqueadas', () => {
     await marta.getByRole('button', { name: 'Desbloquear' }).click();
     await expect(page.getByTestId('persona-bloqueada')).toHaveCount(1, { timeout: 15_000 });
     await page.getByTestId('persona-bloqueada').getByRole('button', { name: 'Desbloquear' }).click();
-    await expect(page.getByText('No has bloqueado a nadie.')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('No bloqueaste a nadie.')).toBeVisible({ timeout: 15_000 });
     expect(llamadas).toEqual([
       { ruta: '/api/public/social/companeras/comp-1/desbloquear', cuerpo: { studioId: expect.any(String) } },
       { ruta: '/api/public/mensajeria/conversaciones/conv-9/bloquear', cuerpo: { studioId: expect.any(String), bloquear: false } },

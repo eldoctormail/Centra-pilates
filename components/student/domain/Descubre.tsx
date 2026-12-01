@@ -173,9 +173,9 @@ export function Descubre({ slug, href }: { slug: string; href: (p: string) => st
   if (estado !== 'ready' || !data || data.length === 0) return null;
 
   return (
-    <section aria-label="Descubre" data-testid="descubre">
+    <section aria-label="Descubrí" data-testid="descubre">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 9 }}>
-        <h2 className="t-h2">Descubre</h2>
+        <h2 className="t-h2">Descubrí</h2>
       </div>
       <FilaTarjetas>
         {data.map((t, i) => <Tarjeta key={t.id} t={t} href={href} delay={i * 55} unica={data.length === 1} />)}

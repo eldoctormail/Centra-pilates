@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeApuntarEnClase(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para apuntar a nadie en esta clase.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para anotar a nadie en esta clase.' }, { status: 403 });
   }
 
   const peticion = leerPeticionReservaExterna(await req.json().catch(() => null));
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     .from('integraciones').select('activo')
     .eq('studio_id', sesion.studioId).eq('tipo', plataforma).maybeSingle();
   if (!integracion?.activo) {
-    return NextResponse.json({ error: 'Activa esta plataforma en Configuración → Integraciones para poder apuntar sus reservas.' }, { status: 409 });
+    return NextResponse.json({ error: 'Activá esta plataforma en Configuración → Integraciones para poder anotar sus reservas.' }, { status: 409 });
   }
 
   const r = await crearReservaExterna({ studioId: sesion.studioId, sesionId, reservaId, plataforma, nombre, codigo });

@@ -36,7 +36,7 @@ function fixture(o: { prueba?: 'pago' | 'gratis' | null } = {}) {
   ];
   if (prueba) {
     planes.push({
-      id: 'plan-prueba', studioId: S, nombre: 'Tu primera clase de Reformer', descripcion: 'Conoce el estudio con una clase guiada.',
+      id: 'plan-prueba', studioId: S, nombre: 'Tu primera clase de Reformer', descripcion: 'Conocé el estudio con una clase guiada.',
       tipo: 'PUNTUAL', precio: prueba === 'pago' ? 10 : 0, sesiones: 1, validezDias: 30, activo: true, esPrueba: true,
       tiposClaseIds: ['tc-r'],
     });
@@ -119,7 +119,7 @@ test('pagar la prueba manda el plan de PRUEBA, sin código; un 409 se dice y no 
   await page.getByRole('button', { name: /Reformer a las 10:00/ }).click();
   await expect(page.getByRole('heading', { name: 'Tus datos' })).toBeVisible({ timeout: 30_000 });
   // La prueba ya es la oferta: sin campo de código.
-  await expect(page.getByText('¿Tienes un código promocional?')).toHaveCount(0);
+  await expect(page.getByText('¿Tenés un código promocional?')).toHaveCount(0);
   await rellenarDatos(page);
   await expect.poll(api.intentos, { timeout: 15_000 }).toBeGreaterThan(0);
   expect(api.body()).toMatchObject({ planId: 'plan-prueba', sesionId: 'ses-r', socioEmail: 'nueva@example.com' });
@@ -140,11 +140,11 @@ for (const [nombre, fallo] of [['un 500', { status: 500, body: { error: 'No se h
   });
 }
 
-test('prueba GRATIS: pide cuenta (no pasa por Stripe)', async ({ page }) => {
+test('prueba GRATIS: pedí cuenta (no pasa por Stripe)', async ({ page }) => {
   const api = await abrir(page, 'tab=clases&prueba=1', fixture({ prueba: 'gratis' }));
   await expect(page.getByText('Gratis', { exact: true })).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: /Reformer a las 10:00/ }).click();
-  await expect(page.getByRole('heading', { name: 'Entra para reservar' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Entrá para reservar' })).toBeVisible({ timeout: 30_000 });
   expect(api.intentos()).toBe(0);
 });
 

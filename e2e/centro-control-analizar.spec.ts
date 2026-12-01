@@ -23,7 +23,7 @@ import { montar, ir } from './panel-sembrado';
 const TARDANDO = 'Está tardando más de lo normal; te lo enseño cuando termine.';
 const YA_EN_MARCHA = 'Ya hay un análisis en marcha: te lo enseño cuando termine.';
 const ACABO = 'Acabo de analizar tu estudio. Podrás pedirme otro en unos minutos.';
-const NO_SE_PUDO = 'No he podido poner en marcha el análisis. Vuelve a intentarlo en un momento.';
+const NO_SE_PUDO = 'No he podido poner en marcha el análisis. Volvé a intentarlo en un momento.';
 
 const json = (r: Route, b: unknown, s = 200) =>
   r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(b) });
@@ -74,7 +74,7 @@ async function adelantarHasta(page: Page, listo: () => boolean | Promise<boolean
 
 const boton = (page: Page, nombre: string) => page.getByRole('button', { name: nombre, exact: true });
 
-test('con un análisis en marcha al entrar, sin pulsar nada: pregunta, y al terminar recarga', async ({ page }) => {
+test('con un análisis en marcha al entrar, sin tocar nada: pregunta, y al terminar recarga', async ({ page }) => {
   const cuenta = await centro(page, { enCursoAlCargar: [true, false], sondeo: [true, false] });
   await ir(page, 'centro-de-control');
 

@@ -23,15 +23,15 @@ const FAQ = [
   },
   {
     q: '¿Los bonos caducan?',
-    a: 'Tú decides. Puedes fijar una validez en días desde la compra o dejarlos sin caducidad. Si la fijas, la fecha se calcula al comprar, no al empezar a usarlo.',
+    a: 'Vos decidís. Podés fijar una validez en días desde la compra o dejarlos sin caducidad. Si la fijas, la fecha se calcula al comprar, no al empezar a usarlo.',
   },
   {
     q: '¿Qué es exactamente una plaza fija?',
-    a: 'Un hueco reservado a nombre de una alumna en un día, hora y sala concretos — y en un reformer concreto si trabajas con mapa de puestos. Sus reservas se crean solas cada semana, sin que tenga que entrar a reservar.',
+    a: 'Un hueco reservado a nombre de una alumna en un día, hora y sala concretos — y en un reformer concreto si trabajás con mapa de puestos. Sus reservas se crean solas cada semana, sin que tenga que entrar a reservar.',
   },
   {
     q: '¿Y si una alumna con plaza fija no puede venir un día?',
-    a: 'Cancela como cualquier reserva y se le genera una recuperación: un crédito para otra clase, con fecha de caducidad. Es distinto de devolverle una sesión al bono, porque así queda claro qué pagó ella y qué le concediste tú.',
+    a: 'Cancela como cualquier reserva y se le genera una recuperación: un crédito para otra clase, con fecha de caducidad. Es distinto de devolverle una sesión al bono, porque así queda claro qué pagó ella y qué le concediste vos.',
   },
   {
     q: '¿Puedo congelar la cuota de alguien que se va un mes?',
@@ -63,7 +63,7 @@ export default function BonosPage() {
         </p>
       </Seccion>
 
-      <Seccion id="plan" titulo="Lo que puedes definir en un plan">
+      <Seccion id="plan" titulo="Lo que podés definir en un plan">
         <p>
           Un plan no es solo un precio. Es un precio con reglas, y las reglas son las que hacen que el mismo catálogo sirva
           para un estudio de barrio y para uno con lista de espera.
@@ -71,7 +71,7 @@ export default function BonosPage() {
         <Rejilla
           columnas={2}
           items={[
-            { titulo: 'Validez en días', body: 'Un bono de 10 que caduca a los 90 días desde la compra. O sin caducidad, si prefieres.' },
+            { titulo: 'Validez en días', body: 'Un bono de 10 que caduca a los 90 días desde la compra. O sin caducidad, si preferís.' },
             { titulo: 'Tope semanal', body: 'Ilimitado pero con un máximo de sesiones por semana — para que «ilimitado» no signifique tres clases diarias.' },
             { titulo: 'Tipos de clase que cubre', body: 'El «Bono 10 Reformer» que no sirve para mat. Si no acotas nada, cubre todo.' },
             { titulo: 'Congelación', body: 'Pausar la suscripción empujando la fecha de fin, para que los días parados no se pierdan.' },
@@ -93,27 +93,27 @@ export default function BonosPage() {
         <PlazaFijaYRecuperacion />
         <p>
           La plaza se ancla a un hueco —día de la semana, hora local y sala— y sus reservas se materializan solas con
-          antelación. Si trabajas con mapa de puestos, puede ser incluso «su reformer», el número cuatro, el de la ventana.
+          antelación. Si trabajás con mapa de puestos, puede ser incluso «su reformer», el número cuatro, el de la ventana.
         </p>
         <Limite titulo="Una recuperación no es dinero, y por eso caduca">
           Se concede como crédito con fecha de caducidad, no como sesión devuelta al bono. La diferencia es práctica: sin
-          caducidad se acumulan durante años y acabas con alumnas que tienen derecho a doce clases que nadie recuerda haber
+          caducidad se acumulan durante años y acabás con alumnas que tienen derecho a doce clases que nadie recuerda haber
           concedido.
         </Limite>
       </Seccion>
 
       <Seccion id="caducidades" titulo="Vacaciones, festivos y el cierre de agosto">
         <p>
-          Cierras una semana y de repente tienes un problema administrativo: nadie debería perder días de bono por un cierre
-          tuyo, pero tampoco vas a entrar en cincuenta fichas de una en una. Seleccionas a las alumnas y amplías la
+          Cerrás una semana y de repente tenés un problema administrativo: nadie debería perder días de bono por un cierre
+          tuyo, pero tampoco vas a entrar en cincuenta fichas de una en una. Seleccionás a las alumnas y amplías la
           caducidad de todas a la vez, los días que decidas.
         </p>
         <Rejilla
           items={[
-            { titulo: 'Bonos y recuperaciones', body: 'Se amplían los bonos en vigor y las clases que les debes, en la misma operación.' },
+            { titulo: 'Bonos y recuperaciones', body: 'Se amplían los bonos en vigor y las clases que les debés, en la misma operación.' },
             { titulo: 'Las mensualidades no se tocan', body: 'Ahí esa fecha es la del próximo cobro: moverla no regala días, cambia cuándo se cobra.' },
             { titulo: 'Te dice qué movió', body: 'Cuántos bonos y cuántas recuperaciones, no un «hecho» a secas.' },
-            { titulo: 'Hazlo antes de cerrar', body: 'Lo que ya caducó no vuelve. Ampliar el día 8 no resucita el bono que venció el 3.' },
+            { titulo: 'Hacelo antes de cerrar', body: 'Lo que ya caducó no vuelve. Ampliar el día 8 no resucita el bono que venció el 3.' },
           ]}
         />
         <p>
@@ -128,7 +128,7 @@ export default function BonosPage() {
           Definir el plan es la mitad; la otra es que el dinero entre sin que persigas a nadie.{' '}
           {ES
             ? 'Las cuotas se renuevan y se cobran solas con la tarjeta guardada, los bonos se pueden comprar desde el portal de la alumna, y todo lo que se cobra —salvo el efectivo— genera su factura: la facturación viene encendida.'
-            : 'Cuando toca renovar, a la alumna le llega el aviso y paga desde su app con Mercado Pago; los bonos también se compran desde ahí, y desde cada cobro emites la factura electrónica de ARCA.'}
+            : 'Cuando toca renovar, a la alumna le llega el aviso y paga desde su app con Mercado Pago; los bonos también se compran desde ahí, y desde cada cobro emitís la factura electrónica de ARCA.'}
         </p>
         <p>
           {ES
@@ -144,7 +144,7 @@ export default function BonosPage() {
       </Seccion>
 
       <CierreCta
-        titulo="Monta tu catálogo como vendes de verdad"
+        titulo="Montá tu catálogo como vendés de verdad"
         body="Cuotas, bonos, sueltas y plazas fijas conviviendo, con las reglas de cada una."
       />
     </FeatureShell>

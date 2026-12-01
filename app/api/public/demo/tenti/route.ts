@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
   const porSesion = await rateLimit(`demo-tenti-sid:${sesion.sid}`, { max: 12, windowSeconds: 3600 });
   if (!porSesion.allowed) {
-    return json({ turno: { tipo: 'degradado', motivo: 'limite', texto: 'Hemos hablado mucho por hoy. Elige una de estas demos y la vemos:', alternativas: alternativasSinIa() } });
+    return json({ turno: { tipo: 'degradado', motivo: 'limite', texto: 'Hemos hablado mucho por hoy. Elegí una de estas demos y la vemos:', alternativas: alternativasSinIa() } });
   }
   const global = await rateLimit('demo-tenti-global', { max: TOPE_GLOBAL_DIARIO, windowSeconds: 86_400 });
   if (!global.allowed) {

@@ -35,7 +35,7 @@ async function cargar(studioId: string) {
   const admin = getSupabaseAdmin();
   if (!admin) return { res: NextResponse.json({ error: 'Servidor sin configurar' }, { status: 503 }) } as const;
   const fila = await leerFilaEstudio(admin, studioId);
-  if (!fila) return { res: NextResponse.json({ error: 'No se ha podido leer el estudio. Inténtalo otra vez.' }, { status: 500 }) } as const;
+  if (!fila) return { res: NextResponse.json({ error: 'No se ha podido leer el estudio. Intentalo otra vez.' }, { status: 500 }) } as const;
   return { admin, fila } as const;
 }
 

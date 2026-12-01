@@ -56,12 +56,12 @@ export default function AlumnasInstructoraPage() {
       <div className="px stack" style={{ ['--gap' as string]: 'var(--s-4)', marginTop: 14, paddingBottom: 24 }}>
         {estado === 'loading' && <ListSkeleton n={4} h={64} />}
         {estado === 'error' && <ErrorState cuerpo="No hemos podido cargar tus clientes." onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Para ver a tus clientes necesitas conexión." />}
+        {estado === 'offline' && <OfflineState cuerpo="Para ver a tus clientes necesitás conexión." />}
 
         {data && data.length === 0 && (
           <EmptyState
             ilustracion="calendario"
-            titulo="Todavía no tienes clientes"
+            titulo="Todavía no tenés clientes"
             cuerpo="Aparecerán cuando alguien reserve una de tus clases."
           />
         )}
@@ -86,10 +86,10 @@ export default function AlumnasInstructoraPage() {
         {sinResultados && <p className="t-small t-dim" style={{ margin: 0 }}>Ninguna de tus clientes se llama así.</p>}
 
         {conProxima.length > 0 && (
-          <Grupo titulo="Con clase próxima contigo" alumnas={conProxima} hoy={hoy} href={href} />
+          <Grupo titulo="Con clase próxima con vos" alumnas={conProxima} hoy={hoy} href={href} />
         )}
         {sinProxima.length > 0 && (
-          <Grupo titulo="Sin clase próxima contigo" alumnas={sinProxima} hoy={hoy} href={href} />
+          <Grupo titulo="Sin clase próxima con vos" alumnas={sinProxima} hoy={hoy} href={href} />
         )}
       </div>
     </StudentShell>
@@ -119,7 +119,7 @@ function Grupo({ titulo, alumnas, hoy, href }: {
             <p className="t-meta trunc" style={{ marginTop: 2 }}>
               {a.proxima
                 ? `${etiquetaDia(a.proxima.fecha, hoy)} · ${a.proxima.hora} · ${a.proxima.tipo}`
-                : 'Sin clases próximas contigo'}
+                : 'Sin clases próximas con vos'}
             </p>
           </div>
           <span aria-hidden className="t-faint" style={{ display: 'flex', flexShrink: 0 }}>

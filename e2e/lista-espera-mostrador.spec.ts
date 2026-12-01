@@ -134,10 +134,10 @@ async function montarCalendario(page: Page) {
 
 async function abrirBuscador(page: Page) {
   await page.getByRole('button', { name: /Reformer/ }).first().click({ timeout: 30_000 });
-  await page.getByRole('button', { name: 'Añadir cliente a la clase' }).click();
+  await page.getByRole('button', { name: 'Agregar cliente a la clase' }).click();
 }
 
-test.describe('Apuntar a alguien a una clase llena', () => {
+test.describe('Anotar a alguien a una clase llena', () => {
   test('el buscador avisa de que la clase está llena antes de elegir', async ({ page }) => {
     await montarCalendario(page);
     await abrirBuscador(page);
@@ -160,7 +160,7 @@ test.describe('Apuntar a alguien a una clase llena', () => {
     // Nada escrito todavía.
     expect(altas).toHaveLength(0);
 
-    await dialogo.getByRole('button', { name: 'No, déjalo' }).click();
+    await dialogo.getByRole('button', { name: 'No, dejalo' }).click();
     await expect(dialogo).toHaveCount(0);
     expect(altas).toHaveLength(0);
   });

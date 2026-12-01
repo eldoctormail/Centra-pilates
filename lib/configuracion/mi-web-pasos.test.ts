@@ -40,7 +40,7 @@ test('el progreso cuenta dirección, presentación y widgets, nunca lo opcional'
   assert.equal(p.total, 3);
   assert.equal(p.hechos, 1);
   assert.equal(p.titulo, 'Tu página ya recibe reservas');
-  assert.match(p.frase, /cómo te presentas y ponla en tu web/);
+  assert.match(p.frase, /cómo te presentás y ponela en tu web/);
   // Network apagado y la página visible no restan nada.
   const todo: DatosMiWeb = { ...BASE, descripcion: true, widgets: { nombres: ['Horario y reservas'], aviso: null } };
   const lleno = progresoMiWeb(pasosMiWeb(todo), todo);

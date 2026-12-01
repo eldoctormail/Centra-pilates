@@ -404,7 +404,7 @@ test('emails del panel: cada tipo con su rol (clase ajena)', () => {
     cambio: ['PROPIETARIO', 'MANAGER', 'RECEPCION'],
     recordatorio: ['PROPIETARIO', 'MANAGER', 'RECEPCION'],
   };
-  assert.deepEqual(Object.keys(permitidos).sort(), [...TIPOS_EMAIL_PANEL].sort(), 'un tipo nuevo necesita su rol aquí');
+  assert.deepEqual(Object.keys(permitidos).sort(), [...TIPOS_EMAIL_PANEL].sort(), 'un tipo nuevo necesita su rol acá');
   for (const tipo of TIPOS_EMAIL_PANEL) {
     for (const rol of TODOS_LOS_ROLES) {
       assert.equal(puedeEnviarEmail(rol, tipo), permitidos[tipo].includes(rol), `${tipo} · ${rol}`);

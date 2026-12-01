@@ -14,13 +14,13 @@ const tipo = (c: number | null, m: number | null = null, d: number | null = null
 // ── Plazo de cancelación ────────────────────────────────────────────────────
 
 test('sin tipos de clase, manda el plazo del estudio', () => {
-  assert.equal(frasePlazoCancelacion(ESTUDIO, []), 'Cancela gratis hasta 12 h antes.');
+  assert.equal(frasePlazoCancelacion(ESTUDIO, []), 'Cancelá gratis hasta 12 h antes.');
 });
 
 test('con todos los tipos heredando, sigue siendo el del estudio', () => {
   assert.equal(
     frasePlazoCancelacion(ESTUDIO, [tipo(null), tipo(null)]),
-    'Cancela gratis hasta 12 h antes.',
+    'Cancelá gratis hasta 12 h antes.',
   );
 });
 
@@ -29,7 +29,7 @@ test('⚠️ cuando los tipos NO coinciden se anuncia el MÁS ESTRICTO', () => {
   // del estudio) en un estudio donde el Reformer exige 24. Quien cancelaba a
   // 18 h creía llegar a tiempo y perdía la clase.
   const r = frasePlazoCancelacion(ESTUDIO, [tipo(null), tipo(24)]);
-  assert.equal(r, 'Cancela gratis hasta 24 h antes, según la clase.');
+  assert.equal(r, 'Cancelá gratis hasta 24 h antes, según la clase.');
 });
 
 test('equivocarse hacia el lado estricto es el único error que no cuesta dinero', () => {
@@ -43,14 +43,14 @@ test('un tipo con override IGUAL al del estudio no cuenta como variación', () =
   // ahí mandaría a comprobar algo que no cambia.
   assert.equal(
     frasePlazoCancelacion(ESTUDIO, [tipo(12), tipo(null)]),
-    'Cancela gratis hasta 12 h antes.',
+    'Cancelá gratis hasta 12 h antes.',
   );
 });
 
 test('sin ningún plazo en ninguna clase, se dice que no lo hay', () => {
   const sinPlazo: ReglasEstudio = { ...ESTUDIO, cancelacionVentanaHoras: 0 };
-  assert.equal(frasePlazoCancelacion(sinPlazo, []), 'Cancela gratis cuando quieras.');
-  assert.equal(frasePlazoCancelacion(sinPlazo, [tipo(null)]), 'Cancela gratis cuando quieras.');
+  assert.equal(frasePlazoCancelacion(sinPlazo, []), 'Cancelá gratis cuando quieras.');
+  assert.equal(frasePlazoCancelacion(sinPlazo, [tipo(null)]), 'Cancelá gratis cuando quieras.');
 });
 
 test('si UNA sola clase tiene plazo, deja de ser «cuando quieras»', () => {
@@ -59,7 +59,7 @@ test('si UNA sola clase tiene plazo, deja de ser «cuando quieras»', () => {
   const sinPlazo: ReglasEstudio = { ...ESTUDIO, cancelacionVentanaHoras: 0 };
   assert.equal(
     frasePlazoCancelacion(sinPlazo, [tipo(null), tipo(24)]),
-    'Cancela gratis hasta 24 h antes, según la clase.',
+    'Cancelá gratis hasta 24 h antes, según la clase.',
   );
 });
 
@@ -74,7 +74,7 @@ test('sin antelación mínima no se dice NADA, ni una frase vacía', () => {
 
 test('con antelación mínima, se anuncia ANTES de intentar reservar', () => {
   const e: ReglasEstudio = { ...ESTUDIO, reservaVentanaMinimaMinutos: 120 };
-  assert.equal(fraseAntelacionMinima(e, []), 'Reserva con al menos 2 h de antelación.');
+  assert.equal(fraseAntelacionMinima(e, []), 'Reservá con al menos 2 h de antelación.');
 });
 
 test('si varía por clase se anuncia la MÁS LARGA, al revés que la cancelación', () => {
@@ -84,7 +84,7 @@ test('si varía por clase se anuncia la MÁS LARGA, al revés que la cancelació
   const e: ReglasEstudio = { ...ESTUDIO, reservaVentanaMinimaMinutos: 30 };
   assert.equal(
     fraseAntelacionMinima(e, [tipo(null, null), tipo(null, 180)]),
-    'Reserva con al menos 3 h de antelación, según la clase.',
+    'Reservá con al menos 3 h de antelación, según la clase.',
   );
 });
 

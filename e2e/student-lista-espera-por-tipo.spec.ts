@@ -40,7 +40,7 @@ test.describe('Student PWA · lista de espera por tipo de clase', () => {
     await montar(page, false);
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const completa = page.getByRole('button', { name: 'Clase completa' });
-    await expect(completa, 'debería decir que está completa y no dejar pulsar').toBeVisible({ timeout: 30_000 });
+    await expect(completa, 'debería decir que está completa y no dejar tocar').toBeVisible({ timeout: 30_000 });
     await expect(completa).toBeDisabled();
     await expect(
       page.getByRole('button', { name: /lista de espera/i }),

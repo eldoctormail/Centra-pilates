@@ -356,7 +356,7 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
               <div className="flex flex-col items-center gap-2 px-6 py-16 text-center">
                 <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground"><Inbox size={22} /></span>
                 <p className="text-[14px] font-semibold text-foreground">Todo al día</p>
-                <p className="text-[12.5px] text-muted-foreground">Aquí te avisamos de reservas, bajas, cobros y lo que necesite tu atención.</p>
+                <p className="text-[12.5px] text-muted-foreground">Acá te avisamos de reservas, bajas, cobros y lo que necesite tu atención.</p>
               </div>
             ) : porDia(items).map(g => (
               <section key={g.titulo} aria-label={g.titulo}>
@@ -433,7 +433,7 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
             {items.length === 0 ? (
               <div className="flex flex-col items-center gap-2 py-10 text-muted-foreground">
                 <Inbox size={26} />
-                <p className="text-[13px]">No tienes notificaciones</p>
+                <p className="text-[13px]">No tenés notificaciones</p>
               </div>
             ) : items.map(n => (
               <button

@@ -58,12 +58,12 @@ test('propietaria: la barra del Centro de Control lleva al chat; una pregunta tr
   expect(n.cuerpos[0]).toEqual({ pregunta: '¿Qué clases hay mañana?' });
   await expect(chat(page).getByTestId('chat-pregunta')).toHaveText('¿Qué clases hay mañana?');
   const respuesta = chat(page).getByTestId('chat-respuesta');
-  await expect(respuesta).toContainText('Mañana tienes 5 clases con 30 clientes apuntados.');
+  await expect(respuesta).toContainText('Mañana tenés 5 clases con 30 clientes anotados.');
   // El nombre llegó aparte y se pinta donde iba la marca.
   await expect(respuesta).toContainText('con Marta Ruiz: está llena');
   await expect(respuesta).not.toContainText('[EQUIPO_1]');
   const metricas = chat(page).locator('[data-bloque="metricas"]');
-  await expect(metricas.locator('[data-metrica="Clientes apuntados"]')).toContainText('30');
+  await expect(metricas.locator('[data-metrica="Clientes anotados"]')).toContainText('30');
   await expect(metricas.locator('[data-metrica="Cobrado este mes"]')).toContainText('frente a septiembre');
   const clases = chat(page).locator('[data-bloque="clases"]');
   await expect(clases.locator('[data-clase]')).toHaveCount(5);
@@ -92,7 +92,7 @@ test('sin saldo: el texto exacto, y Tenti en fallo', async ({ page }) => {
   const n = await conAsistente(page, { responder: (r) => json(r, { error: 'Sin consultas disponibles', codigo: 'SIN_SALDO', disponibles: 0 }, 429) });
   await abrirDesdeLaBarra(page);
   await sugerencia(page, '¿Cuántos clientes activos tengo?').click();
-  await expect(chat(page).getByRole('alert')).toHaveText('Has usado las consultas de este mes. Vuelven el 1 de noviembre.');
+  await expect(chat(page).getByRole('alert')).toHaveText('Usaste las consultas de este mes. Vuelven el 1 de noviembre.');
   expect(n.preguntas).toBeGreaterThan(0);
   await expect(tenti(page)).toHaveAttribute('data-momento', 'fallo');
   await expect(chat(page).getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
@@ -117,7 +117,7 @@ test('la IA no responde (500) y la red se cae: el texto exacto y «Reintentar»,
 
   caso = 'bien';
   await chat(page).getByRole('button', { name: 'Reintentar' }).last().click();
-  await expect(chat(page).getByTestId('chat-respuesta').last()).toContainText('Mañana tienes 5 clases');
+  await expect(chat(page).getByTestId('chat-respuesta').last()).toContainText('Mañana tenés 5 clases');
   expect(n.preguntas).toBe(3);
 });
 
@@ -262,7 +262,7 @@ for (const tema of ['claro', 'oscuro'] as const) {
       // Un stream que se queda a medias (page.route no entrega por partes): el
       // fetch de POST /api/asistente se sustituye en la página por uno que
       // empuja medio turno y no cierra.
-      const parcial = ndjson([...RESPUESTA.slice(0, 5), { t: 'texto', delta: 'Mañana tienes 5 clases con 30 clientes apuntados. La que pide atención es la de las 19:00 con [EQUIPO_1]' }]);
+      const parcial = ndjson([...RESPUESTA.slice(0, 5), { t: 'texto', delta: 'Mañana tenés 5 clases con 30 clientes anotados. La que pide atención es la de las 19:00 con [EQUIPO_1]' }]);
       await page.addInitScript((cuerpo) => {
         const original = window.fetch.bind(window);
         window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {

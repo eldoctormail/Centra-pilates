@@ -26,10 +26,10 @@ const BASICO = {
   marca: MARCA,
   preheader: 'Tu lugar está confirmado',
   titular: 'Tu lugar está reservado',
-  parrafos: ['Hola Ana, ya tienes sitio.'],
+  parrafos: ['Hola Ana, ya tenés sitio.'],
   detalle: { titulo: 'Reformer Iniciación', filas: [{ label: 'Fecha', value: 'Lunes 4 de agosto' }] },
   boton: { href: 'https://app.example.com/portal/casa', texto: 'Ver mis clases' },
-  nota: 'Cancela con antelación si no puedes venir.',
+  nota: 'Cancelá con antelación si no podés venir.',
   conPortada: true,
 };
 
@@ -57,7 +57,7 @@ test('el preheader está, va oculto y no deja que Gmail siga leyendo el cuerpo',
   assert.match(html, /(&nbsp;&zwnj;){10,}/, 'sin relleno, Gmail enseña el principio del correo detrás del asunto');
 });
 
-test('todo el estilo va en línea: las clases solo sirven para el móvil', () => {
+test('todo el estilo va en línea: las clases solo sirven para el celular', () => {
   const html = correoEstudio(BASICO);
   const clases = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)));
   assert.deepEqual([...clases].sort(), ['h1-mobile', 'px-mobile', 'w-full'],

@@ -41,7 +41,7 @@ test('contrato TS↔SQL: los umbrales y los límites son los mismos números', (
   assert.match(SQL, new RegExp(`> p_hoy - ${DIAS_HASTA_INACTIVO}\\n`));
 });
 
-test('solo lectura de verdad: la migración no añade columnas a `studios` ni la actualiza', () => {
+test('solo lectura de verdad: la migración no agrega columnas a `studios` ni la actualiza', () => {
   // Cualquier UPDATE de `studios` dispara el trigger que recalcula el contrato: las marcas viven aparte.
   assert.doesNotMatch(SQL, /alter table public\.studios/i);
   assert.doesNotMatch(SQL, /update public\.studios/i);

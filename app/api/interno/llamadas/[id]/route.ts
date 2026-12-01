@@ -32,6 +32,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     });
     return NextResponse.json({ ok: true });
   } catch (e) {
-    return errorInterno('interno/llamadas:POST', e, 'No se ha podido marcar la llamada. Inténtalo otra vez.');
+    return errorInterno('interno/llamadas:POST', e, 'No se ha podido marcar la llamada. Intentalo otra vez.');
   }
 }

@@ -89,7 +89,7 @@ export function SegundoPaso({ slug, nombreEstudio, pideLaApp = false, alTerminar
   const pedirCorreo = useCallback(async (reenviar: boolean) => {
     setCorreo({ tipo: 'enviando' }); setError(null);
     const token = await tokenActual();
-    const r = token ? await enviarCodigoCorreo(token, reenviar, slug ?? undefined) : { tipo: 'error' as const, mensaje: 'Tu sesión ha caducado. Vuelve a entrar.' };
+    const r = token ? await enviarCodigoCorreo(token, reenviar, slug ?? undefined) : { tipo: 'error' as const, mensaje: 'Tu sesión ha caducado. Volvé a entrar.' };
     if (r.tipo === 'enviado') { const t = Date.now(); setAhora(t); setCorreo({ tipo: 'enviado', reenviarDesde: t + r.esperaSegundos * 1000 }); return; }
     if (r.tipo === 'error') { setCorreo({ tipo: 'enviado', reenviarDesde: Date.now() }); setError(r.mensaje); return; }
     // El correo no vale en esta sesión (entró sin contraseña, cambió la
@@ -119,7 +119,7 @@ export function SegundoPaso({ slug, nombreEstudio, pideLaApp = false, alTerminar
     try {
       if (metodo === 'correo') {
         const token = await tokenActual();
-        if (!token) { setError('Tu sesión ha caducado. Vuelve a entrar.'); return; }
+        if (!token) { setError('Tu sesión ha caducado. Volvé a entrar.'); return; }
         const r = await verificarCodigoCorreo(token, codigo, recordar);
         if (r.ok) { irDentro(); return; }
         setCodigo('');
@@ -148,8 +148,8 @@ export function SegundoPaso({ slug, nombreEstudio, pideLaApp = false, alTerminar
   if (estado.tipo === 'sin-sesion') {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <h2 className="t-h1">Vuelve a entrar</h2>
-        <p className="t-meta">Tu sesión ha terminado. Entra con tu cuenta para continuar.</p>
+        <h2 className="t-h1">Volvé a entrar</h2>
+        <p className="t-meta">Tu sesión ha terminado. Entrá con tu cuenta para continuar.</p>
         <Link href={entrarHref} className="btn btn--primary">Entrar</Link>
       </div>
     );
@@ -168,8 +168,8 @@ export function SegundoPaso({ slug, nombreEstudio, pideLaApp = false, alTerminar
               ? 'Enviándote un código a tu correo…'
               : <>Te hemos enviado un código de 6 dígitos a <b style={{ overflowWrap: 'anywhere' }}>{estado.email ?? 'tu correo'}</b>. Caduca en {MINUTOS_CODIGO_CORREO} minutos.</>
             : nombreEstudio
-              ? <>Abre tu app de autenticación y escribe el código de <b>{nombreEstudio}</b>.</>
-              : 'Abre tu app de autenticación y escribe su código.'}
+              ? <>Abrí tu app de autenticación y escribí el código de <b>{nombreEstudio}</b>.</>
+              : 'Abrí tu app de autenticación y escribí su código.'}
         </p>
       </div>
 
@@ -196,7 +196,7 @@ export function SegundoPaso({ slug, nombreEstudio, pideLaApp = false, alTerminar
         <span style={{ fontSize: 'var(--t-small)', color: 'var(--foreground)' }}>
           No volver a pedirlo en este dispositivo
           <span className="t-meta" style={{ display: 'block' }}>
-            Durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que entres. Desmárcalo si este móvil lo usa más gente.
+            Durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que entres. Desmarcalo si este celular lo usa más gente.
           </span>
         </span>
       </label>
@@ -230,7 +230,7 @@ export function SegundoPaso({ slug, nombreEstudio, pideLaApp = false, alTerminar
       </div>
 
       <p className="t-meta" style={{ textAlign: 'center', marginTop: 4 }}>
-        ¿Has perdido el acceso a tu app y a tu correo? Habla con {nombreEstudio ?? 'tu estudio'}: puede quitarte la verificación.
+        ¿Perdiste el acceso a tu app y a tu correo? Hablá con {nombreEstudio ?? 'tu estudio'}: puede quitarte la verificación.
       </p>
       <button
         type="button" onClick={() => void salir()}

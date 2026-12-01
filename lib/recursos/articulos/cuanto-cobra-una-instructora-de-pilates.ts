@@ -22,7 +22,7 @@ const articulo: Articulo = {
   respuesta:
     'Contratada, una instructora de pilates cobra como mínimo lo que marca el convenio estatal de instalaciones deportivas y gimnasios: 16.279,89 € brutos al año una monitora de una sola disciplina, según las tablas de 2025. En 2026 manda el salario mínimo, 17.094 € al año a jornada completa, porque es más alto. Por horas, las ofertas activas que revisamos en septiembre de 2026 pagaban de 8 a 30 € la hora; la cifra más repetida era 20 €, y las de reformer pagaban más.',
   entradilla:
-    'Cuánto cobra una instructora de pilates depende de cómo le pagues, y cada forma tiene su mínimo: el convenio y el salario mínimo si la contratas, y el mercado si te factura por horas. Aquí tienes las cifras oficiales, lo que se está pagando de verdad y cuánto le cuesta a tu estudio cada opción.',
+    'Cuánto cobra una instructora de pilates depende de cómo le pagues, y cada forma tiene su mínimo: el convenio y el salario mínimo si la contratás, y el mercado si te factura por horas. Acá tenés las cifras oficiales, lo que se está pagando de verdad y cuánto le cuesta a tu estudio cada opción.',
   secciones: [
     {
       id: 'contratada-o-autonoma',
@@ -31,18 +31,18 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Contratada, la instructora cobra una nómina con su salario base, dos pagas extra y los pluses del convenio, y tu estudio cotiza por ella a la Seguridad Social. Autónoma, te emite una factura por las clases que da, con IVA, y es ella quien paga su cuota, sus impuestos y sus días sin clases.',
+            'Contratada, la instructora cobra una nómina con su salario base, dos pagás extra y los pluses del convenio, y tu estudio cotiza por ella a la Seguridad Social. Autónoma, te emite una factura por las clases que da, con IVA, y es ella quien paga su cuota, sus impuestos y sus días sin clases.',
         },
         {
           t: 'p',
           texto:
-            'La diferencia no es solo de papeleo. Con una nómina pagas también las vacaciones y las cotizaciones, pero tienes a alguien disponible en los horarios que organizas. Con una factura pagas solo las horas de clase, y a cambio la agenda de la instructora es suya, no tuya.',
+            'La diferencia no es solo de papeleo. Con una nómina pagás también las vacaciones y las cotizaciones, pero tenés a alguien disponible en los horarios que organizás. Con una factura pagás solo las horas de clase, y a cambio la agenda de la instructora es suya, no tuya.',
         },
         {
           t: 'nota',
           titulo: 'Ojo con el falso autónomo',
           texto:
-            'La ley presume que hay contrato de trabajo cuando alguien presta un servicio por cuenta y dentro del ámbito de organización y dirección de otro a cambio de una retribución (Estatuto de los Trabajadores, artículos 1.1 y 8.1). Si la instructora da tus clases, en tu horario, en tu local y con tus normas, esa relación se parece más a una nómina que a una factura. Antes de elegir, háblalo con tu gestoría.',
+            'La ley presume que hay contrato de trabajo cuando alguien presta un servicio por cuenta y dentro del ámbito de organización y dirección de otro a cambio de una retribución (Estatuto de los Trabajadores, artículos 1.1 y 8.1). Si la instructora da tus clases, en tu horario, en tu local y con tus normas, esa relación se parece más a una nómina que a una factura. Antes de elegir, hablalo con tu gestoría.',
         },
       ],
     },
@@ -62,7 +62,7 @@ const articulo: Articulo = {
         },
         {
           t: 'tabla',
-          cabecera: ['Categoría', 'Grupo', 'Salario base anual', 'Mensual (14 pagas)', 'Por hora'],
+          cabecera: ['Categoría', 'Grupo', 'Salario base anual', 'Mensual (14 pagás)', 'Por hora'],
           filas: [
             ['Monitora unidisciplinar', '4, nivel I', '16.279,89 €', '1.162,85 €', '9,29 €'],
             ['Monitora multidisciplinar', '3, nivel II', '16.680,87 €', '1.191,49 €', '9,52 €'],
@@ -74,7 +74,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            '**En 2026 esas cifras se han quedado cortas para las monitoras.** El salario mínimo interprofesional de 2026 es de 1.221 € al mes en 14 pagas, 17.094 € al año (Real Decreto 126/2026), y ninguna de las tres primeras categorías de la tabla llega. A jornada completa, lo mínimo que puedes pagar en cómputo anual es el SMI; a tiempo parcial, la parte proporcional. Como referencia, 17.094 € entre las 1.752 horas anuales del convenio salen a unos 9,76 € brutos por hora (cálculo propio).',
+            '**En 2026 esas cifras se han quedado cortas para las monitoras.** El salario mínimo interprofesional de 2026 es de 1.221 € al mes en 14 pagás, 17.094 € al año (Real Decreto 126/2026), y ninguna de las tres primeras categorías de la tabla llega. A jornada completa, lo mínimo que podés pagar en cómputo anual es el SMI; a tiempo parcial, la parte proporcional. Como referencia, 17.094 € entre las 1.752 horas anuales del convenio salen a unos 9,76 € brutos por hora (cálculo propio).',
         },
         {
           t: 'p',
@@ -90,7 +90,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Para ver el mercado real revisamos el 25 de septiembre de 2026 las ofertas de pilates con salario publicado en JobToday, más una de Talent.com y otra de Indeed. Casi todas son de la Comunidad de Madrid: tómalas como referencia de gran ciudad.',
+            'Para ver el mercado real revisamos el 25 de septiembre de 2026 las ofertas de pilates con salario publicado en JobToday, más una de Talent.com y otra de Indeed. Casi todas son de la Comunidad de Madrid: tomalas como referencia de gran ciudad.',
         },
         {
           t: 'tabla',
@@ -113,7 +113,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Los portales de salarios ayudan poco y no coinciden entre sí. Talent.com calcula para «instructor de pilates» una media de 13.700 € al año o 7,03 € la hora, por debajo del SMI a jornada completa, así que tómala con cautela. Indeed no tiene una media propia de pilates: la de «instructor/a» de cualquier disciplina es de 17,45 € la hora, con 59 salarios y actualizada el 20 de septiembre de 2026. Para negociar, fíate más de las ofertas de tu zona que de una media nacional.',
+            'Los portales de salarios ayudan poco y no coinciden entre sí. Talent.com calcula para «instructor de pilates» una media de 13.700 € al año o 7,03 € la hora, por debajo del SMI a jornada completa, así que tomala con cautela. Indeed no tiene una media propia de pilates: la de «instructor/a» de cualquier disciplina es de 17,45 € la hora, con 59 salarios y actualizada el 20 de septiembre de 2026. Para negociar, fiate más de las ofertas de tu zona que de una media nacional.',
         },
       ],
     },
@@ -143,12 +143,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            '**Ejemplo:** una monitora a jornada completa con el SMI de 2026, 17.094 € al año, le cuesta a tu estudio unos 22.846 € al año (el salario más un 33,65 %), es decir, unos 13 € por cada una de las 1.752 horas de trabajo. Si además cubres sus vacaciones o sus bajas con otra persona, súmalo.',
+            '**Ejemplo:** una monitora a jornada completa con el SMI de 2026, 17.094 € al año, le cuesta a tu estudio unos 22.846 € al año (el salario más un 33,65 %), es decir, unos 13 € por cada una de las 1.752 horas de trabajo. Si además cubrís sus vacaciones o sus bajas con otra persona, sumalo.',
         },
         {
           t: 'p',
           texto:
-            'Si te factura como autónoma, pagas su tarifa más un 21 % de IVA, que recuperas si tu estudio cobra con IVA (la DGT lo confirma para entrenadores que facturan a gimnasios en la consulta V0759-26; más en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates)). Y si está dada de alta como profesional, que para la DGT es el grupo 826 del IAE, le **retienes un 15 % de IRPF** en cada factura, o un 7 % en su año de inicio y los dos siguientes si te lo comunica (artículo 95 del Reglamento del IRPF). Esa retención no es un coste extra: se la descuentas a ella y la ingresas tú a Hacienda.',
+            'Si te factura como autónoma, pagás su tarifa más un 21 % de IVA, que recuperas si tu estudio cobra con IVA (la DGT lo confirma para entrenadores que facturan a gimnasios en la consulta V0759-26; más en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates)). Y si está dada de alta como profesional, que para la DGT es el grupo 826 del IAE, le **retenés un 15 % de IRPF** en cada factura, o un 7 % en su año de inicio y los dos siguientes si te lo comunica (artículo 95 del Reglamento del IRPF). Esa retención no es un coste extra: se la descontás a ella y la ingresás vos a Hacienda.',
         },
         {
           t: 'p',
@@ -157,7 +157,7 @@ const articulo: Articulo = {
         },
         {
           t: 'llamada',
-          texto: 'Si quieres ver lo que ingresa cada clase menos lo que cuesta su instructora, Centra lo calcula por ti.',
+          texto: 'Si querés ver lo que ingresa cada clase menos lo que cuesta su instructora, Centra lo calcula por vos.',
         },
       ],
     },
@@ -185,7 +185,7 @@ const articulo: Articulo = {
     },
     {
       id: 'como-fijar-lo-que-pagas',
-      titulo: 'Cómo fijar lo que pagas a tus instructoras',
+      titulo: 'Cómo fijar lo que pagás a tus instructoras',
       bloques: [
         {
           t: 'pasos',
@@ -193,22 +193,22 @@ const articulo: Articulo = {
             {
               titulo: 'Parte del mínimo legal',
               texto:
-                'Si la contratas, la tabla del convenio de su categoría o el SMI, lo que sea mayor en cómputo anual. Si es autónoma no hay mínimo legal, pero sí el mercado de tu zona.',
+                'Si la contratás, la tabla del convenio de su categoría o el SMI, lo que sea mayor en cómputo anual. Si es autónoma no hay mínimo legal, pero sí el mercado de tu zona.',
             },
             {
-              titulo: 'Compara con las ofertas cercanas',
+              titulo: 'Compará con las ofertas cercanas',
               texto:
-                'Busca ofertas de pilates con salario en tu ciudad y en tu tipo de clase, suelo o máquinas. Es mejor referencia para negociar que cualquier media.',
+                'Buscá ofertas de pilates con salario en tu ciudad y en tu tipo de clase, suelo o máquinas. Es mejor referencia para negociar que cualquier media.',
             },
             {
-              titulo: 'Calcula el coste por clase',
+              titulo: 'Calculá el coste por clase',
               texto:
-                'Divide lo que te cuesta la hora, nómina con cotizaciones o factura, entre las alumnas que suele tener esa clase. Así sabes qué clases pagan su instructora y cuáles no.',
+                'Dividí lo que te cuesta la hora, nómina con cotizaciones o factura, entre las alumnas que suele tener esa clase. Así sabés qué clases pagan su instructora y cuáles no.',
             },
             {
               titulo: 'Pacta las sustituciones por escrito',
               texto:
-                'Quién cubre una baja, con cuánto aviso y a qué tarifa. Con Centra lanzas la búsqueda de sustituta y das tú el visto bueno o, en el plan gratis, Estudio y Cadena (o con un complemento de 12 €/mes), dejas que se resuelva sola; y si nadie acepta te avisa en vez de cancelar la clase. Más en [sustituciones](/funcionalidades/sustituciones) y en [gestión de instructoras](/funcionalidades/gestion-de-instructoras).',
+                'Quién cubre una baja, con cuánto aviso y a qué tarifa. Con Centra lanzas la búsqueda de sustituta y das vos el visto bueno o, en el plan gratis, Estudio y Cadena (o con un complemento de 12 €/mes), dejás que se resuelva sola; y si nadie acepta te avisa en vez de cancelar la clase. Más en [sustituciones](/funcionalidades/sustituciones) y en [gestión de instructoras](/funcionalidades/gestion-de-instructoras).',
             },
           ],
         },
@@ -218,7 +218,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Cuánto gana un profesor de pilates en España al mes?',
-      a: 'Contratado a jornada completa, al menos el salario mínimo de 2026: 1.221 € brutos al mes en 14 pagas, porque las tablas del convenio de gimnasios para monitores quedan por debajo. En las ofertas que revisamos en septiembre de 2026 había jornadas completas de pilates con máquinas de 1.350 € y de 1.500 a 1.700 € al mes.',
+      a: 'Contratado a jornada completa, al menos el salario mínimo de 2026: 1.221 € brutos al mes en 14 pagás, porque las tablas del convenio de gimnasios para monitores quedan por debajo. En las ofertas que revisamos en septiembre de 2026 había jornadas completas de pilates con máquinas de 1.350 € y de 1.500 a 1.700 € al mes.',
     },
     {
       q: '¿Cuánto gana un profesor de pilates por hora?',
@@ -226,11 +226,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué convenio se aplica a una instructora de pilates?',
-      a: 'En general, el V Convenio colectivo estatal de instalaciones deportivas y gimnasios, que cubre a las empresas de servicios de ejercicio físico. Galicia tiene un convenio autonómico propio. Confirma con tu gestoría cuál te corresponde.',
+      a: 'En general, el V Convenio colectivo estatal de instalaciones deportivas y gimnasios, que cubre a las empresas de servicios de ejercicio físico. Galicia tiene un convenio autonómico propio. Confirmá con tu gestoría cuál te corresponde.',
     },
     {
       q: '¿Puedo pagar a una instructora de pilates como autónoma?',
-      a: 'Sí, si de verdad trabaja por su cuenta. Si da tus clases en tu horario, en tu local y bajo tu organización, la ley presume que hay contrato de trabajo. Como autónoma te factura con un 21 % de IVA y, si es profesional, le retienes un 15 % de IRPF, o un 7 % en sus primeros años.',
+      a: 'Sí, si de verdad trabaja por su cuenta. Si da tus clases en tu horario, en tu local y bajo tu organización, la ley presume que hay contrato de trabajo. Como autónoma te factura con un 21 % de IVA y, si es profesional, le retenés un 15 % de IRPF, o un 7 % en sus primeros años.',
     },
     {
       q: '¿Cuánto le cuesta al estudio una monitora a jornada completa?',
@@ -338,7 +338,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Sabe cuánto te cuesta cada clase y organiza las bajas con tu visto bueno',
     texto:
-      'Con Centra ves la rentabilidad de cada clase, lo que ingresa menos lo que cuesta su instructora, y gestionas las sustituciones sin perder el control. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+      'Con Centra ves la rentabilidad de cada clase, lo que ingresa menos lo que cuesta su instructora, y gestionás las sustituciones sin perder el control. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Comprobar si se han publicado en el BOE las tablas salariales de 2026 o el VI Convenio estatal de instalaciones deportivas y gimnasios: a 25-sep-2026 no constaban, y UGT informaba en mayo de 2026 de que no había acuerdo.',

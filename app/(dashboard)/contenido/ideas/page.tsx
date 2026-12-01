@@ -104,7 +104,7 @@ export default function IdeasPage() {
             </div>
             <div className="space-y-1.5">
               <label htmlFor={`${uid}-2`} className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Notas</label>
-              <textarea id={`${uid}-2`} rows={3} className={cn(inputCls, 'resize-y')} value={notas} onChange={(e) => setNotas(e.target.value)} placeholder="Describe la idea…" />
+              <textarea id={`${uid}-2`} rows={3} className={cn(inputCls, 'resize-y')} value={notas} onChange={(e) => setNotas(e.target.value)} placeholder="Describí la idea…" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">

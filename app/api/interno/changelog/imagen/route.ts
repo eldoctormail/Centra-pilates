@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   const file = form?.get('file');
   if (!(file instanceof File)) return NextResponse.json({ error: 'Falta la imagen.' }, { status: 400 });
   if (!TIPOS_IMAGEN_CAMBIO.includes(file.type)) {
-    return NextResponse.json({ error: 'Formato no admitido. Usa PNG, JPG o WEBP.' }, { status: 400 });
+    return NextResponse.json({ error: 'Formato no admitido. Usá PNG, JPG o WEBP.' }, { status: 400 });
   }
   if (file.size > MAX_BYTES_IMAGEN_CAMBIO) {
     return NextResponse.json({ error: 'La imagen no puede superar 2 MB.' }, { status: 400 });

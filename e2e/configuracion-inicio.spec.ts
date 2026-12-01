@@ -117,18 +117,18 @@ test.describe('En el portátil', () => {
     await expect(resumen(page, 'cobros')).toHaveText('IVA 10 %');
   });
 
-  test('sin nada que revisar, «Revisa esto» no sale ni hay pastillas de estado', async ({ page }) => {
+  test('sin nada que revisar, «Revisá esto» no sale ni hay pastillas de estado', async ({ page }) => {
     await panel(page);
     await inicioCargado(page);
-    await expect(page.getByRole('heading', { level: 2, name: 'Revisa esto' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: 'Revisá esto' })).toHaveCount(0);
     await expect(page.locator('[data-estado-ajuste]')).toHaveCount(0);
   });
 
-  test('sin NIF, «Revisa esto» lo dice, su fila también, y lleva a la tarjeta', async ({ page }) => {
+  test('sin NIF, «Revisá esto» lo dice, su fila también, y lleva a la tarjeta', async ({ page }) => {
     await panel(page, { nif: '' });
     await inicioCargado(page);
 
-    const revisa = page.getByRole('region', { name: 'Revisa esto' });
+    const revisa = page.getByRole('region', { name: 'Revisá esto' });
     await expect(revisa).toBeVisible();
     await expect(revisa.getByRole('link')).toHaveCount(1);
     await expect(fila(page, 'cobros').locator('[data-estado-ajuste]')).toHaveText('Falta el NIF');
@@ -155,7 +155,7 @@ test.describe('En el portátil', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Lo básico', exact: true })).toHaveCount(0);
 
     await buscador.fill('nada que se parezca');
-    await expect(cuantos).toHaveText('Nada con «nada que se parezca». Prueba con otra palabra.');
+    await expect(cuantos).toHaveText('Nada con «nada que se parezca». Probá con otra palabra.');
 
     await buscador.fill('lista de espera');
     await expect(cuantos).toHaveText(/^\d+ resultados?$/);

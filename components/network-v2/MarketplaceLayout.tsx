@@ -94,10 +94,10 @@ export async function MarketplaceLayout({
           {perfiles.length === 0 ? (
             <div className="rounded-[22px] p-10 text-center" style={{ background: NW_SAND_2 }}>
               <p className="text-[22px] font-extrabold">
-                ¿Buscas en otra zona? Todavía estamos construyendo la network allí.
+                ¿Buscás en otra zona? Todavía estamos construyendo la network allí.
               </p>
               <p className="mt-2 text-[14px]" style={{ color: NW_MUTED }}>
-                Prueba con otra ciudad o especialidad, o sé de las primeras en publicar tu perfil.
+                Probá con otra ciudad o especialidad, o sé de las primeras en publicar tu perfil.
               </p>
               <div className="mt-6 flex items-center justify-center gap-3 flex-wrap">
                 <Link href="/network/instructoras" className="px-5 py-2.5 rounded-full text-[13.5px] font-bold text-white" style={{ background: NW_PRODUCTO }}>
@@ -108,9 +108,9 @@ export async function MarketplaceLayout({
                 </Link>
               </div>
               <div className="mt-8 pt-7 max-w-[420px] mx-auto text-left" style={{ borderTop: `1px solid ${NW_BORDE}` }}>
-                <p className="text-[14.5px] font-extrabold text-center">¿Eres un estudio y buscas instructora?</p>
+                <p className="text-[14.5px] font-extrabold text-center">¿Sos un estudio y buscás instructora?</p>
                 <p className="mt-1 mb-4 text-[13px] text-center" style={{ color: NW_MUTED }}>
-                  Cuéntanos qué necesitas y te avisamos en cuanto encaje un perfil.
+                  Contanos qué necesitás y te avisamos en cuanto encaje un perfil.
                 </p>
                 <FormularioInteresEstudio variante="compacto" ciudadSugerida={tituloCiudad ?? undefined} />
               </div>

@@ -132,7 +132,7 @@ export function PasoPonlo({
       // Decir «copiado» y que no lo esté es peor que decir que no: se iría a
       // su web a pegar nada y daría por roto el widget.
       if (detalles.current) detalles.current.open = true;
-      showToast(`No se ha podido copiar. Abre «Ver ${esEnlace ? 'el enlace' : 'el código'}», selecciónalo y cópialo a mano.`, { variant: 'error' });
+      showToast(`No se ha podido copiar. Abrí «Ver ${esEnlace ? 'el enlace' : 'el código'}», seleccionalo y copialo a mano.`, { variant: 'error' });
       return;
     }
     onCopiado(firma);
@@ -161,7 +161,7 @@ export function PasoPonlo({
     if (!(await copiarAlPortapapeles(mensaje.cuerpo))) { showToast('No se ha podido copiar el mensaje.', { variant: 'error' }); return; }
     onCopiado(firma);
     marcar('mensaje');
-    showToast('Mensaje copiado: pégalo en un correo o en WhatsApp.');
+    showToast('Mensaje copiado: pegalo en un correo o en WhatsApp.');
   }
 
   async function compartir() {
@@ -222,7 +222,7 @@ export function PasoPonlo({
   return (
     <div className="space-y-4">
       <Tarjeta
-        titulo={falta ? 'Te falta un dato' : yaPegado ? 'Ya lo tienes en tu web' : plataforma === 'sinweb' ? 'Ya está. Ahora compártelo' : 'Ya está. Ahora ponlo en tu web'}
+        titulo={falta ? 'Te falta un dato' : yaPegado ? 'Ya lo tenés en tu web' : plataforma === 'sinweb' ? 'Ya está. Ahora compártelo' : 'Ya está. Ahora ponelo en tu web'}
         subtitulo={`${w.respuesta} · ${forma.toLowerCase()}${plataforma ? ` · ${nombrePlataforma(plataforma)}` : ''}`}
       >
         {estiloSinAplicar && (
@@ -255,7 +255,7 @@ export function PasoPonlo({
               <p className="flex items-start gap-2 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-[12.5px] leading-relaxed text-foreground">
                 <Info size={15} aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
                 <span className="min-w-0">
-                  Tu web tiene {esEnlace ? 'un enlace' : 'un código'} de antes: si cambias qué enseña, tendrás que pegarlo otra vez. Cópialo aquí y pégalo en lugar del anterior una sola vez; desde entonces, esos cambios llegarán con «{textosPublicar.boton}».
+                  Tu web tiene {esEnlace ? 'un enlace' : 'un código'} de antes: si cambiás qué enseña, tendrás que pegarlo otra vez. Copialo acá y pegalo en lugar del anterior una sola vez; desde entonces, esos cambios llegarán con «{textosPublicar.boton}».
                   {botonDeAntes && ' Con este, el botón que abre la ventana también seguirá el estilo de tus widgets.'}
                 </span>
               </p>
@@ -270,12 +270,12 @@ export function PasoPonlo({
               {preparando ? 'Preparando tu código…' : etiquetaCopiar}
             </button>
             <p className="text-center text-[12px] text-muted-foreground">
-              {copiado && !desfase ? `Lo copiaste aquí el ${fechaCorta(copiado.en)}.` : !copiado ? 'Aún no lo has copiado desde aquí.' : 'Lo que copiaste antes ya no es lo de ahora.'}
+              {copiado && !desfase ? `Lo copiaste acá el ${fechaCorta(copiado.en)}.` : !copiado ? 'Aún no lo copiaste desde acá.' : 'Lo que copiaste antes ya no es lo de ahora.'}
               {yaPegado && ` No hace falta pegarlo otra vez: lo que enseña llega con «${textosPublicar.boton}».`}
             </p>
             {botonDeAntes && !codigoAntiguo && (
               <p className="text-center text-[12px] leading-relaxed text-muted-foreground">
-                El botón que ya tienes pegado es de un código anterior y no cambia con el estilo de tus widgets. Si copias este y lo pegas en lugar del de antes, cambiará solo.
+                El botón que ya tenés pegado es de un código anterior y no cambia con el estilo de tus widgets. Si copiás este y lo pegás en lugar del de antes, cambiará solo.
               </p>
             )}
             <span className="sr-only" role="status" aria-live="polite">{recienCopiado === 'codigo' ? 'Copiado al portapapeles' : ''}</span>
@@ -284,7 +284,7 @@ export function PasoPonlo({
 
         {!falta && (agencia ? (
           <div className="rounded-xl border border-border p-3.5">
-            <h4 className="mb-2 text-[13.5px] font-semibold text-foreground">Mándaselo a quien te lleva la web</h4>
+            <h4 className="mb-2 text-[13.5px] font-semibold text-foreground">Mandáselo a quien te lleva la web</h4>
             {envio}
           </div>
         ) : v2 ? (
@@ -322,7 +322,7 @@ export function PasoPonlo({
         {!falta && (
           <div className="flex flex-wrap items-center justify-between gap-2">
             {!v2 && !agencia && plataforma !== 'sinweb' ? (
-              <Plegable titulo="¿Te lleva la web otra persona? Mándaselo" className="min-w-0 flex-1">{envio}</Plegable>
+              <Plegable titulo="¿Te lleva la web otra persona? Mandáselo" className="min-w-0 flex-1">{envio}</Plegable>
             ) : <span />}
             <a href={guiaDe(plataforma, metodo)} target="_blank" rel="noopener" className={cn('inline-flex min-h-11 items-center gap-1.5 text-[12.5px] font-medium text-foreground underline underline-offset-2 hover:no-underline', FOCO)}>
               <BookOpen size={14} aria-hidden />Guía paso a paso
@@ -473,7 +473,7 @@ function ParaQuienHaceLaWeb({ entrada, metodo, receta, falta, cambiar, onMetodo,
             </Ajuste>
           )}
 
-          <Ajuste etiqueta="Nombre para tus estadísticas" descripcion="Si pones este mismo widget en dos sitios (tu web e Instagram), dale un nombre distinto a cada uno para saber de dónde viene cada reserva. Letras, números y guiones; vacío, sin nombre.">
+          <Ajuste etiqueta="Nombre para tus estadísticas" descripcion="Si ponés este mismo widget en dos sitios (tu web e Instagram), dale un nombre distinto a cada uno para saber de dónde viene cada reserva. Letras, números y guiones; vacío, sin nombre.">
             <input
               aria-label="Nombre para tus estadísticas"
               aria-invalid={invalida || undefined}
@@ -488,7 +488,7 @@ function ParaQuienHaceLaWeb({ entrada, metodo, receta, falta, cambiar, onMetodo,
           {metodo === 'iframe' && (
             <AjusteInterruptor
               etiqueta="Carga diferida"
-              descripcion="No carga hasta que la visitante baja hasta él: la web abre más rápido. Déjala encendida salvo que el widget esté arriba del todo."
+              descripcion="No carga hasta que la visitante baja hasta él: la web abre más rápido. Dejala encendida salvo que el widget esté arriba del todo."
               on={c.cargaDiferida}
               onChange={v => cambiar({ cargaDiferida: v })}
             />

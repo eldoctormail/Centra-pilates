@@ -45,6 +45,6 @@ export async function POST(req: NextRequest) {
       semanaEnCurso: r.semanaEnCurso,
     });
   } catch (err) {
-    return errorInterno('public/racha:POST', err, 'No hemos podido cargar tu racha. Vuelve a intentarlo.');
+    return errorInterno('public/racha:POST', err, 'No hemos podido cargar tu racha. Volvé a intentarlo.');
   }
 }

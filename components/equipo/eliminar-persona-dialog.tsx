@@ -89,7 +89,7 @@ export function EliminarPersonaDialog({ persona, onClose, onEliminada }: {
                   </p>
                   <div className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3">
                     <AlertTriangle size={16} className="text-destructive shrink-0 mt-0.5" aria-hidden />
-                    <p className="text-foreground/90">{NO_SE_PUEDE_DESHACER} Si solo quieres que no aparezca en el equipo, déjala de baja: así se puede recuperar.</p>
+                    <p className="text-foreground/90">{NO_SE_PUEDE_DESHACER} Si solo querés que no aparezca en el equipo, dejala de baja: así se puede recuperar.</p>
                   </div>
                   <label className="flex items-start gap-2.5 cursor-pointer text-foreground">
                     <input

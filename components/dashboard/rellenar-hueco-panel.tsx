@@ -133,7 +133,7 @@ export function RellenarHuecoPanel({
       onCambio();
       cerrar();
     } catch {
-      setResultado({ mal: true, texto: 'No hemos podido conectar. Revisa tu conexión e inténtalo otra vez.' });
+      setResultado({ mal: true, texto: 'No hemos podido conectar. Revisá tu conexión e intentalo otra vez.' });
     } finally {
       // En `finally`: sin esto, una excepción dejaba el botón en «Ofreciendo…»
       // para siempre y no había forma de reintentar sin recargar.
@@ -162,7 +162,7 @@ export function RellenarHuecoPanel({
         setResultado({
           mal: true,
           texto: res.status === 503
-            ? `${data?.error ?? 'El envío automático no está disponible'}. Puedes escribirles una a una con el icono de WhatsApp de su fila.`
+            ? `${data?.error ?? 'El envío automático no está disponible'}. Podés escribirles una a una con el icono de WhatsApp de su fila.`
             : data?.error ?? 'No se ha podido avisar',
         });
         return;
@@ -181,7 +181,7 @@ export function RellenarHuecoPanel({
       onAviso(texto);
       cerrar();
     } catch {
-      setResultado({ mal: true, texto: 'No hemos podido conectar. Revisa tu conexión e inténtalo otra vez.' });
+      setResultado({ mal: true, texto: 'No hemos podido conectar. Revisá tu conexión e intentalo otra vez.' });
     } finally {
       setEnviando(null);
     }
@@ -212,7 +212,7 @@ export function RellenarHuecoPanel({
           <EmptyState
             icono={Users}
             titulo="No hay nadie que encaje"
-            descripcion="Nadie tiene ahora mismo bono o plan activo para esta clase y haber venido antes. Puedes apuntar a quien quieras desde la propia clase."
+            descripcion="Nadie tiene ahora mismo bono o plan activo para esta clase y haber venido antes. Podés anotar a quien quieras desde la propia clase."
             compacto
           />
         ) : (
@@ -342,7 +342,7 @@ export function RellenarHuecoPanel({
                   : <><Send size={14} /> Avisar a {seleccionadas.length || 'las'} seleccionada{seleccionadas.length === 1 ? '' : 's'}</>}
               </Button>
               <p className="mt-2 text-[11px] text-muted-foreground">
-                Se envía por WhatsApp a quien tenga teléfono, si tienes WhatsApp Business
+                Se envía por WhatsApp a quien tenga teléfono, si tenés WhatsApp Business
                 conectado; al resto, por email. No se avisa a quien no ha dado consentimiento
                 de marketing ni a quien ya recibió un aviso de esta clase en las últimas 24 h.
                 Salen como mucho {AVISOS_HUECO_POR_PLAZA} avisos por lugar libre.
@@ -350,7 +350,7 @@ export function RellenarHuecoPanel({
             </>
           ) : (
             <p className="text-[11px] text-muted-foreground">
-              El aviso automático solo lo puede lanzar la propietaria. Puedes escribir
+              El aviso automático solo lo puede lanzar la propietaria. Podés escribir
               a cada una desde el icono de WhatsApp de su fila.
             </p>
           )}

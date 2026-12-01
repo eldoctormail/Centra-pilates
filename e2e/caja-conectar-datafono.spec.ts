@@ -130,7 +130,7 @@ test('sin datáfono, el botón lo conecta y se vuelve a la misma venta con el da
 test('un código que Stripe rechaza se dice junto al campo, y no se da por conectado', async ({ page }) => {
   const c = await montar(page, {
     emparejado: false, lectura: SIN_DATAFONO,
-    conectar: (route) => json(route, { error: 'Ese código no vale o ha caducado. Genera otro en el datáfono y vuelve a escribirlo.', falta: 'codigo' }, 400),
+    conectar: (route) => json(route, { error: 'Ese código no vale o ha caducado. Generá otro en el datáfono y volvé a escribirlo.', falta: 'codigo' }, 400),
   });
   await abrirCobro(page);
   await page.getByRole('button', { name: /^Conectar datáfono/ }).click();
@@ -221,7 +221,7 @@ test('SumUp sin cuenta: la dueña sale a SumUp a conectarla, avisada de que la v
   await page.getByRole('button', { name: /^Conectar datáfono/ }).click();
   await page.getByRole('button', { name: /Un SumUp Solo/ }).click();
 
-  await expect(page.getByText('Conecta tu cuenta de SumUp')).toBeVisible();
+  await expect(page.getByText('Conectá tu cuenta de SumUp')).toBeVisible();
   await expect(page.getByText(/la venta que estabas cobrando no se guarda/)).toBeVisible();
   await page.getByRole('button', { name: /Conectar mi cuenta de SumUp/ }).click();
 
@@ -240,7 +240,7 @@ test('SumUp sin cuenta y sin ser la dueña: lo dice, y no intenta nada', async (
   await page.getByRole('button', { name: /^Conectar datáfono/ }).click();
   await page.getByRole('button', { name: /Un SumUp Solo/ }).click();
 
-  await expect(page.getByText('Pide que conecten la cuenta')).toBeVisible();
+  await expect(page.getByText('Pedí que conecten la cuenta')).toBeVisible();
   await expect(page.getByRole('button', { name: /Conectar mi cuenta de SumUp/ })).toHaveCount(0);
   expect(c.lecturas).toBeGreaterThan(0);
   expect(c.oauth).toBe(0);
@@ -250,7 +250,7 @@ test('un código del Solo que SumUp rechaza se dice junto al campo, y no se da p
   const c = await montar(page, {
     emparejado: false, cobro: { stripeConectado: false, sumupDisponible: true },
     lectura: SIN_STRIPE_CON_SUMUP(SUMUP_CON_CUENTA),
-    conectar: (route) => json(route, { error: 'Ese código no vale o ha caducado. Vuelve a pulsar Conectar en el Solo y escribe el nuevo.', falta: 'codigo' }, 400),
+    conectar: (route) => json(route, { error: 'Ese código no vale o ha caducado. Volvé a tocar Conectar en el Solo y escribí el nuevo.', falta: 'codigo' }, 400),
   });
   await abrirCobro(page);
   await page.getByRole('button', { name: /^Conectar datáfono/ }).click();
@@ -275,7 +275,7 @@ test('con Stripe y sin SumUp para el estudio: el Solo y el datáfono del banco s
   // Pulsarlos no abre nada: ni la cuenta de SumUp ni ninguna conexión.
   await sumup.click({ force: true });
   await banco.click({ force: true });
-  await expect(page.getByText('Conecta tu datáfono')).toBeVisible();
+  await expect(page.getByText('Conectá tu datáfono')).toBeVisible();
   expect(c.lecturas).toBeGreaterThan(0);
   expect(c.oauth).toBe(0);
   expect(c.conexiones).toBe(0);

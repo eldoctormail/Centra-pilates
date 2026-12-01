@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   const { data: fila, error: eFila } = await admin
     .from('studios').select(`id, cadena_id, subscription_id, ${COLUMNAS_PLAN}`)
     .eq('id', sesion.studioId).maybeSingle();
-  if (eFila) return errorInterno('billing/cambiar-plan:leer', eFila, 'No se ha podido comprobar tu plan. Vuelve a intentarlo.');
+  if (eFila) return errorInterno('billing/cambiar-plan:leer', eFila, 'No se ha podido comprobar tu plan. Volvé a intentarlo.');
   if (!fila) return NextResponse.json({ error: 'Estudio no encontrado' }, { status: 404 });
   const studio = { ...planDeFila(fila), cadenaId: fila.cadena_id as string | null, subscriptionId: fila.subscription_id as string | null };
   const motivo = motivoNoCambioPlan(studio, body?.plan);
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
 
   const claveLock = claveCheckoutLock('studio', fila.id as string);
   if (!(await reclamarCheckoutLock(admin, claveLock))) {
-    return NextResponse.json({ error: 'Ya hay un cambio de tu suscripción en marcha. Espera unos segundos.' }, { status: 409 });
+    return NextResponse.json({ error: 'Ya hay un cambio de tu suscripción en marcha. Esperá unos segundos.' }, { status: 409 });
   }
   try {
     const stripe = new Stripe(key, { apiVersion: '2026-06-24.dahlia' });
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
       // vía), o hay una línea que no es nuestra: no se toca nada.
       const yaNoEsFounding = !lineas.some((l) => planDePriceId(l.price?.id) === 'BASE');
       return yaNoEsFounding
-        ? NextResponse.json({ error: 'Tu suscripción ya no es de Founding Studio. Recarga la página.', codigo: 'ya-lo-tiene' }, { status: 409 })
+        ? NextResponse.json({ error: 'Tu suscripción ya no es de Founding Studio. Recargá la página.', codigo: 'ya-lo-tiene' }, { status: 409 })
         : NextResponse.json({ error: MENSAJE_NO_CAMBIO_PLAN.revisar, codigo: 'revisar' }, { status: 409 });
     }
     // Mismo intervalo que el plan de ahora: si no, Stripe facturaría y cobraría en
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
       { plan: planDePriceId, addon: addonDePriceId },
     );
     if (lectura.plan !== 'ESTUDIO' || lectura.addons.length > 0 || (despues.status !== 'active' && despues.status !== 'trialing')) {
-      return NextResponse.json({ error: 'No se ha podido completar el cambio. Vuelve a intentarlo en unos segundos.' }, { status: 409 });
+      return NextResponse.json({ error: 'No se ha podido completar el cambio. Volvé a intentarlo en unos segundos.' }, { status: 409 });
     }
     const { error: eGuardar } = await admin.from('studios').update({ plan: 'ESTUDIO', addons: [] }).eq('id', fila.id);
     if (eGuardar) {
@@ -127,7 +127,7 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ ok: true, plan: 'ESTUDIO' });
   } catch (err) {
-    return errorInterno('billing/cambiar-plan:POST', err, 'No se ha podido confirmar el cambio de plan. Recarga la página en unos segundos para ver cómo ha quedado.');
+    return errorInterno('billing/cambiar-plan:POST', err, 'No se ha podido confirmar el cambio de plan. Recargá la página en unos segundos para ver cómo ha quedado.');
   } finally {
     await liberarCheckoutLock(admin, claveLock);
   }

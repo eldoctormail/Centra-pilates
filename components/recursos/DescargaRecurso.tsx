@@ -21,7 +21,7 @@ type Estado =
   | { tipo: 'enviado'; email: string; novedades: boolean }
   | { tipo: 'error'; mensaje: string };
 
-const FALLO_RED = 'No hemos podido enviártela. Revisa tu conexión y vuelve a intentarlo.';
+const FALLO_RED = 'No hemos podido enviártela. Revisá tu conexión y volvé a intentarlo.';
 
 export function DescargaRecurso(props: { recurso: string; formato: string; llamada: string; promesa: string }) {
   const id = useId();
@@ -37,7 +37,7 @@ export function DescargaRecurso(props: { recurso: string; formato: string; llama
     if (estado.tipo === 'enviando') return;
     const limpio = email.trim();
     if (!EMAIL_VALIDO.test(limpio)) {
-      setEstado({ tipo: 'error', mensaje: 'Escribe un email válido.' });
+      setEstado({ tipo: 'error', mensaje: 'Escribí un email válido.' });
       return;
     }
     // El estado de carga va ANTES del captcha: el token tarda segundos en
@@ -67,7 +67,7 @@ export function DescargaRecurso(props: { recurso: string; formato: string; llama
         return;
       }
       const datos = (await res.json().catch(() => null)) as { error?: string } | null;
-      setEstado({ tipo: 'error', mensaje: datos?.error || 'No hemos podido enviártela. Vuelve a intentarlo en un rato.' });
+      setEstado({ tipo: 'error', mensaje: datos?.error || 'No hemos podido enviártela. Volvé a intentarlo en un rato.' });
     } catch {
       setEstado({ tipo: 'error', mensaje: FALLO_RED });
     } finally {
@@ -91,11 +91,11 @@ export function DescargaRecurso(props: { recurso: string; formato: string; llama
       {estado.tipo === 'enviado' ? (
         <div role="status" style={{ marginTop: 12 }}>
           <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.55 }}>
-            Te la hemos enviado a <strong>{estado.email}</strong>. Si no la ves en unos minutos, mira en spam o en promociones.
+            Te la hemos enviado a <strong>{estado.email}</strong>. Si no la ves en unos minutos, mirá en spam o en promociones.
           </p>
           {estado.novedades && (
             <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: '#5A5A52' }}>
-              Si es la primera vez que pides las novedades, confírmalas con el botón del correo.
+              Si es la primera vez que pedís las novedades, confirmalas con el botón del correo.
             </p>
           )}
         </div>

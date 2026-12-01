@@ -134,7 +134,7 @@ function Contenido({ socioId, nombre, ella, lo, canalInicial, onCerrar, onHecho 
         </fieldset>
 
         <fieldset>
-          <legend className="mb-1.5 text-[12.5px] font-semibold text-foreground">Qué te dijo <span className="font-normal text-muted-foreground">(si lo sabes)</span></legend>
+          <legend className="mb-1.5 text-[12.5px] font-semibold text-foreground">Qué te dijo <span className="font-normal text-muted-foreground">(si lo sabés)</span></legend>
           <div className="flex flex-wrap gap-1.5">
             {RESULTADOS_CONTACTO.map(r => (
               <button
@@ -151,7 +151,7 @@ function Contenido({ socioId, nombre, ella, lo, canalInicial, onCerrar, onHecho 
           </div>
           {resultado === 'NO_QUIERE_SEGUIR' && (
             <p className="mt-2 text-[12.5px] text-muted-foreground text-pretty">
-              El Centro de Control dejará de proponerte recuperar{lo}: solo te avisará si es {ella} quien intenta volver. Si quieres dar{lo} de baja, se hace aparte desde su ficha.
+              El Centro de Control dejará de proponerte recuperar{lo}: solo te avisará si es {ella} quien intenta volver. Si querés dar{lo} de baja, se hace aparte desde su ficha.
             </p>
           )}
         </fieldset>
@@ -162,7 +162,7 @@ function Contenido({ socioId, nombre, ella, lo, canalInicial, onCerrar, onHecho 
             value={nota}
             onChange={e => setNota(e.target.value.slice(0, NOTA_CONTACTO_MAX))}
             rows={3}
-            placeholder="Ej.: Ha tenido mucho lío en el trabajo; vuelve la semana que viene."
+            placeholder="Ej.: Ha tenido mucho lío en el trabajo; volvé la semana que viene."
             className="w-full resize-none rounded-xl border border-input bg-card px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [@media(pointer:fine)]:text-[13.5px]"
           />
           <span className="mt-1 flex justify-between gap-3 text-[11.5px] text-muted-foreground">
@@ -198,7 +198,7 @@ function Contenido({ socioId, nombre, ella, lo, canalInicial, onCerrar, onHecho 
             disabled={!canal || enviando}
             className="min-h-10 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:brightness-95 disabled:opacity-50"
           >
-            {enviando ? 'Apuntando…' : 'Apuntarlo'}
+            {enviando ? 'Anotando…' : 'Anotarlo'}
           </button>
         </div>
       </DialogContent>
@@ -219,12 +219,12 @@ export function PreguntaTrasContacto({ nombre, canal, onApuntar, onDescartar }: 
   return (
     <div role="status" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-brand/30 bg-brand/[0.06] px-4 py-3">
       <p className="min-w-0 flex-1 text-[13.5px] text-foreground text-pretty">
-        <strong className="font-semibold">{canal === 'LLAMADA' ? `¿Has hablado con ${nombre}?` : `¿Le has escrito a ${nombre}?`}</strong>{' '}
-        <span className="text-muted-foreground">Apúntalo y el equipo sabrá qué te dijo.</span>
+        <strong className="font-semibold">{canal === 'LLAMADA' ? `¿Hablaste con ${nombre}?` : `¿Le escribiste a ${nombre}?`}</strong>{' '}
+        <span className="text-muted-foreground">Anotalo y el equipo sabrá qué te dijo.</span>
       </p>
       <div className="flex shrink-0 items-center gap-1.5">
         <button type="button" onClick={onApuntar} className="min-h-10 rounded-xl bg-primary px-3.5 text-[13px] font-semibold text-primary-foreground hover:brightness-95">
-          Apuntarlo
+          Anotarlo
         </button>
         <button type="button" onClick={onDescartar} aria-label="Ahora no" className="flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground">
           <X size={16} aria-hidden />

@@ -113,7 +113,7 @@ test('claveDeCopia: la versión que dirá la página, solo con forma medible y c
   assert.equal(claveDeCopia(null), null);
 });
 
-test('registrarCopia (nuevaCopia): guarda forma, foto y versión, y la copia de antes pasa al historial', () => {
+test('registrarCopia (nuevaCopia): guardá forma, foto y versión, y la copia de antes pasa al historial', () => {
   const en = '2026-09-20T10:00:00.000Z';
   const primera = nuevaCopia(undefined, { firma: 'f1', en, metodo: 'iframe', config: FOTO, contenido: 'c1uno' });
   assert.deepEqual(primera, { firma: 'f1', en, metodo: 'iframe', config: FOTO, contenido: 'c1uno' });
@@ -191,7 +191,7 @@ test('esCopiaCompleta: el código entero, con los espacios que ponga el navegado
   assert.equal(esCopiaCompleta(CODIGO.slice(0, 80), CODIGO), false);
   assert.equal(esCopiaCompleta(CODIGO.split('\n')[0], CODIGO), false);
   // «Seleccionar todo» en la página lleva el código dentro, pero no es él.
-  assert.equal(esCopiaCompleta(`Ponlo en tu web\nCopiar código\n${CODIGO}\nSi lo cambias, cópialo otra vez`, CODIGO), false);
+  assert.equal(esCopiaCompleta(`Ponelo en tu web\nCopiar código\n${CODIGO}\nSi lo cambiás, copialo otra vez`, CODIGO), false);
   // Sin código no hay nada que copiar, aunque la selección también esté vacía.
   assert.equal(esCopiaCompleta('', ''), false);
   assert.equal(esCopiaCompleta('  ', ' \n '), false);

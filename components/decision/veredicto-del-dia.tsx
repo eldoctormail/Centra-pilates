@@ -67,7 +67,7 @@ function EjemploDelUmbral() {
         cuesta un minuto; recuperarla cuando se dé de baja, mucho más.
       </p>
       <p className="mt-2 text-[11.5px] text-muted-foreground">
-        Con tus datos reales, aquí tendrás su nombre, la evidencia y un botón para resolverlo.
+        Con tus datos reales, acá tendrás su nombre, la evidencia y un botón para resolverlo.
       </p>
     </div>
   );

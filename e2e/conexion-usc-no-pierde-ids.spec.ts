@@ -77,7 +77,7 @@ async function montar(page: Page, opts: { apiDisponible: boolean; ventaCortada?:
 const interruptorUsc = (page: Page) => page.getByRole('switch', { name: 'Vendo en Urban Sports Club' });
 
 test.describe('Urban Sports Club: los IDs de la conexión no se pierden', () => {
-  test('apagar «Vendo aquí» conserva el proveedor y la ubicación', async ({ page }) => {
+  test('apagar «Vendo acá» conserva el proveedor y la ubicación', async ({ page }) => {
     const guardados = await montar(page, { apiDisponible: true });
     await expect(page.getByTestId('conexion-usc')).toBeVisible();
     // En su ficha, su fila (con su logo, como el resto) dice que está conectada.
@@ -150,7 +150,7 @@ test.describe('Urban Sports Club: sin contrato o suspendido, la pantalla no dice
     await expect(fila).toContainText('En pausa');
     await expect(fila).toContainText('Sin publicar · tu cuenta está suspendida');
     await expect(fila).not.toContainText('Conectado');
-    await expect(page.getByText('Vendo aquí · en pausa: tu cuenta está suspendida')).toBeVisible();
+    await expect(page.getByText('Vendo acá · en pausa: tu cuenta está suspendida')).toBeVisible();
     await expect(page.getByTestId('conexion-usc')).toContainText('En pausa: tu cuenta está suspendida');
     await expect(page.getByText(/van solos/)).toHaveCount(0);
     // Los IDs siguen ahí y se pueden tocar: los necesita el cron para retirar lo publicado.
@@ -160,14 +160,14 @@ test.describe('Urban Sports Club: sin contrato o suspendido, la pantalla no dice
   test('con contrato, lo de siempre: conectada y «van solos»', async ({ page }) => {
     await montar(page, { apiDisponible: true });
     await expect(page.locator('#plataformas-externas-urban_sports_club')).toContainText('Conectado');
-    await expect(page.getByText('Vendo aquí · conectada: el horario y las reservas van solos')).toBeVisible();
+    await expect(page.getByText('Vendo acá · conectada: el horario y las reservas van solos')).toBeVisible();
     await expect(page.getByText('En pausa')).toHaveCount(0);
   });
 });
 
 test.describe('Urban Sports Club: los IDs no se pueden quitar a otro estudio', () => {
   test('el servidor los rechaza: la pantalla enseña SU mensaje, sin decir de quién son, y no da el guardado por bueno', async ({ page }) => {
-    const mensaje = 'No hemos podido conectar con esos IDs de Urban Sports Club. Revísalos con ellos o escríbenos.';
+    const mensaje = 'No hemos podido conectar con esos IDs de Urban Sports Club. Revisalos con ellos o escribinos.';
     const guardados = await montar(page, { apiDisponible: true, rechazo: { status: 409, error: mensaje } });
     const form = page.getByTestId('conexion-usc');
     await form.getByLabel('ID de proveedor').fill('11111111-1111-4111-8111-111111111111');

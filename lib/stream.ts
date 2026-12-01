@@ -42,11 +42,11 @@ export async function crearSubidaDirecta(opts: { nombre: string; maxDurationSeco
       | null;
     if (!res.ok || !json?.success || !json.result) {
       console.error('[stream]', res.status, json?.errors?.[0]?.message ?? '(sin detalle)');
-      return { ok: false, error: 'No se ha podido preparar la subida del vídeo. Inténtalo de nuevo.' };
+      return { ok: false, error: 'No se ha podido preparar la subida del vídeo. Intentalo de nuevo.' };
     }
     return { ok: true, data: { uid: json.result.uid, uploadURL: json.result.uploadURL } };
   } catch (e) {
     console.error('[stream]', e instanceof Error ? e.message : e);
-    return { ok: false, error: 'No se ha podido preparar la subida del vídeo. Inténtalo de nuevo.' };
+    return { ok: false, error: 'No se ha podido preparar la subida del vídeo. Intentalo de nuevo.' };
   }
 }

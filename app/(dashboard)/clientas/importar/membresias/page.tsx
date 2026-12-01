@@ -64,7 +64,7 @@ export default function ImportarMembresiasPage() {
   async function cargarArchivo(file: File) {
     setErrorCarga(null);
     if (!/\.csv$/i.test(file.name) && file.type !== 'text/csv') {
-      setErrorCarga('Sube un archivo .csv. Si tienes Excel, expórtalo como CSV primero.');
+      setErrorCarga('Subí un archivo .csv. Si tenés Excel, exportalo como CSV primero.');
       return;
     }
     try {
@@ -112,7 +112,7 @@ export default function ImportarMembresiasPage() {
       <PageHeader
         back={{ href: '/clientas/importar', label: 'Volver a importar clientes' }}
         title="Importar membresías"
-        description="Trae las membresías y bonos activos de tus clientes desde un CSV."
+        description="Traé las membresías y bonos activos de tus clientes desde un CSV."
       />
 
       {/* Aviso de requisitos */}
@@ -169,7 +169,7 @@ export default function ImportarMembresiasPage() {
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <Upload size={22} className="text-primary" />
             </div>
-            <p className="text-[15px] font-semibold text-foreground">Arrastra tu CSV aquí</p>
+            <p className="text-[15px] font-semibold text-foreground">Arrastrá tu CSV acá</p>
             <p className="text-[13px] text-muted-foreground mt-1">o haz clic para seleccionarlo</p>
           </div>
 
@@ -203,7 +203,7 @@ export default function ImportarMembresiasPage() {
 
           <div className="bg-card border border-border rounded-2xl p-5">
             <h2 className="text-[13px] font-semibold text-foreground mb-1">Relaciona tus columnas</h2>
-            <p className="text-[12px] text-muted-foreground mb-4">Hemos intentado adivinarlas. Ajusta lo que haga falta.</p>
+            <p className="text-[12px] text-muted-foreground mb-4">Hemos intentado adivinarlas. Ajustá lo que haga falta.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {CAMPOS_MEMBRESIA.map(({ campo, etiqueta, obligatorio }) => (
                 <div key={campo} className="space-y-1.5">

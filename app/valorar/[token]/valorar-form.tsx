@@ -123,7 +123,7 @@ export function ValorarForm({
         >
           {estado === 'enviando' ? 'Enviando…' : 'Enviar valoración'}
         </button>
-        {estado === 'error' && <p className="mt-3 text-center text-sm text-destructive">{motivoError ?? 'No se pudo enviar. Inténtalo otra vez.'}</p>}
+        {estado === 'error' && <p className="mt-3 text-center text-sm text-destructive">{motivoError ?? 'No se pudo enviar. Intentalo otra vez.'}</p>}
       </div>
     </main>
   );

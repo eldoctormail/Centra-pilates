@@ -213,7 +213,7 @@ export function AsistenteRapido({
       ]);
       if (!sellado.ok) {
         capturarExcepcion(new Error(sellado.error ?? 'No se pudieron guardar las respuestas del asistente'), { tags: { area: 'onboarding' } });
-        setErrorFin('No hemos podido guardar tus respuestas. Vuelve a pulsar «Ver mi estudio».');
+        setErrorFin('No hemos podido guardar tus respuestas. Volvé a tocar «Ver mi estudio».');
         return;
       }
       const fin = conf ?? { tiposClase: 0, salas: 0 };
@@ -330,22 +330,22 @@ export function AsistenteRapido({
             {pantalla.id === 'estudio' && (
               <>
                 <h1 ref={tituloRef} tabIndex={-1} className="text-[clamp(24px,4vw,32px)] font-bold leading-tight outline-none">
-                  Cuéntanos de tu estudio
+                  Contanos de tu estudio
                 </h1>
                 <p className="mt-1.5 text-[14px] text-muted-foreground">
-                  Tres datos rápidos. Si vienes de otra plataforma, puedes traer tus datos gratis.
+                  Tres datos rápidos. Si venís de otra plataforma, podés traer tus datos gratis.
                 </p>
                 <div className="mt-6">
-                  <Desplegable etiqueta="¿Con qué lo llevas ahora?" opciones={OPCIONES_SOFTWARE} valor={ans.software}
+                  <Desplegable etiqueta="¿Con qué lo llevás ahora?" opciones={OPCIONES_SOFTWARE} valor={ans.software}
                     onCambio={(v) => guardar({ ...ans, software: v || undefined })} />
-                  <Desplegable etiqueta="¿Cuántos clientes activos tienes?" opciones={OPCIONES_ALUMNOS} valor={ans.alumnos}
+                  <Desplegable etiqueta="¿Cuántos clientes activos tenés?" opciones={OPCIONES_ALUMNOS} valor={ans.alumnos}
                     onCambio={(v) => guardar({ ...ans, alumnos: v || undefined })} />
-                  <Desplegable etiqueta="¿Cuántos centros tienes?" opciones={OPCIONES_CENTROS} valor={ans.centros}
+                  <Desplegable etiqueta="¿Cuántos centros tenés?" opciones={OPCIONES_CENTROS} valor={ans.centros}
                     onCambio={(v) => guardar({ ...ans, centros: v || undefined })} />
                 </div>
                 {migrable && (
                   <p className="mt-4 rounded-xl border border-border bg-card px-3.5 py-2.5 text-[13px] text-muted-foreground" data-testid="aviso-migracion">
-                    Vienes de <strong className="text-foreground">{ans.software}</strong>: al terminar te enseñamos cómo traer tus clientes, bonos y horario.
+                    Venís de <strong className="text-foreground">{ans.software}</strong>: al terminar te enseñamos cómo traer tus clientes, bonos y horario.
                   </p>
                 )}
               </>
@@ -357,20 +357,20 @@ export function AsistenteRapido({
                   Tus clases y tu sala
                 </h1>
                 <p className="mt-1.5 text-[14px] text-muted-foreground">
-                  Ya te lo hemos dejado marcado con lo más habitual. Cambia lo que no sea tuyo; después lo afinas cuando quieras.
+                  Ya te lo hemos dejado marcado con lo más habitual. Cambiá lo que no sea tuyo; después lo afinás cuando quieras.
                 </p>
                 <div className="mt-6">
                   <Chips
                     legend="¿Qué clases das?"
-                    nota="Hasta seis. Las dejamos creadas y podrás añadir más luego."
+                    nota="Hasta seis. Las dejamos creadas y podrás agregar más luego."
                     opciones={TIPOS_CLASE_SUGERIDOS} valor={clasesElegidas} multi={TOPE_CLASES}
                     onTope={() => { setAvisoTope(true); setTimeout(() => setAvisoTope(false), 3200); }}
                     onCambio={(v) => { setAvisoTope(false); guardar({ ...ans, clases: v as string[] }); }}
                   />
                   <p className="mt-1.5 min-h-5 text-[12.5px] text-muted-foreground" aria-live="polite">
-                    {avisoTope ? 'Has llegado a seis. Quita una para elegir otra: no se quitan solas.' : ''}
+                    {avisoTope ? 'Llegaste a seis. Quitá una para elegir otra: no se quitan solas.' : ''}
                   </p>
-                  <Chips legend="¿Cuántas salas tienes?" opciones={OPCIONES_SALAS} valor={ans.salas}
+                  <Chips legend="¿Cuántas salas tenés?" opciones={OPCIONES_SALAS} valor={ans.salas}
                     onCambio={(v) => guardar(alinearAforos({ ...ans, salas: v as string || undefined }))} />
                   {Array.from({ length: nSalas }, (_, n) => (
                     <Chips
@@ -390,7 +390,7 @@ export function AsistenteRapido({
                   <Chips legend="¿A qué horas das clases?" nota="Opcional. Es la franja que verás en tu calendario."
                     opciones={horarioEtiquetas} valor={ans.horario}
                     onCambio={(v) => guardar({ ...ans, horario: v as string || undefined })} />
-                  <Chips legend="¿Das clases tú?" nota="Opcional. Si las das, te dejamos tu ficha creada."
+                  <Chips legend="¿Das clases vos?" nota="Opcional. Si las das, te dejamos tu ficha creada."
                     opciones={OPCIONES_IMPARTE} valor={ans.imparte}
                     onCambio={(v) => guardar({ ...ans, imparte: v as string || undefined })} />
                 </div>
@@ -403,15 +403,15 @@ export function AsistenteRapido({
                   Antes de entrar
                 </h1>
                 <p className="mt-1.5 text-[14px] text-muted-foreground">
-                  Todo esto es opcional. Si lo dejas en blanco, tu estudio ya está montado.
+                  Todo esto es opcional. Si lo dejás en blanco, tu estudio ya está montado.
                 </p>
                 <div className="mt-6">
-                  <Chips legend="¿Cómo cobras a tus clientes?"
-                    nota="Elige todas las que uses. Las dejamos preparadas; el precio lo pones tú antes de activarlas."
+                  <Chips legend="¿Cómo cobrás a tus clientes?"
+                    nota="Elegí todas las que uses. Las dejamos preparadas; el precio lo ponés vos antes de activarlas."
                     opciones={OPCIONES_COBRO_LISTA} valor={ans.cobro} multi={OPCIONES_COBRO_LISTA.length}
                     onCambio={(v) => guardar({ ...ans, cobro: v as string[] })} />
                   <Chips legend="¿Qué es lo que más te preocupa ahora mismo?"
-                    nota="Elige hasta dos."
+                    nota="Elegí hasta dos."
                     opciones={OPCIONES_FOCO} valor={ans.foco} multi={2}
                     onCambio={(v) => guardar({ ...ans, foco: v as string[] })} />
                 </div>
@@ -422,7 +422,7 @@ export function AsistenteRapido({
                     rel="noreferrer"
                     className="mt-6 inline-flex min-h-11 items-center gap-2 text-[13.5px] font-semibold text-foreground hover:underline"
                   >
-                    <WhatsAppIcon size={16} /> Escríbenos por WhatsApp
+                    <WhatsAppIcon size={16} /> Escribinos por WhatsApp
                   </a>
                 )}
               </>
@@ -473,7 +473,7 @@ export function AsistenteRapido({
           <div className="flex flex-col gap-5 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:pr-1">
             {studio.slug && <AppAlumnaReal slug={studio.slug} ancho={232} version={versionApp} />}
             {i === 1 && creadoAhora.tiposClase === 0 && (
-              <p className="-mt-2 text-center text-[12px] text-muted-foreground">Tus clases saldrán aquí en cuanto pulses «Continuar».</p>
+              <p className="-mt-2 text-center text-[12px] text-muted-foreground">Tus clases saldrán acá en cuanto pulses «Continuar».</p>
             )}
             {guia && <GuiaRapidaLista guia={guia} />}
           </div>

@@ -22,9 +22,9 @@ test('la línea son los cinco pasos del alta; obligatorios 1, 2 y 3', () => {
   assert.deepEqual(LINEA_DE_PASOS.filter(p => !p.opcional).map(p => p.num), ['01', '02', '03']);
 });
 
-test('«Tus primeros pasos» cuenta las tareas que vienen, con los nombres de «Pon en marcha tu estudio»', () => {
+test('«Tus primeros pasos» cuenta las tareas que vienen, con los nombres de «Poné en marcha tu estudio»', () => {
   assert.deepEqual(PRIMEROS_PASOS_DEL_ALTA.map(p => p.titulo), [
-    'Crea tu primera clase', 'Comparte el enlace de tu app', 'Trae a tus clientes', 'Recibe tu primera reserva',
+    'Creá tu primera clase', 'Compartí el enlace de tu app', 'Traé a tus clientes', 'Recibí tu primera reserva',
   ]);
   // La primera clase lo crea todo: lo que faltaba (sala, quién la da, precio) se dice.
   const clase = PRIMEROS_PASOS_DEL_ALTA[0].que;
@@ -54,7 +54,7 @@ test('quien se quedó en «Tu primera clase» o «¡Listo!» (cuando eran del al
   assert.equal(leerPantallaGuardada('{"pantalla":"publicada","clase":"Reformer"}'), 'pasos');
 });
 
-test('reanudar: vuelve a la pantalla guardada; lo que no se entiende, a la primera', () => {
+test('reanudar: volvé a la pantalla guardada; lo que no se entiende, a la primera', () => {
   for (const p of PANTALLAS_ALTA) assert.equal(leerPantallaGuardada(pantallaParaGuardar(p)), p);
   for (const raro of [null, undefined, '', 'basura', '{"pantalla":"publicar"}', '{"pantalla":3}', '[]']) {
     assert.equal(leerPantallaGuardada(raro), 'estudio', String(raro));
@@ -81,7 +81,7 @@ test('las rutas a las que se va sin salir del alta: las tres formas de traer dat
   }
 });
 
-test('«¿Con qué lo llevas ahora?» se guarda con la grafía del asistente de siempre', () => {
+test('«¿Con qué lo llevás ahora?» se guarda con la grafía del asistente de siempre', () => {
   assert.equal(softwareAnteriorDe('cero', ''), 'Todavía ninguno');
   assert.equal(softwareAnteriorDe('hoja', ''), 'Excel o Google Sheets');
   assert.equal(softwareAnteriorDe('papel', ''), 'Papel o libreta');

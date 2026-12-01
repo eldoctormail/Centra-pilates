@@ -46,7 +46,7 @@ export function ParaTuGestoria({ hoy, avisos }: { hoy: string; avisos: AvisosCob
     <div className="space-y-4">
       <p className="max-w-[760px] text-[13.5px] text-muted-foreground text-pretty">
         {FUNCIONES_DE_ESPANA
-          ? 'Tus facturas las hace tu gestoría (no facturas con Centra). Aquí tienes lo que necesita, por trimestre natural (el del IVA).'
+          ? 'Tus facturas las hace tu gestoría (no facturás con Centra). Acá tenés lo que necesita, por trimestre natural (el del IVA).'
           : 'Lo cobrado por trimestre, para tu contador. Las facturas de ARCA las ve en «Mis Comprobantes» de ARCA.'}
         {esPropietaria && (
           <>
@@ -61,7 +61,7 @@ export function ParaTuGestoria({ hoy, avisos }: { hoy: string; avisos: AvisosCob
       <div className="grid gap-4 md:grid-cols-3">
         <Bloque
           destacado titulo={bloques.anterior.etiqueta} cifra={cifras.anterior.neto}
-          detalle={`Con IVA, neto de lo devuelto · ${cifras.anterior.nCobros} ${cifras.anterior.nCobros === 1 ? 'cobro' : 'cobros'} · el fichero lleva fecha, cliente, concepto y método de cada uno`}
+          detalle={`Con IVA, neto de lo devuelto · ${cifras.anterior.nCobros} ${cifras.anterior.nCobros === 1 ? 'cobro' : 'cobros'} · el archivo lleva fecha, cliente, concepto y método de cada uno`}
           acciones={boton(bloques.anterior, 'Descargar')}
         />
         <Bloque
@@ -90,7 +90,7 @@ export function ParaTuGestoria({ hoy, avisos }: { hoy: string; avisos: AvisosCob
           <button type="button" onClick={() => setVerFacturas(v => !v)} aria-expanded={verFacturas} className="flex w-full items-center gap-3 p-4 text-left">
             <FileText size={16} className="text-muted-foreground" aria-hidden />
             <span className="text-[13.5px] text-foreground">
-              {facturas.length} {facturas.length === 1 ? 'factura emitida' : 'facturas emitidas'} con Centra antes de dejar de facturar aquí
+              {facturas.length} {facturas.length === 1 ? 'factura emitida' : 'facturas emitidas'} con Centra antes de dejar de facturar acá
               {anioUltimaFactura ? ` (hasta ${anioUltimaFactura})` : ''}
             </span>
             <span className="ml-auto inline-flex items-center text-[13px] font-medium text-brand-medio">

@@ -74,7 +74,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // volver a enseñar el botón invitaría a repetirlo. Un 200: la pantalla la da
     // por aprobada y pregunta cómo ha terminado (/estado).
     if (!vuelta.ok && vuelta.noEstaba) return NextResponse.json({ estado: 'APROBADA' });
-    return NextResponse.json({ error: 'No se ha podido poner en marcha. Vuelve a intentarlo en un momento.' }, { status: 503 });
+    return NextResponse.json({ error: 'No se ha podido poner en marcha. Volvé a intentarlo en un momento.' }, { status: 503 });
   }
 
   return NextResponse.json({ estado: 'APROBADA' });

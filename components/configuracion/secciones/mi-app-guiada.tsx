@@ -93,7 +93,7 @@ export function MiAppGuiada({ datos, acciones, slug, hrefPresentacion }: {
                   <span className="text-muted-foreground">Lo demás se aplica al momento.</span>
                 </>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-muted-foreground"><Check size={14} className="text-success" aria-hidden />Lo que ven tus clientes es lo que tienes aquí: no hay nada pendiente de publicar.</span>
+                <span className="inline-flex items-center gap-1.5 text-muted-foreground"><Check size={14} className="text-success" aria-hidden />Lo que ven tus clientes es lo que tenés acá: no hay nada pendiente de publicar.</span>
               )}
             </div>
           </section>
@@ -125,7 +125,7 @@ export function MiAppGuiada({ datos, acciones, slug, hrefPresentacion }: {
             <p className="text-sm font-semibold text-foreground">Así la ven tus clientes</p>
             <VistaApp url={urlApp} ruta={(mirando && RUTA_DEL_PASO[mirando]) ?? ''} />
             <p className="max-w-[300px] text-center text-xs leading-relaxed text-muted-foreground">
-              Es tu app publicada, no un dibujo. Al pasar por un paso, el móvil va a la pantalla donde sale.
+              Es tu app publicada, no un dibujo. Al pasar por un paso, el celular va a la pantalla donde sale.
             </p>
           </aside>
         )}

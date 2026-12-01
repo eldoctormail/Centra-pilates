@@ -120,7 +120,7 @@ test('trimestre natural y año, hasta hoy', async ({ page }) => {
   await expect(cobradoInformes(page)).toHaveText(euros(sumaEntre(`${hoy.slice(0, 4)}-01-01`, hoy)));
 });
 
-test('si la descarga falla, no baja ningún fichero y se dice', async ({ page }) => {
+test('si la descarga falla, no baja ningún archivo y se dice', async ({ page }) => {
   await montarInformes(page);
   let intentos = 0;
   await page.route('**/rest/v1/recibos**', (r) => {
@@ -136,12 +136,12 @@ test('si la descarga falla, no baja ningún fichero y se dice', async ({ page })
   await page.getByRole('button', { name: 'Descargar' }).click();
   await page.getByRole('menuitem', { name: /Lo cobrado/ }).click();
 
-  await expect(page.getByText('No se ha podido preparar el fichero')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('No se ha podido preparar el archivo')).toBeVisible({ timeout: 15_000 });
   expect(intentos).toBeGreaterThan(0);
   expect(descargas).toBe(0);
 });
 
-test('en el móvil no se ofrece la semana', async ({ page }) => {
+test('en el celular no se ofrece la semana', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await montarInformes(page);
   await ir(page, 'informes');

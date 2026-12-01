@@ -26,7 +26,7 @@ const OPCIONES: readonly [ModoCompraPublica, string, string][] = [
   ['EXIGIR_REGISTRO', 'Que se registre antes de pagar',
     'Deja su email y acepta tus condiciones antes de pagar.'],
   ['CREAR_FICHA', 'Que pague directamente',
-    'Paga primero; entra sin contrato aceptado y se le pide al reservar.'],
+    'Pagá primero; entra sin contrato aceptado y se le pide al reservar.'],
 ];
 
 export function FormCompraPublica({ showToast, onGuardado }: PropsFormularioCajon) {

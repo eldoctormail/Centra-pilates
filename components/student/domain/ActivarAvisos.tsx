@@ -19,9 +19,9 @@ import { debeInvitar } from '@/lib/student/push-invitacion';
 const claveOculta = (slug: string) => `tentare:avisos-invitacion:${slug}`;
 
 const MENSAJES_ERROR: Record<string, string> = {
-  unsupported: 'Este navegador no admite avisos. Prueba desde Chrome o Safari actualizados.',
+  unsupported: 'Este navegador no admite avisos. Probá desde Chrome o Safari actualizados.',
   'sin-clave': 'Los avisos no están disponibles todavía. No es cosa tuya.',
-  error: 'No hemos podido activar los avisos. Ciérrala, ábrela otra vez e inténtalo de nuevo.',
+  error: 'No hemos podido activar los avisos. Cerrala, abrila otra vez e intentalo de nuevo.',
 };
 
 export function ActivarAvisos({ estudioId, slug }: { estudioId: string; slug: string }) {
@@ -68,7 +68,7 @@ export function ActivarAvisos({ estudioId, slug }: { estudioId: string; slug: st
     <section className="a-up card" data-testid="invitacion-avisos" data-estado={estado}
       style={{ padding: 'var(--s-4)', display: 'flex', flexDirection: 'column', gap: 'var(--s-2)' }}>
       <p className="t-card-title" style={{ margin: 0 }}>
-        {instalar ? t.titulo : 'Activa los avisos'}
+        {instalar ? t.titulo : 'Activá los avisos'}
       </p>
       <p className="t-small t-dim" style={{ margin: 0 }}>
         {instalar ? t.cuerpo : 'Te avisamos cuando se libera un lugar y antes de tu clase, aunque tengas la app cerrada.'}

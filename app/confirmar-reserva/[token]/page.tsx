@@ -26,11 +26,11 @@ export default async function ConfirmarReservaPage({
   const { token } = await params;
   const claim = verificarTokenConfirmacion(token);
   if (!claim) {
-    return <Aviso icono={Lock} titulo="Enlace no válido o caducado" texto="Pídele a tu estudio que te lo reenvíe." />;
+    return <Aviso icono={Lock} titulo="Enlace no válido o caducado" texto="Pedile a tu estudio que te lo reenvíe." />;
   }
 
   const admin = getSupabaseAdmin();
-  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Inténtalo de nuevo en unos minutos." />;
+  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Intentalo de nuevo en unos minutos." />;
 
   const { data: reserva } = await admin
     .from('reservas').select('estado, socio_id, sesion_id, confirmado_en')
@@ -51,7 +51,7 @@ export default async function ConfirmarReservaPage({
   if (reserva.estado !== 'CONFIRMADA') {
     return (
       <Aviso icono={CalendarX} titulo="Este lugar ya no está en pie"
-        texto="No llegamos a tiempo con tu confirmación, o la reserva se resolvió de otra forma. Si quieres, reserva otra clase desde el portal de tu estudio." />
+        texto="No llegamos a tiempo con tu confirmación, o la reserva se resolvió de otra forma. Si querés, reserva otra clase desde el portal de tu estudio." />
     );
   }
 

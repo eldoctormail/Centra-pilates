@@ -109,7 +109,7 @@ test.describe('Student PWA · Avisos', () => {
     });
     await page.goto(`${base}/notificaciones`);
     const oferta = page.getByTestId('aviso-oferta');
-    await expect(oferta).toContainText('Tienes hasta las 08:30 · quedan 30 min', { timeout: 30_000 });
+    await expect(oferta).toContainText('Tenés hasta las 08:30 · quedan 30 min', { timeout: 30_000 });
     expect(cuerpos, 'ver el aviso no acepta nada').toHaveLength(0);
 
     const antes = servidor.lecturas;
@@ -155,15 +155,15 @@ test.describe('Student PWA · Avisos', () => {
     expect(cancelaciones, 'abrir la confirmación no cancela nada').toHaveLength(0);
     const antes = servidor.lecturas;
     await page.getByRole('button', { name: 'Sí, salir' }).click();
-    await expect(page.getByTestId('aviso-resuelto')).toHaveText('Has salido de la lista de espera', { timeout: 30_000 });
+    await expect(page.getByTestId('aviso-resuelto')).toHaveText('Saliste de la lista de espera', { timeout: 30_000 });
     expect(cancelaciones).toHaveLength(1);
     expect(cancelaciones[0]).toMatchObject({ accion: 'cancelar', reservaId: 'res-espera' });
     await expect.poll(() => servidor.lecturas, { timeout: 30_000 }).toBeGreaterThan(antes);
     await page.waitForTimeout(500);
-    await expect(page.getByTestId('aviso-resuelto')).toHaveText('Has salido de la lista de espera');
+    await expect(page.getByTestId('aviso-resuelto')).toHaveText('Saliste de la lista de espera');
   });
 
-  test('una oferta caducada lo dice, y el botón no se puede pulsar', async ({ page }) => {
+  test('una oferta caducada lo dice, y el botón no se puede tocar', async ({ page }) => {
     await montar(page, { avisos: [ofertaAviso], ofertaExpiraEn: '2026-08-12T07:59:00+02:00' });
     let intentos = 0;
     await page.route('**/api/public/aceptar-oferta-espera', (r) => { intentos++; return r.fulfill(json({ ok: true, estado: 'CONFIRMADA' })); });
@@ -245,7 +245,7 @@ test.describe('App de iOS · botón «Aceptar el lugar» del aviso', () => {
     // Con la app en segundo plano se libera un hueco: el servidor ya tiene la oferta.
     servidor.reserva = { estado: 'LISTA_ESPERA', ofertaExpiraEn: '2026-08-12T08:30:00+02:00' };
     await expect.poll(() => page.evaluate(() => (window as unknown as { __e2eEscuchasAviso: () => number }).__e2eEscuchasAviso()), { timeout: 30_000 }).toBeGreaterThan(0);
-    expect(aceptadas, 'nada se acepta antes de pulsar').toHaveLength(0);
+    expect(aceptadas, 'nada se acepta antes de tocar').toHaveLength(0);
 
     await page.evaluate(({ sid, url }) => (window as unknown as { __e2ePulsarAviso: (a: unknown) => void }).__e2ePulsarAviso({
       actionId: 'aceptar-plaza', notification: { data: { ev: 'reserva.oferta_lista_espera', sid, url } },

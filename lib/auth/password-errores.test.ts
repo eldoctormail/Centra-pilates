@@ -22,9 +22,9 @@ test('con `reasons` de gotrue manda el motivo, aunque el texto diga otra cosa', 
 });
 
 test('demasiado corta: cita el mínimo que dice el servidor, o el del proyecto (8), nunca 6', () => {
-  assert.equal(mensajeDePassword({ message: 'Password should be at least 8 characters.' }), 'La contraseña es demasiado corta. Usa al menos 8 caracteres.');
-  assert.equal(mensajeDePassword({ message: 'Password should be at least 12 characters' }), 'La contraseña es demasiado corta. Usa al menos 12 caracteres.');
-  assert.equal(mensajeDePassword({ message: 'x', reasons: ['length'] }), 'La contraseña es demasiado corta. Usa al menos 8 caracteres.');
+  assert.equal(mensajeDePassword({ message: 'Password should be at least 8 characters.' }), 'La contraseña es demasiado corta. Usá al menos 8 caracteres.');
+  assert.equal(mensajeDePassword({ message: 'Password should be at least 12 characters' }), 'La contraseña es demasiado corta. Usá al menos 12 caracteres.');
+  assert.equal(mensajeDePassword({ message: 'x', reasons: ['length'] }), 'La contraseña es demasiado corta. Usá al menos 8 caracteres.');
   assert.doesNotMatch(textoPasswordCorta(8), /\b6\b/);
 });
 

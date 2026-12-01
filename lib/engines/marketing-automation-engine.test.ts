@@ -205,8 +205,8 @@ test('consentimiento con texto DESACTUALIZADO (cambió la cláusula) → no disp
   const s = socio({ id: '1', fechaNacimiento: '1990-07-13' });
   const c = computeAutomatizacionMktCandidatos({
     automatizaciones: [auto('CUMPLEANOS')], automationLogs: [], automationLogsHistorico: [], socios: [s], suscripciones: [], reservas: [], citas: [],
-    consentimientosMarketing: new Map([['1', 'texto viejo, antes de añadir una cláusula']]),
-    textoConsentimientoVigente: 'texto nuevo, con la cláusula añadida',
+    consentimientosMarketing: new Map([['1', 'texto viejo, antes de agregar una cláusula']]),
+    textoConsentimientoVigente: 'texto nuevo, con la cláusula agregada',
   }, NOW);
   assert.equal(c.length, 0, 'un cambio en el texto de consentimiento invalida el consentimiento anterior, igual que AceptacionContrato.versionTexto');
 });

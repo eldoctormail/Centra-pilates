@@ -26,11 +26,11 @@ test('hrefDeRedSocial: handle sin @ construye la URL de LinkedIn', () => {
   assert.equal(hrefDeRedSocial('ana-pilates', 'linkedin.com'), 'https://linkedin.com/in/ana-pilates');
 });
 
-test('hrefDeRedSocial: dominio sin protocolo se le añade https', () => {
+test('hrefDeRedSocial: dominio sin protocolo se le agrega https', () => {
   assert.equal(hrefDeRedSocial('instagram.com/ana.pilates', 'instagram.com'), 'https://instagram.com/ana.pilates');
 });
 
-test('hrefDeWeb: sin protocolo, se le añade https', () => {
+test('hrefDeWeb: sin protocolo, se le agrega https', () => {
   assert.equal(hrefDeWeb('anapilates.com'), 'https://anapilates.com');
 });
 

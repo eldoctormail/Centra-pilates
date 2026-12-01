@@ -35,7 +35,7 @@ test('todo aviso al panel (propietaria, gerencia, recepción) tiene destino', ()
       sinDestino.push(`${tipo}#${rol}`);
     }
   }
-  assert.deepEqual(sinDestino, [], 'avisos que al pulsarlos solo se marcan como leídos');
+  assert.deepEqual(sinDestino, [], 'avisos que al tocarlos solo se marcan como leídos');
 });
 
 test('«Penalización sin cobrar» lleva a la ficha del cliente que no ha aceptado el contrato', () => {

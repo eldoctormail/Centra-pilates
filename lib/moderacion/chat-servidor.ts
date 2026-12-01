@@ -82,7 +82,7 @@ export async function denunciarMensaje(
   if (error) throw error;
   if (!mensaje) return { ok: false, status: 404, error: 'Este mensaje ya no existe.' };
   const autor = mensaje.remitente_auth_user_id as string | null;
-  if (autor && autor === p.yo.authUserId) return { ok: false, status: 400, error: 'No puedes denunciar un mensaje tuyo.' };
+  if (autor && autor === p.yo.authUserId) return { ok: false, status: 400, error: 'No podés denunciar un mensaje tuyo.' };
   const ambito: AmbitoDenuncia = hilo.tipo === 'ALUMNA_MOSTRADOR' ? 'CHAT_ESTUDIO' : 'CHAT_INSTRUCTORA';
   await registrarDenuncia(admin, {
     studioId: p.studioId, ambito, motivo: 'DENUNCIA',

@@ -54,7 +54,7 @@ export function CambiarPassword({ slug }: { slug: string }) {
   return (
     <div className="px stack" style={{ ['--gap' as string]: 'var(--s-3)', marginTop: 14, maxWidth: 520 }}>
       <p className="t-small t-dim">
-        Cambia la contraseña con la que entras. Te pedimos la actual para asegurarnos de que eres tú.
+        Cambiá la contraseña con la que entrás. Te pedimos la actual para asegurarnos de que sos vos.
       </p>
 
       <Input
@@ -69,7 +69,7 @@ export function CambiarPassword({ slug }: { slug: string }) {
         error={error?.campo === 'nueva' ? error.texto : undefined}
       />
       <Input
-        label="Repite la nueva" type="password" autoComplete="new-password"
+        label="Repetí la nueva" type="password" autoComplete="new-password"
         value={repetida} onChange={(e) => { setRepetida(e.target.value); setError(null); }}
         error={error?.campo === 'repetida' ? error.texto : undefined}
       />
@@ -83,7 +83,7 @@ export function CambiarPassword({ slug }: { slug: string }) {
       </Button>
 
       <p className="t-meta" style={{ textAlign: 'center' }}>
-        ¿No te acuerdas de la actual? Sal y usa <b>«He olvidado mi contraseña»</b> en la pantalla de entrada.
+        ¿No te acuerdas de la actual? Salí y usá <b>«He olvidado mi contraseña»</b> en la pantalla de entrada.
       </p>
     </div>
   );

@@ -49,7 +49,7 @@ const MEDIR = `
 (() => {
   const lum = (c) => { const [r,g,b] = c.match(/[\\d.]+/g).slice(0,3).map(Number).map(v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*r+0.7152*g+0.0722*b; };
   const ratio = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((p,q)=>q-p); return (x+0.05)/(y+0.05); };
-  // Fondo efectivo. Devuelve null —«aquí no se puede medir»— en cuanto aparece
+  // Fondo efectivo. Devuelve null —«acá no se puede medir»— en cuanto aparece
   // algo que los estilos no bastan para resolver.
   //
   // ⚠️ Lo importante es la comprobación de CAPAS HERMANAS. La tarjeta de próxima

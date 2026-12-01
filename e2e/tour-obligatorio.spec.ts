@@ -57,7 +57,7 @@ test.describe('La visita guiada por capítulos', () => {
     const pantalla = page.getByRole('dialog', { name: 'Visita guiada de Centra' });
     await expect(pantalla).toContainText(/\d+ capítulos, unos \d+ minutos/);
     await expect(pantalla).toContainText('El mapa');
-    await expect(pantalla).toContainText('Tarifas: qué vendes, a quién y para qué clases');
+    await expect(pantalla).toContainText('Tarifas: qué vendés, a quién y para qué clases');
     // Sin salida: ni «Ahora no», ni «Saltar», ni «Cerrar».
     for (const nombre of [/ahora no/i, /saltar/i, /cerrar/i, /salir/i]) {
       await expect(pantalla.getByRole('button', { name: nombre })).toHaveCount(0);
@@ -109,7 +109,7 @@ test.describe('La visita guiada por capítulos', () => {
     await expect(inicio(page)).toHaveCount(0);
   });
 
-  test('si te vas a otra pantalla, no te persigue: dice dónde está el paso y ofrece «Llévame»', async ({ page }) => {
+  test('si te vas a otra pantalla, no te persigue: dice dónde está el paso y ofrece «Llevame»', async ({ page }) => {
     // Navega a pantallas pesadas (calendario, Paquetes, Configuración): en CI la primera compilación tarda.
     test.slow();
     await montarVisita(page);
@@ -125,7 +125,7 @@ test.describe('La visita guiada por capítulos', () => {
     // comprueba que seguimos en el calendario.
     await page.waitForTimeout(1500);
     await expect(page).toHaveURL(/\/calendario/);
-    await paso.getByRole('button', { name: /Llévame/ }).click();
+    await paso.getByRole('button', { name: /Llevame/ }).click();
     await expect(page).toHaveURL(/\/dashboard/);
   });
 
@@ -145,7 +145,7 @@ test.describe('La visita guiada por capítulos', () => {
     const s = await montarVisita(page, { progreso: { v: 1, inicio: true, hechos: CAPITULOS[0].pasos.map(p => p.id), aplazados: [], vistos: [] } });
     const pantalla = page.getByRole('dialog', { name: /Capítulo 1 completado/ });
     await expect(pantalla).toBeVisible({ timeout: 30_000 });
-    await expect(pantalla).toContainText('Ahora sabes');
+    await expect(pantalla).toContainText('Ahora sabés');
     await expect(pantalla).toContainText('El mapa');
     await expect(pantalla.getByRole('button', { name: /Siguiente: Tu estudio y tus clases/ })).toBeVisible();
 
@@ -175,14 +175,14 @@ test.describe('La visita guiada por capítulos', () => {
     const paso = page.getByRole('region', { name: /Visita guiada: Una tarifa en borrador no existe para tus clientes/ });
     await expect(paso).toBeVisible({ timeout: 30_000 });
     await expect(paso).toContainText('Esperando a que lo hagas');
-    await expect(paso).not.toContainText('Ya lo tienes');
+    await expect(paso).not.toContainText('Ya lo tenés');
 
     // Activa una con precio y recarga: ya lo tenía al llegar, así que lo LEE a su ritmo (sin saltar solo).
     planes = [tarifa('a', 35, true), tarifa('b', 0, false)];
     await page.reload();
     const leyendo = page.getByRole('region', { name: /Visita guiada: Una tarifa en borrador/ });
-    await expect(leyendo).toContainText('Ya lo tienes hecho', { timeout: 30_000 });
-    await expect(leyendo).toContainText('Ya tienes tarifas activas. Para crear otra, usa «Crear».');
+    await expect(leyendo).toContainText('Ya lo tenés hecho', { timeout: 30_000 });
+    await expect(leyendo).toContainText('Ya tenés tarifas activas. Para crear otra, usa «Crear».');
     await page.waitForTimeout(2500);
     await expect(leyendo).toBeVisible();
     await leyendo.getByRole('button', { name: /Entendido/ }).click();
@@ -232,12 +232,12 @@ test.describe('La visita guiada por capítulos', () => {
     await expect(apertura).toContainText('Lo que vas a ver');
     await expect(apertura).toContainText('Tus salas');
     // Lo que hace la persona se distingue de lo que solo mira.
-    await expect(apertura.getByText('lo haces tú').first()).toBeVisible();
+    await expect(apertura.getByText('lo hacés vos').first()).toBeVisible();
     await apertura.getByRole('button', { name: /Empezar el capítulo/ }).click();
 
     const paso = tarjeta(page, 'Configuración, por preguntas');
     await expect(paso).toBeVisible({ timeout: 30_000 });
-    await expect(paso).toContainText('Las tarifas no están aquí');
+    await expect(paso).toContainText('Las tarifas no están acá');
   });
 
   test('una sección que no existe en el menú (Marketing, apagado) no se enseña', async ({ page }) => {
@@ -254,7 +254,7 @@ test.describe('La visita guiada por capítulos', () => {
     await expect(apertura).not.toContainText('Marketing');
   });
 
-  test('estar en Configuración no es estar en el sitio: la pestaña cuenta, y «Llévame» lleva a la buena', async ({ page }) => {
+  test('estar en Configuración no es estar en el sitio: la pestaña cuenta, y «Llevame» lleva a la buena', async ({ page }) => {
     // Navega a pantallas pesadas (calendario, Paquetes, Configuración): en CI la primera compilación tarda.
     test.slow();
     // Toca «Correos automáticos» (pestaña «Cómo me comunico»), pero estamos en la pestaña «Marca».
@@ -268,7 +268,7 @@ test.describe('La visita guiada por capítulos', () => {
     // La ruta es la misma (/configuracion), pero la pestaña no: el paso lo dice y ofrece llevarte.
     await expect(paso).toContainText('Este paso está en Configuración');
     await expect(paso).not.toContainText('No encuentro el recuadro');
-    await paso.getByRole('button', { name: /Llévame/ }).click();
+    await paso.getByRole('button', { name: /Llevame/ }).click();
     await expect(page).toHaveURL(/tab=comunicacion/);
   });
 
@@ -360,7 +360,7 @@ test.describe('La visita guiada por capítulos', () => {
   const hastaC2 = (hechos: string[]) => ({ v: 1, inicio: true, hechos: [...CAPITULOS[0].pasos.map(p => p.id), ...hechos], aplazados: [], vistos: ['c1'], abiertos: ['c1', 'c2'] });
 
   for (const vista of [{ nombre: 'escritorio', ancho: 1280, alto: 800 }, { nombre: 'móvil', ancho: 390, alto: 844 }] as const) {
-    test(`${vista.nombre}: pulsar la fila que pide un paso «hacer» abre su herramienta y el paso sigue esperando, sin «no encuentro»`, async ({ page }) => {
+    test(`${vista.nombre}: tocar la fila que pide un paso «hacer» abre su herramienta y el paso sigue esperando, sin «no encuentro»`, async ({ page }) => {
       test.slow();
       await page.setViewportSize({ width: vista.ancho, height: vista.alto });
       await montarVisita(page, { progreso: hastaC2(['c2.1', 'c2.2', 'c2.3']) });
@@ -386,7 +386,7 @@ test.describe('La visita guiada por capítulos', () => {
       await expect(paso).toContainText('Esperando a que lo hagas');
       await expect(paso).not.toContainText('No encuentro el recuadro');
       await expect(paso).not.toContainText('Buscando el sitio');
-      await expect(paso.getByRole('button', { name: /Llévame/ })).toHaveCount(0);
+      await expect(paso.getByRole('button', { name: /Llevame/ })).toHaveCount(0);
       // Ni un anillo encima de la herramienta en el sitio donde estaba la fila.
       await expect(page.getByTestId('visita-anillo')).toHaveCount(0);
 
@@ -407,7 +407,7 @@ test.describe('La visita guiada por capítulos', () => {
     await expect(paso).toBeVisible({ timeout: 60_000 });
     await expect(paso).toContainText('Este paso está en Configuración');
     await expect(paso).not.toContainText('No encuentro el recuadro');
-    await paso.getByRole('button', { name: /Llévame/ }).click();
+    await paso.getByRole('button', { name: /Llevame/ }).click();
     await expect(page).not.toHaveURL(/abrir=/);
     await expect(page.getByTestId('visita-anillo')).toBeVisible({ timeout: 30_000 });
   });
@@ -421,7 +421,7 @@ test.describe('La visita guiada por capítulos', () => {
     });
     await page.goto('/configuracion?tab=estudio&abrir=salas');
     const salas = tarjeta(page, 'Tus salas');
-    await expect(salas).toContainText('Ya lo tienes hecho', { timeout: 60_000 });
+    await expect(salas).toContainText('Ya lo tenés hecho', { timeout: 60_000 });
     await expect(salas).not.toContainText('Este paso está en');
     await salas.getByRole('button', { name: /Entendido/ }).click();
     const horario = tarjeta(page, 'Tu horario de apertura');
@@ -431,7 +431,7 @@ test.describe('La visita guiada por capítulos', () => {
     await expect(horario).not.toContainText('No encuentro el recuadro');
   });
 
-  test('si te vas tú del paso en el que ya estabas, no te devuelve a su pantalla', async ({ page }) => {
+  test('si te vas vos del paso en el que ya estabas, no te devuelve a su pantalla', async ({ page }) => {
     test.slow();
     // Visto en las migas del 13-oct: un enlace del Resumen llevó a /calendario y, 46 ms después, la visita
     // la devolvió al Resumen. «Llevar» es al ENTRAR en un paso, no cada vez que una se va.

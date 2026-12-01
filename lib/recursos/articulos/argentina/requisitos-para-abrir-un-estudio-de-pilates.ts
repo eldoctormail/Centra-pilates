@@ -24,9 +24,9 @@ const articulo: Articulo = {
     'certificado de aptitud física gimnasio',
   ],
   respuesta:
-    'Para abrir un estudio de pilates en Argentina necesitas: CUIT y clave fiscal, el alta en el monotributo o como responsable inscripto en ARCA, el alta en Ingresos Brutos de tu provincia, la habilitación o autorización de tu municipio para el local y, en la Ciudad de Buenos Aires, cumplir la Ley 139 de gimnasios: clases supervisadas por un profesor de Educación Física, certificado de aptitud física de cada alumna y un servicio de emergencias médicas contratado.',
+    'Para abrir un estudio de pilates en Argentina necesitás: CUIT y clave fiscal, el alta en el monotributo o como responsable inscripto en ARCA, el alta en Ingresos Brutos de tu provincia, la habilitación o autorización de tu municipio para el local y, en la Ciudad de Buenos Aires, cumplir la Ley 139 de gimnasios: clases supervisadas por un profesor de Educación Física, certificado de aptitud física de cada alumna y un servicio de emergencias médicas contratado.',
   entradilla:
-    'Los requisitos para abrir un estudio de pilates no están en una sola ley: se los reparten ARCA, tu provincia y tu municipio. Aquí los tienes en el orden en que conviene hacerlos, con la norma o la página oficial de cada uno, y con la Ciudad de Buenos Aires como ejemplo de lo que mira una inspección.',
+    'Los requisitos para abrir un estudio de pilates no están en una sola ley: se los reparten ARCA, tu provincia y tu municipio. Acá los tenés en el orden en que conviene hacerlos, con la norma o la página oficial de cada uno, y con la Ciudad de Buenos Aires como ejemplo de lo que mira una inspección.',
   secciones: [
     {
       id: 'lista-de-requisitos',
@@ -36,7 +36,7 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             { titulo: 'CUIT y clave fiscal', texto: 'Sin CUIT y clave fiscal no hay ningún otro trámite: son la puerta de ARCA, de tu provincia y, en muchos municipios, de la habilitación.' },
-            { titulo: 'Monotributo o responsable inscripto en ARCA', texto: 'Si empiezas sola o con pocos ingresos, el monotributo es lo habitual; si lo superas o abres una sociedad, pasas al régimen general (IVA y Ganancias).' },
+            { titulo: 'Monotributo o responsable inscripto en ARCA', texto: 'Si empezás sola o con pocos ingresos, el monotributo es lo habitual; si lo superás o abrís una sociedad, pasás al régimen general (IVA y Ganancias).' },
             { titulo: 'Ingresos Brutos', texto: 'Es un impuesto provincial. En la Ciudad de Buenos Aires, desde 2026 se paga junto con el monotributo en una sola cuota.' },
             { titulo: 'Habilitación o autorización del local', texto: 'La da tu municipio, y es lo que más cambia de una ciudad a otra. Antes de firmar el alquiler, pregunta si el local admite el uso.' },
             { titulo: 'Quién da clase y qué piden a las alumnas', texto: 'En CABA, la Ley 139 exige profesor de Educación Física, certificado de aptitud física y emergencias médicas.' },
@@ -53,12 +53,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Según la página oficial del trámite, antes de inscribirte en el monotributo necesitas tener **clave fiscal, CUIT y domicilio fiscal electrónico**. El alta es gratuita y se hace desde el servicio «Monotributo» de ARCA: eliges que trabajas de forma independiente, informas el mes de inicio, la actividad, la facturación anual que estimas y los datos del local (superficie y alquiler), declaras tus aportes jubilatorios y eliges obra social.',
+            'Según la página oficial del trámite, antes de inscribirte en el monotributo necesitás tener **clave fiscal, CUIT y domicilio fiscal electrónico**. El alta es gratuita y se hace desde el servicio «Monotributo» de ARCA: elegís que trabajás de forma independiente, informas el mes de inicio, la actividad, la facturación anual que estimas y los datos del local (superficie y alquiler), declarás tus aportes jubilatorios y elegís obra social.',
         },
         {
           t: 'p',
           texto:
-            'El monotributo tiene categorías de la A a la K según lo que facturas en doce meses, y también cuentan la superficie del local, la energía eléctrica y el alquiler. Un estudio con varios reformers en un local grande puede quedar en una categoría alta aunque recién empiece: haz la cuenta con esos tres datos antes de elegir local, no solo con la facturación.',
+            'El monotributo tiene categorías de la A a la K según lo que facturás en doce meses, y también cuentan la superficie del local, la energía eléctrica y el alquiler. Un estudio con varios reformers en un local grande puede quedar en una categoría alta aunque recién empiece: hacé la cuenta con esos tres datos antes de elegir local, no solo con la facturación.',
         },
         {
           t: 'tabla',
@@ -76,7 +76,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Desde el primer cobro tienes que entregar factura electrónica. Si eres monotributista, emites factura C. Más detalle sobre impuestos en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates).',
+            'Desde el primer cobro tenés que entregar factura electrónica. Si sos monotributista, emitís factura C. Más detalle sobre impuestos en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates).',
         },
       ],
     },
@@ -103,12 +103,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Abrir las puertas de un local al público necesita el permiso del municipio, y cada uno lo llama y lo tramita a su manera. Antes de firmar un alquiler, pide en el municipio que te confirmen que en esa dirección se puede dar clases de actividad física: es el error más caro, porque un local que no admite el uso no se arregla con obra.',
+            'Abrir las puertas de un local al público necesita el permiso del municipio, y cada uno lo llama y lo tramita a su manera. Antes de firmar un alquiler, pedí en el municipio que te confirmen que en esa dirección se puede dar clases de actividad física: es el error más caro, porque un local que no admite el uso no se arregla con obra.',
         },
         {
           t: 'p',
           texto:
-            'En la Ciudad de Buenos Aires controla la **Agencia Gubernamental de Control (AGC)**, que publica una guía de inspección para «Gimnasios y Pilates». Pide el certificado de autorización de actividades económicas con su código QR, que el local esté librado al uso y que solo se ocupe la superficie autorizada, sin pasar la capacidad. La propia guía aclara que es orientativa y que la inspección puede pedir más.',
+            'En la Ciudad de Buenos Aires controla la **Agencia Gubernamental de Control (AGC)**, que publica una guía de inspección para «Gimnasios y Pilates». Pedí el certificado de autorización de actividades económicas con su código QR, que el local esté librado al uso y que solo se ocupe la superficie autorizada, sin pasar la capacidad. La propia guía aclara que es orientativa y que la inspección puede pedir más.',
         },
         {
           t: 'nota',
@@ -140,7 +140,7 @@ const articulo: Articulo = {
           t: 'producto',
           titulo: 'El apto físico de cada alumna, en su ficha',
           texto:
-            'En Centra cada alumna tiene su ficha con los datos de salud, que solo ve quien debe verlos. Así sabes, antes de la clase, quién tiene el apto al día.',
+            'En Centra cada alumna tiene su ficha con los datos de salud, que solo ve quien debe verlos. Así sabés, antes de la clase, quién tiene el apto al día.',
         },
       ],
     },
@@ -161,7 +161,7 @@ const articulo: Articulo = {
             'Instalación eléctrica con tablero tapado, térmicas, disyuntor diferencial y medición de puesta a tierra.',
             'Espejos sobre estructura fija y vidrios laminados o templados en mamparas.',
             'Vestuarios, sanitarios, desinfección y limpieza de tanques de agua, con sus comprobantes.',
-            'El libro de inspección, la prohibición de fumar y, si tienes cartel en la fachada, su permiso y un seguro de responsabilidad civil.',
+            'El libro de inspección, la prohibición de fumar y, si tenés cartel en la fachada, su permiso y un seguro de responsabilidad civil.',
           ],
         },
         {
@@ -178,7 +178,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Lesiones, embarazo o una condición cardíaca son **datos sensibles** para la Ley 25.326 de Protección de los Datos Personales. Pide solo lo que necesitas para dar la clase con seguridad, guárdalo donde no lo vea cualquiera y explica a tus alumnas para qué lo usas.',
+            'Lesiones, embarazo o una condición cardíaca son **datos sensibles** para la Ley 25.326 de Protección de los Datos Personales. Pedí solo lo que necesitás para dar la clase con seguridad, guardalo donde no lo vea cualquiera y explicá a tus alumnas para qué lo usás.',
         },
         {
           t: 'llamada',
@@ -198,7 +198,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Puedo empezar en el monotributo?',
-      a: 'Sí, si tu facturación anual y los parámetros de superficie, energía y alquiler entran en alguna categoría. El alta en ARCA es gratuita. Si los superas o abres una sociedad, vas al régimen general.',
+      a: 'Sí, si tu facturación anual y los parámetros de superficie, energía y alquiler entran en alguna categoría. El alta en ARCA es gratuita. Si los superás o abrís una sociedad, vas al régimen general.',
     },
     {
       q: '¿Pago Ingresos Brutos aparte?',
@@ -226,12 +226,12 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Con los papeles en regla, que la gestión no te quite horas',
-    texto: 'Centra lleva las reservas, los bonos, los cobros con Mercado Pago y la factura electrónica de ARCA de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empieza gratis.',
+    texto: 'Centra lleva las reservas, los bonos, los cobros con Mercado Pago y la factura electrónica de ARCA de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empezá gratis.',
   },
   revision: [
     'Ley 139: la página del Boletín Oficial indica que la Ley 6779/2024 derogó su artículo 1 (la definición de gimnasio) y que la Ley 6316/2020 sustituyó el artículo 3; se leyó el texto original. Revisar el texto actualizado del Digesto antes de publicar.',
     'Monotributo Unificado de CABA: la fuente es una nota de El Cronista; buscar la resolución conjunta de ARCA y AGIP para citarla.',
-    'Tabla del monotributo: cambia cada semestre (agosto y febrero). Actualizar en la recategorización de febrero de 2027.',
+    'Tabla del monotributo: cambiá cada semestre (agosto y febrero). Actualizar en la recategorización de febrero de 2027.',
   ],
 };
 

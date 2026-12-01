@@ -80,15 +80,15 @@ export function explicacionAcceso(motivo: MotivoVisible, d: DatosTexto): string 
       return d.clase ? 'No tiene una reserva para esta clase.' : 'No tiene reserva en ninguna de las clases de ahora.';
     case 'RESERVA_CANCELADA': return 'Esta reserva fue cancelada.';
     case 'LISTA_ESPERA': return 'Está en lista de espera: no tiene lugar en esta clase.';
-    case 'NO_ASISTIO': return 'Su reserva está marcada como que no vino. Si ha venido, corrígelo en la lista de la clase.';
+    case 'NO_ASISTIO': return 'Su reserva está marcada como que no vino. Si ha venido, corregilo en la lista de la clase.';
     case 'RESERVA_OTRA_CLASE':
       return d.otraClase ? `Su reserva es para otra clase: ${donde(d.otraClase)}.` : 'Su reserva es para otra clase.';
     case 'CLASE_CANCELADA': return 'Esta clase está cancelada.';
     case 'CLASE_TERMINADA': return 'Esta clase ya ha terminado.';
     case 'CLASE_NO_EMPEZADA': return 'Esta clase todavía no empieza: el acceso se abre una hora antes.';
     case 'SIN_CLASE_AHORA': return 'No hay ninguna clase ahora ni en la próxima hora.';
-    case 'QR_NO_RECONOCIDO': return 'No reconocemos este QR. Pídele que abra Perfil → QR de acceso en su app.';
-    case 'QR_SUSTITUIDO': return 'Este QR ya no vale: lo cambió por uno nuevo. Pídele que abra el de su app.';
+    case 'QR_NO_RECONOCIDO': return 'No reconocemos este QR. Pedile que abra Perfil → QR de acceso en su app.';
+    case 'QR_SUSTITUIDO': return 'Este QR ya no vale: lo cambió por uno nuevo. Pedile que abra el de su app.';
     case 'QR_OTRO_ESTUDIO': return 'Este QR es de otro estudio.';
     case 'APROBADA_SIN_PLAZA': return 'Aprobada, pero la clase está llena: queda en lista de espera.';
     case 'CLASE_YA_EMPEZADA': return 'La clase ya había empezado: una reserva pendiente no se puede aprobar después del inicio.';
@@ -105,7 +105,7 @@ export function detallesAcceso(motivo: MotivoVisible, d: DatosTexto): string[] {
   }
   if (d.avisos.includes('CLIENTA_DESACTIVADA')) out.push('Su ficha está desactivada en el estudio.');
   if (d.avisos.includes('IMPAGO')) out.push('Tiene un recibo impagado.');
-  if (motivo === 'ESTADO_A_REVISAR') out.push('Si tienes dudas, avisa al estudio antes de dejarla pasar.');
+  if (motivo === 'ESTADO_A_REVISAR') out.push('Si tenés dudas, avisá al estudio antes de dejarla pasar.');
   if (motivo === 'PENDIENTE_APROBACION' && d.claseEmpezada) {
     out.push('La clase ya ha empezado: una reserva pendiente no se puede aprobar después del inicio.');
   }
@@ -120,7 +120,7 @@ export const MOTIVO_CORTO: Record<MotivoAcceso, string> = {
   PENDIENTE_APROBACION: 'Pendiente de aprobación',
   CLIENTA_DESACTIVADA: 'Ficha desactivada',
   IMPAGO: 'Recibo impagado',
-  VARIAS_CLASES: 'Reserva en varias clases',
+  VARIAS_CLASES: 'Reservá en varias clases',
   SIN_RESERVA: 'Sin reserva',
   RESERVA_CANCELADA: 'Reserva cancelada',
   LISTA_ESPERA: 'En lista de espera',

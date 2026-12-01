@@ -132,7 +132,7 @@ test.describe('La instructora entra en la app del estudio', () => {
       await dias.nth(i).click();
       if (await reserva.first().isVisible()) break;
     }
-    await expect(reserva.first()).toContainText('Vienes a clase');
+    await expect(reserva.first()).toContainText('Venís a clase');
     await expect(page.getByTestId('clase-que-da').first()).toContainText('Das clase');
     // La barra es la de la instructora aunque también sea alumna: sus cinco
     // destinos, y «Reservar» vive en Perfil (decisión del 15-sep-2026).

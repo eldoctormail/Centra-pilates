@@ -134,7 +134,7 @@ export async function crearSubsanacion(
 
   const todos = await registrosDeFactura(admin, o.factura_id);
   if (todos.some(r => !ESTADOS_FINALES.has(r.estado))) {
-    throw new OperacionVerifactuError('Esta factura ya tiene un registro en curso: espera a que termine');
+    throw new OperacionVerifactuError('Esta factura ya tiene un registro en curso: esperá a que termine');
   }
   const altas = todos.filter(r => r.tipo !== 'ANULACION');
   const existeEnAeat = altas.some(r => ESTADOS_EN_AEAT.has(r.estado));
@@ -164,7 +164,7 @@ export async function crearAnulacion(
   const todos = await registrosDeFactura(admin, p.facturaId);
   if (todos.length === 0) throw new OperacionVerifactuError('La factura no tiene registro de alta');
   if (todos.some(r => !ESTADOS_FINALES.has(r.estado))) {
-    throw new OperacionVerifactuError('Esta factura ya tiene un registro en curso: espera a que termine');
+    throw new OperacionVerifactuError('Esta factura ya tiene un registro en curso: esperá a que termine');
   }
   const altas = todos.filter(r => r.tipo !== 'ANULACION');
   const anulaciones = todos.filter(r => r.tipo === 'ANULACION');

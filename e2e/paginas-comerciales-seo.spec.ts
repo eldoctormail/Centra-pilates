@@ -48,7 +48,7 @@ for (const p of PAGINAS) {
   });
 }
 
-test('la comparativa no se sale de la pantalla en el móvil', async ({ page }) => {
+test('la comparativa no se sale de la pantalla en el celular', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/comparativa/tentare-vs-eversports', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 60_000 });

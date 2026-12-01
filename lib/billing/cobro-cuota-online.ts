@@ -78,7 +78,7 @@ export async function cobroCuotaOnline(admin: SupabaseClient, e: EntradaCobroCuo
       if (previa) {
         return {
           tipo: 'rechazo', status: 409, codigo: 'periodo_ya_cobrado',
-          error: 'Ya tienes una cuota de este mes pagada o pendiente de cobro. Habla con tu estudio para retomarla sin pagar dos veces.',
+          error: 'Ya tenés una cuota de este mes pagada o pendiente de cobro. Hablá con tu estudio para retomarla sin pagar dos veces.',
         };
       }
     }

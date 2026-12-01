@@ -51,7 +51,7 @@ export async function PUT(req: NextRequest) {
   if (!usuario) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('Crea tu perfil (paso 1) antes de continuar.', 404);
+  if (!perfilId) return errorPeticion('Creá tu perfil (paso 1) antes de continuar.', 404);
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return errorPeticion('Petición inválida.');

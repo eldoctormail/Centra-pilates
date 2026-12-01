@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
   if (!existente) {
     const tipoContrato = body?.tipoContrato;
     if (tipoContrato !== 'temporal' && tipoContrato !== 'indefinido') {
-      return errorPeticion('Elige si es un contrato temporal o indefinido.');
+      return errorPeticion('Elegí si es un contrato temporal o indefinido.');
     }
     const { data, error } = await admin.from('red_formalizaciones').insert({
       id: `redform-${uid()}`,
@@ -192,7 +192,7 @@ export async function POST(req: NextRequest) {
     }
   } else {
     const previa = existente as FilaFormalizacion;
-    if (previa.estado === 'cancelada') return errorPeticion('Esta propuesta de contratación se canceló. Proponla de nuevo.');
+    if (previa.estado === 'cancelada') return errorPeticion('Esta propuesta de contratación se canceló. Proponela de nuevo.');
     // Confirmar: se acepta el tipo de contrato YA propuesto, nunca se
     // cambia aquí — si la otra parte pudiera alterarlo al confirmar, "las 2
     // aceptan" dejaría de significar que las dos aceptaron lo mismo.

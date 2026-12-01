@@ -23,6 +23,6 @@ export async function POST(req: NextRequest) {
     const r = await vistaPrevia(stripe as unknown as StripeMinimo, { subscriptionId, customerId, esCadena, cambio });
     return NextResponse.json(r.body, { status: r.status });
   } catch (err) {
-    return errorInterno('billing/vista-previa:POST', err, 'No se ha podido calcular lo que pagarías. Vuelve a intentarlo en unos segundos.');
+    return errorInterno('billing/vista-previa:POST', err, 'No se ha podido calcular lo que pagarías. Volvé a intentarlo en unos segundos.');
   }
 }

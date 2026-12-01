@@ -41,7 +41,7 @@ export default function NetworkError({ error, reset }: { error: Error & { digest
         <LogoTentare formato="horizontal" producto="network" titulo="Centra Network" alto={26} className="mx-auto mb-6" />
         <h1 className="text-[18px] font-extrabold" style={{ color: NW_TINTA }}>Algo ha ido mal</h1>
         <p className="mt-2 text-[13.5px]" style={{ color: NW_MUTED }}>
-          No hemos podido cargar esta página. Inténtalo de nuevo en unos segundos.
+          No hemos podido cargar esta página. Intentalo de nuevo en unos segundos.
         </p>
         <button
           onClick={reset}

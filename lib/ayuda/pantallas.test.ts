@@ -62,7 +62,7 @@ test('el (i) de cada pantalla lleva a un artículo suyo, no a una categoría ent
   assert.deepEqual(
     aCategoria,
     [],
-    `Estas pantallas mandan a una categoría entera en vez de a su guía. Escríbela: ${aCategoria.join(', ')}`
+    `Estas pantallas mandan a una categoría entera en vez de a su guía. Escribila: ${aCategoria.join(', ')}`
   );
 });
 

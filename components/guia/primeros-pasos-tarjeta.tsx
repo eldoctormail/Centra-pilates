@@ -69,7 +69,7 @@ export function PrimerosPasosTarjeta() {
       type="button"
       onClick={ocultar}
       disabled={ocultando}
-      aria-label="Ocultar «Pon en marcha tu estudio»"
+      aria-label="Ocultar «Poné en marcha tu estudio»"
       className="-m-1.5 flex size-9 shrink-0 items-center justify-center rounded-full text-foreground/60 transition-colors hover:bg-card/70 hover:text-foreground disabled:opacity-50"
     >
       <X size={16} />
@@ -90,14 +90,14 @@ export function PrimerosPasosTarjeta() {
           <div className="min-w-0 flex-1">
             <h2 className="text-[20px] font-bold leading-tight text-foreground">Tu estudio está listo para recibir reservas</h2>
             <p className="mt-1.5 text-[13.5px] text-foreground/75 text-pretty">
-              Has hecho los seis pasos. Comparte la app de tus clientes donde ya te buscan: Instagram, Google o el grupo de WhatsApp.
+              Hiciste los seis pasos. Compartí la app de tus clientes donde ya te buscan: Instagram, Google o el grupo de WhatsApp.
             </p>
             {studio.slug && (
               <a href={rutaApp(studio.slug)} target="_blank" rel="noreferrer" className={cn(BOTON_DESTACADO, 'mt-4 h-10 px-4 text-[13.5px]')}>
                 Ver la app de mis clientes <ExternalLink size={14} aria-hidden />
               </a>
             )}
-            {fallo && <p className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Inténtalo otra vez.</p>}
+            {fallo && <p className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Intentalo otra vez.</p>}
           </div>
           {botonOcultar}
         </div>
@@ -116,14 +116,14 @@ export function PrimerosPasosTarjeta() {
       <section aria-labelledby="primeros-pasos-titulo" data-testid="primeros-pasos" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 id="primeros-pasos-titulo" className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-            Pon en marcha tu estudio <span className="ml-1 text-[13px] font-normal text-muted-foreground">{p.hechas} de {p.total}</span>
+            Poné en marcha tu estudio <span className="ml-1 text-[13px] font-normal text-muted-foreground">{p.hechas} de {p.total}</span>
           </h2>
           <div className="flex items-center gap-3 text-[12px]">
-            {soporte && <a href={soporte} target="_blank" rel="noreferrer" className="font-medium text-foreground hover:underline">Escríbenos por WhatsApp</a>}
+            {soporte && <a href={soporte} target="_blank" rel="noreferrer" className="font-medium text-foreground hover:underline">Escribinos por WhatsApp</a>}
             <button type="button" onClick={ocultar} disabled={ocultando} className="text-muted-foreground hover:text-foreground hover:underline disabled:opacity-50">Ocultar</button>
           </div>
         </div>
-        {fallo && <p className="text-[12px] text-destructive">No se ha podido ocultar. Inténtalo otra vez.</p>}
+        {fallo && <p className="text-[12px] text-destructive">No se ha podido ocultar. Intentalo otra vez.</p>}
         <TarjetasDePaso filas={filas} puedeIr={() => true} publica={h => h.startsWith('/portal/')} descartados={descartadas} onDescartar={descartar} />
       </section>
     );
@@ -137,7 +137,7 @@ export function PrimerosPasosTarjeta() {
         <div className="relative z-10 sm:max-w-[62%]">
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.07em] text-foreground/65">Primeros pasos</p>
           <h2 id="primeros-pasos-titulo" className="mt-1 pr-8 text-[22px] font-bold leading-tight text-foreground text-balance sm:pr-0">
-            Pon en marcha tu estudio, te enseñamos cómo
+            Poné en marcha tu estudio, te enseñamos cómo
           </h2>
           <p className="mt-1.5 text-[13.5px] text-foreground/75 text-pretty">
             Seis pasos hasta tu primera reserva. Se marcan solos en cuanto están hechos.
@@ -164,12 +164,12 @@ export function PrimerosPasosTarjeta() {
                   rel="noreferrer"
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-card/85 px-4 text-[13.5px] font-semibold text-foreground transition-colors hover:bg-card"
                 >
-                  <WhatsAppIcon size={16} /> Escríbenos por WhatsApp
+                  <WhatsAppIcon size={16} /> Escribinos por WhatsApp
                 </a>
               )}
             </div>
           )}
-          {fallo && <p className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Inténtalo otra vez.</p>}
+          {fallo && <p className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Intentalo otra vez.</p>}
         </div>
         <Ilustracion />
       </div>

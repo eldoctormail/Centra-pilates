@@ -54,7 +54,7 @@ function sqlVigenteDeImpago(): string {
 test('los estados que el SQL trata como impago son todos cobrables desde el portal', () => {
   const sql = sqlVigenteDeImpago();
   const m = sql.match(/r\.estado\s+in\s*\(([^)]*)\)/i);
-  assert.ok(m, 'la migración vigente ya no filtra por `r.estado in (...)`: revisa este test');
+  assert.ok(m, 'la migración vigente ya no filtra por `r.estado in (...)`: revisá este test');
   const estadosSql = [...m![1].matchAll(/'([A-Z_]+)'/g)].map(x => x[1]);
   assert.ok(estadosSql.length >= 2, `esperaba al menos 2 estados, leí ${JSON.stringify(estadosSql)}`);
 

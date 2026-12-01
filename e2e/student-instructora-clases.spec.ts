@@ -99,7 +99,7 @@ test.describe('Instructora: control horario de sus clases', () => {
     await page.goto(HOY);
     const boton = page.getByTestId('empezar-clase');
     await expect(boton).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId('clase-que-da')).toContainText('Al acabar no tienes que hacer nada');
+    await expect(page.getByTestId('clase-que-da')).toContainText('Al acabar no tenés que hacer nada');
     await boton.dblclick();
     await expect(page.getByTestId('clase-empezada')).toContainText(/Empezaste a las \d{2}:\d{2}\. Termina sola a las/, { timeout: 30_000 });
     await expect(page.getByTestId('clase-empezada')).toContainText(clase.horaFin);
@@ -167,13 +167,13 @@ test.describe('Instructora: control horario de sus clases', () => {
     });
     await page.route('**/api/portal/instructora/clases', async (route) => {
       const cuerpo = JSON.parse(route.request().postData() || '{}') as { accion?: string };
-      if (cuerpo.accion === 'terminar') return json(route, { error: 'La empezaste a las 18:00: pon una hora de fin posterior.' }, 400);
+      if (cuerpo.accion === 'terminar') return json(route, { error: 'La empezaste a las 18:00: poné una hora de fin posterior.' }, 400);
       return route.fallback();
     });
     await page.goto(HOY);
     await page.getByRole('button', { name: 'Terminé antes' }).click({ timeout: 30_000 });
     await page.getByTestId('terminar-antes').getByRole('button', { name: 'Guardar' }).click();
-    await expect(page.getByText('La empezaste a las 18:00: pon una hora de fin posterior.')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('La empezaste a las 18:00: poné una hora de fin posterior.')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId('terminar-antes')).toBeVisible();
   });
 
@@ -226,7 +226,7 @@ test.describe('Instructora: control horario de sus clases', () => {
     await expect(page.getByTestId('fichaje-autonoma')).toBeVisible({ timeout: 30_000 });
   });
 
-  test('en el móvil la tarjeta se ve entera y sin desbordar', async ({ page }) => {
+  test('en el celular la tarjeta se ve entera y sin desbordar', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await montar(page, { estado: { pendientes: [pendiente('p1', 1)] } });
     await page.goto(HOY);

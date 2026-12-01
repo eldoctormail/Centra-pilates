@@ -115,7 +115,7 @@ test('con «Cobrar ahora», el veredicto va sin cara', async ({ page }) => {
   await expect(v.locator('[data-tenti-icono]')).toHaveCount(0);
 });
 
-test('con un análisis en marcha, piensa; al terminar, hecho breve, y vuelve a la firma', async ({ page }) => {
+test('con un análisis en marcha, piensa; al terminar, hecho breve, y volvé a la firma', async ({ page }) => {
   await page.clock.install();
   const cuenta = await centro(page, { veredicto: { tipo: 'SILENCIO' }, enCursoAlCargar: [true, false], sondeo: [true, false] });
   await ir(page, 'centro-de-control');

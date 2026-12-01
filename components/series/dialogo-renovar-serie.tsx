@@ -134,7 +134,7 @@ export function DialogoRenovarSerie({ serieId, nombre, onClose, onHecho }: {
             )}
           </div>
           {semanas !== '' && !valida && (
-            <p role="alert" className="text-xs font-medium text-destructive">Elige entre 1 y {MAX_SEMANAS_RENOVACION} semanas.</p>
+            <p role="alert" className="text-xs font-medium text-destructive">Elegí entre 1 y {MAX_SEMANAS_RENOVACION} semanas.</p>
           )}
 
           {cargando && <p className="text-xs text-muted-foreground" role="status">Comprobando el calendario…</p>}
@@ -155,7 +155,7 @@ export function DialogoRenovarSerie({ serieId, nombre, onClose, onHecho }: {
               {simulacion.sinInstructora.length > 0 && (
                 <li className="text-warning">
                   {simulacion.sinInstructora.length === 1 ? '1 clase queda' : `${simulacion.sinInstructora.length} clases quedan`} sin
-                  instructora porque la de siempre ya tiene otra clase a esa hora. Asígnalas en el calendario.
+                  instructora porque la de siempre ya tiene otra clase a esa hora. Asignalas en el calendario.
                 </li>
               )}
               {omitidas.length > 0 && (

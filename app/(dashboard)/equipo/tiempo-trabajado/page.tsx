@@ -99,7 +99,7 @@ export default function TiempoTrabajadoPage() {
       'Las dio a su hora',
     );
     if (motivo === null) return;
-    if (!motivo.trim()) { showToast('Indica el motivo del cambio'); return; }
+    if (!motivo.trim()) { showToast('Indicá el motivo del cambio'); return; }
     const r = await corregirClasesEquipo(pendientes.map((c) => ({ sesionId: c.sesionId, estado: 'DADA' as const })), motivo.trim());
     if (!r.ok) { showToastError(r.error ?? 'No se pudo guardar'); return; }
     await recargar();
@@ -127,7 +127,7 @@ export default function TiempoTrabajadoPage() {
     return (
       <div className="space-y-5">
         <PageHeader title="Tiempo trabajado" back={{ href: '/equipo', label: 'Volver a Equipo' }} />
-        <p className="text-sm text-muted-foreground">No tienes permiso para ver esta pantalla.</p>
+        <p className="text-sm text-muted-foreground">No tenés permiso para ver esta pantalla.</p>
       </div>
     );
   }
@@ -193,7 +193,7 @@ export default function TiempoTrabajadoPage() {
             <div className="rounded-2xl border border-dashed border-border bg-card p-5 text-[13px]" data-testid="tiempo-vacio">
               <p className="font-semibold text-foreground">Todavía no hay nada de {MESES[mes - 1]}.</p>
               <p className="mt-1 text-muted-foreground">
-                Aquí verás dos cosas, las dos desde la app del estudio: las <strong>jornadas</strong> que fichan tus
+                Acá verás dos cosas, las dos desde la app del estudio: las <strong>jornadas</strong> que fichan tus
                 instructoras contratadas (entrada al llegar, salida al irse) y las <strong>clases</strong> que da cada una,
                 que empiezan con «Empezar clase» o al pasar lista.
               </p>
@@ -274,7 +274,7 @@ export default function TiempoTrabajadoPage() {
                       </Nota>
                     )}
                     {tarifa == null && minutos > 0 && (
-                      <Nota tono="info">Sin tarifa por hora: fíjala en <Link href="/equipo/liquidaciones" className="font-semibold underline">Liquidaciones</Link> para ver el coste.</Nota>
+                      <Nota tono="info">Sin tarifa por hora: fijala en <Link href="/equipo/liquidaciones" className="font-semibold underline">Liquidaciones</Link> para ver el coste.</Nota>
                     )}
                   </div>
                 )}
@@ -329,10 +329,10 @@ export default function TiempoTrabajadoPage() {
             <ul className="mt-2 mb-1 list-disc space-y-1.5 pl-5 text-muted-foreground">
               <li>Cada instructora ficha desde la app del estudio (Hoy → Fichaje): la entrada al llegar y la salida al irse. Si trabaja mañana y tarde, son dos jornadas.</li>
               <li>Las horas de una jornada solo cuentan cuando se cierra. Cada jornada cuenta en el mes en que empezó.</li>
-              <li><strong>Por revisar</strong>: lleva abierta más horas de las normales, casi siempre porque olvidó fichar la salida. Corrígela con la hora real; el motivo es obligatorio y queda en el historial, con quién lo cambió.</li>
+              <li><strong>Por revisar</strong>: lleva abierta más horas de las normales, casi siempre porque olvidó fichar la salida. Corregila con la hora real; el motivo es obligatorio y queda en el historial, con quién lo cambió.</li>
               <li><strong>Clases</strong>: la instructora empieza cada clase en la app («Empezar clase») o pasa lista. Termina sola a su hora. Si se le olvida, la app le pregunta después si la dio. Las contratadas que la dan dentro de su jornada no tienen que hacer nada.</li>
-              <li><strong>Sin confirmar</strong>: terminó sin saberse si la dio. Se paga por su horario, pero no se puede confirmar su liquidación hasta que ella lo diga o la des por dada aquí.</li>
-              <li><strong>Dijo no darla</strong>: no se paga. Mira quién la dio y márcala como revisada; si sí la dio, corrígela.</li>
+              <li><strong>Sin confirmar</strong>: terminó sin saberse si la dio. Se paga por su horario, pero no se puede confirmar su liquidación hasta que ella lo diga o la des por dada acá.</li>
+              <li><strong>Dijo no darla</strong>: no se paga. Mirá quién la dio y marcala como revisada; si sí la dio, corregila.</li>
               <li><strong>Fuera de jornada</strong>: una contratada dio la clase sin tener la jornada abierta. Corrige su jornada para que el registro cuadre.</li>
               <li>Las <strong>autónomas</strong> no fichan jornada: sus horas son las de las clases que dan. La relación de cada una se elige en Liquidaciones.</li>
               <li>El <strong>coste</strong> es orientativo: horas por la tarifa por hora actual. Lo que se paga lo decide Liquidaciones.</li>
@@ -363,8 +363,8 @@ function FilaJornada({ jornada: j, cambios, onGuardado, onError }: {
   async function guardar() {
     const entrada = instanteEnEstudio(f.fechaEntrada, f.horaEntrada);
     const salida = f.horaSalida ? instanteEnEstudio(f.fechaSalida, f.horaSalida) : null;
-    if (!entrada || (f.horaSalida && !salida)) { onError('Revisa la fecha y la hora'); return; }
-    if (!f.motivo.trim()) { onError('Indica el motivo del cambio'); return; }
+    if (!entrada || (f.horaSalida && !salida)) { onError('Revisá la fecha y la hora'); return; }
+    if (!f.motivo.trim()) { onError('Indicá el motivo del cambio'); return; }
     const cambios: { checkInAt?: string; checkOutAt?: string } = {};
     if (Date.parse(entrada) !== Date.parse(j.checkInAt)) cambios.checkInAt = entrada;
     if (salida && (!j.checkOutAt || Date.parse(salida) !== Date.parse(j.checkOutAt))) cambios.checkOutAt = salida;
@@ -400,7 +400,7 @@ function FilaJornada({ jornada: j, cambios, onGuardado, onError }: {
         <div className="mt-3 grid gap-3 rounded-xl bg-muted/40 p-3 sm:grid-cols-2">
           {!j.checkOutAt && (
             <p className="text-[12px] text-muted-foreground sm:col-span-2" data-testid="ayuda-correccion">
-              Pon la hora a la que se fue de verdad. Al guardar, la jornada queda cerrada y sus horas cuentan en el mes.
+              Poné la hora a la que se fue de verdad. Al guardar, la jornada queda cerrada y sus horas cuentan en el mes.
             </p>
           )}
           <label className="grid gap-1 text-[12px] text-muted-foreground">Entrada
@@ -477,14 +477,14 @@ function FilaClase({ clase: c, cambios, onGuardado, onError }: {
   const puedeCorregir = c.estado !== 'EMPEZABLE' && c.estado !== 'EN_CURSO';
 
   async function guardar() {
-    if (!f.motivo.trim()) { onError('Indica el motivo del cambio'); return; }
+    if (!f.motivo.trim()) { onError('Indicá el motivo del cambio'); return; }
     let item: { sesionId: string; estado: 'DADA' | 'NO_DADA'; inicio?: string; fin?: string } = { sesionId: c.sesionId, estado: 'DADA' };
     if (f.como === 'NO_DADA') item = { sesionId: c.sesionId, estado: 'NO_DADA' };
     if (f.como === 'OTRO') {
       const fecha = fmtFechaISO.format(new Date(c.inicio));
       const inicio = instanteEnEstudio(fecha, f.inicio);
       const fin = instanteEnEstudio(fecha, f.fin);
-      if (!inicio || !fin) { onError('Revisa las horas'); return; }
+      if (!inicio || !fin) { onError('Revisá las horas'); return; }
       item = { sesionId: c.sesionId, estado: 'DADA', inicio, fin };
     }
     setGuardando(true);
@@ -536,7 +536,7 @@ function FilaClase({ clase: c, cambios, onGuardado, onError }: {
       </div>
       {detalle.length > 0 && <p className="mt-1 text-[12px] text-muted-foreground">{detalle.join(' · ')}</p>}
       {c.estado === 'NO_DADA' && !c.revisada && (
-        <p className="mt-1 text-[12px] text-muted-foreground">No se le paga. Comprueba quién la dio; si sí la dio, corrígela.</p>
+        <p className="mt-1 text-[12px] text-muted-foreground">No se le paga. Comprobá quién la dio; si sí la dio, corregila.</p>
       )}
 
       {editando && (

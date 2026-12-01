@@ -74,7 +74,7 @@ async function canjearUnaVez(slug: string, studioId: string, catalogItemId: stri
     return { ok: true, codigo: cuerpo?.codigo ?? null };
   } catch {
     // Sin respuesta: puede haberse hecho. La clave se queda para el reintento.
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 

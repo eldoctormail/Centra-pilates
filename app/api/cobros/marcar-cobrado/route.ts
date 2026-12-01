@@ -110,11 +110,11 @@ export async function POST(req: NextRequest) {
   const resultados: ResultadoReciboMarcado[] = [];
   for (const reciboId of peticion.reciboIds) {
     if (remesa && !remesa.ok) {
-      resultados.push(resultadoNoCobrable(reciboId, 'No se ha podido comprobar si salió en una remesa. Inténtalo otra vez.'));
+      resultados.push(resultadoNoCobrable(reciboId, 'No se ha podido comprobar si salió en una remesa. Intentalo otra vez.'));
       continue;
     }
     if (sinLeerCobrosEnMarcha) {
-      resultados.push(resultadoNoCobrable(reciboId, 'No se ha podido comprobar si tiene un cobro en marcha. Inténtalo otra vez.'));
+      resultados.push(resultadoNoCobrable(reciboId, 'No se ha podido comprobar si tiene un cobro en marcha. Intentalo otra vez.'));
       continue;
     }
     const motivo = remesa?.ok ? remesa.motivoPorRecibo.get(reciboId) : null;

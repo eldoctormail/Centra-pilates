@@ -50,7 +50,7 @@ export default function RendimientoInstructorasPage() {
     return (
       <div className="space-y-5">
         <PageHeader title="Rendimiento" back={{ href: '/equipo', label: 'Volver a Equipo' }} />
-        <p className="text-sm text-muted-foreground">No tienes permiso para ver esta pantalla.</p>
+        <p className="text-sm text-muted-foreground">No tenés permiso para ver esta pantalla.</p>
       </div>
     );
   }
@@ -69,7 +69,7 @@ export default function RendimientoInstructorasPage() {
         <EmptyState
           icono={TrendingUp}
           titulo="No hemos podido cargar el rendimiento"
-          descripcion="Es un problema nuestro, no que te falten instructoras. Vuelve a intentarlo."
+          descripcion="Es un problema nuestro, no que te falten instructoras. Volvé a intentarlo."
           cta={{ label: 'Reintentar', onClick: () => { setCargando(true); setIntento(n => n + 1); } }}
         />
       ) : items.length === 0 ? (

@@ -241,7 +241,7 @@ export default function ValoracionPage() {
           <Sello />
           <h2 className="t-h1" style={{ marginTop: 18 }}>Gracias</h2>
           <p className="t-body t-dim" style={{ marginTop: 8 }}>
-            {estudio.nombre} ya sabe por dónde empezar contigo.
+            {estudio.nombre} ya sabe por dónde empezar con vos.
           </p>
         </div>
       </StudentShell>
@@ -390,7 +390,7 @@ export default function ValoracionPage() {
                   un parte médico. */}
               <p className="note note--info" style={{ marginTop: 'var(--s-2)' }}>
                 Esto no es un historial médico ni un diagnóstico: es para que quien te dé
-                la clase sepa qué evitar contigo.
+                la clase sepa qué evitar con vos.
               </p>
             </div>
           )}
@@ -427,7 +427,7 @@ export default function ValoracionPage() {
                 ))}
               </div>
               <div className="stack" style={{ ['--gap' as string]: 'var(--s-2)' }}>
-                <p className="t-label">¿Qué haces?</p>
+                <p className="t-label">¿Qué hacés?</p>
                 <input
                   className="input"
                   value={v.actividadHabitual}
@@ -443,7 +443,7 @@ export default function ValoracionPage() {
               className="input"
               value={v.expectativas}
               onChange={(e) => set({ expectativas: e.target.value })}
-              placeholder="Cuéntanos qué te gustaría mejorar o cómo te gustaría sentirte dentro de unas semanas."
+              placeholder="Contanos qué te gustaría mejorar o cómo te gustaría sentirte dentro de unas semanas."
               rows={4}
               style={{ height: 'auto', padding: 'var(--s-3) var(--s-4)', lineHeight: 1.55, resize: 'none' }}
             />
@@ -492,7 +492,7 @@ export default function ValoracionPage() {
         {/* La promesa de que salir no cuesta nada. Es lo que hace que no se
             abandone: quien cree que va a perderlo todo, no empieza. */}
         <p className="t-meta" style={{ textAlign: 'center', marginTop: -8, paddingBottom: 'var(--s-6)' }}>
-          Se guarda solo. Puedes salir y seguir cuando quieras.
+          Se guarda solo. Podés salir y seguir cuando quieras.
         </p>
       </div>
     </StudentShell>
@@ -554,7 +554,7 @@ function Resumen({ v, conSalud, irA, yaCompletada, fechaPrevia }: {
         <p className="note note--ok" style={{ marginBottom: 'var(--s-2)' }}>
           Esto es lo que nos contaste
           {fechaPrevia ? ` el ${new Date(fechaPrevia).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' })}` : ''}.
-          Cambia lo que quieras; si está todo bien, no tienes que hacer nada.
+          Cambiá lo que quieras; si está todo bien, no tenés que hacer nada.
         </p>
       )}
       {filas.map((f) => (

@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     .eq('id', sesion.studioId).maybeSingle();
   if (errLeer || !studio) {
     return errorInterno('stripe:desconectar:leer', errLeer ?? new Error('sin estudio'),
-      'No se ha podido leer tu estudio. Inténtalo de nuevo en unos segundos.');
+      'No se ha podido leer tu estudio. Intentalo de nuevo en unos segundos.');
   }
 
   const esDuena = studio.owner_auth_user_id === sesion.userId;
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
     .select('id');
   if (errUpd) {
     return errorInterno('stripe:desconectar:actualizar', errUpd,
-      'No se ha podido desconectar Stripe. Vuelve a intentarlo.');
+      'No se ha podido desconectar Stripe. Volvé a intentarlo.');
   }
   if ((tocadas?.length ?? 0) === 0) {
     const { data: ahora, error: errRelectura } = await admin

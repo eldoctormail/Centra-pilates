@@ -10,32 +10,32 @@ export default function Contenido() {
         cuadrar. Solo puede haber una caja abierta a la vez por sede.
       </AyudaAntesDeEmpezar>
 
-      <AyudaPaso numero={1} titulo="Ábrela con el fondo con el que empiezas">
+      <AyudaPaso numero={1} titulo="Abrila con el fondo con el que empezás">
         <p style={{ margin: 0 }}>
           El fondo es el cambio que ya está en el cajón antes de la primera venta. Se teclea al abrir y queda
-          apuntado como el primer movimiento del día.
+          anotado como el primer movimiento del día.
         </p>
       </AyudaPaso>
 
-      <AyudaPaso numero={2} titulo="Apunta lo que entra y sale y no es una venta">
+      <AyudaPaso numero={2} titulo="Apuntá lo que entra y sale y no es una venta">
         <p>
           Pagar al mensajero, sacar dinero para el banco, meter cambio a media tarde. Las ventas se apuntan solas;
           esto no, y es justo lo que descuadra un arqueo.
         </p>
         <p style={{ margin: 0 }}>
-          <strong>Un movimiento no se borra.</strong> Si te equivocas, apuntas el contrario. Un libro que se puede
+          <strong>Un movimiento no se borra.</strong> Si te equivocás, anotás el contrario. Un libro que se puede
           editar hacia atrás no sirve para explicar nada.
         </p>
       </AyudaPaso>
 
       <AyudaPaso numero={3} titulo="Al cerrar, cuenta el efectivo">
         <p>
-          Centra te dice lo que debería haber y tú tecleas lo que has contado. La diferencia sale en pantalla.
+          Centra te dice lo que debería haber y vos tecleás lo que contaste. La diferencia sale en pantalla.
         </p>
         <p style={{ margin: 0 }}>
           Ese «debería haber» sale del libro, sumando <strong>solo el efectivo</strong>: fondo inicial, ventas en
           efectivo y tus entradas y salidas. Un cobro con {ES ? 'datáfono o Bizum' : 'tarjeta o transferencia'} es una venta, pero no pone un billete
-          en el cajón, así que no cuenta aquí.
+          en el cajón, así que no cuenta acá.
         </p>
       </AyudaPaso>
 

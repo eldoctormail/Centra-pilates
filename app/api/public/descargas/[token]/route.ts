@@ -49,14 +49,14 @@ function html(status: number, pagina: string) {
 const CADUCADO = () =>
   html(410, paginaDescargas({
     titulo: 'Este enlace ya no funciona',
-    texto: 'Los enlaces de descarga duran 30 días. Vuelve a pedir la plantilla en la guía y te llegará otro al momento.',
+    texto: 'Los enlaces de descarga duran 30 días. Volvé a pedir la plantilla en la guía y te llegará otro al momento.',
     volver: VOLVER,
   }));
 
 const FALLO = () =>
   html(503, paginaDescargas({
     titulo: 'No ha funcionado',
-    texto: 'Algo ha fallado de nuestro lado. Vuelve a abrir el enlace del correo en un rato.',
+    texto: 'Algo ha fallado de nuestro lado. Volvé a abrir el enlace del correo en un rato.',
     volver: VOLVER,
   }));
 
@@ -98,7 +98,7 @@ export async function GET(req: NextRequest, ctx: Contexto) {
         .update({ descargado_en: new Date().toISOString() })
         .eq('id', datos.leadId)
         .is('descargado_en', null);
-      if (error) console.error('[public:descargas] no se ha podido apuntar la descarga', resumenError(error));
+      if (error) console.error('[public:descargas] no se ha podido anotar la descarga', resumenError(error));
     }
     const res = NextResponse.redirect(new URL(RECURSOS_DESCARGABLES[datos.recurso].archivo, LEGAL.url), 302);
     res.headers.set('referrer-policy', 'no-referrer');
@@ -108,7 +108,7 @@ export async function GET(req: NextRequest, ctx: Contexto) {
   const accion = { url: req.nextUrl.pathname };
   if (datos.alcance === 'novedades') {
     return html(200, paginaDescargas({
-      titulo: 'Confirma que quieres recibir novedades',
+      titulo: 'Confirmá que querés recibir novedades',
       texto: 'Te escribiremos con novedades y guías de Centra para llevar tu estudio. Podrás darte de baja en cualquier momento.',
       accion: { ...accion, etiqueta: 'Sí, quiero recibirlas' },
       volver: VOLVER,
@@ -174,7 +174,7 @@ export async function POST(req: NextRequest, ctx: Contexto) {
     if (!filas?.length) return NO_ESTA();
     return html(200, paginaDescargas({
       titulo: 'Listo, te escribiremos',
-      texto: 'Recibirás novedades y guías de Centra para llevar tu estudio. Si cambias de idea, puedes darte de baja en cualquier momento.',
+      texto: 'Recibirás novedades y guías de Centra para llevar tu estudio. Si cambiás de idea, podés darte de baja en cualquier momento.',
       volver: VOLVER,
     }));
   }

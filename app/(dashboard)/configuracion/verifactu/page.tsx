@@ -49,8 +49,8 @@ interface Estado {
 
 const TEXTO_ESTADO: Record<EstadoEstudio, { titulo: string; detalle: string }> = {
   SIN_CONFIGURAR: { titulo: 'Sin dar de alta', detalle: 'Tus facturas salen igual, sin envío a la AEAT. Para enviarlas, sigue estos pasos.' },
-  PENDIENTE_AUTORIZACION: { titulo: 'Falta tu autorización', detalle: 'Da el permiso en la AEAT y pega aquí el código que te dan. Hasta que se active el envío, tus facturas salen sin envío a la AEAT.' },
-  AUTORIZACION_EN_REVISION: { titulo: 'Comprobando tu autorización', detalle: 'Ya está todo por tu parte. Centra comprueba tu permiso en la AEAT y activa el envío; no tienes que hacer nada más. Mientras tanto, tus facturas salen sin envío.' },
+  PENDIENTE_AUTORIZACION: { titulo: 'Falta tu autorización', detalle: 'Da el permiso en la AEAT y pega acá el código que te dan. Hasta que se active el envío, tus facturas salen sin envío a la AEAT.' },
+  AUTORIZACION_EN_REVISION: { titulo: 'Comprobando tu autorización', detalle: 'Ya está todo por tu parte. Centra comprueba tu permiso en la AEAT y activa el envío; no tenés que hacer nada más. Mientras tanto, tus facturas salen sin envío.' },
   VERIFICADO: { titulo: 'Autorización comprobada', detalle: 'Tu permiso está comprobado. Centra activará el envío: desde ese día, el registro de cada factura se envía a la AEAT.' },
   PRODUCCION: { titulo: 'Enviando a la AEAT', detalle: 'Tus facturas se emiten desde Centra y sus registros se envían a la AEAT.' },
   PAUSADO: { titulo: 'Envío en pausa', detalle: 'Tus facturas se siguen emitiendo, pero ahora no se envían.' },
@@ -144,7 +144,7 @@ function VerifactuAltaPage() {
       }
       if (r) aplicar(r);
     } catch {
-      setError('No se ha podido guardar. Revisa la conexión.');
+      setError('No se ha podido guardar. Revisá la conexión.');
     } finally {
       setEnviando(false);
     }
@@ -169,7 +169,7 @@ function VerifactuAltaPage() {
     <div className="space-y-6 pb-10">
       <PageHeader
         title="Envío a la AEAT"
-        description="Con Veri*Factu, Centra envía a la AEAT el registro de cada factura. Lo autorizas una sola vez y lleva unos 5 minutos."
+        description="Con Veri*Factu, Centra envía a la AEAT el registro de cada factura. Lo autorizás una sola vez y lleva unos 5 minutos."
       />
 
       {error && <p role="alert" className="rounded-2xl border border-red-500/30 bg-red-500/[0.05] px-4 py-3 text-[13.5px]">{error}</p>}
@@ -181,7 +181,7 @@ function VerifactuAltaPage() {
             <p className="rounded-2xl border border-border bg-muted/40 px-4 py-3 text-[13.5px] text-pretty">
               <strong>Es obligatorio por ley.</strong> Con la ley antifraude, tu programa de facturación tiene que
               estar adaptado antes del 1 de enero de 2027 si tu estudio es una sociedad, o del 1 de julio de 2027 si
-              eres autónoma. En Centra se cumple con esto, y se hace una sola vez.
+              sos autónoma. En Centra se cumple con esto, y se hace una sola vez.
             </p>
           )}
 
@@ -279,13 +279,13 @@ function VerifactuAltaPage() {
             <section className="rounded-2xl border border-border bg-card px-4 py-4 sm:px-5 space-y-4">
               <h2 className="text-[15px] font-bold">2 · Da el permiso en la AEAT</h2>
               <ol className="list-decimal pl-5 space-y-1.5 text-[13.5px]">
-                <li>Entra en la AEAT con tu certificado o Cl@ve{tipoGuardado === 'sociedad' ? ' (el representante legal de la sociedad)' : ''}.</li>
-                <li>Elige «Alta de poder para trámites tributarios específicos» → «Sistemas Informáticos de Facturación y VERI*FACTU».</li>
+                <li>Entrá en la AEAT con tu certificado o Cl@ve{tipoGuardado === 'sociedad' ? ' (el representante legal de la sociedad)' : ''}.</li>
+                <li>Elegí «Alta de poder para trámites tributarios específicos» → «Sistemas Informáticos de Facturación y VERI*FACTU».</li>
                 <li>
                   Da el permiso a <strong>{e.apoderado.nombre}</strong>, NIF{' '}
                   <strong className="font-mono">{e.apoderado.nif}</strong>, en el trámite <strong>{e.tramite.codigo}</strong>.
                 </li>
-                <li>Al terminar, la AEAT te da un código (CSV). Pégalo aquí abajo.</li>
+                <li>Al terminar, la AEAT te da un código (CSV). Pegalo acá abajo.</li>
               </ol>
               <a
                 href={e.urls.registro} target="_blank" rel="noopener noreferrer"
@@ -340,7 +340,7 @@ function VerifactuAltaPage() {
                     <Input id="vf-hasta" type="date" value={vigenteHasta} onChange={ev => setVigenteHasta(ev.target.value)} />
                   </div>
                 </div>
-                <p className="mt-2 text-muted-foreground">Si no tocaste nada en la AEAT, déjalo así: hoy y 5 años.</p>
+                <p className="mt-2 text-muted-foreground">Si no tocaste nada en la AEAT, dejalo así: hoy y 5 años.</p>
               </details>
 
               <div className="space-y-1">
@@ -373,7 +373,7 @@ function VerifactuAltaPage() {
           )}
 
           {pideAutorizacion && !e.apoderado && (
-            <p className="rounded-2xl border border-border bg-muted/40 px-4 py-3 text-[13.5px]">Centra todavía no ha preparado el envío a la AEAT. Vuelve más adelante.</p>
+            <p className="rounded-2xl border border-border bg-muted/40 px-4 py-3 text-[13.5px]">Centra todavía no ha preparado el envío a la AEAT. Volvé más adelante.</p>
           )}
 
           {puedeConfigurar && !muestraDatos && e.estado !== 'SIN_CONFIGURAR' && (
@@ -386,8 +386,8 @@ function VerifactuAltaPage() {
 
           {tieneRepresentacionViva && (
             <section className="rounded-2xl border border-border bg-card px-4 py-4 sm:px-5 space-y-2">
-              <h2 className="text-[15px] font-bold">¿Has revocado el poder en la AEAT?</h2>
-              <p className="text-[13px] text-muted-foreground">Si lo has retirado en la sede, díselo también a Centra: dejamos de enviar al momento, y tus facturas siguen saliendo, sin envío.</p>
+              <h2 className="text-[15px] font-bold">¿Revocaste el poder en la AEAT?</h2>
+              <p className="text-[13px] text-muted-foreground">Si lo retiraste en la sede, díselo también a Centra: dejamos de enviar al momento, y tus facturas siguen saliendo, sin envío.</p>
               <Button variant="outline" disabled={enviando} onClick={() => void enviar({ accion: 'revocar' })}>He revocado el poder</Button>
             </section>
           )}

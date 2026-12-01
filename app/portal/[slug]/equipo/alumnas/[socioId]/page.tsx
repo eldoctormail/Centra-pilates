@@ -99,11 +99,11 @@ function SeccionSalud({ slug, socioId, online, clases }: {
             <span aria-hidden style={{ width: 34, height: 34, borderRadius: 999, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Icono nombre="aviso" tamano={18} />
             </span>
-            <p className="t-small" style={{ margin: 0 }}>Sus avisos para adaptar la clase y tus notas sobre ella. El estudio apunta que los has consultado.</p>
+            <p className="t-small" style={{ margin: 0 }}>Sus avisos para adaptar la clase y tus notas sobre ella. El estudio apunta que los consultaste.</p>
           </div>
           {estado.fase === 'error' && (
             <p className="t-small" role="alert" style={{ margin: 0, color: 'var(--destructive-foreground)' }}>
-              No hemos podido abrir sus avisos de salud. Vuelve a intentarlo.
+              No hemos podido abrir sus avisos de salud. Volvé a intentarlo.
             </p>
           )}
           <Button variant="secondary" full loading={estado.fase === 'cargando'} disabled={!online || estado.fase === 'cargando'} onClick={() => void abrir()}>
@@ -162,7 +162,7 @@ function SaludAbierta({ salud, online, onEscribir }: { salud: SaludAlumna; onlin
         </Button>
       </div>
       {salud.notas.length === 0
-        ? <p className="t-small t-dim">No has escrito notas sobre ella.</p>
+        ? <p className="t-small t-dim">No escribiste notas sobre ella.</p>
         : salud.notas.map((n) => (
           <div key={n.id} className="card stack" style={{ padding: '10px 12px', ['--gap' as string]: 'var(--s-1)' }} data-testid="nota-propia">
             <p className="t-meta">{etiquetaDia(fechaEnZona(n.creadaEn), hoy)}</p>
@@ -199,7 +199,7 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
 
   const guardar = async () => {
     if (guardando) return;
-    if (!texto.trim()) { setError('Cuenta qué tal ha ido la clase.'); return; }
+    if (!texto.trim()) { setError('Contá qué tal ha ido la clase.'); return; }
     setGuardando(true);
     setError(null);
     const r = await guardarNotaSesion(slug, socioId, {
@@ -216,7 +216,7 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
   return (
     <Sheet open={abierta} onClose={cerrar} label="Escribir una nota de la sesión">
       <h3 className="t-h2">Nota de la sesión</h3>
-      <p className="t-meta" style={{ marginTop: 4 }}>La ves tú y la dirección del estudio. Escribe solo lo que sirve para sus clases.</p>
+      <p className="t-meta" style={{ marginTop: 4 }}>La ves vos y la dirección del estudio. Escribí solo lo que sirve para sus clases.</p>
 
       {clases.length > 0 && (
         <>
@@ -305,11 +305,11 @@ export default function FichaAlumnaInstructoraPage() {
         <PageHeader back titulo="Cliente" />
         <div className="px" style={{ paddingTop: 12 }}>
           {estado === 'offline'
-            ? <OfflineState cuerpo="Para ver a tus clientes necesitas conexión." />
+            ? <OfflineState cuerpo="Para ver a tus clientes necesitás conexión." />
             : (
               <ErrorState
                 titulo="No encontramos a este cliente"
-                cuerpo="Solo puedes ver a los clientes de tus clases de los últimos 30 días o de los próximos 30."
+                cuerpo="Solo podés ver a los clientes de tus clases de los últimos 30 días o de los próximos 30."
                 onRetry={reintentar}
               />
             )}
@@ -359,7 +359,7 @@ export default function FichaAlumnaInstructoraPage() {
                 {data.nombre}
               </h2>
               <p style={{ margin: '3px 0 0', fontSize: 'var(--t-meta)', fontWeight: 600, color: tenue }}>
-                {data.primeraClase ? 'Aún no ha venido a ninguna clase del estudio' : (asistencia ?? 'Todavía sin clases marcadas contigo')}
+                {data.primeraClase ? 'Aún no ha venido a ninguna clase del estudio' : (asistencia ?? 'Todavía sin clases marcadas con vos')}
               </p>
             </div>
           </div>
@@ -376,7 +376,7 @@ export default function FichaAlumnaInstructoraPage() {
 
         {proxima && (
           <section className="stack" style={{ ['--gap' as string]: 'var(--s-2)' }} aria-labelledby="fa-proxima">
-            <h3 id="fa-proxima" className="t-label">Su próxima clase contigo</h3>
+            <h3 id="fa-proxima" className="t-label">Su próxima clase con vos</h3>
             {fila(proxima, true)}
           </section>
         )}
@@ -390,8 +390,8 @@ export default function FichaAlumnaInstructoraPage() {
 
         {!proxima && (
           <section className="stack" style={{ ['--gap' as string]: 'var(--s-2)' }} aria-labelledby="fa-proximas">
-            <h3 id="fa-proximas" className="t-label">Próximas clases contigo</h3>
-            <p className="t-small t-dim" style={{ margin: 0 }}>No tiene clases próximas contigo.</p>
+            <h3 id="fa-proximas" className="t-label">Próximas clases con vos</h3>
+            <p className="t-small t-dim" style={{ margin: 0 }}>No tiene clases próximas con vos.</p>
           </section>
         )}
         {otrasProximas.length > 0 && (
@@ -403,12 +403,12 @@ export default function FichaAlumnaInstructoraPage() {
 
         {data.pasadas.length > 0 && (
           <section className="stack" style={{ ['--gap' as string]: 'var(--s-2)' }} aria-labelledby="fa-pasadas">
-            <h3 id="fa-pasadas" className="t-label">Clases pasadas contigo · {data.pasadas.length}</h3>
+            <h3 id="fa-pasadas" className="t-label">Clases pasadas con vos · {data.pasadas.length}</h3>
             {data.pasadas.map((c) => fila(c, false))}
           </section>
         )}
 
-        <p className="t-meta">Solo ves lo que necesitas para dar tus clases. Sus datos de contacto y pagos los lleva el estudio.</p>
+        <p className="t-meta">Solo ves lo que necesitás para dar tus clases. Sus datos de contacto y pagos los lleva el estudio.</p>
       </div>
     </StudentShell>
   );

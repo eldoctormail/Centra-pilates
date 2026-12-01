@@ -46,7 +46,7 @@ export function CompartirEnlace({ abierto, onCerrar, slug, nombreEstudio, esProp
   const [copiado, setCopiado] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const url = typeof window === 'undefined' ? rutaApp(slug) : `${window.location.origin}${rutaApp(slug)}`;
-  const textoWhatsApp = encodeURIComponent(`¡Ya tienes la app de ${nombreEstudio}! Entra aquí con tu email y reserva tus clases: ${url}`);
+  const textoWhatsApp = encodeURIComponent(`¡Ya tenés la app de ${nombreEstudio}! Entrá acá con tu email y reservá tus clases: ${url}`);
   const puedeCompartirNativo = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
     && typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
@@ -65,17 +65,17 @@ export function CompartirEnlace({ abierto, onCerrar, slug, nombreEstudio, esProp
       setTimeout(() => setCopiado(false), 2200);
       return;
     }
-    setError('No hemos podido copiar. Selecciona el enlace y cópialo a mano.');
+    setError('No hemos podido copiar. Seleccioná el enlace y copialo a mano.');
   }
 
   async function compartir() {
     setError(null);
     try {
-      await navigator.share({ title: nombreEstudio, text: `¡Ya tienes la app de ${nombreEstudio}! Entra con tu email y reserva tus clases.`, url });
+      await navigator.share({ title: nombreEstudio, text: `¡Ya tenés la app de ${nombreEstudio}! Entrá con tu email y reservá tus clases.`, url });
       compartido('compartir');
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
-      setError('No hemos podido abrir el menú de compartir. Copia el enlace y pégalo donde quieras.');
+      setError('No hemos podido abrir el menú de compartir. Copiá el enlace y pegalo donde quieras.');
     }
   }
 
@@ -85,9 +85,9 @@ export function CompartirEnlace({ abierto, onCerrar, slug, nombreEstudio, esProp
           enlace entero sin cortar; en un móvil el diálogo se salía por la izquierda (como pasó en «¡Listo!»). */}
       <DialogContent className="grid-cols-[minmax(0,1fr)] sm:max-w-md" data-testid="compartir-enlace">
         <DialogHeader>
-          <DialogTitle className="text-lg font-semibold text-foreground">Comparte el enlace de tu app</DialogTitle>
+          <DialogTitle className="text-lg font-semibold text-foreground">Compartí el enlace de tu app</DialogTitle>
           <DialogDescription className="text-[13.5px] text-muted-foreground text-pretty">
-            Pégalo en tu Instagram o en el grupo de WhatsApp de tus clientes. Entran con su email, sin descargarse nada, y reservan desde el móvil.
+            Pegalo en tu Instagram o en el grupo de WhatsApp de tus clientes. Entran con su email, sin descargarse nada, y reservan desde el celular.
           </DialogDescription>
         </DialogHeader>
 
@@ -157,16 +157,16 @@ export function CompartirEnlace({ abierto, onCerrar, slug, nombreEstudio, esProp
         <div className="rounded-xl bg-muted/60 px-3 py-2.5" data-testid="compartir-ideas">
           <p className="text-[12.5px] font-semibold text-foreground">Lo que más ayuda a tener las primeras reservas</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12.5px] leading-snug text-muted-foreground">
-            <li>Mándalo tú al grupo de WhatsApp de tus clientes y pídeles que reserven su próxima clase.</li>
-            <li>Ponlo en la bio de tu Instagram.</li>
-            <li>Deja el QR impreso en recepción.</li>
-            <li>Si ya tienes clientes, dalas de alta con su correo: sin correo no pueden entrar a la app.</li>
+            <li>Mandalo vos al grupo de WhatsApp de tus clientes y pediles que reserven su próxima clase.</li>
+            <li>Ponelo en la bio de tu Instagram.</li>
+            <li>Dejá el QR impreso en recepción.</li>
+            <li>Si ya tenés clientes, dalas de alta con su correo: sin correo no pueden entrar a la app.</li>
           </ul>
         </div>
 
         {/* La página de reservas existe, pero es OTRA cosa: la que se integra en su web. */}
         <p className="text-[12px] leading-snug text-muted-foreground text-pretty">
-          ¿Quieres que reserven desde tu propia web? Eso se prepara en{' '}
+          ¿Querés que reserven desde tu propia web? Eso se prepara en{' '}
           <Link href="/configuracion?tab=web" onClick={onCerrar} className="font-medium text-foreground underline underline-offset-2 hover:no-underline">Mi app y mi web</Link>.
         </p>
       </DialogContent>

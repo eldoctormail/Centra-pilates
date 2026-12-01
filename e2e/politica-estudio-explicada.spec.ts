@@ -45,7 +45,7 @@ function json(route: Route, body: unknown, status = 200) {
 async function responder(route: Route, fallo: Fallo | null, ok: unknown) {
   if (fallo === 'red') return route.abort('failed');
   if (fallo === 400) return json(route, { code: '22023', message: 'valor no válido', error: 'Falta el valor' }, 400);
-  if (fallo === 500) return json(route, { code: 'XX000', message: 'error interno', error: 'No se ha podido guardar el ajuste de avisos. Vuelve a intentarlo.' }, 500);
+  if (fallo === 500) return json(route, { code: 'XX000', message: 'error interno', error: 'No se ha podido guardar el ajuste de avisos. Volvé a intentarlo.' }, 500);
   return json(route, ok);
 }
 
@@ -167,7 +167,7 @@ test('con otros valores guardados, otras filas', async ({ page }) => {
   await expect(avisosEnConfiguracion(page)).toHaveAttribute('aria-checked', 'false');
   // Sin plazo no hay «cancelar tarde» del que hablar.
   await page.locator('#cancelar-y-recuperar').click();
-  await expect(consecuencia(page)).toHaveText('Recupera la sesión cancele cuando cancele: no hay plazo de cancelación.');
+  await expect(consecuencia(page)).toHaveText('Recuperá la sesión cancele cuando cancele: no hay plazo de cancelación.');
 });
 
 for (const fallo of [400, 500, 'red'] as const) {
@@ -265,7 +265,7 @@ test('Sustituciones, propietaria: el mismo ajuste y el enlace a Configuración',
   expect(patchesAvisar).toHaveLength(0);
 });
 
-test('Sustituciones, gerencia: lo sigue cambiando aquí, sin enlace a una pantalla que no puede abrir', async ({ page }) => {
+test('Sustituciones, gerencia: lo sigue cambiando acá, sin enlace a una pantalla que no puede abrir', async ({ page }) => {
   const { patchesAvisar } = await montar(page, { rol: 'MANAGER' });
   await page.goto('/sustituciones');
 

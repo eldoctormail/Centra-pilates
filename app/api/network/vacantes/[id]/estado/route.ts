@@ -33,9 +33,9 @@ const TRANSICIONES: Record<string, string[]> = {
 };
 
 function motivoNoPublicable(fila: Pick<FilaRedVacante, 'titulo' | 'descripcion' | 'especialidades'>): string | null {
-  if (!fila.titulo?.trim()) return 'Añade un título antes de publicar.';
-  if (!fila.descripcion?.trim()) return 'Añade una descripción antes de publicar.';
-  if (!fila.especialidades || fila.especialidades.length === 0) return 'Añade al menos una especialidad antes de publicar.';
+  if (!fila.titulo?.trim()) return 'Agregá un título antes de publicar.';
+  if (!fila.descripcion?.trim()) return 'Agregá una descripción antes de publicar.';
+  if (!fila.especialidades || fila.especialidades.length === 0) return 'Agregá al menos una especialidad antes de publicar.';
   return null;
 }
 
@@ -46,7 +46,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para publicar vacantes.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para publicar vacantes.' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { estado?: unknown } | null;

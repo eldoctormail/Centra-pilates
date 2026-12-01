@@ -19,7 +19,7 @@ export function PlanGratisAlta() {
     `${TODO_MENOS_SEDES}.`,
     `${TOPE_GRATIS}.`,
     `${siPasas().charAt(0).toUpperCase()}${siPasas().slice(1)}, sin tope de clientes ni de reservas. IVA incluido.`,
-    `Si te pasas, tienes ${GRATIS_MARGEN_DIAS} días para contratarlo, y te avisamos antes.`,
+    `Si te pasás, tenés ${GRATIS_MARGEN_DIAS} días para contratarlo, y te avisamos antes.`,
     'Sin tarjeta y sin permanencia.',
   ];
   return (

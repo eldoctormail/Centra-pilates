@@ -52,7 +52,7 @@ export type ResultadoValidacion = { ok: true; contacto: ContactoValido } | { ok:
 export function validarContacto(cuerpo: unknown, ahora: Date): ResultadoValidacion {
   const c = (cuerpo && typeof cuerpo === 'object' ? cuerpo : {}) as Record<string, unknown>;
   const canal = CANALES_CONTACTO.find(x => x === c.canal);
-  if (!canal) return { ok: false, error: 'Elige cómo fue el contacto: WhatsApp, llamada, en persona o correo.' };
+  if (!canal) return { ok: false, error: 'Elegí cómo fue el contacto: WhatsApp, llamada, en persona o correo.' };
 
   let resultado: ResultadoContacto | null = null;
   if (c.resultado !== undefined && c.resultado !== null && c.resultado !== '') {
@@ -73,9 +73,9 @@ export function validarContacto(cuerpo: unknown, ahora: Date): ResultadoValidaci
   if (c.en !== undefined && c.en !== null && c.en !== '') {
     const t = typeof c.en === 'string' ? Date.parse(c.en) : NaN;
     if (Number.isNaN(t)) return { ok: false, error: 'La fecha no es válida.' };
-    if (t > ahora.getTime() + MARGEN_FUTURO_MS) return { ok: false, error: 'No se puede apuntar un contacto en el futuro.' };
+    if (t > ahora.getTime() + MARGEN_FUTURO_MS) return { ok: false, error: 'No se puede anotar un contacto en el futuro.' };
     if (t < ahora.getTime() - DIAS_ATRAS_CONTACTO * 86_400_000) {
-      return { ok: false, error: `Solo se puede apuntar un contacto de los últimos ${DIAS_ATRAS_CONTACTO} días.` };
+      return { ok: false, error: `Solo se puede anotar un contacto de los últimos ${DIAS_ATRAS_CONTACTO} días.` };
     }
     en = new Date(t).toISOString();
   }

@@ -91,7 +91,7 @@ export interface ResultadoTurno {
   conRespaldo: boolean;
 }
 
-export const AVISO_UNA_PROPUESTA = 'Ya hay una propuesta en este turno; espera a que la confirme o la cancele. No propongas nada más: responde en una frase.';
+export const AVISO_UNA_PROPUESTA = 'Ya hay una propuesta en este turno; esperá a que la confirme o la cancele. No propongas nada más: responde en una frase.';
 /**
  * Lo estructural de un error de Anthropic para Sentry: status, tipo y mensaje recortado.
  * Los 400 citan la ruta («tools.3.custom.input_schema: …») y a veces el valor: se quitan
@@ -125,7 +125,7 @@ export function esFalloDelModelo(e: unknown): e is InstanceType<typeof Anthropic
     || (e instanceof Anthropic.APIError && e.status === 529);
 }
 
-export const AVISO_LIMITE = 'Límite de 5 consultas por pregunta: responde con lo que ya tienes.';
+export const AVISO_LIMITE = 'Límite de 5 consultas por pregunta: responde con lo que ya tenés.';
 
 /**
  * El texto de todo lo que vino de los datos o de la propietaria: la base de las

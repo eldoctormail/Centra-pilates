@@ -58,7 +58,7 @@ test('recuperacion.otorgada: los huecos de la plantilla coinciden con lo que env
 test('recuperacion.otorgada: se pinta entero con datos de verdad', () => {
   const p = plantillaDe(EVENTOS.RECUPERACION_OTORGADA, 'SOCIA')!;
   const datos = { clases: '2 clases', fecha: '31 oct', slug: 'pilates-boutique' };
-  assert.equal(render(p.title, datos), 'Tienes 2 clases para recuperar');
+  assert.equal(render(p.title, datos), 'Tenés 2 clases para recuperar');
   assert.doesNotMatch(render(p.body, datos), /\{|\}/, 'quedó un hueco sin rellenar');
   // Al HORARIO, no a «mis reservas»: la recuperación se gasta reservando.
   assert.equal(p.deepLink?.(datos), '/portal/pilates-boutique/reservar');

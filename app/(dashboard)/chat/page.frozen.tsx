@@ -162,7 +162,7 @@ export default function ChatEquipoPage() {
           ) : mensajes.length === 0 ? (
             <div className="h-full flex items-center justify-center text-center px-6">
               <p className="text-sm text-muted-foreground">
-                Aún no hay mensajes en <span className="font-semibold text-foreground">#{canalNombre}</span>. Escribe el primero.
+                Aún no hay mensajes en <span className="font-semibold text-foreground">#{canalNombre}</span>. Escribí el primero.
               </p>
             </div>
           ) : (
@@ -196,7 +196,7 @@ export default function ChatEquipoPage() {
                     <div className={cn('flex flex-col max-w-[75%]', mio ? 'items-end' : 'items-start')}>
                       {!mismoGrupo && (
                         <div className={cn('flex items-baseline gap-2 mb-0.5 px-1', mio && 'flex-row-reverse')}>
-                          <span className="text-[13px] font-semibold text-foreground">{mio ? 'Tú' : m.autorNombre}</span>
+                          <span className="text-[13px] font-semibold text-foreground">{mio ? 'Vos' : m.autorNombre}</span>
                           <span className="text-[10px] text-muted-foreground">{formatHora(m.creadoEn)}</span>
                         </div>
                       )}
@@ -235,7 +235,7 @@ export default function ChatEquipoPage() {
             onKeyDown={e => {
               if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onEnviar(); }
             }}
-            placeholder={canalNombre ? `Escribe en #${canalNombre}…  (Enter para enviar)` : 'Escribe un mensaje…'}
+            placeholder={canalNombre ? `Escribí en #${canalNombre}…  (Enter para enviar)` : 'Escribí un mensaje…'}
             disabled={!canalActivo}
             className="flex-1 resize-none rounded-xl border border-border px-4 py-2.5 text-sm leading-snug focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition-all disabled:opacity-50"
           />

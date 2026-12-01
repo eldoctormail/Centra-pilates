@@ -235,7 +235,7 @@ export function CitasPublica({
         <div className="rounded-2xl flex flex-col items-center py-16 px-6 gap-3 text-center" style={{ marginTop: 18, background: 'var(--portal-surface)', border: '1px solid var(--portal-line)' }}>
           <Clock size={28} className="text-[var(--portal-micro)]" />
           <p className="font-medium" style={{ color: 'var(--portal-ink)' }}>Este estudio aún no ofrece citas reservables online</p>
-          <p className="text-sm max-w-xs" style={{ color: 'var(--portal-muted)' }}>Escríbeles para reservar una sesión individual.</p>
+          <p className="text-sm max-w-xs" style={{ color: 'var(--portal-muted)' }}>Escribiles para reservar una sesión individual.</p>
         </div>
       </div>
     );
@@ -339,7 +339,7 @@ export function CitasPublica({
                 ))}
               </div>
             ) : errorHuecos ? (
-              <EstadoNoFeliz tono="error" peligro={peligro} titulo="No hemos podido cargar el horario" cuerpo="Parece un problema de conexión. Inténtalo de nuevo en unos segundos." ctaLabel="Reintentar" onCta={cargarHuecos} />
+              <EstadoNoFeliz tono="error" peligro={peligro} titulo="No hemos podido cargar el horario" cuerpo="Parece un problema de conexión. Intentalo de nuevo en unos segundos." ctaLabel="Reintentar" onCta={cargarHuecos} />
             ) : huecos && huecos.length > 0 ? (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(78px, 1fr))', gap: 8 }}>
                 {huecos.map(h => {
@@ -362,7 +362,7 @@ export function CitasPublica({
             ) : (
               <EstadoNoFeliz
                 tono="vacio" titulo="Sin huecos disponibles"
-                cuerpo="Prueba otro día, o mira si otra instructora tiene hueco."
+                cuerpo="Probá otro día, o mirá si otra instructora tiene hueco."
                 acciones={[
                   { label: 'Ver otro día', onClick: () => setSelectedDay(localDayKey(addDays(new Date(selectedDay), 1))) },
                   ...(instructorSel !== CUALQUIERA ? [{ label: 'Cualquier instructora', onClick: () => setInstructorSel(CUALQUIERA) }] : []),
@@ -379,7 +379,7 @@ export function CitasPublica({
               background: primary, color: primaryFg,
               cursor: booking ? 'pointer' : 'not-allowed', opacity: booking ? 1 : 0.55,
             }}>
-            {booking ? `Continuar · ${precioServicio ?? fmtHora(booking.inicio)}` : 'Elige una hora para continuar'}
+            {booking ? `Continuar · ${precioServicio ?? fmtHora(booking.inicio)}` : 'Elegí una hora para continuar'}
           </button>
         </div>
       )}
@@ -438,7 +438,7 @@ export function CitasPublica({
                   <div className="mb-3 px-4 py-3 rounded-xl text-sm text-destructive bg-destructive/10 border border-destructive/30" style={{ color: peligro }}>{resultado.error}</div>
                 )}
                 {!autenticada && (
-                  <p className="text-[var(--portal-muted)] text-xs mb-3">Necesitas acceder con tu email para reservar.</p>
+                  <p className="text-[var(--portal-muted)] text-xs mb-3">Necesitás acceder con tu email para reservar.</p>
                 )}
                 <button onClick={confirmar} disabled={enviando}
                   className="w-full py-3 rounded-2xl font-bold transition-all disabled:opacity-50"

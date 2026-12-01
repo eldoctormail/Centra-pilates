@@ -144,8 +144,8 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setError(
       descripcion.toLowerCase().includes('cancel')
-        ? 'Has cancelado el acceso con Google.'
-        : 'No hemos podido completar el acceso con Google. Inténtalo de nuevo.',
+        ? 'Cancelaste el acceso con Google.'
+        : 'No hemos podido completar el acceso con Google. Intentalo de nuevo.',
     );
     // Limpia la URL para que un refresco no vuelva a enseñar el error.
     window.history.replaceState(null, '', url.pathname + (url.searchParams.get('alta') ? '?alta=1' : ''));
@@ -158,7 +158,7 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
     const url = new URL(window.location.href);
     if (url.searchParams.get('motivo') !== 'sesion-caducada') return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setInfo('Tu sesión ha caducado por inactividad. Vuelve a entrar para seguir donde estabas.');
+    setInfo('Tu sesión ha caducado por inactividad. Volvé a entrar para seguir donde estabas.');
     window.history.replaceState(null, '', url.pathname);
   }, []);
 
@@ -178,7 +178,7 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
     if (error) {
       // Proveedor sin configurar en Supabase: se dice en cristiano, sin el JSON de gotrue.
       setError(/missing OAuth secret|Unsupported provider|provider is not enabled/i.test(error)
-        ? 'Iniciar sesión con Apple aún no está disponible. Entra con tu correo o con Google.'
+        ? 'Iniciar sesión con Apple aún no está disponible. Entrá con tu correo o con Google.'
         : error);
       setConectandoApple(false);
     }
@@ -396,7 +396,7 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
   async function pedirEnlaceDeRecuperacion() {
     setError(''); setInfo('');
     if (!email.trim()) {
-      setError('Escribe tu email arriba y vuelve a pulsar.');
+      setError('Escribí tu email arriba y volvé a tocar.');
       return;
     }
     setRecuperando(true);
@@ -409,7 +409,7 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
     // pantalla en una forma de averiguar quién es cliente de Centra.
     setInfo(
       `Si hay una cuenta con ${email.trim()}, te llega un correo con un enlace. `
-      + 'Es de un solo uso y caduca, así que ábrelo en cuanto lo recibas.',
+      + 'Es de un solo uso y caduca, así que abrilo en cuanto lo recibas.',
     );
   }
 
@@ -487,7 +487,7 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
         // que decir "revisa tu email" sería mentir. Se dice la verdad y se
         // manda a iniciar sesión (o a "he olvidado mi contraseña" si no la
         // recuerda).
-        setInfo('Ya existe una cuenta con ese email. Inicia sesión, o usa «he olvidado mi contraseña» si no la recuerdas.');
+        setInfo('Ya existe una cuenta con ese email. Iniciá sesión, o usá «he olvidado mi contraseña» si no la recordás.');
         setModo('entrar');
         setSubmitting(false);
       } else if (needsConfirmation) {
@@ -551,7 +551,7 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
             <h2 className="text-[16px] font-semibold text-[#1A1A1A] mb-1.5">Esta cuenta es de Centra Network</h2>
             <p className="text-[13.5px] leading-relaxed text-[#6C6C64] mb-5">
               El email y la contraseña son correctos, pero esta cuenta pertenece a Centra Network, no a Centra
-              Software — son dos productos independientes. Para gestionar un estudio necesitas una cuenta de
+              Software — son dos productos independientes. Para gestionar un estudio necesitás una cuenta de
               Software.
             </p>
             <Link
@@ -616,7 +616,7 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
 
           {modo === 'crear' && (
             <p className="text-[13px] text-[#8E8E86] mb-4 -mt-2">
-              Tu acceso se activa con el enlace que te haya enviado tu estudio. Si no lo tienes a mano, pídele que te lo reenvíe desde Equipo. Si tu correo no está en ningún equipo, te llevamos a crear tu estudio.
+              Tu acceso se activa con el enlace que te haya enviado tu estudio. Si no lo tenés a mano, pedile que te lo reenvíe desde Equipo. Si tu correo no está en ningún equipo, te llevamos a crear tu estudio.
             </p>
           )}
 
@@ -710,13 +710,13 @@ export function LoginCliente({ nuevo = false, apple = false }: { nuevo?: boolean
 
         <p className="text-center text-[12px] text-[#A8A89F] mt-5">
           {modo === 'entrar' ? (
-            <>¿Eres del equipo y aún no tienes cuenta?{' '}
+            <>¿Sos del equipo y aún no tenés cuenta?{' '}
               <button onClick={() => { setModo('crear'); setError(''); setInfo(''); }} className="font-semibold text-[#3A3A34] hover:underline">
                 Crear cuenta
               </button>
             </>
           ) : (
-            <>¿Ya tienes cuenta?{' '}
+            <>¿Ya tenés cuenta?{' '}
               <button onClick={() => { setModo('entrar'); setError(''); setInfo(''); }} className="font-semibold text-[#3A3A34] hover:underline">
                 Iniciar sesión
               </button>

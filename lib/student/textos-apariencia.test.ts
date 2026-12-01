@@ -37,7 +37,7 @@ test('el estilo, la tipografía y el color SÍ llegan a /reservar (el texto lo p
   assert.notEqual(css({ estilo: 'carbon' }), base, 'estilo');
   assert.notEqual(css({ tipografia: 'editorial' }), base, 'tipografía');
   assert.notEqual(temaReservarCssText('#2F6F8F', { marca: 'fiel' }, MARCA), temaReservarCssText('#A85C72', { marca: 'fiel' }, MARCA), 'color');
-  assert.match(TEXTO_RESERVAS_Y_WIDGET, /toman de aquí el estilo, la tipografía y tu color/);
+  assert.match(TEXTO_RESERVAS_Y_WIDGET, /toman de acá el estilo, la tipografía y tu color/);
 });
 
 test('el color secundario: /reservar no lo recibe; el panel y los correos sí', () => {

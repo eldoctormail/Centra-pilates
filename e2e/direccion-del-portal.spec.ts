@@ -129,7 +129,7 @@ test.describe('La dirección del portal', () => {
 
     await campo.fill('ab');
     await expect(aviso).toContainText('al menos 3');
-    await expect(boton, 'no se deja pulsar algo que el servidor va a rechazar').toBeDisabled();
+    await expect(boton, 'no se deja tocar algo que el servidor va a rechazar').toBeDisabled();
 
     // «portal» es una ruta de la propia aplicación.
     await campo.fill('portal');
@@ -142,7 +142,7 @@ test.describe('La dirección del portal', () => {
 
   test('si el servidor la rechaza, se dice el motivo y no se pierde lo escrito', async ({ page }) => {
     await mockBackend(page, {
-      fallaCambio: { status: 409, body: { error: 'Esa dirección ya está en uso por otro estudio. Prueba con otra.' } },
+      fallaCambio: { status: 409, body: { error: 'Esa dirección ya está en uso por otro estudio. Probá con otra.' } },
     });
     await seedSesionDeDuena(page);
     await abrirEstudio(page);

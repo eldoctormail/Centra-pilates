@@ -35,7 +35,7 @@ export function PestanaTentare({ pregunta, onConsumida, onCerrar }: {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <header className="flex h-12 shrink-0 items-center gap-1 border-b border-border/60 pl-4 pr-12">
-        <p className="min-w-0 flex-1 truncate text-[14px] font-semibold text-foreground">Pregúntale a Centra</p>
+        <p className="min-w-0 flex-1 truncate text-[14px] font-semibold text-foreground">Preguntale a Centra</p>
         <button type="button" onClick={() => nuevaConversacion()} aria-label="Nueva conversación" className={boton}><SquarePen size={17} aria-hidden="true" /></button>
         <Link href="/asistente" onClick={onCerrar} aria-label="Abrir en pantalla completa" className={boton}><Maximize2 size={16} aria-hidden="true" /></Link>
       </header>

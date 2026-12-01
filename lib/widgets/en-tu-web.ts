@@ -273,14 +273,14 @@ export function textosEnTuWeb(e: EstadoEnTuWeb, ahora: number): { linea: string 
     case 'oculto':
       return { linea: null, version: null };
     case 'no-medible':
-      return { linea: 'De un botón o un enlace no vemos desde dónde llegan, solo cuántas visitas: las tienes en los resultados del mes.', version: null };
+      return { linea: 'De un botón o un enlace no vemos desde dónde llegan, solo cuántas visitas: las tenés en los resultados del mes.', version: null };
     case 'sin-dato':
       return { linea: 'Este mes ha tenido visitas, pero aún no sabemos desde qué web. Lo sabremos la próxima vez que alguien lo abra.', version: null };
     case 'sin-ver':
       return {
         linea: e.forma === 'ventana'
-          ? 'Aún no lo ha abierto nadie desde tu web. Cuando alguien pulse el botón, aparecerá aquí.'
-          : 'Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá aquí.',
+          ? 'Aún no lo ha abierto nadie desde tu web. Cuando alguien pulse el botón, aparecerá acá.'
+          : 'Aún no lo vemos en tu web. Cuando alguien abra la página donde lo pegaste, aparecerá acá.',
         version: null,
       };
     case 'visto': {
@@ -299,13 +299,13 @@ export function textosEnTuWeb(e: EstadoEnTuWeb, ahora: number): { linea: string 
         ? e.version === 'anterior'
           ? `La última vez que lo vimos (${cuando}${donde}), tu web tenía una versión anterior. Se pondrá al día sola: tras aplicar un cambio, tu web tarda unos minutos en enseñarlo.`
           : e.version === 'distinta'
-            ? `La última vez que lo vimos (${cuando}${donde}), tu web tenía una versión distinta de la de aquí. Si en alguna página sigue un código de antes, cámbialo por el de ahora: desde entonces se pondrá al día solo.`
-            : `Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez ${cuando}${donde}). Si en alguna página sigue un código de antes, cámbialo por el de ahora.`
+            ? `La última vez que lo vimos (${cuando}${donde}), tu web tenía una versión distinta de la de acá. Si en alguna página sigue un código de antes, cambialo por el de ahora: desde entonces se pondrá al día solo.`
+            : `Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez ${cuando}${donde}). Si en alguna página sigue un código de antes, cambialo por el de ahora.`
         : e.version === 'anterior'
-          ? `La última vez que lo vimos (${cuando}${donde}), tu web tenía una versión anterior. Pega el código de ahora en lugar del que hay; cuando alguien lo abra, cambiará aquí.`
+          ? `La última vez que lo vimos (${cuando}${donde}), tu web tenía una versión anterior. Pegá el código de ahora en lugar del que hay; cuando alguien lo abra, cambiará acá.`
           : e.version === 'distinta'
-            ? `La última vez que lo vimos (${cuando}${donde}), tu web tenía una versión distinta de la de aquí. Si nadie la cambió a mano, pega el código de ahora en lugar del que hay.`
-            : `Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez ${cuando}${donde}). Si lo pegaste en varias páginas, cambia el código también en las demás.`;
+            ? `La última vez que lo vimos (${cuando}${donde}), tu web tenía una versión distinta de la de acá. Si nadie la cambió a mano, pegá el código de ahora en lugar del que hay.`
+            : `Esta semana tu web ha enseñado dos versiones: la de ahora y otra distinta (la última vez ${cuando}${donde}). Si lo pegaste en varias páginas, cambiá el código también en las demás.`;
       return { linea, version };
     }
   }

@@ -5,7 +5,7 @@ import { formatEuro } from '../utils.ts';
 
 test('un recibo: el nombre de pila, el estudio, el importe y el concepto entero', () => {
   const m = mensajeDeudaWhatsApp({ nombre: 'Julia Moreno García', estudio: 'Pilates Centro', recibos: [{ concepto: 'Mensual 2 días/semana — septiembre', importe: 65 }] });
-  assert.equal(m, `Hola Julia, te escribo de Pilates Centro: tienes pendiente ${formatEuro(65)} (Mensual 2 días/semana — septiembre). ¿Te viene bien pasarte por recepción para pagarlo?`);
+  assert.equal(m, `Hola Julia, te escribo de Pilates Centro: tenés pendiente ${formatEuro(65)} (Mensual 2 días/semana — septiembre). ¿Te viene bien pasarte por recepción para pagarlo?`);
 });
 
 test('dos recibos se nombran; más, se cuentan; el total es la suma', () => {

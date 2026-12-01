@@ -126,7 +126,7 @@ async function montarCalendario(page: Page, respuesta: { status: number; body: u
 
 async function apuntarABea(page: Page, { desmarcarAviso = false } = {}) {
   await page.getByRole('button', { name: /Reformer/ }).first().click({ timeout: 30_000 });
-  await page.getByRole('button', { name: 'Añadir cliente a la clase' }).click();
+  await page.getByRole('button', { name: 'Agregar cliente a la clase' }).click();
   const casilla = page.getByRole('checkbox', { name: 'Avisarla de la reserva' });
   await expect(casilla).toBeChecked();
   if (desmarcarAviso) await casilla.uncheck();
@@ -145,7 +145,7 @@ test.describe('El mostrador apunta a un cliente por el servidor', () => {
     expect(String(p.reservaId)).toMatch(/^res-/);
     // El estudio no viaja en la petición: lo pone la sesión de staff.
     expect(p).not.toHaveProperty('studioId');
-    await expect(page.getByText(/Bea añadida/)).toBeVisible();
+    await expect(page.getByText(/Bea agregada/)).toBeVisible();
   });
 
   test('desmarcar «Avisarla de la reserva» manda avisar:false y el toast lo recuerda', async ({ page }) => {
@@ -154,7 +154,7 @@ test.describe('El mostrador apunta a un cliente por el servidor', () => {
 
     await expect.poll(() => peticiones.length).toBeGreaterThan(0);
     expect(peticiones[0]).toMatchObject({ socioId: 's2', avisar: false });
-    await expect(page.getByText(/Bea añadida.*sin avisarla/)).toBeVisible();
+    await expect(page.getByText(/Bea agregada.*sin avisarla/)).toBeVisible();
   });
 
   test('el servidor dice que no (400): se enseña el motivo y NO se anuncia la reserva', async ({ page }) => {
@@ -165,7 +165,7 @@ test.describe('El mostrador apunta a un cliente por el servidor', () => {
 
     await expect.poll(() => peticiones.length).toBeGreaterThan(0);
     await expect(page.getByText('Ya tiene otra clase o cita a esa misma hora.')).toBeVisible();
-    await expect(page.getByText(/Bea añadida/)).toHaveCount(0);
+    await expect(page.getByText(/Bea agregada/)).toHaveCount(0);
   });
 
   test('el servidor se cae (500 sin cuerpo): mensaje genérico y NO se anuncia la reserva', async ({ page }) => {
@@ -173,7 +173,7 @@ test.describe('El mostrador apunta a un cliente por el servidor', () => {
     await apuntarABea(page);
 
     await expect.poll(() => peticiones.length).toBeGreaterThan(0);
-    await expect(page.getByText('No se ha podido apuntar. Inténtalo otra vez.')).toBeVisible();
-    await expect(page.getByText(/Bea añadida/)).toHaveCount(0);
+    await expect(page.getByText('No se ha podido anotar. Intentalo otra vez.')).toBeVisible();
+    await expect(page.getByText(/Bea agregada/)).toHaveCount(0);
   });
 });

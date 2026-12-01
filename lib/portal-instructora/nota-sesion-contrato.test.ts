@@ -52,7 +52,7 @@ test('estudio, cliente y autora salen del token, nunca del cuerpo', () => {
   assert.doesNotMatch(guardar, /p\.nota\.(studioId|socioId|instructorId|creadaEn)/);
 });
 
-test('solo añade: ni edita ni borra notas', () => {
+test('solo agrega: ni edita ni borra notas', () => {
   assert.doesNotMatch(guardar, /\.(update|upsert|delete)\(/);
 });
 

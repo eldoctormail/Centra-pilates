@@ -56,8 +56,8 @@ export function WhatsAppFab() {
             <span className="v5-wa-icono-zona"><WhatsAppIcon size={22} /></span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar" className="v5-wa-cerrar">✕</button>
           </div>
-          <p className="v5-wa-tit">¿Tienes alguna duda?</p>
-          <p className="v5-wa-desc">Escríbenos por WhatsApp y te ayudaremos encantados.</p>
+          <p className="v5-wa-tit">¿Tenés alguna duda?</p>
+          <p className="v5-wa-desc">Escribinos por WhatsApp y te ayudaremos encantados.</p>
           <a href={href} target="_blank" rel="noopener noreferrer" className="v5-wa-boton">
             <WhatsAppIcon size={16} className="v5-wa-boton-icono" />
             Escribir por WhatsApp

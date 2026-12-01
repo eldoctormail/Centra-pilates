@@ -55,7 +55,7 @@ button:focus-visible { outline: 3px solid #D9C29E; outline-offset: 2px; }
 .anillo { position: fixed; z-index: 2147482000; pointer-events: none; border-radius: 14px; border: 3px solid #D9C29E; box-shadow: 0 0 0 4px rgba(217,194,158,.35), 0 0 0 9999px rgba(20,22,18,.22); transition: all .25s ease; }
 .aviso { position: fixed; left: 50%; bottom: 190px; transform: translateX(-50%); z-index: 2147483001; max-width: min(520px, calc(100vw - 24px)); background: #F6F4EF; color: #22261F; border-radius: 14px; padding: 12px 16px; font: 14px/1.4 system-ui, -apple-system, sans-serif; box-shadow: 0 12px 32px rgba(0,0,0,.3); }
 @media (max-width: 640px) {
-  /* En el móvil la barra se sube por encima de la barra de pestañas del panel y ocupa menos. */
+  /* En el celular la barra se sube por encima de la barra de pestañas del panel y ocupa menos. */
   .barra { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 16px); padding: 10px 14px 12px; border-radius: 16px; }
   h2 { font-size: 15px; margin: 2px 0 2px; }
   p { font-size: 13px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -65,7 +65,7 @@ button:focus-visible { outline: 3px solid #D9C29E; outline-offset: 2px; }
   .historia { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .aviso { bottom: 250px; }
 }
-@media (prefers-reduced-motion: no-preference) { .barra { animation: sube .25s ease-out both; } @keyframes sube { from { opacity: 0; transform: translate(-50%, 8px); } } }
+@media (prefers-reduced-motion: no-preference) { .barra { animation: subí .25s ease-out both; } @keyframes sube { from { opacity: 0; transform: translate(-50%, 8px); } } }
 `;
 
 /** ¿Es esta dirección la del paso (misma ruta y, si el paso fija una pestaña u otro parámetro, el mismo)? */
@@ -88,7 +88,7 @@ function avisar(texto: string) {
   window.clearTimeout(temporizadorAviso);
   temporizadorAviso = window.setTimeout(() => a.remove(), 4000);
 }
-const AVISO_BLOQUEO = 'Esta demo solo recorre lo que has preguntado. Usa «Siguiente paso» para seguir.';
+const AVISO_BLOQUEO = 'Esta demo solo recorre lo que preguntaste. Usá «Siguiente paso» para seguir.';
 
 /** La demo no deja ir a otros módulos: ni con un enlace, ni con el botón de atrás, ni con una navegación del propio panel. */
 export function bloquearNavegacion(ruta: string) {

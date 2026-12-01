@@ -56,7 +56,7 @@ function DeclaracionResponsablePage() {
     <div className="space-y-6 pb-10">
       <PageHeader
         title="Declaración responsable"
-        description="La declaración del fabricante del programa con el que facturas: qué sistema es, qué versión, quién lo produce y que cumple el reglamento de Veri*Factu."
+        description="La declaración del fabricante del programa con el que facturás: qué sistema es, qué versión, quién lo produce y que cumple el reglamento de Veri*Factu."
       />
 
       {error && (

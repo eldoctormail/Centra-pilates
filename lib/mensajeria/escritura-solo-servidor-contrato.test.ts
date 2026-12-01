@@ -102,7 +102,7 @@ const CLIENTE = [
 ];
 
 test('el barrido ve el código del navegador (no verde por vacío)', () => {
-  assert.ok(CLIENTE.length > 200, `solo ${CLIENTE.length} ficheros de cliente`);
+  assert.ok(CLIENTE.length > 200, `solo ${CLIENTE.length} archivos de cliente`);
   assert.ok(CLIENTE.some((f) => f.endsWith(join('lib', 'supabase-data.ts'))));
   assert.ok(CLIENTE.some((f) => f.endsWith(join('components', 'mensajeria', 'conversaciones-tab.tsx'))));
   assert.ok(!CLIENTE.some((f) => f.includes(join('app', 'api'))), 'las rutas de servidor no cuentan como navegador');
@@ -122,7 +122,7 @@ test('ninguna pantalla escribe por PostgREST en la mensajería ni en el tablón 
     const fuente = readFileSync(f, 'utf8');
     for (const [re, tabla] of prohibidas) if (re.test(fuente)) hallazgos.push(`${relative(RAIZ, f)} → ${tabla}`);
   }
-  assert.deepEqual(hallazgos, [], 'escritura desde el navegador que la base de datos ya rechaza: llévala a una ruta de servidor');
+  assert.deepEqual(hallazgos, [], 'escritura desde el navegador que la base de datos ya rechaza: llevala a una ruta de servidor');
 });
 
 // ── El servidor traduce lo que decide la base de datos ───────────────────────

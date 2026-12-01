@@ -100,7 +100,7 @@ test('por horas fichadas: con jornadas sin cerrar se genera el borrador pero NO 
   assert.equal(t.liquidaciones_instructoras[0].estado, 'BORRADOR');
 });
 
-test('por horas fichadas sin nada pendiente: confirma', async () => {
+test('por horas fichadas sin nada pendiente: confirmá', async () => {
   const t = base('HORAS_FICHADAS');
   const admin = crearAdmin(t);
   await generarLiquidacionBorrador(admin, 's1', 'i1', 2026, 9);

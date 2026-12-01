@@ -19,10 +19,10 @@ test('creada y retirada de la venta: lo dice, y cómo volver a ponerla', () => {
   const t = avisoCoberturaFallida({ ...base, desactivada: true });
   assert.match(t, /«Bono 10 clases» se ha creado/);
   assert.match(t, /sin poner a la venta/);
-  assert.match(t, /vuelve a ponerla a la venta/);
+  assert.match(t, /volvé a ponerla a la venta/);
 });
 
-test('a la venta sin poder retirarla: avisa de que vale para TODAS las clases', () => {
+test('a la venta sin poder retirarla: avisá de que vale para TODAS las clases', () => {
   assert.match(avisoCoberturaFallida(base), /está a la venta.*ahora vale para TODAS/);
 });
 
@@ -34,7 +34,7 @@ test('creada como borrador: no habla de retirarla', () => {
 
 test('editando: los cambios sí, la cobertura no, y nunca promete «las de antes» (podían ser todas)', () => {
   const t = avisoCoberturaFallida({ ...base, editando: true });
-  assert.match(t, /Los cambios de «Bono 10 clases» se han guardado, pero no a qué clases da acceso\. Ábrela con el lápiz y revísalas\./);
+  assert.match(t, /Los cambios de «Bono 10 clases» se han guardado, pero no a qué clases da acceso\. Abrila con el lápiz y revisalas\./);
   assert.doesNotMatch(t, /las de antes/);
 });
 

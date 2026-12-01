@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
 
   if (!streamConfigurado()) {
     return NextResponse.json(
-      { error: 'Cloudflare Stream no configurado. Añade CLOUDFLARE_STREAM_TOKEN (y R2_ACCOUNT_ID) en las variables de entorno.' },
+      { error: 'Cloudflare Stream no configurado. Agregá CLOUDFLARE_STREAM_TOKEN (y R2_ACCOUNT_ID) en las variables de entorno.' },
       { status: 503 },
     );
   }

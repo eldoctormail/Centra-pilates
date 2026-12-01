@@ -110,7 +110,7 @@ export function PuertaDeEntrada({ titulo, subtitulo, destino }: {
 
   const seguir = async () => {
     if (soloMirar()) return;
-    if (!emailValido(email)) { setErrEmail('Escribe un email válido'); return; }
+    if (!emailValido(email)) { setErrEmail('Escribí un email válido'); return; }
     setErrEmail(''); setGlobal(''); setSinConfirmar(false);
     fijarRecordarSesion(recordar);
     const destinatario = email.trim().toLowerCase();
@@ -134,8 +134,8 @@ export function PuertaDeEntrada({ titulo, subtitulo, destino }: {
 
   const entrarConContrasena = async () => {
     if (soloMirar()) return;
-    const eEmail = emailValido(email) ? '' : 'Escribe un email válido';
-    const ePass = pass ? '' : 'Escribe tu contraseña';
+    const eEmail = emailValido(email) ? '' : 'Escribí un email válido';
+    const ePass = pass ? '' : 'Escribí tu contraseña';
     setErrEmail(eEmail); setErrPass(ePass); setGlobal(''); setSinConfirmar(false);
     if (eEmail || ePass) return;
     setCargando(true);
@@ -197,7 +197,7 @@ export function PuertaDeEntrada({ titulo, subtitulo, destino }: {
           type="button" onClick={() => void seguir()} disabled={cargando} data-testid="reenviar-confirmacion"
           style={{ display: 'block', marginTop: 'var(--s-2)', background: 'none', border: 'none', padding: 0, color: 'inherit', font: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, cursor: cargando ? 'progress' : 'pointer' }}
         >
-          Mándame un código para entrar y confirmarlo
+          Mandame un código para entrar y confirmarlo
         </button>
       )}
     </div>
@@ -249,10 +249,10 @@ export function PuertaDeEntrada({ titulo, subtitulo, destino }: {
             <Icono nombre="chevron-izquierda" tamano={16} /> Cambiar correo
           </button>
           <div>
-            <h2 className="t-h1">Mira tu correo</h2>
+            <h2 className="t-h1">Mirá tu correo</h2>
             <p className="t-meta" style={{ marginTop: 6, lineHeight: 1.5 }}>
               Te hemos mandado un código a <b style={{ color: 'var(--foreground)', overflowWrap: 'anywhere' }}>{enmascararCorreo(email)}</b>.
-              {' '}Caduca en {MINUTOS_CADUCIDAD_CODIGO} minutos. Mira también en spam.
+              {' '}Caduca en {MINUTOS_CADUCIDAD_CODIGO} minutos. Mirá también en spam.
             </p>
           </div>
 
@@ -296,7 +296,7 @@ export function PuertaDeEntrada({ titulo, subtitulo, destino }: {
           <button type="button" onClick={() => { setGlobal(''); setFase('correo'); }} style={{ ...enlace, alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 2 }}>
             <Icono nombre="chevron-izquierda" tamano={16} /> Volver
           </button>
-          <h2 className="t-h1">Entra con tu contraseña</h2>
+          <h2 className="t-h1">Entrá con tu contraseña</h2>
           {aviso}
           <Input
             label="Email" type="email" autoComplete="username email" inputMode="email" autoCapitalize="none"
@@ -306,7 +306,7 @@ export function PuertaDeEntrada({ titulo, subtitulo, destino }: {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: -4 }}>
             {casillaRecordar}
             <Link href={href('/acceso/recuperar')} className="tap" style={{ fontSize: 'var(--t-small)', fontWeight: 800, color: 'var(--accent)' }}>
-              ¿Has olvidado la contraseña?
+              ¿Olvidaste la contraseña?
             </Link>
           </div>
           <Button type="submit" full loading={cargando} disabled={!online}>{online ? 'Entrar' : 'Sin conexión'}</Button>

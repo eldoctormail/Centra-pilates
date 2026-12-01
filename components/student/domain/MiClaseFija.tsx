@@ -216,7 +216,7 @@ export function MiClaseFija({ plazas, calendario, onCambio, tieneCuota }: {
               <div className="card" data-testid="proximas-clases-fijas" style={{ padding: '14px 16px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
                   <p className="t-label">Próximas semanas</p>
-                  {semanas.some((s) => s.estado === 'va') && <span className="t-meta">Toca un día si no vas</span>}
+                  {semanas.some((s) => s.estado === 'va') && <span className="t-meta">Tocá un día si no vas</span>}
                 </div>
                 {semanas.length === 0 ? (
                   <p className="t-meta" style={{ margin: '8px 0 0' }}>{TEXTOS_PLAZA_FIJA.sinProximas}</p>
@@ -251,7 +251,7 @@ export function MiClaseFija({ plazas, calendario, onCambio, tieneCuota }: {
                       <b>{mayuscula(etiquetaDia(res.fecha, hoy || undefined))}: no vas.</b> {res.texto}
                       {res.invitarAReservar && (
                         <span style={{ display: 'block', marginTop: 4 }}>
-                          Si cambias de idea,{' '}
+                          Si cambiás de idea,{' '}
                           {/* `--foreground` subrayado y no el acento: el acento se calibra contra la tarjeta, no contra `--muted`. */}
                           <Link href={href(`/reservar/${res.sesionId}`)} data-testid="volver-a-reservarla" style={{ color: 'var(--foreground)', fontWeight: 800, textDecoration: 'underline' }}>
                             vuelve a reservarla desde el horario
@@ -353,7 +353,7 @@ export function MiClaseFija({ plazas, calendario, onCambio, tieneCuota }: {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <p style={{ margin: 0, fontSize: 'var(--t-body)', fontWeight: 800 }}>Pedir una pausa</p>
           <p className="t-meta" style={{ margin: 0 }}>
-            Tu estudio la revisa y te contesta aquí. Hasta entonces tu clase fija sigue igual.
+            Tu estudio la revisa y te contesta acá. Hasta entonces tu clase fija sigue igual.
           </p>
           <Input label="Desde" type="date" min={hoy} value={desde} onChange={(ev) => { setError(''); setDesde(ev.target.value); }} />
           <Input

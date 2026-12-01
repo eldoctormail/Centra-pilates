@@ -103,7 +103,7 @@ export function AccionesRecomendacion({
       </Button>
       {onPosponer && (
         <Button size="sm" variant="outline" onClick={onPosponer} disabled={procesando}>
-          <Clock3 size={14} /> Recuérdamelo
+          <Clock3 size={14} /> Recordámelo
         </Button>
       )}
       {/* El «Hecho» de una oferta a quien no ha aceptado recibirlas: sin esto

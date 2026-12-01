@@ -105,7 +105,7 @@ test('lo que avisa la app por la ventana es exactamente lo que el guardia deja c
 // móvil en varias zonas: la fecha y la hora de la clase son las del ESTUDIO.
 // Límite conocido, fuera de esto: el payload manda la ventana del estudio con `?? 12`, así
 // que una columna a NULL (0 estudios hoy; ningún formulario la deja así) avisaría de más.
-test('lo que pinta la app es exactamente detección + guardia, en cualquier zona del móvil', () => {
+test('lo que pinta la app es exactamente detección + guardia, en cualquier zona del celular', () => {
   const eur = (n: number) => `${n} €`;
   const fecha = '2026-10-12', hora = '10:00';
   const inicio = Date.parse(instanteEnEstudio(fecha, hora)!);

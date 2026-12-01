@@ -47,7 +47,7 @@ export function ConsentimientoSaludPerfil({ inicial, studioId, nombreEstudio, hr
     const ok = await revocarConsentimientoSalud(studioId);
     if (!ok) {
       setRetirando(false);
-      setError('No hemos podido retirarlo. Inténtalo de nuevo.');
+      setError('No hemos podido retirarlo. Intentalo de nuevo.');
       return;
     }
     // Lo que se pinta después es lo que dice el servidor, no una suposición.
@@ -70,7 +70,7 @@ export function ConsentimientoSaludPerfil({ inicial, studioId, nombreEstudio, hr
             {/* La fecha DELANTE: al final («…para adaptar tus clases el 1 de
                 agosto») se leía como el día de las clases. */}
             <p style={texto}>
-              {autorizado ? `El ${autorizado} autorizaste` : 'Autorizaste'} a {nombreEstudio} a usar lo que le cuentas
+              {autorizado ? `El ${autorizado} autorizaste` : 'Autorizaste'} a {nombreEstudio} a usar lo que le contás
               sobre tu salud (molestias, lesiones…) para adaptar tus clases.
             </p>
             {/* Enlace terciario, no rojo: vive en «Privacidad y datos» y no debe
@@ -91,8 +91,8 @@ export function ConsentimientoSaludPerfil({ inicial, studioId, nombreEstudio, hr
               {' '}{nombreEstudio} ya no puede ver tus datos de salud: están bloqueados, pero no se han borrado.
             </p>
             <p style={texto}>
-              Si quieres que se eliminen, <Link href={hrefMensajes} style={{ fontWeight: 700, color: 'var(--foreground)' }}>escríbele al estudio</Link>.
-              {' '}Si cambias de idea, puedes volver a autorizarlo en el estudio.
+              Si querés que se eliminen, <Link href={hrefMensajes} style={{ fontWeight: 700, color: 'var(--foreground)' }}>escribile al estudio</Link>.
+              {' '}Si cambiás de idea, podés volver a autorizarlo en el estudio.
             </p>
           </>
         )}
@@ -102,7 +102,7 @@ export function ConsentimientoSaludPerfil({ inicial, studioId, nombreEstudio, hr
         open={confirmar}
         onClose={() => { if (!retirando) { setConfirmar(false); setError(null); } }}
         titulo="¿Retirar tu consentimiento de salud?"
-        cuerpo={`${nombreEstudio} dejará de ver lo que le has contado sobre tu salud y no podrá tenerlo en cuenta al adaptar tus clases. Esos datos no se borran: quedan bloqueados. Si además quieres que se eliminen, pídeselo al estudio.`}
+        cuerpo={`${nombreEstudio} dejará de ver lo que le contaste sobre tu salud y no podrá tenerlo en cuenta al adaptar tus clases. Esos datos no se borran: quedan bloqueados. Si además querés que se eliminen, pedíselo al estudio.`}
         confirmar="Retirar consentimiento"
         tono="danger"
         loading={retirando}

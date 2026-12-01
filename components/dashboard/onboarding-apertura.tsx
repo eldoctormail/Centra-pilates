@@ -86,7 +86,7 @@ export function OnboardingApertura({ onGuardar, onYaAbierto, guardando }: Props)
 
       {paso === 2 && (
         <fieldset className="mt-1 space-y-1.5">
-          <legend className="mb-1.5 text-[12.5px] font-semibold text-foreground">¿Qué quieres conseguir antes de abrir?</legend>
+          <legend className="mb-1.5 text-[12.5px] font-semibold text-foreground">¿Qué querés conseguir antes de abrir?</legend>
           {(Object.keys(OBJETIVOS) as Objetivo[]).map(o => (
             <Opcion key={o} activa={objetivos.includes(o)} onClick={() => setObjetivos(alternar(objetivos, o))}>{OBJETIVOS[o]}</Opcion>
           ))}
@@ -99,7 +99,7 @@ export function OnboardingApertura({ onGuardar, onYaAbierto, guardando }: Props)
 
       {paso === 3 && (
         <fieldset role="radiogroup" className="mt-1 space-y-1.5">
-          <legend className="mb-1.5 text-[12.5px] font-semibold text-foreground">¿Cuándo quieres abrir?</legend>
+          <legend className="mb-1.5 text-[12.5px] font-semibold text-foreground">¿Cuándo querés abrir?</legend>
           <Opcion unica activa={fechaTipo === 'EXACTA'} onClick={() => setFechaTipo('EXACTA')}>Tengo una fecha exacta</Opcion>
           {fechaTipo === 'EXACTA' && (
             <label className="block pl-6 text-[11.5px] text-muted-foreground">Fecha de apertura
@@ -110,7 +110,7 @@ export function OnboardingApertura({ onGuardar, onYaAbierto, guardando }: Props)
           {fechaTipo === 'APROXIMADA' && (
             <label className="block pl-6 text-[11.5px] text-muted-foreground">Mes aproximado
               <select value={mes} onChange={ev => setMes(ev.target.value)} className="mt-0.5 block h-9 rounded-lg border border-border bg-background px-2 text-[13px] text-foreground">
-                <option value="">Elige el mes</option>
+                <option value="">Elegí el mes</option>
                 {MESES.map(m => <option key={m.valor} value={m.valor}>{m.texto}</option>)}
               </select>
             </label>

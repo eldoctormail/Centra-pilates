@@ -160,7 +160,7 @@ export async function editarJornada(
   ahora = new Date(),
 ): Promise<ResultadoEdicion> {
   const motivo = p.motivo.trim();
-  if (!motivo) return { ok: false, status: 400, error: 'Indica el motivo del cambio' };
+  if (!motivo) return { ok: false, status: 400, error: 'Indicá el motivo del cambio' };
   for (const d of [p.checkInAt, p.checkOutAt]) {
     if (d && (Number.isNaN(d.getTime()) || d.getTime() > ahora.getTime() + TOLERANCIA_FUTURO_MS)) {
       return { ok: false, status: 400, error: 'Fecha no válida' };

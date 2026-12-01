@@ -36,25 +36,25 @@ export default function PrivacidadNetwork() {
         </thead>
         <tbody>
           <tr><td>Perfil público (nombre, foto, ciudad, especialidades, experiencia, tarifa orientativa, disponibilidad)</td><td>Que los estudios puedan encontrarte y valorar si encajas</td><td>Cualquier visitante del marketplace</td></tr>
-          <tr><td>Email y teléfono</td><td>Que un estudio pueda contactarte tras aceptar tú la solicitud</td><td>Nadie, hasta que aceptas una solicitud de contacto</td></tr>
+          <tr><td>Email y teléfono</td><td>Que un estudio pueda contactarte tras aceptar vos la solicitud</td><td>Nadie, hasta que aceptás una solicitud de contacto</td></tr>
           <tr><td>Documento de identidad (si verificas tu perfil)</td><td>Confirmar que la persona del perfil es real</td><td>Solo el equipo de Centra, para verificar; no se publica ni se comparte con estudios</td></tr>
-          <tr><td>Experiencia confirmada por un estudio</td><td>Marcar como verificada la experiencia que declaras</td><td>Cualquier visitante, como sello de confianza sobre tu perfil</td></tr>
+          <tr><td>Experiencia confirmada por un estudio</td><td>Marcar como verificada la experiencia que declarás</td><td>Cualquier visitante, como sello de confianza sobre tu perfil</td></tr>
           <tr><td>Reseñas de alumnas</td><td>Dar contexto real sobre cómo das clase</td><td>Cualquier visitante del perfil</td></tr>
           <tr><td>Mensajes de contacto y reportes</td><td>Gestionar solicitudes entre instructora y estudio, y moderar la plataforma</td><td>El equipo de Centra y la otra parte de la conversación</td></tr>
         </tbody>
       </table>
       <p>
         No se realizan decisiones automatizadas con efectos jurídicos significativos sobre las personas. El
-        documento de identidad, si lo aportas, se trata como categoría de dato sensible: acceso restringido al
+        documento de identidad, si lo aportás, se trata como categoría de dato sensible: acceso restringido al
         equipo de verificación, nunca visible en el perfil público.
       </p>
 
       <h2>3. Base jurídica</h2>
       <p>
         Tratamos tu perfil público y tus datos de contacto para ejecutar el servicio que solicitas (publicar tu
-        perfil y recibir/hacer solicitudes de contacto). El documento de identidad lo aportas tú de forma
-        voluntaria, solo si quieres verificar tu perfil, y se usa únicamente para comprobar tu identidad: lo
-        revisa el equipo de Centra y no se publica ni se comparte con estudios. Puedes pedir que lo
+        perfil y recibir/hacer solicitudes de contacto). El documento de identidad lo aportás vos de forma
+        voluntaria, solo si querés verificar tu perfil, y se usa únicamente para comprobar tu identidad: lo
+        revisa el equipo de Centra y no se publica ni se comparte con estudios. Podés pedir que lo
         eliminemos en cualquier momento escribiendo a{' '}
         <a href={`mailto:${LEGAL.emailPrivacidad}`}>{LEGAL.emailPrivacidad}</a>. Las reseñas se publican con base en el interés
         legítimo de dar información veraz a quien consulta un perfil, con la posibilidad de reportarlas si son
@@ -64,7 +64,7 @@ export default function PrivacidadNetwork() {
       <h2>4. Conservación</h2>
       <p>
         Conservamos tu perfil mientras mantengas tu cuenta activa. Si ocultas tu perfil, los datos se guardan
-        sin publicar por si vuelves a activarlo. Si eliminas la cuenta (
+        sin publicar por si volvés a activarlo. Si eliminás la cuenta (
         <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>), suprimimos el perfil público y los datos de
         contacto; el documento de identidad se elimina tras la verificación o, como máximo, al cerrar la
         cuenta.
@@ -75,15 +75,15 @@ export default function PrivacidadNetwork() {
         No vendemos tus datos. Centra Network usa la misma infraestructura que el resto del producto (base de
         datos, alojamiento, envío de emails) — ver la lista completa de encargados en la{' '}
         <a href="/privacidad">Política de privacidad general</a>. No compartimos tu documento de identidad ni tu
-        contacto con estudios: solo tú decides aceptar una solicitud y revelarlo.
+        contacto con estudios: solo vos decidís aceptar una solicitud y revelarlo.
       </p>
 
       <h2>6. Tus derechos</h2>
       <p>
-        Puedes ejercer los derechos de <strong>acceso, rectificación, supresión, oposición, limitación del
+        Podés ejercer los derechos de <strong>acceso, rectificación, supresión, oposición, limitación del
         tratamiento y portabilidad</strong>, así como retirar el consentimiento prestado para el documento de
         identidad, escribiendo a <a href={`mailto:${LEGAL.emailPrivacidad}`}>{LEGAL.emailPrivacidad}</a>. Si
-        consideras que el tratamiento no se ajusta a la normativa, puedes reclamar ante la Agencia Española de
+        considerás que el tratamiento no se ajusta a la normativa, podés reclamar ante la Agencia Española de
         Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">aepd.es</a>).
       </p>
 

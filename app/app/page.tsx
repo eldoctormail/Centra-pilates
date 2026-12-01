@@ -239,13 +239,13 @@ export default function EntradaApp() {
       },
     });
     if (token) captchaGastado();
-    return error ? { error: traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No hemos podido mandarte el código. Inténtalo de nuevo.') } : { ok: true };
+    return error ? { error: traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No hemos podido mandarte el código. Intentalo de nuevo.') } : { ok: true };
   }, [email, pedirToken]);
 
   const codigo = useCodigoDelCorreo(email, enviarCodigo, () => void cargarEstudios());
 
   const continuar = async () => {
-    if (!emailValido(email)) { setErrEmail('Escribe un email válido'); return; }
+    if (!emailValido(email)) { setErrEmail('Escribí un email válido'); return; }
     setErrEmail(''); setGlobal(''); setCargando(true);
     // La cuenta de demostración de la revisión de Apple no recibe código: directa a la contraseña.
     try {
@@ -262,8 +262,8 @@ export default function EntradaApp() {
   };
 
   const entrarConContrasena = async () => {
-    if (!emailValido(email)) { setErrEmail('Escribe un email válido'); return; }
-    if (!pass) { setGlobal('Escribe tu contraseña'); return; }
+    if (!emailValido(email)) { setErrEmail('Escribí un email válido'); return; }
+    if (!pass) { setGlobal('Escribí tu contraseña'); return; }
     setErrEmail(''); setGlobal(''); setCargando(true);
     const token = await pedirToken();
     if (token === null) { setCargando(false); setGlobal(ERROR_CAPTCHA); return; }
@@ -272,7 +272,7 @@ export default function EntradaApp() {
     });
     if (token) captchaGastado();
     setCargando(false);
-    if (error) setGlobal(traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido entrar. Inténtalo de nuevo en unos segundos.'));
+    if (error) setGlobal(traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido entrar. Intentalo de nuevo en unos segundos.'));
     // Con éxito, `onAuthStateChange` carga sus estudios.
   };
 
@@ -301,7 +301,7 @@ export default function EntradaApp() {
 
         {fase === 'no-disponible' && (
           <div role="status" className="note" data-testid="app-no-disponible">
-            Esta app no está disponible ahora mismo. Puedes seguir reservando desde la web de tu estudio, o escribirle para saber más.
+            Esta app no está disponible ahora mismo. Podés seguir reservando desde la web de tu estudio, o escribirle para saber más.
             <div style={{ marginTop: 10 }}>
               <Button full onClick={() => { consulta.current = null; void cargarEstudios(); }}>Volver a comprobarlo</Button>
             </div>
@@ -310,7 +310,7 @@ export default function EntradaApp() {
 
         {fase === 'error' && (
           <div role="alert" className="note note--danger">
-            {deEstudio || !fijo.listo ? 'No hemos podido abrir la app. Revisa la conexión e inténtalo de nuevo.' : 'No hemos podido cargar tus estudios. Revisa la conexión.'}
+            {deEstudio || !fijo.listo ? 'No hemos podido abrir la app. Revisá la conexión e intentalo de nuevo.' : 'No hemos podido cargar tus estudios. Revisá la conexión.'}
             <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <Button full onClick={() => void cargarEstudios()}>Reintentar</Button>
               {/* Sin saber aún de qué app es, no se ofrece: llevaría a la entrada genérica de Centra. */}
@@ -322,11 +322,11 @@ export default function EntradaApp() {
         {fase === 'puerta' && (
           <form onSubmit={(e) => { e.preventDefault(); void continuar(); }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }} noValidate>
             <div>
-              <h1 className="t-h1">{fijo.app ? `Reserva en ${sedesDeLaApp(fijo.app) ? fijo.app.nombreApp : fijo.app.nombre}` : 'Reserva en tu estudio'}</h1>
+              <h1 className="t-h1">{fijo.app ? `Reservá en ${sedesDeLaApp(fijo.app) ? fijo.app.nombreApp : fijo.app.nombre}` : 'Reservá en tu estudio'}</h1>
               <p className="t-meta" style={{ marginTop: 4 }}>
                 {fijo.app
-                  ? 'Escribe tu email. Si ya eres cliente, te reconocemos; si no, te das de alta.'
-                  : 'Escribe tu email. Si ya vas a un estudio con Centra, te reconocemos.'}
+                  ? 'Escribí tu email. Si ya sos cliente, te reconocemos; si no, te das de alta.'
+                  : 'Escribí tu email. Si ya vas a un estudio con Centra, te reconocemos.'}
               </p>
             </div>
             {global && <div role="alert" className="note note--danger" data-testid="error-acceso">{global}</div>}
@@ -347,7 +347,7 @@ export default function EntradaApp() {
               <>
                 <div style={{ marginTop: 6, padding: 14, borderRadius: 16, background: 'var(--card)', border: '1px solid var(--border)' }}>
                   <p style={{ fontWeight: 800, margin: 0 }}>¿Tu estudio te ha pasado un enlace o un QR?</p>
-                  <p className="t-meta" style={{ margin: '4px 0 0' }}>Ábrelo en este móvil y entrarás directa en su app.</p>
+                  <p className="t-meta" style={{ margin: '4px 0 0' }}>Abrilo en este celular y entrarás directa en su app.</p>
                 </div>
                 <button type="button" onClick={abrirBuscador} style={{ ...enlace, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                   <Icono nombre="buscar" tamano={16} /> Buscar mi estudio
@@ -355,7 +355,7 @@ export default function EntradaApp() {
               </>
             )}
             <p className="t-meta" style={{ textAlign: 'center', margin: 0 }}>
-              ¿No puedes entrar? <Link href="/soporte" style={{ color: 'var(--accent)', fontWeight: 800 }}>Te ayudamos</Link>
+              ¿No podés entrar? <Link href="/soporte" style={{ color: 'var(--accent)', fontWeight: 800 }}>Te ayudamos</Link>
             </p>
             {/* A la vista antes de crear la cuenta. `_blank`: en la app se abre por encima, con su «OK» para volver. */}
             <p className="t-meta" style={{ textAlign: 'center', margin: 0 }}>
@@ -370,10 +370,10 @@ export default function EntradaApp() {
           <form onSubmit={(e) => { e.preventDefault(); void codigo.verificar(); }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }} noValidate>
             <Atras onClick={() => setFase('puerta')}>Cambiar email</Atras>
             <div>
-              <h1 className="t-h1">Mira tu correo</h1>
+              <h1 className="t-h1">Mirá tu correo</h1>
               <p className="t-meta" style={{ marginTop: 4, lineHeight: 1.5 }}>
                 {/* Solo el código: desde #2522 ningún correo de entrar trae enlace. */}
-                Te hemos mandado un código a <b style={{ overflowWrap: 'anywhere' }}>{email.trim()}</b>. Caduca en {MINUTOS_CADUCIDAD_CODIGO} minutos. Mira también en spam.
+                Te hemos mandado un código a <b style={{ overflowWrap: 'anywhere' }}>{email.trim()}</b>. Caduca en {MINUTOS_CADUCIDAD_CODIGO} minutos. Mirá también en spam.
               </p>
             </div>
             <Input
@@ -384,7 +384,7 @@ export default function EntradaApp() {
             <Button type="submit" full loading={codigo.verificando}>Entrar</Button>
             {/* Una contraseña de seis cifras escrita aquí se toma por un código (y falla): se avisa a la vista. */}
             <p className="t-meta" style={{ margin: 0, textAlign: 'center', lineHeight: 1.45 }}>
-              Aquí va solo el código del correo. <b>Si tienes contraseña, no la escribas en esta casilla</b>: pulsa «Usar mi contraseña».
+              Acá va solo el código del correo. <b>Si tenés contraseña, no la escribas en esta casilla</b>: tocá «Usar mi contraseña».
             </p>
             <button type="button" onClick={() => void codigo.pedirOtro()} disabled={codigo.espera > 0 || codigo.reenviando} aria-busy={codigo.reenviando} style={{ ...enlace, color: codigo.espera > 0 ? 'var(--muted-foreground)' : 'var(--accent)' }}>
               {codigo.reenviando ? 'Enviando…' : codigo.espera > 0 ? `${codigo.reenviado ? 'Te lo hemos vuelto a mandar. ' : ''}Otro en ${codigo.espera} s` : 'No me ha llegado: volver a enviar'}
@@ -399,7 +399,7 @@ export default function EntradaApp() {
         {fase === 'contrasena' && (
           <form onSubmit={(e) => { e.preventDefault(); void entrarConContrasena(); }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }} noValidate>
             <Atras onClick={() => { setGlobal(''); setFase('puerta'); }}>Volver</Atras>
-            <h1 className="t-h1">Entra con tu contraseña</h1>
+            <h1 className="t-h1">Entrá con tu contraseña</h1>
             {global && <div role="alert" className="note note--danger" data-testid="error-acceso">{global}</div>}
             <Input
               label="Email" type="email" autoComplete="username email" inputMode="email" autoCapitalize="none"
@@ -408,7 +408,7 @@ export default function EntradaApp() {
             <Input label="Contraseña" type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} />
             <Button type="submit" full loading={cargando}>Entrar</Button>
             <button type="button" onClick={() => void continuar()} disabled={cargando} style={enlace}>
-              ¿No la recuerdas? Entra con un código
+              ¿No la recordás? Entrá con un código
             </button>
             {captcha}
           </form>
@@ -428,7 +428,7 @@ export default function EntradaApp() {
           <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div>
               <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Tus estudios'}</h1>
-              <p className="t-meta" style={{ marginTop: 4 }}>{estudios.length > 1 ? 'Estos estudios ya te tienen. ¿A cuál entras?' : 'Este estudio ya te tiene.'}</p>
+              <p className="t-meta" style={{ marginTop: 4 }}>{estudios.length > 1 ? 'Estos estudios ya te tienen. ¿A cuál entrás?' : 'Este estudio ya te tiene.'}</p>
             </div>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {estudios.map((e, i) => {
@@ -454,7 +454,7 @@ export default function EntradaApp() {
               })}
             </ul>
             <button type="button" onClick={abrirBuscador} style={{ ...enlace, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-              <Icono nombre="mas" tamano={16} /> Añadir otro estudio
+              <Icono nombre="mas" tamano={16} /> Agregar otro estudio
             </button>
             <button type="button" onClick={() => void salir()} className="btn btn--secondary" style={{ marginTop: 4 }}>Salir</button>
           </section>
@@ -463,7 +463,7 @@ export default function EntradaApp() {
         {fase === 'sede' && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }} data-testid="elegir-sede">
             <div>
-              <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Elige tu sede'}</h1>
+              <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Elegí tu sede'}</h1>
               <p className="t-meta" style={{ marginTop: 4 }}>¿A qué sede vas? Podrás cambiarla cuando quieras desde tu perfil.</p>
             </div>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -481,7 +481,7 @@ export default function EntradaApp() {
                     <AvatarEstudio icono={s.icono} nombre={s.nombre} color={s.color} lado={48} radio={13} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'block', fontWeight: 800 }}>{s.nombre}</span>
-                      <span className="t-meta" style={{ display: 'block', fontSize: 12 }}>{s.suya ? 'Ya eres cliente' : 'Te das de alta al entrar'}</span>
+                      <span className="t-meta" style={{ display: 'block', fontSize: 12 }}>{s.suya ? 'Ya sos cliente' : 'Te das de alta al entrar'}</span>
                     </span>
                     <Icono nombre="chevron-derecha" tamano={18} />
                   </button>
@@ -494,12 +494,12 @@ export default function EntradaApp() {
 
         {fase === 'sin-estudios' && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Aún no tienes estudio'}</h1>
-            <p className="t-meta" style={{ margin: 0 }}>Busca el tuyo para apuntarte, o abre en este móvil el enlace que te haya pasado tu estudio.</p>
+            <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Aún no tenés estudio'}</h1>
+            <p className="t-meta" style={{ margin: 0 }}>Buscá el tuyo para anotarte, o abrí en este celular el enlace que te haya pasado tu estudio.</p>
             <BuscarEstudio />
             <div style={{ marginTop: 8, padding: 14, borderRadius: 16, background: 'var(--muted)' }}>
               <p style={{ fontWeight: 800, margin: 0 }}>¿Tu estudio te tiene con otro email?</p>
-              <p className="t-meta" style={{ margin: '4px 0 10px' }}>Entra con ese y te aparecerá.</p>
+              <p className="t-meta" style={{ margin: '4px 0 10px' }}>Entrá con ese y te aparecerá.</p>
               <button type="button" onClick={() => void salir()} className="btn btn--secondary btn--full">Entrar con otro email</button>
             </div>
           </section>
@@ -508,7 +508,7 @@ export default function EntradaApp() {
         {fase === 'buscar' && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <Atras onClick={() => setFase(antesDeBuscar)}>Volver</Atras>
-            <h1 className="t-h1">Busca tu estudio</h1>
+            <h1 className="t-h1">Buscá tu estudio</h1>
             <BuscarEstudio autoFocus />
           </section>
         )}
@@ -553,14 +553,14 @@ function BuscarEstudio({ autoFocus = false }: { autoFocus?: boolean }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Input
         label="Nombre del estudio" type="search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus={autoFocus}
-        hint="Escribe al menos 3 letras. Da igual las tildes o las mayúsculas."
+        hint="Escribí al menos 3 letras. Da igual las tildes o las mayúsculas."
       />
       {!corto && buscando && <p className="t-meta" role="status">Buscando…</p>}
-      {!corto && !buscando && fallo && <p className="t-meta" role="alert">No hemos podido buscar. Revisa la conexión y vuelve a intentarlo.</p>}
+      {!corto && !buscando && fallo && <p className="t-meta" role="alert">No hemos podido buscar. Revisá la conexión y volvé a intentarlo.</p>}
       {!corto && !buscando && !fallo && encontrados?.length === 0 && (
         <div style={{ padding: 14, borderRadius: 16, background: 'var(--muted)' }}>
           <p style={{ fontWeight: 800, margin: 0 }}>No sale ningún estudio con ese nombre</p>
-          <p className="t-meta" style={{ margin: '4px 0 0' }}>Puede que tu estudio todavía no use Centra. Pídele el enlace de su app.</p>
+          <p className="t-meta" style={{ margin: '4px 0 0' }}>Puede que tu estudio todavía no use Centra. Pedile el enlace de su app.</p>
         </div>
       )}
       {!corto && encontrados && encontrados.length > 0 && (

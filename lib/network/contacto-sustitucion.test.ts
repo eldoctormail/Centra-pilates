@@ -37,7 +37,7 @@ test('solo una respuesta ok es «enviada»', () => {
 
 test('409 = ya le habías pedido contacto, no un éxito ni un error genérico', () => {
   assert.deepEqual(
-    estadoContactoDesde({ ok: false, status: 409, error: 'Ya tienes una solicitud pendiente con esta profesional.' }),
+    estadoContactoDesde({ ok: false, status: 409, error: 'Ya tenés una solicitud pendiente con esta profesional.' }),
     { tipo: 'ya-pedida' },
   );
 });

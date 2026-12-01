@@ -26,7 +26,7 @@ export function PrecioHome() {
       <div className="wh-contenedor">
         <div className="wh-cabecera wh-cabecera-centro lp-rv">
           <h2 id="wh-precio-h" className="wh-h2">Precio a la vista. Sin sorpresas.</h2>
-          <p className="wh-lead">Empieza gratis. Sin tarjeta, sin permanencia y sin comisión sobre lo que cobras.</p>
+          <p className="wh-lead">Empezá gratis. Sin tarjeta, sin permanencia y sin comisión sobre lo que cobrás.</p>
         </div>
         <div className="wh-precio-rejilla">
           {PLANS.map((plan) => (

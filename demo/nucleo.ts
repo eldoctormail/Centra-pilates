@@ -106,7 +106,7 @@ export interface Cronologia {
 // el DOM de la página (no en el vídeo ya grabado) para que se vea igual en todas
 // las pantallas. `pointer-events: none` en todo: nunca estorba a un clic.
 const SCRIPT_PÁGINA = `(() => {
-  if (window.__demo || window.top !== window) return; // solo en la página, nunca dentro de la vista previa del móvil
+  if (window.__demo || window.top !== window) return; // solo en la página, nunca dentro de la vista previa del celular
   const css = document.createElement('style');
   css.textContent = \`
     #demo-rotulo{position:fixed;left:16px;top:12px;z-index:2147483646;width:min(960px,calc(100vw - 480px));pointer-events:none;

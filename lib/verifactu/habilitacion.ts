@@ -138,7 +138,7 @@ export async function revisarCaducidades(admin: SupabaseClient, hoy: Date = new 
         await transitarEstudio(admin, r.studio_id as string, 'CADUCAR', 'El poder IZ860 ha caducado');
         await registrarEvento(admin, { studioId: r.studio_id as string, representacionId: r.id as string, evento: 'poder.caducado', actorTipo: 'sistema', datos: { vigenteHasta: r.vigente_hasta } });
         const { emitirVerifactuEnvioPausado } = await import('@/lib/notifications/emit');
-        await emitirVerifactuEnvioPausado(admin, { studioId: r.studio_id as string, motivo: 'El poder que diste en la AEAT ha caducado: renuévalo para seguir enviando.' });
+        await emitirVerifactuEnvioPausado(admin, { studioId: r.studio_id as string, motivo: 'El poder que diste en la AEAT ha caducado: renovalo para seguir enviando.' });
       }
     }
   }

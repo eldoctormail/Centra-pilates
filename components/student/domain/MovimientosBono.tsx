@@ -69,7 +69,7 @@ export function MovimientosBono({ slug, bonoId, compacta, hrefTodo }: {
           </div>
         )}
         {estado === 'offline' && !data && <p className="t-small" style={{ padding: '12px 0' }}>Sin conexión. Los movimientos se cargan al volver la red.</p>}
-        {estado === 'empty' && <p className="t-small t-dim" style={{ padding: '12px 0' }} data-testid="movimientos-vacio">Aún no hay movimientos apuntados de este bono.</p>}
+        {estado === 'empty' && <p className="t-small t-dim" style={{ padding: '12px 0' }} data-testid="movimientos-vacio">Aún no hay movimientos anotados de este bono.</p>}
         {estado === 'ready' && visibles.map((mv, i) => {
           const t = textoMovimiento(mv, ahoraMs);
           return (
@@ -87,11 +87,11 @@ export function MovimientosBono({ slug, bonoId, compacta, hrefTodo }: {
         <p className="t-meta" style={{ marginTop: 6 }} data-testid="movimientos-no-cuadra">Hay movimientos sin detalle. Tu saldo real es el de arriba.</p>
       )}
       {estado === 'ready' && m && !m.historialCompleto && m.desde && (
-        <p className="t-meta" style={{ marginTop: 6 }}>Apuntamos cada movimiento desde el {fechaCorta(m.desde.slice(0, 10))}.</p>
+        <p className="t-meta" style={{ marginTop: 6 }}>Anotamos cada movimiento desde el {fechaCorta(m.desde.slice(0, 10))}.</p>
       )}
       {!compacta && estado === 'ready' && hayMas && (
         <div style={{ marginTop: 8, textAlign: 'center' }}>
-          {errorMas && <p className="t-meta" role="status">No hemos podido cargar más. Inténtalo de nuevo.</p>}
+          {errorMas && <p className="t-meta" role="status">No hemos podido cargar más. Intentalo de nuevo.</p>}
           <button type="button" className="btn btn--secondary btn--sm" disabled={cargandoMas} onClick={() => void verMas()}>
             {cargandoMas ? 'Cargando…' : 'Ver más'}
           </button>

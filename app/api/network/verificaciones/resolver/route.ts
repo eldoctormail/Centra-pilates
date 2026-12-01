@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para resolver esto' }, { status: 403 });
+  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para resolver esto' }, { status: 403 });
 
   const body = (await req.json().catch(() => null)) as { id?: unknown; aprobar?: unknown } | null;
   const id = typeof body?.id === 'string' ? body.id : null;
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     if (errResolver.message?.includes('YA_RESUELTA')) return errorPeticion('Esta solicitud ya se resolvió.');
     // La experiencia es de la dueña del estudio o de quien la está aprobando:
     // nadie confirma su propia experiencia (migr 20260913161400).
-    if (errResolver.message?.includes('AUTOVERIFICACION')) return errorPeticion('No puedes confirmar tu propia experiencia. Puedes rechazar la solicitud.', 403);
+    if (errResolver.message?.includes('AUTOVERIFICACION')) return errorPeticion('No podés confirmar tu propia experiencia. Podés rechazar la solicitud.', 403);
     return errorInterno('network:verificaciones:resolver', errResolver, 'No se ha podido resolver la solicitud.');
   }
   const resultado = (filas as { experiencia_id: string; perfil_auth_user_id: string; perfil_nombre: string; nombre_estudio: string }[] | null)?.[0];

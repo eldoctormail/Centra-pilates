@@ -246,7 +246,7 @@ export function BotonQr({ destino, url, slug, estudio, nombreEnlace, onDescargad
     const color = normalizarHex(hex);
     if (!color) return;
     if (!codigoLegible(color)) {
-      setAvisoCodigo('Ese color es demasiado claro para el código: el móvil podría no leerlo. Elige uno más oscuro.');
+      setAvisoCodigo('Ese color es demasiado claro para el código: el celular podría no leerlo. Elegí uno más oscuro.');
       return;
     }
     setAvisoCodigo(null);
@@ -288,7 +288,7 @@ export function BotonQr({ destino, url, slug, estudio, nombreEnlace, onDescargad
       }
       descargado = true;
     } catch {
-      setFallo('No se ha podido preparar el archivo. Vuelve a intentarlo.');
+      setFallo('No se ha podido preparar el archivo. Volvé a intentarlo.');
     } finally {
       setPreparando(null);
     }
@@ -339,7 +339,7 @@ export function BotonQr({ destino, url, slug, estudio, nombreEnlace, onDescargad
               <DialogHeader className="pr-8">
                 <DialogTitle>Código QR · {nombreEnlace}</DialogTitle>
                 <DialogDescription>
-                  Para el escaparate, la puerta o tus folletos: quien lo escanea con el móvil llega sin escribir nada.
+                  Para el escaparate, la puerta o tus folletos: quien lo escanea con el celular llega sin escribir nada.
                 </DialogDescription>
               </DialogHeader>
 

@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (sesion.rol !== 'PROPIETARIO') {
-    return NextResponse.json({ error: 'Solo la propietaria puede añadir sedes' }, { status: 403 });
+    return NextResponse.json({ error: 'Solo la propietaria puede agregar sedes' }, { status: 403 });
   }
 
   const admin = getSupabaseAdmin();
@@ -77,6 +77,6 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ error: 'No se pudo generar un slug único tras varios intentos' }, { status: 500 });
   } catch (err) {
-    return errorInterno('cadena/sedes:POST', err, 'No se pudo crear la sede. Inténtalo de nuevo más tarde.');
+    return errorInterno('cadena/sedes:POST', err, 'No se pudo crear la sede. Intentalo de nuevo más tarde.');
   }
 }

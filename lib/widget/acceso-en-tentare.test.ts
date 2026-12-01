@@ -34,7 +34,7 @@ const ACCESO_A_GOTRUE = /\.(signInWithPassword|signInWithOtp|signUp|signInAnonym
 const CAPTCHA = /challenges\.cloudflare\.com|useCaptcha\b|turnstile-widget|turnstile-shadow/;
 
 test('el bundle de la nativa no llama a gotrue para entrar (sin captcha posible en la web del estudio)', () => {
-  assert.ok(DEL_BUNDLE.length > 5, 'la guardia no encuentra los ficheros del bundle: ¿se han movido?');
+  assert.ok(DEL_BUNDLE.length > 5, 'la guardia no encuentra los archivos del bundle: ¿se han movido?');
   const conAcceso = DEL_BUNDLE.filter((f) => ACCESO_A_GOTRUE.test(fs.readFileSync(path.join(raiz, f), 'utf8')));
   assert.deepEqual(conAcceso, [], 'El acceso va por la ventana de Centra (useAuthWidget().acceder), nunca desde la web del estudio.');
 });

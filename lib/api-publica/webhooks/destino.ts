@@ -73,7 +73,7 @@ export function validarUrlWebhook(texto: unknown): UrlValidada {
     return { ok: false, error: 'Esa dirección es privada o interna: tiene que ser pública en internet.' };
   }
   if (DOMINIOS_PROPIOS.some((d) => host === d || host.endsWith(`.${d}`))) {
-    return { ok: false, error: 'El webhook tiene que apuntar a tu programa, no a Centra.' };
+    return { ok: false, error: 'El webhook tiene que anotar a tu programa, no a Centra.' };
   }
   return { ok: true, url };
 }
@@ -118,7 +118,7 @@ export function comprobarResolucionPublica(url: URL, resolver: Resolutor = resol
   return new Promise((resolve) => {
     resolver(host, (err, direcciones) => {
       if (err || direcciones.length === 0) {
-        resolve({ ok: false, error: 'Ese dominio no existe o no responde. Revisa que esté bien escrito.' });
+        resolve({ ok: false, error: 'Ese dominio no existe o no responde. Revisá que esté bien escrito.' });
       } else if (direcciones.some((d) => !esIpPublica(d.address))) {
         resolve({ ok: false, error: 'Ese dominio apunta a una dirección privada o interna: tiene que ser pública en internet.' });
       } else {

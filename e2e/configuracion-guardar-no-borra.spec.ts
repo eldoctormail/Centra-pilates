@@ -161,7 +161,7 @@ test.describe('Datos del estudio: guardar una cosa no borra ni manda otra', () =
     await expect(page.getByText('Nombre y dirección guardados')).toBeVisible();
   });
 
-  test('guardar «Cómo te presentas» manda esos cuatro textos y ninguno más', async ({ page }) => {
+  test('guardar «Cómo te presentás» manda esos cuatro textos y ninguno más', async ({ page }) => {
     const { patches } = await montar(page, '/configuracion?tab=marca#textos-de-tu-app', {
       fila: { ...STUDIO_ROW, nif: NIF, razon_social: 'Guardada SL' },
     });

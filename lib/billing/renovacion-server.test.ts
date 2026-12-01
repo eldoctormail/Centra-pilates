@@ -65,7 +65,7 @@ const params = { studioId: 'studio-1', reciboId: 'rec-1' };
 /** El snapshot que quedó escrito en el recibo. */
 const snapshot = (u: Record<string, Fila[]>) => u.recibos[0];
 
-test('bono agotado: recarga Y deja constancia de que el saldo previo era 0', async () => {
+test('bono agotado: recargá Y deja constancia de que el saldo previo era 0', async () => {
   const { admin, updates, rpcs } = fakeAdmin({
     sus: { id: 'sus-1', plan_id: 'plan-1', sesiones_restantes: 0, fecha_fin: '2026-09-01', estado: 'EXPIRADA' },
     plan: BONO,

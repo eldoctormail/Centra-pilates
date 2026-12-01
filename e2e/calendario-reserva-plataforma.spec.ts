@@ -151,7 +151,7 @@ async function montarCalendario(
 
 async function abrirAnadir(page: Page) {
   await page.getByRole('button', { name: /Reformer/ }).first().click({ timeout: 30_000 });
-  await page.getByRole('button', { name: 'Añadir cliente a la clase' }).click();
+  await page.getByRole('button', { name: 'Agregar cliente a la clase' }).click();
 }
 
 test.describe('Recepción apunta una reserva de ClassPass desde la clase', () => {
@@ -169,7 +169,7 @@ test.describe('Recepción apunta una reserva de ClassPass desde la clase', () =>
     expect(String(p.reservaId)).toMatch(/^res-/);
     expect(p).not.toHaveProperty('studioId');
     expect(p).not.toHaveProperty('socioId');
-    await expect(page.getByText(/Lucía Pérez apuntada \(ClassPass\)/)).toBeVisible();
+    await expect(page.getByText(/Lucía Pérez anotada \(ClassPass\)/)).toBeVisible();
   });
 
   test('como RECEPCIÓN (la tabla de conexiones le llega vacía): ve ClassPass y apunta la venta', async ({ page }) => {
@@ -187,21 +187,21 @@ test.describe('Recepción apunta una reserva de ClassPass desde la clase', () =>
     expect(llamadasActivas).toBeGreaterThan(0);
     await expect.poll(() => peticiones.length).toBeGreaterThan(0);
     expect(peticiones[0]).toMatchObject({ sesionId: 'ses-1', plataforma: 'CLASSPASS', nombre: 'Lucía Pérez' });
-    await expect(page.getByText(/Lucía Pérez apuntada \(ClassPass\)/)).toBeVisible();
+    await expect(page.getByText(/Lucía Pérez anotada \(ClassPass\)/)).toBeVisible();
   });
 
   test('clase llena (409): se enseña el motivo y NO se anuncia la reserva', async ({ page }) => {
     const peticiones = await montarCalendario(page, {
-      status: 409, body: { error: 'La clase está completa. Si ClassPass ya se la ha vendido, cancélala allí: aquí no queda lugar.' },
+      status: 409, body: { error: 'La clase está completa. Si ClassPass ya se la ha vendido, cancelala allí: acá no queda lugar.' },
     });
     await abrirAnadir(page);
     await page.getByRole('tab', { name: 'ClassPass' }).click();
     await page.getByLabel('Nombre de quien reservó en ClassPass').fill('Lucía Pérez');
-    await page.getByRole('button', { name: 'Apuntar reserva de ClassPass' }).click();
+    await page.getByRole('button', { name: 'Anotar reserva de ClassPass' }).click();
 
     await expect.poll(() => peticiones.length).toBeGreaterThan(0);
     await expect(page.getByTestId('anadir-reserva-plataforma').getByRole('alert')).toContainText('La clase está completa');
-    await expect(page.getByText(/apuntada \(ClassPass\)/)).toHaveCount(0);
+    await expect(page.getByText(/anotada \(ClassPass\)/)).toHaveCount(0);
   });
 
   test('sin plataformas activas no aparece la opción', async ({ page }) => {

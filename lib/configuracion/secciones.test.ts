@@ -27,7 +27,7 @@ test('cada sección se explica con un resumen corto y UNA frase', () => {
   for (const s of SECCIONES) {
     assert.ok(s.titulo.trim(), `${s.id}: sin título`);
     assert.ok(s.resumen.trim() && !s.resumen.endsWith('.'), `${s.id}: el resumen es una etiqueta, sin punto final`);
-    assert.ok(s.resumen.length <= 60, `${s.id}: el resumen no cabe en dos líneas del móvil`);
+    assert.ok(s.resumen.length <= 60, `${s.id}: el resumen no cabe en dos líneas del celular`);
     assert.ok(s.frase.endsWith('.'), `${s.id}: la frase termina en punto`);
     const frases = s.frase.split(/(?<=[.!?])\s+(?=[¿¡«A-ZÁÉÍÓÚÑ])/);
     assert.equal(frases.length, 1, `${s.id}: «${s.frase}» son ${frases.length} frases`);
@@ -142,7 +142,7 @@ test('«Marca» junta logo, color y textos; «Tu cuenta», avisos, panel, plan y
   // partieron en «Cómo te presentas» y «Textos de bienvenida», y el primero
   // conserva id y ancla porque los llevan enlaces ya escritos.
   assert.deepEqual(seccionPorId('marca').tarjetas.map(t => t.id), ['logo-y-favicon', 'color-de-marca', 'textos-de-tu-app', 'textos-de-bienvenida']);
-  assert.equal(tarjetaPorId('textos-de-tu-app').titulo, 'Cómo te presentas');
+  assert.equal(tarjetaPorId('textos-de-tu-app').titulo, 'Cómo te presentás');
   // Solo las imágenes se guardan al elegirlas (el archivo ya se ha subido); el
   // color y los textos esperan al «Guardar» de su cajón.
   assert.equal(tarjetaPorId('logo-y-favicon').guardado, 'al-pulsar');
@@ -169,7 +169,7 @@ test('la fila que lleva a otra pantalla: «Mi cuenta» a /mi-perfil', () => {
   for (const [id, f] of Object.entries(FILAS_EXTERNAS)) {
     assert.equal(f.id, id);
     assert.ok(f.resumen.trim() && !f.resumen.endsWith('.'), `${id}: el resumen es una etiqueta, sin punto final`);
-    assert.ok(f.resumen.length <= 60, `${id}: el resumen no cabe en dos líneas del móvil`);
+    assert.ok(f.resumen.length <= 60, `${id}: el resumen no cabe en dos líneas del celular`);
   }
 });
 

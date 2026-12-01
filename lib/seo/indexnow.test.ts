@@ -6,7 +6,7 @@ import { INDEXNOW_CLAVE, INDEXNOW_HOST, cuerpoIndexNow, urlsDelSitemap } from '.
 
 const RAIZ = join(import.meta.dirname, '..', '..');
 
-test('la clave cumple el formato de IndexNow y su fichero la contiene tal cual', () => {
+test('la clave cumple el formato de IndexNow y su archivo la contiene tal cual', () => {
   assert.match(INDEXNOW_CLAVE, /^[a-zA-Z0-9-]{8,128}$/);
   // Si alguien cambia la clave sin mover el fichero, Bing responde 403 y nadie se entera.
   assert.equal(readFileSync(join(RAIZ, 'public', `${INDEXNOW_CLAVE}.txt`), 'utf8'), INDEXNOW_CLAVE);
@@ -45,14 +45,14 @@ test('una página de app/ avisa de su ruta, sin grupos de rutas', async () => {
   assert.deepEqual(urlsAfectadas(['app/(marketing)/precios/page.tsx'], SITEMAP), [`${H}/precios`]);
 });
 
-test('un segmento dinámico o un fichero compartido avisa de su sección, no del sitio', async () => {
+test('un segmento dinámico o un archivo compartido avisa de su sección, no del sitio', async () => {
   const { urlsAfectadas } = await import('./indexnow.ts');
   const recursos = [`${H}/recursos`, `${H}/recursos/bsport-vs-timp`, `${H}/recursos/precio-clase-de-pilates`];
   assert.deepEqual(urlsAfectadas(['app/recursos/[slug]/page.tsx'], SITEMAP).sort(), recursos.sort());
   assert.deepEqual(urlsAfectadas(['lib/recursos/articulos/tipos.ts'], SITEMAP).sort(), recursos.sort());
 });
 
-test('el registro de SEO puede cambiar cualquier página: avisa de todas', async () => {
+test('el registro de SEO puede cambiar cualquier página: avisá de todas', async () => {
   const { urlsAfectadas } = await import('./indexnow.ts');
   assert.equal(urlsAfectadas(['lib/seo/paginas.ts'], SITEMAP).length, SITEMAP.length);
 });

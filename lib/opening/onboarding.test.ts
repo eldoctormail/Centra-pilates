@@ -20,11 +20,11 @@ test('lista para vender la pone en preventa; si no, preparando', () => {
 });
 
 test('rechaza lo incompleto o inventado con un motivo legible', () => {
-  assert.deepEqual(validarOnboarding({ puntos: [], objetivos: [], fechaTipo: 'NO_SE' }), { ok: false, error: 'Elige en qué punto está tu apertura' });
-  assert.deepEqual(validarOnboarding({ puntos: ['OTRO'], objetivos: [], fechaTipo: 'NO_SE' }), { ok: false, error: 'Elige en qué punto está tu apertura' });
+  assert.deepEqual(validarOnboarding({ puntos: [], objetivos: [], fechaTipo: 'NO_SE' }), { ok: false, error: 'Elegí en qué punto está tu apertura' });
+  assert.deepEqual(validarOnboarding({ puntos: ['OTRO'], objetivos: [], fechaTipo: 'NO_SE' }), { ok: false, error: 'Elegí en qué punto está tu apertura' });
   assert.deepEqual(validarOnboarding({ puntos: ['LOCAL'], objetivos: ['HACKEAR'], fechaTipo: 'NO_SE' }), { ok: false, error: 'Objetivos no válidos' });
-  assert.deepEqual(validarOnboarding({ puntos: ['LOCAL'], objetivos: [] }), { ok: false, error: 'Dinos si tienes fecha de apertura' });
-  assert.deepEqual(validarOnboarding({ puntos: ['LOCAL'], objetivos: [], fechaTipo: 'APROXIMADA', mes: '2026-13' }), { ok: false, error: 'Elige el mes aproximado' });
+  assert.deepEqual(validarOnboarding({ puntos: ['LOCAL'], objetivos: [] }), { ok: false, error: 'Decinos si tenés fecha de apertura' });
+  assert.deepEqual(validarOnboarding({ puntos: ['LOCAL'], objetivos: [], fechaTipo: 'APROXIMADA', mes: '2026-13' }), { ok: false, error: 'Elegí el mes aproximado' });
 });
 
 test('un jsonb vacío o a medias no cuenta como onboarding hecho', () => {
@@ -40,7 +40,7 @@ const ctx = (p: Partial<ContextoRecomendaciones>): ContextoRecomendaciones => ({
 });
 const ids = (p: Partial<ContextoRecomendaciones>) => recomendar(ctx(p)).map(r => r.id);
 
-test('los imprescindibles (horario, cobro…) no salen aquí: los lleva «¿Lista para abrir?»', () => {
+test('los imprescindibles (horario, cobro…) no salen acá: los lleva «¿Lista para abrir?»', () => {
   const r = { completado: true as const, puntos: [], objetivos: ['TODO_PREPARADO' as const, 'LLENAR_HORARIOS' as const], fechaAproximada: false };
   assert.deepEqual(ids({ respuestas: r }), []);
 });

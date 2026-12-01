@@ -100,9 +100,9 @@ export default function PrimerosPasosPage() {
     <div data-tour="guia-vista" className="space-y-6 max-w-3xl">
       <PageHeader
         back={{ href: '/dashboard', label: 'Volver al inicio' }}
-        title="Aprende a llevar tu estudio con Centra"
+        title="Aprendé a llevar tu estudio con Centra"
         badge={<span className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">Centra Academy</span>}
-        description={`Empieza por ${esenciales.length} capítulos, unos ${minutosEsenciales} minutos: lo justo para recibir reservas. El resto está plegado abajo para cuando lo necesites.`}
+        description={`Empezá por ${esenciales.length} capítulos, unos ${minutosEsenciales} minutos: lo justo para recibir reservas. El resto está plegado abajo para cuando lo necesites.`}
       />
 
       {/* ── Lo primero: dónde estoy y qué hago ahora ──────────────────────── */}
@@ -116,7 +116,7 @@ export default function PrimerosPasosPage() {
               <>
                 <p className="text-[15px] font-semibold text-foreground">Tu estudio ya puede recibir reservas</p>
                 <p className="text-[13px] text-muted-foreground mt-1">
-                  Lo esencial está hecho. A partir de aquí, cada capítulo te quita trabajo de encima.
+                  Lo esencial está hecho. A partir de acá, cada capítulo te quita trabajo de encima.
                 </p>
                 {aviso && (
                   <Link
@@ -160,7 +160,7 @@ export default function PrimerosPasosPage() {
           >
             <BookOpen size={16} className="shrink-0" />
             <span className="flex-1 min-w-0">
-              <span className="block text-[13px] font-semibold">Sigue por: {siguiente.capitulo.titulo}</span>
+              <span className="block text-[13px] font-semibold">Seguí por: {siguiente.capitulo.titulo}</span>
               {progreso.siguientePaso && (
                 <span className="block text-[12px] opacity-80 truncate">{progreso.siguientePaso.label}</span>
               )}
@@ -194,7 +194,7 @@ export default function PrimerosPasosPage() {
           <Repeat size={18} className="shrink-0 text-brand-secondary" aria-hidden />
           <span className="min-w-0 flex-1">
             <span className="block text-[14px] font-semibold text-foreground">Cambiar a Centra</span>
-            <span className="block text-[12px] text-muted-foreground">¿Vienes de otro programa? Un recorrido de 11 pasos, desde sacar tus datos hasta activar Centra como el principal.</span>
+            <span className="block text-[12px] text-muted-foreground">¿Venís de otro programa? Un recorrido de 11 pasos, desde sacar tus datos hasta activar Centra como el principal.</span>
           </span>
           <ArrowRight size={14} className="shrink-0 text-muted-foreground" aria-hidden />
         </Link>

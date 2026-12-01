@@ -40,7 +40,7 @@ async function montar(page: Page, { marcar }: { marcar: number }) {
     const req = route.request();
     if (req.method() === 'GET') return json(route, { llamadas });
     marcadas.push(req.url());
-    if (marcar !== 200) return json(route, { error: 'No se ha podido marcar la llamada. Inténtalo otra vez.' }, marcar);
+    if (marcar !== 200) return json(route, { error: 'No se ha podido marcar la llamada. Intentalo otra vez.' }, marcar);
     llamadas = [{ ...PENDIENTE, estado: 'hecha', telefono: null, atendidaEn: '2026-10-07T12:00:00Z' }, HECHA];
     return json(route, { ok: true });
   });

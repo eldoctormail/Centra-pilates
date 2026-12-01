@@ -641,11 +641,11 @@ test('contarClasesDelDia: cuenta todo lo no cancelado, salvo la propia clase y l
 test('mensajeMaxPorDia dice el día y el tope', () => {
   assert.equal(
     mensajeMaxPorDia(1, 1, '2026-10-01T18:00:00+02:00'),
-    'Ya tienes una clase el jueves, 1 de octubre: en este estudio se reserva como mucho una al día.',
+    'Ya tenés una clase el jueves, 1 de octubre: en este estudio se reserva como mucho una al día.',
   );
   assert.equal(
     mensajeMaxPorDia(2, 2, '2026-10-01T18:00:00+02:00'),
-    'Ya tienes 2 clases el jueves, 1 de octubre: en este estudio se reservan como mucho 2 al día.',
+    'Ya tenés 2 clases el jueves, 1 de octubre: en este estudio se reservan como mucho 2 al día.',
   );
 });
 

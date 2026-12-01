@@ -49,7 +49,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   // otra vez a Enviar.
   if (campana.tipo === 'WHATSAPP' && !whatsappDelEstudio(await dbGetIntegracionConfig(sesion.studioId, 'WHATSAPP'))) {
     return NextResponse.json(
-      { error: 'Conecta tu WhatsApp Business en Configuración → Integraciones' },
+      { error: 'Conectá tu WhatsApp Business en Configuración → Integraciones' },
       { status: 503 },
     );
   }
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     Sentry.captureException(e instanceof Error ? e : new Error('campana enviar: encolado'), {
       level: 'error', tags: { area: 'marketing' }, extra: { campanaId, studioId: sesion.studioId },
     });
-    return NextResponse.json({ error: 'No se ha podido encolar el envío. Vuelve a intentarlo.' }, { status: 503 });
+    return NextResponse.json({ error: 'No se ha podido encolar el envío. Volvé a intentarlo.' }, { status: 503 });
   }
 
   return NextResponse.json({ ok: true });

@@ -5,7 +5,7 @@ import { tarjetasDelPortal } from './metadatos-portal.ts';
 
 const BASE = 'https://proyecto.supabase.co';
 const nuestra = (f: string) => `${BASE}/storage/v1/object/public/logos/${f}`;
-const DESC = 'Reserva tu clase en Estudio Prueba.';
+const DESC = 'Reservá tu clase en Estudio Prueba.';
 
 test('la tarjeta del enlace de la app es del ESTUDIO: título y sitio con su nombre', () => {
   const t = tarjetasDelPortal({ nombre: 'Estudio Prueba', portadaUrl: null, logoUrl: null }, DESC, BASE);

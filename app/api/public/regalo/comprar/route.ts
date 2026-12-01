@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
   const token = typeof body.captchaToken === 'string' ? body.captchaToken : undefined;
   const captcha = await verificarCaptcha(token, { ip: clientIp(req) });
   if (captcha !== 'ok') {
-    return NextResponse.json({ error: 'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo.' }, { status: 400 });
+    return NextResponse.json({ error: 'No hemos podido comprobar que no sos un robot. Volvé a intentarlo.' }, { status: 400 });
   }
 
   const base = process.env.NEXT_PUBLIC_APP_URL ?? (process.env.VERCEL_ENV ? null : 'http://localhost:3001');
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: sesion.url });
   } catch (err) {
     Sentry.captureException(err, { tags: { area: 'cobros', tipo: 'regalo-checkout' } });
-    return errorInterno('public/regalo/comprar:POST', err, 'No hemos podido abrir el pago. Inténtalo de nuevo en un rato.');
+    return errorInterno('public/regalo/comprar:POST', err, 'No hemos podido abrir el pago. Intentalo de nuevo en un rato.');
   }
 }
 
@@ -140,7 +140,7 @@ async function comprarConMercadoPago(req: NextRequest, admin: SupabaseClient, bo
   const token = typeof body.captchaToken === 'string' ? body.captchaToken : undefined;
   const captcha = await verificarCaptcha(token, { ip: clientIp(req) });
   if (captcha !== 'ok') {
-    return NextResponse.json({ error: 'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo.' }, { status: 400 });
+    return NextResponse.json({ error: 'No hemos podido comprobar que no sos un robot. Volvé a intentarlo.' }, { status: 400 });
   }
 
   const base = appUrl().replace(/\/+$/, '');
@@ -155,7 +155,7 @@ async function comprarConMercadoPago(req: NextRequest, admin: SupabaseClient, bo
     destinatario_nombre: d.destinatarioNombre, destinatario_email: d.destinatarioEmail, mensaje: d.mensaje || null,
     expira_en: expira.toISOString(),
   });
-  if (errAlta) return NextResponse.json({ error: 'No hemos podido abrir el pago. Inténtalo de nuevo en un rato.' }, { status: 503 });
+  if (errAlta) return NextResponse.json({ error: 'No hemos podido abrir el pago. Intentalo de nuevo en un rato.' }, { status: 503 });
 
   const pref = await crearPreferencia(config.accessToken, {
     items: [{ id: 'tarjeta-regalo', title: `Tarjeta regalo — ${estudio.nombre}`.slice(0, 250), quantity: 1, unit_price: importeUnidad, currency_id: MONEDA }],
@@ -175,7 +175,7 @@ async function comprarConMercadoPago(req: NextRequest, admin: SupabaseClient, bo
       level: 'error', tags: { area: 'cobros', pasarela: 'mercadopago', tipo: 'regalo' }, extra: { studioId: estudio.id, regaloId, status: pref.status, error: pref.error },
     });
     await admin.from('regalos_mercadopago').update({ estado: 'fallida', actualizado_en: new Date().toISOString() }).eq('id', regaloId).eq('estado', 'abierta');
-    return NextResponse.json({ error: 'No hemos podido abrir el pago. Inténtalo de nuevo en un rato.' }, { status: 502 });
+    return NextResponse.json({ error: 'No hemos podido abrir el pago. Intentalo de nuevo en un rato.' }, { status: 502 });
   }
   const url = config.accessToken.startsWith('TEST-') && pref.datos.sandbox_init_point ? pref.datos.sandbox_init_point : pref.datos.init_point;
   await admin.from('regalos_mercadopago').update({ preference_id: pref.datos.id, url_pago: url, actualizado_en: new Date().toISOString() }).eq('id', regaloId);

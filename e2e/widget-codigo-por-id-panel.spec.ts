@@ -86,8 +86,8 @@ async function montar(page: Page, opts: { piezas?: unknown[]; widgetBuilder?: Re
     const cuerpo = route.request().postDataJSON() as Record<string, unknown>;
     pedidos.push(cuerpo);
     const r = opts.respuesta ?? 'ok';
-    if (r === '409') return json(route, { error: 'Mientras lo tenías abierto, se aplicaron otros cambios a este widget. Recarga la página para ver lo que hay en tu web antes de aplicar.' }, 409);
-    if (r === '500') return json(route, { error: 'No se han podido aplicar los cambios. Vuelve a intentarlo.' }, 500);
+    if (r === '409') return json(route, { error: 'Mientras lo tenías abierto, se aplicaron otros cambios a este widget. Recargá la página para ver lo que hay en tu web antes de aplicar.' }, 409);
+    if (r === '500') return json(route, { error: 'No se han podido aplicar los cambios. Volvé a intentarlo.' }, 500);
     return json(route, { id: opts.nuevoId ?? ID, config: cuerpo.config, actualizadoEn: '2026-09-30T08:00:00.000+00:00' });
   });
 
@@ -97,7 +97,7 @@ async function montar(page: Page, opts: { piezas?: unknown[]; widgetBuilder?: Re
 }
 
 const snippet = (page: Page) => page.locator('pre');
-const paso = (page: Page, nombre: 'Qué y dónde' | 'Cómo se ve' | 'Ponlo en tu web') =>
+const paso = (page: Page, nombre: 'Qué y dónde' | 'Cómo se ve' | 'Ponelo en tu web') =>
   page.getByRole('navigation', { name: 'Pasos' }).getByRole('button', { name: nombre, exact: true }).click();
 const sinAplicar = (page: Page) => page.getByRole('region', { name: 'Cambios sin aplicar' });
 
@@ -121,7 +121,7 @@ test('pegado por id: cambiar qué clases salen NO pide pegarlo otra vez; «Aplic
   await soloMat(page);
   await expect(snippet(page)).toContainText(`/reservar/${SLUG}?embed=1&w=${ID}`);
   await expect(snippet(page)).not.toContainText('tipos=');
-  await expect(page.getByText(/Has cambiado algo que va en el código/)).toHaveCount(0);
+  await expect(page.getByText(/Cambiaste algo que va en el código/)).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Qué enseña' })).toContainText('Con «Aplicar en mi web»');
 
   await expect(sinAplicar(page)).toContainText('qué clases salen');
@@ -145,9 +145,9 @@ test('si el servidor dice que no (409), no dice «Aplicado» y los cambios sigue
 test('copiar con cambios sin aplicar copia el código por id y aplica; si aplicar falla, lo dice y el aviso se queda', async ({ page }) => {
   const { pedidos } = await montar(page, { piezas: PUBLICADA, widgetBuilder: { horario: { copiado: copiaPorId() } }, respuesta: '500' });
   await soloMat(page);
-  await paso(page, 'Ponlo en tu web');
+  await paso(page, 'Ponelo en tu web');
   // Ya lo tiene pegado con el código de ahora: copiar es para otra página, y también aplica.
-  await expect(page.getByRole('region', { name: 'Ya lo tienes en tu web' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Ya lo tenés en tu web' })).toBeVisible();
   await page.getByRole('button', { name: 'Copiar el código (para otra página)' }).click();
   await expect.poll(() => pedidos.length).toBeGreaterThan(0);
   const copiado = await page.evaluate(() => (window as unknown as { __copiado?: string }).__copiado);
@@ -156,12 +156,12 @@ test('copiar con cambios sin aplicar copia el código por id y aplica; si aplica
   await expect(sinAplicar(page)).toBeVisible();
 });
 
-test('la primera vez en «Ponlo en tu web» se crea lo publicado, y el código pasa a llevar el id', async ({ page }) => {
+test('la primera vez en «Ponelo en tu web» se crea lo publicado, y el código pasa a llevar el id', async ({ page }) => {
   const NUEVO = 'Zz9yX8wV7u';
   const { pedidos } = await montar(page, { piezas: [], nuevoId: NUEVO });
   // Sin nada copiado se entra por «Qué y dónde», con el código de siempre.
   await expect(snippet(page)).toContainText(`/reservar/${SLUG}?embed=1&tab=clases`);
-  await paso(page, 'Ponlo en tu web');
+  await paso(page, 'Ponelo en tu web');
   await expect.poll(() => pedidos.length).toBe(1);
   expect(pedidos[0]).toMatchObject({ widget: 'horario', esperado: null });
   await expect(snippet(page)).toContainText(`/reservar/${SLUG}?embed=1&w=${NUEVO}`);
@@ -172,12 +172,12 @@ test('la primera vez en «Ponlo en tu web» se crea lo publicado, y el código p
 
 test('con un código de ANTES pegado: lo dice, lleva a copiar el de ahora, y no promete «Aplicar»', async ({ page }) => {
   await montar(page, { piezas: PUBLICADA, widgetBuilder: { horario: { copiado: copiaAntigua() } } });
-  const fila = page.getByRole('region', { name: 'Lo que tienes en tu web' }).getByRole('listitem').filter({ hasText: 'Horario' });
-  await expect(fila).toContainText('Tu web tiene un código de antes: si cambias qué enseña, tendrás que pegarlo otra vez.');
+  const fila = page.getByRole('region', { name: 'Lo que tenés en tu web' }).getByRole('listitem').filter({ hasText: 'Horario' });
+  await expect(fila).toContainText('Tu web tiene un código de antes: si cambiás qué enseña, tendrás que pegarlo otra vez.');
   await fila.getByRole('button', { name: 'Copiar el código de ahora' }).click();
   // En «Ponlo en tu web», el mismo aviso junto al botón, y el código ya lleva el id.
   await expect(page.getByRole('button', { name: 'Copiar el código de ahora' })).toBeVisible();
-  await expect(page.getByText(/Cópialo aquí y pégalo en lugar del anterior una sola vez/)).toBeVisible();
+  await expect(page.getByText(/Copialo acá y pegalo en lugar del anterior una sola vez/)).toBeVisible();
   await expect(snippet(page)).toContainText(`w=${ID}`);
   // Mientras siga pegado el de antes, lo que enseña pide pegarlo otra vez: nada de «pulsa Aplicar».
   await paso(page, 'Qué y dónde');
@@ -188,9 +188,9 @@ test('con un código de ANTES pegado: lo dice, lleva a copiar el de ahora, y no 
 test('«Que siga el estilo de tus widgets» desde la portada HACE el cambio, no solo lleva a otro sitio', async ({ page }) => {
   const propia = { identidad: 'propia', marca: '#E11D48' };
   const { patches } = await montar(page, { piezas: PUBLICADA, widgetBuilder: { horario: { ...propia, copiado: copiaAntigua(propia) } } });
-  const fila = page.getByRole('region', { name: 'Lo que tienes en tu web' }).getByRole('listitem').filter({ hasText: 'Horario' });
+  const fila = page.getByRole('region', { name: 'Lo que tenés en tu web' }).getByRole('listitem').filter({ hasText: 'Horario' });
   await expect(fila).toContainText('Tiene su propio diseño');
   await fila.getByRole('button', { name: 'Que siga el estilo de tus widgets' }).click();
-  await expect(page.getByRole('region', { name: '¿Cómo quieres que se vea?' })).toBeVisible();
+  await expect(page.getByRole('region', { name: '¿Cómo querés que se vea?' })).toBeVisible();
   await expect.poll(() => patches.some(p => (p.widget_builder as { horario?: { identidad?: string } } | undefined)?.horario?.identidad === 'estudio'), { timeout: 10_000 }).toBe(true);
 });

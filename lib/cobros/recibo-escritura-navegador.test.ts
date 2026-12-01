@@ -63,7 +63,7 @@ test('la migración concede a authenticated exactamente las columnas de la lista
   }
 });
 
-test('la política de cancelar una cuota corre como su dueño: escribe columnas que el navegador ya no tiene', () => {
+test('la política de cancelar una cuota corre como su dueño: escribí columnas que el navegador ya no tiene', () => {
   const sql = migracion();
   assert.match(sql, /alter function public\.aplicar_politica_recibos_al_cancelar_cuota\(\) security definer;/);
   // Y verifica el resultado: DEFINER con `search_path` fijo y sin EXECUTE para anon/authenticated.
@@ -166,5 +166,5 @@ test('los mapeadores del navegador están atados a las listas por tipo, y ningú
     }
   };
   for (const d of ['app', 'components', 'lib']) recorrer(d);
-  assert.deepEqual(infractores, [], 'estos ficheros escriben recibos con el cliente del navegador, que ya no tiene esas columnas');
+  assert.deepEqual(infractores, [], 'estos archivos escriben recibos con el cliente del navegador, que ya no tiene esas columnas');
 });

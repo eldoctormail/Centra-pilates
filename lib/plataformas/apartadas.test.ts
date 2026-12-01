@@ -13,7 +13,7 @@ test('hasta cuándo, en hora del estudio: el mismo día solo la hora; otro día,
   assert.equal(hastaCuandoApartadas('2026-10-07T23:30:00Z', ahora), 'hasta el 8 de octubre a las 01:30');
 });
 
-test('las plataformas que apartan son las mismas en SQL y aquí', () => {
+test('las plataformas que apartan son las mismas en SQL y acá', () => {
   const dir = join(import.meta.dirname, '..', '..', 'supabase', 'migrations');
   const ultima = readdirSync(dir).filter(n => n.endsWith('.sql')).sort()
     .map(n => readFileSync(join(dir, n), 'utf8'))

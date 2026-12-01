@@ -53,7 +53,7 @@ test('R1: ausencia anomala moderada, socia 3x/semana, 18 dias sin venir → RECU
   assert.equal(c.riesgo, 'PERDIDA');
 });
 
-test('un contacto apuntado a mano hace 3 días cuenta como contacto: R1 no vuelve a pedir que se le escriba', () => {
+test('un contacto anotado a mano hace 3 días cuenta como contacto: R1 no vuelve a pedir que se le escriba', () => {
   const socios = [socio({ id: 'a' })];
   const reservas = asistenciasHabituales('a', 2, 24, 18);
   const snap = snapshot({ socios, reservas, contactosManuales: [{ socioId: 'a', en: diasAntes(3), resultado: 'SE_LO_PIENSA' }] });
@@ -63,7 +63,7 @@ test('un contacto apuntado a mano hace 3 días cuenta como contacto: R1 no vuelv
   assert.equal(retencion.detectar(ajeno, memoriaVacia(), NOW).length, 1);
 });
 
-test('si su último contacto apuntado dice que no quiere seguir, ninguna regla de retención insiste; si después cambió de idea, sí', () => {
+test('si su último contacto anotado dice que no quiere seguir, ninguna regla de retención insiste; si después cambió de idea, sí', () => {
   const socios = [socio({ id: 'a' })];
   // R2 (ausencia crítica) no mira los 14 días de R1: aquí lo que la calla es el «no quiere seguir».
   const reservas = asistenciasHabituales('a', 2, 24, 40);

@@ -26,7 +26,7 @@ const EXCLUIDOS = ['components/ayuda/articulos', 'components/landing'];
 
 // «Configuración → …» seguido del nombre de una pestaña de antes (15-sep:
 // Configuración se reorganizó por preguntas). Acepta →, > y &gt;.
-const PESTANAS_DE_ANTES = /Configuración\s*(?:→|>|&gt;|›)\s*(?:Estudio|Clases y salas|Clases|Salas|Citas|API|Emails|Logros y motivación|Descubre y tablón|Campos de cliente|Cuestionario de salud|Copias de seguridad|Perfil|Mi perfil|Cobros e Integraciones)\b/;
+const PESTANAS_DE_ANTES = /Configuración\s*(?:→|>|&gt;|›)\s*(?:Estudio|Clases y salas|Clases|Salas|Citas|API|Emails|Logros y motivación|Descubrí y tablón|Campos de cliente|Cuestionario de salud|Copias de seguridad|Perfil|Mi perfil|Cobros e Integraciones)\b/;
 
 const LUGARES_RETIRADOS: { patron: RegExp; ahora: string }[] = [
   { patron: /Configuración → Planes/, ahora: 'Paquetes (/productos)' },
@@ -92,7 +92,7 @@ function esComentario(linea: string): boolean {
 
 test('ningún texto del panel manda a un lugar que ya no existe', () => {
   const ficheros = [...DIRECTORIOS.flatMap(ficherosDe), ...FICHEROS];
-  assert.ok(ficheros.length > 100, 'la guardia no encuentra los ficheros del panel');
+  assert.ok(ficheros.length > 100, 'la guardia no encuentra los archivos del panel');
   const hallazgos: string[] = [];
   for (const f of ficheros) {
     const lineas = readFileSync(join(RAIZ, f), 'utf8').split('\n');

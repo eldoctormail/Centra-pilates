@@ -55,7 +55,7 @@ export function PreguntaTuWeb({ web, sitioWeb, onContestar, onCancelar }: {
   return (
     <Tarjeta
       titulo="¿Con qué está hecha tu web?"
-      subtitulo="Solo te lo preguntamos una vez. Con eso te decimos cómo ponerlo en tu web y te damos sus pasos. Si te la lleva otra persona, se lo mandas desde aquí."
+      subtitulo="Solo te lo preguntamos una vez. Con eso te decimos cómo ponerlo en tu web y te damos sus pasos. Si te la lleva otra persona, se lo mandás desde acá."
     >
       <GrupoOpciones
         etiqueta="Con qué está hecha tu web"
@@ -67,7 +67,7 @@ export function PreguntaTuWeb({ web, sitioWeb, onContestar, onCancelar }: {
       {plataforma !== 'sinweb' && (
         <div>
           <label htmlFor={idDireccion} className="text-[13px] font-medium text-foreground">
-            ¿Cuál es su dirección? <span className="font-normal text-muted-foreground">(si quieres)</span>
+            ¿Cuál es su dirección? <span className="font-normal text-muted-foreground">(si querés)</span>
           </label>
           <input
             id={idDireccion}

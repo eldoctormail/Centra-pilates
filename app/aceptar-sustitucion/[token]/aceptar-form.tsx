@@ -49,13 +49,13 @@ export function AceptarForm({
     const conf = {
       aceptada: { icono: PartyPopper, tono: 'exito' as const, titulo: '¡Confirmado!', texto: `Gracias, ${instructorNombre}. Ya estás asignada a ${claseNombre}. ${estudioNombre} lo sabe.` },
       rechazada: { icono: ThumbsUp, tono: 'neutro' as const, titulo: 'Entendido', texto: 'Buscaremos a otra persona. ¡Gracias por responder tan rápido!' },
-      ya_cubierta: { icono: CheckCircle2, tono: 'neutro' as const, titulo: 'Ya está cubierta', texto: 'Otra persona la cogió antes. ¡Gracias igualmente!' },
-      conflicto_horario: { icono: CalendarX, tono: 'neutro' as const, titulo: 'No puede ser', texto: 'Parece que ya tienes otra clase asignada justo en ese horario, así que no podemos confirmarte esta. Avisamos al estudio para que lo resuelva.' },
+      ya_cubierta: { icono: CheckCircle2, tono: 'neutro' as const, titulo: 'Ya está cubierta', texto: 'Otra persona la tomó antes. ¡Gracias igualmente!' },
+      conflicto_horario: { icono: CalendarX, tono: 'neutro' as const, titulo: 'No puede ser', texto: 'Parece que ya tenés otra clase asignada justo en ese horario, así que no podemos confirmarte esta. Avisamos al estudio para que lo resuelva.' },
       // Reabrir/reenviar la petición tras haber contestado ya (dos pestañas,
       // doble tap): el servidor manda la última respuesta REAL, no lo que
       // este formulario cree que acaba de pasar.
-      ya_rechazaste: { icono: ThumbsUp, tono: 'neutro' as const, titulo: 'Ya nos contestaste', texto: 'Nos dijiste que esta no podías cubrirla. Estamos buscando a otra persona — no tienes que hacer nada más.' },
-      ya_aceptaste: { icono: PartyPopper, tono: 'exito' as const, titulo: 'Esta clase ya es tuya', texto: 'Confirmaste que la cubres. La tienes en tu calendario.' },
+      ya_rechazaste: { icono: ThumbsUp, tono: 'neutro' as const, titulo: 'Ya nos contestaste', texto: 'Nos dijiste que esta no podías cubrirla. Estamos buscando a otra persona — no tenés que hacer nada más.' },
+      ya_aceptaste: { icono: PartyPopper, tono: 'exito' as const, titulo: 'Esta clase ya es tuya', texto: 'Confirmaste que la cubrís. La tenés en tu calendario.' },
     }[estado];
     return (
       <main className="min-h-dvh flex items-center justify-center bg-slate-50 p-6">
@@ -72,7 +72,7 @@ export function AceptarForm({
     <main className="min-h-dvh flex items-center justify-center bg-slate-50 p-6">
       <div className="max-w-sm w-full rounded-2xl bg-white p-7 shadow-sm">
         <p className="text-[15px] text-slate-500">Hola {instructorNombre},</p>
-        <h1 className="text-xl font-bold text-slate-900 mt-1 leading-snug">¿Puedes cubrir esta clase?</h1>
+        <h1 className="text-xl font-bold text-slate-900 mt-1 leading-snug">¿Podés cubrir esta clase?</h1>
         <div className="mt-4 rounded-xl bg-slate-50 border border-slate-100 p-4">
           <p className="text-[17px] font-bold text-slate-900">{claseNombre}</p>
           <p className="text-[15px] text-slate-500 mt-0.5">{cuando}</p>
@@ -90,7 +90,7 @@ export function AceptarForm({
         >
           No puedo esta vez
         </button>
-        {estado === 'error' && <p className="mt-3 text-center text-sm text-destructive">No se pudo enviar. Inténtalo otra vez.</p>}
+        {estado === 'error' && <p className="mt-3 text-center text-sm text-destructive">No se pudo enviar. Intentalo otra vez.</p>}
       </div>
       <p className="mt-6 text-center text-[11px] text-slate-300">Centra</p>
     </main>

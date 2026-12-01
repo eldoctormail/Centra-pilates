@@ -188,7 +188,7 @@ test('nombre y apellido ocupa el ancho completo en una pantalla estrecha', async
   expect(anchoNombre).toBeGreaterThan(anchoEmail * 1.8);
 });
 
-test('⚠️ rellenar el formulario no desplaza el encabezado ni añade salto de layout', async ({ page }) => {
+test('⚠️ rellenar el formulario no desplaza el encabezado ni agrega salto de layout', async ({ page }) => {
   // El defecto original se veía comparando dos capturas del mismo flujo a
   // 390px: el paso «datos» ocupaba casi toda la pantalla y el de «pago» era
   // una caja baja pegada al borde inferior, con media pantalla muerta

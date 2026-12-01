@@ -60,7 +60,7 @@ async function montar(page: Page, { conocida = false } = {}): Promise<Contadores
     c.intentos.push(token);
     return token === CODIGO_BUENO
       ? r.fulfill(json({ ok: true, session: { access_token: tokenDeSesion('auth-ana'), refresh_token: 'e2e-refresh' } }))
-      : r.fulfill(json({ error: 'El código no es correcto o ha caducado. Comprueba el código o solicita uno nuevo.', errorCode: 'INVALIDO', intentosRestantes: 4 }, 400));
+      : r.fulfill(json({ error: 'El código no es correcto o ha caducado. Comprobá el código o solicitá uno nuevo.', errorCode: 'INVALIDO', intentosRestantes: 4 }, 400));
   });
   return c;
 }
@@ -87,10 +87,10 @@ test.describe('Entrar en el estudio con el código del correo', () => {
 
   test('código mal: lo dice con los intentos que quedan; con el bueno, el cliente conocido entra sin más', async ({ page }) => {
     const c = await montar(page, { conocida: true });
-    await expect(page.getByRole('heading', { name: 'Mira tu correo' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Mirá tu correo' })).toHaveCount(0);
     const primera = await pedirCodigo(page);
 
-    await expect(page.getByRole('heading', { name: 'Mira tu correo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mirá tu correo' })).toBeVisible();
     // El correo, tapado por delante y con el dominio entero, y la caducidad.
     await expect(page.getByText(/a•••@example\.com/)).toBeVisible();
     await expect(page.getByText(/Caduca en 10 minutos/)).toBeVisible();
@@ -155,7 +155,7 @@ test.describe('Entrar en el estudio con el código del correo', () => {
     await page.goto(`${base}/acceso/login`, { waitUntil: 'domcontentloaded' });
     await expect(async () => {
       await page.getByRole('button', { name: 'Usar mi contraseña' }).click();
-      await expect(page.getByRole('heading', { name: 'Entra con tu contraseña' })).toBeVisible({ timeout: 3_000 });
+      await expect(page.getByRole('heading', { name: 'Entrá con tu contraseña' })).toBeVisible({ timeout: 3_000 });
     }).toPass({ timeout: 90_000 });
     await page.getByLabel('Email').fill('ana@example.com');
     await page.getByLabel('Contraseña').fill('unaClaveLarga1');

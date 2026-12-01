@@ -58,7 +58,7 @@ export function HojaGuardarTarjeta({
       if (r.tipo === 'cancelado') return;
       if (r.tipo === 'guardada') { setF({ fase: 'guardada', tarjeta: r.tarjeta }); onGuardada(); return; }
       if (r.tipo === 'sesion' || r.tipo === 'dos-pasos') {
-        setF({ fase: 'error', mensaje: 'Tu sesión ha caducado. Vuelve a entrar para ver tu tarjeta.', sesionCaducada: true });
+        setF({ fase: 'error', mensaje: 'Tu sesión ha caducado. Volvé a entrar para ver tu tarjeta.', sesionCaducada: true });
         return;
       }
       setF({ fase: 'tarda' });
@@ -84,7 +84,7 @@ export function HojaGuardarTarjeta({
     return () => { viva.current = false; };
   }, [preparar, comprobar, sesionDeVuelta]);
 
-  const titulo = cambiar ? 'Cambiar tarjeta' : 'Añadir tarjeta';
+  const titulo = cambiar ? 'Cambiar tarjeta' : 'Agregar tarjeta';
   // Mientras se prepara o se comprueba no se cierra: no hay nada que deshacer y se perdería el desenlace.
   const bloqueada = f.fase === 'preparando' || f.fase === 'comprobando';
 
@@ -130,7 +130,7 @@ export function HojaGuardarTarjeta({
           <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '12px 0 4px' }}>
             <span aria-hidden style={{ display: 'inline-block', width: 22, height: 22, borderRadius: 'var(--radius-round)', border: '2px solid var(--border-strong)', borderTopColor: 'var(--accent)', animation: 'apSpin .7s linear infinite' }} />
             <h3 className="t-title" style={{ marginTop: 12 }}>Comprobando tu tarjeta…</h3>
-            <p className="t-meta" style={{ marginTop: 6 }}>Tarda unos segundos; no tienes que hacer nada.</p>
+            <p className="t-meta" style={{ marginTop: 6 }}>Tarda unos segundos; no tenés que hacer nada.</p>
           </div>
         )}
 
@@ -149,7 +149,7 @@ export function HojaGuardarTarjeta({
           <div role="status">
             <h3 className="t-title">Todavía no la vemos guardada</h3>
             <p className="t-meta" style={{ marginTop: 6, lineHeight: 1.55 }}>
-              Si terminaste el formulario, aparecerá aquí en unos minutos; si no aparece, vuelve a intentarlo. No se te ha
+              Si terminaste el formulario, aparecerá acá en unos minutos; si no aparece, volvé a intentarlo. No se te ha
               cobrado nada.
             </p>
             <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>

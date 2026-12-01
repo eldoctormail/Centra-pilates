@@ -34,7 +34,7 @@ test('las versiones van de la más reciente a la más antigua y 0.10 va antes qu
   assert.deepEqual(orden.map(x => x.version), ['0.11', '0.10', '0.9', '0.8']);
 });
 
-test('el punto de novedades: solo si hay una versión que no has abierto', () => {
+test('el punto de novedades: solo si hay una versión que no abriste', () => {
   assert.equal(hayNovedadSinVer(null, null), false, 'sin versiones no hay nada que avisar');
   assert.equal(hayNovedadSinVer(undefined, '0.9'), false);
   assert.equal(hayNovedadSinVer('0.10', null), true, 'sin haber visto ninguna');

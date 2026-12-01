@@ -60,7 +60,7 @@ test('⚠️ I-1 · «Eliminar clase» no devuelve bono a los lugares fijos, ni 
   const liberar = cuerpo.indexOf("cancelarReservasDeSesiones([id], 'deleteSesion', 'eliminar_clase')");
   const borrar = cuerpo.indexOf('dbDeleteSesion(id)');
   assert.ok(liberar > 0, 'deleteSesion ya no cancela y libera las reservas por el servidor');
-  assert.ok(borrar > 0, 'deleteSesion ya no borra la clase: revisa este guardián');
+  assert.ok(borrar > 0, 'deleteSesion ya no borra la clase: revisá este guardián');
   assert.ok(liberar < borrar,
     'liberar va ANTES de borrar: el DELETE se lleva las reservas por cascada y con ellas lo que había que devolver');
   // Si liberar falla NO se borra.
@@ -75,7 +75,7 @@ test('⚠️ I-1 · «Eliminar clase» no devuelve bono a los lugares fijos, ni 
   assert.match(ruta, /!esReservaPlazaFija\(r\.id as string\)/, '/api/reservas/devolver-bonos dejó de excluir las plazas fijas');
 });
 
-test('⚠️ I-2 · el panel no deja apuntar a nadie a una clase cancelada', () => {
+test('⚠️ I-2 · el panel no deja anotar a nadie a una clase cancelada', () => {
   const cuerpo = cuerpoDe('addReserva');
 
   assert.match(cuerpo, /sesion\?\.cancelada/,
@@ -89,7 +89,7 @@ test('⚠️ I-2 · el panel no deja apuntar a nadie a una clase cancelada', () 
   // optimista.
   const posGuard = cuerpo.indexOf('sesion?.cancelada');
   const posPeticion = cuerpo.indexOf("'/api/reservas/crear'");
-  assert.notEqual(posPeticion, -1, 'addReserva ya no reserva por /api/reservas/crear: revisa este guardián');
+  assert.notEqual(posPeticion, -1, 'addReserva ya no reserva por /api/reservas/crear: revisá este guardián');
   assert.ok(posGuard < posPeticion,
     'el guard de clase cancelada tiene que ir ANTES de pedir la reserva, no después');
   // Y el panel no vuelve a llamar a la RPC directo desde el navegador: por ahí

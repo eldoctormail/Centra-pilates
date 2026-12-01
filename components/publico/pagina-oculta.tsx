@@ -69,7 +69,7 @@ export function PaginaOculta({
         {pideClave && (
           <form onSubmit={entrar} className="space-y-2.5 text-left">
             <label className="block space-y-1">
-              <span className="text-[13px] font-medium text-foreground">¿Tienes la clave?</span>
+              <span className="text-[13px] font-medium text-foreground">¿Tenés la clave?</span>
               <input
                 type="password"
                 value={clave}
