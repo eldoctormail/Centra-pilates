@@ -15,6 +15,7 @@
 // (el mismo contenedor con otro .env), se reemplazan las viejas por las nuevas.
 import fs from 'node:fs';
 import path from 'node:path';
+import { reemplazarEnArchivo } from './reemplazo-rsc.mjs';
 
 const RAIZ = process.cwd();
 const ANOTADAS = path.join(RAIZ, '.next', 'urls-aplicadas.json');
@@ -95,20 +96,6 @@ function* archivos(dir) {
   }
 }
 
-function reemplazar(buf, a, b) {
-  let i = buf.indexOf(a);
-  if (i === -1) return null;
-  const partes = [];
-  let desde = 0;
-  while (i !== -1) {
-    partes.push(buf.subarray(desde, i), b);
-    desde = i + a.length;
-    i = buf.indexOf(a, desde);
-  }
-  partes.push(buf.subarray(desde));
-  return Buffer.concat(partes);
-}
-
 function main() {
   const nuevas = {};
   for (const clave of Object.keys(RELLENO)) {
@@ -150,15 +137,9 @@ function main() {
   let tocados = 0;
   for (const carpeta of CARPETAS) {
     for (const ruta of archivos(carpeta)) {
-      let buf = fs.readFileSync(ruta);
-      let cambio = false;
-      for (const [a, b] of lista) {
-        const r = reemplazar(buf, a, b);
-        if (r) {
-          buf = r;
-          cambio = true;
-        }
-      }
+      // Los .rsc y el flight de los .html llevan el largo de algunos textos:
+      // reemplazo-rsc.mjs lo corrige al cambiar la dirección.
+      const { buf, cambio } = reemplazarEnArchivo(ruta, fs.readFileSync(ruta), lista);
       if (cambio) {
         fs.writeFileSync(ruta, buf);
         tocados++;
