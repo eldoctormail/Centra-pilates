@@ -47,7 +47,7 @@ const PANEL_ANTIGUO = 'app/(dashboard)/configuracion/apariencia/panel/page.tsx';
 test('Apariencia monta el editor guiado, y no un cartel', () => {
   const src = leerCodigo(APARIENCIA);
   assert.match(src, /<EditorAparienciaApp/);
-  assert.ok(!/mantenimiento/i.test(src), 'El mantenimiento terminó el 22-sep: un cartel viejo aquí manda a la propietaria a ninguna parte.');
+  assert.ok(!/mantenimiento/i.test(src), 'El mantenimiento terminó el 22-sep: un cartel viejo acá manda a la propietaria a ninguna parte.');
 });
 
 test('la ruta del editor de antes lleva a la pantalla nueva', () => {
@@ -91,7 +91,7 @@ test('«Tu panel» y «Apariencia de tu app» traen las cinco cosas, y la ruta d
   // parecidas es como acaban divergiendo (el ojo a un lado en una y al otro
   // en la otra) y ninguna parece del mismo producto.
   assert.ok(!/DndContext/.test(src),
-    'La lista ordenable es compartida: aquí no puede haber otra.');
+    'La lista ordenable es compartida: acá no puede haber otra.');
 });
 
 // ⚠️ El fallo que costó una migración de ida y vuelta.
@@ -140,7 +140,7 @@ test('publicar repinta el panel sin recargar', () => {
   // `PanelThemeProvider` ya escucha este evento. No dispararlo fue exactamente
   // por qué la primera versión «no hacía nada» al guardar un color.
   assert.match(src, /dispatchEvent\(new CustomEvent\('tentare-theme-changed'\)\)/);
-  assert.ok(!/Recarga para verlo/.test(src),
+  assert.ok(!/Recargá para verlo/.test(src),
     'Pedir una recarga era tapar el fallo, no arreglarlo.');
 });
 

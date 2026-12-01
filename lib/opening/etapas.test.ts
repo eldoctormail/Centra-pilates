@@ -15,8 +15,8 @@ test('cupo como texto del formulario se convierte; cerrar se respeta', () => {
 });
 
 test('rechaza lo que no tiene sentido con un motivo legible', () => {
-  assert.deepEqual(validarEtapa({ ...base, etapa: 'NORMAL' }), { ok: false, error: 'Elige el tipo de etapa' });
-  assert.deepEqual(validarEtapa({ ...base, planId: '' }), { ok: false, error: 'Elige el plan que se vende en esta etapa' });
+  assert.deepEqual(validarEtapa({ ...base, etapa: 'NORMAL' }), { ok: false, error: 'Elegí el tipo de etapa' });
+  assert.deepEqual(validarEtapa({ ...base, planId: '' }), { ok: false, error: 'Elegí el plan que se vende en esta etapa' });
   assert.deepEqual(validarEtapa({ ...base, hasta: '2026-09-30' }), { ok: false, error: 'La fecha de fin no puede ser anterior a la de inicio' });
   assert.deepEqual(validarEtapa({ ...base, hasta: '2026-02-31' }), { ok: false, error: 'Fechas no válidas' });
   assert.deepEqual(validarEtapa({ ...base, limitePlazas: 0 }), { ok: false, error: 'El cupo debe ser un número entero mayor que 0' });

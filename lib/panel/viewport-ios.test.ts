@@ -19,7 +19,7 @@ test('ni Android (ahí maximum-scale sí quita el pellizco) ni un Mac de verdad'
   assert.equal(esIOS('', 0), false);
 });
 
-test('añade maximum-scale=1 sin tocar el resto ni duplicarlo', () => {
+test('agrega maximum-scale=1 sin tocar el resto ni duplicarlo', () => {
   assert.equal(conTopeDeEscala('width=device-width, initial-scale=1'), 'width=device-width, initial-scale=1, maximum-scale=1');
   assert.equal(conTopeDeEscala('width=device-width, initial-scale=1, maximum-scale=1'), 'width=device-width, initial-scale=1, maximum-scale=1');
   assert.equal(conTopeDeEscala('width=device-width,maximum-scale=5,viewport-fit=cover'), 'width=device-width, viewport-fit=cover, maximum-scale=1');

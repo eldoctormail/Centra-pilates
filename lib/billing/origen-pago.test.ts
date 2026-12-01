@@ -33,7 +33,7 @@ test('sin planId no se compone un `&plan=` vacío que la pantalla tendría que d
   assert.equal(r.successUrl, 'https://x.app/portal/estudio/bonos?compra=ok');
 });
 
-test('el planId va escapado: es un id de la BD, pero nadie compone URLs a pelo aquí', () => {
+test('el planId va escapado: es un id de la BD, pero nadie compone URLs a pelo acá', () => {
   const r = urlsDeRetorno({
     origen: 'portal', appUrl: 'https://x.app', slug: 'estudio', esCompraDePlan: true, planId: 'a b&c',
   });

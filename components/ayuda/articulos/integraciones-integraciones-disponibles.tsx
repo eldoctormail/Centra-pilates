@@ -29,15 +29,15 @@ const GRUPOS: { seccion: string; tarjetas: (readonly [string, string])[] }[] = [
     seccion: 'Integraciones',
     tarjetas: [
       ES
-        ? ['Cobro con tarjeta (Stripe)', 'Cobra bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.']
+        ? ['Cobro con tarjeta (Stripe)', 'Cobrá bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.']
         : ['Mercado Pago', 'Tus clientes pagan online y el dinero entra en tu cuenta. Se conecta en Apps e integraciones.'],
       ['WhatsApp', ES ? 'Recordatorios y avisos desde tu número de WhatsApp Business.' : 'Escribile a tus alumnas desde tu WhatsApp con el mensaje ya escrito, o conectá WhatsApp Business para que los recordatorios salgan solos.'],
-      ['Google Calendar', 'Copia las clases de las próximas 4 semanas a tu calendario al pulsar «Sincronizar ahora»; no se actualiza solo.'],
-      ['Zoom', 'Crea una reunión de Zoom para cada clase de los tipos marcados como online.'],
-      ['Kisi', 'Abre la puerta de tu estudio sola con cada check-in de tus clientes.'],
-      ['Klaviyo', 'Lleva a Klaviyo los clientes que aceptaron recibir marketing, cada vez que pulsas «Sincronizar ahora».'],
-      ['Mailchimp', 'Lleva a tu audiencia de Mailchimp los clientes que aceptaron recibir marketing, al pulsar «Sincronizar ahora».'],
-      ['Zapier', 'Conecta Centra con miles de apps. La conexión se autoriza desde Zapier, no desde aquí.'],
+      ['Google Calendar', 'Copiá las clases de las próximas 4 semanas a tu calendario al tocar «Sincronizar ahora»; no se actualiza solo.'],
+      ['Zoom', 'Creá una reunión de Zoom para cada clase de los tipos marcados como online.'],
+      ['Kisi', 'Abrí la puerta de tu estudio sola con cada check-in de tus clientes.'],
+      ['Klaviyo', 'Lleva a Klaviyo los clientes que aceptaron recibir marketing, cada vez que tocás «Sincronizar ahora».'],
+      ['Mailchimp', 'Lleva a tu audiencia de Mailchimp los clientes que aceptaron recibir marketing, al tocar «Sincronizar ahora».'],
+      ['Zapier', 'Conectá Centra con miles de apps. La conexión se autoriza desde Zapier, no desde acá.'],
     ],
   },
 ];
@@ -46,7 +46,7 @@ export default function Contenido() {
   return (
     <>
       <p>
-        Puedes conectar Centra con las herramientas que ya usas — cada una con un botón, sin tocar código. Cada
+        Podés conectar Centra con las herramientas que ya usás — cada una con un botón, sin tocar código. Cada
         integración está en Configuración &gt; Integraciones ({ES ? 'el cobro con tarjeta' : 'Mercado Pago'}, WhatsApp, calendario, marketing, plataformas y tu API);
         solo el nombre y la respuesta de tus correos están en Cómo me comunico.
       </p>

@@ -74,7 +74,7 @@ test('se abre al tocarla, solo para esa pantalla: al cambiar de pantalla vuelve 
   await expect(tarjeta(page)).toBeVisible();
   await expect(tarjeta(page).getByRole('heading', { name: 'Primeros pasos' })).toBeVisible();
   // Una tarea de la propia lista lleva a otra pantalla (sin recargar): la lista no la sigue.
-  await tarjeta(page).getByRole('link', { name: /Programa tus clases/ }).click();
+  await tarjeta(page).getByRole('link', { name: /Programá tus clases/ }).click();
   await expect(page).toHaveURL(/\/calendario/, { timeout: 60_000 });
   await expect(pildora(page)).toBeVisible({ timeout: 60_000 });
   await expect(tarjeta(page)).toHaveCount(0);
@@ -96,7 +96,7 @@ test('en la home no sale la flotante: allí está la tarjeta entera', async ({ p
   await expect(page.locator('[data-primeros-pasos-pildora]')).toHaveCount(0);
 });
 
-test('en el móvil: la píldora está en la cabecera, la lista cabe en la pantalla y no desborda', async ({ page }) => {
+test('en el celular: la píldora está en la cabecera, la lista cabe en la pantalla y no desborda', async ({ page }) => {
   await abrir(page, 'clientas', 375, 812);
   await expect(pildora(page)).toBeVisible({ timeout: 300_000 });
   await pildora(page).click();

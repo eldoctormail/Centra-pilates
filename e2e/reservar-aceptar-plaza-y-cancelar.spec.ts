@@ -99,15 +99,15 @@ test('un lugar ofrecido se acepta desde «Mis reservas»; si el servidor dice qu
   await abrirMisReservas(page);
 
   const tarjeta = page.getByRole('article').filter({ hasText: 'Hoy · 18:00' });
-  await expect(tarjeta.getByText('Lugar para ti', { exact: true })).toBeVisible();
-  await expect(tarjeta).toContainText('¡Se ha liberado un lugar! Tienes hasta las 08:30 para aceptarlo.');
+  await expect(tarjeta.getByText('Lugar para vos', { exact: true })).toBeVisible();
+  await expect(tarjeta).toContainText('¡Se ha liberado un lugar! Tenés hasta las 08:30 para aceptarlo.');
   const aceptar = tarjeta.getByRole('button', { name: 'Aceptar lugar' });
 
   await aceptar.click();
   await expect(tarjeta.getByRole('alert')).toBeVisible();
   expect(intentos).toBeGreaterThan(0);
   // Nada de optimismo: sigue sin ser suya, y el botón vuelve a poder pulsarse.
-  await expect(tarjeta.getByText('Lugar para ti', { exact: true })).toBeVisible();
+  await expect(tarjeta.getByText('Lugar para vos', { exact: true })).toBeVisible();
   await expect(aceptar).toBeEnabled();
 
   responder = { status: 200, cuerpo: { ok: true } };
@@ -123,7 +123,7 @@ test('sin ventana de cancelación, la confirmación no promete «gratis hasta 0h
   await abrirMisReservas(page);
   const tarjeta = page.getByRole('article').filter({ hasText: 'Hoy · 10:00' });
   await tarjeta.getByRole('button', { name: 'Cancelar reserva' }).click();
-  await expect(tarjeta).toContainText('¿Quieres cancelar esta reserva?');
+  await expect(tarjeta).toContainText('¿Querés cancelar esta reserva?');
   await expect(tarjeta).not.toContainText('0h');
   await tarjeta.getByRole('button', { name: 'No, mantener' }).click();
   await page.waitForTimeout(300);

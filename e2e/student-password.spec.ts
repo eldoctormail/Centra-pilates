@@ -49,7 +49,7 @@ test.describe('Student PWA · cambiar la contraseña', () => {
     await abrir(page);
     await expect(page.getByLabel('Contraseña actual')).toBeVisible();
     await expect(page.getByLabel('Nueva contraseña')).toBeVisible();
-    await expect(page.getByLabel('Repite la nueva')).toBeVisible();
+    await expect(page.getByLabel('Repetí la nueva')).toBeVisible();
   });
 
   test('una nueva corta se corta ANTES de salir, con el mínimo real', async ({ page }) => {
@@ -61,9 +61,9 @@ test.describe('Student PWA · cambiar la contraseña', () => {
     await abrir(page);
     await page.getByLabel('Contraseña actual').fill('laVieja123');
     await page.getByLabel('Nueva contraseña').fill('1234567');
-    await page.getByLabel('Repite la nueva').fill('1234567');
+    await page.getByLabel('Repetí la nueva').fill('1234567');
     await page.getByRole('button', { name: 'Cambiar la contraseña' }).click();
-    await expect(page.getByText('Usa al menos 8 caracteres.')).toBeVisible();
+    await expect(page.getByText('Usá al menos 8 caracteres.')).toBeVisible();
     expect(intentos).toBe(0);
   });
 
@@ -72,7 +72,7 @@ test.describe('Student PWA · cambiar la contraseña', () => {
     await abrir(page);
     await page.getByLabel('Contraseña actual').fill('laVieja123');
     await page.getByLabel('Nueva contraseña').fill('unaBuena123');
-    await page.getByLabel('Repite la nueva').fill('otraCosa456');
+    await page.getByLabel('Repetí la nueva').fill('otraCosa456');
     await page.getByRole('button', { name: 'Cambiar la contraseña' }).click();
     await expect(page.getByText('Las dos no coinciden.')).toBeVisible();
   });
@@ -83,7 +83,7 @@ test.describe('Student PWA · cambiar la contraseña', () => {
     await abrir(page);
     await page.getByLabel('Contraseña actual').fill('meLaInvento');
     await page.getByLabel('Nueva contraseña').fill('unaBuena123');
-    await page.getByLabel('Repite la nueva').fill('unaBuena123');
+    await page.getByLabel('Repetí la nueva').fill('unaBuena123');
     await page.getByRole('button', { name: 'Cambiar la contraseña' }).click();
     await expect(page.getByText('La contraseña actual no es correcta.')).toBeVisible({ timeout: 30_000 });
   });

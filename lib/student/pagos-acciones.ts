@@ -37,7 +37,7 @@ async function urlMercadoPago(studioId: string, reciboId: string): Promise<Resul
     }
     return { ok: true, url: cuerpo.url };
   } catch {
-    return { ok: false, error: 'No hemos podido conectar. Comprueba tu conexión: no se te ha cobrado nada.' };
+    return { ok: false, error: 'No hemos podido conectar. Comprobá tu conexión: no se te ha cobrado nada.' };
   }
 }
 
@@ -46,7 +46,7 @@ export type ResultadoRenovar =
   | { ok: false; error: string; codigo?: string };
 
 /** Lo que se le dice a quien tiene la cuota en pausa (decisión del fundador, 5-oct-2026). */
-export const CUOTA_EN_PAUSA = 'Tu cuota está en pausa. Habla con tu estudio para reanudarla.';
+export const CUOTA_EN_PAUSA = 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.';
 
 /**
  * El servidor contesta 409 con `codigo: 'cuota-en-pausa'` cuando lo que se pide renovar o pagar es una cuota en pausa
@@ -82,7 +82,7 @@ export async function renovarPlan(studioId: string): Promise<ResultadoRenovar> {
     }
     return { ok: true, url: cuerpo.url };
   } catch {
-    return { ok: false, error: 'No hemos podido conectar. Comprueba tu conexión y vuelve a intentarlo.' };
+    return { ok: false, error: 'No hemos podido conectar. Comprobá tu conexión y volvé a intentarlo.' };
   }
 }
 
@@ -110,7 +110,7 @@ export async function pagarRenovacion(studioId: string, reciboId: string): Promi
     }
     return { ok: true, url: cuerpo.url };
   } catch {
-    return { ok: false, error: 'No hemos podido conectar. Comprueba tu conexión y vuelve a intentarlo.' };
+    return { ok: false, error: 'No hemos podido conectar. Comprobá tu conexión y volvé a intentarlo.' };
   }
 }
 
@@ -141,21 +141,21 @@ export async function abrirPagoDeRecibo(studioId: string, reciboId: string): Pro
       body: JSON.stringify({ studioId, reciboId, origen: 'portal', modo: 'incrustado' }),
     });
     if (res.status === 401) {
-      return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Vuelve a entrar: no se te ha cobrado nada.' };
+      return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Volvé a entrar: no se te ha cobrado nada.' };
     }
     const cuerpo = (await res.json().catch(() => null)) as { clientSecret?: string; error?: string; codigo?: string } | null;
     // Una avería del servidor no explica nada a la alumna: lo único cierto (aquí aún no hay sesión de pago) es que no
     // se ha cobrado. Si el propio servidor ya lo dice (la sesión previa sin comprobar), su texto.
     if (res.status >= 500) {
       const texto = cuerpo?.error;
-      return { ok: false, error: texto && /cobrad/i.test(texto) ? texto : 'No hemos podido iniciar el pago. No se te ha cobrado nada: inténtalo en un momento.' };
+      return { ok: false, error: texto && /cobrad/i.test(texto) ? texto : 'No hemos podido iniciar el pago. No se te ha cobrado nada: intentalo en un momento.' };
     }
     if (!res.ok || !cuerpo?.clientSecret) {
       return { ok: false, error: mensajeDe(cuerpo?.codigo, cuerpo?.error ?? 'No se ha podido iniciar el pago. No se te ha cobrado nada.'), codigo: cuerpo?.codigo };
     }
     return { ok: true, clientSecret: cuerpo.clientSecret };
   } catch {
-    return { ok: false, error: 'No hemos podido conectar. Comprueba tu conexión: no se te ha cobrado nada.' };
+    return { ok: false, error: 'No hemos podido conectar. Comprobá tu conexión: no se te ha cobrado nada.' };
   }
 }
 

@@ -56,7 +56,7 @@ export function margenDe(desde: string): number {
 export const AVISO_PCT = 0.8;
 
 /** La frase del fundador, literal (con la tilde de «Tú»). */
-export const FRASE_PLAN_GRATIS = 'Tú eres la prioridad. Si tu estudio crece, crecemos contigo.';
+export const FRASE_PLAN_GRATIS = 'Vos sos la prioridad. Si tu estudio crece, crecemos con vos.';
 
 /** `subscription_status` de un estudio en el plan gratis. Lo escribe solo el servidor. */
 export const ESTADO_GRATIS = 'gratis';

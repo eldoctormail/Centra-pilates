@@ -26,7 +26,7 @@ for (const [nombre, ancho, alto] of [['móvil', 390, 844], ['tableta', 820, 1180
     await page.setViewportSize({ width: ancho, height: alto });
     const r = await page.goto('/', { waitUntil: 'load' });
     expect(r?.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Tu estudio sigue funcionando aunque sueltes el móvil.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Tu estudio sigue funcionando aunque sueltes el celular.');
     for (const sel of ['.lf-heroe', '#funciones', '.lf-beneficios', '.lf-cta', '#precio', '#faq', '#contacto', 'footer.w-pie']) {
       await expect(page.locator(sel).first(), sel).toBeAttached();
     }
@@ -94,7 +94,7 @@ test('el héroe: la foto carga con prioridad, el botón principal es empezar gra
   await expect(fondo).toHaveAttribute('loading', 'eager');
   await expect(page.locator('.lf-heroe-botones').getByRole('link').first()).toHaveAccessibleName('Empezar gratis');
   await expect(page.locator('.lf-heroe').getByRole('link', { name: 'Empezar gratis' })).toHaveAttribute('href', '/crear-estudio');
-  const demo = page.locator('.lf-heroe').getByRole('link', { name: '¿Prefieres que te lo enseñe?' });
+  const demo = page.locator('.lf-heroe').getByRole('link', { name: '¿Preferís que te lo enseñe?' });
   expect(['/demo', '#contacto']).toContain(await demo.getAttribute('href'));
 });
 
@@ -117,11 +117,11 @@ test('de la home al alta: el botón y la campaña viajan en la dirección y qued
 
 // El LCP de la home en móvil era la foto de 389 KB (ampliada a 2400 px) y salía a 11 s en laboratorio (4G lenta, CPU ×4): un móvil con
 // `object-fit: cover` solo enseña ~485 px de ancho del original. Ahora ≤ 600 px pide el recorte vertical de 40 KB.
-test('el héroe pide la foto que le toca: en móvil el recorte vertical, en escritorio la grande', async ({ page }) => {
+test('el héroe pide la foto que le toca: en el celular el recorte vertical, en escritorio la grande', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'load' });
   const fondo = page.locator('.lf-heroe .lf-fondo img');
-  await expect.poll(() => fondo.evaluate((i: HTMLImageElement) => i.currentSrc), { message: 'foto del héroe en móvil' }).toMatch(/hierba-movil-(400|600)\.(avif|webp)/);
+  await expect.poll(() => fondo.evaluate((i: HTMLImageElement) => i.currentSrc), { message: 'foto del héroe en el celular' }).toMatch(/hierba-movil-(400|600)\.(avif|webp)/);
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect.poll(() => fondo.evaluate((i: HTMLImageElement) => i.currentSrc), { message: 'foto del héroe en escritorio' }).toMatch(/hierba-2400\.(avif|webp)/);
 });

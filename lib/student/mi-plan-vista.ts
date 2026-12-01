@@ -69,7 +69,7 @@ export function topeDeCuota(c: Pick<Bono, 'limiteSemanal' | 'limitePorTipo'>): s
 export function textoQuedaSemana(s: { limite: number | null; cuentan: number }): string | null {
   if (s.limite === null) return null;
   const quedan = s.limite - s.cuentan;
-  if (quedan <= 0) return 'Ya tienes todas las de esta semana.';
+  if (quedan <= 0) return 'Ya tenés todas las de esta semana.';
   return quedan === 1 ? 'Te queda 1 clase hasta el domingo.' : `Te quedan ${quedan} clases hasta el domingo.`;
 }
 
@@ -192,16 +192,16 @@ export function textoCobro(c: CobroDeReciboAlumna, hoy: string): string | null {
       // La remesa la prepara el estudio a mano: su fecha no se sabe y no se promete. La del SEPA del cobro diario, sí.
       if (c.via === 'remesa') {
         return c.cuandoVenza
-          ? 'Tu estudio lo pasará a tu banco cuando venza tu cuota. No tienes que hacer nada.'
-          : 'Tu estudio lo pasará a tu banco. No tienes que hacer nada.';
+          ? 'Tu estudio lo pasará a tu banco cuando venza tu cuota. No tenés que hacer nada.'
+          : 'Tu estudio lo pasará a tu banco. No tenés que hacer nada.';
       }
-      return `Lo cobrará tu banco${el(c.desde)}. No tienes que hacer nada.`;
-    case 'TARJETA': return `Se cobrará de tu tarjeta guardada${el(c.desde)}. No tienes que hacer nada.`;
-    case 'EN_MARCHA': return 'Se está cobrando ahora mismo. Si no se completa, podrás pagarlo aquí.';
+      return `Lo cobrará tu banco${el(c.desde)}. No tenés que hacer nada.`;
+    case 'TARJETA': return `Se cobrará de tu tarjeta guardada${el(c.desde)}. No tenés que hacer nada.`;
+    case 'EN_MARCHA': return 'Se está cobrando ahora mismo. Si no se completa, podrás pagarlo acá.';
     case 'ESTUDIO':
-      return c.motivo === 'cuota-en-pausa' ? 'Tu cuota está en pausa. Habla con tu estudio para reanudarla.'
-        : c.motivo === 'pendiente-estudio' ? 'Tu estudio todavía tiene que revisarlo: aún no tienes que pagarlo.'
-          : 'Págalo en el estudio.';
+      return c.motivo === 'cuota-en-pausa' ? 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.'
+        : c.motivo === 'pendiente-estudio' ? 'Tu estudio todavía tiene que revisarlo: aún no tenés que pagarlo.'
+          : 'Pagalo en el estudio.';
   }
 }
 

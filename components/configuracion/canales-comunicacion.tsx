@@ -73,7 +73,7 @@ export function useCredenciales(tipo: TipoIntegracion) {
 export function EsperandoCredenciales({ carga, que }: { carga: 'cargando' | 'error'; que: string }) {
   return carga === 'cargando'
     ? <p role="status" className="pb-6 text-sm text-muted-foreground">Cargando…</p>
-    : <p role="alert" className="pb-6 text-sm font-medium text-destructive text-pretty">No se han podido cargar {que}. Cierra y vuelve a intentarlo.</p>;
+    : <p role="alert" className="pb-6 text-sm font-medium text-destructive text-pretty">No se han podido cargar {que}. Cerrá y volvé a intentarlo.</p>;
 }
 
 /**
@@ -211,7 +211,7 @@ export function FormRemitente({ remitente, onGuardado }: { remitente: Remitente 
       <BarraGuardar
         seccion="comunicacion"
         cambios={hayCambios(form, base) ? [tarjetaPorId('integracion-resend').titulo] : []}
-        bloqueo={emailMal ? 'Corrige el email para poder guardar.' : null}
+        bloqueo={emailMal ? 'Corregí el email para poder guardar.' : null}
         onGuardar={alGuardar}
         onDescartar={() => setForm(base)}
       />
@@ -292,14 +292,14 @@ export function FilaWhatsapp({ w, onAbrir }: { w: CanalWhatsapp; onAbrir: () => 
 // Cada negocio pega su propia credencial (su número de WhatsApp Business): los
 // pasos para conseguirla, en castellano y sin mandar a documentación en inglés.
 const PASOS_WHATSAPP = [
-  'Entra en developers.facebook.com/apps y crea (o abre) una app de tipo «Business».',
-  'Añade el producto «WhatsApp» a tu app.',
+  'Entrá en developers.facebook.com/apps y creá (o abrí) una app de tipo «Business».',
+  'Agregá el producto «WhatsApp» a tu app.',
   'En WhatsApp → Introducción, copia el «ID del número de teléfono».',
   'En la misma pantalla, genera un token de acceso permanente (token de usuario del sistema, no el temporal de 24 h de prueba).',
-  'Pega aquí el token y el ID del número, y pulsa «Guardar».',
-  'Los recordatorios los manda un proceso automático, no una respuesta tuya, así que Meta exige una plantilla aprobada para que lleguen pasadas 24 h desde el último mensaje del cliente. En WhatsApp Manager → Plantillas de mensaje, crea una con nombre exacto «recordatorio_clase», categoría «Utilidad», idioma «Español» y este cuerpo con 5 variables: «Recordatorio · {{1}}. Tienes {{2}} el {{3}} a las {{4}} en {{5}}.» Cuando te la aprueben, marca su casilla.',
-  'Los avisos de hueco libre («Rellenar hueco», en la agenda de la home) necesitan su PROPIA plantilla, porque para Meta son marketing. Crea otra con nombre exacto «hueco_disponible», categoría «Marketing», idioma «Español» y este cuerpo con 6 variables: «¡Hola {{1}}! Se ha quedado un hueco en {{2}} el {{3}} a las {{4}} en {{5}}. Reserva tu lugar aquí: {{6}} ¡Te esperamos!» Cuando te la aprueben, marca su casilla: la del recordatorio no vale para esta.',
-  'Si usas las sustituciones, crea también «sustitucion_urgente», categoría «Marketing», idioma «Español», con este cuerpo de 4 variables: «Hola {{1}}, ¿puedes cubrir {{2}} el {{3}}? Confírmalo en un toque aquí: {{4}} Gracias por echar un cable.» Es la que se le manda a la instructora cuando no ha contestado al email. Sí, «Marketing» aunque no venda nada: Meta reserva «Utilidad» para mensajes sobre el pedido o la cuenta de un cliente.',
+  'Pegá acá el token y el ID del número, y tocá «Guardar».',
+  'Los recordatorios los manda un proceso automático, no una respuesta tuya, así que Meta exige una plantilla aprobada para que lleguen pasadas 24 h desde el último mensaje del cliente. En WhatsApp Manager → Plantillas de mensaje, crea una con nombre exacto «recordatorio_clase», categoría «Utilidad», idioma «Español» y este cuerpo con 5 variables: «Recordatorio · {{1}}. Tenés {{2}} el {{3}} a las {{4}} en {{5}}.» Cuando te la aprueben, marca su casilla.',
+  'Los avisos de hueco libre («Rellenar hueco», en la agenda de la home) necesitan su PROPIA plantilla, porque para Meta son marketing. Creá otra con nombre exacto «hueco_disponible», categoría «Marketing», idioma «Español» y este cuerpo con 6 variables: «¡Hola {{1}}! Se ha quedado un hueco en {{2}} el {{3}} a las {{4}} en {{5}}. Reservá tu lugar acá: {{6}} ¡Te esperamos!» Cuando te la aprueben, marca su casilla: la del recordatorio no vale para esta.',
+  'Si usás las sustituciones, crea también «sustitucion_urgente», categoría «Marketing», idioma «Español», con este cuerpo de 4 variables: «Hola {{1}}, ¿podés cubrir {{2}} el {{3}}? Confirmalo en un toque acá: {{4}} Gracias por echar un cable.» Es la que se le manda a la instructora cuando no ha contestado al email. Sí, «Marketing» aunque no venda nada: Meta reserva «Utilidad» para mensajes sobre el pedido o la cuenta de un cliente.',
   'Lo demás (campañas, automatizaciones y los mensajes sueltos de Mensajería) no necesita plantilla ni puede tenerla: llega a quien te haya escrito en las últimas 24 horas, y al resto Meta lo rechaza y verás el motivo en esta fila.',
 ];
 
@@ -362,7 +362,7 @@ export function DetalleWhatsapp({ w, showToast, onGuardado }: { w: CanalWhatsapp
     const rellenos = ['token', 'phoneId'].some(k => (form[k] ?? '').trim() !== '');
     const res = await upsertIntegracion('WHATSAPP', rellenos, form, guardadas ?? {});
     if (!res.ok) return res.error;
-    onGuardado(rellenos ? 'Datos de WhatsApp guardados: pruébalo' : 'WhatsApp actualizado');
+    onGuardado(rellenos ? 'Datos de WhatsApp guardados: probalo' : 'WhatsApp actualizado');
     return null;
   }
 
@@ -387,7 +387,7 @@ export function DetalleWhatsapp({ w, showToast, onGuardado }: { w: CanalWhatsapp
               <p className="text-sm font-semibold text-foreground">{guardadas.verifiedName || 'WhatsApp Business'}</p>
               <p className="text-sm text-muted-foreground">{guardadas.displayPhoneNumber || '—'}</p>
             </div>
-            <p className="text-sm text-muted-foreground text-pretty">Los recordatorios salen desde este número. No tienes que pegar ningún dato.</p>
+            <p className="text-sm text-muted-foreground text-pretty">Los recordatorios salen desde este número. No tenés que pegar ningún dato.</p>
           </>
         ) : (
           <>
@@ -469,7 +469,7 @@ export function useGmail(): CanalGmail {
       const upd = await updateStudio({ gmailEmail: null });
       return upd.ok ? null : upd.error;
     } catch {
-      return 'No se ha podido desconectar Gmail. Revisa tu conexión.';
+      return 'No se ha podido desconectar Gmail. Revisá tu conexión.';
     }
   }
 

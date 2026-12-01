@@ -139,15 +139,15 @@ export function EstudioListo({
           <div className="flex flex-col gap-5">
             {/* El paso que decide si se queda: traer a sus alumnas. */}
             <section aria-labelledby="alumnas-t" className="ob-sube rounded-2xl border-2 border-brand-medio bg-card p-5" style={{ animationDelay: '80ms' }} data-testid="traer-alumnas">
-              <h2 id="alumnas-t" className="text-[18px] font-bold leading-tight">Trae a tus clientes</h2>
+              <h2 id="alumnas-t" className="text-[18px] font-bold leading-tight">Traé a tus clientes</h2>
               <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">
                 {migrable
-                  ? `Exporta de ${ans.software} tus clientes, bonos y horario y súbelos: los leemos solos, ves el plan antes de importar nada y se puede deshacer. Sin coste.`
-                  : 'Si las tienes en Excel o en otro programa, súbelo: lo leemos solo, ves el plan antes de importar nada y se puede deshacer. Sin coste.'}
+                  ? `Exportá de ${ans.software} tus clientes, bonos y horario y subilos: los leemos solos, ves el plan antes de importar nada y se puede deshacer. Sin coste.`
+                  : 'Si las tenés en Excel o en otro programa, subilo: lo leemos solo, ves el plan antes de importar nada y se puede deshacer. Sin coste.'}
               </p>
               <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
                 {salida('/migracion', 'migracion', <><FileSpreadsheet size={17} aria-hidden /> Subir mi archivo</>, true)}
-                {salida('/clientas?nuevo=1', 'alumna_a_mano', <><UserPlus size={17} aria-hidden /> Añadir un cliente ahora</>)}
+                {salida('/clientas?nuevo=1', 'alumna_a_mano', <><UserPlus size={17} aria-hidden /> Agregar un cliente ahora</>)}
               </div>
             </section>
 
@@ -172,7 +172,7 @@ export function EstudioListo({
                   </button>
                   {studio.slug && <BotonQr destino="app" url={urlApp} slug={studio.slug} estudio={nombre} nombreEnlace="App de tus clientes" onDescargado={() => apuntarEnlaceCompartido('qr')} />}
                   <span role="status" className="text-[12.5px] text-muted-foreground">
-                    {copiado === 'ok' ? 'Enlace copiado' : copiado === 'fallo' ? 'No se ha podido copiar: selecciónalo y cópialo a mano.' : ''}
+                    {copiado === 'ok' ? 'Enlace copiado' : copiado === 'fallo' ? 'No se ha podido copiar: seleccionalo y copialo a mano.' : ''}
                   </span>
                 </div>
               </section>
@@ -180,7 +180,7 @@ export function EstudioListo({
 
             {errorSalida && (
               <p role="alert" className="text-[13px] text-destructive">
-                No hemos podido terminar de abrir tu panel. Revisa tu conexión y vuelve a intentarlo.
+                No hemos podido terminar de abrir tu panel. Revisá tu conexión y volvé a intentarlo.
               </p>
             )}
 

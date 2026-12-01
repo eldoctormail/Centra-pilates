@@ -17,7 +17,7 @@ const NO = { renovarSolaCuotaCancelada: false };
 test('una cuota en PAUSADA no la renueva el cliente: 409 con código que la app traduce', () => {
   assert.deepEqual(renovacionPorLaAlumna('PAUSADA', SI), { ok: false, codigo: 'cuota-en-pausa', error: MENSAJE_CUOTA_EN_PAUSA });
   assert.equal(CODIGO_CUOTA_EN_PAUSA, 'cuota-en-pausa');
-  assert.equal(MENSAJE_CUOTA_EN_PAUSA, 'Tu cuota está en pausa. Habla con tu estudio para reanudarla.');
+  assert.equal(MENSAJE_CUOTA_EN_PAUSA, 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.');
 });
 
 test('lo de siempre sigue: la cuota vencida o el bono agotado (ACTIVA) y lo ya terminado (EXPIRADA)', () => {

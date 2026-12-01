@@ -73,7 +73,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     update.version = cuerpo.version.trim();
   }
   if (cuerpo.titulo !== undefined) {
-    if (cuerpo.titulo.trim().length < 3) return NextResponse.json({ error: 'Ponle un título a la versión.' }, { status: 400 });
+    if (cuerpo.titulo.trim().length < 3) return NextResponse.json({ error: 'Ponele un título a la versión.' }, { status: 400 });
     update.titulo = cuerpo.titulo.trim();
   }
   if (cuerpo.fechaPublicacion !== undefined) update.fecha_publicacion = cuerpo.fechaPublicacion;
@@ -94,7 +94,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     // esto termina en un `<img src>` en el panel de todos los estudios.
     const supa = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
     const mala = filas.find(c => !urlImagenCambioValida(c.imagen_url, supa));
-    if (mala) return NextResponse.json({ error: 'La imagen de un cambio tiene que estar subida aquí, no enlazada de fuera.' }, { status: 400 });
+    if (mala) return NextResponse.json({ error: 'La imagen de un cambio tiene que estar subida acá, no enlazada de fuera.' }, { status: 400 });
   }
 
   if (Object.keys(update).length > 0) {

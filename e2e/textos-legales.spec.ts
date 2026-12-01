@@ -84,7 +84,7 @@ function bloqueLegal(page: Page) {
 /** Abre "Nueva clienta" y avanza al paso 2 (Política y contrato). */
 async function abrirPasoDeContrato(page: Page) {
   await page.goto('/clientas');
-  await page.getByRole('button', { name: /Nuevo cliente|Añadir primer cliente/ }).first().click({ timeout: 30_000 });
+  await page.getByRole('button', { name: /Nuevo cliente|Agregar primer cliente/ }).first().click({ timeout: 30_000 });
   // Por rol y no por placeholder: "Laura" casa también con "laura@ejemplo.com".
   // Nombre, apellidos y email son los tres obligatorios del paso 1.
   // Regex anclada: con el alta en un paso, la firma («Nombre completo de la

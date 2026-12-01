@@ -28,7 +28,7 @@ test('ningún signOut de Supabase sin scope (el de por defecto es «todos los di
   const sueltos = ['app', 'lib', 'components'].flatMap((d) => ficheros(join(RAIZ, d)))
     .filter((p) => /\.auth\.signOut\(\s*\)/.test(sinComentarios(readFileSync(p, 'utf8'))))
     .map((p) => relative(RAIZ, p));
-  assert.deepEqual(sueltos, [], "Usa signOut({ scope: 'local' }). Cerrar en todos es una acción aparte y explícita.");
+  assert.deepEqual(sueltos, [], "Usá signOut({ scope: 'local' }). Cerrar en todos es una acción aparte y explícita.");
 });
 
 test('un refresco que falla por la red o por un 5xx no echa a nadie', () => {

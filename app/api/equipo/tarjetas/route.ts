@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
   // Core retirado (14-sep-2026) no tiene pantalla en el panel, y esta ruta le
   // servía la agenda y la ocupación de sus compañeras aunque recortara campos.
   if (sesion.rol === 'RECEPCION' || sesion.rol === 'INSTRUCTOR') {
-    return NextResponse.json({ error: 'No tienes acceso al equipo' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés acceso al equipo' }, { status: 403 });
   }
 
   const ahora = new Date();

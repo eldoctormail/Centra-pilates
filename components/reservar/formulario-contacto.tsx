@@ -225,7 +225,7 @@ export function FormularioContacto(p: Props) {
         setEstado({ tipo: 'error', mensaje: 'No hemos podido enviar tu mensaje.', conOtraVia: true });
       }
     } catch {
-      setEstado({ tipo: 'error', mensaje: 'No hemos podido enviar tu mensaje. Revisa tu conexión.', conOtraVia: true });
+      setEstado({ tipo: 'error', mensaje: 'No hemos podido enviar tu mensaje. Revisá tu conexión.', conOtraVia: true });
     } finally {
       // Un token de Turnstile vale para una sola petición.
       captchaGastado();
@@ -258,11 +258,11 @@ export function FormularioContacto(p: Props) {
   if (disponible === false) {
     return (
       <Marco foto={p.fotoFondo} noche={noche}>
-        <h2 style={titular}>¿Tienes alguna duda?</h2>
+        <h2 style={titular}>¿Tenés alguna duda?</h2>
         <p role="status" style={{ ...entradilla, marginTop: 10 }}>
           {vias.length > 0
-            ? <>El formulario no está disponible ahora mismo. Puedes escribirnos directamente: <Vias vias={vias} /></>
-            : 'El formulario no está disponible ahora mismo. Vuelve a intentarlo más tarde.'}
+            ? <>El formulario no está disponible ahora mismo. Podés escribirnos directamente: <Vias vias={vias} /></>
+            : 'El formulario no está disponible ahora mismo. Volvé a intentarlo más tarde.'}
         </p>
       </Marco>
     );
@@ -281,8 +281,8 @@ export function FormularioContacto(p: Props) {
 
   return (
     <Marco foto={p.fotoFondo} noche={noche}>
-      <h2 id={`${id}-t`} style={titular}>¿Tienes alguna duda?</h2>
-      <p style={entradilla}>Escríbenos y te responderemos lo antes posible.</p>
+      <h2 id={`${id}-t`} style={titular}>¿Tenés alguna duda?</h2>
+      <p style={entradilla}>Escribinos y te responderemos lo antes posible.</p>
 
       <form onSubmit={enviar} noValidate aria-labelledby={`${id}-t`} aria-busy={enviando}
         style={{ display: 'grid', gap: 16, marginTop: 22 }}>
@@ -311,11 +311,11 @@ export function FormularioContacto(p: Props) {
         <div>
           <label htmlFor={`${id}-mensaje`} style={etiqueta}>Mensaje</label>
           <textarea ref={mensajeRef} id={`${id}-mensaje`} name="mensaje" required rows={4} maxLength={LIMITES_CONSULTA.mensaje}
-            placeholder="Cuéntanos en qué podemos ayudarte…" aria-describedby={describe('mensaje', `${id}-salud`)} aria-invalid={invalido('mensaje')}
+            placeholder="Contanos en qué podemos ayudarte…" aria-describedby={describe('mensaje', `${id}-salud`)} aria-invalid={invalido('mensaje')}
             value={mensaje} onChange={e => setMensaje(e.target.value)} className="pantalla-reserva-campo contacto-campo"
             style={{ ...campo, resize: 'vertical', minHeight: 116, lineHeight: 1.5 }} />
           <p id={`${id}-salud`} style={{ marginTop: 6, fontSize: 12.5, lineHeight: 1.45, color: 'var(--portal-muted)' }}>
-            Si es por una lesión o un tema de salud, no des detalles aquí: el estudio te lo preguntará en persona.
+            Si es por una lesión o un tema de salud, no des detalles acá: el estudio te lo preguntará en persona.
             {quedan < 200 && <span aria-live="polite"> Te quedan {quedan} caracteres.</span>}
           </p>
         </div>
@@ -332,7 +332,7 @@ export function FormularioContacto(p: Props) {
           <strong style={{ color: 'var(--portal-ink)' }}>Información sobre privacidad.</strong>{' '}
           Responsable: {estudio}. Finalidad: responder a tu consulta. Legitimación: tu solicitud.
           Se guarda como máximo {CONSERVACION_MESES} meses y no se usa para nada más.
-          {p.emailEstudio ? <> Puedes pedir acceder a tus datos, corregirlos o borrarlos escribiendo a {p.emailEstudio}.</> : <> Puedes pedir acceder a tus datos, corregirlos o borrarlos escribiendo al estudio.</>}{' '}
+          {p.emailEstudio ? <> Podés pedir acceder a tus datos, corregirlos o borrarlos escribiendo a {p.emailEstudio}.</> : <> Podés pedir acceder a tus datos, corregirlos o borrarlos escribiendo al estudio.</>}{' '}
           <button type="button" onClick={p.onAbrirPrivacidad} className="contacto-enlace"
             style={{ border: 0, background: 'none', padding: 0, font: 'inherit', color: 'var(--portal-ink)', textDecoration: 'underline', textUnderlineOffset: 2, cursor: 'pointer' }}>
             Política de privacidad
@@ -352,7 +352,7 @@ export function FormularioContacto(p: Props) {
             background: semantic.danger.soft, border: '1px solid color-mix(in srgb, var(--contacto-error) 22%, transparent)',
           }}>
             {aviso.mensaje}
-            {aviso.conOtraVia && vias.length > 0 && <> Si corre prisa, escríbenos a <Vias vias={vias} />.</>}
+            {aviso.conOtraVia && vias.length > 0 && <> Si corre prisa, escribinos a <Vias vias={vias} />.</>}
           </p>
         )}
 

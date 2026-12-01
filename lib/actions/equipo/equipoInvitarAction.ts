@@ -18,7 +18,7 @@ import { ErrorAccion } from '@/lib/actions/errores';
 export async function equipoInvitarAction(input: Record<string, unknown>) {
   const sesion = await requireAuthInServerAction();
   if (!puedeGestionarEquipo(sesion.rol)) {
-    throw new ErrorAccion('No tienes permiso para invitar al equipo', 403);
+    throw new ErrorAccion('No tenés permiso para invitar al equipo', 403);
   }
 
   const instructorId = typeof input?.instructorId === 'string' ? input.instructorId : null;
@@ -48,11 +48,11 @@ export async function equipoInvitarAction(input: Record<string, unknown>) {
   if (sesion.rol !== 'PROPIETARIO'
       && (!rolesQuePuedeAsignar(sesion.rol).includes(instructor.rol as never)
         || !puedeActivarAccesoDelRol(sesion.rol, instructor.rol as Rol))) {
-    throw new ErrorAccion('No puedes invitar a esta persona. Pídeselo a la propietaria.', 403);
+    throw new ErrorAccion('No podés invitar a esta persona. Pedíselo a la propietaria.', 403);
   }
 
   if (!instructor.email) {
-    throw new ErrorAccion('Esa persona no tiene email en su ficha. Añádeselo y vuelve a intentarlo.', 400);
+    throw new ErrorAccion('Esa persona no tiene email en su ficha. Agregáselo y volvé a intentarlo.', 400);
   }
 
   if (instructor.auth_user_id) {
@@ -76,7 +76,7 @@ export async function equipoInvitarAction(input: Record<string, unknown>) {
     token = await emitirInvitacion(admin, sesion.studioId, instructor.id as string, sesion.rol, instructor.rol as string);
   } catch (e) {
     Sentry.captureException(e, { tags: { area: 'equipo', accion: 'invitar' } });
-    throw new ErrorAccion('No hemos podido preparar la invitación. Inténtalo de nuevo en unos segundos.', 500);
+    throw new ErrorAccion('No hemos podido preparar la invitación. Intentalo de nuevo en unos segundos.', 500);
   }
 
   const envio = await enviarEmailInvitacionEquipo({
@@ -92,7 +92,7 @@ export async function equipoInvitarAction(input: Record<string, unknown>) {
   // Antes se contestaba «enviada» aunque el correo no saliera. Ahora además el
   // enlace anterior ya está revocado: decir la verdad para que se reintente.
   if (!envio.ok) {
-    throw new ErrorAccion('No hemos podido enviar el correo de invitación. Vuelve a intentarlo en unos minutos.', 502);
+    throw new ErrorAccion('No hemos podido enviar el correo de invitación. Volvé a intentarlo en unos minutos.', 502);
   }
 
   return { ok: true, email: instructor.email };

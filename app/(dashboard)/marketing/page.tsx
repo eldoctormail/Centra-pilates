@@ -70,7 +70,7 @@ const triggerDesc: Record<string, string> = {
   SUSCRIPCION_EXPIRA_1D: 'El día antes de que caduque la suscripción',
   CUMPLEANOS: 'El día del cumpleaños del cliente',
   NUEVA_ALTA: 'Cuando se registra un nuevo cliente',
-  INACTIVIDAD_30D: 'Si no hay actividad en los últimos 45 días — si ya usas "Automatizaciones" con la regla de Ausencia, esta se solapa con su secuencia (días 7/14/25); actívala solo si no usas aquella',
+  INACTIVIDAD_30D: 'Si no hay actividad en los últimos 45 días — si ya usás "Automatizaciones" con la regla de Ausencia, esta se solapa con su secuencia (días 7/14/25); activala solo si no usás aquella',
   BONO_AGOTADO: 'Cuando se agota el bono de sesiones',
   BONO_QUEDA_1: 'Cuando solo queda 1 sesión en el bono',
   CITA_RECORDATORIO: 'Recordatorio antes de una clase reservada',
@@ -79,13 +79,13 @@ const triggerDesc: Record<string, string> = {
 }
 
 const accionDesc: Record<string, string> = {
-  EMAIL: 'Envía un email automático',
-  WHATSAPP: 'Envía un mensaje de WhatsApp',
+  EMAIL: 'Enviá un email automático',
+  WHATSAPP: 'Enviá un mensaje de WhatsApp',
   // Aviso INTERNO para el equipo (aparece en Notificaciones) — no le llega
   // nada a la clienta. Útil para "que se entere el equipo" sin generar
   // contacto automático con ella (p.ej. suscripción cancelada: mejor que lo
   // gestione una persona a que la trate un email genérico).
-  NOTIFICACION: 'Crea un aviso interno para el equipo (no llega nada al cliente)',
+  NOTIFICACION: 'Creá un aviso interno para el equipo (no llega nada al cliente)',
 }
 
 // Email templates
@@ -93,17 +93,17 @@ const TEMPLATES = {
   bienvenida: {
     label: 'Bienvenida',
     emoji: '👋',
-    text: 'Hola {nombre},\n\n¡Bienvenida a Centra! 🌟\n\nEstamos encantadas de tenerte con nosotras. Tu próxima clase es el {fecha}.\n\nSi tienes cualquier pregunta, no dudes en escribirnos.\n\nUn abrazo,\nEl equipo de Centra',
+    text: 'Hola {nombre},\n\n¡Bienvenida a Centra! 🌟\n\nEstamos encantadas de tenerte con nosotras. Tu próxima clase es el {fecha}.\n\nSi tenés cualquier pregunta, no dudes en escribirnos.\n\nUn abrazo,\nEl equipo de Centra',
   },
   oferta: {
     label: 'Oferta',
     emoji: '🎁',
-    text: 'Hola {nombre},\n\n¡Tenemos una oferta especial para ti! 🎁\n\nEste mes puedes disfrutar de un 20% de descuento en tu renovación de bono.\n\nUsa el código PILATES20 al hacer tu próxima reserva.\n\n¡No dejes que caduque!\n\nUn abrazo,\nEl equipo de Centra',
+    text: 'Hola {nombre},\n\n¡Tenemos una oferta especial para vos! 🎁\n\nEste mes podés disfrutar de un 20% de descuento en tu renovación de bono.\n\nUsá el código PILATES20 al hacer tu próxima reserva.\n\n¡No dejes que caduque!\n\nUn abrazo,\nEl equipo de Centra',
   },
   recordatorio: {
     label: 'Recordatorio',
     emoji: '⏰',
-    text: 'Hola {nombre},\n\nTe recordamos que tu bono está a punto de agotarse. 📅\n\nTe quedan pocas sesiones. ¡Renueva hoy y sigue disfrutando de tus clases sin interrupciones!\n\nUn abrazo,\nEl equipo de Centra',
+    text: 'Hola {nombre},\n\nTe recordamos que tu bono está a punto de agotarse. 📅\n\nTe quedan pocas sesiones. ¡Renová hoy y sigue disfrutando de tus clases sin interrupciones!\n\nUn abrazo,\nEl equipo de Centra',
   },
 } as const
 
@@ -244,7 +244,7 @@ function TopClasesCard({ sesiones, reservas, tiposClase }: {
           compacto
           icono={Calendar}
           titulo="Aún no hay reservas"
-          descripcion="Cuando tus clientes empiecen a reservar clases, verás aquí el ranking real de demanda."
+          descripcion="Cuando tus clientes empiecen a reservar clases, verás acá el ranking real de demanda."
         />
       ) : (
         <div className="space-y-3">
@@ -466,7 +466,7 @@ export default function MarketingPage() {
     // ("enviada a 42 de 42"). El endpoint ya lo rechaza; avisamos aquí para no
     // dejarlo en un mudo "enviada a 0 de 42".
     if (c.tipo === 'EMAIL' && (!c.asunto?.trim() || !c.contenido?.trim())) {
-      setResultadoEnvio({ texto: `"${c.nombre}" no tiene ${!c.asunto?.trim() ? 'asunto' : 'contenido'}. Edítala antes de enviarla.`, tipo: 'warning' })
+      setResultadoEnvio({ texto: `"${c.nombre}" no tiene ${!c.asunto?.trim() ? 'asunto' : 'contenido'}. Editala antes de enviarla.`, tipo: 'warning' })
       return
     }
     // El recuento es local (ya tenemos socios/suscripciones en memoria) — el
@@ -487,7 +487,7 @@ export default function MarketingPage() {
           : { texto: `No se pudo enviar "${c.nombre}": ${res.error}`, tipo: 'error' }
       )
     } catch {
-      setResultadoEnvio({ texto: `No se pudo enviar "${c.nombre}". Revisa la configuración de email.`, tipo: 'error' })
+      setResultadoEnvio({ texto: `No se pudo enviar "${c.nombre}". Revisá la configuración de email.`, tipo: 'error' })
     } finally {
       setEnviandoId(null)
     }
@@ -1334,18 +1334,18 @@ export default function MarketingPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="text-[15px] font-semibold text-foreground">
-              Ya tienes una automatización parecida activa
+              Ya tenés una automatización parecida activa
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3 mt-2 text-[13px] text-muted-foreground">
             <p>
-              Tienes activa <span className="font-semibold text-foreground">&quot;Ausencia de cliente&quot;</span> en
+              Tenés activa <span className="font-semibold text-foreground">&quot;Ausencia de cliente&quot;</span> en
               Automatizaciones (Automatizaciones → días 7/14/25 sin venir). Se solapa con{' '}
               <span className="font-semibold text-foreground">&quot;{confirmarSolape?.nombre}&quot;</span>:
               una socia inactiva podría recibir avisos de las dos.
             </p>
             <p>
-              Puedes tener ambas activas a la vez si lo prefieres — el sistema evita que
+              Podés tener ambas activas a la vez si lo preferís — el sistema evita que
               coincidan el mismo día — o desactivar una de las dos desde su pantalla.
             </p>
           </div>
@@ -1383,12 +1383,12 @@ export default function MarketingPage() {
             <div className="rounded-xl border border-[#F0D5E3] bg-[#FFF7FB] p-3.5 space-y-2.5">
               <div className="flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-brand-secondary" />
-                <span className="text-[12px] font-bold text-foreground">Escribe la campaña automáticamente</span>
+                <span className="text-[12px] font-bold text-foreground">Escribí la campaña automáticamente</span>
               </div>
               <div className="flex items-center gap-2">
                 <input
                   className={cn(inputCls, 'bg-card')}
-                  placeholder="Ej. recuérdales que se les acaba el bono y ofréceles 10% en la renovación"
+                  placeholder="Ej. recordales que se les acaba el bono y ofreceles 10% en la renovación"
                   value={objetivoIA}
                   onChange={e => setObjetivoIA(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleGenerarIA() } }}
@@ -1563,7 +1563,7 @@ export default function MarketingPage() {
                 <textarea
                   className={cn(inputCls, 'resize-none')}
                   rows={8}
-                  placeholder="Escribe el contenido del mensaje, o elige una plantilla arriba..."
+                  placeholder="Escribí el contenido del mensaje, o elegí una plantilla arriba..."
                   value={newCampana.contenido}
                   onChange={e => setNewCampana(p => ({ ...p, contenido: e.target.value }))}
                 />

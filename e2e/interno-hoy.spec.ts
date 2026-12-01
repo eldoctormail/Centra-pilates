@@ -182,9 +182,9 @@ test.describe('/interno → el menú', () => {
       tareas: [], pendientes: {}, estudios: null, noLeidos: [],
       sinPermiso: ['cobros', 'denuncias', 'llamadas', 'apps', 'altas', 'estudios'],
       cifras: cifrasDelNegocio({
-        dinero: { motivo: 'No tienes permiso para ver la facturación.' },
-        actividad: { motivo: 'No tienes permiso para ver los estudios.' },
-        reservas: { motivo: 'No tienes permiso para ver los estudios.' },
+        dinero: { motivo: 'No tenés permiso para ver la facturación.' },
+        actividad: { motivo: 'No tenés permiso para ver los estudios.' },
+        reservas: { motivo: 'No tenés permiso para ver los estudios.' },
       }),
     } });
     await page.goto('/interno');
@@ -212,7 +212,7 @@ test.describe('/interno → el menú', () => {
     await expect(page).toHaveURL(/\/interno\/estudios\/est-flow$/, { timeout: 30_000 });
   });
 
-  test('en el móvil: barra oscura con «Menú», sin scroll horizontal', async ({ page }) => {
+  test('en el celular: barra oscura con «Menú», sin scroll horizontal', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await montar(page);
     await page.goto('/interno');

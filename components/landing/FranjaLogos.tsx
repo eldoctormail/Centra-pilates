@@ -88,7 +88,7 @@ export function FranjaLogos({ logos }: { logos: readonly LogoCliente[] }) {
           align-items: center; gap: 20px ${HUECO}px; }
         .v7-logos-item { flex: none; width: ${ANCHO}px; height: ${ALTO}px; display: flex; align-items: center; justify-content: center; }
         /* Una sola tinta: una fila de colores ajenos le quita el protagonismo a la marca
-           propia. El color vuelve al pasar el ratón. */
+           propia. El color vuelve al pasar el mouse. */
         .v7-logos-item img { display: block; width: ${ANCHO}px; height: ${ALTO}px; object-fit: contain; object-position: center;
           filter: grayscale(1); opacity: .7; transition: filter var(--motion-normal) var(--motion-ease), opacity var(--motion-normal) var(--motion-ease); }
         .v7-logos-item:hover img { filter: none; opacity: 1; }

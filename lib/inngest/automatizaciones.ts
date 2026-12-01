@@ -79,7 +79,7 @@ function fallbackReactivacion(nombre: string, descuentoPct: number, studioNombre
 
 // Fallback fijo para CROSS_SELL (PROPONER_PLAN) — mismo contrato que arriba.
 function fallbackCrossSell(nombre: string, planSugerido: string, precioSugerido: number, studioNombre: string): string {
-  return `Hola ${nombre}, hemos visto que sueles agotar tu bono cada mes — ¡nos encanta verte tan constante! Con tu ritmo actual, el plan ${planSugerido} (${conMoneda(precioSugerido, '')}/mes) puede salirte más a cuenta que seguir comprando bonos sueltos. ¿Te lo explicamos sin compromiso? Un abrazo, el equipo de ${studioNombre}.`;
+  return `Hola ${nombre}, hemos visto que solés agotar tu bono cada mes — ¡nos encanta verte tan constante! Con tu ritmo actual, el plan ${planSugerido} (${conMoneda(precioSugerido, '')}/mes) puede salirte más a cuenta que seguir comprando bonos sueltos. ¿Te lo explicamos sin compromiso? Un abrazo, el equipo de ${studioNombre}.`;
 }
 
 // Id DETERMINISTA de log por candidato: mismo (estudio, regla, socia, recibo,
@@ -298,14 +298,14 @@ export async function procesarCandidato(c: AutomationCandidato, opts: ProcesarOp
     // example.com" — un error suyo, en inglés, que a la propietaria no le dice
     // nada. Cortamos antes: nos ahorramos la llamada y le decimos qué arreglar.
     log = { ...base, resultado: 'FALLIDO' as ResultadoLog, mensajeCliente: c.mensajeCliente ?? null,
-      detalle: `${c.socio.nombre} tiene un email de ejemplo (${c.socio.email}), no una dirección real. Corrígelo en su ficha para que reciba los avisos.` };
+      detalle: `${c.socio.nombre} tiene un email de ejemplo (${c.socio.email}), no una dirección real. Corregilo en su ficha para que reciba los avisos.` };
   } else if (!c.mensajeCliente) {
     // ENVIAR_EMAIL sin mensajeCliente sería exactamente el patrón del bug si
     // se intentara enviar otra cosa por defecto — mejor fallar explícito.
     log = { ...base, resultado: 'FALLIDO' as ResultadoLog, detalle: 'Falta el mensaje para el cliente', mensajeCliente: null };
   } else if (c.comercial && opts.emailsRotos?.has(normalizarEmail(c.socio.email))) {
     log = { ...base, resultado: 'FALLIDO' as ResultadoLog, mensajeCliente: c.mensajeCliente ?? null,
-      detalle: `${c.socio.nombre} tiene el correo marcado como roto (rebote, queja o baja del proveedor): no se le escribe. Corrígelo en su ficha.` };
+      detalle: `${c.socio.nombre} tiene el correo marcado como roto (rebote, queja o baja del proveedor): no se le escribe. Corregilo en su ficha.` };
   } else {
     const email = c.socio.email;
     const html = correoAutomatizacion({
@@ -458,10 +458,10 @@ export async function procesarCandidatoMkt(c: AutomatizacionMktCandidato, opts: 
     // (marketing) dejaba pasar el email a Resend y devolvía crudo su error
     // en inglés ("Invalid `to` field...") a la propietaria.
     log = { ...base, resultado: 'FALLIDO' as ResultadoLog,
-      detalle: `${c.socio.nombre} tiene un email de ejemplo (${c.socio.email}), no una dirección real. Corrígelo en su ficha para que reciba los avisos.` };
+      detalle: `${c.socio.nombre} tiene un email de ejemplo (${c.socio.email}), no una dirección real. Corregilo en su ficha para que reciba los avisos.` };
   } else if (opts.emailsRotos?.has(normalizarEmail(c.socio.email))) {
     log = { ...base, resultado: 'FALLIDO' as ResultadoLog,
-      detalle: `${c.socio.nombre} tiene el correo marcado como roto (rebote, queja o baja del proveedor): no se le escribe. Corrígelo en su ficha.` };
+      detalle: `${c.socio.nombre} tiene el correo marcado como roto (rebote, queja o baja del proveedor): no se le escribe. Corregilo en su ficha.` };
   } else {
     const html = correoAutomatizacion({
       socioNombre: c.socio.nombre, titulo: c.asunto, mensaje: c.mensaje, marca,

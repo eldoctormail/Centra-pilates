@@ -225,7 +225,7 @@ async function comprobarClaseFija(
   if (errSuyas) throw new Error(errSuyas.message);
   const cubiertas = new Set(franjasYaCubiertas(oferta.franjasResueltas, (suyasRows ?? []).map(r => mapPlazaFija(r as RowPlazasFijas)), p.hoy));
   const pendientes = oferta.franjasResueltas.filter(f => !cubiertas.has(f));
-  if (pendientes.length === 0) return { error: 'Ya tienes esta clase fija.', status: 409 };
+  if (pendientes.length === 0) return { error: 'Ya tenés esta clase fija.', status: 409 };
 
   const varias = oferta.franjasResueltas.length > 1;
   const validadas: FranjaAValidar[] = [];
@@ -276,11 +276,11 @@ export async function prepararAprobacionClaseFija(
   admin: SupabaseClient,
   p: { studioId: string; socioId: string; claseFijaId: string | null; vigenciaHasta: string | null; confirmarLimite: boolean },
 ): Promise<PreparacionAprobacion> {
-  if (!p.claseFijaId || !p.vigenciaHasta) return { error: 'La petición no tiene clase fija: recházala.', status: 409 };
+  if (!p.claseFijaId || !p.vigenciaHasta) return { error: 'La petición no tiene clase fija: rechazala.', status: 409 };
   const oferta = await ofertaResuelta(admin, p.studioId, p.claseFijaId);
   if (!oferta) return { error: 'Esa clase fija ya no existe: rechaza la petición.', status: 409 };
   const hoy = hoyEnEstudio();
-  if (p.vigenciaHasta < hoy) return { error: 'La duración que pidió ya ha pasado: recházala para que la pida otra vez.', status: 409 };
+  if (p.vigenciaHasta < hoy) return { error: 'La duración que pidió ya ha pasado: rechazala para que la pida otra vez.', status: 409 };
 
   const c = await comprobarClaseFija(admin, { studioId: p.studioId, socioId: p.socioId, oferta, hasta: p.vigenciaHasta, hoy });
   if ('error' in c) return c;
@@ -319,7 +319,7 @@ export async function darPlazasDeClaseFija(
       .eq('studio_id', filas[0].studio_id).eq('socio_id', filas[0].socio_id).in('estado', ['ACTIVA', 'PAUSADA']);
     if (errSuyas) {
       capturarExcepcion(new Error(errSuyas.message), { tags: { area: 'clases-fijas' } });
-      return { error: 'No se han podido guardar los lugares de la clase fija. Inténtalo de nuevo.' };
+      return { error: 'No se han podido guardar los lugares de la clase fija. Intentalo de nuevo.' };
     }
     const vencidas = plazasVencidasQueEstorban(
       (suyas ?? []).map(r => ({
@@ -334,7 +334,7 @@ export async function darPlazasDeClaseFija(
         .eq('studio_id', filas[0].studio_id).eq('socio_id', filas[0].socio_id).in('id', vencidas);
       if (errBaja) {
         capturarExcepcion(new Error(errBaja.message), { tags: { area: 'clases-fijas' } });
-        return { error: 'No se han podido guardar los lugares de la clase fija. Inténtalo de nuevo.' };
+        return { error: 'No se han podido guardar los lugares de la clase fija. Intentalo de nuevo.' };
       }
     }
   }
@@ -347,12 +347,12 @@ export async function darPlazasDeClaseFija(
   });
   if (error) {
     // El índice único de franja sigue cubriendo, además, el caso de un sitio de mano.
-    if (error.code === '23505') return { error: 'Ya tiene una clase fija en alguno de esos horarios. Recarga la página.' };
+    if (error.code === '23505') return { error: 'Ya tiene una clase fija en alguno de esos horarios. Recargá la página.' };
     capturarExcepcion(new Error(error.message), { tags: { area: 'clases-fijas' }, extra: { plazas: filas.length } });
-    return { error: 'No se han podido guardar los lugares de la clase fija. Inténtalo de nuevo.' };
+    return { error: 'No se han podido guardar los lugares de la clase fija. Intentalo de nuevo.' };
   }
   if (!(data as { ok: boolean } | null)?.ok) {
-    return { error: 'Esta clase fija se ha llenado justo ahora: recházala o vuelve a intentarlo.' };
+    return { error: 'Esta clase fija se ha llenado justo ahora: rechazala o volvé a intentarlo.' };
   }
   // En paralelo acotado y no en serie: una clase fija son hasta 12 plazas, y esto va
   // dentro de la petición de aprobar. Un fallo del motor no la tumba (el cron la recoge).
@@ -369,7 +369,7 @@ export async function darPlazasDeClaseFija(
 }
 
 export const respuestaClaseFijaAprobada = (nombre: string, hasta: string, primeraReservada: boolean) =>
-  `Tu estudio te ha dado la clase fija «${nombre}» hasta el ${fechaDMY(hasta)}.${primeraReservada ? ' Ya tienes reservada la próxima clase.' : ''}`;
+  `Tu estudio te ha dado la clase fija «${nombre}» hasta el ${fechaDMY(hasta)}.${primeraReservada ? ' Ya tenés reservada la próxima clase.' : ''}`;
 
 // ─── Ampliarla ────────────────────────────────────────────────────────────────
 //
@@ -394,7 +394,7 @@ export async function prepararAmpliarClaseFija(
   admin: SupabaseClient,
   p: { studioId: string; socioId: string; claseFijaId: string | null; duracionMeses: number | null },
 ): Promise<PreparacionAmpliar> {
-  if (!p.claseFijaId || !p.duracionMeses) return { error: 'La petición no tiene clase fija: recházala.', status: 409 };
+  if (!p.claseFijaId || !p.duracionMeses) return { error: 'La petición no tiene clase fija: rechazala.', status: 409 };
   const oferta = await ofertaResuelta(admin, p.studioId, p.claseFijaId);
   if (!oferta) return { error: 'Esa clase fija ya no existe: rechaza la petición.', status: 409 };
   if (!oferta.duracionesMeses.includes(p.duracionMeses)) return { error: 'Esa duración ya no está disponible para esta clase fija.', status: 400 };
@@ -410,7 +410,7 @@ export async function prepararAmpliarClaseFija(
     (pf.estado === 'ACTIVA' || pf.estado === 'PAUSADA') && (!pf.vigenciaHasta || pf.vigenciaHasta >= hoy)
     && pf.diaSemana === f.diaSemana && pf.horaInicio.slice(0, 5) === f.hora && pf.salaId === f.salaId
     && (!pf.tipoClaseId || pf.tipoClaseId === f.tipoClaseId)));
-  if (cubridoras.some(c => !c)) return { error: 'No tienes esta clase fija: pídela primero.', status: 404 };
+  if (cubridoras.some(c => !c)) return { error: 'No tenés esta clase fija: pedila primero.', status: 404 };
 
   // Cuota y autorización, una vez por cada tipo de clase distinto entre sus franjas
   // (sus franjas pueden ser de tipos distintos, con cuotas distintas).
@@ -422,13 +422,13 @@ export async function prepararAmpliarClaseFija(
   const suscripciones = (susRows ?? []).map(mapSuscripcion);
   for (const tipoClaseId of new Set(oferta.franjasResueltas.map(f => f.tipoClaseId))) {
     if (!cuotaParaPlazaFija(p.socioId, suscripciones, planes, hoy, tipoClaseId)) {
-      return { error: 'Ya no tienes una cuota activa que incluya esta clase fija.', status: 409 };
+      return { error: 'Ya no tenés una cuota activa que incluya esta clase fija.', status: 409 };
     }
     const { data: tipo } = await admin.from('tipos_clase').select('requiere_autorizacion').eq('id', tipoClaseId).eq('studio_id', p.studioId).maybeSingle();
     if (tipo?.requiere_autorizacion) {
       const { data: permiso } = await admin.from('socio_tipos_clase_autorizados').select('tipo_clase_id')
         .eq('studio_id', p.studioId).eq('socio_id', p.socioId).eq('tipo_clase_id', tipoClaseId).maybeSingle();
-      if (!permiso) return { error: 'Esta clase necesita que el estudio te dé acceso: escríbeles y te la abren.', status: 409 };
+      if (!permiso) return { error: 'Esta clase necesita que el estudio te dé acceso: escribiles y te la abren.', status: 409 };
     }
   }
 
@@ -451,7 +451,7 @@ export async function aplicarAmpliarClaseFija(
       .eq('id', f.id).eq('studio_id', p.studioId).eq('socio_id', p.socioId);
     if (error) {
       capturarExcepcion(new Error(error.message), { tags: { area: 'clases-fijas' }, extra: { plazaId: f.id } });
-      return { error: 'No se ha podido ampliar la clase fija. Inténtalo de nuevo.' };
+      return { error: 'No se ha podido ampliar la clase fija. Intentalo de nuevo.' };
     }
   }
   return { ok: true };

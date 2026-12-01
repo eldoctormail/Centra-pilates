@@ -114,7 +114,7 @@ export async function conectarLector(
   p: { codigo: unknown; nombre: unknown; direccion: unknown },
 ): Promise<ResultadoConectar> {
   const fila = await leerFilaEstudio(admin, ctx.studioId);
-  if (!fila) return { ok: false, status: 500, error: 'No se ha podido leer el estudio. Inténtalo otra vez.' };
+  if (!fila) return { ok: false, status: 500, error: 'No se ha podido leer el estudio. Intentalo otra vez.' };
 
   // En el modo de prueba de Stripe no hay datáfono de verdad: se registra uno
   // simulado (`simulated-wpe`, o el simulado que se escriba).
@@ -135,7 +135,7 @@ export async function conectarLector(
     locationId = await asegurarUbicacion(ctx, fila, direccion);
   } catch (err) {
     console.error('[datafono:ubicacion]', detalle(err));
-    return { ok: false, status: 502, error: 'Stripe no ha aceptado la dirección del datáfono. Revísala y vuelve a intentarlo.', falta: 'direccion' };
+    return { ok: false, status: 502, error: 'Stripe no ha aceptado la dirección del datáfono. Revisala y volvé a intentarlo.', falta: 'direccion' };
   }
   // La ubicación se guarda ya, aunque el lector falle: el reintento la reutiliza
   // en vez de dejar otra huérfana en la cuenta del estudio.
@@ -165,7 +165,7 @@ export async function conectarLector(
     // reintento no choque con un lector a medias.
     await ctx.stripe.terminal.readers.del(reader.id, {}, opciones(ctx)).catch(() => {});
     console.error('[datafono:guardar]', errGuardar.message);
-    return { ok: false, status: 500, error: 'No se ha podido guardar el datáfono. Genera otro código y vuelve a intentarlo.' };
+    return { ok: false, status: 500, error: 'No se ha podido guardar el datáfono. Generá otro código y volvé a intentarlo.' };
   }
 
   const anterior = fila.stripe_terminal_reader_id;
@@ -190,7 +190,7 @@ export async function renombrarLector(
   } catch (err) {
     console.error('[datafono:renombrar]', detalle(err));
     if (noExiste(err)) return { ok: false, status: 404, error: 'Ese datáfono ya no está conectado.' };
-    return { ok: false, status: 502, error: 'No se ha podido cambiar el nombre. Inténtalo otra vez.' };
+    return { ok: false, status: 502, error: 'No se ha podido cambiar el nombre. Intentalo otra vez.' };
   }
 }
 
@@ -203,12 +203,12 @@ export async function desconectarLector(
   } catch (err) {
     if (!noExiste(err)) {
       console.error('[datafono:desconectar]', detalle(err));
-      return { ok: false, status: 502, error: 'Stripe no ha respondido. Inténtalo otra vez en un momento.' };
+      return { ok: false, status: 502, error: 'Stripe no ha respondido. Intentalo otra vez en un momento.' };
     }
   }
   const { error } = await admin.from('studios')
     .update({ stripe_terminal_reader_id: null })
     .eq('id', ctx.studioId).eq('stripe_terminal_reader_id', readerId);
-  if (error) return { ok: false, status: 500, error: 'No se ha podido guardar. Inténtalo otra vez.' };
+  if (error) return { ok: false, status: 500, error: 'No se ha podido guardar. Intentalo otra vez.' };
   return { ok: true };
 }

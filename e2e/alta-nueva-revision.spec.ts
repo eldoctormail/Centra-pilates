@@ -106,7 +106,7 @@ test.describe('paso 3: la semana es el Calendario de verdad', () => {
     await expect(page.getByTestId('semana-dibujada')).toHaveCount(0);
   });
 
-  test('en el móvil, la agenda del Calendario en el móvil', async ({ page }) => {
+  test('en el celular, la agenda del Calendario en el celular', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await montar(page, { pantalla: 'horario' });
     await irACuandoAbre(page);
@@ -116,7 +116,7 @@ test.describe('paso 3: la semana es el Calendario de verdad', () => {
     await expect(agenda.getByText('Cerrado', { exact: true })).toHaveCount(1);
     await expect(agenda.getByText('Sin clases', { exact: true })).toHaveCount(6);
     const desborda = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
-    expect(desborda, 'la pantalla se sale a lo ancho en el móvil').toBe(false);
+    expect(desborda, 'la pantalla se sale a lo ancho en el celular').toBe(false);
   });
 });
 
@@ -134,23 +134,23 @@ test.describe('paso 5: la app del cliente se toca y no escribe', () => {
     // Inicio, como una recién llegada; y las pestañas abren su pantalla, no «Entra».
     await expect(app.getByRole('heading', { name: 'Hola' })).toBeVisible({ timeout: 30_000 });
     await app.getByRole('link', { name: 'Actividad' }).click();
-    await expect(app.getByText('No tienes clases próximas')).toBeVisible({ timeout: 30_000 });
+    await expect(app.getByText('No tenés clases próximas')).toBeVisible({ timeout: 30_000 });
     await app.getByRole('link', { name: 'Perfil' }).click();
     await expect(app.getByText('Tu perfil')).toBeVisible({ timeout: 30_000 });
-    await expect(app.getByRole('heading', { name: /^Entra en/ })).toHaveCount(0);
+    await expect(app.getByRole('heading', { name: /^Entrá en/ })).toHaveCount(0);
     expect(red.catalogo, 'la app lee su catálogo (POST de lectura)').toBeGreaterThan(0);
 
     // Lo que escribiría, cortado en el propio marco.
     const frame = page.frames().find((f) => f.name() === 'tentare-solo-mirar' && f.url().includes('/portal/studio-carmen'));
     if (!frame) throw new Error('sin el marco de la app');
     const motivo = await frame.evaluate(() => fetch('/api/public/reserva', { method: 'POST', body: '{}' }).then(() => 'salió', (e: Error) => e.message));
-    expect(motivo).toBe('Vista previa del alta: aquí no se escribe nada');
+    expect(motivo).toBe('Vista previa del alta: acá no se escribe nada');
 
     // Y la puerta de entrada lo dice en vez de mandar un código.
     await frame.goto('/portal/studio-carmen/acceso/login');
     await app.getByLabel('Tu correo').fill('alguien@example.com');
     await app.getByRole('button', { name: 'Seguir' }).click();
-    await expect(app.getByText(/Es la vista previa de tu app: aquí no se manda ningún código/)).toBeVisible();
+    await expect(app.getByText(/Es la vista previa de tu app: acá no se manda ningún código/)).toBeVisible();
     expect(red.escriturasDesdeLaApp).toBe(0);
   });
 
@@ -166,7 +166,7 @@ test.describe('paso 5: la app del cliente se toca y no escribe', () => {
 });
 
 test.describe('tras el paso 5: «Tus primeros pasos», y la primera clase en el panel', () => {
-  test('cuenta lo que viene, con las tareas de «Pon en marcha tu estudio», y la línea del alta entera', async ({ page }) => {
+  test('cuenta lo que viene, con las tareas de «Poné en marcha tu estudio», y la línea del alta entera', async ({ page }) => {
     const { pet } = await montar(page, { pantalla: 'marca' });
     await expect(page.getByRole('heading', { name: 'Que se vea tu estudio' })).toBeVisible({ timeout: 30_000 });
     await page.getByRole('button', { name: 'Más tarde' }).first().click();
@@ -175,11 +175,11 @@ test.describe('tras el paso 5: «Tus primeros pasos», y la primera clase en el 
     await expect(page.getByRole('heading', { name: 'Ahora, tus primeros pasos' })).toBeVisible();
     const pasos = page.getByTestId('primeros-pasos-alta').locator('li');
     await expect(pasos).toHaveCount(4);
-    await expect(pasos.nth(0)).toContainText('Crea tu primera clase');
+    await expect(pasos.nth(0)).toContainText('Creá tu primera clase');
     await expect(pasos.nth(0)).toContainText('quién la da, en qué sala');
-    await expect(pasos.nth(1)).toContainText('Comparte el enlace de tu app');
-    await expect(pasos.nth(2)).toContainText('Trae a tus clientes');
-    await expect(pasos.nth(3)).toContainText('Recibe tu primera reserva');
+    await expect(pasos.nth(1)).toContainText('Compartí el enlace de tu app');
+    await expect(pasos.nth(2)).toContainText('Traé a tus clientes');
+    await expect(pasos.nth(3)).toContainText('Recibí tu primera reserva');
     // Los cinco del alta, hechos.
     const linea = page.getByTestId('linea-de-pasos');
     await expect(linea.locator('li')).toHaveCount(5);

@@ -7,7 +7,7 @@ export type MotivoNoAddon = 'cadena' | 'sin-suscripcion' | 'no-hace-falta' | 'im
 export const MENSAJE_NO_ADDON: Record<MotivoNoAddon, string> = {
   cadena: 'Tu sede va con el plan Cadena, que ya lo incluye todo.',
   'sin-suscripcion': 'Primero elige tu plan: los complementos se suman a Founding Studio.',
-  'no-hace-falta': 'Tu plan ya lo incluye: no tienes que pagarlo aparte.',
+  'no-hace-falta': 'Tu plan ya lo incluye: no tenés que pagarlo aparte.',
   impago: 'Tu último cobro no ha salido. Cuando esté al día podrás activar complementos.',
 };
 

@@ -135,7 +135,7 @@ export function EditorNiveles({ showToast }: { showToast: MostrarToast }) {
     // Los de más de cinco, por encima del último y en el mismo orden: nunca por debajo ni repetidos.
     const paso = Math.max(10, escala[escala.length - 1] - escala[escala.length - 2]);
     const sobrantes = act.slice(escala.length).map((f, i) => ({ ...f, umbral: escala[escala.length - 1] + paso * (i + 1), clasesTexto: undefined }));
-    if (sobrantes.length > 0) setNota(`Tienes más de cinco niveles: ${plural(sobrantes.length, 'el de más queda', 'los de más quedan')} por encima del último, y la escala cuenta como «a medida».`);
+    if (sobrantes.length > 0) setNota(`Tenés más de cinco niveles: ${plural(sobrantes.length, 'el de más queda', 'los de más quedan')} por encima del último, y la escala cuenta como «a medida».`);
     setFilas([...nuevas, ...sobrantes, ...resto]);
   }
 
@@ -169,7 +169,7 @@ export function EditorNiveles({ showToast }: { showToast: MostrarToast }) {
       showToast('Niveles guardados');
     } catch {
       // Sin respuesta no se sabe si llegó a guardarse: decirlo, no adivinarlo.
-      setError('No ha llegado la respuesta: no sabemos si se ha guardado. Recarga la página para comprobarlo.');
+      setError('No ha llegado la respuesta: no sabemos si se ha guardado. Recargá la página para comprobarlo.');
     } finally {
       setGuardando(false);
     }
@@ -212,7 +212,7 @@ export function EditorNiveles({ showToast }: { showToast: MostrarToast }) {
 
         {filas.length === 0 ? (
           <div className={cn(cardCls, 'p-6 text-center text-[13px] text-muted-foreground')}>
-            Aún no hay niveles. {porClase ? 'Elige un ritmo arriba para empezar con cinco.' : ''}
+            Aún no hay niveles. {porClase ? 'Elegí un ritmo arriba para empezar con cinco.' : ''}
             {!porClase && (
               <button type="button" className={cn(btnSecondary, 'ml-2')}
                 onClick={() => setFilas(NOMBRES_SUGERIDOS.map((nombre, i) => ({ clave: nuevaClave(), nombre, umbral: [0, 200, 500, 1000, 2000][i], color: COLOR_NIVEL_NUEVO, icono: i === NOMBRES_SUGERIDOS.length - 1 ? 'corona' : 'estrella', beneficios: '', activo: true })))}>
@@ -295,14 +295,14 @@ export function EditorNiveles({ showToast }: { showToast: MostrarToast }) {
               const numero = fs.filter((x) => x.activo).length + 1;
               return [...fs, { clave: nuevaClave(), nombre: '', umbral: ultimo + (porClase ? Math.max(10, Math.round(10 * porClase)) : 100), color: COLOR_NIVEL_NUEVO, icono: String(numero), beneficios: '', activo: true }];
             })}>
-            <Plus size={14} className="mr-1 inline" aria-hidden />Añadir un nivel
+            <Plus size={14} className="mr-1 inline" aria-hidden />Agregar un nivel
           </button>
         )}
 
         <div className={cn(cardCls, 'p-4 text-[12.5px]')} data-testid="vista-previa-niveles">
           <p className="font-semibold text-foreground">Así quedarían los clientes con {moneda}</p>
           {datos.estado === 'cargando' && <p className="mt-1 text-muted-foreground">Calculando…</p>}
-          {datos.estado === 'error' && <p role="alert" className="mt-1 font-medium text-destructive">No se han podido leer los {moneda} de tus clientes, así que ahora no se puede guardar. Vuelve a intentarlo en un rato.</p>}
+          {datos.estado === 'error' && <p role="alert" className="mt-1 font-medium text-destructive">No se han podido leer los {moneda} de tus clientes, así que ahora no se puede guardar. Volvé a intentarlo en un rato.</p>}
           {reparto && (
             <p className="mt-1 text-muted-foreground">
               {[...activas].sort((a, b) => a.umbral - b.umbral).map((f) => `${f.nombre || 'Sin nombre'}: ${reparto.porNivel.get(f.id ?? f.clave) ?? 0}`).join(' · ')}
@@ -327,7 +327,7 @@ export function EditorNiveles({ showToast }: { showToast: MostrarToast }) {
             </span>
           </p>
         )}
-        {nombreVacio && <p role="alert" className="text-[12.5px] font-medium text-destructive">Ponle nombre a cada nivel para poder guardar.</p>}
+        {nombreVacio && <p role="alert" className="text-[12.5px] font-medium text-destructive">Ponele nombre a cada nivel para poder guardar.</p>}
         {nombresRepetidos && <p role="alert" className="text-[12.5px] font-medium text-destructive">Dos niveles activos se llaman igual: cambia uno.</p>}
         {umbralesRepetidos && <p role="alert" className="text-[12.5px] font-medium text-destructive">Dos niveles activos empiezan en el mismo punto: cambia uno.</p>}
         {error && <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-[13px] font-medium text-destructive">{error}</p>}

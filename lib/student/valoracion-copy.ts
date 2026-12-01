@@ -92,22 +92,22 @@ export const PASO_COPY: Record<IdPaso, CopyPaso> = {
   consentimiento: { titulo: CONSENTIMIENTO_SALUD_TITULO },
   objetivos: {
     titulo: '¿Qué te gustaría conseguir?',
-    ayuda: 'Marca todo lo que encaje contigo. No hay respuestas mejores ni peores.',
+    ayuda: 'Marcá todo lo que encaje con vos. No hay respuestas mejores ni peores.',
   },
   principal: {
     titulo: '¿Y si tuvieras que quedarte con una?',
-    ayuda: 'Nos ayuda a saber por dónde empezar contigo.',
+    ayuda: 'Nos ayuda a saber por dónde empezar con vos.',
   },
   experiencia: {
     titulo: '¿Habías hecho Pilates antes?',
   },
   nivel: {
     titulo: '¿Cómo dirías que estás ahora?',
-    ayuda: 'Es tu impresión, no un examen. Puedes cambiarla cuando quieras.',
+    ayuda: 'Es tu impresión, no un examen. Podés cambiarla cuando quieras.',
   },
   cuerpo: {
-    titulo: '¿Cómo sientes tu cuerpo?',
-    ayuda: 'Piensa en un día normal, no en tu mejor día.',
+    titulo: '¿Cómo sentís tu cuerpo?',
+    ayuda: 'Pensá en un día normal, no en tu mejor día.',
   },
   molestias: {
     titulo: '¿Hay algo que debamos tener en cuenta?',
@@ -115,23 +115,23 @@ export const PASO_COPY: Record<IdPaso, CopyPaso> = {
   },
   zonas: {
     titulo: '¿En qué zona?',
-    ayuda: 'Marca las que correspondan.',
+    ayuda: 'Marcá las que correspondan.',
   },
   detalle: {
-    titulo: '¿Quieres contarnos algo más?',
-    ayuda: 'Con una frase basta. Si prefieres contarlo en persona, salta este paso.',
+    titulo: '¿Querés contarnos algo más?',
+    ayuda: 'Con una frase basta. Si preferís contarlo en persona, salta este paso.',
   },
   habitos: {
-    titulo: '¿Te mueves fuera de aquí?',
+    titulo: '¿Te movés fuera de acá?',
     ayuda: 'Otro deporte, caminar, nadar… lo que sea. Todo esto es opcional.',
   },
   expectativas: {
     titulo: '¿Cómo te gustaría sentirte dentro de unas semanas?',
-    ayuda: 'Opcional, pero es lo que más nos dice de ti.',
+    ayuda: 'Opcional, pero es lo que más nos dice de vos.',
   },
   resumen: {
-    titulo: 'Esto es lo que nos has contado',
-    ayuda: 'Repásalo con calma. Puedes cambiar cualquier cosa.',
+    titulo: 'Esto es lo que nos contaste',
+    ayuda: 'Repasalo con calma. Podés cambiar cualquier cosa.',
   },
 
 };
@@ -159,9 +159,9 @@ export const BLOQUE_TITULO: Partial<Record<IdPaso, string>> = {
 
 export function textoConsentimientoSalud(nombreEstudio: string): string {
   return [
-    `Lo siguiente son molestias o lesiones, y eso es información sobre tu salud. La ley la protege de forma especial, así que solo la guardamos si tú nos dices que sí.`,
-    `Si aceptas, ${nombreEstudio} podrá ver lo que cuentes aquí para adaptar tus clases. No lo verá nadie más, no se usa para nada que no sea eso, y puedes pedir que se borre cuando quieras.`,
-    `Si prefieres que no, no pasa nada: terminas tu valoración igual y te saltas esta parte.`,
+    `Lo siguiente son molestias o lesiones, y eso es información sobre tu salud. La ley la protege de forma especial, así que solo la guardamos si vos nos decís que sí.`,
+    `Si aceptás, ${nombreEstudio} podrá ver lo que cuentes acá para adaptar tus clases. No lo verá nadie más, no se usa para nada que no sea eso, y podés pedir que se borre cuando quieras.`,
+    `Si preferís que no, no pasa nada: terminas tu valoración igual y te saltás esta parte.`,
   ].join('\n\n');
 }
 
@@ -170,8 +170,8 @@ export const CONSENTIMIENTO_SALUD_MENOR_TITULO = 'Esta parte la vemos en el estu
 
 export function textoConsentimientoSaludMenor(nombreEstudio: string): string {
   return [
-    `Como tienes menos de ${EDAD_MINIMA_CONSENTIMIENTO_SALUD} años, no guardamos información sobre tu salud solo con tu permiso.`,
-    `Si hay algo que ${nombreEstudio} deba saber, como una lesión o una molestia, cuéntaselo en el estudio con tu padre, tu madre o tu tutor legal: allí lo apuntan con su autorización.`,
-    `Tu valoración la puedes terminar igual: nos saltamos esta parte.`,
+    `Como tenés menos de ${EDAD_MINIMA_CONSENTIMIENTO_SALUD} años, no guardamos información sobre tu salud solo con tu permiso.`,
+    `Si hay algo que ${nombreEstudio} deba saber, como una lesión o una molestia, contáselo en el estudio con tu padre, tu madre o tu tutor legal: allí lo apuntan con su autorización.`,
+    `Tu valoración la podés terminar igual: nos saltamos esta parte.`,
   ].join('\n\n');
 }

@@ -42,7 +42,7 @@ async function abrir(page: Page, ruta: string, o: Opciones = {}) {
   return { escrituras };
 }
 
-test('el curso «Conoce Centra» ofrece «Cambiar a Centra» a quien gestiona clientas', async ({ page }) => {
+test('el curso «Conocé Centra» ofrece «Cambiar a Centra» a quien gestiona clientas', async ({ page }) => {
   await abrir(page, 'primeros-pasos');
   const enlace = page.getByRole('link', { name: /Cambiar a Centra/ });
   await expect(enlace).toBeVisible({ timeout: 300_000 });
@@ -58,7 +58,7 @@ test('«Cambiar a Centra» enseña los 11 pasos, los límites y no inventa pasos
   await expect(page.locator('li[data-paso]')).toHaveCount(11);
   await expect(page.getByText(/tarjetas guardadas/i).first()).toBeVisible();
   // Sin origen elegido no hay guía de exportación.
-  await expect(page.getByTestId('guia-origen')).toContainText('Elige antes de qué software vienes');
+  await expect(page.getByTestId('guia-origen')).toContainText('Elegí antes de qué software venís');
 });
 
 test('elegir el software de origen guarda el diagnóstico y enseña su guía con fecha y fuente', async ({ page }) => {
@@ -91,7 +91,7 @@ test('si el servidor no guarda el paso, la pantalla lo dice y no lo da por hecho
   await expect(page.getByTestId('estado-diagnostico')).not.toHaveText('Completado');
 });
 
-test('el vídeo de una lección va con fachada: no se pide nada a Vimeo hasta pulsar reproducir', async ({ page }) => {
+test('el vídeo de una lección va con fachada: no se pide nada a Vimeo hasta tocar reproducir', async ({ page }) => {
   const aVimeo: string[] = [];
   page.on('request', (q) => { if (q.url().includes('vimeo.com')) aVimeo.push(q.url()); });
   await page.route('**/player.vimeo.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
@@ -100,7 +100,7 @@ test('el vídeo de una lección va con fachada: no se pide nada a Vimeo hasta pu
   });
   const reproducir = page.getByRole('button', { name: /reproducir/i });
   await expect(reproducir).toBeVisible({ timeout: 300_000 });
-  expect(aVimeo, 'se pidió algo a Vimeo antes de pulsar').toEqual([]);
+  expect(aVimeo, 'se pidió algo a Vimeo antes de tocar').toEqual([]);
   await reproducir.click();
   await expect(page.locator('iframe[src*="player.vimeo.com"]')).toHaveAttribute('src', /dnt=1/);
 });
@@ -116,7 +116,7 @@ test('la /academy pública es un escaparate: enseña el curso y manda al panel, 
   const res = await request.get('/academy');
   expect(res.status()).toBe(200);
   const html = await res.text();
-  expect(html).toContain('Aprende a sacar el máximo partido a Centra');
+  expect(html).toContain('Aprendé a sacar el máximo partido a Centra');
   expect(html).toContain('/soluciones/cambiar-de-software');
   expect(html).not.toContain('player.vimeo.com');
 });

@@ -53,10 +53,10 @@ export function NotificationPreferences({ role, studioId, getHeaders }: {
     setActivando(false);
     if (r.ok) { setAvisoPush({ tipo: 'ok', texto: '¡Listo! Recibirás avisos en este dispositivo.' }); return; }
     const msg: Record<string, string> = {
-      denied: 'Has bloqueado las notificaciones. Actívalas desde los ajustes del navegador para este sitio.',
-      unsupported: 'Este navegador no admite push. En iPhone: instala la app en la pantalla de inicio (Compartir → Añadir a inicio) y ábrela desde ahí.',
-      'sin-clave': 'Las notificaciones push aún no están listas en el servidor. Espera unos minutos e inténtalo de nuevo.',
-      error: 'No se ha podido activar. Cierra y vuelve a abrir la app e inténtalo de nuevo.',
+      denied: 'Bloqueaste las notificaciones. Activalas desde los ajustes del navegador para este sitio.',
+      unsupported: 'Este navegador no admite push. En iPhone: instala la app en la pantalla de inicio (Compartir → Agregar a inicio) y abrila desde ahí.',
+      'sin-clave': 'Las notificaciones push aún no están listas en el servidor. Esperá unos minutos e intentalo de nuevo.',
+      error: 'No se ha podido activar. Cerrá y volvé a abrir la app e intentalo de nuevo.',
     };
     setAvisoPush({ tipo: 'error', texto: (msg[r.motivo] ?? 'No se ha podido activar.') + (r.detalle ? ` (${r.detalle})` : '') });
   }
@@ -90,7 +90,7 @@ export function NotificationPreferences({ role, studioId, getHeaders }: {
     const ok = await guardarPreferencia(getHeaders, studioId, cat, siguiente);
     if (!ok) {
       setPrefs(p => ({ ...p, [cat]: actual }));
-      setErrorGuardado('No se ha podido guardar la preferencia. Inténtalo otra vez.');
+      setErrorGuardado('No se ha podido guardar la preferencia. Intentalo otra vez.');
     }
   }
 
@@ -144,10 +144,10 @@ export function NotificationPreferences({ role, studioId, getHeaders }: {
     {verComo && estado && (
       <p role="note" data-testid="avisos-como-texto" className="text-[12.5px] text-muted-foreground rounded-xl bg-muted/40 px-3.5 py-2.5">
         {{
-          denied: 'Pulsa el candado junto a la dirección de la web → Notificaciones → Permitir, y recarga la página. En iPhone: Ajustes → Notificaciones → tu app.',
-          'ios-sin-instalar': 'En Safari: Compartir → Añadir a pantalla de inicio. Abre Centra desde ese icono y vuelve aquí: aparecerá el botón Activar.',
-          unsupported: 'Este navegador no admite avisos al móvil. Prueba con Chrome, Edge o Safari actualizados (en iPhone, con la app instalada en inicio).',
-          'sin-clave': 'Los avisos aún no están listos en el servidor. Inténtalo de nuevo en unos minutos.',
+          denied: 'Tocá el candado junto a la dirección de la web → Notificaciones → Permitir, y recargá la página. En iPhone: Ajustes → Notificaciones → tu app.',
+          'ios-sin-instalar': 'En Safari: Compartir → Agregar a pantalla de inicio. Abrí Centra desde ese icono y volvé acá: aparecerá el botón Activar.',
+          unsupported: 'Este navegador no admite avisos al celular. Probá con Chrome, Edge o Safari actualizados (en iPhone, con la app instalada en inicio).',
+          'sin-clave': 'Los avisos aún no están listos en el servidor. Intentalo de nuevo en unos minutos.',
         }[estado as 'denied' | 'ios-sin-instalar' | 'unsupported' | 'sin-clave'] ?? ''}
       </p>
     )}

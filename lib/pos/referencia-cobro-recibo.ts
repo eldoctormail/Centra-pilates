@@ -84,7 +84,7 @@ export function mensajeCajaAntesDeCobrar(r: { motivo: string; mensaje: string })
     return 'El cobro anterior de este recibo ya ha entrado: aparecerá cobrado en unos segundos. No lo vuelvas a cobrar.';
   }
   if (r.motivo === 'COBRO_EN_EL_MOSTRADOR') {
-    return 'Hay otro cobro de este recibo en marcha, así que no se ha empezado este. Espera a que termine o cancélalo.';
+    return 'Hay otro cobro de este recibo en marcha, así que no se ha empezado este. Esperá a que termine o cancelalo.';
   }
   return r.mensaje;
 }
@@ -113,7 +113,7 @@ export function vidaDelCobroDeLaCaja(estado: EstadoPagoPOS | null | 'SIN_LEER'):
  * en el estudio. En unos minutos el recibo sale cobrado, o se puede pagar.
  */
 export const MENSAJE_PAGO_ONLINE_CON_COBRO_DE_LA_CAJA =
-  'Este recibo no se puede pagar online ahora mismo. Vuelve a mirarlo en unos minutos.';
+  'Este recibo no se puede pagar online ahora mismo. Volvé a mirarlo en unos minutos.';
 
 /** Por qué se cancela: el recibo cambió (0 filas) o no se pudo guardar (error). */
 export type MotivoCancelacion = 'CAMBIO' | 'ERROR_AL_GUARDAR';
@@ -141,8 +141,8 @@ export function respuestaTrasCancelar(
     return {
       confirmado: true, http,
       mensaje: motivo === 'CAMBIO'
-        ? `${CAMBIO} Hemos cancelado el cobro. Recarga la página antes de volver a cobrar.`
-        : 'No se ha podido iniciar el cobro: vuelve a intentarlo.',
+        ? `${CAMBIO} Hemos cancelado el cobro. Recargá la página antes de volver a cobrar.`
+        : 'No se ha podido iniciar el cobro: volvé a intentarlo.',
     };
   }
   if (estado === 'PAGADO') {
@@ -150,6 +150,6 @@ export function respuestaTrasCancelar(
   }
   return {
     confirmado: false, http,
-    mensaje: `${causa} Hemos pedido cancelar el cobro, pero no podemos confirmarlo todavía: si el cliente llega a pagar, no se lo vuelvas a cobrar. Revisa el recibo en Cobros.`,
+    mensaje: `${causa} Hemos pedido cancelar el cobro, pero no podemos confirmarlo todavía: si el cliente llega a pagar, no se lo vuelvas a cobrar. Revisá el recibo en Cobros.`,
   };
 }

@@ -125,7 +125,7 @@ test('dos formularios vacíos no comparten la lista de clases', () => {
 
 test('erroresPlan señala el campo, no una frase suelta', () => {
   const e = erroresPlan({ ...planVacio(), tipo: 'BONO' });
-  assert.equal(e.nombre, 'Ponle un nombre a la tarifa');
+  assert.equal(e.nombre, 'Ponele un nombre a la tarifa');
   assert.equal(e.precio, 'Falta el precio');
   assert.equal(e.sesiones, 'Un bono necesita cuántas sesiones incluye');
 });
@@ -156,7 +156,7 @@ test('un precio que no es un número se explica como tal', () => {
 test('motivoNoGuardable sigue diciendo lo mismo que antes, en el mismo orden', () => {
   // La otra pantalla de tarifas (configuración) la usa tal cual: afinar la
   // presentación aquí no puede cambiarle el comportamiento allí.
-  assert.equal(motivoNoGuardable(planVacio()), 'Ponle un nombre a la tarifa');
+  assert.equal(motivoNoGuardable(planVacio()), 'Ponele un nombre a la tarifa');
   assert.equal(motivoNoGuardable({ ...planVacio(), nombre: 'X' }), 'Falta el precio');
   assert.equal(motivoNoGuardable({ ...planVacio(), nombre: 'X', precio: '-1' }), 'El precio no puede ser negativo');
   assert.equal(

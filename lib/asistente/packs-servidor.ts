@@ -85,7 +85,7 @@ export async function crearCheckoutPack(o: {
         tax_behavior: 'inclusive',
         product_data: {
           name: nombre,
-          description: `Pack de consultas de «Pregúntale a Centra». Se gastan después de las de tu plan y caducan a los ${PACK_CADUCA_MESES} meses.`,
+          description: `Pack de consultas de «Preguntale a Centra». Se gastan después de las de tu plan y caducan a los ${PACK_CADUCA_MESES} meses.`,
         },
       },
     }],

@@ -55,7 +55,7 @@ export function DialogoCobroEnLote({ ids, metodo, abierto, onCerrar, avisos }: {
       const guardados = desenlaces.filter(d => d.resultado === 'aplicada').length;
       const sinRenovar = desenlaces.filter(d => d.resultado === 'aplicada' && d.renovacionFallida).length;
       if (sinRenovar > 0) {
-        avisos.error(`${sinRenovar} ${sinRenovar === 1 ? 'cobro registrado' : 'cobros registrados'}, pero sin poder renovar el plan: renuévalo a mano desde la ficha del cliente.`);
+        avisos.error(`${sinRenovar} ${sinRenovar === 1 ? 'cobro registrado' : 'cobros registrados'}, pero sin poder renovar el plan: renovalo a mano desde la ficha del cliente.`);
       }
       const anuladas = desenlaces.filter(d => d.resultado === 'penalizacion_anulada').length;
       setResultado({ guardados, yaEstaban, fallidos, sinConfirmar, anuladas });
@@ -99,7 +99,7 @@ export function DialogoCobroEnLote({ ids, metodo, abierto, onCerrar, avisos }: {
                   <li>se renuevan <strong className="text-foreground">{cuotas} cuota{cuotas !== 1 ? 's' : ''}</strong> (se recarga el bono o se alarga el mes).</li>
                 )}
               </ul>
-              <p className="pt-1 text-[13px] font-semibold text-foreground">Esto no se puede deshacer: si después le devuelves el dinero, la renovación no se deshace sola.</p>
+              <p className="pt-1 text-[13px] font-semibold text-foreground">Esto no se puede deshacer: si después le devolvés el dinero, la renovación no se deshace sola.</p>
             </div>
             <div className="flex gap-3">
               <button onClick={cerrar} className="flex-1 rounded-xl border border-border py-2.5 text-sm font-bold text-foreground transition-colors hover:bg-background">
@@ -143,12 +143,12 @@ export function DialogoCobroEnLote({ ids, metodo, abierto, onCerrar, avisos }: {
               )}
               {resultado.sinConfirmar > 0 && (
                 <p className="mt-1 max-w-sm text-sm text-warning">
-                  {resultado.sinConfirmar} no se {resultado.sinConfirmar === 1 ? 'ha' : 'han'} podido confirmar. Comprueba si {resultado.sinConfirmar === 1 ? 'figura cobrado' : 'figuran cobrados'} antes de volver a intentarlo.
+                  {resultado.sinConfirmar} no se {resultado.sinConfirmar === 1 ? 'ha' : 'han'} podido confirmar. Comprobá si {resultado.sinConfirmar === 1 ? 'figura cobrado' : 'figuran cobrados'} antes de volver a intentarlo.
                 </p>
               )}
               {resultado.fallidos > 0 && (
                 <p className="mt-1 max-w-sm text-sm text-warning">
-                  {resultado.fallidos} no se {resultado.fallidos === 1 ? 'ha podido guardar' : 'han podido guardar'} y {resultado.fallidos === 1 ? 'sigue' : 'siguen'} sin cobrar. Vuelve a intentarlo.
+                  {resultado.fallidos} no se {resultado.fallidos === 1 ? 'ha podido guardar' : 'han podido guardar'} y {resultado.fallidos === 1 ? 'sigue' : 'siguen'} sin cobrar. Volvé a intentarlo.
                 </p>
               )}
             </div>

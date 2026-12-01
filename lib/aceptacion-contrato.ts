@@ -50,7 +50,7 @@ export function resultadoAceptacion(r: unknown): ResultadoAceptacion {
     // Repetir (doble toque, reintento del alta) no es un error.
     case 'YA_CONSTABA': return { ok: true, cambiado: false };
     case 'SOCIA_NO_ENCONTRADA': return { ok: false, status: 404, error: 'No encontramos esa ficha en el estudio.' };
-    default: return { ok: false, status: 500, error: 'No hemos podido registrar la aceptación de las condiciones. Inténtalo de nuevo.' };
+    default: return { ok: false, status: 500, error: 'No hemos podido registrar la aceptación de las condiciones. Intentalo de nuevo.' };
   }
 }
 

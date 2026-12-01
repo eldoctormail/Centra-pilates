@@ -42,6 +42,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ clases });
   } catch (err) {
     return errorInterno('public/historial:POST', err,
-      'No hemos podido cargar tu historial. Vuelve a intentarlo.');
+      'No hemos podido cargar tu historial. Volvé a intentarlo.');
   }
 }

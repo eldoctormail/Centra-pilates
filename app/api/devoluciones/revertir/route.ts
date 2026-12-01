@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
   // en vez de escribir algo distinto de lo que vio.
   if (body.huella && body.huella !== huellaDe(reversion)) {
     return NextResponse.json({
-      error: 'La suscripción ha cambiado desde que se te mostró. Vuelve a revisarlo.',
+      error: 'La suscripción ha cambiado desde que se te mostró. Volvé a revisarlo.',
       recalculo: reversion,
     }, { status: 409 });
   }
@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
     .eq('id', dev.suscripcion_id).eq('studio_id', sesion.studioId).select('id');
   if (error || !revertidas?.length) {
     console.error('[devoluciones] no se pudo revertir la entrega', dev.id, error?.message ?? 'sin filas afectadas');
-    return NextResponse.json({ error: 'No se ha podido revertir. Inténtalo de nuevo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido revertir. Intentalo de nuevo.' }, { status: 500 });
   }
 
   // Libro de auditoría: quitar sesiones o fecha a una clienta es un ajuste de dinero. Esta ruta usa

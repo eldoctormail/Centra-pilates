@@ -85,7 +85,7 @@ function UsoDelPlan({ estado, className }: { estado: EstadoBilling | null; class
       </Link>
       <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">
         Cuentan las que pueden reservar ahora (cuota vigente o bono con sesiones) o han venido en los últimos {DIAS_VINO_HACE_POCO} días.
-        {uso.excedido && ' Has pasado el tope de tu plan: el plan Estudio no tiene límite.'}
+        {uso.excedido && ' Pasaste el tope de tu plan: el plan Estudio no tiene límite.'}
       </p>
     </div>
   );
@@ -122,8 +122,8 @@ function fraseSueltoQueSeCancela(s: PlanSueltoQueCancelaCadena): string {
       + 'y cancelar no lo detiene: si llega a cobrarse, ese mes no se devuelve.';
   }
   const pagado = fechaLarga(s.pagadoHasta);
-  return `${cual}, de ${precio(info.precioMes)}/mes, se cancela al activar Cadena: dejas de pagarlo desde ese momento`
-    + (pagado ? `, y el mes que ya has pagado (hasta el ${pagado}) no se devuelve.` : '.');
+  return `${cual}, de ${precio(info.precioMes)}/mes, se cancela al activar Cadena: dejás de pagarlo desde ese momento`
+    + (pagado ? `, y el mes que ya pagaste (hasta el ${pagado}) no se devuelve.` : '.');
 }
 
 /**
@@ -314,20 +314,20 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
   const bloqueo = !embebida && !cargando && !yaPaga && !gratis && pruebaAgotada;
 
   const textoEstado = gratis
-    ? 'Gratis mientras tu estudio crece. Cuando pase de los límites, eliges cómo seguir en un momento.'
+    ? 'Gratis mientras tu estudio crece. Cuando pase de los límites, elegís cómo seguir en un momento.'
     : yaPaga && enImpago
     ? (CON_MERCADOPAGO
       ? 'Tu último cobro no salió. Revisá la tarjeta en tus suscripciones de Mercado Pago para ponerte al día.'
-      : 'Tu último cobro no ha salido. Actualiza la tarjeta en «Facturas, tarjeta y cambio de plan» para ponerte al día.')
+      : 'Tu último cobro no ha salido. Actualizá la tarjeta en «Facturas, tarjeta y cambio de plan» para ponerte al día.')
     : yaPaga
     ? (CON_MERCADOPAGO
       ? 'Está al día. Podés cambiar de plan o darte de baja cuando quieras.'
-      : 'Está al día. Puedes cambiar de plan, ver tus facturas o actualizar la tarjeta cuando quieras.')
+      : 'Está al día. Podés cambiar de plan, ver tus facturas o actualizar la tarjeta cuando quieras.')
     : pruebaAgotada
-      ? 'Tus datos están intactos: no se ha borrado nada. Elige un plan y sigues justo donde lo dejaste.'
+      ? 'Tus datos están intactos: no se ha borrado nada. Elegí un plan y seguís justo donde lo dejaste.'
       : enPrueba
-        ? 'Estás en tu prueba gratuita. Elige plan cuando quieras — si no lo haces, no se te cobra nada: la prueba simplemente termina.'
-        : 'Sin permanencia. Cancela cuando quieras.';
+        ? 'Estás en tu prueba gratuita. Elegí plan cuando quieras — si no lo hacés, no se te cobra nada: la prueba simplemente termina.'
+        : 'Sin permanencia. Cancelá cuando quieras.';
 
   return (
     <div id={embebida ? undefined : 'tu-plan'} className={embebida ? undefined : 'min-h-dvh bg-background'}>
@@ -348,7 +348,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
             <header className="mb-7">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-[27px] font-extrabold leading-tight tracking-tight text-foreground sm:text-[34px]">
-                  {gratis ? 'Tu plan' : yaPaga ? 'Tu suscripción' : pruebaAgotada ? 'Tu prueba ha terminado' : 'Elige tu plan'}
+                  {gratis ? 'Tu plan' : yaPaga ? 'Tu suscripción' : pruebaAgotada ? 'Tu prueba ha terminado' : 'Elegí tu plan'}
                 </h1>
                 <AyudaDePantalla ruta="/suscripcion" />
               </div>
@@ -368,7 +368,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
             ) : confirmacionAgotada ? (
               <div className="mb-5 rounded-xl border border-warning/25 bg-warning/10 px-4 py-3 text-[13.5px] text-warning">
                 {NOMBRE_PASARELA} aceptó el pago, pero su confirmación todavía no nos ha llegado y tu plan aún no aparece activo.
-                Vuelve a mirar en unos minutos; si sigue igual, escríbenos a {LEGAL.emailSoporte}.
+                Volvé a mirar en unos minutos; si sigue igual, escribinos a {LEGAL.emailSoporte}.
               </div>
             ) : (
               <div className="mb-5 flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-[13.5px] text-muted-foreground">
@@ -379,7 +379,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
           )}
           {retornoCheckout === 'cancel' && (
             <div className="mb-5 rounded-xl border border-border bg-card px-4 py-3 text-[13.5px] text-muted-foreground">
-              Has salido del pago sin terminarlo: no se ha cobrado nada.
+              Saliste del pago sin terminarlo: no se ha cobrado nada.
             </div>
           )}
           {error && (
@@ -391,8 +391,8 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
 
         {!cargando && !stripeListo && !activo && (
           <div className="mb-5 rounded-xl border border-warning/25 bg-warning/10 px-4 py-3 text-[13.5px] text-warning">
-            Todavía no se puede contratar desde aquí: estamos terminando de configurar los pagos por nuestro lado.
-            Escríbenos a {LEGAL.emailSoporte} y lo activamos contigo.
+            Todavía no se puede contratar desde acá: estamos terminando de configurar los pagos por nuestro lado.
+            Escribinos a {LEGAL.emailSoporte} y lo activamos con vos.
           </div>
         )}
 
@@ -417,9 +417,9 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
           <div className="flex flex-col gap-4">
             <CabeceraPlanGratis />
             <UsoPlanGratis gratis={gratis} />
-            <section aria-label={seHaPasado ? 'Elige cómo seguir' : 'Cuando quieras crecer'} className="rounded-t-card border border-border bg-card p-5 shadow-t-card sm:p-6">
-              <h2 className="text-[16px] font-semibold text-foreground">{seHaPasado ? 'Elige cómo seguir' : 'Cuando quieras crecer'}</h2>
-              <p className="text-[12.5px] text-muted-foreground">{seHaPasado ? 'Sin límites de reservas y sin permanencia. Mira qué incluye cada plan antes de elegir.' : 'Sin permanencia. Si un día pasas de los límites, te lo decimos antes.'}</p>
+            <section aria-label={seHaPasado ? 'Elegí cómo seguir' : 'Cuando quieras crecer'} className="rounded-t-card border border-border bg-card p-5 shadow-t-card sm:p-6">
+              <h2 className="text-[16px] font-semibold text-foreground">{seHaPasado ? 'Elegí cómo seguir' : 'Cuando quieras crecer'}</h2>
+              <p className="text-[12.5px] text-muted-foreground">{seHaPasado ? 'Sin límites de reservas y sin permanencia. Mirá qué incluye cada plan antes de elegir.' : 'Sin permanencia. Si un día pasás de los límites, te lo decimos antes.'}</p>
               {/* Crecer es Founding Studio de pago, 29 €/mes y lo mismo sin límites (fundador, 15-oct-2026:
                   «cuando pasa de esos limites cuesta 29€»): va el primero y elegido, también dentro del gratis.
                   Estudio y Cadena se ofrecen, pero nunca se eligen solos. */}
@@ -459,7 +459,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
                     {accion === 'suscribir' && <Loader2 size={15} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}
                     {accion === 'suscribir' ? `Redirigiendo a ${NOMBRE_PASARELA}…` : `Pasarme a ${PLAN_INFO[elegido].nombre} · ${precio(importeDe(PLAN_INFO[elegido].precioMes, estado?.anual ? intervalo : 'mensual'))}/${estado?.anual && intervalo === 'anual' ? 'año' : 'mes'}`}
                   </button>
-                  <p className="mt-2 text-[12.5px] text-muted-foreground">Tus datos y tu app siguen igual. Puedes cancelar cuando quieras desde esta misma pantalla.</p>
+                  <p className="mt-2 text-[12.5px] text-muted-foreground">Tus datos y tu app siguen igual. Podés cancelar cuando quieras desde esta misma pantalla.</p>
                 </>
               ) : (
                 <p className="mt-4 rounded-xl bg-muted px-4 py-3 text-[13.5px] text-muted-foreground">Solo la propietaria puede cambiar de plan.</p>
@@ -602,8 +602,8 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
                   </button>
                   <p className="mt-2.5 text-center text-[12.5px] text-muted-foreground">
                     {enPrueba
-                      ? `El cobro empieza hoy y tu prueba de ${TRIAL_DIAS} días se da por terminada. Puedes cancelar cuando quieras.`
-                      : 'Puedes cancelar cuando quieras desde esta misma pantalla.'}
+                      ? `El cobro empieza hoy y tu prueba de ${TRIAL_DIAS} días se da por terminada. Podés cancelar cuando quieras.`
+                      : 'Podés cancelar cuando quieras desde esta misma pantalla.'}
                   </p>
                 </>
               ) : (
@@ -617,8 +617,8 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
             return bloqueo ? (
               <PantallaBloqueo
                 titulo="Tu prueba ha terminado"
-                frase="Tus datos están intactos: no se ha borrado nada. Elige un plan y sigues justo donde lo dejaste."
-                pildoras={['Sin permanencia', 'Cancela cuando quieras']}
+                frase="Tus datos están intactos: no se ha borrado nada. Elegí un plan y seguís justo donde lo dejaste."
+                pildoras={['Sin permanencia', 'Cancelá cuando quieras']}
                 anclaPlanes="planes"
               >{elegirPlan}</PantallaBloqueo>
             ) : (<>

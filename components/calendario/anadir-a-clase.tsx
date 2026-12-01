@@ -31,9 +31,9 @@ import { AnadirReservaPlataforma } from './anadir-reserva-plataforma';
 // tiene y qué hacer, en su ficha.
 
 const QUE_HACER_CON_SU_CUOTA: Record<MotivoCuotaQueNoCubre, (nombre: string) => string> = {
-  VENCIDA: n => `Su cuota «${n}» está vencida, a falta de cobrarle la renovación: cóbrasela en Cobros y entrará con ella. No le des otra: pagaría el mes dos veces.`,
-  PAUSADA: n => `Tiene la cuota «${n}» en pausa: si vuelve, reanúdala en su ficha.`,
-  NO_INCLUYE_LA_CLASE: n => `Su cuota «${n}» no incluye esta clase. Si se la cambias, hazlo en su ficha («Cambiar plan»), donde se ve qué sustituye.`,
+  VENCIDA: n => `Su cuota «${n}» está vencida, a falta de cobrarle la renovación: cobrásela en Cobros y entrará con ella. No le des otra: pagaría el mes dos veces.`,
+  PAUSADA: n => `Tiene la cuota «${n}» en pausa: si vuelve, reanudala en su ficha.`,
+  NO_INCLUYE_LA_CLASE: n => `Su cuota «${n}» no incluye esta clase. Si se la cambiás, hacelo en su ficha («Cambiar plan»), donde se ve qué sustituye.`,
   OTRO: n => `Ya tiene la cuota «${n}»: en su ficha ves por qué no le vale para esta clase.`,
 };
 //
@@ -166,7 +166,7 @@ export function AnadirAClase({
           onClick={() => { onAvisar(true); setAbierto(true); }}
           className="flex min-h-11 flex-1 items-center gap-2 rounded-xl border border-border bg-background px-3 text-left text-[13.5px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
         >
-          <UserPlus size={16} aria-hidden />Añadir cliente a la clase
+          <UserPlus size={16} aria-hidden />Agregar cliente a la clase
         </button>
         {hrefQr && (
           <Link
@@ -185,7 +185,7 @@ export function AnadirAClase({
   return (
     <div className="space-y-2.5 rounded-xl border border-border p-3" data-testid="anadir-a-clase">
       {plataformas.length > 0 && (
-        <div role="tablist" aria-label="Qué añadir" className="inline-flex flex-wrap gap-0.5 rounded-lg bg-muted p-0.5 text-[12.5px] font-medium">
+        <div role="tablist" aria-label="Qué agregar" className="inline-flex flex-wrap gap-0.5 rounded-lg bg-muted p-0.5 text-[12.5px] font-medium">
           {(['CLIENTA', ...plataformas] as const).map(o => (
             <button
               key={o}
@@ -205,7 +205,7 @@ export function AnadirAClase({
         <>
           {llena && (
             <p className="text-[12.5px] font-medium text-warning">
-              Clase llena ({confirmadas}/{aforo}): no queda lugar para {NOMBRE_PLATAFORMA[de]}. Si ya la han vendido, cancélala allí.
+              Clase llena ({confirmadas}/{aforo}): no queda lugar para {NOMBRE_PLATAFORMA[de]}. Si ya la han vendido, cancelala allí.
             </p>
           )}
           <AnadirReservaPlataforma
@@ -221,7 +221,7 @@ export function AnadirAClase({
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2" data-testid="apartadas-classpass">
               <p className="min-w-0 flex-1 text-[12.5px] text-foreground">
                 {llenaPorApartadas
-                  ? `${aforo - confirmadas === 1 ? 'Queda 1 lugar, apartado' : `Quedan ${aforo - confirmadas}, apartados`} para ClassPass ${hastaCuandoApartadas(apartadas.hasta)}: quien añadas entrará en lista de espera, y te lo preguntamos antes.`
+                  ? `${aforo - confirmadas === 1 ? 'Queda 1 lugar, apartado' : `Quedan ${aforo - confirmadas}, apartados`} para ClassPass ${hastaCuandoApartadas(apartadas.hasta)}: quien agregues entrará en lista de espera, y te lo preguntamos antes.`
                   : `${enApartadas === 1 ? '1 lugar apartado' : `${enApartadas} lugares apartados`} para ClassPass ${hastaCuandoApartadas(apartadas.hasta)}.`}
               </p>
               {onLiberarApartada && (
@@ -243,7 +243,7 @@ export function AnadirAClase({
           )}
           {llena && !llenaPorApartadas && (
             <p className="text-[12.5px] font-medium text-warning">
-              Clase llena ({confirmadas}/{aforo}): quien añadas entrará en lista de espera, y te lo preguntamos antes.
+              Clase llena ({confirmadas}/{aforo}): quien agregues entrará en lista de espera, y te lo preguntamos antes.
             </p>
           )}
           <label className="flex min-h-10 items-center gap-2 rounded-lg border border-foreground/30 bg-background px-3">
@@ -288,7 +288,7 @@ export function AnadirAClase({
                     >
                       {fila}
                       <span className="flex min-h-9 shrink-0 items-center rounded-lg border border-border bg-card px-3 text-[13px] font-semibold text-foreground" aria-hidden>
-                        Añadir
+                        Agregar
                       </span>
                     </button>
                   </li>
@@ -311,21 +311,21 @@ export function AnadirAClase({
                         // entra, se le cobra entonces.
                         <>
                           <p className="text-[12.5px] text-muted-foreground">
-                            La clase está llena: va a la lista de espera sin cobrarle nada. Si entra, cóbrale la clase en la puerta.
+                            La clase está llena: va a la lista de espera sin cobrarle nada. Si entra, cobrale la clase en la puerta.
                           </p>
                           <button type="button" onClick={() => { onAnadir(c.id); cerrar(); }}
                             className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-card px-4 text-[13.5px] font-semibold text-foreground hover:bg-muted">
-                            Apuntarla a la lista de espera
+                            Anotarla a la lista de espera
                           </button>
                         </>
                       ) : !onCobrarYAnadir ? (
                         <p className="text-[12.5px] text-muted-foreground">
-                          Cobrarle la clase suelta lo hace quien lleva los cobros. Desde aquí puedes añadirla sin cargo.
+                          Cobrarle la clase suelta lo hace quien lleva los cobros. Desde acá podés agregarla sin cargo.
                         </p>
                       ) : precio != null && precio > 0 ? (
                         <>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[12.5px] text-muted-foreground">Paga en</span>
+                            <span className="text-[12.5px] text-muted-foreground">Pagá en</span>
                             <span role="group" aria-label="Cómo paga" className="inline-flex gap-0.5 rounded-lg bg-muted p-0.5">
                               {METODOS.map(m => (
                                 <button
@@ -344,17 +344,17 @@ export function AnadirAClase({
                           <button
                             type="button"
                             disabled={cobrando || !metodo}
-                            title={metodo ? undefined : 'Elige primero cómo paga'}
+                            title={metodo ? undefined : 'Elegí primero cómo paga'}
                             onClick={() => void cobrar(c.id)}
                             className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-4 text-[14px] font-semibold text-brand-foreground transition-[filter] hover:brightness-95 disabled:opacity-60"
                           >
-                            {cobrando ? 'Cobrando…' : `Cobrar ${formatEuro(precio)} y añadirla`}
+                            {cobrando ? 'Cobrando…' : `Cobrar ${formatEuro(precio)} y agregarla`}
                           </button>
-                          {!metodo && <p className="text-[12px] text-muted-foreground">Elige cómo paga para cobrar.</p>}
+                          {!metodo && <p className="text-[12px] text-muted-foreground">Elegí cómo paga para cobrar.</p>}
                           {onAnadirYCobrarDespues && (
                             <button type="button" disabled={cobrando} onClick={() => void cobrarDespues(c.id)}
                               className="w-full text-[12.5px] font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline disabled:opacity-60">
-                              O apúntala y cóbraselo después (recibo pendiente en Cobros)
+                              O anotala y cobráselo después (recibo pendiente en Cobros)
                             </button>
                           )}
                         </>
@@ -418,7 +418,7 @@ export function AnadirAClase({
           {encontradas.length === 0 && (
             <div className="space-y-1.5 py-2 text-center">
               <p className="text-[12.5px] text-muted-foreground">
-                {texto.trim() ? `Ningún cliente coincide con «${texto.trim()}»` : 'No hay clientes que añadir'}
+                {texto.trim() ? `Ningún cliente coincide con «${texto.trim()}»` : 'No hay clientes que agregar'}
               </p>
               <Link
                 href={`/clientas?nuevo=1${texto.trim() ? `&nombre=${encodeURIComponent(texto.trim())}` : ''}`}

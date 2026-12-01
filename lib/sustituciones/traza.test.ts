@@ -104,7 +104,7 @@ test('rechazó: no se le vuelve a preguntar aunque la sustitución siga contacta
   ]), 'rechazado');
 });
 
-test('aceptó: se le dice que la clase es suya, no que otra la cogió antes', () => {
+test('aceptó: se le dice que la clase es suya, no que otra la tomó antes', () => {
   assert.equal(ultimaRespuestaDe([
     fila({ instructor_id: 'ins-1', estado: 'aceptado', respondido_en: '2026-07-20T18:12:00Z' }),
   ]), 'aceptado');

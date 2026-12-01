@@ -151,7 +151,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
         // con otra, y nadie se entera hasta que una clienta no cabe.
         setGuardando(false);
         setAvisoAforo(null);
-        setErrorGuardar(`La sala se ha guardado, pero ${fallos.length} de ${afectadas.length} clases no han podido ajustar su aforo. Revísalas en el calendario.`);
+        setErrorGuardar(`La sala se ha guardado, pero ${fallos.length} de ${afectadas.length} clases no han podido ajustar su aforo. Revisalas en el calendario.`);
         return;
       }
     }
@@ -247,8 +247,8 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
           // programar nada.
           <EmptyState escena="sinDatos" className="border-0"
             icono={DoorOpen}
-            titulo="Crea tu primera sala"
-            descripcion="El aforo de cada sala es el límite de lugares de las clases que se den en ella. Sin al menos una, no puedes programar clases."
+            titulo="Creá tu primera sala"
+            descripcion="El aforo de cada sala es el límite de lugares de las clases que se den en ella. Sin al menos una, no podés programar clases."
             cta={{ label: 'Crear mi primera sala', onClick: openNueva, icono: Plus }}
           />
         ) : (
@@ -499,7 +499,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
                 placeholder="Ej: Reformer 3 — muelle roto"
               />
             </Field>
-            <Field label="Fecha de arreglo (opcional)" description="Si la sabes, el aforo vuelve solo ese día. Si la dejas vacía, la avería queda abierta hasta que la marques arreglada.">
+            <Field label="Fecha de arreglo (opcional)" description="Si la sabés, el aforo vuelve solo ese día. Si la dejás vacía, la avería queda abierta hasta que la marques arreglada.">
               <input
                 className={inputCls}
                 type="date"
@@ -529,7 +529,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
       <Dialog open={!!avisoAforo} onOpenChange={open => !open && setAvisoAforo(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Tienes clases con más lugares que la sala</DialogTitle>
+            <DialogTitle>Tenés clases con más lugares que la sala</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 text-[13px] text-muted-foreground">
             <p>
@@ -604,7 +604,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
               <h3 className="text-[14px] font-semibold text-foreground mb-1">No se puede borrar la sala</h3>
               <p className="text-[13px] text-muted-foreground">
                 {bloqueada?.n === 1 ? 'Hay 1 clase asociada' : `Hay ${bloqueada?.n} clases asociadas`} a «{bloqueada?.nombre}».
-                Reasígnalas a otra sala o elimínalas primero; después podrás borrar la sala.
+                Reasignalas a otra sala o eliminalas primero; después podrás borrar la sala.
               </p>
             </div>
             <button

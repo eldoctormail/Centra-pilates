@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
   // que daría la venta, para que se vea antes de cobrar.
   const codigo = codigoDeErrorPg(error.message);
   const conocido = mensajeErrorVenta(codigo);
-  if (codigo && conocido !== 'No se ha podido completar la operación. Inténtalo de nuevo.') {
+  if (codigo && conocido !== 'No se ha podido completar la operación. Intentalo de nuevo.') {
     return NextResponse.json({ error: conocido, codigo }, { status: 409 });
   }
   return errorInterno('pos:presupuesto', error, 'No hemos podido calcular el total.');

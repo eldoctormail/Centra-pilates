@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
   if (!studioId || !esIdCompra(compraId)) return responder({ estado: 'en_proceso' });
 
   const usuario = await verificarUsuarioSupabase(req);
-  if (!usuario) return responder({ error: 'Tu sesión ha caducado. Vuelve a entrar: tu pago no se pierde.' }, 401);
+  if (!usuario) return responder({ error: 'Tu sesión ha caducado. Volvé a entrar: tu pago no se pierde.' }, 401);
   const socioId = await socioAutenticado(usuario.userId, studioId);
   if (!socioId) return responder({ estado: 'en_proceso' });
 

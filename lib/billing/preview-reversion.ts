@@ -105,7 +105,7 @@ export function calcularReversion(p: {
     if (consumidas > 0) {
       avisos.push(
         `Ha usado ${consumidas} ${consumidas === 1 ? 'sesión' : 'sesiones'} desde el cobro. ` +
-        'Si le devuelves todo, esas clases quedan sin pagar.',
+        'Si le devolvés todo, esas clases quedan sin pagar.',
       );
     }
     const objetivo: ObjetivoReversion = {
@@ -146,10 +146,10 @@ export function calcularReversion(p: {
     if (consumidas && consumidas > 0) {
       avisos.push(
         `Ha usado ${consumidas} ${consumidas === 1 ? 'sesión' : 'sesiones'} desde la compra. ` +
-        'Si le devuelves todo, esas clases quedan sin pagar.',
+        'Si le devolvés todo, esas clases quedan sin pagar.',
       );
     }
-    avisos.push('La ficha del cliente NO se borra: archívala a mano si hace falta.');
+    avisos.push('La ficha del cliente NO se borra: archivala a mano si hace falta.');
     const objetivo: ObjetivoReversion = { sesionesRestantes: 0 };
     if (!pausada) objetivo.estado = 'CANCELADA';
     return { posible: true, objetivo, consumidasDesde: consumidas, avisos };

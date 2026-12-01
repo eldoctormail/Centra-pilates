@@ -109,8 +109,8 @@ for (const vista of VISTAS) {
       // Las dos horas, en la línea de su día.
       const [interruptor, abre, cierra] = await Promise.all([
         page.getByRole('switch', { name: 'Abierto el miércoles' }).boundingBox(),
-        page.getByLabel('Abre el miércoles').boundingBox(),
-        page.getByLabel('Cierra el miércoles').boundingBox(),
+        page.getByLabel('Abrí el miércoles').boundingBox(),
+        page.getByLabel('Cerrá el miércoles').boundingBox(),
       ]);
       const centro = (b: { y: number; height: number } | null) => b!.y + b!.height / 2;
       expect(Math.abs(centro(abre) - centro(interruptor)), 'la hora de abrir baja de línea').toBeLessThan(4);
@@ -134,7 +134,7 @@ test.describe('Mi estudio: guardar en un cajón', () => {
     await telefono.fill('600999888');
     await guardar(page).click();
 
-    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen aquí\.$/);
+    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen acá\.$/);
     // «No dijo Guardado» también sería verdad si nunca se hubiera intentado.
     expect(patches.length, 'intentos de escribir').toBeGreaterThan(0);
     expect(Object.keys(patches[0]).sort()).toEqual(['email', 'sitio_web', 'telefono']);

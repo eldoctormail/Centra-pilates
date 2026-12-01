@@ -233,8 +233,8 @@ test('margen del plan gratis: solo se recuerda desde 15 días, y a 3 o menos pas
   assert.deepEqual(construirEstadoEstudio({ margenGratisDias: 16 }).decidir, []);
   assert.deepEqual(construirEstadoEstudio({ margenGratisDias: 30 }).decidir, []);
   assert.match(textoMargenGratis(4), /^Tu estudio ha crecido: te quedan 4 días/);
-  assert.equal(textoMargenGratis(3), 'Te quedan 3 días de plan gratis: elige plan para seguir usando el panel');
-  assert.equal(textoMargenGratis(1), 'Te queda 1 día de plan gratis: elige plan para seguir usando el panel');
+  assert.equal(textoMargenGratis(3), 'Te quedan 3 días de plan gratis: elegí plan para seguir usando el panel');
+  assert.equal(textoMargenGratis(1), 'Te queda 1 día de plan gratis: elegí plan para seguir usando el panel');
 });
 
 test('margen del plan gratis: sin permiso (undefined), sin leer (null) o sin días no crea nada, y suma con el resto', () => {

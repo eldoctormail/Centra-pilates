@@ -84,7 +84,7 @@ export function DetallePresentacion({ showToast, onGuardado, campos = 'todo' }: 
   return (
     <>
       <div className="flex flex-col gap-5 pb-6">
-        {ver.descripcion && <Campo label="Cómo te presentas" ayuda="Sale en tu página de reservas, debajo del nombre del estudio, y en Centra Network. No sale en la app de tus clientes.">
+        {ver.descripcion && <Campo label="Cómo te presentás" ayuda="Sale en tu página de reservas, debajo del nombre del estudio, y en Centra Network. No sale en la app de tus clientes.">
           {id => (
             <textarea
               id={id}
@@ -96,7 +96,7 @@ export function DetallePresentacion({ showToast, onGuardado, campos = 'todo' }: 
             />
           )}
         </Campo>}
-        {ver.lema && <Campo label="Tu lema" ayuda="Una línea corta bajo el nombre del estudio, en la app de tus clientes, si no tienes la ciudad puesta (con ciudad, sale la ciudad). Va en mayúsculas.">
+        {ver.lema && <Campo label="Tu lema" ayuda="Una línea corta bajo el nombre del estudio, en la app de tus clientes, si no tenés la ciudad puesta (con ciudad, sale la ciudad). Va en mayúsculas.">
           {id => (
             <input
               id={id}
@@ -115,14 +115,14 @@ export function DetallePresentacion({ showToast, onGuardado, campos = 'todo' }: 
               className={cn(inputCls, 'min-h-[96px] resize-y')}
               value={form.normasTexto}
               maxLength={800}
-              placeholder={'Llega 5 minutos antes: las clases empiezan puntuales.\nCalcetines antideslizantes obligatorios en todas las salas.\nCancela con 6 h de antelación para recuperar tu clase.'}
+              placeholder={'Llega 5 minutos antes: las clases empiezan puntuales.\nCalcetines antideslizantes obligatorios en todas las salas.\nCancelá con 6 h de antelación para recuperar tu clase.'}
               onChange={e => setForm(f => ({ ...f, normasTexto: e.target.value }))}
             />
           )}
         </Campo>}
         {ver.anio && <Campo
           label="Año de apertura"
-          ayuda={anioInvalido ? undefined : 'Para el «desde 2016» de tu página. Déjalo vacío si prefieres no decirlo.'}
+          ayuda={anioInvalido ? undefined : 'Para el «desde 2016» de tu página. Dejalo vacío si preferís no decirlo.'}
           error={anioInvalido ? 'Tienen que ser cuatro cifras.' : null}
         >
           {id => (

@@ -138,12 +138,12 @@ test('«No tengo acceso a mi correo» pasa a la app de códigos sin mandar otro 
   await page.goto(`/portal/${SLUG}/acceso/dos-pasos`);
   await expect(page.getByText(/Te hemos enviado un código/)).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: 'No tengo acceso a mi correo' }).click();
-  await expect(page.getByText(/Abre tu app de autenticación/)).toBeVisible();
+  await expect(page.getByText(/Abrí tu app de autenticación/)).toBeVisible();
   await expect(page.getByText(/puede quitarte la verificación/)).toBeVisible();
   await expect.poll(() => n.enviar).toBe(1);
 });
 
-test('si el servidor dice que falta el paso aunque el móvil crea que no, la app manda a verificar', async ({ page }) => {
+test('si el servidor dice que falta el paso aunque el celular crea que no, la app manda a verificar', async ({ page }) => {
   // Sesión sin factor en el dispositivo (p. ej. la activó en otro móvil): solo el
   // servidor lo sabe, y contesta `doble_factor_requerido` en vez de un 401 a secas.
   await montarPortal(page, { conSesion: true });

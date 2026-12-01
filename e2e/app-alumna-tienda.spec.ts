@@ -61,9 +61,9 @@ test.describe('App del cliente · tienda', () => {
     await expect(bono.getByTestId('precio')).toHaveText('136 €');
     await expect(bono.getByTestId('precio-por-clase')).toHaveText('13,60 €/clase');
     // 13,60 € frente a los 20 € de la suelta del estudio: un 32 %, hacia abajo.
-    await expect(bono.getByTestId('ahorro')).toHaveText(' · ahorras un 32 %');
+    await expect(bono.getByTestId('ahorro')).toHaveText(' · ahorrás un 32 %');
     // 12 de agosto + 150 días, el mismo día que escribe el cobro.
-    await expect(bono.getByTestId('vigencia')).toHaveText('Vale 150 días: si lo compras hoy, hasta el 9 de enero');
+    await expect(bono.getByTestId('vigencia')).toHaveText('Vale 150 días: si lo comprás hoy, hasta el 9 de enero');
     await expect(bono.getByTestId('cobertura')).toHaveText('Para todas las clases');
     await expect(bono.getByRole('button', { name: 'Comprar · 136 €' })).toBeVisible();
 
@@ -79,7 +79,7 @@ test.describe('App del cliente · tienda', () => {
     // La suelta es la referencia: ni «ahorras» ni precio por clase, pero sí su caducidad.
     const suelta = page.locator('article').filter({ hasText: 'Clase suelta' });
     await expect(suelta.getByTestId('ahorro')).toHaveCount(0);
-    await expect(suelta.getByTestId('vigencia')).toHaveText('Vale 30 días: si lo compras hoy, hasta el 11 de septiembre');
+    await expect(suelta.getByTestId('vigencia')).toHaveText('Vale 30 días: si lo comprás hoy, hasta el 11 de septiembre');
     await expect(suelta.getByRole('button', { name: 'Comprar · 20 €' })).toBeVisible();
   });
 

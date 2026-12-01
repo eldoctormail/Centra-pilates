@@ -58,7 +58,7 @@ test('textoCaducidadHeroe', () => {
   assert.equal(textoCaducidadHeroe({ expiraEn: null }, HOY), 'Sin caducidad');
 });
 
-test('avisoBono: caduca pronto o le queda poco, sumando sus bonos; nunca «Renueva» ni «Te quedan»', () => {
+test('avisoBono: caduca pronto o le queda poco, sumando sus bonos; nunca «Renová» ni «Te quedan»', () => {
   assert.equal(avisoBono([bono()], bono(), HOY), null);
   const pocas = bono({ creditosUsados: 7 });
   assert.equal(avisoBono([pocas], pocas, HOY), 'Una sesión más y se acaba tu bono.');
@@ -67,7 +67,7 @@ test('avisoBono: caduca pronto o le queda poco, sumando sus bonos; nunca «Renue
   const caduca = bono({ expiraEn: '2026-10-10' });
   assert.equal(avisoBono([caduca], caduca, HOY), 'Tu bono caduca en 3 días: las sesiones que no uses se pierden.');
   for (const t of [avisoBono([pocas], pocas, HOY), avisoBono([caduca], caduca, HOY)]) {
-    assert.ok(!/Renueva|Te quedan/.test(t ?? ''));
+    assert.ok(!/Renová|Te quedan/.test(t ?? ''));
   }
   assert.equal(avisoBono([], null, HOY), null);
 });

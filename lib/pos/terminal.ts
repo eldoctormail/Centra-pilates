@@ -179,7 +179,7 @@ function crearProveedorDatafono(readerId: string | null): ProveedorTerminal {
 
     async iniciar(ctx, p) {
       if (!readerId) {
-        return { ok: false, cerrado: true, error: 'No hay ningún datáfono conectado. En la Caja, pulsa Cobrar y luego «Conectar datáfono».' };
+        return { ok: false, cerrado: true, error: 'No hay ningún datáfono conectado. En la Caja, toca Cobrar y luego «Conectar datáfono».' };
       }
       // Apagado, sin wifi u ocupado: que lo diga, porque quien cobra puede
       // arreglarlo en el acto. Lo demás, el genérico de siempre.
@@ -306,7 +306,7 @@ function crearProveedorBizum(origen: string): ProveedorTerminal {
         if (!(await bizumActivo(ctx.stripe, ctx.stripeAccount))) {
           return {
             ok: false,
-            error: 'Bizum no está activo todavía en la cuenta de Stripe de este estudio. Actívalo en tu Dashboard de Stripe (Configuración → Métodos de pago) o completa los datos fiscales pendientes.',
+            error: 'Bizum no está activo todavía en la cuenta de Stripe de este estudio. Activalo en tu Dashboard de Stripe (Configuración → Métodos de pago) o completá los datos fiscales pendientes.',
           };
         }
         const sesion = await ctx.stripe.checkout.sessions.create({
@@ -372,7 +372,7 @@ function crearProveedorBizum(origen: string): ProveedorTerminal {
         // Salvo el de clave repetida, que no es de configuración ni dice nada en el
         // mostrador (llegaba en inglés): este intento ya se empezó con otros datos.
         if (err instanceof Stripe.errors.StripeIdempotencyError) {
-          return { ok: false, error: 'Este cobro por Bizum ya se había empezado con otros datos. Vuelve a pulsar Cobrar.' };
+          return { ok: false, error: 'Este cobro por Bizum ya se había empezado con otros datos. Volvé a tocar Cobrar.' };
         }
         if (err instanceof Stripe.errors.StripeError) {
           return { ok: false, error: `Stripe no ha aceptado el cobro por Bizum: ${err.message}` };
@@ -482,7 +482,7 @@ export async function contextoCobroDe(
 
   const cuentaConnect = studio?.stripe_account_id ?? null;
   if (!cuentaConnect) {
-    return { ok: false, motivo: 'Conecta tu cuenta de Stripe antes de cobrar con tarjeta.', status: 409 };
+    return { ok: false, motivo: 'Conectá tu cuenta de Stripe antes de cobrar con tarjeta.', status: 409 };
   }
 
   return {

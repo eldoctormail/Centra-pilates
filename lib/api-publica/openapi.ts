@@ -27,7 +27,7 @@ export const ESQUEMAS: Record<string, Esquema> = {
   Error: obj({
     error: strReq('Código estable: invalid_token, insufficient_scope, invalid_request, not_found, rate_limited, api_no_activada, estudio_sin_acceso, idempotency_conflict, request_in_progress, server_error.'),
     mensaje: strReq('Explicación legible.'),
-    requestId: strReq('Cítalo si escribes a soporte.'),
+    requestId: strReq('Citalo si escribís a soporte.'),
   }),
   Sede: obj({ id: strReq('Lo que va en la cabecera Tentare-Estudio.'), nombre: str() }),
   Estudio: obj({
@@ -101,7 +101,7 @@ export const ESQUEMAS: Record<string, Esquema> = {
     clase: { type: ['object', 'null'], properties: { inicio: instante('Inicio.'), fin: instante('Fin.'), nombre: str('Tipo de clase.') }, required: ['inicio', 'fin', 'nombre'] },
   }),
   Evento: obj({
-    id: strReq('Único: úsalo para no procesar dos veces el mismo evento.'),
+    id: strReq('Único: usalo para no procesar dos veces el mismo evento.'),
     tipo: { type: 'string', enum: [...TIPOS_EVENTO], description: '`<recurso>.<creado|actualizado|eliminado>` (en femenino para factura, devolución, venta y clienta).' },
     creadoEn: strReq('Cuándo ocurrió.'), estudioId: strReq(),
     recurso: { type: 'string', enum: Object.keys(SCOPE_DE_RECURSO) }, recursoId: strReq('Id del recibo, factura, devolución, venta o clienta.'),
@@ -126,7 +126,7 @@ const CABECERAS_PAGINA = {
 const IDEMPOTENCIA = {
   name: 'Idempotency-Key', in: 'header', required: false, schema: { type: 'string', minLength: 1, maxLength: 255 },
   description: 'Opcional y recomendada. Un valor único por operación (p. ej. un UUID). Si reintentas con la misma clave y la misma petición, '
-    + 'recibes la respuesta del primer intento (cabecera Idempotent-Replayed: true) y no se crea nada dos veces. Se guarda 24 h.',
+    + 'recibís la respuesta del primer intento (cabecera Idempotent-Replayed: true) y no se crea nada dos veces. Se guarda 24 h.',
 };
 const ERRORES_IDEMPOTENCIA = {
   409: { description: 'Otra petición con la misma Idempotency-Key sigue en marcha (mira Retry-After)' },
@@ -171,7 +171,7 @@ export const RUTAS: Record<string, unknown> = {
     get: {
       summary: 'Las sedes a las que llega la credencial',
       description: 'Con una clave de sede o un token OAuth, solo la suya. Con una clave de cadena, las sedes de la cadena a las que llega ahora '
-        + '(API activada y estudio con acceso): pide cada una con la cabecera Tentare-Estudio. La única ruta que una clave de cadena puede llamar sin esa cabecera.',
+        + '(API activada y estudio con acceso): pedí cada una con la cabecera Tentare-Estudio. La única ruta que una clave de cadena puede llamar sin esa cabecera.',
       security: [{ bearer: [] }],
       responses: {
         200: { description: 'Todas (sin paginar)', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Sede' } } } } },
@@ -185,7 +185,7 @@ export const RUTAS: Record<string, unknown> = {
   },
   '/recibos': lista('Recibos (cobros)', 'pagos:leer', 'Recibo', [
     q('fecha', '`cobro` lista por fecha de cobro (solo lo cobrado); `vencimiento` (por defecto) lista todo.', { type: 'string', enum: ['vencimiento', 'cobro'] }),
-    q('estado', 'Filtra por estado.'), q('clientaId', 'Filtra por clienta.'),
+    q('estado', 'Filtrá por estado.'), q('clientaId', 'Filtrá por clienta.'),
   ], 'Para contabilizar ingresos usa `importeIngresado` con `fecha=cobro`.'),
   '/recibos/{id}': uno('Un recibo', 'pagos:leer', 'Recibo'),
   '/facturas': lista('Facturas emitidas', 'facturas:leer', 'Factura', [q('tipo', 'F1, F2, R1…R5.')]),
@@ -193,11 +193,11 @@ export const RUTAS: Record<string, unknown> = {
   '/ventas': lista('Ventas de la caja', 'pagos:leer', 'Venta', [q('estado', 'PENDIENTE_PAGO, PAGADA o ANULADA.')],
     'Cada venta pagada tiene su recibo en /recibos: no sumes las dos cosas.'),
   '/devoluciones': lista('Reembolsos y contracargos', 'pagos:leer', 'Devolucion'),
-  '/suscripciones': lista('Cuotas y bonos', 'planes:leer', 'Suscripcion', [q('estado', 'ACTIVA, PAUSADA, CANCELADA o EXPIRADA.'), q('clientaId', 'Filtra por clienta.')]),
+  '/suscripciones': lista('Cuotas y bonos', 'planes:leer', 'Suscripcion', [q('estado', 'ACTIVA, PAUSADA, CANCELADA o EXPIRADA.'), q('clientaId', 'Filtrá por clienta.')]),
   '/tarifas': { get: { summary: 'Catálogo de planes y bonos', security: [{ bearer: [] }], 'x-scope': 'planes:leer', parameters: [q('activas', 'true: solo las que se venden.')], responses: { 200: { description: 'Todas (sin paginar)', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Tarifa' } } } } }, ...ERRORES } } },
   '/planes': { get: { summary: 'Obsoleto: usa /suscripciones', deprecated: true, security: [{ bearer: [] }], 'x-scope': 'planes:leer', responses: { 200: { description: 'Suscripciones (forma antigua)' }, ...ERRORES } } },
   '/reservas': {
-    get: { summary: 'Reservas', security: [{ bearer: [] }], 'x-scope': 'reservas:leer', parameters: [q('estado', 'CONFIRMADA por defecto.'), q('socioId', 'Filtra por clienta.'), { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 100, default: 25 } }], responses: { 200: { description: 'Las más recientes primero (sin paginar: es la forma con la que nació para Zapier). Solo reservas de clientas de Centra.', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Reserva' } } } } }, ...ERRORES } },
+    get: { summary: 'Reservas', security: [{ bearer: [] }], 'x-scope': 'reservas:leer', parameters: [q('estado', 'CONFIRMADA por defecto.'), q('socioId', 'Filtrá por clienta.'), { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 100, default: 25 } }], responses: { 200: { description: 'Las más recientes primero (sin paginar: es la forma con la que nació para Zapier). Solo reservas de clientas de Centra.', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Reserva' } } } } }, ...ERRORES } },
     post: { summary: 'Crear una reserva', security: [{ bearer: [] }], 'x-scope': 'reservas:escribir', parameters: [IDEMPOTENCIA], responses: { 201: { description: 'Creada' }, ...ERRORES_IDEMPOTENCIA, ...ERRORES } },
   },
   '/reservas/cancelar': { post: { summary: 'Cancelar una reserva', security: [{ bearer: [] }], 'x-scope': 'reservas:escribir', parameters: [IDEMPOTENCIA], responses: { 200: { description: 'Cancelada' }, ...ERRORES_IDEMPOTENCIA, ...ERRORES } } },
@@ -207,7 +207,7 @@ export const RUTAS: Record<string, unknown> = {
     get: {
       summary: 'Registro de eventos (lo que ha cambiado)',
       description: 'Los mismos eventos que mandan los webhooks, de más antiguo a más nuevo (se guardan 30 días). '
-        + 'Guarda X-Siguiente-Cursor —viene también cuando ya no hay más— y vuelve a preguntar con él. '
+        + 'Guardá X-Siguiente-Cursor —viene también cuando ya no hay más— y volvé a preguntar con él. '
         + 'Cada tipo exige el permiso de su recurso (recibo, venta y devolución: pagos:leer; factura: facturas:leer; clienta: clientas:leer).',
       security: [{ bearer: [] }],
       parameters: [
@@ -218,7 +218,7 @@ export const RUTAS: Record<string, unknown> = {
       responses: {
         200: {
           description: 'Una página, en orden de llegada',
-          headers: { ...CABECERAS_PAGINA, 'X-Siguiente-Cursor': { schema: { type: 'string' }, description: 'Desde dónde seguir. Guárdalo aunque X-Hay-Mas sea false.' } },
+          headers: { ...CABECERAS_PAGINA, 'X-Siguiente-Cursor': { schema: { type: 'string' }, description: 'Desde dónde seguir. Guardalo aunque X-Hay-Mas sea false.' } },
           content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Evento' } } } },
         },
         ...ERRORES,
@@ -242,7 +242,7 @@ for (const [ruta, operaciones] of Object.entries(RUTAS as Record<string, Record<
 export const WEBHOOKS: Record<string, unknown> = Object.fromEntries(TIPOS_EVENTO.map((tipo) => [tipo, {
   post: {
     summary: `Aviso «${tipo}»`,
-    description: 'POST firmado. Comprueba la cabecera Tentare-Firma (t=<segundos>,v1=<HMAC-SHA256 en hex de "<t>.<cuerpo>" con tu secreto whsec_…>) '
+    description: 'POST firmado. Comprobá la cabecera Tentare-Firma (t=<segundos>,v1=<HMAC-SHA256 en hex de "<t>.<cuerpo>" con tu secreto whsec_…>) '
       + 'y rechaza un t de hace más de 5 minutos. Contesta 2xx en menos de 8 segundos; cualquier otra cosa se reintenta durante casi 3 días. '
       + 'Puede llegar más de una vez y desordenado: usa el id del evento.',
     parameters: [

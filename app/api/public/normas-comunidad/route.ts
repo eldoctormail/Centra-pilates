@@ -42,12 +42,12 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null) as { version?: unknown } | null;
   // Se acepta la versión que se ha LEÍDO: si cambiaron mientras tanto, a leerlas otra vez.
   if (!versionValida(body?.version)) {
-    return NextResponse.json({ error: 'Las normas han cambiado. Vuelve a leerlas.', version: VERSION_NORMAS }, { status: 409 });
+    return NextResponse.json({ error: 'Las normas han cambiado. Volvé a leerlas.', version: VERSION_NORMAS }, { status: 409 });
   }
   try {
     await aceptarNormas(admin, user.userId);
     return NextResponse.json({ version: VERSION_NORMAS, aceptadas: true });
   } catch (e) {
-    return errorInterno('public/normas-comunidad:POST', e, 'No se han podido guardar. Inténtalo otra vez.');
+    return errorInterno('public/normas-comunidad:POST', e, 'No se han podido guardar. Intentalo otra vez.');
   }
 }

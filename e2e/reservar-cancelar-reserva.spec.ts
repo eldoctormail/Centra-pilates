@@ -90,7 +90,7 @@ test.describe('Cancelar una reserva desde el widget (/reservar/[slug])', () => {
     await page.clock.install({ time: new Date(AHORA) });
   });
 
-  test('pulsar Cancelar → confirmar hace la petición real y la reserva desaparece de la lista', async ({ page }) => {
+  test('tocar Cancelar → confirmar hace la petición real y la reserva desaparece de la lista', async ({ page }) => {
     let cancelada = false;
     const peticionesCancelar: unknown[] = [];
 
@@ -124,7 +124,7 @@ test.describe('Cancelar una reserva desde el widget (/reservar/[slug])', () => {
     // dentro de la tarjeta; se busca en la página igualmente: hay una sola
     // reserva en la fixture, sin ambigüedad posible.
     await fila.getByRole('button', { name: 'Cancelar reserva' }).click();
-    await expect(page.getByText(/¿Quieres cancelar esta reserva\?/)).toBeVisible();
+    await expect(page.getByText(/¿Querés cancelar esta reserva\?/)).toBeVisible();
 
     await page.getByRole('button', { name: 'Sí, cancelar' }).click();
 
@@ -135,7 +135,7 @@ test.describe('Cancelar una reserva desde el widget (/reservar/[slug])', () => {
 
     // Tras re-sincronizar con el servidor, la reserva cancelada ya no aparece
     // en "Mis reservas" (misReservas filtra estado !== 'CANCELADA').
-    await expect(page.getByText('No tienes reservas próximas')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('No tenés reservas próximas')).toBeVisible({ timeout: 30_000 });
   });
 
   test('si el servidor rechaza la cancelación, la caja inline se queda abierta con el motivo', async ({ page }) => {

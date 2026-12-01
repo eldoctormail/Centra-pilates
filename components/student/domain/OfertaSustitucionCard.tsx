@@ -32,7 +32,7 @@ export function OfertaSustitucionCard({ oferta, cuando, respondiendo, error, des
           {cuando} · {oferta.hora}–{oferta.horaFin}{oferta.sala ? ` · ${oferta.sala}` : ''}
         </p>
         <p className="t-card-title">{oferta.tipo}</p>
-        <p className="t-small t-dim">¿Puedes cubrirla? Si dices que sí, pasa a tu nombre.</p>
+        <p className="t-small t-dim">¿Podés cubrirla? Si decís que sí, pasa a tu nombre.</p>
       </div>
 
       {error && (

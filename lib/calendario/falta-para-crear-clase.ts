@@ -22,16 +22,16 @@ export function faltaParaCrearClase(p: {
     if (!p.hayTipos) {
       porCrear.push(p.hayArchivados
         ? { texto: 'Todos tus tipos de clase están archivados.', enlace: 'Recupera uno o crea otro en Configuración', href: '/configuracion?tab=clases&abrir=tipos-de-clase' }
-        : { texto: 'Todavía no tienes ningún tipo de clase.', enlace: 'Créalo en Configuración', href: '/configuracion?tab=clases&abrir=tipos-de-clase' });
+        : { texto: 'Todavía no tenés ningún tipo de clase.', enlace: 'Crealo en Configuración', href: '/configuracion?tab=clases&abrir=tipos-de-clase' });
     }
   }
   if (!p.salaId) {
     faltan.push(p.haySalas ? 'elegir la sala' : 'una sala');
-    if (!p.haySalas) porCrear.push({ texto: 'Todavía no tienes ninguna sala.', enlace: 'Créala en Configuración', href: '/configuracion?tab=estudio&abrir=salas' });
+    if (!p.haySalas) porCrear.push({ texto: 'Todavía no tenés ninguna sala.', enlace: 'Creala en Configuración', href: '/configuracion?tab=estudio&abrir=salas' });
   }
   if (!p.instructorId && p.exigeInstructora) {
     faltan.push(p.hayInstructoras ? 'elegir la instructora' : 'una instructora');
-    if (!p.hayInstructoras) porCrear.push({ texto: 'Todavía no tienes ninguna instructora en tu equipo.', enlace: 'Añádela en Equipo', href: '/equipo?nuevo=1' });
+    if (!p.hayInstructoras) porCrear.push({ texto: 'Todavía no tenés ninguna instructora en tu equipo.', enlace: 'Agregala en Equipo', href: '/equipo?nuevo=1' });
   }
   return faltan.length === 0 ? null : { faltan, porCrear };
 }

@@ -66,7 +66,7 @@ const faq = () => [
   },
   {
     q: '¿Hay funciones pensadas solo para yoga?',
-    a: 'No: es la misma plataforma para yoga y Pilates. Lo que cambia es cómo la configuras tú: los nombres de tus clases, tus bonos, tus mensualidades y tus reglas de reserva.',
+    a: 'No: es la misma plataforma para yoga y Pilates. Lo que cambia es cómo la configurás vos: los nombres de tus clases, tus bonos, tus mensualidades y tus reglas de reserva.',
   },
   {
     q: '¿Cuánto cuesta Centra para un estudio de yoga?',
@@ -85,7 +85,7 @@ export default function EstudioDeYogaPage() {
         foto={{
           src: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.webp',
           srcAvif: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.avif',
-          alt: 'Alumna sonriendo con el móvil y una esterilla de yoga',
+          alt: 'Alumna sonriendo con el celular y una esterilla de yoga',
           ancho: 864,
           alto: 1080,
           encuadre: '50% 20%',
@@ -94,14 +94,14 @@ export default function EstudioDeYogaPage() {
           { etiqueta: 'Reserva · Vinyasa 19:30', estado: 'Confirmada', texto: 'Ana reservó desde la app' },
           { etiqueta: 'Mensualidad de octubre', estado: 'Cobrada', texto: 'Con su tarjeta guardada' },
         ]}
-        pieFoto="Alumna con el móvil y una esterilla de yoga, con dos avisos de ejemplo de Centra: una reserva confirmada en una clase de vinyasa y una mensualidad cobrada."
+        pieFoto="Alumna con el celular y una esterilla de yoga, con dos avisos de ejemplo de Centra: una reserva confirmada en una clase de vinyasa y una mensualidad cobrada."
       />
 
       <ResumenSolucion
         pregunta="¿Qué software necesita un estudio de yoga?"
         datos={[
-          { cifra: '24/7', texto: 'Reservas y cancelaciones desde el móvil, con tus reglas' },
-          { cifra: '0 %', texto: 'Comisión de Centra sobre lo que cobras' },
+          { cifra: '24/7', texto: 'Reservas y cancelaciones desde el celular, con tus reglas' },
+          { cifra: '0 %', texto: 'Comisión de Centra sobre lo que cobrás' },
           { cifra: 'Gratis', texto: 'Founding Studio, con la app con tu marca, hasta 150 reservas al mes' },
         ]}
       >
@@ -114,7 +114,7 @@ export default function EstudioDeYogaPage() {
       <Situaciones
         titulo="Una semana normal en un estudio de yoga"
         items={[
-          { hora: 'Domingo · 22:10', titulo: 'Reservan sin escribirte', texto: 'La alumna abre la app de tu estudio, ve la clase de vinyasa del lunes con plazas libres y reserva. Tú no contestas ningún mensaje.' },
+          { hora: 'Domingo · 22:10', titulo: 'Reservan sin escribirte', texto: 'La alumna abre la app de tu estudio, ve la clase de vinyasa del lunes con plazas libres y reserva. Vos no contestás ningún mensaje.' },
           { hora: 'Día 1 del mes', titulo: 'Las mensualidades se cobran solas', texto: 'La cuota se cobra con la tarjeta guardada y, si una falla, Centra vuelve a intentarlo antes de avisarte.' },
           { hora: 'Sábado', titulo: 'Un taller con su propio precio', texto: 'El taller de inversiones va en el mismo calendario que tus clases semanales, con su aforo y su precio.' },
         ]}
@@ -125,13 +125,13 @@ export default function EstudioDeYogaPage() {
         titulo="Cada estilo con su horario, su aforo y sus reglas"
         pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos alumnas en lista de espera.', contenido: <AgendaDia /> }}
         puntos={[
-          'Series semanales que programas una vez',
+          'Series semanales que programás una vez',
           'Talleres y clases especiales con su propio precio',
           'Lista de espera automática cuando una clase se llena',
         ]}
         enlace={{ href: '/funcionalidades/clases-recurrentes', texto: 'Clases recurrentes' }}
       >
-        <p>Hatha, vinyasa, yin o prenatal son tipos de clase: les pones nombre, sala, aforo y precio, y cada uno puede tener sus propias reglas de reserva y cancelación. Si tu estudio también da Pilates, conviven en el mismo calendario.</p>
+        <p>Hatha, vinyasa, yin o prenatal son tipos de clase: les ponés nombre, sala, aforo y precio, y cada uno puede tener sus propias reglas de reserva y cancelación. Si tu estudio también da Pilates, conviven en el mismo calendario.</p>
       </FilaProducto>
 
       <FilaProducto
@@ -141,7 +141,7 @@ export default function EstudioDeYogaPage() {
         pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado, quién se reintenta solo y las próximas cuotas.', contenido: <PanelCobros completo /> }}
         puntos={[
           'Mensualidades con o sin límite de clases a la semana',
-          'Bonos con caducidad, que puedes ampliar en lote si cierras en agosto',
+          'Bonos con caducidad, que podés ampliar en lote si cerrás en agosto',
           ES ? 'Cobro con tarjeta, con reintentos cuando falla, y remesa SEPA para tu banco' : 'Cobro online con Mercado Pago, y efectivo, posnet o transferencia en el mostrador',
         ]}
         enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Bonos y cuotas' }}
@@ -151,7 +151,7 @@ export default function EstudioDeYogaPage() {
 
       <TablaSolucion
         titulo="Cómo vende un estudio de yoga, y cómo se monta en Centra"
-        cabeceras={['Lo que vendes', 'Para quién', 'En Centra']}
+        cabeceras={['Lo que vendés', 'Para quién', 'En Centra']}
         filas={[
           ['Clase suelta', 'Quien viene de paso o a probar', 'Una tarifa puntual que gasta una sesión'],
           ['Bono de 10 clases', 'Quien viene a ratos', 'Bono con caducidad, de un estilo o de todos'],
@@ -183,7 +183,7 @@ export default function EstudioDeYogaPage() {
         puntos={[
           'Asistencia, bono e historial de cada alumna',
           'Ficha de salud con lesiones y adaptaciones, visible solo para quien debe verla',
-          'Una regla, si la enciendes, que pregunta por quien lleva tiempo sin venir',
+          'Una regla, si la encendés, que pregunta por quien lleva tiempo sin venir',
         ]}
         enlace={{ href: '/funcionalidades/ficha-de-clienta', texto: 'La ficha de cada alumna' }}
       >
@@ -195,8 +195,8 @@ export default function EstudioDeYogaPage() {
       <FaqSolucion titulo="Preguntas sobre Centra para estudios de yoga" items={faq()} />
 
       <CierreSolucion
-        titulo="Pruébalo con tu estudio de yoga."
-        texto="Monta tu horario, tus bonos y tu app en tu primera sesión. Empieza gratis, sin tarjeta y sin permanencia."
+        titulo="Probalo con tu estudio de yoga."
+        texto="Montá tu horario, tus bonos y tu app en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />
     </SolucionShell>
   );

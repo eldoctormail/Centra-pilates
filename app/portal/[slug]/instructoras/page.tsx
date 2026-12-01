@@ -60,7 +60,7 @@ export default function InstructorasPage() {
             <EmptyState
               ilustracion="busqueda"
               titulo="Todavía no hay instructoras"
-              cuerpo="Cuando el estudio dé de alta a su equipo, las verás aquí."
+              cuerpo="Cuando el estudio dé de alta a su equipo, las verás acá."
               accion="Ver el horario"
               href={href('/reservar')}
             />

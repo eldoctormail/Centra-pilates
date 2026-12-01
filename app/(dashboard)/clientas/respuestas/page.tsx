@@ -153,8 +153,8 @@ export default function RespuestasPage() {
         <div className="rounded-xl border border-border bg-card">
           <EmptyState
             icono={ListChecks}
-            titulo="Aún no haces ninguna pregunta"
-            descripcion="Crea tus preguntas en Configuración → Alta de clientes → «Datos extra de la ficha» (su objetivo, cómo te conoció…) y aquí verás lo que contesta cada cliente."
+            titulo="Aún no hacés ninguna pregunta"
+            descripcion="Creá tus preguntas en Configuración → Alta de clientes → «Datos extra de la ficha» (su objetivo, cómo te conoció…) y acá verás lo que contesta cada cliente."
             cta={configura ? { label: 'Crear preguntas', href: '/configuracion?tab=altas', icono: Settings2 } : undefined}
           />
         </div>
@@ -226,7 +226,7 @@ export default function RespuestasPage() {
 
           {lista.length === 0 ? (
             <div className="rounded-xl border border-border bg-card">
-              <EmptyState compacto icono={Search} titulo="Nadie coincide" descripcion="Prueba con otro nombre u otro filtro." />
+              <EmptyState compacto icono={Search} titulo="Nadie coincide" descripcion="Probá con otro nombre u otro filtro." />
             </div>
           ) : (
             <>

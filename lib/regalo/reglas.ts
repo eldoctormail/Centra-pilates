@@ -52,14 +52,14 @@ export const AJUSTES_POR_DEFECTO: AjustesRegalo = MONEDA === 'EUR'
  */
 export function validarImporte(a: AjustesRegalo, importeEur: unknown): { ok: true; centimos: number } | { ok: false; motivo: string } {
   if (typeof importeEur !== 'number' || !Number.isInteger(importeEur) || importeEur <= 0) {
-    return { ok: false, motivo: MONEDA === 'EUR' ? `Elige un importe en ${MONEDA_NOMBRE_PLURAL} enteros.` : 'Elige un importe sin centavos.' };
+    return { ok: false, motivo: MONEDA === 'EUR' ? `Elegí un importe en ${MONEDA_NOMBRE_PLURAL} enteros.` : 'Elegí un importe sin centavos.' };
   }
   const fijo = a.importesEur.includes(importeEur);
   const libre = a.permiteImporteLibre && importeEur >= a.importeMinEur && importeEur <= a.importeMaxEur;
   if (!fijo && !libre) {
     return { ok: false, motivo: a.permiteImporteLibre
       ? `El importe tiene que estar entre ${formatoMoneda(a.importeMinEur, 'auto')} y ${formatoMoneda(a.importeMaxEur, 'auto')}.`
-      : 'Elige uno de los importes disponibles.' };
+      : 'Elegí uno de los importes disponibles.' };
   }
   return { ok: true, centimos: importeEur * 100 };
 }
@@ -81,10 +81,10 @@ export function validarDatosRegalo(b: Record<string, unknown>): { ok: true; dato
     destinatarioEmail: limpio(b.destinatarioEmail, 200).toLowerCase(),
     mensaje: limpio(b.mensaje, MAX_MENSAJE),
   };
-  if (!datos.compradorNombre) return { ok: false, motivo: 'Escribe tu nombre.' };
-  if (!EMAIL_VALIDO.test(datos.compradorEmail)) return { ok: false, motivo: 'Escribe tu email para enviarte el justificante.' };
-  if (!datos.destinatarioNombre) return { ok: false, motivo: 'Escribe el nombre de quien recibe el regalo.' };
-  if (!EMAIL_VALIDO.test(datos.destinatarioEmail)) return { ok: false, motivo: 'Escribe un email válido para quien recibe el regalo.' };
+  if (!datos.compradorNombre) return { ok: false, motivo: 'Escribí tu nombre.' };
+  if (!EMAIL_VALIDO.test(datos.compradorEmail)) return { ok: false, motivo: 'Escribí tu email para enviarte el justificante.' };
+  if (!datos.destinatarioNombre) return { ok: false, motivo: 'Escribí el nombre de quien recibe el regalo.' };
+  if (!EMAIL_VALIDO.test(datos.destinatarioEmail)) return { ok: false, motivo: 'Escribí un email válido para quien recibe el regalo.' };
   return { ok: true, datos };
 }
 
@@ -96,13 +96,13 @@ export const NOMBRE_ESTADO_REGALO: Record<EstadoRegalo, string> = {
 
 /** Texto honesto para cada motivo de rechazo de una RPC (canje, uso, anulación). */
 export const MENSAJE_MOTIVO_REGALO: Record<string, string> = {
-  'no-existe': 'Ese código no es válido. Revisa que lo hayas escrito igual que en el correo.',
-  anulada: 'Esa tarjeta regalo se ha anulado. Habla con el estudio.',
+  'no-existe': 'Ese código no es válido. Revisá que lo hayas escrito igual que en el correo.',
+  anulada: 'Esa tarjeta regalo se ha anulado. Hablá con el estudio.',
   caducada: 'Esa tarjeta regalo ha caducado.',
   agotada: 'A esa tarjeta regalo ya no le queda saldo.',
   'ya-vinculada': 'Esa tarjeta regalo ya está en otra cuenta.',
   'saldo-insuficiente': 'No hay saldo suficiente en esa tarjeta.',
-  'motivo-obligatorio': 'Escribe el motivo de la anulación.',
+  'motivo-obligatorio': 'Escribí el motivo de la anulación.',
   'peticion-invalida': 'La petición no es válida.',
   'clave-reutilizada': 'Esa operación ya se registró con otro importe.',
 };

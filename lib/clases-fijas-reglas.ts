@@ -68,7 +68,7 @@ export function duracionPedida(
 ): { ok: true; meses: number | null; hasta: string | null } | { ok: false; error: string } {
   if (entrada === null || entrada === undefined) return { ok: true, meses: null, hasta: null };
   if (typeof entrada !== 'number' || !Number.isInteger(entrada) || !PERMITIDAS.has(entrada)) {
-    return { ok: false, error: 'Esa duración no es válida: elige una de las que te ofrecemos.' };
+    return { ok: false, error: 'Esa duración no es válida: elegí una de las que te ofrecemos.' };
   }
   return { ok: true, meses: entrada, hasta: vigenciaHastaDeDuracion(hoy, entrada) };
 }

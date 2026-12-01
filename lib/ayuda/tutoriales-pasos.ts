@@ -54,36 +54,36 @@ export interface TutorialPasos {
 export const PASOS_TUTORIAL: { readonly [R in RutaConTutorial]: TutorialPasos } = {
   '/calendario': {
     pasos: [
-      { selector: 'calendario-vista', titulo: 'Tu semana de clases', texto: 'Cada bloque es una clase. Púlsalo para ver quién viene, pasar lista o cancelarla.' },
+      { selector: 'calendario-vista', titulo: 'Tu semana de clases', texto: 'Cada bloque es una clase. Tocalo para ver quién viene, pasar lista o cancelarla.' },
       { selector: 'calendario-vistas', titulo: 'Día, Semana u Horario', texto: 'En «Horario» ves las clases que se repiten: hasta cuándo van y quién tiene clase fija.' },
       // En «Semana» se arrastra a OTRO DÍA a la misma hora; la hora se cambia en «Día» (semana-franjas.tsx).
-      { selector: 'calendario-vista', titulo: 'Muévela arrastrando', texto: 'En «Día» la llevas a otra hora; en «Semana», a otro día. Con los avisos activados, sus clientes se enteran.', soloEscritorio: true },
-      { selector: 'calendario-nueva-clase', titulo: 'Programa tu semana de una vez', texto: 'Pulsa «Crear clase» y elige «Clase semanal»: Reformer lunes y miércoles a las 10:00, y se crean todas.' },
+      { selector: 'calendario-vista', titulo: 'Movela arrastrando', texto: 'En «Día» la llevás a otra hora; en «Semana», a otro día. Con los avisos activados, sus clientes se enteran.', soloEscritorio: true },
+      { selector: 'calendario-nueva-clase', titulo: 'Programá tu semana de una vez', texto: 'Tocá «Crear clase» y elegí «Clase semanal»: Reformer lunes y miércoles a las 10:00, y se crean todas.' },
     ],
   },
   '/configuracion?tab=clases&abrir=tipos-de-clase': {
     pasos: [
-      { selector: 'tipos-clase-lista', titulo: 'Tu catálogo de clases', texto: 'Reformer, Suelo, Embarazadas… De aquí sale tu horario: sin tipo de clase no se programa nada.' },
+      { selector: 'tipos-clase-lista', titulo: 'Tu catálogo de clases', texto: 'Reformer, Suelo, Embarazadas… De acá sale tu horario: sin tipo de clase no se programa nada.' },
       { selector: 'tipos-clase-lista', titulo: 'Cada clase, sus reglas', texto: 'Un tipo puede tener reglas propias, distintas de las del estudio: Embarazadas, por ejemplo, con aprobación previa.' },
-      { selector: 'tipos-clase-nuevo', titulo: 'Crea tu primer tipo de clase', texto: 'Nombre y duración; sin lugares, valen los de la sala. La foto la cambias después con «Editar».' },
+      { selector: 'tipos-clase-nuevo', titulo: 'Creá tu primer tipo de clase', texto: 'Nombre y duración; sin lugares, valen los de la sala. La foto la cambiás después con «Editar».' },
     ],
-    hazloConmigo: { texto: 'Hazlo conmigo', ejemplo: 'tipo-clase' },
+    hazloConmigo: { texto: 'Hacelo conmigo', ejemplo: 'tipo-clase' },
   },
   '/productos': {
     pasos: [
       // Las pestañas que señala dicen «Suscripciones», no «Cuotas» (productos/page.tsx).
       { selector: 'paquetes-tipos', titulo: 'Suscripción, bono o clase suelta', texto: 'La suscripción se renueva cada mes (o trimestre); el bono son sesiones que se gastan, como 10 de Reformer; la clase suelta, de una en una.' },
       { selector: 'paquetes-lista', titulo: 'Borrador: no sale en tu página', texto: 'Una tarifa en «Borrador» o sin ponerla a la venta no sale en tu página ni en la Caja.' },
-      { selector: 'paquetes-crear', titulo: 'Crea tu primer bono', texto: 'En «Clases incluidas» decides qué cubre: un bono de Reformer no tiene por qué valer para Suelo.', requiere: 'moverDinero' },
+      { selector: 'paquetes-crear', titulo: 'Creá tu primer bono', texto: 'En «Clases incluidas» decidís qué cubre: un bono de Reformer no tiene por qué valer para Suelo.', requiere: 'moverDinero' },
     ],
-    hazloConmigo: { texto: 'Hazlo conmigo', ejemplo: 'bono' },
+    hazloConmigo: { texto: 'Hacelo conmigo', ejemplo: 'bono' },
   },
   '/clientas': {
     pasos: [
       // Las definiciones son las de `lib/clientas/estado.ts` (DEFINICION_ESTADO).
-      { selector: 'clientas-estados', titulo: 'Cada cliente, su estado', texto: '«Activa» es quien puede reservar ahora o ha venido hace poco. Pulsa un estado para ver solo esas.', opcional: true },
+      { selector: 'clientas-estados', titulo: 'Cada cliente, su estado', texto: '«Activa» es quien puede reservar ahora o ha venido hace poco. Tocá un estado para ver solo esas.', opcional: true },
       { selector: 'clientas-interesadas', titulo: 'Interesadas y pruebas, aparte', texto: 'Quien solo preguntó o tiene su clase de prueba está en «Interesadas y pruebas», para que le hagas seguimiento.', opcional: true },
-      { selector: 'clientas-importar', titulo: '¿Vienes de otro programa?', texto: 'Con «Importar» subes tu lista entera de una vez, sin teclear a nadie.', soloEscritorio: true },
+      { selector: 'clientas-importar', titulo: '¿Venís de otro programa?', texto: 'Con «Importar» subís tu lista entera de una vez, sin teclear a nadie.', soloEscritorio: true },
       // Obligatorios: nombre, apellidos y aceptar las condiciones; el email no (clientas/page.tsx).
       { selector: 'clientas-nueva', titulo: 'Da de alta a un cliente', texto: 'Nombre, apellidos y que acepte las condiciones; el email es opcional, pero sin él no entra en su app.' },
     ],
@@ -93,14 +93,14 @@ export const PASOS_TUTORIAL: { readonly [R in RutaConTutorial]: TutorialPasos } 
       { selector: 'cobros-resumen', titulo: 'Tu mes de un vistazo', texto: 'Lo que te deben, lo que está en el banco y lo cobrado este mes, frente al anterior.' },
       // «Se cobra sola» solo con Stripe Y un método guardado (tarjeta o SEPA).
       { selector: 'cobros-secciones', titulo: 'Lo pendiente y lo cobrado', texto: 'Con Stripe y la tarjeta del cliente guardado, la cuota se cobra sola; lo que no entra sale en «Quién me debe».' },
-      { selector: 'cobros-nuevo', titulo: 'Te han pagado en mano', texto: 'Efectivo o transferencia: apúntalo con «Nuevo cobro» y queda en su ficha.' },
+      { selector: 'cobros-nuevo', titulo: 'Te han pagado en mano', texto: 'Efectivo o transferencia: anotalo con «Nuevo cobro» y queda en su ficha.' },
     ],
   },
   '/configuracion?tab=reservas': {
     pasos: [
       // En el orden de la pantalla (seccion-reservas.tsx): el anillo baja, no sube y baja.
-      { selector: '#reservar', titulo: 'Quién puede reservar', texto: 'Si pides bono o cuota y con cuánta antelación. Cada tipo de clase puede tener sus propias reglas.' },
-      { selector: '#lista-de-espera', titulo: 'Clase llena, lista de espera', texto: 'Si se libera un lugar, pasa a la primera de la lista sin que hagas nada, o se le ofrece con plazo si lo eliges.' },
+      { selector: '#reservar', titulo: 'Quién puede reservar', texto: 'Si pedís bono o cuota y con cuánta antelación. Cada tipo de clase puede tener sus propias reglas.' },
+      { selector: '#lista-de-espera', titulo: 'Clase llena, lista de espera', texto: 'Si se libera un lugar, pasa a la primera de la lista sin que hagas nada, o se le ofrece con plazo si lo elegís.' },
       { selector: '#cancelar-y-recuperar', titulo: 'Hasta cuándo se cancela', texto: 'Con 12 h, quien cancela la clase de las 9:00 después de las 21:00 del día antes pierde la sesión.' },
     ],
   },

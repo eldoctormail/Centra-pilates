@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizarTelefono, formatearNacional, mostrarE164, enmascarar, soloCifras } from './telefono.ts';
 
-test('un móvil español, escrito como cada cual lo escribe, sale igual', () => {
+test('un celular español, escrito como cada cual lo escribe, sale igual', () => {
   for (const n of ['612345678', '612 34 56 78', '612-345-678', '(612) 345 678']) {
     const r = normalizarTelefono('34', n);
     assert.deepEqual(r, { ok: true, e164: '+34612345678', nacional: '612345678' });

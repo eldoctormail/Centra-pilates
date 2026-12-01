@@ -19,7 +19,7 @@ test('con bono que cubre: es buena noticia y no paga nada', () => {
   const r = comoSePaga(suelta, conBono, false);
   assert.equal(r.tono, 'ok');
   assert.match(r.texto, /5 disponibles/);
-  assert.match(r.texto, /No pagas nada hoy/);
+  assert.match(r.texto, /No pagás nada hoy/);
 });
 
 test('sin bono y con precio suelto: NO es un ✓, es que va a pagar', () => {
@@ -64,7 +64,7 @@ test('con mensualidad (ilimitado): «Incluida en tu cuota», sin contador ni «I
   const r = comoSePaga(suelta, mensual, false);
   assert.equal(r.tono, 'ok');
   assert.match(r.texto, /Incluida en tu cuota/);
-  assert.match(r.texto, /No pagas nada hoy/);
+  assert.match(r.texto, /No pagás nada hoy/);
   assert.doesNotMatch(r.texto, /Infinity|NaN|disponibles|sesión/);
   // Aunque la clase sea solo-con-bono: la cuota la cubre.
   assert.equal(comoSePaga(soloBono, mensual, false).tono, 'ok');
@@ -96,7 +96,7 @@ const cuotaConTipo = { nombre: 'Mensual 2 días', creditosTotales: Infinity, cre
 const anualSinLimite = { nombre: 'Bono anual', creditosTotales: Infinity, creditosUsados: 0, tipoPlan: 'BONO' };
 
 test('cuota por tipo de plan: la hoja, la ficha y la fila dicen «cuota» y la fila «Cuota»', () => {
-  assert.equal(comoSePaga(suelta, cuotaConTipo, false).texto, 'Incluida en tu cuota. No pagas nada hoy.');
+  assert.equal(comoSePaga(suelta, cuotaConTipo, false).texto, 'Incluida en tu cuota. No pagás nada hoy.');
   assert.equal(textoPagoCorto(suelta, cuotaConTipo), 'Incluida en tu cuota');
   assert.equal(textoPagoFila(suelta, cuotaConTipo), 'Cuota');
   // Una MENSUAL con contador sigue siendo cuota: el motor no gasta ese contador.
@@ -108,7 +108,7 @@ test('cuota por tipo de plan: la hoja, la ficha y la fila dicen «cuota» y la f
 test('bono sin límite que NO es cuota: «Incluida en tu bono anual», nunca «mensualidad» ni «1 sesión»', () => {
   const r = comoSePaga(suelta, anualSinLimite, false);
   assert.equal(r.tono, 'ok');
-  assert.equal(r.texto, 'Incluida en tu bono anual. No pagas nada hoy.');
+  assert.equal(r.texto, 'Incluida en tu bono anual. No pagás nada hoy.');
   assert.equal(textoPagoCorto(suelta, anualSinLimite), 'Incluida en tu bono');
   assert.equal(textoPagoFila(suelta, anualSinLimite), 'Incluida');
   assert.equal(esCuota(anualSinLimite), false);

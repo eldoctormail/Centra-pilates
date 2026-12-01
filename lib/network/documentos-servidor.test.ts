@@ -93,7 +93,7 @@ const doc = (name: string): ObjetoCarpeta => ({ name, id: `id-${name}`, created_
 
 // ─── Supresión del perfil ────────────────────────────────────────────────────
 
-test('suprimir: borra documentos y foto ANTES de la fila, y deja un registro sin datos personales', async () => {
+test('suprimir: borrá documentos y foto ANTES de la fila, y dejá un registro sin datos personales', async () => {
   const f = fake({
     perfil: { id: 'red-1' },
     carpeta: [doc('identidad-anverso-1.jpg'), doc('identidad-reverso-2.jpg'), doc('portfolio-3.webp'), { name: 'carpeta', id: null }],
@@ -130,7 +130,7 @@ test('suprimir: si la foto pública no se borra, tampoco se borra la fila', asyn
   assert.ok(!f.log.includes('delete:red_perfiles'));
 });
 
-test('suprimir: Storage dice que sí pero la carpeta sigue con ficheros → no se da por hecho', async () => {
+test('suprimir: Storage dice que sí pero la carpeta sigue con archivos → no se da por hecho', async () => {
   const f = fake({ perfil: { id: 'red-1' }, carpeta: [doc('identidad-1.jpg')], removeNoBorra: true });
   const r = await suprimirPerfilNetwork(f.admin, UID);
   assert.equal(r.ok === false && r.codigo, 'STORAGE');
@@ -165,7 +165,7 @@ test('suprimir: si falla el registro de auditoría, la supresión ya hecha sigue
 
 // ─── Documento al resolver ───────────────────────────────────────────────────
 
-test('resolver identidad: borra anverso y reverso y luego anula los paths con la fecha del borrado', async () => {
+test('resolver identidad: borrá anverso y reverso y luego anula los paths con la fecha del borrado', async () => {
   const f = fake({ perfil: null, carpeta: [doc('identidad-anverso-1.jpg'), doc('identidad-reverso-2.jpg')] });
   const r = await purgarDocumentoResuelto(f.admin, {
     tipo: 'identidad', id: 'redveri-1', conservar: false,

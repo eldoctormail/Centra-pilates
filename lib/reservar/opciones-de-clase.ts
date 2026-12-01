@@ -152,7 +152,7 @@ export function importeACobrar({ plan, tipoClaseId, precioPuntualSesion, planes 
 }): ImporteACobrar {
   const suelta = planDeClaseSuelta(planes as PlanTarifa[], tipoClaseId);
   if (tienePrecioEspecial(precioPuntualSesion, suelta)) {
-    return { ok: false, codigo: 'precio-especial', error: 'Esta clase tiene un precio especial: resérvala en el estudio.' };
+    return { ok: false, codigo: 'precio-especial', error: 'Esta clase tiene un precio especial: reservala en el estudio.' };
   }
   if (!planCubreTipoClase(plan, tipoClaseId)) {
     return { ok: false, codigo: 'no-cubre', error: 'Ese plan no sirve para esta clase.' };

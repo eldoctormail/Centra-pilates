@@ -126,7 +126,7 @@ export default async function ArticuloBlogPage({ params }: { params: Promise<{ s
 
           {relacionados.length > 0 && (
             <section className="bl-bloque" aria-labelledby="bl-sigue">
-              <h2 id="bl-sigue">Sigue leyendo</h2>
+              <h2 id="bl-sigue">Seguí leyendo</h2>
               <ul className="bl-lista">
                 {relacionados.map((r) => <li key={r.slug}><FilaArticulo a={r} /></li>)}
               </ul>

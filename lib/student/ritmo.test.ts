@@ -49,7 +49,7 @@ test('semanaDe: marca hoy y solo hoy', () => {
   assert.deepEqual(s.filter((d) => d.esHoy).map((d) => d.fecha), [HOY]);
 });
 
-test('semanaDe: marca los días con clase hecha, no los futuros', () => {
+test('semanaDe: marcá los días con clase hecha, no los futuros', () => {
   const s = semanaDe([
     { fecha: '2026-08-31', estado: 'asistida' },
     { fecha: '2026-09-02', estado: 'confirmada' },  // pasada → cuenta

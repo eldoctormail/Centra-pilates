@@ -52,10 +52,10 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
   preferencias_socio: { accion: 'BORRAR', detalle: 'Preferencias personales.' },
   plaza_fija_sin_cuota_avisos: {
     accion: 'CONSERVAR',
-    detalle: 'Solo el id de la ficha y dos fechas (cuándo se la avisó y desde cuándo se liberan sus clases fijas); la siguiente pasada lo borra al no tener ya reservas.',
+    detalle: 'Solo el id de la ficha y dos fechas (cuándo se la avisó y desde cuándo se liberan sus clases fijas); la siguiente pasada lo borra al no tener ya reservás.',
     documentadaEn: '20261020135357_plaza_fija_sin_cuota_avisar_y_liberar.sql',
   },
-  rastro_gratis: { accion: 'BORRAR', detalle: 'HMAC de su correo y su móvil que guarda la detección de cuentas múltiples del plan gratis (lib/billing/vinculos-gratis.ts).' },
+  rastro_gratis: { accion: 'BORRAR', detalle: 'HMAC de su correo y su celular que guarda la detección de cuentas múltiples del plan gratis (lib/billing/vinculos-gratis.ts).' },
   valoraciones_iniciales_salud: { accion: 'BORRAR', detalle: 'Mitad de salud de la valoración inicial (antes que la madre).' },
   valoraciones_iniciales: { accion: 'BORRAR', detalle: 'Valoración inicial.' },
   documentos_socio: {
@@ -96,7 +96,7 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
   recordatorio_envios: { accion: 'BORRAR', detalle: 'Deduplicación de recordatorios.' },
   favoritos_clase: { accion: 'BORRAR', detalle: 'Favoritos.' },
   avisos_hueco: { accion: 'BORRAR', detalle: 'Avisos de hueco enviados.' },
-  widget_eventos: { accion: 'ANONIMIZAR', detalle: '`socio_id` a NULL: el evento cuenta para la analítica del widget sin apuntar a nadie.' },
+  widget_eventos: { accion: 'ANONIMIZAR', detalle: '`socio_id` a NULL: el evento cuenta para la analítica del widget sin anotar a nadie.' },
   instructor_dependency_snapshots: {
     accion: 'ANONIMIZAR',
     detalle: 'En `detalle` (jsonb [{socioId, nombre, …}]) su elemento pasa a nombre «Socia eliminada».',

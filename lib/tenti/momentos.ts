@@ -39,7 +39,7 @@ export const SIGNIFICADO: {
 } = {
   estados: {
     reposo: {
-      es: 'La firma: aquí interviene Centra y no está haciendo nada delante de ti.',
+      es: 'La firma: acá interviene Centra y no está haciendo nada delante de vos.',
       nunca: '«Todo bien». Si hay algo que avisar, lo dice el texto.',
     },
     pensando: {
@@ -59,7 +59,7 @@ export const SIGNIFICADO: {
       nunca: 'Un hecho pasado pintado al cargar la pantalla, ni junto a un cobro.',
     },
     error: {
-      es: 'Algo que Centra hizo o intentó por ti no ha salido.',
+      es: 'Algo que Centra hizo o intentó por vos no ha salido.',
       nunca: 'Un error tuyo de formulario o una pantalla que no carga (eso lo dicen el texto y los avisos).',
     },
     esperaTuOk: {
@@ -67,7 +67,7 @@ export const SIGNIFICADO: {
       nunca: 'El Centro de Control: sus sugerencias no bloquean nada, y el Contrato promete no interrumpir.',
     },
     pregunta: {
-      es: 'Centra te pregunta algo y puedes no contestar: nada se para si no lo haces (el mensaje del día, la apertura).',
+      es: 'Centra te pregunta algo y podés no contestar: nada se para si no lo hacés (el mensaje del día, la apertura).',
       nunca: 'Algo que bloquea (eso es «espera tu visto bueno»).',
     },
     agobiado: {
@@ -79,17 +79,17 @@ export const SIGNIFICADO: {
       nunca: '«Centra apagado», ni donde se firma trabajo autónomo (piloto, automatizaciones, lo que está en marcha).',
     },
     mareado: {
-      es: 'Le has tocado demasiadas veces seguidas.',
+      es: 'Le tocaste demasiadas veces seguidas.',
       nunca: 'Cualquier dato.',
     },
   },
   emociones: {
     amor: { es: 'Llega alguien nuevo al estudio.', cuando: 'Hoy viene un cliente por primera vez.' },
     orgullo: { es: 'Un récord de verdad.', cuando: 'Hoy es el día con más clientes desde que el estudio usa Centra.' },
-    guino: { es: 'Te doy una pista.', cuando: 'La única novedad del día es un hueco que puedes llenar.' },
-    bostezo: { es: 'Has estado fuera un buen rato.', cuando: 'Vuelves a la pestaña tras media hora o más fuera.' },
-    sorpresa: { es: 'Algo nuevo que no estaba hace un momento.', cuando: 'La bandeja sube mientras la tienes delante.' },
-    feliz: { es: 'Lo que acabas de poner ha quedado bien.', cuando: 'El logo, guardado.' },
+    guino: { es: 'Te doy una pista.', cuando: 'La única novedad del día es un hueco que podés llenar.' },
+    bostezo: { es: 'Estuviste fuera un buen rato.', cuando: 'Volvés a la pestaña tras media hora o más fuera.' },
+    sorpresa: { es: 'Algo nuevo que no estaba hace un momento.', cuando: 'La bandeja sube mientras la tenés delante.' },
+    feliz: { es: 'Lo que acabás de poner ha quedado bien.', cuando: 'El logo, guardado.' },
     molesto: { es: 'Le estás tocando.', cuando: 'El segundo toque seguido.' },
   },
   saludo: { es: 'Primer contacto.', cuando: 'La bienvenida del logo, y el primer Tenti tocable que se ve en la sesión.' },
@@ -303,7 +303,7 @@ function encontrado(resumen: { problemas: number }, clases: readonly ClaseParaFr
   const sinInstructora = clases.filter(c => c.estado === 'SIN_INSTRUCTORA' && !c.finalizada).length;
   const conHueco = clases.filter(c => !c.finalizada && c.estado !== 'CANCELADA' && c.huecos > 0).length;
   const partes: string[] = [];
-  if (conHueco > 0) partes.push(`${conHueco} clase${conHueco === 1 ? '' : 's'} con hueco que puedes llenar`);
+  if (conHueco > 0) partes.push(`${conHueco} clase${conHueco === 1 ? '' : 's'} con hueco que podés llenar`);
   if (sinInstructora > 0) partes.push(`${sinInstructora} clase${sinInstructora === 1 ? '' : 's'} sin instructora`);
   const otros = resumen.problemas - sinInstructora;
   if (otros > 0) partes.push(`${otros} clase${otros === 1 ? '' : 's'} con algo que resolver`);
@@ -337,7 +337,7 @@ export function fraseDeHoy({ resumen, clases, primerasVeces, record, estado }: {
   }
   const { texto, soloHuecos } = encontrado(resumen, clases);
   if (texto) frases.push(texto);
-  if (record) frases.push(`Hoy es el día con más clientes desde que usas Centra (${resumen.alumnas}).`);
+  if (record) frases.push(`Hoy es el día con más clientes desde que usás Centra (${resumen.alumnas}).`);
   if (dormido) frases.push(clases.length === 0 ? FRASE_DORMIDO.sinClases : FRASE_DORMIDO.terminadas);
   return frases.length ? { texto: frases.join(' '), soloHuecos } : null;
 }
@@ -376,7 +376,7 @@ export const MAPA: Record<string, SitioDeTenti> = {
   'app/(dashboard)/dashboard/page.tsx': {
     sitio: 'Resumen › «Sistema autónomo»',
     funcion: 'estadoDelAutonomo', literales: [], estados: ['reposo', 'esperaTuOk', 'error'], emociones: [],
-    motivo: 'lo que no avanza sin ti (la cifra de la bandeja) y lo que Centra intentó hoy y no salió',
+    motivo: 'lo que no avanza sin vos (la cifra de la bandeja) y lo que Centra intentó hoy y no salió',
   },
   'components/dashboard/hoy-en-el-estudio.tsx': {
     sitio: 'Resumen › «Hoy en el estudio», la tira de lo que ha visto Centra',
@@ -429,7 +429,7 @@ export const MAPA: Record<string, SitioDeTenti> = {
   },
   'components/tenti/tenti.tsx': {
     sitio: 'Cualquier Tenti tocable, al tocarlo', funcion: null, literales: ['mareado'], estados: ['mareado'], emociones: ['molesto'],
-    motivo: 'solo lo pone `tocar()`: se molesta al segundo toque y se marea si insistes',
+    motivo: 'solo lo pone `tocar()`: se molesta al segundo toque y se marea si insistís',
   },
 };
 

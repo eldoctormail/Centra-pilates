@@ -89,7 +89,7 @@ async function crearInstructora(
 
   const rol = ROLES_VALIDOS.has(String(body?.rol)) ? String(body?.rol) : 'INSTRUCTOR';
   if (!rolesQuePuedeAsignar(sesion.rol).includes(rol as never)) {
-    throw new ErrorAccion('No puedes dar ese nivel de acceso. Pídeselo a la propietaria.', 403);
+    throw new ErrorAccion('No podés dar ese nivel de acceso. Pedíselo a la propietaria.', 403);
   }
 
   const email = body?.email == null || body?.email === '' ? null : String(body.email).trim();
@@ -197,7 +197,7 @@ async function editarInstructora(
     sesion.rol === 'MANAGER' && rolesQuePuedeAsignar('MANAGER').includes(ficha.rol as never);
 
   if (!esPropietario && !esPropia && !puedeEditarEsaFicha) {
-    throw new ErrorAccion('Solo puedes editar tu propia ficha', 403);
+    throw new ErrorAccion('Solo podés editar tu propia ficha', 403);
   }
 
   const update = (esPropietario || puedeEditarEsaFicha)
@@ -206,7 +206,7 @@ async function editarInstructora(
 
   if (!esPropietario && 'rol' in update
       && !rolesQuePuedeAsignar(sesion.rol).includes(update.rol as never)) {
-    throw new ErrorAccion('No puedes dar ese nivel de acceso. Pídeselo a la propietaria.', 403);
+    throw new ErrorAccion('No podés dar ese nivel de acceso. Pedíselo a la propietaria.', 403);
   }
 
   // Cambiar el rol de una ficha SIN cuenta es preparar un alta (un manager
@@ -230,7 +230,7 @@ async function editarInstructora(
   const dejaDeSerPropietariaActiva = ficha.rol === 'PROPIETARIO'
     && ((update.rol !== undefined && update.rol !== 'PROPIETARIO') || update.activo === false);
   if (dejaDeSerPropietariaActiva && await quedariaSinPropietaria(admin, sesion.studioId, ficha.id)) {
-    throw new ErrorAccion('No puedes hacer esto: dejarías el estudio sin ninguna propietaria activa. Da de alta a otra propietaria antes.', 409);
+    throw new ErrorAccion('No podés hacer esto: dejarías el estudio sin ninguna propietaria activa. Da de alta a otra propietaria antes.', 409);
   }
 
   const pasaAInactiva = ficha.activo === true && update.activo === false;
@@ -315,12 +315,12 @@ async function bajaInstructora(
 
   if (sesion.rol !== 'PROPIETARIO') {
     if (!victima || !rolesQuePuedeAsignar(sesion.rol).includes(victima.rol as never)) {
-      throw new ErrorAccion('No puedes dar de baja a esta persona.', 403);
+      throw new ErrorAccion('No podés dar de baja a esta persona.', 403);
     }
   }
 
   if (victima?.rol === 'PROPIETARIO' && await quedariaSinPropietaria(admin, sesion.studioId, id)) {
-    throw new ErrorAccion('No puedes hacer esto: dejarías el estudio sin ninguna propietaria activa.', 409);
+    throw new ErrorAccion('No podés hacer esto: dejarías el estudio sin ninguna propietaria activa.', 409);
   }
 
   const snapshotBaja = victima?.nombre
@@ -370,7 +370,7 @@ export async function equipoAction(input: {
 
   if (method === 'POST') {
     if (!puedeGestionarEquipo(sesion.rol)) {
-      throw new ErrorAccion('No tienes permiso para gestionar el equipo', 403);
+      throw new ErrorAccion('No tenés permiso para gestionar el equipo', 403);
     }
     return await crearInstructora(admin, sesion, input);
   }
@@ -381,7 +381,7 @@ export async function equipoAction(input: {
 
   if (method === 'DELETE') {
     if (!puedeGestionarEquipo(sesion.rol)) {
-      throw new ErrorAccion('No tienes permiso para dar de baja a nadie', 403);
+      throw new ErrorAccion('No tenés permiso para dar de baja a nadie', 403);
     }
     return await bajaInstructora(admin, sesion, input as { id?: unknown });
   }

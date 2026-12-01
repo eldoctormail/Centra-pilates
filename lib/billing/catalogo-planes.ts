@@ -104,12 +104,12 @@ export const CATEGORIAS: CategoriaPlan[] = [
     id: 'reservas',
     titulo: 'Reservas',
     filas: [
-      { nombre: 'Reservas online para tus alumnas', detalle: 'Desde el móvil, sin llamarte ni escribirte.', valor: TODOS },
+      { nombre: 'Reservas online para tus alumnas', detalle: 'Desde el celular, sin llamarte ni escribirte.', valor: TODOS },
       { nombre: 'Widget de reservas en tu web', detalle: 'Se incrusta en tu página actual; no hace falta cambiarla.', valor: TODOS },
       { nombre: 'Lista de espera automática', detalle: 'Cuando alguien cancela, el lugar se ofrece solo a la siguiente.', valor: TODOS },
       { nombre: 'Reglas de reserva por tipo de clase', detalle: 'Antelación, plan obligatorio, aprobación manual y mínimo de asistentes.', valor: TODOS },
       { nombre: 'Políticas de cancelación y no-show', detalle: 'Ventana de cancelación, devolución de bono y penalización opcional.', valor: TODOS },
-      { nombre: 'Lugares fijos y recuperaciones', detalle: 'Su hueco de cada semana, reservado solo. Se pausa por vacaciones sin perder el sitio, y tú decides qué pasa con sus clases si se queda sin cuota.', valor: TODOS },
+      { nombre: 'Lugares fijos y recuperaciones', detalle: 'Su hueco de cada semana, reservado solo. Se pausa por vacaciones sin perder el sitio, y vos decidís qué pasa con sus clases si se queda sin cuota.', valor: TODOS },
     ],
   },
   {
@@ -118,7 +118,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
     filas: [
       { nombre: 'Calendario por semana, día y sala', valor: TODOS },
       { nombre: 'Series recurrentes y duplicado de clases', detalle: 'Tu horario de siempre, creado de una vez. Te avisa antes de que una serie se acabe, y puede renovarse sola.', valor: TODOS },
-      { nombre: 'Cierres por vacaciones, puentes u obras', detalle: 'Cierras unos días: se cancelan sus clases, se avisa a quien tenía reserva y los bonos de todas duran esos días más.', valor: TODOS },
+      { nombre: 'Cierres por vacaciones, puentes u obras', detalle: 'Cerrás unos días: se cancelan sus clases, se avisa a quien tenía reserva y los bonos de todas duran esos días más.', valor: TODOS },
       { nombre: 'Salas con aforo propio', detalle: 'El aforo de la clase lo hereda de la sala.', valor: TODOS },
       { nombre: 'Citas individuales', detalle: 'Valoraciones y sesiones uno a uno, con su propio cobro.', valor: TODOS },
       { nombre: 'Control de asistencia y check-in', valor: TODOS },
@@ -150,7 +150,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
     titulo: 'Equipo',
     filas: [
       { nombre: 'Instructoras, recepción y gerencia', detalle: 'Cada rol ve lo suyo: la gerencia no entra en la caja y recepción no ve el detalle clínico.', valor: TODOS },
-      { nombre: 'App para tu equipo', detalle: 'Su agenda, pasar lista, su disponibilidad, sus ausencias y los mensajes con sus alumnas, desde el móvil y con tu marca.', valor: TODOS },
+      { nombre: 'App para tu equipo', detalle: 'Su agenda, pasar lista, su disponibilidad, sus ausencias y los mensajes con sus alumnas, desde el celular y con tu marca.', valor: TODOS },
       { nombre: 'Tarifa por hora y liquidación', valor: TODOS },
       { nombre: 'Una instructora en varias sedes', detalle: 'Con horario, tarifa y permisos distintos en cada una.', valor: porFeature('multiCentro') },
     ],
@@ -161,8 +161,8 @@ export const CATEGORIAS: CategoriaPlan[] = [
     filas: [
       { nombre: 'Aviso de baja y búsqueda de sustituta', valor: TODOS },
       { nombre: 'Ranking de candidatas por encaje', detalle: 'Ordenadas por disponibilidad y costumbre horaria, no al azar.', valor: TODOS },
-      { nombre: 'Modo asistido', detalle: 'Centra propone y tú das el visto bueno.', valor: TODOS },
-      { nombre: 'Modo autónomo y modo Vacaciones', detalle: 'Contacta a las candidatas y cierra la sustitución sin ti.', valor: porFeature('sustitucionesAutonomas') },
+      { nombre: 'Modo asistido', detalle: 'Centra propone y vos das el visto bueno.', valor: TODOS },
+      { nombre: 'Modo autónomo y modo Vacaciones', detalle: 'Contacta a las candidatas y cierra la sustitución sin vos.', valor: porFeature('sustitucionesAutonomas') },
     ],
   },
   {
@@ -173,7 +173,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
       ...(ES
         ? [
             { nombre: 'Cobro con tarjeta (Stripe)', detalle: 'El dinero va directo a tu cuenta. Centra no se lleva comisión.', valor: TODOS },
-            { nombre: 'Remesa SEPA para domiciliaciones', detalle: 'Centra prepara el fichero; lo presentas tú en tu banco.', valor: TODOS },
+            { nombre: 'Remesa SEPA para domiciliaciones', detalle: 'Centra prepara el archivo; lo presentás vos en tu banco.', valor: TODOS },
             { nombre: 'Cobro guardado para renovaciones', valor: TODOS },
             { nombre: 'Recobro automático de impagos', valor: TODOS },
           ]
@@ -231,10 +231,10 @@ export const CATEGORIAS: CategoriaPlan[] = [
     id: 'automatizaciones',
     titulo: 'Automatizaciones y avisos',
     filas: [
-      { nombre: 'Recordatorios de clase', detalle: 'De serie: aviso al móvil y por email, o por WhatsApp si lo tienes conectado.', valor: TODOS },
+      { nombre: 'Recordatorios de clase', detalle: 'De serie: aviso al celular y por email, o por WhatsApp si lo tenés conectado.', valor: TODOS },
       { nombre: 'Avisos de bono a punto de acabarse', valor: TODOS },
       { nombre: 'Aviso de alumna que lleva tiempo sin venir', valor: TODOS },
-      { nombre: 'Automatizaciones con tus reglas', detalle: 'Ausencias, pagos pendientes, altas nuevas…: tú pones los umbrales y el mensaje.', valor: TODOS },
+      { nombre: 'Automatizaciones con tus reglas', detalle: 'Ausencias, pagos pendientes, altas nuevas…: vos ponés los umbrales y el mensaje.', valor: TODOS },
     ],
   },
   {
@@ -243,11 +243,11 @@ export const CATEGORIAS: CategoriaPlan[] = [
     filas: [
       { nombre: 'Informes de ocupación e ingresos', valor: TODOS },
       { nombre: 'Centro de Control', detalle: 'Un solo aviso al día, y solo cuando de verdad merece interrumpirte.', valor: porFeature('decisiones') },
-      { nombre: 'Piloto automático', detalle: 'Ejecuta solo lo que ya has aprobado muchas veces.', valor: porFeature('decisiones') },
+      { nombre: 'Piloto automático', detalle: 'Ejecuta solo lo que ya aprobaste muchas veces.', valor: porFeature('decisiones') },
       { nombre: 'Riesgo de fuga y de impago', valor: porFeature('decisiones') },
       // Hoy, lo que Estudio tiene de más frente a Founding Studio de pago (15-oct-2026);
       // la app propia del estudio se añade aquí cuando se pueda pedir de verdad.
-      { nombre: 'Pregúntale a Centra', detalle: 'Preguntas sobre tu estudio, con tus datos.', valor: (p, e = PLAN_ENTITLEMENTS[p]) => txt(`${e.consultasAsistenteMes} consultas al mes`) },
+      { nombre: 'Preguntale a Centra', detalle: 'Preguntas sobre tu estudio, con tus datos.', valor: (p, e = PLAN_ENTITLEMENTS[p]) => txt(`${e.consultasAsistenteMes} consultas al mes`) },
     ],
   },
   {
@@ -261,9 +261,9 @@ export const CATEGORIAS: CategoriaPlan[] = [
     id: 'app',
     titulo: 'App de tus alumnas',
     filas: [
-      { nombre: 'Portal de la alumna', detalle: 'Reserva, bonos, facturas y pase de acceso, desde el móvil.', valor: TODOS },
+      { nombre: 'Portal de la alumna', detalle: 'Reserva, bonos, facturas y pase de acceso, desde el celular.', valor: TODOS },
       { nombre: 'Se instala en la pantalla de inicio', valor: TODOS },
-      { nombre: 'Ocultar tu página mientras la preparas', detalle: 'Enseña un aviso en vez de tus clases, y con una clave dejas entrar solo a quien tú quieras.', valor: TODOS },
+      { nombre: 'Ocultar tu página mientras la preparás', detalle: 'Enseña un aviso en vez de tus clases, y con una clave dejás entrar solo a quien vos quieras.', valor: TODOS },
       { nombre: 'Tu dirección propia', detalle: `${DOMINIO_VISIBLE}/portal/tu-estudio`, valor: TODOS },
       { nombre: 'App con tu marca', detalle: 'Tus colores, tu logo y tus pantallas: lo que ve la alumna es tu estudio.', valor: porFeature('marca') },
     ],
@@ -282,7 +282,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
     titulo: 'Puesta en marcha y soporte',
     filas: [
       { nombre: 'Soporte en español', valor: TODOS },
-      { nombre: 'Trae tus datos de tu plataforma actual', detalle: 'Sin coste aparte. Tu sistema actual puede seguir funcionando mientras tanto.', valor: TODOS },
+      { nombre: 'Traé tus datos de tu plataforma actual', detalle: 'Sin coste aparte. Tu sistema actual puede seguir funcionando mientras tanto.', valor: TODOS },
       { nombre: 'Actualizaciones y funciones nuevas', valor: TODOS },
       { nombre: 'Sin permanencia', valor: TODOS },
     ],

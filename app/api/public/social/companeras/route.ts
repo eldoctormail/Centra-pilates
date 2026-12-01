@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
   if (!solicitanteId) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   if (body.destinatariaSocioId === solicitanteId) {
-    return errorPeticion('No puedes enviarte una solicitud a ti misma.');
+    return errorPeticion('No podés enviarte una solicitud a vos misma.');
   }
   if (!esIdSociaValido(body.destinatariaSocioId)) return errorPeticion(NO_SE_PUEDE, 403);
   const destinatariaId = body.destinatariaSocioId;

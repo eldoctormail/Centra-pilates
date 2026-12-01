@@ -16,7 +16,7 @@ export const FAQ_ACADEMY = [
   },
   {
     q: '¿Cómo se registra el progreso del curso?',
-    a: 'El progreso se marca cuando completas la acción real en tu estudio, como crear una sala, una clase o una tarifa. Leer una lección por sí solo no la marca como completada.',
+    a: 'El progreso se marca cuando completás la acción real en tu estudio, como crear una sala, una clase o una tarifa. Leer una lección por sí solo no la marca como completada.',
   },
   {
     q: '¿Puedo consultar los capítulos antes de entrar al panel?',
@@ -35,8 +35,8 @@ export function EscaparateAcademy({ videos }: { videos: VideoAyuda[] }) {
     <div className="ac-portada">
       <header className="ac-hero">
         <p className="ac-kicker"><GraduationCap size={14} aria-hidden="true" /> Centra Academy</p>
-        <h1>Aprende a sacar el máximo partido a Centra.</h1>
-        <p>Un curso dentro de tu panel: cada lección te enseña una parte de tu estudio, te lleva a la pantalla real y se marca sola cuando lo has hecho de verdad.</p>
+        <h1>Aprendé a sacar el máximo partido a Centra.</h1>
+        <p>Un curso dentro de tu panel: cada lección te enseña una parte de tu estudio, te lleva a la pantalla real y se marca sola cuando lo hiciste de verdad.</p>
         <div className="ac-acciones">
           <Link className="ac-boton" href="/crear-estudio">{CTA_ALTA} <ArrowRight size={15} aria-hidden="true" /></Link>
           <Link className="ac-boton ac-boton--claro" href="/ayuda">Centro de ayuda</Link>
@@ -91,8 +91,8 @@ export function EscaparateAcademy({ videos }: { videos: VideoAyuda[] }) {
         <section className="ac-seccion" aria-label="Cambiar de software">
           <div className="ac-cambiar">
             <div>
-              <strong><Repeat size={16} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 8 }} />¿Vienes de otro programa?</strong>
-              <p>Hay un recorrido de 11 pasos para cambiar sin perder el control: elegir de dónde vienes, sacar tus datos, importarlos, comprobarlos y hacer una prueba antes de dejar el programa anterior. No promete lo que no se puede traer, y lo dice.</p>
+              <strong><Repeat size={16} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 8 }} />¿Venís de otro programa?</strong>
+              <p>Hay un recorrido de 11 pasos para cambiar sin perder el control: elegir de dónde venís, sacar tus datos, importarlos, comprobarlos y hacer una prueba antes de dejar el programa anterior. No promete lo que no se puede traer, y lo dice.</p>
             </div>
             <Link className="ac-boton ac-boton--claro" href="/soluciones/cambiar-de-software">Cómo cambiar de software</Link>
           </div>

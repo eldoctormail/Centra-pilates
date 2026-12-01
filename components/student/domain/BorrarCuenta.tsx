@@ -33,7 +33,7 @@ export function BorrarCuenta({ slug, nombreEstudio, hrefLogin }: {
 
   const borrar = async () => {
     if (!ok || borrando) return;
-    if (!online) { setError('Necesitas conexión para borrar tu cuenta.'); return; }
+    if (!online) { setError('Necesitás conexión para borrar tu cuenta.'); return; }
     setBorrando(true); setError('');
     const r = await borrarCuentaTentare(palabra);
     setBorrando(false);
@@ -74,7 +74,7 @@ export function BorrarCuenta({ slug, nombreEstudio, hrefLogin }: {
           titulo="Tu cuenta de Centra se ha borrado"
           // Apple (TN3194): si entró con Apple y no guardamos su token para
           // revocarlo, se le dice cómo quitarle el acceso a Centra ella misma.
-          cuerpo="Ya no podrás entrar con ella en ningún estudio. Si alguna vez entraste con Apple, quita también Centra en los Ajustes del iPhone, en tu cuenta de Apple › Iniciar sesión con Apple."
+          cuerpo="Ya no podrás entrar con ella en ningún estudio. Si alguna vez entraste con Apple, quitá también Centra en los Ajustes del iPhone, en tu cuenta de Apple › Iniciar sesión con Apple."
           confirmar="Entendido"
           cancelar={null}
           loading={saliendo}
@@ -106,13 +106,13 @@ export function BorrarCuenta({ slug, nombreEstudio, hrefLogin }: {
                 sigue bloqueada. Tus «me gusta» se borran.
               </p>
               <p style={p}>
-                Si quieres que un estudio borre también tus datos, pídeselo con «Solicitar la eliminación de mis datos»,
+                Si querés que un estudio borre también tus datos, pedíselo con «Solicitar la eliminación de mis datos»,
                 justo encima.
               </p>
             </div>
             <div style={{ marginTop: 14 }}>
               <Input
-                label={`Escribe ${PALABRA_BORRAR_CUENTA} para confirmar`}
+                label={`Escribí ${PALABRA_BORRAR_CUENTA} para confirmar`}
                 value={palabra}
                 onChange={(e) => { setPalabra(e.target.value); setError(''); }}
                 autoComplete="off"

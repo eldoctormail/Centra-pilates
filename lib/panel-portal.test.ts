@@ -99,7 +99,7 @@ function portalesSinDestino(codigo: string): string[] {
 test('ningún portal de Base UI del panel se queda sin destino', () => {
   const culpables = delPanel().flatMap(f => portalesSinDestino(leerCodigo(f)).map(p => `${f}: ${p}`));
   assert.deepEqual(culpables, [],
-    'Un `.Portal` de Base UI sin `container` cae en <body>, fuera de `.dark`: pásale `container={useDestinoPortal()}` (components/ui/destino-portal.tsx).');
+    'Un `.Portal` de Base UI sin `container` cae en <body>, fuera de `.dark`: pasale `container={useDestinoPortal()}` (components/ui/destino-portal.tsx).');
 });
 
 test('el contenido de un popup de Base UI marca lo que se abra dentro como anidado', () => {

@@ -56,7 +56,7 @@ test('un bono agotado o caducado no cuenta; el ilimitado (totales 0) sí', () =>
   assert.ok(bonoParaClase([bono({ creditosTotales: 0, creditosUsados: 99 })], 'tc-x'));
 });
 
-test('«tienes bono pero no vale aquí» se distingue de «no tienes bono»', () => {
+test('«tenés bono pero no vale acá» se distingue de «no tenés bono»', () => {
   assert.equal(tieneBonoQueNoCubre([bono({ tiposClaseIds: ['tc-mat'] })], 'tc-reformer'), true);
   assert.equal(tieneBonoQueNoCubre([], 'tc-reformer'), false, 'sin bonos no es «no cubre»');
   assert.equal(tieneBonoQueNoCubre([bono()], 'tc-reformer'), false, 'con bono general sí cubre');
@@ -110,9 +110,9 @@ test('el comparador es copia del que usa el servidor, en TypeScript y en SQL', (
   assert.match(servidor, /'9999-12-31'/,
     'El servidor ordena con el centinela 9999-12-31; si cambia, hay que replicarlo en bono-cubre.ts.');
   assert.match(servidor, /fa !== fb \? \(fa < fb \? -1 : 1\)/,
-    'El orden del servidor cambió: revisa compararPorElegibilidad en lib/student/bono-cubre.ts.');
+    'El orden del servidor cambió: revisá compararPorElegibilidad en lib/student/bono-cubre.ts.');
   assert.match(servidor, /\(planDe\(s\)\?\.tiposClaseIds\?\.length \?\? 0\) > 0 \? 0 : 1/,
-    'La especificidad del servidor cambió: revisa compararPorElegibilidad en lib/student/bono-cubre.ts.');
+    'La especificidad del servidor cambió: revisá compararPorElegibilidad en lib/student/bono-cubre.ts.');
   const sql = readFileSync(join(raiz, 'supabase/migrations/20261002134242_reglas_derechos_noshow_y_especificidad.sql'), 'utf8');
   const orden = sql.slice(sql.indexOf('order by case when exists ('));
   assert.ok(orden.indexOf('plan_tipos_clase') < orden.indexOf("coalesce(s.fecha_fin, '9999-12-31'::date)"),

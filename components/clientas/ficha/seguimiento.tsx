@@ -82,7 +82,7 @@ export function TarjetaSeguimiento({ seguimientos, error, hoyISO, uid, equipo, p
       icono={<Bell size={16} />}
       accion={
         <button type="button" onClick={onNuevo} className="zona-tactil inline-flex items-center gap-1 text-[12.5px] font-semibold text-foreground hover:underline underline-offset-2">
-          <Plus size={14} aria-hidden /> Recuérdamelo
+          <Plus size={14} aria-hidden /> Recordámelo
         </button>
       }
     >
@@ -92,7 +92,7 @@ export function TarjetaSeguimiento({ seguimientos, error, hoyISO, uid, equipo, p
         <div className="h-10 animate-pulse rounded-xl bg-muted" />
       ) : pendientes.length === 0 ? (
         <p className="text-[13px] text-muted-foreground text-pretty">
-          Nada pendiente con {ella}. Si quedaste en llamar{lo}, apúntalo y te lo recordamos ese día.
+          Nada pendiente con {ella}. Si quedaste en llamar{lo}, anotalo y te lo recordamos ese día.
         </p>
       ) : (
         <ul className="space-y-2">
@@ -115,7 +115,7 @@ export function TarjetaSeguimiento({ seguimientos, error, hoyISO, uid, equipo, p
                 <div className="min-w-0 flex-1">
                   <p className="text-[13.5px] font-medium text-foreground text-pretty">{s.titulo}</p>
                   <p className={cn('text-[12px]', cuando === 'ATRASADO' ? 'text-destructive' : cuando === 'HOY' ? 'text-warning' : 'text-muted-foreground')}>
-                    {s.venceEl ? (cuando === 'ATRASADO' ? `Era para ${textoVence(s.venceEl, hoyISO)}` : `Para ${textoVence(s.venceEl, hoyISO)}`) : 'Sin fecha'} · {s.asignadaA === uid ? 'te toca a ti' : `le toca a ${nombreDe(s.asignadaA)}`}
+                    {s.venceEl ? (cuando === 'ATRASADO' ? `Era para ${textoVence(s.venceEl, hoyISO)}` : `Para ${textoVence(s.venceEl, hoyISO)}`) : 'Sin fecha'} · {s.asignadaA === uid ? 'te toca a vos' : `le toca a ${nombreDe(s.asignadaA)}`}
                   </p>
                   {(cuando !== 'PROXIMO' || borrable) && (
                     <div className="mt-1 flex flex-wrap gap-x-3 text-[12px]">

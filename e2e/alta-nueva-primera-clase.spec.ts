@@ -13,7 +13,7 @@ import { json, montarAlta } from './onboarding-andamio';
 // y lo que la pantalla corta antes de llamar exige CERO.
 
 const CORS = { 'access-control-allow-origin': '*' };
-const AVISO_VENTA_SIN_STRIPE = 'Un cliente nuevo todavía no puede reservar desde tu app: pides bono para reservar y, sin Stripe, no puede comprarlo online. Conecta Stripe o véndeselo tú en el mostrador.';
+const AVISO_VENTA_SIN_STRIPE = 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Stripe, no puede comprarlo online. Conectá Stripe o vendéselo vos en el mostrador.';
 
 type Respuesta = { status: number; body: unknown; espera?: number };
 const EXITO_SI: Respuesta = {
@@ -64,7 +64,7 @@ async function montarPrimeraClase(page: Page, { respuesta = EXITO_SI, estudio = 
 /** Su nombre para «Yo» (la cuenta del andamio no lo tiene) y un precio. */
 async function rellenar(page: Page, precio = '20') {
   await expect(page.getByRole('heading', { name: 'Tu primera clase' })).toBeVisible({ timeout: 30_000 });
-  await page.getByLabel('Cómo te llamas').fill('Lucía');
+  await page.getByLabel('Cómo te llamás').fill('Lucía');
   await page.getByLabel('Precio por clase').fill(precio);
 }
 
@@ -85,7 +85,7 @@ test.describe('la primera clase del alta nueva', () => {
     await expect(page.getByRole('switch', { name: /Repetir cada semana/ })).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByText(/La paras desde el calendario\./)).toBeVisible();
     await expect(page.getByLabel('Precio por clase')).toHaveValue('');
-    await expect(page.getByRole('link', { name: 'Escríbenos por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+    await expect(page.getByRole('link', { name: 'Escribinos por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
     await expect(page.getByTestId('resumen-primera-clase')).toContainText('La tarifa «Clase suelta» a falta el precio, activa');
     // La vista previa es la tarjeta de /reservar con la clase en memoria.
     const vista = page.getByTestId('vista-previa-clase').first();
@@ -96,9 +96,9 @@ test.describe('la primera clase del alta nueva', () => {
   test('sin precio no publica: lo dice y no llama al servidor', async ({ page }) => {
     const { red } = await montarPrimeraClase(page);
     await expect(page.getByRole('heading', { name: 'Tu primera clase' })).toBeVisible({ timeout: 30_000 });
-    await page.getByLabel('Cómo te llamas').fill('Lucía');
+    await page.getByLabel('Cómo te llamás').fill('Lucía');
     await publicar(page);
-    await expect(page.getByTestId('mensaje-precio')).toHaveText('Falta el precio: es lo único que no podemos poner por ti.');
+    await expect(page.getByTestId('mensaje-precio')).toHaveText('Falta el precio: es lo único que no podemos poner por vos.');
     await expect(page.getByLabel('Precio por clase')).toBeFocused();
     expect(red.publicar).toHaveLength(0);
   });
@@ -122,7 +122,7 @@ test.describe('la primera clase del alta nueva', () => {
   test('900 € avisa y deja publicar', async ({ page }) => {
     const { red } = await montarPrimeraClase(page);
     await rellenar(page, '900');
-    await expect(page.getByTestId('mensaje-precio')).toHaveText('¿Seguro? 900,00 € es mucho para una clase suelta. Revisa el número.');
+    await expect(page.getByTestId('mensaje-precio')).toHaveText('¿Seguro? 900,00 € es mucho para una clase suelta. Revisá el número.');
     await publicar(page);
     await expect.poll(() => red.publicar.length).toBe(1);
     await expect(page.getByRole('heading', { name: /¡Listo! Tu clase «Reformer» ya está publicada/ })).toBeVisible();
@@ -134,7 +134,7 @@ test.describe('la primera clase del alta nueva', () => {
     await expect(page.getByTestId('aviso-online-sin-stripe')).toHaveCount(0);
     await page.getByRole('radio', { name: /Online, con tarjeta/ }).click();
     await expect(page.getByTestId('aviso-online-sin-stripe')).toHaveText(
-      'Hasta que conectes Stripe, un cliente nuevo no podrá pagar online ni reservar. Te pide tus datos y una cuenta bancaria; puedes hacerlo justo después de publicar.',
+      'Hasta que conectes Stripe, un cliente nuevo no podrá pagar online ni reservar. Te pide tus datos y una cuenta bancaria; podés hacerlo justo después de publicar.',
     );
     await page.getByRole('radio', { name: /En el estudio/ }).click();
     await expect(page.getByTestId('aviso-online-sin-stripe')).toHaveCount(0);
@@ -142,11 +142,11 @@ test.describe('la primera clase del alta nueva', () => {
 
   test('si el servidor falla (500), lo dice y no avanza', async ({ page }) => {
     const { red } = await montarPrimeraClase(page, {
-      respuesta: { status: 500, body: { error: 'No hemos podido publicar tu clase. No se ha creado nada. Vuelve a intentarlo en un momento.' } },
+      respuesta: { status: 500, body: { error: 'No hemos podido publicar tu clase. No se ha creado nada. Volvé a intentarlo en un momento.' } },
     });
     await rellenar(page);
     await publicar(page);
-    await expect(page.getByTestId('error-guardar')).toHaveText('No hemos podido publicar tu clase. No se ha creado nada. Vuelve a intentarlo en un momento.');
+    await expect(page.getByTestId('error-guardar')).toHaveText('No hemos podido publicar tu clase. No se ha creado nada. Volvé a intentarlo en un momento.');
     expect(red.publicar.length).toBeGreaterThan(0);
     await expect(page.getByRole('heading', { name: 'Tu primera clase' })).toBeVisible();
     await expect(page.getByRole('heading', { name: /¡Listo!/ })).toHaveCount(0);
@@ -154,7 +154,7 @@ test.describe('la primera clase del alta nueva', () => {
 
   test('un solape (409) dice cuál y no avanza; reintentar lo mismo usa el mismo intento', async ({ page }) => {
     const { red } = await montarPrimeraClase(page, {
-      respuesta: { status: 409, body: { error: 'A esa hora la sala ya tiene otra clase. Elige otra hora o cambia la sala. No se ha creado nada.', campo: 'hora' } },
+      respuesta: { status: 409, body: { error: 'A esa hora la sala ya tiene otra clase. Elegí otra hora o cambiá la sala. No se ha creado nada.', campo: 'hora' } },
     });
     await rellenar(page);
     await publicar(page);
@@ -191,7 +191,7 @@ test.describe('la primera clase del alta nueva', () => {
     await publicar(page);
     await expect(page.getByRole('heading', { name: '¡Listo! Tu clase «Reformer» ya está publicada' })).toBeVisible();
     await expect(page.getByTestId('comprobado-reservar')).toHaveText('Comprobado: un cliente nuevo puede reservar');
-    await expect(page.getByText('Tus clientes entran con su email, sin descargarse nada, y la reservan desde el móvil. Mándales el enlace de tu app: así llega tu primera reserva.')).toBeVisible();
+    await expect(page.getByText('Tus clientes entran con su email, sin descargarse nada, y la reservan desde el celular. Mandales el enlace de tu app: así llega tu primera reserva.')).toBeVisible();
     // El enlace es el de la APP (no el de la página de reservas, que es para su web) y su vista previa, la app de verdad en el marco de solo mirar.
     await expect(page.getByText(/\/portal\/studio-carmen$/).first()).toBeVisible();
     await expect(page.getByText('/reservar/studio-carmen')).toHaveCount(0);
@@ -239,7 +239,7 @@ test.describe('la primera clase del alta nueva', () => {
     const { red } = await montarPrimeraClase(page);
     const capa = page.getByTestId('primera-clase-en-calendario');
     await expect(capa.getByRole('heading', { name: 'Tu primera clase' })).toBeVisible({ timeout: 30_000 });
-    await capa.getByLabel('Cómo te llamas').fill('Lucía');
+    await capa.getByLabel('Cómo te llamás').fill('Lucía');
     await capa.getByLabel('Precio por clase').fill('20');
     await capa.getByRole('button', { name: 'Publicar mi primera clase' }).click();
     await expect(page.getByRole('heading', { name: '¡Listo! Tu clase «Reformer» ya está publicada' })).toBeVisible();

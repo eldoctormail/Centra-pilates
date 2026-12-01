@@ -24,13 +24,13 @@ export async function POST(req: NextRequest) {
 
   const claveLock = claveCheckoutLock('studio', studioId);
   if (!(await reclamarCheckoutLock(admin, claveLock))) {
-    return NextResponse.json({ error: 'Ya hay un cambio de tu suscripción en marcha. Espera unos segundos.' }, { status: 409 });
+    return NextResponse.json({ error: 'Ya hay un cambio de tu suscripción en marcha. Esperá unos segundos.' }, { status: 409 });
   }
   try {
     const r = await cambiarBaja(stripe as unknown as StripeMinimo, { subscriptionId, esCadena, accion, motivo });
     return NextResponse.json(r.body, { status: r.status });
   } catch (err) {
-    return errorInterno('billing/baja:POST', err, 'No se ha podido confirmar el cambio. Recarga la página en unos segundos para ver cómo ha quedado.');
+    return errorInterno('billing/baja:POST', err, 'No se ha podido confirmar el cambio. Recargá la página en unos segundos para ver cómo ha quedado.');
   } finally {
     await liberarCheckoutLock(admin, claveLock);
   }

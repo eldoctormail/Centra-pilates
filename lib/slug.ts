@@ -62,14 +62,14 @@ export function slugify(nombre: string): string {
  * nadie qué cambiar.
  */
 export function motivoSlugInvalido(slug: string): string | null {
-  if (!slug) return 'Escribe una dirección para tu estudio.';
+  if (!slug) return 'Escribí una dirección para tu estudio.';
   if (slug.length < SLUG_MIN) return `La dirección necesita al menos ${SLUG_MIN} letras.`;
   if (slug.length > SLUG_MAX) return `La dirección no puede pasar de ${SLUG_MAX} letras.`;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
     return 'Solo letras, números y guiones (sin espacios ni acentos).';
   }
   if (RESERVADAS.has(slug)) {
-    return 'Esa palabra la usa la aplicación. Elige otra.';
+    return 'Esa palabra la usa la aplicación. Elegí otra.';
   }
   return null;
 }

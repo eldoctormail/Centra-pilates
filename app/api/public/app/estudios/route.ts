@@ -46,6 +46,6 @@ export async function GET(req: NextRequest) {
     })));
     return NextResponse.json({ estudios }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {
-    return errorInterno('public/app/estudios:GET', err, 'No se ha podido buscar. Inténtalo de nuevo.');
+    return errorInterno('public/app/estudios:GET', err, 'No se ha podido buscar. Intentalo de nuevo.');
   }
 }

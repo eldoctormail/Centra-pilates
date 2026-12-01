@@ -169,7 +169,7 @@ export default function PasarListaPage() {
         {abierta && estudio.qrAcceso && (
           <Button full disabled={!online} onClick={() => setEscaner(true)}>Escanear QR</Button>
         )}
-        {!online && <OfflineState cuerpo="Para marcar asistencia necesitas conexión." />}
+        {!online && <OfflineState cuerpo="Para marcar asistencia necesitás conexión." />}
 
         {total === 0 ? (
           <EmptyState

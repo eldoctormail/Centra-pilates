@@ -8,18 +8,18 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Tienes clases a las que no debería apuntarse cualquiera: un avanzado, un grupo reducido con máquina, una
-        clase con requisitos médicos. Puedes marcarlas y decidir tú quién entra.
+        Tenés clases a las que no debería anotarse cualquiera: un avanzado, un grupo reducido con máquina, una
+        clase con requisitos médicos. Podés marcarlas y decidir vos quién entra.
       </AyudaAntesDeEmpezar>
 
-      <AyudaPaso numero={1} titulo="Marca la clase">
+      <AyudaPaso numero={1} titulo="Marcá la clase">
         En <strong>Configuración → Mis clases y citas</strong>, edita el tipo de clase y activa{' '}
         <strong>«Solo para clientes autorizados»</strong>.
       </AyudaPaso>
 
       <AyudaPaso numero={2} titulo="Autoriza a quien corresponda">
         En la ficha de cada cliente aparece un bloque nuevo, <strong>«Clases con requisito»</strong>, con la lista
-        de las que has marcado. Enciende las suyas. Mientras no lo hagas, no puede reservarlas.
+        de las que marcaste. Encendé las suyas. Mientras no lo hagas, no puede reservarlas.
       </AyudaPaso>
 
       <h2 style={h2}>Por qué no es un «nivel» del cliente</h2>
@@ -30,30 +30,30 @@ export default function Contenido() {
         Suelo».
       </p>
       <p>
-        Con una lista por cliente autorizas exactamente lo que quieres, sin que subir de nivel a alguien le abra
+        Con una lista por cliente autorizás exactamente lo que querés, sin que subir de nivel a alguien le abra
         de golpe clases que no tienen nada que ver.
       </p>
 
-      <h2 style={h2}>Nada cambia hasta que marcas una clase</h2>
+      <h2 style={h2}>Nada cambia hasta que marcás una clase</h2>
       <p>
-        Si no activas la casilla en ninguna, el bloque de la ficha ni siquiera aparece y todo funciona como
-        siempre. La regla existe solo donde la enciendes: el resto de tus clases las sigue reservando cualquiera
+        Si no activás la casilla en ninguna, el bloque de la ficha ni siquiera aparece y todo funciona como
+        siempre. La regla existe solo donde la encendés: el resto de tus clases las sigue reservando cualquiera
         con plan.
       </p>
 
       <h2 style={h2}>La regla vale también en mostrador</h2>
       <p>
-        No es solo para la app: si intentas apuntar tú a alguien sin autorizar, Centra te lo dice y no la
+        No es solo para la app: si intentás anotar vos a alguien sin autorizar, Centra te lo dice y no la
         apunta. Es a propósito — si recepción pudiera saltársela, creerías que la regla se cumple mientras la
-        mitad de las reservas la esquivan. Para dejarla entrar, autorízala en su ficha y vuelve a apuntarla; así
+        mitad de las reservas la esquivan. Para dejarla entrar, autorizala en su ficha y volvé a anotarla; así
         además queda constancia de quién lo decidió.
       </p>
 
-      <h2 style={h2}>Si le retiras la autorización</h2>
+      <h2 style={h2}>Si le retirás la autorización</h2>
       <p>
         Deja de poder reservar de inmediato. Si estaba en lista de espera de una de esas clases, se queda ahí
         pero <strong>ya no se la promociona</strong> cuando se libera un lugar: pasa a la siguiente. No se le
-        cancela nada, y si vuelves a autorizarla recupera su turno.
+        cancela nada, y si volvés a autorizarla recupera su turno.
       </p>
 
       <AyudaResultado>

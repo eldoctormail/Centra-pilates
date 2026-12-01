@@ -19,7 +19,7 @@ export function ArticulosRelacionados({
   if (articulos.length === 0 && deProducto.length === 0) return null;
   return (
     <section aria-labelledby="sigue-leyendo" className="art-rel">
-      <h2 id="sigue-leyendo">Sigue leyendo</h2>
+      <h2 id="sigue-leyendo">Seguí leyendo</h2>
       {articulos.length > 0 && (
         <ul className="art-rel-lista">
           {articulos.map((m) => (

@@ -36,7 +36,7 @@ export default function ReservarError({ error, reset }: { error: Error & { diges
         </div>
         <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--portal-ink, #1a1a1a)' }}>No hemos podido cargar el horario</p>
         <p style={{ fontSize: 13, color: 'var(--portal-muted, #6b6b6b)', lineHeight: 1.5 }}>
-          Parece un problema temporal. Inténtalo de nuevo en unos segundos.
+          Parece un problema temporal. Intentalo de nuevo en unos segundos.
         </p>
         <button
           type="button"

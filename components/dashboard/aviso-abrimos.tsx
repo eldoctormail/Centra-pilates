@@ -32,7 +32,7 @@ export function AvisoAbrimos({ encendido, nombreEstudio, fechaAproximada, onGuar
             «¡Mañana abrimos! {nombreEstudio} abre sus puertas mañana. Tu cuota ya está lista: reserva tu primera clase desde la app.»
           </span>
           {fechaAproximada && (
-            <span className="mt-0.5 block text-[11.5px] text-warning">Con una fecha aproximada no sale: pon el día exacto de apertura.</span>
+            <span className="mt-0.5 block text-[11.5px] text-warning">Con una fecha aproximada no sale: poné el día exacto de apertura.</span>
           )}
         </span>
         <input

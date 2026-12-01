@@ -14,7 +14,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Tu equipo no trabaja en el panel: trabaja en <strong>la app de tu estudio</strong>, desde el móvil, con la
+        Tu equipo no trabaja en el panel: trabaja en <strong>la app de tu estudio</strong>, desde el celular, con la
         misma marca que ven tus clientes. Ahí tiene su agenda, pasa lista, dice cuándo puede cubrir y habla con sus
         clientes.
       </AyudaAntesDeEmpezar>
@@ -35,9 +35,9 @@ export default function Contenido() {
       </p>
       <p>
         Si esa persona <strong>también es cliente tuya</strong>, la app le pregunta{' '}
-        <strong>«¿Cómo quieres entrar?»</strong> y elige entre <strong>«Como instructora»</strong> (su agenda, sus
+        <strong>«¿Cómo querés entrar?»</strong> y elige entre <strong>«Como instructora»</strong> (su agenda, sus
         clientes y cuándo puede dar clase) o <strong>«Como cliente»</strong> (reservar clases y ver sus bonos). Si
-        entra como cliente no pierde nada: vuelve a su parte de instructora con el enlace del correo.
+        entra como cliente no pierde nada: volvé a su parte de instructora con el enlace del correo.
       </p>
       <p>
         Lo primero que le pide es <strong>marcar su disponibilidad</strong>: hasta que no diga al menos una franja en
@@ -48,10 +48,10 @@ export default function Contenido() {
       <h2 style={h2}>Las cinco pestañas</h2>
       <ul style={lista}>
         <li>
-          <strong>Hoy</strong> — cuántas clases da hoy, su semana y los próximos días. Aquí le llegan también las
+          <strong>Hoy</strong> — cuántas clases da hoy, su semana y los próximos días. Acá le llegan también las
           ofertas de <Link href="/ayuda/instructores/sustituciones" style={enlace}>sustitución</Link>, con dos
-          botones: «La cubro» y «No puedo». Y los atajos a crear una clase suya (si lo permites), su disponibilidad,
-          sus ausencias y sus clientes. Desde aquí empieza cada clase («Empezar clase») y ficha su jornada si es
+          botones: «La cubro» y «No puedo». Y los atajos a crear una clase suya (si lo permitís), su disponibilidad,
+          sus ausencias y sus clientes. Desde acá empieza cada clase («Empezar clase») y ficha su jornada si es
           contratada: lo explica el{' '}
           <Link href="/ayuda/instructores/control-horario" style={enlace}>control horario</Link>.
         </li>
@@ -63,13 +63,13 @@ export default function Contenido() {
         <li><strong>Mensajes</strong> — sus conversaciones con esos clientes.</li>
         <li>
           <strong>Perfil</strong> — sus datos y su contraseña, su disponibilidad, sus ausencias, sus valoraciones,
-          los avisos de ese móvil y, si trabaja en varias sedes tuyas, cuál tiene abierta.
+          los avisos de ese celular y, si trabaja en varias sedes tuyas, cuál tiene abierta.
         </li>
       </ul>
 
       <h2 style={h2}>Pasar lista y la nota de sesión</h2>
       <p>
-        Desde la clase, con <strong>«Pasar lista»</strong>: ve quién viene y lo marca desde el móvil, sin pasar por
+        Desde la clase, con <strong>«Pasar lista»</strong>: ve quién viene y lo marca desde el celular, sin pasar por
         recepción. La app le dice a partir de qué hora puede hacerlo.
       </p>
       <p>
@@ -78,9 +78,9 @@ export default function Contenido() {
         él, la app no le abre esa parte.
       </p>
 
-      <h2 style={h2}>Su tarifa la sigues poniendo tú</h2>
+      <h2 style={h2}>Su tarifa la seguís poniendo vos</h2>
       <p>
-        En Perfil ve <strong>su tarifa por hora y su base mensual</strong>, pero solo las lee: las fijas tú desde el
+        En Perfil ve <strong>su tarifa por hora y su base mensual</strong>, pero solo las lee: las fijas vos desde el
         panel. La app se lo dice así — «la fija el estudio».
       </p>
 
@@ -90,20 +90,20 @@ export default function Contenido() {
         trabajo de mostrador se queda en el mostrador y no lo verá:
       </p>
       <ul style={lista}>
-        <li>Apuntar o quitar clientes de una clase, y editar o cancelar una clase ya programada.</li>
+        <li>Anotar o quitar clientes de una clase, y editar o cancelar una clase ya programada.</li>
         <li>Crear una <Link href="/ayuda/reservas/clases-que-se-repiten" style={enlace}>serie</Link> o renovarla.</li>
         <li>La agenda y la ocupación de sus compañeras, y el teléfono o el email de ellas.</li>
         <li>Cobros, caja y cualquier cosa de dinero que no sea su propia tarifa.</li>
       </ul>
       <p>
         Si además <strong>gestiona en otra de tus sedes</strong>, ahí sí entra al panel con el rol que le hayas dado:
-        al abrir, elige entre la app y cambiar de sede. Lo que puede hacer cada rol está en{' '}
+        al abrir, elegí entre la app y cambiar de sede. Lo que puede hacer cada rol está en{' '}
         <Link href="/ayuda/instructores/permisos-por-rol" style={enlace}>qué puede hacer cada rol</Link>.
       </p>
 
       <AyudaResultado>
         Si una instructora te dice que «no ve nada» al entrar, lo más normal es que aún no haya marcado su
-        disponibilidad, o que esté entrando con un correo distinto del que tiene en su ficha de Equipo. Comprueba ese
+        disponibilidad, o que esté entrando con un correo distinto del que tiene en su ficha de Equipo. Comprobá ese
         correo antes de volver a invitarla.
       </AyudaResultado>
     </>

@@ -51,7 +51,7 @@ test('sin complementos: solo cambia el precio del plan', () => {
     [{ id: 'si_plan', price: 'price_estudio' }]);
 });
 
-test('una línea que no es ni plan ni complemento (añadida a mano): no se toca nada', () => {
+test('una línea que no es ni plan ni complemento (agregada a mano): no se toca nada', () => {
   assert.equal(itemsParaPasarAEstudio([{ id: 'si_plan', priceId: 'price_base' }, { id: 'si_x', priceId: 'price_otro' }], 'price_estudio', mapa), null);
 });
 

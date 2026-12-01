@@ -115,12 +115,12 @@ test.describe('A — ?sesion= no tapa la ficha con la página genérica alrededo
     // ...cae derecho en el flujo de acceso (esta fixture no tiene ningún plan
     // que exigir, así que el paso siguiente es 'login', no 'datos' — mismo
     // criterio que el resto de fixtures de invitada de este repo).
-    await expect(page.getByRole('heading', { name: 'Entra para reservar' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Entrá para reservar' })).toBeVisible({ timeout: 30_000 });
   });
 });
 
 test.describe('B — "Acceder" ya autenticada no deja a la walk-in en un callejón', () => {
-  test('desde Mis reservas, una walk-in autenticada sin ficha va a "¿Cómo te llamas?", no a un login inútil', async ({ page }) => {
+  test('desde Mis reservas, una walk-in autenticada sin ficha va a "¿Cómo te llamás?", no a un login inútil', async ({ page }) => {
     await mocksBase(page);
     await seedSesionAutenticada(page);
     // 404: autenticada por Supabase pero SIN ficha en `socios` de este
@@ -137,8 +137,8 @@ test.describe('B — "Acceder" ya autenticada no deja a la walk-in en un callej�
     // setLoginStep('login') a mano, sin pasar por openBooking('') — así que
     // una walk-in YA AUTENTICADA se quedaba viendo el formulario de login
     // (inútil, ya lo está) sin ningún control que la reenviara a 'registro'.
-    await expect(page.getByRole('heading', { name: '¿Cómo te llamas?' })).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole('heading', { name: 'Entra para reservar' })).not.toBeVisible();
+    await expect(page.getByRole('heading', { name: '¿Cómo te llamás?' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Entrá para reservar' })).not.toBeVisible();
   });
 });
 
@@ -167,12 +167,12 @@ test.describe('C — doble clic en "Aceptar y continuar" no da de alta dos ficha
     // Acceso genérico (botón "Acceder" de la cabecera) → walk-in autenticada
     // sin ficha → openBooking('') decide 'registro'.
     await page.goto(`/reservar/${SLUG}?tab=clases&acceso=1`);
-    await expect(page.getByRole('heading', { name: '¿Cómo te llamas?' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: '¿Cómo te llamás?' })).toBeVisible({ timeout: 30_000 });
 
     await page.getByPlaceholder('Tu nombre completo').fill('Ana');
     await page.getByPlaceholder(/Tu teléfono/).fill('+34 600 000 000');
     await page.getByRole('button', { name: 'Continuar →' }).click();
-    await expect(page.getByRole('heading', { name: 'Acepta los términos' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Aceptá los términos' })).toBeVisible({ timeout: 30_000 });
     // Con la casilla de consentimiento de marketing (aparte, opcional) ya hay
     // dos checkboxes en la pantalla: se acota por su texto para no ambiguar.
     await page.getByRole('checkbox', { name: /términos de servicio/ }).check();
@@ -201,6 +201,6 @@ test.describe('C — doble clic en "Aceptar y continuar" no da de alta dos ficha
     await expect.poll(() => altasRespondidas).toBeGreaterThan(0);
     expect(altas, 'el segundo clic no debería haber disparado una segunda alta').toBe(1);
     // Y el alta que sí salió llegó hasta el final: la hoja se cierra.
-    await expect(page.getByRole('heading', { name: 'Acepta los términos' })).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Aceptá los términos' })).toBeHidden();
   });
 });

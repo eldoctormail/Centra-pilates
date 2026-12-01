@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
   const tiempos = cronometro();
   const sesionStaff = await verificarSesionStaff(req);
   if (!sesionStaff) return json({ error: 'No autorizado' }, 401);
-  if (!puedeUsarAsistente(sesionStaff.rol)) return json({ error: 'No tienes permiso para esto', codigo: 'SIN_PERMISO' }, 403);
+  if (!puedeUsarAsistente(sesionStaff.rol)) return json({ error: 'No tenés permiso para esto', codigo: 'SIN_PERMISO' }, 403);
   if (!asistenteEncendido(sesionStaff.studioId)) return json({ error: 'El asistente no está disponible', codigo: 'NO_DISPONIBLE' }, 404);
   // Las tres puertas no dependen entre sí: a la vez, y se responde en el mismo orden de siempre.
   const [bloqueo, rafaga, body] = await Promise.all([

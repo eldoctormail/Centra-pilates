@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
   const porEstudio = await tope(`public-tarjeta-guardar-estudio:${studioId}`, TOPE_GUARDAR_POR_ESTUDIO);
   if (porEstudio) return porEstudio;
 
-  const NO_DISPONIBLE = 'Ahora mismo no se pueden guardar tarjetas. Inténtalo más tarde.';
+  const NO_DISPONIBLE = 'Ahora mismo no se pueden guardar tarjetas. Intentalo más tarde.';
   const key = claveStripe();
   if (!key) return NextResponse.json({ error: NO_DISPONIBLE }, { status: 503 });
   // Las dos guardias de siempre: una clave live fuera de producción (o test en
@@ -164,8 +164,8 @@ export async function POST(req: NextRequest) {
     if (cuenta !== 'PUEDE') {
       return NextResponse.json(
         cuenta === 'NO_PUEDE'
-          ? { error: 'Tu estudio todavía no puede cobrar con tarjeta. Pregúntale en el estudio.' }
-          : { error: 'No hemos podido abrir el formulario de la tarjeta. Inténtalo de nuevo.' },
+          ? { error: 'Tu estudio todavía no puede cobrar con tarjeta. Preguntale en el estudio.' }
+          : { error: 'No hemos podido abrir el formulario de la tarjeta. Intentalo de nuevo.' },
         { status: cuenta === 'NO_PUEDE' ? 409 : 502 },
       );
     }
@@ -225,7 +225,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     // El mensaje de Stripe (en inglés) no se le enseña a la alumna.
     console.error('[public/tarjeta:POST]', err instanceof Error ? err.message : err);
-    return NextResponse.json({ error: 'No hemos podido abrir el formulario de la tarjeta. Inténtalo de nuevo.' }, { status: 502 });
+    return NextResponse.json({ error: 'No hemos podido abrir el formulario de la tarjeta. Intentalo de nuevo.' }, { status: 502 });
   }
 }
 
@@ -394,13 +394,13 @@ export async function DELETE(req: NextRequest) {
       // Solo una TARJETA guardada para pagar en la app: ni el mandato SEPA de sus domiciliaciones ni un método que
       // no aceptó guardar (esos no se ven en la lista y no se quitan desde aquí).
       if (!puedeQuitarseDesdeLaApp(pm, (socio.sepa_payment_method_id as string | null) ?? null)) {
-        return NextResponse.json({ error: 'Esta tarjeta no se puede quitar desde aquí. Escribe al estudio.' }, { status: 403 });
+        return NextResponse.json({ error: 'Esta tarjeta no se puede quitar desde acá. Escribí al estudio.' }, { status: 403 });
       }
       try {
         await stripe.paymentMethods.detach(pmPedido, {}, { stripeAccount });
       } catch (e) {
         console.error('[public/tarjeta] no se pudo soltar la tarjeta guardada', e);
-        return NextResponse.json({ error: 'No se ha podido quitar la tarjeta. Inténtalo de nuevo.' }, { status: 502 });
+        return NextResponse.json({ error: 'No se ha podido quitar la tarjeta. Intentalo de nuevo.' }, { status: 502 });
       }
       return NextResponse.json({ ok: true });
     }

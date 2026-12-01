@@ -23,7 +23,7 @@ import { montar, ir } from './panel-sembrado';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const STUDIO_ID = 'studio-test';
-const PROHIBIDAS = /bajo control|nada necesita|ninguna necesita|Ya te ocupaste|Vuelve en un rato/i;
+const PROHIBIDAS = /bajo control|nada necesita|ninguna necesita|Ya te ocupaste|Volvé en un rato/i;
 
 const json = (r: Route, b: unknown, s = 200) =>
   r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(b) });
@@ -75,7 +75,7 @@ async function contar(page: Page, accion: string, responder: (r: Route) => Promi
 const veredictoDe = (page: Page, titulo: string) =>
   page.locator('[data-slot="card"]').filter({ has: page.getByRole('heading', { level: 2, name: titulo }) });
 
-test('tras «Recuérdamelo» y recargar, el veredicto dice que lo has dejado para más adelante, sin sus botones', async ({ page }) => {
+test('tras «Recordámelo» y recargar, el veredicto dice que lo dejaste para más adelante, sin sus botones', async ({ page }) => {
   let pospuesta = false;
   await centro(page, () => ({
     veredicto: { tipo: 'MENSAJE', recomendacion: DEL_DIA, pospuesta },
@@ -86,9 +86,9 @@ test('tras «Recuérdamelo» y recargar, el veredicto dice que lo has dejado par
 
   const v = veredictoDe(page, DEL_DIA.titulo);
   await expect(v).toBeVisible({ timeout: 30_000 });
-  await v.getByRole('button', { name: 'Recuérdamelo' }).click();
+  await v.getByRole('button', { name: 'Recordámelo' }).click();
 
-  const aplazado = veredictoDe(page, 'Lo has dejado para más adelante.');
+  const aplazado = veredictoDe(page, 'Lo dejaste para más adelante.');
   await expect(aplazado).toBeVisible();
   expect(posponer).toEqual(['/api/decisiones/rec-del-dia/posponer']);
 
@@ -96,7 +96,7 @@ test('tras «Recuérdamelo» y recargar, el veredicto dice que lo has dejado par
   await expect(aplazado).toBeVisible({ timeout: 30_000 });
   await expect(aplazado).toContainText(DEL_DIA.titulo);
   await expect(aplazado).toContainText('Sigue en el detalle.');
-  for (const boton of ['Hecho', 'Ya lo sé', 'Recuérdamelo']) {
+  for (const boton of ['Hecho', 'Ya lo sé', 'Recordámelo']) {
     await expect(aplazado.getByRole('button', { name: boton, exact: true })).toHaveCount(0);
   }
   // Y de verdad sigue en el detalle, con sus botones.
@@ -116,11 +116,11 @@ test('si aplazarla falla, el mensaje sigue con sus botones y se dice por qué', 
 
   const v = veredictoDe(page, DEL_DIA.titulo);
   await expect(v).toBeVisible({ timeout: 30_000 });
-  await v.getByRole('button', { name: 'Recuérdamelo' }).click();
+  await v.getByRole('button', { name: 'Recordámelo' }).click();
   await expect(page.getByText('No se pudo posponer (¿ya no está pendiente?)')).toBeVisible();
   expect(posponer.length).toBeGreaterThan(0);
-  await expect(v.getByRole('button', { name: 'Recuérdamelo' })).toBeEnabled();
-  await expect(page.getByRole('heading', { name: 'Lo has dejado para más adelante.' })).toHaveCount(0);
+  await expect(v.getByRole('button', { name: 'Recordámelo' })).toBeEnabled();
+  await expect(page.getByRole('heading', { name: 'Lo dejaste para más adelante.' })).toHaveCount(0);
 });
 
 test('un día de SILENCIO con una acción del piloto que no salió lo dice aparte', async ({ page }) => {
@@ -137,9 +137,9 @@ test('ninguna rama del veredicto dice que todo está bien', async ({ page }) => 
   const ramas: { nombre: string; veredicto: Veredicto; prioridades?: unknown[]; titulo: RegExp | string }[] = [
     { nombre: 'sin analizar', veredicto: { tipo: 'SIN_ANALIZAR' }, titulo: /Analizo tu estudio cada tarde y el de hoy aún no está/ },
     { nombre: 'silencio', veredicto: { tipo: 'SILENCIO' }, titulo: 'Hoy no te interrumpo con nada.' },
-    { nombre: 'silencio con pendientes', veredicto: { tipo: 'SILENCIO' }, prioridades: [OTRA], titulo: 'Tienes 1 sugerencia en seguimiento; la ves en el detalle.' },
+    { nombre: 'silencio con pendientes', veredicto: { tipo: 'SILENCIO' }, prioridades: [OTRA], titulo: 'Tenés 1 sugerencia en seguimiento; la ves en el detalle.' },
     { nombre: 'mensaje sin recomendación', veredicto: { tipo: 'MENSAJE', recomendacion: null }, titulo: 'El mensaje de hoy ya no está pendiente.' },
-    { nombre: 'aplazado', veredicto: { tipo: 'MENSAJE', recomendacion: DEL_DIA, pospuesta: true }, prioridades: [DEL_DIA], titulo: 'Lo has dejado para más adelante.' },
+    { nombre: 'aplazado', veredicto: { tipo: 'MENSAJE', recomendacion: DEL_DIA, pospuesta: true }, prioridades: [DEL_DIA], titulo: 'Lo dejaste para más adelante.' },
   ];
   let actual = ramas[0];
   const lecturas = await centro(page, () => ({ veredicto: actual.veredicto, prioridades: actual.prioridades ?? [] }));

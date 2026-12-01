@@ -101,7 +101,7 @@ for (const vista of TELEFONOS) {
   });
 }
 
-test('en el ordenador la fila lleva su «Cobrar» a la vista, y abrirla pone la ficha al lado', async ({ page }) => {
+test('en la computadora la fila lleva su «Cobrar» a la vista, y abrirla pone la ficha al lado', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await quienMeDebe(page);
   const f = deudora(page, 'soc-2');

@@ -35,7 +35,7 @@ export function respuestaDeErrorAccion(contexto: string, e: unknown): NextRespon
   console.error(`[${contexto}]`, e);
   Sentry.captureException(e, { tags: { contexto } });
   return NextResponse.json(
-    { error: 'No se ha podido completar la operación. Vuelve a intentarlo.' },
+    { error: 'No se ha podido completar la operación. Volvé a intentarlo.' },
     { status: 500 },
   );
 }
@@ -59,7 +59,7 @@ export function respuestaDeErrorAccion(contexto: string, e: unknown): NextRespon
  */
 export function accionSinImplementar(nombre: string): never {
   throw new ErrorAccion(
-    `La acción "${nombre}" todavía no está implementada. Usa la ruta de API equivalente.`,
+    `La acción "${nombre}" todavía no está implementada. Usá la ruta de API equivalente.`,
     501,
   );
 }

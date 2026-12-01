@@ -148,7 +148,7 @@ export default function HoyInstructoraPage() {
       if (r.modo !== 'OTRO_HORARIO') { items.push({ sesionId: r.sesionId, modo: r.modo }); continue; }
       const inicio = instanteEnEstudio(r.fecha, r.inicio);
       const fin = instanteEnEstudio(r.fecha, r.fin);
-      if (!inicio || !fin || fin <= inicio) return { ok: false, error: 'Revisa el horario: el fin tiene que ser posterior al inicio.' };
+      if (!inicio || !fin || fin <= inicio) return { ok: false, error: 'Revisá el horario: el fin tiene que ser posterior al inicio.' };
       items.push({ sesionId: r.sesionId, modo: r.modo, inicio, fin });
     }
     return confirmarClases(slug, items);
@@ -203,7 +203,7 @@ export default function HoyInstructoraPage() {
   const resumen = !data ? null
     : ofertas.length > 0 ? (ofertas.length === 1 ? 'Te piden cubrir una clase' : `Te piden cubrir ${ofertas.length} clases`)
     : deHoy.length > 0 ? `Hoy das ${deHoy.length} ${deHoy.length === 1 ? 'clase' : 'clases'}`
-    : 'Hoy no tienes clases';
+    : 'Hoy no tenés clases';
 
   const enCurso = proxima != null && ahoraMs != null && Date.parse(proxima.inicio) <= ahoraMs;
 
@@ -215,8 +215,8 @@ export default function HoyInstructoraPage() {
   // alumna. «Nueva clase» solo si el estudio le deja crearlas: un atajo que acaba
   // en «no puedes» es peor que no tenerlo.
   const accesos = ([
-    ...(data?.puedeCrearClases ? [{ href: href('/equipo/nueva-clase'), titulo: 'Nueva clase', pie: 'Crea una clase tuya', icono: 'mas' }] : []),
-    { href: href('/equipo/disponibilidad'), titulo: 'Disponible', pie: 'Cuándo puedes cubrir', icono: 'calendario' },
+    ...(data?.puedeCrearClases ? [{ href: href('/equipo/nueva-clase'), titulo: 'Nueva clase', pie: 'Creá una clase tuya', icono: 'mas' }] : []),
+    { href: href('/equipo/disponibilidad'), titulo: 'Disponible', pie: 'Cuándo podés cubrir', icono: 'calendario' },
     { href: href('/equipo/ausencias'), titulo: 'Ausencias', pie: 'Vacaciones y bajas', icono: 'aviso' },
     { href: href('/equipo/alumnas'), titulo: 'Clientes', pie: 'De tus clases', icono: 'instructoras' },
     { href: href('/equipo/mensajes'), titulo: 'Mensajes', pie: 'Con tus clientes', icono: 'comentario' },
@@ -281,7 +281,7 @@ export default function HoyInstructoraPage() {
           <ErrorState cuerpo="No hemos podido cargar tu agenda. Tus clases siguen como estaban." onRetry={reintentar} />
         )}
         {estado === 'offline' && (
-          <OfflineState cuerpo="Lo que ves es lo último que cargamos. Para ver cambios en tus clases necesitas conexión." />
+          <OfflineState cuerpo="Lo que ves es lo último que cargamos. Para ver cambios en tus clases necesitás conexión." />
         )}
 
         {data && (
@@ -336,8 +336,8 @@ export default function HoyInstructoraPage() {
             ) : ahoraMs != null && (
               <EmptyState
                 ilustracion="calendario"
-                titulo={`No tienes clases en los próximos ${DIAS_VISTA} días`}
-                cuerpo="Cuando el estudio te asigne una, aparecerá aquí."
+                titulo={`No tenés clases en los próximos ${DIAS_VISTA} días`}
+                cuerpo="Cuando el estudio te asigne una, aparecerá acá."
               />
             )}
 
@@ -363,12 +363,12 @@ export default function HoyInstructoraPage() {
                   {fichaje?.abierta
                     ? `Jornada abierta desde las ${new Date(fichaje.abierta.checkInAt).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit', timeZone: ZONA_HORARIA })}`
                     : fichaje && fichaje.hoy.jornadasCerradas > 0
-                      ? `Hoy has fichado ${Math.floor(fichaje.hoy.minutosCerrados / 60)} h ${String(fichaje.hoy.minutosCerrados % 60).padStart(2, '0')} min`
-                      : fichaje ? 'No has fichado la entrada hoy' : 'Tu entrada y salida'}
+                      ? `Hoy fichaste ${Math.floor(fichaje.hoy.minutosCerrados / 60)} h ${String(fichaje.hoy.minutosCerrados % 60).padStart(2, '0')} min`
+                      : fichaje ? 'No fichaste la entrada hoy' : 'Tu entrada y salida'}
                 </span>
                 {fichaje?.abierta?.requiereRevision && (
                   <span className="t-meta" data-testid="fichaje-hoy-revisar" style={{ display: 'block', marginTop: 3, color: 'var(--warning)' }}>
-                    ¿Se te olvidó fichar la salida? Fíchala y avisa al estudio de tu hora real.
+                    ¿Se te olvidó fichar la salida? Fichala y avisá al estudio de tu hora real.
                   </span>
                 )}
               </span>
@@ -393,7 +393,7 @@ export default function HoyInstructoraPage() {
                 <p style={{ margin: '7px 0 0', fontSize: 'var(--t-body)', lineHeight: 1.5, fontWeight: sinLeer.length > 0 ? 700 : 400, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                   {hiloDestacado
                     ? (unaLinea(hiloDestacado.ultimo_cuerpo) || 'Sin mensajes todavía')
-                    : 'Aún no hablas con ningún cliente. Escríbele desde su ficha, en «Clientes».'}
+                    : 'Aún no hablás con ningún cliente. Escribile desde su ficha, en «Clientes».'}
                 </p>
                 {hiloDestacado && (
                   <p style={{ margin: '6px 0 0', fontSize: 'var(--t-micro)', fontWeight: 600, color: 'var(--subtle-foreground)' }}>
@@ -428,7 +428,7 @@ export default function HoyInstructoraPage() {
 
             {bajas.length > 0 && (
               <section className="stack" style={{ ['--gap' as string]: 'var(--s-2)' }} aria-labelledby="hoy-bajas">
-                <h2 id="hoy-bajas" className="t-label">Bajas que has pedido</h2>
+                <h2 id="hoy-bajas" className="t-label">Bajas que pediste</h2>
                 {bajas.map((b) => {
                   const t = textoBaja(b.estado, b.sustituta);
                   const rev = textoRevision(b.revision ?? null);

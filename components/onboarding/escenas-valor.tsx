@@ -161,10 +161,10 @@ export function EscenaReservas({ activa }: PropsEscena) {
     <AntesDespues
       activa={activa}
       captura={{ src: '/onboarding/reservar.webp', alt: 'La página de reservas de un estudio, con su horario y su botón de reservar' }}
-      pie="Ninguna te escribió a ti. Se apuntaron solas, cada una a su hora."
+      pie="Ninguna te escribió a vos. Se anotaron solas, cada una a su hora."
       antes={<>
         <Suelto texto="«¿Queda sitio el jueves?»" meta="23:47" />
-        <Suelto texto="«Me apuntas al de las 10»" meta="07:12" />
+        <Suelto texto="«Me anotás al de las 10»" meta="07:12" />
         <Suelto texto="«¿Puedo cambiar mi clase?»" meta="00:14" />
       </>}
       despues={<>
@@ -199,7 +199,7 @@ export function EscenaSustituciones({ activa }: PropsEscena) {
   return (
     <AntesDespues
       activa={activa}
-      pie="Tú no hiciste ninguna llamada."
+      pie="Vos no hiciste ninguna llamada."
       antes={<>
         <Suelto texto="Ana no puede el martes" meta="19:00" />
         <Suelto texto="Llamas a Carmen" meta="No contesta" />
@@ -208,7 +208,7 @@ export function EscenaSustituciones({ activa }: PropsEscena) {
       despues={<>
         <Resuelto texto="Carmen da la clase" meta="Aceptó" />
         <Resuelto texto="Los 8 clientes, avisadas" meta="Hecho" />
-        <Resuelto texto="Tú te enteras al acabar" meta="0 llamadas" />
+        <Resuelto texto="Vos te enteras al acabar" meta="0 llamadas" />
       </>}
     />
   );

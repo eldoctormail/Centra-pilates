@@ -1163,7 +1163,7 @@ export const conciliarCobrosDispatcher = inngest.createFunction(
             level: b.sinTocar.length || b.techo ? 'error' : 'warning', tags: { area: 'cobros', tipo: 'ia-pack-conciliado' },
             extra: {
               acreditados: b.acreditados, sinTocar: b.sinTocar, techo: b.techo,
-              queHacer: 'Si hay acreditados, mira el destino del webhook de facturación (secreto y eventos). Los «sinTocar» tienen el cargo devuelto o disputado: decide a mano.',
+              queHacer: 'Si hay acreditados, mirá el destino del webhook de facturación (secreto y eventos). Los «sinTocar» tienen el cargo devuelto o disputado: decidí a mano.',
             },
           });
         }

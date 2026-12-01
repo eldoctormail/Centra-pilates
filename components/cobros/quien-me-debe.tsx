@@ -212,7 +212,7 @@ export function QuienMeDebe({ datos, acciones, avisos, nueva = false, filtroInic
       <div className="min-w-0 flex-1 space-y-3">
         {nueva ? (
           grupos.length === 0 ? (
-            <VacioPositivo titulo="Nadie te debe nada" texto="Cuando un cliente tenga un recibo sin cobrar, saldrá aquí con lo que debe y cómo se le puede cobrar." />
+            <VacioPositivo titulo="Nadie te debe nada" texto="Cuando un cliente tenga un recibo sin cobrar, saldrá acá con lo que debe y cómo se le puede cobrar." />
           ) : (
             <section aria-label="Quién me debe" className="overflow-hidden rounded-t-card border border-border bg-card shadow-t-card">
               <div className="space-y-3 border-b border-border px-4 py-4 sm:px-5">
@@ -230,7 +230,7 @@ export function QuienMeDebe({ datos, acciones, avisos, nueva = false, filtroInic
                       }))}
                     />
                   ) : (
-                    <button type="button" disabled title="Marca primero a quién" className={cn(BOTON_VIVO, 'h-9 shrink-0 px-3.5 text-[13px] opacity-50')}>
+                    <button type="button" disabled title="Marcá primero a quién" className={cn(BOTON_VIVO, 'h-9 shrink-0 px-3.5 text-[13px] opacity-50')}>
                       <CheckCheck size={15} aria-hidden />Marcar como cobrado
                     </button>
                   )) : undefined}
@@ -246,7 +246,7 @@ export function QuienMeDebe({ datos, acciones, avisos, nueva = false, filtroInic
           <>
             {barra}
             {grupos.length === 0 ? (
-              <EmptyState escena="cobros" titulo="Nadie te debe nada" descripcion="Cuando un cliente tenga un recibo sin cobrar, aparecerá aquí con lo que debe y cómo se le puede cobrar." />
+              <EmptyState escena="cobros" titulo="Nadie te debe nada" descripcion="Cuando un cliente tenga un recibo sin cobrar, aparecerá acá con lo que debe y cómo se le puede cobrar." />
             ) : filtrados.length === 0 ? (
               <p className="rounded-2xl border border-border bg-card px-4 py-6 text-center text-[13px] text-muted-foreground">Nadie coincide con «{coincidencia}».</p>
             ) : (

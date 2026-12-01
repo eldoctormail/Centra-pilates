@@ -29,7 +29,7 @@ test('el orden manda: la primera clase suya es la más próxima, no la primera d
   assert.deepEqual(r.get('elena'), { sesionId: 's2', masClases: true });
 });
 
-test('una clase sin apuntadas no avisa a nadie', () => {
+test('una clase sin anotadas no avisa a nadie', () => {
   assert.equal(avisoPorAlumna(['s1'], new Map()).size, 0);
 });
 

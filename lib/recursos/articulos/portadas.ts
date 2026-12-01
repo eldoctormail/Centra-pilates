@@ -60,7 +60,7 @@ export const PORTADAS_ARTICULOS: Record<string, PortadaRecursos> = {
   'mejor-software-para-estudios-de-pilates': portada('portatil-graficos-mejor-software-pilates', '14-mejor-software-para-estudios-de-pilates.jpg',
     'Una mujer revisa en el portátil una hoja con gráficos mientras hojea un cuaderno de planificación', 'Sincerely Media', 'XihOO7UOvy4'),
   'bsport-vs-timp': portada('escritorio-portatil-movil-bsport-vs-timp', '15-bsport-vs-timp.jpg',
-    'Un hombre trabaja en un portátil con un panel de datos mientras sostiene el móvil en un escritorio de madera', 'Zan Lazarevic', 'AmEeEB1g3XQ'),
+    'Un hombre trabaja en un portátil con un panel de datos mientras sostiene el celular en un escritorio de madera', 'Zan Lazarevic', 'AmEeEB1g3XQ'),
   // Las dos de alternativas salen de originales que ya usan otras guías
   // (1-oct-2026): no quedaba ninguno sin usar con 1600 px. Con id propio, como
   // exige el test; cambiarlas es añadir el original nuevo y correr el script.
@@ -77,7 +77,7 @@ export const PORTADAS_ARTICULOS: Record<string, PortadaRecursos> = {
   'requisitos-para-abrir-un-estudio-de-pilates': portada('firma-documentos-requisitos-estudio-pilates', '19-requisitos-para-abrir-un-estudio-de-pilates.jpg',
     'Dos mujeres revisan y firman documentos en una mesa', 'Gabrielle Henderson', 'HJckKnwCXxQ'),
   'bonos-de-pilates': portada('pago-movil-datafono-bonos-pilates', '20-bonos-de-pilates.jpg',
-    'Una mano acerca el móvil a un datáfono para pagar sin contacto', 'CardMapr.nl', 'XH2JFgT4Abc'),
+    'Una mano acerca el celular a un datáfono para pagar sin contacto', 'CardMapr.nl', 'XH2JFgT4Abc'),
   'politica-de-cancelacion-de-clases': portada('agenda-abierta-politica-cancelacion-clases', '21-politica-de-cancelacion-de-clases.jpg',
     'Una agenda de espiral abierta sobre una mesa de mármol', 'Swello', 'iYMK_hTv26o'),
   'cuanto-cobra-una-instructora-de-pilates': portada('instructora-dando-clase-sueldo-instructora', '22-cuanto-cobra-una-instructora-de-pilates.jpg',

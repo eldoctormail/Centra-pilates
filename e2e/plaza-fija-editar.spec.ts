@@ -152,7 +152,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
 
   test('asignar: se elige una clase del horario y UNA petición al servidor la guarda', async ({ page }) => {
     const { guardados, escriturasRest } = await montar(page, { sesiones: [...MARTES_10, ...JUEVES_18] });
-    await page.getByRole('button', { name: 'Añadir clase fija' }).click();
+    await page.getByRole('button', { name: 'Agregar clase fija' }).click();
     const dialogo = page.getByRole('dialog');
     await expect(dialogo.getByRole('heading', { name: 'Asignar clase fija' })).toBeVisible();
 
@@ -179,7 +179,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
 
   test('una duración rápida rellena «Hasta» contando desde «Desde», viaja en la petición, y «Sin fecha de fin» la quita', async ({ page }) => {
     const { guardados } = await montar(page, { sesiones: [...MARTES_10, ...JUEVES_18] });
-    await page.getByRole('button', { name: 'Añadir clase fija' }).click();
+    await page.getByRole('button', { name: 'Agregar clase fija' }).click();
     const dialogo = page.getByRole('dialog');
     await dialogo.getByRole('checkbox', { name: 'Jueves 18:00 · Reformer · Sala Reformer' }).click();
     const hasta = dialogo.getByLabel('Hasta (opcional)');
@@ -204,7 +204,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
     expect(guardados[0].cuerpo).toMatchObject({ vigenciaDesde: '2026-08-05', vigenciaHasta: '2027-02-05' });
   });
 
-  test('si supera el límite semanal de su cuota, avisa y deja asignarla igualmente', async ({ page }) => {
+  test('si supera el límite semanal de su cuota, avisá y dejá asignarla igualmente', async ({ page }) => {
     const { guardados } = await montar(page, {
       sesiones: [...MARTES_10, ...JUEVES_18],
       guardar: [
@@ -212,7 +212,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
         { body: guardadaOk() },
       ],
     });
-    await page.getByRole('button', { name: 'Añadir clase fija' }).click();
+    await page.getByRole('button', { name: 'Agregar clase fija' }).click();
     const dialogo = page.getByRole('dialog');
     await dialogo.getByRole('checkbox', { name: 'Jueves 18:00 · Reformer · Sala Reformer' }).click();
     await dialogo.getByRole('button', { name: 'Asignar clase fija' }).click();
@@ -232,7 +232,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
       sesiones: [...MARTES_10, ...JUEVES_18],
       guardar: [{ status: 400, body: { ok: false, error: 'Para tener clase fija necesita una cuota activa que incluya esta clase. Con bono se reserva clase a clase.' } }],
     });
-    await page.getByRole('button', { name: 'Añadir clase fija' }).click();
+    await page.getByRole('button', { name: 'Agregar clase fija' }).click();
     const dialogo = page.getByRole('dialog');
     await dialogo.getByRole('checkbox', { name: 'Jueves 18:00 · Reformer · Sala Reformer' }).click();
     await dialogo.getByRole('button', { name: 'Asignar clase fija' }).click();
@@ -256,7 +256,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
         { body: guardadaOk({ id: 'pf-jue' }, { primeraFecha: '2026-08-06' }) },
       ],
     });
-    await page.getByRole('button', { name: 'Añadir clase fija' }).click();
+    await page.getByRole('button', { name: 'Agregar clase fija' }).click();
     const dialogo = page.getByRole('dialog');
     const martes = dialogo.getByRole('checkbox', { name: 'Martes 10:00 · Reformer · Sala Reformer' });
     const jueves = dialogo.getByRole('checkbox', { name: 'Jueves 18:00 · Reformer · Sala Reformer' });
@@ -289,10 +289,10 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
       plaza: { estado: 'BAJA' }, esperarPlaza: false,
       guardar: [
         { body: guardadaOk({ id: 'pf-mar', diaSemana: 2, horaInicio: '10:00:00' }, { primeraFecha: '2026-08-11' }) },
-        { status: 400, body: { ok: false, error: 'Esta clase está cancelada: elige otra del horario.' } },
+        { status: 400, body: { ok: false, error: 'Esta clase está cancelada: elegí otra del horario.' } },
       ],
     });
-    await page.getByRole('button', { name: 'Añadir clase fija' }).click();
+    await page.getByRole('button', { name: 'Agregar clase fija' }).click();
     const dialogo = page.getByRole('dialog');
     const martes = dialogo.getByRole('checkbox', { name: 'Martes 10:00 · Reformer · Sala Reformer' });
     const jueves = dialogo.getByRole('checkbox', { name: 'Jueves 18:00 · Reformer · Sala Reformer' });
@@ -303,7 +303,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
     // Las dos peticiones SALIERON: sin esto el test sería hueco.
     await expect.poll(() => guardados.length).toBe(2);
     const alerta = dialogo.getByRole('alert');
-    await expect(alerta).toContainText('Jueves 18:00: Esta clase está cancelada: elige otra del horario.');
+    await expect(alerta).toContainText('Jueves 18:00: Esta clase está cancelada: elegí otra del horario.');
     await expect(alerta).toContainText('Ya guardada: martes 10:00.');
     await expect(dialogo).toBeVisible();
     // La guardada ya es suya y sale de la selección; la que falló sigue marcada para reintentar.
@@ -366,7 +366,7 @@ test.describe('Clase fija: quitarla suelta las clases que ya tenía reservadas',
       estadoBody: { ok: true, canceladas: ['r-1', 'r-2'], mantenidas: ['r-3'], fallidas: 0 },
     });
     await page.getByRole('button', { name: 'Quitar la clase fija del Martes 10:00' }).click();
-    await expect(page.getByText(/cancela las que ya tenía apuntadas en ese horario/)).toBeVisible();
+    await expect(page.getByText(/cancela las que ya tenía anotadas en ese horario/)).toBeVisible();
     await page.getByRole('button', { name: 'Quitar', exact: true }).click();
 
     await expect(page.getByText('Clase fija quitada · 2 clases canceladas · 1 se mantiene por estar dentro del plazo de cancelación')).toBeVisible();
@@ -378,12 +378,12 @@ test.describe('Clase fija: quitarla suelta las clases que ya tenía reservadas',
     const { cambiosEstado } = await montar(page, {
       sesiones: MARTES_10,
       estadoStatus: 403,
-      estadoBody: { error: 'No tienes permiso para cambiar clases fijas' },
+      estadoBody: { error: 'No tenés permiso para cambiar clases fijas' },
     });
     await page.getByRole('button', { name: 'Quitar la clase fija del Martes 10:00' }).click();
     await page.getByRole('button', { name: 'Quitar', exact: true }).click();
 
-    await expect(page.getByText('No tienes permiso para cambiar clases fijas')).toBeVisible();
+    await expect(page.getByText('No tenés permiso para cambiar clases fijas')).toBeVisible();
     // El intento SALIÓ de verdad: sin esto el test sería hueco.
     expect(cambiosEstado.length).toBeGreaterThan(0);
     await expect(page.getByText('Martes · 10:00')).toBeVisible();
@@ -421,14 +421,14 @@ test.describe('Clase fija: pausarla unas fechas sin perderla', () => {
     const { cambiosEstado } = await montar(page, {
       sesiones: MARTES_10,
       estadoStatus: 400,
-      estadoBody: { error: 'Una pausa no puede pasar de un año. Si no va a volver, quita la clase fija.' },
+      estadoBody: { error: 'Una pausa no puede pasar de un año. Si no va a volver, quitá la clase fija.' },
     });
     await page.getByRole('button', { name: 'Pausar la clase fija del Martes 10:00' }).click();
     const dialogo = page.getByRole('dialog');
     await dialogo.getByLabel('Hasta').fill('2026-08-23');
     await dialogo.getByRole('button', { name: 'Pausar', exact: true }).click();
 
-    await expect(dialogo.getByText('Una pausa no puede pasar de un año. Si no va a volver, quita la clase fija.')).toBeVisible();
+    await expect(dialogo.getByText('Una pausa no puede pasar de un año. Si no va a volver, quitá la clase fija.')).toBeVisible();
     // El intento SALIÓ de verdad: sin esto el test sería hueco.
     expect(cambiosEstado.length).toBeGreaterThan(0);
     await expect(dialogo).toBeVisible();

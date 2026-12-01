@@ -126,7 +126,7 @@ export default function ImportarHorarioPage() {
       <PageHeader
         back={{ href: '/calendario', label: 'Volver a la agenda' }}
         title="Importar horario"
-        description="Trae tus clases y tu horario desde tu programa anterior."
+        description="Traé tus clases y tu horario desde tu programa anterior."
       />
 
       {leerEncendido && modo === 'imagen' && <HorarioDesdeImagen onVolver={() => setModo('archivo')} />}
@@ -159,8 +159,8 @@ export default function ImportarHorarioPage() {
             >
               <ImageUp size={20} className="shrink-0 text-brand-medio" />
               <span className="flex-1">
-                <span className="block text-[13.5px] font-semibold text-foreground">¿Lo tienes en una foto o en tu web? Desde una captura o un texto</span>
-                <span className="block text-[12.5px] text-muted-foreground">Lo leemos y revisas la semana antes de crear nada.</span>
+                <span className="block text-[13.5px] font-semibold text-foreground">¿Lo tenés en una foto o en tu web? Desde una captura o un texto</span>
+                <span className="block text-[12.5px] text-muted-foreground">Lo leemos y revisás la semana antes de crear nada.</span>
               </span>
               <ArrowRight size={16} className="shrink-0 text-muted-foreground" />
             </button>
@@ -175,7 +175,7 @@ export default function ImportarHorarioPage() {
           >
             <Upload size={28} className="text-muted-foreground" />
             <div>
-              <p className="text-[14px] font-semibold text-foreground">Arrastra tu archivo CSV o Excel aquí</p>
+              <p className="text-[14px] font-semibold text-foreground">Arrastrá tu archivo CSV o Excel acá</p>
               <p className="text-[12.5px] text-muted-foreground mt-0.5">o haz clic para elegirlo</p>
             </div>
             <input ref={inputRef} type="file" accept={ACCEPT_ARCHIVO_TABULAR} className="hidden"
@@ -194,7 +194,7 @@ export default function ImportarHorarioPage() {
               <div className="text-[12.5px] text-muted-foreground">
                 <p className="font-medium text-foreground">Sirve tal cual te lo dé tu programa</p>
                 <p className="mt-1">
-                  Da igual cómo se llamen las columnas: intentamos reconocerlas solas y tú lo corriges en el paso siguiente.
+                  Da igual cómo se llamen las columnas: intentamos reconocerlas solas y vos lo corregís en el paso siguiente.
                   Vale tanto un horario <span className="font-medium text-foreground">por día de la semana</span> (se repite cada semana)
                   como uno <span className="font-medium text-foreground">con fechas concretas</span>.
                 </p>
@@ -256,7 +256,7 @@ export default function ImportarHorarioPage() {
                   <p className="text-[13px] font-semibold text-foreground">Horario que se repite</p>
                   <p className="mt-0.5 text-[12.5px] text-muted-foreground">
                     {conteo.recurrentes} {conteo.recurrentes === 1 ? 'clase se repite' : 'clases se repiten'} cada semana.
-                    Elige desde cuándo y cuántas semanas quieres crear.
+                    Elegí desde cuándo y cuántas semanas querés crear.
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-3">
                     <label className="flex items-center gap-2 text-[13px] text-foreground">
@@ -343,7 +343,7 @@ export default function ImportarHorarioPage() {
                   {(resultado.instructorasCreadas?.length ?? 0) > 0 && (
                     <p>
                       {resultado.instructorasCreadas!.length === 1 ? 'Se dio de alta 1 instructora' : `Se dieron de alta ${resultado.instructorasCreadas!.length} instructoras`} que no estaban en tu equipo
-                      {' '}({resultado.instructorasCreadas!.slice(0, 6).join(', ')}{resultado.instructorasCreadas!.length > 6 ? '…' : ''}), sin email ni invitación: complétalas en Equipo
+                      {' '}({resultado.instructorasCreadas!.slice(0, 6).join(', ')}{resultado.instructorasCreadas!.length > 6 ? '…' : ''}), sin email ni invitación: completalas en Equipo
                     </p>
                   )}
                   {resultado.sinInstructor > 0 && <p>{resultado.sinInstructor} sin instructora: no se encontró ese nombre en tu equipo</p>}
@@ -361,7 +361,7 @@ export default function ImportarHorarioPage() {
               <div>
                 <p className="text-[13px] font-semibold text-foreground">Ahora trae las reservas</p>
                 <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-                  Con el horario ya dentro, importa quién está apuntada a cada clase para que nadie pierda su sitio.
+                  Con el horario ya dentro, importa quién está anotada a cada clase para que nadie pierda su sitio.
                 </p>
                 <Link href="/calendario/importar/reservas"
                   className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-brand-medio hover:underline">

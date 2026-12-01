@@ -33,7 +33,7 @@ test('si el estudio reescribe sus condiciones, la huella cambia', () => {
   const despues = hashTextoLegal(textoLegalCompleto(configLegalDe(ESTUDIO, {
     politicaPrivacidad: null, terminosServicio: 'Cancelación gratuita hasta 48 horas antes.',
   })));
-  assert.notEqual(antes, despues, 'una compra anterior no puede apuntar al texto nuevo');
+  assert.notEqual(antes, despues, 'una compra anterior no puede anotar al texto nuevo');
 });
 
 test('dos estudios distintos NO comparten huella aunque no hayan escrito nada', () => {

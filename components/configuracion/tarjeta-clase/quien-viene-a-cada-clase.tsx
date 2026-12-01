@@ -29,14 +29,14 @@ const INTERRUPTORES: { clave: Exclude<keyof TarjetaClase, 'salud'>; titulo: stri
   { clave: 'conQueViene', titulo: 'Con qué viene', frase: 'Su bono y cuántas sesiones le quedan, o si viene con su cuota.' },
   { clave: 'confirmacion', titulo: 'Si ha confirmado', frase: 'Solo cuando se le pidió confirmar que viene.' },
   { clave: 'cumpleanos', titulo: 'Su cumpleaños', frase: 'Si cumple años el día de la clase.' },
-  { clave: 'notaFijada', titulo: 'Su nota fijada', frase: 'La nota fijada arriba en su ficha que ve todo el equipo. Las privadas no salen aquí.' },
+  { clave: 'notaFijada', titulo: 'Su nota fijada', frase: 'La nota fijada arriba en su ficha que ve todo el equipo. Las privadas no salen acá.' },
   { clave: 'primeraVez', titulo: 'Si es su primera vez', frase: 'No sale a quien trae historial de otra plataforma.' },
 ];
 
 const SALUD: { valor: SaludTarjeta; titulo: string; frase: string }[] = [
   { valor: 'nada', titulo: 'Nada', frase: 'Sin el punto de color.' },
   { valor: 'color', titulo: 'El color', frase: 'El punto verde, ámbar o rojo, como hasta ahora.' },
-  { valor: 'adaptar', titulo: 'Qué adaptar', frase: 'El color y qué adaptar en la clase. Esto solo lo ves tú.' },
+  { valor: 'adaptar', titulo: 'Qué adaptar', frase: 'El color y qué adaptar en la clase. Esto solo lo ves vos.' },
 ];
 
 const iguales = (a: TarjetaClase, b: TarjetaClase) =>
@@ -78,7 +78,7 @@ export function QuienVieneACadaClase({ showToast }: { showToast: (m: string) => 
       showToast('Guardado. En otros dispositivos se verá al recargar el Calendario');
     } catch {
       // Sin respuesta no se sabe si llegó a guardarse: decirlo, no adivinarlo.
-      setError('No ha llegado la respuesta: no sabemos si se ha guardado. Recarga la página para comprobarlo.');
+      setError('No ha llegado la respuesta: no sabemos si se ha guardado. Recargá la página para comprobarlo.');
     } finally {
       setGuardando(false);
     }
@@ -142,7 +142,7 @@ export function QuienVieneACadaClase({ showToast }: { showToast: (m: string) => 
               ))}
             </div>
             <p className="mt-2 text-[12.5px] text-muted-foreground text-pretty">
-              Gerencia y recepción ven como mucho el color: lo que hay que adaptar es de la ficha de salud, y esa solo la ves tú.
+              Gerencia y recepción ven como mucho el color: lo que hay que adaptar es de la ficha de salud, y esa solo la ves vos.
             </p>
           </li>
         </ul>

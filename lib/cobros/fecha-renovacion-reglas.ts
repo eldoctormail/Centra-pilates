@@ -34,9 +34,9 @@ export type ResultadoFecha = { ok: true; fecha: string } | { ok: false; error: s
 
 /** La nueva fecha de fin del ciclo. `hoy` es «hoy en el estudio» (`hoyEnEstudio`), nunca la del navegador ni la de UTC. */
 export function validarFechaRenovacion(nueva: unknown, hoy: string): ResultadoFecha {
-  if (typeof nueva !== 'string' || !esFechaReal(nueva)) return { ok: false, error: 'Elige una fecha válida.' };
+  if (typeof nueva !== 'string' || !esFechaReal(nueva)) return { ok: false, error: 'Elegí una fecha válida.' };
   if (nueva < hoy) return { ok: false, error: 'La fecha no puede ser anterior a hoy: se crearía el cobro de renovación esta misma noche.' };
-  if (nueva > masDias(hoy, MAX_DIAS_RENOVACION)) return { ok: false, error: 'Esa fecha queda demasiado lejos. Revisa el año.' };
+  if (nueva > masDias(hoy, MAX_DIAS_RENOVACION)) return { ok: false, error: 'Esa fecha queda demasiado lejos. Revisá el año.' };
   return { ok: true, fecha: nueva };
 }
 
@@ -59,6 +59,6 @@ export function puedeCambiarFechaRenovacion(s: { estado: string; fechaFin: strin
   if (tipoPlan !== 'MENSUAL') return { ok: false, motivo: 'Solo las cuotas mensuales tienen fecha de renovación.' };
   if (s.estado !== 'ACTIVA') return { ok: false, motivo: 'Solo se puede cambiar la fecha de una cuota activa.' };
   if (!s.fechaFin) return { ok: false, motivo: 'Esta cuota no tiene fecha de renovación.' };
-  if (s.stripeSubscriptionId) return { ok: false, motivo: 'Esta cuota se cobra con Stripe: su fecha la marca Stripe y no se puede mover desde aquí.' };
+  if (s.stripeSubscriptionId) return { ok: false, motivo: 'Esta cuota se cobra con Stripe: su fecha la marca Stripe y no se puede mover desde acá.' };
   return { ok: true };
 }

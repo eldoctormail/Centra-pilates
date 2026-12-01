@@ -40,7 +40,7 @@ const ficheros = CARPETAS.flatMap((c) => tsx(join(RAIZ, c))).map((f) => ({
 }));
 
 test('el recorrido encuentra la app (si no, el test pasaría por vacío)', () => {
-  assert.ok(ficheros.length > 50, `solo ${ficheros.length} ficheros`);
+  assert.ok(ficheros.length > 50, `solo ${ficheros.length} archivos`);
   assert.ok(ficheros.some((f) => f.ruta === 'components/student/ui/Icono.tsx'));
 });
 

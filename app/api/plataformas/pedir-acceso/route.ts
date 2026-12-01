@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     req, `plataformas-pedir-acceso-${plataforma.toLowerCase()}`, { max: 3, windowSeconds: 86_400 }, sesion.studioId,
   );
   if (repetida) {
-    return NextResponse.json({ error: 'Ya la has pedido hoy. Te avisaremos en cuanto sepamos algo.', yaPedida: true }, { status: 429 });
+    return NextResponse.json({ error: 'Ya la pediste hoy. Te avisaremos en cuanto sepamos algo.', yaPedida: true }, { status: 429 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -61,11 +61,11 @@ export async function POST(req: NextRequest) {
     });
     if (error) {
       console.error('[plataformas-pedir-acceso]', error);
-      return NextResponse.json({ error: 'No se ha podido enviar. Inténtalo de nuevo en un rato.' }, { status: 502 });
+      return NextResponse.json({ error: 'No se ha podido enviar. Intentalo de nuevo en un rato.' }, { status: 502 });
     }
   } catch (err) {
     console.error('[plataformas-pedir-acceso]', err);
-    return NextResponse.json({ error: 'No se ha podido enviar. Inténtalo de nuevo en un rato.' }, { status: 502 });
+    return NextResponse.json({ error: 'No se ha podido enviar. Intentalo de nuevo en un rato.' }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true });

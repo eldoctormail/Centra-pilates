@@ -23,7 +23,7 @@ const articulo: Articulo = {
   respuesta:
     'Sí. Las clases de pilates de un estudio privado llevan un 21 % de IVA: la Ley del IVA no les aplica ningún tipo reducido y Hacienda las trata como práctica deportiva, no como enseñanza. Solo están exentas en casos concretos, como cuando las presta una entidad pública o una entidad deportiva sin ánimo de lucro de «carácter social», o cuando una fisioterapeuta las usa para tratar o prevenir una enfermedad. En Canarias no hay IVA: se aplica el IGIC, al 3 % para el pilates desde 2025.',
   entradilla:
-    'Si las clases de pilates llevan IVA es la duda fiscal más repetida al montar un estudio, y la respuesta corta cabe en una línea. La larga importa si trabajas con fisioterapeutas, si eres una asociación o si vendes formación, porque ahí el mismo pilates puede ir al 21 % o exento.',
+    'Si las clases de pilates llevan IVA es la duda fiscal más repetida al montar un estudio, y la respuesta corta cabe en una línea. La larga importa si trabajás con fisioterapeutas, si sos una asociación o si vendés formación, porque ahí el mismo pilates puede ir al 21 % o exento.',
   secciones: [
     {
       id: 'iva-de-las-clases-de-pilates',
@@ -46,7 +46,7 @@ const articulo: Articulo = {
         },
         {
           t: 'cifras',
-          titulo: 'Los tres tipos que te puedes encontrar',
+          titulo: 'Los tres tipos que te podés encontrar',
           cifras: [
             { valor: '21 %', etiqueta: 'Clases, bonos y cuotas de un estudio privado' },
             { valor: '10 %', etiqueta: 'Solo espectáculos deportivos de aficionados' },
@@ -94,7 +94,7 @@ const articulo: Articulo = {
             ['Formación de instructoras en una empresa privada', '21 %', 'Art. 20.Uno.9.º, que no aplica', 'V2830-21: el pilates cuenta como deporte'],
             ['Instructora autónoma que factura a un estudio', '21 %', 'Art. 90', 'V0759-26: sujeto y no exento'],
           ],
-          nota: 'Ley 37/1992 del IVA y consultas vinculantes de la DGT del buscador PETETE, consultadas el 25-sep-2026. Una consulta vincula a Hacienda para el caso que describe: si el tuyo se aparta, confírmalo con tu gestoría.',
+          nota: 'Ley 37/1992 del IVA y consultas vinculantes de la DGT del buscador PETETE, consultadas el 25-sep-2026. Una consulta vincula a Hacienda para el caso que describe: si el tuyo se aparta, confirmalo con tu gestoría.',
         },
         {
           t: 'p',
@@ -120,10 +120,10 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            'Separa en tu horario y en tus facturas las sesiones de tratamiento, exentas, de las clases abiertas, al 21 %.',
-            'Deja constancia de la valoración y del objetivo terapéutico de cada paciente: es lo que sostiene la exención.',
-            'Revisa tu alta en el IAE: la DGT encaja esta rehabilitación en el epígrafe 942.9 y la actividad deportiva en el 967.2 (V1152-22).',
-            'La parte exenta no te deja deducir el IVA de lo que compras para ella; si mezclas, se aplica la prorrata (artículos 94 y 102 de la Ley).',
+            'Separá en tu horario y en tus facturas las sesiones de tratamiento, exentas, de las clases abiertas, al 21 %.',
+            'Dejá constancia de la valoración y del objetivo terapéutico de cada paciente: es lo que sostiene la exención.',
+            'Revisá tu alta en el IAE: la DGT encaja esta rehabilitación en el epígrafe 942.9 y la actividad deportiva en el 967.2 (V1152-22).',
+            'La parte exenta no te deja deducir el IVA de lo que comprás para ella; si mezclas, se aplica la prorrata (artículos 94 y 102 de la Ley).',
           ],
         },
       ],
@@ -151,9 +151,9 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Formación de instructoras.** Una empresa que forma en el método pilates preguntó si podía aplicar la exención de enseñanza. La DGT dijo que no, porque califica esa enseñanza como deporte (V2830-21). Si tu curso forma parte de un título oficial, el análisis puede cambiar: consúltalo con tu gestoría.',
+            '**Formación de instructoras.** Una empresa que forma en el método pilates preguntó si podía aplicar la exención de enseñanza. La DGT dijo que no, porque califica esa enseñanza como deporte (V2830-21). Si tu curso forma parte de un título oficial, el análisis puede cambiar: consultalo con tu gestoría.',
             '**Clases particulares o a domicilio.** También al 21 %: esa exención solo cubre materias de los planes de estudio oficiales (V2661-14).',
-            '**Instructoras autónomas que facturan al estudio.** Te facturan con un 21 % de IVA (V0759-26), que te deduces si tu estudio cobra con IVA. Qué más implica pagar así lo tienes en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
+            '**Instructoras autónomas que facturan al estudio.** Te facturan con un 21 % de IVA (V0759-26), que te deducís si tu estudio cobra con IVA. Qué más implica pagar así lo tenés en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
             '**Facturar poco no te exime.** España no aplica hoy un régimen de franquicia del IVA para pequeñas empresas en operaciones nacionales: aunque factures poco, repercutes el IVA.',
           ],
         },
@@ -169,20 +169,20 @@ const articulo: Articulo = {
             {
               titulo: 'Anuncia siempre el precio final',
               texto:
-                'A tus alumnas, que son consumidoras, les debes el precio final con impuestos incluidos (artículo 20 de la Ley General para la Defensa de los Consumidores y Usuarios). Ejemplo: de una clase suelta de 15 € con IVA, tu ingreso son 12,40 € y 2,60 € son IVA.',
+                'A tus alumnas, que son consumidoras, les debés el precio final con impuestos incluidos (artículo 20 de la Ley General para la Defensa de los Consumidores y Usuarios). Ejemplo: de una clase suelta de 15 € con IVA, tu ingreso son 12,40 € y 2,60 € son IVA.',
             },
             {
               titulo: 'El IVA de un bono se devenga al cobrarlo',
               texto:
-                'Si la alumna paga por adelantado, el IVA se devenga al cobrar, no cuando usa las clases (artículo 75.Dos de la Ley). Para fijar tarifas, mira [bonos de pilates](/recursos/bonos-de-pilates) y [precio de una clase de pilates](/recursos/precio-clase-de-pilates).',
+                'Si la alumna paga por adelantado, el IVA se devenga al cobrar, no cuando usa las clases (artículo 75.Dos de la Ley). Para fijar tarifas, mirá [bonos de pilates](/recursos/bonos-de-pilates) y [precio de una clase de pilates](/recursos/precio-clase-de-pilates).',
             },
             {
-              titulo: 'Usa factura simplificada con tus alumnas',
+              titulo: 'Usá factura simplificada con tus alumnas',
               texto:
-                'Hasta 400 € con IVA incluido vale la factura simplificada, con el tipo aplicado y, si quieres, la mención «IVA incluido» (Reglamento de facturación, artículos 4 y 7).',
+                'Hasta 400 € con IVA incluido vale la factura simplificada, con el tipo aplicado y, si querés, la mención «IVA incluido» (Reglamento de facturación, artículos 4 y 7).',
             },
             {
-              titulo: 'Si está exenta, dilo en la factura',
+              titulo: 'Si está exenta, decilo en la factura',
               texto:
                 'Una factura sin IVA tiene que citar el precepto de la exención o indicar que la operación está exenta (artículo 6.1.j del Reglamento), por ejemplo «exenta, artículo 20.Uno.3.º de la Ley 37/1992».',
             },
@@ -191,7 +191,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Si usas Centra, cada factura sale con numeración legal correlativa, sin huella ni QR: Veri*Factu (la huella, la firma y el envío de los registros a la AEAT) todavía no está activo en ningún estudio. Tienes el detalle en [facturación](/funcionalidades/facturacion) y las fechas de la obligación en [facturación electrónica y Veri*Factu](/recursos/facturacion-electronica-verifactu).',
+            'Si usás Centra, cada factura sale con numeración legal correlativa, sin huella ni QR: Veri*Factu (la huella, la firma y el envío de los registros a la AEAT) todavía no está activo en ningún estudio. Tenés el detalle en [facturación](/funcionalidades/facturacion) y las fechas de la obligación en [facturación electrónica y Veri*Factu](/recursos/facturacion-electronica-verifactu).',
         },
       ],
     },
@@ -219,12 +219,12 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuándo se paga el IVA de un bono de pilates?',
-      a: 'Cuando lo cobras: si la alumna paga por adelantado, el IVA se devenga en ese momento, aunque use las clases después (artículo 75.Dos de la Ley del IVA).',
+      a: 'Cuando lo cobrás: si la alumna paga por adelantado, el IVA se devenga en ese momento, aunque use las clases después (artículo 75.Dos de la Ley del IVA).',
     },
   ],
   fuentes: [
     {
-      titulo: 'Ley 37/1992, del Impuesto sobre el Valor Añadido (texto consolidado, BOE)',
+      titulo: 'Ley 37/1992, del Impuesto sobre el Valor Agregado (texto consolidado, BOE)',
       url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740',
       consultada: '2026-09-25',
     },

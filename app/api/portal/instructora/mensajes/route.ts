@@ -28,13 +28,13 @@ type Accion = (typeof ACCIONES)[number];
 const NO_ENCONTRADO = 'No encontramos esta conversación.';
 
 const ERRORES: Record<Accion, string> = {
-  hilos: 'No hemos podido cargar tus mensajes. Vuelve a intentarlo.',
-  abrir: 'No hemos podido abrir la conversación. Vuelve a intentarlo.',
-  mensajes: 'No hemos podido cargar los mensajes. Vuelve a intentarlo.',
-  enviar: 'No se ha podido enviar el mensaje. Vuelve a intentarlo.',
+  hilos: 'No hemos podido cargar tus mensajes. Volvé a intentarlo.',
+  abrir: 'No hemos podido abrir la conversación. Volvé a intentarlo.',
+  mensajes: 'No hemos podido cargar los mensajes. Volvé a intentarlo.',
+  enviar: 'No se ha podido enviar el mensaje. Volvé a intentarlo.',
   leido: 'No se ha podido marcar como leído.',
-  denunciar: 'No se ha podido enviar la denuncia. Inténtalo otra vez.',
-  bloquear: 'No se ha podido guardar. Inténtalo otra vez.',
+  denunciar: 'No se ha podido enviar la denuncia. Intentalo otra vez.',
+  bloquear: 'No se ha podido guardar. Intentalo otra vez.',
 };
 
 export async function POST(req: NextRequest) {

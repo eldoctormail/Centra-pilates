@@ -111,7 +111,7 @@ export function BuscadorCalendario({ candidatas, texto, onTexto, onSeleccionar, 
           </label>
           {!buscando ? (
             <p className="px-3.5 py-3 text-[12.5px] text-muted-foreground text-pretty">
-              Lo que escribas se resalta en el calendario, y aquí salen las clases que coinciden en cualquier fecha.
+              Lo que escribas se resalta en el calendario, y acá salen las clases que coinciden en cualquier fecha.
             </p>
           ) : (
             <div className="max-h-72 overflow-y-auto" data-testid="buscador-resultados">

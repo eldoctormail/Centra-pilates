@@ -29,7 +29,7 @@ export function PasoFormacion({
   const fileRef = useRef<HTMLInputElement>(null);
 
   async function subir(file: File) {
-    if (!nombre.trim() || !institucion.trim()) { setErrorLocal('Indica nombre e institución antes de subir el documento.'); return; }
+    if (!nombre.trim() || !institucion.trim()) { setErrorLocal('Indicá nombre e institución antes de subir el documento.'); return; }
     const invalido = validarDocumentoIdentidad(file);
     if (invalido) { setErrorLocal(invalido); return; }
     setErrorLocal(''); setSubiendo(true);
@@ -45,7 +45,7 @@ export function PasoFormacion({
   return (
     <div className="space-y-4">
       <p className="text-[13px]" style={{ color: NW_MUTED }}>
-        Publica tu formación con el certificado — una certificación no se marca verificada solo por subirla.
+        Publicá tu formación con el certificado — una certificación no se marca verificada solo por subirla.
       </p>
 
       {certificaciones.map(c => (
@@ -83,7 +83,7 @@ export function PasoFormacion({
           <DropzoneDocumento etiqueta="Subir certificado" subiendo={subiendo} error="" inputRef={fileRef} onArchivo={subir} />
         </div>
       ) : (
-        <button type="button" onClick={() => setAbierto(true)} className="text-[13.5px] font-semibold" style={{ color: NW_PRODUCTO }}>+ Añadir otra formación</button>
+        <button type="button" onClick={() => setAbierto(true)} className="text-[13.5px] font-semibold" style={{ color: NW_PRODUCTO }}>+ Agregar otra formación</button>
       )}
     </div>
   );

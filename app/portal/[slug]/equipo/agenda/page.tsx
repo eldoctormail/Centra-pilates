@@ -79,7 +79,7 @@ export default function AgendaInstructoraPage() {
     <StudentShell modo="instructora">
       <PageHeader
         titulo="Agenda"
-        sub={esAlumna ? 'Las clases que das y las que has reservado' : 'Tus clases de las próximas dos semanas'}
+        sub={esAlumna ? 'Las clases que das y las que reservaste' : 'Tus clases de las próximas dos semanas'}
         // Solo si el estudio le deja crear sus clases: un botón que acaba en «no
         // puedes» es peor que no tenerlo.
         accion={data?.puedeCrearClases ? (
@@ -100,14 +100,14 @@ export default function AgendaInstructoraPage() {
           <ErrorState cuerpo="No hemos podido cargar tu agenda. Tus clases siguen como estaban." onRetry={reintentar} />
         )}
         {estado === 'offline' && (
-          <OfflineState cuerpo="Lo que ves es lo último que cargamos. Para ver cambios en tus clases necesitas conexión." />
+          <OfflineState cuerpo="Lo que ves es lo último que cargamos. Para ver cambios en tus clases necesitás conexión." />
         )}
 
         {sinNada && (
           <EmptyState
             ilustracion="calendario"
-            titulo="No tienes clases en las próximas dos semanas"
-            cuerpo="Cuando el estudio te asigne una, aparecerá aquí."
+            titulo="No tenés clases en las próximas dos semanas"
+            cuerpo="Cuando el estudio te asigne una, aparecerá acá."
           />
         )}
 
@@ -148,7 +148,7 @@ export default function AgendaInstructoraPage() {
                   <p className="t-meta">{f.clase.hora}{f.clase.sala ? ` · ${f.clase.sala}` : ''}</p>
                   <p className="t-card-title trunc">{f.clase.tipo}</p>
                 </div>
-                <Badge tone={f.clase.enEspera ? 'wait' : 'booked'}>{f.clase.enEspera ? 'En lista de espera' : 'Vienes a clase'}</Badge>
+                <Badge tone={f.clase.enEspera ? 'wait' : 'booked'}>{f.clase.enEspera ? 'En lista de espera' : 'Venís a clase'}</Badge>
               </Link>
             )))}
           </section>

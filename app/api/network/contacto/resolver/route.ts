@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
 
   const { data: perfil } = await admin
     .from('red_perfiles').select('id, nombre, email_contacto, telefono_contacto').eq('auth_user_id', usuario.userId).maybeSingle();
-  if (!perfil) return errorPeticion('No tienes ningún perfil.', 404);
+  if (!perfil) return errorPeticion('No tenés ningún perfil.', 404);
 
   const { data: solicitud } = await admin
     .from('red_solicitudes_contacto')
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   if (solicitud.estado !== 'pendiente') return errorPeticion('Esta solicitud ya se resolvió.');
 
   if (aceptar && !perfil.email_contacto) {
-    return errorPeticion('Añade un email de contacto en tu perfil antes de aceptar — es lo que se le enviará al estudio.');
+    return errorPeticion('Agregá un email de contacto en tu perfil antes de aceptar — es lo que se le enviará al estudio.');
   }
 
   const { error } = await admin

@@ -108,7 +108,7 @@ export default function ImportarCitasPage() {
         <div>
           <h1 className="text-[22px] font-bold text-foreground">Importar citas</h1>
           <p className="text-[13px] text-muted-foreground mt-0.5">
-            Trae las sesiones individuales de tu programa anterior.
+            Traé las sesiones individuales de tu programa anterior.
           </p>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function ImportarCitasPage() {
           <div className="flex items-start gap-2.5 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-4">
             <Info size={15} className="mt-0.5 shrink-0 text-[#92400E]" />
             <p className="text-[12.5px] text-[#92400E]">
-              <span className="font-semibold">Importa antes los clientes.</span> Cada cita se empareja por email;
+              <span className="font-semibold">Importá antes los clientes.</span> Cada cita se empareja por email;
               las filas cuya socia no exista se omiten y te las listamos.
             </p>
           </div>
@@ -149,7 +149,7 @@ export default function ImportarCitasPage() {
           >
             <Upload size={28} className="text-muted-foreground" />
             <div>
-              <p className="text-[14px] font-semibold text-foreground">Arrastra tu archivo CSV o Excel aquí</p>
+              <p className="text-[14px] font-semibold text-foreground">Arrastrá tu archivo CSV o Excel acá</p>
               <p className="text-[12.5px] text-muted-foreground mt-0.5">o haz clic para elegirlo</p>
             </div>
             <input ref={inputRef} type="file" accept={ACCEPT_ARCHIVO_TABULAR} className="hidden"
@@ -288,7 +288,7 @@ export default function ImportarCitasPage() {
                 {resultado.sinServicioCatalogo > 0 && (
                   <p>
                     {resultado.sinServicioCatalogo} con un servicio que no está en tu catálogo: se importaron
-                    deduciendo el tipo del texto. Añádelos en Configuración → Mis clases y citas → Servicios de cita si quieres
+                    deduciendo el tipo del texto. Agregalos en Configuración → Mis clases y citas → Servicios de cita si querés
                     que se puedan reservar online.
                   </p>
                 )}

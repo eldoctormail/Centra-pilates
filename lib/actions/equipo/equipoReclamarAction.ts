@@ -18,9 +18,9 @@ import { pasoDeLaSesion } from '@/lib/auth-server';
  * Vincula cuenta recién creada con su ficha de equipo
  */
 
-const ERROR_SISTEMA = 'No hemos podido activar tu acceso. Inténtalo de nuevo en unos segundos.';
-const ENLACE_NO_VALIDO = 'Este enlace ya no vale. Pídele a tu estudio que te lo envíe de nuevo.';
-const OTRO_ACCESO = 'Tu cuenta ya tiene otro acceso en este estudio. Pídele al estudio que lo revise.';
+const ERROR_SISTEMA = 'No hemos podido activar tu acceso. Intentalo de nuevo en unos segundos.';
+const ENLACE_NO_VALIDO = 'Este enlace ya no vale. Pedile a tu estudio que te lo envíe de nuevo.';
+const OTRO_ACCESO = 'Tu cuenta ya tiene otro acceso en este estudio. Pedile al estudio que lo revise.';
 
 export async function equipoReclamarAction(input: { token?: string; jwt?: string }) {
   const token = typeof input?.token === 'string' ? input.token : null;
@@ -36,7 +36,7 @@ export async function equipoReclamarAction(input: { token?: string; jwt?: string
   const { data: { user }, error: errAuth } = await supabase.auth.getUser(jwt);
   if (errAuth || !user) throw new ErrorAccion('No autorizado', 401);
   // Con la verificación en dos pasos activada, primero el segundo paso.
-  if (await pasoDeLaSesion(jwt, user) !== 'ok') throw new ErrorAccion('Escribe primero el código de la verificación en dos pasos.', 401);
+  if (await pasoDeLaSesion(jwt, user) !== 'ok') throw new ErrorAccion('Escribí primero el código de la verificación en dos pasos.', 401);
 
   const admin = getSupabaseAdmin();
   if (!admin) throw new ErrorAccion(ERROR_SISTEMA, 503);

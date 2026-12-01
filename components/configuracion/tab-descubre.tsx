@@ -49,8 +49,8 @@ export function TabDescubre() {
           justo lo que hace dudar de si son lo mismo. El título y qué es esto
           los pone la tarjeta que envuelve la pestaña (secciones/seccion-web). */}
       <p className="text-[12.5px] text-muted-foreground max-w-[62ch]">
-        Si no publicas ninguna tarjeta, esa parte no aparece en su app. Cada tarjeta nace
-        oculta: ponle su foto y publícala cuando esté.
+        Si no publicás ninguna tarjeta, esa parte no aparece en su app. Cada tarjeta nace
+        oculta: ponele su foto y publicala cuando esté.
       </p>
 
       {hook.aviso && (

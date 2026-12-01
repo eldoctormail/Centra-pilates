@@ -96,7 +96,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
   const eventosSemana = DIAS.map((d) => {
     const eventos: { texto: string; tono: 'neutro' | 'ok' | 'aviso' | 'malo' }[] = [];
     if (d === p.diaClase) eventos.push({ texto: `${ctx.clase} · ${HORA_CLASE}`, tono: 'neutro' });
-    if (fechaDeDia(d) === fechaAviso) eventos.push({ texto: `Avisa: no va (${haceCuanto(p.avisoHorasAntes)})`, tono: tardia ? 'aviso' : 'ok' });
+    if (fechaDeDia(d) === fechaAviso) eventos.push({ texto: `Avisá: no va (${haceCuanto(p.avisoHorasAntes)})`, tono: tardia ? 'aviso' : 'ok' });
     if (d === p.caducaDia) eventos.push({ texto: 'Último día del bono', tono: 'aviso' });
     return { dia: ETIQUETA_DIA[d], eventos };
   });
@@ -134,7 +134,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
 
   const pasos: PasoDemo[] = [
     {
-      pantalla: { ruta: '/configuracion?tab=reservas', reglas: { ventanaCancelacionHoras: p.ventanaCancelacionHoras, devolverBonoEnTardia: p.devolverEnTardia }, foco: ['Plazo para cancelar sin perder la sesión', 'Cancelar y recuperar'], pistas: ['Este es el plazo: pasado, cancelar ya cuesta la sesión.', 'Pulsa «Cancelar y recuperar»: ahí se decide el plazo y si se devuelve la sesión.'], titular: 'Las reglas del estudio', detalle: 'El plazo para cancelar y si se devuelve la sesión si se avisa tarde.' },
+      pantalla: { ruta: '/configuracion?tab=reservas', reglas: { ventanaCancelacionHoras: p.ventanaCancelacionHoras, devolverBonoEnTardia: p.devolverEnTardia }, foco: ['Plazo para cancelar sin perder la sesión', 'Cancelar y recuperar'], pistas: ['Este es el plazo: pasado, cancelar ya cuesta la sesión.', 'Tocá «Cancelar y recuperar»: ahí se decide el plazo y si se devuelve la sesión.'], titular: 'Las reglas del estudio', detalle: 'El plazo para cancelar y si se devuelve la sesión si se avisa tarde.' },
       id: 'configuracion', titulo: 'Las reglas del estudio',
       proposito: 'Antes de que ocurra nada, el estudio decide dos cosas: cuánta antelación pide y si devuelve la sesión cuando se avisa tarde.',
       bloques: [
@@ -159,19 +159,19 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
       porQue: [regla.vigencia],
     },
     {
-      pantalla: ficha(restantesTrasReservar, fechaReserva, 'Reserva la clase', `Se descuenta una sesión: ${p.restantesAntesDeReservar} → ${restantesTrasReservar}.`),
-      id: 'reserva', titulo: 'Reserva la clase',
+      pantalla: ficha(restantesTrasReservar, fechaReserva, 'Reservá la clase', `Se descuenta una sesión: ${p.restantesAntesDeReservar} → ${restantesTrasReservar}.`),
+      id: 'reserva', titulo: 'Reservá la clase',
       proposito: 'Al reservar, Centra descuenta una sesión del bono que corresponde.',
       bloques: [
         bonoBloque(restantesTrasReservar, fechaReserva),
-        { tipo: 'texto', texto: `Reserva la clase del ${ETIQUETA_DIA[p.diaClase]}. El bono pasa de ${p.restantesAntesDeReservar} a ${restantesTrasReservar} sesiones.` },
+        { tipo: 'texto', texto: `Reservá la clase del ${ETIQUETA_DIA[p.diaClase]}. El bono pasa de ${p.restantesAntesDeReservar} a ${restantesTrasReservar} sesiones.` },
       ],
       porQue: [{ texto: 'La sesión se descuenta al reservar, no al asistir.', fuente: 'bonoConsumible + calcularConsumoBono' }],
     },
     {
-      pantalla: ficha(restantesTrasAviso, fechaAviso, tardia ? 'Aviso tardío' : 'Aviso a tiempo', devuelta ? `Se le devuelve la sesión: vuelve a ${restantesTrasAviso}.` : `No se le devuelve la sesión: se queda en ${restantesTrasAviso}.`),
-      id: 'aviso', titulo: 'Avisa de que no puede ir',
-      proposito: 'Aquí se decide si la sesión vuelve al bono. Depende solo de cuándo avisa.',
+      pantalla: ficha(restantesTrasAviso, fechaAviso, tardia ? 'Aviso tardío' : 'Aviso a tiempo', devuelta ? `Se le devuelve la sesión: volvé a ${restantesTrasAviso}.` : `No se le devuelve la sesión: se queda en ${restantesTrasAviso}.`),
+      id: 'aviso', titulo: 'Avisá de que no puede ir',
+      proposito: 'Acá se decide si la sesión vuelve al bono. Depende solo de cuándo avisa.',
       bloques: [
         { tipo: 'semana', dias: eventosSemana },
         { tipo: 'resultado',
@@ -193,7 +193,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
         bonoBloque(restantesTrasAviso, caducaISO),
         { tipo: 'tabla', filas: [
           { k: `El ${etiquetaFecha(caducaISO)}`, v: vigenteElUltimoDia ? 'Todavía vale' : 'Sin sesiones que gastar', tono: vigenteElUltimoDia ? 'ok' : 'neutro' },
-          { k: `El ${etiquetaFecha(diaSiguiente)}`, v: vigenteAlSiguiente ? 'Vale' : 'Caducado: ya no se puede reservar con él', tono: 'malo' },
+          { k: `El ${etiquetaFecha(diaSiguiente)}`, v: vigenteAlSiguiente ? 'Dale' : 'Caducado: ya no se puede reservar con él', tono: 'malo' },
         ] },
         bonoBloque(restantesTrasAviso, diaSiguiente),
       ],

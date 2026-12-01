@@ -11,7 +11,7 @@ const uso = (o: Partial<UsoGratis> = {}): UsoGratis => ({ alumnasActivas: 0, res
 test('el límite del fundador (13-nov-2026): 150 reservas al mes y ningún tope de alumnas, 30 días de margen', () => {
   assert.equal(LIMITE_RESERVAS_MES, 150);
   assert.equal(MARGEN_DIAS, 7);
-  assert.equal(FRASE_PLAN_GRATIS, 'Tú eres la prioridad. Si tu estudio crece, crecemos contigo.');
+  assert.equal(FRASE_PLAN_GRATIS, 'Vos sos la prioridad. Si tu estudio crece, crecemos con vos.');
 });
 
 test('justo en el límite no se ha pasado; uno más, sí', () => {

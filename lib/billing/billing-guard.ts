@@ -72,7 +72,7 @@ async function topeIaGratis(admin: NonNullable<ReturnType<typeof getSupabaseAdmi
   const r = await topeEstricto(`ia-gratis:${studioId}:${hoyEnEstudio()}`, { max: TOPE_IA_GRATIS_DIA, windowSeconds: 36 * 3600 });
   if (r.allowed) return null;
   return NextResponse.json(
-    { error: `Has usado las ${TOPE_IA_GRATIS_DIA} ayudas con IA de hoy del plan gratis. Mañana vuelves a tenerlas; con Estudio, sin límite.`, code: 'TOPE_IA_GRATIS' },
+    { error: `Usaste las ${TOPE_IA_GRATIS_DIA} ayudas con IA de hoy del plan gratis. Mañana volvés a tenerlas; con Estudio, sin límite.`, code: 'TOPE_IA_GRATIS' },
     { status: 429 },
   );
 }

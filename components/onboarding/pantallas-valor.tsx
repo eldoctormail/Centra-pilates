@@ -55,16 +55,16 @@ type Pantalla = {
 const PANTALLAS: Pantalla[] = [
   {
     id: 'reservas',
-    problema: '«Me escriben a las once de la noche para apuntarse»',
+    problema: '«Me escriben a las once de la noche para anotarse»',
     titular: 'Tus clientes reservan solas, a cualquier hora',
-    apoyo: 'Tienes la app de tus clientes, con tu nombre y tu color. Se apuntan ellas, y Centra respeta tu aforo y tus normas de cancelación.',
+    apoyo: 'Tenés la app de tus clientes, con tu nombre y tu color. Se apuntan ellas, y Centra respeta tu aforo y tus normas de cancelación.',
     puntos: ['Aforo por sala', 'Lista de espera', 'Cancelan según tus normas'],
     Escena: EscenaReservas,
   },
   {
     id: 'cobros',
     problema: '«Cada mes persigo a las mismas cinco personas»',
-    titular: 'Cobras las cuotas y los bonos automáticamente',
+    titular: 'Cobrás las cuotas y los bonos automáticamente',
     apoyo: 'El día que toca, Centra cobra la tarjeta guardada y envía el recibo. Si un pago falla, lo reintenta y te avisa.',
     puntos: ['Cobro el día 1', 'Recibo y factura', 'Reintento si falla'],
     Escena: EscenaCobros,
@@ -74,7 +74,7 @@ const PANTALLAS: Pantalla[] = [
     problema: '«Si una instructora se cae, se me va la mañana en llamadas»',
     titular: 'Cuando una instructora no puede, buscamos sustituta',
     apoyo: 'Centra avisa a las que encajan con esa clase, de una en una, hasta que alguna acepta. Y avisa a los clientes.',
-    puntos: ['Por orden de encaje', 'Avisa a los clientes', 'Sin llamar a nadie'],
+    puntos: ['Por orden de encaje', 'Avisá a los clientes', 'Sin llamar a nadie'],
     Escena: EscenaSustituciones,
   },
   {
@@ -90,13 +90,13 @@ const PANTALLAS: Pantalla[] = [
     // pide después de haber demostrado, no antes.
     id: 'logo',
     problema: '«Quiero que mis clientes vean mi estudio, no una plantilla»',
-    titular: 'Ponle tu logo y ya es tuyo',
+    titular: 'Ponele tu logo y ya es tuyo',
     // ⚠️ Prometía «colores, textos, tu página — lo afinas cuando quieras» con
     // el editor de marca cerrado por mantenimiento (decisión del 7-sep). Hoy
     // se puede cambiar el color (Apariencia → Personalizar tu panel, que es el
     // mismo color que ve el portal) y los textos (Configuración → Estudio);
     // la portada no. Se promete solo lo que hay.
-    apoyo: 'Es lo único que te pedimos ahora. Tu color y tus textos los cambias cuando quieras desde Configuración.',
+    apoyo: 'Es lo único que te pedimos ahora. Tu color y tus textos los cambiás cuando quieras desde Configuración.',
     puntos: ['Tu página de reservas', 'La app de tus clientes', 'Sus correos'],
     Escena: null,
   },

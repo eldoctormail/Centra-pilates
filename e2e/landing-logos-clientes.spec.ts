@@ -97,7 +97,7 @@ for (const ancho of [1440, 375]) {
   });
 }
 
-test('con 3 logos, el color vuelve al pasar el ratón por encima', async ({ page }) => {
+test('con 3 logos, el color vuelve al pasar el mouse por encima', async ({ page }) => {
   // Siempre es marquesina (20-oct) y Playwright no pasa el ratón por algo que se
   // mueve. Con «reducir movimiento» la franja se queda quieta (su CSS lo prevé), y
   // el color al pasar por encima es el mismo: es lo que se mide aquí.

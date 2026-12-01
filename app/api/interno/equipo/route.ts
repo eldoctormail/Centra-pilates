@@ -67,8 +67,8 @@ export async function POST(req: NextRequest) {
   const cargo = (cuerpo?.cargo ?? '').trim() || null;
   const brutos = cuerpo?.permisos ?? [];
 
-  if (!email.includes('@')) return NextResponse.json({ error: 'Escribe un email válido.' }, { status: 400 });
-  if (nombre.length < 2) return NextResponse.json({ error: 'Escribe el nombre de la persona.' }, { status: 400 });
+  if (!email.includes('@')) return NextResponse.json({ error: 'Escribí un email válido.' }, { status: 400 });
+  if (nombre.length < 2) return NextResponse.json({ error: 'Escribí el nombre de la persona.' }, { status: 400 });
 
   // Un permiso desconocido no se ignora en silencio: se rechaza. Un typo que se
   // traga el servidor deja a alguien con menos acceso del que crees haberle dado.
@@ -95,8 +95,8 @@ export async function POST(req: NextRequest) {
   if (!uid) {
     if (password.length < MIN_PASSWORD) {
       return NextResponse.json({
-        error: `${email} no tiene cuenta todavía. Ponle una contraseña inicial de al menos `
-          + `${MIN_PASSWORD} caracteres y se la creamos aquí mismo.`,
+        error: `${email} no tiene cuenta todavía. Ponele una contraseña inicial de al menos `
+          + `${MIN_PASSWORD} caracteres y se la creamos acá mismo.`,
       }, { status: 400 });
     }
 

@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
   // en este flujo sería fingir una confirmación que nadie da.
   if (!COBRABLES_EN_MOSTRADOR.includes(metodo)) {
     return NextResponse.json(
-      { error: 'Por aquí solo se cobra con datáfono o Bizum. El efectivo se marca en el ticket.' },
+      { error: 'Por acá solo se cobra con datáfono o Bizum. El efectivo se marca en el ticket.' },
       { status: 400 },
     );
   }
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
 
   const centimos = Math.round(Number(recibo.importe) * 100);
   if (!Number.isInteger(centimos) || centimos <= 0 || centimos > MAX_CENTIMOS_POS) {
-    return NextResponse.json({ error: 'Ese importe no se puede cobrar por aquí.' }, { status: 400 });
+    return NextResponse.json({ error: 'Ese importe no se puede cobrar por acá.' }, { status: 400 });
   }
 
   // POS-1: la clave es la de ESTE intento (la manda la Caja, una por toque): el

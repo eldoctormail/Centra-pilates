@@ -23,7 +23,7 @@ export const FOTO_PERFIL_MAX_BYTES = 5 * 1024 * 1024;
  * servidor.
  */
 export function motivoFotoInvalida(tipo: string, bytes: number | null): string | null {
-  if (!TIPOS_FOTO_PERFIL.includes(tipo)) return 'Ese formato de imagen no vale. Usa JPG, PNG o WebP.';
+  if (!TIPOS_FOTO_PERFIL.includes(tipo)) return 'Ese formato de imagen no vale. Usá JPG, PNG o WebP.';
   if (bytes !== null && bytes > FOTO_PERFIL_MAX_BYTES) return 'La imagen no puede superar 5 MB.';
   return null;
 }

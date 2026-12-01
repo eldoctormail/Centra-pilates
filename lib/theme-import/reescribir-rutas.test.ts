@@ -24,7 +24,7 @@ test('⚠️ una URL externa (http/https) NO se toca', () => {
   assert.equal(reescribirHtml(html, 'index.html', urlDe), html);
 });
 
-test('un anchor (#seccion) no se confunde con una ruta de fichero', () => {
+test('un anchor (#seccion) no se confunde con una ruta de archivo', () => {
   const html = `<a href="#contacto">Contacto</a>`;
   assert.equal(reescribirHtml(html, 'index.html', urlDe), html);
 });
@@ -34,7 +34,7 @@ test('una ruta relativa que resuelve fuera del manifest se deja intacta (enlace 
   assert.equal(reescribirHtml(html, 'index.html', urlDe), html);
 });
 
-test('resuelve la ruta relativa CONTRA la carpeta del propio fichero, no la raíz', () => {
+test('resuelve la ruta relativa CONTRA la carpeta del propio archivo, no la raíz', () => {
   const html = `<link rel="stylesheet" href="../styles.css">`;
   const salida = reescribirHtml(html, 'paginas/acerca.html', urlDe);
   assert.ok(salida.includes(`href="${R2}/styles.css"`));

@@ -91,7 +91,7 @@ export default function NotificacionesPage() {
     // Solo se dice «marcadas» si el servidor lo confirma: el paquete lo canta
     // sin preguntar, y con la red caída eso es un aviso falso.
     if (ok) toast('Marcadas como leídas ✓');
-    else toast('No hemos podido marcarlas. Inténtalo otra vez.', { variant: 'error' });
+    else toast('No hemos podido marcarlas. Intentalo otra vez.', { variant: 'error' });
     if (ok) {
       reintentar();
       // El punto de la campana vive en un caché compartido con TTL de 60 s
@@ -170,9 +170,9 @@ export default function NotificacionesPage() {
             variant="secondary" size="sm"
             // Como «+ Calendario» de Mis clases (#2530): en la app, la hoja de iOS ya rellena; si no, el .ics de siempre.
             onClick={() => void alCalendario({ slug: estudio.slug, nombre: estudio.nombre, direccion: estudio.direccion }, clase, ctx.instructoras.find((i) => i.id === clase.instructoraId)?.nombre)
-              .then((r) => { if (r === 'añadida') toast('Añadida a tu calendario'); })}
+              .then((r) => { if (r === 'agregada') toast('Agregada a tu calendario'); })}
           >
-            Añadir al calendario
+            Agregar al calendario
           </Button>
         </div>
       );

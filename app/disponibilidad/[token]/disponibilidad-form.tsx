@@ -69,7 +69,7 @@ export function DisponibilidadForm({
           <IconoDesenlace icono={CheckCircle2} tono="exito" />
           <h1 className="text-lg font-semibold text-slate-900">¡Guardado!</h1>
           <p className="mt-2 text-sm text-slate-500">
-            Tu estudio ya sabe cuándo puedes cubrir clases. Puedes cerrar esta página o
+            Tu estudio ya sabe cuándo podés cubrir clases. Podés cerrar esta página o
             <button onClick={() => setEstado('idle')} className="ml-1 text-brand-medio underline">
               volver a editar
             </button>
@@ -86,7 +86,7 @@ export function DisponibilidadForm({
         <header className="mb-5 pt-2">
           <h1 className="text-xl font-semibold text-slate-900">Hola, {instructorNombre}</h1>
           <p className="mt-1 text-sm text-slate-500">
-            {estudioNombre ? `${estudioNombre}. ` : ''}Marca cuándo puedes cubrir clases. Un toque
+            {estudioNombre ? `${estudioNombre}. ` : ''}Marca cuándo podés cubrir clases. Un toque
             por franja — sin más.
           </p>
         </header>
@@ -128,12 +128,12 @@ export function DisponibilidadForm({
           </button>
           {estado === 'error' && (
             <p className="mt-2 text-center text-sm text-destructive">
-              {motivoError ?? 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.'}
+              {motivoError ?? 'No se pudo guardar. Revisá tu conexión e intentalo otra vez.'}
             </p>
           )}
           <p className="mt-3 text-center text-xs text-slate-400">
             {activas.size === 0
-              ? 'Ahora mismo no tienes ninguna franja marcada.'
+              ? 'Ahora mismo no tenés ninguna franja marcada.'
               : `${activas.size} ${activas.size === 1 ? 'franja marcada' : 'franjas marcadas'}.`}
           </p>
         </div>

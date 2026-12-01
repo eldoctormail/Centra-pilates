@@ -144,7 +144,7 @@ export function CustomChartsSection() {
           onClick={() => setModalOpen(true)}
           className="zona-tactil flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
-          <Plus size={14} /> Añadir un gráfico personalizado
+          <Plus size={14} /> Agregar un gráfico personalizado
         </button>
       ) : (
         <>

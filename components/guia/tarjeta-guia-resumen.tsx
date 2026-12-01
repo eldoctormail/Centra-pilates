@@ -37,7 +37,7 @@ export function TarjetaGuiaResumen({ siempre = false }: { siempre?: boolean } = 
       <X size={16} />
     </button>
   );
-  const error = fallo && <p role="alert" className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Inténtalo otra vez.</p>;
+  const error = fallo && <p role="alert" className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Intentalo otra vez.</p>;
 
   if (ruta.terminada) {
     const dias = studio.creadoEn ? (alMontar - Date.parse(studio.creadoEn)) / 86_400_000 : Infinity;
@@ -48,7 +48,7 @@ export function TarjetaGuiaResumen({ siempre = false }: { siempre?: boolean } = 
           <Baldosa tono="verde" Icono={Check} tamano="sm" />
           <div className="min-w-0 flex-1">
             <h2 id="guia-resumen-titulo" className="text-[16px] font-semibold leading-tight text-foreground">Tu estudio está en marcha</h2>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">Has hecho lo esencial y ya recibes reservas.</p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">Hiciste lo esencial y ya recibís reservas.</p>
           </div>
           {botonOcultar}
         </div>
@@ -75,9 +75,9 @@ export function TarjetaGuiaResumen({ siempre = false }: { siempre?: boolean } = 
         <Baldosa tono="magenta" Icono={Flag} tamano="sm" />
         <div className="min-w-0 flex-1">
           <h2 id="guia-resumen-titulo" className="text-[16px] font-semibold leading-tight text-foreground">
-            <span data-recorrido="lista" className="inline-block">Pon en marcha tu estudio</span>
+            <span data-recorrido="lista" className="inline-block">Poné en marcha tu estudio</span>
           </h2>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">Te llevamos por todo, paso a paso. Se marca solo cuando lo haces.</p>
+          <p className="mt-0.5 text-[13px] text-muted-foreground">Te llevamos por todo, paso a paso. Se marca solo cuando lo hacés.</p>
         </div>
         {botonOcultar}
       </div>

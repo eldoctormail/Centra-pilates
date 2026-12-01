@@ -27,7 +27,7 @@ export default function InternoError({ error, reset }: { error: Error & { digest
       <div className="max-w-sm text-center">
         <h1 className="text-[16px] font-bold text-foreground">Algo ha ido mal</h1>
         <p className="mt-1 text-[13px] text-muted-foreground">
-          No hemos podido cargar esta pantalla del backoffice. Inténtalo de nuevo.
+          No hemos podido cargar esta pantalla del backoffice. Intentalo de nuevo.
         </p>
         <button
           type="button"

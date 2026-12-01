@@ -17,7 +17,7 @@ const REGALO = {
   usos: 0, usos_max: null, expira: null, activo: true, creado_en: '2026-09-01T10:00:00Z', min_importe: null, solo_nuevas: false,
 };
 const NO_CONFIRMADA = {
-  error: 'No se ha podido registrar la venta. No se ha cobrado nada: vuelve a intentarlo.',
+  error: 'No se ha podido registrar la venta. No se ha cobrado nada: volvé a intentarlo.',
   codigo: 'INTENTO_CERRADO',
 };
 

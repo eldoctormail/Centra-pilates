@@ -76,24 +76,24 @@ async function montar(page: Page, opts: { factura?: boolean } = {}) {
 }
 
 test.describe('Factura del cliente', () => {
-  test('con factura emitida, aparece el botón y desaparece el «pídesela al estudio»', async ({ page }) => {
+  test('con factura emitida, aparece el botón y desaparece el «pedísela al estudio»', async ({ page }) => {
     await montar(page, { factura: true });
     await page.goto(`${base}/pagos/rec-1`);
 
     await expect(page.getByRole('button', { name: 'Descargar factura' })).toBeVisible({ timeout: 30_000 });
     // Las dos cosas a la vez dejarían a la clienta sin saber cuál vale.
-    await expect(page.getByText(/pídesela al estudio/i)).toHaveCount(0);
+    await expect(page.getByText(/pedísela al estudio/i)).toHaveCount(0);
   });
 
   test('sin factura, no hay botón y se mantiene el respaldo', async ({ page }) => {
     await montar(page, { factura: false });
     await page.goto(`${base}/pagos/rec-1`);
 
-    await expect(page.getByText(/pídesela al estudio/i)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/pedísela al estudio/i)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('button', { name: 'Descargar factura' })).toHaveCount(0);
   });
 
-  test('la factura se pide AL MONTAR, no al pulsar', async ({ page }) => {
+  test('la factura se pide AL MONTAR, no al tocar', async ({ page }) => {
     // No es un capricho: `abrirFacturaPDF` hace `window.open`, y el navegador
     // lo bloquea si sale de un callback asíncrono en vez de del clic. Si
     // alguien mueve la petición al onClick, el botón deja de abrir nada — y

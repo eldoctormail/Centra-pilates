@@ -256,7 +256,7 @@ export function asuntoAvisoEstudioVencido(
   purgaArmada = false,
 ): string {
   const fecha = formatearFechaAviso(fechaPurga);
-  if (fase === 'aviso_baja') return `Tu suscripción ha terminado: descarga los datos de tu estudio antes del ${fecha}`;
+  if (fase === 'aviso_baja') return `Tu suscripción ha terminado: descargá los datos de tu estudio antes del ${fecha}`;
   if (fase !== 'aviso_final') return `Conservaremos los datos de tu estudio hasta el ${fecha}`;
   return purgaArmada
     ? `Último aviso: los datos de tu estudio se borrarán el ${fecha}`
@@ -292,7 +292,7 @@ export function fueraDelCicloPorElGratis(
 export function motivoSinBorradoAnticipado(e: { cadenaId: string | null; subscriptionStatus: string | null }): string {
   const cerrada = e.subscriptionStatus === null || (ESTADOS_SUSCRIPCION_TERMINADA as readonly string[]).includes(e.subscriptionStatus);
   if (e.cadenaId && cerrada) {
-    return 'Esta sede está cerrada, pero mientras otra sede de tu cadena siga en Centra guardamos sus datos. Si quieres que los borremos ya, escríbenos a soporte.';
+    return 'Esta sede está cerrada, pero mientras otra sede de tu cadena siga en Centra guardamos sus datos. Si querés que los borremos ya, escribinos a soporte.';
   }
   return 'Tu suscripción sigue activa: el borrado solo se puede pedir cuando ha terminado.';
 }

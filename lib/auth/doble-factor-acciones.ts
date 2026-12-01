@@ -58,8 +58,8 @@ export type EnvioCorreo =
   | { tipo: 'no-disponible'; mensaje: string }
   | { tipo: 'error'; mensaje: string };
 
-const ERROR_ENVIO = 'No se ha podido enviar el código. Vuelve a intentarlo o usa tu app de autenticación.';
-const ERROR_COMPROBAR = 'No se ha podido comprobar el código. Vuelve a intentarlo.';
+const ERROR_ENVIO = 'No se ha podido enviar el código. Volvé a intentarlo o usá tu app de autenticación.';
+const ERROR_COMPROBAR = 'No se ha podido comprobar el código. Volvé a intentarlo.';
 
 /**
  * Pide que manden el código al correo de la cuenta (nunca a otro: el servidor
@@ -80,7 +80,7 @@ export async function enviarCodigoCorreo(token: string, reenviar: boolean, slug?
       enviado?: boolean; espera?: number; disponible?: boolean; mensaje?: string; error?: string;
     };
     if (!res.ok) return { tipo: 'error', mensaje: r.error ?? ERROR_ENVIO };
-    if (r.disponible === false) return { tipo: 'no-disponible', mensaje: r.mensaje ?? 'Usa tu app de autenticación.' };
+    if (r.disponible === false) return { tipo: 'no-disponible', mensaje: r.mensaje ?? 'Usá tu app de autenticación.' };
     if (r.enviado) return { tipo: 'enviado', esperaSegundos: 30 };
     if (typeof r.espera === 'number') return { tipo: 'enviado', esperaSegundos: r.espera };
     return { tipo: 'enviado', esperaSegundos: 0 };

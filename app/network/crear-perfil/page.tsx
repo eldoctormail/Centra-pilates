@@ -354,7 +354,7 @@ export default function CrearPerfilNetworkPage() {
           más. */}
       <aside className="lg:w-[300px] shrink-0 p-8 lg:min-h-dvh" style={{ background: NW_VERDE_OSCURO }}>
         <Link href="/network" className="inline-flex mb-8"><LogoTentare formato="horizontal" tinta="blanco" producto="network" titulo="Centra Network" alto={22} decorativo /></Link>
-        <h2 className="text-[19px] font-extrabold italic" style={{ color: '#fff' }}>Crea tu perfil</h2>
+        <h2 className="text-[19px] font-extrabold italic" style={{ color: '#fff' }}>Creá tu perfil</h2>
         <div className="mt-4 h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,.12)' }}>
           <div className="h-full rounded-full transition-all" style={{ width: `${Math.round((paso / (PASOS.length - 1)) * 100)}%`, background: `linear-gradient(90deg, ${NW_PRODUCTO}, ${NW_ARENA})` }} />
         </div>

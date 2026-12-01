@@ -216,7 +216,7 @@ test.describe('Que no se pueda guardar un disparate', () => {
     expect(planes).toHaveLength(0);
     const nombre = d.getByLabel('Nombre', { exact: false }).first();
     await expect(nombre).toHaveAttribute('aria-invalid', 'true');
-    await expect(d.getByRole('alert').filter({ hasText: 'Ponle un nombre a la tarifa' })).toBeVisible();
+    await expect(d.getByRole('alert').filter({ hasText: 'Ponele un nombre a la tarifa' })).toBeVisible();
 
     // Al arreglarlo, ese error desaparece y queda el que sigue faltando.
     await nombre.fill('Bono 10');
@@ -245,7 +245,7 @@ test.describe('Que no se pueda guardar un disparate', () => {
 });
 
 test.describe('Errores que se ven y precios que se revisan', () => {
-  test('pulsar «Crear» con un error lejos del botón lleva el foco al campo', async ({ page }) => {
+  test('tocar «Crear» con un error lejos del botón lleva el foco al campo', async ({ page }) => {
     const { planes } = await mockBackend(page);
     await seedSesionDeDuena(page);
     await abrirFormulario(page);

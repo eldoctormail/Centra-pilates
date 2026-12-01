@@ -89,12 +89,12 @@ test('un valor que no es `1` se ignora, nunca se lee como «sí»', async ({ pag
   await expect(page.locator('#bonos-membresias')).toHaveCount(1);
 });
 
-test('con `solo=1` el horario sigue funcionando: la visitante pulsa una clase y llega a reservar', async ({ page }) => {
+test('con `solo=1` el horario sigue funcionando: la visitante toca una clase y llega a reservar', async ({ page }) => {
   await montarVisitante(page);
   await abrir(page, 'embed=1&tab=clases&solo=1');
   await tarjeta(page).click();
   // Sin sesión: «Entra para reservar» (el flujo de siempre, con su captcha y su correo).
-  await expect(page.getByText(/Entra para reservar|Tus datos/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Entrá para reservar|Tus datos/)).toBeVisible({ timeout: 30_000 });
 });
 
 /** Una socia ya lista, en un estudio que exige plan y vende un bono: falta el plan, así que reservar no puede. */
@@ -124,7 +124,7 @@ test('CONTROL: sin `solo=1`, reservar sin plan lleva a «Ver bonos y membresías
   // Antes de abrir la clase (con ella abierta, la página esconde sus secciones): la banda está.
   await expect(page.locator('#bonos-membresias')).toHaveCount(1);
   await intentarReservarSinPlan(page, 'embed=1&tab=clases');
-  const aviso = page.getByRole('alert').or(page.locator('[class*=destructive]')).filter({ hasText: /Necesitas un plan o bono/ }).first();
+  const aviso = page.getByRole('alert').or(page.locator('[class*=destructive]')).filter({ hasText: /Necesitás un plan o bono/ }).first();
   await expect(aviso).toBeVisible({ timeout: 15_000 });
   await expect(aviso.getByRole('button', { name: 'Ver bonos y membresías' })).toBeVisible();
 });
@@ -132,7 +132,7 @@ test('CONTROL: sin `solo=1`, reservar sin plan lleva a «Ver bonos y membresías
 test('con `solo=1`, reservar sin plan NO manda a una banda que no está: «Comprar un bono» se abre en otra pestaña', async ({ page }) => {
   const { intentos } = await montarSociaSinPlan(page);
   await intentarReservarSinPlan(page, 'embed=1&tab=clases&solo=1');
-  const aviso = page.locator('[class*=destructive]').filter({ hasText: /Necesitas un plan o bono/ }).first();
+  const aviso = page.locator('[class*=destructive]').filter({ hasText: /Necesitás un plan o bono/ }).first();
   await expect(aviso).toBeVisible({ timeout: 15_000 });
   // Ni el botón que hace scroll a la nada…
   await expect(page.getByRole('button', { name: 'Ver bonos y membresías' })).toHaveCount(0);

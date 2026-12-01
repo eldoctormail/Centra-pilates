@@ -51,6 +51,6 @@ test('un nombre con fórmula, comillas o punto y coma no rompe ni ejecuta nada',
   assert.ok(f2.startsWith('"Ana; ""la de tarde""";'), f2);
 });
 
-test('nombre del fichero con el mes a dos cifras', () => {
+test('nombre del archivo con el mes a dos cifras', () => {
   assert.equal(nombreCsvJornadas(2026, 9), 'tiempo-trabajado-2026-09.csv');
 });

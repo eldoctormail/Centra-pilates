@@ -14,7 +14,7 @@ import { lineaDelPiloto, lineaEnSeguimiento } from './veredicto-copy.ts';
 // comentario que la cita es el primer paso para copiarla de vuelta).
 
 const RAIZ = join(import.meta.dirname, '..', '..');
-const PROHIBIDAS = [/bajo control/i, /nada necesita/i, /ninguna necesita/i, /Ya te ocupaste/i, /Vuelve en un rato/i];
+const PROHIBIDAS = [/bajo control/i, /nada necesita/i, /ninguna necesita/i, /Ya te ocupaste/i, /Volvé en un rato/i];
 
 for (const fichero of ['components/decision/veredicto-del-dia.tsx', 'lib/decision/veredicto-copy.ts']) {
   test(`${fichero} no vuelve a los textos de «todo bien»`, () => {
@@ -54,6 +54,6 @@ test('lineaDelPiloto: una FALLIDA se dice aparte, nunca sumada a las resueltas',
 
 test('lineaEnSeguimiento: cuánto y dónde, sin calificarlo', () => {
   assert.equal(lineaEnSeguimiento(0), null);
-  assert.equal(lineaEnSeguimiento(1), 'Tienes 1 sugerencia en seguimiento; la ves en el detalle.');
-  assert.equal(lineaEnSeguimiento(9), 'Tienes 9 sugerencias en seguimiento; las ves en el detalle.');
+  assert.equal(lineaEnSeguimiento(1), 'Tenés 1 sugerencia en seguimiento; la ves en el detalle.');
+  assert.equal(lineaEnSeguimiento(9), 'Tenés 9 sugerencias en seguimiento; las ves en el detalle.');
 });

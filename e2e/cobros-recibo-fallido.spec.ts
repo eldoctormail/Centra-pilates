@@ -156,12 +156,12 @@ test.describe('Recibo FALLIDO — recuperación manual desde Cobros', () => {
   test('si Stripe/el backend rechaza el cobro, se ve un error claro (nunca en silencio)', async ({ page }) => {
     const llamadas = await montar(page, {
       estado: 'FALLIDO', intentos: 3, cobrarOnlineStatus: 402,
-      cobrarOnlineBody: { error: 'No se pudo completar el cobro. Inténtalo de nuevo más tarde.', errorCode: 'FALLO_COBRO' },
+      cobrarOnlineBody: { error: 'No se pudo completar el cobro. Intentalo de nuevo más tarde.', errorCode: 'FALLO_COBRO' },
     });
     await btnOnline(page).click({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Cobrar 60,00 €', exact: true }).last().click();
 
-    await expect(page.getByText('No se pudo completar el cobro. Inténtalo de nuevo más tarde.')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText('No se pudo completar el cobro. Intentalo de nuevo más tarde.')).toBeVisible({ timeout: 10_000 });
     expect(llamadas.length).toBeGreaterThan(0);
     // El botón se reactiva: no queda "clavado" pensando para siempre.
     await expect(btnOnline(page)).toBeEnabled();

@@ -343,7 +343,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
     void onSave(modoClases === 'todas' ? { ...form, tiposClaseIds: [] } : form)
       .then(error => { if (error) setErrorGuardar(error); })
       // Una promesa rota no puede dejar el botón en «Guardando…» para siempre.
-      .catch(() => setErrorGuardar('No hemos podido hablar con el servidor. Inténtalo de nuevo.'))
+      .catch(() => setErrorGuardar('No hemos podido hablar con el servidor. Intentalo de nuevo.'))
       .finally(() => { enVuelo.current = false; setGuardando(false); });
   }
 
@@ -375,7 +375,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
           <div className="min-w-0">
             <h2 className="font-bold text-foreground truncate">{initial ? 'Editar tarifa' : 'Nueva tarifa'}</h2>
             <p className="text-[12px] text-muted-foreground">
-              {initial ? initial.nombre : 'Elige qué tipo es y rellena solo lo que haga falta.'}
+              {initial ? initial.nombre : 'Elegí qué tipo es y rellená solo lo que haga falta.'}
             </p>
           </div>
           <button onClick={intentarCerrar} aria-label="Cerrar"
@@ -431,8 +431,8 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                     className="flex items-start gap-1.5 rounded-xl border border-warning/40 bg-card px-3 py-2.5 text-[13px] text-foreground">
                     <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" aria-hidden />
                     <span>
-                      Ya tienes «{repetida.nombre}» ({conMoneda(fmt(repetida.precio))}{repetida.activo ? '' : ', sin poner a la venta'}).
-                      Si quieres cambiarla, edítala en vez de crear otra igual.
+                      Ya tenés «{repetida.nombre}» ({conMoneda(fmt(repetida.precio))}{repetida.activo ? '' : ', sin poner a la venta'}).
+                      Si querés cambiarla, editala en vez de crear otra igual.
                     </span>
                   </p>
                 )}
@@ -442,13 +442,13 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                     <p className="flex items-start gap-1.5 font-semibold">
                       <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" aria-hidden />
                       <span>
-                        Has puesto «{form.nombre.trim()}», pero esta tarifa es una {NOMBRE_TIPO_PLAN[form.tipo].toLowerCase()}.
+                        Pusiste «{form.nombre.trim()}», pero esta tarifa es una {NOMBRE_TIPO_PLAN[form.tipo].toLowerCase()}.
                       </span>
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground text-pretty">
                       {tipoSugerido === 'PUNTUAL'
-                        ? 'Una cuota se cobra sola al cliente cada periodo hasta que se da de baja. Si quieres un único pago, cámbiala.'
-                        : 'Un bono es un puñado de sesiones que se gastan al reservar y caduca. Si es lo que quieres, cámbiala; si no, ignora este aviso.'}
+                        ? 'Una cuota se cobra sola al cliente cada periodo hasta que se da de baja. Si querés un único pago, cambiala.'
+                        : 'Un bono es un puñado de sesiones que se gastan al reservar y caduca. Si es lo que querés, cambiala; si no, ignora este aviso.'}
                     </p>
                     <button type="button" onClick={() => cambiarTipo(tipoSugerido)}
                       className="mt-2 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold hover:bg-muted">
@@ -498,7 +498,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                     <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" aria-hidden />
                     <span>
                       ¿Seguro que son {conMoneda(fmt(precioANumero(form.precio)))}? Tu tarifa más cara de este tipo cuesta {conMoneda(fmt(precioRaro.maxOtras))}.
-                      Si es correcto, sigue; si es una errata, corrígela antes de ponerla a la venta.
+                      Si es correcto, sigue; si es una errata, corregila antes de ponerla a la venta.
                     </span>
                   </p>
                 )}
@@ -618,7 +618,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                     </div>
                     <p id={`${uid}-prueba-ayuda`} className="mt-1.5 pl-[52px] text-xs leading-relaxed text-muted-foreground">
                       {yaVendida
-                        ? 'Ya hay clientes con esta tarifa: no se puede cambiar. Crea otra si quieres una clase de prueba.'
+                        ? 'Ya hay clientes con esta tarifa: no se puede cambiar. Creá otra si querés una clase de prueba.'
                         : 'Solo para quien viene por primera vez, una vez, y siempre con una clase. No sale en tus planes: se ofrece en el widget «Clase de prueba».'}
                     </p>
                     {visible('esPrueba') && <p role="alert" className="mt-1 pl-[52px] text-xs text-destructive">{visible('esPrueba')}</p>}
@@ -666,7 +666,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                     no cambia el precio al pasar la fecha. */}
                 <Campo
                   id={`${uid}-oferta`} etiqueta="Oferta hasta"
-                  ayuda="Opcional. Marca el precio como oferta hasta esa fecha; al pasarla no cambia solo, lo cambias tú.">
+                  ayuda="Opcional. Marcá el precio como oferta hasta esa fecha; al pasarla no cambia solo, lo cambiás vos.">
                   {p => (
                     <input {...p} value={form.ofertaHasta} onChange={e => set('ofertaHasta', e.target.value)}
                       type="date" className={cn(cajaCls(), 'max-w-[240px]')} />
@@ -682,7 +682,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                       pequeña. Ahora la decisión se toma arriba y explícita. */}
                   <div role="radiogroup" aria-label="Clases incluidas" className="grid gap-2 sm:grid-cols-2">
                     {([['todas', 'Todas las clases', 'Sirve para cualquier clase de tu horario.'],
-                       ['algunas', 'Solo algunas clases', 'Tú eliges en cuáles se puede usar.']] as const).map(([v, t, d]) => (
+                       ['algunas', 'Solo algunas clases', 'Vos elegís en cuáles se puede usar.']] as const).map(([v, t, d]) => (
                       <button
                         key={v} type="button" role="radio" aria-checked={modoClases === v}
                         onClick={() => { setModoClases(v); if (v === 'todas') set('tiposClaseIds', []); }}
@@ -743,7 +743,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                   )}
                   {modoClases === 'algunas' && form.tiposClaseIds.length === 0 && (
                     <p role="status" className="text-[12px] text-muted-foreground">
-                      No has marcado ninguna todavía, así que de momento sirve para todas.
+                      No marcaste ninguna todavía, así que de momento sirve para todas.
                     </p>
                   )}
                 </Seccion>
@@ -814,7 +814,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
     <ConfirmDialog
       open={confirmandoCierre} onOpenChange={setConfirmandoCierre}
       titulo="¿Descartar los cambios?"
-      descripcion="Lo que has escrito se perderá."
+      descripcion="Lo que escribiste se perderá."
       textoConfirmar="Descartar" textoCancelar="Seguir editando" destructivo
       onConfirm={onClose} />
     </>
@@ -889,7 +889,7 @@ function PosModal({ initial, onSave, onClose, onDelete, onMoverStock }: {
       const error = await onSave(form, foto);
       if (error) setErrorGuardar(error);
     } catch {
-      setErrorGuardar('No hemos podido hablar con el servidor. Inténtalo de nuevo.');
+      setErrorGuardar('No hemos podido hablar con el servidor. Intentalo de nuevo.');
     } finally {
       enVuelo.current = false;
       setGuardando(false);
@@ -911,7 +911,7 @@ function PosModal({ initial, onSave, onClose, onDelete, onMoverStock }: {
 
   function elegirFoto(file: File | undefined) {
     if (!file) return;
-    if (!FOTO_TIPOS.includes(file.type)) { setFotoError('Formato no admitido. Usa PNG, JPG o WEBP.'); return; }
+    if (!FOTO_TIPOS.includes(file.type)) { setFotoError('Formato no admitido. Usá PNG, JPG o WEBP.'); return; }
     if (file.size > FOTO_MAX_BYTES) { setFotoError('La foto no puede superar 5 MB.'); return; }
     setFotoError(null);
     setPreviewLocal(prev => { if (prev) URL.revokeObjectURL(prev); return URL.createObjectURL(file); });
@@ -1040,8 +1040,8 @@ function PosModal({ initial, onSave, onClose, onDelete, onMoverStock }: {
           <p className="-mt-2 text-[11.5px] text-muted-foreground">
             {!initial
               ? (controlaStock
-                  ? 'Es el saldo de apertura. A partir de ahí, cada movimiento queda apuntado.'
-                  : 'Vacío = sin control de existencias. Pon 0 solo si quieres marcarlo como agotado.')
+                  ? 'Es el saldo de apertura. A partir de ahí, cada movimiento queda anotado.'
+                  : 'Vacío = sin control de existencias. Pon 0 solo si querés marcarlo como agotado.')
               : (controlaStock
                   ? 'La caja descuenta cada venta y no deja vender por debajo de 0.'
                   : 'Este artículo no lleva control de existencias.')}
@@ -1076,7 +1076,7 @@ function PosModal({ initial, onSave, onClose, onDelete, onMoverStock }: {
             </div>
           </div>
           <p className="-mt-2 text-[11.5px] text-muted-foreground">
-            El precio es CON IVA incluido. Deja el IVA vacío para usar el del estudio.
+            El precio es CON IVA incluido. Dejá el IVA vacío para usar el del estudio.
             El código de barras se puede escanear en la caja desde el buscador.
           </p>
 
@@ -1397,7 +1397,7 @@ export default function Productos() {
                 />
               ))}
               {mueveDinero && (
-                <TarjetaAnadir texto={`Añadir ${TIPO_TABS.find(t => t.v === tipoTab)?.singular ?? 'tarifa'}`} onClick={() => setPlanModal('new')} />
+                <TarjetaAnadir texto={`Agregar ${TIPO_TABS.find(t => t.v === tipoTab)?.singular ?? 'tarifa'}`} onClick={() => setPlanModal('new')} />
               )}
             </div>
           )}
@@ -1439,12 +1439,12 @@ export default function Productos() {
             <EmptyState
               icono={Package}
               escena="productos"
-              titulo={`Aún no tienes ${TIPO_TABS.find(t => t.v === tipoTab)?.label.toLowerCase()}`}
+              titulo={`Aún no tenés ${TIPO_TABS.find(t => t.v === tipoTab)?.label.toLowerCase()}`}
               descripcion={mueveDinero
-                ? 'Crea uno nuevo o cambia de pestaña para ver otro tipo.'
-                : 'Cambia de pestaña para ver otro tipo. Crearlos es cosa de la propietaria o de recepción.'}
+                ? 'Creá uno nuevo o cambiá de pestaña para ver otro tipo.'
+                : 'Cambiá de pestaña para ver otro tipo. Crearlos es cosa de la propietaria o de recepción.'}
               cta={mueveDinero
-                ? { label: `Añadir ${TIPO_TABS.find(t => t.v === tipoTab)?.singular ?? 'plan'}`, onClick: () => setPlanModal('new') }
+                ? { label: `Agregar ${TIPO_TABS.find(t => t.v === tipoTab)?.singular ?? 'plan'}`, onClick: () => setPlanModal('new') }
                 : undefined}
             />
             </div>
@@ -1562,7 +1562,7 @@ export default function Productos() {
                   // NO existen. Con un «Inactivo» pequeño y gris nadie lo notaba.
                   <div data-testid="plan-sin-vender" className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted px-3 py-2">
                     <span className="text-xs font-medium text-foreground">
-                      {plan.precio > 0 ? 'No está a la venta: no sale en la Caja ni en la web' : 'Borrador: ponle precio y ponla a la venta'}
+                      {plan.precio > 0 ? 'No está a la venta: no sale en la Caja ni en la web' : 'Borrador: ponele precio y ponela a la venta'}
                     </span>
                     {mueveDinero && plan.precio > 0 && (
                       <button
@@ -1585,7 +1585,7 @@ export default function Productos() {
           <button onClick={() => setPlanModal('new')}
             className="bg-card rounded-2xl border-2 border-dashed border-border p-5 flex flex-col items-center justify-center gap-2 text-muted-foreground hover:border-brand hover:text-brand-medio transition-colors min-h-[160px]">
             <Plus size={20} />
-            <span className="text-sm font-semibold">Añadir</span>
+            <span className="text-sm font-semibold">Agregar</span>
           </button>
           )}
           </div>
@@ -1603,14 +1603,14 @@ export default function Productos() {
           imagen="paquetes"
           tono="magenta"
           Icono={ShoppingBag}
-          titulo="Vende algo más que clases"
-          texto="Lo que añadas aquí se cobra en la Caja, junto con los bonos y las clases sueltas, y queda apuntado con lo demás."
+          titulo="Vendé algo más que clases"
+          texto="Lo que agregues acá se cobra en la Caja, junto con los bonos y las clases sueltas, y queda anotado con lo demás."
           ejemplos={[
             { accion: 'Agua o una bebida', cuando: 'para quien sale de clase' },
             { accion: 'Calcetines antideslizantes', cuando: 'que te piden en la sala' },
             { accion: 'Una toalla o una esterilla', cuando: 'con su precio y su categoría' },
           ]}
-          accion={{ label: 'Añadir mi primer producto', onClick: () => setPosModal('new'), Icono: Plus }}
+          accion={{ label: 'Agregar mi primer producto', onClick: () => setPosModal('new'), Icono: Plus }}
         />
       )}
       {tab === 'pos' && !(panelNuevo && dataLoaded && productosPOS.length === 0) && (
@@ -1618,7 +1618,7 @@ export default function Productos() {
           {productosPOS.length === 0 ? (
             <div className="px-5 py-12 text-center">
               <p className="text-sm font-semibold text-foreground">Aún no hay productos POS</p>
-              <p className="text-[13px] text-muted-foreground mt-1">Añade productos (agua, toallas, packs…) para venderlos en el terminal.</p>
+              <p className="text-[13px] text-muted-foreground mt-1">Agregá productos (agua, toallas, packs…) para venderlos en el terminal.</p>
             </div>
           ) : (
             <>
@@ -1704,7 +1704,7 @@ export default function Productos() {
             <button onClick={() => setPosModal('new')}
               className="flex items-center gap-2 text-sm font-semibold text-brand-medio hover:text-[#6E9E0A] transition-colors">
               <Plus size={14} />
-              Añadir producto
+              Agregar producto
             </button>
           </div>
         </div>

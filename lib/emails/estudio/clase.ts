@@ -96,8 +96,8 @@ export function correoReserva(p: PropsClase): string {
     ...base,
     preheader,
     titular: 'Tu lugar está reservado',
-    parrafos: [p.intro?.trim() || `Hola ${p.socioNombre}, ya tienes sitio en ${p.claseNombre}. Aquí tienes los detalles.`],
-    nota: 'Si al final no puedes venir, cancela tu lugar con antelación para que otra persona pueda aprovecharlo.',
+    parrafos: [p.intro?.trim() || `Hola ${p.socioNombre}, ya tenés sitio en ${p.claseNombre}. Acá tenés los detalles.`],
+    nota: 'Si al final no podés venir, cancela tu lugar con antelación para que otra persona pueda aprovecharlo.',
   });
 }
 
@@ -112,7 +112,7 @@ export function correoRecordatorio(p: PropsClase): string {
     preheader,
     titular: 'Te esperamos en clase',
     parrafos: [p.intro?.trim() || `Hola ${p.socioNombre}, un recordatorio de tu próxima clase.`],
-    nota: 'Si no puedes asistir, cancela tu lugar con antelación para que otra persona pueda aprovecharlo.',
+    nota: 'Si no podés asistir, cancela tu lugar con antelación para que otra persona pueda aprovecharlo.',
   });
 }
 
@@ -130,7 +130,7 @@ export function correoCancelacionClase(p: PropsClase & { bonoDevuelto?: boolean 
     titular: 'Tu clase se ha cancelado',
     parrafos: [
       p.intro?.trim() || `Hola ${p.socioNombre}, lamentamos avisarte de que esta clase se ha cancelado. No hace falta que te presentes.`,
-      p.bonoDevuelto ? 'Te hemos devuelto la sesión a tu bono: puedes reservar otra clase cuando quieras.' : null,
+      p.bonoDevuelto ? 'Te hemos devuelto la sesión a tu bono: podés reservar otra clase cuando quieras.' : null,
     ],
     // Fecha y hora tachadas: es lo que de un vistazo dice «esto ya no existe».
     detalle: { titulo: p.claseNombre, filas: filas(p).map(f => (f.label === 'Fecha' || f.label === 'Hora' ? { ...f, tachado: true } : f)) },
@@ -153,6 +153,6 @@ export function correoPlazaLiberada(p: PropsClase & { bonoConsumido?: boolean })
       // Nunca se le descuenta una sesión sin decírselo.
       p.bonoConsumido ? 'Se ha descontado una sesión de tu bono para confirmar este lugar.' : null,
     ],
-    nota: 'Si ya no puedes asistir, cancela tu lugar cuanto antes para dejárselo a otra persona.',
+    nota: 'Si ya no podés asistir, cancela tu lugar cuanto antes para dejárselo a otra persona.',
   });
 }

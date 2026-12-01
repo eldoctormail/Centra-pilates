@@ -18,7 +18,7 @@ test.describe.configure({ timeout: 60_000 });
 // en un diálogo con `className="max-w-md"`, el patrón de medio panel.
 const REGLA = {
   id: 'rule-1', studio_id: 'studio-test', nombre: 'Recuperar a quien deja de venir',
-  descripcion: 'Escribe al cliente que lleva 14 días sin reservar.', icono: 'user',
+  descripcion: 'Escribí al cliente que lleva 14 días sin reservar.', icono: 'user',
   trigger: 'AUSENCIA_DIAS', condicion: { dias: 14 }, pasos: [], activa: false,
   ejecutada_veces: 0, ultima_ejecucion: null, creada_en: '2026-09-01T09:00:00Z',
 };
@@ -79,7 +79,7 @@ test('en oscuro, un diálogo del panel es oscuro y cuelga de `.dark`', async ({ 
   await expect(dialogo).toBeHidden();
 });
 
-test('en el móvil, el diálogo deja margen a los dos lados aunque pida `max-w-md`', async ({ page }) => {
+test('en el celular, el diálogo deja margen a los dos lados aunque pida `max-w-md`', async ({ page }) => {
   await montar(page);
   await page.setViewportSize({ width: 390, height: 844 });
   const dialogo = await abrirConfirmacion(page);

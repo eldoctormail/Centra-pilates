@@ -85,13 +85,13 @@ const PLANTILLAS_META: {
   {
     tipo: 'recordatorio', label: 'Recordatorio de clase', cuando: 'Se envía 24 h antes; si reserva más tarde, poco después de reservar (si falta más de 1 h y cuarto). Apagarlo no apaga el aviso en su app.',
     asuntoDefault: 'Recordatorio — {clase}',
-    introDefault: 'Hola {nombre}, te esperamos en tu próxima clase. Aquí tienes los detalles.',
+    introDefault: 'Hola {nombre}, te esperamos en tu próxima clase. Acá tenés los detalles.',
     variables: [{ token: '{nombre}', que: 'el nombre del cliente' }, { token: '{clase}', que: 'el nombre de la clase' }],
     datosLabel: 'Fecha, hora, sala e instructora',
     botonLabel: 'Botón para abrir su app',
     pieDefault: '{estudio} · tu dirección',
     portadaDeFabrica: true,
-    avisoAlApagar: 'No le llegará el aviso previo por correo. El de su app (24 h y 1 h antes) y el de WhatsApp, si lo tienes, siguen saliendo.',
+    avisoAlApagar: 'No le llegará el aviso previo por correo. El de su app (24 h y 1 h antes) y el de WhatsApp, si lo tenés, siguen saliendo.',
   },
   {
     tipo: 'cancelacion', label: 'Clase cancelada', cuando: 'Se envía cuando el estudio cancela una clase.',
@@ -101,7 +101,7 @@ const PLANTILLAS_META: {
     datosLabel: 'Fecha, hora, sala e instructora',
     pieDefault: '{estudio} · tu dirección',
     portadaDeFabrica: false,
-    avisoAlApagar: 'No se enterará por correo de que has anulado su clase.',
+    avisoAlApagar: 'No se enterará por correo de que anulaste su clase.',
   },
   {
     tipo: 'promocion', label: 'Lugar liberado', cuando: 'Se envía al ascender a un cliente desde la lista de espera.',
@@ -122,7 +122,7 @@ const PLANTILLAS_META: {
     datosLabel: 'El concepto y el importe',
     pieDefault: '{estudio} · tu dirección',
     portadaDeFabrica: false,
-    avisoAlApagar: 'No sabrá que su cobro ha fallado: tendrás que avisarla tú.',
+    avisoAlApagar: 'No sabrá que su cobro ha fallado: tendrás que avisarla vos.',
   },
 ];
 
@@ -166,7 +166,7 @@ function borradorDe(p: PlantillaEmail | undefined): Borrador {
 // false, y enseñarlas como personalizadas sería mentir sobre lo que se envía.
 function resumen(b: Borrador, activa: boolean): { texto: string; tocado: boolean } {
   if (!activa) return { texto: 'Como viene de fábrica', tocado: false };
-  if (b.cuerpo.trim()) return { texto: 'Correo escrito por ti', tocado: true };
+  if (b.cuerpo.trim()) return { texto: 'Correo escrito por vos', tocado: true };
   const partes = [b.asunto.trim() && 'asunto', b.intro.trim() && 'apertura'].filter(Boolean);
   const marca = [b.colorCabecera, b.colorBoton, b.logoUrl, b.fuente, b.pie, b.portadaUrl, b.botonUrl].some(v => v.trim())
     || b.mostrarPortada !== null;
@@ -278,7 +278,7 @@ function BloquePortada({
           <p className="text-xs text-muted-foreground">
             {lleva
               ? 'Encabeza este correo. Vacía = la portada de tu app (Apariencia).'
-              : 'Este correo va sin foto. Enciéndela si quieres que la lleve.'}
+              : 'Este correo va sin foto. Encendela si querés que la lleve.'}
           </p>
         </div>
         <Toggle
@@ -532,7 +532,7 @@ function EditorPlantilla({
         {apagado && (
           <p className="rounded-xl border border-border bg-muted/60 p-3 text-[12px] text-foreground">
             <strong className="font-semibold">Ahora mismo este correo no se envía.</strong>{' '}
-            Puedes editarlo y se guarda igual, pero no le llegará a nadie hasta
+            Podés editarlo y se guarda igual, pero no le llegará a nadie hasta
             que lo vuelvas a encender en la lista.
           </p>
         )}
@@ -555,7 +555,7 @@ function EditorPlantilla({
             )}
           >
             <span className="block text-[13px] font-semibold text-foreground">Cambiar solo el saludo</span>
-            <span className="block text-xs text-muted-foreground">Con tu marca y tus colores; tú pones las palabras.</span>
+            <span className="block text-xs text-muted-foreground">Con tu marca y tus colores; vos ponés las palabras.</span>
           </button>
           <button
             type="button"
@@ -567,7 +567,7 @@ function EditorPlantilla({
             )}
           >
             <span className="block text-[13px] font-semibold text-foreground">Escribir el correo entero</span>
-            <span className="block text-xs text-muted-foreground">Tú decides qué va y en qué orden.</span>
+            <span className="block text-xs text-muted-foreground">Vos decidís qué va y en qué orden.</span>
           </button>
         </div>
 
@@ -592,7 +592,7 @@ function EditorPlantilla({
 
             <div className="rounded-xl border border-border p-3">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Añadir al correo
+                Agregar al correo
               </p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => escribirEnCuerpo('\n{datos}\n', '', '')}
@@ -614,7 +614,7 @@ function EditorPlantilla({
                 ))}
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
-                Se colocan donde tengas el cursor. Puedes quitarlos: si borras
+                Se colocan donde tengas el cursor. Podés quitarlos: si borrás
                 «{meta.datosLabel.toLowerCase()}», el correo sale sin esos datos.
               </p>
             </div>
@@ -629,7 +629,7 @@ function EditorPlantilla({
           </summary>
           <div className="space-y-4 border-t border-border p-4">
             <p className="text-xs text-muted-foreground">
-              Si no tocas nada se usan los de tu estudio. El color del texto del botón se
+              Si no tocás nada se usan los de tu estudio. El color del texto del botón se
               calcula solo para que se lea sobre el fondo que elijas.
             </p>
             <BloquePortada meta={meta} b={b} set={set} showToast={showToast} />
@@ -727,7 +727,7 @@ function EditorPlantilla({
         {errorGuardar && (
           <p role="alert" className="w-full text-sm font-medium text-destructive text-pretty">
             {/^no se ha guardado/i.test(errorGuardar.trim()) ? '' : 'No se ha guardado: '}
-            {errorGuardar.trim().replace(/[.\s]+$/, '')}. Tus cambios siguen aquí.
+            {errorGuardar.trim().replace(/[.\s]+$/, '')}. Tus cambios siguen acá.
           </p>
         )}
         <button
@@ -799,8 +799,8 @@ export function TabPlantillasEmail({ showToast }: { showToast: MostrarToast }) {
   return (
     <div className="max-w-2xl space-y-4">
       <p className="text-[12px] text-muted-foreground">
-        Puedes cambiarles el saludo o escribirlos enteros, y los vas viendo mientras los
-        editas. Los de recibo y factura no se tocan ni se apagan por su contenido fiscal.
+        Podés cambiarles el saludo o escribirlos enteros, y los vas viendo mientras los
+        editás. Los de recibo y factura no se tocan ni se apagan por su contenido fiscal.
       </p>
 
       <div className={cn(cardCls, 'divide-y divide-border')}>

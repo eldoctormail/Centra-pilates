@@ -69,7 +69,7 @@ export default function DatosInstructoraPage() {
   const guardar = async () => {
     // Sin la ficha cargada, el formulario está vacío: guardar borraría lo que tiene.
     if (!ficha || guardando) return;
-    if (!f.nombre.trim()) { setError({ campo: 'nombre', texto: 'Escribe tu nombre.' }); return; }
+    if (!f.nombre.trim()) { setError({ campo: 'nombre', texto: 'Escribí tu nombre.' }); return; }
     // El estado de carga ANTES del await: que no se pueda pulsar dos veces.
     setGuardando(true);
     setError(null);
@@ -95,7 +95,7 @@ export default function DatosInstructoraPage() {
       <div className="px stack" style={{ ['--gap' as string]: 'var(--s-3)', marginTop: 14, paddingBottom: 24, maxWidth: 520 }}>
         {estado === 'loading' && <ListSkeleton n={3} h={56} />}
         {estado === 'error' && <ErrorState cuerpo="No hemos podido cargar tus datos." onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Para ver y cambiar tus datos necesitas conexión." />}
+        {estado === 'offline' && <OfflineState cuerpo="Para ver y cambiar tus datos necesitás conexión." />}
 
         {ficha && (
           <>
@@ -145,7 +145,7 @@ export default function DatosInstructoraPage() {
 
             <Input
               label="Correo" type="email" value={ficha.email ?? ''} disabled style={SIN_ZOOM}
-              hint="Es el correo con el que entras en la app."
+              hint="Es el correo con el que entrás en la app."
             />
 
             {error?.campo === 'general' && (

@@ -18,10 +18,10 @@ export async function enviarPruebaPush(evento: string, t: TextoAviso): Promise<R
       body: JSON.stringify({ evento, title: t.title, body: t.body }),
     });
     const cuerpo = (await res.json().catch(() => ({}))) as { dispositivos?: number; error?: string };
-    if (!res.ok) return { ok: false, error: cuerpo.error ?? 'No se ha podido enviar la prueba. Inténtalo de nuevo.' };
+    if (!res.ok) return { ok: false, error: cuerpo.error ?? 'No se ha podido enviar la prueba. Intentalo de nuevo.' };
     return { ok: true, dispositivos: cuerpo.dispositivos ?? 1 };
   } catch {
-    return { ok: false, error: 'No se ha podido enviar la prueba. Revisa tu conexión.' };
+    return { ok: false, error: 'No se ha podido enviar la prueba. Revisá tu conexión.' };
   }
 }
 
@@ -48,13 +48,13 @@ export async function dbGuardarTextoAviso(studioId: string, evento: string, t: T
     title_tpl: t.title.trim(), body_tpl: t.body.trim(), updated_at: new Date().toISOString(),
   }, { onConflict: 'id' }).select('id');
   // Sin filas y sin error = la RLS no casó (no es la propietaria de este estudio).
-  if (error || !data?.length) return { ok: false, error: 'No se ha podido guardar el texto. Inténtalo de nuevo.' };
+  if (error || !data?.length) return { ok: false, error: 'No se ha podido guardar el texto. Intentalo de nuevo.' };
   return { ok: true };
 }
 
 export async function dbRestaurarTextoAviso(studioId: string, evento: string): Promise<ResultadoTexto> {
   const { error } = await supabase.from('notification_template').delete().eq('id', idDe(studioId, evento));
-  if (error) return { ok: false, error: 'No se ha podido volver al texto original. Inténtalo de nuevo.' };
+  if (error) return { ok: false, error: 'No se ha podido volver al texto original. Intentalo de nuevo.' };
   return { ok: true };
 }
 
@@ -68,6 +68,6 @@ export async function dbListPushApagados(studioId: string): Promise<string[]> {
 
 export async function dbGuardarPushApagados(studioId: string, apagados: string[]): Promise<ResultadoTexto> {
   const { data, error } = await supabase.from('studios').update({ avisos_push_apagados: apagados }).eq('id', studioId).select('id');
-  if (error || !data?.length) return { ok: false, error: 'No se ha podido guardar el cambio. Inténtalo de nuevo.' };
+  if (error || !data?.length) return { ok: false, error: 'No se ha podido guardar el cambio. Intentalo de nuevo.' };
   return { ok: true };
 }

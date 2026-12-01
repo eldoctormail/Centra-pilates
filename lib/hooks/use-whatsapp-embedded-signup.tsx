@@ -113,7 +113,7 @@ export function useWhatsappEmbeddedSignup() {
       // `init()` se llame, así que su sola presencia no garantiza que
       // `FB.login` vaya a funcionar.
       if (!sdkListo.current || !window.FB) {
-        resolve({ ok: false, error: 'Meta todavía se está cargando. Vuelve a intentarlo en unos segundos.' });
+        resolve({ ok: false, error: 'Meta todavía se está cargando. Volvé a intentarlo en unos segundos.' });
         return;
       }
 
@@ -153,7 +153,7 @@ export function useWhatsappEmbeddedSignup() {
             }
             if (!datos.wabaId || !datos.phoneNumberId) {
               setConectando(false);
-              resolve({ ok: false, error: 'No hemos podido conectar tu WhatsApp. Vuelve a intentarlo.' });
+              resolve({ ok: false, error: 'No hemos podido conectar tu WhatsApp. Volvé a intentarlo.' });
               return;
             }
             try {
@@ -167,13 +167,13 @@ export function useWhatsappEmbeddedSignup() {
                 | { ok: false; error: string }
                 | null;
               if (!res.ok || !data || !data.ok) {
-                const error = data && !data.ok ? data.error : 'No hemos podido conectar tu WhatsApp. Vuelve a intentarlo.';
+                const error = data && !data.ok ? data.error : 'No hemos podido conectar tu WhatsApp. Volvé a intentarlo.';
                 resolve({ ok: false, error });
                 return;
               }
               resolve({ ok: true, verifiedName: data.verifiedName, displayPhoneNumber: data.displayPhoneNumber });
             } catch {
-              resolve({ ok: false, error: 'No hemos podido conectar tu WhatsApp. Vuelve a intentarlo.' });
+              resolve({ ok: false, error: 'No hemos podido conectar tu WhatsApp. Volvé a intentarlo.' });
             } finally {
               setConectando(false);
             }

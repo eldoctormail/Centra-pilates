@@ -34,7 +34,7 @@ test.describe('Student PWA · el andamiaje hace lo que dice', () => {
     await page.goto(`${base}/mensajes`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(3000);
     const texto = await page.locator('body').innerText();
-    expect(texto, 'se sembraron 2 conversaciones y sale el estado vacío').not.toContain('Aún no tienes conversaciones');
+    expect(texto, 'se sembraron 2 conversaciones y sale el estado vacío').not.toContain('Aún no tenés conversaciones');
     expect([...new Set(and.sinMockear())]).toEqual([]);
   });
 

@@ -392,7 +392,7 @@ export default function PerfilNetworkPage({ params }: { params: Promise<{ perfil
           <textarea
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground min-h-24 resize-y outline-none focus:border-brand"
             value={mensaje} onChange={e => setMensaje(e.target.value)}
-            placeholder="Cuéntale por qué la contactas y qué estás buscando."
+            placeholder="Contale por qué la contactas y qué estás buscando."
           />
           {error && <p className="text-[11px] text-destructive">{error}</p>}
           <div className="flex items-center gap-2">
@@ -442,7 +442,7 @@ export default function PerfilNetworkPage({ params }: { params: Promise<{ perfil
         <div className="rounded-2xl border border-border bg-card p-5">
           {yaResenado ? (
             <p className="text-[12.5px] text-muted-foreground flex items-center gap-1.5">
-              <Check size={14} className="text-success" /> Ya has dejado una reseña sobre {perfil.nombre.split(' ')[0]}.
+              <Check size={14} className="text-success" /> Ya dejaste una reseña sobre {perfil.nombre.split(' ')[0]}.
             </p>
           ) : faltaClaseCompletada ? (
             // Aceptó el contacto, pero todavía no ha impartido ninguna clase
@@ -455,7 +455,7 @@ export default function PerfilNetworkPage({ params }: { params: Promise<{ perfil
             <>
               <h3 className="text-[13px] font-semibold text-foreground mb-1">¿Cómo fue tu experiencia?</h3>
               <p className="text-[12px] text-muted-foreground mb-3">
-                Ya ha impartido clases contigo — tu reseña ayuda a otros estudios.
+                Ya ha impartido clases con vos — tu reseña ayuda a otros estudios.
               </p>
               <button
                 onClick={() => setModalResenaAbierto(true)}
@@ -494,7 +494,7 @@ export default function PerfilNetworkPage({ params }: { params: Promise<{ perfil
           <textarea
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground min-h-24 resize-y outline-none focus:border-brand"
             value={comentarioResena} onChange={e => setComentarioResena(e.target.value)}
-            placeholder="Cuéntanos cómo fue trabajar con ella (opcional)."
+            placeholder="Contanos cómo fue trabajar con ella (opcional)."
           />
           <p className="text-[11px] text-muted-foreground">
             Se publica tras una revisión rápida del equipo de Centra.
@@ -555,7 +555,7 @@ export default function PerfilNetworkPage({ params }: { params: Promise<{ perfil
           <textarea
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground min-h-20 resize-y outline-none focus:border-brand"
             value={detalleReporte} onChange={e => setDetalleReporte(e.target.value)}
-            placeholder="Cuéntanos qué has visto (opcional)."
+            placeholder="Contanos qué viste (opcional)."
           />
           {errorReporte && <p className="text-[11px] text-destructive">{errorReporte}</p>}
           <div className="flex items-center gap-2">

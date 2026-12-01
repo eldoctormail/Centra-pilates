@@ -12,7 +12,7 @@ export function cuerpoNudgeCandidata(params: {
   nombre: string; claseNombre: string; cuando: string; url: string;
 }): string {
   const { nombre, claseNombre, cuando, url } = params;
-  return `Hola ${primerNombre(nombre)}, ¿puedes cubrir ${claseNombre} (${cuando})? Responde en un toque: ${url}`;
+  return `Hola ${primerNombre(nombre)}, ¿podés cubrir ${claseNombre} (${cuando})? Responde en un toque: ${url}`;
 }
 
 /**
@@ -45,8 +45,8 @@ export type TipoAlertaPropietaria = 'agotada' | 'sin_respuesta' | 'baja' | 'sin_
 export function lineaNetworkAgotada(n: number | null | undefined): string | null {
   if (typeof n !== 'number' || !Number.isFinite(n) || n <= 0) return null;
   return n === 1
-    ? 'Hay 1 profesional de Centra Network que podría cubrirla: la tienes en Sustituciones.'
-    : `Hay ${n} profesionales de Centra Network que podrían cubrirla: las tienes en Sustituciones.`;
+    ? 'Hay 1 profesional de Centra Network que podría cubrirla: la tenés en Sustituciones.'
+    : `Hay ${n} profesionales de Centra Network que podrían cubrirla: las tenés en Sustituciones.`;
 }
 
 // El cuerpo de texto de la alerta a la propietaria (`cuerpoAlertaPropietaria`)

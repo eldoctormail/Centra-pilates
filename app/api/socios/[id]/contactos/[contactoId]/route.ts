@@ -17,7 +17,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para borrar contactos con clientes.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para borrar contactos con clientes.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'socios-contactos', { max: 60, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
@@ -31,12 +31,12 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
       .eq('id', contactoId).eq('studio_id', sesion.studioId).eq('socio_id', socioId).eq('tipo', 'contacto');
     if (sesion.rol !== 'PROPIETARIO') q = q.eq('creado_por', sesion.userId);
     const { data, error } = await q.select('id');
-    if (error) return errorInterno('socios:contactos:borrar', error, 'No se ha podido borrar el contacto. Vuelve a intentarlo.');
+    if (error) return errorInterno('socios:contactos:borrar', error, 'No se ha podido borrar el contacto. Volvé a intentarlo.');
     if (!data || data.length === 0) {
-      return NextResponse.json({ error: 'Este contacto no existe o lo apuntó otra persona: solo lo puede borrar ella o la propietaria.' }, { status: 404 });
+      return NextResponse.json({ error: 'Este contacto no existe o lo anotó otra persona: solo lo puede borrar ella o la propietaria.' }, { status: 404 });
     }
     return NextResponse.json({ ok: true });
   } catch (e) {
-    return errorInterno('socios:contactos:borrar', e, 'No se ha podido borrar el contacto. Vuelve a intentarlo.');
+    return errorInterno('socios:contactos:borrar', e, 'No se ha podido borrar el contacto. Volvé a intentarlo.');
   }
 }

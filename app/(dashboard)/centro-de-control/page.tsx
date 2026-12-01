@@ -478,7 +478,7 @@ export default function CentroDeControlPage() {
           sistema", a diferencia de Riesgos (alerta transversal) y Actividad
           (historial), que se quedan como secciones propias. */}
       <div className="flex flex-col gap-4">
-        <TituloBloque nuevo={panelNuevo} tono="azul" Icono={Zap} sub="Lo que dejas que haga solo y lo que ha encontrado cada especialista">Cómo trabajo para ti</TituloBloque>
+        <TituloBloque nuevo={panelNuevo} tono="azul" Icono={Zap} sub="Lo que dejás que haga solo y lo que ha encontrado cada especialista">Cómo trabajo para vos</TituloBloque>
         <PilotoAutomatico autonomia={autonomia} />
         {!modoAprendizaje && data.resumen!.mientrasDormias.length > 0 && (
           <div className="flex flex-col gap-2 pl-1">

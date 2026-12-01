@@ -88,7 +88,7 @@ test.describe('Tarjeta regalo · compra pública', () => {
     await expect(page.getByLabel('Para (nombre)')).toBeVisible({ timeout: 60_000 });
     await rellenar(page);
     await page.getByRole('button', { name: /Pagar/ }).click();
-    await expect(page.getByRole('alert').filter({ hasText: /Revisa tu conexión/ })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: /Revisá tu conexión/ })).toBeVisible();
     expect(intentos).toBe(1);
     await expect(page.getByRole('button', { name: /Pagar/ })).toBeEnabled();
   });

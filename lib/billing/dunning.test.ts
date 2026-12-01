@@ -111,7 +111,7 @@ test('el reintento está vencido para el barrido de su día y no para el del dí
       // la hora del reintento y cualquier desfase de reloj se lo saltaría.
       assert.ok(Date.parse(barridoDe(objetivo)) - Date.parse(proximoReintento) >= 3_600_000,
         `${proximoReintento} no está vencido con margen a las ${barridoDe(objetivo)}: el barrido de su día no lo vería y se iría al siguiente`);
-      assert.ok(proximoReintento > barridoDe(sumarDiasISO(objetivo, -1).slice(0, 10)), 'el barrido del día anterior no lo puede coger');
+      assert.ok(proximoReintento > barridoDe(sumarDiasISO(objetivo, -1).slice(0, 10)), 'el barrido del día anterior no lo puede tomar');
     }
   }
 });

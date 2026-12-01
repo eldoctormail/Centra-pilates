@@ -95,29 +95,29 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: '¿Puedo traer mis alumnas desde Excel u otro programa?',
-    a: 'Sí. El importador lee los archivos CSV o Excel que exportas de cualquier programa: alumnas, bonos, reservas y clases. Te enseña un acta con los números para comprobar que todo cuadra y, si algo no te convence, lo deshaces con un botón. Las tarjetas guardadas no se pueden pasar de una plataforma a otra.',
+    a: 'Sí. El importador lee los archivos CSV o Excel que exportás de cualquier programa: alumnas, bonos, reservas y clases. Te enseña un acta con los números para comprobar que todo cuadra y, si algo no te convence, lo deshacés con un botón. Las tarjetas guardadas no se pueden pasar de una plataforma a otra.',
   },
   {
     q: '¿Cuánto cuesta Centra?',
-    get a() { return `Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas al mes, con todas las funcionalidades menos varias sedes; si pasas de ahí, cuesta ${precio(precioFoundingPago())} al mes con IVA, sin tope, y con ese plan ${complementosDePago()} se contratan aparte. El plan ${PLANS[1].name} cuesta ${precio(PLAN_INFO.ESTUDIO.precioMes)}, y ${PLANS[2].name}, para varias sedes, ${precio(PLAN_INFO.CADENA.precioMes)}. Pagas mes a mes y Centra no se queda comisión de lo que cobras a tus alumnas.`; },
+    get a() { return `Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas al mes, con todas las funcionalidades menos varias sedes; si pasás de ahí, cuesta ${precio(precioFoundingPago())} al mes con IVA, sin tope, y con ese plan ${complementosDePago()} se contratan aparte. El plan ${PLANS[1].name} cuesta ${precio(PLAN_INFO.ESTUDIO.precioMes)}, y ${PLANS[2].name}, para varias sedes, ${precio(PLAN_INFO.CADENA.precioMes)}. Pagás mes a mes y Centra no se queda comisión de lo que cobrás a tus alumnas.`; },
   },
   {
     q: '¿Hay permanencia?',
-    a: 'Ninguna. Pagas mes a mes y te vas cuando quieras. Tus datos son tuyos: exportas alumnas, reservas, suscripciones, recibos y pagos cuando lo necesites.',
+    a: 'Ninguna. Pagás mes a mes y te vas cuando quieras. Tus datos son tuyos: exportás alumnas, reservas, suscripciones, recibos y pagos cuando lo necesites.',
   },
   {
     q: '¿Sirve también para estudios de yoga?',
-    a: 'Sí. Las clases, las salas, las reservas con lista de espera, los bonos, las cuotas y los cobros funcionan igual para yoga, para Pilates o para un centro que combine las dos disciplinas: tú das nombre a cada tipo de clase. Lo que es propio del Pilates reformer, como el mapa para elegir máquina, es opcional y no hace falta en una sala de yoga.',
+    a: 'Sí. Las clases, las salas, las reservas con lista de espera, los bonos, las cuotas y los cobros funcionan igual para yoga, para Pilates o para un centro que combine las dos disciplinas: vos das nombre a cada tipo de clase. Lo que es propio del Pilates reformer, como el mapa para elegir máquina, es opcional y no hace falta en una sala de yoga.',
   },
   {
     q: '¿Mis alumnas tienen una app?',
-    a: 'Sí: una app con el nombre, el logo y los colores de tu estudio. Se añade a la pantalla de inicio del móvil, y desde ella reservan, cancelan, ven su bono y pagan sus recibos; reciben los avisos en el móvil y por email. Si prefieren no instalar nada, también pueden reservar desde tu página de reservas.',
+    a: 'Sí: una app con el nombre, el logo y los colores de tu estudio. Se agrega a la pantalla de inicio del celular, y desde ella reservan, cancelan, ven su bono y pagan sus recibos; reciben los avisos en el celular y por email. Si prefieren no instalar nada, también pueden reservar desde tu página de reservas.',
   },
   {
     q: '¿Cómo cobro a mis alumnas?',
     a: ES
-      ? 'Con tarjeta a través de tu cuenta de Stripe, y Bizum para pagos sueltos. Con la tarjeta guardada, las cuotas se cobran solas y, si un cobro falla, se reintenta automáticamente. Si cobras por domiciliación, Centra te prepara la remesa SEPA para que la presentes en tu banco. También puedes apuntar pagos en efectivo o por transferencia; cada cobro genera su recibo y, salvo el efectivo, su factura.'
-      : 'Online, con tu cuenta de Mercado Pago: la alumna compra su bono o paga su cuota desde la app y el dinero va a tu cuenta. En el mostrador apuntas efectivo, posnet, transferencia o QR. Cada cobro genera su recibo, y desde él puedes emitir la factura electrónica de ARCA.',
+      ? 'Con tarjeta a través de tu cuenta de Stripe, y Bizum para pagos sueltos. Con la tarjeta guardada, las cuotas se cobran solas y, si un cobro falla, se reintenta automáticamente. Si cobrás por domiciliación, Centra te prepara la remesa SEPA para que la presentes en tu banco. También podés anotar pagos en efectivo o por transferencia; cada cobro genera su recibo y, salvo el efectivo, su factura.'
+      : 'Online, con tu cuenta de Mercado Pago: la alumna compra su bono o paga su cuota desde la app y el dinero va a tu cuenta. En el mostrador anotás efectivo, posnet, transferencia o QR. Cada cobro genera su recibo, y desde él podés emitir la factura electrónica de ARCA.',
   },
   {
     q: '¿Sirve para varios centros o sedes?',
@@ -130,7 +130,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
       : 'Los proveedores que tratan datos están listados, con su ubicación, en la política de privacidad. Centra está diseñado con la Ley 25.326 de Protección de los Datos Personales en mente.'),
   },
   {
-    q: '¿Qué es «Pregúntale a Centra»?',
-    a: 'Es el asistente de Centra: le preguntas por tu estudio —quién lleva semanas sin venir, qué clases tienen huecos— y responde con tus datos. También prepara clases, salas, eventos y citas, pero no crea nada hasta que tú lo confirmas; no cobra, no borra, no edita y no escribe a tus alumnas. Lo usan la propietaria y la gerencia, y viene en todos los planes con un límite de consultas al mes.',
+    q: '¿Qué es «Preguntale a Centra»?',
+    a: 'Es el asistente de Centra: le preguntás por tu estudio —quién lleva semanas sin venir, qué clases tienen huecos— y responde con tus datos. También prepara clases, salas, eventos y citas, pero no crea nada hasta que vos lo confirmás; no cobra, no borra, no edita y no escribe a tus alumnas. Lo usan la propietaria y la gerencia, y viene en todos los planes con un límite de consultas al mes.',
   },
 ];

@@ -26,7 +26,7 @@ export default function MensajesNetworkPage() {
       />
 
       <ListaHilosMensajes
-        vacioTexto="Todavía no tienes ninguna conversación. Contacta a una profesional desde el buscador."
+        vacioTexto="Todavía no tenés ninguna conversación. Contactá a una profesional desde el buscador."
         abrirSolicitudId={hiloDesdeQuery}
       />
     </div>

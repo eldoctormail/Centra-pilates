@@ -15,7 +15,7 @@ function base(...respuestas: Error[]) {
 
 const CORTE = { message: 'TypeError: fetch failed' };
 
-test('si va bien, escribe una sola vez', async () => {
+test('si va bien, escribí una sola vez', async () => {
   const b = base(null);
   assert.equal(await escribirRegistro(b.escribir, 0), null);
   assert.equal(b.llamadas, 1);

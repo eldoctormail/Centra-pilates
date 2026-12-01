@@ -18,7 +18,7 @@ export default function Cookies() {
   return (
     <>
       <h1>Política de cookies</h1>
-      <p className="lead">Qué cookies y tecnologías similares utiliza {LEGAL.dominio} y cómo puedes gestionarlas.</p>
+      <p className="lead">Qué cookies y tecnologías similares utiliza {LEGAL.dominio} y cómo podés gestionarlas.</p>
 
       <h2>1. Qué son las cookies</h2>
       <p>
@@ -70,13 +70,13 @@ export default function Cookies() {
           <tr>
             <td>De terceros — publicidad (Meta)</td>
             <td>
-              Si aceptas, el píxel de Meta Platforms Ireland mide qué anuncios de Centra en Facebook e Instagram
-              traen visitas y altas de estudios. Guarda las cookies <code>_fbp</code> y <code>_fbc</code> y envía
-              a Meta la página visitada y el hecho de que has completado el alta, sin tu correo ni los datos de
+              Si aceptás, el píxel de Meta Platforms Ireland mide qué anuncios de Centra en Facebook e Instagram
+              traen visitas y altas de estudios. Guardá las cookies <code>_fbp</code> y <code>_fbc</code> y envía
+              a Meta la página visitada y el hecho de que completaste el alta, sin tu correo ni los datos de
               tu estudio. Solo se carga en la web comercial y en el alta, nunca dentro de la aplicación, ni en la
               app de alumnas, ni en las páginas de reservas de los estudios.
             </td>
-            <td>Sí. No se carga hasta que aceptas, y puedes retirarlo abajo cuando quieras</td>
+            <td>Sí. No se carga hasta que aceptás, y podés retirarlo abajo cuando quieras</td>
           </tr>
           <tr>
             <td>De terceros — diagnóstico</td>
@@ -86,15 +86,15 @@ export default function Cookies() {
         </tbody>
       </table>
       <p>
-        <strong>La única cookie de publicidad es la de Meta, y solo si la aceptas.</strong> No hacemos perfilado
-        con fines comerciales de terceros. Si aceptas, la cookie dura hasta 90 días. Si la rechazas, no se carga
+        <strong>La única cookie de publicidad es la de Meta, y solo si la aceptás.</strong> No hacemos perfilado
+        con fines comerciales de terceros. Si aceptás, la cookie dura hasta 90 días. Si la rechazás, no se carga
         nada y te volvemos a preguntar pasados seis meses; sin decidir, tampoco se carga nada.
       </p>
       <PreferenciasPublicidad />
 
       <h2>3. Cómo gestionarlas</h2>
       <p>
-        Puedes permitir, bloquear o eliminar las cookies configurando tu navegador. Ten en cuenta que
+        Podés permitir, bloquear o eliminar las cookies configurando tu navegador. Tené en cuenta que
         deshabilitar las cookies y el almacenamiento técnicos puede impedir el inicio de sesión y el
         funcionamiento correcto de la plataforma. Enlaces de ayuda de los navegadores más comunes:
       </p>
@@ -108,7 +108,7 @@ export default function Cookies() {
       <h2>4. Más información</h2>
       <p>
         El tratamiento de los datos que puedan recabar estas tecnologías se rige por nuestra{' '}
-        <a href="/privacidad">Política de Privacidad</a>. Para cualquier duda, escríbenos a{' '}
+        <a href="/privacidad">Política de Privacidad</a>. Para cualquier duda, escribinos a{' '}
         <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
       </p>
 

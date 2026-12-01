@@ -113,7 +113,7 @@ test('el menú «Producto» se abre y se cierra con el teclado, y cuelga del anc
   await expect(panel).toBeHidden();
 });
 
-test('en móvil el menú a pantalla completa trae el mismo contenido y Esc lo cierra', async ({ page }) => {
+test('en el celular el menú a pantalla completa trae el mismo contenido y Esc lo cierra', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await abrir(page, '/privacidad');
   // CONTROL: a 375 px los enlaces no están en la píldora.

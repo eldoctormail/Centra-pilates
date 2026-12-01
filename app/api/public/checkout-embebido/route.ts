@@ -158,7 +158,7 @@ export async function POST(req: NextRequest) {
 
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key || key.startsWith('sk_test_XXXX')) {
-    return conCorsWidget(req, NextResponse.json({ error: 'Stripe no configurado. Añade STRIPE_SECRET_KEY en .env.local' }, { status: 503 }));
+    return conCorsWidget(req, NextResponse.json({ error: 'Stripe no configurado. Agregá STRIPE_SECRET_KEY en .env.local' }, { status: 503 }));
   }
   // La sexta puerta por la que entra dinero. Ver lib/billing/modo-stripe.ts.
   const modo = comprobarModoStripe();
@@ -318,7 +318,7 @@ export async function POST(req: NextRequest) {
   if (body.socioId || req.headers.get('authorization')) {
     const conPaso = await usuarioSupabaseConPaso(req);
     if (!conPaso) {
-      return conCorsWidget(req, NextResponse.json({ error: 'Inicia sesión para comprar.' }, { status: 401 }));
+      return conCorsWidget(req, NextResponse.json({ error: 'Iniciá sesión para comprar.' }, { status: 401 }));
     }
     // Con el segundo paso pendiente, el código que la app sabe leer (a la pantalla de verificar), no un 401 a secas
     // que se lee como «sin sesión» y la manda a entrar otra vez.
@@ -357,7 +357,7 @@ export async function POST(req: NextRequest) {
       .maybeSingle();
     if ((cfg?.compra_publica_modo ?? 'EXIGIR_REGISTRO') === 'EXIGIR_REGISTRO') {
       return conCorsWidget(req, NextResponse.json(
-        { error: 'Regístrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true },
+        { error: 'Registrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true },
         { status: 409 },
       ));
     }
@@ -469,14 +469,14 @@ export async function POST(req: NextRequest) {
   // para esta compra.
   if (!(importe > 0)) {
     return conCorsWidget(req, NextResponse.json(
-      { error: `Ese código deja la compra en ${conMoneda(0)}. Pide a tu estudio que te dé el bono directamente.` },
+      { error: `Ese código deja la compra en ${conMoneda(0)}. Pedí a tu estudio que te dé el bono directamente.` },
       { status: 409 },
     ));
   }
   // Por debajo de 0,50 € Stripe no cobra: el error salía después, ya creado el intento. Se dice antes.
   if (importe < IMPORTE_MINIMO_EUR) {
     return conCorsWidget(req, NextResponse.json(
-      { error: 'Ese importe es demasiado bajo para pagarlo online. Pide a tu estudio que te lo dé directamente.', codigo: 'importe-minimo' },
+      { error: 'Ese importe es demasiado bajo para pagarlo online. Pedí a tu estudio que te lo dé directamente.', codigo: 'importe-minimo' },
       { status: 409 },
     ));
   }
@@ -527,7 +527,7 @@ export async function POST(req: NextRequest) {
       const planesEstudio = await hidratarTiposDePlanes(admin as never, body.studioId, ((planRows ?? []) as RowPlanesTarifa[]).map(mapPlanTarifa));
       if (tienePrecioEspecial(precioPuntual, planDeClaseSuelta(planesEstudio, (sesion.tipo_clase_id as string | null) ?? null))) {
         return conCorsWidget(req, NextResponse.json(
-          { error: 'Esta clase tiene un precio especial: resérvala en el estudio. No te hemos cobrado nada.', codigo: 'precio-especial' },
+          { error: 'Esta clase tiene un precio especial: reservala en el estudio. No te hemos cobrado nada.', codigo: 'precio-especial' },
           { status: 409 },
         ));
       }
@@ -536,7 +536,7 @@ export async function POST(req: NextRequest) {
     const { exigeAceptacionExplicita } = await import('@/lib/legal-aceptacion');
     if (await exigeAceptacionExplicita(admin, body.studioId) && body.aceptaCondiciones !== true) {
       return conCorsWidget(req, NextResponse.json(
-        { error: 'Debes aceptar las condiciones del servicio y la política de privacidad.', codigo: 'acepta-condiciones' },
+        { error: 'Debés aceptar las condiciones del servicio y la política de privacidad.', codigo: 'acepta-condiciones' },
         { status: 409 },
       ));
     }
@@ -560,7 +560,7 @@ export async function POST(req: NextRequest) {
     .eq('id', body.studioId)
     .maybeSingle();
   if (!studio?.stripe_account_id) {
-    return conCorsWidget(req, NextResponse.json({ error: 'Conecta tu cuenta de Stripe desde Configuración → Integraciones antes de cobrar.' }, { status: 409 }));
+    return conCorsWidget(req, NextResponse.json({ error: 'Conectá tu cuenta de Stripe desde Configuración → Integraciones antes de cobrar.' }, { status: 409 }));
   }
   const stripeAccount = studio.stripe_account_id;
 
@@ -783,7 +783,7 @@ export async function POST(req: NextRequest) {
     if (esEtapaAgotada(err)) {
       return conCorsWidget(req, NextResponse.json({ error: MENSAJE_ETAPA_AGOTADA }, { status: 409 }));
     }
-    return conCorsWidget(req, errorInterno('public/checkout-embebido:plaza', err, 'No se pudo iniciar el cobro. Inténtalo de nuevo.'));
+    return conCorsWidget(req, errorInterno('public/checkout-embebido:plaza', err, 'No se pudo iniciar el cobro. Intentalo de nuevo.'));
   }
 
   // I-2 (auditoría 19-ago): el PaymentIntent se creaba con
@@ -1096,7 +1096,7 @@ export async function POST(req: NextRequest) {
       }
       // La matrícula ya se ha devuelto con la clave del cobro (`devolverMatriculaDe`) si tocaba.
       await cerrarPagoClaseSinCobro(false);
-      return conCorsWidget(req, NextResponse.json({ error: 'No se pudo iniciar el cobro. Inténtalo de nuevo.' }, { status: 500 }));
+      return conCorsWidget(req, NextResponse.json({ error: 'No se pudo iniciar el cobro. Intentalo de nuevo.' }, { status: 500 }));
     }
 
     // El cobro queda anclado a SU fila de `pagos_clase` (compare-and-set). Si la fila ya no es
@@ -1146,7 +1146,7 @@ export async function POST(req: NextRequest) {
           } catch (errCancelar) {
             console.error('[checkout-embebido] no se pudo cancelar el cobro sin datos', paymentIntent.id, errCancelar);
           }
-          return conCorsWidget(req, errorInterno('public/checkout-embebido:datos', errDatos, 'No se pudo iniciar el cobro. Inténtalo de nuevo.'));
+          return conCorsWidget(req, errorInterno('public/checkout-embebido:datos', errDatos, 'No se pudo iniciar el cobro. Intentalo de nuevo.'));
         }
         // El de otra pestaña ya lleva los datos con los que se creó.
         Sentry.captureException(errDatos instanceof Error ? errDatos : new Error('actualizar datos del cobro'), {
@@ -1211,6 +1211,6 @@ export async function POST(req: NextRequest) {
     if (plaza) await liberarPlazaSinCobro(admin, plaza.id);
     await devolverMatriculaPropia();
     await cerrarPagoClaseSinCobro();
-    return conCorsWidget(req, errorInterno('public/checkout-embebido:POST', err, 'No se pudo iniciar el cobro. Inténtalo de nuevo más tarde.'));
+    return conCorsWidget(req, errorInterno('public/checkout-embebido:POST', err, 'No se pudo iniciar el cobro. Intentalo de nuevo más tarde.'));
   }
 }

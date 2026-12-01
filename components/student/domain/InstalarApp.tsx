@@ -37,7 +37,7 @@ export function InstalarApp({ nombreEstudio, urlTienda = null }: { nombreEstudio
         data-testid="descargar-app-tienda"
       >
         <span className="stack" style={{ ['--gap' as string]: '2px' }}>
-          <span className="t-card-title">Descarga la app de {nombreEstudio}</span>
+          <span className="t-card-title">Descargá la app de {nombreEstudio}</span>
           <span className="t-meta">En la App Store, con avisos de tus clases</span>
         </span>
         <Icono nombre="chevron-derecha" tamano={18} stroke="var(--subtle-foreground)" className="no-shrink" />
@@ -69,7 +69,7 @@ export function InstalarApp({ nombreEstudio, urlTienda = null }: { nombreEstudio
         data-estado={estado}
       >
         <span className="stack" style={{ ['--gap' as string]: '2px' }}>
-          <span className="t-card-title">Instala la app</span>
+          <span className="t-card-title">Instalá la app</span>
           <span className="t-meta">{t.resumen}</span>
         </span>
         <Icono nombre="chevron-derecha" tamano={18} stroke="var(--subtle-foreground)" className="no-shrink" />

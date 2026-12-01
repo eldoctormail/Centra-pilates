@@ -70,11 +70,11 @@ test('límite semanal: sin límite en la cuota no se avisa nunca, elija las que 
   assert.equal(avisoLimiteSemanal(0, 3, 4), null);
 });
 
-test('límite semanal: avisa antes de guardar solo si lo elegido se pasa', () => {
+test('límite semanal: avisá antes de guardar solo si lo elegido se pasa', () => {
   assert.equal(avisoLimiteSemanal(2, 0, 2), null);
   assert.equal(avisoLimiteSemanal(2, 1, 1), null);
   assert.equal(avisoLimiteSemanal(2, 0, 0), null);
-  assert.equal(avisoLimiteSemanal(2, 0, 3), 'Su cuota es de 2 clases por semana y has elegido 3: te pediremos confirmarlo al asignar.');
+  assert.equal(avisoLimiteSemanal(2, 0, 3), 'Su cuota es de 2 clases por semana y elegiste 3: te pediremos confirmarlo al asignar.');
   assert.equal(
     avisoLimiteSemanal(1, 1, 1),
     'Su cuota es de 1 clase por semana, ya tiene 1 y con estas serían 2: te pediremos confirmarlo al asignar.',

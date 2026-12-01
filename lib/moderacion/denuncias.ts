@@ -107,7 +107,7 @@ export function textoParaDenunciante(resultado: ResultadoDenuncia, ambito: Ambit
 export function errorDeResolver(err: unknown): { status: number; error: string } | null {
   const e = (err ?? {}) as { message?: unknown };
   const m = typeof e.message === 'string' ? e.message : '';
-  if (m.includes('DENUNCIA_NO_EXISTE')) return { status: 404, error: 'Esta denuncia ya no está pendiente para ti.' };
+  if (m.includes('DENUNCIA_NO_EXISTE')) return { status: 404, error: 'Esta denuncia ya no está pendiente para vos.' };
   if (m.includes('DENUNCIA_YA_RESUELTA')) return { status: 409, error: 'Otra persona ya ha decidido sobre esta denuncia.' };
   if (m.includes('ACCION_INVALIDA')) return { status: 400, error: 'Esa decisión no vale para esta denuncia.' };
   return null;

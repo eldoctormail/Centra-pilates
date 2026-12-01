@@ -67,7 +67,7 @@ test('cada plan estrena algo respecto al anterior', () => {
   assert.deepEqual(novedadesFrenteAlAnterior('BASE', null), []);
   for (let i = 1; i < PLANES.length; i++) {
     const nuevas = novedadesFrenteAlAnterior(PLANES[i], PLANES[i - 1]);
-    assert.ok(nuevas.length > 0, `${PLANES[i]} no añade nada frente a ${PLANES[i - 1]}`);
+    assert.ok(nuevas.length > 0, `${PLANES[i]} no agrega nada frente a ${PLANES[i - 1]}`);
   }
 });
 

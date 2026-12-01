@@ -10,7 +10,7 @@ import '@/components/web/tokens.css';
 // es una herramienta con estado, no contenido que buscar.
 export const metadata: Metadata = {
   title: 'Tu demo personalizada | Centra',
-  description: 'Cuéntale tu duda a Tenti y mira cómo funcionaría Centra en tu estudio, paso a paso.',
+  description: 'Contale tu duda a Tenti y mirá cómo funcionaría Centra en tu estudio, paso a paso.',
   robots: { index: false, follow: true },
 };
 

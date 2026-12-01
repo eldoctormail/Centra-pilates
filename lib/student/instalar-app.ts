@@ -61,57 +61,57 @@ export function textoInstalacion(e: EstadoInstalacion, nombreEstudio: string): T
   switch (e) {
     case 'instalable':
       return {
-        titulo: `Instala la app de ${nombreEstudio}`,
-        resumen: 'Ábrela desde tu pantalla de inicio',
+        titulo: `Instalá la app de ${nombreEstudio}`,
+        resumen: 'Abrila desde tu pantalla de inicio',
         cuerpo: `Tendrás ${nombreEstudio} en tu pantalla de inicio, con su icono, y se abre como una app.`,
         pasos: [],
         accion: 'instalar',
       };
     case 'ios-guia':
       return {
-        titulo: `Instala la app de ${nombreEstudio}`,
-        resumen: 'Tenla en tu pantalla de inicio',
-        cuerpo: 'En iPhone se hace desde Safari, en tres toques. Además, los avisos al móvil de lugar libre y de recordatorio solo llegan con la app instalada.',
+        titulo: `Instalá la app de ${nombreEstudio}`,
+        resumen: 'Tenela en tu pantalla de inicio',
+        cuerpo: 'En iPhone se hace desde Safari, en tres toques. Además, los avisos al celular de lugar libre y de recordatorio solo llegan con la app instalada.',
         pasos: [
           'Toca el botón Compartir, el cuadrado con una flecha hacia arriba.',
-          'Elige «Añadir a pantalla de inicio».',
-          'Toca «Añadir» y abre la app desde su icono.',
+          'Elegí «Agregar a pantalla de inicio».',
+          'Toca «Agregar» y abre la app desde su icono.',
         ],
         accion: null,
       };
     case 'ios-incrustado':
       return {
-        titulo: `Instala la app de ${nombreEstudio}`,
-        resumen: 'Ábrela primero en Safari',
-        cuerpo: 'Estás dentro del navegador de otra app, que no deja instalarla. Abre este mismo enlace en Safari y vuelve aquí.',
+        titulo: `Instalá la app de ${nombreEstudio}`,
+        resumen: 'Abrila primero en Safari',
+        cuerpo: 'Estás dentro del navegador de otra app, que no deja instalarla. Abrí este mismo enlace en Safari y volvé acá.',
         pasos: [
-          'Toca los tres puntos o el icono de compartir de esa app.',
-          'Elige «Abrir en Safari».',
+          'Tocá los tres puntos o el icono de compartir de esa app.',
+          'Elegí «Abrir en Safari».',
           'Ya en Safari, vuelve a esta pantalla y sigue los pasos.',
         ],
         accion: null,
       };
     case 'android-guia':
       return {
-        titulo: `Instala la app de ${nombreEstudio}`,
-        resumen: 'Añádela desde el menú de Chrome',
-        cuerpo: 'Si no aparece el aviso automático, también puedes instalarla desde el menú del navegador.',
+        titulo: `Instalá la app de ${nombreEstudio}`,
+        resumen: 'Agregala desde el menú de Chrome',
+        cuerpo: 'Si no aparece el aviso automático, también podés instalarla desde el menú del navegador.',
         pasos: [
-          'Abre esta página en Google Chrome.',
-          'Toca ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio».',
-          'Confirma «Instalar» y abre la app desde su icono.',
+          'Abrí esta página en Google Chrome.',
+          'Tocá ⋮ y elegí «Instalar aplicación» o «Agregar a pantalla de inicio».',
+          'Confirmá «Instalar» y abrí la app desde su icono.',
         ],
         accion: null,
       };
     case 'android-incrustado':
       return {
-        titulo: `Instala la app de ${nombreEstudio}`,
-        resumen: 'Ábrela primero en Chrome',
-        cuerpo: 'El navegador de esta app no permite instalarla. Abre el enlace en Chrome y sigue los pasos del menú.',
+        titulo: `Instalá la app de ${nombreEstudio}`,
+        resumen: 'Abrila primero en Chrome',
+        cuerpo: 'El navegador de esta app no permite instalarla. Abrí el enlace en Chrome y seguí los pasos del menú.',
         pasos: [
-          'Toca ⋮ o el menú de compartir y elige «Abrir en Chrome».',
-          'En Chrome, toca ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio».',
-          'Confirma «Instalar» y abre la app desde su icono.',
+          'Tocá ⋮ o el menú de compartir y elegí «Abrir en Chrome».',
+          'En Chrome, toca ⋮ y elige «Instalar aplicación» o «Agregar a pantalla de inicio».',
+          'Confirmá «Instalar» y abrí la app desde su icono.',
         ],
         accion: null,
       };
@@ -138,8 +138,8 @@ export type ResultadoInstalacion = 'aceptada' | 'rechazada' | 'no-disponible';
 
 export function fraseResultado(r: ResultadoInstalacion, nombreEstudio: string): string {
   switch (r) {
-    case 'aceptada': return `Listo. Busca ${nombreEstudio} en tu pantalla de inicio.`;
-    case 'rechazada': return 'No pasa nada: puedes instalarla cuando quieras desde aquí.';
-    case 'no-disponible': return 'Tu navegador no nos deja instalarla ahora. Prueba desde su menú, o más tarde.';
+    case 'aceptada': return `Listo. Buscá ${nombreEstudio} en tu pantalla de inicio.`;
+    case 'rechazada': return 'No pasa nada: podés instalarla cuando quieras desde acá.';
+    case 'no-disponible': return 'Tu navegador no nos deja instalarla ahora. Probá desde su menú, o más tarde.';
   }
 }

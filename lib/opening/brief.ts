@@ -31,7 +31,7 @@ export function construirBrief(e: EntradaBrief): Brief | null {
   const hayNovedades = e.ventasAyer > 0 || e.interesadasAyer > 0;
   if (!hayNovedades && !e.alerta && !DIAS_HITO.has(d)) return null;
 
-  const titulo = d === 0 ? 'Hoy abres tu estudio' : d === 1 ? 'Mañana abres tu estudio' : `Tu estudio abre en ${d} días`;
+  const titulo = d === 0 ? 'Hoy abrís tu estudio' : d === 1 ? 'Mañana abrís tu estudio' : `Tu estudio abre en ${d} días`;
 
   const partes: string[] = [];
   if (hayNovedades) {
@@ -43,7 +43,7 @@ export function construirBrief(e: EntradaBrief): Brief | null {
   }
   if (e.alerta) partes.push(`Atención: ${e.alerta.titulo.replace(/\.$/, '')}.`);
   if (e.siguientePaso) partes.push(`Siguiente paso: ${e.siguientePaso.titulo.replace(/\.$/, '')}.`);
-  if (partes.length === 0) partes.push('Todo lo que tienes pendiente para abrir está en Resumen.');
+  if (partes.length === 0) partes.push('Todo lo que tenés pendiente para abrir está en Resumen.');
 
   return { titulo, cuerpo: partes.join(' ') };
 }

@@ -364,7 +364,7 @@ export default function VentanaCalendarioCuerpo({ estado, saliendo, alSalir }: {
         onPointerUp={alSoltar}
         onPointerCancel={alSoltar}
         data-testid="ventana-calendario-barra"
-        title="Arrastra para moverla"
+        title="Arrastrá para moverla"
         className={cn(
           'flex h-11 touch-none items-center gap-0.5 pl-2 pr-1.5',
           arrastrando ? 'cursor-grabbing' : 'cursor-grab',

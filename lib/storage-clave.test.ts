@@ -69,10 +69,10 @@ test('sin índice no se inventa ninguno: un campo suelto no es el elemento 0 de 
 
 test('sin prefijo sigue dando una clave utilizable, no `undefined-…`', () => {
   const k = claveSubidaDeCampo(undefined, 'foto');
-  assert.ok(!k.includes('undefined'), `"${k}" mete undefined en el nombre del fichero`);
+  assert.ok(!k.includes('undefined'), `"${k}" mete undefined en el nombre del archivo`);
 });
 
-test('lo que sale de aquí sobrevive a la higienización', () => {
+test('lo que sale de acá sobrevive a la higienización', () => {
   // Las dos funciones se usan en cadena: componer y luego limpiar. Si al
   // componer se colara un carácter que la limpieza borra, dos claves distintas
   // podrían acabar siendo el MISMO fichero.
@@ -89,7 +89,7 @@ test('con un id de bloque LARGO el índice sobrevive al recorte', () => {
   const largo = 'bloque-' + 'x'.repeat(80);
   const a = claveDeImagenPortal(claveSubidaDeCampo(largo, 'imagenes', 0));
   const b = claveDeImagenPortal(claveSubidaDeCampo(largo, 'imagenes', 1));
-  assert.notEqual(a, b, 'dos fotos de la misma galería acabarían en el mismo fichero');
+  assert.notEqual(a, b, 'dos fotos de la misma galería acabarían en el mismo archivo');
   assert.ok(a.endsWith('-0'));
   assert.ok(b.endsWith('-1'));
   assert.ok(a.length <= 60);

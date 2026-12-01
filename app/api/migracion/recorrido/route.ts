@@ -51,7 +51,7 @@ export async function PUT(req: NextRequest) {
   const nota = typeof b.nota === 'string' ? b.nota.trim().slice(0, 300) || null : null;
   let origen: string | null = null;
   if (paso === 'diagnostico') {
-    if (typeof b.origen !== 'string' || !ORIGENES_VALIDOS.has(b.origen as never)) return NextResponse.json({ error: 'Elige un software de la lista.' }, { status: 400 });
+    if (typeof b.origen !== 'string' || !ORIGENES_VALIDOS.has(b.origen as never)) return NextResponse.json({ error: 'Elegí un software de la lista.' }, { status: 400 });
     origen = b.origen;
   }
 

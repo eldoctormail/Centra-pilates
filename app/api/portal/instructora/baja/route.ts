@@ -60,6 +60,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, yaAvisada: r.yaExistia });
   } catch (err) {
     return errorInterno('portal/instructora/baja:POST', err,
-      'No hemos podido avisar al estudio. Tu clase sigue a tu nombre: inténtalo de nuevo.');
+      'No hemos podido avisar al estudio. Tu clase sigue a tu nombre: intentalo de nuevo.');
   }
 }

@@ -14,18 +14,18 @@ export default function Contenido() {
   return (
     <>
       <p>
-        Al crear tu estudio empiezas en {PLAN_INFO.BASE.nombre}, gratis y con todas las funcionalidades de Centra
+        Al crear tu estudio empezás en {PLAN_INFO.BASE.nombre}, gratis y con todas las funcionalidades de Centra
         menos varias sedes y la app propia en la App Store, sin pedirte tarjeta en ningún momento. Es gratis mientras tu estudio no pase de{' '}
         {GRATIS_RESERVAS_MES} reservas al mes.
       </p>
 
-      <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Qué pasa si te pasas</h2>
+      <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Qué pasa si te pasás</h2>
       <p>
-        Si te pasas, sigues en {PLAN_INFO.BASE.nombre} por {precio(precioFoundingPago())} al mes, con
+        Si te pasás, seguís en {PLAN_INFO.BASE.nombre} por {precio(precioFoundingPago())} al mes, con
         IVA incluido y sin tope de clientes ni de reservas. En ese plan de pago, {complementosDePago()} van aparte,
-        como complementos. Te avisamos cuando llegas al 80 % y, si te pasas, tienes{' '}
+        como complementos. Te avisamos cuando llegás al 80 % y, si te pasás, tenés{' '}
         {GRATIS_MARGEN_DIAS} días para contratarlo desde Suscripción, en el menú (si te pasaste antes del 1 de diciembre
-        de 2026, {MARGEN_DIAS_ANTERIOR}). Si no lo contratas, el panel se cierra hasta que lo hagas; la app de tus clientes sigue funcionando todo el tiempo.
+        de 2026, {MARGEN_DIAS_ANTERIOR}). Si no lo contratás, el panel se cierra hasta que lo hagas; la app de tus clientes sigue funcionando todo el tiempo.
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Cómo se cuentan</h2>
@@ -36,12 +36,12 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Tus datos se quedan</h2>
       <p>
-        Si el panel se cierra, no se borra nada: tus clases, clientes y configuración siguen ahí en cuanto eliges
+        Si el panel se cierra, no se borra nada: tus clases, clientes y configuración siguen ahí en cuanto elegís
         plan.
       </p>
 
       <AyudaResultado>
-        No hay letra pequeña: sin tarjeta, nada se cobra hasta que eliges un plan.
+        No hay letra pequeña: sin tarjeta, nada se cobra hasta que elegís un plan.
         Relacionado: <Link href="/ayuda/empezar/crear-tu-cuenta" style={{ color: 'inherit', textDecoration: 'underline' }}>crear tu cuenta</Link>.
       </AyudaResultado>
     </>

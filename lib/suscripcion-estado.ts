@@ -95,7 +95,7 @@ export function textoCaducidad(estado: EstadoSuscripcionUI): string | null {
   }
   if (estado.kind === 'recurrente') {
     if (estado.diasRenueva === null) return null;
-    if (estado.diasRenueva <= 0) return 'Renueva hoy';
+    if (estado.diasRenueva <= 0) return 'Renová hoy';
     return `Próxima renovación en ${estado.diasRenueva} día${estado.diasRenueva === 1 ? '' : 's'}`;
   }
   return null;

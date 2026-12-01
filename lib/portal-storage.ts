@@ -26,9 +26,9 @@ const IMG_TIPOS = [
 ];
 export function validarImagenMarca(file: File, maxBytes: number): string | null {
   if (file.type === 'image/svg+xml') {
-    return 'Por seguridad ya no admitimos SVG. Exporta tu logo como PNG (mejor con fondo transparente), JPG o WEBP.';
+    return 'Por seguridad ya no admitimos SVG. Exportá tu logo como PNG (mejor con fondo transparente), JPG o WEBP.';
   }
-  if (!IMG_TIPOS.includes(file.type)) return 'Formato no admitido. Usa PNG, JPG, WEBP o ICO.';
+  if (!IMG_TIPOS.includes(file.type)) return 'Formato no admitido. Usá PNG, JPG, WEBP o ICO.';
   if (file.size > maxBytes) {
     const limite = maxBytes >= 1024 * 1024 ? `${Math.round(maxBytes / 1024 / 1024)} MB` : `${Math.round(maxBytes / 1024)} KB`;
     return `La imagen pesa demasiado (máximo ${limite}).`;
@@ -53,7 +53,7 @@ export function validarFotoPerfil(file: File): string | null {
 // Para quien sube el ORIGINAL sin redimensionar (documentos de identidad de
 // Network): ahí el tamaño sí hay que mirarlo antes, porque nadie lo reduce.
 export function validarImagenHastaCincoMb(file: File): string | null {
-  if (!file.type.startsWith('image/')) return 'Elige un archivo de imagen.';
+  if (!file.type.startsWith('image/')) return 'Elegí un archivo de imagen.';
   if (file.size > FOTO_PERFIL_MAX_BYTES) return 'La imagen no puede superar 5 MB.';
   return null;
 }
@@ -90,10 +90,10 @@ export const POST_IMAGEN_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, el límite del bu
 export async function subirImagenPostComunidad(
   studioId: string, postId: string, file: File,
 ): Promise<{ url: string } | { error: string }> {
-  if (!POST_TIPOS.includes(file.type)) return { error: 'Formato no admitido. Usa PNG, JPG o WEBP.' };
+  if (!POST_TIPOS.includes(file.type)) return { error: 'Formato no admitido. Usá PNG, JPG o WEBP.' };
   if (file.size > POST_IMAGEN_MAX_BYTES) return { error: 'La imagen no puede superar 5 MB.' };
   const limpia = claveDeImagenPortal(postId);
-  if (!limpia) return { error: 'No se ha podido guardar la imagen. Vuelve a intentarlo.' };
+  if (!limpia) return { error: 'No se ha podido guardar la imagen. Volvé a intentarlo.' };
   const img = await redimensionarImagen(file, LADO_BANNER);
   const path = `${studioId}/${limpia}`;
   const { error: uploadError } = await supabase.storage
@@ -366,7 +366,7 @@ export async function subirImagenPortal(
   const invalido = validarImagenMarca(file, LOGO_MAX_BYTES);
   if (invalido) return { error: invalido };
   const limpia = claveDeImagenPortal(clave);
-  if (!limpia) return { error: 'No se ha podido guardar la imagen. Vuelve a intentarlo.' };
+  if (!limpia) return { error: 'No se ha podido guardar la imagen. Volvé a intentarlo.' };
   const path = `portal-${studioId}-${limpia}`;
   const img = await redimensionarImagen(file, LADO_BANNER);
   const { error: uploadError } = await supabase.storage

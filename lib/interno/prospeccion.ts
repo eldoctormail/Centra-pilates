@@ -268,8 +268,8 @@ export function revisarBorrador(
     avisos.push({
       gravedad: 'alta',
       texto: lead.softwareActual
-        ? `Menciona "${sw}" y en el CSV consta ${lead.softwareActual}`
-        : `Menciona "${sw}" y no consta qué software usan`,
+        ? `Mencioná "${sw}" y en el CSV consta ${lead.softwareActual}`
+        : `Mencioná "${sw}" y no consta qué software usan`,
     });
   }
 
@@ -277,10 +277,10 @@ export function revisarBorrador(
   //      Instagram" cuando no tienes su Instagram es la clase de detalle que
   //      convierte un correo bueno en uno que da vergüenza ajena.
   if (!lead.instagram && /instagram|@[a-z0-9._]{3,}/i.test(texto)) {
-    avisos.push({ gravedad: 'alta', texto: 'Habla de Instagram y el prospecto no tiene handle en el CSV' });
+    avisos.push({ gravedad: 'alta', texto: 'Hablá de Instagram y el prospecto no tiene handle en el CSV' });
   }
   if (!lead.web && /\b(?:vuestra|su)\s+(?:web|p[áa]gina)\b|\bwww\.|\.(?:com|es|cat)\b/i.test(texto)) {
-    avisos.push({ gravedad: 'media', texto: 'Habla de su web y en el CSV no consta ninguna' });
+    avisos.push({ gravedad: 'media', texto: 'Hablá de su web y en el CSV no consta ninguna' });
   }
 
   // 5. Un precio que no existe. Prometer 19€/mes en frío y cobrar 29 es una

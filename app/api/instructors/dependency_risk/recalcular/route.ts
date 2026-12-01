@@ -29,6 +29,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, snapshots: data ?? [] });
   } catch (e) {
     return errorInterno('dependency_risk:recalcular', e,
-      'No se ha podido recalcular el riesgo por instructora. Inténtalo de nuevo en unos minutos.');
+      'No se ha podido recalcular el riesgo por instructora. Intentalo de nuevo en unos minutos.');
   }
 }

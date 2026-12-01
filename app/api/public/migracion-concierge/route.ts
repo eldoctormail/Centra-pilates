@@ -10,7 +10,7 @@ import { NextResponse } from 'next/server';
 // ya entraron siguen en `plataforma_lead` (/interno/crecimiento).
 export function POST() {
   return NextResponse.json(
-    { error: 'Esta opción ya no existe. Puedes traer tus datos tú misma desde el panel, con el importador.' },
+    { error: 'Esta opción ya no existe. Podés traer tus datos vos misma desde el panel, con el importador.' },
     { status: 410 },
   );
 }

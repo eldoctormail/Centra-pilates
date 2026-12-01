@@ -353,10 +353,10 @@ export default function MigracionPage() {
         const avisosClases: string[] = [];
         if (r.instructorasCreadas?.length) {
           const n = r.instructorasCreadas.length;
-          avisosClases.push(`Se ${n === 1 ? 'dio de alta 1 instructora' : `dieron de alta ${n} instructoras`} que no estaban en tu estudio (${r.instructorasCreadas.slice(0, 6).join(', ')}${n > 6 ? '…' : ''}), sin email ni invitación. Complétalas en Equipo.`);
+          avisosClases.push(`Se ${n === 1 ? 'dio de alta 1 instructora' : `dieron de alta ${n} instructoras`} que no estaban en tu estudio (${r.instructorasCreadas.slice(0, 6).join(', ')}${n > 6 ? '…' : ''}), sin email ni invitación. Completalas en Equipo.`);
         }
         if (r.omitidasPorSolape) {
-          avisosClases.push(`${r.omitidasPorSolape} ${r.omitidasPorSolape === 1 ? 'clase no se ha creado porque se pisaba' : 'clases no se han creado porque se pisaban'} con otra en la misma sala o con la misma instructora. Abajo ves cuáles y con qué; corrígelas en el calendario o en tu archivo.`);
+          avisosClases.push(`${r.omitidasPorSolape} ${r.omitidasPorSolape === 1 ? 'clase no se ha creado porque se pisaba' : 'clases no se han creado porque se pisaban'} con otra en la misma sala o con la misma instructora. Abajo ves cuáles y con qué; corregilas en el calendario o en tu archivo.`);
         }
         out.push({
           entidad, etiqueta, importadas: r.creadas, duplicadas: r.omitidas, ...conDetalle(r), error: r.error, batchAviso: r.batchAviso,
@@ -502,7 +502,7 @@ export default function MigracionPage() {
       <PageHeader
         className="mb-6"
         title="Traer mis datos"
-        description="Trae tu estudio desde tu software anterior. Tú no migras nada: arrastra lo que tengas, revisa el plan y confirma — todo se puede deshacer con un clic."
+        description="Traé tu estudio desde tu software anterior. Vos no migras nada: arrastra lo que tengas, revisa el plan y confirma — todo se puede deshacer con un clic."
       />
 
       {error && (
@@ -533,7 +533,7 @@ export default function MigracionPage() {
             className={`w-full rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${arrastrando ? 'border-brand bg-brand/5' : 'border-border bg-card hover:border-brand/50'}`}
           >
             <Upload size={34} className="mx-auto mb-3 text-brand-medio" />
-            <p className="text-[15px] font-bold text-foreground">Arrastra aquí lo que puedas exportar de tu software actual</p>
+            <p className="text-[15px] font-bold text-foreground">Arrastrá acá lo que puedas exportar de tu software actual</p>
             <p className="text-[13px] text-muted-foreground mt-1.5">
               <span className="first-letter:uppercase">{ENTIDADES_QUE_ACEPTA}</span> — CSV o Excel, da igual el formato o el nombre de las columnas. Hasta 8 archivos.
             </p>
@@ -581,7 +581,7 @@ export default function MigracionPage() {
                   ? 'Analizando tus archivos…'
                   : <>Analizar {archivos.length} archivo{archivos.length === 1 ? '' : 's'}</>}
               </button>
-              <p className="text-[12px] text-muted-foreground text-center">El análisis no importa nada: primero verás el plan completo y lo confirmas tú.</p>
+              <p className="text-[12px] text-muted-foreground text-center">El análisis no importa nada: primero verás el plan completo y lo confirmás vos.</p>
             </div>
           )}
 
@@ -594,7 +594,7 @@ export default function MigracionPage() {
                 {/* Panel nuevo: deshacer es solo de la propietaria (/api/migracion/deshacer); al resto no se le ofrece un botón que el servidor rechaza. */}
                 {panelNuevo && !esPropietaria
                   ? 'La propietaria puede deshacer cualquiera con un clic: se borra exactamente lo que creó, y nada más.'
-                  : 'Puedes deshacer cualquiera con un clic: se borra exactamente lo que creó, y nada más. Siguen aquí aunque recargues la página.'}
+                  : 'Podés deshacer cualquiera con un clic: se borra exactamente lo que creó, y nada más. Siguen acá aunque recargues la página.'}
               </p>
               <div className="space-y-2">
                 {recientes.map(b => (
@@ -771,7 +771,7 @@ export default function MigracionPage() {
                   </p>
                   <p className="text-[12px] text-muted-foreground mt-0.5">
                     {planesPendientes.length > 0
-                      ? 'Dinos a qué tarifa tuya corresponde cada una. Las que dejes sin emparejar no se importarán.'
+                      ? 'Decinos a qué tarifa tuya corresponde cada una. Las que dejes sin emparejar no se importarán.'
                       : 'Todo listo: cada plan del archivo tiene su tarifa.'}
                   </p>
                 </div>
@@ -798,7 +798,7 @@ export default function MigracionPage() {
                           setMapeoPlanes(m => ({ ...m, [normalizarNombrePlan(p.nombre)]: v === 'NO_IMPORTAR' ? '' : v }));
                         }}
                       >
-                        <option value="">Elige una tarifa…</option>
+                        <option value="">Elegí una tarifa…</option>
                         {/* Sin los borradores a 0 € (el onboarding los deja) y con el precio al lado: con
                             dos «Clase suelta» el servidor casa por nombre y el id elegido no desambigua. */}
                         {planesTarifa.filter(t => t.precio > 0).map(t => (
@@ -822,8 +822,8 @@ export default function MigracionPage() {
 
               {planesTarifa.length === 0 && (
                 <p className="mt-3 text-[12px] text-muted-foreground">
-                  Todavía no tienes tarifas creadas. Créalas en Paquetes y
-                  vuelve aquí: podrás emparejarlas sin volver a subir los archivos.
+                  Todavía no tenés tarifas creadas. Crealas en Paquetes y
+                  vuelve acá: podrás emparejarlas sin volver a subir los archivos.
                 </p>
               )}
             </div>
@@ -858,7 +858,7 @@ export default function MigracionPage() {
             <TentiIcono ancho={28} estado="trabajando" />
           </div>
           <p className="text-[14px] font-bold text-foreground">{progreso}</p>
-          <p className="text-[12px] text-muted-foreground mt-1">Tu software anterior sigue funcionando: aquí no se corta nada.</p>
+          <p className="text-[12px] text-muted-foreground mt-1">Tu software anterior sigue funcionando: acá no se corta nada.</p>
         </div>
       )}
 
@@ -892,7 +892,7 @@ export default function MigracionPage() {
             {deshecho && instructorasConservadas > 0 && (
               <p className="mt-3 text-[13px] text-foreground">
                 {instructorasConservadas === 1 ? 'Se ha conservado 1 instructora' : `Se han conservado ${instructorasConservadas} instructoras`} que
-                {' '}creó la importación: ya {instructorasConservadas === 1 ? 'la' : 'las'} habías completado (email, cuenta o rol) y borrarlas se llevaría su acceso. Si no las quieres, bórralas desde Equipo.
+                {' '}creó la importación: ya {instructorasConservadas === 1 ? 'la' : 'las'} habías completado (email, cuenta o rol) y borrarlas se llevaría su acceso. Si no las querés, borralas desde Equipo.
               </p>
             )}
             {!deshecho && resultados.flatMap(r => (r.avisos ?? []).map(a => ({ r, a }))).map(({ r, a }) => (
@@ -939,16 +939,16 @@ export default function MigracionPage() {
             ))}
             {!deshecho && actaIncompleta(resultados) && (
               <p className="mt-3 text-[13px] text-foreground">
-                Lo que sí entró está guardado. Corrige lo que falló y vuelve a subir <b>solo esos archivos</b>: lo ya importado no se duplica. Si prefieres empezar de cero, pulsa «Deshacer migración».
+                Lo que sí entró está guardado. Corregí lo que falló y volvé a subir <b>solo esos archivos</b>: lo ya importado no se duplica. Si preferís empezar de cero, tocá «Deshacer migración».
               </p>
             )}
             {resultados.some(r => r.batchAviso) && (
-              <p className="mt-3 text-[12px] text-warning">⚠️ Parte del lote no quedó registrado para deshacer. Si necesitas revertir, escríbenos a {LEGAL.emailSoporte}.</p>
+              <p className="mt-3 text-[12px] text-warning">⚠️ Parte del lote no quedó registrado para deshacer. Si necesitás revertir, escribinos a {LEGAL.emailSoporte}.</p>
             )}
           </div>
 
           <p className="text-[13px] text-muted-foreground">
-            Comprueba los números contra tu software anterior (nº de clientes, bonos activos, clases de la semana).{!deshecho && (actaIncompleta(resultados) || hayIncidencias) ? ' Ojo: hay filas que no han entrado del todo; arriba tienes cuáles y por qué.' : ' ¿Todo cuadra? Ya está — no había más que hacer.'}
+            Comprobá los números contra tu software anterior (nº de clientes, bonos activos, clases de la semana).{!deshecho && (actaIncompleta(resultados) || hayIncidencias) ? ' Ojo: hay filas que no han entrado del todo; arriba tenés cuáles y por qué.' : ' ¿Todo cuadra? Ya está — no había más que hacer.'}
           </p>
 
           <div className="flex gap-3">
@@ -1001,7 +1001,7 @@ export default function MigracionPage() {
         descripcion={preguntaAforo
           ? `${preguntaAforo.info.clasesSobreAforo ?? 0} ${(preguntaAforo.info.clasesSobreAforo ?? 0) === 1 ? 'clase se quedaría' : 'clases se quedarían'} por encima de su aforo`
             + `${preguntaAforo.info.detalleSobreAforo?.length ? ` (${preguntaAforo.info.detalleSobreAforo.slice(0, 3).join(' · ')})` : ''}. `
-            + 'Si sigues, se amplía su aforo para que quepan todas las reservas. Si no, las reservas no se importan.'
+            + 'Si seguís, se amplía su aforo para que quepan todas las reservas. Si no, las reservas no se importan.'
           : undefined}
         textoConfirmar="Ampliar aforo e importar"
         textoCancelar="No importar reservas"

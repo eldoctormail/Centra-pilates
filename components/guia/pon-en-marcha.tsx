@@ -225,7 +225,7 @@ export function AyudaPersona({ nombreEstudio, compacta = false }: { nombreEstudi
   if (compacta) {
     return (
       <a href={href} target="_blank" rel="noreferrer" className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-[13.5px] font-semibold text-foreground hover:bg-muted">
-        <WhatsAppIcon size={16} /> ¿Te atascas? Escríbenos por WhatsApp
+        <WhatsAppIcon size={16} /> ¿Te atascás? Escribinos por WhatsApp
       </a>
     );
   }
@@ -236,7 +236,7 @@ export function AyudaPersona({ nombreEstudio, compacta = false }: { nombreEstudi
         <p className="text-[13px] text-muted-foreground">Te responde una persona del equipo de Centra, no un robot.</p>
       </div>
       <a href={href} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-semibold text-foreground hover:bg-muted">
-        <WhatsAppIcon size={15} /> Escríbenos por WhatsApp
+        <WhatsAppIcon size={15} /> Escribinos por WhatsApp
       </a>
     </div>
   );
@@ -283,7 +283,7 @@ function PonEnMarchaTarjetaDeSiempre() {
       <X size={16} />
     </button>
   );
-  const errorOcultar = fallo && <p role="alert" className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Inténtalo otra vez.</p>;
+  const errorOcultar = fallo && <p role="alert" className="mt-2 text-[12px] text-destructive">No se ha podido ocultar. Intentalo otra vez.</p>;
 
   if (pasos.terminada) {
     // La enhorabuena es para el estreno, no un cartel fijo: un estudio que ya
@@ -296,7 +296,7 @@ function PonEnMarchaTarjetaDeSiempre() {
           <Baldosa tono="verde" Icono={Check} tamano="sm" />
           <div className="min-w-0 flex-1">
             <h2 id="pon-en-marcha-titulo" className="text-[16px] font-semibold leading-tight text-foreground">Tu estudio está en marcha</h2>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">Has hecho los 5 primeros pasos. Lo que queda es opcional.</p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">Hiciste los 5 primeros pasos. Lo que queda es opcional.</p>
           </div>
           {botonOcultar}
         </div>
@@ -327,9 +327,9 @@ function PonEnMarchaTarjetaDeSiempre() {
         <Baldosa tono="magenta" Icono={Flag} tamano="sm" />
         <div className="min-w-0 flex-1">
           <h2 id="pon-en-marcha-titulo" className="text-[16px] font-semibold leading-tight text-foreground">
-            <span data-recorrido="lista" className="inline-block">Pon en marcha tu estudio</span>
+            <span data-recorrido="lista" className="inline-block">Poné en marcha tu estudio</span>
           </h2>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">Lo que falta para abrir reservas, en orden. Se marca solo cuando lo haces.</p>
+          <p className="mt-0.5 text-[13px] text-muted-foreground">Lo que falta para abrir reservas, en orden. Se marca solo cuando lo hacés.</p>
         </div>
         {botonOcultar}
       </div>

@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
   const limite = await rateLimit(`2fa-correo-verificar:${r.user.id}`, { max: MAX_VERIFICACIONES_POR_VENTANA, windowSeconds: VENTANA_ENVIOS_SEGUNDOS });
   if (!limite.allowed) {
     return NextResponse.json(
-      { ok: false, error: 'Demasiados intentos. Espera unos minutos o usa tu app de autenticación.' },
+      { ok: false, error: 'Demasiados intentos. Esperá unos minutos o usá tu app de autenticación.' },
       { status: 429, headers: SIN_CACHE },
     );
   }
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   try {
     const resultado = await comprobarCodigo(admin, { userId: r.user.id, sessionId: sessionId as string, codigo: body?.codigo, secreto });
     if (resultado === 'no_disponible') {
-      return NextResponse.json({ ok: false, aLaApp: true, error: 'El código por correo ya no vale para esta sesión. Usa tu app de autenticación.' }, { status: 409, headers: SIN_CACHE });
+      return NextResponse.json({ ok: false, aLaApp: true, error: 'El código por correo ya no vale para esta sesión. Usá tu app de autenticación.' }, { status: 409, headers: SIN_CACHE });
     }
     if (resultado !== 'ok') {
       return NextResponse.json({ ok: false, motivo: resultado, error: textoResultadoCodigo(resultado) }, { status: 400, headers: SIN_CACHE });

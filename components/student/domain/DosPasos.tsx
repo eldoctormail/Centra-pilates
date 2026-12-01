@@ -126,7 +126,7 @@ export function DosPasos({ volverA }: { volverA: string }) {
     setTrabajando(true); setError(null);
     try {
       const { error: e } = await supabasePortal.auth.mfa.unenroll({ factorId: estado.factorId });
-      if (e) { setError(e.code === 'insufficient_aal' ? 'Para quitarla, escribe antes el código de tu app.' : 'No se ha podido quitar. Vuelve a intentarlo.'); return; }
+      if (e) { setError(e.code === 'insufficient_aal' ? 'Para quitarla, escribí antes el código de tu app.' : 'No se ha podido quitar. Volvé a intentarlo.'); return; }
       await supabasePortal.auth.refreshSession();
       setConfirmarQuitar(false);
       toast('Verificación en dos pasos desactivada');
@@ -138,7 +138,7 @@ export function DosPasos({ volverA }: { volverA: string }) {
 
   if (estado.tipo === 'cargando') return <div className="skel" style={{ height: 120, borderRadius: 'var(--radius-card)' }} aria-busy="true" />;
   if (estado.tipo === 'error') {
-    return <p className="note note--warn">No hemos podido leer tu verificación en dos pasos. Vuelve a abrir esta pantalla.</p>;
+    return <p className="note note--warn">No hemos podido leer tu verificación en dos pasos. Volvé a abrir esta pantalla.</p>;
   }
 
   const volverAqui = encodeURIComponent(href(volverA));
@@ -149,7 +149,7 @@ export function DosPasos({ volverA }: { volverA: string }) {
         <h2 id="dos-pasos-titulo" className="t-h3">Verificación en dos pasos</h2>
         <p className="t-small t-dim" style={{ marginTop: 4, lineHeight: 1.5 }}>
           {estado.activa
-            ? 'Activada. Al entrar en un dispositivo nuevo te pedimos además un código: te lo enviamos al correo si entras con tu contraseña, y si entras con un código del correo, con Google o con Apple, el de tu app de autenticación.'
+            ? 'Activada. Al entrar en un dispositivo nuevo te pedimos además un código: te lo enviamos al correo si entrás con tu contraseña, y si entrás con un código del correo, con Google o con Apple, el de tu app de autenticación.'
             : 'Opcional. Al entrar en un dispositivo nuevo te pediremos además un código. Así nadie entra en tu cuenta solo con tu contraseña o con tu correo.'}
         </p>
       </div>
@@ -158,7 +158,7 @@ export function DosPasos({ volverA }: { volverA: string }) {
         <>
           {estado.nivel !== 'aal2' ? (
             <p className="t-meta">
-              Para desactivarla, escribe antes el código de tu app.{' '}
+              Para desactivarla, escribí antes el código de tu app.{' '}
               <Link href={`${href('/acceso/dos-pasos')}?codigo=1&next=${volverAqui}`} style={{ fontWeight: 800, color: 'var(--accent)' }}>
                 Escribir el código
               </Link>
@@ -172,26 +172,26 @@ export function DosPasos({ volverA }: { volverA: string }) {
         </>
       ) : estado.soloInterno ? (
         <p className="t-meta" style={{ lineHeight: 1.5 }}>
-          Tu cuenta tiene una app de códigos para la zona interna de Centra. Aquí no se pide.
+          Tu cuenta tiene una app de códigos para la zona interna de Centra. Acá no se pide.
         </p>
       ) : !activando ? (
         <>
           <p className="t-meta" style={{ lineHeight: 1.5 }}>
-            Necesitas una app de autenticación en el móvil (Google Authenticator, Authy, 1Password…). Si un día pierdes el
-            móvil y no puedes abrir tu correo, {estudio.nombre} puede quitártela. Al activarla se cerrará tu sesión en tus otros dispositivos.
+            Necesitás una app de autenticación en el celular (Google Authenticator, Authy, 1Password…). Si un día perdés el
+            móvil y no podés abrir tu correo, {estudio.nombre} puede quitártela. Al activarla se cerrará tu sesión en tus otros dispositivos.
           </p>
           <Button full loading={trabajando} disabled={!online} onClick={() => void empezar()}>Activar</Button>
         </>
       ) : (
         <form className="stack" style={{ ['--gap' as string]: 'var(--s-3)' }} onSubmit={(e) => { e.preventDefault(); void confirmarActivacion(); }}>
-          <p className="t-small">Escanea este código con tu app de autenticación y escribe el número que te muestre.</p>
+          <p className="t-small">Escaneá este código con tu app de autenticación y escribí el número que te muestre.</p>
           <div style={{ alignSelf: 'center', background: '#fff', padding: 10, borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- QR SVG en data: que devuelve Supabase */}
             <img src={activando.qr} alt="Código QR para tu app de autenticación" width={176} height={176} />
           </div>
           <details className="t-meta">
-            <summary style={{ cursor: 'pointer', fontWeight: 800 }}>¿No puedes escanearlo?</summary>
-            <p style={{ marginTop: 6 }}>Escribe esta clave en la app:</p>
+            <summary style={{ cursor: 'pointer', fontWeight: 800 }}>¿No podés escanearlo?</summary>
+            <p style={{ marginTop: 6 }}>Escribí esta clave en la app:</p>
             <code style={{ display: 'block', marginTop: 4, padding: '6px 8px', borderRadius: 8, background: 'var(--muted)', fontFamily: 'ui-monospace, monospace', overflowWrap: 'anywhere', userSelect: 'all' }}>
               {activando.secreto}
             </code>
@@ -261,7 +261,7 @@ function DispositivosRecordados() {
     <div className="stack" style={{ ['--gap' as string]: 'var(--s-2)', marginTop: 'var(--s-2)' }}>
       <h3 className="t-label">Dispositivos recordados</h3>
       <p className="t-meta" style={{ lineHeight: 1.5 }}>
-        En estos no se vuelve a pedir el código durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que entras. Si no reconoces alguno, quítalo y cambia tu contraseña.
+        En estos no se vuelve a pedir el código durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que entrás. Si no reconocés alguno, quitalo y cambiá tu contraseña.
       </p>
       {lista.length === 0 ? (
         <p className="t-meta">Ninguno. Al escribir el código, marca «No volver a pedirlo en este dispositivo».</p>

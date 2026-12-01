@@ -25,7 +25,7 @@ export interface ErrorDeContrasena {
 }
 
 export const TEXTO_PASSWORD_FILTRADA =
-  'Esa contraseña es demasiado común o ha aparecido en filtraciones de datos, y por seguridad no la aceptamos. Elige otra distinta; una frase larga que solo tú conozcas funciona bien.';
+  'Esa contraseña es demasiado común o ha aparecido en filtraciones de datos, y por seguridad no la aceptamos. Elegí otra distinta; una frase larga que solo vos conozcas funciona bien.';
 
 export const TEXTO_PASSWORD_IGUAL = 'La contraseña nueva tiene que ser distinta de la actual.';
 
@@ -33,7 +33,7 @@ export const TEXTO_PASSWORD_CARACTERES =
   'Esa contraseña no cumple los requisitos de seguridad. Mezcla mayúsculas, minúsculas, números o símbolos.';
 
 export function textoPasswordCorta(minimo: number): string {
-  return `La contraseña es demasiado corta. Usa al menos ${minimo} caracteres.`;
+  return `La contraseña es demasiado corta. Usá al menos ${minimo} caracteres.`;
 }
 
 /** El mínimo que cita gotrue («should be at least 8 characters»), o el del proyecto. */

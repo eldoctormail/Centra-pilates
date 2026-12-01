@@ -6,7 +6,7 @@ import { sembrarSociaCompleta, SLUG } from './socia-completa';
 
 const base = `/portal/${SLUG}`;
 
-test.describe('Student PWA · Descubre', () => {
+test.describe('Student PWA · Descubrí', () => {
   test.describe.configure({ timeout: 90_000 });
   test.use({ viewport: { width: 393, height: 852 } });
 
@@ -17,7 +17,7 @@ test.describe('Student PWA · Descubre', () => {
     await page.goto(base, { waitUntil: 'domcontentloaded' }).catch(() => {});
     await page.waitForTimeout(1800);
     await expect(page.getByTestId('descubre')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Descubre' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Descubrí' })).toHaveCount(0);
   });
 
   test('con tarjetas: se pintan en orden y con su enlace', async ({ page }) => {

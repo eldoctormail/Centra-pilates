@@ -99,8 +99,8 @@ export function NormasYContacto() {
           </div>
         </details>
         <p style={{ margin: 0, padding: '13px 15px', fontSize: 'var(--t-small)', lineHeight: 1.55, color: 'var(--muted-foreground)' }}>
-          Esta app funciona con Centra. Para cualquier problema con la app, o si algo de lo que has denunciado sigue sin resolverse,
-          escríbenos a <a href={`mailto:${CONTACTO_TENTARE}`} style={{ color: 'var(--accent)', fontWeight: 700 }}>{CONTACTO_TENTARE}</a>.
+          Esta app funciona con Centra. Para cualquier problema con la app, o si algo de lo que denunciaste sigue sin resolverse,
+          escribinos a <a href={`mailto:${CONTACTO_TENTARE}`} style={{ color: 'var(--accent)', fontWeight: 700 }}>{CONTACTO_TENTARE}</a>.
         </p>
       </div>
     </section>

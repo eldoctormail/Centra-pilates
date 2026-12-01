@@ -177,8 +177,8 @@ export function EstiloWeb({ estado, metodo, letraSinMarco = null, soloLectura, v
   const notaLetraSinMarco = letraSinMarco && (
     <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">
       {letraSinMarco === 'web'
-        ? 'Sin marco, «Como tu app» deja la letra de tu web; si eliges otra, la usa.'
-        : 'Sin marco, «Como tu app» le deja su letra de siempre; si eliges otra, la usa.'}
+        ? 'Sin marco, «Como tu app» deja la letra de tu web; si elegís otra, la usa.'
+        : 'Sin marco, «Como tu app» le deja su letra de siempre; si elegís otra, la usa.'}
     </p>
   );
   const tuWeb = (
@@ -211,7 +211,7 @@ export function EstiloWeb({ estado, metodo, letraSinMarco = null, soloLectura, v
           />
         </div>
       ) : (
-        <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">Mira el fondo de la página donde lo vas a poner.</p>
+        <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">Mirá el fondo de la página donde lo vas a poner.</p>
       )}
     </>
   );
@@ -254,8 +254,8 @@ export function EstiloWeb({ estado, metodo, letraSinMarco = null, soloLectura, v
       <AjusteInterruptor
         etiqueta="Dirección y aviso legal al pie"
         descripcion={metodo === 'nativa'
-          ? 'Quítalo si tu web ya los tiene abajo. La privacidad y las condiciones se siguen enseñando al reservar. Sin marco, el widget no lleva pie.'
-          : 'Quítalo si tu web ya los tiene abajo. La privacidad y las condiciones se siguen enseñando al reservar.'}
+          ? 'Quitalo si tu web ya los tiene abajo. La privacidad y las condiciones se siguen enseñando al reservar. Sin marco, el widget no lleva pie.'
+          : 'Quitalo si tu web ya los tiene abajo. La privacidad y las condiciones se siguen enseñando al reservar.'}
         on={!b.ocultarPie}
         onChange={v => cambiar({ ocultarPie: !v })}
       />
@@ -421,12 +421,12 @@ function DosNiveles({ b, base, cambiar, letra, botones }: {
         opciones={[
           {
             valor: 'app', titulo: 'Igual que tu app', insignia: 'Recomendado',
-            detalle: `${app.nombre} · letra ${letraApp.nombre}. Si cambias tu app, tu web cambia con ella.`,
+            detalle: `${app.nombre} · letra ${letraApp.nombre}. Si cambiás tu app, tu web cambia con ella.`,
             dibujo: <span className="mx-auto block w-24 overflow-hidden rounded-md border border-border">{mini(app.id)}</span>,
           },
           {
             valor: 'propio', titulo: 'Un estilo solo para tu web',
-            detalle: 'Elige otro estilo, otra letra y el color de los botones.',
+            detalle: 'Elegí otro estilo, otra letra y el color de los botones.',
             dibujo: (
               <span className="grid grid-cols-4 gap-1">
                 {ESTILOS.filter(e => e.id !== app.id).slice(0, 4).map(e => (
@@ -475,12 +475,12 @@ export function ConfirmarEstiloEnTuWeb({ abierto, onAbierto, piezas, borrador, t
           <DialogTitle>{titulo}</DialogTitle>
           <DialogDescription>
             Cambiará a la vez en todos los widgets de tu web que no lleven un diseño propio, en cuanto tus clientes vuelvan a abrir la página.{' '}
-            <strong className="font-semibold text-foreground">No tienes que volver a pegar ningún código.</strong>
+            <strong className="font-semibold text-foreground">No tenés que volver a pegar ningún código.</strong>
           </DialogDescription>
         </DialogHeader>
         {/* Solo lo que sabemos: lo copiado desde aquí, nunca «tus N widgets» (no vemos qué hay pegado). */}
         <div className="space-y-2 text-[13px] leading-relaxed text-muted-foreground">
-          {piezas.cambian.length > 0 && <p>Entre ellos, los que copiaste desde aquí: {enLista(piezas.cambian)}.</p>}
+          {piezas.cambian.length > 0 && <p>Entre ellos, los que copiaste desde acá: {enLista(piezas.cambian)}.</p>}
           {piezas.columnasSinPaleta.length > 0 && (
             // /reservar no pinta de noche la semana en columnas (`columnasSinPaleta`).
             <p>{enLista(piezas.columnasSinPaleta)}: con «Siete días en columnas» no se {piezas.columnasSinPaleta.length > 1 ? 'pintan' : 'pinta'} en oscuro, así que de este estilo solo {piezas.columnasSinPaleta.length > 1 ? 'les' : 'le'} llegan la letra, las esquinas, la separación y el pie.</p>
@@ -511,8 +511,8 @@ export function ConfirmarEstiloEnTuWeb({ abierto, onAbierto, piezas, borrador, t
           {piezas.botonesCongelados.length > 0 && (
             <p>
               {piezas.botonesCongelados.length > 1
-                ? `Los botones que abren la ventana de ${enLista(piezas.botonesCongelados)} son de un código anterior y se quedan como están. Si quieres que también cambien solos, copia su código otra vez y pégalo en lugar del de antes.`
-                : `El botón que abre la ventana de ${piezas.botonesCongelados[0]} es de un código anterior y se queda como está. Si quieres que también cambie solo, copia su código otra vez y pégalo en lugar del de antes.`}
+                ? `Los botones que abren la ventana de ${enLista(piezas.botonesCongelados)} son de un código anterior y se quedan como están. Si querés que también cambien solos, copia su código otra vez y pegalo en lugar del de antes.`
+                : `El botón que abre la ventana de ${piezas.botonesCongelados[0]} es de un código anterior y se queda como está. Si querés que también cambie solo, copia su código otra vez y pegalo en lugar del de antes.`}
             </p>
           )}
           {piezas.hayPagina && <p>Los enlaces y botones que llevan a tu página no cambian: tu página se ve como tu app.</p>}
@@ -611,7 +611,7 @@ function RejillaEstilos({ b, base, cambiar, verApariencia, soloEstilos = false }
           <span className="block w-20 shrink-0 overflow-hidden rounded-lg border border-border">{dibujo(app.id)}</span>
           <span className="min-w-0">
             <span className="block text-[13px] font-semibold text-foreground">Igual que tu app · {app.nombre}</span>
-            <span className="mt-0.5 block text-[11.5px] leading-snug text-muted-foreground">Si cambias el estilo de tu app, tu web cambia con ella.</span>
+            <span className="mt-0.5 block text-[11.5px] leading-snug text-muted-foreground">Si cambiás el estilo de tu app, tu web cambia con ella.</span>
           </span>
         </>
       ))}
@@ -765,7 +765,7 @@ function BarraAplicar({ estado, onAplicar }: { estado: EstiloWebPanel; onAplicar
       : relectura === 'fallo'
         ? 'No hemos podido leer lo que hay ahora en tu web.'
         : pendiente
-          ? <>Cambios sin aplicar: <strong className="font-semibold">solo los ves tú</strong></>
+          ? <>Cambios sin aplicar: <strong className="font-semibold">solo los ves vos</strong></>
           : envio === 'aplicado' ? 'Aplicado en tu web · hace un momento' : 'Es lo que hay ahora en tu web';
   const aviso = pendiente || aplicando || sinSaber ? null
     : envio === 'aplicado' ? 'Aplicado en tu web. Tus widgets lo toman al volver a abrirse.'

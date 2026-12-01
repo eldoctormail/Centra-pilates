@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeMoverDinero(sesion.rol)) {  // importar bonos es dinero: aquí no entra el manager
-    return NextResponse.json({ error: 'No tienes permiso para importar membresías' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar membresías' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { rows?: FilaEntrada[]; batchId?: string } | null;
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
   const { data: etapasCupo, error: errE } = await admin.from('launch_stages').select('plan_id')
     .eq('studio_id', sesion.studioId).eq('al_completar', 'CERRAR').not('limite_plazas', 'is', null)
     .lte('fecha_inicio', ahoraISO).gt('fecha_fin', ahoraISO);
-  if (errE) return errorInterno('suscripciones:import:etapas', errE, 'No se ha podido comprobar el catálogo. Inténtalo de nuevo.');
+  if (errE) return errorInterno('suscripciones:import:etapas', errE, 'No se ha podido comprobar el catálogo. Intentalo de nuevo.');
   const planesConCupo = new Set((etapasCupo ?? []).map(e => e.plan_id as string));
 
   const planPorNombre = new Map<string, { id: string; tipo: string; sesiones: number | null; validezDias: number | null }>();
@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
     }
     const socioId = socioPorEmail.get(email);
     if (!socioId) {
-      errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ninguna socia con ese email (impórtala primero)' });
+      errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ninguna socia con ese email (importala primero)' });
       return;
     }
     if (!planNombre) {
@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
       return;
     }
     if (planesConCupo.has(plan.id)) {
-      errores.push({ fila: numFila, email: emailRaw, motivo: `«${planNombre}» tiene una etapa de lanzamiento con lugares limitados en curso: véndelo desde el mostrador` });
+      errores.push({ fila: numFila, email: emailRaw, motivo: `«${planNombre}» tiene una etapa de lanzamiento con lugares limitados en curso: vendelo desde el mostrador` });
       return;
     }
 
@@ -199,7 +199,7 @@ export async function POST(req: NextRequest) {
       }
       return errorInterno('suscripciones:import', error,
         `Se han importado ${importadas} membresías y el proceso se ha detenido ahí. `
-        + 'Comprueba que las socias y los planes del archivo existan ya en tu cuenta, y vuelve a subirlo.',
+        + 'Comprobá que las socias y los planes del archivo existan ya en tu cuenta, y volvé a subirlo.',
         500,
         { importadas, duplicadas, caducadas, conRenovacion, errores },
       );

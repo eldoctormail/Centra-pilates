@@ -50,13 +50,13 @@ test('Mi web: dirección, widgets, quién te encuentra y presentación; un «no�
   });
   const p = page.getByTestId('mi-web-escaparate');
   await expect(p).toBeVisible({ timeout: 90_000 });
-  await expect(p.getByRole('heading', { name: 'Explora más widgets' })).toBeVisible();
+  await expect(p.getByRole('heading', { name: 'Explorá más widgets' })).toBeVisible();
   for (const id of ['#paso-direccion', '#paso-widgets', '#paso-quien-la-ve', '#network', '#paso-presentacion']) {
     await expect(p.locator(id)).toBeVisible();
   }
 
   await p.locator('#paso-presentacion + div').getByRole('button', { name: /Escribir|Cambiar/ }).click();
-  await expect(page.getByRole('dialog').getByLabel('Cómo te presentas')).toBeVisible();
+  await expect(page.getByRole('dialog').getByLabel('Cómo te presentás')).toBeVisible();
   await page.keyboard.press('Escape');
 
   const interruptor = p.getByRole('switch', { name: 'Aparecer en Centra Network' });
@@ -67,7 +67,7 @@ test('Mi web: dirección, widgets, quién te encuentra y presentación; un «no�
   await expect(interruptor).toHaveAttribute('aria-checked', antes!);
 });
 
-test('en el móvil no hay desplazamiento horizontal', async ({ page }) => {
+test('en el celular no hay desplazamiento horizontal', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   for (const tab of ['marca', 'web']) {
     await abrir(page, `configuracion?tab=${tab}`);

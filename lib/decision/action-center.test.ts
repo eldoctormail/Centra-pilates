@@ -21,10 +21,10 @@ function rec(p: Partial<RecomendacionResumible> = {}): RecomendacionResumible {
 test('separa lo que cuesta dinero de lo que puede ganarlo', () => {
   const r = resumirAcciones([
     rec({ riesgo: 'PERDIDA', titulo: 'Laura se va' }),
-    rec({ riesgo: 'OPORTUNIDAD', titulo: 'Abre otra clase' }),
+    rec({ riesgo: 'OPORTUNIDAD', titulo: 'Abrí otra clase' }),
   ]);
   assert.deepEqual(r.atencion.map(x => x.titulo), ['Laura se va']);
-  assert.deepEqual(r.oportunidades.map(x => x.titulo), ['Abre otra clase']);
+  assert.deepEqual(r.oportunidades.map(x => x.titulo), ['Abrí otra clase']);
   assert.equal(r.vacio, false);
 });
 

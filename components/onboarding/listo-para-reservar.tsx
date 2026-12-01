@@ -176,7 +176,7 @@ export function ListoParaReservar({
     // ⚠️ Sin feedback falso de éxito: el portapapeles falla de verdad en
     // Safari fuera de un gesto y en contextos no seguros, y decir «Copiado»
     // con el portapapeles vacío es peor que no decir nada.
-    setError('No hemos podido copiar. Selecciona el enlace y cópialo a mano.');
+    setError('No hemos podido copiar. Seleccioná el enlace y copialo a mano.');
   }, [url, esPropietaria]);
 
   // La hoja nativa de compartir (WhatsApp, Instagram, Mensajes…) solo donde es
@@ -192,7 +192,7 @@ export function ListoParaReservar({
     try {
       await navigator.share({
         title: nombreEstudio,
-        text: `¡Ya tienes la app de ${nombreEstudio}! Entra con tu email y reserva tus clases.`,
+        text: `¡Ya tenés la app de ${nombreEstudio}! Entrá con tu email y reservá tus clases.`,
         url,
       });
       capturarEvento('enlace_compartido', { via: 'nativo' });
@@ -200,12 +200,12 @@ export function ListoParaReservar({
     } catch (e) {
       // Cerrar la hoja sin elegir nada NO es un fallo, y no cuenta como compartido.
       if (e instanceof DOMException && e.name === 'AbortError') return;
-      setError('No hemos podido abrir el menú de compartir. Copia el enlace y pégalo donde quieras.');
+      setError('No hemos podido abrir el menú de compartir. Copiá el enlace y pegalo donde quieras.');
     }
   }, [url, nombreEstudio, esPropietaria]);
 
   const textoWhatsApp = encodeURIComponent(
-    `¡Ya tienes la app de ${nombreEstudio}! Entra aquí con tu email y reserva tus clases: ${url}`,
+    `¡Ya tenés la app de ${nombreEstudio}! Entrá acá con tu email y reservá tus clases: ${url}`,
   );
 
   return (
@@ -259,14 +259,14 @@ export function ListoParaReservar({
         </h2>
         <p className="mx-auto mt-2 max-w-[520px] text-[14px] leading-relaxed text-muted-foreground">
           {clasesCreadas > 0 && (
-            <>Has dejado <strong className="text-foreground">{clasesCreadas === 1 ? '1 clase' : `${clasesCreadas} clases`}</strong> {clasesCreadas === 1 ? 'programada' : 'programadas'}. </>
+            <>Dejaste <strong className="text-foreground">{clasesCreadas === 1 ? '1 clase' : `${clasesCreadas} clases`}</strong> {clasesCreadas === 1 ? 'programada' : 'programadas'}. </>
           )}
           {/* La promesa, solo cuando es verdad (`finalDelParrafo`): con un no se
               queda en «abierta», salvo con la página oculta, que lo cuenta el
               aviso; y mientras el servidor contesta, ni lo uno ni lo otro. En el
               paso 7 del alta, con el SÍ, la frase de la maqueta. */}
           {nombreClase && comprobado
-            ? 'Tus clientes entran con su email, sin descargarse nada, y la reservan desde el móvil. Mándales el enlace de tu app: así llega tu primera reserva.'
+            ? 'Tus clientes entran con su email, sin descargarse nada, y la reservan desde el celular. Mandales el enlace de tu app: así llega tu primera reserva.'
             : finalParrafo}
         </p>
         {nombreClase && comprobado && (
@@ -357,7 +357,7 @@ export function ListoParaReservar({
           )}
 
           <p className="mt-5 text-[12.5px] leading-relaxed text-muted-foreground">
-            Pégalo en tu Instagram, en el grupo de WhatsApp o donde ya hablas con tus clientes.
+            Pegalo en tu Instagram, en el grupo de WhatsApp o donde ya hablás con tus clientes.
             Entran con su email y un código, sin descargarse nada.
           </p>
           {/* Solo si el servidor lo ha mandado de verdad: sale una vez y con el SÍ. */}
@@ -394,7 +394,7 @@ export function ListoParaReservar({
             recarga={0}
             escala={ESCALA_MOVIL}
             onCargada={alCargar}
-            pie={{ cargando: 'Cargando tu app…', cargada: 'Es tu app real, no un ejemplo. Tócala: aquí no se reserva nada.' }}
+            pie={{ cargando: 'Cargando tu app…', cargada: 'Es tu app real, no un ejemplo. Tocala: acá no se reserva nada.' }}
           />
         </div>
         </div>

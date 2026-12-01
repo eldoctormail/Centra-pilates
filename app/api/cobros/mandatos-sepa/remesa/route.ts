@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
   if (limited) return limited;
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeMoverDinero(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para generar remesas' }, { status: 403 });
+  if (!puedeMoverDinero(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para generar remesas' }, { status: 403 });
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
 
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
     const iban = descifrarIban(m.iban as string, sesion.studioId, m.id as string, claves);
     if (!iban) {
       return errorInterno('cobros/mandatos-sepa/remesa:descifrar', new Error(`mandato ${m.id as string} ilegible`),
-        'No se ha podido leer el IBAN de una domiciliación. Avísanos y no generes la remesa todavía.');
+        'No se ha podido leer el IBAN de una domiciliación. Avisanos y no generes la remesa todavía.');
     }
     mandatos.push({ socioId: m.socio_id as string, iban, refMandato: m.ref_mandato as string, fechaFirma: m.fecha_firma as string });
   }

@@ -7,7 +7,7 @@ import {
 import { revocarToken } from '@/lib/gmail';
 import { revocarGmailEnGoogle } from '@/lib/integraciones/desconectar-gmail';
 
-const NO_SE_HA_PODIDO = 'No se ha podido desconectar Gmail. Vuelve a intentarlo.';
+const NO_SE_HA_PODIDO = 'No se ha podido desconectar Gmail. Volvé a intentarlo.';
 
 // Lo único que queda de Gmail (retirado el 1-oct-2026): desconectarlo. Borra el
 // token guardado y el email que pinta la fila, y revoca el permiso en Google

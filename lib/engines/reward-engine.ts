@@ -5,7 +5,7 @@ import type { RewardRule, RewardAction, RewardTrigger, RewardTriggerDef, MemberC
 // cuántos créditos vale cada uno — eso vive en RewardRule, nunca aquí.
 export const REWARD_TRIGGERS: RewardTriggerDef[] = [
   { trigger: 'ASISTENCIA_CLASE', nombre: 'Asistir a clase', descripcion: 'El cliente hace check-in en una reserva confirmada.' },
-  { trigger: 'RENOVACION_PLAN', nombre: 'Renovar plan', descripcion: 'Paga la renovación de su plan o bono, o vuelve a comprar el mismo si el anterior terminó hace 60 días o menos. Si el cobro se devuelve, se retiran.' },
+  { trigger: 'RENOVACION_PLAN', nombre: 'Renovar plan', descripcion: 'Pagá la renovación de su plan o bono, o volvé a comprar el mismo si el anterior terminó hace 60 días o menos. Si el cobro se devuelve, se retiran.' },
   { trigger: 'REFERIDO_AMIGO', nombre: 'Traer un amigo', descripcion: 'Un amigo referido asiste a su primera clase (no basta con registrarse).' },
   { trigger: 'SEMANA_COMPLETA', nombre: 'Completar una semana', descripcion: 'Asiste a todas las clases que tenía reservadas en la semana.' },
   { trigger: 'PRIMERA_RESERVA', nombre: 'Primera reserva', descripcion: 'El cliente reserva una clase por primera vez.' },
@@ -102,11 +102,11 @@ export function validarCanje(
   }
   if (item.limitePorSocia != null && (ctx.canjesPrevios ?? 0) >= item.limitePorSocia) {
     return item.limitePorSocia === 1
-      ? { error: 'Ya has canjeado esta recompensa.' }
-      : { error: `Ya la has canjeado ${item.limitePorSocia} veces, que es el máximo.` };
+      ? { error: 'Ya canjeaste esta recompensa.' }
+      : { error: `Ya la canjeaste ${item.limitePorSocia} veces, que es el máximo.` };
   }
   if (item.stock != null && item.stock <= 0) return { error: 'Sin stock disponible.' };
-  if (saldo < item.costeCreditos) return { error: 'No tienes créditos suficientes todavía.' };
+  if (saldo < item.costeCreditos) return { error: 'No tenés créditos suficientes todavía.' };
   return { ok: true };
 }
 

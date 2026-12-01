@@ -33,7 +33,7 @@ export function BotonRemesaSepa() {
       <button
         type="button"
         onClick={() => setAbierto(true)}
-        title="Genera el fichero de domiciliaciones (SEPA, cuaderno 19.14) con los recibos pendientes de quien tenga la domiciliación firmada. Se sube al banco desde su web."
+        title="Generá el archivo de domiciliaciones (SEPA, cuaderno 19.14) con los recibos pendientes de quien tenga la domiciliación firmada. Se sube al banco desde su web."
         className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
       >
         <Landmark size={15} aria-hidden />
@@ -149,7 +149,7 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
       const extra = (caidos = 0) => [...(caidos > 0 ? [avisoYaNoPendientes(caidos)] : []), ...extras].map(t => ` ${t}`).join('');
       if (previa.nAdeudos === 0) {
         setAviso((previa.sinMandato > 0
-          ? `Ningún recibo pendiente tiene mandato SEPA (${previa.sinMandato} sin domiciliar). Añade el mandato en la ficha de cada cliente.`
+          ? `Ningún recibo pendiente tiene mandato SEPA (${previa.sinMandato} sin domiciliar). Agregá el mandato en la ficha de cada cliente.`
           : 'No hay recibos pendientes que remesar.') + extra());
         return;
       }
@@ -163,7 +163,7 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
         },
         generarXml: (ids, fechaCargo) => {
           const final = construir(ids, fechaCargo);
-          if (final.nAdeudos !== ids.length) throw new Error('remesa: el fichero no lleva todos los recibos marcados');
+          if (final.nAdeudos !== ids.length) throw new Error('remesa: el archivo no lleva todos los recibos marcados');
           return final.xml;
         },
         desmarcar: async ids => {
@@ -172,7 +172,7 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
         },
       });
       if (r.paso === 'SIN_MARCAR') {
-        setAviso('No se pudo preparar la remesa. Inténtalo de nuevo.');
+        setAviso('No se pudo preparar la remesa. Intentalo de nuevo.');
         return;
       }
       if (r.paso === 'NINGUNO_PENDIENTE') {
@@ -193,10 +193,10 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      setAviso(`Fichero listo: ${r.ids.length} recibo(s), cargo pedido para el ${fechaCorta(r.fechaCargo, hoyEnEstudio())}.${previa.sinMandato > 0 ? ` (${previa.sinMandato} recibo(s) sin mandato quedaron fuera.)` : ''}${extra(r.caidos)} Súbelo a la web de tu banco.`, true);
+      setAviso(`Archivo listo: ${r.ids.length} recibo(s), cargo pedido para el ${fechaCorta(r.fechaCargo, hoyEnEstudio())}.${previa.sinMandato > 0 ? ` (${previa.sinMandato} recibo(s) sin mandato quedaron fuera.)` : ''}${extra(r.caidos)} Subilo a la web de tu banco.`, true);
     } catch {
       // Antes de marcar (lecturas o la previa del fichero): no se ha tocado nada.
-      setAviso('No se pudo preparar la remesa. Inténtalo de nuevo.');
+      setAviso('No se pudo preparar la remesa. Intentalo de nuevo.');
     } finally {
       generando.current = false;
     }
@@ -215,7 +215,7 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
   if (estadoMandatosSepa === 'error' || fase.tipo === 'sin_leer') {
     return (
       <Cuerpo onCerrar={onCerrar}>
-        <p className="text-sm text-foreground">No hemos podido leer las domiciliaciones. No se ha preparado nada: cierra y vuelve a intentarlo.</p>
+        <p className="text-sm text-foreground">No hemos podido leer las domiciliaciones. No se ha preparado nada: cerrá y volvé a intentarlo.</p>
       </Cuerpo>
     );
   }
@@ -223,7 +223,7 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
     return (
       <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
         <Loader2 size={18} className="animate-spin" aria-hidden />
-        {fase.tipo === 'generando' ? 'Preparando el fichero…' : 'Mirando qué recibos pueden ir al banco…'}
+        {fase.tipo === 'generando' ? 'Preparando el archivo…' : 'Mirando qué recibos pueden ir al banco…'}
       </div>
     );
   }
@@ -251,7 +251,7 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
           type="button" onClick={() => void generar()} disabled={n === 0}
           className="flex-1 rounded-xl bg-primary py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {n === 0 ? 'Nada que enviar' : `Generar el fichero (${n})`}
+          {n === 0 ? 'Nada que enviar' : `Generar el archivo (${n})`}
         </button>
       )}
     >
@@ -270,7 +270,7 @@ function Remesa({ onCerrar, onOcupado }: { onCerrar: () => void; onOcupado: (o: 
             ))}
           </ul>
           <p className="text-[12.5px] text-muted-foreground">
-            Al generarlo, estos recibos pasan a «En el banco» y se descarga el fichero para subirlo a la web de tu banco.
+            Al generarlo, estos recibos pasan a «En el banco» y se descarga el archivo para subirlo a la web de tu banco.
             Antes se vuelve a comprobar cada uno: si alguno se ha cobrado mientras tanto, no va.
           </p>
         </>

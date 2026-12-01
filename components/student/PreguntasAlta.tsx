@@ -51,7 +51,7 @@ export function PreguntasAlta({ estado, onCompletada }: {
     const local = validarRespuestas(preguntas, valores);
     if (!local.ok) {
       setErrores(local.errores);
-      setError('Revisa las preguntas marcadas.');
+      setError('Revisá las preguntas marcadas.');
       return;
     }
     setGuardando(true);
@@ -81,7 +81,7 @@ export function PreguntasAlta({ estado, onCompletada }: {
           <div>
             <h1 className="t-h1">Antes de empezar</h1>
             <p className="t-body t-dim" style={{ marginTop: 8 }}>
-              {estudio.nombre} necesita saber un poco más de ti. Solo te lo preguntamos una vez.
+              {estudio.nombre} necesita saber un poco más de vos. Solo te lo preguntamos una vez.
             </p>
           </div>
 
@@ -90,7 +90,7 @@ export function PreguntasAlta({ estado, onCompletada }: {
           ))}
 
           {error && <p role="alert" className="note note--danger">{error}</p>}
-          {!online && <p className="note note--warn">Necesitas conexión para guardar tus respuestas.</p>}
+          {!online && <p className="note note--warn">Necesitás conexión para guardar tus respuestas.</p>}
           <Button type="submit" full loading={guardando} disabled={!online}>Guardar y continuar</Button>
         </form>
       </main>

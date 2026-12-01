@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { calcularVariacionPct } from './ventas-por-tipo.ts';
 
-test('calcularVariacionPct: sube un 20%', () => {
+test('calcularVariacionPct: subí un 20%', () => {
   assert.equal(calcularVariacionPct(120, 100), 20);
 });
 

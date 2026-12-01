@@ -60,7 +60,7 @@ export default function FichajePage() {
       if (a === 'entrada') toast(r.yaAbierta ? 'Ya tenías la jornada abierta' : 'Entrada registrada');
       else toast(r.yaCerrada ? 'Ya tenías la jornada cerrada' : `Salida registrada · ${duracion(r.minutos ?? 0)}`);
     } catch {
-      toast('No hemos podido registrarlo. Inténtalo de nuevo.', { variant: 'error' });
+      toast('No hemos podido registrarlo. Intentalo de nuevo.', { variant: 'error' });
     } finally {
       setEnviando(false);
     }
@@ -77,7 +77,7 @@ export default function FichajePage() {
   const recordar = !autonoma && !abierta && proxima && minutosHasta != null && minutosHasta <= (actual?.ventanaMinutos ?? 10);
   const revisar = Boolean(abierta?.requiereRevision);
   const pastilla = revisar
-    ? { texto: 'Revisa tu salida', color: 'var(--warning)' }
+    ? { texto: 'Revisá tu salida', color: 'var(--warning)' }
     : abierta ? { texto: 'Jornada abierta', color: 'var(--success)' }
       : { texto: jornadasHoy > 0 ? 'Jornada cerrada' : 'Sin fichar', color: 'var(--subtle-foreground)' };
 
@@ -87,7 +87,7 @@ export default function FichajePage() {
       <div className="px stack" style={{ ['--gap' as string]: 'var(--s-4)', marginTop: 14, maxWidth: 560 }}>
         {estado === 'loading' && !actual && <ListSkeleton n={2} h={96} />}
         {estado === 'error' && !actual && <ErrorState cuerpo="No hemos podido cargar tu fichaje." onRetry={reintentar} />}
-        {estado === 'offline' && !actual && <OfflineState cuerpo="Para fichar necesitas conexión." />}
+        {estado === 'offline' && !actual && <OfflineState cuerpo="Para fichar necesitás conexión." />}
 
         {actual && (
           <>
@@ -102,26 +102,26 @@ export default function FichajePage() {
                   <p className="t-num" data-testid="fichaje-tiempo" style={{ margin: '12px 0 0', fontSize: 38, fontFamily: 'var(--font-heading)', fontWeight: 'var(--heading-weight)', lineHeight: 1.1 }}>{duracion(transcurrido)}</p>
                   <p className="t-meta" style={{ margin: '6px 0 0' }}>Entraste a las {hora(abierta.checkInAt)}</p>
                   {jornadasHoy > 0 && (
-                    <p className="t-meta" data-testid="fichaje-hoy-total" style={{ margin: '2px 0 0' }}>Hoy llevas {duracion(cerradoHoy + transcurrido)} en total</p>
+                    <p className="t-meta" data-testid="fichaje-hoy-total" style={{ margin: '2px 0 0' }}>Hoy llevás {duracion(cerradoHoy + transcurrido)} en total</p>
                   )}
                 </>
               ) : jornadasHoy > 0 ? (
                 <>
                   <p className="t-num" data-testid="fichaje-hoy-total" style={{ margin: '12px 0 0', fontSize: 38, fontFamily: 'var(--font-heading)', fontWeight: 'var(--heading-weight)', lineHeight: 1.1 }}>{duracion(cerradoHoy)}</p>
                   <p className="t-meta" style={{ margin: '6px 0 0' }}>
-                    Trabajado hoy{jornadasHoy > 1 ? `, en ${jornadasHoy} jornadas` : ''}. Si vuelves más tarde, ficha otra entrada.
+                    Trabajado hoy{jornadasHoy > 1 ? `, en ${jornadasHoy} jornadas` : ''}. Si volvés más tarde, ficha otra entrada.
                   </p>
                 </>
               ) : (
-                <p className="t-body" style={{ margin: '12px 0 0', fontWeight: 700 }}>No has fichado la entrada hoy</p>
+                <p className="t-body" style={{ margin: '12px 0 0', fontWeight: 700 }}>No fichaste la entrada hoy</p>
               )}
             </div>
             )}
 
             {revisar && (
               <p className="note note--warn" style={{ margin: 0 }} data-testid="fichaje-aviso-revisar">
-                Llevas muchas horas con la jornada abierta: ¿se te olvidó fichar la salida? Si la fichas ahora, contará hasta
-                este momento. Fíchala y avisa al estudio de tu hora real para que la corrija.
+                Llevás muchas horas con la jornada abierta: ¿se te olvidó fichar la salida? Si la fichas ahora, contará hasta
+                este momento. Fichala y avisá al estudio de tu hora real para que la corrija.
               </p>
             )}
             {recordar && (
@@ -132,7 +132,7 @@ export default function FichajePage() {
               <div className="card" data-testid="fichaje-autonoma" style={{ padding: '16px 16px 18px' }}>
                 <p className="t-body" style={{ margin: 0, fontWeight: 800 }}>Como autónoma, no fichas jornada</p>
                 <p className="t-meta" style={{ margin: '5px 0 0', lineHeight: 1.5 }}>
-                  Tus horas salen de las clases que das. Pulsa «Empezar clase» en Hoy cuando empieces; al acabar no tienes que
+                  Tus horas salen de las clases que das. Tocá «Empezar clase» en Hoy cuando empieces; al acabar no tenés que
                   hacer nada. Si se te olvida, Hoy te preguntará después si la diste.
                 </p>
               </div>
@@ -166,12 +166,12 @@ export default function FichajePage() {
                 ¿Cómo funciona el fichaje?<Icono nombre="mas" tamano={16} stroke="var(--accent)" style={{ flexShrink: 0 }} />
               </summary>
               <ul style={{ margin: 0, padding: '0 15px 14px 32px', fontSize: 'var(--t-small)', lineHeight: 1.55, color: 'var(--muted-foreground)', display: 'grid', gap: 6 }}>
-                <li>Ficha la entrada al llegar al estudio y la salida al irte. Si trabajas mañana y tarde, ficha cada tramo: son dos jornadas.</li>
+                <li>Ficha la entrada al llegar al estudio y la salida al irte. Si trabajás mañana y tarde, ficha cada tramo: son dos jornadas.</li>
                 <li>Es tu registro de jornada: {estudio.nombre} ve la hora de entrada y de salida de cada día, y lo que suma el mes.</li>
-                <li>¿Te equivocaste o se te olvidó fichar? Avisa al estudio: lo corrige y queda constancia de qué cambió y por qué.</li>
-                <li>Además, cada clase se empieza desde Hoy con «Empezar clase» (o al pasar lista). Termina sola a su hora; si acabas antes, pulsa «Terminé antes».</li>
-                <li>Si trabajas como autónoma no fichas jornada: tus horas salen de esas clases. Si se te olvida empezar una, Hoy te pregunta después si la diste.</li>
-                <li>Necesitas conexión para fichar. Pulsar dos veces no crea dos entradas.</li>
+                <li>¿Te equivocaste o se te olvidó fichar? Avisá al estudio: lo corrige y queda constancia de qué cambió y por qué.</li>
+                <li>Además, cada clase se empieza desde Hoy con «Empezar clase» (o al pasar lista). Termina sola a su hora; si acabás antes, tocá «Terminé antes».</li>
+                <li>Si trabajás como autónoma no fichas jornada: tus horas salen de esas clases. Si se te olvida empezar una, Hoy te pregunta después si la diste.</li>
+                <li>Necesitás conexión para fichar. Tocar dos veces no crea dos entradas.</li>
               </ul>
             </details>
           </>

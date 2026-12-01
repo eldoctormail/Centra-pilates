@@ -46,7 +46,7 @@ test('un nombre que es también una palabra de la nota no se come el síntoma', 
   assert.equal(t.texto, 'La instructora corrige la postura');
 });
 
-test('la nota dictada pasa por aquí antes de salir hacia la IA', () => {
+test('la nota dictada pasa por acá antes de salir hacia la IA', () => {
   const ruta = readFileSync(join(import.meta.dirname, '..', '..', 'app/api/ai/instructor-note/route.ts'), 'utf8');
   assert.match(ruta, /seudonimizar\(texto,/);
   assert.match(ruta, /content: seudo\.texto/);

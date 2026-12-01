@@ -78,7 +78,7 @@ test('todo .ilike() pasa su patrón por escaparLike', () => {
   assert.deepEqual(
     sinEscapar, [],
     'hay .ilike() sin escaparLike. El valor ES el patrón: un "%" convierte el '
-    + 'filtro en "devuélvemelo todo". Usa escaparLike() o añade el sitio a '
+    + 'filtro en "devolvémelo todo". Usá escaparLike() o agregá el sitio a '
     + 'EXCEPCIONES explicando por qué el patrón es una constante del código.',
   );
 });

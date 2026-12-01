@@ -99,12 +99,12 @@ test('extraerContenidoDeMarca: combina TODOS los data-dc-script del documento, n
   const html =
     bloqueProps({ studioName: { editor: 'text', default: 'Estudio Alma' }, brand: { editor: 'color', default: '#333B24' } }) +
     bloqueProps({ acento: { editor: 'color', default: '#C9A15A' } }) +
-    bloqueProps({ titular: { editor: 'text', default: 'Encuentra tu calma' } });
+    bloqueProps({ titular: { editor: 'text', default: 'Encontrá tu calma' } });
 
   const r = extraerContenidoDeMarca(html);
   assert.equal(r.primary, '#333B24');
   assert.equal(r.secondary, '#C9A15A');
-  assert.equal(r.reservarTitular, 'Encuentra tu calma');
+  assert.equal(r.reservarTitular, 'Encontrá tu calma');
 });
 
 test('extraerContenidoDeMarca: reparte el texto de más corto (CTA) a más largo (sobre nosotros)', () => {
@@ -112,7 +112,7 @@ test('extraerContenidoDeMarca: reparte el texto de más corto (CTA) a más largo
     bloqueProps({ brand: { editor: 'color', default: '#333B24' } }) +
     bloqueProps({
       boton: { editor: 'text', default: 'Reservar' },
-      titular: { editor: 'text', default: 'Encuentra tu calma interior' },
+      titular: { editor: 'text', default: 'Encontrá tu calma interior' },
       subtitulo: { editor: 'text', default: 'Clases de pilates reformer y mat, para todos los niveles' },
       sobreTitulo: { editor: 'text', default: 'Quiénes somos' },
       sobreTexto: { editor: 'text', default: 'Somos un estudio boutique con más de diez años de experiencia enseñando pilates en el centro de la ciudad, con instructoras certificadas y un ambiente cercano.' },
@@ -120,7 +120,7 @@ test('extraerContenidoDeMarca: reparte el texto de más corto (CTA) a más largo
 
   const r = extraerContenidoDeMarca(html);
   assert.equal(r.reservarCta, 'Reservar');
-  assert.equal(r.reservarTitular, 'Encuentra tu calma interior');
+  assert.equal(r.reservarTitular, 'Encontrá tu calma interior');
   assert.equal(r.reservarSubtitulo, 'Clases de pilates reformer y mat, para todos los niveles');
   assert.equal(r.reservarSobreTitulo, 'Quiénes somos');
   assert.match(r.reservarSobreTexto, /^Somos un estudio boutique/);
@@ -130,17 +130,17 @@ test('extraerContenidoDeMarca: con menos de cinco textos, rellena los huecos cor
   const html = bloqueProps({
     brand: { editor: 'color', default: '#333B24' },
     boton: { editor: 'text', default: 'Reservar' },
-    titular: { editor: 'text', default: 'Encuentra tu calma' },
+    titular: { editor: 'text', default: 'Encontrá tu calma' },
   });
   const r = extraerContenidoDeMarca(html);
   assert.equal(r.reservarCta, 'Reservar');
-  assert.equal(r.reservarTitular, 'Encuentra tu calma');
+  assert.equal(r.reservarTitular, 'Encontrá tu calma');
   assert.equal(r.reservarSubtitulo, '');
   assert.equal(r.reservarSobreTitulo, '');
   assert.equal(r.reservarSobreTexto, '');
 });
 
-test('extraerContenidoDeMarca: con más de cinco textos, el último hueco (sobre nosotros) coge el MÁS LARGO, no el quinto en orden', () => {
+test('extraerContenidoDeMarca: con más de cinco textos, el último hueco (sobre nosotros) toma el MÁS LARGO, no el quinto en orden', () => {
   // Seis candidatos: el 5º más corto ("medio", 80 y pico caracteres) NO debe
   // ganar el hueco de "sobre nosotros" — tiene que ganarlo "largo" (el
   // verdaderamente más largo de los seis), aunque quede sexto en el orden.
@@ -152,7 +152,7 @@ test('extraerContenidoDeMarca: con más de cinco textos, el último hueco (sobre
     brand: { editor: 'color', default: '#333B24' },
     a: { editor: 'text', default: 'Ir' },
     b: { editor: 'text', default: 'Reservar ya' },
-    c: { editor: 'text', default: 'Encuentra tu calma interior' },
+    c: { editor: 'text', default: 'Encontrá tu calma interior' },
     d: { editor: 'text', default: 'Clases para todos los niveles, mañana y tarde' },
     e: { editor: 'text', default: medio },
     f: { editor: 'text', default: largo },
@@ -175,7 +175,7 @@ test('extraerContenidoDeMarca: studioName y colores nunca se cuelan como texto',
 });
 
 test('extraerContenidoDeMarca: trunca un texto que se pasa del límite de su campo', () => {
-  const ctaLargo = 'Reserva tu clase de pilates reformer ahora mismo, lugares limitados';
+  const ctaLargo = 'Reservá tu clase de pilates reformer ahora mismo, lugares limitados';
   const html = bloqueProps({ boton: { editor: 'text', default: ctaLargo } });
   const r = extraerContenidoDeMarca(html);
   assert.equal(r.reservarCta.length, 28); // RESERVAR_CTA_MAX
@@ -198,12 +198,12 @@ test('extraerContenidoDeMarca: ⚠️ "sobreTitulo" clasifica como título de "s
   const html = bloqueProps({
     sobreTitulo: { editor: 'text', default: 'Quiénes somos' },
     sobreTexto: { editor: 'text', default: 'Un estudio boutique en el centro.' },
-    titular: { editor: 'text', default: 'Encuentra tu calma' },
+    titular: { editor: 'text', default: 'Encontrá tu calma' },
   });
   const r = extraerContenidoDeMarca(html);
   assert.equal(r.reservarSobreTitulo, 'Quiénes somos');
   assert.equal(r.reservarSobreTexto, 'Un estudio boutique en el centro.');
-  assert.equal(r.reservarTitular, 'Encuentra tu calma');
+  assert.equal(r.reservarTitular, 'Encontrá tu calma');
 });
 
 test('extraerContenidoDeMarca: sin ningún data-props, todo vacío o de fábrica — nunca lanza', () => {

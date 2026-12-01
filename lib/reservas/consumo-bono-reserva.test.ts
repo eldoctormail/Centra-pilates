@@ -180,7 +180,7 @@ test('⚠️ muere entre crear la reserva y descontar: el reintento descuenta ex
   // …y aquí el proceso muere: nadie llama al descuento.
   const reintento = await descontarSesionDeReserva(bd.cliente, { ...PEDIDO, reservaId: 'res-1', reintento: true });
   assert.equal(reintento.resultado, 'CONSUMIDA');
-  assert.equal(efectosTrasConsumo('CONFIRMADA', reintento, true), true, 'la primera vez no llegó a avisar: avisa ahora');
+  assert.equal(efectosTrasConsumo('CONFIRMADA', reintento, true), true, 'la primera vez no llegó a avisar: avisá ahora');
 
   const otro = await descontarSesionDeReserva(bd.cliente, { ...PEDIDO, reservaId: 'res-1', reintento: true });
   assert.equal(otro.resultado, 'YA_CONSUMIDA');
@@ -335,7 +335,7 @@ function cuerpoDe(fuente: string, nombre: string): string {
 
 test('⚠️ todo cobro de bono en servidor dice de QUÉ reserva es, y nunca «sin reserva»', () => {
   const llamadas = [...ADMIN.matchAll(/consumirBonoServidor\(admin/g)].map(m => llamadaDesde(ADMIN, m.index!));
-  assert.ok(llamadas.length >= 3, 'no se encuentran las llamadas: revisa este guardián');
+  assert.ok(llamadas.length >= 3, 'no se encuentran las llamadas: revisá este guardián');
   for (const l of llamadas) {
     assert.match(l, /reservaId/, `cobro sin reserva: ${l}`);
     assert.doesNotMatch(l, /\?\?\s*null/, `cobro con reserva posiblemente nula: ${l}`);

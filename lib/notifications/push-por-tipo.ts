@@ -41,7 +41,7 @@ export const PUSH_POR_TIPO: Record<RolConPushPorTipo, GrupoPush[]> = {
         { evento: EVENTOS.RESERVA_CONFIRMADA, titulo: 'Reserva confirmada' },
         {
           evento: EVENTOS.RESERVA_OFERTA_LISTA_ESPERA, titulo: 'Lugar libre en la lista de espera',
-          detalle: 'Tienes un plazo para aceptarla: sin este aviso puedes perderla',
+          detalle: 'Tenés un plazo para aceptarla: sin este aviso podés perderla',
         },
         { evento: EVENTOS.RESERVA_PLAZA_LIBERADA, titulo: 'Lugar conseguido desde la lista de espera' },
         { evento: EVENTOS.RESERVA_PLAZA_FIJA_NO_MATERIALIZADA, titulo: 'Tu clase fija no se ha podido reservar' },
@@ -77,7 +77,7 @@ export const PUSH_POR_TIPO: Record<RolConPushPorTipo, GrupoPush[]> = {
         { evento: EVENTOS.POST_COMUNIDAD_NUEVO, titulo: 'Novedades en el tablón' },
         { evento: EVENTOS.DOCUMENTO_SOCIO_NUEVO, titulo: 'Documentos nuevos' },
         { evento: EVENTOS.OPENING_ABRIMOS, titulo: 'Aviso de que el estudio abre' },
-        { evento: EVENTOS.DENUNCIA_RESUELTA, titulo: 'Respuesta a lo que has denunciado' },
+        { evento: EVENTOS.DENUNCIA_RESUELTA, titulo: 'Respuesta a lo que denunciaste' },
         { evento: EVENTOS.CONTENIDO_RETIRADO, titulo: 'Algo tuyo retirado por el estudio' },
       ],
     },
@@ -102,15 +102,15 @@ export const PUSH_POR_TIPO: Record<RolConPushPorTipo, GrupoPush[]> = {
       titulo: 'Mensajes',
       tipos: [
         { evento: EVENTOS.MENSAJE_RECIBIDO, titulo: 'Mensajes nuevos' },
-        { evento: EVENTOS.DENUNCIA_RESUELTA, titulo: 'Respuesta a lo que has denunciado' },
+        { evento: EVENTOS.DENUNCIA_RESUELTA, titulo: 'Respuesta a lo que denunciaste' },
         { evento: EVENTOS.CONTENIDO_RETIRADO, titulo: 'Algo tuyo retirado por el estudio' },
       ],
     },
     {
       titulo: 'Centra Network',
       tipos: [
-        { evento: EVENTOS.RED_VACANTE_ENCAJA, titulo: 'Vacantes que encajan contigo' },
-        { evento: EVENTOS.RED_CONTACTO_SOLICITADO, titulo: 'Un estudio quiere contactar contigo' },
+        { evento: EVENTOS.RED_VACANTE_ENCAJA, titulo: 'Vacantes que encajan con vos' },
+        { evento: EVENTOS.RED_CONTACTO_SOLICITADO, titulo: 'Un estudio quiere contactar con vos' },
         { evento: EVENTOS.RED_CONTACTO_ACEPTADO, titulo: 'Aceptan tu solicitud de contacto' },
         { evento: EVENTOS.RED_EXPERIENCIA_CONFIRMADA, titulo: 'Experiencia verificada' },
         { evento: EVENTOS.RED_EXPERIENCIA_RECHAZADA, titulo: 'Experiencia no confirmada' },

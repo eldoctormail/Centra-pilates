@@ -37,7 +37,7 @@ test.describe('iPad vertical (768×1024)', () => {
       ['«Pasar lista»', page.getByRole('link', { name: 'Pasar lista' }).first()],
       ['«Rellenar huecos»', page.getByRole('button', { name: /^Rellenar hueco/ }).first()],
       ['«Ver todas» (Próximas clases)', page.getByRole('link', { name: 'Ver todas' })],
-      ['«Añadir un gráfico personalizado»', page.getByRole('button', { name: 'Añadir un gráfico personalizado' })],
+      ['«Agregar un gráfico personalizado»', page.getByRole('button', { name: 'Agregar un gráfico personalizado' })],
     ])).toEqual([]);
   });
 
@@ -176,7 +176,7 @@ test.describe('ficha del cliente, iPad tumbado (1024×768)', () => {
       ['«Cambiar plan»', page.getByRole('button', { name: 'Cambiar plan' })],
       ['«Reservar otra»', page.getByRole('button', { name: 'Reservar otra' })],
       ['quitar una etiqueta', page.getByRole('button', { name: 'Quitar la etiqueta reformer' })],
-      ['añadir etiqueta', page.getByRole('button', { name: 'Añadir', exact: true })],
+      ['agregar etiqueta', page.getByRole('button', { name: 'Agregar', exact: true })],
     ])).toEqual([]);
     // «Asistencia últimos meses» se quedaba en «Asistencia últimos m…» por las píldoras de al lado.
     const titulo = page.getByRole('heading', { name: 'Asistencia últimos meses' }).locator('span.truncate');

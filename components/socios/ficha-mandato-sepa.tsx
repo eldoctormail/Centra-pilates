@@ -71,7 +71,7 @@ export function FichaMandatoSepa({ socioId }: { socioId: string }) {
           <p className="text-xs text-muted-foreground mt-1">
             IBAN ····{mandato.ibanUltimos4} · mandato <span className="font-mono">{mandato.refMandato}</span> · firmado {mandato.fechaFirma.slice(0, 10).split('-').reverse().join('/')}
           </p>
-          <p className="text-[11px] text-success mt-1">Entra en la remesa del banco (cuaderno 19.14).</p>
+          <p className="text-[11px] text-success mt-1">Entrá en la remesa del banco (cuaderno 19.14).</p>
           {err && <p className="text-xs font-medium text-destructive mt-1">{err}</p>}
           <div className="flex gap-2 mt-3">
             <button onClick={abrir} className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground">Editar</button>
@@ -84,7 +84,7 @@ export function FichaMandatoSepa({ socioId }: { socioId: string }) {
             <label className={labelCls}>IBAN de la socia</label>
             <input
               className={inputCls} value={iban} onChange={e => setIban(e.target.value)} autoComplete="off"
-              placeholder={mandato ? `El guardado acaba en ${mandato.ibanUltimos4}: déjalo vacío para conservarlo` : 'ES00 0000 0000 0000 0000 0000'}
+              placeholder={mandato ? `El guardado acaba en ${mandato.ibanUltimos4}: dejalo vacío para conservarlo` : 'ES00 0000 0000 0000 0000 0000'}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -105,8 +105,8 @@ export function FichaMandatoSepa({ socioId }: { socioId: string }) {
         </div>
       ) : (
         <>
-          <p className="text-xs text-muted-foreground mt-1 mb-3">Sin mandato. Añádelo para domiciliar sus cobros por remesa bancaria.</p>
-          <button onClick={abrir} className="text-xs font-bold px-4 py-2 rounded-lg text-primary-foreground bg-primary hover:brightness-95">Añadir mandato SEPA</button>
+          <p className="text-xs text-muted-foreground mt-1 mb-3">Sin mandato. Agregalo para domiciliar sus cobros por remesa bancaria.</p>
+          <button onClick={abrir} className="text-xs font-bold px-4 py-2 rounded-lg text-primary-foreground bg-primary hover:brightness-95">Agregar mandato SEPA</button>
         </>
       )}
     </div>

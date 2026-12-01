@@ -6,5 +6,5 @@ export const size = OG_IMAGE_SIZE;
 export const contentType = OG_IMAGE_CONTENT_TYPE;
 
 export default async function Image() {
-  return generarOgImage('Cobra sin perseguir a nadie.', ES ? 'Tarjeta guardada, tres intentos escalonados y remesa SEPA 19.14.' : 'Mercado Pago desde la app, y efectivo, posnet y transferencia en el mostrador.');
+  return generarOgImage('Cobrá sin perseguir a nadie.', ES ? 'Tarjeta guardada, tres intentos escalonados y remesa SEPA 19.14.' : 'Mercado Pago desde la app, y efectivo, posnet y transferencia en el mostrador.');
 }

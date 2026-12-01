@@ -74,7 +74,7 @@ test.describe('Calendario · Repetir este mes', () => {
     await boton(page).click();
     const dialogo = page.getByTestId('confirmar-fechas');
     await expect(dialogo.getByText(/Las clases sueltas no se copian \(en \p{L}+ hay 4\)/u)).toBeVisible({ timeout: 60_000 });
-    await expect(dialogo.getByText('Los feriados de la Comunidad de Madrid vienen sin marcar; los locales de tu ciudad, no: revisa esos días.')).toBeVisible();
+    await expect(dialogo.getByText('Los feriados de la Comunidad de Madrid vienen sin marcar; los locales de tu ciudad, no: revisá esos días.')).toBeVisible();
 
     // La serie en «no renovar» viene sin marcar, con su motivo.
     const filas = dialogo.getByTestId('repetir-serie');
@@ -124,20 +124,20 @@ test.describe('Calendario · Repetir este mes', () => {
   });
 
   test('si crear falla, el diálogo sigue abierto con el motivo y no se anuncia nada', async ({ page }) => {
-    const cuenta = await abrirCalendario(page, { crear: { status: 500, body: { error: 'No se ha creado ninguna clase. Inténtalo de nuevo.' } } });
+    const cuenta = await abrirCalendario(page, { crear: { status: 500, body: { error: 'No se ha creado ninguna clase. Intentalo de nuevo.' } } });
     await boton(page).click();
     const dialogo = page.getByTestId('confirmar-fechas');
     const crear = dialogo.getByTestId('confirmar-fechas-crear');
     await expect(crear).toHaveText('Crear 6 clases', { timeout: 60_000 });
     await crear.click();
 
-    await expect(dialogo.getByRole('alert')).toHaveText('No se ha creado ninguna clase. Inténtalo de nuevo.');
+    await expect(dialogo.getByRole('alert')).toHaveText('No se ha creado ninguna clase. Intentalo de nuevo.');
     await expect(dialogo).toBeVisible();
     await expect(page.getByText(/clases creadas en/)).toHaveCount(0);
     expect(cuenta.crear.length).toBeGreaterThan(0);
   });
 
-  test('si se corta sin respuesta (504 de la plataforma), no dice «no se ha creado»: avisa de que puede haber parte y vuelve a leer el calendario', async ({ page }) => {
+  test('si se corta sin respuesta (504 de la plataforma), no dice «no se ha creado»: avisá de que puede haber parte y volvé a leer el calendario', async ({ page }) => {
     const cuenta = await abrirCalendario(page, { crear: { status: 504, body: null, texto: '<html>An error occurred with your deployment</html>' } });
     let lecturasCalendario = 0;
     page.on('request', (req) => { if (/\/api\/calendario\?desde=/.test(req.url())) lecturasCalendario++; });

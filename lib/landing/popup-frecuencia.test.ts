@@ -32,7 +32,7 @@ test('una sola vez por sesión, aunque recorra varias páginas', () => {
   assert.equal(puedeMostrar(ctx({ vistoEnEstaSesion: true })), false);
 });
 
-test('si pulsó el CTA, no vuelve a salir nunca', () => {
+test('si tocó el CTA, no vuelve a salir nunca', () => {
   const convertido = { ...REGISTRO_VACIO, convertido: true };
   assert.equal(puedeMostrar(ctx({ registro: convertido })), false);
   // Ni un año después, ni empezando sesión nueva.

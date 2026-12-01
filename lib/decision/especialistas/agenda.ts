@@ -177,7 +177,7 @@ function reglaA1(clave: string, franja: FranjaRecurrente, s: SnapshotEstudio, id
   // Coste de oportunidad mensual de las plazas que quedan sin vender en la franja.
   const valor = redondear2(plazasVacias * precioMedio * 4.33);
 
-  const motivoMotor = `Lleva ${ocurrenciasVacias} semanas con una media de ${asistentesMedios} personas (de ${referencia.aforoMaximo} lugares).${fraseTendencia(franja, ocurrenciasVacias)} O la promocionamos o la fusionamos con otra — así no pagas sala e instructora para media clase.`;
+  const motivoMotor = `Lleva ${ocurrenciasVacias} semanas con una media de ${asistentesMedios} personas (de ${referencia.aforoMaximo} lugares).${fraseTendencia(franja, ocurrenciasVacias)} O la promocionamos o la fusionamos con otra — así no pagás sala e instructora para media clase.`;
 
   return {
     especialista: 'AGENDA',
@@ -335,7 +335,7 @@ function reglaA4(
     : '';
   const fraseCandidatas = candidatas.length > 0
     ? ` Tengo ${candidatas.length} ${candidatas.length === 1 ? 'cliente compatible' : 'clientes compatibles'} a las que ofrecérsela — la primera, ${candidatas[0].nombre}, ${candidatas[0].motivo}.`
-    : ' No encuentro clientes compatibles con plan en vigor a las que ofrecérsela, así que aquí toca promoción, no avisos.';
+    : ' No encuentro clientes compatibles con plan en vigor a las que ofrecérsela, así que acá toca promoción, no avisos.';
 
   const motivoMotor = `Lleva ${p.reservasAhora} de ${p.aforo} lugares a ${dias} ${dias === 1 ? 'día' : 'días'} vista, cuando a estas alturas suele llevar ${redondear1(p.referenciaHabitual)}. Al ritmo normal acabaría sobre ${redondear1(p.ocupacionPrevista)}, así que se quedarían ${plazasLibresPrevistas} lugares sin vender.${frasePronostico}${fraseCandidatas}`;
 
@@ -432,7 +432,7 @@ function reglaA5(s: SnapshotEstudio, idx: IndicesSenal, now: Date): Candidata[] 
     const reservas = idx.ocupadasPorSesion.get(se.id) ?? 0;
 
     const motivoMotor = bloqueo
-      ? `${nombre} tiene marcado que no está disponible el ${diaSemana} ${dia}, y esa clase sigue asignada a ella. ${reservas === 0 ? 'Todavía no hay nadie apuntado' : reservas === 1 ? 'Ya hay 1 cliente apuntado' : `Ya hay ${reservas} clientes apuntados`}. Si marcas la baja en Sustituciones, Centra prepara a quién pedírselo por orden de encaje.`
+      ? `${nombre} tiene marcado que no está disponible el ${diaSemana} ${dia}, y esa clase sigue asignada a ella. ${reservas === 0 ? 'Todavía no hay nadie anotado' : reservas === 1 ? 'Ya hay 1 cliente anotado' : `Ya hay ${reservas} clientes anotados`}. Si marcás la baja en Sustituciones, Centra prepara a quién pedírselo por orden de encaje.`
       : `${nombre} está asignada a dos clases que se pisan el ${diaSemana} a las ${hora}. Una de las dos se va a quedar sin quien la dé.`;
 
     candidatas.push({

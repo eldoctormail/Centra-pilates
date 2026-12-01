@@ -90,7 +90,7 @@ import type { MostrarToast } from '@/components/ui/toast';
 type Paso = 'tienes' | 'plataforma' | 'que' | 'como' | 'ponlo';
 // Sin web no hay dónde «ponerlo»: el último paso se llama por lo que hace.
 function pasosDe(plataforma: PlataformaWeb | null): readonly { id: Exclude<Paso, 'plataforma'>; nombre: string; siguiente: string }[] {
-  const ponlo = plataforma === 'sinweb' ? 'Compártelo' : 'Ponlo en tu web';
+  const ponlo = plataforma === 'sinweb' ? 'Compártelo' : 'Ponelo en tu web';
   return [
     { id: 'que', nombre: 'Qué y dónde', siguiente: 'Siguiente: qué y dónde' },
     { id: 'como', nombre: 'Cómo se ve', siguiente: 'Siguiente: cómo se ve' },
@@ -99,12 +99,12 @@ function pasosDe(plataforma: PlataformaWeb | null): readonly { id: Exclude<Paso,
 }
 /** Panel nuevo: el título-objetivo y la frase de cada paso (Bonsai B1). */
 const TITULO_PASO: Record<'que' | 'como' | 'ponlo', (p: PlataformaWeb | null) => { titulo: string; sub: string }> = {
-  que: () => ({ titulo: 'Elige qué enseñas y dónde', sub: 'Una pieza de tu estudio dentro de tu web: tu horario, tus precios o la cuenta de tus clientes.' }),
+  que: () => ({ titulo: 'Elegí qué enseñás y dónde', sub: 'Una pieza de tu estudio dentro de tu web: tu horario, tus precios o la cuenta de tus clientes.' }),
   // «a la derecha» no era verdad en el móvil, donde la vista previa va encima.
-  como: () => ({ titulo: 'Cómo se ve', sub: 'Míralo en la vista previa, tal como lo verá tu cliente. El estilo es el mismo para todos tus widgets.' }),
+  como: () => ({ titulo: 'Cómo se ve', sub: 'Miralo en la vista previa, tal como lo verá tu cliente. El estilo es el mismo para todos tus widgets.' }),
   ponlo: p => (p === 'sinweb'
-    ? { titulo: 'Compártelo', sub: 'Copia el enlace y ponlo donde quieras: Instagram, WhatsApp o tu newsletter.' }
-    : { titulo: 'Ponlo en tu web', sub: 'Copia el código y pégalo en tu web, o mándaselo a quien te la lleva.' }),
+    ? { titulo: 'Compártelo', sub: 'Copiá el enlace y ponelo donde quieras: Instagram, WhatsApp o tu newsletter.' }
+    : { titulo: 'Ponelo en tu web', sub: 'Copiá el código y pegalo en tu web, o mandáselo a quien te la lleva.' }),
 };
 type EstadoGuardado = 'guardando' | 'guardado' | 'error' | null;
 
@@ -250,7 +250,7 @@ export function ConstructorWidgets({ slug, showToast, onVerResultados }: {
               onClick={() => irA('tienes')}
               className={cn(TACTIL, 'gap-1.5 text-[12.5px] font-medium text-foreground underline underline-offset-2 hover:no-underline', FOCO)}
             >
-              <ArrowLeft size={14} aria-hidden />Lo que tienes en tu web
+              <ArrowLeft size={14} aria-hidden />Lo que tenés en tu web
             </button>
           )}
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
@@ -315,7 +315,7 @@ export function ConstructorWidgets({ slug, showToast, onVerResultados }: {
           <AlertCircle size={16} aria-hidden className="mt-0.5 shrink-0 text-warning" />
           <div className="min-w-0">
             <p>
-              <strong>Has cambiado algo que va en el código después de copiarlo el {fechaCorta(copia.en)}.</strong>{' '}
+              <strong>Cambiaste algo que va en el código después de copiarlo el {fechaCorta(copia.en)}.</strong>{' '}
               Tu web sigue con lo de antes hasta que copies el código nuevo y lo pegues en lugar del anterior.
               {!copia.pieza && entrada.pieza && ' El código nuevo se pone al día solo: después, cambiar lo que enseña ya no te obligará a pegarlo otra vez.'}
             </p>
@@ -332,7 +332,7 @@ export function ConstructorWidgets({ slug, showToast, onVerResultados }: {
         <div role="region" aria-label="Cambios sin aplicar" className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 text-[13px] leading-relaxed text-foreground">
           <AlertCircle size={16} aria-hidden className="mt-0.5 shrink-0 text-warning" />
           <p className="min-w-0 flex-[1_1_16rem]">
-            <strong>Tienes cambios sin aplicar en tu web</strong> ({unirGrupos(sinAplicar)}). No hace falta volver a pegar nada: al aplicarlos, tu web los enseña en unos minutos.
+            <strong>Tenés cambios sin aplicar en tu web</strong> ({unirGrupos(sinAplicar)}). No hace falta volver a pegar nada: al aplicarlos, tu web los enseña en unos minutos.
           </p>
           {panelNuevo ? (
             <BotonVivo onClick={() => void aplicarContenido()} disabled={aplicando} label={<>{aplicando && <Loader2 size={14} className="animate-spin" aria-hidden />}Aplicar en mi web</>} />
@@ -539,10 +539,10 @@ function EstadoGuardadoLinea({ estado, porId, pendiente }: {
     <p role="status" aria-live="polite" className={cn('flex min-h-5 items-center gap-1.5 text-[12px] text-muted-foreground', estado === 'error' && 'text-destructive')}>
       {estado === 'guardando' && <><Loader2 size={12} className="animate-spin" aria-hidden />Guardando tus ajustes…</>}
       {/* «Guardado» con un ✓ verde se lee como «ya está en mi web»: con algo pendiente, se dice que aquí sí y allí aún no. */}
-      {estado === 'guardado' && pendiente === 'aplicar' && 'Guardado aquí. En tu web, aún no: pulsa «Aplicar en mi web».'}
-      {estado === 'guardado' && pendiente === 'pegar' && 'Guardado aquí. En tu web, aún no: copia el código y pégalo en lugar del de antes.'}
+      {estado === 'guardado' && pendiente === 'aplicar' && 'Guardado acá. En tu web, aún no: tocá «Aplicar en mi web».'}
+      {estado === 'guardado' && pendiente === 'pegar' && 'Guardado acá. En tu web, aún no: copiá el código y pegalo en lugar del de antes.'}
       {estado === 'guardado' && !pendiente && <><CheckCircle2 size={12} className="text-success" aria-hidden />{porId
-        ? 'Tus ajustes están guardados. Llegan a tu web al pulsar «Aplicar en mi web» o al copiar el código.'
+        ? 'Tus ajustes están guardados. Llegan a tu web al tocar «Aplicar en mi web» o al copiar el código.'
         : 'Tus ajustes están guardados. Lo que va en el código llega a tu web cuando lo pegues.'}</>}
       {estado === 'error' && 'No se han guardado tus ajustes. El código que copies sigue valiendo.'}
     </p>

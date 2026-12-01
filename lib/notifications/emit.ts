@@ -200,12 +200,12 @@ export async function emitirPlazaFijaNoMaterializada(
     const motivoTexto = p.motivo === 'sesion_cancelada'
       ? ' Esa clase está cancelada esta semana.'
       : p.motivo === 'sin_plan_vigente' || p.motivo === 'suscripcion_pausada'
-        ? ' Tu cuota no está activa o no incluye esta clase, así que no la hemos reservado por ti. Con bono, resérvala clase a clase.'
+        ? ' Tu cuota no está activa o no incluye esta clase, así que no la hemos reservado por vos. Con bono, reservala clase a clase.'
         : p.motivo === 'sin_autorizacion'
-          ? ' Esta clase necesita que el estudio te dé acceso: escríbeles y te la abren.'
+          ? ' Esta clase necesita que el estudio te dé acceso: escribiles y te la abren.'
           : p.motivo === 'conflicto_horario'
-            ? ' Ya tienes otra clase a esa hora, así que no la hemos reservado por ti. Si prefieres esta, cancela la otra y reserva esta.'
-            : ' Esta semana está completa — resérvala manualmente si quieres entrar en lista de espera.';
+            ? ' Ya tenés otra clase a esa hora, así que no la hemos reservado por vos. Si preferís esta, cancela la otra y reserva esta.'
+            : ' Esta semana está completa — reservala manualmente si querés entrar en lista de espera.';
     await publish({
       type: EVENTOS.RESERVA_PLAZA_FIJA_NO_MATERIALIZADA, studioId: p.studioId,
       data: { ...ctx, socioId: p.socioId, motivoTexto },
@@ -301,7 +301,7 @@ export async function emitirPlazaFijaSinCuota(
       type: EVENTOS.CLASE_FIJA_TERMINA_PRONTO, studioId: p.studioId,
       data: {
         socioId: p.socioId, nombre: p.nombre, hasta: fechaCortaEstudio(new Date(`${p.liberarDesde}T12:00:00Z`)), slug: (studio?.slug as string | null) ?? '',
-        cierre: 'Tu plan ya no está activo: si lo renuevas antes, la conservas; si no, se cancelan sus clases, sin penalización.',
+        cierre: 'Tu plan ya no está activo: si lo renovás antes, la conservás; si no, se cancelan sus clases, sin penalización.',
         destino: 'mis-clases',
       },
       resource: { type: 'socio', id: p.socioId },

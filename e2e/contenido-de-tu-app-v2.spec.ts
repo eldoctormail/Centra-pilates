@@ -70,7 +70,7 @@ test('sin tarjetas, un vacío que enseña; la primera nace oculta, sin foto y si
   const c = await abrir(page);
   await expect(page.getByTestId('tarjetas-vacio')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('heading', { name: 'Pon tarjetas en el inicio de su app' })).toBeVisible();
-  await expect(vista(page)).toContainText('Aquí saldrán tus tarjetas');
+  await expect(vista(page)).toContainText('Acá saldrán tus tarjetas');
 
   await page.getByRole('button', { name: 'Crear mi primera tarjeta' }).click();
   await expect(page.getByTestId('editor-tarjeta')).toBeVisible({ timeout: 15_000 });
@@ -80,9 +80,9 @@ test('sin tarjetas, un vacío que enseña; la primera nace oculta, sin foto y si
   await expect(page.getByRole('radio', { name: 'Ningún sitio' })).toHaveAttribute('aria-checked', 'true');
   // Sin foto no se deja publicar, y se dice.
   await expect(page.getByRole('switch', { name: 'Que la vean en su app' })).toBeDisabled();
-  await expect(page.getByText('Ponle una foto para poder publicarla: sin foto no sale.')).toBeVisible();
+  await expect(page.getByText('Ponele una foto para poder publicarla: sin foto no sale.')).toBeVisible();
   // La vista la enseña como solo suya.
-  await expect(vista(page)).toContainText('Solo la ves tú');
+  await expect(vista(page)).toContainText('Solo la ves vos');
 });
 
 test('si crear falla, lo dice en rojo y no abre nada', async ({ page }) => {
@@ -98,7 +98,7 @@ test('la lista dice de cada tarjeta si sale y por qué, y el orden se cambia con
     banners: [
       banner('b-1', 'Taller de suelo pélvico', { orden: 0, fecha_fin: '2026-10-25' }),
       banner('b-2', 'Nuevo horario de sábados', { orden: 1, fecha_inicio: '2026-11-01' }),
-      banner('b-3', 'Síguenos en Instagram', { orden: 2, imagen_url: '', link_tipo: 'externo', link_valor: 'https://instagram.com/estudio' }),
+      banner('b-3', 'Seguinos en Instagram', { orden: 2, imagen_url: '', link_tipo: 'externo', link_valor: 'https://instagram.com/estudio' }),
       banner('b-4', 'Bono de verano', { orden: 3, activo: false, link_tipo: 'ninguno', link_valor: '' }),
     ],
   });
@@ -138,7 +138,7 @@ test('«Al tocarla, lleva a»: una pantalla por su nombre, una web solo entera, 
   await expect.poll(() => c.patches.at(-1)).toEqual({ link_tipo: 'ninguno', link_valor: '' });
   const antes = c.patches.length;
   await page.getByLabel('Dirección web').fill('instagram.com/estudio');
-  await expect(page.getByText('Escríbela entera, empezando por https://. Hasta entonces no se guarda.')).toBeVisible();
+  await expect(page.getByText('Escribila entera, empezando por https://. Hasta entonces no se guarda.')).toBeVisible();
   await page.waitForTimeout(1200);
   expect(c.patches.length, 'una web a medias no se guarda').toBe(antes);
   await page.getByLabel('Dirección web').fill('https://instagram.com/estudio');
@@ -193,16 +193,16 @@ test('los avisos de antes se pasan a mensaje destacado sin guardarse solos, y no
   await expect(page.getByLabel('Mensaje destacado')).toHaveValue('Bienvenidas');
   await page.getByRole('button', { name: 'Pasar a mensaje destacado' }).click();
   await expect(page.getByLabel('Mensaje destacado')).toHaveValue('Cerramos el 1 de noviembre. Feriado: no hay clases.');
-  await expect(page.getByText('Lo tienes aquí: revísalo y guárdalo para que salga en su app.')).toBeVisible();
+  await expect(page.getByText('Lo tenés acá: revisalo y guardalo para que salga en su app.')).toBeVisible();
   expect(c.mensajes).toHaveLength(0);
   await page.getByRole('button', { name: 'Guardar el mensaje' }).click();
   await expect.poll(() => c.mensajes.at(-1)).toMatchObject({ mensaje_destacado: 'Cerramos el 1 de noviembre. Feriado: no hay clases.' });
   // Nada aquí se llama «tablón» (ese es el de Comunidad) y no hay forma de añadir avisos.
   await expect(v2(page).getByText(/tablón/i)).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /Añadir aviso/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Agregar aviso/ })).toHaveCount(0);
 });
 
-test('en el móvil la vista va en una hoja, con su botón', async ({ page }) => {
+test('en el celular la vista va en una hoja, con su botón', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await abrir(page, { banners: [banner('b-1', 'Taller')] });
   await expect(page.getByTestId('fila-tarjeta')).toHaveCount(1, { timeout: 60_000 });
@@ -219,7 +219,7 @@ test('en el móvil la vista va en una hoja, con su botón', async ({ page }) => 
 
 test('sin MI_WEB_NUEVA, la pantalla de siempre', async ({ page }) => {
   await abrir(page, { miWebNueva: false });
-  await expect(page.getByRole('button', { name: 'Añadir banner' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('button', { name: 'Agregar banner' })).toBeVisible({ timeout: 60_000 });
   await expect(v2(page)).toHaveCount(0);
 });
 
@@ -267,6 +267,6 @@ test('llevar a Logros sin nada de motivación avisa de que esa pantalla saldría
   await abrir(page, { banners: [banner('b-1', 'Taller')] });
   await page.getByTestId('fila-tarjeta').getByRole('button', { name: /^Taller/ }).click();
   await page.getByLabel('Pantalla de su app').selectOption('/logros');
-  await expect(page.getByText(/Aún no tienes logros, retos ni recompensas/)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/Aún no tenés logros, retos ni recompensas/)).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('link', { name: 'Crearlos' })).toHaveAttribute('href', /tab=motivacion#logros/);
 });

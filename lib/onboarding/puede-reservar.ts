@@ -302,7 +302,7 @@ export function leerRespuestaPuedeReservar(x: unknown): RespuestaPuedeReservar {
 }
 
 const NO_PUEDE_AUN = 'Un cliente nuevo todavía no puede reservar desde tu app';
-const DONDE_SE_ABRE = 'Para abrirla, ve a Configuración > Mi app y mi web > Ocultar tu página.';
+const DONDE_SE_ABRE = 'Para abrirla, andá a Configuración > Mi app y mi web > Ocultar tu página.';
 
 // `undefined`: con lo que ha llegado no se puede escribir una frase cierta (un
 // motivo nuevo, una fecha que falta) y manda el aviso de siempre. `null`: no hay
@@ -318,16 +318,16 @@ const TEXTO_MOTIVO: Record<MotivoNoReserva, (r: ExtraNo) => string | null | unde
   // Sin aviso: la vista previa de al lado ya enseña que no hay nada que
   // reservar, y el párrafo deja de prometerlo.
   SIN_CLASE_FUTURA: () => null,
-  CIERRE: () => `${NO_PUEDE_AUN}: tus clases caen en días que tienes marcados como cierre del centro.`,
-  APERTURA_SUAVE: r => `Tienes puesta la apertura suave: ${r.abreEl ? `hasta el ${diaDeApertura(new Date(r.abreEl))}` : 'por ahora'} estas clases solo las reservan tus fundadoras e invitadas, o tú desde el mostrador.`,
+  CIERRE: () => `${NO_PUEDE_AUN}: tus clases caen en días que tenés marcados como cierre del centro.`,
+  APERTURA_SUAVE: r => `Tenés puesta la apertura suave: ${r.abreEl ? `hasta el ${diaDeApertura(new Date(r.abreEl))}` : 'por ahora'} estas clases solo las reservan tus fundadoras e invitadas, o vos desde el mostrador.`,
   ANTELACION: r => (r.abreEl && r.antelacionDias != null
-    ? `Solo dejas reservar con ${r.antelacionDias} ${r.antelacionDias === 1 ? 'día' : 'días'} de antelación: tu primera clase no se podrá reservar hasta el ${diaDeApertura(new Date(r.abreEl))}.`
+    ? `Solo dejás reservar con ${r.antelacionDias} ${r.antelacionDias === 1 ? 'día' : 'días'} de antelación: tu primera clase no se podrá reservar hasta el ${diaDeApertura(new Date(r.abreEl))}.`
     : undefined),
-  NECESITA_AUTORIZACION: () => `${NO_PUEDE_AUN}: estas clases son solo para clientes autorizados, y a un cliente nuevo tendrías que abrírselas tú desde su ficha.`,
-  SIN_PLAN_QUE_CUBRA: () => `${NO_PUEDE_AUN}: pides bono para reservar y ninguno de tus planes a la venta incluye estas clases.`,
+  NECESITA_AUTORIZACION: () => `${NO_PUEDE_AUN}: estas clases son solo para clientes autorizados, y a un cliente nuevo tendrías que abrírselas vos desde su ficha.`,
+  SIN_PLAN_QUE_CUBRA: () => `${NO_PUEDE_AUN}: pedís bono para reservar y ninguno de tus planes a la venta incluye estas clases.`,
   // El mismo caso que ya avisaba el cliente (evaluación del 13-sep), con la misma frase.
   STRIPE_SIN_CUENTA: () => AVISO_VENTA_SIN_STRIPE,
-  STRIPE_NO_PUEDE: () => `${NO_PUEDE_AUN}: pides bono para reservar y ${NOMBRE_PASARELA} aún no puede cobrar. Termina la verificación en ${NOMBRE_PASARELA} o véndeselo tú en el mostrador.`,
+  STRIPE_NO_PUEDE: () => `${NO_PUEDE_AUN}: pedís bono para reservar y ${NOMBRE_PASARELA} aún no puede cobrar. Termina la verificación en ${NOMBRE_PASARELA} o vendéselo vos en el mostrador.`,
 };
 
 const esMotivo = (m: string): m is MotivoNoReserva => Object.hasOwn(TEXTO_MOTIVO, m);
@@ -337,7 +337,7 @@ const esMotivo = (m: string): m is MotivoNoReserva => Object.hasOwn(TEXTO_MOTIVO
  * contestado (o no hay clave para preguntarle). No se sabe si cobra, y eso es lo
  * que se dice: ni la promesa ni un «no cobra» que quizá no es verdad.
  */
-const TEXTO_STRIPE_SIN_COMPROBAR = `No hemos podido comprobar si ${NOMBRE_PASARELA} ya puede cobrar, y pides bono para reservar: mientras no cobre, un cliente nuevo no podrá comprarlo desde tu app. Míralo en ${NOMBRE_PASARELA} o véndeselo tú en el mostrador.`;
+const TEXTO_STRIPE_SIN_COMPROBAR = `No hemos podido comprobar si ${NOMBRE_PASARELA} ya puede cobrar, y pedís bono para reservar: mientras no cobre, un cliente nuevo no podrá comprarlo desde tu app. Miralo en ${NOMBRE_PASARELA} o vendéselo vos en el mostrador.`;
 
 /**
  * El aviso que se pinta bajo «Tu estudio ya puede recibir reservas».

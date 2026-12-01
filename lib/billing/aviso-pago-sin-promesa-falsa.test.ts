@@ -20,7 +20,7 @@ test('la frase de antes de pagar nombra los tres complementos con su precio', ()
 
 test('ningún aviso de pago promete que todo sigue igual', () => {
   for (const f of AVISOS) {
-    assert.doesNotMatch(readFileSync(f, 'utf8'), /todo igual|igual que ahora|lo mismo que ya usas/i, f);
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /todo igual|igual que ahora|lo mismo que ya usás/i, f);
   }
 });
 

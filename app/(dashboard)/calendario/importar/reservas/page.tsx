@@ -78,7 +78,7 @@ export default function ImportarReservasPage() {
   async function cargarArchivo(file: File) {
     setErrorCarga(null);
     if (!/\.csv$/i.test(file.name) && file.type !== 'text/csv') {
-      setErrorCarga('Sube un archivo .csv. Si tienes Excel, expórtalo como CSV primero.');
+      setErrorCarga('Subí un archivo .csv. Si tenés Excel, exportalo como CSV primero.');
       return;
     }
     try {
@@ -126,7 +126,7 @@ export default function ImportarReservasPage() {
       <PageHeader
         back={{ href: '/calendario', label: 'Volver a la agenda' }}
         title="Importar reservas"
-        description="Trae quién está apuntada a cada clase, para que nadie pierda su sitio."
+        description="Traé quién está anotada a cada clase, para que nadie pierda su sitio."
       />
 
       <div className="flex items-center gap-2">
@@ -150,7 +150,7 @@ export default function ImportarReservasPage() {
           <div className="flex items-start gap-2.5 rounded-2xl border border-[#FDE68A] bg-warning/10 p-4">
             <Info size={15} className="mt-0.5 shrink-0 text-warning" />
             <p className="text-[12.5px] text-warning">
-              <span className="font-semibold">Importa antes los clientes y el horario.</span> Cada reserva se empareja con
+              <span className="font-semibold">Importá antes los clientes y el horario.</span> Cada reserva se empareja con
               un cliente por su email y con una clase por su fecha y hora: si no existen todavía, esas filas se omiten.
             </p>
           </div>
@@ -165,7 +165,7 @@ export default function ImportarReservasPage() {
           >
             <Upload size={28} className="text-muted-foreground" />
             <div>
-              <p className="text-[14px] font-semibold text-foreground">Arrastra tu archivo CSV aquí</p>
+              <p className="text-[14px] font-semibold text-foreground">Arrastrá tu archivo CSV acá</p>
               <p className="text-[12.5px] text-muted-foreground mt-0.5">o haz clic para elegirlo</p>
             </div>
             <input ref={inputRef} type="file" accept=".csv,text/csv" className="hidden"
@@ -304,7 +304,7 @@ export default function ImportarReservasPage() {
                 {(resultado.aforoAmpliado ?? 0) > 0 && (
                   <p className="text-warning">
                     Se ha ampliado el aforo de {resultado.aforoAmpliado} {resultado.aforoAmpliado === 1 ? 'clase' : 'clases'} para
-                    que quepan todas las reservas importadas. Puedes volver a bajarlo desde cada clase.
+                    que quepan todas las reservas importadas. Podés volver a bajarlo desde cada clase.
                   </p>
                 )}
               </div>
@@ -330,7 +330,7 @@ export default function ImportarReservasPage() {
         descripcion={pendienteAforo
           ? `${pendienteAforo.info.clasesSobreAforo ?? 0} ${(pendienteAforo.info.clasesSobreAforo ?? 0) === 1 ? 'clase se quedaría' : 'clases se quedarían'} por encima de su aforo`
             + `${pendienteAforo.info.detalleSobreAforo?.length ? ` (${pendienteAforo.info.detalleSobreAforo.slice(0, 3).join(' · ')})` : ''}. `
-            + 'Si sigues, se amplía su aforo para que quepan todas las reservas. Si no, no se importa nada.'
+            + 'Si seguís, se amplía su aforo para que quepan todas las reservas. Si no, no se importa nada.'
           : undefined}
         textoConfirmar="Ampliar aforo e importar"
         textoCancelar="No importar"

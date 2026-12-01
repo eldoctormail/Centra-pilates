@@ -6,7 +6,7 @@ const AHORA = 1_800_000_000_000;
 const buena: SesionGuardada = {
   sesion: 'x'.repeat(40), tipoCentro: 'yoga',
   historial: [{ rol: 'usuario', texto: 'hola' }],
-  propuesta: { escenario: 'caducidad_bono', parametros: { diaClase: 'miercoles' }, resumen: 'Quieres ver…', aclaracion: null },
+  propuesta: { escenario: 'caducidad_bono', parametros: { diaClase: 'miercoles' }, resumen: 'Querés ver…', aclaracion: null },
 };
 
 test('ida y vuelta de la sesión guardada', () => {

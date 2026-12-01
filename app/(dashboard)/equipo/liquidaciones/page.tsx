@@ -166,7 +166,7 @@ export default function LiquidacionesPage() {
     return (
       <div className="space-y-5">
         <PageHeader title="Liquidaciones" back={{ href: '/equipo', label: 'Volver a Equipo' }} />
-        <p className="text-sm text-muted-foreground">No tienes permiso para ver esta pantalla.</p>
+        <p className="text-sm text-muted-foreground">No tenés permiso para ver esta pantalla.</p>
       </div>
     );
   }
@@ -184,7 +184,7 @@ export default function LiquidacionesPage() {
     <div className="space-y-5">
       <PageHeader
         title="Liquidaciones de instructoras"
-        description="Lo que le corresponde a cada instructora este mes, desglosado. El pago lo haces tú, fuera de Centra; aquí queda anotado."
+        description="Lo que le corresponde a cada instructora este mes, desglosado. El pago lo hacés vos, fuera de Centra; acá queda anotado."
         back={{ href: '/equipo', label: 'Volver a Equipo' }}
         actions={
           <SelectorMes anio={anio} mes={mes} onCambiar={(a, m) => { setAnio(a); setMes(m); }} />
@@ -252,7 +252,7 @@ export default function LiquidacionesPage() {
         <div className="space-y-3">{[0, 1, 2].map(k => <div key={k} className="h-24 animate-pulse rounded-2xl border border-border bg-card" />)}</div>
       ) : activos.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center text-sm text-muted-foreground">
-          Todavía no hay instructoras de alta. <Link href="/equipo?nuevo=1" className="font-semibold text-foreground underline">Añade la primera en Equipo</Link>.
+          Todavía no hay instructoras de alta. <Link href="/equipo?nuevo=1" className="font-semibold text-foreground underline">Agregá la primera en Equipo</Link>.
         </div>
       ) : (
         <div className="space-y-3">
@@ -316,7 +316,7 @@ function TarjetaInstructora({ instructora: i, tarifa, liq, mes, minutosFichados,
               {liq?.requiereRevision && <Etiqueta tono="error">Requiere revisión{liq.revisionMotivo ? `: ${liq.revisionMotivo}` : ''}</Etiqueta>}
             </div>
             <p className="mt-1 text-[12px] text-muted-foreground">
-              {condiciones || <span className="text-amber-700">Sin tarifa: fíjala en «Condiciones» para poder valorar sus horas</span>}
+              {condiciones || <span className="text-amber-700">Sin tarifa: fijala en «Condiciones» para poder valorar sus horas</span>}
               {minutosFichados != null && minutosFichados > 0 && relacion !== 'AUTONOMA' && (
                 <> · <Link href="/equipo/tiempo-trabajado" className="hover:text-foreground hover:underline" data-testid="fichado-mes">Fichado en {mes}: {horasMin(minutosFichados)}</Link></>
               )}
@@ -378,7 +378,7 @@ function TarjetaInstructora({ instructora: i, tarifa, liq, mes, minutosFichados,
               ? 'Contratada: ficha su jornada de entrada y salida, como exige la ley, y además empieza sus clases desde la app.'
               : relacion === 'AUTONOMA'
                 ? 'Autónoma: no ficha jornada. Empieza sus clases desde la app, o las confirma después si se le olvida.'
-                : 'Indica si trabaja contratada (ficha su jornada) o como autónoma (solo confirma sus clases).'}
+                : 'Indicá si trabaja contratada (ficha su jornada) o como autónoma (solo confirma sus clases).'}
             {' '}Los cambios se guardan solos y valen para los borradores que generes o recalcules.
           </p>
         </div>

@@ -67,9 +67,9 @@ export function TabCamposPersonalizados({ showToast }: { showToast: MostrarToast
 
   async function guardar() {
     const etiqueta = form.etiqueta.trim();
-    if (!etiqueta) { showToast('Ponle un nombre al dato'); return; }
+    if (!etiqueta) { showToast('Ponele un nombre al dato'); return; }
     const opciones = form.tipo === 'seleccion' ? parseOpciones(form.opciones) : [];
-    if (form.tipo === 'seleccion' && opciones.length === 0) { showToast('Añade al menos una opción'); return; }
+    if (form.tipo === 'seleccion' && opciones.length === 0) { showToast('Agregá al menos una opción'); return; }
     // Un ref contra el doble toque: el segundo llega antes del repintado.
     if (guardando.current) return;
     guardando.current = true;
@@ -78,7 +78,7 @@ export function TabCamposPersonalizados({ showToast }: { showToast: MostrarToast
         ? await updateCampoPersonalizado(editId, { etiqueta, tipo: form.tipo, opciones, requerido: form.requerido })
         : await addCampoPersonalizado({ etiqueta, tipo: form.tipo, opciones, requerido: form.requerido, orden: ordenados.length ? Math.max(...ordenados.map(c => c.orden)) + 1 : 0, activo: true });
       if (!res.ok) { showToast(res.error, { variant: 'error' }); return; }
-      showToast(editId ? 'Dato actualizado' : 'Dato añadido');
+      showToast(editId ? 'Dato actualizado' : 'Dato agregado');
       setForm(emptyCampoForm());
       setEditId(null);
     } finally {
@@ -119,7 +119,7 @@ export function TabCamposPersonalizados({ showToast }: { showToast: MostrarToast
         <section aria-labelledby={`${uid}-nuevo`} className="space-y-4">
           <h3 id={`${uid}-nuevo`} className="text-sm font-semibold text-foreground">{editId ? 'Editar dato' : 'Nuevo dato'}</h3>
           <div className="grid grid-cols-1 gap-4 @md/config:grid-cols-2">
-            <Field label="Qué preguntas" description="Sale en el alta, en su ficha y, si lo activas, en su app. Ej.: «Horario preferido».">
+            <Field label="Qué preguntas" description="Sale en el alta, en su ficha y, si lo activás, en su app. Ej.: «Horario preferido».">
               <input className={inputCls} placeholder="Ej. Cómo nos conoció"
                 value={form.etiqueta} onChange={e => setForm(f => ({ ...f, etiqueta: e.target.value }))} />
             </Field>
@@ -144,7 +144,7 @@ export function TabCamposPersonalizados({ showToast }: { showToast: MostrarToast
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={guardar} className={btnPrimary}>
-              {editId ? <><Check size={14} aria-hidden /> Guardar este dato</> : <><Plus size={14} aria-hidden /> Añadir dato</>}
+              {editId ? <><Check size={14} aria-hidden /> Guardar este dato</> : <><Plus size={14} aria-hidden /> Agregar dato</>}
             </button>
             {editId && (
               <button type="button" onClick={() => { setEditId(null); setForm(emptyCampoForm()); }} className={btnSecondary}>Cancelar</button>
@@ -157,7 +157,7 @@ export function TabCamposPersonalizados({ showToast }: { showToast: MostrarToast
 
       <section aria-labelledby={`${uid}-lista`} className="space-y-2">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 id={`${uid}-lista`} className="text-sm font-semibold text-foreground">Los que pides ({ordenados.length})</h3>
+          <h3 id={`${uid}-lista`} className="text-sm font-semibold text-foreground">Los que pedís ({ordenados.length})</h3>
           {/* Lo contestado por todas, junto: en Clientas, no aquí (esto es qué se pregunta). */}
           {ordenados.some(c => c.activo) && (
             <Link href="/clientas/respuestas" className="text-[13px] font-semibold text-foreground underline underline-offset-2">
@@ -166,7 +166,7 @@ export function TabCamposPersonalizados({ showToast }: { showToast: MostrarToast
           )}
         </div>
         {ordenados.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aún no pides ningún dato extra.</p>
+          <p className="text-sm text-muted-foreground">Aún no pedís ningún dato extra.</p>
         ) : (
           <ul className="divide-y divide-border rounded-lg border border-border">
             {ordenados.map((c, i) => (

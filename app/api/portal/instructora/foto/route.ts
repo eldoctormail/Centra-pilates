@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     // ⚠️ Se valida AQUÍ, no solo en el navegador: cualquiera con un token válido
     // puede llamar a esta ruta saltándose la comprobación del cliente.
     if (!TIPOS_FOTO_PERFIL.includes(archivo.type)) {
-      return NextResponse.json({ error: 'Ese formato de imagen no vale. Usa JPG, PNG o WebP.' }, { status: 400 });
+      return NextResponse.json({ error: 'Ese formato de imagen no vale. Usá JPG, PNG o WebP.' }, { status: 400 });
     }
     if (archivo.size > FOTO_PERFIL_MAX_BYTES) {
       return NextResponse.json({ error: 'La imagen no puede superar 5 MB.' }, { status: 400 });
@@ -101,7 +101,7 @@ export async function DELETE(req: NextRequest) {
     // fichero sigue en un bucket público justo cuando ha pedido quitarlo.
     const { error: sinBorrar } = await admin.storage.from('avatars').remove([`instructor-${sesion.instructorId}`]);
     if (sinBorrar) {
-      console.error('[portal/instructora/foto:DELETE] la ficha ya no apunta a la foto, pero el fichero no se ha borrado', sinBorrar.message);
+      console.error('[portal/instructora/foto:DELETE] la ficha ya no apunta a la foto, pero el archivo no se ha borrado', sinBorrar.message);
     }
     return NextResponse.json({ ok: true });
   } catch (err) {

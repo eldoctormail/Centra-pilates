@@ -98,12 +98,12 @@ test('⚠️ la provincia sale del código postal (Stripe no registra un datáfo
 
 test('el rechazo de una tarjeta se dice en español, nunca con el texto de Stripe', () => {
   assert.equal(motivoRechazoDatafono({ code: 'card_declined', decline_code: 'generic_decline' }),
-    'El banco ha rechazado la tarjeta. No se ha cobrado nada: prueba con otra.');
+    'El banco ha rechazado la tarjeta. No se ha cobrado nada: probá con otra.');
   assert.match(motivoRechazoDatafono({ code: 'card_declined', decline_code: 'insufficient_funds' }), /no tiene saldo suficiente/);
   assert.match(motivoRechazoDatafono({ code: 'expired_card' }), /caducada/);
   assert.match(motivoRechazoDatafono({ code: 'incorrect_pin' }), /PIN no es correcto/);
   // Reintento con PIN abandonado: vale la misma tarjeta, no «prueba con otra».
-  assert.match(motivoRechazoDatafono({ code: 'card_declined', decline_code: 'offline_pin_required' }), /insértala y marca el PIN/);
+  assert.match(motivoRechazoDatafono({ code: 'card_declined', decline_code: 'offline_pin_required' }), /insertala y marcá el PIN/);
   assert.match(motivoRechazoDatafono(null), /rechazado la tarjeta/);
   // Ninguno trae el inglés de Stripe.
   for (const c of ['card_declined', 'insufficient_funds', 'expired_card', 'lost_card', 'xyz']) {

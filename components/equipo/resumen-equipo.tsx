@@ -94,7 +94,7 @@ export function CifrasEquipo({ tarjetas, cargando, esPropietaria, irACalendario,
           arriba={!cargando && sinTarifa > 0
             ? <span style={{ color: 'var(--warning)' }}>{sinTarifa} sin tarifa</span>
             : undefined}
-          abajo={cargando ? 'Cargando…' : sinTarifa > 0 ? 'no suman: ponles su tarifa por hora' : 'tarifa por hora × horas de clase del mes'}
+          abajo={cargando ? 'Cargando…' : sinTarifa > 0 ? 'no suman: poneles su tarifa por hora' : 'tarifa por hora × horas de clase del mes'}
         />
       ) : (
         <TarjetaCifra

@@ -375,11 +375,11 @@ export function computeAutomationCandidatos(
           return;
         }
 
-        const yaPrimero = logsRecibo.some(l => l.detalle.includes('Tienes un pago pendiente'));
+        const yaPrimero = logsRecibo.some(l => l.detalle.includes('Tenés un pago pendiente'));
         if (yaPrimero) return;
         candidatos.push({
           rule, socio,
-          titulo: 'Tienes un pago pendiente',
+          titulo: 'Tenés un pago pendiente',
           mensajeCliente: mensajeDe(rule, 'pago_primer_aviso', { nombre: socio.nombre, importe: recibo.importe, concepto: recibo.concepto, dias }),
           proximaAccionEn: new Date(now.getTime() + 72 * 3600000).toISOString(),
           accion: 'ENVIAR_EMAIL',
@@ -474,7 +474,7 @@ export function computeAutomationCandidatos(
         candidatos.push({
           rule,
           titulo: 'Clase con demanda sostenida',
-          notaInterna: `[${clave}] Las clases de ${tipo?.nombre ?? 'pilates'} de los ${diaSemana} a las ${hora} llevan ${ordenadas.length} semanas seguidas casi llenas. Valora abrir otra sesión en ese horario.`,
+          notaInterna: `[${clave}] Las clases de ${tipo?.nombre ?? 'pilates'} de los ${diaSemana} a las ${hora} llevan ${ordenadas.length} semanas seguidas casi llenas. Valorá abrir otra sesión en ese horario.`,
           proximaAccionEn: null,
           accion: 'NOTIFICAR_ADMIN',
           contextoIA: { tipoClase: tipo?.nombre ?? 'pilates', diaSemana, hora, semanas: ordenadas.length },
@@ -565,7 +565,7 @@ export function computeAutomationCandidatos(
           if (!tieneConsentimientoMarketingVigente(consentimientosMarketing.get(socio.id), textoConsentimientoVigente)) return;
           candidatos.push({
             rule, socio,
-            titulo: '¿Ya has visto los horarios?',
+            titulo: '¿Ya viste los horarios?',
             mensajeCliente: mensajeDe(rule, 'nueva_sin_reservar', { nombre: socio.nombre }),
             proximaAccionEn: null,
             accion: 'ENVIAR_EMAIL',
@@ -609,7 +609,7 @@ export function computeAutomationCandidatos(
           );
           const esHito = hitoMeses > 0 && mesesAntiguedad > 0 && mesesAntiguedad % hitoMeses === 0;
           const cierre = esHito
-            ? ` Y hoy además cumples ${mesesAntiguedad} meses con nosotros — ¡gracias por tu confianza!`
+            ? ` Y hoy además cumplís ${mesesAntiguedad} meses con nosotros — ¡gracias por tu confianza!`
             : '';
 
           candidatos.push({

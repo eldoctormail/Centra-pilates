@@ -87,7 +87,7 @@ test('el correo de invitación avisa a recepción antes de aceptar, y no a una i
   assert.ok(recepcion.indexOf('Centra anota quién lo hizo') < recepcion.indexOf('Crear mi cuenta o entrar'));
 
   const instructora = correoInvitacionEquipo({ ...base, rol: 'INSTRUCTOR' });
-  assert.doesNotMatch(instructora, /anota quién lo hizo/);
+  assert.doesNotMatch(instructora, /anotá quién lo hizo/);
   // Un rol desconocido no lo lleva (y su frase sigue sin dejar un hueco).
-  assert.doesNotMatch(correoInvitacionEquipo({ ...base, rol: 'RARO' }), /anota quién lo hizo/);
+  assert.doesNotMatch(correoInvitacionEquipo({ ...base, rol: 'RARO' }), /anotá quién lo hizo/);
 });

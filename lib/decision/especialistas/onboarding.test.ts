@@ -77,7 +77,7 @@ test('ONBOARDING: quien nunca compró (interesada o de prueba) no es de este esp
   assert.equal(c.length, 0);
 });
 
-test('ONBOARDING: una veterana migrada con historial que compra aquí por primera vez no es «nueva»', () => {
+test('ONBOARDING: una veterana migrada con historial que compra acá por primera vez no es «nueva»', () => {
   const c = detectar(snap([socio({ id: 's1', fechaAlta: diasAntes(25), leadStage: 'ACTIVA' })], [], [], [cuota('s1', 25)]));
   assert.equal(c.length, 0);
 });

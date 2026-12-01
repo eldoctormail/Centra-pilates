@@ -6,7 +6,7 @@ import type { AvisoSoloHorario } from './solo-horario.ts';
 
 const SOLO: AvisoSoloHorario = {
   modo: 'copiar',
-  texto: 'Si en tu web te salen los bonos y las cuotas debajo del horario, vuelve a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tienes pegado no cambia solo.',
+  texto: 'Si en tu web te salen los bonos y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.',
   accion: { texto: 'Copiar el código nuevo', hace: 'copiar' },
 };
 

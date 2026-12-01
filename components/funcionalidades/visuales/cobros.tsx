@@ -11,7 +11,7 @@ const PASOS = [
   { d: 'Día 1', t: 'Se cobra con la tarjeta guardada', estado: 'ok' as const, aviso: 'Si falla, la socia recibe un aviso informativo' },
   { d: 'Día 3', t: 'Primer reintento', estado: 'retry' as const, aviso: 'Sin aviso — para no hacer ruido con algo que suele arreglarse solo' },
   { d: 'Día 7', t: 'Segundo y último reintento', estado: 'retry' as const, aviso: 'Sin aviso' },
-  { d: 'Después', t: 'El recibo queda como fallido', estado: 'fail' as const, aviso: 'Aviso a la socia y aviso al estudio: aquí ya hace falta una persona' },
+  { d: 'Después', t: 'El recibo queda como fallido', estado: 'fail' as const, aviso: 'Aviso a la socia y aviso al estudio: acá ya hace falta una persona' },
 ];
 
 const COLOR = { ok: '#4E9E7F', retry: '#C79A2E', fail: '#C2503A' };
@@ -44,7 +44,7 @@ export function CadenciaDeReintentos() {
 const VIAS = [
   { t: 'Tarjeta guardada', d: 'Cobro automático el primer día del nuevo periodo, sin que la socia tenga que hacer nada.', pie: 'Vía Stripe, con la cuenta del estudio' },
   { t: 'Pago en el momento', d: 'La socia compra su bono o su plan desde el portal y paga ahí mismo.', pie: 'Tarjeta' },
-  { t: 'Remesa SEPA 19.14', d: 'Se genera el fichero de adeudos para presentarlo en tu banco de siempre.', pie: 'Sin pasarela de por medio' },
+  { t: 'Remesa SEPA 19.14', d: 'Se genera el archivo de adeudos para presentarlo en tu banco de siempre.', pie: 'Sin pasarela de por medio' },
   { t: 'Cobro de mostrador', d: 'Lo que se paga en efectivo o por Bizum queda registrado igual que el resto.', pie: 'Registro manual' },
 ];
 

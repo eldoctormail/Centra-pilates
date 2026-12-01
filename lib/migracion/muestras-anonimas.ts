@@ -160,7 +160,7 @@ export function enmascararMuestra(cabeceras: string[], filas: string[][]): strin
 export const NOTA_MUESTRAS_ANONIMAS =
   'Los valores de ejemplo están anonimizados: marcadores como <email>, <teléfono>, <documento>, <iban>, ' +
   '<fecha nn/nn/aaaa>, <número N dígitos> o <texto N caracteres> sustituyen al valor real y describen su forma. ' +
-  'Usa las cabeceras y esas formas para decidir el mapeo.';
+  'Usá las cabeceras y esas formas para decidir el mapeo.';
 
 /** Mensaje de usuario para clasificar un archivo, con la muestra ya enmascarada. */
 export function construirPromptClasificacion(nombre: string, cabeceras: string[], filas: string[][]): string {

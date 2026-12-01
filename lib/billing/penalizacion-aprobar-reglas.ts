@@ -116,21 +116,21 @@ export type LecturaRecibo = { ok: true; estado: string | null } | { ok: false };
 export type Cobro = Pick<ResultadoCobro, 'ok' | 'aviso' | 'errorCode' | 'error' | 'status'>;
 
 const NO_PENDIENTE = 'Esta penalización ya no está pendiente de aprobación.';
-const SIN_CONFIRMAR = 'No hemos podido confirmar el cobro. Puedes reintentar: si ya entró, no se cobra dos veces.';
+const SIN_CONFIRMAR = 'No hemos podido confirmar el cobro. Podés reintentar: si ya entró, no se cobra dos veces.';
 const SIN_REGISTRAR = 'Cobro completado en Stripe, pendiente de reconciliación manual.';
-const COBRADA_SIN_MARCAR = 'El cobro ha entrado, pero la penalización no se ha podido marcar como cobrada. Revísala antes de volver a cobrarla.';
+const COBRADA_SIN_MARCAR = 'El cobro ha entrado, pero la penalización no se ha podido marcar como cobrada. Revisala antes de volver a cobrarla.';
 const QUEDA_FALLIDA = 'La penalización queda como no cobrada.';
 const SIGUE_PENDIENTE = 'La penalización sigue pendiente.';
 
 const STRIPE_NO_LISTO: Record<string, string> = {
-  SIN_STRIPE_CONECTADO: `No se ha cobrado: este estudio no tiene Stripe conectado. Conéctalo en Configuración → Cobros y facturas. ${SIGUE_PENDIENTE}`,
-  CUENTA_NO_LISTA: `No se ha cobrado: no hemos podido confirmar que la cuenta de Stripe del estudio pueda cobrar. Revísala en Configuración → Cobros y facturas. ${SIGUE_PENDIENTE}`,
+  SIN_STRIPE_CONECTADO: `No se ha cobrado: este estudio no tiene Stripe conectado. Conectalo en Configuración → Cobros y facturas. ${SIGUE_PENDIENTE}`,
+  CUENTA_NO_LISTA: `No se ha cobrado: no hemos podido confirmar que la cuenta de Stripe del estudio pueda cobrar. Revisala en Configuración → Cobros y facturas. ${SIGUE_PENDIENTE}`,
   // Estos dos son de Centra, no del estudio: mandarla a su configuración sería mentir.
   NO_CONFIGURADO: `No se ha cobrado: los cobros con tarjeta no están disponibles ahora mismo. No depende de tu estudio. ${SIGUE_PENDIENTE}`,
   MODO_STRIPE_CRUZADO: `No se ha cobrado: los cobros con tarjeta no están disponibles ahora mismo. No depende de tu estudio. ${SIGUE_PENDIENTE}`,
 };
 
-export const TEXTO_COBRADA_INCOMPLETA = 'Cobrado. No hemos podido completar el resto: revisa el recibo en Cobros.';
+export const TEXTO_COBRADA_INCOMPLETA = 'Cobrado. No hemos podido completar el resto: revisá el recibo en Cobros.';
 
 function conPunto(texto: string): string {
   const t = texto.trim();
@@ -762,11 +762,11 @@ export const ESTADOS_ANULADOS_PARA_EL_MOSTRADOR: readonly EstadoPenalizacion[] =
 export const TEXTO_PENALIZACION_ANULADA = 'Esta penalización está anulada: no se cobra.';
 
 // A la alumna no se le cuentan los estados internos de la penalización.
-const ALUMNA_SIN_COMPROBAR = 'No hemos podido comprobar este cargo y no se te ha cobrado nada. Inténtalo de nuevo en un momento.';
+const ALUMNA_SIN_COMPROBAR = 'No hemos podido comprobar este cargo y no se te ha cobrado nada. Intentalo de nuevo en un momento.';
 const ALUMNA_AUN_NO = 'Este cargo todavía no se puede pagar: tu estudio aún no lo ha confirmado.';
-const ALUMNA_NO_PENDIENTE = 'Este cargo ya no está pendiente de pago. Si tienes dudas, habla con tu estudio.';
+const ALUMNA_NO_PENDIENTE = 'Este cargo ya no está pendiente de pago. Si tenés dudas, habla con tu estudio.';
 
-const NO_DESDE_AQUI = 'Esta penalización no se puede cobrar desde aquí:';
+const NO_DESDE_AQUI = 'Esta penalización no se puede cobrar desde acá:';
 
 const POR_QUE_NO_A_MANO: Partial<Record<EstadoPenalizacion, string>> = {
   DETECTADA: 'todavía se está comprobando si se puede cobrar.',
@@ -823,7 +823,7 @@ export function cobroManualDeRecibo(
   if (!lectura || !lectura.ok) {
     return {
       ok: false, http: 503,
-      mensaje: alumna ? ALUMNA_SIN_COMPROBAR : `${NO_DESDE_AQUI} no hemos podido comprobar en qué estado está. No se ha cobrado; inténtalo de nuevo en un momento.`,
+      mensaje: alumna ? ALUMNA_SIN_COMPROBAR : `${NO_DESDE_AQUI} no hemos podido comprobar en qué estado está. No se ha cobrado; intentalo de nuevo en un momento.`,
     };
   }
   const estado = lectura.estado as EstadoPenalizacion;
@@ -888,7 +888,7 @@ export function avisoPenalizacionesFueraDeRemesa(f: { fueraSinAprobar: number; f
     partes.push(`${recibos(f.fueraSinAprobar)} no ${f.fueraSinAprobar === 1 ? 'entra' : 'entran'}: su cobro no está aprobado (o se anuló).`);
   }
   if (f.fueraSinComprobar > 0) {
-    partes.push(`${recibos(f.fueraSinComprobar)} no ${f.fueraSinComprobar === 1 ? 'entra' : 'entran'}: no hemos podido comprobar si se puede cobrar. Vuelve a prepararlo en un momento.`);
+    partes.push(`${recibos(f.fueraSinComprobar)} no ${f.fueraSinComprobar === 1 ? 'entra' : 'entran'}: no hemos podido comprobar si se puede cobrar. Volvé a prepararlo en un momento.`);
   }
   return partes.length > 0 ? partes.join(' ') : null;
 }
@@ -930,9 +930,9 @@ export function escrituraPorEstadoDelRecibo(estadoRecibo: string | null): Escrit
 /** Motivo de revisión de la liquidación cuando una COBRADA deja de serlo por su recibo. */
 export function motivoRevisionPorRecibo(estadoRecibo: string | null, importe: number): string {
   const eur = formatoMoneda(importe);
-  if (estadoRecibo === 'PENDIENTE') return `Una penalización de ${eur} ya repartida aquí no ha entrado todavía: su recibo vuelve a estar pendiente de cobro.`;
-  if (estadoRecibo === 'DEVUELTO') return `Una penalización de ${eur} ya repartida aquí se ha marcado como devuelta.`;
-  return `Una penalización de ${eur} ya repartida aquí no se llegó a cobrar: el adeudo falló.`;
+  if (estadoRecibo === 'PENDIENTE') return `Una penalización de ${eur} ya repartida acá no ha entrado todavía: su recibo vuelve a estar pendiente de cobro.`;
+  if (estadoRecibo === 'DEVUELTO') return `Una penalización de ${eur} ya repartida acá se ha marcado como devuelta.`;
+  return `Una penalización de ${eur} ya repartida acá no se llegó a cobrar: el adeudo falló.`;
 }
 
 /**
@@ -1138,7 +1138,7 @@ export type AprobacionPenalizacion =
   | { error: string; status: number; resultado?: string };
 
 export const TEXTO_COBRO_SIN_CONFIRMAR = SIN_CONFIRMAR;
-const TEXTO_SIN_PERSISTIR_TARJETA = 'Se ha cobrado en Stripe, pero no ha quedado registrado: revísalo antes de volver a cobrarlo.';
+const TEXTO_SIN_PERSISTIR_TARJETA = 'Se ha cobrado en Stripe, pero no ha quedado registrado: revisalo antes de volver a cobrarlo.';
 
 /** Respaldo cuando el servidor no manda un texto apto. */
 export function respaldoAprobacion(status: number): string | null {

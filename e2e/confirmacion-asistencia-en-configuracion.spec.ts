@@ -91,7 +91,7 @@ test('el interruptor vive con las reglas de reserva y guarda por su endpoint', a
   // Espera a la barra como el resto de la sección: pulsar solo cambia la
   // pantalla y avisa de dónde hay algo sin guardar.
   await expect(page.getByText('Cambios sin guardar en: Asistencia')).toBeVisible();
-  expect(puts, 'pulsar el interruptor no escribe hasta «Guardar»').toHaveLength(0);
+  expect(puts, 'tocar el interruptor no escribe hasta «Guardar»').toHaveLength(0);
   await page.getByRole('button', { name: 'Guardar', exact: true }).click();
 
   // Y al guardar, por SU endpoint.
@@ -105,7 +105,7 @@ test('el interruptor vive con las reglas de reserva y guarda por su endpoint', a
   expect(patches).toHaveLength(0);
 });
 
-test('sin plan no se pulsa, y se dice por qué', async ({ page }) => {
+test('sin plan no se toca, y se dice por qué', async ({ page }) => {
   const { puts } = await abrir(page, { conPlan: false });
 
   await page.locator('#asistencia').click({ timeout: 30_000 });

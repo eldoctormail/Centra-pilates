@@ -47,7 +47,7 @@ const BLOQUES: Bloque[] = [
     icono: <CalendarDays size={15} strokeWidth={1.6} />,
     etiqueta: 'Reservas y horario',
     titulo: 'Que las clases se llenen.',
-    texto: 'Tus alumnas reservan solas desde el móvil y tú pones las reglas, clase por clase: antelación, cancelación, lista de espera y plazas fijas.',
+    texto: 'Tus alumnas reservan solas desde el celular y vos ponés las reglas, clase por clase: antelación, cancelación, lista de espera y plazas fijas.',
     paths: ['/funcionalidades/reservas-online', '/funcionalidades/lista-de-espera', '/funcionalidades/plazas-fijas', '/funcionalidades/calendario-y-salas', '/funcionalidades/clases-recurrentes', '/funcionalidades/cancelaciones-y-politicas', '/funcionalidades/control-de-asistencia'],
     escena: <EscenaReservas />,
   },
@@ -55,7 +55,7 @@ const BLOQUES: Bloque[] = [
     id: 'equipo',
     icono: <Users size={15} strokeWidth={1.6} />,
     etiqueta: 'Equipo',
-    titulo: 'Que el equipo funcione sin ti.',
+    titulo: 'Que el equipo funcione sin vos.',
     texto: 'Quién puede dar qué, cuánto cuesta cada hora y qué pasa el día que una instructora no puede dar su clase.',
     paths: ['/funcionalidades/gestion-de-instructoras', '/funcionalidades/sustituciones'],
     escena: <EscenaEquipo />,
@@ -151,11 +151,11 @@ export default function FuncionalidadesPage() {
         icono={<CircleHelp size={15} strokeWidth={1.6} />}
         etiqueta="Preguntas"
         titulo="Lo que se pregunta antes de empezar."
-        texto="Si no sabes en qué área mirar, empieza por aquí."
+        texto="Si no sabés en qué área mirar, empieza por acá."
         items={FAQ_FUNCIONALIDADES}
       />
 
-      <CierreHub titulo="Pruébalo con tu estudio de verdad." texto={`${GRATIS_CON_LIMITES}, sin tarjeta y sin permanencia.`} />
+      <CierreHub titulo="Probalo con tu estudio de verdad." texto={`${GRATIS_CON_LIMITES}, sin tarjeta y sin permanencia.`} />
     </HubShell>
   );
 }

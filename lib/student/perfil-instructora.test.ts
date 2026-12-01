@@ -7,7 +7,7 @@ import {
 test('el rango de una ausencia exige las dos fechas, en orden y de como mucho un año', () => {
   assert.equal(errorRangoAusencia('2026-09-20', '2026-09-20'), null);
   assert.equal(errorRangoAusencia('2026-09-20', '2026-09-25'), null);
-  assert.equal(errorRangoAusencia('', '2026-09-25'), 'Elige las dos fechas.');
+  assert.equal(errorRangoAusencia('', '2026-09-25'), 'Elegí las dos fechas.');
   assert.match(errorRangoAusencia('2026-09-25', '2026-09-20') ?? '', /anterior/);
   // 366 días incluidos valen (2028 es bisiesto); 367, no.
   assert.equal(errorRangoAusencia('2028-01-01', '2028-12-31'), null);
@@ -26,8 +26,8 @@ test('solo se listan las ausencias que no han terminado, la más próxima primer
 
 test('tras guardar, si tiene clases en esas fechas se le dice que pida la baja desde cada una', () => {
   assert.equal(textoAusenciaGuardada(0), 'Ausencia guardada');
-  assert.match(textoAusenciaGuardada(1), /Tienes 1 clase en esas fechas/);
-  assert.match(textoAusenciaGuardada(3), /Tienes 3 clases en esas fechas: pide la baja/);
+  assert.match(textoAusenciaGuardada(1), /Tenés 1 clase en esas fechas/);
+  assert.match(textoAusenciaGuardada(3), /Tenés 3 clases en esas fechas: pedí la baja/);
 });
 
 test('cada tipo tiene su nombre y lo desconocido no se inventa ninguno', () => {

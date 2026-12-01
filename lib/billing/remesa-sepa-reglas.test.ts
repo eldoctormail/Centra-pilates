@@ -26,7 +26,7 @@ test('⚠️ cualquier cobro en marcha lo saca: reintento, PaymentIntent, Checko
   }
 });
 
-test('ya no pendiente (cobrado entre cargar y pulsar) o ya no está → fuera', () => {
+test('ya no pendiente (cobrado entre cargar y tocar) o ya no está → fuera', () => {
   const r = recibosSinCobroEnMarcha([{ id: 'a' }, { id: 'b' }, { id: 'c' }], leidas({ ...libre('a'), estado: 'COBRADO' }, libre('c')));
   assert.deepEqual(r.entran, [{ id: 'c' }]);
   assert.equal(r.fueraYaNoPendientes, 2);
@@ -82,25 +82,25 @@ function io(opts: {
   return { doble, llamadas };
 }
 
-test('todo marcado → fichero con todos, marcar antes de generar', async () => {
+test('todo marcado → archivo con todos, marcar antes de generar', async () => {
   const { doble, llamadas } = io();
   assert.deepEqual(await prepararRemesa(['a', 'b'], doble), { paso: 'LISTA', xml: '<xml>a,b</xml>', ids: ['a', 'b'], caidos: 0, fechaCargo: DIA });
-  assert.deepEqual(llamadas, ['marcar:a,b', `xml:a,b@${DIA}`], 'el fichero lleva el día que fijó la base de datos');
+  assert.deepEqual(llamadas, ['marcar:a,b', `xml:a,b@${DIA}`], 'el archivo lleva el día que fijó la base de datos');
 });
 
-test('⚠️ el UPDATE toca menos filas → el fichero lleva SOLO las marcadas, y se dice cuántas cayeron', async () => {
+test('⚠️ el UPDATE toca menos filas → el archivo lleva SOLO las marcadas, y se dice cuántas cayeron', async () => {
   const { doble, llamadas } = io({ marcar: { ok: true, idsActualizados: ['c', 'a'], cargoPedidoPara: conDia(['c', 'a']) } });
   assert.deepEqual(await prepararRemesa(['a', 'b', 'c'], doble), { paso: 'LISTA', xml: '<xml>a,c</xml>', ids: ['a', 'c'], caidos: 1, fechaCargo: DIA });
   assert.deepEqual(llamadas, ['marcar:a,b,c', `xml:a,c@${DIA}`]);
 });
 
-test('ninguno seguía pendiente → sin fichero', async () => {
+test('ninguno seguía pendiente → sin archivo', async () => {
   const { doble, llamadas } = io({ marcar: { ok: true, idsActualizados: [], cargoPedidoPara: new Map() } });
   assert.deepEqual(await prepararRemesa(['a', 'b'], doble), { paso: 'NINGUNO_PENDIENTE', caidos: 2 });
   assert.deepEqual(llamadas, ['marcar:a,b']);
 });
 
-test('⚠️ el marcado da error → ni fichero ni nada que deshacer', async () => {
+test('⚠️ el marcado da error → ni archivo ni nada que deshacer', async () => {
   const { doble, llamadas } = io({ marcar: { ok: false } });
   assert.deepEqual(await prepararRemesa(['a'], doble), { paso: 'SIN_MARCAR' });
   assert.deepEqual(llamadas, ['marcar:a']);
@@ -112,10 +112,10 @@ test('⚠️ el XML falla tras marcar → se deshace la marca de ESOS ids', asyn
   assert.deepEqual(llamadas, ['marcar:a,b', `xml:a@${DIA}`, 'desmarcar:a']);
 });
 
-test('⚠️ sin día de cargo, o con dos distintos (dos relojes), no hay fichero: se deshace la marca', async () => {
+test('⚠️ sin día de cargo, o con dos distintos (dos relojes), no hay archivo: se deshace la marca', async () => {
   const sinDia = io({ marcar: { ok: true, idsActualizados: ['a', 'b'], cargoPedidoPara: conDia(['a', 'b'], null) } });
   assert.deepEqual(await prepararRemesa(['a', 'b'], sinDia.doble), { paso: 'SIN_FECHA_DE_CARGO', sinDeshacer: [] });
-  assert.deepEqual(sinDia.llamadas, ['marcar:a,b', 'desmarcar:a,b'], 'ni se genera el fichero');
+  assert.deepEqual(sinDia.llamadas, ['marcar:a,b', 'desmarcar:a,b'], 'ni se genera el archivo');
   const dos = io({ marcar: { ok: true, idsActualizados: ['a', 'b'], cargoPedidoPara: new Map([['a', DIA], ['b', '2026-10-08']]) } });
   assert.equal((await prepararRemesa(['a', 'b'], dos.doble)).paso, 'SIN_FECHA_DE_CARGO');
   const sinDeshacer = io({ marcar: { ok: true, idsActualizados: ['a'], cargoPedidoPara: new Map() }, desmarcar: { ok: false } });
@@ -134,7 +134,7 @@ test('⚠️ deshacer toca menos, da error o revienta → se dice cuáles se que
 test('aviso del XML fallido: sin prometer lo que no se deshizo', () => {
   assert.match(avisoXmlFallido(0), /Los recibos siguen pendientes/);
   const quedan = avisoXmlFallido(2);
-  assert.match(quedan, /2 recibos se han quedado como enviados al banco sin fichero/);
+  assert.match(quedan, /2 recibos se han quedado como enviados al banco sin archivo/);
   assert.doesNotMatch(quedan, /siguen pendientes/);
   assert.match(avisoXmlFallido(1), /1 recibo se ha quedado/);
 });
@@ -150,14 +150,14 @@ const cuerpoDe = (fuente: string, firma: string) => {
   return desde.slice(0, desde.indexOf('\n}\n'));
 };
 
-test('⚠️ el botón lee los cobros en marcha, marca con prepararRemesa y descarga SOLO el fichero de lo marcado', () => {
+test('⚠️ el botón lee los cobros en marcha, marca con prepararRemesa y descarga SOLO el archivo de lo marcado', () => {
   const fuente = leer('components/cobros/boton-remesa-sepa.tsx');
   const libres = fuente.indexOf('recibosSinCobroEnMarcha(remesa.entran, await dbLeerRecibosParaRemesa(remesa.entran.map(r => r.id)))');
   const preparar = fuente.indexOf('await prepararRemesa(previa.idsIncluidos, {', libres);
   const blob = fuente.indexOf('new Blob([r.xml]', preparar);
   assert.ok(libres > 0 && preparar > libres && blob > preparar, 'leer → marcar y generar → descargar');
-  assert.doesNotMatch(fuente, /marcarRecibosEnviadosAlBanco\(idsIncluidos\)|new Blob\(\[xml\]/, 'ni marcar ni descargar el fichero previo');
-  assert.ok(fuente.includes('if (final.nAdeudos !== ids.length) throw'), 'el fichero lleva todos los marcados o falla (y se deshace)');
+  assert.doesNotMatch(fuente, /marcarRecibosEnviadosAlBanco\(idsIncluidos\)|new Blob\(\[xml\]/, 'ni marcar ni descargar el archivo previo');
+  assert.ok(fuente.includes('if (final.nAdeudos !== ids.length) throw'), 'el archivo lleva todos los marcados o falla (y se deshace)');
   assert.ok(fuente.includes('avisoCobrosEnMarchaFueraDeRemesa(libres)'));
 });
 
@@ -243,7 +243,7 @@ test('el día de cargo lo fija la base de datos: el «+ 5» y la zona de la migr
   const nombre = readdirSync(dir).find(n => n.endsWith('_recibos_marcas_de_tiempo.sql'));
   assert.ok(nombre, 'no encuentro la migración de las marcas de tiempo de recibos');
   const sql = readFileSync(join(dir, nombre), 'utf8');
-  assert.ok(sql.includes(`then v_hoy + ${DIAS_HASTA_CARGO_REMESA}`), 'la vista previa anuncia otro día que el que pide el fichero');
+  assert.ok(sql.includes(`then v_hoy + ${DIAS_HASTA_CARGO_REMESA}`), 'la vista previa anuncia otro día que el que pide el archivo');
   assert.ok(sql.includes(`v_hoy date := (now() at time zone '${TZ_ESTUDIO}')::date;`), 'el «hoy» del trigger no es el del estudio');
 });
 

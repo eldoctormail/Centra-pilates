@@ -17,7 +17,7 @@ const leer = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'u
 test('corsHeadersWidget: la rama sin origen autorizado devuelve Vary: Origin', () => {
   const src = leer('lib/cors-widget.ts');
   const i = src.indexOf('export function corsHeadersWidget');
-  assert.ok(i > 0, 'no se encuentra corsHeadersWidget: revisa este guardián');
+  assert.ok(i > 0, 'no se encuentra corsHeadersWidget: revisá este guardián');
   const cuerpo = src.slice(i, src.indexOf('\n}', i));
   const rama = cuerpo.slice(cuerpo.indexOf('if (!origenValido)'));
   const corte = rama.indexOf('\n  return {');
@@ -38,7 +38,7 @@ test('corsHeadersWidget: la rama sin origen autorizado devuelve Vary: Origin', (
 // su invalidación.
 test('clases-fijas: sin caché de ofertas con nombre; las sueltas se cachean con su TTL', () => {
   const src = leer('lib/db/clases-fijas.ts');
-  assert.ok(src.includes('conCacheCatalogo(claveSueltasClasesFijas('), 'ya no se cachean las sueltas: revisa este guardián');
+  assert.ok(src.includes('conCacheCatalogo(claveSueltasClasesFijas('), 'ya no se cachean las sueltas: revisá este guardián');
   assert.ok(!src.includes('claveCatalogoClasesFijas'), 'vuelve una caché de ofertas: tocar una oferta tendría que invalidar las DOS claves');
 });
 
@@ -46,7 +46,7 @@ test('clases-fijas: sin caché de ofertas con nombre; las sueltas se cachean con
 test('bienvenido-apertura: destinoValido rechaza la barra invertida', () => {
   const src = leer('app/(dashboard)/bienvenido-apertura/page.tsx');
   const i = src.indexOf('function destinoValido');
-  assert.ok(i > 0, 'no se encuentra destinoValido: revisa este guardián');
+  assert.ok(i > 0, 'no se encuentra destinoValido: revisá este guardián');
   const cuerpo = src.slice(i, src.indexOf('\n}', i));
   assert.match(
     cuerpo,
@@ -61,7 +61,7 @@ test('bienvenido-apertura: destinoValido rechaza la barra invertida', () => {
 test('hilo-mensajes: los dos polling de 5 s respetan document.hidden', () => {
   const src = leer('components/network/hilo-mensajes.tsx');
   const intervalos = src.match(/setInterval\(/g) ?? [];
-  assert.equal(intervalos.length, 2, 'han cambiado los polling: revisa este guardián');
+  assert.equal(intervalos.length, 2, 'han cambiado los polling: revisá este guardián');
   assert.equal(
     (src.match(/document\.hidden/g) ?? []).length, 2,
     'falta el guard de pestaña oculta en alguno de los dos polling de 5 s',

@@ -58,11 +58,11 @@ export function mensajeCodigoFallido(f: FalloCodigo): string | null {
   if (f.tipo === 'caducado') {
     return f.reenviado
       ? 'Ha caducado. Te hemos mandado otro: usa el del último correo.'
-      : `Ha caducado: los códigos duran ${MINUTOS_CADUCIDAD_CODIGO} minutos. Pide otro abajo.`;
+      : `Ha caducado: los códigos duran ${MINUTOS_CADUCIDAD_CODIGO} minutos. Pedí otro abajo.`;
   }
   if (f.tipo === 'otro') return null;
   const n = f.intentosRestantes;
-  if (n === null) return 'Ese código no es. Revisa el último correo que te hemos mandado.';
-  if (n <= 0) return 'Ese código no es, y no te quedan más intentos. Espera unos minutos y pide otro código.';
+  if (n === null) return 'Ese código no es. Revisá el último correo que te hemos mandado.';
+  if (n <= 0) return 'Ese código no es, y no te quedan más intentos. Esperá unos minutos y pedí otro código.';
   return `Ese código no es. Te ${n === 1 ? 'queda 1 intento' : `quedan ${n} intentos`}.`;
 }

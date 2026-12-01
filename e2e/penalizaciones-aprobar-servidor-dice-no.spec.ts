@@ -21,7 +21,7 @@ import {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PENALIZACION = { id: 'pen-1', socio_id: 'soc-1', importe: 12, tipo: 'NO_SHOW', detectada_en: '2026-09-10T09:00:00Z' };
-const SIN_CONFIRMAR = 'No hemos podido confirmar el cobro. Puedes reintentar: si ya entró, no se cobra dos veces.';
+const SIN_CONFIRMAR = 'No hemos podido confirmar el cobro. Podés reintentar: si ya entró, no se cobra dos veces.';
 
 type Respuesta =
   | { status: number; body: unknown }
@@ -198,7 +198,7 @@ test.describe('Aprobar una penalización cuando el servidor no dice que sí', ()
     const { intentos, tarjeta } = await montarConPenalizacion(page, delServidor(d));
     await tarjeta.getByRole('button', { name: /Aprobar y cobrar/ }).click();
 
-    await expect(page.getByText('Cobrado. No hemos podido completar el resto: revisa el recibo en Cobros.')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Cobrado. No hemos podido completar el resto: revisá el recibo en Cobros.')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('#decidir-penalizaciones')).toHaveCount(0);
     await expect(page.getByText(/no se ha vuelto a cobrar/)).toHaveCount(0);
     expect(intentos.post).toBe(1);

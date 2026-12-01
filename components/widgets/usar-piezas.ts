@@ -72,13 +72,13 @@ export function usePiezas(activo: boolean) {
         return { ok: false, motivo: 'cambiado', error: typeof data?.error === 'string' ? data.error : 'Mientras lo tenías abierto, cambió en tu web.' };
       }
       if (!pieza) {
-        return { ok: false, error: typeof data?.error === 'string' ? data.error : 'No se han podido aplicar los cambios. Vuelve a intentarlo.' };
+        return { ok: false, error: typeof data?.error === 'string' ? data.error : 'No se han podido aplicar los cambios. Volvé a intentarlo.' };
       }
       ultimas.current = { ...ultimas.current, [widget]: pieza };
       setPublicadas(ultimas.current);
       return { ok: true, pieza };
     } catch {
-      return { ok: false, error: 'No se han podido aplicar los cambios. Revisa tu conexión.' };
+      return { ok: false, error: 'No se han podido aplicar los cambios. Revisá tu conexión.' };
     }
   }
 

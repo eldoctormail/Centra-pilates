@@ -11,6 +11,6 @@ export default async function Image() {
   // Lo mismo que dicen la página y su schema.org: Founding Studio gratis, con sus dos límites.
   return generarOgImage(
     'Precio público. Sin permanencia.',
-    `Founding Studio gratis ${LIMITES_GRATIS} (si pasas de ahí, ${precio(PLAN_INFO.BASE.precioMes, '')}); Estudio ${precio(PLAN_INFO.ESTUDIO.precioMes, '')} y Cadena ${precio(PLAN_INFO.CADENA.precioMes, '')} al mes.`,
+    `Founding Studio gratis ${LIMITES_GRATIS} (si pasás de ahí, ${precio(PLAN_INFO.BASE.precioMes, '')}); Estudio ${precio(PLAN_INFO.ESTUDIO.precioMes, '')} y Cadena ${precio(PLAN_INFO.CADENA.precioMes, '')} al mes.`,
   );
 }

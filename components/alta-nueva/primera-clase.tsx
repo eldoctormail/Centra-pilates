@@ -78,7 +78,7 @@ const VENTAS: readonly { id: Venta; texto: string; etiquetaPrecio: string }[] = 
   { id: 'cuota', texto: 'Cuota mensual', etiquetaPrecio: 'Precio al mes' },
 ];
 
-const AVISO_ONLINE_SIN_STRIPE = 'Hasta que conectes Stripe, un cliente nuevo no podrá pagar online ni reservar. Te pide tus datos y una cuenta bancaria; puedes hacerlo justo después de publicar.';
+const AVISO_ONLINE_SIN_STRIPE = 'Hasta que conectes Stripe, un cliente nuevo no podrá pagar online ni reservar. Te pide tus datos y una cuenta bancaria; podés hacerlo justo después de publicar.';
 // Con Mercado Pago (Argentina) no se sabe aquí si la cuenta está conectada: la
 // opción lo dice, y `avisoVentaOnline` no avisa (lo hace el servidor).
 
@@ -136,12 +136,12 @@ function Bloque({ num, titulo, children, plano, oculto }: { num: string; titulo:
 
 /** El modo foco: una pregunta por pantalla (y, al final, revisar). Lo que cada una pregunta y en qué pantalla vive cada campo. */
 const PANTALLAS_FOCO = [
-  { titulo: '¿Qué clase vas a dar?', sub: 'Elige el tipo y ponle nombre. Lo demás ya viene puesto.' },
+  { titulo: '¿Qué clase vas a dar?', sub: 'Elegí el tipo y ponele nombre. Lo demás ya viene puesto.' },
   { titulo: '¿Cuándo es?', sub: 'El día y la hora de la primera. Si se repite, lo dejamos listo.' },
-  { titulo: '¿Quién la da y dónde?', sub: 'Tú, una sala y cuántos lugares tiene.' },
-  { titulo: '¿Cuánto cuesta?', sub: 'Es lo único que no ponemos por ti.' },
+  { titulo: '¿Quién la da y dónde?', sub: 'Vos, una sala y cuántos lugares tiene.' },
+  { titulo: '¿Cuánto cuesta?', sub: 'Es lo único que no ponemos por vos.' },
   { titulo: '¿Cómo te pagan?', sub: 'Al llegar al estudio o por la app, con tarjeta.' },
-  { titulo: 'Revisa y publica', sub: 'Esto es lo que se crea. Tus clientes ya podrán reservar.' },
+  { titulo: 'Revisá y publicá', sub: 'Esto es lo que se crea. Tus clientes ya podrán reservar.' },
 ] as const;
 const PANTALLA_DE_CAMPO: Record<string, number> = { nombre: 0, fecha: 1, hora: 1, otraPersona: 2, nombrePropio: 2, sala: 2, plazas: 2, precio: 3, bonoClases: 3 };
 /** El camino siguiente/anterior: una clase gratis se salta «¿Cómo te pagan?» (no hay nada que cobrar). */
@@ -204,7 +204,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
   }), [sesiones, salas, instructores, fichaPropia, form.sala, form.quien, form.otraPersona]);
 
   const errores = useMemo(() => validarPrimeraClase(form, new Date(), choques), [form, choques]);
-  const errorNombrePropio = pideNombre && !nombrePropio.trim() ? 'Escribe tu nombre: así sale en tu ficha y en tu app.' : null;
+  const errorNombrePropio = pideNombre && !nombrePropio.trim() ? 'Escribí tu nombre: así sale en tu ficha y en tu app.' : null;
   const ver = (c: Campo) => (intentado || tocados.has(c)
     ? (c === 'nombrePropio' ? errorNombrePropio : errores[c as CampoPrimeraClase]) ?? null
     : null);
@@ -263,7 +263,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
         const { error: e1 } = await supabase.auth.updateUser({ data: { nombre: nombrePropio.replace(/\s+/g, ' ').trim() } });
         if (e1) {
           capturarExcepcion(new Error(`[alta-nueva] nombre: ${e1.message}`), { tags: { area: 'onboarding' } });
-          setError('No hemos podido guardar tu nombre. Vuelve a pulsar «Publicar mi primera clase».');
+          setError('No hemos podido guardar tu nombre. Volvé a tocar «Publicar mi primera clase».');
           return;
         }
       }
@@ -294,7 +294,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
     } catch (err) {
       capturarExcepcion(err instanceof Error ? err : new Error(String(err)), { tags: { area: 'onboarding' } });
       // No se sabe si llegó: el mismo intento no crea nada dos veces.
-      setError('No hemos podido hablar con el servidor. Revisa la conexión y vuelve a pulsar «Publicar mi primera clase»: si ya se había creado, no se crea dos veces.');
+      setError('No hemos podido hablar con el servidor. Revisá la conexión y volvé a tocar «Publicar mi primera clase»: si ya se había creado, no se crea dos veces.');
     } finally {
       enviandoRef.current = false;
       setEnviando(false);
@@ -303,14 +303,14 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
 
   const etiquetaPrecio = VENTAS.find(v => v.id === form.venta)?.etiquetaPrecio ?? 'Precio';
   const textoPrecio = precio.estado === 'falta' && !intentado && !tocados.has('precio')
-    ? { clase: CLASE_AYUDA, texto: 'Lo que paga el cliente. Es lo único que no ponemos por ti.' }
+    ? { clase: CLASE_AYUDA, texto: 'Lo que paga el cliente. Es lo único que no ponemos por vos.' }
     : precio.estado === 'ok' || precio.estado === 'gratis'
       ? { clase: CLASE_AYUDA, texto: precio.texto }
       : precio.estado === 'raro'
         // Avisa y deja publicar: ni rojo ni bloqueo (decisión del fundador).
         ? { clase: 'mt-1 flex items-start gap-1.5 text-[13px] font-medium leading-[18px] text-foreground', texto: precio.texto, aviso: true }
         : { clase: CLASE_ERROR, texto: precio.texto };
-  const falta = precio.bloquea ? (precio.estado === 'falta' ? 'Falta el precio' : 'Revisa el precio') : null;
+  const falta = precio.bloquea ? (precio.estado === 'falta' ? 'Falta el precio' : 'Revisá el precio') : null;
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-14">
@@ -332,14 +332,14 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
             <CabeceraPaso
               etiqueta={enCalendario ? 'Unos 5 minutos' : 'Paso 6 de 7 · obligatorio · unos 5 minutos'}
               titulo="Tu primera clase"
-              sub="Con una clase y su precio, tus clientes ya pueden reservar. Todo viene puesto menos el precio: eso solo lo sabes tú."
+              sub="Con una clase y su precio, tus clientes ya pueden reservar. Todo viene puesto menos el precio: eso solo lo sabés vos."
               tituloRef={titulo}
             />
           </>
         )}
         {whatsapp && !foco && (
           <p className="mt-4 rounded-2xl bg-muted px-3.5 py-2.5 text-[13.5px] leading-5 text-muted-foreground">
-            ¿Te atascas? <a href={whatsapp} target="_blank" rel="noreferrer" className="font-semibold text-foreground underline underline-offset-2">Escríbenos por WhatsApp</a> y te ayuda una persona, paso a paso.
+            ¿Te atascás? <a href={whatsapp} target="_blank" rel="noreferrer" className="font-semibold text-foreground underline underline-offset-2">Escribinos por WhatsApp</a> y te ayuda una persona, paso a paso.
           </p>
         )}
 
@@ -366,7 +366,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
                 aria-describedby={`${id}-nombre-a`}
               />
               <p id={`${id}-nombre-a`} className={ver('nombre') ? CLASE_ERROR : CLASE_AYUDA}>
-                {ver('nombre') ?? 'Así sale en tu app. Puedes añadir el nivel: «para principiantes», «intermedio».'}
+                {ver('nombre') ?? 'Así sale en tu app. Podés agregar el nivel: «para principiantes», «intermedio».'}
               </p>
             </div>
             <div>
@@ -443,7 +443,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
             </div>
             {pideNombre && (
               <div>
-                <label htmlFor={`${id}-yo`} className={CLASE_ETIQUETA}>Cómo te llamas</label>
+                <label htmlFor={`${id}-yo`} className={CLASE_ETIQUETA}>Cómo te llamás</label>
                 <input
                   id={`${id}-yo`}
                   ref={el => { campos.current.nombrePropio = el; }}
@@ -474,7 +474,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
                   aria-invalid={!!ver('otraPersona')}
                 />
                 <p className={ver('otraPersona') ? CLASE_ERROR : CLASE_AYUDA}>
-                  {ver('otraPersona') ?? 'Desde Equipo le pones su email y le mandas la invitación cuando quieras.'}
+                  {ver('otraPersona') ?? 'Desde Equipo le ponés su email y le mandás la invitación cuando quieras.'}
                 </p>
               </div>
             )}
@@ -482,7 +482,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
               <div>
                 <span className="flex items-center gap-1.5">
                   <label htmlFor={`${id}-sala`} className={CLASE_ETIQUETA}>Sala</label>
-                  <InfoTip label="Qué es la sala">El espacio donde se da la clase. Si solo tienes uno, déjalo así.</InfoTip>
+                  <InfoTip label="Qué es la sala">El espacio donde se da la clase. Si solo tenés uno, dejalo así.</InfoTip>
                 </span>
                 <input
                   id={`${id}-sala`}
@@ -499,7 +499,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
               <div>
                 <span className="flex items-center gap-1.5">
                   <span className={CLASE_ETIQUETA} id={`${id}-plazas`}>Lugares</span>
-                  <InfoTip label="Qué son los lugares">Cuántos clientes caben: las máquinas o esterillas que tienes en esa sala.</InfoTip>
+                  <InfoTip label="Qué son los lugares">Cuántos clientes caben: las máquinas o esterillas que tenés en esa sala.</InfoTip>
                 </span>
                 <div role="group" aria-labelledby={`${id}-plazas`} className="mt-1.5 inline-flex h-11 items-center gap-1 rounded-xl border border-input bg-card p-1">
                   <button type="button" aria-label="Un lugar menos" disabled={form.plazas <= 1} onClick={() => cambiar({ plazas: Math.max(1, form.plazas - 1) })} className="grid size-9 place-items-center rounded-lg text-foreground hover:bg-muted disabled:opacity-40">
@@ -542,11 +542,11 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
               <>
                 <div hidden={foco && sub === PANTALLA_COBRO}>
                   <span className="flex items-center gap-1.5">
-                    <span className={CLASE_ETIQUETA}>Cómo la vendes</span>
+                    <span className={CLASE_ETIQUETA}>Cómo la vendés</span>
                     <InfoTip label="Cómo se vende una clase">Clase suelta: paga una clase. Bono: varias clases por adelantado. Cuota: un precio al mes.</InfoTip>
                   </span>
                   <Segmento
-                    etiqueta="Cómo la vendes"
+                    etiqueta="Cómo la vendés"
                     opciones={VENTAS.map(v => ({ valor: v.id, texto: v.texto }))}
                     valor={form.venta}
                     onCambio={v => cambiar({ venta: v })}

@@ -82,7 +82,7 @@ test('quien desmarca «No volver a pedirlo» no deja el dispositivo recordado', 
 });
 
 test('si el servidor dice que el código no vale, no entra y lo dice', async ({ page }) => {
-  const p = await montar(page, { verificar: { estado: 400, cuerpo: { ok: false, motivo: 'incorrecto', error: 'Código incorrecto. Revisa el último correo que te hemos enviado.' } } });
+  const p = await montar(page, { verificar: { estado: 400, cuerpo: { ok: false, motivo: 'incorrecto', error: 'Código incorrecto. Revisá el último correo que te hemos enviado.' } } });
   await page.goto('/verificar-acceso');
   await page.getByLabel('Código de 6 dígitos').fill('111111');
   await page.getByRole('button', { name: 'Verificar' }).click();
@@ -92,10 +92,10 @@ test('si el servidor dice que el código no vale, no entra y lo dice', async ({ 
 });
 
 test('si el correo no vale en esta sesión, pasa a la app diciendo por qué', async ({ page }) => {
-  const p = await montar(page, { enviar: { disponible: false, motivo: 'sin_contrasena', mensaje: 'Has entrado sin contraseña, así que el código no puede ir a tu correo. Usa tu app de autenticación.' } });
+  const p = await montar(page, { enviar: { disponible: false, motivo: 'sin_contrasena', mensaje: 'Entraste sin contraseña, así que el código no puede ir a tu correo. Usá tu app de autenticación.' } });
   await page.goto('/verificar-acceso');
-  await expect(page.getByText(/Has entrado sin contraseña/)).toBeVisible();
-  await expect(page.getByText(/Abre tu app de autenticación/)).toBeVisible();
+  await expect(page.getByText(/Entraste sin contraseña/)).toBeVisible();
+  await expect(page.getByText(/Abrí tu app de autenticación/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Prefiero recibirlo por correo' })).toHaveCount(0);
   expect(p.enviar.length).toBe(1);
 });
@@ -104,7 +104,7 @@ test('«No tengo acceso a mi correo» lleva a la app, y se puede volver', async 
   await montar(page);
   await page.goto('/verificar-acceso');
   await page.getByRole('button', { name: 'No tengo acceso a mi correo' }).click();
-  await expect(page.getByText(/Abre tu app de autenticación/)).toBeVisible();
+  await expect(page.getByText(/Abrí tu app de autenticación/)).toBeVisible();
   await page.getByRole('button', { name: 'Prefiero recibirlo por correo' }).click();
   await expect(page.getByText(/Te hemos enviado un código/)).toBeVisible();
 });
@@ -112,7 +112,7 @@ test('«No tengo acceso a mi correo» lleva a la app, y se puede volver', async 
 test('?codigo=1 (quitar la verificación, cambiar el correo) va directo a la app y no manda correo', async ({ page }) => {
   const p = await montar(page);
   await page.goto('/verificar-acceso?codigo=1&volver=/mi-perfil');
-  await expect(page.getByText(/Abre tu app de autenticación/)).toBeVisible();
+  await expect(page.getByText(/Abrí tu app de autenticación/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Prefiero recibirlo por correo' })).toHaveCount(0);
   expect(p.enviar).toEqual([]);
 });

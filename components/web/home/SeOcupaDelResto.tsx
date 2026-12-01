@@ -104,8 +104,8 @@ export function SeOcupaDelResto() {
     <section id="te-suena" className="wh-seccion wh-resto" aria-labelledby="wh-resto-h">
       <div className="wh-contenedor">
         <div className="wh-bt-cab">
-          <h2 id="wh-resto-h" className="wh-h2">Lo que tus alumnas notan, y tú dejas de hacer a mano.</h2>
-          <p className="wh-lead">Pones la regla una vez y Centra la aplica igual para todas.</p>
+          <h2 id="wh-resto-h" className="wh-h2">Lo que tus alumnas notan, y vos dejás de hacer a mano.</h2>
+          <p className="wh-lead">Ponés la regla una vez y Centra la aplica igual para todas.</p>
         </div>
 
         <div className="wh-bt">
@@ -116,7 +116,7 @@ export function SeOcupaDelResto() {
           </Tarjeta>
 
           <Tarjeta clase="wh-bt-t2" retardo={8} etiqueta="Clases fijas" titulo="Su sitio de los martes, reservado solo."
-            texto="Das la clase fija una vez y Centra se la reserva cada semana. La pausas en vacaciones y se suelta si deja de tener cuota."
+            texto="Das la clase fija una vez y Centra se la reserva cada semana. La pausás en vacaciones y se suelta si deja de tener cuota."
             href="/funcionalidades/plazas-fijas" enlace="Cómo funcionan las plazas fijas">
             <FotoSala />
             <div className="wh-bt-fija">
@@ -142,8 +142,8 @@ export function SeOcupaDelResto() {
             <Aviso icono="hecho" titulo="María L. · Escaneado" linea="Reformer Fundamental, 09:00 · plaza confirmada" clase="wh-bt-flota-abajo" />
           </Tarjeta>
 
-          <Tarjeta clase="wh-bt-t4" etiqueta="Cancelaciones" titulo="Cancelar tarde tiene la regla que tú pongas."
-            texto="Eliges hasta cuándo se cancela gratis y qué pasa con el bono. Cobrar la plaza perdida es opcional: viene apagado y lo apruebas tú."
+          <Tarjeta clase="wh-bt-t4" etiqueta="Cancelaciones" titulo="Cancelar tarde tiene la regla que vos pongas."
+            texto="Elegís hasta cuándo se cancela gratis y qué pasa con el bono. Cobrar la plaza perdida es opcional: viene apagado y lo aprobás vos."
             href="/funcionalidades/cancelaciones-y-politicas" enlace="Cómo funcionan las cancelaciones">
             <div className="wh-bt-reglas">
               <p className="wh-bt-linea">Cancelación gratuita hasta <b>12 h</b> antes</p>
@@ -158,7 +158,7 @@ export function SeOcupaDelResto() {
             </div>
           </Tarjeta>
 
-          <Tarjeta clase="wh-bt-t5" retardo={8} etiqueta="Asistente" titulo="Pregúntale a Centra por tu estudio."
+          <Tarjeta clase="wh-bt-t5" retardo={8} etiqueta="Asistente" titulo="Preguntale a Centra por tu estudio."
             texto="Quién lleva semanas sin venir, qué clases tienen huecos: te responde con tus datos. No cobra, no borra y no escribe a tus alumnas.">
             <div className="wh-bt-chat">
               <p className="wh-bt-pregunta">¿Quién lleva más de tres semanas sin venir?</p>
@@ -174,7 +174,7 @@ export function SeOcupaDelResto() {
           </Tarjeta>
 
           <Tarjeta clase="wh-bt-t6" retardo={16} etiqueta="Bonos y avisos" titulo="Ningún bono caduca por sorpresa."
-            texto="Centra avisa a la alumna en el móvil cuando su bono está por caducar con sesiones sin usar, y cuando se le agota."
+            texto="Centra avisa a la alumna en el celular cuando su bono está por caducar con sesiones sin usar, y cuando se le agota."
             href="/funcionalidades/bonos-y-membresias" enlace="Cómo funcionan los bonos">
             <div className="wh-bt-movil"><AppAlumna captura="miPlan" escala={0.7} /></div>
             <Aviso icono="campana" titulo="Tu bono está por caducar" linea="Te quedan 2 sesiones por usar" clase="wh-bt-flota-arriba" />

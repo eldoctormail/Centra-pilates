@@ -28,7 +28,7 @@ const ETIQUETA_ACCION: Record<DenunciaPorRevisar['acciones'][number], string> = 
 };
 
 const AVISO_ACCION: Record<DenunciaPorRevisar['acciones'][number], string> = {
-  MANTENER: 'Mantenido. Le avisamos de que lo has revisado.',
+  MANTENER: 'Mantenido. Le avisamos de que lo revisaste.',
   OCULTAR: 'Retirado. Le avisamos a quien lo denunció y a quien lo escribió.',
   CERRAR_CONVERSACION: 'Conversación cerrada. Ya no se puede escribir en ella.',
 };

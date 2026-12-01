@@ -55,7 +55,7 @@ test.describe('Marketplace público (sin sesión)', () => {
     // (HojaFiltrosMovil), fuera de esta ronda. En el viewport de
     // `webkit-publico` (iPhone) el chip existe en el DOM pero no es
     // clicable de verdad.
-    test.skip(test.info().project.name === 'webkit-publico', 'El filtro de escritorio no es el flujo de móvil (HojaFiltrosMovil aparte).');
+    test.skip(test.info().project.name === 'webkit-publico', 'El filtro de escritorio no es el flujo de celular (HojaFiltrosMovil aparte).');
     test.setTimeout(60_000);
     await page.goto('/network/instructoras');
 

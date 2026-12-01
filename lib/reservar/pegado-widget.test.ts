@@ -119,7 +119,7 @@ test('«null» o vacío: firma y forma, pero sin dirección (una web que no nos 
   }
 });
 
-test('lo que añada su web a la URL (utm, fbclid) no cambia la firma', () => {
+test('lo que agregue su web a la URL (utm, fbclid) no cambia la firma', () => {
   assert.equal(
     enSuWeb(`ref=web-horario&utm_source=x&tab=clases&fbclid=abc&embed=1`)?.firma,
     enSuWeb(CODIGO)?.firma,

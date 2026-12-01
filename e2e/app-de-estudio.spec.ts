@@ -64,7 +64,7 @@ test('la app de un estudio abre SU entrada: su nombre, sin buscador ni logo de C
   const n = await appDeEstudio(page, () => ({ status: 200, body: APP_LUZ }));
 
   await page.goto('/app');
-  await expect(page.getByRole('heading', { name: 'Reserva en Luz Pilates' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Reservá en Luz Pilates' })).toBeVisible({ timeout: 60_000 });
   expect(n.pedidas).toBeGreaterThan(0);
   expect(n.bundles[0]).toBe('app.tentare.luz');
   // No hay otro estudio que buscar, y el logo de Centra no se pinta.
@@ -118,7 +118,7 @@ test('un bundle de estudio SIN fila activa dice «no disponible» y NUNCA cae a 
   expect(n.pedidas).toBeGreaterThan(0);
   // Ni el buscador de estudios ni el logo de Centra: la app lleva el nombre de un estudio.
   await expect(page.getByRole('button', { name: 'Buscar mi estudio' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Reserva en tu estudio' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reservá en tu estudio' })).toHaveCount(0);
   await expect(page.locator('svg.t-logo')).toHaveCount(0);
   // Volver a comprobarlo pregunta otra vez de verdad.
   const antes = n.pedidas;
@@ -133,7 +133,7 @@ test('si no se puede comprobar la app del estudio, lo dice y NO cae al selector 
   await page.goto('/app');
   await expect(page.getByRole('alert').filter({ hasText: 'No hemos podido abrir la app' })).toBeVisible({ timeout: 60_000 });
   expect(n.pedidas).toBeGreaterThan(0);
-  await expect(page.getByRole('heading', { name: 'Reserva en tu estudio' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reservá en tu estudio' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Reintentar' })).toBeVisible();
   // Sin saber de qué app es, no se ofrece cambiar de cuenta: llevaría a la entrada genérica.
   await expect(page.getByRole('button', { name: 'Entrar con otra cuenta' })).toHaveCount(0);
@@ -144,7 +144,7 @@ test('la app «Centra» y la web no preguntan por ningún estudio', async ({ pag
   const n = await appDeEstudio(page, () => ({ status: 200, body: APP_LUZ }));
 
   await page.goto('/app');
-  await expect(page.getByRole('heading', { name: 'Reserva en tu estudio' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Reservá en tu estudio' })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('button', { name: 'Buscar mi estudio' })).toBeVisible();
   await expect(page.locator('svg.t-logo')).toBeVisible();
   expect(n.pedidas).toBe(0);
@@ -182,7 +182,7 @@ test('cadena: sin sede todavía, elige entre las de la cadena (nunca otros estud
   expect(n.pedidas).toBeGreaterThan(0);
   await expect(lista.locator('[data-sede]')).toHaveCount(2);
   await expect(lista).not.toContainText('Otro');
-  await expect(page.getByRole('button', { name: /Buscar mi estudio|Añadir otro estudio/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Buscar mi estudio|Agregar otro estudio/ })).toHaveCount(0);
   await lista.locator('[data-sede="luz-sur"]').click();
   await expect(page).toHaveURL(/\/portal\/luz-sur\/acceso\/registro/, { timeout: 60_000 });
 });
@@ -196,6 +196,6 @@ test('cadena: «Cambiar de sede» enseña la lista aunque solo sea de una', asyn
   const lista = page.getByTestId('elegir-sede');
   await expect(lista).toBeVisible({ timeout: 60_000 });
   expect(n.pedidas).toBeGreaterThan(0);
-  await expect(lista.locator('[data-sede="luz-norte"]')).toContainText('Ya eres cliente');
+  await expect(lista.locator('[data-sede="luz-norte"]')).toContainText('Ya sos cliente');
   await expect(lista.locator('[data-sede="luz-sur"]')).toContainText('Te das de alta');
 });

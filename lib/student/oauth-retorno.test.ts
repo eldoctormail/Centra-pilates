@@ -28,7 +28,7 @@ test('el texto de la URL NUNCA llega a la pantalla', () => {
   // enlace elige ese texto. Se traduce por código, nunca se pinta.
   const e = errorDeRetornoOAuth(
     '/portal/x/acceso/verificar#error=access_denied&error_description=' +
-    encodeURIComponent('Llama al 900 123 456 para desbloquear tu cuenta'),
+    encodeURIComponent('Llamá al 900 123 456 para desbloquear tu cuenta'),
   );
   assert.ok(e);
   assert.doesNotMatch(e.mensaje, /900 123 456/);

@@ -104,13 +104,13 @@ export default function NuevaClaseInstructoraPage() {
       <div className="px stack" style={{ ['--gap' as string]: 'var(--s-4)', marginTop: 14, paddingBottom: 24 }}>
         {estado === 'loading' && <ListSkeleton n={3} h={64} />}
         {estado === 'error' && <ErrorState cuerpo="No hemos podido cargar los tipos de clase y las salas." onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Para crear una clase necesitas conexión." />}
+        {estado === 'offline' && <OfflineState cuerpo="Para crear una clase necesitás conexión." />}
 
         {data && !data.puedeCrear && (
           <EmptyState
             ilustracion="calendario"
             titulo="Tu estudio asigna las clases"
-            cuerpo="Si necesitas una clase nueva, pídesela al estudio."
+            cuerpo="Si necesitás una clase nueva, pedísela al estudio."
           />
         )}
 

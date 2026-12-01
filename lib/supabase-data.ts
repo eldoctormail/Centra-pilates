@@ -450,7 +450,7 @@ async function sinFilasTocadas(tabla: string, id: string, sinPermiso: string): P
   const { data } = await supabase.from(tabla).select('id').eq('id', id).maybeSingle();
   return {
     ok: false,
-    error: data ? sinPermiso : 'Eso ya no existe: alguien lo ha cambiado o borrado. Recarga la página.',
+    error: data ? sinPermiso : 'Eso ya no existe: alguien lo ha cambiado o borrado. Recargá la página.',
   };
 }
 
@@ -1962,7 +1962,7 @@ async function dbGuardarNifSocio(id: string, nif: string | null): Promise<Result
     return { ok: false, error: cuerpo.error || 'No se ha podido guardar el NIF.' };
   } catch (e) {
     reportDbError('[dbGuardarNifSocio]', e);
-    return { ok: false, error: 'No se ha podido guardar el NIF. Revisa tu conexión.' };
+    return { ok: false, error: 'No se ha podido guardar el NIF. Revisá tu conexión.' };
   }
 }
 
@@ -2058,7 +2058,7 @@ export async function dbDeleteSocio(id: string): Promise<{ error: string | null 
     return { error: null };
   } catch (e) {
     reportDbError('[dbDeleteSocio]', e);
-    return { error: 'No se han podido borrar los datos del cliente. Revisa tu conexión.' };
+    return { error: 'No se han podido borrar los datos del cliente. Revisá tu conexión.' };
   }
 }
 
@@ -2492,7 +2492,7 @@ async function sincronizarTiposDePlan(
   // Se cuentan filas en el UPDATE y el DELETE: si la RLS (`puede_mover_dinero()`)
   // los deja en cero, vuelven sin error y la tarifa diría que sí sin cambiar. La
   // tabla no tiene `id`: su clave es (plan_id, tipo_clase_id).
-  const SIN_PERMISO_COBERTURA = 'No tienes permiso para cambiar a qué clases se aplica una tarifa. Pídeselo a la propietaria o a recepción.';
+  const SIN_PERMISO_COBERTURA = 'No tenés permiso para cambiar a qué clases se aplica una tarifa. Pedíselo a la propietaria o a recepción.';
   for (const t of aActualizar) {
     const { data: tocadas, error } = await supabase.from('plan_tipos_clase')
       .update({ limite_semanal: limiteDe(t) })
@@ -2577,7 +2577,7 @@ export async function dbUpdatePlanTarifa(id: string, changes: Partial<PlanTarifa
     // (`studio-context` `updatePlan`, que sabe si antes lo estaba): si la cobertura
     // de antes era «todas», un fallo aquí la dejaría vendiéndose así.
     if (!fila?.studio_id) {
-      return { ok: false, error: 'No hemos podido guardar a qué clases se aplica. Vuelve a intentarlo.', filaEscrita: true, desactivada: false };
+      return { ok: false, error: 'No hemos podido guardar a qué clases se aplica. Volvé a intentarlo.', filaEscrita: true, desactivada: false };
     }
     const cobertura = await sincronizarTiposDePlan(id, fila.studio_id as string, changes.tiposClaseIds, changes.limitePorTipo);
     return cobertura.ok ? cobertura : { ...cobertura, filaEscrita: true, desactivada: false };
@@ -2612,8 +2612,8 @@ export async function dbDeletePlanTarifa(id: string): Promise<ResultadoEscritura
 async function motivoSinEfecto(id: string, verbo: 'cambiar' | 'borrar'): Promise<string> {
   const { data } = await supabase.from('planes_tarifa').select('id').eq('id', id).maybeSingle();
   return data
-    ? `No tienes permiso para ${verbo} tarifas. Pídeselo a la propietaria o a recepción.`
-    : 'Esa tarifa ya no existe. Recarga la página.';
+    ? `No tenés permiso para ${verbo} tarifas. Pedíselo a la propietaria o a recepción.`
+    : 'Esa tarifa ya no existe. Recargá la página.';
 }
 
 // ─── Citas: catálogo de servicios (0046) — escritura del panel (anon + RLS) ───
@@ -2684,7 +2684,7 @@ export async function dbReplaceDisponibilidadCitas(
       const { data: quedan } = await supabase.from('citas_disponibilidad')
         .select('id').eq('studio_id', studioId).eq('instructor_id', instructorId).limit(1);
       if (quedan?.length) {
-        return { ok: false, error: 'No tienes permiso para cambiar el horario de citas. Pídeselo a la propietaria o a la responsable de sede.' };
+        return { ok: false, error: 'No tenés permiso para cambiar el horario de citas. Pedíselo a la propietaria o a la responsable de sede.' };
       }
     }
     return ESCRITURA_OK;
@@ -2939,7 +2939,7 @@ export async function dbCerrarBloqueoMaquina(id: string, hastaISO: string): Prom
   const { data: tocadas, error } = await supabase.from('bloqueos_maquina').update({ hasta: hastaISO }).eq('id', id).select('id');
   if (error) return falloEscritura('[dbCerrarBloqueoMaquina]', error);
   if (!tocadas?.length) {
-    return sinFilasTocadas('bloqueos_maquina', id, 'No tienes permiso para cambiar las averías. Pídeselo a la propietaria o a la responsable de sede.');
+    return sinFilasTocadas('bloqueos_maquina', id, 'No tenés permiso para cambiar las averías. Pedíselo a la propietaria o a la responsable de sede.');
   }
   return ESCRITURA_OK;
 }
@@ -3056,7 +3056,7 @@ export async function dbAmpliarCaducidades(
   });
   if (error) {
     reportDbError('[dbAmpliarCaducidades]', error);
-    if (error.message.includes('NO_AUTORIZADO')) return { ok: false, error: 'No tienes permiso para ampliar caducidades' };
+    if (error.message.includes('NO_AUTORIZADO')) return { ok: false, error: 'No tenés permiso para ampliar caducidades' };
     if (error.message.includes('DIAS_INVALIDOS')) return { ok: false, error: 'Los días tienen que estar entre 1 y 365' };
     return { ok: false, error: mensajeDeFalloAlGuardar(error) };
   }
@@ -3092,7 +3092,7 @@ export async function dbRegistrarConsentimientoMarketing(
   });
   if (error) {
     reportDbError('[dbRegistrarConsentimientoMarketing]', error);
-    if (error.message.includes('NO_AUTORIZADO')) return { ok: false, error: 'No tienes permiso para registrar consentimientos' };
+    if (error.message.includes('NO_AUTORIZADO')) return { ok: false, error: 'No tenés permiso para registrar consentimientos' };
     if (error.message.includes('TEXTO_INVALIDO')) return { ok: false, error: 'No se ha podido componer el texto legal del consentimiento' };
     return { ok: false, error: mensajeDeFalloAlGuardar(error) };
   }
@@ -3300,8 +3300,8 @@ export async function dbReasignarInstructora(
   if (error) {
     reportDbError('[dbReasignarInstructora]', error);
     const m = error.message;
-    if (m.includes('NO_AUTORIZADO')) return { ok: false, error: 'No tienes permiso para reasignar clases' };
-    if (m.includes('MISMA_INSTRUCTORA')) return { ok: false, error: 'Elige una instructora distinta de la actual' };
+    if (m.includes('NO_AUTORIZADO')) return { ok: false, error: 'No tenés permiso para reasignar clases' };
+    if (m.includes('MISMA_INSTRUCTORA')) return { ok: false, error: 'Elegí una instructora distinta de la actual' };
     if (m.includes('DESTINO_INACTIVA')) return { ok: false, error: 'Esa instructora está dada de baja: sus clases se quedarían sin nadie' };
     if (m.includes('RANGO_DEMASIADO_LARGO')) return { ok: false, error: 'El periodo no puede pasar de un año' };
     if (m.includes('RANGO_INVALIDO')) return { ok: false, error: 'La fecha de fin es anterior a la de inicio' };
@@ -4273,7 +4273,7 @@ export async function dbDeleteCodigoDescuento(id: string): Promise<ResultadoEscr
 export async function dbInsertNotaInterna(nota: NotaInterna): Promise<{ ok: true; nota: NotaInterna } | { ok: false; error: string }> {
   const { data, error } = await supabase.from('notas_internas').insert(notaInternaToDb(nota)).select('*').maybeSingle();
   if (error) return falloEscritura('[dbInsertNotaInterna]', error) as { ok: false; error: string };
-  if (!data) return { ok: false, error: 'No se ha podido guardar la nota. Vuelve a intentarlo.' };
+  if (!data) return { ok: false, error: 'No se ha podido guardar la nota. Volvé a intentarlo.' };
   return { ok: true, nota: mapNotaInterna(data as RowNotasInternas) };
 }
 
@@ -4686,7 +4686,7 @@ export async function dbUpdateTipoClase(id: string, changes: Partial<TipoClase>)
   const { data: tocadas, error } = await supabase.from('tipos_clase').update(db).eq('id', id).select('id');
   if (error) return falloEscritura('[dbUpdateTipoClase]', error);
   if (!tocadas?.length) {
-    return sinFilasTocadas('tipos_clase', id, 'No tienes permiso para cambiar los tipos de clase. Pídeselo a la propietaria o a la responsable de sede.');
+    return sinFilasTocadas('tipos_clase', id, 'No tenés permiso para cambiar los tipos de clase. Pedíselo a la propietaria o a la responsable de sede.');
   }
   return ESCRITURA_OK;
 }
@@ -4709,7 +4709,7 @@ export async function dbListarCuposPlataformaTipo(tipoClaseId: string): Promise<
 
 /** `plazas = null` quita el límite (borra la fila). */
 export async function dbGuardarCupoPlataformaTipo(tipoClaseId: string, plataforma: Plataforma, plazas: number | null): Promise<ResultadoEscritura> {
-  const sinPermiso = 'No tienes permiso para cambiar los lugares que se ceden. Pídeselo a la propietaria o a la responsable de sede.';
+  const sinPermiso = 'No tenés permiso para cambiar los lugares que se ceden. Pedíselo a la propietaria o a la responsable de sede.';
   if (plazas == null) {
     const { error } = await supabase.from('plataforma_cupos').delete()
       .eq('tipo_clase_id', tipoClaseId).eq('plataforma', plataforma);
@@ -4754,7 +4754,7 @@ export async function dbGuardarLiberarHorasPlataforma(plataforma: Plataforma, ho
       { onConflict: 'studio_id,plataforma' })
     .select('plataforma');
   if (error) return falloEscritura('[dbGuardarLiberarHorasPlataforma]', error);
-  if (!data?.length) return sinFilasTocadas('plataforma_ajustes', plataforma, 'No tienes permiso para cambiar esto. Pídeselo a la propietaria o a la responsable de sede.');
+  if (!data?.length) return sinFilasTocadas('plataforma_ajustes', plataforma, 'No tenés permiso para cambiar esto. Pedíselo a la propietaria o a la responsable de sede.');
   return ESCRITURA_OK;
 }
 
@@ -4774,7 +4774,7 @@ export async function dbDeleteTipoClase(id: string): Promise<ResultadoEscritura>
   if ((error as { code?: string }).code === '23503') {
     return {
       ok: false,
-      error: 'No se puede eliminar: este tipo de clase tiene clases en tu horario o en tu historial, y se quedarían sin tipo. Si ya no la das, archívalo: no se podrán programar clases nuevas suyas y su historial se conserva.',
+      error: 'No se puede eliminar: este tipo de clase tiene clases en tu horario o en tu historial, y se quedarían sin tipo. Si ya no la das, archivalo: no se podrán programar clases nuevas suyas y su historial se conserva.',
     };
   }
   return falloEscritura('[dbDeleteTipoClase]', error);
@@ -4902,7 +4902,7 @@ export async function dbUpdateSala(id: string, changes: Partial<Sala>): Promise<
   return ESCRITURA_OK;
 }
 
-const SIN_PERMISO_SALAS = 'No tienes permiso para cambiar las salas. Pídeselo a la propietaria o a la responsable de sede.';
+const SIN_PERMISO_SALAS = 'No tenés permiso para cambiar las salas. Pedíselo a la propietaria o a la responsable de sede.';
 
 export async function dbDeleteSala(id: string): Promise<ResultadoEscritura> {
   const { data: borradas, error } = await supabase.from('salas').delete().eq('id', id).select('id');
@@ -4919,7 +4919,7 @@ export async function dbDeleteSala(id: string): Promise<ResultadoEscritura> {
   if ((error as { code?: string }).code === '23503') {
     return {
       ok: false,
-      error: 'No puedes borrar una sala con clases asignadas. Reasigna esas clases a otra sala o elimínalas primero, y vuelve a intentarlo.',
+      error: 'No podés borrar una sala con clases asignadas. Reasigna esas clases a otra sala o eliminalas primero, y volvé a intentarlo.',
     };
   }
   return falloEscritura('[dbDeleteSala]', error);
@@ -5009,7 +5009,7 @@ export async function dbReclamarAccesoEquipo(
     });
     const cuerpo = await res.json().catch(() => null) as { vinculadas?: number; yaEra?: boolean; error?: string } | null;
     if ([400, 403, 404, 409].includes(res.status)) {
-      return { vinculadas: 0, rechazo: mensajeSeguro(cuerpo?.error, 'Esta invitación ya no vale. Pídele a tu estudio que te la envíe de nuevo.') };
+      return { vinculadas: 0, rechazo: mensajeSeguro(cuerpo?.error, 'Esta invitación ya no vale. Pedile a tu estudio que te la envíe de nuevo.') };
     }
     if (!res.ok) { reportDbError('[dbReclamarAccesoEquipo]', { ...cuerpo, status: res.status }); return { vinculadas: 0 }; }
     return { vinculadas: cuerpo?.vinculadas ?? 0, yaEra: cuerpo?.yaEra === true };
@@ -5187,7 +5187,7 @@ export async function dbUpdateHorarioEstudio(dias: DiaHorario[]): Promise<Result
     .select('dia_semana');
   if (error) return falloEscritura('[dbUpdateHorarioEstudio]', error);
   if ((data?.length ?? 0) !== filas.length) {
-    return falloEscritura('[dbUpdateHorarioEstudio]', { message: 'No tienes permiso para editar el horario del estudio' });
+    return falloEscritura('[dbUpdateHorarioEstudio]', { message: 'No tenés permiso para editar el horario del estudio' });
   }
   return ESCRITURA_OK;
 }

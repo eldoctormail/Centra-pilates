@@ -113,14 +113,14 @@ test('sin ningún dispositivo con avisos, la prueba dice dónde activarlos', asy
   await panel(page);
   const envios = await mockPrueba(page, {
     status: 409,
-    body: { error: 'No tienes los avisos activados en ningún dispositivo. Actívalos en Configuración › Mis avisos o en la app de tu estudio, y vuelve a probar.' },
+    body: { error: 'No tenés los avisos activados en ningún dispositivo. Activalos en Configuración › Mis avisos o en la app de tu estudio, y volvé a probar.' },
   });
   await ir(page, 'configuracion?tab=comunicacion&abrir=avisos-del-movil');
 
   await page.getByRole('button', { name: 'Editar «Clase cancelada»' }).click({ timeout: 30_000 });
   await page.getByRole('button', { name: 'Enviarme una prueba' }).click();
 
-  await expect(page.getByRole('alert').filter({ hasText: 'No tienes los avisos activados' })).toBeVisible();
+  await expect(page.getByRole('alert').filter({ hasText: 'No tenés los avisos activados' })).toBeVisible();
   expect(envios.length).toBeGreaterThan(0);
   await expect(page.getByRole('status').filter({ hasText: 'Enviada' })).toHaveCount(0);
 });

@@ -21,7 +21,7 @@ test('en Android sin aviso automático se explica cómo instalar desde el menú'
   const e = estadoInstalacion(base);
   assert.equal(e, 'android-guia');
   assert.equal(seOfrece(e), true);
-  assert.match(textoInstalacion(e, 'Luz').pasos[1], /Instalar aplicación.*Añadir a pantalla de inicio/);
+  assert.match(textoInstalacion(e, 'Luz').pasos[1], /Instalar aplicación.*Agregar a pantalla de inicio/);
 });
 
 test('Android dentro de otra app: primero se abre en Chrome', () => {
@@ -36,7 +36,7 @@ test('iPhone en Safari: guía de tres pasos y sin botón', () => {
   const t = textoInstalacion(e, 'Luz');
   assert.equal(t.accion, null);
   assert.equal(t.pasos.length, 3);
-  assert.match(t.pasos[1], /Añadir a pantalla de inicio/);
+  assert.match(t.pasos[1], /Agregar a pantalla de inicio/);
 });
 
 test('iPhone dentro del navegador de otra app: se manda a Safari, no a un botón que no existe', () => {

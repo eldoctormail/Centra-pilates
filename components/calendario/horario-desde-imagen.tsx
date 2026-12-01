@@ -70,7 +70,7 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
         peticion = { imagen: await reducirImagen(entrada.imagen) };
       } catch {
         setFase({ tipo: 'entrada' });
-        setError('No hemos podido abrir esa imagen aquí. Haz una captura de pantalla del horario (PNG o JPG) y súbela.');
+        setError('No hemos podido abrir esa imagen acá. Hacé una captura de pantalla del horario (PNG o JPG) y subila.');
         return;
       }
     } else {
@@ -85,8 +85,8 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
     if (r.lectura.resultado !== 'HORARIO' || r.lectura.filas.length === 0) {
       setFase({ tipo: 'entrada' });
       setError(r.lectura.resultado === 'NO_ES_HORARIO'
-        ? 'Eso no parece un horario de clases. Prueba con una captura de tu horario semanal.'
-        : 'No hemos podido leer ninguna clase. Prueba con una captura más nítida, o pega el texto.');
+        ? 'Eso no parece un horario de clases. Probá con una captura de tu horario semanal.'
+        : 'No hemos podido leer ninguna clase. Probá con una captura más nítida, o pegá el texto.');
       return;
     }
     // Con una sola sala, las clases son de esa sala (una captura casi nunca la dice).
@@ -126,9 +126,9 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
     return (
       <div className="flex flex-col gap-4" aria-busy={leyendo}>
         <div className="rounded-2xl border border-border bg-card p-5">
-          <p className="text-[14px] font-semibold text-foreground">¿Ya tienes tu horario en tu web, en Instagram o en tu programa de ahora?</p>
+          <p className="text-[14px] font-semibold text-foreground">¿Ya tenés tu horario en tu web, en Instagram o en tu programa de ahora?</p>
           <p className="mt-1 text-[12.5px] text-muted-foreground">
-            Sube una captura del horario (sin listas de clientes) o pega el texto. Lo leemos y te enseñamos la semana: no se crea nada hasta que lo revises.
+            Subí una captura del horario (sin listas de clientes) o pegá el texto. Lo leemos y te enseñamos la semana: no se crea nada hasta que lo revises.
           </p>
           <div className="mt-4 flex flex-col gap-4 sm:flex-row">
             <button
@@ -158,7 +158,7 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
               />
               <p id={`${uid}-cuenta`} className={`text-[11.5px] ${textoLargo ? 'font-medium text-destructive' : 'text-muted-foreground'}`}>
                 {textoLargo
-                  ? `Son ${texto.length.toLocaleString(LOCALE)} caracteres y se leen ${MAX_CARACTERES_TEXTO.toLocaleString(LOCALE)} como mucho: pégalo en dos partes.`
+                  ? `Son ${texto.length.toLocaleString(LOCALE)} caracteres y se leen ${MAX_CARACTERES_TEXTO.toLocaleString(LOCALE)} como mucho: pegalo en dos partes.`
                   : `${texto.length.toLocaleString(LOCALE)} de ${MAX_CARACTERES_TEXTO.toLocaleString(LOCALE)} caracteres`}
               </p>
               <button
@@ -204,7 +204,7 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
           {(r.saltadasPorCierre ?? 0) > 0 && <p>{r.saltadasPorCierre} caían en un cierre del centro y no se han creado</p>}
           {(r.omitidasPorSolape ?? 0) > 0 && <p>{r.omitidasPorSolape} no se han creado porque se pisaban con otra clase en la misma sala o con la misma instructora</p>}
           {(r.instructorasCreadas?.length ?? 0) > 0 && (
-            <p>Se dieron de alta en tu equipo, sin email ni invitación: {r.instructorasCreadas!.slice(0, 6).join(', ')}{r.instructorasCreadas!.length > 6 ? '…' : ''}. Complétalas en Equipo.</p>
+            <p>Se dieron de alta en tu equipo, sin email ni invitación: {r.instructorasCreadas!.slice(0, 6).join(', ')}{r.instructorasCreadas!.length > 6 ? '…' : ''}. Completalas en Equipo.</p>
           )}
           {r.sinInstructor > 0 && <p>{r.sinInstructor} sin instructora: no se encontró ese nombre en tu equipo</p>}
           {r.sinSala > 0 && <p>{r.sinSala} sin sala: no se encontró ese nombre</p>}
@@ -228,16 +228,16 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-2xl border border-border bg-card p-4">
-        <p className="text-[14px] font-semibold text-foreground">Revisa la semana antes de crearla</p>
+        <p className="text-[14px] font-semibold text-foreground">Revisá la semana antes de crearla</p>
         <p className="mt-1 text-[12.5px] text-muted-foreground">
-          Cambia lo que no esté bien.
-          {filas.some((f) => f.dudosa) && ' Las marcadas en ámbar con ⚠ no las hemos leído seguras: míralas y pulsa «Está bien».'}
-          {' '}Las instructoras marcadas como «nueva» no están en tu equipo y se darán de alta, sin acceso: si alguna no es una instructora, bórrala.
+          Cambiá lo que no esté bien.
+          {filas.some((f) => f.dudosa) && ' Las marcadas en ámbar con ⚠ no las hemos leído seguras: miralas y tocá «Está bien».'}
+          {' '}Las instructoras marcadas como «nueva» no están en tu equipo y se darán de alta, sin acceso: si alguna no es una instructora, borrala.
           {' '}Sin aforo, se usa el de la sala (o {AFORO_POR_DEFECTO} si no tiene).
         </p>
         {(lectura.avisos.length > 0 || lectura.descartadas > 0) && (
           <ul className="mt-2 list-disc pl-5 text-[12.5px] text-muted-foreground">
-            {lectura.descartadas > 0 && <li>{lectura.descartadas === 1 ? 'Una clase no se ha podido leer' : `${lectura.descartadas} clases no se han podido leer`} (sin hora o sin nombre, o que acaba al día siguiente): añádela a mano si hace falta.</li>}
+            {lectura.descartadas > 0 && <li>{lectura.descartadas === 1 ? 'Una clase no se ha podido leer' : `${lectura.descartadas} clases no se han podido leer`} (sin hora o sin nombre, o que acaba al día siguiente): agregala a mano si hace falta.</li>}
             {lectura.avisos.map((a, i) => <li key={i}>{a}</li>)}
           </ul>
         )}
@@ -309,7 +309,7 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
         <button type="button"
           onClick={() => { setTocada(true); setFilas((fs) => [...fs, { dia: 'lunes', inicio: '09:00', fin: null, clase: '', instructora: null, sala: salas.length === 1 ? salas[0].nombre : null, aforo: null, dudosa: false }]); }}
           className="m-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-brand-medio hover:underline">
-          <Plus size={14} />Añadir una clase
+          <Plus size={14} />Agregar una clase
         </button>
       </div>
 

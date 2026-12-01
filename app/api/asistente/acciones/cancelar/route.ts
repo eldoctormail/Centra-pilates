@@ -17,7 +17,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function POST(req: NextRequest) {
   const sesionStaff = await verificarSesionStaff(req);
   if (!sesionStaff) return json({ error: 'No autorizado' }, 401);
-  if (!puedeUsarAsistente(sesionStaff.rol)) return json({ error: 'No tienes permiso para esto', codigo: 'SIN_PERMISO' }, 403);
+  if (!puedeUsarAsistente(sesionStaff.rol)) return json({ error: 'No tenés permiso para esto', codigo: 'SIN_PERMISO' }, 403);
   if (!asistenteEncendido(sesionStaff.studioId)) return json({ error: 'El asistente no está disponible', codigo: 'NO_DISPONIBLE' }, 404);
   const [rafaga, body] = await Promise.all([
     enforceRateLimit(req, 'asistente-cancelar', { max: 30, windowSeconds: 60 }, sesionStaff.userId),

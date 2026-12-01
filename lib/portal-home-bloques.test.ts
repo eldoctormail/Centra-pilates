@@ -94,7 +94,7 @@ test('resolveBloquesPantalla: Clases/Bonos sin nada guardado → su único bloqu
   assert.deepEqual(rBonos.publicado.map((b) => (b.kind === 'sistema' ? b.sistemaId : b.kind)), ['listadoBonos']);
 });
 
-test('resolveBloquesPantalla: Clases respeta lo guardado (banner añadido antes del calendario)', () => {
+test('resolveBloquesPantalla: Clases respeta lo guardado (banner agregado antes del calendario)', () => {
   const guardado = {
     draft: [],
     publicado: [
@@ -161,7 +161,7 @@ test('bloquesVisibles: filtra los ocultos', () => {
   assert.deepEqual(bloquesVisibles(bloques).map((b) => b.id), ['b']);
 });
 
-test('BLOCK_CATALOG: no incluye bloques sistema (esos no se "añaden")', () => {
+test('BLOCK_CATALOG: no incluye bloques sistema (esos no se "agregan")', () => {
   assert.equal(BLOCK_CATALOG.some((b) => (b.kind as string) === 'sistema'), false);
   assert.deepEqual(BLOCK_CATALOG.map((b) => b.kind).sort(), ['banner', 'contenedor', 'cta', 'faq', 'galeria', 'testimonios', 'texto', 'video']);
 });
@@ -332,7 +332,7 @@ test('BLOCK_CATALOG derivado es el catálogo de antes MÁS el contenedor', () =>
   // antes siguen byte a byte iguales — esa es la parte que este oráculo
   // protege de verdad.
   assert.deepEqual(BLOCK_CATALOG, [
-    { kind: 'contenedor', label: 'Grupo', icono: 'Rows3', descripcion: 'Agrupa varios bloques y los coloca en fila o en columna.', defaultConfig: { titulo: '', direccion: 'columna', separacion: 'normal', reparto: 'iguales' } },
+    { kind: 'contenedor', label: 'Grupo', icono: 'Rows3', descripcion: 'Agrupá varios bloques y los coloca en fila o en columna.', defaultConfig: { titulo: '', direccion: 'columna', separacion: 'normal', reparto: 'iguales' } },
     { kind: 'banner', label: 'Banner', icono: 'Image', descripcion: 'Imagen a todo lo ancho con título, texto y enlace opcional.', defaultConfig: { imagenUrl: '', titulo: '', texto: '', href: '' } },
     { kind: 'texto', label: 'Texto', icono: 'Type', descripcion: 'Un bloque de texto libre, con título opcional.', defaultConfig: { titulo: '', texto: '' } },
     { kind: 'cta', label: 'Llamada a la acción', icono: 'MousePointerClick', descripcion: 'Título y un botón que lleva a donde quieras.', defaultConfig: { titulo: '', textoBoton: '', href: '' } },
@@ -348,7 +348,7 @@ test('BLOQUE_SISTEMA_LABEL derivado no cambia ni una coma — hay e2e que buscan
     cabecera: 'Cabecera',
     proximaClase: 'Tarjeta de próxima clase',
     estaSemana: 'Esta semana',
-    invitarAmiga: 'Invita a una amiga',
+    invitarAmiga: 'Invitá a una amiga',
     contenidoEstudio: 'Contenido del estudio',
     listadoClases: 'Calendario de clases',
     listadoBonos: 'Tu bono y accesos rápidos',
@@ -380,7 +380,7 @@ test('el paréntesis explicativo vive ahora en `descripcion`, no dentro del nomb
     );
   }
 
-  assert.equal(REGISTRO_BLOQUES.retos.descripcion, 'Carrusel con conteo real de apuntadas y botón Apuntarme.');
+  assert.equal(REGISTRO_BLOQUES.retos.descripcion, 'Carrusel con conteo real de anotadas y botón Anotarme.');
   assert.equal(REGISTRO_BLOQUES.contenidoEstudio.descripcion, 'Mensaje destacado y banners.');
 });
 
@@ -697,9 +697,9 @@ test('⚠️ los porDefecto SON los textos que estaban escritos a fuego en el re
     getDefinicionBloque(sis)!.campos.find((c) => c.id === id) as { porDefecto: unknown };
   assert.equal(campo('estaSemana', 'titulo').porDefecto, 'Esta semana');
   assert.equal(campo('estaSemana', 'enlaceTexto').porDefecto, 'Agenda →');
-  assert.equal(campo('invitarAmiga', 'antetitulo').porDefecto, 'Trae a quien quieras');
+  assert.equal(campo('invitarAmiga', 'antetitulo').porDefecto, 'Traé a quien quieras');
   assert.equal(campo('invitarAmiga', 'titulo').porDefecto, 'La calma se comparte mejor.');
-  assert.equal(campo('invitarAmiga', 'subtitulo').porDefecto, 'Invita a una amiga y ganáis las dos');
+  assert.equal(campo('invitarAmiga', 'subtitulo').porDefecto, 'Invitá a una amiga y ganáis las dos');
 });
 
 test('un bloque de sistema guardado SIN config se lee con los textos de siempre', () => {
@@ -712,13 +712,13 @@ test('un bloque de sistema guardado SIN config se lee con los textos de siempre'
 test('un texto guardado por el estudio NO se pisa con el de fábrica', () => {
   const b = resolverBloque({
     id: 'x', kind: 'sistema', sistemaId: 'invitarAmiga',
-    config: { titulo: 'Ven con quien tú quieras' },
+    config: { titulo: 'Ven con quien vos quieras' },
   });
   assert.ok(b && b.kind === 'sistema');
   const c = b.config as Record<string, unknown>;
-  assert.equal(c.titulo, 'Ven con quien tú quieras');
+  assert.equal(c.titulo, 'Ven con quien vos quieras');
   // Y lo que no tocó sigue en el texto de siempre, no en undefined.
-  assert.equal(c.antetitulo, 'Trae a quien quieras');
+  assert.equal(c.antetitulo, 'Traé a quien quieras');
 });
 
 test('los módulos de Clases, Bonos, Progreso y Retos también tienen campos', () => {
@@ -732,7 +732,7 @@ test('⚠️ y sus porDefecto también SON los literales del render', () => {
     getDefinicionBloque(sis)!.campos.find((c) => c.id === id) as { porDefecto: unknown };
   assert.equal(campo('listadoClases', 'titulo').porDefecto, 'Clases');
   assert.equal(campo('listadoClases', 'vacioDia').porDefecto, 'No hay clases este día.');
-  assert.equal(campo('listadoClases', 'vacioMias').porDefecto, 'Todavía no tienes ninguna clase reservada.');
+  assert.equal(campo('listadoClases', 'vacioMias').porDefecto, 'Todavía no tenés ninguna clase reservada.');
   assert.equal(campo('listadoBonos', 'antetitulo').porDefecto, 'Saldo y planes');
   assert.equal(campo('listadoBonos', 'titulo').porDefecto, 'Bonos');
   assert.equal(campo('progresoSemanal', 'titulo').porDefecto, 'Tu semana');
@@ -776,7 +776,7 @@ test('⚠️ los porDefecto de los seis estados SON los literales del render', (
   const c = (id: string) =>
     (getDefinicionBloque('proximaClase')!.campos.find((x) => x.id === id) as { porDefecto: unknown }).porDefecto;
   assert.equal(c('vaciaVolanta'), 'Sin clases reservadas');
-  assert.equal(c('vaciaTitulo'), 'Empieza por aquí');
+  assert.equal(c('vaciaTitulo'), 'Empezá por acá');
   assert.equal(c('vaciaTexto'), 'Elige el día que mejor te venga');
   assert.equal(c('vaciaBoton'), 'Ver la agenda');
   assert.equal(c('proximaVolanta'), 'Tu próxima clase');

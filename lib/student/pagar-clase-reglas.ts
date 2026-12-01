@@ -29,7 +29,7 @@ export type LecturaOpcionesClase =
   | { tipo: 'dos-pasos' }
   | { tipo: 'error'; mensaje: string };
 
-const ERROR_GENERICO = 'No hemos podido comprobar la clase. Inténtalo en un momento: no se te ha cobrado nada.';
+const ERROR_GENERICO = 'No hemos podido comprobar la clase. Intentalo en un momento: no se te ha cobrado nada.';
 
 function deSesion(status: number, c: { codigo?: unknown }): { tipo: 'sesion' } | { tipo: 'dos-pasos' } | null {
   if (status !== 401) return null;
@@ -52,7 +52,7 @@ export function leerOpcionesClase(status: number, cuerpo: unknown): LecturaOpcio
   if (c.rechazo && typeof c.rechazo.codigo === 'string') {
     return {
       tipo: 'rechazo', codigo: c.rechazo.codigo,
-      mensaje: typeof c.rechazo.error === 'string' ? c.rechazo.error : 'Ahora mismo no puedes reservar esta clase. No te hemos cobrado nada.',
+      mensaje: typeof c.rechazo.error === 'string' ? c.rechazo.error : 'Ahora mismo no podés reservar esta clase. No te hemos cobrado nada.',
       posicionEspera: typeof c.rechazo.posicionEspera === 'number' ? c.rechazo.posicionEspera : null,
     };
   }
@@ -114,7 +114,7 @@ export function leerInicioPagoClase(status: number, cuerpo: unknown): InicioPago
   if (codigo === 'pago-en-curso') {
     return {
       tipo: 'pago-en-curso', pi: typeof c.pi === 'string' && c.pi ? c.pi : null,
-      mensaje: typeof c.error === 'string' && c.error ? c.error : 'Ya tienes un pago de esta clase en marcha. No vuelvas a pagar.',
+      mensaje: typeof c.error === 'string' && c.error ? c.error : 'Ya tenés un pago de esta clase en marcha. No vuelvas a pagar.',
     };
   }
   if (codigo === 'pago-preparandose') return { tipo: 'preparandose' };
@@ -204,8 +204,8 @@ export function textoCompensacion(
   fechaLegible?: (iso: string) => string,
 ): { titulo: string; cuerpo: string } {
   const aFavor = c.bono
-    ? ` Tienes ${c.bono.sesionesRestantes == null ? 'tu ' + c.bono.nombre : `${c.bono.sesionesRestantes === 1 ? '1 clase' : `${c.bono.sesionesRestantes} clases`} en ${c.bono.nombre}`}${c.bono.fechaFin && fechaLegible ? ` hasta el ${fechaLegible(c.bono.fechaFin)}` : ''}.`
-    : ' Lo que has pagado queda a tu favor en el estudio.';
+    ? ` Tenés ${c.bono.sesionesRestantes == null ? 'tu ' + c.bono.nombre : `${c.bono.sesionesRestantes === 1 ? '1 clase' : `${c.bono.sesionesRestantes} clases`} en ${c.bono.nombre}`}${c.bono.fechaFin && fechaLegible ? ` hasta el ${fechaLegible(c.bono.fechaFin)}` : ''}.`
+    : ' Lo que pagaste queda a tu favor en el estudio.';
   const avisado = c.estudioAvisado ? ' El estudio ya lo sabe.' : '';
   switch (c.motivo) {
     case 'EN_ESPERA':
@@ -218,13 +218,13 @@ export function textoCompensacion(
     case 'YA_TENIA_RESERVA':
       return { titulo: 'Ya tenías esta clase', cuerpo: `No te hemos reservado otro lugar.${aFavor}${avisado}` };
     case 'PAGADO_SIN_USAR':
-      return { titulo: 'Tienes tu lugar', cuerpo: `Tu lugar se pagó con otro bono tuyo, así que lo que acabas de comprar sigue intacto.${aFavor}` };
+      return { titulo: 'Tenés tu lugar', cuerpo: `Tu lugar se pagó con otro bono tuyo, así que lo que acabás de comprar sigue intacto.${aFavor}` };
     case 'SIN_PLAZA':
       return { titulo: 'Pago hecho, pero sin lugar', cuerpo: `La clase se llenó mientras pagabas.${aFavor}${avisado}` };
     case 'CLASE_CERRADA':
       return { titulo: 'Pago hecho, pero la clase ya no admite reservas', cuerpo: `${aFavor.trim()}${avisado}` };
     default:
-      return { titulo: 'Pago hecho, pero no hemos podido darte el lugar', cuerpo: `${aFavor.trim()}${avisado || ' Escribe al estudio y te lo resuelven.'}` };
+      return { titulo: 'Pago hecho, pero no hemos podido darte el lugar', cuerpo: `${aFavor.trim()}${avisado || ' Escribí al estudio y te lo resuelven.'}` };
   }
 }
 
@@ -251,12 +251,12 @@ export function leerReservaPrueba(status: number, cuerpo: unknown): LecturaReser
   if (status >= 200 && status < 300 && c.ok === true) {
     if (c.estado === 'CONFIRMADA') return { tipo: 'confirmada' };
     if (c.estado === 'LISTA_ESPERA') return { tipo: 'lista_espera', posicion: typeof c.posicionEspera === 'number' ? c.posicionEspera : null };
-    return { tipo: 'error', mensaje: 'No hemos podido confirmar tu reserva. Mira «Mis reservas» antes de volver a intentarlo.' };
+    return { tipo: 'error', mensaje: 'No hemos podido confirmar tu reserva. Mirá «Mis reservas» antes de volver a intentarlo.' };
   }
   const mensaje = typeof c.error === 'string' && c.error ? c.error : null;
   if (status >= 400 && status < 500 && typeof c.codigo === 'string' && c.codigo.startsWith('prueba-')) {
     return { tipo: 'rechazo-prueba', codigo: c.codigo, mensaje: mensaje ?? 'Esta oferta no sirve para esta clase.' };
   }
   if (status >= 400 && status < 500 && mensaje) return { tipo: 'rechazo', mensaje };
-  return { tipo: 'error', mensaje: 'No hemos podido reservar tu clase de prueba. Inténtalo en un momento.' };
+  return { tipo: 'error', mensaje: 'No hemos podido reservar tu clase de prueba. Intentalo en un momento.' };
 }

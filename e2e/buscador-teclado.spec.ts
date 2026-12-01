@@ -13,15 +13,15 @@ test.describe.configure({ timeout: 120_000 });
 async function abrirBuscador(page: Page) {
   await montar(page);
   await ir(page, 'dashboard');
-  await page.getByRole('button', { name: /Qué quieres hacer o buscar/ }).first().click({ timeout: 30_000 });
-  const input = page.getByPlaceholder('¿Qué quieres hacer? O busca un cliente, clase o pago…');
+  await page.getByRole('button', { name: /Qué querés hacer o buscar/ }).first().click({ timeout: 30_000 });
+  const input = page.getByPlaceholder('¿Qué querés hacer? O busca un cliente, clase o pago…');
   await expect(input).toBeVisible();
   return input;
 }
 
 const marcado = (page: Page) => page.locator('button[data-resultado][data-activo]');
 
-test('escribir y pulsar Intro abre el primero, aunque la búsqueda no haya llegado todavía', async ({ page }) => {
+test('escribir y presionar Intro abre el primero, aunque la búsqueda no haya llegado todavía', async ({ page }) => {
   const input = await abrirBuscador(page);
   // Sin esperar a los resultados (van con 150 ms de retraso): no debe abrir uno de lo de antes.
   await input.pressSequentially('Calendario', { delay: 0 });

@@ -50,8 +50,8 @@ export function DisponibilidadSemanal() {
 }
 
 const ROLES = [
-  { r: 'Propietaria', v: ['Todo, incluido dinero y facturación', 'Configura el estudio'] },
-  { r: 'Gerencia', v: ['Gestiona calendario, equipo y clientas', 'Fija tarifas'] },
+  { r: 'Propietaria', v: ['Todo, incluido dinero y facturación', 'Configurá el estudio'] },
+  { r: 'Gerencia', v: ['Gestioná calendario, equipo y clientas', 'Fija tarifas'] },
   { r: 'Recepción', v: ['Mostrador: reservas, cobros y altas', 'Sin acceso al detalle de salud'] },
   { r: 'Instructora', v: ['Sus clases y su ficha', 'Lee su tarifa; nunca la escribe'] },
 ];

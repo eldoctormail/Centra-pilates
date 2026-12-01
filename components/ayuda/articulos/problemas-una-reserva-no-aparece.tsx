@@ -6,7 +6,7 @@ export default function Contenido() {
   return (
     <>
       <QueEstaPasando>
-        Un cliente dice que ha reservado una clase y tú no la ves en tu Calendario.
+        Un cliente dice que ha reservado una clase y vos no la ves en tu Calendario.
       </QueEstaPasando>
 
       <CausasComunes items={[
@@ -18,18 +18,18 @@ export default function Contenido() {
 
       <ComoSolucionarlo>
         <p style={{ margin: '0 0 12px' }}>
-          Búscala por su nombre en la clase concreta que dice, incluyendo la lista de espera — ahí es donde suele
+          Buscala por su nombre en la clase concreta que dice, incluyendo la lista de espera — ahí es donde suele
           estar cuando &ldquo;no aparece&rdquo;.
         </p>
         <p style={{ margin: '0 0 12px' }}>
-          Si dice que pagó y no ve nada, revisa si el cobro se completó de verdad —{' '}
+          Si dice que pagó y no ve nada, revisá si el cobro se completó de verdad —{' '}
           <Link href="/ayuda/problemas/el-pago-falla-en-el-checkout" style={{ color: 'inherit', textDecoration: 'underline' }}>ver el pago falla en el checkout</Link>.
         </p>
-        <p style={{ margin: 0 }}>Confirma con ella la fecha y hora exactas — un malentendido de horario es más común de lo que parece.</p>
+        <p style={{ margin: 0 }}>Confirmá con ella la fecha y hora exactas — un malentendido de horario es más común de lo que parece.</p>
       </ComoSolucionarlo>
 
       <AyudaResultado>
-        Si de verdad reservó y pagó y no hay ni rastro, comprueba en su ficha su historial completo antes de asumir
+        Si de verdad reservó y pagó y no hay ni rastro, comprobá en su ficha su historial completo antes de asumir
         que se ha perdido algo — casi siempre está ahí, solo que no donde se esperaba.
       </AyudaResultado>
     </>

@@ -20,8 +20,8 @@ const FRANJAS = ['manana', 'media_manana', 'tarde', 'noche'];
 test('el resumen cuenta franjas y días distintos', () => {
   const r = resumenDisponibilidad(['1-manana', '1-tarde', '3-noche', '3-noche']);
   assert.deepEqual(r, { franjas: 3, dias: 2 });
-  assert.equal(textoResumenDisponibilidad(r), 'Puedes cubrir 3 franjas en 2 días');
-  assert.equal(textoResumenDisponibilidad({ franjas: 1, dias: 1 }), 'Puedes cubrir 1 franja en 1 día');
+  assert.equal(textoResumenDisponibilidad(r), 'Podés cubrir 3 franjas en 2 días');
+  assert.equal(textoResumenDisponibilidad({ franjas: 1, dias: 1 }), 'Podés cubrir 1 franja en 1 día');
 });
 
 test('sin franjas no hay frase de resumen: eso se avisa aparte', () => {

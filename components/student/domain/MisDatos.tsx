@@ -48,7 +48,7 @@ function Explicacion({ tipo, estudio }: { tipo: TipoSolicitudDerechos; estudio: 
     <div style={{ marginTop: 4 }}>
       <p style={p}>
         Se lo pediremos a {estudio}, que es quien decide sobre tus datos. Tiene un máximo de {PLAZO_SOLICITUD_DIAS} días
-        para gestionarlo, y aquí verás que tu solicitud está en curso.
+        para gestionarlo, y acá verás que tu solicitud está en curso.
       </p>
       {tipo === 'supresion' && (
         <>
@@ -58,7 +58,7 @@ function Explicacion({ tipo, estudio }: { tipo: TipoSolicitudDerechos; estudio: 
           </p>
           <p style={p}>
             Las facturas y los recibos se conservan durante el tiempo que obliga la ley fiscal, sin usarse para nada más.
-            Si quieres una copia antes, usa «Descargar mis datos».
+            Si querés una copia antes, usa «Descargar mis datos».
           </p>
         </>
       )}
@@ -70,8 +70,8 @@ function Explicacion({ tipo, estudio }: { tipo: TipoSolicitudDerechos; estudio: 
       )}
       {tipo === 'oposicion' && (
         <p style={p}>
-          El estudio dejará de usar tus datos para un fin concreto, como comunicaciones o análisis. Si solo quieres que
-          no se usen para recomendaciones automáticas, puedes hacerlo al momento en Preferencias.
+          El estudio dejará de usar tus datos para un fin concreto, como comunicaciones o análisis. Si solo querés que
+          no se usen para recomendaciones automáticas, podés hacerlo al momento en Preferencias.
         </p>
       )}
     </div>
@@ -85,7 +85,7 @@ export function DescargarMisDatos({ slug, nombreEstudio }: { slug: string; nombr
 
   const descargar = async () => {
     if (descargando) return;
-    if (!online) { toast('Necesitas conexión para descargar tus datos.'); return; }
+    if (!online) { toast('Necesitás conexión para descargar tus datos.'); return; }
     setDescargando(true);
     const r = await descargarMisDatos(slug);
     setDescargando(false);
@@ -133,7 +133,7 @@ export function SolicitudesDerechos({ slug, nombreEstudio }: { slug: string; nom
   const enviar = async () => {
     if (!pidiendo || enviando) return;
     if (pideFrase && !fraseOk) return;
-    if (!online) { toast('Necesitas conexión para enviar la solicitud.'); return; }
+    if (!online) { toast('Necesitás conexión para enviar la solicitud.'); return; }
     setEnviando(true);
     const r = await solicitarDerecho(slug, pidiendo, pidiendo === 'supresion' ? frase : undefined);
     setEnviando(false);
@@ -159,7 +159,7 @@ export function SolicitudesDerechos({ slug, nombreEstudio }: { slug: string; nom
       </div>
 
       <Sheet open={eligiendo} onClose={() => setEligiendo(false)} label="Limitar u oponerme al uso de mis datos">
-        <h3 className="t-h2" style={{ textAlign: 'center', marginBottom: 14 }}>¿Qué quieres pedir?</h3>
+        <h3 className="t-h2" style={{ textAlign: 'center', marginBottom: 14 }}>¿Qué querés pedir?</h3>
         <ProfileSection
           items={[
             { label: 'Limitar el uso de mis datos', valor: enCursoDe('limitacion') ? 'En curso' : undefined, onClick: () => { setEligiendo(false); abrir('limitacion'); } },
@@ -189,7 +189,7 @@ export function SolicitudesDerechos({ slug, nombreEstudio }: { slug: string; nom
         {pideFrase && (
           <div style={{ marginTop: 14 }}>
             <Input
-              label={`Escribe «${FRASE_CONFIRMACION_ELIMINACION}» para confirmar`}
+              label={`Escribí «${FRASE_CONFIRMACION_ELIMINACION}» para confirmar`}
               hint="Da igual con o sin tildes."
               value={frase}
               onChange={(e) => setFrase(e.target.value)}

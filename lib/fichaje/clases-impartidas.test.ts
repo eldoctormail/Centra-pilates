@@ -112,7 +112,7 @@ const ses = (id: string, inicio: string, min = 60, o: Fila = {}) => ({
   cancelada: false, tipos_clase: { nombre: `Clase ${id}` }, ...o,
 });
 
-test('empezar: guarda la hora real (a su hora si llega antes, la real si llega tarde) y audita', async () => {
+test('empezar: guardá la hora real (a su hora si llega antes, la real si llega tarde) y audita', async () => {
   const { admin, tablas } = crearAdmin({ sesiones: [ses('a', '2026-09-23T16:00:00.000Z'), ses('b', '2026-09-23T18:00:00.000Z')] });
   const r1 = await empezarClase(admin, C, 'a', new Date('2026-09-23T15:50:00.000Z'));
   assert.deepEqual(r1, { ok: true, yaEmpezada: false, jornadaAbierta: false });

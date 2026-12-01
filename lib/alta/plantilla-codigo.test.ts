@@ -18,7 +18,7 @@ test('la plantilla del repo: la rama nueva arriba y la de siempre debajo', () =>
   assert.ok(nueva.startsWith('<!DOCTYPE html>') && nueva.endsWith('</html>\n'));
   assert.ok(deSiempre.startsWith('<!DOCTYPE html>') && deSiempre.endsWith('</html>\n'));
   // La de siempre, la que llevaba el repo hasta el alta nueva.
-  assert.match(deSiempre, /Verifica tu correo/);
+  assert.match(deSiempre, /Verificá tu correo/);
   assert.match(deSiempre, /Tu código de verificación es:/);
   assert.match(deSiempre, /\{\{ \.Token \}\}/);
   assert.doesNotMatch(deSiempre, /alta_nueva|\.Data/);
@@ -29,13 +29,13 @@ test('la rama nueva: el código, los textos de la maqueta y NINGÚN enlace', () 
   assert.match(nueva, /\{\{ \.Token \}\}/);
   for (const texto of [
     'Te damos la bienvenida a Centra',
-    'escribe este código en la pantalla donde te has registrado:',
+    'escribe este código en la pantalla donde te registraste:',
     'Caduca en 10 minutos',
     'Lo que viene después, en unos 10 minutos:',
     'Dónde está tu estudio y cuándo abre',
     'Tu primera clase, con su precio',
     'El enlace de la app de tus alumnas, listo para mandar',
-    'Si no has sido tú, ignora este correo: sin el código no se crea nada.',
+    'Si no fuiste vos, ignora este correo: sin el código no se crea nada.',
     'te responde una persona',
     'Centra · Software para estudios de Pilates · Hecho en Argentina',
   ]) assert.ok(nueva.includes(texto), texto);

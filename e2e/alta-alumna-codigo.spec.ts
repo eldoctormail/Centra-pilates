@@ -45,7 +45,7 @@ async function montar(page: Page): Promise<Contadores> {
     if (email === 'nueva@example.com' && token === CODIGO_BUENO) {
       return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, session: { access_token: tokenDeSesion('auth-nueva'), refresh_token: 'e2e-refresh' } }) });
     }
-    return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'El código no es correcto o ha caducado. Comprueba el código o solicita uno nuevo.', errorCode: 'INVALIDO' }) });
+    return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'El código no es correcto o ha caducado. Comprobá el código o solicitá uno nuevo.', errorCode: 'INVALIDO' }) });
   });
   return c;
 }
@@ -113,7 +113,7 @@ test.describe('Alta de cliente con el código del correo', () => {
       const w = window as unknown as { __vioElegir?: boolean; __vioEntrando?: boolean };
       new MutationObserver(() => {
         const texto = document.body?.innerText ?? '';
-        if (texto.includes('Elige tu contraseña')) w.__vioElegir = true;
+        if (texto.includes('Elegí tu contraseña')) w.__vioElegir = true;
         if (texto.includes('Entrando en')) w.__vioEntrando = true;
       }).observe(document, { childList: true, subtree: true, characterData: true });
     });
@@ -145,7 +145,7 @@ test.describe('Alta de cliente con el código del correo', () => {
     await expect(page.getByRole('heading', { name: 'Tus datos' })).toHaveCount(0);
   });
 
-  test('desde «Entra en…» con un email nuevo también: código y, después, sus datos', async ({ page }) => {
+  test('desde «Entrá en…» con un email nuevo también: código y, después, sus datos', async ({ page }) => {
     // Con un email sin cuenta, el código crea la cuenta: entrar y darse de alta
     // es la misma puerta.
     const c = await montar(page);

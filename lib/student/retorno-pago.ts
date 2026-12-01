@@ -77,7 +77,7 @@ export function avisoDeRetorno(params: URLSearchParams): AvisoRetorno | null {
   if (params.get('pago') === 'ok') {
     return params.get('recibo')
       ? { mensaje: 'Comprobando tu pago…', comprobar: true }
-      : { mensaje: 'Pago enviado. Lo verás aquí en cuanto el estudio lo reciba.' };
+      : { mensaje: 'Pago enviado. Lo verás acá en cuanto el estudio lo reciba.' };
   }
   if (params.get('pago') === 'cancelado') return { mensaje: 'Pago cancelado — no se ha hecho ningún cargo' };
   if (params.get('compra') === 'cancelada') return { mensaje: 'Compra cancelada — no se ha hecho ningún cargo' };

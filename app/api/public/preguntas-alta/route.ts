@@ -61,6 +61,6 @@ export async function POST(req: NextRequest) {
     if (!r.ok) return NextResponse.json({ error: r.error, errores: r.errores }, { status: r.status });
     return NextResponse.json(r.estado);
   } catch (err) {
-    return errorInterno('public/preguntas-alta:POST', err, 'No hemos podido guardar tus respuestas. Inténtalo de nuevo.');
+    return errorInterno('public/preguntas-alta:POST', err, 'No hemos podido guardar tus respuestas. Intentalo de nuevo.');
   }
 }

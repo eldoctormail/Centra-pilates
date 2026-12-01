@@ -110,7 +110,7 @@ test('asignándolo a mano (entidad + columnas) se importa correctamente', () => 
 test('mapeo manual sin un campo obligatorio avisa y no importa nada', () => {
   const a = analizarConMapeoManual(CRIPTICO, 'socias', { nombre: 0 });
   assert.equal(a.ok, 0);
-  assert.match(a.avisos[0], /Asigna una columna para: Email/);
+  assert.match(a.avisos[0], /Asigná una columna para: Email/);
 });
 
 test('entidad manual = null → no se importa', () => {

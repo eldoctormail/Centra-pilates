@@ -20,7 +20,7 @@ export default async function NoPuedoPage({
   const claim = verificarTokenInstructora(token, 'reportar_baja');
 
   if (!claim) {
-    return <Aviso titulo="Enlace no válido o caducado" texto="Pide a tu estudio que te envíe un enlace nuevo." />;
+    return <Aviso titulo="Enlace no válido o caducado" texto="Pedí a tu estudio que te envíe un enlace nuevo." />;
   }
 
   // Se generó un enlace nuevo para esta instructora → este ha quedado revocado
@@ -28,7 +28,7 @@ export default async function NoPuedoPage({
   // que el rechazo se vea al instante, no tras un fetch fallido en el móvil.
   const admin = getSupabaseAdmin();
   if (admin && (await enlaceRevocado(admin, claim.instructorId, 'reportar_baja', token))) {
-    return <Aviso titulo="Enlace no válido o caducado" texto="Pide a tu estudio que te envíe un enlace nuevo." />;
+    return <Aviso titulo="Enlace no válido o caducado" texto="Pedí a tu estudio que te envíe un enlace nuevo." />;
   }
 
   return <BajaForm token={token} />;

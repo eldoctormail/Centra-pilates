@@ -54,7 +54,7 @@ export async function guardarFichaInstructora(
   try {
     const res = await peticion('PATCH', { slug, cambios });
     const cuerpo = await res.json().catch(() => null) as (Partial<FichaInstructora> & { error?: unknown; campo?: unknown }) | null;
-    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado. Vuelve a entrar.', sesionCaducada: true };
+    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado. Volvé a entrar.', sesionCaducada: true };
     if (!res.ok) {
       return {
         ok: false,
@@ -64,7 +64,7 @@ export async function guardarFichaInstructora(
     }
     return { ok: true, ficha: normalizar(cuerpo) };
   } catch {
-    return { ok: false, error: 'No hemos podido guardar tus datos. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido guardar tus datos. Comprobá tu conexión.' };
   }
 }
 
@@ -87,7 +87,7 @@ export async function subirFotoInstructora(slug: string, file: File): Promise<Re
     if (!res.ok || !cuerpo?.url) return { ok: false, error: cuerpo?.error ?? 'No hemos podido guardar la foto.' };
     return { ok: true, url: cuerpo.url };
   } catch {
-    return { ok: false, error: 'No hemos podido guardar la foto. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido guardar la foto. Comprobá tu conexión.' };
   }
 }
 
@@ -101,6 +101,6 @@ export async function quitarFotoInstructora(slug: string): Promise<{ ok: boolean
     const cuerpo = (await res.json().catch(() => null)) as { error?: string } | null;
     return { ok: false, error: cuerpo?.error ?? 'No hemos podido quitar la foto.' };
   } catch {
-    return { ok: false, error: 'No hemos podido quitar la foto. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido quitar la foto. Comprobá tu conexión.' };
   }
 }

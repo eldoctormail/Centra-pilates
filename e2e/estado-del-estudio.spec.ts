@@ -241,7 +241,7 @@ test.describe('Lo que se aprueba, dentro de la bandeja', () => {
 
   test('si otra persona ya la revisó, lo dice y quita la fila en vez de anunciar que se ha guardado', async ({ page }) => {
     const { intentos, registrar } = mockBajas({
-      status: 409, body: { error: 'Esta baja ya no está pendiente de revisar. Recarga la página.' },
+      status: 409, body: { error: 'Esta baja ya no está pendiente de revisar. Recargá la página.' },
     });
     await montar(page, { cuerpo: CON_BAJA }, {}, registrar);
 
@@ -348,7 +348,7 @@ const CON_RESERVA = {
   decidir: [{ id: 'reservasPorAprobar', n: 1, texto: 'Una reserva espera tu aprobación', href: null }],
   enMarcha: [], resuelto: [],
 };
-const LIMITE_SEMANAL = 'La socia ya alcanzó el límite semanal de su plan y no tiene recuperaciones disponibles. La reserva sigue pendiente: libera una clase de esa semana o recházala.';
+const LIMITE_SEMANAL = 'La socia ya alcanzó el límite semanal de su plan y no tiene recuperaciones disponibles. La reserva sigue pendiente: liberá una clase de esa semana o rechazala.';
 
 function mockResolver(respuesta: { status: number; body: unknown } | 'sin-red', retrasoMs = 0) {
   const intentos = { post: 0, cuerpos: [] as unknown[] };
@@ -388,7 +388,7 @@ test.describe('Reservas por aprobar, dentro de la bandeja', () => {
     expect(intentos.cuerpos[0]).toEqual({ reservaId: 'res-pend-1', aprobar: true });
   });
 
-  test('409 (ya no estaba pendiente): quita la fila sin decir «aprobada»', async ({ page }) => {
+  test('409 (ya no estaba pendiente): quitá la fila sin decir «aprobada»', async ({ page }) => {
     const { intentos, registrar } = mockResolver({ status: 409, body: { error: 'Esta reserva ya no está pendiente de aprobación' } });
     await montar(page, { cuerpo: CON_RESERVA }, CON_RESERVA_REST, registrar);
 
@@ -426,7 +426,7 @@ test.describe('Reservas por aprobar, dentro de la bandeja', () => {
     const tarjeta = page.getByTestId('reservas-por-aprobar');
     await tarjeta.getByRole('button', { name: /^Rechazar la reserva/ }).click({ timeout: 30_000 });
 
-    await expect(tarjeta.getByRole('alert')).toHaveText('No se ha podido guardar. Vuelve a intentarlo', { timeout: 15_000 });
+    await expect(tarjeta.getByRole('alert')).toHaveText('No se ha podido guardar. Volvé a intentarlo', { timeout: 15_000 });
     await expect(tarjeta).toContainText('María Soler · Reformer');
     await expect(page.getByText('Reserva rechazada')).toHaveCount(0);
     expect(intentos.post).toBeGreaterThan(0);

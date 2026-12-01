@@ -109,7 +109,7 @@ test('cambiar un valor guardado cambia su resumen', () => {
   // Con un nombre largo, las salas son lo que no cabe.
   assert.equal(valor(con({}, { numSalas: 0 }), 'estudio'), 'Pilates Centro · L-V 8-21, S 9-14');
 
-  assert.equal(valor(con({ compraPublicaModo: 'CREAR_FICHA' }), 'altas'), 'Paga sin registrarse antes');
+  assert.equal(valor(con({ compraPublicaModo: 'CREAR_FICHA' }), 'altas'), 'Pagá sin registrarse antes');
   assert.equal(valor(con({ instructorasCreanClases: false }), 'equipo'), 'Las instructoras no crean clases');
   assert.equal(valor(con({ logoUrl: 'https://example.com/logo.png', visibleEnNetwork: true }), 'web'), 'En Centra Network');
   assert.equal(valor(con({ logoUrl: 'https://example.com/logo.png' }, { colorPropio: true }), 'marca'), 'Con logo · tu color');
@@ -118,19 +118,19 @@ test('cambiar un valor guardado cambia su resumen', () => {
   assert.equal(valor(con({}, { panel: { menuPosition: 'superior', oscuro: true } }), 'panel'), 'Menú arriba · modo oscuro');
 });
 
-test('el plan de Centra: prueba con sus días, activo o terminado; y sin estado del servidor, nada', () => {
+test('el plan de Centra: probá con sus días, activo o terminado; y sin estado del servidor, nada', () => {
   const trial = (fase: 'PLENA' | 'HOLGADA' | 'AVISO' | 'ULTIMO_DIA' | 'EXPIRADA' | 'SIN_PRUEBA' | 'SUSCRITO', diasRestantes = 0) =>
     ({ fase, diasRestantes });
   assert.deepEqual(resumenPlan({ plan: 'ESTUDIO', subscriptionStatus: 'trialing', trial: trial('HOLGADA', 5) }), { valor: 'Estudio en prueba · quedan 5 días', estado: null });
   assert.deepEqual(resumenPlan({ plan: 'BASE', subscriptionStatus: 'trialing', trial: trial('ULTIMO_DIA', 1) }), {
-    valor: 'Founding Studio en prueba · queda 1 día', estado: { tono: 'pendiente', etiqueta: 'Elige tu plan' },
+    valor: 'Founding Studio en prueba · queda 1 día', estado: { tono: 'pendiente', etiqueta: 'Elegí tu plan' },
   });
   assert.deepEqual(resumenPlan({ plan: 'ESTUDIO', subscriptionStatus: 'trial_expirado', trial: trial('EXPIRADA') }), {
-    valor: 'Prueba terminada', estado: { tono: 'problema', etiqueta: 'Elige un plan' },
+    valor: 'Prueba terminada', estado: { tono: 'problema', etiqueta: 'Elegí un plan' },
   });
   assert.deepEqual(resumenPlan({ plan: 'CADENA', subscriptionStatus: 'active', trial: trial('SUSCRITO') }), { valor: 'Plan Cadena · activo', estado: null });
   assert.deepEqual(resumenPlan({ plan: 'ESTUDIO', subscriptionStatus: 'past_due', trial: trial('SUSCRITO') }), {
-    valor: 'Plan Estudio · falló el último cobro', estado: { tono: 'problema', etiqueta: 'Revisa el pago' },
+    valor: 'Plan Estudio · falló el último cobro', estado: { tono: 'problema', etiqueta: 'Revisá el pago' },
   });
   // Lo que no se sabe no se adivina: sin `trial` (un servidor sin desplegar),
   // sin prueba ni suscripción, o con un plan que no conocemos.
@@ -176,7 +176,7 @@ test('lo que no se sabe no se resume: sin cargar, ni un valor ni un estado', () 
   assert.equal(valor({ ...NADA, studio: { nombre: 'Pilates Centro' } }, 'estudio'), 'Pilates Centro');
 });
 
-test('ningún resumen pasa de una línea del móvil', () => {
+test('ningún resumen pasa de una línea del celular', () => {
   const variantes: DatosConfiguracion[] = [
     ESTUDIO,
     con({ nombre: 'Estudio de Pilates y Bienestar Integral del Centro Histórico' }),
@@ -221,7 +221,7 @@ test('el NIF: vacío o de relleno no emite facturas; con el control mal, se revi
   assert.deepEqual(nif('').map(a => [a.id, a.tono, a.etiqueta, a.seccion, a.ancla]), [['nif', 'problema', 'Falta el NIF', 'cobros', 'datos-fiscales']]);
   assert.deepEqual(nif(null).map(a => a.etiqueta), ['Falta el NIF']);
   assert.deepEqual(nif('B12345678').map(a => [a.tono, a.etiqueta]), [['problema', 'NIF no válido']]);
-  assert.deepEqual(nif('B12345670').map(a => [a.tono, a.etiqueta]), [['pendiente', 'Revisa el NIF']]);
+  assert.deepEqual(nif('B12345670').map(a => [a.tono, a.etiqueta]), [['pendiente', 'Revisá el NIF']]);
   assert.deepEqual(nif(NIF_BUENO), []);
   // Sin el campo, no se sabe: no se avisa.
   const sinNif = { ...ESTUDIO.studio };
@@ -266,7 +266,7 @@ test('un horario sin ningún día abierto se revisa; uno sin cargar, no', () => 
   assert.deepEqual(avisosDeConfiguracion(con({ horarioSemana: undefined })), []);
 });
 
-test('«Revisa esto»: por prioridad, como mucho tres, y vacío si no hay nada', () => {
+test('«Revisá esto»: por prioridad, como mucho tres, y vacío si no hay nada', () => {
   const todo = con({ nif: '', horarioSemana: CERRADO }, { integraciones: [fallando('WHATSAPP')], numPlanesActivos: 3, stripeDisponible: true });
   assert.deepEqual(avisosDeConfiguracion(todo).map(a => a.id), ['nif', 'integracion-whatsapp', 'venta-online', 'horario']);
   assert.equal(MAX_REVISA, 3);
@@ -398,7 +398,7 @@ test('códigos de descuento: cuántos hay, y nada inventado sin cargar', () => {
   assert.equal(resumenHerramienta('codigos-descuento', {}), null);
 });
 
-test('avisos en el móvil: la antelación que sale de verdad y cuántos textos son suyos', () => {
+test('avisos en el celular: la antelación que sale de verdad y cuántos textos son suyos', () => {
   const r = (largoHoras: number, cortoMinutos: number, textosPropios: number | null) =>
     resumenHerramienta('avisos-del-movil', { avisosMovil: { largoHoras, cortoMinutos, textosPropios } });
   assert.equal(r(24, 60, 0), 'Recordatorio 24 h y 1 h · textos de Centra');
@@ -409,7 +409,7 @@ test('avisos en el móvil: la antelación que sale de verdad y cuántos textos s
   assert.equal(resumenHerramienta('avisos-del-movil', { avisosMovil: null }), null);
 });
 
-test('avisos en el móvil: un recordatorio apagado no aparece en el resumen', () => {
+test('avisos en el celular: un recordatorio apagado no aparece en el resumen', () => {
   const r = (largoActivo: boolean, cortoActivo: boolean) =>
     resumenHerramienta('avisos-del-movil', { avisosMovil: { largoHoras: 24, cortoMinutos: 60, largoActivo, cortoActivo, textosPropios: 0 } });
   assert.equal(r(false, true), 'Recordatorio 1 h · textos de Centra');
@@ -417,7 +417,7 @@ test('avisos en el móvil: un recordatorio apagado no aparece en el resumen', ()
   assert.equal(r(false, false), 'Recordatorios apagados · textos de Centra');
 });
 
-test('ninguna fila de herramienta pasa de una línea del móvil ni dice «cliente»', () => {
+test('ninguna fila de herramienta pasa de una línea del celular ni dice «cliente»', () => {
   const muchos = {
     numTiposClase: 120,
     salas: { numSalas: 12, averias: Array.from({ length: 11 }, () => ({ hasta: null })), ahoraMs: AHORA },
@@ -462,7 +462,7 @@ test('el horario de la fila: por tramos de lunes a domingo, con horas y días ce
   assert.equal(resumenHorarioSemana(CERRADO), 'Cerrado toda la semana');
   assert.equal(resumenHorarioSemana(semana(d => (d === 0 || d === 6 ? null : ['08:00', '21:00']))), 'L-V 8:00–21:00 · S-D cerrado');
   // Seis franjas distintas no caben en una línea: cuántos días abre.
-  assert.equal(resumenHorarioSemana(semana(d => (d === 0 ? null : [`0${d}:00`, '20:00']))), 'Abre 6 días a la semana');
+  assert.equal(resumenHorarioSemana(semana(d => (d === 0 ? null : [`0${d}:00`, '20:00']))), 'Abrí 6 días a la semana');
   // Incompleto: no se sabe, no se rellena con el de fábrica.
   assert.equal(resumenHorarioSemana(undefined), null);
   assert.equal(resumenHorarioSemana(tipico.slice(1)), null);
@@ -494,12 +494,12 @@ test('las sedes: cuántas y en cuál estás; sin cargar, nada', () => {
 
 // ─── Las filas de «Cobros y facturas» y «Alta de alumnas» ────────────────────
 
-test('datos fiscales: razón social, NIF e IVA; con el NIF mal, qué pasa con tus facturas y la pastilla de «Revisa esto»', () => {
+test('datos fiscales: razón social, NIF e IVA; con el NIF mal, qué pasa con tus facturas y la pastilla de «Revisá esto»', () => {
   assert.deepEqual(resumenDatosFiscales({ razonSocial: 'Pilates Centro SL', nif: NIF_BUENO, ivaPorDefecto: 21 }), { valor: `Pilates Centro SL · ${NIF_BUENO} · IVA 21 %`, estado: null });
   // Sin razón social no se inventa: va lo que hay.
   assert.equal(resumenDatosFiscales({ razonSocial: ' ', nif: NIF_BUENO.toLowerCase(), ivaPorDefecto: 10 }).valor, `${NIF_BUENO} · IVA 10 %`);
   assert.deepEqual(resumenDatosFiscales({ nif: 'B12345670', ivaPorDefecto: 21 }), {
-    valor: 'Revisa el NIF: tus facturas salen con uno que Hacienda no reconoce', estado: { tono: 'pendiente', etiqueta: 'Revisa el NIF' },
+    valor: 'Revisá el NIF: tus facturas salen con uno que Hacienda no reconoce', estado: { tono: 'pendiente', etiqueta: 'Revisá el NIF' },
   });
   assert.deepEqual(resumenDatosFiscales({ nif: '', ivaPorDefecto: 21 }).estado, { tono: 'problema', etiqueta: 'Falta el NIF' });
   assert.deepEqual(resumenDatosFiscales({ nif: 'B12345678' }).estado, { tono: 'problema', etiqueta: 'NIF no válido' });
@@ -516,7 +516,7 @@ test('Stripe: un solo estado, y nunca «sin conectar» cuando no se puede conect
   assert.deepEqual(resumenStripe(base), {
     valor: 'Lo estamos terminando de conectar por nuestro lado', estado: { tono: 'neutro', etiqueta: 'No disponible todavía' },
   });
-  assert.deepEqual(resumenStripe({ ...base, disponible: true }), { valor: 'Conéctalo para cobrar con tarjeta', estado: { tono: 'neutro', etiqueta: 'Sin conectar' } });
+  assert.deepEqual(resumenStripe({ ...base, disponible: true }), { valor: 'Conectalo para cobrar con tarjeta', estado: { tono: 'neutro', etiqueta: 'Sin conectar' } });
   assert.deepEqual(resumenStripe({ ...base, conectado: true }).estado, { tono: 'activo', etiqueta: 'Conectado' });
   // Conectado aunque Centra haya quitado la clave: lo conectado sigue cobrando.
   assert.equal(resumenStripe({ ...base, conectado: true, bizum: 'active' }).valor, 'Tarjeta y Bizum');
@@ -532,7 +532,7 @@ test('domiciliaciones y devoluciones: lo guardado, lo que falta y, sin cargar, n
   assert.equal(resumenDomiciliaciones({ sepaAcreedorId: 'ES12ZZZ12345678', sepaIban: null, sepaTitular: '' }), 'Falta el IBAN y el titular');
   assert.equal(resumenDomiciliaciones({}), null);
 
-  assert.equal(resumenDevoluciones({ reembolsosActivos: false, reembolsoPlazoDias: 30 }), 'Apagadas: devuelves desde Stripe');
+  assert.equal(resumenDevoluciones({ reembolsosActivos: false, reembolsoPlazoDias: 30 }), 'Apagadas: devolvés desde Stripe');
   assert.equal(resumenDevoluciones({ reembolsosActivos: true, reembolsoPlazoDias: 14, reembolsoSoloSinUsar: true }), 'Hasta 14 días · bonos, solo sin empezar');
   assert.equal(resumenDevoluciones({ reembolsosActivos: true, reembolsoPlazoDias: 0, reembolsoSoloSinUsar: false }), 'Sin plazo');
   assert.equal(resumenDevoluciones({ reembolsosActivos: true, reembolsoPlazoDias: 1, reembolsoSoloSinUsar: false }), 'Hasta 1 día');
@@ -554,7 +554,7 @@ test('contrato: de quién son los textos, y con términos propios y penalizació
 
 test('alta de clientes: compra desde tu enlace, datos extra y cuestionario; sin cargar, nada', () => {
   assert.equal(resumenCompraPublica('EXIGIR_REGISTRO'), 'Se registra antes de pagar');
-  assert.equal(resumenCompraPublica('CREAR_FICHA'), 'Paga sin registrarse antes');
+  assert.equal(resumenCompraPublica('CREAR_FICHA'), 'Pagá sin registrarse antes');
   assert.equal(resumenCompraPublica(undefined), null);
 
   const campo = (activo: boolean, requerido = false) => ({ activo, requerido });
@@ -574,7 +574,7 @@ test('alta de clientes: compra desde tu enlace, datos extra y cuestionario; sin 
   assert.equal(resumenPlanesActivos(null), null);
 });
 
-test('las filas de cobros y altas caben en una línea del móvil (los avisos van enteros) y dicen «cliente»', () => {
+test('las filas de cobros y altas caben en una línea del celular (los avisos van enteros) y dicen «cliente»', () => {
   const valores = [
     resumenDatosFiscales({ razonSocial: 'Pilates Centro SL', nif: NIF_BUENO, ivaPorDefecto: 21 }).valor,
     resumenDomiciliaciones({ sepaAcreedorId: 'x', sepaIban: null, sepaTitular: null }),
@@ -599,7 +599,7 @@ test('reglas de reserva: lo principal delante, y los tipos que la cambian antes 
   const r = reglasGuardadas(null);
   const sin = { excepciones: 0 };
   assert.equal(resumenRegla('reservar', r, sin), 'Cualquier antelación · con plan o bono');
-  assert.equal(resumenRegla('reservar', { ...r, reservaAntelacionMaximaDias: 30, requiereAprobacion: true }, sin), 'Hasta 30 días antes · la apruebas tú');
+  assert.equal(resumenRegla('reservar', { ...r, reservaAntelacionMaximaDias: 30, requiereAprobacion: true }, sin), 'Hasta 30 días antes · la aprobás vos');
   // A dos líneas (la sección de reglas) caben los que acotan cuándo y cuánto
   // reserva; lo que no cabe se cae por el final (el detalle completo lo cuenta
   // «Así lo vive tu alumna»).
@@ -631,7 +631,7 @@ test('reglas de reserva: lo principal delante, y los tipos que la cambian antes 
   // Sin leer la confirmación (su endpoint), no se dice nada de ella.
   assert.equal(resumenRegla('asistencia', { ...r, requiereCheckinQr: false }, { excepciones: 0, pideConfirmacion: null }), 'Sin pasar lista');
   assert.equal(resumenRegla('si-cancela-tarde-o-no-viene', r, sin), 'Sin cargo');
-  assert.equal(resumenRegla('si-cancela-tarde-o-no-viene', { ...r, penalizacionImporteEur: 5 }, sin), '5 € · lo apruebas tú');
+  assert.equal(resumenRegla('si-cancela-tarde-o-no-viene', { ...r, penalizacionImporteEur: 5 }, sin), '5 € · lo aprobás vos');
   assert.equal(resumenRegla('si-cancela-tarde-o-no-viene', { ...r, penalizacionImporteEur: 7.5, penalizacionCobroAutomatico: true, penalizacionAplicaCancelacionTardia: false }, sin),
     '7,50 € · se cobra solo · solo si no viene');
 
@@ -668,7 +668,7 @@ test('WhatsApp: un solo estado, y guardado sin usar no es «Conectado»', () => 
 
 test('Gmail ya no se usa: conectada, pide desconectarla; sin conectar, no hay fila que pintar', () => {
   assert.deepEqual(resumenGmail({ email: 'estudio@example.com' }), {
-    valor: 'estudio@example.com · ya no se usa: desconéctalo', estado: { tono: 'pendiente', etiqueta: 'Sin uso' },
+    valor: 'estudio@example.com · ya no se usa: desconectalo', estado: { tono: 'pendiente', etiqueta: 'Sin uso' },
   });
   assert.deepEqual(resumenGmail({ email: null }), { valor: null, estado: null });
   assert.deepEqual(resumenGmail({ email: ' ' }), { valor: null, estado: null });
@@ -688,7 +688,7 @@ test('conexiones: un solo estado, por su cuenta o por su salud, y nunca «sin co
   const apagada = { estado: 'APAGADA' } as const;
   const bien = { estado: 'FUNCIONA', desde: '2026-08-18T10:00:00Z' } as const;
   const mal = { estado: 'FALLANDO', desde: '2026-08-18T10:00:00Z', error: 'Invalid API key' } as const;
-  const paraQue = 'Conéctalo para copiar tus clases a tu calendario';
+  const paraQue = 'Conectalo para copiar tus clases a tu calendario';
 
   // Por cuenta (Google Calendar, Zoom, Klaviyo, Zapier).
   assert.deepEqual(resumenConexion({ cuenta: 'estudio@example.com', salud: apagada, disponible: true, paraQue }), {
@@ -704,7 +704,7 @@ test('conexiones: un solo estado, por su cuenta o por su salud, y nunca «sin co
   assert.equal(resumenConexion({ cuenta: null, salud: mal, disponible: true, paraQue }).estado!.etiqueta, 'Sin conectar');
 
   // Por clave pegada (Kisi, Mailchimp): manda la salud, con la última vez que se usó.
-  assert.deepEqual(resumenConexion({ salud: apagada, disponible: true, paraQue: 'Conéctalo' }).estado, { tono: 'neutro', etiqueta: 'Sin conectar' });
+  assert.deepEqual(resumenConexion({ salud: apagada, disponible: true, paraQue: 'Conectalo' }).estado, { tono: 'neutro', etiqueta: 'Sin conectar' });
   assert.deepEqual(resumenConexion({ salud: { estado: 'SIN_PROBAR' }, disponible: true, paraQue }).estado, { tono: 'pendiente', etiqueta: 'Sin probar' });
   assert.match(resumenConexion({ salud: bien, disponible: true, paraQue }).valor!, /^Funciona · última vez el 18 ago/);
   const caida = resumenConexion({ salud: mal, disponible: true, paraQue });
@@ -871,8 +871,8 @@ test('Mi equipo: el modo de Sustituciones que se aplica de verdad, con el plan; 
   assert.equal(resumenModoSustituciones(estudio), null);
   assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: null }), null);
   assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: 'inventado' }), null);
-  assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: 'manual' }), 'Manual: tú das cada paso');
-  assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: 'asistido' }), 'Asistido: tú apruebas con un toque');
+  assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: 'manual' }), 'Manual: vos das cada paso');
+  assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: 'asistido' }), 'Asistido: vos aprobás con un toque');
   assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: 'autonomo' }), 'Autónomo: cubre las bajas y te lo cuenta');
   assert.equal(resumenModoSustituciones({ ...estudio, modoAutonomia: 'vacaciones' }), 'Vacaciones: lo resuelve sin molestarte');
   // Sin el plan (o sin acceso), el motor lo rebaja a asistido (`modoAutonomiaEfectivo`): se dice eso, no lo guardado.
@@ -880,7 +880,7 @@ test('Mi equipo: el modo de Sustituciones que se aplica de verdad, con el plan; 
   assert.equal(resumenModoSustituciones({ plan: 'BASE', subscriptionStatus: 'active', modoAutonomia: 'autonomo' }), 'Autónomo: cubre las bajas y te lo cuenta');
   assert.equal(resumenModoSustituciones({ plan: 'ESTUDIO', subscriptionStatus: 'trial_expirado', modoAutonomia: 'autonomo' }), 'Asistido: tu plan no incluye «Autónomo»');
   assert.equal(resumenModoSustituciones({ plan: 'ESTUDIO', subscriptionStatus: 'trial_expirado', modoAutonomia: 'vacaciones' }), 'Asistido: tu plan no incluye «Vacaciones»');
-  assert.equal(resumenModoSustituciones({ plan: 'BASE', subscriptionStatus: 'active', modoAutonomia: 'asistido' }), 'Asistido: tú apruebas con un toque');
+  assert.equal(resumenModoSustituciones({ plan: 'BASE', subscriptionStatus: 'active', modoAutonomia: 'asistido' }), 'Asistido: vos aprobás con un toque');
 });
 
 test('Mi equipo: el aviso a los clientes y la dirección de la app de tus instructoras', () => {
@@ -893,7 +893,7 @@ test('Mi equipo: el aviso a los clientes y la dirección de la app de tus instru
   assert.equal(resumenAppInstructoras({ slug: null, origen: 'https://tentare.es' }), null);
 });
 
-test('las filas de Mi equipo caben en una línea del móvil y dicen «cliente» e «instructora»', () => {
+test('las filas de Mi equipo caben en una línea del celular y dicen «cliente» e «instructora»', () => {
   const p = (rol: string) => ({ rol, activo: true });
   const valores = [
     resumenEquipo([p('INSTRUCTOR'), p('INSTRUCTOR'), p('RECEPCION'), p('MANAGER')]),
@@ -933,14 +933,14 @@ test('sin facturas desde Centra, un NIF que falta no sale en rojo ni como aviso'
 
 test('plataformas que venden: «Sin activar» o «Manual» mientras no haya conexión automática, y el valor dice si se apunta a mano', () => {
   assert.deepEqual(resumenPlataformaVenta({ activa: false, conexionDisponible: false, conectada: false }),
-    { valor: 'No vendo aquí', estado: { tono: 'neutro', etiqueta: 'Sin activar' } });
+    { valor: 'No vendo acá', estado: { tono: 'neutro', etiqueta: 'Sin activar' } });
   assert.deepEqual(resumenPlataformaVenta({ activa: true, conexionDisponible: false, conectada: false }),
-    { valor: 'Vendo aquí · apunto yo las reservas', estado: { tono: 'neutro', etiqueta: 'Manual' } });
+    { valor: 'Vendo acá · apunto yo las reservas', estado: { tono: 'neutro', etiqueta: 'Manual' } });
   // USC con las credenciales de Centra: se puede conectar, y conectada va sola.
   assert.deepEqual(resumenPlataformaVenta({ activa: true, conexionDisponible: true, conectada: false }).estado,
     { tono: 'neutro', etiqueta: 'Sin conectar' });
   assert.deepEqual(resumenPlataformaVenta({ activa: true, conexionDisponible: true, conectada: true }),
-    { valor: 'Vendo aquí · el horario y las reservas van solos', estado: { tono: 'activo', etiqueta: 'Conectado' } });
+    { valor: 'Vendo acá · el horario y las reservas van solos', estado: { tono: 'activo', etiqueta: 'Conectado' } });
   // Apagada no dice «Conectado» aunque guarde los IDs (se guardan para retirar lo publicado).
   assert.equal(resumenPlataformaVenta({ activa: false, conexionDisponible: true, conectada: true }).estado?.etiqueta, 'Sin conectar');
 });
@@ -952,8 +952,8 @@ test('plataformas que venden: sin contrato o suspendida, conectada no dice «van
     'Sin publicar · tu suscripción ha terminado');
   // En manual sigue siendo verdad: recepción apunta lo que ya se vendió allí.
   assert.equal(resumenPlataformaVenta({ activa: true, conexionDisponible: true, conectada: false, ventaCortada: 'prueba_vencida' }).valor,
-    'Vendo aquí · apunto yo las reservas');
-  assert.equal(resumenPlataformaVenta({ activa: false, conexionDisponible: true, conectada: true, ventaCortada: 'baja' }).valor, 'No vendo aquí');
+    'Vendo acá · apunto yo las reservas');
+  assert.equal(resumenPlataformaVenta({ activa: false, conexionDisponible: true, conectada: true, ventaCortada: 'baja' }).valor, 'No vendo acá');
 });
 
 test('datáfono: sin Stripe, un SumUp Solo se ve como cualquier datáfono; sin nada que conectar, como siempre', () => {
@@ -963,9 +963,9 @@ test('datáfono: sin Stripe, un SumUp Solo se ve como cualquier datáfono; sin n
   assert.equal(resumenDatafono({ stripeConectado: false, proveedor: 'sumup', emparejado: true, lector: { ...solo, estado: 'offline' } }).valor,
     'Mostrador · SumUp Solo · apagado o sin conexión');
   assert.equal(resumenDatafono({ stripeConectado: false, proveedor: 'sumup', emparejado: true, lector: null }).valor,
-    'Ya no está en tu cuenta de SumUp: vuelve a conectarlo');
+    'Ya no está en tu cuenta de SumUp: volvé a conectarlo');
   assert.equal(resumenDatafono({ stripeConectado: false, sumupDisponible: true, emparejado: false, lector: null }).valor,
-    'Conéctalo para cobrar con tarjeta en la Caja');
+    'Conectalo para cobrar con tarjeta en la Caja');
   assert.equal(resumenDatafono({ stripeConectado: false, emparejado: false, lector: null }).valor, 'Primero conecta el cobro con tarjeta');
 });
 

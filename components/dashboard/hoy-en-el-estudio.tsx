@@ -420,7 +420,7 @@ export function HoyEnElEstudio({ nueva = false }: { nueva?: boolean } = {}) {
             {horarioVacio && puedeCalendario ? (
               <>
                 <p className="mt-1.5 max-w-sm text-[13px] text-muted-foreground text-pretty">
-                  Tu horario está vacío. Cuando programes tus clases, aquí verás cada una con su instructora y quién viene.
+                  Tu horario está vacío. Cuando programes tus clases, acá verás cada una con su instructora y quién viene.
                 </p>
                 <Link href="/calendario?nueva=1" className={`${BOTON_VIVO} mt-4 h-10 px-4 text-[13.5px]`}>
                   <CalendarDays size={14} aria-hidden /> Programar mis clases
@@ -538,7 +538,7 @@ export function HoyEnElEstudio({ nueva = false }: { nueva?: boolean } = {}) {
         ) : clases.length === 0 ? (
           <div className="px-5 py-10 text-center">
             <p className="text-[15px] font-semibold text-foreground">
-              {esHoy ? 'Hoy no tienes clases' : 'Ese día no hay clases'}
+              {esHoy ? 'Hoy no tenés clases' : 'Ese día no hay clases'}
             </p>
             <p className="mt-1 text-[12.5px] text-muted-foreground">Tu agenda está tranquila.</p>
             {puedeCalendario && (

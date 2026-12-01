@@ -29,7 +29,7 @@ export default function RecuperarPage() {
   const [enviado, setEnviado] = useState(false);
 
   const enviar = async () => {
-    if (!/.+@.+\..+/.test(email)) { setErr('Escribe un email válido'); return; }
+    if (!/.+@.+\..+/.test(email)) { setErr('Escribí un email válido'); return; }
     setErr(''); setCargando(true);
     const token = await pedirToken();
     if (token === null) { setCargando(false); setErr(ERROR_CAPTCHA); return; }
@@ -45,7 +45,7 @@ export default function RecuperarPage() {
     return (
       <div className="a-pop" style={{ textAlign: 'center' }}>
         <Sello />
-        <h2 className="t-h1" style={{ marginTop: 16 }}>Revisa tu correo</h2>
+        <h2 className="t-h1" style={{ marginTop: 16 }}>Revisá tu correo</h2>
         <p className="t-meta" style={{ marginTop: 6, lineHeight: 1.5 }}>
           Si <b>{email}</b> está registrado, te hemos enviado un enlace para crear una contraseña nueva.
         </p>

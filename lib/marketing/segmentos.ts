@@ -35,7 +35,7 @@ export const SEGMENTOS_AUDIENCIA: {
   { id: 'INACTIVAS', etiqueta: 'Las que se enfriaron', descripcion: 'Sin renovar, inactivas o dadas de baja' },
   { id: 'SIN_PLAN', etiqueta: 'Sin plan ni bono', descripcion: 'No tienen ningún plan ni bono con el que reservar ahora mismo' },
   { id: 'BONO', etiqueta: 'Con plan o bono', descripcion: 'Pueden reservar ahora mismo con un plan o bono' },
-  { id: 'VIP', etiqueta: 'VIP', descripcion: 'Las que has marcado con la etiqueta VIP' },
+  { id: 'VIP', etiqueta: 'VIP', descripcion: 'Las que marcaste con la etiqueta VIP' },
   { id: 'BONO_CADUCA_PRONTO', etiqueta: 'Se les caduca el bono', descripcion: 'Les quedan sesiones y menos de 14 días' },
   { id: 'PAGO_FALLIDO', etiqueta: 'Con un pago fallido', descripcion: 'Tienen algún recibo sin cobrar' },
   { id: 'CUMPLE_ESTE_MES', etiqueta: 'Cumpleañeras del mes', descripcion: 'Cumplen años este mes' },

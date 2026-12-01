@@ -20,7 +20,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para cambiar seguimientos.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para cambiar seguimientos.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'seguimientos', { max: 60, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
@@ -39,9 +39,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   try {
     if (cuerpo?.asignadaA !== undefined) {
       // Una cuenta del equipo es un uuid: lo demás es un 400, no un error de Postgres (500).
-      if (typeof cuerpo.asignadaA !== 'string' || !ES_UUID.test(cuerpo.asignadaA)) return NextResponse.json({ error: 'Elige a alguien del equipo.' }, { status: 400 });
+      if (typeof cuerpo.asignadaA !== 'string' || !ES_UUID.test(cuerpo.asignadaA)) return NextResponse.json({ error: 'Elegí a alguien del equipo.' }, { status: 400 });
       const puede = await cuentaDelEquipo(admin, sesion.studioId, cuerpo.asignadaA);
-      if (puede === null) return errorInterno('seguimientos:equipo', new Error('lectura del equipo'), 'No se ha podido comprobar el equipo. Vuelve a intentarlo.');
+      if (puede === null) return errorInterno('seguimientos:equipo', new Error('lectura del equipo'), 'No se ha podido comprobar el equipo. Volvé a intentarlo.');
       if (!puede) return NextResponse.json({ error: 'Esa persona no está en el equipo, o no gestiona clientes.' }, { status: 400 });
       cambios.asignada_a = cuerpo.asignadaA;
     }
@@ -60,7 +60,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       .eq('id', id).eq('studio_id', sesion.studioId).not('socio_id', 'is', null);
     if (estadoAntes) q = q.eq('estado', estadoAntes);
     const { data, error } = await q.select('id');
-    if (error) return errorInterno('seguimientos:cambiar', error, 'No se ha podido guardar el cambio. Vuelve a intentarlo.');
+    if (error) return errorInterno('seguimientos:cambiar', error, 'No se ha podido guardar el cambio. Volvé a intentarlo.');
     if (!data || data.length === 0) {
       // ¿Ya estaba como se pedía (doble clic, o lo marcó otra persona)? Entonces está bien.
       const { data: ya, error: errYa } = await admin.from('tareas')
@@ -72,7 +72,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
     return NextResponse.json({ ok: true });
   } catch (e) {
-    return errorInterno('seguimientos:cambiar', e, 'No se ha podido guardar el cambio. Vuelve a intentarlo.');
+    return errorInterno('seguimientos:cambiar', e, 'No se ha podido guardar el cambio. Volvé a intentarlo.');
   }
 }
 
@@ -81,7 +81,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para borrar seguimientos.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para borrar seguimientos.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'seguimientos', { max: 60, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;

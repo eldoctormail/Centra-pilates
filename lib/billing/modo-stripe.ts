@@ -120,13 +120,13 @@ export function comprobarModoStripe(env: NodeJS.ProcessEnv = process.env): Vered
   if (entorno === 'produccion' && modo === 'test') {
     return {
       ...base, puedeCobrar: false,
-      motivo: 'Producción tiene una clave de Stripe de TEST: los cobros parecerían entrar y no entraría un euro. Pon la clave live en Vercel.',
+      motivo: 'Producción tiene una clave de Stripe de TEST: los cobros parecerían entrar y no entraría un euro. Poné la clave live en Vercel.',
     };
   }
   if (entorno !== 'produccion' && modo === 'live') {
     return {
       ...base, puedeCobrar: false,
-      motivo: `Esto es ${entorno} y la clave de Stripe es LIVE: un cobro aquí movería dinero real de una socia real. Usa una clave sk_test_.`,
+      motivo: `Esto es ${entorno} y la clave de Stripe es LIVE: un cobro acá movería dinero real de una socia real. Usá una clave sk_test_.`,
     };
   }
   return { ...base, puedeCobrar: true, motivo: null };
@@ -147,7 +147,7 @@ export function comprobarParDeClaves(env: NodeJS.ProcessEnv = process.env): { ok
   const publicable = pk?.startsWith('pk_live_') ? 'live' : pk?.startsWith('pk_test_') ? 'test' : null;
   if (secreta === 'sin-configurar' || !publicable || env.STRIPE_PERMITIR_MODO_CRUZADO === '1') return { ok: true };
   if (secreta !== publicable) {
-    return { ok: false, motivo: `La clave publicable de Stripe es ${publicable} y la secreta ${secreta}: el pago no cuadraría. Pon las dos del mismo modo.` };
+    return { ok: false, motivo: `La clave publicable de Stripe es ${publicable} y la secreta ${secreta}: el pago no cuadraría. Poné las dos del mismo modo.` };
   }
   return { ok: true };
 }

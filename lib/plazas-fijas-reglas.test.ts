@@ -45,7 +45,7 @@ test('con varias cuotas manda la más holgada', () => {
   assert.equal(cuotaParaPlazaFija('soc-1', [...suscripciones, sus({ planId: 'ilimitada' })], [dos, tres, ilimitada], HOY, null)?.id, 'ilimitada');
 });
 
-test('superaLimiteSemanal: avisa al pasar del límite, nunca sin límite', () => {
+test('superaLimiteSemanal: avisá al pasar del límite, nunca sin límite', () => {
   const dos = plan({ id: 'dos', limiteSemanal: 2 });
   assert.equal(superaLimiteSemanal(dos, 0), null);
   assert.equal(superaLimiteSemanal(dos, 1), null);
@@ -63,7 +63,7 @@ test('el cupo automático es un porcentaje del aforo, redondeado HACIA ABAJO: nu
   assert.equal(cupoAutomatico(9, 25), 2, '2,25 → 2');
 });
 
-test('una clase de un lugar al 50 % no admite ninguna automática: decide el estudio', () => {
+test('una clase de un lugar al 50 % no admite ninguna automática: decidí el estudio', () => {
   assert.equal(cupoAutomatico(1, 50), 0);
   assert.equal(cupoAutomatico(1, 100), 1);
 });
@@ -113,7 +113,7 @@ test('con varios motivos, manda el primero: el límite semanal gana a lo demás'
 
 test('avisoTopeAutomatico: con la clase en su tope, dice cuántas tiene, el tope y el porcentaje', () => {
   const t = avisoTopeAutomatico({ modo: 'AUTOMATICA', superaLimite: false, ocupadas: 4, cupo: 4, pct: 50 });
-  assert.equal(t, 'Esta clase ya tiene 4 clientes con clase fija y tu tope para darlas solas es 4 (el 50 % del aforo): esta la decides tú.');
+  assert.equal(t, 'Esta clase ya tiene 4 clientes con clase fija y tu tope para darlas solas es 4 (el 50 % del aforo): esta la decidís vos.');
   assert.match(avisoTopeAutomatico({ modo: 'AUTOMATICA', superaLimite: false, ocupadas: 1, cupo: 1, pct: 25 }) ?? '', /1 cliente con clase fija y/);
 });
 

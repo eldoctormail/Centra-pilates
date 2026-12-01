@@ -19,14 +19,14 @@ export function correoValoracion(p: PropsValoracion): string {
   const conQuien = p.instructorNombre ? ` con ${p.instructorNombre}` : '';
   return correoEstudio({
     marca: p.marca,
-    preheader: `Cuéntanos qué tal tu clase de ${p.claseNombre}`,
+    preheader: `Contanos qué tal tu clase de ${p.claseNombre}`,
     titular: '¿Qué tal tu clase?',
     parrafos: [`Hola ${p.toName}, ¿qué tal tu clase${conQuien}? Tu opinión ayuda a ${p.marca.estudioNombre} a cuidar cada clase. Es un toque, diez segundos.`],
     detalle: { titulo: p.claseNombre, filas: [{ label: 'Cuándo', value: p.cuando }] },
     boton: { href: p.url, texto: 'Valorar la clase' },
     // Sin portada: el correo es una pregunta corta y una foto delante la aleja.
     conPortada: false,
-    nota: 'Sin instalar nada. Solo tú y tu estudio veis esto.',
+    nota: 'Sin instalar nada. Solo vos y tu estudio veis esto.',
   });
 }
 
@@ -74,8 +74,8 @@ export function correoEsperaSinPlaza(p: PropsEsperaSinPlaza): string {
     parrafos: [
       `Hola ${p.socioNombre}, al final no se liberó ningún sitio en ${p.claseNombre} y la clase ya ha pasado.`,
       claseSuelta
-        ? `Tu pago no se ha perdido: tienes una sesión disponible en ${p.marca.estudioNombre}, que puedes gastar en cualquier clase del horario${hasta}.`
-        : `Tu bono no se ha tocado: te quedan ${p.sesionesRestantes} sesiones${p.caducaEl ? `, y puedes usarlas${hasta}` : ' para usar cuando quieras'}.`,
+        ? `Tu pago no se ha perdido: tenés una sesión disponible en ${p.marca.estudioNombre}, que podés gastar en cualquier clase del horario${hasta}.`
+        : `Tu bono no se ha tocado: te quedan ${p.sesionesRestantes} sesiones${p.caducaEl ? `, y podés usarlas${hasta}` : ' para usar cuando quieras'}.`,
     ],
     detalle: { titulo: p.claseNombre, filas: [
       { label: 'Fecha', value: p.fecha },
@@ -90,7 +90,7 @@ export function correoEsperaSinPlaza(p: PropsEsperaSinPlaza): string {
     // estudio, y ningún estudio lo había decidido (21-oct-2026). Devolver o no es
     // cosa suya: aquí solo se le dice a quién escribir, y solo si hay a quién.
     nota: claseSuelta && p.emailEstudio
-      ? `Si tienes cualquier duda sobre tu pago, escríbenos a ${p.emailEstudio}.`
+      ? `Si tenés cualquier duda sobre tu pago, escribinos a ${p.emailEstudio}.`
       : null,
   });
 }

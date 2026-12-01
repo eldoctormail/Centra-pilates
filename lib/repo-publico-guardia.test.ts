@@ -100,7 +100,7 @@ function leerTexto(ruta: string): string | null {
 }
 
 test('git ls-files devuelve el árbol (si no, esta guardia pasaría en verde sin mirar nada)', () => {
-  assert.ok(ficheros.length > 1000, `solo ${ficheros.length} ficheros versionados — ¿se ejecuta fuera del repo?`);
+  assert.ok(ficheros.length > 1000, `solo ${ficheros.length} archivos versionados — ¿se ejecuta fuera del repo?`);
   assert.ok(ficheros.some(f => f.startsWith('supabase/migrations/')), 'no se ve ninguna migración');
 });
 
@@ -137,7 +137,7 @@ test('ningún informe de auditoría/pentest ni parche versionado fuera de la lis
     [],
     'El repo es público: los informes de auditoría/pentest y sus parches viven fuera de él '
       + '(documentación interna). Si de verdad es un documento de diseño sin detalle explotable, '
-      + 'añádelo a INFORMES_PERMITIDOS con su motivo.',
+      + 'agregalo a INFORMES_PERMITIDOS con su motivo.',
   );
 });
 
@@ -159,9 +159,9 @@ test('nada de la salida del MCP de Playwright versionado (.playwright-mcp/)', ()
   assert.equal(
     versionados.length,
     0,
-    `${versionados.length} fichero(s) de .playwright-mcp/ versionados (\`git ls-files | grep playwright-mcp\`). `
+    `${versionados.length} archivo(s) de .playwright-mcp/ versionados (\`git ls-files | grep playwright-mcp\`). `
       + 'El repo es público y esa carpeta guarda lo que un agente vio al navegar, que puede incluir datos reales. '
-      + 'Sácalos del índice con `git rm -r --cached .playwright-mcp`; el disco no se toca.',
+      + 'Sacalos del índice con `git rm -r --cached .playwright-mcp`; el disco no se toca.',
   );
 });
 
@@ -179,9 +179,9 @@ test('nada de la salida de graphify versionado (graphify-out/)', () => {
   assert.equal(
     versionados.length,
     0,
-    `${versionados.length} fichero(s) de graphify-out/ versionados (\`git ls-files | grep graphify-out\`). `
+    `${versionados.length} archivo(s) de graphify-out/ versionados (\`git ls-files | grep graphify-out\`). `
       + 'Llevan rutas absolutas de la máquina de quien los generó, y la skill graphify consultaría ese grafo viejo sin reconstruirlo. '
-      + 'Sácalos del índice con `git rm -r --cached graphify-out` (o `<carpeta>/graphify-out`); el disco no se toca.',
+      + 'Sacalos del índice con `git rm -r --cached graphify-out` (o `<carpeta>/graphify-out`); el disco no se toca.',
   );
 });
 
@@ -209,12 +209,12 @@ test('ningún email real en supabase/, scripts/, docs/, .claude/, .github/ ni la
       infractores.push(`${f}: ${enmascarar(m)}`);
     }
   }
-  assert.ok(revisados > 100, `solo se revisaron ${revisados} ficheros — el ámbito se ha quedado vacío`);
+  assert.ok(revisados > 100, `solo se revisaron ${revisados} archivos — el ámbito se ha quedado vacío`);
   assert.deepEqual(
     infractores,
     [],
-    'El repo es público: nada de direcciones de personas reales. Usa @example.com / .invalid; '
-      + 'si es un caso medido en producción, descríbelo sin pegar la dirección.',
+    'El repo es público: nada de direcciones de personas reales. Usá @example.com / .invalid; '
+      + 'si es un caso medido en producción, describilo sin pegar la dirección.',
   );
 });
 

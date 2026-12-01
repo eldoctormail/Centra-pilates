@@ -29,9 +29,9 @@ export interface AvisoClienta {
 const ETIQUETA_POR_TIPO: Record<string, { etiqueta: string; dinero?: boolean }> = {
   RECUPERAR_SOCIA: { etiqueta: 'Viene menos' },
   ENVIAR_REACTIVACION: { etiqueta: 'Para recuperar' },
-  CONGELAR_MEMBRESIA: { etiqueta: 'Paga y no viene' },
+  CONGELAR_MEMBRESIA: { etiqueta: 'Pagá y no viene' },
   RIESGO_RESERVA_FALLIDA: { etiqueta: 'No consigue reservar' },
-  CONVERTIR_PRUEBA: { etiqueta: 'Prueba sin comprar' },
+  CONVERTIR_PRUEBA: { etiqueta: 'Probá sin comprar' },
   CONTACTAR_LEAD: { etiqueta: 'Sin contestar' },
   IMPULSAR_ONBOARDING: { etiqueta: 'Arranque flojo' },
   PROPONER_RENOVACION_BONO: { etiqueta: 'Bono por acabar' },

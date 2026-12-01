@@ -12,9 +12,9 @@ export const esEstadoApp = (v: unknown): v is EstadoApp => typeof v === 'string'
 
 /** Lo mismo que `identidad-app.ts` y la restricción `apps_estudio_nombre`: el nombre bajo el icono. */
 export function validarNombreApp(entrada: unknown): { ok: true; nombre: string } | { ok: false; error: string } {
-  if (typeof entrada !== 'string') return { ok: false, error: 'Escribe el nombre de tu app.' };
+  if (typeof entrada !== 'string') return { ok: false, error: 'Escribí el nombre de tu app.' };
   const nombre = entrada.trim().replace(/\s+/g, ' ');
-  if (!nombre) return { ok: false, error: 'Escribe el nombre de tu app.' };
+  if (!nombre) return { ok: false, error: 'Escribí el nombre de tu app.' };
   if (letras(nombre) > 30) return { ok: false, error: 'El nombre de la app no puede pasar de 30 letras.' };
   if (CARACTER_NO_ADMITIDO.test(nombre)) return { ok: false, error: 'El nombre tiene un carácter que Apple no admite.' };
   return { ok: true, nombre };
@@ -101,7 +101,7 @@ export function bloqueoParaPedir(e: { planIncluye: boolean; estado: string | nul
 export function textoDeEstado(estado: EstadoApp): { titulo: string; detalle: string } {
   switch (estado) {
     case 'PEDIDA':
-      return { titulo: 'Pedida', detalle: 'Hemos recibido tu petición. Vuelve aquí para ver cómo va.' };
+      return { titulo: 'Pedida', detalle: 'Hemos recibido tu petición. Volvé acá para ver cómo va.' };
     case 'EN_PREPARACION':
       return { titulo: 'En preparación', detalle: 'Estamos preparando tu app: su nombre, su icono y su ficha.' };
     case 'EN_PRUEBAS':
@@ -112,7 +112,7 @@ export function textoDeEstado(estado: EstadoApp): { titulo: string; detalle: str
       return { titulo: 'Publicada', detalle: 'Tu app ya está en la App Store.' };
     case 'PAUSADA':
       // Lo mismo que le dice el aviso de la pausa (APP_TIENDA_PAUSADA): «si vuelves, la retomamos».
-      return { titulo: 'En pausa', detalle: 'Tu app está en pausa. Si tu plan vuelve a incluirla (Estudio o Cadena), la retomamos; si es por otra cosa, escríbenos.' };
+      return { titulo: 'En pausa', detalle: 'Tu app está en pausa. Si tu plan vuelve a incluirla (Estudio o Cadena), la retomamos; si es por otra cosa, escribinos.' };
   }
 }
 

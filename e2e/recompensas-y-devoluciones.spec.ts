@@ -69,7 +69,7 @@ async function abrirCatalogo(page: Page) {
 }
 
 test.describe('Catálogo vacío: por dónde empezar', () => {
-  test('propone tres recompensas con el coste de ESTE estudio, y añadirlas escribe', async ({ page }) => {
+  test('propone tres recompensas con el coste de ESTE estudio, y agregarlas escribe', async ({ page }) => {
     // El catálogo vacío era un callejón. Medido en producción: 1320 créditos
     // vivos entre 20 socias y CERO recompensas — toda la maquinaria (cobro
     // atómico, stock, idempotencia, clase gratis) funcionando para nadie porque
@@ -98,7 +98,7 @@ test.describe('Catálogo vacío: por dónde empezar', () => {
     await expect(page.getByText('Clase invitada')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('240', { exact: false }).first()).toBeVisible();
 
-    await page.getByRole('button', { name: 'Añadir' }).first().click();
+    await page.getByRole('button', { name: 'Agregar' }).first().click();
     await expect.poll(() => escrituras.length, { timeout: 10_000 }).toBe(1);
     // Se escribe de verdad, con su efecto: la clase invitada se entrega sola.
     expect(escrituras[0]).toContain('Clase invitada');
@@ -117,7 +117,7 @@ test.describe('Catálogo vacío: por dónde empezar', () => {
 
     await abrirCatalogo(page);
     await expect(page.getByText(/Aún no hay recompensas/)).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole('button', { name: 'Añadir' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Agregar' })).toHaveCount(0);
   });
 });
 
@@ -166,7 +166,7 @@ test.describe('Créditos por acción: una escritura, no una por tecla', () => {
     await campo.fill('99');
     await guardar(page).click();
 
-    await expect(page.getByRole('dialog').first().getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen aquí\.$/, { timeout: 10_000 });
+    await expect(page.getByRole('dialog').first().getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen acá\.$/, { timeout: 10_000 });
     // «No dijo Guardado» también sería verdad si nunca se hubiera intentado.
     expect(escrituras.length, 'intentos de escribir').toBeGreaterThan(0);
     await expect(page.getByText('Créditos por acción guardados')).toHaveCount(0);

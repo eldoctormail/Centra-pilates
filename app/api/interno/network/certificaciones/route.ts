@@ -66,7 +66,7 @@ export async function PATCH(req: NextRequest) {
   const aprobar = typeof body?.aprobar === 'boolean' ? body.aprobar : null;
   const motivo = typeof body?.motivo === 'string' ? body.motivo.trim() : '';
   if (!id || aprobar === null) return NextResponse.json({ error: 'Datos no válidos.' }, { status: 400 });
-  if (!aprobar && !motivo) return NextResponse.json({ error: 'Indica el motivo del rechazo.' }, { status: 400 });
+  if (!aprobar && !motivo) return NextResponse.json({ error: 'Indicá el motivo del rechazo.' }, { status: 400 });
 
   const { data: fila, error: errLeer } = await db.from('red_certificaciones').select('id, estado, documento_path').eq('id', id).maybeSingle();
   if (errLeer) return NextResponse.json({ error: 'No se ha podido leer la certificación.' }, { status: 500 });

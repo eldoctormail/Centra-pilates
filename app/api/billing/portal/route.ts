@@ -56,6 +56,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ url: portal.url });
   } catch (err) {
-    return errorInterno('billing/portal:POST', err, 'No se pudo abrir el portal de facturación. Inténtalo de nuevo más tarde.');
+    return errorInterno('billing/portal:POST', err, 'No se pudo abrir el portal de facturación. Intentalo de nuevo más tarde.');
   }
 }

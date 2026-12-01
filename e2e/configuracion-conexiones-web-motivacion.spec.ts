@@ -80,7 +80,7 @@ async function abrir(page: Page, ruta: string, opts: {
     if (r.request().method() === 'GET') return json(r, { oculta: false, tieneClave: false });
     const cuerpo = r.request().postDataJSON() as { oculta: boolean; clave?: string };
     puts.push(cuerpo);
-    if (opts.falloPagina === 500) return json(r, { error: 'No se ha podido cambiar la visibilidad de la página. Vuelve a intentarlo.' }, 500);
+    if (opts.falloPagina === 500) return json(r, { error: 'No se ha podido cambiar la visibilidad de la página. Volvé a intentarlo.' }, 500);
     return json(r, { oculta: cuerpo.oculta, tieneClave: cuerpo.clave === undefined ? undefined : cuerpo.clave !== '' });
   });
   await ir(page, ruta);
@@ -218,7 +218,7 @@ test.describe('Guardar de verdad', () => {
     await expect(cajon(page).locator('[data-consecuencia]')).toHaveText('Así queda: Se llaman puntos · no caducan · racha de 1 clase por semana.');
 
     await guardar(page).click();
-    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen aquí\.$/, { timeout: 10_000 });
+    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen acá\.$/, { timeout: 10_000 });
     expect(patches.length, 'intentos de escribir').toBeGreaterThan(0);
     // Solo la columna que cambió (#2027).
     expect(patches[0]).toEqual({ creditos_nombre: 'puntos' });
@@ -281,7 +281,7 @@ test.describe('Guardar de verdad', () => {
     expect(puts, 'sin confirmar no se escribe').toHaveLength(0);
     await confirmacion.getByRole('button', { name: 'Ocultar', exact: true }).click();
 
-    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen aquí\.$/, { timeout: 10_000 });
+    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen acá\.$/, { timeout: 10_000 });
     // «No mintió» también sería verdad si nunca se hubiera intentado.
     expect(puts.length, 'intentos de escribir').toBeGreaterThan(0);
     expect(puts[0]).toEqual({ oculta: true });
@@ -342,7 +342,7 @@ test.describe('Estados y portapapeles', () => {
     const copiar = page.getByRole('button', { name: 'Copiar el enlace de tu app' });
     await expect(copiar).toBeVisible({ timeout: 30_000 });
     await copiar.click();
-    await expect(page.getByText('No se ha podido copiar. Selecciona el enlace y cópialo a mano.')).toBeVisible();
+    await expect(page.getByText('No se ha podido copiar. Seleccioná el enlace y copialo a mano.')).toBeVisible();
     await expect(copiar).toHaveText('Copiar');
   });
 

@@ -68,7 +68,7 @@ const ENTRADA = /Desde una captura o un texto/;
 
 test('apagado: la pantalla es la de siempre y no se lee nada', async ({ page }) => {
   const { lecturas } = await montarCon(page, { encendido: false });
-  await expect(page.getByText('Arrastra tu archivo CSV o Excel aquí')).toBeVisible();
+  await expect(page.getByText('Arrastrá tu archivo CSV o Excel acá')).toBeVisible();
   await expect(page.getByRole('button', { name: ENTRADA })).toHaveCount(0);
   expect(lecturas).toHaveLength(0);
 });
@@ -123,7 +123,7 @@ test('una captura se reduce en el navegador y va como imagen', async ({ page }) 
 
 test('si no se puede leer, se dice en rojo y no se crea nada (y sí se intentó leer)', async ({ page }) => {
   const { lecturas, importaciones } = await montarCon(page, {
-    encendido: true, leer: { status: 422, body: { error: 'No hemos podido leer el horario. Prueba con una captura más nítida, o pega el texto.' } },
+    encendido: true, leer: { status: 422, body: { error: 'No hemos podido leer el horario. Probá con una captura más nítida, o pegá el texto.' } },
   });
   await page.getByRole('button', { name: ENTRADA }).click();
   await page.getByLabel('O pega el texto del horario').fill('algo');
@@ -136,7 +136,7 @@ test('si no se puede leer, se dice en rojo y no se crea nada (y sí se intentó 
 
 test('si el tope del día está lleno, se dice (y sí se intentó)', async ({ page }) => {
   const { lecturas } = await montarCon(page, {
-    encendido: true, leer: { status: 429, body: { error: 'Hoy ya se han leído 10 horarios en tu estudio. Vuelve mañana, o súbelo en Excel.', codigo: 'TOPE_DIARIO' } },
+    encendido: true, leer: { status: 429, body: { error: 'Hoy ya se han leído 10 horarios en tu estudio. Volvé mañana, o subilo en Excel.', codigo: 'TOPE_DIARIO' } },
   });
   await page.getByRole('button', { name: ENTRADA }).click();
   await page.getByLabel('O pega el texto del horario').fill('algo');
@@ -171,7 +171,7 @@ test('lo que no es un horario, la red caída o una imagen que no se abre: se dic
 
   // Una «imagen» que el navegador no sabe abrir no llega a enviarse.
   await page.getByLabel('Captura del horario').setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from('esto no es una imagen') });
-  await expect(page.getByRole('alert').filter({ hasText: 'No hemos podido abrir esa imagen aquí' })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('alert').filter({ hasText: 'No hemos podido abrir esa imagen acá' })).toBeVisible({ timeout: 20_000 });
   expect(lecturas).toHaveLength(1);
 
   // Sin red.
@@ -182,7 +182,7 @@ test('lo que no es un horario, la red caída o una imagen que no se abre: se dic
   expect(importaciones).toHaveLength(0);
 });
 
-test('editar la tabla: una fila que no vale no se crea, quitar y añadir, «Está bien» y volver con confirmación', async ({ page }) => {
+test('editar la tabla: una fila que no vale no se crea, quitar y agregar, «Está bien» y volver con confirmación', async ({ page }) => {
   const { importaciones } = await montarCon(page, { encendido: true });
   await page.getByRole('button', { name: ENTRADA }).click();
   await page.getByLabel('O pega el texto del horario').fill('Lunes 9:00 Reformer');
@@ -206,7 +206,7 @@ test('editar la tabla: una fila que no vale no se crea, quitar y añadir, «Est�
   // Quitar y añadir.
   await page.getByRole('button', { name: 'Quitar la fila 1' }).click();
   await expect(tabla.locator('tbody tr')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Añadir una clase' }).click();
+  await page.getByRole('button', { name: 'Agregar una clase' }).click();
   await expect(tabla.locator('tbody tr')).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Crear 1 clase semanal' })).toBeVisible();
   await page.getByLabel('Clase de la fila 2').fill('Barre');

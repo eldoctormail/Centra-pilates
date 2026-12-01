@@ -55,7 +55,7 @@ test('revisar una baja es de quien gestiona el equipo, acotado a su estudio y so
     const bloque = src.slice(src.indexOf(`export async function ${metodo}(`));
     const gate = bloque.indexOf('if (!puedeGestionarEquipo(sesion.rol))');
     const lectura = bloque.indexOf("from('bajas_instructora')");
-    assert.ok(gate > 0 && lectura > gate, `${metodo}: comprueba el rol antes de tocar la tabla`);
+    assert.ok(gate > 0 && lectura > gate, `${metodo}: comprobá el rol antes de tocar la tabla`);
     assert.match(bloque.slice(lectura, lectura + 400), /\.eq\('studio_id', sesion\.studioId\)/);
   }
   assert.match(src, /\.eq\('id', id\)\.eq\('studio_id', sesion\.studioId\)\.eq\('revision', 'PENDIENTE'\)/);

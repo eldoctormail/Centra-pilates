@@ -18,7 +18,7 @@ test('liberar con baja programada: solo las de después del fin del periodo', ()
 test('liberar con las dos opciones aún abiertas: dice qué pasa con cada una', () => {
   const t = textoPlazaFijaSinCuota('LIBERAR', 'elegir', '15 oct 2026');
   assert.match(t, /si le das de baja/);
-  assert.match(t, /todas desde hoy si la cancelas ahora/);
+  assert.match(t, /todas desde hoy si la cancelás ahora/);
 });
 
 test('mantener sin penalizar y como hasta ahora: conserva, no se le reservan nuevas, y no prometen lo que no hacen', () => {

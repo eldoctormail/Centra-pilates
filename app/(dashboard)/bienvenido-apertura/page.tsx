@@ -59,11 +59,11 @@ async function patchApertura(body: Record<string, unknown>): Promise<string | nu
     });
     if (!res.ok) {
       const j = await res.json().catch(() => null) as { error?: string } | null;
-      return j?.error ?? 'No se pudo guardar. Inténtalo de nuevo.';
+      return j?.error ?? 'No se pudo guardar. Intentalo de nuevo.';
     }
     return null;
   } catch {
-    return 'Sin conexión. Inténtalo de nuevo.';
+    return 'Sin conexión. Intentalo de nuevo.';
   }
 }
 

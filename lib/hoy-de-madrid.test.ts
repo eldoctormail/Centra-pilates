@@ -40,11 +40,11 @@ const esComentario = (linea: string) => /^\s*(\/\/|\/\*|\*)/.test(linea);
 // decisión: lleva su motivo, y solo vale si ese día no decide nada.
 const CON_DIA_UTC_A_PROPOSITO: Record<string, string> = {
   'app/(dashboard)/clientas/respuestas/page.tsx':
-    'el nombre del CSV que se descarga («respuestas-<estudio>-<fecha>.csv»): un nombre de fichero no decide nada',
+    'el nombre del CSV que se descarga («respuestas-<estudio>-<fecha>.csv»): un nombre de archivo no decide nada',
   'app/api/interno/changelog/imagen/route.ts':
     'la carpeta del bucket donde se guarda una captura del changelog: la ruta es un nombre, nadie la lee como fecha',
   'lib/socios/exportar-datos-socia.ts':
-    'el nombre del fichero JSON que se descarga con los datos de la socia: un nombre de fichero no decide nada',
+    'el nombre del archivo JSON que se descarga con los datos de la socia: un nombre de archivo no decide nada',
   'lib/db/rls-test-helpers.ts':
     'fixture de los tests contra Postgres local: la fecha_inicio de una suscripción de prueba sin fecha de fin, que solo sirve de fila (quién la ve, de quién cuelga un recibo)',
 };
@@ -60,9 +60,9 @@ test('ningún «hoy» que decide algo sale del día de UTC', () => {
   }
   assert.deepEqual(
     nuevos, [],
-    `Usan el día de UTC: ${nuevos.join(', ')}. Entre las 00:00 y las 02:00 de Madrid sigue en el día anterior. Usa `
+    `Usan el día de UTC: ${nuevos.join(', ')}. Entre las 00:00 y las 02:00 de Madrid sigue en el día anterior. Usá `
     + 'hoyEnEstudio() (lib/utils.ts) y, para sumar días, masDias(). Si de verdad no decide nada (un nombre, una ruta), '
-    + 'añádelo a CON_DIA_UTC_A_PROPOSITO con su motivo.',
+    + 'agregalo a CON_DIA_UTC_A_PROPOSITO con su motivo.',
   );
 });
 
@@ -95,12 +95,12 @@ test('ninguna ruta de servidor saca el inicio del día de la medianoche del proc
   assert.deepEqual(
     nuevos, [],
     `Sacan el inicio del día de la medianoche del proceso (UTC en el servidor): ${nuevos.join(', ')}. `
-    + 'Usa inicioDelDiaEstudio(hoyEnEstudio()) (lib/utils.ts).',
+    + 'Usá inicioDelDiaEstudio(hoyEnEstudio()) (lib/utils.ts).',
   );
   // La forma exacta que tenía el «Hoy» de la Caja, y que este test no veía.
   assert.ok(MEDIANOCHE_DEL_PROCESO.test('  desdeHoy.setHours(0, 0, 0, 0);'));
   const sobran = Object.keys(MEDIANOCHE_PENDIENTE).filter((r) => !conMedianoche.has(r));
-  assert.deepEqual(sobran, [], `Ya no la usan: quítalos de MEDIANOCHE_PENDIENTE (${sobran.join(', ')}).`);
+  assert.deepEqual(sobran, [], `Ya no la usan: quitalos de MEDIANOCHE_PENDIENTE (${sobran.join(', ')}).`);
 });
 
 // La ventana de los avisos «caduca pronto» (bonos, a 7 días) y «termina pronto» (clases

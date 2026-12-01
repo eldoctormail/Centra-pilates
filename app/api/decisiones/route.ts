@@ -89,7 +89,7 @@ export async function GET(req: NextRequest) {
     ? await dbListRecomendacionesPorDedupe(sesion.studioId, mensajeHoy.dedupeKey)
     : null;
   if (porId === undefined || porDedupe === undefined) {
-    return NextResponse.json({ error: 'No se ha podido leer el mensaje de hoy. Vuelve a intentarlo.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido leer el mensaje de hoy. Volvé a intentarlo.' }, { status: 500 });
   }
   const recomendacionGanadora = porId ?? (porDedupe ? elegirRecomendacionDelMensaje(porDedupe, fechaHoy) : null);
   // Qué hace de verdad el botón principal de cada recomendación que se pinta

@@ -33,7 +33,7 @@ export function GestionDominios({ dominios, onGuardar, showToast, puedeCambiar, 
     // Misma regla que aplica el servidor (https, sin comodines ni IPs): así el
     // aviso sale aquí y no tras un viaje de ida y vuelta.
     const origenNuevo = normalizarOrigenWidget(nuevo);
-    if (!origenNuevo) { showToast('Escribe la dirección de tu web, p. ej. tuestudio.com'); return; }
+    if (!origenNuevo) { showToast('Escribí la dirección de tu web, p. ej. tuestudio.com'); return; }
     // Con y sin «www», en la MISMA petición: su web se abre de las dos formas.
     const faltan = origenesConYSinWww(origenNuevo).filter(o => !dominios.includes(o));
     if (!faltan.length) { setNuevo(''); return; }
@@ -90,7 +90,7 @@ export function GestionDominios({ dominios, onGuardar, showToast, puedeCambiar, 
       )}
       {puedeCambiar ? (
         <div>
-          <label htmlFor={idCampo} className="sr-only">Dirección de la web que quieres autorizar</label>
+          <label htmlFor={idCampo} className="sr-only">Dirección de la web que querés autorizar</label>
           <div className="flex flex-wrap gap-2">
             <input
               id={idCampo}

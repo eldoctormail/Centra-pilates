@@ -31,13 +31,13 @@ test('editar es de la autora (las antiguas, de la propietaria); borrar, de la au
   assert.equal(puedeBorrarNota(de(ANA, 'EQUIPO'), 'INSTRUCTOR', ANA), false);
 });
 
-test('el nombre de quien la escribió: «Tú», nombre y rol, o nada si no se sabe', () => {
+test('el nombre de quien la escribió: «Vos», nombre y rol, o nada si no se sabe', () => {
   const ctx = { uid: ANA, ownerUid: CLOE, equipo: [
     { authUserId: ANA, nombre: 'Ana Peña', rol: 'RECEPCION' as const },
     { authUserId: CLOE, nombre: 'Cloe', rol: 'PROPIETARIO' as const },
     { authUserId: 'uid-marta', nombre: 'Marta Ruiz', rol: 'MANAGER' as const },
   ] };
-  assert.equal(nombreAutora(ANA, ctx), 'Tú');
+  assert.equal(nombreAutora(ANA, ctx), 'Vos');
   assert.equal(nombreAutora(CLOE, ctx), 'Cloe · propietaria');
   assert.equal(nombreAutora('uid-marta', ctx), 'Marta · gerencia');
   assert.equal(nombreAutora(null, ctx), null);
@@ -46,7 +46,7 @@ test('el nombre de quien la escribió: «Tú», nombre y rol, o nada si no se sa
 });
 
 test('«privada» dice la verdad: la propietaria también la lee', () => {
-  assert.equal(textoVisibilidad('PRIVADA', 'RECEPCION'), 'Solo tú y la propietaria');
+  assert.equal(textoVisibilidad('PRIVADA', 'RECEPCION'), 'Solo vos y la propietaria');
   assert.equal(textoVisibilidad('EQUIPO', 'RECEPCION'), 'Todo el equipo');
 });
 

@@ -137,12 +137,12 @@ export async function POST(req: NextRequest) {
     if (salasNuevas.length) {
       const { error } = await admin.from('salas').insert(salasNuevas);
       if (error) return errorInterno('onboarding:configurar:salas', error,
-        'No se han podido crear tus salas. Puedes crearlas en Configuración → Mi estudio → Salas.');
+        'No se han podido crear tus salas. Podés crearlas en Configuración → Mi estudio → Salas.');
     }
     if (tiposNuevos.length) {
       const { error } = await admin.from('tipos_clase').insert(tiposNuevos);
       if (error) return errorInterno('onboarding:configurar:tipos', error,
-        'No se han podido crear tus tipos de clase. Puedes crearlos en Configuración → Mis clases y citas.');
+        'No se han podido crear tus tipos de clase. Podés crearlos en Configuración → Mis clases y citas.');
       // El primer tipo de clase del estudio, si no tenía ninguno. Lo cuenta el
       // servidor porque el panel no ve estos tipos hasta recargar (el asistente
       // no recarga el contexto); los que crea la propietaria a mano los cuenta
@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
     if (planesNuevos.length) {
       const { error } = await admin.from('planes_tarifa').insert(planesNuevos);
       if (error) return errorInterno('onboarding:configurar:planes', error,
-        'No se han podido crear tus bonos. Puedes crearlos en Paquetes.');
+        'No se han podido crear tus bonos. Podés crearlos en Paquetes.');
     }
 
     // Su propia ficha de instructora, si ha dicho que da clases.
@@ -270,6 +270,6 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     return errorInterno('onboarding:configurar', err,
-      'No se ha podido preparar tu estudio. Puedes configurarlo a mano en Configuración.');
+      'No se ha podido preparar tu estudio. Podés configurarlo a mano en Configuración.');
   }
 }

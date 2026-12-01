@@ -84,8 +84,8 @@ test.describe('La pantalla de equipo no ofrece lo que la API rechaza', () => {
     await page.goto('/interno/equipo');
 
     const miFicha = page.getByTestId('miembro-u-marco');
-    await expect(miFicha).toContainText('(tú)', { timeout: 30_000 });
-    await expect(miFicha).toContainText('No puedes cambiar tu propio acceso');
+    await expect(miFicha).toContainText('(vos)', { timeout: 30_000 });
+    await expect(miFicha).toContainText('No podés cambiar tu propio acceso');
     await expect(miFicha.getByRole('button', { name: 'Cambiar acceso' })).toHaveCount(0);
     // El control: a los demás sí se les puede cambiar, así que el botón existe.
     await expect(page.getByTestId('miembro-u-meri').getByRole('button', { name: 'Cambiar acceso' }))
@@ -99,7 +99,7 @@ test.describe('La pantalla de equipo no ofrece lo que la API rechaza', () => {
     await seedSesion(page);
     await page.goto('/interno/equipo');
 
-    await page.getByRole('button', { name: 'Añadir a alguien' }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Agregar a alguien' }).click({ timeout: 30_000 });
     const total = page.getByRole('checkbox', { name: /Todos los permisos/ });
     await expect(total).toBeDisabled();
     await expect(page.getByRole('checkbox', { name: /Eliminar un estudio/ })).toBeDisabled();
@@ -107,12 +107,12 @@ test.describe('La pantalla de equipo no ofrece lo que la API rechaza', () => {
     await expect(page.getByRole('checkbox', { name: /Ver estudios y su ficha/ })).toBeEnabled();
   });
 
-  test('un preset que incluye permisos que no puedes conceder sale desactivado', async ({ page }) => {
+  test('un preset que incluye permisos que no podés conceder sale desactivado', async ({ page }) => {
     await mockPanel(page, ['users.create', 'studios.read']);
     await seedSesion(page);
     await page.goto('/interno/equipo');
 
-    await page.getByRole('button', { name: 'Añadir a alguien' }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Agregar a alguien' }).click({ timeout: 30_000 });
     // CEO = ['admin.full'] → imposible de conceder desde aquí.
     await expect(page.getByRole('button', { name: 'CEO', exact: true })).toBeDisabled();
     // Finanzas incluye billing.refund, que tampoco tiene.
@@ -126,7 +126,7 @@ test.describe('La pantalla de equipo no ofrece lo que la API rechaza', () => {
     await seedSesion(page);
     await page.goto('/interno/equipo');
 
-    await page.getByRole('button', { name: 'Añadir a alguien' }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Agregar a alguien' }).click({ timeout: 30_000 });
     await expect(page.getByRole('checkbox', { name: /Todos los permisos/ })).toBeEnabled();
     await expect(page.getByRole('button', { name: 'CEO', exact: true })).toBeEnabled();
   });
@@ -151,7 +151,7 @@ test.describe('La pantalla de equipo no ofrece lo que la API rechaza', () => {
     await seedSesion(page);
     await page.goto('/interno/equipo');
 
-    await page.getByRole('button', { name: 'Añadir a alguien' }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Agregar a alguien' }).click({ timeout: 30_000 });
     await page.getByPlaceholder('Email').fill('nadie@ejemplo.com');
     await page.getByPlaceholder('Nombre').fill('Nadie');
     await page.getByRole('checkbox', { name: /Ver estudios y su ficha/ }).check();

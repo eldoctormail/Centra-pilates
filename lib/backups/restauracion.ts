@@ -55,4 +55,4 @@ export const RESTAURACION_DISPONIBLE: boolean = false;
 
 export const MENSAJE_RESTAURACION_NO_DISPONIBLE =
   'La restauración de copias está desactivada temporalmente mientras la mejoramos. '
-  + 'Tus copias se siguen creando cada día. Si necesitas recuperar datos, escríbenos a soporte y lo hacemos contigo.';
+  + 'Tus copias se siguen creando cada día. Si necesitás recuperar datos, escribinos a soporte y lo hacemos con vos.';

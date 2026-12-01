@@ -60,7 +60,7 @@ export function avisoSoloHorario(x: {
     if (!x.publicada || x.publicada.soloHorario) return null;
     return {
       modo: 'publicar',
-      texto: `${DEBAJO}, activa «${NOMBRE_SOLO_HORARIO}» y pulsa «Publicar en mi web»: el código que ya tienes pegado no cambia, lo que se publica llega a tu web sin volver a pegar nada.`,
+      texto: `${DEBAJO}, activa «${NOMBRE_SOLO_HORARIO}» y toca «Publicar en mi web»: el código que ya tenés pegado no cambia, lo que se publica llega a tu web sin volver a pegar nada.`,
       accion: x.ahora.soloHorario ? null : { texto: `Activar «${NOMBRE_SOLO_HORARIO}»`, hace: 'activar-solo-horario' },
     };
   }
@@ -68,7 +68,7 @@ export function avisoSoloHorario(x: {
   if (!x.ahora.soloHorario) return null;
   return {
     modo: 'copiar',
-    texto: `${DEBAJO}, vuelve a copiar el código: el nuevo trae «${NOMBRE_SOLO_HORARIO}» activado. El que ya tienes pegado no cambia solo.`,
+    texto: `${DEBAJO}, volvé a copiar el código: el nuevo trae «${NOMBRE_SOLO_HORARIO}» activado. El que ya tenés pegado no cambia solo.`,
     accion: { texto: 'Copiar el código nuevo', hace: 'copiar' },
   };
 }

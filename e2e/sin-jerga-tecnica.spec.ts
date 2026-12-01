@@ -100,9 +100,9 @@ test.describe('Nada de jerga técnica en pantalla', () => {
   test('Suscripción sin pagos configurados: le decimos qué hacer, no qué claves poner', async ({ page }) => {
     await montar(page, '/suscripcion#tu-plan');
     // Titulares nuevos desde el rediseño de la pantalla (apertura al público).
-    await expect(page.getByText(/Elige tu plan|Tu suscripción|Tu prueba ha terminado/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Elegí tu plan|Tu suscripción|Tu prueba ha terminado/)).toBeVisible({ timeout: 30_000 });
 
-    const texto = await textoVisible(page, /Elige tu plan|Tu suscripción|Tu prueba ha terminado/);
+    const texto = await textoVisible(page, /Elegí tu plan|Tu suscripción|Tu prueba ha terminado/);
     for (const patron of JERGA) {
       expect(texto, `se coló jerga técnica: ${patron}`).not.toMatch(patron);
     }

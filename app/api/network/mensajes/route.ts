@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
   });
   if (error) {
     if (error.message?.includes('TOPE_ALCANZADO')) {
-      return errorPeticion('Habla con más detalle una vez aceptéis el contacto — de momento solo hay margen para 3 mensajes por parte.');
+      return errorPeticion('Hablá con más detalle una vez aceptéis el contacto — de momento solo hay margen para 3 mensajes por parte.');
     }
     return errorInterno('network:mensajes:POST', error, 'No se ha podido enviar el mensaje.');
   }

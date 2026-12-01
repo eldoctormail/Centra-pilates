@@ -20,8 +20,8 @@ import { LEGAL } from '@/lib/legal-info';
  * Precios y condiciones son los de Centra: nada de ofertas que no existen.
  */
 const TEXTOS = {
-  BASE: ['Sin límite de alumnas ni de reservas.', 'Sigue justo donde lo dejaste.'],
-  ESTUDIO: ['Centro de Control, sustituciones e IA incluidos.', 'Sigue justo donde lo dejaste.'],
+  BASE: ['Sin límite de alumnas ni de reservas.', 'Seguí justo donde lo dejaste.'],
+  ESTUDIO: ['Centro de Control, sustituciones e IA incluidos.', 'Seguí justo donde lo dejaste.'],
 } as const;
 
 export function Reactivar({ estudio }: { estudio: string }) {
@@ -70,7 +70,7 @@ export function Reactivar({ estudio }: { estudio: string }) {
               <div className={estilos.contenido}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija, ya en su tamaño y formato */}
                 <img src="/marcas/moneda-tentare.webp" alt="" width={126} height={126} className={estilos.moneda} />
-                <h1 className={estilos.titulo}>Retoma tu estudio por {PLAN_INFO[plan].precioMes}&nbsp;€</h1>
+                <h1 className={estilos.titulo}>Retomá tu estudio por {PLAN_INFO[plan].precioMes}&nbsp;€</h1>
                 <p className={estilos.frase}>
                   {TEXTOS[plan].map(linea => <span key={linea}>{linea}</span>)}
                 </p>

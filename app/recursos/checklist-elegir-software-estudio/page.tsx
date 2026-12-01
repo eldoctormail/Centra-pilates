@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'article',
     title: 'Checklist: cómo elegir el software de tu estudio',
-    description: 'Las señales de alarma que las reseñas públicas ya han encontrado por ti, antes de que firmes un contrato de un año.',
+    description: 'Las señales de alarma que las reseñas públicas ya han encontrado por vos, antes de que firmes un contrato de un año.',
     url: urlDe('/recursos/checklist-elegir-software-estudio'),
     ...openGraphGuia(GUIA.slug),
   },
@@ -45,9 +45,9 @@ const CRITERIOS: [string, string, string][] = [
   ['Bonos y cuotas', 'Casi todos los estudios venden bonos, cuotas y clases sueltas a la vez.', '¿Caducidad, pausas y planes limitados a un tipo de clase, todo en el mismo sitio?'],
   ['Cobros', 'Lo que se cobra a mano se olvida; lo que falla, se reintenta.', '¿Tarjeta y domiciliación SEPA? ¿Qué pasa con un pago que falla?'],
   ['Facturas', 'En España hacen falta facturas con numeración legal, no solo recibos.', '¿Numeración correlativa? ¿Cómo lo resuelven con Veri*Factu?'],
-  ['App y reserva online', 'La alumna reserva desde el móvil y tu web no debería mandarla a otra página.', '¿App con tu marca? ¿Widget para incrustar en tu web?'],
-  ['Equipo', 'Con varias instructoras, una baja de última hora es el mayor dolor de cabeza.', '¿Ayuda a encontrar sustituta o lo haces tú con llamadas?'],
-  ['Tus datos', 'Es lo que más cuesta recuperar si te vas.', '¿Exportas todo cuando quieras? ¿Te ayudan a traer tus datos actuales?'],
+  ['App y reserva online', 'La alumna reserva desde el celular y tu web no debería mandarla a otra página.', '¿App con tu marca? ¿Widget para incrustar en tu web?'],
+  ['Equipo', 'Con varias instructoras, una baja de última hora es el mayor dolor de cabeza.', '¿Ayuda a encontrar sustituta o lo hacés vos con llamadas?'],
+  ['Tus datos', 'Es lo que más cuesta recuperar si te vas.', '¿Exportás todo cuando quieras? ¿Te ayudan a traer tus datos actuales?'],
   ['Precio y contrato', 'El precio base importa menos que las comisiones, las subidas y la permanencia.', '¿Precio publicado? ¿Permanencia? ¿Comisión sobre tus cobros?'],
   ['Prueba real', 'Una demo grabada no es una prueba con tu horario.', '¿Cuántos días de prueba, con tu estudio y sin tarjeta?'],
 ];
@@ -59,7 +59,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto cuesta un software para un estudio de pilates o yoga?',
-    a: 'Depende del programa y de si publica precio. Mira siempre también las comisiones sobre tus cobros y la permanencia. Centra publica sus planes en la página de precios, sin permanencia: Founding Studio es gratis hasta 150 reservas al mes y cuesta 29 € al mes si pasas de ahí, y Estudio, 79 €, con IVA. La guía de mejor software compara 13 programas con lo que dice la web de cada uno.',
+    a: 'Depende del programa y de si publica precio. Mirá siempre también las comisiones sobre tus cobros y la permanencia. Centra publica sus planes en la página de precios, sin permanencia: Founding Studio es gratis hasta 150 reservas al mes y cuesta 29 € al mes si pasás de ahí, y Estudio, 79 €, con IVA. La guía de mejor software compara 13 programas con lo que dice la web de cada uno.',
   },
   {
     q: '¿Un contrato anual es siempre una mala señal?',
@@ -67,7 +67,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto debería tardar en migrar mis datos actuales?',
-    a: 'Días, no semanas, si el proveedor se implica de verdad. Si la respuesta en la demo es "eso lo haces tú con un CSV" sin más ayuda, cuenta con perder varias tardes — y con errores en el traspaso de bonos o historial.',
+    a: 'Días, no semanas, si el proveedor se implica de verdad. Si la respuesta en la demo es "eso lo hacés vos con un CSV" sin más ayuda, cuenta con perder varias tardes — y con errores en el traspaso de bonos o historial.',
   },
   {
     q: '¿Vale la pena mirar varias fuentes de reseñas o con una basta?',
@@ -87,7 +87,7 @@ export default function ChecklistSoftwarePage() {
       <ArticleShell
         category={GUIA.seccion}
         title="Cómo elegir el software de tu estudio de yoga o pilates: checklist"
-        intro="Cambiar de software una vez ya duele. Cambiarlo dos veces por no haber preguntado lo correcto en la demo, duele el doble. Esto es lo que ya han encontrado miles de reseñas públicas — antes de que tengas que descubrirlo tú."
+        intro="Cambiar de software una vez ya duele. Cambiarlo dos veces por no haber preguntado lo correcto en la demo, duele el doble. Esto es lo que ya han encontrado miles de reseñas públicas — antes de que tengas que descubrirlo vos."
         readTime={`${GUIA.lectura} min de lectura`}
         actualizado={fechaModificada(GUIA)}
         toc={TOC}
@@ -98,7 +98,7 @@ export default function ChecklistSoftwarePage() {
 
         <h2 id="s1">Por qué esta decisión pesa más de lo que parece</h2>
         <p>
-          No es solo el precio mensual. Es la migración si te vas, el bloqueo si el contrato es anual, y la letra pequeña de qué pasa con tus datos y tus cobros si algún día decides cambiar. Un error aquí no se corrige en un mes — se arrastra durante todo el contrato.
+          No es solo el precio mensual. Es la migración si te vas, el bloqueo si el contrato es anual, y la letra pequeña de qué pasa con tus datos y tus cobros si algún día decidís cambiar. Un error acá no se corrige en un mes — se arrastra durante todo el contrato.
         </p>
 
         <h2 id="s2">Lo que dicen miles de reseñas reales, no el argumentario de ventas</h2>
@@ -108,7 +108,7 @@ export default function ChecklistSoftwarePage() {
           . Varias propietarias de estudios de yoga citan concretamente contratos con permanencia de 1.200$ al año y procesos de venta agresivos como su principal queja.
         </p>
         <p>
-          En cuanto a las plataformas, según el mismo análisis: <strong>Mindbody</strong> domina en volumen de reseñas (cerca de 3.000 en Capterra) pero arrastra una nota de relación calidad-precio de solo 3,6/5 en Software Advice, la más baja de la comparativa. <strong>Glofox</strong> y <strong>WellnessLiving</strong> rondan 4,4-4,5/5 tanto en Capterra como en G2. Los usuarios de <strong>Arketa</strong> señalan de forma recurrente bugs y regresiones en funciones del día a día. Puedes consultar las reseñas originales directamente en{' '}
+          En cuanto a las plataformas, según el mismo análisis: <strong>Mindbody</strong> domina en volumen de reseñas (cerca de 3.000 en Capterra) pero arrastra una nota de relación calidad-precio de solo 3,6/5 en Software Advice, la más baja de la comparativa. <strong>Glofox</strong> y <strong>WellnessLiving</strong> rondan 4,4-4,5/5 tanto en Capterra como en G2. Los usuarios de <strong>Arketa</strong> señalan de forma recurrente bugs y regresiones en funciones del día a día. Podés consultar las reseñas originales directamente en{' '}
           <a href="https://www.capterra.com/gym-management-software/" target="_blank" rel="noopener noreferrer nofollow">Capterra</a>
           .
         </p>
@@ -124,12 +124,12 @@ export default function ChecklistSoftwarePage() {
         />
 
         <Callout title="La idea clave">
-          El problema número uno que reportan las propietarias reales no es &quot;le falta una función&quot;. Es el contrato: cuánto tarda en subir el precio, y qué tan difícil es salir. Pregunta eso ANTES de preguntar por funcionalidades — casi todas las plataformas grandes ya las tienen todas.
+          El problema número uno que reportan las propietarias reales no es &quot;le falta una función&quot;. Es el contrato: cuánto tarda en subir el precio, y qué tan difícil es salir. Preguntá eso ANTES de preguntar por funcionalidades — casi todas las plataformas grandes ya las tienen todas.
         </Callout>
 
         <h2 id="criterios">10 criterios para elegir software para un estudio de yoga o pilates</h2>
         <p>
-          Antes de comparar programas, decide qué tiene que resolver el tuyo. Estos son los diez criterios que más pesan en un estudio de yoga o pilates, con la pregunta que conviene hacer en cada caso.
+          Antes de comparar programas, decidí qué tiene que resolver el tuyo. Estos son los diez criterios que más pesan en un estudio de yoga o pilates, con la pregunta que conviene hacer en cada caso.
         </p>
         <div style={{ overflowX: 'auto', border: '1px solid #E7E7E0', borderRadius: 16, background: '#fff', margin: '22px 0' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, minWidth: 560 }}>
@@ -152,7 +152,7 @@ export default function ChecklistSoftwarePage() {
           </table>
         </div>
         <p>
-          Si das clases de reformer, mira con calma <Link href="/soluciones/estudio-de-pilates-reformer">cómo lo resuelve Centra en un estudio de Pilates reformer</Link>; si es yoga, <Link href="/soluciones/estudio-de-yoga">en uno de yoga</Link>. Y para ver las diferencias entre programas con lo que publica cada uno, la guía de <Link href="/recursos/mejor-software-para-estudios-de-pilates">mejor software para estudios de pilates</Link>.
+          Si das clases de reformer, mirá con calma <Link href="/soluciones/estudio-de-pilates-reformer">cómo lo resuelve Centra en un estudio de Pilates reformer</Link>; si es yoga, <Link href="/soluciones/estudio-de-yoga">en uno de yoga</Link>. Y para ver las diferencias entre programas con lo que publica cada uno, la guía de <Link href="/recursos/mejor-software-para-estudios-de-pilates">mejor software para estudios de pilates</Link>.
         </p>
 
         <h2 id="s3">Las preguntas que hay que hacer en la demo</h2>
@@ -175,7 +175,7 @@ export default function ChecklistSoftwarePage() {
             <>Solo ofrecen contrato anual, sin ninguna opción de mes a mes aunque sea más cara.</>,
             <>El precio &quot;no se puede decir&quot; sin hablar antes con ventas — para funciones básicas de gestión, no debería hacer falta.</>,
             <>No hay periodo de prueba real, solo una demo grabada o guiada por comercial.</>,
-            <>La migración de datos &quot;la haces tú&quot; sin ningún acompañamiento ni checklist.</>,
+            <>La migración de datos &quot;la hacés vos&quot; sin ningún acompañamiento ni checklist.</>,
           ]}
         />
 
@@ -185,7 +185,7 @@ export default function ChecklistSoftwarePage() {
           items={[
             <>Lee reseñas de AL MENOS dos fuentes (Capterra + G2) antes de la primera llamada.</>,
             <>Lleva las 6 preguntas de la sección anterior por escrito — no confíes en la memoria durante la demo.</>,
-            <>Pide la cláusula de cancelación por escrito, no un resumen de palabra.</>,
+            <>Pedí la cláusula de cancelación por escrito, no un resumen de palabra.</>,
             <>Pregunta específicamente por el caso que más dolor te da hoy (sustituciones, cobros, lista de espera) y pide que te lo enseñen en vivo.</>,
           ]}
         />
@@ -195,7 +195,7 @@ export default function ChecklistSoftwarePage() {
 
         <CtaBlock
           title="Sin permanencia y con ayuda para traer tus datos"
-          body="Centra no ata con contrato anual ni cobra comisión sobre tus cobros. Y si te vas, tus datos son tuyos — los exportas cuando quieras."
+          body="Centra no ata con contrato anual ni cobra comisión sobre tus cobros. Y si te vas, tus datos son tuyos — los exportás cuando quieras."
         />
 
         <RelatedLinks

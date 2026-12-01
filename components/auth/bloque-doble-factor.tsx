@@ -62,7 +62,7 @@ export function BloqueDobleFactor() {
       for (const f of estado.factores) {
         const { error } = await supabase.auth.mfa.unenroll({ factorId: f.id });
         if (error) {
-          setMsg({ texto: 'Para quitarla tienes que escribir el código en esta sesión.', error: true, pedirCodigo: true });
+          setMsg({ texto: 'Para quitarla tenés que escribir el código en esta sesión.', error: true, pedirCodigo: true });
           return;
         }
       }
@@ -84,7 +84,7 @@ export function BloqueDobleFactor() {
         <ShieldCheck size={15} className="text-muted-foreground" aria-hidden /> Verificación en dos pasos
       </h3>
       <p className="text-[12px] text-muted-foreground mb-4">
-        Además de la contraseña, al entrar te enviamos un código a tu correo; si no puedes abrirlo, vale el de tu app de autenticación. Así nadie entra solo con tu contraseña.
+        Además de la contraseña, al entrar te enviamos un código a tu correo; si no podés abrirlo, vale el de tu app de autenticación. Así nadie entra solo con tu contraseña.
       </p>
 
       {estado.tipo === 'cargando' ? (
@@ -94,7 +94,7 @@ export function BloqueDobleFactor() {
           <p className="text-[13px] font-medium text-success">Activada en tu cuenta.</p>
           {estado.tipo === 'listo' && estado.sinCodigo && (
             <p className="text-[12px] text-muted-foreground">
-              Has entrado con el código del correo o desde un dispositivo de confianza. Para quitar la verificación o cambiar tu email o contraseña, escribe antes el código de tu app.{' '}
+              Entraste con el código del correo o desde un dispositivo de confianza. Para quitar la verificación o cambiar tu email o contraseña, escribí antes el código de tu app.{' '}
               <Link href="/verificar-acceso?codigo=1&volver=/mi-perfil" className="font-semibold text-foreground underline">Escribir el código de la app</Link>
             </p>
           )}

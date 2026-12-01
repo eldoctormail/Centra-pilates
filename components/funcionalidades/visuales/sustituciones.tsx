@@ -14,7 +14,7 @@ import { PanelClaro, PanelOscuro, PasoVertical } from './comunes';
 export function ResumenSustitucion() {
   return (
     <PanelOscuro titulo="Una baja, de principio a fin">
-      <PasoVertical tono="oscuro" indice="1" titulo="Marta avisa desde su móvil">
+      <PasoVertical tono="oscuro" indice="1" titulo="Marta avisa desde su celular">
         Desde la app del estudio o con un enlace firmado. Sin instalar nada.
       </PasoVertical>
       <PasoVertical tono="oscuro" indice="2" titulo="Se calculan las candidatas">
@@ -39,7 +39,7 @@ const ELEGIBILIDAD = [
 const PESOS = [
   { t: 'Ya ha dado este tipo de clase', d: 'Suma. Y si no lo ha dado nunca, resta fuerte: cubrir un reformer con quien solo ha dado mat no es cubrirlo.', signo: 'suma' as const },
   { t: 'Va holgada de horas este mes', d: 'Suma, comparando sus horas con la media de las candidatas elegibles. Reparte la carga en vez de quemar siempre a la misma.', signo: 'suma' as const },
-  { t: 'Hace más de tres semanas que no sustituye', d: 'Suma. Evita que la sustitución caiga siempre sobre quien más dice que sí.', signo: 'suma' as const },
+  { t: 'Hace más de tres semanas que no sustituye', d: 'Suma. Evitá que la sustitución caiga siempre sobre quien más dice que sí.', signo: 'suma' as const },
   { t: 'Suele aceptar cuando se lo piden', d: 'Suma o resta, pero solo con al menos cinco ofertas anteriores. Sin ese historial no cuenta ni a favor ni en contra.', signo: 'suma' as const },
 ];
 
@@ -102,9 +102,9 @@ export function EscaladoEnElTiempo() {
           Y esta vez también por WhatsApp, si tu estudio lo tiene conectado y ella tiene teléfono. Un email a las 23:00 no se lee; un WhatsApp sí.
         </PasoVertical>
         <PasoVertical indice="⏱" titulo="Pasada la segunda, se pasa a la siguiente" color="#62736A">
-          En autónomo, la anterior deja de ser la candidata activa y se avisa a la siguiente. En asistido, te avisa a ti para que decidas.
+          En autónomo, la anterior deja de ser la candidata activa y se avisa a la siguiente. En asistido, te avisa a vos para que decidas.
         </PasoVertical>
-        <PasoVertical indice="!" titulo="Si se agota el top 3, avisa a la propietaria" color="#C2503A" ultimo>
+        <PasoVertical indice="!" titulo="Si se agota el top 3, avisá a la propietaria" color="#C2503A" ultimo>
           Con las opciones sobre la mesa: volver a buscar, reprogramar o cancelar avisando a las alumnas. Nunca te enteras al llegar al estudio.
         </PasoVertical>
       </div>
@@ -119,7 +119,7 @@ export function EscaladoEnElTiempo() {
 const soloConAutonomia = () => `Gratis, Estudio y Cadena; en Founding de pago, +${precio(ADDONS.sustituciones.precioMes)}/mes`;
 
 const MODOS = [
-  { n: 'Manual', nivel: 'Nivel 1', body: 'El sistema te propone a quién avisar. Tú das cada paso.', quien: 'Todos los planes' },
+  { n: 'Manual', nivel: 'Nivel 1', body: 'El sistema te propone a quién avisar. Vos das cada paso.', quien: 'Todos los planes' },
   { n: 'Asistido', nivel: 'Nivel 2 · por defecto', body: 'Te propone la candidata y, con tu visto bueno, la contacta y le insiste. Si acepta, la clase se reasigna sola.', quien: 'Todos los planes' },
   { n: 'Autónomo', nivel: 'Nivel 3', body: 'Cubre la baja solo y te lo cuenta después.', get quien() { return soloConAutonomia(); } },
   { n: 'Vacaciones', nivel: 'Nivel 3+', body: 'Opera de principio a fin sin molestarte, mientras estás fuera.', get quien() { return soloConAutonomia(); } },
@@ -128,7 +128,7 @@ const MODOS = [
 export function NivelesDeAutonomia() {
   return (
     <PanelClaro
-      titulo="Cuánto le dejas decidir — cuatro niveles"
+      titulo="Cuánto le dejás decidir — cuatro niveles"
       nota="El nivel es del estudio y se cambia cuando quieras. Si un estudio baja de plan con el modo autónomo puesto, el motor cae a asistido en vez de seguir operando una función que ya no está contratada."
     >
       <div className="sust-modos" style={{ display: 'grid', gap: 12 }}>

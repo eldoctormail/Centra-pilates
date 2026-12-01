@@ -15,7 +15,7 @@ const ficheros = (dir: string): string[] => readdirSync(dir).flatMap(n => {
 
 test('las curvas del sistema no se vuelven a escribir a mano: se usa su variable', () => {
   const curvas = [...SISTEMA.matchAll(/--pn-ease[a-z-]*: (cubic-bezier\([^)]*\));/g)].map(m => m[1].replace(/\s/g, ''));
-  assert.ok(curvas.length >= 6, 'el fichero del sistema ya no declara las curvas');
+  assert.ok(curvas.length >= 6, 'el archivo del sistema ya no declara las curvas');
   const fuera: string[] = [];
   // El panel: sus reglas y sus componentes (sin los comentarios, que pueden citar el valor medido). La web, el acceso y
   // el widget incrustado no cargan necesariamente este fichero y quedan fuera.

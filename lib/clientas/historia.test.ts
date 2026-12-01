@@ -60,15 +60,15 @@ test('un correo del equipo es un contacto; uno automático, un aviso; uno que no
   assert.equal(h[2].detalle, 'No le llegó: buzón lleno');
 });
 
-test('las notas solo si se pueden ver; los contactos apuntados con canal y resultado', () => {
+test('las notas solo si se pueden ver; los contactos anotados con canal y resultado', () => {
   const datos = {
     ...vacio,
     notas: [{ id: 'n1', texto: 'Prefiere mañanas', tipo: 'NOTA' as const, creadoEn: '2026-09-01T10:00:00Z', autor: 'Ana' }],
-    contactos: [{ id: 'k1', canal: 'LLAMADA' as const, resultado: 'VA_A_VOLVER' as const, nota: 'Vuelve el lunes', creadoEn: '2026-10-01T09:00:00Z', autor: 'Ana' }],
+    contactos: [{ id: 'k1', canal: 'LLAMADA' as const, resultado: 'VA_A_VOLVER' as const, nota: 'Volvé el lunes', creadoEn: '2026-10-01T09:00:00Z', autor: 'Ana' }],
   };
   const h = historiaDeClienta(datos, ver);
   assert.equal(h[0].titulo, 'La llamó · va a volver');
-  assert.equal(h[0].detalle, '«Vuelve el lunes»');
+  assert.equal(h[0].detalle, '«Volvé el lunes»');
   assert.equal(h[0].quien, 'Ana');
   assert.equal(historiaDeClienta(datos, { ...ver, verNotas: false }).some(e => e.tipo === 'NOTA'), false);
 });

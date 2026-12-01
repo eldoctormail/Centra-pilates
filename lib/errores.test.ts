@@ -25,9 +25,9 @@ const TECNICOS = [
 ];
 
 const PARA_PERSONAS = [
-  'No se ha podido guardar el ajuste de avisos. Vuelve a intentarlo.',
-  'Sube un archivo .csv. Si tienes Excel, expórtalo como CSV primero.',
-  'No se puede: esta instructora ya tiene otra clase en ese horario. Elige otra candidata.',
+  'No se ha podido guardar el ajuste de avisos. Volvé a intentarlo.',
+  'Subí un archivo .csv. Si tenés Excel, exportalo como CSV primero.',
+  'No se puede: esta instructora ya tiene otra clase en ese horario. Elegí otra candidata.',
   'La domiciliación por SEPA todavía no está disponible en este estudio.',
   'Se han importado 40 clientes y el proceso se ha detenido ahí.',
 ];
@@ -56,12 +56,12 @@ test('mensajeSeguro sustituye lo técnico y respeta lo bueno', () => {
     'No se ha podido guardar.',
   );
   assert.equal(
-    mensajeSeguro('Revisa que el email no esté repetido.', 'No se ha podido guardar.'),
-    'Revisa que el email no esté repetido.',
+    mensajeSeguro('Revisá que el email no esté repetido.', 'No se ha podido guardar.'),
+    'Revisá que el email no esté repetido.',
   );
   assert.equal(mensajeSeguro(undefined, 'Respaldo'), 'Respaldo');
   // Recorta los espacios sobrantes del mensaje bueno.
-  assert.equal(mensajeSeguro('  Vale.  ', 'Respaldo'), 'Vale.');
+  assert.equal(mensajeSeguro('  Dale.  ', 'Respaldo'), 'Dale.');
 });
 
 test('mensajeHttp no devuelve nunca un código suelto', () => {
@@ -78,8 +78,8 @@ test('un 4xx con una frase para una persona NO se sustituye por el texto genéri
   // ese motivo acababa en pantalla como «no se ha podido guardar». La socia se
   // quedaba sin saber que lo único que le faltaba era un bono.
   assert.equal(
-    mensajeDeFalloAlGuardar({ error: 'Necesitas un plan o bono activo para reservar', status: 400 }),
-    'Necesitas un plan o bono activo para reservar',
+    mensajeDeFalloAlGuardar({ error: 'Necesitás un plan o bono activo para reservar', status: 400 }),
+    'Necesitás un plan o bono activo para reservar',
   );
   assert.equal(
     mensajeDeFalloAlGuardar({ error: 'Tu bono no incluye este tipo de clase', status: 400 }),
@@ -142,9 +142,9 @@ test('un 42501 con el hint de Postgres nombrando "anon" se trata como sesión ca
   assert.match(r, /sesión había caducado/i);
 });
 
-test('⚠️ un 42501 SIN "anon" en el hint sigue siendo "no tienes permiso", no sesión caducada', () => {
+test('⚠️ un 42501 SIN "anon" en el hint sigue siendo "no tenés permiso", no sesión caducada', () => {
   const r = mensajeDeFalloAlGuardar({ code: '42501', message: 'permission denied for table socios' });
-  assert.match(r, /no tienes permiso/i);
+  assert.match(r, /no tenés permiso/i);
 });
 
 // Las tres reglas de dinero de un tipo de clase las fija solo la propietaria
@@ -157,7 +157,7 @@ test('el trigger de las reglas de dinero de un tipo de clase dice quién decide,
     message: 'tipos_clase_dinero_solo_propietaria: la penalización, la ventana de cancelación y exigir plan los cambia la propietaria',
   });
   assert.equal(r, 'Esa regla la cambia la propietaria del estudio.');
-  assert.doesNotMatch(r, /vuelve a entrar/i);
+  assert.doesNotMatch(r, /volvé a entrar/i);
 });
 
 // COBRADO lo escribe el servidor (trigger `recibos_cobrado_solo_servidor`). Un 42501 a secas sale como
@@ -170,11 +170,11 @@ test('el trigger de recibos cobrados dice que recargue, no «vuelve a entrar»',
     'recibos_cobrado_solo_servidor: un recibo ya cobrado no cambia su importe, su método ni su fecha de cobro desde el navegador',
   ]) {
     const r = mensajeDeFalloAlGuardar({ code: '42501', message });
-    assert.match(r, /Recarga la página/);
-    assert.doesNotMatch(r, /vuelve a entrar/i);
+    assert.match(r, /Recargá la página/);
+    assert.doesNotMatch(r, /volvé a entrar/i);
   }
   // Y un 42501 que NO es suyo sigue siendo el genérico.
-  assert.match(mensajeDeFalloAlGuardar({ code: '42501', message: 'new row violates row-level security policy for table "recibos"' }), /no tienes permiso/i);
+  assert.match(mensajeDeFalloAlGuardar({ code: '42501', message: 'new row violates row-level security policy for table "recibos"' }), /no tenés permiso/i);
 });
 
 // El navegador solo escribe ciertas columnas de `recibos` (GRANT por columnas). Una pestaña con la versión
@@ -184,11 +184,11 @@ test('una pestaña de una versión anterior que escribe recibos dice que recargu
   for (const message of ['permission denied for table recibos', 'permission denied for column "importe" of relation "recibos"']) {
     const r = mensajeDeFalloAlGuardar({ code: '42501', message });
     assert.match(r, /versión anterior/);
-    assert.match(r, /Recarga la página/);
-    assert.doesNotMatch(r, /vuelve a entrar/i);
+    assert.match(r, /Recargá la página/);
+    assert.doesNotMatch(r, /volvé a entrar/i);
   }
   // Otras tablas siguen con el genérico.
-  assert.match(mensajeDeFalloAlGuardar({ code: '42501', message: 'permission denied for table socios' }), /no tienes permiso/i);
+  assert.match(mensajeDeFalloAlGuardar({ code: '42501', message: 'permission denied for table socios' }), /no tenés permiso/i);
 });
 
 test('un tipo de clase archivado dice qué hacer, no «revisa los datos»', () => {
@@ -196,7 +196,7 @@ test('un tipo de clase archivado dice qué hacer, no «revisa los datos»', () =
   // clase futura de un tipo archivado: otra pestaña lo archivó, o una serie.
   const m = mensajeDeFalloAlGuardar({ code: 'P0001', message: 'TIPO_ARCHIVADO' });
   assert.match(m, /está archivado/);
-  assert.match(m, /Elige otro, o recupéralo/);
+  assert.match(m, /Elegí otro, o recuperalo/);
 });
 
 test('congelar con la política apagada dice de quién es la decisión y dónde se cambia', () => {

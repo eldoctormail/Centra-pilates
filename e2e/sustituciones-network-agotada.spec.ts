@@ -125,13 +125,13 @@ test.describe.skip('Sustitución agotada → propuestas de Centra Network', () =
     await expect(page.getByRole('button', { name: 'Pedir que la cubra' })).toHaveCount(1);
   });
 
-  test('409 (ya había una solicitud) dice «Ya le has pedido contacto», no «Solicitud enviada»', async ({ page }) => {
-    const posts = await mockBackend(page, { status: 409, body: { error: 'Ya tienes una solicitud pendiente con esta profesional.' } });
+  test('409 (ya había una solicitud) dice «Ya le pediste contacto», no «Solicitud enviada»', async ({ page }) => {
+    const posts = await mockBackend(page, { status: 409, body: { error: 'Ya tenés una solicitud pendiente con esta profesional.' } });
     await seedSesionDeDuena(page);
     await abrirSustituciones(page);
 
     await page.getByRole('button', { name: 'Pedir que la cubra' }).first().click();
-    await expect(page.getByText('Ya le has pedido contacto')).toBeVisible();
+    await expect(page.getByText('Ya le pediste contacto')).toBeVisible();
     expect(posts.length).toBeGreaterThan(0);
     await expect(page.getByText('Solicitud enviada')).toHaveCount(0);
   });

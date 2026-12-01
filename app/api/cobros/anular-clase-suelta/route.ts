@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     admin.from('facturas').select('id').eq('recibo_id', reciboId).eq('studio_id', studioId).limit(1),
   ]);
   if (errRecibo || errReserva || errSuelta || errFacturas) {
-    return NextResponse.json({ error: 'No se ha podido comprobar la clase suelta. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido comprobar la clase suelta. Intentalo otra vez.' }, { status: 500 });
   }
   if (!recibo) return NextResponse.json({ error: 'Clase suelta no encontrada' }, { status: 404 });
   const socioId = recibo.socio_id as string;
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
     ? await admin.from('sesiones').select('inicio, tipo_clase_id, cancelada')
       .eq('id', reserva.sesion_id as string).eq('studio_id', studioId).maybeSingle()
     : { data: null, error: null };
-  if (errSes) return NextResponse.json({ error: 'No se ha podido comprobar la clase. Inténtalo otra vez.' }, { status: 500 });
+  if (errSes) return NextResponse.json({ error: 'No se ha podido comprobar la clase. Intentalo otra vez.' }, { status: 500 });
 
   // Su tope semanal se cuenta con TODAS sus reservas vivas de esa semana de Madrid
   // (como `calcular_excede_limite_semanal`): las sesiones de esa semana, con un día de
@@ -96,14 +96,14 @@ export async function POST(req: NextRequest) {
     admin.from('planes_tarifa').select('*').eq('studio_id', studioId),
   ]);
   if (errSemana || errSuyas || errSus || errPlanes) {
-    return NextResponse.json({ error: 'No se ha podido comprobar su cuota. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido comprobar su cuota. Intentalo otra vez.' }, { status: 500 });
   }
   // Con sus tipos de clase (`plan_tipos_clase`): sin ellos, una cuota solo de Mat parecería cubrir Reformer.
   let planes;
   try {
     planes = await hidratarTiposDePlanes(admin as never, studioId, (planRows ?? []).map(mapPlanTarifa), { estricto: true });
   } catch {
-    return NextResponse.json({ error: 'No se ha podido comprobar su cuota. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido comprobar su cuota. Intentalo otra vez.' }, { status: 500 });
   }
   const sesionDe = new Map((sesionesSemana ?? []).map(x => [x.id as string, x]));
   const paraTope = suyasSemana.flatMap(r => {
@@ -131,10 +131,10 @@ export async function POST(req: NextRequest) {
     studioId, reciboId, suscripcionId: v.suscripcionId, reservaId: v.reservaId, ahoraISO: new Date().toISOString(),
   });
   if (r === 'no-pendiente') {
-    return NextResponse.json({ error: 'Esa clase suelta ya no está pendiente: alguien la ha cobrado o ha empezado a cobrarla. Revísala en Cobros.', motivo: 'NO_PENDIENTE' }, { status: 409 });
+    return NextResponse.json({ error: 'Esa clase suelta ya no está pendiente: alguien la ha cobrado o ha empezado a cobrarla. Revisala en Cobros.', motivo: 'NO_PENDIENTE' }, { status: 409 });
   }
   if (r === 'fallo') {
-    return NextResponse.json({ error: 'No se ha podido anular la clase suelta. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido anular la clase suelta. Intentalo otra vez.' }, { status: 500 });
   }
 
   if (!v.terminar) await registrarAuditoriaServidor(admin, {
@@ -144,5 +144,5 @@ export async function POST(req: NextRequest) {
   });
   return NextResponse.json(r === 'anulada'
     ? { ok: true }
-    : { ok: true, aviso: 'Recibo anulado y no se le cobra, pero no se ha podido terminar de quitar la clase suelta. Vuelve a pulsar «Anular la clase suelta» para terminarlo.' });
+    : { ok: true, aviso: 'Recibo anulado y no se le cobra, pero no se ha podido terminar de quitar la clase suelta. Volvé a tocar «Anular la clase suelta» para terminarlo.' });
 }

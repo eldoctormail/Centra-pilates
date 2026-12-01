@@ -19,7 +19,7 @@ export default function Contenido() {
       </p>
       <p>
         Cuando algo falla, aparece el motivo tal cual lo devuelve quien lo tenía que entregar: correo rebotado,
-        dirección que no existe, móvil sin avisos activados. Con eso ya sabes si el problema es tuyo, suyo o de nadie.
+        dirección que no existe, móvil sin avisos activados. Con eso ya sabés si el problema es tuyo, suyo o de nadie.
       </p>
       <p>
         Y hay un botón de <strong>Reintentar</strong>. Si vuelve a fallar te lo dice, en vez de quedarse callado —
@@ -27,7 +27,7 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Si un aviso concreto no llega nunca y aquí figura como enviado, el problema está del otro lado: mira{' '}
+        Si un aviso concreto no llega nunca y acá figura como enviado, el problema está del otro lado: mirá{' '}
         <Link href="/ayuda/problemas/no-llega-un-email" style={{ color: 'inherit', textDecoration: 'underline' }}>No llega un email</Link> o{' '}
         <Link href="/ayuda/problemas/no-llega-un-whatsapp" style={{ color: 'inherit', textDecoration: 'underline' }}>No llega un WhatsApp</Link>.
       </AyudaResultado>

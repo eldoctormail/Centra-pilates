@@ -71,19 +71,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function errorDeCampo(campo: CampoRegistro, d: DatosRegistro): string {
   if (campo === 'nombre') {
     const n = d.nombre.trim();
-    if (n.length < 2) return 'Escribe el nombre de tu estudio: al menos 2 letras.';
+    if (n.length < 2) return 'Escribí el nombre de tu estudio: al menos 2 letras.';
     if (n.length > MAX_NOMBRE) return `El nombre es demasiado largo (máximo ${MAX_NOMBRE} caracteres).`;
     return '';
   }
   if (campo === 'email') {
     const e = d.email.trim();
-    if (!e) return 'Escribe tu email: ahí te llega el código.';
-    if (!EMAIL_RE.test(e)) return 'A este email le falta algo. Revisa la @ y el final, como en nombre@example.com.';
+    if (!e) return 'Escribí tu email: ahí te llega el código.';
+    if (!EMAIL_RE.test(e)) return 'A este email le falta algo. Revisá la @ y el final, como en nombre@example.com.';
     if (e.length > MAX_EMAIL) return 'Ese email es demasiado largo.';
     return '';
   }
-  if (d.contrasena.length < MIN_CONTRASENA) return `Usa ${MIN_CONTRASENA} caracteres o más.`;
-  if (contrasenaFacil(d.contrasena, d.nombre)) return 'Es fácil de adivinar. Prueba con una frase corta que recuerdes.';
+  if (d.contrasena.length < MIN_CONTRASENA) return `Usá ${MIN_CONTRASENA} caracteres o más.`;
+  if (contrasenaFacil(d.contrasena, d.nombre)) return 'Es fácil de adivinar. Probá con una frase corta que recuerdes.';
   return '';
 }
 
@@ -196,14 +196,14 @@ export function sugerirEmail(email: string): string | null {
 export function mensajeDeErrorAlta(texto: string): string {
   const t = texto.trim();
   if (!t || /^[{[]/.test(t)) {
-    return 'No hemos podido crear tu cuenta ahora mismo. Inténtalo otra vez en unos minutos; si sigue, escríbenos por WhatsApp.';
+    return 'No hemos podido crear tu cuenta ahora mismo. Intentalo otra vez en unos minutos; si sigue, escribinos por WhatsApp.';
   }
   // Sin red el navegador dice «Failed to fetch» / «Load failed» / «NetworkError…»: en inglés y sin salida.
   if (/failed to fetch|load failed|network ?error|network request failed|fetch failed/i.test(t)) {
-    return 'No hemos podido conectar. Revisa tu conexión e inténtalo otra vez.';
+    return 'No hemos podido conectar. Revisá tu conexión e intentalo otra vez.';
   }
   if (/confirmation (e-?mail|mail)|sending .*e-?mail|smtp/i.test(t)) {
-    return 'No hemos podido mandarte el código. Inténtalo otra vez en unos minutos; si sigue, escríbenos por WhatsApp.';
+    return 'No hemos podido mandarte el código. Intentalo otra vez en unos minutos; si sigue, escribinos por WhatsApp.';
   }
   return t;
 }

@@ -154,7 +154,7 @@ export default function PerfilPage() {
             <CajaQr qr={qrAcceso.qr} estado={qrAcceso.estado} tamano={56} />
             <div className="trunc">
               <p className="t-card-title trunc" style={{ color: 'var(--on-dark)' }}>QR de acceso</p>
-              <p className="t-meta" style={{ marginTop: 1, color: 'var(--accent-deep-muted)' }}>Muéstralo al llegar al estudio</p>
+              <p className="t-meta" style={{ marginTop: 1, color: 'var(--accent-deep-muted)' }}>Mostralo al llegar al estudio</p>
             </div>
             <span aria-hidden className="push" style={{ display: 'flex', color: 'var(--accent-deep-muted)' }}>
               <Icono nombre="chevron-derecha" tamano={18} />

@@ -113,7 +113,7 @@ export async function enviarRecordatoriosAltas(admin: SupabaseClient, ahoraMs = 
         .eq('auth_user_id', alta.authUserId);
       // El correo YA salió: la fila se queda reclamada, así que no se repite
       // aunque esta escritura falle. Solo se pierde la fecha exacta en /interno.
-      if (errApunte) Sentry.captureMessage('[altas-sin-terminar] enviado pero sin apuntar', { level: 'warning' });
+      if (errApunte) Sentry.captureMessage('[altas-sin-terminar] enviado pero sin anotar', { level: 'warning' });
       resumen.enviados += 1;
       continue;
     }

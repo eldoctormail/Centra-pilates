@@ -149,25 +149,25 @@ export function InteresadasYPruebas({
           tono="magenta"
           Icono={UserPlus}
           titulo="Que no se te escape ninguna interesada"
-          texto="Aquí aparece quien está a punto de entrar, con su siguiente paso, hasta que la das de alta."
+          texto="Acá aparece quien está a punto de entrar, con su siguiente paso, hasta que la das de alta."
           ejemplos={[
-            { accion: 'Preguntó desde tu web', cuando: 'y te sale aquí sola' },
+            { accion: 'Preguntó desde tu web', cuando: 'y te sale acá sola' },
             { accion: 'Reservó su clase de prueba', cuando: 'o ya vino, con su siguiente paso' },
-            { accion: 'Te escribió por Instagram o te llamó', cuando: 'y la apuntas tú para no perderle la pista' },
+            { accion: 'Te escribió por Instagram o te llamó', cuando: 'y la anotás vos para no perderle la pista' },
           ]}
-          accion={puedeGestionar ? { label: 'Apuntar mi primera interesada', onClick: () => setApuntando(true), Icono: Plus } : undefined}
+          accion={puedeGestionar ? { label: 'Anotar mi primera interesada', onClick: () => setApuntando(true), Icono: Plus } : undefined}
         />
       )}
       {nada && !panelNuevo && (
         <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-8 text-center">
           <p className="text-[14px] font-semibold text-foreground">Nadie está entrando ahora mismo</p>
           <p className="mt-1 text-[13px] text-muted-foreground text-pretty">
-            Cuando alguien pregunte desde tu web, reserve su clase de prueba o venga a ella, aparece aquí con su siguiente paso.
-            {puedeGestionar && ' Si alguien te pregunta por teléfono o por Instagram, apúntala para no perderle la pista.'}
+            Cuando alguien pregunte desde tu web, reserve su clase de prueba o venga a ella, aparece acá con su siguiente paso.
+            {puedeGestionar && ' Si alguien te pregunta por teléfono o por Instagram, anotala para no perderle la pista.'}
           </p>
           {puedeGestionar && (
             <button type="button" onClick={() => setApuntando(true)} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-[13px] font-semibold text-primary-foreground hover:brightness-95">
-              <Plus size={15} aria-hidden /> Apuntar interesada
+              <Plus size={15} aria-hidden /> Anotar interesada
             </button>
           )}
         </div>
@@ -177,10 +177,10 @@ export function InteresadasYPruebas({
         <Bloque
           titulo="Preguntaron"
           cuantas={consultas.length + interesadas.length}
-          nota="Las que preguntaron (por tu web o apuntadas a mano) no tienen ficha ni cuentan como clientes activos de tu plan. No reciben nada automático hasta que las das de alta."
+          nota="Las que preguntaron (por tu web o anotadas a mano) no tienen ficha ni cuentan como clientes activos de tu plan. No reciben nada automático hasta que las das de alta."
           accion={puedeGestionar ? (
             <button type="button" onClick={() => setApuntando(true)} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 text-[13px] font-semibold text-foreground hover:bg-muted">
-              <Plus size={14} aria-hidden /> Apuntar interesada
+              <Plus size={14} aria-hidden /> Anotar interesada
             </button>
           ) : undefined}
         >
@@ -265,7 +265,7 @@ export function InteresadasYPruebas({
       )}
 
       {vinieron.length > 0 && (
-        <Bloque titulo="Vinieron a la prueba y no han comprado" cuantas={vinieron.length} nota="El mejor momento es la primera semana. Salen solas de aquí en cuanto compran.">
+        <Bloque titulo="Vinieron a la prueba y no han comprado" cuantas={vinieron.length} nota="El mejor momento es la primera semana. Salen solas de acá en cuanto compran.">
           {vinieron.map(s => {
             const desde = estados.get(s.id)?.desde;
             const wa = enlaceWhatsApp(s.telefono, `¡Hola ${s.nombre}! ¿Qué tal te fue la clase de prueba en ${studio?.nombre ?? 'el estudio'}?`);
@@ -297,7 +297,7 @@ export function InteresadasYPruebas({
         open={confirmarBorrar !== null}
         onOpenChange={(o) => { if (!o) setConfirmarBorrar(null); }}
         titulo="Borrar esta consulta"
-        descripcion="Se borra para siempre lo que escribió. Si quieres conservarla, márcala como atendida."
+        descripcion="Se borra para siempre lo que escribió. Si querés conservarla, marcala como atendida."
         textoConfirmar={ocupada ? 'Borrando…' : 'Borrar'}
         destructivo
         onConfirm={() => { if (confirmarBorrar) void borrar(confirmarBorrar); }}
@@ -406,7 +406,7 @@ function DialogoApuntarInteresada({ onCerrar, onHecho, onVerFicha }: {
         <div className="flex items-start gap-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground"><UserPlus size={20} aria-hidden /></span>
           <div className="min-w-0">
-            <DialogTitle className="text-base font-semibold text-foreground">Apuntar a alguien que preguntó</DialogTitle>
+            <DialogTitle className="text-base font-semibold text-foreground">Anotar a alguien que preguntó</DialogTitle>
             <DialogDescription className="mt-0.5 text-[13px] text-muted-foreground text-pretty">{BASE_LEGAL_CONSULTA_MANUAL}</DialogDescription>
           </div>
         </div>
@@ -456,7 +456,7 @@ function DialogoApuntarInteresada({ onCerrar, onHecho, onVerFicha }: {
             rows={3}
             value={mensaje}
             onChange={e => setMensaje(e.target.value.slice(0, LIMITES_CONSULTA.mensaje))}
-            placeholder="Ej.: Quiere empezar en octubre, por las tardes. Pregunta por el bono de 10."
+            placeholder="Ej.: Quiere empezar en octubre, por las tardes. Preguntá por el bono de 10."
             className="w-full resize-none rounded-xl border border-input bg-card px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [@media(pointer:fine)]:text-[13.5px]"
           />
         </label>
@@ -478,7 +478,7 @@ function DialogoApuntarInteresada({ onCerrar, onHecho, onVerFicha }: {
             Cancelar
           </button>
           <button type="button" onClick={() => void guardar()} disabled={!completo || enviando} className="min-h-10 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:brightness-95 disabled:opacity-50">
-            {enviando ? 'Apuntando…' : 'Apuntarla'}
+            {enviando ? 'Anotando…' : 'Anotarla'}
           </button>
         </div>
       </DialogContent>

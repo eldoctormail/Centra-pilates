@@ -23,15 +23,15 @@ export default function AvisosInstructoraPage() {
 
   return (
     <StudentShell modo="instructora">
-      <PageHeader titulo="Avisos en el móvil" back />
+      <PageHeader titulo="Avisos en el celular" back />
       <div className="px" style={{ marginTop: 14, maxWidth: 520 }}>
         {estado === 'loading' && <ListSkeleton n={3} h={120} />}
         {estado === 'error' && <ErrorState onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Necesitas conexión para cambiar tus avisos." />}
+        {estado === 'offline' && <OfflineState cuerpo="Necesitás conexión para cambiar tus avisos." />}
         {estado === 'ready' && data && (
           <>
             <p className="t-meta" style={{ margin: '0 0 14px', lineHeight: 1.5 }}>
-              Elige qué te avisamos al móvil. Lo que apagues seguirá apareciendo en tus avisos dentro de la app.
+              Elegí qué te avisamos al celular. Lo que apagues seguirá apareciendo en tus avisos dentro de la app.
             </p>
             <PushPorTipo rol="INSTRUCTOR" studioId={estudio.id} inicial={data} online={online} />
           </>

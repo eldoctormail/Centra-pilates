@@ -264,7 +264,7 @@ function EditorTarjeta({ banner, hoy, onVolver, onAvisar }: {
         </div>
       </Bloque>
 
-      <Bloque titulo="Título" ayuda="Se lee encima de la foto, con un botón «Ver más» si la tarjeta lleva a alguna parte. Déjalo vacío si tu foto ya lleva el texto.">
+      <Bloque titulo="Título" ayuda="Se lee encima de la foto, con un botón «Ver más» si la tarjeta lleva a alguna parte. Dejalo vacío si tu foto ya lleva el texto.">
         <div className="flex items-center gap-2">
           <input
             className={inputCls} value={campos.titulo} maxLength={40} aria-label="Título"
@@ -276,7 +276,7 @@ function EditorTarjeta({ banner, hoy, onVolver, onAvisar }: {
         </div>
       </Bloque>
 
-      <Bloque titulo={<>Texto corto <span className="font-normal text-muted-foreground">(si quieres)</span></>} ayuda="Dos líneas como mucho en la app.">
+      <Bloque titulo={<>Texto corto <span className="font-normal text-muted-foreground">(si querés)</span></>} ayuda="Dos líneas como mucho en la app.">
         <div className="flex items-center gap-2">
           <input
             className={inputCls} value={campos.texto} maxLength={70} aria-label="Texto corto"
@@ -307,7 +307,7 @@ function EditorTarjeta({ banner, hoy, onVolver, onAvisar }: {
         )}
         {campos.modo === 'app' && campos.pantalla === '/logros' && sinMotivacion && (
           <p className="text-[12.5px] text-foreground">
-            Aún no tienes logros, retos ni recompensas: en su app esa pantalla diría «Tu estudio aún no ha configurado esto».{' '}
+            Aún no tenés logros, retos ni recompensas: en su app esa pantalla diría «Tu estudio aún no ha configurado esto».{' '}
             <Link href="/configuracion?tab=motivacion#logros" className="font-medium underline underline-offset-2">Crearlos</Link>
           </p>
         )}
@@ -325,7 +325,7 @@ function EditorTarjeta({ banner, hoy, onVolver, onAvisar }: {
             />
             <p className={cn('text-[12.5px]', campos.web && !webValida(campos.web) ? 'text-destructive' : 'text-muted-foreground')}>
               {campos.web && !webValida(campos.web)
-                ? 'Escríbela entera, empezando por https://. Hasta entonces no se guarda.'
+                ? 'Escribila entera, empezando por https://. Hasta entonces no se guarda.'
                 : webValida(campos.web) ? 'Se abre en una pestaña nueva.' : 'Hasta que la escribas, no lleva a ningún sitio.'}
             </p>
           </>
@@ -362,8 +362,8 @@ function EditorTarjeta({ banner, hoy, onVolver, onAvisar }: {
           <p className="text-[14px] font-semibold text-foreground">Que la vean en su app</p>
           <p id={idPublicar} className="text-[12.5px] text-muted-foreground">
             {!conFoto
-              ? banner.activo ? 'Está encendida, pero sin foto no sale. Ponle una o apágala.' : 'Ponle una foto para poder publicarla: sin foto no sale.'
-              : 'Si la apagas, se queda guardada y solo la ves tú.'}
+              ? banner.activo ? 'Está encendida, pero sin foto no sale. Ponele una o apagala.' : 'Ponele una foto para poder publicarla: sin foto no sale.'
+              : 'Si la apagás, se queda guardada y solo la ves vos.'}
           </p>
         </div>
         <Toggle
@@ -392,7 +392,7 @@ function EditorTarjeta({ banner, hoy, onVolver, onAvisar }: {
         open={borrar}
         onOpenChange={setBorrar}
         titulo="¿Eliminar esta tarjeta?"
-        descripcion="Se quita de la app de tus clientes. No se puede deshacer. Si solo quieres quitarla un tiempo, apaga «Que la vean en su app»."
+        descripcion="Se quita de la app de tus clientes. No se puede deshacer. Si solo querés quitarla un tiempo, apagá «Que la vean en su app»."
         textoConfirmar="Eliminar"
         destructivo
         onConfirm={() => void eliminar()}
@@ -488,7 +488,7 @@ function VacioTarjetas({ creando, onNueva }: { creando: boolean; onNueva: () => 
       </span>
       <h3 className="text-[24px] font-semibold tracking-tight text-foreground">Pon tarjetas en el inicio de su app</h3>
       <p className="max-w-[52ch] text-[14.5px] text-muted-foreground">
-        Una foto con un título, debajo de su próxima clase. Sirven para anunciar un taller, un bono o tu Instagram. Si no pones ninguna, esa parte no sale en su app.
+        Una foto con un título, debajo de su próxima clase. Sirven para anunciar un taller, un bono o tu Instagram. Si no ponés ninguna, esa parte no sale en su app.
       </p>
       <div className="rounded-2xl border border-border bg-card p-4">
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Ejemplos</p>
@@ -496,7 +496,7 @@ function VacioTarjetas({ creando, onNueva }: { creando: boolean; onNueva: () => 
           {[
             ['Taller de suelo pélvico el sábado', 'y, al tocarla, a reservar.'],
             ['Bono de 10 clases con un 10 % menos', 'y, al tocarla, a comprarlo.'],
-            ['Síguenos en Instagram', 'y, al tocarla, a tu perfil.'],
+            ['Seguinos en Instagram', 'y, al tocarla, a tu perfil.'],
           ].map(([b, r]) => (
             <li key={b} className="flex items-start gap-2">
               <Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden /><span><b className="font-semibold">{b}</b> {r}</span>
@@ -546,12 +546,12 @@ function EditorMensaje({ guardado, borrador, onBorrador, estado, onGuardar, onQu
           onChange={e => onBorrador(e.target.value)}
         />
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[12.5px] text-muted-foreground">Mejor corto: en el móvil se lee entero, y uno largo empuja hacia abajo todo su inicio.</span>
+          <span className="text-[12.5px] text-muted-foreground">Mejor corto: en el celular se lee entero, y uno largo empuja hacia abajo todo su inicio.</span>
           <Contador n={borrador.length} max={MAX_MENSAJE} />
         </div>
         {pasado && cambiado && (
           <p role="status" className="text-[12.5px] font-medium text-foreground">
-            Lo tienes aquí: revísalo y guárdalo para que salga en su app.{' '}
+            Lo tenés acá: revisalo y guardalo para que salga en su app.{' '}
             <button type="button" onClick={onDeshacerPaso} className="font-medium underline underline-offset-2 hover:no-underline">Deshacer</button>
           </p>
         )}
@@ -587,7 +587,7 @@ function EditorMensaje({ guardado, borrador, onBorrador, estado, onGuardar, onQu
         <section className="space-y-3 rounded-2xl border border-border bg-muted/40 p-4" aria-labelledby="avisos-de-antes">
           <h4 id="avisos-de-antes" className="text-[14px] font-semibold text-foreground">Avisos que escribiste antes</h4>
           <p className="text-[12.5px] text-muted-foreground">
-            Tus clientes no los ven: su app ya no tiene ese apartado. Si quieres que uno les llegue, pásalo a mensaje destacado. No se borra ninguno.
+            Tus clientes no los ven: su app ya no tiene ese apartado. Si querés que uno les llegue, pasalo a mensaje destacado. No se borra ninguno.
           </p>
           <ul className="space-y-2">
             {avisos.map(a => (

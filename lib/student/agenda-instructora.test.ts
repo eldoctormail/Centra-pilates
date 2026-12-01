@@ -100,7 +100,7 @@ test('una baja resuelta con la revisión del estudio reciente se sigue viendo, p
   const ahora = Date.parse('2026-09-14T12:00:00Z');
   const base = { sesionId: 's', sustituta: null, estado: 'resuelta' as const };
   const bajas = [
-    { ...base, sustitucionId: 'reciente', revision: { estado: 'LO_HABLAMOS' as const, nota: 'Llámame', revisadaEn: '2026-09-13T12:00:00Z' } },
+    { ...base, sustitucionId: 'reciente', revision: { estado: 'LO_HABLAMOS' as const, nota: 'Llamame', revisadaEn: '2026-09-13T12:00:00Z' } },
     { ...base, sustitucionId: 'vieja', revision: { estado: 'EN_ORDEN' as const, nota: null, revisadaEn: '2026-09-01T12:00:00Z' } },
     { ...base, sustitucionId: 'pendiente', revision: { estado: 'PENDIENTE' as const, nota: null, revisadaEn: null } },
   ];

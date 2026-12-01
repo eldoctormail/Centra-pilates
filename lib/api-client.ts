@@ -100,8 +100,8 @@ export async function guardarThemeBorrador(parche: ThemeDraft): Promise<ThemeCon
   });
   if (!res.ok) {
     if (res.status === 401) throw new ErrorSesionCaducada();
-    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tienes permiso para editar la marca.'));
-    throw new Error(await mensajeDe(res, 'No se han podido guardar los cambios de marca. Vuelve a intentarlo.'));
+    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tenés permiso para editar la marca.'));
+    throw new Error(await mensajeDe(res, 'No se han podido guardar los cambios de marca. Volvé a intentarlo.'));
   }
   return res.json();
 }
@@ -131,8 +131,8 @@ export async function publicarThemeApi(campos?: CamposPublicables): Promise<Resu
     // pantalla como "Error al publicar". Su gemela guardarThemeBorrador sí lo
     // leía — misma pantalla, dos comportamientos.
     if (res.status === 401) throw new ErrorSesionCaducada();
-    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tienes permiso para publicar la marca.'));
-    throw new Error(await mensajeDe(res, 'No se ha podido publicar la marca. Vuelve a intentarlo.'));
+    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tenés permiso para publicar la marca.'));
+    throw new Error(await mensajeDe(res, 'No se ha podido publicar la marca. Volvé a intentarlo.'));
   }
   return { ok: true, theme: await res.json() };
 }
@@ -147,10 +147,10 @@ export type ResultadoAplicarEstiloWeb =
   | { ok: false; motivo: 'cambiado' | 'sesion' | 'permiso' | 'error'; mensaje: string };
 
 const MENSAJES_ESTILO_WEB = {
-  cambiado: 'El estilo de tus widgets acaba de cambiar desde otra pestaña. Recarga la página para ver el de ahora.',
+  cambiado: 'El estilo de tus widgets acaba de cambiar desde otra pestaña. Recargá la página para ver el de ahora.',
   permiso: 'Solo la propietaria puede cambiar el estilo de tus widgets.',
-  sesion: 'Tu sesión ha caducado. Vuelve a entrar para aplicar los cambios.',
-  aplicar: 'No se ha aplicado. Tu web sigue como estaba. Vuelve a intentarlo.',
+  sesion: 'Tu sesión ha caducado. Volvé a entrar para aplicar los cambios.',
+  aplicar: 'No se ha aplicado. Tu web sigue como estaba. Volvé a intentarlo.',
   deshacer: 'No se ha podido deshacer. Tu web sigue con el estilo que aplicaste.',
 } as const;
 
@@ -255,8 +255,8 @@ export async function guardarLayoutApi(parche: LayoutDraft): Promise<LayoutConfi
   });
   if (!res.ok) {
     if (res.status === 401) throw new ErrorSesionCaducada();
-    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tienes permiso para editar el menú.'));
-    throw new Error(await mensajeDe(res, 'No se ha podido guardar el menú. Vuelve a intentarlo.'));
+    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tenés permiso para editar el menú.'));
+    throw new Error(await mensajeDe(res, 'No se ha podido guardar el menú. Volvé a intentarlo.'));
   }
   // La respuesta ES la configuración ya resuelta: se guarda encima de la caché
   // en vez de invalidarla, así el `fetchLayout()` que dispara
@@ -372,9 +372,9 @@ export async function guardarBloquesBorradorApi(pantalla: PantallaId, bloques: B
   });
   if (!res.ok) {
     if (res.status === 401) throw new ErrorSesionCaducada();
-    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tienes permiso para editar el portal.'));
+    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tenés permiso para editar el portal.'));
     const b = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(mensajeSeguro(b.error, 'No se han podido guardar los bloques del portal. Vuelve a intentarlo.'));
+    throw new Error(mensajeSeguro(b.error, 'No se han podido guardar los bloques del portal. Volvé a intentarlo.'));
   }
   return res.json();
 }
@@ -386,8 +386,8 @@ export async function publicarBloquesApi(pantalla: PantallaId): Promise<BloqueHo
     // `publicarTodo` (hoy, el botón del importador de temas ZIP). Su ruta devuelve 403 con
     // 'Solo la propietaria o la gerencia pueden publicar los bloques'.
     if (res.status === 401) throw new ErrorSesionCaducada();
-    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tienes permiso para publicar el portal.'));
-    throw new Error(await mensajeDe(res, 'No se han podido publicar los cambios del portal. Vuelve a intentarlo.'));
+    if (res.status === 403) throw new ErrorSinPermiso(await mensajeDe(res, 'No tenés permiso para publicar el portal.'));
+    throw new Error(await mensajeDe(res, 'No se han podido publicar los cambios del portal. Volvé a intentarlo.'));
   }
   return res.json();
 }
@@ -752,7 +752,7 @@ async function postCheckout(
       body: JSON.stringify(params),
     });
   } catch {
-    return { error: 'No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hemos podido conectar. Comprobá tu conexión e intentalo de nuevo.' };
   }
   // El cuerpo se lee con catch aparte: un 500 de Next devuelve HTML, y sin esto
   // el fallo del servidor se le contaba a la socia como un problema de SU red.
@@ -814,7 +814,7 @@ export async function crearCheckoutEmbebidoPlan(params: {
     if (!res.ok || !data?.clientSecret) return { error: data?.error ?? mensajeHttp(res.status) };
     return { clientSecret: data.clientSecret };
   } catch {
-    return { error: 'Error de conexión. Inténtalo de nuevo.' };
+    return { error: 'Error de conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -879,7 +879,7 @@ export async function cobrarOnlineDirecto(params: { reciboId: string; socioId: s
     const aviso = leerAvisoCobro(data);
     return aviso ? { ok: true, ...aviso } : { ok: true };
   } catch {
-    return { error: 'No hemos podido confirmar el cobro. Mira el recibo antes de repetirlo: puede haberse hecho.', errorCode: CODIGO_RESPUESTA_PERDIDA };
+    return { error: 'No hemos podido confirmar el cobro. Mirá el recibo antes de repetirlo: puede haberse hecho.', errorCode: CODIGO_RESPUESTA_PERDIDA };
   }
 }
 
@@ -913,7 +913,7 @@ export async function cambiarCuotaConDiferencia(params: {
       importe: Number(data.importe ?? params.importeConfirmado), yaHecho: Boolean(data.yaHecho),
     };
   } catch {
-    return { ok: false, codigo: CODIGO_RESPUESTA_PERDIDA, error: 'No hemos podido confirmar el cambio. Mira la ficha antes de repetirlo: puede haberse hecho.' };
+    return { ok: false, codigo: CODIGO_RESPUESTA_PERDIDA, error: 'No hemos podido confirmar el cambio. Mirá la ficha antes de repetirlo: puede haberse hecho.' };
   }
 }
 
@@ -965,11 +965,11 @@ export async function marcarReciboDevueltoApi(reciboId: string, desde?: string):
     const data = (await res.json().catch(() => ({}))) as { ok?: unknown; error?: unknown; fechaDevolucion?: unknown };
     if (!res.ok) return { ok: false, error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     if (data.ok !== true || typeof data.fechaDevolucion !== 'string') {
-      return { ok: false, error: 'No hemos podido confirmar la devolución. Recarga para ver cómo ha quedado.' };
+      return { ok: false, error: 'No hemos podido confirmar la devolución. Recargá para ver cómo ha quedado.' };
     }
     return { ok: true, fechaDevolucion: data.fechaDevolucion };
   } catch {
-    return { ok: false, error: 'No hemos podido confirmar la devolución. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido confirmar la devolución. Comprobá tu conexión.' };
   }
 }
 
@@ -990,11 +990,11 @@ export async function reembolsarAManoApi(reciboId: string, metodo: string): Prom
     const data = (await res.json().catch(() => ({}))) as { ok?: unknown; error?: unknown; yaEstaba?: unknown; importe?: unknown; caja?: unknown };
     if (!res.ok) return { ok: false, error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     if (data.ok !== true || typeof data.importe !== 'number') {
-      return { ok: false, sinRespuesta: true, error: 'No hemos podido confirmar la devolución. Recarga para ver cómo ha quedado antes de repetirla.' };
+      return { ok: false, sinRespuesta: true, error: 'No hemos podido confirmar la devolución. Recargá para ver cómo ha quedado antes de repetirla.' };
     }
     return { ok: true, yaEstaba: data.yaEstaba === true, importe: data.importe, caja: typeof data.caja === 'string' ? data.caja : 'NO_APUNTADA', fechaDevolucion: hoyEnEstudio() };
   } catch {
-    return { ok: false, sinRespuesta: true, error: 'No hemos podido confirmar la devolución. Recarga para ver cómo ha quedado antes de repetirla.' };
+    return { ok: false, sinRespuesta: true, error: 'No hemos podido confirmar la devolución. Recargá para ver cómo ha quedado antes de repetirla.' };
   }
 }
 
@@ -1011,10 +1011,10 @@ export async function cambiarImporteReciboApi(reciboId: string, importe: number)
     });
     const data = (await res.json().catch(() => ({}))) as { ok?: unknown; error?: unknown; importe?: unknown };
     if (!res.ok) return { ok: false, error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
-    if (data.ok !== true || typeof data.importe !== 'number') return { ok: false, error: 'No hemos podido confirmar el cambio. Recarga para ver cómo ha quedado el recibo.' };
+    if (data.ok !== true || typeof data.importe !== 'number') return { ok: false, error: 'No hemos podido confirmar el cambio. Recargá para ver cómo ha quedado el recibo.' };
     return { ok: true, importe: data.importe };
   } catch {
-    return { ok: false, error: 'No hemos podido confirmar el cambio. Recarga para ver cómo ha quedado el recibo.' };
+    return { ok: false, error: 'No hemos podido confirmar el cambio. Recargá para ver cómo ha quedado el recibo.' };
   }
 }
 
@@ -1029,11 +1029,11 @@ export async function reintentarPorElBancoApi(reciboId: string): Promise<{ ok: t
     const data = (await res.json().catch(() => ({}))) as { ok?: unknown; error?: unknown; intentosReintento?: unknown };
     if (!res.ok) return { ok: false, error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     if (data.ok !== true || typeof data.intentosReintento !== 'number') {
-      return { ok: false, error: 'No hemos podido confirmarlo. Recarga para ver cómo ha quedado.' };
+      return { ok: false, error: 'No hemos podido confirmarlo. Recargá para ver cómo ha quedado.' };
     }
     return { ok: true, intentosReintento: data.intentosReintento };
   } catch {
-    return { ok: false, error: 'No hemos podido confirmarlo. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido confirmarlo. Comprobá tu conexión.' };
   }
 }
 
@@ -1060,7 +1060,7 @@ export async function anularClaseSueltaPorCuota(reciboId: string): Promise<{ ok:
     return { ok: true, ...(typeof datos.aviso === 'string' ? { aviso: datos.aviso } : {}) };
   } catch {
     // Sin respuesta no se sabe si llegó: recargar enseña cómo quedó, y repetirlo es seguro.
-    return { ok: false, error: 'Sin respuesta del servidor: recarga la ficha para ver si se anuló.' };
+    return { ok: false, error: 'Sin respuesta del servidor: recargá la ficha para ver si se anuló.' };
   } finally {
     clearTimeout(t);
   }
@@ -1126,7 +1126,7 @@ export async function crearEnlaceTarjeta(params: {
     if (!res.ok || !data.url) return { error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     return { url: data.url };
   } catch {
-    return { error: 'No se ha podido preparar el enlace. Comprueba tu conexión.' };
+    return { error: 'No se ha podido preparar el enlace. Comprobá tu conexión.' };
   }
 }
 
@@ -1207,7 +1207,7 @@ export async function revisarBajaInstructora(
     if (!res.ok) return { error: mensajeSeguro(data.error, mensajeHttp(res.status)), status: res.status };
     return { ok: true };
   } catch {
-    return { error: 'Sin conexión: no se ha guardado. Inténtalo de nuevo.', status: 0 };
+    return { error: 'Sin conexión: no se ha guardado. Intentalo de nuevo.', status: 0 };
   }
 }
 
@@ -1265,7 +1265,7 @@ export async function resolverPeticionPlazaFija(
     }
     return { ok: true, mensaje: typeof data.mensaje === 'string' ? data.mensaje : 'Hecho' };
   } catch {
-    return { error: 'Sin conexión: no se ha guardado. Inténtalo de nuevo.', status: 0 };
+    return { error: 'Sin conexión: no se ha guardado. Intentalo de nuevo.', status: 0 };
   }
 }
 
@@ -1331,7 +1331,7 @@ export async function reembolsarRecibo(reciboId: string): Promise<{ ok: true } |
     if (!res.ok) return { error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     return { ok: true };
   } catch {
-    return { error: 'No hemos podido confirmar la devolución. Mira el recibo antes de repetirla: puede haber salido.' };
+    return { error: 'No hemos podido confirmar la devolución. Mirá el recibo antes de repetirla: puede haber salido.' };
   }
 }
 
@@ -1532,7 +1532,7 @@ export async function cambiarComplemento(addon: string, activar: boolean): Promi
     if (!res.ok || !Array.isArray(data.addons)) return { error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     return { addons: data.addons as string[] };
   } catch {
-    return { error: 'No se ha podido cambiar el complemento. Vuelve a intentarlo.' };
+    return { error: 'No se ha podido cambiar el complemento. Volvé a intentarlo.' };
   }
 }
 
@@ -1548,7 +1548,7 @@ export async function pasarAEstudio(): Promise<{ ok: true } | { error: string }>
     if (!res.ok || data.plan !== 'ESTUDIO') return { error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     return { ok: true };
   } catch {
-    return { error: 'No se ha podido cambiar de plan. Vuelve a intentarlo.' };
+    return { error: 'No se ha podido cambiar de plan. Volvé a intentarlo.' };
   }
 }
 
@@ -1624,7 +1624,7 @@ export const vistaPreviaCambio = (cambio: 'anual' | 'estudio') =>
 
 /** Mensual → anual, al momento y con el crédito del tiempo no usado. */
 export const cambiarAPagoAnual = () =>
-  postBilling<{ ok: true }>('/api/billing/cambio-periodo', { a: 'anual' }, 'No se ha podido cambiar a pago anual. Vuelve a intentarlo.');
+  postBilling<{ ok: true }>('/api/billing/cambio-periodo', { a: 'anual' }, 'No se ha podido cambiar a pago anual. Volvé a intentarlo.');
 
 // ── Mensualidad con Mercado Pago (lib/billing/mp-plataforma) ──────────────────
 
@@ -1672,7 +1672,7 @@ export const darDeBajaMp = (motivo?: string) =>
 /** Baja al final del periodo pagado, o quitarla. El acceso no se corta antes. */
 export const cambiarBaja = (accion: 'programar' | 'reactivar', motivo?: string) =>
   postBilling<{ ok: true; bajaProgramada: boolean; accesoHasta: string | null }>(
-    '/api/billing/baja', { accion, ...(motivo ? { motivo } : {}) }, 'No se ha podido cambiar la baja. Vuelve a intentarlo.',
+    '/api/billing/baja', { accion, ...(motivo ? { motivo } : {}) }, 'No se ha podido cambiar la baja. Volvé a intentarlo.',
   );
 
 // ── Importación de socias (CSV) ────────────────────────────────────────────────
@@ -2134,9 +2134,9 @@ export async function apuntarContacto(socioId: string, contacto: {
     });
     const cuerpo = await res.json().catch(() => null) as { id?: string; en?: string; error?: string } | null;
     if (res.status === 201 && typeof cuerpo?.id === 'string' && typeof cuerpo.en === 'string') return { ok: true, id: cuerpo.id, en: cuerpo.en };
-    return { ok: false, error: cuerpo?.error ?? 'No se ha podido apuntar el contacto. Vuelve a intentarlo.' };
+    return { ok: false, error: cuerpo?.error ?? 'No se ha podido anotar el contacto. Volvé a intentarlo.' };
   } catch {
-    return { ok: false, error: 'Sin conexión: no se ha apuntado el contacto. Vuelve a intentarlo.' };
+    return { ok: false, error: 'Sin conexión: no se ha anotado el contacto. Volvé a intentarlo.' };
   }
 }
 
@@ -2238,7 +2238,7 @@ export async function crearDocumentoSocio(payload: {
     if (!res.ok || !data?.documento) return { error: mensajeSeguro(data?.error, mensajeHttp(res.status)) };
     return { documento: data.documento };
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -2252,7 +2252,7 @@ export async function abrirDocumentoSocio(id: string): Promise<{ url: string } |
     if (!res.ok || !data?.url) return { error: mensajeSeguro(data?.error, mensajeHttp(res.status)) };
     return { url: data.url };
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -2269,7 +2269,7 @@ export async function borrarDocumentoSocio(id: string): Promise<ResultadoEscritu
     }
     return { ok: true };
   } catch {
-    return { ok: false, error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { ok: false, error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -3229,7 +3229,7 @@ export async function eliminarPerfilNetwork(): Promise<{ ok: true } | { ok: fals
     if (!res.ok || data.ok !== true) return { ok: false, error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     return { ok: true };
   } catch {
-    return { ok: false, error: 'No se ha podido eliminar tu perfil. Comprueba tu conexión; no se ha borrado nada.' };
+    return { ok: false, error: 'No se ha podido eliminar tu perfil. Comprobá tu conexión; no se ha borrado nada.' };
   }
 }
 
@@ -4173,7 +4173,7 @@ export async function urlParaGuardarTarjeta(
     if (res.ok && data.url) return { url: data.url };
     return { error: data.error ?? 'No se ha podido abrir la página para guardar la tarjeta.' };
   } catch {
-    return { error: 'No hemos podido conectar. Inténtalo de nuevo.' };
+    return { error: 'No hemos podido conectar. Intentalo de nuevo.' };
   }
 }
 
@@ -4240,7 +4240,7 @@ async function postModeracion(url: string, cuerpo: Record<string, unknown>): Pro
     if (!res.ok) return { error: mensajeSeguro(data.error, mensajeHttp(res.status)), status: res.status };
     return { ok: true };
   } catch {
-    return { error: 'Sin conexión: no se ha guardado. Inténtalo de nuevo.', status: 0 };
+    return { error: 'Sin conexión: no se ha guardado. Intentalo de nuevo.', status: 0 };
   }
 }
 

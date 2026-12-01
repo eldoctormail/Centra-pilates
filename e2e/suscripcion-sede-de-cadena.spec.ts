@@ -92,8 +92,8 @@ test('sede secundaria con la principal pagando Founding Studio: antes de pagar, 
   const aviso = page.getByRole('note', { name: 'Al activar Cadena' });
   await expect(aviso).toBeVisible({ timeout: 30_000 });
   await expect(aviso).toHaveText(
-    'El plan Founding Studio de tu sede «Sede Centro», de 29 €/mes, se cancela al activar Cadena: dejas de pagarlo desde ese momento, '
-    + 'y el mes que ya has pagado (hasta el 3 de noviembre de 2026) no se devuelve.',
+    'El plan Founding Studio de tu sede «Sede Centro», de 29 €/mes, se cancela al activar Cadena: dejás de pagarlo desde ese momento, '
+    + 'y el mes que ya pagaste (hasta el 3 de noviembre de 2026) no se devuelve.',
   );
   // Va ANTES del botón de pagar.
   const caja = await aviso.boundingBox();
@@ -124,7 +124,7 @@ test('estudio en el plan gratis: el aviso sale solo al elegir Cadena, y con su p
     + 'y cancelar no lo detiene: si llega a cobrarse, ese mes no se devuelve.',
   );
   // Cancelar no para un cobro en vuelo: no se promete que deje de cobrarse.
-  await expect(aviso).not.toContainText('dejas de pagarlo');
+  await expect(aviso).not.toContainText('dejás de pagarlo');
 
   await page.getByRole('radio', { name: /^Estudio/ }).click();
   await expect(page.getByRole('note', { name: 'Al activar Cadena' })).toHaveCount(0);

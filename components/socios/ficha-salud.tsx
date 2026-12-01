@@ -296,14 +296,14 @@ function ConsentimientoSaludDialog({
           <p className="text-muted-foreground">
             Vas a registrar lesiones, embarazo u otra condición médica. Es un dato de categoría
             especial (art. 9 RGPD): antes de guardar el primero, hay que autorizarlo expresamente.
-            Léele este texto: es el que quedará guardado como prueba, con la fecha y tu usuario.
+            Leele este texto: es el que quedará guardado como prueba, con la fecha y tu usuario.
           </p>
           {porEdad === 'MENOR' && (
             <p role="note" className="flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs text-foreground">
               <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" aria-hidden />
               <span>
                 Según su fecha de nacimiento tiene menos de {EDAD_MINIMA_CONSENTIMIENTO_SALUD} años. No puede
-                autorizarlo ella: tiene que firmar su padre, madre o tutor legal, delante de ti.
+                autorizarlo ella: tiene que firmar su padre, madre o tutor legal, delante de vos.
               </span>
             </p>
           )}
@@ -338,13 +338,13 @@ function ConsentimientoSaludDialog({
               {texto}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">Elige quién autoriza para ver el texto que se registrará.</p>
+            <p className="text-xs text-muted-foreground">Elegí quién autoriza para ver el texto que se registrará.</p>
           )}
           <div>
             <label htmlFor="consentimiento-salud-nombre" className="text-xs font-semibold text-muted-foreground mb-1.5 block">
               {tutor
-                ? 'Nombre completo del padre, madre o tutor legal (delante de ti)'
-                : 'Nombre completo de quien autoriza (el propio cliente, delante de ti)'}
+                ? 'Nombre completo del padre, madre o tutor legal (delante de vos)'
+                : 'Nombre completo de quien autoriza (el propio cliente, delante de vos)'}
             </label>
             <input
               id="consentimiento-salud-nombre"
@@ -692,7 +692,7 @@ export function FichaSalud({ socioId, now, onToast }: { socioId: string; now: Da
               {adaptacionIALoading ? 'Adaptando…' : 'Adaptar ejercicios con IA'}
             </button>
           )}
-          {adaptacionIAError && <p className="text-[11px] text-destructive mt-1.5">No se pudo generar la adaptación. Inténtalo de nuevo.</p>}
+          {adaptacionIAError && <p className="text-[11px] text-destructive mt-1.5">No se pudo generar la adaptación. Intentalo de nuevo.</p>}
           {adaptacionIA && (
             <div className="rounded-xl border border-border bg-card p-3 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
@@ -711,7 +711,7 @@ export function FichaSalud({ socioId, now, onToast }: { socioId: string; now: Da
                   <ul className="space-y-0.5">{adaptacionIA.variantes.map((v, i) => <li key={i} className="text-[11px] text-foreground leading-snug">· {v}</li>)}</ul>
                 </div>
               )}
-              <p className="text-[9px] text-muted-foreground italic">Sugerencia generada por IA — revísala antes de aplicarla. No es consejo médico.</p>
+              <p className="text-[9px] text-muted-foreground italic">Sugerencia generada por IA — revisala antes de aplicarla. No es consejo médico.</p>
             </div>
           )}
         </div>
@@ -786,7 +786,7 @@ export function FichaSalud({ socioId, now, onToast }: { socioId: string; now: Da
       <div className="flex items-center justify-between mb-4">
         <p className="text-xs font-medium text-muted-foreground">{condiciones.length} registro(s) en la ficha</p>
         <button onClick={abrirNueva} className="flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg text-primary-foreground bg-primary hover:brightness-95 transition-colors">
-          <Plus size={14} /> Añadir condición
+          <Plus size={14} /> Agregar condición
         </button>
       </div>
 
@@ -794,8 +794,8 @@ export function FichaSalud({ socioId, now, onToast }: { socioId: string; now: Da
         <div className="py-16 text-center border border-dashed border-border rounded-xl">
           <AlertTriangle size={28} className="mx-auto text-muted-foreground mb-3" />
           <p className="text-sm font-semibold text-muted-foreground">Ficha de salud vacía</p>
-          <p className="text-xs text-muted-foreground mt-1">Registra lesiones, embarazo o condiciones que influyan en la clase.</p>
-          <button onClick={abrirNueva} className="mt-4 text-xs font-bold px-4 py-2 rounded-lg text-primary-foreground bg-primary hover:brightness-95 transition-colors">Añadir la primera</button>
+          <p className="text-xs text-muted-foreground mt-1">Registrá lesiones, embarazo o condiciones que influyan en la clase.</p>
+          <button onClick={abrirNueva} className="mt-4 text-xs font-bold px-4 py-2 rounded-lg text-primary-foreground bg-primary hover:brightness-95 transition-colors">Agregar la primera</button>
         </div>
       ) : (
         <div className="space-y-2.5">
@@ -827,7 +827,7 @@ export function FichaSalud({ socioId, now, onToast }: { socioId: string; now: Da
         open={confirmarRevocar}
         onOpenChange={abierto => { if (!abierto && !revocando) setConfirmarRevocar(false); }}
         titulo="¿Retirar el consentimiento de salud?"
-        descripcion="Hazlo solo si el cliente lo pide. Desde ese momento nadie del estudio verá sus datos de salud (condiciones, notas de sesión, cuestionario): quedan bloqueados, no se borran, y no se podrán añadir nuevos. Si además quiere que se eliminen, es una solicitud de supresión aparte. Queda registrado quién lo retiró y cuándo."
+        descripcion="Hacelo solo si el cliente lo pide. Desde ese momento nadie del estudio verá sus datos de salud (condiciones, notas de sesión, cuestionario): quedan bloqueados, no se borran, y no se podrán agregar nuevos. Si además quiere que se eliminen, es una solicitud de supresión aparte. Queda registrado quién lo retiró y cuándo."
         textoConfirmar={revocando ? 'Retirando…' : 'Retirar consentimiento'}
         destructivo
         onConfirm={() => { if (!revocando) void revocarConsentimiento(); }}

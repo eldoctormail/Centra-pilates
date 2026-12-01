@@ -13,7 +13,7 @@ export type Resultado = { ok: true } | { ok: false; error: string };
 
 async function mensajeDe(res: Response, porDefecto: string): Promise<string> {
   const d = (await res.json().catch(() => null)) as { error?: string } | null;
-  if (res.status === 429) return 'Has hecho demasiados intentos. Espera unos minutos.';
+  if (res.status === 429) return 'Hiciste demasiados intentos. Esperá unos minutos.';
   return d?.error ?? porDefecto;
 }
 
@@ -31,7 +31,7 @@ export async function descargarMisDatos(slug: string): Promise<Resultado> {
     descargarBlob(blob, nombre);
     return { ok: true };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 
@@ -72,7 +72,7 @@ Promise<{ ok: true; yaExistia: boolean } | { ok: false; error: string }> {
     const d = (await res.json()) as { yaExistia?: boolean };
     return { ok: true, yaExistia: d.yaExistia === true };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 

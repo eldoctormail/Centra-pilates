@@ -8,7 +8,7 @@ export default function Contenido() {
       {ES ? (<>
       <p>
         Una cuota (mensual, trimestral, semestral o anual) con tarjeta guardada se cobra sola al vencer —
-        no hace falta que tú ni el cliente hagáis nada para que siga activa. Si la cobras por domiciliación (con su
+        no hace falta que vos ni el cliente hagáis nada para que siga activa. Si la cobrás por domiciliación (con su
         mandato firmado), el recibo queda pendiente y entra en la próxima remesa que prepares para tu banco. Sin
         ninguna de las dos, el recibo queda pendiente en Cobros para cobrarlo a mano.
       </p>
@@ -23,7 +23,7 @@ export default function Contenido() {
       </>) : (<>
       <p>
         Una cuota (mensual, trimestral, semestral o anual) genera su recibo sola al vencer, y tu cliente lo paga desde
-        su app con Mercado Pago. Si te lo paga en el mostrador, lo marcas como cobrado en Cobros. Mientras no lo pague,
+        su app con Mercado Pago. Si te lo paga en el mostrador, lo marcás como cobrado en Cobros. Mientras no lo pague,
         el recibo queda pendiente en «Quién me debe».
       </p>
 
@@ -31,7 +31,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Bonos, no</h2>
       <p>
         Un bono de sesiones no se renueva solo: al agotarse o caducar, el cliente necesita comprar uno nuevo o que se
-        lo asignes tú. Solo las cuotas tienen renovación automática.
+        lo asignes vos. Solo las cuotas tienen renovación automática.
       </p>
 
       <AyudaResultado>

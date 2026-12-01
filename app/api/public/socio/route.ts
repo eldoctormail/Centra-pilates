@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
     }
     const firma = normalizarFirma(ac.firma);
     if (!firma) {
-      return { respuesta: NextResponse.json({ error: 'Escribe tu nombre para aceptar las condiciones.' }, { status: 400 }) };
+      return { respuesta: NextResponse.json({ error: 'Escribí tu nombre para aceptar las condiciones.' }, { status: 400 }) };
     }
     const admin = getSupabaseAdmin();
     if (!admin) return { respuesta: NextResponse.json({ error: 'Servidor no configurado' }, { status: 500 }) };
@@ -157,7 +157,7 @@ export async function POST(req: NextRequest) {
               esInstructora
                 ? { error: 'Esta cuenta es de una instructora del estudio.', code: 'ES_INSTRUCTORA' }
                 : {
-                  error: 'Te han invitado como instructora de este estudio. Abre el enlace del correo de invitación para entrar.',
+                  error: 'Te han invitado como instructora de este estudio. Abrí el enlace del correo de invitación para entrar.',
                   code: 'INVITACION_INSTRUCTORA',
                 },
               { status: 409 }));
@@ -237,7 +237,7 @@ export async function POST(req: NextRequest) {
       if (body.marketing !== undefined) {
         if (typeof body.marketing !== 'boolean') return conCorsWidget(req, NextResponse.json({ error: 'Valor no válido' }, { status: 400 }));
         if (await guardarMarketing(socioId, body.marketing) !== 'OK') {
-          return conCorsWidget(req, NextResponse.json({ error: 'No se ha podido guardar. Inténtalo de nuevo.' }, { status: 500 }));
+          return conCorsWidget(req, NextResponse.json({ error: 'No se ha podido guardar. Intentalo de nuevo.' }, { status: 500 }));
         }
       }
       return conCorsWidget(req, NextResponse.json({ marketing: await consentimientoMarketingVigente(admin, studioId, socioId) }));

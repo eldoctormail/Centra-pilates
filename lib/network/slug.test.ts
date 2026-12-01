@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizarSlug, slugBase, slugConSufijo } from './slug.ts';
 
-test('normalizarSlug: quita acentos y pasa a minúsculas con guiones', () => {
+test('normalizarSlug: quitá acentos y pasa a minúsculas con guiones', () => {
   assert.equal(normalizarSlug('María García'), 'maria-garcia');
   assert.equal(normalizarSlug('  Espacios   Sueltos  '), 'espacios-sueltos');
   assert.equal(normalizarSlug('Ñoño & Cía.'), 'nono-cia');

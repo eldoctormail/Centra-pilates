@@ -227,7 +227,7 @@ const euros = (n: number) => n.toLocaleString(LOCALE, { maximumFractionDigits: 2
 const FORMAS: ReadonlyArray<{ trigger: string; titulo: string; detalle: (r: ReglaDef) => string | null }> = [
   { trigger: 'ASISTENCIA_CLASE', titulo: 'Asistir a una clase', detalle: () => null },
   { trigger: 'SEMANA_COMPLETA', titulo: 'Venir a clase cada semana', detalle: () => 'Con tu primera clase de la semana' },
-  { trigger: 'OBJETIVO_MENSUAL', titulo: 'Cumplir tu objetivo del mes', detalle: () => 'Las clases que te marcas para el mes' },
+  { trigger: 'OBJETIVO_MENSUAL', titulo: 'Cumplir tu objetivo del mes', detalle: () => 'Las clases que te marcás para el mes' },
   { trigger: 'PRIMERA_RESERVA', titulo: 'Tu primera reserva', detalle: () => null },
   {
     trigger: 'REFERIDO_AMIGO', titulo: 'Traer a una amiga',

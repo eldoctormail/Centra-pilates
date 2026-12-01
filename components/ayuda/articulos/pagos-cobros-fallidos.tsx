@@ -28,7 +28,7 @@ export default function Contenido() {
         </p>
         <p style={{ margin: 0 }}>
           Si los tres fallan, el recibo queda como «No se pudo cobrar», su cuota se cancela y te llega un aviso.
-          Puedes volver a cobrarlo tú a mano desde Cobros en cuanto el cliente actualice su tarjeta.
+          Podés volver a cobrarlo vos a mano desde Cobros en cuanto el cliente actualice su tarjeta.
         </p>
       </ComoSolucionarlo>
 

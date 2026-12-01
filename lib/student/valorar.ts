@@ -48,7 +48,7 @@ export async function enviarValoracion(
     const enlaceResenas = esRutaDeResenas(cuerpo.enlaceResenas) ? cuerpo.enlaceResenas : undefined;
     return { ok: true, actualizada: cuerpo.actualizada === true, yaValorada: cuerpo.yaValorada === true, ...(premio ? { premio } : {}), ...(enlaceResenas ? { enlaceResenas } : {}) };
   } catch {
-    return { ok: false, error: 'Sin conexión. Inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. Intentalo de nuevo.' };
   }
 }
 

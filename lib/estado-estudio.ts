@@ -128,8 +128,8 @@ export const DIAS_URGENTE_MARGEN_GRATIS = 3;
  * que su estudio ha crecido.
  */
 export function textoMargenGratis(dias: number): string {
-  if (dias <= 1) return 'Te queda 1 día de plan gratis: elige plan para seguir usando el panel';
-  if (dias <= DIAS_URGENTE_MARGEN_GRATIS) return `Te quedan ${dias} días de plan gratis: elige plan para seguir usando el panel`;
+  if (dias <= 1) return 'Te queda 1 día de plan gratis: elegí plan para seguir usando el panel';
+  if (dias <= DIAS_URGENTE_MARGEN_GRATIS) return `Te quedan ${dias} días de plan gratis: elegí plan para seguir usando el panel`;
   return `Tu estudio ha crecido: te quedan ${dias} días de plan gratis para elegir plan`;
 }
 export type Bandeja = 'decidir' | 'enMarcha' | 'resuelto';
@@ -216,7 +216,7 @@ const LINEAS: DefLinea[] = [
   // puede cerrar con «Ahora no», así que esto es lo que queda a la vista hasta que
   // elija plan o vuelva a estar por debajo. Su `n` es 1; el texto lleva los días.
   { id: 'margenGratisDias', bandeja: 'decidir', href: '/suscripcion',
-    uno: 'Tu estudio ha crecido: elige plan', varios: () => 'Tu estudio ha crecido: elige plan' },
+    uno: 'Tu estudio ha crecido: elegí plan', varios: () => 'Tu estudio ha crecido: elegí plan' },
   { id: 'recibosFallidos', bandeja: 'decidir', href: '/cobros?tab=deudas',
     // Incluye el recibo devuelto por el banco: también es deuda (F0).
     uno: 'Un cobro sin cobrar: rechazado o devuelto por el banco', varios: n => `${n} cobros sin cobrar: rechazados o devueltos por el banco` },
@@ -235,7 +235,7 @@ const LINEAS: DefLinea[] = [
   // cerrada o el estudio cancela con prisa la víspera. Se decide en su tarjeta.
   // «abres o cierras», no «si cierras»: abrir es tan válido como cerrar.
   { id: 'festivosPorDecidir', bandeja: 'decidir', href: null,
-    uno: 'Un feriado con clases: decide si abres o cierras', varios: n => `${n} feriados con clases: decide si abres o cierras` },
+    uno: 'Un feriado con clases: decidí si abrís o cerrás', varios: n => `${n} feriados con clases: decidí si abrís o cerrás` },
   // Una clase que se repite y se acaba: si nadie la renueva, ese hueco se queda
   // sin clase y sus plazas fijas sin reserva. Se revisa y renueva en su tarjeta.
   { id: 'seriesPorRenovar', bandeja: 'decidir', href: null,

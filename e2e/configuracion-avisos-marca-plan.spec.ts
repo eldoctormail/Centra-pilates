@@ -24,7 +24,7 @@ const json = (r: Route, b: unknown, s = 200) =>
 
 const CATEGORIA = CATEGORIAS_POR_ROL.PROPIETARIO[0];
 const INTERRUPTOR = `${CATEGORIA_ETIQUETA[CATEGORIA]} en la app`;
-const ERROR_AVISO = 'No se ha podido guardar la preferencia. Inténtalo otra vez.';
+const ERROR_AVISO = 'No se ha podido guardar la preferencia. Intentalo otra vez.';
 
 async function panel(page: Page, opciones: { respuestaPreferencias?: number; billing?: Record<string, unknown> } = {}) {
   await montar(page);
@@ -66,7 +66,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 async function montarMarca(
   page: Page,
   respuestaPublicar = 200,
-  mensajeError = 'No se han podido publicar los cambios de marca. Vuelve a intentarlo.',
+  mensajeError = 'No se han podido publicar los cambios de marca. Volvé a intentarlo.',
 ) {
   await montar(page);
   await page.route('**/rest/v1/studios**', r => json(r, ESTUDIO_CON_MARCA));
@@ -239,7 +239,7 @@ test.describe('Avisos, marca, tu panel y tu plan, dentro de Configuración', () 
   // Otra pestaña guardó la marca entre medias y el servidor no pudo escribir sin
   // pisarla: responde 409 con un motivo que se puede leer, y se enseña TAL CUAL.
   test('si otra pestaña acaba de cambiar la marca, lo dice y no da el favicon por aplicado', async ({ page }) => {
-    const conflicto = 'La marca acaba de cambiar desde otra pestaña. Recarga la página y vuelve a intentarlo.';
+    const conflicto = 'La marca acaba de cambiar desde otra pestaña. Recargá la página y volvé a intentarlo.';
     const { publicaciones } = await montarMarca(page, 409, conflicto);
     await cajonDeMarca(page, 'logo-y-favicon');
     await expect(page.getByRole('button', { name: /Subir favicon/ })).toBeEnabled({ timeout: 30_000 });

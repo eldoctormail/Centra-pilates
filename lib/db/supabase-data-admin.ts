@@ -3077,7 +3077,7 @@ export async function crearReservaPublica(params: {
     });
     if (tope?.excede === 'max-simultaneas') {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'MAX_SIMULTANEAS' });
-      return { error: `Has alcanzado el máximo de ${pol.maxSimultaneas} reservas activas` as const, codigo: 'max-simultaneas' as const };
+      return { error: `Alcanzaste el máximo de ${pol.maxSimultaneas} reservas activas` as const, codigo: 'max-simultaneas' as const };
     }
     if (tope?.excede === 'max-por-dia') {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'MAX_POR_DIA' });
@@ -3152,13 +3152,13 @@ export async function crearReservaPublica(params: {
     // que comparar cadenas traducibles para saber qué había pasado — y
     // cualquier retoque de copy rompía la máquina de estados de la reserva.
     // El código sale del nombre que lanza la RPC y no se traduce nunca.
-    if (error.message.includes('YA_RESERVADA')) return { error: 'Ya tienes una reserva en esta clase' as const, codigo: 'ya-reservada' as const };
+    if (error.message.includes('YA_RESERVADA')) return { error: 'Ya tenés una reserva en esta clase' as const, codigo: 'ya-reservada' as const };
     if (error.message.includes('SESION_NO_ENCONTRADA')) return { error: 'Sesión no encontrada' as const, codigo: 'sesion-no-encontrada' as const };
     if (error.message.includes('CONFLICTO_HORARIO')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'CONFLICTO_HORARIO' });
-      return { error: 'Ya tienes otra clase a esa hora' as const, codigo: 'conflicto-horario' as const };
+      return { error: 'Ya tenés otra clase a esa hora' as const, codigo: 'conflicto-horario' as const };
     }
-    if (error.message.includes('SPOT_OCUPADO')) return { error: 'Ese sitio lo acaba de coger otra persona' as const, codigo: 'spot-ocupado' as const };
+    if (error.message.includes('SPOT_OCUPADO')) return { error: 'Ese sitio lo acaba de tomar otra persona' as const, codigo: 'spot-ocupado' as const };
     if (error.message.includes('SPOT_NO_DISPONIBLE')) return { error: 'Ese sitio no está disponible' as const, codigo: 'spot-no-disponible' as const };
     if (error.message.includes('SPOT_NO_PERTENECE_A_LA_SALA')) return { error: 'Ese sitio no es de esta sala' as const, codigo: 'spot-no-disponible' as const };
     // ⚠️ El de ACTIVIDAD va PRIMERO y con `esCodigoReserva`, no con `includes`:
@@ -3168,18 +3168,18 @@ export async function crearReservaPublica(params: {
     // la otra actividad de su cuota.
     if (esCodigoReserva(error.message, 'LIMITE_SEMANAL_ACTIVIDAD')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'LIMITE_SEMANAL_ACTIVIDAD' });
-      return { error: 'Ya has hecho todas las clases de esta actividad que incluye tu cuota esta semana' as const, codigo: 'limite-semanal-actividad' as const };
+      return { error: 'Ya hiciste todas las clases de esta actividad que incluye tu cuota esta semana' as const, codigo: 'limite-semanal-actividad' as const };
     }
     if (esCodigoReserva(error.message, 'LIMITE_SEMANAL')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'LIMITE_SEMANAL' });
-      return { error: 'Has alcanzado el máximo de clases por semana de tu plan' as const, codigo: 'limite-semanal' as const };
+      return { error: 'Alcanzaste el máximo de clases por semana de tu plan' as const, codigo: 'limite-semanal' as const };
     }
     if (error.message.includes('RESERVA_BLOQUEADA_IMPAGO')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'RESERVA_BLOQUEADA_IMPAGO' });
       // Mismo criterio que el mensaje de autorización de al lado: no se la
       // juzga ni se le detalla la deuda en una pantalla pública. Se le dice a
       // quién preguntar.
-      return { error: 'Tienes un pago pendiente con el estudio. Escríbeles y lo resolvéis.' as const, codigo: 'impago' as const };
+      return { error: 'Tenés un pago pendiente con el estudio. Escribiles y lo resolvéis.' as const, codigo: 'impago' as const };
     }
     // RES-4: Verificación de entitlement ahora DENTRO del lock (migración
     // 20260918000000). Si la socia no tiene plan/bono activo que cubra esta
@@ -3193,7 +3193,7 @@ export async function crearReservaPublica(params: {
       // El mensaje no dice «no tienes nivel»: quien lo lee es la alumna, y el
       // estudio decide cómo se lo cuenta en persona. Aquí solo se le dice que
       // hable con el estudio, no se la juzga.
-      return { error: 'Esta clase necesita que el estudio te dé acceso. Escríbeles y te la abren.' as const, codigo: 'necesita-autorizacion' as const };
+      return { error: 'Esta clase necesita que el estudio te dé acceso. Escribiles y te la abren.' as const, codigo: 'necesita-autorizacion' as const };
     }
     if (error.message.includes('AFORO_LLENO_SIN_ESPERA')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'AFORO_LLENO_SIN_ESPERA' });
@@ -3325,7 +3325,7 @@ export async function reservarProximasPublico(p: {
   const reglasTipo = await cargarReglasReservaTipoClase(admin, p.studioId, tipoClaseId);
   // Una serie de reservas pendientes de aprobar sería un montón de avisos al estudio: una a una, como siempre.
   if (heredaOverride(reglasTipo.requiereAprobacion, pol.requiereAprobacion)) {
-    return { error: 'Esta clase necesita que el estudio apruebe cada reserva: resérvala una a una.', codigo: 'requiere-aprobacion', status: 409 };
+    return { error: 'Esta clase necesita que el estudio apruebe cada reserva: reservala una a una.', codigo: 'requiere-aprobacion', status: 409 };
   }
 
   // Las clases futuras de esa sala y ese tipo; de ahí salen las N del mismo horario.
@@ -3344,7 +3344,7 @@ export async function reservarProximasPublico(p: {
   // El bono con el que contaría, mirado como lo mira `reservar_plaza`. Sin ninguno, esto no es para ella.
   const bono = await resolverBonoParaSesion(admin, { studioId: p.studioId, socioId: p.socioId, sesionId: p.sesionId });
   if (!bono) {
-    return { error: 'Para reservar varias clases de una vez necesitas un bono con sesiones que cubra esta clase.', codigo: 'sin-bono', status: 409 };
+    return { error: 'Para reservar varias clases de una vez necesitás un bono con sesiones que cubra esta clase.', codigo: 'sin-bono', status: 409 };
   }
   // Las sesiones que le quedan por bono: se descuenta una por clase, y lo que dice la base de datos al reservar manda.
   const saldos = new Map<string, number>([[bono.suscripcion.id, bono.sesionesRestantes]]);
@@ -3736,7 +3736,7 @@ export async function crearReservaMostrador(params: {
     .from('sesiones').select('cancelada, inicio, fin, precio_puntual')
     .eq('id', params.sesionId).eq('studio_id', params.studioId).maybeSingle();
   if (!ses) return { ok: false, status: 404, error: MENSAJE_RESERVA_RPC.SESION_NO_ENCONTRADA };
-  if (ses.cancelada) return { ok: false, status: 400, error: 'Esta clase está cancelada: no se puede apuntar a nadie.' };
+  if (ses.cancelada) return { ok: false, status: 400, error: 'Esta clase está cancelada: no se puede anotar a nadie.' };
   // ⚠️ Auditoría 2026-09-23 (RES-1): el comentario de arriba decía «mismo guard
   // que el camino público», y era falso: el público comprueba TRES cosas
   // (existe, no cancelada, no empezada) y aquí solo estaban dos. `reservar_plaza`
@@ -3758,7 +3758,7 @@ export async function crearReservaMostrador(params: {
   // corte real es `fin`: bloquea la clase de ayer (ya terminó, que es lo que
   // RES-1 vino a evitar) y deja apuntar mientras la clase sigue en curso.
   if (new Date(ses.fin as string).getTime() <= Date.now()) {
-    return { ok: false, status: 400, error: 'Esta clase ya ha terminado: no se puede apuntar a nadie.' };
+    return { ok: false, status: 400, error: 'Esta clase ya ha terminado: no se puede anotar a nadie.' };
   }
 
   // D-1: el bono se elige AQUÍ para que la RPC lo descuente DENTRO del mismo
@@ -3822,10 +3822,10 @@ export async function crearReservaMostrador(params: {
     const plan = planDeClaseSuelta(cartera.planes, cartera.tipoClaseId);
     const importe = importeDeClaseSuelta(ses.precio_puntual as number | null, plan);
     if (!plan || importe == null) {
-      return { ok: false, status: 409, error: 'Esta clase no tiene una tarifa de clase suelta que le valga. Créala, o añádele este tipo de clase, en Paquetes.' };
+      return { ok: false, status: 409, error: 'Esta clase no tiene una tarifa de clase suelta que le valga. Creala, o agregale este tipo de clase, en Paquetes.' };
     }
     if (Math.round(importe * 100) !== Math.round(params.claseSuelta.importeEsperado * 100)) {
-      return { ok: false, status: 409, error: `El precio de esta clase ha cambiado: ahora son ${conMoneda(importe.toFixed(2).replace('.', ','))}. Vuelve a abrirla para cobrar el de ahora.` };
+      return { ok: false, status: 409, error: `El precio de esta clase ha cambiado: ahora son ${conMoneda(importe.toFixed(2).replace('.', ','))}. Volvé a abrirla para cobrar el de ahora.` };
     }
     const { data: tipo } = cartera.tipoClaseId
       ? await admin.from('tipos_clase').select('nombre').eq('id', cartera.tipoClaseId).maybeSingle()
@@ -3971,7 +3971,7 @@ export async function crearReservaMostrador(params: {
     const queda = quedaTrasAnular(await anularVenta());
     if (traducido) return { ok: false, status: 400, error: traducido, queda };
     reportDbError('[crearReservaMostrador]', error);
-    return { ok: false, status: 500, error: 'No se ha podido apuntar. Inténtalo otra vez.', queda };
+    return { ok: false, status: 500, error: 'No se ha podido anotar. Intentalo otra vez.', queda };
   }
   const row = Array.isArray(data) ? data[0] : data;
   const estado: string = row?.estado ?? 'CONFIRMADA';
@@ -4042,7 +4042,7 @@ export async function crearReservaExterna(params: {
     const traducido = mensajeErrorReservaExterna(error.message, params.plataforma);
     if (traducido) return { ok: false, ...traducido };
     reportDbError('[crearReservaExterna]', error);
-    return { ok: false, status: 500, error: 'No se ha podido apuntar. Inténtalo otra vez.' };
+    return { ok: false, status: 500, error: 'No se ha podido anotar. Intentalo otra vez.' };
   }
   const row = (Array.isArray(data) ? data[0] : data) as {
     reserva_id: string; repetida: boolean; plazas_libres: number | null; cupo: number | null; cupo_usado: number;
@@ -4109,30 +4109,30 @@ export async function resolverReservaPendiente(params: {
     // pendiente de aprobación — el mensaje se lo dice a quien aprueba para que
     // decida, en vez de dejarle un error críptico.
     if (esCodigoReserva(error.message, 'LIMITE_SEMANAL_ACTIVIDAD')) {
-      return { error: 'La socia ya hizo todas las clases de esa actividad que incluye su cuota esta semana, y no tiene recuperaciones. La reserva sigue pendiente: libera una de esa actividad o recházala.' };
+      return { error: 'La socia ya hizo todas las clases de esa actividad que incluye su cuota esta semana, y no tiene recuperaciones. La reserva sigue pendiente: liberá una de esa actividad o rechazala.' };
     }
     if (esCodigoReserva(error.message, 'LIMITE_SEMANAL')) {
-      return { error: 'La socia ya alcanzó el límite semanal de su plan y no tiene recuperaciones disponibles. La reserva sigue pendiente: libera una clase de esa semana o recházala.' };
+      return { error: 'La socia ya alcanzó el límite semanal de su plan y no tiene recuperaciones disponibles. La reserva sigue pendiente: liberá una clase de esa semana o rechazala.' };
     }
     // D-2 (auditoría 22-sep): entre que se pidió la reserva y se aprueba puede
     // pasar de todo — bono agotado en otra clase, plan dado de baja. La RPC
     // revalida al confirmar y revierte si ya no cubre la clase: la reserva
     // SIGUE pendiente, mismo criterio que LIMITE_SEMANAL de arriba.
     if (esCodigoReserva(error.message, 'SIN_ENTITLEMENT')) {
-      return { error: 'La socia ya no tiene un plan o bono activo que cubra esta clase. La reserva sigue pendiente: recházala o pídele que renueve antes de aprobarla.' };
+      return { error: 'La socia ya no tiene un plan o bono activo que cubra esta clase. La reserva sigue pendiente: rechazala o pedile que renueve antes de aprobarla.' };
     }
     // R-1 (auditoría 22-sep): mientras la reserva esperaba aprobación pudo
     // apuntarse a otra clase o pedir una cita en el mismo hueco — la RPC
     // ahora lo comprueba también aquí (ya lo hacía en lista de espera).
     if (esCodigoReserva(error.message, 'CONFLICTO_HORARIO')) {
-      return { error: 'La socia ya tiene otra clase o cita a esa misma hora. La reserva sigue pendiente: recházala o resuélvelo con ella.' };
+      return { error: 'La socia ya tiene otra clase o cita a esa misma hora. La reserva sigue pendiente: rechazala o resolvelo con ella.' };
     }
     // RES-2 (auditoría 2026-09-16): la RPC ahora respeta `fecha_en_cierre`
     // (antes no lo hacía, aunque la cabecera de la migración decía que sí).
     // Sin traducir caería en el `error.message` a secas de abajo, el mismo
     // hueco que ya se cerró para `crearReservaPublica`.
     if (error.message.includes('ESTUDIO_CERRADO')) {
-      return { error: 'El estudio está cerrado ese día. La reserva sigue pendiente: recházala o espera a que se quite el cierre.' };
+      return { error: 'El estudio está cerrado ese día. La reserva sigue pendiente: rechazala o esperá a que se quite el cierre.' };
     }
     return { error: error.message };
   }
@@ -4346,10 +4346,10 @@ export async function aceptarOfertaListaEspera(params: {
     }
     return {
       error: resultado === 'CONFLICTO_HORARIO'
-        ? 'Ya tienes otra clase o cita a esa misma hora: no hemos podido confirmarte este lugar.'
+        ? 'Ya tenés otra clase o cita a esa misma hora: no hemos podido confirmarte este lugar.'
         : resultado === 'SIN_ENTITLEMENT'
-          ? 'Ya no tienes un plan o bono activo que cubra esta clase: no hemos podido confirmarte este lugar.'
-          : 'Ya has alcanzado el máximo de clases de tu plan esta semana: no hemos podido confirmarte este lugar.',
+          ? 'Ya no tenés un plan o bono activo que cubra esta clase: no hemos podido confirmarte este lugar.'
+          : 'Ya alcanzaste el máximo de clases de tu plan esta semana: no hemos podido confirmarte este lugar.',
     };
   }
 
@@ -4948,7 +4948,7 @@ export async function cancelarReservaPublica(params: {
     const { data: sesionRow } = await admin.from('sesiones')
       .select('inicio').eq('id', reservaRow.sesion_id as string).maybeSingle();
     if (sesionRow?.inicio && new Date(sesionRow.inicio as string).getTime() <= Date.now()) {
-      return { error: 'Esta clase ya ha empezado: habla con el estudio si necesitas anularla.' as const };
+      return { error: 'Esta clase ya ha empezado: habla con el estudio si necesitás anularla.' as const };
     }
   }
 
@@ -5035,9 +5035,9 @@ const TEXTOS_PLAZA_FIJA_PANEL: TextosPlazaFija = {
 };
 
 export const TEXTOS_PLAZA_FIJA_ALUMNA: TextosPlazaFija = {
-  sinAutorizacion: 'Esta clase necesita que el estudio te dé acceso. Escríbeles y te la abren.',
-  sinCuota: 'La clase fija es para quien tiene una cuota activa que incluya esta clase. Con bono, resérvala clase a clase.',
-  duplicada: 'Ya tienes una clase fija en ese horario',
+  sinAutorizacion: 'Esta clase necesita que el estudio te dé acceso. Escribiles y te la abren.',
+  sinCuota: 'La clase fija es para quien tiene una cuota activa que incluya esta clase. Con bono, reservala clase a clase.',
+  duplicada: 'Ya tenés una clase fija en ese horario',
   sitioOcupado: 'Ese sitio ya no está libre en ese horario — contacta con el estudio',
 };
 
@@ -5087,11 +5087,11 @@ export async function validarPlazaFijaDesdeSesion(
   ]);
   if (!socio) return { ok: false as const, error: 'Cliente no encontrada' };
   if (!ses) return { ok: false as const, error: 'Clase no encontrada' };
-  if (ses.cancelada) return { ok: false as const, error: 'Esta clase está cancelada: elige otra del horario.' };
+  if (ses.cancelada) return { ok: false as const, error: 'Esta clase está cancelada: elegí otra del horario.' };
   const tipoClaseId = (ses.tipo_clase_id as string | null) ?? null;
   // Una clase sin sala (la importación de un horario sin columna de sala las dejaba así) no puede llevar clase fija: la plaza se ancla a
   // una sala y la base de datos la exige. Se dice qué hacer en vez de fallar con un «No se pudo guardar».
-  if (!ses.sala_id) return { ok: false as const, error: 'Esta clase no tiene sala asignada. Edítala en el calendario, elige su sala y vuelve a intentarlo.' };
+  if (!ses.sala_id) return { ok: false as const, error: 'Esta clase no tiene sala asignada. Editala en el calendario, elegí su sala y volvé a intentarlo.' };
   const salaId = ses.sala_id as string;
 
   // Niveles: sin esto se podía crear la plaza fija de una clase para la que no
@@ -5500,7 +5500,7 @@ async function aplicarEstadoPlazaFija(
       if (!cuota) return { error: textos.sinCuota };
       const exceso = params.socioId ? superaLimiteSemanal(cuota, activas) : null;
       if (exceso) {
-        return { error: `Tu cuota es de ${exceso.limite} ${exceso.limite === 1 ? 'clase' : 'clases'} por semana y ya tienes ${activas} ${activas === 1 ? 'clase fija activa' : 'clases fijas activas'}.` };
+        return { error: `Tu cuota es de ${exceso.limite} ${exceso.limite === 1 ? 'clase' : 'clases'} por semana y ya tenés ${activas} ${activas === 1 ? 'clase fija activa' : 'clases fijas activas'}.` };
       }
     }
   }
@@ -5595,11 +5595,11 @@ export async function pausarPlazaFijaStaff(
     if (!pausa) {
       const v = await volverDePausaPlazaFija(admin, actual, { forzar: true });
       if ('error' in v) return { error: v.error };
-      if (v.accion !== 'VOLVER') return { error: 'Su sitio lo tiene ahora otro cliente: cámbiale el sitio de la clase fija o quítasela.' };
+      if (v.accion !== 'VOLVER') return { error: 'Su sitio lo tiene ahora otro cliente: cambiale el sitio de la clase fija o quitásela.' };
       return { ok: true, plaza: v.plaza, canceladas: [], mantenidas: [], fallidas: 0, creadas: v.creadas };
     }
     // Hacer que empiece más tarde le devolvería un sitio que ya puede tener otra.
-    if (pausa.desde > hoy) return { error: 'La pausa ya ha empezado y su sitio está libre: solo puedes cambiar hasta cuándo dura, o quitarla.' };
+    if (pausa.desde > hoy) return { error: 'La pausa ya ha empezado y su sitio está libre: solo podés cambiar hasta cuándo dura, o quitarla.' };
     const { data, error } = await admin.from('plazas_fijas')
       .update({ pausa_desde: pausa.desde, pausa_hasta: pausa.hasta })
       .eq('id', plazaId).eq('studio_id', studioId).eq('estado', 'PAUSADA').eq('pausa_libera_sitio', true)
@@ -5888,7 +5888,7 @@ export async function solicitarPlazaFijaAlumna(
     .select('plaza_fija_solicitar_desde_app').eq('id', p.studioId).maybeSingle();
   if (errStudio) throw new Error(errStudio.message);
   if (studio?.plaza_fija_solicitar_desde_app !== true) {
-    return { error: 'Tu estudio da las clases fijas en recepción: pídesela a ellos.', status: 403 };
+    return { error: 'Tu estudio da las clases fijas en recepción: pedísela a ellos.', status: 403 };
   }
   // La fecha de fin la calcula el servidor a partir de una duración cerrada: nunca se acepta una fecha del cliente.
   const hoy = hoyEnEstudio();
@@ -5910,7 +5910,7 @@ export async function solicitarPlazaFijaAlumna(
     ...(duracion.hasta ? { duracion_meses: duracion.meses, vigencia_hasta_propuesta: duracion.hasta } : {}),
   }).select('id').single();
   if (error) {
-    if (error.code === '23505') return { error: 'Ya has pedido esta clase fija: tu estudio te contestará.', status: 409 };
+    if (error.code === '23505') return { error: 'Ya pediste esta clase fija: tu estudio te contestará.', status: 409 };
     throw new Error(error.message);
   }
   // Aprobación automática (ajuste del estudio): si pasa sus reglas, se da ya y NO se avisa al estudio de una petición que no tiene
@@ -5943,13 +5943,13 @@ export async function solicitarPausaPlazaFijaAlumna(
   ]);
   if (errStudio) throw new Error(errStudio.message);
   if (studio?.plaza_fija_pausa_desde_app !== true) {
-    return { error: 'Tu estudio gestiona las pausas en recepción: pídesela a ellos.', status: 403 };
+    return { error: 'Tu estudio gestiona las pausas en recepción: pedísela a ellos.', status: 403 };
   }
   if (!fila) return { error: 'Clase fija no encontrada', status: 404 };
   const plaza = plazaFijaDeFila(fila as unknown as Record<string, unknown>);
   if (plaza.estado !== 'ACTIVA') return { error: 'Tu clase fija ya está en pausa.', status: 400 };
   if (estadoPausa(plaza, hoy) !== 'sin_pausa') {
-    return { error: 'Tu clase fija ya tiene una pausa: si quieres cambiarla, habla con tu estudio.', status: 400 };
+    return { error: 'Tu clase fija ya tiene una pausa: si querés cambiarla, habla con tu estudio.', status: 400 };
   }
   const motivo = validarPausa(p.desde, p.hasta, hoy);
   if (motivo) return { error: motivo, status: 400 };
@@ -5959,7 +5959,7 @@ export async function solicitarPausaPlazaFijaAlumna(
     desde_propuesta: p.desde, hasta_propuesta: p.hasta,
   }).select('id').single();
   if (error) {
-    if (error.code === '23505') return { error: 'Ya has pedido una pausa para esta clase fija: tu estudio te contestará.', status: 409 };
+    if (error.code === '23505') return { error: 'Ya pediste una pausa para esta clase fija: tu estudio te contestará.', status: 409 };
     throw new Error(error.message);
   }
   const { emitirPeticionPlazaFija } = await import('@/lib/notifications/emit');
@@ -5997,7 +5997,7 @@ export async function dejarPlazaFijaAlumna(
   // Las clases fijas con NOMBRE se piden desde la app aunque «Peticiones desde su app» esté apagado (ese ajuste es solo para
   // pedir plaza en una clase suelta), así que dejarlas tampoco depende de él. Una plaza suelta, sí.
   if (!fila.clase_fija_id && studio?.plaza_fija_solicitar_desde_app !== true) {
-    return { error: 'Tu estudio gestiona las clases fijas en recepción: pídeselo a ellos.', status: 403 };
+    return { error: 'Tu estudio gestiona las clases fijas en recepción: pedíselo a ellos.', status: 403 };
   }
 
   const ids = [fila.id as string];
@@ -6018,7 +6018,7 @@ export async function dejarPlazaFijaAlumna(
     canceladas += r.canceladas.length; mantenidas += r.mantenidas.length; fallidas += r.fallidas;
   }
   // Ninguna se pudo dejar: no se dice que sí.
-  if (sinDejar === ids.length) return { error: 'No se ha podido dejar tu clase fija. Inténtalo de nuevo o habla con tu estudio.', status: 500 };
+  if (sinDejar === ids.length) return { error: 'No se ha podido dejar tu clase fija. Intentalo de nuevo o hablá con tu estudio.', status: 500 };
   return { ok: true, plazas: ids.length - sinDejar, canceladas, mantenidas, fallidas, sinDejar };
 }
 
@@ -6207,7 +6207,7 @@ export async function resolverPeticionPlazaFija(
   if (error) throw new Error(error.message);
   if (!fila) return { error: 'Petición no encontrada', status: 404 };
   const sol = fila as unknown as FilaPeticion & { estado: string };
-  const yaResuelta = { error: 'Esta petición ya está resuelta. Recarga la página.', status: 409 } as const;
+  const yaResuelta = { error: 'Esta petición ya está resuelta. Recargá la página.', status: 409 } as const;
   if (sol.estado !== 'PENDIENTE') return yaResuelta;
   // La puerta de lo automático es estrecha a propósito: aunque quien llame se equivoque, esto solo aprueba solo lo que el estudio
   // ya decidió que se puede aprobar solo.
@@ -6326,13 +6326,13 @@ export async function resolverPeticionPlazaFija(
     const franjaActual = ses?.inicio ? franjaLocalDe(ses.inicio as string) : null;
     const horaActual = franjaActual ? `${String(franjaActual.hora).padStart(2, '0')}:${String(franjaActual.minuto).padStart(2, '0')}:00` : null;
     if (!franjaActual || franjaActual.dow !== sol.dia_semana || horaActual !== normalizarHoraInicio(sol.hora_inicio ?? '')) {
-      return { error: 'La clase que pidió ya no está en ese horario: dale el lugar desde su ficha o recházala.', status: 409 };
+      return { error: 'La clase que pidió ya no está en ese horario: dale el lugar desde su ficha o rechazala.', status: 409 };
     }
     // Si pidió una duración, la plaza llega hasta la fecha que se fijó AL PEDIR (la misma que se le dijo). Si ya pasó (la
     // petición esperó más que la duración), no hay nada que dar: se rechaza desde la bandeja.
     const hastaPedida = sol.vigencia_hasta_propuesta ?? null;
     if (hastaPedida && hastaPedida < hoyEnEstudio()) {
-      return { error: 'La duración que pidió ya ha pasado antes de que se contestara: recházala y que la vuelva a pedir.', status: 409 };
+      return { error: 'La duración que pidió ya ha pasado antes de que se contestara: rechazala y que la vuelva a pedir.', status: 409 };
     }
     // Se reclama ANTES de crear la plaza. Al revés —crear y luego reclamar— dos
     // personas aprobando lo mismo a la vez (recepción en el iPad y la propietaria
@@ -6356,7 +6356,7 @@ export async function resolverPeticionPlazaFija(
         : { error: r.error, status: 400 };
     }
     await anotar({ resultado_plaza_id: r.plaza.id });
-    const proxima = r.primeraFecha ? ' Ya tienes reservada la próxima clase.' : '';
+    const proxima = r.primeraFecha ? ' Ya tenés reservada la próxima clase.' : '';
     await responder(p.automatica
       ? `Tu clase fija de ${franja} está confirmada.${proxima}`
       : `Tu estudio te ha dado la clase fija de ${franja}.${proxima}`);
@@ -6393,11 +6393,11 @@ export async function resolverPeticionPlazaFija(
     }
     if (v.accion !== 'VOLVER') {
       await reabrir('APROBADA');
-      return { error: 'Su sitio lo tiene ahora otro cliente: cámbiale el sitio desde su ficha o quítale el lugar.', status: 409 };
+      return { error: 'Su sitio lo tiene ahora otro cliente: cambiale el sitio desde su ficha o quitale el lugar.', status: 409 };
     }
     await anotar({ resultado_plaza_id: v.plaza.id });
     await responder(`Tu clase fija de ${franja} vuelve después de tu pausa.`);
-    return { ok: true, mensaje: 'Vuelve a su clase fija' };
+    return { ok: true, mensaje: 'Volvé a su clase fija' };
   }
   // Rechazar la vuelta quita la plaza. Primero se reclama la petición (nadie la
   // aprueba mientras tanto); si quitar la plaza falla, vuelve a quedar pendiente.
@@ -7247,7 +7247,7 @@ export async function actualizarSociaPublica(params: {
     const nuevoEmail = String(params.cambios.email ?? '').trim().toLowerCase();
     const actual = (socia.email ?? '').trim().toLowerCase();
     if (nuevoEmail && nuevoEmail !== actual) {
-      return { error: 'El email no se puede cambiar desde aquí todavía. Escribe a tu estudio para actualizarlo.' as const };
+      return { error: 'El email no se puede cambiar desde acá todavía. Escribí a tu estudio para actualizarlo.' as const };
     }
   }
 
@@ -7294,7 +7294,7 @@ export async function actualizarSociaPublica(params: {
     const url = db.foto_url;
     if (url === null || url === '') db.foto_url = null;
     else if (url !== params.socioId) {
-      return { error: 'Esa foto no es válida. Súbela desde tu perfil.' as const };
+      return { error: 'Esa foto no es válida. Subila desde tu perfil.' as const };
     }
   }
   // Aceptación del contrato: ya NO se escribe aquí. Guardaba la fecha y el
@@ -7349,7 +7349,7 @@ export async function canjearRecompensaPublica(params: {
       .eq('id', redemptionId).eq('studio_id', params.studioId).maybeSingle();
     if (!data || data.socio_id !== params.socioId) return null;
     if (data.estado === 'CANCELADO') {
-      return { error: 'Este canje se ha cancelado. Vuelve a intentarlo.' as const };
+      return { error: 'Este canje se ha cancelado. Volvé a intentarlo.' as const };
     }
     const { data: it } = await admin.from('reward_catalog').select('efecto, nombre')
       .eq('id', params.catalogItemId).eq('studio_id', params.studioId).maybeSingle();
@@ -7363,9 +7363,9 @@ export async function canjearRecompensaPublica(params: {
       });
       const lect = leerResultadoClaseGratis(r);
       if (lect === 'TOPE') {
-        return { error: 'Ya tienes el máximo de clases pendientes de recuperar. Usa alguna antes de canjear esta.' as const };
+        return { error: 'Ya tenés el máximo de clases pendientes de recuperar. Usá alguna antes de canjear esta.' as const };
       }
-      if (!lect) return { error: 'No hemos podido completar tu canje. Inténtalo de nuevo.' as const };
+      if (!lect) return { error: 'No hemos podido completar tu canje. Intentalo de nuevo.' as const };
     }
     return {
       ok: true as const, redemptionId, codigo: data.codigo as string,
@@ -7412,7 +7412,7 @@ export async function canjearRecompensaPublica(params: {
     }
     const m = canjeErr.message;
     if (m.includes('SIN_STOCK')) return { error: 'Esta recompensa está agotada.' as const };
-    if (m.includes('LIMITE_ALCANZADO')) return { error: 'Ya has canjeado esta recompensa el máximo de veces.' as const };
+    if (m.includes('LIMITE_ALCANZADO')) return { error: 'Ya canjeaste esta recompensa el máximo de veces.' as const };
     if (m.includes('FUERA_DE_VIGENCIA')) return { error: 'Esta recompensa no está disponible ahora mismo.' as const };
     if (m.includes('NO_DISPONIBLE')) return { error: 'Esta recompensa ya no está disponible.' as const };
     if (m.includes('SALDO_INSUFICIENTE')) return { error: 'Saldo insuficiente' as const };
@@ -7456,7 +7456,7 @@ export async function canjearRecompensaPublica(params: {
       return { error: 'No se ha podido activar tu clase. Se han devuelto tus créditos.' as const };
     }
     if (lectura === 'TOPE') {
-      return { error: 'Ya tienes el máximo de clases pendientes de recuperar. Usa alguna antes de canjear esta.' as const };
+      return { error: 'Ya tenés el máximo de clases pendientes de recuperar. Usá alguna antes de canjear esta.' as const };
     }
     if (lectura === 'NO_PENDIENTE') {
       // El estudio lo canceló (o ya estaba resuelto) entre medias: no se
@@ -8509,7 +8509,7 @@ export async function dbGuardarIntegracion(
   const claves = clavesDelEntorno();
   const { config, enClaro } = cifrarConfigIntegracion(studioId, datos.tipo, datos.config, claves);
   // Solo si lleva un secreto (token o clave de API): sin él no hay nada que cifrar.
-  if (enClaro && sinClaveDeCifrado(claves)) return { ok: false, error: 'No se ha podido guardar la clave de la integración. Avísanos.' };
+  if (enClaro && sinClaveDeCifrado(claves)) return { ok: false, error: 'No se ha podido guardar la clave de la integración. Avisanos.' };
   const row = {
     // El id de la fila que ya hay: un upsert con otro id cambiaría su clave primaria.
     id: existente?.id ?? `intg-${datos.tipo.toLowerCase()}-${uid()}`,

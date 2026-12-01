@@ -159,7 +159,7 @@ export function ResumenNuevo(props: ResumenNuevoProps) {
               href={props.puedeIr('/calendario') ? '/calendario' : null}
               valor={String(ocupacionHoy.clases)}
               arriba={`${ocupacionHoy.ocupadas}`}
-              abajo={ocupacionHoy.ocupadas === 1 ? 'cliente apuntado' : 'clientes apuntados'}
+              abajo={ocupacionHoy.ocupadas === 1 ? 'cliente anotado' : 'clientes anotados'}
             />
           )}
           <TarjetaCifra
@@ -211,7 +211,7 @@ export function ResumenNuevo(props: ResumenNuevoProps) {
             props.pendientesTotal > 0 ? props.pagosPendientes : (
               <VacioPositivo
                 titulo="Cobros al día"
-                texto="Nadie te debe nada ahora mismo. Cuando un recibo quede pendiente, lo cobrarás desde aquí."
+                texto="Nadie te debe nada ahora mismo. Cuando un recibo quede pendiente, lo cobrarás desde acá."
               />
             )
           )}
@@ -240,7 +240,7 @@ export function ResumenNuevo(props: ResumenNuevoProps) {
 /** Lo que va al lado de las clientas activas: con cero clientas no hay «todas han venido». */
 function ladoClientas(activas: number | null, sinVenir: number | null): { arriba?: ReactNode; abajo: ReactNode } {
   if (activas === null || sinVenir === null) return { abajo: 'Contando…' };
-  if (activas === 0 && sinVenir === 0) return { abajo: 'Aún no tienes clientes activos' };
+  if (activas === 0 && sinVenir === 0) return { abajo: 'Aún no tenés clientes activos' };
   if (sinVenir === 0) return { arriba: 'Todas', abajo: 'han venido en 30 días' };
   return { arriba: <span style={{ color: 'var(--warning)' }}>{sinVenir} sin venir</span>, abajo: 'en 30 días' };
 }
@@ -314,7 +314,7 @@ function GraficaReservas({ reservas, hoy, href }: { reservas: ReturnType<typeof 
         puntos={ultimos.map(d => ({ eje: diaCorto(d.clave), nombre: diaLargo(d.clave), valor: d.valor }))}
         formato={n => `${n} reserva${n === 1 ? '' : 's'}`}
         enteros
-        vacio="Cada reserva que hagan tus clientes, desde tu página o en el mostrador, sumará aquí."
+        vacio="Cada reserva que hagan tus clientes, desde tu página o en el mostrador, sumará acá."
       />
     </TarjetaGrafica>
   );
@@ -401,7 +401,7 @@ function Actividad({ actividad, verTodo }: { actividad: ActividadResumen[]; verT
       />
       {actividad.length === 0 ? (
         <p className="mt-3 rounded-2xl bg-muted/60 px-4 py-4 text-[13px] text-muted-foreground text-pretty">
-          Aquí verás cada reserva, alta y cobro en cuanto pasen.
+          Acá verás cada reserva, alta y cobro en cuanto pasen.
         </p>
       ) : (
         <ul className="mt-3 flex flex-col gap-2">
@@ -519,7 +519,7 @@ function ResumenLimpio(props: ResumenNuevoProps & {
           <div className="flex min-w-0 flex-col gap-5">
             {verFinanzas && visible('principal') && (
               props.pendientesTotal > 0 ? props.pagosPendientes : (
-                <VacioPositivo titulo="Cobros al día" texto="Nadie te debe nada ahora mismo. Cuando un recibo quede pendiente, lo cobrarás desde aquí." />
+                <VacioPositivo titulo="Cobros al día" texto="Nadie te debe nada ahora mismo. Cuando un recibo quede pendiente, lo cobrarás desde acá." />
               )
             )}
             {verFinanzas && visible('ingresos') && <GraficaIngresos recibos={recibos} hoy={hoy} alDia={alDia} href={props.puedeIr('/informes') ? '/informes' : null} />}

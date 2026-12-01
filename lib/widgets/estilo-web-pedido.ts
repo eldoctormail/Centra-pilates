@@ -20,7 +20,7 @@ export const MENSAJE_PEDIDO_ESTILO_INVALIDO = 'Los cambios de estilo no son vál
 
 /** 409: lo publicado ya no es lo que la dueña tenía en pantalla (otra pestaña, u otra escritura del tema). */
 export const MENSAJE_ESTILO_WEB_CAMBIADO =
-  'El estilo de tus widgets acaba de cambiar desde otra pestaña. Recarga la página para ver el de ahora.';
+  'El estilo de tus widgets acaba de cambiar desde otra pestaña. Recargá la página para ver el de ahora.';
 
 export interface PedidoEstiloWeb {
   /** Lo que se aplica. `null` = nada elegido (se guarda como ausente). */

@@ -56,7 +56,7 @@ export function PuertaAppInstructora({ studioId, slug, nombre }: { studioId: str
       <main className="min-h-dvh flex items-center justify-center px-4" data-testid="puerta-sin-confirmar">
         <div className="w-full max-w-sm space-y-3 text-center">
           <p className="text-[14px] font-medium text-foreground">No hemos podido comprobar tu acceso a {nombre}.</p>
-          <p className="text-[13px] text-muted-foreground">Recarga la página. Si das clase aquí, tu trabajo está en la app del estudio.</p>
+          <p className="text-[13px] text-muted-foreground">Recargá la página. Si das clase acá, tu trabajo está en la app del estudio.</p>
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
@@ -87,7 +87,7 @@ export function PuertaAppInstructora({ studioId, slug, nombre }: { studioId: str
             En {nombre} tu trabajo está en la app del estudio
           </h1>
           <p className="text-[13px] text-muted-foreground">
-            Tu agenda, pedir una baja, pasar lista, tus clientes y los mensajes, desde el móvil.
+            Tu agenda, pedir una baja, pasar lista, tus clientes y los mensajes, desde el celular.
           </p>
         </div>
         {slug ? (
@@ -99,11 +99,11 @@ export function PuertaAppInstructora({ studioId, slug, nombre }: { studioId: str
             Abrir la app de {nombre}
           </a>
         ) : (
-          <p className="text-[13px] text-foreground">Pide al estudio el enlace de su app.</p>
+          <p className="text-[13px] text-foreground">Pedí al estudio el enlace de su app.</p>
         )}
         {destino === 'elegir' && (
           <div className="space-y-2 border-t border-border pt-4">
-            <p className="text-[12px] text-muted-foreground">¿Vienes a llevar otra sede? Cámbiala aquí:</p>
+            <p className="text-[12px] text-muted-foreground">¿Venís a llevar otra sede? Cambiala acá:</p>
             <div className="flex justify-center">
               <SedeActiva variante="topbar" />
             </div>

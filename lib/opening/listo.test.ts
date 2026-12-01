@@ -65,7 +65,7 @@ test('fiscal: el NIF de relleno del demo y los huecos en blanco no pasan', () =>
   assert.match(c.detalle, /NIF válido, razón social, ciudad/);
 });
 
-test('antelación: avisa si la primera clase aún no se puede reservar, sin bloquear', () => {
+test('antelación: avisá si la primera clase aún no se puede reservar, sin bloquear', () => {
   const c = evaluarListo(listo({ antelacionMaximaDias: 7 }), now, todo).find(x => x.id === 'antelacion')!;
   assert.equal(c.estado, 'FALTA');
   assert.equal(c.bloquea, false);

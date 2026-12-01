@@ -142,7 +142,7 @@ export async function exigirAlguno(
   if (!tieneAlguno(r.admin.permisos, permisos)) {
     return {
       error: NextResponse.json(
-        { error: `Necesitas uno de estos permisos: ${permisos.join(', ')}.` },
+        { error: `Necesitás uno de estos permisos: ${permisos.join(', ')}.` },
         { status: 403 },
       ),
     };

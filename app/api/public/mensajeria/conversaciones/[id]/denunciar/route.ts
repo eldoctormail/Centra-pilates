@@ -38,6 +38,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
     return NextResponse.json({ ok: true, mensaje: TEXTO_GRACIAS_DENUNCIA });
   } catch (e) {
-    return errorInterno('public/mensajeria/denunciar:POST', e, 'No se ha podido enviar la denuncia. Inténtalo otra vez.');
+    return errorInterno('public/mensajeria/denunciar:POST', e, 'No se ha podido enviar la denuncia. Intentalo otra vez.');
   }
 }

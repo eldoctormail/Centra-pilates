@@ -125,7 +125,7 @@ export function BloqueEuroPlaza({ datos, periodo, visible, textoPeriodo, hoy, da
         id="informe-euro-plaza" titulo={`${MONEDA_SIMBOLO} por lugar a la venta`}
         acciones={<EnlaceExplicador ref={enlaceRef} texto={`¿Qué es el ${MONEDA_SIMBOLO} por lugar?`} onAbrir={abrir} />}
       >
-        Cuánto entra por cada lugar que pones a la venta, hora a hora, contando también las vacías. Para comparar tus horas entre sí.
+        Cuánto entra por cada lugar que ponés a la venta, hora a hora, contando también las vacías. Para comparar tus horas entre sí.
       </CabeceraBloque>
 
       {aviso ? (
@@ -419,7 +419,7 @@ function Detalle({ ref, celda: c, textoPeriodo, nombres, onCerrar }: {
           nota={c.ejemplo && (
             <>
               Por ejemplo, {nombres.socia(c.ejemplo.socioId)}: pagó {euros(c.ejemplo.pagado)} en el periodo y ocupó {plural(c.ejemplo.plazasEnElPeriodo, 'lugar', 'lugares')},
-              {' '}así que cada una vale {euros(c.ejemplo.valorPlaza)}. Aquí ocupó {c.ejemplo.plazasAqui}: {euros(c.ejemplo.valorPlaza * c.ejemplo.plazasAqui)} de los {euros(c.repartido)}.
+              {' '}así que cada una vale {euros(c.ejemplo.valorPlaza)}. Acá ocupó {c.ejemplo.plazasAqui}: {euros(c.ejemplo.valorPlaza * c.ejemplo.plazasAqui)} de los {euros(c.repartido)}.
             </>
           )}
         />

@@ -90,7 +90,7 @@ test('⚠️ al cambiar, solo se suelta la tarjeta sustituida si era solo de cob
   };
   assert.equal(debeSoltarTarjetaSustituida(base), true);
   assert.equal(debeSoltarTarjetaSustituida({ ...base, pmSustituido: { ...base.pmSustituido, type: 'link' } }), true, 'un Link de cobros también');
-  assert.equal(debeSoltarTarjetaSustituida({ ...base, sustituida: null }), false, 'añadir no suelta nada');
+  assert.equal(debeSoltarTarjetaSustituida({ ...base, sustituida: null }), false, 'agregar no suelta nada');
   assert.equal(debeSoltarTarjetaSustituida({ ...base, sustituida: 'pm_nueva' }), false, 'la misma (webhook repetido)');
   assert.equal(debeSoltarTarjetaSustituida({ ...base, sepaDeLaFicha: 'pm_vieja' }), false);
   assert.equal(debeSoltarTarjetaSustituida({ ...base, pmSustituido: { ...base.pmSustituido, allow_redisplay: 'always' } }), false,

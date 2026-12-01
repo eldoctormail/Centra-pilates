@@ -54,7 +54,7 @@ export interface OpcionSustituta {
 }
 
 const MODO: Record<string, { nombre: string; texto: string; solo: boolean }> = {
-  manual: { nombre: 'manual', texto: 'te proponemos candidatas y tú das cada paso.', solo: false },
+  manual: { nombre: 'manual', texto: 'te proponemos candidatas y vos das cada paso.', solo: false },
   asistido: { nombre: 'asistido', texto: 'antes de avisar a nadie, te pedimos el visto bueno.', solo: false },
   autonomo: { nombre: 'autónomo', texto: 'avisamos solas y te lo contamos después.', solo: true },
   vacaciones: { nombre: 'vacaciones', texto: 'lo llevamos de principio a fin sin molestarte.', solo: true },
@@ -142,10 +142,10 @@ export function SustitutaDeClase({
                   {modo.solo ? 'Avisamos por orden a quien mejor encaja: ' : 'Las que mejor encajan: '}
                   <b className="font-semibold">{nombre(siguiente)}</b>{siguiente.motivo ? ` (${siguiente.motivo})` : ''}
                   {resto.length > 0 ? `, ${enumerar(resto.slice(0, 3))}` : ''}.{' '}
-                  {modo.solo ? 'La primera que acepte se queda la clase.' : 'Tú das el visto bueno antes de avisar a cada una, y la primera que acepte se queda la clase.'}
+                  {modo.solo ? 'La primera que acepte se queda la clase.' : 'Vos das el visto bueno antes de avisar a cada una, y la primera que acepte se queda la clase.'}
                 </>
               ) : (
-                'Ahora mismo nadie del equipo tiene puesta su disponibilidad a esa hora: el motor no tendría a quién avisar. Asígnala tú aquí abajo, o pide al equipo que ponga sus horas.'
+                'Ahora mismo nadie del equipo tiene puesta su disponibilidad a esa hora: el motor no tendría a quién avisar. Asignala vos acá abajo, o pedí al equipo que ponga sus horas.'
               )}
             </p>
             <p className="mt-1.5 text-[12.5px] text-muted-foreground">
@@ -168,7 +168,7 @@ export function SustitutaDeClase({
                     ? (resto.length > 0 ? `Si no puede, seguimos con ${enumerar(resto.slice(0, 3))}.` : '')
                     : 'Si no puede o no contesta, te lo contamos para que elijas a la siguiente.'}
                 </>
-              ) : 'No queda nadie a quien avisar: asígnala tú aquí abajo.'}
+              ) : 'No queda nadie a quien avisar: asignala vos acá abajo.'}
             </p>
           </>
         ) : sust!.estado === 'agotada' ? (
@@ -205,7 +205,7 @@ export function SustitutaDeClase({
       {/* Asignarla directamente: queda registrado como sustitución (historial,
           aviso a la sustituta en la app y, si quieres, a las clientas). */}
       <div className="rounded-xl border border-dashed border-border p-3.5">
-        <p className="text-[13.5px] font-semibold text-foreground">¿Ya sabes quién la da?</p>
+        <p className="text-[13.5px] font-semibold text-foreground">¿Ya sabés quién la da?</p>
         {opciones.length === 0 ? (
           <p className="mt-1.5 text-[12.5px] text-muted-foreground">Nadie más del equipo está libre a esa hora.</p>
         ) : (
@@ -218,7 +218,7 @@ export function SustitutaDeClase({
                   onChange={e => setElegida(e.target.value)}
                   className="min-h-11 w-full min-w-[10rem] cursor-pointer appearance-none truncate rounded-xl border border-border bg-background px-3 text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-fine:text-[13.5px]"
                 >
-                  <option value="">Elige una instructora</option>
+                  <option value="">Elegí una instructora</option>
                   {opciones.map(o => <option key={o.id} value={o.id}>{o.nombre}</option>)}
                 </select>
               </label>
@@ -239,7 +239,7 @@ export function SustitutaDeClase({
               ) : (
                 <label className="flex items-center gap-2 text-[12.5px] text-foreground">
                   <input type="checkbox" className="size-4 accent-[var(--brand)]" checked={avisarClientas} onChange={e => setAvisarClientas(e.target.checked)} />
-                  Avisar {apuntadas === 1 ? 'al cliente apuntado' : `a los ${apuntadas} clientes apuntados`}
+                  Avisar {apuntadas === 1 ? 'al cliente anotado' : `a los ${apuntadas} clientes anotados`}
                 </label>
               ))}
               {whatsapp && (

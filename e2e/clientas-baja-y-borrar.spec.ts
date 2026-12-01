@@ -181,7 +181,7 @@ test.describe('Clientes · acciones en bloque', () => {
 
     // El servidor lo rechazó: no se cuenta como enviado.
     // Y dice a QUIÉN no le ha salido, para saber con quién reintentar.
-    await expect(ventana.getByRole('status')).toHaveText('Enviado a 0. No ha salido el de María García Fernández: vuelve a intentarlo.');
+    await expect(ventana.getByRole('status')).toHaveText('Enviado a 0. No ha salido el de María García Fernández: volvé a intentarlo.');
     expect(envios.length).toBeGreaterThan(0);
     expect(envios[0]).toMatchObject({ tipo: 'bienvenida', socioId: 'soc-1' });
   });

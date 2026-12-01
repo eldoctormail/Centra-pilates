@@ -129,7 +129,7 @@ export async function soltarPagosEnMarchaAntesDeCobrar(
   const { data: fila, error: errFila } = await admin.from('recibos')
     .select('checkout_session_id, cobro_mostrador_pi, cobro_mostrador_checkout_session_id, cobro_off_session_clave')
     .eq('id', reciboId).eq('studio_id', studioId).maybeSingle();
-  if (errFila) return { ok: false, motivo: 'SIN_LEER', mensaje: 'No se ha podido comprobar si tiene un cobro en marcha. Inténtalo otra vez.' };
+  if (errFila) return { ok: false, motivo: 'SIN_LEER', mensaje: 'No se ha podido comprobar si tiene un cobro en marcha. Intentalo otra vez.' };
   // Se está cobrando AHORA con su tarjeta o domiciliación guardada: no se cobra, y
   // antes de cerrarle el enlace o cancelar el datáfono para nada. El compare-and-set
   // de `confirmarCobro` lo vuelve a exigir (lib/billing/cobro-off-session-marca.ts).

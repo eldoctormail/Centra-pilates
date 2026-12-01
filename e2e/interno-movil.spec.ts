@@ -44,7 +44,7 @@ async function mockPanel(page: Page) {
     estudios: { total: 11, conActividad: 4, vacios: 7, altasUltimos30d: 3, suspendidos: 0 },
     actividad: { socias: 186, clases: 412, reservasHoy: 12, reservas7d: 64, reservas30d: 210 },
     altasPorMes: [{ mes: '2026-06', altas: 4 }, { mes: '2026-07', altas: 5 }],
-    onboarding: { activados: 2, totalConActividad: 4, pasoMasBloqueante: { id: 'horario', label: 'Configura tus horarios', pendientes: 2 } },
+    onboarding: { activados: 2, totalConActividad: 4, pasoMasBloqueante: { id: 'horario', label: 'Configurá tus horarios', pendientes: 2 } },
   }));
   await page.route('**/api/interno/facturacion**', r => json(r, {
     mrrEuros: 277, mrrEnPruebaEuros: 79, pagando: 3, enPrueba: 1, impagos: 1, manuales: 4,
@@ -52,7 +52,7 @@ async function mockPanel(page: Page) {
     pruebasQueAcaban: [],
     lineas: [
       linea({ tipo: 'cadena', id: 'c1', nombre: 'Pilates Boutique', sedes: 4, estado: 'pagando', eurosMes: 149, planEnBd: 'CADENA', renuevaEl: hace(-16) }),
-      linea({ id: 'e3', nombre: 'Pilates Eixample', estado: 'impago', motivoDescuadre: 'Stripe dice «past_due» y aquí sigue con acceso' }),
+      linea({ id: 'e3', nombre: 'Pilates Eixample', estado: 'impago', motivoDescuadre: 'Stripe dice «past_due» y acá sigue con acceso' }),
       linea({ id: 'e6', nombre: 'Centre Pilates Vic', estado: 'manual', estadoEnBd: null }),
     ],
   }));
@@ -103,7 +103,7 @@ const PANTALLAS: Array<[string, string, string]> = [
   ['Equipo', '/interno/equipo', 'Meri'],
 ];
 
-test.describe('El panel interno cabe en un móvil', () => {
+test.describe('El panel interno cabe en un celular', () => {
   for (const [nombre, ruta, ancla] of PANTALLAS) {
     test(`${nombre} no desborda a lo ancho`, async ({ page }) => {
       await mockPanel(page);

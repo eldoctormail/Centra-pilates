@@ -62,4 +62,4 @@ export function ofrecerBizum(pedido: boolean, tipoPlan: string | null | undefine
  * `/api/pos/recibo` y la hoja de cobro).
  */
 export const MENSAJE_BIZUM_EN_CUOTA =
-  'Bizum no sirve para una cuota: no deja método guardado y la renovación no podría cobrarse sola. Cobra con tarjeta o datáfono.';
+  'Bizum no sirve para una cuota: no deja método guardado y la renovación no podría cobrarse sola. Cobrá con tarjeta o datáfono.';

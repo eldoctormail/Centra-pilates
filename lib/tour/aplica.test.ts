@@ -25,7 +25,7 @@ test('se puede activar a mano en un estudio de una cadena: la exclusión de las 
   assert.equal(visitaObligatoria({ ...nuevo, cadenaId: 'cad-1' } as EstudioParaVisita, 'PROPIETARIO'), true);
 });
 
-test('no empieza encima de la bienvenida: espera a que se haya visto', () => {
+test('no empieza encima de la bienvenida: esperá a que se haya visto', () => {
   assert.equal(visitaObligatoria({ ...nuevo, bienvenidaVistaEn: null }, 'PROPIETARIO'), false);
   assert.equal(visitaObligatoria(null, 'PROPIETARIO'), false);
 });

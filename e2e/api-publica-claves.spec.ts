@@ -41,7 +41,7 @@ async function abrir(page: Page, opts: { activada: boolean; falloCrear?: boolean
     }
     const cuerpo = r.request().postDataJSON() as { alcance?: string };
     posts.push(cuerpo);
-    if (opts.falloCrear) return json(r, { error: 'No puedes dar estos permisos: pagos:leer.' }, 400);
+    if (opts.falloCrear) return json(r, { error: 'No podés dar estos permisos: pagos:leer.' }, 400);
     return json(r, {
       clave: CLAVE,
       detalle: {
@@ -69,7 +69,7 @@ test('crear una clave la enseña una vez, con los permisos de contabilidad por d
   await cajon(page).getByRole('button', { name: /Crear una clave/ }).click();
   await cajon(page).getByRole('button', { name: 'Crear la clave' }).click();
 
-  await expect(cajon(page).getByText(/Cópiala ahora: no la volverás a ver/)).toBeVisible();
+  await expect(cajon(page).getByText(/Copiala ahora: no la volverás a ver/)).toBeVisible();
   await expect(cajon(page).getByLabel('Clave de API')).toHaveValue(CLAVE);
   expect(posts.length, 'la petición de crear tiene que salir').toBeGreaterThan(0);
   const cuerpo = posts[0] as { nombre: string; scopes: string[]; caducaEnDias: number | null; alcance: string };
@@ -90,7 +90,7 @@ test('si el servidor dice que no, se dice por qué y no aparece ninguna clave', 
   await cajon(page).getByRole('button', { name: /Crear una clave/ }).click();
   await cajon(page).getByRole('button', { name: 'Crear la clave' }).click();
 
-  await expect(cajon(page).getByRole('alert')).toContainText('No puedes dar estos permisos');
+  await expect(cajon(page).getByRole('alert')).toContainText('No podés dar estos permisos');
   expect(posts.length, 'la petición tiene que haber salido: si no, este test no prueba nada').toBeGreaterThan(0);
   await expect(cajon(page).getByLabel('Clave de API')).toHaveCount(0);
   await expect(cajon(page).getByText(/no la volverás a ver/)).toHaveCount(0);

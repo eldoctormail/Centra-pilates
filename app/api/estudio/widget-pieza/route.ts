@@ -69,6 +69,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ id: data.id, config: data.config, actualizadoEn: data.actualizado_en });
   } catch (e) {
-    return errorInterno('estudio:widget-pieza', e, 'No se han podido aplicar los cambios. Vuelve a intentarlo.');
+    return errorInterno('estudio:widget-pieza', e, 'No se han podido aplicar los cambios. Volvé a intentarlo.');
   }
 }

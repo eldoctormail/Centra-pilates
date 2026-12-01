@@ -62,7 +62,7 @@ export function textoBaja(estado: EstadoBajaVista, sustituta?: string | null): {
     case 'buscando': return { titulo: 'Buscando quién la cubra', detalle: sigueATuNombre };
     case 'cubierta': return { titulo: sustituta ? `La cubre ${sustituta}` : 'Ya hay quien la cubra', detalle: '' };
     case 'sin-cubrir': return { titulo: 'Nadie ha podido cubrirla', detalle: `Lo decide el estudio. ${sigueATuNombre}` };
-    case 'resuelta': return { titulo: 'El estudio lo ha resuelto', detalle: 'Si tienes dudas, escribe al estudio.' };
+    case 'resuelta': return { titulo: 'El estudio lo ha resuelto', detalle: 'Si tenés dudas, escribí al estudio.' };
   }
 }
 
@@ -232,10 +232,10 @@ export interface OfertaSustitucion {
  */
 export function textoMotivoOferta(motivo: string | undefined): string {
   switch (motivo) {
-    case 'ya_aceptaste': return 'Ya nos dijiste que la cubres. La tienes en tu agenda.';
-    case 'ya_rechazaste': return 'Ya nos dijiste que esta no podías. No tienes que hacer nada más.';
+    case 'ya_aceptaste': return 'Ya nos dijiste que la cubrís. La tenés en tu agenda.';
+    case 'ya_rechazaste': return 'Ya nos dijiste que esta no podías. No tenés que hacer nada más.';
     case 'clase_ya_empezada': return 'Esta clase ya ha empezado.';
-    case 'conflicto_horario': return 'Ya tienes otra clase a esa hora, así que no podemos darte esta.';
+    case 'conflicto_horario': return 'Ya tenés otra clase a esa hora, así que no podemos darte esta.';
     case 'ya_no_te_toca': return 'Ya se lo estamos preguntando a otra persona.';
     case 'no_encontrada': return 'Esta petición ya no existe.';
     default: return 'Otra persona la ha cubierto antes. ¡Gracias igualmente!';

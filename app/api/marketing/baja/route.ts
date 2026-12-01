@@ -43,12 +43,12 @@ export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token');
   const claim = verificarBajaMarketing(token);
   if (!claim) {
-    return pagina('Enlace no válido', 'Este enlace de baja no es válido. Si quieres dejar de recibir estos emails, contacta directamente con el estudio.');
+    return pagina('Enlace no válido', 'Este enlace de baja no es válido. Si querés dejar de recibir estos emails, contactá directamente con el estudio.');
   }
 
   const admin = getSupabaseAdmin();
   if (!admin) {
-    return pagina('No disponible ahora mismo', 'No hemos podido procesar tu baja en este momento. Inténtalo de nuevo más tarde o contacta con el estudio.');
+    return pagina('No disponible ahora mismo', 'No hemos podido procesar tu baja en este momento. Intentalo de nuevo más tarde o contactá con el estudio.');
   }
 
   // Auditoría 23ª pasada (4-sep-2026): el UPDATE no comprobaba `error` — el
@@ -70,7 +70,7 @@ export async function GET(req: NextRequest) {
   }
   if (error) {
     console.error('[marketing/baja] no se pudo escribir la baja', claim.socioId, error.message);
-    return pagina('No disponible ahora mismo', 'No hemos podido procesar tu baja en este momento. Inténtalo de nuevo más tarde o contacta con el estudio.');
+    return pagina('No disponible ahora mismo', 'No hemos podido procesar tu baja en este momento. Intentalo de nuevo más tarde o contactá con el estudio.');
   }
 
   return pagina('Baja confirmada', 'Ya no recibirás más emails de marketing de este estudio. Seguirás recibiendo los avisos necesarios para tus reservas y pagos.');

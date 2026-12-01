@@ -118,7 +118,7 @@ test('⚠️ apertura suave: el «no» dice el día en que se abre, no una aver�
 
 test('⚠️ tope de clases al día: el «no» dice qué día ya tiene clase, no una avería', async ({ page }) => {
   let intentos = 0;
-  const mensaje = 'Ya tienes una clase el jueves, 1 de octubre: en este estudio se reserva como mucho una al día.';
+  const mensaje = 'Ya tenés una clase el jueves, 1 de octubre: en este estudio se reserva como mucho una al día.';
   await page.route('**/api/public/reserva', (r) => {
     intentos += 1;
     return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: mensaje, codigo: 'max-por-dia' }) });

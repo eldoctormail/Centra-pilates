@@ -100,7 +100,7 @@ export function DevolucionesPendientes({ onToast }: { onToast: MostrarToast }) {
                   {previa.motivo === 'SIN_INSTRUMENTAR'
                     ? 'Este cobro es anterior al registro de entregas: no se sabe qué entregó.'
                     : previa.motivo === 'ESTADO_CAMBIADO'
-                      ? 'La suscripción ha cambiado desde el cobro, así que deshacerlo ya no sería exacto. Revísalo a mano.'
+                      ? 'La suscripción ha cambiado desde el cobro, así que deshacerlo ya no sería exacto. Revisalo a mano.'
                       : 'Este cobro no entregó nada, así que no hay nada que deshacer.'}
                 </p>
               )}

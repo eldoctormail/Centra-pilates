@@ -52,7 +52,7 @@ export type ResultadoTelefono =
  */
 export function normalizarTelefono(prefijo: string, numero: string): ResultadoTelefono {
   const pref = PREFIJOS.find((p) => p.codigo === prefijo);
-  if (!pref) return { ok: false, error: 'Elige el prefijo de tu país.' };
+  if (!pref) return { ok: false, error: 'Elegí el prefijo de tu país.' };
 
   let digitos = soloCifras(numero);
   const traePrefijo = numero.trim().startsWith('+') || numero.trim().startsWith('00');
@@ -65,15 +65,15 @@ export function normalizarTelefono(prefijo: string, numero: string): ResultadoTe
     }
     digitos = sinCeros.slice(pref.codigo.length);
   }
-  if (digitos.length === 0) return { ok: false, error: 'Escribe tu teléfono.' };
+  if (digitos.length === 0) return { ok: false, error: 'Escribí tu teléfono.' };
 
   if (pref.codigo === '34') {
     // Móviles 6/7 y fijos 8/9. Nueve cifras exactas.
     if (!/^[6-9]\d{8}$/.test(digitos)) {
-      return { ok: false, error: 'Revisa el teléfono: son 9 cifras y empieza por 6, 7, 8 o 9.' };
+      return { ok: false, error: 'Revisá el teléfono: son 9 cifras y empieza por 6, 7, 8 o 9.' };
     }
   } else if (digitos.length < pref.min || digitos.length > pref.max) {
-    return { ok: false, error: 'Revisa el teléfono: no tiene las cifras de ese país.' };
+    return { ok: false, error: 'Revisá el teléfono: no tiene las cifras de ese país.' };
   }
   return { ok: true, e164: `+${pref.codigo}${digitos}`, nacional: digitos };
 }

@@ -117,7 +117,7 @@ export default function PerfilInstructoraPage() {
           items={[
             { label: 'Tus datos', href: href('/equipo/perfil/datos') },
             { label: 'Contraseña y verificación', href: href('/equipo/perfil/seguridad') },
-            { label: 'Avisos en el móvil', href: href('/equipo/perfil/avisos') },
+            { label: 'Avisos en el celular', href: href('/equipo/perfil/avisos') },
           ]}
         />
 
@@ -208,14 +208,14 @@ export default function PerfilInstructoraPage() {
               label: e.nombre,
               // Cada estudio tiene su app; la sesión es la misma cuenta.
               href: e.actual ? href('/equipo') : `/portal/${encodeURIComponent(e.slug)}/equipo`,
-              valor: e.actual ? 'Estás aquí' : undefined,
+              valor: e.actual ? 'Estás acá' : undefined,
             }))}
           />
         )}
 
         {socia && (
           <ProfileSection
-            titulo="También eres cliente"
+            titulo="También sos cliente"
             items={[
               { label: 'Reservar una clase', href: href('/reservar') },
               { label: 'Mis clases como cliente', href: href('/mis-reservas') },

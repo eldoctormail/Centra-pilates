@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeVerFichaClinica(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver la ficha clínica' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver la ficha clínica' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'ai-ficha-clinica-clase', { max: 20, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;

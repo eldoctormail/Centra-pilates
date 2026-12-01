@@ -62,7 +62,7 @@ test('doble clic y Enter pegado: una sola petición de confirmar', async ({ page
 test('el servidor dice que no (409, sala ocupada): lo dice, no pone «Creada» y se puede reintentar', async ({ page }) => {
   const n = await conAcciones(page, {
     confirmar: (r, i) => i === 1
-      ? json(r, { error: 'La sala está ocupada a esa hora. Elige otra sala u otra hora. No se ha creado nada.', codigo: 'CONFLICTO' }, 409)
+      ? json(r, { error: 'La sala está ocupada a esa hora. Elegí otra sala u otra hora. No se ha creado nada.', codigo: 'CONFLICTO' }, 409)
       : json(r, { estado: 'EJECUTADA', resultado: { href: '/calendario', texto: 'Ver en Calendario' }, yaCreada: false }),
   });
   const tarjeta = await pedirAlAsistente(page);
@@ -77,7 +77,7 @@ test('el servidor dice que no (409, sala ocupada): lo dice, no pone «Creada» y
 });
 
 test('500 del servidor: error claro, sin «Creada», y con contador', async ({ page }) => {
-  const n = await conAcciones(page, { confirmar: (r) => json(r, { error: 'No he podido crearla ahora y no se ha creado nada. Puedes volver a intentarlo.', codigo: 'ERROR' }, 500) });
+  const n = await conAcciones(page, { confirmar: (r) => json(r, { error: 'No he podido crearla ahora y no se ha creado nada. Podés volver a intentarlo.', codigo: 'ERROR' }, 500) });
   const tarjeta = await pedirAlAsistente(page);
   await tarjeta.getByRole('button', { name: 'Confirmar' }).click();
   await expect(tarjeta.getByRole('alert')).toContainText('no se ha creado nada');
@@ -95,16 +95,16 @@ test('red caída: no dice que se creó; dice que no sabe y que reintentar no dup
 });
 
 test('403 (sin permiso): lo dice y no crea; 410 (caducada) cierra la tarjeta', async ({ page }) => {
-  const n = await conAcciones(page, { confirmar: (r) => json(r, { error: 'No tienes permiso para esto.', codigo: 'SIN_PERMISO' }, 403) });
+  const n = await conAcciones(page, { confirmar: (r) => json(r, { error: 'No tenés permiso para esto.', codigo: 'SIN_PERMISO' }, 403) });
   const tarjeta = await pedirAlAsistente(page);
   await tarjeta.getByRole('button', { name: 'Confirmar' }).click();
-  await expect(tarjeta.getByRole('alert')).toContainText('No tienes permiso');
+  await expect(tarjeta.getByRole('alert')).toContainText('No tenés permiso');
   expect(n.acc.confirmar).toBeGreaterThan(0);
   await expect(tarjeta.getByText('Creada', { exact: true })).toHaveCount(0);
 });
 
 test('la propuesta caducó en el servidor: la tarjeta lo dice y no queda Confirmar', async ({ page }) => {
-  const n = await conAcciones(page, { confirmar: (r) => json(r, { error: 'La propuesta caducó: pídeselo de nuevo a Centra.', codigo: 'CADUCADA' }, 410) });
+  const n = await conAcciones(page, { confirmar: (r) => json(r, { error: 'La propuesta caducó: pedíselo de nuevo a Centra.', codigo: 'CADUCADA' }, 410) });
   const tarjeta = await pedirAlAsistente(page);
   await tarjeta.getByRole('button', { name: 'Confirmar' }).click();
   await expect(tarjeta).toContainText('ha caducado y no se ha creado nada');
@@ -135,7 +135,7 @@ test('Cambiar algo: cancela la propuesta y deja el cursor en el campo del chat',
   const n = await conAcciones(page);
   const tarjeta = await pedirAlAsistente(page);
   await tarjeta.getByRole('button', { name: 'Cambiar algo' }).click();
-  await expect(tarjeta).toContainText('Dime qué cambiar');
+  await expect(tarjeta).toContainText('Decime qué cambiar');
   expect(n.acc.cancelar).toBeGreaterThan(0);
   await expect(page.locator('#asistente-pregunta')).toBeFocused();
 });
@@ -200,7 +200,7 @@ test('sala + clase vieja en el mismo turno: el servidor atiende una sola y el pa
       fin,
     ]) }),
   });
-  const tarjeta = await pedirAlAsistente(page, 'Créame una sala llamada reformer avanzado');
+  const tarjeta = await pedirAlAsistente(page, 'Creame una sala llamada reformer avanzado');
   expect(n.preguntas, 'el chat sí llegó a preguntar').toBeGreaterThan(0);
   await expect(chat(page).locator('[data-bloque="propuesta"]')).toHaveCount(1);
   await expect(tarjeta).toContainText('Crear una sala');

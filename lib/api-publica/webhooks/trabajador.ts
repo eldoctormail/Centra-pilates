@@ -249,7 +249,7 @@ async function apuntarResultado(
       ? { ...comun, estado: 'PENDIENTE', proximo_intento_en: decision.proximoIntentoEn.toISOString() }
       : { ...comun, estado: 'FALLIDA' };
   const { error } = await admin.from('api_webhook_entregas').update(cambios).eq('id', id);
-  if (error) Sentry.captureException(new Error(`apuntar entrega: ${error.message}`), { tags: { cron: 'api-webhooks' } });
+  if (error) Sentry.captureException(new Error(`anotar entrega: ${error.message}`), { tags: { cron: 'api-webhooks' } });
 }
 
 /**

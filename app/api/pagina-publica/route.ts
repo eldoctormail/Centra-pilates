@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(r.body, { status: r.status });
   } catch (e) {
     return errorInterno('pagina-publica:leer', e,
-      'No se ha podido leer la visibilidad de tu página. Vuelve a intentarlo.', 503);
+      'No se ha podido leer la visibilidad de tu página. Volvé a intentarlo.', 503);
   }
 }
 
@@ -85,13 +85,13 @@ export async function PUT(req: NextRequest) {
     if (error) throw error;
     // Sin fila tocada no se ha guardado nada: no se dice que sí.
     if (!filas || filas.length === 0)
-      return NextResponse.json({ error: 'No se ha encontrado tu estudio. Recarga la página y vuelve a intentarlo.' }, { status: 404 });
+      return NextResponse.json({ error: 'No se ha encontrado tu estudio. Recargá la página y volvé a intentarlo.' }, { status: 404 });
     return NextResponse.json({
       oculta: body.oculta,
       tieneClave: clave === undefined ? undefined : clave !== '',
     });
   } catch (e) {
     return errorInterno('pagina-publica:guardar', e,
-      'No se ha podido cambiar la visibilidad de la página. Vuelve a intentarlo.');
+      'No se ha podido cambiar la visibilidad de la página. Volvé a intentarlo.');
   }
 }

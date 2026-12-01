@@ -167,12 +167,12 @@ export async function crearAusencia(
       });
       return {
         ok: false, status: 500,
-        error: 'La ausencia se ha guardado, pero NO hemos podido bloquear esas fechas: bórrala y vuelve a crearla, o el motor de sustituciones seguirá proponiendo a esta instructora.',
+        error: 'La ausencia se ha guardado, pero NO hemos podido bloquear esas fechas: borrala y volvé a crearla, o el motor de sustituciones seguirá proponiendo a esta instructora.',
       };
     }
     return {
       ok: false, status: 500,
-      error: 'No se ha podido bloquear la disponibilidad de esas fechas. La ausencia no se ha guardado: vuelve a intentarlo.',
+      error: 'No se ha podido bloquear la disponibilidad de esas fechas. La ausencia no se ha guardado: volvé a intentarlo.',
     };
   }
 

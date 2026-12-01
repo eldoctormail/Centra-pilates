@@ -46,10 +46,10 @@ test('nadie baja: quitar o desactivar el nivel en el que está alguien, se detec
   assert.equal(quienBajaria([600], ANTES, [n('a', 0), n('c', 500)]), 0, 'quien está en otro nivel no se entera');
 });
 
-test('no es bajar: renombrar, bajar umbrales, añadir un nivel intermedio o subir (relajar el ritmo)', () => {
+test('no es bajar: renombrar, bajar umbrales, agregar un nivel intermedio o subir (relajar el ritmo)', () => {
   assert.equal(quienBajaria([300, 600], ANTES, [n('a', 0), n('b', 100), n('c', 400)]), 0);
   assert.equal(quienBajaria([300], ANTES, [n('a', 0), n('x', 100), n('b', 200), n('c', 500)]), 0, 'intermedio por debajo');
-  assert.equal(quienBajaria([300], ANTES, [n('a', 0), n('b', 200), n('x', 250), n('c', 500)]), 0, 'intermedio por encima: sube, no baja');
+  assert.equal(quienBajaria([300], ANTES, [n('a', 0), n('b', 200), n('x', 250), n('c', 500)]), 0, 'intermedio por encima: subí, no baja');
 });
 
 test('un cliente con 0 ganado no tiene nada concedido: quitar el primer nivel no cuenta', () => {

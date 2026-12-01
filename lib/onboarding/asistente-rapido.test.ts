@@ -32,7 +32,7 @@ test('los valores por defecto no pisan lo contestado', () => {
   assert.deepEqual(r.clases, ['Yoga']);
 });
 
-test('no se marca por su cuenta ni el horario ni «das clases tú»', () => {
+test('no se marca por su cuenta ni el horario ni «das clases vos»', () => {
   const r = conDefectos({});
   assert.equal(r.horario, undefined);
   assert.equal(r.imparte, undefined);
@@ -41,7 +41,7 @@ test('no se marca por su cuenta ni el horario ni «das clases tú»', () => {
   assert.equal(i.horaApertura, undefined);
 });
 
-test('un aforo por sala: sube heredando el primero y baja recortando', () => {
+test('un aforo por sala: subí heredando el primero y baja recortando', () => {
   const dos = alinearAforos({ salas: '2 salas', aforos: ['10 lugares'] });
   assert.deepEqual(dos.aforos, ['10 lugares', '10 lugares']);
   const tresCambiado = alinearAforos({ salas: '4 o más', aforos: ['10 lugares', '6 lugares'] });

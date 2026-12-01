@@ -136,7 +136,7 @@ export default function Cobros() {
       <Suspense fallback={null}><VistaDeLaUrl nombre="tab" onValor={v => { const t = tabDeLaUrl(v) ?? 'deudas'; if (t !== 'historial' || verHistorial) setTab(t); }} /></Suspense>
       <PageHeader
         title="Cobros"
-        description={panelNuevo ? 'Quién te debe, lo que has cobrado y lo que viene' : <LineaResumen datos={datos} />}
+        description={panelNuevo ? 'Quién te debe, lo que cobraste y lo que viene' : <LineaResumen datos={datos} />}
         actions={panelNuevo ? (
           <div className="flex items-center gap-2">
             {datos.estudioHaceRemesas && (
@@ -204,12 +204,12 @@ export default function Cobros() {
           imagen="cobros"
           tono="verde"
           Icono={CreditCard}
-          titulo="Cobra tu primera cuota"
-          texto="Aquí verás quién te debe, lo que has cobrado y lo que viene. Cada cuota o bono que vendas deja aquí su recibo, y lo que te paguen en mano lo apuntas tú."
+          titulo="Cobrá tu primera cuota"
+          texto="Acá verás quién te debe, lo que cobraste y lo que viene. Cada cuota o bono que vendas deja acá su recibo, y lo que te paguen en mano lo anotás vos."
           ejemplos={[
-            { accion: 'Vende una cuota o un bono', cuando: 'y su recibo aparece aquí' },
-            { accion: 'Apunta un pago en mano', cuando: `en efectivo, ${METODO_MOVIL.etiqueta} o transferencia` },
-            { accion: 'Cada renovación de una cuota', cuando: 'sale aquí sola el día que toca' },
+            { accion: 'Vendé una cuota o un bono', cuando: 'y su recibo aparece acá' },
+            { accion: 'Apuntá un pago en mano', cuando: `en efectivo, ${METODO_MOVIL.etiqueta} o transferencia` },
+            { accion: 'Cada renovación de una cuota', cuando: 'sale acá sola el día que toca' },
           ]}
           accion={{ label: 'Nuevo cobro', onClick: () => setNuevoCobro(true), Icono: Plus }}
           secundaria={{ label: 'Crear una cuota o un bono', href: '/productos' }}

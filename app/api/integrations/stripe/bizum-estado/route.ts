@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
     .eq('id', sesion.studioId)
     .single();
   if (!studio?.stripe_account_id) {
-    return NextResponse.json({ error: 'Conecta primero tu cuenta de Stripe' }, { status: 409 });
+    return NextResponse.json({ error: 'Conectá primero tu cuenta de Stripe' }, { status: 409 });
   }
 
   const stripe = new Stripe(key, { apiVersion: '2026-06-24.dahlia' });

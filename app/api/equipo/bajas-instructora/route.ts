@@ -42,7 +42,7 @@ interface FilaBaja {
 export async function GET(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
@@ -92,7 +92,7 @@ export async function GET(req: NextRequest) {
       }),
     });
   } catch (err) {
-    return errorInterno('equipo/bajas-instructora:GET', err, 'No se han podido cargar las bajas por revisar. Recarga la página.');
+    return errorInterno('equipo/bajas-instructora:GET', err, 'No se han podido cargar las bajas por revisar. Recargá la página.');
   }
 }
 
@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const body = await req.json().catch(() => null) as { id?: unknown; decision?: unknown; nota?: unknown } | null;
   const id = typeof body?.id === 'string' ? body.id : null;
@@ -129,7 +129,7 @@ export async function POST(req: NextRequest) {
     const { data, error } = await revisar.select('id, instructor_id, sesion_id, sustitucion_id').maybeSingle();
     if (error) throw error;
     if (!data) {
-      return NextResponse.json({ error: 'Esta baja ya no está pendiente de revisar. Recarga la página.' }, { status: 409 });
+      return NextResponse.json({ error: 'Esta baja ya no está pendiente de revisar. Recargá la página.' }, { status: 409 });
     }
 
     // Aviso de resolución a la instructora. Sin el resultado ni la nota: eso se
@@ -144,6 +144,6 @@ export async function POST(req: NextRequest) {
     });
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return errorInterno('equipo/bajas-instructora:POST', err, 'No se ha podido guardar la revisión. Inténtalo de nuevo.');
+    return errorInterno('equipo/bajas-instructora:POST', err, 'No se ha podido guardar la revisión. Intentalo de nuevo.');
   }
 }

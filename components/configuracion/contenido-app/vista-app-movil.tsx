@@ -141,10 +141,10 @@ export function VistaAppMovil({ nombreEstudio, portadaUrl, color, mensaje, tarje
             <div ref={zonaTarjetas} style={{ margin: '20px 18px 0', ...marcaFoco(foco === 'tarjetas' && editando < 0) }}>
               {hayTarjetas ? (
                 <>
-                  <h2 style={{ margin: '0 0 9px', fontSize: 21, fontWeight: 800, letterSpacing: '-.02em' }}>Descubre</h2>
+                  <h2 style={{ margin: '0 0 9px', fontSize: 21, fontWeight: 800, letterSpacing: '-.02em' }}>Descubrí</h2>
                   <FilaTarjetas filaRef={fila}>
                     {tarjetas.map((x, i) => {
-                      const marca = x.editando ? (x.sale ? 'La estás editando' : 'Solo la ves tú') : undefined;
+                      const marca = x.editando ? (x.sale ? 'La estás editando' : 'Solo la ves vos') : undefined;
                       return x.t ? (
                         <Tarjeta key={x.id} t={x.t} href={() => '#'} delay={i * 55} marca={marca} resaltada={x.editando} unica={tarjetas.length === 1} />
                       ) : (
@@ -167,9 +167,9 @@ export function VistaAppMovil({ nombreEstudio, portadaUrl, color, mensaje, tarje
                 </>
               ) : (
                 <>
-                  <h2 style={{ margin: '0 0 9px', fontSize: 21, fontWeight: 800, opacity: 0.45 }}>Descubre</h2>
+                  <h2 style={{ margin: '0 0 9px', fontSize: 21, fontWeight: 800, opacity: 0.45 }}>Descubrí</h2>
                   <div style={{ aspectRatio: '16 / 9', borderRadius: 24, border: '2px dashed #D9D6C9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5A5A52', fontSize: 14, fontWeight: 600 }}>
-                    Aquí saldrán tus tarjetas
+                    Acá saldrán tus tarjetas
                   </div>
                 </>
               )}

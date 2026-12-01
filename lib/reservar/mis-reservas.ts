@@ -75,7 +75,7 @@ export function estadoReservaSocia(
   const pasada = momento === 'pasada';
   // Una plaza esperándola pide que haga algo: «Lista de espera · 2ª» ya no es
   // verdad —la plaza es suya si la acepta— y se leería como «aún no».
-  if (estado === 'LISTA_ESPERA' && conOferta && !pasada) return { texto: 'Lugar para ti', tono: 'pendiente' };
+  if (estado === 'LISTA_ESPERA' && conOferta && !pasada) return { texto: 'Lugar para vos', tono: 'pendiente' };
   switch (estado) {
     case 'CONFIRMADA':
       if (momento === 'en-curso') return { texto: 'En curso', tono: 'curso' };
@@ -150,8 +150,8 @@ export function pierdeBonoAlCancelar(
  * nada: antes salía «Es gratis hasta 0h antes».
  */
 export function textoConfirmarCancelar(o: { espera: boolean; pierdeBono: boolean; ventana: number }): string {
-  if (o.espera) return '¿Quieres salir de la lista de espera de esta clase?';
-  if (o.pierdeBono) return `¿Quieres cancelar esta reserva? Con menos de ${o.ventana}h de antelación no se te devolverá la sesión del bono.`;
-  if (o.ventana > 0) return `¿Quieres cancelar esta reserva? Es gratis hasta ${o.ventana}h antes.`;
-  return '¿Quieres cancelar esta reserva?';
+  if (o.espera) return '¿Querés salir de la lista de espera de esta clase?';
+  if (o.pierdeBono) return `¿Querés cancelar esta reserva? Con menos de ${o.ventana}h de antelación no se te devolverá la sesión del bono.`;
+  if (o.ventana > 0) return `¿Querés cancelar esta reserva? Es gratis hasta ${o.ventana}h antes.`;
+  return '¿Querés cancelar esta reserva?';
 }

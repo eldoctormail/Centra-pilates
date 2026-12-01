@@ -99,7 +99,7 @@ test('instructora nueva: con la regla del importador (nombre igual o nombre de p
 });
 
 test('los avisos del modelo no llevan enlaces ni teléfonos', () => {
-  assert.deepEqual(avisosLimpios(['La columna del sábado está cortada', 'Escribe a www.ejemplo.com', 'Llama al 600123456', 'https://x.invalid']), ['La columna del sábado está cortada']);
+  assert.deepEqual(avisosLimpios(['La columna del sábado está cortada', 'Escribí a www.ejemplo.com', 'Llamá al 600123456', 'https://x.invalid']), ['La columna del sábado está cortada']);
   assert.equal(avisosLimpios(Array.from({ length: 9 }, (_, i) => `aviso ${i}`)).length, 5);
 });
 

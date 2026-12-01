@@ -69,7 +69,7 @@ export function HojaReserva({
   // Solo cuenta si NADA cubre la clase: con bono o cuota, la hoja de siempre.
   const caso = bono ? null : sinBono;
   const nota = !bono && pagaRecuperacion && !enEspera
-    ? { texto: 'Usas una de tus recuperaciones', tono: 'ok' as const }
+    ? { texto: 'Usás una de tus recuperaciones', tono: 'ok' as const }
     : caso ? notaSinBono(caso, bonoNoCubre) : null;
   // Con el plan exigido, ni reservar ni apuntarse a la espera sin algo que la cubra: el servidor lo rechazaría
   // (`evaluar_reserva` corta en «sin-plan» antes de mirar el aforo). No se ofrece un botón que va a decir que no.
@@ -88,7 +88,7 @@ export function HojaReserva({
     <Sheet open={abierta} onClose={hoja.cerrar} label="Reservar clase">
       {(bk === 'reviewing' || bk === 'submitting') && (
         <>
-          <h3 className="t-h2">{enEspera ? 'Clase llena — lista de espera' : 'Confirma tu lugar'}</h3>
+          <h3 className="t-h2">{enEspera ? 'Clase llena — lista de espera' : 'Confirmá tu lugar'}</h3>
           <div style={{ marginTop: 12 }}>
             <BookingSummary
               clase={clase}
@@ -109,12 +109,12 @@ export function HojaReserva({
             // Era «Sin coste — solo reservas si se libera y tú confirmas»: la plaza se da SOLA al liberarse
             // (`trasPromocionDeEspera`) y consume como cualquier reserva; ella no confirma nada.
             <p className="t-meta" style={{ marginTop: 8, textAlign: 'center' }}>
-              Sin coste al apuntarte. Si se libera un lugar, te avisamos; al entrar cuenta como una reserva normal.
+              Sin coste al anotarte. Si se libera un lugar, te avisamos; al entrar cuenta como una reserva normal.
             </p>
           )}
           {enEspera && exigePlanSinBono && (
             <p role="status" className="note note--warn" data-testid="espera-necesita-bono" style={{ marginTop: 10 }}>
-              Esta clase está llena, y para apuntarte a su lista de espera necesitas un bono o una cuota que la cubra.
+              Esta clase está llena, y para anotarte a su lista de espera necesitás un bono o una cuota que la cubra.
             </p>
           )}
           {desaparecida ? (
@@ -153,7 +153,7 @@ export function HojaReserva({
               {enEspera
                 ? 'Unirme a la lista de espera'
                 : caso?.caso === 'PAGA_EN_ESTUDIO'
-                  ? 'Reservar · pagas en el estudio'
+                  ? 'Reservar · pagás en el estudio'
                   : caso?.caso === 'RESERVA_SIN_PAGAR'
                     ? `Confirmar ${clase.hora}`
                     : `Confirmar ${clase.hora}${bono ? (esCuota(bono) ? ' con tu cuota' : ' con bono') : ` · ${precioClaseTexto(clase)}`}`}

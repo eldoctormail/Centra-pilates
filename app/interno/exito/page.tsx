@@ -56,7 +56,7 @@ export default function ExitoInterno() {
           <h1 className="text-[17px] font-bold text-foreground">Customer Success</h1>
           <p className="text-[12.5px] text-muted-foreground">
             {datos.alertas.length === 0 ? 'Nada que mirar ahora mismo.' : `${datos.alertas.length} ${datos.alertas.length === 1 ? 'alerta' : 'alertas'} · ${cuenta('billing')} de cobros, ${cuenta('retencion')} de retención, ${cuenta('oportunidad')} oportunidades.`}
-            {' '}Aquí no se contacta con nadie ni se cobra nada solo: decides tú.
+            {' '}Acá no se contacta con nadie ni se cobra nada solo: decidís vos.
           </p>
         </div>
         <button type="button" onClick={() => void cargar()} disabled={cargando}

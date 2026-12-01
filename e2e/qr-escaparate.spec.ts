@@ -104,7 +104,7 @@ test.describe('Código QR para el escaparate', () => {
     expect(textoPdf.startsWith('%PDF-1.4')).toBe(true);
     expect(textoPdf.trimEnd().endsWith('%%EOF')).toBe(true);
     expect(textoPdf).toContain('(PILATES BOUTIQUE MAR)');
-    expect(textoPdf).toContain('(Entra en la app del estudio)');
+    expect(textoPdf).toContain('(Entrá en la app del estudio)');
     expect(textoPdf).toContain(`(${legible})`);
     expect(textoPdf, 'el fondo es el morado de la marca').toContain('0.427 0.157 0.851 rg');
 
@@ -166,7 +166,7 @@ test.describe('Código QR para el escaparate', () => {
     const web = await descargar(page, /cartel.*PDF para imprimir/);
     expect(web.nombre).toBe('cartel-qr-web-pilates-boutique-mar.pdf');
     // «pilatesboutiquemar.example.com» escrita sin protocolo: el QR lleva https.
-    expect(web.bytes.toString('latin1')).toContain('(Visita nuestra web)');
+    expect(web.bytes.toString('latin1')).toContain('(Visitá nuestra web)');
     expect(web.bytes.toString('latin1')).toContain('(pilatesboutiquemar.example.com)');
   });
 
@@ -174,6 +174,6 @@ test.describe('Código QR para el escaparate', () => {
     await prepararPanel(page, { ...STUDIO_ROW, sitio_web: null });
 
     await expect(botonesQr(page)).toHaveCount(2);
-    await expect(page.getByText(/añádela en Mi estudio → Contacto/)).toBeVisible();
+    await expect(page.getByText(/agregala en Mi estudio → Contacto/)).toBeVisible();
   });
 });

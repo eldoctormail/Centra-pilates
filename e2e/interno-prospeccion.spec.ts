@@ -96,7 +96,7 @@ test.describe('Prospección en frío', () => {
       })],
     });
 
-    await expect(page.getByText(/Menciona "momence"/i)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Mencioná "momence"/i)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/consta Bsport/i)).toBeVisible();
   });
 
@@ -107,7 +107,7 @@ test.describe('Prospección en frío', () => {
       })],
     });
 
-    const aviso = page.getByText(/Menciona "momence"/i);
+    const aviso = page.getByText(/Mencioná "momence"/i);
     await expect(aviso).toBeVisible({ timeout: 30_000 });
 
     const cuerpo = page.getByRole('textbox', { name: /Cuerpo del correo a Pilates BCN/ });
@@ -175,7 +175,7 @@ test.describe('Prospección en frío', () => {
 
   test('sin ningún estudio importado lo dice, en vez de una lista vacía', async ({ page }) => {
     await montar(page, { prospectos: [], borradores: [] });
-    await expect(page.getByText(/Todavía no has importado ningún estudio/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Todavía no importaste ningún estudio/)).toBeVisible({ timeout: 30_000 });
   });
 
   test('los correos que fallaron se enseñan con su error SMTP', async ({ page }) => {

@@ -105,11 +105,11 @@ export function textoComoSeCobrara(como: ComoSeCobraraLaCuota, fecha: string): s
   switch (como) {
     case 'SOLA_TARJETA': return 'Se cobra sola con su tarjeta';
     case 'SOLA_DOMICILIACION': return 'Se cobra sola por domiciliación';
-    case 'TARJETA_CADUCA': return 'Su tarjeta caduca antes: pídele otra. Si no, fallará tres veces y su cuota se cancelará sola';
+    case 'TARJETA_CADUCA': return 'Su tarjeta caduca antes: pedile otra. Si no, fallará tres veces y su cuota se cancelará sola';
     case 'REMESA': return `Irá en la remesa que prepares a partir del ${fecha}`;
     case 'A_MANO': return CON_MERCADOPAGO
-      ? 'La paga ella desde su app con Mercado Pago, o se la cobras tú. A ella se le avisa ese día'
-      : 'La cobras tú: no tiene tarjeta ni domiciliación. A ella se le avisa ese día';
+      ? 'La paga ella desde su app con Mercado Pago, o se la cobrás vos. A ella se le avisa ese día'
+      : 'La cobrás vos: no tiene tarjeta ni domiciliación. A ella se le avisa ese día';
     case 'NO_SE_RENUEVA': return 'No se renueva: tiene la baja programada';
     case 'NO_SE_SABE': return 'No hemos podido leer sus datos de pago';
   }

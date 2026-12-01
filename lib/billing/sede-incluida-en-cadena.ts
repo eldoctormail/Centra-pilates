@@ -26,9 +26,9 @@ import { cancelarSuscripciones, type ResultadoCancelaciones, type PlanSueltoQueC
 export const MENSAJE_SEDE_INCLUIDA_EN_CADENA =
   'Esta sede ya está incluida en el plan de tu cadena, así que no necesita un plan propio.';
 export const MENSAJE_PAGO_DE_CADENA_A_MEDIAS =
-  'Hay un pago del plan de tu cadena a medias. Espera unos segundos y vuelve a intentarlo.';
+  'Hay un pago del plan de tu cadena a medias. Esperá unos segundos y volvé a intentarlo.';
 export const MENSAJE_PAGO_DE_SEDE_A_MEDIAS =
-  'Hay un pago del plan de una de tus sedes a medias. Espera unos segundos y vuelve a intentarlo.';
+  'Hay un pago del plan de una de tus sedes a medias. Esperá unos segundos y volvé a intentarlo.';
 export const MENSAJE_SEDE_SOLO_CADENA =
   'Esta sede forma parte de tu cadena, así que se contrata con el plan Cadena, que cubre todas tus sedes en una sola suscripción. '
   + 'Founding Studio y Estudio son para un solo estudio: solo los puede contratar tu sede principal.';

@@ -62,7 +62,7 @@ export function TarjetaCifraFiltro({ etiqueta, tono, Icono, valor, arriba, abajo
     >
       <Cabecilla etiqueta={etiqueta} tono={tono} Icono={Icono} />
       <NumeroConLado valor={valor} arriba={arriba} abajo={abajo} />
-      <span className="sr-only">{activo ? '. Filtro puesto: púlsala para quitarlo.' : `. ${accion}.`}</span>
+      <span className="sr-only">{activo ? '. Filtro puesto: tocala para quitarlo.' : `. ${accion}.`}</span>
     </button>
   );
 }

@@ -48,10 +48,10 @@ export function FormSedes({
         body: JSON.stringify({ studioId: sedeId }),
       });
       const data = await res.json().catch(() => null);
-      if (!res.ok) { setAviso({ texto: `No se ha aplicado el catálogo: ${data?.error ?? 'inténtalo otra vez'}`, esError: true }); return; } // toast-no-es-error: el aviso lleva esError y se pinta en rojo con role="alert"
+      if (!res.ok) { setAviso({ texto: `No se ha aplicado el catálogo: ${data?.error ?? 'intentalo otra vez'}`, esError: true }); return; } // toast-no-es-error: el aviso lleva esError y se pinta en rojo con role="alert"
       setAviso({
         texto: data?.aplicados > 0
-          ? `${data.aplicados} tipo(s) de clase añadidos a «${nombreSede}»`
+          ? `${data.aplicados} tipo(s) de clase agregados a «${nombreSede}»`
           : `«${nombreSede}» ya tenía todo el catálogo de la cadena`,
         esError: false,
       });
@@ -101,7 +101,7 @@ export function FormSedes({
         {sedes.length > 1 && (
           <div>
             <h3 className="text-sm font-semibold text-foreground">Tus sedes</h3>
-            <p className="mb-3 text-sm text-muted-foreground">{sedes.length} sedes en tu cadena. Cámbiate a cualquiera.</p>
+            <p className="mb-3 text-sm text-muted-foreground">{sedes.length} sedes en tu cadena. Cambiate a cualquiera.</p>
             <ul className="space-y-2">
               {sedes.map(s => {
                 const esActual = s.id === studio?.id;
@@ -117,7 +117,7 @@ export function FormSedes({
                           type="button"
                           onClick={() => aplicarCatalogo(s.id, s.nombre)}
                           disabled={aplicandoCatalogo !== null}
-                          title="Añade a esta sede los tipos de clase de la plantilla de cadena que todavía no tenga"
+                          title="Agregá a esta sede los tipos de clase de la plantilla de cadena que todavía no tenga"
                           className={cn(btnSecondary, 'flex items-center gap-1.5 px-2.5 text-xs')}
                         >
                           {aplicandoCatalogo === s.id ? <Loader2 size={12} className="animate-spin" aria-hidden /> : <Layers size={12} aria-hidden />}
@@ -126,7 +126,7 @@ export function FormSedes({
                       )}
                       {esActual ? (
                         <span className="flex items-center gap-1.5 text-[13px] font-medium text-success">
-                          <Check size={14} aria-hidden /> Estás aquí
+                          <Check size={14} aria-hidden /> Estás acá
                         </span>
                       ) : (
                         <button
@@ -149,7 +149,7 @@ export function FormSedes({
 
         {puedeAnadirSedes && (
           <div>
-            <h3 className="text-sm font-semibold text-foreground">Añadir sede</h3>
+            <h3 className="text-sm font-semibold text-foreground">Agregar sede</h3>
             <p className="mb-3 text-sm text-muted-foreground">Tu plan Cadena cubre todas tus sedes. La nueva queda lista al momento.</p>
             <div className="grid grid-cols-1 gap-4 @sm/config:grid-cols-2">
               <div className="@sm/config:col-span-2">
@@ -171,8 +171,8 @@ export function FormSedes({
       {puedeAnadirSedes && (
         <BarraGuardar
           seccion="estudio"
-          cambios={Object.values(nuevaSede).some(v => v.trim()) ? ['Añadir sede'] : []}
-          bloqueo={nuevaSede.nombre.trim() ? null : 'Ponle un nombre a la sede.'}
+          cambios={Object.values(nuevaSede).some(v => v.trim()) ? ['Agregar sede'] : []}
+          bloqueo={nuevaSede.nombre.trim() ? null : 'Ponele un nombre a la sede.'}
           onGuardar={anadirSede}
           onDescartar={() => setNuevaSede(VACIA)}
         />

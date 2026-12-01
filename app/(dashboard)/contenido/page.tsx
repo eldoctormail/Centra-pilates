@@ -27,7 +27,7 @@ function startOfWeek(d: Date): Date {
 
 const ACCESOS = [
   { href: '/contenido/calendario', label: 'Programar publicación', icon: CalendarDays },
-  { href: '/contenido/ideas', label: 'Añadir idea', icon: Lightbulb },
+  { href: '/contenido/ideas', label: 'Agregar idea', icon: Lightbulb },
   { href: '/contenido/metricas', label: 'Ver métricas', icon: BarChart3 },
   { href: '/contenido/biblioteca', label: 'Biblioteca', icon: Sparkles },
 ];

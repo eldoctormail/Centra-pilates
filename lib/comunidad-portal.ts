@@ -45,7 +45,7 @@ export async function fetchFeedComunidad(
     if (!res.ok) return { error: await leerError(res, 'No se ha podido cargar el tablón.') };
     return await res.json() as { posts: PostFeedPortal[] };
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -67,7 +67,7 @@ export async function fetchEstadoAsistenciaEvento(
     if (!res.ok) return { error: await leerError(res, 'No se ha podido comprobar tu inscripción.') };
     return await res.json() as EstadoAsistenciaEvento;
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -81,11 +81,11 @@ export async function apuntarseEvento(
       body: JSON.stringify({ studioId }),
     });
     if (!res.ok) {
-      return { error: await leerError(res, 'No se ha podido apuntar al evento.'), completo: res.status === 409 };
+      return { error: await leerError(res, 'No se ha podido anotar al evento.'), completo: res.status === 409 };
     }
     return await res.json() as EstadoAsistenciaEvento;
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -101,6 +101,6 @@ export async function desapuntarseEvento(
     if (!res.ok) return { error: await leerError(res, 'No se ha podido desapuntar del evento.') };
     return await res.json() as EstadoAsistenciaEvento;
   } catch {
-    return { error: 'No hay conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hay conexión con el servidor. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }

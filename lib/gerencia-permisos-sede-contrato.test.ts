@@ -201,7 +201,7 @@ test('R2: cero filas es un fallo con mensaje, no «Guardado»', () => {
   const disponibilidad = cuerpoDe('dbReplaceDisponibilidadCitas');
   assert.match(disponibilidad, /\.select\('id'\)/);
   assert.match(disponibilidad, /if \(!borradas\?\.length\)/);
-  assert.match(disponibilidad, /No tienes permiso para cambiar el horario de citas/);
+  assert.match(disponibilidad, /No tenés permiso para cambiar el horario de citas/);
 
   const cobertura = cuerpoDe('sincronizarTiposDePlan');
   assert.equal((cobertura.match(/\.select\('plan_id'\)/g) ?? []).length, 2, 'UPDATE y DELETE');

@@ -165,7 +165,7 @@ export function CodigosDescuento({ onToast }: { onToast: MostrarToast }) {
 
         {codigos.length === 0 ? (
           <p className="px-4 py-8 text-center text-[13px] text-muted-foreground">
-            No hay códigos. Crea uno para poder canjearlo en el POS.
+            No hay códigos. Creá uno para poder canjearlo en el POS.
           </p>
         ) : codigos.map(c => {
           const est = estadoDe(c, hoy);

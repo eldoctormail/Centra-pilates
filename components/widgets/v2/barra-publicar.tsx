@@ -53,7 +53,7 @@ export function BarraPublicarEnMiWeb({ s, barra }: { s: ConstructorWidgets; barr
               <>
                 <span aria-hidden className="mt-[7px] size-2 shrink-0 rounded-full bg-warning" />
                 {/* Un nombre largo de widget o de grupo no cabe en 375 px sin partirse. */}
-                <span className="min-w-0 [overflow-wrap:anywhere]"><strong className="font-semibold">{cabeza}</strong>{cola.length ? `: ${cola.join(': ')}` : ''}. Solo lo ves tú, aquí.</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]"><strong className="font-semibold">{cabeza}</strong>{cola.length ? `: ${cola.join(': ')}` : ''}. Solo lo ves vos, acá.</span>
               </>
             ) : barra.resumen?.tono === 'ok' ? (
               <><Check size={14} className="mt-[3px] shrink-0 text-success" aria-hidden /><span className="min-w-0">{barra.resumen.texto}</span></>
@@ -73,7 +73,7 @@ export function BarraPublicarEnMiWeb({ s, barra }: { s: ConstructorWidgets; barr
           {pendientes.bloqueo && !publicando && (
             <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-foreground">
               <AlertCircle size={15} aria-hidden className="mt-0.5 shrink-0 text-warning" />
-              <span className="min-w-0">{pendientes.bloqueo}{pendientes.estilo && estiloWeb.errores.length > 0 && ' Cámbialo en «Cómo se ve», o descarta el estilo.'}</span>
+              <span className="min-w-0">{pendientes.bloqueo}{pendientes.estilo && estiloWeb.errores.length > 0 && ' Cambialo en «Cómo se ve», o descarta el estilo.'}</span>
             </p>
           )}
           {sinGuardar && (

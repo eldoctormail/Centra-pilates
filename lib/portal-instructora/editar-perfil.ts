@@ -40,7 +40,7 @@ export function leerCambiosPerfil(cuerpo: unknown): LecturaCambios {
 
   if ('nombre' in b) {
     if (typeof b.nombre !== 'string' || !b.nombre.trim()) {
-      return { ok: false, error: 'Escribe tu nombre.', campo: 'nombre' };
+      return { ok: false, error: 'Escribí tu nombre.', campo: 'nombre' };
     }
     const nombre = b.nombre.trim().replace(/\s+/g, ' ');
     if (nombre.length > MAX_NOMBRE) {

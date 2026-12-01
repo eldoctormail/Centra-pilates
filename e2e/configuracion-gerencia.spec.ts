@@ -102,7 +102,7 @@ test.describe('En el portátil', () => {
     await expect(page.locator('#inicio-mi-cuenta')).toBeVisible();
     // La guía («Pon tu estudio a punto») es de la propietaria: sus pasos son el
     // NIF, Stripe y la marca, ninguno suyo.
-    await expect(page.getByRole('heading', { name: 'Pon tu estudio a punto' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Poné tu estudio a punto' })).toHaveCount(0);
 
     // Y la columna de la izquierda cuenta lo mismo que el inicio.
     const rail = page.getByRole('navigation', { name: 'Secciones de Configuración' });
@@ -188,7 +188,7 @@ test.describe('En el portátil', () => {
   });
 });
 
-test.describe('En el móvil', () => {
+test.describe('En el celular', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
   test('el inicio cabe y enseña solo lo suyo', async ({ page }) => {

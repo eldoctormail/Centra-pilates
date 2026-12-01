@@ -158,7 +158,7 @@ test('el tope de filas es el del servidor; y lo desmesurado ni se lee (no cuelga
   assert.equal(tablaPegada(leerPegado(muchas)!, true).rows.length, MAX_FILAS_PEGADAS + 1, 'se leen todas para poder decir cuántas son');
 });
 
-test('con TZ=UTC o Madrid, lo mismo (no hay fechas que convertir aquí)', () => {
+test('con TZ=UTC o Madrid, lo mismo (no hay fechas que convertir acá)', () => {
   const antes = process.env.TZ;
   try {
     process.env.TZ = 'UTC';

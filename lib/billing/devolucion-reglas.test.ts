@@ -58,7 +58,7 @@ test('qué devuelve un banco', () => {
   for (const m of ['EFECTIVO', 'BIZUM', 'TRANSFERENCIA']) assert.equal(elBancoPuedeDevolver(m), false, m);
 });
 
-test('una venta de la caja (`rec-pos-…`) no tiene ningún botón aquí: se devuelve desde la caja', () => {
+test('una venta de la caja (`rec-pos-…`) no tiene ningún botón acá: se devuelve desde la caja', () => {
   assert.deepEqual(accionesDeDevolucion(cobro({ id: 'rec-pos-v-1', metodoCobro: 'EFECTIVO' })),
     { reembolsoAMano: false, bancoLoDevolvio: false, bancoLoCobro: false, loCierraStripe: false });
   assert.equal(accionesDeDevolucion(cobro({ id: 'rec-1', metodoCobro: 'EFECTIVO' })).reembolsoAMano, true, 'un cobro normal sí');

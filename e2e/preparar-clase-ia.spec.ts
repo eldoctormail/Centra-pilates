@@ -176,7 +176,7 @@ test('si la preparación falla, Tenti vuelve a reposo, lo dice el texto y nunca 
   const boton = page.getByRole('button', { name: 'Preparar clase con IA', exact: true });
   await expect(boton).toBeVisible({ timeout: 15_000 });
   await boton.click();
-  await expect(page.getByText('No se pudo generar la preparación. Inténtalo de nuevo.')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText('No se pudo generar la preparación. Intentalo de nuevo.')).toBeVisible({ timeout: 10_000 });
   // ⚠️ Sin contador, «volvió a reposo» podría ser cierto por no haberlo intentado.
   expect(intentos).toBeGreaterThan(0);
   await expect(boton).toHaveAttribute('aria-busy', 'false');

@@ -19,7 +19,7 @@ test('fecha pasada gana a completo', () => {
   assert.equal(estadoEvento(evento({ eventoFecha: '2026-09-01T18:00:00Z', totalAsistentes: 10 }), ahora), 'pasado');
 });
 
-test('apuntarse: solo a eventos futuros con hueco; bajarse, siempre que no haya pasado', () => {
+test('anotarse: solo a eventos futuros con hueco; bajarse, siempre que no haya pasado', () => {
   assert.equal(puedeApuntarse(evento(), false, ahora), true);
   assert.equal(puedeApuntarse(evento({ totalAsistentes: 10 }), false, ahora), false);
   assert.equal(puedeApuntarse(evento({ totalAsistentes: 10 }), true, ahora), true);
@@ -29,6 +29,6 @@ test('apuntarse: solo a eventos futuros con hueco; bajarse, siempre que no haya 
 
 test('texto de lugares', () => {
   assert.equal(plazasTexto(evento()), '3 de 10 lugares');
-  assert.equal(plazasTexto(evento({ eventoAforo: null, totalAsistentes: 1 })), '1 apuntada');
-  assert.equal(plazasTexto(evento({ eventoAforo: null, totalAsistentes: 0 })), '0 apuntadas');
+  assert.equal(plazasTexto(evento({ eventoAforo: null, totalAsistentes: 1 })), '1 anotada');
+  assert.equal(plazasTexto(evento({ eventoAforo: null, totalAsistentes: 0 })), '0 anotadas');
 });

@@ -40,10 +40,10 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     .eq('id', id)
     .eq('studio_id', sesion.studioId)
     .maybeSingle();
-  if (errPost) return errorInterno('comunidad/posts:DELETE', errPost, 'No se ha podido borrar la publicación. Inténtalo otra vez.');
+  if (errPost) return errorInterno('comunidad/posts:DELETE', errPost, 'No se ha podido borrar la publicación. Intentalo otra vez.');
   if (!post) return NextResponse.json({ error: 'Publicación no encontrada.' }, { status: 404 });
   if (post.autor_id !== sesion.userId && !puedeModerarComunidad(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para borrar esta publicación.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para borrar esta publicación.' }, { status: 403 });
   }
 
   const imagenUrl = (post.imagen_url as string | null) ?? null;
@@ -64,11 +64,11 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
       .eq('studio_id', sesion.studioId)
       .eq('imagen_url', imagenUrl)
       .neq('id', id);
-    if (errOtras) return errorInterno('comunidad/posts:DELETE:otras', errOtras, 'No se ha podido borrar la publicación. Inténtalo otra vez.');
+    if (errOtras) return errorInterno('comunidad/posts:DELETE:otras', errOtras, 'No se ha podido borrar la publicación. Intentalo otra vez.');
     if ((count ?? 0) === 0) {
       const { error: errFoto } = await admin.storage.from(BUCKET_COMUNIDAD).remove([ruta]);
       if (errFoto) {
-        return errorInterno('comunidad/posts:DELETE:foto', errFoto, 'No se ha podido borrar la publicación. Inténtalo otra vez.', 502);
+        return errorInterno('comunidad/posts:DELETE:foto', errFoto, 'No se ha podido borrar la publicación. Intentalo otra vez.', 502);
       }
     }
   }
@@ -78,7 +78,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     .delete()
     .eq('id', id)
     .eq('studio_id', sesion.studioId);
-  if (errBorrar) return errorInterno('comunidad/posts:DELETE:fila', errBorrar, 'No se ha podido borrar la publicación. Inténtalo otra vez.');
+  if (errBorrar) return errorInterno('comunidad/posts:DELETE:fila', errBorrar, 'No se ha podido borrar la publicación. Intentalo otra vez.');
 
   return new NextResponse(null, { status: 204 });
 }

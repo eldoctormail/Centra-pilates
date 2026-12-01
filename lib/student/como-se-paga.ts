@@ -42,17 +42,17 @@ export function comoSePaga(
   // Una cuota la cubre y no gasta ningún bono. «Mensualidad» se queda: es la palabra que fija la hoja
   // (student-auditoria) y la que ya leen las alumnas; los textos nuevos dicen «cuota».
   if (bono && esCuota(bono)) {
-    return { texto: 'Incluida en tu cuota. No pagas nada hoy.', tono: 'ok' };
+    return { texto: 'Incluida en tu cuota. No pagás nada hoy.', tono: 'ok' };
   }
   // Un bono SIN LÍMITE que no es cuota: tampoco gasta una sesión, pero no es «tu mensualidad». Antes caía en la frase
   // de la cuota y le hablaba de una mensualidad que no tiene.
   if (ilimitadoNoCuota(bono)) {
-    return { texto: `Incluida en tu ${bono!.nombre.toLowerCase()}. No pagas nada hoy.`, tono: 'ok' };
+    return { texto: `Incluida en tu ${bono!.nombre.toLowerCase()}. No pagás nada hoy.`, tono: 'ok' };
   }
   const quedan = bono ? bono.creditosTotales - bono.creditosUsados : 0;
   if (bono && quedan > 0) {
     return {
-      texto: `Se usará 1 sesión de tu ${bono.nombre.toLowerCase()} (${quedan} disponibles). No pagas nada hoy.`,
+      texto: `Se usará 1 sesión de tu ${bono.nombre.toLowerCase()} (${quedan} disponibles). No pagás nada hoy.`,
       tono: 'ok',
     };
   }
@@ -147,17 +147,17 @@ const TEXTO_RESERVA_SIN_PAGAR = 'Reservas sin pagar nada ahora';
 
 /** La nota de la hoja para cada caso (el tono es el de `CARA`). */
 export function notaSinBono(c: ComoVieneSinBono, bonoNoCubre: boolean): { texto: string; tono: TonoPago } {
-  const necesita = bonoNoCubre ? 'Tu bono no incluye este tipo de clase.' : 'Para esta clase necesitas un bono.';
+  const necesita = bonoNoCubre ? 'Tu bono no incluye este tipo de clase.' : 'Para esta clase necesitás un bono.';
   switch (c.caso) {
     case 'PIDE_BONO_EN_ESTUDIO':
-      if (c.motivo === 'precio-especial') return { texto: 'Esta clase tiene un precio especial: resérvala en el estudio.', tono: 'bloqueo' };
+      if (c.motivo === 'precio-especial') return { texto: 'Esta clase tiene un precio especial: reservala en el estudio.', tono: 'bloqueo' };
       return c.motivo === 'sin-pagos-online'
-        ? { texto: `${necesita} Este estudio no vende online: pídelo en recepción.`, tono: 'bloqueo' }
-        : { texto: `${necesita} Desde la app no se vende ninguno que sirva para esta clase: pídelo en recepción.`, tono: 'bloqueo' };
+        ? { texto: `${necesita} Este estudio no vende online: pedilo en recepción.`, tono: 'bloqueo' }
+        : { texto: `${necesita} Desde la app no se vende ninguno que sirva para esta clase: pedilo en recepción.`, tono: 'bloqueo' };
     case 'PAGA_AQUI':
-      return { texto: `${necesita} Puedes pagarla aquí: clase suelta o bono, desde ${euros(c.desde)}.`, tono: 'coste' };
+      return { texto: `${necesita} Podés pagarla acá: clase suelta o bono, desde ${euros(c.desde)}.`, tono: 'coste' };
     case 'PAGA_EN_ESTUDIO':
-      return { texto: `Pagas ${euros(c.importe)} en el estudio, el día de la clase.`, tono: 'coste' };
+      return { texto: `Pagás ${euros(c.importe)} en el estudio, el día de la clase.`, tono: 'coste' };
     case 'RESERVA_SIN_PAGAR':
       return { texto: `${TEXTO_RESERVA_SIN_PAGAR}.`, tono: 'ok' };
   }

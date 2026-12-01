@@ -65,7 +65,7 @@ test('todo selector es un data-tour que existe en el código', () => {
   }
 });
 
-test('el href de «Llévame» cuelga de la ruta del paso', () => {
+test('el href de «Llevame» cuelga de la ruta del paso', () => {
   for (const p of TODOS_LOS_PASOS) {
     if (!p.href) continue;
     assert.ok(p.href.startsWith(rutaBase(p.ruta)), `${p.id}: ${p.href} no cuelga de ${p.ruta}`);
@@ -73,7 +73,7 @@ test('el href de «Llévame» cuelga de la ruta del paso', () => {
 });
 
 test('el copy no enseña lo congelado ni lo que no es para todos', () => {
-  const prohibido = /Kiosko|Oferta digital|On ?Demand|VOD|Chat de equipo|Centra Network|Asistente IA|Pregúntale a Centra/i;
+  const prohibido = /Kiosko|Oferta digital|On ?Demand|VOD|Chat de equipo|Centra Network|Asistente IA|Preguntale a Centra/i;
   for (const p of TODOS_LOS_PASOS) {
     assert.ok(!prohibido.test(`${p.titulo} ${p.texto}`), `${p.id} menciona algo congelado o no disponible`);
   }
@@ -92,11 +92,11 @@ test('cada paso dice qué hacer, y cada capítulo para qué sirve', () => {
   }
   for (const p of TODOS_LOS_PASOS) {
     assert.ok(p.accion.length >= 10 && p.accion.length <= 130, `${p.id}: acción de ${p.accion.length} caracteres`);
-    if (p.tipo === 'hacer') assert.match(p.accion, /^(Pulsa|Abre|Añade|En la tarjeta)/, `${p.id}: un paso «hacer» empieza por un verbo de acción`);
+    if (p.tipo === 'hacer') assert.match(p.accion, /^(Tocá|Abrí|Agregá|En la tarjeta)/, `${p.id}: un paso «hacer» empieza por un verbo de acción`);
   }
 });
 
-test('todo paso «hacer» dice qué hacer si ya lo tienes hecho (y ningún «mira» lo dice)', () => {
+test('todo paso «hacer» dice qué hacer si ya lo tenés hecho (y ningún «mira» lo dice)', () => {
   for (const p of TODOS_LOS_PASOS) {
     if (p.tipo === 'hacer') {
       assert.ok(p.accionSiYaLoTienes && p.accionSiYaLoTienes.startsWith('Ya '), `${p.id}: falta «accionSiYaLoTienes» (empieza por «Ya …»)`);
@@ -171,9 +171,9 @@ test('todo nombre entre « » de la visita existe como texto de la aplicación',
   assert.deepEqual(inventados, [], 'estos nombres no aparecen en ninguna pantalla');
 });
 
-test('«mira» no pide pulsar nada que abra un diálogo; «hacer» sí empieza por la acción', () => {
+test('«mira» no pide tocar nada que abra un diálogo; «hacer» sí empieza por la acción', () => {
   for (const p of TODOS_LOS_PASOS) {
-    if (p.tipo === 'mira') assert.doesNotMatch(p.accion, /^(Pulsa|Abre|Añade|Escribe|Prueba)/, `${p.id}: un paso «mira» no manda pulsar (el diálogo taparía su botón «Entendido»)`);
+    if (p.tipo === 'mira') assert.doesNotMatch(p.accion, /^(Tocá|Abrí|Agregá|Escribí|Prueba)/, `${p.id}: un paso «mira» no manda tocar (el diálogo taparía su botón «Entendido»)`);
   }
 });
 

@@ -118,7 +118,7 @@ export function PreviewNativa({ slug, config, estilo, base, colorEstudio, fuente
           slots={slots}
           onReservar={() => {}}
           onCancelar={() => {}}
-          vacio={{ titulo: 'No hay clases disponibles', cuerpo: 'Vuelve a mirar más tarde.' }}
+          vacio={{ titulo: 'No hay clases disponibles', cuerpo: 'Volvé a mirar más tarde.' }}
           estiloDias={config.diseno === 'completo' ? 'dias' : 'grid'}
           vistaInicial={config.vista}
           ocultarPrecio={!config.mostrarPrecio}

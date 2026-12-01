@@ -111,7 +111,7 @@ export async function ampliarPruebaEstudio(
     .select('id');
   if (errEscribir) return { ok: false, status: 500, error: 'No se ha podido ampliar la prueba.' };
   if (!escritas || escritas.length === 0) {
-    return { ok: false, status: 409, error: 'El estudio ha cambiado mientras tanto. Recarga y vuelve a intentarlo.' };
+    return { ok: false, status: 409, error: 'El estudio ha cambiado mientras tanto. Recargá y volvé a intentarlo.' };
   }
   return { ok: true, nombre: (e.nombre as string | null) ?? (e.slug as string), trialAntes, estadoAntes, hasta };
 }

@@ -97,7 +97,7 @@ test('si la API dice que no está (tabla sin migrar), la pantalla lo dice', asyn
   await page.route((u) => u.pathname === '/api/festivos/estudio', (r) => json(r, { error: 'No disponible' }, 404));
   await ir(page, 'festivos');
   await expect(page.getByTestId('festivos-no-disponible')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('button', { name: 'Añadir feriados' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Agregar feriados' })).toHaveCount(0);
 });
 
 test('la búsqueda enseña todos los feriados, marca los nuevos y solo guarda lo marcado; fuegos al guardar', async ({ page }) => {
@@ -112,8 +112,8 @@ test('la búsqueda enseña todos los feriados, marca los nuevos y solo guarda lo
   await expect(page.getByTestId('festivo-fila')).toHaveCount(2);
   await expect(page.getByTestId('festivos-faltan-locales')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Añadir feriados' }).click();
-  const panel = page.getByRole('dialog', { name: 'Añadir feriados' });
+  await page.getByRole('button', { name: 'Agregar feriados' }).click();
+  const panel = page.getByRole('dialog', { name: 'Agregar feriados' });
   await expect(panel.getByRole('textbox')).toHaveValue('Almería');
   await panel.getByRole('button', { name: /Buscar los feriados de mi localidad/ }).click();
 
@@ -131,7 +131,7 @@ test('la búsqueda enseña todos los feriados, marca los nuevos y solo guarda lo
   await expect(panel.getByRole('checkbox', { name: /San Indalecio/ })).not.toBeChecked();
   await expect(panel.getByText('2 de 3 marcados')).toBeVisible();
 
-  await panel.getByRole('button', { name: 'Añadir 2 feriados' }).click();
+  await panel.getByRole('button', { name: 'Agregar 2 feriados' }).click();
   await expect.poll(() => enviados.length).toBeGreaterThan(0);
   expect(enviados[0]).toEqual({
     localidad: 'Almería',
@@ -141,14 +141,14 @@ test('la búsqueda enseña todos los feriados, marca los nuevos y solo guarda lo
     ],
   });
   await expect(page.getByTestId('fuegos-artificiales')).toBeAttached();
-  await expect(page.getByText('2 feriados añadidos a tu lista')).toBeVisible();
+  await expect(page.getByText('2 feriados agregados a tu lista')).toBeVisible();
   // Se cierra solo y la lista ya lo trae.
   await expect(panel).toHaveCount(0, { timeout: 5_000 });
   await expect(page.getByTestId('festivo-fila')).toHaveCount(3);
   await expect(page.getByTestId('festivos-faltan-locales')).toHaveCount(0);
 });
 
-test('si todo está ya en la lista, lo dice y no hay nada que añadir', async ({ page }) => {
+test('si todo está ya en la lista, lo dice y no hay nada que agregar', async ({ page }) => {
   await preparar(page, { nuevo: true });
   const enviados = await conLista(page, () => ({ status: 200, body: { ok: true, creados: [], yaEstaban: 0 } }));
   await page.route((u) => u.pathname === '/api/festivos/buscar', (r) => json(r, {
@@ -156,64 +156,64 @@ test('si todo está ya en la lista, lo dice y no hay nada que añadir', async ({
   }));
 
   await ir(page, 'festivos');
-  await page.getByRole('button', { name: 'Añadir feriados' }).click({ timeout: 30_000 });
-  const panel = page.getByRole('dialog', { name: 'Añadir feriados' });
+  await page.getByRole('button', { name: 'Agregar feriados' }).click({ timeout: 30_000 });
+  const panel = page.getByRole('dialog', { name: 'Agregar feriados' });
   await panel.getByRole('button', { name: /Buscar los feriados de mi localidad/ }).click();
   await expect(panel.getByTestId('festivo-encontrado')).toHaveCount(5);
   await expect(panel.getByRole('checkbox')).toHaveCount(0);
-  await expect(panel.getByText('Ya tienes todos en tu lista')).toBeVisible();
+  await expect(panel.getByText('Ya tenés todos en tu lista')).toBeVisible();
   expect(enviados).toHaveLength(0);
 });
 
 test('si guardar falla, lo dice y no hay fuegos', async ({ page }) => {
   await preparar(page, { nuevo: true });
-  const enviados = await conLista(page, () => ({ status: 500, body: { error: 'No se han podido guardar. Inténtalo de nuevo.' } }));
+  const enviados = await conLista(page, () => ({ status: 500, body: { error: 'No se han podido guardar. Intentalo de nuevo.' } }));
   await page.route((u) => u.pathname === '/api/festivos/buscar', (r) => json(r, BUSQUEDA));
 
   await ir(page, 'festivos');
-  await page.getByRole('button', { name: 'Añadir feriados' }).click({ timeout: 30_000 });
-  const panel = page.getByRole('dialog', { name: 'Añadir feriados' });
+  await page.getByRole('button', { name: 'Agregar feriados' }).click({ timeout: 30_000 });
+  const panel = page.getByRole('dialog', { name: 'Agregar feriados' });
   await panel.getByRole('button', { name: /Buscar los feriados de mi localidad/ }).click();
-  await panel.getByRole('button', { name: 'Añadir 2 feriados' }).click();
+  await panel.getByRole('button', { name: 'Agregar 2 feriados' }).click();
 
   await expect.poll(() => enviados.length).toBeGreaterThan(0);
   await expect(panel.getByRole('alert')).toContainText('No se han podido guardar');
   await expect(page.getByTestId('fuegos-artificiales')).toHaveCount(0);
-  await expect(panel.getByRole('button', { name: 'Añadir 2 feriados' })).toBeEnabled();
+  await expect(panel.getByRole('button', { name: 'Agregar 2 feriados' })).toBeEnabled();
 });
 
-test('con la IA caída se dice, salen igual los del boletín y se puede añadir a mano', async ({ page }) => {
+test('con la IA caída se dice, salen igual los del boletín y se puede agregar a mano', async ({ page }) => {
   await preparar(page, { nuevo: true });
   await conLista(page, () => ({ status: 200, body: { ok: true, creados: [], yaEstaban: 0 } }));
   await page.route((u) => u.pathname === '/api/festivos/buscar', (r) => json(r, {
     ...BUSQUEDA, propuestos: BUSQUEDA.propuestos.filter(f => f.origen === 'oficial'), ia: 'error',
-    avisos: ['No hemos podido buscar las fiestas locales ahora. Inténtalo en un rato, o añádelas a mano.'],
+    avisos: ['No hemos podido buscar las fiestas locales ahora. Intentalo en un rato, o agregalas a mano.'],
   }));
 
   await ir(page, 'festivos');
-  await page.getByRole('button', { name: 'Añadir feriados' }).click({ timeout: 30_000 });
-  const panel = page.getByRole('dialog', { name: 'Añadir feriados' });
+  await page.getByRole('button', { name: 'Agregar feriados' }).click({ timeout: 30_000 });
+  const panel = page.getByRole('dialog', { name: 'Agregar feriados' });
   await panel.getByRole('button', { name: /Buscar los feriados de mi localidad/ }).click();
   await expect(panel.getByText('No hemos podido buscar las fiestas locales ahora')).toBeVisible();
   await expect(panel.getByTestId('festivo-encontrado')).toHaveCount(3);
   await expect(panel.locator('[data-testid="festivo-encontrado"][data-origen="ia"]')).toHaveCount(0);
   await expect(panel.getByRole('checkbox', { name: /Año Nuevo/ })).toBeChecked();
   await panel.getByRole('button', { name: 'Uno a mano' }).click();
-  await expect(page.getByRole('dialog', { name: 'Añadir feriados' }).getByText('Añadir un feriado a mano')).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Agregar feriados' }).getByText('Agregar un feriado a mano')).toBeVisible();
 });
 
-test('con «reducir movimiento», sin fuegos (pero añadido igual)', async ({ page }) => {
+test('con «reducir movimiento», sin fuegos (pero agregado igual)', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await preparar(page, { nuevo: true });
   await conLista(page, (c) => ({ status: 200, body: { ok: true, creados: (c as { festivos: { fecha: string }[] }).festivos.map(f => f.fecha), yaEstaban: 0 } }));
   await page.route((u) => u.pathname === '/api/festivos/buscar', (r) => json(r, BUSQUEDA));
 
   await ir(page, 'festivos');
-  await page.getByRole('button', { name: 'Añadir feriados' }).click({ timeout: 30_000 });
-  const panel = page.getByRole('dialog', { name: 'Añadir feriados' });
+  await page.getByRole('button', { name: 'Agregar feriados' }).click({ timeout: 30_000 });
+  const panel = page.getByRole('dialog', { name: 'Agregar feriados' });
   await panel.getByRole('button', { name: /Buscar los feriados de mi localidad/ }).click();
-  await panel.getByRole('button', { name: 'Añadir 2 feriados' }).click();
-  await expect(page.getByText('2 feriados añadidos a tu lista')).toBeVisible();
+  await panel.getByRole('button', { name: 'Agregar 2 feriados' }).click();
+  await expect(page.getByText('2 feriados agregados a tu lista')).toBeVisible();
   await expect(page.getByTestId('fuegos-artificiales')).toHaveCount(0);
 });
 
@@ -233,7 +233,7 @@ test('«Comprobar clases» cuenta, y cerrar pide confirmación y va por /api/cie
   await ir(page, 'festivos');
   await page.getByRole('button', { name: 'Comprobar clases' }).click({ timeout: 30_000 });
   const panel = page.getByRole('dialog', { name: 'Clases en tus feriados' });
-  await expect(panel.getByText('tienes 3 clases y 12 reservas confirmadas')).toBeVisible();
+  await expect(panel.getByText('tenés 3 clases y 12 reservas confirmadas')).toBeVisible();
 
   await panel.getByRole('button', { name: /^Cerrar el / }).click();
   // Nada se cancela hasta confirmar.

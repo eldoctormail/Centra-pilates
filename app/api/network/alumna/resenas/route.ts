@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
 
     const gate = await tieneClaseCompletadaEstudio(admin, sesion.userId, studioId);
     if (!gate.ok || !gate.reservaId) {
-      return errorPeticion('Solo puedes reseñar un estudio donde ya hayas completado una clase.', 403);
+      return errorPeticion('Solo podés reseñar un estudio donde ya hayas completado una clase.', 403);
     }
 
     // 35ª pasada de auditoría: sin esto, una alumna con MÁS DE UNA reserva
@@ -164,7 +164,7 @@ export async function POST(req: NextRequest) {
     const { data: yaResenado } = await admin.from('red_resenas').select('id')
       .eq('studio_id', studioId).eq('autor', sesion.userId)
       .is('perfil_id', null).not('reserva_id', 'is', null).maybeSingle();
-    if (yaResenado) return errorPeticion('Ya has reseñado este estudio.', 409);
+    if (yaResenado) return errorPeticion('Ya reseñaste este estudio.', 409);
 
     const { error } = await admin.from('red_resenas').insert({
       id: `redresena-${uid()}`,
@@ -192,14 +192,14 @@ export async function POST(req: NextRequest) {
     ? await tieneClaseCompletadaInstructora(admin, sesion.userId, perfil.auth_user_id)
     : { ok: false, studioId: null, reservaId: null };
   if (!gate.ok || !gate.studioId || !gate.reservaId) {
-    return errorPeticion('Solo puedes reseñar a una instructora con la que ya hayas completado una clase.', 403);
+    return errorPeticion('Solo podés reseñar a una instructora con la que ya hayas completado una clase.', 403);
   }
 
   // 35ª pasada de auditoría: mismo motivo que en la rama de estudio de arriba
   // — repite la comprobación del GET, que el POST nunca hacía.
   const { data: yaResenado } = await admin.from('red_resenas').select('id')
     .eq('perfil_id', perfilId).eq('autor', sesion.userId).not('reserva_id', 'is', null).maybeSingle();
-  if (yaResenado) return errorPeticion('Ya has reseñado a esta instructora.', 409);
+  if (yaResenado) return errorPeticion('Ya reseñaste a esta instructora.', 409);
 
   const { error } = await admin.from('red_resenas').insert({
     id: `redresena-${uid()}`,

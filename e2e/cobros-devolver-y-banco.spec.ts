@@ -194,19 +194,19 @@ test.describe('Devolver un cobro: dos hechos, dos acciones', () => {
     await accion(page, 'rec-efectivo', 'Le he devuelto el dinero');
 
     const dialogo = page.getByRole('dialog');
-    await expect(dialogo).toContainText('¿Cómo le has devuelto el dinero?');
+    await expect(dialogo).toContainText('¿Cómo le devolviste el dinero?');
     await expect(dialogo).toContainText('Lo que compró con este cobro no se le quita');
     await expect(dialogo.getByRole('button', { name: /sin especificar/ })).toHaveCount(0);
     await dialogo.getByRole('button', { name: 'Efectivo', exact: true }).click();
 
-    await expect(page.getByText(/Devolución registrada: 45,00 € a Ana Ruiz\. Apuntado en la caja\./)).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/Devolución registrada: 45,00 € a Ana Ruiz\. Anotado en la caja\./)).toBeVisible({ timeout: 10_000 });
     expect(ll.reembolso).toEqual([{ reciboId: 'rec-efectivo', metodo: 'EFECTIVO' }]);
     expect(ll.devuelto, 'no es «el banco lo devolvió»: eso lo dejaría como deuda').toHaveLength(0);
     expect(ll.escriturasDirectas).toBe(0);
   });
 
   for (const [caso, respuesta] of [
-    ['el servidor dice que no (entró por Stripe)', { status: 409, body: { error: 'Este cobro entró por Stripe: devuélvelo desde la ficha del cliente («Devolver»), y el recibo se marcará solo.' } }],
+    ['el servidor dice que no (entró por Stripe)', { status: 409, body: { error: 'Este cobro entró por Stripe: devolvelo desde la ficha del cliente («Devolver»), y el recibo se marcará solo.' } }],
     ['el servidor se cae', { status: 500, body: { error: 'No se ha podido registrar la devolución.' } }],
   ] as const) {
     test(`si ${caso}, se dice y el cobro sigue como estaba`, async ({ page }) => {
@@ -363,7 +363,7 @@ test.describe('Descargar para la gestoría', () => {
     expect(csv.split('\n')[0]).toContain('Neto (€)');
   });
 
-  test('si la lectura falla, no descarga un fichero a medias', async ({ page }) => {
+  test('si la lectura falla, no descarga un archivo a medias', async ({ page }) => {
     const ll = await montar(page, { recibos: [EN_EFECTIVO], exportar: { status: 500, body: { message: 'boom' } }, ...enLoCobrado });
     const boton = page.getByRole('button', { name: 'Descargar para la gestoría' });
     await expect(boton).toBeVisible({ timeout: 30_000 });
@@ -371,7 +371,7 @@ test.describe('Descargar para la gestoría', () => {
     page.on('download', () => { descargas++; });
     await boton.click();
 
-    await expect(page.getByText('No se ha podido preparar el fichero. Inténtalo otra vez en un momento.')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText('No se ha podido preparar el archivo. Intentalo otra vez en un momento.')).toBeVisible({ timeout: 10_000 });
     expect(ll.exportes, 'tiene que haber intentado leer').toBeGreaterThan(0);
     expect(descargas).toBe(0);
   });

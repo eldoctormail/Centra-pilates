@@ -87,7 +87,7 @@ export function CtaBlock({ title, body, href = '/crear-estudio', cta = CTA_ALTA 
 export function RelatedLinks({ items }: { items: { href: string; category: string; categoryColor?: string; title: string }[] }) {
   return (
     <section aria-labelledby="sigue-leyendo" className="art-rel">
-      <h2 id="sigue-leyendo">Sigue leyendo</h2>
+      <h2 id="sigue-leyendo">Seguí leyendo</h2>
       <ul className="art-rel-lista">
         {items.map((it) => (
           <li key={it.href}>

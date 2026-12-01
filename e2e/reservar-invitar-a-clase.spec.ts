@@ -67,7 +67,7 @@ async function altas(page: Page, status = 200) {
 async function darseDeAlta(page: Page, query: string) {
   await page.goto(`/reservar/${SLUG}?${query}`);
   await page.getByRole('button', { name: 'Reservar mi lugar' }).click({ timeout: 45_000 });
-  await expect(page.getByRole('heading', { name: '¿Cómo te llamas?' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: '¿Cómo te llamás?' })).toBeVisible({ timeout: 30_000 });
   await page.getByPlaceholder('Tu nombre completo').fill('Amiga');
   await page.getByPlaceholder(/Tu teléfono/).fill('+34 600 000 000');
   await page.getByRole('button', { name: 'Continuar →' }).click();
@@ -87,7 +87,7 @@ test.describe('Reservar · invitar a una amiga a ESA clase', () => {
     await expect(page.getByRole('button', { name: 'Mis reservas' })).not.toBeVisible();
   });
 
-  test('la amiga nueva que se da de alta desde el enlace queda apuntada como invitada', async ({ page }) => {
+  test('la amiga nueva que se da de alta desde el enlace queda anotada como invitada', async ({ page }) => {
     await base(page);
     await amigaSinFicha(page);
     const cuerpos = await altas(page);

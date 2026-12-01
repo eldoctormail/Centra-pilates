@@ -6,9 +6,9 @@
 
 /** Frases para ese momento. Cada una dice la verdad y no promete nada que el producto no haga. */
 export const FRASES_FELICIDADES: readonly string[] = [
-  'Detrás de cada clase llena hay alguien que decidió volver. Hoy son muchas, y eso lo has construido tú.',
-  'Un estudio no crece por casualidad: crece porque cuidas a quienes entran por la puerta. Gracias por hacerlo tan bien.',
-  'Hace no tanto era tu primera clase. Mira lo que has levantado: personas que organizan su semana alrededor de la tuya.',
+  'Detrás de cada clase llena hay alguien que decidió volver. Hoy son muchas, y eso lo construiste vos.',
+  'Un estudio no crece por casualidad: crece porque cuidás a quienes entran por la puerta. Gracias por hacerlo tan bien.',
+  'Hace no tanto era tu primera clase. Mirá lo que levantaste: personas que organizan su semana alrededor de la tuya.',
   'Crecer así es el mejor resumen de tu trabajo: la gente vuelve, y trae a otras. Seguimos a tu lado.',
 ];
 

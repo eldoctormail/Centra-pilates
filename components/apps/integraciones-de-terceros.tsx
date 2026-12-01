@@ -56,18 +56,18 @@ const PLATAFORMA_DE = {
 
 const QUE_HACE: Record<PestanaIntegracion, string> = {
   mercadopago: 'Tus alumnas pagan bonos, cuotas, recibos, clases y tarjetas regalo con Mercado Pago, y el dinero entra en tu cuenta.',
-  stripe: 'Cobra bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.',
-  datafono: 'Mandas el importe desde la Caja y la venta queda cobrada sola. Hoy, el lector de Stripe; el de tu banco, más adelante.',
+  stripe: 'Cobrá bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.',
+  datafono: 'Mandás el importe desde la Caja y la venta queda cobrada sola. Hoy, el lector de Stripe; el de tu banco, más adelante.',
   whatsapp: WHATSAPP_CON_ENLACE ? 'Escribile a tus alumnas desde tu WhatsApp con el mensaje ya escrito, o conectá WhatsApp Business para que los recordatorios salgan solos.' : 'Recordatorios y avisos desde tu número de WhatsApp Business.',
-  'google-calendar': 'Copia las clases de las próximas 4 semanas a tu calendario al pulsar «Sincronizar ahora»; no se actualiza solo.',
-  zoom: 'Crea una reunión de Zoom para cada clase de los tipos marcados como online.',
-  kisi: 'Abre la puerta de tu estudio sola con cada check-in de tus clientes.',
-  klaviyo: 'Lleva a Klaviyo los clientes que aceptaron recibir marketing, cada vez que pulsas «Sincronizar ahora».',
-  mailchimp: 'Lleva a tu audiencia de Mailchimp los clientes que aceptaron recibir marketing, al pulsar «Sincronizar ahora».',
-  classpass: 'Si vendes lugares en ClassPass, apunta sus reservas en la clase para no vender dos veces el mismo hueco.',
+  'google-calendar': 'Copiá las clases de las próximas 4 semanas a tu calendario al tocar «Sincronizar ahora»; no se actualiza solo.',
+  zoom: 'Creá una reunión de Zoom para cada clase de los tipos marcados como online.',
+  kisi: 'Abrí la puerta de tu estudio sola con cada check-in de tus clientes.',
+  klaviyo: 'Lleva a Klaviyo los clientes que aceptaron recibir marketing, cada vez que tocás «Sincronizar ahora».',
+  mailchimp: 'Lleva a tu audiencia de Mailchimp los clientes que aceptaron recibir marketing, al tocar «Sincronizar ahora».',
+  classpass: 'Si vendés lugares en ClassPass, apunta sus reservas en la clase para no vender dos veces el mismo hueco.',
   'urban-sports-club': 'La integración técnica con Urban Sports Club ya está aprobada y USC ha validado las reservas. Estamos seleccionando estudios para la beta; durante las pruebas, Centra coordina la puesta en marcha y el soporte.',
-  wellhub: 'Si vendes lugares en Wellhub, apunta sus reservas en la clase para no vender dos veces el mismo hueco.',
-  zapier: 'Conecta Centra con miles de apps. La conexión se autoriza desde Zapier, no desde aquí.',
+  wellhub: 'Si vendés lugares en Wellhub, apunta sus reservas en la clase para no vender dos veces el mismo hueco.',
+  zapier: 'Conectá Centra con miles de apps. La conexión se autoriza desde Zapier, no desde acá.',
 };
 
 export function IntegracionesDeTerceros() {
@@ -179,7 +179,7 @@ function SoloEstado({ conectada }: { conectada: boolean | null }) {
         <p className="text-[14px] font-semibold text-foreground">{conectada ? 'Conectada' : 'Sin conectar'}</p>
       )}
       <p className={cn('text-[13.5px] text-muted-foreground text-pretty', conectada !== null && 'mt-1')}>
-        Conectar, cambiar o quitar una integración es cosa de la propietaria: guarda claves y permisos de tu estudio.
+        Conectar, cambiar o quitar una integración es cosa de la propietaria: guardá claves y permisos de tu estudio.
       </p>
     </div>
   );

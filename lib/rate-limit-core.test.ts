@@ -7,7 +7,7 @@ import {
 
 const reqWith = (headers: Record<string, string>) => new Request('http://x/api', { headers });
 
-test('clientIp: toma la ÚLTIMA ip de x-forwarded-for (la que añadió el borde de confianza, no la que manda el cliente)', () => {
+test('clientIp: toma la ÚLTIMA ip de x-forwarded-for (la que agregó el borde de confianza, no la que manda el cliente)', () => {
   assert.equal(clientIp(reqWith({ 'x-forwarded-for': '1.2.3.4, 5.6.7.8, 9.9.9.9' })), '9.9.9.9');
 });
 
@@ -132,7 +132,7 @@ test('aplicarRateLimit: fail-open ante error o excepción de la RPC, y sin clien
 // Auditoría 2026-09-16 (AUTH-6): el fail-open es la decisión correcta, pero se
 // tomaba en silencio. `alFallar` es el aviso inyectado (no un import directo
 // de Sentry, para que este módulo siga siendo puro).
-test('aplicarRateLimit: avisa con `alFallar` cuando la RPC falla o lanza, no cuando sencillamente no hay rpc/secreto', async () => {
+test('aplicarRateLimit: avisá con `alFallar` cuando la RPC falla o lanza, no cuando sencillamente no hay rpc/secreto', async () => {
   const opts = { max: 3, windowSeconds: 60 };
   const motivos: string[] = [];
   const avisar = (m: string) => motivos.push(m);

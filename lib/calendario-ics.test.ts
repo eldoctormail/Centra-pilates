@@ -45,7 +45,7 @@ test('eventoIcs: ⚠️ la coma de la dirección va ESCAPADA', () => {
   assert.match(ics, /LOCATION:Estudio Tentada\\, Carrer de la Pau\\, 12/);
 });
 
-test('eventoIcs: un salto de línea en el título no rompe la línea del fichero', () => {
+test('eventoIcs: un salto de línea en el título no rompe la línea del archivo', () => {
   const ics = eventoIcs({ ...BASE, titulo: 'Reformer\nsuave' }, AHORA);
   assert.match(ics, /SUMMARY:Reformer\\nsuave/);
   // Una línea de más aquí es un fichero inválido, no un detalle estético.

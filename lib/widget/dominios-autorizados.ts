@@ -66,7 +66,7 @@ export function validarDominiosWidget(cuerpo: unknown): ResultadoDominiosWidget 
     if (!esOrigenWidgetValido(d)) {
       return {
         ok: false,
-        error: `«${String(d).slice(0, 80)}» no es un dominio válido. Usa solo el dominio con https, p. ej. https://midominio.com`,
+        error: `«${String(d).slice(0, 80)}» no es un dominio válido. Usá solo el dominio con https, p. ej. https://midominio.com`,
       };
     }
     if (!dominios.includes(d)) dominios.push(d);

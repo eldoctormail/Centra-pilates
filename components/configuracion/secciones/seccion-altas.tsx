@@ -67,7 +67,7 @@ export function SeccionAltas({ showToast }: { showToast: (m: string) => void }) 
     const hayPreguntas = camposPersonalizados.some(c => c.activo);
     showToast(!v ? 'Tus clientes ya no verán las preguntas en su app'
       : hayPreguntas ? 'Tus clientes contestarán tus preguntas en su app'
-      : 'Activado. Añade alguna pregunta en «Datos extra de la ficha» para que les salga');
+      : 'Activado. Agregá alguna pregunta en «Datos extra de la ficha» para que les salga');
     return null;
   }
 
@@ -80,7 +80,7 @@ export function SeccionAltas({ showToast }: { showToast: (m: string) => void }) 
         <FilaAjuste id="compra-desde-tu-enlace" icono={ShoppingBag} valor={cargado ? resumenCompraPublica(cargado.compraPublicaModo) : null} onAbrir={abrir} />
       </GrupoFilas>
 
-      <GrupoFilas titulo="Lo que le preguntas">
+      <GrupoFilas titulo="Lo que le preguntás">
         <FilaAjuste
           id="datos-extra-de-la-ficha"
           icono={ListPlus}
@@ -97,7 +97,7 @@ export function SeccionAltas({ showToast }: { showToast: (m: string) => void }) 
         />
       </GrupoFilas>
 
-      <GrupoFilas titulo="Cómo las organizas">
+      <GrupoFilas titulo="Cómo las organizás">
         <FilaAjuste
           id="etiquetas"
           icono={Tag}

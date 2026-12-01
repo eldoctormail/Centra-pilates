@@ -204,7 +204,7 @@ export function ReviewBoostModal({ studio, rol, vistaPrevia = false }: { studio:
             </div>
             {error && (
               <p role="alert" className="text-center text-[12.5px] text-destructive">
-                No hemos podido guardar tu valoración. Inténtalo de nuevo en un momento.
+                No hemos podido guardar tu valoración. Intentalo de nuevo en un momento.
               </p>
             )}
           </>
@@ -214,7 +214,7 @@ export function ReviewBoostModal({ studio, rol, vistaPrevia = false }: { studio:
           <>
             <DialogHeader>
               <DialogTitle>Queremos hacerlo mejor</DialogTitle>
-              <DialogDescription>Cuéntanos qué podemos mejorar y lo revisaremos.</DialogDescription>
+              <DialogDescription>Contanos qué podemos mejorar y lo revisaremos.</DialogDescription>
             </DialogHeader>
             <textarea
               value={comentario} onChange={(e) => setComentario(e.target.value)}
@@ -224,7 +224,7 @@ export function ReviewBoostModal({ studio, rol, vistaPrevia = false }: { studio:
             />
             {error && (
               <p role="alert" className="text-[12.5px] text-destructive">
-                No hemos podido enviar tu comentario. Inténtalo de nuevo en un momento.
+                No hemos podido enviar tu comentario. Intentalo de nuevo en un momento.
               </p>
             )}
             <div className="flex justify-end">
@@ -261,7 +261,7 @@ export function ReviewBoostModal({ studio, rol, vistaPrevia = false }: { studio:
               20% de descuento reservado en tu cuenta.
             </div>
             <p className="text-[12.5px] text-muted-foreground">
-              Si tienes un minuto, nos ayudaría muchísimo que compartieras tu experiencia con otros estudios:
+              Si tenés un minuto, nos ayudaría muchísimo que compartieras tu experiencia con otros estudios:
             </p>
             <div className="flex flex-col gap-2">
               {/* bg-white/text-neutral fijos a propósito, no tokens de tema: son

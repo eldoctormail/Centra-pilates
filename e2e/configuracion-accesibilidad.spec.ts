@@ -35,7 +35,7 @@ async function panel(page: Page) {
 
 const titulo = (page: Page, nombre: string) => page.getByRole('heading', { level: 2, name: nombre, exact: true });
 
-test.describe('En el móvil: inicio, sección y vuelta', () => {
+test.describe('En el celular: inicio, sección y vuelta', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
 
   test('abrir una sección enfoca su título, y volver devuelve el foco a su fila', async ({ page }) => {

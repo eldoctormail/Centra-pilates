@@ -41,11 +41,11 @@ const TOC = [
 const FAQ = [
   {
     q: '¿Necesito reformers para crecer, o puedo hacerlo solo con mat?',
-    a: 'No es obligatorio, pero los datos son claros sobre dónde está el margen: las clases de reformer llenan mejor y sostienen precios más altos que el mat. Si no puedes invertir en máquinas todavía, la alternativa es diferenciarte en especialización (prenatal, rehabilitación, grupos muy reducidos) en vez de competir en precio con el mat genérico.',
+    a: 'No es obligatorio, pero los datos son claros sobre dónde está el margen: las clases de reformer llenan mejor y sostienen precios más altos que el mat. Si no podés invertir en máquinas todavía, la alternativa es diferenciarte en especialización (prenatal, rehabilitación, grupos muy reducidos) en vez de competir en precio con el mat genérico.',
   },
   {
     q: '¿La consolidación en Estados Unidos afecta a un estudio pequeño en España?',
-    a: 'Directamente no, pero indirectamente sí: indica que el pilates boutique es un negocio con retornos lo bastante predecibles como para atraer capital serio. Eso valida el sector — no es una moda pasajera — y explica por qué cada vez hay más competencia. La ventaja de un estudio independiente frente a una cadena grande sigue siendo el trato y la comunidad, no el precio.',
+    a: 'Directamente no, pero indirectamente sí: indicá que el pilates boutique es un negocio con retornos lo bastante predecibles como para atraer capital serio. Eso valida el sector — no es una moda pasajera — y explica por qué cada vez hay más competencia. La ventaja de un estudio independiente frente a una cadena grande sigue siendo el trato y la comunidad, no el precio.',
   },
   {
     q: '¿Qué es más importante para retener socias: el precio o la experiencia?',
@@ -57,14 +57,14 @@ export default function EstudiosPilatesExitoPage() {
   return (
     <PageShell>
       <ArticleStructuredData
-        title="Qué puedes aprender de los estudios de pilates que más crecen"
-        description="Datos reales de Club Pilates, SLT y el mercado español (Eversports, Statista): qué hacen distinto — y qué puedes copiar mañana."
+        title="Qué podés aprender de los estudios de pilates que más crecen"
+        description="Datos reales de Club Pilates, SLT y el mercado español (Eversports, Statista): qué hacen distinto — y qué podés copiar mañana."
         slug="estudios-pilates-de-exito"
       />
       <FaqStructuredData items={FAQ} />
       <ArticleShell
         category={GUIA.seccion}
-        title="Qué puedes aprender de los estudios de pilates que más crecen"
+        title="Qué podés aprender de los estudios de pilates que más crecen"
         intro="Con datos reales de las cadenas que más facturan en EE. UU. y del mercado español: qué hacen distinto — y qué puede aplicar mañana un estudio con dos salas y un equipo de cuatro personas."
         readTime={`${GUIA.lectura} min de lectura`}
         actualizado={fechaModificada(GUIA)}
@@ -111,7 +111,7 @@ export default function EstudiosPilatesExitoPage() {
           {' '}confirman la misma tendencia: el reformer sostiene un precio por clase más alto porque justifica una experiencia premium, no solo por el coste de la máquina.
         </p>
         <Callout title="La idea clave">
-          No hace falta llenar la sala de reformers mañana. Pero si estás decidiendo dónde invertir el próximo euro —una máquina más o una campaña de publicidad—, los datos del sector apuntan a la máquina: sube la ocupación y sostiene el precio al mismo tiempo.
+          No hace falta llenar la sala de reformers mañana. Pero si estás decidiendo dónde invertir el próximo euro —una máquina más o una campaña de publicidad—, los datos del sector apuntan a la máquina: subí la ocupación y sostiene el precio al mismo tiempo.
         </Callout>
 
         <h2 id="s3">Lección 2 — la consolidación es una señal, no una amenaza</h2>
@@ -149,15 +149,15 @@ export default function EstudiosPilatesExitoPage() {
           . El dato no dice &quot;usa ClassPass&quot; — dice algo más simple: la fricción para reservar es hoy la diferencia entre crecer y quedarte plano. Una alumna que no encuentra hueco en 30 segundos prueba con el estudio de al lado.
         </p>
 
-        <h2 id="s6">Qué puedes aplicar mañana si eres un estudio pequeño</h2>
+        <h2 id="s6">Qué podés aplicar mañana si sos un estudio pequeño</h2>
         <p>Ninguna de estas lecciones exige el presupuesto de una cadena respaldada por fondos de inversión. Son decisiones de gestión:</p>
         <Checklist
           eyebrow="De la teoría a la agenda de esta semana"
           items={[
-            <>Si tienes reformers infrautilizados, revisa horarios: los datos del sector dicen que deberían ser tu clase más llena, no la más floja.</>,
-            <>Pon un límite claro de baja mensual objetivo (3-4%) y mide de dónde viene cada baja real, no solo la percepción.</>,
-            <>Antes de bajar precios para retener, revisa si el problema es realmente el precio o son clases que se caen sin avisar.</>,
-            <>Haz que reservar y avisar de un cambio sea instantáneo por el canal que tus alumnas ya usan (WhatsApp, no solo email).</>,
+            <>Si tenés reformers infrautilizados, revisá horarios: los datos del sector dicen que deberían ser tu clase más llena, no la más floja.</>,
+            <>Poné un límite claro de baja mensual objetivo (3-4%) y mide de dónde viene cada baja real, no solo la percepción.</>,
+            <>Antes de bajar precios para retener, revisá si el problema es realmente el precio o son clases que se caen sin avisar.</>,
+            <>Hacé que reservar y avisar de un cambio sea instantáneo por el canal que tus alumnas ya usan (WhatsApp, no solo email).</>,
           ]}
         />
 

@@ -52,7 +52,7 @@ test('toda tabla de db-types con una columna que apunta a una socia está clasif
   }
   assert.deepEqual(sinClasificar, [],
     `Tablas con datos de una socia sin decidir qué pasa al suprimirla: ${sinClasificar.join(', ')}. `
-    + 'Añádelas a lib/socios/supresion-clasificacion.ts y, si no son CONSERVAR, a anonimizar_socio.');
+    + 'Agregalas a lib/socios/supresion-clasificacion.ts y, si no son CONSERVAR, a anonimizar_socio.');
 });
 
 test('las tablas de PRs posteriores ya están clasificadas aunque aún no estén en db-types', () => {

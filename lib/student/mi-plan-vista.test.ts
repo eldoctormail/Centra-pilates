@@ -38,8 +38,8 @@ test('sin saber si se renueva (tipo desconocido), solo la vigencia; sin fecha de
 test('lo que le queda esta semana, hasta el domingo', () => {
   assert.equal(textoQuedaSemana({ limite: 2, cuentan: 1 }), 'Te queda 1 clase hasta el domingo.');
   assert.equal(textoQuedaSemana({ limite: 3, cuentan: 1 }), 'Te quedan 2 clases hasta el domingo.');
-  assert.equal(textoQuedaSemana({ limite: 2, cuentan: 2 }), 'Ya tienes todas las de esta semana.');
-  assert.equal(textoQuedaSemana({ limite: 2, cuentan: 3 }), 'Ya tienes todas las de esta semana.');
+  assert.equal(textoQuedaSemana({ limite: 2, cuentan: 2 }), 'Ya tenés todas las de esta semana.');
+  assert.equal(textoQuedaSemana({ limite: 2, cuentan: 3 }), 'Ya tenés todas las de esta semana.');
   assert.equal(textoQuedaSemana({ limite: null, cuentan: 3 }), null);
 });
 
@@ -92,14 +92,14 @@ test('lo que debe: lo que puede pagar ella primero; sin `cobro` del servidor no 
 
 test('lo que lo cobra otro se dice, y así no se paga dos veces', () => {
   assert.equal(textoCobro({ como: 'APP' }, HOY), null);
-  assert.equal(textoCobro({ como: 'BANCO', via: 'sepa', desde: '2026-11-01' }, HOY), 'Lo cobrará tu banco el 1 nov. No tienes que hacer nada.');
-  assert.equal(textoCobro({ como: 'BANCO', via: 'sepa', desde: '2026-10-01' }, HOY), 'Lo cobrará tu banco en los próximos días. No tienes que hacer nada.');
+  assert.equal(textoCobro({ como: 'BANCO', via: 'sepa', desde: '2026-11-01' }, HOY), 'Lo cobrará tu banco el 1 nov. No tenés que hacer nada.');
+  assert.equal(textoCobro({ como: 'BANCO', via: 'sepa', desde: '2026-10-01' }, HOY), 'Lo cobrará tu banco en los próximos días. No tenés que hacer nada.');
   // La remesa la prepara el estudio: sin fecha inventada.
-  assert.equal(textoCobro({ como: 'BANCO', via: 'remesa', desde: null }, HOY), 'Tu estudio lo pasará a tu banco. No tienes que hacer nada.');
+  assert.equal(textoCobro({ como: 'BANCO', via: 'remesa', desde: null }, HOY), 'Tu estudio lo pasará a tu banco. No tenés que hacer nada.');
   assert.match(textoCobro({ como: 'BANCO', via: 'remesa', desde: null, cuandoVenza: true }, HOY) ?? '', /cuando venza tu cuota/);
   assert.match(textoCobro({ como: 'ESTUDIO', motivo: 'pendiente-estudio' }, HOY) ?? '', /todavía tiene que revisarlo/);
-  assert.equal(textoCobro({ como: 'TARJETA', desde: '2026-10-13' }, HOY), 'Se cobrará de tu tarjeta guardada mañana. No tienes que hacer nada.');
-  assert.equal(textoCobro({ como: 'ESTUDIO', motivo: 'sin-pago-online' }, HOY), 'Págalo en el estudio.');
+  assert.equal(textoCobro({ como: 'TARJETA', desde: '2026-10-13' }, HOY), 'Se cobrará de tu tarjeta guardada mañana. No tenés que hacer nada.');
+  assert.equal(textoCobro({ como: 'ESTUDIO', motivo: 'sin-pago-online' }, HOY), 'Pagalo en el estudio.');
   assert.match(textoCobro({ como: 'ESTUDIO', motivo: 'cuota-en-pausa' }, HOY) ?? '', /en pausa/);
 });
 
@@ -127,7 +127,7 @@ test('lo que puede pagar en la app: lo que dice el servidor, y la renovación si
   assert.equal(porPagarEnLaApp([pago({ id: 'ren', cobro: { como: 'APP' } })], ren).length, 1);
 });
 
-test('«Renovar mi plan» no se ofrece si hay una deuda que no se paga aquí (o de la que no se sabe quién la cobra)', () => {
+test('«Renovar mi plan» no se ofrece si hay una deuda que no se paga acá (o de la que no se sabe quién la cobra)', () => {
   const app = pago({ id: 'a', cobro: { como: 'APP' } });
   const banco = pago({ id: 'b', cobro: { como: 'BANCO', via: 'remesa', desde: null } });
   const sinDato = pago({ id: 'c' });
@@ -143,7 +143,7 @@ test('la línea de la cuota: «pendiente» solo si lo paga ella; si lo cobra otr
   // Lo del banco no es «Pago pendiente»: es «Lo cobrará tu banco…».
   assert.deepEqual(deudaDeLaCuota([banco], 'q1', HOY), {
     reciboId: 'b', concepto: 'Cuota de octubre', importe: 89, pagaElla: false,
-    aviso: 'Lo cobrará tu banco el 1 nov. No tienes que hacer nada.',
+    aviso: 'Lo cobrará tu banco el 1 nov. No tenés que hacer nada.',
   });
   // Con uno del banco y otro que paga ella, manda el suyo (y así no salen dos «Pago pendiente» distintos en Inicio).
   assert.equal(deudaDeLaCuota([banco, app], 'q1', HOY)?.reciboId, 'a');

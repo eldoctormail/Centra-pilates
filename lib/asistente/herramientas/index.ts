@@ -34,7 +34,7 @@ const proponiendo = <I>(preparar: (i: I, ctx: ContextoHerramienta) => Promise<Pr
         resumen: p.resumen,
         ...(p.avisos.length ? { avisos: p.avisos } : {}),
         ...(p.efecto ? { efecto: p.efecto } : {}),
-        nota: 'La tarjeta con Confirmar ya está en el panel. Di en una frase qué propones y que confirme; NO digas que está creada.',
+        nota: 'La tarjeta con Confirmar ya está en el panel. Di en una frase qué proponés y que confirme; NO digas que está creada.',
       },
       bloques: [bloque],
     };

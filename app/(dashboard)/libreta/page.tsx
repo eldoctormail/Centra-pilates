@@ -72,7 +72,7 @@ export default function Libreta() {
       <PageHeader
         className="no-print mb-4"
         title="Libreta de clientes"
-        description="Copia de tus clientes siempre al día: imprímela o guárdala como PDF cuando quieras."
+        description="Copia de tus clientes siempre al día: imprímela o guardala como PDF cuando quieras."
         // Vacía (panel nuevo) no hay nada que imprimir: la acción es la del vacío, una sola.
         actions={vaciaNueva ? undefined :
           <button
@@ -99,7 +99,7 @@ export default function Libreta() {
             { accion: 'Su clase fija', cuando: 'con el día, la hora y la sala' },
           ]}
           accion={{ label: 'Dar de alta a mi primer cliente', href: '/clientas?nuevo=1', Icono: UserPlus }}
-          secundaria={{ label: 'Tráelas de tu programa anterior', href: '/migracion' }}
+          secundaria={{ label: 'Traelas de tu programa anterior', href: '/migracion' }}
           className="no-print"
         />
       ) : (
@@ -148,7 +148,7 @@ export default function Libreta() {
         {filas.length === 0 && <EmptyState compacto icono={Notebook} titulo="No hay clientes activos todavía." />}
 
         <p className="text-[11px] text-muted-foreground mt-6 leading-relaxed">
-          Esta es tu libreta: cada cliente con su plan, sus sesiones, sus recuperaciones vivas y su clase fija. Son tus datos, siempre contigo.
+          Esta es tu libreta: cada cliente con su plan, sus sesiones, sus recuperaciones vivas y su clase fija. Son tus datos, siempre con vos.
           Generada el {fechaCorta(hoyISO)} desde {studio?.nombre ?? 'tu estudio'}.
         </p>
       </div>

@@ -24,8 +24,8 @@ export default function Contenido() {
       <h2 style={{ ...h2, marginTop: 4 }}>Crear la clase de cada semana</h2>
       <p>
         En el <strong>Calendario</strong>, botón <strong>«Crear clase»</strong> → <strong>«Clase semanal»</strong> (la
-        otra opción, «Clase», es para un día concreto). Se abre «Nueva clase semanal»: eliges el tipo de clase, la instructora, la sala, la hora y la duración, marcas los{' '}
-        <strong>días de la semana</strong> y pones fecha de inicio y de fin. Antes de confirmar te dice cuántas
+        otra opción, «Clase», es para un día concreto). Se abre «Nueva clase semanal»: elegís el tipo de clase, la instructora, la sala, la hora y la duración, marcas los{' '}
+        <strong>días de la semana</strong> y ponés fecha de inicio y de fin. Antes de confirmar te dice cuántas
         clases se van a crear, y te avisa si alguna se solapa con la sala o con la instructora.
       </p>
       <p>
@@ -42,8 +42,8 @@ export default function Contenido() {
       <p>
         Cada tarjeta dice también cuántas <Link href="/ayuda/bonos/plazas-fijas" style={enlace}>clases fijas</Link>{' '}
         tiene ese hueco y quiénes son, y si la serie <strong>se renueva sola</strong> o está marcada para no
-        renovarse. Arriba tienes el resumen: cuántas clases se repiten, cuántas clases fijas hay y cuántas series
-        terminan en menos de un mes. Desde ahí mismo puedes renovar una o añadirle una clase fija.
+        renovarse. Arriba tenés el resumen: cuántas clases se repiten, cuántas clases fijas hay y cuántas series
+        terminan en menos de un mes. Desde ahí mismo podés renovar una o agregarle una clase fija.
       </p>
 
       <h2 style={h2}>El aviso de que una serie se acaba</h2>
@@ -58,18 +58,18 @@ export default function Contenido() {
       </ul>
       <p>
         En Resumen las ves juntas, con el nombre de cada clase, cuándo termina y cuántos clientes tienen clase fija
-        ahí. Dos botones: <strong>«Revisar y renovar»</strong> o <strong>«No renovar»</strong>. Si dices que no, deja
-        de recordártelo —y si cambias de idea, la renuevas desde la clase en el calendario—.
+        ahí. Dos botones: <strong>«Revisar y renovar»</strong> o <strong>«No renovar»</strong>. Si decís que no, deja
+        de recordártelo —y si cambiás de idea, la renovás desde la clase en el calendario—.
       </p>
 
       <h2 style={h2}>Renovar una serie</h2>
       <p>
         Desde Resumen, desde la clase en el calendario («Renovar serie») o desde la vista Horario. Los tres abren el
-        mismo diálogo, <strong>«Renovar clase»</strong>, que no guarda nada hasta que confirmas: primero te enseña
+        mismo diálogo, <strong>«Renovar clase»</strong>, que no guarda nada hasta que confirmás: primero te enseña
         exactamente lo que va a pasar.
       </p>
       <p>
-        Dices cuántas <strong>semanas más</strong> —de 1 a 104— y te responde con el número de clases que se crean y
+        Decís cuántas <strong>semanas más</strong> —de 1 a 104— y te responde con el número de clases que se crean y
         hasta qué fecha. La serie se alarga con <strong>la misma configuración</strong>: horario, sala, tipo de clase,
         instructora, aforo y las notas de su última clase. Lo que ya está en el calendario no se toca.
       </p>
@@ -84,33 +84,33 @@ export default function Contenido() {
       <p>
         En ese mismo diálogo hay una casilla: <strong>«Renovar sola cuando se vaya a acabar»</strong>. Se guarda al
         marcarla, aparte de renovar ahora, y es <strong>de esa serie</strong>: no es un ajuste del estudio, así que
-        puedes tener el horario fijo renovándose solo y dejar a mano el taller que solo dura un trimestre.
+        podés tener el horario fijo renovándose solo y dejar a mano el taller que solo dura un trimestre.
       </p>
       <p>
         Viene <strong>apagada</strong>. Encendida, un mes antes del final la serie se alarga con las mismas semanas
         que la última vez y te avisamos de que se ha renovado sola. Si algo lo impide —esas fechas ya estaban en el
         calendario, la sala está ocupada o el centro está cerrado— no lo hace en silencio: te lo dice para que la
-        revises tú.
+        revises vos.
       </p>
 
       <h2 style={h2}>Repetir el mes entero</h2>
       <p>
-        Para preparar el mes que viene de una vez, en el <strong>Calendario</strong> tienes el botón{' '}
-        <strong>«Repetir octubre»</strong> (con el nombre del mes que estás viendo). Abre «Repetir octubre en
-        noviembre» y, como el diálogo de renovar, no guarda nada hasta que confirmas.
+        Para preparar el mes que viene de una vez, en el <strong>Calendario</strong> tenés el botón{' '}
+        <strong>«Repetir octubre»</strong> (con el nombre del mes que estás viendo). Abrí «Repetir octubre en
+        noviembre» y, como el diálogo de renovar, no guarda nada hasta que confirmás.
       </p>
       <ul style={lista}>
         <li>Arriba, <strong>las clases que se repiten</strong> ese mes, cada una con su casilla. Las que llevan sus clases hasta el mes siguiente no salen: ya están.</li>
         <li>
           Vienen <strong>sin marcar, y diciendo por qué</strong>, las que marcaste «No renovar», las que tienen
-          canceladas todas sus clases del mes y las que pararon antes de que acabara. Si alguna sigue, márcala tú.
+          canceladas todas sus clases del mes y las que pararon antes de que acabara. Si alguna sigue, marcala vos.
         </li>
         <li>
           Debajo, <strong>los días del mes siguiente</strong>, también con casilla. Los feriados oficiales de tu
           comunidad vienen sin marcar, salvo los que ya contestaste «Abrimos igualmente», y también los que añadiste
-          en <strong>Estudio › Feriados</strong> (las fiestas locales, por ejemplo). Si no has añadido los locales, revisa esos días.
+          en <strong>Estudio › Feriados</strong> (las fiestas locales, por ejemplo). Si no agregaste los locales, revisá esos días.
         </li>
-        <li>El botón dice <strong>cuántas clases se crean</strong> con lo que tienes marcado.</li>
+        <li>El botón dice <strong>cuántas clases se crean</strong> con lo que tenés marcado.</li>
       </ul>
       <p>
         Cada clase sale igual que al renovar: su sala, su instructora, su aforo, y las <strong>clases fijas</strong>{' '}

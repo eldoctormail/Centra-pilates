@@ -311,6 +311,6 @@ export function recordatoriosRevision(condiciones: CondicionSalud[], hoy: Date, 
  */
 export function textoRecordatorioRevision(nombreSocia: string, r: RecordatorioRevision): string {
   return r.motivo === 'REVISION_VENCIDA'
-    ? `${nombreSocia}: revisión de ficha de salud vencida hace ${r.dias} días. Solicita una actualización.`
-    : `${nombreSocia}: ficha de salud sin revisar desde hace ${r.dias} días. Pregúntale cómo evoluciona.`;
+    ? `${nombreSocia}: revisión de ficha de salud vencida hace ${r.dias} días. Solicitá una actualización.`
+    : `${nombreSocia}: ficha de salud sin revisar desde hace ${r.dias} días. Preguntale cómo evoluciona.`;
 }

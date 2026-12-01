@@ -12,7 +12,7 @@
 export const FRASE_CONFIRMACION_ELIMINACION = 'Solicitar la eliminación de mis datos';
 
 export const ERROR_CONFIRMACION_ELIMINACION =
-  `Para pedir que eliminen tus datos, escribe «${FRASE_CONFIRMACION_ELIMINACION}» para confirmar.`;
+  `Para pedir que eliminen tus datos, escribí «${FRASE_CONFIRMACION_ELIMINACION}» para confirmar.`;
 
 /** Nada razonable pasa de aquí; evita normalizar cuerpos enormes en el servidor. */
 const TOPE = 200;

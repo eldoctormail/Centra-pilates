@@ -9,7 +9,7 @@ export function textoCompartirClase(c: { nombre: string; fecha: string; hora: st
   const cuando = c.fecha === hoy ? 'hoy'
     : c.fecha === addDias(hoy, 1) ? 'mañana'
       : larga ? `el ${larga}` : '';
-  return `¿Te vienes a ${c.nombre}${cuando ? ` ${cuando}` : ''} a las ${c.hora}?`;
+  return `¿Te venís a ${c.nombre}${cuando ? ` ${cuando}` : ''} a las ${c.hora}?`;
 }
 
 /**

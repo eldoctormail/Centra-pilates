@@ -65,7 +65,7 @@ for (const ruta of ['/funcionalidades', '/soluciones']) {
     }
   });
 
-  test(`${ruta}: en un móvil no se sale de la pantalla`, async ({ page }) => {
+  test(`${ruta}: en un celular no se sale de la pantalla`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(ruta, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 60_000 });

@@ -9,7 +9,7 @@ test('la frase tal cual, con su tilde, vale', () => {
   assert.equal(coincideFraseEliminacion('Solicitar la eliminación de mis datos'), true);
 });
 
-test('sin tilde también vale: en el móvil es lo normal', () => {
+test('sin tilde también vale: en el celular es lo normal', () => {
   assert.equal(coincideFraseEliminacion('Solicitar la eliminacion de mis datos'), true);
 });
 

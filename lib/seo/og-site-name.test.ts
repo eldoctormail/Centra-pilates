@@ -36,7 +36,7 @@ test('todo openGraph de la web de Centra lleva siteName', () => {
   assert.deepEqual(sin, [], 'estos openGraph no llevan siteName (el del layout se pierde al sustituirlo)');
 });
 
-test('ningún fichero repite siteName dentro del mismo openGraph', () => {
+test('ningún archivo repite siteName dentro del mismo openGraph', () => {
   // Un objeto literal con dos `siteName` no compila (TS1117): pasó al añadirlo a
   // una página que ya lo llevaba más abajo.
   const repetidos: string[] = [];

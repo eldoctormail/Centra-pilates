@@ -18,7 +18,7 @@
 // Puro, sin `@/`: se prueba con `node --test`.
 
 export const TEXTO_FILTRO =
-  'Tu mensaje tiene palabras que no se permiten en la comunidad. Cámbialo y vuelve a enviarlo.';
+  'Tu mensaje tiene palabras que no se permiten en la comunidad. Cambialo y volvé a enviarlo.';
 
 const PALABRAS = [
   // Insultos a personas

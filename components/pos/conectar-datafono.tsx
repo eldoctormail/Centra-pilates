@@ -98,7 +98,7 @@ export function ConectarDatafono({
     if (editandoDireccion) {
       direccion = direccionValida({ linea, codigoPostal, ciudad });
       if (!direccion) {
-        setFallo({ donde: 'direccion', texto: 'Escribe la calle y el número, un código postal de 5 cifras y la ciudad.' });
+        setFallo({ donde: 'direccion', texto: 'Escribí la calle y el número, un código postal de 5 cifras y la ciudad.' });
         return;
       }
     }
@@ -185,10 +185,10 @@ export function ConectarDatafono({
       <>
         {paso === 'tienes' && (
           <>
-            {cabecera('Conecta tu datáfono', 1)}
+            {cabecera('Conectá tu datáfono', 1)}
             <div className="overflow-y-auto px-6 py-5">
               <p className="text-[14px] text-muted-foreground text-pretty">
-                Con el datáfono conectado, el cobro llega solo: lo mandas desde aquí, el cliente pasa la tarjeta y la
+                Con el datáfono conectado, el cobro llega solo: lo mandás desde acá, el cliente pasa la tarjeta y la
                 venta queda cobrada. Sin teclear el importe dos veces.
               </p>
               <div className="mt-4 space-y-3">
@@ -198,13 +198,13 @@ export function ConectarDatafono({
                     : 'Antes hay que conectar el cobro con tarjeta (Stripe) en Configuración → Integraciones.'}
                   deshabilitada={!stripeConectado} onClick={() => setPaso('codigo')} />
                 {sumup.disponible ? (
-                  <Opcion icono={IconoSumup} titulo="Un SumUp Solo" texto="El de pantalla táctil de SumUp. Cobra en tu cuenta de SumUp."
+                  <Opcion icono={IconoSumup} titulo="Un SumUp Solo" texto="El de pantalla táctil de SumUp. Cobrá en tu cuenta de SumUp."
                     onClick={() => setPaso(sumup.cuenta ? 'codigo-sumup' : 'cuenta-sumup')} />
                 ) : (
                   <Opcion icono={IconoSumup} titulo="Un SumUp Solo" texto="El de pantalla táctil de SumUp." proximamente />
                 )}
                 <Opcion icono={Landmark} titulo="El datáfono de tu banco"
-                  texto="Mientras, elige «Tarjeta» al cobrar y queda apuntado." proximamente />
+                  texto="Mientras, elegí «Tarjeta» al cobrar y queda anotado." proximamente />
                 <Opcion icono={Store} titulo="Todavía no tengo" texto="Te decimos cuáles valen y dónde se compran."
                   onClick={() => setPaso('comprar')} />
               </div>
@@ -217,7 +217,7 @@ export function ConectarDatafono({
             {cabecera('Cómo conseguir el datáfono', 1)}
             <div className="overflow-y-auto px-6 py-5">
               <p className="text-[14px] text-foreground text-pretty">
-                Se compra en <strong className="font-semibold">tu cuenta de Stripe</strong> (la que ya usas para los cobros
+                Se compra en <strong className="font-semibold">tu cuenta de Stripe</strong> (la que ya usás para los cobros
                 con tarjeta) y te llega a casa. Valen estos dos:
               </p>
               <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
@@ -227,7 +227,7 @@ export function ConectarDatafono({
               <p className="mt-4 rounded-xl bg-muted/60 px-3.5 py-3 text-[13.5px] text-foreground text-pretty">
                 <strong className="font-semibold">Lo que cuesta cobrar:</strong> Stripe se queda un 1,4 % + 0,10 € de cada
                 cobro con tarjeta europea (en 45 €, 0,73 €). El datáfono de tu banco suele cobrar menos por operación; a
-                cambio, aquí no tecleas nada y cada cobro queda apuntado solo.
+                cambio, acá no tecleás nada y cada cobro queda anotado solo.
               </p>
               {sumup.disponible && (
                 <div className="mt-5 border-t border-border pt-4">
@@ -253,7 +253,7 @@ export function ConectarDatafono({
 
         {paso === 'codigo' && (
           <>
-            {cabecera('Escribe el código que enseña el datáfono', 2)}
+            {cabecera('Escribí el código que enseña el datáfono', 2)}
             <form
               className="flex min-h-0 flex-1 flex-col"
               onSubmit={(e) => { e.preventDefault(); void conectar(); }}
@@ -267,9 +267,9 @@ export function ConectarDatafono({
                   <div className="flex items-start gap-4 sm:gap-5">
                   <DatafonoDibujado />
                   <ol className="min-w-0 flex-1 space-y-2 text-[13.5px] text-foreground">
-                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">1.</strong><span>Enciéndelo y conéctalo al wifi del estudio.</span></li>
-                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">2.</strong><span>Desliza desde el borde izquierdo de su pantalla y entra en <strong className="font-semibold">Ajustes</strong>. Si te pide una clave, es <strong className="font-semibold tabular-nums">07139</strong>.</span></li>
-                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">3.</strong><span>Pulsa <strong className="font-semibold">Generar código de emparejamiento</strong>. Salen tres palabras.</span></li>
+                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">1.</strong><span>Encendelo y conectalo al wifi del estudio.</span></li>
+                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">2.</strong><span>Deslizá desde el borde izquierdo de su pantalla y entrá en <strong className="font-semibold">Ajustes</strong>. Si te pide una clave, es <strong className="font-semibold tabular-nums">07139</strong>.</span></li>
+                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">3.</strong><span>Tocá <strong className="font-semibold">Generar código de emparejamiento</strong>. Salen tres palabras.</span></li>
                   </ol>
                   </div>
                 )}
@@ -289,10 +289,10 @@ export function ConectarDatafono({
                 </label>
 
                 <label className="mt-4 block">
-                  <span className="text-[13px] font-medium text-foreground">Cómo lo llamas</span>
+                  <span className="text-[13px] font-medium text-foreground">Cómo lo llamás</span>
                   <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={40}
                     className={cn(campo, 'border-border')} />
-                  <span className="mt-1.5 block text-[12.5px] text-muted-foreground">Para saber cuál es si algún día tienes dos.</span>
+                  <span className="mt-1.5 block text-[12.5px] text-muted-foreground">Para saber cuál es si algún día tenés dos.</span>
                 </label>
 
                 <div className="mt-4">
@@ -342,18 +342,18 @@ export function ConectarDatafono({
 
         {paso === 'cuenta-sumup' && (
           <>
-            {cabecera(sumup.puedeConectarCuenta ? 'Conecta tu cuenta de SumUp' : 'Pide que conecten la cuenta', 2)}
+            {cabecera(sumup.puedeConectarCuenta ? 'Conectá tu cuenta de SumUp' : 'Pedí que conecten la cuenta', 2)}
             <div className="overflow-y-auto px-6 py-5">
               {sumup.puedeConectarCuenta ? (
                 <>
                   <p className="text-[14px] text-foreground text-pretty">
-                    Se hace <strong className="font-semibold">una sola vez</strong>. Se abre SumUp, entras con tu usuario de
-                    siempre y aceptas. Al terminar vuelves a Centra para escribir el código del Solo.
+                    Se hace <strong className="font-semibold">una sola vez</strong>. Se abre SumUp, entrás con tu usuario de
+                    siempre y aceptás. Al terminar volvés a Centra para escribir el código del Solo.
                   </p>
                   <ul className="mt-4 space-y-2.5 text-[13.5px] text-foreground">
                     <Hecho>El dinero sigue llegando a <strong className="font-semibold">tu cuenta de SumUp</strong>, como ahora.</Hecho>
                     <Hecho>Centra solo manda el importe a tu Solo y apunta el cobro. No ve los datos de la tarjeta.</Hecho>
-                    <Hecho>Las comisiones son las que ya te cobra SumUp. Centra no añade nada.</Hecho>
+                    <Hecho>Las comisiones son las que ya te cobra SumUp. Centra no agrega nada.</Hecho>
                   </ul>
                   {enCobro && (
                     <p className="mt-4 rounded-xl bg-warning/10 px-3.5 py-3 text-[13.5px] text-foreground text-pretty">
@@ -362,14 +362,14 @@ export function ConectarDatafono({
                     </p>
                   )}
                   <p className="mt-4 rounded-xl bg-muted/60 px-3.5 py-3 text-[13px] text-muted-foreground text-pretty">
-                    Puedes desconectarla cuando quieras, en Configuración → Integraciones → Datáfono.
+                    Podés desconectarla cuando quieras, en Configuración → Integraciones → Datáfono.
                   </p>
                 </>
               ) : (
                 <div className="flex gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground"><Lock size={19} aria-hidden /></span>
                   <p className="text-[14px] text-foreground text-pretty">
-                    La cuenta de SumUp la conecta la propietaria, una vez, desde aquí o desde Configuración. Después podrás
+                    La cuenta de SumUp la conecta la propietaria, una vez, desde acá o desde Configuración. Después podrás
                     conectar el Solo y cobrar con él.
                   </p>
                 </div>
@@ -397,15 +397,15 @@ export function ConectarDatafono({
 
         {paso === 'codigo-sumup' && (
           <>
-            {cabecera('Escribe el código que enseña el Solo', 2)}
+            {cabecera('Escribí el código que enseña el Solo', 2)}
             <form className="flex min-h-0 flex-1 flex-col" onSubmit={(e) => { e.preventDefault(); void conectarSumup(); }}>
               <div className="overflow-y-auto px-6 py-5">
                 <div className="flex items-start gap-4 sm:gap-5">
                   <SoloDibujado />
                   <ol className="min-w-0 flex-1 space-y-2 text-[13.5px] text-foreground">
-                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">1.</strong><span>Enciéndelo y comprueba que tiene conexión (wifi o datos).</span></li>
-                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">2.</strong><span>Abre el <strong className="font-semibold">Menú</strong> y entra en <strong className="font-semibold">Conexiones › API</strong>.</span></li>
-                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">3.</strong><span>Pulsa <strong className="font-semibold">Conectar</strong>. Sale un código de 8 o 9 letras y números.</span></li>
+                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">1.</strong><span>Encendelo y comprobá que tiene conexión (wifi o datos).</span></li>
+                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">2.</strong><span>Abrí el <strong className="font-semibold">Menú</strong> y entra en <strong className="font-semibold">Conexiones › API</strong>.</span></li>
+                    <li className="flex gap-2"><strong className="font-semibold tabular-nums">3.</strong><span>Tocá <strong className="font-semibold">Conectar</strong>. Sale un código de 8 o 9 letras y números.</span></li>
                   </ol>
                 </div>
 
@@ -424,7 +424,7 @@ export function ConectarDatafono({
                 </label>
 
                 <label className="mt-4 block">
-                  <span className="text-[13px] font-medium text-foreground">Cómo lo llamas</span>
+                  <span className="text-[13px] font-medium text-foreground">Cómo lo llamás</span>
                   <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={40}
                     className={cn(campo, 'border-border')} />
                   <span className="mt-1.5 block text-[12.5px] text-muted-foreground">Así lo verás en la Caja y en la app de SumUp.</span>
@@ -465,7 +465,7 @@ export function ConectarDatafono({
               <p className="mt-4 text-[20px] font-bold text-foreground">Datáfono conectado</p>
               <p className="mt-1.5 max-w-[340px] text-[14px] text-muted-foreground text-pretty">
                 <strong className="font-semibold text-foreground">{lector.etiqueta}</strong>{proveedorHecho === 'sumup' ? ' (SumUp Solo)' : ''} está listo. A partir de ahora,
-                cuando cobres en la Caja, elige <strong className="font-semibold text-foreground">Datáfono</strong> y el
+                cuando cobres en la Caja, elegí <strong className="font-semibold text-foreground">Datáfono</strong> y el
                 importe aparece en su pantalla.
               </p>
             </div>

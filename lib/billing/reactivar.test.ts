@@ -34,14 +34,14 @@ test('a /suscripcion: quien no es propietaria, Cadena y la sede que solo puede c
   ]) assert.deepEqual(decidirReactivacion(estado, null), { accion: 'ir', a: RUTA_TODOS_LOS_PLANES });
 });
 
-test('RUTA_TODOS_LOS_PLANES lleva ancla: si no, /suscripcion devolvería aquí y sería un bucle', () => {
+test('RUTA_TODOS_LOS_PLANES lleva ancla: si no, /suscripcion devolvería acá y sería un bucle', () => {
   assert.match(RUTA_TODOS_LOS_PLANES, /^\/suscripcion#/);
 });
 
 test('sin la autorización dentro del formulario de Stripe, va junto al botón', () => {
   const pago = readFileSync(new URL('../../components/billing/reactivar/pago-reactivar.tsx', import.meta.url), 'utf8');
   assert.match(pago, /terms: \{ card: 'never' \}/);
-  assert.match(pago, /autorizas a Centra a cobrarlo de tu tarjeta cada mes hasta que canceles/);
+  assert.match(pago, /autorizás a Centra a cobrarlo de tu tarjeta cada mes hasta que canceles/);
 });
 
 test('el pago incrustado no gasta un descuento al abrir la pantalla, ni vale para Cadena', () => {

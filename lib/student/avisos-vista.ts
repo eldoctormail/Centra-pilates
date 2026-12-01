@@ -112,7 +112,7 @@ export function plazoDeOferta(expiraEn: string, ahoraMs: number, horaDe: (iso: s
   if (!(ms > 0)) return null;
   const min = Math.ceil(ms / 60_000);
   const queda = min < 60 ? `quedan ${min} min` : `quedan ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
-  return `Tienes hasta las ${horaDe(expiraEn)} · ${queda}`;
+  return `Tenés hasta las ${horaDe(expiraEn)} · ${queda}`;
 }
 
 // ── Su icono ─────────────────────────────────────────────────────────────────

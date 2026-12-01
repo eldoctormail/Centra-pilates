@@ -54,7 +54,7 @@ test.describe('Student PWA · reservar', () => {
 
   test('tope de clases al día → el motivo del servidor, con su fecha, y nada que celebrar', async ({ page }) => {
     let intentos = 0;
-    const mensaje = 'Ya tienes una clase el jueves, 1 de octubre: en este estudio se reserva como mucho una al día.';
+    const mensaje = 'Ya tenés una clase el jueves, 1 de octubre: en este estudio se reserva como mucho una al día.';
     await page.route('**/api/public/reserva', (r) => {
       if (r.request().method() !== 'POST') return r.continue();
       intentos += 1;
@@ -73,7 +73,7 @@ test.describe('Student PWA · reservar', () => {
     await page.route('**/api/public/reserva', (r) => {
       if (r.request().method() !== 'POST') return r.continue();
       intentos += 1;
-      return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Aquí hace falta un bono para reservar.', codigo: 'sin-plan' }) });
+      return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Acá hace falta un bono para reservar.', codigo: 'sin-plan' }) });
     });
     await abrirHoja(page);
     await expect(page.getByRole('button', { name: 'Ver opciones' })).toBeVisible({ timeout: 30_000 });
@@ -87,24 +87,24 @@ test.describe('Student PWA · reservar', () => {
     await page.route('**/api/public/reserva', (r) => {
       if (r.request().method() !== 'POST') return r.continue();
       intentos += 1;
-      return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Has llegado a tu tope de clases de esta semana.', codigo: 'limite-semanal' }) });
+      return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Llegaste a tu tope de clases de esta semana.', codigo: 'limite-semanal' }) });
     });
     await abrirHoja(page);
-    await expect(page.getByText('Has llegado a tu tope de clases de esta semana.')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Llegaste a tu tope de clases de esta semana.')).toBeVisible({ timeout: 30_000 });
     expect(intentos, 'la reserva no llegó a intentarse: el test no prueba nada').toBeGreaterThan(0);
     await expect(page.getByRole('button', { name: 'Ver opciones' })).toHaveCount(0);
   });
 
   test('solape con otra clase suya → conflict, con su copy propio', async ({ page }) => {
-    await servidorResponde(page, { error: 'Ya tienes otra clase a esa hora', codigo: 'conflicto-horario' }, 400);
+    await servidorResponde(page, { error: 'Ya tenés otra clase a esa hora', codigo: 'conflicto-horario' }, 400);
     await abrirHoja(page);
-    await expect(page.getByText('Ya tienes una clase a esa hora')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Ya tenés una clase a esa hora')).toBeVisible({ timeout: 30_000 });
   });
 
-  test('duplicado → «ya estabas apuntada», y NO se crea otra', async ({ page }) => {
-    await servidorResponde(page, { error: 'Ya tienes una reserva en esta clase', codigo: 'ya-reservada' }, 400);
+  test('duplicado → «ya estabas anotada», y NO se crea otra', async ({ page }) => {
+    await servidorResponde(page, { error: 'Ya tenés una reserva en esta clase', codigo: 'ya-reservada' }, 400);
     await abrirHoja(page);
-    await expect(page.getByText('Ya estabas apuntada')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Ya estabas anotada')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/no se ha creado ninguna nueva/i)).toBeVisible();
   });
 

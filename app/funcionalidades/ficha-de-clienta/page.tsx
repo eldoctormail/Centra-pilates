@@ -38,7 +38,7 @@ const FAQ = [
   },
   {
     q: '¿Se puede saber quién lleva tiempo sin venir?',
-    a: 'Sí, y no hace falta que lo mires tú: la regla de ausencia detecta a quien lleva días sin aparecer y actúa según los umbrales que hayas puesto.',
+    a: 'Sí, y no hace falta que lo mires vos: la regla de ausencia detecta a quien lleva días sin aparecer y actúa según los umbrales que hayas puesto.',
   },
 ];
 
@@ -51,7 +51,7 @@ export default function FichaPage() {
       intro={<>Historial, bonos, asistencia y notas de progreso de cada alumna. Y sus limitaciones físicas donde tienen que estar: delante de quien le va a dar la clase.</>}
       chips={['Historial completo', 'Ficha de salud operativa', 'Consentimiento trazable']}
       foto={{ src: '/disciplinas/pilates.jpg', alt: 'Alumna en una clase de Pilates reformer', encuadre: 'center 30%' }}
-      captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientas del panel de Centra con datos de muestra: filtros por estado y una fila por alumna con su plan, su saldo, su última clase y avisos', pie: 'Cada fila dice lo que necesitas antes de saludarla: su plan, lo que le queda, su última clase y si hay algo que mirar.', ancho: 1110, alto: 489 }}
+      captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientas del panel de Centra con datos de muestra: filtros por estado y una fila por alumna con su plan, su saldo, su última clase y avisos', pie: 'Cada fila dice lo que necesitás antes de saludarla: su plan, lo que le queda, su última clase y si hay algo que mirar.', ancho: 1110, alto: 489 }}
     >
       <Seccion id="problema" titulo="La información existe. Está repartida en cinco sitios">
         <Entradilla>
@@ -79,7 +79,7 @@ export default function FichaPage() {
           compromete, se avisa.
         </p>
         <p>
-          Las preguntas no vienen fijadas por Centra: <strong>las defines tú</strong>, desde Configuración — texto libre,
+          Las preguntas no vienen fijadas por Centra: <strong>las definís vos</strong>, desde Configuración — texto libre,
           sí/no, o una lista de opciones, tantas como quieras. Cada estudio pregunta lo que de verdad necesita saber, no un
           formulario genérico igual para todos. Las rellena quien atiende a la clienta, desde su ficha.
         </p>
@@ -108,14 +108,14 @@ export default function FichaPage() {
         </p>
       </Seccion>
 
-      <Seccion id="operativo" titulo="Lo que haces con la ficha cada día">
+      <Seccion id="operativo" titulo="Lo que hacés con la ficha cada día">
         <Rejilla
           columnas={2}
           items={[
             { titulo: 'Notas de progreso', body: 'Qué se trabajó, cómo respondió y el plan para la próxima sesión. La continuidad entre instructoras.' },
             { titulo: 'Bonos y sesiones restantes', body: 'Qué tiene contratado y cuánto le queda, sin abrir otra pantalla.' },
             { titulo: 'Asistencia real', body: 'A qué vino, a qué faltó y desde cuándo no aparece.' },
-            { titulo: 'Mensajería', body: 'La conversación con el estudio, centralizada y no en el móvil personal de nadie.' },
+            { titulo: 'Mensajería', body: 'La conversación con el estudio, centralizada y no en el celular personal de nadie.' },
             { titulo: 'Libreta de mostrador', body: 'Vista rápida de contacto y notas, pensada para responder con alguien delante.' },
             { titulo: 'Importación desde otra plataforma', body: 'Alumnas, bonos, reservas, clases, citas y plazas fijas por CSV.' },
           ]}
@@ -124,7 +124,7 @@ export default function FichaPage() {
 
       <Seccion id="conecta" titulo="La ficha es de donde salen los avisos">
         <p>
-          Todo lo que se registra aquí es lo que hace que las{' '}
+          Todo lo que se registra acá es lo que hace que las{' '}
           <Link href="/funcionalidades/automatizaciones-y-avisos">reglas automáticas</Link> tengan algo que mirar: la
           ausencia se detecta sobre la asistencia real, el aviso de bono casi agotado sobre las sesiones que quedan, y el
           seguimiento de alta nueva sobre la fecha en que entró.
@@ -137,7 +137,7 @@ export default function FichaPage() {
 
       <CierreCta
         titulo="Que la información deje de vivir en cinco sitios"
-        body="Trae tus fichas desde donde estén y ten delante lo que hace falta para atender bien."
+        body="Traé tus fichas desde donde estén y ten delante lo que hace falta para atender bien."
       />
     </FeatureShell>
   );

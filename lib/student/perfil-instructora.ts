@@ -54,7 +54,7 @@ const RE_FECHA = /^\d{4}-\d{2}-\d{2}$/;
  * El servidor lo vuelve a comprobar: esto solo evita un viaje para nada.
  */
 export function errorRangoAusencia(desde: string, hasta: string): string | null {
-  if (!RE_FECHA.test(desde) || !RE_FECHA.test(hasta)) return 'Elige las dos fechas.';
+  if (!RE_FECHA.test(desde) || !RE_FECHA.test(hasta)) return 'Elegí las dos fechas.';
   if (hasta < desde) return 'La fecha de fin no puede ser anterior a la de inicio.';
   const diasIncluidos = (Date.parse(`${hasta}T12:00:00Z`) - Date.parse(`${desde}T12:00:00Z`)) / 86_400_000 + 1;
   if (diasIncluidos > MAX_DIAS_AUSENCIA) return 'Como mucho puede durar un año.';
@@ -74,5 +74,5 @@ export function ausenciasVigentes<T extends { desde: string; hasta: string }>(au
 export function textoAusenciaGuardada(clasesAfectadas: number): string {
   if (!clasesAfectadas) return 'Ausencia guardada';
   const clases = clasesAfectadas === 1 ? '1 clase' : `${clasesAfectadas} clases`;
-  return `Ausencia guardada. Tienes ${clases} en esas fechas: pide la baja desde cada una si necesitas que alguien la cubra.`;
+  return `Ausencia guardada. Tenés ${clases} en esas fechas: pedí la baja desde cada una si necesitás que alguien la cubra.`;
 }

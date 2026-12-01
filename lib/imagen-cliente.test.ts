@@ -21,7 +21,7 @@ test('no toca lo que no es imagen', () => {
   }
 });
 
-test('sí reduce los formatos de foto habituales de un móvil', () => {
+test('sí reduce los formatos de foto habituales de un celular', () => {
   for (const t of ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/avif']) {
     assert.equal(debeIntentarReducir(t), true, t);
   }

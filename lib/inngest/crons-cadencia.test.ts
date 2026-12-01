@@ -201,7 +201,7 @@ test('ningún cron de frecuencia sub-horaria puede hacer fan-out por estudio', (
   assert.deepEqual(
     infractores, [],
     'Cron sub-horario + fan-out por estudio: el coste se multiplica por el número de '
-    + 'clientes y revienta la cuota de Inngest. Usa una consulta global dentro del propio '
+    + 'clientes y revienta la cuota de Inngest. Usá una consulta global dentro del propio '
     + `cron (patrón de recordatoriosGlobal).\n  ${infractores.join('\n  ')}`,
   );
 });

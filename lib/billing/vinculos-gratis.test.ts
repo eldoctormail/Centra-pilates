@@ -91,7 +91,7 @@ test('la detección: solo service_role, compara contra el historial de Stripe y 
   // El rastro se apunta en cada medición, con la hora del servidor, en HMAC y con su alumna.
   assert.match(sql, /insert into rastro_gratis \(studio_id, tipo, clave, socio_id, es_hmac\)/);
   assert.match(sql, /extensions\.hmac\(convert_to\(k, 'UTF8'\), v_clave, 'sha256'\)/);
-  assert.doesNotMatch(sql, /[^.]sha256\(convert_to/, 'nada de sha256 a pelo: un móvil se revierte por fuerza bruta');
+  assert.doesNotMatch(sql, /[^.]sha256\(convert_to/, 'nada de sha256 a pelo: un celular se revierte por fuerza bruta');
   // El NIF solo avisa: lo escribe la dueña sin verificar.
   assert.match(sql, /select r\.studio_id, 'nif', false/);
   // Nunca deshace un descarte de /interno al volver a detectar.

@@ -157,7 +157,7 @@ function formatHora(iso: string) {
 
 // Las notas de sesión son dato de salud: la RLS de `notas_progreso` y la ruta de
 // IA exigen el consentimiento de salud vigente de la socia.
-const SIN_CONSENTIMIENTO_SALUD = 'Registra primero el consentimiento de salud de este cliente.';
+const SIN_CONSENTIMIENTO_SALUD = 'Registrá primero el consentimiento de salud de este cliente.';
 
 const inputCls = "w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm font-medium text-foreground focus:outline-none focus:border-foreground transition-colors";
 
@@ -737,7 +737,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
     } catch (e) {
       borrandoRef.current = false;
       setBorrando(false);
-      setErrorBorrar(e instanceof Error && e.message ? e.message : 'No se han podido borrar sus datos. Vuelve a intentarlo.');
+      setErrorBorrar(e instanceof Error && e.message ? e.message : 'No se han podido borrar sus datos. Volvé a intentarlo.');
     }
   }
 
@@ -749,7 +749,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       const r = await volverADarDeAlta(id);
       if (!r.ok) { setToastError(r.error); return; }
       setToast(r.cuotasSinRenovar > 0
-        ? `${socio?.nombre ?? 'El cliente'} vuelve a estar de alta. Su cuota sigue sin renovarse: si quieres que siga, quita la baja programada en su plan.`
+        ? `${socio?.nombre ?? 'El cliente'} vuelve a estar de alta. Su cuota sigue sin renovarse: si querés que siga, quitá la baja programada en su plan.`
         : `${socio?.nombre ?? 'El cliente'} vuelve a estar de alta.`);
     } finally {
       setDandoDeAlta(false);
@@ -820,7 +820,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
         setShowChangePlan(false);
         setVentaPorAsignar(null);
         setActiveTab('pagos');
-        setToast(`Plan "${nombrePlan}" asignado · diferencia de ${formatEuro(r.importeCuota)} pendiente: cóbrala aquí en Pagos`);
+        setToast(`Plan "${nombrePlan}" asignado · diferencia de ${formatEuro(r.importeCuota)} pendiente: cobrala acá en Pagos`);
         return;
       }
       const asignado = await assignPlan(id, planId);
@@ -943,7 +943,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       planProximaSesion: aiResult.planProximaSesion,
       ejerciciosCasa: aiResult.ejerciciosCasa,
     });
-    if (!res.ok) { setToastError('No se ha podido guardar la nota. Inténtalo de nuevo.'); return; }
+    if (!res.ok) { setToastError('No se ha podido guardar la nota. Intentalo de nuevo.'); return; }
     setAiNoteText('');
     setAiResult(null);
     setToast('Nota guardada');
@@ -1173,7 +1173,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       alertas.push(sc.pagado
         ? {
           icono: Coins, tono: 'aviso',
-          texto: <>Pagó {formatEuro(sc.importe)} por la clase suelta del <strong className="font-semibold">{cuando}</strong>, que ya cubre su cuota · si se los devuelves, márcalo en Pagos y quítale la clase suelta</>,
+          texto: <>Pagó {formatEuro(sc.importe)} por la clase suelta del <strong className="font-semibold">{cuando}</strong>, que ya cubre su cuota · si se los devolvés, marcalo en Pagos y quitale la clase suelta</>,
           onClick: () => setActiveTab('pagos'),
         }
         : sc.aMedias ? {
@@ -1194,7 +1194,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
   if (cumpleCerca) alertas.push({ icono: Gift, texto: `Cumple años ${cumpleCerca}` });
 
   const menu: AccionMenu[] = [
-    ...(gestionaClientas ? [{ texto: 'Apuntar un contacto', icono: MessagesSquare, onClick: () => setApuntando({ canal: null }) }] : []),
+    ...(gestionaClientas ? [{ texto: 'Anotar un contacto', icono: MessagesSquare, onClick: () => setApuntando({ canal: null }) }] : []),
     ...(gestionaClientas ? [{ texto: `Recordar algo de ${t.ella}`, icono: Bell, onClick: () => setRecordando({ titulo: tituloPropuesto(socio.nombre, null), recomendacionId: null }) }] : []),
     ...(gestionaClientas ? [{ texto: 'Editar sus datos', icono: Pencil, onClick: openEdit }] : []),
     ...(gestionaClientas && socio.email ? [{ texto: 'Escribirle un correo', icono: Mail, onClick: () => setShowSendMessage(true) }] : []),
@@ -1289,7 +1289,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
     setEnviandoAcceso(true);
     const ok = await enviarEmailBienvenida({ to: socio.email, toName: nombreCompleto, socioId: socio.id });
     setEnviandoAcceso(false);
-    (ok ? setToast : setToastError)(ok ? `Le hemos mandado a ${socio.nombre} el enlace para entrar en su app` : 'No se ha podido mandar el acceso. Vuelve a intentarlo.');
+    (ok ? setToast : setToastError)(ok ? `Le hemos mandado a ${socio.nombre} el enlace para entrar en su app` : 'No se ha podido mandar el acceso. Volvé a intentarlo.');
   }
 
   // Borrar un contacto apuntado por error: solo quien lo apuntó o la propietaria
@@ -1394,7 +1394,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   <div className="text-[11px] leading-snug text-destructive">
                     <p>
                       <span className="font-semibold">No le está llegando el correo.</span>{' '}
-                      {motivoLegible(reboteCorreo)}. Corrige la dirección en «Editar» y volverá a
+                      {motivoLegible(reboteCorreo)}. Corregí la dirección en «Editar» y volverá a
                       recibir recordatorios, facturas y accesos.
                     </p>
                     {/* I-8: si la dirección ya es correcta (typo corregido, o
@@ -1405,7 +1405,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                       <button
                         type="button"
                         onClick={() => {
-                          if (window.confirm(`¿Reactivar ${socio.email}? Solo hazlo si ya has confirmado que este buzón funciona.`)) {
+                          if (window.confirm(`¿Reactivar ${socio.email}? Solo hacelo si ya confirmaste que este buzón funciona.`)) {
                             reactivarBuzon();
                           }
                         }}
@@ -1458,10 +1458,10 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   <AccionGrande icono={MessageCircle} primaria href={waHref} externo disabled={!waHref} onClick={() => setContactoEnCurso('WHATSAPP')}>Escribirle por WhatsApp</AccionGrande>
                 )}
                 {gestionaClientas && (
-                  <AccionGrande icono={Check} onClick={() => setApuntando({ canal: null })}>{avisoAtendido ? 'Apuntar otro contacto' : `Ya hablé con ${t.ella}`}</AccionGrande>
+                  <AccionGrande icono={Check} onClick={() => setApuntando({ canal: null })}>{avisoAtendido ? 'Anotar otro contacto' : `Ya hablé con ${t.ella}`}</AccionGrande>
                 )}
                 {gestionaClientas && (
-                  <AccionGrande icono={Bell} onClick={() => setRecordando({ titulo: tituloPropuesto(socio.nombre, aviso.etiqueta), recomendacionId: aviso.recomendacionId ?? null })}>Recuérdamelo</AccionGrande>
+                  <AccionGrande icono={Bell} onClick={() => setRecordando({ titulo: tituloPropuesto(socio.nombre, aviso.etiqueta), recomendacionId: aviso.recomendacionId ?? null })}>Recordámelo</AccionGrande>
                 )}
               </>
             )}
@@ -1720,7 +1720,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                         valor: m.valor,
                       }))}
                       formato={n => `${n} ${n === 1 ? 'clase' : 'clases'}`}
-                      vacio="Cada clase a la que venga, cuando se pase lista, sumará aquí."
+                      vacio="Cada clase a la que venga, cuando se pase lista, sumará acá."
                     />
                   ) : (
                   <BarrasConstancia semanas={constanciaSuya.semanas} />
@@ -1786,7 +1786,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                     ))}
                     {gestionaClientas && (
                       <button onClick={() => setShowAddTag(true)} className="zona-tactil inline-flex items-center gap-1 rounded-full border border-dashed border-input px-2.5 py-1 text-[12.5px] font-medium text-muted-foreground hover:border-foreground hover:text-foreground">
-                        <Plus size={12} aria-hidden /> Añadir
+                        <Plus size={12} aria-hidden /> Agregar
                       </button>
                     )}
                     {tags.length === 0 && !gestionaClientas && <p className="text-[13px] text-muted-foreground">Sin etiquetas.</p>}
@@ -1857,7 +1857,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                 {gestionaClientas && (
                   <span className="ml-auto flex flex-wrap gap-1.5">
                     <button type="button" onClick={() => setApuntando({ canal: null })} className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-[13px] font-semibold text-foreground hover:bg-muted">
-                      <MessagesSquare size={14} aria-hidden /> Apuntar contacto
+                      <MessagesSquare size={14} aria-hidden /> Anotar contacto
                     </button>
                     {socio.email && (
                       <button type="button" onClick={() => setShowSendMessage(true)} className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-[13px] font-semibold text-foreground hover:bg-muted">
@@ -1894,7 +1894,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   </button>
                 )}
                 <p className="mt-2 border-t border-border pt-2.5 text-[12px] text-muted-foreground text-pretty">
-                  Junta sus clases, sus cobros, los correos que se le han mandado y las notas. Solo se lee: aquí no se cambia nada.
+                  Junta sus clases, sus cobros, los correos que se le han mandado y las notas. Solo se lee: acá no se cambia nada.
                 </p>
               </div>
             </div>
@@ -2056,7 +2056,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                       </button>
                     </div>
                     {enPilotoVoz(yo?.id) && speech.error && (
-                      <p className="text-xs text-destructive -mt-2 mb-3">No se ha podido grabar ({speech.error}). Usa el teclado.</p>
+                      <p className="text-xs text-destructive -mt-2 mb-3">No se ha podido grabar ({speech.error}). Usá el teclado.</p>
                     )}
                     {aiResult && (
                       <div className="rounded-xl border border-border bg-brand/10 p-4 space-y-3">
@@ -2547,7 +2547,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
           setApuntando(null);
           setContactoEnCurso(null);
           void recargarComunicaciones();
-          setToast(`Apuntado: ${ETIQUETA_CANAL[c.canal].toLowerCase()}${c.resultado ? ` · ${ETIQUETA_RESULTADO[c.resultado].toLowerCase()}` : ''}`);
+          setToast(`Anotado: ${ETIQUETA_CANAL[c.canal].toLowerCase()}${c.resultado ? ` · ${ETIQUETA_RESULTADO[c.resultado].toLowerCase()}` : ''}`);
         }}
       />
 
@@ -2593,7 +2593,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
             <DialogTitle className="text-base font-semibold text-foreground">¿{socio.nombre} ha dado su consentimiento?</DialogTitle>
           </DialogHeader>
           <p className="text-xs text-muted-foreground mt-2">
-            Confirma solo si {t.la} {t.clienta} ha aceptado expresamente, en persona o por escrito, recibir marketing
+            Confirmá solo si {t.la} {t.clienta} ha aceptado expresamente, en persona o por escrito, recibir marketing
             por email. Podrá retirarlo en cualquier momento desde el enlace de baja de cualquier email.
           </p>
           {retiroMkt && (
@@ -2638,7 +2638,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       <Dialog open={showAddTag} onOpenChange={o => { setShowAddTag(o); if (!o) { setEtiquetaNueva(''); setErrorEtiquetaNueva(null); } }}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-foreground">Añadir etiqueta</DialogTitle>
+            <DialogTitle className="text-base font-semibold text-foreground">Agregar etiqueta</DialogTitle>
           </DialogHeader>
           <div className="mt-3 flex flex-wrap gap-2">
             {tagsDisponibles.map(t => (
@@ -2652,7 +2652,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
               </button>
             ))}
             {tagsDisponibles.length === 0 && (
-              <p className="text-sm text-muted-foreground">Ya tiene todas las etiquetas de tu estudio. Crea una nueva aquí abajo.</p>
+              <p className="text-sm text-muted-foreground">Ya tiene todas las etiquetas de tu estudio. Creá una nueva acá abajo.</p>
             )}
           </div>
           <div className="mt-4 space-y-2.5 border-t border-border pt-4">
@@ -2758,8 +2758,8 @@ export function FichaClienta({ id, modo = 'pagina' }: {
             <DialogTitle className="text-lg font-semibold text-foreground">¿Le das una clase fija?</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground mt-1">
-            «{planOfrecido}» ya está asignado. Si {socio.nombre} viene cada semana a las mismas clases, elígelas
-            (una o varias): se le reservan solas, sin apuntarla a mano.
+            «{planOfrecido}» ya está asignado. Si {socio.nombre} viene cada semana a las mismas clases, elegilas
+            (una o varias): se le reservan solas, sin anotarla a mano.
           </p>
           <div className="flex flex-col gap-2 pt-2">
             <button
@@ -2819,11 +2819,11 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                 Se dice por qué está vacío y dónde se arregla. */}
             {planesTarifa.filter(p => p.activo).length === 0 && (
               <div className="rounded-xl border border-dashed border-border px-4 py-3 text-sm">
-                <p className="font-semibold text-foreground">No tienes tarifas a la venta</p>
+                <p className="font-semibold text-foreground">No tenés tarifas a la venta</p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {planesTarifa.length > 0
-                    ? `Tienes ${planesTarifa.length} en borrador: ponles precio y actívalas en Paquetes y podrás asignarlas desde aquí.`
-                    : 'Crea un bono o una cuota en Paquetes y podrás asignarlo desde aquí.'}
+                    ? `Tenés ${planesTarifa.length} en borrador: poneles precio y activalas en Paquetes y podrás asignarlas desde acá.`
+                    : 'Creá un bono o una cuota en Paquetes y podrás asignarlo desde acá.'}
                 </p>
                 <Link href="/productos" className="mt-2 inline-block text-xs font-semibold text-brand-medio hover:underline">
                   Ir a Paquetes
@@ -2889,7 +2889,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
             <form className="mt-2 space-y-3" noValidate onSubmit={e => { e.preventDefault(); void handleCambiarFechaRenovacion(); }}>
               <p className="text-sm text-muted-foreground">
                 Hoy su cuota está cubierta hasta el {suscripcion.fechaFin ? fecha(suscripcion.fechaFin) : '—'} y se renueva al día siguiente.
-                Elige el <strong className="font-semibold text-foreground">último día cubierto</strong>: para que se renueve el día 1, elige el último día del mes anterior.
+                Elegí el <strong className="font-semibold text-foreground">último día cubierto</strong>: para que se renueve el día 1, elegí el último día del mes anterior.
               </p>
               <div className="flex flex-wrap gap-2">
                 {atajosDeRenovacion(hoyEnEstudio()).map(a => (
@@ -2979,7 +2979,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
             <div className="space-y-3 mt-2">
               <p className="text-sm text-muted-foreground">
                 «{ventaPorAsignar.nombrePlan}» se cobró en el mostrador sin cliente y está por asignar.
-                Si es de {socio.nombre}, asígnale esa venta: se le entrega el plan sin cobrarlo otra vez.
+                Si es de {socio.nombre}, asignale esa venta: se le entrega el plan sin cobrarlo otra vez.
               </p>
               <ul className="space-y-2">
                 {ventaPorAsignar.ventas.map(v => (
@@ -3054,7 +3054,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
               <textarea
                 rows={5}
                 className={inputCls + ' resize-none'}
-                placeholder="Escribe tu mensaje aquí…"
+                placeholder="Escribí tu mensaje acá…"
                 value={msgForm.cuerpo}
                 onChange={e => setMsgForm(f => ({ ...f, cuerpo: e.target.value }))}
               />
@@ -3095,7 +3095,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   Lo habitual es darla de baja <strong className="text-foreground">al final del periodo</strong>: {socio.nombre} sigue
                   reservando hasta el {suscripcion.fechaFin ? fecha(suscripcion.fechaFin) : 'final del periodo'}.{' '}
                   {textoCobrosAlCancelar(studio?.recibosAlCancelarCuota ?? 'MANTENER_CON_REINTENTOS', pendientesCuota, 'al-final')}{' '}
-                  Si la cancelas ahora, deja de poder reservar desde hoy
+                  Si la cancelás ahora, deja de poder reservar desde hoy
                   {pendientesCuota.length > 0
                     ? `: ${textoCobrosAlCancelar(studio?.recibosAlCancelarCuota ?? 'MANTENER_CON_REINTENTOS', pendientesCuota, 'ahora').replace('No se generarán cobros nuevos de esta cuota. ', '')}`
                     : '.'}
@@ -3113,7 +3113,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   {plazasFijas.some(p => p.socioId === id && p.estado !== 'BAJA') && (
                     <> {textoPlazaFijaSinCuota(studio?.plazaFijaSinCuota ?? 'MANTENER', 'ahora')}</>
                   )}
-                  {' '}Puedes volver a activarla después desde esta misma tarjeta.
+                  {' '}Podés volver a activarla después desde esta misma tarjeta.
                 </p>
               )}
             </div>

@@ -8,7 +8,7 @@ export const reservas: Capitulo = {
   async guion(g, pos) {
     const { page } = g;
     await abrirSeccion(g, pos, 'reservas', 'Cómo reservan mis clientes', 'Las reglas para reservar, cancelar y faltar.',
-      'Tercer capítulo: cómo reservan tus clientes. Aquí están las reglas del estudio para reservar y cancelar, y cada tipo de clase puede cambiar algunas. Es la parte que más conviene pensar con calma.');
+      'Tercer capítulo: cómo reservan tus clientes. Acá están las reglas del estudio para reservar y cancelar, y cada tipo de clase puede cambiar algunas. Es la parte que más conviene pensar con calma.');
 
     await g.dice('Arriba está la vista Así lo vive tu cliente. Con tu próxima clase, te enseña qué le pasa a un cliente según tus reglas: cuándo se abre la reserva, hasta cuándo reserva y cuándo cancela gratis. Se actualiza al cambiar una regla.');
 
@@ -17,10 +17,10 @@ export const reservas: Capitulo = {
     await g.mientras('Reservar: quién puede reservar, con cuánta antelación y cuántas reservas a la vez. Exigir un plan o un bono activo está encendido: sin suscripción ni bono con sesiones, no puede reservar.', async () => {
       await abrirCajon(g, 'reservar');
     });
-    await g.mientras('Después eliges cuándo se abre la reserva. Siempre abierta es lo más sencillo: en cuanto la clase está en tu horario, se puede reservar. También puedes abrirla unos días antes, a la hora de la clase o a una hora fija para todas.', async () => {
+    await g.mientras('Después elegís cuándo se abre la reserva. Siempre abierta es lo más sencillo: en cuanto la clase está en tu horario, se puede reservar. También podés abrirla unos días antes, a la hora de la clase o a una hora fija para todas.', async () => {
       await g.ir(cajon(page).getByRole('radio', { name: /Siempre abierta/ }));
     });
-    await g.mientras('Y hasta cuándo se puede reservar. Cero minutos significa hasta que empieza. Aquí lo cerramos diez minutos antes, para tener la lista cerrada cuando llega la instructora.', async () => {
+    await g.mientras('Y hasta cuándo se puede reservar. Cero minutos significa hasta que empieza. Acá lo cerramos diez minutos antes, para tener la lista cerrada cuando llega la instructora.', async () => {
       await g.escribe(cajon(page).getByLabel('Minutos antes de empezar en que se cierra la reserva'), '10');
     });
     await g.mientras('Limitamos a cuatro las reservas a la vez por cliente, para que nadie acapare el calendario.', async () => {
@@ -45,11 +45,11 @@ export const reservas: Capitulo = {
 
     // ── Cancelar y recuperar ──
     g.momento('cancelar-y-recuperar');
-    await g.mientras('Cancelar y recuperar. Pones hasta cuántas horas antes puede cancelar un cliente sin perder la sesión. Doce horas es lo más habitual.', async () => {
+    await g.mientras('Cancelar y recuperar. Ponés hasta cuántas horas antes puede cancelar un cliente sin perder la sesión. Doce horas es lo más habitual.', async () => {
       await abrirCajon(g, 'cancelar-y-recuperar');
       await g.escribe(cajon(page).getByLabel(/Plazo para cancelar/), '12');
     });
-    await g.mientras('Debajo decides si, cuando cancela tarde, se le devuelve la sesión del bono o la recuperación. Lo dejamos como viene: si cancela tarde, la pierde. Cada interruptor te cuenta qué pasa encendido y apagado. Doce horas ya es lo que había, así que cerramos sin cambios.', async () => {
+    await g.mientras('Debajo decidís si, cuando cancela tarde, se le devuelve la sesión del bono o la recuperación. Lo dejamos como viene: si cancela tarde, la pierde. Cada interruptor te cuenta qué pasa encendido y apagado. Doce horas ya es lo que había, así que cerramos sin cambios.', async () => {
       await g.ir(cajon(page).getByRole('switch', { name: /Devolver la sesión del bono/ }));
       await g.pausa(1500);
       await cerrarCajon(g);
@@ -79,7 +79,7 @@ export const reservas: Capitulo = {
 
     // ── Asistencia y acceso ──
     g.momento('asistencia');
-    await g.mientras('Asistencia y acceso. Pasar lista te deja marcar quién vino. Si lo apagas, toda reserva confirmada cuenta como asistida. El control de acceso con QR da a cada cliente un QR en su app para escanear al llegar, y confirmar asistencia pide un sí a quien suele faltar.', async () => {
+    await g.mientras('Asistencia y acceso. Pasar lista te deja marcar quién vino. Si lo apagás, toda reserva confirmada cuenta como asistida. El control de acceso con QR da a cada cliente un QR en su app para escanear al llegar, y confirmar asistencia pide un sí a quien suele faltar.', async () => {
       await abrirCajon(g, 'asistencia');
       await g.ir(cajon(page).getByRole('switch', { name: /Pasar lista/ }));
     });
@@ -89,7 +89,7 @@ export const reservas: Capitulo = {
 
     // ── Si se cancela una clase entera ──
     g.momento('si-se-cancela-una-clase');
-    await g.mientras('Si se cancela una clase entera: si tus clientes recuperan la sesión cuando una clase no sale, y cuántas hacen falta para que salga. Ponemos un mínimo de tres clientes: si dos horas antes no hay tres, la clase se cancela sola y avisa a quien estuviera apuntada.', async () => {
+    await g.mientras('Si se cancela una clase entera: si tus clientes recuperan la sesión cuando una clase no sale, y cuántas hacen falta para que salga. Ponemos un mínimo de tres clientes: si dos horas antes no hay tres, la clase se cancela sola y avisa a quien estuviera anotada.', async () => {
       await abrirCajon(g, 'si-se-cancela-una-clase');
       await g.escribe(cajon(page).getByLabel(/Mínimo de clientes/), '3');
     });
@@ -97,7 +97,7 @@ export const reservas: Capitulo = {
 
     // ── Clases fijas ──
     g.momento('si-se-queda-sin-cuota');
-    await g.mientras('Ahora las clases fijas, que son las que un cliente tiene reservadas cada semana. Si se queda sin cuota, puedes dejarle sus clases como hasta ahora, mantenerlas sin penalización, o liberarlas todas. Dejamos la primera.', async () => {
+    await g.mientras('Ahora las clases fijas, que son las que un cliente tiene reservadas cada semana. Si se queda sin cuota, podés dejarle sus clases como hasta ahora, mantenerlas sin penalización, o liberarlas todas. Dejamos la primera.', async () => {
       await abrirCajon(g, 'si-se-queda-sin-cuota');
       await g.ir(cajon(page).getByRole('radio', { name: /Como hasta ahora/ }));
     });
@@ -106,11 +106,11 @@ export const reservas: Capitulo = {
     });
 
     g.momento('plaza-fija-desde-la-app');
-    await g.mientras('Peticiones desde su app. Tus clientes pueden pedir una clase fija o una pausa desde su app. Tú decides si las apruebas a mano, con un aviso, o si se dan solas cuando cumplen tus reglas.', async () => {
+    await g.mientras('Peticiones desde su app. Tus clientes pueden pedir una clase fija o una pausa desde su app. Vos decidís si las aprobás a mano, con un aviso, o si se dan solas cuando cumplen tus reglas.', async () => {
       await abrirCajon(g, 'plaza-fija-desde-la-app');
       await g.ir(cajon(page).getByRole('radio', { name: /La apruebo yo/ }));
     });
-    await g.mientras('Dejamos que las apruebes tú. Así nadie se queda con un sitio fijo sin que lo sepas.', async () => {
+    await g.mientras('Dejamos que las apruebes vos. Así nadie se queda con un sitio fijo sin que lo sepas.', async () => {
       await cerrarCajon(g);
     });
 
@@ -128,6 +128,6 @@ export const reservas: Capitulo = {
     await g.mientras('Por último, avisos a los clientes. Si por una baja una clase cambia de instructora, se mueve o se cancela, Tentare avisa a sus clientes por email y en su app. Este interruptor se guarda al tocarlo, sin botón de guardar.', async () => {
       await g.clic(interruptor(page, 'Avisos a los clientes'));
     });
-    await g.dice('Quedan dos filas más en esta pantalla que llevan a otros sitios: las clases por semana, que se ponen en cada plan desde Paquetes, y los recordatorios, que se cambian en Avisos en el móvil, en el capítulo de comunicación.');
+    await g.dice('Quedan dos filas más en esta pantalla que llevan a otros sitios: las clases por semana, que se ponen en cada plan desde Paquetes, y los recordatorios, que se cambian en Avisos en el celular, en el capítulo de comunicación.');
   },
 };

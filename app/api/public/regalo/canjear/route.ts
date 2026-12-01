@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as { studioId?: unknown; codigo?: unknown; captchaToken?: unknown } | null;
   if (typeof body?.studioId !== 'string' || typeof body.codigo !== 'string' || body.codigo.length > 60) {
-    return NextResponse.json({ error: 'Escribe el código de tu tarjeta.' }, { status: 400 });
+    return NextResponse.json({ error: 'Escribí el código de tu tarjeta.' }, { status: 400 });
   }
   const user = await verificarUsuarioSupabase(req);
   if (!user) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
@@ -33,11 +33,11 @@ export async function POST(req: NextRequest) {
   // Por CUENTA, no solo por IP: detrás de una wifi compartida la IP no distingue a nadie, y
   // quien cambia de IP no se libra de este tope.
   const porCuenta = await rateLimit(`public-regalo-canjear-cuenta:${user.userId}`, { max: 8, windowSeconds: 600 });
-  if (!porCuenta.allowed) return NextResponse.json({ error: 'Demasiados intentos. Espera unos minutos.' }, { status: 429 });
+  if (!porCuenta.allowed) return NextResponse.json({ error: 'Demasiados intentos. Esperá unos minutos.' }, { status: 429 });
 
   if (!captchaDeServidorListo()) return NextResponse.json({ error: 'El canje no está disponible ahora mismo.' }, { status: 503 });
   const captcha = await verificarCaptcha(typeof body.captchaToken === 'string' ? body.captchaToken : undefined, { ip: clientIp(req) });
-  if (captcha !== 'ok') return NextResponse.json({ error: 'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo.' }, { status: 400 });
+  if (captcha !== 'ok') return NextResponse.json({ error: 'No hemos podido comprobar que no sos un robot. Volvé a intentarlo.' }, { status: 400 });
 
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });

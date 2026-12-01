@@ -6,8 +6,8 @@ export default function Contenido() {
     <>
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '4px 0 12px' }}>Disponibilidad</h2>
       <p>
-        Cada instructora pone su propia disponibilidad semanal desde la app del estudio — no tienes que
-        preguntársela ni cargarla tú. Es lo que usa Centra para sugerir candidatas cuando hay que cubrir una clase (ver{' '}
+        Cada instructora pone su propia disponibilidad semanal desde la app del estudio — no tenés que
+        preguntársela ni cargarla vos. Es lo que usa Centra para sugerir candidatas cuando hay que cubrir una clase (ver{' '}
         <Link href="/ayuda/instructores/sustituciones" style={{ color: 'inherit', textDecoration: 'underline' }}>sustituciones</Link>). Si tu estudio lo permite, además puede crear sus propias clases.
       </p>
       <p>
@@ -22,7 +22,7 @@ export default function Contenido() {
       </p>
       <p>
         Por defecto, la parte variable de la liquidación son las <strong>horas de clase</strong> por la tarifa, con
-        recargo en las sustituciones. Si tu equipo ficha la entrada y la salida, puedes calcularla por{' '}
+        recargo en las sustituciones. Si tu equipo ficha la entrada y la salida, podés calcularla por{' '}
         <strong>horas fichadas</strong> en su lugar: en Equipo → Liquidaciones, «Parte variable calculada por». Lo
         cambia solo la propietaria. Por horas fichadas se pagan las jornadas cerradas del mes (sin recargo de
         sustitución: esas horas ya están dentro de lo fichado), y una liquidación con jornadas sin cerrar no se puede

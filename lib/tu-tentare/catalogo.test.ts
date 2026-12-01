@@ -39,7 +39,7 @@ test('frases verdaderas y cortas: sin «próximamente» ni palabras vacías', ()
   // serie; Cobros solo cobra solo con tarjeta o domiciliación; la Libreta no
   // lleva notas; Network está congelado).
   const f = FRASES();
-  assert.doesNotMatch(f['/sustituciones'], /busca sustituta sola|avisa a los clientes|Network/i);
+  assert.doesNotMatch(f['/sustituciones'], /buscá sustituta sola|avisá a los clientes|Network/i);
   assert.match(f['/sustituciones'], /visto bueno/);
   assert.doesNotMatch(f['/cobros'], /la mayoría se cobra sola/i);
   // Solo la tarjeta guardada se cobra sola; la domiciliación va por remesa al banco.
@@ -87,7 +87,7 @@ test('dónde se ve: en el menú, solo con «Todo», o fuera; lo fijo nunca fuera
   assert.equal(estadoEnMenu(m('/dashboard'), ocultos), 'en-menu', 'lo fijo no se esconde aunque el dato lo diga');
 });
 
-test('pulsar el interruptor cambia solo ese módulo y lo fijo nunca; las mismas reglas que el cajón «Tu menú»', () => {
+test('tocar el interruptor cambia solo ese módulo y lo fijo nunca; las mismas reglas que el cajón «Tu menú»', () => {
   const m = (href: string) => todos().find(x => x.href === href)!;
   assert.deepEqual(ocultosTrasCambiar(['/libreta', '/pos'], m('/libreta'), true), ['/pos']);
   assert.deepEqual(ocultosTrasCambiar(['/pos'], m('/libreta'), false), ['/pos', '/libreta']);

@@ -187,7 +187,7 @@ test('⚠️ un reembolso PARCIAL de venta POS NO la marca como devuelta entera'
   // no puede «des-devolver» la venta. Quitarla es cosa de `refund.failed`.
   assert.ok(!('devuelta_en' in actualizado[0].fila), 'un parcial no toca devuelta_en');
   // Y el acumulado solo sube: un evento atrasado con menos importe no casa.
-  assert.ok(filtrosOr.includes('importe_devuelto.is.null,importe_devuelto.lt.15'), 'el acumulado nunca baja por aquí');
+  assert.ok(filtrosOr.includes('importe_devuelto.is.null,importe_devuelto.lt.15'), 'el acumulado nunca baja por acá');
 });
 
 test('una devolución de venta POS que no existe en este estudio no se anota', async () => {

@@ -40,7 +40,7 @@ export function CalendarioSinClases({ puedeCrear, hayTiposDeClase, onCrearClase,
       <div data-testid="calendario-sin-clases" data-alta-nueva="" className="flex h-full flex-col items-center justify-center px-6">
         <div className="w-full max-w-lg">
           <p className="t-label text-muted-foreground">Calendario · esta semana</p>
-          <h2 className="mt-2 text-[21px] font-semibold leading-[27px] tracking-[-0.01em] text-foreground">Crea tu primera clase</h2>
+          <h2 className="mt-2 text-[21px] font-semibold leading-[27px] tracking-[-0.01em] text-foreground">Creá tu primera clase</h2>
           {desde && hasta && (
             <div className="my-4 flex items-center gap-2.5 font-t-mono text-[12px] text-muted-foreground" aria-label={`Tu horario: de ${desde} a ${hasta}, todavía sin clases`}>
               <span aria-hidden>{desde}</span>
@@ -49,7 +49,7 @@ export function CalendarioSinClases({ puedeCrear, hayTiposDeClase, onCrearClase,
             </div>
           )}
           <p className="text-[14px] leading-[21px] text-muted-foreground text-pretty">
-            En cuanto haya una clase aquí, tus clientes podrán reservarla desde su app.
+            En cuanto haya una clase acá, tus clientes podrán reservarla desde su app.
           </p>
           <FaltanParaProgramar />
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -78,8 +78,8 @@ export function CalendarioSinClases({ puedeCrear, hayTiposDeClase, onCrearClase,
         <h2 className="text-lg font-semibold text-foreground">Tu horario todavía está vacío</h2>
         <p className="mt-1.5 text-[13.5px] text-muted-foreground text-pretty">
           {puedeCrear
-            ? 'En cuanto haya clases aquí, tus clientes podrán reservarlas desde su app.'
-            : 'Cuando haya clases programadas aparecerán aquí.'}
+            ? 'En cuanto haya clases acá, tus clientes podrán reservarlas desde su app.'
+            : 'Cuando haya clases programadas aparecerán acá.'}
         </p>
       </div>
       {puedeCrear && <FaltanParaProgramar />}

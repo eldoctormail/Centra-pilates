@@ -6,4 +6,4 @@
 // vender o de apuntar un movimiento de caja, y con esa frase quien cobra
 // repetiría la acción (revisión de tentare-stripe, #2734).
 export const NO_SE_PUDO_LEER_LA_CAJA =
-  'No hemos podido leer la Caja ahora mismo. Esta lectura no cobra ni cambia nada, y lo que ya hayas hecho sigue hecho: vuelve a intentarlo en un momento.';
+  'No hemos podido leer la Caja ahora mismo. Esta lectura no cobra ni cambia nada, y lo que ya hayas hecho sigue hecho: volvé a intentarlo en un momento.';

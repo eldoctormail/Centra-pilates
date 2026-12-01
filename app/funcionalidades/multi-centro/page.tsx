@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Veo las dos sedes a la vez en una misma pantalla?',
-    a: 'No. Trabajas en una sede cada vez y cambias con el selector, que lleva el nombre siempre a la vista. No hay hoy un panel agregado que sume las cifras de todos los centros; si eso es lo que necesitas, conviene saberlo antes de contratar.',
+    a: 'No. Trabajás en una sede cada vez y cambiás con el selector, que lleva el nombre siempre a la vista. No hay hoy un panel agregado que sume las cifras de todos los centros; si eso es lo que necesitás, conviene saberlo antes de contratar.',
   },
   {
     q: '¿Una alumna de una sede puede reservar en la otra?',
@@ -26,15 +26,15 @@ const FAQ = [
   },
   {
     q: '¿Puedo tener a la misma instructora en dos centros?',
-    a: 'Sí, y con condiciones distintas en cada uno: rol, tarifa por hora y disponibilidad propias. Entra una sola vez con su cuenta y cambia de sede desde su selector.',
+    a: 'Sí, y con condiciones distintas en cada uno: rol, tarifa por hora y disponibilidad propias. Entrá una sola vez con su cuenta y cambiá de sede desde su selector.',
   },
   {
     q: '¿Pago una suscripción por cada centro?',
-    a: 'No: el plan Cadena cubre varios centros bajo la misma suscripción. Puedes ver el precio en la página de precios, que es público como el resto.',
+    a: 'No: el plan Cadena cubre varios centros bajo la misma suscripción. Podés ver el precio en la página de precios, que es público como el resto.',
   },
   {
     q: '¿Y si abro una tercera sede más adelante?',
-    a: 'Se añade sin tocar las existentes. Lo que ya esté configurado a nivel de cadena —el menú, la pantalla de inicio— lo hereda; lo que es de sede se configura desde cero, que es lo esperable en un centro nuevo.',
+    a: 'Se agrega sin tocar las existentes. Lo que ya esté configurado a nivel de cadena —el menú, la pantalla de inicio— lo hereda; lo que es de sede se configura desde cero, que es lo esperable en un centro nuevo.',
   },
 ];
 
@@ -51,7 +51,7 @@ export default function MultiCentroPage() {
       <Seccion id="problema" titulo="Dos centros no son dos negocios, ni son uno solo">
         <Entradilla>
           Abrir una segunda sede rompe el software que te funcionaba. Con dos cuentas separadas, tu equipo tiene dos
-          contraseñas y tú configuras todo dos veces. Con una cuenta compartida, cualquiera ve los datos de las alumnas del
+          contraseñas y vos configurás todo dos veces. Con una cuenta compartida, cualquiera ve los datos de las alumnas del
           otro centro.
         </Entradilla>
         <p>
@@ -106,8 +106,8 @@ export default function MultiCentroPage() {
 
       <Seccion id="limites" titulo="Lo que todavía no hace">
         <Limite titulo="No hay panel agregado de toda la cadena">
-          Trabajas en una sede cada vez. No existe hoy una pantalla que sume los ingresos, la ocupación o las alumnas de
-          todos tus centros a la vez: para comparar, cambias de sede y miras. Si tu decisión de compra depende de tener esa
+          Trabajás en una sede cada vez. No existe hoy una pantalla que sume los ingresos, la ocupación o las alumnas de
+          todos tus centros a la vez: para comparar, cambiás de sede y mirás. Si tu decisión de compra depende de tener esa
           vista consolidada, es honesto que lo sepas ahora.
         </Limite>
         <p>
@@ -130,7 +130,7 @@ export default function MultiCentroPage() {
       </Seccion>
 
       <CierreCta
-        titulo="Abre la segunda sin duplicar el trabajo"
+        titulo="Abrí la segunda sin duplicar el trabajo"
         body="Datos separados donde importan, configuración compartida donde no, y tu equipo entrando una sola vez."
       />
     </FeatureShell>

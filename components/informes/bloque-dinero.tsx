@@ -129,7 +129,7 @@ function Plataformas({ filas, onDescargar }: { filas: ResumenPlataforma[]; onDes
       </button>
       {abierto && (
         <div className="mt-3 space-y-3">
-          <p className="text-[12.5px] text-muted-foreground">Pagan por visita: cuádralo con «Vinieron».</p>
+          <p className="text-[12.5px] text-muted-foreground">Pagan por visita: cuadralo con «Vinieron».</p>
           <div className="overflow-x-auto">
             <table className="w-full text-[13px]">
               <thead>

@@ -81,7 +81,7 @@ for (const vista of VISTAS) {
       await expect(valor(page, 'app-de-tus-instructoras')).toHaveText(/\/portal\/pilates-centro\/equipo$/);
       await expect(copiar(page)).toBeVisible();
 
-      await expect(valor(page, 'fila-sustituciones')).toHaveText('Asistido: tú apruebas con un toque');
+      await expect(valor(page, 'fila-sustituciones')).toHaveText('Asistido: vos aprobás con un toque');
       await expect(page.locator('#fila-sustituciones')).toHaveAttribute('href', '/sustituciones');
       await expect(valor(page, 'fila-a-avisar-alumnas')).toHaveText('Les avisa por email y en su app');
       await expect(page.locator('#fila-a-avisar-alumnas')).toHaveAttribute('href', '/configuracion?tab=reservas#ajuste-avisar-alumnas');
@@ -149,7 +149,7 @@ test.describe('Lo que se lee de otras pantallas', () => {
     // La respuesta ya ha llegado y no ha cambiado nada.
     await page.waitForTimeout(500);
     await expect(valor(page, 'fila-liquidaciones')).toHaveAttribute('data-resumen', 'descripcion');
-    await expect(valor(page, 'fila-liquidaciones')).toHaveText('Lo que cobra cada instructora y lo que le debes cada mes');
+    await expect(valor(page, 'fila-liquidaciones')).toHaveText('Lo que cobra cada instructora y lo que le debés cada mes');
   });
 
   // Founding Studio incluye el modo autónomo desde el 15-oct-2026 (todo menos varias
@@ -181,7 +181,7 @@ test.describe('Lo que se lee de otras pantallas', () => {
     await abrir(page, 'configuracion?tab=equipo');
     await expect(copiar(page)).toBeVisible({ timeout: 30_000 });
     await copiar(page).click();
-    await expect(page.getByText('No se ha podido copiar. Selecciona el enlace y cópialo a mano.')).toBeVisible();
+    await expect(page.getByText('No se ha podido copiar. Seleccioná el enlace y copialo a mano.')).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { intentosCopia: number }).intentosCopia), 'se intentó copiar').toBeGreaterThan(0);
     await expect(copiar(page)).toHaveText('Copiar');
   });

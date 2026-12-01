@@ -85,7 +85,7 @@ function propuestaDe(f: Formulario) {
 export function FormResenasConPremio({ resenas, onGuardado }: { resenas: Resenas } & Pick<PropsFormularioCajon, 'onGuardado'>) {
   const { carga } = resenas;
   if (carga === 'cargando') return <p className="py-6 text-sm text-muted-foreground" role="status">Cargando…</p>;
-  if (carga === 'error') return <p className="py-6 text-sm text-destructive" role="alert">No se han podido leer los ajustes. Cierra y vuelve a abrir, o recarga la página.</p>;
+  if (carga === 'error') return <p className="py-6 text-sm text-destructive" role="alert">No se han podido leer los ajustes. Cerrá y volvé a abrir, o recargá la página.</p>;
   return <Cuerpo respuesta={carga} resenas={resenas} onGuardado={onGuardado} />;
 }
 
@@ -118,13 +118,13 @@ function Cuerpo({ respuesta, resenas, onGuardado }: { respuesta: RespuestaResena
       const crudo = (await res.json().catch(() => null)) as { error?: unknown } | null;
       const j = res.ok ? leerRespuestaResenas(crudo) : null;
       // Nada de «guardado» sin que el servidor lo diga.
-      if (!j) return typeof crudo?.error === 'string' ? crudo.error : 'No se ha podido guardar. Inténtalo de nuevo.';
+      if (!j) return typeof crudo?.error === 'string' ? crudo.error : 'No se ha podido guardar. Intentalo de nuevo.';
       resenas.fijar(j);
       setForm(formularioDe(j.ajustes));
       onGuardado('Reseñas y premio guardado');
       return null;
     } catch {
-      return 'Sin conexión. Inténtalo de nuevo.';
+      return 'Sin conexión. Intentalo de nuevo.';
     }
   }
 
@@ -147,9 +147,9 @@ function Cuerpo({ respuesta, resenas, onGuardado }: { respuesta: RespuestaResena
         <details className="rounded-lg border border-border px-3 py-2 text-sm" data-testid="resenas-ayuda-enlace">
           <summary className="cursor-pointer font-medium text-foreground">¿Dónde saco ese enlace?</summary>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground text-pretty">
-            <li>Busca tu estudio en Google (o entra en tu Perfil de empresa de Google).</li>
-            <li>Pulsa «Pedir reseñas» (o «Obtener más reseñas») y copia el enlace corto: empieza por <code className="font-mono text-xs">https://g.page/r/</code>.</li>
-            <li>Pégalo aquí y pulsa «Guardar». Después, «Probar el enlace» te lleva a ver cómo lo verá tu cliente.</li>
+            <li>Buscá tu estudio en Google (o entrá en tu Perfil de empresa de Google).</li>
+            <li>Tocá «Pedir reseñas» (o «Obtener más reseñas») y copiá el enlace corto: empieza por <code className="font-mono text-xs">https://g.page/r/</code>.</li>
+            <li>Pegalo acá y tocá «Guardar». Después, «Probar el enlace» te lleva a ver cómo lo verá tu cliente.</li>
           </ol>
         </details>
 
@@ -240,7 +240,7 @@ function Cuerpo({ respuesta, resenas, onGuardado }: { respuesta: RespuestaResena
         seccion="comunicacion"
         cambios={hayCambios(form, base) ? [tarjetaPorId('resenas-y-premio').titulo] : []}
         // El detalle ya sale junto al campo: repetirlo aquí lo anunciaría dos veces.
-        bloqueo={validacion.ok ? null : 'Corrige lo marcado para poder guardar.'}
+        bloqueo={validacion.ok ? null : 'Corregí lo marcado para poder guardar.'}
         onGuardar={alGuardar}
         onDescartar={() => setForm(base)}
       />

@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
   // Conceder una recuperación es regalar una clase: mismo permiso que la ficha
   // (`FichaRecuperaciones`) y que la RLS de la tabla desde la 0122.
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para importar recuperaciones' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar recuperaciones' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { rows?: FilaEntrada[]; batchId?: string } | null;
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     }
     const socioId = socioPorEmail.get(emailRaw.toLowerCase());
     if (!socioId) {
-      errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ninguna socia con ese email (impórtala primero)' });
+      errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ninguna socia con ese email (importala primero)' });
       return;
     }
     const cantidad = Number.isInteger(f.cantidad) ? (f.cantidad as number) : 1;
@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
   // torció, no dar por bueno un import a medias.
   if (falloRpc && creadas.length === 0) {
     return errorInterno('recuperaciones:import', falloRpc,
-      'No se ha podido importar ninguna recuperación. Comprueba que las socias del archivo existan ya en tu cuenta.',
+      'No se ha podido importar ninguna recuperación. Comprobá que las socias del archivo existan ya en tu cuenta.',
       500, { importadas: 0, tope, errores });
   }
 

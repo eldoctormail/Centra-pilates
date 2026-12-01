@@ -6,7 +6,7 @@ import { canceladasCompensables, derechoDeRecuperaciones, llegoAOcuparPlaza } fr
 // ficha: va a esa clase. Con una cuota de 2 a la semana y solo esa clase,
 // `derechoDeRecuperaciones(2, 1, 1)` daría 1 — una recuperación por una clase a
 // la que fue. La cancelación de una sesión a la que volvió no se compensa.
-test('la cancelación de una clase a la que volvió a apuntarse no se compensa', () => {
+test('la cancelación de una clase a la que volvió a anotarse no se compensa', () => {
   const suyas = [
     { id: 'res-pf-lunes', sesion_id: 'ses-lunes', estado: 'CANCELADA' },
     { id: 'res-a-mano', sesion_id: 'ses-lunes', estado: 'CONFIRMADA' },

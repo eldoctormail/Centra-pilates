@@ -57,16 +57,16 @@ const faq = () => [
   {
     q: ES ? '¿Sirve para cobrar y facturar en España?' : '¿Sirve para cobrar y facturar en Argentina?',
     a: ES
-      ? 'Sí. Cobra con tarjeta a través de tu cuenta de Stripe, sin comisión de Centra, y reintenta solo los cobros con tarjeta que fallan; si cobras por domiciliación, te prepara la remesa SEPA para que la presentes en tu banco. Las facturas salen con numeración legal correlativa. Veri*Factu (la huella, el QR y el envío a la AEAT) todavía no está activo en ningún estudio: en la página de facturación está el detalle.'
-      : 'Sí. Cobra online a través de tu cuenta de Mercado Pago, sin comisión de Centra, y en el mostrador apuntas efectivo, posnet, transferencia o QR. Desde cada cobro emites la factura electrónica de ARCA, con su CAE, con tu propio certificado.',
+      ? 'Sí. Cobrá con tarjeta a través de tu cuenta de Stripe, sin comisión de Centra, y reintentá solo los cobros con tarjeta que fallan; si cobrás por domiciliación, te prepara la remesa SEPA para que la presentes en tu banco. Las facturas salen con numeración legal correlativa. Veri*Factu (la huella, el QR y el envío a la AEAT) todavía no está activo en ningún estudio: en la página de facturación está el detalle.'
+      : 'Sí. Cobrá online a través de tu cuenta de Mercado Pago, sin comisión de Centra, y en el mostrador anotás efectivo, posnet, transferencia o QR. Desde cada cobro emitís la factura electrónica de ARCA, con su CAE, con tu propio certificado.',
   },
   {
     q: '¿Mis alumnas tienen que descargarse una app?',
-    a: 'No hace falta. Reservan desde el navegador del móvil con el enlace de tu estudio, y si quieren la añaden a su pantalla de inicio y se comporta como una app, con tu nombre, tu icono y tus colores.',
+    a: 'No hace falta. Reservan desde el navegador del celular con el enlace de tu estudio, y si quieren la agregan a su pantalla de inicio y se comporta como una app, con tu nombre, tu icono y tus colores.',
   },
   {
     q: '¿Puedo pasar mis datos desde otro programa?',
-    a: 'Sí. El importador lee archivos CSV o Excel de cualquier programa; te enseña lo que va a traer antes de guardarlo y puedes deshacerlo con un botón. La migración no se cobra aparte.',
+    a: 'Sí. El importador lee archivos CSV o Excel de cualquier programa; te enseña lo que va a traer antes de guardarlo y podés deshacerlo con un botón. La migración no se cobra aparte.',
   },
   {
     q: '¿Sirve también para un estudio de yoga o uno que combine las dos cosas?',
@@ -115,11 +115,11 @@ export default function ProgramaDeGestionPage() {
       <Situaciones
         titulo="Lo que hace el programa en un día normal del estudio"
         items={[
-          { hora: 'Lunes · 7:30', titulo: 'Las alumnas reservan solas', texto: 'Desde el móvil, con el enlace de tu estudio. El aforo de la sala se respeta solo y la clase llena abre una lista de espera.' },
+          { hora: 'Lunes · 7:30', titulo: 'Las alumnas reservan solas', texto: 'Desde el celular, con el enlace de tu estudio. El aforo de la sala se respeta solo y la clase llena abre una lista de espera.' },
           { hora: 'Miércoles · 9:00', titulo: 'Una instructora no puede venir', texto: 'Centra busca quién puede cubrirla según su disponibilidad, la contacta con tu visto bueno y avisa a las alumnas del cambio.' },
           ES
-            ? { hora: 'Día 1 · 8:00', titulo: 'Se cobra la cuota del mes', texto: 'Se cobra con la tarjeta guardada, y si un cobro falla se reintenta solo en vez de dejarte una lista de impagos. Si cobras por domiciliación, tienes lista la remesa SEPA para tu banco.' }
-            : { hora: 'Día 1 · 8:00', titulo: 'Toca renovar la cuota', texto: 'A cada alumna le llega el aviso y paga desde su app con Mercado Pago. Lo que falta cobrar queda a la vista en Cobros, sin listas a mano.' },
+            ? { hora: 'Día 1 · 8:00', titulo: 'Se cobra la cuota del mes', texto: 'Se cobra con la tarjeta guardada, y si un cobro falla se reintenta solo en vez de dejarte una lista de impagos. Si cobrás por domiciliación, tenés lista la remesa SEPA para tu banco.' }
+            : { hora: 'Día 1 · 8:00', titulo: 'Tocá renovar la cuota', texto: 'A cada alumna le llega el aviso y paga desde su app con Mercado Pago. Lo que falta cobrar queda a la vista en Cobros, sin listas a mano.' },
         ]}
       />
 
@@ -129,12 +129,12 @@ export default function ProgramaDeGestionPage() {
         pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos alumnas en lista de espera.', contenido: <AgendaDia /> }}
         puntos={[
           'Series de clases recurrentes y varias salas, cada una con su aforo',
-          'Reservas y cancelaciones desde el móvil, con las reglas que pongas por tipo de clase',
+          'Reservas y cancelaciones desde el celular, con las reglas que pongas por tipo de clase',
           'Lista de espera que ofrece sola la plaza que se libera',
         ]}
         enlace={{ href: '/funcionalidades/reservas-online', texto: 'Reservas y pagos online' }}
       >
-        <p>Es lo primero que se nota: dejas de contestar mensajes para reservar y cancelar. Las <Link href="/funcionalidades/plazas-fijas">plazas fijas</Link> reservan solas cada semana el sitio de tus alumnas de siempre.</p>
+        <p>Es lo primero que se nota: dejás de contestar mensajes para reservar y cancelar. Las <Link href="/funcionalidades/plazas-fijas">plazas fijas</Link> reservan solas cada semana el sitio de tus alumnas de siempre.</p>
       </FilaProducto>
 
       <FilaProducto
@@ -145,7 +145,7 @@ export default function ProgramaDeGestionPage() {
         puntos={[
           'Bonos de sesiones con caducidad y cuotas mensuales con renovación automática',
           ES ? 'Cobro con tarjeta, directo a tu cuenta de Stripe, y remesa SEPA para tu banco' : 'Cobro online, directo a tu cuenta de Mercado Pago',
-          'Centra no añade comisión sobre lo que cobras',
+          'Centra no agrega comisión sobre lo que cobrás',
         ]}
         enlace={{ href: '/funcionalidades/cobros-recurrentes', texto: ES ? 'Cobros automáticos y SEPA' : 'Cobros con Mercado Pago' }}
       >
@@ -163,7 +163,7 @@ export default function ProgramaDeGestionPage() {
         ]}
         enlace={{ href: '/funcionalidades/gestion-de-instructoras', texto: 'Gestión de instructoras' }}
       >
-        <p>El informe te dice qué clases te dan dinero y cuáles no, con el coste real de la instructora que las da. Así decides qué franjas merece la pena mantener.</p>
+        <p>El informe te dice qué clases te dan dinero y cuáles no, con el coste real de la instructora que las da. Así decidís qué franjas merece la pena mantener.</p>
       </FilaProducto>
 
       <TablaSolucion
@@ -191,7 +191,7 @@ export default function ProgramaDeGestionPage() {
 
       <CierreSolucion
         titulo="Tu estudio, funcionando solo."
-        texto="Monta tu horario y tu página de reservas en tu primera sesión. Empieza gratis, sin tarjeta y sin permanencia."
+        texto="Montá tu horario y tu página de reservas en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />
     </SolucionShell>
   );

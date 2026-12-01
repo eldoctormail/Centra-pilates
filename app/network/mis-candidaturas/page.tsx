@@ -108,7 +108,7 @@ export default function MisCandidaturasNetworkPage() {
       ) : candidaturas.length === 0 ? (
         <div className="rounded-2xl p-10 text-center" style={{ background: NW_SAND }}>
           <ClipboardList size={22} style={{ color: NW_MUTED_2 }} className="mx-auto mb-2" />
-          <p className="text-[13px] mb-3" style={{ color: NW_MUTED }}>Aún no has aplicado a nada.</p>
+          <p className="text-[13px] mb-3" style={{ color: NW_MUTED }}>Aún no aplicaste a nada.</p>
           <Link
             href="/network/oportunidades"
             className="inline-block px-5 py-2.5 rounded-full text-[13px] font-bold text-white transition-opacity hover:opacity-90"

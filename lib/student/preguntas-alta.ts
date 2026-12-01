@@ -48,14 +48,14 @@ export async function guardarPreguntasAlta(
     if (!res.ok || !datos) {
       return {
         ok: false,
-        error: datos?.error ?? 'No hemos podido guardar tus respuestas. Inténtalo de nuevo.',
+        error: datos?.error ?? 'No hemos podido guardar tus respuestas. Intentalo de nuevo.',
         errores: datos?.errores,
         apagada: res.status === 409,
       };
     }
     return { ok: true, estado: datos };
   } catch {
-    return { ok: false, error: 'No hemos podido guardar. Comprueba tu conexión.' };
+    return { ok: false, error: 'No hemos podido guardar. Comprobá tu conexión.' };
   }
 }
 

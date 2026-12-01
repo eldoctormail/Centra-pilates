@@ -51,7 +51,7 @@ export function tarjetasDeConfiguracion(ruta: RutaPuestaEnMarcha): TarjetaInicio
       const revisadas = reglas.filter(r => r.estado === 'saltado').length;
       tarjetas.push({
         id: 'reglas',
-        titulo: 'Decide cómo se reserva y se cancela',
+        titulo: 'Decidí cómo se reserva y se cancela',
         texto: 'Con cuánta antelación se reserva, qué pasa si la clase se llena y hasta cuándo se cancela gratis.',
         estado: revisadas === reglas.length ? 'hecha' : 'pendiente',
         boton: BOTON_DE_REGLAS,

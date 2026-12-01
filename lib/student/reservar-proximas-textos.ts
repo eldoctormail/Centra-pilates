@@ -17,19 +17,19 @@ export function etiquetaOcurrencia(o: { resultado: ResultadoOcurrencia; codigo?:
     case 'RESERVADA': return 'Reservada';
     case 'YA_RESERVADA': return 'Ya la tenías reservada';
     case 'COMPLETA': return 'Clase completa';
-    case 'CONFLICTO': return 'Ya tienes otra clase a esa hora';
+    case 'CONFLICTO': return 'Ya tenés otra clase a esa hora';
     case 'CERRADA': return 'No hay clase ese día';
     case 'EN_ESPERA': return 'En lista de espera';
     case 'NO_INTENTADA': return 'Sin intentar';
     case 'FUERA_DE_VENTANA': return o.codigo === 'fuera-ventana-maxima' ? 'Aún no se puede reservar' : 'Ya no da tiempo a reservarla';
     case 'SUPERA_TOPE':
-      return o.codigo === 'max-simultaneas' ? 'Tienes el máximo de reservas a la vez'
-        : o.codigo === 'max-por-dia' ? 'Ya tienes clase ese día'
+      return o.codigo === 'max-simultaneas' ? 'Tenés el máximo de reservas a la vez'
+        : o.codigo === 'max-por-dia' ? 'Ya tenés clase ese día'
         : 'Pasarías de tu máximo semanal';
     case 'SIN_DERECHO':
-      return o.codigo === 'impago' ? 'Tienes un pago pendiente'
+      return o.codigo === 'impago' ? 'Tenés un pago pendiente'
         : o.codigo === 'necesita-autorizacion' ? 'Necesita el acceso del estudio'
-        : o.codigo === 'apertura-suave' || o.codigo === 'faltan-preguntas' ? 'Aún no puedes reservarla'
+        : o.codigo === 'apertura-suave' || o.codigo === 'faltan-preguntas' ? 'Aún no podés reservarla'
         : 'Sin sesiones en tu bono';
     case 'ERROR': return 'No se ha podido';
   }
@@ -68,7 +68,7 @@ export function resumenFinal(r: ResumenFinal): string {
   }
   if (r.paro?.motivo === 'SIN_DERECHO') partes.push('tu bono se ha quedado sin sesiones: no se reservaron las últimas');
   else if (r.paro?.motivo === 'FUERA_DE_VENTANA') partes.push('las últimas aún no se pueden reservar');
-  else if (r.paro?.motivo === 'SUPERA_TOPE') partes.push('has llegado a tu máximo de reservas: no se reservaron las últimas');
+  else if (r.paro?.motivo === 'SUPERA_TOPE') partes.push('llegaste a tu máximo de reservas: no se reservaron las últimas');
   else if (r.paro) partes.push('se ha parado antes de acabar');
   return `${partes.join(' · ')}.`;
 }

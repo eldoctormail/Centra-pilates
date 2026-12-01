@@ -23,7 +23,7 @@ async function guardia(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { error: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) };
   if (!puedeMoverDinero(sesion.rol)) {
-    return { error: NextResponse.json({ error: 'No tienes permiso para gestionar domiciliaciones' }, { status: 403 }) };
+    return { error: NextResponse.json({ error: 'No tenés permiso para gestionar domiciliaciones' }, { status: 403 }) };
   }
   const admin = getSupabaseAdmin();
   if (!admin) return { error: NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 }) };

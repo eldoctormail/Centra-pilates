@@ -30,7 +30,7 @@ export async function PUT(req: NextRequest) {
   if (sesion.rol !== 'PROPIETARIO') return NextResponse.json({ error: 'Solo la propietaria puede cambiar esto' }, { status: 403 });
   if (!tarjetaClaseEncendida(sesion.studioId)) return NextResponse.json({ error: 'No disponible' }, { status: 404 });
   if (req.nextUrl.searchParams.get('estudio') !== sesion.studioId) {
-    return NextResponse.json({ error: 'Has cambiado de sede en otra pestaña: recarga la página y vuelve a guardar.' }, { status: 409 });
+    return NextResponse.json({ error: 'Cambiaste de sede en otra pestaña: recargá la página y volvé a guardar.' }, { status: 409 });
   }
 
   const limited = await enforceRateLimit(req, 'estudio-tarjeta-clase', { max: 30, windowSeconds: 60 }, sesion.studioId);

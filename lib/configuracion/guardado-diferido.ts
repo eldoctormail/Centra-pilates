@@ -76,7 +76,7 @@ export class GuardadoDiferido<T extends object> {
       try {
         r = await this.guardar(cambios);
       } catch {
-        r = { ok: false, error: 'No se ha podido guardar. Comprueba la conexión e inténtalo otra vez.' };
+        r = { ok: false, error: 'No se ha podido guardar. Comprobá la conexión e intentalo otra vez.' };
       }
       this.enVuelo = null;
       if (!r.ok) {

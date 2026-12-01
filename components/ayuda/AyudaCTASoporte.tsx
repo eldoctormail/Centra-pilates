@@ -3,7 +3,7 @@ import { enlaceWhatsApp } from '@/lib/decision/mensajes-socia';
 import { LEGAL } from '@/lib/legal-info';
 
 // «¿No encuentras lo que buscas?» con la forma sobria de Shopify: una caja gris clara, sin color de marca, con las dos vías a una persona.
-export function AyudaCTASoporte({ titulo = '¿No encuentras lo que buscas?', texto = 'Escríbenos y te responde una persona, no un bot.' }: {
+export function AyudaCTASoporte({ titulo = '¿No encontrás lo que buscás?', texto = 'Escribinos y te responde una persona, no un bot.' }: {
   titulo?: string; texto?: string;
 }) {
   const chat = enlaceWhatsApp(SOPORTE_WHATSAPP, 'Hola, tengo una duda sobre Centra:');

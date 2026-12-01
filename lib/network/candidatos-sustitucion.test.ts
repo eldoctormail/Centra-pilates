@@ -109,7 +109,7 @@ function bdBase(): Record<string, Fila[]> {
 const idsGuardados = (f: Fila | undefined) =>
   ((f?.candidatos_network as Array<{ perfilId: string }>) ?? []).map(c => c.perfilId);
 
-test('refrescar: guarda solo en ESA sustitución de ESE estudio y devuelve cuántos', async () => {
+test('refrescar: guardá solo en ESA sustitución de ESE estudio y devuelve cuántos', async () => {
   const bd = bdBase();
   const { admin, llamadas } = fakeAdmin(bd);
   const n = await refrescarCandidatosNetwork(admin, { sustitucionId: 'sust-a', studioId: 'studio-a' });
@@ -126,7 +126,7 @@ test('refrescar: guarda solo en ESA sustitución de ESE estudio y devuelve cuán
   assert.deepEqual(updates[0].filtros, [['eq', 'id', 'sust-a'], ['eq', 'studio_id', 'studio-a']]);
 });
 
-test('refrescar: quita a quien YA tiene ficha activa en este estudio (y no a la de otra sede ni a la de baja)', async () => {
+test('refrescar: quitá a quien YA tiene ficha activa en este estudio (y no a la de otra sede ni a la de baja)', async () => {
   const bd = bdBase();
   const { admin } = fakeAdmin(bd);
   await refrescarCandidatosNetwork(admin, { sustitucionId: 'sust-a', studioId: 'studio-a' });

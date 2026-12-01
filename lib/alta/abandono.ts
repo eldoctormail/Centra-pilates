@@ -187,27 +187,27 @@ export function contenidoRecordatorio(
 ): ContenidoRecordatorio {
   const estudio = alta.estudioNombre?.trim() || 'tu estudio';
   const href = `${baseUrl.replace(/\/+$/, '')}/login`;
-  const nota = 'Es el único correo que te mandamos sobre esto. Si no fuiste tú, ignóralo.';
+  const nota = 'Es el único correo que te mandamos sobre esto. Si no fuiste vos, ignoralo.';
   // El alta nueva (PR-2) no tiene paso del plan: es una pantalla con el nombre,
   // el email y la contraseña. Con la sesión ya abierta, ni eso: solo el nombre.
   // Así que a quien empezó por ella no se le habla de «elegir el plan» ni de
   // «dos pasos». Tampoco se le cuentan pasos: con el interruptor en «prueba»,
   // /login la puede llevar al alta de siempre, que sí tiene dos.
   const nueva = esAltaNueva(alta.version);
-  const terminarlo = 'Entra con tu cuenta y te llevamos al alta para terminarlo.';
+  const terminarlo = 'Entrá con tu cuenta y te llevamos al alta para terminarlo.';
 
   switch (paso) {
     case 'email_sin_confirmar':
       return {
         asunto: `Te falta un código para abrir ${estudio}`,
-        preheader: 'Pide un código nuevo y tu estudio queda montado con lo que ya nos contaste.',
+        preheader: 'Pedí un código nuevo y tu estudio queda montado con lo que ya nos contaste.',
         titular: 'Te falta confirmar tu email',
         parrafos: [
           `Empezaste a dar de alta ${estudio} en Centra y te mandamos un código de 6 cifras para confirmar tu email. Ese código caduca a los pocos minutos, así que lo más fácil es pedir uno nuevo.`,
-          'Entra con tu email y la contraseña que elegiste, pulsa «Reenviar código» y, al escribirlo, montamos tu estudio con lo que ya nos contaste. No tienes que rellenar nada otra vez.',
+          'Entrá con tu email y la contraseña que elegiste, tocá «Reenviar código» y, al escribirlo, montamos tu estudio con lo que ya nos contaste. No tenés que rellenar nada otra vez.',
         ],
         boton: { href, texto: 'Pedir un código nuevo' },
-        nota: 'Es el único correo que te mandamos sobre esto. Si no fuiste tú, ignóralo: sin el código, la cuenta no se activa.',
+        nota: 'Es el único correo que te mandamos sobre esto. Si no fuiste vos, ignoralo: sin el código, la cuenta no se activa.',
       };
     case 'estudio_sin_crear':
       return {
@@ -216,21 +216,21 @@ export function contenidoRecordatorio(
         titular: 'Tu estudio está a un paso',
         parrafos: [
           `Confirmaste tu email, pero ${estudio} no llegó a montarse.`,
-          'Entra con tu cuenta y lo terminamos solos, con lo que ya nos contaste: no tienes que rellenar nada otra vez.',
+          'Entrá con tu cuenta y lo terminamos solos, con lo que ya nos contaste: no tenés que rellenar nada otra vez.',
         ],
         boton: { href, texto: 'Entrar y terminarlo' },
         nota,
       };
     case 'error_estudio':
       return {
-        asunto: `No pudimos montar ${estudio}: ya puedes terminarlo`,
-        preheader: 'Fue un fallo nuestro, no tuyo. Entra y lo terminamos.',
+        asunto: `No pudimos montar ${estudio}: ya podés terminarlo`,
+        preheader: 'Fue un fallo nuestro, no tuyo. Entrá y lo terminamos.',
         titular: 'Algo falló al montar tu estudio',
         parrafos: [
-          `Pulsaste para montar ${estudio} y algo falló de nuestro lado. Fue un fallo nuestro, no tuyo.`,
+          `Tocaste para montar ${estudio} y algo falló de nuestro lado. Fue un fallo nuestro, no tuyo.`,
           alta.origen === 'registro'
-            ? 'Entra con tu cuenta y lo intentamos de nuevo solos, con lo que ya nos contaste: no tienes que rellenar nada otra vez.'
-            : nueva ? terminarlo : 'Entra con tu cuenta y te llevamos al alta: son dos pasos, el nombre y el plan.',
+            ? 'Entrá con tu cuenta y lo intentamos de nuevo solos, con lo que ya nos contaste: no tenés que rellenar nada otra vez.'
+            : nueva ? terminarlo : 'Entrá con tu cuenta y te llevamos al alta: son dos pasos, el nombre y el plan.',
         ],
         boton: { href, texto: 'Entrar y terminarlo' },
         nota,
@@ -241,12 +241,12 @@ export function contenidoRecordatorio(
         // (cerró antes de que terminara). Ni plan ni pasos que contar.
         return {
           asunto: `Te falta un paso para montar ${estudio}`,
-          preheader: foundingGratis ? 'Empiezas gratis, sin tarjeta.' : `Son ${TRIAL_DIAS} días gratis, sin tarjeta.`,
+          preheader: foundingGratis ? 'Empezás gratis, sin tarjeta.' : `Son ${TRIAL_DIAS} días gratis, sin tarjeta.`,
           titular: 'Te falta un paso',
           parrafos: [
             `Empezaste a montar ${estudio} en Centra, pero no llegaste a terminar el alta.`,
             foundingGratis
-              ? `Empiezas gratis, con todo menos varias sedes, sin tarjeta y sin permanencia. ${terminarlo}`
+              ? `Empezás gratis, con todo menos varias sedes, sin tarjeta y sin permanencia. ${terminarlo}`
               : `Son ${TRIAL_DIAS} días gratis, sin tarjeta y sin permanencia. ${terminarlo}`,
           ],
           boton: { href, texto: 'Terminar el alta' },
@@ -256,11 +256,11 @@ export function contenidoRecordatorio(
       if (foundingGratis) {
         return {
           asunto: `Te falta un paso para montar ${estudio}`,
-          preheader: 'Empiezas gratis, sin tarjeta.',
+          preheader: 'Empezás gratis, sin tarjeta.',
           titular: 'Te falta un paso',
           parrafos: [
             `Empezaste a montar ${estudio} en Centra, pero no llegaste a terminar el alta.`,
-            'Empiezas gratis, con todo menos varias sedes, sin tarjeta y sin permanencia. Entra con tu cuenta y te llevamos al alta: son dos pasos, el nombre y el plan.',
+            'Empezás gratis, con todo menos varias sedes, sin tarjeta y sin permanencia. Entrá con tu cuenta y te llevamos al alta: son dos pasos, el nombre y el plan.',
           ],
           boton: { href, texto: 'Terminar el alta' },
           nota,
@@ -272,7 +272,7 @@ export function contenidoRecordatorio(
         titular: 'Te falta elegir tu plan',
         parrafos: [
           `Empezaste a montar ${estudio} en Centra, pero no llegaste a elegir el plan de prueba.`,
-          `Son ${TRIAL_DIAS} días gratis, sin tarjeta y sin permanencia, y puedes cambiar de plan cuando quieras. Entra con tu cuenta y te llevamos al alta: son dos pasos, el nombre y el plan.`,
+          `Son ${TRIAL_DIAS} días gratis, sin tarjeta y sin permanencia, y podés cambiar de plan cuando quieras. Entrá con tu cuenta y te llevamos al alta: son dos pasos, el nombre y el plan.`,
         ],
         boton: { href, texto: 'Elegir mi plan' },
         nota,

@@ -77,7 +77,7 @@ export default function LogrosPage() {
     const ok = await apuntarseReto(estudio.slug, estudio.id, retoId, !apuntada);
     setOcupado(null);
     if (!ok) { toast('No hemos podido guardar el cambio.', { variant: 'error' }); return; }
-    toast(!apuntada ? '¡Apuntada al reto!' : 'Te has borrado del reto');
+    toast(!apuntada ? '¡Anotada al reto!' : 'Te borraste del reto');
     await refrescar();
   };
 
@@ -95,10 +95,10 @@ export default function LogrosPage() {
     // Una clase gratis ya está en su cuenta: mandarla a esperar un aviso sería
     // falso, y encima retrasaría que la use.
     toast(esClaseGratis
-      ? `¡Hecho! Ya tienes tu clase de ${nombre}. Resérvala cuando quieras.`
+      ? `¡Hecho! Ya tenés tu clase de ${nombre}. Reservala cuando quieras.`
       : r.codigo
         ? `Canjeada: ${nombre}. Tu código es ${r.codigo}`
-        : `Has canjeado: ${nombre}. El estudio te avisará.`);
+        : `Canjeaste: ${nombre}. El estudio te avisará.`);
     await refrescar();
   };
 
@@ -108,12 +108,12 @@ export default function LogrosPage() {
       <div className="px stack" style={{ ['--gap' as string]: 'var(--s-4)', marginTop: 14, maxWidth: 560, paddingBottom: 90 }}>
         {estado === 'loading' && <ListSkeleton n={3} h={110} />}
         {estado === 'error' && <ErrorState onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Necesitas conexión para ver tus logros." />}
+        {estado === 'offline' && <OfflineState cuerpo="Necesitás conexión para ver tus logros." />}
         {estado === 'empty' && (
           <EmptyState
             ilustracion="trofeo"
             titulo="Tu estudio aún no ha configurado esto"
-            cuerpo="Cuando active logros, niveles o recompensas, los verás aquí."
+            cuerpo="Cuando active logros, niveles o recompensas, los verás acá."
           />
         )}
 
@@ -184,7 +184,7 @@ export default function LogrosPage() {
                       </p>
                       {racha.unica.respiroDisponible && (
                         <p className="t-meta" style={{ marginTop: 2 }} data-testid="racha-respiro">
-                          Respiro disponible: si una semana no puedes venir, tu racha sigue.
+                          Respiro disponible: si una semana no podés venir, tu racha sigue.
                         </p>
                       )}
                     </>
@@ -243,7 +243,7 @@ export default function LogrosPage() {
                               nada que pulsar; en uno con inscripción solo cuenta desde que
                               se apunta. */}
                           {!r.completado && !r.conInscripcion && <><br />Participas automáticamente</>}
-                          {!r.completado && r.conInscripcion && !r.apuntada && <><br />Apúntate para que cuente</>}
+                          {!r.completado && r.conInscripcion && !r.apuntada && <><br />Anotate para que cuente</>}
                         </p>
                         {!r.completado && r.conInscripcion && (
                           <Button size="sm" variant={r.apuntada ? 'secondary' : 'primary'} disabled={!online || ocupado === r.id}
@@ -297,7 +297,7 @@ export default function LogrosPage() {
                 atómica: si no llega, lo dice él, no una comprobación de aquí. */}
             {data.recompensas.length > 0 && (
               <section data-testid="recompensas">
-                <p className="t-label" style={{ marginBottom: 'var(--s-2)' }}>Canjea tus {moneda}</p>
+                <p className="t-label" style={{ marginBottom: 'var(--s-2)' }}>Canjeá tus {moneda}</p>
                 {/* El aviso va aquí, pegado a lo que se puede hacer con ellos:
                     decirle que caducan sin enseñarle en qué gastarlos es darle
                     una mala noticia y ninguna salida. Solo aparece cuando queda
@@ -323,7 +323,7 @@ export default function LogrosPage() {
                               canjearla, y solo al final cuánto le falta. Decir
                               «te faltan 20» de algo agotado o que ya se ha
                               llevado la manda a ahorrar para nada. */}
-                          {p.limiteAlcanzado ? ' · ya la has canjeado'
+                          {p.limiteAlcanzado ? ' · ya la canjeaste'
                             : p.agotada ? ' · agotada'
                               : p.aunNoDisponible ? ` · desde el ${fechaCorta(p.disponibleDesde!)}`
                                 : p.alcanzable ? '' : ` · te faltan ${p.faltan}`}
@@ -343,7 +343,7 @@ export default function LogrosPage() {
                             mostrador a por algo que ya tiene. */}
                         <p className="t-meta" style={{ marginTop: 2, opacity: .75 }}>
                           {p.efecto === 'CLASE_GRATIS'
-                            ? 'Te la damos al momento: reserva con ella cuando quieras'
+                            ? 'Te la damos al momento: reservá con ella cuando quieras'
                             : 'Te la entregan en el estudio'}
                         </p>
                       </div>
@@ -389,7 +389,7 @@ export default function LogrosPage() {
                           dejarlo puesto invita a ir al estudio con él. */}
                       {c.codigo && c.estado === 'PENDIENTE' && (
                         <div style={{ marginTop: 'var(--s-2)' }}>
-                          <p className="t-meta" style={{ marginBottom: 2 }}>Enséñalo en el estudio</p>
+                          <p className="t-meta" style={{ marginBottom: 2 }}>Enseñalo en el estudio</p>
                           <p className="t-code" style={{ fontSize: 18, letterSpacing: '0.06em', fontFamily: 'var(--font-heading)', fontWeight: 'var(--heading-weight)' }}>
                             {c.codigo}
                           </p>

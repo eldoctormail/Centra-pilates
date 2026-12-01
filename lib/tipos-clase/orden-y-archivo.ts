@@ -138,7 +138,7 @@ export function frasesImpactoArchivar(i: ImpactoArchivar): string[] {
     frases.push('No tiene clases programadas.');
   } else {
     const ultima = i.ultimaClase ? `, ${i.clasesFuturas === 1 ? 'el' : 'la última el'} ${fechaCortaEstudio(i.ultimaClase)}` : '';
-    const quien = i.alumnas === 0 ? 'sin clientes apuntados todavía' : `con ${plural(i.alumnas, 'cliente apuntado', 'clientes apuntados')}`;
+    const quien = i.alumnas === 0 ? 'sin clientes anotados todavía' : `con ${plural(i.alumnas, 'cliente anotado', 'clientes anotados')}`;
     frases.push(`Tiene ${plural(i.clasesFuturas, 'clase programada', 'clases programadas')}${ultima}, ${quien}. Se quedan como están y se pueden seguir reservando.`);
   }
   if (i.series > 0) {
@@ -148,8 +148,8 @@ export function frasesImpactoArchivar(i: ImpactoArchivar): string[] {
   }
   if (i.planesSoloDeEste.length > 0) {
     frases.push(i.planesSoloDeEste.length === 1
-      ? `${enumerar(i.planesSoloDeEste)} solo sirve para este tipo: cuando pasen sus clases no servirá para reservar ninguna. Si ya no lo vas a vender, desactívalo en Paquetes.`
-      : `${enumerar(i.planesSoloDeEste)} solo sirven para este tipo: cuando pasen sus clases no servirán para reservar ninguna. Si ya no los vas a vender, desactívalos en Paquetes.`);
+      ? `${enumerar(i.planesSoloDeEste)} solo sirve para este tipo: cuando pasen sus clases no servirá para reservar ninguna. Si ya no lo vas a vender, desactivalo en Paquetes.`
+      : `${enumerar(i.planesSoloDeEste)} solo sirven para este tipo: cuando pasen sus clases no servirán para reservar ninguna. Si ya no los vas a vender, desactivalos en Paquetes.`);
   }
   return frases;
 }

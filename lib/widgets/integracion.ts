@@ -474,7 +474,7 @@ export function faltaParaGenerar(
   opts: { dominiosAutorizados: readonly string[] },
 ): string | null {
   if (e.widget.contenido.includes('sesion') && !e.config.sesion) {
-    return 'Elige la clase para tener el código.';
+    return 'Elegí la clase para tener el código.';
   }
   if (metodo === 'nativa' && opts.dominiosAutorizados.length === 0) {
     return 'Para usarlo sin marco, autoriza antes el dominio de tu web.';
@@ -547,7 +547,7 @@ export function generarCodigo(e: EntradaIntegracion, metodo: MetodoIntegracion, 
       if (react) {
         return {
           lenguaje: 'jsx',
-          codigo: `// ${w.nombre} — botón de Centra. Pégalo donde quieras que aparezca.
+          codigo: `// ${w.nombre} — botón de Centra. Pegalo donde quieras que aparezca.
 export function ${nombreComponente(w)}Boton() {
   return (
     <a href=${jsString(url)}${nueva ? ` target="_blank" rel="noopener"` : ''} style={${objetoEstiloReact(e, 'boton')}}>

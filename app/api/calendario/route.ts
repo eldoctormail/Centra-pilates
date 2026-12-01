@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
 
   // Centra Core retirado (14-sep-2026): el calendario del panel no es de la
   // instructora; su agenda la sirve `/api/portal/instructora/agenda`.
-  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const { searchParams } = new URL(req.url);
   const desde = searchParams.get('desde');

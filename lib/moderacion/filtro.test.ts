@@ -4,7 +4,7 @@ import { normalizarParaFiltro, palabrasNoPermitidas, pasaElFiltro } from './filt
 import { VERSION_NORMAS, versionValida } from './normas.ts';
 
 test('para los insultos, el odio y lo sexual explícito', () => {
-  for (const t of ['eres una zorra', 'Gilipollas', 'menudo IMBÉCIL', 'maricón', 'vamos a follar', 'you bitch']) {
+  for (const t of ['sos una zorra', 'Gilipollas', 'menudo IMBÉCIL', 'maricón', 'vamos a follar', 'you bitch']) {
     assert.equal(pasaElFiltro(t), false, t);
   }
 });

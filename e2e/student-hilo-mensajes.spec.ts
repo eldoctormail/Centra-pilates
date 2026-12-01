@@ -83,7 +83,7 @@ test.describe('Student PWA · hilo de mensajes', () => {
   test('el compositor queda ABAJO aunque la conversación esté vacía', async ({ page }) => {
     await montar(page, { vacia: true });
     await page.goto(`/portal/${SLUG}/mensajes/${CONV}`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toBeVisible({ timeout: 30_000 });
     const hueco = await huecoBajoElCompositor(page);
     expect(hueco, 'el compositor flota a media altura y deja crema muerta debajo').not.toBeNull();
     expect(hueco!, `quedan ${hueco}px muertos bajo el compositor`).toBeLessThanOrEqual(8);
@@ -92,7 +92,7 @@ test.describe('Student PWA · hilo de mensajes', () => {
   test('y también con una conversación corta', async ({ page }) => {
     await montar(page);
     await page.goto(`/portal/${SLUG}/mensajes/${CONV}`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toBeVisible({ timeout: 30_000 });
     const hueco = await huecoBajoElCompositor(page);
     expect(hueco!, `quedan ${hueco}px muertos bajo el compositor`).toBeLessThanOrEqual(8);
   });
@@ -121,10 +121,10 @@ test.describe('Student PWA · hilo que ya no admite mensajes', () => {
     await page.goto(`/portal/${SLUG}/mensajes/${CONV}`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('Sí, quedan dos. ¿Te la reservo?')).toBeVisible({ timeout: 30_000 });
 
-    await page.getByPlaceholder('Escribe un mensaje…').fill('¿Y el jueves?');
+    await page.getByPlaceholder('Escribí un mensaje…').fill('¿Y el jueves?');
     await page.getByRole('button', { name: 'Enviar' }).click();
     await expect(page.getByText('Esta conversación ya no admite mensajes.')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveValue('¿Y el jueves?');
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveValue('¿Y el jueves?');
     await expect(page.getByTestId('mensaje').filter({ hasText: '¿Y el jueves?' })).toHaveCount(0);
     expect(intentos).toBe(1);
   });
@@ -148,7 +148,7 @@ test.describe('Student PWA · normas de la comunidad y filtro', () => {
     await page.route((u) => u.pathname === `/api/public/mensajeria/conversaciones/${CONV}/mensajes`, (r) => {
       if (r.request().method() !== 'POST') return r.fallback();
       cuenta.envios++;
-      if (o.filtro) return r.fulfill(json({ error: 'Tu mensaje tiene palabras que no se permiten en la comunidad. Cámbialo y vuelve a enviarlo.', codigo: 'FILTRO' }, 422));
+      if (o.filtro) return r.fulfill(json({ error: 'Tu mensaje tiene palabras que no se permiten en la comunidad. Cambialo y volvé a enviarlo.', codigo: 'FILTRO' }, 422));
       if (!aceptadas) return r.fulfill(json({ error: 'Antes de escribir, acepta las normas de la comunidad.', codigo: 'NORMAS_PENDIENTES', version: '2026-10-05' }, 409));
       const { cuerpo } = r.request().postDataJSON() as { cuerpo: string };
       return r.fulfill(json({ mensaje: { id: 'm-nuevo', conversacion_id: CONV, studio_id: STUDIO_ID, remitente_auth_user_id: YO, cuerpo, creado_en: new Date().toISOString() } }));
@@ -160,7 +160,7 @@ test.describe('Student PWA · normas de la comunidad y filtro', () => {
     const cuenta = await montarNormas(page);
     await page.goto(`/portal/${SLUG}/mensajes/${CONV}`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('Sí, quedan dos. ¿Te la reservo?')).toBeVisible({ timeout: 30_000 });
-    await page.getByPlaceholder('Escribe un mensaje…').fill('Perfecto, gracias');
+    await page.getByPlaceholder('Escribí un mensaje…').fill('Perfecto, gracias');
     await page.getByRole('button', { name: 'Enviar' }).click();
 
     const hoja = page.getByTestId('hoja-normas');
@@ -175,13 +175,13 @@ test.describe('Student PWA · normas de la comunidad y filtro', () => {
     const cuenta = await montarNormas(page);
     await page.goto(`/portal/${SLUG}/mensajes/${CONV}`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('Sí, quedan dos. ¿Te la reservo?')).toBeVisible({ timeout: 30_000 });
-    await page.getByPlaceholder('Escribe un mensaje…').fill('Perfecto, gracias');
+    await page.getByPlaceholder('Escribí un mensaje…').fill('Perfecto, gracias');
     await page.getByRole('button', { name: 'Enviar' }).click();
     const hoja = page.getByTestId('hoja-normas');
     await expect(hoja).toBeInViewport({ timeout: 15_000 });
     await hoja.getByRole('button', { name: 'Ahora no' }).click();
     await expect(hoja).not.toBeInViewport();
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveValue('Perfecto, gracias');
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveValue('Perfecto, gracias');
     await expect(page.getByTestId('mensaje').filter({ hasText: 'Perfecto, gracias' })).toHaveCount(0);
     expect(cuenta).toEqual({ envios: 1, aceptar: 0 });
   });
@@ -190,10 +190,10 @@ test.describe('Student PWA · normas de la comunidad y filtro', () => {
     const cuenta = await montarNormas(page, { filtro: true });
     await page.goto(`/portal/${SLUG}/mensajes/${CONV}`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('Sí, quedan dos. ¿Te la reservo?')).toBeVisible({ timeout: 30_000 });
-    await page.getByPlaceholder('Escribe un mensaje…').fill('algo feo');
+    await page.getByPlaceholder('Escribí un mensaje…').fill('algo feo');
     await page.getByRole('button', { name: 'Enviar' }).click();
     await expect(page.getByText(/palabras que no se permiten/)).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveValue('algo feo');
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveValue('algo feo');
     expect(cuenta.envios).toBe(1);
   });
 });
@@ -375,7 +375,7 @@ test.describe('Student PWA · denunciar y bloquear', () => {
       const ruta = new URL(r.request().url()).pathname.split('/').pop()!;
       const cuerpo = r.request().postDataJSON() as Record<string, unknown>;
       llamadas.push({ ruta, cuerpo });
-      if (o.falla) return r.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'No se ha podido enviar la denuncia. Inténtalo otra vez.' }) });
+      if (o.falla) return r.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'No se ha podido enviar la denuncia. Intentalo otra vez.' }) });
       const respuesta = ruta === 'bloquear'
         ? { ok: true, estado: cuerpo.bloquear ? 'BLOQUEADA_POR_MI' : 'ABIERTA' }
         : { ok: true, mensaje: 'Gracias. Lo revisaremos.' };
@@ -415,8 +415,8 @@ test.describe('Student PWA · denunciar y bloquear', () => {
     await page.getByRole('button', { name: 'Opciones del mensaje' }).click({ timeout: 30_000 });
     await page.getByRole('button', { name: 'Bloquear a Laura M.' }).click();
     await page.getByRole('button', { name: 'Bloquear', exact: true }).click();
-    await expect(page.getByText('Has bloqueado esta conversación.')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveCount(0);
+    await expect(page.getByText('Bloqueaste esta conversación.')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveCount(0);
     expect(llamadas).toEqual([{ ruta: 'bloquear', cuerpo: { studioId: STUDIO_ID, bloquear: true } }]);
   });
 
@@ -428,7 +428,7 @@ test.describe('Student PWA · denunciar y bloquear', () => {
     );
     await page.goto(`/portal/${SLUG}/mensajes/${CONV}`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByTestId('hilo-sin-compositor')).toHaveText('Esta conversación ya no admite mensajes.', { timeout: 30_000 });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveCount(0);
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveCount(0);
     // Sin decir quién bloqueó: no hay «Desbloquear».
     await expect(page.getByRole('button', { name: 'Desbloquear' })).toHaveCount(0);
   });

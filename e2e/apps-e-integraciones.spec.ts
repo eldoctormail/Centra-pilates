@@ -62,7 +62,7 @@ test.describe('Apps e integraciones', () => {
     await expect(page.getByTestId('integraciones-de-terceros')).toBeVisible({ timeout: 60_000 });
   });
 
-  test('al pasar el ratón se abre sola la tarjeta, con sus grupos, y se cierra al salir', async ({ page }) => {
+  test('al pasar el mouse se abre sola la tarjeta, con sus grupos, y se cierra al salir', async ({ page }) => {
     await abrir(page, 'dashboard');
     await expect(menuApps(page)).toBeVisible({ timeout: 60_000 });
     await menuApps(page).hover();

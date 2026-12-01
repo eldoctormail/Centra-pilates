@@ -64,10 +64,10 @@ export function planificarCambioConDiferencia(e: {
     return { ok: false, status: 404, codigo: 'CUOTA_NO_ENCONTRADA', error: 'No se encuentra la cuota de este cliente.' };
   }
   if (cuota.estado !== 'ACTIVA') {
-    return { ok: false, status: 409, codigo: 'CUOTA_NO_ACTIVA', error: 'Esa cuota ya no está activa (puede que el cambio ya se haya hecho). Recarga la ficha.' };
+    return { ok: false, status: 409, codigo: 'CUOTA_NO_ACTIVA', error: 'Esa cuota ya no está activa (puede que el cambio ya se haya hecho). Recargá la ficha.' };
   }
   if (cuota.stripeSubscriptionId) {
-    return { ok: false, status: 409, codigo: 'CUOTA_EN_STRIPE', error: 'Esta cuota la gestiona Stripe: cámbiala desde su suscripción.' };
+    return { ok: false, status: 409, codigo: 'CUOTA_EN_STRIPE', error: 'Esta cuota la gestiona Stripe: cambiala desde su suscripción.' };
   }
   if (!planActual || planActual.tipo !== 'MENSUAL') {
     return { ok: false, status: 409, codigo: 'NO_ES_CUOTA', error: 'Solo se cobra la diferencia al cambiar de una cuota mensual a otra.' };
@@ -81,7 +81,7 @@ export function planificarCambioConDiferencia(e: {
   if (e.recibosSinCobrar) {
     return {
       ok: false, status: 409, codigo: 'RECIBOS_SIN_COBRAR',
-      error: 'Esta cuota tiene un recibo sin cobrar. Cóbralo o anúlalo antes de cambiarla cobrando la diferencia.',
+      error: 'Esta cuota tiene un recibo sin cobrar. Cobralo o anulalo antes de cambiarla cobrando la diferencia.',
     };
   }
   const diferencia = diferenciaCambioPlan({
@@ -98,7 +98,7 @@ export function planificarCambioConDiferencia(e: {
   if (aCentimos(e.importeConfirmado) !== aCentimos(diferencia.importe)) {
     return {
       ok: false, status: 409, codigo: 'IMPORTE_CAMBIADO', importe: diferencia.importe,
-      error: 'El importe ha cambiado desde que lo viste. Revísalo y vuelve a confirmar.',
+      error: 'El importe ha cambiado desde que lo viste. Revisalo y volvé a confirmar.',
     };
   }
   return {

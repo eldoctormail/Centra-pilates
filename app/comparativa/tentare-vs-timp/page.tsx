@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 // https://timp.pro/app-de-reservas/ (sin mención de aforo por sala ni de
 // reglas de reserva por tipo de clase).
 const ROWS: ComparativaRow[] = [
-  { feature: 'Precio público en la web', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasas de ahí, 29 €/mes con IVA'], them: ['yes', 'Desde 50 €/mes (1 profesional); no consta si incluye IVA'] },
+  { feature: 'Precio público en la web', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA'], them: ['yes', 'Desde 50 €/mes (1 profesional); no consta si incluye IVA'] },
   { feature: 'Compromiso mínimo', tentare: ['yes', 'Sí, mes a mes'], them: ['partial', '«La contratación mínima en la mayoría de planes es de 3 meses»'] },
   { feature: 'Comisión por captar clientas', tentare: ['yes', 'Sin marketplace ni comisión'], them: ['partial', 'Con TIMPY, «comisión por la gestión del cobro»; el porcentaje no es público'] },
   { feature: 'App con la marca del estudio', tentare: ['yes', 'Con tu nombre, tu icono, tu logo y tus colores, en todos los planes; se instala desde el navegador'], them: ['yes', 'Progressive Web App con tu logo, nombre y colores'] },
@@ -50,7 +50,7 @@ const ROWS: ComparativaRow[] = [
 const FAQ = [
   {
     q: '¿Cuánto cuesta TIMP?',
-    a: 'Según su web, por centro y al mes: Starter 50 € (1 profesional), Basic 85 € (3), Pro 130 € (10) y Premium 170 € (15), con descuento en planes semestrales y anuales; la web no aclara si incluye IVA. Centra: Founding Studio gratis (hasta 150 reservas al mes; si pasas de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido.',
+    a: 'Según su web, por centro y al mes: Starter 50 € (1 profesional), Basic 85 € (3), Pro 130 € (10) y Premium 170 € (15), con descuento en planes semestrales y anuales; la web no aclara si incluye IVA. Centra: Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido.',
   },
   {
     q: '¿TIMP tiene permanencia?',
@@ -58,7 +58,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo pasar mis datos de TIMP a Centra?',
-    a: 'Sí. El importador de Centra lee los archivos CSV o Excel que exportas de Timp o de cualquier otro programa: te enseña un acta con lo importado y puedes deshacerlo con un botón.',
+    a: 'Sí. El importador de Centra lee los archivos CSV o Excel que exportás de Timp o de cualquier otro programa: te enseña un acta con lo importado y podés deshacerlo con un botón.',
   },
 ];
 
@@ -70,7 +70,7 @@ const RESUMEN: ResumenCompetidor = {
   precio: 'Por centro y por profesionales: de 50 €/mes (1) a 170 €/mes (15)',
   permanencia: 'Mínimo de 3 meses en la mayoría de planes',
   destacado: { etiqueta: 'Instructoras', suyo: 'El precio sube con cada profesional del centro', nuestro: 'El precio no cuenta instructoras' },
-  respuesta: <>TIMP sirve para muchos negocios de citas y clases, y su precio depende de cuántos profesionales trabajan en tu centro, con un mínimo de 3 meses en la mayoría de planes. Un estudio de Pilates con cuatro instructoras ya entra en su plan de 130 €/mes. Si quieres un precio que no cuente instructoras y sin compromiso, la alternativa es Centra: gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.</>,
+  respuesta: <>TIMP sirve para muchos negocios de citas y clases, y su precio depende de cuántos profesionales trabajan en tu centro, con un mínimo de 3 meses en la mayoría de planes. Un estudio de Pilates con cuatro instructoras ya entra en su plan de 130 €/mes. Si querés un precio que no cuente instructoras y sin compromiso, la alternativa es Centra: gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.</>,
 };
 
 const ANALISIS: SeccionAnalisis[] = [
@@ -79,7 +79,7 @@ const ANALISIS: SeccionAnalisis[] = [
     cuerpo: (
       <>
         <p>TIMP cotiza por centro y al mes, según los profesionales: Starter 50 € (1), Basic 85 € (3), Pro 130 € (10) y Premium 170 € (15), con pago mensual y algo menos en planes semestrales y anuales. Su web no aclara si el precio incluye IVA, y la contratación mínima en la mayoría de planes es de 3 meses.</p>
-        <p>En un estudio de Pilates el equipo crece pronto: con cuatro instructoras ya no vale el plan Basic y pasas a Pro, 130 € al mes. En Centra el precio no depende de cuántas instructoras tengas: Founding Studio gratis hasta 150 reservas al mes y 29 €/mes si pasas de ahí, IVA incluido y sin permanencia. <Link href="/precios">Ver los planes</Link>.</p>
+        <p>En un estudio de Pilates el equipo crece pronto: con cuatro instructoras ya no vale el plan Basic y pasás a Pro, 130 € al mes. En Centra el precio no depende de cuántas instructoras tengas: Founding Studio gratis hasta 150 reservas al mes y 29 €/mes si pasás de ahí, IVA incluido y sin permanencia. <Link href="/precios">Ver los planes</Link>.</p>
       </>
     ),
   },
@@ -95,7 +95,7 @@ const ANALISIS: SeccionAnalisis[] = [
   {
     titulo: 'Cómo cambiarte de TIMP a Centra',
     cuerpo: (
-      <p>El importador de Centra lee los archivos CSV o Excel que exportas de TIMP: clientas, bonos, clases y reservas, con un acta para revisarlo y un botón para deshacerlo. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.{FUNCIONES_DE_ESPANA && <> Y si aún estás comparando, tenemos una guía con <Link href="/recursos/alternativas-a-timp">las alternativas a TIMP</Link>.</>}</p>
+      <p>El importador de Centra lee los archivos CSV o Excel que exportás de TIMP: clientas, bonos, clases y reservas, con un acta para revisarlo y un botón para deshacerlo. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.{FUNCIONES_DE_ESPANA && <> Y si aún estás comparando, tenemos una guía con <Link href="/recursos/alternativas-a-timp">las alternativas a TIMP</Link>.</>}</p>
     ),
   },
 ];
@@ -110,7 +110,7 @@ export default function TentareVsTimpPage() {
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}
-      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: precio de entrada más bajo, sin compromiso mínimo ni comisión por captar clientas, y un producto hecho para Pilates. Empieza gratis, sin tarjeta.</>}
+      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: precio de entrada más bajo, sin compromiso mínimo ni comisión por captar clientas, y un producto hecho para Pilates. Empezá gratis, sin tarjeta.</>}
       footnote="Basado en la información pública de TIMP (timp.pro) revisada el 7 de octubre de 2026. «No consta» significa que su web pública no lo indica, no que no exista. Las funciones y precios cambian con el tiempo; verifica siempre con la fuente actual. TIMP es marca de su respectivo propietario; esta comparación es orientativa y sin ánimo de menoscabo."
       faq={FAQ}
     />

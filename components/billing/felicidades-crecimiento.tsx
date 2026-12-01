@@ -116,7 +116,7 @@ export function FelicidadesCrecimiento() {
             <p className="text-[15px] font-bold text-foreground tabular-nums">{cuota}<span className="text-[12.5px] font-medium text-muted-foreground">/mes</span></p>
           </div>
           <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground text-pretty">
-            Sin límite de clientes ni de reservas. {alPagarFounding()} Tienes hasta el {fechaLarga(cierraEl)} para dar el paso; mientras tanto, nada cambia.
+            Sin límite de clientes ni de reservas. {alPagarFounding()} Tenés hasta el {fechaLarga(cierraEl)} para dar el paso; mientras tanto, nada cambia.
           </p>
         </div>
 

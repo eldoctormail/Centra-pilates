@@ -61,7 +61,7 @@ export function MarcarDisponibilidadDialog({
         if (!res.ok) { setError(data?.error ?? 'No se ha podido leer su disponibilidad.'); setActivas(new Set()); return; }
         setActivas(new Set(data?.celdas ?? []));
       } catch {
-        if (vivo) setError('No se ha podido leer su disponibilidad. Revisa tu conexión.');
+        if (vivo) setError('No se ha podido leer su disponibilidad. Revisá tu conexión.');
       } finally {
         if (vivo) setCargando(false);
       }
@@ -104,10 +104,10 @@ export function MarcarDisponibilidadDialog({
       const data = (await res.json().catch(() => null)) as { guardadas?: number; error?: string } | null;
       // Se comprueba la respuesta: un «guardado» que no guardó dejaría el
       // ranking igual de vacío y a la propietaria creyendo que ya está.
-      if (!res.ok) { setError(data?.error ?? 'No se ha podido guardar. Vuelve a intentarlo.'); return; }
+      if (!res.ok) { setError(data?.error ?? 'No se ha podido guardar. Volvé a intentarlo.'); return; }
       onGuardado(nombre, data?.guardadas ?? activas.size);
     } catch {
-      setError('No se ha podido guardar. Revisa tu conexión e inténtalo de nuevo.');
+      setError('No se ha podido guardar. Revisá tu conexión e intentalo de nuevo.');
     } finally {
       setGuardando(false);
     }
@@ -147,7 +147,7 @@ export function MarcarDisponibilidadDialog({
               <span className="font-semibold">Rellenar con sus clases</span>
               <span className="block text-[11.5px] text-muted-foreground">
                 Marca {faltanDeSusClases} {faltanDeSusClases === 1 ? 'franja' : 'franjas'} en las que ya da clase: suele estar en el estudio.
-                Nunca se la propone para una clase que coincide con otra suya. Revísalo antes de guardar.
+                Nunca se la propone para una clase que coincide con otra suya. Revisalo antes de guardar.
               </span>
             </span>
           </button>

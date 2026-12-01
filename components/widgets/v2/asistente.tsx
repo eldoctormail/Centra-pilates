@@ -46,13 +46,13 @@ export const PASOS_V2: readonly PasoV2[] = ['que', 'donde', 'como', 'ponlo'];
 function nombres(plataforma: PlataformaWeb | null): Record<PasoV2, { corto: string; titulo: string; sub: string }> {
   const sinWeb = plataforma === 'sinweb';
   return {
-    que: { corto: 'Qué pones', titulo: 'Elige qué pones en tu web', sub: 'Una pieza de tu estudio dentro de tu web y qué enseña. En la vista previa la ves tal como la verá tu cliente.' },
-    donde: { corto: 'Dónde va', titulo: 'Elige dónde va', sub: 'Dentro de una página, como un botón o como un enlace. Te decimos qué funciona mejor en la tuya.' },
+    que: { corto: 'Qué ponés', titulo: 'Elegí qué ponés en tu web', sub: 'Una pieza de tu estudio dentro de tu web y qué enseña. En la vista previa la ves tal como la verá tu cliente.' },
+    donde: { corto: 'Dónde va', titulo: 'Elegí dónde va', sub: 'Dentro de una página, como un botón o como un enlace. Te decimos qué funciona mejor en la tuya.' },
     // «a la derecha» no era verdad en el móvil, donde la vista previa va encima.
-    como: { corto: 'Cómo se ve', titulo: 'Cómo se ve', sub: 'Míralo en la vista previa, tal como lo verá tu cliente. El estilo es el mismo para todos tus widgets.' },
+    como: { corto: 'Cómo se ve', titulo: 'Cómo se ve', sub: 'Miralo en la vista previa, tal como lo verá tu cliente. El estilo es el mismo para todos tus widgets.' },
     ponlo: sinWeb
-      ? { corto: 'Compártelo', titulo: 'Compártelo', sub: 'Copia el enlace y ponlo donde quieras: Instagram, WhatsApp o tu newsletter.' }
-      : { corto: 'Ponlo en tu web', titulo: 'Ponlo en tu web', sub: 'Copia el código y pégalo en tu web, o mándaselo a quien te la lleva.' },
+      ? { corto: 'Compártelo', titulo: 'Compártelo', sub: 'Copiá el enlace y ponelo donde quieras: Instagram, WhatsApp o tu newsletter.' }
+      : { corto: 'Ponelo en tu web', titulo: 'Ponelo en tu web', sub: 'Copiá el código y pegalo en tu web, o mandáselo a quien te la lleva.' },
   };
 }
 
@@ -161,7 +161,7 @@ export function AsistenteWidgets({ s, paso, onPaso, onSalir, verDominios, onDomi
       onDispositivo={setDispositivo}
       noSigueElEstilo={s.noSigueElEstilo}
       alSeguirElEstilo={!s.paginaCompleta && s.noSigueElEstilo ? () => s.cambiar({ identidad: 'estudio' }) : null}
-      nota={s.letraDeSuWeb ? 'Sin marco, tu widget toma la letra de tu web: aquí, la del dibujo.' : null}
+      nota={s.letraDeSuWeb ? 'Sin marco, tu widget toma la letra de tu web: acá, la del dibujo.' : null}
     />
   );
 
@@ -208,7 +208,7 @@ export function AsistenteWidgets({ s, paso, onPaso, onSalir, verDominios, onDomi
             {plataforma ? (
               <DondeLoQuieres w={w} c={configEfectiva} metodo={metodo} plataforma={plataforma} receta={s.receta} cambiar={s.cambiar} onMetodo={s.elegirMetodo} conPie />
             ) : (
-              <p className="text-[12.5px] text-muted-foreground">Cuando nos digas con qué está hecha tu web, aquí verás cómo ponerlo: dentro de una página, como un botón o como un enlace, con la forma que mejor funciona en la tuya.</p>
+              <p className="text-[12.5px] text-muted-foreground">Cuando nos digas con qué está hecha tu web, acá verás cómo ponerlo: dentro de una página, como un botón o como un enlace, con la forma que mejor funciona en la tuya.</p>
             )}
           </div>
 
@@ -299,7 +299,7 @@ export function AsistenteWidgets({ s, paso, onPaso, onSalir, verDominios, onDomi
                   onClick={() => onPaso(siguiente)}
                   label={<>Siguiente: {n[siguiente].corto.toLowerCase()}<ArrowRight size={15} aria-hidden /></>}
                 />
-                {bloqueado && <p className="text-[12px] text-muted-foreground">Primero, dinos con qué está hecha tu web.</p>}
+                {bloqueado && <p className="text-[12px] text-muted-foreground">Primero, decinos con qué está hecha tu web.</p>}
               </div>
             ) : (
               <BotonVivo grande onClick={onSalir} label={<><Check size={15} aria-hidden />Terminar</>} />

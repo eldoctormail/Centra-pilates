@@ -105,7 +105,7 @@ test.describe('Plantillas de email: vista previa y envío de prueba', () => {
   test('si el envío de prueba falla, se dice el motivo real', async ({ page }) => {
     await montar(page);
     await page.route('**/api/plantillas-email/prueba', route =>
-      json(route, { error: 'Resend no configurado. Añade RESEND_API_KEY en .env.local' }, 503));
+      json(route, { error: 'Resend no configurado. Agregá RESEND_API_KEY en .env.local' }, 503));
 
     await abrirImpago(page);
     await page.getByRole('button', { name: 'Enviarme una prueba' }).click();

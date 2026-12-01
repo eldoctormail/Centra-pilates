@@ -93,7 +93,7 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
     .select('importe, concepto, estado, studio_id, socio_id, cobro_off_session_clave, cobro_mostrador_pi, cobro_mostrador_checkout_session_id, importe_devuelto, reembolso_stripe_id, reembolso_solicitado_en, suscripcion_id, es_renovacion')
     .eq('id', reciboId)
     .maybeSingle();
-  if (error) return NextResponse.json({ error: 'No hemos podido leer el recibo. Inténtalo en un momento.' }, { status: 503 });
+  if (error) return NextResponse.json({ error: 'No hemos podido leer el recibo. Intentalo en un momento.' }, { status: 503 });
   if (!recibo) return NextResponse.json({ error: 'Recibo no encontrado' }, { status: 404 });
   if (recibo.studio_id !== studioId) return NextResponse.json({ error: 'Ese recibo no pertenece a este estudio' }, { status: 403 });
   if (!esReciboCobrable(recibo as Parameters<typeof esReciboCobrable>[0])) {
@@ -108,7 +108,7 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
   if (recibo.es_renovacion === true && recibo.suscripcion_id) {
     const { data: cuota, error: errCuota } = await admin.from('suscripciones')
       .select('estado').eq('id', recibo.suscripcion_id).eq('studio_id', studioId).maybeSingle();
-    if (errCuota) return NextResponse.json({ error: 'No hemos podido comprobar tu plan. Inténtalo en un momento.' }, { status: 503 });
+    if (errCuota) return NextResponse.json({ error: 'No hemos podido comprobar tu plan. Intentalo en un momento.' }, { status: 503 });
     if (!pagoOnlineDeRenovacionPermitido({ es_renovacion: true }, (cuota?.estado as string | null) ?? null)) {
       return NextResponse.json({ error: MENSAJE_CUOTA_EN_PAUSA, codigo: CODIGO_CUOTA_EN_PAUSA }, { status: 409 });
     }
@@ -160,7 +160,7 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
     Sentry.captureMessage('[mercadopago/checkout] no se pudo crear la preferencia', {
       level: 'error', tags: { area: 'cobros', pasarela: 'mercadopago' }, extra: { studioId, reciboId, status: pref.status, error: pref.error },
     });
-    return NextResponse.json({ error: 'No hemos podido iniciar el pago. No se te ha cobrado nada: inténtalo en un momento.' }, { status: 502 });
+    return NextResponse.json({ error: 'No hemos podido iniciar el pago. No se te ha cobrado nada: intentalo en un momento.' }, { status: 502 });
   }
 
   const url = config.accessToken.startsWith('TEST-') && pref.datos.sandbox_init_point ? pref.datos.sandbox_init_point : pref.datos.init_point;
@@ -236,7 +236,7 @@ async function checkoutPlan(
   });
   if (errAlta) {
     if (cupoReservado) await devolverPlaza(admin, compraId, p.planId, p.studioId);
-    return NextResponse.json({ error: 'No hemos podido iniciar el pago. No se te ha cobrado nada: inténtalo en un momento.' }, { status: 503 });
+    return NextResponse.json({ error: 'No hemos podido iniciar el pago. No se te ha cobrado nada: intentalo en un momento.' }, { status: 503 });
   }
 
   const { data: studio } = await admin.from('studios').select('slug, nombre').eq('id', p.studioId).maybeSingle();
@@ -270,7 +270,7 @@ async function checkoutPlan(
     });
     await admin.from('compras_mercadopago').update({ estado: 'fallida', actualizado_en: new Date().toISOString() }).eq('id', compraId).eq('estado', 'abierta');
     if (cupoReservado) await devolverPlaza(admin, compraId, p.planId, p.studioId);
-    return NextResponse.json({ error: 'No hemos podido iniciar el pago. No se te ha cobrado nada: inténtalo en un momento.' }, { status: 502 });
+    return NextResponse.json({ error: 'No hemos podido iniciar el pago. No se te ha cobrado nada: intentalo en un momento.' }, { status: 502 });
   }
 
   const url = accessToken.startsWith('TEST-') && pref.datos.sandbox_init_point ? pref.datos.sandbox_init_point : pref.datos.init_point;

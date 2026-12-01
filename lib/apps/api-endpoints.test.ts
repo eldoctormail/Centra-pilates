@@ -39,6 +39,6 @@ test('el dinero nunca se escribe desde fuera', () => {
   for (const e of endpointsDeLaApi().filter(x => x.metodo === 'POST')) assert.ok(!/pagos|facturas/.test(e.scope ?? ''), e.ruta);
 });
 
-test('toda ruta pertenece a un grupo conocido (una nueva sin grupo falla aquí)', () => {
+test('toda ruta pertenece a un grupo conocido (una nueva sin grupo falla acá)', () => {
   for (const e of endpointsDeLaApi()) assert.ok((ORDEN_GRUPOS as readonly string[]).includes(e.grupo), `${e.ruta}: grupo ${e.grupo}`);
 });

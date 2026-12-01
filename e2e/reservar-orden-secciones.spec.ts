@@ -245,11 +245,11 @@ test('se pueden ocultar desde el editor', async ({ page }) => {
 test('los textos propios del estudio sustituyen a los de fábrica', async ({ page }) => {
   await montar(page, null, {
     reservarComoFunciona: 'ASÍ FUNCIONA',
-    reservarAyuda: '¿Te ayudamos? Escríbenos:',
+    reservarAyuda: '¿Te ayudamos? Escribinos:',
   });
   await expect(page.locator('#horario')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('ASÍ FUNCIONA')).toBeVisible();
-  await expect(page.getByText('¿Te ayudamos? Escríbenos:')).toBeVisible();
+  await expect(page.getByText('¿Te ayudamos? Escribinos:')).toBeVisible();
 });
 
 test('⚠️ sin escribir nada se sigue viendo el texto de fábrica', async ({ page }) => {
@@ -267,7 +267,7 @@ test('⚠️ sin escribir nada se sigue viendo el texto de fábrica', async ({ p
 // /reservar (components/reservar/bloque-reservar-render.tsx) — no el del
 // portal, y no silenciosamente ausente.
 
-test('un bloque de texto añadido desde el editor se pinta en la página, con el lenguaje visual de /reservar', async ({ page }) => {
+test('un bloque de texto agregado desde el editor se pinta en la página, con el lenguaje visual de /reservar', async ({ page }) => {
   const base = resolveBloquesPantalla(null, 'reservar').publicado;
   const bloquesReservar = [
     ...base,

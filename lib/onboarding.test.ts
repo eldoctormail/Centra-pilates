@@ -19,13 +19,13 @@ test('legacy: estudio recién creado: los 7 pasos están pendientes', () => {
 test('legacy: son exactamente los 7 pasos, en ese orden', () => {
   const labels = calcularPasosOnboarding(VACIO).map(p => p.label);
   assert.deepEqual(labels, [
-    'Configura tu estudio',
-    'Añade tu primera instructora',
-    'Crea tu primer tipo de clase',
-    'Configura tus horarios',
-    'Añade tus primeras clientes',
-    'Activa los métodos de pago',
-    'Abre las reservas',
+    'Configurá tu estudio',
+    'Agregá tu primera instructora',
+    'Creá tu primer tipo de clase',
+    'Configurá tus horarios',
+    'Agregá tus primeras clientes',
+    'Activá los métodos de pago',
+    'Abrí las reservas',
   ]);
 });
 

@@ -118,7 +118,7 @@ test('si el servidor dice que el total no es ese, no lo da por registrado, dice 
 
   await expect(hoja(page).getByText('El total ha cambiado', { exact: true })).toBeVisible({ timeout: 15_000 });
   await expect(hoja(page).getByText(/El total de esta venta es 145,00 €/)).toBeVisible();
-  await expect(hoja(page).getByText(/cobra solo los 15,00 € que faltan/)).toBeVisible();
+  await expect(hoja(page).getByText(/cobrá solo los 15,00 € que faltan/)).toBeVisible();
   // Nunca «no se ha cobrado nada»: con el TPV del banco quizá sí.
   await expect(hoja(page).getByText(/ni cobrado nada/)).toHaveCount(0);
   await expect(page.getByText('Registrado', { exact: true })).toHaveCount(0);

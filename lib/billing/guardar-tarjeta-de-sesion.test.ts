@@ -16,7 +16,7 @@ test('la nueva, más reciente, se escribe y la vieja (solo de cobros) se suelta'
   assert.deepEqual(decidirGuardadoDeTarjeta({ ...base, nueva: NUEVA }), { tipo: 'ESCRIBIR', soltarSustituida: true });
 });
 
-test('añadir (sin tarjeta antes): se escribe y no se suelta nada', () => {
+test('agregar (sin tarjeta antes): se escribe y no se suelta nada', () => {
   assert.deepEqual(decidirGuardadoDeTarjeta({ ...base, anterior: null, pmAnterior: null, nueva: NUEVA }), { tipo: 'ESCRIBIR', soltarSustituida: false });
 });
 

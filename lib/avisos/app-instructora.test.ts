@@ -17,7 +17,7 @@ test('una instructora confirmada, sin otra sede que gestione, va directa a la ap
   assert.equal(destinoInstructoraEnPanel([INSTRUCTORA_AQUI, { id: 'sede-b', rol: null }], 'sede-a'), 'app');
 });
 
-test('si en otra sede gestiona, elige entre la app y cambiar de sede', () => {
+test('si en otra sede gestiona, elegí entre la app y cambiar de sede', () => {
   for (const rol of ['PROPIETARIO', 'MANAGER', 'RECEPCION']) {
     assert.equal(destinoInstructoraEnPanel([INSTRUCTORA_AQUI, { id: 'sede-b', rol }], 'sede-a'), 'elegir', rol);
   }

@@ -377,7 +377,7 @@ function ContenidoPaso({
         )}
         {enRuta && sinFoco && (
           <p className="mt-3 rounded-xl bg-muted/70 px-3 py-2 text-[12.5px] text-muted-foreground">
-            No encuentro el recuadro en esta pantalla. Pulsa «Llévame» y lo intento de nuevo.
+            No encuentro el recuadro en esta pantalla. Tocá «Llevame» y lo intento de nuevo.
           </p>
         )}
         {enRuta && !enSuHerramienta && !rect && !sinFoco && (
@@ -388,14 +388,14 @@ function ContenidoPaso({
           <div className="mt-3 rounded-xl bg-warning/10 px-3 py-2.5 text-[12.5px] text-foreground">
             Para este paso hace falta al menos un cliente.
             <button type="button" onClick={() => router.push('/clientas?nuevo=1')} className="mt-1.5 block font-semibold text-brand-medio underline underline-offset-2">
-              Añadir un cliente
+              Agregar un cliente
             </button>
           </div>
         )}
 
         {hacer && !repaso && (
           yaHecho ? (
-            <p className="mt-3 flex items-center gap-2 text-[13px] font-semibold text-success"><Check size={15} aria-hidden /> {lee ? 'Ya lo tienes hecho' : 'Hecho. Pasamos al siguiente…'}</p>
+            <p className="mt-3 flex items-center gap-2 text-[13px] font-semibold text-success"><Check size={15} aria-hidden /> {lee ? 'Ya lo tenés hecho' : 'Hecho. Pasamos al siguiente…'}</p>
           ) : (
             <p className="mt-3 flex items-center gap-2 text-[12.5px] text-muted-foreground"><Loader2 size={13} className="animate-spin motion-reduce:animate-none" aria-hidden /> Esperando a que lo hagas…</p>
           )
@@ -415,7 +415,7 @@ function ContenidoPaso({
           <div className="flex items-center gap-1.5">
             {(!enRuta || sinFoco) && destino && (
               <button type="button" onClick={ir} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-brand px-3 text-[13px] font-semibold text-brand-foreground hover:brightness-95">
-                Llévame <ArrowRight size={13} aria-hidden />
+                Llevame <ArrowRight size={13} aria-hidden />
               </button>
             )}
             {repaso && (

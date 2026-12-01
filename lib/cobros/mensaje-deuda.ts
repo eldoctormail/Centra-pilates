@@ -24,5 +24,5 @@ export function mensajeDeudaWhatsApp(p: {
       ? `${p.recibos[0].concepto} y ${p.recibos[1].concepto}`
       : `${p.recibos.length} recibos`;
   const saludo = pila ? `Hola ${pila}` : 'Hola';
-  return `${saludo}, te escribo de ${p.estudio}: tienes pendiente ${formatEuro(total)} (${que}). ¿Te viene bien pasarte por recepción para pagarlo?`;
+  return `${saludo}, te escribo de ${p.estudio}: tenés pendiente ${formatEuro(total)} (${que}). ¿Te viene bien pasarte por recepción para pagarlo?`;
 }

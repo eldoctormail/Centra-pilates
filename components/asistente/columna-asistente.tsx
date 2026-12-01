@@ -40,7 +40,7 @@ export function ColumnaAsistente() {
   const nombre = yo?.nombre?.trim().split(/\s+/)[0] ?? null;
   return (
     <aside
-      aria-label="Pregúntale a Centra"
+      aria-label="Preguntale a Centra"
       aria-hidden={!abierta}
       inert={!abierta}
       data-columna-asistente
@@ -109,7 +109,7 @@ export function PildoraAsistente() {
       style={{ opacity: abierta ? 0 : 1, pointerEvents: abierta ? 'none' : 'auto' }}
     >
       <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center"><TentiIcono ancho={28} /></span>
-      <span className="flex-1 truncate text-left">Pregúntale a Centra</span>
+      <span className="flex-1 truncate text-left">Preguntale a Centra</span>
       <span aria-hidden="true" className="h-5 w-px bg-black/10" />
       <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full text-[#303030] transition-colors group-hover:bg-[#f7f7f7]"><PanelRight size={18} strokeWidth={1.75} /></span>
     </button>

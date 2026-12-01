@@ -64,8 +64,8 @@ async function mockBackend(page: Page, { comoInstructora = false } = {}) {
 // con title="Buscar (⌘K)" que pinta el sidebar. Un selector por ese title
 // falla en silencio (timeout) en cualquier pantalla que solo tenga el topbar.
 async function abrirBuscador(page: Page) {
-  await page.getByRole('button', { name: /Qué quieres hacer o buscar/ }).click({ timeout: 30_000 });
-  const input = page.getByPlaceholder('¿Qué quieres hacer? O busca un cliente, clase o pago…');
+  await page.getByRole('button', { name: /Qué querés hacer o buscar/ }).click({ timeout: 30_000 });
+  const input = page.getByPlaceholder('¿Qué querés hacer? O busca un cliente, clase o pago…');
   await expect(input).toBeVisible();
   return input;
 }

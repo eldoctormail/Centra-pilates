@@ -64,6 +64,6 @@ export async function POST(req: NextRequest) {
   const { error } = await admin.from('red_favoritos').insert({
     studio_id: sesion.studioId, perfil_id: perfilId, creado_por: sesion.userId,
   });
-  if (error) return errorInterno('network:favoritos:POST:anadir', error, 'No se ha podido añadir a favoritas.');
+  if (error) return errorInterno('network:favoritos:POST:anadir', error, 'No se ha podido agregar a favoritas.');
   return NextResponse.json({ ok: true, favorito: true });
 }

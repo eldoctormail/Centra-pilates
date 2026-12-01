@@ -29,7 +29,7 @@ const articulo: Articulo = {
   respuesta:
     'Una plaza de reformer cuesta más que una de mat porque la instructora y el local se reparten entre seis máquinas en lugar de entre doce colchonetas. Con los costos de nuestro ejemplo de CABA, la plaza de reformer cuesta $8.711 al 60 % de ocupación y la de mat, $4.163. Un reformer usado en 30 clases por semana, con $17.210 netos por sesión, factura $1.342.380 al mes al 60 %.',
   entradilla:
-    'En Argentina casi ningún estudio publica un precio distinto para el reformer y para el mat: el mismo pack sirve para los dos. Puede estar bien, pero conviene saber cuánto te cuesta cada plaza antes de decidirlo. Aquí está la cuenta en pesos, lo que factura una máquina y lo que publican hoy tres estudios.',
+    'En Argentina casi ningún estudio publica un precio distinto para el reformer y para el mat: el mismo pack sirve para los dos. Puede estar bien, pero conviene saber cuánto te cuesta cada plaza antes de decidirlo. Acá está la cuenta en pesos, lo que factura una máquina y lo que publican hoy tres estudios.',
   secciones: [
     {
       id: 'por-que-cuestan-distinto',
@@ -38,7 +38,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En mat, sumar una alumna cuesta casi nada: una colchoneta de caucho NBR de 10 mm se vendía en noviembre de 2026 a **$33.620** en Mercado Libre. En reformer, el aforo queda fijado el día que compras las máquinas, y un reformer nacional cuesta entre **$1.700.000 y $3.100.000** en la tienda de iProfe. La instructora y el alquiler cuestan lo mismo con seis alumnas que con doce, así que cada plaza de reformer carga con una parte más grande de esos costos.',
+            'En mat, sumar una alumna cuesta casi nada: una colchoneta de caucho NBR de 10 mm se vendía en noviembre de 2026 a **$33.620** en Mercado Libre. En reformer, el aforo queda fijado el día que comprás las máquinas, y un reformer nacional cuesta entre **$1.700.000 y $3.100.000** en la tienda de iProfe. La instructora y el alquiler cuestan lo mismo con seis alumnas que con doce, así que cada plaza de reformer carga con una parte más grande de esos costos.',
         },
         {
           t: 'lista',
@@ -71,7 +71,7 @@ const articulo: Articulo = {
             ['Costo por plaza, al 60 % de ocupación', '$8.711', '$4.163'],
           ],
           nota:
-            'Ejemplo: $2.516.657 de gastos fijos al mes (alquiler medio de un comercio en CABA según Finaer, $1.146.657, más $1.190.000 de otros gastos y $180.000 de reserva para renovar seis reformers, que en mat no va) y 130 clases al mes. La instructora a $12.000 por clase es un supuesto. Cámbialos por los tuyos.',
+            'Ejemplo: $2.516.657 de gastos fijos al mes (alquiler medio de un comercio en CABA según Finaer, $1.146.657, más $1.190.000 de otros gastos y $180.000 de reserva para renovar seis reformers, que en mat no va) y 130 clases al mes. La instructora a $12.000 por clase es un supuesto. Cambialos por los tuyos.',
         },
         {
           t: 'p',
@@ -100,7 +100,7 @@ const articulo: Articulo = {
             ['80 %', '104', '$1.789.840'],
           ],
           nota:
-            'Cálculo: 30 clases × 52/12 semanas × ocupación × $17.210 ($18.000 por clase del pack de 8 de Aditi Pilates, 24-nov-2026, menos el 4,39 % de Mercado Pago a 10 días, 27-nov-2026). Sesiones redondeadas. Sin descontar impuestos: si eres responsable inscripta, réstale además el IVA.',
+            'Cálculo: 30 clases × 52/12 semanas × ocupación × $17.210 ($18.000 por clase del pack de 8 de Aditi Pilates, 24-nov-2026, menos el 4,39 % de Mercado Pago a 10 días, 27-nov-2026). Sesiones redondeadas. Sin descontar impuestos: si sos responsable inscripta, restale además el IVA.',
         },
         {
           t: 'p',
@@ -132,7 +132,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Fíjate en el rango: el mismo pack de 8 va de $82.500 a $175.200 según el barrio y el tipo de estudio. Por eso la media no sirve: compárate con los estudios de tu zona. Y si cobras lo mismo por las dos clases, haz la cuenta de arriba: con el mismo precio, una clase de mat llena deja el doble que una de reformer llena (12 plazas contra 6), con un costo de dar la clase parecido.',
+            'Fijate en el rango: el mismo pack de 8 va de $82.500 a $175.200 según el barrio y el tipo de estudio. Por eso la media no sirve: comparate con los estudios de tu zona. Y si cobrás lo mismo por las dos clases, hacé la cuenta de arriba: con el mismo precio, una clase de mat llena deja el doble que una de reformer llena (12 plazas contra 6), con un costo de dar la clase parecido.',
         },
         {
           t: 'p',
@@ -150,7 +150,7 @@ const articulo: Articulo = {
           items: [
             { titulo: 'Un pack para todo', texto: 'Lo más común en Argentina: el mismo pack sirve para reformer y mat. Es simple de explicar, pero el precio tiene que cubrir el costo de la plaza más cara, la de reformer.' },
             { titulo: 'Packs y abonos por formato', texto: 'Un pack de reformer y otro de mat, cada uno con su precio. Te deja ofrecer un mat más barato para quien empieza y sostener el precio del reformer.' },
-            { titulo: 'Un pack con créditos', texto: 'Un solo producto en el que la clase de reformer descuenta más créditos que la de mat. Mantienes la diferencia sin multiplicar packs, pero hay que explicarlo bien en recepción.' },
+            { titulo: 'Un pack con créditos', texto: 'Un solo producto en el que la clase de reformer descuenta más créditos que la de mat. Mantenés la diferencia sin multiplicar packs, pero hay que explicarlo bien en recepción.' },
             { titulo: 'La escalera dentro de cada formato', texto: 'Clase de prueba, pack de 4, de 8 y de 12, cada escalón más barato por clase que el anterior. Cómo armarla, en [los bonos de pilates](/recursos/bonos-de-pilates).' },
           ],
         },
@@ -158,7 +158,7 @@ const articulo: Articulo = {
           t: 'nota',
           titulo: 'Con la inflación, revisa más seguido',
           texto:
-            'Fija de antemano cada cuánto revisas precios (cada dos o tres meses, por ejemplo) y avisa con tiempo. Con packs de vencimiento corto, el precio nuevo entra en la siguiente renovación sin tocar lo que la alumna ya pagó. Lo que cobran otros estudios, con su fecha, está en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
+            'Fija de antemano cada cuánto revisás precios (cada dos o tres meses, por ejemplo) y avisa con tiempo. Con packs de vencimiento corto, el precio nuevo entra en la siguiente renovación sin tocar lo que la alumna ya pagó. Lo que cobran otros estudios, con su fecha, está en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
         },
       ],
     },
@@ -174,7 +174,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Un plazo de cancelación claro**, más largo en reformer que en mat si quieres: quien cancela tarde pierde la clase. Cómo escribirlo, en [la política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
+            '**Un plazo de cancelación claro**, más largo en reformer que en mat si querés: quien cancela tarde pierde la clase. Cómo escribirlo, en [la política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
             '**Lista de espera que da la plaza sola** a la siguiente en cuanto alguien cancela a tiempo.',
             '**Recordatorio de la clase** el día antes: buena parte de las faltas son olvidos. Más ideas, en [cómo reducir las cancelaciones de último momento](/recursos/reducir-cancelaciones-ultima-hora).',
           ],
@@ -183,7 +183,7 @@ const articulo: Articulo = {
           t: 'producto',
           titulo: 'El reformer y el mat, cada uno con su precio y sus reglas',
           texto:
-            'En Centra los packs y los abonos pueden ser de un tipo de clase concreto, la alumna elige su reformer al reservar si defines los puestos de la sala, y la plaza que se libera pasa sola a la primera de la lista de espera. Tus alumnas pagan con Mercado Pago desde el teléfono.',
+            'En Centra los packs y los abonos pueden ser de un tipo de clase concreto, la alumna elige su reformer al reservar si definís los puestos de la sala, y la plaza que se libera pasa sola a la primera de la lista de espera. Tus alumnas pagan con Mercado Pago desde el teléfono.',
         },
       ],
     },
@@ -191,7 +191,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿El reformer tiene que ser más caro que el mat?',
-      a: 'No necesariamente, y en Argentina la mayoría de los estudios cobra lo mismo por los dos. Pero con seis máquinas frente a doce colchonetas y los mismos costos, la plaza de reformer te cuesta el doble: si cobras igual, el precio tiene que cubrir la plaza de reformer.',
+      a: 'No necesariamente, y en Argentina la mayoría de los estudios cobra lo mismo por los dos. Pero con seis máquinas frente a doce colchonetas y los mismos costos, la plaza de reformer te cuesta el doble: si cobrás igual, el precio tiene que cubrir la plaza de reformer.',
     },
     {
       q: '¿Cuánto factura un reformer al mes?',
@@ -203,7 +203,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Puedo cobrar reformer y mat con el mismo pack?',
-      a: 'Sí, es lo más habitual. Si quieres mantener una diferencia sin multiplicar productos, usa un pack de créditos en el que la clase de reformer descuente más que la de mat.',
+      a: 'Sí, es lo más habitual. Si querés mantener una diferencia sin multiplicar productos, usa un pack de créditos en el que la clase de reformer descuente más que la de mat.',
     },
     {
       q: '¿Qué pesa más en el costo de una plaza?',
@@ -230,11 +230,11 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Cada formato con su precio, y ninguna plaza perdida.',
     texto:
-      'Packs y abonos por tipo de clase, reserva por reformer, lista de espera automática y cobro con Mercado Pago. Empieza gratis, sin tarjeta.',
+      'Packs y abonos por tipo de clase, reserva por reformer, lista de espera automática y cobro con Mercado Pago. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Precios de reformers, colchoneta y tarifas de estudios: 24 y 27-nov-2026. Con la inflación, revisarlos en cada actualización.',
-    'El ejemplo de costos es el de rentabilidad-estudio-de-pilates (Argentina); si cambia allí, cambia aquí.',
+    'El ejemplo de costos es el de rentabilidad-estudio-de-pilates (Argentina); si cambia allí, cambiá acá.',
     'Si aparece un estudio que publique precios distintos para reformer y mat, sumarlo: hoy no hay ninguno en la muestra.',
   ],
 };

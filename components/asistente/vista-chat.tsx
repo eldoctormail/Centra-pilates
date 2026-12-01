@@ -34,10 +34,10 @@ import { saldoBajo, textoQuedan } from '@/lib/asistente/packs';
 
 const AVISOS: Record<string, string> = {
   CIFRA_SIN_RESPALDO: 'He quitado una cifra que no salía de tus datos.',
-  LIMITE_HERRAMIENTAS: 'He mirado lo máximo que miro por pregunta: si te falta algo, pregúntamelo aparte.',
+  LIMITE_HERRAMIENTAS: 'He mirado lo máximo que miro por pregunta: si te falta algo, preguntámelo aparte.',
   DEMASIADO_AMPLIA: 'La pregunta era muy amplia: te respondo con lo que he mirado. Si concretas, afino.',
   RECHAZADA: 'Eso no lo puedo responder.',
-  PROPUESTA_SIN_TARJETA: 'No he llegado a preparar la tarjeta, así que no hay nada que confirmar y no se ha creado nada. Pídemelo otra vez.',
+  PROPUESTA_SIN_TARJETA: 'No he llegado a preparar la tarjeta, así que no hay nada que confirmar y no se ha creado nada. Pedímelo otra vez.',
 };
 
 export function VistaChat({ studioId, veDinero, nombre, preguntaInicial, flotante = false }: {
@@ -235,7 +235,7 @@ function ListaConversaciones({ conversaciones, activa, onElegir, onNueva }: {
           </div>
         )}
         {conversaciones?.length === 0 && (
-          <p className="px-3 pt-2 text-[13px] text-muted-foreground text-pretty">Aquí verás tus conversaciones con Centra.</p>
+          <p className="px-3 pt-2 text-[13px] text-muted-foreground text-pretty">Acá verás tus conversaciones con Centra.</p>
         )}
         {grupos.map(g => (
           <div key={g.titulo} className="mt-3 first:mt-1">
@@ -510,7 +510,7 @@ function Compositor({ estado, saldo, grande = false, col = false }: { estado: Es
             <textarea
               id="asistente-pregunta" ref={campo} rows={2} value={texto}
               onChange={e => setTexto(e.target.value)} onKeyDown={onKeyDown} maxLength={500} enterKeyHint="send"
-              placeholder="Pregúntale a Centra…"
+              placeholder="Preguntale a Centra…"
               className="block max-h-[200px] min-h-[44px] w-full resize-none bg-transparent px-0.5 py-1 text-[13px] leading-5 text-foreground placeholder:text-transparent focus:outline-none"
             />
           </span>
@@ -527,7 +527,7 @@ function Compositor({ estado, saldo, grande = false, col = false }: { estado: Es
           {saldoTexto}
           {bajo && (<> · {saldo?.puedeComprar
             ? <Link href="/suscripcion#consultas" className="font-medium text-foreground underline underline-offset-2" data-testid="saldo-bajo">Comprar más</Link>
-            : <span className="font-medium text-foreground" data-testid="saldo-bajo">Pídele más a la propietaria</span>}</>)}
+            : <span className="font-medium text-foreground" data-testid="saldo-bajo">Pedile más a la propietaria</span>}</>)}
         </p>
       </form>
     );
@@ -556,7 +556,7 @@ function Compositor({ estado, saldo, grande = false, col = false }: { estado: Es
           onKeyDown={onKeyDown}
           maxLength={500}
           enterKeyHint="send"
-          placeholder="Pregúntale a Centra…"
+          placeholder="Preguntale a Centra…"
           className={cn(
             'max-h-[220px] min-h-10 min-w-0 flex-1 resize-none self-center bg-transparent py-2 text-[16px] leading-6 text-foreground focus:outline-none lg:text-[15px]',
             shell ? 'px-0.5 placeholder:text-transparent lg:text-[13px]' : 'placeholder:text-muted-foreground',
@@ -578,10 +578,10 @@ function Compositor({ estado, saldo, grande = false, col = false }: { estado: Es
         {bajo ? (
           saldo?.puedeComprar
             ? <Link href="/suscripcion#consultas" className="font-medium text-foreground underline underline-offset-2" data-testid="saldo-bajo">Comprar más</Link>
-            : <span className="font-medium text-foreground" data-testid="saldo-bajo">Pídele más a la propietaria</span>
+            : <span className="font-medium text-foreground" data-testid="saldo-bajo">Pedile más a la propietaria</span>
         ) : (
           /* En el móvil, una sola línea bajo el campo: el saldo. */
-          <span className={saldoTexto ? 'hidden sm:inline' : undefined}>Centra consulta tus datos y crea clases, salas, eventos y citas si tú confirmas.</span>
+          <span className={saldoTexto ? 'hidden sm:inline' : undefined}>Centra consulta tus datos y crea clases, salas, eventos y citas si vos confirmás.</span>
         )}
       </p>
     </form>

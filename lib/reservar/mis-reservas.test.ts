@@ -86,8 +86,8 @@ test('ofertaVigente: solo en LISTA_ESPERA, con hora y todavía no pasada', () =>
   assert.equal(ofertaVigente('CONFIRMADA', '2026-08-12T08:30:00+02:00', AHORA), false);
 });
 
-test('con un lugar ofrecido, la insignia dice «Lugar para ti» (y no su posición en la cola)', () => {
-  assert.deepEqual(estadoReservaSocia('LISTA_ESPERA', 'proxima', 2, true), { texto: 'Lugar para ti', tono: 'pendiente' });
+test('con un lugar ofrecido, la insignia dice «Lugar para vos» (y no su posición en la cola)', () => {
+  assert.deepEqual(estadoReservaSocia('LISTA_ESPERA', 'proxima', 2, true), { texto: 'Lugar para vos', tono: 'pendiente' });
   assert.deepEqual(estadoReservaSocia('LISTA_ESPERA', 'proxima', 2, false), { texto: 'Lista de espera · 2ª', tono: 'espera' });
   assert.equal(estadoReservaSocia('LISTA_ESPERA', 'pasada', 2, true).texto, 'Lista de espera');
 });
@@ -110,8 +110,8 @@ test('pierdeBonoAlCancelar: la regla del servidor (tardía y sin devolución), y
 });
 
 test('textoConfirmarCancelar: sin ventana no promete «gratis hasta 0h antes»', () => {
-  assert.equal(textoConfirmarCancelar({ espera: true, pierdeBono: false, ventana: 12 }), '¿Quieres salir de la lista de espera de esta clase?');
-  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: true, ventana: 12 }), '¿Quieres cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del bono.');
-  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: false, ventana: 12 }), '¿Quieres cancelar esta reserva? Es gratis hasta 12h antes.');
-  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: false, ventana: 0 }), '¿Quieres cancelar esta reserva?');
+  assert.equal(textoConfirmarCancelar({ espera: true, pierdeBono: false, ventana: 12 }), '¿Querés salir de la lista de espera de esta clase?');
+  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: true, ventana: 12 }), '¿Querés cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del bono.');
+  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: false, ventana: 12 }), '¿Querés cancelar esta reserva? Es gratis hasta 12h antes.');
+  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: false, ventana: 0 }), '¿Querés cancelar esta reserva?');
 });

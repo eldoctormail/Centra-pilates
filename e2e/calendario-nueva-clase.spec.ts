@@ -143,7 +143,7 @@ test.describe('Nueva clase: se repite', () => {
     await cajon.getByRole('button', { name: 'Crear 3 clases' }).click();
 
     await expect(cajon.getByRole('alert').filter({ hasText: 'No se ha creado' }))
-      .toHaveText('No se ha creado ninguna. Esa sala o instructora ya tiene una clase a esa hora. Elige otro hueco.');
+      .toHaveText('No se ha creado ninguna. Esa sala o instructora ya tiene una clase a esa hora. Elegí otro hueco.');
     expect(inserts.length, 'tiene que haberlo intentado').toBeGreaterThan(0);
     await expect(page.getByText(/Serie creada/)).toHaveCount(0);
     // Sigue abierto con lo que había, para cambiarlo y volver a intentarlo.
@@ -185,7 +185,7 @@ test.describe('Nueva clase: lo que se lee es lo que pasa', () => {
     const reglas = cajon.locator('details').filter({ hasText: 'Cómo se reserva esta clase' });
     await expect(reglas).toContainText('Reglas propias de Mat');
     await reglas.getByText('Cómo se reserva esta clase').click();
-    await expect(reglas).toContainText('Con la clase llena, nadie más puede apuntarse a la lista de espera.');
+    await expect(reglas).toContainText('Con la clase llena, nadie más puede anotarse a la lista de espera.');
   });
 
   test('la hora de fin sigue al tipo hasta que se toca a mano', async ({ page }) => {
@@ -222,7 +222,7 @@ test.describe('Nueva clase: lo que se lee es lo que pasa', () => {
     }));
     const { cajon } = await montar(page, { horario });
 
-    await expect(cajon.getByTestId('aviso-horario')).toHaveText('Tu estudio abre a las 09:30 los miércoles. Puedes crearla igual.');
+    await expect(cajon.getByTestId('aviso-horario')).toHaveText('Tu estudio abre a las 09:30 los miércoles. Podés crearla igual.');
     await expect(cajon.getByRole('button', { name: 'Crear clase' })).toBeEnabled();
 
     await cajon.getByRole('textbox', { name: 'Empieza' }).fill('10:00');
@@ -252,7 +252,7 @@ test.describe('Nueva clase: tipos archivados', () => {
     await cajon.getByRole('button', { name: 'Crear clase', exact: true }).click();
 
     await expect(cajon.getByRole('alert').filter({ hasText: 'No se ha creado' })).toHaveText(
-      'No se ha creado. Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elige otro, o recupéralo en Configuración → Mis clases y citas.',
+      'No se ha creado. Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración → Mis clases y citas.',
     );
     expect(inserts.length, 'tiene que haberlo intentado').toBeGreaterThan(0);
     await expect(page.getByText('Clase creada')).toHaveCount(0);

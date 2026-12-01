@@ -54,7 +54,7 @@ export function PilotoAutomatico({ autonomia }: { autonomia: AutonomiaEstado }) 
           <div>
             <h2 className="font-heading text-[15px] font-semibold text-foreground">Piloto automático</h2>
             <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-              Deja que el Centro de Control ejecute solo las acciones de <span className="font-medium text-foreground">alta confianza</span>. Tú solo revisas el resto.
+              Deja que el Centro de Control ejecute solo las acciones de <span className="font-medium text-foreground">alta confianza</span>. Vos solo revisás el resto.
             </p>
           </div>
         </div>

@@ -25,7 +25,7 @@ test('solo cliente: se puede borrar, tenga una ficha o varias', () => {
   assert.deepEqual(decidirAutoborrado({ ...ceros(), otras_fichas_socia: 3 }), { borrar: true });
 });
 
-test('dueña, equipo, plataforma o Network: no se borra por aquí, cada una con su motivo', () => {
+test('dueña, equipo, plataforma o Network: no se borra por acá, cada una con su motivo', () => {
   const casos: Array<[string, string]> = [
     ['duena_estudio', 'propietaria'], ['duena_cadena', 'propietaria'],
     ['instructora', 'equipo'],

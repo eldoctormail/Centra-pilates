@@ -84,7 +84,7 @@ export const TAREAS: Tarea[] = [
   // ── Montar el estudio ──────────────────────────────────────────────────────
   {
     id: 'nuevo-instructor',
-    label: 'Añadir una instructora al equipo',
+    label: 'Agregar una instructora al equipo',
     href: '/equipo',
     claves: ['instructor', 'profesora', 'monitora', 'personal', 'empleada', 'recepcion'],
   },
@@ -96,7 +96,7 @@ export const TAREAS: Tarea[] = [
   },
   {
     id: 'nueva-sala',
-    label: 'Añadir una sala',
+    label: 'Agregar una sala',
     href: '/configuracion?tab=estudio&abrir=salas',
     claves: ['sala', 'espacio', 'aforo', 'capacidad'],
   },

@@ -49,7 +49,7 @@ export async function PUT(req: NextRequest) {
   const importes = enteros(b.importesEur, 6, TOPE_IMPORTE_REGALO);
   const min = Number(b.importeMinEur); const max = Number(b.importeMaxEur); const meses = Number(b.caducidadMeses);
   if (!importes || !Number.isInteger(min) || !Number.isInteger(max) || min < 1 || max > TOPE_IMPORTE_REGALO || min > max) {
-    return NextResponse.json({ error: 'Revisa los importes: enteros y el mínimo no puede superar al máximo.' }, { status: 400 });
+    return NextResponse.json({ error: 'Revisá los importes: enteros y el mínimo no puede superar al máximo.' }, { status: 400 });
   }
   if (!Number.isInteger(meses) || meses < 1 || meses > 60) return NextResponse.json({ error: 'La caducidad va de 1 a 60 meses.' }, { status: 400 });
   const terminos = typeof b.terminos === 'string' && b.terminos.trim() ? b.terminos.trim().slice(0, 4000) : null;
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
     const importe = validarImporte({ ...AJUSTES_POR_DEFECTO, ...ajustes, permiteImporteLibre: true }, b.importeEur);
     if (!importe.ok) return NextResponse.json({ error: importe.motivo }, { status: 400 });
     const metodo = METODOS.find(m => m === b.metodo);
-    if (!metodo) return NextResponse.json({ error: 'Indica cómo se ha cobrado.' }, { status: 400 });
+    if (!metodo) return NextResponse.json({ error: 'Indicá cómo se ha cobrado.' }, { status: 400 });
     // En el mostrador el regalo se puede dar en mano: los dos correos son opcionales (el marcador
     // `.invalid` solo existe para pasar la validación común y se descarta justo debajo).
     const sinCorreoComprador = !b.compradorEmail;

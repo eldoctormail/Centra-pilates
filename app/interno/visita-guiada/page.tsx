@@ -78,7 +78,7 @@ export default function VisitaGuiadaInterno() {
       <header>
         <h1 className="text-[20px] font-extrabold tracking-tight text-foreground">Visita guiada</h1>
         <p className="mt-1 max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">
-          La visita por los 10 capítulos del panel. Aquí decides a quién se le impone: solo la propietaria del estudio la ve
+          La visita por los 10 capítulos del panel. Acá decidís a quién se le impone: solo la propietaria del estudio la ve
           obligatoria; el resto de personas del equipo no la notan. Quien no la tiene activada puede verla igualmente desde
           «Primeros pasos», y puede cerrarla.
         </p>
@@ -146,7 +146,7 @@ export default function VisitaGuiadaInterno() {
                 {confirmando === 'activar-todos' && afectados.some(e => e.paga) && (
                   <p className="mt-2 text-[12.5px] leading-relaxed text-foreground">
                     Ojo: {afectados.filter(e => e.paga).length} de ellos <span className="font-semibold">ya pagan</span>. La visita son ~53 minutos que la propietaria no puede cerrar;
-                    para quien ya trabaja con Centra puede resultar pesado. Si prefieres, actívala estudio a estudio.
+                    para quien ya trabaja con Centra puede resultar pesado. Si preferís, activala estudio a estudio.
                   </p>
                 )}
                 <div className="mt-3 flex flex-wrap gap-2">

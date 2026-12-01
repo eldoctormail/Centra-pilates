@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para publicar vacantes.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para publicar vacantes.' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;

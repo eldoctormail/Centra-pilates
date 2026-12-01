@@ -69,14 +69,14 @@ export async function abrirGuardarTarjeta(studioId: string): Promise<InicioGuard
       headers: { 'Content-Type': 'application/json', ...(await portalAuthHeader()) },
       body: JSON.stringify({ studioId }),
     });
-    if (res.status === 401) return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Vuelve a entrar.' };
+    if (res.status === 401) return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Volvé a entrar.' };
     const c = (await res.json().catch(() => null)) as { clientSecret?: string; checkoutSessionId?: string; error?: string } | null;
     if (res.ok && c?.clientSecret && c.checkoutSessionId) return { ok: true, clientSecret: c.clientSecret, checkoutSessionId: c.checkoutSessionId };
     // Un 4xx con su texto (el estudio no acepta tarjetas, no es suya…) se dice tal cual; una avería, en general.
     if (res.status < 500 && c?.error) return { ok: false, error: c.error };
-    return { ok: false, error: 'No hemos podido abrir el formulario de la tarjeta. Inténtalo de nuevo.' };
+    return { ok: false, error: 'No hemos podido abrir el formulario de la tarjeta. Intentalo de nuevo.' };
   } catch {
-    return { ok: false, error: 'No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.' };
+    return { ok: false, error: 'No hemos podido conectar. Comprobá tu conexión e intentalo de nuevo.' };
   }
 }
 
@@ -150,8 +150,8 @@ export async function quitarTarjetaApp(slug: string, studioId: string, paymentMe
     });
     if (res.ok) { invalidarCatalogo(slug); return null; }
     const data = (await res.json().catch(() => ({}))) as { error?: string };
-    return res.status >= 500 || !data.error ? 'No se ha podido quitar la tarjeta. Inténtalo de nuevo.' : data.error;
+    return res.status >= 500 || !data.error ? 'No se ha podido quitar la tarjeta. Intentalo de nuevo.' : data.error;
   } catch {
-    return 'No hemos podido conectar. Inténtalo de nuevo.';
+    return 'No hemos podido conectar. Intentalo de nuevo.';
   }
 }

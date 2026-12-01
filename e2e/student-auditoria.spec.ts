@@ -39,14 +39,14 @@ function bonoQueNoCubre(f: Record<string, unknown>) {
 }
 
 test.describe('Student PWA · resto de la auditoría', () => {
-  test('un bono que NO cubre este tipo de clase no promete «no pagas nada hoy»', async ({ page }) => {
+  test('un bono que NO cubre este tipo de clase no promete «no pagás nada hoy»', async ({ page }) => {
     await montar(page, bonoQueNoCubre);
     await page.goto(`${base}/reservar/${SESION_ID}`);
     await page.getByRole('button', { name: /^Reservar clase$/ }).first().click({ timeout: 30_000 });
     // El bono es de Mat y la clase es Reformer: se dice, en vez de prometer. En la HOJA: con «exigir plan» en el payload
     // (como en producción) la tarjeta «Cómo vienes» de detrás trae la misma nota (`notaSinBono`).
     await expect(page.getByLabel('Reservar clase').getByText(/tu bono no incluye este tipo de clase/i)).toBeVisible();
-    await expect(page.getByText(/no pagas nada hoy/i)).toHaveCount(0);
+    await expect(page.getByText(/no pagás nada hoy/i)).toHaveCount(0);
   });
 
   test('un bono SIN tipos acotados sigue cubriendo cualquier clase', async ({ page }) => {
@@ -56,7 +56,7 @@ test.describe('Student PWA · resto de la auditoría', () => {
     });
     await page.goto(`${base}/reservar/${SESION_ID}`);
     await page.getByRole('button', { name: /^Reservar clase$/ }).first().click({ timeout: 30_000 });
-    await expect(page.getByText(/no pagas nada hoy/i)).toBeVisible();
+    await expect(page.getByText(/no pagás nada hoy/i)).toBeVisible();
   });
 
   test('el punto de la campana se enciende con avisos sin leer', async ({ page }) => {
@@ -116,7 +116,7 @@ test.describe('Student PWA · resto de la auditoría', () => {
   test('sin tarjeta guardada se dice, no se pinta una vacía', async ({ page }) => {
     await montar(page);
     await page.goto(`${base}/perfil/pago`);
-    await expect(page.getByText(/no tienes ninguna tarjeta guardada/i)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/no tenés ninguna tarjeta guardada/i)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId('tarjeta')).toHaveCount(0);
   });
 });

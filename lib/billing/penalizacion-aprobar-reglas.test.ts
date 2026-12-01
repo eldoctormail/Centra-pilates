@@ -216,7 +216,7 @@ test('⚠️ excepción DESPUÉS de un cobro que entró (transitorio + recibo CO
   assert.deepEqual(p.escritura, { estado: 'COBRADA', desde: ESTADOS_QUE_CORRIGE_UN_COBRO });
   assert.deepEqual(p.desenlace, { tipo: 'COBRADA_INCOMPLETA', http: 200, notificar: true });
   assert.notEqual(p.desenlace.tipo, 'YA_COBRADA');
-  assert.equal(TEXTO_COBRADA_INCOMPLETA, 'Cobrado. No hemos podido completar el resto: revisa el recibo en Cobros.');
+  assert.equal(TEXTO_COBRADA_INCOMPLETA, 'Cobrado. No hemos podido completar el resto: revisá el recibo en Cobros.');
 });
 
 test('⚠️ F1: NO_PENDIENTE con el recibo ya COBRADO → COBRADA y 200 «ya estaba cobrada», nunca FALLIDA', () => {
@@ -308,10 +308,10 @@ test('NO_PENDIENTE con el recibo en otro estado (anulado, devuelto…): FALLIDA 
 });
 
 test('rechazo del `catch` (sin status): 402 sin prometer un reintento que la home ya no ofrece', () => {
-  const p = planificarTrasCobro(fallo('FALLO_COBRO', { error: 'No se pudo completar el cobro. Inténtalo de nuevo más tarde.' }), leido('PENDIENTE'));
+  const p = planificarTrasCobro(fallo('FALLO_COBRO', { error: 'No se pudo completar el cobro. Intentalo de nuevo más tarde.' }), leido('PENDIENTE'));
   assert.equal(p.desenlace.http, 402);
   assert.equal(p.desenlace.tipo, 'RECHAZADA');
-  assert.doesNotMatch(p.desenlace.mensaje ?? '', /Inténtalo de nuevo/);
+  assert.doesNotMatch(p.desenlace.mensaje ?? '', /Intentalo de nuevo/);
   assert.match(p.desenlace.mensaje ?? '', /queda como no cobrada/);
 });
 
@@ -1204,7 +1204,7 @@ test('⚠️ adeudo SEPA fallido con reintento: COBRADA → RECIBO_CREADO en el 
   assert.equal(loCobraElDunning(m), true);
 });
 
-test('…y el reintento cobra: vuelve a COBRADA (con aviso deduplicado). Si se agota: FALLIDA sin pedir una segunda revisión', async () => {
+test('…y el reintento cobra: volvé a COBRADA (con aviso deduplicado). Si se agota: FALLIDA sin pedir una segunda revisión', async () => {
   const cobra = mundo('RECIBO_CREADO', { estado: 'COBRADO', armado: false }, RID);
   assert.equal((await seguirAlRecibo(ioSeguimiento(cobra))).paso, 'ESCRITA');
   assert.equal(cobra.pen.estado, 'COBRADA');
@@ -1363,13 +1363,13 @@ test('tarjeta: sin respuesta o 5xx se queda la fila con el texto de reintento (n
   for (const status of [0, 500, 503, 504]) {
     const t = queHaceLaTarjeta({ error: 'Se reintentará solo con la misma clave', status });
     assert.equal(t.quitarFila, false, String(status));
-    assert.equal(t.mensaje, 'No hemos podido confirmar el cobro. Puedes reintentar: si ya entró, no se cobra dos veces.');
+    assert.equal(t.mensaje, 'No hemos podido confirmar el cobro. Podés reintentar: si ya entró, no se cobra dos veces.');
   }
 });
 
 test('tarjeta: Stripe no listo se queda la fila y enseña el texto del servidor', () => {
-  const t = queHaceLaTarjeta({ error: 'No se ha cobrado: revisa Integraciones.', status: 503, resultado: 'STRIPE_NO_LISTO' });
-  assert.deepEqual(t, { quitarFila: false, mensaje: 'No se ha cobrado: revisa Integraciones.' });
+  const t = queHaceLaTarjeta({ error: 'No se ha cobrado: revisá Integraciones.', status: 503, resultado: 'STRIPE_NO_LISTO' });
+  assert.deepEqual(t, { quitarFila: false, mensaje: 'No se ha cobrado: revisá Integraciones.' });
 });
 
 test('tarjeta: 402 y 409 quitan la fila y enseñan el texto del servidor, no «Cobro aprobado»', () => {
@@ -1411,7 +1411,7 @@ const TODOS_LOS_ESTADOS: EstadoPenalizacion[] = [
   'PENDIENTE_APROBACION', 'RECIBO_CREADO', 'COBRADA', 'FALLIDA', 'REEMBOLSADA',
 ];
 const RECIBO_PEN = `${PREFIJO_RECIBO_PENALIZACION}pen-1`;
-const NO_DESDE_AQUI = /^Esta penalización no se puede cobrar desde aquí: /;
+const NO_DESDE_AQUI = /^Esta penalización no se puede cobrar desde acá: /;
 
 test('cobrar a mano: un recibo que no es de una penalización pasa, sin necesitar lectura', () => {
   for (const id of ['rec-renov-sus-1-2026-09', 'rec-1', 'penaliz-1']) {
@@ -1727,9 +1727,9 @@ test('⚠️ devolución pedida que nunca se confirma: pasados 7 días vuelve a 
   const hace = (horas: number) => new Date(AHORA_DEVOLUCION.getTime() - horas * 3600_000).toISOString();
   assert.equal(PLAZO_DEVOLUCION_SIN_CONFIRMAR_DIAS, 7);
   assert.equal(devolucionEnMarcha({ ...base, reembolsoSolicitadoEn: hace(7 * 24 - 1) }, AHORA_DEVOLUCION), true, 'menos de 7 días: calla');
-  assert.equal(devolucionEnMarcha({ ...base, reembolsoSolicitadoEn: hace(7 * 24) }, AHORA_DEVOLUCION), false, '7 días justos: avisa');
+  assert.equal(devolucionEnMarcha({ ...base, reembolsoSolicitadoEn: hace(7 * 24) }, AHORA_DEVOLUCION), false, '7 días justos: avisá');
   assert.equal(devolucionEnMarcha({ ...base, reembolsoSolicitadoEn: hace(30 * 24) }, AHORA_DEVOLUCION), false);
-  assert.equal(devolucionEnMarcha({ ...base, reembolsoSolicitadoEn: 'no-es-una-fecha' }, AHORA_DEVOLUCION), false, 'fecha ilegible: avisa');
+  assert.equal(devolucionEnMarcha({ ...base, reembolsoSolicitadoEn: 'no-es-una-fecha' }, AHORA_DEVOLUCION), false, 'fecha ilegible: avisá');
   // Devuelta entera ya no depende del plazo: está resuelta.
   assert.equal(devolucionEnMarcha({ ...base, importeDevuelto: 15, reembolsoSolicitadoEn: hace(30 * 24) }, AHORA_DEVOLUCION), true);
   // Y el barrido vuelve a avisar del cobrado.
@@ -1780,7 +1780,7 @@ test('⚠️ barrido de anuladas: suelta el puntero ANTES de borrar (la FK no de
   assert.deepEqual(llamadas, ['soltarRecibo', 'borrarRecibo']);
 });
 
-test('⚠️ barrido de anuladas: un recibo COBRADO no se toca: se avisa y se queda apuntado para devolverlo a mano', async () => {
+test('⚠️ barrido de anuladas: un recibo COBRADO no se toca: se avisa y se queda anotado para devolverlo a mano', async () => {
   const { io, llamadas } = ioAnulada();
   assert.deepEqual(await soltarReciboDePenalizacionAnulada(io, { ...RECIBO_LIBRE, estado: 'COBRADO' }),
     { paso: 'AVISADO', motivo: 'RECIBO_COBRADO_DE_PENALIZACION_ANULADA' });
@@ -1812,7 +1812,7 @@ test('barrido de anuladas: si soltar da error o no toca fila, no se borra nada',
   assert.deepEqual(sinFila.llamadas, ['soltarRecibo']);
 });
 
-test('⚠️ barrido de anuladas: si el borrado no toca fila (se cobró entre medias) o falla, vuelve a apuntar y avisa', async () => {
+test('⚠️ barrido de anuladas: si el borrado no toca fila (se cobró entre medias) o falla, vuelve a anotar y avisa', async () => {
   for (const borrado of [{ error: false, tocadas: 0 }, { error: true, tocadas: 0 }]) {
     const { io, llamadas } = ioAnulada({ borrado });
     assert.deepEqual(await soltarReciboDePenalizacionAnulada(io, RECIBO_LIBRE), { paso: 'NO_BORRADO', reapuntado: true });
@@ -1843,7 +1843,7 @@ test('⚠️ el cron barre las anuladas en cada pasada: CAS al soltar, borrado c
   }
   assert.match(funcion, /borrarRecibo: \(\) => borrarReciboDePenalizacionSinCobro\(admin, \{ studioId: fila\.studio_id, reciboId \}\)/);
   const volver = funcion.slice(funcion.indexOf('volverAApuntar: () =>'), funcion.indexOf('alertar: (motivo) =>'));
-  assert.ok(volver.includes(".update({ recibo_id: reciboId })") && volver.includes(".is('recibo_id', null)"), 'volver a apuntar solo si sigue suelto');
+  assert.ok(volver.includes(".update({ recibo_id: reciboId })") && volver.includes(".is('recibo_id', null)"), 'volver a anotar solo si sigue suelto');
   // Solo ids a Sentry.
   assert.ok(funcion.includes('extra: { penalizacionId: fila.id, reciboId, studioId: fila.studio_id, estadoPenalizacion: fila.estado }'));
 });
@@ -1896,7 +1896,7 @@ test('remesa: la pantalla dice cuántos se quedaron fuera y por qué, y nada si 
   assert.doesNotMatch(ambos, /RECIBO_CREADO|PENDIENTE_APROBACION|OMITIDA/);
 });
 
-test('⚠️ el botón de la remesa filtra las penalizaciones ANTES de generar el fichero y de marcar los recibos', () => {
+test('⚠️ el botón de la remesa filtra las penalizaciones ANTES de generar el archivo y de marcar los recibos', () => {
   const fuente = sinComentarios(readFileSync(join(import.meta.dirname, '../..', 'components/cobros/boton-remesa-sepa.tsx'), 'utf8'));
   const lectura = fuente.indexOf('recibosParaRemesa(pendientes, await dbEstadosPenalizacionDeRecibos(pendientes.map(r => r.id)))');
   // Lo que entra de la remesa de penalizaciones es lo único que puede llegar al fichero.
@@ -1904,7 +1904,7 @@ test('⚠️ el botón de la remesa filtra las penalizaciones ANTES de generar e
   const porId = fuente.indexOf('const porId = new Map(libres.entran.map(r => [r.id, r]));', entran);
   const marcar = fuente.indexOf('await prepararRemesa(previa.idsIncluidos, {', porId);
   assert.ok(lectura > 0 && entran > lectura && porId > entran && marcar > porId, 'leer → decidir → marcar y generar con lo que entra');
-  assert.doesNotMatch(fuente, /recibosPendientes: pendientes/, 'nunca el fichero con todos los pendientes');
+  assert.doesNotMatch(fuente, /recibosPendientes: pendientes/, 'nunca el archivo con todos los pendientes');
   assert.ok(fuente.includes('avisoPenalizacionesFueraDeRemesa(remesa)'), 'la pantalla dice cuántos quedaron fuera');
 
   const datos = readFileSync(join(import.meta.dirname, '../..', 'lib/supabase-data.ts'), 'utf8');

@@ -41,9 +41,9 @@ async function clasificarConIA(
       max_tokens: 500,
       system:
         'Clasificas exports de software de gestión de estudios de pilates/fitness (Timp, Momence, Eversports, bsport, Mindbody, Excel casero...) para migrarlos. ' +
-        'Devuelves SOLO un JSON: {"entidad": "<socias|membresias|clases|reservas|citas|pagos|ninguna>", "mapeo": {"<campo>": <índice de columna 0-based>}}. ' +
+        'Devolvés SOLO un JSON: {"entidad": "<socias|membresias|clases|reservas|citas|pagos|ninguna>", "mapeo": {"<campo>": <índice de columna 0-based>}}. ' +
         'Solo incluye en el mapeo campos que EXISTAN claramente en las columnas; nunca inventes. Si el archivo no encaja con ninguna entidad, entidad="ninguna". ' +
-        'Los campos con * son obligatorios: si no puedes mapearlos, la entidad no es válida. ' +
+        'Los campos con * son obligatorios: si no podés mapearlos, la entidad no es válida. ' +
         NOTA_MUESTRAS_ANONIMAS + '\n\nEntidades y campos:\n' + esquemas,
       // Nunca filas reales: son datos personales (y a veces de salud) de las
       // socias del estudio. Ver lib/migracion/muestras-anonimas.ts.
@@ -94,7 +94,7 @@ export async function analizarArchivos(archivos: ArchivoEntrada[], ctx: Contexto
       // Sin derivadas: si ni la principal es fiable, no toca proponer una segunda.
       if (ev.obligatoriosCubiertos && ev.tasaOk > 0) {
         const analisis = construirAnalisis(archivo.nombre, headers, rows, ia.entidad, 'ia', ia.mapeo, ev.validadas, ctx);
-        analisis.avisos.unshift(`Solo ${Math.round(ev.tasaOk * 100)}% de las filas pasan la validación con este mapeo — revísalo a mano antes de ejecutar.`);
+        analisis.avisos.unshift(`Solo ${Math.round(ev.tasaOk * 100)}% de las filas pasan la validación con este mapeo — revisalo a mano antes de ejecutar.`);
         resultados.push(analisis);
         continue;
       }

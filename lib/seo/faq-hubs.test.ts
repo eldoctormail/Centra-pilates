@@ -45,7 +45,7 @@ export function problemasDeFaq(items: readonly PreguntaFaq[]): string[] {
     if (a.trim().length < 80) fallos.push(`respuesta demasiado corta en «${q}»`);
     if (a.length > 700) fallos.push(`respuesta demasiado larga en «${q}» (${a.length})`);
     // Respuesta directa en las dos primeras frases: no puede abrir con un rodeo.
-    if (/^(depende|es complicado|en general|como sabes)/i.test(a.trim())) fallos.push(`la respuesta de «${q}» no es directa`);
+    if (/^(depende|es complicado|en general|como sabés)/i.test(a.trim())) fallos.push(`la respuesta de «${q}» no es directa`);
     if (a !== a.trim() || q !== q.trim()) fallos.push(`espacios sobrantes en «${q}»`);
     for (const { patron, motivo } of PROHIBIDAS) {
       if (patron.test(q) || patron.test(a)) fallos.push(`«${q}» contiene algo prohibido (${motivo})`);
@@ -141,14 +141,14 @@ test('CONTROL: el validador y los detectores cazan lo que deben', () => {
     'Somos la opción Nº1 en Pilates.',
     'Como dice un testimonio de una alumna, funciona.',
     'Se integra con ClassPass y Wellhub.',
-    'Importa tus contactos desde Gmail.',
+    'Importá tus contactos desde Gmail.',
     'Lo incluye Tentare Core para instructoras.',
     'Hay una pantalla de kiosko para fichar.',
-    'Pruébalo 7 días sin compromiso.',
+    'Probalo 7 días sin compromiso.',
     'Garantizamos que no perderás ninguna reserva.',
   ];
   for (const trampa of trampas) {
-    const mala = [...buena.slice(0, 3), { q: '¿Pregunta con trampa?', a: `Sí. ${trampa} Y aquí va más texto para que la longitud no sea el motivo del fallo.` }];
+    const mala = [...buena.slice(0, 3), { q: '¿Pregunta con trampa?', a: `Sí. ${trampa} Y acá va más texto para que la longitud no sea el motivo del fallo.` }];
     assert.ok(problemasDeFaq(mala).some((f) => f.includes('prohibido')), `no se detectó: ${trampa}`);
   }
   // El marcado y el texto desde arrays distintos se detecta; desde el mismo, no.

@@ -52,7 +52,7 @@ export function nombreAutora(
   ctx: { uid: string | null; ownerUid: string | null; equipo: readonly { authUserId: string | null; nombre: string; rol: Rol }[] },
 ): string | null {
   if (!autorUid) return null;
-  if (ctx.uid && autorUid === ctx.uid) return 'Tú';
+  if (ctx.uid && autorUid === ctx.uid) return 'Vos';
   const ficha = ctx.equipo.find(p => p.authUserId === autorUid);
   if (ficha) return `${ficha.nombre.split(' ')[0]} · ${ROL_EN_PALABRAS[autorUid === ctx.ownerUid ? 'PROPIETARIO' : ficha.rol]}`;
   if (ctx.ownerUid && autorUid === ctx.ownerUid) return 'La propietaria';
@@ -62,5 +62,5 @@ export function nombreAutora(
 /** Para quién es, en palabras de quien la escribe. Sin mentir: la propietaria también lee las privadas. */
 export function textoVisibilidad(v: VisibilidadNota, rol: Rol): string {
   if (v === 'EQUIPO') return 'Todo el equipo';
-  return rol === 'PROPIETARIO' ? 'Solo propietarias' : 'Solo tú y la propietaria';
+  return rol === 'PROPIETARIO' ? 'Solo propietarias' : 'Solo vos y la propietaria';
 }

@@ -50,7 +50,7 @@ export default function VerificacionesNetworkPage() {
         </div>
       ) : pendientes.length === 0 ? (
         <div className={`${cardCls} p-8 text-center`}>
-          <p className="text-[13px] text-muted-foreground">No tienes ninguna solicitud pendiente.</p>
+          <p className="text-[13px] text-muted-foreground">No tenés ninguna solicitud pendiente.</p>
         </div>
       ) : (
         <div className="space-y-3">

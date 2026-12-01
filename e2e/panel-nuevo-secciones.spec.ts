@@ -56,7 +56,7 @@ test('Apariencia: el editor nuevo navega por secciones y muestra sus controles',
   const navegacion = page.getByRole('navigation', { name: 'Secciones de tu app' });
   const estilo = navegacion.getByRole('button', { name: 'Estilo' });
   await expect(estilo).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('heading', { name: 'Elige el estilo de tu app' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Elegí el estilo de tu app' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('radiogroup', { name: 'Estilo de la app' })).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'Paletas' })).toHaveCount(0);
 
@@ -68,7 +68,7 @@ test('Apariencia: el editor nuevo navega por secciones y muestra sus controles',
   // Elegir una paleta cambia el color del borrador: «Publicar» se enciende.
   await paletas.getByRole('radio', { name: /Océano/ }).click();
   await expect(paletas.getByRole('radio', { name: /Océano/ })).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByText('Tienes cambios sin publicar.')).toBeVisible();
+  await expect(page.getByText('Tenés cambios sin publicar.')).toBeVisible();
 });
 
 test('apagado, Apariencia sigue con todas sus secciones a la vez', async ({ page }) => {
@@ -113,7 +113,7 @@ test('«Primeros pasos» fuera de la home es una píldora en la barra de arriba,
   await abrir.click();
   await expect(panel).toBeVisible();
   await expect(panel.getByRole('progressbar', { name: 'Tu progreso' })).toHaveAttribute('aria-valuenow', '0');
-  await expect(panel.getByRole('link', { name: 'Añade a quien da las clases' })).toHaveAttribute('href', '/equipo?nuevo=1');
+  await expect(panel.getByRole('link', { name: 'Agregá a quien da las clases' })).toHaveAttribute('href', '/equipo?nuevo=1');
   await panel.getByRole('button', { name: 'Plegar «Primeros pasos»' }).click();
   await expect(page.getByRole('button', { name: /Abrir «Primeros pasos»/ })).toBeVisible();
 });
@@ -139,7 +139,7 @@ test('Ficha de la clase: arriba, cuántas vienen, esperan, faltan por aprobar y 
   await page.getByRole('button', { name: /Mat/ }).first().click();
   const cifras = page.getByTestId('cifras-clase');
   await expect(cifras).toBeVisible({ timeout: 30_000 });
-  await expect(cifras.getByText('Apuntadas')).toBeVisible();
+  await expect(cifras.getByText('Anotadas')).toBeVisible();
   await expect(cifras.getByText('En espera')).toBeVisible();
   await expect(cifras.getByText('Canceladas')).toBeVisible();
 });

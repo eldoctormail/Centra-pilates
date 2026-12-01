@@ -536,14 +536,14 @@ function plantillasModeracion(): Record<string, Plantilla> {
 
 function plantillasMensajeDigest(): Record<string, Plantilla> {
   const staff: Plantilla = {
-    title: 'Tienes mensajes sin leer',
-    body: 'Tienes {conversaciones} conversación(es) con mensajes nuevos por leer.',
+    title: 'Tenés mensajes sin leer',
+    body: 'Tenés {conversaciones} conversación(es) con mensajes nuevos por leer.',
     deepLink: () => `/mensajeria`,
   };
   // A Mensajes, que es donde está el punto de cada hilo sin leer.
   const socia: Plantilla = {
-    title: 'Tienes mensajes sin leer',
-    body: 'Tienes {conversaciones} conversación(es) con mensajes nuevos por leer.',
+    title: 'Tenés mensajes sin leer',
+    body: 'Tenés {conversaciones} conversación(es) con mensajes nuevos por leer.',
     deepLink: (d: Datos) => (d.slug ? `/portal/${s(d.slug)}/mensajes` : null),
   };
   return {
@@ -583,7 +583,7 @@ function plantillaDocumentoSocioNuevo(): Record<string, Plantilla> {
   return {
     [`${EVENTOS.DOCUMENTO_SOCIO_NUEVO}#SOCIA`]: {
       title: 'Nuevo documento',
-      body: 'El estudio te ha añadido un documento nuevo: "{titulo}".',
+      body: 'El estudio te ha agregado un documento nuevo: "{titulo}".',
       deepLink: (d: Datos) => `/portal/${s(d.slug)}/notificaciones`,
     },
   };
@@ -630,7 +630,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   [`${EVENTOS.RESERVA_PLAZA_LIBERADA}#SOCIA`]: {
     title: '¡Se ha liberado tu lugar!',
-    body: 'Ha quedado sitio en {clase} del {cuando} y ya tienes lugar confirmado.',
+    body: 'Ha quedado sitio en {clase} del {cuando} y ya tenés lugar confirmado.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
   // Fase 2b: a diferencia de RESERVA_PLAZA_LIBERADA (ya confirmada), esta se
@@ -638,7 +638,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // ACTUAR antes de {hora} o pierde el sitio.
   [`${EVENTOS.RESERVA_OFERTA_LISTA_ESPERA}#SOCIA`]: {
     title: 'Se ha liberado un lugar',
-    body: 'Tienes hasta las {hora} para aceptar tu lugar en {clase} ({cuando}).',
+    body: 'Tenés hasta las {hora} para aceptar tu lugar en {clase} ({cuando}).',
     // P-5 (auditoría 23ª pasada): apuntaba a `/reservas?tab=ESPERA`, una ruta
     // que no existe en la PWA nueva (ni siquiera `/reservas` a secas). La
     // pantalla real es «Mis clases» — ahora con el CTA "Aceptar plaza" que
@@ -657,7 +657,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // de clase asociada) — un solo texto, sin plantilla duplicada por caso.
   [`${EVENTOS.RESERVA_ABANDONADA}#SOCIA`]: {
     title: 'Dejaste algo a medias',
-    body: 'Viste{claseTexto} en nuestra web pero no llegaste a confirmarlo. Si quieres, puedes retomarlo cuando te venga bien.',
+    body: 'Viste{claseTexto} en nuestra web pero no llegaste a confirmarlo. Si querés, podés retomarlo cuando te venga bien.',
     deepLink: (d: Datos) => `/reservar/${s(d.slug)}`,
   },
   // {motivoTexto} explica por qué, igual que en RESERVA_CANCELADA — mismo
@@ -744,7 +744,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // Clase modificada (cambio de horario/sala) → cada socia apuntada
   [`${EVENTOS.CLASE_MODIFICADA}#SOCIA`]: {
     title: 'Tu clase ha cambiado',
-    body: 'Tu clase de {clase} pasa a: {cuando} · {sala}{instructora}. Revisa tu reserva.',
+    body: 'Tu clase de {clase} pasa a: {cuando} · {sala}{instructora}. Revisá tu reserva.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
   // Clase cubierta por otra instructora → cada socia apuntada. Lo primero que
@@ -766,7 +766,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   [`${EVENTOS.CLASE_MODIFICADA}#INSTRUCTOR`]: {
     title: 'Tu clase ha cambiado',
-    body: 'Tu clase de {clase} pasa a: {cuando} · {sala}. Revisa tu horario.',
+    body: 'Tu clase de {clase} pasa a: {cuando} · {sala}. Revisá tu horario.',
     deepLink: (d: Datos) => (d.slug ? `/portal/${s(d.slug)}/equipo/agenda` : `/dashboard`),
   },
   // Sustitución aceptada → la instructora que cubre
@@ -774,14 +774,14 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // «Hoy» de la app del estudio, donde está la tarjeta con «La cubro» / «No puedo».
   [`${EVENTOS.SUSTITUCION_OFRECIDA}#INSTRUCTOR`]: {
     title: 'Te piden cubrir una clase',
-    body: '{clase} el {cuando}{sala}. ¿Puedes cubrirla?',
+    body: '{clase} el {cuando}{sala}. ¿Podés cubrirla?',
     deepLink: (d: Datos) => (d.slug ? `/portal/${s(d.slug)}/equipo` : `/dashboard`),
   },
   // El estudio ha revisado su baja de última hora. Sin el resultado ni la nota:
   // la pantalla bloqueada la ve cualquiera. Lleva a «Hoy», donde está su baja.
   [`${EVENTOS.BAJA_REVISADA}#INSTRUCTOR`]: {
     title: 'El estudio ha revisado tu aviso',
-    body: 'Sobre tu clase de {clase} del {cuando}. Lo tienes en la app.',
+    body: 'Sobre tu clase de {clase} del {cuando}. Lo tenés en la app.',
     deepLink: (d: Datos) => (d.slug ? `/portal/${s(d.slug)}/equipo` : `/dashboard`),
   },
   [`${EVENTOS.SUSTITUCION_ACEPTADA}#INSTRUCTOR`]: {
@@ -794,7 +794,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // propietaria que busque sería mandarla a hacer un trabajo que no le toca.
   [`${EVENTOS.SUSTITUCION_CUBIERTA}#PROPIETARIO`]: {
     title: 'Clase cubierta',
-    body: '{sustituta} cubrirá {clase} del {cuando}{sala}. No tienes que hacer nada.',
+    body: '{sustituta} cubrirá {clase} del {cuando}{sala}. No tenés que hacer nada.',
     deepLink: () => `/sustituciones`,
   },
   [`${EVENTOS.SUSTITUCION_RECHAZADA}#PROPIETARIO`]: {
@@ -810,7 +810,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   }),
   [`${EVENTOS.PAGO_FALLIDO}#SOCIA`]: {
     title: 'Problema con tu pago',
-    body: `No hemos podido cobrar {concepto} (${conMoneda('{importe}')}). Revisa tu método de pago.`,
+    body: `No hemos podido cobrar {concepto} (${conMoneda('{importe}')}). Revisá tu método de pago.`,
     // Donde puede ARREGLARLO, no donde puede verlo: el aviso le pide revisar su
     // método de pago, y una lista de recibos no tiene ningún botón que sirva.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/perfil/pago`,
@@ -857,8 +857,8 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   [`${EVENTOS.RENOVACION_SIN_TARJETA}#SOCIA`]: {
     title: 'Tu renovación está pendiente',
     body: CON_MERCADOPAGO
-      ? `La renovación de {concepto} (${conMoneda('{importe}')}) está pendiente de pago. Toca para pagarla.`
-      : `No hemos podido cobrar {concepto} (${conMoneda('{importe}')}) porque no tienes una tarjeta guardada. Toca para ver cómo pagarla.`,
+      ? `La renovación de {concepto} (${conMoneda('{importe}')}) está pendiente de pago. Tocá para pagarla.`
+      : `No hemos podido cobrar {concepto} (${conMoneda('{importe}')}) porque no tenés una tarjeta guardada. Tocá para ver cómo pagarla.`,
     // Bonos le enseña la renovación con «Pagar ahora» (o «págala en el estudio»
     // si el estudio no cobra online). Pagarla desde ahí guarda la tarjeta.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/bonos`,
@@ -888,20 +888,20 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   [`${EVENTOS.VERIFACTU_ENVIO_PAUSADO}#PROPIETARIO`]: {
     title: 'Se ha pausado el envío de tus facturas a la AEAT',
-    body: '{motivo} Mientras esté pausado, tus facturas se siguen emitiendo pero no se envían. Revísalo en Configuración → Envío a la AEAT.',
+    body: '{motivo} Mientras esté pausado, tus facturas se siguen emitiendo pero no se envían. Revisalo en Configuración → Envío a la AEAT.',
     deepLink: () => `/configuracion/verifactu`,
   },
   [`${EVENTOS.VERIFACTU_PODER_CADUCA}#PROPIETARIO`]: {
     title: 'El poder para enviar tus facturas a la AEAT caduca pronto',
-    body: 'El poder que diste en la AEAT para enviar tus registros de facturación termina el {vigenteHasta}. Puedes prorrogarlo en la sede de la AEAT en los dos meses previos; si no, ese día Centra dejará de enviar y de emitir tus facturas.',
+    body: 'El poder que diste en la AEAT para enviar tus registros de facturación termina el {vigenteHasta}. Podés prorrogarlo en la sede de la AEAT en los dos meses previos; si no, ese día Centra dejará de enviar y de emitir tus facturas.',
     deepLink: () => `/configuracion/verifactu`,
   },
   // {tipoTexto} distingue total de parcial dentro del mismo evento — mismo
   // patrón que {motivoTexto} en RESERVA_CANCELADA. Lo que NO se puede meter en
   // una variable es la prioridad, y por eso el chargeback es un evento aparte.
   ...paraRoles(EVENTOS.PAGO_DEVUELTO, ROLES_POR_AUDIENCIA.mostrador, {
-    title: 'Has devuelto un cobro',
-    body: `Se han devuelto ${conMoneda('{importe}')} a {socia}{tipoTexto}. Revisa si hay que retirarle lo que pagó.`,
+    title: 'Devolviste un cobro',
+    body: `Se han devuelto ${conMoneda('{importe}')} a {socia}{tipoTexto}. Revisá si hay que retirarle lo que pagó.`,
     deepLink: () => `/dashboard`,
   }),
   // {deQuien} viene ya formado (" a {nombre}" o "" si la venta era anónima de
@@ -916,17 +916,17 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // clienta pagó Y perdió lo entregado, y hay que devolvérselo a mano.
   ...paraRoles(EVENTOS.PAGO_DEVOLUCION_FALLIDA, ROLES_POR_AUDIENCIA.mostrador, {
     title: 'Una devolución ha fallado',
-    body: `La devolución de ${conMoneda('{importe}')} a {socia} ha fallado: el cliente NO ha recibido el dinero.{sesionesTexto} Puedes reintentarla desde su ficha.`,
+    body: `La devolución de ${conMoneda('{importe}')} a {socia} ha fallado: el cliente NO ha recibido el dinero.{sesionesTexto} Podés reintentarla desde su ficha.`,
     deepLink: (d: Datos) => (d.socioId ? `/clientas/${s(d.socioId)}` : '/cobros'),
   }),
   ...paraRoles(EVENTOS.PAGO_CHARGEBACK_PERDIDO, ROLES_POR_AUDIENCIA.mostrador, {
-    title: 'Has perdido una disputa',
-    body: `El banco ha dado la razón a {socia}: ${conMoneda('{importe}')} se han perdido definitivamente. Sigue teniendo lo que pagó — revísalo.`,
+    title: 'Perdiste una disputa',
+    body: `El banco ha dado la razón a {socia}: ${conMoneda('{importe}')} se han perdido definitivamente. Sigue teniendo lo que pagó — revisalo.`,
     deepLink: () => `/dashboard`,
   }),
   ...paraRoles(EVENTOS.PAGO_DISPUTADO, ROLES_POR_AUDIENCIA.mostrador, {
     title: 'Un cargo ha sido disputado',
-    body: `{socia} ha impugnado el cargo de {concepto} (${conMoneda('{importe}')}) ante su banco. Tienes hasta el {plazo} para responder con evidencia en Stripe.`,
+    body: `{socia} ha impugnado el cargo de {concepto} (${conMoneda('{importe}')}) ante su banco. Tenés hasta el {plazo} para responder con evidencia en Stripe.`,
     deepLink: () => `/cobros?tab=pendientes`,
   }),
   [`${EVENTOS.SISTEMA_ERROR}#PROPIETARIO`]: {
@@ -939,7 +939,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     // escrita en `{antelacion}`. Sin día relativo («mañana»): en los bordes de
     // medianoche la clase es HOY, y así la frase es verdad siempre.
     title: 'Tu clase es en {antelacion}',
-    body: 'Recuerda: {clase} a las {hora}. ¡Te esperamos!',
+    body: 'Recordá: {clase} a las {hora}. ¡Te esperamos!',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
   [`${EVENTOS.RECORDATORIO_1H}#SOCIA`]: {
@@ -949,19 +949,19 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   [`${EVENTOS.VALORAR_CLASE}#SOCIA`]: {
     title: '¿Qué tal la clase?',
-    body: 'Cuéntanos cómo fue {clase} con {instructora}. Un minuto, y ayudas al estudio.',
+    body: 'Contanos cómo fue {clase} con {instructora}. Un minuto, y ayudas al estudio.',
     // Al detalle de SU reserva: ahí vive la tarjeta de valorar (solo tras asistir).
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/mis-reservas/${s(d.reservaId)}`,
   },
   [`${EVENTOS.BONO_POR_CADUCAR}#SOCIA`]: {
     title: 'Tu bono está por caducar',
-    body: 'Te quedan {sesiones} sesiones y tu bono caduca el {fecha}. Renueva para no perderlas.',
+    body: 'Te quedan {sesiones} sesiones y tu bono caduca el {fecha}. Renová para no perderlas.',
     // «Renueva» es comprar, no consultar: al escaparate.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/comprar`,
   },
   [`${EVENTOS.BONO_AGOTADO}#SOCIA`]: {
     title: 'Se te ha agotado el bono',
-    body: 'Has usado la última sesión de tu bono de {plan}. Renueva para seguir reservando.',
+    body: 'Usaste la última sesión de tu bono de {plan}. Renová para seguir reservando.',
     // Igual que el anterior: «renueva» es comprar.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/comprar`,
   },
@@ -978,7 +978,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // El enlace lleva al HORARIO, no a «mis reservas»: la recuperación se gasta
   // reservando, y mandarla a mirar el pasado no la acerca a usarla.
   [`${EVENTOS.RECUPERACION_OTORGADA}#SOCIA`]: {
-    title: 'Tienes {clases} para recuperar',
+    title: 'Tenés {clases} para recuperar',
     body: 'Cancelaste a tiempo y la semana se cerró sin que pudieras volver. Reserva cuando te venga bien, antes del {fecha}.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar`,
   },
@@ -1020,7 +1020,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   }),
   ...paraRoles(EVENTOS.CONSULTA_CONTACTO, ROLES_POR_AUDIENCIA.mostrador, {
     title: 'Consulta nueva desde tu web',
-    body: 'Alguien te ha escrito desde tu formulario de contacto. Respóndele desde Clientes.',
+    body: 'Alguien te ha escrito desde tu formulario de contacto. Respondele desde Clientes.',
     deepLink: () => `/clientas`,
   }),
   [`${EVENTOS.RIESGO_DEPENDENCIA}#PROPIETARIO`]: {
@@ -1044,8 +1044,8 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   // ── Sistema ──
   [`${EVENTOS.SISTEMA_STRIPE_DESCONECTADO}#PROPIETARIO`]: {
-    title: 'Stripe desconectado — no puedes cobrar',
-    body: 'Se ha desconectado tu cuenta de Stripe: los cobros automáticos están parados. Vuelve a conectarla para seguir cobrando.',
+    title: 'Stripe desconectado — no podés cobrar',
+    body: 'Se ha desconectado tu cuenta de Stripe: los cobros automáticos están parados. Volvé a conectarla para seguir cobrando.',
     deepLink: () => `/configuracion?tab=conexiones#integracion-stripe`,
   },
   // El cajón «API para tu contabilidad», donde están sus webhooks.
@@ -1066,37 +1066,37 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   [`${EVENTOS.SISTEMA_EMAIL_FALLIDO}#PROPIETARIO`]: {
     title: 'Fallan los envíos de email',
-    body: 'Hoy no se han podido entregar algunos correos a tus clientes (último error: {error}). Revisa la configuración de email.',
+    body: 'Hoy no se han podido entregar algunos correos a tus clientes (último error: {error}). Revisá la configuración de email.',
     deepLink: () => `/configuracion?tab=comunicacion`,
   },
   [`${EVENTOS.TRIAL_PROXIMO_A_EXPIRAR}#PROPIETARIO`]: {
     title: 'Prueba gratuita · {dias} días',
-    body: 'Cuando quieras puedes elegir tu plan. Tu estudio y tus datos siguen donde están.',
+    body: 'Cuando quieras podés elegir tu plan. Tu estudio y tus datos siguen donde están.',
     deepLink: () => `/suscripcion`,
   },
   [`${EVENTOS.TRIAL_EXPIRADO}#PROPIETARIO`]: {
     title: 'Tu prueba gratuita ha terminado',
-    body: 'Tus datos están intactos. Elige un plan para volver a entrar en tu estudio.',
+    body: 'Tus datos están intactos. Elegí un plan para volver a entrar en tu estudio.',
     deepLink: () => `/suscripcion`,
   },
   [`${EVENTOS.APP_TIENDA_SIN_PLAN}#PROPIETARIO`]: {
     title: 'Tu app de la App Store, hasta el {fecha}',
-    body: 'Tu plan ya no incluye la app con el nombre de tu estudio. Si vuelves a Estudio o Cadena antes del {fecha}, todo sigue igual; si no, {consecuencia}',
+    body: 'Tu plan ya no incluye la app con el nombre de tu estudio. Si volvés a Estudio o Cadena antes del {fecha}, todo sigue igual; si no, {consecuencia}',
     deepLink: () => `/suscripcion`,
   },
   [`${EVENTOS.APP_TIENDA_PAUSADA}#PROPIETARIO`]: {
     title: 'Tu app queda en pausa',
-    body: 'Tu plan ya no incluye la app con el nombre de tu estudio: {consecuencia} Si vuelves a Estudio o Cadena, la retomamos.',
+    body: 'Tu plan ya no incluye la app con el nombre de tu estudio: {consecuencia} Si volvés a Estudio o Cadena, la retomamos.',
     deepLink: () => `/suscripcion`,
   },
   [`${EVENTOS.EMBUDO_SIN_CLASES_PROGRAMADAS}#PROPIETARIO`]: {
     title: 'Tu estudio todavía no tiene horario',
-    body: 'Sin clases programadas nadie puede reservar. Créalas en el Calendario, con «Crear clase».',
+    body: 'Sin clases programadas nadie puede reservar. Crealas en el Calendario, con «Crear clase».',
     deepLink: () => `/calendario`,
   },
   [`${EVENTOS.EMBUDO_SIN_PRIMERA_RESERVA}#PROPIETARIO`]: {
     title: 'Tu horario está listo: falta que lo sepan tus clientes',
-    body: 'Todavía no ha entrado ninguna reserva. Comparte el enlace de la app de tus clientes por WhatsApp o Instagram: es lo que hace que llegue la primera.',
+    body: 'Todavía no ha entrado ninguna reserva. Compartí el enlace de la app de tus clientes por WhatsApp o Instagram: es lo que hace que llegue la primera.',
     // A «Comparte el enlace de tu app» (components/guia/compartir-desde-enlace.tsx), no a
     // /primeros-pasos: allí no se compartía nada (alta nueva, PR-5).
     deepLink: () => `/dashboard?compartir=1`,
@@ -1105,12 +1105,12 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // (lib/series-avisos.ts), con todas las clases del estudio en un solo aviso.
   ...paraRoles(EVENTOS.SERIES_POR_TERMINAR, ROLES_POR_AUDIENCIA.gerencia, {
     title: '{resumen}',
-    body: '{lista}. Renuévalas, o di que no, desde Resumen.',
+    body: '{lista}. Renovalas, o di que no, desde Resumen.',
     deepLink: () => `/dashboard#decidir-series`,
   }),
   ...paraRoles(EVENTOS.SERIES_POR_TERMINAR_URGENTE, ROLES_POR_AUDIENCIA.gerencia, {
     title: '{resumen}',
-    body: '{lista}. Si no la renuevas, ese hueco se queda sin clase: renuévalas, o di que no, desde Resumen.',
+    body: '{lista}. Si no la renovás, ese hueco se queda sin clase: renovalas, o di que no, desde Resumen.',
     deepLink: () => `/dashboard#decidir-series`,
   }),
   ...paraRoles(EVENTOS.SERIES_RENOVADAS_SOLAS, ROLES_POR_AUDIENCIA.gerencia, {
@@ -1164,30 +1164,30 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     deepLink: () => `/network/mi-perfil`,
   },
   [`${EVENTOS.RED_CONTACTO_SOLICITADO}#INSTRUCTOR`]: {
-    title: 'Un estudio quiere contactar contigo',
-    body: '{estudio} te ha encontrado en Centra Network y quiere hablar contigo.',
+    title: 'Un estudio quiere contactar con vos',
+    body: '{estudio} te ha encontrado en Centra Network y quiere hablar con vos.',
     deepLink: () => `/network/solicitudes`,
   },
   // El único sitio de todo Network donde el cuerpo lleva datos de contacto
   // privados — por diseño (§6 del plan): la aceptación es la única puerta.
   [`${EVENTOS.RED_CONTACTO_ACEPTADO}#PROPIETARIO`]: {
     title: '{profesional} ha aceptado tu solicitud',
-    body: 'Puedes escribirle a {emailContacto}{telefonoTexto}.',
+    body: 'Podés escribirle a {emailContacto}{telefonoTexto}.',
     deepLink: () => `/network`,
   },
   [`${EVENTOS.RED_CONTACTO_ACEPTADO}#MANAGER`]: {
     title: '{profesional} ha aceptado tu solicitud',
-    body: 'Puedes escribirle a {emailContacto}{telefonoTexto}.',
+    body: 'Podés escribirle a {emailContacto}{telefonoTexto}.',
     deepLink: () => `/network`,
   },
   [`${EVENTOS.RED_CONTACTO_ACEPTADO}#RECEPCION`]: {
     title: '{profesional} ha aceptado tu solicitud',
-    body: 'Puedes escribirle a {emailContacto}{telefonoTexto}.',
+    body: 'Podés escribirle a {emailContacto}{telefonoTexto}.',
     deepLink: () => `/network`,
   },
   [`${EVENTOS.RED_CONTACTO_ACEPTADO}#INSTRUCTOR`]: {
     title: '{profesional} ha aceptado tu solicitud',
-    body: 'Puedes escribirle a {emailContacto}{telefonoTexto}.',
+    body: 'Podés escribirle a {emailContacto}{telefonoTexto}.',
     deepLink: () => `/network`,
   },
   [`${EVENTOS.RED_CANDIDATURA_RECIBIDA}#PROPIETARIO`]: {

@@ -24,7 +24,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para apuntar contactos con clientes.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para anotar contactos con clientes.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'socios-contactos', { max: 60, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       .select('id')
       .eq('id', socioId).eq('studio_id', sesion.studioId).is('borrado_en', null)
       .maybeSingle();
-    if (errSocia) return errorInterno('socios:contactos:leer', errSocia, 'No se ha podido leer la ficha. No se ha apuntado nada.');
+    if (errSocia) return errorInterno('socios:contactos:leer', errSocia, 'No se ha podido leer la ficha. No se ha anotado nada.');
     if (!socia) return NextResponse.json({ error: 'No se encuentra este cliente.' }, { status: 404 });
 
     const id = uid();
@@ -60,9 +60,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       creado_por_nombre: sesion.nombre,
       creado_en: en,
     });
-    if (error) return errorInterno('socios:contactos:apuntar', error, 'No se ha podido apuntar el contacto. Vuelve a intentarlo.');
+    if (error) return errorInterno('socios:contactos:apuntar', error, 'No se ha podido anotar el contacto. Volvé a intentarlo.');
     return NextResponse.json({ id, en }, { status: 201 });
   } catch (e) {
-    return errorInterno('socios:contactos', e, 'No se ha podido apuntar el contacto. Vuelve a intentarlo.');
+    return errorInterno('socios:contactos', e, 'No se ha podido anotar el contacto. Volvé a intentarlo.');
   }
 }

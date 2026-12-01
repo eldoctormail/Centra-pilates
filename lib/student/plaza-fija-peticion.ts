@@ -25,11 +25,11 @@ async function enviar(slug: string, cuerpo: Record<string, unknown>): Promise<Re
       headers: { 'Content-Type': 'application/json', ...auth },
       body: JSON.stringify(cuerpo),
     });
-    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado: vuelve a entrar para pedirlo.', sesionCaducada: true };
+    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado: volvé a entrar para pedirlo.', sesionCaducada: true };
     const datos = (await res.json().catch(() => null)) as { solicitudId?: unknown; error?: unknown; resuelta?: unknown; mensaje?: unknown } | null;
     if (!res.ok) {
       // Los textos del servidor ya están escritos para ella («Ya has pedido esta plaza fija…»).
-      return { ok: false, error: typeof datos?.error === 'string' && datos.error ? datos.error : 'No se ha podido enviar. Inténtalo de nuevo.' };
+      return { ok: false, error: typeof datos?.error === 'string' && datos.error ? datos.error : 'No se ha podido enviar. Intentalo de nuevo.' };
     }
     invalidarCatalogo(slug);
     // `resuelta` solo se cree si trae el texto que se le va a enseñar: «ya está dada» sin decir cuál no se pinta.
@@ -40,7 +40,7 @@ async function enviar(slug: string, cuerpo: Record<string, unknown>): Promise<Re
     };
   } catch {
     // Falló la red durante la petición: no se sabe si llegó, así que no se dice que sí.
-    return { ok: false, error: 'Sin conexión: no sabemos si se ha enviado. Comprueba tu conexión y vuelve a mirar.' };
+    return { ok: false, error: 'Sin conexión: no sabemos si se ha enviado. Comprobá tu conexión y volvé a mirar.' };
   }
 }
 
@@ -72,14 +72,14 @@ export async function dejarPlazaFija(slug: string, studioId: string, plazaId: st
       method: 'POST', headers: { 'Content-Type': 'application/json', ...auth },
       body: JSON.stringify({ accion: 'dejar_plaza', studioId, plazaId }),
     });
-    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado: vuelve a entrar.', sesionCaducada: true };
+    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado: volvé a entrar.', sesionCaducada: true };
     const d = (await res.json().catch(() => null)) as Record<string, unknown> | null;
-    if (!res.ok) return { ok: false, error: typeof d?.error === 'string' && d.error ? d.error : 'No se ha podido dejar tu clase fija. Inténtalo de nuevo.' };
+    if (!res.ok) return { ok: false, error: typeof d?.error === 'string' && d.error ? d.error : 'No se ha podido dejar tu clase fija. Intentalo de nuevo.' };
     invalidarCatalogo(slug);
     const n = (k: string) => (typeof d?.[k] === 'number' ? (d[k] as number) : 0);
     return { ok: true, plazas: n('plazas'), canceladas: n('canceladas'), mantenidas: n('mantenidas'), fallidas: n('fallidas'), sinDejar: n('sinDejar') };
   } catch {
     // Falló la red: no se sabe si llegó, así que no se dice que sí.
-    return { ok: false, error: 'Sin conexión: no sabemos si se ha dejado. Comprueba tu conexión y vuelve a mirar.' };
+    return { ok: false, error: 'Sin conexión: no sabemos si se ha dejado. Comprobá tu conexión y volvé a mirar.' };
   }
 }

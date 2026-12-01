@@ -12,7 +12,7 @@ export function WhileYouSlept({ items }: { items: { icono: string; texto: string
       <CardContent className="flex flex-col gap-3">
         <div>
           <h3 className="font-heading text-[15px] font-semibold text-foreground">Mientras dormías, esto es lo que hice</h3>
-          <p className="text-[12px] text-muted-foreground">Cosas de rutina que ya no tienes que tocar.</p>
+          <p className="text-[12px] text-muted-foreground">Cosas de rutina que ya no tenés que tocar.</p>
         </div>
         <ul className="flex flex-col gap-2.5">
           {items.map((item, i) => (

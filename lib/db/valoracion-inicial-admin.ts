@@ -163,7 +163,7 @@ export async function guardarValoracionInicial(params: {
     // que queda es un borrador válido al que le falta un trozo, que es un
     // estado correcto y recuperable. Envolverlo en una RPC transaccional sería
     // maquinaria para un invariante que no existe.
-    if (e2) return { error: 'Hemos guardado parte, pero no todo. Inténtalo de nuevo.' };
+    if (e2) return { error: 'Hemos guardado parte, pero no todo. Intentalo de nuevo.' };
   }
 
   return { ok: true, id, estado: completar ? 'COMPLETADA' : 'EN_PROGRESO' };

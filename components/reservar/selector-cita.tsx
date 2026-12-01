@@ -108,7 +108,7 @@ export function SelectorCita({ servicios, inicial, foto, enfocar = false, onCont
 
         <div style={{ padding: `${margen} ${margen} 0`, minWidth: 0 }}>
           <h2 id={`${id}-t`} style={{ fontFamily: serif, fontSize: cq(22, 3.6, 26), lineHeight: 1.15, fontWeight: pesoTitular(700), color: 'var(--portal-ink)', margin: 0 }}>
-            Selecciona tu cita
+            Seleccioná tu cita
           </h2>
           <p style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--portal-muted)', marginTop: 6 }}>
             Sesiones individuales con el equipo.

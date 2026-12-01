@@ -282,7 +282,7 @@ test('con la página oculta no reserva nadie de fuera, aunque todo lo demás est
     { estado: 'NO', motivo: 'PAGINA_OCULTA', conClave: false }, 'va antes que todo: no es de una clase');
   // Y el aviso no dice que está abierta, ni el párrafo tampoco.
   const conClave = leerRespuestaPuedeReservar(JSON.parse(JSON.stringify({ estado: 'NO', motivo: 'PAGINA_OCULTA', conClave: true })));
-  assert.match(avisoListo(conClave, null) ?? '', /^Tu página está oculta: .* solo podrá reservar quien entre con tu clave\. Para abrirla, ve a Configuración > Mi app y mi web > Ocultar tu página\.$/);
+  assert.match(avisoListo(conClave, null) ?? '', /^Tu página está oculta: .* solo podrá reservar quien entre con tu clave\. Para abrirla, andá a Configuración > Mi app y mi web > Ocultar tu página\.$/);
   assert.match(avisoListo({ estado: 'NO', motivo: 'PAGINA_OCULTA', conClave: false }, null) ?? '', /sin clave: .* desde fuera no puede reservar nadie/);
   assert.match(avisoListo({ estado: 'NO', motivo: 'PAGINA_OCULTA' }, null) ?? '', /^Tu página está oculta: /);
   assert.equal(finalDelParrafo(conClave, null), null);
@@ -387,7 +387,7 @@ test('el párrafo no dice nada de la página hasta saberlo', () => {
 test('los avisos con fecha la escriben en el día del estudio', () => {
   const abre = instanteDeApertura('2026-10-22T09:00:00Z', 7, null).toISOString();
   assert.equal(avisoListo({ estado: 'NO', motivo: 'ANTELACION', abreEl: abre, antelacionDias: 7 }, null),
-    'Solo dejas reservar con 7 días de antelación: tu primera clase no se podrá reservar hasta el 15 de octubre.');
+    'Solo dejás reservar con 7 días de antelación: tu primera clase no se podrá reservar hasta el 15 de octubre.');
   assert.match(avisoListo({ estado: 'NO', motivo: 'ANTELACION', abreEl: abre, antelacionDias: 1 }, null) ?? '', /con 1 día de/);
   // Sin la fecha no se inventa una frase: vuelve el aviso de siempre.
   assert.equal(avisoListo({ estado: 'NO', motivo: 'ANTELACION' }, 'aviso'), 'aviso');

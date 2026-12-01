@@ -34,12 +34,12 @@ export function correoMargenGratis(p: {
 
   const c = p.tipo === 'inicio'
     ? {
-        asunto: `${estudio}: tienes hasta el ${fecha} para elegir plan`,
+        asunto: `${estudio}: tenés hasta el ${fecha} para elegir plan`,
         titular: 'Tu estudio está creciendo',
         parrafos: [
           `${estudio} ha pasado de ${LIMITE_RESERVAS_MES} reservas en los últimos 30 días, el límite de Founding Studio gratis.`,
           `Hasta el ${fecha} todo sigue igual. Ese día el panel se cierra hasta que te pases a ${planDePago}`,
-          `La app de tus clientas sigue funcionando. Si vuelves a ${LIMITE_RESERVAS_MES} o menos, entra en el panel antes de ese día para que lo contemos de nuevo y el plazo se quite.`,
+          `La app de tus clientas sigue funcionando. Si volvés a ${LIMITE_RESERVAS_MES} o menos, entra en el panel antes de ese día para que lo contemos de nuevo y el plazo se quite.`,
         ],
       }
     : {
@@ -47,8 +47,8 @@ export function correoMargenGratis(p: {
         titular: p.diasRestantes === 1 ? 'Queda 1 día' : `Quedan ${p.diasRestantes} días`,
         parrafos: [
           `En la última cuenta, ${estudio} seguía por encima de ${LIMITE_RESERVAS_MES} reservas en 30 días.`,
-          `El ${fecha} se cierra el panel si no te has pasado a ${planDePago}`,
-          `No se borra nada y la app de tus clientas sigue funcionando. Si ya has bajado a ${LIMITE_RESERVAS_MES} o menos, entra en el panel antes de ese día para que lo contemos de nuevo.`,
+          `El ${fecha} se cierra el panel si no te pasaste a ${planDePago}`,
+          `No se borra nada y la app de tus clientas sigue funcionando. Si ya bajaste a ${LIMITE_RESERVAS_MES} o menos, entra en el panel antes de ese día para que lo contemos de nuevo.`,
         ],
       };
 
@@ -58,7 +58,7 @@ export function correoMargenGratis(p: {
     titular: c.titular,
     parrafos: c.parrafos,
     boton: { href: p.urlPlan, texto: 'Ver mi plan' },
-    motivo: `Te escribimos porque eres la propietaria de ${estudio} en Centra.`,
+    motivo: `Te escribimos porque sos la propietaria de ${estudio} en Centra.`,
   });
   return { asunto: c.asunto, preheader, html };
 }

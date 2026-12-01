@@ -47,7 +47,7 @@ export function ofrecerAlta(estado: EstadoEstudioVerifactu): boolean {
 /** En qué punto está el alta, dicho para la propietaria. */
 export function pasoDelAlta(estado: EstadoEstudioVerifactu): string {
   switch (estado) {
-    case 'SIN_CONFIGURAR': return 'Todavía no has autorizado el envío a la AEAT.';
+    case 'SIN_CONFIGURAR': return 'Todavía no autorizaste el envío a la AEAT.';
     case 'PENDIENTE_AUTORIZACION': return 'Falta tu autorización en la AEAT.';
     case 'AUTORIZACION_EN_REVISION': return 'Centra está comprobando tu autorización en la AEAT.';
     case 'VERIFICADO': return 'Tu autorización está comprobada: falta que Centra active el envío.';
@@ -59,7 +59,7 @@ export const SOLO_CON_ENVIO_ACTIVO =
   'Veri*Factu envía el registro de cada factura a la AEAT: se puede activar el día que se activa tu envío. Mientras tanto, tus facturas salen igual, sin envío.';
 
 export const SIN_PODER_VIGENTE =
-  'Tu autorización a la AEAT ya no está vigente. Sin ella Centra no puede enviar tus facturas: siguen saliendo, sin envío, hasta que la renueves. Si este año ya facturabas con Veri*Factu, la norma obliga a seguir así: háblalo con tu asesoría.';
+  'Tu autorización a la AEAT ya no está vigente. Sin ella Centra no puede enviar tus facturas: siguen saliendo, sin envío, hasta que la renueves. Si este año ya facturabas con Veri*Factu, la norma obliga a seguir así: hablalo con tu asesoría.';
 
 export const ALTA_AUN_CERRADA =
   'Veri*Factu envía el registro de cada factura a la AEAT, y ese envío todavía no está abierto a los estudios. Mientras tanto, tus facturas salen igual, sin envío.';
@@ -76,5 +76,5 @@ export function finDePermanencia(hoy: Date): string {
 
 /** Lo que se le dice al dejar de emitir con el envío ya activado. */
 export function avisoPermanencia(hoy: Date): string {
-  return `Tu facturación funciona como Veri*Factu, y la norma obliga a seguir así hasta el ${finDePermanencia(hoy)} (Orden HAC/1177/2024, art. 17.2): hasta esa fecha, tus facturas tienen que salir por otro sistema Veri*Factu. Háblalo antes con tu asesoría.`;
+  return `Tu facturación funciona como Veri*Factu, y la norma obliga a seguir así hasta el ${finDePermanencia(hoy)} (Orden HAC/1177/2024, art. 17.2): hasta esa fecha, tus facturas tienen que salir por otro sistema Veri*Factu. Hablalo antes con tu asesoría.`;
 }

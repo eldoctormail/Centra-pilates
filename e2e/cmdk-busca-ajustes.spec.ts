@@ -58,8 +58,8 @@ async function panel(page: Page, { comoRecepcion = false } = {}) {
 // El disparador de verdad es el botón de la barra superior (ver
 // e2e/buscador-global-secciones.spec.ts): el del menú lateral no está en todas.
 async function abrirBuscador(page: Page) {
-  await page.getByRole('button', { name: /Qué quieres hacer o buscar/ }).click({ timeout: 30_000 });
-  const input = page.getByPlaceholder('¿Qué quieres hacer? O busca un cliente, clase o pago…');
+  await page.getByRole('button', { name: /Qué querés hacer o buscar/ }).click({ timeout: 30_000 });
+  const input = page.getByPlaceholder('¿Qué querés hacer? O busca un cliente, clase o pago…');
   await expect(input).toBeVisible();
   return input;
 }

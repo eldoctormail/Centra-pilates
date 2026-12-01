@@ -83,7 +83,7 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
   // Plaza fija desde su app (migr 20260915231920): PIDE, no cambia. El ajuste del
   // estudio lo resuelve el servidor (`lib/studio-seo.ts`), encendido en e2e con
   // `E2E_PLAZA_FIJA_APP` (playwright.config.ts).
-  test('Mis clases → Fijas: pide una pausa de su clase fija y queda a la espera del estudio', async ({ page }) => {
+  test('Mis clases → Fijas: pedí una pausa de su clase fija y queda a la espera del estudio', async ({ page }) => {
     await montar(page);
     let intentos = 0;
     let cuerpo: Record<string, unknown> | null = null;
@@ -107,7 +107,7 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
     expect(cuerpo).toMatchObject({ accion: 'solicitar_pausa', plazaId: 'pf-1', hasta: '2026-08-26' });
     // Hasta que el estudio conteste, su plaza sigue igual: lo pedido se dice, y que se reserva sola también.
     await expect(tarjeta.getByTestId('clase-fija-estado')).toHaveText('Pausa pedida');
-    await expect(tarjeta.getByTestId('plaza-fija-reservada-sola')).toHaveText('Se reserva sola cada semana. Tú solo avisa si un día no vas.');
+    await expect(tarjeta.getByTestId('plaza-fija-reservada-sola')).toHaveText('Se reserva sola cada semana. Vos solo avisa si un día no vas.');
   });
 
   test('si el servidor dice que no, la app no dice que sí', async ({ page }) => {
@@ -115,7 +115,7 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
     let intentos = 0;
     await page.route('**/api/public/plaza-fija', (r) => {
       intentos++;
-      return r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'Ya has pedido una pausa para esta clase fija: tu estudio te contestará.' }) });
+      return r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'Ya pediste una pausa para esta clase fija: tu estudio te contestará.' }) });
     });
 
     await page.goto(`${base}/mis-reservas?tab=fijas`);
@@ -125,7 +125,7 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
     await page.getByLabel('Hasta').fill('2026-08-26');
     await page.getByRole('button', { name: 'Pedir la pausa' }).click();
 
-    await expect(page.getByText(/Ya has pedido una pausa para esta clase fija/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Ya pediste una pausa para esta clase fija/)).toBeVisible({ timeout: 30_000 });
     expect(intentos).toBeGreaterThan(0);
     await expect(page.getByText(/Pausa pedida del/)).toHaveCount(0);
   });
@@ -148,13 +148,13 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
 
     // Antes de confirmar: qué pasa, con la ventana REAL del estudio (12 h en el fixture). Y no se ha enviado nada.
     const aviso = page.getByTestId('dejar-aviso');
-    await expect(aviso).toContainText('Se cancelan las clases que tienes reservadas');
+    await expect(aviso).toContainText('Se cancelan las clases que tenés reservadas');
     await expect(aviso).toContainText('menos de 12 h');
     await expect(aviso).not.toContainText('varios días');
     expect(intentos, 'abrir la confirmación no envía nada').toBe(0);
 
     await page.getByRole('button', { name: 'Sí, dejarla' }).click();
-    await expect(page.getByText('Has dejado tu clase fija · se han cancelado 3 clases reservadas · mantienes 1 clase, que ya está dentro del plazo de cancelación.')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Dejaste tu clase fija · se han cancelado 3 clases reservadas · mantenés 1 clase, que ya está dentro del plazo de cancelación.')).toBeVisible({ timeout: 30_000 });
     expect(intentos).toBeGreaterThan(0);
     expect(cuerpo).toMatchObject({ accion: 'dejar_plaza', plazaId: 'pf-1' });
     expect(Object.keys(cuerpo as object)).not.toContain('socioId');
@@ -180,7 +180,7 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
     let intentos = 0;
     await page.route('**/api/public/plaza-fija', (r) => {
       intentos++;
-      return r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: 'Tu estudio gestiona las clases fijas en recepción: pídeselo a ellos.' }) });
+      return r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: 'Tu estudio gestiona las clases fijas en recepción: pedíselo a ellos.' }) });
     });
     await page.goto(`${base}/mis-reservas?tab=fijas`);
     const tarjeta = page.getByTestId('mi-clase-fija');
@@ -190,7 +190,7 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
 
     await expect(page.getByRole('alert').filter({ hasText: 'Tu estudio gestiona las clases fijas en recepción' })).toBeVisible({ timeout: 30_000 });
     expect(intentos, 'la petición salió de verdad').toBeGreaterThan(0);
-    await expect(page.getByText(/Has dejado tu clase fija/)).toHaveCount(0);
+    await expect(page.getByText(/Dejaste tu clase fija/)).toHaveCount(0);
     // La confirmación sigue abierta para reintentar o mantenerla, y la plaza sigue en la lista.
     await expect(page.getByTestId('dejar-aviso')).toBeVisible();
     await page.getByRole('button', { name: 'Mantenerla' }).click();
@@ -205,7 +205,7 @@ test.describe('Student PWA · clase fija y recuperaciones', () => {
     await page.getByRole('button', { name: /^Cancelar$/ }).first().click({ timeout: 30_000 });
     await page.getByRole('button', { name: /^Sí, cancelar/ }).click();
     // `fechaCorta('2026-09-11')` → «vie 11 sep»: se comprueba el día y el número.
-    await expect(page.getByText(/tienes una clase para recuperar hasta el \w+ 11 \w+/i)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/tenés una clase para recuperar hasta el \w+ 11 \w+/i)).toBeVisible({ timeout: 30_000 });
   });
 });
 
@@ -301,7 +301,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     await expect(page.getByTestId('auto-reservable')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Pedir clase fija' })).toHaveCount(0);
     // La hoja cerrada sigue en el DOM (inert, fuera de pantalla, como todas las hojas): lo que importa es que no se ve.
-    await expect(page.getByText(/¿Vienes los/)).not.toBeInViewport();
+    await expect(page.getByText(/¿Venís los/)).not.toBeInViewport();
 
     await page.getByRole('button', { name: /^Reservar clase$/ }).first().click();
     await page.getByRole('button', { name: /^confirmar/i }).click();
@@ -323,7 +323,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     await interruptor.click();
     const hoja = page.getByTestId('auto-reservable-hoja');
     await expect(hoja).toBeVisible();
-    await expect(hoja).toContainText(/¿Vienes los miércoles a las \d{2}:\d{2}\?/);
+    await expect(hoja).toContainText(/¿Venís los miércoles a las \d{2}:\d{2}\?/);
     await expect(hoja).toContainText('Tu estudio tiene que confirmarla');
     await expect(hoja.getByRole('button', { name: 'Sin fin' })).toHaveAttribute('aria-pressed', 'true');
     await expect(hoja.getByTestId('clase-fija-hasta')).toHaveText('Sin fecha de fin');
@@ -347,7 +347,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     await expect(interruptor).toHaveAttribute('data-estado', 'pendiente', { timeout: 30_000 });
     await expect(interruptor).toHaveAttribute('aria-checked', 'false');
     // Para un lector de pantalla «desactivado» no basta: el interruptor lleva su descripción («ya la has pedido…»).
-    await expect(interruptor).toHaveAccessibleDescription(/Ya la has pedido/);
+    await expect(interruptor).toHaveAccessibleDescription(/Ya la pediste/);
     expect(visto.intentos, 'la petición salió de verdad').toBe(1);
     // Viaja la DURACIÓN, no una fecha: la fecha de fin la calcula el servidor.
     expect(visto.cuerpo).toMatchObject({ accion: 'solicitar_plaza', sesionId: SESION_ID, duracionMeses: 6 });
@@ -369,7 +369,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
 
   test('aprobación automática: si el servidor la da al instante, se enciende con SU texto', async ({ page }) => {
     await montarClaseQueSeRepite(page, 'cuota');
-    const dicho = 'Tu clase fija de los miércoles a las 10:00 está confirmada. Ya tienes reservada la próxima clase.';
+    const dicho = 'Tu clase fija de los miércoles a las 10:00 está confirmada. Ya tenés reservada la próxima clase.';
     const visto = await contarPeticiones(page, { status: 200, body: { ok: true, solicitudId: 'spf-9', resuelta: true, mensaje: dicho } });
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const interruptor = interruptorDe(page);
@@ -393,13 +393,13 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
 
   test('si el servidor dice que no, la hoja sigue abierta con el motivo y NO se enciende', async ({ page }) => {
     await montarClaseQueSeRepite(page, 'cuota');
-    const visto = await contarPeticiones(page, { status: 409, body: { error: 'Ya tienes otra clase a esa hora.' } });
+    const visto = await contarPeticiones(page, { status: 409, body: { error: 'Ya tenés otra clase a esa hora.' } });
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const interruptor = interruptorDe(page);
     await interruptor.click({ timeout: 30_000 });
     const hoja = page.getByTestId('auto-reservable-hoja');
     await hoja.getByRole('button', { name: 'Hacerla mi clase fija' }).click();
-    await expect(hoja.getByRole('alert')).toContainText('Ya tienes otra clase a esa hora.', { timeout: 30_000 });
+    await expect(hoja.getByRole('alert')).toContainText('Ya tenés otra clase a esa hora.', { timeout: 30_000 });
     expect(visto.intentos, 'el camino de fallo sí intentó pedirla').toBeGreaterThan(0);
     await expect(interruptor).toHaveAttribute('data-estado', 'apagado');
   });
@@ -409,12 +409,12 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     await interruptorDe(page).click({ timeout: 30_000 });
     await expect(page.getByTestId('auto-reservable-hoja')).toContainText('Tu estudio tiene que confirmarla');
-    await expect(page.getByText(/Si cumples las reglas de tu estudio/)).toHaveCount(0);
+    await expect(page.getByText(/Si cumplís las reglas de tu estudio/)).toHaveCount(0);
 
     // El estudio con la aprobación automática (en e2e, el slug propio: una variable global lo encendería en todas las specs).
     await page.goto('/portal/tentare-aprobacion-auto/reservar/' + SESION_ID, { waitUntil: 'domcontentloaded' });
     await interruptorDe(page).click({ timeout: 30_000 });
-    await expect(page.getByTestId('auto-reservable-hoja')).toContainText(/Si cumples las reglas de tu estudio, se te da al momento/);
+    await expect(page.getByTestId('auto-reservable-hoja')).toContainText(/Si cumplís las reglas de tu estudio, se te da al momento/);
   });
 
   test('pedida: sale pendiente y anularla manda SU petición; solo se apaga cuando el servidor lo confirma', async ({ page }) => {
@@ -447,8 +447,8 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
 
     await interruptor.click();
     const aviso = page.getByTestId('dejar-aviso');
-    await expect(aviso).toContainText('Se cancelan las clases que tienes reservadas');
-    await expect(aviso).not.toContainText('los dejas todos');
+    await expect(aviso).toContainText('Se cancelan las clases que tenés reservadas');
+    await expect(aviso).not.toContainText('los dejás todos');
     expect(intentos, 'abrir la confirmación no envía nada').toBe(0);
     await expect(interruptor).toHaveAttribute('data-estado', 'encendido');
 
@@ -464,7 +464,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     let intentos = 0;
     await page.route('**/api/public/plaza-fija', (r) => {
       intentos++;
-      return r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'No se ha podido dejar tu clase fija. Inténtalo de nuevo o habla con tu estudio.' }) });
+      return r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'No se ha podido dejar tu clase fija. Intentalo de nuevo o hablá con tu estudio.' }) });
     });
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const interruptor = interruptorDe(page);
@@ -483,7 +483,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     const interruptor = interruptorDe(page);
     await expect(interruptor).toHaveAttribute('data-estado', 'encendido', { timeout: 30_000 });
     await interruptor.click();
-    await expect(page.getByTestId('dejar-aviso')).toContainText('Es una clase fija de varios días: los dejas todos.');
+    await expect(page.getByTestId('dejar-aviso')).toContainText('Es una clase fija de varios días: los dejás todos.');
   });
 
   test('⚠️ tras activarla, la ficha de detrás vuelve a leer sus datos (puede que esta clase ya esté reservada)', async ({ page }) => {
@@ -662,7 +662,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
 
   test('cambiar cuántas clases vuelve a mirar y abre un intento NUEVO; si el servidor dice que no, se enseña el motivo', async ({ page }) => {
     await montarClaseQueSeRepite(page, 'bono');
-    const visto = await montarLote(page, { reservar: () => ({ status: 409, body: { error: 'Para reservar varias clases de una vez necesitas un bono con sesiones que cubra esta clase.', codigo: 'sin-bono' } }) });
+    const visto = await montarLote(page, { reservar: () => ({ status: 409, body: { error: 'Para reservar varias clases de una vez necesitás un bono con sesiones que cubra esta clase.', codigo: 'sin-bono' } }) });
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const bloque = page.getByTestId('reservar-proximas');
     await expect(bloque.getByTestId('proxima-ocurrencia')).toHaveCount(4, { timeout: 30_000 });
@@ -671,7 +671,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     expect(visto.previsualizaciones.map((p) => p.n)).toEqual(expect.arrayContaining([4, 2]));
 
     await bloque.getByRole('button', { name: 'Reservar 2 clases' }).click();
-    await expect(bloque.getByTestId('proximas-error')).toContainText('necesitas un bono con sesiones', { timeout: 30_000 });
+    await expect(bloque.getByTestId('proximas-error')).toContainText('necesitás un bono con sesiones', { timeout: 30_000 });
     expect(visto.reservas.length, 'el camino de fallo sí intentó reservar').toBe(1);
     await expect(bloque.getByTestId('proximas-hecho')).toHaveCount(0);
   });
@@ -710,7 +710,7 @@ test.describe('Student PWA · clases fijas · enlaces viejos', () => {
     await expect(vacia.getByRole('heading', { name: 'Tu clase, cada semana' })).toBeVisible({ timeout: 30_000 });
     // En e2e el estudio deja pedirla desde la app (E2E_PLAZA_FIJA_APP): los pasos hablan del interruptor.
     // Sin ese ajuste dicen «Pídesela a tu estudio» (lo fija `clase-fija-vista.test.ts`: es del servidor, no se cambia por test).
-    await expect(vacia.getByRole('listitem')).toHaveText([/Abre la clase a la que vas siempre$/, /Activa «Clase fija» y elige hasta cuándo$/, /Tu estudio la confirma y ya está$/]);
+    await expect(vacia.getByRole('listitem')).toHaveText([/Abrí la clase a la que vas siempre$/, /Activa «Clase fija» y elige hasta cuándo$/, /Tu estudio la confirma y ya está$/]);
     // El interruptor de muestra no es un control de verdad: nada que tocar aquí.
     await expect(vacia.getByRole('switch')).toHaveCount(0);
     await expect(vacia.getByRole('link', { name: 'Ver el horario' })).toHaveAttribute('href', `${base}/reservar`);
@@ -802,7 +802,7 @@ test.describe('Student PWA · tu clase fija', () => {
     await expect(tarjeta).toBeVisible({ timeout: 30_000 });
     await expect(tarjeta.getByTestId('clase-fija-mia')).toContainText('Jueves 10:00');
     await expect(tarjeta.getByTestId('clase-fija-mia')).toContainText('Reformer · Sala 1 · con Ana');
-    await expect(tarjeta.getByTestId('plaza-fija-reservada-sola')).toHaveText('Se reserva sola cada semana. Tú solo avisa si un día no vas.');
+    await expect(tarjeta.getByTestId('plaza-fija-reservada-sola')).toHaveText('Se reserva sola cada semana. Vos solo avisa si un día no vas.');
 
     // Las tres que el motor le tiene reservadas, y NO la que reservó a mano.
     const proximas = tarjeta.getByTestId('proximas-clases-fijas');
@@ -811,7 +811,7 @@ test.describe('Student PWA · tu clase fija', () => {
     await expect(proximas.getByRole('button', { name: /No puedo asistir$/ })).toHaveCount(3);
     // Y cambiarla de día u hora: no se hace desde la app, se escribe al estudio (una fila más de su lista).
     await expect(tarjeta.getByTestId('cambiar-clase-fija').getByRole('link')).toHaveAttribute('href', `${base}/mensajes`);
-    await expect(tarjeta.getByTestId('cambiar-clase-fija')).toContainText('Escribe al estudio');
+    await expect(tarjeta.getByTestId('cambiar-clase-fija')).toContainText('Escribí al estudio');
   });
 
   test('su próxima clase abre su ficha, como en el horario; y cada día del mes, la suya', async ({ page }) => {
@@ -848,7 +848,7 @@ test.describe('Student PWA · tu clase fija', () => {
 
     // Antes de confirmar se le dice qué toca: solo esta clase, y nada de «tu bono».
     const aviso = page.getByTestId('no-puedo-aviso');
-    await expect(aviso).toContainText('Solo cancelas esta clase. Tu clase fija de los jueves sigue activa');
+    await expect(aviso).toContainText('Solo cancelás esta clase. Tu clase fija de los jueves sigue activa');
     await expect(aviso).not.toContainText('bono');
     await page.getByRole('button', { name: 'Sí, no puedo asistir' }).click();
 
@@ -882,7 +882,7 @@ test.describe('Student PWA · tu clase fija', () => {
     await expect(page.getByText('Tu clase fija ✓').first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Tu clase fija ✓')).toHaveCount(6);
     await expect(page.getByText('Reservada ✓')).toHaveCount(1);
-    await expect(page.getByTestId('fijas-ocultas')).toHaveText('Y 3 clases más de tu clase fija, ya reservadas: irán apareciendo aquí según se acerquen.');
+    await expect(page.getByTestId('fijas-ocultas')).toHaveText('Y 3 clases más de tu clase fija, ya reservadas: irán apareciendo acá según se acerquen.');
   });
 
   test('«Mis clases»: con pocas clases fijas no hay nada que acotar ni aviso de «más»', async ({ page }) => {
@@ -924,7 +924,7 @@ test.describe('Student PWA · tu clase fija · calendario del mes', () => {
     // Un miércoles no le toca: ni marca ni enlace.
     await expect(cal.locator('[data-fecha="2026-08-19"]')).toHaveCount(0);
     await expect(cal.getByRole('list', { name: 'Leyenda' })).toContainText('Reservada');
-    await expect(page.getByTestId('clase-fija-cambios')).toContainText('¿Un día no puedes venir?');
+    await expect(page.getByTestId('clase-fija-cambios')).toContainText('¿Un día no podés venir?');
   });
 
   test('el día que no va sale distinto, y un día con clase sin reserva lo dice', async ({ page }) => {
@@ -942,7 +942,7 @@ test.describe('Student PWA · tu clase fija · calendario del mes', () => {
     await expect(dia(page, '2026-08-20').locator('[data-marca="NO_VA"]')).toHaveCount(1);
     await expect(dia(page, '2026-08-27').locator('[data-marca="SIN_RESERVA"]')).toHaveCount(1);
     await expect(dia(page, '2026-08-27')).toHaveAttribute('aria-label', /jueves 27 de agosto: 10:00, sin reservar/);
-    await expect(page.getByText('Si un día sale sin reservar, pregúntale a tu estudio')).toBeVisible();
+    await expect(page.getByText('Si un día sale sin reservar, preguntale a tu estudio')).toBeVisible();
   });
 
   test('se pasa de mes hasta donde hay clases, y no antes de hoy', async ({ page }) => {
@@ -1055,7 +1055,7 @@ test.describe('Student PWA · tu clase fija · no voy', () => {
     await page.getByTestId('semana-clase-fija').first().click({ timeout: 30_000 });
     await page.getByRole('button', { name: 'Sí, no puedo asistir' }).click();
     const linea = page.getByTestId('no-voy-resultado');
-    await expect(linea).toContainText(/Tienes una clase para recuperar hasta el \w+ 11 \w+: úsala desde el horario/, { timeout: 30_000 });
+    await expect(linea).toContainText(/Tenés una clase para recuperar hasta el \w+ 11 \w+: usala desde el horario/, { timeout: 30_000 });
     await expect(linea.getByTestId('volver-a-reservarla')).toHaveCount(0);
   });
 

@@ -65,7 +65,7 @@ test('si el pago no sale, devuelve el uso del tope global una sola vez y nunca p
   assert.ok(devuelve < suelta, `${fichero}: devolver el uso tiene que ir antes de soltar el consumo del cliente`);
   assert.ok(
     registrar.cuerpo.search(/UPDATE\s+public\.codigos_descuento\s+c\s+SET\s+usos/i) < registrar.cuerpo.search(/INSERT\s+INTO\s+public\.codigos_descuento_consumos/i),
-    `${registrar.fichero}: la venta coge el código antes que el consumo`,
+    `${registrar.fichero}: la venta toma el código antes que el consumo`,
   );
 });
 

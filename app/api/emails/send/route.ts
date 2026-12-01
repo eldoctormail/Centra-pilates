@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey || apiKey.startsWith('re_XXXX')) {
-    return json('Resend no configurado. Añade RESEND_API_KEY en .env.local', 503);
+    return json('Resend no configurado. Agregá RESEND_API_KEY en .env.local', 503);
   }
 
   const resend = new Resend(apiKey);
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
   // libre con la marca del estudio. Aquí va el techo del rol; que la clase de
   // una cancelación sea del estudio se comprueba abajo, contra la BD.
   if (!puedeEnviarEmail(sesion.rol, tipo)) {
-    return json('No tienes permiso para enviar este email.', 403);
+    return json('No tenés permiso para enviar este email.', 403);
   }
 
   // Direcciones de ejemplo (RFC 2606): se cortan ANTES de llamar a Resend, igual
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
   // rechaza de todas formas, pero con un error suyo en inglés; aquí le decimos qué
   // arreglar y nos ahorramos la llamada. Ver lib/emails/dominios-reservados.ts.
   if (esDominioReservado(to)) {
-    return json(`${toName || to} tiene un email de ejemplo (${to}), no una dirección real. Corrígelo en su ficha para que reciba los avisos.`, 400);
+    return json(`${toName || to} tiene un email de ejemplo (${to}), no una dirección real. Corregilo en su ficha para que reciba los avisos.`, 400);
   }
 
   // Auditoría 23ª pasada (4-sep-2026), P-4: el destinatario tiene que ser una
@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
     if (!sesionId) return json('Falta la clase del aviso.', 400);
     const r = await clasesParaAviso(admin, sesion, [sesionId]);
     if (!r) return json('No se ha podido comprobar la clase.', 500);
-    if (r.ajenas > 0) return json('No tienes permiso para avisar de esta clase.', 403);
+    if (r.ajenas > 0) return json('No tenés permiso para avisar de esta clase.', 403);
     const clase = r.clases[0];
     if (!clase) return json('Sesión no encontrada', 404);
     // Una cancelación, de una clase cancelada en la BD; el resto, de una en pie.
@@ -272,7 +272,7 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     return errorInterno('emails:send', error,
-      'No se ha podido enviar el email. Comprueba que la dirección sea correcta e inténtalo de nuevo.');
+      'No se ha podido enviar el email. Comprobá que la dirección sea correcta e intentalo de nuevo.');
   }
 
   return NextResponse.json({ id: data?.id });

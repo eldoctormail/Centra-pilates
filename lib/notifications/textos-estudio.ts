@@ -77,7 +77,7 @@ export function validarTexto(evento: string, t: TextoAviso): string | null {
   const ajenas = variablesDe(`${title} ${body}`).filter(v => !permitidas.has(v));
   if (ajenas.length) return `Este aviso no sabe rellenar ${ajenas.map(v => `{${v}}`).join(', ')}.`;
   if (CONCORDANCIA_ROTA.test(`${title} ${body}`)) {
-    return 'Con 1 hora diría «faltan 1 hora». Usa «falta… (con el verbo)», que concuerda sola: «falta 1 hora», «faltan 30 minutos».';
+    return 'Con 1 hora diría «faltan 1 hora». Usá «falta… (con el verbo)», que concuerda sola: «falta 1 hora», «faltan 30 minutos».';
   }
   return null;
 }
@@ -143,7 +143,7 @@ const MUESTRA: Record<string, string> = {
   precioNuevo: conMoneda(75), clases: '1 clase', remitente: 'Ana', quienEscribe: 'Pilates Luz', autor: 'El estudio',
   previsualizacion: ': «¿Nos vemos el jueves?»', titulo: 'Consentimiento', respuesta: 'Te hemos guardado el lugar.',
   motivoTexto: '', estudio: 'Pilates Luz', nombre: 'Reformer Lunes 18:00', hasta: '30 de septiembre',
-  cierre: 'Amplíala desde tu app si quieres seguir teniéndola.',
+  cierre: 'Ampliala desde tu app si querés seguir teniéndola.',
 };
 
 // Donde el evento trae la variable ya con su separador: en `clase.modificada`,

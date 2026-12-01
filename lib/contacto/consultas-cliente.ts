@@ -87,7 +87,7 @@ export async function marcarAtendida(id: string, authUserId: string): Promise<Re
       .select('estado').eq('id', id).maybeSingle();
     if (!errorLeer && actual?.estado === 'atendida') return { ok: true };
     if (!errorLeer && actual?.estado === 'descartada') return { ok: false, error: 'Otra persona la había descartado.' };
-    return { ok: false, error: 'No se ha podido marcar como atendida. Recarga la página por si ya lo hizo otra persona.' };
+    return { ok: false, error: 'No se ha podido marcar como atendida. Recargá la página por si ya lo hizo otra persona.' };
   } catch {
     return { ok: false, error: 'Error de conexión' };
   }
@@ -101,7 +101,7 @@ export async function descartarConsulta(id: string, authUserId: string): Promise
       .eq('id', id).eq('estado', 'nueva')
       .select('id');
     if (error) return { ok: false, error: 'No se ha podido descartar.' };
-    if (!data || data.length !== 1) return { ok: false, error: 'No se ha podido descartar. Recarga la página por si ya lo hizo otra persona.' };
+    if (!data || data.length !== 1) return { ok: false, error: 'No se ha podido descartar. Recargá la página por si ya lo hizo otra persona.' };
     return { ok: true };
   } catch {
     return { ok: false, error: 'Error de conexión' };
@@ -120,9 +120,9 @@ export async function apuntarInteresada(datos: {
     });
     const cuerpo = await res.json().catch(() => null) as { id?: string; error?: string; socioId?: string } | null;
     if (res.status === 201 && typeof cuerpo?.id === 'string') return { ok: true, id: cuerpo.id };
-    return { ok: false, error: cuerpo?.error ?? 'No se ha podido apuntar. Vuelve a intentarlo.', socioId: cuerpo?.socioId };
+    return { ok: false, error: cuerpo?.error ?? 'No se ha podido anotar. Volvé a intentarlo.', socioId: cuerpo?.socioId };
   } catch {
-    return { ok: false, error: 'Sin conexión: no se ha apuntado. Vuelve a intentarlo.' };
+    return { ok: false, error: 'Sin conexión: no se ha anotado. Volvé a intentarlo.' };
   }
 }
 
@@ -130,7 +130,7 @@ export async function eliminarConsulta(id: string): Promise<Resultado> {
   try {
     const { data, error } = await supabase.from('consultas_contacto').delete().eq('id', id).select('id');
     if (error) return { ok: false, error: 'No se ha podido eliminar la consulta.' };
-    if (!data || data.length !== 1) return { ok: false, error: 'No se ha podido eliminar la consulta. Recarga la página.' };
+    if (!data || data.length !== 1) return { ok: false, error: 'No se ha podido eliminar la consulta. Recargá la página.' };
     return { ok: true };
   } catch {
     return { ok: false, error: 'Error de conexión' };

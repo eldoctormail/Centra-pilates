@@ -34,7 +34,7 @@ function grantsCorrectos(sql: string, firma: string) {
   assert.match(sql, new RegExp(`revoke execute on function public\\.${f} from anon;`), `${firma}: falta REVOKE anon (pg_default_acl)`);
 }
 
-test('H3: avatars deja de admitir SVG y ninguna migración posterior lo vuelve a añadir', () => {
+test('H3: avatars deja de admitir SVG y ninguna migración posterior lo vuelve a agregar', () => {
   const sql = fichero('_avatars_sin_svg.sql');
   assert.match(sql, /array_remove\(allowed_mime_types, 'image\/svg\+xml'\)/);
   assert.match(sql, /where id = 'avatars'/);

@@ -181,7 +181,7 @@ export function PopupEmpezar() {
 
         <div className="relative">
           <h2 id={tituloId} className="px-6 text-[24px] font-extrabold leading-tight tracking-tight text-foreground sm:px-4 sm:text-[27px]">
-            Empieza gratis
+            Empezá gratis
           </h2>
           <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted-foreground">
             Sin tarjeta y sin permanencia. Tu horario y tu página de reservas, listos en tu primera sesión.

@@ -38,7 +38,7 @@ export function DialogoDobleFactor({ socioId, nombre, abierto, onCerrar, onAviso
         if (!res.ok) { setEstado({ tipo: 'error', mensaje: data.error ?? 'No hemos podido comprobarlo.' }); return; }
         setEstado({ tipo: 'listo', activa: !!data.activa, sePuedeQuitar: !!data.sePuedeQuitar, motivo: data.motivo ?? null });
       } catch {
-        if (vivo) setEstado({ tipo: 'error', mensaje: 'Sin conexión. Vuelve a intentarlo.' });
+        if (vivo) setEstado({ tipo: 'error', mensaje: 'Sin conexión. Volvé a intentarlo.' });
       }
     })();
     return () => { vivo = false; };
@@ -56,14 +56,14 @@ export function DialogoDobleFactor({ socioId, nombre, abierto, onCerrar, onAviso
     try {
       const res = await fetch(`/api/socios/${encodeURIComponent(socioId)}/doble-factor`, { method: 'DELETE', headers: await authHeader() });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; avisada?: boolean; error?: string };
-      if (!res.ok || !data.ok) { setEstado({ tipo: 'error', mensaje: data.error ?? 'No hemos podido quitarla. Vuelve a intentarlo.' }); return; }
+      if (!res.ok || !data.ok) { setEstado({ tipo: 'error', mensaje: data.error ?? 'No hemos podido quitarla. Volvé a intentarlo.' }); return; }
       // Medio fallo: la verificación sí se quitó, el correo no salió. Hay algo que
       // hacer (decírselo ella), así que en rojo.
       if (data.avisada) onAviso(`Verificación quitada. Le hemos avisado por correo a ${nombre}.`);
-      else onAviso(`Verificación quitada. No hemos podido avisarle por correo: díselo tú a ${nombre}.`, { variant: 'error' });
+      else onAviso(`Verificación quitada. No hemos podido avisarle por correo: díselo vos a ${nombre}.`, { variant: 'error' });
       cerrar();
     } catch {
-      setEstado({ tipo: 'error', mensaje: 'Sin conexión. Vuelve a intentarlo.' });
+      setEstado({ tipo: 'error', mensaje: 'Sin conexión. Volvé a intentarlo.' });
     } finally {
       setQuitando(false);
     }
@@ -103,7 +103,7 @@ export function DialogoDobleFactor({ socioId, nombre, abierto, onCerrar, onAviso
           <div className="mt-2 space-y-2 text-xs text-muted-foreground text-pretty">
             <p>{nombre} la tiene activada: al entrar en su app, además de la contraseña, le pedimos un código.</p>
             <p>
-              Quítasela solo si te lo ha pedido porque ha perdido el acceso a su app de códigos <strong className="font-semibold text-foreground">y</strong> a
+              Quitásela solo si te lo ha pedido porque ha perdido el acceso a su app de códigos <strong className="font-semibold text-foreground">y</strong> a
               su correo. Volverá a entrar solo con su contraseña y le avisaremos por correo. Podrá activarla otra vez desde su perfil.
             </p>
           </div>

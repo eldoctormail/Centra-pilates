@@ -276,7 +276,7 @@ test('la vida máxima de una llamada es la de la ruta de Inngest, la más larga 
   const ruta = readFileSync(join(raiz, 'app', 'api', 'inngest', 'route.ts'), 'utf8');
   const m = ruta.match(/export const maxDuration = (\d+);/);
   assert.ok(m, 'la ruta de Inngest ya no exporta maxDuration');
-  assert.ok(Number(m[1]) <= SEGUNDOS_VIDA_MAXIMA_LLAMADA, `maxDuration ${m[1]} > ${SEGUNDOS_VIDA_MAXIMA_LLAMADA}: sube MINUTOS_HUERFANA`);
+  assert.ok(Number(m[1]) <= SEGUNDOS_VIDA_MAXIMA_LLAMADA, `maxDuration ${m[1]} > ${SEGUNDOS_VIDA_MAXIMA_LLAMADA}: subí MINUTOS_HUERFANA`);
   for (const r of ['app/api/stripe/charge-off-session/route.ts', 'app/api/cobros/cobrar-online/route.ts', 'app/api/penalizaciones/aprobar/route.ts']) {
     const md = readFileSync(join(raiz, r), 'utf8').match(/export const maxDuration = (\d+);/);
     if (md) assert.ok(Number(md[1]) <= SEGUNDOS_VIDA_MAXIMA_LLAMADA, `${r}: maxDuration ${md[1]}`);

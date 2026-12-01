@@ -50,9 +50,9 @@ export async function marcarUso(
       : await admin.rpc('marcar_uso_app', { p_socio_id: id });
     if (error) throw new Error(error.message);
   } catch (e) {
-    console.warn(`[retencion] no se pudo apuntar el uso (${uso}):`, e instanceof Error ? e.message : 'error desconocido');
+    console.warn(`[retencion] no se pudo anotar el uso (${uso}):`, e instanceof Error ? e.message : 'error desconocido');
     try {
-      Sentry.captureMessage('[retencion] no se pudo apuntar el uso del estudio', { level: 'warning', tags: { area: 'retencion', uso } });
+      Sentry.captureMessage('[retencion] no se pudo anotar el uso del estudio', { level: 'warning', tags: { area: 'retencion', uso } });
     } catch { /* sin Sentry, igual */ }
   }
   return true;

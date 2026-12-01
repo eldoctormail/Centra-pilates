@@ -423,7 +423,7 @@ export async function decidirEscaneo(
     return { error: 'Este escaneo no tiene nada que decidir.', status: 409 };
   }
   if (ahoraMs - Date.parse(fila.ocurrido_en as string) > VIGENCIA_DECISION_MIN * MIN) {
-    return { error: 'Ha pasado demasiado rato. Vuelve a escanear su QR.', status: 409 };
+    return { error: 'Ha pasado demasiado rato. Volvé a escanear su QR.', status: 409 };
   }
   if (!fila.reserva_id || !fila.sesion_id) return { error: 'Este escaneo no tiene nada que decidir.', status: 409 };
 
@@ -481,13 +481,13 @@ export async function decidirEscaneo(
 
   if (p.decision === 'DEJAR_PASAR') {
     if (motivo === 'PENDIENTE_APROBACION') return { error: 'Esta reserva hay que aprobarla antes.', status: 409 };
-    if (estado !== 'CONFIRMADA' && estado !== 'ASISTIDA') return { error: 'Su reserva ha cambiado. Vuelve a escanear su QR.', status: 409 };
+    if (estado !== 'CONFIRMADA' && estado !== 'ASISTIDA') return { error: 'Su reserva ha cambiado. Volvé a escanear su QR.', status: 409 };
     return conRegistro(await dejarPasar(reserva.id as string, estado));
   }
 
   // APROBAR: con la aprobación de siempre, que revalida plan, límite semanal,
   // aforo y la regla «nunca después de empezar la clase».
-  if (!actor.puedeAprobar) return { error: 'No tienes permiso para aprobar reservas.', status: 403 };
+  if (!actor.puedeAprobar) return { error: 'No tenés permiso para aprobar reservas.', status: 403 };
   if (motivo !== 'PENDIENTE_APROBACION') return { error: 'Esta reserva no está pendiente de aprobación.', status: 409 };
   const r = await resolverReservaPendiente({ studioId: actor.studioId, reservaId: reserva.id as string, aprobar: true });
   if ('error' in r) return { error: r.error, status: r.yaNoPendiente ? 409 : 400 };
@@ -511,7 +511,7 @@ export async function abrirPuertaTrasEscaneo(
   admin: Admin, actor: Actor, m: Marcadores,
   p: { escaneoId: number; ahora?: Date },
 ): Promise<{ puerta: 'abierta' | 'fallo' } | ErrorEscaneo> {
-  if (actor.instructorId || !m.abrirPuerta) return { error: 'No puedes abrir la puerta desde aquí.', status: 403 };
+  if (actor.instructorId || !m.abrirPuerta) return { error: 'No podés abrir la puerta desde acá.', status: 403 };
   const { data: fila, error } = await admin.from('accesos_escaneos')
     .select('id, ocurrido_en, resultado, motivo')
     .eq('id', p.escaneoId).eq('studio_id', actor.studioId).maybeSingle();
@@ -521,7 +521,7 @@ export async function abrirPuertaTrasEscaneo(
     return { error: 'Solo se abre la puerta a quien tiene el acceso permitido.', status: 409 };
   }
   if ((p.ahora ?? new Date()).getTime() - Date.parse(fila.ocurrido_en as string) > VIGENCIA_PUERTA_MIN * MIN) {
-    return { error: 'Ha pasado demasiado rato. Vuelve a escanear su QR.', status: 409 };
+    return { error: 'Ha pasado demasiado rato. Volvé a escanear su QR.', status: 409 };
   }
   return { puerta: await m.abrirPuerta() };
 }

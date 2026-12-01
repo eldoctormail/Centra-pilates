@@ -50,7 +50,7 @@ export function SeriesPorRenovar({ onToast }: { onToast: MostrarToast }) {
       if (!r.ok) { onToast(r.error, { variant: 'error' }); return; }
       setItems(prev => (prev ?? []).filter(x => x.serieId !== s.serieId));
       invalidarEstadoEstudio();
-      onToast('No te lo volveremos a recordar. Si cambias de idea, renuévala desde la clase en el calendario.');
+      onToast('No te lo volveremos a recordar. Si cambiás de idea, renovala desde la clase en el calendario.');
     } finally {
       enviandoRef.current = false;
       setEnviando(null);
@@ -73,8 +73,8 @@ export function SeriesPorRenovar({ onToast }: { onToast: MostrarToast }) {
         </p>
       </div>
       <p className="mb-3 text-[11px] text-muted-foreground">
-        Si no la renuevas, ese hueco se queda sin clase y sus clases fijas sin reserva. Renovar alarga la misma clase; lo que ya está en el calendario no se toca.
-        {items.length > visibles.length && ` Aquí ves las ${visibles.length} que antes terminan.`}
+        Si no la renovás, ese hueco se queda sin clase y sus clases fijas sin reserva. Renovar alarga la misma clase; lo que ya está en el calendario no se toca.
+        {items.length > visibles.length && ` Acá ves las ${visibles.length} que antes terminan.`}
       </p>
 
       <ul className="flex flex-col gap-2">

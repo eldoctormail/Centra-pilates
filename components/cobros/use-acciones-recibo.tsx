@@ -108,7 +108,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
     const r = recibos.find(x => x.id === reciboId);
     const socio = r?.socioId ? socios.find(s => s.id === r.socioId) : null;
     if (marcado.ok) avisos.ok(r ? `Cobro registrado: ${formatEuro(r.importe)} de ${nombre(r.socioId)}.` : 'Cobro registrado.');
-    else avisos.error(`${marcado.error} Si no aparece, hazle la factura desde «Lo que he cobrado».`);
+    else avisos.error(`${marcado.error} Si no aparece, hacele la factura desde «Lo que he cobrado».`);
     if (socio?.email && r) {
       void enviarEmailRecibo({ to: socio.email, toName: `${socio.nombre} ${socio.apellidos}`, reciboId }).then(salio => {
         if (!salio) avisos.error('El cobro está registrado, pero el justificante no ha salido hacia el cliente.');
@@ -128,7 +128,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
       return;
     }
     if (result.aviso === 'COBRADO_SIN_PERSISTIR') {
-      avisos.error(result.detalle ?? 'Cobrado en Stripe, pero sin guardarlo aquí: revísalo.');
+      avisos.error(result.detalle ?? 'Cobrado en Stripe, pero sin guardarlo acá: revisalo.');
       return;
     }
     // El servidor ya dejó el recibo escrito (cobrado, o en el banco si es un adeudo
@@ -153,7 +153,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
         if (result.errorCode === CODIGO_RESPUESTA_PERDIDA) relectura = true;
         break;
       }
-      if (result.aviso === 'COBRADO_SIN_PERSISTIR') { fallo = result.detalle ?? 'Cobrado en Stripe, pero sin guardarlo aquí: revísalo.'; break; }
+      if (result.aviso === 'COBRADO_SIN_PERSISTIR') { fallo = result.detalle ?? 'Cobrado en Stripe, pero sin guardarlo acá: revisalo.'; break; }
       cobrados++;
     }
     if (cobrados > 0 || relectura) resetDatosPilates();
@@ -195,7 +195,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
         setConfirmacion({
           titulo: '¿Lo devolvió el banco?',
           descripcion: r.estado === 'COBRADO'
-            ? `El banco ha devuelto el cobro de ${quien}: vuelve a deber ${formatEuro(r.importe)} («${r.concepto}»). Si se lo has devuelto tú, usa «Le he devuelto el dinero».`
+            ? `El banco ha devuelto el cobro de ${quien}: vuelve a deber ${formatEuro(r.importe)} («${r.concepto}»). Si se lo devolviste vos, usá «Le he devuelto el dinero».`
             : `${quien} sigue debiendo ${formatEuro(r.importe)}: «${r.concepto}» pasa a «Devuelto por el banco».`,
           textoConfirmar: 'Sí, lo devolvió el banco',
           destructivo: true,
@@ -232,13 +232,13 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
       case 'NO_LLEGO_AL_BANCO':
         setConfirmacion({
           titulo: '¿No llegó a ir al banco?',
-          descripcion: `«${r.concepto}» de ${quien} vuelve a «Sin cobrar», como si no se hubiera mandado nunca. Usa esto si no salió en ninguna remesa que hayas subido al banco.${r.enviadoAlBancoEn ? ` Ojo: se preparó en un fichero el ${fechaCorta(hoyEnEstudio(new Date(r.enviadoAlBancoEn)), hoyEnEstudio())}; si lo subiste, el banco lo cargará y entraría otra vez en la próxima remesa.` : ''}`,
+          descripcion: `«${r.concepto}» de ${quien} vuelve a «Sin cobrar», como si no se hubiera mandado nunca. Usá esto si no salió en ninguna remesa que hayas subido al banco.${r.enviadoAlBancoEn ? ` Ojo: se preparó en un archivo el ${fechaCorta(hoyEnEstudio(new Date(r.enviadoAlBancoEn)), hoyEnEstudio())}; si lo subiste, el banco lo cargará y entraría otra vez en la próxima remesa.` : ''}`,
           destructivo: !!r.enviadoAlBancoEn,
           textoConfirmar: 'Sí, vuelve a sin cobrar',
           accion: () => enUnaVez(r.id, async () => {
             const res = await devolverRecibosAPendientesTrasRemesa([r.id]);
             if (!res.ok) { avisos.error(res.error); return; }
-            if (!(res.idsActualizados ?? []).includes(r.id)) avisos.error('Este recibo acaba de cambiar. Recarga y vuelve a intentarlo.');
+            if (!(res.idsActualizados ?? []).includes(r.id)) avisos.error('Este recibo acaba de cambiar. Recargá y volvé a intentarlo.');
           }),
         });
         return;
@@ -285,7 +285,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
     if (!nuevo.ok) { setCambiarImporte({ ...cambiarImporte, error: nuevo.error }); return; }
     setCambiarImporte({ ...cambiarImporte, enCurso: true, error: null });
     const res = await cambiarImporteRecibo(cambiarImporte.id, nuevo.importe);
-    if (res.ok) { setCambiarImporte(null); avisos.ok(`Importe cambiado a ${formatEuro(nuevo.importe)}. Ya puedes cobrarlo.`); return; }
+    if (res.ok) { setCambiarImporte(null); avisos.ok(`Importe cambiado a ${formatEuro(nuevo.importe)}. Ya podés cobrarlo.`); return; }
     setCambiarImporte(c => (c ? { ...c, enCurso: false, error: res.error } : c));
   }
 
@@ -340,12 +340,12 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
           confirmación. Lo que compró no se le quita solo (decisión del fundador). */}
       <DialogoMetodoCobro
         abierto={!!reembolsando}
-        titulo="¿Cómo le has devuelto el dinero?"
+        titulo="¿Cómo le devolviste el dinero?"
         sinEspecificar={false}
         detalle={enReembolso ? (
           <>
             <p>{nombre(enReembolso.socioId)} — <span className="font-semibold text-foreground">{formatEuro(enReembolso.importe)}</span> · {enReembolso.concepto}</p>
-            <p className="mt-1.5 text-[12.5px]">Ya no lo debe. Lo que compró con este cobro no se le quita: si hay que quitárselo, hazlo desde su ficha.</p>
+            <p className="mt-1.5 text-[12.5px]">Ya no lo debe. Lo que compró con este cobro no se le quita: si hay que quitárselo, hacelo desde su ficha.</p>
           </>
         ) : null}
         onCerrar={() => setReembolsando(null)}
@@ -357,9 +357,9 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
             const res = await reembolsarAMano(id, m);
             if (!res.ok) { avisos.error(res.error); return; }
             const r = recibos.find(x => x.id === id);
-            const caja = res.caja === 'APUNTADA' ? ' Apuntado en la caja.'
-              : res.caja === 'SIN_CAJA' ? ' No hay caja abierta: no se ha apuntado.'
-              : res.caja === 'NO_APUNTADA' ? ' No se ha podido apuntar en la caja: apúntalo a mano.' : '';
+            const caja = res.caja === 'APUNTADA' ? ' Anotado en la caja.'
+              : res.caja === 'SIN_CAJA' ? ' No hay caja abierta: no se ha anotado.'
+              : res.caja === 'NO_APUNTADA' ? ' No se ha podido anotar en la caja: anotalo a mano.' : '';
             const msg = `Devolución registrada${r ? `: ${formatEuro(r.importe)} a ${nombre(r.socioId)}` : ''}.${caja}`;
             if (res.caja === 'NO_APUNTADA') avisos.error(msg); else avisos.ok(msg);
           });
@@ -378,7 +378,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
                 {reciboDe(cambiarImporte?.id ?? null)
                   ? <>{nombre(reciboDe(cambiarImporte?.id ?? null)!.socioId)} · {reciboDe(cambiarImporte?.id ?? null)!.concepto}. </>
                   : null}
-                Cámbialo antes de cobrar si has cobrado otra cantidad que la de la tarifa. Queda anotado quién lo cambió y de cuánto a cuánto.
+                Cambialo antes de cobrar si cobraste otra cantidad que la de la tarifa. Queda anotado quién lo cambió y de cuánto a cuánto.
               </p>
             </div>
             <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -422,7 +422,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
               </div>
             </div>
             <fieldset className="space-y-1.5" disabled={eliminar?.enCurso}>
-              <legend className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">¿Por qué lo eliminas?</legend>
+              <legend className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">¿Por qué lo eliminás?</legend>
               {MOTIVOS_ELIMINAR_RECIBO.map(m => (
                 <label key={m.codigo} className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
                   <input
@@ -462,13 +462,13 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
             <h3 id="titulo-pedir-tarjeta" className="text-[17px] font-bold text-foreground">Pedirle la tarjeta a {pedirTarjetaA.nombre}</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               Para cobrarle sin que esté delante hace falta que ella autorice una tarjeta una vez.
-              Genera el enlace y mándaselo por donde habléis normalmente: lo rellena en Stripe,
-              no aquí, y su tarjeta no pasa en ningún momento por Centra.
+              Generá el enlace y mandáselo por donde habléis normalmente: lo rellena en Stripe,
+              no acá, y su tarjeta no pasa en ningún momento por Centra.
             </p>
             {enlaceTarjeta && (
               <div className="mt-4 space-y-2">
                 <p className="text-[12px] font-semibold text-success">
-                  {enlaceTarjeta.copiado ? 'Enlace copiado — pégalo en tu WhatsApp o correo.' : 'Enlace listo. Cópialo a mano: tu navegador no ha dejado copiarlo solo.'}
+                  {enlaceTarjeta.copiado ? 'Enlace copiado — pegalo en tu WhatsApp o correo.' : 'Enlace listo. Copialo a mano: tu navegador no ha dejado copiarlo solo.'}
                 </p>
                 <input
                   readOnly value={enlaceTarjeta.url} onFocus={e => e.currentTarget.select()}

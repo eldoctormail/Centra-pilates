@@ -140,11 +140,11 @@ test.describe('Calendario · las clases que se repiten', () => {
     await irAHorario(page);
 
     const aviso = page.getByTestId('aviso-peticiones-plaza-fija');
-    await expect(aviso).toContainText('Tus clientes pueden pedir su clase fija desde la app; lo decides en Resumen.', { timeout: 30_000 });
+    await expect(aviso).toContainText('Tus clientes pueden pedir su clase fija desde la app; lo decidís en Resumen.', { timeout: 30_000 });
     await expect(aviso.getByRole('link')).toHaveCount(0);
   });
 
-  test('«Horario»: con la aprobación automática ya no dice que lo decides tú todo, sino qué pasa con lo que no cumple', async ({ page }) => {
+  test('«Horario»: con la aprobación automática ya no dice que lo decidís vos todo, sino qué pasa con lo que no cumple', async ({ page }) => {
     await abrirCalendario(page, () => ({ body: HORARIO }));
     await page.route('**/rest/v1/studios**', r => json(r, {
       id: 'studio-test', nombre: 'Pilates Centro', slug: 'pilates-centro', owner_auth_user_id: 'auth-e2e-duena',
@@ -154,8 +154,8 @@ test.describe('Calendario · las clases que se repiten', () => {
 
     const aviso = page.getByTestId('aviso-peticiones-plaza-fija');
     await expect(aviso).toContainText('se da sola si cumple tus reglas', { timeout: 30_000 });
-    await expect(aviso).toContainText('la que no las cumple la decides en Resumen');
-    await expect(aviso).not.toContainText('lo decides en Resumen.');
+    await expect(aviso).toContainText('la que no las cumple la decidís en Resumen');
+    await expect(aviso).not.toContainText('lo decidís en Resumen.');
   });
 
   test('«Renovar» desde la tarjeta abre el mismo diálogo que simula en el servidor', async ({ page }) => {
@@ -173,9 +173,9 @@ test.describe('Calendario · las clases que se repiten', () => {
     await abrirCalendario(page, () => ({ body: HORARIO }));
     await irAHorario(page);
 
-    await page.getByRole('button', { name: `Añadir clase fija en ${NOMBRE}` }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: `Agregar clase fija en ${NOMBRE}` }).click({ timeout: 30_000 });
     const dialogo = page.getByRole('dialog');
-    await expect(dialogo.getByRole('heading', { name: 'Añadir clase fija' })).toBeVisible();
+    await expect(dialogo.getByRole('heading', { name: 'Agregar clase fija' })).toBeVisible();
     await expect(dialogo.getByText(NOMBRE)).toBeVisible();
     await expect(dialogo.getByLabel('Cliente')).toBeFocused();
   });

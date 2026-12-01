@@ -40,12 +40,12 @@ test('sin logo o con el color de serie no se puede compartir todavía', () => {
   assert.equal(pr.listaParaCompartir, false);
   assert.match(pr.frase, /«Tu logo y tu icono» y «Color y estilo»/);
   const estilo = pasosMiApp({ ...base, apariencia: { resumen: 'x', propia: false } }).find(x => x.id === 'estilo')!;
-  assert.equal(estilo.estado, 'Con el color de serie: pon el tuyo');
+  assert.equal(estilo.estado, 'Con el color de serie: poné el tuyo');
 });
 
 test('cambios sin publicar: se dice en el paso, sin darlo por terminado ni por perdido', () => {
   const estilo = pasosMiApp({ ...base, sinPublicar: true }).find(x => x.id === 'estilo')!;
-  assert.match(estilo.estado, /tienes cambios sin publicar/);
+  assert.match(estilo.estado, /tenés cambios sin publicar/);
   assert.equal(estilo.tono, 'falta');
   assert.equal(estilo.hecho, true);
 });
@@ -62,7 +62,7 @@ test('lo opcional vacío dice lo que pasa, no «te falta»', () => {
   assert.equal(p.find(x => x.id === 'inicio')!.tono, 'nada');
 });
 
-test('con la App Store a la venta, el paso 7 la nombra (la fila de antes vive aquí)', () => {
+test('con la App Store a la venta, el paso 7 la nombra (la fila de antes vive acá)', () => {
   const p = pasosMiApp({ ...base, appEnTienda: true }).find(x => x.id === 'compartir')!;
   assert.match(p.estado, /App Store/);
   assert.doesNotMatch(pasosMiApp(base).find(x => x.id === 'compartir')!.estado, /App Store/);

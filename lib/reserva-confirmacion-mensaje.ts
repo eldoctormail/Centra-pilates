@@ -32,7 +32,7 @@ export function mensajeConfirmarReserva(r: ResultadoParaMensaje, spotElegido: st
     return 'Reserva enviada: queda pendiente de aprobación.';
   }
   if (spotElegido && !r.spotAsignado) {
-    return 'Reservada, pero el sitio que elegiste lo cogieron antes. Te lo asignamos al llegar.';
+    return 'Reservada, pero el sitio que elegiste lo tomaron antes. Te lo asignamos al llegar.';
   }
   return 'Reservada. Te esperamos.';
 }

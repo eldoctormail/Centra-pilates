@@ -74,8 +74,8 @@ export async function evaluarSuspension(admin: SupabaseClient | null, studioId: 
     status: 403,
     // El motivo se le enseña al cliente: por eso el panel lo exige por escrito.
     error: motivo
-      ? `Tu cuenta está suspendida: ${motivo}. Escríbenos a ${LEGAL.emailSoporte}.`
-      : `Tu cuenta está suspendida. Escríbenos a ${LEGAL.emailSoporte}.`,
+      ? `Tu cuenta está suspendida: ${motivo}. Escribinos a ${LEGAL.emailSoporte}.`
+      : `Tu cuenta está suspendida. Escribinos a ${LEGAL.emailSoporte}.`,
     code: 'ESTUDIO_SUSPENDIDO',
   };
 }
@@ -103,7 +103,7 @@ export async function evaluarSuscripcion(admin: SupabaseClient | null, studioId:
   if (accesoProducto({ subscriptionStatus: billing.subscriptionStatus }) && !trial.agotada) return null;
   return {
     status: 402,
-    error: 'Tu suscripción no está activa. Reactívala en Plan de Centra para seguir operando.',
+    error: 'Tu suscripción no está activa. Reactivala en Plan de Centra para seguir operando.',
     code: 'SUSCRIPCION_INACTIVA',
   };
 }
@@ -128,8 +128,8 @@ export async function evaluarFeature(
   return {
     status: 403,
     error: complemento
-      ? `«${ADDONS[complemento].nombre}» es un complemento de tu plan. Actívalo en Plan de Centra.`
-      : 'Tu plan no incluye esta función. Mejóralo en Plan de Centra.',
+      ? `«${ADDONS[complemento].nombre}» es un complemento de tu plan. Activalo en Plan de Centra.`
+      : 'Tu plan no incluye esta función. Mejoralo en Plan de Centra.',
     code: 'PLAN_SIN_FEATURE',
     feature,
   };

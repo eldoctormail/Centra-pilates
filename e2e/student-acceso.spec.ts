@@ -31,7 +31,7 @@ test.describe('Student PWA · acceso', () => {
     // Una sola puerta: el correo y «Seguir», que manda el código y sirve igual
     // a quien ya tiene cuenta y a quien no (antes, «Crear cuenta» y «mándame
     // un enlace» por separado).
-    await expect(page.getByRole('heading', { name: /^Entra en / })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: /^Entrá en / })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByLabel('Tu correo')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Seguir', exact: true })).toBeVisible();
     // Continuar con Google, que el encargo pedía y ya existía.

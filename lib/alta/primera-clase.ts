@@ -215,11 +215,11 @@ export function euros(n: number): string {
 export type EstadoPrecio = 'gratis' | 'falta' | 'error' | 'cero' | 'raro' | 'ok';
 
 export const TEXTO_PRECIO = {
-  pista: 'Lo que paga el cliente. Es lo único que no ponemos por ti.',
-  falta: 'Falta el precio: es lo único que no podemos poner por ti.',
-  formato: 'Escribe solo el número, por ejemplo 20 o 18,50.',
+  pista: 'Lo que paga el cliente. Es lo único que no ponemos por vos.',
+  falta: 'Falta el precio: es lo único que no podemos poner por vos.',
+  formato: 'Escribí solo el número, por ejemplo 20 o 18,50.',
   negativo: 'El precio no puede ser negativo.',
-  cero: 'Con ' + conMoneda(0) + ' la clase sería gratis. Si es lo que quieres, marca «Esta clase es gratis»; si no, escribe su precio.',
+  cero: 'Con ' + conMoneda(0) + ' la clase sería gratis. Si es lo que querés, marca «Esta clase es gratis»; si no, escribe su precio.',
   ok: 'Se pondrá a la venta en cuanto publiques.',
   gratis: 'Gratis: tus clientes la reservan sin pagar nada, y no se pone ninguna tarifa a la venta.',
 } as const;
@@ -236,7 +236,7 @@ export function infoPrecio(f: Pick<FormPrimeraClase, 'precio' | 'venta' | 'grati
   if (n < 0) return { estado: 'error', texto: TEXTO_PRECIO.negativo, bloquea: true };
   if (n === 0) return { estado: 'cero', texto: TEXTO_PRECIO.cero, bloquea: true };
   if (n > TOPES_PRECIO_RARO[f.venta]) {
-    return { estado: 'raro', texto: `¿Seguro? ${euros(n)} es mucho para ${QUE_ES[f.venta]}. Revisa el número.`, bloquea: false };
+    return { estado: 'raro', texto: `¿Seguro? ${euros(n)} es mucho para ${QUE_ES[f.venta]}. Revisá el número.`, bloquea: false };
   }
   return { estado: 'ok', texto: TEXTO_PRECIO.ok, bloquea: false };
 }
@@ -286,28 +286,28 @@ export function validarPrimeraClase(
 ): Partial<Record<CampoPrimeraClase, string>> {
   const e: Partial<Record<CampoPrimeraClase, string>> = {};
   const nombre = f.nombre.trim();
-  if (!nombre) e.nombre = 'Ponle un nombre: así sale en tu app.';
+  if (!nombre) e.nombre = 'Ponele un nombre: así sale en tu app.';
   else if (nombre.length > MAX_NOMBRE) e.nombre = `Como mucho ${MAX_NOMBRE} letras: así cabe en tu app.`;
 
   const hoy = hoyEnEstudio(ahora);
   const fin = esHoraHHMM(f.hora) ? finConDuracion(f.hora, f.duracion) : null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.fecha)) e.fecha = 'Elige el día de la clase.';
-  else if (f.fecha < hoy) e.fecha = 'Ese día ya ha pasado. Elige otro.';
-  if (!esHoraHHMM(f.hora)) e.hora = 'Elige la hora a la que empieza.';
-  else if (!fin || fin === '23:59') e.hora = 'Tiene que terminar antes de medianoche. Elige una hora más temprana.';
+  else if (f.fecha < hoy) e.fecha = 'Ese día ya ha pasado. Elegí otro.';
+  if (!esHoraHHMM(f.hora)) e.hora = 'Elegí la hora a la que empieza.';
+  else if (!fin || fin === '23:59') e.hora = 'Tiene que terminar antes de medianoche. Elegí una hora más temprana.';
   else if (!e.fecha && new Date(instantesDe(f.fecha, f.hora, fin).inicio).getTime() <= ahora.getTime()) {
-    e.hora = 'Esa hora ya ha pasado hoy. Elige otra hora u otro día.';
+    e.hora = 'Esa hora ya ha pasado hoy. Elegí otra hora u otro día.';
   }
-  if (!(DURACIONES_PRIMERA_CLASE as readonly number[]).includes(f.duracion)) e.hora ??= 'Elige cuánto dura la clase.';
+  if (!(DURACIONES_PRIMERA_CLASE as readonly number[]).includes(f.duracion)) e.hora ??= 'Elegí cuánto dura la clase.';
 
-  if (f.quien === 'otra' && !f.otraPersona.trim()) e.otraPersona = 'Escribe el nombre de quien la da.';
-  if (!f.sala.trim()) e.sala = 'Ponle nombre a la sala, aunque sea «Sala 1».';
+  if (f.quien === 'otra' && !f.otraPersona.trim()) e.otraPersona = 'Escribí el nombre de quien la da.';
+  if (!f.sala.trim()) e.sala = 'Ponele nombre a la sala, aunque sea «Sala 1».';
   if (!Number.isInteger(f.plazas) || f.plazas < 1 || f.plazas > MAX_PLAZAS) e.plazas = `Entre 1 y ${MAX_PLAZAS} lugares.`;
 
   const precio = infoPrecio(f);
   if (precio.bloquea) e.precio = precio.texto;
   if (!f.gratis && f.venta === 'bono' && clasesDelBono(f.bonoClases) === null) {
-    e.bonoClases = 'Escribe cuántas clases trae el bono, por ejemplo 10.';
+    e.bonoClases = 'Escribí cuántas clases trae el bono, por ejemplo 10.';
   }
 
   // Un choque con lo que ya hay: la base de datos rechazaría TODAS las fechas.
@@ -319,8 +319,8 @@ export function validarPrimeraClase(
     const s = saltadas[0];
     if (s) {
       e.hora = s.sala.length > 0
-        ? `El ${fechaCorta(s.fecha)} a esa hora la sala ya tiene otra clase. Elige otra hora o cambia la sala.`
-        : `El ${fechaCorta(s.fecha)} a esa hora quien la da ya tiene otra clase. Elige otra hora.`;
+        ? `El ${fechaCorta(s.fecha)} a esa hora la sala ya tiene otra clase. Elegí otra hora o cambiá la sala.`
+        : `El ${fechaCorta(s.fecha)} a esa hora quien la da ya tiene otra clase. Elegí otra hora.`;
     }
   }
   return e;
@@ -434,21 +434,21 @@ export function resumenPrimeraClase(f: FormPrimeraClase, nombrePropio: string, y
   const clave = (s: string) => s.trim().toLowerCase();
   const nombre = f.nombre.trim() || 'Tu clase';
   const sala = f.sala.trim() || VALORES_DE_SERIE.sala;
-  const quien = f.quien === 'yo' ? (nombrePropio.trim() || 'tú') : (f.otraPersona.trim() || 'quien la da');
+  const quien = f.quien === 'yo' ? (nombrePropio.trim() || 'vos') : (f.otraPersona.trim() || 'quien la da');
   const precio = infoPrecio(f);
   const n = leerPrecio(f.precio);
   const importe = n !== null && !Number.isNaN(n) && n > 0 ? euros(n) : 'falta el precio';
   const clases = clasesDelBono(f.bonoClases);
   return [
     ya?.tipos.has(clave(nombre))
-      ? `La clase «${nombre}», que ya tienes, de ${f.duracion} minutos`
+      ? `La clase «${nombre}», que ya tenés, de ${f.duracion} minutos`
       : `El tipo de clase «${nombre}», de ${f.duracion} minutos`,
     ya?.salas.has(clave(sala))
       ? `Tu sala «${sala}», con ${f.plazas} lugares en esta clase`
       : `La sala «${sala}», con ${f.plazas} lugares`,
     f.quien === 'yo'
-      ? (ya?.fichaPropia ? `Tu ficha de instructora (${quien}), que ya tienes` : `Tu ficha de instructora (${quien})`)
-      : (ya?.instructoras.has(clave(quien)) ? `La ficha de ${quien}, que ya tienes` : `La ficha de ${quien}`),
+      ? (ya?.fichaPropia ? `Tu ficha de instructora (${quien}), que ya tenés` : `Tu ficha de instructora (${quien})`)
+      : (ya?.instructoras.has(clave(quien)) ? `La ficha de ${quien}, que ya tenés` : `La ficha de ${quien}`),
     `La clase del ${cuandoCorto(f)}`,
     precio.estado === 'gratis'
       ? 'Sin tarifa: la clase es gratis'
@@ -486,15 +486,15 @@ export function precioEnTarjeta(f: FormPrimeraClase): number | null {
  * forma) no lo provoca el formulario: es un fallo nuestro y va como tal.
  */
 const ERRORES_RPC: Readonly<Record<string, { texto: string; campo?: CampoPrimeraClase }>> = {
-  FECHA_PASADA: { texto: 'Esa hora ya ha pasado. Elige otra hora u otro día.', campo: 'hora' },
-  HORA_INVALIDA: { texto: 'Revisa la hora y la duración de la clase.', campo: 'hora' },
-  NOMBRE_INVALIDO: { texto: 'Ponle un nombre de 1 a 60 letras: así sale en tu app.', campo: 'nombre' },
-  SALA_INVALIDA: { texto: 'Ponle nombre a la sala, aunque sea «Sala 1».', campo: 'sala' },
+  FECHA_PASADA: { texto: 'Esa hora ya ha pasado. Elegí otra hora u otro día.', campo: 'hora' },
+  HORA_INVALIDA: { texto: 'Revisá la hora y la duración de la clase.', campo: 'hora' },
+  NOMBRE_INVALIDO: { texto: 'Ponele un nombre de 1 a 60 letras: así sale en tu app.', campo: 'nombre' },
+  SALA_INVALIDA: { texto: 'Ponele nombre a la sala, aunque sea «Sala 1».', campo: 'sala' },
   AFORO_INVALIDO: { texto: `Entre 1 y ${MAX_PLAZAS} lugares.`, campo: 'plazas' },
   SIN_PRECIO: { texto: TEXTO_PRECIO.falta, campo: 'precio' },
-  BONO_INVALIDO: { texto: 'Escribe cuántas clases trae el bono, por ejemplo 10.', campo: 'bonoClases' },
-  INSTRUCTORA_INVALIDA: { texto: 'Falta tu nombre para tu ficha de instructora. Escríbelo en «Quién la da» y vuelve a publicar.' },
-  INSTRUCTORA_DE_BAJA: { texto: 'Esa ficha de instructora está dada de baja en Equipo. Elige a otra persona o recupérala en Equipo.' },
+  BONO_INVALIDO: { texto: 'Escribí cuántas clases trae el bono, por ejemplo 10.', campo: 'bonoClases' },
+  INSTRUCTORA_INVALIDA: { texto: 'Falta tu nombre para tu ficha de instructora. Escribilo en «Quién la da» y volvé a publicar.' },
+  INSTRUCTORA_DE_BAJA: { texto: 'Esa ficha de instructora está dada de baja en Equipo. Elegí a otra persona o recuperala en Equipo.' },
 };
 
 /**
@@ -509,9 +509,9 @@ export function errorDePublicar(e: { code?: string | null; message?: string | nu
   const nada = 'No se ha creado nada.';
   if (e?.code === '23P01') {
     const texto = /sala_sin_solape/.test(msg)
-      ? 'A esa hora la sala ya tiene otra clase. Elige otra hora o cambia la sala.'
+      ? 'A esa hora la sala ya tiene otra clase. Elegí otra hora o cambiá la sala.'
       : /instructor_sin_solape/.test(msg)
-        ? 'A esa hora quien la da ya tiene otra clase. Elige otra hora.'
+        ? 'A esa hora quien la da ya tiene otra clase. Elegí otra hora.'
         : mensajeDeFalloAlGuardar(e);
     return { status: 409, error: `${texto} ${nada}`, campo: 'hora' };
   }

@@ -79,7 +79,7 @@ test('el pie lleva TODOS los documentos legales y el soporte', () => {
   assert.deepEqual(legales.filter((p) => !enPie.has(p)), []);
 });
 
-test('cada enlace del menú y del pie tiene su página en app/ (el sistema de ficheros, no solo el registro)', () => {
+test('cada enlace del menú y del pie tiene su página en app/ (el sistema de archivos, no solo el registro)', () => {
   const app = join(import.meta.dirname, '..', '..', 'app');
   const slugs = new Set(ARTICULOS_META.map((a) => a.slug));
   const existe = (href: string) => {

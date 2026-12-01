@@ -38,7 +38,7 @@ export function ShellCentrado({ children }: { children: React.ReactNode }) {
             La red profesional de instructoras de Pilates y Yoga.
           </p>
           <p className="mt-2 text-[14px] text-white/85">
-            Publica tu perfil una vez. Los estudios te contactan a ti.
+            Publicá tu perfil una vez. Los estudios te contactan a vos.
           </p>
         </div>
       </div>

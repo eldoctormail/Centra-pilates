@@ -181,7 +181,7 @@ export function InicioConfiguracion({
             type="search"
             value={consulta}
             onChange={e => onConsulta(e.target.value)}
-            placeholder="Busca un ajuste: IVA, horario, lista de espera…"
+            placeholder="Buscá un ajuste: IVA, horario, lista de espera…"
             autoComplete="off"
             enterKeyHint="search"
             className={cn(inputCls, 'pl-10')}
@@ -191,7 +191,7 @@ export function InicioConfiguracion({
             región que ya existía antes de cambiar. */}
         <p role="status" aria-live="polite" className={cn('px-1 text-sm text-muted-foreground', !resultados && 'sr-only')}>
           {!resultados ? ''
-            : resultados.length === 0 ? `Nada con «${consulta.trim()}». Prueba con otra palabra.`
+            : resultados.length === 0 ? `Nada con «${consulta.trim()}». Probá con otra palabra.`
             : `${resultados.length} ${resultados.length === 1 ? 'resultado' : 'resultados'}`}
         </p>
       </div>
@@ -224,7 +224,7 @@ export function InicioConfiguracion({
         <>
           {avisos.length > 0 && (
             <section aria-labelledby="inicio-revisa-titulo" className="space-y-2">
-              <h2 id="inicio-revisa-titulo" className={TITULO_GRUPO}>Revisa esto</h2>
+              <h2 id="inicio-revisa-titulo" className={TITULO_GRUPO}>Revisá esto</h2>
               <ul className={LISTA} data-tarjeta-ajuste="">
                 {avisos.map(a => {
                   const id = `inicio-revisa-${a.id}`;
@@ -248,12 +248,12 @@ export function InicioConfiguracion({
           {aPunto && (
             <section aria-labelledby="inicio-a-punto-titulo" className={cn(cardCls, 'space-y-3 p-4')} data-tarjeta-ajuste="">
               <div className="flex items-baseline justify-between gap-3">
-                <h2 id="inicio-a-punto-titulo" className="text-[15px] font-semibold text-foreground">Pon tu estudio a punto</h2>
+                <h2 id="inicio-a-punto-titulo" className="text-[15px] font-semibold text-foreground">Poné tu estudio a punto</h2>
                 <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{aPunto.esencialHechos} de {aPunto.esencialTotal}</span>
               </div>
               <div
                 role="progressbar"
-                aria-label="Pon tu estudio a punto"
+                aria-label="Poné tu estudio a punto"
                 aria-valuemin={0}
                 aria-valuemax={aPunto.esencialTotal}
                 aria-valuenow={aPunto.esencialHechos}

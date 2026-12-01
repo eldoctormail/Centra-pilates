@@ -92,7 +92,7 @@ export function BloqueClientas({ clientas, nuevas, nuevasAntes, comparacion, sin
           <p className="text-[12.5px] text-muted-foreground">Por clases a las que vinieron en el periodo.</p>
           {sinPasarLista ? (
             <p className="mt-3 rounded-lg bg-muted/50 px-3 py-3 text-[13px] text-foreground" role="note">
-              En este periodo no se ha pasado lista en ninguna clase: no sabemos quién vino. Al pasar lista en el calendario aparecerán aquí.
+              En este periodo no se ha pasado lista en ninguna clase: no sabemos quién vino. Al pasar lista en el calendario aparecerán acá.
             </p>
           ) : clientas.lasQueMasVienen.length === 0 ? (
             <p className="mt-3 text-[13px] text-muted-foreground">Nadie ha venido a una clase en este periodo.</p>
@@ -174,7 +174,7 @@ function PlazasVacias({ estado, sinPasarLista, nombreDe }: {
         <p className="mt-3 text-[13px] text-muted-foreground">Calculando…</p>
       ) : estado.estado === 'error' ? (
         <p role="alert" className="mt-3 rounded-lg bg-destructive/10 px-3 py-2 text-[13px] font-medium text-destructive">
-          No se ha podido calcular. Vuelve a intentarlo en un rato.
+          No se ha podido calcular. Volvé a intentarlo en un rato.
         </p>
       ) : estado.filas.length === 0 ? (
         <p className="mt-3 text-[13px] text-muted-foreground">Nadie ha dejado {UMBRAL_PLAZAS_VACIAS} o más lugares vacíos en este periodo.</p>

@@ -50,7 +50,7 @@ export function DispositivosConfianza() {
     setQuitando(id ?? 'todos'); setError(null);
     try {
       const res = await fetch(`/api/auth/dispositivo-confianza?${id ? `id=${encodeURIComponent(id)}` : 'todos=1'}`, { method: 'DELETE', headers });
-      if (!res.ok) { setError('No se ha podido quitar. Vuelve a intentarlo.'); return; }
+      if (!res.ok) { setError('No se ha podido quitar. Volvé a intentarlo.'); return; }
       // Si la sesión de ahora entró por ese dispositivo, ya no cuenta como
       // verificada: al recargar, el panel pedirá el código.
       if (esEste || !id) { window.location.reload(); return; }
@@ -71,7 +71,7 @@ export function DispositivosConfianza() {
         <MonitorSmartphone size={14} className="text-muted-foreground" aria-hidden /> Dispositivos de confianza
       </p>
       <p className="text-[11.5px] text-muted-foreground mt-0.5 mb-2.5">
-        En estos no se vuelve a pedir el código durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que se usan. Si no reconoces alguno, quítalo y cambia tu contraseña.
+        En estos no se vuelve a pedir el código durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que se usan. Si no reconocés alguno, quitalo y cambiá tu contraseña.
       </p>
       {estado.dispositivos.length === 0 ? (
         <p className="text-[12px] text-muted-foreground">Ninguno. Al escribir el código, marca «No volver a pedir el código en este dispositivo».</p>

@@ -12,7 +12,7 @@ test('cobro en marcha con la tarjeta guardada: no cobrable, con el mensaje que d
     const r = resultadoDeConfirmacion('rec-1', { ok: false, codigo: 'NO_COBRABLE', error: 'x', estado, enMarcha: true });
     assert.deepEqual(r, { reciboId: 'rec-1', resultado: 'no_cobrable', selladoOk: true, error: MENSAJE_COBRO_CON_METODO_GUARDADO }, estado);
   }
-  assert.match(MENSAJE_COBRO_CON_METODO_GUARDADO, /no se ha cobrado aquí/);
+  assert.match(MENSAJE_COBRO_CON_METODO_GUARDADO, /no se ha cobrado acá/);
 });
 
 test('sin la marca, el NO_COBRABLE de siempre', () => {
@@ -22,5 +22,5 @@ test('sin la marca, el NO_COBRABLE de siempre', () => {
 
 test('el aviso del cobro uno a uno («mientras tanto…») cubre también la tarjeta guardada, que no se cierra a mano', () => {
   assert.match(MENSAJE_SE_ABRIO_UN_PAGO, /tarjeta o domiciliación guardada/);
-  assert.doesNotMatch(MENSAJE_SE_ABRIO_UN_PAGO, /Vuelve a intentarlo\./, 'reintentar enseguida no sirve si se está cobrando con la tarjeta');
+  assert.doesNotMatch(MENSAJE_SE_ABRIO_UN_PAGO, /Volvé a intentarlo\./, 'reintentar enseguida no sirve si se está cobrando con la tarjeta');
 });

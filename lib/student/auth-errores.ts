@@ -50,10 +50,10 @@ export function codigoDeError(mensaje: string): CodigoAuth | undefined {
 export function traducirAuth(mensaje: string): string | null {
   const m = (mensaje ?? '').toLowerCase();
   if (m.includes('invalid login credentials')) return 'Email o contraseña incorrectos.';
-  if (segundosHastaOtroCorreo(mensaje) !== null) return 'Te acabamos de mandar un código. Mira tu correo; si no llega, podrás pedir otro en un minuto.';
-  if (m.includes('rate limit') || m.includes('too many')) return 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.';
-  if (codigoDeError(mensaje) === 'sin-confirmar') return 'Tienes que confirmar tu email antes de entrar.';
-  if (m.includes('user already registered')) return 'Ya existe una cuenta con ese email. Entra con tu contraseña o con un código.';
+  if (segundosHastaOtroCorreo(mensaje) !== null) return 'Te acabamos de mandar un código. Mirá tu correo; si no llega, podrás pedir otro en un minuto.';
+  if (m.includes('rate limit') || m.includes('too many')) return 'Demasiados intentos. Esperá un minuto y volvé a intentarlo.';
+  if (codigoDeError(mensaje) === 'sin-confirmar') return 'Tenés que confirmar tu email antes de entrar.';
+  if (m.includes('user already registered')) return 'Ya existe una cuenta con ese email. Entrá con tu contraseña o con un código.';
   // No un `m.includes('password')` a secas: decía «demasiado corta» aunque el
   // motivo fuera otro (una contraseña filtrada, por ejemplo).
   const contrasena = mensajeDePassword({ message: mensaje });

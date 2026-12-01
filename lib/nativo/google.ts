@@ -59,22 +59,22 @@ export async function entrarConGoogleEnLaApp(): Promise<ResultadoGoogle> {
       queryParams: { prompt: 'select_account' },
     },
   });
-  if (error || !data?.url) return { error: 'No hemos podido abrir Google. Inténtalo de nuevo.' };
+  if (error || !data?.url) return { error: 'No hemos podido abrir Google. Intentalo de nuevo.' };
 
   const vuelta = await loginConGoogleNativo(data.url, PREFIJO_VUELTA);
   if ('error' in vuelta) {
-    return vuelta.error === 'cancelado' ? { cancelado: true } : { error: 'No se ha podido entrar con Google. Inténtalo de nuevo.' };
+    return vuelta.error === 'cancelado' ? { cancelado: true } : { error: 'No se ha podido entrar con Google. Intentalo de nuevo.' };
   }
   const r = resultadoDeVuelta(vuelta.ruta);
-  if (!r) return { error: 'No se ha podido entrar con Google. Inténtalo de nuevo.' };
+  if (!r) return { error: 'No se ha podido entrar con Google. Intentalo de nuevo.' };
   // `access_denied`: dijo que no en la pantalla de Google. No es un fallo.
-  if ('error' in r) return /access_denied/i.test(r.error) ? { cancelado: true } : { error: 'Google no ha dejado entrar. Inténtalo de nuevo.' };
+  if ('error' in r) return /access_denied/i.test(r.error) ? { cancelado: true } : { error: 'Google no ha dejado entrar. Intentalo de nuevo.' };
 
   const { data: canjeado, error: errCanje } = await canje.exchangeCodeForSession(r.codigo);
-  if (errCanje || !canjeado.session) return { error: 'No se ha podido entrar con Google. Inténtalo de nuevo.' };
+  if (errCanje || !canjeado.session) return { error: 'No se ha podido entrar con Google. Intentalo de nuevo.' };
   const { error: errSesion } = await supabasePortal.auth.setSession({
     access_token: canjeado.session.access_token,
     refresh_token: canjeado.session.refresh_token,
   });
-  return errSesion ? { error: 'Google ha dicho que sí, pero no hemos podido abrir tu sesión. Inténtalo de nuevo.' } : { ok: true };
+  return errSesion ? { error: 'Google ha dicho que sí, pero no hemos podido abrir tu sesión. Intentalo de nuevo.' } : { ok: true };
 }

@@ -13,7 +13,7 @@ const dia = (n: number) => new Date(FIN.getTime() + n * MS_DIA);
 const vencido: EstudioCiclo = { trialEndsAt: FIN.toISOString(), subscriptionStatus: 'trial_expirado', subscriptionId: null };
 const hecha = (fase: FaseRegistrada['fase'], n: number): FaseRegistrada => ({ fase, ejecutadaEn: dia(n), canceladaEn: null });
 
-test('plazos: 30 / 83 / 90 días (⚠️ legal, cambiar aquí rompe este test a propósito)', () => {
+test('plazos: 30 / 83 / 90 días (⚠️ legal, cambiar acá rompe este test a propósito)', () => {
   assert.deepEqual([DIAS_AVISO_CONSERVACION, DIAS_AVISO_FINAL, DIAS_PURGA], [30, 83, 90]);
 });
 
@@ -153,7 +153,7 @@ const deBaja: EstudioCiclo = {
 };
 const hechaBaja = (fase: FaseRegistrada['fase'], n: number): FaseRegistrada => ({ fase, ejecutadaEn: diaBaja(n), canceladaEn: null });
 
-test('baja: plazos 0 / 23 / 30 días (⚠️ legal, cambiar aquí rompe este test a propósito)', () => {
+test('baja: plazos 0 / 23 / 30 días (⚠️ legal, cambiar acá rompe este test a propósito)', () => {
   assert.deepEqual([DIAS_BAJA_AVISO_FINAL, DIAS_BAJA_PURGA], [23, 30]);
 });
 
@@ -202,7 +202,7 @@ test('baja: si reactiva el plan, el ciclo se cancela', () => {
 });
 
 test('baja: el asunto dice que hay que descargar, con la fecha', () => {
-  assert.match(asuntoAvisoEstudioVencido('aviso_baja', diaBaja(30)), /descarga los datos de tu estudio antes del 4 de noviembre de 2026$/);
+  assert.match(asuntoAvisoEstudioVencido('aviso_baja', diaBaja(30)), /descargá los datos de tu estudio antes del 4 de noviembre de 2026$/);
   assert.doesNotMatch(asuntoAvisoEstudioVencido('aviso_baja', diaBaja(30), false), /borrar/);
 });
 

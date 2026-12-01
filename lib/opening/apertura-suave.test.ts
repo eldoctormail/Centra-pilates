@@ -68,7 +68,7 @@ test('servidor: la invitada (etiqueta) y la fundadora (cuota activa de un plan d
   assert.equal(await cierreAperturaSuave(fakeAdmin({ ...base, cuotasActivas: ['plan-normal'] }).admin, 's1', 'soc-1', ANTES), APERTURA);
 });
 
-test('servidor: comprar un plan de etapa te deja reservar la clase que pagas; uno normal no', async () => {
+test('servidor: comprar un plan de etapa te deja reservar la clase que pagás; uno normal no', async () => {
   assert.equal(await cierreAperturaSuave(fakeAdmin(base).admin, 's1', null, ANTES, { planQueCompra: 'plan-fundadora' }), null);
   assert.equal(await cierreAperturaSuave(fakeAdmin(base).admin, 's1', null, ANTES, { planQueCompra: 'plan-normal' }), APERTURA);
 });

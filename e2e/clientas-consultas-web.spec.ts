@@ -215,12 +215,12 @@ test('dar de alta: abre el alta de siempre con sus datos, sin crear nada solo', 
   expect(api.patches()).toBe(0);
 });
 
-test.describe('apuntar a mano a alguien que preguntó', () => {
+test.describe('anotar a mano a alguien que preguntó', () => {
   async function rellenar(page: Page) {
     await abrirInteresadas(page);
-    await page.getByRole('button', { name: 'Apuntar interesada' }).first().click();
-    const dialogo = page.getByRole('dialog', { name: 'Apuntar a alguien que preguntó' });
-    const apuntar = dialogo.getByRole('button', { name: 'Apuntarla' });
+    await page.getByRole('button', { name: 'Anotar interesada' }).first().click();
+    const dialogo = page.getByRole('dialog', { name: 'Anotar a alguien que preguntó' });
+    const apuntar = dialogo.getByRole('button', { name: 'Anotarla' });
     await dialogo.getByRole('textbox', { name: 'Nombre' }).fill('Irene Prueba');
     await dialogo.getByRole('textbox', { name: 'Teléfono' }).fill('611 000 111');
     await dialogo.getByRole('textbox', { name: 'Email' }).fill('irene@example.com');
@@ -268,7 +268,7 @@ test.describe('apuntar a mano a alguien que preguntó', () => {
     await page.route((u) => u.pathname === '/api/consultas', (r) => { intentos++; return r.abort('failed'); });
     const { dialogo, apuntar } = await rellenar(page);
     await apuntar.click();
-    await expect(dialogo.getByRole('alert')).toContainText('Sin conexión: no se ha apuntado.');
+    await expect(dialogo.getByRole('alert')).toContainText('Sin conexión: no se ha anotado.');
     expect(intentos).toBeGreaterThan(0);
     await expect(dialogo).toBeVisible();
   });

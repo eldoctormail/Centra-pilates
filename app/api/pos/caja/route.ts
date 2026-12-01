@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
   const fallo = (error: { message: string }) => {
     const codigo = codigoDeErrorPg(error.message);
     const frase = mensajeErrorVenta(codigo);
-    if (codigo && frase !== 'No se ha podido completar la operación. Inténtalo de nuevo.') {
+    if (codigo && frase !== 'No se ha podido completar la operación. Intentalo de nuevo.') {
       return NextResponse.json({ error: frase, codigo }, { status: 409 });
     }
     return errorInterno('pos:caja', error, 'No se ha podido completar la operación en la caja.');
@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Ese método de pago no es válido.' }, { status: 400 });
     }
     if (!Number.isFinite(importe) || importe <= 0) return NextResponse.json({ error: 'Ese importe no es válido.' }, { status: 400 });
-    if (!concepto) return NextResponse.json({ error: 'Escribe de qué es el movimiento.' }, { status: 400 });
+    if (!concepto) return NextResponse.json({ error: 'Escribí de qué es el movimiento.' }, { status: 400 });
 
     const { data: caja } = await admin.from('cajas')
       .select('id').eq('studio_id', sesion.studioId).eq('estado', 'ABIERTA').maybeSingle();

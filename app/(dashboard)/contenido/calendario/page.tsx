@@ -98,7 +98,7 @@ export default function CalendarioContenidoPage() {
     <div className="space-y-4">
       <PageHeader
         title="Calendario de contenido"
-        subtitle="Arrastra para reprogramar · pulsa un día para crear"
+        subtitle="Arrastrá para reprogramar · toca un día para crear"
         actions={
           <button onClick={() => setDialog({ pub: null })} className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-semibold hover:opacity-90 transition-opacity">
             <Plus className="w-4 h-4" /> Nueva publicación

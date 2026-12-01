@@ -173,7 +173,7 @@ export async function corregirClases(
   admin: SupabaseClient, c: Ctx, instructorIds: readonly string[], items: CorreccionClase[], motivo: string, ahora = new Date(),
 ): Promise<Res> {
   const m = motivo.trim();
-  if (!m) return { ok: false, status: 400, error: 'Indica el motivo del cambio.' };
+  if (!m) return { ok: false, status: 400, error: 'Indicá el motivo del cambio.' };
   if (m.length > 300) return { ok: false, status: 400, error: 'El motivo es demasiado largo.' };
   if (items.length === 0 || items.length > 60) return { ok: false, status: 400, error: 'Petición no válida' };
 
@@ -194,7 +194,7 @@ export async function corregirClases(
     if (it.estado === 'NO_DADA') { filasNuevas.push({ item: it, s: { ...s, instructor_id: s.instructor_id }, inicio: null, fin: null }); continue; }
     const ini = it.inicio ? Date.parse(it.inicio) : Date.parse(s.inicio);
     const fin = it.fin ? Date.parse(it.fin) : Date.parse(s.fin);
-    if (Number.isNaN(ini) || Number.isNaN(fin) || fin <= ini) return { ok: false, status: 400, error: 'Revisa el horario: el fin tiene que ser posterior al inicio.' };
+    if (Number.isNaN(ini) || Number.isNaN(fin) || fin <= ini) return { ok: false, status: 400, error: 'Revisá el horario: el fin tiene que ser posterior al inicio.' };
     if (ini < Date.parse(s.inicio) - margen || fin > Date.parse(s.fin) + margen) return { ok: false, status: 400, error: 'Ese horario está demasiado lejos del de la clase.' };
     // A su hora = sin fin real (termina a su hora); con otro horario, el que se diga.
     const aSuHora = !it.inicio && !it.fin;

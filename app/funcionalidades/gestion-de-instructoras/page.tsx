@@ -27,7 +27,7 @@ const FAQ = [
   },
   {
     q: '¿Puede una instructora trabajar en dos sedes de mi cadena?',
-    a: 'Sí, con horario, disponibilidad y hasta rol distintos en cada una: puede ser gerencia en una sede e instructora en otra. Cambia de sede desde su propio selector y ve el rol que tiene en cada sitio.',
+    a: 'Sí, con horario, disponibilidad y hasta rol distintos en cada una: puede ser gerencia en una sede e instructora en otra. Cambiá de sede desde su propio selector y ve el rol que tiene en cada sitio.',
   },
   {
     q: '¿Cómo se calculan las horas para la nómina?',
@@ -82,7 +82,7 @@ export default function InstructorasPage() {
           que puedan contradecirse: una sola tabla decide si alguien está disponible.
         </p>
         <p>
-          La propia instructora puede mantener esto al día desde su móvil sin pedirte nada, que es lo que hace que el dato
+          La propia instructora puede mantener esto al día desde su celular sin pedirte nada, que es lo que hace que el dato
           siga siendo cierto dentro de tres meses.
         </p>
       </Seccion>
@@ -106,22 +106,22 @@ export default function InstructorasPage() {
         </p>
         <Rejilla
           items={[
-            { titulo: 'La tarifa la fijas tú', body: 'Propietaria y gerencia la escriben. La instructora la lee, y solo la suya.' },
+            { titulo: 'La tarifa la fijas vos', body: 'Propietaria y gerencia la escriben. La instructora la lee, y solo la suya.' },
             { titulo: 'Guardada aparte a propósito', body: 'No es un campo más de su ficha: la ficha es visible para el equipo y un dato salarial ahí se filtraría.' },
             { titulo: 'Liquidación mensual', body: 'Horas impartidas por tarifa, listo para pasarlo a tu gestoría.' },
             { titulo: 'Rendimiento por instructora', body: 'Ocupación y asistencia de sus clases, para hablar con datos y no con sensaciones.' },
           ]}
         />
         <p>
-          Y si la tienes contratada por horas, apunta sus <strong>horas semanales de contrato</strong> y cada mes verás las
-          tres cifras que hacen falta para saber si le estás dando lo que le pagas: las <strong>asignadas</strong> (lo que
+          Y si la tenés contratada por horas, apunta sus <strong>horas semanales de contrato</strong> y cada mes verás las
+          tres cifras que hacen falta para saber si le estás dando lo que le pagás: las <strong>asignadas</strong> (lo que
           tiene en el calendario), las <strong>realizadas</strong> (lo que ya ocurrió) y la diferencia respecto a su
           contrato. La equivalencia mensual usa la convención de nómina de siempre —52 semanas entre 12—, así que 12 h a la
           semana salen 52 al mes y no 48: cuadra con lo que espera tu gestoría.
         </p>
         <Limite titulo="No es un software de nóminas">
-          Calcula lo que corresponde pagar y lo deja listo; no genera nóminas ni ejecuta transferencias. El pago sigue
-          haciéndose donde lo haces hoy.
+          Calculá lo que corresponde pagar y lo deja listo; no genera nóminas ni ejecuta transferencias. El pago sigue
+          haciéndose donde lo hacés hoy.
         </Limite>
       </Seccion>
 
@@ -137,22 +137,22 @@ export default function InstructorasPage() {
         </p>
       </Seccion>
 
-      <Seccion id="reasignar" titulo="Cuando ya sabes quién cubre: pasar sus clases de una vez">
+      <Seccion id="reasignar" titulo="Cuando ya sabés quién cubre: pasar sus clases de una vez">
         <p>
           Una baja de tres semanas o un cambio de cuadrante no es una sustitución que haya que buscar: es una decisión que
-          ya has tomado y que hay que ejecutar. Eliges a quién pasan sus clases y entre qué fechas, y se mueven todas.
+          ya tomaste y que hay que ejecutar. Elegís a quién pasan sus clases y entre qué fechas, y se mueven todas.
         </p>
         <Rejilla
           items={[
-            { titulo: 'Te dice qué va a mover antes de moverlo', body: 'Cuántas clases caen en ese periodo y cuántas alumnas hay apuntadas, antes de tocar nada.' },
-            { titulo: 'Decides qué pasa con los choques', body: 'Si la que recibe ya da otra clase a esa hora: o se saltan esas y se mueve el resto, o no se mueve ninguna. Nunca queda a medias.' },
+            { titulo: 'Te dice qué va a mover antes de moverlo', body: 'Cuántas clases caen en ese periodo y cuántas alumnas hay anotadas, antes de tocar nada.' },
+            { titulo: 'Decidís qué pasa con los choques', body: 'Si la que recibe ya da otra clase a esa hora: o se saltan esas y se mueve el resto, o no se mueve ninguna. Nunca queda a medias.' },
             { titulo: 'Las alumnas se enteran', body: 'Aviso por email y en su app, una vez por clase. Cambiar veinte clases en silencio es peor que no cambiarlas.' },
-            { titulo: 'No lo hace nadie por ti', body: 'Registrar una ausencia te dice cuántas clases quedan sin cubrir, pero no las reasigna sola: esa decisión es tuya.' },
+            { titulo: 'No lo hace nadie por vos', body: 'Registrar una ausencia te dice cuántas clases quedan sin cubrir, pero no las reasigna sola: esa decisión es tuya.' },
           ]}
         />
       </Seccion>
 
-      <Seccion id="sustituciones" titulo="Y de aquí sale la cobertura de bajas">
+      <Seccion id="sustituciones" titulo="Y de acá sale la cobertura de bajas">
         <p>
           Todo lo anterior tiene una consecuencia directa: cuando alguien no puede dar su clase, el sistema ya sabe quién
           puede cubrirla sin preguntarte nada. Esa es la parte que más se nota, y tiene su propia página en{' '}
@@ -165,7 +165,7 @@ export default function InstructorasPage() {
       </Seccion>
 
       <CierreCta
-        titulo="Saca de tu cabeza el horario de tu equipo"
+        titulo="Sacá de tu cabeza el horario de tu equipo"
         body="Da de alta a tus instructoras con su disponibilidad y deja de ser el único sitio donde vive esa información."
       />
     </FeatureShell>

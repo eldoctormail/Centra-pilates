@@ -113,11 +113,11 @@ export function HojaVentas({ onCerrar, onCambio }: { onCerrar: () => void; onCam
       r.enEfectivo
         // El libro ya lo apuntó, pero el billete lo saca una persona: decirlo
         // evita el descuadre de "el sistema dice que salió y sigue en el cajón".
-        ? `Devuelto ${formatEuro(r.importe)}. Saca el efectivo del cajón.`
+        ? `Devuelto ${formatEuro(r.importe)}. Sacá el efectivo del cajón.`
         : r.yaEstaba
           // Ya estaba devuelto en SumUp: no ha salido dinero nuevo, y decirlo evita
           // que alguien lo devuelva otra vez desde su app.
-          ? `Apuntada la devolución de ${formatEuro(r.importe)}. No ha salido dinero nuevo: ya estaba devuelta en SumUp.`
+          ? `Anotada la devolución de ${formatEuro(r.importe)}. No ha salido dinero nuevo: ya estaba devuelta en SumUp.`
           : `Devuelto ${formatEuro(r.importe)} a su tarjeta.`,
     );
     onCambio();
@@ -288,7 +288,7 @@ export function HojaVentas({ onCerrar, onCambio }: { onCerrar: () => void; onCam
                   onClick={() => { void devolver(true); }}
                   className="w-full h-12 rounded-xl border border-border bg-card text-[14px] font-semibold text-foreground disabled:opacity-50"
                 >
-                  Apuntar sin devolver
+                  Anotar sin devolver
                 </button>
               )}
               {detalle.venta.estado === 'PAGADA' && pendienteTotal > 0 && (

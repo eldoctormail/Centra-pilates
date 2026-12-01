@@ -43,7 +43,7 @@ export async function GET(req: NextRequest) {
   // Esta ruta usa service-role, que SE SALTA la RLS: el rol hay que mirarlo
   // aquí o no lo mira nadie. Un ingreso manual entra en el cierre fiscal.
   if (!puedeMoverDinero(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver o tocar los ingresos manuales' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver o tocar los ingresos manuales' }, { status: 403 });
   }
 
   const anio = Number(new URL(req.url).searchParams.get('anio'));
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
   // Esta ruta usa service-role, que SE SALTA la RLS: el rol hay que mirarlo
   // aquí o no lo mira nadie. Un ingreso manual entra en el cierre fiscal.
   if (!puedeMoverDinero(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver o tocar los ingresos manuales' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver o tocar los ingresos manuales' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
 
   const row = { id: uid(), studio_id: sesion.studioId, ...s };
   const { error } = await admin.from('ingresos_manuales').insert(row);
-  if (error) return errorInterno('ingresos-manuales:crear', error, 'No se ha podido guardar el ingreso. Inténtalo de nuevo.');
+  if (error) return errorInterno('ingresos-manuales:crear', error, 'No se ha podido guardar el ingreso. Intentalo de nuevo.');
   // Libro de auditoría: este camino usa service-role, así que el trigger no lo ve. El actor es la
   // SESIÓN. Nunca lanza, y NIF, cliente y nota no entran (COLUMNAS_EXCLUIDAS).
   await registrarAuditoriaServidor(admin, {
@@ -100,7 +100,7 @@ export async function PATCH(req: NextRequest) {
   // Esta ruta usa service-role, que SE SALTA la RLS: el rol hay que mirarlo
   // aquí o no lo mira nadie. Un ingreso manual entra en el cierre fiscal.
   if (!puedeMoverDinero(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver o tocar los ingresos manuales' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver o tocar los ingresos manuales' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
@@ -142,7 +142,7 @@ export async function DELETE(req: NextRequest) {
   // Esta ruta usa service-role, que SE SALTA la RLS: el rol hay que mirarlo
   // aquí o no lo mira nadie. Un ingreso manual entra en el cierre fiscal.
   if (!puedeMoverDinero(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver o tocar los ingresos manuales' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver o tocar los ingresos manuales' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { id?: unknown } | null;

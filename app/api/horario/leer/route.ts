@@ -42,7 +42,7 @@ function medioReal(b: Uint8Array): MedioImagen | null {
 export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeGestionarSede(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeGestionarSede(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
   const studioId = sesion.studioId;
   const encendido = horarioDesdeImagenEncendido(studioId);
 
@@ -58,8 +58,8 @@ export async function POST(req: NextRequest) {
   const form = await req.formData().catch(() => null);
   const imagen = form?.get('imagen');
   const texto = form?.get('texto');
-  if (!imagen && !texto) return NextResponse.json({ error: 'Sube una captura o pega el texto del horario.' }, { status: 400 });
-  if (imagen && texto) return NextResponse.json({ error: 'Manda una imagen o un texto, no los dos.' }, { status: 400 });
+  if (!imagen && !texto) return NextResponse.json({ error: 'Subí una captura o pegá el texto del horario.' }, { status: 400 });
+  if (imagen && texto) return NextResponse.json({ error: 'Mandá una imagen o un texto, no los dos.' }, { status: 400 });
 
   let entrada: Parameters<typeof leerHorario>[0];
   if (imagen) {
@@ -82,22 +82,22 @@ export async function POST(req: NextRequest) {
   const hoy = hoyEnEstudio();
   const porCuenta = await topeEstricto(`horario-leer-cuenta:${sesion.userId}:${hoy}`, { max: TOPE_LECTURAS_CUENTA_DIA, windowSeconds: 36 * 3600 });
   if (!porCuenta.allowed) {
-    return NextResponse.json({ error: `Hoy ya has leído ${TOPE_LECTURAS_CUENTA_DIA} horarios. Vuelve mañana, o súbelo en Excel.`, codigo: 'TOPE_DIARIO' }, { status: 429 });
+    return NextResponse.json({ error: `Hoy ya leíste ${TOPE_LECTURAS_CUENTA_DIA} horarios. Volvé mañana, o subilo en Excel.`, codigo: 'TOPE_DIARIO' }, { status: 429 });
   }
   const porEstudio = await topeEstricto(`horario-leer-dia:${studioId}:${hoy}`, { max: TOPE_LECTURAS_ESTUDIO_DIA, windowSeconds: 36 * 3600 });
   if (!porEstudio.allowed) {
-    return NextResponse.json({ error: `Hoy ya se han leído ${TOPE_LECTURAS_ESTUDIO_DIA} horarios en tu estudio. Vuelve mañana, o súbelo en Excel.`, codigo: 'TOPE_DIARIO' }, { status: 429 });
+    return NextResponse.json({ error: `Hoy ya se han leído ${TOPE_LECTURAS_ESTUDIO_DIA} horarios en tu estudio. Volvé mañana, o subilo en Excel.`, codigo: 'TOPE_DIARIO' }, { status: 429 });
   }
   const total = await topeEstricto(`horario-leer-total:${hoy}`, { max: TOPE_LECTURAS_TOTAL_DIA, windowSeconds: 36 * 3600 });
   if (!total.allowed) {
     Sentry.captureMessage('[horario/leer] tope total del día alcanzado', { level: 'warning', tags: { area: 'horario-imagen' } });
-    return NextResponse.json({ error: 'Ahora mismo no podemos leer más horarios. Inténtalo mañana, o súbelo en Excel.', codigo: 'TOPE_DIARIO' }, { status: 429 });
+    return NextResponse.json({ error: 'Ahora mismo no podemos leer más horarios. Intentalo mañana, o subilo en Excel.', codigo: 'TOPE_DIARIO' }, { status: 429 });
   }
 
   const r = await leerHorario(entrada);
   if (!r.ok) {
     Sentry.captureMessage('[horario/leer] no se pudo leer', { level: 'warning', tags: { area: 'horario-imagen', motivo: r.motivo } });
-    return NextResponse.json({ error: 'No hemos podido leer el horario. Prueba con una captura más nítida, o pega el texto.' }, { status: 422 });
+    return NextResponse.json({ error: 'No hemos podido leer el horario. Probá con una captura más nítida, o pegá el texto.' }, { status: 422 });
   }
   const { filas, descartadas } = filasRevisables(r.lectura);
   Sentry.addBreadcrumb({ category: 'horario-imagen', message: 'leído', data: { resultado: r.lectura.resultado, filas: filas.length, descartadas, entrada: r.tokens.entrada, salida: r.tokens.salida } });

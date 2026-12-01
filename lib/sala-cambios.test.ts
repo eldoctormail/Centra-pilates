@@ -15,7 +15,7 @@ test('solo se escribe lo que cambia', () => {
   assert.equal(fotoSalaParaGuardar(undefined), null);
 });
 
-test('crear y editar una sala pasan por aquí: ninguna se queda sin escribir la imagen', () => {
+test('crear y editar una sala pasan por acá: ninguna se queda sin escribir la imagen', () => {
   const fuente = readFileSync(new URL('./supabase-data.ts', import.meta.url), 'utf8');
   const crear = fuente.slice(fuente.indexOf('function salaToDb('), fuente.indexOf('export async function dbInsertSala('));
   assert.match(crear, /foto_url:\s*fotoSalaParaGuardar\(s\.fotoUrl\)/, 'salaToDb tiene que escribir foto_url');

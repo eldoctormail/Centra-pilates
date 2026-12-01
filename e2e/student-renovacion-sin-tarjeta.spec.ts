@@ -40,7 +40,7 @@ test.describe('Student PWA · renovación que no se cobra sola', () => {
     const tarjeta = page.getByTestId('renovacion-por-pagar');
     await expect(tarjeta).toBeVisible({ timeout: 30_000 });
     await expect(tarjeta).toContainText('Renovación Cuota mensual');
-    await expect(tarjeta).toContainText('no tienes una tarjeta guardada');
+    await expect(tarjeta).toContainText('no tenés una tarjeta guardada');
     await expect(tarjeta).toContainText('las próximas renovaciones se cobran solas');
 
     await tarjeta.getByRole('button', { name: /^Pagar \d/ }).click();
@@ -62,7 +62,7 @@ test.describe('Student PWA · renovación que no se cobra sola', () => {
     const { pagos } = await montar(page, { ...RENOVACION, pagableOnline: false });
     await page.goto(`${base}/bonos`);
     const tarjeta = page.getByTestId('renovacion-por-pagar');
-    await expect(tarjeta).toContainText('Págala en el estudio.', { timeout: 30_000 });
+    await expect(tarjeta).toContainText('Pagala en el estudio.', { timeout: 30_000 });
     await expect(tarjeta.getByRole('button', { name: /^Pagar \d/ })).toHaveCount(0);
     expect(pagos).toHaveLength(0);
   });

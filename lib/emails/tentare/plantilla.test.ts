@@ -17,7 +17,7 @@ const BASICO = {
   boton: { href: 'https://app.example.com/suscripcion', texto: 'Actualizar la tarjeta' },
   enlace: { href: 'https://app.example.com/exportar', texto: 'Descargar los datos' },
   nota: 'También desde tu panel.',
-  motivo: 'Te escribimos porque eres la propietaria.',
+  motivo: 'Te escribimos porque sos la propietaria.',
 };
 
 test('Outlook recibe 620 px fijos y Arial forzado, no Times New Roman', () => {
@@ -134,7 +134,7 @@ test('preheader oculto con su relleno y peso bajo el recorte de Gmail', () => {
   assert.ok(Buffer.byteLength(html, 'utf8') < 60_000);
 });
 
-test('solo clases para el móvil, y ningún dominio que no le hayamos dado', () => {
+test('solo clases para el celular, y ningún dominio que no le hayamos dado', () => {
   const html = correoTentare(BASICO);
   const clases = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)));
   assert.deepEqual([...clases].sort(), ['h1-mobile', 'px-mobile', 'w-full']);

@@ -148,7 +148,7 @@ test.describe('La pantalla de suscripción, que es donde se convierte', () => {
   test('en prueba: dice cuántos días quedan y deja elegir plan', async ({ page }) => {
     await montarPanel(page, { fase: 'AVISO', diasRestantes: 3 }, '/suscripcion#tu-plan');
 
-    await expect(page.getByRole('heading', { name: 'Elige tu plan', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Elegí tu plan', level: 1 })).toBeVisible();
     await expect(page.getByText(/Te quedan 3 días de prueba/)).toBeVisible();
     await expect(page.getByRole('radiogroup', { name: 'Plan' })).toBeVisible();
     // El botón dice el plan Y el precio: «Continuar» a secas obliga a fiarse.
@@ -163,9 +163,9 @@ test.describe('La pantalla de suscripción, que es donde se convierte', () => {
     await expect(page.getByRole('radiogroup', { name: 'Plan' })).toBeVisible();
   });
 
-  test('⚠️ estudio anterior a la apertura: «Elige tu plan», no «tu prueba ha terminado»', async ({ page }) => {
+  test('⚠️ estudio anterior a la apertura: «Elegí tu plan», no «tu prueba ha terminado»', async ({ page }) => {
     await montarPanel(page, { fase: 'SIN_PRUEBA', diasRestantes: 0 }, '/suscripcion#tu-plan');
-    await expect(page.getByRole('heading', { name: 'Elige tu plan', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Elegí tu plan', level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Tu prueba ha terminado' })).toHaveCount(0);
   });
 

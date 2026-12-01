@@ -17,7 +17,7 @@ export interface ListaFestivos {
   propios: boolean;
 }
 
-const SIN_RED = 'No se ha podido conectar. Inténtalo de nuevo.';
+const SIN_RED = 'No se ha podido conectar. Intentalo de nuevo.';
 
 function esFestivo(x: unknown): x is FestivoConClases {
   const f = x as Record<string, unknown> | null;
@@ -44,7 +44,7 @@ export async function abrirFestivo(fecha: string): Promise<{ ok: true } | { ok: 
   if (!res) return { ok: false, error: SIN_RED };
   const d = (await res.json().catch(() => null)) as Record<string, unknown> | null;
   if (res.ok && d?.ok === true) return { ok: true };
-  return { ok: false, error: typeof d?.error === 'string' ? d.error : 'No se ha podido guardar. Inténtalo de nuevo.' };
+  return { ok: false, error: typeof d?.error === 'string' ? d.error : 'No se ha podido guardar. Intentalo de nuevo.' };
 }
 
 /**

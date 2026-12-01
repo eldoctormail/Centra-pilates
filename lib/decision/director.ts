@@ -169,7 +169,7 @@ export function generarSaludo(
     return `${base}, ${nombrePropietario}. Hay ${nDecisiones} cosas que me gustaría que vieras hoy — te llevará unos ${tiempoEstimadoMin} minutos.`;
   }
   if (nDecisiones === 0) {
-    return `${base}, ${nombrePropietario}. Todo está en orden — hoy no necesito nada de ti.`;
+    return `${base}, ${nombrePropietario}. Todo está en orden — hoy no necesito nada de vos.`;
   }
   return `${base}, ${nombrePropietario}. Hoy está todo bastante tranquilo. Solo hay ${nDecisiones} cosas en las que quiero tu opinión.`;
 }

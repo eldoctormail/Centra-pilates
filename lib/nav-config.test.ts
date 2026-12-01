@@ -42,7 +42,7 @@ test('quien ya migró puede quitarla del menú', () => {
   assert.equal(NO_OCULTABLES.includes('/migracion'), false);
 });
 
-test('no hay dos entradas apuntando al mismo sitio', () => {
+test('no hay dos entradas anotando al mismo sitio', () => {
   const hrefs = MODULOS.map(m => m.href);
   assert.equal(new Set(hrefs).size, hrefs.length, 'hay un href duplicado en el menú');
 });

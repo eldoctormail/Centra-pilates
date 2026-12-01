@@ -31,7 +31,7 @@ export function DialogoMetodoCobro({
   detalle,
   onElegir,
   onCerrar,
-  titulo = '¿Cómo lo has cobrado?',
+  titulo = '¿Cómo lo cobraste?',
   sinEspecificar = true,
 }: {
   abierto: boolean;

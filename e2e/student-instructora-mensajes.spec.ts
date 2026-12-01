@@ -52,7 +52,7 @@ async function montar(page: Page, o: { abrirSinClase?: boolean; enviarFalla?: bo
       case 'abrir':
         contador.abrir++;
         if (o.abrirSinClase) {
-          return json(route, { error: 'Podrás escribirle cuando tenga una clase confirmada contigo.', motivo: 'SIN_CLASE_CONFIRMADA' }, 409);
+          return json(route, { error: 'Podrás escribirle cuando tenga una clase confirmada con vos.', motivo: 'SIN_CLASE_CONFIRMADA' }, 409);
         }
         return json(route, { id: 'conv-1' });
       case 'mensajes':
@@ -61,7 +61,7 @@ async function montar(page: Page, o: { abrirSinClase?: boolean; enviarFalla?: bo
         });
       case 'enviar':
         contador.enviados.push(cuerpo.cuerpo ?? '');
-        if (o.enviarFalla) return json(route, { error: 'No se ha podido enviar el mensaje. Vuelve a intentarlo.' }, 500);
+        if (o.enviarFalla) return json(route, { error: 'No se ha podido enviar el mensaje. Volvé a intentarlo.' }, 500);
         // El estudio cerró el hilo, o hay un bloqueo (moderación): el servidor dice que no.
         if (o.hiloNoAdmite) return json(route, { error: 'Esta conversación ya no admite mensajes.', estado: 'NO_ADMITE' }, 409);
         return json(route, {
@@ -73,7 +73,7 @@ async function montar(page: Page, o: { abrirSinClase?: boolean; enviarFalla?: bo
         return route.fulfill({ status: 204 });
       case 'denunciar':
         contador.moderacion.push(cuerpo);
-        if (o.denunciarFalla) return json(route, { error: 'No se ha podido enviar la denuncia. Inténtalo otra vez.' }, 500);
+        if (o.denunciarFalla) return json(route, { error: 'No se ha podido enviar la denuncia. Intentalo otra vez.' }, 500);
         return json(route, { ok: true, mensaje: 'Gracias. Lo revisaremos.' });
       case 'bloquear':
         contador.moderacion.push(cuerpo);
@@ -96,7 +96,7 @@ test.describe('Mensajes de la instructora con sus clientes', () => {
     await expect(page.getByText(PREGUNTA)).toBeVisible();
     await expect(page.getByTestId('aviso-hilo')).toHaveText('El estudio también puede leer esta conversación.');
 
-    await page.getByPlaceholder('Escribe un mensaje…').fill('Sí, y trae calcetines antideslizantes');
+    await page.getByPlaceholder('Escribí un mensaje…').fill('Sí, y trae calcetines antideslizantes');
     await page.getByRole('button', { name: 'Enviar' }).click();
     await expect(page.getByText('Sí, y trae calcetines antideslizantes', { exact: true })).toBeVisible();
     expect(contador.abrir).toBe(1);
@@ -118,7 +118,7 @@ test.describe('Mensajes de la instructora con sus clientes', () => {
     await page.goto(`/portal/${SLUG}/equipo/alumnas/soc-aina`);
     await page.getByRole('button', { name: 'Escribir', exact: true }).click({ timeout: 30_000 });
 
-    await expect(page.getByText('Podrás escribirle cuando tenga una clase confirmada contigo.')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Podrás escribirle cuando tenga una clase confirmada con vos.')).toBeVisible({ timeout: 30_000 });
     await expect(page).not.toHaveURL(/\/equipo\/mensajes/);
     expect(contador.abrir).toBeGreaterThan(0);
   });
@@ -128,10 +128,10 @@ test.describe('Mensajes de la instructora con sus clientes', () => {
     await page.goto(`/portal/${SLUG}/equipo/mensajes/conv-1`);
     await expect(page.getByText(PREGUNTA)).toBeVisible({ timeout: 30_000 });
 
-    await page.getByPlaceholder('Escribe un mensaje…').fill('Esto no llega');
+    await page.getByPlaceholder('Escribí un mensaje…').fill('Esto no llega');
     await page.getByRole('button', { name: 'Enviar' }).click();
     await expect(page.getByText('No se ha podido enviar el mensaje')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveValue('Esto no llega');
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveValue('Esto no llega');
     // Por burbujas y no por texto: el borrador que se conserva en el cuadro también lo contiene.
     await expect(page.getByTestId('mensaje').filter({ hasText: 'Esto no llega' })).toHaveCount(0);
     await expect(page.getByTestId('mensaje')).toHaveCount(1);
@@ -143,10 +143,10 @@ test.describe('Mensajes de la instructora con sus clientes', () => {
     await page.goto(`/portal/${SLUG}/equipo/mensajes/conv-1`);
     await expect(page.getByText(PREGUNTA)).toBeVisible({ timeout: 30_000 });
 
-    await page.getByPlaceholder('Escribe un mensaje…').fill('¿Seguimos el jueves?');
+    await page.getByPlaceholder('Escribí un mensaje…').fill('¿Seguimos el jueves?');
     await page.getByRole('button', { name: 'Enviar' }).click();
     await expect(page.getByText('Esta conversación ya no admite mensajes.')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveValue('¿Seguimos el jueves?');
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveValue('¿Seguimos el jueves?');
     await expect(page.getByTestId('mensaje').filter({ hasText: '¿Seguimos el jueves?' })).toHaveCount(0);
     // Sí se intentó, una vez: el «no» es del servidor, no de una pantalla que no llegó a pedir nada.
     expect(contador.enviados).toEqual(['¿Seguimos el jueves?']);
@@ -187,12 +187,12 @@ test.describe('La instructora denuncia y bloquea', () => {
     // Sin confirmar, no se ha mandado nada.
     expect(contador.moderacion).toHaveLength(0);
     await page.getByRole('button', { name: 'Bloquear', exact: true }).click();
-    await expect(page.getByText('Has bloqueado esta conversación.')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toHaveCount(0);
+    await expect(page.getByText('Bloqueaste esta conversación.')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toHaveCount(0);
     expect(contador.moderacion).toEqual([expect.objectContaining({ accion: 'bloquear', bloquear: true })]);
 
     await page.getByRole('button', { name: 'Desbloquear' }).click();
-    await expect(page.getByPlaceholder('Escribe un mensaje…')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByPlaceholder('Escribí un mensaje…')).toBeVisible({ timeout: 30_000 });
     expect(contador.moderacion[1]).toMatchObject({ accion: 'bloquear', bloquear: false });
   });
 });

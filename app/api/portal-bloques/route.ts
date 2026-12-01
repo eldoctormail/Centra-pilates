@@ -57,6 +57,6 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json(await guardarBloquesBorrador(sesion.studioId, pantalla, parsed.data));
   } catch (e) {
     return errorInterno('portal-bloques:guardar', e,
-      'No se han podido guardar los bloques. Vuelve a intentarlo.');
+      'No se han podido guardar los bloques. Volvé a intentarlo.');
   }
 }

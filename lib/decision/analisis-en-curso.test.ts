@@ -88,7 +88,7 @@ test('POST /analizar crea la sesión MANUAL ANTES de enviar el evento, y pasa su
   assert.match(src, /const noAhora = motivoParaNoAnalizar\(recientes, ahora\);\s*if \(noAhora\) return NextResponse\.json\(noAhora, \{ status: 429 \}\);/);
 });
 
-test('POST /analizar: si el evento no sale, cierra la sesión FALLIDA y responde 502', () => {
+test('POST /analizar: si el evento no sale, cerrá la sesión FALLIDA y respondé 502', () => {
   const src = leer('app/api/decisiones/analizar/route.ts');
   assert.match(src, /catch \{\s*await dbCerrarSesionInterrumpida\(sesion\.studioId, \{ id: sessionId \}, [^)]+\)\.catch\(\(\) => \{\}\);\s*return NextResponse\.json\(\{ error: TEXTO_NO_SE_PUDO_LANZAR \}, \{ status: 502 \}\);/);
 });

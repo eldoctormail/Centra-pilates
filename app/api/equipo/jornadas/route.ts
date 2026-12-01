@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver el tiempo trabajado' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver el tiempo trabajado' }, { status: 403 });
   }
   const rango = rangoMesEstudio(Number(req.nextUrl.searchParams.get('anio')), Number(req.nextUrl.searchParams.get('mes')));
   if (!rango) return NextResponse.json({ error: 'Falta anio/mes válidos' }, { status: 400 });
@@ -51,7 +51,7 @@ export async function PATCH(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para corregir jornadas' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para corregir jornadas' }, { status: 403 });
   }
 
   const body = await req.json().catch(() => null) as

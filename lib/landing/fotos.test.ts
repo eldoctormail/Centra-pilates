@@ -59,7 +59,7 @@ test('hay al menos la foto del héroe', () => {
 for (const [clave, foto] of ENTRADAS) {
   test(`${clave}: tiene alt descriptivo`, () => {
     assert.ok(foto.alt.trim().length >= 20, `alt demasiado corto o vacío: «${foto.alt}»`);
-    assert.doesNotMatch(foto.alt, /\.(jpe?g|png|webp|avif)\b/i, 'el alt no es un nombre de fichero');
+    assert.doesNotMatch(foto.alt, /\.(jpe?g|png|webp|avif)\b/i, 'el alt no es un nombre de archivo');
   });
 
   test(`${clave}: dice de dónde sale y con qué licencia`, () => {
@@ -75,8 +75,8 @@ for (const [clave, foto] of ENTRADAS) {
     assert.ok(CONSENTIMIENTOS.includes(foto.consentimiento), `consentimiento desconocido: ${foto.consentimiento}`);
   });
 
-  test(`${clave}: nombres de fichero descriptivos y recortes coherentes`, () => {
-    assert.match(foto.id, /^[a-z0-9]+(-[a-z0-9]+)+$/, 'id en minúsculas con guiones (es el nombre del fichero)');
+  test(`${clave}: nombres de archivo descriptivos y recortes coherentes`, () => {
+    assert.match(foto.id, /^[a-z0-9]+(-[a-z0-9]+)+$/, 'id en minúsculas con guiones (es el nombre del archivo)');
     for (const [nombre, r] of Object.entries(foto.recortes)) {
       if (!r) continue;
       assert.ok(r.foco.x >= 0 && r.foco.x <= 1 && r.foco.y >= 0 && r.foco.y <= 1, 'el foco va de 0 a 1');
@@ -113,7 +113,7 @@ for (const [clave, foto] of ENTRADAS) {
     }
   });
 
-  test(`${clave}: existen todos los ficheros, con sus medidas y dentro de presupuesto`, () => {
+  test(`${clave}: existen todos los archivos, con sus medidas y dentro de presupuesto`, () => {
     for (const d of derivados(foto)) {
       const ruta = join(CARPETA, d.fichero);
       assert.ok(existsSync(ruta), `falta ${d.fichero}: node scripts/fotos-landing.mjs`);
@@ -148,8 +148,8 @@ test('la AVIF de escritorio más grande del héroe cabe en su presupuesto', () =
   assert.equal(altoDe(foto.recortes.escritorio, ancho), Math.round((ancho * 9) / 16), 'escritorio 16:9');
 });
 
-test('no quedan ficheros huérfanos de fotos que ya no están en el registro', () => {
+test('no quedan archivos huérfanos de fotos que ya no están en el registro', () => {
   const esperados = new Set(ENTRADAS.flatMap(([, f]) => derivados(f).map((d) => d.fichero)));
   const sobran = readdirSync(CARPETA).filter((f) => !esperados.has(f));
-  assert.deepEqual(sobran, [], 'sobran ficheros: el script los borra al regenerar');
+  assert.deepEqual(sobran, [], 'sobran archivos: el script los borra al regenerar');
 });

@@ -68,7 +68,7 @@ test.describe('iPad tumbado (1024×768)', () => {
     const arriba = page.locator('[data-panel-topbar]');
     const menu = page.locator('[data-panel-menu]');
     const malos = await medir([
-      ['buscador ⌘K', arriba.getByRole('button', { name: /Qué quieres hacer o buscar/ })],
+      ['buscador ⌘K', arriba.getByRole('button', { name: /Qué querés hacer o buscar/ })],
       ['ocultar cifras', arriba.getByRole('button', { name: /Ocultar cifras/ })],
       ['Mensajería (arriba)', arriba.getByRole('link', { name: 'Mensajería' })],
       ['campana', arriba.getByRole('button', { name: /Notificaciones/ })],

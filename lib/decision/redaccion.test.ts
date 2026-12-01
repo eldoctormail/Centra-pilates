@@ -102,7 +102,7 @@ test('A-20: la IA puede reutilizar las cifras que el motor ya rendía en su fall
 });
 
 test('A-20: un número inventado en el saludo se rechaza → saludo base', () => {
-  const raw = JSON.stringify({ saludo: 'Buenos días, Marco. Tienes 7 cosas urgentes.', items: [] });
+  const raw = JSON.stringify({ saludo: 'Buenos días, Marco. Tenés 7 cosas urgentes.', items: [] });
   const r = validarRespuestaIA(raw, fallback(), contexto());
   assert.equal(r.saludo, fallback().saludo);
 });

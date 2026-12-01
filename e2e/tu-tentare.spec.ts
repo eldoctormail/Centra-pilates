@@ -146,7 +146,7 @@ test.describe('Configuración · Tu Centra', () => {
     expect(cuenta.puts).toHaveLength(0);
   });
 
-  test('si otro dispositivo cambió el menú, quitar uno aquí no deshace lo suyo', async ({ page }) => {
+  test('si otro dispositivo cambió el menú, quitar uno acá no deshace lo suyo', async ({ page }) => {
     const cuenta = await abrir(page);
     await expect(fila(page, '/informes')).toBeVisible({ timeout: 60_000 });
     // Mientras esta pestaña estaba abierta, en otra se quitó la Libreta.
@@ -208,7 +208,7 @@ test.describe('Configuración · Tu Centra', () => {
     await expect(fila(page, '/sustituciones').getByText('Lo verás al poner el menú en «Todo».')).toBeVisible({ timeout: 60_000 });
     await page.locator('aside').getByRole('button', { name: 'Todo', exact: true }).click();
     await expect(fila(page, '/sustituciones').getByText('Lo verás al poner el menú en «Todo».')).toHaveCount(0);
-    await expect(page.getByText('En este navegador tienes el menú en «Todo».')).toBeVisible();
+    await expect(page.getByText('En este navegador tenés el menú en «Todo».')).toBeVisible();
   });
 
   test('«Abrir y ver cómo se usa» lleva a la pantalla con su tutorial abierto (también a un estudio que ya trabajaba)', async ({ page }) => {

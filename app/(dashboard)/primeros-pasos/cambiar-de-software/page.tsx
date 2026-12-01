@@ -90,7 +90,7 @@ export default function CambiarDeSoftwarePage() {
       <PageHeader
         back={{ href: '/primeros-pasos', label: 'Volver a Academy' }}
         title="Cambiar a Centra"
-        description="Del programa que usas hoy a Centra como tu software principal, paso a paso y sin perder el control. Puedes ir a tu ritmo: nada cambia en tu estudio hasta que tú lo activas."
+        description="Del programa que usás hoy a Centra como tu software principal, paso a paso y sin perder el control. Podés ir a tu ritmo: nada cambia en tu estudio hasta que vos lo activás."
       />
 
       {video && <VideoFachada video={video} />}
@@ -105,7 +105,7 @@ export default function CambiarDeSoftwarePage() {
           <p className="mt-3 flex items-center gap-2 text-[13px] text-warning"><AlertTriangle size={14} aria-hidden /> {resumen.conAviso.length} {resumen.conAviso.length === 1 ? 'paso pide' : 'pasos piden'} tu atención.</p>
         )}
         {resumen.siguiente && (
-          <p className="mt-3 text-[13px] text-muted-foreground">Sigue por: <span className="font-semibold text-foreground">{resumen.siguiente.paso.numero} · {resumen.siguiente.paso.titulo}</span></p>
+          <p className="mt-3 text-[13px] text-muted-foreground">Seguí por: <span className="font-semibold text-foreground">{resumen.siguiente.paso.numero} · {resumen.siguiente.paso.titulo}</span></p>
         )}
       </div>
 
@@ -143,7 +143,7 @@ export default function CambiarDeSoftwarePage() {
                         onChange={e => { const id = e.target.value as IdOrigen; if (id) void cambiar(p, 'COMPLETADO', p.nota, id); }}
                         className="mt-1.5 w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] font-medium normal-case tracking-normal text-foreground"
                       >
-                        <option value="" disabled>Elige uno…</option>
+                        <option value="" disabled>Elegí uno…</option>
                         {ORIGENES.map(o => <option key={o.id} value={o.id}>{o.nombre}</option>)}
                       </select>
                     </label>
@@ -154,7 +154,7 @@ export default function CambiarDeSoftwarePage() {
                 {p.paso.id === 'exportar' && (
                   <div className="mt-3 rounded-xl border border-border bg-background p-4" data-testid="guia-origen">
                     {!origen ? (
-                      <p className="text-[13px] text-muted-foreground">Elige antes de qué software vienes (paso 01) y aquí te decimos cómo sacar tus datos de ese programa.</p>
+                      <p className="text-[13px] text-muted-foreground">Elegí antes de qué software venís (paso 01) y acá te decimos cómo sacar tus datos de ese programa.</p>
                     ) : (
                       <>
                         <p className="flex items-center gap-2 text-[13px] font-semibold text-foreground"><Wrench size={14} aria-hidden /> Cómo exportar desde {origen.nombre}</p>
@@ -173,7 +173,7 @@ export default function CambiarDeSoftwarePage() {
 
                 {p.paso.id === 'activar' && faltan.length > 0 && p.estado !== 'COMPLETADO' && (
                   <p className="mt-3 rounded-xl bg-warning/10 px-3 py-2 text-[12.5px] leading-snug text-foreground" data-testid="aviso-activar">
-                    Aún te quedan {faltan.length} {faltan.length === 1 ? 'paso' : 'pasos'} sin completar. Puedes activarlo igualmente —es tu estudio—, pero lo habitual es dejar antes hecha la prueba.
+                    Aún te quedan {faltan.length} {faltan.length === 1 ? 'paso' : 'pasos'} sin completar. Podés activarlo igualmente —es tu estudio—, pero lo habitual es dejar antes hecha la prueba.
                   </p>
                 )}
 
@@ -214,7 +214,7 @@ export default function CambiarDeSoftwarePage() {
       {!cargado && <p className="text-[13px] text-muted-foreground">Cargando tu recorrido…</p>}
 
       <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-        ¿Una duda concreta? En el <Link href="/ayuda/clientes/importar-clientes" className="font-semibold text-foreground underline underline-offset-2">Centro de ayuda</Link> hay una guía del importador, y todo lo que subes en «Traer mis datos» se puede deshacer.
+        ¿Una duda concreta? En el <Link href="/ayuda/clientes/importar-clientes" className="font-semibold text-foreground underline underline-offset-2">Centro de ayuda</Link> hay una guía del importador, y todo lo que subís en «Traer mis datos» se puede deshacer.
       </p>
     </div>
   );

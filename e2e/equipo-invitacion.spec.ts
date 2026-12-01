@@ -158,7 +158,7 @@ test.describe('Invitación al equipo', () => {
     const intentos: string[] = [];
     await page.route('**/api/equipo/invitar**', route => {
       intentos.push(route.request().postData() ?? '');
-      return route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'No hemos podido mandar el correo de invitación. Inténtalo en un rato.' }) });
+      return route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'No hemos podido mandar el correo de invitación. Intentalo en un rato.' }) });
     });
     await expect(page.getByText('Todavía sin acceso').first()).toBeVisible({ timeout: 30_000 });
 
@@ -184,7 +184,7 @@ test.describe('Aviso: lo que hace el equipo con el dinero se anota', () => {
     await expect(nota).toBeVisible({ timeout: 30_000 });
     await expect(nota).toContainText('6 años');
     await expect(nota).toContainText('Cambios del equipo');
-    await expect(nota).toContainText('avísale tú');
+    await expect(nota).toContainText('avisale vos');
   });
 
   test('al dar de alta: a una instructora no se le avisa (usa la app), a recepción sí', async ({ page }) => {
@@ -201,7 +201,7 @@ test.describe('Aviso: lo que hace el equipo con el dinero se anota', () => {
     await expect(aviso).toContainText('Solo lo ve la propietaria');
     await expect(aviso).toContainText('6 años');
     // Dice también qué pasa si no se le invita ahora: el aviso lo da el estudio.
-    await expect(aviso).toContainText('si no se lo envías, díselo tú');
+    await expect(aviso).toContainText('si no se lo enviás, díselo vos');
 
     await dialogo.getByRole('button', { name: /^Instructora/ }).click();
     await expect(dialogo.getByTestId('aviso-registro-alta')).toHaveCount(0);
@@ -291,7 +291,7 @@ test.describe('Eliminar definitivamente a alguien del equipo', () => {
     const llamadas: string[] = [];
     await page.route('**/api/equipo/eliminar', route => {
       llamadas.push(route.request().postData() ?? '');
-      return json(route, { error: 'Todavía tiene clases o citas por venir. Pásalas a otra persona (o cancélalas) antes de eliminarla.' }, 409);
+      return json(route, { error: 'Todavía tiene clases o citas por venir. Pasalas a otra persona (o cancelalas) antes de eliminarla.' }, 409);
     });
 
     await verInactivas(page);
@@ -337,7 +337,7 @@ test.describe('Eliminar definitivamente a alguien del equipo', () => {
     await montarEquipo(page, [MARTA, LOLA]);
     await page.route('**/api/equipo/eliminar', route => json(route, {
       ok: true, completa: false, cuentaConservada: false,
-      aviso: 'Los datos de esta persona se han borrado de tu estudio, pero su cuenta de acceso no se ha podido borrar todavía. Vuelve a intentarlo desde Equipo.',
+      aviso: 'Los datos de esta persona se han borrado de tu estudio, pero su cuenta de acceso no se ha podido borrar todavía. Volvé a intentarlo desde Equipo.',
     }));
 
     await verInactivas(page);
@@ -406,7 +406,7 @@ test.describe('Avisar por WhatsApp a quien está sin acceso', () => {
     await expect(page.getByRole('link', { name: 'Avisar por WhatsApp' })).toHaveCount(0);
   });
 
-  test('a una instructora: la app del estudio y qué pulsar, con el +34 y SIN enlace de invitación', async ({ page }) => {
+  test('a una instructora: la app del estudio y qué tocar, con el +34 y SIN enlace de invitación', async ({ page }) => {
     const { invitaciones } = await montarEquipo(page, [{ ...MARTA, telefono: '612 34 56 78' }], { whatsapp: true });
     const enlace = page.getByRole('link', { name: 'Avisar por WhatsApp' });
     await expect(enlace).toBeVisible({ timeout: 30_000 });

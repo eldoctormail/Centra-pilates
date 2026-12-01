@@ -97,8 +97,8 @@ export function LoQueTienes({
   return (
     <div className="space-y-4">
       <Tarjeta
-        titulo="Lo que tienes en tu web"
-        subtitulo="Lo que has copiado desde aquí. Si pegaste algo por otro camino, no sale en esta lista."
+        titulo="Lo que tenés en tu web"
+        subtitulo="Lo que copiaste desde acá. Si pegaste algo por otro camino, no sale en esta lista."
       >
         <ul className="divide-y divide-border">
           {ordenadas.map(f => (
@@ -127,7 +127,7 @@ export function LoQueTienes({
       <Tarjeta titulo="Estilo de tus widgets" etiqueta="aplicar" subtitulo={nombreEstilo}>
         <div className="space-y-3">
           <p className="text-[12.5px] leading-relaxed text-foreground">
-            Llega a lo que tienes dentro de una página, sin marco o en una ventana encima.
+            Llega a lo que tenés dentro de una página, sin marco o en una ventana encima.
             {conDisenoPropio.length > 0 && <> A <strong className="font-semibold">{unirGrupos(conDisenoPropio)}</strong> no, porque {conDisenoPropio.length === 1 ? 'tiene' : 'tienen'} su propio diseño.</>}
           </p>
           {sinMarcoComoSiempre && (
@@ -137,7 +137,7 @@ export function LoQueTienes({
           )}
           {estilo.pendiente && (
             <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-foreground">
-              <span aria-hidden className="mt-[7px] size-2 shrink-0 rounded-full bg-warning" />Tienes un estilo sin aplicar.
+              <span aria-hidden className="mt-[7px] size-2 shrink-0 rounded-full bg-warning" />Tenés un estilo sin aplicar.
             </p>
           )}
           <button type="button" onClick={onCambiarEstilo} className={btnSecondary}>Cambiar el estilo</button>
@@ -205,7 +205,7 @@ function FilaPieza({ f, panelNuevo, ahora, onCambiar, onCopiarNuevo, onEstiloCom
         */}
         {f.codigoAntiguo && !p.desfasado && !textos.version && (
           <Nota tono="info" accion={f.esEnlace ? 'Copiar el enlace de ahora' : 'Copiar el código de ahora'} onAccion={onCopiarNuevo}>
-            Tu web tiene {f.esEnlace ? 'un enlace' : 'un código'} de antes: si cambias qué enseña, tendrás que pegarlo otra vez. Cámbialo una sola vez por el de ahora y esos cambios llegarán con «Aplicar en mi web».
+            Tu web tiene {f.esEnlace ? 'un enlace' : 'un código'} de antes: si cambiás qué enseña, tendrás que pegarlo otra vez. Cambialo una sola vez por el de ahora y esos cambios llegarán con «Aplicar en mi web».
             {p.botonCongelado && ' Con el de ahora, el botón que abre la ventana también seguirá el estilo de tus widgets.'}
           </Nota>
         )}
@@ -221,7 +221,7 @@ function FilaPieza({ f, panelNuevo, ahora, onCambiar, onCopiarNuevo, onEstiloCom
         */}
         {p.botonCongelado && !f.codigoAntiguo && !p.desfasado && ahora !== null && !textos.version && (
           <Nota tono="info" accion="Ir a copiarlo" onAccion={onCopiarNuevo}>
-            El botón que abre la ventana es de un código anterior y se queda como está. Si quieres que también cambie solo con el estilo de tus widgets, copia el código de ahora y pégalo en lugar del de antes.
+            El botón que abre la ventana es de un código anterior y se queda como está. Si querés que también cambie solo con el estilo de tus widgets, copiá el código de ahora y pegalo en lugar del de antes.
           </Nota>
         )}
         {f.webSinAutorizar && (

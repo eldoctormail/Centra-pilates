@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
   // formalización, hace falta poder gestionar el equipo. El contacto, en cambio,
   // está abierto a todos los roles a propósito (ver /api/network/contacto).
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para dejar reseñas del estudio.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para dejar reseñas del estudio.' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { perfilId?: unknown; puntuacion?: unknown; comentario?: unknown } | null;
@@ -93,9 +93,9 @@ export async function POST(req: NextRequest) {
       .order('creado_en', { ascending: false }).limit(1).maybeSingle(),
     admin.from('red_perfiles').select('auth_user_id').eq('id', perfilId).maybeSingle(),
   ]);
-  if (!solicitud) return errorPeticion('Solo puedes reseñar a una profesional con la que hayas tenido contacto aceptado.', 403);
+  if (!solicitud) return errorPeticion('Solo podés reseñar a una profesional con la que hayas tenido contacto aceptado.', 403);
   if (!perfil || !(await tieneClaseCompletada(admin, perfil.auth_user_id, sesion.studioId))) {
-    return errorPeticion('Solo puedes reseñar a una profesional que ya haya impartido al menos una clase para tu estudio.', 403);
+    return errorPeticion('Solo podés reseñar a una profesional que ya haya impartido al menos una clase para tu estudio.', 403);
   }
 
   const { error } = await admin.from('red_resenas').insert({
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
     comentario,
   });
   if (error) {
-    if (error.code === '23505') return errorPeticion('Ya has dejado una reseña para esta profesional.', 409);
+    if (error.code === '23505') return errorPeticion('Ya dejaste una reseña para esta profesional.', 409);
     return errorInterno('network:resenas:POST', error, 'No se ha podido enviar la reseña.');
   }
 

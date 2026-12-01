@@ -96,20 +96,20 @@ export function motivoDeLaBd(valor: unknown, error: unknown): MotivoSinCorreo | 
 export function textoSinCorreo(m: MotivoSinCorreo): string {
   switch (m) {
     case 'sin_contrasena':
-      return 'Has entrado sin contraseña, así que el código no puede ir a tu correo. Usa tu app de autenticación.';
+      return 'Entraste sin contraseña, así que el código no puede ir a tu correo. Usá tu app de autenticación.';
     case 'bloqueado':
       return 'La contraseña o el correo de esta cuenta han cambiado. Por seguridad, esta vez el código es el de tu app de autenticación; después podrás volver a recibirlo por correo.';
     case 'sin_correo':
-      return 'Tu cuenta no tiene correo. Usa tu app de autenticación.';
+      return 'Tu cuenta no tiene correo. Usá tu app de autenticación.';
     case 'buzon_rebota':
-      return 'Los correos a tu dirección no se están entregando. Usa tu app de autenticación.';
+      return 'Los correos a tu dirección no se están entregando. Usá tu app de autenticación.';
     case 'sin_envio':
-      return 'Ahora mismo no podemos enviarte el código por correo. Usa tu app de autenticación.';
+      return 'Ahora mismo no podemos enviarte el código por correo. Usá tu app de autenticación.';
     case 'ya_verificada':
       return 'Esta sesión ya ha pasado la verificación.';
     case 'sin_sesion':
     case 'sin_verificacion':
-      return 'No se puede enviar el código a esta sesión. Usa tu app de autenticación.';
+      return 'No se puede enviar el código a esta sesión. Usá tu app de autenticación.';
   }
 }
 
@@ -126,9 +126,9 @@ export type ResultadoCodigo = 'ok' | 'incorrecto' | 'caducado' | 'agotado' | 'si
 
 export function textoResultadoCodigo(r: Exclude<ResultadoCodigo, 'ok'>): string {
   switch (r) {
-    case 'incorrecto': return 'Código incorrecto. Revisa el último correo que te hemos enviado.';
-    case 'caducado': return `El código ha caducado (dura ${MINUTOS_CODIGO_CORREO} minutos). Pide otro.`;
-    case 'agotado': return 'Demasiados intentos con este código. Pide otro.';
-    case 'sin_codigo': return 'No hay ningún código pendiente para esta sesión. Pide uno.';
+    case 'incorrecto': return 'Código incorrecto. Revisá el último correo que te hemos enviado.';
+    case 'caducado': return `El código ha caducado (dura ${MINUTOS_CODIGO_CORREO} minutos). Pedí otro.`;
+    case 'agotado': return 'Demasiados intentos con este código. Pedí otro.';
+    case 'sin_codigo': return 'No hay ningún código pendiente para esta sesión. Pedí uno.';
   }
 }

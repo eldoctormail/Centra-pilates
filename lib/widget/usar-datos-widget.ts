@@ -243,7 +243,7 @@ export function useDatosWidget(slug: string, baseUrl: string, filtros?: FiltrosS
   }), [datos, socia, filtros, nowMs]);
 
   const onReservar = useCallback(async (slot: ReservaSlot, spotId: string | null): Promise<ResultadoReserva> => {
-    if (!socia?.socioId) return { ok: false, error: 'Inicia sesión para reservar.' };
+    if (!socia?.socioId) return { ok: false, error: 'Iniciá sesión para reservar.' };
     const r = await postPublicoWidget(`${baseUrl}/api/public/reserva`, {
       accion: 'crear', studioId: datos.studioId, sesionId: slot.id, socioId: socia.socioId, email: socia.email, spotId,
     }, { studioId: datos.studioId });
@@ -306,7 +306,7 @@ export function useDatosWidget(slug: string, baseUrl: string, filtros?: FiltrosS
   // igual que EXIGIR_REGISTRO ya exige en el servidor, el botón de compra en
   // <ListaPlanes> se gatea con `socia` antes de llegar aquí.
   const crearCheckoutEmbebido = useCallback(async (plan: PlanTarifa) => {
-    if (!socia?.socioId) return { ok: false as const, error: 'Inicia sesión para comprar.' };
+    if (!socia?.socioId) return { ok: false as const, error: 'Iniciá sesión para comprar.' };
     // Autoalojado con Mercado Pago: su checkout devuelve la URL de Checkout Pro (`datos.url`), y
     // `<ListaPlanes>` lleva allí la ventana entera. Con la sesión del portal, como siempre.
     if (pasarelaEsMercadoPago()) {

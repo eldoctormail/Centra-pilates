@@ -195,8 +195,8 @@ export function porQueNoSigue(
 export function motivoDesmarcada(s: SerieParaRepetir): string | null {
   if (s.error) return s.error;
   if (s.desmarcadaPor === 'no_renovar') return 'Marcada «no renovar»';
-  if (s.desmarcadaPor === 'terminada') return 'Su última clase del mes fue antes del final: márcala si sigue';
-  if (s.desmarcadaPor === 'hueco_ocupado') return 'Al final del mes otra clase ocupa su hora y su sala: márcala si sigue';
+  if (s.desmarcadaPor === 'terminada') return 'Su última clase del mes fue antes del final: marcala si sigue';
+  if (s.desmarcadaPor === 'hueco_ocupado') return 'Al final del mes otra clase ocupa su hora y su sala: marcala si sigue';
   if (s.desmarcadaPor === 'canceladas') return 'Sus clases de este mes están canceladas';
   if (creables(s).length === 0) return 'Ya está creada o no se puede crear';
   return null;
@@ -225,7 +225,7 @@ export function textoTrasRepetir(r: ResultadoRepetir, destino: string): string {
     ? `${nombreMes(origen)} y ${nombreMes(destino)}`
     : nombreMes(destino);
   const sinInstr = (r.sinInstructora ?? 0) > 0
-    ? [r.sinInstructora === 1 ? '1 queda sin instructora: asígnala en el calendario' : `${r.sinInstructora} quedan sin instructora: asígnalas en el calendario`]
+    ? [r.sinInstructora === 1 ? '1 queda sin instructora: asignala en el calendario' : `${r.sinInstructora} quedan sin instructora: asignalas en el calendario`]
     : [];
   const base = r.creadas === 1 ? `1 clase creada en ${mes}` : `${r.creadas} clases creadas en ${mes}`;
   if (r.creadas === r.pedidas && r.fallidas === 0) return [base, ...sinInstr].join(' · ');

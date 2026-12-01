@@ -57,11 +57,11 @@ test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)',
   test.describe.configure({ timeout: 120_000 });
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('exige plan y el estudio no cobra online: «pídelo en recepción», sin botón de reservar y sin POST', async ({ page }) => {
+  test('exige plan y el estudio no cobra online: «pedilo en recepción», sin botón de reservar y sin POST', async ({ page }) => {
     const m = await montar(page, { exige: true, stripe: false });
     await m.responder({ cuerpo: { ok: true, estado: 'CONFIRMADA' } });
     const hoja = await abrirHoja(page);
-    await expect(hoja.getByText('Para esta clase necesitas un bono. Este estudio no vende online: pídelo en recepción.')).toBeVisible({ timeout: 30_000 });
+    await expect(hoja.getByText('Para esta clase necesitás un bono. Este estudio no vende online: pedilo en recepción.')).toBeVisible({ timeout: 30_000 });
     await expect(hoja.getByRole('button', { name: /^Confirmar/ })).toHaveCount(0);
     await hoja.getByRole('button', { name: 'Cerrar' }).click();
     expect(m.reservas, 'se mandó una reserva que el servidor iba a rechazar').toHaveLength(0);
@@ -71,27 +71,27 @@ test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)',
     const m = await montar(page, { exige: false, stripe: false });
     await m.responder({ cuerpo: { ok: true, estado: 'CONFIRMADA', reservaId: 'res-1' } });
     const hoja = await abrirHoja(page);
-    await expect(hoja.getByText('Pagas 15 € en el estudio, el día de la clase.')).toBeVisible({ timeout: 30_000 });
-    await hoja.getByRole('button', { name: 'Reservar · pagas en el estudio' }).click();
+    await expect(hoja.getByText('Pagás 15 € en el estudio, el día de la clase.')).toBeVisible({ timeout: 30_000 });
+    await hoja.getByRole('button', { name: 'Reservar · pagás en el estudio' }).click();
     await expect(page.getByText('Reserva confirmada')).toBeVisible({ timeout: 30_000 });
     expect(m.reservas.length).toBeGreaterThanOrEqual(1);
   });
 
-  test('«pagas en el estudio» y el servidor dice que no: su texto, nunca una confirmación', async ({ page }) => {
+  test('«pagás en el estudio» y el servidor dice que no: su texto, nunca una confirmación', async ({ page }) => {
     const m = await montar(page, { exige: false, stripe: false });
-    await m.responder({ cuerpo: { error: 'Necesitas un plan o bono activo para reservar', codigo: 'sin-plan' }, status: 400 });
+    await m.responder({ cuerpo: { error: 'Necesitás un plan o bono activo para reservar', codigo: 'sin-plan' }, status: 400 });
     const hoja = await abrirHoja(page);
-    await hoja.getByRole('button', { name: 'Reservar · pagas en el estudio' }).click();
-    await expect(page.getByText(/Necesitas un plan o bono activo/).first()).toBeVisible({ timeout: 30_000 });
+    await hoja.getByRole('button', { name: 'Reservar · pagás en el estudio' }).click();
+    await expect(page.getByText(/Necesitás un plan o bono activo/).first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Reserva confirmada')).toHaveCount(0);
     expect(m.reservas.length).toBeGreaterThanOrEqual(1);
   });
 
-  test('«pagas en el estudio» con el servidor caído (500) o sin red: avería u offline, nunca confirmada', async ({ page }) => {
+  test('«pagás en el estudio» con el servidor caído (500) o sin red: avería u offline, nunca confirmada', async ({ page }) => {
     const m = await montar(page, { exige: false, stripe: false });
     await m.responder({ cuerpo: { error: 'x' }, status: 500 });
     const hoja = await abrirHoja(page);
-    await hoja.getByRole('button', { name: 'Reservar · pagas en el estudio' }).click();
+    await hoja.getByRole('button', { name: 'Reservar · pagás en el estudio' }).click();
     await expect(page.getByText('Algo no ha salido como esperábamos')).toBeVisible({ timeout: 30_000 });
     expect(m.reservas.length).toBeGreaterThanOrEqual(1);
     await expect(page.getByText('Reserva confirmada')).toHaveCount(0);
@@ -101,7 +101,7 @@ test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)',
     const m = await montar(page, { exige: false, stripe: false });
     await m.responder({ abortar: true });
     const hoja = await abrirHoja(page);
-    await hoja.getByRole('button', { name: 'Reservar · pagas en el estudio' }).click();
+    await hoja.getByRole('button', { name: 'Reservar · pagás en el estudio' }).click();
     await expect(page.getByText('Reserva confirmada')).toHaveCount(0);
     await expect.poll(() => m.reservas.length, { timeout: 30_000 }).toBeGreaterThanOrEqual(1);
     await expect(hoja.getByText(/no se ha hecho ningún cargo|no se ha usado ninguna sesión|conexión/i).first()).toBeVisible({ timeout: 30_000 });
@@ -125,7 +125,7 @@ test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)',
     await expect(opciones.locator('li')).toHaveCount(2);
     await expect(opciones).toContainText('Clase suelta');
     await expect(opciones).toContainText('15 €');
-    await expect(opciones).toContainText('ahorras un 20 %');
+    await expect(opciones).toContainText('ahorrás un 20 %');
     await page.getByRole('button', { name: /^Reservar clase$/ }).first().click();
     const hoja = page.locator('[role="dialog"]').last();
     await expect(hoja.getByRole('button', { name: /^Confirmar/ })).toHaveCount(0);
@@ -167,7 +167,7 @@ test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)',
     expect(estadoPago).toBeGreaterThanOrEqual(2);
     await expect(page).toHaveURL(new RegExp(`/reservar/${SESION_ID}\\?reservar=1$`), { timeout: 30_000 });
     // La hoja nace abierta, y confirmar sigue siendo un toque suyo: no se ha reservado nada solo.
-    await expect(page.getByRole('heading', { name: 'Confirma tu lugar' })).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByRole('heading', { name: 'Confirmá tu lugar' })).toBeVisible({ timeout: 45_000 });
     expect(m.reservas, 'se reservó sin que ella lo confirmara').toHaveLength(0);
   });
 });

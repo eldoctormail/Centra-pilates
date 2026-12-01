@@ -118,7 +118,7 @@ export function OtpVerificacion({
     setCooldown(COOLDOWN_REENVIO_SEGUNDOS);
     setDigitos(Array(LONGITUD_OTP).fill(''));
     setEstado('rellenando');
-    setAvisoReenvio('Código reenviado. Revisa tu correo.');
+    setAvisoReenvio('Código reenviado. Revisá tu correo.');
   }
 
   return (
@@ -126,7 +126,7 @@ export function OtpVerificacion({
       <div className={sinTarjeta ? '' : 'bg-white rounded-2xl p-6'} style={sinTarjeta ? undefined : { border: '1px solid #E7E7E0', boxShadow: '0 30px 60px -30px rgba(26,26,26,.18)' }}>
         {!sinCabecera && (
           <>
-            <h2 className="text-[16px] font-semibold text-[#1A1A1A] mb-1.5">Verifica tu correo</h2>
+            <h2 className="text-[16px] font-semibold text-[#1A1A1A] mb-1.5">Verificá tu correo</h2>
             <p className="text-[13.5px] text-[#63635D] mb-6 leading-relaxed">
               Hemos enviado un código de verificación de 6 dígitos a{' '}
               <span className="font-semibold text-[#1A1A1A] break-all">{email}</span>
@@ -156,7 +156,7 @@ export function OtpVerificacion({
           <div className="mt-4 min-h-[20px]">
             {bloqueado && (
               <p className="text-[13px] text-destructive text-center">
-                Demasiados intentos. Vuelve a probar en {formatearCuentaAtras(segundosBloqueo)}, o pide un código nuevo.
+                Demasiados intentos. Volvé a probar en {formatearCuentaAtras(segundosBloqueo)}, o pide un código nuevo.
               </p>
             )}
             {!bloqueado && errorMsg && (
@@ -189,13 +189,13 @@ export function OtpVerificacion({
               onClick={() => void handleReenviar()}
               className="text-[12.5px] font-semibold text-[#3A3A34] hover:underline disabled:opacity-60"
             >
-              {reenviando ? 'Enviando…' : '¿No has recibido el código? Reenviar código'}
+              {reenviando ? 'Enviando…' : '¿No recibiste el código? Reenviar código'}
             </button>
           )}
         </div>
 
         <p className="mt-3 text-center text-[12px] text-[#A8A89F]">
-          ¿Has introducido un correo incorrecto?{' '}
+          ¿Introdujiste un correo incorrecto?{' '}
           <button type="button" onClick={onCambiarEmail} className="font-semibold text-[#3A3A34] hover:underline">
             Cambiar correo
           </button>

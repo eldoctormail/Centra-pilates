@@ -89,17 +89,17 @@ export function mensajeTotalNoCoincide(
   switch (metodo) {
     case 'DATAFONO':
     case 'BIZUM':
-      return `${cabecera} No se ha lanzado ningún cobro: cóbrala con el total nuevo.`;
+      return `${cabecera} No se ha lanzado ningún cobro: cobrala con el total nuevo.`;
     case 'EFECTIVO':
       return `${cabecera} Cuenta el cambio con el total nuevo.`;
     case 'TARJETA':
       return sube
-        ? `${cabecera} Si ya cobraste ${esperado} en el TPV de tu banco, cobra solo los ${diferencia} que faltan —no el total otra vez— y confirma ${total}.`
-        : `${cabecera} Si ya cobraste ${esperado} en el TPV de tu banco, devuelve ${diferencia} (o anula ese cobro y cobra ${total}) y confirma ${total}.`;
+        ? `${cabecera} Si ya cobraste ${esperado} en el TPV de tu banco, cobrá solo los ${diferencia} que faltan —no el total otra vez— y confirmá ${total}.`
+        : `${cabecera} Si ya cobraste ${esperado} en el TPV de tu banco, devuelve ${diferencia} (o anula ese cobro y cobra ${total}) y confirmá ${total}.`;
     case 'TRANSFERENCIA':
       return sube
-        ? `${cabecera} Si ya te han transferido ${esperado}, pide solo los ${diferencia} que faltan y confirma ${total}.`
-        : `${cabecera} Si ya te han transferido ${esperado}, devuelve ${diferencia} y confirma ${total}.`;
+        ? `${cabecera} Si ya te han transferido ${esperado}, pedí solo los ${diferencia} que faltan y confirmá ${total}.`
+        : `${cabecera} Si ya te han transferido ${esperado}, devuelve ${diferencia} y confirmá ${total}.`;
     default:
       return `${cabecera} Revisa el total antes de volver a confirmar.`;
   }
@@ -107,7 +107,7 @@ export function mensajeTotalNoCoincide(
 
 /** Si el rechazo no se pudiera leer: igual de cierto, sin cifras ni promesas sobre el dinero. */
 export const MENSAJE_TOTAL_CAMBIADO =
-  'El total de esta venta ha cambiado y la venta no se ha registrado. Revisa el total antes de volver a confirmar.';
+  'El total de esta venta ha cambiado y la venta no se ha registrado. Revisá el total antes de volver a confirmar.';
 
 /**
  * Una Caja abierta antes de este cambio no manda `totalEsperado`. Solo con clienta y
@@ -115,5 +115,5 @@ export const MENSAJE_TOTAL_CAMBIADO =
  * pide que recargue: el resto de ventas no puede descuadrar por esto.
  */
 export const MENSAJE_CAJA_DESACTUALIZADA =
-  'Esta pantalla de la Caja es de antes de una actualización. Recarga la página y vuelve a cobrar esta venta: no se ha registrado. '
+  'Esta pantalla de la Caja es de antes de una actualización. Recargá la página y volvé a cobrar esta venta: no se ha registrado. '
   + 'Si ya la cobraste con el TPV de tu banco o por transferencia y al recargar el total es otro, cobra o devuelve solo la diferencia, no el total otra vez.';

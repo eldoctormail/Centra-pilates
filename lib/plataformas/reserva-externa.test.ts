@@ -58,7 +58,7 @@ test('cada código de la RPC llega a recepción en su idioma, nunca el SQL crudo
 test('pasarse de los lugares cedidos avisa, pero no lo impide', () => {
   assert.equal(avisoCupoTrasApuntar('CLASSPASS', null, 5), null);
   assert.equal(avisoCupoTrasApuntar('CLASSPASS', 2, 2), null);
-  assert.match(avisoCupoTrasApuntar('CLASSPASS', 2, 3) ?? '', /3 de ClassPass.*cedes 2/);
+  assert.match(avisoCupoTrasApuntar('CLASSPASS', 2, 3) ?? '', /3 de ClassPass.*cedés 2/);
 });
 
 // Guardia estática: la reserva de una plataforma tiene su propio dueño y NO

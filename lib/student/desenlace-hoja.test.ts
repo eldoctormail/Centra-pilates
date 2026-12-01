@@ -22,13 +22,13 @@ test('spot-ocupado: como hasta ahora (vuelve a la revisión para elegir otro sit
 
 test('el aviso del sitio que no le dieron va ANTES que el de la recuperación usada', () => {
   const d = desenlaceDeLaHoja({ state: 'confirmed', spotAsignado: null, recuperacionUsada: { caducaEl: null } }, 'spot-3');
-  assert.match(d.mensaje ?? '', /^Reservada, pero el sitio que elegiste lo cogieron antes\. .* Has usado una de tus recuperaciones/);
+  assert.match(d.mensaje ?? '', /^Reservada, pero el sitio que elegiste lo tomaron antes\. .* Usaste una de tus recuperaciones/);
   assert.equal(d.ofreceEspera, false);
 });
 
 test('solo la recuperación, si no pidió sitio o se lo dieron', () => {
   assert.equal(desenlaceDeLaHoja({ state: 'confirmed', recuperacionUsada: { caducaEl: '2026-11-01' } }, null).mensaje,
-    'Has usado una de tus recuperaciones para esta clase.');
+    'Usaste una de tus recuperaciones para esta clase.');
   assert.equal(desenlaceDeLaHoja({ state: 'confirmed', spotAsignado: 'spot-3' }, 'spot-3').mensaje, undefined);
 });
 
@@ -44,5 +44,5 @@ test('un error sin mensaje traducido no inventa uno (el crudo ya lo quita `confi
   assert.equal(d.mensaje, undefined);
   assert.equal(d.ofreceEspera, false);
   // Un rechazo de negocio sí lleva su motivo.
-  assert.equal(desenlaceDeLaHoja({ state: 'error', codigo: 'sin-plan', mensaje: 'Necesitas un plan.' }, null).mensaje, 'Necesitas un plan.');
+  assert.equal(desenlaceDeLaHoja({ state: 'error', codigo: 'sin-plan', mensaje: 'Necesitás un plan.' }, null).mensaje, 'Necesitás un plan.');
 });

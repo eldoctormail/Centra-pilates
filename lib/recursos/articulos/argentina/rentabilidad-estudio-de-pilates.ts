@@ -29,7 +29,7 @@ const articulo: Articulo = {
   respuesta:
     'Un estudio de pilates es rentable si vende suficientes plazas a un precio que cubra sus costos y tu sueldo. Los ingresos son plazas por clase × clases por semana × 4,33 × ocupación × lo que te deja cada plaza. En nuestro ejemplo de 6 reformers, 30 clases semanales y $18.000 por clase, el estudio cubre gastos hacia el 31 % de ocupación y necesita cerca del 42 % para dejarte además $1.500.000 al mes.',
   entradilla:
-    '¿Es rentable un estudio de pilates? No hay una cifra que valga para todos: hay una cuenta. Te la damos entera, en pesos y con precios publicados, con un ejemplo que puedes cambiar por tus números en la calculadora.',
+    '¿Es rentable un estudio de pilates? No hay una cifra que valga para todos: hay una cuenta. Te la damos entera, en pesos y con precios publicados, con un ejemplo que podés cambiar por tus números en la calculadora.',
   secciones: [
     {
       id: 'es-rentable-un-estudio-de-pilates',
@@ -38,21 +38,21 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un estudio de pilates vende plazas, y cada clase tiene un techo: sus reformers o sus colchonetas. La rentabilidad no depende de si el pilates está de moda, sino de cuatro números que puedes medir:',
+            'Un estudio de pilates vende plazas, y cada clase tiene un techo: sus reformers o sus colchonetas. La rentabilidad no depende de si el pilates está de moda, sino de cuatro números que podés medir:',
         },
         {
           t: 'lista',
           items: [
             '**Plazas por clase:** cuántas máquinas o colchonetas entran en la sala.',
-            '**Clases por semana:** cuántas franjas abres de verdad.',
-            '**Ocupación:** qué parte de esas plazas vendes y no quedan vacías.',
+            '**Clases por semana:** cuántas franjas abrís de verdad.',
+            '**Ocupación:** qué parte de esas plazas vendés y no quedan vacías.',
             '**Lo que te deja cada plaza:** el precio medio por clase, menos impuestos y la comisión de cobro.',
           ],
         },
         {
           t: 'p',
           texto:
-            'Enfrente, los costos: instructoras, local, máquinas y cobros. Por encima del punto de equilibrio ganas; por debajo pierdes, aunque las horas pico vayan llenas. Y cuenta tu sueldo como un costo más, o la cuenta engaña.',
+            'Enfrente, los costos: instructoras, local, máquinas y cobros. Por encima del punto de equilibrio ganas; por debajo perdés, aunque las horas pico vayan llenas. Y cuenta tu sueldo como un costo más, o la cuenta engaña.',
         },
       ],
     },
@@ -74,12 +74,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Si eres monotributista, el IVA va dentro de tu cuota y no se resta del precio; si eres responsable inscripto, sí: la parte del IVA no es tuya. Lo explicamos en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates). Y a lo que cobras online réstale la comisión: Mercado Pago publica para el link de pago un **4,39 % si el dinero se acredita en 10 días** y un 6,29 % si lo quieres al instante.',
+            'Si sos monotributista, el IVA va dentro de tu cuota y no se resta del precio; si sos responsable inscripto, sí: la parte del IVA no es tuya. Lo explicamos en [el IVA de las clases de pilates](/recursos/iva-clases-de-pilates). Y a lo que cobrás online restale la comisión: Mercado Pago publica para el link de pago un **4,39 % si el dinero se acredita en 10 días** y un 6,29 % si lo querés al instante.',
         },
         {
           t: 'p',
           texto:
-            'Calcula el tuyo con datos reales: lo que cobraste por clases el último mes, sin impuestos ni comisiones, dividido por las plazas que se reservaron.',
+            'Calculá el tuyo con datos reales: lo que cobraste por clases el último mes, sin impuestos ni comisiones, dividido por las plazas que se reservaron.',
         },
       ],
     },
@@ -111,10 +111,10 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             { titulo: 'Suma los costos fijos del mes', texto: 'Local y gastos generales, reserva para máquinas e instructoras de todas las clases del mes (costo por clase × clases por semana × 4,33).' },
-            { titulo: 'Calcula las plazas del mes', texto: 'Plazas por clase × clases por semana × 4,33.' },
-            { titulo: 'Calcula lo que deja cada plaza', texto: 'Precio medio por clase, menos IVA si eres responsable inscripto, menos la comisión de cobro.' },
-            { titulo: 'Divide', texto: 'Ocupación de equilibrio = costos fijos del mes ÷ (plazas del mes × lo que deja cada plaza).' },
-            { titulo: 'Súmate a ti', texto: 'Repite la cuenta sumando a los costos lo que quieres sacar por mes para ti. Esa es la ocupación que necesitas de verdad.' },
+            { titulo: 'Calculá las plazas del mes', texto: 'Plazas por clase × clases por semana × 4,33.' },
+            { titulo: 'Calculá lo que deja cada plaza', texto: 'Precio medio por clase, menos IVA si sos responsable inscripto, menos la comisión de cobro.' },
+            { titulo: 'Dividí', texto: 'Ocupación de equilibrio = costos fijos del mes ÷ (plazas del mes × lo que deja cada plaza).' },
+            { titulo: 'Sumate a vos', texto: 'Repetí la cuenta sumando a los costos lo que querés sacar por mes para vos. Esa es la ocupación que necesitás de verdad.' },
           ],
         },
         { t: 'herramienta', id: 'calculadora-rentabilidad' },
@@ -127,7 +127,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un estudio monotributista con **6 reformers y 30 clases por semana**, todas dadas por una instructora a **$12.000 la clase** (un supuesto: algo más que la hora de convenio, para cubrir lo que se suma al básico). Cobra **$18.000 por clase** con Mercado Pago a 10 días, así que cada plaza le deja $17.210. Sus fijos: el alquiler medio de CABA, $1,19 millones de otros gastos y $180.000 de reserva para máquinas (6 reformers de $1.800.000 en cinco años).',
+            'Un estudio monotributista con **6 reformers y 30 clases por semana**, todas dadas por una instructora a **$12.000 la clase** (un supuesto: algo más que la hora de convenio, para cubrir lo que se suma al básico). Cobrá **$18.000 por clase** con Mercado Pago a 10 días, así que cada plaza le deja $17.210. Sus fijos: el alquiler medio de CABA, $1,19 millones de otros gastos y $180.000 de reserva para máquinas (6 reformers de $1.800.000 en cinco años).',
         },
         {
           t: 'cifras',
@@ -180,8 +180,8 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Usar el precio de la clase suelta** como precio por plaza, cuando casi todas compran packs.',
-            '**No contar tu sueldo:** si no te pagas, el estudio no es rentable, aunque la cuenta dé positiva.',
-            '**Olvidar la comisión de cobro y el IVA** cuando eres responsable inscripto.',
+            '**No contar tu sueldo:** si no te pagás, el estudio no es rentable, aunque la cuenta dé positiva.',
+            '**Olvidar la comisión de cobro y el IVA** cuando sos responsable inscripto.',
             '**Hacer la cuenta una vez y no volver a mirarla** con precios y costos que cambian cada pocos meses.',
           ],
         },
@@ -195,7 +195,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Con qué ocupación cubre gastos un estudio de pilates?',
-      a: 'En el ejemplo, hacia el 31 %. Con tu sueldo dentro de los costos, hacia el 42 %. Haz la cuenta con tus números en la calculadora: el alquiler y el precio de tus packs la cambian mucho.',
+      a: 'En el ejemplo, hacia el 31 %. Con tu sueldo dentro de los costos, hacia el 42 %. Hacé la cuenta con tus números en la calculadora: el alquiler y el precio de tus packs la cambian mucho.',
     },
     {
       q: '¿Qué comisión cobra Mercado Pago?',
@@ -203,7 +203,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Tengo que restar el IVA del precio?',
-      a: 'Si eres monotributista, no: el IVA va dentro de tu cuota. Si eres responsable inscripto, sí, porque esa parte del precio se la debes a ARCA.',
+      a: 'Si sos monotributista, no: el IVA va dentro de tu cuota. Si sos responsable inscripto, sí, porque esa parte del precio se la debés a ARCA.',
     },
   ],
   fuentes: [
@@ -221,9 +221,9 @@ const articulo: Articulo = {
     '/precios',
   ],
   cta: {
-    titulo: 'Mira qué clases pagan su costo, una a una',
+    titulo: 'Mirá qué clases pagan su costo, una a una',
     texto:
-      'Centra te enseña la ocupación y la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora), y tus alumnas pagan sus packs con Mercado Pago desde el teléfono. Empieza gratis, sin tarjeta.',
+      'Centra te enseña la ocupación y la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora), y tus alumnas pagan sus packs con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'El precio por clase ($18.000) sale de un solo estudio de Recoleta (ver precio-clase-de-pilates): sumar estudios de otras zonas.',

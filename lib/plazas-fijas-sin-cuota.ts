@@ -36,7 +36,7 @@ export function textoPlazaFijaSinCuota(
       if (cuando === 'al-final') {
         return `Su clase fija se guarda, pero se liberan las clases que tenía reservadas ${despues}, sin penalización.`;
       }
-      return `Su clase fija se guarda, pero se liberan sus clases reservadas sin penalización: las de ${despues} si le das de baja, o todas desde hoy si la cancelas ahora.`;
+      return `Su clase fija se guarda, pero se liberan sus clases reservadas sin penalización: las de ${despues} si le das de baja, o todas desde hoy si la cancelás ahora.`;
     case 'MANTENER_SIN_PENALIZAR':
       return 'Su clase fija se guarda y conserva las clases ya reservadas; si no viene, no se le cobra penalización. No se le reservan clases nuevas.';
     case 'MANTENER':

@@ -113,9 +113,9 @@ function Cargando() {
 function Condiciones({ plan, complementosAparte }: { plan: Plan; complementosAparte: boolean }) {
   return (
     <p className={estilos.condiciones}>
-      Cuando te suscribas, aceptas pagar {PLAN_INFO[plan].precioMes}&nbsp;€/mes ({PLAN_INFO[plan].nombre}), IVA incluido, a partir
-      de hoy, y autorizas a Centra a cobrarlo de tu tarjeta cada mes hasta que canceles. {complementosAparte && 'Centro de Control, sustituciones automáticas y redacción con IA se contratan aparte. '}
-      Cancela cuando quieras en Configuración → Plan. <Link href="/terminos" target="_blank">Condiciones</Link>
+      Cuando te suscribas, aceptás pagar {PLAN_INFO[plan].precioMes}&nbsp;€/mes ({PLAN_INFO[plan].nombre}), IVA incluido, a partir
+      de hoy, y autorizás a Centra a cobrarlo de tu tarjeta cada mes hasta que canceles. {complementosAparte && 'Centro de Control, sustituciones automáticas y redacción con IA se contratan aparte. '}
+      Cancelá cuando quieras en Configuración → Plan. <Link href="/terminos" target="_blank">Condiciones</Link>
     </p>
   );
 }
@@ -134,7 +134,7 @@ function PagoEnStripe({ plan, url, porque, complementosAparte }: { plan: Plan; u
     <div className={estilos.aviso}>
       <p>
         {porque === 'descuento'
-          ? 'Tienes un descuento para este pago. Termínalo en la página segura de Stripe, donde se aplica.'
+          ? 'Tenés un descuento para este pago. Terminalo en la página segura de Stripe, donde se aplica.'
           : 'Termina el pago en la página segura de Stripe.'}
       </p>
       {error && <p role="alert" className={estilos.error}>{error}</p>}
@@ -170,7 +170,7 @@ function Formulario({ plan, email, complementosAparte, onFallo }: { plan: Plan; 
       });
       if (r.type === 'error') { setError(r.error.message); setEnviando(false); }
     } catch {
-      setError('No hemos podido confirmar el pago. Comprueba tu conexión antes de volver a intentarlo.');
+      setError('No hemos podido confirmar el pago. Comprobá tu conexión antes de volver a intentarlo.');
       setEnviando(false);
     }
   }

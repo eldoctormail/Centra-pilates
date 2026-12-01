@@ -58,14 +58,14 @@ export async function pedirLecturaHorario(
     const res = await fetch('/api/horario/leer', { method: 'POST', headers: await authHeader(), body: datos });
     const cuerpo = (await res.json().catch(() => null)) as (LecturaRecibida & { error?: string }) | null;
     // Apagado mientras la pantalla estaba abierta (el interruptor se recuerda un rato).
-    if (res.status === 404) return { ok: false, error: 'Leer el horario desde una captura no está disponible ahora. Súbelo en Excel.' };
+    if (res.status === 404) return { ok: false, error: 'Leer el horario desde una captura no está disponible ahora. Subilo en Excel.' };
     if (!res.ok || !cuerpo || !Array.isArray(cuerpo.filas) || !/^\d{4}-\d{2}-\d{2}$/.test(String(cuerpo.desde))) {
       // Solo un mensaje del servidor con forma de frase; nada de volcar lo que llegue.
       const msg = typeof cuerpo?.error === 'string' && cuerpo.error.length <= 200 ? cuerpo.error : null;
-      return { ok: false, error: msg || 'No hemos podido leer el horario. Inténtalo de nuevo en un rato.' };
+      return { ok: false, error: msg || 'No hemos podido leer el horario. Intentalo de nuevo en un rato.' };
     }
     return { ok: true, lectura: cuerpo };
   } catch {
-    return { ok: false, error: 'No se ha podido conectar. Revisa la conexión e inténtalo de nuevo.' };
+    return { ok: false, error: 'No se ha podido conectar. Revisá la conexión e intentalo de nuevo.' };
   }
 }

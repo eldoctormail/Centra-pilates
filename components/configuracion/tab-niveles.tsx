@@ -65,9 +65,9 @@ export function TabNiveles({ showToast }: { showToast: MostrarToast }) {
     const resultados = await Promise.all(nuevos.map(addLevelDefinition));
     const fallos = resultados.filter(r => !r.ok).length;
     showToast(
-      nuevos.length === 0 ? 'Ya tienes todos los niveles sugeridos'
-        : fallos > 0 ? `${nuevos.length - fallos} de ${nuevos.length} niveles añadidos — reintenta los que faltan`
-          : `${nuevos.length} niveles añadidos`,
+      nuevos.length === 0 ? 'Ya tenés todos los niveles sugeridos'
+        : fallos > 0 ? `${nuevos.length - fallos} de ${nuevos.length} niveles agregados — reintenta los que faltan`
+          : `${nuevos.length} niveles agregados`,
     );
   }
   async function confirmarBorrar() {
@@ -149,7 +149,7 @@ export function TabNiveles({ showToast }: { showToast: MostrarToast }) {
             <div className="grid grid-cols-1 gap-3">
               <div>
                 <Field label="Créditos necesarios"
-                  description="Créditos acumulados para alcanzar este nivel. Los niveles se ordenan por este número. Si subes o quitas un nivel y con eso algún cliente bajaría, no se guarda."
+                  description="Créditos acumulados para alcanzar este nivel. Los niveles se ordenan por este número. Si subís o quitás un nivel y con eso algún cliente bajaría, no se guarda."
                 >
                   <input type="number" min={0} className={inputCls} value={form.umbralCreditos} onChange={e => setForm(f => ({ ...f, umbralCreditos: Math.max(0, parseInt(e.target.value, 10) || 0) }))} />
                 </Field>
@@ -164,7 +164,7 @@ export function TabNiveles({ showToast }: { showToast: MostrarToast }) {
             </div>
             <div>
               <Field label="Beneficios (opcional)"
-                description="Qué gana al llegar aquí. Es solo texto informativo: los descuentos no se aplican solos."
+                description="Qué gana al llegar acá. Es solo texto informativo: los descuentos no se aplican solos."
               >
                 <input className={inputCls} value={form.beneficios ?? ''} placeholder="Ej. 10% dto. en recompensas" onChange={e => setForm(f => ({ ...f, beneficios: e.target.value }))} />
               </Field>
@@ -188,7 +188,7 @@ export function TabNiveles({ showToast }: { showToast: MostrarToast }) {
           <DialogHeader>
             <DialogTitle>Eliminar nivel</DialogTitle>
           </DialogHeader>
-          <p className="text-[13px] text-muted-foreground">¿Seguro que quieres eliminar este nivel? Si algún cliente lo tiene alcanzado no se podrá eliminar: nadie baja de nivel.</p>
+          <p className="text-[13px] text-muted-foreground">¿Seguro que querés eliminar este nivel? Si algún cliente lo tiene alcanzado no se podrá eliminar: nadie baja de nivel.</p>
           <div className="flex justify-end gap-2 pt-2">
             <button onClick={() => setBorrarId(null)} className={btnSecondary}>Cancelar</button>
             <button onClick={confirmarBorrar} className="px-4 py-2 rounded-xl bg-destructive text-white text-[13px] font-semibold hover:bg-red-700">Eliminar</button>

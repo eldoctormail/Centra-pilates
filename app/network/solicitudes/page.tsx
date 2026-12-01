@@ -75,7 +75,7 @@ export default function SolicitudesNetworkPage() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-[22px] font-extrabold" style={{ color: NW_TINTA }}>Solicitudes de contacto</h1>
-          <p className="text-[13px] mt-0.5" style={{ color: NW_MUTED }}>Estudios que quieren hablar contigo. Tu email y teléfono solo se comparten si aceptas.</p>
+          <p className="text-[13px] mt-0.5" style={{ color: NW_MUTED }}>Estudios que quieren hablar con vos. Tu email y teléfono solo se comparten si aceptás.</p>
         </div>
         <Link
           href="/network/mis-mensajes"
@@ -93,13 +93,13 @@ export default function SolicitudesNetworkPage() {
       ) : solicitudes.length === 0 ? (
         <div className="rounded-2xl p-10 text-center" style={{ background: NW_SAND }}>
           <Inbox size={22} style={{ color: NW_MUTED_2 }} className="mx-auto mb-2" />
-          <p className="text-[13px] mb-3" style={{ color: NW_MUTED }}>Todavía no has recibido ninguna solicitud.</p>
+          <p className="text-[13px] mb-3" style={{ color: NW_MUTED }}>Todavía no recibiste ninguna solicitud.</p>
           <Link
             href="/network/mi-perfil"
             className="inline-block px-5 py-2.5 rounded-full text-[13px] font-bold text-white transition-opacity hover:opacity-90"
             style={{ background: NW_PRODUCTO }}
           >
-            Revisa tu perfil
+            Revisá tu perfil
           </Link>
         </div>
       ) : (

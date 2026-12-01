@@ -61,19 +61,19 @@ export function validarDatosDemo(crudo: Record<string, unknown> | null | undefin
   const errores: Partial<Record<CampoDemo, string>> = {};
 
   const tipoCentro = c.tipoCentro;
-  if (!esTipoCentro(tipoCentro)) errores.tipoCentro = `Elige uno: ${TIPOS_CENTRO.join(', ')}.`;
+  if (!esTipoCentro(tipoCentro)) errores.tipoCentro = `Elegí uno: ${TIPOS_CENTRO.join(', ')}.`;
 
   const nombre = limpiarTexto(c.nombre, MAX_NOMBRE);
-  if (nombre.length < 2) errores.nombre = 'Escribe tu nombre.';
+  if (nombre.length < 2) errores.nombre = 'Escribí tu nombre.';
 
   const estudio = limpiarTexto(c.estudio, MAX_ESTUDIO);
-  if (estudio.length < 2) errores.estudio = 'Escribe el nombre de tu estudio.';
+  if (estudio.length < 2) errores.estudio = 'Escribí el nombre de tu estudio.';
 
   const email = normalizarEmail(c.email);
-  if (!EMAIL_VALIDO.test(email) || email.length > MAX_EMAIL) errores.email = 'Escribe un correo válido, como nombre@tuestudio.com.';
+  if (!EMAIL_VALIDO.test(email) || email.length > MAX_EMAIL) errores.email = 'Escribí un correo válido, como nombre@tuestudio.com.';
 
   const telefono = normalizarTelefono(c.telefono);
-  if (!telefono) errores.telefono = 'Escribe un teléfono válido. En España, 9 cifras; si es de fuera, con el prefijo (+351…).';
+  if (!telefono) errores.telefono = 'Escribí un teléfono válido. En España, 9 cifras; si es de fuera, con el prefijo (+351…).';
 
   if (Object.keys(errores).length > 0 || !esTipoCentro(tipoCentro) || !telefono) return { ok: false, errores };
   return { ok: true, datos: { tipoCentro, nombre, estudio, email, telefono, comercial: c.comercial === true } };

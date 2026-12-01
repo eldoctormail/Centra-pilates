@@ -23,7 +23,7 @@ export type UrlImagen = { url: string } | { error: string };
  */
 export function normalizarUrlImagen(texto: string | null | undefined): UrlImagen {
   const limpio = (texto ?? '').trim();
-  if (!limpio) return { error: 'Pega el enlace de la imagen.' };
+  if (!limpio) return { error: 'Pegá el enlace de la imagen.' };
 
   let url: URL;
   try {

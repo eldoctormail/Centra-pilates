@@ -33,7 +33,7 @@ test('minutosDesdeOffset: aplica el snap de 15 min sobre el resultado', () => {
   assert.equal(minutosDesdeOffset(50, 96, 8 * 60), 510);
 });
 
-test('minutosDesdeOffset: offset negativo (por encima del grid) no se clampa aquí', () => {
+test('minutosDesdeOffset: offset negativo (por encima del grid) no se clampa acá', () => {
   assert.equal(minutosDesdeOffset(-96, 96, 8 * 60), 7 * 60);
 });
 

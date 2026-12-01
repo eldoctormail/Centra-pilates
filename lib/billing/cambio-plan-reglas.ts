@@ -15,11 +15,11 @@ export const MENSAJE_NO_CAMBIO_PLAN: Record<MotivoNoCambioPlan, string> = {
   cadena: 'Tu sede va con el plan Cadena: el plan se cambia desde la sede principal.',
   'sin-suscripcion': 'Primero elige tu plan.',
   impago: 'Tu último cobro no ha salido. Cuando esté al día podrás cambiar de plan.',
-  'ya-lo-tiene': 'Ya tienes ese plan.',
-  destino: 'Desde aquí solo se puede pasar a Estudio. Para otros cambios, usa «Facturas, tarjeta y cambio de plan».',
+  'ya-lo-tiene': 'Ya tenés ese plan.',
+  destino: 'Desde acá solo se puede pasar a Estudio. Para otros cambios, usa «Facturas, tarjeta y cambio de plan».',
   // La diferencia iría a una factura que nunca llega: antes se reactiva.
-  'baja-programada': 'Tienes la baja programada. Reactiva tu suscripción en «Facturas, tarjeta y cambio de plan» y vuelve a intentarlo.',
-  revisar: 'Tu suscripción tiene algo que no esperábamos. Escríbenos y te cambiamos de plan a mano.',
+  'baja-programada': 'Tenés la baja programada. Reactivá tu suscripción en «Facturas, tarjeta y cambio de plan» y volvé a intentarlo.',
+  revisar: 'Tu suscripción tiene algo que no esperábamos. Escribinos y te cambiamos de plan a mano.',
 };
 
 /** Lo que dice la fila del estudio (la ruta lo vuelve a comprobar contra Stripe). */

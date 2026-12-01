@@ -78,10 +78,10 @@ export function ChatTenti({ mensajes, escribiendo, opciones, error, onEnviar, on
       )}
       <div ref={fin} />
       <form className="dm-redactar" onSubmit={(e) => { e.preventDefault(); enviar(); }}>
-        <label className="dm-solo-lectores" htmlFor="dm-texto">Escribe tu duda</label>
+        <label className="dm-solo-lectores" htmlFor="dm-texto">Escribí tu duda</label>
         <textarea
           id="dm-texto" ref={campo} rows={1} value={texto} maxLength={MAX_TEXTO_MENSAJE}
-          placeholder="Escribe aquí tu duda…" disabled={escribiendo}
+          placeholder="Escribí acá tu duda…" disabled={escribiendo}
           onChange={(e) => setTexto(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); } }}
         />

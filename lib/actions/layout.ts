@@ -36,6 +36,6 @@ export async function guardarLayoutAction(body: unknown) {
   } catch (e) {
     // Sin esto la escritura fallaba MUDA: ni log ni Sentry.
     console.error('[layout:guardar]', e);
-    throw new ErrorAccion('No se ha podido guardar el menú. Vuelve a intentarlo.', 500);
+    throw new ErrorAccion('No se ha podido guardar el menú. Volvé a intentarlo.', 500);
   }
 }

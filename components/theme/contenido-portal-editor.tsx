@@ -114,7 +114,7 @@ export function ContenidoPortalList({
     <div className="space-y-3">
       {/* Dónde está el panel depende del ancho: al lado a partir de @3xl, debajo antes. */}
       <p className="text-[12.5px] text-muted-foreground">
-        Elige el mensaje destacado o un banner para configurarlo{' '}
+        Elegí el mensaje destacado o un banner para configurarlo{' '}
         <span className="@3xl/config:hidden">debajo</span><span className="hidden @3xl/config:inline">a la derecha</span>.
       </p>
       <div className="space-y-1.5">
@@ -149,7 +149,7 @@ export function ContenidoPortalList({
         disabled={hook.creando !== null}
         className="flex items-center gap-1.5 text-[13px] font-semibold px-3 py-2 rounded-xl border border-border text-foreground disabled:opacity-60"
       >
-        {hook.creando === 'banner' ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Plus size={14} />} Añadir banner
+        {hook.creando === 'banner' ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Plus size={14} />} Agregar banner
       </button>
 
       {/* ⚠️ Auditoría 2026-09-22 (F-3): este texto decía «avisos de texto para
@@ -184,7 +184,7 @@ export function ContenidoPortalList({
         disabled={hook.creando !== null}
         className="flex items-center gap-1.5 text-[13px] font-semibold px-3 py-2 rounded-xl border border-border text-foreground disabled:opacity-60"
       >
-        {hook.creando === 'aviso' ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Plus size={14} />} Añadir aviso
+        {hook.creando === 'aviso' ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Plus size={14} />} Agregar aviso
       </button>
       {/* El aviso lo pinta UNA vez quien monta la lista (tab-descubre), encima de
           lista y panel: aquí salía repetido en la misma pantalla. */}
@@ -278,7 +278,7 @@ function BannerPanel({ banner, onToast }: { banner: BannerPortal; onToast: Mostr
   const conFoto = esUrlImagenValida(banner.imagenUrl);
   const textoPublicar = banner.activo
     ? conFoto ? 'Publicado en su app' : 'Publicado, pero sin foto no sale en su app'
-    : conFoto ? 'Oculto: publícalo para que salga en su app' : 'Ponle una foto para poder publicarlo';
+    : conFoto ? 'Oculto: publicalo para que salga en su app' : 'Ponele una foto para poder publicarlo';
 
   async function handleFoto(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -529,5 +529,5 @@ export function ContenidoPortalPanel({
   if (banner) return <BannerPanel key={banner.id} banner={banner} onToast={hook.setAviso} />;
   const novedad = hook.novedadesEstudio.find(n => n.id === seleccionId);
   if (novedad) return <NovedadPanel key={novedad.id} novedad={novedad} onToast={hook.setAviso} />;
-  return <p className="text-[13px] text-muted-foreground">Selecciona el mensaje destacado, un banner o un aviso del tablón en la lista.</p>;
+  return <p className="text-[13px] text-muted-foreground">Seleccioná el mensaje destacado, un banner o un aviso del tablón en la lista.</p>;
 }

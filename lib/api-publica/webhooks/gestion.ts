@@ -71,7 +71,7 @@ export async function crearWebhook(
   const secreto = generarSecretoWebhook();
   const cifrado = cifrarSecretoWebhook(secreto, g.studioId, id, claves);
   // Sin clave de cifrado no hay webhook: el secreto no se guarda en claro nunca.
-  if (!cifrado) return { ok: false, status: 503, error: 'Ahora mismo no se pueden crear webhooks. Escríbenos y lo revisamos.' };
+  if (!cifrado) return { ok: false, status: 503, error: 'Ahora mismo no se pueden crear webhooks. Escribinos y lo revisamos.' };
   const { error } = await g.admin.from('api_webhooks').insert({
     id, studio_id: g.studioId, url: datos.url, descripcion: datos.descripcion, tipos: datos.tipos,
     secreto_cifrado: cifrado, creado_por: g.userId,
@@ -87,7 +87,7 @@ export async function rotarSecreto(g: GestorWebhooks, id: string): Promise<Creac
   const claves = clavesDelEntorno();
   const secreto = generarSecretoWebhook();
   const cifrado = cifrarSecretoWebhook(secreto, g.studioId, id, claves);
-  if (!cifrado) return { ok: false, status: 503, error: 'Ahora mismo no se puede cambiar el secreto. Escríbenos y lo revisamos.' };
+  if (!cifrado) return { ok: false, status: 503, error: 'Ahora mismo no se puede cambiar el secreto. Escribinos y lo revisamos.' };
   const { error } = await g.admin.from('api_webhooks').update({
     secreto_cifrado: cifrado,
     secreto_anterior_cifrado: w.secreto_cifrado,
@@ -112,7 +112,7 @@ export async function probarWebhook(g: GestorWebhooks, id: string): Promise<{ ok
   const comprobado = await comprobarResolucionPublica(url.url);
   if (!comprobado.ok) return { ok: true, resultado: { ok: false, estadoHttp: null, error: comprobado.error, duracionMs: 0 } };
   const secretos = secretosVigentes(w, clavesDelEntorno(), new Date());
-  if (!secretos) return { ok: false, status: 503, error: 'Ahora mismo no se puede firmar el aviso. Escríbenos y lo revisamos.' };
+  if (!secretos) return { ok: false, status: 503, error: 'Ahora mismo no se puede firmar el aviso. Escribinos y lo revisamos.' };
   const ahora = new Date().toISOString();
   const evento = {
     id: `evt_prueba_${uid()}`, tipo: 'webhook.prueba', creadoEn: ahora, estudioId: g.studioId,

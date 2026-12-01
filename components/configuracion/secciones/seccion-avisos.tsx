@@ -53,7 +53,7 @@ export function SeccionAvisos() {
   }, [categorias]);
 
   return (
-    <GrupoFilas titulo="Lo que te avisamos a ti">
+    <GrupoFilas titulo="Lo que te avisamos a vos">
       <FilaHerramienta
         id="tus-avisos"
         valor={resumenHerramienta('tus-avisos', {

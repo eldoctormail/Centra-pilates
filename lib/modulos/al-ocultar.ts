@@ -67,7 +67,7 @@ export const LO_PROPIO: Record<string, (d: DatosAlOcultar) => Propio> = {
     enLaApp: 'Les siguen llegando los mensajes de las automatizaciones que tengas encendidas.',
     sigue: ['Las automatizaciones encendidas siguen funcionando.'],
     aviso: hay(d.automatizacionesEncendidas)
-      ? `Tienes ${plural(d.automatizacionesEncendidas, 'automatización encendida', 'automatizaciones encendidas')}: ${d.automatizacionesEncendidas === 1 ? 'seguirá' : 'seguirán'} escribiendo a tus clientes. Si quieres que paren, apágalas antes en Automatizaciones.`
+      ? `Tenés ${plural(d.automatizacionesEncendidas, 'automatización encendida', 'automatizaciones encendidas')}: ${d.automatizacionesEncendidas === 1 ? 'seguirá' : 'seguirán'} escribiendo a tus clientes. Si querés que paren, apagalas antes en Automatizaciones.`
       : null,
   }),
   '/calendario': (d) => ({
@@ -80,7 +80,7 @@ export const LO_PROPIO: Record<string, (d: DatosAlOcultar) => Propio> = {
   '/citas': (d) => ({
     enLaApp: hay(d.serviciosCitaOnline) ? 'No cambia nada: pueden seguir pidiendo citas desde su app.' : NO_CAMBIA,
     aviso: hay(d.citasProximas)
-      ? `Tienes ${plural(d.citasProximas, 'cita', 'citas')} por delante: ${d.citasProximas === 1 ? 'sigue' : 'siguen'} en pie.${hay(d.serviciosCitaOnline) ? ' Y tus clientes pueden pedir más sin que lo veas en el menú.' : ''}`
+      ? `Tenés ${plural(d.citasProximas, 'cita', 'citas')} por delante: ${d.citasProximas === 1 ? 'sigue' : 'siguen'} en pie.${hay(d.serviciosCitaOnline) ? ' Y tus clientes pueden pedir más sin que lo veas en el menú.' : ''}`
       : hay(d.serviciosCitaOnline)
         ? 'Tus clientes pueden seguir pidiendo citas desde su app, y sin Citas en el menú no lo verás a mano.'
         : null,
@@ -93,7 +93,7 @@ export const LO_PROPIO: Record<string, (d: DatosAlOcultar) => Propio> = {
     enLaApp: 'No cambia nada: pueden seguir escribiéndote, y sus mensajes te siguen llegando.',
     deja: ['El contador de mensajes sin leer, que va en esa entrada.'],
     aviso: hay(d.mensajesSinLeer)
-      ? `Tienes ${plural(d.mensajesSinLeer, 'conversación sin leer', 'conversaciones sin leer')}, y sin Mensajería en el menú no verás cuándo te escriben.`
+      ? `Tenés ${plural(d.mensajesSinLeer, 'conversación sin leer', 'conversaciones sin leer')}, y sin Mensajería en el menú no verás cuándo te escriben.`
       : null,
   }),
   '/equipo': () => ({
@@ -108,12 +108,12 @@ export const LO_PROPIO: Record<string, (d: DatosAlOcultar) => Propio> = {
     enLaApp: 'No cambia nada: pueden seguir pagando lo pendiente desde su app.',
     sigue: ['Los cobros automáticos siguen su curso.'],
     aviso: hay(d.recibosSinCobrar)
-      ? `Tienes ${plural(d.recibosSinCobrar, 'recibo sin cobrar', 'recibos sin cobrar')}: ${d.recibosSinCobrar === 1 ? 'sigue pendiente' : 'siguen pendientes'}, y sin Cobros en el menú no los tendrás a mano.`
+      ? `Tenés ${plural(d.recibosSinCobrar, 'recibo sin cobrar', 'recibos sin cobrar')}: ${d.recibosSinCobrar === 1 ? 'sigue pendiente' : 'siguen pendientes'}, y sin Cobros en el menú no los tendrás a mano.`
       : null,
   }),
   '/pos': () => ({
     enLaApp: NO_CAMBIA,
-    sigue: ['Las ventas que ya hiciste siguen apuntadas.'],
+    sigue: ['Las ventas que ya hiciste siguen anotadas.'],
   }),
   '/productos': (d) => ({
     enLaApp: hay(d.paquetesActivos) ? 'No cambia nada: pueden seguir comprando tus paquetes desde su app.' : NO_CAMBIA,
@@ -147,15 +147,15 @@ export function alOcultar(m: { href: string; label: string }, d: DatosAlOcultar)
   const propio = LO_PROPIO[m.href]?.(d) ?? { enLaApp: NO_CAMBIA };
   return {
     dejaDeVerse: [
-      `«${m.label}» en el menú, para ti y para tu equipo${d.enCadena ? ', en todas tus sedes' : ''}.`,
-      ...(EN_LA_BARRA_DEL_MOVIL.has(m.href) ? ['Su botón en la barra de abajo del móvil.'] : []),
+      `«${m.label}» en el menú, para vos y para tu equipo${d.enCadena ? ', en todas tus sedes' : ''}.`,
+      ...(EN_LA_BARRA_DEL_MOVIL.has(m.href) ? ['Su botón en la barra de abajo del celular.'] : []),
       ...(propio.deja ?? []),
     ],
     enLaApp: propio.enLaApp,
     sigueIgual: [
       ...(propio.sigue ?? []),
       'No se borra nada: al volver a activarlo, está todo como lo dejaste.',
-      'Lo sigues encontrando con el buscador (⌘K).',
+      'Lo seguís encontrando con el buscador (⌘K).',
     ],
     aviso: propio.aviso ?? null,
   };

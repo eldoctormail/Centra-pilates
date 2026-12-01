@@ -613,7 +613,7 @@ export const CAMPOS_PROXIMA_CLASE = [
   // Sin clases reservadas — la que ve una socia nueva, y la que ves tú en tu
   // propia vista previa.
   { tipo: 'texto', id: 'vaciaVolanta', etiqueta: 'Etiqueta', grupo: 'Sin clases', porDefecto: 'Sin clases reservadas', maxLargo: 40 },
-  { tipo: 'texto', id: 'vaciaTitulo', etiqueta: 'Titular', grupo: 'Sin clases', porDefecto: 'Empieza por aquí', maxLargo: 50 },
+  { tipo: 'texto', id: 'vaciaTitulo', etiqueta: 'Titular', grupo: 'Sin clases', porDefecto: 'Empezá por acá', maxLargo: 50 },
   { tipo: 'texto', id: 'vaciaTexto', etiqueta: 'Texto', grupo: 'Sin clases', porDefecto: 'Elige el día que mejor te venga', maxLargo: 70 },
   { tipo: 'texto', id: 'vaciaBoton', etiqueta: 'Botón', grupo: 'Sin clases', porDefecto: 'Ver la agenda', maxLargo: 30 },
   // Con próxima clase — titular y detalles salen de la reserva.
@@ -622,7 +622,7 @@ export const CAMPOS_PROXIMA_CLASE = [
   // Se le acaba el bono.
   { tipo: 'texto', id: 'bonoVolanta', etiqueta: 'Etiqueta', grupo: 'Bono acabándose', porDefecto: 'Tu bono se acaba', maxLargo: 40 },
   { tipo: 'texto', id: 'bonoTitulo', etiqueta: 'Titular', grupo: 'Bono acabándose', porDefecto: 'Te queda una sesión', maxLargo: 50 },
-  { tipo: 'texto', id: 'bonoTexto', etiqueta: 'Texto', grupo: 'Bono acabándose', porDefecto: 'Renuévalo y sigues igual', maxLargo: 70 },
+  { tipo: 'texto', id: 'bonoTexto', etiqueta: 'Texto', grupo: 'Bono acabándose', porDefecto: 'Renovalo y seguís igual', maxLargo: 70 },
   { tipo: 'texto', id: 'bonoBoton', etiqueta: 'Botón', grupo: 'Bono acabándose', porDefecto: 'Renovar mi bono', maxLargo: 30 },
   // Racha en riesgo — la etiqueta lleva el número de semanas, no se toca.
   { tipo: 'texto', id: 'rachaTitulo', etiqueta: 'Titular', grupo: 'Racha en riesgo', porDefecto: 'No la pierdas ahora', maxLargo: 50 },
@@ -644,9 +644,9 @@ export const CAMPOS_ESTA_SEMANA = [
 ] as const satisfies readonly CampoSchema[];
 
 export const CAMPOS_INVITAR_AMIGA = [
-  { tipo: 'texto', id: 'antetitulo', etiqueta: 'Texto pequeño de arriba', porDefecto: 'Trae a quien quieras', maxLargo: 40 },
+  { tipo: 'texto', id: 'antetitulo', etiqueta: 'Texto pequeño de arriba', porDefecto: 'Traé a quien quieras', maxLargo: 40 },
   { tipo: 'texto', id: 'titulo', etiqueta: 'Titular', porDefecto: 'La calma se comparte mejor.', maxLargo: 70 },
-  { tipo: 'texto', id: 'subtitulo', etiqueta: 'Texto de apoyo', porDefecto: 'Invita a una amiga y ganáis las dos', maxLargo: 80 },
+  { tipo: 'texto', id: 'subtitulo', etiqueta: 'Texto de apoyo', porDefecto: 'Invitá a una amiga y ganáis las dos', maxLargo: 80 },
 ] as const satisfies readonly CampoSchema[];
 
 export const CAMPOS_CONTENIDO_ESTUDIO = [] as const satisfies readonly CampoSchema[];
@@ -695,7 +695,7 @@ export const CAMPOS_LISTADO_CLASES = [
   },
   {
     tipo: 'texto', id: 'vacioMias', etiqueta: 'Cuando la socia no tiene reservas',
-    porDefecto: 'Todavía no tienes ninguna clase reservada.', maxLargo: 90,
+    porDefecto: 'Todavía no tenés ninguna clase reservada.', maxLargo: 90,
     ayuda: 'Es la primera frase que lee alguien que acaba de darse de alta.',
   },
 ] as const satisfies readonly CampoSchema[];
@@ -731,7 +731,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
   contenedor: {
     id: 'contenedor', nombre: 'Grupo', icono: 'Rows3', origen: 'catalogo',
     categoria: 'texto', estilizable: true, campos: CAMPOS_CONTENEDOR,
-    descripcion: 'Agrupa varios bloques y los coloca en fila o en columna.',
+    descripcion: 'Agrupá varios bloques y los coloca en fila o en columna.',
     // El comodín: acepta cualquier bloque del catálogo sin enumerarlos. `max`
     // no es estético — en fila, más de cuatro no caben en 390px sin que cada
     // una quede ilegible.
@@ -756,12 +756,12 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
       {
         nombre: 'Solo texto',
         descripcion: 'Sin imagen, para un aviso corto.',
-        config: { titulo: 'Cambio de horario', texto: 'Cuéntaselo aquí a tus clientes.' },
+        config: { titulo: 'Cambio de horario', texto: 'Contáselo acá a tus clientes.' },
       },
       {
         nombre: 'Con botón',
         descripcion: 'Lleva a reservar o a una página.',
-        config: { titulo: 'Reserva tu clase', texto: '', href: '/reservar' },
+        config: { titulo: 'Reservá tu clase', texto: '', href: '/reservar' },
       },
     ],
   },
@@ -795,7 +795,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
       {
         nombre: 'Comprar bono',
         descripcion: 'Botón que lleva a los bonos.',
-        config: { titulo: 'Renueva tu bono', textoBoton: 'Ver bonos', href: '/bonos' },
+        config: { titulo: 'Renová tu bono', textoBoton: 'Ver bonos', href: '/bonos' },
       },
     ],
   },
@@ -853,7 +853,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
     icono: 'CalendarDays', origen: 'sistema', estilizable: false, campos: CAMPOS_ESTA_SEMANA,
   },
   invitarAmiga: {
-    id: 'sistema', sistemaId: 'invitarAmiga', nombre: 'Invita a una amiga',
+    id: 'sistema', sistemaId: 'invitarAmiga', nombre: 'Invitá a una amiga',
     icono: 'UserPlus', origen: 'sistema', estilizable: false, campos: CAMPOS_INVITAR_AMIGA,
   },
   contenidoEstudio: {
@@ -892,7 +892,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
   },
   reservarSobre: {
     id: 'sistema', sistemaId: 'reservarSobre', nombre: 'Sobre nosotros',
-    descripcion: 'Lo que cuentas de tu estudio. Sin texto, no se ve.',
+    descripcion: 'Lo que contás de tu estudio. Sin texto, no se ve.',
     icono: 'Info', origen: 'sistema', estilizable: false, campos: [],
   },
   reservarCifras: {
@@ -927,7 +927,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
   retos: {
     id: 'sistema', sistemaId: 'retos',
     nombre: 'Retos',
-    descripcion: 'Carrusel con conteo real de apuntadas y botón Apuntarme.',
+    descripcion: 'Carrusel con conteo real de anotadas y botón Anotarme.',
     icono: 'Trophy', origen: 'sistema', estilizable: false, campos: CAMPOS_RETOS,
   },
 };

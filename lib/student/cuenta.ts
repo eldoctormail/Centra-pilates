@@ -17,11 +17,11 @@ export async function borrarCuentaTentare(confirmacion: string): Promise<Resulta
     });
     const d = (await res.json().catch(() => null)) as { borrada?: unknown; error?: unknown } | null;
     if (res.ok && d?.borrada === true) return { ok: true };
-    if (res.status === 429) return { ok: false, error: 'Has hecho demasiados intentos. Espera unos minutos.' };
-    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado. Vuelve a entrar e inténtalo de nuevo.' };
-    const error = typeof d?.error === 'string' && d.error ? d.error : 'No hemos podido borrar tu cuenta. Inténtalo de nuevo.';
+    if (res.status === 429) return { ok: false, error: 'Hiciste demasiados intentos. Esperá unos minutos.' };
+    if (res.status === 401) return { ok: false, error: 'Tu sesión ha caducado. Volvé a entrar e intentalo de nuevo.' };
+    const error = typeof d?.error === 'string' && d.error ? d.error : 'No hemos podido borrar tu cuenta. Intentalo de nuevo.';
     return { ok: false, error };
   } catch {
-    return { ok: false, error: 'Sin conexión. No se ha borrado nada: inténtalo de nuevo.' };
+    return { ok: false, error: 'Sin conexión. No se ha borrado nada: intentalo de nuevo.' };
   }
 }

@@ -54,7 +54,7 @@ export function EstudiosAtascadosSeccion() {
       await anotarSeguimientoAtascado({ clave: a.fila.clave, accion, ...extra });
       cargar();
     } catch (e) {
-      setError(e instanceof Error && e.message ? e.message : 'No se ha podido guardar. Inténtalo otra vez.');
+      setError(e instanceof Error && e.message ? e.message : 'No se ha podido guardar. Intentalo otra vez.');
     } finally {
       setOcupada(null);
     }
@@ -67,7 +67,7 @@ export function EstudiosAtascadosSeccion() {
     <section data-testid="estudios-atascados">
       <h2 className="mb-1 text-[13px] font-bold text-foreground">Estudios atascados</h2>
       <p className="mb-2.5 text-[12px] text-muted-foreground">
-        Quien empezó el alta y lleva {UMBRAL_DIAS_ATASCO} días o más sin avanzar y aún no puede recibir reservas. Escríbele tú:
+        Quien empezó el alta y lleva {UMBRAL_DIAS_ATASCO} días o más sin avanzar y aún no puede recibir reservas. Escribile vos:
         no se manda nada solo. Quedan fuera las cuentas de prueba, las internas y las ya activadas.
       </p>
 

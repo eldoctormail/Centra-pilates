@@ -19,13 +19,13 @@ export function EmptyState() {
           Aún estoy conociendo tu estudio
         </p>
         <p className="max-w-sm text-[14px] text-muted-foreground">
-          Todavía no he hecho mi primer análisis del día. Pulsa &quot;Analizar
+          Todavía no he hecho mi primer análisis del día. Tocá &quot;Analizar
           ahora&quot; arriba para verlo ya, o vuelve más tarde. Mientras tanto
-          puedes:
+          podés:
         </p>
         <div className="flex flex-col items-start gap-1.5 pt-1 text-[13px] text-foreground">
           <span>✓ Crear una clase</span>
-          <span>✓ Añadir clientes</span>
+          <span>✓ Agregar clientes</span>
           <span>✓ Registrar pagos</span>
         </div>
       </CardContent>

@@ -16,12 +16,12 @@ export async function equipoRendimientoAction() {
   const sesion = await requireAuthInServerAction();
 
   if (!puedeGestionarEquipo(sesion.rol)) {
-    throw new ErrorAccion('No tienes permiso para ver rendimiento del equipo', 403);
+    throw new ErrorAccion('No tenés permiso para ver rendimiento del equipo', 403);
   }
 
   const admin = getSupabaseAdmin();
   // Sin cliente de servidor no hay informe: «no hay nadie» sería mentira.
-  if (!admin) throw new ErrorAccion('No hemos podido cargar el rendimiento. Vuelve a intentarlo.', 503);
+  if (!admin) throw new ErrorAccion('No hemos podido cargar el rendimiento. Volvé a intentarlo.', 503);
 
   // La migración sustituyó el cálculo real por un `select` de nombres, y nadie
   // falló: `lib/api-client.ts` espera {instructorId, retencionPct, conversionPct,

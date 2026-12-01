@@ -74,7 +74,7 @@ for (const vista of VISTAS) test.describe(`Recorrido completo de la visita guiad
         const tarjeta = page.getByRole('region', { name: `Visita guiada: ${paso.titulo}` });
         await expect(tarjeta).toBeVisible({ timeout: 60_000 });
         await expect(tarjeta).toContainText('hace falta al menos un cliente');
-        await expect(tarjeta.getByRole('button', { name: 'Añadir un cliente' })).toBeVisible();
+        await expect(tarjeta.getByRole('button', { name: 'Agregar un cliente' })).toBeVisible();
       });
       continue;
     }

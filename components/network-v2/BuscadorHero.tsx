@@ -38,7 +38,7 @@ export function BuscadorHero() {
     <div>
       <form onSubmit={buscar} className="bg-white rounded-[20px] p-2.5 flex flex-col sm:flex-row" style={{ boxShadow: '0 24px 48px -28px rgba(34,42,51,.22)' }}>
         <label className="flex-1 px-4 py-2.5">
-          <span className="block text-[11px] font-bold uppercase tracking-wide" style={{ color: NW_GRIS_VERDOSO }}>¿Qué buscas?</span>
+          <span className="block text-[11px] font-bold uppercase tracking-wide" style={{ color: NW_GRIS_VERDOSO }}>¿Qué buscás?</span>
           <input
             id={`${uid}-que`}
             value={especialidad}

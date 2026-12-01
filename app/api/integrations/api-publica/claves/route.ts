@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   const g = await exigirGestorApi(req);
   if (!g.ok) return NextResponse.json({ error: g.error }, { status: g.status });
   if (!g.activada) {
-    return NextResponse.json({ error: 'Centra ha desactivado la API en tu estudio. Escríbenos y lo revisamos.' }, { status: 403 });
+    return NextResponse.json({ error: 'Centra ha desactivado la API en tu estudio. Escribinos y lo revisamos.' }, { status: 403 });
   }
 
   const v = validarNuevaClave(await req.json().catch(() => null), g.permitidos);
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   if (errVivas) return NextResponse.json({ error: 'No se pudo crear la clave.' }, { status: 500 });
   const ahora = new Date();
   if ((vivas ?? []).filter((c) => estadoClave(c, ahora) === 'activa').length >= MAX_CLAVES_ACTIVAS) {
-    return NextResponse.json({ error: `Tienes ${MAX_CLAVES_ACTIVAS} claves activas: revoca alguna antes de crear otra.` }, { status: 409 });
+    return NextResponse.json({ error: `Tenés ${MAX_CLAVES_ACTIVAS} claves activas: revoca alguna antes de crear otra.` }, { status: 409 });
   }
 
   const nueva = generarClaveApi();

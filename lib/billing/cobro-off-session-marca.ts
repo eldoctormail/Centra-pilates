@@ -169,11 +169,11 @@ export const MENSAJE_COBRO_EN_MARCHA: Record<CobroEnMarchaPor, string> = {
 
 /** Para quien cobra en el mostrador (datáfono, Bizum). */
 export const MENSAJE_RECIBO_COBRANDOSE_CON_METODO_GUARDADO =
-  'Este recibo se está cobrando ahora mismo con su tarjeta o domiciliación guardada: no lo cobres aquí. Vuelve a mirarlo en unos minutos.';
+  'Este recibo se está cobrando ahora mismo con su tarjeta o domiciliación guardada: no lo cobres acá. Volvé a mirarlo en unos minutos.';
 
 /** Para la clienta que abre el enlace de pago. */
 export const MENSAJE_PAGO_ONLINE_COBRANDOSE_CON_METODO_GUARDADO =
-  'Este recibo se está cobrando ahora mismo con tu tarjeta o domiciliación guardada. Vuelve a mirarlo en unos minutos.';
+  'Este recibo se está cobrando ahora mismo con tu tarjeta o domiciliación guardada. Volvé a mirarlo en unos minutos.';
 
 /** Para la clienta que vuelve a abrir el pago de un recibo que ya pagó online y aún no consta cobrado. */
 export const MENSAJE_RECIBO_YA_PAGADO_ONLINE =
@@ -181,10 +181,10 @@ export const MENSAJE_RECIBO_YA_PAGADO_ONLINE =
 
 /** `idempotency_error` en el cargo: no se ha cobrado y el recibo queda reservado hasta que el conciliador lo mire. */
 export const MENSAJE_CLAVE_CON_OTROS_DATOS =
-  'Stripe no ha aceptado este cobro porque hace poco hubo otro intento del mismo recibo con otros datos: no se ha cobrado. Si vuelve a pasar, cóbralo de otra forma y avísanos.';
+  'Stripe no ha aceptado este cobro porque hace poco hubo otro intento del mismo recibo con otros datos: no se ha cobrado. Si vuelve a pasar, cobralo de otra forma y avisanos.';
 
 export const MENSAJE_RESERVA_SIN_CONFIRMAR =
-  'No se ha podido preparar el cobro: no se ha cobrado nada. Vuelve a intentarlo en un momento.';
+  'No se ha podido preparar el cobro: no se ha cobrado nada. Volvé a intentarlo en un momento.';
 
 // ── Escrituras ──────────────────────────────────────────────────────────────
 

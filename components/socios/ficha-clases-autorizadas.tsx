@@ -70,7 +70,7 @@ export function FichaClasesAutorizadas({ socioId, studioId, onToast }: {
           <ShieldCheck size={15} className="text-muted-foreground shrink-0" /> Clases con requisito
         </p>
         <p className="text-xs text-muted-foreground">
-          Estas clases solo las reserva quien tú autorices. El resto las reserva con normalidad.
+          Estas clases solo las reserva quien vos autorices. El resto las reserva con normalidad.
         </p>
       </div>
 

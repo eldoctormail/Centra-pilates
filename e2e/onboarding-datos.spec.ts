@@ -70,7 +70,7 @@ async function aPantalla(page: Page, n: 2 | 3) {
 
 test('«Clase suelta» y «doy clases» llegan al ejecutor, no se quedan por el camino', async ({ page }) => {
   const { configurar } = await montar(page);
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible({ timeout: 30_000 });
   await aPantalla(page, 2);
   await page.getByRole('radio', { name: 'Sí, yo doy clases' }).click();
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -89,7 +89,7 @@ test('«Clase suelta» y «doy clases» llegan al ejecutor, no se quedan por el 
 // NO puede significar «no guardar lo que ya contestó».
 test('«Saltar y ver mi estudio» monta lo marcado por defecto y no inventa cobro, horario ni ficha', async ({ page }) => {
   const { configurar } = await montar(page);
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible({ timeout: 30_000 });
 
   await page.getByRole('button', { name: 'Saltar y ver mi estudio' }).click();
 
@@ -111,13 +111,13 @@ test('«Saltar y ver mi estudio» monta lo marcado por defecto y no inventa cobr
 
 test('lo opcional (cobro, prioridad) solo está en la última pantalla y se deja en blanco', async ({ page }) => {
   await montar(page);
-  await expect(page.getByRole('heading', { name: 'Cuéntanos de tu estudio' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('¿Cómo cobras a tus clientes?')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Contanos de tu estudio' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('¿Cómo cobrás a tus clientes?')).toHaveCount(0);
   await aPantalla(page, 3);
-  await expect(page.getByText('¿Cómo cobras a tus clientes?')).toBeVisible();
+  await expect(page.getByText('¿Cómo cobrás a tus clientes?')).toBeVisible();
   // Esa pregunta ya no existe (21-oct-2026): sus opciones de llamada y de
   // «configuradlo por mí» prometían algo que nadie hacía.
-  await expect(page.getByText('¿Cómo prefieres que te ayudemos?')).toHaveCount(0);
+  await expect(page.getByText('¿Cómo preferís que te ayudemos?')).toHaveCount(0);
   // En blanco también vale: se llega a la pantalla final sin contestar nada.
   await page.getByRole('button', { name: 'Ver mi estudio' }).click();
   await expect(page.getByRole('heading', { name: /ya está en marcha/ })).toBeVisible();

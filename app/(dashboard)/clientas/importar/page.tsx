@@ -127,7 +127,7 @@ export default function ImportarSociasPage() {
     try {
       const p = await leerArchivoTabular(file);
       if (p.headers.length === 0 || p.rows.length === 0) {
-        setErrorCarga('El archivo no tiene filas de datos. Revisa que tenga una cabecera y al menos una fila.');
+        setErrorCarga('El archivo no tiene filas de datos. Revisá que tenga una cabecera y al menos una fila.');
         return;
       }
       const m = autoMapear(p.headers);
@@ -158,11 +158,11 @@ export default function ImportarSociasPage() {
     setErrorCarga(null);
     const p = leerPegado(texto);
     if (!p) {
-      setErrorCarga('No hay ninguna fila en lo pegado. Selecciona las celdas en tu hoja, cópialas y pégalas aquí.');
+      setErrorCarga('No hay ninguna fila en lo pegado. Seleccioná las celdas en tu hoja, copialas y pegalas acá.');
       return;
     }
     if (p.demasiadas) {
-      setErrorCarga(`Son más de ${MAX_FILAS_LEIDAS.toLocaleString(LOCALE)} filas. Pégalas en tandas de ${MAX_FILAS_PEGADAS.toLocaleString(LOCALE)} como mucho.`);
+      setErrorCarga(`Son más de ${MAX_FILAS_LEIDAS.toLocaleString(LOCALE)} filas. Pegalas en tandas de ${MAX_FILAS_PEGADAS.toLocaleString(LOCALE)} como mucho.`);
       return;
     }
     const cabecera = p.cabeceraAdivinada && p.filas.length > 1;
@@ -234,7 +234,7 @@ export default function ImportarSociasPage() {
             archivos por ti, así que lleva su misma marca: Tenti. */}
         <TentiIcono ancho={22} />
         <span className="flex-1 text-[13px] text-foreground">
-          <strong>¿Vienes de otro software?</strong> Prueba la migración automática: arrastra tus exports tal cual
+          <strong>¿Venís de otro software?</strong> Prueba la migración automática: arrastra tus exports tal cual
           (clientes, bonos, horario, reservas, citas, pagos y recuperaciones — CSV o Excel) y los reconocemos
           solos. Con acta y deshacer.
         </span>
@@ -289,7 +289,7 @@ export default function ImportarSociasPage() {
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <Upload size={22} className="text-primary" />
             </div>
-            <p className="text-[15px] font-semibold text-foreground">Arrastra tu CSV o Excel aquí</p>
+            <p className="text-[15px] font-semibold text-foreground">Arrastrá tu CSV o Excel acá</p>
             <p className="text-[13px] text-muted-foreground mt-1">o haz clic para seleccionarlo</p>
           </div>
 
@@ -303,10 +303,10 @@ export default function ImportarSociasPage() {
           {pegarEncendido && (
             <div className="bg-card border border-border rounded-2xl p-4 space-y-2.5">
               <label htmlFor={`${uid}-pegar`} className="flex items-center gap-1.5 text-[13px] font-semibold text-foreground">
-                <ClipboardPaste size={14} className="text-primary" /> Pega aquí las filas de tu hoja
+                <ClipboardPaste size={14} className="text-primary" /> Pegá acá las filas de tu hoja
               </label>
               <p id={`${uid}-pegar-ayuda`} className="text-[12px] text-muted-foreground">
-                Selecciona las celdas en Excel, Numbers o Google Sheets (con los títulos, si los tiene), cópialas y pégalas.
+                Seleccioná las celdas en Excel, Numbers o Google Sheets (con los títulos, si los tiene), copialas y pegalas.
                 Pegar no guarda nada: primero verás la vista previa.
               </p>
               <textarea
@@ -344,12 +344,12 @@ export default function ImportarSociasPage() {
 
           <div className="text-[13px] pt-1">
             <Link href="/clientas/importar/membresias" className="inline-flex items-center gap-1.5 text-primary font-medium hover:underline">
-              ¿Ya tienes tus clientes? Importa sus membresías y bonos <ArrowRight size={14} />
+              ¿Ya tenés tus clientes? Importá sus membresías y bonos <ArrowRight size={14} />
             </Link>
           </div>
           <div className="text-[13px]">
             <Link href="/clientas/importar/plazas-fijas" className="inline-flex items-center gap-1.5 text-primary font-medium hover:underline">
-              ¿Migras de Excel? Importa las clases fijas (huecos semanales) <ArrowRight size={14} />
+              ¿Migras de Excel? Importá las clases fijas (huecos semanales) <ArrowRight size={14} />
             </Link>
           </div>
         </div>
@@ -387,7 +387,7 @@ export default function ImportarSociasPage() {
           {demasiadasPegadas && (
             <div role="alert" className="flex items-start gap-2 text-[13px] rounded-xl px-4 py-3 border" style={{ backgroundColor: 'color-mix(in srgb, var(--destructive, #d33) 8%, transparent)', borderColor: 'color-mix(in srgb, var(--destructive, #d33) 30%, transparent)', color: 'var(--destructive, #8E3722)' }}>
               <AlertTriangle size={15} className="shrink-0 mt-0.5" />
-              <span>Hay {conteo.ok.toLocaleString(LOCALE)} clientes listas y se importan como mucho {MAX_FILAS_PEGADAS.toLocaleString(LOCALE)} de una vez. Pégalas en tandas de {MAX_FILAS_PEGADAS.toLocaleString(LOCALE)}.</span>
+              <span>Hay {conteo.ok.toLocaleString(LOCALE)} clientes listas y se importan como mucho {MAX_FILAS_PEGADAS.toLocaleString(LOCALE)} de una vez. Pegalas en tandas de {MAX_FILAS_PEGADAS.toLocaleString(LOCALE)}.</span>
             </div>
           )}
           {avisosPegado && avisosPegado.saludRelacionada.length > 0 && (
@@ -395,7 +395,7 @@ export default function ImportarSociasPage() {
               <AlertTriangle size={15} className="shrink-0 mt-0.5" />
               <span>
                 {avisosPegado.saludRelacionada.map(({ campo, columna }) => `«${columna}» parece de salud y está relacionada con «${CAMPOS_SOCIA.find((c) => c.campo === campo)?.etiqueta ?? campo}»`).join('; ')}.
-                {' '}Se guardaría en su ficha, a la vista de todo el equipo. Déjala «Sin asignar» abajo (o quita esos datos de tu hoja) para poder importar.
+                {' '}Se guardaría en su ficha, a la vista de todo el equipo. Dejala «Sin asignar» abajo (o quitá esos datos de tu hoja) para poder importar.
               </span>
             </div>
           )}
@@ -416,7 +416,7 @@ export default function ImportarSociasPage() {
               )}
               {avisosPegado.comillas && (
                 <AvisoPegado>
-                  Hay unas comillas sin cerrar en lo pegado: alguna celda puede haberse juntado con las siguientes. Revisa la vista previa.
+                  Hay unas comillas sin cerrar en lo pegado: alguna celda puede haberse juntado con las siguientes. Revisá la vista previa.
                 </AvisoPegado>
               )}
             </ul>
@@ -425,14 +425,14 @@ export default function ImportarSociasPage() {
           {avisoMapeoAutomatico && (
             <div className="flex items-start gap-2 text-[13px] rounded-xl px-4 py-3 border" style={{ backgroundColor: 'color-mix(in srgb, var(--destructive, #d33) 8%, transparent)', borderColor: 'color-mix(in srgb, var(--destructive, #d33) 30%, transparent)', color: 'var(--destructive, #8E3722)' }}>
               <AlertTriangle size={15} className="shrink-0 mt-0.5" />
-              <span>No hemos podido reconocer automáticamente las columnas de {pegado ? 'lo pegado' : 'este archivo'}. Revísalas abajo antes de continuar.</span>
+              <span>No hemos podido reconocer automáticamente las columnas de {pegado ? 'lo pegado' : 'este archivo'}. Revisalas abajo antes de continuar.</span>
             </div>
           )}
 
           {/* Mapeo */}
           <div className="bg-card border border-border rounded-2xl p-5">
             <h2 className="text-[13px] font-semibold text-foreground mb-1">Relaciona tus columnas</h2>
-            <p className="text-[12px] text-muted-foreground mb-4">Hemos intentado adivinarlas. Ajusta lo que haga falta.</p>
+            <p className="text-[12px] text-muted-foreground mb-4">Hemos intentado adivinarlas. Ajustá lo que haga falta.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {CAMPOS_SOCIA.map(({ campo, etiqueta, obligatorio }) => (
                 <div key={campo} className="space-y-1.5">
@@ -455,7 +455,7 @@ export default function ImportarSociasPage() {
             </div>
             {!obligatoriosMapeados && (
               <p className="text-[12px] mt-4 flex items-center gap-1.5" style={{ color: 'var(--destructive, #8E3722)' }}>
-                <AlertTriangle size={14} /> Asigna al menos <strong>Nombre</strong> y <strong>Email</strong> para continuar.
+                <AlertTriangle size={14} /> Asigná al menos <strong>Nombre</strong> y <strong>Email</strong> para continuar.
               </p>
             )}
           </div>
@@ -493,7 +493,7 @@ export default function ImportarSociasPage() {
                       <td className="px-4 py-2 text-muted-foreground">
                         {f.datos.telefono || '—'}
                         {f.avisoTelefono && (
-                          <span title="El teléfono no parece un número español válido — revísalo, no bloquea la importación">
+                          <span title="El teléfono no parece un número español válido — revisalo, no bloquea la importación">
                             <AlertTriangle size={11} className="inline-block ml-1.5 -mt-0.5" style={{ color: '#8F6215' }} />
                           </span>
                         )}

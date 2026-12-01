@@ -20,9 +20,9 @@ const NAVIDAD = { fecha: '2026-12-25', nombre: 'Navidad', clases: 2, reservas: 0
 const LISTA = { disponible: true, zona: 'la Comunidad de Madrid', hoy: '2026-11-20', festivos: [INMACULADA] };
 const ESTADO = {
   aplica: true, enMarcha: [], resuelto: [], nDecidir: 1, titulo: 'Una cosa espera tu visto bueno',
-  decidir: [{ id: 'festivosPorDecidir', n: 1, texto: 'Un feriado con clases: decide si abres o cierras', href: null }],
+  decidir: [{ id: 'festivosPorDecidir', n: 1, texto: 'Un feriado con clases: decidí si abrís o cerrás', href: null }],
 };
-const FRASE = 'El martes 8 de diciembre (Inmaculada) tienes 6 clases y 41 reservas confirmadas.';
+const FRASE = 'El martes 8 de diciembre (Inmaculada) tenés 6 clases y 41 reservas confirmadas.';
 
 type Respuesta = { status?: number; body: unknown };
 
@@ -65,7 +65,7 @@ test.describe('Inicio · feriados con clases', () => {
     await expect(tarjeta.getByText(/No incluye las fiestas locales de tu municipio\./)).toBeVisible();
     await expect(tarjeta.getByRole('link', { name: 'Ver ese día en el calendario' })).toHaveAttribute('href', '/calendario?fecha=2026-12-08');
     // La propietaria puede corregir la dirección.
-    await expect(tarjeta.getByRole('link', { name: 'corrígela' })).toBeVisible();
+    await expect(tarjeta.getByRole('link', { name: 'corregila' })).toBeVisible();
     expect(cuenta.lista).toBeGreaterThan(0);
   });
 
@@ -115,21 +115,21 @@ test.describe('Inicio · feriados con clases', () => {
     await expect(tarjeta.getByText(FRASE)).toBeVisible({ timeout: 60_000 });
     await tarjeta.getByRole('button', { name: 'Abrimos igualmente el martes 8 de diciembre' }).click();
 
-    await expect(page.getByText('Apuntado: el martes 8 de diciembre abres. No te lo volvemos a preguntar; si cambias de idea, ciérralo en Configuración › Mi estudio.')).toBeVisible();
+    await expect(page.getByText('Anotado: el martes 8 de diciembre abrís. No te lo volvemos a preguntar; si cambiás de idea, cerralo en Configuración › Mi estudio.')).toBeVisible();
     await expect(page.getByTestId('festivo-por-decidir')).toHaveCount(0);
     expect(cuenta.abrir).toEqual([{ accion: 'abrir', fecha: '2026-12-08' }]);
     expect(cuenta.cierres).toHaveLength(0);
   });
 
   test('si «Abrimos igualmente» falla, lo dice y la fila sigue', async ({ page }) => {
-    const cuenta = await abrirInicio(page, { abrir: { status: 500, body: { error: 'No se ha podido guardar. Inténtalo de nuevo.' } } });
+    const cuenta = await abrirInicio(page, { abrir: { status: 500, body: { error: 'No se ha podido guardar. Intentalo de nuevo.' } } });
     const tarjeta = page.getByTestId('festivos-por-decidir');
     await expect(tarjeta.getByText(FRASE)).toBeVisible({ timeout: 60_000 });
     await tarjeta.getByRole('button', { name: 'Abrimos igualmente el martes 8 de diciembre' }).click();
 
-    await expect(tarjeta.getByRole('alert')).toHaveText('No se ha podido guardar. Inténtalo de nuevo.');
+    await expect(tarjeta.getByRole('alert')).toHaveText('No se ha podido guardar. Intentalo de nuevo.');
     await expect(page.getByTestId('festivo-por-decidir')).toHaveCount(1);
-    await expect(page.getByText(/Apuntado/)).toHaveCount(0);
+    await expect(page.getByText(/Anotado/)).toHaveCount(0);
     expect(cuenta.abrir.length).toBeGreaterThan(0);
   });
 
@@ -138,7 +138,7 @@ test.describe('Inicio · feriados con clases', () => {
     const tarjeta = page.getByTestId('festivos-por-decidir');
     await expect(tarjeta.getByText(FRASE)).toBeVisible({ timeout: 60_000 });
     await tarjeta.getByRole('button', { name: 'Ver todos los feriados con clases' }).click();
-    await expect(tarjeta.getByText('El viernes 25 de diciembre (Navidad) tienes 2 clases, todavía sin reservas.')).toBeVisible();
+    await expect(tarjeta.getByText('El viernes 25 de diciembre (Navidad) tenés 2 clases, todavía sin reservas.')).toBeVisible();
     expect(cuenta.todos).toBeGreaterThan(0);
   });
 
@@ -169,7 +169,7 @@ test.describe('Inicio · feriados, gerencia', () => {
     await ir(page, 'dashboard');
     const tarjeta = page.getByTestId('festivos-por-decidir');
     await expect(tarjeta.getByText(FRASE)).toBeVisible({ timeout: 60_000 });
-    await expect(tarjeta.getByRole('link', { name: 'corrígela' })).toHaveCount(0);
+    await expect(tarjeta.getByRole('link', { name: 'corregila' })).toHaveCount(0);
     await expect(tarjeta.getByText(/puede corregirla la propietaria/)).toBeVisible();
     expect(festivos).toBeGreaterThan(0);
   });

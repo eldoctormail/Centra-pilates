@@ -20,7 +20,7 @@ test('iPhone en Safari SIN instalar → pide instalar, aunque el navegador diga 
   // rendirse antes de tiempo. iOS se comprueba ANTES.
   const e = estadoPush({ ...base, permiso: 'unsupported', esIOS: true, esStandalone: false });
   assert.equal(e, 'ios-sin-instalar');
-  assert.match(textoPush(e).cuerpo, /Añadir a pantalla de inicio/);
+  assert.match(textoPush(e).cuerpo, /Agregar a pantalla de inicio/);
   assert.equal(textoPush(e).accion, null);
 });
 

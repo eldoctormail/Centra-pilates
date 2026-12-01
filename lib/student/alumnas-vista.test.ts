@@ -7,8 +7,8 @@ test('asistencia con ella: solo cuentan las clases marcadas', () => {
     { estado: 'asistio' }, { estado: 'asistio' }, { estado: 'no-vino' }, { estado: 'sin-marcar' }, { estado: 'viene' },
   ]);
   assert.deepEqual(r, { vino: 2, noVino: 1, sinMarcar: 1 });
-  assert.equal(textoAsistencia(r), 'Vino a 2 de 3 clases contigo');
-  assert.equal(textoAsistencia({ vino: 1, noVino: 0, sinMarcar: 0 }), 'Vino a 1 de 1 clase contigo');
+  assert.equal(textoAsistencia(r), 'Vino a 2 de 3 clases con vos');
+  assert.equal(textoAsistencia({ vino: 1, noVino: 0, sinMarcar: 0 }), 'Vino a 1 de 1 clase con vos');
   // Sin ninguna marcada no se dice nada: «0 de 0» no informa.
   assert.equal(textoAsistencia({ vino: 0, noVino: 0, sinMarcar: 2 }), null);
 });

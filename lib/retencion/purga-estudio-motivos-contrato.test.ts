@@ -158,7 +158,7 @@ test('los enlaces de la instructora se revocan en todos sus scopes, nunca con de
 test('toda tabla que cuelga de instructores tiene un destino decidido en la purga', () => {
   assert.ok(tablasQueCuelgan.size > 0, 'no se encuentra ninguna FK a instructores en las migraciones');
   const sinDecidir = [...tablasQueCuelgan].filter(([t]) => !DESTINO[t]).map(([t, n]) => `${t} (${n})`);
-  assert.deepEqual(sinDecidir, [], 'tablas con FK a instructores sin destino en DESTINO: decide borrar, vaciar o conservar');
+  assert.deepEqual(sinDecidir, [], 'tablas con FK a instructores sin destino en DESTINO: decidí borrar, vaciar o conservar');
   const obsoletas = Object.keys(DESTINO).filter((t) => !tablasQueCuelgan.has(t));
   assert.deepEqual(obsoletas, [], 'DESTINO nombra tablas que ya no cuelgan de instructores');
 
@@ -189,7 +189,7 @@ test('el nombre y el id de quien reservó desde otra plataforma no sobreviven a 
       if (!columnasVaciadas.has(`${tabla}.${columna}`)) quedan.push(`${tabla}.${columna}`);
     }
   }
-  assert.deepEqual(quedan, [], `${ultima.nombre}: la purga deja el nombre o el id de una persona de otra plataforma; vacíalo en c_vaciar`);
+  assert.deepEqual(quedan, [], `${ultima.nombre}: la purga deja el nombre o el id de una persona de otra plataforma; vacialo en c_vaciar`);
 
   // reservas_origen_coherente exige nombre en toda externa y lo prohíbe en las de
   // Centra: un 'null' tumbaría la purga entera, y un texto a secas también (lo
@@ -205,7 +205,7 @@ test('toda tabla de plataformas externas tiene un destino decidido en la purga',
   const decidida = (tabla: string) => DESTINO_PLATAFORMA[tabla] ?? DESTINO[tabla];
   const sinDecidir = [...new Set([...tablasPlataforma.keys(), ...tablasBorradasSiExisten])].filter((t) => !decidida(t))
     .map((t) => `${t} (${tablasPlataforma.get(t) ?? 'c_borrar_si_existe'})`);
-  assert.deepEqual(sinDecidir, [], 'tablas plataforma_* con studio_id sin destino en DESTINO_PLATAFORMA: decide borrar o conservar');
+  assert.deepEqual(sinDecidir, [], 'tablas plataforma_* con studio_id sin destino en DESTINO_PLATAFORMA: decidí borrar o conservar');
 
   for (const [tabla, { destino }] of Object.entries(DESTINO_PLATAFORMA)) {
     if (destino === 'borrar') assert.ok(seBorra(tabla), `${ultima.nombre}: ${tabla} tiene destino borrar y no está en c_borrar ni en c_borrar_si_existe`);

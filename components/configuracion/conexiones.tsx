@@ -172,7 +172,7 @@ const OAUTH: Record<TipoOAuth, ConfigOAuth> = {
     proveedor: 'google',
     campo: 'googleCalendarEmail',
     ruta: '/api/integrations/google-calendar',
-    paraQue: 'Conéctalo para copiar tus clases a tu calendario',
+    paraQue: 'Conectalo para copiar tus clases a tu calendario',
     // La ruta borra el token y no toca los eventos ya creados en Google.
     alDesconectar: 'Las clases que ya copiaste se quedan en tu calendario; no se copia ninguna más.',
     avisos: {
@@ -192,7 +192,7 @@ const OAUTH: Record<TipoOAuth, ConfigOAuth> = {
     proveedor: 'zoom',
     campo: 'zoomEmail',
     ruta: '/api/integrations/zoom',
-    paraQue: 'Conéctalo para crear las reuniones de tus clases online',
+    paraQue: 'Conectalo para crear las reuniones de tus clases online',
     // Sin `zoom_email`, el cron (lib/zoom-sync.ts) ya no pasa por este estudio.
     alDesconectar: 'Centra deja de crear reuniones de Zoom para tus clases online. Las ya creadas siguen en tu cuenta de Zoom.',
     avisos: {
@@ -213,7 +213,7 @@ const OAUTH: Record<TipoOAuth, ConfigOAuth> = {
     proveedor: 'klaviyo',
     campo: 'klaviyoAccountName',
     ruta: '/api/integrations/klaviyo',
-    paraQue: 'Conéctalo para llevar tus clientes a tus listas',
+    paraQue: 'Conectalo para llevar tus clientes a tus listas',
     alDesconectar: 'Los clientes que ya enviaste se quedan en Klaviyo; no se envía ninguna más.',
     avisos: {
       klaviyo_connected: () => 'Klaviyo conectado',
@@ -271,7 +271,7 @@ export function useConexionOAuth(tipo: TipoOAuth, showToast: (m: string) => void
       const redirect = encodeURIComponent(`${appUrl}${config.ruta}/callback`);
       window.location.href = config.autorizar({ clientId, redirect, state, codeChallenge });
     } catch {
-      fallo(`No se pudo iniciar la conexión con ${config.nombre}. Revisa tu conexión.`);
+      fallo(`No se pudo iniciar la conexión con ${config.nombre}. Revisá tu conexión.`);
     }
   }
 
@@ -288,7 +288,7 @@ export function useConexionOAuth(tipo: TipoOAuth, showToast: (m: string) => void
       const upd = await updateStudio(cambios);
       return upd.ok ? null : upd.error;
     } catch {
-      return `No se ha podido desconectar ${config.nombre}. Revisa tu conexión.`;
+      return `No se ha podido desconectar ${config.nombre}. Revisá tu conexión.`;
     }
   }
 
@@ -396,18 +396,18 @@ const CON_CLAVE: Record<TipoConClave, ConfigConClave> = {
     tipo: 'KISI',
     tarjeta: 'integracion-kisi',
     nombre: 'Kisi',
-    paraQue: 'Conéctalo para abrir la puerta con cada check-in',
+    paraQue: 'Conectalo para abrir la puerta con cada check-in',
     campos: [
       { key: 'apiKey', label: 'Clave API', placeholder: 'kisi_xxxxxxxxxxxxxxxx', secreto: true },
-      { key: 'lockId', label: 'ID de la cerradura (opcional si solo tienes una)', placeholder: '12345' },
+      { key: 'lockId', label: 'ID de la cerradura (opcional si solo tenés una)', placeholder: '12345' },
     ],
     pasos: [
-      'Inicia sesión en tu panel de Kisi (kisi.io).',
-      'Arriba a la derecha, pulsa en tu email y entra en «Mi cuenta».',
+      'Iniciá sesión en tu panel de Kisi (kisi.io).',
+      'Arriba a la derecha, toca en tu email y entra en «Mi cuenta».',
       'En el menú de la izquierda, entra en «API».',
-      'Pulsa «Agregar clave API» (si ya tenías una para Centra, bórrala antes).',
-      'Ponle de nombre «Centra» y confirma con tu contraseña de Kisi.',
-      'Copia la clave, pégala aquí y pulsa «Guardar».',
+      'Tocá «Agregar clave API» (si ya tenías una para Centra, borrala antes).',
+      'Ponele de nombre «Centra» y confirmá con tu contraseña de Kisi.',
+      'Copiá la clave, pegala acá y tocá «Guardar».',
       'Si tu cuenta tiene varias cerraduras, pon también el ID de la puerta del estudio (panel de Kisi → Cerraduras).',
     ],
     probar: '/api/integrations/kisi/probar',
@@ -417,21 +417,21 @@ const CON_CLAVE: Record<TipoConClave, ConfigConClave> = {
     tipo: 'MAILCHIMP',
     tarjeta: 'integracion-mailchimp',
     nombre: 'Mailchimp',
-    paraQue: 'Conéctalo para llevar tus clientes a tu audiencia',
+    paraQue: 'Conectalo para llevar tus clientes a tu audiencia',
     campos: [
       { key: 'apiKey', label: 'Clave API', placeholder: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-us6', secreto: true },
       { key: 'audienceId', label: 'ID de audiencia', placeholder: 'a1b2c3d4e5' },
       { key: 'serverPrefix', label: 'Prefijo del servidor', placeholder: 'us6' },
     ],
     pasos: [
-      'En Mailchimp, pulsa en tu perfil (abajo a la izquierda) → Extras → Claves API.',
-      'Pulsa «Crear una clave API» y cópiala. El prefijo del servidor es lo que va tras el guion, como «us6».',
-      'Ve a Audiencia → All contacts → Settings → Audience name and defaults y copia el «Audience ID».',
-      'Pega aquí los tres datos y pulsa «Guardar».',
+      'En Mailchimp, toca en tu perfil (abajo a la izquierda) → Extras → Claves API.',
+      'Tocá «Crear una clave API» y copiala. El prefijo del servidor es lo que va tras el guion, como «us6».',
+      'Andá a Audiencia → All contacts → Settings → Audience name and defaults y copiá el «Audience ID».',
+      'Pegá acá los tres datos y tocá «Guardar».',
     ],
     probar: '/api/integrations/mailchimp/probar',
     sincronizar: '/api/integrations/mailchimp/sync',
-    alDesconectar: 'Dejas de poder enviar clientes a Mailchimp. Las que ya enviaste se quedan allí.',
+    alDesconectar: 'Dejás de poder enviar clientes a Mailchimp. Las que ya enviaste se quedan allí.',
   },
 };
 
@@ -478,7 +478,7 @@ export function DetalleConexionConClave({ c, onGuardado }: { c: ConexionConClave
     // «Guardado» solo si la fila entró (upsertIntegracion comprueba el resultado).
     const res = await upsertIntegracion(config.tipo, rellenos, form, guardadas ?? {});
     if (!res.ok) return res.error;
-    onGuardado(rellenos ? `Datos de ${config.nombre} guardados: pruébalo` : `${config.nombre} actualizado`);
+    onGuardado(rellenos ? `Datos de ${config.nombre} guardados: probalo` : `${config.nombre} actualizado`);
     return null;
   }
 
@@ -706,7 +706,7 @@ function QuitarAcceso({ app, a, onQuitado }: { app: AppConAcceso; a: AppsConAcce
 
 export function DetalleAppsConAcceso({ a, showToast }: { a: AppsConAcceso } & Pick<PropsFormularioCajon, 'showToast'>) {
   if (a.error) {
-    return <p role="alert" className="pb-6 text-sm font-medium text-destructive text-pretty">No se ha podido cargar la lista. Cierra y vuelve a intentarlo.</p>;
+    return <p role="alert" className="pb-6 text-sm font-medium text-destructive text-pretty">No se ha podido cargar la lista. Cerrá y volvé a intentarlo.</p>;
   }
   if (!a.apps) return <p role="status" className="pb-6 text-sm text-muted-foreground">Cargando…</p>;
   if (a.apps.length === 0) return <p className="pb-6 text-sm text-foreground text-pretty">Ninguna app tiene acceso a los datos de tu estudio.</p>;

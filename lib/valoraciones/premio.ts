@@ -92,7 +92,7 @@ export function validarAjustesResenas(entrada: unknown): ResultadoAjustes {
   }
   if (typeof premio !== 'object') return { ok: false, error: 'El premio no es válido.' };
   const { tipo, valor, dias } = premio as { tipo?: unknown; valor?: unknown; dias?: unknown };
-  if (tipo !== 'PORCENTAJE' && tipo !== 'IMPORTE_FIJO') return { ok: false, error: 'Elige si el premio es un porcentaje o un importe.' };
+  if (tipo !== 'PORCENTAJE' && tipo !== 'IMPORTE_FIJO') return { ok: false, error: 'Elegí si el premio es un porcentaje o un importe.' };
   const v = typeof valor === 'number' ? valor : Number.NaN;
   const lim = LIMITES_PREMIO[tipo];
   if (!Number.isFinite(v) || v < lim.min || v > lim.max) {
@@ -105,7 +105,7 @@ export function validarAjustesResenas(entrada: unknown): ResultadoAjustes {
   }
   // Céntimos como mucho: un 12,345 € no se puede cobrar ni enseñar.
   if (Math.abs(Math.round(v * 100) - v * 100) > 1e-6) {
-    return { ok: false, error: 'Usa como mucho dos decimales.' };
+    return { ok: false, error: 'Usá como mucho dos decimales.' };
   }
   const d = dias == null ? LIMITES_PREMIO.dias.porDefecto : typeof dias === 'number' ? dias : Number.NaN;
   if (!Number.isInteger(d) || d < LIMITES_PREMIO.dias.min || d > LIMITES_PREMIO.dias.max) {

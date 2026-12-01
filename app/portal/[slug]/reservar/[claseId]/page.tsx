@@ -190,7 +190,7 @@ export default function FichaClasePage() {
     return (
       <StudentShell>
         <div className="px" style={{ paddingTop: 12 }}>
-          {estado === 'offline' ? <OfflineState cuerpo="Para ver esta clase hace falta conexión. Vuelve a abrirla cuando la tengas." /> : estado === 'error' ? <ErrorState onRetry={reintentar} /> : (
+          {estado === 'offline' ? <OfflineState cuerpo="Para ver esta clase hace falta conexión. Volvé a abrirla cuando la tengas." /> : estado === 'error' ? <ErrorState onRetry={reintentar} /> : (
             <ErrorState
               titulo="No encontramos esta clase"
               cuerpo="Puede que se haya cancelado o movido de hora."
@@ -383,11 +383,11 @@ export default function FichaClasePage() {
           {/* Una duda sobre la clase: al estudio, por la bandeja de siempre (la misma de Perfil → «Escribir al estudio»). */}
           <Link href={href('/mensajes')} className="card card--tap" data-testid="escribe-al-estudio" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px' }}>
             <span aria-hidden style={{ display: 'flex', color: 'var(--accent)' }}><Icono nombre="mensaje" tamano={20} /></span>
-            <span className="t-small" style={{ flex: 1, minWidth: 0 }}>¿Dudas sobre esta clase? <b>Escribe al estudio</b></span>
+            <span className="t-small" style={{ flex: 1, minWidth: 0 }}>¿Dudas sobre esta clase? <b>Escribí al estudio</b></span>
             <span aria-hidden className="t-faint" style={{ display: 'flex' }}><Icono nombre="chevron-derecha" tamano={18} /></span>
           </Link>
 
-          {!online && <OfflineState cuerpo="Puedes ver la clase, pero reservar necesita conexión." />}
+          {!online && <OfflineState cuerpo="Podés ver la clase, pero reservar necesita conexión." />}
         </div>
       </div>
 

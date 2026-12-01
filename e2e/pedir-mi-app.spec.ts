@@ -154,19 +154,19 @@ test.describe('Pedir mi app', () => {
     expect(antes).toBeGreaterThan(0);
     respuesta = 'red';
     await page.getByRole('button', { name: 'Volver a intentarlo' }).click();
-    await expect(page.getByTestId('mi-app-fallo')).toContainText('revisa tu conexión', { timeout: 30_000 });
+    await expect(page.getByTestId('mi-app-fallo')).toContainText('revisá tu conexión', { timeout: 30_000 });
     expect(n.lecturas).toBeGreaterThan(antes);
   });
 
   test('ha cambiado de sede en otra pestaña (409): dice que recargue', async ({ page }) => {
-    const n = await preparar(page, { encendido: true, get: () => ({ status: 409, cuerpo: { error: 'Has cambiado de sede en otra pestaña: recarga la página.' } }) });
+    const n = await preparar(page, { encendido: true, get: () => ({ status: 409, cuerpo: { error: 'Cambiaste de sede en otra pestaña: recargá la página.' } }) });
     await abrir(page);
-    await expect(page.getByTestId('mi-app-fallo')).toContainText('recarga la página', { timeout: 30_000 });
+    await expect(page.getByTestId('mi-app-fallo')).toContainText('recargá la página', { timeout: 30_000 });
     expect(n.lecturas).toBeGreaterThan(0);
   });
 
   test('pedirla falla (500 o sin red): lo dice y NO finge que está pedida', async ({ page }) => {
-    let respuesta: 'red' | { status: number; cuerpo: unknown } = { status: 500, cuerpo: { error: 'Error interno. Inténtalo de nuevo.' } };
+    let respuesta: 'red' | { status: number; cuerpo: unknown } = { status: 500, cuerpo: { error: 'Error interno. Intentalo de nuevo.' } };
     const n = await preparar(page, { encendido: true, post: () => respuesta });
     await abrir(page);
     await expect(page.getByTestId('nombre-app-pedir')).toBeVisible({ timeout: 30_000 });
@@ -175,7 +175,7 @@ test.describe('Pedir mi app', () => {
     expect(n.peticiones).toHaveLength(1);
     respuesta = 'red';
     await page.getByTestId('pedir-app').click();
-    await expect(page.getByRole('alert').filter({ hasText: 'revisa tu conexión' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('alert').filter({ hasText: 'revisá tu conexión' })).toBeVisible({ timeout: 30_000 });
     expect(n.peticiones).toHaveLength(2);
     await expect(page.getByTestId('mi-app-estado')).toHaveCount(0);
   });
@@ -230,7 +230,7 @@ test.describe('Pedir mi app', () => {
   });
 });
 
-test.describe('Pedir mi app · panel nuevo y móvil', () => {
+test.describe('Pedir mi app · panel nuevo y celular', () => {
   test.describe.configure({ timeout: 180_000 });
 
   test('panel nuevo: la sección sale solo en el paso «Tu app», no en los demás', async ({ page }) => {

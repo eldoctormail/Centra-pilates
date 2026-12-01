@@ -61,7 +61,7 @@ async function montar(page: Page, payload: unknown, opts: { canje?: number; reto
   await page.route('**/api/public/canje', (r) => {
     peticiones.push({ url: '/canje', body: r.request().postDataJSON() as Record<string, unknown> });
     const s = opts.canje ?? 200;
-    return r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(s === 200 ? { ok: true } : { error: 'No tienes créditos suficientes' }) });
+    return r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(s === 200 ? { ok: true } : { error: 'No tenés créditos suficientes' }) });
   });
   await page.route('**/api/public/retos', (r) => {
     peticiones.push({ url: '/retos', body: r.request().postDataJSON() as Record<string, unknown> });
@@ -94,7 +94,7 @@ test.describe('Student PWA · gamificación', () => {
     await expect(retos.getByText('7 de 12 · 50 créditos')).toBeVisible();
   });
 
-  test('apuntarse a un reto manda la acción al servidor', async ({ page }) => {
+  test('anotarse a un reto manda la acción al servidor', async ({ page }) => {
     const p = await montar(page, conGamificacion());
     await page.goto(`${base}/logros`);
     const boton = page.getByTestId('retos').getByRole('button', { name: /ya no participo/i });
@@ -119,15 +119,15 @@ test.describe('Student PWA · gamificación', () => {
     return f;
   }
 
-  test('«Me apunto» manda el id del reto y avisa de que ya está apuntada', async ({ page }) => {
+  test('«Me apunto» manda el id del reto y avisa de que ya está anotada', async ({ page }) => {
     const p = await montar(page, conRetosDeLosDosTipos());
     await page.goto(`${base}/logros`);
     const tarjeta = page.getByTestId('retos').locator('div.card').filter({ hasText: 'Reto con inscripción' });
-    await expect(tarjeta.getByText(/apúntate para que cuente/i)).toBeVisible({ timeout: 30_000 });
+    await expect(tarjeta.getByText(/anotate para que cuente/i)).toBeVisible({ timeout: 30_000 });
     await tarjeta.getByRole('button', { name: /me apunto/i }).click();
     await expect.poll(() => p.length).toBe(1);
     expect(p[0].body).toEqual({ studioId: STUDIO_ID, challengeId: 'r-insc', accion: 'marcar' });
-    await expect(page.getByText('¡Apuntada al reto!')).toBeVisible();
+    await expect(page.getByText('¡Anotada al reto!')).toBeVisible();
   });
 
   test('un reto del estudio no tiene botón: participa automáticamente y no se manda nada', async ({ page }) => {
@@ -140,7 +140,7 @@ test.describe('Student PWA · gamificación', () => {
   });
 
   for (const estado of [400, 500]) {
-    test(`si el servidor dice ${estado} al apuntarse, se avisa y el botón sigue siendo «Me apunto»`, async ({ page }) => {
+    test(`si el servidor dice ${estado} al anotarse, se avisa y el botón sigue siendo «Me apunto»`, async ({ page }) => {
       const p = await montar(page, conRetosDeLosDosTipos(), { reto: estado });
       await page.goto(`${base}/logros`);
       const tarjeta = page.getByTestId('retos').locator('div.card').filter({ hasText: 'Reto con inscripción' });
@@ -149,11 +149,11 @@ test.describe('Student PWA · gamificación', () => {
       // Sin contador un test de fallo pasa también si nunca se intentó escribir.
       expect(p.length).toBeGreaterThan(0);
       await expect(tarjeta.getByRole('button', { name: /me apunto/i })).toBeVisible();
-      await expect(page.getByText('¡Apuntada al reto!')).toHaveCount(0);
+      await expect(page.getByText('¡Anotada al reto!')).toHaveCount(0);
     });
   }
 
-  test('sin red, apuntarse avisa y no da por hecho el apunte', async ({ page }) => {
+  test('sin red, anotarse avisa y no da por hecho el apunte', async ({ page }) => {
     await montar(page, conRetosDeLosDosTipos());
     let intentos = 0;
     await page.route('**/api/public/retos', (r) => { intentos++; return r.abort('failed'); });
@@ -162,17 +162,17 @@ test.describe('Student PWA · gamificación', () => {
     await tarjeta.getByRole('button', { name: /me apunto/i }).click({ timeout: 30_000 });
     await expect(page.getByText(/no hemos podido guardar el cambio/i)).toBeVisible();
     expect(intentos).toBeGreaterThan(0);
-    await expect(page.getByText('¡Apuntada al reto!')).toHaveCount(0);
+    await expect(page.getByText('¡Anotada al reto!')).toHaveCount(0);
   });
 
   test('un reto que empieza hoy se ve hoy aunque el panel lo guardara como medianoche UTC', async ({ page }) => {
     const f = conRetosDeLosDosTipos();
     f.challengeDefinitions = [
-      { id: 'r-hoy', studioId: STUDIO_ID, nombre: 'Empieza hoy', descripcion: null, icono: '🚀', metric: 'CLASES', objetivo: 3, fechaInicio: `${HOY}T00:00:00.000Z`, fechaFin: '2026-08-20T21:59:59.000Z', creditosRecompensa: 0, alcance: 'INSCRIPCION' },
+      { id: 'r-hoy', studioId: STUDIO_ID, nombre: 'Empezá hoy', descripcion: null, icono: '🚀', metric: 'CLASES', objetivo: 3, fechaInicio: `${HOY}T00:00:00.000Z`, fechaFin: '2026-08-20T21:59:59.000Z', creditosRecompensa: 0, alcance: 'INSCRIPCION' },
     ];
     await montar(page, f);
     await page.goto(`${base}/logros`);
-    await expect(page.getByTestId('retos').getByText('Empieza hoy')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId('retos').getByText('Empezá hoy')).toBeVisible({ timeout: 30_000 });
   });
 
   test('canjear: solo lo que puede pagar, y el servidor tiene la última palabra', async ({ page }) => {
@@ -190,7 +190,7 @@ test.describe('Student PWA · gamificación', () => {
     expect(p[0].body).toEqual({ studioId: STUDIO_ID, catalogItemId: 'p1', idempotencyKey: expect.any(String) });
     // Una clase gratis ya está en su cuenta: mandarla a esperar un aviso del
     // estudio sería falso y retrasaría que la use.
-    await expect(page.getByText(/resérvala cuando quieras/i)).toBeVisible();
+    await expect(page.getByText(/reservala cuando quieras/i)).toBeVisible();
     await expect(page.getByText(/el estudio te avisará/i)).toHaveCount(0);
   });
 
@@ -238,7 +238,7 @@ test.describe('Student PWA · gamificación', () => {
     await page.goto(`${base}/logros`);
     const rec = page.getByTestId('recompensas');
     await expect(rec).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('Canjea tus créditos')).toBeVisible();
+    await expect(page.getByText('Canjeá tus créditos')).toBeVisible();
     await expect(rec.getByText('100 créditos')).toBeVisible();
   });
 
@@ -251,7 +251,7 @@ test.describe('Student PWA · gamificación', () => {
     await page.goto(`${base}/logros`);
     const rec = page.getByTestId('recompensas');
     await expect(rec).toBeVisible({ timeout: 30_000 });
-    await expect(rec.getByText(/reserva con ella cuando quieras/i)).toBeVisible();
+    await expect(rec.getByText(/reservá con ella cuando quieras/i)).toBeVisible();
     await expect(rec.getByText(/te la entregan en el estudio/i)).toBeVisible();
   });
 
@@ -259,7 +259,7 @@ test.describe('Student PWA · gamificación', () => {
     await montar(page, conGamificacion(), { canje: 400 });
     await page.goto(`${base}/logros`);
     await page.getByTestId('recompensas').getByRole('button', { name: /canjear/i }).first().click({ timeout: 30_000 });
-    await expect(page.getByText(/no tienes créditos suficientes/i)).toBeVisible();
+    await expect(page.getByText(/no tenés créditos suficientes/i)).toBeVisible();
   });
 
   test('un estudio que no usa gamificación no ve un tablero a cero', async ({ page }) => {
@@ -276,7 +276,7 @@ test.describe('Student PWA · gamificación', () => {
 
   // Desde la maqueta de oct-2026 (copia exacta, fundador 19-oct) Inicio enseña el RETO en el que está apuntada, no el
   // nivel ni los créditos: esos viven en Logros y recompensas.
-  test('Inicio enseña el reto en el que está apuntada, con su insignia, y lleva a Logros', async ({ page }) => {
+  test('Inicio enseña el reto en el que está anotada, con su insignia, y lleva a Logros', async ({ page }) => {
     await montar(page, conGamificacion());
     await page.goto(base);
     const reto = page.getByTestId('reto-de-ahora');
@@ -297,7 +297,7 @@ test.describe('Student PWA · gamificación', () => {
   // se ha llevado) y que tampoco haga desaparecer lo que sí tiene sentido
   // enseñar. El cerrojo real es `reservar_recompensa` en la base de datos;
   // esto comprueba que la app no promete por su cuenta.
-  test('la vencida no se ofrece; la futura se ve con su fecha y no se puede pulsar', async ({ page }) => {
+  test('la vencida no se ofrece; la futura se ve con su fecha y no se puede tocar', async ({ page }) => {
     const f = conGamificacion();
     f.rewardCatalog = [
       { id: 'p1', studioId: STUDIO_ID, nombre: 'Siempre disponible', descripcion: null, costeCreditos: 10, icono: '✅', activo: true, stock: null, efecto: 'MANUAL' },
@@ -333,7 +333,7 @@ test.describe('Student PWA · gamificación', () => {
     const tarjeta = page.getByTestId('recompensas').locator('div.card').filter({ hasText: 'Una por cabeza' });
     await expect(tarjeta).toBeVisible({ timeout: 30_000 });
     // Desaparecer daría a entender que el estudio la ha retirado, y no es eso.
-    await expect(tarjeta.getByText(/ya la has canjeado/i)).toBeVisible();
+    await expect(tarjeta.getByText(/ya la canjeaste/i)).toBeVisible();
     await expect(tarjeta.getByRole('button', { name: 'Canjeada' })).toBeDisabled();
     // Y NO se le dice lo que le falta: tiene saldo de sobra, el problema es otro.
     await expect(tarjeta.getByText(/te faltan/i)).toHaveCount(0);

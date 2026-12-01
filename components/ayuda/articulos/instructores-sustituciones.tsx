@@ -11,7 +11,7 @@ export default function Contenido() {
     <>
       <AyudaAntesDeEmpezar>
         Una instructora puede avisar de que no puede dar su clase desde la app del estudio — no tiene que buscar
-        sustituta ella misma ni escribirte para que lo hagas tú.
+        sustituta ella misma ni escribirte para que lo hagas vos.
       </AyudaAntesDeEmpezar>
 
       <p>
@@ -22,27 +22,27 @@ export default function Contenido() {
       </p>
 
       <p>
-        También puedes buscarla tú desde el <strong>Calendario</strong>: en la ficha de una clase sin cubrir,{' '}
-        <strong>«Buscar sustituta»</strong> pone en marcha lo mismo (y antes de pulsar te dice a quién avisaría y en
-        qué orden). Si ya sabes quién la da, <strong>«¿Ya sabes quién la da?»</strong> se la asigna directamente:
-        queda registrada como sustitución, a ella le llega el aviso en la app del estudio y, si quieres, a los
-        clientes apuntados también. En una clase que sí tiene instructora, lo mismo está en su «⋯» →{' '}
+        También podés buscarla vos desde el <strong>Calendario</strong>: en la ficha de una clase sin cubrir,{' '}
+        <strong>«Buscar sustituta»</strong> pone en marcha lo mismo (y antes de tocar te dice a quién avisaría y en
+        qué orden). Si ya sabés quién la da, <strong>«¿Ya sabés quién la da?»</strong> se la asigna directamente:
+        queda registrada como sustitución, a ella le llega el aviso en la app del estudio y, si querés, a los
+        clientes anotados también. En una clase que sí tiene instructora, lo mismo está en su «⋯» →{' '}
         «Buscar sustituta».
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Niveles de autonomía</h2>
       <p>
-        Tú decides cuánta autonomía tiene este proceso, en Sustituciones: Manual, Asistido (el que viene puesto, en
+        Vos decidís cuánta autonomía tiene este proceso, en Sustituciones: Manual, Asistido (el que viene puesto, en
         el que cada sustitución espera tu visto bueno), Autónomo, en el que se resuelve sola de principio a fin, y
         Vacaciones. Autónomo y Vacaciones van incluidos {DESDE_PLAN}.
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Qué le llega al cliente</h2>
       <p>
-        Si se cubre la clase, a ti te llega «Clase cubierta» y los clientes con reserva reciben un aviso del cambio
+        Si se cubre la clase, a vos te llega «Clase cubierta» y los clientes con reserva reciben un aviso del cambio
         por email y en su app — la clase sigue en pie, no se cancela. Ese aviso viene encendido y se cambia en
         Configuración &gt; Cómo reservan mis clientes, donde también ves qué pasa con todo lo demás. Si no queda
-        nadie de tu equipo, puedes volver a buscar, reprogramar o cancelar.
+        nadie de tu equipo, podés volver a buscar, reprogramar o cancelar.
       </p>
 
       <AyudaResultado>

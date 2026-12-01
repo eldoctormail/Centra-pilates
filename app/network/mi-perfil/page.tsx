@@ -326,7 +326,7 @@ export default function MiPerfilNetworkPage() {
               <textarea
                 className={cn(campoCls, 'min-h-28 resize-y')} style={campoInputStyle()}
                 value={form.descripcion} onChange={e => setForm(f => f && { ...f, descripcion: e.target.value })}
-                placeholder="Cuéntale a un estudio quién eres y cómo trabajas."
+                placeholder="Contale a un estudio quién sos y cómo trabajás."
               />
             </div>
           </div>
@@ -386,8 +386,8 @@ export default function MiPerfilNetworkPage() {
           {/* Dónde trabajas */}
           <div className="rounded-2xl p-6 space-y-4" style={{ background: '#fff', border: `1px solid ${NW_BORDE}` }}>
             <div>
-              <TituloSeccion>Dónde trabajas</TituloSeccion>
-              <p className="text-[12.5px] mb-3" style={{ color: NW_MUTED }}>Qué tipo de trabajo aceptas.</p>
+              <TituloSeccion>Dónde trabajás</TituloSeccion>
+              <p className="text-[12.5px] mb-3" style={{ color: NW_MUTED }}>Qué tipo de trabajo aceptás.</p>
               <SelectorChips
                 v2
                 opciones={TIPOS_TRABAJO_NETWORK.map(v => ({ valor: v, etiqueta: TIPO_TRABAJO_LABEL[v] }))}
@@ -400,7 +400,7 @@ export default function MiPerfilNetworkPage() {
                 <div>
                   <p className="text-[13.5px] font-bold" style={{ color: NW_TINTA }}>Actualmente en Centra</p>
                   <p className="text-[12px] mt-0.5" style={{ color: NW_MUTED }}>
-                    Muestra en tu perfil público las sedes donde trabajas hoy. Apagado por defecto.
+                    Muestra en tu perfil público las sedes donde trabajás hoy. Apagado por defecto.
                   </p>
                 </div>
                 <button
@@ -420,7 +420,7 @@ export default function MiPerfilNetworkPage() {
                   {cargandoSedes ? (
                     <Loader2 size={14} className="animate-spin" style={{ color: NW_MUTED }} />
                   ) : sedesActuales.length === 0 ? (
-                    <p className="text-[12px]" style={{ color: NW_MUTED }}>Hoy no trabajas en ninguna sede de Centra.</p>
+                    <p className="text-[12px]" style={{ color: NW_MUTED }}>Hoy no trabajás en ninguna sede de Centra.</p>
                   ) : (
                     <ul className="space-y-1">
                       {sedesActuales.map(s => (
@@ -464,7 +464,7 @@ export default function MiPerfilNetworkPage() {
             <div>
               <TituloSeccion>Contacto privado</TituloSeccion>
               <p className="text-[12px] -mt-2 mb-3" style={{ color: NW_MUTED }}>
-                Nunca se muestra en tu perfil público. Solo se revela a un estudio si aceptas su solicitud de contacto.
+                Nunca se muestra en tu perfil público. Solo se revela a un estudio si aceptás su solicitud de contacto.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -529,7 +529,7 @@ export default function MiPerfilNetworkPage() {
             <p className="text-[13px]" style={{ color: NW_MUTED }}>
               Se borran para siempre tu perfil, tus documentos de identidad y certificados, tus fotos, tu experiencia,
               referencias, reseñas, candidaturas y las conversaciones con estudios. Tu cuenta de Centra no se borra:
-              si trabajas o reservas en un estudio, eso sigue igual.
+              si trabajás o reservas en un estudio, eso sigue igual.
             </p>
             {errorBorrado && <p role="alert" className="text-[12.5px] mt-2" style={{ color: '#A04A3C' }}>{errorBorrado}</p>}
             {!confirmandoBorrado ? (

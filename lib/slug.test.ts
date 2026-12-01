@@ -25,11 +25,11 @@ test('una dirección normal vale', () => {
 test('el motivo dice qué arreglar, no solo que está mal', () => {
   // Un "dirección no válida" no le dice a nadie qué cambiar.
   assert.match(motivoSlugInvalido('ab') ?? '', /al menos 3/);
-  assert.match(motivoSlugInvalido('') ?? '', /Escribe/);
+  assert.match(motivoSlugInvalido('') ?? '', /Escribí/);
   assert.match(motivoSlugInvalido('a'.repeat(SLUG_MAX + 1)) ?? '', /no puede pasar/);
 });
 
-test('no se pueden coger palabras de la propia aplicación', () => {
+test('no se pueden tomar palabras de la propia aplicación', () => {
   // Si un estudio cogiera «portal», su página chocaría con la del producto y
   // ganaría la del producto: tendría un portal que no lleva a ningún sitio.
   for (const r of ['api', 'portal', 'reservar', 'configuracion', 'interno']) {
@@ -47,7 +47,7 @@ test('lo ya normalizado pasa la validación: las dos reglas encajan', () => {
 
 test('lo que se normaliza a nada se explica, no se acepta en silencio', () => {
   assert.equal(normalizarSlug('¿¿¿!!!'), '');
-  assert.match(motivoSlugInvalido(normalizarSlug('¿¿¿!!!')) ?? '', /Escribe/);
+  assert.match(motivoSlugInvalido(normalizarSlug('¿¿¿!!!')) ?? '', /Escribí/);
 });
 
 test('slugify: la base con la que nace un estudio, y «estudio» si del nombre no queda nada', () => {

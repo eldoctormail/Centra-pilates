@@ -67,12 +67,12 @@ export function BorrarDatosEstudio({ className }: { className?: string }) {
         <>
           <p className="text-[12px] text-muted-foreground">
             Tu suscripción terminó el {fecha(estado.contratoTerminadoEn)}. Guardaremos los datos hasta el {fecha(estado.borradoPrevistoEn)} para
-            que puedas descargarlos. Si no vas a volver, puedes pedir que los borremos ya: las fichas de tus clientes y tu equipo, la salud,
-            las notas, los mensajes y las copias de seguridad. Descárgalos antes: después no se pueden recuperar. Las facturas y lo que la ley
+            que puedas descargarlos. Si no vas a volver, podés pedir que los borremos ya: las fichas de tus clientes y tu equipo, la salud,
+            las notas, los mensajes y las copias de seguridad. Descargalos antes: después no se pueden recuperar. Las facturas y lo que la ley
             obliga a guardar se conservan durante su plazo.
           </p>
           <label htmlFor="confirmar-borrado" className="block text-[12px] font-semibold text-foreground">
-            Escribe «{estado.nombre}» para confirmar
+            Escribí «{estado.nombre}» para confirmar
           </label>
           <div className="flex flex-col sm:flex-row gap-2">
             <input

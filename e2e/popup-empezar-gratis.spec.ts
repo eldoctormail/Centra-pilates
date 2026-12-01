@@ -17,7 +17,7 @@ import { test, expect, type Page } from '@playwright/test';
 const CLAVE = 'tentare:popup-empezar';
 const CLAVE_SESION = 'tentare:popup-empezar-sesion';
 
-const popup = (page: Page) => page.getByRole('dialog', { name: /Empieza gratis/i });
+const popup = (page: Page) => page.getByRole('dialog', { name: /Empezá gratis/i });
 
 /**
  * Deja atrás la sección de precio (baja hasta la de preguntas), que es lo que
@@ -96,7 +96,7 @@ test.describe('El popup invita, no persigue', () => {
     await expect(popup(page)).toHaveCount(0);
   });
 
-  test('quien ya pulsó el botón del popup no vuelve a verlo nunca', async ({ page }) => {
+  test('quien ya tocó el botón del popup no vuelve a verlo nunca', async ({ page }) => {
     await page.addInitScript(([k, ks]) => {
       localStorage.setItem(k, JSON.stringify({ vistas: 1, ultimaVista: 1, cerradoEn: null, convertido: true }));
       sessionStorage.removeItem(ks);
@@ -126,7 +126,7 @@ test.describe('El popup invita, no persigue', () => {
   });
 });
 
-test.describe('En el móvil', () => {
+test.describe('En el celular', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
   test('cabe en pantalla y se puede cerrar con el dedo', async ({ page }) => {

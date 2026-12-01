@@ -20,7 +20,7 @@ const SESION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 export async function GET(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeComprarPacks(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeComprarPacks(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
   const limitado = await enforceRateLimit(req, 'asistente-packs-estado', { max: 30, windowSeconds: 60 }, sesion.userId);
   if (limitado) return limitado;
   const id = req.nextUrl.searchParams.get('session_id') ?? '';

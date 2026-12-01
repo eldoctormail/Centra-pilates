@@ -681,7 +681,7 @@ export function validarFilasMembresia(
       return {
         ...base,
         estado: 'error' as const,
-        motivo: `No entiendo el saldo «${sesionesRaw}». Déjalo en un número (4) o vacío para dar el bono completo.`,
+        motivo: `No entiendo el saldo «${sesionesRaw}». Dejalo en un número (4) o vacío para dar el bono completo.`,
       };
     }
     return { ...base, estado: 'ok' as const };

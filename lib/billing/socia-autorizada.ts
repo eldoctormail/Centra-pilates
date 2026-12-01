@@ -49,7 +49,7 @@ export async function autorizarSobreSocia(
   // del body, y tiene que coincidir con el que pide.
   const usuario = await verificarUsuarioSupabase(req);
   if (!usuario) {
-    return { ok: false, status: 401, error: 'Inicia sesión para continuar.' };
+    return { ok: false, status: 401, error: 'Iniciá sesión para continuar.' };
   }
   const suyo = await socioAutenticado(usuario.userId, studioId);
   if (!suyo || suyo !== socioIdPedido) {

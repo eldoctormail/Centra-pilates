@@ -39,8 +39,8 @@ const INCLUYE: Record<Plan, { intro: string | null; items: string[] }> = {
     intro: null,
     items: [...resumenCorto('BASE', null), 'Sustituciones con tu visto bueno'],
   },
-  ESTUDIO: { intro: `Todo lo de ${PLAN_INFO.BASE.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('ESTUDIO', 'BASE'), [/Centro de Control/, /Piloto/, /Riesgo/, /autónomo/, /IA/, /Pregúntale/]) },
-  CADENA: { intro: `Todo lo de ${PLAN_INFO.ESTUDIO.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('CADENA', 'ESTUDIO'), [/Varias sedes/, /suscripción/, /Menú/, /instructora/, /Pregúntale/]) },
+  ESTUDIO: { intro: `Todo lo de ${PLAN_INFO.BASE.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('ESTUDIO', 'BASE'), [/Centro de Control/, /Piloto/, /Riesgo/, /autónomo/, /IA/, /Preguntale/]) },
+  CADENA: { intro: `Todo lo de ${PLAN_INFO.ESTUDIO.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('CADENA', 'ESTUDIO'), [/Varias sedes/, /suscripción/, /Menú/, /instructora/, /Preguntale/]) },
 };
 
 
@@ -122,11 +122,11 @@ export function TarjetasPrecios({ anualDisponible }: { anualDisponible: boolean 
                   {RESUMEN[p].cta}
                 </Link>
                 <p style={{ fontSize: 12.5, lineHeight: 1.4, textAlign: 'center', color: destacado ? 'var(--w-sobre-noche-3)' : 'var(--w-texto-3)', margin: '10px 0 0' }}>
-                  Sin permanencia · Cancela cuando quieras
+                  Sin permanencia · Cancelá cuando quieras
                 </p>
                 {anual && p !== 'CADENA' && (
                   <p style={{ fontSize: 12.5, lineHeight: 1.4, textAlign: 'center', color: destacado ? 'var(--w-sobre-noche-3)' : 'var(--w-texto-3)', margin: '4px 0 0' }}>
-                    Empiezas gratis; el pago anual lo eliges al contratar.
+                    Empezás gratis; el pago anual lo elegís al contratar.
                   </p>
                 )}
                 <div style={{ height: 1, background: destacado ? 'rgba(255,255,255,.14)' : 'var(--w-linea)', margin: '20px 0 16px' }} />

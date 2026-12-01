@@ -10,7 +10,7 @@ import { Filas, Tarjeta } from './tarjeta';
 
 export function BloqueRevisar({ bloque }: { bloque: Extract<BloqueAsistente, { tipo: 'revisar' }> }) {
   const grupos = [
-    { titulo: 'Espera tu visto bueno', lineas: bloque.lineas.filter(l => l.bandeja === 'decidir') },
+    { titulo: 'Esperá tu visto bueno', lineas: bloque.lineas.filter(l => l.bandeja === 'decidir') },
     { titulo: 'Centra lo tiene en marcha', lineas: bloque.lineas.filter(l => l.bandeja === 'enMarcha') },
   ].filter(g => g.lineas.length);
   return (

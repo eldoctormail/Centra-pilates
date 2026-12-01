@@ -16,7 +16,7 @@ function json(asunto: string, cuerpo: string) {
 
 test('acepta una reescritura válida sin cifras nuevas', () => {
   const r = validarMensajePersonalizado(
-    json('¿Volvemos, Marta?', 'Hola Marta, te echo de menos en clase. Tienes un 15% en tu próxima renovación. ¿Te guardo sitio?'),
+    json('¿Volvemos, Marta?', 'Hola Marta, te echo de menos en clase. Tenés un 15% en tu próxima renovación. ¿Te guardo sitio?'),
     base, permitidos,
   );
   assert.equal(r.asunto, '¿Volvemos, Marta?');
@@ -25,7 +25,7 @@ test('acepta una reescritura válida sin cifras nuevas', () => {
 
 test('RECHAZA un descuento inventado (cifra fuera de datosUsados)', () => {
   const r = validarMensajePersonalizado(
-    json('¿Volvemos, Marta?', 'Hola Marta, te hago un 50% de descuento si vuelves esta semana.'),
+    json('¿Volvemos, Marta?', 'Hola Marta, te hago un 50% de descuento si volvés esta semana.'),
     base, permitidos,
   );
   assert.deepEqual(r, base); // cae al determinista

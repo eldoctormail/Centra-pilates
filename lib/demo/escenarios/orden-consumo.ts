@@ -85,8 +85,8 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
       porQue: [regla.cobertura],
     },
     {
-      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(null), titular: 'Reserva una clase', detalle: `Al reservar, Centra elige de qué bono sale la sesión. Ahora la ficha suma ${saldoTotal} sesiones.` },
-      id: 'reserva', titulo: 'Reserva una clase',
+      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(null), titular: 'Reservá una clase', detalle: `Al reservar, Centra elige de qué bono sale la sesión. Ahora la ficha suma ${saldoTotal} sesiones.` },
+      id: 'reserva', titulo: 'Reservá una clase',
       proposito: 'Al reservar, Centra elige de qué bono sale la sesión.',
       bloques: [{ tipo: 'texto', texto: `Reserva ${ctx.clase} el ${etiquetaFecha(LUNES_DEMO)}.` }],
       porQue: [regla.mensual, regla.cobertura, regla.orden],

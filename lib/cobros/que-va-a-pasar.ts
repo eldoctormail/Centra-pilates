@@ -56,7 +56,7 @@ export function queVaAPasar(p: {
   const quiereFactura = emiteFacturaAutomatica(p.metodo, p.modoFacturacion, p.facturarAutomatico) || (efectivo && p.hacerFactura);
   if (!quiereFactura && !efectivo && p.facturarAutomatico === false) {
     // Ajuste apagado: la factura se hace a mano desde el recibo cobrado (⋯).
-    return { caja, factura: 'No sale factura sola (tienes apagado «Facturar automáticamente»). Si te la piden, hazla desde el recibo cobrado.', saleFactura: false, ofrecerHacerFactura: false };
+    return { caja, factura: 'No sale factura sola (tenés apagado «Facturar automáticamente»). Si te la piden, hacela desde el recibo cobrado.', saleFactura: false, ofrecerHacerFactura: false };
   }
   if (!quiereFactura) {
     return { caja, factura: 'En efectivo no sale factura sola: marca «Hacerle factura» si te la pide.', saleFactura: false, ofrecerHacerFactura: true };

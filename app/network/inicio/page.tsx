@@ -76,7 +76,7 @@ export default function InicioNetworkPage() {
   if (!perfil) {
     return (
       <div className="max-w-2xl mx-auto text-center py-16">
-        <p className="text-[13px] mb-4" style={{ color: NW_MUTED }}>Todavía no tienes un perfil en Centra Network.</p>
+        <p className="text-[13px] mb-4" style={{ color: NW_MUTED }}>Todavía no tenés un perfil en Centra Network.</p>
         <Link href="/network/crear-perfil" className="inline-block px-5 py-2.5 rounded-full text-[13.5px] font-bold text-white" style={{ background: NW_PRODUCTO }}>
           Crear perfil
         </Link>
@@ -134,7 +134,7 @@ export default function InicioNetworkPage() {
     eventos.push({
       icono: Zap,
       texto: s.estado === 'pendiente'
-        ? `${s.estudioNombre} quiere contactar contigo.`
+        ? `${s.estudioNombre} quiere contactar con vos.`
         : `Solicitud de ${s.estudioNombre} resuelta.`,
       fecha: s.creadoEn,
     });
@@ -173,7 +173,7 @@ export default function InicioNetworkPage() {
           <p className="mt-2 text-[14.5px] max-w-[46ch]" style={{ color: 'rgba(255,255,255,.72)' }}>
             {completo
               ? 'Tu perfil está completo — así te ven los estudios que buscan justo tu perfil.'
-              : 'Los estudios ya están buscando. Completa tu perfil para aparecer en sus resultados — se hace en unos minutos.'}
+              : 'Los estudios ya están buscando. Completá tu perfil para aparecer en sus resultados — se hace en unos minutos.'}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {!completo && (
@@ -246,7 +246,7 @@ export default function InicioNetworkPage() {
           <p className="text-[26px] font-extrabold" style={{ color: NW_TINTA }}>{candidaturasActivasCount}</p>
           <p className="text-[12px] mt-0.5" style={{ color: NW_MUTED }}>
             {candidaturasActivasCount === 1 ? 'candidatura activa' : 'candidaturas activas'}
-            {candidaturasActivasCount === 0 && <><br />Aplica a una oportunidad para empezar.</>}
+            {candidaturasActivasCount === 0 && <><br />Aplicá a una oportunidad para empezar.</>}
           </p>
         </Link>
       </div>
@@ -256,7 +256,7 @@ export default function InicioNetworkPage() {
         <div className="space-y-5">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <h2 className="text-[16px] font-extrabold" style={{ color: NW_TINTA }}>Oportunidades para ti</h2>
+              <h2 className="text-[16px] font-extrabold" style={{ color: NW_TINTA }}>Oportunidades para vos</h2>
               {especialidadesLabel && (
                 <p className="text-[12px] mt-0.5" style={{ color: NW_MUTED_2 }}>
                   Según tu especialidad ({especialidadesLabel}){perfil.ciudad ? ` y tu zona` : ''}
@@ -282,7 +282,7 @@ export default function InicioNetworkPage() {
                 Aún no hay vacantes que encajen con tu perfil.
               </p>
               <Link href="/network/oportunidades" className="inline-block mt-2 text-[12.5px] font-bold" style={{ color: NW_PRODUCTO }}>
-                Mira todas las oportunidades →
+                Mirá todas las oportunidades →
               </Link>
             </div>
           )}
@@ -312,7 +312,7 @@ export default function InicioNetworkPage() {
                 Las sustituciones son la puerta de entrada.
               </p>
               <p className="mt-1.5 text-[12.5px]" style={{ color: 'rgba(255,255,255,.65)' }}>
-                Actívate y los estudios te encontrarán cuando les falle alguien.
+                Activate y los estudios te encontrarán cuando les falle alguien.
               </p>
               <button
                 type="button"

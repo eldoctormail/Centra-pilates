@@ -66,14 +66,14 @@ type EnlaceScope = 'disponibilidad' | 'reportar_baja';
 const TEXTOS_ENLACE: Record<EnlaceScope, { titulo: string; explicacion: string; whatsapp: string; menu: string }> = {
   disponibilidad: {
     titulo: 'Enlace de disponibilidad',
-    explicacion: 'Lo abre en el móvil y marca cuándo puede cubrir clases en unos segundos — sin descargar nada ni crear cuenta.',
-    whatsapp: 'marca aquí tu disponibilidad para cubrir clases (30 seg, sin instalar nada):',
+    explicacion: 'Lo abre en el celular y marca cuándo puede cubrir clases en unos segundos — sin descargar nada ni crear cuenta.',
+    whatsapp: 'marca acá tu disponibilidad para cubrir clases (30 seg, sin instalar nada):',
     menu: 'Enlace de disponibilidad',
   },
   reportar_baja: {
     titulo: 'Enlace para avisar de una baja',
-    explicacion: 'Lo abre en el móvil el día que no pueda dar una clase y avisa ella misma: nosotros buscamos sustituta y te avisamos. Sin que tenga que llamarte.',
-    whatsapp: 'guárdate este enlace: si algún día no puedes dar una clase, avisas desde aquí y buscamos sustituta (sin instalar nada):',
+    explicacion: 'Lo abre en el celular el día que no pueda dar una clase y avisa ella misma: nosotros buscamos sustituta y te avisamos. Sin que tenga que llamarte.',
+    whatsapp: 'guardate este enlace: si algún día no podés dar una clase, avisás desde acá y buscamos sustituta (sin instalar nada):',
     menu: 'Enlace para avisar de una baja',
   },
 };
@@ -497,7 +497,7 @@ export default function EquipoPage() {
         : !fields.email ? `Cambios guardados — ${fields.nombre} se ha quedado sin acceso hasta que le pongas un correo`
           : fields.rol === 'INSTRUCTOR'
             ? `Cambios guardados — ${fields.nombre} tendrá que entrar con ${fields.email}: en la app del estudio o con la invitación`
-            : `Cambios guardados — ${fields.nombre} tendrá que entrar con ${fields.email}: envíale la invitación`;
+            : `Cambios guardados — ${fields.nombre} tendrá que entrar con ${fields.email}: enviale la invitación`;
       // Tarifa y horas viven en la misma fila, así que van en la MISMA llamada:
       // dos PATCH seguidos sobre `instructor_tarifas` se pisan el uno al otro
       // (el upsert manda la fila entera con lo que traiga cada uno).
@@ -740,7 +740,7 @@ export default function EquipoPage() {
           icono={Users}
           escena="conexion"
           titulo="No hemos podido cargar tu equipo"
-          descripcion="Es un problema nuestro, no que te falten instructoras. Vuelve a intentarlo."
+          descripcion="Es un problema nuestro, no que te falten instructoras. Volvé a intentarlo."
           cta={{ label: 'Reintentar', onClick: () => { setCargandoTarjetas(true); recargarTarjetas(); } }}
         />
       ) : tarjetas.length === 0 && panelNuevo ? (
@@ -749,27 +749,27 @@ export default function EquipoPage() {
           imagen="equipo"
           tono="verde"
           Icono={Users}
-          titulo="Añade a quien da clase contigo"
+          titulo="Agregá a quien da clase con vos"
           texto="Verás a cada instructora con sus clases de la semana, cómo se llenan y qué día tiene libre."
           ejemplos={[
-            { accion: 'Pídele su disponibilidad', cuando: 'con un enlace que abre en el móvil, sin crear cuenta.' },
+            { accion: 'Pedile su disponibilidad', cuando: 'con un enlace que abre en el celular, sin crear cuenta.' },
             { accion: 'Si un día no puede dar su clase,', cuando: 'avisa ella y se busca sustituta.' },
-            { accion: 'Mira quién tiene el día libre', cuando: 'cuando falte alguien.' },
+            { accion: 'Mirá quién tiene el día libre', cuando: 'cuando falte alguien.' },
           ]}
-          accion={gestiona ? { label: 'Añadir a mi primera instructora', Icono: Plus, onClick: openNuevo } : undefined}
-          secundaria={puedeGestionarEquipo(miRol) && puedeVer(miRol, '/migracion') ? { label: '¿Vienes de otro programa? Tráelas con tus clases', href: '/migracion' } : undefined}
+          accion={gestiona ? { label: 'Agregar a mi primera instructora', Icono: Plus, onClick: openNuevo } : undefined}
+          secundaria={puedeGestionarEquipo(miRol) && puedeVer(miRol, '/migracion') ? { label: '¿Venís de otro programa? Traelas con tus clases', href: '/migracion' } : undefined}
         />
       ) : tarjetas.length === 0 ? (
         <EmptyState
           icono={Users}
           titulo="Aún no hay nadie en el equipo"
-          descripcion={gestiona ? 'Añade a tus instructoras para asignarles clases y citas' : undefined}
+          descripcion={gestiona ? 'Agregá a tus instructoras para asignarles clases y citas' : undefined}
           cta={gestiona ? { label: 'Nuevo miembro', onClick: openNuevo, icono: Plus } : undefined}
         />
       ) : ordenados.length === 0 ? (
         <EmptyState
           titulo="Nadie con ese nombre"
-          descripcion="Prueba con otro filtro."
+          descripcion="Probá con otro filtro."
           cta={{ label: 'Ver todo el equipo', onClick: () => { setBusca(''); setFiltroRol('todos'); } }}
         />
       ) : (
@@ -841,7 +841,7 @@ export default function EquipoPage() {
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-muted-foreground -mt-2">Sube una foto de su cara — solo la cara, sin recortes raros: es la que verán los clientes y el resto del equipo.</p>
+            <p className="text-[11px] text-muted-foreground -mt-2">Subí una foto de su cara — solo la cara, sin recortes raros: es la que verán los clientes y el resto del equipo.</p>
             {errorFoto && <p className="text-[11px] text-destructive -mt-2">{errorFoto}</p>}
             <div>
               <span id={`${uid}-avatar`} className={labelCls}>Avatar</span>
@@ -871,7 +871,7 @@ export default function EquipoPage() {
                 rows={3}
                 maxLength={400}
                 value={form.bio}
-                placeholder="Cuéntales a tus clientes quién eres — aparece en tu web pública."
+                placeholder="Contales a tus clientes quién sos — aparece en tu web pública."
                 onChange={e => setForm(f => ({ ...f, bio: e.target.value }))}
               />
               <p className="text-[11px] text-muted-foreground mt-1">{form.bio.length}/400</p>
@@ -954,7 +954,7 @@ export default function EquipoPage() {
                 </div>
                 {horasContratoValidas ? (
                   <p className="text-[11px] text-muted-foreground mt-1">
-                    Sirve para comparar en “Ver horas” lo que tiene asignado con lo que le pagas. En blanco, no se compara nada.
+                    Sirve para comparar en “Ver horas” lo que tiene asignado con lo que le pagás. En blanco, no se compara nada.
                   </p>
                 ) : (
                   <p role="alert" className="text-[11px] text-destructive mt-1">
@@ -975,7 +975,7 @@ export default function EquipoPage() {
                 <span className="text-[13px] text-foreground">
                   Enviarle ahora el email de invitación
                   <span className="block text-[12px] text-muted-foreground mt-0.5">
-                    Le llega a {form.email.trim()} para que cree su acceso. Si lo dejas sin
+                    Le llega a {form.email.trim()} para que cree su acceso. Si lo dejás sin
                     marcar podrás enviárselo cuando quieras desde la lista de equipo.
                   </span>
                 </span>
@@ -1008,7 +1008,7 @@ export default function EquipoPage() {
           {enlace && (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">
-                Envíaselo a <strong className="text-foreground">{enlace.instructor.nombre}</strong>. {TEXTOS_ENLACE[enlace.scope].explicacion}
+                Enviáselo a <strong className="text-foreground">{enlace.instructor.nombre}</strong>. {TEXTOS_ENLACE[enlace.scope].explicacion}
               </p>
               {enlace.loading ? (
                 <p className="text-sm text-muted-foreground py-6 text-center">Generando enlace…</p>
@@ -1037,7 +1037,7 @@ export default function EquipoPage() {
                     Enviar por WhatsApp
                   </a>
                   <p className="text-[11px] text-muted-foreground">
-                    Que lo guarde en el móvil: le sirve para cualquier clase suya. Caduca en 30 días.
+                    Que lo guarde en el celular: le sirve para cualquier clase suya. Caduca en 30 días.
                   </p>
                 </>
               ) : null}
@@ -1072,7 +1072,7 @@ export default function EquipoPage() {
             <DialogTitle>Dar de baja</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            ¿Seguro que quieres dar de baja a <strong className="text-foreground">{confirmDel?.nombre}</strong>? Deja de formar parte del equipo y pierde el acceso; puedes reactivarla cuando quieras. Sus clases futuras no se cancelan ni se tocan las reservas: quedarán marcadas «Instructor/a no disponible» y en tu bandeja de Inicio decidirás si las pasas a otra instructora, las mantienes sin instructora o las cancelas.
+            ¿Seguro que querés dar de baja a <strong className="text-foreground">{confirmDel?.nombre}</strong>? Deja de formar parte del equipo y pierde el acceso; podés reactivarla cuando quieras. Sus clases futuras no se cancelan ni se tocan las reservas: quedarán marcadas «Instructor/a no disponible» y en tu bandeja de Inicio decidirás si las pasás a otra instructora, las mantenés sin instructora o las cancelás.
           </p>
           {(() => {
             const dep = confirmDel ? dependencySnapshots.find(s => s.instructorId === confirmDel.id) : undefined;
@@ -1432,8 +1432,8 @@ function ActividadTab({ actividadReciente, panelNuevo = false, cargado = true }:
         imagen="equipo"
         tono="verde"
         Icono={History}
-        titulo="Aquí verás quién ha hecho qué"
-        texto="Cada cambio que hace tu equipo en el panel queda apuntado con quién lo hizo y cuándo."
+        titulo="Acá verás quién ha hecho qué"
+        texto="Cada cambio que hace tu equipo en el panel queda anotado con quién lo hizo y cuándo."
         ejemplos={[
           { accion: 'Alta o baja de alguien del equipo', cuando: 'y quién la hizo' },
           { accion: 'Un cambio en un plan', cuando: 'o en la ficha de un cliente' },
@@ -1593,7 +1593,7 @@ function ReasignarDialog({ instructor, instructores, sesiones, tiposClase, salas
               <label htmlFor="reasig-destino" className={labelCls}>¿Quién las da a partir de ahora?</label>
               <select id="reasig-destino" className={inputCls} value={destinoId} disabled={enviando}
                 onChange={e => setDestinoId(e.target.value)}>
-                <option value="">Elige a alguien…</option>
+                <option value="">Elegí a alguien…</option>
                 {destinos.map(i => <option key={i.id} value={i.id}>{i.nombre}</option>)}
               </select>
             </div>
@@ -1614,7 +1614,7 @@ function ReasignarDialog({ instructor, instructores, sesiones, tiposClase, salas
             <p className="text-[12.5px] text-muted-foreground">
               {candidatas.length === 0
                 ? 'No tiene ninguna clase en esas fechas.'
-                : `${candidatas.length} clase${candidatas.length === 1 ? '' : 's'} en ese periodo${apuntadas > 0 ? `, con ${apuntadas} cliente(s) apuntada(s)` : ', sin nadie apuntado'}.`}
+                : `${candidatas.length} clase${candidatas.length === 1 ? '' : 's'} en ese periodo${apuntadas > 0 ? `, con ${apuntadas} cliente(s) anotada(s)` : ', sin nadie anotado'}.`}
             </p>
 
             <label className="flex items-start gap-2.5 cursor-pointer">
@@ -1911,7 +1911,7 @@ function AusenciasDialog({ instructor, onClose }: { instructor: Instructor | nul
             </label>
           </div>
           <input value={motivo} onChange={e => setMotivo(e.target.value)}
-            placeholder="Nota (opcional, solo la ves tú)" className={inputCls} />
+            placeholder="Nota (opcional, solo la ves vos)" className={inputCls} />
           {error && <p className="text-[12.5px] text-destructive">{error}</p>}
           {aviso && (
             <p className="flex items-start gap-1.5 text-[12.5px] text-warning">
@@ -2001,7 +2001,7 @@ function ValoracionesDialog({ instructor, tiposClase, onClose }: {
           <div className="py-10 text-center">
             <div className="w-12 h-12 rounded-2xl bg-[#FEF9C3] flex items-center justify-center mx-auto mb-3"><Star size={22} className="text-[#F5B301]" fill="#F5B301" /></div>
             <p className="text-[15px] font-bold text-foreground">Aún sin valoraciones</p>
-            <p className="text-[13px] text-muted-foreground mt-1">Cuando los clientes valoren sus clases, aparecerán aquí.</p>
+            <p className="text-[13px] text-muted-foreground mt-1">Cuando los clientes valoren sus clases, aparecerán acá.</p>
           </div>
         ) : (
           <div className="space-y-4">

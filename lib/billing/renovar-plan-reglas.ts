@@ -22,13 +22,13 @@ import { leTocaPagarlaAElla, type CobroDeReciboAlumna } from './cobro-recibo-alu
 
 /** El código que la app traduce (y el texto, por si no lo traduce). */
 export const CODIGO_CUOTA_EN_PAUSA = 'cuota-en-pausa';
-export const MENSAJE_CUOTA_EN_PAUSA = 'Tu cuota está en pausa. Habla con tu estudio para reanudarla.';
+export const MENSAJE_CUOTA_EN_PAUSA = 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.';
 
 export const CODIGO_PLAN_CANCELADO = 'plan-cancelado';
 export const MENSAJE_PLAN_CANCELADO = 'Tu plan está cancelado. Para volver a activarlo, habla con tu estudio.';
 
 export const CODIGO_PLAN_NO_RENOVABLE = 'plan-no-renovable';
-export const MENSAJE_PLAN_NO_RENOVABLE = 'Tu plan no se puede renovar desde aquí. Habla con tu estudio.';
+export const MENSAJE_PLAN_NO_RENOVABLE = 'Tu plan no se puede renovar desde acá. Hablá con tu estudio.';
 
 export type RenovacionPorLaAlumna = { ok: true } | { ok: false; codigo: string; error: string };
 
@@ -91,11 +91,11 @@ export function elegirSuscripcionARenovar<T extends SuscripcionRenovable>(
     const sus = admitidas.find((s) => s.id === pedida);
     if (sus) return { ok: true, sus };
     return filas.some((s) => s.id === pedida)
-      ? { ok: false, status: 409, codigo: CODIGO_PLAN_NO_ES_TUYO, error: 'Ese plan no se renueva desde aquí. Habla con tu estudio.' }
+      ? { ok: false, status: 409, codigo: CODIGO_PLAN_NO_ES_TUYO, error: 'Ese plan no se renueva desde acá. Hablá con tu estudio.' }
       : { ok: false, status: 404, error: 'No encontramos ese plan.' };
   }
   const sus = admitidas[0];
-  return sus ? { ok: true, sus } : { ok: false, status: 404, error: 'No tienes ningún plan que renovar' };
+  return sus ? { ok: true, sus } : { ok: false, status: 404, error: 'No tenés ningún plan que renovar' };
 }
 
 export const CODIGO_PLAN_YA_NO_SE_VENDE = 'plan-ya-no-se-vende';
@@ -107,13 +107,13 @@ export const CODIGO_PLAN_YA_NO_SE_VENDE = 'plan-ya-no-se-vende';
  */
 export function planSeRenueva(estadoSuscripcion: string | null | undefined, plan: { activo?: boolean | null }): RenovacionPorLaAlumna {
   if (plan.activo === false && estadoSuscripcion !== 'ACTIVA') {
-    return { ok: false, codigo: CODIGO_PLAN_YA_NO_SE_VENDE, error: 'Ese plan ya no se vende. Mira los planes de tu estudio.' };
+    return { ok: false, codigo: CODIGO_PLAN_YA_NO_SE_VENDE, error: 'Ese plan ya no se vende. Mirá los planes de tu estudio.' };
   }
   return { ok: true };
 }
 
 export const CODIGO_RENOVACION_COBRANDOSE = 'renovacion-cobrandose';
-export const MENSAJE_RENOVACION_COBRANDOSE = 'Tu renovación se está cobrando ahora mismo. Mira tus pagos en un momento: no hace falta que la pagues.';
+export const MENSAJE_RENOVACION_COBRANDOSE = 'Tu renovación se está cobrando ahora mismo. Mirá tus pagos en un momento: no hace falta que la pagues.';
 
 /**
  * Un recibo que ya hay para esa suscripción, ¿se paga ESE? Solo uno de renovación
@@ -145,10 +145,10 @@ export function renovacionQuePagaElla(cobro: CobroDeReciboAlumna | null): Renova
   }
   const error = cobro?.como === 'BANCO'
     ? (cobro.via === 'remesa'
-      ? 'Tu estudio pasará tu renovación a tu banco. No tienes que hacer nada.'
-      : 'Tu renovación la cobrará tu banco. No tienes que hacer nada.')
+      ? 'Tu estudio pasará tu renovación a tu banco. No tenés que hacer nada.'
+      : 'Tu renovación la cobrará tu banco. No tenés que hacer nada.')
     : cobro?.como === 'TARJETA'
-      ? 'Tu renovación se cobrará de tu tarjeta guardada. No tienes que hacer nada.'
-      : 'Tu renovación no se paga desde aquí. Habla con tu estudio.';
+      ? 'Tu renovación se cobrará de tu tarjeta guardada. No tenés que hacer nada.'
+      : 'Tu renovación no se paga desde acá. Hablá con tu estudio.';
   return { ok: false, codigo: CODIGO_RENOVACION_LA_COBRA_OTRO, error };
 }

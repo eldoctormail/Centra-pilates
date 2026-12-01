@@ -9,14 +9,14 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Sin Mercado Pago conectado puedes seguir marcando cobros como pagados a mano (efectivo, posnet,
+        Sin Mercado Pago conectado podés seguir marcando cobros como pagados a mano (efectivo, posnet,
         transferencia), pero tus clientes no pueden pagar desde su app ni desde tu web. La conecta la propietaria.
       </AyudaAntesDeEmpezar>
 
-      <AyudaPaso numero={1} titulo="Saca los datos de tu cuenta de Mercado Pago">
+      <AyudaPaso numero={1} titulo="Sacá los datos de tu cuenta de Mercado Pago">
         <p>
-          Entra en mercadopago.com.ar/developers con la cuenta donde quieres recibir el dinero y abre «Tus
-          integraciones». Si no tienes una aplicación, crea una de tipo «Pagos online · Checkout Pro». En
+          Entrá en mercadopago.com.ar/developers con la cuenta donde querés recibir el dinero y abrí «Tus
+          integraciones». Si no tenés una aplicación, crea una de tipo «Pagos online · Checkout Pro». En
           «Credenciales de producción», copia el Access Token (empieza con APP_USR-).
         </p>
       </AyudaPaso>
@@ -24,13 +24,13 @@ export default function Contenido() {
       <AyudaPaso numero={2} titulo="Carga el webhook">
         <p>
           En Apps e integraciones › Mercado Pago está la dirección del webhook, con un botón para copiarla. En tu
-          aplicación de Mercado Pago, en «Webhooks», pégala con el evento «Pagos», guarda y copia la clave secreta.
+          aplicación de Mercado Pago, en «Webhooks», pegala con el evento «Pagos», guardá y copiá la clave secreta.
         </p>
       </AyudaPaso>
 
-      <AyudaPaso numero={3} titulo="Guarda y comprueba">
+      <AyudaPaso numero={3} titulo="Guardá y comprobá">
         <p style={{ margin: 0 }}>
-          Pega el Access Token y la clave secreta y pulsa «Guardar y comprobar». Centra pregunta a Mercado Pago si
+          Pegá el Access Token y la clave secreta y tocá «Guardar y comprobar». Centra pregunta a Mercado Pago si
           el token vale antes de guardarlo, y lo guarda cifrado.
         </p>
       </AyudaPaso>

@@ -71,7 +71,7 @@ test.describe('Student PWA · tarjetas guardadas (P16)', () => {
       await expect(lista.locator('[data-tarjeta]')).toHaveCount(2, { timeout: 45_000 });
       await lista.locator('[data-tarjeta="pm_visa4242"]').getByRole('button', { name: 'Quitar' }).click();
       await page.getByRole('button', { name: 'Sí, quitarla' }).click();
-      await expect(page.getByText(nombre === '500' ? 'No se ha podido quitar la tarjeta. Inténtalo de nuevo.' : 'No autorizado')).toBeVisible({ timeout: 20_000 });
+      await expect(page.getByText(nombre === '500' ? 'No se ha podido quitar la tarjeta. Intentalo de nuevo.' : 'No autorizado')).toBeVisible({ timeout: 20_000 });
       expect(c.borrados.length, 'no llegó a intentarlo: el test no prueba nada').toBeGreaterThan(0);
       await expect(lista.locator('[data-tarjeta="pm_visa4242"]')).toBeVisible();
     });

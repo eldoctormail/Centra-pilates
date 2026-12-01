@@ -65,7 +65,7 @@ export function MiPerfil({
   async function guardar() {
     if (guardando) return;
     if (telefono && !telefonoValido(telefono)) {
-      setMensaje({ tipo: 'error', texto: 'Revisa el teléfono.' });
+      setMensaje({ tipo: 'error', texto: 'Revisá el teléfono.' });
       return;
     }
     setGuardando(true);

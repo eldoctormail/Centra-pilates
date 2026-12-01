@@ -8,7 +8,7 @@ const Preview = () => (
       marca: MARCA_CORREO,
       socioNombre: SOCIA,
       titulo: 'Te echamos de menos',
-      mensaje: 'Hace tres semanas que no vienes a clase.\n\nSi quieres retomar, tienes plaza el lunes a las 09:00. Escríbenos y te la guardamos.',
+      mensaje: 'Hace tres semanas que no venís a clase.\n\nSi querés retomar, tenés plaza el lunes a las 09:00. Escribinos y te la guardamos.',
     }),
   }} />
 );

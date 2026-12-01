@@ -36,7 +36,7 @@ class Cambio extends Error {}
 class CambioParcial extends Cambio {}
 
 const TOMA_MUERTA_MS = 120_000;
-const TEXTO_ERROR = 'No he podido crearla ahora y no se ha creado nada. Puedes volver a intentarlo.';
+const TEXTO_ERROR = 'No he podido crearla ahora y no se ha creado nada. Podés volver a intentarlo.';
 
 interface Fila { id: string; tipo: TipoAccion; estado: string; payload: unknown; resultado: unknown; caduca_en: string; reclamada_en: string | null }
 
@@ -67,7 +67,7 @@ async function bloqueosDe(admin: Admin, sesion: SesionConfirmar, instructorId: s
 }
 
 function noHaPasado(inicio: string, ahora: Date) {
-  if (Date.parse(inicio) <= ahora.getTime()) throw new Cambio('Esa hora ya ha pasado: pídele a Centra otra.');
+  if (Date.parse(inicio) <= ahora.getTime()) throw new Cambio('Esa hora ya ha pasado: pedile a Centra otra.');
 }
 
 async function instructoraActiva(admin: Admin, sesion: SesionConfirmar, id: string) {
@@ -117,7 +117,7 @@ async function crearClases(admin: Admin, sesion: SesionConfirmar, id: string, p:
     } catch (e) {
       // Las que ya se crearon se quedan (reintentar las salta por su id). Se dice cuántas y qué falló.
       if (e instanceof Cambio && i > 0) {
-        throw new CambioParcial(`${e.message} Se han creado ${i} de ${p.clases.length}: pulsa Confirmar otra vez para crear las que faltan, o pídele otro cambio.`);
+        throw new CambioParcial(`${e.message} Se han creado ${i} de ${p.clases.length}: tocá Confirmar otra vez para crear las que faltan, o pedile otro cambio.`);
       }
       throw e;
     }
@@ -186,13 +186,13 @@ export async function confirmarAccion(admin: Admin, sesion: SesionConfirmar, id:
   const fila = await cargar(admin, sesion, id);
   if (fila === 'ERROR') return { ok: false, status: 500, codigo: 'ERROR', error: 'No disponible ahora. No se ha creado nada.' };
   if (!fila) return { ok: false, status: 404, codigo: 'NO_ENCONTRADA', error: 'Esa propuesta ya no existe.' };
-  if (!puedeEjecutarAccion(sesion.rol, fila.tipo)) return { ok: false, status: 403, codigo: 'SIN_PERMISO', error: 'No tienes permiso para esto.' };
+  if (!puedeEjecutarAccion(sesion.rol, fila.tipo)) return { ok: false, status: 403, codigo: 'SIN_PERMISO', error: 'No tenés permiso para esto.' };
 
   const ahoraIso = deps.ahora.toISOString();
   const yaHecha = (f: Fila): ResultadoConfirmar | null => {
     if (f.estado === 'EJECUTADA') return { ok: true, estado: 'EJECUTADA', resultado: (f.resultado as Hecho | null) ?? null, yaCreada: true };
-    if (f.estado === 'CANCELADA') return { ok: false, status: 409, codigo: 'CANCELADA', error: 'La cancelaste: pídeselo de nuevo a Centra.' };
-    if (f.estado === 'CADUCADA') return { ok: false, status: 410, codigo: 'CADUCADA', error: 'La propuesta caducó: pídeselo de nuevo a Centra.' };
+    if (f.estado === 'CANCELADA') return { ok: false, status: 409, codigo: 'CANCELADA', error: 'La cancelaste: pedíselo de nuevo a Centra.' };
+    if (f.estado === 'CADUCADA') return { ok: false, status: 410, codigo: 'CADUCADA', error: 'La propuesta caducó: pedíselo de nuevo a Centra.' };
     return null;
   };
   const previa = yaHecha(fila);
@@ -200,7 +200,7 @@ export async function confirmarAccion(admin: Admin, sesion: SesionConfirmar, id:
   if (fila.estado === 'PROPUESTA' && Date.parse(fila.caduca_en) <= deps.ahora.getTime()) {
     await admin.from('asistente_acciones').update({ estado: 'CADUCADA', resuelta_en: ahoraIso })
       .eq('studio_id', sesion.studioId).eq('auth_user_id', sesion.userId).eq('id', id).eq('estado', 'PROPUESTA');
-    return { ok: false, status: 410, codigo: 'CADUCADA', error: 'La propuesta caducó: pídeselo de nuevo a Centra.' };
+    return { ok: false, status: 410, codigo: 'CADUCADA', error: 'La propuesta caducó: pedíselo de nuevo a Centra.' };
   }
 
   // El ganador: PROPUESTA vigente → EJECUTANDO, o una toma muerta (>2 min) que se retoma (la creación es idempotente por id).
@@ -250,7 +250,7 @@ export async function cancelarAccion(admin: Admin, sesion: SesionConfirmar, id: 
   const fila = await cargar(admin, sesion, id);
   if (fila === 'ERROR') return { ok: false, status: 500, error: 'No disponible ahora.' };
   if (!fila) return { ok: false, status: 404, error: 'Esa propuesta ya no existe.' };
-  if (fila.estado === 'EJECUTADA' || fila.estado === 'EJECUTANDO') return { ok: false, status: 409, error: 'Ya se ha creado: no se puede cancelar desde aquí.' };
+  if (fila.estado === 'EJECUTADA' || fila.estado === 'EJECUTANDO') return { ok: false, status: 409, error: 'Ya se ha creado: no se puede cancelar desde acá.' };
   if (fila.estado !== 'PROPUESTA') return { ok: true, estado: fila.estado };
   const { error } = await admin.from('asistente_acciones').update({ estado: 'CANCELADA', resuelta_en: ahora.toISOString() })
     .eq('studio_id', sesion.studioId).eq('auth_user_id', sesion.userId).eq('id', id).eq('estado', 'PROPUESTA');

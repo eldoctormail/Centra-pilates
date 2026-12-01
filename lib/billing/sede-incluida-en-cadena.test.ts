@@ -151,7 +151,7 @@ function adminFalso(respuesta: Respuesta) {
   return { admin: admin as never, consultas };
 }
 
-test('sede añadida a una cadena activa: se lee el estado y el cliente de la cadena', async () => {
+test('sede agregada a una cadena activa: se lee el estado y el cliente de la cadena', async () => {
   const { admin, consultas } = adminFalso({ data: { subscription_status: 'active', stripe_customer_id: 'cus_cadena' }, error: null });
   assert.deepEqual(await leerCadenaDeLaSede(admin, 'cadena-1'), { estado: 'active', clienteStripe: 'cus_cadena' });
   assert.deepEqual(consultas, ['cadenas:subscription_status, stripe_customer_id:id=cadena-1']);
@@ -234,7 +234,7 @@ function todas(texto: string, aguja: string): number[] {
   return r;
 }
 
-test('/api/billing/checkout, rama individual: mira la cadena (BD y Stripe) con su cerrojo antes de crear cliente y sesión', () => {
+test('/api/billing/checkout, rama individual: mirá la cadena (BD y Stripe) con su cerrojo antes de crear cliente y sesión', () => {
   const [, clienteSede] = todas(checkout, 'stripe.customers.create(');
   const [, sesionSede] = todas(checkout, 'stripe.checkout.sessions.create(');
   assert.ok(clienteSede && sesionSede, 'esperaba la rama individual detrás de la de cadena');

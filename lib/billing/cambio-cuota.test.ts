@@ -52,7 +52,7 @@ test('plan igual o más barato: no hay diferencia (sin cobro ni devolución)', (
   }
 });
 
-test('una cuota gestionada por Stripe no se cambia desde aquí', () => {
+test('una cuota gestionada por Stripe no se cambia desde acá', () => {
   const r = planificarCambioConDiferencia({ ...base(), cuota: cuota({ stripeSubscriptionId: 'sub_x' }) });
   assert.equal(r.ok === false && r.codigo, 'CUOTA_EN_STRIPE');
 });

@@ -35,7 +35,7 @@ export interface RecompensaSugerida {
 export const SUGERENCIAS: RecompensaSugerida[] = [
   {
     nombre: 'Clase invitada',
-    descripcion: 'Una clase suelta de regalo. Se le añade sola al canjear.',
+    descripcion: 'Una clase suelta de regalo. Se le agrega sola al canjear.',
     icono: 'entrada',
     clasesEquivalentes: 12,
     // La única que se entrega sola: concede una recuperación, que ya es el
@@ -50,7 +50,7 @@ export const SUGERENCIAS: RecompensaSugerida[] = [
     efecto: 'MANUAL',
   },
   {
-    nombre: 'Trae a una amiga gratis',
+    nombre: 'Traé a una amiga gratis',
     descripcion: 'Una clase para alguien que aún no es cliente.',
     icono: 'amigas',
     clasesEquivalentes: 8,

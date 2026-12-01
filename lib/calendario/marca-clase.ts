@@ -71,10 +71,10 @@ function avisoSinInstructora(d: DatosMarca): NonNullable<MarcaClase['aviso']> {
     return { tipo: 'buscando', texto: 'Buscando sustituta', corto: 'Buscando' };
   }
   if (s === 'pendiente_aprobacion') {
-    return { tipo: 'sin-cubrir', texto: 'Espera tu visto bueno', corto: 'Por aprobar', detalle: 'Hay que aprobar a quién se avisa para sustituirla' };
+    return { tipo: 'sin-cubrir', texto: 'Esperá tu visto bueno', corto: 'Por aprobar', detalle: 'Hay que aprobar a quién se avisa para sustituirla' };
   }
   if (s === 'agotada') {
-    return { tipo: 'sin-cubrir', texto: 'Nadie ha aceptado', corto: 'Sin cubrir', detalle: 'Se avisó a todas las candidatas y ninguna la ha cogido' };
+    return { tipo: 'sin-cubrir', texto: 'Nadie ha aceptado', corto: 'Sin cubrir', detalle: 'Se avisó a todas las candidatas y ninguna la ha tomado' };
   }
   const porque = d.ausencia
     ? `Sin instructora · ${textoAusencia(d.ausencia.tipo)}`

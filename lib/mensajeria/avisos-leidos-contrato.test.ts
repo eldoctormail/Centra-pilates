@@ -33,7 +33,7 @@ test('las tres vías de «leído» apagan los avisos del hilo después de marcar
   for (const [nombre, fuente, lado] of vias) {
     const llamada = fuente.indexOf('marcarAvisosDeConversacionLeidos(');
     assert.ok(llamada > 0, `${nombre}: no apaga los avisos del hilo`);
-    assert.ok(llamada > fuente.lastIndexOf(".from('conversacion_participantes')"), `${nombre}: apaga avisos antes de marcar el hilo`);
+    assert.ok(llamada > fuente.lastIndexOf(".from('conversacion_participantes')"), `${nombre}: apagá avisos antes de marcar el hilo`);
     assert.match(fuente.slice(llamada), new RegExp(`lado: '${lado}'`), `${nombre}: lado equivocado`);
     assert.match(fuente.slice(llamada), /hasta: instante/, `${nombre}: no acota los avisos a lo pintado`);
   }

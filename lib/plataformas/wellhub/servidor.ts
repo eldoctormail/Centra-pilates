@@ -233,7 +233,7 @@ export async function sincronizarReservaWellhub(
       return 'confirmada';
     case 'rechazada':
       // Wellhub dice que no (la rechazó ya, o no la reconoce): la plaza vuelve aquí.
-      Sentry.captureMessage('[wellhub] Wellhub no aceptó la confirmación de una reserva: cancelada aquí', {
+      Sentry.captureMessage('[wellhub] Wellhub no aceptó la confirmación de una reserva: cancelada acá', {
         level: 'warning', tags: { area: 'plataformas', plataforma: 'wellhub' }, extra: { reservaId: r.id, status: res.status, clave: res.clave },
       });
       return (await cancelarAquiWellhub(admin, r.studio_id, r.id, 'Cancelled', mia)) ? 'cancelada' : 'nada';

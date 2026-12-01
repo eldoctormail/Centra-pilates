@@ -25,7 +25,7 @@ export function OpcionesDeClaseLista({ opciones }: { opciones: readonly OpcionDe
             <p className="t-meta" style={{ margin: '1px 0 0' }}>
               {o.tipo === 'suelta'
                 ? 'Solo esta clase'
-                : `${o.sesiones} clases · ${euros(o.precioPorClase)}/clase${o.ahorroPct ? ` · ahorras un ${o.ahorroPct} %` : ''}`}
+                : `${o.sesiones} clases · ${euros(o.precioPorClase)}/clase${o.ahorroPct ? ` · ahorrás un ${o.ahorroPct} %` : ''}`}
             </p>
           </div>
           <span className="t-num no-shrink" style={{ fontWeight: 800 }}>{euros(o.importe)}</span>

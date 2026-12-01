@@ -128,12 +128,12 @@ export async function suprimirPerfilNetwork(admin: Admin, authUserId: string): P
   const { data: perfil, error: errPerfil } = await admin
     .from('red_perfiles').select('id').eq('auth_user_id', authUserId).maybeSingle();
   if (errPerfil) return { ok: false, codigo: 'LECTURA', mensaje: 'No hemos podido leer tu perfil. No se ha borrado nada.' };
-  if (!perfil) return { ok: false, codigo: 'SIN_PERFIL', mensaje: 'No tienes ningún perfil de Network.' };
+  if (!perfil) return { ok: false, codigo: 'SIN_PERFIL', mensaje: 'No tenés ningún perfil de Network.' };
   const perfilId = (perfil as { id: string }).id;
 
   const errorStorage = {
     ok: false as const, codigo: 'STORAGE' as const,
-    mensaje: 'No hemos podido borrar tus documentos. Tu perfil sigue existiendo; vuelve a intentarlo en unos minutos.',
+    mensaje: 'No hemos podido borrar tus documentos. Tu perfil sigue existiendo; volvé a intentarlo en unos minutos.',
   };
 
   const listado = await listarCarpetaPropia(admin, authUserId);
@@ -153,7 +153,7 @@ export async function suprimirPerfilNetwork(admin: Admin, authUserId: string): P
   if (errBorrar || !count) {
     return {
       ok: false, codigo: 'FILA',
-      mensaje: 'Tus documentos y tu foto ya se han borrado, pero tu perfil no. Vuelve a intentarlo.',
+      mensaje: 'Tus documentos y tu foto ya se han borrado, pero tu perfil no. Volvé a intentarlo.',
     };
   }
 

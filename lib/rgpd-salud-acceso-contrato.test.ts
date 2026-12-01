@@ -136,7 +136,7 @@ test('las rutas de servidor que sirven salud comprueban rol clínico, estudio y 
   assert.match(helper, /\.is\('borrado_en', null\)/);
 });
 
-test('app de la instructora: la salud de un cliente sale con su regla, su consentimiento y la lectura apuntada antes', () => {
+test('app de la instructora: la salud de un cliente sale con su regla, su consentimiento y la lectura anotada antes', () => {
   const servidor = leer('lib/portal-instructora/alumnas-servidor.ts');
   const inicio = servidor.indexOf('export async function saludDeAlumna');
   assert.ok(inicio >= 0, 'falta saludDeAlumna');
@@ -247,7 +247,7 @@ test('una columna NUEVA de socios necesita su grant por columna (o ser solo de s
     faltan, [],
     'authenticated ya no tiene UPDATE de tabla sobre socios (migr 20260913214142). Una columna nueva ' +
     'necesita `grant insert (col), update (col) on public.socios to authenticated`, o, si solo la escribe ' +
-    'el servidor, añadirla a SOCIOS_SOLO_SERVIDOR.',
+    'el servidor, agregarla a SOCIOS_SOLO_SERVIDOR.',
   );
 });
 

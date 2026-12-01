@@ -33,7 +33,7 @@ async function montar(page: Page) {
   ));
 }
 
-test.describe('Student PWA · añadir al calendario', () => {
+test.describe('Student PWA · agregar al calendario', () => {
   test.describe.configure({ timeout: 120_000 });
 
   test.describe('en Android', () => {

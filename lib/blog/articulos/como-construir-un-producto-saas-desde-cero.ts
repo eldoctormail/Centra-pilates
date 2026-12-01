@@ -18,7 +18,7 @@ const articulo: ArticuloBlog = {
   preguntas: [
     '¿Qué incluyó la primera versión y qué dejaste fuera a propósito?',
     '¿Qué decisión técnica te alegras de haber tomado pronto y cuál lamentas?',
-    '¿Cómo decides qué construir a continuación?',
+    '¿Cómo decidís qué construir a continuación?',
     '¿Qué parte fue más difícil de lo que parecía: cobros, soporte, datos, otra?',
     '¿Qué hace un SaaS pequeño que uno grande no puede?',
   ],

@@ -40,7 +40,7 @@ const A_LAS_10 = ses({ id: 's10', inicio: '2026-09-08T10:00:00.000Z', fin: '2026
 
 // ── Conteo ───────────────────────────────────────────────────────────────────
 
-test('la clase del ejemplo: 9 apuntadas de 10, 1 hueco, todas confirmadas', () => {
+test('la clase del ejemplo: 9 anotadas de 10, 1 hueco, todas confirmadas', () => {
   const reservas = Array.from({ length: 9 }, (_, i) =>
     res({ sesionId: 's10', socioId: `soc-${i}`, estado: 'CONFIRMADA' }));
   const c = resumirClaseDelDia(A_LAS_10, reservas, AHORA);

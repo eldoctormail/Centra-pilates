@@ -219,7 +219,7 @@ const CON_TENTI: Record<string, { usos: number; motivo: string }> = {
   // su duda y le prepara un recorrido. UN solo Tenti, en la cabecera del chat (no uno por mensaje: cada uno monta un canvas),
   // «pensando» solo mientras la petición al servidor va (PENSANDO_CUANDO) y sin Tenti en la transición de «preparando».
   'components/demo/ChatTenti.tsx': { usos: 1, motivo: 'la conversación de la demo personalizada: Tenti entiende la duda y prepara el recorrido (pedido del fundador)' },
-  'app/(dashboard)/bienvenido-apertura/page.tsx': { usos: 1, motivo: 'las tres preguntas de apertura, donde estaba el Orb (ningún enlace trae aquí desde #2270)' },
+  'app/(dashboard)/bienvenido-apertura/page.tsx': { usos: 1, motivo: 'las tres preguntas de apertura, donde estaba el Orb (ningún enlace trae acá desde #2270)' },
 };
 
 /** Los únicos props del icono. El tipo cierra el resto (titulo incluido), y
@@ -306,7 +306,7 @@ const IMPORTAN_EL_DECORATIVO: Record<string, { tamano: number; motivo: string }>
   // aparece en el sitio de la lupa y mira hacia lo que se escribe. Lo ven los
   // tres roles del panel. Solo vive con la hoja abierta. 40 px: la fila del
   // input no crece (el cuerpo mide unos 27 px).
-  'components/search/global-search.tsx': { tamano: 40, motivo: 'el buscador ⌘K: Centra te ayuda a encontrar lo que quieres hacer' },
+  'components/search/global-search.tsx': { tamano: 40, motivo: 'el buscador ⌘K: Centra te ayuda a encontrar lo que querés hacer' },
   // El resumen del día de Automatizaciones lo tuvo a 56 px del 5 al 6-oct; el
   // fundador lo quitó («En Automatizaciones quita a Tenti») y vuelve el Zap.
 };
@@ -477,7 +477,7 @@ test('sin comentarios quita los comentarios y nada más', () => {
   const src = [
     '// components/calendario/* no abre ningún bloque',
     "import { A } from './a';",
-    'const r = /https:\\/*/; // y aquí sí empieza uno',
+    'const r = /https:\\/*/; // y acá sí empieza uno',
     'const t = `// no es comentario ${1 /* este sí */}`;',
     'export const X = () => <p>http://texto {/* este también */}</p>;',
     "/** y el JSDoc */ import { B } from './b';",
@@ -488,7 +488,7 @@ test('sin comentarios quita los comentarios y nada más', () => {
   for (const queda of ["import { A } from './a';", 'const r = /https:\\/*/;', '`// no es comentario ${1', '<p>http://texto {', "import { B } from './b';"]) {
     assert.ok(sin.includes(queda), `se ha comido código: ${queda}`);
   }
-  for (const va of ['calendario/*', 'aquí sí', 'este sí', 'este también', 'JSDoc']) {
+  for (const va of ['calendario/*', 'acá sí', 'este sí', 'este también', 'JSDoc']) {
     assert.ok(!sin.includes(va), `sigue el comentario: ${va}`);
   }
 });
@@ -556,14 +556,14 @@ test('el yogui SVG de #1333 no vuelve: el blob es el único Tenti', () => {
 test('el icono lo importan exactamente los sitios de CON_TENTI', () => {
   const importan = TODAS.filter(f => !f.startsWith('components/tenti/') && imports.get(f)!.includes(ICONO)).sort();
   assert.deepEqual(importan, Object.keys(CON_TENTI).sort(),
-    'Un sitio nuevo para Tenti (o uno que lo pierde) es una decisión de producto: edita CON_TENTI con su motivo.');
+    'Un sitio nuevo para Tenti (o uno que lo pierde) es una decisión de producto: editá CON_TENTI con su motivo.');
 });
 
 for (const [fichero, { usos, motivo }] of Object.entries(CON_TENTI)) {
   test(`${fichero}: ${usos === 1 ? 'un Tenti' : `${usos} Tentis`} (${motivo}), sin destellos ni robot`, () => {
     const src = leerCodigo(fichero);
     assert.equal(src.match(/<TentiIcono\b/g)?.length ?? 0, usos,
-      `Tenti va exactamente ${usos} vez/veces aquí. Si cambia, cambia CON_TENTI con su motivo.`);
+      `Tenti va exactamente ${usos} vez/veces acá. Si cambia, cambia CON_TENTI con su motivo.`);
     // El nombre a secas: el import y una etiqueta por uso, nada más. Un alias
     // (`const Cara = TentiIcono; <Cara estado="pensando" />`) se saltaría el
     // recuento, los props cerrados y la regla de 'pensando', y tsc no lo para.
@@ -600,7 +600,7 @@ test("cada estado del icono sale de MAPA: 'reposo', 'pensando' con su petición 
       const sitio = MAPA[f];
       assert.ok(sitio, `${f}: estado={${valor}}. Fuera de MAPA (lib/tenti/momentos.ts), Tenti es la firma: 'reposo'.`);
       assert.ok(origenValido(src, valor, sitio),
-        `${f}: estado={${valor}} tiene que ser un literal de MAPA (${sitio.literales.join(', ') || 'ninguno'}) o una const de este fichero que salga de ${sitio.funcion ?? '(ninguna función)'}().`);
+        `${f}: estado={${valor}} tiene que ser un literal de MAPA (${sitio.literales.join(', ') || 'ninguno'}) o una const de este archivo que salga de ${sitio.funcion ?? '(ninguna función)'}().`);
     }
   }
 });
@@ -681,23 +681,23 @@ test('los trajes son los de Coucou: el motor los pinta desde OUTFITS, y el rende
 
 // ── 3 · El personaje (canvas): quién lo importa ──────────────────────────────
 
-test('solo seis ficheros importan el componente de Tenti, solo Listo el diferido y los sitios de lo diario el decorativo', () => {
+test('solo seis archivos importan el componente de Tenti, solo Listo el diferido y los sitios de lo diario el decorativo', () => {
   const delComponente = TODAS.filter(f => imports.get(f)!.includes(COMPONENTE)).sort();
   assert.deepEqual(delComponente, [...IMPORTAN_EL_COMPONENTE].sort(),
-    'Un sitio nuevo para el canvas es una decisión de producto: añádelo a IMPORTAN_EL_COMPONENTE con su motivo. ' +
+    'Un sitio nuevo para el canvas es una decisión de producto: agregalo a IMPORTAN_EL_COMPONENTE con su motivo. ' +
     'Y si cuelga de algo que se carga siempre, que use TentiDiferido.');
   const delDiferido = TODAS.filter(f => imports.get(f)!.includes(DIFERIDO)).sort();
   assert.deepEqual(delDiferido, [...IMPORTAN_EL_DIFERIDO].sort(),
     'TentiDiferido solo está en «Tu estudio ya puede recibir reservas» y en «tu estudio ya está en marcha».');
   const delDecorativo = TODAS.filter(f => imports.get(f)!.includes(DECORATIVO)).sort();
   assert.deepEqual(delDecorativo, Object.keys(IMPORTAN_EL_DECORATIVO).sort(),
-    'El canvas en una pantalla de todos los días es una decisión de producto: añádelo a IMPORTAN_EL_DECORATIVO con su motivo.');
+    'El canvas en una pantalla de todos los días es una decisión de producto: agregalo a IMPORTAN_EL_DECORATIVO con su motivo.');
   const otros = TODAS.filter(f => !f.startsWith('components/tenti/')
     && imports.get(f)!.some(m => esTenti(m) && m !== COMPONENTE && m !== DIFERIDO && m !== DECORATIVO && m !== ICONO && m !== ASISTENTE));
   assert.deepEqual(otros, [], 'components/tenti solo expone el componente, sus dos versiones diferidas, el icono y la cara del asistente.');
   const delAsistente = TODAS.filter(f => imports.get(f)!.includes(ASISTENTE)).sort();
   assert.deepEqual(delAsistente, Object.keys(IMPORTAN_EL_ASISTENTE).sort(),
-    'La cara del asistente va en la cabecera de su panel y en ningún otro sitio: añádelo a IMPORTAN_EL_ASISTENTE con su motivo.');
+    'La cara del asistente va en la cabecera de su panel y en ningún otro sitio: agregalo a IMPORTAN_EL_ASISTENTE con su motivo.');
 });
 
 test('el motor solo lo importan Tenti por dentro y el catálogo', () => {
@@ -747,7 +747,7 @@ test('TentiDiferido solo trae el motor por dynamic(), sin SSR, y solo para la pr
   // (Next 16, lazy-loading.md): dentro de un componente se recrearía en cada render.
   assert.match(src, /^const\s+\w+\s*=\s*dynamic\s*(<[^>]*>)?\s*\(\s*\(\)\s*=>\s*import\s*\(\s*['"]\.\/tenti['"]\s*\)[\s\S]*?\{[^}]*\bssr\s*:\s*false/m,
     'dynamic(() => import(\'./tenti\'), { ssr: false }) a nivel de módulo.');
-  assert.match(src, /\buseRol\s*\(\s*\)/, 'El rol se mira aquí dentro, no en cada pantalla.');
+  assert.match(src, /\buseRol\s*\(\s*\)/, 'El rol se mira acá dentro, no en cada pantalla.');
   const salida = src.search(/if\s*\(\s*rol\s*!==\s*['"]PROPIETARIO['"]\s*\)\s*return\b/);
   assert.ok(salida > 0, 'Con cualquier otro rol, sale con `reserva` antes de tocar el chunk.');
   assert.ok(salida < src.lastIndexOf('<TentiCanvas'), 'La salida temprana va ANTES de pintar el lienzo diferido.');
@@ -938,7 +938,7 @@ test("fuera de /interno, el canvas grande solo en los estados que MAPA da a su s
       assert.ok(valor != null, `${f}: <${e.nombre}> con un estado explícito.`);
       const posibles = estadosPosibles(src, valor!);
       assert.ok(posibles && posibles.length > 0,
-        `${f}: estado={${valor}} tiene que ser un literal o una const de este fichero, para poder vigilarlo.`);
+        `${f}: estado={${valor}} tiene que ser un literal o una const de este archivo, para poder vigilarlo.`);
       for (const s of posibles!) {
         assert.ok(s === 'reposo' || MAPA[f]?.estados.includes(s as never), `${f}: '${s}' no es un estado de este sitio en MAPA (lib/tenti/momentos.ts).`);
         if (s === 'hecho') assert.ok(DONDE_SE_CELEBRA.has(f), `${f}: 'hecho' con el canvas grande es un hito, y se celebra.`);
@@ -958,7 +958,7 @@ test('celebra solo donde se celebra', () => {
   assert.ok(diferido.props.has('celebra'), 'Listo celebra al confirmarse.');
 });
 
-test('fuera de /interno, un nombre de estado del motor solo lo escribe el fichero al que MAPA se lo da', () => {
+test('fuera de /interno, un nombre de estado del motor solo lo escribe el archivo al que MAPA se lo da', () => {
   // Una regex suelta sobre «'error'» casaría con el `'error' in r` de media
   // docena de pantallas: los de uso común los vigila la etiqueta (`estado=`).
   for (const f of TODAS.filter(x => !FUERA_DE_LAS_REGLAS(x) && !x.startsWith('lib/tenti/') && imports.get(x)!.some(esDeTenti))) {
@@ -967,7 +967,7 @@ test('fuera de /interno, un nombre de estado del motor solo lo escribe el ficher
     for (const e of Object.keys(ESTADOS)) {
       if (ESTADOS_DE_USO_COMUN.has(e) || suyos.has(e)) continue;
       assert.doesNotMatch(src, new RegExp(`['"\`]${e}['"\`]`),
-        `${f}: '${e}' no es de este sitio. Pídeselo a la función de MAPA (lib/tenti/momentos.ts), o dale el literal en MAPA con su motivo.`);
+        `${f}: '${e}' no es de este sitio. Pedíselo a la función de MAPA (lib/tenti/momentos.ts), o dale el literal en MAPA con su motivo.`);
     }
   }
 });
@@ -979,7 +979,7 @@ test('cada emoción, solo donde MAPA la da; saludar() solo en la pantalla del lo
     for (const m of src.matchAll(/\.emocion\s*\(([^)]*)\)/g)) {
       const l = literales(m[1]);
       assert.ok(l.length === 1 && suyas.has(l[0]) && Object.hasOwn(EMOCIONES, l[0]),
-        `${f}: emocion(${m[1].trim()}) — aquí solo ${[...suyas].join(', ') || 'ninguna'}.`);
+        `${f}: emocion(${m[1].trim()}) — acá solo ${[...suyas].join(', ') || 'ninguna'}.`);
     }
     for (const e of Object.keys(EMOCIONES)) {
       if (suyas.has(e)) continue;
@@ -990,11 +990,11 @@ test('cada emoción, solo donde MAPA la da; saludar() solo en la pantalla del lo
   }
 });
 
-test('MAPA solo nombra ficheros que existen, y su función vive en ellos', () => {
+test('MAPA solo nombra archivos que existen, y su función vive en ellos', () => {
   for (const [f, sitio] of Object.entries(MAPA)) {
     assert.ok(existsSync(join(raiz, f)), `${f} no existe: actualiza MAPA (lib/tenti/momentos.ts).`);
     if (sitio.funcion && !FUERA_DE_LAS_REGLAS(f)) {
-      assert.match(leerCodigo(f), new RegExp(`\\b${sitio.funcion}\\s*\\(`), `${f}: MAPA dice que lo decide ${sitio.funcion}(), y aquí no se llama.`);
+      assert.match(leerCodigo(f), new RegExp(`\\b${sitio.funcion}\\s*\\(`), `${f}: MAPA dice que lo decide ${sitio.funcion}(), y acá no se llama.`);
     }
   }
 });
@@ -1079,7 +1079,7 @@ test('ningún Tenti en la marca blanca, la web comercial, el soporte, el dinero 
   for (const { grupo, motivo, rutas, deRebote } of VETADOS) {
     for (const r of rutas) assert.ok(existsSync(join(raiz, r)), `${r} ya no existe: actualiza VETADOS (${grupo}).`);
     const vigilados = TODAS.filter(f => rutas.some(r => f === r || f.startsWith(`${r}/`)));
-    assert.ok(vigilados.length > 0, `${grupo}: no vigila ningún fichero`);
+    assert.ok(vigilados.length > 0, `${grupo}: no vigila ningún archivo`);
     for (const f of vigilados) {
       if (deRebote ? llegan.has(f) : directos.has(f)) culpables.push(`${grupo} (${motivo}): ${camino(f)}`);
     }
@@ -1101,5 +1101,5 @@ test('«Sparkles» sigue siendo el icono del changelog', () => {
 // sistema. Se comprueba aparte porque CON_TENTI mira etiquetas, no caracteres.
 test('app/(dashboard)/alumnas/importar/page.tsx: ya no queda ningún ✨ suelto', () => {
   assert.doesNotMatch(leerCodigo('app/(dashboard)/clientas/importar/page.tsx'), /✨/,
-    'Aquí va Tenti: es un enlace a lo que Centra hace por ti, y su marca no es un emoji que cada sistema dibuja a su manera.');
+    'Acá va Tenti: es un enlace a lo que Centra hace por vos, y su marca no es un emoji que cada sistema dibuja a su manera.');
 });

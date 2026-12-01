@@ -124,5 +124,5 @@ export function recuentoDeFestivos(n: number): string {
 
 /** Lo que dice el botón: «Añadir 2 festivos», y sin ninguno marcado, que marque alguno. */
 export function textoAnadir(n: number): string {
-  return n === 0 ? 'Marca los que quieras añadir' : `Añadir ${plural(n, 'feriado', 'feriados')}`;
+  return n === 0 ? 'Marcá los que quieras agregar' : `Agregar ${plural(n, 'feriado', 'feriados')}`;
 }

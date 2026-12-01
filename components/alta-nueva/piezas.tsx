@@ -239,7 +239,7 @@ export function WhatsAppPersona({ nombreEstudio }: { nombreEstudio: string }) {
       <WhatsAppIcon size={18} />
       <span>
         <span className="sm:hidden">¿Dudas?</span>
-        <span className="hidden sm:inline">¿Dudas? Escríbenos</span>
+        <span className="hidden sm:inline">¿Dudas? Escribinos</span>
         <small className="hidden text-[12px] font-normal leading-[15px] text-muted-foreground sm:block">Te responde una persona</small>
       </span>
     </a>
@@ -252,7 +252,7 @@ export function WhatsAppTexto({ nombreEstudio }: { nombreEstudio: string }) {
   if (!href) return null;
   return (
     <p className="ob-ayuda">
-      ¿Dudas? <a href={href} target="_blank" rel="noreferrer">Escríbenos</a> · Te responde una persona
+      ¿Dudas? <a href={href} target="_blank" rel="noreferrer">Escribinos</a> · Te responde una persona
     </p>
   );
 }

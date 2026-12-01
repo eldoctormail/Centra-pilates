@@ -44,7 +44,7 @@ const CONFIGS: Record<string, Partial<ConfigConstructor>> = {
     identidad: 'propia', marca: '#112233', fondo: 'transparente', tinta: '#f0f0f0', superficie: '#1a1a1a',
     linea: '#333333', tema: 'oscuro', forma: 'recto', densidad: 'compacta', fuente: 'Playfair Display', fuenteDisplay: 'Poppins',
   },
-  'lo que no llega a la página': { ancho: 'completo', cargaDiferida: false, textoBoton: 'Ven a probar', estiloBoton: 'contorno' },
+  'lo que no llega a la página': { ancho: 'completo', cargaDiferida: false, textoBoton: 'Vení a probar', estiloBoton: 'contorno' },
 };
 
 const EMBEBIDOS = ['iframe', 'popup'] as const satisfies readonly MetodoIntegracion[];

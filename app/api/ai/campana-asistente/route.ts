@@ -8,13 +8,13 @@ import { enforceRateLimit } from '@/lib/rate-limit';
 
 const client = new Anthropic();
 
-const SYSTEM_PROMPT = `Eres un asistente de marketing para un estudio de Pilates.
-Recibes un objetivo en lenguaje natural (ej. "recordar a las que se les acaba el bono") y una lista de segmentos de audiencia disponibles con cuántas socias tiene cada uno.
+const SYSTEM_PROMPT = `Sos un asistente de marketing para un estudio de Pilates.
+Recibís un objetivo en lenguaje natural (ej. "recordar a las que se les acaba el bono") y una lista de segmentos de audiencia disponibles con cuántas socias tiene cada uno.
 
 Tu tarea:
-1. Elige el segmento (el "value" exacto de la lista, ninguno inventado) que mejor encaja con el objetivo.
-2. Escribe un nombre corto para la campaña.
-3. Escribe un asunto y el contenido del mensaje (tono cercano, profesional, nunca infantil — como Apple Fitness o Strava, no como un chiringuito). Usa variables {nombre}, {fecha}, {plan} donde tenga sentido.
+1. Elegí el segmento (el "value" exacto de la lista, ninguno inventado) que mejor encaja con el objetivo.
+2. Escribí un nombre corto para la campaña.
+3. Escribí un asunto y el contenido del mensaje (tono cercano, profesional, nunca infantil — como Apple Fitness o Strava, no como un chiringuito). Usá variables {nombre}, {fecha}, {plan} donde tenga sentido.
 
 Responde SIEMPRE con un JSON válido con esta estructura exacta:
 {

@@ -122,7 +122,7 @@ function Tarjeta({ t, p }: { t: TarjetaHorario; p: VistaHorarioProps }) {
             </button>
           )}
           {p.puedeAsignarPlaza && (
-            <button type="button" onClick={() => p.onAnadirPlaza(t)} aria-label={`Añadir clase fija en ${nombre}`}
+            <button type="button" onClick={() => p.onAnadirPlaza(t)} aria-label={`Agregar clase fija en ${nombre}`}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-border text-foreground hover:bg-muted transition-colors">
               <Plus size={12} />Clase fija
             </button>
@@ -173,11 +173,11 @@ export function VistaHorario(p: VistaHorarioProps) {
         <p className="mb-3 text-xs text-muted-foreground text-pretty" data-testid="aviso-peticiones-plaza-fija">
           {p.alumnasPidenPlaza ? (
             p.plazasSeApruebanSolas
-              ? <>Tus clientes pueden pedir su clase fija desde la app; se da sola si cumple tus reglas, y la que no las cumple la decides en Resumen.</>
-              : <>Tus clientes pueden pedir su clase fija desde la app; lo decides en Resumen.</>
+              ? <>Tus clientes pueden pedir su clase fija desde la app; se da sola si cumple tus reglas, y la que no las cumple la decidís en Resumen.</>
+              : <>Tus clientes pueden pedir su clase fija desde la app; lo decidís en Resumen.</>
           ) : (
             <>
-              Tus clientes no pueden pedir su clase fija desde la app: se la das tú, aquí o en su ficha.
+              Tus clientes no pueden pedir su clase fija desde la app: se la das vos, acá o en su ficha.
               {p.hrefAjustePeticiones && (
                 <>{' '}<Link href={p.hrefAjustePeticiones} className="font-medium underline underline-offset-2 hover:text-primary">Dejar que la pidan ellas</Link></>
               )}
@@ -189,7 +189,7 @@ export function VistaHorario(p: VistaHorarioProps) {
         <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
           <p className="text-sm font-semibold text-foreground">Todavía no hay clases que se repitan</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Una clase recurrente aparece aquí con su horario, hasta cuándo va y quién viene fija.
+            Una clase recurrente aparece acá con su horario, hasta cuándo va y quién viene fija.
           </p>
           {p.onCrearRecurrente && (
             <button type="button" onClick={p.onCrearRecurrente}
@@ -224,7 +224,7 @@ export function VistaHorario(p: VistaHorarioProps) {
                 <Link href={`/clientas/${pf.socioId}`} className="underline underline-offset-2 hover:text-primary">
                   {p.nombreClienta(pf.socioId)}
                 </Link>
-                <span className="text-muted-foreground"> — cámbiala a la clase nueva desde su ficha</span>
+                <span className="text-muted-foreground"> — cambiala a la clase nueva desde su ficha</span>
               </li>
             ))}
           </ul>
@@ -343,7 +343,7 @@ function TarjetaNueva({ t, p, color }: { t: TarjetaHorario; p: VistaHorarioProps
             </button>
           )}
           {p.puedeAsignarPlaza && (
-            <button type="button" onClick={() => p.onAnadirPlaza(t)} aria-label={`Añadir clase fija en ${nombre}`} className={cn(BOTON_BORDE, 'h-8 px-3 text-[12.5px]')}>
+            <button type="button" onClick={() => p.onAnadirPlaza(t)} aria-label={`Agregar clase fija en ${nombre}`} className={cn(BOTON_BORDE, 'h-8 px-3 text-[12.5px]')}>
               <Plus size={13} aria-hidden />Clase fija
             </button>
           )}
@@ -378,11 +378,11 @@ function VistaHorarioNueva(p: VistaHorarioProps & { horario: HorarioFijo }) {
           <span>
             {p.alumnasPidenPlaza ? (
               p.plazasSeApruebanSolas
-                ? <>Tus clientes pueden pedir su clase fija desde la app; se da sola si cumple tus reglas, y la que no las cumple la decides en Resumen.</>
-                : <>Tus clientes pueden pedir su clase fija desde la app; lo decides en Resumen.</>
+                ? <>Tus clientes pueden pedir su clase fija desde la app; se da sola si cumple tus reglas, y la que no las cumple la decidís en Resumen.</>
+                : <>Tus clientes pueden pedir su clase fija desde la app; lo decidís en Resumen.</>
             ) : (
               <>
-                Tus clientes no pueden pedir su clase fija desde la app: se la das tú, aquí o en su ficha.
+                Tus clientes no pueden pedir su clase fija desde la app: se la das vos, acá o en su ficha.
                 {p.hrefAjustePeticiones && (
                   <>{' '}<Link href={p.hrefAjustePeticiones} className="font-semibold underline underline-offset-2" style={{ color: 'var(--t-text-link)' }}>Dejar que la pidan ellas</Link></>
                 )}
@@ -398,7 +398,7 @@ function VistaHorarioNueva(p: VistaHorarioProps & { horario: HorarioFijo }) {
           tono="azul"
           Icono={Repeat}
           titulo="Tu semana, siempre igual"
-          texto="Una clase recurrente sale aquí con su horario, hasta cuándo va y quién viene fija."
+          texto="Una clase recurrente sale acá con su horario, hasta cuándo va y quién viene fija."
           ejemplos={[
             { accion: 'Una clase cada semana', cuando: 'el mismo día, a la misma hora y en la misma sala' },
             { accion: 'Sus clientes fijos', cuando: 'con su sitio guardado cada semana' },
@@ -438,7 +438,7 @@ function VistaHorarioNueva(p: VistaHorarioProps & { horario: HorarioFijo }) {
                 <Link href={`/clientas/${pf.socioId}`} className="font-semibold underline underline-offset-2">
                   {p.nombreClienta(pf.socioId)}
                 </Link>
-                <span className="text-muted-foreground"> — cámbiala a la clase nueva desde su ficha</span>
+                <span className="text-muted-foreground"> — cambiala a la clase nueva desde su ficha</span>
               </li>
             ))}
           </ul>

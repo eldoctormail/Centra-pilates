@@ -13,7 +13,7 @@ import { useShellNuevo } from '@/lib/estudio/panel-nuevo-cliente';
 // deja tocar, lib/db/actualizar-studio.ts): no se repite.
 function textoDeError(error: string): string {
   const limpio = error.trim().replace(/[.\s]+$/, '');
-  return `${/^no se ha guardado/i.test(limpio) ? limpio : `No se ha guardado: ${limpio}`}. Tus cambios siguen aquí.`;
+  return `${/^no se ha guardado/i.test(limpio) ? limpio : `No se ha guardado: ${limpio}`}. Tus cambios siguen acá.`;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

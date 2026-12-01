@@ -34,7 +34,7 @@ const MUESTRARIO = [
   { id: 'horario', nombre: 'Horario y reservas', detalle: 'Que reserven desde tu web', q: 'tab=clases&solo=1' },
   { id: 'planes', nombre: 'Planes y precios', detalle: 'Que compren desde tu web', q: 'tab=planes' },
   { id: 'contacto', nombre: 'Formulario de contacto', detalle: 'Las consultas llegan a Clientes', q: 'tab=contacto' },
-  { id: 'estudio', nombre: 'El estudio', detalle: 'Dónde estás y qué ofreces', q: 'tab=estudio' },
+  { id: 'estudio', nombre: 'El estudio', detalle: 'Dónde estás y qué ofrecés', q: 'tab=estudio' },
   { id: 'equipo', nombre: 'Instructoras', detalle: 'Tu equipo, en tu web', q: 'tab=equipo' },
 ] as const;
 
@@ -82,8 +82,8 @@ function Vista({ datos: base, acciones, network, showToast, slug, puestos, nombr
   // La píldora de la vista previa: lo que está sin publicar y, si no, lo primero que falta.
   const pildora: { texto: string; accion: Accion } | null = pendiente
     ? { texto: pendiente, accion: aWidgets(pendiente) }
-    : !datos.direccion ? { texto: 'Ponle una dirección a tu página', accion: acciones.direccion }
-    : !datos.descripcion ? { texto: 'Preséntate: falta tu descripción', accion: acciones.presentacion }
+    : !datos.direccion ? { texto: 'Ponele una dirección a tu página', accion: acciones.direccion }
+    : !datos.descripcion ? { texto: 'Presentate: falta tu descripción', accion: acciones.presentacion }
     : null;
 
   return (
@@ -166,7 +166,7 @@ function Vista({ datos: base, acciones, network, showToast, slug, puestos, nombr
             );
           })}
           <li className={e.explora}>
-            <h3>Explora más widgets</h3>
+            <h3>Explorá más widgets</h3>
             <p className={e.suave}>Clase de prueba, bonos, citas, una clase concreta o la cuenta de tus clientes.</p>
             <Link href={widgetsHref} className={e.botonGris}>Ver todos</Link>
           </li>
@@ -202,7 +202,7 @@ function Vista({ datos: base, acciones, network, showToast, slug, puestos, nombr
           <div>
             <h3>{studio?.nombre}</h3>
             <p className={e.suave} style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-              {studio?.descripcion?.trim() || 'Tu descripción saldrá aquí.'}
+              {studio?.descripcion?.trim() || 'Tu descripción saldrá acá.'}
             </p>
           </div>
         </div>
@@ -238,7 +238,7 @@ function PaginaEnGrande({ url }: { url: string }) {
       <div className={e.soloAncho}>
         <Marco src={conVistaPrevia(url)} titulo="Vista previa de tu página de reservas" ancho={1280} alto={760} escala={ancho / 1280} />
       </div>
-      <Telefono src={conVistaPrevia(url)} titulo="Tu página en el móvil" ancho={158} clase={e.movilWeb} bajoLaIsla />
+      <Telefono src={conVistaPrevia(url)} titulo="Tu página en el celular" ancho={158} clase={e.movilWeb} bajoLaIsla />
     </div>
   );
 }

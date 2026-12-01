@@ -16,7 +16,7 @@ test('parsea JSON con fences ``` sin lenguaje', () => {
 });
 
 test('parsea JSON con texto de preámbulo/epílogo', () => {
-  const raw = 'Aquí tienes el JSON:\n{"nombre":"Campaña"}\n¡Espero que te sirva!';
+  const raw = 'Acá tenés el JSON:\n{"nombre":"Campaña"}\n¡Espero que te sirva!';
   assert.deepEqual(parseJsonIA(raw), { nombre: 'Campaña' });
 });
 

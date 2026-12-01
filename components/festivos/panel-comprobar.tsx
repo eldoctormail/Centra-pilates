@@ -76,7 +76,7 @@ function Contenido({ onClose, devuelveSesion, onDecidido, onError }: {
       setLista(prev => (prev ? { ...prev, festivos: prev.festivos.filter(x => x.fecha !== f.fecha) } : prev));
       const cuando = fechaDelFestivo(f.fecha, lista.hoy);
       onDecidido(accion === 'abrir'
-        ? `Apuntado: el ${cuando} abres.`
+        ? `Anotado: el ${cuando} abrís.`
         : `${cuando.charAt(0).toUpperCase()}${cuando.slice(1)}: ${'texto' in r ? r.texto : 'día cerrado'}`);
     } finally {
       enVuelo.current = false;
@@ -89,7 +89,7 @@ function Contenido({ onClose, devuelveSesion, onDecidido, onError }: {
       <header className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div className="min-w-0">
           <h2 className="text-[18px] font-bold leading-tight text-foreground">Clases en tus feriados</h2>
-          <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">Los feriados que vienen y tienen clases. Nada se cancela hasta que tú lo decidas.</p>
+          <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">Los feriados que vienen y tienen clases. Nada se cancela hasta que vos lo decidas.</p>
         </div>
         <button type="button" onClick={onClose} aria-label="Cerrar" className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
           <X size={18} aria-hidden />
@@ -99,13 +99,13 @@ function Contenido({ onClose, devuelveSesion, onDecidido, onError }: {
         {!lista && !error && (
           <div aria-hidden className="space-y-2">{[0, 1, 2].map(i => <div key={i} className="h-24 animate-pulse rounded-2xl bg-muted" />)}</div>
         )}
-        {error && <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-[13px] font-medium text-destructive">No se han podido comprobar tus clases. Inténtalo de nuevo.</p>}
+        {error && <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-[13px] font-medium text-destructive">No se han podido comprobar tus clases. Intentalo de nuevo.</p>}
         {lista && lista.festivos.length === 0 && (
           <div className="flex items-start gap-3 rounded-2xl border border-border p-4" role="status">
             <Baldosa tono="verde" Icono={Check} />
             <div>
               <p className="text-[14.5px] font-semibold text-foreground">Ningún feriado tiene clases sin decidir</p>
-              <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">Los que vienen no tienen clases, ya los cerraste o dijiste que abres.</p>
+              <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">Los que vienen no tienen clases, ya los cerraste o dijiste que abrís.</p>
             </div>
           </div>
         )}

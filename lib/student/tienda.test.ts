@@ -71,7 +71,7 @@ test('la caducidad sale del resumen y va a su línea, con fecha: solo si el plan
   const bono4 = c.find((p) => p.id === 'p3')!;
   // «caduca a los 90 días» obligaba a contar días: ahora es una fecha.
   assert.doesNotMatch(resumenProducto(bono8), /caduca/);
-  assert.equal(vigenciaDeCompra(bono8, new Date('2026-10-05T10:00:00Z')), 'Vale 90 días: si lo compras hoy, hasta el 3 de enero');
+  assert.equal(vigenciaDeCompra(bono8, new Date('2026-10-05T10:00:00Z')), 'Vale 90 días: si lo comprás hoy, hasta el 3 de enero');
   assert.equal(vigenciaDeCompra(bono4, new Date('2026-10-05T10:00:00Z')), null);
 });
 
@@ -266,7 +266,7 @@ test('el precio y el botón llevan el importe, con el periodo de la cuota', () =
   assert.equal(textoBotonCompra(de('agua')), null);
 });
 
-test('«ahorras un N %» solo en bonos y solo si es verdad frente a la suelta', () => {
+test('«ahorrás un N %» solo en bonos y solo si es verdad frente a la suelta', () => {
   const suelta = [{ tipo: 'PUNTUAL', precio: 20, activo: true, sesiones: 1 }];
   // 13,60 €/clase frente a 20 € = 32 % (redondeado hacia abajo).
   assert.equal(ahorroFrenteASuelta(de('bono10'), suelta), 32);
@@ -300,18 +300,18 @@ test('la fecha de caducidad es la MISMA que escribe el cobro (cicloInicialDe)', 
   // del servidor para que nunca puedan prometer días distintos.
   const { fechaFin } = cicloInicialDe({ tipo: 'BONO', sesiones: 10, validezDias: 150 }, HOY.toISOString());
   assert.equal(fechaFin, '2027-03-04');
-  assert.equal(vigenciaDeCompra(de('bono10'), HOY), 'Vale 150 días: si lo compras hoy, hasta el 4 de marzo');
+  assert.equal(vigenciaDeCompra(de('bono10'), HOY), 'Vale 150 días: si lo comprás hoy, hasta el 4 de marzo');
   // La suelta también caduca si el estudio lo dice.
-  assert.equal(vigenciaDeCompra(de('suelta'), HOY), 'Vale 30 días: si lo compras hoy, hasta el 4 de noviembre');
+  assert.equal(vigenciaDeCompra(de('suelta'), HOY), 'Vale 30 días: si lo comprás hoy, hasta el 4 de noviembre');
 });
 
 test('el día es el del estudio: a las 00:30 de Madrid ya es mañana aunque en UTC sea hoy', () => {
   // 4-oct 22:30 UTC = 5-oct 00:30 en Madrid. El bono arranca el 5, como en el cobro.
-  assert.equal(vigenciaDeCompra(de('bono10'), new Date('2026-10-04T22:30:00Z')), 'Vale 150 días: si lo compras hoy, hasta el 4 de marzo');
+  assert.equal(vigenciaDeCompra(de('bono10'), new Date('2026-10-04T22:30:00Z')), 'Vale 150 días: si lo comprás hoy, hasta el 4 de marzo');
 });
 
 test('a casi un año vista la fecha lleva el año, que si no se lee como hoy', () => {
-  assert.equal(vigenciaDeCompra(de('anual'), HOY), 'Vale 365 días: si lo compras hoy, hasta el 5 de octubre de 2027');
+  assert.equal(vigenciaDeCompra(de('anual'), HOY), 'Vale 365 días: si lo comprás hoy, hasta el 5 de octubre de 2027');
 });
 
 test('una cuota no «caduca»: dice cómo se renueva, sacado de SU periodo', () => {

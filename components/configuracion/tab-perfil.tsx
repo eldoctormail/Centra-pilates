@@ -184,7 +184,7 @@ export function TabPerfil({ showToast }: { showToast: MostrarToast }) {
           )}
         </div>
         {yo && (
-          <p className="text-[11px] text-muted-foreground mt-1">Sube una foto de tu cara — es la que verán tus compañeras en el equipo.</p>
+          <p className="text-[11px] text-muted-foreground mt-1">Subí una foto de tu cara — es la que verán tus compañeras en el equipo.</p>
         )}
         {errorFoto && <p className="text-[11px] text-destructive mt-1">{errorFoto}</p>}
         <div className="mt-5">
@@ -268,7 +268,7 @@ export function TabPerfil({ showToast }: { showToast: MostrarToast }) {
             <div className="mt-6 pt-6 border-t border-muted">
               <h4 className="text-[13px] font-semibold text-foreground mb-1">Email</h4>
               <p className="text-[12px] text-muted-foreground mb-3">
-                Entras con <span className="font-medium text-foreground">{user?.email}</span>.
+                Entrás con <span className="font-medium text-foreground">{user?.email}</span>.
               </p>
               <div className="flex gap-2">
                 <input
@@ -338,7 +338,7 @@ export function TabPerfil({ showToast }: { showToast: MostrarToast }) {
       <div className={cn(cardCls, 'p-6')}>
         <h3 className="text-[14px] font-semibold text-foreground mb-1">Métodos de acceso</h3>
         <p className="text-[12px] text-muted-foreground mb-4">
-          Cómo puedes entrar en tu cuenta. Puedes tener varios a la vez.
+          Cómo podés entrar en tu cuenta. Podés tener varios a la vez.
         </p>
 
         <div className="space-y-2.5">
@@ -375,7 +375,7 @@ export function TabPerfil({ showToast }: { showToast: MostrarToast }) {
                   {conectandoAcceso ? 'Un momento…' : 'Desconectar'}
                 </button>
               ) : (
-                <span className="text-[11px] text-muted-foreground" title="Añade otro método antes de desconectar este">
+                <span className="text-[11px] text-muted-foreground" title="Agregá otro método antes de desconectar este">
                   Conectado
                 </span>
               )

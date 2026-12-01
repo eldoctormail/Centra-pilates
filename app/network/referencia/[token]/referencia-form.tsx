@@ -50,7 +50,7 @@ export function ReferenciaForm({
       confirmada: { icono: PartyPopper, tono: 'exito' as const, titulo: '¡Gracias!', texto: `Tu confirmación ayuda a ${profesionalNombre} en Centra Network.` },
       rechazada: { icono: ThumbsUp, tono: 'neutro' as const, titulo: 'Entendido', texto: 'Gracias por responder — no se mostrará esta referencia.' },
       ya_resuelta: { icono: ThumbsUp, tono: 'neutro' as const, titulo: 'Ya respondiste', texto: 'Esta solicitud ya quedó resuelta.' },
-      caducada: { icono: CalendarX, tono: 'neutro' as const, titulo: 'Este enlace ha caducado', texto: 'Pide a la profesional que te lo envíe de nuevo si sigue interesándole.' },
+      caducada: { icono: CalendarX, tono: 'neutro' as const, titulo: 'Este enlace ha caducado', texto: 'Pedí a la profesional que te lo envíe de nuevo si sigue interesándole.' },
     }[estado];
     return (
       <main className="min-h-dvh flex items-center justify-center bg-slate-50 p-6">
@@ -68,14 +68,14 @@ export function ReferenciaForm({
       <div className="max-w-sm w-full rounded-2xl bg-white p-7 shadow-sm">
         <p className="text-[15px] text-slate-500">Hola {nombreReferente},</p>
         <h1 className="text-xl font-bold text-slate-900 mt-1 leading-snug">
-          ¿Confirmas que conoces a {profesionalNombre}?
+          ¿Confirmás que conocés a {profesionalNombre}?
         </h1>
         <p className="mt-2 text-sm text-slate-500 leading-relaxed">
           Te ha puesto como referencia profesional en Centra Network. No hace falta crear ninguna cuenta.
         </p>
 
         <div className="mt-4">
-          <label className="block text-[12px] font-medium text-slate-600 mb-1" htmlFor="relacion">Cómo la conoces (opcional)</label>
+          <label className="block text-[12px] font-medium text-slate-600 mb-1" htmlFor="relacion">Cómo la conocés (opcional)</label>
           <input
             id="relacion" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-[14px] outline-none focus:border-slate-400"
             value={relacionInput} onChange={e => setRelacionInput(e.target.value)}
@@ -102,7 +102,7 @@ export function ReferenciaForm({
         >
           No la reconozco
         </button>
-        {estado === 'error' && <p className="mt-3 text-center text-sm text-destructive">No se pudo enviar. Inténtalo otra vez.</p>}
+        {estado === 'error' && <p className="mt-3 text-center text-sm text-destructive">No se pudo enviar. Intentalo otra vez.</p>}
       </div>
       <p className="mt-6 text-center text-[11px] text-slate-300">Centra Network</p>
     </main>

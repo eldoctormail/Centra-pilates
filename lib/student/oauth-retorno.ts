@@ -58,14 +58,14 @@ export function errorDeRetornoOAuth(url: string): ErrorRetornoOAuth | null {
       codigo,
       // Cancelar no es un fallo, y no debe leerse como uno: la mitad de las
       // veces es alguien que se ha arrepentido a propósito.
-      mensaje: 'No has terminado de entrar con Google. Puedes intentarlo otra vez o usar tu email.',
+      mensaje: 'No terminaste de entrar con Google. Podés intentarlo otra vez o usar tu email.',
       reintentable: true,
     };
   }
   if (codigo === 'server_error' || codigo === 'temporarily_unavailable') {
     return {
       codigo,
-      mensaje: 'Google no ha respondido a tiempo. Inténtalo de nuevo en un momento.',
+      mensaje: 'Google no ha respondido a tiempo. Intentalo de nuevo en un momento.',
       reintentable: true,
     };
   }
@@ -74,20 +74,20 @@ export function errorDeRetornoOAuth(url: string): ErrorRetornoOAuth | null {
   if (codigo === 'provider_email_needs_verification') {
     return {
       codigo,
-      mensaje: 'Google no nos ha confirmado tu email. Entra con tu email y te mandamos un correo para entrar.',
+      mensaje: 'Google no nos ha confirmado tu email. Entrá con tu email y te mandamos un correo para entrar.',
       reintentable: false,
     };
   }
   if (codigo === 'otp_expired' || codigo === 'access_token_expired') {
     return {
       codigo,
-      mensaje: 'Ese enlace ya ha caducado. Pide uno nuevo desde la pantalla de acceso.',
+      mensaje: 'Ese enlace ya ha caducado. Pedí uno nuevo desde la pantalla de acceso.',
       reintentable: false,
     };
   }
   return {
     codigo,
-    mensaje: 'No hemos podido completar la entrada. Inténtalo de nuevo o usa tu email.',
+    mensaje: 'No hemos podido completar la entrada. Intentalo de nuevo o usá tu email.',
     reintentable: true,
   };
 }

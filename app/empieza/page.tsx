@@ -24,15 +24,15 @@ import { G2_NOTA, G2_RESENAS, G2_URL } from '@/lib/seo/g2';
 // (MedicionLanding); `$pathname` = /empieza los separa en el embudo.
 
 export const metadata: Metadata = {
-  title: 'Empieza gratis con Centra',
+  title: 'Empezá gratis con Centra',
   description: `Reservas, bonos y cobros de tu estudio de pilates en una app con tu nombre. ${GRATIS_CON_LIMITES}, sin tarjeta.`,
   robots: { index: false, follow: true },
 };
 
 const VENTAJAS = [
-  'Tus clientes reservan y cancelan solas desde el móvil',
+  'Tus clientes reservan y cancelan solas desde el celular',
   'Los bonos se descuentan solos y las cuotas se cobran con la tarjeta guardada',
-  'Si falla una instructora, Centra busca sustituta por ti',
+  'Si falla una instructora, Centra busca sustituta por vos',
 ];
 
 export default function EmpiezaPage() {
@@ -81,7 +81,7 @@ export default function EmpiezaPage() {
             Empezar ahora
           </Link>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold underline underline-offset-2">
-            ¿Dudas? Escríbenos por WhatsApp
+            ¿Dudas? Escribinos por WhatsApp
           </a>
         </section>
 

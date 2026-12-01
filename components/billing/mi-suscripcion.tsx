@@ -83,7 +83,7 @@ export function MiSuscripcion({
   // Sin suscripción de Stripe (plan concedido a mano): no hay detalle que enseñar, ni es un error.
   if (sinSuscripcion && !d) return null;
   if (sinDatos && !d) {
-    return <p className={cn('text-[12.5px] text-muted-foreground', className)}>No se ha podido cargar el detalle de tu suscripción. Recarga la página en unos segundos.</p>;
+    return <p className={cn('text-[12.5px] text-muted-foreground', className)}>No se ha podido cargar el detalle de tu suscripción. Recargá la página en unos segundos.</p>;
   }
   if (!d) return null;
 
@@ -129,13 +129,13 @@ export function MiSuscripcion({
 
       {d.estado === 'baja_programada' && (
         <p className="mt-4 rounded-xl bg-warning/10 px-4 py-3 text-[13.5px] text-foreground">
-          Tu suscripción termina el <strong>{dia(d.accesoHasta) ?? 'final del periodo'}</strong>. Hasta entonces sigues teniendo todo.
-          Si cambias de idea, puedes reactivarla sin coste.
+          Tu suscripción termina el <strong>{dia(d.accesoHasta) ?? 'final del periodo'}</strong>. Hasta entonces seguís teniendo todo.
+          Si cambiás de idea, podés reactivarla sin coste.
         </p>
       )}
       {d.estado === 'impago' && (
         <p className="mt-4 rounded-xl bg-warning/10 px-4 py-3 text-[13.5px] text-foreground">
-          Tu último cobro no ha salido. Actualiza la tarjeta y Stripe lo volverá a intentar.
+          Tu último cobro no ha salido. Actualizá la tarjeta y Stripe lo volverá a intentar.
         </p>
       )}
 
@@ -227,7 +227,7 @@ export function MiSuscripcion({
       <ConfirmDialog
         open={cancelar} onOpenChange={setCancelar} destructivo
         titulo="¿Cancelar tu suscripción?"
-        descripcion={`Seguirás teniendo todo hasta el ${dia(d.proximaRenovacion) ?? 'final del periodo ya pagado'} y no se te cobrará más. Puedes reactivarla cuando quieras antes de esa fecha.`}
+        descripcion={`Seguirás teniendo todo hasta el ${dia(d.proximaRenovacion) ?? 'final del periodo ya pagado'} y no se te cobrará más. Podés reactivarla cuando quieras antes de esa fecha.`}
         textoConfirmar="Sí, cancelar al final del periodo" textoCancelar="Mantener mi suscripción"
         onConfirm={() => void aplicarBaja('programar')}
       />
@@ -238,7 +238,7 @@ export function MiSuscripcion({
             <DialogTitle>{cambio === 'anual' ? 'Pasar a pago anual' : 'Pasar a Estudio'}</DialogTitle>
             <DialogDescription>
               {cambio === 'anual'
-                ? 'Pagas el año por adelantado (dos meses gratis). Se cobra ahora y se te descuenta lo que ya pagaste de este periodo.'
+                ? 'Pagás el año por adelantado (dos meses gratis). Se cobra ahora y se te descuenta lo que ya pagaste de este periodo.'
                 : 'El cambio es inmediato. La parte proporcional se suma a tu próxima factura.'}
             </DialogDescription>
           </DialogHeader>

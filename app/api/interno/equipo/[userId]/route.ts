@@ -59,7 +59,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ us
 
   if (activo && permisos.length === 0) {
     return NextResponse.json(
-      { error: 'Déjale al menos un permiso, o dale de baja. Sin permisos entra y no ve nada.' },
+      { error: 'Dejale al menos un permiso, o dale de baja. Sin permisos entra y no ve nada.' },
       { status: 400 },
     );
   }

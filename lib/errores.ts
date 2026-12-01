@@ -66,11 +66,11 @@ export function mensajeSeguro(bruto: unknown, respaldo: string): string {
 
 /** Respaldo genérico, cuando quien llama no tiene uno más concreto. */
 export const ERROR_GENERICO =
-  'No se ha podido completar la operación. Inténtalo de nuevo en unos segundos.';
+  'No se ha podido completar la operación. Intentalo de nuevo en unos segundos.';
 
 /** Respaldo para fallos de red desde el navegador. */
 export const ERROR_RED =
-  'No hay conexión con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.';
+  'No hay conexión con el servidor. Comprobá tu conexión a internet e intentalo de nuevo.';
 
 /** Resultado de una escritura que la usuaria está esperando en pantalla. */
 export type ResultadoEscritura = { ok: true } | { ok: false; error: string };
@@ -114,7 +114,7 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
   // recuperación silenciosa que el JWT caducado, así que "vuelve a entrar"
   // sería peor consejo que "reintenta, se está renovando".
   if (code === 'PGRST303' || /\bjwt expired\b/i.test(msg) || esSesionAnonimaInesperada(e)) {
-    return 'Tu sesión había caducado y se está renovando. Vuelve a intentarlo.';
+    return 'Tu sesión había caducado y se está renovando. Volvé a intentarlo.';
   }
   // Cupo exacto de una etapa de lanzamiento (trigger de suscripciones, migr
   // 20260921195853): la venta desde el mostrador se para con la etapa llena.
@@ -122,14 +122,14 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
   // migr 20260930215125). Pasa si otra pestaña lo archivó mientras esta tenía el
   // selector abierto: se dice qué hacer, no «revisa los datos».
   if (/TIPO_ARCHIVADO/.test(msg)) {
-    return 'Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elige otro, o recupéralo en Configuración → Mis clases y citas.';
+    return 'Ese tipo de clase está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración → Mis clases y citas.';
   }
   // Política de congelación del estudio (migr 20261110121938): la base de datos rechaza congelar si la propietaria lo apagó.
   if (/CONGELACION_NO_PERMITIDA/.test(msg)) {
-    return 'Tu estudio tiene apagada la congelación de cuotas y bonos. Puedes encenderla en Configuración → Cobros y facturas → Congelar una cuota o un bono.';
+    return 'Tu estudio tiene apagada la congelación de cuotas y bonos. Podés encenderla en Configuración → Cobros y facturas → Congelar una cuota o un bono.';
   }
   if (/ETAPA_AGOTADA/.test(msg)) {
-    return 'Los lugares de esa oferta se han agotado. Si quieres vender más, amplía el cupo de la etapa en Resumen.';
+    return 'Los lugares de esa oferta se han agotado. Si querés vender más, amplía el cupo de la etapa en Resumen.';
   }
   // Una regla de dinero de un tipo de clase que solo fija la propietaria
   // (`tipos_clase_dinero_solo_propietaria`, migr 20260915224739). Es un 42501,
@@ -144,7 +144,7 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
   // pasa es que el recibo ya había cambiado de estado (lo cobró otro canal) o esta pestaña es una
   // versión vieja que todavía intenta cobrar desde el navegador.
   if (code === '42501' && /recibos_cobrado_solo_servidor/i.test(msg)) {
-    return 'Ese cobro lo registra el servidor y el recibo ya no está como lo tenías en pantalla. Recarga la página y mira cómo ha quedado en Cobros.';
+    return 'Ese cobro lo registra el servidor y el recibo ya no está como lo tenías en pantalla. Recargá la página y mirá cómo ha quedado en Cobros.';
   }
   // El navegador solo puede escribir ciertas columnas de `recibos` (GRANT por columnas, migr
   // 20261002094636). Una columna sin permiso sale como «permission denied for table recibos», sin
@@ -152,10 +152,10 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
   // anterior de la app que manda columnas que ya no se escriben desde aquí. «Vuelve a entrar» no lo
   // arregla; recargar sí.
   if (code === '42501' && /permission denied for (table recibos|column "\w+" of relation "recibos")/i.test(msg)) {
-    return 'Esta pestaña es de una versión anterior y ya no puede guardar este cambio. Recarga la página e inténtalo de nuevo.';
+    return 'Esta pestaña es de una versión anterior y ya no puede guardar este cambio. Recargá la página e intentalo de nuevo.';
   }
   if (status === 401 || status === 403 || code === '42501' || /row-level security|permission denied/i.test(msg)) {
-    return 'No tienes permiso para hacer este cambio. Vuelve a entrar e inténtalo otra vez.';
+    return 'No tenés permiso para hacer este cambio. Volvé a entrar e intentalo otra vez.';
   }
   if (code === '23505' || /duplicate key value/i.test(msg)) {
     // El email repetido al dar de alta es, con diferencia, el choque más común
@@ -165,25 +165,25 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
     // Mismo criterio y casi mismas palabras que el alta de equipo, que ya lo
     // resolvía bien (app/api/equipo/route.ts).
     if (/uq_socios_studio_email/i.test(msg)) {
-      return 'Ya tienes un cliente con ese email. Si se dio de baja y vuelve, reactiva su ficha en vez de crear otra: así conserva su historial.';
+      return 'Ya tenés un cliente con ese email. Si se dio de baja y vuelve, reactiva su ficha en vez de crear otra: así conserva su historial.';
     }
-    return 'Ya existe algo con esos mismos datos. Cámbialos y vuelve a intentarlo.';
+    return 'Ya existe algo con esos mismos datos. Cambialos y volvé a intentarlo.';
   }
   // 23503: la fila apunta a algo que no está guardado — el caso de la sala que
   // se veía en el selector pero nunca llegó a la base de datos.
   if (code === '23503' || /violates foreign key/i.test(msg)) {
-    return 'Falta un dato relacionado: la sala o el tipo de clase que has elegido no está guardado. Vuelve a crearlo y repite.';
+    return 'Falta un dato relacionado: la sala o el tipo de clase que elegiste no está guardado. Volvé a crearlo y repetí.';
   }
   if (code === '23502' || /null value in column/i.test(msg)) {
     return 'Falta algún campo obligatorio.';
   }
   if (code === '23514' || /violates check constraint/i.test(msg)) {
-    return 'Alguno de los datos no es válido. Revísalo y vuelve a intentarlo.';
+    return 'Alguno de los datos no es válido. Revisalo y volvé a intentarlo.';
   }
   // 23P01: violación de exclusión (GiST anti-solape de sala/instructora). Es el
   // motivo típico de que mover una clase a otra hora no llegue a guardarse.
   if (code === '23P01' || /exclusion constraint|conflicting key value/i.test(msg)) {
-    return 'Esa sala o instructora ya tiene una clase a esa hora. Elige otro hueco.';
+    return 'Esa sala o instructora ya tiene una clase a esa hora. Elegí otro hueco.';
   }
   // Si el servidor mandó una frase apta para una persona, es mejor que la
   // nuestra — y eso vale TAMBIÉN con un 4xx. Este `if` estaba antes de la línea
@@ -205,11 +205,11 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
  */
 export function mensajeHttp(status: number): string {
   if (status === 401 || status === 403) {
-    return 'Tu sesión ha caducado o no tienes permiso para hacer esto. Vuelve a entrar e inténtalo otra vez.';
+    return 'Tu sesión ha caducado o no tenés permiso para hacer esto. Volvé a entrar e intentalo otra vez.';
   }
   if (status === 404) return 'No se ha encontrado. Puede que se haya eliminado desde otro dispositivo.';
-  if (status === 409) return 'Alguien ha cambiado esto mientras lo editabas. Recarga la página y repite la operación.';
+  if (status === 409) return 'Alguien ha cambiado esto mientras lo editabas. Recargá la página y repetí la operación.';
   if (status === 413) return 'El archivo es demasiado grande.';
-  if (status === 429) return 'Demasiados intentos seguidos. Espera unos segundos e inténtalo de nuevo.';
+  if (status === 429) return 'Demasiados intentos seguidos. Esperá unos segundos e intentalo de nuevo.';
   return ERROR_GENERICO;
 }

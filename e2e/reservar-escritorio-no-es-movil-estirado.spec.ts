@@ -63,7 +63,7 @@ test('en escritorio la hoja es una tarjeta legible, no una banda de 1280px', asy
   expect(Math.abs(centro - 640)).toBeLessThan(4);
 });
 
-test('en móvil la hoja sigue ocupando todo el ancho', async ({ page }) => {
+test('en el celular la hoja sigue ocupando todo el ancho', async ({ page }) => {
   // El arreglo de escritorio no puede encoger la hoja en un teléfono: ahí el
   // patrón correcto ES el panel a todo el ancho ("prácticamente full-screen
   // dentro del widget", el criterio explícito del rediseño).

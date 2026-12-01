@@ -83,7 +83,7 @@ test('los cinco softwares pedidos están, con fecha, y solo se dan pasos si cons
 
 test('nada promete que Centra haga la migración por ella (se retiró el 21-oct-2026)', () => {
   const texto = JSON.stringify([PASOS, ORIGENES, LIMITES_DE_LA_MIGRACION]).toLowerCase();
-  for (const mal of ['te la hacemos', 'lo hacemos nosotros', 'migración automática', 'migramos por ti', 'sin esfuerzo']) assert.ok(!texto.includes(mal), mal);
+  for (const mal of ['te la hacemos', 'lo hacemos nosotros', 'migración automática', 'migramos por vos', 'sin esfuerzo']) assert.ok(!texto.includes(mal), mal);
 });
 
 test('lo que se dice que el importador lee coincide con lo que de verdad lee', () => {
@@ -91,6 +91,6 @@ test('lo que se dice que el importador lee coincide con lo que de verdad lee', (
   const descripcion = PASOS.find(p => p.id === 'que-traes')!.descripcion.toLowerCase();
   for (const etiqueta of lee) {
     const primera = etiqueta.split(' ')[0].replace(/s$/, '');
-    assert.ok(descripcion.includes(primera), `«${etiqueta}» no se menciona en el paso «Decide qué datos traes»`);
+    assert.ok(descripcion.includes(primera), `«${etiqueta}» no se menciona en el paso «Decidí qué datos traés»`);
   }
 });

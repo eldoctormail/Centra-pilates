@@ -105,10 +105,10 @@ export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPa
           {uno.esRenovacion ? (
             <>
               {CON_MERCADOPAGO ? (
-                <p className="t-meta" style={{ margin: 0 }}>Tu cuota se ha renovado y está pendiente de pago. Puedes pagarla aquí con Mercado Pago.</p>
+                <p className="t-meta" style={{ margin: 0 }}>Tu cuota se ha renovado y está pendiente de pago. Podés pagarla acá con Mercado Pago.</p>
               ) : (
                 <>
-                  <p className="t-meta" style={{ margin: 0 }}>No se ha podido cobrar sola porque no tienes una tarjeta guardada.</p>
+                  <p className="t-meta" style={{ margin: 0 }}>No se ha podido cobrar sola porque no tenés una tarjeta guardada.</p>
                   <p className="t-meta" style={{ margin: 0 }}>Al pagarla con tarjeta, queda guardada y las próximas renovaciones se cobran solas.</p>
                 </>
               )}
@@ -125,13 +125,13 @@ export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPa
       ) : porPagar.length > 1 ? (
         <>
           <p className="t-card-title t-num" style={{ margin: 0 }}>{porPagar.length} recibos · {euros(total)}</p>
-          <p className="t-meta" style={{ margin: 0 }}>Págalos en Recibos, uno a uno.</p>
+          <p className="t-meta" style={{ margin: 0 }}>Pagalos en Recibos, uno a uno.</p>
           <Link href={hrefRecibos} className="btn btn--primary btn--full tap" style={{ marginTop: 'var(--s-1)' }}>Ver y pagar</Link>
         </>
       ) : renovacionSinPagoOnline && (
         <>
           <p className="t-card-title t-num" style={{ margin: 0 }}>{renovacionSinPagoOnline.concepto} · {euros(renovacionSinPagoOnline.importe)}</p>
-          <p className="t-meta" style={{ margin: 0 }}>{CON_MERCADOPAGO ? 'Tu cuota se ha renovado y está pendiente de pago. Págala en el estudio.' : 'No se ha podido cobrar sola porque no tienes una tarjeta guardada. Págala en el estudio.'}</p>
+          <p className="t-meta" style={{ margin: 0 }}>{CON_MERCADOPAGO ? 'Tu cuota se ha renovado y está pendiente de pago. Pagala en el estudio.' : 'No se ha podido cobrar sola porque no tenés una tarjeta guardada. Pagala en el estudio.'}</p>
         </>
       )}
     </section>

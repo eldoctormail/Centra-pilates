@@ -19,11 +19,11 @@ export const TEXTO_NORMAS_PENDIENTES = 'Antes de escribir, acepta las normas de 
 
 export const NORMAS_COMUNIDAD = {
   titulo: 'Normas de la comunidad',
-  intro: 'El chat y el tablón son para hablar con tu estudio y con tu instructora. Para escribir, aceptas estas normas:',
+  intro: 'El chat y el tablón son para hablar con tu estudio y con tu instructora. Para escribir, aceptás estas normas:',
   puntos: [
     'Tolerancia cero con los insultos, el acoso, las amenazas y el contenido sexual, violento, discriminatorio o que incite al odio.',
     'Nada de datos personales de otras personas, publicidad ni enlaces a sitios ajenos al estudio.',
-    'Si algo te molesta, denúncialo desde el propio mensaje o comentario, o bloquea a esa persona. Lo revisa tu estudio y, si hace falta, Centra.',
+    'Si algo te molesta, denuncialo desde el propio mensaje o comentario, o bloquea a esa persona. Lo revisa tu estudio y, si hace falta, Centra.',
     'El estudio puede retirar lo que no cumpla estas normas y cerrar la conversación.',
   ],
 } as const;

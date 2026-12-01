@@ -8,40 +8,40 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Una recuperación es una clase que le debes a un cliente. No es una sesión de bono ni un plan: vive
+        Una recuperación es una clase que le debés a un cliente. No es una sesión de bono ni un plan: vive
         aparte, tiene su propia fecha de caducidad y se ve en su ficha.
       </AyudaAntesDeEmpezar>
 
       <h2 style={{ ...h2, marginTop: 4 }}>Cuándo nace una recuperación</h2>
       <p>Las formas más habituales, y conviene distinguirlas:</p>
       <ul style={{ paddingLeft: 20, lineHeight: 1.7 }}>
-        <li><strong>Se la concedes tú</strong> desde su ficha, con el botón «Dar recuperación». Es lo normal cuando avisa de que no puede venir y quieres compensarla.</li>
-        <li><strong>Se genera sola</strong> cuando cancela <strong>a tiempo</strong> una clase que tenía por su clase fija, desde su app o desde el mostrador, si su plan le limita las clases por semana. Ahí no se le devuelve sesión de bono, porque no se le había descontado ninguna: la recuperación es la compensación. Sin límite semanal no se crea, porque puede volver a reservar cuando quiera y no le serviría de nada. Y si tienes activado el reparto al cerrar la semana (el punto siguiente), tampoco se crea al cancelar: le llega al cerrarla, y solo si no volvió a usar ese hueco.</li>
-        <li><strong>Sola al cerrar la semana</strong>, si activas «Dar recuperaciones solas al cerrar la semana»: a quien canceló a tiempo y no pudo recuperar el hueco, solo en planes con límite semanal.</li>
+        <li><strong>Se la concedés vos</strong> desde su ficha, con el botón «Dar recuperación». Es lo normal cuando avisa de que no puede venir y querés compensarla.</li>
+        <li><strong>Se genera sola</strong> cuando cancela <strong>a tiempo</strong> una clase que tenía por su clase fija, desde su app o desde el mostrador, si su plan le limita las clases por semana. Ahí no se le devuelve sesión de bono, porque no se le había descontado ninguna: la recuperación es la compensación. Sin límite semanal no se crea, porque puede volver a reservar cuando quiera y no le serviría de nada. Y si tenés activado el reparto al cerrar la semana (el punto siguiente), tampoco se crea al cancelar: le llega al cerrarla, y solo si no volvió a usar ese hueco.</li>
+        <li><strong>Sola al cerrar la semana</strong>, si activás «Dar recuperaciones solas al cerrar la semana»: a quien canceló a tiempo y no pudo recuperar el hueco, solo en planes con límite semanal.</li>
       </ul>
       <p>
         Cancelar una clase normal a tiempo con bono <strong>no</strong> genera recuperación: le devuelve la sesión a
-        su bono, que es lo que esperaría. Puedes leer cómo funciona esa ventana en{' '}
+        su bono, que es lo que esperaría. Podés leer cómo funciona esa ventana en{' '}
         <Link href="/ayuda/reservas/reglas-de-reserva-por-clase" style={enlace}>reglas de reserva</Link>.
       </p>
 
       <h2 style={h2}>Cuánto duran</h2>
       <p>
-        Lo decides tú en <strong>Configuración → Cómo reservan mis clientes</strong>, en la fila «Cancelar y
+        Lo decidís vos en <strong>Configuración → Cómo reservan mis clientes</strong>, en la fila «Cancelar y
         recuperar». Tres opciones: al final del mes siguiente (lo que viene puesto), al final del mes en
         curso, o un número de días que elijas.
       </p>
       <p>
-        Ese plazo se cuenta desde el día en que concedes la recuperación, <strong>no</strong> desde la clase que
-        se perdió. Es una diferencia pequeña que se nota cuando concedes una recuperación de una clase de hace
+        Ese plazo se cuenta desde el día en que concedés la recuperación, <strong>no</strong> desde la clase que
+        se perdió. Es una diferencia pequeña que se nota cuando concedés una recuperación de una clase de hace
         dos semanas.
       </p>
 
       <h2 style={h2}>Cuando un caso concreto necesita otra fecha</h2>
       <p>
-        Al conceder una recuperación puedes ponerle una <strong>fecha de caducidad propia</strong>, solo para
-        esa. Sirve para el caso de siempre: «se va tres meses y vuelve», y no quieres cambiar la política de
-        todo el estudio para una persona. Si dejas la fecha en blanco, manda la política.
+        Al conceder una recuperación podés ponerle una <strong>fecha de caducidad propia</strong>, solo para
+        esa. Sirve para el caso de siempre: «se va tres meses y vuelve», y no querés cambiar la política de
+        todo el estudio para una persona. Si dejás la fecha en blanco, manda la política.
       </p>
       <p>
         Lo único que no se puede es ponerle una fecha ya pasada: nacería caducada y además ocuparía sitio en su
@@ -51,8 +51,8 @@ export default function Contenido() {
       <h2 style={h2}>Cuántas puede guardar</h2>
       <p>
         De serie, un cliente puede tener <strong>como máximo cuatro recuperaciones vivas a la vez</strong>. Al
-        intentar darle una más te avisa y no la crea. Lo cambias en Configuración → Cómo reservan mis clientes →
-        Recuperaciones, de 1 a 20. Si bajas el número, quien ya tenga más las conserva; solo no se le da otra
+        intentar darle una más te avisa y no la crea. Lo cambiás en Configuración → Cómo reservan mis clientes →
+        Recuperaciones, de 1 a 20. Si bajás el número, quien ya tenga más las conserva; solo no se le da otra
         hasta que baje del tope.
       </p>
 

@@ -56,7 +56,7 @@ async function abrirContenido(page: Page, opts: {
     });
   }
   await page.goto('/configuracion?tab=descubre', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('button', { name: 'Añadir banner' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('button', { name: 'Agregar banner' })).toBeVisible({ timeout: 60_000 });
   return e;
 }
 
@@ -90,7 +90,7 @@ test('si no se puede guardar, lo dice en rojo, nunca «Guardado», y «Reintenta
     patch: (r) => (falla ? json(r, { message: 'fallo' }, 500) : r.fulfill({ status: 204, body: '' })),
   });
   await page.getByRole('button', { name: /Clase de prueba/ }).click();
-  await page.getByLabel('Texto corto').pressSequentially('Ven a probar', { delay: 15 });
+  await page.getByLabel('Texto corto').pressSequentially('Vení a probar', { delay: 15 });
 
   await expect(page.getByTestId('estado-guardado')).toContainText('No se ha guardado.', { timeout: 15_000 });
   await expect(page.locator('p[role="alert"]')).toBeVisible();
@@ -98,26 +98,26 @@ test('si no se puede guardar, lo dice en rojo, nunca «Guardado», y «Reintenta
   const intentos = e.patches.length;
   expect(intentos).toBeGreaterThan(0);
   // Lo tecleado no se pierde aunque no se haya guardado.
-  await expect(page.getByLabel('Texto corto')).toHaveValue('Ven a probar');
+  await expect(page.getByLabel('Texto corto')).toHaveValue('Vení a probar');
 
   falla = false;
   await page.getByTestId('estado-guardado').getByRole('button', { name: 'Reintentar' }).click();
   await expect(page.getByTestId('estado-guardado')).toHaveText('Guardado', { timeout: 15_000 });
   expect(e.patches.length).toBeGreaterThan(intentos);
-  expect(e.patches.at(-1)).toEqual({ texto: 'Ven a probar' });
+  expect(e.patches.at(-1)).toEqual({ texto: 'Vení a probar' });
 });
 
-test('«Añadir banner» y «Añadir aviso» abren lo que acaban de crear, y un banner sin foto no se deja publicar', async ({ page }) => {
+test('«Agregar banner» y «Agregar aviso» abren lo que acaban de crear, y un banner sin foto no se deja publicar', async ({ page }) => {
   const e = await abrirContenido(page);
-  await page.getByRole('button', { name: 'Añadir banner' }).click();
+  await page.getByRole('button', { name: 'Agregar banner' }).click();
   await expect(page.getByLabel('Título del banner')).toHaveValue('Nuevo banner', { timeout: 15_000 });
   expect(e.posts).toHaveLength(1);
   // Sin foto: el interruptor dice qué hace y por qué no se puede.
   const publicar = page.getByRole('switch', { name: 'Publicar en su app' });
   await expect(publicar).toBeDisabled();
-  await expect(page.getByText('Ponle una foto para poder publicarlo')).toBeVisible();
+  await expect(page.getByText('Ponele una foto para poder publicarlo')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Añadir aviso' }).click();
+  await page.getByRole('button', { name: 'Agregar aviso' }).click();
   await expect(page.getByLabel('Título del aviso')).toHaveValue('Nuevo aviso', { timeout: 15_000 });
   expect(e.posts).toHaveLength(2);
   await expect(page.getByText(/hoy su app no enseña estos avisos/)).toBeVisible();
@@ -125,7 +125,7 @@ test('«Añadir banner» y «Añadir aviso» abren lo que acaban de crear, y un 
 
 test('si falla crear el banner, no se abre nada y se dice en rojo (con contador)', async ({ page }) => {
   const e = await abrirContenido(page, { post: (r) => r.abort('failed') });
-  await page.getByRole('button', { name: 'Añadir banner' }).click();
+  await page.getByRole('button', { name: 'Agregar banner' }).click();
   await expect.poll(() => e.posts.length, { timeout: 15_000 }).toBeGreaterThan(0);
   await expect(page.locator('p[role="alert"]')).toBeVisible();
   await expect(page.getByLabel('Título del banner')).toHaveCount(0);

@@ -9,7 +9,7 @@ export async function cargarRecorrido(): Promise<{ ok: true; filas: FilaPaso[]; 
     if (!res.ok) return { ok: false, error: d.error ?? 'No se ha podido cargar el recorrido.' };
     return { ok: true, filas: Array.isArray(d.filas) ? d.filas : [], origen: d.origen ?? null, sinTabla: d.sinTabla === true };
   } catch {
-    return { ok: false, error: 'No hay conexión. Vuelve a intentarlo en un momento.' };
+    return { ok: false, error: 'No hay conexión. Volvé a intentarlo en un momento.' };
   }
 }
 
@@ -21,6 +21,6 @@ export async function guardarPaso(p: { paso: string; estado: EstadoPaso; nota?: 
     const d = (await res.json().catch(() => ({}))) as { error?: string };
     return res.ok ? { ok: true } : { ok: false, error: d.error ?? 'No se ha podido guardar.' };
   } catch {
-    return { ok: false, error: 'No hay conexión: no se ha guardado. Vuelve a intentarlo.' };
+    return { ok: false, error: 'No hay conexión: no se ha guardado. Volvé a intentarlo.' };
   }
 }

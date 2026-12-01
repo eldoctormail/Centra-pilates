@@ -50,18 +50,18 @@ export async function entrarConCodigoDelCorreo(email: string, codigo: string, cl
     });
     data = await res.json().catch(() => null);
   } catch {
-    return { error: 'No hemos podido comprobar el código. Revisa tu conexión e inténtalo de nuevo.' };
+    return { error: 'No hemos podido comprobar el código. Revisá tu conexión e intentalo de nuevo.' };
   }
   if (!data?.ok || !data.session) {
     return {
-      error: data?.error ?? 'No hemos podido comprobar el código. Inténtalo de nuevo.',
+      error: data?.error ?? 'No hemos podido comprobar el código. Intentalo de nuevo.',
       errorCode: data?.errorCode,
       // Solo si el servidor los ha contado de verdad (ver la ruta).
       intentosRestantes: typeof data?.intentosRestantes === 'number' ? data.intentosRestantes : undefined,
     };
   }
   const { error } = await (await clienteDeLaSesion(cliente)).setSession(data.session);
-  if (error) return { error: 'El código era correcto, pero no hemos podido abrir tu sesión. Inténtalo de nuevo.' };
+  if (error) return { error: 'El código era correcto, pero no hemos podido abrir tu sesión. Intentalo de nuevo.' };
   return { ok: true };
 }
 
@@ -129,7 +129,7 @@ export function useCodigoDelCorreo(email: string, reenviar: () => Promise<Result
 
   const verificar = useCallback(async (valor: string): Promise<boolean> => {
     if (valor.length !== LONGITUD_OTP) { setError(`El código tiene ${LONGITUD_OTP} cifras.`); return false; }
-    if (!email.trim()) { setError('Escribe el email al que te ha llegado el código.'); return false; }
+    if (!email.trim()) { setError('Escribí el email al que te ha llegado el código.'); return false; }
     setError(''); setFallo(null); setVerificando(true);
     const res = await entrarConCodigoDelCorreo(email, valor, cliente);
     if (!('error' in res)) { setVerificando(false); alEntrar?.(); return true; }

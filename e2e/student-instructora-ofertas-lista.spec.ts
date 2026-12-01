@@ -79,7 +79,7 @@ async function montarLista(page: Page, opciones: { marcarFalla?: boolean } = {})
     if (cuerpo.accion === 'asistio') contador.asistio++;
     if (cuerpo.accion === 'deshacer') contador.deshacer++;
     contador.reservas.push(cuerpo.reservaId ?? '');
-    if (opciones.marcarFalla) return json(route, { error: 'No hemos podido guardar la lista. Vuelve a intentarlo.' }, 500);
+    if (opciones.marcarFalla) return json(route, { error: 'No hemos podido guardar la lista. Volvé a intentarlo.' }, 500);
     const nuevo = cuerpo.accion === 'asistio' ? 'asistio' : 'por-marcar';
     estados[cuerpo.reservaId ?? ''] = nuevo;
     return json(route, { ok: true, estado: nuevo });

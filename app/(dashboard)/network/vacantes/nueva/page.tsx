@@ -28,7 +28,7 @@ export default function NuevaVacanteNetworkPage() {
 
   async function publicar() {
     if (!titulo.trim() || !descripcion.trim() || especialidades.length === 0) {
-      setError('Completa el título, la descripción y al menos una especialidad.');
+      setError('Completá el título, la descripción y al menos una especialidad.');
       return;
     }
     setGuardando(true); setError('');
@@ -47,7 +47,7 @@ export default function NuevaVacanteNetworkPage() {
         <ArrowLeft size={14} /> Volver a mis vacantes
       </Link>
 
-      <PageHeader title="Nueva vacante" description="Publica lo que buscas — la instructora aplicará directamente." />
+      <PageHeader title="Nueva vacante" description="Publicá lo que buscás — la instructora aplicará directamente." />
 
       <div className={`${cardCls} p-6 space-y-4`}>
         <div>
@@ -109,7 +109,7 @@ export default function NuevaVacanteNetworkPage() {
           {guardando ? 'Creando…' : 'Crear borrador'}
         </button>
         <p className="text-[11.5px] text-muted-foreground">
-          Se guarda como borrador — la publicas de verdad desde su ficha.
+          Se guarda como borrador — la publicás de verdad desde su ficha.
         </p>
       </div>
     </div>

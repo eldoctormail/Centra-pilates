@@ -17,7 +17,7 @@ test('⚠️ solo esos tres campos: rol, email, estudio o activo no pasan aunque
 });
 
 test('sin nombre, o con uno demasiado largo, no se guarda y señala el campo', () => {
-  assert.deepEqual(leerCambiosPerfil({ nombre: '   ' }), { ok: false, error: 'Escribe tu nombre.', campo: 'nombre' });
+  assert.deepEqual(leerCambiosPerfil({ nombre: '   ' }), { ok: false, error: 'Escribí tu nombre.', campo: 'nombre' });
   const largo = leerCambiosPerfil({ nombre: 'a'.repeat(MAX_NOMBRE + 1) });
   assert.equal(largo.ok, false);
   assert.equal(!largo.ok && largo.campo, 'nombre');
@@ -39,7 +39,7 @@ test('teléfonos: formatos normales sí; letras, pocos dígitos o demasiados, no
   for (const bueno of ['600112233', '+34 600 11 22 33', '+34 (600) 112-233', '91 123 45 67']) {
     assert.equal(leerCambiosPerfil({ telefono: bueno }).ok, true, bueno);
   }
-  for (const malo of ['llámame', '12345', '+34 600 11 22 33 44 55 66', '600112233;drop', 42]) {
+  for (const malo of ['llamame', '12345', '+34 600 11 22 33 44 55 66', '600112233;drop', 42]) {
     const r = leerCambiosPerfil({ telefono: malo });
     assert.equal(r.ok, false, String(malo));
     assert.equal(!r.ok && r.campo, 'telefono');

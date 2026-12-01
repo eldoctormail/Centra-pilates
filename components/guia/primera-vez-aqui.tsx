@@ -79,7 +79,7 @@ export function PrimeraVezAqui() {
     <div className="mb-4 flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-2.5">
       <BookOpen size={15} className="text-brand-secondary shrink-0" />
       <p className="flex-1 min-w-0 text-[12px] text-muted-foreground">
-        <span className="font-medium text-foreground">¿Primera vez aquí?</span>{' '}
+        <span className="font-medium text-foreground">¿Primera vez acá?</span>{' '}
         {capitulo.resumen}{' '}
         <Link href={`/primeros-pasos/${capitulo.id}`} className="font-semibold text-brand-secondary hover:underline whitespace-nowrap">
           Ver guía

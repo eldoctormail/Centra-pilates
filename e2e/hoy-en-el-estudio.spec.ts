@@ -102,7 +102,7 @@ test('una respuesta vacía del servidor no tumba la home', async ({ page }) => {
 
   const agenda = page.getByRole('region', { name: 'Hoy en el estudio' });
   await expect(agenda).toBeVisible();
-  await expect(agenda.getByText('Hoy no tienes clases')).toBeVisible();
+  await expect(agenda.getByText('Hoy no tenés clases')).toBeVisible();
   // El resto de la home sigue en pie.
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });

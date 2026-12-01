@@ -187,7 +187,7 @@ export function estado(m: MiembroCompleto, rolViewer: Rol, ahora: Date): EstadoT
   }
 
   if (situacion === 'direccion') {
-    return { situacion, etiqueta: 'Tu cuenta', titulo: 'Eres tú', pie: 'Tu ficha no cuenta en el coste del equipo.' };
+    return { situacion, etiqueta: 'Tu cuenta', titulo: 'Sos vos', pie: 'Tu ficha no cuenta en el coste del equipo.' };
   }
   if (situacion === 'mostrador') {
     return {
@@ -208,7 +208,7 @@ export function estado(m: MiembroCompleto, rolViewer: Rol, ahora: Date): EstadoT
     return {
       situacion, etiqueta: 'Sin actividad',
       titulo: `Sin clases desde hace ${semanas} semana${semanas === 1 ? '' : 's'}`,
-      pie: '¿Sigue en el equipo? Revisa si hay que desactivarla.',
+      pie: '¿Sigue en el equipo? Revisá si hay que desactivarla.',
     };
   }
   if (situacion === 'flojo') {

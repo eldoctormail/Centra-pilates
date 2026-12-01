@@ -20,7 +20,7 @@ const RESERVA_ID = /^res-[A-Za-z0-9_-]{1,140}$/;
 export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeApuntarEnClase(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para pasar lista.' }, { status: 403 });
+  if (!puedeApuntarEnClase(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para pasar lista.' }, { status: 403 });
 
   const cuerpo = await req.json().catch(() => null) as { reservaId?: unknown } | null;
   const reservaId = typeof cuerpo?.reservaId === 'string' && RESERVA_ID.test(cuerpo.reservaId) ? cuerpo.reservaId : null;

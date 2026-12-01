@@ -22,7 +22,7 @@ async function abrir(page: Page, responder: (route: Route) => Promise<void>) {
     await responder(route);
   });
   await page.goto(RUTA);
-  const recuadro = page.getByRole('region', { name: 'Descárgala en Word, lista para rellenar' });
+  const recuadro = page.getByRole('region', { name: 'Descargala en Word, lista para rellenar' });
   await expect(recuadro).toBeVisible();
   // Que React haya tomado ya el formulario. Si no, con varias pestañas a la vez
   // (CPU compartida) el clic llegaba antes de hidratar, el formulario se enviaba
@@ -46,7 +46,7 @@ test('manda email, estudio y la casilla, y confirma solo cuando el servidor dice
   await recuadro.getByRole('button', { name: 'Enviármela' }).click();
 
   await expect(recuadro.getByRole('status')).toContainText('Te la hemos enviado a ana@example.com');
-  await expect(recuadro.getByRole('status')).toContainText('confírmalas con el botón del correo');
+  await expect(recuadro.getByRole('status')).toContainText('confirmalas con el botón del correo');
   expect(peticiones).toHaveLength(1);
   expect(peticiones[0]).toMatchObject({
     recurso: 'plantilla-politica-cancelacion',
@@ -67,10 +67,10 @@ test('sin marcar la casilla no se piden novedades', async ({ page }) => {
 });
 
 for (const caso of [
-  { nombre: '400 con mensaje', responder: (r: Route) => r.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"Escribe un email válido."}' }), espera: 'Escribe un email válido.' },
-  { nombre: '503 del servidor', responder: (r: Route) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"No hemos podido enviártela ahora mismo. Vuelve a intentarlo en un rato."}' }), espera: 'No hemos podido enviártela ahora mismo' },
-  { nombre: '500 sin cuerpo', responder: (r: Route) => r.fulfill({ status: 500, body: '' }), espera: 'No hemos podido enviártela. Vuelve a intentarlo en un rato.' },
-  { nombre: 'red caída', responder: (r: Route) => r.abort('failed'), espera: 'Revisa tu conexión' },
+  { nombre: '400 con mensaje', responder: (r: Route) => r.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"Escribí un email válido."}' }), espera: 'Escribí un email válido.' },
+  { nombre: '503 del servidor', responder: (r: Route) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"No hemos podido enviártela ahora mismo. Volvé a intentarlo en un rato."}' }), espera: 'No hemos podido enviártela ahora mismo' },
+  { nombre: '500 sin cuerpo', responder: (r: Route) => r.fulfill({ status: 500, body: '' }), espera: 'No hemos podido enviártela. Volvé a intentarlo en un rato.' },
+  { nombre: 'red caída', responder: (r: Route) => r.abort('failed'), espera: 'Revisá tu conexión' },
 ]) {
   test(`si el servidor dice que no (${caso.nombre}), no dice que la ha enviado`, async ({ page }) => {
     const { recuadro, peticiones } = await abrir(page, caso.responder);
@@ -88,6 +88,6 @@ test('un email mal escrito ni siquiera sale del navegador', async ({ page }) => 
   const { recuadro, peticiones } = await abrir(page, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
   await recuadro.getByLabel('Tu email').fill('ana@');
   await recuadro.getByRole('button', { name: 'Enviármela' }).click();
-  await expect(recuadro.getByRole('alert')).toContainText('Escribe un email válido.');
+  await expect(recuadro.getByRole('alert')).toContainText('Escribí un email válido.');
   expect(peticiones).toHaveLength(0);
 });

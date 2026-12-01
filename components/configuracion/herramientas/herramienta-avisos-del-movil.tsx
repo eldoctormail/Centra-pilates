@@ -109,8 +109,8 @@ export function HerramientaAvisosDelMovil({ showToast }: { showToast: MostrarToa
  * dice. El texto se edita AQUÍ y se guarda al salir del campo.
  */
 type Canal = { nombre: string; nota?: string };
-const CANALES_LARGO: Canal[] = [{ nombre: 'En su móvil' }, { nombre: 'Correo' }, { nombre: 'WhatsApp', nota: 'si lo tienes conectado' }];
-const CANALES_CORTO: Canal[] = [{ nombre: 'En su móvil' }];
+const CANALES_LARGO: Canal[] = [{ nombre: 'En su celular' }, { nombre: 'Correo' }, { nombre: 'WhatsApp', nota: 'si lo tenés conectado' }];
+const CANALES_CORTO: Canal[] = [{ nombre: 'En su celular' }];
 
 function Recordatorios({ showToast, textos }: { showToast: MostrarToast; textos: TextosPropios }) {
   const { studio, updateStudio } = useStudio();
@@ -167,7 +167,7 @@ function Recordatorios({ showToast, textos }: { showToast: MostrarToast; textos:
   return (
     <section aria-label="Recordatorios de clase" className="flex flex-col gap-3">
       <p className="text-[13.5px] text-muted-foreground">
-        Elige qué recordatorios reciben tus clientes antes de su clase. Cada uno se enciende o se apaga por separado.
+        Elegí qué recordatorios reciben tus clientes antes de su clase. Cada uno se enciende o se apaga por separado.
       </p>
       {recordatorios.map(r => (
         <div key={r.evento} data-testid={`recordatorio-${r.evento}`} data-activo={r.activo}
@@ -205,14 +205,14 @@ function Recordatorios({ showToast, textos }: { showToast: MostrarToast; textos:
               <p className="mt-1.5 text-[12px] text-muted-foreground">Cada cliente puede apagar cualquiera de estos canales desde su app.</p>
 
               {textos.fallo
-                ? <p className="mt-4 text-[13px] text-destructive">No hemos podido cargar el texto. Recarga la página.</p>
+                ? <p className="mt-4 text-[13px] text-destructive">No hemos podido cargar el texto. Recargá la página.</p>
                 : !textos.propios
                   ? <p className="mt-4 text-[13px] text-muted-foreground">Cargando el texto…</p>
                   : <TextoEnLinea evento={r.evento} textos={textos} />}
             </>
           ) : (
             <p className="mt-4 rounded-[10px] bg-muted/60 px-3 py-2 text-[13px] text-muted-foreground">
-              Apagado: no se envía este aviso por ningún canal. Enciéndelo cuando quieras; tus ajustes se conservan.
+              Apagado: no se envía este aviso por ningún canal. Encendelo cuando quieras; tus ajustes se conservan.
             </p>
           )}
         </div>
@@ -385,7 +385,7 @@ function Antelacion({ showToast }: { showToast: MostrarToast }) {
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Primer recordatorio" description="En su móvil, por correo y por WhatsApp si lo tienes conectado.">
+        <Field label="Primer recordatorio" description="En su celular, por correo y por WhatsApp si lo tenés conectado.">
           <div className="flex items-center gap-3">
             <Interruptor on={largoActivo} onChange={v => void guardar({ recordatorioLargoActivo: v })} ariaLabel="Enviar el primero" ocupado={guardando} disabled={guardando} />
             <select
@@ -396,7 +396,7 @@ function Antelacion({ showToast }: { showToast: MostrarToast }) {
             </select>
           </div>
         </Field>
-        <Field label="Segundo recordatorio" description="Solo en su móvil, justo antes de la clase.">
+        <Field label="Segundo recordatorio" description="Solo en su celular, justo antes de la clase.">
           <div className="flex items-center gap-3">
             <Interruptor on={cortoActivo} onChange={v => void guardar({ recordatorioCortoActivo: v })} ariaLabel="Enviar el segundo" ocupado={guardando} disabled={guardando} />
             <select
@@ -431,12 +431,12 @@ function Textos({ showToast, textos, sinRecordatorios = false }: { showToast: Mo
     setGuardando(null);
     if (!r.ok) { showToast(r.error, { variant: 'error' }); return; }
     setApagados(siguiente);
-    showToast(encendido ? 'Aviso encendido: les llegará al móvil.' : 'Aviso apagado: ya no les llegará al móvil (sigue en su app).');
+    showToast(encendido ? 'Aviso encendido: les llegará al celular.' : 'Aviso apagado: ya no les llegará al celular (sigue en su app).');
   }
   const datosDe = useDatosDe();
   const panelNuevo = usePanelNuevo();
 
-  if (fallo) return <p className="text-sm text-destructive">No hemos podido cargar los textos. Recarga la página.</p>;
+  if (fallo) return <p className="text-sm text-destructive">No hemos podido cargar los textos. Recargá la página.</p>;
   if (!propios || !studioId) return <p className="text-sm text-muted-foreground">Cargando los textos…</p>;
 
   return (
@@ -444,7 +444,7 @@ function Textos({ showToast, textos, sinRecordatorios = false }: { showToast: Mo
       <div>
         <h3 className="text-sm font-semibold">Lo que dicen los avisos</h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          El texto que ve cada cliente en su móvil y en los avisos de su app. Si no cambias nada, sale el de Centra.
+          El texto que ve cada cliente en su celular y en los avisos de su app. Si no cambiás nada, sale el de Centra.
         </p>
       </div>
       {TIPOS_CON_TEXTO_EDITABLE.filter(g => !sinRecordatorios || !g.tipos.some(x => x.evento === EVENTOS.RECORDATORIO_24H || x.evento === EVENTOS.RECORDATORIO_1H)).map(grupo => (
@@ -503,7 +503,7 @@ function Fila({ evento, nombre, enLista, datos, onEditar, encendido, ocupado, on
         <p className="text-xs text-muted-foreground mt-0.5 truncate">{muestra.title} · {muestra.body}</p>
         {enLista.yaNoSeUsa && (
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            Llevaba algo que este aviso ya no incluye, así que sale el original. Ábrelo para escribir otro.
+            Llevaba algo que este aviso ya no incluye, así que sale el original. Abrilo para escribir otro.
           </p>
         )}
       </div>
@@ -552,8 +552,8 @@ function Editor({ evento, nombre, propio, studioId, onCerrar, onGuardado }: {
     setOcupado(false);
     if (!res.ok) { setErrorServidor(res.error); return; }
     setPrueba(res.dispositivos === 1
-      ? 'Enviada a tu dispositivo. Si en un minuto no te ha llegado, abre la app de tu estudio en el móvil y vuelve a probar.'
-      : `Enviada a tus ${res.dispositivos} dispositivos. Si en un minuto no te ha llegado, abre la app de tu estudio en el móvil y vuelve a probar.`);
+      ? 'Enviada a tu dispositivo. Si en un minuto no te ha llegado, abre la app de tu estudio en el celular y vuelve a probar.'
+      : `Enviada a tus ${res.dispositivos} dispositivos. Si en un minuto no te ha llegado, abre la app de tu estudio en el celular y vuelve a probar.`);
   }
 
   async function restaurar() {
@@ -576,7 +576,7 @@ function Editor({ evento, nombre, propio, studioId, onCerrar, onGuardado }: {
       </Field>
       {variables.length > 0 && (
         <div>
-          <p className="text-xs text-muted-foreground mb-1.5">Toca para añadir al texto lo que cambia en cada aviso:</p>
+          <p className="text-xs text-muted-foreground mb-1.5">Tocá para agregar al texto lo que cambia en cada aviso:</p>
           <div className="flex flex-wrap gap-1.5">
             {variables.map(v => (
               <button

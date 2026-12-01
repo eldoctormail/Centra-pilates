@@ -29,13 +29,13 @@ async function pedir<T>(ruta: string, init?: RequestInit): Promise<T> {
     const cuerpo = await res.json().catch(() => null) as { codigo?: string } | null;
     if (cuerpo?.codigo === 'MFA_REQUERIDO') {
       window.dispatchEvent(new Event(EVENTO_MFA_REQUERIDO));
-      throw new SinAcceso('mfa-requerido', 'Confirma tu identidad con la verificación en dos pasos.');
+      throw new SinAcceso('mfa-requerido', 'Confirmá tu identidad con la verificación en dos pasos.');
     }
     throw new SinAcceso('no-eres-del-equipo', 'Esta zona es solo para el equipo de Centra.');
   }
   if (res.status === 403) {
     const cuerpo = await res.json().catch(() => ({ error: '' }));
-    throw new SinAcceso('te-falta-permiso', cuerpo.error || 'No tienes permiso para ver esto.');
+    throw new SinAcceso('te-falta-permiso', cuerpo.error || 'No tenés permiso para ver esto.');
   }
   if (!res.ok) {
     const cuerpo = await res.json().catch(() => ({ error: '' }));

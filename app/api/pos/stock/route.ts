@@ -208,9 +208,9 @@ function mensajeErrorStock(codigo: string): string {
   const b = partes[1] ?? '';
   switch (clave) {
     case 'SIN_CONTROL_DE_STOCK':
-      return `«${a}» no lleva control de existencias. Actívalo en el artículo antes de mover stock.`;
+      return `«${a}» no lleva control de existencias. Activalo en el artículo antes de mover stock.`;
     case 'STOCK_NEGATIVO':
-      return `No puedes quitar tantas: de «${a}» solo hay ${b}.`;
+      return `No podés quitar tantas: de «${a}» solo hay ${b}.`;
     case 'AJUSTE_SIN_CAMBIO':
       return `Ya hay ${a}: no hay nada que ajustar.`;
     case 'TIPO_MOVIMIENTO_INVALIDO':

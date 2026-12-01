@@ -155,7 +155,7 @@ test.describe('La hora de inicio vacía se avisa, no rompe la pantalla', () => {
     const hora = page.locator('input[type="time"]').first();
     await hora.fill('');
 
-    await expect(page.getByText('Elige la hora de inicio.')).toBeVisible();
+    await expect(page.getByText('Elegí la hora de inicio.')).toBeVisible();
     await expect(hora).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByRole('button', { name: /^Crear/ })).toBeDisabled();
     // Sigue la pantalla: si el render lanzara, «Nueva clase semanal» habría desaparecido.
@@ -170,10 +170,10 @@ test.describe('La hora de inicio vacía se avisa, no rompe la pantalla', () => {
 
     const hora = page.locator('input[type="time"]').first();
     await hora.fill('');
-    await expect(page.getByText('Elige la hora de inicio.')).toBeVisible();
+    await expect(page.getByText('Elegí la hora de inicio.')).toBeVisible();
     await hora.fill('18:30');
 
-    await expect(page.getByText('Elige la hora de inicio.')).toHaveCount(0);
+    await expect(page.getByText('Elegí la hora de inicio.')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Crear \d+ clases/ })).toBeEnabled();
   });
 });

@@ -48,7 +48,7 @@ test.describe('Entrar sin confirmar el email deja de ser un callejón sin salida
     await page.goto('/login');
     await entrarPorLogin(page, 'nueva@ejemplo.com', 'miContrasena1');
 
-    await expect(page.getByRole('heading', { name: 'Verifica tu correo' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Verificá tu correo' })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('nueva@ejemplo.com')).toBeVisible();
   });
 
@@ -64,7 +64,7 @@ test.describe('Entrar sin confirmar el email deja de ser un callejón sin salida
     await entrarPorLogin(page, 'quien@ejemplo.com', 'loQueSea1');
 
     await expect(await avisoDelLogin(page, 'Email o contraseña incorrectos')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Verifica tu correo' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Verificá tu correo' })).toHaveCount(0);
   });
 
   test('al reenviar el código desde esa pantalla, la petición sale de verdad', async ({ page }) => {
@@ -76,11 +76,11 @@ test.describe('Entrar sin confirmar el email deja de ser un callejón sin salida
 
     await page.goto('/login');
     await entrarPorLogin(page, 'nueva@ejemplo.com', 'miContrasena1');
-    await expect(page.getByRole('heading', { name: 'Verifica tu correo' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Verificá tu correo' })).toBeVisible({ timeout: 30_000 });
 
     await page.getByRole('button', { name: /Reenviar código/ }).click();
 
-    await expect(page.getByText('Código reenviado. Revisa tu correo.')).toBeVisible();
+    await expect(page.getByText('Código reenviado. Revisá tu correo.')).toBeVisible();
     expect(pedido, 'la petición de reenvío tiene que salir de verdad').toBe(true);
   });
 });
@@ -108,7 +108,7 @@ test.describe('Crear la cuenta de alguien del equipo desde el panel', () => {
     await seedSesion(page);
     await page.goto('/interno/equipo');
 
-    await page.getByRole('button', { name: 'Añadir a alguien' }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Agregar a alguien' }).click({ timeout: 30_000 });
     await page.getByPlaceholder('Email').fill('alex@tentare.app');
     await page.getByPlaceholder('Nombre').fill('Álex');
     await page.getByPlaceholder('Cargo (opcional)').fill('Soporte');
@@ -135,7 +135,7 @@ test.describe('Crear la cuenta de alguien del equipo desde el panel', () => {
     await seedSesion(page);
     await page.goto('/interno/equipo');
 
-    await page.getByRole('button', { name: 'Añadir a alguien' }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Agregar a alguien' }).click({ timeout: 30_000 });
     await page.getByPlaceholder('Email').fill('meri@tentare.app');
     await page.getByPlaceholder('Nombre').fill('Meri');
     await page.getByPlaceholder(/Contraseña inicial/).fill('estaSeIgnora1');
@@ -151,18 +151,18 @@ test.describe('Crear la cuenta de alguien del equipo desde el panel', () => {
     await page.route('**/api/interno/equipo', route => {
       if (route.request().method() !== 'POST') return route.fallback();
       return json(route, {
-        error: 'alex@tentare.app no tiene cuenta todavía. Ponle una contraseña inicial de al menos 8 caracteres y se la creamos aquí mismo.',
+        error: 'alex@tentare.app no tiene cuenta todavía. Ponele una contraseña inicial de al menos 8 caracteres y se la creamos acá mismo.',
       }, 400);
     });
     await seedSesion(page);
     await page.goto('/interno/equipo');
 
-    await page.getByRole('button', { name: 'Añadir a alguien' }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Agregar a alguien' }).click({ timeout: 30_000 });
     await page.getByPlaceholder('Email').fill('alex@tentare.app');
     await page.getByPlaceholder('Nombre').fill('Álex');
     await page.getByRole('checkbox', { name: /Ver estudios y su ficha/ }).check();
     await page.getByRole('button', { name: 'Dar de alta' }).click();
 
-    await expect(page.getByText(/Ponle una contraseña inicial de al menos 8 caracteres/)).toBeVisible();
+    await expect(page.getByText(/Ponele una contraseña inicial de al menos 8 caracteres/)).toBeVisible();
   });
 });

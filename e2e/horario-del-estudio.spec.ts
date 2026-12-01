@@ -77,10 +77,10 @@ test.describe('Configuración > Estudio > Horario', () => {
 
     await expect(page.getByRole('heading', { level: 2, name: 'Horario', exact: true })).toBeVisible({ timeout: 30_000 });
     // Lunes está abierto: sus inputs de hora son visibles.
-    await expect(page.getByLabel('Abre el lunes')).toBeVisible();
+    await expect(page.getByLabel('Abrí el lunes')).toBeVisible();
     // Domingo está cerrado: se ve el texto "Cerrado" en su fila, no inputs de hora.
     await expect(page.getByText('Cerrado', { exact: true }).first()).toBeVisible();
-    await expect(page.getByLabel('Abre el domingo')).toHaveCount(0);
+    await expect(page.getByLabel('Abrí el domingo')).toHaveCount(0);
 
     let payloadGuardado: unknown[] | null = null;
     await page.route('**/rest/v1/studio_horario**', async route => {

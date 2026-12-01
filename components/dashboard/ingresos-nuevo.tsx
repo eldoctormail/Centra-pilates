@@ -36,7 +36,7 @@ export const ejeMes = (clave: string) => MESES_LARGOS[Number(clave.slice(5, 7)) 
 
 /** Lo que va al lado del número de ingresos: la variación y contra qué. */
 export function ladoIngresos(actual: number, anterior: number, mesAnterior: string): { arriba?: ReactNode; abajo: ReactNode } {
-  if (actual === 0 && anterior === 0) return { abajo: 'Aún no has cobrado nada este mes' };
+  if (actual === 0 && anterior === 0) return { abajo: 'Aún no cobraste nada este mes' };
   if (anterior === 0) return { abajo: `Sin cobros en ${mesAnterior} a estas alturas` };
   const pct = Math.round(((actual - anterior) / anterior) * 100);
   const color = pct > 0 ? 'var(--success)' : pct < 0 ? 'var(--destructive)' : 'var(--muted-foreground)';
@@ -80,7 +80,7 @@ export function GraficaIngresos({ recibos, hoy, alDia, href, pie }: {
           puntos={serie.map(m => ({ eje: ejeMes(m.clave), nombre: nombreMes(m.clave) + (m.actual ? ' (va a medias)' : ''), valor: m.total }))}
           formato={formatoEuros}
           formatoEje={formatoEjeEuros}
-          vacio="Aquí verás lo que cobras cada mes en cuanto cobres la primera cuota o el primer bono."
+          vacio="Acá verás lo que cobrás cada mes en cuanto cobres la primera cuota o el primer bono."
         />
       </CifraPrivada>
     </TarjetaGrafica>

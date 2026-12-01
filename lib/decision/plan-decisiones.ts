@@ -9,7 +9,7 @@
 import { tieneFeature, planDeFila } from '../billing/entitlements.ts';
 
 export const SIN_PLAN_DECISIONES = 'Tu plan no incluye el Centro de Control';
-export const PLAN_SIN_COMPROBAR = 'No se ha podido comprobar tu plan. Vuelve a intentarlo.';
+export const PLAN_SIN_COMPROBAR = 'No se ha podido comprobar tu plan. Volvé a intentarlo.';
 
 /**
  * Lo que responde la ruta según la fila del estudio: `null` si puede seguir.

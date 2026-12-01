@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para ver esto' }, { status: 403 });
+  if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para ver esto' }, { status: 403 });
 
   const { data, error } = await admin
     .from('red_verificaciones_experiencia')

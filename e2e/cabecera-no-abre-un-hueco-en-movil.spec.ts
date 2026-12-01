@@ -70,7 +70,7 @@ async function altoColumnaTitulo(page: Page): Promise<number> {
 }
 
 for (const ruta of ['/cobros', '/clientas', '/calendario']) {
-  test(`en móvil, la cabecera de ${ruta} no abre un hueco de 16rem`, async ({ page }) => {
+  test(`en el celular, la cabecera de ${ruta} no abre un hueco de 16rem`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await montar(page, ruta);
 

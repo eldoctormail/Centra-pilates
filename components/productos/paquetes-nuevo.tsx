@@ -105,7 +105,7 @@ export function CifrasPaquetes({ planes, suscripciones, verFinanzas, onTipo }: {
         valor={String(c.aLaVenta)}
         arriba={c.total > c.aLaVenta ? `de ${c.total}` : undefined}
         abajo={c.total === 0
-          ? 'Aún no vendes nada'
+          ? 'Aún no vendés nada'
           : pendientes > 0
             ? <span style={{ color: 'var(--warning)' }}>{pendientes} sin poner a la venta</span>
             : c.total === 1 ? 'tu tarifa está a la venta' : 'todas tus tarifas'}
@@ -225,7 +225,7 @@ export function TarjetaPlanNueva({ plan, clientas, cobertura, mueveDinero, onEdi
           // se dice en claro, no con un «Inactivo» pequeño y gris.
           <div data-testid="plan-sin-vender" className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted px-3 py-2">
             <span className="text-[12px] font-medium text-foreground">
-              {plan.precio > 0 ? 'No está a la venta: no sale en la Caja ni en la web' : 'Borrador: ponle precio y ponla a la venta'}
+              {plan.precio > 0 ? 'No está a la venta: no sale en la Caja ni en la web' : 'Borrador: ponele precio y ponela a la venta'}
             </span>
             {mueveDinero && plan.precio > 0 && (
               <button type="button" onClick={onPonerALaVenta} className="rounded-full border border-border bg-card px-3 py-1 text-[12px] font-semibold text-foreground transition-colors hover:bg-muted">
@@ -429,8 +429,8 @@ const VACIO_TIPO: Record<TipoPlan, { titulo: string; texto: string; ejemplos: { 
     accion: 'Crear una cuota',
   },
   BONO: {
-    titulo: 'Vende clases por adelantado',
-    texto: 'Un bono es un puñado de sesiones que se gastan al reservar. Tú decides cuándo caduca y para qué clases vale.',
+    titulo: 'Vendé clases por adelantado',
+    texto: 'Un bono es un puñado de sesiones que se gastan al reservar. Vos decidís cuándo caduca y para qué clases vale.',
     ejemplos: [
       { accion: 'Bono de 10 clases de Reformer', cuando: 'que solo vale para Reformer' },
       { accion: 'Bono de 5 clases', cuando: 'que caduca a los 2 meses' },
@@ -459,7 +459,7 @@ export function VacioPaquetes({ tipo, puedeCrear, onCrear }: { tipo?: TipoPlan; 
         imagen="paquetes"
         tono="magenta"
         Icono={Package}
-        titulo="Pon a la venta tu primera cuota o bono"
+        titulo="Poné a la venta tu primera cuota o bono"
         texto={`Es lo que tus clientes compran para venir a clase. En cuanto lo pongas a la venta, sale en tu página y en la Caja.${puedeCrear ? '' : ` ${SIN_PERMISO}`}`}
         ejemplos={[
           { accion: 'Una cuota mensual', cuando: 'que se renueva sola cada mes' },

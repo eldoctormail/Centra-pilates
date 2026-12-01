@@ -189,7 +189,7 @@ export function FormularioNuevaClase({
   const repite = puedeRepetir && repetir;
   const hastaMaximo = fecha ? masDias(fecha, MAX_DIAS_REPETICION) : '';
   const problemaRepeticion = !repite ? null
-    : dias.length === 0 ? 'Elige al menos un día.'
+    : dias.length === 0 ? 'Elegí al menos un día.'
     : !hasta || hasta < fecha ? 'La fecha final tiene que ser la de la primera clase o posterior.'
     : hasta > hastaMaximo ? 'Como mucho, hasta un año después de la primera clase.'
     : null;
@@ -250,7 +250,7 @@ export function FormularioNuevaClase({
   const alLlenarse = fraseAlLlenarse(studio, tipo);
   const hrefTipos = puedeAbrirEnConfiguracion(rol, HREF_TIPOS_DE_CLASE) ? HREF_TIPOS_DE_CLASE : null;
 
-  const origenPlazas = form.aforoTocado ? 'lugares elegidos por ti'
+  const origenPlazas = form.aforoTocado ? 'lugares elegidos por vos'
     : tipo?.aforoPorDefecto != null ? 'lugares por defecto de este tipo de clase'
     : 'lugares de la sala';
 
@@ -308,11 +308,11 @@ export function FormularioNuevaClase({
       <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
         <FormField
           label="Tipo de clase"
-          description={tipoArchivado ? 'Este tipo está archivado: ya no se programan clases nuevas suyas. Elige otro, o recupéralo en Configuración.' : undefined}
+          description={tipoArchivado ? 'Este tipo está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración.' : undefined}
         >
           <select className={selectCls} value={tipoClaseId} onChange={e => cambiarTipo(e.target.value)}>
             {!tipoClaseId && (
-              <option value="">{programables.length ? 'Elige un tipo de clase' : tiposClase.length ? 'Todos tus tipos de clase están archivados' : 'Primero crea un tipo de clase'}</option>
+              <option value="">{programables.length ? 'Elegí un tipo de clase' : tiposClase.length ? 'Todos tus tipos de clase están archivados' : 'Primero crea un tipo de clase'}</option>
             )}
             {opcionesTipo.map(t => (
               <option key={t.id} value={t.id} disabled={estaArchivado(t)}>
@@ -327,7 +327,7 @@ export function FormularioNuevaClase({
         <div className={cn('grid gap-4', !esInstructora && 'grid-cols-1 sm:grid-cols-2')}>
           <FormField label="Sala">
             <select className={selectCls} value={salaId} onChange={e => cambiarSala(e.target.value)}>
-              {!salaId && <option value="">{salas.length ? 'Elige una sala' : 'Primero crea una sala'}</option>}
+              {!salaId && <option value="">{salas.length ? 'Elegí una sala' : 'Primero crea una sala'}</option>}
               {salas.map(s => <option key={s.id} value={s.id}>{s.nombre} · {s.capacidad}</option>)}
             </select>
           </FormField>
@@ -338,7 +338,7 @@ export function FormularioNuevaClase({
               <select className={selectCls} value={instructorId} onChange={e => setForm(f => ({ ...f, instructorId: e.target.value }))}>
                 {/* Opcional: una clase sin instructora es un estado que el producto ya admite
                     (instructor_id nulo); se asigna después desde la clase. */}
-                <option value="">Sin instructora (la asignas después)</option>
+                <option value="">Sin instructora (la asignás después)</option>
                 {opcionesInstructora.map(i => {
                   const au = fecha ? ausenciaEnFecha(ausencias, i.id, mediodia(fecha)) : null;
                   return <option key={i.id} value={i.id}>{i.nombre}{i.activo ? '' : ' · ya no está en el equipo'}{sufijoAusencia(au)}</option>;
@@ -389,7 +389,7 @@ export function FormularioNuevaClase({
             <p className="text-pretty">
               {cierreUnico && <>Ese día el centro está cerrado{cierreUnico.motivo ? ` (${cierreUnico.motivo})` : ''}: nadie podrá reservarla. </>}
               {avisosHorario.join(' ')}
-              {' '}{repite ? 'Puedes crearlas igual.' : 'Puedes crearla igual.'}
+              {' '}{repite ? 'Podés crearlas igual.' : 'Podés crearla igual.'}
             </p>
           </div>
         )}
@@ -422,10 +422,10 @@ export function FormularioNuevaClase({
               onChange={e => setForm(f => ({ ...f, aforoMaximo: Number(e.target.value), aforoTocado: true }))}
             />
             <span className="text-xs text-muted-foreground text-pretty">
-              {sala ? `La sala tiene ${sala.capacidad} sitios` : 'Elige una sala'} · {origenPlazas}
+              {sala ? `La sala tiene ${sala.capacidad} sitios` : 'Elegí una sala'} · {origenPlazas}
             </span>
           </div>
-          {plazasInvalidas && <p role="alert" className="text-xs text-destructive">Pon al menos 1 lugar.</p>}
+          {plazasInvalidas && <p role="alert" className="text-xs text-destructive">Poné al menos 1 lugar.</p>}
           <p id={ids.alLlenarse} data-testid="al-llenarse" className="text-xs leading-relaxed text-muted-foreground text-pretty">
             {alLlenarse}
           </p>
@@ -479,7 +479,7 @@ export function FormularioNuevaClase({
                     </ul>
                     <p className={cn('mt-1.5 text-xs', aCrear === 0 ? 'text-destructive' : 'text-foreground')}>
                       {aCrear === 0
-                        ? 'No queda ninguna fecha libre: cambia la hora, la sala o la instructora.'
+                        ? 'No queda ninguna fecha libre: cambiá la hora, la sala o la instructora.'
                         : `Se ${aCrear === 1 ? 'creará la otra' : `crearán las otras ${aCrear}`} y te diremos cuáles se han saltado.`}
                     </p>
                   </div>
@@ -516,7 +516,7 @@ export function FormularioNuevaClase({
                 <p className="text-pretty">
                   {incluyen.length > 0
                     ? `Bonos y planes que la incluyen: ${incluyen.slice(0, 3).join(', ')}${incluyen.length > 3 ? ` y ${incluyen.length - 3} más` : ''}.`
-                    : 'Ninguno de los bonos y planes que vendes la incluye.'}
+                    : 'Ninguno de los bonos y planes que vendés la incluye.'}
                 </p>
               )}
               {hrefTipos && (
@@ -546,7 +546,7 @@ export function FormularioNuevaClase({
                 <p key={x.href} className="mt-1" data-testid="falta-crear">
                   {x.texto}{' '}
                   <Link href={x.href} className="underline font-semibold">{x.enlace}</Link>{' '}
-                  y vuelve aquí.
+                  y vuelve acá.
                 </p>
               ))}
             </div>
@@ -557,7 +557,7 @@ export function FormularioNuevaClase({
         <div className="px-6 pb-1 shrink-0">
           <div className={cn(avisoCaja, 'bg-destructive/10 border border-destructive/30 text-destructive')}>
             <AlertTriangle size={14} className="shrink-0 mt-0.5 text-destructive" />
-            <p>{horaVacia ? 'Elige la hora de inicio y la de fin.' : 'La hora de fin debe ser posterior a la hora de inicio.'}</p>
+            <p>{horaVacia ? 'Elegí la hora de inicio y la de fin.' : 'La hora de fin debe ser posterior a la hora de inicio.'}</p>
           </div>
         </div>
       )}
@@ -574,7 +574,7 @@ export function FormularioNuevaClase({
               {choqueUnico.instructor.length > 0 && (
                 <p><span className="font-bold">{nombreInstructora(instructorId)}</span> ya tiene clase: {choqueUnico.instructor.map(c => `${horaEstudio(c.inicio)}–${horaEstudio(c.fin)}`).join(', ')}</p>
               )}
-              <p>Cambia la hora, la sala o la instructora para poder guardar.</p>
+              <p>Cambiá la hora, la sala o la instructora para poder guardar.</p>
             </div>
           </div>
         </div>

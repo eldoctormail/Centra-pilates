@@ -88,7 +88,7 @@ export function ClasesFijasPorAlumna({ puedeGestionar, onToast }: {
         tono="azul"
         Icono={CalendarClock}
         titulo="Nadie tiene clase fija todavía"
-        texto="Una clase fija le reserva sola su lugar cada semana a un cliente, sin que tengas que apuntarla clase a clase."
+        texto="Una clase fija le reserva sola su lugar cada semana a un cliente, sin que tengas que anotarla clase a clase."
         ejemplos={[
           { accion: 'Dásela desde su ficha', cuando: 'eligiendo la clase a la que viene cada semana' },
           { accion: 'O desde «Por clase»', cuando: 'con «+ Clase fija» en la tarjeta de la clase' },
@@ -192,7 +192,7 @@ export function ClasesFijasPorAlumna({ puedeGestionar, onToast }: {
                           {f.sinCuota
                             ? 'Sin cuota que incluya esta clase: no se le reserva nada hasta que tenga una'
                             : f.sinClase
-                              ? 'Sin clase en este horario: la clase se movió, cámbiala a la nueva'
+                              ? 'Sin clase en este horario: la clase se movió, cambiala a la nueva'
                               : 'Su pausa acabó y su sitio está libre: decide su vuelta en Resumen'}
                         </p>
                       )}

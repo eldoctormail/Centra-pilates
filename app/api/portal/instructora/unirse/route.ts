@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
     if (errUpdate) throw errUpdate;
     if ((unidas ?? []).length === 0) {
       return NextResponse.json(
-        { error: 'Esta invitación ya no está disponible. Pídele a tu estudio que la revise.', code: 'SIN_INVITACION' },
+        { error: 'Esta invitación ya no está disponible. Pedile a tu estudio que la revise.', code: 'SIN_INVITACION' },
         { status: 409 },
       );
     }
@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
     await avisarAlEstudioAccesoActivado(admin, studioId, ficha.nombre, 'INSTRUCTOR', user.email ?? null);
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return errorInterno('portal/instructora/unirse:POST', err, 'No hemos podido activar tu acceso. Inténtalo de nuevo en unos segundos.');
+    return errorInterno('portal/instructora/unirse:POST', err, 'No hemos podido activar tu acceso. Intentalo de nuevo en unos segundos.');
   }
 }
 
@@ -131,7 +131,7 @@ async function fichaPorEnlace(admin: Admin, enlace: string, studioId: string, us
   if (!claim || claim.studioId !== studioId || await enlaceRevocado(admin, claim.instructorId, 'invitacion', enlace)) {
     return {
       respuesta: NextResponse.json(
-        { error: 'Esta invitación ya no vale. Pídele a tu estudio que te la envíe de nuevo.', code: 'ENLACE_NO_VALIDO' },
+        { error: 'Esta invitación ya no vale. Pedile a tu estudio que te la envíe de nuevo.', code: 'ENLACE_NO_VALIDO' },
         { status: 400 },
       ),
     };
@@ -145,7 +145,7 @@ async function fichaPorEnlace(admin: Admin, enlace: string, studioId: string, us
   if (fila.rol !== 'INSTRUCTOR') {
     return {
       respuesta: NextResponse.json(
-        { error: 'Esta invitación es para el panel del estudio. Ábrela desde el correo en un ordenador.', code: 'ROL_DE_PANEL' },
+        { error: 'Esta invitación es para el panel del estudio. Abrila desde el correo en una computadora.', code: 'ROL_DE_PANEL' },
         { status: 409 },
       ),
     };
@@ -174,7 +174,7 @@ async function fichaPorCorreo(
   if (!user.email || !user.email_confirmed_at) {
     return {
       respuesta: NextResponse.json(
-        { error: 'Antes tienes que confirmar tu correo. Entra con el enlace que te hemos enviado.', code: 'CORREO_SIN_CONFIRMAR' },
+        { error: 'Antes tenés que confirmar tu correo. Entrá con el enlace que te hemos enviado.', code: 'CORREO_SIN_CONFIRMAR' },
         { status: 403 },
       ),
     };
@@ -186,7 +186,7 @@ async function fichaPorCorreo(
 function sinInvitacion(): Resultado {
   return {
     respuesta: NextResponse.json(
-      { error: 'En este estudio no hay ninguna invitación de instructora para ti.', code: 'SIN_INVITACION' },
+      { error: 'En este estudio no hay ninguna invitación de instructora para vos.', code: 'SIN_INVITACION' },
       { status: 404 },
     ),
   };
@@ -194,7 +194,7 @@ function sinInvitacion(): Resultado {
 
 function otroAcceso() {
   return NextResponse.json(
-    { error: 'Tu cuenta ya tiene otro acceso en este estudio. Pídele al estudio que lo revise.', code: 'OTRO_ACCESO' },
+    { error: 'Tu cuenta ya tiene otro acceso en este estudio. Pedile al estudio que lo revise.', code: 'OTRO_ACCESO' },
     { status: 409 },
   );
 }

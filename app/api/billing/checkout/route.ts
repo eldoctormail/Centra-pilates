@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
   if (!price) {
     return NextResponse.json(
       { error: intervalo === 'anual'
-        ? 'El pago anual todavía no está disponible. Elige el pago mensual o escríbenos.'
+        ? 'El pago anual todavía no está disponible. Elegí el pago mensual o escribinos.'
         : `Falta el price de Stripe para el plan ${plan} (STRIPE_PRICE_${plan})` },
       { status: 503 },
     );
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
   const claveLock = claveCheckoutLock('studio', studio.id);
   if (!(await reclamarCheckoutLock(admin, claveLock))) {
     return NextResponse.json(
-      { error: 'Ya hay un pago en marcha para esta suscripción. Espera unos segundos y vuelve a intentarlo.' },
+      { error: 'Ya hay un pago en marcha para esta suscripción. Esperá unos segundos y volvé a intentarlo.' },
       { status: 409 },
     );
   }
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
     const clave = claveCheckoutLock('cadena', cadenaId);
     if (!(await reclamarCheckoutLock(admin, clave))) {
       return NextResponse.json(
-        { error: 'Ya hay un pago en marcha para esta suscripción. Espera unos segundos y vuelve a intentarlo.' },
+        { error: 'Ya hay un pago en marcha para esta suscripción. Esperá unos segundos y volvé a intentarlo.' },
         { status: 409 },
       );
     }
@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
       for (const id of previo.expirar) await stripe.checkout.sessions.expire(id).catch(() => {});
       if (previo.accion === 'bloquear') {
         return NextResponse.json(
-          { error: 'Ya tienes una suscripción activa. Gestiónala desde Suscripción.' },
+          { error: 'Ya tenés una suscripción activa. Gestionala desde Suscripción.' },
           { status: 409 },
         );
       }
@@ -213,7 +213,7 @@ export async function POST(req: NextRequest) {
       // incluido 'past_due' vía `suscripcionActiva()`.
       if (suscripcionActiva(cadena.subscription_status)) {
         return NextResponse.json(
-          { error: 'Ya tienes una suscripción activa. Gestiónala desde Suscripción.' },
+          { error: 'Ya tenés una suscripción activa. Gestionala desde Suscripción.' },
           { status: 409 },
         );
       }
@@ -317,7 +317,7 @@ export async function POST(req: NextRequest) {
     // cancelada tiene que poder pagar Estudio.
     if (studio.subscription_id && pagaPlan({ subscriptionStatus: studio.subscription_status, subscriptionId: studio.subscription_id })) {
       return NextResponse.json(
-        { error: 'Ya tienes una suscripción activa. Gestiónala desde Suscripción.' },
+        { error: 'Ya tenés una suscripción activa. Gestionala desde Suscripción.' },
         { status: 409 },
       );
     }
@@ -415,7 +415,7 @@ export async function POST(req: NextRequest) {
       idempotencyKey: `billing-checkout-${studio.id}-${clavePlan}-${discounts ? `d${recompensa?.cupon ?? 'si'}` : 'sin'}-${Math.floor(Date.now() / 60000)}${incrustado ? `-dentro-${caducadas[0] ?? ''}` : ''}`,
     }));
   } catch (err) {
-    return errorInterno('billing/checkout:POST', err, 'No se pudo iniciar la suscripción. Inténtalo de nuevo más tarde.');
+    return errorInterno('billing/checkout:POST', err, 'No se pudo iniciar la suscripción. Intentalo de nuevo más tarde.');
   } finally {
     // Best-effort: si falla, el cerrojo expira solo a los 30 s (ver la migración).
     if (claveCadena) await liberarCheckoutLock(admin, claveCadena);

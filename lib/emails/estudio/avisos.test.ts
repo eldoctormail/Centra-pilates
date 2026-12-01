@@ -66,7 +66,7 @@ test('los tres desenlaces de una sustitución se leen distinto', () => {
   assert.match(cubierta, /La dará Marta/);
   assert.ok(!cubierta.includes(ACENTO.alerta), 'una buena noticia no lleva filete rojo');
 
-  assert.match(reprogramada, /cambia de horario/);
+  assert.match(reprogramada, /clase cambia de horario/);
   assert.match(reprogramada, /jueves 7 a las 19:00/);
   // El horario viejo tachado y el nuevo debajo.
   assert.match(reprogramada, /line-through[^>]*>lunes 4 de agosto/);
@@ -87,10 +87,10 @@ test('los dos avisos de confirmación no repiten el mismo texto', () => {
   const base = { toName: 'Ana', claseNombre: 'Reformer Iniciación', cuando: CUANDO, marca: MARCA, url: 'https://app.example.com/c/x' };
   const primero = correoPedirConfirmacion(base);
   const segundo = correoRecordatorioConfirmacion(base);
-  assert.match(primero, /¿Sigues viniendo a tu clase\?/);
+  assert.match(primero, /¿Seguís viniendo a tu clase\?/);
   // El segundo reconoce que ya se escribió: repetirlo igual es lo que hace que
   // se ignore las dos veces.
-  assert.match(segundo, /te escribimos ayer y todavía no hemos sabido de ti/);
+  assert.match(segundo, /te escribimos ayer y todavía no hemos sabido de vos/);
   assert.notEqual(primero, segundo);
   // Los dos dicen qué pasa si no contesta.
   for (const html of [primero, segundo]) assert.match(html, /liberaremos tu lugar/);
@@ -98,7 +98,7 @@ test('los dos avisos de confirmación no repiten el mismo texto', () => {
 
 test('el aviso de lugar liberado informa, no castiga', () => {
   const html = correoPlazaLiberadaSinConfirmar({ toName: 'Ana', claseNombre: 'Reformer Iniciación', cuando: CUANDO, marca: MARCA, url: 'https://app.example.com/horario' });
-  assert.ok(!html.includes(ACENTO.alerta), 'un filete rojo aquí diría que ha hecho algo mal');
+  assert.ok(!html.includes(ACENTO.alerta), 'un filete rojo acá diría que ha hecho algo mal');
   assert.match(html, /¿Te apetece reservar otra clase\?/);
   assert.match(html, /Ver el horario/);
 });

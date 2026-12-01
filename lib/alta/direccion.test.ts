@@ -39,7 +39,7 @@ test('si están todas las miradas, agotada y sin promesa', () => {
   assert.deepEqual([r.estado, r.asignada], ['agotada', null]);
 });
 
-test('libres: todas las candidatas que se pueden coger, en orden, y de ahí salen las alternativas', () => {
+test('libres: todas las candidatas que se pueden tomar, en orden, y de ahí salen las alternativas', () => {
   const r = resolverDireccion('alba', new Set(['alba', 'alba-3']));
   assert.deepEqual(r.libres, ['alba-2', 'alba-4', 'alba-5']);
   assert.equal(r.asignada, 'alba-2');

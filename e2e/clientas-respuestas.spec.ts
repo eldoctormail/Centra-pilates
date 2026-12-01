@@ -105,7 +105,7 @@ test.describe('Clientes → Respuestas', () => {
   test('sin preguntas: explica dónde se crean', async ({ page }) => {
     await montar(page, { campos: [] });
     await page.goto('/clientas/respuestas');
-    await expect(page.getByText('Aún no haces ninguna pregunta')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Aún no hacés ninguna pregunta')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('link', { name: 'Crear preguntas' })).toHaveAttribute('href', '/configuracion?tab=altas');
   });
 

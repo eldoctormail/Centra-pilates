@@ -98,4 +98,4 @@ export function accionesDeDevolucion(r: ReciboParaDevolver): AccionesDeDevolucio
  * que ningún banco puede devolver.
  */
 export const TEXTO_NO_LO_DEVUELVE_EL_BANCO =
-  'Un cobro en efectivo, por Bizum o por transferencia no lo devuelve el banco: si le has devuelto el dinero, usa «Le he devuelto el dinero».';
+  'Un cobro en efectivo, por Bizum o por transferencia no lo devuelve el banco: si le devolviste el dinero, usa «Le he devuelto el dinero».';

@@ -21,15 +21,15 @@ export function mensajeTrasCancelar(
   res: RespuestaCancelar,
   opciones: { esClaseFija: boolean; fechaCorta: (iso: string) => string },
 ): string {
-  if (!res.eraConfirmada) return 'Has salido de la lista de espera';
+  if (!res.eraConfirmada) return 'Saliste de la lista de espera';
   const hasta = res.recuperacionCaducaEl ? ` hasta el ${opciones.fechaCorta(res.recuperacionCaducaEl)}` : '';
   const prefijo = opciones.esClaseFija ? 'Cancelada solo esta semana' : 'Cancelada';
-  if (res.recuperacionCreada) return `${prefijo} · tienes una clase para recuperar${hasta} ✓`;
+  if (res.recuperacionCreada) return `${prefijo} · tenés una clase para recuperar${hasta} ✓`;
   if (res.recuperacionSoloEstaSemana) {
-    return `${prefijo} · puedes reservar otra clase de esta semana, hasta el domingo ✓`;
+    return `${prefijo} · podés reservar otra clase de esta semana, hasta el domingo ✓`;
   }
   if (res.recuperacionAlCerrarSemana) {
-    return `${prefijo} · si no usas ese hueco esta semana, al acabarla tendrás una clase para recuperar ✓`;
+    return `${prefijo} · si no usás ese hueco esta semana, al acabarla tendrás una clase para recuperar ✓`;
   }
   // Una clase fija nunca descontó una sesión: no hay nada que devolver ni que
   // perder, y lo que importa saber es que su clase fija sigue.

@@ -78,7 +78,7 @@ test('el par de claves: publicable y secreta del mismo modo, o no se monta ning�
   assert.equal(comprobarParDeClaves(env({ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: 'pk_live_x', STRIPE_SECRET_KEY: 'sk_test_XXXX' })).ok, true, 'sin configurar: lo cortan otros');
 });
 
-test('Checkout hospedado: guarda la tarjeta solo para la cuota (y una renovación de tipo desconocido, con aviso)', () => {
+test('Checkout hospedado: guardá la tarjeta solo para la cuota (y una renovación de tipo desconocido, con aviso)', () => {
   assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan: 'MENSUAL', esReciboDeRenovacion: false }), { usoFuturo: 'off_session', avisar: false });
   for (const tipoPlan of ['BONO', 'PUNTUAL', 'SIN_PLAN']) {
     assert.deepEqual(usoFuturoCheckoutHospedado({ tipoPlan, esReciboDeRenovacion: true }), { usoFuturo: undefined, avisar: false }, tipoPlan);

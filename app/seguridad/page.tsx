@@ -70,7 +70,7 @@ const PILLARS = [
   {
     icon: <Database size={22} />,
     title: 'Copias de seguridad',
-    body: 'Guardamos una copia diaria fuera de la propia base de datos, en almacenamiento independiente. La restauración desde el panel está desactivada temporalmente: si necesitas recuperar datos, lo hacemos contigo desde soporte.',
+    body: 'Guardamos una copia diaria fuera de la propia base de datos, en almacenamiento independiente. La restauración desde el panel está desactivada temporalmente: si necesitás recuperar datos, lo hacemos con vos desde soporte.',
   },
 ];
 
@@ -119,7 +119,7 @@ export default function SeguridadPage() {
             <Reveal delay={90} className="sec-tarjeta">
               <Icon><Download size={22} /></Icon>
               <h2 className="sec-tarjeta-h">Tus datos son tuyos</h2>
-              <p className="sec-tarjeta-p">Sin permanencia y sin secuestro de datos. Puedes exportar tus clientes, tu historial y tus facturas cuando quieras. Si un día te vas, te llevas tus clientes, sus reservas, sus cobros y tus facturas.</p>
+              <p className="sec-tarjeta-p">Sin permanencia y sin secuestro de datos. Podés exportar tus clientes, tu historial y tus facturas cuando quieras. Si un día te vas, te llevás tus clientes, sus reservas, sus cobros y tus facturas.</p>
             </Reveal>
           </div>
 
@@ -147,7 +147,7 @@ export default function SeguridadPage() {
             </ul>
           </Reveal>
           <p className="sec-dpa">
-            ¿Necesitas detalles para tu asesoría? Escríbenos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
+            ¿Necesitás detalles para tu asesoría? Escribinos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
           </p>
         </div>
       </section>

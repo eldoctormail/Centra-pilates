@@ -385,7 +385,7 @@ export function vigenciaDeCompra(p: ProductoTienda, ahora: Date): string | null 
   if (!fechaFin) return null;
   const [anio, mes, dia] = fechaFin.split('-').map(Number);
   const fecha = `${dia} de ${MESES[mes - 1]}${dias > 300 ? ` de ${anio}` : ''}`;
-  return `Vale ${dias} ${dias === 1 ? 'día' : 'días'}: si lo compras hoy, hasta el ${fecha}`;
+  return `Vale ${dias} ${dias === 1 ? 'día' : 'días'}: si lo comprás hoy, hasta el ${fecha}`;
 }
 
 /**

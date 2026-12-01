@@ -68,7 +68,7 @@ test('cada persona, en cada ancho, ve al menos dos pasos (los filtros no lo vac�
   }
 });
 
-test('«Hazlo conmigo» del bono, solo para quien puede crear tarifas', () => {
+test('«Hacelo conmigo» del bono, solo para quien puede crear tarifas', () => {
   assert.equal(hazloConmigoPara(PASOS_TUTORIAL['/productos'], { moverDinero: false }), null);
   assert.equal(hazloConmigoPara(PASOS_TUTORIAL['/productos'], { moverDinero: true })?.ejemplo, 'bono');
   assert.equal(hazloConmigoPara(PASOS_TUTORIAL['/configuracion?tab=clases&abrir=tipos-de-clase'], { moverDinero: false })?.ejemplo, 'tipo-clase');
@@ -86,7 +86,7 @@ function selectorExiste(selector: string): boolean {
 
 test('cada paso señala un control que existe en el código', () => {
   const fuera = TUTORIALES.flatMap(([ruta, t]) => t.pasos.filter(p => !selectorExiste(p.selector)).map(p => `${ruta}: «${p.selector}»`));
-  assert.deepEqual(fuera, [], `Selectores que no existen (añade el data-tour en su control):\n${fuera.join('\n')}`);
+  assert.deepEqual(fuera, [], `Selectores que no existen (agrega el data-tour en su control):\n${fuera.join('\n')}`);
 });
 
 test('cada pantalla existe y no está congelada', () => {
@@ -117,14 +117,14 @@ test('nada de funciones congeladas en los textos', () => {
   for (const [ruta, t] of TUTORIALES) for (const p of t.pasos) assert.doesNotMatch(`${p.titulo} ${p.texto}`, congeladas, ruta);
 });
 
-test('«Hazlo conmigo» pide un ejemplo que existe', () => {
+test('«Hacelo conmigo» pide un ejemplo que existe', () => {
   for (const [ruta, t] of TUTORIALES) if (t.hazloConmigo) assert.ok(t.hazloConmigo.ejemplo in EJEMPLOS, ruta);
 });
 
 test('la tarjeta del tutorial llega SOLO con dynamic()', () => {
   const conLib = [...CODIGO, ...ficheros(join(raiz, 'lib')).map(f => ({ f, s: readFileSync(f, 'utf8') }))];
   const quienes = conLib.filter(({ s }) => /tutorial\/tutorial-de-pantalla/.test(s)).map(({ f, s }) => ({ f: relative(raiz, f), s }));
-  assert.ok(quienes.length > 0, 'nadie carga la tarjeta: ¿cambió la ruta del fichero?');
+  assert.ok(quienes.length > 0, 'nadie carga la tarjeta: ¿cambió la ruta del archivo?');
   for (const { f, s } of quienes) {
     // Solo las líneas que IMPORTAN (un comentario que cita la ruta no cuenta).
     for (const l of s.split('\n').filter(x => x.includes('tutorial/tutorial-de-pantalla') && /\bimport\b|\bfrom\b/.test(x))) {

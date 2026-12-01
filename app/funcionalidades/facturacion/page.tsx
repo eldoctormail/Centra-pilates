@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Tengo que emitir yo las facturas una a una?',
-    a: 'No. La facturación viene encendida y, con tu NIF configurado, cada cobro genera su factura: la cuota mensual que se cobra sola, el bono que compra una alumna desde el portal, la venta de mostrador con tarjeta. La excepción es el efectivo, que no la emite solo: la generas desde el recibo si te la piden.',
+    a: 'No. La facturación viene encendida y, con tu NIF configurado, cada cobro genera su factura: la cuota mensual que se cobra sola, el bono que compra una alumna desde el portal, la venta de mostrador con tarjeta. La excepción es el efectivo, que no la emite solo: la generás desde el recibo si te la piden.',
   },
   {
     q: '¿Y si mis facturas ya las hace mi gestoría?',
-    a: 'Apaga la facturación, que viene encendida: está en Configuración → Cobros y facturas, «Facturar automáticamente». Centra sigue registrando cada cobro y tu alumna recibe su justificante de pago; las facturas las seguís haciendo como hasta ahora.',
+    a: 'Apagá la facturación, que viene encendida: está en Configuración → Cobros y facturas, «Facturar automáticamente». Centra sigue registrando cada cobro y tu alumna recibe su justificante de pago; las facturas las seguís haciendo como hasta ahora.',
   },
   {
     q: '¿Qué pasa si me equivoco en una factura ya emitida?',
@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: '¿Esto vale para el País Vasco y Navarra?',
-    a: 'Lo implementado es la vía común (AEAT). Los territorios forales tienen sus propios sistemas —TicketBAI y LROE en Bizkaia, entre otros— con endpoints distintos, y no están cubiertos. Si facturas desde un territorio foral, consúltalo antes.',
+    a: 'Lo implementado es la vía común (AEAT). Los territorios forales tienen sus propios sistemas —TicketBAI y LROE en Bizkaia, entre otros— con endpoints distintos, y no están cubiertos. Si facturás desde un territorio foral, consultalo antes.',
   },
   {
     q: '¿Puedo llevar mi contabilidad con esto?',
@@ -51,24 +51,24 @@ export default function FacturacionPage() {
       path={PATH}
       busqueda="Facturación para estudios de Pilates y yoga"
       h1={<>Cada cobro, su factura. Sin que tengas que saber cómo.</>}
-      intro={<>La facturación viene encendida: con tu NIF, cada cobro —salvo el efectivo— genera su factura con número correlativo. Sin que abras nada. Si tus facturas las lleva tu gestoría, apágala en Configuración → Cobros y facturas: tus alumnas reciben su justificante de pago.</>}
+      intro={<>La facturación viene encendida: con tu NIF, cada cobro —salvo el efectivo— genera su factura con número correlativo. Sin que abras nada. Si tus facturas las lleva tu gestoría, apagala en Configuración → Cobros y facturas: tus alumnas reciben su justificante de pago.</>}
       chips={['Numeración a prueba de carreras', 'Rectificativas', 'Cierre anual para la gestoría']}
       visual={<LoQueLlevaLaFactura />}
     >
       <Seccion id="contexto" titulo="Qué cambió en España, en una página">
         <Entradilla>
           La Ley Antifraude (Real Decreto 1007/2023) exige que el software de facturación no pueda ocultar, modificar ni
-          eliminar una venta después de emitirla. No es una recomendación: es un requisito sobre la herramienta, no sobre ti.
+          eliminar una venta después de emitirla. No es una recomendación: es un requisito sobre la herramienta, no sobre vos.
         </Entradilla>
         <p>
           Para un estudio de Pilates eso descarta de golpe lo que muchos siguen usando: una plantilla de Word, una hoja de
-          cálculo con la numeración a mano, o un software extranjero que emite recibos pero no facturas españolas. Todos
+          cálculo con la numeración a mano, o un software extranjero que emite recibos pero no facturás españolas. Todos
           comparten el mismo defecto — se pueden editar después.
         </p>
         <p>
           Lo que exige el reglamento es exactamente eso: cada factura queda <strong>encadenada a la anterior</strong> mediante
           una huella criptográfica y lleva un QR; en la modalidad VERI*FACTU, además, el registro de cada factura se envía a
-          la AEAT al emitirla. Si quieres el detalle normativo con fuentes, está en la guía{' '}
+          la AEAT al emitirla. Si querés el detalle normativo con fuentes, está en la guía{' '}
           <Link href="/recursos/facturacion-electronica-verifactu">facturación electrónica para estudios en España</Link>.
         </p>
       </Seccion>
@@ -76,14 +76,14 @@ export default function FacturacionPage() {
       <Seccion id="flujo" titulo="Del cobro a la factura, sin pasos intermedios">
         <p>
           La relación entre <Link href="/funcionalidades/cobros-recurrentes">cobros</Link> y facturas es donde la mayoría de
-          estudios pierde horas: se cobra en un sitio y se factura en otro, y a fin de mes hay que cuadrar los dos. Aquí es
+          estudios pierde horas: se cobra en un sitio y se factura en otro, y a fin de mes hay que cuadrar los dos. Acá es
           una sola cosa. Con la facturación encendida, que es como viene, un recibo que pasa a cobrado dispara su factura (en efectivo, solo si
-          la pides desde el recibo).
+          la pedís desde el recibo).
         </p>
         <DelCobroALaFactura />
         <p>
           La reserva del número tiene más miga de la que parece. Dos cobros que caen en el mismo segundo —el webhook de un
-          cobro con tarjeta confirmado y una venta de mostrador, por ejemplo— podrían coger el mismo número. Por eso la numeración pasa por un bloqueo por estudio y una restricción de unicidad en la base de datos: el
+          cobro con tarjeta confirmado y una venta de mostrador, por ejemplo— podrían tomar el mismo número. Por eso la numeración pasa por un bloqueo por estudio y una restricción de unicidad en la base de datos: el
           fallo no puede ocurrir, no es que sea improbable.
         </p>
       </Seccion>
@@ -92,7 +92,7 @@ export default function FacturacionPage() {
         <p>
           Hoy tus facturas no la llevan: la huella va con Veri*Factu, que todavía no está activo en ningún estudio. Es un SHA-256 calculado sobre los datos fiscales de la factura —NIF del emisor, número y serie, fecha, tipo, cuota
           de IVA, importe total— <strong>más la huella de la factura anterior</strong>, concatenados en el orden exacto que
-          fija la AEAT. Ese orden no es un detalle de estilo: si cambias el orden de dos campos, el resultado deja de
+          fija la AEAT. Ese orden no es un detalle de estilo: si cambiás el orden de dos campos, el resultado deja de
           coincidir con el que Hacienda espera.
         </p>
         <CadenaDeHuellas />
@@ -122,7 +122,7 @@ export default function FacturacionPage() {
         <Limite titulo="Dónde está el límite, dicho claro">
           Tus facturas se emiten hoy con numeración legal correlativa, sin huella. Lo que <strong>todavía no ocurre</strong> es
           Veri*Factu —la huella, la firma y el envío del registro a la AEAT—, y por eso tampoco llevan el QR de cotejo: un QR que la AEAT no puede comprobar le diría a tu clienta que su factura no consta. Preferimos
-          decirlo aquí antes que dejar que te enteres cuando toque. La obligación entra el 1 de enero de 2027 para las
+          decirlo acá antes que dejar que te enteres cuando toque. La obligación entra el 1 de enero de 2027 para las
           sociedades, sean del tamaño que sean, y el 1 de julio de 2027 para las autónomas. Además, esto cubre la vía común: los
           territorios forales tienen sus propios sistemas y no están incluidos. Nada de esto es asesoramiento fiscal — el
           encaje con tu situación lo confirma tu asesoría.
@@ -131,7 +131,7 @@ export default function FacturacionPage() {
 
       <Seccion id="cierre" titulo="Y en enero, el cierre del año">
         <p>
-          Facturar bien durante doce meses solo sirve si en enero puedes entregar algo. El cierre de año reúne los ingresos y
+          Facturar bien durante doce meses solo sirve si en enero podés entregar algo. El cierre de año reúne los ingresos y
           el IVA del ejercicio en un resumen pensado para tu gestoría.
         </p>
         <Rejilla
@@ -139,7 +139,7 @@ export default function FacturacionPage() {
             { titulo: 'Ingresos del ejercicio', body: 'Lo cobrado de verdad, no lo facturado en teoría: las devoluciones se descuentan donde toca.' },
             { titulo: 'IVA repercutido', body: 'Desglosado, listo para cuadrar con los modelos que presenta tu asesoría.' },
             { titulo: 'Envío a la gestoría', body: 'El resumen sale por correo, sin que tengas que exportar y adjuntar a mano.' },
-            { titulo: 'Lo que NO hace', body: 'No presenta impuestos ni sustituye a tu asesoría. Prepara los números; presentarlos sigue siendo suyo.' },
+            { titulo: 'Lo que NO hace', body: 'No presenta impuestos ni sustituye a tu asesoría. Prepará los números; presentarlos sigue siendo suyo.' },
           ]}
         />
       </Seccion>

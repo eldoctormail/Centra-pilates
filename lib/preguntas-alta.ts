@@ -82,11 +82,11 @@ function normalizar(p: PreguntaAlta, crudo: unknown): ValorRespuesta | undefined
 }
 
 const MENSAJE_INVALIDO: Record<TipoPregunta, string> = {
-  texto: `Escribe como mucho ${MAX_TEXTO} caracteres.`,
-  numero: 'Escribe un número.',
-  fecha: 'Elige una fecha válida.',
-  booleano: 'Elige sí o no.',
-  seleccion: 'Elige una de las opciones.',
+  texto: `Escribí como mucho ${MAX_TEXTO} caracteres.`,
+  numero: 'Escribí un número.',
+  fecha: 'Elegí una fecha válida.',
+  booleano: 'Elegí sí o no.',
+  seleccion: 'Elegí una de las opciones.',
 };
 
 export type ResultadoRespuestas =

@@ -278,7 +278,7 @@ export function lineasDeImpacto(i: ImpactoEdicionSerie): LineaImpacto[] {
     out.push({
       tono: 'calma',
       texto: avisa
-        ? 'Ningún cliente está apuntada a estas clases: no se avisa a nadie.'
+        ? 'Ningún cliente está anotada a estas clases: no se avisa a nadie.'
         : 'Este cambio no genera avisos a los clientes.',
     });
   } else if (!avisa) {

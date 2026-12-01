@@ -88,12 +88,12 @@ export function VistaPreviaClase({ studio, form, instructora }: {
         </p>
         {slot
           ? <TarjetaClaseReservar t={T} slot={slot} onOpen={() => {}} ocultarPrecio={false} />
-          : <p style={{ margin: 0, padding: '28px 12px', textAlign: 'center', fontSize: 13, color: T.muted, border: `1px dashed ${T.line}`, borderRadius: 16 }}>Elige la hora y la verás aquí.</p>}
+          : <p style={{ margin: 0, padding: '28px 12px', textAlign: 'center', fontSize: 13, color: T.muted, border: `1px dashed ${T.line}`, borderRadius: 16 }}>Elegí la hora y la verás acá.</p>}
         <div style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 12.5 }}>
           <span style={{ fontWeight: 700 }}>{venta.tarifa}</span>
           <span style={{ color: T.muted, textAlign: 'right' }}>{venta.pago}</span>
         </div>
-        <p style={{ margin: '14px 0 0', fontSize: 12, color: T.muted }}>Las demás clases saldrán aquí, por días.</p>
+        <p style={{ margin: '14px 0 0', fontSize: 12, color: T.muted }}>Las demás clases saldrán acá, por días.</p>
       </div>
     </div>
   );

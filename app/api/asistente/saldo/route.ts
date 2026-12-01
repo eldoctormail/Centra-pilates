@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
     const disponible = puedeUsarAsistente(sesion.rol) && asistenteEncendido(sesion.studioId);
     return NextResponse.json({ disponible }, { headers: { 'Cache-Control': 'private, no-store' } });
   }
-  if (!puedeUsarAsistente(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeUsarAsistente(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
   if (!asistenteEncendido(sesion.studioId)) return NextResponse.json({ error: 'El asistente no está disponible', codigo: 'NO_DISPONIBLE' }, { status: 404 });
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });

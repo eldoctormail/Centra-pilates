@@ -104,7 +104,7 @@ export default function ClaveNueva() {
         <span className="w-11 h-11 rounded-full bg-brand/10 text-brand-medio grid place-items-center">
           <KeyRound size={20} />
         </span>
-        <h1 className="text-[17px] font-bold text-foreground">Elige tu contraseña nueva</h1>
+        <h1 className="text-[17px] font-bold text-foreground">Elegí tu contraseña nueva</h1>
 
         {loading ? (
           <p className="text-[13.5px] text-muted-foreground">Comprobando el enlace…</p>
@@ -119,8 +119,8 @@ export default function ClaveNueva() {
           // que va a fallar al pulsar Guardar.
           <>
             <p className="text-[13.5px] text-muted-foreground">
-              Este enlace ya no vale: son de un solo uso y caducan. Pide otro y
-              ábrelo en cuanto te llegue.
+              Este enlace ya no vale: son de un solo uso y caducan. Pedí otro y
+              abrilo en cuanto te llegue.
             </p>
             <Link
               href="/login"
@@ -141,7 +141,7 @@ export default function ClaveNueva() {
                 value={nueva} onChange={e => setNueva(e.target.value)}
               />
               <input
-                type="password" autoComplete="new-password" placeholder="Repite la contraseña"
+                type="password" autoComplete="new-password" placeholder="Repetí la contraseña"
                 className="w-full rounded-xl border border-border bg-card px-3 py-2 text-[13px] text-foreground"
                 value={confirmar} onChange={e => setConfirmar(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') void guardar(); }}

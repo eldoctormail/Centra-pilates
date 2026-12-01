@@ -132,7 +132,7 @@ export function MisReservasLista({
           textAlign: 'center', padding: '28px 16px', color: t.muted, fontSize: 13.5, fontWeight: 600,
           background: t.surface, border: `1px solid ${t.line}`, borderRadius: 'var(--reservar-radio-tarjeta, 20px)',
         }}>
-          {filtro === 'proximas' ? 'No tienes reservas próximas.' : 'Sin reservas pasadas todavía.'}
+          {filtro === 'proximas' ? 'No tenés reservas próximas.' : 'Sin reservas pasadas todavía.'}
         </div>
       ) : (
         // `role="list"`: sin viñetas, Safari le quita a una `ul` su semántica de lista.
@@ -196,7 +196,7 @@ export function MisReservasLista({
                   {hayOferta && !abierta && (
                     <div style={{ marginTop: 10, padding: '12px 14px', borderRadius: 14, background: semantic.warning.soft }}>
                       <p style={{ margin: '0 0 10px', fontSize: 12.5, fontWeight: 700, lineHeight: 1.45, color: t.ink }}>
-                        ¡Se ha liberado un lugar! Tienes {limiteOferta(r.ofertaExpiraEn!, hoy)} para aceptarlo.
+                        ¡Se ha liberado un lugar! Tenés {limiteOferta(r.ofertaExpiraEn!, hoy)} para aceptarlo.
                       </p>
                       <button type="button" disabled={enviando === r.id} onClick={() => { void aceptarOferta(r.id); }} style={{
                         width: '100%', minHeight: 44, borderRadius: 'var(--reservar-radio-boton, 999px)', border: 'none',

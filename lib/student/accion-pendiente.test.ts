@@ -56,14 +56,14 @@ test('«Aceptar el lugar» con la oferta viva en los datos frescos: se acepta es
 test('sin oferta viva: lo dice; y si ya tiene lugar en esa clase, dice eso y no «ya no está disponible»', () => {
   assert.deepEqual(decidirOrdenAviso(accion, [enEspera('2026-10-05T15:59:00Z')], AHORA), { tipo: 'aviso', texto: 'Ese lugar ya no está disponible.' });
   assert.deepEqual(decidirOrdenAviso(accion, [enEspera(null)], AHORA), { tipo: 'aviso', texto: 'Ese lugar ya no está disponible.' });
-  assert.deepEqual(decidirOrdenAviso(accion, [{ id: 'res-1', claseId: 'ses-1', estado: 'confirmada' }], AHORA), { tipo: 'aviso', texto: 'Ya tienes lugar en esa clase.' });
+  assert.deepEqual(decidirOrdenAviso(accion, [{ id: 'res-1', claseId: 'ses-1', estado: 'confirmada' }], AHORA), { tipo: 'aviso', texto: 'Ya tenés lugar en esa clase.' });
   assert.deepEqual(decidirOrdenAviso(accion, [{ ...enEspera('2026-10-05T16:20:00Z'), claseId: 'otra' }], AHORA), { tipo: 'aviso', texto: 'Ese lugar ya no está disponible.' });
 });
 
 test('«No puedo ir» abre la confirmación de su reserva confirmada; sin ella, lo dice', () => {
   const orden = { tipo: 'no-puedo-ir' as const, sesionId: 'ses-1', slug: 'alma' };
   assert.deepEqual(decidirOrdenAviso(orden, [{ id: 'res-pf-1', claseId: 'ses-1', estado: 'confirmada' }], AHORA), { tipo: 'confirmar-cancelar', reservaId: 'res-pf-1' });
-  assert.deepEqual(decidirOrdenAviso(orden, [], AHORA), { tipo: 'aviso', texto: 'Ya no tienes reserva en esa clase.' });
+  assert.deepEqual(decidirOrdenAviso(orden, [], AHORA), { tipo: 'aviso', texto: 'Ya no tenés reserva en esa clase.' });
 });
 
 test('Mis clases decide con datos frescos y no recoge la orden antes de tenerlos', async () => {

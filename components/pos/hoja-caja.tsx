@@ -209,13 +209,13 @@ export function HojaCaja({ onCerrar, onCambio }: { onCerrar: () => void; onCambi
                   )}
                   className="flex-1 h-14 rounded-xl bg-brand text-brand-foreground text-[15px] font-bold disabled:opacity-40"
                 >
-                  Apuntar
+                  Anotar
                 </button>
               </div>
               {/* Un movimiento no se borra: se compensa con otro. Decirlo aquí
                   evita que alguien lo busque y se frustre. */}
               <p className="text-[12px] text-muted-foreground text-center">
-                Los movimientos no se borran. Si te equivocas, apunta el contrario.
+                Los movimientos no se borran. Si te equivocás, apunta el contrario.
               </p>
             </div>
           )}
@@ -226,7 +226,7 @@ export function HojaCaja({ onCerrar, onCambio }: { onCerrar: () => void; onCambi
               <div>
                 <p className="text-[16px] font-bold text-foreground">Cuenta el efectivo</p>
                 <p className="text-[13px] text-muted-foreground mt-1">
-                  Cuenta lo que hay de verdad en el cajón. Si no cuadra, no pasa nada: queda apuntado.
+                  Contá lo que hay de verdad en el cajón. Si no cuadra, no pasa nada: queda anotado.
                 </p>
               </div>
               <input
@@ -240,7 +240,7 @@ export function HojaCaja({ onCerrar, onCambio }: { onCerrar: () => void; onCambi
                   <span>Debería haber</span><span className="tabular-nums">{formatEuro(datos.esperado)}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Has contado</span><span className="tabular-nums">{formatEuro(num(contado))}</span>
+                  <span>Contaste</span><span className="tabular-nums">{formatEuro(num(contado))}</span>
                 </div>
                 <div className={cn(
                   'flex justify-between pt-1.5 border-t border-border font-bold',

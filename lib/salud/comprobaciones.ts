@@ -142,7 +142,7 @@ export const DEFINICIONES: Definicion[] = [
     que: 'Ofertas de lugar de lista de espera caducadas hace más de 15 minutos y sin resolver.',
     impacto:
       'El lugar se queda bloqueado por alguien que ya no puede aceptarlo, y la siguiente de la cola no llega a ' +
-      'enterarse de que había hueco. Indica que el cron de ofertas no está corriendo.',
+      'enterarse de que había hueco. Indicá que el cron de ofertas no está corriendo.',
     umbralAviso: 1,
     umbralFallo: 10,
     contar: (admin, ahora) => admin
@@ -157,7 +157,7 @@ export const DEFINICIONES: Definicion[] = [
     que: 'Reservas PAGADAS desde el widget que siguen en lista de espera con la clase ya terminada hace más de un día.',
     impacto:
       'Cada una es alguien que pagó, nunca entró en la clase y no ha recibido el aviso de que su dinero sigue ' +
-      'disponible — justo el correo que la pantalla de pago le prometió. Indica que el barrido de esperas del cron ' +
+      'disponible — justo el correo que la pantalla de pago le prometió. Indicá que el barrido de esperas del cron ' +
       'de no-shows (diario, 23:00) no está corriendo.',
     umbralAviso: 1,
     umbralFallo: 5,
@@ -222,7 +222,7 @@ export const DEFINICIONES: Definicion[] = [
       'Nadie las va a cobrar ni a reintentar: el cron de penalizaciones solo mira las DETECTADA y el dunning solo cobra ' +
       'recibos con reintento programado. Pasa si el proceso murió entre enlazar el recibo y programarlo, si no se pudo ' +
       'confirmar que el recibo quedaba sin programar, o si ni siquiera se pudo devolver la penalización a DETECTADA. ' +
-      'Revisa el recibo en Cobros: cóbralo o anúlalo.',
+      'Revisá el recibo en Cobros: cobralo o anulalo.',
     // Una fila ya es aviso: en un sistema sano esto vive milisegundos (entre
     // enlazar y armar dentro de la misma pasada), nunca una hora.
     umbralAviso: 1,
@@ -258,7 +258,7 @@ export const DEFINICIONES: Definicion[] = [
     impacto:
       'La liquidación de la instructora suma toda penalización COBRADA, así que le está imputando un dinero que ya ' +
       'volvió a la socia (reembolso, disputa perdida o recibo marcado como devuelto). Si la nómina se paga así, se le ' +
-      'paga de más. Revisa la penalización y la liquidación de ese mes antes de pagarla.',
+      'paga de más. Revisá la penalización y la liquidación de ese mes antes de pagarla.',
     // Una fila ya es fallo: quien marca el recibo DEVUELTO pone al día la
     // penalización en la misma petición (`marcarPenalizacionReembolsada`), así
     // que esto no tiene tránsito que esperar. Y el cron la cuenta después de su
@@ -293,7 +293,7 @@ export const DEFINICIONES: Definicion[] = [
     impacto:
       'El cliente vino a clase y no suma los créditos que el estudio le prometió (ni nivel, ni logros que dependen de ellos). ' +
       'La gamificación es best-effort a propósito: si falla al hacer el check-in, la asistencia queda guardada y el fallo solo ' +
-      'consta en el log. Mira en Sentry el error de la gamificación de ese día; esta comprobación no reparte nada por su cuenta.',
+      'consta en el log. Mirá en Sentry el error de la gamificación de ese día; esta comprobación no reparte nada por su cuenta.',
     // Una sola ya es aviso y fallo: el premio se concede en la propia petición del check-in, y la vista deja una hora de margen.
     umbralAviso: 1,
     umbralFallo: 1,

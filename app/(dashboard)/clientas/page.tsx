@@ -759,7 +759,7 @@ export default function Socios() {
       : `${sinSalir.slice(0, 3).join(', ')} y ${sinSalir.length - 3} más`;
     setResultadoAcceso(sinSalir.length === 0
       ? `Enviado a ${enviados} cliente${enviados === 1 ? '' : 's'}.`
-      : `Enviado a ${enviados}. No ${sinSalir.length === 1 ? 'ha salido el' : 'han salido los'} de ${quienes}: vuelve a intentarlo.`);
+      : `Enviado a ${enviados}. No ${sinSalir.length === 1 ? 'ha salido el' : 'han salido los'} de ${quienes}: volvé a intentarlo.`);
   }
 
   function cerrarAcceso() {
@@ -1404,7 +1404,7 @@ export default function Socios() {
               conteos.DE_PRUEBA > 0 && `${conteos.DE_PRUEBA} de prueba`,
               conteos.SIN_RENOVAR > 0 && `${conteos.SIN_RENOVAR} sin renovar`,
             ].filter(Boolean).join(' · ')
-          : 'Gestiona y haz seguimiento de todas tus clientes'}
+          : 'Gestioná y haz seguimiento de todas tus clientes'}
         actions={
           panelNuevo ? (gestionaClientas ? accionesNuevas : null) :
           gestionaClientas ? (
@@ -1518,20 +1518,20 @@ export default function Socios() {
           // Con el alta nueva (PR-5, maqueta «08 · El panel después»), las tres
           // maneras de que lleguen. La primera es verdad sin hacer nada: quien
           // reserva desde su página se da de alta sola (`registrarSociaPublica`).
-          titulo={altaNuevaPropia ? 'Aún no tienes clientes' : 'Da de alta a tu primer cliente'}
-          texto="Aquí tendrás a cada cliente con su plan, lo que le queda y cuándo vino por última vez."
+          titulo={altaNuevaPropia ? 'Aún no tenés clientes' : 'Da de alta a tu primer cliente'}
+          texto="Acá tendrás a cada cliente con su plan, lo que le queda y cuándo vino por última vez."
           etiquetaEjemplos={altaNuevaPropia ? 'Tres maneras' : undefined}
           ejemplos={altaNuevaPropia ? [
-            { accion: 'Comparte tu enlace', cuando: 'y se dan de alta solas al reservar.' },
-            { accion: 'Impórtalas', cuando: 'de tu Excel o de tu programa anterior.' },
-            { accion: 'Añádelas', cuando: 'una a una desde Clientes.' },
+            { accion: 'Compartí tu enlace', cuando: 'y se dan de alta solas al reservar.' },
+            { accion: 'Importalas', cuando: 'de tu Excel o de tu programa anterior.' },
+            { accion: 'Agregalas', cuando: 'una a una desde Clientes.' },
           ] : [
-            { accion: 'Mira quién lleva un mes sin venir', cuando: 'antes de que se te vaya.' },
+            { accion: 'Mirá quién lleva un mes sin venir', cuando: 'antes de que se te vaya.' },
             { accion: 'Ve cuántas sesiones le quedan a cada una', cuando: 'sin abrir su ficha.' },
-            { accion: 'Encuentra a quien se le acabó el plan', cuando: 'cuando aún estás a tiempo de recuperarla.' },
+            { accion: 'Encontrá a quien se le acabó el plan', cuando: 'cuando aún estás a tiempo de recuperarla.' },
           ]}
-          accion={gestionaClientas ? { label: 'Añadir mi primer cliente', Icono: Plus, onClick: abrirAlta } : undefined}
-          secundaria={gestionaClientas && puedeVer(rol, '/migracion') ? { label: 'Tráelas de tu programa anterior', href: '/migracion' } : undefined}
+          accion={gestionaClientas ? { label: 'Agregar mi primer cliente', Icono: Plus, onClick: abrirAlta } : undefined}
+          secundaria={gestionaClientas && puedeVer(rol, '/migracion') ? { label: 'Traelas de tu programa anterior', href: '/migracion' } : undefined}
         />
       ) : (
       <>
@@ -1806,13 +1806,13 @@ export default function Socios() {
             icono={Users}
             titulo={faltanDatosParaFiltrar ? 'Faltan datos para este filtro' : hayFiltrosActivos ? 'Nadie cumple estos filtros' : 'Aún no hay clientes'}
             descripcion={faltanDatosParaFiltrar
-              ? 'No se han podido cargar todas sus clases o sus planes, y sin ellos este filtro no puede decir quién lo cumple. Recarga la página o quita el filtro.'
+              ? 'No se han podido cargar todas sus clases o sus planes, y sin ellos este filtro no puede decir quién lo cumple. Recargá la página o quitá el filtro.'
               : hayFiltrosActivos
-              ? 'Prueba con otros filtros, o quítalos para ver a todas.'
-              : 'Añade tu primer cliente o tráelas de tu programa anterior.'}
+              ? 'Probá con otros filtros, o quitalos para ver a todas.'
+              : 'Agregá tu primer cliente o traelas de tu programa anterior.'}
             cta={hayFiltrosActivos
               ? { label: 'Quitar filtros', onClick: limpiarFiltros }
-              : { label: 'Añadir primer cliente', icono: Plus, onClick: () => { setForm(emptyForm()); setShowForm('nueva'); } }}
+              : { label: 'Agregar primer cliente', icono: Plus, onClick: () => { setForm(emptyForm()); setShowForm('nueva'); } }}
           />
         ) : panelAbierto ? (
           // Lista compacta junto a la ficha: nombre, plan y su aviso.
@@ -2203,7 +2203,7 @@ export default function Socios() {
                   recepción no siempre hay correo, y sin él no se podía darla de
                   alta. Sin email no entra al portal ni recibe correos hasta que
                   se le ponga uno en su ficha. */}
-              <FF label="Email (opcional)" description="Con esto entra al portal y recibe recordatorios y facturas. Si no lo tienes ahora, déjalo vacío y añádelo después en su ficha.">
+              <FF label="Email (opcional)" description="Con esto entra al portal y recibe recordatorios y facturas. Si no lo tenés ahora, dejalo vacío y agregalo después en su ficha.">
                 <input
                   type="email"
                   className={inputCls}
@@ -2222,7 +2222,7 @@ export default function Socios() {
                   />
                 </FF>
                 {veDatosPrivados && (
-                  <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`} description="Solo hace falta si vas a facturarle. Se puede añadir más adelante.">
+                  <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`} description="Solo hace falta si vas a facturarle. Se puede agregar más adelante.">
                     <input
                       className={inputCls}
                       placeholder="12345678A"
@@ -2247,7 +2247,7 @@ export default function Socios() {
                   formulario sin este campo. */}
               {mueveDinero && (
               <FF label="Plan / Tarifa" description={(() => {
-                const base = 'Le crea su plan y su primer recibo. Tú dices si ya te lo ha pagado.';
+                const base = 'Le crea su plan y su primer recibo. Vos decís si ya te lo ha pagado.';
                 // Cobro proporcional: se dice ANTES de guardar lo que se le va a cobrar y por qué.
                 if (showForm !== 'nueva' || studio?.cobroProporcionalAltaActivo !== true) return base;
                 const plan = planesTarifa.find(p => p.id === form.planId);
@@ -2381,7 +2381,7 @@ export default function Socios() {
               {veDatosPrivados && (
               <FF
                 label="Firma del cliente (opcional)"
-                description="Solo si está delante y firma ella. Si se ha apuntado por teléfono, déjalo vacío: se lo pediremos cuando entre a reservar."
+                description="Solo si está delante y firma ella. Si se ha anotado por teléfono, dejalo vacío: se lo pediremos cuando entre a reservar."
               >
                 <div className="relative">
                   <PenLine size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -2476,7 +2476,7 @@ export default function Socios() {
           {ultimaOferta && (
             <p className="text-sm text-muted-foreground mt-1">
               {ultimaOferta.nombre} ya tiene «{ultimaOferta.plan}». Si viene cada semana a las mismas clases,
-              elígelas (una o varias): se le reservan solas, sin apuntarla a mano.
+              elegilas (una o varias): se le reservan solas, sin anotarla a mano.
             </p>
           )}
           <div className="flex flex-col gap-2 pt-2">
@@ -2616,7 +2616,7 @@ export default function Socios() {
                 disabled={asignando}
                 onChange={(e) => setAsignarPlanId(e.target.value)}
               >
-                <option value="">Selecciona un plan…</option>
+                <option value="">Seleccioná un plan…</option>
                 {planesTarifa.filter((p) => p.activo).map((p) => (
                   <option key={p.id} value={p.id}>{p.nombre} — {conMoneda(p.precio)}</option>
                 ))}
@@ -2634,7 +2634,7 @@ export default function Socios() {
                 <div className="rounded-xl bg-muted px-3.5 py-3 text-[12.5px] text-foreground space-y-1">
                   {p.precio > 0 ? (
                     <p>
-                      <strong className="font-semibold">Se anota{n === 1 ? '' : 'n'} {n} recibo{n === 1 ? '' : 's'} de {euros(p.precio)}{n > 1 ? ` (${euros(p.precio * n)} en total)` : ''}</strong> en «Quién me debe». {n === 1 ? 'No se cobra solo: lo cobras tú o lo paga ella.' : 'No se cobran solos: los cobras tú o los paga cada una.'}
+                      <strong className="font-semibold">Se anota{n === 1 ? '' : 'n'} {n} recibo{n === 1 ? '' : 's'} de {euros(p.precio)}{n > 1 ? ` (${euros(p.precio * n)} en total)` : ''}</strong> en «Quién me debe». {n === 1 ? 'No se cobra solo: lo cobrás vos o lo paga ella.' : 'No se cobran solos: los cobrás vos o los paga cada una.'}
                     </p>
                   ) : (
                     <p>Es un plan gratis: no se anota ningún cobro.</p>
@@ -2693,7 +2693,7 @@ export default function Socios() {
             </div>
           ) : (
             <div className="space-y-4 mt-2">
-              <FF label="Días a añadir">
+              <FF label="Días a agregar">
                 <input
                   type="number" min={1} max={365}
                   className={inputCls}
@@ -2757,7 +2757,7 @@ export default function Socios() {
               <p className="text-[13px] text-foreground">
                 Esto <strong>anota</strong> un consentimiento que ya te han dado — en mostrador,
                 en la hoja de alta, por escrito. No se lo pide a nadie: la ley exige que lo dé
-                el cliente, así que solo regístralo si de verdad lo tienes.
+                el cliente, así que solo registralo si de verdad lo tenés.
               </p>
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground mb-1.5">

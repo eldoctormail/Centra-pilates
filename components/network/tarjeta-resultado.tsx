@@ -47,7 +47,7 @@ export function TarjetaResultadoNetwork({
       {comparando && (
         <label
           onClick={e => e.stopPropagation()}
-          title={comparando.deshabilitado ? 'Ya tienes 3 perfiles seleccionados para comparar' : 'Comparar'}
+          title={comparando.deshabilitado ? 'Ya tenés 3 perfiles seleccionados para comparar' : 'Comparar'}
           className="absolute top-3 right-3 flex items-center gap-1.5 text-[11px] text-muted-foreground"
         >
           <input

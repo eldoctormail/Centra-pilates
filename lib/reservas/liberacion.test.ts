@@ -86,7 +86,7 @@ test('⚠️ los motivos de la RPC y los del módulo son los mismos', () => {
   assert.ok(lista, 'liberar_derecho ya no valida sus motivos: un motivo desconocido no puede liberar nada');
   const enSql = [...lista[1].matchAll(/'([a-z_]+)'/g)].map(m => m[1]).sort();
   assert.deepEqual(enSql, [...MOTIVOS_LIBERACION].sort(),
-    'añadir un motivo exige darlo de alta en SQL y en lib/reservas/liberacion.ts a la vez');
+    'agregar un motivo exige darlo de alta en SQL y en lib/reservas/liberacion.ts a la vez');
 });
 
 test('⚠️ liberar_derecho solo la llama el servidor, y se comprueba al aplicarse', () => {

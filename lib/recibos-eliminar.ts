@@ -63,16 +63,16 @@ export function puedeEliminarRecibo(
 
 const RECHAZOS: Readonly<Record<string, string>> = {
   ESTADO_NO_ELIMINABLE:
-    'Un recibo cobrado, devuelto o en curso no se elimina. Si el dinero no debía estar ahí, regístralo como devuelto.',
+    'Un recibo cobrado, devuelto o en curso no se elimina. Si el dinero no debía estar ahí, registralo como devuelto.',
   PAGO_ASOCIADO:
-    'Este recibo tiene un pago abierto (un enlace de pago o un cobro en curso). Espera a que termine o se cancele antes de eliminarlo.',
+    'Este recibo tiene un pago abierto (un enlace de pago o un cobro en curso). Esperá a que termine o se cancele antes de eliminarlo.',
   TIENE_COBRO_PREVIO:
     'Este recibo ya tuvo un cobro o una devolución, aunque ahora figure sin cobrar, y no se puede eliminar.',
   TIENE_FACTURA: 'Este recibo ya tiene factura y no se puede eliminar.',
-  ES_PENALIZACION: 'Este recibo es una penalización: se gestiona desde su aviso, no se elimina aquí.',
-  MOTIVO_INVALIDO: 'Elige un motivo para eliminarlo.',
-  NO_AUTORIZADO: 'No tienes permiso para eliminar recibos.',
-  STUDIO_MISMATCH: 'Este recibo es de otra sede. Cambia de sede y vuelve a intentarlo.',
+  ES_PENALIZACION: 'Este recibo es una penalización: se gestiona desde su aviso, no se elimina acá.',
+  MOTIVO_INVALIDO: 'Elegí un motivo para eliminarlo.',
+  NO_AUTORIZADO: 'No tenés permiso para eliminar recibos.',
+  STUDIO_MISMATCH: 'Este recibo es de otra sede. Cambiá de sede y volvé a intentarlo.',
 };
 
 /** El recibo ya no está: lo que se pedía (que no esté) ya se cumple. */

@@ -122,9 +122,9 @@ export function QueQuieres({ activo, avisos, copias, onElegir, masCosasALaVista 
     />
   );
   return (
-    <Tarjeta titulo="¿Qué quieres poner en tu web?">
+    <Tarjeta titulo="¿Qué querés poner en tu web?">
       <GrupoOpciones
-        etiqueta="Qué quieres poner en tu web"
+        etiqueta="Qué querés poner en tu web"
         tamano="grande"
         valor={activo.principal ? activo.id : null}
         onChange={onElegir}
@@ -228,9 +228,9 @@ export function DondeLoQuieres({ w, c, metodo, plataforma, receta: r, cambiar, o
   }
 
   return (
-    <Tarjeta titulo="¿Dónde lo quieres?">
+    <Tarjeta titulo="¿Dónde lo querés?">
       <GrupoOpciones
-        etiqueta="Dónde lo quieres"
+        etiqueta="Dónde lo querés"
         valor={donde}
         onChange={elegir}
         className="@md/config:grid-cols-3"
@@ -242,7 +242,7 @@ export function DondeLoQuieres({ w, c, metodo, plataforma, receta: r, cambiar, o
       />
 
       {donde === 'boton' && (
-        <Ajuste etiqueta="Al pulsar el botón">
+        <Ajuste etiqueta="Al tocar el botón">
           <Segmentado
             etiqueta="Qué hace el botón"
             valor={metodo === 'popup' ? 'popup' : 'boton'}
@@ -291,7 +291,7 @@ export function DondeLoQuieres({ w, c, metodo, plataforma, receta: r, cambiar, o
         <p className="flex items-start gap-2 border-t border-dashed border-border pt-3 text-[12px] leading-relaxed text-muted-foreground">
           <Code2 size={14} aria-hidden className="mt-0.5 shrink-0" />
           <span>
-            Lo de este paso va dentro {metodo === 'enlace' || botonPropio ? 'del enlace' : 'del código'}. Si lo cambias cuando ya esté en tu web, tendrás que pegarlo otra vez; te lo diremos.
+            Lo de este paso va dentro {metodo === 'enlace' || botonPropio ? 'del enlace' : 'del código'}. Si lo cambiás cuando ya esté en tu web, tendrás que pegarlo otra vez; te lo diremos.
           </span>
         </p>
       )}
@@ -344,7 +344,7 @@ function ElBoton({ w, c, metodo, cambiar }: {
           className={inputCls}
         />
       </Ajuste>
-      <Ajuste etiqueta="Cómo es" descripcion="Con tu color de marca de ahora, el de Apariencia. Míralo en la vista previa: se puede pulsar.">
+      <Ajuste etiqueta="Cómo es" descripcion="Con tu color de marca de ahora, el de Apariencia. Miralo en la vista previa: se puede tocar.">
         <Segmentado
           etiqueta="Estilo del botón"
           valor={c.estiloBoton}
@@ -353,7 +353,7 @@ function ElBoton({ w, c, metodo, cambiar }: {
         />
       </Ajuste>
       {metodo === 'boton' && (
-        <Ajuste etiqueta="Al pulsarlo" descripcion="En una pestaña nueva, tu web sigue abierta detrás.">
+        <Ajuste etiqueta="Al tocarlo" descripcion="En una pestaña nueva, tu web sigue abierta detrás.">
           <Segmentado
             etiqueta="Dónde se abre"
             valor={c.abrirEn}
@@ -364,7 +364,7 @@ function ElBoton({ w, c, metodo, cambiar }: {
       )}
       {metodo === 'popup' && (
         <p className="text-[12px] leading-relaxed text-muted-foreground">
-          Se abre encima de tu web. En el móvil ocupa la pantalla; la ✕ la cierra.
+          Se abre encima de tu web. En el celular ocupa la pantalla; la ✕ la cierra.
         </p>
       )}
     </div>
@@ -406,8 +406,8 @@ export function QueEnsena({ w, c, metodo, cambiar, datos, porId, tituloHorario =
   // 2): lo dice una frase en «Ponlo en tu web».
   const conEtiquetas = useEtiquetasDeCambio();
   const siCambia = !conEtiquetas ? undefined : porId
-    ? `Si lo cambias después de pegarlo, pulsa «${boton}»: no hace falta volver a pegar nada.`
-    : 'Si lo cambias después de pegarlo, tendrás que copiarlo otra vez.';
+    ? `Si lo cambiás después de pegarlo, tocá «${boton}»: no hace falta volver a pegar nada.`
+    : 'Si lo cambiás después de pegarlo, tendrás que copiarlo otra vez.';
   const paginaCompleta = metodo === 'boton' || metodo === 'enlace';
   const reservas = w.categoria === 'reservas' && w.id !== 'cuenta';
   const reglas = reservas && datos.reglas.length > 0 && (
@@ -460,7 +460,7 @@ export function QueEnsena({ w, c, metodo, cambiar, datos, porId, tituloHorario =
     return paginaCompleta ? (
       <Tarjeta titulo="Qué enseña" etiqueta="vivo">
         <p className="text-[13px] leading-relaxed text-muted-foreground">
-          El {metodo === 'enlace' ? 'enlace' : 'botón'} abre tu página de reservas con todos tus precios. Para enseñar solo algunos, ponlo dentro de la página o en un botón que se abre encima.
+          El {metodo === 'enlace' ? 'enlace' : 'botón'} abre tu página de reservas con todos tus precios. Para enseñar solo algunos, ponelo dentro de la página o en un botón que se abre encima.
         </p>
       </Tarjeta>
     ) : (
@@ -472,7 +472,7 @@ export function QueEnsena({ w, c, metodo, cambiar, datos, porId, tituloHorario =
   return (
     <Tarjeta titulo="Qué enseña" etiqueta="vivo">
       <p className="text-[13px] leading-relaxed text-muted-foreground">
-        {SE_ACTUALIZA_SOLO[w.id] ?? 'Tus datos de Centra tal cual.'} Si cambias algo allí, se ve en tu web al momento, sin volver a copiar nada.
+        {SE_ACTUALIZA_SOLO[w.id] ?? 'Tus datos de Centra tal cual.'} Si cambiás algo allí, se ve en tu web al momento, sin volver a copiar nada.
       </p>
       {reglas}
     </Tarjeta>
@@ -544,7 +544,7 @@ function ContenidoHorario({ c, metodo, cambiar, datos, conSolo }: {
 
       {paginaCompleta ? (
         <p className="rounded-xl bg-muted/60 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
-          El {metodo === 'enlace' ? 'enlace' : 'botón'} abre tu página de reservas con todas tus clases. Para enseñar solo algunas o quitar el precio, ponlo dentro de la página o en un botón que se abre encima.
+          El {metodo === 'enlace' ? 'enlace' : 'botón'} abre tu página de reservas con todas tus clases. Para enseñar solo algunas o quitar el precio, ponelo dentro de la página o en un botón que se abre encima.
         </p>
       ) : (
         <>
@@ -630,11 +630,11 @@ function QueSeVende({ c, cambiar, planesPorTipo }: {
       {algunos && (
         <Chips
           etiqueta="Solo estos"
-          descripcion="Sin nada marcado, todo lo que tienes a la venta."
+          descripcion="Sin nada marcado, todo lo que tenés a la venta."
           opciones={opciones}
           seleccion={c.tiposPlan}
           onChange={ids => cambiar({ tiposPlan: ids as TipoPlan[] })}
-          vacio="No tienes planes a la venta online."
+          vacio="No tenés planes a la venta online."
         />
       )}
       <p className="text-[12px] text-muted-foreground">Precios, nombres y el «más elegido» salen de <EnlaceA href="/productos">Paquetes</EnlaceA>.</p>
@@ -657,16 +657,16 @@ export function SelectorClase({ c, cambiar, proximas }: {
         onChange={e => cambiar({ sesion: e.target.value || null })}
         className={inputCls}
       >
-        <option value="">Elige una clase próxima…</option>
+        <option value="">Elegí una clase próxima…</option>
         {proximas.map(s => <option key={s.id} value={s.id}>{s.etiqueta}</option>)}
       </select>
       {proximas.length === 0 && (
-        <p className="mt-2 text-[12px] text-muted-foreground">No hay clases próximas. Crea alguna en el <EnlaceA href="/calendario">calendario</EnlaceA>.</p>
+        <p className="mt-2 text-[12px] text-muted-foreground">No hay clases próximas. Creá alguna en el <EnlaceA href="/calendario">calendario</EnlaceA>.</p>
       )}
       {elegida && (
         <p className="mt-2 flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/5 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-foreground">
           <AlertCircle size={15} aria-hidden className="mt-0.5 shrink-0 text-warning" />
-          <span>Deja de servir cuando pase la clase (<strong>{elegida.cuando}</strong>). Para algo que dure, pon tu horario.</span>
+          <span>Deja de servir cuando pase la clase (<strong>{elegida.cuando}</strong>). Para algo que dure, poné tu horario.</span>
         </p>
       )}
     </Ajuste>

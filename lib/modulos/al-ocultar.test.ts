@@ -16,7 +16,7 @@ const CEROS: DatosAlOcultar = {
 
 const ocultables = () => seccionesDelMenu(true).flatMap(s => s.items).filter(i => !siempreEnElMenu(i.href));
 
-test('cada módulo que se puede ocultar dice qué pasa al ocultarlo (uno nuevo sin su entrada falla aquí)', () => {
+test('cada módulo que se puede ocultar dice qué pasa al ocultarlo (uno nuevo sin su entrada falla acá)', () => {
   for (const m of ocultables()) assert.ok(LO_PROPIO[m.href], `${m.href} sin su entrada en LO_PROPIO`);
 });
 
@@ -24,7 +24,7 @@ test('siempre: qué deja de verse en el menú, qué notan los clientes, que no s
   for (const m of ocultables()) {
     for (const d of [SIN_DATOS, CEROS]) {
       const r = alOcultar(m, d);
-      assert.match(r.dejaDeVerse[0], new RegExp(`«${m.label}» en el menú, para ti y para tu equipo\\.`), m.href);
+      assert.match(r.dejaDeVerse[0], new RegExp(`«${m.label}» en el menú, para vos y para tu equipo\\.`), m.href);
       assert.ok(r.enLaApp.length > 0, m.href);
       assert.ok(r.sigueIgual.some(l => l.startsWith('No se borra nada')), m.href);
       assert.ok(r.sigueIgual.some(l => l.includes('⌘K')), m.href);
@@ -41,13 +41,13 @@ test('sin cifras (no han llegado) o con cero, ningún aviso afirma una cifra', (
   }
 });
 
-test('en una cadena dice que se oculta en todas las sedes; los de la barra del móvil lo dicen también', () => {
+test('en una cadena dice que se oculta en todas las sedes; los de la barra del celular lo dicen también', () => {
   const r = alOcultar({ href: '/informes', label: 'Informes' }, { ...SIN_DATOS, enCadena: true });
   assert.match(r.dejaDeVerse[0], /en todas tus sedes/);
   for (const i of bottomNavItems.filter(i => !NO_OCULTABLES.includes(i.href))) {
-    assert.ok(alOcultar(i, SIN_DATOS).dejaDeVerse.includes('Su botón en la barra de abajo del móvil.'), i.href);
+    assert.ok(alOcultar(i, SIN_DATOS).dejaDeVerse.includes('Su botón en la barra de abajo del celular.'), i.href);
   }
-  assert.ok(!alOcultar({ href: '/informes', label: 'Informes' }, SIN_DATOS).dejaDeVerse.includes('Su botón en la barra de abajo del móvil.'));
+  assert.ok(!alOcultar({ href: '/informes', label: 'Informes' }, SIN_DATOS).dejaDeVerse.includes('Su botón en la barra de abajo del celular.'));
 });
 
 test('avisa con su cifra de lo que toca a los clientes o queda pendiente', () => {

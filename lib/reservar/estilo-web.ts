@@ -306,7 +306,7 @@ export interface ErrorEstiloWeb {
 }
 
 export const MENSAJE_FUNDIDO_ILEGIBLE = 'Con este color de web, el texto fundido no se lee bien. Prueba «En su propio recuadro».';
-export const MENSAJE_BOTON_ILEGIBLE = 'Con este estilo, el texto de los botones no se lee bien. Prueba otro color de botones.';
+export const MENSAJE_BOTON_ILEGIBLE = 'Con este estilo, el texto de los botones no se lee bien. Probá otro color de botones.';
 
 /**
  * Lo que impide aplicarlo: el MISMO veredicto en el panel (botón desactivado)

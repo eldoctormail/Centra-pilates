@@ -61,7 +61,7 @@ test('conciliado_por: off_session no escribe nada que el CHECK no admita', () =>
 
 // ── Filtro por cargo ─────────────────────────────────────────────────────────
 
-test('sin cargo no se añade filtro', () => {
+test('sin cargo no se agrega filtro', () => {
   assert.equal(filtroCargoEnCas(null), null);
 });
 

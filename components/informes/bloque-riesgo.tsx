@@ -32,8 +32,8 @@ export function BloqueRiesgo({ riesgo, hoy, nombreDe }: {
 
       {!riesgo ? (
         <p role="alert" className="rounded-xl bg-warning/10 px-4 py-3 text-[13px] font-medium text-foreground">
-          No se han podido cargar tus clientes del todo, así que no enseñamos listas que podrían estar mal. Recarga la
-          página; si sigue pasando, contacta con soporte.
+          No se han podido cargar tus clientes del todo, así que no enseñamos listas que podrían estar mal. Recargá la
+          página; si sigue pasando, contactá con soporte.
         </p>
       ) : (
         <div className="grid gap-5 lg:grid-cols-2">

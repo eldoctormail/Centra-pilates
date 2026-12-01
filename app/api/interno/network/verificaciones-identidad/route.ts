@@ -72,7 +72,7 @@ export async function PATCH(req: NextRequest) {
   // Motivo obligatorio al rechazar — validado aquí Y por el CHECK de la BD
   // (red_verificaciones_identidad_motivo_si_rechazado): el mensaje de aquí
   // es el que ve quien modera, el de la BD es la cerradura real.
-  if (!aprobar && !motivo) return NextResponse.json({ error: 'Indica el motivo del rechazo.' }, { status: 400 });
+  if (!aprobar && !motivo) return NextResponse.json({ error: 'Indicá el motivo del rechazo.' }, { status: 400 });
 
   const { data: fila, error: errLeer } = await db
     .from('red_verificaciones_identidad')
@@ -126,7 +126,7 @@ export async function PATCH(req: NextRequest) {
         .from('red_verificaciones_identidad')
         .update({ estado: 'pendiente', resuelto_en: null, resuelto_por: null })
         .eq('id', id);
-      return NextResponse.json({ error: 'No se ha podido actualizar el perfil. Vuelve a intentarlo.' }, { status: 500 });
+      return NextResponse.json({ error: 'No se ha podido actualizar el perfil. Volvé a intentarlo.' }, { status: 500 });
     }
   }
 

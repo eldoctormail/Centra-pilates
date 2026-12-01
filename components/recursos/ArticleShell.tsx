@@ -120,7 +120,7 @@ export function ArticleShell({
         .art-body .art-recurso { border-left: 3px solid var(--w-olive); padding: 2px 0 2px 18px; margin: 26px 0; }
         .art-body .art-recurso p { margin: 0; font-size: 17px; line-height: 1.65; }
         .art-body .art-recurso a { font-weight: 700; }
-        /* «Sigue leyendo» (ArticulosRelacionados): tarjetas sencillas, una bajo
+        /* «Seguí leyendo» (ArticulosRelacionados): tarjetas sencillas, una bajo
            otra, sin color por categoría ni letra de máquina de escribir. */
         .art-body .art-rel { margin-top: 56px; }
         .art-body .art-rel h2 { margin: 0 0 16px; }
@@ -132,7 +132,7 @@ export function ArticleShell({
         .art-rel-titulo { font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
         .art-body .art-rel-mas { margin: 18px 0 0; font-size: 15px; line-height: 1.8; color: var(--w-texto-2); }
         /* Tablas de más de tres columnas (ArticuloDatos): en escritorio, con su
-           ancho mínimo; en el móvil, una tarjeta por fila con la etiqueta de
+           ancho mínimo; en el celular, una tarjeta por fila con la etiqueta de
            cada columna, en vez de deslizar la tabla de lado. */
         .art-tabla--ancha { min-width: 560px; }
         @media (max-width: 600px) {

@@ -110,7 +110,7 @@ export function estadoTarjeta(t: TarjetaEditable, hoy: string): EstadoTarjeta {
   if (!esUrlImagenValida(t.imagenUrl)) {
     return { sale, tono: 'aviso', texto: 'Sin foto: no sale', frase: 'sin foto no sale en su app' };
   }
-  if (!t.activo) return { sale, tono: 'apagada', texto: 'Oculta', frase: 'oculta: solo la ves tú' };
+  if (!t.activo) return { sale, tono: 'apagada', texto: 'Oculta', frase: 'oculta: solo la ves vos' };
   if (!(t.ubicacion ?? ['home']).includes('home')) {
     return { sale, tono: 'apagada', texto: 'No sale en el inicio', frase: 'no sale en el inicio de su app' };
   }

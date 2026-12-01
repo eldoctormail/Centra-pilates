@@ -217,7 +217,7 @@ export function ComunidadFeed() {
     // Optimista: se pinta al momento con un id temporal y se persiste; al volver
     // del servidor se sustituye por la fila real (o se revierte si falla).
     const tempId = `temp-${Date.now()}`;
-    const optimista: Comment = { id: tempId, autorNombre: 'Tú', texto, creadoEn: new Date().toISOString() };
+    const optimista: Comment = { id: tempId, autorNombre: 'Vos', texto, creadoEn: new Date().toISOString() };
     setCommentsMap(prev => ({ ...prev, [postId]: [...(prev[postId] ?? []), optimista] }));
 
     const guardado = await dbAddComentarioComunidad(postId, texto);
@@ -278,7 +278,7 @@ export function ComunidadFeed() {
             tono="magenta"
             Icono={Megaphone}
             titulo="Tu tablón está en silencio"
-            texto="Lo que publiques aquí lo verán tus clientes en su portal, sin tener que abrir el correo."
+            texto="Lo que publiques acá lo verán tus clientes en su portal, sin tener que abrir el correo."
             ejemplos={[
               { accion: 'Un aviso', cuando: 'como «el lunes 3 la sala abre a las 8».' },
               { accion: 'Una foto', cuando: 'de la sala nueva o del último taller.' },
@@ -537,8 +537,8 @@ function HiloComentarios({
           onKeyDown={e => {
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); }
           }}
-          placeholder="Escribe un comentario…"
-          aria-label="Escribe un comentario"
+          placeholder="Escribí un comentario…"
+          aria-label="Escribí un comentario"
           rows={1}
           className="flex-1 resize-none rounded-xl border border-border bg-card px-3.5 py-2.5 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand/60"
         />

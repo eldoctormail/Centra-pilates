@@ -37,7 +37,7 @@ export async function guardarThemeAction(body: unknown) {
   }
 
   if (!(await featureDeEstudio(sesion.studioId, 'marca'))) {
-    throw new ErrorAccion('La app con tu marca está incluida en todos los planes. Activa tu suscripción para editarla.', 403);
+    throw new ErrorAccion('La app con tu marca está incluida en todos los planes. Activá tu suscripción para editarla.', 403);
   }
 
   const parsed = themeDraftSchema.safeParse(body);
@@ -62,6 +62,6 @@ export async function guardarThemeAction(body: unknown) {
     // que `errorInterno` — el detalle se queda en el servidor, al navegador
     // va una frase fija.
     console.error('[theme:guardar]', e);
-    throw new ErrorAccion('No se han podido guardar los cambios de marca. Vuelve a intentarlo.', 500);
+    throw new ErrorAccion('No se han podido guardar los cambios de marca. Volvé a intentarlo.', 500);
   }
 }

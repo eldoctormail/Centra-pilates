@@ -108,7 +108,7 @@ test('ninguno de estos correos lleva la marca de un estudio', () => {
   for (const html of correos) {
     const fuera = [...new Set([...html.matchAll(/#[0-9A-Fa-f]{6}\b/g)].map(m => m[0].toUpperCase()))].filter(h => !kit.has(h));
     assert.deepEqual(fuera, []);
-    assert.match(html, /Te escribimos porque eres la propietaria de Casa Pilates/);
+    assert.match(html, /Te escribimos porque sos la propietaria de Casa Pilates/);
   }
 });
 

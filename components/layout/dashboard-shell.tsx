@@ -379,7 +379,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <div className="max-w-sm text-center space-y-3">
               <p className="text-[14px] text-foreground font-medium">Tu estudio está tardando en cargar.</p>
               <p className="text-[13px] text-muted-foreground">
-                Puede ser la conexión. Si sigue así, vuelve a intentarlo.
+                Puede ser la conexión. Si sigue así, volvé a intentarlo.
               </p>
               <button
                 type="button"
@@ -405,13 +405,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <div className="max-w-sm text-center space-y-3">
               <p className="text-[14px] text-foreground font-medium">Esta cuenta no tiene ningún estudio de Centra todavía.</p>
               <p className="text-[13px] text-muted-foreground">
-                Si vienes a montar el tuyo, lo creas en un minuto y con tu cuenta actual.
+                Si venís a montar el tuyo, lo creás en un minuto y con tu cuenta actual.
               </p>
               <Link href="/crear-estudio" className="inline-block px-4 py-2 rounded-lg bg-brand text-brand-foreground text-[12px] font-medium">
                 Crear mi estudio
               </Link>
               <p className="text-[12px] text-muted-foreground">
-                ¿Te has registrado para Centra Network?{' '}
+                ¿Te registraste para Centra Network?{' '}
                 <Link href="/network/mi-perfil" className="font-semibold text-foreground underline-offset-2 hover:underline">
                   Ir a mi perfil
                 </Link>

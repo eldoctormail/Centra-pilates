@@ -71,9 +71,9 @@ export function TabCuestionarioSalud({ showToast }: { showToast: MostrarToast })
 
   async function guardar() {
     const pregunta = form.pregunta.trim();
-    if (!pregunta) { showToast('Escribe la pregunta'); return; }
+    if (!pregunta) { showToast('Escribí la pregunta'); return; }
     const opciones = esSeleccion ? parseOpciones(form.opciones) : [];
-    if (esSeleccion && opciones.length === 0) { showToast('Añade al menos una opción'); return; }
+    if (esSeleccion && opciones.length === 0) { showToast('Agregá al menos una opción'); return; }
     // Un ref contra el doble toque: el segundo llega antes del repintado.
     if (guardando.current) return;
     guardando.current = true;
@@ -85,7 +85,7 @@ export function TabCuestionarioSalud({ showToast }: { showToast: MostrarToast })
             orden: ordenadas.length ? Math.max(...ordenadas.map(p => p.orden)) + 1 : 0, activo: true,
           });
       if (!res.ok) { showToast(res.error, { variant: 'error' }); return; }
-      showToast(editId ? 'Pregunta actualizada' : 'Pregunta añadida');
+      showToast(editId ? 'Pregunta actualizada' : 'Pregunta agregada');
       setForm(emptyForm());
       setEditId(null);
     } finally {
@@ -137,7 +137,7 @@ export function TabCuestionarioSalud({ showToast }: { showToast: MostrarToast })
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={guardar} className={btnPrimary}>
-              {editId ? <><Check size={14} aria-hidden /> Guardar esta pregunta</> : <><Plus size={14} aria-hidden /> Añadir pregunta</>}
+              {editId ? <><Check size={14} aria-hidden /> Guardar esta pregunta</> : <><Plus size={14} aria-hidden /> Agregar pregunta</>}
             </button>
             {editId && (
               <button type="button" onClick={() => { setEditId(null); setForm(emptyForm()); }} className={btnSecondary}>Cancelar</button>
@@ -149,11 +149,11 @@ export function TabCuestionarioSalud({ showToast }: { showToast: MostrarToast })
       <section aria-labelledby={`${uid}-lista`} className="space-y-2">
         <h3 id={`${uid}-lista`} className="text-sm font-semibold text-foreground">Preguntas ({ordenadas.length})</h3>
         {!puedeGestionar && ordenadas.length > 0 && (
-          <p className="text-sm text-muted-foreground">Solo la propietaria puede añadir, editar o quitar preguntas.</p>
+          <p className="text-sm text-muted-foreground">Solo la propietaria puede agregar, editar o quitar preguntas.</p>
         )}
         {ordenadas.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            {puedeGestionar ? 'Aún no has creado ninguna pregunta.' : 'El estudio todavía no ha configurado el cuestionario de salud.'}
+            {puedeGestionar ? 'Aún no creaste ninguna pregunta.' : 'El estudio todavía no ha configurado el cuestionario de salud.'}
           </p>
         ) : (
           <ul className="divide-y divide-border rounded-lg border border-border">

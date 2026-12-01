@@ -30,7 +30,7 @@ export function GlobalStyles() {
          Con prefers-reduced-motion, todo se ve quieto y completo.
 
          ── Entrada al hacer scroll ──
-         Un solo gesto para todo lo que entra en pantalla: sube 32 px y aparece,
+         Un solo gesto para todo lo que entra en pantalla: subí 32 px y aparece,
          atado al SCROLL (animation-timeline: view()), no a un temporizador. Por
          eso no cuesta JavaScript, no se dispara «tarde» y va a la velocidad a
          la que lee cada uno. Es mejora progresiva: donde el navegador no lo
@@ -46,7 +46,7 @@ export function GlobalStyles() {
         to { opacity: 1; transform: none; }
       }
       /* Flecha que avanza en los enlaces que llevan a OTRA página: anuncia
-         «esto sale de aquí» antes del clic. */
+         «esto sale de acá» antes del clic. */
       .lp-flecha svg { transition: transform var(--motion-normal) var(--motion-ease); }
       .lp-flecha:hover svg, .lp-flecha:focus-visible svg { transform: translateX(3px); }
 
@@ -87,7 +87,7 @@ export function GlobalStyles() {
       .tnt-disc-card { transition: transform .3s cubic-bezier(.2,.7,0,1), box-shadow .3s; }
       .tnt-disc-card:hover { transform: translateY(-5px); box-shadow: 0 22px 40px -16px rgba(26,26,26,.34); }
 
-      /* Disciplinas: rejilla centrada en escritorio, marquesina en móvil */
+      /* Disciplinas: rejilla centrada en escritorio, marquesina en el celular */
       .tnt-disc-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
       .tnt-disc-dup { display: none; }
       @media (max-width: 960px) {

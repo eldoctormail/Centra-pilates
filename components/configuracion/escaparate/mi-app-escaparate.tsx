@@ -32,7 +32,7 @@ export function MiAppEscaparate({ datos, acciones, slug, hrefPresentacion }: {
   const url = slug ? `/portal/${encodeURIComponent(slug)}` : null;
   // Lo primero que falta, para la píldora de la vista previa.
   const pendiente = datos.sinPublicar
-    ? { texto: 'Tienes cambios sin publicar', accion: acciones.estilo }
+    ? { texto: 'Tenés cambios sin publicar', accion: acciones.estilo }
     : (['logo', 'entrada', 'fotos'] as const).map(paso).filter(p => p.tono === 'falta')
         .map(p => ({ texto: `Te falta: ${p.titulo.toLowerCase()}`, accion: acciones[p.id] }))[0] ?? null;
   const fotosClase = tiposClase.map(t => t.fotoUrl).filter((f): f is string => !!f);
@@ -68,7 +68,7 @@ export function MiAppEscaparate({ datos, acciones, slug, hrefPresentacion }: {
           <div style={{ minWidth: 0 }}>
             <p className={e.nombre}>{studio?.nombre}</p>
             {/* Sin el código del color: aquí se lee el estilo, no un hexadecimal. */}
-            <p className={e.detalle}>{datos.apariencia?.resumen.replace(/\s*·\s*#[0-9a-f]{3,8}\b/i, '') || (url ? 'La app de tus clientes' : 'Ponle una dirección para compartirla')}</p>
+            <p className={e.detalle}>{datos.apariencia?.resumen.replace(/\s*·\s*#[0-9a-f]{3,8}\b/i, '') || (url ? 'La app de tus clientes' : 'Ponele una dirección para compartirla')}</p>
           </div>
           {pendiente?.accion ? (
             <BotonAccion accion={pendiente.accion} clase={e.pastilla} texto={pendiente.texto}><ImagePlus size={16} aria-hidden /></BotonAccion>
@@ -125,7 +125,7 @@ export function MiAppEscaparate({ datos, acciones, slug, hrefPresentacion }: {
           <div className={e.previewFicha} aria-hidden>
             <img className={e.previewPortada} src={mosaico[0]} alt="" loading="lazy" />
             <div className={e.previewFichaTexto}>
-              <small>PILATES SUELO</small><b>Muévete con calma</b>
+              <small>PILATES SUELO</small><b>Movete con calma</b>
               <span>10:00 · 50 min · Sala Suelo</span>
               <span className={e.previewInstructora}>
                 {equipo[0] && (equipo[0].fotoUrl || equipo[0].avatar)

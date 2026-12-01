@@ -50,8 +50,8 @@ type EstadoMeta = { label: string; cls: string; activa: boolean };
 // que hace cada uno. El texto es el de siempre; Autónomo y Vacaciones siguen con
 // su candado de plan (el límite real está en el servidor).
 const MODOS: { val: string; label: string; que: string; premium: boolean; Icono: ElementType; tono: Tono }[] = [
-  { val: 'manual', label: 'Manual', que: 'Te propone candidatas; tú das cada paso.', premium: false, Icono: Hand, tono: 'indigo' },
-  { val: 'asistido', label: 'Asistido', que: 'Contacta candidatas; tú apruebas con un toque.', premium: false, Icono: ThumbsUp, tono: 'azul' },
+  { val: 'manual', label: 'Manual', que: 'Te propone candidatas; vos das cada paso.', premium: false, Icono: Hand, tono: 'indigo' },
+  { val: 'asistido', label: 'Asistido', que: 'Contactá candidatas; vos aprobás con un toque.', premium: false, Icono: ThumbsUp, tono: 'azul' },
   { val: 'autonomo', label: 'Autónomo', que: 'Cubre las bajas solo y te lo cuenta después.', premium: true, Icono: Zap, tono: 'magenta' },
   { val: 'vacaciones', label: 'Vacaciones', que: 'Opera de principio a fin sin molestarte.', premium: true, Icono: TreePalm, tono: 'verde' },
 ];
@@ -162,7 +162,7 @@ export default function SustitucionesPage() {
       // Un fallo aquí (red, timeout del servidor) no debe dejar el botón
       // girando para siempre — el spinner se queda pillado si nadie limpia
       // `accion` en este camino.
-      setErrorAccion(e instanceof Error ? e.message : 'No se pudo cancelar la clase. Vuelve a intentarlo.');
+      setErrorAccion(e instanceof Error ? e.message : 'No se pudo cancelar la clase. Volvé a intentarlo.');
     } finally {
       setAccion(null);
     }
@@ -183,7 +183,7 @@ export default function SustitucionesPage() {
       await recargar();
       setTimeout(() => setAviso(null), 6000);
     } catch (e) {
-      setErrorAccion(e instanceof Error ? e.message : 'No se pudo reprogramar la clase. Vuelve a intentarlo.');
+      setErrorAccion(e instanceof Error ? e.message : 'No se pudo reprogramar la clase. Volvé a intentarlo.');
     } finally {
       setAccion(null);
     }
@@ -255,12 +255,12 @@ export default function SustitucionesPage() {
       const r = await avisarSustituta(s.id, instructorId);
       if ('error' in r) { setErrorAccion(r.error); return; }
       setAviso(r.emailSkipped
-        ? `Marcada como avisada a ${r.candidata} (el email no está configurado — envíaselo tú).`
+        ? `Marcada como avisada a ${r.candidata} (el email no está configurado — enviáselo vos).`
         : `Email enviado a ${r.candidata}. Cuando acepte, la clase se reasigna sola.`);
       await recargar();
       setTimeout(() => setAviso(null), 6000);
     } catch (e) {
-      setErrorAccion(e instanceof Error ? e.message : 'No se pudo avisar a la candidata. Vuelve a intentarlo.');
+      setErrorAccion(e instanceof Error ? e.message : 'No se pudo avisar a la candidata. Volvé a intentarlo.');
     } finally {
       setAccion(null);
     }
@@ -280,7 +280,7 @@ export default function SustitucionesPage() {
       await recargar();
       setTimeout(() => setAviso(null), 6000);
     } catch (e) {
-      setErrorAccion(e instanceof Error ? e.message : 'No se pudo volver a buscar candidatas. Vuelve a intentarlo.');
+      setErrorAccion(e instanceof Error ? e.message : 'No se pudo volver a buscar candidatas. Volvé a intentarlo.');
     } finally {
       setAccion(null);
     }
@@ -296,7 +296,7 @@ export default function SustitucionesPage() {
     const fallidas = resultados.filter(r => !r || 'error' in r).length;
     await recargar();
     if (fallidas > 0) {
-      setErrorAccion(`Guardada la disponibilidad de ${nombre}, pero no pude volver a buscar en ${fallidas} ${fallidas === 1 ? 'baja' : 'bajas'}. Pulsa «Volver a buscar» en su tarjeta.`);
+      setErrorAccion(`Guardada la disponibilidad de ${nombre}, pero no pude volver a buscar en ${fallidas} ${fallidas === 1 ? 'baja' : 'bajas'}. Tocá «Volver a buscar» en su tarjeta.`);
       return;
     }
     setAviso(sinCandidatas.length > 0
@@ -318,7 +318,7 @@ export default function SustitucionesPage() {
       if ('error' in r) { setErrorAccion(r.error); return; }
       await recargar();
     } catch (e) {
-      setErrorAccion(e instanceof Error ? e.message : 'No se pudo descartar. Vuelve a intentarlo.');
+      setErrorAccion(e instanceof Error ? e.message : 'No se pudo descartar. Volvé a intentarlo.');
     } finally {
       setAccion(null);
     }
@@ -328,7 +328,7 @@ export default function SustitucionesPage() {
     <div data-tour="sustituciones-vista" className="space-y-5">
       <PageHeader
         title="Sustituciones"
-        description="Cuando alguien falla, aquí tienes la sustituta antes de coger el teléfono"
+        description="Cuando alguien falla, acá tenés la sustituta antes de tomar el teléfono"
         actions={panelNuevo ? (
           <BotonVivo label="Marcar una baja" Icono={Plus} onClick={() => setNuevaBaja(true)} />
         ) : (
@@ -362,7 +362,7 @@ export default function SustitucionesPage() {
           se pinta hasta haberlo leído: «no avisa» mientras carga sería mentira. */}
       {panelNuevo ? (
         <section aria-labelledby="como-cubre" className="rounded-t-card border border-border bg-card p-4 shadow-t-card sm:p-5">
-          <CabeceraTarjeta tono="azul" Icono={ArrowLeftRight} id="como-cubre" titulo="Cómo cubre Centra las bajas" sub="Elige cuánto quieres que haga solo. Lo puedes cambiar cuando quieras." />
+          <CabeceraTarjeta tono="azul" Icono={ArrowLeftRight} id="como-cubre" titulo="Cómo cubre Centra las bajas" sub="Elegí cuánto querés que haga solo. Lo podés cambiar cuando quieras." />
           <div role="radiogroup" data-modos aria-label="Modo de autonomía" className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
             {MODOS.map(m => {
               const bloqueado = m.premium && !autonomiaOk;
@@ -480,8 +480,8 @@ export default function SustitucionesPage() {
         </div>
         {modo === 'autonomo' && <span className="text-[12px]">cubre las bajas solo y te lo cuenta después.</span>}
         {modo === 'vacaciones' && <span className="text-[12px]">opera de principio a fin sin molestarte.</span>}
-        {modo === 'asistido' && <span className="text-[12px]">contacta candidatas; tú apruebas con un toque.</span>}
-        {modo === 'manual' && <span className="text-[12px]">te propone candidatas; tú das cada paso.</span>}
+        {modo === 'asistido' && <span className="text-[12px]">contacta candidatas; vos aprobás con un toque.</span>}
+        {modo === 'manual' && <span className="text-[12px]">te propone candidatas; vos das cada paso.</span>}
       </div>
       </>)}
 
@@ -554,11 +554,11 @@ export default function SustitucionesPage() {
           tono="verde"
           Icono={UserCheck}
           titulo="Ninguna baja ahora mismo"
-          texto="Cuando una instructora no pueda dar una clase, márcala aquí y te propondremos a quién avisar, con sus motivos."
+          texto="Cuando una instructora no pueda dar una clase, marcala acá y te propondremos a quién avisar, con sus motivos."
           ejemplos={[
             { accion: 'Te propone sustitutas', cuando: 'según si están libres, si conocen la clase y cuántas horas llevan.' },
-            { accion: 'Las avisa por ti', cuando: 'en Asistido, Autónomo o Vacaciones.' },
-            { accion: 'Si nadie puede,', cuando: 'mueves la clase o la cancelas, y avisa a tus clientes si lo tienes encendido.' },
+            { accion: 'Las avisa por vos', cuando: 'en Asistido, Autónomo o Vacaciones.' },
+            { accion: 'Si nadie puede,', cuando: 'movés la clase o la cancelás, y avisa a tus clientes si lo tenés encendido.' },
           ]}
           accion={{ label: 'Marcar una baja', onClick: () => setNuevaBaja(true), Icono: Plus }}
         />
@@ -566,7 +566,7 @@ export default function SustitucionesPage() {
         <EmptyState escena="agenda"
           icono={Sparkles}
           titulo="Ninguna baja ahora mismo"
-          descripcion="Cuando una instructora no pueda dar una clase, márcala aquí y te propondremos a quién avisar — con sus motivos, sin números."
+          descripcion="Cuando una instructora no pueda dar una clase, marcala acá y te propondremos a quién avisar — con sus motivos, sin números."
           cta={{ label: 'Marcar una baja', onClick: () => setNuevaBaja(true), icono: Plus }}
         />
       ) : (
@@ -616,7 +616,7 @@ export default function SustitucionesPage() {
         onOpenChange={abierto => { if (!abierto) setACancelar(null); }}
         titulo="¿Cancelar esta clase?"
         descripcion={avisar
-          ? 'Se avisará a los clientes apuntados por email y en su app.'
+          ? 'Se avisará a los clientes anotados por email y en su app.'
           : 'El aviso a los clientes está desactivado: no les llegará ni email ni aviso en su app.'}
         textoConfirmar="Cancelar clase"
         destructivo
@@ -683,7 +683,7 @@ function ReprogramarDialog({ s, avisarActivo, enProceso, onClose, onConfirm }: {
         <p className="text-[13px] text-muted-foreground -mt-1">
           La clase se mueve al hueco nuevo con la misma duración y su instructora original.{' '}
           {avisarActivo
-            ? 'Los clientes apuntados recibirán el cambio por email y en su app, y mantienen su lugar.'
+            ? 'Los clientes anotados recibirán el cambio por email y en su app, y mantienen su lugar.'
             : 'El aviso a los clientes está desactivado: no les llegará ni email ni aviso en su app.'}
         </p>
         <div className="grid grid-cols-2 gap-3">
@@ -899,8 +899,8 @@ function SustitucionCard({
           <AlertTriangle size={16} className="text-destructive shrink-0 mt-0.5" />
           <div className="min-w-0">
             <p className="text-[13px] text-destructive">
-              Avisamos a todas las candidatas disponibles y ninguna confirmó. Avisa a alguien por tu cuenta,
-              vuelve a intentarlo con una candidata de abajo, reprograma la clase a otro horario, o cancélala
+              Avisamos a todas las candidatas disponibles y ninguna confirmó. Avisá a alguien por tu cuenta,
+              vuelve a intentarlo con una candidata de abajo, reprograma la clase a otro horario, o cancelala
               (avisamos a los clientes).
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -1236,8 +1236,8 @@ function PropuestasNetwork({ s, tipoClase, destacada = false, bloqueada = false,
           : 'Profesionales de Centra Network'}
       </p>
       <p className="text-[11.5px] text-muted-foreground mt-0.5">
-        Podrían encajar por especialidad y disponibilidad orientativa — confírmalo con ella antes de contar con su clase.
-        {puedeContactar && ' Solo le escribimos a quien tú pidas: le llega el tipo de clase, el día y la hora.'}
+        Podrían encajar por especialidad y disponibilidad orientativa — confirmalo con ella antes de contar con su clase.
+        {puedeContactar && ' Solo le escribimos a quien vos pidas: le llega el tipo de clase, el día y la hora.'}
       </p>
       <div className="mt-3 space-y-2">
         {candidatas.map(c => {
@@ -1277,7 +1277,7 @@ function PropuestasNetwork({ s, tipoClase, destacada = false, bloqueada = false,
       <ConfirmDialog
         open={aAsignar !== null}
         onOpenChange={abierto => { if (!abierto) setAAsignar(null); }}
-        titulo="¿Le asignas la clase?"
+        titulo="¿Le asignás la clase?"
         descripcion={aAsignar
           ? `${aAsignar.nombre} pasa a dar la clase del ${fmtClase(s.sesiones?.inicio).toLowerCase()}. Ya está en tu equipo: la verás en Equipo y en la liquidación como a cualquier otra instructora.`
           : undefined}
@@ -1298,7 +1298,7 @@ function PropuestasNetwork({ s, tipoClase, destacada = false, bloqueada = false,
       </span>
     );
     if (estado && estado !== 'enviando' && estado.tipo === 'enviada') return etiqueta('Solicitud enviada', true);
-    if (estado && estado !== 'enviando' && estado.tipo === 'ya-pedida') return etiqueta('Ya le has pedido contacto');
+    if (estado && estado !== 'enviando' && estado.tipo === 'ya-pedida') return etiqueta('Ya le pediste contacto');
 
     switch (servidor.tipo) {
       case 'asignable':
@@ -1325,7 +1325,7 @@ function PropuestasNetwork({ s, tipoClase, destacada = false, bloqueada = false,
           </Link>
         );
       case 'solicitada':
-        return servidor.paraEstaClase ? etiqueta('Solicitud enviada', true) : etiqueta('Ya le has pedido contacto');
+        return servidor.paraEstaClase ? etiqueta('Solicitud enviada', true) : etiqueta('Ya le pediste contacto');
       case 'rechazada':
         return etiqueta('No puede cubrirla');
       case 'titular':
@@ -1376,7 +1376,7 @@ function TrazaContactos({
         className="w-full flex items-center gap-2 px-3.5 py-2.5 text-left hover:bg-muted/50 transition"
       >
         <MailCheck size={14} className="text-muted-foreground shrink-0" />
-        <span className="text-[12px] font-bold text-foreground">Lo que hemos hecho por ti</span>
+        <span className="text-[12px] font-bold text-foreground">Lo que hemos hecho por vos</span>
         {resumen && <span className="text-[11px] text-muted-foreground truncate">· {resumen}</span>}
         <span className="ml-auto text-[11px] text-muted-foreground shrink-0">{abierta ? 'Ocultar' : 'Ver'}</span>
       </button>
@@ -1482,7 +1482,7 @@ function PedirDisponibilidadDialog({
           <DialogTitle>Pedir disponibilidad</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          Cada una abre su enlace en el móvil y marca sus franjas en unos segundos — sin instalar nada
+          Cada una abre su enlace en el celular y marca sus franjas en unos segundos — sin instalar nada
           ni crear cuenta. En cuanto lo hagan, podré proponerlas como sustitutas.
         </p>
         {error && <p className="text-sm text-destructive">{error}</p>}
@@ -1528,7 +1528,7 @@ function PedirDisponibilidadDialog({
         </ul>
         {urls[instructores[0]?.id ?? ''] && (
           <p className="text-[11px] text-muted-foreground mt-1">
-            Los enlaces caducan en 30 días. Puedes generar otros cuando quieras.
+            Los enlaces caducan en 30 días. Podés generar otros cuando quieras.
           </p>
         )}
       </DialogContent>
@@ -1663,7 +1663,7 @@ function NuevaBajaDialog({
           <DialogTitle>Marcar una baja</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">Elige las clases que se quedan sin instructora (puedes marcar varias: busca su nombre y pulsa «Elegir todas»). Te propondremos a quién avisar al instante.</p>
+          <p className="text-sm text-muted-foreground">Elegí las clases que se quedan sin instructora (podés marcar varias: busca su nombre y toca «Elegir todas»). Te propondremos a quién avisar al instante.</p>
           {proximasTodas.length > 8 && (
             <input
               type="search"

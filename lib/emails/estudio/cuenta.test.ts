@@ -16,7 +16,7 @@ test('sin enlace de acceso no se promete un enlace que no existe', () => {
   const html = correoBienvenida({ socioNombre: 'Ana', marca: MARCA });
   assert.ok(!html.includes('mso-padding-alt'), 'no debería haber botón');
   assert.ok(!html.includes('Este enlace es tuyo'), 'no se puede prometer un enlace que no va');
-  assert.match(html, /Ya puedes reservar tus clases/);
+  assert.match(html, /Ya podés reservar tus clases/);
 });
 
 test('el plan solo se enseña si lo hay', () => {
@@ -48,6 +48,6 @@ test('el aviso de «te han quitado la verificación» va con la marca del estudi
   const { correoDobleFactorQuitado } = await import('./cuenta.ts');
   const html = correoDobleFactorQuitado({ marca: { estudioNombre: 'Casa Pilates' } as never });
   assert.match(html, /Casa Pilates/);
-  assert.match(html, /cambia tu contraseña/);
+  assert.match(html, /cambiá tu contraseña/);
   assert.ok(!/Centra/.test(html), 'marca blanca: la app es del estudio');
 });

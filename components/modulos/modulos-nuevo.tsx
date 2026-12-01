@@ -60,10 +60,10 @@ import { cn } from '@/lib/utils';
  */
 const GRUPOS: Record<string, { frase: string; Icono: ElementType; texto: string; tinte: string }> = {
   Principal: { frase: 'Tu día, lo que merece tu atención y lo que Centra hace solo', Icono: Star, texto: 'var(--t-text-accent)', tinte: 'var(--t-magenta-500)' },
-  'Operación': { frase: 'Clases, citas, clientes y lo que os escribís', Icono: CalendarDays, texto: 'var(--t-text-link)', tinte: 'var(--t-blue-500)' },
+  'Operación': { frase: 'Clases, citas, clientes y lo que se escriben', Icono: CalendarDays, texto: 'var(--t-text-link)', tinte: 'var(--t-blue-500)' },
   Equipo: { frase: 'Quién da las clases y cómo se cubren las bajas', Icono: Users, texto: 'var(--cat-2)', tinte: 'var(--cat-2)' },
-  Negocio: { frase: 'Lo que vendes, lo que cobras y cómo va', Icono: TrendingUp, texto: 'var(--cat-5)', tinte: 'var(--cat-5)' },
-  Estudio: { frase: 'Cómo está montado tu estudio y lo que te traes de antes', Icono: Building2, texto: 'var(--cat-9)', tinte: 'var(--cat-9)' },
+  Negocio: { frase: 'Lo que vendés, lo que cobrás y cómo va', Icono: TrendingUp, texto: 'var(--cat-5)', tinte: 'var(--cat-5)' },
+  Estudio: { frase: 'Cómo está montado tu estudio y lo que te traés de antes', Icono: Building2, texto: 'var(--cat-9)', tinte: 'var(--cat-9)' },
 };
 const GRUPO_POR_DEFECTO = GRUPOS['Operación'];
 
@@ -300,9 +300,9 @@ export function ModulosNuevo() {
         <span aria-hidden className="pointer-events-none absolute -bottom-32 right-52 size-52 rounded-full bg-white/[0.04]" />
         <div className="relative flex flex-wrap items-center justify-between gap-5">
           <div className="min-w-0 max-w-xl">
-            <h2 id="modulos-titulo" className="text-[20px] font-bold leading-tight">Personaliza tu plataforma</h2>
+            <h2 id="modulos-titulo" className="text-[20px] font-bold leading-tight">Personalizá tu plataforma</h2>
             <p className="mt-1.5 text-[13.5px] leading-snug text-white/85 text-pretty">
-              Lo que activas aquí es lo que sale en el menú de tu equipo. Ocultar un módulo no borra nada, y lo que hace solo sigue funcionando.
+              Lo que activás acá es lo que sale en el menú de tu equipo. Ocultar un módulo no borra nada, y lo que hace solo sigue funcionando.
             </p>
           </div>
           <div className="flex items-stretch rounded-2xl bg-white/15 px-1.5 py-3 ring-1 ring-white/20 backdrop-blur-sm" data-testid="cifras-modulos">
@@ -338,13 +338,13 @@ export function ModulosNuevo() {
 
       {errorLectura && (
         <p role="alert" className="rounded-2xl bg-destructive/10 px-4 py-3 text-[13px] font-medium text-destructive">
-          No hemos podido leer tu menú, así que aquí no se puede cambiar nada. Recarga la página para intentarlo de nuevo.
+          No hemos podido leer tu menú, así que acá no se puede cambiar nada. Recargá la página para intentarlo de nuevo.
         </p>
       )}
 
       {visibles.length === 0 && (
         <p className="rounded-2xl border border-border bg-card px-4 py-8 text-center text-[13.5px] text-muted-foreground">
-          Ningún módulo se llama así. Prueba con otra palabra: «cobros», «clases», «equipo»…
+          Ningún módulo se llama así. Probá con otra palabra: «cobros», «clases», «equipo»…
         </p>
       )}
 

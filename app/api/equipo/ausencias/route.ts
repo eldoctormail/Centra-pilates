@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ items: [] });
 
-  if (staff.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (staff.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
   const instructorId = req.nextUrl.searchParams.get('instructorId');
 
   try {
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   const staff = await verificarSesionStaff(req);
   if (!staff) return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
   if (!puedeGestionarEquipo(staff.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para gestionar ausencias del equipo' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para gestionar ausencias del equipo' }, { status: 403 });
   }
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
@@ -70,7 +70,7 @@ export async function DELETE(req: NextRequest) {
   const staff = await verificarSesionStaff(req);
   if (!staff) return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
   if (!puedeGestionarEquipo(staff.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para gestionar ausencias del equipo' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para gestionar ausencias del equipo' }, { status: 403 });
   }
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });

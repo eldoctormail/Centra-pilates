@@ -30,10 +30,10 @@ const CARPETA_IMAGENES = '/ilustraciones/arranque';
 /** Lo que dice cada opcional en su tarjeta (el registro solo trae título y nota). */
 const PARA_OPCIONAL: Record<string, string> = {
   marca: 'Tu logo y tu color en la app de tus clientes.',
-  stripe: 'Cobra online con tarjeta. Si cobras en el estudio, no hace falta.',
+  stripe: 'Cobrá online con tarjeta. Si cobrás en el estudio, no hace falta.',
   fiscales: 'Los datos que salen en tus facturas.',
-  equipo: 'Invita a tus instructoras y a recepción.',
-  sedes: 'Abre las demás sedes de tu estudio.',
+  equipo: 'Invitá a tus instructoras y a recepción.',
+  sedes: 'Abrí las demás sedes de tu estudio.',
 };
 
 const ESTILOS = `

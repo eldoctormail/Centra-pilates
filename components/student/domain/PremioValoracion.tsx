@@ -37,7 +37,7 @@ function BloquePremio({ premio }: { premio: PremioResena }) {
   const [copiado, setCopiado] = useState(false);
 
   if (premio.canjeado) {
-    return <p className="t-meta" data-testid="premio-canjeado">Ya has usado tu premio por valorar. ¡Gracias!</p>;
+    return <p className="t-meta" data-testid="premio-canjeado">Ya usaste tu premio por valorar. ¡Gracias!</p>;
   }
   if (!premio.vigente) {
     return <p className="t-meta" data-testid="premio-caducado">Tu premio por valorar caducó{premio.expira ? ` el ${diaLargo(premio.expira)}` : ''}.</p>;
@@ -46,7 +46,7 @@ function BloquePremio({ premio }: { premio: PremioResena }) {
   const copiar = async () => {
     // Solo dice «Copiado» si de verdad se ha escrito (Safari rechaza sin gesto o sin permiso).
     if (await copiarAlPortapapeles(premio.codigo)) { setCopiado(true); toast('Código copiado'); }
-    else toast('No se ha podido copiar. Anótalo a mano.', { variant: 'error' });
+    else toast('No se ha podido copiar. Anotalo a mano.', { variant: 'error' });
   };
 
   return (
@@ -58,7 +58,7 @@ function BloquePremio({ premio }: { premio: PremioResena }) {
         <Button variant="secondary" size="sm" onClick={() => void copiar()}>{copiado ? 'Copiado' : 'Copiar'}</Button>
       </div>
       <p className="t-meta">
-        Úsalo al comprar un bono o un plan en esta app, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
+        Usalo al comprar un bono o un plan en esta app, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
       </p>
     </div>
   );
@@ -67,7 +67,7 @@ function BloquePremio({ premio }: { premio: PremioResena }) {
 function BloqueEnlace({ enlace }: { enlace: string }) {
   return (
     <div className="card" style={{ padding: 'var(--s-3) var(--s-4)', display: 'flex', flexDirection: 'column', gap: 'var(--s-2)' }} data-testid="enlace-resenas">
-      <p className="t-card-title">¿Te ha gustado? Cuéntalo en público</p>
+      <p className="t-card-title">¿Te ha gustado? Contalo en público</p>
       <p className="t-meta">Son 30 segundos y ayuda a que más gente encuentre el estudio.</p>
       <a className="btn btn--primary btn--full" href={enlace} target="_blank" rel="noopener noreferrer">Dejar mi reseña</a>
     </div>

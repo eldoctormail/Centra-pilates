@@ -66,9 +66,9 @@ async function montar(page: Page, { rol = 'PROPIETARIO' as 'PROPIETARIO' | 'RECE
   await page.goto('/clientas');
 }
 
-const boton = (page: Page) => page.getByRole('button', { name: /Qué quieres hacer o buscar/ });
+const boton = (page: Page) => page.getByRole('button', { name: /Qué querés hacer o buscar/ });
 const hoja = (page: Page) => page.getByRole('dialog', { name: 'Buscar' });
-const campo = (page: Page) => page.getByPlaceholder('¿Qué quieres hacer? O busca un cliente, clase o pago…');
+const campo = (page: Page) => page.getByPlaceholder('¿Qué querés hacer? O busca un cliente, clase o pago…');
 const tenti = (page: Page) => hoja(page).locator('canvas[data-tenti]');
 const lupa = (page: Page) => hoja(page).locator('svg.lucide-search');
 

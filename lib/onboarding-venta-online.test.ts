@@ -49,11 +49,11 @@ test('con tarifas en borrador no dice que no existen: dice qué falta para vende
   const r = calcularOnboarding({ ...BASE, numPlanesTarifa: 0, numPlanesActivos: 0, numPlanesBorrador: 2 });
   const bonos = r.recomendaciones.find(x => x.id === 'bonos');
   assert.ok(bonos, 'tiene que seguir avisando');
-  assert.equal(bonos.texto, 'Tienes 2 tarifas en borrador: ponles precio y actívalas para poder vender.');
+  assert.equal(bonos.texto, 'Tenés 2 tarifas en borrador: poneles precio y activalas para poder vender.');
   assert.equal(bonos.href, '/productos');
 });
 
 test('sin ninguna tarifa, el aviso de siempre', () => {
   const r = calcularOnboarding({ ...BASE, numPlanesTarifa: 0, numPlanesActivos: 0, numPlanesBorrador: 0 });
-  assert.equal(r.recomendaciones.find(x => x.id === 'bonos')?.texto, 'Todavía no has creado ningún bono ni membresía.');
+  assert.equal(r.recomendaciones.find(x => x.id === 'bonos')?.texto, 'Todavía no creaste ningún bono ni membresía.');
 });

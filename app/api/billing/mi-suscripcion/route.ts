@@ -62,6 +62,6 @@ export async function GET(req: NextRequest) {
         })),
     });
   } catch (err) {
-    return errorInterno('billing/mi-suscripcion:GET', err, 'No se ha podido leer tu suscripción. Vuelve a intentarlo en unos segundos.');
+    return errorInterno('billing/mi-suscripcion:GET', err, 'No se ha podido leer tu suscripción. Volvé a intentarlo en unos segundos.');
   }
 }

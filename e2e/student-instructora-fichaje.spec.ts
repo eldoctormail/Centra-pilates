@@ -65,7 +65,7 @@ test.describe('Fichaje de la instructora', () => {
 
     const estado = page.getByTestId('fichaje-estado');
     await expect(estado).toHaveAttribute('data-abierta', 'false', { timeout: 30_000 });
-    await expect(page.getByText('No has fichado la entrada')).toBeVisible();
+    await expect(page.getByText('No fichaste la entrada')).toBeVisible();
 
     await page.getByRole('button', { name: 'Fichar entrada', exact: true }).click();
     await expect(estado).toHaveAttribute('data-abierta', 'true');
@@ -102,7 +102,7 @@ test.describe('Fichaje de la instructora', () => {
     abierta = { id: 'j2', checkInAt: new Date(Date.now() - 60 * 60_000).toISOString(), requiereRevision: false };
     await page.reload();
     await expect(page.getByTestId('fichaje-pastilla')).toHaveText('Jornada abierta', { timeout: 30_000 });
-    await expect(page.getByTestId('fichaje-hoy-total')).toHaveText('Hoy llevas 5 h 30 min en total');
+    await expect(page.getByTestId('fichaje-hoy-total')).toHaveText('Hoy llevás 5 h 30 min en total');
   });
 
   test('doble clic en entrada y en salida: una única petición de cada una', async ({ page }) => {
@@ -136,14 +136,14 @@ test.describe('Fichaje de la instructora', () => {
     await page.getByRole('button', { name: 'Fichar entrada', exact: true }).click();
     // El «no» sale como error (`alert`, tono de peligro), nunca con el aspecto
     // del acierto (P0.3, tanda 7).
-    await expect(page.getByRole('alert').filter({ hasText: 'No hemos podido registrarlo. Inténtalo de nuevo.' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: 'No hemos podido registrarlo. Intentalo de nuevo.' })).toBeVisible();
     await expect(page.getByRole('status').filter({ hasText: 'No hemos podido registrarlo' })).toHaveCount(0);
     await expect(page.getByTestId('fichaje-estado')).toHaveAttribute('data-abierta', 'false');
     await expect(page.getByRole('button', { name: 'Fichar entrada', exact: true })).toBeEnabled();
     expect(c.entrada).toBeGreaterThan(0);
   });
 
-  test('en el móvil el botón de fichar se ve entero y se puede tocar', async ({ page }) => {
+  test('en el celular el botón de fichar se ve entero y se puede tocar', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await montar(page);
     await page.goto(URL_FICHAR);

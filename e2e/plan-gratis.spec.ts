@@ -47,15 +47,15 @@ async function montar(page: Page, fase: FaseMock, ruta: string) {
   await page.goto(ruta);
 }
 
-test('Tu plan: Founding Studio gratis, con la frase del fundador y lo que usas frente a cada límite', async ({ page }) => {
+test('Tu plan: Founding Studio gratis, con la frase del fundador y lo que usás frente a cada límite', async ({ page }) => {
   await montar(page, 'DENTRO', '/suscripcion#tu-plan');
   await expect(page.getByRole('heading', { level: 1, name: 'Tu plan' })).toBeVisible({ timeout: 30_000 });
   const plan = page.getByRole('region', { name: 'Tu plan' });
   await expect(plan).toContainText('Founding Studio');
   await expect(plan).toContainText('Gratis');
-  await expect(plan).toContainText('Tú eres la prioridad. Si tu estudio crece, crecemos contigo.');
+  await expect(plan).toContainText('Vos sos la prioridad. Si tu estudio crece, crecemos con vos.');
 
-  const uso = page.getByRole('region', { name: 'Lo que usas' });
+  const uso = page.getByRole('region', { name: 'Lo que usás' });
   // Sin tope de alumnas (13-nov-2026): solo se mide el de reservas.
   await expect(uso.getByRole('meter', { name: 'Clientes activos' })).toHaveCount(0);
   await expect(uso.getByRole('meter', { name: 'Reservas en los últimos 30 días' })).toHaveAttribute('aria-valuenow', '96');
@@ -72,11 +72,11 @@ test('Tu plan: Founding Studio gratis, con la frase del fundador y lo que usas f
 
 test('pasado un límite: cuántos días quedan, hasta cuándo, y qué pasa si vuelve a bajar', async ({ page }) => {
   await montar(page, 'MARGEN', '/suscripcion#tu-plan');
-  const aviso = page.getByRole('region', { name: 'Lo que usas' }).getByRole('alert');
+  const aviso = page.getByRole('region', { name: 'Lo que usás' }).getByRole('alert');
   await expect(aviso).toContainText('Te quedan 12 días en Founding Studio', { timeout: 30_000 });
   await expect(aviso).toContainText('150 reservas al mes');
   await expect(aviso).toContainText('hasta el 20 de noviembre');
-  await expect(aviso).toContainText('Si antes vuelves a estar por debajo, no tienes que hacer nada');
+  await expect(aviso).toContainText('Si antes volvés a estar por debajo, no tenés que hacer nada');
   // Pase el límite que pase, lo que toca es Founding Studio de pago (fundador, 15-oct-2026):
   // también con más de 150 alumnas. Estudio y Cadena se ofrecen, pero no se eligen solos.
   await expect(aviso).toContainText('Founding Studio de pago (29 €/mes)');
@@ -89,9 +89,9 @@ test('pasado un límite: cuántos días quedan, hasta cuándo, y qué pasa si vu
   await expect(page.getByRole('radio', { name: /^Estudio/ })).toHaveAttribute('aria-checked', 'false');
 });
 
-test('pasado solo de reservas: toca Founding Studio de pago a 29 €, y es lo que sale elegido', async ({ page }) => {
+test('pasado solo de reservas: tocá Founding Studio de pago a 29 €, y es lo que sale elegido', async ({ page }) => {
   await montar(page, 'MARGEN_RESERVAS', '/suscripcion#tu-plan');
-  const aviso = page.getByRole('region', { name: 'Lo que usas' }).getByRole('alert');
+  const aviso = page.getByRole('region', { name: 'Lo que usás' }).getByRole('alert');
   await expect(aviso).toContainText('Founding Studio de pago (29 €/mes)', { timeout: 30_000 });
   await expect(aviso).toContainText('sin límites');
   await expect(page.getByRole('radio', { name: /^Founding Studio/ })).toHaveAttribute('aria-checked', 'true');
@@ -100,7 +100,7 @@ test('pasado solo de reservas: toca Founding Studio de pago a 29 €, y es lo qu
 
 test('margen agotado: dice que la app de los clientes sigue funcionando', async ({ page }) => {
   await montar(page, 'CERRADO', '/suscripcion#tu-plan');
-  const aviso = page.getByRole('region', { name: 'Lo que usas' }).getByRole('alert');
+  const aviso = page.getByRole('region', { name: 'Lo que usás' }).getByRole('alert');
   await expect(aviso).toContainText('Founding Studio de pago (29 €/mes)', { timeout: 30_000 });
   await expect(aviso).toContainText('La app de tus clientes sigue funcionando');
 });

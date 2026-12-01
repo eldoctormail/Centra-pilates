@@ -42,7 +42,7 @@ async function menu(page: Page) {
 
 // ─── Contactos ───────────────────────────────────────────────────────────────
 
-test.describe('Ficha · apuntar un contacto', () => {
+test.describe('Ficha · anotar un contacto', () => {
   test('va al servidor con lo elegido, se cierra cuando lo guarda y queda en su historia', async ({ page }) => {
     await montar(page);
     const envios: Record<string, unknown>[] = [];
@@ -54,34 +54,34 @@ test.describe('Ficha · apuntar un contacto', () => {
     });
     await page.route((u) => u.pathname === '/api/socios/soc-1/comunicaciones', (r) => json(r, guardado ? [{
       id: 'k-1', tipo: 'contacto', asunto: 'WhatsApp', estado: 'ENVIADO', error: null, creadoEn: new Date().toISOString(),
-      creadoPorNombre: 'Cloe', creadoPor: UID, canal: 'WHATSAPP', resultado: 'VA_A_VOLVER', nota: 'Vuelve la semana que viene.',
+      creadoPorNombre: 'Cloe', creadoPor: UID, canal: 'WHATSAPP', resultado: 'VA_A_VOLVER', nota: 'Volvé la semana que viene.',
     }] : []));
 
     await abrirFicha(page, 'historia');
-    await page.getByRole('button', { name: 'Apuntar contacto' }).click();
+    await page.getByRole('button', { name: 'Anotar contacto' }).click();
     const dialogo = page.getByRole('dialog', { name: '¿Cómo ha ido con María?' });
-    const apuntar = dialogo.getByRole('button', { name: 'Apuntarlo' });
+    const apuntar = dialogo.getByRole('button', { name: 'Anotarlo' });
     // Sin decir cómo fue, no se puede: y no sale nada.
     await expect(apuntar).toBeDisabled();
     expect(envios).toEqual([]);
 
     await dialogo.getByRole('button', { name: 'WhatsApp' }).click();
     await dialogo.getByRole('button', { name: 'Va a volver' }).click();
-    await dialogo.getByRole('textbox').fill('Vuelve la semana que viene.');
+    await dialogo.getByRole('textbox').fill('Volvé la semana que viene.');
     await apuntar.click();
 
     await expect.poll(() => envios.length).toBe(1);
-    expect(envios[0]).toMatchObject({ canal: 'WHATSAPP', resultado: 'VA_A_VOLVER', nota: 'Vuelve la semana que viene.', en: null });
+    expect(envios[0]).toMatchObject({ canal: 'WHATSAPP', resultado: 'VA_A_VOLVER', nota: 'Volvé la semana que viene.', en: null });
     await expect(dialogo).toBeHidden();
-    await expect(page.getByText('Apuntado: whatsapp · va a volver')).toBeVisible();
+    await expect(page.getByText('Anotado: whatsapp · va a volver')).toBeVisible();
     // Y queda en su historia, con quién y qué dijo.
     await expect(page.getByText('Le escribió por WhatsApp · va a volver')).toBeVisible();
-    await expect(page.getByText('«Vuelve la semana que viene.»')).toBeVisible();
+    await expect(page.getByText('«Volvé la semana que viene.»')).toBeVisible();
   });
 
   for (const [caso, responder, mensaje] of [
     ['el servidor lo rechaza (400)', (r: Route) => json(r, { error: 'La fecha no puede ser de hace más de 7 días.' }, 400), 'La fecha no puede ser de hace más de 7 días.'],
-    ['el servidor falla (500)', (r: Route) => json(r, { error: 'No se ha podido apuntar. Vuelve a intentarlo.' }, 500), 'No se ha podido apuntar. Vuelve a intentarlo.'],
+    ['el servidor falla (500)', (r: Route) => json(r, { error: 'No se ha podido anotar. Volvé a intentarlo.' }, 500), 'No se ha podido anotar. Volvé a intentarlo.'],
     ['no hay conexión', (r: Route) => r.abort('failed'), 'Sin conexión'],
   ] as const) {
     test(`⚠️ si ${caso}, lo dice y no se cierra`, async ({ page }) => {
@@ -90,15 +90,15 @@ test.describe('Ficha · apuntar un contacto', () => {
       await page.route((u) => u.pathname === '/api/socios/soc-1/contactos', (r) => { intentos++; return responder(r); });
 
       await abrirFicha(page);
-      await (await menu(page)).getByRole('menuitem', { name: 'Apuntar un contacto' }).click();
+      await (await menu(page)).getByRole('menuitem', { name: 'Anotar un contacto' }).click();
       const dialogo = page.getByRole('dialog', { name: '¿Cómo ha ido con María?' });
       await dialogo.getByRole('button', { name: 'Llamada' }).click();
-      await dialogo.getByRole('button', { name: 'Apuntarlo' }).click();
+      await dialogo.getByRole('button', { name: 'Anotarlo' }).click();
 
       await expect(dialogo.getByRole('alert')).toContainText(mensaje);
       expect(intentos).toBeGreaterThan(0);
       await expect(dialogo).toBeVisible();
-      await expect(page.getByText(/^Apuntado:/)).toHaveCount(0);
+      await expect(page.getByText(/^Anotado:/)).toHaveCount(0);
     });
   }
 });
@@ -161,11 +161,11 @@ test.describe('Ficha · notas del equipo', () => {
     expect(db.altas[0]).toMatchObject({ socio_id: 'soc-1', texto: 'No le gusta que la corrijan delante de otras.', visibilidad: 'PRIVADA', fijada: false });
     expect(db.altas[0]).not.toHaveProperty('autor_uid');
     const nueva = tarjeta.getByRole('listitem').filter({ hasText: 'No le gusta que la corrijan delante de otras.' });
-    await expect(nueva).toContainText('Tú');
+    await expect(nueva).toContainText('Vos');
     await expect(nueva).toContainText('privada');
   });
 
-  test('la nota de otra persona no se puede editar desde aquí; la mía sí, y fijarla la sube a la cabecera', async ({ page }) => {
+  test('la nota de otra persona no se puede editar desde acá; la mía sí, y fijarla la sube a la cabecera', async ({ page }) => {
     await montar(page);
     const db = await notasEnMemoria(page);
     await abrirFicha(page);
@@ -233,14 +233,14 @@ async function tareasEnMemoria(page: Page, o: { alta?: 'falla' } = {}) {
 }
 
 test.describe('Ficha · recordatorios', () => {
-  test('«Recuérdamelo» guarda para mañana y para mí, sale en su ficha y se marca hecho', async ({ page }) => {
+  test('«Recordámelo» guarda para mañana y para mí, sale en su ficha y se marca hecho', async ({ page }) => {
     await montar(page);
     const api = await tareasEnMemoria(page);
     await abrirFicha(page);
 
     const tarjeta = page.locator('section', { has: page.getByRole('heading', { name: 'Seguimiento' }) });
     await expect(tarjeta).toContainText('Nada pendiente con ella. Si quedaste en llamarla');
-    await tarjeta.getByRole('button', { name: 'Recuérdamelo' }).click();
+    await tarjeta.getByRole('button', { name: 'Recordámelo' }).click();
 
     const dialogo = page.getByRole('dialog', { name: 'Recordar algo de María' });
     await expect(dialogo.getByRole('button', { name: 'Mañana' })).toHaveAttribute('aria-pressed', 'true');
@@ -252,7 +252,7 @@ test.describe('Ficha · recordatorios', () => {
     await expect(dialogo).toBeHidden();
     await expect(page.getByText('Te lo recordamos mañana')).toBeVisible();
     await expect(tarjeta.getByText('Llamarla para ver si vuelve')).toBeVisible();
-    await expect(tarjeta).toContainText('te toca a ti');
+    await expect(tarjeta).toContainText('te toca a vos');
 
     await tarjeta.getByRole('checkbox', { name: 'Marcar hecho: Llamarla para ver si vuelve' }).click();
     await expect.poll(() => api.cambios.length).toBe(1);
@@ -266,7 +266,7 @@ test.describe('Ficha · recordatorios', () => {
     await abrirFicha(page);
 
     const tarjeta = page.locator('section', { has: page.getByRole('heading', { name: 'Seguimiento' }) });
-    await tarjeta.getByRole('button', { name: 'Recuérdamelo' }).click();
+    await tarjeta.getByRole('button', { name: 'Recordámelo' }).click();
     const dialogo = page.getByRole('dialog', { name: 'Recordar algo de María' });
     await dialogo.getByRole('button', { name: 'Guardar' }).click();
 
@@ -325,7 +325,7 @@ test.describe('Ficha · quitar la verificación en dos pasos', () => {
     await page.route((u) => u.pathname === '/api/socios/soc-1/doble-factor', (r) => {
       if (r.request().method() === 'DELETE') {
         quitas++;
-        return json(r, { error: 'Su cuenta no se puede gestionar desde tu estudio, así que no se la puedes quitar desde aquí.' }, 409);
+        return json(r, { error: 'Su cuenta no se puede gestionar desde tu estudio, así que no se la podés quitar desde acá.' }, 409);
       }
       return json(r, { activa: true, sePuedeQuitar: true, motivo: null });
     });
@@ -342,7 +342,7 @@ test.describe('Ficha · quitar la verificación en dos pasos', () => {
   test('sin permiso para quitarla (recepción): se ve el motivo y no hay botón', async ({ page }) => {
     await montar(page);
     await page.route((u) => u.pathname === '/api/socios/soc-1/doble-factor', (r) =>
-      json(r, { activa: true, sePuedeQuitar: false, motivo: 'Solo la propietaria o la gerencia del estudio pueden quitársela. Pídeselo a ellas.' }));
+      json(r, { activa: true, sePuedeQuitar: false, motivo: 'Solo la propietaria o la gerencia del estudio pueden quitársela. Pedíselo a ellas.' }));
     await abrirFicha(page);
     await (await menu(page)).getByRole('menuitem', { name: 'Verificación en dos pasos' }).click();
     const dialogo = page.getByTestId('dialogo-doble-factor');
@@ -370,6 +370,6 @@ test('ficha · cambiar el plan cuando el servidor dice que no: aviso en ROJO, nu
   await expect.poll(() => altas, { timeout: 15_000 }).toBeGreaterThan(0);
   // El toast de ERROR (`components/ui/toast.tsx`, `alert` + `assertive`) con el motivo de un 403 de permisos.
   // Filtrado por texto: el anunciador de rutas de Next también es `alert` + `assertive`.
-  await expect(page.locator('[role="alert"][aria-live="assertive"]').filter({ hasText: 'No tienes permiso' })).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('[role="alert"][aria-live="assertive"]').filter({ hasText: 'No tenés permiso' })).toBeVisible({ timeout: 10_000 });
   await expect(page.getByText('Plan "Mensual ilimitado" asignado')).toHaveCount(0);
 });

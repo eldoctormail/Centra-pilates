@@ -88,7 +88,7 @@ export async function comprobarCodigo(
     // evita que lo intente otras cinco veces.
     return { ok: false, motivo: cuerpo?.motivo ?? 'No hemos podido comprobar el código.' };
   } catch {
-    return { ok: false, motivo: 'No hemos podido comprobar el código. Revisa tu conexión.', sinRespuesta: true };
+    return { ok: false, motivo: 'No hemos podido comprobar el código. Revisá tu conexión.', sinRespuesta: true };
   }
 }
 
@@ -126,7 +126,7 @@ export async function iniciarCompra(
       if (cuerpo?.codigo === 'doble_factor_requerido') {
         return { ok: false, segundoPaso: true, error: 'Falta el segundo paso de la verificación. No se te ha cobrado nada.' };
       }
-      return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Vuelve a entrar y no se te ha cobrado nada.' };
+      return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Volvé a entrar y no se te ha cobrado nada.' };
     }
 
     if (!res.ok) {
@@ -135,7 +135,7 @@ export async function iniciarCompra(
       if (cuerpo?.codigo === 'faltan-preguntas') avisarFaltanPreguntas();
       // El texto del servidor es el bueno: distingue «plan no disponible» de
       // «el estudio no tiene Stripe conectado», y ese matiz importa.
-      return { ok: false, error: cuerpo?.error ?? 'No hemos podido iniciar el pago. Inténtalo de nuevo.' };
+      return { ok: false, error: cuerpo?.error ?? 'No hemos podido iniciar el pago. Intentalo de nuevo.' };
     }
     if (!cuerpo?.clientSecret) {
       return { ok: false, error: 'No hemos podido iniciar el pago. No se te ha cobrado nada.' };
@@ -160,7 +160,7 @@ export async function iniciarCompra(
       cuotaFrase: typeof cuerpo.cuotaFrase === 'string' ? cuerpo.cuotaFrase : null,
     };
   } catch {
-    return { ok: false, error: 'No hemos podido iniciar el pago. Comprueba tu conexión — no se te ha cobrado nada.' };
+    return { ok: false, error: 'No hemos podido iniciar el pago. Comprobá tu conexión — no se te ha cobrado nada.' };
   }
 }
 
@@ -201,19 +201,19 @@ export async function comprarConBizum(
       }),
     });
     if (res.status === 401) {
-      return { ok: false, error: 'Tu sesión ha caducado. Vuelve a entrar y no se te ha cobrado nada.' };
+      return { ok: false, error: 'Tu sesión ha caducado. Volvé a entrar y no se te ha cobrado nada.' };
     }
     const cuerpo = (await res.json().catch(() => null)) as { url?: string; error?: string; codigo?: string } | null;
     if (cuerpo?.codigo === 'faltan-preguntas') avisarFaltanPreguntas();
     if (!res.ok || !cuerpo?.url) {
-      return { ok: false, error: cuerpo?.error ?? 'No hemos podido iniciar el pago. Inténtalo de nuevo.' };
+      return { ok: false, error: cuerpo?.error ?? 'No hemos podido iniciar el pago. Intentalo de nuevo.' };
     }
     // Escapa de cualquier contenedor hacia la ventana de nivel superior real
     // — mismo criterio que `handleContratarPlan`/`comprarConBizum` del widget.
     (window.top ?? window).location.href = cuerpo.url;
     return { ok: true };
   } catch {
-    return { ok: false, error: 'No hemos podido iniciar el pago. Comprueba tu conexión — no se te ha cobrado nada.' };
+    return { ok: false, error: 'No hemos podido iniciar el pago. Comprobá tu conexión — no se te ha cobrado nada.' };
   }
 }
 
@@ -239,7 +239,7 @@ export async function comprarConMercadoPago(
       body: JSON.stringify({ studioId, planId, codigoDescuento: codigoDescuento || undefined, aceptaCondiciones, origen: 'portal' }),
     });
     if (res.status === 401) {
-      return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Vuelve a entrar: no se te ha cobrado nada.' };
+      return { ok: false, sesionCaducada: true, error: 'Tu sesión ha caducado. Volvé a entrar: no se te ha cobrado nada.' };
     }
     const cuerpo = (await res.json().catch(() => null)) as { url?: string; error?: string; codigo?: string } | null;
     if (cuerpo?.codigo === 'faltan-preguntas') avisarFaltanPreguntas();
@@ -249,7 +249,7 @@ export async function comprarConMercadoPago(
     (window.top ?? window).location.href = cuerpo.url;
     return { ok: true };
   } catch {
-    return { ok: false, error: 'No hemos podido iniciar el pago. Comprueba tu conexión — no se te ha cobrado nada.' };
+    return { ok: false, error: 'No hemos podido iniciar el pago. Comprobá tu conexión — no se te ha cobrado nada.' };
   }
 }
 

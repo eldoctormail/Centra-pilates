@@ -246,7 +246,7 @@ test.describe('Momentos del calendario', () => {
     await expect(page.getByText('Avisadas 3 clientes por email · 1 sin email guardado')).toBeVisible();
   });
 
-  test('cambiar solo la instructora pregunta aunque el panel no vea NINGUNA apuntada', async ({ page }) => {
+  test('cambiar solo la instructora pregunta aunque el panel no vea NINGUNA anotada', async ({ page }) => {
     // Antes, el diálogo solo se abría si `cuantasApuntadas() > 0` en el snapshot
     // del panel. Si una socia reservaba desde el portal justo después de cargar
     // el calendario, el panel veía 0, el diálogo ni se abría, y el email de
@@ -271,7 +271,7 @@ test.describe('Momentos del calendario', () => {
 
     // El diálogo se abre igualmente, con texto genérico (no "las 0 alumnas").
     const dialogo = page.getByRole('dialog').filter({ hasText: '¿Aviso a' });
-    await expect(dialogo).toContainText('¿Aviso a los clientes apuntados?');
+    await expect(dialogo).toContainText('¿Aviso a los clientes anotados?');
     await dialogo.getByRole('button', { name: 'Sí, avisar' }).click();
 
     // Y el aviso sale de verdad: el servidor resolvió 1 destinataria real.

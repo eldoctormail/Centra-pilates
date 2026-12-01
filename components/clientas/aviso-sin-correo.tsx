@@ -55,7 +55,7 @@ export function AvisoSinCorreo({ studioId, n, onVer }: {
           {alumnas(n)} {n === 1 ? 'no puede' : 'no pueden'} entrar a tu app
         </p>
         <p className="mt-0.5 text-[12.5px] leading-snug text-muted-foreground text-pretty">
-          Sin correo en su ficha no pueden reservar desde el móvil ni reciben tus avisos. Pídeselo, o mándales el enlace de tu app para que se registren ellas solas.
+          Sin correo en su ficha no pueden reservar desde el celular ni reciben tus avisos. Pedíselo, o mandales el enlace de tu app para que se registren ellas solas.
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <button type="button" onClick={onVer} className="text-[13px] font-semibold text-foreground underline underline-offset-2 hover:no-underline">

@@ -115,7 +115,7 @@ export function validarCodigoCanjeable(
 ): ResultadoCanje {
   if (!codigo) return { ok: false, motivo: 'Ese código no existe' };
   if (!codigo.activo) return { ok: false, motivo: 'Ese código está desactivado' };
-  if (opts.yaUsadoPorEstaSocia) return { ok: false, motivo: 'Ya has usado este código antes' };
+  if (opts.yaUsadoPorEstaSocia) return { ok: false, motivo: 'Ya usaste este código antes' };
   if (codigo.expira && codigo.expira < diaDelEstudio(opts.hoyISO)) {
     return { ok: false, motivo: 'Ese código ya ha caducado' };
   }
@@ -126,7 +126,7 @@ export function validarCodigoCanjeable(
     return { ok: false, motivo: `Requiere un mínimo de ${conMoneda(codigo.minImporte, '')}` };
   }
   const descuento = calcularDescuento(codigo, opts.subtotal);
-  if (descuento <= 0) return { ok: false, motivo: 'Ese código no aplica descuento aquí' };
+  if (descuento <= 0) return { ok: false, motivo: 'Ese código no aplica descuento acá' };
   return { ok: true, descuento };
 }
 

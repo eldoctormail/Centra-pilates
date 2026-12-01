@@ -23,8 +23,8 @@ test('con el uso REAL y los límites que aplica el servidor', () => {
 
 test('si nombra Founding Studio de pago, dice lo que va aparte (D10)', () => {
   const { texto } = tarjetaDelPlan({ gratis: gratis(), sedes: { tipo: 'una' } })!;
-  assert.match(texto, /^Mientras no pases de ahí, no pagas nada\./);
-  assert.ok(texto.includes(`tienes ${GRATIS_MARGEN_DIAS} días para pasar a Founding Studio de pago: ${PLAN_INFO.BASE.precioMes} €/mes`), texto);
+  assert.match(texto, /^Mientras no pases de ahí, no pagás nada\./);
+  assert.ok(texto.includes(`tenés ${GRATIS_MARGEN_DIAS} días para pasar a Founding Studio de pago: ${PLAN_INFO.BASE.precioMes} €/mes`), texto);
   assert.ok(texto.includes(`con ${COMPLEMENTOS_CORTO} aparte`), texto);
 });
 

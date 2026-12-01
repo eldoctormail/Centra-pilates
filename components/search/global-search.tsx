@@ -252,7 +252,7 @@ export function GlobalSearch({
   const asistentePrimero = puertaAsistente && !!query.trim() && (pareceUnaPregunta(query) || !hasResults);
   const filaAsistente = puertaAsistente && !!query.trim() && (
     <div className="mb-1">
-      <p className="text-[10px] font-bold uppercase tracking-widest px-3 py-2" style={{ color: 'var(--muted-foreground)' }}>Pregúntale a Centra</p>
+      <p className="text-[10px] font-bold uppercase tracking-widest px-3 py-2" style={{ color: 'var(--muted-foreground)' }}>Preguntale a Centra</p>
       <button onClick={() => preguntarATentare(query)} data-testid="buscador-preguntar"
         data-resultado className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-muted data-[activo]:bg-muted transition-colors text-left group">
         <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-brand/10">
@@ -324,7 +324,7 @@ export function GlobalSearch({
               <input
                 ref={inputRef}
                 type="text"
-                placeholder="¿Qué quieres hacer? O busca un cliente, clase o pago…"
+                placeholder="¿Qué querés hacer? O busca un cliente, clase o pago…"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 onKeyDown={teclaEnBuscador}
@@ -392,7 +392,7 @@ export function GlobalSearch({
               {tareasSinRepetir.length > 0 && (
                 <div className="mb-1">
                   <p className="text-[10px] font-bold uppercase tracking-widest px-3 py-2" style={{ color: 'var(--muted-foreground)' }}>
-                    {q ? 'Acciones' : '¿Qué quieres hacer?'}
+                    {q ? 'Acciones' : '¿Qué querés hacer?'}
                   </p>
                   {tareasSinRepetir.map(t => (
                     <button key={t.id} onClick={() => go(t.href)}
@@ -415,7 +415,7 @@ export function GlobalSearch({
               {/* Preguntas de ejemplo para Centra, con la caja vacía */}
               {puertaAsistente && !q && (
                 <div className="mb-1">
-                  <p className="text-[10px] font-bold uppercase tracking-widest px-3 py-2" style={{ color: 'var(--muted-foreground)' }}>Pregúntale a Centra</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest px-3 py-2" style={{ color: 'var(--muted-foreground)' }}>Preguntale a Centra</p>
                   {sugerenciasPara(puedeVerFinanzas(rol), 3).map(s => (
                     <button key={s} onClick={() => preguntarATentare(s)}
                       data-resultado className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-muted data-[activo]:bg-muted transition-colors text-left group">

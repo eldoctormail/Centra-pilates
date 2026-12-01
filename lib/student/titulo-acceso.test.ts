@@ -12,5 +12,5 @@ test('lo que escribe el estudio manda, con sus renglones', () => {
   assert.deepEqual(renglonesDeAcceso('Respira.\nEmpieza.'), ['Respira.', 'Empieza.']);
   // Un renglón en blanco en medio no deja un hueco vacío en la pantalla.
   assert.deepEqual(renglonesDeAcceso('Hola\n\n  mundo  '), ['Hola', 'mundo']);
-  assert.deepEqual(renglonesDeAcceso(null), ['Muévete.', 'Lo demás,', 'ya está.']);
+  assert.deepEqual(renglonesDeAcceso(null), ['Movete.', 'Lo demás,', 'ya está.']);
 });

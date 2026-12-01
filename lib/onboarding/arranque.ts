@@ -46,10 +46,10 @@ const HECHO_EN_PASADO: Readonly<Record<string, string>> = {
   clase: 'Tu primer tipo de clase está creado.',
   horario: 'Tus clases ya están en el calendario.',
   reservas: 'Tus reservas están abiertas.',
-  'primera-reserva': 'Ya tienes tu primera reserva.',
+  'primera-reserva': 'Ya tenés tu primera reserva.',
   bonos: 'Tu primera tarifa está creada.',
   stripe: `${NOMBRE_PASARELA} está conectado.`,
-  clientes: 'Ya tienes tus primeras clientes.',
+  clientes: 'Ya tenés tus primeras clientes.',
 };
 
 export function fraseDeHecho(paso: Pick<PasoOnboarding, 'id' | 'label'>): string {

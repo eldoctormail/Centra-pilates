@@ -9,7 +9,7 @@ import {
 // «Ver a tamaño real» a 1440 (~1340).
 const COLUMNAS = [0, 280, 330, 390, 420, 448, 470, 520, 700, 900, 1100, 1340, 1600];
 
-test('legible: en «Ordenador» la escala NUNCA baja de la que se lee', () => {
+test('legible: en «Computadora» la escala NUNCA baja de la que se lee', () => {
   for (const disponible of COLUMNAS) {
     for (const anchoWidget of [null, 480, 720]) {
       const m = medidasLienzo('escritorio', anchoWidget, disponible, 'legible');
@@ -19,7 +19,7 @@ test('legible: en «Ordenador» la escala NUNCA baja de la que se lee', () => {
   }
 });
 
-test('legible: a 1440 (columna ~448) la ventana de ordenador cabe a 0,75 casi justa, y la letra de 15 px se queda en 11', () => {
+test('legible: a 1440 (columna ~448) la ventana de computadora cabe a 0,75 casi justa, y la letra de 15 px se queda en 11', () => {
   const m = medidasLienzo('escritorio', null, 448, 'legible');
   assert.equal(m.ancho, 600);
   assert.equal(m.escala, ESCALA_LEGIBLE);
@@ -31,7 +31,7 @@ test('legible: a 1440 (columna ~448) la ventana de ordenador cabe a 0,75 casi ju
   assert.ok(holgada.ancho * holgada.escala <= 470);
 });
 
-test('legible: el móvil va a tamaño real (1) en cuanto cabe, y escalado solo si no', () => {
+test('legible: el celular va a tamaño real (1) en cuanto cabe, y escalado solo si no', () => {
   // En el iPhone del panel (402 de pantalla), la página ocupa la pantalla entera.
   assert.deepEqual(medidasLienzo('movil', null, 402, 'legible'), { ancho: 402, escala: 1, desborda: false });
   assert.deepEqual(medidasLienzo('movil', null, 600, 'legible'), { ancho: 430, escala: 1, desborda: false });
@@ -41,7 +41,7 @@ test('legible: el móvil va a tamaño real (1) en cuanto cabe, y escalado solo s
   assert.equal(estrecho.desborda, false);
 });
 
-test('legible: ordenador y móvil nunca se pintan al mismo ancho', () => {
+test('legible: computadora y celular nunca se pintan al mismo ancho', () => {
   for (const disponible of COLUMNAS) {
     const o = medidasLienzo('escritorio', null, disponible, 'legible');
     const m = medidasLienzo('movil', null, disponible, 'legible');

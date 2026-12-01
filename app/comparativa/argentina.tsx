@@ -42,11 +42,11 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
     ],
   },
   {
-    feature: 'Comisión sobre lo que cobras',
+    feature: 'Comisión sobre lo que cobrás',
     tentare: ['yes', 'Sin comisión de Centra; solo la de Mercado Pago'],
     otros: [
       ['partial', '10 % en Starter, 2 % en Pro'],
-      ['partial', '5 % si no pagas el plan fijo'],
+      ['partial', '5 % si no pagás el plan fijo'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['yes', 'Sin cobro por uso, según su web'],
@@ -87,7 +87,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
   },
   {
     feature: 'Lista de espera',
-    tentare: ['yes', 'Con plazo para aceptar la plaza, si lo activas'],
+    tentare: ['yes', 'Con plazo para aceptar la plaza, si lo activás'],
     otros: [
       ['partial', 'No consta'],
       ['partial', 'No consta'],
@@ -121,7 +121,7 @@ export function ComparativaArgentina() {
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <Reveal style={{ background: '#fff', border: '1px solid var(--w-linea)', borderRadius: 22, overflow: 'hidden', boxShadow: '0 30px 60px -44px rgba(26,26,26,.3)' }}>
             <div className="cmp-hint" style={{ display: 'none', alignItems: 'center', gap: 7, padding: '12px 16px 0', fontSize: 11, color: 'var(--w-texto-3)' }}>
-              Desliza la tabla para ver todo
+              Deslizá la tabla para ver todo
               <ArrowRight size={14} />
             </div>
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
@@ -169,11 +169,11 @@ export function ComparativaArgentina() {
             </Reveal>
             <Reveal delay={90} style={{ background: 'var(--w-noche)', border: '1px solid rgba(255,255,255,.07)', borderRadius: 18, padding: 24 }}>
               <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>Notas de crédito y factura automática</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La factura de ARCA se emite desde cada recibo cobrado, con un botón, y las notas de crédito todavía no están: si devuelves un pago, la nota la haces desde ARCA.</p>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La factura de ARCA se emite desde cada recibo cobrado, con un botón, y las notas de crédito todavía no están: si devolvés un pago, la nota la hacés desde ARCA.</p>
             </Reveal>
           </div>
           <Reveal><p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--w-sobre-noche-2)', margin: '24px 0 0' }}>
-            Preferimos decírtelo antes de que lo descubras. Para ver cómo se cobra y se factura, mira{' '}
+            Preferimos decírtelo antes de que lo descubras. Para ver cómo se cobra y se factura, mirá{' '}
             <Link href="/funcionalidades/cobros-recurrentes" style={{ color: 'var(--w-sand)', fontWeight: 600 }}>los cobros</Link> y{' '}
             <Link href="/funcionalidades/facturacion" style={{ color: 'var(--w-sand)', fontWeight: 600 }}>la factura de ARCA</Link>.
           </p></Reveal>
@@ -182,7 +182,7 @@ export function ComparativaArgentina() {
 
       <section style={{ padding: 'clamp(64px,8vw,110px) clamp(20px,4vw,44px)' }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <CtaBlock title="Compruébalo con tu propio estudio." body="Sin permanencia. Sin sorpresas." />
+          <CtaBlock title="Comprobalo con tu propio estudio." body="Sin permanencia. Sin sorpresas." />
         </div>
       </section>
 

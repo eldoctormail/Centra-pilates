@@ -48,15 +48,15 @@ export async function guardarValoracion(admin: Admin, p: {
     // reescribe la instructora: el voto se queda en el bloque en el que entró.
     const { data: previa, error: errPrevia } = await admin.from('valoraciones')
       .select('creado_en, puntuacion').eq('socio_id', p.socioId).eq('sesion_id', p.sesionId).maybeSingle();
-    if (errPrevia) return { ok: false, status: 500, error: 'No se ha podido guardar tu valoración. Inténtalo de nuevo en unos segundos.', detalle: errPrevia };
+    if (errPrevia) return { ok: false, status: 500, error: 'No se ha podido guardar tu valoración. Intentalo de nuevo en unos segundos.', detalle: errPrevia };
     if (!previa || !puedeActualizarValoracion({ creadoEn: previa.creado_en as string, puntuacion: previa.puntuacion as number }, p.puntuacion, new Date())) {
       return { ok: false, status: 409, error: 'Ya valoraste esta clase y ese mes está cerrado: la nota ya no se puede cambiar.' };
     }
     const { error: errUpd } = await admin.from('valoraciones')
       .update({ puntuacion: p.puntuacion, comentario: p.comentario })
       .eq('socio_id', p.socioId).eq('sesion_id', p.sesionId);
-    if (errUpd) return { ok: false, status: 500, error: 'No se ha podido guardar tu valoración. Inténtalo de nuevo en unos segundos.', detalle: errUpd };
+    if (errUpd) return { ok: false, status: 500, error: 'No se ha podido guardar tu valoración. Intentalo de nuevo en unos segundos.', detalle: errUpd };
     return { ok: true, actualizada: true };
   }
-  return { ok: false, status: 500, error: 'No se ha podido guardar tu valoración. Inténtalo de nuevo en unos segundos.', detalle: error };
+  return { ok: false, status: 500, error: 'No se ha podido guardar tu valoración. Intentalo de nuevo en unos segundos.', detalle: error };
 }

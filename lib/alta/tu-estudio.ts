@@ -104,10 +104,10 @@ export type ErroresDonde = Partial<Record<keyof DatosDonde, string>>;
 /** Lo que falta o no vale, campo a campo, con el mensaje que se enseña debajo. Vacío = se puede guardar. */
 export function erroresDonde(d: DatosDonde): ErroresDonde {
   const e: ErroresDonde = {};
-  if (!d.nombre.trim()) e.nombre = 'Escribe tu nombre: así te saludamos.';
-  if (!d.direccion.trim()) e.direccion = 'Escribe la calle y el número: es lo que verán tus clientes.';
-  if (!codigoPostalValido(d.codigoPostal)) e.codigoPostal = esArgentina() ? 'Escribí tu código postal: 8300 o el CPA, Q8300ABC.' : 'Escribe los cinco números de tu código postal.';
-  if (!d.ciudad.trim()) e.ciudad = 'Escribe la ciudad.';
+  if (!d.nombre.trim()) e.nombre = 'Escribí tu nombre: así te saludamos.';
+  if (!d.direccion.trim()) e.direccion = 'Escribí la calle y el número: es lo que verán tus clientes.';
+  if (!codigoPostalValido(d.codigoPostal)) e.codigoPostal = esArgentina() ? 'Escribí tu código postal: 8300 o el CPA, Q8300ABC.' : 'Escribí los cinco números de tu código postal.';
+  if (!d.ciudad.trim()) e.ciudad = 'Escribí la ciudad.';
   return e;
 }
 
@@ -251,7 +251,7 @@ export function filasHorario(dias: readonly boolean[], apertura: string, cierre:
 export function erroresCuando(id: HorarioId, otro: { apertura: string; cierre: string }, dias: readonly boolean[]): { horario?: string; dias?: string } {
   const e: { horario?: string; dias?: string } = {};
   if (!franjaDe(id, otro)) e.horario = 'La hora de cierre tiene que ser después de la de apertura.';
-  if (!dias.some(Boolean)) e.dias = 'Elige al menos un día.';
+  if (!dias.some(Boolean)) e.dias = 'Elegí al menos un día.';
   return e;
 }
 

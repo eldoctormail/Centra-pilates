@@ -51,7 +51,7 @@ test('estudio recién creado: nada hecho, sin preguntar a nadie (no hay clase po
   assert.ok(filtros.socios.includes('borrado_en is null'), 'las fichas borradas no cuentan');
 });
 
-test('lo apuntado en el embudo y lo que hay en las tablas', async () => {
+test('lo anotado en el embudo y lo que hay en las tablas', async () => {
   const { admin } = adminFalso({
     studios: { data: { cadena_id: null }, error: null },
     embudo_alta: { data: [{ paso: 'enlace_compartido' }, { paso: 'recorrido_visto' }, { paso: 'plan_ensenado' }, { paso: 'clase_reservable' }], error: null },
@@ -60,7 +60,7 @@ test('lo apuntado en el embudo y lo que hay en las tablas', async () => {
     sesiones: { data: [{ id: 'ses-1' }], error: null },
   });
   const { estado, apuntarClaseReservable } = await estadoDelAlta(admin, 's-1', AHORA, { FOUNDING_GRATIS: 'on' }, nunca);
-  assert.equal(estado.claseReservable, true, 'el hito ya apuntado basta: no se vuelve a preguntar');
+  assert.equal(estado.claseReservable, true, 'el hito ya anotado basta: no se vuelve a preguntar');
   assert.equal(apuntarClaseReservable, false);
   assert.equal(estado.enlaceCompartido, true);
   assert.equal(estado.recorridoVisto, true);

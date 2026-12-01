@@ -55,12 +55,12 @@ export function estadoPausa(pf: ConPausa, hoy: string): EstadoPausa {
 
 /** El motivo por el que no se puede guardar, o `null`. «Desde» puede ser pasado: cambiar una pausa ya empezada. */
 export function validarPausa(desde: string, hasta: string, hoy: string): string | null {
-  if (!fechaValida(desde) || !fechaValida(hasta)) return 'Elige las dos fechas de la pausa.';
+  if (!fechaValida(desde) || !fechaValida(hasta)) return 'Elegí las dos fechas de la pausa.';
   if (hasta < desde) return '«Hasta» no puede ser anterior a «Desde».';
-  if (hasta < hoy) return 'Esa pausa ya habría terminado: elige fechas de hoy en adelante.';
+  if (hasta < hoy) return 'Esa pausa ya habría terminado: elegí fechas de hoy en adelante.';
   const diasEntre = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DIA_MS);
-  if (diasEntre(desde, hasta) + 1 > MAX_DIAS_PAUSA) return 'Una pausa no puede pasar de un año. Si no va a volver, quita la clase fija.';
-  if (diasEntre(hoy, desde) > MAX_DIAS_PAUSA) return 'Esa pausa empieza dentro de más de un año: ponla más adelante.';
+  if (diasEntre(desde, hasta) + 1 > MAX_DIAS_PAUSA) return 'Una pausa no puede pasar de un año. Si no va a volver, quitá la clase fija.';
+  if (diasEntre(hoy, desde) > MAX_DIAS_PAUSA) return 'Esa pausa empieza dentro de más de un año: ponela más adelante.';
   return null;
 }
 
@@ -88,8 +88,8 @@ export function textoTrasPausa(
   }
   if (r.fallidas > 0) {
     partes.push(r.fallidas === 1
-      ? '1 no se pudo cancelar: revísala en el calendario'
-      : `${r.fallidas} no se pudieron cancelar: revísalas en el calendario`);
+      ? '1 no se pudo cancelar: revisala en el calendario'
+      : `${r.fallidas} no se pudieron cancelar: revisalas en el calendario`);
   }
   if (r.creadas > 0) partes.push(r.creadas === 1 ? '1 clase reservada de nuevo' : `${r.creadas} clases reservadas de nuevo`);
   return partes.join(' · ');

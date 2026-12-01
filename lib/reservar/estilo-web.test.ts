@@ -336,7 +336,7 @@ test('la marca escrita en línea se lee como texto sobre lo que se ve, fundido i
       const v = x.varsEnLinea!;
       assert.equal(v['--portal-brand'], x.boton.fondo);
       for (const f of [x.tokens.bg, x.tokens.surface, x.tokens.surface2]) {
-        assert.ok(r(v['--portal-brand-texto'], f) >= 4.5, `${estilo}/${c}/${boton}: marca como texto sobre ${f}`);
+        assert.ok(r(v['--portal-brand-texto'], f) >= 4.5, `${estilo}/${c}/${boton}: marcá como texto sobre ${f}`);
       }
     }
   }
@@ -438,7 +438,7 @@ test('validarEstiloWeb no juzga lo de por defecto: es lo que ya se ve hoy', () =
   assert.deepEqual(validarEstiloWeb(w({ estilo: 'crema' }), medio), []);
   assert.deepEqual(validarEstiloWeb(w({ estilo: 'crema', boton: 'fiel' }), medio), []);
   // Los dos avisos, con las palabras aprobadas: los repiten el panel y el 422.
-  assert.equal(MENSAJE_BOTON_ILEGIBLE, 'Con este estilo, el texto de los botones no se lee bien. Prueba otro color de botones.');
+  assert.equal(MENSAJE_BOTON_ILEGIBLE, 'Con este estilo, el texto de los botones no se lee bien. Probá otro color de botones.');
   assert.equal(MENSAJE_FUNDIDO_ILEGIBLE, 'Con este color de web, el texto fundido no se lee bien. Prueba «En su propio recuadro».');
   // Y los tokens del estilo en su recuadro son los de F1 para ese estilo.
   assert.deepEqual(resolverEstiloWeb(w({ estilo: 'piedra' }), base(), 'dentro')!.tokens, tokensDeEstilo(ESTILOS.find(e => e.id === 'piedra')!));

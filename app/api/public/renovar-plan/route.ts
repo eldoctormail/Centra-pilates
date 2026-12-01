@@ -91,12 +91,12 @@ export async function POST(req: NextRequest) {
       .eq('studio_id', body.studioId)
       .maybeSingle();
     if (planErr) throw new Error(planErr.message);
-    if (!plan) return NextResponse.json({ error: 'Tu plan ya no existe. Habla con tu estudio.' }, { status: 404 });
+    if (!plan) return NextResponse.json({ error: 'Tu plan ya no existe. Hablá con tu estudio.' }, { status: 404 });
     // La clase de prueba es de una sola vez (lib/billing/clase-prueba.ts):
     // renovarla la volvería a vender, a precio de prueba, a quien ya la usó.
     if (plan.es_prueba === true) {
       return NextResponse.json(
-        { error: 'La clase de prueba no se renueva. Mira los planes de tu estudio para seguir viniendo.' },
+        { error: 'La clase de prueba no se renueva. Mirá los planes de tu estudio para seguir viniendo.' },
         { status: 409 },
       );
     }
@@ -189,7 +189,7 @@ export async function POST(req: NextRequest) {
         .eq('id', id).eq('studio_id', body.studioId).maybeSingle();
       if (!chocado || !esReciboCobrable(chocado as Parameters<typeof esReciboCobrable>[0])) {
         return NextResponse.json(
-          { error: 'Ya has renovado este plan. Si necesitas otro, habla con tu estudio.' },
+          { error: 'Ya renovaste este plan. Si necesitás otro, habla con tu estudio.' },
           { status: 409 },
         );
       }

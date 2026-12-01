@@ -464,13 +464,13 @@ function ModalClasesRecurrentes({
           <DialogTitle className="text-lg font-semibold text-foreground">Nueva clase semanal</DialogTitle>
           <p className="text-sm text-muted-foreground mt-0.5 text-pretty">
             Se crea en tu horario cada semana, los días y a la hora que elijas. Tus clientes pueden tenerla como clase
-            fija: se la das tú o la activan desde su app.
+            fija: se la das vos o la activan desde su app.
           </p>
         </DialogHeader>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-4 space-y-4">
           <FormField
             label="Tipo de clase"
-            description={tipoArchivado ? 'Este tipo está archivado: ya no se programan clases nuevas suyas. Elige otro, o recupéralo en Configuración.' : undefined}
+            description={tipoArchivado ? 'Este tipo está archivado: ya no se programan clases nuevas suyas. Elegí otro, o recuperalo en Configuración.' : undefined}
           >
             <select className={s2} value={form.tipoClaseId} onChange={e => {
               const tipoClaseId = e.target.value;
@@ -541,7 +541,7 @@ function ModalClasesRecurrentes({
                 }} />
             </FormField>
             {horaInvalida && (
-              <p className="sm:col-span-2 -mt-2 text-xs text-amber-700">Elige la hora de inicio.</p>
+              <p className="sm:col-span-2 -mt-2 text-xs text-amber-700">Elegí la hora de inicio.</p>
             )}
             {duracionInvalida && (
               // `sm:` y no a secas: en el móvil la rejilla tiene UNA columna, y un
@@ -561,7 +561,7 @@ function ModalClasesRecurrentes({
                 <DiaPill key={day} label={label} nombre={nombre} active={form.diasSemana.includes(day)} onClick={() => toggleDia(day)} />
               ))}
             </div>
-            {form.diasSemana.length === 0 && <p className="text-xs text-destructive">Selecciona al menos un día</p>}
+            {form.diasSemana.length === 0 && <p className="text-xs text-destructive">Seleccioná al menos un día</p>}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Fecha inicio">
@@ -584,7 +584,7 @@ function ModalClasesRecurrentes({
           )}
           {faltaInstructoraOSala && (
             <p className="text-xs text-destructive">
-              {!form.instructorId ? 'No hay ninguna instructora activa que pueda dar clase: añádela en Equipo.' : 'No hay ninguna sala: crea una en Configuración.'}
+              {!form.instructorId ? 'No hay ninguna instructora activa que pueda dar clase: agregala en Equipo.' : 'No hay ninguna sala: crea una en Configuración.'}
             </p>
           )}
           {conflictosCount > 0 && (
@@ -1375,7 +1375,7 @@ export default function Calendario() {
   }
 
   function avisoPlazaFijaNoSeMueve(n: number): string {
-    return `${n === 1 ? 'Un cliente tiene clase fija' : `${n} clientes tienen clase fija`} a esta hora. Solo se mueve esta clase: la clase fija sigue anclada a su día y hora de siempre. Para cambiar el horario fijo, edita la serie o la clase fija desde la ficha del cliente.`;
+    return `${n === 1 ? 'Un cliente tiene clase fija' : `${n} clientes tienen clase fija`} a esta hora. Solo se mueve esta clase: la clase fija sigue anclada a su día y hora de siempre. Para cambiar el horario fijo, editá la serie o la clase fija desde la ficha del cliente.`;
   }
 
   async function avisarCambioInstructora(aviso: NonNullable<typeof avisoInstructora>) {
@@ -1385,7 +1385,7 @@ export default function Calendario() {
       instructora: aviso.datos.instructora, instructorActual: aviso.datos.instructora,
       fecha: aviso.email.fecha, hora: aviso.email.hora, instructorAnterior: aviso.email.anterior,
     });
-    if (!r) { showToastError('No se ha podido avisar. Inténtalo otra vez.'); return; }
+    if (!r) { showToastError('No se ha podido avisar. Intentalo otra vez.'); return; }
 
     const faltan = r.sinEmail > 0 ? ` · ${r.sinEmail} sin email guardado` : '';
     if (r.enviados > 0) {
@@ -1393,7 +1393,7 @@ export default function Calendario() {
     } else if (r.enApp > 0) {
       showToast(`Aviso puesto en la app${faltan}`);
     } else {
-      showToastError('No se ha podido avisar. Inténtalo otra vez.');
+      showToastError('No se ha podido avisar. Intentalo otra vez.');
     }
   }
 
@@ -1505,8 +1505,8 @@ export default function Calendario() {
       setEliminarLote({ hechas: hechas + fallos.length, total: borran.length });
     }
     const pendiente = [
-      bonosSinDevolver > 0 ? `En ${bonosSinDevolver === 1 ? '1 clase' : `${bonosSinDevolver} clases`} no hemos podido devolver la sesión al bono de algún cliente: revísalo a mano.` : null,
-      sinAvisar > 0 ? `A ${sinAvisar === 1 ? '1 cliente no le ha' : `${sinAvisar} clientes no les ha`} llegado el aviso: escríbeles o llámalas.` : null,
+      bonosSinDevolver > 0 ? `En ${bonosSinDevolver === 1 ? '1 clase' : `${bonosSinDevolver} clases`} no hemos podido devolver la sesión al bono de algún cliente: revisalo a mano.` : null,
+      sinAvisar > 0 ? `A ${sinAvisar === 1 ? '1 cliente no le ha' : `${sinAvisar} clientes no les ha`} llegado el aviso: escribiles o llamalas.` : null,
     ].filter(Boolean).join(' ');
     (fallos.length || pendiente ? showToastError : showToast)(fallos.length
       ? `${hechas} de ${borran.length} clases eliminadas. ${fallos.length} no se pudieron borrar: ${fallos[0]}${pendiente ? ` ${pendiente}` : ''}`
@@ -1906,7 +1906,7 @@ export default function Calendario() {
     // sin bono que cubra el tipo de clase) y la plaza nunca llegara a existir.
     const res = await addReserva(sesionId, socioId, undefined, { checkInInmediato: esWalkIn, avisar: avisarAlumna });
     if (!res.ok) {
-      showToastError(prefijo ? `${prefijo}, pero no se ha podido añadir a la clase: ${res.error}` : res.error);
+      showToastError(prefijo ? `${prefijo}, pero no se ha podido agregar a la clase: ${res.error}` : res.error);
       return false;
     }
     // Si recepción decidió no avisarla, el toast lo recuerda: es la única
@@ -1915,8 +1915,8 @@ export default function Calendario() {
     showToast((prefijo ? `${prefijo} · ` : '') + (res.estado === 'LISTA_ESPERA'
       ? `Clase llena — ${nombre} va a lista de espera`
       : esWalkIn
-      ? `${nombre} añadida y registrada como asistencia`
-      : `${nombre} añadida a la clase`) + sinAviso);
+      ? `${nombre} agregada y registrada como asistencia`
+      : `${nombre} agregada a la clase`) + sinAviso);
     void refrescarVista();
     return true;
   }
@@ -1947,7 +1947,7 @@ export default function Calendario() {
   const textoYaCubierta = (nombre: string, c: CubiertaPor) => !c.suelta
     ? `${nombre} entra con su ${c.plan}, que ya cubría esta clase: no se le ha cobrado nada`
     : c.suelta.debe == null
-      ? `${nombre} entra con la clase suelta que recuperó: no se le cobra otra. Mira en «Quién me debe» si aún debe aquella`
+      ? `${nombre} entra con la clase suelta que recuperó: no se le cobra otra. Mirá en «Quién me debe» si aún debe aquella`
       : c.suelta.debe > 0
         ? `${nombre} entra con la clase suelta que recuperó: no se le cobra otra. Sigue debiendo ${formatEuro(c.suelta.debe)} de aquella, en «Quién me debe»`
         : `${nombre} entra con la clase suelta que recuperó: no se le cobra otra`;
@@ -1955,9 +1955,9 @@ export default function Calendario() {
   // vender y no se pudo deshacer, o si ni siquiera se sabe, «no se le ha
   // cobrado nada» no sería verdad del todo.
   const textoSinApuntar = (r: { error: string; queda?: 'recibo' | 'revisar'; sinRespuesta?: boolean }, nombre: string) =>
-    r.sinRespuesta ? `No se ha podido confirmar si ${nombre} ha quedado apuntada: mira la clase antes de cobrarle.`
-      : r.queda === 'revisar' ? `${r.error} Su clase suelta no se ha podido deshacer: mira la clase y su ficha antes de cobrarle o de borrar nada.`
-      : r.queda === 'recibo' ? `${r.error} Ha quedado un recibo pendiente de esta clase suelta que sobra: elimínalo en «Quién me debe».`
+    r.sinRespuesta ? `No se ha podido confirmar si ${nombre} ha quedado anotada: mirá la clase antes de cobrarle.`
+      : r.queda === 'revisar' ? `${r.error} Su clase suelta no se ha podido deshacer: mirá la clase y su ficha antes de cobrarle o de borrar nada.`
+      : r.queda === 'recibo' ? `${r.error} Ha quedado un recibo pendiente de esta clase suelta que sobra: eliminalo en «Quién me debe».`
       : `${r.error} No se le ha cobrado nada.`;
 
   // «Cobrar y añadirla» (maqueta aprobada, 1-oct-2026): la clase suelta se
@@ -1986,19 +1986,19 @@ export default function Calendario() {
       return true;
     }
     if (reserva.estado === 'LISTA_ESPERA') {
-      showToast(`La clase se ha llenado justo ahora: ${nombre} va a la lista de espera, sin cobrarle nada. Si entra, cóbrale la clase en la puerta`);
+      showToast(`La clase se ha llenado justo ahora: ${nombre} va a la lista de espera, sin cobrarle nada. Si entra, cobrale la clase en la puerta`);
       return true;
     }
     if (reserva.cubiertaPor) { showToast(textoYaCubierta(nombre, reserva.cubiertaPor)); return true; }
     if (!reserva.venta) {
-      showToastError(`${nombre} está en la clase, pero no se ha podido apuntar su clase suelta. Cóbrasela desde Cobros con «Nuevo cobro».`);
+      showToastError(`${nombre} está en la clase, pero no se ha podido anotar su clase suelta. Cobrásela desde Cobros con «Nuevo cobro».`);
       return true;
     }
     const res = await marcarCobrado(reserva.venta.reciboId, metodo);
     const como = metodo === 'EFECTIVO' ? 'en efectivo' : metodo === 'TARJETA' ? 'con tarjeta' : metodo === 'MERCADOPAGO' ? 'por Mercado Pago' : 'por Bizum';
     // `yaEstaba`: un intento anterior la apuntó y su respuesta no llegó; lo
     // que se cobra es la clase suelta de aquel intento.
-    const dondeEsta = reserva.yaEstaba ? `${nombre} ya estaba en la clase` : `${nombre} añadida a la clase`;
+    const dondeEsta = reserva.yaEstaba ? `${nombre} ya estaba en la clase` : `${nombre} agregada a la clase`;
     if (res.ok && res.yaEstaba) {
       // Otra pestaña (u otro intento) ya la había cobrado: este clic no ha cobrado nada.
       showToast(`Su clase suelta ya estaba cobrada · ${dondeEsta}. No le cobres otra vez`);
@@ -2040,17 +2040,17 @@ export default function Calendario() {
       return true;
     }
     if (reserva.estado === 'LISTA_ESPERA') {
-      showToast(`La clase está llena: ${nombre} va a la lista de espera, sin recibo. Si entra, cóbrale la clase en la puerta`);
+      showToast(`La clase está llena: ${nombre} va a la lista de espera, sin recibo. Si entra, cobrale la clase en la puerta`);
       return true;
     }
     if (reserva.cubiertaPor) { showToast(textoYaCubierta(nombre, reserva.cubiertaPor)); return true; }
     if (!reserva.venta) {
-      showToastError(`${nombre} está en la clase, pero no se ha podido apuntar su clase suelta. Cóbrasela desde Cobros con «Nuevo cobro».`);
+      showToastError(`${nombre} está en la clase, pero no se ha podido anotar su clase suelta. Cobrásela desde Cobros con «Nuevo cobro».`);
       return true;
     }
     showToast(reserva.yaEstaba
       ? `${nombre} ya estaba en la clase · su recibo de ${formatEuro(reserva.venta.importe)} sigue pendiente en Cobros`
-      : `${nombre} añadida · recibo de ${formatEuro(reserva.venta.importe)} pendiente en Cobros`);
+      : `${nombre} agregada · recibo de ${formatEuro(reserva.venta.importe)} pendiente en Cobros`);
     return true;
   }
 
@@ -2074,14 +2074,14 @@ export default function Calendario() {
     // Lo mismo que esconde el botón, otra vez aquí: si ya tiene cuota, otra le cobraría el mes dos veces.
     const suya = cuotaQueYaTiene(socioId, suscripciones, planesTarifa, hoyEnEstudio(), sesion.tipoClaseId);
     if (suya) {
-      showToastError(`${nombre} ya tiene la cuota «${suya.nombre}»: revísala en su ficha en vez de darle otra.`);
+      showToastError(`${nombre} ya tiene la cuota «${suya.nombre}»: revisala en su ficha en vez de darle otra.`);
       return false;
     }
     // Igual que en la ficha: si esa cuota ya se cobró en el TPV sin clienta, darla
     // aquí la cobraría dos veces. Si la consulta falla se sigue: el aviso ayuda, no bloquea.
     const tpv = await ventasPorAsignarDePlan(planId);
     if (!esError(tpv) && Array.isArray(tpv.ventas) && tpv.ventas.length > 0) {
-      showToastError(`«${plan.nombre}» ya está cobrada en el TPV sin cliente (${tpv.ventas.length === 1 ? '1 venta' : `${tpv.ventas.length} ventas`}). Asígnasela desde su ficha para no cobrarla dos veces.`);
+      showToastError(`«${plan.nombre}» ya está cobrada en el TPV sin cliente (${tpv.ventas.length === 1 ? '1 venta' : `${tpv.ventas.length} ventas`}). Asignásela desde su ficha para no cobrarla dos veces.`);
       return false;
     }
     let importeCuota = 0;
@@ -2110,8 +2110,8 @@ export default function Calendario() {
       planes: planesTarifa,
     }).filter(sc => !sc.pagado);
     const ojo = sueltas.length === 0 ? ''
-      : sueltas.length === 1 ? '. Ojo: tiene pendiente una clase suelta de una clase que ya cubre la cuota; anúlala en su ficha'
-      : `. Ojo: tiene pendientes ${sueltas.length} clases sueltas de clases que ya cubre la cuota; anúlalas en su ficha`;
+      : sueltas.length === 1 ? '. Ojo: tiene pendiente una clase suelta de una clase que ya cubre la cuota; anulala en su ficha'
+      : `. Ojo: tiene pendientes ${sueltas.length} clases sueltas de clases que ya cubre la cuota; anulalas en su ficha`;
     await confirmarAddReserva(sesionId, socioId, `Cuota «${plan.nombre}» asignada a ${nombre}${recibo}${ojo}`);
     // La cuota ya es suya pase lo que pase con la reserva: la hoja se cierra.
     return true;
@@ -2123,7 +2123,7 @@ export default function Calendario() {
     const socio = socios.find(s => s.id === socioId);
     const nombre = socio ? `${socio.nombre} ${socio.apellidos}` : 'El cliente';
     if (await confirmarAddReserva(sesionId, socioId)) {
-      addActividadReciente('NUEVA_RESERVA', `Cortesía · ${nombre} añadida sin bono (sin cargo)`, socioId);
+      addActividadReciente('NUEVA_RESERVA', `Cortesía · ${nombre} agregada sin bono (sin cargo)`, socioId);
     }
   }
 
@@ -2185,8 +2185,8 @@ export default function Calendario() {
         // llamar a alguien.
         setDatosVista(prev => {
           if (!prev) setErrorCargaVista(res.status >= 500
-            ? 'El servidor ha fallado al responder. Vuelve a intentarlo en un momento.'
-            : 'No hemos podido pedir las clases de estos días. Comprueba tu conexión.');
+            ? 'El servidor ha fallado al responder. Volvé a intentarlo en un momento.'
+            : 'No hemos podido pedir las clases de estos días. Comprobá tu conexión.');
           return prev;
         });
         return;
@@ -2197,7 +2197,7 @@ export default function Calendario() {
       // reventaría al leer `horaApertura.slice(...)`. Mejor seguir "Cargando…".
       if (!Array.isArray(data?.sesiones) || typeof data?.horaApertura !== 'string') {
         setDatosVista(prev => {
-          if (!prev) setErrorCargaVista('La respuesta del servidor llegó incompleta. Reintenta; si sigue igual, avísanos.');
+          if (!prev) setErrorCargaVista('La respuesta del servidor llegó incompleta. Reintentá; si sigue igual, avisanos.');
           return prev;
         });
         return;
@@ -2208,7 +2208,7 @@ export default function Calendario() {
       setErrorCargaVista(null);
     } catch {
       // Sin red: mismo criterio — solo bloquea la pantalla si no hay nada aún.
-      setDatosVista(prev => { if (!prev) setErrorCargaVista('No se ha podido conectar. Comprueba tu conexión.'); return prev; });
+      setDatosVista(prev => { if (!prev) setErrorCargaVista('No se ha podido conectar. Comprobá tu conexión.'); return prev; });
     }
   }, []);
 
@@ -2230,14 +2230,14 @@ export default function Calendario() {
         body: JSON.stringify({ sesionId }),
       });
       const j = await res.json().catch(() => null) as { error?: string; apartadas?: number } | null;
-      if (!res.ok) { showToastError(j?.error ?? 'No se ha podido liberar el lugar. Inténtalo de nuevo.'); return false; }
+      if (!res.ok) { showToastError(j?.error ?? 'No se ha podido liberar el lugar. Intentalo de nuevo.'); return false; }
       showToast(j?.apartadas
         ? `Lugar liberado. Siguen ${j.apartadas} apartados para ClassPass.`
         : 'Lugar liberado: ya no queda ninguno apartado para ClassPass.');
       await refrescarVista();
       return true;
     } catch {
-      showToastError('No se ha podido liberar el lugar. Inténtalo de nuevo.');
+      showToastError('No se ha podido liberar el lugar. Intentalo de nuevo.');
       return false;
     }
   }
@@ -2265,7 +2265,7 @@ export default function Calendario() {
     void pedirHorario().then(h => {
       if (!vigente) return;
       if (h) { setHorario(h); setErrorHorario(null); }
-      else setErrorHorario('Comprueba tu conexión y vuelve a intentarlo.');
+      else setErrorHorario('Comprobá tu conexión y volvé a intentarlo.');
     });
     return () => { vigente = false; };
   }, [mounted, necesitaHorario, horario, versionHorario]);
@@ -2667,11 +2667,11 @@ export default function Calendario() {
       }
       const fallidas = plan.vinieron.length + plan.noVinieron.length - okVino.length - okNoVino.length;
       await refrescarVista();
-      if (okVino.length + okNoVino.length === 0) { showToastError('No se ha podido pasar lista. Inténtalo de nuevo.'); return; }
+      if (okVino.length + okNoVino.length === 0) { showToastError('No se ha podido pasar lista. Intentalo de nuevo.'); return; }
       const partes = [
         `${okVino.length} ${okVino.length === 1 ? 'vino' : 'vinieron'}`,
         ...(okNoVino.length ? [`${okNoVino.length} no`] : []),
-        ...(fallidas ? [`${fallidas} sin marcar: inténtalo otra vez`] : []),
+        ...(fallidas ? [`${fallidas} sin marcar: intentalo otra vez`] : []),
         // Marcadas aquí, pero Wellhub no ha validado su check-in: el motivo sale al marcarla en su fila.
         ...(sinValidarWellhub ? [`${sinValidarWellhub} sin validar en Wellhub`] : []),
       ];
@@ -2682,7 +2682,7 @@ export default function Calendario() {
           for (const id of okVino) if (!(await deshacerCheckin(id)).ok) sinDeshacer++;
           for (const id of okNoVino) if (!(await revertirNoShow(id)).ok) sinDeshacer++;
           await refrescarVista();
-          if (sinDeshacer > 0) showToastError(`${sinDeshacer} ${sinDeshacer === 1 ? 'no se ha podido deshacer' : 'no se han podido deshacer'}: cámbialas en su fila`);
+          if (sinDeshacer > 0) showToastError(`${sinDeshacer} ${sinDeshacer === 1 ? 'no se ha podido deshacer' : 'no se han podido deshacer'}: cambialas en su fila`);
         },
       });
     } finally {
@@ -2711,7 +2711,7 @@ export default function Calendario() {
     // mostrador; la casilla solo existe donde la clienta suele estar delante.
     const res = await addReserva(destino.id, r.socioId, undefined, { avisar: true });
     if (!res.ok) { showToastError(res.error); return; }
-    showToast(res.estado === 'CONFIRMADA' ? 'Añadida a la clase de la semana que viene.' : 'La clase de la semana que viene está llena — añadida a lista de espera.');
+    showToast(res.estado === 'CONFIRMADA' ? 'Agregada a la clase de la semana que viene.' : 'La clase de la semana que viene está llena — agregada a lista de espera.');
   }
 
   // Atajo pedido tras feedback real de una propietaria en prueba: crear una
@@ -2772,7 +2772,7 @@ export default function Calendario() {
         body: JSON.stringify({ sesionId }),
       });
     } catch {
-      showToastError('Sin conexión: no se ha ofrecido el lugar. Revisa tu red e inténtalo de nuevo.');
+      showToastError('Sin conexión: no se ha ofrecido el lugar. Revisá tu red e intentalo de nuevo.');
       return;
     }
     const data = await res.json().catch(() => ({}));
@@ -3345,7 +3345,7 @@ export default function Calendario() {
     ...(!empezadaActual ? [
       ...(!canceladaActual ? [{
         texto: 'Cancelar esta clase', icono: Ban, peligro: true, separar: true, onClick: () => setConfirmCancelar(true),
-        nota: apuntadasActual > 0 ? `Avisa a ${apuntadasActual === 1 ? 'la apuntada' : `las ${apuntadasActual} apuntadas`}` : 'No tiene clientes apuntados',
+        nota: apuntadasActual > 0 ? `Avisá a ${apuntadasActual === 1 ? 'la anotada' : `las ${apuntadasActual} anotadas`}` : 'No tiene clientes anotados',
       }] : []),
       ...(!esInstructor ? [{ texto: 'Eliminar', icono: Trash2, peligro: true, separar: canceladaActual, onClick: () => setConfirmEliminar(true), nota: 'Solo si la creaste por error' }] : []),
     ] as AccionMenu[] : []),
@@ -3391,11 +3391,11 @@ export default function Calendario() {
         const res = await fetch(`/api/sustituciones/clase?sesionId=${encodeURIComponent(sesionId)}`, { headers: await authHeader() });
         const data = await res.json().catch(() => null) as (DatosSustitutaClase & { error?: string }) | null;
         if (!vivo) return;
-        if (!res.ok || !data) { setErrorSustituta(data?.error ?? 'No se ha podido ver quién puede darla. Vuelve a intentarlo.'); return; }
+        if (!res.ok || !data) { setErrorSustituta(data?.error ?? 'No se ha podido ver quién puede darla. Volvé a intentarlo.'); return; }
         setErrorSustituta(null);
         setDatosSustituta({ sesionId, datos: data });
       } catch {
-        if (vivo) setErrorSustituta('No se ha podido ver quién puede darla. Revisa la conexión.');
+        if (vivo) setErrorSustituta('No se ha podido ver quién puede darla. Revisá la conexión.');
       }
     })();
     return () => { vivo = false; };
@@ -3439,14 +3439,14 @@ export default function Calendario() {
     const id = sesionActual.id;
     void enSustituta(async () => {
       const r = await pedirSustituciones('POST', { sesionId: id });
-      if (!r.ok) { showToastError(r.error ?? 'No se ha podido empezar a buscar. Inténtalo otra vez.'); return; }
+      if (!r.ok) { showToastError(r.error ?? 'No se ha podido empezar a buscar. Intentalo otra vez.'); return; }
       const sust = r.data?.sustitucion as { estado?: string } | undefined;
       if (r.data?.yaExistia && sust?.estado === 'confirmada') {
-        showToastError('A esta clase ya la cubrió una sustituta: para cambiar quién la da, edita la clase');
+        showToastError('A esta clase ya la cubrió una sustituta: para cambiar quién la da, editá la clase');
         return;
       }
       showToast(sust?.estado === 'contactando' ? 'Buscando sustituta: avisada la que mejor encaja'
-        : sust?.estado === 'agotada' ? 'No hay a quién avisar: asígnala tú'
+        : sust?.estado === 'agotada' ? 'No hay a quién avisar: asignala vos'
         : 'Búsqueda abierta: dale el visto bueno para avisar a la primera');
     });
   }
@@ -3456,7 +3456,7 @@ export default function Calendario() {
     void enSustituta(async () => {
       const r = await pedirSustituciones('PATCH', { action: 'contactar', sustitucionId, instructorId });
       if (r.ok) showToast(`Avisada ${nombreInstructor(instructorId)}`);
-      else showToastError(r.error ?? 'No se ha podido avisarla. Inténtalo otra vez.');
+      else showToastError(r.error ?? 'No se ha podido avisarla. Intentalo otra vez.');
     });
   }
   function volverABuscar() {
@@ -3464,7 +3464,7 @@ export default function Calendario() {
     if (!sustitucionId) return;
     void enSustituta(async () => {
       const r = await pedirSustituciones('PATCH', { action: 'recalcular', sustitucionId });
-      if (!r.ok) showToastError(r.error ?? 'No se ha podido volver a buscar. Inténtalo otra vez.');
+      if (!r.ok) showToastError(r.error ?? 'No se ha podido volver a buscar. Intentalo otra vez.');
     });
   }
   function descartarBusqueda() {
@@ -3508,7 +3508,7 @@ export default function Calendario() {
           apuntadas={apuntadasActual}
           avisoClientasApagado={studio?.avisarAlumnas === false}
           mensajeWhatsApp={o => o.telefono
-            ? enlaceWhatsApp(o.telefono, `Hola! ¿Podrías cubrir la clase de ${sesionActual.tipoClase.nombre} el ${diaCorto(sesionActual.inicio)} a las ${horaEstudio(sesionActual.inicio)}? Avísame si puedes 🙏`)
+            ? enlaceWhatsApp(o.telefono, `Hola! ¿Podrías cubrir la clase de ${sesionActual.tipoClase.nombre} el ${diaCorto(sesionActual.inicio)} a las ${horaEstudio(sesionActual.inicio)}? Avisame si podés 🙏`)
             : null}
           ocupado={ocupadoSustituta}
           nombreDe={nombreInstructor}
@@ -3720,7 +3720,7 @@ export default function Calendario() {
                           const res = await registrarRespuestaSesion({ socioId: r.socioId, sesionId: sesionActual?.id ?? null, respuesta: resp });
                           if (!res.ok) showToastError(res.error);
                         }}
-                        title={tieneConsentimiento ? rm.label : 'Pide primero el consentimiento de datos de salud desde su ficha'}
+                        title={tieneConsentimiento ? rm.label : 'Pedí primero el consentimiento de datos de salud desde su ficha'}
                         aria-label={rm.label}
                         aria-pressed={activa}
                         className={cn(
@@ -3748,7 +3748,7 @@ export default function Calendario() {
           onQuitarSpot={conAviso(liberarSpot)}
           onAsignarSpot={async (spotId, socioId) => {
             const res = await asignarSpot(sesionActual.id, socioId, spotId);
-            if (!res.ok) showToastError(res.error ?? 'No hemos podido asignar el sitio. Inténtalo de nuevo.');
+            if (!res.ok) showToastError(res.error ?? 'No hemos podido asignar el sitio. Intentalo de nuevo.');
           }}
         />
       ) : undefined}
@@ -3812,7 +3812,7 @@ export default function Calendario() {
               aria-label={ventana.abierta ? 'Cerrar la ventana flotante' : 'Abrir en una ventana flotante'}
               title={ventana.abierta
                 ? 'Cerrar la ventana flotante'
-                : 'Ventana flotante: la agenda del día a mano mientras usas el resto del panel'}
+                : 'Ventana flotante: la agenda del día a mano mientras usás el resto del panel'}
               className={cn(BOTON_VENTANA, ventana.abierta && 'bg-muted text-foreground')}
             >
               <PictureInPicture2 size={15} />
@@ -3980,7 +3980,7 @@ export default function Calendario() {
                 <CalendarDays size={22} className="text-muted-foreground" aria-hidden />
                 <p className="text-[14px] font-semibold text-foreground">No hay clases del {rangoCorto(semana, addDays(semana, 6))}</p>
                 <p className="max-w-sm text-[13px] text-muted-foreground text-pretty">
-                  {filtroSala !== 'todas' ? 'En esta sala no hay ninguna estos días. Prueba con «Todas las salas».' : 'Puede que sean vacaciones. Si no, crea una clase o importa tu horario.'}
+                  {filtroSala !== 'todas' ? 'En esta sala no hay ninguna estos días. Probá con «Todas las salas».' : 'Puede que sean vacaciones. Si no, crea una clase o importa tu horario.'}
                 </p>
               </div>
             ) : (
@@ -4018,7 +4018,7 @@ export default function Calendario() {
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4 lg:bottom-4">
           <div className="pointer-events-auto flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)]">
             <span className="flex items-center gap-2 text-[14px] font-medium text-foreground">
-              {marcadas.size === 0 ? 'Toca las clases que quieras cambiar' : (
+              {marcadas.size === 0 ? 'Tocá las clases que quieras cambiar' : (
                 <>
                   <span className="flex size-7 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-brand-foreground">{marcadas.size}</span>
                   {` clase${marcadas.size === 1 ? '' : 's'} marcada${marcadas.size === 1 ? '' : 's'}`}
@@ -4087,7 +4087,7 @@ export default function Calendario() {
 
       {plazaFijaEnTarjeta && (
         <ElegirClienta
-          titulo="Añadir clase fija"
+          titulo="Agregar clase fija"
           subtitulo={nombreSerie(plazaFijaEnTarjeta, nombreTipoDe, nombreSalaDe)}
           clientas={socios
             .filter(s => s.activo && !plazaFijaEnTarjeta.plazasFijas.some(p => p.socioId === s.id))
@@ -4144,8 +4144,8 @@ export default function Calendario() {
         onOpenChange={setConfirmCancelar}
         titulo="¿Cancelar esta clase?"
         descripcion={apuntadasSesionActual > 0
-          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} apuntada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
-          : 'La clase no tiene clientes apuntados.'}
+          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} anotada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
+          : 'La clase no tiene clientes anotados.'}
         textoConfirmar="Cancelar clase"
         destructivo
         onConfirm={() => void cancelarSesion()}
@@ -4157,7 +4157,7 @@ export default function Calendario() {
         titulo={`¿Cancelar ${sesionesSerieRestantes.length === 1 ? 'la próxima clase' : `${sesionesSerieRestantes.length} clases`} de esta serie?`}
         descripcion={`${sinEstaEnLaSerie ? `Desde la próxima: ${sinEstaEnLaSerie}.` : 'Desde esta clase en adelante.'} ${apuntadasSerieRestante > 0
           ? `${apuntadasSerieRestante} reserva${apuntadasSerieRestante !== 1 ? 's' : ''} se cancelará${apuntadasSerieRestante !== 1 ? 'n' : ''}${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — se les devuelve la sesión del bono' : ''} y los clientes recibirán un aviso. Las clases anteriores de la serie no se tocan.`
-          : 'Ninguna tiene clientes apuntados, y las clases anteriores de la serie no se tocan.'}`}
+          : 'Ninguna tiene clientes anotados, y las clases anteriores de la serie no se tocan.'}`}
         textoConfirmar="Cancelar serie"
         destructivo
         onConfirm={() => void cancelarSerie()}
@@ -4168,8 +4168,8 @@ export default function Calendario() {
         onOpenChange={setConfirmEliminar}
         titulo="¿Eliminar esta clase?"
         descripcion={apuntadasSesionActual > 0
-          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} apuntada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su bono se devuelve' : ''} y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
-          : 'La clase no tiene clientes apuntados.'}
+          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} anotada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su bono se devuelve' : ''} y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
+          : 'La clase no tiene clientes anotados.'}
         textoConfirmar="Eliminar clase"
         destructivo
         onConfirm={() => void eliminarSesion()}
@@ -4224,7 +4224,7 @@ export default function Calendario() {
                     }}
                   >
                     {!form.tipoClaseId && (
-                      <option value="">{tiposClase.length ? 'Elige un tipo de clase' : 'Todavía no tienes tipos de clase'}</option>
+                      <option value="">{tiposClase.length ? 'Elegí un tipo de clase' : 'Todavía no tenés tipos de clase'}</option>
                     )}
                     {/* Los activos y el que la clase ya tiene: se puede editar una
                         clase de un tipo archivado sin cambiárselo. */}
@@ -4246,7 +4246,7 @@ export default function Calendario() {
                     }));
                   }}>
                     {!form.salaId && (
-                      <option value="">{salas.length ? 'Elige una sala' : 'Todavía no tienes salas'}</option>
+                      <option value="">{salas.length ? 'Elegí una sala' : 'Todavía no tenés salas'}</option>
                     )}
                     {salas.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
                   </select>
@@ -4264,7 +4264,7 @@ export default function Calendario() {
               <FormField label="Instructora">
                 <select className={selectCls} value={form.instructorId} onChange={e => setForm(f => ({ ...f, instructorId: e.target.value }))}>
                   {!form.instructorId && (
-                    <option value="">{!instructoresForm.length ? 'Todavía no tienes instructoras' : 'Sin instructora'}</option>
+                    <option value="">{!instructoresForm.length ? 'Todavía no tenés instructoras' : 'Sin instructora'}</option>
                   )}
                   {instructoresForm.map(i => { const au = ausenciaEnFecha(ausencias, i.id, form.fecha || new Date()); return <option key={i.id} value={i.id}>{i.nombre}{i.activo ? '' : ' · ya no está en el equipo'}{sufijoAusencia(au)}</option>; })}
                 </select>
@@ -4315,7 +4315,7 @@ export default function Calendario() {
                       <p key={x.href} className="mt-1" data-testid="falta-crear">
                         {x.texto}{' '}
                         <Link href={x.href} className="underline font-semibold">{x.enlace}</Link>{' '}
-                        y vuelve aquí.
+                        y vuelve acá.
                       </p>
                     ))}
                   </div>
@@ -4335,7 +4335,7 @@ export default function Calendario() {
               <div className="px-6 pb-1 shrink-0">
                 <div className="rounded-xl px-3.5 py-2.5 text-xs bg-destructive/10 border border-destructive/30 text-destructive flex gap-2">
                   <AlertTriangle size={14} className="shrink-0 mt-0.5 text-destructive" />
-                  <p>Elige la hora de inicio y la de fin.</p>
+                  <p>Elegí la hora de inicio y la de fin.</p>
                 </div>
               </div>
             )}
@@ -4349,7 +4349,7 @@ export default function Calendario() {
                 {ausenciaInstructorForm && (
                   <div className="rounded-xl px-3.5 py-2.5 text-xs bg-warning/10 border border-warning/30 text-warning flex gap-2">
                     <AlertTriangle size={14} className="shrink-0 mt-0.5 text-warning" />
-                    <p><span className="font-bold">{nombreInstructor(form.instructorId)}</span>{sufijoAusencia(ausenciaInstructorForm) ? sufijoAusencia(ausenciaInstructorForm).replace(' · ', ' está ') : ' está ausente'} ese día. Comprueba que sea una sustitución deliberada antes de guardar.</p>
+                    <p><span className="font-bold">{nombreInstructor(form.instructorId)}</span>{sufijoAusencia(ausenciaInstructorForm) ? sufijoAusencia(ausenciaInstructorForm).replace(' · ', ' está ') : ' está ausente'} ese día. Comprobá que sea una sustitución deliberada antes de guardar.</p>
                   </div>
                 )}
                 {conflictosForm && (
@@ -4362,7 +4362,7 @@ export default function Calendario() {
                       {conflictosForm.instructor.length > 0 && (
                         <p><span className="font-bold">{nombreInstructor(form.instructorId)}</span> ya tiene clase: {conflictosForm.instructor.map(c => `${formatHora(c.inicio)}–${formatHora(c.fin)}`).join(', ')}</p>
                       )}
-                      <p>Cambia la hora, la sala o la instructora para poder guardar.</p>
+                      <p>Cambiá la hora, la sala o la instructora para poder guardar.</p>
                     </div>
                   </div>
                 )}
@@ -4434,7 +4434,7 @@ export default function Calendario() {
       <Dialog open={elegirQueCrear} onOpenChange={setElegirQueCrear}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-foreground">¿Qué quieres crear?</DialogTitle>
+            <DialogTitle className="text-lg font-semibold text-foreground">¿Qué querés crear?</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-2.5">
             <button
@@ -4447,7 +4447,7 @@ export default function Calendario() {
               <span className="min-w-0">
                 <span className="block text-sm font-bold text-foreground">Clase</span>
                 <span className="block text-xs text-muted-foreground text-pretty">
-                  Un día concreto, o varios si la repites: una clase suelta, un taller o una clase extra. Tus clientes la reservan.
+                  Un día concreto, o varios si la repetís: una clase suelta, un taller o una clase extra. Tus clientes la reservan.
                 </span>
               </span>
             </button>
@@ -4531,7 +4531,7 @@ export default function Calendario() {
               className="flex-1 justify-center py-2.5 rounded-xl border border-border text-[13px] font-medium text-foreground hover:bg-muted transition-colors"
               onClick={() => setConfirmarEspera(null)}
             >
-              No, déjalo
+              No, dejalo
             </button>
             <button
               className="flex-1 justify-center py-2.5 rounded-xl bg-brand text-brand-foreground text-[13px] font-bold hover:opacity-90 transition-opacity"
@@ -4571,8 +4571,8 @@ export default function Calendario() {
                   {enCurso
                     ? 'No cierres esta ventana: cada clase avisa a sus clientes antes de borrarse.'
                     : alumnas === 0
-                      ? 'Ninguna tiene clientes apuntados.'
-                      : <><strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> apuntada{alumnas === 1 ? '' : 's'} se quedará{alumnas === 1 ? '' : 'n'} sin lugar{(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su bono se devuelve' : ''} y recibirá{alumnas === 1 ? '' : 'n'} un aviso por cada clase suya que se borre.</>}
+                      ? 'Ninguna tiene clientes anotados.'
+                      : <><strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> anotada{alumnas === 1 ? '' : 's'} se quedará{alumnas === 1 ? '' : 'n'} sin lugar{(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su bono se devuelve' : ''} y recibirá{alumnas === 1 ? '' : 'n'} un aviso por cada clase suya que se borre.</>}
                   {!enCurso && descartadas > 0 && (
                     <> {descartadas} de las marcadas no se {descartadas === 1 ? 'borra' : 'borran'}: ya {descartadas === 1 ? 'empezó' : 'empezaron'}.</>
                   )}
@@ -4616,8 +4616,8 @@ export default function Calendario() {
               <>
                 <p className="text-[13px] text-muted-foreground mt-2">
                   {alumnas === 0
-                    ? 'No hay ningún cliente apuntado en esas clases.'
-                    : <>Hay <strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> apuntada{alumnas === 1 ? '' : 's'} en total. Si avisas, {alumnas === 1 ? 'recibe' : 'reciben'} un correo por cada clase suya que cambie.</>}
+                    ? 'No hay ningún cliente anotado en esas clases.'
+                    : <>Hay <strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> anotada{alumnas === 1 ? '' : 's'} en total. Si avisás, {alumnas === 1 ? 'recibe' : 'reciben'} un correo por cada clase suya que cambie.</>}
                   {descartadas > 0 && (
                     <> {descartadas} de las marcadas no se {descartadas === 1 ? 'mueve' : 'mueven'}: ya {descartadas === 1 ? 'la da' : 'las da'} esa instructora, o la clase ya empezó.</>
                   )}
@@ -4656,12 +4656,12 @@ export default function Calendario() {
           <DialogHeader>
             <DialogTitle className="text-[15px] font-semibold text-foreground">
               ¿Aviso {avisoInstructora?.apuntadas === 0
-                ? 'a los clientes apuntados'
+                ? 'a los clientes anotados'
                 : avisoInstructora?.apuntadas === 1 ? 'al cliente' : `a los ${avisoInstructora?.apuntadas} clientes`}?
             </DialogTitle>
           </DialogHeader>
           <p className="text-[13px] text-muted-foreground mt-2">
-            Has cambiado quién da la clase{avisoInstructora?.instructora ? <> — ahora la da <strong className="text-foreground">{avisoInstructora.instructora}</strong></> : null}.
+            Cambiaste quién da la clase{avisoInstructora?.instructora ? <> — ahora la da <strong className="text-foreground">{avisoInstructora.instructora}</strong></> : null}.
             {' '}Puedo avisarlas por email y por la app. El horario y la sala no cambian.
           </p>
           <div className="flex gap-2 mt-4">
@@ -4771,7 +4771,7 @@ export default function Calendario() {
             value={dialogoIncidencia?.texto ?? ''}
             onChange={e => setDialogoIncidencia(prev => prev && { ...prev, texto: e.target.value })}
           />
-          <p className="text-[11px] text-muted-foreground mt-1">Una nota para tu equipo, solo en esta clase. Déjalo en blanco y guarda para borrarla.</p>
+          <p className="text-[11px] text-muted-foreground mt-1">Una nota para tu equipo, solo en esta clase. Dejalo en blanco y guardá para borrarla.</p>
           {/* ⚠️ El ejemplo de este campo era «reformer averiado», y aquí eso no
               hace nada: es una nota de texto. Quien de verdad baja el aforo de
               todas las clases de esa sala es «Averías de máquina»
@@ -4784,7 +4784,7 @@ export default function Calendario() {
             href="/configuracion?tab=estudio&abrir=salas"
             className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-medio hover:underline"
           >
-            ¿Se ha averiado una máquina? Márcalo en Salas y baja el aforo solo
+            ¿Se ha averiado una máquina? Marcalo en Salas y baja el aforo solo
             <ChevronRight size={12} />
           </Link>
           <div className="flex gap-2 mt-4">

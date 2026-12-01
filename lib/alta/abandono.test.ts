@@ -327,7 +327,7 @@ test('con Founding Studio gratis, el correo del paso del plan no habla de prueba
   const c = contenidoRecordatorio('formulario_plan', alta(), BASE, { foundingGratis: true });
   const todo = [c.asunto, c.preheader, c.titular, ...c.parrafos].join(' ');
   assert.doesNotMatch(todo, /prueba|días gratis/);
-  assert.match(todo, /Empiezas gratis/);
+  assert.match(todo, /Empezás gratis/);
   // Apagado, lo de siempre.
   assert.match(contenidoRecordatorio('formulario_plan', alta(), BASE).preheader, /días gratis/);
 });

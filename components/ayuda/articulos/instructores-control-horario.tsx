@@ -14,7 +14,7 @@ export default function Contenido() {
         asistencia de los clientes: es el control horario de la instructora.
       </AyudaAntesDeEmpezar>
 
-      <h2 style={{ ...h2, marginTop: 4 }}>Primero, dile a Centra cómo trabaja cada una</h2>
+      <h2 style={{ ...h2, marginTop: 4 }}>Primero, decile a Centra cómo trabaja cada una</h2>
       <p>
         En <strong>Equipo → Liquidaciones</strong>, en la tarjeta de cada instructora, elige su <strong>Relación</strong>:
       </p>
@@ -38,7 +38,7 @@ export default function Contenido() {
           queda anotada la hora. Pasar lista también cuenta.
         </li>
         <li>
-          Al acabar no tiene que hacer nada: la clase <strong>termina sola a su hora</strong>. Si acabó antes, pulsa
+          Al acabar no tiene que hacer nada: la clase <strong>termina sola a su hora</strong>. Si acabó antes, tocá
           «Terminé antes» y pone la hora.
         </li>
         <li>
@@ -47,7 +47,7 @@ export default function Contenido() {
         </li>
       </ul>
 
-      <h2 style={h2}>Lo que ves tú</h2>
+      <h2 style={h2}>Lo que ves vos</h2>
       <p>
         En <strong>Equipo → Tiempo trabajado</strong>, cada instructora tiene sus jornadas y sus clases del mes. Lo
         que pide tu atención sale marcado:
@@ -55,12 +55,12 @@ export default function Contenido() {
       <ul style={lista}>
         <li>
           <strong>Sin confirmar</strong> — terminó sin empezarla ni pasar lista. Se paga por su horario, pero su
-          liquidación no se puede confirmar hasta saber si la dio. Si sabes que sí, «Dar por dadas» las confirma de
+          liquidación no se puede confirmar hasta saber si la dio. Si sabés que sí, «Dar por dadas» las confirma de
           una vez.
         </li>
         <li>
-          <strong>Dijo no darla</strong> — no se le paga. Mira quién la dio y márcala como revisada; si en realidad
-          sí la dio, corrígela. Mientras no la revises, sale en tu bandeja de Resumen.
+          <strong>Dijo no darla</strong> — no se le paga. Mirá quién la dio y marcala como revisada; si en realidad
+          sí la dio, corregila. Mientras no la revises, sale en tu bandeja de Resumen.
         </li>
         <li>
           <strong>Fuera de jornada</strong> — una contratada dio la clase sin tener la jornada abierta. Corrige su
@@ -70,27 +70,27 @@ export default function Contenido() {
       </ul>
       <p>
         Toda corrección pide un motivo, y queda en el historial de la clase quién cambió qué. Con{' '}
-        <strong>CSV clases</strong> te llevas el mes clase a clase, con la hora real, para tu gestoría.
+        <strong>CSV clases</strong> te llevás el mes clase a clase, con la hora real, para tu gestoría.
       </p>
 
       <h2 style={h2}>Y en la liquidación</h2>
       <ul style={lista}>
         <li>
           Una clase que empezó tarde se paga <strong>por su horario entero</strong>, y el retraso solo se enseña. Si
-          prefieres pagar lo que duró de verdad, en Liquidaciones cambia «Cada clase dada se paga por» a «lo que
+          preferís pagar lo que duró de verdad, en Liquidaciones cambia «Cada clase dada se paga por» a «lo que
           duró». Lo cambia solo la propietaria.
         </li>
         <li>Las clases que dijo no dar no se pagan.</li>
         <li>
           A una contratada con{' '}
-          <Link href="/ayuda/instructores/horas-y-contrato" style={enlace}>horas de contrato</Link> apuntadas, lo que
+          <Link href="/ayuda/instructores/horas-y-contrato" style={enlace}>horas de contrato</Link> anotadas, lo que
           fiche por encima se le enseña como horas de más, sin pagarse aparte.
         </li>
       </ul>
 
       <AyudaResultado>
         Las clases de antes del 22 de septiembre de 2026 no se preguntan: se pagan como siempre, por su horario.
-        Cambiar un criterio no toca las liquidaciones ya confirmadas o pagadas; las que sigan en borrador, pulsa
+        Cambiar un criterio no toca las liquidaciones ya confirmadas o pagadas; las que sigan en borrador, toca
         «Recalcular».
       </AyudaResultado>
     </>

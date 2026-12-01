@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       p_por_nombre: sesion.nombre,
     });
     if (error) {
-      return errorInterno('[pos/apuntar-cobro] la RPC falló', error, 'No se ha podido apuntar el cobro en la caja.');
+      return errorInterno('[pos/apuntar-cobro] la RPC falló', error, 'No se ha podido anotar el cobro en la caja.');
     }
 
     const fila = Array.isArray(data) ? data[0] : data;
@@ -64,6 +64,6 @@ export async function POST(req: NextRequest) {
       motivo: fila?.r_motivo ?? null,
     });
   } catch (e) {
-    return errorInterno('[pos/apuntar-cobro] excepción', e, 'No se ha podido apuntar el cobro en la caja.');
+    return errorInterno('[pos/apuntar-cobro] excepción', e, 'No se ha podido anotar el cobro en la caja.');
   }
 }

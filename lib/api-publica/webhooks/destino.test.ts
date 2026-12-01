@@ -61,7 +61,7 @@ test('al conectar: con direcciones públicas devuelve la comprobada, en las dos 
   assert.equal((todas.resultado as LookupAddress[]).length, 2);
 });
 
-test('al guardar: avisa de un dominio que no resuelve o que apunta dentro', async () => {
+test('al guardar: avisá de un dominio que no resuelve o que apunta dentro', async () => {
   const url = new URL('https://destino.example.com/h');
   assert.deepEqual(await comprobarResolucionPublica(url, resolutor(['93.184.216.34'])), { ok: true });
   assert.equal((await comprobarResolucionPublica(url, resolutor(['192.168.0.10']))).ok, false);

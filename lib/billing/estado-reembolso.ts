@@ -105,7 +105,7 @@ export function estadoReembolso(
     return {
       fase: 'FALLIDA',
       etiqueta: 'Devolución fallida',
-      detalle: 'La devolución falló: el cliente NO ha recibido el dinero. Puedes volver a intentarla desde aquí.',
+      detalle: 'La devolución falló: el cliente NO ha recibido el dinero. Podés volver a intentarla desde acá.',
     };
   }
 
@@ -121,7 +121,7 @@ export function estadoReembolso(
       fase: 'ATASCADA',
       etiqueta: 'Sin confirmar',
       detalle: `La devolución se envió hace ${textoEspera(minutos)} y Stripe todavía no la ha confirmado. `
-        + 'El dinero puede haber salido igualmente: compruébalo en Stripe antes de volver a intentarlo.',
+        + 'El dinero puede haber salido igualmente: comprobalo en Stripe antes de volver a intentarlo.',
     };
   }
 

@@ -31,13 +31,13 @@ const MOMENTOS: readonly Momento[] = [
     texto: 'A las siete de la mañana, desde la app de tu estudio. Sin escribirte.',
     src: `/landing/fotos-aportadas/${FOTOS_APORTADAS.app.base}-864.webp`,
     srcAvif: `/landing/fotos-aportadas/${FOTOS_APORTADAS.app.base}-864.avif`,
-    alt: 'Alumna sonriendo con el móvil en la mano y una esterilla de yoga',
+    alt: 'Alumna sonriendo con el celular en la mano y una esterilla de yoga',
     ancho: 864,
     alto: 1080,
     posicion: '50% 22%',
   },
   {
-    verbo: 'Repite.',
+    verbo: 'Repetí.',
     texto: 'Su clase fija de los martes se reserva sola cada semana.',
     // La aportada y no FOTOS.selfie: esa ya va en la tarjeta «Voy a abrir mi estudio».
     src: `/landing/fotos-aportadas/${FOTOS_APORTADAS.reservas.base}.webp`,
@@ -48,7 +48,7 @@ const MOMENTOS: readonly Momento[] = [
     posicion: '50% 35%',
   },
   {
-    verbo: 'Cobra.',
+    verbo: 'Cobrá.',
     texto: 'Con el estudio cerrado, las cuotas se cobran solas. Si una falla, se reintenta.',
     src: rutaFoto(FOTOS.anoche, 'movil', 828, 'webp'),
     srcAvif: rutaFoto(FOTOS.anoche, 'movil', 828, 'avif'),

@@ -55,7 +55,7 @@ export function OposicionPerfilado({ slug }: { slug: string }) {
           <span>
             <span style={{ display: 'block', fontSize: 'var(--t-small)', fontWeight: 700 }}>{label}</span>
             <span className="t-meta" style={{ display: 'block', marginTop: 1 }}>
-              Tu estudio no verá sugerencias automáticas basadas en tu actividad, como que llevas tiempo sin venir. No
+              Tu estudio no verá sugerencias automáticas basadas en tu actividad, como que llevás tiempo sin venir. No
               afecta a tus reservas ni a tus avisos.
             </span>
           </span>

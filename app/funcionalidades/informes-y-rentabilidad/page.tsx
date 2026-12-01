@@ -26,7 +26,7 @@ const FAQ = [
   },
   {
     q: '¿El margen incluye el alquiler del local?',
-    a: 'No. Hoy no existe un coste de sala en el sistema, así que el cálculo se queda en el coste de instructora y se etiqueta como tal — nunca como «margen total». Preferimos una cifra que sabes interpretar a una completa que sea mentira a medias.',
+    a: 'No. Hoy no existe un coste de sala en el sistema, así que el cálculo se queda en el coste de instructora y se etiqueta como tal — nunca como «margen total». Preferimos una cifra que sabés interpretar a una completa que sea mentira a medias.',
   },
   {
     q: '¿Qué pasa si no he puesto la tarifa de una instructora?',
@@ -40,7 +40,7 @@ const FAQ = [
     q: ES ? '¿Puedo sacar los datos para mi gestoría?' : '¿Puedo sacar los datos para mi contador?',
     a: ES
       ? 'Sí. La exportación en CSV trae todos los cobros del periodo, no una muestra, y el informe se puede guardar en PDF desde el propio navegador. Para el resumen anual de ingresos e IVA hay una función aparte, el cierre de año.'
-      : 'Sí. La exportación en CSV trae todos los cobros del periodo, no una muestra, y el informe se puede guardar en PDF desde el propio navegador. Para llevarle los cobros a tu contador, en Cobros tienes «Para tu contador».',
+      : 'Sí. La exportación en CSV trae todos los cobros del periodo, no una muestra, y el informe se puede guardar en PDF desde el propio navegador. Para llevarle los cobros a tu contador, en Cobros tenés «Para tu contador».',
   },
   {
     q: '¿Cada cuánto se recalcula?',
@@ -54,13 +54,13 @@ export default function InformesPage() {
       path={PATH}
       busqueda="Informes de ocupación y rentabilidad por clase"
       h1={<>¿Qué clases te dan dinero?</>}
-      intro={<>Piensas en meses porque tu software te da informes mensuales. Pero tu negocio ocurre por clases — y hay franjas que llevan un año costándote dinero sin que nadie lo haya mirado.</>}
+      intro={<>Pensás en meses porque tu software te da informes mensuales. Pero tu negocio ocurre por clases — y hay franjas que llevan un año costándote dinero sin que nadie lo haya mirado.</>}
       chips={['Margen por clase concreta', 'Ocupación por tipo', 'Retención por cohorte']}
       pieza={{ descripcion: 'Ejemplo de los informes de Centra: lo que deja cada clase y la ocupación por tipo.', contenido: <PanelInformes completo /> }}
     >
       <Seccion id="problema" titulo="El mes cuadra. La clase de las 10:00 no">
         <Entradilla>
-          Un informe mensual te dice que has facturado bien. Lo que no te dice es que el mat de los martes a las 10:00 lleva
+          Un informe mensual te dice que facturaste bien. Lo que no te dice es que el mat de los martes a las 10:00 lleva
           catorce semanas con tres personas, y que cada una de esas sesiones te cuesta dinero.
         </Entradilla>
         <p>
@@ -76,7 +76,7 @@ export default function InformesPage() {
 
       <Seccion id="margen" titulo="Cómo se calcula el margen de una clase">
         <p>
-          Aquí está el detalle que hace que la cifra sirva. El ingreso de una clase <strong>no</strong> es el precio de la
+          Acá está el detalle que hace que la cifra sirva. El ingreso de una clase <strong>no</strong> es el precio de la
           clase por el número de asistentes: cada persona aporta lo que de verdad está pagando por estar ahí, según su
           plan.
         </p>
@@ -162,18 +162,18 @@ export default function InformesPage() {
         </p>
         {ES ? (
           <p>
-            Si lo que necesitas es el resumen anual de ingresos e IVA para la gestoría, eso vive en el cierre de año, dentro
+            Si lo que necesitás es el resumen anual de ingresos e IVA para la gestoría, eso vive en el cierre de año, dentro
             de <Link href="/funcionalidades/facturacion">facturación</Link>.
           </p>
         ) : (
-          <p>Si lo que necesitas es llevarle los cobros a tu contador, en Cobros tienes «Para tu contador».</p>
+          <p>Si lo que necesitás es llevarle los cobros a tu contador, en Cobros tenés «Para tu contador».</p>
         )}
       </Seccion>
 
       <Seccion id="faq" titulo="Preguntas frecuentes">
         <FeatureFaq items={FAQ} />
         <p style={{ marginTop: 26 }}>
-          Si lo que buscas es qué hacer con una franja que va floja, la guía{' '}
+          Si lo que buscás es qué hacer con una franja que va floja, la guía{' '}
           <Link href="/recursos/ocupacion-clases-valle">cómo subir la ocupación de tus clases valle</Link> entra en las
           tácticas concretas.
         </p>
@@ -181,7 +181,7 @@ export default function InformesPage() {
 
       <CierreCta
         titulo="Deja de decidir a ojo"
-        body="Pon las tarifas de tu equipo y mira el margen de cada clase, por tipo y por franja."
+        body="Poné las tarifas de tu equipo y mirá el margen de cada clase, por tipo y por franja."
       />
     </FeatureShell>
   );

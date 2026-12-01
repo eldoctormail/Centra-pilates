@@ -125,8 +125,8 @@ export function PasoComo({ w, c, metodo, plataforma, cambiar, colorEstudio, esti
       <div className="space-y-5">
         <p className="text-[12.5px] leading-relaxed text-muted-foreground">
           {porId && !soloBoton
-            ? <>Lo que cambies aquí es solo de este widget y, desde ese momento, deja de seguir el estilo de tus widgets. Llega a tu web al pulsar «{boton}», sin volver a pegar nada{metodo === 'popup' ? ' (salvo el color del botón que abre la ventana: ese va en el código)' : ''}. Pensado para quien te hace la web.</>
-            : 'Lo que cambies aquí va dentro de su código y, desde ese momento, este widget deja de seguir el estilo de tus widgets. Si lo tocas después de pegarlo, tendrás que copiar el código otra vez. Pensado para quien te hace la web.'}
+            ? <>Lo que cambies acá es solo de este widget y, desde ese momento, deja de seguir el estilo de tus widgets. Llega a tu web al tocar «{boton}», sin volver a pegar nada{metodo === 'popup' ? ' (salvo el color del botón que abre la ventana: ese va en el código)' : ''}. Pensado para quien te hace la web.</>
+            : 'Lo que cambies acá va dentro de su código y, desde ese momento, este widget deja de seguir el estilo de tus widgets. Si lo tocás después de pegarlo, tendrás que copiar el código otra vez. Pensado para quien te hace la web.'}
         </p>
         <AjusteInterruptor
           etiqueta={`Usar un diseño propio en «${w.respuesta}»`}
@@ -141,11 +141,11 @@ export function PasoComo({ w, c, metodo, plataforma, cambiar, colorEstudio, esti
   return (
     <div className="space-y-4">
       <Tarjeta
-        titulo="¿Cómo quieres que se vea?"
+        titulo="¿Cómo querés que se vea?"
         etiqueta="aplicar"
         subtitulo={v2
-          ? `Es el mismo estilo para todos tus widgets. Lo ves aquí al momento; en tu web cambia cuando pulses «${boton}», sin volver a pegar nada.`
-          : `Es el mismo estilo para todos tus widgets. Cuando lo cambies, pulsa «${boton}»: no hace falta volver a pegar nada.`}
+          ? `Es el mismo estilo para todos tus widgets. Lo ves acá al momento; en tu web cambia cuando pulses «${boton}», sin volver a pegar nada.`
+          : `Es el mismo estilo para todos tus widgets. Cuando lo cambies, tocá «${boton}»: no hace falta volver a pegar nada.`}
       >
         {noLeLlega && (
           <div role="note" aria-label="Este widget no cambia con el estilo" className="space-y-2.5 rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-3">
@@ -156,7 +156,7 @@ export function PasoComo({ w, c, metodo, plataforma, cambiar, colorEstudio, esti
             {metodo === 'enlace' || soloBoton ? (
               <>
                 <p className="text-[12.5px] leading-relaxed text-foreground">
-                  Con {metodo === 'enlace' ? 'un enlace' : 'un botón que lleva a tu página'}, se abre tu página de reservas, que se ve <strong className="font-semibold">como tu app</strong>: por eso la vista previa no cambia al elegir aquí. Este estilo es para lo que pongas dentro de tu web o en una ventana encima. Para cambiar tu página, cambia el estilo de tu app.
+                  Con {metodo === 'enlace' ? 'un enlace' : 'un botón que lleva a tu página'}, se abre tu página de reservas, que se ve <strong className="font-semibold">como tu app</strong>: por eso la vista previa no cambia al elegir acá. Este estilo es para lo que pongas dentro de tu web o en una ventana encima. Para cambiar tu página, cambiá el estilo de tu app.
                 </p>
                 {v2 && verApariencia && (
                   <Link href="/configuracion/apariencia" className={cn(TACTIL, 'gap-0.5 text-[12.5px] font-medium text-foreground underline underline-offset-2 hover:no-underline', FOCO)}>
@@ -168,14 +168,14 @@ export function PasoComo({ w, c, metodo, plataforma, cambiar, colorEstudio, esti
               <>
                 <p className="text-[12.5px] leading-relaxed text-foreground">
                   {v2
-                    ? <>Tiene <strong className="font-semibold">sus propios colores y letra</strong>, guardados en su código: se cambian en «Ponlo en tu web», en «Para quien te hace la web». Mientras los tenga, ni el estilo ni la letra de aquí le llegan: por eso la vista previa no cambia. Sí cambian el resto de tus widgets.</>
-                    : <>Tiene <strong className="font-semibold">su propio diseño</strong> (color, letra…) guardado en su código, en «Un diseño distinto solo para este widget». Mientras lo tenga, ni el estilo ni la letra de aquí le llegan: por eso la vista previa no cambia. Sí cambian el resto de tus widgets.</>}
+                    ? <>Tiene <strong className="font-semibold">sus propios colores y letra</strong>, guardados en su código: se cambian en «Ponelo en tu web», en «Para quien te hace la web». Mientras los tenga, ni el estilo ni la letra de acá le llegan: por eso la vista previa no cambia. Sí cambian el resto de tus widgets.</>
+                    : <>Tiene <strong className="font-semibold">su propio diseño</strong> (color, letra…) guardado en su código, en «Un diseño distinto solo para este widget». Mientras lo tenga, ni el estilo ni la letra de acá le llegan: por eso la vista previa no cambia. Sí cambian el resto de tus widgets.</>}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   <button type="button" onClick={() => cambiar({ identidad: 'estudio' })} className={btnSecondary}>
                     {v2 ? 'Que siga este estilo' : 'Que siga el estilo de tus widgets'}
                   </button>
-                  <span className="text-[12px] text-muted-foreground">{porId ? `Después, pulsa «${boton}».` : 'Cambia su código: tendrás que copiarlo otra vez.'}</span>
+                  <span className="text-[12px] text-muted-foreground">{porId ? `Después, tocá «${boton}».` : 'Cambia su código: tendrás que copiarlo otra vez.'}</span>
                 </div>
               </>
             )}
@@ -190,7 +190,7 @@ export function PasoComo({ w, c, metodo, plataforma, cambiar, colorEstudio, esti
 
         {botonPropio && (
           <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-            El botón lo pones con {botonDeSuWeb(plataforma)}: su color y su forma son los de tu web.
+            El botón lo ponés con {botonDeSuWeb(plataforma)}: su color y su forma son los de tu web.
           </p>
         )}
 
@@ -227,7 +227,7 @@ export function PasoComo({ w, c, metodo, plataforma, cambiar, colorEstudio, esti
       {!v2 && (metodo === 'iframe' || (metodo === 'popup' && pieDelWidget)) && (
         <Tarjeta titulo="Cómo encaja en tu página" etiqueta="codigo">
           {metodo === 'iframe' && (
-            <Ajuste etiqueta="Ancho" descripcion="En una columna queda a lo ancho de un móvil; a todo el ancho ocupa el hueco de tu página.">
+            <Ajuste etiqueta="Ancho" descripcion="En una columna queda a lo ancho de un celular; a todo el ancho ocupa el hueco de tu página.">
               <Segmentado
                 etiqueta="Ancho del widget"
                 valor={c.ancho ?? anchoPorDefecto(w, c)}
@@ -245,8 +245,8 @@ export function PasoComo({ w, c, metodo, plataforma, cambiar, colorEstudio, esti
               // llega, y remitir allí sería mandarla a un interruptor que no hace nada.
               descripcion={porId
                 ? disenoEnCodigo
-                  ? `Solo para este widget, y llega a tu web al pulsar «${boton}»: con un diseño propio, el de «Ajustes finos» no le llega.`
-                  : `Solo para este widget, y llega a tu web al pulsar «${boton}». Para todos tus widgets a la vez, está en «Ajustes finos».`
+                  ? `Solo para este widget, y llega a tu web al tocar «${boton}»: con un diseño propio, el de «Ajustes finos» no le llega.`
+                  : `Solo para este widget, y llega a tu web al tocar «${boton}». Para todos tus widgets a la vez, está en «Ajustes finos».`
                 : disenoEnCodigo
                   ? 'Solo para este widget, y va en su código: con un diseño propio, el de «Ajustes finos» no le llega.'
                   : 'Solo para este widget, y va en su código. Para todos tus widgets a la vez, está en «Ajustes finos».'}
@@ -294,7 +294,7 @@ function AnchoV2({ w, c, cambiar }: { w: WidgetDisponible; c: ConfigConstructor;
     <div>
       <p className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-foreground">Ancho <VaEnElCodigo /></p>
       <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
-        En una columna queda a lo ancho de un móvil; a todo el ancho ocupa el hueco de tu página. Si lo cambias cuando ya esté en tu web, tendrás que pegarlo otra vez.
+        En una columna queda a lo ancho de un celular; a todo el ancho ocupa el hueco de tu página. Si lo cambiás cuando ya esté en tu web, tendrás que pegarlo otra vez.
       </p>
       <div className="mt-2">
         <Segmentado
@@ -339,8 +339,8 @@ export function ColoresPropios({ w, c, metodo, plataforma, cambiar, colorEstudio
         <h4 className="text-[13.5px] font-semibold text-foreground">Colores y letra propios solo en «{w.nombre}»</h4>
         <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
           {porId && !soloBoton
-            ? <>Lo que cambies aquí es solo de este widget y, desde ese momento, deja de seguir el estilo de tus widgets. Llega a tu web al pulsar «{boton}», sin volver a pegar nada{metodo === 'popup' ? ' (salvo el color del botón que abre la ventana: ese va en el código)' : ''}.</>
-            : 'Lo que cambies aquí va dentro de su código y, desde ese momento, este widget deja de seguir el estilo de tus widgets. Si lo tocas después de pegarlo, tendrás que copiar el código otra vez.'}
+            ? <>Lo que cambies acá es solo de este widget y, desde ese momento, deja de seguir el estilo de tus widgets. Llega a tu web al tocar «{boton}», sin volver a pegar nada{metodo === 'popup' ? ' (salvo el color del botón que abre la ventana: ese va en el código)' : ''}.</>
+            : 'Lo que cambies acá va dentro de su código y, desde ese momento, este widget deja de seguir el estilo de tus widgets. Si lo tocás después de pegarlo, tendrás que copiar el código otra vez.'}
         </p>
       </div>
       <AjusteInterruptor
@@ -354,8 +354,8 @@ export function ColoresPropios({ w, c, metodo, plataforma, cambiar, colorEstudio
           etiqueta="Dirección y aviso legal al pie"
           descripcion={porId
             ? disenoEnCodigo
-              ? `Solo para este widget, y llega a tu web al pulsar «${boton}»: con un diseño propio, el de «Más ajustes» no le llega.`
-              : `Solo para este widget, y llega a tu web al pulsar «${boton}». Para todos tus widgets a la vez, está en «Cómo se ve», en «Más ajustes».`
+              ? `Solo para este widget, y llega a tu web al tocar «${boton}»: con un diseño propio, el de «Más ajustes» no le llega.`
+              : `Solo para este widget, y llega a tu web al tocar «${boton}». Para todos tus widgets a la vez, está en «Cómo se ve», en «Más ajustes».`
             : disenoEnCodigo
               ? 'Solo para este widget, y va en su código: con un diseño propio, el de «Más ajustes» no le llega.'
               : 'Solo para este widget, y va en su código. Para todos tus widgets a la vez, está en «Cómo se ve», en «Más ajustes».'}
@@ -448,7 +448,7 @@ function DisenoPropio({ c, nativa, soloBoton, cambiar, colorEstudio }: {
             valor={c.fuente}
             onChange={v => cambiar({ fuente: v })}
             etiquetaPorDefecto={nativa ? 'La de siempre' : 'La de tu página de reservas'}
-            pistaPorDefecto={nativa ? 'La del móvil u ordenador de quien la mira: no descarga ninguna.' : undefined}
+            pistaPorDefecto={nativa ? 'La del celular o computadora de quien la mira: no descarga ninguna.' : undefined}
             sinMarco={nativa}
           />
           {/*
@@ -462,7 +462,7 @@ function DisenoPropio({ c, nativa, soloBoton, cambiar, colorEstudio }: {
             valor={c.fuenteDisplay}
             onChange={v => cambiar({ fuenteDisplay: v })}
             etiquetaPorDefecto={c.fuente ? 'Igual que la de arriba' : nativa ? 'La de siempre' : 'La de tu página de reservas'}
-            pistaPorDefecto={!c.fuente && nativa ? 'Una con remates del móvil u ordenador: no descarga ninguna.' : undefined}
+            pistaPorDefecto={!c.fuente && nativa ? 'Una con remates del celular o computadora: no descarga ninguna.' : undefined}
             sinMarco={nativa}
           />
         </>

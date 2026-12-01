@@ -50,7 +50,7 @@ export default function PaginaInvitacion() {
       if (!res.ok) { setError(cuerpo.error ?? 'No hemos podido abrir la invitación.'); return; }
       setInv(cuerpo as Invitacion);
     } catch {
-      setError('No hemos podido abrir la invitación. Inténtalo en unos segundos.');
+      setError('No hemos podido abrir la invitación. Intentalo en unos segundos.');
     }
   }, []);
 
@@ -113,7 +113,7 @@ export default function PaginaInvitacion() {
         <div className={caja}>
           <h1 className="text-[17px] font-bold text-foreground">Invitación no disponible</h1>
           <p className="text-[13.5px] text-muted-foreground">{error}</p>
-          <p className="text-[12.5px] text-muted-foreground">Pídele a tu estudio que te la envíe de nuevo.</p>
+          <p className="text-[12.5px] text-muted-foreground">Pedile a tu estudio que te la envíe de nuevo.</p>
         </div>
       </main>
     );
@@ -133,9 +133,9 @@ export default function PaginaInvitacion() {
     return (
       <main className="min-h-dvh grid place-items-center px-6">
         <div className={caja}>
-          <h1 className="text-[17px] font-bold text-foreground">Ya tienes cuenta</h1>
+          <h1 className="text-[17px] font-bold text-foreground">Ya tenés cuenta</h1>
           <p className="text-[13.5px] text-muted-foreground">
-            Tu cuenta de <strong className="text-foreground">{inv.estudio}</strong> ya está activa. Entra normalmente.
+            Tu cuenta de <strong className="text-foreground">{inv.estudio}</strong> ya está activa. Entrá normalmente.
           </p>
           <a href={app ?? '/login'} className="mt-1 px-4 py-2.5 rounded-xl bg-brand text-brand-foreground text-[13.5px] font-bold">
             {app ? `Abrir la app de ${inv.estudio}` : 'Iniciar sesión'}
@@ -156,8 +156,8 @@ export default function PaginaInvitacion() {
           <p className="text-[13.5px] text-muted-foreground">
             Tu agenda, tus clientes y tus horarios están en la app de {inv.estudio}.
             {inv.email
-              ? <> Entra con tu correo <strong className="text-foreground break-all">{inv.email}</strong> (o crea allí tu cuenta con él) y elige «Como instructora».</>
-              : ' Entra con tu correo, o crea allí tu cuenta, y elige «Como instructora».'}
+              ? <> Entrá con tu correo <strong className="text-foreground break-all">{inv.email}</strong> (o crea allí tu cuenta con él) y elige «Como instructora».</>
+              : ' Entrá con tu correo, o creá allí tu cuenta, y elegí «Como instructora».'}
           </p>
           <button
             type="button" onClick={() => irALaApp(app)} data-testid="invitacion-ir-a-la-app"
@@ -178,18 +178,18 @@ export default function PaginaInvitacion() {
           {inv.nombre}, te han dado de alta en {inv.estudio}
         </h1>
         <p className="text-[13.5px] text-muted-foreground">
-          Crea tu contraseña y tendrás acceso a tu horario, tus clases y los avisos del estudio.
+          Creá tu contraseña y tendrás acceso a tu horario, tus clases y los avisos del estudio.
         </p>
 
         {inv.email && (
           <div className="rounded-xl bg-accent px-3.5 py-2.5 text-left">
-            <p className="text-[11.5px] text-muted-foreground">Tu estudio te tiene apuntada como:</p>
+            <p className="text-[11.5px] text-muted-foreground">Tu estudio te tiene anotada como:</p>
             <p className="text-[13.5px] font-bold text-foreground break-all">{inv.email}</p>
             {/* Desde el 13-oct-2026 el enlace solo vale con el correo de la
                 ficha (lib/equipo/reclamar-reglas.ts). El correo llega tapado de
                 la ruta pública; a quien es suyo le basta para reconocerlo. */}
             <p className="text-[11.5px] text-muted-foreground mt-1">
-              Entra o crea tu cuenta con este correo. Si quieres usar otro, pídele a tu estudio que lo cambie en tu ficha y te reenvíe la invitación.
+              Entrá o creá tu cuenta con este correo. Si querés usar otro, pedile a tu estudio que lo cambie en tu ficha y te reenvíe la invitación.
             </p>
           </div>
         )}

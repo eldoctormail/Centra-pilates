@@ -57,7 +57,7 @@ test('todo .insert() sobre una tabla con `id text primary key` sin default pone 
   const tablas = tablasConIdTextSinDefault();
   // Control positivo: si el parser deja de encontrar tablas, el test pasaría
   // vacío y no protegería nada.
-  assert.ok(tablas.size > 5, `el parser de migraciones solo vio ${tablas.size} tablas: revísalo`);
+  assert.ok(tablas.size > 5, `el parser de migraciones solo vio ${tablas.size} tablas: revisalo`);
   assert.ok(tablas.has('socio_companeras'), 'socio_companeras debería estar: es el caso que originó este test');
 
   const fallos: string[] = [];

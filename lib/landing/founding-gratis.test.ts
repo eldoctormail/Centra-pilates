@@ -33,11 +33,11 @@ test('las cifras son las de la decisión', () => {
 
 test('si pasa de cualquiera de los dos límites, Founding Studio de pago a su precio de siempre (29 €)', SOLO_EUROS, () => {
   assert.equal(precioFoundingPago(), 29);
-  assert.equal(siPasas(), 'si pasas de ahí, 29 €/mes');
+  assert.equal(siPasas(), 'si pasás de ahí, 29 €/mes');
 });
 
-test('la frase del fundador va literal, con la tilde de «Tú»', () => {
-  assert.equal(FRASE_FOUNDING, 'Tú eres la prioridad. Si tu estudio crece, crecemos contigo.');
+test('la frase del fundador va literal, con la tilde de «Vos»', () => {
+  assert.equal(FRASE_FOUNDING, 'Vos sos la prioridad. Si tu estudio crece, crecemos con vos.');
 });
 
 test('Founding Studio gratis incluye todo menos varias sedes, sin tope de alumnas', () => {
@@ -93,11 +93,11 @@ const PROHIBIDO: [RegExp, string][] = [
   [/con el plan que elijas|del plan que elijas/, 'ya no se elige plan para probar: se empieza en Founding Studio gratis'],
   // Founding Studio cuesta 29 € SOLO con más de 150 reservas: el precio va siempre
   // atado a lo gratis («Founding Studio gratis (…; si pasas de ahí, 29 €/mes)»).
-  [/Founding Studio(?:(?!reservas|pasas)[^.\n]){0,40}\b29\b|\b29\b[^.\n]{0,12}Founding/, 'Founding Studio es gratis; los 29 € van con «si pasas de ahí»'],
+  [/Founding Studio(?:(?!reservas|pasás)[^.\n]){0,40}\b29\b|\b29\b[^.\n]{0,12}Founding/, 'Founding Studio es gratis; los 29 € van con «si pasás de ahí»'],
   // Pasar de CUALQUIERA de los dos límites lleva a Founding Studio de pago, sin
   // tope (corrección del fundador, 15-oct-2026): nadie va obligado a Estudio.
   [/después,? (59|79) ?€|29 o (59|79)|más de 150 alumnas,? (el plan )?Estudio|o (59|79) €\/mes sin límite/, 'pasado lo gratis, Founding Studio de pago (29 €), sin tope: nadie va obligado a Estudio'],
-  [/con más reservas,? 29/, 'cualquiera de los dos límites lleva a los 29 €: «si pasas de ahí»'],
+  [/con más reservas,? 29/, 'cualquiera de los dos límites lleva a los 29 €: «si pasás de ahí»'],
   // «+ IVA» es de la competencia (Bonsai: «desde 29 €/mes + IVA»); Centra lo decía con IVA.
   [/[Dd]esde 29(\s|&nbsp;)*(€|euros)(?!\/mes \+ IVA)/, 'el precio de entrada de Centra es gratis'],
 ];

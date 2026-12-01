@@ -241,7 +241,7 @@ export function TabRetos({ showToast }: { showToast: MostrarToast }) {
           <DialogHeader>
             <DialogTitle>Eliminar reto</DialogTitle>
           </DialogHeader>
-          <p className="text-[13px] text-muted-foreground">¿Seguro que quieres eliminar este reto? El progreso de los clientes en él se perderá.</p>
+          <p className="text-[13px] text-muted-foreground">¿Seguro que querés eliminar este reto? El progreso de los clientes en él se perderá.</p>
           <div className="flex justify-end gap-2 pt-2">
             <button onClick={() => setBorrarId(null)} className={btnSecondary}>Cancelar</button>
             <button onClick={confirmarBorrar} className="px-4 py-2 rounded-xl bg-destructive text-white text-[13px] font-semibold hover:bg-red-700">Eliminar</button>

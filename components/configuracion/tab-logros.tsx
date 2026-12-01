@@ -16,17 +16,17 @@ import { MiniaturaInsignia, SelectorInsignia } from '@/components/configuracion/
 // insertan solos, el estudio decide si los quiere y puede editarlos después.
 const LOGROS_SUGERIDOS: Omit<AchievementDefinition, 'id' | 'studioId' | 'creadoEn'>[] = [
   { metric: 'RESERVAS_TOTALES', nombre: 'Primera reserva', descripcion: 'Tu primera clase reservada.', umbral: 1, icono: 'calendario', creditosRecompensa: 20, activo: true },
-  { metric: 'CLASES_ASISTIDAS', nombre: 'Primera clase', descripcion: 'Has asistido a tu primera clase.', umbral: 1, icono: 'hecho', creditosRecompensa: 15, activo: true },
-  { metric: 'CLASES_ASISTIDAS', nombre: '5 clases', descripcion: 'Has asistido a 5 clases.', umbral: 5, icono: 'estrella', creditosRecompensa: 25, activo: true },
-  { metric: 'CLASES_ASISTIDAS', nombre: '10 clases', descripcion: 'Has asistido a 10 clases.', umbral: 10, icono: 'medalla', creditosRecompensa: 40, activo: true },
-  { metric: 'CLASES_ASISTIDAS', nombre: '25 clases', descripcion: 'Has asistido a 25 clases.', umbral: 25, icono: 'premio', creditosRecompensa: 75, activo: true },
-  { metric: 'CLASES_ASISTIDAS', nombre: '50 clases', descripcion: 'Has asistido a 50 clases.', umbral: 50, icono: 'trofeo', creditosRecompensa: 150, activo: true },
-  { metric: 'CLASES_ASISTIDAS', nombre: '100 clases', descripcion: 'Has asistido a 100 clases.', umbral: 100, icono: 'corona', creditosRecompensa: 300, activo: true },
+  { metric: 'CLASES_ASISTIDAS', nombre: 'Primera clase', descripcion: 'Asististe a tu primera clase.', umbral: 1, icono: 'hecho', creditosRecompensa: 15, activo: true },
+  { metric: 'CLASES_ASISTIDAS', nombre: '5 clases', descripcion: 'Asististe a 5 clases.', umbral: 5, icono: 'estrella', creditosRecompensa: 25, activo: true },
+  { metric: 'CLASES_ASISTIDAS', nombre: '10 clases', descripcion: 'Asististe a 10 clases.', umbral: 10, icono: 'medalla', creditosRecompensa: 40, activo: true },
+  { metric: 'CLASES_ASISTIDAS', nombre: '25 clases', descripcion: 'Asististe a 25 clases.', umbral: 25, icono: 'premio', creditosRecompensa: 75, activo: true },
+  { metric: 'CLASES_ASISTIDAS', nombre: '50 clases', descripcion: 'Asististe a 50 clases.', umbral: 50, icono: 'trofeo', creditosRecompensa: 150, activo: true },
+  { metric: 'CLASES_ASISTIDAS', nombre: '100 clases', descripcion: 'Asististe a 100 clases.', umbral: 100, icono: 'corona', creditosRecompensa: 300, activo: true },
   { metric: 'SEMANAS_CONSECUTIVAS', nombre: 'Entrenar 4 semanas', descripcion: '4 semanas seguidas entrenando.', umbral: 4, icono: 'racha', creditosRecompensa: 60, activo: true },
   { metric: 'SEMANAS_CONSECUTIVAS', nombre: 'Entrenar 10 semanas', descripcion: '10 semanas seguidas entrenando.', umbral: 10, icono: 'destellos', creditosRecompensa: 150, activo: true },
-  { metric: 'RESERVAS_TOTALES', nombre: '100 reservas', descripcion: 'Has hecho 100 reservas en total.', umbral: 100, icono: 'medalla', creditosRecompensa: 200, activo: true },
+  { metric: 'RESERVAS_TOTALES', nombre: '100 reservas', descripcion: 'Hiciste 100 reservas en total.', umbral: 100, icono: 'medalla', creditosRecompensa: 200, activo: true },
   { metric: 'ASISTENCIA_MENSUAL_COMPLETA', nombre: '100% asistencia mensual', descripcion: 'Un mes completo sin ninguna falta.', umbral: 1, icono: 'hecho', creditosRecompensa: 50, activo: true },
-  { metric: 'ASISTENCIA_CUMPLEANOS', nombre: 'Feliz cumpleaños', descripcion: 'Has entrenado el día de tu cumpleaños.', umbral: 1, icono: 'cumpleanos', creditosRecompensa: 100, activo: true },
+  { metric: 'ASISTENCIA_CUMPLEANOS', nombre: 'Feliz cumpleaños', descripcion: 'Entrenaste el día de tu cumpleaños.', umbral: 1, icono: 'cumpleanos', creditosRecompensa: 100, activo: true },
 ];
 
 const emptyForm = (): Omit<AchievementDefinition, 'id' | 'studioId' | 'creadoEn'> => ({
@@ -66,9 +66,9 @@ export function TabLogros({ showToast }: { showToast: MostrarToast }) {
     const resultados = await Promise.all(nuevos.map(addAchievementDefinition));
     const fallos = resultados.filter(r => !r.ok).length;
     showToast(
-      nuevos.length === 0 ? 'Ya tienes todos los logros sugeridos'
-        : fallos > 0 ? `${nuevos.length - fallos} de ${nuevos.length} logros añadidos — reintenta los que faltan`
-          : `${nuevos.length} logros añadidos`,
+      nuevos.length === 0 ? 'Ya tenés todos los logros sugeridos'
+        : fallos > 0 ? `${nuevos.length - fallos} de ${nuevos.length} logros agregados — reintenta los que faltan`
+          : `${nuevos.length} logros agregados`,
     );
   }
 
@@ -91,7 +91,7 @@ export function TabLogros({ showToast }: { showToast: MostrarToast }) {
     >
     <div className="space-y-4">
       <p className="text-[12px] text-muted-foreground">
-        El umbral de cada logro lo defines tú (5 clases, 10 clases, lo que sea) — nunca está fijo en el código.
+        El umbral de cada logro lo definís vos (5 clases, 10 clases, lo que sea) — nunca está fijo en el código.
       </p>
 
       {achievementDefinitions.length === 0 ? (

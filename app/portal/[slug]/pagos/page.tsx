@@ -94,7 +94,7 @@ function Pagos() {
       );
     }
     // Sin entrada del servidor para una deuda: no ha podido comprobar quién la cobra. No se ofrece nada, y se dice.
-    const frase = p.cobro ? textoCobro(p.cobro, hoy) : 'No hemos podido comprobar cómo se paga. Vuelve a mirarlo en un momento.';
+    const frase = p.cobro ? textoCobro(p.cobro, hoy) : 'No hemos podido comprobar cómo se paga. Volvé a mirarlo en un momento.';
     return frase ? <p className="t-meta" data-testid="quien-cobra" style={{ margin: 0, fontWeight: 600 }}>{frase}</p> : null;
   };
 
@@ -109,7 +109,7 @@ function Pagos() {
           <OfflineState cuerpo="Los recibos se mostrarán cuando vuelva la conexión." />
         )}
         {estado === 'empty' && (
-          <EmptyState ilustracion="recibo" titulo="Aún no tienes recibos" cuerpo="Aquí aparecerán tus recibos." />
+          <EmptyState ilustracion="recibo" titulo="Aún no tenés recibos" cuerpo="Acá aparecerán tus recibos." />
         )}
 
         {/* La pregunta con la que se entra aquí: ¿debo algo? Y, si se puede, pagarlo aquí mismo. El importe en

@@ -34,12 +34,12 @@ export type ResultadoImporte = { ok: true; importe: number } | { ok: false; erro
 /** Un importe de la petición: número con como mucho dos decimales, entre el mínimo y el máximo. */
 export function validarNuevoImporte(valor: unknown): ResultadoImporte {
   const n = typeof valor === 'number' ? valor : typeof valor === 'string' ? Number(valor.replace(',', '.')) : NaN;
-  if (!Number.isFinite(n)) return { ok: false, error: 'Escribe un importe válido.' };
+  if (!Number.isFinite(n)) return { ok: false, error: 'Escribí un importe válido.' };
   const centimos = Math.round(n * 100);
-  if (Math.abs(n * 100 - centimos) > 1e-6) return { ok: false, error: 'Usa como mucho dos decimales.' };
+  if (Math.abs(n * 100 - centimos) > 1e-6) return { ok: false, error: 'Usá como mucho dos decimales.' };
   const importe = centimos / 100;
   if (importe < IMPORTE_MINIMO) return { ok: false, error: `El importe mínimo es ${conMoneda(IMPORTE_MINIMO.toFixed(2).replace('.', ','))}.` };
-  if (importe > IMPORTE_MAXIMO) return { ok: false, error: 'Ese importe es demasiado alto. Revisa que no sobre ningún cero.' };
+  if (importe > IMPORTE_MAXIMO) return { ok: false, error: 'Ese importe es demasiado alto. Revisá que no sobre ningún cero.' };
   return { ok: true, importe };
 }
 

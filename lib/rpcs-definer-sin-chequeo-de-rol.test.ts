@@ -177,7 +177,7 @@ test('SEMANA_COMPLETA: el SQL acepta la clave que produce el cliente (UTC y Euro
 // RLS de `suscripciones` ya exige puede_mover_dinero(); estas dos RPCs se la
 // saltaban por ser SECURITY DEFINER.
 for (const fn of ['congelar_suscripcion', 'descongelar_suscripcion']) {
-  test(`${fn}: comprueba puede_mover_dinero() (la RLS de suscripciones lo exige)`, () => {
+  test(`${fn}: comprobá puede_mover_dinero() (la RLS de suscripciones lo exige)`, () => {
     const cuerpo = cuerpoVigente(fn);
     assert.notEqual(cuerpo, null, `No se encontró ninguna definición de ${fn}`);
     assert.ok(

@@ -109,7 +109,7 @@ test('P-5: yaUsadoPorEstaSocia rechaza incluso SIN usosMax', () => {
     hoyISO: HOY, subtotal: 50, yaUsadoPorEstaSocia: true,
   });
   assert.equal(r.ok, false);
-  assert.match((r as { motivo: string }).motivo, /ya has usado/i);
+  assert.match((r as { motivo: string }).motivo, /ya usaste/i);
 });
 
 test('P-5: sin marcar yaUsadoPorEstaSocia, se comporta como siempre', () => {

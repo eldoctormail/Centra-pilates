@@ -26,7 +26,7 @@ export function PersonasBloqueadas({ studioId, data }: { studioId: string; data:
     setOcupada(null);
     if (!r.ok) { toast(r.error, { variant: 'error' }); return; }
     setQuitadas((q) => [...q, p.id]);
-    toast(`Has desbloqueado a ${p.nombre}.`);
+    toast(`Desbloqueaste a ${p.nombre}.`);
   };
 
   const personas = (data ?? []).filter((p) => !quitadas.includes(p.id));
@@ -35,10 +35,10 @@ export function PersonasBloqueadas({ studioId, data }: { studioId: string; data:
     <section data-testid="personas-bloqueadas">
       <p className="t-label" style={{ margin: '0 0 7px' }}>Personas bloqueadas</p>
       {data === null && (
-        <p className="t-meta" style={{ margin: 0 }}>No se han podido cargar. Vuelve a entrar en un momento.</p>
+        <p className="t-meta" style={{ margin: 0 }}>No se han podido cargar. Volvé a entrar en un momento.</p>
       )}
       {data && personas.length === 0 && (
-        <p className="t-meta" style={{ margin: 0 }}>No has bloqueado a nadie.</p>
+        <p className="t-meta" style={{ margin: 0 }}>No bloqueaste a nadie.</p>
       )}
       {personas.length > 0 && (
         <div className="card" style={{ overflow: 'hidden' }}>

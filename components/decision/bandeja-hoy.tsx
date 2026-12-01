@@ -59,7 +59,7 @@ export function BandejaHoy() {
       <div>
         <h3 className="font-heading text-[13px] font-semibold text-foreground">En el estudio hoy</h3>
         <p className="text-[12px] text-muted-foreground">
-          {items.length === 1 ? 'Una cosa' : `${items.length} cosas`} que conviene mirar. Nada urgente si no puedes ahora.
+          {items.length === 1 ? 'Una cosa' : `${items.length} cosas`} que conviene mirar. Nada urgente si no podés ahora.
         </p>
       </div>
       <ul className="flex flex-col divide-y divide-border">

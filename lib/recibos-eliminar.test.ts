@@ -89,13 +89,13 @@ test('solo se ofrece «Eliminar» a lo que aún no es dinero cobrado ni tiene fa
 
 test('el rechazo del servidor se traduce a una frase; lo desconocido no se filtra crudo', () => {
   const casos: Array<[string, string]> = [
-    ['ESTADO_NO_ELIMINABLE', 'regístralo como devuelto'],
+    ['ESTADO_NO_ELIMINABLE', 'registralo como devuelto'],
     ['PAGO_ASOCIADO', 'pago abierto'],
     ['TIENE_COBRO_PREVIO', 'ya tuvo un cobro'],
     ['TIENE_FACTURA', 'ya tiene factura'],
     ['ES_PENALIZACION', 'penalización'],
-    ['MOTIVO_INVALIDO', 'Elige un motivo'],
-    ['NO_AUTORIZADO', 'No tienes permiso'],
+    ['MOTIVO_INVALIDO', 'Elegí un motivo'],
+    ['NO_AUTORIZADO', 'No tenés permiso'],
     ['STUDIO_MISMATCH', 'otra sede'],
   ];
   for (const [codigo, trozo] of casos) {

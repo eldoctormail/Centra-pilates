@@ -249,7 +249,7 @@ export function prepararParaGuardar(
   items: unknown,
   o: { zonaLista: ZonaFestivos | null; zonaBusqueda: ZonaFestivos | null; hoy: string },
 ): { ok: true; filas: FilaParaGuardar[]; omitidos: number } | { ok: false; error: string } {
-  if (!Array.isArray(items) || items.length === 0) return { ok: false, error: 'No has elegido ningún feriado.' };
+  if (!Array.isArray(items) || items.length === 0) return { ok: false, error: 'No elegiste ningún feriado.' };
   if (items.length > MAX_POR_GUARDADO) return { ok: false, error: `Como mucho ${MAX_POR_GUARDADO} feriados de una vez.` };
   const { hasta, anios } = rangoDeBusqueda(o.hoy);
   const enLista = new Set(o.zonaLista ? festivosEntre(o.zonaLista, o.hoy, hasta).map((f) => f.fecha) : []);
@@ -272,18 +272,18 @@ export function prepararParaGuardar(
     const nombre = limpiarNombre(f.nombre);
     if (f.origen === 'oficial') {
       const oficial = oficiales.get(f.fecha);
-      if (!oficial) return { ok: false, error: 'Uno de los feriados oficiales no es de esa localidad. Vuelve a buscar.' };
+      if (!oficial) return { ok: false, error: 'Uno de los feriados oficiales no es de esa localidad. Volvé a buscar.' };
       filas.push({ fecha: f.fecha, nombre: oficial.nombre, ambito: oficial.ambito, origen: 'oficial', fuente_url: oficial.fuenteUrl });
     } else if (f.origen === 'ia') {
       const ambito = f.ambito === 'nacional' || f.ambito === 'autonomico' || f.ambito === 'local' ? f.ambito : null;
-      if (!nombre || !ambito) return { ok: false, error: 'Uno de los feriados propuestos no ha llegado bien. Vuelve a buscar.' };
+      if (!nombre || !ambito) return { ok: false, error: 'Uno de los feriados propuestos no ha llegado bien. Volvé a buscar.' };
       if (oficiales.has(f.fecha)) { omitidos++; continue; }
       if (conCalendario.has(Number(f.fecha.slice(0, 4))) && ambito !== 'local') {
-        return { ok: false, error: 'Uno de los feriados propuestos no es una fiesta local. Vuelve a buscar.' };
+        return { ok: false, error: 'Uno de los feriados propuestos no es una fiesta local. Volvé a buscar.' };
       }
       filas.push({ fecha: f.fecha, nombre, ambito, origen: 'ia', fuente_url: urlSegura(f.fuenteUrl) });
     } else if (f.origen === 'manual') {
-      if (!nombre) return { ok: false, error: `Ponle un nombre de hasta ${NOMBRE_MAX} letras.` };
+      if (!nombre) return { ok: false, error: `Ponele un nombre de hasta ${NOMBRE_MAX} letras.` };
       filas.push({ fecha: f.fecha, nombre, ambito: 'propio', origen: 'manual', fuente_url: null });
     } else {
       return { ok: false, error: 'Hay un feriado sin origen.' };

@@ -70,7 +70,7 @@ function estadoFotos(d: DatosMiApp): { texto: string; hecho: boolean } {
   const equipoOk = d.equipo.total === 0 || d.equipo.conFoto >= d.equipo.total;
   if (d.clases.total > 0) partes.push(clasesOk ? 'Todas tus clases con foto' : `${d.clases.conFoto} de ${plural(d.clases.total, 'clase', 'clases')} con foto`);
   if (d.equipo.total > 0) partes.push(equipoOk ? 'todo tu equipo con foto' : `${d.equipo.conFoto} de ${d.equipo.total} de tu equipo con foto`);
-  if (partes.length === 0) return { texto: 'Aún no tienes clases ni equipo', hecho: false };
+  if (partes.length === 0) return { texto: 'Aún no tenés clases ni equipo', hecho: false };
   const texto = partes.join(' · ');
   return { texto: texto.charAt(0).toUpperCase() + texto.slice(1), hecho: clasesOk && equipoOk };
 }
@@ -87,18 +87,18 @@ export function pasosMiApp(d: DatosMiApp): PasoMiApp[] {
   return [
     {
       id: 'logo', orden: 1, titulo: 'Tu logo y tu icono', peso: 'imprescindible',
-      porque: 'Es lo que la reconoce como TU app: tu nombre arriba en cada pantalla y el icono que se queda en su móvil.',
-      donde: 'Arriba en su app, el icono del móvil y la pestaña', cuando: 'Al momento, al subirlo',
+      porque: 'Es lo que la reconoce como TU app: tu nombre arriba en cada pantalla y el icono que se queda en su celular.',
+      donde: 'Arriba en su app, el icono del celular y la pestaña', cuando: 'Al momento, al subirlo',
       estado: logoTexto, tono: d.logo ? 'hecho' : 'falta', hecho: d.logo,
     },
     {
       id: 'estilo', orden: 2, titulo: 'Color y estilo', peso: 'imprescindible',
-      porque: 'Tu color, tu letra y el estilo de botones y tarjetas. Lo pruebas en un móvil antes de que lo vea nadie.',
-      donde: 'Toda la app', cuando: 'Solo cuando pulsas «Publicar»',
+      porque: 'Tu color, tu letra y el estilo de botones y tarjetas. Lo probás en un celular antes de que lo vea nadie.',
+      donde: 'Toda la app', cuando: 'Solo cuando tocás «Publicar»',
       estado: d.apariencia === null ? 'Leyendo lo publicado…'
-        : d.sinPublicar ? `Publicado: ${d.apariencia.resumen} · tienes cambios sin publicar`
+        : d.sinPublicar ? `Publicado: ${d.apariencia.resumen} · tenés cambios sin publicar`
         : d.apariencia.propia ? `Publicado: ${d.apariencia.resumen}`
-        : 'Con el color de serie: pon el tuyo',
+        : 'Con el color de serie: poné el tuyo',
       tono: d.apariencia === null ? 'nada' : d.sinPublicar || !d.apariencia.propia ? 'falta' : 'hecho',
       hecho: !!d.apariencia?.propia,
     },
@@ -120,7 +120,7 @@ export function pasosMiApp(d: DatosMiApp): PasoMiApp[] {
     },
     {
       id: 'inicio', orden: 5, titulo: 'Lo que enseña el inicio', peso: 'opcional',
-      porque: 'Un mensaje para todas (un cierre por feriado, un taller) y tarjetas con foto. Si no pones nada, el inicio enseña solo sus clases.',
+      porque: 'Un mensaje para todas (un cierre por feriado, un taller) y tarjetas con foto. Si no ponés nada, el inicio enseña solo sus clases.',
       donde: 'El inicio, bajo su próxima clase', cuando: 'Al momento, al marcar «Que la vean»',
       estado: d.tarjetasVisibles === null ? 'Leyendo…' : conContenido ? `Se ven ${contenido.join(' y ')}` : 'Nada (el inicio enseña solo sus clases)',
       tono: conContenido ? 'hecho' : 'nada', hecho: conContenido,
@@ -135,11 +135,11 @@ export function pasosMiApp(d: DatosMiApp): PasoMiApp[] {
     {
       id: 'compartir', orden: 7, titulo: 'Compártela con tus clientes', peso: 'final',
       porque: d.appEnTienda
-        ? 'Una app que no conocen no se usa: el enlace, el QR para recepción, cómo instalarla en el móvil y tu app en la App Store.'
-        : 'Una app que no conocen no se usa: el enlace, el QR para recepción y cómo instalarla en el móvil.',
-      donde: 'Su móvil, como una app más', cuando: 'Cuando se la mandas',
-      estado: !d.tieneDireccion ? 'Primero ponle dirección a tu página'
-        : d.appEnTienda ? 'Enlace y QR listos · tu app en la App Store: pídela y mira cómo va' : 'Enlace y QR listos',
+        ? 'Una app que no conocen no se usa: el enlace, el QR para recepción, cómo instalarla en el celular y tu app en la App Store.'
+        : 'Una app que no conocen no se usa: el enlace, el QR para recepción y cómo instalarla en el celular.',
+      donde: 'Su celular, como una app más', cuando: 'Cuando se la mandás',
+      estado: !d.tieneDireccion ? 'Primero ponele dirección a tu página'
+        : d.appEnTienda ? 'Enlace y QR listos · tu app en la App Store: pedila y mirá cómo va' : 'Enlace y QR listos',
       tono: d.tieneDireccion ? 'nada' : 'falta', hecho: false,
     },
   ];

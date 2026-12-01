@@ -39,6 +39,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     });
     return NextResponse.json({ resultado: r.resultado });
   } catch (e) {
-    return errorInterno('interno/denuncias:POST', e, 'No se ha podido guardar la decisión. Inténtalo otra vez.');
+    return errorInterno('interno/denuncias:POST', e, 'No se ha podido guardar la decisión. Intentalo otra vez.');
   }
 }

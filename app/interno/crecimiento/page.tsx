@@ -292,7 +292,7 @@ export default function CrecimientoInterno() {
         {d.leads.length === 0 ? (
           <p className="rounded-2xl border border-border bg-card px-4 py-3.5 text-[12.5px] text-muted-foreground">
             Todavía no hay ningún lead. Los del formulario de migración de la landing
-            entran aquí solos; el resto se apuntan con «Nuevo lead».
+            entran acá solos; el resto se apuntan con «Nuevo lead».
           </p>
         ) : (
           <div className="rounded-2xl border border-border bg-card">

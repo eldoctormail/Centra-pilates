@@ -56,7 +56,7 @@ test.describe('Student PWA · foto de perfil', () => {
     await expect(boton).toBeVisible({ timeout: 30_000 });
     await expect(boton).toContainText('AT');
     // Y se anuncia como lo que es: un control para añadir foto.
-    await expect(boton).toHaveAttribute('aria-label', /añadir/i);
+    await expect(boton).toHaveAttribute('aria-label', /agregar/i);
   });
 
   test('un formato que el bucket rechaza se corta ANTES de subir', async ({ page }) => {

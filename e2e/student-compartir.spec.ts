@@ -36,7 +36,7 @@ const compartidos = (page: Page) => page.evaluate(() => (window as unknown as { 
 test.describe('Student PWA · compartir', () => {
   test.describe.configure({ timeout: 120_000 });
 
-  test('«Invita a una amiga» abre la hoja del sistema con su enlace de alta', async ({ page }) => {
+  test('«Invitá a una amiga» abre la hoja del sistema con su enlace de alta', async ({ page }) => {
     await conHojaDelNavegador(page);
     await sembrarSociaCompleta(page);
     await page.goto(`${base}/perfil`, { waitUntil: 'domcontentloaded' });
@@ -82,21 +82,21 @@ test.describe('Student PWA · compartir', () => {
 
     await expect.poll(async () => (await compartidos(page)).length).toBeGreaterThan(0);
     const [d] = await compartidos(page);
-    expect(d.text).toMatch(/^¿Te vienes a Reformer (hoy|mañana|el .+) a las \d{2}:\d{2}\?$/);
+    expect(d.text).toMatch(/^¿Te venís a Reformer (hoy|mañana|el .+) a las \d{2}:\d{2}\?$/);
     const url = new URL(d.url ?? '');
     expect(url.pathname).toBe(`/reservar/${SLUG}`);
     expect(url.searchParams.get('sesion')).toBe(SESION_ID);
     expect(url.searchParams.get('invita')).toBe('socio-e2e-1');
   });
 
-  test('«Compartir esta clase» sin hoja: copia el enlace y lo dice solo si de verdad se copió', async ({ page }) => {
+  test('«Compartir esta clase» sin hoja: copiá el enlace y lo dice solo si de verdad se copió', async ({ page }) => {
     await sinHojaDelNavegador(page);
     await sembrarSociaCompleta(page);
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const boton = page.getByTestId('compartir-clase');
     await expect(boton).toHaveAccessibleName('Copiar el enlace de esta clase', { timeout: 45_000 });
     await boton.click();
-    await expect(page.getByText('Enlace copiado. Pégalo donde quieras.')).toBeVisible();
+    await expect(page.getByText('Enlace copiado. Pegalo donde quieras.')).toBeVisible();
     const copiado = await page.evaluate(() => navigator.clipboard.readText());
     expect(copiado).toContain(`/reservar/${SLUG}?sesion=${SESION_ID}&invita=socio-e2e-1`);
   });
@@ -115,17 +115,17 @@ test.describe('Student PWA · compartir', () => {
     await sembrarSociaCompleta(page);
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     await page.getByTestId('compartir-clase').click({ timeout: 45_000 });
-    await expect(page.getByText('No hemos podido copiarlo. Inténtalo de nuevo.')).toBeVisible();
+    await expect(page.getByText('No hemos podido copiarlo. Intentalo de nuevo.')).toBeVisible();
     await expect(page.getByText(/Enlace copiado/)).toHaveCount(0);
     expect(await page.evaluate(() => (window as unknown as { __intentosCopia: number }).__intentosCopia)).toBeGreaterThan(0);
   });
 
-  test('«Invita a una amiga a esta clase» sale con lo que gana, solo si el estudio premia invitar', async ({ page }) => {
+  test('«Invitá a una amiga a esta clase» sale con lo que gana, solo si el estudio premia invitar', async ({ page }) => {
     await conHojaDelNavegador(page);
     await sembrarSociaCompleta(page, { reglasCreditos: [{ trigger: 'REFERIDO_AMIGO', creditos: 100, topeMensual: 3 }] });
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const fila = page.getByTestId('invitar-a-clase');
-    await expect(fila).toContainText('Invita a una amiga a esta clase', { timeout: 45_000 });
+    await expect(fila).toContainText('Invitá a una amiga a esta clase', { timeout: 45_000 });
     await expect(fila).toContainText('ganas 100 créditos cuando venga a su primera clase · hasta 3 amigas al mes');
     await fila.click();
     await expect.poll(async () => (await compartidos(page)).length).toBeGreaterThan(0);

@@ -47,7 +47,7 @@ export function CalculadoraRentabilidad() {
   return (
     <section aria-labelledby={`${id}-t`} style={{ background: '#fff', border: '1px solid #E0E5D0', borderRadius: 20, padding: 'clamp(18px,3vw,26px)', margin: '26px 0' }}>
       <h3 id={`${id}-t`} style={{ margin: '0 0 4px', fontSize: 19, fontWeight: 800, letterSpacing: '-.02em' }}>Calculadora de rentabilidad</h3>
-      <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#5A5A52' }}>Los números de partida son un <strong>ejemplo</strong>: cámbialos por los de tu estudio.</p>
+      <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#5A5A52' }}>Los números de partida son un <strong>ejemplo</strong>: cambialos por los de tu estudio.</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 14 }}>
         {CAMPOS.map((c) => (
           <label key={c.clave} htmlFor={`${id}-${c.clave}`} style={{ display: 'block' }}>
@@ -71,11 +71,11 @@ export function CalculadoraRentabilidad() {
         {[
           { v: euros(r.ingresosMes), l: 'Ingresos al mes' },
           { v: euros(r.costesTotalesMes), l: 'Costes al mes (instructoras + fijos)' },
-          { v: euros(r.resultadoMes), l: positivo ? 'Te queda al mes, antes de impuestos' : 'Pierdes al mes' },
+          { v: euros(r.resultadoMes), l: positivo ? 'Te queda al mes, antes de impuestos' : 'Perdés al mes' },
           { v: r.ocupacionEquilibrioPct === null ? 'No se alcanza' : `${Math.ceil(r.ocupacionEquilibrioPct)} %`, l: ES ? 'Ocupación para no perder dinero' : 'Ocupación para no perder plata' },
         ].map((x) => (
           <div key={x.l} style={{ background: '#0F0F0F', color: '#fff', borderRadius: 14, padding: '14px 16px' }}>
-            <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-.02em', color: x.l === 'Pierdes al mes' ? '#F2A48F' : '#fff' }}>{x.v}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-.02em', color: x.l === 'Perdés al mes' ? '#F2A48F' : '#fff' }}>{x.v}</div>
             <div style={{ fontSize: 12.5, color: '#A6A69E' }}>{x.l}</div>
           </div>
         ))}

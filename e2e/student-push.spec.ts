@@ -230,7 +230,7 @@ test.describe('Student PWA · avisos push en este dispositivo', () => {
     });
   });
 
-  test.describe('iPhone en Safari, sin añadir a inicio', () => {
+  test.describe('iPhone en Safari, sin agregar a inicio', () => {
     test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1' });
 
     test('pide instalar la app en vez de decir que el navegador no admite avisos', async ({ page }) => {
@@ -242,7 +242,7 @@ test.describe('Student PWA · avisos push en este dispositivo', () => {
 
       await expect(tarjeta(page)).toHaveAttribute('data-estado', 'ios-sin-instalar', { timeout: 30_000 });
       await expect(interruptor(page)).toHaveCount(0);
-      await expect(tarjeta(page).getByText(/Añadir a pantalla de inicio/)).toBeVisible();
+      await expect(tarjeta(page).getByText(/Agregar a pantalla de inicio/)).toBeVisible();
     });
   });
 });

@@ -19,11 +19,11 @@ export default async function ValorarPage({ params }: { params: Promise<{ token:
   const { token } = await params;
   const claim = verificarTokenValoracion(token);
   if (!claim) {
-    return <Aviso icono={Lock} titulo="Enlace no válido o caducado" texto="Pídele a tu estudio que te lo reenvíe." />;
+    return <Aviso icono={Lock} titulo="Enlace no válido o caducado" texto="Pedile a tu estudio que te lo reenvíe." />;
   }
 
   const admin = getSupabaseAdmin();
-  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Inténtalo de nuevo en unos minutos." />;
+  if (!admin) return <Aviso icono={Hourglass} titulo="No disponible ahora mismo" texto="Intentalo de nuevo en unos minutos." />;
 
   const { data: ses } = await admin
     .from('sesiones').select('inicio, tipo_clase_id, instructor_id, cancelada')

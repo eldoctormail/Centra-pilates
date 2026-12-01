@@ -8,7 +8,7 @@ import { SLUG, STUDIO_ID, SOCIO_ID, fixtureSociaLista, sembrarSociaLista } from 
 // («Tus bonos anteriores están agotados o han caducado»). Ahora se le dice lo que pasa y con quién hablarlo.
 
 const base = `/portal/${SLUG}`;
-const CUOTA_EN_PAUSA = 'Tu cuota está en pausa. Habla con tu estudio para reanudarla.';
+const CUOTA_EN_PAUSA = 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.';
 
 const PLANES = [
   { id: 'plan-mes', studioId: STUDIO_ID, nombre: 'Mensual 2 días', tipo: 'MENSUAL', sesiones: null, precio: 69, activo: true },

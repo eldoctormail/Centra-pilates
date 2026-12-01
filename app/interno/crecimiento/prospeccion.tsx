@@ -269,7 +269,7 @@ export function Prospeccion() {
     }
     setGenerando(null);
     // Un fallo, aunque sea parcial, va a la caja roja de errores, no al aviso verde.
-    if (fallos > 0) setError(`${fallos} de ${pendientes.length} no se han podido generar. Vuelve a intentarlo con esos.`);
+    if (fallos > 0) setError(`${fallos} de ${pendientes.length} no se han podido generar. Volvé a intentarlo con esos.`);
     await cargar();
   }
 
@@ -307,7 +307,7 @@ export function Prospeccion() {
 
       {d.activa && !d.buzonConfigurado && (
         <p className="rounded-xl border border-warning/30 bg-warning/[0.06] px-3.5 py-2.5 text-[12.5px] font-semibold text-foreground">
-          El buzón de envío no está configurado. Puedes importar, generar y revisar, pero
+          El buzón de envío no está configurado. Podés importar, generar y revisar, pero
           «Enviar» no funcionará hasta que estén puestas <code>SPACEMAIL_USER</code> y{' '}
           <code>SPACEMAIL_PASSWORD</code>.
         </p>
@@ -405,9 +405,9 @@ export function Prospeccion() {
       {cola.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border px-4 py-10 text-center text-[13px] text-muted-foreground">
           {resumen.importados === 0
-            ? 'Todavía no has importado ningún estudio.'
+            ? 'Todavía no importaste ningún estudio.'
             : sinBorrador.length > 0
-              ? 'Ningún borrador generado todavía. Pulsa «Generar borradores».'
+              ? 'Ningún borrador generado todavía. Tocá «Generar borradores».'
               : 'No queda nada por revisar.'}
         </p>
       ) : (

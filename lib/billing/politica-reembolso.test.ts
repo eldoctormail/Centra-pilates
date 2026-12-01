@@ -133,7 +133,7 @@ test('sin datos de sesiones (un mensual, una cita) la regla no inventa consumo',
   assert.equal(evaluarReembolso(p, recibo(), AHORA).permitido, true);
 });
 
-test('si le añadieron sesiones después, no cuenta como consumo negativo', () => {
+test('si le agregaron sesiones después, no cuenta como consumo negativo', () => {
   // Otro bono encima, o un ajuste a mano: `restantesHoy` supera a las de la
   // entrega. Eso no es haber gastado -2 sesiones, es no haber gastado ninguna.
   assert.equal(sesionesConsumidas(recibo({ sesionesAlEntregar: 4, sesionesRestantesHoy: 6 })), 0);

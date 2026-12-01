@@ -22,10 +22,10 @@ const FAQ = [
   },
   {
     q: '¿Cuánto plazo conviene dar para aceptar?',
-    a: 'Depende de cuánto falte para la clase. Para una clase de mañana, unas horas funcionan; para una de dentro de una hora, el plazo tiene que ser corto o la plaza se pierde igual. Se configura por tipo de clase, así que no tienes que elegir un único número para todo.',
+    a: 'Depende de cuánto falte para la clase. Para una clase de mañana, unas horas funcionan; para una de dentro de una hora, el plazo tiene que ser corto o la plaza se pierde igual. Se configura por tipo de clase, así que no tenés que elegir un único número para todo.',
   },
   {
-    q: 'Si no acepta a tiempo, ¿vuelve al final de la cola?',
+    q: 'Si no acepta a tiempo, ¿volvé al final de la cola?',
     a: 'No: pierde el sitio y se ofrece a la siguiente. Es deliberado. Si volviera al final, una lista de cinco personas podría estar dando vueltas mientras la clase empieza con una plaza vacía.',
   },
   {
@@ -34,7 +34,7 @@ const FAQ = [
   },
   {
     q: '¿Cómo se entera la alumna de que tiene plaza?',
-    a: 'Por aviso en la app, notificación al móvil y email.',
+    a: 'Por aviso en la app, notificación al celular y email.',
   },
 ];
 
@@ -44,13 +44,13 @@ export default function ListaEsperaPage() {
       path={PATH}
       busqueda="Lista de espera automática para clases de Pilates"
       h1={<>El hueco que deja una cancelación no se pierde.</>}
-      intro={<>Cuando alguien cancela, la plaza se ofrece sola a la siguiente de la cola. Y si le das un plazo para aceptar, no acabas metiendo a nadie en una clase de la que no se ha enterado.</>}
+      intro={<>Cuando alguien cancela, la plaza se ofrece sola a la siguiente de la cola. Y si le das un plazo para aceptar, no acabás metiendo a nadie en una clase de la que no se ha enterado.</>}
       chips={['Promoción automática', 'Oferta con plazo', 'Sin consumir bono hasta confirmar']}
       visual={<EsperaSinPlazo />}
     >
       <Seccion id="problema" titulo="Una plaza vacía en una clase llena es dinero tirado">
         <Entradilla>
-          Es la peor combinación posible: tienes gente que quería entrar y una plaza que se quedó libre a las diez de la
+          Es la peor combinación posible: tenés gente que quería entrar y una plaza que se quedó libre a las diez de la
           noche. Nadie las juntó a tiempo.
         </Entradilla>
         <p>
@@ -68,7 +68,7 @@ export default function ListaEsperaPage() {
         <CicloDeLaOferta />
         <p>
           Hay una decisión importante en el paso 4a: <strong>el bono se descuenta al aceptar, no al ofrecer</strong>. Si se
-          descontara antes, una oferta que caduca dejaría a la alumna con una sesión menos y sin clase, y tú tendrías que
+          descontara antes, una oferta que caduca dejaría a la alumna con una sesión menos y sin clase, y vos tendrías que
           devolvérsela a mano.
         </p>
       </Seccion>
@@ -86,12 +86,12 @@ export default function ListaEsperaPage() {
             },
             {
               titulo: 'Oferta con plazo',
-              body: 'Se le pregunta antes de meterla. Tarda un poco más en cubrirse, pero quien entra sabe que entra. Mejor si tienes penalización por no presentarse o si tus clases son de aforo pequeño.',
+              body: 'Se le pregunta antes de meterla. Tarda un poco más en cubrirse, pero quien entra sabe que entra. Mejor si tenés penalización por no presentarse o si tus clases son de aforo pequeño.',
             },
           ]}
         />
         <p>
-          El plazo se configura por tipo de clase, heredando del estudio: puedes dar dos horas en el reformer y dejar el mat
+          El plazo se configura por tipo de clase, heredando del estudio: podés dar dos horas en el reformer y dejar el mat
           en promoción instantánea. Las reglas completas de reserva y cancelación están en{' '}
           <Link href="/funcionalidades/reservas-online">reservas online</Link>.
         </p>
@@ -132,7 +132,7 @@ export default function ListaEsperaPage() {
 
       <CierreCta
         titulo="Que ninguna plaza se quede sin cubrir"
-        body="Activa la lista de espera y decide, clase por clase, si prefieres velocidad o confirmación."
+        body="Activá la lista de espera y decidí, clase por clase, si preferís velocidad o confirmación."
       />
     </FeatureShell>
   );

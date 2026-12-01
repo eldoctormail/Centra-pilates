@@ -18,7 +18,7 @@ test('conReintentos: a la primera no espera', async () => {
   assert.deepEqual(esperas, []);
 });
 
-test('conReintentos: reintenta con espera creciente y acaba bien', async () => {
+test('conReintentos: reintentá con espera creciente y acaba bien', async () => {
   const { esperas, dormir } = relojFalso();
   let llamadas = 0;
   const r = await conReintentos(async () => {

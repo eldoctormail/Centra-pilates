@@ -26,18 +26,18 @@ export const TEXTOS_PLAZA_FIJA = {
   // ── Pedirla (la hoja del interruptor «Clase fija», en la ficha de la clase) ──
   /** Lo que es, en una frase, con SU día y SU hora. */
   ofrecer: (diaSemana: number, hora: string) =>
-    `¿Vienes ${losDias(diaSemana)} a las ${hora}? Con una clase fija se te reserva sola cada semana, sin que tengas que volver a reservarla.`,
+    `¿Venís ${losDias(diaSemana)} a las ${hora}? Con una clase fija se te reserva sola cada semana, sin que tengas que volver a reservarla.`,
   /** Lo que pasa después de pedirla. */
-  quePasa: 'Tu estudio tiene que confirmarla: su respuesta te llega aquí. Hasta entonces, sigue reservando como siempre.',
+  quePasa: 'Tu estudio tiene que confirmarla: su respuesta te llega acá. Hasta entonces, sigue reservando como siempre.',
   /** Estudio con aprobación automática: se dice lo que puede pasar de las DOS formas, no solo la buena. */
-  quePasaAutomatica: 'Si cumples las reglas de tu estudio, se te da al momento. Si no, tu estudio la confirma y su respuesta te llega aquí; hasta entonces, sigue reservando como siempre.',
+  quePasaAutomatica: 'Si cumplís las reglas de tu estudio, se te da al momento. Si no, tu estudio la confirma y su respuesta te llega acá; hasta entonces, sigue reservando como siempre.',
   /** Respaldo si el servidor dijo «dada» sin decir con qué texto (no debería pasar). */
   dada: 'Ya es tu clase fija ✓',
-  pedida: 'Ya la has pedido: tu estudio te contestará aquí. Hasta entonces, sigue reservando esta clase como siempre.',
+  pedida: 'Ya la pediste: tu estudio te contestará acá. Hasta entonces, sigue reservando esta clase como siempre.',
   botonAnular: 'Anular la petición',
 
   // ── Cuánto tiempo la quiere (la ficha de la clase fija): una duración cerrada, y la fecha exacta que resulta ──
-  cuantoTiempo: '¿Cuánto tiempo la quieres?',
+  cuantoTiempo: '¿Cuánto tiempo la querés?',
   hastaEl: (fecha: string) => `Hasta el ${fecha}`,
   /** La etiqueta corta del botón (cabe en la misma fila que las demás) y lo que se dice debajo al elegirla. */
   sinFecha: 'Sin fin',
@@ -49,11 +49,11 @@ export const TEXTOS_PLAZA_FIJA = {
     const dias = losDias(diaSemana);
     return `${dias.charAt(0).toUpperCase()}${dias.slice(1)} a las ${hora}, reservada cada semana`;
   },
-  autoPedida: 'Ya la has pedido: tu estudio te contestará',
+  autoPedida: 'Ya la pediste: tu estudio te contestará',
   autoTiene: 'Ya es tu clase fija ✓',
   autoActivar: 'Hacerla mi clase fija',
   /** Sin cuota que la cubra: no hay interruptor, solo esta frase. */
-  autoSoloConCuota: 'Con una cuota que incluya esta clase, puedes hacerla tu clase fija y no tener que reservarla cada semana.',
+  autoSoloConCuota: 'Con una cuota que incluya esta clase, podés hacerla tu clase fija y no tener que reservarla cada semana.',
 
   // ── Su tarjeta, cuando ya la tiene ──
   tarjetaUna: 'Tu clase fija',
@@ -64,20 +64,20 @@ export const TEXTOS_PLAZA_FIJA = {
   /** «Mis clases → Próximas» solo enseña las primeras; el resto sigue reservado. */
   masReservadas: (n: number) =>
     n === 1
-      ? 'Y 1 clase más de tu clase fija, ya reservada: irá apareciendo aquí según se acerque.'
-      : `Y ${n} clases más de tu clase fija, ya reservadas: irán apareciendo aquí según se acerquen.`,
+      ? 'Y 1 clase más de tu clase fija, ya reservada: irá apareciendo acá según se acerque.'
+      : `Y ${n} clases más de tu clase fija, ya reservadas: irán apareciendo acá según se acerquen.`,
   sinProximas: 'Tu próxima clase se reservará sola en cuanto la programe el estudio.',
   /** Baja, reactivarla o cambiarla: no se hace desde la app, se le escribe al estudio (la fila de Mis clases → Clase fija). */
   cambiarla: 'Cambiarla o dejarla',
   escribir: 'Escribir al estudio',
-  escribeAlEstudio: 'Escribe al estudio',
+  escribeAlEstudio: 'Escribí al estudio',
   /** El héroe de Mis clases → Clase fija: con qué se paga (una clase fija va SIEMPRE con cuota, `res-pf-`). */
   vaConTuCuota: 'va con tu cuota',
   // ── «No puedo asistir esta semana» ──
-  noPuedoTitulo: '¿No puedes asistir?',
+  noPuedoTitulo: '¿No podés asistir?',
   noPuedoSolo: (diaSemana: number) =>
-    `Solo cancelas esta clase. Tu clase fija de ${losDias(diaSemana)} sigue activa y la semana que viene vuelve a estar reservada.`,
-  noPuedoATiempo: 'Si cancelas a tiempo y tu cuota limita las clases por semana, se te guarda una clase para recuperar.',
+    `Solo cancelás esta clase. Tu clase fija de ${losDias(diaSemana)} sigue activa y la semana que viene vuelve a estar reservada.`,
+  noPuedoATiempo: 'Si cancelás a tiempo y tu cuota limita las clases por semana, se te guarda una clase para recuperar.',
   noPuedoTarde: (horas: number) => `Quedan menos de ${horas} h: es una cancelación tardía y no se te guardará una clase para recuperar.`,
   noPuedoConfirmar: 'Sí, no puedo asistir',
   noPuedoMantener: 'Mantener mi clase',
@@ -87,15 +87,15 @@ export const TEXTOS_PLAZA_FIJA = {
   dejarConfirmar: 'Sí, dejarla',
   dejarMantener: 'Mantenerla',
   dejarCancela: (horas: number) =>
-    `Se cancelan las clases que tienes reservadas con ella, sin penalización y sin clase para recuperar, salvo las que quedan a menos de ${horas} h: esas las mantienes.`,
-  dejarVarios: 'Es una clase fija de varios días: los dejas todos.',
+    `Se cancelan las clases que tenés reservadas con ella, sin penalización y sin clase para recuperar, salvo las que quedan a menos de ${horas} h: esas las mantenés.`,
+  dejarVarios: 'Es una clase fija de varios días: los dejás todos.',
   /** Solo si de verdad se puede: el estudio deja pedirla desde la app y ella tiene cuota (si no, en la ficha no hay interruptor). */
-  dejarVuelve: 'Si cambias de idea, podrás volver a pedirla desde la ficha de la clase (según el sitio que haya).',
+  dejarVuelve: 'Si cambiás de idea, podrás volver a pedirla desde la ficha de la clase (según el sitio que haya).',
   /** Lo que ha pasado de verdad, con las cifras del servidor. */
   dejada: (r: { plazas: number; canceladas: number; mantenidas: number; sinDejar: number }) => {
-    const partes = [r.plazas > 1 ? 'Has dejado tus clases fijas' : 'Has dejado tu clase fija'];
+    const partes = [r.plazas > 1 ? 'Dejaste tus clases fijas' : 'Dejaste tu clase fija'];
     if (r.canceladas > 0) partes.push(r.canceladas === 1 ? 'se ha cancelado 1 clase reservada' : `se han cancelado ${r.canceladas} clases reservadas`);
-    if (r.mantenidas > 0) partes.push(r.mantenidas === 1 ? 'mantienes 1 clase, que ya está dentro del plazo de cancelación' : `mantienes ${r.mantenidas} clases, que ya están dentro del plazo de cancelación`);
+    if (r.mantenidas > 0) partes.push(r.mantenidas === 1 ? 'mantenés 1 clase, que ya está dentro del plazo de cancelación' : `mantenés ${r.mantenidas} clases, que ya están dentro del plazo de cancelación`);
     if (r.sinDejar > 0) partes.push('alguna no se ha podido dejar: habla con tu estudio');
     return `${partes.join(' · ')}.`;
   },
@@ -111,8 +111,8 @@ export const TEXTOS_PLAZA_FIJA = {
   marcaPausa: 'En pausa',
   marcaSinReservar: 'Sin reservar',
   /** Un día de su horario con clase y sin reserva: no se promete nada, se dice a quién preguntar. */
-  sinReservarAyuda: 'Si un día sale sin reservar, pregúntale a tu estudio: puede que la clase esté llena o que tu cuota no la cubra.',
-  cambiosTitulo: '¿Un día no puedes venir?',
-  cambiosCuerpo: 'Toca ese día en «Próximas semanas». Solo se cancela ese día: tu clase fija sigue igual.',
+  sinReservarAyuda: 'Si un día sale sin reservar, preguntale a tu estudio: puede que la clase esté llena o que tu cuota no la cubra.',
+  cambiosTitulo: '¿Un día no podés venir?',
+  cambiosCuerpo: 'Tocá ese día en «Próximas semanas». Solo se cancela ese día: tu clase fija sigue igual.',
   cambiosListaEspera: 'Tu sitio no se queda vacío: pasa a quien esté en la lista de espera.',
 } as const;

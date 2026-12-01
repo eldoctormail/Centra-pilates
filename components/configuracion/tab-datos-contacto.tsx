@@ -77,7 +77,7 @@ export function FormNombreYDireccion({ showToast, onGuardado }: PropsFormularioC
       <BarraGuardar
         seccion="estudio"
         cambios={hayCambios ? ['Nombre y dirección'] : []}
-        bloqueo={form.nombre.trim() ? null : 'Ponle un nombre a tu estudio.'}
+        bloqueo={form.nombre.trim() ? null : 'Ponele un nombre a tu estudio.'}
         onGuardar={alGuardar}
         onDescartar={descartar}
       />

@@ -13,19 +13,19 @@ test('todo bien: en verde, y dice si había a quién avisar', () => {
 test('un cliente sin avisar vendrá a una clase que no existe: en rojo, lo que hay que hacer primero', () => {
   const r = avisoTrasCancelar({ ...CLASE, avisadas: 2, sinAvisar: 1 });
   assert.equal(r.error, true);
-  assert.equal(r.texto, 'A 1 cliente no le ha llegado el aviso: escríbele o llámala. La clase sí está cancelada.');
-  assert.match(avisoTrasCancelar({ ...CLASE, avisadas: 0, sinAvisar: 2 }).texto, /^A 2 clientes no les ha llegado el aviso: escríbeles o llámalas\./);
+  assert.equal(r.texto, 'A 1 cliente no le ha llegado el aviso: escribile o llamala. La clase sí está cancelada.');
+  assert.match(avisoTrasCancelar({ ...CLASE, avisadas: 0, sinAvisar: 2 }).texto, /^A 2 clientes no les ha llegado el aviso: escribiles o llamalas\./);
 });
 
 test('una sesión que no volvió al bono: en rojo, el problema antes que la confirmación', () => {
-  const r = avisoTrasCancelar({ ...CLASE, avisadas: 3, sinAvisar: 0, avisoBono: 'No hemos podido devolver la sesión al bono de un cliente. Revísalo a mano.' });
+  const r = avisoTrasCancelar({ ...CLASE, avisadas: 3, sinAvisar: 0, avisoBono: 'No hemos podido devolver la sesión al bono de un cliente. Revisalo a mano.' });
   assert.equal(r.error, true);
-  assert.equal(r.texto, 'No hemos podido devolver la sesión al bono de un cliente. Revísalo a mano. La clase sí está cancelada.');
+  assert.equal(r.texto, 'No hemos podido devolver la sesión al bono de un cliente. Revisalo a mano. La clase sí está cancelada.');
 });
 
 test('sin cancelar sus reservas: en rojo y dice qué hacer', () => {
   assert.deepEqual(avisoTrasCancelar({ ...CLASE, reservasCanceladas: false, avisadas: 0, sinAvisar: 0 }),
-    { texto: 'Clase cancelada, pero no hemos podido cancelar sus reservas: recarga la página.', error: true });
+    { texto: 'Clase cancelada, pero no hemos podido cancelar sus reservas: recargá la página.', error: true });
 });
 
 test('el aviso de la app que no salió también cuenta', () => {

@@ -42,7 +42,7 @@ test.describe('el asistente rápido', () => {
     const traer = page.getByTestId('traer-alumnas');
     await expect(traer).toBeVisible();
     await expect(traer.getByRole('button', { name: 'Subir mi archivo' })).toBeVisible();
-    await expect(traer.getByRole('button', { name: 'Añadir un cliente ahora' })).toBeVisible();
+    await expect(traer.getByRole('button', { name: 'Agregar un cliente ahora' })).toBeVisible();
     // El enlace de su app, para copiar, y el QR.
     await expect(page.getByTestId('url-app')).toContainText('/portal/studio-carmen');
     await expect(page.getByRole('button', { name: 'Copiar enlace' })).toBeVisible();
@@ -94,10 +94,10 @@ test.describe('el asistente rápido', () => {
   test('viniendo de otro programa, la pantalla final dice de cuál', async ({ page }) => {
     await montarAlta(page);
     await saltarLogo(page);
-    await page.getByLabel('¿Con qué lo llevas ahora?').selectOption('Bsport');
+    await page.getByLabel('¿Con qué lo llevás ahora?').selectOption('Bsport');
     await expect(page.getByTestId('aviso-migracion')).toContainText('Bsport');
     await page.getByRole('button', { name: 'Saltar y ver mi estudio' }).click();
-    await expect(page.getByTestId('traer-alumnas')).toContainText('Exporta de Bsport');
+    await expect(page.getByTestId('traer-alumnas')).toContainText('Exportá de Bsport');
   });
 
   test('«Configurar luego» sella y lleva al calendario sin pedir nada', async ({ page }) => {
@@ -125,14 +125,14 @@ test.describe('sin ayuda que nadie da', () => {
     for (const opcion of ['Prefiero que me llamen', 'Configuradlo por mí', 'Lo configuro yo']) {
       await expect(page.getByRole('radio', { name: opcion })).toHaveCount(0);
     }
-    await expect(page.getByText('¿Cómo prefieres que te ayudemos?')).toHaveCount(0);
+    await expect(page.getByText('¿Cómo preferís que te ayudemos?')).toHaveCount(0);
     await expect(page.getByTestId('campo-llamada')).toHaveCount(0);
     await expect(page.getByRole('textbox', { name: 'Teléfono' })).toHaveCount(0);
     await expect(page.getByText(/te llamamos|que me llamen|configuradlo/i)).toHaveCount(0);
     // Ni la promesa de reordenar el panel, que tiene orden fijo.
     await expect(page.getByText(/Subimos a lo primero de tu panel/)).toHaveCount(0);
 
-    const soporte = page.getByRole('link', { name: /Escríbenos por WhatsApp/ });
+    const soporte = page.getByRole('link', { name: /Escribinos por WhatsApp/ });
     await expect(soporte).toBeVisible();
     await expect(soporte).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
 
@@ -144,7 +144,7 @@ test.describe('sin ayuda que nadie da', () => {
   });
 });
 
-test.describe('en el móvil', () => {
+test.describe('en el celular', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('a 390 px no hay desbordamiento y los controles miden lo que deben', async ({ page }) => {

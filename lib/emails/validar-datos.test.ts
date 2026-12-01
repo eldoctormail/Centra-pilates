@@ -8,7 +8,7 @@ test('automatizacion: sin mensaje no se envía (el mensaje ES el email)', () => 
   assert.match(validarDatosEmail('automatizacion', { titulo: 'Hola' }) ?? '', /mensaje/);
   assert.match(validarDatosEmail('automatizacion', { titulo: 'Hola', mensaje: '   ' }) ?? '', /mensaje/);
   assert.match(validarDatosEmail('automatizacion', { titulo: 'Hola', mensaje: null }) ?? '', /mensaje/);
-  assert.equal(validarDatosEmail('automatizacion', { titulo: 'Hola', mensaje: 'Tienes un pago pendiente.' }), null);
+  assert.equal(validarDatosEmail('automatizacion', { titulo: 'Hola', mensaje: 'Tenés un pago pendiente.' }), null);
 });
 
 test('las cuatro de clase exigen claseNombre, fecha y hora', () => {
@@ -63,7 +63,7 @@ test('data ausente o null no revienta el validador', () => {
   assert.equal(validarDatosEmail('bienvenida', null), null);
 });
 
-test('un tipo desconocido no se bloquea aquí (lo rechaza el route con 400)', () => {
+test('un tipo desconocido no se bloquea acá (lo rechaza el route con 400)', () => {
   assert.equal(validarDatosEmail('inventado', {}), null);
 });
 

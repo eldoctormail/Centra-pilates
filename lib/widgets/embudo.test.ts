@@ -74,8 +74,8 @@ test('textoMes: una línea por widget, en singular o plural, y nunca un «0 %»'
   ]);
   assert.equal(textoMes(casiCero), 'Este mes: 3000 visitas · 1 reserva');
 
-  assert.equal(textoMes(null), 'Aún no ha llegado nadie desde aquí este mes');
-  assert.equal(textoMes({ ...horario, visitas: 0, conversion: null }), 'Aún no ha llegado nadie desde aquí este mes');
+  assert.equal(textoMes(null), 'Aún no ha llegado nadie desde acá este mes');
+  assert.equal(textoMes({ ...horario, visitas: 0, conversion: null }), 'Aún no ha llegado nadie desde acá este mes');
 });
 
 test('⚠️ el formulario de contacto no tiene «conversión» a reserva: null, nunca un 0 %', () => {

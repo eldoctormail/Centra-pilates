@@ -66,7 +66,7 @@ function SeccionValoraciones() {
       </div>
 
       {resumen.total === 0 ? (
-        <p className="text-[13.5px] text-muted-foreground">Todavía no hay ninguna valoración. En cuanto alguien pulse 😞😐😃 en /ayuda, aparecerá aquí.</p>
+        <p className="text-[13.5px] text-muted-foreground">Todavía no hay ninguna valoración. En cuanto alguien pulse 😞😐😃 en /ayuda, aparecerá acá.</p>
       ) : (
         <div className="grid md:grid-cols-2 gap-6">
           <section>

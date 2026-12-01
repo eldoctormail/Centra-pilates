@@ -97,9 +97,9 @@ test('un precio raro avisa con los topes de la maqueta y NUNCA bloquea', () => {
   const raro = infoPrecio({ precio: '900', venta: 'suelta', gratis: false });
   assert.equal(raro.estado, 'raro');
   assert.equal(raro.bloquea, false);
-  assert.equal(raro.texto, '¿Seguro? 900,00 € es mucho para una clase suelta. Revisa el número.');
+  assert.equal(raro.texto, '¿Seguro? 900,00 € es mucho para una clase suelta. Revisá el número.');
   assert.equal(infoPrecio({ precio: '80', venta: 'suelta', gratis: false }).estado, 'ok', 'el tope no avisa');
-  assert.equal(infoPrecio({ precio: '601', venta: 'bono', gratis: false }).texto, '¿Seguro? 601,00 € es mucho para un bono. Revisa el número.');
+  assert.equal(infoPrecio({ precio: '601', venta: 'bono', gratis: false }).texto, '¿Seguro? 601,00 € es mucho para un bono. Revisá el número.');
   assert.equal(infoPrecio({ precio: '300', venta: 'cuota', gratis: false }).estado, 'ok');
   assert.equal(infoPrecio({ precio: '300,01', venta: 'cuota', gratis: false }).estado, 'raro');
   // Y deja publicar.
@@ -108,14 +108,14 @@ test('un precio raro avisa con los topes de la maqueta y NUNCA bloquea', () => {
 
 test('validar: nombre, hora pasada, medianoche, otra persona, sala, lugares y bono', () => {
   assert.deepEqual(validarPrimeraClase(form(), AHORA), {});
-  assert.equal(validarPrimeraClase(form({ nombre: '  ' }), AHORA).nombre, 'Ponle un nombre: así sale en tu app.');
+  assert.equal(validarPrimeraClase(form({ nombre: '  ' }), AHORA).nombre, 'Ponele un nombre: así sale en tu app.');
   assert.match(validarPrimeraClase(form({ nombre: 'x'.repeat(61) }), AHORA).nombre ?? '', /Como mucho 60/);
   // Hoy a las 10:00 ya ha pasado (son las 15:00 en Madrid); a las 18:30, no.
-  assert.equal(validarPrimeraClase(form({ fecha: HOY, hora: '10:00' }), AHORA).hora, 'Esa hora ya ha pasado hoy. Elige otra hora u otro día.');
+  assert.equal(validarPrimeraClase(form({ fecha: HOY, hora: '10:00' }), AHORA).hora, 'Esa hora ya ha pasado hoy. Elegí otra hora u otro día.');
   assert.deepEqual(validarPrimeraClase(form({ fecha: HOY, hora: '18:30' }), AHORA), {});
-  assert.equal(validarPrimeraClase(form({ fecha: '2026-10-20' }), AHORA).fecha, 'Ese día ya ha pasado. Elige otro.');
+  assert.equal(validarPrimeraClase(form({ fecha: '2026-10-20' }), AHORA).fecha, 'Ese día ya ha pasado. Elegí otro.');
   assert.match(validarPrimeraClase(form({ hora: '23:30' }), AHORA).hora ?? '', /antes de medianoche/);
-  assert.equal(validarPrimeraClase(form({ quien: 'otra', otraPersona: '' }), AHORA).otraPersona, 'Escribe el nombre de quien la da.');
+  assert.equal(validarPrimeraClase(form({ quien: 'otra', otraPersona: '' }), AHORA).otraPersona, 'Escribí el nombre de quien la da.');
   assert.ok(validarPrimeraClase(form({ sala: '' }), AHORA).sala);
   assert.equal(validarPrimeraClase(form({ plazas: 0 }), AHORA).plazas, 'Entre 1 y 100 lugares.');
   assert.equal(validarPrimeraClase(form({ plazas: 101 }), AHORA).plazas, 'Entre 1 y 100 lugares.');
@@ -174,7 +174,7 @@ test('el plan: instantes en hora de Madrid a través del cambio de hora, tarifa 
 test('un choque con una clase que ya hay lo dice antes de publicar', () => {
   const existentes = [{ id: 'x', salaId: 'sala-1', instructorId: null, inicio: '2026-11-05T17:00:00.000Z', fin: '2026-11-05T18:00:00.000Z' }];
   const e = validarPrimeraClase(form({ fecha: '2026-10-22', hora: '18:30' }), AHORA, { existentes, salaId: 'sala-1', instructorId: null });
-  assert.equal(e.hora, 'El jue 5 nov a esa hora la sala ya tiene otra clase. Elige otra hora o cambia la sala.');
+  assert.equal(e.hora, 'El jue 5 nov a esa hora la sala ya tiene otra clase. Elegí otra hora o cambiá la sala.');
   // Con una sala nueva no puede chocar nada.
   assert.deepEqual(validarPrimeraClase(form({ fecha: '2026-10-22', hora: '18:30' }), AHORA, { existentes, salaId: null, instructorId: null }), {});
   const ins = [{ id: 'y', salaId: 'otra', instructorId: 'ins-1', inicio: '2026-10-22T16:00:00.000Z', fin: '2026-10-22T17:00:00.000Z' }];
@@ -203,9 +203,9 @@ test('el resumen y la vista previa dicen lo que se crea y cómo se paga', () => 
   ]);
   const ya = { tipos: new Set(['reformer']), salas: new Set(['sala 1']), fichaPropia: true, instructoras: new Set<string>() };
   const conYa = resumenPrimeraClase(form({ fecha: '2026-10-26' }), 'Lucía', ya);
-  assert.match(conYa[0], /que ya tienes/);
+  assert.match(conYa[0], /que ya tenés/);
   assert.match(conYa[1], /^Tu sala/);
-  assert.match(conYa[2], /que ya tienes/);
+  assert.match(conYa[2], /que ya tenés/);
   assert.equal(resumenPrimeraClase(form({ gratis: true }), 'Lucía')[4], 'Sin tarifa: la clase es gratis');
   assert.equal(resumenPrimeraClase(form({ precio: '' }), 'Lucía')[4], 'La tarifa «Clase suelta» a falta el precio, activa');
 
@@ -218,7 +218,7 @@ test('el resumen y la vista previa dicen lo que se crea y cómo se paga', () => 
   assert.equal(precioEnTarjeta(form({ gratis: true })), null);
 });
 
-test('la RPC recibe lo mismo que valida este fichero (migración 20261021134000)', () => {
+test('la RPC recibe lo mismo que valida este archivo (migración 20261021134000)', () => {
   // Sin los comentarios: la cabecera explica por qué nunca `current_date`.
   const sql = readFileSync(new URL('../../supabase/migrations/20261021134000_alta_primera_clase.sql', import.meta.url), 'utf8')
     .replace(/--.*$/gm, '');
@@ -238,13 +238,13 @@ test('la RPC recibe lo mismo que valida este fichero (migración 20261021134000)
 
 test('lo que dice si la RPC rechaza: el solape dice si es la sala o quien la da, y que no se ha creado nada', () => {
   const sala = errorDePublicar({ code: '23P01', message: 'conflicting key value violates exclusion constraint "sesiones_sala_sin_solape"' });
-  assert.deepEqual(sala, { status: 409, error: 'A esa hora la sala ya tiene otra clase. Elige otra hora o cambia la sala. No se ha creado nada.', campo: 'hora' });
+  assert.deepEqual(sala, { status: 409, error: 'A esa hora la sala ya tiene otra clase. Elegí otra hora o cambiá la sala. No se ha creado nada.', campo: 'hora' });
   const ins = errorDePublicar({ code: '23P01', message: 'conflicting key value violates exclusion constraint "sesiones_instructor_sin_solape"' });
   assert.match(ins.error, /^A esa hora quien la da ya tiene otra clase\./);
   // Sin el nombre de la restricción, el texto de siempre de lib/errores.
   assert.match(errorDePublicar({ code: '23P01', message: 'x' }).error, /^Esa sala o instructora ya tiene una clase a esa hora\./);
   assert.deepEqual(errorDePublicar({ code: 'P0001', message: 'FECHA_PASADA' }), {
-    status: 422, error: 'Esa hora ya ha pasado. Elige otra hora u otro día. No se ha creado nada.', campo: 'hora',
+    status: 422, error: 'Esa hora ya ha pasado. Elegí otra hora u otro día. No se ha creado nada.', campo: 'hora',
   });
   assert.equal(errorDePublicar({ code: 'P0001', message: 'SIN_PRECIO' }).campo, 'precio');
   // Lo que no provoca el formulario: un fallo nuestro, sin detalles técnicos.

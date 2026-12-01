@@ -33,7 +33,7 @@ export function estadoTarjetaFija(
 ): { texto: string; tono: TonoClaseFija; hasta: string; frase: string } {
   const hasta = plaza.vigenciaHasta ? `Hasta el ${fechaCorta(plaza.vigenciaHasta)}` : 'Sin fecha de fin';
   if (plaza.sinClase) {
-    return { texto: 'Sin clase', tono: 'sin-clase', hasta, frase: 'Ahora no hay clase en ese horario: pregúntale al estudio.' };
+    return { texto: 'Sin clase', tono: 'sin-clase', hasta, frase: 'Ahora no hay clase en ese horario: preguntale al estudio.' };
   }
   if (plaza.pausa?.enCurso || plaza.estado === 'PAUSADA') {
     return {
@@ -48,7 +48,7 @@ export function estadoTarjetaFija(
   return { texto: 'Activa', tono: 'activa', hasta, frase: FRASE_ACTIVA };
 }
 
-export const FRASE_ACTIVA = 'Se reserva sola cada semana. Tú solo avisa si un día no vas.';
+export const FRASE_ACTIVA = 'Se reserva sola cada semana. Vos solo avisa si un día no vas.';
 
 // ── Las próximas semanas, como píldoras ──────────────────────────────────────
 
@@ -149,20 +149,20 @@ export interface RespuestaNoVoy {
 export function trasNoIr(res: RespuestaNoVoy, fechaCorta: (iso: string) => string): { texto: string; invitarAReservar: boolean } {
   if (res.recuperacionCreada) {
     const hasta = res.recuperacionCaducaEl ? ` hasta el ${fechaCorta(res.recuperacionCaducaEl)}` : '';
-    return { texto: `Tienes una clase para recuperar${hasta}: úsala desde el horario. Tu clase fija sigue activa.`, invitarAReservar: false };
+    return { texto: `Tenés una clase para recuperar${hasta}: usala desde el horario. Tu clase fija sigue activa.`, invitarAReservar: false };
   }
   if (res.tardia) {
     return { texto: 'Fuera de plazo: esta vez no hay clase para recuperar. Tu clase fija sigue activa.', invitarAReservar: false };
   }
   if (res.recuperacionSoloEstaSemana) {
     return {
-      texto: 'Puedes reservar otra clase de esta semana, hasta el domingo; si no, la pierdes. Tu clase fija sigue activa.',
+      texto: 'Podés reservar otra clase de esta semana, hasta el domingo; si no, la perdés. Tu clase fija sigue activa.',
       invitarAReservar: true,
     };
   }
   if (res.recuperacionAlCerrarSemana) {
     return {
-      texto: 'Si no usas esa clase esta semana, al acabarla tendrás una clase para recuperar. Tu clase fija sigue activa.',
+      texto: 'Si no usás esa clase esta semana, al acabarla tendrás una clase para recuperar. Tu clase fija sigue activa.',
       invitarAReservar: true,
     };
   }
@@ -243,20 +243,20 @@ export function comoConseguirla(
   if (!desdeLaApp) {
     return {
       pasos: tieneCuota
-        ? ['Elige la clase a la que vas siempre', 'Pídesela a tu estudio (en recepción o por mensaje)', 'Cuando te la den, aparece aquí y se reserva sola']
-        : [cuota, 'Pídesela a tu estudio (en recepción o por mensaje)', 'Cuando te la den, aparece aquí y se reserva sola'],
+        ? ['Elegí la clase a la que vas siempre', 'Pedísela a tu estudio (en recepción o por mensaje)', 'Cuando te la den, aparece acá y se reserva sola']
+        : [cuota, 'Pedísela a tu estudio (en recepción o por mensaje)', 'Cuando te la den, aparece acá y se reserva sola'],
       muestraInterruptor: false, conBono: null,
     };
   }
   const confirma = estudio.plazaFijaAutomatica === true
-    ? 'Si cumples las reglas de tu estudio, es tuya al momento; si no, la confirma'
+    ? 'Si cumplís las reglas de tu estudio, es tuya al momento; si no, la confirma'
     : 'Tu estudio la confirma y ya está';
   if (!tieneCuota) {
     return {
-      pasos: [cuota, 'Abre la clase a la que vas siempre y activa «Clase fija»', confirma],
+      pasos: [cuota, 'Abrí la clase a la que vas siempre y activa «Clase fija»', confirma],
       muestraInterruptor: false,
-      conBono: 'Con bono, desde la ficha de una clase puedes reservar varias semanas de una vez.',
+      conBono: 'Con bono, desde la ficha de una clase podés reservar varias semanas de una vez.',
     };
   }
-  return { pasos: ['Abre la clase a la que vas siempre', 'Activa «Clase fija» y elige hasta cuándo', confirma], muestraInterruptor: true, conBono: null };
+  return { pasos: ['Abrí la clase a la que vas siempre', 'Activa «Clase fija» y elige hasta cuándo', confirma], muestraInterruptor: true, conBono: null };
 }

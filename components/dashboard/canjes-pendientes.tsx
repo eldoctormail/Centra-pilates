@@ -117,7 +117,7 @@ export function CanjesPendientes({ onToast }: { onToast: MostrarToast }) {
           value={codigo}
           onChange={e => setCodigo(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') void entregarPorCodigo(); }}
-          placeholder="¿Trae un código? TNT-…"
+          placeholder="¿Traé un código? TNT-…"
           aria-label="Código de canje"
           className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-[13px] uppercase placeholder:normal-case placeholder:text-muted-foreground"
         />

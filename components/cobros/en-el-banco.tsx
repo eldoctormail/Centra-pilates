@@ -23,7 +23,7 @@ import type { DatosCobros } from './use-datos-cobros';
 export function textoEnElBanco(r: Recibo, hoy: string): string {
   if (r.stripePaymentIntentId) return 'Adeudo de Stripe en curso: se cerrará solo';
   if (!r.enviadoAlBancoEn) return 'Enviado al banco, sin respuesta';
-  const preparado = `Fichero preparado el ${fechaCorta(hoyEnEstudio(new Date(r.enviadoAlBancoEn)), hoy)}`;
+  const preparado = `Archivo preparado el ${fechaCorta(hoyEnEstudio(new Date(r.enviadoAlBancoEn)), hoy)}`;
   return r.cargoPedidoPara ? `${preparado} · cargo pedido para el ${fechaCorta(r.cargoPedidoPara, hoy)}` : preparado;
 }
 

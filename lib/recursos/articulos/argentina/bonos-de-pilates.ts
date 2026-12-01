@@ -29,7 +29,7 @@ const articulo: Articulo = {
   respuesta:
     'Para armar packs de pilates que funcionen, ofrece pocas opciones (clase suelta o de prueba y packs de 4, 8 y 12 clases al mes), haz que cada una salga más barata por clase que la anterior y deja por escrito, antes de venderlas, el vencimiento y qué pasa si se cancela tarde. En tres estudios de Buenos Aires, el pack de 12 sale entre un 25 % y un 36 % más barato por clase que el de 4.',
   entradilla:
-    'Un pack mal armado no se nota el día que lo vendes, sino semanas después: clases vencidas, discusiones por una cancelación de último momento o un descuento que se come el margen. Así arman hoy sus packs tres estudios de Buenos Aires, y lo que puedes copiar de ellos.',
+    'Un pack mal armado no se nota el día que lo vendés, sino semanas después: clases vencidas, discusiones por una cancelación de último momento o un descuento que se come el margen. Así arman hoy sus packs tres estudios de Buenos Aires, y lo que podés copiar de ellos.',
   secciones: [
     {
       id: 'tipos-de-pack-de-pilates',
@@ -40,7 +40,7 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Producto', 'Cómo funciona', 'Para quién', 'Riesgo para el estudio'],
           filas: [
-            ['Clase suelta o de prueba', 'Paga una clase', 'Quien prueba o viene de vez en cuando', 'Ingreso imprevisible'],
+            ['Clase suelta o de prueba', 'Pagá una clase', 'Quien prueba o viene de vez en cuando', 'Ingreso imprevisible'],
             ['Pack de clases', 'Compra varias clases y las usa en un plazo, casi siempre un mes', 'Quien tiene horarios cambiantes', 'Clases vencidas y reclamos si el plazo no estaba claro'],
             ['Abono con frecuencia fija', 'Una, dos o tres clases por semana, a menudo en el mismo horario', 'Quien quiere rutina', 'Faltas y recuperaciones que hay que ordenar'],
           ],
@@ -75,7 +75,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Fíjate también en el rango: el mismo pack de 8 va de $82.500 a $175.200. La media nacional no te sirve; compárate con los estudios de tu zona y de tu tipo de clase, y mira la fecha: con la inflación, un precio de hace seis meses ya no es una referencia. Más tarifas, en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
+            'Fijate también en el rango: el mismo pack de 8 va de $82.500 a $175.200. La media nacional no te sirve; comparate con los estudios de tu zona y de tu tipo de clase, y mirá la fecha: con la inflación, un precio de hace seis meses ya no es una referencia. Más tarifas, en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
         },
       ],
     },
@@ -98,23 +98,23 @@ const articulo: Articulo = {
             ['Pack de 12 clases', '$198.000', '$16.500', '34 %'],
           ],
           nota:
-            'Ejemplo con la clase de prueba ($25.000) y los packs de 4 y 8 de Aditi Pilates (24-nov-2026). Su pack de 12 cuesta $199.000; aquí va a $198.000 para que salga una cifra redonda por clase.',
+            'Ejemplo con la clase de prueba ($25.000) y los packs de 4 y 8 de Aditi Pilates (24-nov-2026). Su pack de 12 cuesta $199.000; acá va a $198.000 para que salga una cifra redonda por clase.',
         },
         {
           t: 'lista',
           items: [
-            '**Nunca por debajo de tu costo por plaza.** El escalón más barato tiene que cubrir lo que te cuesta una plaza ocupada; cómo calcularlo, en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). Si eres responsable inscripto, compáralo sin el IVA.',
+            '**Nunca por debajo de tu costo por plaza.** El escalón más barato tiene que cubrir lo que te cuesta una plaza ocupada; cómo calcularlo, en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). Si sos responsable inscripto, comparalo sin el IVA.',
             '**Muestra el precio por clase.** La alumna compara sin hacer cuentas, y ve por qué le conviene el pack más grande.',
             '**Pocas opciones.** Suelta y tres packs alcanzan. Cada producto de más es una pregunta más en recepción.',
             '**Descuenta la comisión.** A lo que se cobra por link de pago, Mercado Pago le resta un 4,39 % si el dinero se acredita a 10 días. Por eso muchos estudios publican un precio en efectivo más bajo.',
           ],
         },
-        { t: 'p', texto: 'Haz la cuenta con tus precios: la calculadora parte del ejemplo de la tabla y te avisa si un pack queda por debajo de tu costo o si no baja el precio por clase.' },
+        { t: 'p', texto: 'Hacé la cuenta con tus precios: la calculadora parte del ejemplo de la tabla y te avisa si un pack queda por debajo de tu costo o si no baja el precio por clase.' },
         { t: 'herramienta', id: 'calculadora-bonos' },
         {
           t: 'p',
           texto:
-            'Después, llévalo a tu programa de reservas para no controlar vencimientos a mano. En Centra configuras [packs, abonos y clases sueltas](/funcionalidades/bonos-y-membresias), con el vencimiento de cada uno y reglas por tipo de clase.',
+            'Después, llevalo a tu programa de reservas para no controlar vencimientos a mano. En Centra configurás [packs, abonos y clases sueltas](/funcionalidades/bonos-y-membresias), con el vencimiento de cada uno y reglas por tipo de clase.',
         },
         {
           t: 'llamada',
@@ -134,13 +134,13 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La regla: que el pack se pueda usar en su plazo al ritmo real de la alumna. Doce clases en un mes son tres por semana sin fallar ninguna; si una se enferma una semana, las pierde. Decide de antemano qué haces con eso (dar unos días más, dejar pasar una o dos clases al mes siguiente, o nada) y escríbelo.',
+            'La regla: que el pack se pueda usar en su plazo al ritmo real de la alumna. Doce clases en un mes son tres por semana sin fallar ninguna; si una se enferma una semana, las pierde. Decidí de antemano qué hacés con eso (dar unos días más, dejar pasar una o dos clases al mes siguiente, o nada) y escribilo.',
         },
         {
           t: 'nota',
           titulo: 'Lo que dice la ley, en general',
           texto:
-            'La Ley de Defensa del Consumidor (Ley 24.240) obliga a informar de forma cierta, clara y detallada las condiciones de lo que vendes (artículo 4): el vencimiento y la política de cancelación son parte de eso, así que escríbelos antes de vender. Si vendes por internet, la alumna puede arrepentirse de la compra (artículo 34 de esa ley y 1.110 del Código Civil y Comercial), y la Disposición 954/2025 obliga a tener un botón de arrepentimiento a simple vista; no aplica a un servicio que ya se usó. Para tu caso concreto, consulta con un abogado o con la oficina de defensa del consumidor de tu provincia.',
+            'La Ley de Defensa del Consumidor (Ley 24.240) obliga a informar de forma cierta, clara y detallada las condiciones de lo que vendés (artículo 4): el vencimiento y la política de cancelación son parte de eso, así que escribilos antes de vender. Si vendés por internet, la alumna puede arrepentirse de la compra (artículo 34 de esa ley y 1.110 del Código Civil y Comercial), y la Disposición 954/2025 obliga a tener un botón de arrepentimiento a simple vista; no aplica a un servicio que ya se usó. Para tu caso concreto, consulta con un abogado o con la oficina de defensa del consumidor de tu provincia.',
         },
       ],
     },
@@ -151,7 +151,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La regla más extendida: si la alumna cancela a tiempo, la clase vuelve al pack o se recupera otro día; si cancela tarde o no viene, se pierde. Lo que tienes que decidir es:',
+            'La regla más extendida: si la alumna cancela a tiempo, la clase vuelve al pack o se recupera otro día; si cancela tarde o no viene, se pierde. Lo que tenés que decidir es:',
         },
         {
           t: 'lista',
@@ -178,7 +178,7 @@ const articulo: Articulo = {
           items: [
             '**Un pack para todo.** Lo más común: Aditi deja usar sus packs en cualquier clase (reformer, mat y otras) y Raquel Sosa vende packs grupales de «reformer, wunda y mat». Simple, pero el precio tiene que cubrir la plaza más cara, la de reformer.',
             '**Packs separados por formato.** Uno de reformer y otro de mat, cada uno con su precio. Te deja ofrecer un mat más barato para quien empieza.',
-            '**Un pack con créditos.** La clase de reformer descuenta más créditos que la de mat: mantienes la diferencia sin multiplicar productos.',
+            '**Un pack con créditos.** La clase de reformer descuenta más créditos que la de mat: mantenés la diferencia sin multiplicar productos.',
           ],
         },
         {
@@ -196,19 +196,19 @@ const articulo: Articulo = {
     },
     {
       q: '¿Es legal que venza un pack de pilates?',
-      a: 'La Ley 24.240 obliga a informar las condiciones de forma clara y detallada antes de la compra. Pon el vencimiento por escrito y, para tu caso concreto, consulta con un abogado o con defensa del consumidor de tu provincia.',
+      a: 'La Ley 24.240 obliga a informar las condiciones de forma clara y detallada antes de la compra. Poné el vencimiento por escrito y, para tu caso concreto, consulta con un abogado o con defensa del consumidor de tu provincia.',
     },
     {
       q: '¿Qué pasa si una alumna cancela tarde?',
-      a: 'Lo habitual es que pierda la clase. Lo que tienes que fijar es con cuánta anticipación se puede cancelar sin perderla, y escribirlo antes de vender el pack.',
+      a: 'Lo habitual es que pierda la clase. Lo que tenés que fijar es con cuánta anticipación se puede cancelar sin perderla, y escribirlo antes de vender el pack.',
     },
     {
       q: '¿Cuántas clases debe tener un pack de pilates?',
-      a: 'La escalera más vista es la de 4, 8 y 12 clases al mes: una, dos o tres por semana. Con esas tres y la clase suelta o de prueba cubres a casi todas las alumnas.',
+      a: 'La escalera más vista es la de 4, 8 y 12 clases al mes: una, dos o tres por semana. Con esas tres y la clase suelta o de prueba cubrís a casi todas las alumnas.',
     },
     {
       q: '¿Conviene dar descuento por efectivo?',
-      a: 'Dos de los tres estudios revisados lo hacen, de entre un 9 % y un 11 %, para compensar la comisión del cobro con tarjeta o billetera. Si lo das, anúncialo igual en todos lados y registra esos cobros.',
+      a: 'Dos de los tres estudios revisados lo hacen, de entre un 9 % y un 11 %, para compensar la comisión del cobro con tarjeta o billetera. Si lo das, anuncialo igual en todos lados y registrá esos cobros.',
     },
   ],
   fuentes: [
@@ -227,7 +227,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Tus packs y abonos, con sus reglas, en un solo sitio',
     texto:
-      'En Centra configuras packs, abonos y clases sueltas con su vencimiento y reglas por tipo de clase, y tus alumnas pagan con Mercado Pago desde el teléfono. Empieza gratis, sin tarjeta.',
+      'En Centra configurás packs, abonos y clases sueltas con su vencimiento y reglas por tipo de clase, y tus alumnas pagan con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Tarifas de Aditi (24-nov-2026), Raquel Sosa y Espacio Activa (27-nov-2026). Con la inflación, revisarlas en cada actualización.',

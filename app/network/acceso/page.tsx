@@ -16,7 +16,7 @@ export default function AccesoNetworkPage() {
   return (
     <AvisoMantenimientoNetwork
       mensaje={MENSAJE_ACCESO_NETWORK_CERRADO}
-      pieAdicional={<>¿Gestionas un estudio con Centra Software? Esto no te afecta — <Link href="/login" className="font-bold underline">inicia sesión aquí</Link>.</>}
+      pieAdicional={<>¿Gestionás un estudio con Centra Software? Esto no te afecta — <Link href="/login" className="font-bold underline">inicia sesión acá</Link>.</>}
     />
   );
 }

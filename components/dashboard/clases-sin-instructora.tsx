@@ -88,7 +88,7 @@ export function ClasesSinInstructora({ onToast }: { onToast: MostrarToast }) {
         <p className="text-[13px] font-medium text-foreground">Clases de una instructora dada de baja</p>
       </div>
       <p className="mb-3 text-[11px] text-muted-foreground">
-        {ETIQUETA_INSTRUCTORA_NO_DISPONIBLE}. Ninguna se cancela sola ni se toca la reserva de nadie: decide qué hacer con las que marques.
+        {ETIQUETA_INSTRUCTORA_NO_DISPONIBLE}. Ninguna se cancela sola ni se toca la reserva de nadie: decidí qué hacer con las que marques.
       </p>
       <ul className="flex flex-col gap-3">
         {grupos.map((g) => {

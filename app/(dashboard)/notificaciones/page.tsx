@@ -90,7 +90,7 @@ export default function NotificationCenterPage() {
       }
       await cargar();
     } catch {
-      setErrorReintento('No se ha podido reintentar: revisa la conexión.');
+      setErrorReintento('No se ha podido reintentar: revisá la conexión.');
     } finally {
       setReintentando(null);
     }

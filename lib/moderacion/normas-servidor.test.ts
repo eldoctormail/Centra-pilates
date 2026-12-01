@@ -35,7 +35,7 @@ test('sin aceptar la versión vigente, no se publica: 409 con el código que la 
 
 test('con las normas aceptadas, el filtro decide: 422 con palabras no permitidas, null si no', async () => {
   const { cliente } = adminFalso([{ auth_user_id: 'u1', version: VERSION_NORMAS }]);
-  assert.equal((await antesDePublicar(cliente, 'u1', 'eres una zorra'))?.status, 422);
+  assert.equal((await antesDePublicar(cliente, 'u1', 'sos una zorra'))?.status, 422);
   assert.equal(await antesDePublicar(cliente, 'u1', '¿Mañana hay clase?'), null);
 });
 

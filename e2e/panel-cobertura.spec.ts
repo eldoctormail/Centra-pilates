@@ -52,7 +52,7 @@ test.describe('Panel · cobertura del andamiaje', () => {
       expect(
         falsos.length,
         `${ruta} contesta \`{}\` a ${falsos.length} endpoints (tope ${tope}):\n  ${falsos.join('\n  ')}\n` +
-        'Si has sembrado alguno, baja el tope. Si has añadido pantalla o llamada, siémbrala o sube el tope a sabiendas.',
+        'Si sembraste alguno, baja el tope. Si agregaste pantalla o llamada, sembrala o subí el tope a sabiendas.',
       ).toBeLessThanOrEqual(tope);
     });
   }

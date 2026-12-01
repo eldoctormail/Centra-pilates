@@ -24,7 +24,7 @@ const STORAGE_KEY = 'sb-example-auth-token';
 
 const REGLA_QUE_ESCRIBE = {
   id: 'rule-1', studio_id: STUDIO_ID, nombre: 'Socia ausente',
-  descripcion: 'Recuerda a los clientes que llevan días sin venir y ofrece una vuelta con descuento',
+  descripcion: 'Recordá a los clientes que llevan días sin venir y ofrecé una vuelta con descuento',
   icono: '👤', trigger: 'AUSENCIA_DIAS', condicion: { dias: 7 }, pasos: [],
   activa: false, ejecutada_veces: 0, ultima_ejecucion: null, creada_en: '2026-01-01T00:00:00Z',
 };

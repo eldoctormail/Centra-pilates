@@ -141,7 +141,7 @@ function Contenido(p: FichaClaseProps) {
       {panelNuevo && p.cifras && (
         <dl className="grid shrink-0 grid-cols-4 gap-2 border-b border-border px-5 py-3.5" data-testid="cifras-clase">
           {([
-            { etiqueta: 'Apuntadas', valor: p.cifras.apuntadas, Icono: CheckCircle2, color: 'var(--success)' },
+            { etiqueta: 'Anotadas', valor: p.cifras.apuntadas, Icono: CheckCircle2, color: 'var(--success)' },
             { etiqueta: 'En espera', valor: p.cifras.enEspera, Icono: Clock, color: 'var(--t-blue-500)' },
             { etiqueta: 'Por aprobar', valor: p.cifras.porAprobar, Icono: CircleAlert, color: 'var(--warning)' },
             { etiqueta: 'Canceladas', valor: p.cifras.canceladas, Icono: CircleX, color: 'var(--muted-foreground)' },

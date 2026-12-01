@@ -27,7 +27,7 @@ export interface OpcionesNuevaClase {
   salas: SalaNuevaClase[];
 }
 
-export const NO_PUEDE_CREAR = 'Tu estudio asigna las clases: si necesitas una, pídesela al estudio.';
+export const NO_PUEDE_CREAR = 'Tu estudio asigna las clases: si necesitás una, pedísela al estudio.';
 
 /**
  * Con cuánta antelación puede crear una clase. Sin tope, nada impedía llenar el
@@ -59,7 +59,7 @@ export function horaFinNuevaClase(hora: string, duracionMin: number): string | n
 }
 
 export function resumenNuevaClase(p: { duracionMin: number; horaFin: string | null; aforo: number }): string {
-  if (!p.horaFin) return 'Terminaría pasada la medianoche: elige una hora antes.';
+  if (!p.horaFin) return 'Terminaría pasada la medianoche: elegí una hora antes.';
   return `${p.duracionMin} min · termina a las ${p.horaFin} · ${p.aforo} ${p.aforo === 1 ? 'lugar' : 'lugares'}`;
 }
 
@@ -69,7 +69,7 @@ export function resumenNuevaClase(p: { duracionMin: number; horaFin: string | nu
  * culpa a ninguna de las dos.
  */
 export function mensajeSolapeNuevaClase(detalle: string): string {
-  if (detalle.includes('sesiones_instructor_sin_solape')) return 'Ya tienes una clase a esa hora. Elige otro hueco.';
-  if (detalle.includes('sesiones_sala_sin_solape')) return 'La sala está ocupada a esa hora. Elige otra sala u otra hora.';
-  return 'Esa hora choca con otra clase. Elige otro hueco.';
+  if (detalle.includes('sesiones_instructor_sin_solape')) return 'Ya tenés una clase a esa hora. Elegí otro hueco.';
+  if (detalle.includes('sesiones_sala_sin_solape')) return 'La sala está ocupada a esa hora. Elegí otra sala u otra hora.';
+  return 'Esa hora choca con otra clase. Elegí otro hueco.';
 }

@@ -36,7 +36,7 @@ function Mark({ v, label }: { v: Verdict; label: string }) {
 const POR_QUE = [
   { titulo: 'Pensado para Pilates y yoga', texto: 'Plaza por reformer, plazas fijas, bonos y lista de espera pensados para tu estudio, no para un gimnasio.' },
   { titulo: 'Si falla una instructora, Centra busca quién la cubre', texto: 'Propone sustituta y, con tu visto bueno, la contacta y avisa a tus clientes. Sin llamadas ni grupos de WhatsApp.' },
-  { titulo: 'Cobras tú, sin comisión', texto: 'La tarjeta, directa a tu cuenta con Stripe; la domiciliación, con la remesa SEPA para tu banco. Centra no se queda nada de cada cobro.' },
+  { titulo: 'Cobrás vos, sin comisión', texto: 'La tarjeta, directa a tu cuenta con Stripe; la domiciliación, con la remesa SEPA para tu banco. Centra no se queda nada de cada cobro.' },
 ];
 
 /** La columna de Centra del resumen: la misma en las trece comparativas.
@@ -252,7 +252,7 @@ export function CompetitorPage({
           </Reveal>
           <p className="cmp1-nota">{footnote}</p>
           <div className="cmp1-mitad">
-            <p>¿Lo ves claro? Compruébalo con tu estudio: empieza gratis, sin tarjeta.</p>
+            <p>¿Lo ves claro? Comprobalo con tu estudio: empieza gratis, sin tarjeta.</p>
             <Link href="/crear-estudio" className="cmp1-btn cmp1-btn--pri">Empezar gratis →</Link>
           </div>
         </div>
@@ -270,7 +270,7 @@ export function CompetitorPage({
             <p className="cmp1-metodo">
               <strong>Cómo hacemos esta comparativa.</strong> La escribe el equipo de Centra. De {name} solo afirmamos lo que
               consta en su web pública, con la fecha de la revisión; cuando un dato no aparece, lo decimos así, sin suponerlo.
-              Si ves algo desactualizado, escríbenos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> y lo corregimos.
+              Si ves algo desactualizado, escribinos a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> y lo corregimos.
             </p>
           </article>
         </section>
@@ -288,7 +288,7 @@ export function CompetitorPage({
       {relacionadas.length > 0 && (
         <section style={{ padding: 'clamp(48px,6vw,72px) clamp(20px,4vw,44px) 0' }}>
           <div style={{ maxWidth: 900, margin: '0 auto' }}>
-            <h2 style={{ fontSize: 14, fontWeight: 600, color: 'var(--w-olive)', margin: '0 0 18px' }}>Sigue por aquí</h2>
+            <h2 style={{ fontSize: 14, fontWeight: 600, color: 'var(--w-olive)', margin: '0 0 18px' }}>Seguí por acá</h2>
             <div className="cmp1-rel">
               {relacionadas.map((r) => (
                 <Link key={r.path} href={r.path} className="cmp1-rel-card">
@@ -312,7 +312,7 @@ export function CompetitorPage({
 
       <section style={{ padding: 'clamp(64px,8vw,110px) clamp(20px,4vw,44px)' }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <CtaBlock title="Compruébalo con tu propio estudio." body={ctaBody} />
+          <CtaBlock title="Comprobalo con tu propio estudio." body={ctaBody} />
         </div>
       </section>
 
@@ -389,7 +389,7 @@ export function CompetitorPage({
         .cmp1-porque-texto { font-size: 14px; line-height: 1.55; color: var(--w-texto-2); margin: 0; }
         @media (max-width: 760px) { .cmp1-porque { grid-template-columns: 1fr; } }
 
-        /* ── La tabla: en el móvil cada fila es una tarjeta, sin scroll lateral ── */
+        /* ── La tabla: en el celular cada fila es una tarjeta, sin scroll lateral ── */
         .cmp1-tabla-marco { background: var(--w-papel); border: 1px solid var(--w-linea); border-radius: var(--w-r-tarjeta); overflow: hidden;
           box-shadow: 0 30px 60px -44px rgba(26,26,26,.3); }
         .cmp1-tabla { width: 100%; border-collapse: separate; border-spacing: 0; }

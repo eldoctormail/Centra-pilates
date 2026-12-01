@@ -68,7 +68,7 @@ export function EconomiaApertura() {
     e.preventDefault();
     const f = aNumero(fijos);
     const c = aNumero(colchon);
-    if (Number.isNaN(f) || Number.isNaN(c)) { setError(`Escribe solo cifras en ${MONEDA_NOMBRE_PLURAL}.`); return; }
+    if (Number.isNaN(f) || Number.isNaN(c)) { setError(`Escribí solo cifras en ${MONEDA_NOMBRE_PLURAL}.`); return; }
     setGuardando(true);
     setError(null);
     try {
@@ -79,12 +79,12 @@ export function EconomiaApertura() {
       });
       if (!res.ok) {
         const j = await res.json().catch(() => null) as { error?: string } | null;
-        setError(j?.error ?? 'No se pudo guardar. Inténtalo de nuevo.');
+        setError(j?.error ?? 'No se pudo guardar. Intentalo de nuevo.');
         return;
       }
       await cargar();
     } catch {
-      setError('Sin conexión. Inténtalo de nuevo.');
+      setError('Sin conexión. Intentalo de nuevo.');
     } finally {
       setGuardando(false);
     }
@@ -100,7 +100,7 @@ export function EconomiaApertura() {
       >
         <span>
           <span className="block text-[12.5px] font-semibold text-foreground">¿Cuánto necesito aguantar?</span>
-          <span className="block text-[11.5px] text-muted-foreground">Cuántas cuotas cubren tus gastos y cuánto dura tu colchón. Solo lo ves tú.</span>
+          <span className="block text-[11.5px] text-muted-foreground">Cuántas cuotas cubren tus gastos y cuánto dura tu colchón. Solo lo ves vos.</span>
         </span>
         <ChevronDown size={14} className={`shrink-0 text-muted-foreground transition-transform ${abierto ? 'rotate-180' : ''}`} />
       </button>
@@ -116,7 +116,7 @@ export function EconomiaApertura() {
                 className="mt-1 w-full rounded-lg border border-border bg-card px-2.5 py-1.5 text-[12.5px] text-foreground" />
             </label>
             <label className="text-[11.5px] text-muted-foreground">
-              Tu colchón (lo que tienes para aguantar)
+              Tu colchón (lo que tenés para aguantar)
               <input inputMode="decimal" value={colchon} onChange={e => setColchon(e.target.value)} placeholder="p. ej. 15.000"
                 className="mt-1 w-full rounded-lg border border-border bg-card px-2.5 py-1.5 text-[12.5px] text-foreground" />
             </label>
@@ -128,7 +128,7 @@ export function EconomiaApertura() {
           {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
 
           {r && r.faltan.includes('fijos') && (
-            <p className="text-[12px] text-muted-foreground">Pon tus gastos fijos al mes para saber cuántas cuotas los cubren.</p>
+            <p className="text-[12px] text-muted-foreground">Poné tus gastos fijos al mes para saber cuántas cuotas los cubren.</p>
           )}
 
           {r && !r.faltan.includes('fijos') && (
@@ -146,10 +146,10 @@ export function EconomiaApertura() {
 
               <p className="text-[12.5px] font-medium text-foreground">
                 {r.deficitMes !== null && r.deficitMes <= 0
-                  ? 'Con lo que ya entra cubres tus gastos del mes.'
+                  ? 'Con lo que ya entra cubrís tus gastos del mes.'
                   : r.mesesColchon !== null
-                    ? `Si no vendes ni una cuota más, tu colchón aguanta ${r.mesesColchon < 1 ? 'menos de un mes' : `${Math.floor(r.mesesColchon)} ${Math.floor(r.mesesColchon) === 1 ? 'mes' : 'meses'}`}.`
-                    : `Te faltan ${euros(r.deficitMes ?? 0)} al mes. Pon tu colchón para saber cuánto aguantas.`}
+                    ? `Si no vendés ni una cuota más, tu colchón aguanta ${r.mesesColchon < 1 ? 'menos de un mes' : `${Math.floor(r.mesesColchon)} ${Math.floor(r.mesesColchon) === 1 ? 'mes' : 'meses'}`}.`
+                    : `Te faltan ${euros(r.deficitMes ?? 0)} al mes. Poné tu colchón para saber cuánto aguantas.`}
               </p>
 
               {r.filas.length > 0 ? (
@@ -163,7 +163,7 @@ export function EconomiaApertura() {
                       {f.ocupacion !== null && (
                         <p className={`mt-0.5 text-[11.5px] ${f.ocupacion > 1 ? 'font-medium text-destructive' : 'text-muted-foreground'}`}>
                           {f.ocupacion > 1
-                            ? `Con este horario y estos precios no llegas: harían falta ${entero(f.plazasNecesarias)} lugares al mes y publicas ${entero(f.plazasMes)}.`
+                            ? `Con este horario y estos precios no llegás: harían falta ${entero(f.plazasNecesarias)} lugares al mes y publicás ${entero(f.plazasMes)}.`
                             : `Llenarías el ${pct(f.ocupacion)} de tu horario (${entero(f.plazasNecesarias)} de ${entero(f.plazasMes)} lugares al mes).`}
                         </p>
                       )}
@@ -176,11 +176,11 @@ export function EconomiaApertura() {
                   ))}
                 </ul>
               ) : (
-                <p className="text-[12px] text-muted-foreground">Aún no tienes ninguna cuota mensual a la venta: sin ella no hay un ingreso al mes con el que calcular.</p>
+                <p className="text-[12px] text-muted-foreground">Aún no tenés ninguna cuota mensual a la venta: sin ella no hay un ingreso al mes con el que calcular.</p>
               )}
 
               <ul className="list-disc space-y-0.5 pl-4 text-[11px] leading-snug text-muted-foreground">
-                <li>Precios sin IVA ({datos!.ivaPct} %). Una cuota sin tope semanal se cuenta a {datos!.sesionesSemanaSinTope} clases por semana (lo cambias en «Ajustar previsión»).</li>
+                <li>Precios sin IVA ({datos!.ivaPct} %). Una cuota sin tope semanal se cuenta a {datos!.sesionesSemanaSinTope} clases por semana (lo cambiás en «Ajustar previsión»).</li>
                 {r.planesNoMensuales > 0 && <li>Bonos y clases sueltas no entran: no dan un ingreso fijo al mes.</li>}
                 {r.instructorasSinTarifa > 0 && <li>{r.instructorasSinTarifa === 1 ? 'Una instructora con clases no tiene' : `${r.instructorasSinTarifa} instructoras con clases no tienen`} tarifa: su coste no está contado.</li>}
                 {r.hayContratadas && <li>No incluye el coste de empresa (Seguridad Social) de tus instructoras contratadas.</li>}

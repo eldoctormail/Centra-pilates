@@ -67,7 +67,7 @@ async function montar(page: Page, o: {
   });
   await page.route('**/api/public/reserva', (r) => {
     if (r.request().method() === 'POST') c.reservas += 1;
-    return r.fulfill(json({ error: 'no debería reservarse por aquí' }, 400));
+    return r.fulfill(json({ error: 'no debería reservarse por acá' }, 400));
   });
   return c;
 }
@@ -147,22 +147,22 @@ test.describe('Student PWA · pagar y reservar una clase (P06)', () => {
 
   test('⚠️ con un impago que bloquea: se dice y se ofrece pagar lo pendiente, no la clase', async ({ page }) => {
     const c = await montar(page, { opciones: () => ({ body: {
-      pagosOnline: true, opciones: [], rechazo: { codigo: 'impago', error: 'Tienes un pago pendiente con el estudio. No te hemos cobrado nada.' },
+      pagosOnline: true, opciones: [], rechazo: { codigo: 'impago', error: 'Tenés un pago pendiente con el estudio. No te hemos cobrado nada.' },
     } }) });
     await abrirPago(page);
-    await expect(page.getByText(/Tienes un pago pendiente/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Tenés un pago pendiente/)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('link', { name: 'Pagar lo pendiente' })).toHaveAttribute('href', /\/pagos$/);
     expect(c.opciones.length).toBeGreaterThan(0);
     expect(c.checkout).toHaveLength(0);
   });
 
-  test('opciones-clase caído (500) o sin red: «inténtalo en un momento», sin cobro', async ({ page }) => {
+  test('opciones-clase caído (500) o sin red: «intentalo en un momento», sin cobro', async ({ page }) => {
     const c = await montar(page, { opciones: (n) => (n === 1 ? { status: 500, body: { error: 'detalle interno' } } : { abortar: true }) });
     await abrirPago(page);
-    await expect(page.getByText(/Inténtalo en un momento: no se te ha cobrado nada/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Intentalo en un momento: no se te ha cobrado nada/)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('detalle interno')).toHaveCount(0);
     await page.getByRole('button', { name: 'Intentar de nuevo' }).click();
-    await expect(page.getByText(/Revisa tu conexión: no se te ha cobrado nada/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Revisá tu conexión: no se te ha cobrado nada/)).toBeVisible({ timeout: 30_000 });
     expect(c.opciones.length).toBeGreaterThanOrEqual(2);
     expect(c.checkout).toHaveLength(0);
   });
@@ -200,7 +200,7 @@ test.describe('Student PWA · pagar y reservar una clase (P06)', () => {
     await page.getByRole('button', { name: 'Pagar 15 € y reservar' }).click({ timeout: 30_000 });
     await adelantar(page, 1);
     await expect(page.getByText('Estás la 1.ª en la lista de espera')).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText(/Tienes 1 clase en Clase suelta/)).toBeVisible();
+    await expect(page.getByText(/Tenés 1 clase en Clase suelta/)).toBeVisible();
     await expect(page.getByText(/El estudio ya lo sabe/)).toBeVisible();
     await expect(page.getByTestId('reserva-pagada-confirmada')).toHaveCount(0);
     expect(c.estado.length).toBeGreaterThanOrEqual(1);

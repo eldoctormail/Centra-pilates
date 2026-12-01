@@ -106,7 +106,7 @@ export default function RevenueInterno() {
       {!v.stripeDisponible && (
         <div className="rounded-2xl border border-red-500/30 bg-red-500/[0.04] px-4 py-3.5 text-[12.5px] text-muted-foreground">
           <p className="flex items-center gap-1.5 font-bold text-foreground"><AlertTriangle className="size-3.5" aria-hidden />{v.fuente ?? 'Stripe'} no ha contestado</p>
-          <p className="mt-1">{v.avisoStripe} El MRR y las renovaciones salen «—» a propósito: un 0 se leería como «no cobras nada».</p>
+          <p className="mt-1">{v.avisoStripe} El MRR y las renovaciones salen «—» a propósito: un 0 se leería como «no cobrás nada».</p>
         </div>
       )}
 

@@ -16,15 +16,15 @@ const COMPLEMENTOS = 'Con ese plan, el Centro de Control, las sustituciones auto
 
 test('el primero dice lo aprobado: límite, fecha, precio, complementos y cómo se quita el plazo', () => {
   const c = correoMargenGratis({ ...base, tipo: 'inicio' });
-  assert.equal(c.asunto, 'Estudio Aurora: tienes hasta el 14 de diciembre para elegir plan');
+  assert.equal(c.asunto, 'Estudio Aurora: tenés hasta el 14 de diciembre para elegir plan');
   for (const frase of [
     'Tu estudio está creciendo',
     'Estudio Aurora ha pasado de 150 reservas en los últimos 30 días, el límite de Founding Studio gratis.',
     `Hasta el 14 de diciembre todo sigue igual. Ese día el panel se cierra hasta que te pases a Founding Studio de pago: ${PRECIO}, sin tope de reservas.`,
     COMPLEMENTOS,
-    'La app de tus clientas sigue funcionando. Si vuelves a 150 o menos, entra en el panel antes de ese día para que lo contemos de nuevo y el plazo se quite.',
+    'La app de tus clientas sigue funcionando. Si volvés a 150 o menos, entra en el panel antes de ese día para que lo contemos de nuevo y el plazo se quite.',
     'Ver mi plan',
-    'Te escribimos porque eres la propietaria de Estudio Aurora en Centra.',
+    'Te escribimos porque sos la propietaria de Estudio Aurora en Centra.',
   ]) assert.ok(c.html.includes(frase), frase);
   assert.ok(c.html.includes('href="https://app.example.com/suscripcion"'));
 });
@@ -35,9 +35,9 @@ test('el último dice lo aprobado, con los días que quedan', () => {
   for (const frase of [
     'Quedan 2 días',
     'En la última cuenta, Estudio Aurora seguía por encima de 150 reservas en 30 días.',
-    `El 14 de diciembre se cierra el panel si no te has pasado a Founding Studio de pago: ${PRECIO}, sin tope de reservas.`,
+    `El 14 de diciembre se cierra el panel si no te pasaste a Founding Studio de pago: ${PRECIO}, sin tope de reservas.`,
     COMPLEMENTOS,
-    'No se borra nada y la app de tus clientas sigue funcionando. Si ya has bajado a 150 o menos, entra en el panel antes de ese día para que lo contemos de nuevo.',
+    'No se borra nada y la app de tus clientas sigue funcionando. Si ya bajaste a 150 o menos, entra en el panel antes de ese día para que lo contemos de nuevo.',
   ]) assert.ok(c.html.includes(frase), frase);
   assert.ok(correoMargenGratis({ ...base, tipo: 'ultimo', diasRestantes: 1 }).html.includes('Queda 1 día'));
 });

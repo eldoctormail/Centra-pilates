@@ -117,7 +117,7 @@ test('cobrar: importe en céntimos y EUR, con la return_url y el afiliado; devue
   });
 });
 
-test('cobrar: un importe raro no sale de aquí; una respuesta sin id es un error, no un cobro', async () => {
+test('cobrar: un importe raro no sale de acá; una respuesta sin id es un error, no un cobro', async () => {
   const { f, llamadas } = fakeFetch([{ status: 201, body: {} }]);
   const c = clienteSumup({ token: 'tok', fetch: f });
   const base = { descripcion: 'x', returnUrl: 'https://x', afiliado: { appId: 'a', key: 'k' }, referenciaExterna: 'venta:v' };
@@ -236,9 +236,9 @@ test('mismoCobro y la propina', () => {
 });
 
 test('⚠️ el fallo al conectar SumUp se enseña con un texto fijo: nunca lo que llegue en la URL', () => {
-  assert.match(textoFalloConexionSumup('cancelado'), /Has cancelado/);
+  assert.match(textoFalloConexionSumup('cancelado'), /Cancelaste/);
   assert.match(textoFalloConexionSumup('cobro-en-marcha'), /cobro en marcha/);
-  const colado = 'Llama al 600 000 000 para verificar tu cuenta';
+  const colado = 'Llamá al 600 000 000 para verificar tu cuenta';
   assert.equal(textoFalloConexionSumup(colado).includes(colado), false);
   assert.equal(textoFalloConexionSumup(null), textoFalloConexionSumup('fallo'));
 });
@@ -275,7 +275,7 @@ test('⚠️ devolver con SumUp: nunca dos veces el mismo dinero, y nada si no c
   };
   assert.equal(d(0, 0, 2500), 'devolver');
   assert.equal(d(2500, 2500, 2000), 'devolver', 'un segundo parcial');
-  assert.equal(d(2500, 0, 2500), 'ya-devuelta', 'el intento anterior devolvió y no se apuntó: se apunta, no se devuelve');
+  assert.equal(d(2500, 0, 2500), 'ya-devuelta', 'el intento anterior devolvió y no se anotó: se apunta, no se devuelve');
   assert.equal(d(1000, 0, 2500), 'descuadre', 'devuelto desde la app de SumUp: no se toca');
   assert.equal(d(0, 1000, 2500), 'descuadre');
   assert.equal(d(2500, 2500, 2500), 'excede');

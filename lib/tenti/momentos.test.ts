@@ -56,7 +56,7 @@ test('cada estado tiene significado y al menos un sitio (salvo lo que espera su 
   for (const e of TODOS_LOS_ESTADOS) {
     assert.ok(SIGNIFICADO.estados[e]?.es, `'${e}' sin significado`);
     assert.ok(conSitio.has(e) || SIN_SITIO_TODAVIA[e], `'${e}' no tiene ningún sitio en MAPA`);
-    assert.ok(!(conSitio.has(e) && SIN_SITIO_TODAVIA[e]), `'${e}' ya tiene sitio: quítalo de SIN_SITIO_TODAVIA`);
+    assert.ok(!(conSitio.has(e) && SIN_SITIO_TODAVIA[e]), `'${e}' ya tiene sitio: quitalo de SIN_SITIO_TODAVIA`);
   }
   assert.deepEqual(Object.keys(SIN_SITIO_TODAVIA), ['buscando'], 'la única excepción es buscando, que llega con el asistente');
 });
@@ -112,9 +112,9 @@ test('la frase de dormido dice que Centra sigue: nunca se lee «Centra apagado»
 test('fraseDeHoy: primero quien viene por primera vez, luego lo encontrado, el récord y el descanso', () => {
   const clases = [{ finalizada: false, estado: 'OK', huecos: 3 }] as never;
   assert.deepEqual(fraseDeHoy({ resumen: { problemas: 0, alumnas: 12 }, clases, primerasVeces: 0, record: false, estado: 'reposo' }),
-    { texto: 'Centra ha encontrado 1 clase con hueco que puedes llenar.', soloHuecos: true });
+    { texto: 'Centra ha encontrado 1 clase con hueco que podés llenar.', soloHuecos: true });
   assert.equal(fraseDeHoy({ resumen: { problemas: 0, alumnas: 12 }, clases, primerasVeces: 2, record: true, estado: 'reposo' })?.texto,
-    '2 clientes vienen hoy por primera vez. Centra ha encontrado 1 clase con hueco que puedes llenar. Hoy es el día con más clientes desde que usas Centra (12).');
+    '2 clientes vienen hoy por primera vez. Centra ha encontrado 1 clase con hueco que podés llenar. Hoy es el día con más clientes desde que usás Centra (12).');
   assert.equal(fraseDeHoy({ resumen: { problemas: 0, alumnas: 0 }, clases: [], primerasVeces: 1, record: false, estado: 'dormido' })?.texto,
     `Un cliente ha venido hoy por primera vez. ${FRASE_DORMIDO.sinClases}`);
   assert.equal(fraseDeHoy({ resumen: { problemas: 0, alumnas: 0 }, clases: [{ finalizada: false, estado: 'OK', huecos: 0 }] as never, primerasVeces: 0, record: false, estado: 'reposo' }), null);

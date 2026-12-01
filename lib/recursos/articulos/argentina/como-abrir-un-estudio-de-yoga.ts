@@ -27,7 +27,7 @@ const articulo: Articulo = {
     'es rentable un estudio de yoga',
   ],
   respuesta:
-    'Para abrir un estudio de yoga, elige primero los estilos, porque deciden el local: el aéreo necesita anclajes al techo calculados por un profesional y el de sala caliente, calefacción y ventilación pensadas para eso. Después: material para tu cupo, CUIT y monotributo en ARCA, Ingresos Brutos, la habilitación de tu municipio, seguro, profesoras formadas y precios: en seis estudios de Buenos Aires, $25.000 la clase suelta y $70.000 al mes la clase semanal (medianas).',
+    'Para abrir un estudio de yoga, elegí primero los estilos, porque deciden el local: el aéreo necesita anclajes al techo calculados por un profesional y el de sala caliente, calefacción y ventilación pensadas para eso. Después: material para tu cupo, CUIT y monotributo en ARCA, Ingresos Brutos, la habilitación de tu municipio, seguro, profesoras formadas y precios: en seis estudios de Buenos Aires, $25.000 la clase suelta y $70.000 al mes la clase semanal (medianas).',
   entradilla:
     'Cómo abrir un estudio de yoga sin pagar dos veces: antes que el alquiler, mira si el techo aguanta una hamaca, si la sala caliente se puede calefaccionar y ventilar bien y qué formación tienen de verdad tus profesoras. Acá va lo propio del yoga, con sus fuentes; lo que comparte con cualquier estudio, resumido y enlazado.',
   secciones: [
@@ -45,7 +45,7 @@ const articulo: Articulo = {
           cabecera: ['Paso', 'Lo propio del yoga'],
           filas: [
             ['1. Estilos', 'El aéreo y el de sala caliente condicionan el local'],
-            ['2. Local', 'Metros por colchoneta; anclajes calculados o calefacción y ventilación, si los necesitas'],
+            ['2. Local', 'Metros por colchoneta; anclajes calculados o calefacción y ventilación, si los necesitás'],
             ['3. Material', 'Colchonetas, bloques, cinturones, mantas, bolsters y almohadones para todo el cupo'],
             ['4. Trámites', 'Los de cualquier estudio: ARCA, Ingresos Brutos y la habilitación de tu municipio'],
             ['5. Profesoras', 'Un profesorado o una formación privada: no hay título oficial de yoga'],
@@ -76,17 +76,17 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            '**Yoga aéreo.** El punto débil no es la hamaca, sino el techo. Uplift Active, fabricante de hamacas, las certifica para 200 kg, pero avisa que algunos movimientos generan fuerzas de 2 a 4 veces el peso de la alumna y que cada anclaje debería aguantar con holgura 1.000 libras (unos 450 kg) y tener una capacidad nominal de 3.000 libras (unos 1.360 kg) o más. Que un ingeniero o un arquitecto matriculado revise el techo antes de colgar nada: si necesita refuerzo, es obra, con su permiso municipal. Y pregúntale a tu aseguradora qué revisiones exige.',
+            '**Yoga aéreo.** El punto débil no es la hamaca, sino el techo. Uplift Active, fabricante de hamacas, las certifica para 200 kg, pero avisa que algunos movimientos generan fuerzas de 2 a 4 veces el peso de la alumna y que cada anclaje debería aguantar con holgura 1.000 libras (unos 450 kg) y tener una capacidad nominal de 3.000 libras (unos 1.360 kg) o más. Que un ingeniero o un arquitecto matriculado revise el techo antes de colgar nada: si necesita refuerzo, es obra, con su permiso municipal. Y preguntale a tu aseguradora qué revisiones exige.',
         },
         {
           t: 'p',
           texto:
-            '**Yoga en sala caliente.** Calentar una sala a unos 40 ºC con humedad alta y a la vez renovar el aire es una instalación, no una estufa: pide el cálculo a un instalador matriculado antes de firmar el alquiler, y suma el consumo de gas o de luz a tus gastos fijos, que con las tarifas actuales puede pesar.',
+            '**Yoga en sala caliente.** Calentar una sala a unos 40 ºC con humedad alta y a la vez renovar el aire es una instalación, no una estufa: pedí el cálculo a un instalador matriculado antes de firmar el alquiler, y suma el consumo de gas o de luz a tus gastos fijos, que con las tarifas actuales puede pesar.',
         },
         {
           t: 'p',
           texto:
-            '**Metros por alumna, un ejemplo.** Una colchoneta estándar mide unos 180 × 60 cm. Si reservas para cada una 2,4 × 1,2 m (unos 30 cm de paso alrededor: una decisión tuya, no una norma), cada puesto ocupa casi 2,9 m², y una clase de 15 pide unos 43 m², sin contar el lugar de la profesora, el depósito ni los vestuarios.',
+            '**Metros por alumna, un ejemplo.** Una colchoneta estándar mide unos 180 × 60 cm. Si reservás para cada una 2,4 × 1,2 m (unos 30 cm de paso alrededor: una decisión tuya, no una norma), cada puesto ocupa casi 2,9 m², y una clase de 15 pide unos 43 m², sin contar el lugar de la profesora, el depósito ni los vestuarios.',
         },
       ],
     },
@@ -106,7 +106,7 @@ const articulo: Articulo = {
             { valor: '$33.620', etiqueta: 'una colchoneta de 10 mm de caucho, en Mercado Libre' },
             { valor: '$504.300', etiqueta: '15 colchonetas para una clase completa' },
           ],
-          nota: 'Precio publicado el 27-nov-2026 (fuente en la lista). Es un ejemplo, no un presupuesto: pide precio por cantidad a las tiendas de yoga, que suelen tener condiciones para estudios.',
+          nota: 'Precio publicado el 27-nov-2026 (fuente en la lista). Es un ejemplo, no un presupuesto: pedí precio por cantidad a las tiendas de yoga, que suelen tener condiciones para estudios.',
         },
         {
           t: 'p',
@@ -129,9 +129,9 @@ const articulo: Articulo = {
           items: [
             '**ARCA.** CUIT, clave fiscal y el alta en el monotributo o como responsable inscripto. La categoría del monotributo cuenta también la superficie del local, la luz y el alquiler.',
             '**Ingresos Brutos.** El alta en la provincia donde está el estudio; en la Ciudad de Buenos Aires, desde 2026, se paga junto con el monotributo.',
-            '**Habilitación.** La da tu municipio, y el trámite cambia de una ciudad a otra. Pregunta antes de firmar el alquiler si el local admite la actividad.',
+            '**Habilitación.** La da tu municipio, y el trámite cambia de una ciudad a otra. Preguntá antes de firmar el alquiler si el local admite la actividad.',
             '**Ley 139, en la Ciudad de Buenos Aires.** Regula los establecimientos de actividades físicas no competitivas (profesor de Educación Física que supervise, apto físico, emergencias médicas). Pregunta en la Agencia Gubernamental de Control si tu estudio de yoga entra.',
-            '**Impuestos de las clases.** Si eres monotributista emites factura C; si eres responsable inscripta, las clases llevan IVA. El detalle, en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates), que vale también para el yoga.',
+            '**Impuestos de las clases.** Si sos monotributista emitís factura C; si sos responsable inscripta, las clases llevan IVA. El detalle, en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates), que vale también para el yoga.',
           ],
         },
       ],
@@ -164,7 +164,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Estas son las tarifas que publican seis estudios de yoga de la Ciudad de Buenos Aires y el conurbano. Es una muestra chica y no aleatoria (estudios con precios claros en su web): tómala como referencia, no como estadística del mercado.',
+            'Estas son las tarifas que publican seis estudios de yoga de la Ciudad de Buenos Aires y el conurbano. Es una muestra chica y no aleatoria (estudios con precios claros en su web): tomala como referencia, no como estadística del mercado.',
         },
         {
           t: 'tabla',
@@ -192,7 +192,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con el abono mediano, cada clase sale a $17.500 si cuentas cuatro al mes, y la rebaja frente a la suelta va del 17 % al 61 %. Con la inflación, estas cifras caducan rápido: compárate con estudios de tu zona y revisa tus precios cada pocos meses. Cómo armar la escalera de packs y abonos, en [packs de pilates](/recursos/bonos-de-pilates); qué pasa cuando alguien falta, en tu [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
+            'Con el abono mediano, cada clase sale a $17.500 si contás cuatro al mes, y la rebaja frente a la suelta va del 17 % al 61 %. Con la inflación, estas cifras caducan rápido: comparate con estudios de tu zona y revisá tus precios cada pocos meses. Cómo armar la escalera de packs y abonos, en [packs de pilates](/recursos/bonos-de-pilates); qué pasa cuando alguien falta, en tu [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
         },
       ],
     },
@@ -214,7 +214,7 @@ const articulo: Articulo = {
           t: 'nota',
           titulo: 'Ejemplo con cifras inventadas',
           texto:
-            'Con el abono mediano de la muestra ($70.000 al mes; unos $66.900 después del 4,39 % de Mercado Pago a 10 días), si tus gastos fijos, profesoras incluidas, fueran $3.500.000 al mes, necesitarías 53 alumnas con una clase semanal: unas cuatro clases llenas de 15 por semana. No son cifras de mercado: cámbialas por las tuyas.',
+            'Con el abono mediano de la muestra ($70.000 al mes; unos $66.900 después del 4,39 % de Mercado Pago a 10 días), si tus gastos fijos, profesoras incluidas, fueran $3.500.000 al mes, necesitarías 53 alumnas con una clase semanal: unas cuatro clases llenas de 15 por semana. No son cifras de mercado: cambialas por las tuyas.',
         },
       ],
     },
@@ -241,7 +241,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuánto cuesta abrir un estudio de yoga?',
-      a: 'Depende sobre todo del local y de la obra. Las colchonetas para 15 alumnas rondan los $504.300 en nuestro ejemplo (nov-2026); súmale bloques y demás material, depósito, obra, habilitación, seguros y un colchón.',
+      a: 'Depende sobre todo del local y de la obra. Las colchonetas para 15 alumnas rondan los $504.300 en nuestro ejemplo (nov-2026); sumale bloques y demás material, depósito, obra, habilitación, seguros y un colchón.',
     },
     {
       q: '¿Hace falta un título oficial para dar clases de yoga?',
@@ -249,11 +249,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Las clases de yoga pagan impuestos?',
-      a: 'Sí. Si eres monotributista emites factura C y pagas la cuota de tu categoría; si eres responsable inscripta, tus clases llevan IVA. Además, Ingresos Brutos en tu provincia. Confírmalo con tu contador.',
+      a: 'Sí. Si sos monotributista emitís factura C y pagás la cuota de tu categoría; si sos responsable inscripta, tus clases llevan IVA. Además, Ingresos Brutos en tu provincia. Confirmalo con tu contador.',
     },
     {
       q: '¿Es rentable un estudio de yoga?',
-      a: 'Puede serlo si llenas las clases: sin máquinas la inversión es menor, pero el abono también ($70.000 al mes de mediana en nuestra muestra). Calcula cuántas alumnas necesitas antes de firmar el alquiler.',
+      a: 'Puede serlo si llenas las clases: sin máquinas la inversión es menor, pero el abono también ($70.000 al mes de mediana en nuestra muestra). Calculá cuántas alumnas necesitás antes de firmar el alquiler.',
     },
     {
       q: '¿Cuánto cobrar por una clase de yoga?',
@@ -283,9 +283,9 @@ const articulo: Articulo = {
     '/recursos/politica-de-cancelacion-de-clases',
   ],
   cta: {
-    titulo: 'Abre tu estudio de yoga con las reservas resueltas',
+    titulo: 'Abrí tu estudio de yoga con las reservas resueltas',
     texto:
-      'Centra deja listos las reservas, los packs, los abonos y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus alumnas. Empieza gratis, sin tarjeta.',
+      'Centra deja listos las reservas, los packs, los abonos y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus alumnas. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Tarifas de los seis estudios consultadas el 27-nov-2026: con la inflación caducan rápido. IndraYoga quedó fuera (rotula la clase suelta como «/mes», a $5.000) y Sivananda no se pudo leer.',

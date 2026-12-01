@@ -50,7 +50,7 @@ export function TabCatalogoCadena({ cadenaId, showToast }: { cadenaId: string; s
   }
 
   async function guardar() {
-    if (!form.nombre.trim()) { showToast('Ponle un nombre'); return; }
+    if (!form.nombre.trim()) { showToast('Ponele un nombre'); return; }
     setGuardando(true);
     try {
       const cambios = {
@@ -84,7 +84,7 @@ export function TabCatalogoCadena({ cadenaId, showToast }: { cadenaId: string; s
   return (
     <TarjetaAjuste id="catalogo-de-la-cadena">
       <p className="text-[12px] text-muted-foreground mb-4">
-        Editar aquí no cambia nada en las sedes que ya tienen esos tipos de clase.
+        Editar acá no cambia nada en las sedes que ya tienen esos tipos de clase.
       </p>
 
       {cargando ? (
@@ -133,7 +133,7 @@ export function TabCatalogoCadena({ cadenaId, showToast }: { cadenaId: string; s
         </div>
         <div className="@md/config:col-span-2 flex items-center gap-2">
           <button onClick={guardar} disabled={guardando} className={cn(btnPrimary, guardando && 'opacity-50')}>
-            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Añadir a la plantilla'}
+            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Agregar a la plantilla'}
           </button>
           {editId && (
             <button onClick={cancelar} className={cn(btnSecondary, 'px-2.5')} aria-label="Cancelar edición">

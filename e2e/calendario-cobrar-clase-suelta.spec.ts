@@ -172,7 +172,7 @@ async function montarCalendario(page: Page, opts: {
 
 async function abrirAnadir(page: Page) {
   await page.getByRole('button', { name: /Reformer/ }).first().click({ timeout: 30_000 });
-  await page.getByRole('button', { name: 'Añadir cliente a la clase' }).click();
+  await page.getByRole('button', { name: 'Agregar cliente a la clase' }).click();
 }
 
 async function abrirBea(page: Page) {
@@ -183,7 +183,7 @@ async function abrirBea(page: Page) {
   await bea.click();
 }
 
-test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
+test.describe('Cobrar la clase suelta al agregar a un cliente', () => {
   test('quien viene con su cuota dice con qué viene y entra de un toque, sin vender ni cobrar', async ({ page }) => {
     const { reservas, recibos, cobros } = await montarCalendario(page);
     await abrirAnadir(page);
@@ -191,7 +191,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     await expect(cris).toContainText('Con su Mensual');
     await cris.click();
 
-    await expect(page.getByText('Cris añadida a la clase')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Cris agregada a la clase')).toBeVisible({ timeout: 30_000 });
     expect(reservas[0]).toMatchObject({ sesionId: 'ses-1', socioId: 's3' });
     expect(reservas[0].claseSuelta).toBeUndefined();
     expect(recibos).toHaveLength(0);
@@ -202,12 +202,12 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     const { orden, reservas, recibos, cobros } = await montarCalendario(page);
     await abrirBea(page);
     // Ningún método viene marcado: sin elegirlo no se cobra.
-    const cobrar = page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ });
+    const cobrar = page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ });
     await expect(cobrar).toBeDisabled();
     await page.getByRole('button', { name: 'Bizum', exact: true }).click();
     await cobrar.click();
 
-    await expect(page.getByText('15,00 € cobrados por Bizum · Bea añadida a la clase')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('15,00 € cobrados por Bizum · Bea agregada a la clase')).toBeVisible({ timeout: 30_000 });
     // Plaza primero (con la venta dentro) y cobro después; el navegador no crea recibos.
     expect(orden).toEqual(['reserva', 'cobro']);
     // `comoClaseSuelta` va con ella: si se volviera al servidor de antes, sabría no gastarle un bono además.
@@ -220,8 +220,8 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     const { reservas } = await montarCalendario(page, { precioPuntual: 25 });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 25,00 € y añadirla/ }).click();
-    await expect(page.getByText('25,00 € cobrados en efectivo · Bea añadida a la clase')).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('button', { name: /Cobrar 25,00 € y agregarla/ }).click();
+    await expect(page.getByText('25,00 € cobrados en efectivo · Bea agregada a la clase')).toBeVisible({ timeout: 30_000 });
     expect(reservas[0]).toMatchObject({ claseSuelta: { importeEsperado: 25 } });
   });
 
@@ -229,19 +229,19 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     const { cobros } = await montarCalendario(page, { cobroSinDetalle: true });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
     await expect(page.getByText(/no consta el cobro/)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/cobrados en efectivo/)).toHaveCount(0);
     expect(cobros.length, 'se intentó cobrar').toBe(1);
   });
 
-  test('«cóbraselo después» la apunta con su clase suelta y el recibo pendiente, sin cobrar', async ({ page }) => {
+  test('«cobráselo después» la apunta con su clase suelta y el recibo pendiente, sin cobrar', async ({ page }) => {
     const { orden, reservas, recibos, cobros } = await montarCalendario(page);
     await abrirBea(page);
-    await page.getByRole('button', { name: /cóbraselo después/ }).click();
+    await page.getByRole('button', { name: /cobráselo después/ }).click();
 
-    await expect(page.getByText('Bea añadida · recibo de 15,00 € pendiente en Cobros')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Bea agregada · recibo de 15,00 € pendiente en Cobros')).toBeVisible({ timeout: 30_000 });
     expect(orden).toEqual(['reserva']);
     expect(reservas[0]).toMatchObject({ socioId: 's2', claseSuelta: { importeEsperado: 15 } });
     expect(recibos).toHaveLength(0);
@@ -255,7 +255,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
     await expect(page.getByText('Bea entra con su Bono 10 clases, que ya cubría esta clase: no se le ha cobrado nada'))
       .toBeVisible({ timeout: 30_000 });
@@ -265,14 +265,14 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
 
   for (const [caso, respuesta] of [
     ['el servidor no da el lugar', { status: 400, body: { error: 'Este cliente ya tiene una reserva a esa hora.' } }],
-    ['el precio ha cambiado', { status: 409, body: { error: 'El precio de esta clase ha cambiado: ahora son 18,00 €. Vuelve a abrirla para cobrar el de ahora.' } }],
-    ['el servidor se cae', { status: 500, body: { error: 'No se ha podido apuntar. Inténtalo otra vez.' } }],
+    ['el precio ha cambiado', { status: 409, body: { error: 'El precio de esta clase ha cambiado: ahora son 18,00 €. Volvé a abrirla para cobrar el de ahora.' } }],
+    ['el servidor se cae', { status: 500, body: { error: 'No se ha podido anotar. Intentalo otra vez.' } }],
   ] as const) {
     test(`si ${caso}, no se cobra nada y se dice`, async ({ page }) => {
       const { reservas, cobros } = await montarCalendario(page, { reserva: respuesta });
       await abrirBea(page);
       await page.getByRole('button', { name: 'Tarjeta', exact: true }).click();
-      await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+      await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
       await expect(page.getByText(/No se le ha cobrado nada/)).toBeVisible({ timeout: 30_000 });
       expect(reservas.length, 'tiene que haber intentado reservar').toBeGreaterThan(0);
@@ -286,9 +286,9 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     const { reservas, cobros } = await montarCalendario(page, { intentos: ['red', 'ok'] });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Bizum', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
-    await expect(page.getByText('15,00 € cobrados por Bizum · Bea añadida a la clase')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('15,00 € cobrados por Bizum · Bea agregada a la clase')).toBeVisible({ timeout: 30_000 });
     expect(reservas).toHaveLength(2);
     expect(reservas[1].reservaId, 'el reintento lleva el mismo id: el servidor reconoce su reserva y su venta').toBe(reservas[0].reservaId);
     expect(cobros).toHaveLength(1);
@@ -298,9 +298,9 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     const { reservas, cobros } = await montarCalendario(page, { intentos: ['red', 'red'] });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
-    await expect(page.getByText(/No se ha podido confirmar si Bea ha quedado apuntada: mira la clase antes de cobrarle/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/No se ha podido confirmar si Bea ha quedado anotada: mirá la clase antes de cobrarle/)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/No se le ha cobrado nada/)).toHaveCount(0);
     expect(reservas).toHaveLength(2);
     expect(cobros).toHaveLength(0);
@@ -308,13 +308,13 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
 
   test('si se llegó a vender y no se pudo deshacer, lo dice en vez de «no se le ha cobrado nada»', async ({ page }) => {
     const { reservas, cobros } = await montarCalendario(page, {
-      reserva: { status: 500, body: { error: 'No se ha podido apuntar. Inténtalo otra vez.', queda: 'recibo' } },
+      reserva: { status: 500, body: { error: 'No se ha podido anotar. Intentalo otra vez.', queda: 'recibo' } },
     });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
-    await expect(page.getByText(/Ha quedado un recibo pendiente de esta clase suelta que sobra: elimínalo en «Quién me debe»/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Ha quedado un recibo pendiente de esta clase suelta que sobra: eliminalo en «Quién me debe»/)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/No se le ha cobrado nada/)).toHaveCount(0);
     expect(reservas.length, 'tiene que haber intentado reservar').toBeGreaterThan(0);
     expect(cobros).toHaveLength(0);
@@ -327,10 +327,10 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
-    await expect(page.getByText(/Su clase suelta no se ha podido deshacer: mira la clase y su ficha antes de cobrarle o de borrar nada/)).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText(/elimínalo en «Quién me debe»/)).toHaveCount(0);
+    await expect(page.getByText(/Su clase suelta no se ha podido deshacer: mirá la clase y su ficha antes de cobrarle o de borrar nada/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/eliminalo en «Quién me debe»/)).toHaveCount(0);
     await expect(page.getByText(/No se le ha cobrado nada/)).toHaveCount(0);
     expect(reservas.length, 'tiene que haber intentado reservar').toBeGreaterThan(0);
     expect(cobros).toHaveLength(0);
@@ -340,14 +340,14 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     const { cobros } = await montarCalendario(page, { cobroYaEstaba: true });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
-    await expect(page.getByText('Su clase suelta ya estaba cobrada · Bea añadida a la clase. No le cobres otra vez')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Su clase suelta ya estaba cobrada · Bea agregada a la clase. No le cobres otra vez')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/15,00 € cobrados/)).toHaveCount(0);
     expect(cobros.length, 'tiene que haber intentado cobrar').toBeGreaterThan(0);
   });
 
-  test('si ya estaba apuntada por un intento anterior, se cobra la clase suelta de AQUEL, no otra', async ({ page }) => {
+  test('si ya estaba anotada por un intento anterior, se cobra la clase suelta de AQUEL, no otra', async ({ page }) => {
     const { reservas, cobros } = await montarCalendario(page, {
       reserva: { status: 200, body: {
         ok: true, estado: 'CONFIRMADA', posicionEspera: null, reservaId: 'res-anterior', repetida: true, cubiertaPor: null,
@@ -356,7 +356,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
     await expect(page.getByText('15,00 € cobrados en efectivo · Bea ya estaba en la clase')).toBeVisible({ timeout: 30_000 });
     expect(reservas).toHaveLength(1);
@@ -372,7 +372,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
     await expect(page.getByText(/Bea está en la clase, pero no se ha podido comprobar si ha entrado con su clase suelta/)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/Nuevo cobro/)).toHaveCount(0);
@@ -389,7 +389,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
-    await page.getByRole('button', { name: /Cobrar 15,00 € y añadirla/ }).click();
+    await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
     await expect(page.getByText('Bea entra con la clase suelta que recuperó: no se le cobra otra. Sigue debiendo 15,00 € de aquella, en «Quién me debe»'))
       .toBeVisible({ timeout: 30_000 });
@@ -399,8 +399,8 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
   test('con la clase llena no se ofrece cobrar: va a la lista de espera sin cargo', async ({ page }) => {
     await montarCalendario(page, { aforo: 1 });
     await abrirBea(page);
-    await expect(page.getByRole('button', { name: 'Apuntarla a la lista de espera' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Cobrar .* y añadirla/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Anotarla a la lista de espera' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Cobrar .* y agregarla/ })).toHaveCount(0);
   });
 
   test('si la tarifa de clase suelta no vale para este tipo de clase, no se ofrece cobrar y se dice qué hacer', async ({ page }) => {
@@ -410,7 +410,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     await page.reload();
     await abrirBea(page);
     await expect(page.getByText(/Tu tarifa de clase suelta no vale para este tipo de clase/)).toBeVisible();
-    await expect(page.getByRole('button', { name: /Cobrar .* y añadirla/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Cobrar .* y agregarla/ })).toHaveCount(0);
   });
 
   // Ana tiene su clase suelta en un recibo que cuelga de su reserva (`rec-suelta-r1`).
@@ -438,7 +438,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
 
   test('quitarla a tiempo: recupera su clase suelta para otro día, y el dinero no se devuelve solo', async ({ page }) => {
     const cancelaciones = await quitarAAna(page, { estado: 'COBRADO', fecha_cobro: HOY, metodo_cobro: 'EFECTIVO' }, { bonoDevuelto: true, tardia: false });
-    await expect(page.getByText(/Recupera su clase suelta para otro día\. Si prefieres devolverle el dinero, márcalo en Cobros/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Recupera su clase suelta para otro día\. Si preferís devolverle el dinero, marcalo en Cobros/)).toBeVisible({ timeout: 30_000 });
     expect(cancelaciones).toEqual([{ reservaId: 'r1' }]);
   });
 
@@ -452,7 +452,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
     const cancelaciones = await quitarAAna(page, {
       suscripcion_id: null, estado: 'COBRADO', importe_devuelto: 5, fecha_cobro: HOY, metodo_cobro: 'EFECTIVO',
     }, { bonoDevuelto: false, tardia: false });
-    await expect(page.getByText(/Pagó 10,00 € por esta clase: si se lo devuelves, márcalo en Cobros/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Pagó 10,00 € por esta clase: si se lo devolvés, marcalo en Cobros/)).toBeVisible({ timeout: 30_000 });
     expect(cancelaciones).toEqual([{ reservaId: 'r1' }]);
   });
 });
@@ -465,7 +465,7 @@ test.describe('Cobrar la clase suelta al añadir a un cliente', () => {
 // suscripción y su recibo PENDIENTE (nunca cobrado desde el navegador) y, después,
 // la plaza, sin clase suelta.
 // ─────────────────────────────────────────────────────────────────────────────
-test.describe('Darle la cuota al añadirla a la clase', () => {
+test.describe('Darle la cuota al agregarla a la clase', () => {
   async function conCuota(page: Page, opts: {
     altaStatus?: number; ventasTPV?: unknown[];
     /** Lo que Bea ya tiene (filas de `suscripciones`). */
@@ -507,7 +507,7 @@ test.describe('Darle la cuota al añadirla a la clase', () => {
     await expect(boton).toContainText('60,00 €');
     await boton.click();
 
-    await expect(page.getByText('Cuota «Mensual» asignada a Bea (recibo de 60,00 € pendiente en Cobros) · Bea añadida a la clase'))
+    await expect(page.getByText('Cuota «Mensual» asignada a Bea (recibo de 60,00 € pendiente en Cobros) · Bea agregada a la clase'))
       .toBeVisible({ timeout: 30_000 });
     // Primero la cuota y su recibo, y después la plaza.
     expect(orden).toEqual(['cuota', 'recibo', 'reserva']);

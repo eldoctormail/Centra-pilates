@@ -98,7 +98,7 @@ test('un rango distinto sí prorroga, y solo los días que no se habían sumado'
 
 // ─── Una sola transacción, solo servidor ────────────────────────────────────
 
-test('sumar y apuntar van en la misma función, con el estudio bloqueado antes de contar', () => {
+test('sumar y anotar van en la misma función, con el estudio bloqueado antes de contar', () => {
   const bloqueo = CUERPO.indexOf("pg_advisory_xact_lock(hashtext('prorroga_cierre:' || p_studio_id))");
   assert.ok(bloqueo > 0, 'sin bloqueo, dos cierres guardados a la vez contarían los mismos días como libres');
   assert.ok(bloqueo < CUERPO.indexOf('select count(*)::int into v_dias'));

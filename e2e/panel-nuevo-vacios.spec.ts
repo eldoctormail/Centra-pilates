@@ -36,28 +36,28 @@ test('Libreta: sin clientes activos, enseña qué llevará y lleva a dar de alta
   await expect(v.getByRole('heading', { name: 'Tu libreta, por si cae internet' })).toBeVisible({ timeout: 60_000 });
   await expect(v.getByRole('listitem')).toHaveCount(3);
   await expect(v.getByRole('link', { name: 'Dar de alta a mi primer cliente' })).toHaveAttribute('href', '/clientas?nuevo=1');
-  await expect(v.getByRole('link', { name: 'Tráelas de tu programa anterior' })).toHaveAttribute('href', '/migracion');
+  await expect(v.getByRole('link', { name: 'Traelas de tu programa anterior' })).toHaveAttribute('href', '/migracion');
   // La hoja vacía no se pinta (no hay nada que imprimir).
   await expect(page.getByText('No hay clientes activos todavía.')).toHaveCount(0);
 });
 
-test('Paquetes › Productos de la caja: sin productos, los ejemplos y «Añadir mi primer producto» abre el alta', async ({ page }) => {
+test('Paquetes › Productos de la caja: sin productos, los ejemplos y «Agregar mi primer producto» abre el alta', async ({ page }) => {
   await vacio(page);
   await ir(page, 'productos');
   await page.getByRole('button', { name: 'Productos de la caja', exact: true }).first().click({ timeout: 60_000 });
   const v = vacia(page);
-  await expect(v.getByRole('heading', { name: 'Vende algo más que clases' })).toBeVisible();
+  await expect(v.getByRole('heading', { name: 'Vendé algo más que clases' })).toBeVisible();
   await expect(v.getByText('Calcetines antideslizantes')).toBeVisible();
-  await v.getByRole('button', { name: 'Añadir mi primer producto' }).click();
+  await v.getByRole('button', { name: 'Agregar mi primer producto' }).click();
   await expect(page.getByRole('heading', { name: 'Nuevo producto' })).toBeVisible();
 });
 
-test('Equipo › Actividad: sin movimientos, dice qué se apunta aquí (sin botón: se llena solo)', async ({ page }) => {
+test('Equipo › Actividad: sin movimientos, dice qué se apunta acá (sin botón: se llena solo)', async ({ page }) => {
   await vacio(page);
   await ir(page, 'equipo');
   await page.getByRole('tab', { name: 'Actividad', exact: true }).first().click({ timeout: 60_000 });
   const v = vacia(page);
-  await expect(v.getByRole('heading', { name: 'Aquí verás quién ha hecho qué' })).toBeVisible();
+  await expect(v.getByRole('heading', { name: 'Acá verás quién ha hecho qué' })).toBeVisible();
   await expect(v.getByRole('listitem')).toHaveCount(3);
   await expect(v.getByRole('button')).toHaveCount(0);
   await expect(page.getByText('Todavía no hay movimientos registrados.')).toHaveCount(0);

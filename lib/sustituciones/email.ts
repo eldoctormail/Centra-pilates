@@ -31,8 +31,8 @@ export async function enviarEmailContactoSustituta(params: Marca & {
   // Firma Centra: `logoUrl`/`colorPrimario` se aceptan pero ya no pintan.
   const html = correoContactoSustituta({ toName, estudioNombre, claseNombre, cuando, url, recordatorio });
   const asunto = recordatorio
-    ? `Recordatorio: ¿puedes cubrir ${claseNombre}? — ${estudioNombre}`
-    : `¿Puedes cubrir ${claseNombre}? — ${estudioNombre}`;
+    ? `Recordatorio: ¿podés cubrir ${claseNombre}? — ${estudioNombre}`
+    : `¿Podés cubrir ${claseNombre}? — ${estudioNombre}`;
   return enviar(to, asunto, html, 'Centra');
 }
 

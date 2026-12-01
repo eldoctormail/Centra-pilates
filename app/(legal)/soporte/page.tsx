@@ -25,37 +25,37 @@ export default function Soporte() {
       <h2>Si vas a clase en un estudio</h2>
       <p>
         Tus reservas, tus bonos, tu cuota y tus pagos los gestiona tu estudio. Para cambiar una reserva, una
-        devolución o cualquier duda sobre una clase, escríbele: en la app tienes su teléfono, su correo y cómo
+        devolución o cualquier duda sobre una clase, escribile: en la app tenés su teléfono, su correo y cómo
         llegar en <strong>Ayuda</strong>.
       </p>
 
       <h2>Problemas con la app o con tu cuenta</h2>
       <p>
-        Si la app no funciona, no puedes entrar o algo no se ve bien, escríbenos a{' '}
-        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>. Cuéntanos qué estabas haciendo, el modelo de tu
-        teléfono y, si puedes, una captura de pantalla.
+        Si la app no funciona, no podés entrar o algo no se ve bien, escribinos a{' '}
+        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>. Contanos qué estabas haciendo, el modelo de tu
+        teléfono y, si podés, una captura de pantalla.
       </p>
 
       <h2>Borrar tu cuenta</h2>
       <p>
         Desde la app: <strong>Perfil → Privacidad y datos → Borrar mi cuenta de Centra</strong>. Se borra al
         momento y ya no podrás entrar con ella en ningún estudio. Cada estudio conserva tu ficha y lo que la ley le
-        obliga a guardar, como facturas y pagos. Si alguna vez entraste con Apple, quita también {LEGAL.marca} en
+        obliga a guardar, como facturas y pagos. Si alguna vez entraste con Apple, quitá también {LEGAL.marca} en
         los Ajustes del iPhone, en tu cuenta de Apple → Iniciar sesión con Apple.
       </p>
 
       <h2>Que un estudio borre tus datos</h2>
       <p>
-        Si además quieres que tu estudio borre los datos que tiene de ti, pídeselo desde la app:{' '}
+        Si además querés que tu estudio borre los datos que tiene de vos, pedíselo desde la app:{' '}
         <strong>Perfil → Privacidad y datos → Solicitar la eliminación de mis datos</strong>. La solicitud le llega a
-        tu estudio, que es el responsable de tus datos y la gestiona en un plazo máximo de 30 días. También puedes
+        tu estudio, que es el responsable de tus datos y la gestiona en un plazo máximo de 30 días. También podés
         escribir a <a href={`mailto:${LEGAL.emailPrivacidad}`}>{LEGAL.emailPrivacidad}</a>. Más detalle en la{' '}
         <a href="/privacidad">política de privacidad</a>.
       </p>
 
-      <h2>Si tienes un estudio</h2>
+      <h2>Si tenés un estudio</h2>
       <p>
-        La guía de cada pantalla está en el <Link href="/ayuda">Centro de Ayuda</Link>. Desde el panel también puedes
+        La guía de cada pantalla está en el <Link href="/ayuda">Centro de Ayuda</Link>. Desde el panel también podés
         escribirnos directamente.
       </p>
     </>

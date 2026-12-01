@@ -59,7 +59,7 @@ test('P-5: esta socia ya usó este código (aunque no tenga usosMax) → rechaza
     hoyISO: HOY, subtotal: 50, esNueva: false, codigosYaUsados: new Set([c.id]),
   });
   assert.equal(r.ok, false);
-  if (!r.ok) assert.match(r.motivo, /ya has usado/i);
+  if (!r.ok) assert.match(r.motivo, /ya usaste/i);
 });
 
 test('P-5: el mismo código lo puede usar OTRA socia sin problema', () => {
@@ -72,7 +72,7 @@ test('P-5: el mismo código lo puede usar OTRA socia sin problema', () => {
   assert.equal(r.ok, true);
 });
 
-test('P-5: una invitada sin socioId (codigosYaUsados vacío) no se bloquea aquí', () => {
+test('P-5: una invitada sin socioId (codigosYaUsados vacío) no se bloquea acá', () => {
   // El cierre real para la invitada vive en el UNIQUE de BD al consumir, no en
   // esta comprobación previa — ver lib/billing/codigos-ya-usados.ts.
   const c = codigo({ codigo: 'AMIGAS20', usosMax: null });

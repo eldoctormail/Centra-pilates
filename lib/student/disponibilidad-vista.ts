@@ -24,7 +24,7 @@ export function textoResumenDisponibilidad(r: ResumenDisponibilidad): string | n
   if (r.franjas === 0) return null;
   const franjas = `${r.franjas} ${r.franjas === 1 ? 'franja' : 'franjas'}`;
   const dias = `${r.dias} ${r.dias === 1 ? 'día' : 'días'}`;
-  return `Puedes cubrir ${franjas} en ${dias}`;
+  return `Podés cubrir ${franjas} en ${dias}`;
 }
 
 /** Si el día ya está entero, se vacía; si no, se completa. No toca los demás días. */

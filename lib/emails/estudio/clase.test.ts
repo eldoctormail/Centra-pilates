@@ -58,9 +58,9 @@ test('sin url no se pinta un botón que no lleva a ninguna parte', () => {
 });
 
 test('la intro de la propietaria sustituye al párrafo de fábrica', () => {
-  const html = correoReserva({ ...BASE, intro: 'Qué alegría verte por aquí, Ana.' });
-  assert.match(html, /Qué alegría verte por aquí/);
-  assert.ok(!html.includes('ya tienes sitio en'), 'el texto de fábrica debería haberse ido');
+  const html = correoReserva({ ...BASE, intro: 'Qué alegría verte por acá, Ana.' });
+  assert.match(html, /Qué alegría verte por acá/);
+  assert.ok(!html.includes('ya tenés sitio en'), 'el texto de fábrica debería haberse ido');
 });
 
 test('los colores y la fuente de ESTA plantilla mandan sobre la marca del estudio', () => {
@@ -107,7 +107,7 @@ test('el logo y el pie propios de la plantilla se respetan', () => {
 test('con cuerpo propio manda su texto, pero el correo sigue siendo suyo de marca', () => {
   const html = correoReserva({
     ...BASE,
-    personalizacion: { cuerpo: '# Nos vemos, Ana\n\nTrae **calcetines**.\n\n{datos}\n\n{boton}' },
+    personalizacion: { cuerpo: '# Nos vemos, Ana\n\nTraé **calcetines**.\n\n{datos}\n\n{boton}' },
   });
   assert.match(html, /Nos vemos, Ana/);
   assert.ok(!html.includes('Tu lugar está reservado'), 'no puede haber dos titulares');
@@ -134,7 +134,7 @@ test('la cancelación no lleva foto y tacha lo que ya no existe', () => {
   // Fecha y hora tachadas; sala e instructora no (siguen existiendo).
   const tachados = [...html.matchAll(/line-through[^>]*>([^<]+)</g)].map(m => m[1]);
   assert.deepEqual(tachados, ['Lunes 4 de agosto', '09:00']);
-  assert.ok(!html.includes('mso-padding-alt'), 'no hay nada que pulsar en una clase cancelada');
+  assert.ok(!html.includes('mso-padding-alt'), 'no hay nada que tocar en una clase cancelada');
 });
 
 test('la devolución del bono se dice, no se supone', () => {

@@ -75,7 +75,7 @@ test.describe('Configuración · peticiones de clase fija desde la app', () => {
 
   // ── Quién aprueba las plazas fijas que piden ──
 
-  test('de serie las apruebas tú (como siempre), y el porcentaje no se enseña hasta elegir que se den solas', async ({ page }) => {
+  test('de serie las aprobás vos (como siempre), y el porcentaje no se enseña hasta elegir que se den solas', async ({ page }) => {
     await abrirAjuste(page);
     const grupo = page.getByTestId('aprobacion-plaza-fija');
     await expect(grupo.getByRole('radio', { name: /La apruebo yo/ })).toBeChecked();

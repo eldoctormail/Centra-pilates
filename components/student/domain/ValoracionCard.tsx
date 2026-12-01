@@ -50,7 +50,7 @@ export function ValoracionCard({ studioId, href }: { studioId: string; href: str
 
       <div className="stack" style={{ ['--gap' as string]: 'var(--s-1)' }}>
         <p className="t-card-title">
-          {empezada ? 'Sigue donde lo dejaste' : 'Cuéntanos cómo empiezas'}
+          {empezada ? 'Seguí donde lo dejaste' : 'Contanos cómo empezás'}
         </p>
         <p className="t-small t-dim">
           {empezada

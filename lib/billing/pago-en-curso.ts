@@ -37,14 +37,14 @@ export type QueSePaga = 'recibo' | 'compra' | 'clase';
  */
 export function mensajePagoEnCurso(que: QueSePaga): string {
   const nada = 'En este intento no se te ha cobrado nada.';
-  const otraPantalla = 'Si lo tienes abierto en otra pantalla, termínalo allí';
+  const otraPantalla = 'Si lo tenés abierto en otra pantalla, terminalo allí';
   switch (que) {
     case 'recibo':
-      return `No podemos preparar este pago: hace un momento se abrió otro pago de este mismo recibo con otros datos. ${nada} ${otraPantalla}; si no, vuelve a intentarlo dentro de un minuto.`;
+      return `No podemos preparar este pago: hace un momento se abrió otro pago de este mismo recibo con otros datos. ${nada} ${otraPantalla}; si no, volvé a intentarlo dentro de un minuto.`;
     case 'compra':
-      return `No podemos preparar este pago: hace un momento hubo otro intento de esta misma compra con otros datos (por ejemplo, otro precio o la matrícula). ${nada} ${otraPantalla}; si no, vuelve a intentarlo dentro de un minuto.`;
+      return `No podemos preparar este pago: hace un momento hubo otro intento de esta misma compra con otros datos (por ejemplo, otro precio o la matrícula). ${nada} ${otraPantalla}; si no, volvé a intentarlo dentro de un minuto.`;
     case 'clase':
-      return `No podemos preparar este pago: hace poco hubo otro intento de pagar esta misma clase con otros datos (por ejemplo, otro precio o la matrícula). ${nada} ${otraPantalla}; si no, escribe al estudio y te ayudará a reservar.`;
+      return `No podemos preparar este pago: hace poco hubo otro intento de pagar esta misma clase con otros datos (por ejemplo, otro precio o la matrícula). ${nada} ${otraPantalla}; si no, escribí al estudio y te ayudará a reservar.`;
   }
 }
 

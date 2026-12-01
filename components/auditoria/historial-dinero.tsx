@@ -75,7 +75,7 @@ export function HistorialDinero({ studioId, socioId }: { studioId: string; socio
       {/* Una línea y, desplegado, el detalle de lo que entra y lo que no (rediseño de
           Cobros, 2-oct-2026): el párrafo entero tapaba la lista. */}
       <div className="max-w-prose space-y-1 text-[13px] text-muted-foreground">
-        <p>Lo que tu equipo hace con el dinero: quién, cuándo y qué había antes. Solo lo ves tú.</p>
+        <p>Lo que tu equipo hace con el dinero: quién, cuándo y qué había antes. Solo lo ves vos.</p>
         <details className="group">
           <summary className="cursor-pointer select-none text-[13px] font-medium text-brand-medio hover:underline">Qué se registra</summary>
           <p className="mt-1.5 text-xs">
@@ -84,7 +84,7 @@ export function HistorialDinero({ studioId, socioId }: { studioId: string; socio
             como cobrado a mano o como cobrado por el banco, lo vuelve a pasar por el banco, vende una clase suelta en el
             calendario, lanza un cobro con el método de pago guardado («Cobrar con su tarjeta» o aprobar una propuesta en
             Automatizaciones), devuelve una venta de la caja, emite una factura rectificativa o aprueba cobrar una
-            penalización, queda aquí: quién, cuándo y qué valor había antes.
+            penalización, queda acá: quién, cuándo y qué valor había antes.
             No incluye los cobros automáticos ni lo que confirma Stripe, ni un intento de cobro que el banco rechaza
             (no cambia ningún dato). Las ventas de la caja y sus entradas y salidas de efectivo llevan su propio
             registro, con quién las hizo, en Caja. Todavía no recoge lo que se importa desde otra plataforma.
@@ -123,7 +123,7 @@ export function HistorialDinero({ studioId, socioId }: { studioId: string; socio
         <div className="rounded-xl border border-dashed border-border px-4 py-8 text-center">
           <p className="text-sm font-semibold text-foreground">No hay cambios registrados</p>
           <p className="text-xs text-muted-foreground mt-1">
-            Desde hoy, lo que haga tu equipo con el dinero quedará aquí con quién lo hizo y el valor de antes.
+            Desde hoy, lo que haga tu equipo con el dinero quedará acá con quién lo hizo y el valor de antes.
           </p>
         </div>
       ) : (

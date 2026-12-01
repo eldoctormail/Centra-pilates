@@ -56,7 +56,7 @@ export function ColumnaCalendario({
           onChange={e => onSoloConApuntadas(e.target.checked)}
           className="size-4 rounded border-border accent-[color:var(--primary)]"
         />
-        Solo con clientes apuntados
+        Solo con clientes anotados
       </label>
 
       {tipos.length > 0 && <Lista titulo="Clases" filas={tipos} onAlternar={onTipo} conPunto />}

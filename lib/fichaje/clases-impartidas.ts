@@ -202,10 +202,10 @@ export async function empezarClase(
   if (t < Date.parse(s.inicio) - MIN_ANTES_EMPEZAR * MIN) {
     return { ok: false, status: 409, error: `Podrás empezarla ${MIN_ANTES_EMPEZAR} minutos antes de la hora.` };
   }
-  if (t > Date.parse(s.fin)) return { ok: false, status: 409, error: 'Esta clase ya ha terminado: confírmala desde Hoy.' };
+  if (t > Date.parse(s.fin)) return { ok: false, status: 409, error: 'Esta clase ya ha terminado: confirmala desde Hoy.' };
 
   const existente = (await filasDe(admin, c, [s.id])).get(s.id);
-  if (existente?.estado === 'NO_DADA') return { ok: false, status: 409, error: 'Dijiste que esta clase no la dabas. Si sí la das, avisa al estudio.' };
+  if (existente?.estado === 'NO_DADA') return { ok: false, status: 409, error: 'Dijiste que esta clase no la dabas. Si sí la das, avisá al estudio.' };
   if (existente) return { ok: true, yaEmpezada: true, jornadaAbierta: false };
 
   // Empezar una clase cierra la que siguiera en curso (clases seguidas).
@@ -258,7 +258,7 @@ export async function cambiarFinClase(
   const inicioReal = Date.parse(fila.inicio_real);
   if (fin.getTime() <= inicioReal) {
     if (fin.getTime() < Math.floor(inicioReal / MIN) * MIN) {
-      return { ok: false, status: 400, error: `La empezaste a las ${horaEstudio(fila.inicio_real)}: pon una hora de fin posterior.` };
+      return { ok: false, status: 400, error: `La empezaste a las ${horaEstudio(fila.inicio_real)}: poné una hora de fin posterior.` };
     }
     fin = new Date(inicioReal + 1000);
   }
@@ -304,7 +304,7 @@ export async function confirmarClases(
       const fin = it.fin?.getTime();
       const margen = HORAS_MARGEN_OTRO_HORARIO * 60 * MIN;
       if (!ini || !fin || Number.isNaN(ini) || Number.isNaN(fin) || fin <= ini) {
-        errores.push({ sesionId: s.id, error: 'Revisa el horario: el fin tiene que ser posterior al inicio.' }); continue;
+        errores.push({ sesionId: s.id, error: 'Revisá el horario: el fin tiene que ser posterior al inicio.' }); continue;
       }
       if (ini < Date.parse(s.inicio) - margen || fin > Date.parse(s.fin) + margen || fin > ahora.getTime() + 5 * MIN) {
         errores.push({ sesionId: s.id, error: 'Ese horario está demasiado lejos del de la clase.' }); continue;

@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
   // (`/api/terminal/reconciliar`). `reconciliaciones_pos` no tiene política para
   // `authenticated`, así que sin esto la ruta daba más que la propia BD.
   if (!puedeMoverDinero(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver los cobros de la caja.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver los cobros de la caja.' }, { status: 403 });
   }
 
   const { data, error } = await admin

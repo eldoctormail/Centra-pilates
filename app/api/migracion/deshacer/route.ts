@@ -39,6 +39,6 @@ export async function POST(req: NextRequest) {
     if (!r.ok) return NextResponse.json({ error: r.error, borrados: r.borrados }, { status: 409 });
     return NextResponse.json(r);
   } catch (err) {
-    return errorInterno('migracion/deshacer:POST', err, 'No se ha podido deshacer la migración. Vuelve a intentarlo.');
+    return errorInterno('migracion/deshacer:POST', err, 'No se ha podido deshacer la migración. Volvé a intentarlo.');
   }
 }

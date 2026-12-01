@@ -120,7 +120,7 @@ export function DeudaClienta({ socioId, onCobrado }: { socioId: string; onCobrad
         if (esError(r)) { setError(r.error); setFase({ f: 'quieto' }); return; }
         if (r.cobrado) { setFase({ f: 'hecho', reciboId }); onCobrado(); return; }
         if (esEstadoFinal(r.pagoEstado)) {
-          setError(r.motivo ?? 'El cobro no ha salido. Puedes volver a intentarlo.');
+          setError(r.motivo ?? 'El cobro no ha salido. Podés volver a intentarlo.');
           setFase({ f: 'quieto' });
           return;
         }
@@ -184,7 +184,7 @@ export function DeudaClienta({ socioId, onCobrado }: { socioId: string; onCobrad
         ...prev,
         aviso: esError(r)
           ? 'No hemos podido confirmar la cancelación. Espera: no cobres con otro método hasta que se aclare.'
-          : 'No se ha podido cancelar: el cobro sigue en marcha. Espera a que termine; no cobres con otro método.',
+          : 'No se ha podido cancelar: el cobro sigue en marcha. Esperá a que termine; no cobres con otro método.',
       }
       : prev));
   }

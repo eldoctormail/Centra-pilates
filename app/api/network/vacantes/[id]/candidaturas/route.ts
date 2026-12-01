@@ -30,7 +30,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   // BLOQUEADO_RECEPCION (lib/permisos-reglas.ts): quitarle el listado es una
   // decisión de producto, no un arreglo de seguridad evidente.
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver las candidaturas.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver las candidaturas.' }, { status: 403 });
   }
 
   const { id } = await params;

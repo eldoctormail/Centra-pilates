@@ -11,5 +11,5 @@ export function cuerpoSinHuecosHoy(clases: ReadonlyArray<{ fecha: string; plazas
   const manana = addDias(hoy, 1);
   const n = clases.filter((c) => c.fecha === manana && c.plazasLibres > 0).length;
   if (n > 0) return `Mañana hay ${n} ${n === 1 ? 'clase' : 'clases'} con lugar libre.`;
-  return 'Mira el horario de los próximos días.';
+  return 'Mirá el horario de los próximos días.';
 }

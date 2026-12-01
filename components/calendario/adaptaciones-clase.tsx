@@ -65,7 +65,7 @@ export function AdaptacionesClase({ alertas, puedePreparar, preparando, preparac
           {alertas.map((a, i) => <li key={i} className="text-[12.5px] leading-snug text-foreground">· {a}</li>)}
         </ul>
       )}
-      {error && <p className="mt-1.5 pl-6 text-[12px] text-destructive">No se pudo generar la preparación. Inténtalo de nuevo.</p>}
+      {error && <p className="mt-1.5 pl-6 text-[12px] text-destructive">No se pudo generar la preparación. Intentalo de nuevo.</p>}
       {preparacion && (
         <div className="mt-2.5 space-y-2 rounded-lg border border-border bg-card p-3">
           <div className="flex items-start justify-between gap-2">
@@ -84,7 +84,7 @@ export function AdaptacionesClase({ alertas, puedePreparar, preparando, preparac
               <ul className="space-y-0.5">{preparacion.variantes.map((v, i) => <li key={i} className="text-[12px] leading-snug text-foreground">· {v}</li>)}</ul>
             </div>
           )}
-          <p className="text-[11px] italic text-muted-foreground">Sugerencia de IA: revísala antes de aplicarla. No es consejo médico.</p>
+          <p className="text-[11px] italic text-muted-foreground">Sugerencia de IA: revisala antes de aplicarla. No es consejo médico.</p>
         </div>
       )}
     </div>

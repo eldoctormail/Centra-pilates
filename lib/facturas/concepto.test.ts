@@ -42,7 +42,7 @@ test('sin concepto, a la AEAT le llega la descripción de siempre', () => {
 
 // Un registro RECHAZADO congela toda la cadena posterior del estudio, así que
 // pasarse del tope del XSD no es un detalle cosmético.
-test('se acota al tope del XSD, y sin añadir puntos suspensivos', () => {
+test('se acota al tope del XSD, y sin agregar puntos suspensivos', () => {
   const largo = 'B'.repeat(MAX_DESCRIPCION_AEAT + 50);
   const r = descripcionAeatDeFactura({ concepto: largo });
   assert.equal(r.length, MAX_DESCRIPCION_AEAT);

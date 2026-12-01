@@ -114,7 +114,7 @@ export function AccionesEstudio({ id, plan, suspendido, motivo, reviewBoost, api
             !confirmandoPrueba ? (
               <button type="button" disabled={ocupado} onClick={() => setConfirmandoPrueba(true)}
                 className="mt-2 px-3 py-1.5 rounded-lg text-[12.5px] font-bold bg-brand text-brand-foreground disabled:opacity-50">
-                Añadir {DIAS_AMPLIACION_PRUEBA} días…
+                Agregar {DIAS_AMPLIACION_PRUEBA} días…
               </button>
             ) : (
               <div className="mt-2 flex flex-col gap-2">
@@ -238,7 +238,7 @@ export function AccionesEstudio({ id, plan, suspendido, motivo, reviewBoost, api
               ? `Vinculado al gym ${wellhub.gymId}${wellhub.productoId ? `, producto ${wellhub.productoId}` : ' (sin producto: no publica hasta tenerlo)'}. `
               : 'Sin vincular. '}
             {wellhub.credenciales
-              ? 'Publica las clases con plazas cedidas a Wellhub si el estudio tiene activado «Vendo en Wellhub».'
+              ? 'Publicá las clases con plazas cedidas a Wellhub si el estudio tiene activado «Vendo en Wellhub».'
               : 'Centra aún no tiene las credenciales de Wellhub: se puede vincular, pero no se publica nada hasta tenerlas.'}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -264,7 +264,7 @@ export function AccionesEstudio({ id, plan, suspendido, motivo, reviewBoost, api
 
         {error && <p className="text-[12.5px] text-red-600">{error}</p>}
         {aviso && <p className="text-[12.5px] text-emerald-700">{aviso}</p>}
-        <p className="text-[11.5px] text-muted-foreground">Todo lo de aquí queda registrado en la auditoría con tu nombre.</p>
+        <p className="text-[11.5px] text-muted-foreground">Todo lo de acá queda registrado en la auditoría con tu nombre.</p>
       </div>
     </section>
   );

@@ -61,7 +61,7 @@ test('pagar un recibo: ni matrícula ni «reservar», y reintentar en un minuto 
 test('una compra suelta reintenta en un minuto; una clase concreta (clave sin tiempo) va al estudio', () => {
   assert.match(mensajePagoEnCurso('compra'), /dentro de un minuto/);
   assert.doesNotMatch(mensajePagoEnCurso('clase'), /dentro de un minuto/);
-  assert.match(mensajePagoEnCurso('clase'), /escribe al estudio y te ayudará a reservar/);
+  assert.match(mensajePagoEnCurso('clase'), /escribí al estudio y te ayudará a reservar/);
   for (const q of ['recibo', 'compra', 'clase'] as const) assert.match(mensajePagoEnCurso(q), /no se te ha cobrado nada/);
 });
 

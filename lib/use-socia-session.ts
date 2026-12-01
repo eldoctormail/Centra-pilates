@@ -127,7 +127,7 @@ export function useSociaSession(slug: string) {
     // Mismo filtro que lib/portal-auth.tsx: Supabase a veces devuelve un
     // `message` que no es texto para una persona (p. ej. un "{}" en crudo
     // cuando el token de captcha ha caducado entre verificarlo y enviar).
-    return error ? { error: mensajeSeguro(error.message, 'No se ha podido enviar el enlace. Inténtalo de nuevo en unos segundos.') } : { ok: true };
+    return error ? { error: mensajeSeguro(error.message, 'No se ha podido enviar el enlace. Intentalo de nuevo en unos segundos.') } : { ok: true };
   }, [slug]);
 
   // Login del día a día, sin depender de un viaje de email + almacenamiento de
@@ -142,8 +142,8 @@ export function useSociaSession(slug: string) {
     if (!error) return { ok: true };
     const msg = error.message.toLowerCase();
     if (msg.includes('invalid login credentials')) return { error: 'Email o contraseña incorrectos.' };
-    if (msg.includes('rate limit') || msg.includes('too many')) return { error: 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.' };
-    return { error: mensajeSeguro(error.message, 'No se ha podido iniciar sesión. Inténtalo de nuevo en unos segundos.') };
+    if (msg.includes('rate limit') || msg.includes('too many')) return { error: 'Demasiados intentos. Esperá un minuto y volvé a intentarlo.' };
+    return { error: mensajeSeguro(error.message, 'No se ha podido iniciar sesión. Intentalo de nuevo en unos segundos.') };
   }, []);
 
   // Requiere una sesión de Supabase ya autenticada (por el magic link de
@@ -152,7 +152,7 @@ export function useSociaSession(slug: string) {
   // Copia literal del mismo método en lib/portal-auth.tsx.
   const establecerPassword = useCallback(async (password: string): Promise<{ ok: true } | { error: string }> => {
     const { error } = await supabasePortal.auth.updateUser({ password });
-    return error ? { error: mensajeSeguro(error.message, 'No se ha podido guardar la contraseña. Inténtalo de nuevo en unos segundos.') } : { ok: true };
+    return error ? { error: mensajeSeguro(error.message, 'No se ha podido guardar la contraseña. Intentalo de nuevo en unos segundos.') } : { ok: true };
   }, []);
 
   const logout = useCallback(async () => {

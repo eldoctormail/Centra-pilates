@@ -204,8 +204,8 @@ export function mensajeMaxPorDia(tiene: number, max: number, inicioISO: string):
   const fecha = fechaLargaEstudio(inicioISO);
   const cuantas = tiene === 1 ? 'una clase' : `${tiene} clases`;
   return max === 1
-    ? `Ya tienes ${cuantas} el ${fecha}: en este estudio se reserva como mucho una al día.`
-    : `Ya tienes ${cuantas} el ${fecha}: en este estudio se reservan como mucho ${max} al día.`;
+    ? `Ya tenés ${cuantas} el ${fecha}: en este estudio se reserva como mucho una al día.`
+    : `Ya tenés ${cuantas} el ${fecha}: en este estudio se reservan como mucho ${max} al día.`;
 }
 
 // Plazas realmente ocupadas en una sesión: solo cuentan las confirmadas o ya

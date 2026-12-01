@@ -46,7 +46,7 @@ const letraDeLaLista = (page: Page) => page.evaluate(() => {
   return { pequenos, cortados };
 });
 
-test.describe('Calendario en un móvil de 375×812', () => {
+test.describe('Calendario en un celular de 375×812', () => {
   test.use(MOVIL);
 
   test('la semana es una lista que se lee: hora, clase, sala e instructora, sin nada de lado', async ({ page }) => {

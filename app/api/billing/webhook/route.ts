@@ -224,7 +224,7 @@ async function acreditarCompraDePack(admin: SupabaseClient, s: Stripe.Checkout.S
     Sentry.captureMessage('[billing webhook] pack de consultas pagado que no se puede acreditar', {
       level: 'error', tags: { area: 'cobros', tipo: 'ia-pack-invalido' },
       extra: { sessionId: s.id, motivo: d.motivo, eventType: tipo, paymentStatus: s.payment_status,
-        queHacer: 'Revisa la sesión en Stripe: si se cobró, reembólsala (el reembolso deja el pack retirado y no reintenta).' },
+        queHacer: 'Revisá la sesión en Stripe: si se cobró, reembolsala (el reembolso deja el pack retirado y no reintenta).' },
     });
     return;
   }

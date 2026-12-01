@@ -39,19 +39,19 @@ export const maxDuration = 120;
 
 const SIN_IA = (motivo: 'tope_cuenta' | 'tope_estudio' | 'tope_total' | 'error' | 'tiempo' | 'sin_clave'): string => {
   switch (motivo) {
-    case 'tope_cuenta': return `Hoy ya has buscado ${TOPE_BUSQUEDAS_CUENTA_DIA} veces las fiestas locales. Vuelve mañana, o añádelas a mano.`;
-    case 'tope_estudio': return `Hoy ya se han buscado ${TOPE_BUSQUEDAS_ESTUDIO_DIA} veces las fiestas locales de tu estudio. Vuelve mañana, o añádelas a mano.`;
-    case 'tope_total': return 'Ahora mismo no podemos buscar las fiestas locales. Inténtalo mañana, o añádelas a mano.';
-    case 'tiempo': return 'La búsqueda de las fiestas locales ha tardado demasiado. Inténtalo otra vez en un rato, o añádelas a mano.';
-    case 'sin_clave': return 'La búsqueda de fiestas locales no está disponible ahora. Añádelas a mano.';
-    default: return 'No hemos podido buscar las fiestas locales ahora. Inténtalo en un rato, o añádelas a mano.';
+    case 'tope_cuenta': return `Hoy ya buscaste ${TOPE_BUSQUEDAS_CUENTA_DIA} veces las fiestas locales. Volvé mañana, o agregalas a mano.`;
+    case 'tope_estudio': return `Hoy ya se han buscado ${TOPE_BUSQUEDAS_ESTUDIO_DIA} veces las fiestas locales de tu estudio. Volvé mañana, o agregalas a mano.`;
+    case 'tope_total': return 'Ahora mismo no podemos buscar las fiestas locales. Intentalo mañana, o agregalas a mano.';
+    case 'tiempo': return 'La búsqueda de las fiestas locales ha tardado demasiado. Intentalo otra vez en un rato, o agregalas a mano.';
+    case 'sin_clave': return 'La búsqueda de fiestas locales no está disponible ahora. Agregalas a mano.';
+    default: return 'No hemos podido buscar las fiestas locales ahora. Intentalo en un rato, o agregalas a mano.';
   }
 };
 
 export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (!puedeGestionarSede(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (!puedeGestionarSede(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
   const studioId = sesion.studioId;
 
   const limited = await enforceRateLimit(req, 'festivos-buscar', { max: 6, windowSeconds: 60 }, studioId);
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as { localidad?: unknown } | null;
   const localidad = limpiarLocalidad(body?.localidad);
   if (!localidad) {
-    return NextResponse.json({ error: 'Escribe el nombre de tu localidad (por ejemplo, Madrid o Sabadell) o su código postal.' }, { status: 400 });
+    return NextResponse.json({ error: 'Escribí el nombre de tu localidad (por ejemplo, Madrid o Sabadell) o su código postal.' }, { status: 400 });
   }
 
   const admin = getSupabaseAdmin();
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
   const hoy = hoyEnEstudio();
   const { desde, hasta, anios } = rangoDeBusqueda(hoy);
   const ubicacion = await ubicacionDelEstudio(admin, studioId);
-  if (ubicacion === 'error') return NextResponse.json({ error: 'No se han podido buscar los feriados. Inténtalo de nuevo.' }, { status: 500 });
+  if (ubicacion === 'error') return NextResponse.json({ error: 'No se han podido buscar los feriados. Intentalo de nuevo.' }, { status: 500 });
   // La lista del estudio trae sola los oficiales de su DIRECCIÓN; la búsqueda,
   // los de lo escrito (o, si es su misma ciudad, los de la dirección).
   const zonaLista = zonaDeUbicacion(ubicacion);
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
   const oficiales = oficialesDeBusqueda(zona, desde, hasta);
 
   const guardados = await festivosGuardadosEntre(admin, studioId, desde, hasta);
-  if (guardados === 'error') return NextResponse.json({ error: 'No se han podido buscar los feriados. Inténtalo de nuevo.' }, { status: 500 });
+  if (guardados === 'error') return NextResponse.json({ error: 'No se han podido buscar los feriados. Intentalo de nuevo.' }, { status: 500 });
   const enLista = new Set([
     ...(zonaLista ? festivosEntre(zonaLista, desde, hasta).map((f) => f.fecha) : []),
     ...guardados.map((g) => g.fecha),

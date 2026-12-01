@@ -85,7 +85,7 @@ export function PildoraPonEnMarcha({ variante }: { variante: 'escritorio' | 'mov
         aria-expanded={abierta}
         aria-controls={abierta ? idMenu : undefined}
         onClick={() => setAbiertaEn(abierta ? null : pathname)}
-        aria-label={`Abrir «Pon en marcha tu estudio»: ${pasos.hechas} de ${pasos.total} hechos`}
+        aria-label={`Abrir «Poné en marcha tu estudio»: ${pasos.hechas} de ${pasos.total} hechos`}
         className="zona-tactil inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-3 text-[13px] font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <Anillo hechas={pasos.hechas} total={pasos.total} />
@@ -102,8 +102,8 @@ export function PildoraPonEnMarcha({ variante }: { variante: 'escritorio' | 'mov
           className="absolute right-0 top-full z-50 mt-2 max-h-[75vh] w-[360px] overflow-y-auto rounded-[16px] border border-border bg-card p-4 shadow-t-floating"
         >
           <div className="mb-3 flex items-start justify-between gap-3">
-            <h2 id={idTitulo} className="text-[16px] font-bold leading-tight text-foreground">Pon en marcha tu estudio</h2>
-            <button type="button" onClick={cerrar} aria-label="Plegar «Pon en marcha tu estudio»" className="-m-1.5 flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+            <h2 id={idTitulo} className="text-[16px] font-bold leading-tight text-foreground">Poné en marcha tu estudio</h2>
+            <button type="button" onClick={cerrar} aria-label="Plegar «Poné en marcha tu estudio»" className="-m-1.5 flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
               <X size={16} />
             </button>
           </div>
@@ -118,14 +118,14 @@ export function PildoraPonEnMarcha({ variante }: { variante: 'escritorio' | 'mov
         <DashboardSheet
           open={abierta}
           onClose={cerrar}
-          label="Pon en marcha tu estudio"
+          label="Poné en marcha tu estudio"
           backdropClassName="fixed inset-0 z-50 flex items-end justify-center"
           sheetClassName="bg-card w-full max-w-lg rounded-t-[24px] px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-3 shadow-2xl max-h-[88vh] overflow-y-auto"
         >
           <span aria-hidden className="mx-auto mb-3 block h-1 w-10 rounded-full bg-border" />
           <div className="mb-3 flex items-start justify-between gap-3" data-primeros-pasos-lista="">
-            <h2 className="text-[17px] font-bold leading-tight text-foreground">Pon en marcha tu estudio</h2>
-            <button type="button" onClick={cerrar} aria-label="Cerrar «Pon en marcha tu estudio»" className="-m-1.5 flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+            <h2 className="text-[17px] font-bold leading-tight text-foreground">Poné en marcha tu estudio</h2>
+            <button type="button" onClick={cerrar} aria-label="Cerrar «Poné en marcha tu estudio»" className="-m-1.5 flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
               <X size={18} />
             </button>
           </div>

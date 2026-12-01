@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Hace falta una tablet en la entrada?',
-    a: 'No, y no la hay: no existe una pantalla de kiosko donde tu alumna fiche sola. El QR de la alumna lo lee el estudio desde el móvil o el iPad del mostrador, o directamente no se lee nada y la asistencia se marca sola al terminar la clase.',
+    a: 'No, y no la hay: no existe una pantalla de kiosko donde tu alumna fiche sola. El QR de la alumna lo lee el estudio desde el celular o el iPad del mostrador, o directamente no se lee nada y la asistencia se marca sola al terminar la clase.',
   },
   {
     q: '¿Y si mi estudio no tiene a nadie en recepción?',
@@ -34,7 +34,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo cobrar por no presentarse?',
-    a: 'Sí, es opcional y se configura junto al resto de la política de cancelación. Aquí solo se detecta quién no vino; qué haces con esa información se decide en cancelaciones y no-shows.',
+    a: 'Sí, es opcional y se configura junto al resto de la política de cancelación. Acá solo se detecta quién no vino; qué hacés con esa información se decide en cancelaciones y no-shows.',
   },
 ];
 
@@ -44,7 +44,7 @@ export default function AsistenciaPage() {
       path={PATH}
       busqueda="Control de asistencia para clases de Pilates y yoga"
       h1={<>Reservar no es venir.</>}
-      intro={<>Cada alumna lleva su QR en la app: lo escaneáis en la puerta y Centra comprueba en ese momento si tiene plaza en su clase. O no escaneáis nada y la asistencia se marca sola. Y entérate de quién reserva y falla antes de que se te note en el aforo.</>}
+      intro={<>Cada alumna lleva su QR en la app: lo escaneáis en la puerta y Centra comprueba en ese momento si tiene plaza en su clase. O no escaneáis nada y la asistencia se marca sola. Y enterate de quién reserva y falla antes de que se te note en el aforo.</>}
       chips={['QR de acceso de cada alumna', 'Marcado automático al terminar', 'Riesgo de plantón graduado']}
       visual={<SemaforoDelAcceso />}
     >
@@ -67,7 +67,7 @@ export default function AsistenciaPage() {
       <Seccion id="formas" titulo="Cuatro formas, y una de ellas es no hacer nada">
         <CuatroFormasDeMarcar />
         <p>
-          La cuarta merece un párrafo porque es la que resuelve el problema de arriba. Si activas el modo sin check-in,
+          La cuarta merece un párrafo porque es la que resuelve el problema de arriba. Si activás el modo sin check-in,
           quien reservó y no canceló cuenta como asistida <strong>cuando la clase termina</strong> — no cuando reserva. La
           diferencia no es cosmética: marcarla al reservar rompería la cancelación normal y permitiría sumar racha y
           recompensas sin pisar la sala nunca.
@@ -92,7 +92,7 @@ export default function AsistenciaPage() {
         <Rejilla
           items={[
             { titulo: 'Una captura no basta', body: 'Solo sirve si su dueña tiene plaza en ese momento. Quien escanea ve su nombre y su foto, un segundo escaneo avisa de que ya había entrado, y la alumna puede cambiar su QR desde la app si lo ha compartido.' },
-            { titulo: 'Enseñarlo no marca nada', body: 'Marcar la asistencia lo hace el estudio al leerlo, nunca la alumna desde su móvil. La asistencia da recompensas, y lo que da algo no puede otorgárselo quien lo recibe.' },
+            { titulo: 'Enseñarlo no marca nada', body: 'Marcar la asistencia lo hace el estudio al leerlo, nunca la alumna desde su celular. La asistencia da recompensas, y lo que da algo no puede otorgárselo quien lo recibe.' },
             { titulo: 'La puerta la abre una persona', body: 'Con una cerradura Kisi conectada, tras un acceso permitido aparece «Abrir la puerta». El QR no la abre solo: así una captura no abre el estudio con recepción vacía.' },
           ]}
         />
@@ -106,13 +106,13 @@ export default function AsistenciaPage() {
         </p>
         <RiesgoDePlanton />
         <p>
-          Este dato no castiga a nadie por su cuenta: alimenta los avisos del sistema y te sirve para decidir. Si quieres
+          Este dato no castiga a nadie por su cuenta: alimenta los avisos del sistema y te sirve para decidir. Si querés
           que además tenga consecuencias —perder la sesión, un cargo—, eso se configura aparte, en{' '}
           <Link href="/funcionalidades/cancelaciones-y-politicas">cancelaciones y no-shows</Link>.
         </p>
       </Seccion>
 
-      <Seccion id="limites" titulo="Lo que no vas a encontrar aquí">
+      <Seccion id="limites" titulo="Lo que no vas a encontrar acá">
         <Limite titulo="No hay pantalla de kiosko en tablet">
           La que ficha es la persona del mostrador leyendo el QR, no la alumna en un iPad de la entrada. Si tu operativa
           depende de que la gente fiche sola al entrar, esto no la cubre hoy — y es mejor saberlo antes que descubrirlo el
@@ -135,8 +135,8 @@ export default function AsistenciaPage() {
       </Seccion>
 
       <CierreCta
-        titulo="Empieza sin escanear nada"
-        body="Deja el marcado automático puesto y empieza a escanear QR el día que tengas a alguien en la puerta."
+        titulo="Empezá sin escanear nada"
+        body="Dejá el marcado automático puesto y empieza a escanear QR el día que tengas a alguien en la puerta."
       />
     </FeatureShell>
   );

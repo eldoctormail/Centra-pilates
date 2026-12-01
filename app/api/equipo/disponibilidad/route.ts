@@ -41,7 +41,7 @@ async function autorizar(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { error: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) } as const;
   if (!puedeGestionarEquipo(sesion.rol)) {
-    return { error: NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 }) } as const;
+    return { error: NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 }) } as const;
   }
   const admin = getSupabaseAdmin();
   if (!admin) return { error: NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 }) } as const;

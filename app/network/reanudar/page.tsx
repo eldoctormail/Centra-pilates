@@ -60,7 +60,7 @@ export default function ReanudarNetworkPage() {
           Hola de nuevo, <span style={{ color: NW_PRODUCTO }}>{nombrePila}</span>
         </p>
         <p className="mt-3 text-[14px]" style={{ color: NW_MUTED }}>
-          Al entrar te llevamos a tu sitio: como todavía no has publicado tu perfil de Network, seguimos justo donde lo dejaste.
+          Al entrar te llevamos a tu sitio: como todavía no publicaste tu perfil de Network, seguimos justo donde lo dejaste.
         </p>
 
         <div className="mt-8 text-left rounded-2xl p-6 bg-white" style={{ border: `1px solid ${NW_BORDE}` }}>
@@ -68,7 +68,7 @@ export default function ReanudarNetworkPage() {
             <div className="h-full rounded-full" style={{ width: `${porcentaje}%`, background: NW_PRODUCTO }} />
           </div>
           <p className="mt-4 text-[13px] font-semibold" style={{ color: NW_MUTED }}>
-            Sigue donde lo dejaste · Paso {String(paso.n).padStart(2, '0')} · {paso.titulo}
+            Seguí donde lo dejaste · Paso {String(paso.n).padStart(2, '0')} · {paso.titulo}
           </p>
           <Link
             href="/network/crear-perfil"
@@ -80,7 +80,7 @@ export default function ReanudarNetworkPage() {
         </div>
 
         <Link href="/network/instructoras" className="inline-block mt-6 text-[13px] font-semibold underline" style={{ color: NW_MUTED }}>
-          Explora la network — tu borrador no se pierde
+          Explorá la network — tu borrador no se pierde
         </Link>
       </div>
     </div>

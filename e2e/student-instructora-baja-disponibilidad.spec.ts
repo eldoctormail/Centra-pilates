@@ -114,14 +114,14 @@ test.describe('La instructora avisa de una baja y marca su disponibilidad', () =
     await montar(page, {
       bajaInicial: {
         estado: 'resuelta',
-        revision: { estado: 'LO_HABLAMOS', nota: 'Pásate el jueves y lo vemos', revisadaEn: new Date().toISOString() },
+        revision: { estado: 'LO_HABLAMOS', nota: 'Pasate el jueves y lo vemos', revisadaEn: new Date().toISOString() },
       },
     });
     await page.goto(`/portal/${SLUG}/equipo/clase/ses-ana`);
 
     const revision = page.getByTestId('revision-baja');
-    await expect(revision).toContainText('El estudio quiere hablarlo contigo', { timeout: 30_000 });
-    await expect(revision).toContainText('Pásate el jueves y lo vemos');
+    await expect(revision).toContainText('El estudio quiere hablarlo con vos', { timeout: 30_000 });
+    await expect(revision).toContainText('Pasate el jueves y lo vemos');
     await expect(page.getByTestId('estado-baja')).not.toContainText(/sanci|penaliz|justific/i);
   });
 
@@ -161,11 +161,11 @@ test.describe('La instructora avisa de una baja y marca su disponibilidad', () =
     const franjaDeLaClase = page.locator(`[data-celda^="${dow}-"][aria-pressed="true"]`);
     await expect(franjaDeLaClase.first()).toBeVisible();
 
-    await expect(page.getByText('Tienes cambios sin guardar')).toBeVisible();
+    await expect(page.getByText('Tenés cambios sin guardar')).toBeVisible();
     await page.getByRole('button', { name: 'Guardar disponibilidad', exact: true }).click();
 
     await expect(page.getByText('Disponibilidad guardada')).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText('Tienes cambios sin guardar')).toHaveCount(0);
+    await expect(page.getByText('Tenés cambios sin guardar')).toHaveCount(0);
     expect(contador.guardar).toBe(1);
     expect(contador.celdasGuardadas).toEqual(expect.arrayContaining(['1-manana', '3-tarde']));
   });

@@ -119,7 +119,7 @@ export default function RecursosPage() {
             </span>
             <input
               aria-label="Buscar en recursos"
-              placeholder="Busca: sustituciones, precios, ocupación…"
+              placeholder="Buscá: sustituciones, precios, ocupación…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="rec-buscar"
@@ -236,7 +236,7 @@ export default function RecursosPage() {
            mediría más que los 480 px de la portada y se ampliaría. */
         @media (max-width: 524px) {
           .rec-grid { grid-template-columns: 1fr; }
-          /* En el móvil el salto dejaba la «y» sola en su línea. */
+          /* En el celular el salto dejaba la «y» sola en su línea. */
           .rec-br { display: none; }
         }
       `}</style>

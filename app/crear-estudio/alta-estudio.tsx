@@ -77,7 +77,7 @@ type Fase = 'formulario' | 'codigo' | 'listo';
 
 const PASOS = [
   { n: 1, titulo: 'Tu estudio', sub: 'Cómo se llama' },
-  { n: 2, titulo: 'Tu plan', sub: 'Lo pruebas gratis' },
+  { n: 2, titulo: 'Tu plan', sub: 'Lo probás gratis' },
   { n: 3, titulo: 'Tu cuenta', sub: 'Para entrar' },
 ] as const;
 
@@ -90,7 +90,7 @@ const PASOS = [
 const PASOS_CON_SESION = PASOS.slice(0, 2);
 
 // Founding Studio gratis: el paso 2 no se prueba, se empieza.
-const PASOS_GRATIS = PASOS.map((p) => (p.n === 2 ? { ...p, sub: 'Empiezas gratis' } : p));
+const PASOS_GRATIS = PASOS.map((p) => (p.n === 2 ? { ...p, sub: 'Empezás gratis' } : p));
 
 export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
   const uid = useId();
@@ -281,7 +281,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
       const { data: { session: sesion } } = await supabase.auth.getSession();
       const user = sesion?.user ?? null;
       if (!user) {
-        setError('Tu cuenta está verificada, pero no hemos podido abrir la sesión. Pulsa «Reintentar» o entra desde «Iniciar sesión».');
+        setError('Tu cuenta está verificada, pero no hemos podido abrir la sesión. Tocá «Reintentar» o entrá desde «Iniciar sesión».');
         return;
       }
       const estudio = await dbCreateStudio({
@@ -296,8 +296,8 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
         // no es lo mismo que «cerró la pestaña», y el correo de las 24 h lo dice.
         avisarProgresoAlta('error_estudio');
         setError(conSesion
-          ? 'No hemos podido montar el estudio todavía. Vuelve a pulsar el botón para intentarlo otra vez.'
-          : 'Tu cuenta está creada, pero no hemos podido montar el estudio todavía. Pulsa «Reintentar».');
+          ? 'No hemos podido montar el estudio todavía. Volvé a tocar el botón para intentarlo otra vez.'
+          : 'Tu cuenta está creada, pero no hemos podido montar el estudio todavía. Tocá «Reintentar».');
         return;
       }
       setCurrentStudioId(estudio.id);
@@ -359,7 +359,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
         // gotrue responde 200 con un usuario fantasma cuando el email YA tiene
         // cuenta confirmada (para no dejar enumerar emails). Decir «revisa tu
         // correo» aquí sería mentir: no se ha enviado nada.
-        setError('Ya hay una cuenta con este email. Inicia sesión y podrás seguir desde donde lo dejaste.');
+        setError('Ya hay una cuenta con este email. Iniciá sesión y podrás seguir desde donde lo dejaste.');
         return;
       }
       if (errorAlta) { setError(errorAlta); return; }
@@ -390,7 +390,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
       // Confirmación de email desactivada en el proyecto: ya hay sesión.
       await montarEstudio();
     } catch {
-      setError('No hemos podido crear tu estudio. Revisa tu conexión e inténtalo otra vez.');
+      setError('No hemos podido crear tu estudio. Revisá tu conexión e intentalo otra vez.');
     } finally {
       setEnviando(false);
     }
@@ -406,7 +406,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
     try {
       await montarEstudio();
     } catch {
-      setError('No hemos podido crear tu estudio. Revisa tu conexión e inténtalo otra vez.');
+      setError('No hemos podido crear tu estudio. Revisá tu conexión e intentalo otra vez.');
     } finally {
       setEnviando(false);
     }
@@ -419,12 +419,12 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
         <div className="mb-5 text-center">
           <IconoGrande><Mail size={22} aria-hidden="true" /></IconoGrande>
           <h1 className="mt-4 text-[22px] font-extrabold tracking-tight text-foreground">
-            Escribe el código que te hemos enviado
+            Escribí el código que te hemos enviado
           </h1>
           <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
             Son 6 dígitos y van en un correo a <strong className="text-foreground">{emailOtp}</strong>. Al validarlo
             montamos <strong className="text-foreground">{datos.estudio}</strong> y{' '}
-            {foundingGratis ? <>empiezas gratis.</> : <>empiezan tus {TRIAL_DIAS} días de prueba.</>}
+            {foundingGratis ? <>empezás gratis.</> : <>empiezan tus {TRIAL_DIAS} días de prueba.</>}
           </p>
         </div>
 
@@ -509,11 +509,11 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
           <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
             {foundingGratis ? (
               <>
-                Empiezas en {PLAN_INFO.BASE.nombre}, gratis y con todo menos varias sedes, {LIMITES_GRATIS}. No
-                hemos pedido tarjeta: mientras no pases de ahí, no pagas nada.
+                Empezás en {PLAN_INFO.BASE.nombre}, gratis y con todo menos varias sedes, {LIMITES_GRATIS}. No
+                hemos pedido tarjeta: mientras no pases de ahí, no pagás nada.
               </>
             ) : (
-              <>Tienes {TRIAL_DIAS} días de prueba del plan {PLAN_INFO[datos.plan as Plan]?.nombre ?? 'que elegiste'}, con todo lo que incluye. No hemos pedido tarjeta y no se te va a cobrar nada.</>
+              <>Tenés {TRIAL_DIAS} días de prueba del plan {PLAN_INFO[datos.plan as Plan]?.nombre ?? 'que elegiste'}, con todo lo que incluye. No hemos pedido tarjeta y no se te va a cobrar nada.</>
             )}
           </p>
           {slugCreado && (
@@ -542,7 +542,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
                   que lo esté. El enlace sigue arriba, seleccionable a mano. */}
               {enlaceCopiado === false && (
                 <p role="status" className="mt-1 text-[11.5px]">
-                  Tu navegador no deja copiar: mantén pulsado el enlace para copiarlo.
+                  Tu navegador no deja copiar: mantén tocado el enlace para copiarlo.
                 </p>
               )}
             </div>
@@ -601,7 +601,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
 
       {conSesion && paso === 1 && (
         <p className="mb-4 rounded-xl border border-brand/25 bg-brand/[0.06] px-3.5 py-2.5 text-[12.5px] leading-snug text-foreground">
-          Ya tienes cuenta{user?.email ? <> como <strong>{user.email}</strong></> : null}: solo falta montar tu estudio.{' '}
+          Ya tenés cuenta{user?.email ? <> como <strong>{user.email}</strong></> : null}: solo falta montar tu estudio.{' '}
           <button
             type="button"
             onClick={() => void signOut().then(() => setSesionSinEstudio(false))}
@@ -672,7 +672,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
                 ))}
               </select>
               <p id={`${uid}-conocio-ayuda`} className="mt-1.5 text-[12px] text-muted-foreground">
-                Nos ayuda mucho saber cómo llegaste hasta aquí.
+                Nos ayuda mucho saber cómo llegaste hasta acá.
               </p>
             </div>
           </div>
@@ -694,7 +694,7 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
                 Ver todo lo que incluye cada plan
               </button>
               {!foundingGratis && (
-                <span className="text-[12.5px] text-muted-foreground">Puedes cambiar de plan cuando quieras.</span>
+                <span className="text-[12.5px] text-muted-foreground">Podés cambiar de plan cuando quieras.</span>
               )}
             </div>
           </div>
@@ -794,8 +794,8 @@ export function AltaEstudio({ foundingGratis }: { foundingGratis: boolean }) {
       </p>
 
       <p className="mt-4 text-center text-[13px] text-muted-foreground">
-        ¿Ya tienes cuenta?{' '}
-        <Link href="/login" className="font-semibold text-brand-medio hover:underline">Inicia sesión</Link>
+        ¿Ya tenés cuenta?{' '}
+        <Link href="/login" className="font-semibold text-brand-medio hover:underline">Iniciá sesión</Link>
       </p>
 
       <HojaComparativa

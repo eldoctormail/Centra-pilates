@@ -44,7 +44,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({
       error: efecto === 'COBRAR'
         ? 'Un cobro no se puede dar por hecho sin cobrarlo.'
-        : 'Aprobarla no le envía nada al cliente: márcala con «Hecho».',
+        : 'Aprobarla no le envía nada al cliente: marcala con «Hecho».',
     }, { status: 409 });
   }
 
@@ -74,7 +74,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   await dbLogActividadReciente({
     studioId: recomendacion.studioId, tipo: 'DECISION_GESTIONADA',
-    texto: `La contactaste tú: ${recomendacion.titulo}`, socioId: recomendacion.socioId,
+    texto: `La contactaste vos: ${recomendacion.titulo}`, socioId: recomendacion.socioId,
     origen: 'EQUIPO', // la contactó la propietaria; Centra no le mandó nada
   });
 

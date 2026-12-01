@@ -54,12 +54,12 @@ export default function MensajesPage() {
       <div className="px" style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 560 }}>
         {estado === 'loading' && <ListSkeleton n={4} h={68} />}
         {estado === 'error' && <ErrorState onRetry={reintentar} />}
-        {estado === 'offline' && <OfflineState cuerpo="Necesitas conexión para ver tus mensajes." />}
+        {estado === 'offline' && <OfflineState cuerpo="Necesitás conexión para ver tus mensajes." />}
         {estado === 'empty' && (
           <EmptyState
             ilustracion="charla"
-            titulo="Aún no tienes conversaciones"
-            cuerpo="Si tienes una duda, escríbele al estudio y te contestarán por aquí."
+            titulo="Aún no tenés conversaciones"
+            cuerpo="Si tenés una duda, escribile al estudio y te contestarán por acá."
             accion="Escribir al estudio"
             onAccion={() => void escribirAlEstudio()}
           />

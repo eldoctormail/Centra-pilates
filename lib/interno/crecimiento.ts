@@ -34,13 +34,13 @@ export const ORIGEN_ETIQUETA: Record<OrigenLead, string> = {
   CONCIERGE: 'Formulario de migración',
   ALTA: 'Se dio de alta sola',
   SOPORTE: 'Escribió a soporte',
-  MANUAL: 'Apuntado a mano',
+  MANUAL: 'Anotado a mano',
   REFERIDO: 'Recomendación',
   // Lista fría importada por CSV. Separado de MANUAL a propósito: un frío
   // convierte mucho peor que quien entra solo, y mezclarlos haría que el % de
   // conversión del embudo siguiera saliendo pero dejara de significar nada.
   IMPORT_PROSPECTOS: 'Prospección en frío',
-  NETWORK_ESTUDIO: 'Network: busca instructora',
+  NETWORK_ESTUDIO: 'Network: buscá instructora',
   NETWORK_CIUDAD: 'Network: interés en su ciudad',
   // Pidió una plantilla de /recursos (lib/recursos/descargas.ts).
   DESCARGA: 'Descargó una plantilla',
@@ -337,13 +337,13 @@ export function validarLead(l: {
   email: string; estado: string; motivoPerdida?: string | null;
 }): Veredicto {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(l.email.trim())) {
-    return { ok: false, motivo: 'Escribe un email válido: es lo único con lo que se puede volver a contactar.' };
+    return { ok: false, motivo: 'Escribí un email válido: es lo único con lo que se puede volver a contactar.' };
   }
   if (!(ESTADOS as readonly string[]).includes(l.estado)) {
     return { ok: false, motivo: `"${l.estado}" no es un estado válido.` };
   }
   if (l.estado === 'PERDIDO' && !(l.motivoPerdida ?? '').trim()) {
-    return { ok: false, motivo: 'Escribe por qué se ha perdido. Sin el motivo, el embudo no sirve para nada.' };
+    return { ok: false, motivo: 'Escribí por qué se ha perdido. Sin el motivo, el embudo no sirve para nada.' };
   }
   return { ok: true };
 }

@@ -48,7 +48,7 @@ test('un solo botón en cualquier pantalla: Centra está dentro de su panel, y e
 
   await flotante(page).getByLabel('Preguntas de ejemplo').getByRole('button', { name: '¿Qué clases hay mañana?' }).click();
   await expect.poll(() => n.preguntas).toBe(1);
-  await expect(flotante(page).getByTestId('chat-respuesta')).toContainText('Mañana tienes 5 clases');
+  await expect(flotante(page).getByTestId('chat-respuesta')).toContainText('Mañana tenés 5 clases');
 
   // Escape cierra el panel y el botón sigue ahí.
   await page.keyboard.press('Escape');
@@ -60,11 +60,11 @@ test('lo que se escribe en Inicio lo contesta el asistente, en su pestaña', asy
   const n = await conAsistente(page);
   await ir(page, 'calendario');
   await page.getByTestId('boton-ayuda').click({ timeout: 30_000 });
-  await panel(page).getByLabel('Pregúntale a Centra', { exact: true }).fill('¿Qué clases hay mañana?');
+  await panel(page).getByLabel('Preguntale a Centra', { exact: true }).fill('¿Qué clases hay mañana?');
   await panel(page).getByRole('button', { name: 'Preguntar' }).click();
   await expect(panel(page).getByRole('tab', { name: 'Centra' })).toHaveAttribute('aria-selected', 'true');
   await expect.poll(() => n.preguntas, { timeout: 60_000 }).toBe(1);
-  await expect(flotante(page).getByTestId('chat-respuesta')).toContainText('Mañana tienes 5 clases');
+  await expect(flotante(page).getByTestId('chat-respuesta')).toContainText('Mañana tenés 5 clases');
 });
 
 test('«Abrir en pantalla completa» lleva a /asistente y ahí no hay botón flotante', async ({ page }) => {
@@ -105,5 +105,5 @@ test('Centro de Control sin plan: explica el porqué y da salida, sin «Reintent
   await expect(pantalla.getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
   await expect(page.getByText('No hemos podido cargar el Centro de Control')).toHaveCount(0);
   // Lo que SÍ pueden usar: el asistente, desde la propia pantalla.
-  await expect(pantalla.getByRole('button', { name: 'Pregúntale a Centra' })).toBeVisible();
+  await expect(pantalla.getByRole('button', { name: 'Preguntale a Centra' })).toBeVisible();
 });

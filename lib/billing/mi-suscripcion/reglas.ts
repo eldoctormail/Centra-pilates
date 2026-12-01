@@ -43,8 +43,8 @@ export interface Acciones {
 
 export const MENSAJE_SIN_CAMBIOS: Record<MotivoSinAccion, string> = {
   cadena: 'Tu sede va con el plan Cadena: el plan se cambia desde la sede principal.',
-  impago: 'Tu último cobro no ha salido. Actualiza la tarjeta y, cuando esté al día, podrás cambiar de plan.',
-  'baja-programada': 'Tienes la baja programada. Reactiva tu suscripción para poder cambiar de plan.',
+  impago: 'Tu último cobro no ha salido. Actualizá la tarjeta y, cuando esté al día, podrás cambiar de plan.',
+  'baja-programada': 'Tenés la baja programada. Reactivá tu suscripción para poder cambiar de plan.',
   'sin-suscripcion': 'Primero elige tu plan.',
   'anual-no-disponible': 'El pago anual no está disponible ahora mismo.',
 };

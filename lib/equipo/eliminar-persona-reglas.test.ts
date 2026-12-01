@@ -59,7 +59,7 @@ test('el aviso de lo pendiente nombra QUÉ falta, y dice cómo reintentarlo (no 
   const los2 = avisoPendientesEquipo([{ tercero: 'foto_avatar' }, { tercero: 'cuenta_acceso' }, { tercero: 'cuenta_acceso' }]) ?? '';
   assert.match(los2, /su foto y su cuenta de acceso no se ha podido borrar/);
   // Hay un camino real para reintentar (la ficha sigue en Equipo como «Persona eliminada») y el aviso lo dice.
-  assert.match(los2, /Vuelve a intentarlo desde Equipo/);
+  assert.match(los2, /Volvé a intentarlo desde Equipo/);
   assert.doesNotMatch(los2, /Queda registrado para completarlo/, 'promete algo que ningún proceso hace');
 });
 

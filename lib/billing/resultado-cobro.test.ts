@@ -18,9 +18,9 @@ test('un cobro cerrado se cuenta como ejecutado', () => {
 });
 
 test('cobrado pero sin persistir NO es un éxito: es lo único que exige mirar', () => {
-  const r = resultadoDeCobro({ ok: true, aviso: 'COBRADO_SIN_PERSISTIR', detalle: 'Revísalo manualmente.' });
+  const r = resultadoDeCobro({ ok: true, aviso: 'COBRADO_SIN_PERSISTIR', detalle: 'Revisalo manualmente.' });
   assert.equal(r.resultado, 'FALLIDO', 'este es el caso que se anunciaba como éxito');
-  assert.equal(r.detalle, 'Revísalo manualmente.');
+  assert.equal(r.detalle, 'Revisalo manualmente.');
 });
 
 test('sin detalle del servidor, el texto sigue diciendo que el dinero SÍ se cobró', () => {

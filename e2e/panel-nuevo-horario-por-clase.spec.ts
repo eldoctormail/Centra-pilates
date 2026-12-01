@@ -67,7 +67,7 @@ test('cada día con su cabecera y cada clase con lo de siempre: aforo, clase fij
   await expect(clase.getByText('1/6 con clase fija · 1 en pausa')).toBeVisible();
   await expect(clase.getByText(`Hasta el ${dmy(enDias(12))} · termina en 12 días`)).toBeVisible();
   await expect(clase.getByRole('button', { name: `Renovar ${NOMBRE}` })).toBeVisible();
-  await expect(clase.getByRole('button', { name: `Añadir clase fija en ${NOMBRE}` })).toBeVisible();
+  await expect(clase.getByRole('button', { name: `Agregar clase fija en ${NOMBRE}` })).toBeVisible();
   await expect(clase.getByRole('button', { name: `Ver la próxima clase de ${NOMBRE}` })).toBeVisible();
 
   const lunes = page.getByRole('listitem', { name: /^Mat · Lunes 09:30/ });
@@ -83,7 +83,7 @@ test('«Renovar» desde la tarjeta abre el mismo diálogo', async ({ page }) => 
   await expect(page.getByRole('dialog')).toBeVisible();
 });
 
-test('sin clases que se repitan, el vacío enseña qué saldrá aquí y deja crear la primera', async ({ page }) => {
+test('sin clases que se repitan, el vacío enseña qué saldrá acá y deja crear la primera', async ({ page }) => {
   await abrir(page, { ok: true, dias: [], huerfanas: [] });
   const vacia = page.locator('section').filter({ has: page.getByText('Ejemplos', { exact: true }) });
   await expect(vacia.getByRole('heading', { name: 'Tu semana, siempre igual' })).toBeVisible({ timeout: 30_000 });

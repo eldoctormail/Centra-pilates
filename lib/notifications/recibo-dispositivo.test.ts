@@ -20,7 +20,7 @@ test('rechaza lo que no es exactamente eso', () => {
 // El service worker es un fichero estático sin imports: se comprueba su texto.
 const sw = readFileSync(new URL('../../public/sw.js', import.meta.url), 'utf8');
 
-test('sw.js: avisa al servidor al mostrar y al pulsar, y el aviso no puede tumbar la notificación', () => {
+test('sw.js: avisá al servidor al mostrar y al tocar, y el aviso no puede tumbar la notificación', () => {
   assert.match(sw, /\/api\/notifications\/receipt/);
   assert.match(sw, /avisarServidor\('shown'/);
   assert.match(sw, /avisarServidor\('click'/);
@@ -32,7 +32,7 @@ test('sw.js: la instalación no depende de que la página offline se pueda guard
   assert.doesNotMatch(sw, /c\.addAll\(\[OFFLINE_URL\]\)/);
 });
 
-test('sw.js: al pulsar navega a la URL del aviso (no solo enfoca una ventana que ya la contenga)', () => {
+test('sw.js: al tocar navega a la URL del aviso (no solo enfoca una ventana que ya la contenga)', () => {
   assert.match(sw, /\.navigate\(/);
   assert.match(sw, /new URL\(url, self\.location\.origin\)/);
 });

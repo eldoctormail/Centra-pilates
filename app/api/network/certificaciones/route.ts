@@ -53,15 +53,15 @@ export async function POST(req: NextRequest) {
   if (!usuario) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('Crea tu perfil (paso 1) antes de continuar.', 404);
+  if (!perfilId) return errorPeticion('Creá tu perfil (paso 1) antes de continuar.', 404);
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return errorPeticion('Petición inválida.');
 
   const nombre = String(body.nombre ?? '').trim();
-  if (!nombre) return errorPeticion('Indica el nombre de la certificación.');
+  if (!nombre) return errorPeticion('Indicá el nombre de la certificación.');
   const institucion = String(body.institucion ?? '').trim();
-  if (!institucion) return errorPeticion('Indica la institución.');
+  if (!institucion) return errorPeticion('Indicá la institución.');
 
   const anio = body.anio == null || body.anio === '' ? null : Number(body.anio);
   if (anio != null && (!Number.isFinite(anio) || anio < 1950 || anio > new Date().getFullYear())) {
@@ -101,7 +101,7 @@ export async function DELETE(req: NextRequest) {
   if (!id) return errorPeticion('Falta el id.');
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('No tienes ningún perfil.', 404);
+  if (!perfilId) return errorPeticion('No tenés ningún perfil.', 404);
 
   // Pendiente o rechazada: el wizard ofrece «Volver a subir» sobre una
   // rechazada y llamaba aquí, pero solo se aceptaba 'pendiente' — el DELETE
@@ -115,7 +115,7 @@ export async function DELETE(req: NextRequest) {
     .in('estado', [...ESTADOS_CERTIFICACION_RETIRABLE])
     .maybeSingle();
   if (errLeer) return errorInterno('network:certificaciones:DELETE:leer', errLeer, 'No se ha podido eliminar la certificación.');
-  if (!fila) return errorPeticion('Solo puedes retirar una certificación pendiente de revisión o rechazada.');
+  if (!fila) return errorPeticion('Solo podés retirar una certificación pendiente de revisión o rechazada.');
 
   // Primero el binario, después la fila (mismo orden que el portfolio): al
   // revés, un fallo de Storage dejaría el certificado sin ninguna fila que lo
@@ -135,7 +135,7 @@ export async function DELETE(req: NextRequest) {
     .eq('perfil_id', perfilId)
     .in('estado', [...ESTADOS_CERTIFICACION_RETIRABLE]);
   if (error) return errorInterno('network:certificaciones:DELETE', error, 'No se ha podido eliminar la certificación.');
-  if (!count) return errorPeticion('Esta certificación acaba de cambiar de estado. Recarga la página.', 409);
+  if (!count) return errorPeticion('Esta certificación acaba de cambiar de estado. Recargá la página.', 409);
 
   return NextResponse.json({ ok: true });
 }

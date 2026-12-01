@@ -35,7 +35,7 @@ export function ClasesSinConfirmar({ clases, enviando, onResponder }: {
         {clases.length === 1 ? '¿Diste esta clase?' : `¿Diste estas ${clases.length} clases?`}
       </h2>
       <p className="t-meta" style={{ margin: '4px 0 0', lineHeight: 1.45 }}>
-        Terminaron sin que las empezaras ni pasaras lista. Confírmalo para que el estudio tenga bien tus horas.
+        Terminaron sin que las empezaras ni pasaras lista. Confirmalo para que el estudio tenga bien tus horas.
       </p>
       <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, display: 'grid', gap: 10 }}>
         {clases.map((c) => (

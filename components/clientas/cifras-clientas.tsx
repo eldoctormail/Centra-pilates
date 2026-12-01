@@ -129,7 +129,7 @@ export function CifrasClientas({ estados, verFinanzas, irACobros, activa, onCifr
 /** Al lado de las activas: cuántas son nuevas, o qué cuenta como activa. */
 function ladoActivas(activas: number | null, nuevas: number | null): { arriba?: ReactNode; abajo: ReactNode } {
   if (activas === null || nuevas === null) return { abajo: 'Contando…' };
-  if (activas === 0) return { abajo: 'Aún no tienes clientes activos' };
+  if (activas === 0) return { abajo: 'Aún no tenés clientes activos' };
   if (nuevas > 0) {
     return {
       arriba: <span style={{ color: 'var(--success)' }}>{nuevas} nueva{nuevas === 1 ? '' : 's'}</span>,

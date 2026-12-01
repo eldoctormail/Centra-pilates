@@ -235,22 +235,22 @@ export function mensajeTrial(estado: EstadoTrial): { titulo: string; detalle: st
     case 'HOLGADA':
       return {
         titulo: `Prueba gratuita · ${d} ${plural}`,
-        detalle: 'Tienes todo el plan abierto. No hemos pedido tarjeta y no se te cobrará nada.',
+        detalle: 'Tenés todo el plan abierto. No hemos pedido tarjeta y no se te cobrará nada.',
       };
     case 'AVISO':
       return {
         titulo: `Prueba gratuita · ${d} ${plural}`,
-        detalle: 'Cuando quieras puedes elegir tu plan. Tu estudio y tus datos siguen donde están.',
+        detalle: 'Cuando quieras podés elegir tu plan. Tu estudio y tus datos siguen donde están.',
       };
     case 'ULTIMO_DIA':
       return {
         titulo: 'Prueba gratuita · último día',
-        detalle: 'Mañana termina la prueba. Elige tu plan para seguir sin interrupción.',
+        detalle: 'Mañana termina la prueba. Elegí tu plan para seguir sin interrupción.',
       };
     case 'EXPIRADA':
       return {
         titulo: 'Prueba finalizada',
-        detalle: 'Tus datos están intactos. Elige un plan para volver a entrar en tu estudio.',
+        detalle: 'Tus datos están intactos. Elegí un plan para volver a entrar en tu estudio.',
       };
     case 'SIN_PRUEBA':
       return { titulo: 'Sin prueba activa', detalle: 'Este estudio no tiene una prueba gratuita en curso.' };

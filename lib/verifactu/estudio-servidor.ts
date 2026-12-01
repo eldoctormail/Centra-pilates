@@ -95,8 +95,8 @@ export async function decidirNoRemitirAnteriores(
   const motivo = entrada.motivo.trim();
   const criterio = entrada.criterio.trim();
   const errores: string[] = [];
-  if (motivo.length < 10) errores.push('Explica el motivo (al menos 10 caracteres).');
-  if (criterio.length < 5) errores.push('Indica el criterio escrito en que se apoya (quién y cuándo).');
+  if (motivo.length < 10) errores.push('Explicá el motivo (al menos 10 caracteres).');
+  if (criterio.length < 5) errores.push('Indicá el criterio escrito en que se apoya (quién y cuándo).');
   if (errores.length) throw new AltaVerifactuError(errores, 400);
 
   const [{ data: vf }, { data: regs, error }, { data: drs }] = await Promise.all([
@@ -147,7 +147,7 @@ export async function deshacerNoRemitirAnteriores(
   admin: SupabaseClient, studioId: string, motivoEntrada: string, userId: string,
 ): Promise<void> {
   const motivo = motivoEntrada.trim();
-  if (motivo.length < 10) throw new AltaVerifactuError(['Explica por qué se deshace (al menos 10 caracteres).'], 400);
+  if (motivo.length < 10) throw new AltaVerifactuError(['Explicá por qué se deshace (al menos 10 caracteres).'], 400);
   const decisiones = (await leerDecisionesAnteriores(admin, [studioId])).get(studioId) ?? [];
   const hastaSeq = noRemitirHastaSeq(decisiones);
   if (hastaSeq === null) throw new AltaVerifactuError(['No hay ninguna decisión vigente que deshacer.'], 409);
@@ -240,10 +240,10 @@ export async function configurarDatosFiscales(
   if (studio?.es_demo) throw new AltaVerifactuError(['El estudio de demostración no envía nada a la AEAT.'], 409);
   const nif = ((studio?.nif as string | null) ?? '').trim().toUpperCase();
   const errores: string[] = [];
-  if (!nifEmisorValido(nif)) errores.push('Configura primero un NIF válido en Configuración → Datos fiscales.');
+  if (!nifEmisorValido(nif)) errores.push('Configurá primero un NIF válido en Configuración → Datos fiscales.');
   const nombre = p.nombreFiscal.trim().replace(/\s+/g, ' ');
-  if (!nombre || nombre.length > 120) errores.push('Escribe tu nombre o razón social exactos, como constan en la AEAT (máx. 120).');
-  if (!['persona_fisica', 'sociedad', 'otra'].includes(p.tipoEmisor)) errores.push('Elige si facturas como persona física, sociedad u otra entidad.');
+  if (!nombre || nombre.length > 120) errores.push('Escribí tu nombre o razón social exactos, como constan en la AEAT (máx. 120).');
+  if (!['persona_fisica', 'sociedad', 'otra'].includes(p.tipoEmisor)) errores.push('Elegí si facturás como persona física, sociedad u otra entidad.');
   if (errores.length) throw new AltaVerifactuError(errores);
 
   const { data: existente } = await admin.from('verifactu_estudios').select('estado, nif, numero_instalacion').eq('studio_id', studioId).maybeSingle();
@@ -255,7 +255,7 @@ export async function configurarDatosFiscales(
     if (error) throw new AltaVerifactuError([`No se pudo guardar: ${error.message}`], 500);
   } else {
     if (existente.estado === 'PRODUCCION') {
-      throw new AltaVerifactuError(['Ya envías a la AEAT. Para cambiar tus datos fiscales, pide a Centra que pause el envío.'], 409);
+      throw new AltaVerifactuError(['Ya enviás a la AEAT. Para cambiar tus datos fiscales, pedí a Centra que pause el envío.'], 409);
     }
     // Cambiar datos fiscales invalida el poder: es de un NIF concreto.
     await admin.from('verifactu_estudios').update({ nif, nombre_fiscal: nombre, tipo_emisor: p.tipoEmisor, actualizado_en: new Date().toISOString() }).eq('studio_id', studioId);
@@ -271,10 +271,10 @@ export async function enviarAutorizacion(
   admin: SupabaseClient, studioId: string, a: AutorizacionEntrante, actor: Actor, env: Env = process.env, hoy: Date = new Date(),
 ): Promise<{ representacionId: string }> {
   const { data: vf } = await admin.from('verifactu_estudios').select('estado, nif, nombre_fiscal, tipo_emisor').eq('studio_id', studioId).maybeSingle();
-  if (!vf) throw new AltaVerifactuError(['Confirma primero tus datos fiscales.'], 409);
+  if (!vf) throw new AltaVerifactuError(['Confirmá primero tus datos fiscales.'], 409);
   if (vf.estado !== 'PENDIENTE_AUTORIZACION') throw new AltaVerifactuError(['Ahora mismo no hay ninguna autorización pendiente de enviar.'], 409);
   const apoderado = apoderadoDeEntorno(env);
-  if (!apoderado) throw new AltaVerifactuError(['Centra todavía no ha configurado a quién apoderar. Vuelve más tarde.'], 503);
+  if (!apoderado) throw new AltaVerifactuError(['Centra todavía no ha configurado a quién apoderar. Volvé más tarde.'], 503);
 
   const errores = erroresAutorizacion(a, { tipoEmisor: vf.tipo_emisor as TipoEmisor }, hoy);
   if (errores.length) throw new AltaVerifactuError(errores);
@@ -356,7 +356,7 @@ export async function verificarRepresentacion(
 ): Promise<void> {
   const referencia = p.referenciaAeat.trim();
   const errores: string[] = [];
-  if (!referencia) errores.push('Anota la referencia del apoderamiento que ves en la sede.');
+  if (!referencia) errores.push('Anotá la referencia del apoderamiento que ves en la sede.');
   if (!p.csvCotejado) errores.push('Coteja el CSV en la sede antes de verificar.');
   if (errores.length) throw new AltaVerifactuError(errores);
   const { data: r } = await admin.from('verifactu_representaciones').select('studio_id, tramite, estado').eq('id', representacionId).maybeSingle();
@@ -373,7 +373,7 @@ export async function verificarRepresentacion(
 
 export async function rechazarRepresentacion(admin: SupabaseClient, representacionId: string, motivo: string, userId: string): Promise<void> {
   const texto = motivo.trim();
-  if (!texto) throw new AltaVerifactuError(['Explica a la propietaria por qué no se ha podido verificar.']);
+  if (!texto) throw new AltaVerifactuError(['Explicá a la propietaria por qué no se ha podido verificar.']);
   const { data: r } = await admin.from('verifactu_representaciones')
     .update({ estado: 'RECHAZADA_REVISION', estado_motivo: texto, actualizado_en: new Date().toISOString() })
     .eq('id', representacionId).eq('estado', 'EN_REVISION').select('studio_id');

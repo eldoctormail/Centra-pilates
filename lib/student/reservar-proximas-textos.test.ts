@@ -36,8 +36,8 @@ test('etiquetaOcurrencia: cada resultado dice algo distinto y nunca el código t
   assert.equal(new Set(textos).size, resultados.length);
   for (const t of textos) assert.doesNotMatch(t, /[A-Z]{4,}_[A-Z]|-/);
   // Con motivo concreto, lo dice.
-  assert.equal(etiquetaOcurrencia({ resultado: 'SUPERA_TOPE', codigo: 'max-por-dia' }), 'Ya tienes clase ese día');
-  assert.equal(etiquetaOcurrencia({ resultado: 'SIN_DERECHO', codigo: 'impago' }), 'Tienes un pago pendiente');
+  assert.equal(etiquetaOcurrencia({ resultado: 'SUPERA_TOPE', codigo: 'max-por-dia' }), 'Ya tenés clase ese día');
+  assert.equal(etiquetaOcurrencia({ resultado: 'SIN_DERECHO', codigo: 'impago' }), 'Tenés un pago pendiente');
   assert.equal(etiquetaOcurrencia({ resultado: 'FUERA_DE_VENTANA', codigo: 'fuera-ventana-maxima' }), 'Aún no se puede reservar');
 });
 

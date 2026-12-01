@@ -5,7 +5,7 @@ import { estadoDemo } from './interruptor.ts';
 
 // Lo que comparten las rutas de la demo.
 
-export const SIN_SERVICIO = 'No hemos podido continuar ahora mismo. Vuelve a intentarlo en un momento.';
+export const SIN_SERVICIO = 'No hemos podido continuar ahora mismo. Volvé a intentarlo en un momento.';
 
 /** Nunca el objeto de error entero: el `details` de PostgREST puede llevar la fila. */
 export const resumenError = (e: unknown) =>
@@ -24,7 +24,7 @@ export function json(cuerpo: unknown, status = 200): NextResponse {
  */
 export function exigirSesion(body: Record<string, unknown>): { sesion: DatosSesionDemo } | { respuesta: NextResponse } {
   const sesion = verificarSesionDemo(body.sesion);
-  if (!sesion) return { respuesta: json({ error: 'Tu sesión de demo ha caducado. Empieza de nuevo.', codigo: 'sesion' }, 401) };
+  if (!sesion) return { respuesta: json({ error: 'Tu sesión de demo ha caducado. Empezá de nuevo.', codigo: 'sesion' }, 401) };
   return { sesion };
 }
 

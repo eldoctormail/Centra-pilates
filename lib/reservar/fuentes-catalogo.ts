@@ -40,7 +40,7 @@ export interface FuenteCatalogo {
  * elegante solo en los títulos y otros que la quieren en todo.
  */
 export const FUENTES_WIDGET: readonly FuenteCatalogo[] = [
-  { familia: 'Instrument Sans', etiqueta: 'Instrument Sans', categoria: 'sans', pista: 'La de Centra. Neutra y muy legible en móvil.' },
+  { familia: 'Instrument Sans', etiqueta: 'Instrument Sans', categoria: 'sans', pista: 'La de Centra. Neutra y muy legible en el celular.' },
   { familia: 'Inter', etiqueta: 'Inter', categoria: 'sans', pista: 'Estándar de producto. Segura en cualquier tamaño.' },
   { familia: 'Plus Jakarta Sans', etiqueta: 'Plus Jakarta Sans', categoria: 'sans', pista: 'Geométrica y cálida. Bien para marcas jóvenes.' },
   { familia: 'DM Sans', etiqueta: 'DM Sans', categoria: 'sans', pista: 'Redondeada y tranquila. Muy usada en bienestar.' },

@@ -77,7 +77,7 @@ const DESTINO_PERSONA: Record<string, { destino: Destino; motivo: string }> = {
   instructor_tarifas: { destino: 'fiscal', motivo: 'base de las liquidaciones' },
   instructor_work_sessions: { destino: 'fiscal', motivo: 'registro de jornada: hay que conservarlo; sin la ficha (anonimizada) no identifica a nadie' },
   clases_impartidas: { destino: 'fiscal', motivo: 'qué clase se dio y cuándo (base de lo pagado)' },
-  notas_progreso: { destino: 'conservar', motivo: 'es la ficha clínica de la SOCIA, no de quien la escribió: a diferencia de un estudio entero, aquí se queda' },
+  notas_progreso: { destino: 'conservar', motivo: 'es la ficha clínica de la SOCIA, no de quien la escribió: a diferencia de un estudio entero, acá se queda' },
   contenido_portal_banners: { destino: 'fuera', motivo: 'contenido del estudio; created_by solo es autoría' },
   novedades_estudio: { destino: 'fuera', motivo: 'contenido del estudio; created_by solo es autoría' },
   videos_on_demand: { destino: 'fuera', motivo: 'el asset vive en Stream y nadie lo borra: la fila no se borra antes que él' },
@@ -107,7 +107,7 @@ test('el parser ve la función y sus listas (no verde por vacío)', () => {
 test('toda tabla que cuelga de instructores tiene un destino decidido para una persona', () => {
   assert.ok(tablasQueCuelgan.size > 0, 'no se encuentra ninguna FK a instructores en las migraciones');
   const sinDecidir = [...tablasQueCuelgan].filter(([t]) => !DESTINO_PERSONA[t]).map(([t, n]) => `${t} (${n})`);
-  assert.deepEqual(sinDecidir, [], 'tablas con FK a instructores sin destino en DESTINO_PERSONA: decide borrar, vaciar, anular o conservar');
+  assert.deepEqual(sinDecidir, [], 'tablas con FK a instructores sin destino en DESTINO_PERSONA: decidí borrar, vaciar, anular o conservar');
   const obsoletas = Object.keys(DESTINO_PERSONA).filter(t => !tablasQueCuelgan.has(t));
   assert.deepEqual(obsoletas, [], 'DESTINO_PERSONA nombra tablas que ya no cuelgan de instructores');
 });
@@ -218,7 +218,7 @@ test('los enlaces firmados se revocan en todos sus scopes, nunca con delete', ()
   assert.doesNotMatch(funcion, /delete from public\.instructor_enlaces_vigentes/);
 });
 
-test('las guardas, sus códigos y el nombre con el que queda la ficha coinciden con el código TypeScript', () => {
+test('las guardás, sus códigos y el nombre con el que queda la ficha coinciden con el código TypeScript', () => {
   const lanzados = [...funcion.matchAll(/raise exception '([A-Z_]+)'/g)].map(m => m[1]);
   assert.deepEqual([...new Set(lanzados)].sort(), Object.keys(CODIGOS_RPC).sort(), 'los códigos de la función y los que la ruta traduce difieren');
   for (const codigo of lanzados) assert.notEqual(interpretarErrorEliminarPersona(codigo).error, ERROR_GENERICO, codigo);
@@ -264,7 +264,7 @@ test('el nombre de la persona copiado como texto: el feed (también dentro del t
   assert.doesNotMatch(funcion, /\blike '%"'/, 'like con el id: sus comodines sobre-casan; se usa position()');
 });
 
-test('las guardas de no dejar nada a medias: liquidaciones sin pagar (borrador o confirmada) y jornadas abiertas', () => {
+test('las guardás de no dejar nada a medias: liquidaciones sin pagar (borrador o confirmada) y jornadas abiertas', () => {
   assert.match(funcion, /l\.estado in \('BORRADOR', 'CONFIRMADA'\)/);
   assert.match(funcion, /w\.status in \('OPEN', 'PENDING_REVIEW'\)/);
 });
@@ -290,7 +290,7 @@ const COLUMNAS_NOMBRE_DECIDIDAS: Record<string, string> = {
   'plataforma_auditoria.actor_nombre': 'fuera: equipo de Centra, no del estudio',
   'sales_leads.estudio_nombre': 'fuera: prospección de Centra',
   'altas_estudio.estudio_nombre': 'fuera: el nombre del ESTUDIO que se escribió en el alta, no de una persona; la fila cae con su cuenta (on delete cascade)', 'studios.creditos_nombre': 'fuera: ajuste del estudio',
-  'verifactu_declaraciones_responsables.productor_nombre': 'fuera: el productor del SIF (Centra), no del estudio; declaración de solo añadir',
+  'verifactu_declaraciones_responsables.productor_nombre': 'fuera: el productor del SIF (Centra), no del estudio; declaración de solo agregar',
   'verifactu_representaciones.apoderado_nombre': 'fuera: el apoderado de Centra ante la AEAT, no del estudio',
   'verifactu_representaciones.otorgante_nombre': 'fuera: quien otorgó el poder IZ860 en la AEAT; evidencia de representación que se conserva por obligación legal',
 };
@@ -302,7 +302,7 @@ test('toda columna *_nombre de texto tiene decidido qué pasa con ella (una nuev
   }
   assert.ok(encontradas.length >= 10, 'el parser no ve las columnas *_nombre');
   const sinDecidir = encontradas.filter(c => !(c in COLUMNAS_NOMBRE_DECIDIDAS));
-  assert.deepEqual(sinDecidir, [], 'columnas *_nombre sin decidir en COLUMNAS_NOMBRE_DECIDIDAS: ¿copian el nombre de alguien del equipo? Trátalas en anonimizar_instructor o justifica que van fuera');
+  assert.deepEqual(sinDecidir, [], 'columnas *_nombre sin decidir en COLUMNAS_NOMBRE_DECIDIDAS: ¿copian el nombre de alguien del equipo? Tratalas en anonimizar_instructor o justifica que van fuera');
   // Y las «tratadas» lo están de verdad en la función.
   const tratadas = Object.entries(COLUMNAS_NOMBRE_DECIDIDAS).filter(([, d]) => d.startsWith('tratada')).map(([c]) => c);
   const enLista = new Set(cNombres.map(c => `${c.tabla}.${c.nombre}`));

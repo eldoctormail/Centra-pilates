@@ -29,7 +29,7 @@ const articulo: Articulo = {
     'cuántos recordatorios mandar antes de una clase',
   ],
   respuesta:
-    'Para perder menos plazas por cancelaciones de última hora y plantones hacen falta tres cosas: dos recordatorios (uno la víspera y otro poco antes), cancelar desde el móvil sin tener que escribir a nadie y una lista de espera que ocupe la plaza liberada. En citas médicas, la revisión Cochrane de 2013 midió que un recordatorio por SMS sube la asistencia del 67,8 % al 78,6 %. Una consecuencia clara, como perder la sesión, ayuda si la alumna la conoce antes de reservar.',
+    'Para perder menos plazas por cancelaciones de última hora y plantones hacen falta tres cosas: dos recordatorios (uno la víspera y otro poco antes), cancelar desde el celular sin tener que escribir a nadie y una lista de espera que ocupe la plaza liberada. En citas médicas, la revisión Cochrane de 2013 midió que un recordatorio por SMS sube la asistencia del 67,8 % al 78,6 %. Una consecuencia clara, como perder la sesión, ayuda si la alumna la conoce antes de reservar.',
   entradilla:
     'Una alumna que avisa a las nueve de la noche de que mañana a las nueve no viene no es el problema. El problema es la que no avisa, y la plaza que nadie llega a ocupar. Esto es lo que se sabe de por qué se falta, lo que funciona para que se falte menos y cómo medirlo en tu estudio.',
   secciones: [
@@ -55,7 +55,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga una cuota o un bono y no viene, ya pagó. Lo que pierdes no es su dinero, es la plaza que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
+          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga una cuota o un bono y no viene, ya pagó. Lo que perdés no es su dinero, es la plaza que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
         },
       ],
     },
@@ -87,7 +87,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**El recordatorio funciona, y es barato.** En la revisión Cochrane, el SMS consiguió casi lo mismo que una llamada (80,3 % de asistencia) costando bastante menos por cada persona que acabó yendo.',
-            '**Dos avisos funcionan mejor que uno.** El metaanálisis de BMJ Open encontró más efecto con varias notificaciones que con una sola. En la clínica pediátrica, añadir un SMS a la llamada que ya recibían bajó las ausencias del 38,1 % al 23,5 %, y Penn Medicine las bajó un poco más (del 11,3 % al 9,6 %) añadiendo una llamada a quien ya recibía el SMS.',
+            '**Dos avisos funcionan mejor que uno.** El metaanálisis de BMJ Open encontró más efecto con varias notificaciones que con una sola. En la clínica pediátrica, agregar un SMS a la llamada que ya recibían bajó las ausencias del 38,1 % al 23,5 %, y Penn Medicine las bajó un poco más (del 11,3 % al 9,6 %) agregando una llamada a quien ya recibía el SMS.',
             '**Mucha gente falta porque no se acuerda.** En la encuesta de Penn Medicine a 186 pacientes que faltaron, el motivo más repetido (22 %) fue no saber que tenían cita.',
           ],
         },
@@ -132,7 +132,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Que cancelar sea más fácil que no ir',
-              texto: 'Si cancelar exige escribirte a las once de la noche, mucha gente no lo hará. Desde el móvil, en dos toques y sin hablar con nadie, la plaza vuelve antes.',
+              texto: 'Si cancelar exige escribirte a las once de la noche, mucha gente no lo hará. Desde el celular, en dos toques y sin hablar con nadie, la plaza vuelve antes.',
             },
             {
               titulo: 'Una ventana por tipo de clase',
@@ -155,7 +155,7 @@ const articulo: Articulo = {
         {
           t: 'nota',
           titulo: 'Antes de cobrar por no venir',
-          texto: 'Empieza por los recordatorios y por cancelar desde el móvil, que no molestan a nadie. Si al cabo de un mes sigues perdiendo plazas en las mismas clases, entonces plantéate endurecer la regla en esas clases, no en todas.',
+          texto: 'Empezá por los recordatorios y por cancelar desde el celular, que no molestan a nadie. Si al cabo de un mes seguís perdiendo plazas en las mismas clases, entonces planteate endurecer la regla en esas clases, no en todas.',
         },
       ],
     },
@@ -176,15 +176,15 @@ const articulo: Articulo = {
             ['Plazas recolocadas', 'Plazas liberadas que acabó ocupando otra alumna', '9 de 24'],
             ['Plazas perdidas', 'Tardías no recolocadas + plantones', '15 + 16 = 31'],
           ],
-          nota: 'Cifras de ejemplo para explicar la cuenta; pon las de tu estudio.',
+          nota: 'Cifras de ejemplo para explicar la cuenta; poné las de tu estudio.',
         },
         {
           t: 'p',
-          texto: 'La que manda es la última. Con 31 plazas perdidas al mes y un precio medio de 18,75 € la sesión, son 581,25 € de plazas que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada plaza, mira la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
+          texto: 'La que manda es la última. Con 31 plazas perdidas al mes y un precio medio de 18,75 € la sesión, son 581,25 € de plazas que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada plaza, mirá la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
         },
         {
           t: 'p',
-          texto: 'Mira también quién acumula los plantones. Si son siempre las mismas cuatro alumnas, una conversación arregla más que cambiar la regla para las doscientas restantes.',
+          texto: 'Mirá también quién acumula los plantones. Si son siempre las mismas cuatro alumnas, una conversación arregla más que cambiar la regla para las doscientas restantes.',
         },
       ],
     },
@@ -194,16 +194,16 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'En Centra el recordatorio de clase viene puesto desde el primer día y son dos: el largo, con aviso en la app de la alumna, correo y WhatsApp si conectas la cuenta de Meta de tu estudio, y el corto, con aviso en la app. Tú eliges la antelación de cada uno: el largo, medio día, un día o dos días antes; el corto, 30, 60 o 120 minutos antes.',
+          texto: 'En Centra el recordatorio de clase viene puesto desde el primer día y son dos: el largo, con aviso en la app de la alumna, correo y WhatsApp si conectás la cuenta de Meta de tu estudio, y el corto, con aviso en la app. Vos elegís la antelación de cada uno: el largo, medio día, un día o dos días antes; el corto, 30, 60 o 120 minutos antes.',
         },
         {
           t: 'p',
-          texto: 'La alumna cancela desde su app con la ventana que fijas para cada tipo de clase, y la plaza pasa a la primera de la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Si quieres, puedes activar una penalización por cancelar tarde o no venir: viene apagada; cuando la enciendes, se cobra a la tarjeta guardada de la alumna, solo si aceptó esa cláusula y solo cuando la apruebas, salvo que elijas el cobro automático. Lo explica [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
+          texto: 'La alumna cancela desde su app con la ventana que fijas para cada tipo de clase, y la plaza pasa a la primera de la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Si querés, podés activar una penalización por cancelar tarde o no venir: viene apagada; cuando la encendés, se cobra a la tarjeta guardada de la alumna, solo si aceptó esa cláusula y solo cuando la aprobás, salvo que elijas el cobro automático. Lo explica [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
         },
         {
           t: 'producto',
           titulo: 'Que las plazas no se pierdan por un olvido',
-          texto: 'Recordatorios que salen solos, cancelación desde el móvil con la ventana de cada clase y una lista de espera que ocupa la plaza sin que tengas que escribir a nadie.',
+          texto: 'Recordatorios que salen solos, cancelación desde el celular con la ventana de cada clase y una lista de espera que ocupa la plaza sin que tengas que escribir a nadie.',
         },
       ],
     },
@@ -215,7 +215,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Es mejor avisar por SMS, por correo o por notificación?',
-      a: 'Por el canal que se lee a tiempo. En citas médicas, el SMS consiguió casi lo mismo que una llamada y costó menos. En un estudio, la notificación del móvil y el WhatsApp se leen antes que el correo; lo mejor es combinar dos.',
+      a: 'Por el canal que se lee a tiempo. En citas médicas, el SMS consiguió casi lo mismo que una llamada y costó menos. En un estudio, la notificación del celular y el WhatsApp se leen antes que el correo; lo mejor es combinar dos.',
     },
     {
       q: '¿Qué porcentaje de plantones es normal en un estudio de pilates?',
@@ -227,7 +227,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué hago con una alumna que siempre falla?',
-      a: 'Habla con ella antes de cambiar la regla para todas. A veces es un horario que ya no le encaja y prefiere otra franja; otras, simplemente no sabía cómo cancelar. Si sigue igual, aplícale la política como a cualquiera.',
+      a: 'Hablá con ella antes de cambiar la regla para todas. A veces es un horario que ya no le encaja y prefiere otra franja; otras, simplemente no sabía cómo cancelar. Si sigue igual, aplicale la política como a cualquiera.',
     },
     {
       q: '¿Sirve de algo la lista de espera si cancelan a última hora?',
@@ -252,12 +252,12 @@ const articulo: Articulo = {
     '/funcionalidades/automatizaciones-y-avisos',
   ],
   cta: {
-    titulo: 'Menos plazas perdidas, sin estar pendiente del móvil',
-    texto: 'Empieza gratis con Centra, sin tarjeta: pon tu ventana de cancelación por tipo de clase, deja que los recordatorios salgan solos y que la lista de espera ocupe las plazas que se liberan.',
+    titulo: 'Menos plazas perdidas, sin estar pendiente del celular',
+    texto: 'Empezá gratis con Centra, sin tarjeta: poné tu ventana de cancelación por tipo de clase, deja que los recordatorios salgan solos y que la lista de espera ocupe las plazas que se liberan.',
   },
   revision: [
     'Reglas de SoulCycle, Barry\'s, CorePower y ClassPass: sus páginas, 7-oct-2026; cambian sin aviso, revisar cada seis meses.',
-    'Antelaciones del recordatorio (12/24/48 h y 30/60/120 min): lib/notificaciones/antelacion-recordatorio.ts; si cambian, cambiar aquí.',
+    'Antelaciones del recordatorio (12/24/48 h y 30/60/120 min): lib/notificaciones/antelacion-recordatorio.ts; si cambian, cambiar acá.',
   ],
 };
 

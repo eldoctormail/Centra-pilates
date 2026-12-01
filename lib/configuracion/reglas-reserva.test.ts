@@ -224,7 +224,7 @@ test('la consecuencia de cada cajón: una línea que dice lo que va a pasar', ()
   const r = reglasGuardadas({ cancelacionVentanaHoras: 12 });
   assert.equal(consecuenciaRegla('cancelar-y-recuperar', r), 'Si cancela con menos de 12 h, no recupera la sesión.');
   assert.equal(consecuenciaRegla('cancelar-y-recuperar', { ...r, cancelacionDevolverBonoTardia: true }), 'Si cancela con menos de 12 h, también recupera la sesión.');
-  assert.equal(consecuenciaRegla('cancelar-y-recuperar', { ...r, cancelacionVentanaHoras: 0 }), 'Recupera la sesión cancele cuando cancele: no hay plazo de cancelación.');
+  assert.equal(consecuenciaRegla('cancelar-y-recuperar', { ...r, cancelacionVentanaHoras: 0 }), 'Recuperá la sesión cancele cuando cancele: no hay plazo de cancelación.');
   assert.match(consecuenciaRegla('si-se-cancela-una-clase', r), /—, devuelve la sesión\.$/);
   assert.equal(consecuenciaRegla('si-se-cancela-una-clase', { ...r, minimoAsistentesPorClase: 3, cancelacionClaseDevuelveBono: false }),
     'Si a 2 h del inicio hay menos de 3 clientes, se cancela sola y no devuelve la sesión.');
@@ -286,7 +286,7 @@ test('los topes de «Reservar» fuera del rango de la base de datos no se guarda
   const guardado = reglasGuardadas(null);
   const form = formularioReglas(guardado);
   const cero = reglasDeTarjetaAGuardar('reservar', { ...form, reservaMaxPorDia: 0 }, guardado);
-  assert.deepEqual(cero, { ok: false, texto: 'Las clases al día van de 1 a 20. Déjalo vacío para no poner límite.' });
+  assert.deepEqual(cero, { ok: false, texto: 'Las clases al día van de 1 a 20. Dejalo vacío para no poner límite.' });
   assert.equal(reglasDeTarjetaAGuardar('reservar', { ...form, reservaMaxPorDia: 21 }, guardado).ok, false);
   assert.equal(reglasDeTarjetaAGuardar('reservar', { ...form, reservaMaxSimultaneas: 0 }, guardado).ok, false);
   const uno = reglasDeTarjetaAGuardar('reservar', { ...form, reservaMaxPorDia: 1 }, guardado);
@@ -331,7 +331,7 @@ test('«Recuperaciones»: el tope va de 1 a 20 y la fila y la consecuencia dicen
   const seis = reglasDeTarjetaAGuardar('recuperaciones', { ...form, recuperacionMaxVivas: 6 }, guardado);
   assert.deepEqual(seis, { ok: true, cambios: { recuperacionMaxVivas: 6, recuperacionCaducidadTipo: 'FIN_MES_SIGUIENTE', recuperacionCaducidadDias: null, recuperacionAutoSemanal: false, recuperacionSoloEnLaSemana: false } });
   assert.equal(consecuenciaRegla('recuperaciones', { ...guardado, recuperacionMaxVivas: 2 }),
-    'Con 2 sin usar, no se le da otra hasta que use o le caduque una. Si bajas el número, quien ya tenga más las conserva.');
+    'Con 2 sin usar, no se le da otra hasta que use o le caduque una. Si bajás el número, quien ya tenga más las conserva.');
 });
 
 // ─── Aprobación automática de plazas fijas sueltas ──────────────────────────
@@ -387,7 +387,7 @@ test('⚠️ la consecuencia dice la verdad: manual «no cambia nada hasta que l
   const auto = consecuenciaRegla('plaza-fija-desde-la-app', { ...base, plazaFijaAprobacion: 'AUTOMATICA', plazaFijaAutoTopePct: 75 });
   assert.match(auto, /se da sola si cumple tus reglas/);
   assert.match(auto, /75 %/);
-  assert.match(auto, /Las pausas las apruebas tú/);
+  assert.match(auto, /Las pausas las aprobás vos/);
   assert.doesNotMatch(auto, /No cambia nada hasta que lo apruebes/);
   // Con «pedir plaza» apagado la aprobación no decide nada: no se dice que se da sola.
   const apagada = consecuenciaRegla('plaza-fija-desde-la-app', { ...base, plazaFijaSolicitarDesdeApp: false, plazaFijaAprobacion: 'AUTOMATICA' });

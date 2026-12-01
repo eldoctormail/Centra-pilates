@@ -122,7 +122,7 @@ test('pendiente: la ficha lo dice, y «Anular la clase suelta» la anula por el 
 
 test('si el servidor dice que no, se enseña su motivo y no se da por anulada', async ({ page }) => {
   const { anulaciones } = await montar(page, {
-    anular: { status: 409, body: { error: 'Esa clase suelta ya no está pendiente: alguien la ha cobrado o ha empezado a cobrarla. Revísala en Cobros.', motivo: 'NO_PENDIENTE' } },
+    anular: { status: 409, body: { error: 'Esa clase suelta ya no está pendiente: alguien la ha cobrado o ha empezado a cobrarla. Revisala en Cobros.', motivo: 'NO_PENDIENTE' } },
   });
   await page.getByText(/tiene pendiente su clase suelta de 23,00\s€ · anularla/).click({ timeout: 30_000 });
   const dialogo = page.getByRole('dialog').filter({ hasText: '¿Anular la clase suelta?' });
@@ -137,7 +137,7 @@ test('si el servidor dice que no, se enseña su motivo y no se da por anulada', 
 
 test('ya pagada: solo se cuenta (devolver es decisión del estudio), sin anular nada', async ({ page }) => {
   const { anulaciones, escriturasRecibos } = await montar(page, { suelta: { estado: 'COBRADO', fecha_cobro: HOY, metodo_cobro: 'EFECTIVO' } });
-  const aviso = page.getByText(/Pagó 23,00\s€ por la clase suelta del .*, que ya cubre su cuota · si se los devuelves, márcalo en Pagos/);
+  const aviso = page.getByText(/Pagó 23,00\s€ por la clase suelta del .*, que ya cubre su cuota · si se los devolvés, marcalo en Pagos/);
   await expect(aviso).toBeVisible({ timeout: 30_000 });
   await aviso.click();
   await expect(page.getByRole('dialog').filter({ hasText: '¿Anular la clase suelta?' })).toHaveCount(0);

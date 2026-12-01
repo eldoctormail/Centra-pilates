@@ -25,7 +25,7 @@ export type Veredicto = { ok: true } | { ok: false; motivo: MotivoNoSePuede; men
 
 const MENSAJES: Record<MotivoNoSePuede, { mensaje: string; http: number }> = {
   SOLO_PROPIETARIA: { mensaje: 'Solo la propietaria puede eliminar definitivamente a alguien del equipo.', http: 403 },
-  ES_UNA_MISMA: { mensaje: 'No puedes eliminar tu propia ficha.', http: 409 },
+  ES_UNA_MISMA: { mensaje: 'No podés eliminar tu propia ficha.', http: 409 },
   ES_PROPIETARIA: { mensaje: 'La propietaria del estudio no se puede eliminar.', http: 409 },
   SIGUE_ACTIVA: { mensaje: 'Primero da de baja a esta persona. Solo se elimina definitivamente a quien ya no forma parte del equipo.', http: 409 },
 };
@@ -55,20 +55,20 @@ export const CODIGOS_RPC: Record<string, { mensaje: string; http: number }> = {
   PERSONA_ACTIVA: MENSAJES.SIGUE_ACTIVA,
   ES_PROPIETARIA: MENSAJES.ES_PROPIETARIA,
   TIENE_CLASES_FUTURAS: {
-    mensaje: 'Todavía tiene clases o citas por venir. Pásalas a otra persona (o cancélalas) antes de eliminarla.',
+    mensaje: 'Todavía tiene clases o citas por venir. Pasalas a otra persona (o cancelalas) antes de eliminarla.',
     http: 409,
   },
   TIENE_LIQUIDACION_SIN_PAGAR: {
-    mensaje: 'Tiene una liquidación sin pagar (en borrador o confirmada). Págala o descártala antes de eliminarla.',
+    mensaje: 'Tiene una liquidación sin pagar (en borrador o confirmada). Pagala o descartala antes de eliminarla.',
     http: 409,
   },
   TIENE_JORNADA_ABIERTA: {
-    mensaje: 'Tiene una jornada abierta o pendiente de revisar. Ciérrala o revísala en Tiempo trabajado antes de eliminarla.',
+    mensaje: 'Tiene una jornada abierta o pendiente de revisar. Cerrala o revisala en Tiempo trabajado antes de eliminarla.',
     http: 409,
   },
 };
 
-export const ERROR_GENERICO = 'No se ha podido eliminar a esta persona. Inténtalo de nuevo.';
+export const ERROR_GENERICO = 'No se ha podido eliminar a esta persona. Intentalo de nuevo.';
 
 /** Traduce el error de la RPC a una frase para la propietaria. Nunca enseña el mensaje crudo de la base de datos. */
 export function interpretarErrorEliminarPersona(mensaje: string | null | undefined): { error: string; http: number } {
@@ -86,7 +86,7 @@ export function avisoPendientesEquipo(pendientes: readonly Pick<TerceroPendiente
   if (pendientes.length === 0) return null;
   const partes = [...new Set(pendientes.map(p => (p.tercero === 'foto_avatar' ? 'su foto' : 'su cuenta de acceso')))];
   return `Los datos de esta persona se han borrado de tu estudio, pero ${partes.join(' y ')} no se ha podido borrar todavía. `
-    + 'Vuelve a intentarlo desde Equipo (aparece como «Persona eliminada»); si persiste, escríbenos a soporte.';
+    + 'Volvé a intentarlo desde Equipo (aparece como «Persona eliminada»); si persiste, escribinos a soporte.';
 }
 
 /**
@@ -144,6 +144,6 @@ export const NOMBRE_DE_UNA_PALABRA_NO_SE_BUSCA =
 /** Reintentar lo que quedó pendiente de una eliminación ya hecha (cuenta de acceso o foto). */
 export const COMPLETAR_ELIMINACION =
   'Los datos de esta persona ya se borraron de tu estudio, pero falta terminar de borrar su cuenta de acceso o su foto. '
-  + 'Vuelve a intentarlo.';
+  + 'Volvé a intentarlo.';
 
 export const NO_SE_PUEDE_DESHACER = 'Esto no se puede deshacer.';

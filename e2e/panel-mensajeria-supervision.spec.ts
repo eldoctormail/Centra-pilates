@@ -39,7 +39,7 @@ test('la propietaria lee los hilos de su equipo con clientes sin poder escribir 
     return r.fulfill({ json: { conversaciones: ambito === 'supervision' ? [HILO_EQUIPO] : [] } });
   });
   await page.route((u) => u.pathname === `/api/mensajeria/conversaciones/${HILO_EQUIPO.id}/mensajes`, (r) => {
-    if (r.request().method() === 'POST') { cuenta.envios++; return r.fulfill({ status: 403, json: { error: 'No tienes acceso a esta conversación.' } }); }
+    if (r.request().method() === 'POST') { cuenta.envios++; return r.fulfill({ status: 403, json: { error: 'No tenés acceso a esta conversación.' } }); }
     cuenta.mensajesCargados++;
     return r.fulfill({ json: { mensajes: [{ id: 'm1', conversacion_id: HILO_EQUIPO.id, studio_id: 'studio-e2e', remitente_auth_user_id: 'auth-socia-e2e', cuerpo: PREGUNTA, creado_en: '2026-09-12T08:00:00Z' }] } });
   });
@@ -57,7 +57,7 @@ test('la propietaria lee los hilos de su equipo con clientes sin poder escribir 
   const aviso = page.getByTestId('aviso-hilo');
   await expect(aviso).toContainText('Solo lectura', { timeout: 30_000 });
   await expect(aviso).toContainText('Marta Ruiz');
-  await expect(page.getByText('No puedes escribir en esta conversación')).toBeVisible();
+  await expect(page.getByText('No podés escribir en esta conversación')).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Mensaje' })).toHaveCount(0);
 
   expect(cuenta.mensajesCargados).toBeGreaterThan(0);

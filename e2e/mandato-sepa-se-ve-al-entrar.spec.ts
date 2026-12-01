@@ -115,7 +115,7 @@ test.describe('Mandato SEPA: se ve al entrar', () => {
     // mandato, nunca se aserta la ausencia del vacío.
     await expect(page.getByText(/IBAN ····1332/)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText('MND-001')).toBeVisible();
-    await expect(page.getByText('Entra en la remesa del banco (cuaderno 19.14).')).toBeVisible();
+    await expect(page.getByText('Entrá en la remesa del banco (cuaderno 19.14).')).toBeVisible();
     await expect(page.getByText(/Sin mandato\./)).toHaveCount(0);
 
     expect(lecturas.length).toBeGreaterThan(0);
@@ -139,9 +139,9 @@ test.describe('Mandato SEPA: se ve al entrar', () => {
     const dialogo = page.getByTestId('dialogo-remesa-sepa');
     await expect(dialogo.getByText(/Entran 1 recibo/)).toBeVisible({ timeout: 15_000 });
     expect(patchesRecibos, 'la vista previa no marca nada').toHaveLength(0);
-    await dialogo.getByRole('button', { name: 'Generar el fichero (1)' }).click();
+    await dialogo.getByRole('button', { name: 'Generar el archivo (1)' }).click();
 
-    await expect(page.getByText(/Fichero listo: 1 recibo/)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/Archivo listo: 1 recibo/)).toBeVisible({ timeout: 15_000 });
     // El IBAN se pidió al servidor al generar, no estaba en el panel.
     expect(pedidosIban.length).toBeGreaterThan(0);
     await expect(page.getByText(/Ningún recibo pendiente tiene mandato SEPA/)).toHaveCount(0);

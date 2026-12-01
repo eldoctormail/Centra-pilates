@@ -28,7 +28,7 @@ const articulo: Articulo = {
     'buscar sustituta para una clase',
   ],
   respuesta:
-    'Para cubrir la baja de una instructora sin pasar la noche al teléfono necesitas tres cosas preparadas antes de que pase: quién puede dar cada formato y a qué horas, en qué orden avisarlas y cuánto esperar a cada una antes de pasar a la siguiente. Si la baja es médica y la instructora es tu empleada, del día 4 al 15 le pagas tú el 60 % de su base reguladora, y puedes contratar a alguien con un contrato de sustitución.',
+    'Para cubrir la baja de una instructora sin pasar la noche al teléfono necesitás tres cosas preparadas antes de que pase: quién puede dar cada formato y a qué horas, en qué orden avisarlas y cuánto esperar a cada una antes de pasar a la siguiente. Si la baja es médica y la instructora es tu empleada, del día 4 al 15 le pagás vos el 60 % de su base reguladora, y podés contratar a alguien con un contrato de sustitución.',
   entradilla:
     'Son las once de la noche y una instructora te escribe que mañana no puede dar la clase de las nueve. Cubrirla no debería depender de cuántas compañeras te contesten al WhatsApp. Este es el protocolo, desde lo que conviene tener preparado hasta lo que dice la Seguridad Social si la baja es médica.',
   secciones: [
@@ -42,13 +42,13 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Cada paso depende de ti y llega a la peor hora. Por eso lo que más tiempo ahorra no es avisar más rápido, sino tener decidido de antemano lo que siempre acabas improvisando.',
+          texto: 'Cada paso depende de vos y llega a la peor hora. Por eso lo que más tiempo ahorra no es avisar más rápido, sino tener decidido de antemano lo que siempre acabás improvisando.',
         },
       ],
     },
     {
       id: 'preparar-antes',
-      titulo: 'Lo que tienes que tener preparado antes de la primera baja',
+      titulo: 'Lo que tenés que tener preparado antes de la primera baja',
       bloques: [
         {
           t: 'lista',
@@ -58,7 +58,7 @@ const articulo: Articulo = {
             '**El orden.** A quién avisar primero: quien mejor conoce a ese grupo, quien vive más cerca o quien menos horas lleva ese mes.',
             '**Un solo canal para avisar de la baja.** Si una avisa por WhatsApp, otra llama y otra lo dice en el grupo, alguna se pierde.',
             '**Lo que se le paga a la sustituta.** Que lo sepa antes de aceptar: si lo cobra como una clase suya o con un extra por avisar tarde.',
-            '**El mensaje a las alumnas.** Escrito de antemano, en dos versiones: cambia la instructora o se cancela la clase.',
+            '**El mensaje a las alumnas.** Escrito de antemano, en dos versiones: cambiá la instructora o se cancela la clase.',
           ],
         },
       ],
@@ -72,30 +72,30 @@ const articulo: Articulo = {
           items: [
             {
               titulo: 'Que avise cuanto antes y por el canal acordado',
-              texto: 'Cada hora de margen cuenta. Pídele que avise en cuanto sepa que no puede, aunque sea de noche, y siempre por el mismo sitio.',
+              texto: 'Cada hora de margen cuenta. Pedile que avise en cuanto sepa que no puede, aunque sea de noche, y siempre por el mismo sitio.',
             },
             {
-              titulo: 'Mira quién puede de verdad',
+              titulo: 'Mirá quién puede de verdad',
               texto: 'Las que dan ese formato, están libres a esa hora y no tienen otra clase que se pise. Ese es tu listado, en el orden que decidiste.',
             },
             {
-              titulo: 'Avisa de una en una, con un plazo para contestar',
-              texto: 'Escribir a todas a la vez parece más rápido, pero acaba con dos que dicen que sí y una que se queda mal. Una cada vez, con un plazo claro, y si no contesta, se lo recuerdas y pasas a la siguiente.',
+              titulo: 'Avisá de una en una, con un plazo para contestar',
+              texto: 'Escribir a todas a la vez parece más rápido, pero acaba con dos que dicen que sí y una que se queda mal. Una cada vez, con un plazo claro, y si no contesta, se lo recordás y pasás a la siguiente.',
             },
             {
-              titulo: 'Si nadie puede, decide pronto',
-              texto: 'Fija una hora límite para decidir: cambiar el formato con la instructora que haya, darla tú o cancelarla. Cancelar con tiempo molesta menos que una clase cancelada en la puerta.',
+              titulo: 'Si nadie puede, decidí pronto',
+              texto: 'Fija una hora límite para decidir: cambiar el formato con la instructora que haya, darla vos o cancelarla. Cancelar con tiempo molesta menos que una clase cancelada en la puerta.',
             },
             {
-              titulo: 'Confírmalo por escrito y cambia el horario',
-              texto: 'La sustituta tiene que saber la hora, la sala y cuántas alumnas hay apuntadas, y el horario tiene que decir quién da la clase.',
+              titulo: 'Confirmalo por escrito y cambiá el horario',
+              texto: 'La sustituta tiene que saber la hora, la sala y cuántas alumnas hay anotadas, y el horario tiene que decir quién da la clase.',
             },
             {
-              titulo: 'Avisa a las alumnas apuntadas',
+              titulo: 'Avisa a las alumnas anotadas',
               texto: 'Que sepan quién da la clase o que se ha cancelado antes de salir de casa. Es el paso que más caro sale cuando falla.',
             },
             {
-              titulo: 'Apunta las horas',
+              titulo: 'Apuntá las horas',
               texto: 'Para la nómina o para la factura de la sustituta, y para saber a fin de mes quién cubre más.',
             },
           ],
@@ -108,7 +108,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Un plazo fijo no sirve: media hora es muy poco para una clase de pasado mañana y demasiado para una que empieza dentro de una hora. La regla que seguimos en el motor de sustituciones de Centra es dar a cada candidata **un tercio del tiempo que falta para la clase, con un mínimo de 2 minutos y un máximo de 45**. Si no contesta en ese plazo, se le recuerda; si en otro plazo igual sigue sin contestar, se pasa a la siguiente (en Centra, eso lo hace solo el modo autónomo; en el asistido, te avisa a ti para que decidas).',
+          texto: 'Un plazo fijo no sirve: media hora es muy poco para una clase de pasado mañana y demasiado para una que empieza dentro de una hora. La regla que seguimos en el motor de sustituciones de Centra es dar a cada candidata **un tercio del tiempo que falta para la clase, con un mínimo de 2 minutos y un máximo de 45**. Si no contesta en ese plazo, se le recuerda; si en otro plazo igual sigue sin contestar, se pasa a la siguiente (en Centra, eso lo hace solo el modo autónomo; en el asistido, te avisa a vos para que decidas).',
         },
         {
           t: 'tabla',
@@ -126,7 +126,7 @@ const articulo: Articulo = {
     },
     {
       id: 'baja-medica',
-      titulo: 'Si la baja es médica: quién paga y si puedes contratar a alguien',
+      titulo: 'Si la baja es médica: quién paga y si podés contratar a alguien',
       bloques: [
         {
           t: 'p',
@@ -145,11 +145,11 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Revisa también el convenio que aplicas y el contrato: si prevén un complemento sobre esas cifras, lo pagas tú. Una autónoma solo cobra si está al corriente de sus cuotas; el estudio no le paga nada por su baja, pero tampoco tiene un puesto que guardarle.',
+          texto: 'Revisá también el convenio que aplicas y el contrato: si prevén un complemento sobre esas cifras, lo pagás vos. Una autónoma solo cobra si está al corriente de sus cuotas; el estudio no le paga nada por su baja, pero tampoco tiene un puesto que guardarle.',
         },
         {
           t: 'p',
-          texto: 'Si la que se va de baja es tu empleada, puedes contratar a otra persona mientras dure con un **contrato de sustitución** (artículo 15.3 del Estatuto de los Trabajadores). No es obligatorio, pero si lo haces, el contrato tiene que decir el nombre de la persona a la que sustituye y el motivo, y puede empezar hasta 15 días antes para que se pasen el trabajo. Para clases sueltas, lo habitual es que las cubran las compañeras o una instructora autónoma que factura por clase. Para tu caso concreto, pregunta a tu gestoría.',
+          texto: 'Si la que se va de baja es tu empleada, podés contratar a otra persona mientras dure con un **contrato de sustitución** (artículo 15.3 del Estatuto de los Trabajadores). No es obligatorio, pero si lo hacés, el contrato tiene que decir el nombre de la persona a la que sustituye y el motivo, y puede empezar hasta 15 días antes para que se pasen el trabajo. Para clases sueltas, lo habitual es que las cubran las compañeras o una instructora autónoma que factura por clase. Para tu caso concreto, pregunta a tu gestoría.',
         },
         {
           t: 'p',
@@ -168,12 +168,12 @@ const articulo: Articulo = {
         {
           t: 'nota',
           titulo: 'Si cambia la instructora',
-          texto: 'Hola, mañana a las 9:00 la clase de reformer la da Lucía en lugar de Ana. Todo lo demás sigue igual. Si prefieres cancelar, puedes hacerlo sin perder la sesión hasta las 7:00.',
+          texto: 'Hola, mañana a las 9:00 la clase de reformer la da Lucía en lugar de Ana. Todo lo demás sigue igual. Si preferís cancelar, podés hacerlo sin perder la sesión hasta las 7:00.',
         },
         {
           t: 'nota',
           titulo: 'Si se cancela la clase',
-          texto: 'Hola, sentimos tener que cancelar la clase de mañana a las 9:00. Te hemos devuelto la sesión y tienes plaza en la de las 19:00 si te viene bien.',
+          texto: 'Hola, sentimos tener que cancelar la clase de mañana a las 9:00. Te hemos devuelto la sesión y tenés plaza en la de las 19:00 si te viene bien.',
         },
         {
           t: 'p',
@@ -205,11 +205,11 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'En Centra, la instructora avisa desde la app del estudio o desde un enlace en el móvil, sin instalar nada. El sistema mira quién da ese formato, su disponibilidad, sus vacaciones y bajas y las clases que ya tiene, y te propone la candidata. En el modo asistido, el que viene puesto, no escribe a nadie hasta que das el visto bueno; después la avisa por correo, con un enlace para aceptar o rechazar, se lo recuerda con los plazos de arriba (también por WhatsApp si lo conectaste) y, si sigue sin contestar, te avisa para que decidas a quién escribir. En el modo autónomo (en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes) pasa sola a la siguiente y lo hace todo sin ti.',
+          texto: 'En Centra, la instructora avisa desde la app del estudio o desde un enlace en el celular, sin instalar nada. El sistema mira quién da ese formato, su disponibilidad, sus vacaciones y bajas y las clases que ya tiene, y te propone la candidata. En el modo asistido, el que viene puesto, no escribe a nadie hasta que das el visto bueno; después la avisa por correo, con un enlace para aceptar o rechazar, se lo recuerda con los plazos de arriba (también por WhatsApp si lo conectaste) y, si sigue sin contestar, te avisa para que decidas a quién escribir. En el modo autónomo (en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes) pasa sola a la siguiente y lo hace todo sin vos.',
         },
         {
           t: 'p',
-          texto: 'Cuando una acepta, la clase se reasigna y las alumnas reciben el aviso por correo y en su app (viene encendido y se puede apagar). Si se acaban las candidatas, te avisa con las opciones: buscar otra vez, cambiar la clase o cancelarla avisando a las alumnas. Lo que no hace es reorganizar solas las clases ya programadas cuando apuntas unas vacaciones: te avisa de las que se quedan sin quien las dé. Todo está en [sustituciones](/funcionalidades/sustituciones).',
+          texto: 'Cuando una acepta, la clase se reasigna y las alumnas reciben el aviso por correo y en su app (viene encendido y se puede apagar). Si se acaban las candidatas, te avisa con las opciones: buscar otra vez, cambiar la clase o cancelarla avisando a las alumnas. Lo que no hace es reorganizar solas las clases ya programadas cuando anotás unas vacaciones: te avisa de las que se quedan sin quien las dé. Todo está en [sustituciones](/funcionalidades/sustituciones).',
         },
         {
           t: 'producto',
@@ -230,7 +230,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuánto hay que esperar a que conteste una sustituta?',
-      a: 'Depende de lo que falte para la clase. Una regla que funciona: un tercio del tiempo que queda, entre 2 y 45 minutos. Si no contesta, se le recuerda, y si sigue sin contestar en otro plazo igual, se pasa a la siguiente o decides tú.',
+      a: 'Depende de lo que falte para la clase. Una regla que funciona: un tercio del tiempo que queda, entre 2 y 45 minutos. Si no contesta, se le recuerda, y si sigue sin contestar en otro plazo igual, se pasa a la siguiente o decidís vos.',
     },
     {
       q: '¿Es mejor escribir a todas las instructoras a la vez?',
@@ -238,11 +238,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué pasa si nadie puede cubrir la clase?',
-      a: 'Decide pronto entre cambiar el formato, darla tú o cancelarla. Si la cancelas, devuelve la sesión a las alumnas apuntadas y ofréceles otra clase; cuanto antes lo sepan, menos molesta.',
+      a: 'Decidí pronto entre cambiar el formato, darla vos o cancelarla. Si la cancelás, devuelve la sesión a las alumnas anotadas y ofreceles otra clase; cuanto antes lo sepan, menos molesta.',
     },
     {
       q: '¿Hay que pagar más a la sustituta por avisar tarde?',
-      a: 'No hay una regla: lo decides tú. Lo importante es que lo sepa antes de aceptar. Un pequeño extra en las sustituciones de última hora hace que quieran cubrirlas.',
+      a: 'No hay una regla: lo decidís vos. Lo importante es que lo sepa antes de aceptar. Un pequeño extra en las sustituciones de última hora hace que quieran cubrirlas.',
     },
   ],
   fuentes: [
@@ -260,7 +260,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'La próxima baja, con la sustituta ya propuesta',
-    texto: 'Empieza gratis con Centra, sin tarjeta: da de alta a tu equipo con sus formatos y su disponibilidad, y arranca en modo asistido, aprobando cada aviso.',
+    texto: 'Empezá gratis con Centra, sin tarjeta: da de alta a tu equipo con sus formatos y su disponibilidad, y arranca en modo asistido, aprobando cada aviso.',
   },
   revision: [
     'Incapacidad temporal: páginas de la Seguridad Social, 7-oct-2026; hay una reforma de la «baja flexible» en negociación sin texto en el BOE: revisar cuando se publique.',

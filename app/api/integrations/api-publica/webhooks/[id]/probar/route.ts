@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!r.g.conAcceso) return NextResponse.json({ error: SIN_ACCESO }, { status: 403 });
   const { id } = await params;
   const porWebhook = await rateLimit(`api-webhooks-probar:${r.g.studioId}:${id}`, { max: 5, windowSeconds: 60 });
-  if (!porWebhook.allowed) return NextResponse.json({ error: 'Espera un minuto antes de volver a probarlo.' }, { status: 429 });
+  if (!porWebhook.allowed) return NextResponse.json({ error: 'Esperá un minuto antes de volver a probarlo.' }, { status: 429 });
   const p = await probarWebhook(r.g, id);
   if (!p.ok) return NextResponse.json({ error: p.error }, { status: p.status });
   return NextResponse.json(p.resultado);

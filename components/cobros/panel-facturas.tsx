@@ -205,7 +205,7 @@ function EstadoAeat({ estado, csv }: { estado?: string | null; csv?: string | nu
     PENDIENTE: { txt: 'AEAT: en cola', cls: 'text-muted-foreground' },
     REGISTRADA: { txt: 'AEAT: registrada', cls: 'text-brand-medio' },
     ACEPTADA_CON_ERRORES: { txt: 'AEAT: admitida con avisos', cls: 'text-warning' },
-    RECHAZADA: { txt: 'AEAT: RECHAZADA — revísala', cls: 'text-destructive' },
+    RECHAZADA: { txt: 'AEAT: RECHAZADA — revisala', cls: 'text-destructive' },
   };
   const p = PINTA[estado] ?? { txt: `AEAT: ${estado}`, cls: 'text-muted-foreground' };
   return (

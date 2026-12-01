@@ -82,13 +82,13 @@ const TEXTOS = {
   v1: {
     aplicado: 'Aplicado. Tu web lo enseñará en unos minutos.',
     copiadoSinAplicar: 'El código está copiado, pero tus cambios no se han aplicado: tu web enseñará lo de antes hasta que pulses «Aplicar en mi web».',
-    ocupado: 'Ya se están aplicando tus cambios. Espera un momento.',
+    ocupado: 'Ya se están aplicando tus cambios. Esperá un momento.',
     noExiste: 'Este widget ya no existe.',
   },
   v2: {
     aplicado: 'Publicado. Tu web lo enseñará en unos minutos.',
     copiadoSinAplicar: 'El código está copiado, pero tus cambios no se han publicado: tu web enseñará lo de antes hasta que pulses «Publicar en mi web».',
-    ocupado: 'Ya se están publicando tus cambios. Espera un momento.',
+    ocupado: 'Ya se están publicando tus cambios. Esperá un momento.',
     noExiste: 'Este widget ya no existe.',
   },
 } as const;
@@ -396,7 +396,7 @@ export function useConstructorWidgets({ slug, showToast, ...opciones }: {
       reflejarStudioGuardado({ widgetDominiosAutorizados: data.dominios as string[] });
       return { ok: true };
     } catch {
-      return { ok: false, error: 'No se han podido guardar los dominios. Revisa tu conexión.' };
+      return { ok: false, error: 'No se han podido guardar los dominios. Revisá tu conexión.' };
     }
   }
   const dominiosAutorizados = studio?.widgetDominiosAutorizados ?? [];
@@ -490,7 +490,7 @@ export function useConstructorWidgets({ slug, showToast, ...opciones }: {
   // Con cualquier dominio dado por bueno, lo único que puede faltar para
   // enseñarlo es la clase. Con su propio texto: aquí no se habla de código.
   const faltaPrevia = faltaParaGenerar(entrada, metodo, { dominiosAutorizados: ['*'] })
-    ? 'Elige la clase y aquí verás cómo queda.'
+    ? 'Elegí la clase y acá verás cómo queda.'
     : null;
   const paginaCompleta = metodo === 'boton' || metodo === 'enlace';
   const urlReal = paginaCompleta ? urlPagina(entrada) : urlEmbebido(entrada, metodo);
@@ -564,8 +564,8 @@ export function useConstructorWidgets({ slug, showToast, ...opciones }: {
       boton: <BotonEnTuWeb entrada={entradaPrevia} metodo={metodo} botonPropio={botonPropio} borradorWeb={borradorWeb} />,
       pista: botonPropio
         ? 'Es el botón de tu propia web con tu enlace: se verá como el resto de tus botones.'
-        : metodo === 'popup' ? 'Púlsalo: se abre encima, como pasará en tu web.' : 'Púlsalo: lleva a tu página de reservas.',
-      alPulsar: metodo === 'popup' ? 'Al pulsarlo, se abre encima de tu web:' : 'Al pulsarlo, se abre tu página de reservas:',
+        : metodo === 'popup' ? 'Tocalo: se abre encima, como pasará en tu web.' : 'Tocalo: lleva a tu página de reservas.',
+      alPulsar: metodo === 'popup' ? 'Al tocarlo, se abre encima de tu web:' : 'Al tocarlo, se abre tu página de reservas:',
       abrePagina: metodo === 'boton',
     }
     : metodo === 'enlace' ? { tipo: 'enlace' } : { tipo: 'dentro' };
@@ -665,11 +665,11 @@ function avisosDeDatos(id: string, d: { pruebas: number; pruebaDePago: boolean; 
   const ir = (href: string, texto: string) => (
     <Link href={href} className={cn('inline-flex items-center gap-0.5 font-medium underline underline-offset-2', FOCO)}>{texto}<ArrowUpRight size={12} aria-hidden /></Link>
   );
-  if ((id === 'planes' || id === 'bonos') && !d.stripe) a.push({ texto: 'Para vender online necesitas los cobros con tarjeta conectados.', enlace: ir('/configuracion?tab=conexiones#integracion-stripe', 'Conectarlos') });
-  if (id === 'planes' && d.planes === 0) a.push({ texto: 'No tienes planes a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un plan') });
-  if (id === 'bonos' && d.bonos === 0) a.push({ texto: 'No tienes bonos a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un bono') });
-  if (id === 'prueba' && d.pruebas === 0) a.push({ texto: 'No tienes ninguna clase de prueba activa: tu web diría «Ahora no hay clase de prueba». Marca una tarifa como clase de prueba en Paquetes.', enlace: ir('/productos', 'Ir a Paquetes') });
-  if (id === 'prueba' && d.pruebaDePago && !d.stripe) a.push({ texto: 'Tu clase de prueba es de pago y no tienes los cobros con tarjeta conectados.', enlace: ir('/configuracion?tab=conexiones#integracion-stripe', 'Conectarlos') });
+  if ((id === 'planes' || id === 'bonos') && !d.stripe) a.push({ texto: 'Para vender online necesitás los cobros con tarjeta conectados.', enlace: ir('/configuracion?tab=conexiones#integracion-stripe', 'Conectarlos') });
+  if (id === 'planes' && d.planes === 0) a.push({ texto: 'No tenés planes a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un plan') });
+  if (id === 'bonos' && d.bonos === 0) a.push({ texto: 'No tenés bonos a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un bono') });
+  if (id === 'prueba' && d.pruebas === 0) a.push({ texto: 'No tenés ninguna clase de prueba activa: tu web diría «Ahora no hay clase de prueba». Marcá una tarifa como clase de prueba en Paquetes.', enlace: ir('/productos', 'Ir a Paquetes') });
+  if (id === 'prueba' && d.pruebaDePago && !d.stripe) a.push({ texto: 'Tu clase de prueba es de pago y no tenés los cobros con tarjeta conectados.', enlace: ir('/configuracion?tab=conexiones#integracion-stripe', 'Conectarlos') });
   if (id === 'citas' && d.citas === 0) a.push({ texto: 'Ningún servicio de cita se puede reservar online todavía: el widget saldría vacío.', enlace: ir('/configuracion?tab=clases', 'Revisar servicios') });
   return a;
 }

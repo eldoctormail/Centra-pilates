@@ -20,15 +20,15 @@ test('⚠️ ningún botón tiene un hover que pinte lo mismo que el reposo', ()
   }
 });
 
-test('primario y secundario comparten alto, radio y respuesta al pulsar', () => {
+test('primario y secundario comparten alto, radio y respuesta al tocar', () => {
   for (const clases of [BOTON_PRIMARIO, BOTON_SECUNDARIO]) {
     assert.ok(clases.includes('py-3.5'), 'alto distinto entre botones del mismo flujo');
     assert.ok(clases.includes('rounded-2xl'), 'radio distinto entre botones del mismo flujo');
-    assert.ok(clases.includes('active:scale-[.99]'), 'sin respuesta al pulsar (la única señal en móvil)');
+    assert.ok(clases.includes('active:scale-[.99]'), 'sin respuesta al tocar (la única señal en el celular)');
   }
 });
 
-test('deshabilitado: además de apagarse, no deja pulsar', () => {
+test('deshabilitado: además de apagarse, no deja tocar', () => {
   // La opacidad sola se lee como «cargando». El cursor es lo que dice que
   // falta algo por hacer.
   for (const clases of [BOTON_PRIMARIO, BOTON_SECUNDARIO, BOTON_TERCIARIO]) {

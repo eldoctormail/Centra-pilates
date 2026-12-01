@@ -114,9 +114,9 @@ test('varios cambios a la vez se enumeran: «hora y sala», «hora, sala e instr
   assert.ok(tres.some(x => x.texto === '1 reserva confirmada cambia de hora, sala e instructora.'));
 });
 
-test('con avisos y nadie apuntada, lo dice en vez de callar', () => {
+test('con avisos y nadie anotada, lo dice en vez de callar', () => {
   const i = calcular({ edicion: { horaInicio: '13:00', horaFin: '14:00' } });
-  assert.deepEqual(lineasDeImpacto(i), [{ tono: 'calma', texto: 'Ningún cliente está apuntada a estas clases: no se avisa a nadie.' }]);
+  assert.deepEqual(lineasDeImpacto(i), [{ tono: 'calma', texto: 'Ningún cliente está anotada a estas clases: no se avisa a nadie.' }]);
 });
 
 test('lugares fijos: cuenta clientes (no lugares), y dice que se mueven solo si cambia hora o sala', () => {
@@ -152,7 +152,7 @@ test('recuperaciones: cuenta las reservas hechas gastando una, solo en clases af
   assert.ok(lineasDeImpacto(i).some(x => x.texto === '2 reservas se hicieron gastando una recuperación.'));
 });
 
-test('bajar el aforo: avisa de las clases que quedan por encima del cupo', () => {
+test('bajar el aforo: avisá de las clases que quedan por encima del cupo', () => {
   const reservas = ['a', 'b', 'c', 'd', 'e'].map((s, k) => res(`r${k}`, 's0', s)); // 5 confirmadas en la 1.ª
   const i = calcular({ edicion: { aforoMaximo: 4 }, reservas });
   assert.equal(i.clasesSobreAforo, 1);

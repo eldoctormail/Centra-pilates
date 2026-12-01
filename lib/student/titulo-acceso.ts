@@ -9,7 +9,7 @@
 // renglones cortos sobre la foto, y romperla es parte de escribirla.
 
 /** El del producto, cuando el estudio no ha escrito el suyo. */
-export const TITULO_ACCESO_POR_DEFECTO = 'Muévete.\nLo demás,\nya está.';
+export const TITULO_ACCESO_POR_DEFECTO = 'Movete.\nLo demás,\nya está.';
 
 export function tituloDeAcceso(delEstudio: string | null | undefined): string {
   const suyo = (delEstudio ?? '').trim();

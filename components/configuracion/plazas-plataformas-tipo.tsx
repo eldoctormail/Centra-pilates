@@ -54,7 +54,7 @@ export function PlazasPlataformasTipo({
     );
   }
   if (!tipoClaseId) {
-    return <p className="text-[11.5px] text-muted-foreground">Guarda el tipo de clase y después podrás decidir cuántos lugares cedes a cada plataforma.</p>;
+    return <p className="text-[11.5px] text-muted-foreground">Guardá el tipo de clase y después podrás decidir cuántos lugares cedés a cada plataforma.</p>;
   }
 
   async function guardar(p: Plataforma) {
@@ -74,7 +74,7 @@ export function PlazasPlataformasTipo({
   return (
     <div className="space-y-3" data-testid="plazas-plataformas">
       <p className="text-[11.5px] leading-relaxed text-muted-foreground">
-        Pon la misma cifra que tienes publicada en la plataforma. En blanco, sin límite (manda el aforo de la clase).
+        Poné la misma cifra que tenés publicada en la plataforma. En blanco, sin límite (manda el aforo de la clase).
         {apartan.length > 0 && ` Las de ${apartan.map(p => NOMBRE_PLATAFORMA[p]).join(' y ')} quedan apartadas: tus clientes no pueden reservarlas mientras no las venda (se liberan cuando digas en Conexiones).`}
         {techo.length > 0 && ` Las de ${techo.map(p => NOMBRE_PLATAFORMA[p]).join(' y ')} son un máximo: si no las vende, tus clientes pueden ocuparlas.`}
       </p>
@@ -85,7 +85,7 @@ export function PlazasPlataformasTipo({
             {p === 'URBAN_SPORTS_CLUB' && (
               // Con la conexión por API, ceder plazas ES publicar: en blanco no
               // sale en su app (lib/plataformas/usc/horario.ts).
-              <span className="block text-[11px] text-muted-foreground">Si la tienes conectada, solo se publican en su app los tipos con una cifra aquí.</span>
+              <span className="block text-[11px] text-muted-foreground">Si la tenés conectada, solo se publican en su app los tipos con una cifra acá.</span>
             )}
           </span>
           <span className="flex items-center gap-2">
@@ -94,7 +94,7 @@ export function PlazasPlataformasTipo({
               inputMode="numeric"
               min={0}
               disabled={!cargado}
-              aria-label={`Lugares que cedes a ${NOMBRE_PLATAFORMA[p]} por clase`}
+              aria-label={`Lugares que cedés a ${NOMBRE_PLATAFORMA[p]} por clase`}
               placeholder="Sin límite"
               value={texto[p] ?? ''}
               onChange={e => setTexto(t => ({ ...t, [p]: e.target.value }))}

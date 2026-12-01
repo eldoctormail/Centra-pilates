@@ -27,7 +27,7 @@ const PEGADO = [
   '',
 ].join('\r\n');
 
-const CUADRO = 'Pega aquí las filas de tu hoja';
+const CUADRO = 'Pegá acá las filas de tu hoja';
 
 async function montarCon(page: Page, o: { encendido: boolean; importar?: { status: number; body: unknown } }) {
   await montar(page);
@@ -62,7 +62,7 @@ const contador = (page: Page, etiqueta: string) =>
 
 test('apagado: el importador es el de siempre, sin cuadro para pegar (y sí se preguntó)', async ({ page }) => {
   const { preguntas } = await montarCon(page, { encendido: false });
-  await expect(page.getByText('Arrastra tu CSV o Excel aquí')).toBeVisible();
+  await expect(page.getByText('Arrastrá tu CSV o Excel acá')).toBeVisible();
   await expect.poll(() => preguntas.interruptores, { timeout: 20_000 }).toBeGreaterThan(0);
   await expect(page.getByRole('textbox', { name: CUADRO })).toHaveCount(0);
   await expect(page.getByText('Subir archivo', { exact: true })).toBeVisible();

@@ -30,8 +30,8 @@ export function emailConFormato(email: string): boolean {
   return EMAIL_VALIDO.test(email.trim());
 }
 
-export const EMAIL_CON_ERRATA = 'Escribe un email válido para que te puedan responder.';
-export const PRIVACIDAD_SIN_MARCAR = 'Marca que has leído la información sobre privacidad.';
+export const EMAIL_CON_ERRATA = 'Escribí un email válido para que te puedan responder.';
+export const PRIVACIDAD_SIN_MARCAR = 'Marcá que leíste la información sobre privacidad.';
 
 /** Lo que se comprueba al enviar, en este orden: se para en el primero que falla. */
 export type PasoPendiente = 'vacios' | 'email' | 'privacidad';

@@ -81,18 +81,18 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validarPaso(paso: number, d: BorradorAlta): string | null {
   if (paso === 1) {
     const nombre = d.estudio.trim();
-    if (nombre.length < 2) return 'Escribe el nombre de tu estudio.';
+    if (nombre.length < 2) return 'Escribí el nombre de tu estudio.';
     if (nombre.length > 120) return 'El nombre es demasiado largo (máximo 120 caracteres).';
     return null;
   }
   if (paso === 2) {
     // El selector no deja quedarse sin plan, pero un borrador manipulado en
     // localStorage sí puede llegar aquí con basura.
-    return d.plan === 'BASE' || d.plan === 'ESTUDIO' || d.plan === 'CADENA' ? null : 'Elige un plan para continuar.';
+    return d.plan === 'BASE' || d.plan === 'ESTUDIO' || d.plan === 'CADENA' ? null : 'Elegí un plan para continuar.';
   }
   if (paso === 3) {
-    if (d.persona.trim().length < 2) return 'Escribe tu nombre.';
-    if (!EMAIL_RE.test(d.email.trim())) return 'Revisa tu email: parece que falta algo.';
+    if (d.persona.trim().length < 2) return 'Escribí tu nombre.';
+    if (!EMAIL_RE.test(d.email.trim())) return 'Revisá tu email: parece que falta algo.';
     if (d.email.trim().length > 200) return 'Ese email es demasiado largo.';
     if (d.contrasena.length < MIN_CLAVE) return `La contraseña necesita al menos ${MIN_CLAVE} caracteres.`;
     return null;

@@ -39,7 +39,7 @@ export default function QrAccesoPage() {
     setConfirmar(false);
     setAviso(ok // toast-no-es-error: el aviso lleva `error` y se pinta como alert con note--danger
       ? { texto: 'Listo: este es tu QR nuevo. El anterior ya no funciona.', error: false }
-      : { texto: 'No hemos podido cambiarlo. Inténtalo otra vez.', error: true });
+      : { texto: 'No hemos podido cambiarlo. Intentalo otra vez.', error: true });
   };
 
   return (
@@ -73,7 +73,7 @@ export default function QrAccesoPage() {
                 </p>
               )}
               <p style={{ margin: '6px 0 0', fontSize: 'var(--t-small)', fontWeight: 600, color: 'var(--accent-deep-muted)' }}>
-                Muéstralo al llegar al estudio
+                Mostralo al llegar al estudio
               </p>
             </section>
 
@@ -90,18 +90,18 @@ export default function QrAccesoPage() {
             <section className="card card--pad-lg">
               <p className="t-card-title">¿Para qué sirve este QR?</p>
               <p className="t-meta" style={{ marginTop: 6, lineHeight: 1.55 }}>
-                Tu QR permite al estudio comprobar rápidamente si tienes una clase reservada y si puedes acceder a ella.
-                Muéstralo al llegar al estudio.
+                Tu QR permite al estudio comprobar rápidamente si tenés una clase reservada y si podés acceder a ella.
+                Mostralo al llegar al estudio.
               </p>
               <p className="t-meta" style={{ marginTop: 8, lineHeight: 1.55 }}>
-                Es siempre el mismo: no cambia cuando reservas. No lleva tus datos, solo un código que el estudio lee al escanearlo.
+                Es siempre el mismo: no cambia cuando reservás. No lleva tus datos, solo un código que el estudio lee al escanearlo.
               </p>
             </section>
 
             <section className="card card--pad-lg">
-              <p className="t-card-title">¿Has compartido una captura o has perdido el móvil?</p>
+              <p className="t-card-title">¿Compartiste una captura o perdiste el celular?</p>
               <p className="t-meta" style={{ marginTop: 6, lineHeight: 1.55 }}>
-                Genera un QR nuevo. El de ahora dejará de funcionar en el acto.
+                Generá un QR nuevo. El de ahora dejará de funcionar en el acto.
               </p>
               <div style={{ marginTop: 12 }}>
                 <Button variant="ghost" full onClick={() => { setAviso(null); setConfirmar(true); }} disabled={estado !== 'listo'}>
@@ -117,7 +117,7 @@ export default function QrAccesoPage() {
         open={confirmar}
         onClose={() => setConfirmar(false)}
         titulo="¿Generar un QR nuevo?"
-        cuerpo="Tu QR actual dejará de funcionar. Si tienes una captura guardada, ya no servirá."
+        cuerpo="Tu QR actual dejará de funcionar. Si tenés una captura guardada, ya no servirá."
         confirmar="Generar QR nuevo"
         loading={cambiando}
         onConfirm={() => void cambiar()}

@@ -161,7 +161,7 @@ export async function PUT(req: NextRequest) {
   // RLS solo frena al `authenticated` propio. Mismo guard explícito que ya
   // tiene PATCH /api/network/perfil/estado.
   if (existente?.estado === 'suspended') {
-    return errorPeticion('Tu perfil ha sido suspendido por moderación y no puedes modificarlo. Contacta con soporte si crees que es un error.', 403);
+    return errorPeticion('Tu perfil ha sido suspendido por moderación y no podés modificarlo. Contactá con soporte si crees que es un error.', 403);
   }
 
   // F2 — mapa real: si ciudad/zona cambian, re-geocodificar. Mejor
@@ -227,7 +227,7 @@ export async function DELETE(req: NextRequest) {
   if (limitado) return limitado;
 
   const body = (await req.json().catch(() => null)) as { confirmar?: unknown } | null;
-  if (body?.confirmar !== true) return errorPeticion('Confirma que quieres eliminar tu perfil.');
+  if (body?.confirmar !== true) return errorPeticion('Confirmá que querés eliminar tu perfil.');
 
   const resultado = await suprimirPerfilNetwork(admin, usuario.userId);
   if (!resultado.ok) {

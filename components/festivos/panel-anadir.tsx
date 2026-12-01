@@ -48,7 +48,7 @@ export function PanelAnadirFestivos({ open, onClose, modoInicial, localidadInici
     <DashboardDrawer
       open={open}
       onClose={onClose}
-      label="Añadir feriados"
+      label="Agregar feriados"
       sheetClassName="relative flex h-full w-full flex-col bg-card shadow-[-20px_0_60px_-20px_rgba(0,0,0,0.3)] lg:w-[520px]"
     >
       {/* Se vuelve a montar al abrir: cada vez empieza limpio, con la localidad del estudio. */}
@@ -75,10 +75,10 @@ function Contenido({ modoInicial, localidadInicial, hoy, puedeVerCierres, onClos
     <>
       <header className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div className="min-w-0">
-          <h2 className="text-[18px] font-bold leading-tight text-foreground">{modo === 'buscar' ? 'Añadir feriados' : 'Añadir un feriado a mano'}</h2>
+          <h2 className="text-[18px] font-bold leading-tight text-foreground">{modo === 'buscar' ? 'Agregar feriados' : 'Agregar un feriado a mano'}</h2>
           <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">
             {modo === 'buscar'
-              ? 'Busca los de tu localidad y elige cuáles son feriado en tu estudio.'
+              ? 'Buscá los de tu localidad y elegí cuáles son feriado en tu estudio.'
               : 'Un día que tu estudio no abre y no está en ningún boletín: un puente, la fiesta de tu barrio…'}
           </p>
         </div>
@@ -217,7 +217,7 @@ function Buscar({ localidadInicial, hoy, onManual, onGuardados }: {
                 {busqueda.comunidad
                   ? `Los nacionales y los de ${busqueda.comunidad} salen del boletín oficial`
                   : `No reconocemos la comunidad de ${busqueda.localidad}: los nacionales salen del boletín oficial y lo demás lo ha buscado la IA`}
-                {nLocales > 0 ? `; ${nLocales === 1 ? 'la fiesta local la ha' : `las ${nLocales} fiestas locales las ha`} encontrado la IA: compruébalas con su fuente.` : '.'}
+                {nLocales > 0 ? `; ${nLocales === 1 ? 'la fiesta local la ha' : `las ${nLocales} fiestas locales las ha`} encontrado la IA: comprobalas con su fuente.` : '.'}
                 {nYa > 0 ? ` ${nYa === 1 ? '1 ya está' : `${nYa} ya están`} en tu lista.` : ''}
               </p>
             </div>
@@ -242,7 +242,7 @@ function Buscar({ localidadInicial, hoy, onManual, onGuardados }: {
             {busqueda.ia === 'ok' && nLocales === 0 && busqueda.avisos.length === 0 && (
               <p className="rounded-xl border border-dashed border-border px-3 py-3 text-[12.5px] text-muted-foreground text-pretty">
                 La IA no ha encontrado fiestas locales de {busqueda.localidad} que queden por venir. Las del año que viene suelen publicarse a final de año:
-                {' '}vuelve a buscarlas entonces, o añádelas a mano.
+                {' '}vuelve a buscarlas entonces, o agregalas a mano.
               </p>
             )}
 
@@ -280,7 +280,7 @@ function Buscar({ localidadInicial, hoy, onManual, onGuardados }: {
 
         {!busqueda && !buscando && (
           <button type="button" onClick={onManual} className="inline-flex items-center gap-1.5 text-[13px] font-semibold" style={{ color: 'var(--t-text-link)' }}>
-            <PenLine size={14} aria-hidden /> O añade uno a mano
+            <PenLine size={14} aria-hidden /> O agrega uno a mano
           </button>
         )}
       </div>
@@ -290,16 +290,16 @@ function Buscar({ localidadInicial, hoy, onManual, onGuardados }: {
           {errorGuardar && <p role="alert" className="text-[12.5px] font-medium text-destructive">{errorGuardar}</p>}
           {hecho ? (
             <p role="status" className="flex items-center gap-2 text-[13.5px] font-semibold" style={{ color: 'var(--success)' }}>
-              <Check size={16} aria-hidden /> Añadidos a tus feriados
+              <Check size={16} aria-hidden /> Agregados a tus feriados
             </p>
           ) : elegibles.length === 0 ? (
             <p role="status" className="flex items-center gap-2 text-[13.5px] font-semibold text-foreground">
-              <Check size={16} style={{ color: 'var(--success)' }} aria-hidden /> Ya tienes todos en tu lista
+              <Check size={16} style={{ color: 'var(--success)' }} aria-hidden /> Ya tenés todos en tu lista
             </p>
           ) : (
             <div className="flex items-center gap-3">
               <BotonVivo
-                label={guardando ? 'Añadiendo…' : textoAnadir(nMarcadas)}
+                label={guardando ? 'Agregando…' : textoAnadir(nMarcadas)}
                 onClick={() => void anadir()}
                 disabled={guardando || nMarcadas === 0}
                 grande
@@ -400,7 +400,7 @@ function Anio({ anio, sinCalendario, festivos, marcadas, guardadas, hoy, deshabi
                     ) : f.origen === 'oficial' ? (
                       <span>Boletín oficial</span>
                     ) : (
-                      <span>sin fuente: compruébalo tú</span>
+                      <span>sin fuente: comprobalo vos</span>
                     )}
                   </span>
                 </span>
@@ -429,7 +429,7 @@ function AMano({ hoy, puedeVerCierres, onBuscar, onGuardados }: {
   async function guardar(e: FormEvent) {
     e.preventDefault();
     if (enVuelo.current) return;
-    if (!nombre.trim()) { setError('Ponle un nombre.'); return; }
+    if (!nombre.trim()) { setError('Ponele un nombre.'); return; }
     if (!fecha) { setError('Elige el día.'); return; }
     enVuelo.current = true;
     setGuardando(true);
@@ -474,10 +474,10 @@ function AMano({ hoy, puedeVerCierres, onBuscar, onGuardados }: {
           />
         </label>
         <p className="rounded-xl bg-muted/50 px-3 py-2.5 text-[12.5px] leading-snug text-muted-foreground text-pretty">
-          Añadirlo no cancela ninguna clase: luego decides en «Comprobar clases» si ese día cierras o abres igualmente.
-          {' '}¿Cierras varios días seguidos por vacaciones?{' '}
+          Agregarlo no cancela ninguna clase: luego decidís en «Comprobar clases» si ese día cerrás o abrís igualmente.
+          {' '}¿Cerrás varios días seguidos por vacaciones?{' '}
           {puedeVerCierres
-            ? <Link href={hrefDeTarjeta('cerrar-el-centro')} className="font-semibold underline underline-offset-2" style={{ color: 'var(--t-text-link)' }}>Usa «Cerrar el centro»</Link>
+            ? <Link href={hrefDeTarjeta('cerrar-el-centro')} className="font-semibold underline underline-offset-2" style={{ color: 'var(--t-text-link)' }}>Usá «Cerrar el centro»</Link>
             : 'Para eso está «Cerrar el centro», en Configuración.'}
         </p>
         {error && <p role="alert" className="text-[12.5px] font-medium text-destructive">{error}</p>}
@@ -485,10 +485,10 @@ function AMano({ hoy, puedeVerCierres, onBuscar, onGuardados }: {
       <footer className="border-t border-border px-5 py-4">
         {hecho ? (
           <p role="status" className="flex items-center gap-2 text-[13.5px] font-semibold" style={{ color: 'var(--success)' }}>
-            <Check size={16} aria-hidden /> Añadido a tus feriados
+            <Check size={16} aria-hidden /> Agregado a tus feriados
           </p>
         ) : (
-          <BotonVivo type="submit" label={guardando ? 'Añadiendo…' : 'Añadir feriado'} disabled={guardando} grande className="w-full" />
+          <BotonVivo type="submit" label={guardando ? 'Agregando…' : 'Agregar feriado'} disabled={guardando} grande className="w-full" />
         )}
       </footer>
     </form>

@@ -15,7 +15,7 @@ import { PanelClaro, PanelOscuro } from './comunes';
 const PANTALLAS = [
   { t: 'Inicio', d: 'Su próxima clase, y qué le conviene hacer ahora' },
   { t: 'Clases', d: 'El horario, con filtros y plazas reales' },
-  { t: 'Mis reservas', d: 'Lo que tiene cogido, lo que cancela y su plaza fija' },
+  { t: 'Mis reservas', d: 'Lo que tiene tomado, lo que cancela y su plaza fija' },
   { t: 'Mi plan', d: 'Qué tiene contratado y cuánto le queda' },
   { t: 'Comprar', d: 'Bonos y planes, pagando ahí mismo' },
   { t: 'Progreso', d: 'Clases hechas y horas en sala' },
@@ -26,7 +26,7 @@ const PANTALLAS = [
 export function PantallasDelPortal() {
   return (
     <PanelClaro
-      titulo="Lo que tiene tu alumna en su móvil"
+      titulo="Lo que tiene tu alumna en su celular"
       nota="Ocho pantallas, no un formulario de reserva. La diferencia práctica es que deja de escribirte para preguntar cuántas sesiones le quedan."
     >
       <div className="app-rejilla" style={{ display: 'grid', gap: 10 }}>
@@ -77,7 +77,7 @@ export function MockMovil() {
           {[
             ['Su nombre, no el nuestro', 'El icono, el título y el color son del estudio'],
             ['Se abre sin navegador', 'A pantalla completa, como cualquier app'],
-            ['Avisos al móvil', 'Plaza liberada, clase de mañana, bono que se acaba'],
+            ['Avisos al celular', 'Plaza liberada, clase de mañana, bono que se acaba'],
           ].map(([t, d]) => (
             <div key={t} style={{ display: 'flex', gap: 11, alignItems: 'flex-start' }}>
               <span style={{ flexShrink: 0, width: 17, height: 17, borderRadius: 5, background: 'rgba(217,194,158,.16)', color: '#BFDCCB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, marginTop: 2 }}>✓</span>
@@ -95,9 +95,9 @@ export function MockMovil() {
 
 export function InstalableVsNativa() {
   const filas: [string, string, string][] = [
-    ['Se instala en el móvil', 'Sí — desde el navegador', 'Sí — desde la tienda'],
+    ['Se instala en el celular', 'Sí — desde el navegador', 'Sí — desde la tienda'],
     ['Icono y nombre de tu estudio', 'Sí', 'Sí'],
-    ['Avisos al móvil', 'Sí (en iPhone, con la app instalada)', 'Sí'],
+    ['Avisos al celular', 'Sí (en iPhone, con la app instalada)', 'Sí'],
     ['Aparece en App Store / Play', 'No', 'Sí'],
     ['Tiempo hasta estar disponible', 'Inmediato', 'Semanas de revisión'],
     ['Actualizaciones', 'Solas, al abrirla', 'La alumna tiene que actualizar'],

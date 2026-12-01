@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para apuntar interesadas.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para anotar interesadas.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'consultas-manual', { max: 30, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     if (email) {
       const { data: yaEs, error: errYa } = await admin.from('socios')
         .select('id').eq('studio_id', sesion.studioId).ilike('email', escaparLike(email)).is('borrado_en', null).limit(1);
-      if (errYa) return errorInterno('consultas:ya-es', errYa, 'No se ha podido comprobar si ya es cliente. Vuelve a intentarlo.');
+      if (errYa) return errorInterno('consultas:ya-es', errYa, 'No se ha podido comprobar si ya es cliente. Volvé a intentarlo.');
       if (yaEs && yaEs.length > 0) {
         return NextResponse.json({ error: 'Ya es cliente: tiene ficha con ese email.', socioId: yaEs[0].id }, { status: 409 });
       }
@@ -57,9 +57,9 @@ export async function POST(req: NextRequest) {
       registrada_por: sesion.userId,
       estado: 'nueva',
     });
-    if (error) return errorInterno('consultas:apuntar', error, 'No se ha podido apuntar. Vuelve a intentarlo.');
+    if (error) return errorInterno('consultas:apuntar', error, 'No se ha podido anotar. Volvé a intentarlo.');
     return NextResponse.json({ id }, { status: 201 });
   } catch (e) {
-    return errorInterno('consultas:apuntar', e, 'No se ha podido apuntar. Vuelve a intentarlo.');
+    return errorInterno('consultas:apuntar', e, 'No se ha podido anotar. Volvé a intentarlo.');
   }
 }

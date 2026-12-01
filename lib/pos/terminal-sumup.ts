@@ -129,17 +129,17 @@ export function crearProveedorSumup(o: {
         return { ok: true, referencia: referenciaSumup(r.clientTransactionId, ahora()), estado: 'PENDIENTE' };
       } catch (err) {
         console.error('[pos/sumup:iniciar]', err instanceof ErrorSumup ? `${err.status} ${err.codigo ?? ''} ${err.message}` : err);
-        if (err instanceof ErrorSumup && err.caducado) return { ok: false, error: 'La cuenta de SumUp necesita volver a conectarse. Pídeselo a la dueña del estudio.' };
-        if (err instanceof ErrorSumup && err.status === 409) return { ok: false, error: 'El datáfono ya está con otro cobro. Termínalo o cancélalo en el datáfono y vuelve a intentarlo.' };
+        if (err instanceof ErrorSumup && err.caducado) return { ok: false, error: 'La cuenta de SumUp necesita volver a conectarse. Pedíselo a la dueña del estudio.' };
+        if (err instanceof ErrorSumup && err.status === 409) return { ok: false, error: 'El datáfono ya está con otro cobro. Terminalo o cancelalo en el datáfono y volvé a intentarlo.' };
         // Un 4xx es un «no» de SumUp: el cobro no existe. Sin respuesta (red, 5xx o una
         // respuesta sin id) NO se sabe: el importe puede estar en la pantalla del Solo.
         // Se le pide que pare, y se dice que mire antes de cobrar otra vez. Si aun así
         // la clienta paga, lo recogen el aviso y el repaso del historial.
         if (err instanceof ErrorSumup && err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429) {
-          return { ok: false, error: 'No se pudo enviar el importe al datáfono. Comprueba que está encendido y con conexión.' };
+          return { ok: false, error: 'No se pudo enviar el importe al datáfono. Comprobá que está encendido y con conexión.' };
         }
         try { await o.cliente.terminar(o.merchantCode, o.readerId); } catch { /* lo dirá la pantalla del Solo */ }
-        return { ok: false, error: 'No sabemos si el importe ha llegado al datáfono. Mira su pantalla: si está pidiendo la tarjeta, cancélalo allí antes de volver a cobrar.' };
+        return { ok: false, error: 'No sabemos si el importe ha llegado al datáfono. Mira su pantalla: si está pidiendo la tarjeta, cancelalo allí antes de volver a cobrar.' };
       }
     },
 

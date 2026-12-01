@@ -37,7 +37,7 @@ export async function PUT(req: NextRequest) {
     .eq('id', sesion.studioId).maybeSingle();
   if (errLeer || !studio) {
     return errorInterno('estudio:widget-dominios:leer', errLeer ?? new Error('sin estudio'),
-      'No se ha podido leer tu estudio. Inténtalo de nuevo en unos segundos.');
+      'No se ha podido leer tu estudio. Intentalo de nuevo en unos segundos.');
   }
 
   const antes = (studio.widget_dominios_autorizados as string[] | null) ?? [];
@@ -48,7 +48,7 @@ export async function PUT(req: NextRequest) {
     .from('studios').update({ widget_dominios_autorizados: dominios }).eq('id', studio.id);
   if (errUpd) {
     return errorInterno('estudio:widget-dominios:actualizar', errUpd,
-      'No se han podido guardar los dominios. Vuelve a intentarlo.');
+      'No se han podido guardar los dominios. Volvé a intentarlo.');
   }
 
   // Si falla la constancia no se deshace el cambio: ya está guardado.

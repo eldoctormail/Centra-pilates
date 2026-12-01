@@ -122,7 +122,7 @@ for (const vista of VISTAS) {
       await expect(valor(page, 'si-se-cancela-una-clase')).toHaveText('Devuelve la sesión · sin mínimo');
       await expect(valor(page, 'lista-de-espera')).toHaveText('Oferta de 30 min');
       await expect(valor(page, 'asistencia')).toHaveText('Se pasa lista');
-      await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · lo apruebas tú');
+      await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · lo aprobás vos');
       await expect(page.getByRole('switch', { name: 'Avisos a los clientes' })).toHaveAttribute('aria-checked', 'true');
       // Lo que es de serie ya no es un grupo de filas aparte: va en el cajón de su regla.
       await expect(page.locator('[data-fila-informativa]')).toHaveCount(0);
@@ -194,7 +194,7 @@ test.describe('Reservas: guardar', () => {
     await expect(cajon(page).locator('[data-consecuencia]')).toHaveText('Si cancela con menos de 6 h, no recupera la sesión.');
     await guardar(page).click();
 
-    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen aquí\.$/);
+    await expect(cajon(page).getByRole('alert')).toHaveText(/^No se ha guardado: .+\. Tus cambios siguen acá\.$/);
     // «No dijo Guardado» también sería verdad si nunca se hubiera intentado.
     expect(patches.length, 'intentos de escribir').toBeGreaterThan(0);
     expect(Object.keys(patches[0]).sort()).toEqual(COLUMNAS_CANCELAR);
@@ -207,7 +207,7 @@ test.describe('Reservas: guardar', () => {
 
   test('el cargo es dinero: «Guardar» pregunta antes con la consecuencia, y solo entonces escribe', async ({ page }) => {
     const { patches } = await abrir(page, 'configuracion?tab=reservas');
-    await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · lo apruebas tú', { timeout: 30_000 });
+    await expect(valor(page, 'si-cancela-tarde-o-no-viene')).toHaveText('5 € · lo aprobás vos', { timeout: 30_000 });
     await page.locator('#si-cancela-tarde-o-no-viene').click();
     await expect(titulo(page, 'Si cancela tarde o no viene')).toBeFocused();
 

@@ -95,6 +95,6 @@ test.describe('Student PWA · lo que enseñó el iPhone', () => {
     const src = await foto.getAttribute('src');
     expect(src, 'hay foto').toBeTruthy();
     expect(src!, 'la foto NO sale del bucket de avatares').not.toMatch(/\/avatars\//);
-    expect(src!, 'y menos de un fichero admin-studio-*').not.toMatch(/admin-studio/);
+    expect(src!, 'y menos de un archivo admin-studio-*').not.toMatch(/admin-studio/);
   });
 });

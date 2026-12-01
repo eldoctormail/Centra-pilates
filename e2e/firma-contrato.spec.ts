@@ -64,7 +64,7 @@ async function montar(page: Page) {
 }
 
 async function irAlContrato(page: Page) {
-  await page.getByRole('button', { name: /Nuevo cliente|Añadir primer cliente/ }).first().click({ timeout: 30_000 });
+  await page.getByRole('button', { name: /Nuevo cliente|Agregar primer cliente/ }).first().click({ timeout: 30_000 });
   // Regex anclada: con el alta en un paso, la firma («Nombre completo de la
   // clienta…») está en la misma pantalla y `name: 'Nombre'` es subcadena.
   await page.getByRole('textbox', { name: /^Nombre\s*\*?$/ }).fill('María');

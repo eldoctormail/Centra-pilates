@@ -25,7 +25,7 @@ test('⚠️ cada código de rechazo dice qué se ofrece (la tabla y el tipo no 
   const delTipo = codigosDelTipo();
   assert.ok(delTipo.length >= 22, `no se leen los códigos del tipo: ${delTipo.length}`);
   assert.deepEqual(Object.keys(ACCIONES_POR_CODIGO).sort(), [...delTipo].sort(),
-    'añadir un código a CodigoReserva exige decir qué se ofrece en ACCIONES_POR_CODIGO (y al revés)');
+    'agregar un código a CodigoReserva exige decir qué se ofrece en ACCIONES_POR_CODIGO (y al revés)');
   for (const [codigo, acciones] of Object.entries(ACCIONES_POR_CODIGO)) {
     assert.ok(acciones.length > 0, `${codigo} se queda sin ninguna acción: la persona no sabría qué hacer`);
   }

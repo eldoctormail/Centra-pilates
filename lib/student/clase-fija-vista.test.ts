@@ -38,7 +38,7 @@ test('pausa pedida sin contestar: lo dice, pero la clase sigue reservándose', (
 test('sin clase en su hueco manda sobre todo lo demás', () => {
   const e = estadoTarjetaFija({ ...base, sinClase: true }, { desde: 'a', hasta: 'b' }, fc);
   assert.equal(e.tono, 'sin-clase');
-  assert.match(e.frase, /pregúntale al estudio/);
+  assert.match(e.frase, /preguntale al estudio/);
 });
 
 // ── Las próximas semanas ─────────────────────────────────────────────────────
@@ -88,7 +88,7 @@ test('sin clases programadas: ninguna semana (la pantalla dice que se reservará
 
 test('lo que se dice tras «no voy» sale de la respuesta del servidor', () => {
   assert.deepEqual(trasNoIr({ eraConfirmada: true, recuperacionCreada: true, recuperacionCaducaEl: '2026-09-11' }, fc),
-    { texto: 'Tienes una clase para recuperar hasta el F2026-09-11: úsala desde el horario. Tu clase fija sigue activa.', invitarAReservar: false });
+    { texto: 'Tenés una clase para recuperar hasta el F2026-09-11: usala desde el horario. Tu clase fija sigue activa.', invitarAReservar: false });
   assert.match(trasNoIr({ eraConfirmada: true, recuperacionAlCerrarSemana: true }, fc).texto, /al acabarla tendrás una clase para recuperar/);
   assert.equal(trasNoIr({ eraConfirmada: true, tardia: true }, fc).texto, 'Fuera de plazo: esta vez no hay clase para recuperar. Tu clase fija sigue activa.');
   assert.equal(trasNoIr({ eraConfirmada: true }, fc).texto, 'Tu clase fija sigue activa.');
@@ -137,15 +137,15 @@ test('el resumen del mes cuenta sus clases y las que no va; las que no tiene res
 
 // ── Sin clase fija ───────────────────────────────────────────────────────────
 
-test('cómo conseguirla dice la verdad del estudio: si no deja pedirla desde la app, «Pídesela a tu estudio»', () => {
+test('cómo conseguirla dice la verdad del estudio: si no deja pedirla desde la app, «Pedísela a tu estudio»', () => {
   const sinApp = comoConseguirla({}, true);
   assert.equal(sinApp.pasos.length, 3);
-  assert.match(sinApp.pasos[1], /Pídesela a tu estudio/);
+  assert.match(sinApp.pasos[1], /Pedísela a tu estudio/);
   assert.ok(!sinApp.pasos.some((p) => /Activa «Clase fija»/.test(p)));
   assert.equal(sinApp.muestraInterruptor, false);
 
   const conApp = comoConseguirla({ puedePedirPlazaFija: true }, true);
-  assert.deepEqual(conApp.pasos, ['Abre la clase a la que vas siempre', 'Activa «Clase fija» y elige hasta cuándo', 'Tu estudio la confirma y ya está']);
+  assert.deepEqual(conApp.pasos, ['Abrí la clase a la que vas siempre', 'Activa «Clase fija» y elige hasta cuándo', 'Tu estudio la confirma y ya está']);
   assert.equal(conApp.muestraInterruptor, true);
   assert.match(comoConseguirla({ puedePedirPlazaFija: true, plazaFijaAutomatica: true }, true).pasos[2], /es tuya al momento; si no, la confirma/);
 });
@@ -154,7 +154,7 @@ test('…y la de ella: sin cuota no se le enseña un interruptor que no va a enc
   const sinCuota = comoConseguirla({ puedePedirPlazaFija: true }, false);
   assert.match(sinCuota.pasos[0], /cuota que cubra tus clases/);
   assert.equal(sinCuota.muestraInterruptor, false);
-  assert.match(sinCuota.conBono ?? '', /Con bono, desde la ficha de una clase puedes reservar varias semanas/);
+  assert.match(sinCuota.conBono ?? '', /Con bono, desde la ficha de una clase podés reservar varias semanas/);
   // Sin peticiones desde la app tampoco hay «varias semanas» en la ficha: no se promete.
   const ni = comoConseguirla({}, false);
   assert.match(ni.pasos[0], /cuota/);
@@ -165,7 +165,7 @@ test('«la semana es la ventana»: tras «no voy» puede reservar otra de esta s
   const fc = (iso: string) => iso;
   const r = trasNoIr({ eraConfirmada: true, recuperacionSoloEstaSemana: true }, fc);
   assert.match(r.texto, /otra clase de esta semana, hasta el domingo/);
-  assert.match(r.texto, /la pierdes/);
+  assert.match(r.texto, /la perdés/);
   assert.match(r.texto, /clase fija sigue activa/);
   assert.equal(r.invitarAReservar, true);
 });

@@ -42,7 +42,7 @@ export async function cargarContexto(
 
   const { data: estudio, error } = await admin.from('studios')
     .select('id, cadena_id, subscription_id, stripe_customer_id').eq('id', sesion.studioId).maybeSingle();
-  if (error) return fallo('No se ha podido leer tu suscripción. Vuelve a intentarlo.', 500);
+  if (error) return fallo('No se ha podido leer tu suscripción. Volvé a intentarlo.', 500);
   if (!estudio) return fallo('Estudio no encontrado', 404);
 
   let subscriptionId = (estudio.subscription_id as string | null) ?? null;

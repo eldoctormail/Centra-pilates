@@ -167,7 +167,7 @@ export function FilaConversacion({ row, identidad, activa, sinLeer, esMio, onCli
         <span className="flex items-center justify-between gap-2 mt-0.5">
           <span className={`text-[12px] truncate ${sinLeer ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
             {preview
-              ? <>{esMio && <span className="text-muted-foreground">Tú: </span>}{preview}</>
+              ? <>{esMio && <span className="text-muted-foreground">Vos: </span>}{preview}</>
               : <span className="italic text-muted-foreground">Sin mensajes todavía</span>}
           </span>
           {sinLeer && (
@@ -205,16 +205,16 @@ export function SinHiloElegido() {
       >
         <Inbox size={28} style={{ color: 'var(--brand)' }} aria-hidden="true" />
       </div>
-      <p className="text-[15px] font-bold text-foreground">Elige una conversación</p>
-      <p className="text-[13px] text-muted-foreground mt-1 max-w-xs">Se abre aquí mismo, sin salir de la bandeja.</p>
+      <p className="text-[15px] font-bold text-foreground">Elegí una conversación</p>
+      <p className="text-[13px] text-muted-foreground mt-1 max-w-xs">Se abre acá mismo, sin salir de la bandeja.</p>
     </div>
   );
 }
 
 export function BandejaVacia({ onNueva }: { onNueva: () => void }) {
   const sangre = useShellNuevo();
-  const titulo = 'Aquí aparecerán tus conversaciones';
-  const texto = 'Escribe a un cliente desde el mostrador o deja que empiece desde su app: todo llega a esta bandeja.';
+  const titulo = 'Acá aparecerán tus conversaciones';
+  const texto = 'Escribí a un cliente desde el mostrador o deja que empiece desde su app: todo llega a esta bandeja.';
   // Marco nuevo: la pantalla vacía con imagen, como el resto de módulos.
   if (sangre) {
     return (
@@ -428,8 +428,8 @@ export function HiloVista({
           <EmptyState
             compacto
             icono={info.Icon}
-            titulo={soloLectura ? 'Todavía no se han escrito' : `Todavía no has escrito a ${identidad.nombre}`}
-            descripcion={soloLectura ? 'Cuando se escriban, lo verás aquí.' : 'El primer mensaje lo ve al instante en su portal.'}
+            titulo={soloLectura ? 'Todavía no se han escrito' : `Todavía no escribiste a ${identidad.nombre}`}
+            descripcion={soloLectura ? 'Cuando se escriban, lo verás acá.' : 'El primer mensaje lo ve al instante en su portal.'}
           />
         ) : (
           dias.map(dia => (
@@ -500,7 +500,7 @@ export function HiloVista({
         </div>
       ) : soloLectura ? (
         <div className="px-4 py-3 border-t border-border shrink-0">
-          <p className="text-xs text-muted-foreground text-center">No puedes escribir en esta conversación: es de tu equipo con un cliente.</p>
+          <p className="text-xs text-muted-foreground text-center">No podés escribir en esta conversación: es de tu equipo con un cliente.</p>
         </div>
       ) : (
         <div className="flex items-end gap-2 px-3 py-3 border-t border-border shrink-0">
@@ -513,7 +513,7 @@ export function HiloVista({
                 if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onEnviar(); }
               }}
               rows={1}
-              placeholder={`Escribe a ${identidad.nombre.split(' ')[0]}…`}
+              placeholder={`Escribí a ${identidad.nombre.split(' ')[0]}…`}
               aria-label="Mensaje"
               className="w-full resize-none bg-transparent px-3.5 py-2.5 text-sm text-foreground outline-none max-h-36"
             />
@@ -591,7 +591,7 @@ export function NuevaConversacion({
     <div className="border-b border-border bg-muted/40 shrink-0">
       <div className="flex items-center justify-between px-4 pt-3.5 pb-2">
         <p className="text-[13px] font-bold text-foreground">
-          {socio ? 'Y ahora, ¿con quién habla?' : 'Elige un cliente'}
+          {socio ? 'Y ahora, ¿con quién habla?' : 'Elegí un cliente'}
         </p>
         <button
           onClick={onCerrar}
@@ -610,7 +610,7 @@ export function NuevaConversacion({
             <input
               value={busqueda}
               onChange={e => setBusqueda(e.target.value)}
-              placeholder={verContacto ? 'Busca por nombre o email…' : 'Busca por nombre…'}
+              placeholder={verContacto ? 'Buscá por nombre o email…' : 'Buscá por nombre…'}
               aria-label="Buscar cliente"
               className="bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none flex-1 min-w-0"
             />
@@ -681,7 +681,7 @@ export function NuevaConversacion({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-semibold text-foreground">Desde el mostrador</span>
-                <span className="block text-[11px] text-muted-foreground">Responde cualquiera del equipo</span>
+                <span className="block text-[11px] text-muted-foreground">Respondé cualquiera del equipo</span>
               </span>
               {enviando === 'mostrador' && <Loader2 size={14} className="animate-spin text-muted-foreground shrink-0" />}
             </button>

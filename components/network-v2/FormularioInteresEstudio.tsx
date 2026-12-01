@@ -70,7 +70,7 @@ export function FormularioInteresEstudio({
       </div>
       {variante === 'completo' && (
         <textarea
-          name="mensaje" rows={2} placeholder="¿Qué tipo de instructora necesitas? (especialidad, horario, sustitución puntual…)"
+          name="mensaje" rows={2} placeholder="¿Qué tipo de instructora necesitás? (especialidad, horario, sustitución puntual…)"
           className={inputCls} style={inputStyle}
         />
       )}
@@ -84,7 +84,7 @@ export function FormularioInteresEstudio({
       </button>
       {estado === 'error' && (
         <p className="text-[13px]" style={{ color: NW_MUTED }}>
-          No se ha podido enviar. Escríbenos a hola@tentare.app.
+          No se ha podido enviar. Escribinos a hola@tentare.app.
         </p>
       )}
     </form>

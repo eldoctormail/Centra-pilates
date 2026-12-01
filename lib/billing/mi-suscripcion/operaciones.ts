@@ -78,8 +78,8 @@ const mapaAnual = {
   precioAnualAddon: (a: Parameters<typeof priceIdDeAddon>[0]) => priceIdDeAddon(a, 'anual'),
 };
 
-const SIN_ITEMS = 'Tu suscripción tiene algo que no esperábamos. Escríbenos y te cambiamos de plan a mano.';
-const SIN_CONFIRMAR = 'No se ha podido completar el cambio. Revisa tu suscripción en unos segundos.';
+const SIN_ITEMS = 'Tu suscripción tiene algo que no esperábamos. Escribinos y te cambiamos de plan a mano.';
+const SIN_CONFIRMAR = 'No se ha podido completar el cambio. Revisá tu suscripción en unos segundos.';
 
 /** «Qué voy a pagar y cuándo»: la factura previa de Stripe. No escribe ni cobra nada. */
 export async function vistaPrevia(
@@ -141,7 +141,7 @@ export async function cambiarAAnual(
     // Un cobro rechazado llega aquí (`error_if_incomplete`): el cambio no se ha aplicado.
     const rechazo = (err as { type?: string; code?: string }) ?? {};
     if (rechazo.type === 'StripeCardError' || rechazo.code === 'payment_intent_payment_attempt_failed' || rechazo.code === 'subscription_payment_intent_requires_action') {
-      return respuesta(402, { error: 'No hemos podido cobrar el año por adelantado, así que no se ha cambiado nada. Actualiza la tarjeta e inténtalo de nuevo.', codigo: 'cobro-rechazado' });
+      return respuesta(402, { error: 'No hemos podido cobrar el año por adelantado, así que no se ha cambiado nada. Actualizá la tarjeta e intentalo de nuevo.', codigo: 'cobro-rechazado' });
     }
     throw err;
   }

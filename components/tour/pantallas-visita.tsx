@@ -56,7 +56,7 @@ export function PantallaInicioVisita({ capitulos, obligatoria, onEmpezar, onSali
       <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-foreground text-balance">Vamos a recorrer Centra juntas</h2>
       <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground text-pretty">
         {capitulos.length} capítulos, unos {minutos} minutos en total. Cada uno dura entre {Math.min(...capitulos.map(c => c.minutos))} y {Math.max(...capitulos.map(c => c.minutos))} minutos
-        y puedes parar al acabar cualquiera y seguir otro día: te esperamos donde lo dejaste. Lo que ya tienes hecho te lo marcamos con un ✓.
+        y podés parar al acabar cualquiera y seguir otro día: te esperamos donde lo dejaste. Lo que ya tenés hecho te lo marcamos con un ✓.
       </p>
       <ol className="mt-4 space-y-1.5 text-[13.5px] text-foreground">
         {capitulos.map((c, i) => (
@@ -94,7 +94,7 @@ export function PantallaAperturaCapitulo({ capitulo, numero, total, pasos, onEmp
           <li key={p.id} className="flex items-start gap-2.5 text-[14px] leading-snug text-foreground">
             <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-semibold tabular-nums text-muted-foreground" aria-hidden>{i + 1}</span>
             <span className="min-w-0 flex-1">{p.titulo}</span>
-            {p.tipo === 'hacer' && <span className="shrink-0 rounded-full bg-brand/15 px-2 py-0.5 text-[11px] font-semibold text-brand-medio">lo haces tú</span>}
+            {p.tipo === 'hacer' && <span className="shrink-0 rounded-full bg-brand/15 px-2 py-0.5 text-[11px] font-semibold text-brand-medio">lo hacés vos</span>}
           </li>
         ))}
       </ol>
@@ -117,7 +117,7 @@ export function PantallaCapituloVisita({ capitulo, numero, total, siguiente, onS
       <span className="grid size-12 place-items-center rounded-full bg-success/15 text-success" aria-hidden><Check size={24} /></span>
       <p className="mt-4 text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">Capítulo {numero} de {total} completado</p>
       <h2 className="mt-1 text-xl font-extrabold tracking-tight text-foreground text-balance">{capitulo.titulo}</h2>
-      <p className="mt-4 text-[13px] font-semibold text-foreground">Ahora sabes:</p>
+      <p className="mt-4 text-[13px] font-semibold text-foreground">Ahora sabés:</p>
       <ul className="mt-2 space-y-1.5">
         {capitulo.aprendido.map(a => (
           <li key={a} className="flex items-start gap-2 text-[14px] leading-snug text-muted-foreground">
@@ -139,7 +139,7 @@ export function PantallaCapituloVisita({ capitulo, numero, total, siguiente, onS
         )}
       </div>
       {siguiente && (
-        <p className="mt-3 text-center text-[12px] text-muted-foreground">Si cierras ahora, la próxima vez que entres empezamos en el capítulo {numero + 1}.</p>
+        <p className="mt-3 text-center text-[12px] text-muted-foreground">Si cerrás ahora, la próxima vez que entres empezamos en el capítulo {numero + 1}.</p>
       )}
     </Marco>
   );
@@ -156,13 +156,13 @@ export function PantallaFinVisita({ aplazados, onTerminar, onIr }: {
       <div className="flex justify-center">
         <span className="grid size-16 place-items-center rounded-full bg-success/15 text-success" aria-hidden><Check size={32} /></span>
       </div>
-      <h2 className="mt-4 text-center text-2xl font-extrabold tracking-tight text-foreground text-balance">Has recorrido Centra entera</h2>
+      <h2 className="mt-4 text-center text-2xl font-extrabold tracking-tight text-foreground text-balance">Recorriste Centra entera</h2>
       <p className="mt-3 text-center text-[14.5px] leading-relaxed text-muted-foreground text-pretty">
-        Ya sabes dónde está todo. Y si quieres repasar algo, está explicado por escrito en «Primeros pasos».
+        Ya sabés dónde está todo. Y si querés repasar algo, está explicado por escrito en «Primeros pasos».
       </p>
       {aplazados.length > 0 && (
         <div className="mt-4 rounded-2xl bg-muted/60 p-4">
-          <p className="text-[13px] font-semibold text-foreground">Lo que has dejado para después</p>
+          <p className="text-[13px] font-semibold text-foreground">Lo que dejaste para después</p>
           <ul className="mt-2 space-y-1.5">
             {aplazados.map(p => (
               <li key={p.id}>

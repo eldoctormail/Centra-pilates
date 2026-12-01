@@ -41,6 +41,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(r, { status: r.ok ? 200 : 409 });
   } catch (err) {
     return errorInterno('public:aceptar-sustitucion', err,
-      'No se ha podido registrar tu respuesta. Vuelve a abrir el enlace del email en unos segundos; si sigue fallando, avisa al estudio.');
+      'No se ha podido registrar tu respuesta. Volvé a abrir el enlace del email en unos segundos; si sigue fallando, avisá al estudio.');
   }
 }

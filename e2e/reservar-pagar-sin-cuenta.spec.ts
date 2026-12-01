@@ -39,9 +39,9 @@ test('visitante SIN cuenta: "Reservar clase" abre datos, no login', async ({ pag
   await abrirClaseSinSesion(page);
 
   // El punto central del rediseño: nunca "Entra para reservar" primero.
-  await expect(page.getByText('Entra para reservar')).not.toBeVisible();
+  await expect(page.getByText('Entrá para reservar')).not.toBeVisible();
   await expect(page.getByRole('heading', { name: 'Tus datos' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('No necesitas crear una cuenta')).toBeVisible();
+  await expect(page.getByText('No necesitás crear una cuenta')).toBeVisible();
 });
 
 test('rellenar datos y continuar llama a checkout-embebido con nombre/email/teléfono/sesión', async ({ page }) => {
@@ -238,7 +238,7 @@ test('código promocional: válido muestra el descuento, inválido explica por q
   // flujo de reserva activo, el resto de la página (Bonos y membresías, la
   // ficha de la clase, etc.) se oculta entera — no hay ningún otro "18 €"
   // con el que confundirse.
-  await page.getByText('¿Tienes un código promocional?').click();
+  await page.getByText('¿Tenés un código promocional?').click();
   const campoCodigo = page.getByPlaceholder('Código promocional');
 
   // Inválido: explica el motivo, no un genérico "código no válido".

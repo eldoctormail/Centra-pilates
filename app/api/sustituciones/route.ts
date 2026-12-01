@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
   // Centra Core retirado (14-sep-2026): la instructora pide su baja desde la app
   // del estudio (`/api/portal/instructora/baja`, que guarda su motivo aparte). Aquí
   // solo marca bajas el panel.
-  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   // «¿Ya sabes quién la da?» (Calendario): registrar la baja y confirmar a esa
   // instructora en la misma petición. Siempre por aquí, nunca decidiendo en el
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
       }
       if (r.motivo === 'error') {
         return errorInterno('sustituciones:asignar', new Error(r.error ?? 'confirmar_sustitucion'),
-          'No se ha podido asignar la clase. Sigue como estaba; inténtalo de nuevo.');
+          'No se ha podido asignar la clase. Sigue como estaba; intentalo de nuevo.');
       }
       return NextResponse.json({ error: mensajeConfirmacionRechazada(r.motivo), motivo: r.motivo }, { status: 409 });
     }
@@ -128,7 +128,7 @@ export async function GET(req: NextRequest) {
 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const { data, error } = await admin
     .from('sustituciones')
@@ -138,7 +138,7 @@ export async function GET(req: NextRequest) {
     .limit(50);
 
   if (error) return errorInterno('sustituciones:listar', error,
-    'No se ha podido cargar el listado de sustituciones. Recarga la página.');
+    'No se ha podido cargar el listado de sustituciones. Recargá la página.');
 
   const lista = data ?? [];
 
@@ -219,7 +219,7 @@ export async function PATCH(req: NextRequest) {
 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+  if (sesion.rol === 'INSTRUCTOR') return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
 
   const body = (await req.json().catch(() => null)) as
     { sustitucionId?: string; action?: string; instructorId?: string; avisar?: boolean; inicio?: string; modo?: string } | null;
@@ -228,30 +228,30 @@ export async function PATCH(req: NextRequest) {
   // vacaciones son del plan Estudio+ — mismo gate que anuncia la página de
   // precios ("sustituciones asistidas" en Base, "autónomas" en Estudio).
   if (body?.action === 'config_modo') {
-    if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+    if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
     const modo = typeof body?.modo === 'string' ? body.modo : '';
     if (!['manual', 'asistido', 'autonomo', 'vacaciones'].includes(modo)) {
       return NextResponse.json({ error: 'Modo no válido' }, { status: 400 });
     }
     if ((modo === 'autonomo' || modo === 'vacaciones') && !(await featureDeEstudio(sesion.studioId, 'sustitucionesAutonomas'))) {
       return NextResponse.json(
-        { error: `Los modos Autónomo y Vacaciones necesitan el complemento «${ADDONS.sustituciones.nombre}» o el plan ${PLAN_INFO[planMinimoPara('sustitucionesAutonomas') ?? 'ESTUDIO'].nombre}. Actívalo en Plan de Centra.` },
+        { error: `Los modos Autónomo y Vacaciones necesitan el complemento «${ADDONS.sustituciones.nombre}» o el plan ${PLAN_INFO[planMinimoPara('sustitucionesAutonomas') ?? 'ESTUDIO'].nombre}. Activalo en Plan de Centra.` },
         { status: 403 },
       );
     }
     const { error } = await admin.from('studios').update({ modo_autonomia: modo }).eq('id', sesion.studioId);
     if (error) return errorInterno('sustituciones:config_modo', error,
-      'No se ha podido guardar el modo de autonomía. Vuelve a intentarlo.');
+      'No se ha podido guardar el modo de autonomía. Volvé a intentarlo.');
     return NextResponse.json({ ok: true, modoAutonomia: modo });
   }
 
   // Toggle de "avisar a alumnas" (ajuste del estudio, no necesita sustitución).
   if (body?.action === 'config_avisar') {
     if (typeof body?.avisar !== 'boolean') return NextResponse.json({ error: 'Falta el valor' }, { status: 400 });
-    if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tienes permiso para esto' }, { status: 403 });
+    if (!puedeGestionarEquipo(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para esto' }, { status: 403 });
     const { error } = await admin.from('studios').update({ avisar_alumnas: body.avisar }).eq('id', sesion.studioId);
     if (error) return errorInterno('sustituciones:config_avisar', error,
-      'No se ha podido guardar el ajuste de avisos. Vuelve a intentarlo.');
+      'No se ha podido guardar el ajuste de avisos. Volvé a intentarlo.');
     return NextResponse.json({ ok: true, avisarAlumnas: body.avisar });
   }
 
@@ -285,7 +285,7 @@ export async function PATCH(req: NextRequest) {
       });
     } catch (e) {
       return errorInterno('sustituciones:confirmar', e,
-        'No se ha podido confirmar la sustituta. La clase sigue sin cubrir; inténtalo de nuevo.');
+        'No se ha podido confirmar la sustituta. La clase sigue sin cubrir; intentalo de nuevo.');
     }
     if (!r.ok) {
       return NextResponse.json({ error: mensajeConfirmacionRechazada(r.motivo), motivo: r.motivo }, { status: 409 });
@@ -331,15 +331,15 @@ export async function PATCH(req: NextRequest) {
     if (upd.error) {
       if (upd.error.code === '23P01') {
         return NextResponse.json(
-          { error: 'En ese horario la instructora o la sala ya tienen otra clase. Prueba con otro hueco.' },
+          { error: 'En ese horario la instructora o la sala ya tienen otra clase. Probá con otro hueco.' },
           { status: 409 },
         );
       }
       return errorInterno('sustituciones:reprogramar:mover-sesion', upd.error,
-        'No se ha podido mover la clase. Vuelve a intentarlo.');
+        'No se ha podido mover la clase. Volvé a intentarlo.');
     }
     if (!upd.data || upd.data.length === 0) {
-      return NextResponse.json({ error: 'No se pudo mover la clase. Recarga la página.' }, { status: 409 });
+      return NextResponse.json({ error: 'No se pudo mover la clase. Recargá la página.' }, { status: 409 });
     }
 
     // La clase movida ya no necesita sustituta en el hueco viejo: se cierra
@@ -355,7 +355,7 @@ export async function PATCH(req: NextRequest) {
 
     if (marc.error) {
       return errorInterno('sustituciones:reprogramar:marcar-sustitucion', marc.error,
-        'La clase se movió y avisamos a los clientes, pero no se ha podido cerrar la sustitución. Recarga la página.');
+        'La clase se movió y avisamos a los clientes, pero no se ha podido cerrar la sustitución. Recargá la página.');
     }
     return NextResponse.json({ ok: true, alumnas });
   }
@@ -373,16 +373,16 @@ export async function PATCH(req: NextRequest) {
     const canc = await admin.from('sesiones')
       .update({ cancelada: true }).eq('id', sust.sesion_id).eq('studio_id', sesion.studioId).select('id');
     if (canc.error) return errorInterno('sustituciones:cancelar_clase:cancelar-sesion', canc.error,
-      'No se ha podido cancelar la clase. Recarga la página.');
+      'No se ha podido cancelar la clase. Recargá la página.');
     if (!canc.data || canc.data.length === 0) {
-      return NextResponse.json({ error: 'No se pudo cancelar la clase. Recarga la página.' }, { status: 409 });
+      return NextResponse.json({ error: 'No se pudo cancelar la clase. Recargá la página.' }, { status: 409 });
     }
 
     const marc = await admin.from('sustituciones')
       .update({ estado: 'sin_sustituta', resuelto_en: new Date().toISOString() })
       .eq('id', sustitucionId).eq('studio_id', sesion.studioId).select('id');
     if (marc.error) return errorInterno('sustituciones:cancelar_clase:marcar-sustitucion', marc.error,
-      'La clase se canceló, pero no se ha podido cerrar la sustitución. Recarga la página.');
+      'La clase se canceló, pero no se ha podido cerrar la sustitución. Recargá la página.');
 
     const alumnas = await avisarAlumnas(admin, {
       sesionId: sust.sesion_id as string, studioId: sesion.studioId, tipo: 'cancelada',
@@ -443,7 +443,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({
         ok: true,
         alumnas,
-        aviso: 'La clase se ha cancelado y hemos avisado a los clientes, pero no hemos podido liberar sus reservas ni devolver los bonos. Revísalo en el calendario.',
+        aviso: 'La clase se ha cancelado y hemos avisado a los clientes, pero no hemos podido liberar sus reservas ni devolver los bonos. Revisalo en el calendario.',
       });
     }
     if (cancelacion.fallos > 0) {
@@ -451,8 +451,8 @@ export async function PATCH(req: NextRequest) {
         ok: true,
         alumnas,
         aviso: cancelacion.fallos === 1
-          ? 'La clase se ha cancelado, pero no hemos podido devolver la sesión al bono de un cliente. Revísalo a mano.'
-          : `La clase se ha cancelado, pero no hemos podido devolver la sesión al bono de ${cancelacion.fallos} clientes. Revísalo a mano.`,
+          ? 'La clase se ha cancelado, pero no hemos podido devolver la sesión al bono de un cliente. Revisalo a mano.'
+          : `La clase se ha cancelado, pero no hemos podido devolver la sesión al bono de ${cancelacion.fallos} clientes. Revisalo a mano.`,
       });
     }
 
@@ -484,7 +484,7 @@ export async function PATCH(req: NextRequest) {
       sustitucionId, studioId: sesion.studioId, instructorId, idx, sesion: ses,
     });
     if (!r.ok && r.motivo === 'sin_email') {
-      return NextResponse.json({ error: `${r.candidata ?? 'Esta candidata'} no tiene email. Añádeselo en Equipo para poder avisarla.` }, { status: 422 });
+      return NextResponse.json({ error: `${r.candidata ?? 'Esta candidata'} no tiene email. Agregáselo en Equipo para poder avisarla.` }, { status: 422 });
     }
     if (!r.ok) return NextResponse.json({ error: 'No se pudo avisar a la candidata' }, { status: 422 });
 
@@ -521,7 +521,7 @@ export async function PATCH(req: NextRequest) {
 
     const { data: nuevo, error: errRank } = await admin.rpc('rankear_candidatas', { p_sesion_id: sust.sesion_id });
     if (errRank) return errorInterno('sustituciones:recalcular:rankear', errRank,
-      'No se ha podido recalcular las candidatas. Inténtalo de nuevo.');
+      'No se ha podido recalcular las candidatas. Intentalo de nuevo.');
 
     // Quien ya dijo que no puede para ESTA clase no vuelve a la lista: volver a
     // escribirle es la vía rápida a que ignore los avisos del sistema.
@@ -544,9 +544,9 @@ export async function PATCH(req: NextRequest) {
       .eq('estado', sust.estado)   // compare-and-set: nadie ha tocado nada entretanto
       .select('id');
     if (errUpd) return errorInterno('sustituciones:recalcular:actualizar', errUpd,
-      'No se ha podido guardar el nuevo ranking. Inténtalo de nuevo.');
+      'No se ha podido guardar el nuevo ranking. Intentalo de nuevo.');
     if (!act || act.length === 0) {
-      return NextResponse.json({ error: 'La sustitución ha cambiado mientras buscábamos. Recarga la página.' }, { status: 409 });
+      return NextResponse.json({ error: 'La sustitución ha cambiado mientras buscábamos. Recargá la página.' }, { status: 409 });
     }
 
     // «Volver a buscar» también renueva la sugerencia de Centra Network, que
@@ -574,9 +574,9 @@ export async function PATCH(req: NextRequest) {
       .in('estado', ESTADOS_EN_JUEGO)
       .select('id');
     if (error) return errorInterno('sustituciones:descartar', error,
-      'No se ha podido descartar la sustitución. Vuelve a intentarlo.');
+      'No se ha podido descartar la sustitución. Volvé a intentarlo.');
     if (!data || data.length === 0) {
-      return NextResponse.json({ error: 'Esta sustitución ya está resuelta. Recarga la página.' }, { status: 409 });
+      return NextResponse.json({ error: 'Esta sustitución ya está resuelta. Recargá la página.' }, { status: 409 });
     }
     return NextResponse.json({ ok: true });
   }

@@ -35,11 +35,11 @@ export interface TextosPublicar {
 }
 export const PUBLICAR_DE_SIEMPRE: TextosPublicar = {
   boton: 'Aplicar en mi web',
-  estiloSinAplicar: 'Tienes cambios de estilo sin aplicar. No van en el código: aplícalos en «Cómo se ve».',
+  estiloSinAplicar: 'Tenés cambios de estilo sin aplicar. No van en el código: aplicalos en «Cómo se ve».',
 };
 export const PUBLICAR_V2: TextosPublicar = {
   boton: 'Publicar en mi web',
-  estiloSinAplicar: 'Tienes cambios de estilo sin publicar. No van en el código: llegan a tu web con «Publicar en mi web».',
+  estiloSinAplicar: 'Tenés cambios de estilo sin publicar. No van en el código: llegan a tu web con «Publicar en mi web».',
 };
 export const TextosDePublicar = createContext<TextosPublicar>(PUBLICAR_DE_SIEMPRE);
 export const useTextosPublicar = () => useContext(TextosDePublicar);
@@ -92,11 +92,11 @@ export function Etiqueta({ tipo }: { tipo: TipoEtiqueta }) {
  * Solo cambia el marco; lo de dentro es lo de siempre.
  */
 function marcaDe(titulo: string): { Icono: LucideIcon; tono: Tono } {
-  if (titulo.startsWith('¿Con qué está hecha') || titulo.startsWith('Lo que tienes')) return { Icono: Globe, tono: 'azul' };
-  if (titulo.startsWith('¿Qué quieres poner')) return { Icono: LayoutGrid, tono: 'azul' };
+  if (titulo.startsWith('¿Con qué está hecha') || titulo.startsWith('Lo que tenés')) return { Icono: Globe, tono: 'azul' };
+  if (titulo.startsWith('¿Qué querés poner')) return { Icono: LayoutGrid, tono: 'azul' };
   if (titulo.startsWith('¿Dónde')) return { Icono: MapPin, tono: 'magenta' };
   if (titulo.startsWith('Qué enseña') || titulo.startsWith('Qué sale') || titulo.startsWith('¿Qué clase') || titulo.startsWith('¿Qué se vende')) return { Icono: SlidersHorizontal, tono: 'verde' };
-  if (titulo.startsWith('¿Cómo quieres') || titulo.startsWith('Estilo de')) return { Icono: Palette, tono: 'magenta' };
+  if (titulo.startsWith('¿Cómo querés') || titulo.startsWith('Estilo de')) return { Icono: Palette, tono: 'magenta' };
   if (titulo.startsWith('Cómo encaja')) return { Icono: Ruler, tono: 'indigo' };
   if (titulo.startsWith('Te falta')) return { Icono: AlertCircle, tono: 'magenta' };
   return { Icono: Send, tono: 'verde' };

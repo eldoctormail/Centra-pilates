@@ -22,7 +22,7 @@ export default function Terminos() {
       <h1>Términos y condiciones</h1>
       <p className="lead">
         Condiciones que regulan la contratación y el uso de {LEGAL.marca}. Al registrarte y usar el servicio
-        aceptas estos términos.
+        aceptás estos términos.
       </p>
 
       <h2>1. Objeto</h2>
@@ -34,8 +34,8 @@ export default function Terminos() {
 
       <h2>2. Cuenta y registro</h2>
       <p>
-        Para usar el servicio debes crear una cuenta con información veraz y mantener la confidencialidad de tus
-        credenciales. Eres responsable de la actividad que se realice bajo tu cuenta y de las personas de tu
+        Para usar el servicio debés crear una cuenta con información veraz y mantener la confidencialidad de tus
+        credenciales. Sos responsable de la actividad que se realice bajo tu cuenta y de las personas de tu
         equipo a las que des acceso.
       </p>
 
@@ -43,7 +43,7 @@ export default function Terminos() {
       <p>
         El servicio se presta mediante suscripción según el plan contratado y los precios publicados. Los pagos
         se procesan a través de nuestro proveedor de pagos ({ES ? 'Stripe' : 'Mercado Pago'}). Salvo indicación en contrario, la
-        suscripción se renueva por periodos y puedes cancelarla en cualquier momento; la cancelación surte
+        suscripción se renueva por periodos y podés cancelarla en cualquier momento; la cancelación surte
         efecto al final del periodo ya abonado, sin permanencia. Los importes no incluyen impuestos cuando así
         se indique.
       </p>
@@ -57,18 +57,18 @@ export default function Terminos() {
 
       <h2>5. Datos de tus clientas</h2>
       <p>
-        Los datos que introduces sobre tus clientas son de tu titularidad y responsabilidad; {LEGAL.marca} los
+        Los datos que introducís sobre tus clientas son de tu titularidad y responsabilidad; {LEGAL.marca} los
         trata por tu cuenta como encargado del tratamiento, conforme a la{' '}
-        <a href="/privacidad">Política de Privacidad</a> y a la normativa de protección de datos. Eres
+        <a href="/privacidad">Política de Privacidad</a> y a la normativa de protección de datos. Sos
         responsable de contar con la base jurídica adecuada para tratarlos.
       </p>
       <p>
         <strong>Moderación de contenidos de la app.</strong> Para cumplir las condiciones de las tiendas de
         aplicaciones (App Store, guía 1.2), {LEGAL.marca} ofrece en la app de las alumnas normas de la comunidad, un
-        filtro de contenido y herramientas para denunciar y bloquear. Tú, como responsable, revisas las denuncias
-        sobre tu contenido desde tu panel. Nos autorizas a acceder al contenido denunciado y a decidir sobre él
+        filtro de contenido y herramientas para denunciar y bloquear. Vos, como responsable, revisás las denuncias
+        sobre tu contenido desde tu panel. Nos autorizás a acceder al contenido denunciado y a decidir sobre él
         únicamente cuando la denuncia se dirige contra tu propio estudio o contra una persona con rol de
-        propietaria, o cuando no la has revisado en 24 horas. Ese acceso se limita al contenido denunciado y a su
+        propietaria, o cuando no la revisaste en 24 horas. Ese acceso se limita al contenido denunciado y a su
         contexto inmediato, lo hace solo personal de {LEGAL.marca} con un permiso específico y queda registrado en
         un registro de auditoría. Las denuncias resueltas se suprimen a los 12 meses de su resolución.
       </p>
@@ -95,7 +95,7 @@ export default function Terminos() {
 
       <h2>9. Duración, terminación y continuidad de tus datos</h2>
       <p>
-        Puedes dar de baja tu cuenta cuando quieras. En caso de que decidiéramos discontinuar el servicio, te
+        Podés dar de baja tu cuenta cuando quieras. En caso de que decidiéramos discontinuar el servicio, te
         avisaríamos con una antelación mínima de <strong>90 días</strong>. En cualquier caso, mientras la cuenta
         esté activa y durante un periodo razonable tras su baja, dispondrás de una{' '}
         <strong>exportación legible de tus datos</strong> (clientas, reservas, cobros y facturación) para que

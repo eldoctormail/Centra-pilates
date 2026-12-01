@@ -44,6 +44,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, guardadas: r.guardadas });
   } catch (err) {
     return errorInterno('portal/instructora/disponibilidad:POST', err,
-      'No hemos podido guardar tu disponibilidad. Vuelve a intentarlo en unos segundos.');
+      'No hemos podido guardar tu disponibilidad. Volvé a intentarlo en unos segundos.');
   }
 }

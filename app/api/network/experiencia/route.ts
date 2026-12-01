@@ -46,13 +46,13 @@ export async function POST(req: NextRequest) {
   if (!usuario) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('Crea tu perfil antes de añadir experiencia.', 404);
+  if (!perfilId) return errorPeticion('Creá tu perfil antes de agregar experiencia.', 404);
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return errorPeticion('Petición inválida.');
 
   const nombreEstudio = String(body.nombreEstudio ?? '').trim();
-  if (!nombreEstudio) return errorPeticion('Indica el nombre del estudio.');
+  if (!nombreEstudio) return errorPeticion('Indicá el nombre del estudio.');
 
   const fechaInicio = typeof body.fechaInicio === 'string' ? body.fechaInicio : '';
   if (!fechaInicio || Number.isNaN(Date.parse(fechaInicio))) return errorPeticion('La fecha de inicio no es válida.');
@@ -97,7 +97,7 @@ export async function DELETE(req: NextRequest) {
   if (!id) return errorPeticion('Falta el id.');
 
   const perfilId = await propioPerfilId(admin, usuario.userId);
-  if (!perfilId) return errorPeticion('No tienes ningún perfil.', 404);
+  if (!perfilId) return errorPeticion('No tenés ningún perfil.', 404);
 
   const { error } = await admin
     .from('red_experiencias')

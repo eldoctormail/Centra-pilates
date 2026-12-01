@@ -75,7 +75,7 @@ export const REGLAS: Record<ClaveAviso, Regla> = {
   'codigo-antiguo': f => (f.codigoAntiguo
     ? {
       clave: 'codigo-antiguo',
-      texto: `Tu web tiene ${f.esEnlace ? 'un enlace' : 'un código'} de antes: si cambias qué enseña, tendrás que pegarlo otra vez. Cámbialo una sola vez por el de ahora y esos cambios llegarán con ${PUBLICAR}.`
+      texto: `Tu web tiene ${f.esEnlace ? 'un enlace' : 'un código'} de antes: si cambiás qué enseña, tendrás que pegarlo otra vez. Cambialo una sola vez por el de ahora y esos cambios llegarán con ${PUBLICAR}.`
         + (f.pieza.botonCongelado ? ' Con el de ahora, el botón que abre la ventana también seguirá el estilo de tus widgets.' : ''),
       accion: { texto: f.esEnlace ? 'Copiar el enlace de ahora' : 'Copiar el código de ahora', hace: 'copiar' },
     }
@@ -100,7 +100,7 @@ export const REGLAS: Record<ClaveAviso, Regla> = {
   'boton-de-antes': (f, ahora) => (f.pieza.botonCongelado && ahora !== null
     ? {
       clave: 'boton-de-antes',
-      texto: 'El botón que abre la ventana es de un código anterior y se queda como está. Si quieres que también cambie solo con el estilo de tus widgets, copia el código de ahora y pégalo en lugar del de antes.',
+      texto: 'El botón que abre la ventana es de un código anterior y se queda como está. Si querés que también cambie solo con el estilo de tus widgets, copiá el código de ahora y pegalo en lugar del de antes.',
       accion: { texto: 'Ir a copiarlo', hace: 'copiar' },
     }
     : null),

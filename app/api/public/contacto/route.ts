@@ -30,7 +30,7 @@ import { emitirConsultaContacto } from '@/lib/notifications/emit';
 // - Sin CORS: el formulario solo vive en páginas de Centra (iframe, ventana,
 //   enlace); no hay versión nativa que llame desde otro dominio.
 
-const SIN_SERVICIO = 'No hemos podido enviar tu mensaje ahora mismo. Vuelve a intentarlo en un rato.';
+const SIN_SERVICIO = 'No hemos podido enviar tu mensaje ahora mismo. Volvé a intentarlo en un rato.';
 /** Consultas al día por estudio: muy por encima de lo real, muy por debajo de un abuso. */
 const TOPE_ESTUDIO_DIARIO = 30;
 /** Consultas al día desde un mismo buzón al mismo estudio. */
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
   const captcha = await verificarCaptcha(typeof body.captcha === 'string' ? body.captcha : undefined, { ip: clientIp(req) });
   if (captcha !== 'ok') {
     return NextResponse.json(
-      { error: 'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo; si sigue fallando, recarga la página.' },
+      { error: 'No hemos podido comprobar que no sos un robot. Volvé a intentarlo; si sigue fallando, recargá la página.' },
       { status: 400 },
     );
   }
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
   const porBuzon = await rateLimit(`contacto-buzon:${studioId}:${buzonCanonico(c.email)}`, { max: TOPE_BUZON_DIARIO, windowSeconds: 86_400 });
   if (!porBuzon.allowed) {
     return NextResponse.json(
-      { error: 'Ya has enviado varios mensajes hoy. El estudio te responderá en cuanto pueda.' },
+      { error: 'Ya enviaste varios mensajes hoy. El estudio te responderá en cuanto pueda.' },
       { status: 429 },
     );
   }

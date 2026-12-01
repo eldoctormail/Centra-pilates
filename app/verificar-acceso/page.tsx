@@ -63,16 +63,16 @@ function mensajeDeError(e: { code?: string; message?: string } | null | undefine
   switch (e?.code) {
     case 'mfa_verification_failed':
     case 'mfa_verification_rejected':
-      return 'Código incorrecto. Comprueba que la hora del móvil es la correcta y prueba con el siguiente.';
+      return 'Código incorrecto. Comprobá que la hora del celular es la correcta y probá con el siguiente.';
     case 'mfa_challenge_expired':
-      return 'El código ha caducado. Escribe el que muestra ahora la app.';
+      return 'El código ha caducado. Escribí el que muestra ahora la app.';
     case 'insufficient_aal':
-      return 'Ya tienes la verificación activada. Escribe primero el código de tu app.';
+      return 'Ya tenés la verificación activada. Escribí primero el código de tu app.';
     case 'mfa_totp_enroll_not_enabled':
     case 'mfa_totp_verify_not_enabled':
-      return 'La verificación en dos pasos no está disponible ahora mismo. Escríbenos.';
+      return 'La verificación en dos pasos no está disponible ahora mismo. Escribinos.';
     default:
-      return 'No se ha podido completar. Vuelve a intentarlo.';
+      return 'No se ha podido completar. Volvé a intentarlo.';
   }
 }
 
@@ -245,7 +245,7 @@ export default function PantallaVerificarAcceso() {
         <span>
           No volver a pedir el código en este dispositivo
           <span className="block text-[11.5px] text-muted-foreground">
-            Durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que entres. Desmárcalo si este dispositivo lo usa más gente.
+            Durante {DIAS_DISPOSITIVO_CONFIANZA} días desde la última vez que entres. Desmarcalo si este dispositivo lo usa más gente.
           </span>
         </span>
       </label>
@@ -262,14 +262,14 @@ export default function PantallaVerificarAcceso() {
   } else if (estado.tipo === 'sin-sesion') {
     cuerpo = (
       <>
-        <p className="text-[13.5px] text-muted-foreground">Entra con tu cuenta para continuar.</p>
+        <p className="text-[13.5px] text-muted-foreground">Entrá con tu cuenta para continuar.</p>
         <Link href="/login" className={botonPrincipal}>Iniciar sesión</Link>
       </>
     );
   } else if (estado.paso === 'listo') {
     cuerpo = (
       <>
-        <p className="text-[13.5px] text-muted-foreground">Tienes la verificación en dos pasos activada y esta sesión ya la ha pasado.</p>
+        <p className="text-[13.5px] text-muted-foreground">Tenés la verificación en dos pasos activada y esta sesión ya la ha pasado.</p>
         <button type="button" onClick={volver} className={botonPrincipal}>Volver al panel</button>
       </>
     );
@@ -309,7 +309,7 @@ export default function PantallaVerificarAcceso() {
           <p className="text-[12.5px] rounded-lg bg-muted px-2.5 py-2 text-foreground">{correo.mensaje}</p>
         )}
         <p className="text-[13.5px] text-muted-foreground">
-          Abre tu app de autenticación y escribe el código de <strong className="text-foreground">Centra</strong>.
+          Abrí tu app de autenticación y escribí el código de <strong className="text-foreground">Centra</strong>.
         </p>
         {campoCodigo(confirmarCodigo)}
         {sePuedeVolverAlCorreo && (
@@ -340,15 +340,15 @@ export default function PantallaVerificarAcceso() {
     cuerpo = (
       <>
         <p className="text-[13.5px] text-muted-foreground">
-          Escanea el código con tu app de autenticación y escribe el número que te muestre.
+          Escaneá el código con tu app de autenticación y escribí el número que te muestre.
         </p>
         <div className="self-center rounded-xl bg-white p-2 border border-border">
           {/* eslint-disable-next-line @next/next/no-img-element -- QR SVG en data: que devuelve Supabase */}
           <img src={enrolando.qr} alt="Código QR para la app de autenticación" width={176} height={176} />
         </div>
         <details className="text-[12px] text-muted-foreground">
-          <summary className="cursor-pointer font-semibold">¿No puedes escanearlo?</summary>
-          <p className="mt-1">Escribe esta clave en la app:</p>
+          <summary className="cursor-pointer font-semibold">¿No podés escanearlo?</summary>
+          <p className="mt-1">Escribí esta clave en la app:</p>
           <code className="mt-1 block break-all rounded-lg bg-muted px-2 py-1.5 font-mono text-[12px] text-foreground select-all">
             {enrolando.secreto}
           </code>

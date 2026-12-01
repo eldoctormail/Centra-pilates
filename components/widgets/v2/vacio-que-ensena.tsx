@@ -25,7 +25,7 @@ const PONER: Record<string, string> = {
   contacto: 'Poner mi formulario de contacto en mi web',
 };
 
-const CAMINO = ['Eliges qué pones', 'Dónde va en tu web', 'Cómo se ve', 'Lo pegas, o se lo mandas a quien te hace la web'];
+const CAMINO = ['Elegís qué ponés', 'Dónde va en tu web', 'Cómo se ve', 'Lo pegás, o se lo mandás a quien te hace la web'];
 
 export function VacioQueEnsena({ slug, origen, colorEstudio, onEmpezar }: {
   slug: string;
@@ -47,15 +47,15 @@ export function VacioQueEnsena({ slug, origen, colorEstudio, onEmpezar }: {
     <section aria-labelledby="vacio-tu-web" className="grid items-start gap-8 @4xl/config:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
       <div className="min-w-0 space-y-6">
         <div>
-          <h3 id="vacio-tu-web" className="text-[26px] font-bold leading-tight text-foreground text-balance">Pon tu horario en tu web</h3>
+          <h3 id="vacio-tu-web" className="text-[26px] font-bold leading-tight text-foreground text-balance">Poné tu horario en tu web</h3>
           <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground text-pretty">
-            Tus clientes ven tus clases y reservan desde tu web. Lo preparas aquí, lo pegas una vez y después se pone al día solo con tus clases, tus precios y tus lugares.
+            Tus clientes ven tus clases y reservan desde tu web. Lo preparás acá, lo pegás una vez y después se pone al día solo con tus clases, tus precios y tus lugares.
           </p>
         </div>
         <div>
-          <p className="mb-2.5 text-[13.5px] font-semibold text-foreground">¿Qué quieres poner primero?</p>
+          <p className="mb-2.5 text-[13.5px] font-semibold text-foreground">¿Qué querés poner primero?</p>
           <GrupoOpciones
-            etiqueta="Qué quieres poner primero"
+            etiqueta="Qué querés poner primero"
             valor={elegido}
             onChange={setElegido}
             className="@md/config:grid-cols-2"
@@ -67,7 +67,7 @@ export function VacioQueEnsena({ slug, origen, colorEstudio, onEmpezar }: {
               };
             })}
           />
-          <p className="mt-2 text-[12.5px] text-muted-foreground">Hay más cosas que puedes poner: las verás en el primer paso.</p>
+          <p className="mt-2 text-[12.5px] text-muted-foreground">Hay más cosas que podés poner: las verás en el primer paso.</p>
         </div>
         <ol aria-label="El camino" className="grid gap-3 @md/config:grid-cols-4">
           {CAMINO.map((t, i) => (

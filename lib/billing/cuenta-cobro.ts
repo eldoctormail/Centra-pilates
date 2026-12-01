@@ -27,7 +27,7 @@ export function puedeCambiarCuentaDeCobro(p: { rol: Rol; esDuena: boolean }): bo
 // «Stripe desconectado» con otra cuenta conectada. Se relee:
 // - la cuenta ya no está (otra pestaña la desconectó a la vez) → hecho, sin cambios;
 // - hay otra, o no se pudo releer → 409, que recargue y vea la cuenta de verdad.
-export const TEXTO_CUENTA_STRIPE_CAMBIO = 'Tu cuenta de Stripe cambió mientras tanto: recarga la página.';
+export const TEXTO_CUENTA_STRIPE_CAMBIO = 'Tu cuenta de Stripe cambió mientras tanto: recargá la página.';
 
 export type DesenlaceDesconexion = 'DESCONECTADA' | 'YA_DESCONECTADA' | 'CAMBIO';
 
@@ -106,10 +106,10 @@ export function validarDatosSepa(entrada: unknown): ResultadoSepa {
   const titular = texto(e.sepaTitular);
 
   if (acreedor && !validarAcreedorSepa(acreedor)) {
-    return { ok: false, error: 'El identificador de acreedor SEPA no es válido. Revísalo con el que te dio tu banco.' };
+    return { ok: false, error: 'El identificador de acreedor SEPA no es válido. Revisalo con el que te dio tu banco.' };
   }
   if (iban && !validarIBAN(iban)) {
-    return { ok: false, error: 'El IBAN no es válido. Revisa que esté completo y sin errores.' };
+    return { ok: false, error: 'El IBAN no es válido. Revisá que esté completo y sin errores.' };
   }
   if (titular && titular.length > MAX_TITULAR) {
     return { ok: false, error: `El titular no puede tener más de ${MAX_TITULAR} caracteres.` };

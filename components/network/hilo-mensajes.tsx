@@ -144,7 +144,7 @@ export function HiloMensajes({ solicitudId }: { solicitudId: string }) {
           </div>
         ) : mensajes.length === 0 ? (
           <p className="text-[12px] text-muted-foreground text-center py-8">
-            Todavía no hay mensajes. Escribe el primero.
+            Todavía no hay mensajes. Escribí el primero.
           </p>
         ) : (
           mensajes.map(m => (
@@ -170,7 +170,7 @@ export function HiloMensajes({ solicitudId }: { solicitudId: string }) {
             ? (limiteRestante === 1
               ? 'Te queda 1 mensaje antes de aceptar el contacto.'
               : `Te quedan ${limiteRestante} mensajes antes de aceptar el contacto.`)
-            : 'Habla con más detalle una vez aceptéis el contacto — has llegado al límite de mensajes antes de aceptar.'}
+            : 'Hablá con más detalle una vez aceptéis el contacto — llegaste al límite de mensajes antes de aceptar.'}
         </p>
       )}
 
@@ -180,7 +180,7 @@ export function HiloMensajes({ solicitudId }: { solicitudId: string }) {
           value={texto}
           onChange={e => setTexto(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void enviar(); } }}
-          placeholder="Escribe un mensaje…"
+          placeholder="Escribí un mensaje…"
           disabled={limiteRestante === 0}
           className="flex-1 rounded-lg border border-border bg-card px-3 py-2 text-[13px] text-foreground disabled:opacity-50"
         />
@@ -248,7 +248,7 @@ function TarjetaFormalizacion({
           {miLado === 'estudio'
             ? <>La instructora propone que la contrates como <strong>{TIPO_CONTRATO_LABEL[formalizacion.tipoContrato]}</strong>.</>
             : <>El estudio propone contratarte como <strong>{TIPO_CONTRATO_LABEL[formalizacion.tipoContrato]}</strong>.</>}{' '}
-          ¿Confirmas?
+          ¿Confirmás?
         </p>
         {error && <p className="text-[11px] text-destructive">{error}</p>}
         <button

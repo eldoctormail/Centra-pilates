@@ -164,7 +164,7 @@ export default function PlazasLibresPage() {
             Si hay una máquina averiada, ya está descontada.
           </p>
           <p>
-            <span className="font-semibold text-foreground">Para una clase fija: </span>lo que queda si además guardas el sitio de los clientes con clase fija
+            <span className="font-semibold text-foreground">Para una clase fija: </span>lo que queda si además guardás el sitio de los clientes con clase fija
             que aún no tienen esa clase reservada, como las que están en pausa. Solo se enseña cuando es distinto de «libres».
           </p>
           {modo === 'mes' && <p>Cada fila es una franja del horario (día, hora, sala y tipo de clase). Los números son sus clases: rellenos, con sitio para otra clase fija.</p>}

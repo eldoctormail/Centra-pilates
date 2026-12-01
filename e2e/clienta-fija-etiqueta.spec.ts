@@ -101,7 +101,7 @@ test.describe('Clientes: «Cliente fija» al lado del nombre', () => {
   });
 });
 
-test.describe('Género: cambia las palabras de la persona', () => {
+test.describe('Género: cambiá las palabras de la persona', () => {
   test('se elige en la ficha, viaja al guardar y la etiqueta pasa a «Cliente fijo»', async ({ page }) => {
     const { parches } = await montar(page, '/clientas/soc-ana');
     await expect(page.getByTestId('etiqueta-clienta-fija')).toHaveText('Cliente fija', { timeout: 30_000 });

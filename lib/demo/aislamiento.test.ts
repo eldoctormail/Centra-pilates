@@ -30,7 +30,7 @@ const PURO = ficheros('lib/demo').filter((f) => f.endsWith('.ts') && !f.endsWith
   .filter((f) => !['lib/demo/api-servidor.ts', 'lib/demo/tenti-servidor.ts', 'lib/demo/cliente.ts', 'lib/demo/persistencia.ts', 'lib/demo/sesion.ts'].includes(f));
 
 test('el motor, el catálogo, Tenti (sin su cliente) y las reglas son puros: nada de base de datos, dinero, correo, red ni entorno', () => {
-  assert.ok(PURO.length >= 10, 'se están comprobando los ficheros esperados');
+  assert.ok(PURO.length >= 10, 'se están comprobando los archivos esperados');
   for (const f of PURO) {
     const t = leer(f);
     assert.deepEqual(importaProhibido(t), [], `${f} importa un módulo con efectos`);

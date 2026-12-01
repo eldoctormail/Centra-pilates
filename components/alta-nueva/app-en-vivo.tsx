@@ -44,7 +44,7 @@ export function AppEnVivo({ slug, css, recarga, escala, pie, onCargada }: {
           key={recarga}
           ref={ref}
           name={NOMBRE_MARCO_SOLO_MIRAR}
-          title="La app de tus clientes, con tu color. Puedes tocarla: aquí no se reserva ni se crea nada"
+          title="La app de tus clientes, con tu color. Podés tocarla: acá no se reserva ni se crea nada"
           src={`/portal/${encodeURIComponent(slug)}`}
           onLoad={() => { pintarBorrador(ref.current, css); setCargando(false); onCargada?.(); }}
           className="bg-white transition-opacity duration-300"
@@ -52,7 +52,7 @@ export function AppEnVivo({ slug, css, recarga, escala, pie, onCargada }: {
         />
       </MarcoIphone>
       <figcaption className="mt-3 text-center text-[12.5px] text-muted-foreground" aria-live="polite">
-        {cargando ? (pie?.cargando ?? 'Cargando tu app…') : (pie?.cargada ?? 'Tu app de verdad, con el color que eliges. Tócala: aquí no se reserva ni se crea nada.')}
+        {cargando ? (pie?.cargando ?? 'Cargando tu app…') : (pie?.cargada ?? 'Tu app de verdad, con el color que elegís. Tocala: acá no se reserva ni se crea nada.')}
       </figcaption>
     </figure>
   );

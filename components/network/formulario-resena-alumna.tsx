@@ -64,7 +64,7 @@ export function FormularioResenaAlumna({ tipo, id, nombre }: FormularioResenaAlu
   }
 
   async function enviar() {
-    if (puntuacion < 1) { setError('Elige una puntuación.'); return; }
+    if (puntuacion < 1) { setError('Elegí una puntuación.'); return; }
     setEnviando(true);
     setError('');
     const res = await enviarResenaAlumnaNetwork(tipo, id, puntuacion, comentario.trim() || null);
@@ -75,8 +75,8 @@ export function FormularioResenaAlumna({ tipo, id, nombre }: FormularioResenaAlu
 
   return (
     <div className="mt-14 rounded-[22px] p-6" style={{ background: NW_SAND, border: `1px solid ${NW_BORDE}` }}>
-      <p className="text-[15px] font-extrabold" style={{ color: NW_TINTA }}>Deja tu reseña de {nombre}</p>
-      <p className="mt-1 text-[12.5px]" style={{ color: NW_MUTED_2 }}>Ya has completado una clase, así que puedes contar tu experiencia.</p>
+      <p className="text-[15px] font-extrabold" style={{ color: NW_TINTA }}>Dejá tu reseña de {nombre}</p>
+      <p className="mt-1 text-[12.5px]" style={{ color: NW_MUTED_2 }}>Ya completaste una clase, así que podés contar tu experiencia.</p>
 
       <div className="mt-4 flex items-center gap-1">
         {Array.from({ length: 5 }, (_, i) => i + 1).map(n => (
@@ -97,7 +97,7 @@ export function FormularioResenaAlumna({ tipo, id, nombre }: FormularioResenaAlu
       <textarea
         value={comentario}
         onChange={e => setComentario(e.target.value)}
-        placeholder="Cuenta tu experiencia (opcional)…"
+        placeholder="Contá tu experiencia (opcional)…"
         className="w-full mt-3 min-h-24 px-3.5 py-2.5 rounded-xl text-[13.5px] resize-y focus:outline-none"
         style={{ border: `1px solid ${NW_BORDE}`, background: '#fff', color: NW_TINTA }}
       />

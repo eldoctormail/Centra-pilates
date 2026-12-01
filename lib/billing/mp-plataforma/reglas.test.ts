@@ -92,7 +92,7 @@ test('el cuerpo de la suscripción: mensual, en la moneda y con la fecha de inic
   assert.equal((conInicio.auto_recurring as { start_date?: string }).start_date, enDias(3));
 });
 
-test('aviso de suscripción autorizada: activa el plan de la referencia', () => {
+test('aviso de suscripción autorizada: activá el plan de la referencia', () => {
   const d = decidirPorSuscripcion(fila(), pre(), AHORA);
   assert.ok(d.aplicar);
   assert.deepEqual(d.cambios, { plan: 'ESTUDIO', subscription_status: 'active', subscription_id: 'mp:abc123', current_period_end: enDias(30) });

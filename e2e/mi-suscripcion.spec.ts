@@ -79,7 +79,7 @@ test.describe('Mi suscripción', () => {
     await expect(enlaces.nth(1)).toHaveAttribute('href', 'https://example.invalid/f1');
   });
 
-  test('cancelar: confirma con la fecha de fin y solo cambia con lo que dice el servidor', async ({ page }) => {
+  test('cancelar: confirmá con la fecha de fin y solo cambia con lo que dice el servidor', async ({ page }) => {
     let estado: unknown = FICHA;
     const m = await montar(page, { ficha: () => estado, baja: async (route) => { estado = BAJA; await json(route, { ok: true, bajaProgramada: true }); } });
     await page.getByRole('button', { name: 'Cancelar suscripción' }).click();

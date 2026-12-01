@@ -370,7 +370,7 @@ export function analizarConMapeoManual(
   const validadas = def.validar(rows, mapeo);
   const analisis = construirAnalisis(archivo.nombre, headers, rows, entidad, 'manual', mapeo, validadas, ctx);
   if (faltan.length) {
-    analisis.avisos.unshift(`Asigna una columna para: ${faltan.join(', ')} — sin eso no se importará ninguna fila.`);
+    analisis.avisos.unshift(`Asigná una columna para: ${faltan.join(', ')} — sin eso no se importará ninguna fila.`);
   }
   return analisis;
 }
@@ -409,7 +409,7 @@ export function derivarEntidadesSecundarias(
     analisis.origenNombre = nombre;
     analisis.avisos.unshift(
       `Salen de las mismas filas que "${nombre}", de las columnas ${headers.filter((_, i) => propias.includes(i)).map(h => `«${h}»`).join(', ')}. ` +
-      'Si no las quieres, marca este bloque como "no importar".',
+      'Si no las querés, marcá este bloque como "no importar".',
     );
     derivados.push(analisis);
   }

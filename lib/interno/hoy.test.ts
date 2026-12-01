@@ -113,7 +113,7 @@ test('ninguna cifra sin procedencia: si la fuente falla, «—» con el motivo, 
   const cifras = cifrasDelNegocio({
     dinero: { motivo: 'Sin respuesta de Stripe: timeout' },
     actividad: { motivo: 'No se han podido leer las reservas por estudio.' },
-    reservas: { motivo: 'No tienes permiso para ver los estudios.' },
+    reservas: { motivo: 'No tenés permiso para ver los estudios.' },
   });
   assert.equal(cifras.length, 4);
   for (const c of cifras) {

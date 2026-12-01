@@ -41,7 +41,7 @@ export async function comprarPack(unidades: PackConsultas['unidades'], desde: De
     if (!res.ok || !data.url) return { error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
     return { url: data.url };
   } catch {
-    return { error: 'No se ha podido conectar. Comprueba tu conexión y vuelve a intentarlo: no se ha cobrado nada.' };
+    return { error: 'No se ha podido conectar. Comprobá tu conexión y volvé a intentarlo: no se ha cobrado nada.' };
   }
 }
 
@@ -122,17 +122,17 @@ export function PacksEnVenta({ desde, compacto = false, claseBoton }: { desde: D
 export function TarjetaSinConsultas({ puedeComprar }: { puedeComprar: boolean }) {
   return (
     <div data-testid="sin-consultas" className="mt-3 rounded-2xl bg-card p-4 ring-1 ring-black/[0.06] dark:ring-white/[0.08] sm:p-5">
-      <p className="text-[15px] font-semibold text-foreground">¿Necesitas más consultas?</p>
+      <p className="text-[15px] font-semibold text-foreground">¿Necesitás más consultas?</p>
       {puedeComprar ? (
         <>
-          <p className="mt-1 text-[13.5px] text-muted-foreground text-pretty">Con un pack sigues preguntando ahora mismo.</p>
+          <p className="mt-1 text-[13.5px] text-muted-foreground text-pretty">Con un pack seguís preguntando ahora mismo.</p>
           <div className="mt-3.5">
             <PacksEnVenta desde="asistente" compacto claseBoton="bg-primary text-primary-foreground" />
           </div>
         </>
       ) : (
         <p className="mt-1 text-[13.5px] text-muted-foreground text-pretty">
-          Pídeselo a la propietaria: puede comprar un pack de consultas desde Suscripción, y sirve para todo el equipo que usa Centra.
+          Pedíselo a la propietaria: puede comprar un pack de consultas desde Suscripción, y sirve para todo el equipo que usa Centra.
         </p>
       )}
     </div>
@@ -223,12 +223,12 @@ export function ConsultasDeTentare({ className }: { className?: string }) {
     <section id="consultas" ref={raiz} data-testid="consultas-tentare" aria-labelledby="consultas-titulo" className={cn('scroll-mt-6', className)}>
       <h2 id="consultas-titulo" className="text-[19px] font-extrabold tracking-tight text-foreground">Consultas de Centra</h2>
       <p className="mt-1 max-w-xl text-[13.5px] text-muted-foreground text-pretty">
-        Cada pregunta a «Pregúntale a Centra» que mira los datos de tu estudio gasta una consulta. Charlar con él no gasta.
+        Cada pregunta a «Preguntale a Centra» que mira los datos de tu estudio gasta una consulta. Charlar con él no gasta.
       </p>
 
       <div aria-live="polite">
         {vuelta?.pack === 'cancel' && (
-          <Aviso>Has salido del pago sin terminarlo: no se ha cobrado nada.</Aviso>
+          <Aviso>Saliste del pago sin terminarlo: no se ha cobrado nada.</Aviso>
         )}
         {vuelta?.pack === 'ok' && <AvisoCompra compra={compra} agotado={agotado} volverAlChat={volverAlChat} />}
       </div>
@@ -270,7 +270,7 @@ export function ConsultasDeTentare({ className }: { className?: string }) {
             <PacksEnVenta desde="suscripcion" claseBoton="bg-brand text-brand-foreground hover:brightness-110" />
           ) : (
             <p className="rounded-xl bg-muted px-4 py-3 text-[13.5px] text-muted-foreground">
-              Solo la propietaria puede comprar packs de consultas. Pídeselo a ella.
+              Solo la propietaria puede comprar packs de consultas. Pedíselo a ella.
             </p>
           )}
         </div>
@@ -301,7 +301,7 @@ function AvisoCompra({ compra, agotado, volverAlChat }: { compra: EstadoCompra |
     if (agotado) {
       return (
         <Aviso tono="atencion">
-          Stripe ha aceptado el pago, pero su confirmación todavía no nos ha llegado. Tus consultas aparecerán aquí en cuanto llegue; si en unos minutos no están, escríbenos a {LEGAL.emailSoporte}.
+          Stripe ha aceptado el pago, pero su confirmación todavía no nos ha llegado. Tus consultas aparecerán acá en cuanto llegue; si en unos minutos no están, escribinos a {LEGAL.emailSoporte}.
         </Aviso>
       );
     }
@@ -321,9 +321,9 @@ function AvisoCompra({ compra, agotado, volverAlChat }: { compra: EstadoCompra |
     );
   }
   if (compra.estado === 'PROCESANDO') {
-    return <Aviso>Tu pago se está procesando. Con algunos métodos (como el adeudo bancario) tarda unos días; las consultas aparecerán aquí cuando se confirme.</Aviso>;
+    return <Aviso>Tu pago se está procesando. Con algunos métodos (como el adeudo bancario) tarda unos días; las consultas aparecerán acá cuando se confirme.</Aviso>;
   }
   if (compra.estado === 'SIN_PAGAR') return <Aviso>El pago no se completó: no se ha cobrado nada.</Aviso>;
   if (compra.estado === 'REEMBOLSADO') return <Aviso>Ese pack se ha reembolsado y ya no se puede usar.</Aviso>;
-  return <Aviso tono="atencion">No hemos podido comprobar tu pago ahora. Si se ha cobrado, tus consultas aparecerán aquí en unos minutos.</Aviso>;
+  return <Aviso tono="atencion">No hemos podido comprobar tu pago ahora. Si se ha cobrado, tus consultas aparecerán acá en unos minutos.</Aviso>;
 }

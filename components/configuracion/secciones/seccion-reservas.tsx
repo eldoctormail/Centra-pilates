@@ -149,7 +149,7 @@ export function SeccionReservas({ showToast }: { showToast: (m: string) => void 
           icono={Bell}
           titulo="Recordatorios"
           valor={null}
-          descripcion="Cuándo le llega el recordatorio de su clase. Se cambia en Avisos en el móvil."
+          descripcion="Cuándo le llega el recordatorio de su clase. Se cambia en Avisos en el celular."
           seccion="comunicacion"
           ancla="avisos-del-movil"
         />

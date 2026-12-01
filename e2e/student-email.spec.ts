@@ -34,7 +34,7 @@ async function abrir(page: Page) {
 test.describe('Student PWA · cambiar el email', () => {
   test.describe.configure({ timeout: 120_000 });
 
-  test('el campo ya NO está muerto: antes decía «pídeselo al estudio»', async ({ page }) => {
+  test('el campo ya NO está muerto: antes decía «pedíselo al estudio»', async ({ page }) => {
     await montar(page);
     await abrir(page);
     const campo = page.getByLabel('Email');
@@ -44,7 +44,7 @@ test.describe('Student PWA · cambiar el email', () => {
     await expect(page.getByRole('button', { name: 'Cambiar el email' })).toHaveCount(0);
   });
 
-  test('al escribir otro, avisa de que hará falta confirmarlo', async ({ page }) => {
+  test('al escribir otro, avisá de que hará falta confirmarlo', async ({ page }) => {
     await montar(page);
     await abrir(page);
     await page.getByLabel('Email').fill('nuevo@test.com');
@@ -62,7 +62,7 @@ test.describe('Student PWA · cambiar el email', () => {
     const aviso = page.getByTestId('email-aviso');
     await expect(aviso).toBeVisible({ timeout: 30_000 });
     await expect(aviso).toContainText('nuevo@test.com');
-    await expect(aviso).toContainText(/entras con el de ahora/i);
+    await expect(aviso).toContainText(/entrás con el de ahora/i);
     await expect(aviso).not.toContainText(/actualizado/i);
   });
 

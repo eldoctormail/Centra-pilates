@@ -115,7 +115,7 @@ test.describe('La card de sustituta no enseña porcentajes sin respaldo', () => 
     // 4 de 4 aceptadas es un 100 % que no significa nada: no se enseña ninguno.
     await expect(page.getByText('99%')).toHaveCount(0);
     await expect(page.getByText('100 %')).toHaveCount(0);
-    await expect(page.getByText(/Suele aceptar|Responde a veces|Rara vez acepta/)).toHaveCount(0);
+    await expect(page.getByText(/Suele aceptar|Respondé a veces|Rara vez acepta/)).toHaveCount(0);
   });
 
   test('un ranking guardado antes de la migración no rompe la card', async ({ page }) => {
@@ -129,6 +129,6 @@ test.describe('La card de sustituta no enseña porcentajes sin respaldo', () => 
 
     await expect(page.getByText('Marta Sanz')).toBeVisible();
     await expect(page.getByText('Encaje con esta clase')).toBeVisible();
-    await expect(page.getByText(/Suele aceptar|Responde a veces|Rara vez acepta/)).toHaveCount(0);
+    await expect(page.getByText(/Suele aceptar|Respondé a veces|Rara vez acepta/)).toHaveCount(0);
   });
 });

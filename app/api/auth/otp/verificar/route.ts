@@ -50,14 +50,14 @@ export async function POST(req: NextRequest) {
   if (!porEmail.allowed) {
     const retryAfter = porEmail.resetAt ? Math.max(1, Math.ceil((porEmail.resetAt.getTime() - Date.now()) / 1000)) : 900;
     return NextResponse.json(
-      { error: 'Demasiados intentos. Solicita un código nuevo en unos minutos.', errorCode: 'DEMASIADOS_INTENTOS' },
+      { error: 'Demasiados intentos. Solicitá un código nuevo en unos minutos.', errorCode: 'DEMASIADOS_INTENTOS' },
       { status: 429, headers: { 'retry-after': String(retryAfter) } },
     );
   }
 
   const errorCodigo = () => NextResponse.json(
     {
-      error: 'El código no es correcto o ha caducado. Comprueba el código o solicita uno nuevo.',
+      error: 'El código no es correcto o ha caducado. Comprobá el código o solicitá uno nuevo.',
       errorCode: 'INVALIDO',
       // Los intentos que le quedan, para que la pantalla pueda decirlo. Solo
       // con un recuento de verdad (`resetAt`): si el limitador no ha podido

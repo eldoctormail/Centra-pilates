@@ -33,6 +33,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
     return NextResponse.json({ resultado: r.resultado });
   } catch (e) {
-    return errorInterno('moderacion/denuncias:POST', e, 'No se ha podido guardar la decisión. Inténtalo otra vez.');
+    return errorInterno('moderacion/denuncias:POST', e, 'No se ha podido guardar la decisión. Intentalo otra vez.');
   }
 }

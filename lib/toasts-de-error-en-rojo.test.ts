@@ -120,11 +120,11 @@ for (const f of [...ficheros(join(raiz, 'app')), ...ficheros(join(raiz, 'compone
   VISTAS.rojas += v.rojas;
 }
 
-test('ningún fichero tiene más errores en verde que su tope (los nuevos, 0)', () => {
+test('ningún archivo tiene más errores en verde que su tope (los nuevos, 0)', () => {
   const pasados = Object.entries(MEDIDO)
     .filter(([f, n]) => n > (TOPES[f] ?? 0))
     .map(([f, n]) => `${f}: ${n} (tope ${TOPES[f] ?? 0})`);
-  assert.deepEqual(pasados, [], `Errores que salen con el ✓ verde del éxito. Usa showError o { variant: 'error' }:\n${pasados.join('\n')}`);
+  assert.deepEqual(pasados, [], `Errores que salen con el ✓ verde del éxito. Usá showError o { variant: 'error' }:\n${pasados.join('\n')}`);
 });
 
 test('las pantallas de P0.3 se quedan a cero', () => {
@@ -149,7 +149,7 @@ test('el trinquete solo baja: un tope por encima de lo medido se baja', () => {
   const altos = Object.entries(TOPES)
     .filter(([f, tope]) => (MEDIDO[f] ?? 0) < tope)
     .map(([f, tope]) => `${f}: tope ${tope}, medido ${MEDIDO[f] ?? 0}`);
-  assert.deepEqual(altos, [], `Has arreglado errores: baja su tope en TOPES (o bórralo si es 0):\n${altos.join('\n')}`);
+  assert.deepEqual(altos, [], `Arreglaste errores: baja su tope en TOPES (o borralo si es 0):\n${altos.join('\n')}`);
 });
 
 test('la guardia no está ciega', () => {

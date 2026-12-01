@@ -157,7 +157,7 @@ test('webhook retrasado: confirmando → confirmada con los datos REALES, tras �
 
   // Con plaza confirmada aparece el bloque de calendario (antes no: no se
   // ofrece guardar en el calendario una plaza que no consta).
-  await expect(page.getByText('Añadir a tu calendario')).toBeVisible();
+  await expect(page.getByText('Agregar a tu calendario')).toBeVisible();
 });
 
 test('el webhook nunca confirma: agotado el techo → copy de «tardando», JAMÁS «confirmada»', async ({ page }) => {
@@ -179,7 +179,7 @@ test('el webhook nunca confirma: agotado el techo → copy de «tardando», JAM�
   // Lo que NUNCA puede pasar: anunciar la plaza sin confirmación del servidor.
   await expect(page.getByText('¡Lugar confirmado!')).not.toBeVisible();
   await expect(page.getByText('Tu lugar está confirmado', { exact: false })).not.toBeVisible();
-  await expect(page.getByText('Añadir a tu calendario')).not.toBeVisible();
+  await expect(page.getByText('Agregar a tu calendario')).not.toBeVisible();
 });
 
 test('lista de espera: el aforo voló entre pago y reserva → se dice claro', async ({ page }) => {
@@ -200,7 +200,7 @@ test('lista de espera: el aforo voló entre pago y reserva → se dice claro', a
   expect(polls, 'sin polls el test no prueba nada').toBeGreaterThanOrEqual(2);
   // Ni confirmación ni calendario: no hay plaza que guardar.
   await expect(page.getByText('¡Lugar confirmado!')).not.toBeVisible();
-  await expect(page.getByText('Añadir a tu calendario')).not.toBeVisible();
+  await expect(page.getByText('Agregar a tu calendario')).not.toBeVisible();
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -243,7 +243,7 @@ test('⚠️ si la promesa no resuelve NUNCA, el tope de tiempo devuelve el cont
 
   await expect(page.getByText('Procesando el pago…')).toHaveCount(0, { timeout: 20_000 });
   // Y el mensaje NO promete que no se haya cobrado: aquí no se sabe.
-  await expect(page.getByText('Comprueba tu banco', { exact: false })).toBeVisible();
+  await expect(page.getByText('Comprobá tu banco', { exact: false })).toBeVisible();
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -319,7 +319,7 @@ test('ya tenía lugar CONFIRMADO: se le dice que la tiene y que el pago queda a 
   await expect(page.getByText('Sin lugar', { exact: false })).toHaveCount(0);
   await expect(page.getByText('no hemos podido asignarte el lugar', { exact: false })).toHaveCount(0);
   // Tiene una clase a la que ir: el calendario sí.
-  await expect(page.getByText('Añadir a tu calendario')).toBeVisible();
+  await expect(page.getByText('Agregar a tu calendario')).toBeVisible();
 });
 
 test('ya estaba en la LISTA DE ESPERA: se le dice eso, sin calendario y sin «la clase se ha llenado»', async ({ page }) => {
@@ -338,5 +338,5 @@ test('ya estaba en la LISTA DE ESPERA: se le dice eso, sin calendario y sin «la
   await expect(page.getByText('este pago no te da lugar', { exact: false })).toBeVisible();
   expect(polls, 'sin polls el test no prueba nada').toBeGreaterThanOrEqual(1);
   await expect(page.getByText('la clase se ha llenado justo antes', { exact: false })).toHaveCount(0);
-  await expect(page.getByText('Añadir a tu calendario')).not.toBeVisible();
+  await expect(page.getByText('Agregar a tu calendario')).not.toBeVisible();
 });

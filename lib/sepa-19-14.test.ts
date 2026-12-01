@@ -18,7 +18,7 @@ test('validarIBAN: basura / vacío → false', () => {
   assert.equal(validarIBAN('ES91'), false);
 });
 
-test('normalizarIBAN: quita espacios y pone mayúsculas', () => {
+test('normalizarIBAN: quitá espacios y pone mayúsculas', () => {
   assert.equal(normalizarIBAN(' es91 2100 0418 4502 0005 1332 '), 'ES9121000418450200051332');
 });
 

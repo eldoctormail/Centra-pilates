@@ -55,7 +55,7 @@ test('⚠️ todo el código de servidor que mapea planes hidrata su cobertura',
   }
   assert.deepEqual(
     culpables, [],
-    'estos ficheros mapean planes en servidor sin hidratar `tiposClaseIds`, '
+    'estos archivos mapean planes en servidor sin hidratar `tiposClaseIds`, '
     + 'así que `planCubreTipoClase` les dirá que TODO plan cubre TODA clase',
   );
 });
@@ -64,7 +64,7 @@ test('el test anterior vigila algo: hay llamadores de servidor que cubrir', () =
   // Si un refactor renombra `mapPlanTarifa`, el test de arriba pasaría en vacío
   // sin comprobar nada. Esto lo impide.
   const conMapa = ficherosDeServidor().filter(r => readFileSync(r, 'utf8').includes('mapPlanTarifa'));
-  assert.ok(conMapa.length > 0, 'ningún fichero de servidor usa `mapPlanTarifa`: ¿se renombró?');
+  assert.ok(conMapa.length > 0, 'ningún archivo de servidor usa `mapPlanTarifa`: ¿se renombró?');
 });
 
 test('por qué importa: sin cobertura, un bono de Mat "cubre" Reformer', () => {

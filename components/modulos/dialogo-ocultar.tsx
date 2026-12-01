@@ -58,7 +58,7 @@ export function DialogoOcultar({ nombre, Icono, color, texto, guardando, error, 
             <DialogTitle className="text-[17px] font-bold leading-tight">¿Ocultar {nombre}?</DialogTitle>
           </div>
           <DialogDescription className="text-[13px] text-pretty">
-            Lo quitas del menú, nada más. Puedes volver a activarlo cuando quieras.
+            Lo quitás del menú, nada más. Podés volver a activarlo cuando quieras.
           </DialogDescription>
         </DialogHeader>
 

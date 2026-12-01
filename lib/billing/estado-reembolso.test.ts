@@ -34,7 +34,7 @@ test('un minuto antes del umbral todavía es normal', () => {
   assert.equal(estadoReembolso({ estado: 'COBRADO', reembolsoSolicitadoEn: casi }, AHORA)?.fase, 'EN_CAMINO');
 });
 
-test('devuelta: avisa de que el dinero AÚN no está en el banco del cliente', () => {
+test('devuelta: avisá de que el dinero AÚN no está en el banco del cliente', () => {
   // "Devuelto" a secas hace pensar que la socia ya lo tiene, y escribe
   // preguntando dónde está su dinero.
   const e = estadoReembolso({ estado: 'DEVUELTO', fechaDevolucion: '2026-08-11T11:00:00Z' }, AHORA);

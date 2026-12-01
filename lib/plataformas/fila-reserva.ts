@@ -52,6 +52,6 @@ export function filaReserva(
 /** Lo que se añade al aviso de «Quitar»: la plaza también hay que liberarla allí. */
 export function avisoQuitarExterna(plataforma: Plataforma | null): string | null {
   return plataforma
-    ? `Viene de ${NOMBRE_PLATAFORMA[plataforma]}: cancélala también allí, o seguirá contando como reservada.`
+    ? `Viene de ${NOMBRE_PLATAFORMA[plataforma]}: cancelala también allí, o seguirá contando como reservada.`
     : null;
 }

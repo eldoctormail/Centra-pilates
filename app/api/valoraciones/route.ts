@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   const instructorId = req.nextUrl.searchParams.get('instructorId');
   if (instructorId) {
     if (!puedeVerValoracionesDe(sesion.rol, false)) {
-      return NextResponse.json({ error: 'No tienes permiso para leer estas valoraciones.' }, { status: 403 });
+      return NextResponse.json({ error: 'No tenés permiso para leer estas valoraciones.' }, { status: 403 });
     }
     const { data, error } = await admin
       .from('valoraciones')
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
       .order('creado_en', { ascending: false })
       .limit(100);
     if (error) return errorInterno('valoraciones:listar', error,
-      'No se han podido cargar las valoraciones. Recarga la página.');
+      'No se han podido cargar las valoraciones. Recargá la página.');
 
     const items = ((data ?? []) as Array<{
       id: string; puntuacion: number; comentario: string | null; creado_en: string;
@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await admin.rpc('valoraciones_resumen_estudio', { p_studio_id: sesion.studioId });
   if (error) return errorInterno('valoraciones:resumen', error,
-    'No se ha podido cargar el resumen de valoraciones. Recarga la página.');
+    'No se ha podido cargar el resumen de valoraciones. Recargá la página.');
 
   // Mapa instructor_id → { media, total } para lookup O(1) en la UI.
   const resumen: Record<string, { media: number; total: number }> = {};

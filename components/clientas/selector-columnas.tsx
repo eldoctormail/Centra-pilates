@@ -84,7 +84,7 @@ export function SelectorColumnas({ elegidas, onCambiar }: {
             {c.titulo}
           </label>
         ))}
-        <p className="mt-1 px-2 text-[11.5px] text-muted-foreground">Se guarda en este navegador, solo para ti.</p>
+        <p className="mt-1 px-2 text-[11.5px] text-muted-foreground">Se guarda en este navegador, solo para vos.</p>
       </fieldset>
     </details>
   );

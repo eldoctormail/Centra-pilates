@@ -132,7 +132,7 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
       <div className={cn(cardCls, 'p-0 overflow-hidden')}>
         {servicios.length === 0 ? (
           <div className="px-5 py-10 text-center text-[13px] text-muted-foreground">
-            No hay servicios de cita. Crea uno (p. ej. &quot;Clase privada&quot;, &quot;Evaluación inicial&quot;) para que tus clientes puedan reservarlo.
+            No hay servicios de cita. Creá uno (p. ej. &quot;Clase privada&quot;, &quot;Evaluación inicial&quot;) para que tus clientes puedan reservarlo.
           </div>
         ) : (
           <>
@@ -227,7 +227,7 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
             </Field>
             <Field
               label="Tipo"
-              description="Agrupa el servicio para los informes y para filtrar en la agenda de citas."
+              description="Agrupá el servicio para los informes y para filtrar en la agenda de citas."
             >
               <select className={inputCls} value={form.tipo}
                 onChange={e => setForm(f => ({ ...f, tipo: e.target.value as TipoCita }))}>
@@ -245,7 +245,7 @@ export function TabServiciosCita({ showToast }: { showToast: MostrarToast }) {
               </Field>
               <Field
               label={`Precio (${MONEDA_SIMBOLO}, opcional)`}
-              description="IVA incluido. Déjalo vacío si el precio se acuerda en cada caso."
+              description="IVA incluido. Dejalo vacío si el precio se acuerda en cada caso."
             >
                 <input className={inputCls} type="number" min={0} step="0.01"
                   value={form.precio} placeholder="—"

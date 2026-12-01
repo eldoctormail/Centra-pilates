@@ -269,7 +269,7 @@ test('PAGO_PENDIENTE_DIAS: 3d sin tarjeta → primer aviso', () => {
   const c = computeAutomationCandidatos(input({ automationRules: [r], socios: [s], recibos: [rec] }), NOW);
   assert.equal(c.length, 1);
   assert.equal(c[0].accion, 'ENVIAR_EMAIL');
-  assert.match(c[0].mensajeCliente ?? '', /tienes un pago pendiente/i);
+  assert.match(c[0].mensajeCliente ?? '', /tenés un pago pendiente/i);
 });
 
 test('PAGO_PENDIENTE_DIAS: 8d con el primer aviso ya mandado → segundo aviso, no repite el primero', () => {
@@ -278,7 +278,7 @@ test('PAGO_PENDIENTE_DIAS: 8d con el primer aviso ya mandado → segundo aviso, 
   const rec = recibo({ socioId: 'a', estado: 'PENDIENTE', fechaVencimiento: diasAntes(8) });
   const logPrimero = log({
     ruleId: r.id, socioId: 'a', accion: 'ENVIAR_EMAIL', resultado: 'EJECUTADO', reciboId: rec.id,
-    detalle: 'Email enviado a a@b.c: "Tienes un pago pendiente"',
+    detalle: 'Email enviado a a@b.c: "Tenés un pago pendiente"',
   });
   const c = computeAutomationCandidatos(input({ automationRules: [r], socios: [s], recibos: [rec], automationLogs: [logPrimero] }), NOW);
   assert.equal(c.length, 1);

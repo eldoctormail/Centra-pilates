@@ -42,7 +42,7 @@ function datos(
   return { configs, copiados, plataforma, ...GENERADO, estilo: null, publicado: null, base: BASE, ...extra };
 }
 
-test('nada copiado desde aquí: nada que nombrar', () => {
+test('nada copiado desde acá: nada que nombrar', () => {
   assert.deepEqual(piezasAfectadas(datos({ horario: c() }, null, { copiados: {} })), VACIO);
 });
 

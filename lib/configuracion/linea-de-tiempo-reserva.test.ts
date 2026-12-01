@@ -21,7 +21,7 @@ test('con las reglas de fábrica: sin límite para reservar y cancela gratis has
   // Las mismas frases que lee la alumna en su app.
   assert.equal(paso(pasos, 'cancela-a-tiempo').detalle, 'Si cancela con más de 12 h de antelación, recupera la sesión.');
   assert.equal(paso(pasos, 'cancela-tarde').detalle, 'Si cancela con menos de 12 h, no recupera la sesión.');
-  assert.equal(paso(pasos, 'llena').que, 'Entra en la lista de espera');
+  assert.equal(paso(pasos, 'llena').que, 'Entrá en la lista de espera');
 });
 
 test('pedir plan o bono se resuelve como en el servidor: sin nada a la venta no se exige', () => {
@@ -57,7 +57,7 @@ test('se abre 2 días antes y se cierra 30 min antes, con máximo a la vez y apr
   const pasos = lineaDeTiempoReserva({ ...estudio, reservaAntelacionMaximaDias: 2, reservaVentanaMinimaMinutos: 30, reservaMaxSimultaneas: 3, requiereAprobacion: true }, JUEVES_18);
   assert.equal(paso(pasos, 'abre').cuando, 'Desde el mar 29 · 18:00');
   assert.equal(paso(pasos, 'cierra').cuando, 'Hasta el jue 1 · 17:30');
-  assert.match(paso(pasos, 'cierra').detalle, /Se cierra 30 min antes · como mucho 3 a la vez · .* · la apruebas tú/);
+  assert.match(paso(pasos, 'cierra').detalle, /Se cierra 30 min antes · como mucho 3 a la vez · .* · la aprobás vos/);
 });
 
 test('sin plazo de cancelación no hay «cancela tarde»', () => {
@@ -68,7 +68,7 @@ test('sin plazo de cancelación no hay «cancela tarde»', () => {
 
 test('sin lista de espera, lo dice', () => {
   const pasos = lineaDeTiempoReserva({ ...estudio, permiteListaEspera: false }, JUEVES_18);
-  assert.equal(paso(pasos, 'llena').que, 'No puede apuntarse');
+  assert.equal(paso(pasos, 'llena').que, 'No puede anotarse');
   assert.equal(paso(pasos, 'llena').tono, 'aviso');
 });
 

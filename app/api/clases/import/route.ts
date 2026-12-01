@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para importar el horario' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar el horario' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as (Cuerpo & { batchId?: string }) | null;
@@ -195,7 +195,7 @@ export async function POST(req: NextRequest) {
   if (nuevosTipos.length > 0 && !puedeGestionarSede(sesion.rol)) {
     const nombres = nuevosTipos.map(t => `«${t.nombre as string}»`).join(', ');
     return NextResponse.json({
-      error: `Estas clases no existen todavía en tu estudio: ${nombres}. Solo la propietaria o la gerencia pueden crearlas: pídeselo o usa el nombre de una clase que ya tengas.`,
+      error: `Estas clases no existen todavía en tu estudio: ${nombres}. Solo la propietaria o la gerencia pueden crearlas: pedíselo o usá el nombre de una clase que ya tengas.`,
     }, { status: 403 });
   }
   // Los tipos nuevos se insertan más abajo, ya con las clases validadas: antes se
@@ -223,7 +223,7 @@ export async function POST(req: NextRequest) {
       const id = `inst-${uid()}`;
       if (nuevasInstructoras.length >= MAX_INSTRUCTORAS_NUEVAS) {
         return NextResponse.json({
-          error: `El archivo trae más de ${MAX_INSTRUCTORAS_NUEVAS} instructoras que no existen en tu estudio: casi seguro la columna de instructora no es la que crees (¿lleva otro dato?). Revisa el archivo, o dalas de alta en Equipo y vuelve a subirlo.`,
+          error: `El archivo trae más de ${MAX_INSTRUCTORAS_NUEVAS} instructoras que no existen en tu estudio: casi seguro la columna de instructora no es la que crees (¿lleva otro dato?). Revisá el archivo, o dalas de alta en Equipo y volvé a subirlo.`,
         }, { status: 422 });
       }
       nuevasInstructoras.push({ id, nombre, color: COLORES_INSTRUCTORA[(instructorPorNombre.size + nuevasInstructoras.length) % COLORES_INSTRUCTORA.length] });
@@ -292,7 +292,7 @@ export async function POST(req: NextRequest) {
     if (futurasDeArchivado > 0) {
       errores.push({
         fila: i + 1,
-        motivo: `«${nombre}» está archivada en tu estudio: ${futurasDeArchivado === 1 ? 'su clase futura no se ha creado' : `sus ${futurasDeArchivado} clases futuras no se han creado`}. Recupérala en Configuración → Mis clases y citas y vuelve a importar.`,
+        motivo: `«${nombre}» está archivada en tu estudio: ${futurasDeArchivado === 1 ? 'su clase futura no se ha creado' : `sus ${futurasDeArchivado} clases futuras no se han creado`}. Recuperala en Configuración → Mis clases y citas y volvé a importar.`,
       });
     }
   });
@@ -325,8 +325,8 @@ export async function POST(req: NextRequest) {
   // para que llegue a Sentry, como sus gemelos.
   if (eDedup) {
     return errorInterno('clases:import:dedup', eDedup,
-      'No se ha podido comprobar qué clases tienes ya, así que no se ha creado ninguna clase '
-      + 'para no duplicarte el horario. Vuelve a intentarlo.',
+      'No se ha podido comprobar qué clases tenés ya, así que no se ha creado ninguna clase '
+      + 'para no duplicarte el horario. Volvé a intentarlo.',
       500, { tiposCreados: 0 });
   }
   const yaExiste = new Set((existentes ?? []).map(e => `${e.tipo_clase_id}|${new Date(e.inicio).toISOString()}`));
@@ -363,7 +363,7 @@ export async function POST(req: NextRequest) {
 
   if (aInsertar.length === 0 && omitidasPorSolape > 0) {
     return errorPeticion(
-      `No se ha creado ninguna clase: las ${omitidasPorSolape} se pisan con otras en la misma sala o con la misma instructora. Corrige esas filas y vuelve a subir el archivo.`,
+      `No se ha creado ninguna clase: las ${omitidasPorSolape} se pisan con otras en la misma sala o con la misma instructora. Corregí esas filas y volvé a subir el archivo.`,
       422, { errores: errores.slice(0, MAX_ERRORES_DEVUELTOS), omitidasPorSolape, tiposCreados: 0 },
     );
   }
@@ -374,7 +374,7 @@ export async function POST(req: NextRequest) {
   if (tiposAcrear.length > 0) {
     const { error } = await admin.from('tipos_clase').insert(tiposAcrear);
     if (error) return errorInterno('clases:import:tipos', error,
-      'No se han podido crear los tipos de clase del archivo. Revisa que la columna de clase no tenga celdas vacías y vuelve a subirlo.');
+      'No se han podido crear los tipos de clase del archivo. Revisá que la columna de clase no tenga celdas vacías y volvé a subirlo.');
   }
   // Instructoras nuevas: solo las que de verdad van a tener clases. Entran en el
   // lote ANTES de las clases para que «Deshacer» las borre aunque algo falle luego.
@@ -426,10 +426,10 @@ export async function POST(req: NextRequest) {
       // La causa real, no «revisa sala y hora»: casi siempre es que otra clase se
       // ha cruzado mientras se importaba (los solapes del archivo ya se apartaron).
       const motivo = error.code === '23P01'
-        ? 'Otra clase ha ocupado esa sala o esa instructora a la misma hora mientras importábamos. Vuelve a subir el archivo: las ya creadas no se duplican.'
+        ? 'Otra clase ha ocupado esa sala o esa instructora a la misma hora mientras importábamos. Volvé a subir el archivo: las ya creadas no se duplican.'
         : error.code === '23503'
-          ? 'Una sala, instructora o tipo de clase del archivo ya no existe en tu estudio. Revísalos y vuelve a subir el archivo: las ya creadas no se duplican.'
-          : 'Vuelve a subir el archivo: las ya creadas no se duplican.';
+          ? 'Una sala, instructora o tipo de clase del archivo ya no existe en tu estudio. Revisalos y volvé a subir el archivo: las ya creadas no se duplican.'
+          : 'Volvé a subir el archivo: las ya creadas no se duplican.';
       return errorInterno('clases:import:sesiones', error,
         `Se han creado ${creadas} clases y el proceso se ha detenido ahí. ${motivo}`,
         500, { creadas, omitidasPorSolape, errores: errores.slice(0, MAX_ERRORES_DEVUELTOS), batchAviso: tiposFueraDelDeshacer || instructorasFueraDelDeshacer ? 'No se pudo registrar el lote para deshacer' : null });

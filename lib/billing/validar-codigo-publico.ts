@@ -34,7 +34,7 @@ export async function validarCodigoPublico(
   if (entrada.pideSocia) {
     const usuario = await deps.usuario();
     if (!usuario) {
-      return { status: 401, cuerpo: { ok: false, motivo: 'Tu sesión ha caducado. Vuelve a entrar para aplicar el código.' } };
+      return { status: 401, cuerpo: { ok: false, motivo: 'Tu sesión ha caducado. Volvé a entrar para aplicar el código.' } };
     }
     socioId = await deps.socioDelEstudio(usuario.userId, entrada.studioId);
     if (!socioId) return { status: 403, cuerpo: { ok: false, motivo: 'No autorizado' } };

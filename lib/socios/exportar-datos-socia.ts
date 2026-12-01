@@ -101,7 +101,7 @@ export const COBERTURA_TABLAS: Record<string, { seccion: Seccion } | { excluida:
   // Argentina: sus pedidos de arrepentimiento o de baja (Disp. 954/2025), con su código de constancia.
   pedidos_consumidor: { seccion: 'otros' },
   plaza_fija_sin_cuota_avisos: { excluida: 'Un apunte interno de cuándo se le avisó de que sus clases fijas se liberaban sin cuota y desde qué día; el aviso en sí ya lo recibió ella.' },
-  rastro_gratis: { excluida: 'Solo un HMAC de su correo y de su móvil para que un estudio no salte de cuenta en el plan gratis; no se puede leer sin la clave, que solo tiene la base de datos, y se borra al suprimir su ficha.' },
+  rastro_gratis: { excluida: 'Solo un HMAC de su correo y de su celular para que un estudio no salte de cuenta en el plan gratis; no se puede leer sin la clave, que solo tiene la base de datos, y se borra al suprimir su ficha.' },
   socios_qr_acceso: { excluida: 'Solo la huella del código de su QR de acceso, que no se puede leer ni contiene nada suyo; su QR lo ve siempre en su app.' },
   consentimientos_salud_eventos: { seccion: 'consentimientos' },
   aceptaciones_contrato_eventos: { seccion: 'consentimientos' },
@@ -410,7 +410,7 @@ export async function exportarDatosSocia(db: LectorBd, o: OpcionesExportacion): 
   const camposExtra = (s.campos_extra && typeof s.campos_extra === 'object' ? s.campos_extra : {}) as Record<string, unknown>;
 
   const notas: string[] = [
-    'No incluye las anotaciones internas del personal ni registros técnicos del sistema. Puedes pedírselos al estudio.',
+    'No incluye las anotaciones internas del personal ni registros técnicos del sistema. Podés pedírselos al estudio.',
   ];
   if (!o.incluirSalud) {
     notas.push('Sin la sección de salud: quien ha generado este archivo no tiene permiso para ver la ficha clínica.');

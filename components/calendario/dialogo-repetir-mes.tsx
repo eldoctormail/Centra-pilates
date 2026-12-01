@@ -55,7 +55,7 @@ export function DialogoRepetirMes({ mes, onCerrar, onHecho, onIncierto }: {
         festivo: d.festivo
           ? propios.has(d.fecha) ? `Feriado de tu lista: ${d.festivo}` : `Feriado en ${propuesta.zona ?? 'tu comunidad'}: ${d.festivo}`
           : null,
-        nota: d.festivo && d.abierto ? 'Dijiste que ese día abres' : null,
+        nota: d.festivo && d.abierto ? 'Dijiste que ese día abrís' : null,
       }))
     : []), [propuesta, series, propios]);
 
@@ -88,7 +88,7 @@ export function DialogoRepetirMes({ mes, onCerrar, onHecho, onIncierto }: {
       ? `En ${nombreMes(mes)} no hay clases que se repitan cada semana. Las clases sueltas no se copian.`
       : !hayAlgoQueRepetir
         ? `${mayuscula(nombreMes(destino!))} ya está creado: no queda ninguna clase que repetir.`
-        : 'Marca alguna clase para ver sus días.';
+        : 'Marcá alguna clase para ver sus días.';
 
   const { visibles, yaCubiertas } = propuesta ? seriesQueSeEnsenan(propuesta) : { visibles: [], yaCubiertas: 0 };
   const nombreTipo = (id: string) => tiposClase.find(t => t.id === id)?.nombre;
@@ -156,12 +156,12 @@ export function DialogoRepetirMes({ mes, onCerrar, onHecho, onIncierto }: {
             {propuesta.zona
               ? propios.size > 0
                 ? `Los feriados de ${propuesta.zona} y los de tu lista de Feriados vienen sin marcar.`
-                : `Los feriados de ${propuesta.zona} vienen sin marcar; los locales de tu ciudad, no: revisa esos días.`
+                : `Los feriados de ${propuesta.zona} vienen sin marcar; los locales de tu ciudad, no: revisá esos días.`
               : propios.size > 0
                 ? 'No sabemos tu comunidad por la dirección del estudio: vienen sin marcar solo los feriados de tu lista.'
                 : 'No sabemos tu comunidad por la dirección del estudio, así que no marcamos feriados.'}
             {propuesta.zona && (propuesta.aniosSinFestivos ?? []).length > 0 &&
-              ` Aún no tenemos los feriados de ${(propuesta.aniosSinFestivos ?? []).join(' y ')}: revisa tú esos días.`}
+              ` Aún no tenemos los feriados de ${(propuesta.aniosSinFestivos ?? []).join(' y ')}: revisá vos esos días.`}
           </p>
           {(propuesta.seriesFuera ?? 0) > 0 && (
             <p className="text-xs font-medium text-warning">

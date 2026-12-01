@@ -25,7 +25,7 @@ import { correoDescarga } from '@/lib/recursos/descargas-correo';
 // persona, ni para quemar la reputación del remitente de Resend, que es el
 // mismo del resto del correo del producto.
 
-const SIN_SERVICIO = 'No hemos podido enviártela ahora mismo. Vuelve a intentarlo en un rato.';
+const SIN_SERVICIO = 'No hemos podido enviártela ahora mismo. Volvé a intentarlo en un rato.';
 /** Envíos al día entre todas: muy por encima de lo real, muy por debajo de un abuso. */
 const TOPE_GLOBAL_DIARIO = 300;
 
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
 
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (!EMAIL_VALIDO.test(email) || email.length > 200) {
-    return NextResponse.json({ error: 'Escribe un email válido.' }, { status: 400 });
+    return NextResponse.json({ error: 'Escribí un email válido.' }, { status: 400 });
   }
   const estudio = typeof body.estudio === 'string' ? body.estudio.trim().slice(0, 120) || null : null;
   const novedades = body.novedades === true;
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
   const captcha = await verificarCaptcha(typeof body.captcha === 'string' ? body.captcha : undefined, { ip: clientIp(req) });
   if (captcha !== 'ok') {
     return NextResponse.json(
-      { error: 'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo; si sigue fallando, recarga la página.' },
+      { error: 'No hemos podido comprobar que no sos un robot. Volvé a intentarlo; si sigue fallando, recargá la página.' },
       { status: 400 },
     );
   }
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
   const porBuzon = await rateLimit(`descargas-destino:${buzonCanonico(email)}`, { max: 3, windowSeconds: 86_400 });
   if (!porBuzon.allowed) {
     return NextResponse.json(
-      { error: 'Ya te la hemos enviado a este email hoy. Si no la encuentras, mira en la carpeta de spam o de promociones.' },
+      { error: 'Ya te la hemos enviado a este email hoy. Si no la encontrás, mirá en la carpeta de spam o de promociones.' },
       { status: 429 },
     );
   }

@@ -50,12 +50,12 @@ export default function AltaInstructoraFreelancePage() {
       // estudio): no se ha mandado ningún correo, así que decir "revisa tu
       // email" sería mentir. Se dice la verdad — "Iniciar sesión" ya está
       // enlazado justo debajo del formulario.
-      setError('Ya existe una cuenta con este email. Inicia sesión en su lugar.');
+      setError('Ya existe una cuenta con este email. Iniciá sesión en su lugar.');
       setSubmitting(false);
       return;
     }
     if (needsConfirmation) {
-      setInfo('Cuenta creada. Revisa tu email para confirmarla — al volver, tu página pública ya estará lista.');
+      setInfo('Cuenta creada. Revisá tu email para confirmarla — al volver, tu página pública ya estará lista.');
       setSubmitting(false);
       return;
     }
@@ -73,9 +73,9 @@ export default function AltaInstructoraFreelancePage() {
         </div>
 
         <div className="bg-white rounded-2xl p-6" style={{ border: '1px solid #E7E7E0', boxShadow: '0 30px 60px -30px rgba(26,26,26,.18)' }}>
-          <h2 className="text-[16px] font-semibold text-[#1A1A1A] mb-1">Crea tu página de reservas</h2>
+          <h2 className="text-[16px] font-semibold text-[#1A1A1A] mb-1">Creá tu página de reservas</h2>
           <p className="text-[13px] text-[#8E8E86] mb-5">
-            Publica tu horario y recibe reservas directamente, sin estudio detrás.
+            Publicá tu horario y recibe reservas directamente, sin estudio detrás.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -124,7 +124,7 @@ export default function AltaInstructoraFreelancePage() {
         </div>
 
         <p className="text-center text-[12px] text-[#A8A89F] mt-5">
-          ¿Ya tienes cuenta?{' '}
+          ¿Ya tenés cuenta?{' '}
           <a href="/login" className="font-semibold text-[#3A3A34] hover:underline">Iniciar sesión</a>
         </p>
       </div>

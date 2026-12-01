@@ -30,7 +30,7 @@ const VIAS = [
   },
   {
     n: 'La instructora pasa lista',
-    d: 'Desde la app del estudio, en su clase: marca quién ha venido en el móvil.',
+    d: 'Desde la app del estudio, en su clase: marcá quién ha venido en el celular.',
     pie: 'Solo en sus clases',
     c: '#3E7C86',
   },
@@ -76,7 +76,7 @@ export function CuatroFormasDeMarcar() {
 export function SemaforoDelAcceso() {
   const filas = [
     { c: '#4E9E7F', t: 'Acceso permitido', d: 'Reserva confirmada o plaza fija para la clase de ahora. Si pasáis lista, queda marcada.' },
-    { c: '#D9A441', t: 'Revisar', d: 'Pendiente de aprobación, ficha desactivada o un recibo impagado: decide quien escanea.' },
+    { c: '#D9A441', t: 'Revisar', d: 'Pendiente de aprobación, ficha desactivada o un recibo impagado: decidí quien escanea.' },
     { c: '#C2503A', t: 'Acceso denegado', d: 'Sin reserva, cancelada, en lista de espera o de otra clase. La pantalla dice por qué.' },
   ];
   return (

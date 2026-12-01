@@ -92,5 +92,5 @@ export function avisoLimiteSemanal(limite: number | null | undefined, yaTiene: n
   const cuota = `Su cuota es de ${limite} ${limite === 1 ? 'clase' : 'clases'} por semana`;
   return yaTiene > 0
     ? `${cuota}, ya tiene ${yaTiene} y con estas serían ${total}: te pediremos confirmarlo al asignar.`
-    : `${cuota} y has elegido ${elegidas}: te pediremos confirmarlo al asignar.`;
+    : `${cuota} y elegiste ${elegidas}: te pediremos confirmarlo al asignar.`;
 }

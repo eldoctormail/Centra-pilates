@@ -74,7 +74,7 @@ test('con una sesión, el aviso lo dice sin «Renovar» y lleva a la tienda', as
   const aviso = page.getByTestId('bono-aviso');
   await expect(aviso).toContainText('Una sesión más y se acaba tu bono.', { timeout: 45_000 });
   await expect(aviso.getByRole('link', { name: 'Tienda' })).toHaveAttribute('href', `/portal/${SLUG}/comprar`);
-  await expect(page.getByText(/Renueva/)).toHaveCount(0);
+  await expect(page.getByText(/Renová/)).toHaveCount(0);
   expect(pedidas()).toBeGreaterThan(0);
 });
 

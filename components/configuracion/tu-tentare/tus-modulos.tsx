@@ -73,8 +73,8 @@ export function TusModulos({ onCambio, bloqueado = false, onGuardando }: {
         {/* Los dos sentidos: en el móvil no hay otro sitio donde cambiarlo. */}
         <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground text-pretty">
           {modo === 'esencial'
-            ? 'En este navegador tienes el menú en «Esencial»: algunos no se ven aunque estén puestos.'
-            : 'En este navegador tienes el menú en «Todo».'}
+            ? 'En este navegador tenés el menú en «Esencial»: algunos no se ven aunque estén puestos.'
+            : 'En este navegador tenés el menú en «Todo».'}
           <Button size="sm" variant="ghost" className="-ml-2 min-h-11 px-2 font-medium md:min-h-8"
             onClick={() => { const otro = modo === 'esencial' ? 'avanzado' : 'esencial'; guardarModoMenu(otro); setModo(otro); }}>
             {modo === 'esencial' ? 'Poner el menú en «Todo»' : 'Volver a «Esencial»'}
@@ -82,7 +82,7 @@ export function TusModulos({ onCambio, bloqueado = false, onGuardando }: {
         </p>
         {errorLectura && (
           <p role="alert" className="text-sm font-medium text-destructive">
-            No hemos podido leer tu menú, así que aquí no se puede cambiar nada. Recarga la página para intentarlo de nuevo.
+            No hemos podido leer tu menú, así que acá no se puede cambiar nada. Recargá la página para intentarlo de nuevo.
           </p>
         )}
       </div>

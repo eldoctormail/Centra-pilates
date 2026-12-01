@@ -120,6 +120,6 @@ export async function borrarTarjetaPublica(studioId: string): Promise<string | n
     const data = (await res.json().catch(() => ({}))) as { error?: string };
     return data.error ?? 'No se ha podido quitar la tarjeta.';
   } catch {
-    return 'No hemos podido conectar. Inténtalo de nuevo.';
+    return 'No hemos podido conectar. Intentalo de nuevo.';
   }
 }

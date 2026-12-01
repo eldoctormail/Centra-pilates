@@ -44,7 +44,7 @@ import {
   CLASE_AYUDA, CLASE_CAMPO, CLASE_ERROR, CLASE_ETIQUETA, CabeceraPaso, ErrorGuardado, LineaDePasos, NavPaso,
 } from './piezas';
 
-const MENSAJE_RED = 'No hemos podido guardarlo. Revisa la conexión y vuelve a pulsar «Siguiente».';
+const MENSAJE_RED = 'No hemos podido guardarlo. Revisá la conexión y volvé a tocar «Siguiente».';
 
 function iniciales(nombre: string): string {
   const palabras = (nombre.trim() || 'Tu estudio').split(/\s+/).filter(w => !/^(de|del|la|el|los|las|y)$/i.test(w));
@@ -110,7 +110,7 @@ export function PasoDonde({ studio, sedes, onSedes, onListo, saliendo }: {
         const { error: e1 } = await supabase.auth.updateUser({ data: { nombre: limpio.nombre } });
         if (e1) {
           capturarExcepcion(new Error(`[alta-nueva] nombre: ${e1.message}`), { tags: { area: 'onboarding' } });
-          setError('No hemos podido guardar tu nombre. Vuelve a pulsar «Siguiente».');
+          setError('No hemos podido guardar tu nombre. Volvé a tocar «Siguiente».');
           return;
         }
       }
@@ -146,7 +146,7 @@ export function PasoDonde({ studio, sedes, onSedes, onListo, saliendo }: {
 
         <div className="mt-6 flex flex-col gap-5">
           <div>
-            <label htmlFor={`${id}-nombre`} className={CLASE_ETIQUETA}>Cómo te llamas</label>
+            <label htmlFor={`${id}-nombre`} className={CLASE_ETIQUETA}>Cómo te llamás</label>
             <input id={`${id}-nombre`} className={cn(CLASE_CAMPO, 'mt-1.5')} autoComplete="given-name" placeholder="Tu nombre" maxLength={80} {...campo('nombre')} />
             {ver('nombre')
               ? <p id={`${id}-nombre-e`} className={CLASE_ERROR}>{ver('nombre')}</p>
@@ -201,7 +201,7 @@ export function PasoDonde({ studio, sedes, onSedes, onListo, saliendo }: {
             </div>
           </div>
           <div className="mt-4 rounded-xl border border-dashed border-border px-3 py-6 text-center text-[12.5px] text-muted-foreground">
-            Aquí saldrán tus clases
+            Acá saldrán tus clases
           </div>
         </div>
         <p className="max-w-[300px] text-[12.5px] leading-[18px] text-muted-foreground">Tu app pone tu ciudad bajo tu nombre, y tu dirección en «Cómo llegar».</p>
@@ -216,8 +216,8 @@ function PreguntaSedes({ sedes, onSedes }: { sedes: Sedes; onSedes: (s: Sedes) =
   const total: TotalSedes = sedes.tipo === 'varias' ? sedes.total : 3;
   return (
     <fieldset className="min-w-0">
-      <legend className={CLASE_ETIQUETA}>¿Tienes varias sedes?</legend>
-      <div role="radiogroup" aria-label="¿Tienes varias sedes?" className="mt-2 inline-flex flex-wrap gap-0.5 rounded-full bg-muted p-1">
+      <legend className={CLASE_ETIQUETA}>¿Tenés varias sedes?</legend>
+      <div role="radiogroup" aria-label="¿Tenés varias sedes?" className="mt-2 inline-flex flex-wrap gap-0.5 rounded-full bg-muted p-1">
         {([['una', 'Solo esta'], ['varias', 'Varias']] as const).map(([tipo, texto]) => {
           const activo = sedes.tipo === tipo;
           return (
@@ -264,7 +264,7 @@ function PreguntaSedes({ sedes, onSedes }: { sedes: Sedes; onSedes: (s: Sedes) =
             </li>
             <li>
               <b className="font-semibold text-foreground">El menú es el de toda la cadena</b>; el horario y las reglas de reserva, los de
-              cada sede. Cambias de sede arriba del todo del menú.
+              cada sede. Cambiás de sede arriba del todo del menú.
             </li>
           </ul>
         </div>
@@ -284,7 +284,7 @@ function DibujoSedes({ total }: { total: TotalSedes }) {
   );
   return (
     <div className="grid w-full max-w-[300px] gap-2 text-left" aria-label="Tus sedes" data-testid="dibujo-sedes">
-      {fila(<><b className="font-semibold">Sede 1</b> · la que montas ahora</>, 'Gratis', false)}
+      {fila(<><b className="font-semibold">Sede 1</b> · la que montás ahora</>, 'Gratis', false)}
       {fila('Sede 2', 'Con Cadena', true)}
       {resto && fila(resto, 'Con Cadena', true)}
     </div>
@@ -327,7 +327,7 @@ export function PasoCuando({ studio, sedes, onAtras, onListo, saliendo }: {
       const res = await updateStudio({ horaApertura: aHoraBd(franja.apertura), horaCierre: aHoraBd(franja.cierre) });
       if (!res.ok) { setError(`No hemos podido guardar el horario. ${res.error}`); return; }
       const porDia = await updateHorarioEstudio(filasHorario(dias, franja.apertura, franja.cierre));
-      if (!porDia.ok) { setError(`No hemos podido guardar los días que abres. ${porDia.error}`); return; }
+      if (!porDia.ok) { setError(`No hemos podido guardar los días que abrís. ${porDia.error}`); return; }
       // «Tu estudio» está guardado: que lo apunte el embudo (el servidor lo comprueba).
       apuntarTuEstudio();
       onListo();
@@ -346,7 +346,7 @@ export function PasoCuando({ studio, sedes, onAtras, onListo, saliendo }: {
         <CabeceraPaso
           etiqueta={etiquetaCuando(sedes)}
           titulo="Cuándo abre tu estudio"
-          sub="Es la franja que enseña tu calendario. La afinas por día cuando quieras, en Configuración."
+          sub="Es la franja que enseña tu calendario. La afinás por día cuando quieras, en Configuración."
           tituloRef={titulo}
         />
 
@@ -355,7 +355,7 @@ export function PasoCuando({ studio, sedes, onAtras, onListo, saliendo }: {
             <legend className={CLASE_ETIQUETA}>Horario</legend>
             <div role="radiogroup" aria-label="Horario" className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {[...HORARIOS_ALTA.map(h => ({ id: h.id as HorarioId, nombre: h.nombre, detalle: `${h.apertura} – ${h.cierre}` })),
-                { id: 'otro' as HorarioId, nombre: 'Otro horario', detalle: 'Lo eliges tú' }].map(o => {
+                { id: 'otro' as HorarioId, nombre: 'Otro horario', detalle: 'Lo elegís vos' }].map(o => {
                 const activo = horario === o.id;
                 return (
                   <button
@@ -393,7 +393,7 @@ export function PasoCuando({ studio, sedes, onAtras, onListo, saliendo }: {
           </fieldset>
 
           <fieldset className="min-w-0">
-            <legend className={CLASE_ETIQUETA}>Días que abres</legend>
+            <legend className={CLASE_ETIQUETA}>Días que abrís</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {DIAS_ALTA.map((d, i) => (
                 <button
@@ -431,7 +431,7 @@ export function PasoCuando({ studio, sedes, onAtras, onListo, saliendo }: {
       <aside aria-label="Así se verá tu semana" className="hidden min-w-0 flex-col items-center justify-center gap-4 self-start rounded-3xl bg-muted/70 p-6 text-center lg:flex lg:min-h-[560px]">
         <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">Así se verá tu semana</p>
         <TuSemana franja={franja} dias={dias} />
-        <p className="max-w-[360px] text-[12.5px] leading-[18px] text-muted-foreground">Es la semana de tu Calendario, desde hoy, con tus horas y los días que cierras. Tu primera clase la creas en el paso 6.</p>
+        <p className="max-w-[360px] text-[12.5px] leading-[18px] text-muted-foreground">Es la semana de tu Calendario, desde hoy, con tus horas y los días que cerrás. Tu primera clase la creás en el paso 6.</p>
       </aside>
     </div>
   );
@@ -450,7 +450,7 @@ function TuSemana({ franja, dias, movil = false }: { franja: { apertura: string;
   const fechas = useMemo(() => semana.map(d => { const [y, m, dd] = d.iso.split('-').map(Number); return new Date(y, m - 1, dd); }), [semana]);
   const horas = horasDeLaFranja(franja);
   const abiertos = dias.filter(Boolean).length;
-  const resumen = `${franja ? `${franja.apertura} – ${franja.cierre}` : 'Revisa las horas'} · ${abiertos} ${abiertos === 1 ? 'día abierto' : 'días abiertos'}`;
+  const resumen = `${franja ? `${franja.apertura} – ${franja.cierre}` : 'Revisá las horas'} · ${abiertos} ${abiertos === 1 ? 'día abierto' : 'días abiertos'}`;
   return (
     <div className="w-full text-left" data-testid="tu-semana">
       <div aria-hidden {...({ inert: true } as object)}>

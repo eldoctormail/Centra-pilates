@@ -50,11 +50,11 @@ const TOC = [
 // frecuentes de la AEAT enlazadas en «Fuentes». Si cambian, se cambian aquí y
 // en `actualizado` de lib/recursos/guias.ts.
 const FAQ = [
-  { q: '¿Me afecta si soy autónoma y tributo por módulos?', a: 'Con carácter general, no: según la AEAT, quien está en módulos y en el régimen simplificado del IVA no tiene obligación de expedir facturas, y por eso el reglamento no le afecta. Pero si expides facturas con un programa, aunque sea de forma voluntaria, ese programa sí tiene que cumplirlo. Confirma tu caso con tu asesoría.' },
+  { q: '¿Me afecta si soy autónoma y tributo por módulos?', a: 'Con carácter general, no: según la AEAT, quien está en módulos y en el régimen simplificado del IVA no tiene obligación de expedir facturas, y por eso el reglamento no le afecta. Pero si expides facturas con un programa, aunque sea de forma voluntaria, ese programa sí tiene que cumplirlo. Confirmá tu caso con tu asesoría.' },
   { q: '¿Qué pasa si mi estudio no cumple a tiempo?', a: 'La normativa prevé sanciones tanto para los programas que no cumplen como para los negocios que los usan. Lo importante es no apurar la fecha: cambiar de programa de facturación lleva semanas.' },
-  { q: '¿Tengo que hacer algo yo, o lo hace el software?', a: 'Con un programa adaptado, tú sigues facturando como siempre: el registro, la huella y el QR se generan solos. Pregunta en qué modalidad trabaja: en VERI*FACTU envía cada registro a la AEAT de forma automática; en la no verificable no los envía, pero tiene que firmarlos y llevar un registro de eventos. Si tu proveedor te dice que el envío «está por llegar», pregúntale cómo cumplirá en tu fecha.' },
-  { q: '¿Puedo seguir facturando con Excel o Word?', a: 'Según la AEAT, una hoja de cálculo o un procesador de texto no son un sistema informático de facturación si solo los usas para escribir, emitir e imprimir las facturas; sí lo son si con ellos generas tus libros registro, por ejemplo con una macro. La AEAT ofrece además una aplicación gratuita de facturación.' },
-  { q: '¿Veri*factu sustituye mi declaración de IVA?', a: 'No. Garantiza que tus facturas son íntegras y trazables; tus declaraciones de IVA e IRPF las sigues presentando igual, normalmente con tu asesoría.' },
+  { q: '¿Tengo que hacer algo yo, o lo hace el software?', a: 'Con un programa adaptado, vos seguís facturando como siempre: el registro, la huella y el QR se generan solos. Preguntá en qué modalidad trabaja: en VERI*FACTU envía cada registro a la AEAT de forma automática; en la no verificable no los envía, pero tiene que firmarlos y llevar un registro de eventos. Si tu proveedor te dice que el envío «está por llegar», preguntale cómo cumplirá en tu fecha.' },
+  { q: '¿Puedo seguir facturando con Excel o Word?', a: 'Según la AEAT, una hoja de cálculo o un procesador de texto no son un sistema informático de facturación si solo los usás para escribir, emitir e imprimir las facturas; sí lo son si con ellos generás tus libros registro, por ejemplo con una macro. La AEAT ofrece además una aplicación gratuita de facturación.' },
+  { q: '¿Veri*factu sustituye mi declaración de IVA?', a: 'No. Garantiza que tus facturas son íntegras y trazables; tus declaraciones de IVA e IRPF las seguís presentando igual, normalmente con tu asesoría.' },
 ];
 
 const FUENTES = [
@@ -82,10 +82,10 @@ export default function VerifactuPage() {
         actualizado={fechaModificada(GUIA)}
         toc={TOC}
       >
-        <p style={{ fontSize: 19, lineHeight: 1.6, color: '#1A1A1A' }}>Si gestionas un estudio de Pilates en España, es probable que ya hayas oído hablar de Veri*factu — y también es probable que no tengas del todo claro qué significa para tu día a día. Esta guía lo resume sin tecnicismos: qué es, cuándo te obliga y qué tiene que hacer tu programa de facturación por ti.</p>
+        <p style={{ fontSize: 19, lineHeight: 1.6, color: '#1A1A1A' }}>Si gestionás un estudio de Pilates en España, es probable que ya hayas oído hablar de Veri*factu — y también es probable que no tengas del todo claro qué significa para tu día a día. Esta guía lo resume sin tecnicismos: qué es, cuándo te obliga y qué tiene que hacer tu programa de facturación por vos.</p>
 
         <h2 id="s1">¿Qué es Veri*factu y por qué te afecta?</h2>
-        <p>La <strong>Ley Antifraude</strong> (Ley 11/2021) exige que los programas de facturación no permitan ocultar, modificar ni borrar ventas, y el <strong>Real Decreto 1007/2023</strong> lo desarrolla: es el reglamento de los sistemas informáticos de facturación. Cada factura que emites genera un <strong>registro de facturación</strong> con su huella (hash), encadenado al registro anterior, y la factura lleva impreso un <strong>código QR</strong>.</p>
+        <p>La <strong>Ley Antifraude</strong> (Ley 11/2021) exige que los programas de facturación no permitan ocultar, modificar ni borrar ventas, y el <strong>Real Decreto 1007/2023</strong> lo desarrolla: es el reglamento de los sistemas informáticos de facturación. Cada factura que emitís genera un <strong>registro de facturación</strong> con su huella (hash), encadenado al registro anterior, y la factura lleva impreso un <strong>código QR</strong>.</p>
         <p>El reglamento admite <strong>dos formas de cumplirlo</strong>. En la modalidad <strong>VERI*FACTU</strong>, el programa envía de forma automática a la Agencia Tributaria el registro de cada factura al emitirla. En la otra, la de los sistemas «no verificables», los registros no se envían, pero el programa tiene que firmarlos electrónicamente y llevar además un registro de eventos. VERI*FACTU es una de las dos vías, no la única.</p>
         <p>En la práctica, para tu estudio esto significa una cosa: <strong>el programa que uses para facturar bonos, mensualidades y clases sueltas tiene que cumplir el reglamento</strong>. No es una casilla más en tu declaración — es un requisito técnico del propio software. (Definición corta en el <Link href="/glosario#verifactu" style={{ color: ACC }}>glosario</Link>.)</p>
 
@@ -98,10 +98,10 @@ export default function VerifactuPage() {
             { value: '1 enero 2027', label: 'Sociedades (Impuesto sobre Sociedades)' },
             { value: '1 julio 2027', label: 'Autónomas y resto de obligados' },
           ]}
-          note="Lo que decide la fecha es el impuesto, no el tamaño: cualquier sociedad, aunque sea pequeña, está en el primer grupo. Confirma tu caso con tu asesoría: los plazos han cambiado antes y pueden volver a ajustarse."
+          note="Lo que decide la fecha es el impuesto, no el tamaño: cualquier sociedad, aunque sea pequeña, está en el primer grupo. Confirmá tu caso con tu asesoría: los plazos han cambiado antes y pueden volver a ajustarse."
         />
-        <p>Si tu estudio es una <strong>sociedad limitada</strong>, tu fecha es el <strong>1 de enero de 2027</strong>, y cambiar de programa de facturación lleva semanas, no días: revisar los datos, migrarlos y comprobar que todo cuadra. Si eres <strong>autónoma</strong>, tienes hasta el 30 de junio de 2027, y tampoco conviene apurarlo.</p>
-        <p>Esas dos fechas son para <strong>quien emite las facturas</strong> — tu estudio. Los <strong>fabricantes del software</strong> tenían su propia fecha para adaptar sus programas: el <strong>29 de julio de 2025</strong>. Pregunta a tu proveedor en qué modalidad cumple y desde cuándo.</p>
+        <p>Si tu estudio es una <strong>sociedad limitada</strong>, tu fecha es el <strong>1 de enero de 2027</strong>, y cambiar de programa de facturación lleva semanas, no días: revisar los datos, migrarlos y comprobar que todo cuadra. Si sos <strong>autónoma</strong>, tenés hasta el 30 de junio de 2027, y tampoco conviene apurarlo.</p>
+        <p>Esas dos fechas son para <strong>quien emite las facturas</strong> — tu estudio. Los <strong>fabricantes del software</strong> tenían su propia fecha para adaptar sus programas: el <strong>29 de julio de 2025</strong>. Preguntá a tu proveedor en qué modalidad cumple y desde cuándo.</p>
 
         <h2 id="s3">¿Qué debe tener cada factura?</h2>
         <p>Con un programa adaptado, cada factura que emite tu estudio cumple de forma automática con esto:</p>
@@ -123,25 +123,25 @@ export default function VerifactuPage() {
 
         <BeforeAfterCols
           beforeLabel="Programa no adaptado"
-          beforeItems={['Facturas que se pueden editar después de emitidas', 'Sin registro encadenado', 'Numeración que puedes romper sin darte cuenta', 'Nada que cotejar']}
+          beforeItems={['Facturas que se pueden editar después de emitidas', 'Sin registro encadenado', 'Numeración que podés romper sin darte cuenta', 'Nada que cotejar']}
           afterLabel="Programa adaptado"
           afterItems={['Cada factura, con su registro al emitirla', 'Huella encadenada al registro anterior', 'Numeración correlativa garantizada', 'QR en la factura y, en VERI*FACTU, cada registro enviado a la AEAT']}
         />
 
         <h2 id="s4">País Vasco y Navarra: otro régimen</h2>
-        <p>Si tu domicilio fiscal está en el <strong>País Vasco o en Navarra</strong>, este reglamento estatal no se te aplica: rige la normativa de tu hacienda foral. En el País Vasco es <strong>TicketBAI</strong>; Navarra tiene su propia normativa. Hoy Centra emite las facturas con numeración legal correlativa, sin huella ni QR y sin envío a la AEAT: Veri*Factu todavía no está activo en ningún estudio. TicketBAI no está soportado. Si es tu caso, pregúntanoslo antes de decidirte — preferimos decírtelo aquí a que lo descubras después.</p>
+        <p>Si tu domicilio fiscal está en el <strong>País Vasco o en Navarra</strong>, este reglamento estatal no se te aplica: rige la normativa de tu hacienda foral. En el País Vasco es <strong>TicketBAI</strong>; Navarra tiene su propia normativa. Hoy Centra emite las facturas con numeración legal correlativa, sin huella ni QR y sin envío a la AEAT: Veri*Factu todavía no está activo en ningún estudio. TicketBAI no está soportado. Si es tu caso, preguntánoslo antes de decidirte — preferimos decírtelo acá a que lo descubras después.</p>
 
         <h2 id="s5">La factura electrónica entre empresas es otra obligación</h2>
-        <p>No confundas Veri*factu con la <strong>factura electrónica obligatoria entre empresas y profesionales</strong>, que regula el Real Decreto 238/2026. Solo afecta a las facturas que emites a otras empresas o profesionales, no a las de tus alumnas, que son particulares. Se aplicará doce meses después de la orden ministerial que regula la solución pública de facturación electrónica para quien facture más de 8 millones de euros al año, y veinticuatro meses después para el resto.</p>
+        <p>No confundas Veri*factu con la <strong>factura electrónica obligatoria entre empresas y profesionales</strong>, que regula el Real Decreto 238/2026. Solo afecta a las facturas que emitís a otras empresas o profesionales, no a las de tus alumnas, que son particulares. Se aplicará doce meses después de la orden ministerial que regula la solución pública de facturación electrónica para quien facture más de 8 millones de euros al año, y veinticuatro meses después para el resto.</p>
 
         <h2 id="s6">Checklist de cumplimiento</h2>
         <Checklist
           eyebrow="Antes de que llegue tu fecha límite"
           items={[
-            'Confirma con tu asesoría si tributas como sociedad (1 de enero de 2027) o como autónoma (1 de julio de 2027).',
-            'Pregunta a tu proveedor de software en qué modalidad cumple, VERI*FACTU o no verificable, y desde cuándo.',
-            'Si tienes que cambiar de programa, empieza ya: exportar, revisar y probar tus datos lleva semanas.',
-            'Si tu domicilio fiscal está en el País Vasco o en Navarra, confirma con tu hacienda foral qué sistema te toca.',
+            'Confirmá con tu asesoría si tributás como sociedad (1 de enero de 2027) o como autónoma (1 de julio de 2027).',
+            'Preguntá a tu proveedor de software en qué modalidad cumple, VERI*FACTU o no verificable, y desde cuándo.',
+            'Si tenés que cambiar de programa, empieza ya: exportar, revisar y probar tus datos lleva semanas.',
+            'Si tu domicilio fiscal está en el País Vasco o en Navarra, confirmá con tu hacienda foral qué sistema te toca.',
           ]}
         />
 

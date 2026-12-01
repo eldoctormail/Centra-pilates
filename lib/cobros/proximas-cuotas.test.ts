@@ -88,5 +88,5 @@ test('el fin de mes y el cambio de año', () => {
 test('cada frase dice lo que va a pasar, también lo malo', () => {
   assert.match(textoComoSeCobrara('TARJETA_CADUCA', '1 nov'), /fallará tres veces y su cuota se cancelará sola/);
   assert.equal(textoComoSeCobrara('REMESA', '1 nov'), 'Irá en la remesa que prepares a partir del 1 nov');
-  assert.match(textoComoSeCobrara('A_MANO', '1 nov'), /La cobras tú/);
+  assert.match(textoComoSeCobrara('A_MANO', '1 nov'), /La cobrás vos/);
 });

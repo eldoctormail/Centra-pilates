@@ -76,6 +76,6 @@ test('toda llamada a fetchAllRows / leerEnLotes declara su .order()', () => {
   assert.deepEqual(
     sinOrden,
     [],
-    'Paginar sin orden total repite u omite filas. Añade `.order(\'id\')` (o columna + id) antes de `.range(...)`.',
+    'Paginar sin orden total repite u omite filas. Agregá `.order(\'id\')` (o columna + id) antes de `.range(...)`.',
   );
 });

@@ -49,6 +49,6 @@ export async function POST(req: NextRequest) {
     const completa = await pagarSemanaCompletaUnica(admin, sesion.studioId, socioId);
     return NextResponse.json({ unica: true, completa });
   } catch (err) {
-    return errorInterno('gamificacion/semana-completa:POST', err, 'No hemos podido revisar la semana. Vuelve a intentarlo.');
+    return errorInterno('gamificacion/semana-completa:POST', err, 'No hemos podido revisar la semana. Volvé a intentarlo.');
   }
 }

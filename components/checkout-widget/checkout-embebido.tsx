@@ -464,8 +464,8 @@ function FormularioPago({
         // Honesto: aquí NO sabemos si se cobró. Decir «no se ha realizado
         // ningún cargo» sería justo la mentira que este repo ya ha pagado cara
         // otras veces.
-        ? 'No hemos podido confirmar el pago a tiempo. Comprueba tu banco antes de reintentar: si ves el cargo, escríbenos y lo resolvemos sin cobrarte dos veces.'
-        : 'No hemos podido procesar el pago. Vuelve a intentarlo.');
+        ? 'No hemos podido confirmar el pago a tiempo. Comprobá tu banco antes de reintentar: si ves el cargo, escribinos y lo resolvemos sin cobrarte dos veces.'
+        : 'No hemos podido procesar el pago. Volvé a intentarlo.');
       return;
     }
     marcarEnVuelo(false);
@@ -584,7 +584,7 @@ function FormularioPago({
                 pagar ya vuelve solo a su estado normal (marcarEnVuelo(false)
                 antes de pintar este error). */}
             <p style={{ fontSize: 12, fontWeight: 600, color: avisoColor, marginTop: 4 }}>
-              Revisa los datos de la tarjeta o prueba con otra e inténtalo de nuevo.
+              Revisá los datos de la tarjeta o probá con otra e intentalo de nuevo.
             </p>
           </div>
         </div>

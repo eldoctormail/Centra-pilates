@@ -79,7 +79,7 @@ export function FormDatosFiscales({ showToast, onGuardado }: PropsFormularioCajo
             />
           )}
         </Campo>
-        <Campo label="IVA general" ayuda={FUNCIONES_DE_ESPANA ? 'Tus precios llevan el IVA incluido: cambia el desglose, no el total.' : 'Tus precios llevan el IVA incluido: cambia el desglose interno, no el total. Si sos monotributista, elegí 0 %.'}>
+        <Campo label="IVA general" ayuda={FUNCIONES_DE_ESPANA ? 'Tus precios llevan el IVA incluido: cambiá el desglose, no el total.' : 'Tus precios llevan el IVA incluido: cambiá el desglose interno, no el total. Si sos monotributista, elegí 0 %.'}>
           {id => (
             <select
               id={id}
@@ -97,11 +97,11 @@ export function FormDatosFiscales({ showToast, onGuardado }: PropsFormularioCajo
       <BarraGuardar
         seccion="cobros"
         cambios={hayCambios ? ['Datos fiscales e IVA'] : []}
-        bloqueo={nifInvalido ? `Revisa el ${NOMBRE_ID_FISCAL === 'CUIT' ? 'CUIT' : 'NIF'} antes de guardar.` : null}
+        bloqueo={nifInvalido ? `Revisá el ${NOMBRE_ID_FISCAL === 'CUIT' ? 'CUIT' : 'NIF'} antes de guardar.` : null}
         confirmar={cambiaIva ? {
           titulo: `¿Cambiar el IVA al ${form.ivaPorDefecto.replace('.', ',')} %?`,
           descripcion: FUNCIONES_DE_ESPANA
-            ? `Tus facturas nuevas llevarán un ${form.ivaPorDefecto} % de IVA. Lo que cobras no cambia, y las facturas ya emitidas tampoco.`
+            ? `Tus facturas nuevas llevarán un ${form.ivaPorDefecto} % de IVA. Lo que cobrás no cambia, y las facturas ya emitidas tampoco.`
             : `Tus comprobantes nuevos llevarán un ${form.ivaPorDefecto.replace('.', ',')} % de IVA en el desglose interno. Lo que cobrás no cambia, y lo ya emitido tampoco.`,
           textoConfirmar: 'Sí, cambiar el IVA',
         } : null}

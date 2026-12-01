@@ -37,7 +37,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   try {
     if (b.accion === 'usar') {
       const importe = typeof b.importeEur === 'number' ? Math.round(b.importeEur * 100) / 100 : NaN;
-      if (!Number.isFinite(importe) || importe <= 0 || importe > 2000) return NextResponse.json({ error: 'Indica un importe válido.' }, { status: 400 });
+      if (!Number.isFinite(importe) || importe <= 0 || importe > 2000) return NextResponse.json({ error: 'Indicá un importe válido.' }, { status: 400 });
       const idem = typeof b.idemKey === 'string' ? b.idemKey : '';
       if (idem.length < 8 || idem.length > 80) return NextResponse.json({ error: 'Petición no válida' }, { status: 400 });
       const nota = typeof b.nota === 'string' && b.nota.trim() ? b.nota.trim().slice(0, 300) : null;
@@ -57,9 +57,9 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
       // Enfriamiento por tarjeta: «Reenviar» manda un correo a un tercero; no se repite en bucle.
       const { data: previa } = await admin.from('tarjetas_regalo').select('correo_enviado_en').eq('id', id).eq('studio_id', sesion.studioId).maybeSingle();
       const ultimo = previa?.correo_enviado_en ? Date.parse(String(previa.correo_enviado_en)) : 0;
-      if (Date.now() - ultimo < 60_000) return NextResponse.json({ error: 'Acabas de enviarlo. Espera un minuto antes de reenviarlo.' }, { status: 429 });
+      if (Date.now() - ultimo < 60_000) return NextResponse.json({ error: 'Acabás de enviarlo. Esperá un minuto antes de reenviarlo.' }, { status: 429 });
       const r = await enviarCorreosRegalo(admin, sesion.studioId, id, { soloDestinataria: true });
-      if (!r.ok) return NextResponse.json({ error: r.skipped ? 'El envío de correos no está configurado.' : 'No se ha podido enviar el correo. Inténtalo de nuevo.' }, { status: 502 });
+      if (!r.ok) return NextResponse.json({ error: r.skipped ? 'El envío de correos no está configurado.' : 'No se ha podido enviar el correo. Intentalo de nuevo.' }, { status: 502 });
       return NextResponse.json({ ok: true });
     }
     return NextResponse.json({ error: 'Acción no válida' }, { status: 400 });

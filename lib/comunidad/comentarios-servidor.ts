@@ -76,7 +76,7 @@ export async function denunciarComentario(
 ): Promise<{ ok: true } | { ok: false; status: number; error: string } | null> {
   const c = await comentarioVisible(admin, p);
   if (!c) return null;
-  if (esSuyo(c, p)) return { ok: false, status: 400, error: 'No puedes denunciar un comentario tuyo.' };
+  if (esSuyo(c, p)) return { ok: false, status: 400, error: 'No podés denunciar un comentario tuyo.' };
   await registrarDenuncia(admin, {
     studioId: p.studioId, ambito: 'TABLON', motivo: 'DENUNCIA', comentarioId: c.id,
     autorAuthUserId: c.autor_id && UUID.test(c.autor_id) ? c.autor_id : null,
@@ -96,8 +96,8 @@ export async function bloquearAutoraDelComentario(
 ): Promise<{ ok: true } | { ok: false; status: number; error: string } | null> {
   const c = await comentarioVisible(admin, p);
   if (!c) return null;
-  if (esSuyo(c, p)) return { ok: false, status: 400, error: 'No puedes bloquearte a ti misma.' };
-  if (!c.socio_id) return { ok: false, status: 400, error: 'Este comentario es del estudio. Si algo no está bien, denúncialo.' };
+  if (esSuyo(c, p)) return { ok: false, status: 400, error: 'No podés bloquearte a vos misma.' };
+  if (!c.socio_id) return { ok: false, status: 400, error: 'Este comentario es del estudio. Si algo no está bien, denuncialo.' };
   const otra = c.socio_id;
 
   const { data: existente, error } = await admin.from('socio_companeras').select('id, estado, bloqueada_por')

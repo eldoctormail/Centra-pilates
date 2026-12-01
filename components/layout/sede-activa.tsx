@@ -134,7 +134,7 @@ export function SedeActiva({ variante = 'sidebar' }: { variante?: 'sidebar' | 't
     <div className={cn('relative', enSidebar ? 'px-3 pt-3 pb-1' : '')} ref={ref}>
       <button
         onClick={() => setOpen(v => !v)}
-        aria-label={`Sede activa: ${studio?.nombre ?? ''}. Pulsa para cambiar de sede`}
+        aria-label={`Sede activa: ${studio?.nombre ?? ''}. Tocá para cambiar de sede`}
         aria-expanded={open}
         aria-haspopup="menu"
         className={cn(

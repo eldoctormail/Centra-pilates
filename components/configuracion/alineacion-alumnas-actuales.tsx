@@ -53,7 +53,7 @@ export function AlineacionAlumnasActuales() {
       if (!res.ok || !data || !Array.isArray(data.filas)) setError(data?.error ?? 'No se ha podido calcular la vista previa.');
       else setVista(data);
     } catch {
-      setError('No se ha podido calcular la vista previa. Comprueba la conexión.');
+      setError('No se ha podido calcular la vista previa. Comprobá la conexión.');
     } finally {
       setCargando(false);
     }
@@ -81,7 +81,7 @@ export function AlineacionAlumnasActuales() {
       }
       reflejarStudioGuardado({ cobroDia1Modo: modo });
       setConfirmando(false);
-      setHecho(modo === 'PROPORCIONAL' ? 'Activado: los clientes pagarán la parte proporcional en su próxima renovación.' : 'Vuelves a la cuota entera en la renovación.');
+      setHecho(modo === 'PROPORCIONAL' ? 'Activado: los clientes pagarán la parte proporcional en su próxima renovación.' : 'Volvés a la cuota entera en la renovación.');
       void cargar();
     } finally {
       setGuardando(false);
@@ -91,7 +91,7 @@ export function AlineacionAlumnasActuales() {
   if (!soloPropietaria) {
     return (
       <p className="mt-4 text-sm text-muted-foreground text-pretty">
-        Cómo se alinean al día 1 los clientes que ya tienes lo cambia la propietaria. Ahora: {modoActivo === 'PROPORCIONAL' ? 'parte proporcional en la renovación' : 'cuota entera en la renovación'}.
+        Cómo se alinean al día 1 los clientes que ya tenés lo cambia la propietaria. Ahora: {modoActivo === 'PROPORCIONAL' ? 'parte proporcional en la renovación' : 'cuota entera en la renovación'}.
       </p>
     );
   }
@@ -113,9 +113,9 @@ export function AlineacionAlumnasActuales() {
 
   return (
     <section className="mt-6 rounded-xl border border-border p-4" aria-labelledby="titulo-alineacion">
-      <h3 id="titulo-alineacion" className="text-sm font-semibold text-foreground">¿Y los clientes que ya tienes?</h3>
+      <h3 id="titulo-alineacion" className="text-sm font-semibold text-foreground">¿Y los clientes que ya tenés?</h3>
       <p className="mt-1 text-sm text-muted-foreground text-pretty">
-        Pasan al día 1 en su próxima renovación. Elige cómo. Solo afecta a cuotas mensuales de Centra que aún no acaban a fin de mes; cada cliente cambia una sola vez, en su renovación.
+        Pasan al día 1 en su próxima renovación. Elegí cómo. Solo afecta a cuotas mensuales de Centra que aún no acaban a fin de mes; cada cliente cambia una sola vez, en su renovación.
       </p>
 
       {/* Región viva siempre presente: un role="status" que aparece de golpe muchas veces no se anuncia. */}
@@ -138,10 +138,10 @@ export function AlineacionAlumnasActuales() {
           <span>
             <span className="block text-sm font-medium text-foreground">A · Cuota entera en su renovación{modoActivo === 'ENTERA' ? ' (la de ahora)' : ''}</span>
             <span className="block text-sm text-muted-foreground text-pretty">
-              Paga la cuota entera cuando le toca y queda cubierta hasta el último día del mes siguiente. Sencillo para ella, pero cada cliente recibe entre 1 y 30 días gratis (según el día en que renueve), una sola vez. Es dinero que dejas de ingresar.
+              Pagá la cuota entera cuando le toca y queda cubierta hasta el último día del mes siguiente. Sencillo para ella, pero cada cliente recibe entre 1 y 30 días gratis (según el día en que renueve), una sola vez. Es dinero que dejás de ingresar.
             </span>
             {vista && vista.alumnas > 0 && (
-              <span className="mt-1 block text-sm font-medium text-foreground">Lo que regalas: {eur(vista.totalRegalaA)} entre {vista.alumnas} clientes.</span>
+              <span className="mt-1 block text-sm font-medium text-foreground">Lo que regalás: {eur(vista.totalRegalaA)} entre {vista.alumnas} clientes.</span>
             )}
             {vista && vista.alumnas === 0 && (
               <span className="mt-1 block text-sm text-muted-foreground">Hoy no regalarías nada: ningún cliente cambia de fecha.</span>
@@ -153,7 +153,7 @@ export function AlineacionAlumnasActuales() {
           <span>
             <span className="block text-sm font-medium text-foreground">B · Solo la parte proporcional{modoActivo === 'PROPORCIONAL' ? ' (la de ahora)' : ''}</span>
             <span className="block text-sm text-muted-foreground text-pretty">
-              En su renovación paga solo los días que van hasta fin de mes, y desde el día 1 la cuota entera. No regalas nada, pero ese primer recibo es distinto al de siempre y conviene que lo sepan.
+              En su renovación paga solo los días que van hasta fin de mes, y desde el día 1 la cuota entera. No regalás nada, pero ese primer recibo es distinto al de siempre y conviene que lo sepan.
             </span>
             {vista && vista.alumnas > 0 && (
               <span className="mt-1 block text-sm font-medium text-foreground">
@@ -173,7 +173,7 @@ export function AlineacionAlumnasActuales() {
             <>
               <p className="mt-1 text-sm text-muted-foreground text-pretty">
                 {vista.alumnas} {vista.alumnas === 1 ? 'cliente cambia' : 'clientes cambian'} en su renovación. En total pagarían {eur(vista.totalCobraB)} esos días y el día 1 empezarían a pagar la cuota entera. Con la opción A regalarías {eur(vista.totalRegalaA)}.
-                {vista.alumnasEnCortesia > 0 && ` A ${vista.alumnasEnCortesia} les quedan ${vista.diasMinimos} días o menos de mes: no se les cobra nada por esos días (${eur(vista.totalCortesiaB)} que dejas de ingresar) y pagan la entera el día 1.`}
+                {vista.alumnasEnCortesia > 0 && ` A ${vista.alumnasEnCortesia} les quedan ${vista.diasMinimos} días o menos de mes: no se les cobra nada por esos días (${eur(vista.totalCortesiaB)} que dejás de ingresar) y pagan la entera el día 1.`}
               </p>
               <div className="mt-2 max-h-72 overflow-auto rounded-lg border border-border">
                 <table className="w-full text-left text-sm">
@@ -181,10 +181,10 @@ export function AlineacionAlumnasActuales() {
                   <thead className="sticky top-0 bg-muted text-xs text-muted-foreground">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">Cliente</th>
-                      <th scope="col" className="px-3 py-2 font-medium">Renueva</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Renová</th>
                       <th scope="col" className="hidden px-3 py-2 text-right font-medium sm:table-cell">Cuota</th>
-                      <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">Paga en B</th>
-                      <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">Regalas en A</th>
+                      <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">Pagá en B</th>
+                      <th scope="col" className="px-2 py-2 text-right font-medium sm:px-3">Regalás en A</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -208,7 +208,7 @@ export function AlineacionAlumnasActuales() {
             </>
           )}
           <p className="mt-3 text-sm text-muted-foreground text-pretty">
-            <strong className="font-medium text-foreground">Qué verá cada cliente:</strong> el recibo de su renovación dirá, por ejemplo, {textoRecibo}. No enviamos ningún aviso aparte ni cobramos más de lo que ya aceptó: el importe es menor que su cuota. Si quieres avisarlas antes, escríbeles tú.
+            <strong className="font-medium text-foreground">Qué verá cada cliente:</strong> el recibo de su renovación dirá, por ejemplo, {textoRecibo}. No enviamos ningún aviso aparte ni cobramos más de lo que ya aceptó: el importe es menor que su cuota. Si querés avisarlas antes, escribiles vos.
           </p>
         </div>
       )}
@@ -238,7 +238,7 @@ export function AlineacionAlumnasActuales() {
             {vista.alumnas === 0
               ? 'Hoy no cambia ningún cliente. Quedará activado para las cuotas que lleguen a renovar en adelante. '
               : <>Afecta a <strong className="font-medium text-foreground">{vista.alumnas} {vista.alumnas === 1 ? 'cliente' : 'clientes'}</strong>, que renuevan entre el {primeraFecha ? fechaCorta(primeraFecha) : '—'} y el {ultimaFecha ? fechaCorta(ultimaFecha) : '—'}. En esas renovaciones cobrarás <strong className="font-medium text-foreground">{eur(vista.totalCobraB)} en total</strong> por los días que quedan de ese mes (sin esta opción, esos días no se cobrarían); el día 1 pagan la cuota entera. </>}
-            No se cambia ninguna cuota ahora: cada una cambia solo cuando le toca renovar. Puedes volver a la cuota entera cuando quieras; las que ya se alinearon siguen alineadas.
+            No se cambia ninguna cuota ahora: cada una cambia solo cuando le toca renovar. Podés volver a la cuota entera cuando quieras; las que ya se alinearon siguen alineadas.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" disabled={guardando} onClick={() => void cambiarModo('PROPORCIONAL')} className="h-10 rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground disabled:opacity-50">

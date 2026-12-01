@@ -55,7 +55,7 @@ test('cobertura: toda tabla con socio_id está dentro de una sección o fuera co
   const todas = new Set([...TABLAS_CON_SOCIO_ID_EN_PRODUCCION, ...tablasConSocioIdEnMigraciones()]);
   const sinDecidir = [...todas].filter(t => !(t in COBERTURA_TABLAS)).sort();
   assert.deepEqual(sinDecidir, [],
-    'Tabla nueva con socio_id: decide si sale en la exportación (y en qué sección) o por qué no, en COBERTURA_TABLAS.');
+    'Tabla nueva con socio_id: decidí si sale en la exportación (y en qué sección) o por qué no, en COBERTURA_TABLAS.');
   assert.ok(todas.has('solicitudes_derechos'), 'la detección por migraciones tiene que ver la tabla de este mismo cambio');
 });
 
@@ -315,7 +315,7 @@ function fixtureModeracion(): Record<string, Fila[]> {
     ],
     mensajes: [
       ...f.mensajes,
-      { id: 'ms3', studio_id: 'st1', conversacion_id: 'cv2', remitente_auth_user_id: 'u1', cuerpo: 'Laura, ¿me cambias el ejercicio?', creado_en: '2026-09-03T10:00:00Z', oculto_en: '2026-09-04T10:00:00Z' },
+      { id: 'ms3', studio_id: 'st1', conversacion_id: 'cv2', remitente_auth_user_id: 'u1', cuerpo: 'Laura, ¿me cambiás el ejercicio?', creado_en: '2026-09-03T10:00:00Z', oculto_en: '2026-09-04T10:00:00Z' },
     ],
     comentarios_comunidad: [
       // Escrito con una cuenta que ya no es la suya: se reconoce por la ficha.
@@ -370,7 +370,7 @@ test('mensajes desde el panel: recepción solo se lleva los del hilo con el estu
   const r = await exportarDatosSocia(bdFalsa(fixtureModeracion()).db,
     { studioId: 'st1', socioId: 's1', incluirSalud: false, saludSoloConConsentimiento: true, puerta: { estudio: 'RECEPCION' }, ahora: AHORA });
   assert.deepEqual(r!.secciones.mensajesEnviados, [{ fecha: '2026-09-02T10:00:00Z', texto: 'Hola, ¿mañana hay clase?', retiradoPorElEstudio: false }]);
-  assert.ok(!JSON.stringify(r).includes('Laura, ¿me cambias el ejercicio?'));
+  assert.ok(!JSON.stringify(r).includes('Laura, ¿me cambiás el ejercicio?'));
 });
 
 test('mensajes: la propietaria y el propio cliente se llevan también los de su instructora', async () => {
@@ -379,7 +379,7 @@ test('mensajes: la propietaria y el propio cliente se llevan también los de su 
       { studioId: 'st1', socioId: 's1', incluirSalud: false, saludSoloConConsentimiento: true, puerta, ahora: AHORA });
     assert.deepEqual((r!.secciones.mensajesEnviados as Fila[]).map((m) => [m.texto, m.retiradoPorElEstudio]), [
       ['Hola, ¿mañana hay clase?', false],
-      ['Laura, ¿me cambias el ejercicio?', true],
+      ['Laura, ¿me cambiás el ejercicio?', true],
     ]);
   }
 });

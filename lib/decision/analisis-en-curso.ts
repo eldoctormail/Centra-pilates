@@ -23,7 +23,7 @@ export const SONDEO_ANALISIS_TARDANDO_MS = 30_000;
 export const TEXTO_ANALISIS_TARDANDO = 'Está tardando más de lo normal; te lo enseño cuando termine.';
 export const TEXTO_YA_EN_MARCHA = 'Ya hay un análisis en marcha: te lo enseño cuando termine.';
 export const TEXTO_ACABO_DE_ANALIZAR = 'Acabo de analizar tu estudio. Podrás pedirme otro en unos minutos.';
-export const TEXTO_NO_SE_PUDO_LANZAR = 'No he podido poner en marcha el análisis. Vuelve a intentarlo en un momento.';
+export const TEXTO_NO_SE_PUDO_LANZAR = 'No he podido poner en marcha el análisis. Volvé a intentarlo en un momento.';
 
 /** El instante (ISO) desde el que una sesión abierta cuenta como en curso. */
 export function enCursoDesde(ahora: Date): string {

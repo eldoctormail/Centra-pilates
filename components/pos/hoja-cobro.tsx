@@ -37,9 +37,9 @@ import type { CatalogoPOS } from '@/lib/pos/cliente';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const METODOS_ES: { valor: MetodoPago; label: string; Icono: React.ElementType; ayuda: string }[] = [
-  { valor: 'EFECTIVO',      label: 'Efectivo',      Icono: Banknote,       ayuda: 'Cobras en el mostrador' },
+  { valor: 'EFECTIVO',      label: 'Efectivo',      Icono: Banknote,       ayuda: 'Cobrás en el mostrador' },
   { valor: 'DATAFONO',      label: 'Datáfono',      Icono: CreditCard,     ayuda: 'Se envía al lector' },
-  { valor: 'BIZUM',         label: 'Bizum',         Icono: Smartphone,     ayuda: 'Paga desde su móvil' },
+  { valor: 'BIZUM',         label: 'Bizum',         Icono: Smartphone,     ayuda: 'Pagá desde su celular' },
   { valor: 'TARJETA',       label: 'Tarjeta',       Icono: CreditCard,     ayuda: 'TPV de tu banco' },
   { valor: 'TRANSFERENCIA', label: 'Transferencia', Icono: ArrowRightLeft, ayuda: 'Ya te la han hecho' },
 ];
@@ -142,7 +142,7 @@ export function HojaCobro({
       // Solo el rechazo por total (el que lleva `titulo`) cuenta ya el total nuevo; con
       // cualquier otro fallo se dice al volver a elegir método.
       if (fase.f !== 'fallo' || !fase.titulo) {
-        setAvisoTotal(`El total ha cambiado: ahora son ${formatEuro(total)}. Vuelve a elegir cómo paga.`);
+        setAvisoTotal(`El total ha cambiado: ahora son ${formatEuro(total)}. Volvé a elegir cómo paga.`);
       }
       if (fase.f !== 'fallo') setFase({ f: 'metodo' });
     }
@@ -236,7 +236,7 @@ export function HojaCobro({
         // Se sigue intentando hasta agotar el tiempo, en vez de dar el cobro
         // por perdido y arriesgarse a cobrar dos veces.
         if (Date.now() < limite) { temporizador = setTimeout(tick, INTERVALO_MS); return; }
-        setFase({ f: 'fallo', mensaje: 'No hemos podido confirmar el cobro. Compruébalo en el panel de tu cuenta de cobro (Stripe o SumUp) ANTES de volver a cobrar.' });
+        setFase({ f: 'fallo', mensaje: 'No hemos podido confirmar el cobro. Comprobalo en el panel de tu cuenta de cobro (Stripe o SumUp) ANTES de volver a cobrar.' });
         return;
       }
 
@@ -267,7 +267,7 @@ export function HojaCobro({
       if (Date.now() >= limite) {
         // Se agotó la espera. NO se afirma que no se cobró: se dice
         // exactamente lo que sabemos, que es nada, y qué hacer.
-        setFase({ f: 'fallo', mensaje: 'Se ha agotado el tiempo de espera. Si la tarjeta llegó a pasarse, la venta aparecerá cobrada en unos segundos — compruébalo antes de volver a cobrar.' });
+        setFase({ f: 'fallo', mensaje: 'Se ha agotado el tiempo de espera. Si la tarjeta llegó a pasarse, la venta aparecerá cobrada en unos segundos — comprobalo antes de volver a cobrar.' });
         return;
       }
       setFase((prev) => (prev.f === 'esperando' && prev.estado !== r.pagoEstado
@@ -303,7 +303,7 @@ export function HojaCobro({
       f: 'esperando', venta, url, estado: esError(r) ? 'PROCESANDO' : r.pagoEstado,
       aviso: esError(r)
         ? 'No hemos podido confirmar la cancelación. Espera: no cobres con otro método hasta que se aclare.'
-        : 'No se ha podido cancelar: el cobro sigue en marcha. Espera a que termine; no cobres con otro método.',
+        : 'No se ha podido cancelar: el cobro sigue en marcha. Esperá a que termine; no cobres con otro método.',
     });
   }
 
@@ -449,7 +449,7 @@ export function HojaCobro({
                 const apagadoPeroPulsable = esDatafono && estadoDatafono === 'sin-conexion';
                 const label = conectar ? 'Conectar datáfono' : labelBase;
                 const ayuda: React.ReactNode = !esDatafono ? ayudaBase
-                  : conectar ? 'Para cobrar con tarjeta desde aquí'
+                  : conectar ? 'Para cobrar con tarjeta desde acá'
                     : estadoDatafono === 'listo' || estadoDatafono === 'sin-conexion' ? (
                       <span className="inline-flex items-center gap-1">
                         <span className={cn('size-1.5 rounded-full', estadoDatafono === 'listo' ? 'bg-success' : 'bg-warning')} />
@@ -494,7 +494,7 @@ export function HojaCobro({
                             ? 'No vale para una cuota: no deja método guardado'
                             : necesitaAtestiguar(valor)
                               ? 'Antes, comprueba el total'
-                              : 'Conecta Stripe en Configuración → Integraciones'}
+                              : 'Conectá Stripe en Configuración → Integraciones'}
                     </span>
                   </button>
                 );
@@ -526,8 +526,8 @@ export function HojaCobro({
               </p>
               <p className="text-[13.5px] text-muted-foreground max-w-[340px] mx-auto">
                 {fase.metodo === 'TARJETA'
-                  ? `Centra no ve los cobros del datáfono de tu banco. Confirma que has cobrado ${formatEuro(totalVisto)} y lo registramos a tu nombre.`
-                  : `Centra no ve tu cuenta bancaria. Confirma que has recibido ${formatEuro(totalVisto)} y lo registramos a tu nombre.`}
+                  ? `Centra no ve los cobros del datáfono de tu banco. Confirmá que cobraste ${formatEuro(totalVisto)} y lo registramos a tu nombre.`
+                  : `Centra no ve tu cuenta bancaria. Confirmá que recibiste ${formatEuro(totalVisto)} y lo registramos a tu nombre.`}
               </p>
               <div className="flex flex-col gap-2 pt-1">
                 <button
@@ -692,7 +692,7 @@ export function HojaCobro({
                   prueba visible de que el TPV no es una caja aparte. */}
               {fase.entrega && (
                 <ul className="text-[13px] text-muted-foreground space-y-0.5">
-                  {fase.entrega.bonos > 0 && <li>✓ {fase.entrega.bonos === 1 ? 'Bono añadido a su ficha' : `${fase.entrega.bonos} bonos añadidos a su ficha`}</li>}
+                  {fase.entrega.bonos > 0 && <li>✓ {fase.entrega.bonos === 1 ? 'Bono agregado a su ficha' : `${fase.entrega.bonos} bonos agregados a su ficha`}</li>}
                   {fase.entrega.creditos > 0 && <li>✓ {fase.entrega.creditos} créditos para el cliente</li>}
                   {fase.entrega.facturaSellada && <li>✓ Factura emitida</li>}
                   {fase.entrega.avisos.map((a) => (

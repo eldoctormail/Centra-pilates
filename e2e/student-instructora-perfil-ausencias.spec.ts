@@ -83,7 +83,7 @@ test.describe('La instructora ve su perfil y gestiona sus ausencias desde la app
     await expect(tarifa).toContainText('Por hora', { timeout: 30_000 });
     await expect(tarifa).toContainText('22');
     await expect(page.getByRole('link', { name: /Estudio Playa/ })).toHaveAttribute('href', '/portal/estudio-playa/equipo');
-    await expect(page.getByRole('link', { name: /Estudio Centro/ })).toContainText('Estás aquí');
+    await expect(page.getByRole('link', { name: /Estudio Centro/ })).toContainText('Estás acá');
     await expect(page.getByRole('link', { name: 'Tus ausencias', exact: true })).toBeVisible();
   });
 
@@ -100,7 +100,7 @@ test.describe('La instructora ve su perfil y gestiona sus ausencias desde la app
     await page.getByLabel('Hasta', { exact: true }).fill(hasta);
     await page.getByRole('button', { name: 'Guardar ausencia', exact: true }).click();
 
-    await expect(page.getByText('Tienes 2 clases en esas fechas')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Tenés 2 clases en esas fechas')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId('ausencia')).toContainText('Baja médica');
     expect(contador.crear).toBe(1);
     expect(contador.cuerpoCrear).toMatchObject({ slug: SLUG, accion: 'crear', tipo: 'BAJA_MEDICA', desde, hasta });

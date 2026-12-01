@@ -201,7 +201,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
       programadaEn: null,
     });
     if (!res.ok || !res.campana) {
-      setError(res.ok ? 'La campaña se ha guardado pero no hemos podido encolarla. Inténtalo otra vez.' : res.error);
+      setError(res.ok ? 'La campaña se ha guardado pero no hemos podido encolarla. Intentalo otra vez.' : res.error);
       setEnviando(false);
       return;
     }
@@ -237,13 +237,13 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
         </p>
         {resultado.enCola && (
           <p className="text-sm text-muted-foreground max-w-sm">
-            Se está enviando desde el servidor: puedes cerrar esta pantalla. Quien no haya dado su
+            Se está enviando desde el servidor: podés cerrar esta pantalla. Quien no haya dado su
             consentimiento de marketing queda fuera, así que el número final puede ser menor.
           </p>
         )}
         {huboFallos && !resultado.enCola && (
           <p className="text-sm text-warning">
-            No hemos podido enviarlo. Inténtalo de nuevo en unos minutos; si sigue fallando, escríbenos a {LEGAL.emailSoporte}.
+            No hemos podido enviarlo. Intentalo de nuevo en unos minutos; si sigue fallando, escribinos a {LEGAL.emailSoporte}.
           </p>
         )}
         <button onClick={reset} className="text-xs font-semibold text-brand-medio hover:underline mt-2">Escribir otro mensaje</button>
@@ -259,7 +259,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
   return (
     <div className="space-y-5 max-w-2xl">
       <div>
-        <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground mb-1.5 block">Cómo se lo mandas</span>
+        <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground mb-1.5 block">Cómo se lo mandás</span>
         <div className="flex gap-2">
           <button type="button" onClick={() => setCanal('EMAIL')} aria-pressed={canal === 'EMAIL'} className={chip(canal === 'EMAIL')}>
             Email
@@ -277,7 +277,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
         </div>
         {canal === 'WHATSAPP' && (
           <p className="text-xs text-muted-foreground mt-1.5">
-            Solo llega a quien tenga teléfono guardado. Necesitas tu número de WhatsApp conectado en{' '}
+            Solo llega a quien tenga teléfono guardado. Necesitás tu número de WhatsApp conectado en{' '}
             <Link href="/configuracion?tab=conexiones#integracion-whatsapp" className="underline underline-offset-2">Configuración</Link>.
           </p>
         )}
@@ -317,7 +317,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
             onChange={e => setEtapaSel(e.target.value as EstadoClienta | '')}
             className="w-full mt-2 border border-border rounded-xl px-3 py-2.5 text-sm text-foreground bg-card outline-none focus:border-brand"
           >
-            <option value="">Elige un estado</option>
+            <option value="">Elegí un estado</option>
             {ESTADOS_CLIENTA.map(e => (
               <option key={e} value={e}>
                 {ETIQUETA_ESTADO[e]}{conteos ? ` (${conteos[e]})` : ''}
@@ -331,7 +331,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
             onChange={e => setEtiquetaSel(e.target.value)}
             className="w-full mt-2 border border-border rounded-xl px-3 py-2.5 text-sm text-foreground bg-card outline-none focus:border-brand"
           >
-            <option value="">Elige una etiqueta</option>
+            <option value="">Elegí una etiqueta</option>
             {etiquetasDisponibles.map(tag => (
               <option key={tag} value={tag}>
                 {tag} ({socios.filter(s => (s.tags ?? []).includes(tag)).length})
@@ -345,7 +345,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
             onChange={e => setPersonaSel(e.target.value)}
             className="w-full mt-2 border border-border rounded-xl px-3 py-2.5 text-sm text-foreground bg-card outline-none focus:border-brand"
           >
-            <option value="">Elige un cliente</option>
+            <option value="">Elegí un cliente</option>
             {socios.map(s => (
               <option key={s.id} value={s.id}>{s.nombre} {s.apellidos}</option>
             ))}
@@ -355,7 +355,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
           {destinatarias.length === 0
             ? 'Nadie coincide con este filtro todavía.'
             : esUnaPersona
-              ? `Se lo mandas solo a ${destinatarias[0].nombre}.`
+              ? `Se lo mandás solo a ${destinatarias[0].nombre}.`
               : `Llega a ${destinatarias.length} cliente${destinatarias.length === 1 ? '' : 's'}${canal === 'WHATSAPP' ? ' con teléfono' : ''} — menos las que no hayan dado su consentimiento de marketing.`}
         </p>
       </div>
@@ -377,7 +377,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
           value={mensaje}
           onChange={e => setMensaje(e.target.value)}
           rows={6}
-          placeholder="Escribe el mensaje que recibirán tus clientes..."
+          placeholder="Escribí el mensaje que recibirán tus clientes..."
           className="w-full border border-border rounded-xl px-3 py-2.5 text-sm text-foreground outline-none focus:border-brand resize-none"
         />
       </div>
@@ -606,7 +606,7 @@ export default function Mensajeria() {
               <div className="flex flex-col items-center px-6 py-12 text-center">
                 <span aria-hidden className="flex size-14 items-center justify-center rounded-[18px]" style={{ backgroundColor: TONOS.azul, color: 'var(--card)' }}><Bell size={24} /></span>
                 <p className="mt-4 text-[17px] font-bold text-foreground">Estás al día</p>
-                <p className="mt-1 max-w-sm text-[13.5px] text-muted-foreground text-pretty">Aquí te avisamos de cada reserva, baja y cobro, y de lo que necesita tu atención. También te llega al móvil si activas los avisos.</p>
+                <p className="mt-1 max-w-sm text-[13.5px] text-muted-foreground text-pretty">Acá te avisamos de cada reserva, baja y cobro, y de lo que necesita tu atención. También te llega al celular si activás los avisos.</p>
               </div>
             ) : (
             <EmptyState compacto icono={Inbox} titulo="No hay notificaciones" />

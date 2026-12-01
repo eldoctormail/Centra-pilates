@@ -5,8 +5,8 @@ import { asuntoDeContacto, contactoTrasElAviso, validarContacto } from './contac
 const AHORA = new Date('2026-10-01T10:00:00Z');
 
 test('un contacto válido: canal obligatorio; resultado, nota y fecha opcionales', () => {
-  const r = validarContacto({ canal: 'LLAMADA', resultado: 'SE_LO_PIENSA', nota: '  Vuelve el lunes  ' }, AHORA);
-  assert.deepEqual(r, { ok: true, contacto: { canal: 'LLAMADA', resultado: 'SE_LO_PIENSA', nota: 'Vuelve el lunes', en: AHORA.toISOString() } });
+  const r = validarContacto({ canal: 'LLAMADA', resultado: 'SE_LO_PIENSA', nota: '  Volvé el lunes  ' }, AHORA);
+  assert.deepEqual(r, { ok: true, contacto: { canal: 'LLAMADA', resultado: 'SE_LO_PIENSA', nota: 'Volvé el lunes', en: AHORA.toISOString() } });
   const minimo = validarContacto({ canal: 'WHATSAPP', resultado: '', nota: '   ' }, AHORA);
   assert.deepEqual(minimo, { ok: true, contacto: { canal: 'WHATSAPP', resultado: null, nota: null, en: AHORA.toISOString() } });
 });
@@ -20,7 +20,7 @@ test('lo que no se acepta, con su motivo', () => {
   assert.equal(validarContacto(null, AHORA).ok, false);
 });
 
-test('la fecha: hasta 7 días atrás, nunca en el futuro (2 minutos de margen por el reloj del móvil)', () => {
+test('la fecha: hasta 7 días atrás, nunca en el futuro (2 minutos de margen por el reloj del celular)', () => {
   const hace = (min: number) => new Date(AHORA.getTime() - min * 60_000).toISOString();
   assert.equal(validarContacto({ canal: 'LLAMADA', en: hace(60 * 24 * 7 - 1) }, AHORA).ok, true);
   assert.equal(validarContacto({ canal: 'LLAMADA', en: hace(60 * 24 * 7 + 1) }, AHORA).ok, false);

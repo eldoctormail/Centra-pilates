@@ -103,7 +103,7 @@ test('el prefijo `res-pf-` de una reserva de clase fija se lee en UN sitio (lib/
     .filter(f => f !== 'lib/reservas/plaza-fija-id.ts')
     .filter(f => /startsWith\(\s*['"]res-pf-['"]\s*\)/.test(readFileSync(join(RAIZ, f), 'utf8')));
   assert.deepEqual(sueltos, [],
-    'Usa esReservaPlazaFija(id) de lib/reservas/plaza-fija-id.ts: es un contrato, no un nombre, y un literal suelto no lo ve quien lo cambie.');
+    'Usá esReservaPlazaFija(id) de lib/reservas/plaza-fija-id.ts: es un contrato, no un nombre, y un literal suelto no lo ve quien lo cambie.');
 });
 
 test('las tres decisiones del estudio: el valor de serie reproduce el comportamiento de antes y las columnas se pueden guardar', () => {

@@ -45,7 +45,7 @@ export function retryAfterSeconds(resetAt: Date | null, windowSeconds: number, n
 // Construye la Response 429 con Retry-After.
 export function tooManyRequestsResponse(retryAfter: number): Response {
   return new Response(
-    JSON.stringify({ error: 'Demasiadas peticiones. Inténtalo de nuevo en unos segundos.' }),
+    JSON.stringify({ error: 'Demasiadas peticiones. Intentalo de nuevo en unos segundos.' }),
     { status: 429, headers: { 'content-type': 'application/json', 'retry-after': String(retryAfter) } },
   );
 }

@@ -78,7 +78,7 @@ export function LoTuyo({ slug, t, hoy, racha, hrefMiPlan, hrefClaseFija, hrefTie
         <Linea
           icono="recibo" href={hrefRecibos} testId="lo-tuyo-pago"
           titulo={<><b>Pago pendiente</b> · {euros(pagar.total)}</>}
-          sub={pagar.n === 1 ? lineaRecibo(porPagar[0], hoy) : `${pagar.n} recibos · págalos desde Recibos`}
+          sub={pagar.n === 1 ? lineaRecibo(porPagar[0], hoy) : `${pagar.n} recibos · pagalos desde Recibos`}
         />
       )}
       {t.cuota && (
@@ -100,7 +100,7 @@ export function LoTuyo({ slug, t, hoy, racha, hrefMiPlan, hrefClaseFija, hrefTie
       )}
       {recup && <Linea icono="racha" href={hrefMiPlan} testId="lo-tuyo-recuperaciones" titulo={<b>{recup.titulo}</b>} sub={recup.sub} />}
       {sinPlan && hrefTienda && (
-        <Linea icono="bolsa" href={hrefTienda} testId="lo-tuyo-sin-plan" titulo={<b>Sin cuota ni bono</b>} sub="Mira lo que tiene tu estudio en la tienda" />
+        <Linea icono="bolsa" href={hrefTienda} testId="lo-tuyo-sin-plan" titulo={<b>Sin cuota ni bono</b>} sub="Mirá lo que tiene tu estudio en la tienda" />
       )}
     </section>
   );

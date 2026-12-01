@@ -40,8 +40,8 @@ export function correoImpago(p: PropsImpago): string {
     acento: p.definitivo ? ACENTO.alerta : ACENTO.aviso,
   };
   const cuerpo = p.definitivo
-    ? 'hemos intentado cobrar tu cuota varias veces y no ha sido posible. Ponte en contacto con el estudio para regularizar el pago y no perder tu lugar.'
-    : 'hemos intentado cobrar tu cuota y el pago no se ha completado. Lo volveremos a intentar automáticamente en los próximos días — no tienes que hacer nada, pero revisa que tu método de pago esté al día.';
+    ? 'hemos intentado cobrar tu cuota varias veces y no ha sido posible. Ponete en contacto con el estudio para regularizar el pago y no perder tu lugar.'
+    : 'hemos intentado cobrar tu cuota y el pago no se ha completado. Lo volveremos a intentar automáticamente en los próximos días — no tenés que hacer nada, pero revisa que tu método de pago esté al día.';
   const preheader = (p.intro?.trim() || cuerpo).slice(0, 90);
   if (p.personalizacion?.cuerpo) {
     return correoEstudioLibre({ ...base, preheader, titular: '', cuerpo: p.personalizacion.cuerpo });
@@ -52,8 +52,8 @@ export function correoImpago(p: PropsImpago): string {
     titular: p.definitivo ? 'No hemos podido cobrar tu cuota' : 'Problema con tu pago',
     parrafos: [p.intro?.trim() || `Hola ${p.socioNombre}, ${cuerpo}`],
     nota: p.definitivo
-      ? 'Si ya lo has resuelto o crees que es un error, avísanos y lo revisamos.'
-      : 'Si tu tarjeta o cuenta bancaria ha cambiado, actualízala con el estudio para evitar más incidencias.',
+      ? 'Si ya lo resolviste o crees que es un error, avisanos y lo revisamos.'
+      : 'Si tu tarjeta o cuenta bancaria ha cambiado, actualizala con el estudio para evitar más incidencias.',
   });
 }
 

@@ -25,7 +25,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para ver documentos de una socia.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para ver documentos de una socia.' }, { status: 403 });
   }
 
   const { id } = await params;
@@ -60,7 +60,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tienes permiso para eliminar este documento.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para eliminar este documento.' }, { status: 403 });
   }
 
   const { id } = await params;

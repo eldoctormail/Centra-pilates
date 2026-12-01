@@ -92,7 +92,7 @@ async function abrir(page: Page, query = '') {
 
 const filaReformer = (page: Page) => page.getByRole('button', { name: /Reformer a las 10:00/ });
 const filaMat = (page: Page) => page.getByRole('button', { name: /Mat a las 12:00/ });
-const tituloLogin = (page: Page) => page.getByRole('heading', { name: 'Entra para reservar' });
+const tituloLogin = (page: Page) => page.getByRole('heading', { name: 'Entrá para reservar' });
 const botonContinuar = (page: Page) => page.getByRole('button', { name: 'Continuar →' });
 
 test('tocar una clase → Atrás → vuelve a la lista, no sale de la página', async ({ page }) => {
@@ -232,7 +232,7 @@ ${script}
   const frame = page.frameLocator(`#${IFRAME_ID}`);
   await frame.locator('#horario').waitFor({ timeout: 150_000 });
   await frame.getByRole('button', { name: /Reformer a las 10:00/ }).click();
-  await expect(frame.getByRole('heading', { name: 'Entra para reservar' })).toBeVisible({ timeout: 30_000 });
+  await expect(frame.getByRole('heading', { name: 'Entrá para reservar' })).toBeVisible({ timeout: 30_000 });
 
   // El Atrás lo pulsa la visitante en SU navegador — sobre la página del
   // HOST, no sobre el iframe directamente (así es como se usa de verdad).
@@ -250,6 +250,6 @@ ${script}
   // Sigue en la web del estudio (el host NUNCA navegó) y el flujo del
   // widget, dentro del iframe, se cerró.
   await expect(page.getByText('La web del estudio')).toBeVisible();
-  await expect(frame.getByRole('heading', { name: 'Entra para reservar' })).not.toBeVisible();
+  await expect(frame.getByRole('heading', { name: 'Entrá para reservar' })).not.toBeVisible();
   await expect(frame.getByRole('button', { name: /Reformer a las 10:00/ })).toBeVisible();
 });

@@ -36,6 +36,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
     return NextResponse.json({ ok: true, estado: r.estado });
   } catch (e) {
-    return errorInterno('public/mensajeria/bloquear:POST', e, 'No se ha podido guardar. Inténtalo otra vez.');
+    return errorInterno('public/mensajeria/bloquear:POST', e, 'No se ha podido guardar. Intentalo otra vez.');
   }
 }

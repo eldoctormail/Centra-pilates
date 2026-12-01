@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
     .select('*')
     .eq('studio_id', sesion.studioId);
   if (error) return errorInterno('dependency_risk', error,
-    'No se ha podido calcular el riesgo por instructora. Recarga la página.');
+    'No se ha podido calcular el riesgo por instructora. Recargá la página.');
 
   const snapshots = (data ?? []).sort((a, b) => {
     const n = (ORDEN_NIVEL[a.nivel_riesgo as string] ?? 3) - (ORDEN_NIVEL[b.nivel_riesgo as string] ?? 3);

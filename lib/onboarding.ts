@@ -86,8 +86,8 @@ export function avisoVentaOnline(
 
 /** El aviso de arriba, tal cual: lo repite el servidor cuando confirma el mismo caso (lib/onboarding/puede-reservar.ts). */
 export const AVISO_VENTA_SIN_STRIPE = CON_MERCADOPAGO
-  ? 'Un cliente nuevo todavía no puede reservar desde tu app: pides bono para reservar y, sin Mercado Pago, no puede comprarlo online. Conecta tu cuenta de Mercado Pago o véndeselo tú en el mostrador.'
-  : 'Un cliente nuevo todavía no puede reservar desde tu app: pides bono para reservar y, sin Stripe, no puede comprarlo online. Conecta Stripe o véndeselo tú en el mostrador.';
+  ? 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Mercado Pago, no puede comprarlo online. Conectá tu cuenta de Mercado Pago o vendéselo vos en el mostrador.'
+  : 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Stripe, no puede comprarlo online. Conectá Stripe o vendéselo vos en el mostrador.';
 
 /**
  * Lo que el panel ya tiene cargado (`useStudio()`) y hace falta para el checklist.
@@ -220,7 +220,7 @@ const AUTOMATIZACIONES_ONBOARDING: { id: string; trigger: string; label: string;
   // Centra de serie a todos los estudios. Pedir aquí que se activara la regla
   // era pedir un segundo recordatorio por la misma clase — un paso del
   // checklist que, completado, empeoraba el producto.
-  { id: 'ausencias', trigger: 'AUSENCIA_DIAS', label: 'Recupera clientes ausentes', descripcion: 'Pregunta cómo están las que llevan días sin venir y ofrece una vuelta con descuento si la ausencia se alarga — te ahorra llevar la cuenta a mano.' },
+  { id: 'ausencias', trigger: 'AUSENCIA_DIAS', label: 'Recuperá clientes ausentes', descripcion: 'Preguntá cómo están las que llevan días sin venir y ofrecé una vuelta con descuento si la ausencia se alarga — te ahorra llevar la cuenta a mano.' },
   { id: 'nuevas', trigger: 'NUEVA_SOCIA', label: 'Acompaña a los clientes nuevos', descripcion: 'Anima a reservar a quien se acaba de dar de alta y no lo ha hecho, y te avisa si sigue sin venir — te ahorra el seguimiento manual de cada alta.' },
 ];
 
@@ -272,21 +272,21 @@ export function calcularOnboarding(d: DatosOnboarding): {
   const configuracionInicial: PasoOnboarding[] = [
     // Se da por hecho con el NIF, que vive en «Datos fiscales e IVA»: el paso
     // llevaba a Mi estudio y prometía «nombre y contacto», que no cuentan.
-    { id: 'estudio', label: 'Pon tus datos fiscales', descripcion: 'Razón social y NIF: sin NIF no sale ninguna factura de tus cobros.', minutos: 2, done: !!d.nif, href: '/configuracion?tab=cobros#datos-fiscales' },
-    { id: 'marca', label: 'Personaliza tu marca', descripcion: 'Logo y color de tu estudio, en la app de tus clientes y en tu página de reservas.', minutos: 3, done: marcaPersonalizada, href: '/configuracion?tab=marca' },
-    { id: 'salas', label: 'Configura tus salas', descripcion: 'El aforo de cada sala limita cuántos clientes caben en cada clase.', minutos: 2, done: d.numSalas > 0, href: '/configuracion?tab=estudio&abrir=salas' },
+    { id: 'estudio', label: 'Poné tus datos fiscales', descripcion: 'Razón social y NIF: sin NIF no sale ninguna factura de tus cobros.', minutos: 2, done: !!d.nif, href: '/configuracion?tab=cobros#datos-fiscales' },
+    { id: 'marca', label: 'Personalizá tu marca', descripcion: 'Logo y color de tu estudio, en la app de tus clientes y en tu página de reservas.', minutos: 3, done: marcaPersonalizada, href: '/configuracion?tab=marca' },
+    { id: 'salas', label: 'Configurá tus salas', descripcion: 'El aforo de cada sala limita cuántos clientes caben en cada clase.', minutos: 2, done: d.numSalas > 0, href: '/configuracion?tab=estudio&abrir=salas' },
     // Mismo criterio que «clientas»: el panel usa una sola palabra para la
     // clientela porque el equipo de un estudio de Pilates lo es casi siempre.
-    { id: 'instructor', label: 'Añade tu primera instructora', descripcion: 'Gestiona horarios, sustituciones, disponibilidad y estadísticas de tus instructoras.', minutos: 2, done: d.numInstructores > 0, href: '/equipo' },
+    { id: 'instructor', label: 'Agregá tu primera instructora', descripcion: 'Gestioná horarios, sustituciones, disponibilidad y estadísticas de tus instructoras.', minutos: 2, done: d.numInstructores > 0, href: '/equipo' },
     // Se da por hecho con un TIPO de clase, y eso es lo que dice: «Crea tu primera
     // clase» se marcaba sin ninguna clase en el calendario (alta nueva, PR-5).
-    { id: 'clase', label: 'Crea tu primer tipo de clase', descripcion: 'El tipo de clase (Reformer, Mat...) es la base de tu horario.', minutos: 2, done: d.numTiposClase > 0, href: '/configuracion?tab=clases&abrir=tipos-de-clase' },
+    { id: 'clase', label: 'Creá tu primer tipo de clase', descripcion: 'El tipo de clase (Reformer, Mat...) es la base de tu horario.', minutos: 2, done: d.numTiposClase > 0, href: '/configuracion?tab=clases&abrir=tipos-de-clase' },
     // El paso donde se pierde más de la mitad de los estudios (4 de 10 lo
     // superan). Ya no hay horario propuesto (se quitó el 8-oct): las clases se
     // crean en el calendario, con «Crear clase» → «Clase» o «Clase semanal».
-    { id: 'horario', label: 'Programa tus clases', descripcion: 'Sin clases en el calendario, la app de tus clientes no tiene nada que enseñar. Créalas en el calendario con «Crear clase»: una suelta o una clase semanal.', minutos: 2, done: d.numSesiones > 0, href: '/calendario' },
-    { id: 'clientes', label: 'Añade tus primeras clientes', descripcion: 'Empieza con las que ya tienes — el resto se apuntará sola desde la app de tus clientes.', minutos: 3, done: d.numSocios > 0, href: '/clientas?nuevo=1', labelSecundario: '¿Vienes de otro software? Importa tus datos', hrefSecundario: '/migracion' },
-    { id: 'bonos', label: 'Configura tus bonos y membresías', descripcion: 'Planes de pago recurrente o por sesiones — sin esto, cada cliente paga clase a clase.', minutos: 4, done: d.numPlanesTarifa > 0, href: '/productos' },
+    { id: 'horario', label: 'Programá tus clases', descripcion: 'Sin clases en el calendario, la app de tus clientes no tiene nada que enseñar. Crealas en el calendario con «Crear clase»: una suelta o una clase semanal.', minutos: 2, done: d.numSesiones > 0, href: '/calendario' },
+    { id: 'clientes', label: 'Agregá tus primeras clientes', descripcion: 'Empezá con las que ya tenés — el resto se apuntará sola desde la app de tus clientes.', minutos: 3, done: d.numSocios > 0, href: '/clientas?nuevo=1', labelSecundario: '¿Venís de otro software? Importá tus datos', hrefSecundario: '/migracion' },
+    { id: 'bonos', label: 'Configurá tus bonos y membresías', descripcion: 'Planes de pago recurrente o por sesiones — sin esto, cada cliente paga clase a clase.', minutos: 4, done: d.numPlanesTarifa > 0, href: '/productos' },
   ];
   // ⚠️ EL CANDADO DE STRIPE ERA FALSO. Este paso exigía `stripeAccountId`, y
   // para recibir una reserva Stripe NO hace falta: se comprobó contra el camino
@@ -302,15 +302,15 @@ export function calcularOnboarding(d: DatosOnboarding): {
   // pública. Cobrar online es otra cosa, y ya tiene su paso en «Pagos».
   const puedeRecibirReservas = d.numSesiones > 0 && !!d.slug;
   configuracionInicial.push({
-    id: 'reservas', label: 'Abre las reservas', descripcion: `La app de tus clientes, lista para compartir con ellas. No necesitas ${CON_MERCADOPAGO ? 'Mercado Pago' : 'Stripe'} para recibir reservas.`,
+    id: 'reservas', label: 'Abrí las reservas', descripcion: `La app de tus clientes, lista para compartir con ellas. No necesitás ${CON_MERCADOPAGO ? 'Mercado Pago' : 'Stripe'} para recibir reservas.`,
     minutos: 1, done: puedeRecibirReservas, href: d.slug ? rutaApp(d.slug) : '/configuracion?tab=estudio', externo: puedeRecibirReservas,
   });
   // El final del embudo, y el único paso que mide VALOR en vez de
   // configuración: alguien ha reservado. Medido en producción, solo 2 de 10
   // estudios llegan aquí — es la cifra que este checklist existe para mover.
   configuracionInicial.push({
-    id: 'primera-reserva', label: 'Recibe tu primera reserva',
-    descripcion: 'El momento en que Centra empieza a trabajar para ti. Comparte tu enlace y deja que alguien reserve.',
+    id: 'primera-reserva', label: 'Recibí tu primera reserva',
+    descripcion: 'El momento en que Centra empieza a trabajar para vos. Compartí tu enlace y deja que alguien reserve.',
     minutos: 1, done: estudioActivado(d), href: '/calendario',
   });
 
@@ -318,9 +318,9 @@ export function calcularOnboarding(d: DatosOnboarding): {
   // allí, y si la cuenta de Mercado Pago está conectada no se sabe desde aquí.
   const pagos: PasoOnboarding[] = [
     ...(CON_MERCADOPAGO ? [] : [
-      { id: 'stripe', label: 'Conecta Stripe', descripcion: 'Cobra online con tarjeta — sin esto, todos los cobros son manuales.', minutos: 5, done: !!d.stripeAccountId, href: '/configuracion?tab=conexiones#integracion-stripe' },
+      { id: 'stripe', label: 'Conectá Stripe', descripcion: 'Cobrá online con tarjeta — sin esto, todos los cobros son manuales.', minutos: 5, done: !!d.stripeAccountId, href: '/configuracion?tab=conexiones#integracion-stripe' },
     ]),
-    { id: 'renovacion', label: 'Activa una membresía con renovación automática', descripcion: CON_MERCADOPAGO ? 'Su recibo se genera solo cada mes, y tu cliente lo paga desde su app con Mercado Pago.' : 'Cobra la cuota sola cada mes, sin que tengas que perseguir a nadie.', minutos: 2, done: d.numSuscripcionesActivas > 0, href: '/productos' },
+    { id: 'renovacion', label: 'Activá una membresía con renovación automática', descripcion: CON_MERCADOPAGO ? 'Su recibo se genera solo cada mes, y tu cliente lo paga desde su app con Mercado Pago.' : 'Cobrá la cuota sola cada mes, sin que tengas que perseguir a nadie.', minutos: 2, done: d.numSuscripcionesActivas > 0, href: '/productos' },
   ];
 
   const automatizaciones: PasoOnboarding[] = AUTOMATIZACIONES_ONBOARDING.map(a => ({
@@ -329,13 +329,13 @@ export function calcularOnboarding(d: DatosOnboarding): {
   }));
 
   const equipo: PasoOnboarding[] = [
-    { id: 'invitar-equipo', label: 'Invita al resto de tu equipo', descripcion: 'Recepción o más instructoras, cada una con acceso solo a lo que le corresponde.', minutos: 2, done: d.numInstructoresConCuenta > 1, href: '/equipo' },
+    { id: 'invitar-equipo', label: 'Invitá al resto de tu equipo', descripcion: 'Recepción o más instructoras, cada una con acceso solo a lo que le corresponde.', minutos: 2, done: d.numInstructoresConCuenta > 1, href: '/equipo' },
   ];
 
   const portal: PasoOnboarding[] = [
     // Solo lo que hoy sale en su app: las tarjetas de «Descubre». El mensaje destacado
     // no lo pinta ninguna pantalla (cuando lo pinte, este paso vuelve a nombrarlo).
-    { id: 'portal-contenido', label: 'Publica una tarjeta en su app', descripcion: 'Una tarjeta con foto en «Descubre», en el inicio de su app: un taller, un bono o tu Instagram.', minutos: 3, done: d.hayTarjetaEnLaApp, href: '/configuracion?tab=web&abrir=contenido-de-tu-app' },
+    { id: 'portal-contenido', label: 'Publicá una tarjeta en su app', descripcion: 'Una tarjeta con foto en «Descubrí», en el inicio de su app: un taller, un bono o tu Instagram.', minutos: 3, done: d.hayTarjetaEnLaApp, href: '/configuracion?tab=web&abrir=contenido-de-tu-app' },
   ];
 
   const categorias: CategoriaOnboarding[] = [
@@ -349,7 +349,7 @@ export function calcularOnboarding(d: DatosOnboarding): {
   const enlaces: EnlaceOnboarding[] = [
     { id: 'informes', label: 'Ingresos, ocupación y margen por clase', descripcion: 'Qué clases dan dinero de verdad y cuáles no.', href: '/informes' },
     { id: 'rendimiento', label: 'Rendimiento de tus instructoras', descripcion: 'Retención y conversión de cada una, para decidir turnos con datos.', href: '/equipo/rendimiento' },
-    { id: 'sustituciones', label: 'Sustituciones sin llamadas', descripcion: 'Cuando una instructora avisa de que no puede, Centra ordena a quién pedírselo y espera tu visto bueno, o las contacta sola si activas el modo autónomo.', href: '/sustituciones' },
+    { id: 'sustituciones', label: 'Sustituciones sin llamadas', descripcion: 'Cuando una instructora avisa de que no puede, Centra ordena a quién pedírselo y espera tu visto bueno, o las contacta sola si activás el modo autónomo.', href: '/sustituciones' },
     { id: 'centro-control', label: 'Recomendaciones para tu estudio', descripcion: 'Qué merece la pena atender esta semana, calculado a partir de tus propios datos.', href: '/centro-de-control' },
   ];
 
@@ -398,7 +398,7 @@ export function guiaRapida(categorias: readonly CategoriaOnboarding[]): GuiaRapi
   const todos = new Map<string, PasoOnboarding>();
   for (const c of categorias) for (const p of c.pasos) todos.set(p.id, p);
   const creado: PasoOnboarding = {
-    id: 'estudio-creado', label: 'Crea tu estudio', descripcion: 'Hecho: ya tienes tu panel y la app de tus clientes.',
+    id: 'estudio-creado', label: 'Creá tu estudio', descripcion: 'Hecho: ya tenés tu panel y la app de tus clientes.',
     minutos: 1, done: true, href: '/dashboard',
   };
   const pasos = [
@@ -426,7 +426,7 @@ function calcularRecomendaciones(d: DatosOnboarding): RecomendacionOnboarding[] 
     // El aviso concreto sustituye al genérico de Stripe: dicen lo mismo, y el
     // concreto además explica qué se rompe.
     ventaOnline ? { id: 'venta-online', texto: ventaOnline, href: '/configuracion?tab=conexiones#integracion-stripe' } : null,
-    !CON_MERCADOPAGO && !d.stripeAccountId && !ventaOnline ? { id: 'stripe', texto: 'Vemos que todavía no has conectado Stripe.', href: '/configuracion?tab=conexiones#integracion-stripe' } : null,
+    !CON_MERCADOPAGO && !d.stripeAccountId && !ventaOnline ? { id: 'stripe', texto: 'Vemos que todavía no conectaste Stripe.', href: '/configuracion?tab=conexiones#integracion-stripe' } : null,
     !d.slug ? { id: 'slug', texto: 'Las reservas online aún están desactivadas: falta la dirección pública de tu estudio.', href: '/configuracion?tab=estudio' } : null,
     // ⚠️ Decía «Todavía no has creado ningún bono» también cuando el asistente
     // ya había dejado el bono y la cuota creados en borrador (sin precio e
@@ -436,8 +436,8 @@ function calcularRecomendaciones(d: DatosOnboarding): RecomendacionOnboarding[] 
       ? {
           id: 'bonos',
           texto: borradores > 0
-            ? `Tienes ${borradores} ${borradores === 1 ? 'tarifa' : 'tarifas'} en borrador: ${borradores === 1 ? 'ponle precio y actívala' : 'ponles precio y actívalas'} para poder vender.`
-            : 'Todavía no has creado ningún bono ni membresía.',
+            ? `Tenés ${borradores} ${borradores === 1 ? 'tarifa' : 'tarifas'} en borrador: ${borradores === 1 ? 'ponele precio y activala' : 'poneles precio y activalas'} para poder vender.`
+            : 'Todavía no creaste ningún bono ni membresía.',
           href: '/productos',
         }
       : null,
@@ -470,16 +470,16 @@ export interface DatosOnboardingLegacy {
 
 export function calcularPasosOnboarding(d: DatosOnboardingLegacy): PasoOnboarding[] {
   const base: PasoOnboarding[] = [
-    { id: 'estudio', label: 'Configura tu estudio', descripcion: '', minutos: 3, done: !!d.nif, href: '/configuracion?tab=cobros#datos-fiscales' },
-    { id: 'instructor', label: 'Añade tu primera instructora', descripcion: '', minutos: 2, done: d.numInstructores > 0, href: '/equipo' },
-    { id: 'clase', label: 'Crea tu primer tipo de clase', descripcion: '', minutos: 2, done: d.numTiposClase > 0, href: '/configuracion?tab=clases&abrir=tipos-de-clase' },
-    { id: 'horario', label: 'Configura tus horarios', descripcion: '', minutos: 5, done: d.numSesiones > 0, href: '/calendario' },
-    { id: 'clientes', label: 'Añade tus primeras clientes', descripcion: '', minutos: 3, done: d.numSocios > 0, href: '/clientas?nuevo=1' },
-    { id: 'pago', label: 'Activa los métodos de pago', descripcion: '', minutos: 5, done: !!d.stripeAccountId, href: '/configuracion?tab=conexiones#integracion-stripe' },
+    { id: 'estudio', label: 'Configurá tu estudio', descripcion: '', minutos: 3, done: !!d.nif, href: '/configuracion?tab=cobros#datos-fiscales' },
+    { id: 'instructor', label: 'Agregá tu primera instructora', descripcion: '', minutos: 2, done: d.numInstructores > 0, href: '/equipo' },
+    { id: 'clase', label: 'Creá tu primer tipo de clase', descripcion: '', minutos: 2, done: d.numTiposClase > 0, href: '/configuracion?tab=clases&abrir=tipos-de-clase' },
+    { id: 'horario', label: 'Configurá tus horarios', descripcion: '', minutos: 5, done: d.numSesiones > 0, href: '/calendario' },
+    { id: 'clientes', label: 'Agregá tus primeras clientes', descripcion: '', minutos: 3, done: d.numSocios > 0, href: '/clientas?nuevo=1' },
+    { id: 'pago', label: 'Activá los métodos de pago', descripcion: '', minutos: 5, done: !!d.stripeAccountId, href: '/configuracion?tab=conexiones#integracion-stripe' },
   ];
   const listo = base.every(p => p.done);
   const reservas: PasoOnboarding = {
-    id: 'reservas', label: 'Abre las reservas', descripcion: '', minutos: 1,
+    id: 'reservas', label: 'Abrí las reservas', descripcion: '', minutos: 1,
     done: listo, href: d.slug ? rutaApp(d.slug) : '/configuracion?tab=estudio', externo: listo,
   };
   return [...base, reservas];

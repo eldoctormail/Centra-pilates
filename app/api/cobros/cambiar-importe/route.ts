@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   const { data, error: errLeer } = await admin.from('recibos').select(CAMPOS).eq('id', reciboId).eq('studio_id', sesion.studioId).maybeSingle();
   if (errLeer) {
     Sentry.captureMessage('[cobros] cambiar importe: no se pudo leer el recibo', { level: 'error', tags: { area: 'cobros', tipo: 'cambiar-importe' }, extra: { reciboId, error: errLeer.message } });
-    return NextResponse.json({ error: 'No se ha podido leer el recibo. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido leer el recibo. Intentalo otra vez.' }, { status: 500 });
   }
   if (!data) return NextResponse.json({ error: 'Recibo no encontrado' }, { status: 404 });
   const fila = data as unknown as FilaParaCambiarImporte & { concepto: string | null; socio_id: string | null };
@@ -55,10 +55,10 @@ export async function POST(req: NextRequest) {
   const { data: escrito, error: errEscribir } = await q.select('id');
   if (errEscribir) {
     Sentry.captureMessage('[cobros] cambiar importe: no se pudo escribir', { level: 'error', tags: { area: 'cobros', tipo: 'cambiar-importe' }, extra: { reciboId, error: errEscribir.message } });
-    return NextResponse.json({ error: 'No se ha podido guardar el importe. Inténtalo otra vez.' }, { status: 500 });
+    return NextResponse.json({ error: 'No se ha podido guardar el importe. Intentalo otra vez.' }, { status: 500 });
   }
   if (!escrito || escrito.length === 0) {
-    return NextResponse.json({ error: 'Este recibo acaba de cambiar (se ha cobrado o tiene un pago abierto). Recarga y vuelve a mirarlo.' }, { status: 409 });
+    return NextResponse.json({ error: 'Este recibo acaba de cambiar (se ha cobrado o tiene un pago abierto). Recargá y volvé a mirarlo.' }, { status: 409 });
   }
 
   await registrarAuditoriaServidor(admin, {

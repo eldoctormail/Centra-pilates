@@ -66,7 +66,7 @@ const BASE: DatosFila = {
   notaFijada: null, primeraVez: false, adaptacion: null,
 };
 
-test('la confirmación solo si se le pidió, y solo mientras está apuntada sin pasar lista', () => {
+test('la confirmación solo si se le pidió, y solo mientras está anotada sin pasar lista', () => {
   const t = { ...DE_SERIE, confirmacion: true };
   assert.deepEqual(piezasDeTarjeta(t, BASE, PROPIETARIA), []);
   assert.deepEqual(piezasDeTarjeta(t, { ...BASE, confirmacionPedidaEn: 'x' }, PROPIETARIA), [{ clave: 'confirmacion', texto: 'Sin contestar', aviso: true }]);
@@ -92,7 +92,7 @@ test('«primera vez» no sale en una fila «No vino» ni en la lista de espera',
 
 test('la nota fijada va en una línea, y una vacía no se pinta', () => {
   const t = { ...DE_SERIE, notaFijada: true };
-  assert.deepEqual(piezasDeTarjeta(t, { ...BASE, notaFijada: '  Trae\n su esterilla ' }, PROPIETARIA), [{ clave: 'nota', texto: 'Nota: Trae su esterilla', aviso: false }]);
+  assert.deepEqual(piezasDeTarjeta(t, { ...BASE, notaFijada: '  Traé\n su esterilla ' }, PROPIETARIA), [{ clave: 'nota', texto: 'Nota: Traé su esterilla', aviso: false }]);
   assert.deepEqual(piezasDeTarjeta(t, { ...BASE, notaFijada: '   ' }, PROPIETARIA), []);
 });
 

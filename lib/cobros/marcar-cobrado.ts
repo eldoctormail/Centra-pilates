@@ -138,7 +138,7 @@ export const MENSAJE_YA_ESTABA = 'Ya estaba cobrado.';
 
 /** En un cobro de varios, el recibo que ya tiene un cobro en marcha no se cobra. */
 export const MENSAJE_COBRO_EN_MARCHA_LOTE =
-  'Tiene un cobro en marcha (pago online, datáfono, reintento automático o un cargo a su tarjeta guardada): no se ha cobrado. Si de verdad te ha pagado, cóbralo uno a uno.';
+  'Tiene un cobro en marcha (pago online, datáfono, reintento automático o un cargo a su tarjeta guardada): no se ha cobrado. Si de verdad te ha pagado, cobralo uno a uno.';
 
 /**
  * Se está cobrando AHORA con su tarjeta o domiciliación guardada (la marca de
@@ -146,7 +146,7 @@ export const MENSAJE_COBRO_EN_MARCHA_LOTE =
  * Stripe y lo suelta o lo cierra: la espera máxima es de una hora y media.
  */
 export const MENSAJE_COBRO_CON_METODO_GUARDADO =
-  'Se está cobrando ahora mismo con su tarjeta o domiciliación guardada: no se ha cobrado aquí. Si no termina, se comprueba solo con Stripe en menos de hora y media; vuelve a mirarlo entonces.';
+  'Se está cobrando ahora mismo con su tarjeta o domiciliación guardada: no se ha cobrado acá. Si no termina, se comprueba solo con Stripe en menos de hora y media; volvé a mirarlo entonces.';
 
 /** Un recibo que no se cobra por una regla del propio lote, con el motivo. */
 export function resultadoNoCobrable(reciboId: string, error: string): ResultadoReciboMarcado {
@@ -155,13 +155,13 @@ export function resultadoNoCobrable(reciboId: string, error: string): ResultadoR
 
 /** Cobrado, pero el plan no se entregó. Antes lo avisaba el navegador; ahora lo dice el servidor. */
 export const MENSAJE_COBRADO_SIN_RENOVAR =
-  'Cobro registrado, pero no se ha podido renovar el plan del cliente. Renuévalo a mano desde su ficha.';
+  'Cobro registrado, pero no se ha podido renovar el plan del cliente. Renovalo a mano desde su ficha.';
 
 function mensajeNoCobrable(estado: string | null | undefined): string {
   // El único que no es «ya no hay nada que cobrar»: hay dinero en camino y
   // marcarlo a mano encima es la puerta al doble cobro.
   if (estado === 'EN_CURSO') {
-    return 'Este recibo tiene un cobro en curso (banco o tarjeta). Espera a que se resuelva antes de marcarlo a mano.';
+    return 'Este recibo tiene un cobro en curso (banco o tarjeta). Esperá a que se resuelva antes de marcarlo a mano.';
   }
   return `Este recibo ya no se puede cobrar${estado ? ` (estado: ${estado})` : ''}.`;
 }
@@ -191,7 +191,7 @@ export function resultadoDeConfirmacion(reciboId: string, r: ResultadoConfirmarC
       // El compare-and-set falló o no se pudo releer. NO se afirma que no se escribió
       // nada: un corte de red o un timeout puede llegar después de que la base de datos
       // guardara. Quien cobra comprueba el recibo antes de volver a intentarlo.
-      return { reciboId, resultado: 'error', selladoOk: true, error: 'No se ha podido confirmar el cobro. Comprueba el recibo antes de volver a cobrarlo.' };
+      return { reciboId, resultado: 'error', selladoOk: true, error: 'No se ha podido confirmar el cobro. Comprobá el recibo antes de volver a cobrarlo.' };
   }
 }
 
@@ -245,7 +245,7 @@ export function resultadoPenalizacionAnulada(reciboId: string): ResultadoReciboM
 export function resultadoDeExcepcion(reciboId: string): ResultadoReciboMarcado {
   return {
     reciboId, resultado: 'error', selladoOk: true,
-    error: 'Ha fallado algo al guardar este cobro. Comprueba el recibo antes de volver a cobrarlo.',
+    error: 'Ha fallado algo al guardar este cobro. Comprobá el recibo antes de volver a cobrarlo.',
   };
 }
 
@@ -330,13 +330,13 @@ export function desenlaceTrasReleer(ids: string[], estados: ReadonlyMap<string, 
     if (!estados) {
       return {
         reciboId, resultado: 'sin_confirmar', selladoOk: true,
-        error: 'No hemos podido confirmar si el cobro se ha guardado. Recarga la página antes de volver a cobrarlo.',
+        error: 'No hemos podido confirmar si el cobro se ha guardado. Recargá la página antes de volver a cobrarlo.',
       };
     }
     if (estados.get(reciboId) === 'COBRADO') return { reciboId, resultado: 'cobrado_al_releer', selladoOk: true };
     return {
       reciboId, resultado: 'sin_confirmar', selladoOk: true,
-      error: 'No hemos podido confirmar el cobro y ahora figura sin cobrar. Espera unos segundos y compruébalo antes de volver a cobrarlo.',
+      error: 'No hemos podido confirmar el cobro y ahora figura sin cobrar. Esperá unos segundos y comprobalo antes de volver a cobrarlo.',
     };
   });
 }
@@ -420,7 +420,7 @@ export function resumenDeLote(desenlaces: DesenlaceCobroManual[]): ResumenCobroE
   if (c.noCobrados === 0 && c.sinConfirmar === 0) return { ok: true, ...c };
   const partes = [`${c.cobrados} de ${desenlaces.length} cobrados.`];
   if (c.noCobrados) partes.push(`${c.noCobrados} sin cobrar: ${primerNo ?? 'no se ha podido guardar.'}`);
-  if (c.sinConfirmar) partes.push(`${c.sinConfirmar} sin confirmar: ${primerDuda ?? 'compruébalo antes de volver a cobrar.'}`);
+  if (c.sinConfirmar) partes.push(`${c.sinConfirmar} sin confirmar: ${primerDuda ?? 'comprobalo antes de volver a cobrar.'}`);
   return { ok: false, error: partes.join(' '), ...c };
 }
 
@@ -433,7 +433,7 @@ export function textoLoteCobrado(r: ConteoLote, saltados: readonly { importe: nu
   const partes = [`${r.cobrados} ${r.cobrados === 1 ? 'recibo cobrado' : 'recibos cobrados'}`];
   if (r.yaEstaban) partes.push(`${r.yaEstaban} ya ${r.yaEstaban === 1 ? 'estaba cobrado' : 'estaban cobrados'}`);
   if (r.sinFactura) partes.push(`${r.sinFactura} con la factura pendiente de sellar`);
-  if (r.sinRenovar) partes.push(`${r.sinRenovar} sin poder renovar el plan: renuévalo a mano desde la ficha`);
+  if (r.sinRenovar) partes.push(`${r.sinRenovar} sin poder renovar el plan: renovalo a mano desde la ficha`);
   const base = partes.join(' · ');
   return saltados.length > 0 ? `${base}. ${fraseSaltados(saltados)}.` : base;
 }

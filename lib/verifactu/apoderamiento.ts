@@ -150,13 +150,13 @@ export function erroresAutorizacion(
   if (!a.otorgante.nombre.trim()) e.push('Falta el nombre de quien otorgó el poder.');
   if (a.otorgante.nif.trim().length !== 9) e.push('El NIF de quien otorgó el poder debe tener 9 caracteres.');
   if (estudio.tipoEmisor === 'persona_fisica' && a.otorgante.cargo !== 'titular') {
-    e.push('Si facturas como persona física, el poder lo otorgas tú como titular.');
+    e.push('Si facturás como persona física, el poder lo otorgas vos como titular.');
   }
   if (estudio.tipoEmisor === 'sociedad' && a.otorgante.cargo === 'titular') {
     e.push('En una sociedad, el poder lo otorga su representante legal (o alguien con poder suficiente).');
   }
   if (!a.aceptaMandato) e.push('Falta aceptar el mandato.');
-  if (a.mandatoVersion !== MANDATO_VERSION) e.push('El texto del mandato ha cambiado: vuelve a leerlo.');
+  if (a.mandatoVersion !== MANDATO_VERSION) e.push('El texto del mandato ha cambiado: volvé a leerlo.');
   return e;
 }
 

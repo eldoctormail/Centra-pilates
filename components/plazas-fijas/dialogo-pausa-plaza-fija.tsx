@@ -94,8 +94,8 @@ export function DialogoPausaPlazaFija({ plaza, nombre, onClose, onHecho }: {
           {actual && (
             <p className="text-[11px] text-muted-foreground">
               {conSitioLibre
-                ? 'Si la quitas, vuelve ya si su sitio sigue libre y se le reservan las clases que vuelven, también la de hoy o mañana si hay sitio: avísala para que no se le pase.'
-                : 'Si la quitas o la acortas, se le reservan al momento las clases que vuelven, también la de hoy o mañana si hay sitio: avísala para que no se le pase.'}
+                ? 'Si la quitás, vuelve ya si su sitio sigue libre y se le reservan las clases que vuelven, también la de hoy o mañana si hay sitio: avisala para que no se le pase.'
+                : 'Si la quitás o la acortas, se le reservan al momento las clases que vuelven, también la de hoy o mañana si hay sitio: avisala para que no se le pase.'}
             </p>
           )}
           {aviso && <p role="alert" className="text-xs font-medium text-destructive">{aviso}</p>}

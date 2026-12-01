@@ -19,7 +19,7 @@ import { remitentePorMarca } from '@/lib/emails/remitente';
 // aparte). El correo es el registro, y por eso un correo que no sale es un ERROR para la visitante: decirle «recibido» sería mentirle.
 // Nunca se registra el cuerpo ni la dirección en los logs (datos de un tercero).
 
-const SIN_SERVICIO = 'No hemos podido enviar tu mensaje ahora mismo. Escríbenos a hola@tentare.app o vuelve a intentarlo en un rato.';
+const SIN_SERVICIO = 'No hemos podido enviar tu mensaje ahora mismo. Escribinos a hola@tentare.app o volvé a intentarlo en un rato.';
 /** Solicitudes al día entre todas: muy por encima de lo real, muy por debajo de un abuso. */
 const TOPE_GLOBAL_DIARIO = 100;
 
@@ -54,14 +54,14 @@ export async function POST(req: NextRequest) {
   const captcha = await verificarCaptcha(typeof body.captcha === 'string' ? body.captcha : undefined, { ip: clientIp(req) });
   if (captcha !== 'ok') {
     return NextResponse.json(
-      { error: 'No hemos podido comprobar que no eres un robot. Vuelve a intentarlo; si sigue fallando, recarga la página.' },
+      { error: 'No hemos podido comprobar que no sos un robot. Volvé a intentarlo; si sigue fallando, recargá la página.' },
       { status: 400 },
     );
   }
 
   const porBuzon = await rateLimit(`solicitar-demo-buzon:${buzonCanonico(v.solicitud.email)}`, { max: 3, windowSeconds: 86_400 });
   if (!porBuzon.allowed) {
-    return NextResponse.json({ error: 'Ya nos has escrito varias veces hoy. Te responderemos en cuanto podamos.' }, { status: 429 });
+    return NextResponse.json({ error: 'Ya nos escribiste varias veces hoy. Te responderemos en cuanto podamos.' }, { status: 429 });
   }
   const global = await rateLimit('solicitar-demo-global', { max: TOPE_GLOBAL_DIARIO, windowSeconds: 86_400 });
   if (!global.allowed) {

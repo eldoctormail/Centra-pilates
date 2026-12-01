@@ -117,7 +117,7 @@ export default function BajasEnSeco() {
         <h1 className="text-[20px] font-extrabold tracking-tight text-foreground">Bajas (en seco)</h1>
         <p className="mt-1 max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">
           En qué situación está cada estudio según la máquina de bajas. Solo lectura: nada de esto cambia el estado de un
-          estudio, para un cobro ni manda un correo. Quien paga está siempre en «Paga»; pasarse del gratis limita el panel de la
+          estudio, para un cobro ni manda un correo. Quien paga está siempre en «Pagá»; pasarse del gratis limita el panel de la
           propietaria, nunca a sus alumnas.
         </p>
         {datos && (

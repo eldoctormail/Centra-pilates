@@ -41,20 +41,20 @@ export type Resultado = { ok: true; estado: EstadoClases; aviso?: string } | { o
 export async function empezarClase(slug: string, sesionId: string): Promise<Resultado> {
   try {
     const r = await llamar(slug, { accion: 'empezar', sesionId });
-    if (!r.ok) return { ok: false, error: r.d.error ?? 'No hemos podido empezarla. Inténtalo de nuevo.' };
+    if (!r.ok) return { ok: false, error: r.d.error ?? 'No hemos podido empezarla. Intentalo de nuevo.' };
     return { ok: true, estado: normalizar(r.d.estado), aviso: r.d.jornadaAbierta ? 'También te hemos fichado la entrada.' : undefined };
   } catch {
-    return { ok: false, error: 'Sin conexión: inténtalo cuando vuelvas a tener cobertura.' };
+    return { ok: false, error: 'Sin conexión: intentalo cuando vuelvas a tener cobertura.' };
   }
 }
 
 export async function terminarAntes(slug: string, sesionId: string, fin: string): Promise<Resultado> {
   try {
     const r = await llamar(slug, { accion: 'terminar', sesionId, fin });
-    if (!r.ok) return { ok: false, error: r.d.error ?? 'No hemos podido guardarlo. Inténtalo de nuevo.' };
+    if (!r.ok) return { ok: false, error: r.d.error ?? 'No hemos podido guardarlo. Intentalo de nuevo.' };
     return { ok: true, estado: normalizar(r.d.estado) };
   } catch {
-    return { ok: false, error: 'Sin conexión: inténtalo cuando vuelvas a tener cobertura.' };
+    return { ok: false, error: 'Sin conexión: intentalo cuando vuelvas a tener cobertura.' };
   }
 }
 
@@ -63,13 +63,13 @@ export async function confirmarClases(
 ): Promise<Resultado> {
   try {
     const r = await llamar(slug, { accion: 'confirmar', items });
-    if (!r.ok) return { ok: false, error: r.d.error ?? 'No hemos podido guardarlo. Inténtalo de nuevo.' };
+    if (!r.ok) return { ok: false, error: r.d.error ?? 'No hemos podido guardarlo. Intentalo de nuevo.' };
     const fallos = r.d.errores ?? [];
     // Las que sí se guardaron, guardadas quedan: se devuelve el estado nuevo también con fallos.
     return fallos.length > 0
       ? { ok: false, error: fallos[0].error, estado: normalizar(r.d.estado) }
       : { ok: true, estado: normalizar(r.d.estado) };
   } catch {
-    return { ok: false, error: 'Sin conexión: inténtalo cuando vuelvas a tener cobertura.' };
+    return { ok: false, error: 'Sin conexión: intentalo cuando vuelvas a tener cobertura.' };
   }
 }

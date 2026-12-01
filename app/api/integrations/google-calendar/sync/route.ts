@@ -70,10 +70,10 @@ export async function POST(req: NextRequest) {
     // El cajón tiene «Desconectar» justo debajo de este botón.
     if (e instanceof PermisoGoogleRetirado) {
       return NextResponse.json({
-        error: 'Google ya no deja a Centra entrar en tu calendario. Desconéctalo aquí abajo y vuelve a conectarlo.',
+        error: 'Google ya no deja a Centra entrar en tu calendario. Desconectalo acá abajo y volvé a conectarlo.',
       }, { status: 409 });
     }
-    return errorInterno('google-calendar:sync', e, 'No hemos podido hablar con Google. Vuelve a intentarlo en un rato.', 502);
+    return errorInterno('google-calendar:sync', e, 'No hemos podido hablar con Google. Volvé a intentarlo en un rato.', 502);
   }
   if (!accessToken) {
     return NextResponse.json({ error: 'Este estudio no tiene Google Calendar conectado' }, { status: 400 });
@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
     .lte('inicio', hasta);
 
   if (error) return errorInterno('google-calendar:sync', error,
-    'No se ha podido sincronizar con Google Calendar. Vuelve a conectar la cuenta desde Configuración → Integraciones.');
+    'No se ha podido sincronizar con Google Calendar. Volvé a conectar la cuenta desde Configuración → Integraciones.');
 
   const filas = (sesiones ?? []) as unknown as SesionConRelaciones[];
   let creadas = 0, actualizadas = 0, borradas = 0, fallidas = 0;

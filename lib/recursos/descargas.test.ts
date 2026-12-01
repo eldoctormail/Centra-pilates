@@ -208,6 +208,6 @@ test('las páginas de los enlaces no se indexan y solo llevan botón si hay acci
   assert.ok(sin.includes('noindex'));
   assert.ok(!sin.includes('<form'));
   const con = paginaDescargas({ titulo: '¿Te damos de baja?', texto: 'Seguro.', accion: { url: '/api/public/descargas/abc', etiqueta: 'Sí' } });
-  assert.ok(con.includes('<form method="post" action="/api/public/descargas/abc"'), 'actuar exige pulsar el botón: un escáner de correo solo hace GET');
+  assert.ok(con.includes('<form method="post" action="/api/public/descargas/abc"'), 'actuar exige tocar el botón: un escáner de correo solo hace GET');
   assert.ok(paginaDescargas({ titulo: '<b>', texto: '"x"' }).includes('&lt;b&gt;'), 'se escapa lo que se pinta');
 });
