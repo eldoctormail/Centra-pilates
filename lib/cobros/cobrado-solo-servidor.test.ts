@@ -98,7 +98,7 @@ test('el alta de socia con cobro crea recibos pendientes y los cobra por el serv
   assert.match(alta, /\.\.\.\(avisos\.length > 0 \? \{ avisos \} : \{\}\)/);
 });
 
-test('«Nueva factura» y el cobro de una cita crean el recibo pendiente, lo cobra el servidor y distinguen los cuatro desenlaces', () => {
+test('«Nueva factura» y el cobro de un turno crean el recibo pendiente, lo cobra el servidor y distinguen los cuatro desenlaces', () => {
   const ctx = sinComentarios(leer('lib/studio-context.tsx'));
   const directa = cuerpoDe(ctx, 'async function crearFacturaDirecta(');
   assert.match(directa, /estado: 'PENDIENTE'/);
@@ -112,7 +112,7 @@ test('«Nueva factura» y el cobro de una cita crean el recibo pendiente, lo cob
   // Los que lo llaman tratan `cobroSinConfirmar` como «el recibo ya existe».
   for (const [ruta, que] of [
     ['components/cobros/dialogo-nuevo-cobro.tsx', 'Nuevo cobro'],
-    ['app/(dashboard)/citas/page.tsx', 'cobro de una cita'],
+    ['app/(dashboard)/citas/page.tsx', 'cobro de un turno'],
   ] as const) {
     const f = sinComentarios(leer(ruta));
     assert.match(f, /'cobroSinConfirmar' in res/, `${que}: no distingue «el recibo existe pero no consta cobrado»`);

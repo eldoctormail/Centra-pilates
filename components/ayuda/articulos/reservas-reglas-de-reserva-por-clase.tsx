@@ -38,7 +38,7 @@ export default function Contenido() {
         Los valores del estudio están en Configuración &gt; Cómo reservan mis clientes, una fila por regla:
         &ldquo;Reservar&rdquo; (plan o bono y antelación) y &ldquo;Lista de espera&rdquo;; la aprobación a mano también
         está en &ldquo;Reservar&rdquo;. Si algún tipo de clase la cambia, su fila lo dice (&ldquo;2 tipos lo cambian&rdquo;). Los de un tipo de clase concreto, al editar ese tipo en Configuración &gt; Mis
-        clases y citas. Mientras un tipo de clase muestra &ldquo;Ajuste del estudio&rdquo;, usa el del estudio; tocá
+        clases y turnos. Mientras un tipo de clase muestra &ldquo;Ajuste del estudio&rdquo;, usa el del estudio; tocá
         &ldquo;Personalizar&rdquo; para darle el suyo.
       </p>
 

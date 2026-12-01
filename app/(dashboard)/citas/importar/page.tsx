@@ -106,7 +106,7 @@ export default function ImportarCitasPage() {
           <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-[22px] font-bold text-foreground">Importar citas</h1>
+          <h1 className="text-[22px] font-bold text-foreground">Importar turnos</h1>
           <p className="text-[13px] text-muted-foreground mt-0.5">
             Traé las sesiones individuales de tu programa anterior.
           </p>
@@ -134,7 +134,7 @@ export default function ImportarCitasPage() {
           <div className="flex items-start gap-2.5 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-4">
             <Info size={15} className="mt-0.5 shrink-0 text-[#92400E]" />
             <p className="text-[12.5px] text-[#92400E]">
-              <span className="font-semibold">Importá antes los clientes.</span> Cada cita se empareja por email;
+              <span className="font-semibold">Importá antes los clientes.</span> Cada turno se empareja por email;
               las filas cuya socia no exista se omiten y te las listamos.
             </p>
           </div>
@@ -256,7 +256,7 @@ export default function ImportarCitasPage() {
             </button>
             <button onClick={importar} disabled={!puedeImportar}
               className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-[13px] font-medium text-brand-foreground hover:brightness-95 disabled:opacity-40">
-              {importando ? 'Importando…' : 'Importar citas'}<ArrowRight size={14} />
+              {importando ? 'Importando…' : 'Importar turnos'}<ArrowRight size={14} />
             </button>
           </div>
         </div>
@@ -274,8 +274,8 @@ export default function ImportarCitasPage() {
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#D1FAE5]">
                 <PartyPopper size={26} className="text-[#2F6B4F]" />
               </div>
-              <p className="text-[18px] font-bold text-foreground">Citas importadas</p>
-              <p className="text-[13px] text-muted-foreground">{resultado.importadas} citas creadas</p>
+              <p className="text-[18px] font-bold text-foreground">Turnos importados</p>
+              <p className="text-[13px] text-muted-foreground">{resultado.importadas} turnos creados</p>
             </div>
           )}
 
@@ -288,7 +288,7 @@ export default function ImportarCitasPage() {
                 {resultado.sinServicioCatalogo > 0 && (
                   <p>
                     {resultado.sinServicioCatalogo} con un servicio que no está en tu catálogo: se importaron
-                    deduciendo el tipo del texto. Agregalos en Configuración → Mis clases y citas → Servicios de cita si querés
+                    deduciendo el tipo del texto. Agregalos en Configuración → Mis clases y turnos → Servicios de turno si querés
                     que se puedan reservar online.
                   </p>
                 )}
@@ -303,7 +303,7 @@ export default function ImportarCitasPage() {
             </button>
             <button onClick={() => router.push('/citas')}
               className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-[13px] font-medium text-brand-foreground hover:brightness-95">
-              <Clock size={14} />Ver las citas
+              <Clock size={14} />Ver los turnos
             </button>
           </div>
         </div>

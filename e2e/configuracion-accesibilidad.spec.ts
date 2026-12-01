@@ -94,13 +94,13 @@ test.describe('En pantalla ancha', () => {
     await panel(page);
     await ir(page, 'configuracion');
     const enlace = page.getByRole('navigation', { name: 'Secciones de Configuración' })
-      .getByRole('link', { name: 'Mis clases y citas', exact: true });
+      .getByRole('link', { name: 'Mis clases y turnos', exact: true });
     await expect(enlace).toBeVisible({ timeout: 30_000 });
 
     await enlace.focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/configuracion\?tab=clases$/);
-    await expect(titulo(page, 'Mis clases y citas')).toBeVisible();
+    await expect(titulo(page, 'Mis clases y turnos')).toBeVisible();
     await expect(enlace).toHaveAttribute('aria-current', 'page');
     await expect(enlace).toBeFocused();
   });

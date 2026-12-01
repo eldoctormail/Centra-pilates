@@ -124,7 +124,7 @@ test('cobertura: un tipo repetido no se nombra dos veces', () => {
   assert.equal(coberturaProducto(bono(['t1', 't1']), NOMBRES), 'Solo para Reformer');
 });
 
-test('cobertura: un servicio de cita nunca está acotado a tipos de clase', () => {
+test('cobertura: un servicio de turno nunca está acotado a tipos de clase', () => {
   // No se reserva contra el horario, así que `plan_tipos_clase` no le aplica.
   const s = catalogoTienda([], [{ id: 's1', nombre: 'Privada', precio: 45, activo: true, autoReservable: true }])[0];
   assert.deepEqual(s.tiposClaseIds, []);

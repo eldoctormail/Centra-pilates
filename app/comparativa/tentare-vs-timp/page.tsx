@@ -66,11 +66,11 @@ const FAQ = [
 // responde a «¿merece la pena?» y a «cuánto cuesta», con los mismos datos
 // verificados de la tabla. Nada aquí sale de lo que «se dice» del competidor.
 const RESUMEN: ResumenCompetidor = {
-  queEs: 'Software de reservas y citas para muchos tipos de negocio',
+  queEs: 'Software de reservas y turnos para muchos tipos de negocio',
   precio: 'Por centro y por profesionales: de 50 €/mes (1) a 170 €/mes (15)',
   permanencia: 'Mínimo de 3 meses en la mayoría de planes',
   destacado: { etiqueta: 'Instructoras', suyo: 'El precio sube con cada profesional del centro', nuestro: 'El precio no cuenta instructoras' },
-  respuesta: <>TIMP sirve para muchos negocios de citas y clases, y su precio depende de cuántos profesionales trabajan en tu centro, con un mínimo de 3 meses en la mayoría de planes. Un estudio de Pilates con cuatro instructoras ya entra en su plan de 130 €/mes. Si querés un precio que no cuente instructoras y sin compromiso, la alternativa es Centra: gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.</>,
+  respuesta: <>TIMP sirve para muchos negocios de turnos y clases, y su precio depende de cuántos profesionales trabajan en tu centro, con un mínimo de 3 meses en la mayoría de planes. Un estudio de Pilates con cuatro instructoras ya entra en su plan de 130 €/mes. Si querés un precio que no cuente instructoras y sin compromiso, la alternativa es Centra: gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.</>,
 };
 
 const ANALISIS: SeccionAnalisis[] = [
@@ -106,7 +106,7 @@ export default function TentareVsTimpPage() {
       name="TIMP"
       slug="tentare-vs-timp"
       logo={{ src: '/comparativa/logos/timp.webp', alt: 'Logo de TIMP', height: 24, width: 89 }}
-      intro={<>TIMP es un software de gestión para muchos tipos de negocio de citas y clases. Para un <strong style={{ color: 'var(--w-texto)' }}>estudio de pilates en España</strong>, Centra cuesta menos para empezar, no te pide compromiso mínimo y no cobra comisión por captar clientas.</>}
+      intro={<>TIMP es un software de gestión para muchos tipos de negocio de turnos y clases. Para un <strong style={{ color: 'var(--w-texto)' }}>estudio de pilates en España</strong>, Centra cuesta menos para empezar, no te pide compromiso mínimo y no cobra comisión por captar clientas.</>}
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}

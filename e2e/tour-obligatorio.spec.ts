@@ -391,7 +391,7 @@ test.describe('La visita guiada por capítulos', () => {
       await expect(page.getByTestId('visita-anillo')).toHaveCount(0);
 
       // Control positivo: de vuelta en la sección, la visita vuelve a buscar la fila y la señala.
-      await page.getByRole('button', { name: 'Volver a Mis clases y citas' }).click();
+      await page.getByRole('button', { name: 'Volver a Mis clases y turnos' }).click();
       await expect(page).not.toHaveURL(/abrir=/);
       await expect(page.getByTestId('visita-anillo')).toBeVisible({ timeout: 10_000 });
     });

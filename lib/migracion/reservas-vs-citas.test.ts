@@ -8,7 +8,7 @@ import { clasificarArchivoDeterminista, CTX_VACIO, pareceReservaDeClase } from '
 
 const csv = (cab: string[], filas: string[][]) => [cab.join(','), ...filas.map(f => f.join(','))].join('\n');
 
-test('reservas de clase con instructora y sala: son RESERVAS, no citas', () => {
+test('reservas de clase con instructora y sala: son RESERVAS, no turnos', () => {
   const contenido = csv(
     ['Email cliente', 'Clase', 'Fecha', 'Hora inicio', 'Instructora', 'Sala'],
     [
@@ -22,7 +22,7 @@ test('reservas de clase con instructora y sala: son RESERVAS, no citas', () => {
   if (r.tipo === 'ok') assert.equal(r.analisis.entidad, 'reservas');
 });
 
-test('un archivo de citas con servicio y duración sigue siendo de citas', () => {
+test('un archivo de turnos con servicio y duración sigue siendo de turnos', () => {
   const contenido = csv(
     ['Email', 'Servicio', 'Fecha', 'Hora', 'Duración', 'Terapeuta', 'Precio'],
     [
@@ -35,16 +35,16 @@ test('un archivo de citas con servicio y duración sigue siendo de citas', () =>
   if (r.tipo === 'ok') assert.equal(r.analisis.entidad, 'citas');
 });
 
-test('cabeceras más libres: «Class Type», «Clase reservada»; y «Solicitada» no es una cita', () => {
+test('cabeceras más libres: «Class Type», «Clase reservada»; y «Solicitada» no es un turno', () => {
   assert.equal(pareceReservaDeClase(['Email', 'Class Type', 'Date', 'Time']), true);
   assert.equal(pareceReservaDeClase(['Email', 'Clase reservada', 'Fecha', 'Hora']), true);
   assert.equal(pareceReservaDeClase(['Email', 'Nombre de la actividad', 'Fecha', 'Hora', 'Solicitada']), true);
-  assert.equal(pareceReservaDeClase(['Email', 'Clase', 'Fecha', 'Hora', 'Cita previa']), false);
+  assert.equal(pareceReservaDeClase(['Email', 'Clase', 'Fecha', 'Hora', 'Turno previo']), false);
 });
 
-test('pareceReservaDeClase: habla de clase y no de citas', () => {
+test('pareceReservaDeClase: habla de clase y no de turnos', () => {
   assert.equal(pareceReservaDeClase(['Email', 'Clase', 'Fecha', 'Hora', 'Instructora']), true);
   assert.equal(pareceReservaDeClase(['Email', 'Class', 'Date', 'Time', 'Teacher']), true);
   assert.equal(pareceReservaDeClase(['Email', 'Servicio', 'Fecha', 'Hora', 'Terapeuta']), false);
-  assert.equal(pareceReservaDeClase(['Email', 'Clase', 'Tipo de cita', 'Fecha', 'Hora']), false);
+  assert.equal(pareceReservaDeClase(['Email', 'Clase', 'Tipo de turno', 'Fecha', 'Hora']), false);
 });

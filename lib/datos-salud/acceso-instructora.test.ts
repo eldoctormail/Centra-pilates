@@ -26,7 +26,7 @@ test('instructora con una reserva de la socia en su clase dentro de la ventana: 
   assert.equal(instructoraAtiendeSocia([fila({ estado: 'LISTA_ESPERA' })], 'ins-1', AHORA), true);
 });
 
-test('la clase o la cita de OTRA instructora no cuenta', () => {
+test('la clase o el turno de OTRA instructora no cuenta', () => {
   assert.equal(instructoraAtiendeSocia([fila({ instructorId: 'ins-2' })], 'ins-1', AHORA), false);
 });
 

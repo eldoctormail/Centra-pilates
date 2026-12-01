@@ -198,7 +198,7 @@ export const CAMPOS_TESTIMONIOS = [
     tipo: 'lista', id: 'testimonios', etiqueta: 'Testimonios',
     etiquetaElemento: 'testimonio', resumenCampo: 'autor', porDefecto: [],
     campos: [
-      { tipo: 'textoLargo', id: 'cita', etiqueta: 'Cita', marcador: 'Cita', porDefecto: '', filas: 2 },
+      { tipo: 'textoLargo', id: 'cita', etiqueta: 'Turno', marcador: 'Turno', porDefecto: '', filas: 2 },
       { tipo: 'texto', id: 'autor', etiqueta: 'Autora', marcador: 'Autora', porDefecto: '' },
       { tipo: 'texto', id: 'rol', etiqueta: 'Rol (opcional)', marcador: 'Rol (opcional)', porDefecto: '' },
     ],
@@ -711,7 +711,7 @@ export const CAMPOS_RESERVAR_HORARIO = [
     tipo: 'booleano', id: 'mostrarQuiz', etiqueta: 'Ayuda a elegir clase (quiz)', porDefecto: true,
     ayuda: 'El banner «¿Primera vez? Te ayudamos a encontrar tu clase» y su filtro guiado.',
   },
-  { tipo: 'booleano', id: 'mostrarCitas', etiqueta: 'Pestaña «Citas»', porDefecto: true, grupo: 'Pestañas' },
+  { tipo: 'booleano', id: 'mostrarCitas', etiqueta: 'Pestaña «Turnos»', porDefecto: true, grupo: 'Pestañas' },
   { tipo: 'booleano', id: 'mostrarMisReservas', etiqueta: 'Pestaña «Mis reservas»', porDefecto: true, grupo: 'Pestañas' },
   { tipo: 'booleano', id: 'mostrarEstudio', etiqueta: 'Pestaña «El estudio»', porDefecto: true, grupo: 'Pestañas' },
   { tipo: 'booleano', id: 'mostrarCuenta', etiqueta: 'Pestaña «Mi cuenta»', porDefecto: true, grupo: 'Pestañas' },
@@ -821,7 +821,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
     id: 'testimonios', nombre: 'Testimonios', icono: 'Quote', origen: 'catalogo',
     categoria: 'texto', estilizable: true, campos: CAMPOS_TESTIMONIOS,
     completoSi: { campo: 'testimonios', minimo: 1 },
-    descripcion: 'Citas de socias, con autora y rol opcional.',
+    descripcion: 'Turnos de socias, con autora y rol opcional.',
   },
 
   // Los `sistema`: contenido funcional del producto. Sin `campos` (lo que

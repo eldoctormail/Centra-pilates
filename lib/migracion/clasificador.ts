@@ -80,7 +80,7 @@ export const ENTIDADES: Record<EntidadMigracion, DefEntidad> = {
     validar: (r, m) => validarFilasReserva(r, m as Parameters<typeof validarFilasReserva>[1]) as unknown as FilaValidadaComun[],
   },
   citas: {
-    etiqueta: 'Citas',
+    etiqueta: 'Turnos',
     campos: CAMPOS_CITA,
     mapear: (h) => autoMapearCita(h) as Record<string, number>,
     validar: (r, m) => validarFilasCita(r, m as Parameters<typeof validarFilasCita>[1]) as unknown as FilaValidadaComun[],
@@ -217,8 +217,8 @@ function avisosDeContexto(entidad: EntidadMigracion, validadas: FilaValidadaComu
     contar('sala', ctx.salas, 'Salas', 'esas clases entrarán sin sala');
   }
   if (entidad === 'citas') {
-    contar('servicio', ctx.servicios, 'Servicios', 'esas citas fallarán (el catálogo no se crea solo)');
-    contar('instructor', ctx.instructores, 'Instructoras', 'esas citas entrarán sin instructora');
+    contar('servicio', ctx.servicios, 'Servicios', 'esos turnos fallarán (el catálogo no se crea solo)');
+    contar('instructor', ctx.instructores, 'Instructoras', 'esos turnos entrarán sin instructora');
   }
   return avisos;
 }
@@ -310,7 +310,7 @@ export function pareceReservaDeClase(headers: string[]): boolean {
   // Palabras ENTERAS: «Clase reservada», «Class type», «Nombre de la actividad»…; y «cita»
   // no puede salir de dentro de «Solicitada» o «Capacitación».
   const dicenClase = h.some(x => /\b(clase|clases|class|classes|actividad|activity)\b/.test(x));
-  const dicenCita = h.some(x => /\b(cita|citas|appointment|appointments|terapeuta|fisio\w*)\b/.test(x));
+  const dicenCita = h.some(x => /\b(turno|turnos|appointment|appointments|terapeuta|fisio\w*)\b/.test(x));
   return dicenClase && !dicenCita;
 }
 

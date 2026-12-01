@@ -144,7 +144,7 @@ const articulo: Articulo = {
             {
               titulo: 'Importa en el programa nuevo y revisa antes de confirmar',
               texto:
-                'En Centra subís esos archivos y ves una vista previa antes de tocar nada: qué se va a crear, qué filas quedan en cuarentena por dudosas y qué avisos hay. Se importan clientas con su historial de bonos y asistencia, bonos y membresías, clases y horario, reservas, citas y pagos históricos, y cada lote tiene botón de deshacer. Si lo preferís, la migración la hace el equipo de Centra: [cambiarte de software](/soluciones/cambiar-de-software).',
+                'En Centra subís esos archivos y ves una vista previa antes de tocar nada: qué se va a crear, qué filas quedan en cuarentena por dudosas y qué avisos hay. Se importan clientas con su historial de bonos y asistencia, bonos y membresías, clases y horario, reservas, turnos y pagos históricos, y cada lote tiene botón de deshacer. Si lo preferís, la migración la hace el equipo de Centra: [cambiarte de software](/soluciones/cambiar-de-software).',
             },
             {
               titulo: 'Tarjetas y domiciliaciones',
@@ -171,7 +171,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            'Tu centro mezcla pilates con fisioterapia, nutrición u otras citas y usás los historiales clínicos de TIMP: es para lo que está hecho.',
+            'Tu centro mezcla pilates con fisioterapia, nutrición u otros turnos y usás los historiales clínicos de TIMP: es para lo que está hecho.',
             'Tu estudio está en el País Vasco y facturas con TicketBAI: TIMP lo tiene y Centra no.',
             'Necesitás ya el envío automático de facturas a la AEAT: TIMP lo anuncia con su módulo; en Centra está construido, pero todavía no está activado para ningún estudio.',
             'Recibís alumnas por ClassPass o Wellhub a través de TIMP: en Centra esas integraciones todavía no están disponibles.',

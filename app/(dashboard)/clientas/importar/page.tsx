@@ -235,7 +235,7 @@ export default function ImportarSociasPage() {
         <TentiIcono ancho={22} />
         <span className="flex-1 text-[13px] text-foreground">
           <strong>¿Venís de otro software?</strong> Prueba la migración automática: arrastra tus exports tal cual
-          (clientes, bonos, horario, reservas, citas, pagos y recuperaciones — CSV o Excel) y los reconocemos
+          (clientes, bonos, horario, reservas, turnos, pagos y recuperaciones — CSV o Excel) y los reconocemos
           solos. Con acta y deshacer.
         </span>
         <span className="text-[13px] font-bold text-brand-secondary shrink-0">Ir a Traer mis datos →</span>

@@ -143,7 +143,7 @@ test('un error inesperado no inventa éxito: sin «creada», y la propuesta sigu
   assert.equal(tablas.asistente_acciones[0].estado, 'PROPUESTA');
 });
 
-test('cita: usa la RPC atómica sin precio ni servicio, con el id derivado; un CONFLICTO no crea nada', async () => {
+test('turno: usa la RPC atómica sin precio ni servicio, con el id derivado; un CONFLICTO no crea nada', async () => {
   const payload = { socioId: 'soc-1', instructorId: 'i1', tipo: 'PRIVADA', inicio: '2026-10-08T08:00:00.000Z', fin: '2026-10-08T09:00:00.000Z' };
   const ok = adminFalso(base({ asistente_acciones: [fila({ tipo: 'CREAR_CITA', payload })] }), { rpc: () => ({ data: 'CONFIRMADA' }) });
   const r = await confirmarAccion(ok.admin, YO, ID, deps());
@@ -201,7 +201,7 @@ test('proponer no escribe nada del estudio: solo la propuesta, atada a quien la 
   assert.doesNotMatch(JSON.stringify(bloque) + JSON.stringify(guardada.payload), /Marta/);
 });
 
-test('proponer una cita: la marca se resuelve a un id del estudio; un cliente de otro estudio o una PERSONA_n no', async () => {
+test('proponer un turno: la marca se resuelve a un id del estudio; un cliente de otro estudio o una PERSONA_n no', async () => {
   const d = { ...datos(), socios: [{ id: 'soc-1', studio_id: 'est-1', borrado_en: null }, { id: 'soc-de-otro-estudio', studio_id: 'est-2', borrado_en: null }] };
   const { admin } = adminFalso(d);
   const c = ctx(admin);

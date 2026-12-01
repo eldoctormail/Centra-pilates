@@ -100,7 +100,7 @@ const citaCat = (o: Partial<CatalogoCita> = {}): CatalogoCita => ({
 });
 const cita = { alumna: '[ALUMNA_3]', instructora: '[EQUIPO_1]', fecha: '2026-10-08', hora: '10:00', duracion_min: 0, tipo: 'valoracion' as const };
 
-test('cita: caso feliz sin precio; el modelo solo ve marcas; la persona es un id', () => {
+test('turno: caso feliz sin precio; el modelo solo ve marcas; la persona es un id', () => {
   const r = prepararCita(cita, citaCat(), AHORA, HOY);
   assert.ok(r.ok);
   assert.equal(r.payload.socioId, 'soc-1');
@@ -111,7 +111,7 @@ test('cita: caso feliz sin precio; el modelo solo ve marcas; la persona es un id
   assert.match(r.avisos.join(' '), /sin precio ni cobro/);
 });
 
-test('cita: cliente ambigua o desconocida, instructora ocupada o ausente', () => {
+test('turno: cliente ambigua o desconocida, instructora ocupada o ausente', () => {
   assert.match((prepararCita(cita, citaCat({ socia: 'ambigua' }), AHORA, HOY) as { error: string }).error, /varias/);
   assert.match((prepararCita(cita, citaCat({ socia: null }), AHORA, HOY) as { error: string }).error, /No encuentro/);
   assert.match((prepararCita(cita, citaCat({ instructora: null }), AHORA, HOY) as { error: string }).error, /Falta la instructora/);

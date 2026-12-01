@@ -60,7 +60,7 @@ const triggerLabel: Record<string, string> = {
   INACTIVIDAD_30D: 'Sin actividad 45 días',
   BONO_AGOTADO: 'Bono agotado',
   BONO_QUEDA_1: 'Queda 1 sesión en bono',
-  CITA_RECORDATORIO: 'Recordatorio de cita',
+  CITA_RECORDATORIO: 'Recordatorio de turno',
   SUSCRIPCION_CANCELADA: 'Suscripción cancelada',
   PRIMERA_CLASE: 'Primera clase',
 }

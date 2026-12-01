@@ -24,7 +24,7 @@ test('en modo esencial se ven las acciones del día a día', () => {
   }).map(i => i.href);
   // La regresión que motivó el cambio: Citas y Equipo quedaban fuera por
   // defecto pese a ser trabajo diario.
-  assert.ok(r.includes('/citas'), 'Citas debe verse en modo esencial');
+  assert.ok(r.includes('/citas'), 'Turnos debe verse en modo esencial');
   assert.ok(r.includes('/equipo'), 'Equipo debe verse en modo esencial');
   assert.ok(!r.includes('/comunidad'), 'Comunidad no es del día a día');
 });

@@ -95,7 +95,7 @@ export function incidenciasDeImportacion(r: ResultadoParaIncidencias): Incidenci
   const notas: string[] = [];
   if (r.sinInstructor) notas.push(`${plural(r.sinInstructor, 'fila', 'filas')} con una instructora que no existe o no es un nombre válido (vacío, «-», «N/A», varias personas en la misma celda): ${r.sinInstructor === 1 ? 'entró' : 'entraron'} sin instructora asignada.`);
   if (r.sinSala) notas.push(`${plural(r.sinSala, 'fila', 'filas')} con una sala que no existe en tu estudio: ${r.sinSala === 1 ? 'entró' : 'entraron'} sin sala.`);
-  if (r.sinServicioCatalogo) notas.push(`${plural(r.sinServicioCatalogo, 'cita', 'citas')} con un servicio que no está en tu catálogo: se dedujo su tipo del texto.`);
+  if (r.sinServicioCatalogo) notas.push(`${plural(r.sinServicioCatalogo, 'turno', 'turnos')} con un servicio que no está en tu catálogo: se dedujo su tipo del texto.`);
 
   return { total, grupos: agruparIncidencias(filas), notas, filas };
 }

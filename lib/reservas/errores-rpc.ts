@@ -19,7 +19,7 @@
 /** Traducción por código. Las claves son los `raise exception` de la RPC. */
 export const MENSAJE_RESERVA_RPC: Record<string, string> = {
   YA_RESERVADA: 'Ya está anotada a esta clase.',
-  CONFLICTO_HORARIO: 'Ya tiene otra clase o cita a esa misma hora.',
+  CONFLICTO_HORARIO: 'Ya tiene otra clase o turno a esa misma hora.',
   AFORO_LLENO_SIN_ESPERA: 'La clase está llena y este tipo de clase no admite lista de espera.',
   LIMITE_SEMANAL: 'Ha alcanzado el máximo de clases por semana de su plan.',
   // Cuota combinada: ha gastado lo de ESA actividad, no lo de toda la cuota.

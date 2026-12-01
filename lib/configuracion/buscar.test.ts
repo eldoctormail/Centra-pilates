@@ -81,7 +81,7 @@ test('la gerencia solo encuentra lo suyo, ni una tarjeta más', () => {
   assert.deepEqual(ids('horario', { secciones: gerencia }), ['tarjeta-horario', 'tarjeta-horario-de-citas']);
   assert.ok(ids('salas', { secciones: gerencia }).includes('tarjeta-salas'));
   assert.ok(ids('reformer', { secciones: gerencia }).includes('tarjeta-tipos-de-clase'));
-  for (const consulta of ['iva', 'nif', 'teléfono', 'logo', 'stripe', 'servicios de cita']) {
+  for (const consulta of ['iva', 'nif', 'teléfono', 'logo', 'stripe', 'servicios de turno']) {
     assert.deepEqual(ids(consulta, { secciones: gerencia }), [], consulta);
   }
 });

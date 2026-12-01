@@ -609,10 +609,10 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
 
   test('los widgets que no honran filtros no los ofrecen (nada de UI fake), y el color va sin códigos a la vista', async ({ page }) => {
     await montar(page, { plataforma: 'otra' });
-    await widget(page, /Citas/);
+    await widget(page, /Turnos/);
     await expect(page.getByRole('group', { name: 'Qué clases salen' })).toHaveCount(0);
     await expect(page.getByRole('switch', { name: 'El precio' })).toHaveCount(0);
-    await expect(page.getByText(/Ningún servicio de cita se puede reservar online todavía/)).toBeVisible();
+    await expect(page.getByText(/Ningún servicio de turno se puede reservar online todavía/)).toBeVisible();
     await expect(snippet(page)).toContainText('tab=citas');
     await paso(page, 'Cómo se ve');
     await abrir(page, 'Un diseño distinto');
@@ -700,7 +700,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await expect(page.getByText('Este mes: 200 visitas · 9 reservas · 4,5 %')).toBeVisible({ timeout: 60_000 });
     expect(lecturas).toBeGreaterThan(0);
     // Con otro widget, su propia línea.
-    await widget(page, /Citas/);
+    await widget(page, /Turnos/);
     await expect(page.getByText('Aún no ha llegado nadie desde acá este mes')).toBeVisible();
 
     await page.getByRole('button', { name: 'Ver resultados' }).click();

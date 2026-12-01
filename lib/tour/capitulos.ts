@@ -99,7 +99,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c1.1', ruta: '/dashboard', selector: 'menu-principal', tipo: 'mira',
         titulo: 'Tu menú',
-        texto: 'Todo el panel cuelga de acá. «Operación» es lo de cada día: calendario, citas, clientes. «Equipo», «Negocio» y «Estudio» son lo que tocás de vez en cuando.',
+        texto: 'Todo el panel cuelga de acá. «Operación» es lo de cada día: calendario, turnos, clientes. «Equipo», «Negocio» y «Estudio» son lo que tocás de vez en cuando.',
         accion: 'Mirá el menú de la izquierda. En el celular, la barra de abajo; lo que no cabe está en «Más».',
       },
       {
@@ -185,9 +185,9 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       },
       {
         id: 'c3.5', ruta: '/citas', selector: 'citas-vista', tipo: 'mira',
-        titulo: 'Citas individuales',
-        texto: 'Sesiones de una en una con una instructora: una clase privada, una valoración. Los servicios que ofrecés se definen en Configuración → Mis clases y citas.',
-        accion: 'Mirá cómo se ve la agenda de citas.',
+        titulo: 'Turnos individuales',
+        texto: 'Sesiones de una en una con una instructora: una clase privada, una valoración. Los servicios que ofrecés se definen en Configuración → Mis clases y turnos.',
+        accion: 'Mirá cómo se ve la agenda de turnos.',
       },
     ],
   },

@@ -169,7 +169,7 @@ test.describe('Reordenar módulos', () => {
     // Con el ratón, que es como se usa. `PointerSensor` no arranca hasta los
     // 5 px (para que pulsar el ojo no cuente como arrastre), así que el gesto
     // tiene que ir por pasos: un salto seco de A a B no lo despierta.
-    const asa = page.getByRole('button', { name: 'Reordenar Citas' });
+    const asa = page.getByRole('button', { name: 'Reordenar Turnos' });
     await asa.waitFor({ state: 'visible', timeout: 30_000 });
     // ⚠️ Traer la fila a la vista ANTES de medirla. `boundingBox()` devuelve
     // coordenadas de página, no de pantalla: con la lista abajo del todo salían

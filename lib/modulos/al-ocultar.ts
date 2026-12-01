@@ -78,11 +78,11 @@ export const LO_PROPIO: Record<string, (d: DatosAlOcultar) => Propio> = {
       : null,
   }),
   '/citas': (d) => ({
-    enLaApp: hay(d.serviciosCitaOnline) ? 'No cambia nada: pueden seguir pidiendo citas desde su app.' : NO_CAMBIA,
+    enLaApp: hay(d.serviciosCitaOnline) ? 'No cambia nada: pueden seguir pidiendo turnos desde su app.' : NO_CAMBIA,
     aviso: hay(d.citasProximas)
-      ? `Tenés ${plural(d.citasProximas, 'cita', 'citas')} por delante: ${d.citasProximas === 1 ? 'sigue' : 'siguen'} en pie.${hay(d.serviciosCitaOnline) ? ' Y tus clientes pueden pedir más sin que lo veas en el menú.' : ''}`
+      ? `Tenés ${plural(d.citasProximas, 'turno', 'turnos')} por delante: ${d.citasProximas === 1 ? 'sigue' : 'siguen'} en pie.${hay(d.serviciosCitaOnline) ? ' Y tus clientes pueden pedir más sin que lo veas en el menú.' : ''}`
       : hay(d.serviciosCitaOnline)
-        ? 'Tus clientes pueden seguir pidiendo citas desde su app, y sin Citas en el menú no lo verás a mano.'
+        ? 'Tus clientes pueden seguir pidiendo turnos desde su app, y sin Turnos en el menú no lo verás a mano.'
         : null,
   }),
   '/clientas': () => ({

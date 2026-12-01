@@ -670,6 +670,6 @@ function avisosDeDatos(id: string, d: { pruebas: number; pruebaDePago: boolean; 
   if (id === 'bonos' && d.bonos === 0) a.push({ texto: 'No tenés bonos a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un bono') });
   if (id === 'prueba' && d.pruebas === 0) a.push({ texto: 'No tenés ninguna clase de prueba activa: tu web diría «Ahora no hay clase de prueba». Marcá una tarifa como clase de prueba en Paquetes.', enlace: ir('/productos', 'Ir a Paquetes') });
   if (id === 'prueba' && d.pruebaDePago && !d.stripe) a.push({ texto: 'Tu clase de prueba es de pago y no tenés los cobros con tarjeta conectados.', enlace: ir('/configuracion?tab=conexiones#integracion-stripe', 'Conectarlos') });
-  if (id === 'citas' && d.citas === 0) a.push({ texto: 'Ningún servicio de cita se puede reservar online todavía: el widget saldría vacío.', enlace: ir('/configuracion?tab=clases', 'Revisar servicios') });
+  if (id === 'citas' && d.citas === 0) a.push({ texto: 'Ningún servicio de turno se puede reservar online todavía: el widget saldría vacío.', enlace: ir('/configuracion?tab=clases', 'Revisar servicios') });
   return a;
 }

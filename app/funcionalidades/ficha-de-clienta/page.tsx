@@ -34,7 +34,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo importar mis fichas desde otra plataforma?',
-    a: 'Sí. Hay asistentes de importación por CSV para alumnas, bonos, reservas, clases, citas y plazas fijas, y cada importación deja constancia de lo que entró para que puedas comprobar que no falta nada.',
+    a: 'Sí. Hay asistentes de importación por CSV para alumnas, bonos, reservas, clases, turnos y plazas fijas, y cada importación deja constancia de lo que entró para que puedas comprobar que no falta nada.',
   },
   {
     q: '¿Se puede saber quién lleva tiempo sin venir?',
@@ -117,7 +117,7 @@ export default function FichaPage() {
             { titulo: 'Asistencia real', body: 'A qué vino, a qué faltó y desde cuándo no aparece.' },
             { titulo: 'Mensajería', body: 'La conversación con el estudio, centralizada y no en el celular personal de nadie.' },
             { titulo: 'Libreta de mostrador', body: 'Vista rápida de contacto y notas, pensada para responder con alguien delante.' },
-            { titulo: 'Importación desde otra plataforma', body: 'Alumnas, bonos, reservas, clases, citas y plazas fijas por CSV.' },
+            { titulo: 'Importación desde otra plataforma', body: 'Alumnas, bonos, reservas, clases, turnos y plazas fijas por CSV.' },
           ]}
         />
       </Seccion>

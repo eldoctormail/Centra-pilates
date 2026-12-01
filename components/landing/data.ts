@@ -131,6 +131,6 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: '¿Qué es «Preguntale a Centra»?',
-    a: 'Es el asistente de Centra: le preguntás por tu estudio —quién lleva semanas sin venir, qué clases tienen huecos— y responde con tus datos. También prepara clases, salas, eventos y citas, pero no crea nada hasta que vos lo confirmás; no cobra, no borra, no edita y no escribe a tus alumnas. Lo usan la propietaria y la gerencia, y viene en todos los planes con un límite de consultas al mes.',
+    a: 'Es el asistente de Centra: le preguntás por tu estudio —quién lleva semanas sin venir, qué clases tienen huecos— y responde con tus datos. También prepara clases, salas, eventos y turnos, pero no crea nada hasta que vos lo confirmás; no cobra, no borra, no edita y no escribe a tus alumnas. Lo usan la propietaria y la gerencia, y viene en todos los planes con un límite de consultas al mes.',
   },
 ];

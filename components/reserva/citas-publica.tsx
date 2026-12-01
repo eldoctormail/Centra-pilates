@@ -164,7 +164,7 @@ export function CitasPublica({
         // — que no es lo que ha pasado. La alumna se va convencida de que no
         // hay hueco, y el estudio no se entera de nada. El estado de error ya
         // existía ahí abajo, con su «Reintentar»; solo no se llegaba a él.
-        if (!r.ok) throw new Error(`citas ${r.status}`);
+        if (!r.ok) throw new Error(`turnos ${r.status}`);
         const d = await r.json();
         const brutos: { inicio: string; fin: string }[] = Array.isArray(d.huecos) ? d.huecos : [];
         setHuecos(brutos.map(h => ({ ...h, instructorId })).sort((a, b) => a.inicio.localeCompare(b.inicio)));
@@ -172,7 +172,7 @@ export function CitasPublica({
       }
       const url = `/api/public/citas?studioId=${encodeURIComponent(studioId)}&servicioId=${encodeURIComponent(servicioId)}&instructorId=${encodeURIComponent(instructoras.join(','))}&fecha=${selectedDay}`;
       const r = await fetch(url);
-      if (!r.ok) throw new Error(`citas ${r.status}`);
+      if (!r.ok) throw new Error(`turnos ${r.status}`);
       const d = await r.json();
       const porInstructor: Record<string, { inicio: string; fin: string }[]> =
         d.porInstructor && typeof d.porInstructor === 'object' ? d.porInstructor : {};
@@ -234,7 +234,7 @@ export function CitasPublica({
         <CabeceraCitas />
         <div className="rounded-2xl flex flex-col items-center py-16 px-6 gap-3 text-center" style={{ marginTop: 18, background: 'var(--portal-surface)', border: '1px solid var(--portal-line)' }}>
           <Clock size={28} className="text-[var(--portal-micro)]" />
-          <p className="font-medium" style={{ color: 'var(--portal-ink)' }}>Este estudio aún no ofrece citas reservables online</p>
+          <p className="font-medium" style={{ color: 'var(--portal-ink)' }}>Este estudio aún no ofrece turnos reservables online</p>
           <p className="text-sm max-w-xs" style={{ color: 'var(--portal-muted)' }}>Escribiles para reservar una sesión individual.</p>
         </div>
       </div>
@@ -246,10 +246,10 @@ export function CitasPublica({
       {/* Mis próximas citas */}
       {citasFuturas.length > 0 && paso === 'servicio' && (
         <div className="space-y-2">
-          <h2 className="font-bold text-base px-1" style={{ color: 'var(--portal-ink)' }}>Mis próximas citas</h2>
+          <h2 className="font-bold text-base px-1" style={{ color: 'var(--portal-ink)' }}>Mis próximos turnos</h2>
           {errorCancelar && (
             <p role="alert" className="mx-1 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive" style={{ color: peligro }}>
-              <span className="font-semibold">La cita sigue en pie.</span> {errorCancelar}
+              <span className="font-semibold">El turno sigue en pie.</span> {errorCancelar}
             </p>
           )}
           {citasFuturas.map(c => (
@@ -388,7 +388,7 @@ export function CitasPublica({
       <PublicSheet
         open={confirmando && !!(booking && servicio)}
         onClose={cerrarSheet}
-        label={resultado && 'ok' in resultado ? 'Cita reservada' : 'Confirmar cita'}
+        label={resultado && 'ok' in resultado ? 'Turno reservado' : 'Confirmar turno'}
         // La superficie de la paleta, no `bg-white`: con Carbón su caja interior
         // (`--portal-surface-2`) se oscurecía y dejaba la letra del PANEL,
         // oscura, encima (1,2:1). Mismo arreglo que la hoja legal de la página.
@@ -413,7 +413,7 @@ export function CitasPublica({
                   <CheckCircle2 size={30} style={{ color: exito }} />
                 </div>
                 <div>
-                  <p className="text-[var(--portal-ink)] font-extrabold text-xl">¡Cita reservada!</p>
+                  <p className="text-[var(--portal-ink)] font-extrabold text-xl">¡Turno reservado!</p>
                   <p className="text-[var(--portal-muted)] text-sm mt-1 capitalize">{fmtDiaLargo(booking.inicio)} · {fmtHora(booking.inicio)}</p>
                 </div>
                 {/* El texto sobre la marca es su foreground, no blanco fijo: con
@@ -424,7 +424,7 @@ export function CitasPublica({
               </div>
             ) : (
               <>
-                <h2 className="text-[var(--portal-ink)] font-bold text-lg mb-4">Confirmar cita</h2>
+                <h2 className="text-[var(--portal-ink)] font-bold text-lg mb-4">Confirmar turno</h2>
                 <div className="rounded-2xl p-4 mb-4 bg-[var(--portal-surface-2)] border border-[var(--portal-line)] space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: servicio.color ?? primary }} />
@@ -443,7 +443,7 @@ export function CitasPublica({
                 <button onClick={confirmar} disabled={enviando}
                   className="w-full py-3 rounded-2xl font-bold transition-all disabled:opacity-50"
                   style={{ backgroundColor: primary, color: primaryFg }}>
-                  {enviando ? 'Reservando…' : autenticada ? 'Confirmar cita' : 'Acceder para reservar'}
+                  {enviando ? 'Reservando…' : autenticada ? 'Confirmar turno' : 'Acceder para reservar'}
                 </button>
               </>
             )}
@@ -503,7 +503,7 @@ function botonVacio(lleno: boolean) {
 function CabeceraCitas() {
   return (
     <>
-      <div style={{ fontFamily: serif, fontWeight: pesoTitular('normal'), fontSize: cq(28, 6.5, 34), lineHeight: 1 }}>Citas</div>
+      <div style={{ fontFamily: serif, fontWeight: pesoTitular('normal'), fontSize: cq(28, 6.5, 34), lineHeight: 1 }}>Turnos</div>
       <p style={{ fontSize: 13, color: 'var(--portal-muted)', marginTop: 8, maxWidth: 460 }}>
         Sesiones individuales con el equipo.
       </p>

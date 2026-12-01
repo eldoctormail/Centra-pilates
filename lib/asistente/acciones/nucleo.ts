@@ -312,7 +312,7 @@ export interface CatalogoCita {
   marcaSocia: (id: string) => string;
   marcaInstructora: (id: string) => string;
 }
-const ETIQUETA_CITA: Record<string, string> = { PRIVADA: 'Cita privada', EVALUACION: 'Valoración', FISIOTERAPIA: 'Fisioterapia', ONLINE: 'Cita online' };
+const ETIQUETA_CITA: Record<string, string> = { PRIVADA: 'Turno privado', EVALUACION: 'Valoración', FISIOTERAPIA: 'Fisioterapia', ONLINE: 'Turno online' };
 
 export function prepararCita(input: EntradaCita, c: CatalogoCita, ahoraMs: number, hoy: string): Preparada<PayloadCita> {
   const t0 = instanteFuturo(input.fecha, input.hora, ahoraMs, hoy);
@@ -320,27 +320,27 @@ export function prepararCita(input: EntradaCita, c: CatalogoCita, ahoraMs: numbe
   if (c.socia === 'ambigua') return no('No sé a qué cliente se refiere: hay varias con ese nombre. Preguntá cuál.');
   if (!c.socia) return no('No encuentro a ese cliente. Pregunta su nombre completo.');
   if (c.instructora === 'ambigua') return no('No sé a qué instructora se refiere. Preguntá cuál.');
-  if (!c.instructora || !c.instructora.activa) return no('Falta la instructora de la cita. Preguntá con quién es.');
+  if (!c.instructora || !c.instructora.activa) return no('Falta la instructora del turno. Preguntá con quién es.');
   const minutos = input.duracion_min !== undefined && input.duracion_min > 0 ? input.duracion_min : 60;
   const inicio = t0.inicio;
   const fin = new Date(Date.parse(inicio) + minutos * 60_000).toISOString();
-  if (fechaEnZona(fin) !== input.fecha) return no('La cita terminaría pasada la medianoche: pregunta una hora más temprana.');
+  if (fechaEnZona(fin) !== input.fecha) return no('El turno terminaría pasada la medianoche: pregunta una hora más temprana.');
   if (cierreDeFecha(input.fecha, c.cierres)) return no('El estudio está cerrado ese día. Preguntá otro día.');
   const choque = c.ocupada.filter(o => Date.parse(o.inicio) < Date.parse(fin) && Date.parse(inicio) < Date.parse(o.fin));
   if (choque.length) return no(`Esa instructora ya tiene algo de ${choque.map(o => textoHora(o.inicio, o.fin)).join(' y ')}. Preguntá otra hora.`);
   if (c.bloqueosInstructora.some(b => bloqueada(b, inicio, fin))) return no('Esa instructora no está disponible ese día (ausencia o bloqueo). Preguntá otro día u otra instructora.');
   const tipo = TIPOS_CITA[input.tipo];
   return {
-    ok: true, tipo: 'CREAR_CITA', titulo: 'Crear una cita',
+    ok: true, tipo: 'CREAR_CITA', titulo: 'Crear un turno',
     payload: { socioId: c.socia.id, instructorId: c.instructora.id, tipo, inicio, fin },
     lineas: [
       { etiqueta: 'Cliente', valor: c.marcaSocia(c.socia.id) }, { etiqueta: 'Con', valor: c.marcaInstructora(c.instructora.id) },
       { etiqueta: 'Tipo', valor: ETIQUETA_CITA[tipo] }, { etiqueta: 'Día', valor: dia(input.fecha) },
       { etiqueta: 'Hora', valor: textoHora(inicio, fin) },
     ],
-    avisos: ['La cita se crea sin precio ni cobro.'], efecto: null,
+    avisos: ['El turno se crea sin precio ni cobro.'], efecto: null,
     resumen: `${ETIQUETA_CITA[tipo]} de ${c.marcaSocia(c.socia.id)} con ${c.marcaInstructora(c.instructora.id)}, ${dia(input.fecha)}, ${textoHora(inicio, fin)}`,
-    destino: { href: '/citas', texto: 'Ver en Citas' },
+    destino: { href: '/citas', texto: 'Ver en Turnos' },
   };
 }
 

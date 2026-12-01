@@ -125,7 +125,7 @@ test('con la regla apagada, un bono usado se devuelve igual', () => {
   assert.equal(v.permitido, true);
 });
 
-test('sin datos de sesiones (un mensual, una cita) la regla no inventa consumo', () => {
+test('sin datos de sesiones (un mensual, un turno) la regla no inventa consumo', () => {
   // Bloquear aquí sería inventarse que está usado: un mensual no tiene sesiones
   // que contar, y un recibo viejo puede no tener el snapshot de entrega.
   const p = { ...POLITICA_ABIERTA, soloSinUsar: true };

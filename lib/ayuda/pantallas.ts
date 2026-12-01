@@ -75,7 +75,7 @@ export const AYUDA_POR_PANTALLA = {
   },
 
   '/citas': {
-    titulo: 'Citas',
+    titulo: 'Turnos',
     valor: 'Las sesiones de una en una —valoración, privada, fisio— con su hueco en la agenda, aparte de las clases de grupo.',
     resumen:
       'Las sesiones de una en una —la valoración inicial, fisio, un personal— con su propio hueco en la agenda, sin mezclarse con las clases de grupo.',

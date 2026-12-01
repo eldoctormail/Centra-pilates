@@ -1117,7 +1117,7 @@ export const CAMPOS_CITA: CampoMetaCita[] = [
   { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
   { campo: 'fecha', etiqueta: 'Fecha', obligatorio: true },
   { campo: 'hora_inicio', etiqueta: 'Hora de inicio', obligatorio: true },
-  { campo: 'servicio', etiqueta: 'Servicio / tipo de cita', obligatorio: false },
+  { campo: 'servicio', etiqueta: 'Servicio / tipo de turno', obligatorio: false },
   { campo: 'duracion', etiqueta: 'Duración (min)', obligatorio: false },
   { campo: 'instructor', etiqueta: 'Instructora', obligatorio: false },
   { campo: 'estado', etiqueta: 'Estado', obligatorio: false },
@@ -1126,8 +1126,8 @@ export const CAMPOS_CITA: CampoMetaCita[] = [
 
 const SINONIMOS_CITA: Record<CampoCita, string[]> = {
   email: ['email', 'e-mail', 'correo', 'correo electronico', 'mail', 'socia', 'socio', 'cliente', 'alumna'],
-  servicio: ['servicio', 'tipo', 'tipo de cita', 'cita', 'appointment', 'service', 'clase', 'concepto'],
-  fecha: ['fecha', 'date', 'dia', 'fecha cita', 'appointment date'],
+  servicio: ['servicio', 'tipo', 'tipo de turno', 'cita', 'appointment', 'service', 'clase', 'concepto'],
+  fecha: ['fecha', 'date', 'dia', 'fecha turno', 'appointment date'],
   hora_inicio: ['hora inicio', 'hora de inicio', 'inicio', 'hora', 'start', 'start time', 'time'],
   duracion: ['duracion', 'duration', 'minutos', 'mins', 'min', 'length'],
   instructor: ['instructor', 'instructora', 'profesor', 'profesora', 'terapeuta', 'fisio', 'staff', 'teacher', 'con'],

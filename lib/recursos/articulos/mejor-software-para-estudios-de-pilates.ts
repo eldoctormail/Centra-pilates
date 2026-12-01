@@ -274,7 +274,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Hay software de pilates gratis?',
-      a: 'Sí, con límites: Centra es gratis hasta 150 reservas al mes, con todo menos varias sedes; el plan gratuito de Bonsai llega a 100 reservas grupales al mes con un 3 % extra por cobro, y Flowstark es gratis hasta 50 clientes, aunque se centra en cobros. También podés tirar de herramientas generales como la agenda de citas de Google o WhatsApp Business. Lo contamos en [software de pilates gratis](/recursos/software-pilates-gratis).',
+      a: 'Sí, con límites: Centra es gratis hasta 150 reservas al mes, con todo menos varias sedes; el plan gratuito de Bonsai llega a 100 reservas grupales al mes con un 3 % extra por cobro, y Flowstark es gratis hasta 50 clientes, aunque se centra en cobros. También podés tirar de herramientas generales como la agenda de turnos de Google o WhatsApp Business. Lo contamos en [software de pilates gratis](/recursos/software-pilates-gratis).',
     },
     {
       q: '¿Es obligatorio que el programa de mi estudio tenga Veri*Factu?',

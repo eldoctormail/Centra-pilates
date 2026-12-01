@@ -2705,7 +2705,7 @@ export default function Socios() {
               <p className="text-[12px] text-muted-foreground">
                 Se suman a los bonos en vigor y a las recuperaciones sin usar. Las cuotas
                 mensuales no se tocan: su fecha marca el próximo cobro. Lo que ya haya
-                caducado no se recupera, así que amplía antes de cerrar.
+                caducado no se recupera, así que ampliá antes de cerrar.
               </p>
               {errorAmpliar && <p className="text-[12.5px] text-destructive">{errorAmpliar}</p>}
               <div className="flex gap-2">

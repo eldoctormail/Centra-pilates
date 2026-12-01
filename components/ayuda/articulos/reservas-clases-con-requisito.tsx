@@ -13,7 +13,7 @@ export default function Contenido() {
       </AyudaAntesDeEmpezar>
 
       <AyudaPaso numero={1} titulo="Marcá la clase">
-        En <strong>Configuración → Mis clases y citas</strong>, edita el tipo de clase y activa{' '}
+        En <strong>Configuración → Mis clases y turnos</strong>, edita el tipo de clase y activa{' '}
         <strong>«Solo para clientes autorizados»</strong>.
       </AyudaPaso>
 

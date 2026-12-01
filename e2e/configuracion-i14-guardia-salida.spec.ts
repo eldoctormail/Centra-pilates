@@ -26,25 +26,25 @@ const pideConfirmarAlSalir = (page: Page) => page.evaluate(() => {
 const barra = (page: Page) => page.getByRole('region', { name: 'Cambios sin guardar' });
 const dialogoSalir = (page: Page) => page.getByRole('dialog', { name: '¿Salir sin guardar?' });
 
-test.describe('I-14: Horario de citas entra en la guardia de salida', () => {
+test.describe('I-14: Horario de turnos entra en la guardia de salida', () => {
   test('editar una franja sin guardar avisa al salir, en vez de dejarla ir en silencio', async ({ page }) => {
     await montar(page);
     await ir(page, 'configuracion?tab=horario-citas');
-    await expect(page.getByRole('heading', { name: 'Horario de citas', exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Horario de turnos', exact: true })).toBeVisible({ timeout: 30_000 });
 
     expect(await pideConfirmarAlSalir(page), 'sin tocar nada, no pregunta').toBe(false);
     await expect(barra(page)).toHaveCount(0);
 
     // Añade una franja al lunes: cambio sin guardar.
     await page.getByRole('button', { name: 'Franja' }).first().click();
-    await expect(barra(page)).toContainText('Cambios sin guardar en: Horario de citas');
+    await expect(barra(page)).toContainText('Cambios sin guardar en: Horario de turnos');
     expect(await pideConfirmarAlSalir(page), 'con la franja sin guardar, sí pregunta').toBe(true);
 
     // Cambiar de sección pregunta, con el diálogo de siempre — antes se iba sin más.
     const rail = page.getByRole('navigation', { name: 'Secciones de Configuración' });
     await rail.getByRole('link', { name: 'Cómo reservan mis clientes', exact: true }).click();
     await expect(dialogoSalir(page)).toBeVisible();
-    await expect(dialogoSalir(page)).toContainText('Los cambios de «Mis clases y citas» se perderán.');
+    await expect(dialogoSalir(page)).toContainText('Los cambios de «Mis clases y turnos» se perderán.');
     await dialogoSalir(page).getByRole('button', { name: 'Seguir editando' }).click();
     await expect(page).toHaveURL(/\?tab=horario-citas$/);
   });

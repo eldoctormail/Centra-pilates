@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
   const sesionStaff = await verificarSesionStaff(req);
   if (!sesionStaff) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesionStaff.rol)) {
-    return NextResponse.json({ error: 'No tenés permiso para importar citas' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para importar turnos' }, { status: 403 });
   }
 
   const body = (await req.json().catch(() => null)) as { rows?: FilaCita[]; batchId?: string } | null;
@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
   // TPV), así que no se toma aquí; queda anotado en el informe de la 39ª pasada.
   if (filas.some(f => f?.precio != null) && !puedeVerFinanzas(sesionStaff.rol)) {
     return NextResponse.json(
-      { error: 'Este archivo incluye importes. Para importar citas con precio necesitás permiso de finanzas. '
+      { error: 'Este archivo incluye importes. Para importar turnos con precio necesitás permiso de finanzas. '
              + 'Podés quitar la columna de precio y volver a subirlo.' },
       { status: 403 },
     );
@@ -216,7 +216,7 @@ export async function POST(req: NextRequest) {
       // texto anterior («No se pudieron guardar las citas») daba a entender que
       // no se había guardado nada cuando podían llevar 4.500 dentro.
       return errorInterno('citas/import:POST', error,
-        `Se han importado ${importadas} citas y el proceso se ha detenido ahí. `
+        `Se han importado ${importadas} turnos y el proceso se ha detenido ahí. `
         + 'Comprobá que las socias del archivo existan ya en tu cuenta, y volvé a subirlo: '
         + 'las que ya están importadas se detectan y no se duplican.',
         500, { importadas });

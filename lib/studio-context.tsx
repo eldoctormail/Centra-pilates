@@ -5105,7 +5105,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     args: { servicioId: string; instructorId: string; inicioISO: string },
   ): Promise<{ ok: true; inicio: string; fin: string } | { error: string }> {
     const cpub = ctxPublico();
-    if (!cpub) return { error: 'La reserva de citas solo está disponible desde el portal público' };
+    if (!cpub) return { error: 'La reserva de turnos solo está disponible desde el portal público' };
     // La vista previa del constructor de widgets no reserva nada de verdad.
     if (enVistaPreviaDelPanel()) return { error: ESCRITURA_EN_VISTA_PREVIA };
     try {
@@ -5118,8 +5118,8 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
           servicioId: args.servicioId, instructorId: args.instructorId, inicioISO: args.inicioISO,
         }),
       });
-      const data = await res.json().catch(() => ({ error: 'Error al reservar la cita' }));
-      if (!res.ok) return { error: data.error ?? 'Error al reservar la cita' };
+      const data = await res.json().catch(() => ({ error: 'Error al reservar el turno' }));
+      if (!res.ok) return { error: data.error ?? 'Error al reservar el turno' };
       return data as { ok: true; inicio: string; fin: string };
     } catch {
       return { error: 'Error de conexión. Intentalo de nuevo.' };

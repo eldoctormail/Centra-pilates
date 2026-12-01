@@ -49,7 +49,7 @@ test('instructora_atiende_socia: SECURITY DEFINER, STABLE, search_path fijo y ve
   assert.match(def!, /set search_path = ''/i);
   assert.match(def!, /current_instructor_id\(\)/);
   assert.match(def!, /current_studio_id\(\)/);
-  assert.equal((def!.match(/interval '30 days'/g) ?? []).length, 4, 'reservas y citas, hacia atrás y hacia delante');
+  assert.equal((def!.match(/interval '30 days'/g) ?? []).length, 4, 'reservas y turnos, hacia atrás y hacia delante');
   assert.match(def!, /r\.estado <> 'CANCELADA'/);
   assert.match(def!, /c\.estado <> 'CANCELADA'/);
   assert.match(def!, /coalesce\(s\.cancelada, false\) = false/);

@@ -36,7 +36,7 @@ test('quien no es la propietaria no ve otro motivo: no se le cuenta nada de la p
 test('los códigos de la base de datos se traducen a una frase, y lo desconocido nunca se enseña crudo', () => {
   assert.deepEqual(interpretarErrorEliminarPersona('PERSONA_NO_ENCONTRADA').http, 404);
   assert.deepEqual(interpretarErrorEliminarPersona('PERSONA_ACTIVA').http, 409);
-  assert.match(interpretarErrorEliminarPersona('TIENE_CLASES_FUTURAS').error, /clases o citas por venir/);
+  assert.match(interpretarErrorEliminarPersona('TIENE_CLASES_FUTURAS').error, /clases o turnos por venir/);
   assert.match(interpretarErrorEliminarPersona('TIENE_LIQUIDACION_SIN_PAGAR').error, /liquidación sin pagar/);
   assert.match(interpretarErrorEliminarPersona('TIENE_JORNADA_ABIERTA').error, /jornada abierta/);
   assert.equal(interpretarErrorEliminarPersona('TIENE_JORNADA_ABIERTA').http, 409);

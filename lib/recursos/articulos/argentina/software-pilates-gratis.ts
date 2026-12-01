@@ -43,7 +43,7 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Herramienta', 'Qué te da gratis', 'El límite que más se nota en un estudio'],
           filas: [
-            ['Agenda de citas de Google Calendar', 'Con una cuenta personal, una página de reservas que podés enlazar o insertar en tu web', 'Está pensada para citas; tener más de una agenda, recordatorios automáticos por correo o cobrar la reserva exige suscripción'],
+            ['Agenda de turnos de Google Calendar', 'Con una cuenta personal, una página de reservas que podés enlazar o insertar en tu web', 'Está pensada para turnos; tener más de una agenda, recordatorios automáticos por correo o cobrar la reserva exige suscripción'],
             ['WhatsApp Business', 'App gratuita con perfil de empresa, respuestas rápidas, mensajes de ausencia y etiquetas', 'Cada reserva y cada cambio pasan por tu celular'],
             ['Planilla de cálculo', 'Llevar asistencia y packs con fórmulas, como la plantilla que te dejamos', 'No avisa, no cobra y depende de que la actualices'],
             ['Mercado Pago, link de pago', 'Crear links para cobrar packs y abonos, sin costo fijo', 'Cada cobro paga comisión: un 4,39 % si cobrás a 10 días; y nadie te avisa de quién no pagó'],
@@ -76,12 +76,12 @@ const articulo: Articulo = {
             {
               titulo: 'Abrí una cuenta de Google para el estudio',
               texto:
-                'Que sea distinta de la tuya personal. En ella tendrás juntas la agenda de citas, los formularios y las planillas.',
+                'Que sea distinta de la tuya personal. En ella tendrás juntas la agenda de turnos, los formularios y las planillas.',
             },
             {
               titulo: 'Publicá tus clases',
               texto:
-                'Si das clases privadas o en dúo, la agenda de citas de Google encaja. Si son de grupo, buscá una herramienta que admita varias personas por clase, como el plan gratuito de SimplyBook.me, o publicá un formulario con las clases de la semana.',
+                'Si das clases privadas o en dúo, la agenda de turnos de Google encaja. Si son de grupo, buscá una herramienta que admita varias personas por clase, como el plan gratuito de SimplyBook.me, o publicá un formulario con las clases de la semana.',
             },
             {
               titulo: 'Lleva la asistencia y los packs en una planilla',
@@ -137,9 +137,9 @@ const articulo: Articulo = {
           items: [
             '**Packs con vencimiento que se controlan solos.** Una planilla calcula las clases que quedan, pero nadie le avisa a la alumna que su pack vence el viernes. Si todavía los estás diseñando, mirá [cómo armar los packs de pilates](/recursos/bonos-de-pilates).',
             '**Lista de espera.** Cuando alguien cancela, sos vos quien le escribe a la siguiente, si te enteras a tiempo.',
-            '**Cobros que se siguen solos.** Con links de pago sueltos, cada mes revisás quién pagó y le recordás a quien no. La agenda de Google, por ejemplo, solo deja cobrar la cita con una suscripción de pago.',
+            '**Cobros que se siguen solos.** Con links de pago sueltos, cada mes revisás quién pagó y le recordás a quien no. La agenda de Google, por ejemplo, solo deja cobrar el turno con una suscripción de pago.',
             '**Facturación conectada.** ARCA emite la factura, pero no sabe qué vendiste ni a quién: lo copiás vos.',
-            '**Reservas de verdad en autoservicio.** Con WhatsApp, cada reserva es un mensaje que contestás vos; con una agenda de citas, cada clase de grupo es un parche.',
+            '**Reservas de verdad en autoservicio.** Con WhatsApp, cada reserva es un mensaje que contestás vos; con una agenda de turnos, cada clase de grupo es un parche.',
             '**Reglas que se cumplen solas.** Plazo de cancelación, cupo por máquina, qué pasa con una cancelación tarde: todo depende de que lo recuerdes y lo apliques igual a todas.',
           ],
         },
@@ -207,11 +207,11 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Existe un software de pilates gratis de verdad?',
-      a: 'Sí, con límites. SimplyBook.me tiene un plan gratuito con 50 reservas al mes, la agenda de citas de Google es gratis con una cuenta personal y Centra es gratis hasta 150 reservas al mes. Ninguno es ilimitado: el tope está en las reservas, en las funciones o en las comisiones por cobro.',
+      a: 'Sí, con límites. SimplyBook.me tiene un plan gratuito con 50 reservas al mes, la agenda de turnos de Google es gratis con una cuenta personal y Centra es gratis hasta 150 reservas al mes. Ninguno es ilimitado: el tope está en las reservas, en las funciones o en las comisiones por cobro.',
     },
     {
       q: '¿Qué app para reservar clases gratis puedo usar?',
-      a: 'Para tus alumnas sirve cualquier página de reservas que se abra en el celular: la agenda de citas de Google o la de un plan gratuito como el de SimplyBook.me. Una app con el nombre y el ícono de tu estudio no aparece en los planes gratuitos de terceros que revisamos; en Centra va incluida, gratis hasta 150 reservas al mes.',
+      a: 'Para tus alumnas sirve cualquier página de reservas que se abra en el celular: la agenda de turnos de Google o la de un plan gratuito como el de SimplyBook.me. Una app con el nombre y el ícono de tu estudio no aparece en los planes gratuitos de terceros que revisamos; en Centra va incluida, gratis hasta 150 reservas al mes.',
     },
     {
       q: '¿Puedo tener un sistema de turnos online gratuito en mi web?',
@@ -231,9 +231,9 @@ const articulo: Articulo = {
     },
   ],
   fuentes: [
-    { titulo: 'Google Calendar: información sobre las agendas de citas', url: 'https://support.google.com/calendar/answer/10729749?hl=es', consultada: '2026-09-25' },
-    { titulo: 'Google Calendar: comparar las funciones premium de las agendas de citas', url: 'https://support.google.com/calendar/answer/16287038?hl=es', consultada: '2026-09-25' },
-    { titulo: 'Google Calendar: compartir una agenda de citas', url: 'https://support.google.com/calendar/answer/10733297?hl=es', consultada: '2026-09-25' },
+    { titulo: 'Google Calendar: información sobre las agendas de turnos', url: 'https://support.google.com/calendar/answer/10729749?hl=es', consultada: '2026-09-25' },
+    { titulo: 'Google Calendar: comparar las funciones premium de las agendas de turnos', url: 'https://support.google.com/calendar/answer/16287038?hl=es', consultada: '2026-09-25' },
+    { titulo: 'Google Calendar: compartir una agenda de turnos', url: 'https://support.google.com/calendar/answer/10733297?hl=es', consultada: '2026-09-25' },
     { titulo: 'WhatsApp Business en App Store (WhatsApp Inc.)', url: 'https://apps.apple.com/ar/app/whatsapp-business/id1386412985', consultada: '2026-09-25' },
     { titulo: 'SimplyBook.me: pricing', url: 'https://simplybook.me/en/pricing', consultada: '2026-09-25' },
     { titulo: 'Mercado Pago: link de pago, costos por plazo de acreditación', url: 'https://www.mercadopago.com.ar/herramientas-para-vender/link-de-pago', consultada: '2026-11-27' },

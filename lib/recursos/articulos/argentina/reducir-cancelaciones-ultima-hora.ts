@@ -34,7 +34,7 @@ const articulo: Articulo = {
     'cuántos recordatorios mandar antes de una clase',
   ],
   respuesta:
-    'Para perder menos lugares por cancelaciones de último momento y faltazos hacen falta tres cosas: dos recordatorios (uno el día anterior y otro poco antes), cancelar desde el celular sin tener que escribirle a nadie y una lista de espera que ocupe el lugar liberado. En citas médicas, la revisión Cochrane de 2013 midió que un recordatorio por SMS sube la asistencia del 67,8 % al 78,6 %. Una consecuencia clara, como perder la clase, ayuda si la alumna la conoce antes de reservar.',
+    'Para perder menos lugares por cancelaciones de último momento y faltazos hacen falta tres cosas: dos recordatorios (uno el día anterior y otro poco antes), cancelar desde el celular sin tener que escribirle a nadie y una lista de espera que ocupe el lugar liberado. En turnos médicos, la revisión Cochrane de 2013 midió que un recordatorio por SMS sube la asistencia del 67,8 % al 78,6 %. Una consecuencia clara, como perder la clase, ayuda si la alumna la conoce antes de reservar.',
   entradilla:
     'Una alumna que avisa a las nueve de la noche que mañana a las nueve no viene no es el problema. El problema es la que no avisa, y la plaza que nadie llega a ocupar. Esto es lo que se sabe de por qué se falta, lo que funciona para que se falte menos y cómo medirlo en tu estudio.',
   secciones: [
@@ -70,7 +70,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'No hay ensayos publicados sobre recordatorios en estudios de pilates o de yoga. Donde sí se ha medido, y mucho, es en las citas médicas, que se parecen bastante a una clase: una reserva con día y hora, gratis o ya pagada, a la que se falta sin avisar.',
+          texto: 'No hay ensayos publicados sobre recordatorios en estudios de pilates o de yoga. Donde sí se ha medido, y mucho, es en los turnos médicos, que se parecen bastante a una clase: una reserva con día y hora, gratis o ya pagada, a la que se falta sin avisar.',
         },
         {
           t: 'tabla',
@@ -82,7 +82,7 @@ const articulo: Articulo = {
             ['Ensayo en una clínica pediátrica (2016)', 'Ausencias: llamada automática frente a llamada más SMS', '38,1 %', '23,5 %'],
             ['Ensayo de Penn Medicine (2026): 59.994 pacientes con alto riesgo de faltar', 'Ausencias: SMS frente a SMS más llamada automática', '11,3 %', '9,6 %'],
           ],
-          nota: 'Cifras de los resúmenes de cada artículo (enlaces en las fuentes, consultados el 7-oct-2026). Son citas médicas, no clases. El de Londres es observacional; los demás, ensayos o revisiones de ensayos. En los dos últimos, el grupo de control ya recibía un aviso.',
+          nota: 'Cifras de los resúmenes de cada artículo (enlaces en las fuentes, consultados el 7-oct-2026). Son turnos médicos, no clases. El de Londres es observacional; los demás, ensayos o revisiones de ensayos. En los dos últimos, el grupo de control ya recibía un aviso.',
         },
         {
           t: 'p',
@@ -93,7 +93,7 @@ const articulo: Articulo = {
           items: [
             '**El recordatorio funciona, y es barato.** En la revisión Cochrane, el SMS consiguió casi lo mismo que una llamada (80,3 % de asistencia) costando bastante menos por cada persona que acabó yendo.',
             '**Dos avisos funcionan mejor que uno.** El metaanálisis de BMJ Open encontró más efecto con varias notificaciones que con una sola. En la clínica pediátrica, agregar un SMS a la llamada que ya recibían bajó las ausencias del 38,1 % al 23,5 %, y Penn Medicine las bajó un poco más (del 11,3 % al 9,6 %) agregando una llamada a quien ya recibía el SMS.',
-            '**Mucha gente falta porque no se acuerda.** En la encuesta de Penn Medicine a 186 pacientes que faltaron, el motivo más repetido (22 %) fue no saber que tenían cita.',
+            '**Mucha gente falta porque no se acuerda.** En la encuesta de Penn Medicine a 186 pacientes que faltaron, el motivo más repetido (22 %) fue no saber que tenían turno.',
           ],
         },
       ],
@@ -220,11 +220,11 @@ const articulo: Articulo = {
     },
     {
       q: '¿Es mejor avisar por SMS, por correo o por notificación?',
-      a: 'Por el canal que se lee a tiempo. En citas médicas, el SMS consiguió casi lo mismo que una llamada y costó menos. En un estudio, la notificación del celular y el WhatsApp se leen antes que el correo; lo mejor es combinar dos.',
+      a: 'Por el canal que se lee a tiempo. En turnos médicos, el SMS consiguió casi lo mismo que una llamada y costó menos. En un estudio, la notificación del celular y el WhatsApp se leen antes que el correo; lo mejor es combinar dos.',
     },
     {
       q: '¿Qué porcentaje de faltazos es normal en un estudio de pilates?',
-      a: 'No hay un dato publicado y fiable para estudios de pilates o de yoga en Argentina. En citas médicas, sin recordatorio, falta entre el 18 % y el 32 % según el estudio. Lo útil es medir el tuyo cada mes y por franja, y ver si baja.',
+      a: 'No hay un dato publicado y fiable para estudios de pilates o de yoga en Argentina. En turnos médicos, sin recordatorio, falta entre el 18 % y el 32 % según el estudio. Lo útil es medir el tuyo cada mes y por franja, y ver si baja.',
     },
     {
       q: '¿Cobrar por no venir reduce los faltazos?',

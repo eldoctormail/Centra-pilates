@@ -292,7 +292,7 @@ export async function POST(req: NextRequest) {
     if (futurasDeArchivado > 0) {
       errores.push({
         fila: i + 1,
-        motivo: `«${nombre}» está archivada en tu estudio: ${futurasDeArchivado === 1 ? 'su clase futura no se ha creado' : `sus ${futurasDeArchivado} clases futuras no se han creado`}. Recuperala en Configuración → Mis clases y citas y volvé a importar.`,
+        motivo: `«${nombre}» está archivada en tu estudio: ${futurasDeArchivado === 1 ? 'su clase futura no se ha creado' : `sus ${futurasDeArchivado} clases futuras no se han creado`}. Recuperala en Configuración → Mis clases y turnos y volvé a importar.`,
       });
     }
   });

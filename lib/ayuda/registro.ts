@@ -148,7 +148,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   },
   {
     slug: 'citas', categoria: 'reservas', tipo: 'guia',
-    titulo: 'Citas: las sesiones de una en una',
+    titulo: 'Turnos: las sesiones de una en una',
     descripcion: 'Valoraciones, fisio, personales y sesiones online: cómo se crean, cómo se cobran y en qué se diferencian de una clase.',
     terminos: ['cita', 'sesión privada', 'personal', 'fisioterapia', 'evaluación', 'online', 'uno a uno'],
     actualizado: '2026-09-08',

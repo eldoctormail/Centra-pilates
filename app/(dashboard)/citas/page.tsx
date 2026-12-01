@@ -223,7 +223,7 @@ function CitaCard({
                 <CheckCircle2 size={16} className="text-success" />
               </span>
             ) : yaGenerado ? (
-              <span title="Cobro pendiente de confirmar: miralo en Cobros antes de volver a cobrar esta cita" aria-label="Cobro pendiente de confirmar">
+              <span title="Cobro pendiente de confirmar: miralo en Cobros antes de volver a cobrar este turno" aria-label="Cobro pendiente de confirmar">
                 <Loader2 size={16} className="text-warning animate-spin" />
               </span>
             ) : puedeCobrar ? (
@@ -416,8 +416,8 @@ export default function CitasPage() {
     ...(verPrecio
       ? [{ label: 'Ingresos este mes', value: formatEuro(ingresosMes), accent: 'text-success' }]
       : []),
-    { label: 'Citas este mes', value: String(thisMonth.length), accent: 'text-foreground' },
-    { label: 'Asistencia', value: tasaAsistencia != null ? `${tasaAsistencia}%` : '—', accent: 'text-success', title: tasaAsistencia == null ? 'Todavía no hay citas resueltas este mes para calcularlo' : undefined },
+    { label: 'Turnos este mes', value: String(thisMonth.length), accent: 'text-foreground' },
+    { label: 'Asistencia', value: tasaAsistencia != null ? `${tasaAsistencia}%` : '—', accent: 'text-success', title: tasaAsistencia == null ? 'Todavía no hay turnos resueltos este mes para calcularlo' : undefined },
     { label: 'No presentadas', value: String(noShowsMes), accent: noShowsMes > 0 ? 'text-destructive' : 'text-foreground' },
   ];
 
@@ -495,7 +495,7 @@ export default function CitasPage() {
       // Puede pasar si el precio se quitó/editó mientras el diálogo estaba
       // abierto — antes esto no daba ningún aviso y el botón "Confirmar
       // cobro" simplemente no hacía nada, sin explicar por qué.
-      setErrorCobro('Esta cita ya no tiene precio fijado. Cerralo y editala antes de cobrar.');
+      setErrorCobro('Este turno ya no tiene precio fijado. Cerralo y editala antes de cobrar.');
       return;
     }
     // El id del recibo sale de la cita: así «esta cita ya tiene su recibo» lo sabe la base de datos y no
@@ -503,7 +503,7 @@ export default function CitasPage() {
     // el doble recibo): se dice que esa cita no se cobra desde aquí.
     const reciboId = idReciboDeCita(cita.id);
     if (!reciboId) {
-      setErrorCobro('Esta cita no se puede cobrar desde acá. Cobrala desde «Nuevo cobro» en Cobros.');
+      setErrorCobro('Este turno no se puede cobrar desde acá. Cobrala desde «Nuevo cobro» en Cobros.');
       return;
     }
     setProcesandoCobro(true);
@@ -513,7 +513,7 @@ export default function CitasPage() {
     const tipoLabel = TIPO_BADGE[cita.tipo].label;
     const res = await crearFacturaDirecta({
       socioId: cita.socioId,
-      concepto: `Cita — ${tipoLabel} (${formatFecha(cita.inicio)})`,
+      concepto: `Turno — ${tipoLabel} (${formatFecha(cita.inicio)})`,
       importe: cita.precio,
     }, { reciboId });
     if (!res.ok && !('cobroRegistrado' in res) && !('cobroSinConfirmar' in res)) {
@@ -535,7 +535,7 @@ export default function CitasPage() {
       setProcesandoCobro(false);
       setCobrandoId(null);
       setAvisoDineroMovido(true);
-      setErrorLista(`No se ha podido confirmar el cobro de esta cita. ${res.error} No vuelvas a tocar "Confirmar cobro".`);
+      setErrorLista(`No se ha podido confirmar el cobro de este turno. ${res.error} No vuelvas a tocar "Confirmar cobro".`);
       return;
     }
     const rCita = await updateCita(cita.id, { pagada: true });
@@ -545,14 +545,14 @@ export default function CitasPage() {
       setAvisoDineroMovido(true);
       setErrorLista(rCita.ok
         ? 'El cobro se registró, pero hubo un problema al sellar la factura. Revisalo en Cobros.'
-        : `El cobro se registró, pero hubo un problema al sellar la factura Y al guardar el estado de la cita. Revisalo en Cobros — no vuelvas a tocar "Confirmar cobro" para esta cita. (${rCita.error})`);
+        : `El cobro se registró, pero hubo un problema al sellar la factura Y al guardar el estado del turno. Revisalo en Cobros — no vuelvas a tocar "Confirmar cobro" para este turno. (${rCita.error})`);
       return;
     }
     if (!rCita.ok) {
       setAvisoDineroMovido(true);
       setErrorLista(emiteFacturas
-        ? `Se generó la factura, pero no se pudo marcar la cita como cobrada. La cita seguirá viéndose "pendiente" — no la vuelvas a cobrar, ya tiene factura. ${rCita.error}`
-        : `El cobro se registró, pero no se pudo marcar la cita como cobrada. La cita seguirá viéndose "pendiente" — no la vuelvas a cobrar. ${rCita.error}`);
+        ? `Se generó la factura, pero no se pudo marcar el turno como cobrado. El turno seguirá viéndose "pendiente" — no lo vuelvas a cobrar, ya tiene factura. ${rCita.error}`
+        : `El cobro se registró, pero no se pudo marcar el turno como cobrado. El turno seguirá viéndose "pendiente" — no lo vuelvas a cobrar. ${rCita.error}`);
     }
   }
 
@@ -611,7 +611,7 @@ export default function CitasPage() {
   return (
     <div data-tour="citas-vista" className="space-y-6">
       <PageHeader
-        title="Citas"
+        title="Turnos"
         description={`${upcoming.length} próximas · ${thisMonth.length} este mes`}
         actions={
           gestionaCitas ? (
@@ -625,14 +625,14 @@ export default function CitasPage() {
               Importar
             </Link>
             {panelNuevo ? (
-              <BotonVivo label="Nueva cita" Icono={Plus} onClick={() => { setErrorModal(null); setShowModal(true); }} />
+              <BotonVivo label="Nuevo turno" Icono={Plus} onClick={() => { setErrorModal(null); setShowModal(true); }} />
             ) : (
             <button
               onClick={() => { setErrorModal(null); setShowModal(true); }}
               className="inline-flex items-center gap-2 bg-brand text-brand-foreground rounded-lg px-4 py-2.5 text-sm font-medium hover:brightness-95 transition-colors shrink-0"
             >
               <Plus size={16} />
-              Nueva cita
+              Nuevo turno
             </button>
             )}
           </>
@@ -645,9 +645,9 @@ export default function CitasPage() {
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
           {metricas.map((m, i) => {
             const estilo: { tono: Tono; Icono: React.ElementType; abajo: string } =
-              m.label === 'Ingresos este mes' ? { tono: 'verde', Icono: IconoMoneda, abajo: 'cobrado en citas' }
-              : m.label === 'Citas este mes' ? { tono: 'indigo', Icono: Clock, abajo: `${upcoming.length} próximas` }
-              : m.label === 'Asistencia' ? { tono: 'azul', Icono: CalendarCheck, abajo: m.title ?? 'de las citas resueltas' }
+              m.label === 'Ingresos este mes' ? { tono: 'verde', Icono: IconoMoneda, abajo: 'cobrado en turnos' }
+              : m.label === 'Turnos este mes' ? { tono: 'indigo', Icono: Clock, abajo: `${upcoming.length} próximas` }
+              : m.label === 'Asistencia' ? { tono: 'azul', Icono: CalendarCheck, abajo: m.title ?? 'de los turnos resueltos' }
               : { tono: 'magenta', Icono: UserX, abajo: 'este mes' };
             return <TarjetaCifra key={m.label + i} etiqueta={m.label} tono={estilo.tono} Icono={estilo.Icono} href={null} valor={m.value} abajo={estilo.abajo} />;
           })}
@@ -721,21 +721,21 @@ export default function CitasPage() {
             imagen="citas"
             tono="indigo"
             Icono={Clock}
-            titulo="Reservá tu primera cita"
+            titulo="Reservá tu primer turno"
             texto="Las sesiones de una en una, con su hueco en la agenda y su precio, aparte de las clases de grupo."
             ejemplos={[
               { accion: 'Valoración inicial', cuando: 'antes de que un cliente empiece en las clases de grupo' },
               { accion: 'Sesión privada', cuando: 'para quien quiere ir a su ritmo' },
               { accion: 'Fisio o readaptación', cuando: 'con su hora, su instructora y lo que cuesta' },
             ]}
-            accion={gestionaCitas ? { label: 'Reservar una cita', Icono: Plus, onClick: () => { setErrorModal(null); setShowModal(true); } } : undefined}
+            accion={gestionaCitas ? { label: 'Reservar un turno', Icono: Plus, onClick: () => { setErrorModal(null); setShowModal(true); } } : undefined}
             secundaria={gestionaCitas ? { label: 'Traerlas de mi programa anterior', href: '/citas/importar' } : undefined}
           />
         ) : filtered.length === 0 ? (
           <EmptyState
             icono={Clock}
-            titulo="No hay citas que mostrar"
-            descripcion="Probá a cambiar el filtro o crear una nueva cita"
+            titulo="No hay turnos que mostrar"
+            descripcion="Probá a cambiar el filtro o crear un nuevo turno"
           />
         ) : (
           filtered.map((cita) => {
@@ -787,7 +787,7 @@ export default function CitasPage() {
       <Dialog open={showModal && gestionaCitas} onOpenChange={setShowModal}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-foreground">Nueva cita</DialogTitle>
+            <DialogTitle className="text-lg font-semibold text-foreground">Nuevo turno</DialogTitle>
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="space-y-4 mt-2">
@@ -873,7 +873,7 @@ export default function CitasPage() {
                 </select>
               </FF>
               {verPrecio && (
-                <FF label={`Precio (${MONEDA_SIMBOLO})`} description="Cuenta para tus ingresos del mes. El cobro se marca a mano después, desde la lista de citas.">
+                <FF label={`Precio (${MONEDA_SIMBOLO})`} description="Cuenta para tus ingresos del mes. El cobro se marca a mano después, desde la lista de turnos.">
                   <input
                     type="number"
                     min="0"
@@ -926,7 +926,7 @@ export default function CitasPage() {
                 disabled={guardando}
                 className="px-4 py-2 rounded-lg bg-brand text-brand-foreground text-sm font-medium hover:brightness-95 transition-colors disabled:opacity-60"
               >
-                {guardando ? 'Guardando…' : 'Guardar cita'}
+                {guardando ? 'Guardando…' : 'Guardar turno'}
               </button>
             </div>
           </form>

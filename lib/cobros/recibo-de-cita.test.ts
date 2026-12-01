@@ -18,15 +18,15 @@ test('el id es determinista y cabe donde se usa (la ruta de cobro lo acepta)', (
   for (const citaId of ['cita-msaytlyp-7-shwaq', 'cita-1']) {
     const id = idReciboDeCita(citaId);
     assert.equal(id, `${PREFIJO_RECIBO_DE_CITA}${citaId}`);
-    assert.equal(idReciboDeCita(citaId), id, 'el mismo id de cita da el mismo id de recibo');
+    assert.equal(idReciboDeCita(citaId), id, 'el mismo id de turno da el mismo id de recibo');
     const r = parsearPeticionMarcarCobrado({ reciboIds: [id], metodo: null });
     assert.ok(r.ok, `la ruta de cobro rechaza ${id}`);
   }
   assert.notEqual(idReciboDeCita('cita-a'), idReciboDeCita('cita-b'));
 });
 
-test('un id de cita que no cabe da null (nunca un id inventado, que sería volver al doble recibo)', () => {
-  assert.equal(idReciboDeCita('cita con espacios'), null);
+test('un id de turno que no cabe da null (nunca un id inventado, que sería volver al doble recibo)', () => {
+  assert.equal(idReciboDeCita('turno con espacios'), null);
   assert.equal(idReciboDeCita('cita/../x'), null);
   assert.equal(idReciboDeCita(''), null);
   const largo = 'c'.repeat(LONGITUD_MAXIMA_ID_RECIBO);
@@ -80,10 +80,10 @@ test('qué se hace con el recibo que YA existía: se sigue con el mismo, o se ma
   assert.equal(decidirReciboPrevioDeCita(previo({ socioId: null }), esperado).tipo, 'revisar');
 });
 
-test('el cobro de una cita usa el id de la cita, mira antes de crear y no se inventa otro', () => {
+test('el cobro de un turno usa el id del turno, mira antes de crear y no se inventa otro', () => {
   const pagina = sinComentarios(leer('app/(dashboard)/citas/page.tsx'));
-  assert.match(pagina, /const reciboId = idReciboDeCita\(cita\.id\);\s+if \(!reciboId\) \{[\s\S]{0,200}return;\s+\}/, 'sin id válido, la cita no se cobra: no se inventa otro');
-  assert.match(pagina, /crearFacturaDirecta\(\{[\s\S]{0,260}\}, \{ reciboId \}\)/, 'la página no pasa el id de la cita');
+  assert.match(pagina, /const reciboId = idReciboDeCita\(cita\.id\);\s+if \(!reciboId\) \{[\s\S]{0,200}return;\s+\}/, 'sin id válido, el turno no se cobra: no se inventa otro');
+  assert.match(pagina, /crearFacturaDirecta\(\{[\s\S]{0,260}\}, \{ reciboId \}\)/, 'la página no pasa el id del turno');
   // Y el aviso se pinta antes de marcar nada: la comprobación del id va antes que el cobro.
   assert.ok(pagina.indexOf('idReciboDeCita(cita.id)') < pagina.indexOf('crearFacturaDirecta({'));
 

@@ -74,7 +74,7 @@ export default function InstructorasPage() {
           filas={[
             ['Ventana semanal', 'Su horario habitual, día y franja', 'Lunes a viernes de 8 a 12'],
             ['Excepción «extra»', 'Puede ese día concreto aunque no sea su franja', 'El sábado del taller'],
-            ['Excepción «bloqueo»', 'No puede ese día o esa franja', 'Cita médica del jueves'],
+            ['Excepción «bloqueo»', 'No puede ese día o esa franja', 'Turno médico del jueves'],
           ]}
         />
         <p>

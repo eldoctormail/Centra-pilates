@@ -128,7 +128,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Las seis zonas del panel',
-        texto: 'Arriba del todo, tu Inicio y el Centro de Control: lo que hay que mirar hoy; y Automatizaciones, lo que trabaja solo. Operación, lo de cada día: calendario, citas, tus clientes y la mensajería. Equipo, quién da las clases y quién cubre a quien falta. Negocio, cobros, caja, paquetes, informes y el cierre de año. Estudio, la configuración y tu suscripción. Y el buscador (⌘K) llega a cualquier sitio escribiendo dos palabras, también a un ajuste: escribí «IVA» y te lleva a tus datos fiscales.',
+        texto: 'Arriba del todo, tu Inicio y el Centro de Control: lo que hay que mirar hoy; y Automatizaciones, lo que trabaja solo. Operación, lo de cada día: calendario, turnos, tus clientes y la mensajería. Equipo, quién da las clases y quién cubre a quien falta. Negocio, cobros, caja, paquetes, informes y el cierre de año. Estudio, la configuración y tu suscripción. Y el buscador (⌘K) llega a cualquier sitio escribiendo dos palabras, también a un ajuste: escribí «IVA» y te lleva a tus datos fiscales.',
       },
       {
         titulo: 'Empezá por lo que desbloquea el resto',

@@ -55,7 +55,7 @@ export const CODIGOS_RPC: Record<string, { mensaje: string; http: number }> = {
   PERSONA_ACTIVA: MENSAJES.SIGUE_ACTIVA,
   ES_PROPIETARIA: MENSAJES.ES_PROPIETARIA,
   TIENE_CLASES_FUTURAS: {
-    mensaje: 'Todavía tiene clases o citas por venir. Pasalas a otra persona (o cancelalas) antes de eliminarla.',
+    mensaje: 'Todavía tiene clases o turnos por venir. Pasalas a otra persona (o cancelalas) antes de eliminarla.',
     http: 409,
   },
   TIENE_LIQUIDACION_SIN_PAGAR: {
@@ -120,7 +120,7 @@ export function nombreSePuedeReconocerEnTextos(nombre: string): boolean {
 /** Lo que se conserva y por qué, para el diálogo de confirmación. */
 export const SE_CONSERVA_SIN_SU_NOMBRE =
   'Se conserva, sin su nombre ni ningún dato de contacto, lo que la ley obliga a guardar: sus jornadas, las clases que dio, '
-  + 'sus liquidaciones y las clases y citas ya pasadas. Aparecerán a nombre de «Persona eliminada».';
+  + 'sus liquidaciones y las clases y turnos ya pasados. Aparecerán a nombre de «Persona eliminada».';
 
 export const SE_BORRA =
   'Se borran su nombre, email, teléfono, foto y cuenta de acceso (si no la usa en otro sitio); su disponibilidad, '

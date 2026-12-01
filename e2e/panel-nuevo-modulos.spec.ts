@@ -93,7 +93,7 @@ test('como Bonsai: cabecera con activos y total, buscador, grupos con su frase y
   await expect(tarjeta(page, '/explorar-funciones')).toHaveCount(0);
 
   // Los grupos, con su frase.
-  for (const [grupo, frase] of [['Operación', 'Clases, citas, clientes'], ['Negocio', 'Lo que vendés, lo que cobrás']]) {
+  for (const [grupo, frase] of [['Operación', 'Clases, turnos, clientes'], ['Negocio', 'Lo que vendés, lo que cobrás']]) {
     const g = page.getByRole('region', { name: grupo });
     await expect(g).toBeVisible();
     await expect(g.getByText(new RegExp(frase))).toBeVisible();
@@ -102,8 +102,8 @@ test('como Bonsai: cabecera con activos y total, buscador, grupos con su frase y
   // Cada módulo: su chapa, su interruptor y su «Ir».
   const citas = tarjeta(page, '/citas');
   await expect(citas.getByTestId('chapa-modulo')).toHaveText('Activo');
-  await expect(citas.getByRole('switch', { name: 'Citas en el menú' })).toHaveAttribute('aria-checked', 'true');
-  await expect(citas.getByRole('link', { name: 'Ir a Citas' })).toHaveAttribute('href', '/citas');
+  await expect(citas.getByRole('switch', { name: 'Turnos en el menú' })).toHaveAttribute('aria-checked', 'true');
+  await expect(citas.getByRole('link', { name: 'Ir a Turnos' })).toHaveAttribute('href', '/citas');
   await expect(tarjeta(page, '/informes').getByTestId('chapa-modulo')).toHaveText('Oculto');
   // Lo fijo no se oculta: sin interruptor.
   await expect(tarjeta(page, '/configuracion').getByTestId('chapa-modulo')).toHaveText('Siempre activo');

@@ -65,7 +65,7 @@ export function softwareApplicationLd() {
       ES ? 'Facturas con numeración legal' : 'Factura electrónica de ARCA',
       'Calendario por salas',
       'Importación desde Excel y otros programas, con acta y botón de deshacer',
-      'Asistente «Preguntale a Centra»: consulta datos y prepara clases, salas, eventos y citas con confirmación',
+      'Asistente «Preguntale a Centra»: consulta datos y prepara clases, salas, eventos y turnos con confirmación',
       'Gestión de instructoras, disponibilidad y sustituciones con tu visto bueno',
     ],
     keywords: 'software para estudios de Pilates, software para estudios de yoga, programa para centros de Pilates y yoga',

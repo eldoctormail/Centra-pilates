@@ -107,7 +107,7 @@ export default function Contenido() {
       </p>
       <p>
         Hay cosas que Centra <strong>no le reserva sola</strong>: una clase cancelada, una que su cuota no incluye,
-        una en semanas de pausa o de cierre del estudio, y una a la misma hora que otra clase o cita que ya tiene.
+        una en semanas de pausa o de cierre del estudio, y una a la misma hora que otra clase o turno que ya tiene.
         En esos casos, y si la clase está llena, el cliente recibe un aviso con el motivo. Tampoco se le vuelve a
         reservar una clase en la que ella misma canceló, aunque la cancelación fuera de una reserva hecha a mano.
       </p>

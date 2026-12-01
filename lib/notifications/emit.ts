@@ -159,7 +159,7 @@ export async function emitirReservaCancelada(
                 : p.motivo === 'limite_semanal_propio'
                   ? ' Ya habías alcanzado el máximo de clases de tu plan para esta semana, así que no hemos podido confirmarte este lugar. El resto de tu cuota sigue disponible.'
                   : p.motivo === 'conflicto_horario_propio'
-                    ? ' Tenías otra clase o cita a la misma hora, así que no hemos podido confirmarte este lugar.'
+                    ? ' Tenías otra clase o turno a la misma hora, así que no hemos podido confirmarte este lugar.'
                     // D-2 (auditoría 22-sep): mismo bucket que los dos de
                     // arriba — su plan o bono dejó de cubrir la clase
                     // mientras la oferta seguía abierta, no un fallo ajeno.

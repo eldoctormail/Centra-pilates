@@ -129,7 +129,7 @@ const MiCuenta = dynamic(
 );
 const CitasPublica = dynamic(
   () => import('@/components/reserva/citas-publica').then((m) => m.CitasPublica),
-  { ssr: false, loading: () => <div style={{ padding: '48px 0', textAlign: 'center', color: 'var(--portal-muted-2)' }}>Cargando citas…</div> },
+  { ssr: false, loading: () => <div style={{ padding: '48px 0', textAlign: 'center', color: 'var(--portal-muted-2)' }}>Cargando turnos…</div> },
 );
 // Solo con `?presentacion=semana`: la lista de siempre no descarga este trozo.
 const HorarioSemana = dynamic(
@@ -1760,7 +1760,7 @@ export default function ReservarPage() {
       .filter(c => c.socioId === socia.socioId)
       .map(c => ({
         id: c.id,
-        servicioNombre: (c.servicioId ? servById.get(c.servicioId)?.nombre : null) ?? 'Cita',
+        servicioNombre: (c.servicioId ? servById.get(c.servicioId)?.nombre : null) ?? 'Turno',
         instructorNombre: (c.instructorId ? instrById.get(c.instructorId)?.nombre : null) ?? '',
         inicio: c.inicio, fin: c.fin, estado: c.estado,
       }));
@@ -2711,7 +2711,7 @@ export default function ReservarPage() {
   const antelacionMinima = fraseAntelacionMinima(reglasEstudio, tiposVivos);
   const antelacionMaxima = fraseAntelacionMaxima(reglasEstudio, tiposVivos);
 
-  const tabsTodas = [['clases', 'Clases'], ['citas', 'Citas'], ['misreservas', 'Mis reservas'], ['estudio', 'El estudio'], ['cuenta', 'Mi cuenta']] as const;
+  const tabsTodas = [['clases', 'Clases'], ['citas', 'Turnos'], ['misreservas', 'Mis reservas'], ['estudio', 'El estudio'], ['cuenta', 'Mi cuenta']] as const;
   // «Citas» sin ningún servicio activo es una pestaña que lleva a «no hay
   // citas»: fuera de la barra. Incrustada sí se deja (el widget «Citas» y su
   // vista previa enseñan ese estado vacío a propósito).

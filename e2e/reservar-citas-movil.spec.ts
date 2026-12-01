@@ -68,7 +68,7 @@ async function montar(page: Page) {
   await page.route('**/api/public/session', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ socioId: SOCIO_ID, nombre: 'Marta E2E', email: 'socia-citas@test.com' }) }));
 }
 
-test('en el celular: elegir servicio, instructora y hueco reserva la cita de verdad', async ({ page }) => {
+test('en el celular: elegir servicio, instructora y hueco reserva el turno de verdad', async ({ page }) => {
   const peticiones: Record<string, unknown>[] = [];
   await montar(page);
   await page.route('**/api/public/citas**', async route => {
@@ -91,17 +91,17 @@ test('en el celular: elegir servicio, instructora y hueco reserva la cita de ver
   await page.getByText('Evaluación inicial').click();
   await expect(evaluacion).toBeChecked();
   await expect(informativa).not.toBeChecked();
-  await page.getByRole('button', { name: 'Reservar cita', exact: true }).click();
+  await page.getByRole('button', { name: 'Reservar turno', exact: true }).click();
   await page.getByRole('button', { name: /Ana/ }).click();
   await page.getByRole('button', { name: HORA_HUECO }).click();
   // Fase 4 del rediseño (formato 02): elegir la hora ya no abre la hoja
   // directamente — solo la selecciona. "Continuar" es lo que la abre.
   await page.getByRole('button', { name: /^Continuar/ }).click();
 
-  await expect(page.getByRole('button', { name: 'Confirmar cita' })).toBeVisible({ timeout: 15_000 });
-  await page.getByRole('button', { name: 'Confirmar cita' }).click();
+  await expect(page.getByRole('button', { name: 'Confirmar turno' })).toBeVisible({ timeout: 15_000 });
+  await page.getByRole('button', { name: 'Confirmar turno' }).click();
 
-  await expect(page.getByText('¡Cita reservada!')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('¡Turno reservado!')).toBeVisible({ timeout: 15_000 });
   expect(peticiones).toHaveLength(1);
   expect(peticiones[0]).toMatchObject({ accion: 'crear', studioId: S, servicioId: 'serv-1', instructorId: 'ins-1', inicioISO: HUECO_INICIO });
 });
@@ -118,13 +118,13 @@ test('en el celular: un hueco que ya no está disponible se rechaza con el motiv
 
   await page.goto(`/reservar/${SLUG}?tab=citas`);
   await page.getByText('Evaluación inicial').click();
-  await page.getByRole('button', { name: 'Reservar cita', exact: true }).click();
+  await page.getByRole('button', { name: 'Reservar turno', exact: true }).click();
   await page.getByRole('button', { name: /Ana/ }).click();
   await page.getByRole('button', { name: HORA_HUECO }).click();
   await page.getByRole('button', { name: /^Continuar/ }).click();
-  await page.getByRole('button', { name: 'Confirmar cita' }).click();
+  await page.getByRole('button', { name: 'Confirmar turno' }).click();
 
   await expect(page.getByText('Ese hueco ya no está disponible')).toBeVisible({ timeout: 15_000 });
   // No se cierra la hoja sola ni se pinta "reservada" con el servidor diciendo que no.
-  await expect(page.getByText('¡Cita reservada!')).toHaveCount(0);
+  await expect(page.getByText('¡Turno reservado!')).toHaveCount(0);
 });

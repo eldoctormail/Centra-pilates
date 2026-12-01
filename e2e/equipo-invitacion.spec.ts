@@ -291,7 +291,7 @@ test.describe('Eliminar definitivamente a alguien del equipo', () => {
     const llamadas: string[] = [];
     await page.route('**/api/equipo/eliminar', route => {
       llamadas.push(route.request().postData() ?? '');
-      return json(route, { error: 'Todavía tiene clases o citas por venir. Pasalas a otra persona (o cancelalas) antes de eliminarla.' }, 409);
+      return json(route, { error: 'Todavía tiene clases o turnos por venir. Pasalas a otra persona (o cancelalas) antes de eliminarla.' }, 409);
     });
 
     await verInactivas(page);
@@ -303,7 +303,7 @@ test.describe('Eliminar definitivamente a alguien del equipo', () => {
     await page.getByTestId('confirmar-eliminar-persona').click();
 
     await expect.poll(() => llamadas.length).toBe(1);
-    await expect(page.getByTestId('error-eliminar-persona')).toContainText('clases o citas por venir');
+    await expect(page.getByTestId('error-eliminar-persona')).toContainText('clases o turnos por venir');
     await expect(dialogo).toBeVisible();
     await expect(page.getByText('se ha eliminado definitivamente')).toHaveCount(0);
   });

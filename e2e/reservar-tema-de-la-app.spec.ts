@@ -329,7 +329,7 @@ test('la página suelta en Carbón: el aviso de vuelta del pago y las tarjetas d
   expect(tarjetas.out, tarjetas.out.join('\n')).toEqual([]);
 });
 
-test('la página suelta en Carbón: la hoja «Confirmar cita» se lee (era blanca, con la caja interior oscura y la letra del panel)', async ({ page }) => {
+test('la página suelta en Carbón: la hoja «Confirmar turno» se lee (era blanca, con la caja interior oscura y la letra del panel)', async ({ page }) => {
   // Con su zona explícita: sin ella, el navegador la lee en la hora de SU máquina
   // y el test en la del runner, y en CI no coincidían (pintaba «11:00» y buscaba
   // «13:00»). La UI la pinta en hora del estudio, así que aquí es 11:00 siempre.
@@ -356,15 +356,15 @@ test('la página suelta en Carbón: la hoja «Confirmar cita» se lee (era blanc
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ huecos: [HUECO] }) });
   });
   await page.goto('/reservar/tentare-carbon?tab=citas');
-  await page.getByRole('button', { name: 'Reservar cita', exact: true }).click({ timeout: 150_000 });
+  await page.getByRole('button', { name: 'Reservar turno', exact: true }).click({ timeout: 150_000 });
   await page.getByRole('button', { name: /Ana/ }).click();
   await page.getByRole('button', { name: '11:00' }).click();
   await page.getByRole('button', { name: /^Continuar/ }).click();
-  await expect(page.getByRole('dialog', { name: 'Confirmar cita' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('dialog', { name: 'Confirmar turno' })).toBeVisible({ timeout: 15_000 });
   // Se pidieron los huecos de verdad: la hoja no es un estado vacío.
   expect(pedidas).toBeGreaterThan(0);
   await page.waitForTimeout(600);
-  const { out, medidos } = await ilegiblesEn(page, '[role="dialog"][aria-label="Confirmar cita"]');
+  const { out, medidos } = await ilegiblesEn(page, '[role="dialog"][aria-label="Confirmar turno"]');
   expect(medidos).toBeGreaterThan(2);
   expect(out, out.join('\n')).toEqual([]);
 });

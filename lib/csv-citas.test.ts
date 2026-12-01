@@ -17,7 +17,7 @@ test('deduce el tipo del texto libre del servicio', () => {
   assert.equal(normalizarTipoCita('Clase privada'), 'PRIVADA');
 });
 
-test('sin servicio o con texto desconocido cae a PRIVADA (la cita más común)', () => {
+test('sin servicio o con texto desconocido cae a PRIVADA (el turno más común)', () => {
   assert.equal(normalizarTipoCita(''), 'PRIVADA');
   assert.equal(normalizarTipoCita(null), 'PRIVADA');
   assert.equal(normalizarTipoCita('lo que sea'), 'PRIVADA');
@@ -25,7 +25,7 @@ test('sin servicio o con texto desconocido cae a PRIVADA (la cita más común)',
 
 // ─── estado ──────────────────────────────────────────────────────────────────
 
-test('sin estado se asume CONFIRMADA (la cita existía)', () => {
+test('sin estado se asume CONFIRMADA (el turno existía)', () => {
   assert.equal(normalizarEstadoCita(''), 'CONFIRMADA');
   assert.equal(normalizarEstadoCita(null), 'CONFIRMADA');
 });

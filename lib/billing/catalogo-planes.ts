@@ -120,7 +120,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
       { nombre: 'Series recurrentes y duplicado de clases', detalle: 'Tu horario de siempre, creado de una vez. Te avisa antes de que una serie se acabe, y puede renovarse sola.', valor: TODOS },
       { nombre: 'Cierres por vacaciones, puentes u obras', detalle: 'Cerrás unos días: se cancelan sus clases, se avisa a quien tenía reserva y los bonos de todas duran esos días más.', valor: TODOS },
       { nombre: 'Salas con aforo propio', detalle: 'El aforo de la clase lo hereda de la sala.', valor: TODOS },
-      { nombre: 'Citas individuales', detalle: 'Valoraciones y sesiones uno a uno, con su propio cobro.', valor: TODOS },
+      { nombre: 'Turnos individuales', detalle: 'Valoraciones y sesiones uno a uno, con su propio cobro.', valor: TODOS },
       { nombre: 'Control de asistencia y check-in', valor: TODOS },
     ],
   },

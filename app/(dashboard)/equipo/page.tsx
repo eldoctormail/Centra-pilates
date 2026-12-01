@@ -91,7 +91,7 @@ const ROL_DESC: Record<Rol, string> = {
   PROPIETARIO: 'Acceso total: negocio, marketing, automatizaciones y equipo.',
   MANAGER: 'Lleva el día a día de la sede: horario, clientes, lista de espera, sustituciones y equipo. No ve facturación, informes de ingresos ni ajustes del negocio, y no puede dar acceso de propietaria.',
   RECEPCION: 'Reservas, clientes, cobros y caja — sin acceso a marketing, informes ni ajustes del negocio.',
-  INSTRUCTOR: 'Calendario, citas (sin precios), miembros, oferta digital, comunidad y mensajería — sin datos de facturación.',
+  INSTRUCTOR: 'Calendario, turnos (sin precios), miembros, oferta digital, comunidad y mensajería — sin datos de facturación.',
 };
 
 // `tempId` es el id que usará la ficha si es de alta: se genera al abrir el
@@ -763,7 +763,7 @@ export default function EquipoPage() {
         <EmptyState
           icono={Users}
           titulo="Aún no hay nadie en el equipo"
-          descripcion={gestiona ? 'Agregá a tus instructoras para asignarles clases y citas' : undefined}
+          descripcion={gestiona ? 'Agregá a tus instructoras para asignarles clases y turnos' : undefined}
           cta={gestiona ? { label: 'Nuevo miembro', onClick: openNuevo, icono: Plus } : undefined}
         />
       ) : ordenados.length === 0 ? (
@@ -924,7 +924,7 @@ export default function EquipoPage() {
             </div>
             <label className="flex items-center gap-3 cursor-pointer pt-1">
               <input type="checkbox" checked={form.activo} onChange={e => setForm(f => ({ ...f, activo: e.target.checked }))} className="w-4 h-4 rounded accent-brand" />
-              <span className="text-sm font-medium text-foreground">Miembro activo (puede recibir clases y citas)</span>
+              <span className="text-sm font-medium text-foreground">Miembro activo (puede recibir clases y turnos)</span>
             </label>
 
             {modal === 'editar' && (

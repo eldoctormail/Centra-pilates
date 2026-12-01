@@ -146,7 +146,7 @@ test.describe('El panel usa una sola palabra: clientes', () => {
   // plaza fija» en el aviso del calendario.
   for (const [pantalla, ruta] of [
     ['Comunidad', '/comunidad'],
-    ['Citas', '/citas'],
+    ['Turnos', '/citas'],
     ['Calendario', '/calendario'],
   ] as const) {
     test(`${pantalla} tampoco mezcla palabras`, async ({ page }) => {

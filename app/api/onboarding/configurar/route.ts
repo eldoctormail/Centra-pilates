@@ -142,7 +142,7 @@ export async function POST(req: NextRequest) {
     if (tiposNuevos.length) {
       const { error } = await admin.from('tipos_clase').insert(tiposNuevos);
       if (error) return errorInterno('onboarding:configurar:tipos', error,
-        'No se han podido crear tus tipos de clase. Podés crearlos en Configuración → Mis clases y citas.');
+        'No se han podido crear tus tipos de clase. Podés crearlos en Configuración → Mis clases y turnos.');
       // El primer tipo de clase del estudio, si no tenía ninguno. Lo cuenta el
       // servidor porque el panel no ve estos tipos hasta recargar (el asistente
       // no recarga el contexto); los que crea la propietaria a mano los cuenta
