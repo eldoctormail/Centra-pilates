@@ -77,6 +77,7 @@ import { BOTON_BORDE, BOTON_MENU, PestanasVivas } from '@/components/dashboard/v
 import { GraficaAltas } from '@/components/dashboard/grafica-altas';
 import { CifrasClientas, type CifraClientas } from '@/components/clientas/cifras-clientas';
 import { AvisoSinCorreo } from '@/components/clientas/aviso-sin-correo';
+import { FichasPorUnir } from '@/components/clientas/fichas-por-unir';
 import { resumenSinCorreo } from '@/lib/clientas/sin-correo';
 import { METODO_MOVIL } from '@/lib/cobros/metodo-movil';
 
@@ -1453,6 +1454,9 @@ export default function Socios() {
           onCifra={alPulsarCifra}
         />
       )}
+
+      {/* Entraron con una ficha nueva y vacía porque la suya no tenía correo: aquí se unen. */}
+      {vista === 'clientas' && gestionaClientas && dataLoaded && <FichasPorUnir puede />}
 
       {/* Las que no tienen correo no pueden entrar a la app: se dice, con salida (ver quiénes / el enlace). */}
       {vista === 'clientas' && gestionaClientas && studio?.id && dataLoaded && estados.listo && sinCorreo.avisar && !sinNingunaNueva && (
