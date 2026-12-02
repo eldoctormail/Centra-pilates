@@ -1184,6 +1184,8 @@ export interface RowStudios {
   app_muestra_progreso: boolean | null;
   // migr 20261201232050.
   app_pide_valoracion: boolean | null;
+  // migr 20261202113202.
+  guia_pasos_saltados: string[] | null;
 }
 
 export interface RowSuscripciones {
@@ -6322,6 +6324,7 @@ export type StudiosInsert = {
   pedir_valoracion_por_email?: boolean | null | null;
   app_muestra_progreso?: boolean | null | null;
   app_pide_valoracion?: boolean | null | null;
+  guia_pasos_saltados?: string[] | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6502,6 +6505,7 @@ export type StudiosUpdate = {
   pedir_valoracion_por_email?: boolean | null | null;
   app_muestra_progreso?: boolean | null | null;
   app_pide_valoracion?: boolean | null | null;
+  guia_pasos_saltados?: string[] | null | null;
 }
 
 export type SuscripcionesInsert = {
