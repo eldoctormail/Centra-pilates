@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 // unitario, así que se fija el CABLEADO: cada paso por el que tiene que pasar el ajuste hasta la app.
 const leer = (f: string) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 
-test('la migración añade las dos columnas encendidas de serie y las deja escribir', () => {
+test('la migración agrega las dos columnas encendidas de serie y las deja escribir', () => {
   const m = leer('supabase/migrations/20261201232050_app_alumna_secciones_inicio.sql');
   assert.match(m, /app_muestra_progreso boolean not null default true/);
   assert.match(m, /app_pide_valoracion boolean not null default true/);

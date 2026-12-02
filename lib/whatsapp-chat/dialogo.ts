@@ -1,4 +1,4 @@
-// Reservar y cancelar por el chat de WhatsApp del estudio (la alumna escribe, Tentare contesta).
+// Reservar y cancelar por el chat de WhatsApp del estudio (la alumna escribe, Centra contesta).
 //
 // PURO a propósito, sin base de datos ni red: `lib/db/supabase-data-admin.ts` importa `server-only`, que revienta bajo
 // `node --test`. Aquí solo se INTERPRETA lo que llega y se REDACTA lo que sale; lo que escribe (reservar, cancelar) vive en
@@ -53,7 +53,7 @@ function sinTildes(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-/** Un id de reserva o de clase tal y como los genera Tentare: sin espacios ni nada raro. */
+/** Un id de reserva o de clase tal y como los genera Centra: sin espacios ni nada raro. */
 const ID_SEGURO = /^[A-Za-z0-9_-]{1,80}$/;
 
 function intencionDeId(id: string): Intencion | null {
@@ -89,7 +89,7 @@ export function interpretarMensaje(m: MensajeEntrante): Intencion {
   if (m.type === 'text') {
     const t = sinTildes(m.text?.body ?? '');
     if (/\b(cancel|anul|no voy|no puedo|no podre|no llego)/.test(t)) return { tipo: 'listar-cancelables' };
-    if (/\b(reserv|apunt|quiero ir|hueco|plaza)/.test(t)) return { tipo: 'listar-reservables' };
+    if (/\b(reserv|apunt|anot|turno|quiero ir|hueco|plaza|lugar)/.test(t)) return { tipo: 'listar-reservables' };
   }
   return { tipo: 'menu' };
 }
@@ -106,17 +106,17 @@ export interface ClaseResumen { sesionId: string; nombre: string; inicioISO: str
 
 export const textos = {
   saludo: (nombre: string | null, estudio: string) =>
-    `¡Hola${nombre ? `, ${nombre}` : ''}! Soy el asistente de ${estudio}. ¿Qué quieres hacer?`,
+    `¡Hola${nombre ? `, ${nombre}` : ''}! Soy el asistente de ${estudio}. ¿Qué querés hacer?`,
   noTeConozco: (estudio: string) =>
-    `No encuentro tu número en ${estudio}. Escríbenos desde el móvil con el que te diste de alta, o entra en tu app para reservar.`,
+    `No encuentro tu número en ${estudio}. Escribinos desde el celular con el que te diste de alta, o entrá en tu app para reservar.`,
   numeroRepetido: (estudio: string) =>
-    `Tu número aparece en más de una ficha de ${estudio}, así que por aquí no puedo tocar tus reservas sin equivocarme. Entra en tu app o avisa al estudio.`,
-  sinReservas: 'No tienes ninguna clase próxima reservada.',
-  sinClases: 'No hay clases con plaza en los próximos días. Mira la app por si hay más.',
-  elegirCancelar: 'Estas son tus próximas clases. ¿Cuál quieres cancelar?',
-  elegirReservar: 'Estas son las próximas clases. ¿A cuál te apuntas?',
+    `Tu número aparece en más de una ficha de ${estudio}, así que por acá no puedo tocar tus reservas sin equivocarme. Entrá en tu app o avisá al estudio.`,
+  sinReservas: 'No tenés ninguna clase próxima reservada.',
+  sinClases: 'No hay clases con plaza en los próximos días. Mirá la app por si hay más.',
+  elegirCancelar: 'Estas son tus próximas clases. ¿Cuál querés cancelar?',
+  elegirReservar: 'Estas son las próximas clases. ¿A cuál te anotás?',
   confirmarCancelacion: (c: ClaseResumen) =>
-    `Antes de cancelar, revisa los datos:\n\n*${c.nombre}*\n${cuandoCorto(c.inicioISO)}\n\nTu lugar queda libre para otra persona. ¿Confirmas la cancelación?`,
+    `Antes de cancelar, revisá los datos:\n\n*${c.nombre}*\n${cuandoCorto(c.inicioISO)}\n\nTu lugar queda libre para otra persona. ¿Confirmás la cancelación?`,
   cancelada: (c: ClaseResumen, extra: { tardia: boolean; bonoDevuelto: boolean }) => {
     const base = `Listo. Cancelamos tu clase de *${c.nombre}* del ${cuandoCorto(c.inicioISO)}.`;
     if (extra.tardia && !extra.bonoDevuelto) return `${base}\n\nComo ha sido fuera del plazo de cancelación, la sesión no se devuelve a tu bono.`;
@@ -125,9 +125,9 @@ export const textos = {
   },
   yaCancelada: 'Esa clase ya estaba cancelada.',
   mantenida: 'Perfecto, mantenemos tu clase.',
-  reservada: (c: ClaseResumen) => `Hecho. Te hemos apuntado a *${c.nombre}* · ${cuandoCorto(c.inicioISO)}.`,
+  reservada: (c: ClaseResumen) => `Hecho. Te hemos anotado a *${c.nombre}* · ${cuandoCorto(c.inicioISO)}.`,
   enListaDeEspera: (c: ClaseResumen) => `La clase *${c.nombre}* · ${cuandoCorto(c.inicioISO)} está completa: te hemos puesto en la lista de espera.`,
   noSePuedeAqui: (enlaceApp: string | null) =>
-    `Esto no lo puedo hacer por aquí.${enlaceApp ? ` Hazlo desde tu app: ${enlaceApp}` : ' Habla con el estudio.'}`,
-  fallo: 'Ahora mismo no he podido hacerlo. Inténtalo en unos minutos o escribe al estudio.',
+    `Esto no lo puedo hacer por acá.${enlaceApp ? ` Hacelo desde tu app: ${enlaceApp}` : ' Hablá con el estudio.'}`,
+  fallo: 'Ahora mismo no he podido hacerlo. Intentalo en unos minutos o escribí al estudio.',
 } as const;

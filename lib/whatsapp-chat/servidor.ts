@@ -156,7 +156,7 @@ async function cancelarEjecutar(c: Contexto, socia: Socia, reservaId: string) {
 async function puedeReservarPorAqui(c: Contexto, socia: Socia): Promise<boolean> {
   if (await bloqueoPorSuspension(c.studioId)) return false;
   const { data: st } = await c.admin.from('studios').select('pagina_publica_oculta').eq('id', c.studioId).maybeSingle();
-  // Con la página oculta no se reserva desde fuera de Tentare (decisión ya tomada para el widget): tampoco por aquí.
+  // Con la página oculta no se reserva desde fuera de Centra (decisión ya tomada para el widget): tampoco por aquí.
   if (!st || st.pagina_publica_oculta) return false;
   if (await bloqueoPorPreguntasAlta(c.studioId, socia.id, 'reservar')) return false;
   return true;
@@ -170,7 +170,7 @@ async function reservar(c: Contexto, socia: Socia, sesionId: string) {
   if ('error' in res) {
     // El texto del rechazo ya es el que ve la alumna en su app («Esta clase está completa», «No tienes un plan que cubra
     // esta clase»…). Si lo que le falta es comprar algo, la salida es la app: por aquí no se cobra.
-    await enviarWhatsAppTexto(c.creds, c.de, `${res.error}${c.urlApp ? `\n\nSi necesitas un plan o un bono, lo tienes en tu app: ${c.urlApp}` : ''}`);
+    await enviarWhatsAppTexto(c.creds, c.de, `${res.error}${c.urlApp ? `\n\nSi necesitás un plan o un bono, lo tenés en tu app: ${c.urlApp}` : ''}`);
     return;
   }
   const enEspera = res.estado === 'LISTA_ESPERA';

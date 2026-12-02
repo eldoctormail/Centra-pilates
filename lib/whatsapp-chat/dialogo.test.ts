@@ -14,7 +14,7 @@ test('un texto que habla de cancelar lleva a la lista de clases a cancelar, con 
 
 test('un texto que habla de reservar lleva a la lista de clases con plaza', () => {
   assert.deepEqual(interpretarMensaje(texto('Quiero reservar una clase')), { tipo: 'listar-reservables' });
-  assert.deepEqual(interpretarMensaje(texto('apúntame a la de las 18')), { tipo: 'listar-reservables' });
+  assert.deepEqual(interpretarMensaje(texto('anotame a la de las 18')), { tipo: 'listar-reservables' });
 });
 
 test('cancelar gana a reservar si el texto dice las dos cosas: nunca se adivina una acción que escribe al revés', () => {
@@ -38,7 +38,7 @@ test('los botones y las filas de lista llevan su acción en el id, ida y vuelta'
   assert.deepEqual(interpretarMensaje(lista(ids.reservar('ses-9'))), { tipo: 'reservar', sesionId: 'ses-9' });
 });
 
-test('un id de botón raro, vacío o con caracteres que no genera Tentare no ejecuta nada: cae al menú', () => {
+test('un id de botón raro, vacío o con caracteres que no genera Centra no ejecuta nada: cae al menú', () => {
   assert.deepEqual(interpretarMensaje(boton('c2:')), { tipo: 'menu' });
   assert.deepEqual(interpretarMensaje(boton("c2:x'; drop table reservas;--")), { tipo: 'menu' });
   assert.deepEqual(interpretarMensaje(boton('c2:' + 'a'.repeat(200))), { tipo: 'menu' });

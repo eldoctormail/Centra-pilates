@@ -23,7 +23,7 @@ const FILAS = [
   {
     campo: 'appPideValoracion' as const,
     titulo: 'Pedir valorar la última clase',
-    frase: 'La pregunta «¿Qué tal la clase?» en su Inicio y en su reserva. El correo y el aviso del móvil se ajustan en «Cómo me comunico».',
+    frase: 'La pregunta «¿Qué tal la clase?» en su Inicio y en su reserva. El correo y el aviso del celular se ajustan en «Cómo me comunico».',
   },
 ];
 
@@ -58,7 +58,7 @@ export function SeccionesDelInicio() {
     <section aria-labelledby={`${base}-t`} data-testid="secciones-del-inicio" className="mb-6 rounded-2xl border border-border bg-card">
       <div className="px-5 pt-4">
         <h3 id={`${base}-t`} className="text-[14px] font-semibold text-foreground">Qué sale en su Inicio</h3>
-        <p className="mt-0.5 text-[12.5px] text-muted-foreground">De serie salen las dos. Apaga las que no quieras que vean tus clientes.</p>
+        <p className="mt-0.5 text-[12.5px] text-muted-foreground">De serie salen las dos. Apagá las que no quieras que vean tus clientes.</p>
       </div>
       <ul className="divide-y divide-border">
         {FILAS.map(f => (
