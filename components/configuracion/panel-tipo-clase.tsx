@@ -346,17 +346,17 @@ export function PanelTipoClase({
 
                 <Campo
                   label="¿Cuántos clientes caben?"
-                  ayuda="Las plazas con las que sale cada sesión. Si lo dejás vacío se usan las de la sala donde la programes."
+                  ayuda="Los lugares con los que sale cada sesión. Si lo dejás vacío se usan los de la sala donde la programes."
                 >
                   <Paso
                     value={form.aforoPorDefecto}
                     onChange={v => setForm(f => ({ ...f, aforoPorDefecto: v }))}
-                    etiqueta="Plazas por defecto"
+                    etiqueta="Lugares por defecto"
                     inicio={8}
                     vacio="Las de la sala"
                   />
                   <p className={cn(ayudaCls, 'mt-1.5')}>
-                    {plazasSiPropias(form.aforoPorDefecto) ? `Cada sesión sale con ${plazasSiPropias(form.aforoPorDefecto)}.` : 'Se usan las plazas de la sala donde la programes.'}
+                    {plazasSiPropias(form.aforoPorDefecto) ? `Cada sesión sale con ${plazasSiPropias(form.aforoPorDefecto)}.` : 'Se usan los lugares de la sala donde la programes.'}
                   </p>
                 </Campo>
 
