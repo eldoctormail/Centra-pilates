@@ -1,6 +1,6 @@
 # Instructivo: levantar Centra con la imagen de GitHub
 
-Paso a paso para poner en marcha (o actualizar) Centra en tu computadora o servidor, usando la imagen que ya compila GitHub (`ghcr.io/eldoctormail/pilates-saas:latest`). No hace falta compilar nada.
+Paso a paso para poner en marcha (o actualizar) Centra en tu computadora o servidor, usando la imagen que ya compila GitHub (`ghcr.io/eldoctormail/centra-pilates:latest`). No hace falta compilar nada.
 
 Supone que Supabase ya está instalado en `~/supabase-project` y que `deploy/.env` ya existe (si no, primero `deploy/README.md`, pasos 1 y 2).
 
@@ -29,8 +29,10 @@ Cada línea que salga es una copia git; la carpeta es lo que está antes de `/.g
 ¿No hay ninguna? Bajala de nuevo:
 
 ```sh
-cd ~ && git clone https://github.com/eldoctormail/pilates-saas.git
+cd ~ && git clone https://github.com/eldoctormail/centra-pilates.git pilates-saas
 ```
+
+(El repo se llama `centra-pilates`, pero la carpeta queda como `~/pilates-saas` para que sirvan todos los comandos de abajo.)
 
 (Ojo: en ese caso tenés que recuperar tu `deploy/.env` de la carpeta vieja, porque no está en GitHub.)
 
@@ -106,7 +108,7 @@ Después reiniciá Supabase: `cd ~/supabase-project && docker compose up -d && c
 Abrí `deploy/.env` y dejá esta línea así (sin `#` adelante):
 
 ```
-APP_IMAGE=ghcr.io/eldoctormail/pilates-saas:latest
+APP_IMAGE=ghcr.io/eldoctormail/centra-pilates:latest
 ```
 
 Sin esto, Docker busca una imagen local llamada `tentare-app:local` que no existe y da:
@@ -121,7 +123,7 @@ Para comprobarlo: `grep APP_IMAGE deploy/.env`.
 
 La imagen está privada en GitHub. Dos salidas:
 
-- **Hacerla pública (lo más simple, no tiene secretos):** en GitHub, tu perfil › **Packages** › `pilates-saas` › **Package settings** › **Change visibility** › **Public**.
+- **Hacerla pública (lo más simple, no tiene secretos):** en GitHub, tu perfil › **Packages** › `centra-pilates` › **Package settings** › **Change visibility** › **Public**.
 - **Dejarla privada e iniciar sesión:** creá un token en GitHub (Settings › Developer settings › Personal access tokens › Tokens (classic)) con el permiso `read:packages`, y en la máquina:
 
   ```sh

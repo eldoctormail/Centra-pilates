@@ -42,6 +42,9 @@ env:
 
 jobs:
   sincronizar:
+    # Solo en el original: en Centra no hay apps de tienda, y cada 30 minutos
+    # gastaría ~1.400 minutos de Actions al mes sin hacer nada.
+    if: github.repository == 'EcomRodrii/pilates-saas'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:

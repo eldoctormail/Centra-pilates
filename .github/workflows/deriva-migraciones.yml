@@ -21,6 +21,8 @@ on:
 jobs:
   deriva:
     name: Repo ↔ producción
+    # En Centra solo corre a mano o si hay secreto: el diario sin base gasta minutos.
+    if: github.repository == 'EcomRodrii/pilates-saas' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -119,6 +121,8 @@ jobs:
   # hace falta ampliar sus permisos.
   rls-sin-activar:
     name: RLS sin activar
+    # En Centra solo corre a mano o si hay secreto: el diario sin base gasta minutos.
+    if: github.repository == 'EcomRodrii/pilates-saas' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

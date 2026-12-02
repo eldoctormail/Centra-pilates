@@ -15,7 +15,7 @@ services:
         NEXT_PUBLIC_LOCALE: ${NEXT_PUBLIC_LOCALE:-}
         NEXT_PUBLIC_MONEDA: ${NEXT_PUBLIC_MONEDA:-}
     # Con APP_IMAGE en deploy/.env (la que compila GitHub, p. ej.
-    # ghcr.io/eldoctormail/pilates-saas:latest) se descarga con
+    # ghcr.io/eldoctormail/centra-pilates:latest) se descarga con
     # `docker compose pull app` y el servidor no compila nada. Sin ella, se
     # compila acá como siempre.
     image: ${APP_IMAGE:-tentare-app:local}
