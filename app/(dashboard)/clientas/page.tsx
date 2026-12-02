@@ -21,6 +21,8 @@ import { ERROR_GENERICO } from '@/lib/errores';
 import { calcularEstadoSuscripcion, textoCaducidad } from '@/lib/suscripcion-estado';
 import { saldoBonosPorSocia } from '@/lib/clientas/saldo-bonos';
 import type { Socio, NivelSemaforo, Suscripcion, PlanTarifa, MetodoCobro } from '@/lib/types';
+import { MarcoFormulario } from '@/components/configuracion/tipo-clase/marco';
+import { Tarjeta, botonPrincipal, botonSecundario, campoCls } from '@/components/configuracion/tipo-clase/piezas';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { DialogoPlazaFija } from '@/components/plazas-fijas/dialogo-plaza-fija';
 import { textoClasesFijasGuardadas } from '@/lib/plazas-fijas-guardadas';
@@ -204,7 +206,7 @@ function FF({
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <label htmlFor={htmlFor} className="block text-[13px] font-[450] leading-5 text-foreground">
         {label}{required && <span className="text-destructive"> *</span>}
       </label>
       {description && (
@@ -2147,23 +2149,68 @@ export default function Socios() {
       )}
 
       {/* ── Modal: Nueva / Editar clienta ─────────────────────────────────────── */}
-      <Dialog
+      <MarcoFormulario
         open={showForm !== null}
-        onOpenChange={(open) => { if (!open) resetModal(); }}
+        onClose={resetModal}
+        etiqueta={showForm === 'nueva' ? 'Nuevo cliente' : 'Editar cliente'}
+        miga="Clientes"
+        titulo={showForm === 'nueva' ? 'Nuevo cliente' : 'Editar cliente'}
+        descripcion={showForm === 'nueva' ? 'Sus datos, su plan y su aceptación, en un solo paso.' : 'Cambia sus datos de contacto y su ficha.'}
+        errorGuardar={errorGuardar}
+        atajo={showForm === 'nueva' ? 'crear' : 'guardar'}
+        onAtajo={() => {
+          if (guardando || !form.nombre || !form.apellidos || (showForm === 'nueva' && !aceptado)) return;
+          void (showForm === 'nueva' ? handleCrear() : handleEditar());
+        }}
+        aside={
+          <section data-slot="card" className="rounded-2xl bg-card p-4 sm:p-5" aria-label="Vista previa">
+            <h3 className="mb-3 text-[13px] font-semibold leading-5 text-foreground">Su ficha</h3>
+            <div className="flex items-center gap-3 rounded-xl bg-[var(--pn-superficie-2,var(--muted))] p-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-[14px] font-semibold text-primary-foreground" aria-hidden="true">
+                {((form.nombre.trim()[0] ?? '') + (form.apellidos.trim()[0] ?? '')).toUpperCase() || '?'}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[14px] font-semibold leading-5 text-foreground">{`${form.nombre} ${form.apellidos}`.trim() || 'Nombre y apellidos'}</p>
+                <p className="truncate text-[12px] leading-4 text-muted-foreground">{form.email.trim() || 'Sin correo todavía'}</p>
+                <p className="truncate text-[12px] leading-4 text-muted-foreground">{form.telefono.trim() || 'Sin teléfono'}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-[12px] leading-4 text-muted-foreground">
+              {showForm === 'nueva'
+                ? 'Sin correo no entra a la app ni recibe avisos hasta que se lo pongas en su ficha.'
+                : 'Los cambios se ven en su ficha al guardar.'}
+            </p>
+          </section>
+        }
+        pie={
+          <>
+            <button type="button" onClick={resetModal} className={cn(botonSecundario, 'sm:flex-none')}>
+              Cancelar
+            </button>
+            <button
+              type="button"
+              onClick={showForm === 'nueva' ? handleCrear : handleEditar}
+              disabled={guardando || !form.nombre || !form.apellidos || (showForm === 'nueva' && !aceptado)}
+              className={cn(botonPrincipal, 'sm:flex-none')}
+            >
+              {guardando && <Loader2 size={14} className="animate-spin" />}
+              {guardando
+                ? 'Guardando…'
+                : showForm === 'nueva'
+                  ? (firma.trim() ? 'Crear cliente y firmar' : 'Crear cliente')
+                  : 'Guardar cambios'}
+            </button>
+          </>
+        }
       >
-        <DialogContent className="max-w-lg">
-          <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-foreground flex items-center gap-2">
-              {showForm === 'nueva' ? 'Nuevo cliente' : 'Editar cliente'}
-            </DialogTitle>
-          </DialogHeader>
 
           {/* ── Datos de la clienta ───
               Alta en UN paso (evaluación del 13-sep): datos, aceptación y firma
               en la misma pantalla. Antes eran dos («Datos» → «Contrato») y con la
               alumna delante en recepción el segundo se hacía largo. */}
           {(showForm === 'editar' || showForm === 'nueva') && (
-            <div className="space-y-3.5 mt-2">
+            <>
+              <Tarjeta titulo="Datos del cliente">
               {/* P2 (auditoría de producto): el panel es `w-full` por debajo de
                   `lg` (components/ui/dashboard-drawer.tsx) — a 375px de ancho
                   esto cramaba dos campos en ~170px cada uno. Mismo patrón
@@ -2172,7 +2219,7 @@ export default function Socios() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <FF label="Nombre" required>
                   <input
-                    className={inputCls}
+                    className={campoCls}
                     placeholder="Laura"
                     value={form.nombre}
                     onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
@@ -2180,7 +2227,7 @@ export default function Socios() {
                 </FF>
                 <FF label="Apellidos" required>
                   <input
-                    className={inputCls}
+                    className={campoCls}
                     placeholder="Martínez García"
                     value={form.apellidos}
                     onChange={(e) => setForm((f) => ({ ...f, apellidos: e.target.value }))}
@@ -2189,7 +2236,7 @@ export default function Socios() {
               </div>
               <FF label="Género" description="Solo cambia cómo se escribe en el panel: «cliente fijo» o «cliente fijo», «cliente» o «alumno». Sin indicar se escribe en femenino.">
                 <select
-                  className={inputCls}
+                  className={campoCls}
                   value={form.genero}
                   onChange={(e) => setForm((f) => ({ ...f, genero: generoDe(e.target.value) ?? '' }))}
                 >
@@ -2206,7 +2253,7 @@ export default function Socios() {
               <FF label="Email (opcional)" description="Con esto entra al portal y recibe recordatorios y facturas. Si no lo tenés ahora, dejalo vacío y agregalo después en su ficha.">
                 <input
                   type="email"
-                  className={inputCls}
+                  className={campoCls}
                   placeholder="laura@ejemplo.com"
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
@@ -2215,7 +2262,7 @@ export default function Socios() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <FF label="Teléfono" description="Para avisos por WhatsApp, si el estudio los tiene activados.">
                   <input
-                    className={inputCls}
+                    className={campoCls}
                     placeholder={TELEFONO_EJEMPLO}
                     value={form.telefono}
                     onChange={(e) => setForm((f) => ({ ...f, telefono: e.target.value }))}
@@ -2224,7 +2271,7 @@ export default function Socios() {
                 {veDatosPrivados && (
                   <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`} description="Solo hace falta si vas a facturarle. Se puede agregar más adelante.">
                     <input
-                      className={inputCls}
+                      className={campoCls}
                       placeholder="12345678A"
                       value={form.nif}
                       onChange={(e) => setForm((f) => ({ ...f, nif: e.target.value }))}
@@ -2238,14 +2285,15 @@ export default function Socios() {
                     campos={camposPersonalizados}
                     values={form.camposExtra}
                     onChange={(id, v) => setForm(f => ({ ...f, camposExtra: { ...f.camposExtra, [id]: v } }))}
-                    inputClassName={inputCls}
+                    inputClassName={campoCls}
                   />
                 </div>
               )}
+              </Tarjeta>
               {/* Elegir plan aquí genera la primera factura: es dinero, no alta.
                   El manager da de alta clientas pero no cobra, así que ve el
                   formulario sin este campo. */}
-              {mueveDinero && (
+              {mueveDinero && (<Tarjeta titulo="Plan y cobro">
               <FF label="Plan / Tarifa" description={(() => {
                 const base = 'Le crea su plan y su primer recibo. Vos decís si ya te lo ha pagado.';
                 // Cobro proporcional: se dice ANTES de guardar lo que se le va a cobrar y por qué.
@@ -2256,7 +2304,7 @@ export default function Socios() {
                 return `${base} ${pr.frase}`;
               })()}>
                 <select
-                  className={selectCls}
+                  className={cn(campoCls, 'appearance-none')}
                   value={form.planId}
                   onChange={(e) => setForm((f) => ({ ...f, planId: e.target.value }))}
                 >
@@ -2268,11 +2316,10 @@ export default function Socios() {
                   ))}
                 </select>
               </FF>
-              )}
               {/* ¿Ya te ha pagado? Antes no se preguntaba: el recibo salía
                   siempre COBRADO, sin método, y sumaba a los ingresos del mes
                   dinero que no había entrado en el banco. */}
-              {mueveDinero && form.planId && showForm === 'nueva' && (
+              {form.planId && showForm === 'nueva' && (
                 <FF label="¿Ya te ha pagado?" description={emiteFacturas(studio?.modoFacturacion) ? 'Marca «Todavía no» y el recibo queda pendiente en Cobros. La factura se emite cuando lo cobres.' : 'Marca «Todavía no» y el recibo queda pendiente en Cobros.'}>
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -2304,7 +2351,7 @@ export default function Socios() {
                   </div>
                   {form.cobroPagado && (
                     <select
-                      className={`${selectCls} mt-2`}
+                      className={cn(campoCls, 'mt-2')}
                       aria-label="Cómo te lo ha pagado"
                       value={form.cobroMetodo}
                       onChange={(e) => setForm((f) => ({ ...f, cobroMetodo: e.target.value as Exclude<MetodoCobro, 'SEPA'> }))}
@@ -2325,12 +2372,13 @@ export default function Socios() {
                   </p>
                 </div>
               )}
-            </div>
+              </Tarjeta>)}
+            </>
           )}
 
           {/* ── Política de privacidad + contrato (mismo paso) ─── */}
           {showForm === 'nueva' && (
-            <div className="space-y-3.5 mt-4 pt-4 border-t border-border">
+            <Tarjeta titulo="Aceptación y firma">
               {/* El texto va PLEGADO: está a un clic para leerlo entero, pero no
                   obliga a recorrerlo con la alumna delante. La aceptación sigue
                   siendo obligatoria para crear la clienta. */}
@@ -2422,50 +2470,18 @@ export default function Socios() {
                   </div>
                 )
               )}
-            </div>
-          )}
-
-          {errorGuardar && (
-            <p className="flex items-start gap-2 mt-4 p-2.5 rounded-lg bg-red-50 text-[12px] text-red-700">
-              <AlertTriangle size={14} className="shrink-0 mt-0.5" />
-              <span>{errorGuardar}</span>
-            </p>
+            </Tarjeta>
           )}
 
           {/* "Siguiente" se queda deshabilitado en silencio si falta algún
               obligatorio (#865) — este aviso dice cuál, en vez de dejar que
               el botón "no haga nada" sin explicación. */}
           {showForm === 'nueva' && (!form.nombre || !form.apellidos || !aceptado) && (
-            <p className="mt-3 text-[11px] text-muted-foreground">
+            <p className="px-1 text-[12px] leading-4 text-muted-foreground">
               Falta {[!form.nombre && 'Nombre', !form.apellidos && 'Apellidos', !aceptado && 'aceptar la política y las condiciones'].filter(Boolean).join(', ')} para crearla.
             </p>
           )}
-
-          {/* ── Actions ─── */}
-          <div className="flex gap-2 mt-5">
-            <button
-              onClick={resetModal}
-              className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted transition-colors"
-            >
-              Cancelar
-            </button>
-              <button
-                onClick={showForm === 'nueva' ? handleCrear : handleEditar}
-                disabled={
-                  guardando || !form.nombre || !form.apellidos || (showForm === 'nueva' && !aceptado)
-                }
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95 transition-colors"
-              >
-                {guardando && <Loader2 size={14} className="animate-spin" />}
-                {guardando
-                  ? 'Guardando…'
-                  : showForm === 'nueva'
-                    ? (firma.trim() ? 'Crear cliente y firmar' : 'Crear cliente')
-                    : 'Guardar cambios'}
-              </button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      </MarcoFormulario>
 
       {/* ── Tras dar una cuota: ¿viene siempre a la misma clase? ─────────────── */}
       <Dialog open={ofrecerPlazaFija !== null} onOpenChange={(open) => { if (!open) setOfrecerPlazaFija(null); }}>
