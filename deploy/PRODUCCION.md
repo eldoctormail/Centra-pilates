@@ -56,7 +56,7 @@ Primero comprueba que no falte nada:
 
 Si algo falla, no toca nada. También avisa si el token de Mercado Pago es de prueba o falta Resend.
 
-Después pone las direcciones, enciende el túnel, aplica las migraciones y vuelve a compilar la app: en la Pi, con Supabase parado mientras compila.
+Después pone las direcciones, enciende el túnel, aplica las migraciones y vuelve a compilar la app (en la Pi, con Supabase parado mientras compila), o descarga la de GitHub si `APP_IMAGE` está puesta.
 
 Al terminar, cargá en Mercado Pago (modo producción › Webhooks › evento **Pagos**) la dirección que muestra:
 
@@ -180,10 +180,10 @@ La base de ahora no se borra: queda en `volumes/db/data.antes-de-restaurar-…`.
 ```sh
 git pull                                       # desde tu fork
 deploy/scripts/migrar.sh ~/supabase-project
-# En la Pi: parar Supabase para compilar (deploy/README.md › Raspberry Pi)
-cd deploy && docker compose build app && docker compose up -d
-# Con APP_IMAGE (la imagen de GitHub, deploy/README.md), en vez de compilar:
-# cd deploy && docker compose pull app && docker compose up -d
+# Con APP_IMAGE (la imagen de GitHub, deploy/README.md; sirve también en la Pi):
+cd deploy && docker compose pull app && docker compose up -d
+# Sin APP_IMAGE, compilando (en la Pi, con Supabase parado: deploy/README.md › Raspberry Pi):
+# cd deploy && docker compose build app && docker compose up -d
 ```
 
 Hacé una copia antes de actualizar: `sudo systemctl start tentare-copia`.
