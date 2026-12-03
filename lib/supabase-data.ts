@@ -5,7 +5,7 @@ import type { FilaCobrada } from '@/lib/billing/export-cobrado';
 import { paginarTodo } from '@/lib/paginar-todo';
 import { normalizarDiasMinimos } from '@/lib/billing/prorrateo';
 import { unaVez } from '@/lib/una-vez';
-import { esJwtCaducado, esSesionAnonimaInesperada } from '@/lib/recuperar-sesion';
+import { esFalloDeSesion } from '@/lib/recuperar-sesion';
 import { mapLimit } from '@/lib/concurrency';
 import { supabase } from '@/lib/db/supabase';
 import { actualizarFilaStudio } from '@/lib/db/actualizar-studio';
@@ -251,6 +251,11 @@ export async function fetchAllRows<T>(
       // compañía) — mismo filtro que ya usa reportDbError() más abajo.
       // (M-11: el reintento de 504 transitorios vive en paginar-todo.ts.)
       if (esErrorDeRedCliente(error)) return;
+      // Sesión caducada o perdida: misma recuperación que reportDbError (en servidor no hay recuperador y sí va a Sentry).
+      if (esFalloDeSesion(error) && jwtCaducadoListener) {
+        try { jwtCaducadoListener({ recargable: false }); } catch { /* nunca romper la lectura */ }
+        return;
+      }
       capturarMensaje('fetchAllRows: fallo leyendo una página', 'error', {
         tags: { area: 'supabase-data', tabla },
         extra: { studioId, desde, error: error.message, reintentado },
@@ -369,7 +374,7 @@ export function reportDbError(tag: string, error: unknown, opts?: { escrituraVis
   // JAVASCRIPT-NEXTJS-29: mismo camino de recuperación que el JWT caducado —
   // ver el comentario de `esSesionAnonimaInesperada`, que es la otra forma en
   // que "la sesión murió sin que la pestaña se enterase a tiempo" se presenta.
-  if ((esJwtCaducado(error) || esSesionAnonimaInesperada(error)) && jwtCaducadoListener) {
+  if (esFalloDeSesion(error) && jwtCaducadoListener) {
     try {
       jwtCaducadoListener({ recargable: opts?.recargaTrasSesion === true });
     } catch {
@@ -413,6 +418,8 @@ export function reportDbError(tag: string, error: unknown, opts?: { escrituraVis
 // eso no basta — necesita saber si guardó ANTES de que le enseñemos el dato. Las
 // escrituras de ese tipo devuelven `ResultadoEscritura` y quien llama decide.
 const ESCRITURA_OK: ResultadoEscritura = { ok: true };
+const MENSAJE_CORREO_EN_OTRA_FICHA = 'Ese correo ya está en otra ficha: buscala en Clientes por el correo. Si es la que se creó vacía al entrar en la app, dejá esta sin correo y unilas desde el aviso de arriba.';
+const MENSAJE_RESERVA_CAMBIADA = 'Esta reserva ya había cambiado. Recargá la página para ver cómo está.';
 
 /**
  * El cuerpo de error de una ruta propia (`/api/...`), con el 409 pegado.
@@ -2030,6 +2037,12 @@ export async function dbUpdateSocio(id: string, changes: Partial<Socio>): Promis
   // Solo cambió el NIF: ya está guardado, y un UPDATE vacío sería un error.
   if (Object.keys(db).length === 0) return ESCRITURA_OK;
   const { error } = await supabase.from('socios').update(db).eq('id', id);
+  // Correo que ya está en otra ficha: no es una avería y tiene salida, así que se dice cuál y no va a Sentry. Pasa sobre
+  // todo con la ficha vacía que nace cuando la clienta entra en la app con un correo que la suya no tenía.
+  if (error?.code === '23505' && /uq_socios_studio_email/i.test(error.message)) {
+    console.error('[dbUpdateSocio]', error);
+    return { ok: false, error: MENSAJE_CORREO_EN_OTRA_FICHA };
+  }
   return error ? falloEscritura('[dbUpdateSocio]', error) : ESCRITURA_OK;
 }
 
@@ -3388,6 +3401,12 @@ export async function dbUpdateReserva(
   const { data, error } = await query.select('id');
   if (error) return falloEscritura('[dbUpdateReserva]', error);
   if (!data?.length) {
+    // Con estado esperado, lo normal es que la pantalla esté atrasada (el barrido ya la marcó, o lo hizo otra persona):
+    // no es falta de permiso ni avería.
+    if (estadoEsperado) {
+      const { data: ahora } = await supabase.from('reservas').select('estado').eq('id', id).maybeSingle();
+      if (ahora && ahora.estado !== estadoEsperado) return { ok: false, error: MENSAJE_RESERVA_CAMBIADA };
+    }
     // `code: '42501'` para que `mensajeDeFalloAlGuardar` diga "no tienes
     // permiso" en vez de un genérico: la causa abrumadoramente más probable de
     // 0 filas aquí es la RLS (una instructora sobre una clase que no es suya)
