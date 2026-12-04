@@ -217,13 +217,13 @@ Ojo: con la imagen de GitHub, estos tres **se graban al compilar en GitHub**, no
 
 ---
 
-## 8. Mac con Apple Silicon (M1, M2, M3, M4)
+## 8. Raspberry Pi y Mac con chip Apple (ARM)
 
-La imagen de GitHub es para procesadores Intel/AMD (x86). En un Mac con chip Apple corre **emulada**: anda, pero arranca más lento y usa más CPU y memoria. Para probar está bien; para usarlo todos los días conviene un servidor x86 (por ejemplo una VPS de Hetzner).
+La imagen de GitHub sale en dos versiones: para procesadores Intel/AMD (x86, la mayoría de las VPS) y para ARM de 64 bits (Raspberry Pi 5, Mac M1 a M4). Docker baja sola la que corresponde, con la misma línea `APP_IMAGE`: no hay que cambiar nada ni compilar.
 
-Para que la emulación ande mejor, en Docker Desktop: Settings › General › **Use Rosetta for x86_64/amd64 emulation on Apple Silicon** (activado). Y en Settings › Resources, dale a Docker 8 GB de memoria o más.
+Para comprobar cuál bajó: `docker image inspect ghcr.io/eldoctormail/centra-pilates:latest --format '{{.Architecture}}'` (dice `amd64` o `arm64`).
 
-Si `docker compose pull` avisa algo como `platform (linux/amd64) does not match the detected host platform`, es solo un aviso: sigue andando.
+En el Mac, dale a Docker 8 GB de memoria o más (Docker Desktop › Settings › Resources).
 
 ---
 

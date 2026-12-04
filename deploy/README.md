@@ -27,11 +27,11 @@ No hace falta Node en el servidor: `migrar.sh` aplica las migraciones con `psql`
 
 ### Raspberry Pi
 
-Pensado para una Raspberry Pi 5 de 8 GB, todavía sin probar en una. Las imágenes que se usan publican versión ARM de 64 bits; si alguna no la tuviera, `docker compose pull` lo dice en el acto. Lo que importa:
+Pensado para una Raspberry Pi 5 de 8 GB, todavía sin probar en una. Las imágenes que se usan publican versión ARM de 64 bits, incluida la de la app que compila GitHub (ver «Usar la imagen que compila GitHub»): con `APP_IMAGE` puesta, la Pi no compila nada. Lo que importa:
 
 - **Raspberry Pi OS de 64 bits** (`uname -m` tiene que decir `aarch64`).
 - **La base en un SSD**, no en la tarjeta SD. Postgres escribe todo el tiempo y una SD se gasta y va lenta. Sirve un NVMe con su placa, o un SSD por USB 3. Lo más simple es arrancar el sistema entero desde el SSD.
-- **Swap de 4 GB o más**, porque compilar la app pide hasta 6 GB de memoria. En Raspberry Pi OS, en `/etc/dphys-swapfile`:
+- **Swap de 4 GB o más**, por si compilás la app en la Pi (pide hasta 6 GB de memoria). Con la imagen de GitHub no hace falta, pero no estorba. En Raspberry Pi OS, en `/etc/dphys-swapfile`:
 
   ```sh
   CONF_SWAPSIZE=4096
@@ -39,7 +39,7 @@ Pensado para una Raspberry Pi 5 de 8 GB, todavía sin probar en una. Las imágen
   ```
 
   Después, `sudo systemctl restart dphys-swapfile`.
-- **Compilar con Supabase parado.** La compilación y Supabase no entran juntos en 8 GB. El ensayo ya lo hace solo. A mano:
+- **Si compilás en la Pi (sin `APP_IMAGE`), con Supabase parado.** La compilación y Supabase no entran juntos en 8 GB. El ensayo ya lo hace solo. A mano:
 
   ```sh
   cd ~/supabase-project && docker compose stop
@@ -48,7 +48,7 @@ Pensado para una Raspberry Pi 5 de 8 GB, todavía sin probar en una. Las imágen
   ```
 
   La primera compilación tarda bastante: media hora o más.
-- **Refrigeración activa** (el ventilador oficial): con la compilación al 100 % de CPU, sin ventilador se frena.
+- **Refrigeración activa** (el ventilador oficial): Postgres y la app la calientan, y compilando al 100 % de CPU, sin ventilador se frena.
 
 ### Mac con Docker Desktop
 
@@ -259,7 +259,7 @@ Una sola vez:
 3. En tu perfil de GitHub › **Packages** › `centra-pilates` › **Package settings**, poné la visibilidad en **Public**. La imagen no tiene secretos, y así el servidor la descarga sin iniciar sesión. Si preferís dejarla privada: `docker login ghcr.io` en el servidor con un token de GitHub con permiso `read:packages`.
 4. En `deploy/.env`: `APP_IMAGE=ghcr.io/eldoctormail/centra-pilates:latest`, y después `cd deploy && docker compose pull app && docker compose up -d`.
 
-Los scripts (`produccion.sh`, el ensayo) también la descargan en vez de compilar cuando `APP_IMAGE` está puesta. La imagen es para servidores x86 (Hetzner, la mayoría de las VPS); para una Raspberry Pi hay que seguir compilando en ella. Para volver a una versión anterior, en vez de `latest` usá el commit: `ghcr.io/eldoctormail/centra-pilates:<sha>`.
+Los scripts (`produccion.sh`, el ensayo) también la descargan en vez de compilar cuando `APP_IMAGE` está puesta. La imagen sale para x86 (Hetzner, la mayoría de las VPS) y para ARM de 64 bits (Raspberry Pi 5, Mac con chip Apple): Docker baja sola la de cada máquina. Para volver a una versión anterior, en vez de `latest` usá el commit: `ghcr.io/eldoctormail/centra-pilates:<sha>`.
 
 ## Pasar a dominio
 

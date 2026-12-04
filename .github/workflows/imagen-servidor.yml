@@ -13,6 +13,12 @@
 #   push a main        compila y publica :latest y :<sha>
 #   PR que toca deploy compila y arranca la imagen para probarla, sin publicar
 #   a mano               Actions › Imagen del servidor › Run workflow
+#
+# Dos arquitecturas, cada una en su máquina nativa de GitHub (sin emulación:
+# compilar ARM emulado en x86 pasaría de una hora): amd64 para las VPS y arm64
+# para la Raspberry Pi 5 y los Mac con chip Apple. Cada una se prueba y se
+# publica como :<sha>-<arquitectura>; después `unir` arma :latest y :<sha>
+# con las dos, y Docker baja sola la que corresponde a cada máquina.
 
 name: Imagen del servidor
 
@@ -41,7 +47,16 @@ permissions:
 
 jobs:
   imagen:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arq: amd64
+            maquina: ubuntu-latest
+          - arq: arm64
+            maquina: ubuntu-24.04-arm
+    name: imagen (${{ matrix.arq }})
+    runs-on: ${{ matrix.maquina }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -65,25 +80,23 @@ jobs:
         with:
           context: .
           file: deploy/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/${{ matrix.arq }}
           load: true
-          tags: |
-            ${{ steps.nombre.outputs.imagen }}:latest
-            ${{ steps.nombre.outputs.imagen }}:${{ github.sha }}
+          tags: ${{ steps.nombre.outputs.imagen }}:${{ github.sha }}-${{ matrix.arq }}
           build-args: |
             NEXT_PUBLIC_ZONA_HORARIA=${{ vars.NEXT_PUBLIC_ZONA_HORARIA }}
             NEXT_PUBLIC_LOCALE=${{ vars.NEXT_PUBLIC_LOCALE }}
             NEXT_PUBLIC_MONEDA=${{ vars.NEXT_PUBLIC_MONEDA }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=imagen-${{ matrix.arq }}
+          cache-to: type=gha,mode=max,scope=imagen-${{ matrix.arq }}
 
       # Antes de publicar: que arranque con un .env cualquiera, que conteste y
       # que no quede ningún relleno sin cambiar.
       - name: Probar que arranca
         run: |
           set -eu
-          img="${{ steps.nombre.outputs.imagen }}:${{ github.sha }}"
+          img="${{ steps.nombre.outputs.imagen }}:${{ github.sha }}-${{ matrix.arq }}"
           docker run -d --name prueba -p 3000:3000 \
             -e NEXT_PUBLIC_APP_URL=http://prueba-app.example.com \
             -e NEXT_PUBLIC_SUPABASE_URL=http://prueba-supabase.example.com \
@@ -106,6 +119,36 @@ jobs:
 
       - name: Publicar
         if: github.event_name != 'pull_request'
+        run: docker push "${{ steps.nombre.outputs.imagen }}:${{ github.sha }}-${{ matrix.arq }}"
+
+  # :latest y :<sha> apuntan a las dos arquitecturas. Solo si las dos salieron
+  # bien: con una sola, :latest se quedaría sin la otra y una máquina bajaría
+  # algo que no puede correr.
+  unir:
+    needs: imagen
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Nombre de la imagen
+        id: nombre
+        run: echo "imagen=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Entrar al registro de GitHub
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Unir amd64 y arm64
         run: |
-          docker push "${{ steps.nombre.outputs.imagen }}:${{ github.sha }}"
-          docker push "${{ steps.nombre.outputs.imagen }}:latest"
+          set -eu
+          img="${{ steps.nombre.outputs.imagen }}"
+          sha="${{ github.sha }}"
+          docker buildx imagetools create \
+            -t "$img:$sha" -t "$img:latest" \
+            "$img:$sha-amd64" "$img:$sha-arm64"
+          docker buildx imagetools inspect "$img:latest"
