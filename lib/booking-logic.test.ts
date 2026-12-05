@@ -527,7 +527,7 @@ test('candidatasParaHueco: excluye socias inactivas', () => {
   assert.equal(r.length, 0);
 });
 
-test('candidatasParaHueco: no avisa a quien tiene bono de otro tipo de clase', () => {
+test('candidatasParaHueco: no avisa a quien tiene pack de otro tipo de clase', () => {
   // Caso real: hueco en Reformer. Las dos han venido antes a Reformer y tienen
   // bono activo, pero el de una solo cubre Mat. Avisarla la haría venir para
   // encontrarse con que no puede reservar.

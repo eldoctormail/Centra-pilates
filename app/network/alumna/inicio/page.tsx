@@ -85,7 +85,7 @@ export default function InicioAlumnaNetworkPage() {
                     Ya sos socia de {e.nombre}
                   </p>
                   <p className="text-[12.5px] mt-0.5" style={{ color: NW_MUTED }}>
-                    Tus reservas, bonos y datos viven en tu portal de este estudio, no acá.
+                    Tus reservas, packs y datos viven en tu portal de este estudio, no acá.
                   </p>
                 </div>
                 <Link

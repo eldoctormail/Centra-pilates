@@ -40,9 +40,9 @@ export function TarjetaBono({ bono, saldo, secundaria = false, reservadas, nombr
   const yaReservadas = textoReservadas(reservadas);
   const deQue = textoSaldoDe(saldo);
   return (
-    <section className="card card--pad-lg stack" data-testid="bono-hero" aria-label={`${secundaria ? 'También tenés' : 'Tu bono'}: ${bono.nombre}`} style={{ ['--gap' as string]: 'var(--s-3)' }}>
+    <section className="card card--pad-lg stack" data-testid="bono-hero" aria-label={`${secundaria ? 'También tenés' : 'Tu pack'}: ${bono.nombre}`} style={{ ['--gap' as string]: 'var(--s-3)' }}>
       <div className="row row--between">
-        <p className="t-label" style={{ margin: 0 }}>{secundaria ? 'También tenés' : 'Tu bono'}</p>
+        <p className="t-label" style={{ margin: 0 }}>{secundaria ? 'También tenés' : 'Tu pack'}</p>
         {/* La píldora solo cuando la caducidad importa (un mes o menos); si no, ya lo dice «hasta el …». */}
         {caduca && caduca.dias <= 30 && <span data-testid="bono-caduca-pronto" className={'badge ' + (caduca.aviso ? 'badge--few' : 'badge--neutral')}>{caduca.texto}</span>}
       </div>

@@ -167,7 +167,7 @@ function Vista({ datos: base, acciones, network, showToast, slug, puestos, nombr
           })}
           <li className={e.explora}>
             <h3>Explorá más widgets</h3>
-            <p className={e.suave}>Clase de prueba, bonos, turnos, una clase concreta o la cuenta de tus clientes.</p>
+            <p className={e.suave}>Clase de prueba, packs, turnos, una clase concreta o la cuenta de tus clientes.</p>
             <Link href={widgetsHref} className={e.botonGris}>Ver todos</Link>
           </li>
         </ul>

@@ -169,7 +169,7 @@ export const WIDGETS: readonly Widget[] = [
   {
     id: 'cuenta', estado: 'disponible', categoria: 'reservas', icono: 'UserRound',
     nombre: 'Mi cuenta', respuesta: 'La cuenta de tus clientes',
-    descripcion: 'Sus reservas, sus bonos y su perfil, sin descargar nada.',
+    descripcion: 'Sus reservas, sus packs y su perfil, sin descargar nada.',
     embebido: { tab: 'misreservas', extra: { cuenta: 'completa' } }, pagina: { tab: 'misreservas' },
     metodos: ['iframe', 'popup', 'boton', 'enlace'],
     contenido: ['cuentaInicio'], alto: 560, anchoPopup: 560, textoBoton: 'Mi cuenta',
@@ -189,18 +189,18 @@ export const WIDGETS: readonly Widget[] = [
   {
     id: 'planes', estado: 'disponible', categoria: 'venta', icono: 'BadgeEuro',
     nombre: 'Planes y precios', respuesta: 'Tus precios', principal: true,
-    descripcion: 'Cuotas, bonos y clase suelta, para comparar y pagar con seguridad.',
+    descripcion: 'Cuotas, packs y clase suelta, para comparar y pagar con seguridad.',
     embebido: { tab: 'planes' }, pagina: { ancla: 'bonos-membresias' },
     metodos: ['iframe', 'popup', 'boton', 'enlace'],
     contenido: ['tiposPlan'], alto: 520, anchoPopup: 960, textoBoton: 'Ver precios',
   },
   {
     id: 'bonos', estado: 'disponible', categoria: 'venta', icono: 'Ticket',
-    nombre: 'Bonos y packs', respuesta: 'Bonos y packs',
-    descripcion: 'Solo tus bonos de clases, listos para comprar.',
+    nombre: 'Packs y packs', respuesta: 'Packs y packs',
+    descripcion: 'Solo tus packs de clases, listos para comprar.',
     embebido: { tab: 'planes' }, pagina: { ancla: 'bonos-membresias' },
     metodos: ['iframe', 'popup', 'boton', 'enlace'],
-    contenido: [], alto: 520, anchoPopup: 960, textoBoton: 'Comprar un bono',
+    contenido: [], alto: 520, anchoPopup: 960, textoBoton: 'Comprar un pack',
     tiposPlanFijos: ['BONO'],
   },
   {

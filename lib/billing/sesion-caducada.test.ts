@@ -99,7 +99,7 @@ test('soltar: solo si el recibo sigue anotando a ESA sesión, en la lectura y en
   }
 });
 
-test('mantener: la renovación de un bono no se toca', async () => {
+test('mantener: la renovación de un pack no se toca', async () => {
   const { admin, llamadas } = fakeAdmin({ proximo_reintento: null, es_renovacion: true, entrega_tipo: null, suscripcion_id: 'sus-1' });
   assert.equal(await resolverSesionCaducada(admin, P, async () => 'BONO'), 'mantenida');
   assert.equal(llamadas.length, 1, 'ni un UPDATE');

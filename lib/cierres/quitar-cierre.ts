@@ -50,8 +50,8 @@ export interface AccionCierre {
 /** Lo que NO vuelve, dicho igual en los dos casos. */
 export const LO_QUE_NO_VUELVE =
   'Las clases canceladas no vuelven, ni sus reservas: crealas otra vez si las querés. ' +
-  'Los bonos se quedan con sus días de más y no se avisa a nadie. ' +
-  'Si volvés a cerrar esos días, a los bonos no se les suman otra vez.';
+  'Los packs se quedan con sus días de más y no se avisa a nadie. ' +
+  'Si volvés a cerrar esos días, a los packs no se les suman otra vez.';
 
 /**
  * Qué se ofrece para un cierre. `null` = ya pasó: no hay nada que reabrir, y

@@ -9,7 +9,7 @@ import { enforceRateLimit } from '@/lib/rate-limit';
 const client = new Anthropic();
 
 const SYSTEM_PROMPT = `Sos un asistente de marketing para un estudio de Pilates.
-Recibís un objetivo en lenguaje natural (ej. "recordar a las que se les acaba el bono") y una lista de segmentos de audiencia disponibles con cuántas socias tiene cada uno.
+Recibís un objetivo en lenguaje natural (ej. "recordar a las que se les acaba el pack") y una lista de segmentos de audiencia disponibles con cuántas socias tiene cada uno.
 
 Tu tarea:
 1. Elegí el segmento (el "value" exacto de la lista, ninguno inventado) que mejor encaja con el objetivo.

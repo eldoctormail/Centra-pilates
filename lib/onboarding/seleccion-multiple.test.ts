@@ -28,19 +28,19 @@ test('con el tope lleno, una opción nueva NO sustituye a la primera', () => {
 });
 
 // Regresión del caso que costaba dinero: el estudio se montaba sin bonos.
-test('marcar las tres formas de cobro con tope 2 conserva los bonos', () => {
+test('marcar las tres formas de cobro con tope 2 conserva los packs', () => {
   let sel: string[] = [];
-  const rBonos = alternarSeleccion(sel, 'Bonos de sesiones', 2);
+  const rBonos = alternarSeleccion(sel, 'Packs de sesiones', 2);
   sel = rBonos.seleccion;
   const rCuota = alternarSeleccion(sel, 'Cuota mensual', 2);
   sel = rCuota.seleccion;
   const rSuelta = alternarSeleccion(sel, 'Clase suelta', 2);
 
   assert.equal(rSuelta.topeAlcanzado, true);
-  assert.deepEqual(rSuelta.seleccion, ['Bonos de sesiones', 'Cuota mensual']);
+  assert.deepEqual(rSuelta.seleccion, ['Packs de sesiones', 'Cuota mensual']);
   assert.ok(
-    rSuelta.seleccion.includes('Bonos de sesiones'),
-    'los bonos son el producto principal de un estudio de Pilates: no pueden caerse solos',
+    rSuelta.seleccion.includes('Packs de sesiones'),
+    'los packs son el producto principal de un estudio de Pilates: no pueden caerse solos',
   );
 });
 

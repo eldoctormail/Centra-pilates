@@ -45,12 +45,12 @@ function datos(cambios: Partial<Omit<DatosPuedeReservar, 'estudio'>> & { estudio
 const evaluar = (d: DatosPuedeReservar) => puedeReservarAlumnaNueva(d, AHORA);
 
 const CASOS: { caso: string; d: DatosPuedeReservar; espera: ResultadoPuedeReservar }[] = [
-  { caso: '(1) exige bono, hay uno a la venta que la cubre y Stripe cobra', d: datos(), espera: { estado: 'SI' } },
+  { caso: '(1) exige pack, hay uno a la venta que la cubre y Stripe cobra', d: datos(), espera: { estado: 'SI' } },
   { caso: '(2) lo mismo sin Stripe: la evaluación del 13-sep', d: datos({ stripe: 'SIN_CUENTA' }), espera: { estado: 'NO', motivo: 'STRIPE_SIN_CUENTA' } },
   { caso: '(3) Stripe conectado pero sin charges_enabled', d: datos({ stripe: 'NO_PUEDE' }), espera: { estado: 'NO', motivo: 'STRIPE_NO_PUEDE' } },
   { caso: '(4) Stripe no contesta y era lo único que faltaba', d: datos({ stripe: 'SIN_RESPUESTA' }), espera: { estado: 'SIN_COMPROBAR', motivo: 'STRIPE' } },
   {
-    caso: '(5) exige bono pero no hay ninguna tarifa activa: el gate no bloquea',
+    caso: '(5) exige pack pero no hay ninguna tarifa activa: el gate no bloquea',
     d: datos({ planes: [{ ...BONO, activo: false }], stripe: 'SIN_CUENTA' }), espera: { estado: 'SI' },
   },
   {
@@ -74,7 +74,7 @@ const CASOS: { caso: string; d: DatosPuedeReservar; espera: ResultadoPuedeReserv
     d: datos({ planes: [{ ...BONO, tiposClaseIds: [] }] }), espera: { estado: 'SI' },
   },
   {
-    caso: '(9) el tipo de clase no pide bono aunque el estudio sí: sin Stripe se reserva igual',
+    caso: '(9) el tipo de clase no pide pack aunque el estudio sí: sin Stripe se reserva igual',
     d: datos({
       stripe: 'SIN_CUENTA',
       tipos: [{ id: 'tc-1', reservaExigirPlan: false, reservaVentanaMinimaMinutos: null, reservaAntelacionMaximaDias: null, requiereAutorizacion: false }],

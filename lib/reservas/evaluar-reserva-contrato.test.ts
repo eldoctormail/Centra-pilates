@@ -84,7 +84,7 @@ test('usa las MISMAS funciones auxiliares que reservar_plaza: la paridad no depe
   assert.match(CUERPO, /if v_estado in \('CONFIRMADA', 'PENDIENTE_APROBACION'\)/);
 });
 
-test('un único pagador por reserva: recuperación, bono o cuota, nunca dos a la vez', () => {
+test('un único pagador por reserva: recuperación, pack o cuota, nunca dos a la vez', () => {
   // La recuperación solo se anuncia cuando se topa el límite; el bono/cuota, cuando no.
   const recuperacion = CUERPO.indexOf("'origen', 'recuperacion'");
   const bono = CUERPO.indexOf("'origen', 'bono'");

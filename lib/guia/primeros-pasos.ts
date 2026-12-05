@@ -53,7 +53,7 @@ export const TAREAS: readonly TareaPrimerosPasos[] = [
   },
   {
     id: 'bonos',
-    titulo: 'Poné a la venta una cuota o un bono',
+    titulo: 'Poné a la venta una cuota o un pack',
     para: 'Para que tus clientes paguen por adelantado y no clase a clase.',
     href: '/productos',
   },

@@ -40,7 +40,7 @@ const PANTALLAS: Array<[string, string, OpcionesSocia]> = [
   ['privacidad', '/perfil/privacidad', { saludConsentida: true }],
   ['notificaciones', '/notificaciones', { avisos: [
     { id: 'n1', title: 'Tu reserva se ha cancelado', body: 'La clase de hoy a las 10:00', category: 'reservas', eventType: 'reserva.cancelada' },
-    { id: 'n2', title: 'Bono a punto de caducar', body: 'Te quedan 5 sesiones', category: 'pagos', eventType: 'bono.por_caducar', leido: true },
+    { id: 'n2', title: 'Pack a punto de caducar', body: 'Te quedan 5 sesiones', category: 'pagos', eventType: 'bono.por_caducar', leido: true },
   ] }],
   ['mensajes', '/mensajes', { conversaciones: 1 }],
 ];

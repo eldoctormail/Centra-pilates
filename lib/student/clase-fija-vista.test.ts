@@ -154,7 +154,7 @@ test('…y la de ella: sin cuota no se le enseña un interruptor que no va a enc
   const sinCuota = comoConseguirla({ puedePedirPlazaFija: true }, false);
   assert.match(sinCuota.pasos[0], /cuota que cubra tus clases/);
   assert.equal(sinCuota.muestraInterruptor, false);
-  assert.match(sinCuota.conBono ?? '', /Con bono, desde la ficha de una clase podés reservar varias semanas/);
+  assert.match(sinCuota.conBono ?? '', /Con pack, desde la ficha de una clase podés reservar varias semanas/);
   // Sin peticiones desde la app tampoco hay «varias semanas» en la ficha: no se promete.
   const ni = comoConseguirla({}, false);
   assert.match(ni.pasos[0], /cuota/);

@@ -22,7 +22,7 @@ test('la llamada a evaluar_reserva lleva las claves de su firma viva', () => {
   for (const c of claves) assert.ok(envoltorio.includes(`${c}:`), `el envoltorio no manda ${c}`);
 });
 
-test('⚠️ el lote NO toca el saldo ni usa el prefijo de los lugares fijos: el bono lo descuenta reservar_plaza', () => {
+test('⚠️ el lote NO toca el saldo ni usa el prefijo de los lugares fijos: el pack lo descuenta reservar_plaza', () => {
   assert.ok(LOTE.length > 3000, 'no se aisló la función');
   assert.ok(!/\.update\(|\.insert\(|\.delete\(|\.rpc\('(consumir|devolver|liberar)/.test(LOTE), 'el lote no escribe: reserva por crearReservaPublica');
   assert.ok(!LOTE.includes('res-pf-'), 'nunca res-pf-');
@@ -52,7 +52,7 @@ test('una vez que para (sin derecho, ventana máxima…) el resto queda sin inte
   assert.match(LOTE, /previa\.socio_id === p\.socioId && previa\.sesion_id === s\.id/);
 });
 
-test('exige un bono y una clase que se repite; no admite reservas con aprobación manual', () => {
+test('exige un pack y una clase que se repite; no admite reservas con aprobación manual', () => {
   assert.match(LOTE, /codigo: 'sin-bono', status: 409/);
   assert.match(LOTE, /codigo: 'solo-una-clase', status: 409/);
   assert.match(LOTE, /codigo: 'requiere-aprobacion', status: 409/);

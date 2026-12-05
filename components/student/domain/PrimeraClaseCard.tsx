@@ -36,7 +36,7 @@ export function PrimeraClaseCard({ estudio, genero, clasesConPlaza, soloConBono,
           : 'Mirá el horario y elegí tu primera clase.'}
       </p>
       {soloConBono && (
-        <p className="t-meta" style={{ margin: 0 }}>Para reservarlas hace falta un bono o una cuota.</p>
+        <p className="t-meta" style={{ margin: 0 }}>Para reservarlas hace falta un pack o una cuota.</p>
       )}
       <Link href={hrefReservar} className="btn btn--primary btn--full tap" style={{ marginTop: 'var(--s-2)' }}>
         Elegir mi primera clase

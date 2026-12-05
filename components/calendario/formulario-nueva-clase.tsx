@@ -515,8 +515,8 @@ export function FormularioNuevaClase({
               {reglasDeLaClase.reservaExigirPlan && (
                 <p className="text-pretty">
                   {incluyen.length > 0
-                    ? `Bonos y planes que la incluyen: ${incluyen.slice(0, 3).join(', ')}${incluyen.length > 3 ? ` y ${incluyen.length - 3} más` : ''}.`
-                    : 'Ninguno de los bonos y planes que vendés la incluye.'}
+                    ? `Packs y planes que la incluyen: ${incluyen.slice(0, 3).join(', ')}${incluyen.length > 3 ? ` y ${incluyen.length - 3} más` : ''}.`
+                    : 'Ninguno de los packs y planes que vendés la incluye.'}
                 </p>
               )}
               {hrefTipos && (

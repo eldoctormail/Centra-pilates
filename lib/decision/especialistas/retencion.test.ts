@@ -155,7 +155,7 @@ test('elegibilidad: antiguedad menor a 30 dias no genera candidatas', () => {
   assert.equal(retencion.detectar(snap, memoriaVacia(), NOW).length, 0);
 });
 
-test('elegibilidad: bono agotado (0 sesiones restantes) no genera candidatas', () => {
+test('elegibilidad: pack agotado (0 sesiones restantes) no genera candidatas', () => {
   const socios = [socio({ id: 'a' })];
   const suscripciones = [suscripcion({ socioId: 'a', planId: 'p1', sesionesRestantes: 0 })];
   const planes = [plan({ id: 'p1', tipo: 'BONO', sesiones: 10 })];

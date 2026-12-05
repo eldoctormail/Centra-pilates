@@ -49,7 +49,7 @@ test('el trigger no puede tumbar la reserva que lo dispara', () => {
   const sql = migracionViva('function public.difundir_cambio_aforo');
   const cuerpo = sql.slice(sql.indexOf('function public.difundir_cambio_aforo'));
   assert.match(cuerpo, /exception when others then/,
-    'Cuelga de la transacción de reservar y cancelar, que mueve bonos y dinero: '
+    'Cuelga de la transacción de reservar y cancelar, que mueve packs y dinero: '
     + 'un fallo al avisar no puede dejar a una socia sin reservar.');
 });
 

@@ -27,9 +27,9 @@ test('matriz: exige plan × pagos online × algo a la venta', () => {
 
 test('la nota de cada caso: muro, coste o la de siempre', () => {
   assert.equal(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'sin-pagos-online' }, false)?.texto,
-    'Para esta clase necesitás un bono. Este estudio no vende online: pedilo en recepción.');
+    'Para esta clase necesitás un pack. Este estudio no vende online: pedilo en recepción.');
   assert.equal(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'sin-pagos-online' }, false)?.tono, 'bloqueo');
-  assert.match(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'sin-pagos-online' }, true)!.texto, /^Tu bono no incluye este tipo de clase\./);
+  assert.match(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'sin-pagos-online' }, true)!.texto, /^Tu pack no incluye este tipo de clase\./);
   assert.match(notaSinBono({ caso: 'PIDE_BONO_EN_ESTUDIO', motivo: 'precio-especial' }, false)!.texto, /precio especial/);
   assert.equal(notaSinBono({ caso: 'PAGA_EN_ESTUDIO', importe: 15 }, false)?.texto, 'Pagás 15 € en el estudio, el día de la clase.');
   assert.match(notaSinBono({ caso: 'PAGA_AQUI', desde: 12 }, false)!.texto, /desde 12 €/);
@@ -39,7 +39,7 @@ test('la nota de cada caso: muro, coste o la de siempre', () => {
 });
 
 const SUELTA = { id: 'suelta', studioId: 'st', nombre: 'Clase suelta', tipo: 'PUNTUAL', sesiones: 1, precio: 15, activo: true } as PlanTarifa;
-const BONO = { id: 'bono8', studioId: 'st', nombre: 'Bono 8', tipo: 'BONO', sesiones: 8, precio: 96, activo: true } as PlanTarifa;
+const BONO = { id: 'bono8', studioId: 'st', nombre: 'Pack 8', tipo: 'BONO', sesiones: 8, precio: 96, activo: true } as PlanTarifa;
 const PRUEBA = { id: 'prueba', studioId: 'st', nombre: 'Prueba', tipo: 'PUNTUAL', sesiones: 1, precio: 5, activo: true, esPrueba: true } as PlanTarifa;
 
 function payload(o: { exigeEstudio?: boolean | null; exigeTipo?: boolean | null; planes?: PlanTarifa[]; precioPuntual?: number | null }): PayloadMin {

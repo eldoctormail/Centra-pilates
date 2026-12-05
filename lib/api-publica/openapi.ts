@@ -83,7 +83,7 @@ export const ESQUEMAS: Record<string, Esquema> = {
   Suscripcion: obj({
     id: strReq(), clientaId: str(), planId: str(), planNombre: str(), tipoPlan: str('MENSUAL, BONO o PUNTUAL.'),
     estado: str('ACTIVA, PAUSADA, CANCELADA o EXPIRADA.'), fechaInicio: fecha('Inicio.'), fechaFin: fecha('Fin.'),
-    sesionesRestantes: int('Solo en bonos.'), bajaAlVencer: bool(),
+    sesionesRestantes: int('Solo en packs.'), bajaAlVencer: bool(),
   }),
   Tarifa: obj({
     id: strReq(), nombre: str(), descripcion: str(), tipo: str('MENSUAL, BONO o PUNTUAL.'), moneda,
@@ -193,8 +193,8 @@ export const RUTAS: Record<string, unknown> = {
   '/ventas': lista('Ventas de la caja', 'pagos:leer', 'Venta', [q('estado', 'PENDIENTE_PAGO, PAGADA o ANULADA.')],
     'Cada venta pagada tiene su recibo en /recibos: no sumes las dos cosas.'),
   '/devoluciones': lista('Reembolsos y contracargos', 'pagos:leer', 'Devolucion'),
-  '/suscripciones': lista('Cuotas y bonos', 'planes:leer', 'Suscripcion', [q('estado', 'ACTIVA, PAUSADA, CANCELADA o EXPIRADA.'), q('clientaId', 'Filtrá por clienta.')]),
-  '/tarifas': { get: { summary: 'Catálogo de planes y bonos', security: [{ bearer: [] }], 'x-scope': 'planes:leer', parameters: [q('activas', 'true: solo las que se venden.')], responses: { 200: { description: 'Todas (sin paginar)', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Tarifa' } } } } }, ...ERRORES } } },
+  '/suscripciones': lista('Cuotas y packs', 'planes:leer', 'Suscripcion', [q('estado', 'ACTIVA, PAUSADA, CANCELADA o EXPIRADA.'), q('clientaId', 'Filtrá por clienta.')]),
+  '/tarifas': { get: { summary: 'Catálogo de planes y packs', security: [{ bearer: [] }], 'x-scope': 'planes:leer', parameters: [q('activas', 'true: solo las que se venden.')], responses: { 200: { description: 'Todas (sin paginar)', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Tarifa' } } } } }, ...ERRORES } } },
   '/planes': { get: { summary: 'Obsoleto: usa /suscripciones', deprecated: true, security: [{ bearer: [] }], 'x-scope': 'planes:leer', responses: { 200: { description: 'Suscripciones (forma antigua)' }, ...ERRORES } } },
   '/reservas': {
     get: { summary: 'Reservas', security: [{ bearer: [] }], 'x-scope': 'reservas:leer', parameters: [q('estado', 'CONFIRMADA por defecto.'), q('socioId', 'Filtrá por clienta.'), { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 100, default: 25 } }], responses: { 200: { description: 'Las más recientes primero (sin paginar: es la forma con la que nació para Zapier). Solo reservas de clientas de Centra.', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/Reserva' } } } } }, ...ERRORES } },

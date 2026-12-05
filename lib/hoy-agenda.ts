@@ -445,5 +445,5 @@ export const TEXTO_MOTIVO_CANDIDATA: Record<MotivoCandidata, string> = {
   LISTA_ESPERA: 'En lista de espera',
   SUELE_VENIR: 'Suele venir a esta hora',
   YA_VINO_A_ESTA_CLASE: 'Ya ha venido antes',
-  BONO_ACTIVO: 'Bono activo',
+  BONO_ACTIVO: 'Pack activo',
 };

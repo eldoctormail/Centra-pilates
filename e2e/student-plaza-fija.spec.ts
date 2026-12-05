@@ -245,7 +245,7 @@ async function montarClaseQueSeRepite(page: Page, plan: 'cuota' | 'bono' | 'ning
     ];
   }
   if (plan === 'bono') {
-    f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
+    f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
     (f.socia as Record<string, unknown>).suscripciones = [
       { id: 'sus-b', socioId: SOCIO_ID, planId: 'plan-bono', estado: 'ACTIVA', sesionesRestantes: 5, fechaInicio: '2026-08-01', fechaFin: '2026-12-31' },
     ];
@@ -520,7 +520,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     await expect(page.getByTestId('auto-reservable')).toHaveCount(0);
   });
 
-  test('sin cuota ni bono: no hay interruptor que no va a funcionar, solo qué haría falta', async ({ page }) => {
+  test('sin cuota ni pack: no hay interruptor que no va a funcionar, solo qué haría falta', async ({ page }) => {
     await montarClaseQueSeRepite(page, 'ninguno');
     const visto = await contarPeticiones(page);
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
@@ -540,7 +540,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
   const datosProximas = (accion: 'previsualizar' | 'reservar', oc: Record<string, unknown>[], saldoDespues: number, paro: unknown = null) => ({
     ok: true, accion, n: oc.length,
     ocurrencias: oc,
-    bono: { suscripcionId: 'sus-b', plan: 'Bono 8 sesiones', saldoAntes: 5, saldoDespues, fechaFin: '2026-12-31' },
+    bono: { suscripcionId: 'sus-b', plan: 'Pack 8 sesiones', saldoAntes: 5, saldoDespues, fechaFin: '2026-12-31' },
     resumen: {
       reservadas: oc.filter((o) => o.resultado === 'SE_RESERVARA' || o.resultado === 'RESERVADA').length,
       descontadas: oc.filter((o) => (o.resultado === 'SE_RESERVARA' || o.resultado === 'RESERVADA') && o.pagador === 'bono').length,
@@ -566,7 +566,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     return visto;
   }
 
-  test('solo con bono: no hay interruptor de clase fija; enseña qué se reservaría y cuántas sesiones se descontarán, sin reservar al mirar', async ({ page }) => {
+  test('solo con pack: no hay interruptor de clase fija; enseña qué se reservaría y cuántas sesiones se descontarán, sin reservar al mirar', async ({ page }) => {
     await montarClaseQueSeRepite(page, 'bono');
     const visto = await montarLote(page);
     const peticionesFija = await contarPeticiones(page);
@@ -582,7 +582,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     await expect(bloque.getByRole('button', { name: '8 clases', exact: true })).toHaveCount(0);
 
     await expect(bloque.getByTestId('proxima-ocurrencia')).toHaveCount(4, { timeout: 30_000 });
-    await expect(bloque.getByTestId('proximas-resumen')).toHaveText('Se reservarán 4 clases y se descontarán 4 sesiones de tu «Bono 8 sesiones»: te quedarán 1.');
+    await expect(bloque.getByTestId('proximas-resumen')).toHaveText('Se reservarán 4 clases y se descontarán 4 sesiones de tu «Pack 8 sesiones»: te quedarán 1.');
     await expect(bloque).toContainText('No se renueva sola');
     // Mirar no reserva nada: solo previsualizaciones, sin intento.
     expect(visto.previsualizaciones.length).toBeGreaterThan(0);
@@ -604,7 +604,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
 
     await bloque.getByRole('button', { name: 'Reservar 4 clases' }).click();
     await expect(bloque.getByTestId('proximas-hecho')).toHaveText(
-      'Reservadas 3 de 4 · se han descontado 3 sesiones de tu bono; te quedan 0 · tu bono se ha quedado sin sesiones: no se reservaron las últimas.',
+      'Reservadas 3 de 4 · se han descontado 3 sesiones de tu pack; te quedan 0 · tu pack se ha quedado sin sesiones: no se reservaron las últimas.',
       { timeout: 30_000 },
     );
     expect(visto.reservas.length, 'la petición salió de verdad').toBe(1);
@@ -662,7 +662,7 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
 
   test('cambiar cuántas clases vuelve a mirar y abre un intento NUEVO; si el servidor dice que no, se enseña el motivo', async ({ page }) => {
     await montarClaseQueSeRepite(page, 'bono');
-    const visto = await montarLote(page, { reservar: () => ({ status: 409, body: { error: 'Para reservar varias clases de una vez necesitás un bono con sesiones que cubra esta clase.', codigo: 'sin-bono' } }) });
+    const visto = await montarLote(page, { reservar: () => ({ status: 409, body: { error: 'Para reservar varias clases de una vez necesitás un pack con sesiones que cubra esta clase.', codigo: 'sin-bono' } }) });
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
     const bloque = page.getByTestId('reservar-proximas');
     await expect(bloque.getByTestId('proxima-ocurrencia')).toHaveCount(4, { timeout: 30_000 });
@@ -671,12 +671,12 @@ test.describe('Student PWA · cómo pedir una clase fija', () => {
     expect(visto.previsualizaciones.map((p) => p.n)).toEqual(expect.arrayContaining([4, 2]));
 
     await bloque.getByRole('button', { name: 'Reservar 2 clases' }).click();
-    await expect(bloque.getByTestId('proximas-error')).toContainText('necesitás un bono con sesiones', { timeout: 30_000 });
+    await expect(bloque.getByTestId('proximas-error')).toContainText('necesitás un pack con sesiones', { timeout: 30_000 });
     expect(visto.reservas.length, 'el camino de fallo sí intentó reservar').toBe(1);
     await expect(bloque.getByTestId('proximas-hecho')).toHaveCount(0);
   });
 
-  test('con cuota no sale: ahí se activa la clase fija, no se reserva por bono', async ({ page }) => {
+  test('con cuota no sale: ahí se activa la clase fija, no se reserva por pack', async ({ page }) => {
     await montarClaseQueSeRepite(page, 'cuota');
     const visto = await montarLote(page);
     await page.goto(`${base}/reservar/${SESION_ID}`, { waitUntil: 'domcontentloaded' });
@@ -716,7 +716,7 @@ test.describe('Student PWA · clases fijas · enlaces viejos', () => {
     await expect(vacia.getByRole('link', { name: 'Ver el horario' })).toHaveAttribute('href', `${base}/reservar`);
   });
 
-  test('sin cuota ni clase fija (solo bono), no hay pestaña «Clase fija»: ni el tutorial, aunque se pida por el enlace', async ({ page }) => {
+  test('sin cuota ni clase fija (solo pack), no hay pestaña «Clase fija»: ni el tutorial, aunque se pida por el enlace', async ({ page }) => {
     // Decisión del fundador (6-oct-2026): la pestaña solo a quien tiene cuota o ya tiene clase fija.
     await montarClaseQueSeRepite(page, 'bono');
     await page.goto(`${base}/mis-reservas?tab=fijas`, { waitUntil: 'domcontentloaded' });
@@ -859,7 +859,7 @@ test.describe('Student PWA · tu clase fija', () => {
     expect(cancelaciones, 'solo esa semana, no la recurrencia').toHaveLength(1);
   });
 
-  test('«Mis clases»: la de su clase fija lo dice y no habla de bono; la de una vez es una reserva normal', async ({ page }) => {
+  test('«Mis clases»: la de su clase fija lo dice y no habla de pack; la de una vez es una reserva normal', async ({ page }) => {
     await montarConClaseFija(page, { reservaAMano: true });
     await page.goto(`${base}/mis-reservas`);
     await expect(page.getByText('Tu clase fija ✓').first()).toBeVisible({ timeout: 30_000 });
@@ -870,7 +870,7 @@ test.describe('Student PWA · tu clase fija', () => {
     const aviso = page.getByTestId('cancelar-clase-fija-aviso');
     await expect(aviso).toBeVisible();
     await expect(aviso).toContainText('Tu clase fija de los jueves sigue activa');
-    await expect(page.getByText(/sesión de tu bono/)).toHaveCount(0);
+    await expect(page.getByText(/sesión de tu pack/)).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Sí, no puedo asistir' })).toBeVisible();
   });
 

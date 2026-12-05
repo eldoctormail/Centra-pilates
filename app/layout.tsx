@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     title: 'Centra: software para estudios de Pilates y yoga',
-    description: `Reservas, cobros, bonos y sustituciones de instructoras para estudios de Pilates y yoga. Sin permanencia. ${GRATIS_CON_LIMITES}.`,
+    description: `Reservas, cobros, packs y sustituciones de instructoras para estudios de Pilates y yoga. Sin permanencia. ${GRATIS_CON_LIMITES}.`,
   },
   // Solo la tarjeta, sin título ni descripción (fase 3, 20-oct-2026): los metadatos
   // se mezclan SIN profundidad, así que una página sin `twitter` propio heredaba

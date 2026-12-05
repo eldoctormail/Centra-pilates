@@ -1525,7 +1525,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                           // datos; aquí solo se explica por qué no se puede, o hasta cuánto alarga.
                           disabled={studio?.congelacionPermitida === false}
                           title={studio?.congelacionPermitida === false
-                            ? 'Tu estudio tiene apagada la congelación de cuotas y bonos (Configuración → Cobros y facturas).'
+                            ? 'Tu estudio tiene apagada la congelación de cuotas y packs (Configuración → Cobros y facturas).'
                             : studio?.congelacionMaxDias ? `Cada congelación alarga su plan como máximo ${studio.congelacionMaxDias} días.` : undefined}
                           onClick={async () => { const res = await pausarSuscripcion(suscripcion.id); if (!res.ok) setToastError(res.error); }}
                         >
@@ -1617,7 +1617,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                               por qué no puede reservarle); el botón, solo quien cobra. */}
                           {sesionesRestantes <= 2 && puedeCobrar && (
                             <button type="button" onClick={() => setShowChangePlan(true)} className="mt-2 text-[12.5px] font-semibold text-foreground underline underline-offset-2">
-                              {sesionesRestantes === 0 ? 'Renovar el bono' : 'Ofrecerle renovar'}
+                              {sesionesRestantes === 0 ? 'Renovar el pack' : 'Ofrecerle renovar'}
                             </button>
                           )}
                         </div>
@@ -2823,7 +2823,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                 <p className="mt-1 text-xs text-muted-foreground">
                   {planesTarifa.length > 0
                     ? `Tenés ${planesTarifa.length} en borrador: poneles precio y activalas en Paquetes y podrás asignarlas desde acá.`
-                    : 'Creá un bono o una cuota en Paquetes y podrás asignarlo desde acá.'}
+                    : 'Creá un pack o una cuota en Paquetes y podrás asignarlo desde acá.'}
                 </p>
                 <Link href="/productos" className="mt-2 inline-block text-xs font-semibold text-brand-medio hover:underline">
                   Ir a Paquetes

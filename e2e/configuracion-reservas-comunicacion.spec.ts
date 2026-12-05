@@ -113,7 +113,7 @@ for (const vista of VISTAS) {
 
     test('cada fila dice lo guardado y qué tipos la cambian, y tocar una abre su cajón con el foco en el título', async ({ page }) => {
       await abrir(page, 'configuracion?tab=reservas');
-      await expect(valor(page, 'reservar')).toHaveText('Hasta 30 días antes · con plan o bono', { timeout: 30_000 });
+      await expect(valor(page, 'reservar')).toHaveText('Hasta 30 días antes · con plan o pack', { timeout: 30_000 });
       // Reformer (24 h) y Mat (6 h); Suelo pone lo mismo y Barre está apagado.
       await expect(valor(page, 'cancelar-y-recuperar')).toHaveText('Hasta 12 h antes · después pierde la sesión');
       // Debajo, qué tipo la cambia y QUÉ cambia (no solo cuántos).

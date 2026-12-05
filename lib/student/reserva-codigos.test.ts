@@ -87,7 +87,7 @@ test('un rechazo por falta de plan llega a la UI con SU mensaje, no como avería
   // esperábamos… inténtalo de nuevo» más un botón de reintentar que iba a
   // fallar igual, porque el rechazo del gate de derechos viajaba sin `codigo` y
   // el mensaje se tiraba por el camino.
-  const ERROR_SIN_PLAN = 'Necesitás un plan o bono activo para reservar';
+  const ERROR_SIN_PLAN = 'Necesitás un plan o pack activo para reservar';
   const d = desenlaceDeRespuesta({ error: ERROR_SIN_PLAN, codigo: 'sin-plan' });
   assert.equal(d.state, 'error');
   // `mensaje` es lo que BookingStatus pinta (`mensaje ?? c.cuerpo`): si se
@@ -99,7 +99,7 @@ test('un rechazo por falta de plan llega a la UI con SU mensaje, no como avería
 
 test('los otros dos rechazos del gate de derechos se comportan igual', () => {
   for (const [codigo, msg] of [
-    ['bono-no-cubre', 'Tu bono no incluye este tipo de clase'],
+    ['bono-no-cubre', 'Tu pack no incluye este tipo de clase'],
     ['max-simultaneas', 'Alcanzaste el máximo de 3 reservas activas'],
   ] as Array<[string, string]>) {
     const d = desenlaceDeRespuesta({ error: msg, codigo });

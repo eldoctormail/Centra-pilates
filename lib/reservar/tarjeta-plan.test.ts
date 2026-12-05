@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resumenPlan, maquetaPlanes, precioEnEuros } from './tarjeta-plan.ts';
 
-test('bono: precio por clase y caducidad en meses, semanas o días', () => {
+test('pack: precio por clase y caducidad en meses, semanas o días', () => {
   assert.deepEqual(resumenPlan({ tipo: 'BONO', precio: 64, sesiones: 4, validezDias: 60 }), {
     tipo: 'bono', porClase: '16 € / clase', vigencia: '2 meses', sufijoPrecio: '',
   });

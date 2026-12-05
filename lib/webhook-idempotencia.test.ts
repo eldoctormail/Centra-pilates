@@ -123,7 +123,7 @@ test('⚠️ el caso del bug: un ámbito NO puede consumir la reclamación del o
   );
   assert.equal(
     reclamaConnect, true,
-    'el webhook que entrega el bono debe poder procesar el evento aunque el del SaaS ya lo haya visto',
+    'el webhook que entrega el pack debe poder procesar el evento aunque el del SaaS ya lo haya visto',
   );
 });
 

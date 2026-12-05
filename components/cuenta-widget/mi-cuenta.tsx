@@ -26,7 +26,7 @@ import { MiPerfil } from './mi-perfil';
 import { Segmentado } from './segmentado';
 
 type Seccion = 'reservas' | 'bonos' | 'perfil';
-const ETIQUETA: Record<Seccion, string> = { reservas: 'Reservas', bonos: 'Bonos', perfil: 'Perfil' };
+const ETIQUETA: Record<Seccion, string> = { reservas: 'Reservas', bonos: 'Packs', perfil: 'Perfil' };
 
 export function MiCuenta({
   t, secciones = ['reservas', 'bonos', 'perfil'],

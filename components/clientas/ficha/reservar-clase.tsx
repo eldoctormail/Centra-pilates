@@ -107,7 +107,7 @@ function Contenido({ socio, lo, onCerrar, onHecho }: { socio: Socio; lo: string;
           {sinNingunPlan && (
             <p className="mt-2 flex items-start gap-2 rounded-lg bg-warning/10 px-3 py-2 text-[12.5px] text-foreground">
               <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" aria-hidden />
-              <span>No tiene ningún plan ni bono con el que reservar. Para anotar{lo} con una clase suelta, hacelo desde el <Link href="/calendario" className="font-semibold underline underline-offset-2">calendario</Link>, que te deja cobrársela.</span>
+              <span>No tiene ningún plan ni pack con el que reservar. Para anotar{lo} con una clase suelta, hacelo desde el <Link href="/calendario" className="font-semibold underline underline-offset-2">calendario</Link>, que te deja cobrársela.</span>
             </p>
           )}
         </div>

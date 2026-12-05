@@ -72,9 +72,9 @@ export const PASOS_TUTORIAL: { readonly [R in RutaConTutorial]: TutorialPasos } 
   '/productos': {
     pasos: [
       // Las pestañas que señala dicen «Suscripciones», no «Cuotas» (productos/page.tsx).
-      { selector: 'paquetes-tipos', titulo: 'Suscripción, bono o clase suelta', texto: 'La suscripción se renueva cada mes (o trimestre); el bono son sesiones que se gastan, como 10 de Reformer; la clase suelta, de una en una.' },
+      { selector: 'paquetes-tipos', titulo: 'Suscripción, pack o clase suelta', texto: 'La suscripción se renueva cada mes (o trimestre); el pack son sesiones que se gastan, como 10 de Reformer; la clase suelta, de una en una.' },
       { selector: 'paquetes-lista', titulo: 'Borrador: no sale en tu página', texto: 'Una tarifa en «Borrador» o sin ponerla a la venta no sale en tu página ni en la Caja.' },
-      { selector: 'paquetes-crear', titulo: 'Creá tu primer bono', texto: 'En «Clases incluidas» decidís qué cubre: un bono de Reformer no tiene por qué valer para Suelo.', requiere: 'moverDinero' },
+      { selector: 'paquetes-crear', titulo: 'Creá tu primer pack', texto: 'En «Clases incluidas» decidís qué cubre: un pack de Reformer no tiene por qué valer para Suelo.', requiere: 'moverDinero' },
     ],
     hazloConmigo: { texto: 'Hacelo conmigo', ejemplo: 'bono' },
   },
@@ -99,7 +99,7 @@ export const PASOS_TUTORIAL: { readonly [R in RutaConTutorial]: TutorialPasos } 
   '/configuracion?tab=reservas': {
     pasos: [
       // En el orden de la pantalla (seccion-reservas.tsx): el anillo baja, no sube y baja.
-      { selector: '#reservar', titulo: 'Quién puede reservar', texto: 'Si pedís bono o cuota y con cuánta antelación. Cada tipo de clase puede tener sus propias reglas.' },
+      { selector: '#reservar', titulo: 'Quién puede reservar', texto: 'Si pedís pack o cuota y con cuánta antelación. Cada tipo de clase puede tener sus propias reglas.' },
       { selector: '#lista-de-espera', titulo: 'Clase llena, lista de espera', texto: 'Si se libera un lugar, pasa a la primera de la lista sin que hagas nada, o se le ofrece con plazo si lo elegís.' },
       { selector: '#cancelar-y-recuperar', titulo: 'Hasta cuándo se cancela', texto: 'Con 12 h, quien cancela la clase de las 9:00 después de las 21:00 del día antes pierde la sesión.' },
     ],

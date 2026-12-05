@@ -134,7 +134,7 @@ test.describe('Calendario · qué se ve de cada cliente (P3.11)', () => {
     const laura = filaDe(page, 'Laura Martín');
     const carmen = filaDe(page, 'Carmen Del Río Sánchez');
 
-    await expect(maria.locator('[data-pieza="con-que-viene"]')).toHaveText('Bono 10 clases · le quedan 6', { timeout: 30_000 });
+    await expect(maria.locator('[data-pieza="con-que-viene"]')).toHaveText('Pack 10 clases · le quedan 6', { timeout: 30_000 });
     // La nota y la salud llegan en cargas diferidas.
     await expect(maria.locator('[data-pieza="nota"]')).toHaveText('Nota: Trae su propia esterilla', { timeout: 30_000 });
     // Qué adaptar: la propietaria tiene la ficha clínica.
@@ -173,7 +173,7 @@ test.describe('Calendario · qué se ve de cada cliente (P3.11)', () => {
     const maria = filaDe(page, 'María García Fernández');
     // El punto llega por `semaforo_salud_estudio` (useSemaforoServidor), en otra carga.
     await expect(maria.locator('[data-semaforo]')).toBeVisible({ timeout: 30_000 });
-    await expect(maria.locator('[data-pieza="con-que-viene"]')).toHaveText('Bono 10 clases · le quedan 6');
+    await expect(maria.locator('[data-pieza="con-que-viene"]')).toHaveText('Pack 10 clases · le quedan 6');
     await expect(maria.locator('[data-pieza="nota"]')).toHaveText('Nota: Trae su propia esterilla', { timeout: 30_000 });
     // Las condiciones se pidieron y llegaron (mal, a propósito): aun así, nada de «qué adaptar».
     await expect.poll(condiciones, { timeout: 30_000 }).toBeGreaterThan(0);

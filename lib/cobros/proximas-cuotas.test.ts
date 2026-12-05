@@ -4,7 +4,7 @@ import { proximasCuotas, textoComoSeCobrara } from './proximas-cuotas.ts';
 
 const PLANES = new Map([
   ['mensual', { tipo: 'MENSUAL', nombre: 'Mensual ilimitado', precio: 89 }],
-  ['bono', { tipo: 'BONO', nombre: 'Bono 10', precio: 130 }],
+  ['bono', { tipo: 'BONO', nombre: 'Pack 10', precio: 130 }],
 ]);
 const TARJETA = { stripeCustomerId: 'cus_1', stripePaymentMethodId: 'pm_1', tarjetaExpMes: 5, tarjetaExpAnio: 2027 };
 const cuota = (id: string, extra: Record<string, unknown> = {}) => ({ id, socioId: id, planId: 'mensual', estado: 'ACTIVA', fechaFin: '2026-10-31', ...extra });

@@ -31,7 +31,7 @@ test('el cobro no entregó nada: ofrecerlo sería quitar sesiones que no puso', 
   assert.equal(r.motivo, 'SIN_ENTREGA');
 });
 
-test('alguien recargó el bono por otro lado: ya no es exacto', () => {
+test('alguien recargó el pack por otro lado: ya no es exacto', () => {
   // Saldo POR ENCIMA de lo que dejó la entrega = interferencia.
   const r = calcularReversion({ snapshot: BONO_ENTREGADO, actual: actual({ sesionesRestantes: 15 }) });
   assert.equal(r.posible, false);
@@ -52,7 +52,7 @@ test('la fecha del mensual se ha movido desde la entrega: no se adivina', () => 
 
 // ── Cuándo sí, y con qué números ────────────────────────────────────────────
 
-test('bono sin tocar: volvé a 0 y restaura el estado anterior', () => {
+test('pack sin tocar: volvé a 0 y restaura el estado anterior', () => {
   const r = calcularReversion({ snapshot: BONO_ENTREGADO, actual: actual({ sesionesRestantes: 10 }) });
   assert.equal(r.posible, true);
   assert.equal(r.objetivo?.sesionesRestantes, 0);

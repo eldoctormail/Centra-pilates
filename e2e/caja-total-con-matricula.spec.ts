@@ -26,12 +26,12 @@ test('con cliente y su primer plan, el ticket y la hoja de cobro llevan la matr�
   await bonoParaLaura(page);
 
   const linea = page.getByTestId('linea-matricula');
-  await expect(linea).toContainText('Matrícula — Bono 10 clases');
+  await expect(linea).toContainText('Matrícula — Pack 10 clases');
   await expect(linea).toContainText('15,00 €');
   await page.getByRole('button', { name: 'Cobrar 145,00 €' }).click();
 
   await expect(hoja(page).getByText('145,00 €', { exact: true }).first()).toBeVisible();
-  await expect(hoja(page).getByTestId('cobro-matricula')).toHaveText('Incluye Matrícula — Bono 10 clases · 15,00 €');
+  await expect(hoja(page).getByTestId('cobro-matricula')).toHaveText('Incluye Matrícula — Pack 10 clases · 15,00 €');
   await hoja(page).getByRole('button', { name: /^Tarjeta/ }).click();
   await hoja(page).getByRole('button', { name: 'Sí, he cobrado 145,00 €' }).click();
   await expect(page.getByText('Registrado', { exact: true })).toBeVisible({ timeout: 15_000 });
@@ -91,7 +91,7 @@ test('sin el total comprobado no deja cobrar con el TPV del banco ni por transfe
   await hoja(page).getByRole('button', { name: 'Volver a comprobar' }).click();
   // Cambia con la hoja abierta: lo dice, en vez de cambiar la cifra sin más.
   await expect(hoja(page).getByTestId('aviso-total-cambiado')).toContainText('ahora son 145,00 €');
-  await expect(hoja(page).getByTestId('cobro-matricula')).toHaveText('Incluye Matrícula — Bono 10 clases · 15,00 €');
+  await expect(hoja(page).getByTestId('cobro-matricula')).toHaveText('Incluye Matrícula — Pack 10 clases · 15,00 €');
   expect(cuenta.presupuestos.length).toBeGreaterThan(fallidas);
   await hoja(page).getByRole('button', { name: /^Tarjeta/ }).click();
   await hoja(page).getByRole('button', { name: 'Sí, he cobrado 145,00 €' }).click();
@@ -128,7 +128,7 @@ test('si el servidor dice que el total no es ese, no lo da por registrado, dice 
   expect(cuenta.ventas[0]).toMatchObject({ totalEsperado: 130 });
 
   await hoja(page).getByRole('button', { name: 'Seguir con el total nuevo' }).click();
-  await expect(hoja(page).getByTestId('cobro-matricula')).toHaveText('Incluye Matrícula — Bono 10 clases · 15,00 €');
+  await expect(hoja(page).getByTestId('cobro-matricula')).toHaveText('Incluye Matrícula — Pack 10 clases · 15,00 €');
   await hoja(page).getByRole('button', { name: /^Tarjeta/ }).click();
   await hoja(page).getByRole('button', { name: 'Sí, he cobrado 145,00 €' }).click();
   await expect(page.getByText('Registrado', { exact: true })).toBeVisible({ timeout: 15_000 });
@@ -138,7 +138,7 @@ test('si el servidor dice que el total no es ese, no lo da por registrado, dice 
 
 test('sin cliente ni descuento no se pregunta, y la venta manda el total del ticket; con un descuento, sí se pregunta', async ({ page }) => {
   const cuenta = await abrirCaja(page, (r, cuerpo) => json(r, { total: cuerpo.descuentoTipo ? 117 : 130, matricula: 0, matriculaPlanId: null }), (r) => json(r, ventaHecha(130, 0)));
-  await page.getByRole('button', { name: /^Bono 10 clases/ }).click();
+  await page.getByRole('button', { name: /^Pack 10 clases/ }).click();
   await page.getByRole('button', { name: 'Cobrar 130,00 €' }).click();
   await hoja(page).getByRole('button', { name: /^Efectivo/ }).click();
   await hoja(page).getByLabel('¿Con cuánto paga?').fill('130');
@@ -151,7 +151,7 @@ test('sin cliente ni descuento no se pregunta, y la venta manda el total del tic
 
   // Un descuento se redondea aquí con otra función que en la base de datos: el total lo cuenta el servidor.
   await hoja(page).getByRole('button', { name: 'Nueva venta' }).click();
-  await page.getByRole('button', { name: /^Bono 10 clases/ }).click();
+  await page.getByRole('button', { name: /^Pack 10 clases/ }).click();
   await page.getByRole('button', { name: 'Descuento en porcentaje' }).click();
   await page.getByLabel('Descuento', { exact: true }).fill('10');
   await expect(page.getByRole('button', { name: 'Cobrar 117,00 €' })).toBeEnabled({ timeout: 15_000 });

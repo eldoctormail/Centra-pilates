@@ -83,7 +83,7 @@ const SOCIOS = [
 ];
 
 export const PLANES: Array<Record<string, unknown>> = [
-  { id: 'pl-bono10', studio_id: STUDIO_ID, nombre: 'Bono 10 clases', precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, activo: true },
+  { id: 'pl-bono10', studio_id: STUDIO_ID, nombre: 'Pack 10 clases', precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, activo: true },
   { id: 'pl-mensual', studio_id: STUDIO_ID, nombre: 'Mensual ilimitado', precio: 89, tipo: 'MENSUAL', sesiones: null, validez_dias: null, activo: true },
   { id: 'pl-suelta', studio_id: STUDIO_ID, nombre: 'Clase suelta', precio: 15, tipo: 'PUNTUAL', sesiones: 1, validez_dias: 30, activo: true },
 ];
@@ -138,7 +138,7 @@ const RESERVAS = SESIONES.flatMap((s, i) =>
 );
 
 const RECIBOS = [
-  { id: 'rec-1', studio_id: STUDIO_ID, socio_id: 'soc-1', suscripcion_id: 'sus-1', concepto: 'Bono 10 clases', importe: 130, estado: 'COBRADO', fecha_vencimiento: fecha(dia(-30)), fecha_cobro: fecha(dia(-30)), fecha_devolucion: null, intentos_reintento: 0, metodo_cobro: 'TARJETA' },
+  { id: 'rec-1', studio_id: STUDIO_ID, socio_id: 'soc-1', suscripcion_id: 'sus-1', concepto: 'Pack 10 clases', importe: 130, estado: 'COBRADO', fecha_vencimiento: fecha(dia(-30)), fecha_cobro: fecha(dia(-30)), fecha_devolucion: null, intentos_reintento: 0, metodo_cobro: 'TARJETA' },
   { id: 'rec-2', studio_id: STUDIO_ID, socio_id: 'soc-2', suscripcion_id: 'sus-2', concepto: 'Mensual ilimitado — septiembre', importe: 89, estado: 'PENDIENTE', fecha_vencimiento: fecha(dia(-4)), fecha_cobro: null, fecha_devolucion: null, intentos_reintento: 1, metodo_cobro: null },
   { id: 'rec-3', studio_id: STUDIO_ID, socio_id: 'soc-3', suscripcion_id: 'sus-3', concepto: 'Clase suelta', importe: 15, estado: 'COBRADO', fecha_vencimiento: fecha(dia(-2)), fecha_cobro: fecha(dia(-2)), fecha_devolucion: null, intentos_reintento: 0, metodo_cobro: 'EFECTIVO' },
   { id: 'rec-4', studio_id: STUDIO_ID, socio_id: 'soc-4', suscripcion_id: null, concepto: 'Mensual ilimitado — agosto', importe: 89, estado: 'FALLIDO', fecha_vencimiento: fecha(dia(-35)), fecha_cobro: null, fecha_devolucion: null, intentos_reintento: 3, metodo_cobro: null },
@@ -308,8 +308,8 @@ const REC_ABRIR = rec({
 const REC_RECUPERAR = rec({
   id: 'rec-2', especialista: 'RETENCION', tipo: 'RECUPERAR_SOCIA', score: 0.74,
   titulo: 'Bea Ortega lleva 6 semanas sin venir',
-  motivo: 'Su bono caduca en 12 días con 4 sesiones dentro.',
-  impacto: { valor: 130, unidad: 'EUR', formula: 'bono sin consumir' },
+  motivo: 'Su pack caduca en 12 días con 4 sesiones dentro.',
+  impacto: { valor: 130, unidad: 'EUR', formula: 'pack sin consumir' },
   socioId: 'soc-4', prioridad: 'ALTA',
 });
 const REC_HORARIO = rec({
@@ -356,7 +356,7 @@ export const DECISIONES = {
   }),
   actividad: [
     { id: 'act-1', studioId: STUDIO_ID, tipo: 'RESERVA', texto: 'María García reservó Reformer de mañana', socioId: 'soc-1', enlace: null, creadoEn: iso(dia(0), 9, 30), actorNombre: 'María García' },
-    { id: 'act-2', studioId: STUDIO_ID, tipo: 'COBRO', texto: 'Cobrado el bono de Carmen Del Río · 130 €', socioId: 'soc-3', enlace: null, creadoEn: iso(dia(0), 8, 15), actorNombre: 'Cloe' },
+    { id: 'act-2', studioId: STUDIO_ID, tipo: 'COBRO', texto: 'Cobrado el pack de Carmen Del Río · 130 €', socioId: 'soc-3', enlace: null, creadoEn: iso(dia(0), 8, 15), actorNombre: 'Cloe' },
   ],
   nAutonomasHoy: 2,
 };

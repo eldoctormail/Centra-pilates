@@ -211,7 +211,7 @@ export function DialogoPlazaFija({
             ? 'Marcá las clases a las que viene cada semana (podés elegir varias). '
             : 'Elegí la clase a la que viene cada semana. '}
           Se le reservan ya las clases programadas en ese horario, hasta unos seis meses por delante (menos las que empiezan dentro del plazo de cancelación), y después solas: cada
-          noche y al crear una clase nueva. Hace falta una cuota activa que incluya esa clase; con bono se reserva clase a clase.
+          noche y al crear una clase nueva. Hace falta una cuota activa que incluya esa clase; con pack se reserva clase a clase.
         </p>
         {(sinNingunaCuota || noCubiertas.length > 0) && (
           <p role="status" className="rounded-lg border border-warning/40 bg-warning/5 px-3 py-2 text-xs font-medium text-warning">

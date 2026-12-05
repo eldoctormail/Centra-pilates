@@ -87,7 +87,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Clientes',
     valor: 'Cada cliente con lo que le queda, cuándo vino por última vez y quién lleva semanas sin venir. Su historial, en su ficha.',
     resumen:
-      'Todas tus clientes en una lista: qué le queda a cada una, cuándo vino por última vez y quién lleva semanas sin aparecer. Abrís una ficha y tenés su historial entero, sus bonos y tus notas.',
+      'Todas tus clientes en una lista: qué le queda a cada una, cuándo vino por última vez y quién lleva semanas sin aparecer. Abrís una ficha y tenés su historial entero, sus packs y tus notas.',
     ahorra: 'La libreta, y preguntar por WhatsApp «¿a esta le quedaban clases?».',
     destino: { categoria: 'clientes', slug: 'ficha-de-clienta' },
     tutorial: { version: 1 },
@@ -122,19 +122,19 @@ export const AYUDA_POR_PANTALLA = {
 
   '/pos': {
     titulo: 'Caja',
-    valor: 'Cobrás en el mostrador un bono, una clase suelta o un producto, en efectivo o con tarjeta, y queda anotado con lo demás.',
+    valor: 'Cobrás en el mostrador un pack, una clase suelta o un producto, en efectivo o con tarjeta, y queda anotado con lo demás.',
     resumen:
-      'El mostrador: cobrás un bono, una clase suelta o un producto en el momento, con tarjeta o en efectivo, y queda registrado como cualquier otro cobro, con su factura si Centra emite tus facturas.',
+      'El mostrador: cobrás un pack, una clase suelta o un producto en el momento, con tarjeta o en efectivo, y queda registrado como cualquier otro cobro, con su factura si Centra emite tus facturas.',
     ahorra: 'Anotar en una hoja lo que cobrás a pie de mostrador para pasarlo luego.',
     destino: { categoria: 'pagos', slug: 'cobrar-en-la-caja' },
   },
 
   '/productos': {
     titulo: 'Paquetes',
-    valor: 'Lo que vendés: cuotas, bonos y clases sueltas, con su precio, cuánto duran y a qué clases dan derecho.',
+    valor: 'Lo que vendés: cuotas, packs y clases sueltas, con su precio, cuánto duran y a qué clases dan derecho.',
     resumen:
-      'Lo que vendés: cuotas mensuales, bonos de sesiones y clases sueltas. Acá ponés el precio, cuánto dura, si se renueva solo y a qué clases da derecho.',
-    ahorra: 'Explicar por WhatsApp qué incluye cada bono y llevar las caducidades a mano.',
+      'Lo que vendés: cuotas mensuales, packs de sesiones y clases sueltas. Acá ponés el precio, cuánto dura, si se renueva solo y a qué clases da derecho.',
+    ahorra: 'Explicar por WhatsApp qué incluye cada pack y llevar las caducidades a mano.',
     destino: { categoria: 'bonos', slug: 'tipos-de-bono' },
     tutorial: { version: 1 },
   },
@@ -221,10 +221,10 @@ export const AYUDA_POR_PANTALLA = {
 
   '/migracion': {
     titulo: 'Traer mis datos',
-    valor: 'Traé tus clientes y sus bonos del programa que usabas (Bsport, Momence u otro).',
+    valor: 'Traé tus clientes y sus packs del programa que usabas (Bsport, Momence u otro).',
     resumen:
       'Traé tu estudio desde el programa que usabas antes: arrastrás lo que tengas, repasas el plan y confirmás. No se aplica nada hasta que lo aprobás, y se puede deshacer.',
-    ahorra: 'Volver a teclear tus clientes y sus bonos una por una.',
+    ahorra: 'Volver a teclear tus clientes y sus packs una por una.',
     destino: { categoria: 'clientes', slug: 'importar-clientes' },
   },
 
@@ -276,7 +276,7 @@ export const AYUDA_POR_PANTALLA = {
     titulo: 'Automatizaciones',
     valor: 'Lo que sale solo, como el recordatorio de clase, y reglas que encendés vos, como escribir a quien lleva días sin venir.',
     resumen:
-      'Lo que Centra ya hace de serie —recordar la clase, avisar de un bono que se acaba, reintentar un cobro que falló— y las reglas que encendés vos. Lo que mueve dinero te pide siempre el visto bueno.',
+      'Lo que Centra ya hace de serie —recordar la clase, avisar de un pack que se acaba, reintentar un cobro que falló— y las reglas que encendés vos. Lo que mueve dinero te pide siempre el visto bueno.',
     ahorra: 'Acordarte vos de cada aviso, todos los días.',
     destino: { categoria: 'automatizaciones', slug: 'recordatorios-automaticos' },
   },

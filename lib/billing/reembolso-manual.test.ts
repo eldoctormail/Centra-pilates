@@ -76,7 +76,7 @@ function montar(o: {
 
 const ACTOR = { userId: '00000000-0000-4000-8000-000000000001', rol: 'RECEPCION', nombre: 'Lucía' };
 const P = { studioId: 'studio-1', reciboId: 'rec-1', metodo: 'EFECTIVO' as const, ahoraISO: '2026-10-02T09:00:00.000Z', actor: ACTOR };
-const COBRO = { estado: 'COBRADO', importe: 45, importe_devuelto: 0, reembolso_stripe_id: null, reembolso_solicitado_en: null, stripe_payment_intent_id: null, metodo_cobro: 'EFECTIVO', sepa_estado: null, socio_id: 'soc-1', concepto: 'Bono 5 clases', fecha_cobro: '2026-09-30' };
+const COBRO = { estado: 'COBRADO', importe: 45, importe_devuelto: 0, reembolso_stripe_id: null, reembolso_solicitado_en: null, stripe_payment_intent_id: null, metodo_cobro: 'EFECTIVO', sepa_estado: null, socio_id: 'soc-1', concepto: 'Pack 5 clases', fecha_cobro: '2026-09-30' };
 
 test('devuelto a mano: DEVUELTO con TODO el importe devuelto en el mismo UPDATE, con compare-and-set', async () => {
   const m = montar({ recibo: COBRO, cajaAbierta: true });
@@ -108,7 +108,7 @@ test('efectos, en orden: la devolución (marca de este camino), la penalización
     { id: idMovimientoReembolso('rec-1'), tipo: 'SALIDA', importe: 45, metodo: 'EFECTIVO', por: ACTOR.userId },
   );
   assert.equal(m.entradas.length, 1);
-  assert.deepEqual(m.entradas[0].contexto, { accion: 'RECIBO_REEMBOLSADO_A_MANO', concepto: 'Bono 5 clases', importe: 45, metodo_devolucion: 'EFECTIVO' });
+  assert.deepEqual(m.entradas[0].contexto, { accion: 'RECIBO_REEMBOLSADO_A_MANO', concepto: 'Pack 5 clases', importe: 45, metodo_devolucion: 'EFECTIVO' });
   assert.deepEqual(m.entradas[0].sesion, { userId: ACTOR.userId, rol: 'RECEPCION', studioId: 'studio-1' });
 });
 

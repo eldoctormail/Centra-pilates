@@ -37,7 +37,7 @@ const BASE = {
   studio_id: STUDIO_ID, suscripcion_id: null, fecha_vencimiento: '2026-09-20', fecha_devolucion: null,
   intentos_reintento: 0, sepa_estado: null, importe_devuelto: 0, stripe_payment_intent_id: null,
 };
-const EN_EFECTIVO = { ...BASE, id: 'rec-efectivo', socio_id: 's1', concepto: 'Bono 5 clases', importe: 45, estado: 'COBRADO', fecha_cobro: HOY, metodo_cobro: 'EFECTIVO' };
+const EN_EFECTIVO = { ...BASE, id: 'rec-efectivo', socio_id: 's1', concepto: 'Pack 5 clases', importe: 45, estado: 'COBRADO', fecha_cobro: HOY, metodo_cobro: 'EFECTIVO' };
 const CON_TARJETA = { ...BASE, id: 'rec-tarjeta', socio_id: 's2', concepto: 'Mensual — septiembre', importe: 60, estado: 'COBRADO', fecha_cobro: HOY, metodo_cobro: 'TARJETA' };
 const EN_EL_BANCO = { ...BASE, id: 'rec-remesa', socio_id: 's2', concepto: 'Mensual — octubre', importe: 60, estado: 'EN_CURSO', fecha_cobro: null, metodo_cobro: null };
 const DEVUELTO_POR_EL_BANCO = { ...BASE, id: 'rec-devuelto', socio_id: 's2', concepto: 'Mensual — agosto', importe: 60, estado: 'DEVUELTO', fecha_cobro: '2026-08-05', fecha_devolucion: '2026-08-09', metodo_cobro: 'SEPA', intentos_reintento: 1 };
@@ -358,7 +358,7 @@ test.describe('Descargar para la gestoría', () => {
     const csv = readFileSync(await fichero.path(), 'utf8');
 
     expect(ll.exportes).toBeGreaterThan(0);
-    expect(csv).toContain('Bono 5 clases');
+    expect(csv).toContain('Pack 5 clases');
     expect(csv).not.toContain('Mensual — octubre');
     expect(csv.split('\n')[0]).toContain('Neto (€)');
   });

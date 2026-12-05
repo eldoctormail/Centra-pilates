@@ -137,9 +137,9 @@ test('la cancelación no lleva foto y tacha lo que ya no existe', () => {
   assert.ok(!html.includes('mso-padding-alt'), 'no hay nada que tocar en una clase cancelada');
 });
 
-test('la devolución del bono se dice, no se supone', () => {
+test('la devolución del pack se dice, no se supone', () => {
   assert.ok(!correoCancelacionClase(BASE).includes('devuelto la sesión'));
-  assert.match(correoCancelacionClase({ ...BASE, bonoDevuelto: true }), /devuelto la sesión a tu bono/);
+  assert.match(correoCancelacionClase({ ...BASE, bonoDevuelto: true }), /devuelto la sesión a tu pack/);
 });
 
 test('el lugar liberado es buena noticia: portada y filete verde', () => {
@@ -150,10 +150,10 @@ test('el lugar liberado es buena noticia: portada y filete verde', () => {
   assert.match(html, /Ver mis clases/);
 });
 
-test('si se consume una sesión del bono, se le dice', () => {
+test('si se consume una sesión del pack, se le dice', () => {
   // Transparencia: nunca se le descuenta sin avisar.
   assert.ok(!correoPlazaLiberada(BASE).includes('descontado una sesión'));
-  assert.match(correoPlazaLiberada({ ...BASE, bonoConsumido: true }), /descontado una sesión de tu bono/);
+  assert.match(correoPlazaLiberada({ ...BASE, bonoConsumido: true }), /descontado una sesión de tu pack/);
 });
 
 test('los cuatro correos de clase se ven distintos entre sí', () => {

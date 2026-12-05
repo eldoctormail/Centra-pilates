@@ -33,13 +33,13 @@ test('categoriasSugeridas devuelve como mucho `max` categorías', () => {
 });
 
 test('buscarArticulos: las palabras pueden ir en cualquier orden y no hace falta que vayan seguidas', () => {
-  const r = buscarArticulos('bono caducidad');
-  assert.ok(r.some((x) => x.articulo.slug === 'caducidad-de-un-bono'), 'debería encontrar «Caducidad y pausa de un bono»');
-  assert.deepEqual(buscarArticulos('caducidad bono').map((x) => x.href), r.map((x) => x.href));
+  const r = buscarArticulos('pack caducidad');
+  assert.ok(r.some((x) => x.articulo.slug === 'caducidad-de-un-bono'), 'debería encontrar «Caducidad y pausa de un pack»');
+  assert.deepEqual(buscarArticulos('caducidad pack').map((x) => x.href), r.map((x) => x.href));
 });
 
 test('buscarArticulos: todas las palabras tienen que estar; una que no existe lo vacía', () => {
-  assert.ok(buscarArticulos('bono xyzxyz').length === 0);
+  assert.ok(buscarArticulos('pack xyzxyz').length === 0);
 });
 
 test('buscarArticulos: lo que coincide en el título va antes que lo que coincide solo en la descripción', () => {

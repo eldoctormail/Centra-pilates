@@ -91,7 +91,7 @@ export function decidirAltaDebito(p: {
   if (!p.ofrecido) return { ok: false, status: 409, error: 'Tu estudio no ofrece el débito automático.' };
   const c = p.cuota;
   if (!c) return { ok: false, status: 404, error: 'No encontramos tu cuota.' };
-  if (c.tipoPlan !== 'MENSUAL') return { ok: false, status: 409, error: 'El débito automático es solo para cuotas, no para bonos.' };
+  if (c.tipoPlan !== 'MENSUAL') return { ok: false, status: 409, error: 'El débito automático es solo para cuotas, no para packs.' };
   if (c.estado !== 'ACTIVA') return { ok: false, status: 409, error: 'Tu cuota no está activa. Hablá con tu estudio.' };
   if (c.bajaAlVencer) return { ok: false, status: 409, error: 'Tu cuota se da de baja al vencer: no hace falta el débito.' };
   if (p.vivo?.estado === 'authorized' || p.vivo?.estado === 'paused') {

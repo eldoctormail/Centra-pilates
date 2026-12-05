@@ -34,7 +34,7 @@ const CASOS: [string, () => Record<string, unknown>][] = [
   ['Factura', () => facturaPublica(fila(COLUMNAS.factura))],
   ['Venta', () => ventaPublica(fila(COLUMNAS.venta, { ventas_pos_lineas: [] }))],
   ['Devolucion', () => devolucionPublica(fila(COLUMNAS.devolucion))],
-  ['Suscripcion', () => suscripcionPublica(fila(COLUMNAS.suscripcion, { planes_tarifa: { nombre: 'Bono 10', tipo: 'BONO' } }))],
+  ['Suscripcion', () => suscripcionPublica(fila(COLUMNAS.suscripcion, { planes_tarifa: { nombre: 'Pack 10', tipo: 'BONO' } }))],
   ['Tarifa', () => tarifaPublica(fila(COLUMNAS.tarifa))],
   ['Reserva', () => reservaPublica(fila(COLUMNAS.reserva, { sesiones: { inicio: null, fin: null, tipos_clase: { nombre: 'Reformer' } } }))],
 ];

@@ -25,7 +25,7 @@ export const parametros = z.strictObject({
 });
 export type Parametros = z.infer<typeof parametros>;
 
-const NOMBRES = ['Bono A', 'Bono B', 'Bono C'] as const;
+const NOMBRES = ['Pack A', 'Pack B', 'Pack C'] as const;
 const ALCANCE_TEXTO = {
   todas: 'vale para todas las clases',
   solo_esta_clase: 'solo para este tipo de clase',
@@ -57,8 +57,8 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
   const esperado = p.tieneCuotaMensualQueCubre ? null : candidatos[0] ? NOMBRES[candidatos[0].i] : null;
 
   const regla = {
-    mensual: { texto: 'Si una cuota mensual cubre la clase, no se descuenta ninguna sesión de bono.', fuente: 'bonoConsumible: la mensual gana' },
-    cobertura: { texto: 'Un bono limitado a otro tipo de clase, o sin sesiones, o caducado, no compite.', fuente: 'planCubreTipoClase · restantes > 0 · fechaFin >= hoy' },
+    mensual: { texto: 'Si una cuota mensual cubre la clase, no se descuenta ninguna sesión de pack.', fuente: 'bonoConsumible: la mensual gana' },
+    cobertura: { texto: 'Un pack limitado a otro tipo de clase, o sin sesiones, o caducado, no compite.', fuente: 'planCubreTipoClase · restantes > 0 · fechaFin >= hoy' },
     orden: { texto: 'Entre los que sirven: primero el limitado a ciertos tipos de clase; después el que caduca antes; por último, un orden fijo.', fuente: 'elegir_bono_consumible (SQL) = bonoConsumible (TS)' },
   };
 
@@ -78,27 +78,27 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
 
   const pasos: PasoDemo[] = [
     {
-      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(null), titular: 'Los bonos de la alumna', detalle: `Tiene ${p.bonos.length} bonos vivos a la vez${p.tieneCuotaMensualQueCubre ? ' y una cuota mensual' : ''}. La ficha suma lo que le queda en todos: ${saldoTotal} sesiones.` },
-      id: 'bonos', titulo: 'Los bonos de la alumna',
-      proposito: 'Una alumna puede tener varios bonos vivos a la vez. Este es su estado.',
+      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(null), titular: 'Los packs de la alumna', detalle: `Tiene ${p.bonos.length} packs vivos a la vez${p.tieneCuotaMensualQueCubre ? ' y una cuota mensual' : ''}. La ficha suma lo que le queda en todos: ${saldoTotal} sesiones.` },
+      id: 'bonos', titulo: 'Los packs de la alumna',
+      proposito: 'Una alumna puede tener varios packs vivos a la vez. Este es su estado.',
       bloques: [{ tipo: 'tabla', filas: [...p.bonos.map(filaBono), ...(p.tieneCuotaMensualQueCubre ? [{ k: 'Cuota mensual', v: 'Activa y cubre esta clase' }] : [])] }],
       porQue: [regla.cobertura],
     },
     {
-      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(null), titular: 'Reservá una clase', detalle: `Al reservar, Centra elige de qué bono sale la sesión. Ahora la ficha suma ${saldoTotal} sesiones.` },
+      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(null), titular: 'Reservá una clase', detalle: `Al reservar, Centra elige de qué pack sale la sesión. Ahora la ficha suma ${saldoTotal} sesiones.` },
       id: 'reserva', titulo: 'Reservá una clase',
-      proposito: 'Al reservar, Centra elige de qué bono sale la sesión.',
+      proposito: 'Al reservar, Centra elige de qué pack sale la sesión.',
       bloques: [{ tipo: 'texto', texto: `Reserva ${ctx.clase} el ${etiquetaFecha(LUNES_DEMO)}.` }],
       porQue: [regla.mensual, regla.cobertura, regla.orden],
     },
     {
-      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(indiceElegido), titular: nombreElegido ? `Se descuenta de ${nombreElegido}` : p.tieneCuotaMensualQueCubre ? 'No se descuenta ninguna sesión' : 'Ningún bono sirve para esta clase', detalle: nombreElegido ? `Se descuenta de ${nombreElegido} y la ficha, que suma todos los bonos, baja de ${saldoTotal} a ${saldoTotal - 1}.` : p.tieneCuotaMensualQueCubre ? 'La cuota mensual cubre la clase.' : 'La alumna no podría reservar con bono.' },
+      pantalla: { ruta: '/clientas/soc-1', bonos: bonosPanel(indiceElegido), titular: nombreElegido ? `Se descuenta de ${nombreElegido}` : p.tieneCuotaMensualQueCubre ? 'No se descuenta ninguna sesión' : 'Ningún pack sirve para esta clase', detalle: nombreElegido ? `Se descuenta de ${nombreElegido} y la ficha, que suma todos los packs, baja de ${saldoTotal} a ${saldoTotal - 1}.` : p.tieneCuotaMensualQueCubre ? 'La cuota mensual cubre la clase.' : 'La alumna no podría reservar con pack.' },
       id: 'resultado', titulo: 'De cuál se descuenta',
       proposito: 'El resultado es siempre el mismo para los mismos datos.',
       bloques: [
         { tipo: 'resultado',
-          titular: nombreElegido ? `Se descuenta de ${nombreElegido}` : p.tieneCuotaMensualQueCubre ? 'No se descuenta ninguna sesión' : 'Ningún bono sirve para esta clase',
-          detalle: nombreElegido ? `Le quedarán ${(elegido?.sesionesRestantes ?? 1) - 1} en ese bono.` : p.tieneCuotaMensualQueCubre ? 'La cuota mensual cubre la clase.' : 'La alumna no podría reservar con bono.',
+          titular: nombreElegido ? `Se descuenta de ${nombreElegido}` : p.tieneCuotaMensualQueCubre ? 'No se descuenta ninguna sesión' : 'Ningún pack sirve para esta clase',
+          detalle: nombreElegido ? `Le quedarán ${(elegido?.sesionesRestantes ?? 1) - 1} en ese pack.` : p.tieneCuotaMensualQueCubre ? 'La cuota mensual cubre la clase.' : 'La alumna no podría reservar con pack.',
           tono: nombreElegido || p.tieneCuotaMensualQueCubre ? 'ok' : 'aviso' },
       ],
       porQue: [regla.orden, regla.mensual],
@@ -106,25 +106,25 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
   ];
 
   const comprobaciones: Comprobacion[] = [
-    { id: 'orden-documentado', descripcion: 'El bono elegido coincide con el orden documentado (específico, luego el que caduca antes).', ok: nombreElegido === esperado },
-    { id: 'mensual-gana', descripcion: 'Con cuota mensual que cubre, no se elige ningún bono.', ok: !p.tieneCuotaMensualQueCubre || elegido === null },
+    { id: 'orden-documentado', descripcion: 'El pack elegido coincide con el orden documentado (específico, luego el que caduca antes).', ok: nombreElegido === esperado },
+    { id: 'mensual-gana', descripcion: 'Con cuota mensual que cubre, no se elige ningún pack.', ok: !p.tieneCuotaMensualQueCubre || elegido === null },
   ];
 
   return {
     escenario: 'orden_consumo_bonos',
-    titulo: 'De qué bono se descuenta la sesión',
-    objetivo: 'Entender qué bono gasta Centra cuando una alumna tiene varios y reserva una clase.',
-    modulos: ['Planes y bonos', 'Reservas'],
+    titulo: 'De qué pack se descuenta la sesión',
+    objetivo: 'Entender qué pack gasta Centra cuando una alumna tiene varios y reserva una clase.',
+    modulos: ['Planes y packs', 'Reservas'],
     reglasAplicables: [regla.mensual, regla.cobertura, regla.orden],
     entidades: [
-      { tipo: 'Alumna', descripcion: `Alumna de ejemplo de ${ctx.estudio} con varios bonos.` },
+      { tipo: 'Alumna', descripcion: `Alumna de ejemplo de ${ctx.estudio} con varios packs.` },
       ...p.bonos.map((_, i) => ({ tipo: NOMBRES[i], descripcion: filaBono(p.bonos[i], i).v })),
     ],
-    estadoInicial: `${p.bonos.length} bonos vivos${p.tieneCuotaMensualQueCubre ? ' y una cuota mensual' : ''}.`,
+    estadoInicial: `${p.bonos.length} packs vivos${p.tieneCuotaMensualQueCubre ? ' y una cuota mensual' : ''}.`,
     acciones: ['Reservar una clase'],
     resultadoEsperado: nombreElegido ? `Se descuenta de ${nombreElegido}.` : 'No se descuenta ninguna sesión.',
     pasos,
-    excepciones: ['Un bono agotado (0 sesiones) no compite aunque caduque antes.', 'Con el mismo tipo y la misma fecha, decide el identificador: siempre el mismo.'],
+    excepciones: ['Un pack agotado (0 sesiones) no compite aunque caduque antes.', 'Con el mismo tipo y la misma fecha, decide el identificador: siempre el mismo.'],
     comprobaciones,
   };
 }

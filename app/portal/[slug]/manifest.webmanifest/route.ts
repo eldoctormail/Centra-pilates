@@ -37,7 +37,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     {
       name: estudio.nombre,
       short_name: estudio.nombre,
-      description: `Reserva, bono y acceso a ${estudio.nombre}.`,
+      description: `Reserva, pack y acceso a ${estudio.nombre}.`,
       start_url: base,
       scope: base,
       display: 'standalone',

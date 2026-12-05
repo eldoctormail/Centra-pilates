@@ -67,7 +67,7 @@ test('el test anterior vigila algo: hay llamadores de servidor que cubrir', () =
   assert.ok(conMapa.length > 0, 'ningún archivo de servidor usa `mapPlanTarifa`: ¿se renombró?');
 });
 
-test('por qué importa: sin cobertura, un bono de Mat "cubre" Reformer', () => {
+test('por qué importa: sin cobertura, un pack de Mat "cubre" Reformer', () => {
   // La regla que hace peligroso el olvido. Vacío = todas, a propósito — por eso
   // no hay forma de distinguir "sin acotar" de "sin cargar" mirando el plan.
   const soloMat = { tiposClaseIds: ['tc-mat'] } as PlanTarifa;

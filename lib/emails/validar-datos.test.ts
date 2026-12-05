@@ -34,7 +34,7 @@ test('bienvenida no exige nada: la plantilla ya es defensiva', () => {
 });
 
 test('recibo: el importe se valida por tipo, no por presencia', () => {
-  const base = { concepto: 'Bono 10 clases', fechaCobro: '2026-07-25' };
+  const base = { concepto: 'Pack 10 clases', fechaCobro: '2026-07-25' };
   assert.equal(validarDatosEmail('recibo', { ...base, importe: 85 }), null);
   // Un recibo de 0 € es legítimo (regalo, ajuste): `!importe` lo habría tumbado.
   assert.equal(validarDatosEmail('recibo', { ...base, importe: 0 }), null);
@@ -45,7 +45,7 @@ test('recibo: el importe se valida por tipo, no por presencia', () => {
 });
 
 test('recibo: la fecha tiene que parsear, no solo existir', () => {
-  const base = { concepto: 'Bono 10 clases', importe: 85 };
+  const base = { concepto: 'Pack 10 clases', importe: 85 };
   assert.equal(validarDatosEmail('recibo', { ...base, fechaCobro: '2026-07-25' }), null);
   // "ayer" pasa un check de presencia y renderiza "Invalid Date" en el email.
   assert.match(validarDatosEmail('recibo', { ...base, fechaCobro: 'ayer' }) ?? '', /fecha/i);

@@ -1414,7 +1414,7 @@ async function efectosPostBono(admin: SupabaseClient, p: {
     // Desde D-1 (22-sep) el descuento de la reserva directa va dentro de
     // `reservar_plaza`; esta guardia queda como red de seguridad.
     reportDbError(
-      '[efectosPostBono] bono consumible sin descontar (posible clase no cobrada)',
+      '[efectosPostBono] pack consumible sin descontar (posible clase no cobrada)',
       { studioId, socioId, suscripcionId: sus.id, reservaId: p.reservaId },
     );
     return consumo;
@@ -1946,7 +1946,7 @@ async function trasPromocionDeEspera(admin: SupabaseClient, p: {
     if (!efectosTrasConsumo('CONFIRMADA', consumo, false)) return { bonoConsumido };
   } else {
     reportDbError(
-      '[trasPromocionDeEspera] sin reserva promovida que marcar: bono sin decidir (posible clase no cobrada)',
+      '[trasPromocionDeEspera] sin reserva promovida que marcar: pack sin decidir (posible clase no cobrada)',
       errActiva ?? { studioId: p.studioId, sesionId: p.sesionId, socioId: p.socioId },
     );
   }
@@ -3350,7 +3350,7 @@ export async function reservarProximasPublico(p: {
   // El bono con el que contaría, mirado como lo mira `reservar_plaza`. Sin ninguno, esto no es para ella.
   const bono = await resolverBonoParaSesion(admin, { studioId: p.studioId, socioId: p.socioId, sesionId: p.sesionId });
   if (!bono) {
-    return { error: 'Para reservar varias clases de una vez necesitás un bono con sesiones que cubra esta clase.', codigo: 'sin-bono', status: 409 };
+    return { error: 'Para reservar varias clases de una vez necesitás un pack con sesiones que cubra esta clase.', codigo: 'sin-bono', status: 409 };
   }
   // Las sesiones que le quedan por bono: se descuenta una por clase, y lo que dice la base de datos al reservar manda.
   const saldos = new Map<string, number>([[bono.suscripcion.id, bono.sesionesRestantes]]);
@@ -4129,7 +4129,7 @@ export async function resolverReservaPendiente(params: {
     // revalida al confirmar y revierte si ya no cubre la clase: la reserva
     // SIGUE pendiente, mismo criterio que LIMITE_SEMANAL de arriba.
     if (esCodigoReserva(error.message, 'SIN_ENTITLEMENT')) {
-      return { error: 'La socia ya no tiene un plan o bono activo que cubra esta clase. La reserva sigue pendiente: rechazala o pedile que renueve antes de aprobarla.' };
+      return { error: 'La socia ya no tiene un plan o pack activo que cubra esta clase. La reserva sigue pendiente: rechazala o pedile que renueve antes de aprobarla.' };
     }
     // R-1 (auditoría 22-sep): mientras la reserva esperaba aprobación pudo
     // apuntarse a otra clase o pedir una cita en el mismo hueco — la RPC
@@ -4359,7 +4359,7 @@ export async function aceptarOfertaListaEspera(params: {
       error: resultado === 'CONFLICTO_HORARIO'
         ? 'Ya tenés otra clase o turno a esa misma hora: no hemos podido confirmarte este lugar.'
         : resultado === 'SIN_ENTITLEMENT'
-          ? 'Ya no tenés un plan o bono activo que cubra esta clase: no hemos podido confirmarte este lugar.'
+          ? 'Ya no tenés un plan o pack activo que cubra esta clase: no hemos podido confirmarte este lugar.'
           : 'Ya alcanzaste el máximo de clases de tu plan esta semana: no hemos podido confirmarte este lugar.',
     };
   }
@@ -5040,14 +5040,14 @@ export interface TextosPlazaFija { sinAutorizacion: string; sinCuota: string; du
 
 const TEXTOS_PLAZA_FIJA_PANEL: TextosPlazaFija = {
   sinAutorizacion: 'Esta clase necesita autorización y este cliente no la tiene. Dásela en su ficha y vuelve a intentarlo.',
-  sinCuota: 'Para tener clase fija necesita una cuota activa que incluya esta clase. Con bono se reserva clase a clase.',
+  sinCuota: 'Para tener clase fija necesita una cuota activa que incluya esta clase. Con pack se reserva clase a clase.',
   duplicada: 'Ya tiene una clase fija en esa clase',
   sitioOcupado: 'Ese sitio ya está asignado a otro cliente en esa clase',
 };
 
 export const TEXTOS_PLAZA_FIJA_ALUMNA: TextosPlazaFija = {
   sinAutorizacion: 'Esta clase necesita que el estudio te dé acceso. Escribiles y te la abren.',
-  sinCuota: 'La clase fija es para quien tiene una cuota activa que incluya esta clase. Con bono, reservala clase a clase.',
+  sinCuota: 'La clase fija es para quien tiene una cuota activa que incluya esta clase. Con pack, reservala clase a clase.',
   duplicada: 'Ya tenés una clase fija en ese horario',
   sitioOcupado: 'Ese sitio ya no está libre en ese horario — contacta con el estudio',
 };

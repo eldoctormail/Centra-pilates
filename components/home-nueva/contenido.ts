@@ -72,7 +72,7 @@ export const FUNCIONES = {
   clientes: {
     titulo: 'Cada alumna, más cerca',
     texto: 'Su ficha, su plan, su asistencia y sus reservas, juntos: conocés a cada alumna y la acompañas mejor.',
-    chips: ['Fichas', 'Cuotas y bonos', 'Asistencia', 'Reservas', 'Constancia'],
+    chips: ['Fichas', 'Cuotas y packs', 'Asistencia', 'Reservas', 'Constancia'],
     lateral: 'Alumna',
     central: 'Alumna',
   },
@@ -131,7 +131,7 @@ export const PRECIOS = {
   planes: [
     {
       nombre: 'Founding Studio', texto: 'Todo lo esencial, gratis hasta 150 reservas al mes.', precio: 'Gratis', periodo: '', boton: 'Empezar gratis', destacado: false,
-      lista: ['Calendario de clases y salas', 'Reservas online con lista de espera', 'Cuotas, bonos y clases sueltas', 'Cobros con tarjeta', 'App de tus alumnas con tu marca'],
+      lista: ['Calendario de clases y salas', 'Reservas online con lista de espera', 'Cuotas, packs y clases sueltas', 'Cobros con tarjeta', 'App de tus alumnas con tu marca'],
     },
     {
       nombre: 'Estudio', texto: 'Más herramientas para un estudio que crece.', precio: '79 €', periodo: '/ mes', boton: 'Elegir Estudio', destacado: true,
@@ -154,7 +154,7 @@ export const FAQ = {
     { q: '¿Pueden mis alumnas reservar clases online?', a: 'Sí. Reservan desde la página de tu estudio o desde su propia app, a cualquier hora del día.' },
     { q: '¿Cómo se gestionan los pagos?', a: 'Podés consultar el estado de los pagos y de las cuotas desde tu panel. Las opciones de pago disponibles dependen de cómo tengas configurado tu estudio.' },
     { q: '¿Cuánto se tarda en configurar mi estudio?', a: 'Podés empezar gratis y agregar tus clases, tus salas y tus planes a tu ritmo. No te ata a nada.' },
-    { q: '¿Puedo gestionar cuotas y bonos?', a: 'Sí. Cuotas, bonos y clases sueltas viven en el mismo sitio, cada uno con sus propias reglas.' },
+    { q: '¿Puedo gestionar cuotas y packs?', a: 'Sí. Cuotas, packs y clases sueltas viven en el mismo sitio, cada uno con sus propias reglas.' },
     { q: '¿Dónde encuentro la información de mis alumnas?', a: 'En la ficha de cada alumna: su plan, sus reservas, su asistencia y sus pagos, todo junto.' },
   ],
   abierta: 1,

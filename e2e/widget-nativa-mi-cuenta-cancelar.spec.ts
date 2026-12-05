@@ -102,7 +102,7 @@ test('sin marco: cancelar pide confirmación y dice que se pierde la sesión; «
   });
   const tarjeta = page.getByRole('article').filter({ hasText: 'Hoy · 10:00' });
   await tarjeta.getByRole('button', { name: 'Cancelar reserva' }).click();
-  await expect(tarjeta).toContainText('¿Querés cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del bono.');
+  await expect(tarjeta).toContainText('¿Querés cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del pack.');
   await tarjeta.getByRole('button', { name: 'No, mantener' }).click();
   await page.waitForTimeout(300);
   expect(cancelaciones).toBe(0);

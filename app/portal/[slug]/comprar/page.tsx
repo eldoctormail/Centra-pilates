@@ -157,7 +157,7 @@ function Comprar() {
           <EmptyState
             ilustracion="tienda"
             titulo="Todavía no hay nada a la venta"
-            cuerpo={`${estudio.nombre} aún no ha publicado cuotas ni bonos. Escribiles y te lo cuentan.`}
+            cuerpo={`${estudio.nombre} aún no ha publicado cuotas ni packs. Escribiles y te lo cuentan.`}
             accion="Ver contacto"
             href={href('/ayuda')}
           />

@@ -28,7 +28,7 @@ export const ORDEN_MOTIVOS: readonly MotivoCobro[] = ['CUOTA', 'BONO', 'CLASE_SU
 
 export const TEXTO_MOTIVO: Record<MotivoCobro, string> = {
   CUOTA: 'Cuotas',
-  BONO: 'Bonos',
+  BONO: 'Packs',
   CLASE_SUELTA: 'Clases sueltas',
   SESION_PRIVADA: 'Sesiones privadas',
   CAJA: 'Caja (TPV)',

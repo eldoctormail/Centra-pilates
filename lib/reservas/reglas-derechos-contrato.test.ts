@@ -37,7 +37,7 @@ test('⚠️ elegir_bono_consumible: primero el acotado, luego la caducidad, lue
   const iId = orden.indexOf('s.id collate "C"');
   assert.ok(iEspecifico > 0 && iEspecifico < iCaducidad && iCaducidad < iId, 'el orden tiene que ser especificidad → caducidad → id');
   assert.match(funcion, /when p_tipo_clase_id is not null and exists \([\s\S]*?p\.tipo = 'MENSUAL'[\s\S]*?\) then null/,
-    'la mensual que cubre la clase sigue ganando: ningún bono se elige');
+    'la mensual que cubre la clase sigue ganando: ningún pack se elige');
   // Solo candidatos con saldo, vigentes y que cubren la clase: no se amplía quién puede pagar.
   assert.match(funcion, /s\.sesiones_restantes > 0/);
   assert.match(funcion, /public\.plan_cubre_tipo_clase\(p\.id, p_tipo_clase_id\)/);

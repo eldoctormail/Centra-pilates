@@ -66,6 +66,6 @@ export async function POST(req: NextRequest) {
       { headers: { 'Cache-Control': 'private, no-store' } },
     );
   } catch (e) {
-    return errorInterno('public/mis-bonos:POST', e, 'No hemos podido cargar tus bonos. Volvé a intentarlo.');
+    return errorInterno('public/mis-bonos:POST', e, 'No hemos podido cargar tus packs. Volvé a intentarlo.');
   }
 }

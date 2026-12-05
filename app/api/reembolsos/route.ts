@@ -143,7 +143,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       error: 'Este recibo tiene MÁS DE UN COBRO en Stripe, así que acá no podemos elegir cuál devolver. '
         + 'Abrilos en Stripe y devuelve el que sobra: ' + duplicados.join(', ') + '. '
-        + 'Centra detectará la devolución igual y te ofrecerá quitar el bono.',
+        + 'Centra detectará la devolución igual y te ofrecerá quitar el pack.',
       motivo: 'VARIOS_COBROS',
       paymentIntents: duplicados,
     }, { status: 409 });
@@ -156,7 +156,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       error: 'No encontramos el cobro de este recibo en Stripe, así que no se puede devolver desde acá. '
         + 'Buscalo en Stripe por el importe y la fecha y devolvelo allí: Centra lo detectará igual y '
-        + 'te ofrecerá quitar el bono.',
+        + 'te ofrecerá quitar el pack.',
       motivo: 'SIN_RASTRO_STRIPE',
     }, { status: 409 });
   }

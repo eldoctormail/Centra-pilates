@@ -75,7 +75,7 @@ export const NOMBRE_RECURSO: Record<RecursoEvento, string> = {
   venta: 'Ventas de la caja',
   clienta: 'Alumnas',
   reserva: 'Reservas',
-  suscripcion: 'Cuotas y bonos',
+  suscripcion: 'Cuotas y packs',
 };
 
 /** Los recursos de dinero: lo que necesita un programa de contabilidad. */

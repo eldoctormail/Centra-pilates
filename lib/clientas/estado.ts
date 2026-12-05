@@ -73,9 +73,9 @@ export const ETIQUETA_ESTADO: Record<EstadoClienta, string> = {
 
 /** Una línea que dice qué significa cada estado, con las mismas reglas de arriba. */
 export const DEFINICION_ESTADO: Record<EstadoClienta, string> = {
-  ACTIVA: `Puede reservar ahora (cuota vigente o bono con sesiones) o ha venido en los últimos ${DIAS_VINO_HACE_POCO} días.`,
+  ACTIVA: `Puede reservar ahora (cuota vigente o pack con sesiones) o ha venido en los últimos ${DIAS_VINO_HACE_POCO} días.`,
   DE_PRUEBA: 'Tiene su clase de prueba y todavía no ha comprado nada más.',
-  SIN_RENOVAR: `Se le acabó el plan o el bono hace ${DIAS_SIN_RENOVAR} días o menos y no ha vuelto a comprar.`,
+  SIN_RENOVAR: `Se le acabó el plan o el pack hace ${DIAS_SIN_RENOVAR} días o menos y no ha vuelto a comprar.`,
   PAUSADA: 'Tiene la cuota congelada. Se reanuda desde su ficha.',
   INACTIVA: `Llegó a venir o a comprar, pero hace más de ${DIAS_SIN_RENOVAR} días.`,
   DE_BAJA: 'La diste de baja. Su cuota ya no se renueva.',

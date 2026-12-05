@@ -21,7 +21,7 @@ export const altas: Capitulo = {
     });
 
     g.momento('compra-desde-tu-enlace');
-    await g.mientras('Compra desde tu enlace. Si alguien que aún no es cliente compra un bono en tu página: ¿que se registre antes de pagar, o que pague directamente? Si se registra antes, acepta tus condiciones; si paga primero, se le piden después.', async () => {
+    await g.mientras('Compra desde tu enlace. Si alguien que aún no es cliente compra un pack en tu página: ¿que se registre antes de pagar, o que pague directamente? Si se registra antes, acepta tus condiciones; si paga primero, se le piden después.', async () => {
       await abrirCajon(g, 'compra-desde-tu-enlace');
       await g.ir(cajon(page).getByRole('radio', { name: /Que se registre antes de pagar/ }));
     });

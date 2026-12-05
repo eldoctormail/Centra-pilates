@@ -29,7 +29,7 @@ test('el saldo se entiende escrito como lo escribe la gente', () => {
   assert.equal(parsearSaldoBono(' 7 '), 7);
 });
 
-test('celda vacía es "sin saldo": ahí SÍ vale caer al bono del plan', () => {
+test('celda vacía es "sin saldo": ahí SÍ vale caer al pack del plan', () => {
   assert.equal(parsearSaldoBono(''), null);
   assert.equal(parsearSaldoBono('   '), null);
 });
@@ -41,7 +41,7 @@ test('"ilimitado" no es un saldo ilegible: es una cuota mensual sin tope', () =>
   }
 });
 
-test('un saldo que no sabemos leer NO se convierte en el bono entero', () => {
+test('un saldo que no sabemos leer NO se convierte en el pack entero', () => {
   // Es la regla de fondo: nunca inventar un saldo. Mejor una fila que la dueña
   // revisa que una clienta con sesiones de más que nadie ha decidido darle.
   assert.ok(Number.isNaN(parsearSaldoBono('pendiente') as number));
@@ -53,8 +53,8 @@ test('la fila con saldo ilegible se marca error y dice qué escribir', () => {
     email: 0, plan: 1, sesiones: 2, fecha_inicio: -1, fecha_fin: -1, estado: -1,
   };
   const filas = validarFilasMembresia([
-    ['ana@b.com', 'Bono 10', '4 de 10'],   // ahora se entiende
-    ['eva@b.com', 'Bono 10', 'pendiente'], // ilegible → error, no bono entero
+    ['ana@b.com', 'Pack 10', '4 de 10'],   // ahora se entiende
+    ['eva@b.com', 'Pack 10', 'pendiente'], // ilegible → error, no bono entero
     ['sol@b.com', 'Mensual', 'ilimitado'], // sin saldo → ok
   ], m);
 
@@ -170,9 +170,9 @@ test('y la ambigua deja de leerse al revés — ocho meses de diferencia', () =>
 
 test('un export de Momence entero: las caducidades salen bien', () => {
   const csv = 'email;membershipName;creditsRemaining;expiryDate\n'
-    + 'a@x.com;Bono 10;4;06/30/2026\n'
-    + 'b@x.com;Bono 10;3;12/31/2024\n'   // la que delata el formato
-    + 'c@x.com;Bono 10;2;09/01/2026\n';  // la que se leía al revés
+    + 'a@x.com;Pack 10;4;06/30/2026\n'
+    + 'b@x.com;Pack 10;3;12/31/2024\n'   // la que delata el formato
+    + 'c@x.com;Pack 10;2;09/01/2026\n';  // la que se leía al revés
   const r = parseCsv(csv);
   const filas = validarFilasMembresia(r.rows, autoMapearMembresia(r.headers));
   assert.equal(filas[0].datos.fechaFin, '2026-06-30');
@@ -182,7 +182,7 @@ test('un export de Momence entero: las caducidades salen bien', () => {
 
 test('un CSV español sigue leyéndose español', () => {
   // Regresión: la inferencia no puede haber roto el caso normal.
-  const csv = 'email;plan;sesiones;caducidad\na@x.com;Bono 10;4;30/06/2026\nb@x.com;Bono 10;3;31/12/2024\n';
+  const csv = 'email;plan;sesiones;caducidad\na@x.com;Pack 10;4;30/06/2026\nb@x.com;Pack 10;3;31/12/2024\n';
   const r = parseCsv(csv);
   const filas = validarFilasMembresia(r.rows, autoMapearMembresia(r.headers));
   assert.equal(filas[0].datos.fechaFin, '2026-06-30');

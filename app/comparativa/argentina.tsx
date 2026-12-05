@@ -15,6 +15,8 @@ import { OrganizationStructuredData } from '@/components/OrganizationStructuredD
 //  · Turnito: su ranking de febrero de 2026. MiduApp, CrossHero y Fitco salen
 //    de ese mismo ranking, que es de un competidor: se avisa. Las páginas de
 //    Fitco no publican precio.
+//  · Crossfy: su propia web (inicio, preguntas frecuentes, funciones de la app y
+//    su comparativa con Fitco), consultada el 5-dic-2026 (Javier lo pidió ese día).
 // «No consta» = la fuente no lo dice; nunca se rellena con «sí» ni con «no».
 // Lo de Centra sale de lo que hace el producto en Argentina (lib/mercadopago,
 // lib/arca, lib/whatsapp: el estudio conecta su propio número de WhatsApp
@@ -30,7 +32,7 @@ function Mark({ v, label }: { v: Verdict; label: string }) {
   return <><span style={{ color, fontWeight: 600 }}>{symbol}</span> {label}</>;
 }
 
-const COLUMNAS = ['Reservalo', 'Turnito', 'MiduApp', 'CrossHero', 'Fitco'] as const;
+const COLUMNAS = ['Reservalo', 'Turnito', 'MiduApp', 'CrossHero', 'Fitco', 'Crossfy'] as const;
 
 const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, string][] }[] = [
   {
@@ -42,6 +44,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['yes', 'Unos ARS 38.000/mes hasta 100 socios'],
       ['yes', '35 USD/mes'],
       ['partial', 'No lo publica en su web'],
+      ['yes', 'U$S 68/mes, o U$S 53 con el plan anual; sin límite de socios'],
     ],
   },
   {
@@ -53,6 +56,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['yes', 'Sin cobro por uso, según su web'],
+      ['yes', 'Sin comisiones de plataforma, según su web'],
     ],
   },
   {
@@ -64,6 +68,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['partial', 'No consta'],
       ['partial', 'Integrado, según el ranking'],
       ['yes', 'Integración con Mercado Pago'],
+      ['yes', 'El dinero va directo a tu cuenta'],
     ],
   },
   {
@@ -75,12 +80,14 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['yes', 'Incluida en todos los planes'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
+      ['partial', 'No consta'],
     ],
   },
   {
     feature: 'Débito automático de la cuota',
     tentare: ['yes', 'Con Mercado Pago, si lo activás; la alumna lo autoriza desde su app'],
     otros: [
+      ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
@@ -97,6 +104,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['no', 'Solo email, según el ranking'],
       ['no', 'Push y email, según el ranking'],
       ['partial', 'Emails y notificaciones'],
+      ['partial', 'No consta; el soporte sí es por WhatsApp'],
     ],
   },
   {
@@ -108,9 +116,24 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
+      ['yes', 'Incluida en las reservas'],
     ],
   },
 ];
+
+// La app de las alumnas en App Store y Google Play (Centra no está: «Lo que Centra todavía no tiene»).
+FILAS.push({
+  feature: 'App en App Store y Google Play',
+  tentare: ['no', 'No: se instala desde el navegador, con tu nombre y tu logo'],
+  otros: [
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['yes', 'Sí, con la marca del gimnasio'],
+  ],
+});
 
 const td = (ultima: boolean) => ({ padding: '15px 16px', fontSize: 12.5, color: 'var(--w-texto-2)', borderBottom: ultima ? undefined : '1px solid var(--w-linea)' });
 
@@ -139,7 +162,7 @@ export function ComparativaArgentina() {
               <ArrowRight size={14} />
             </div>
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-              <table style={{ width: '100%', minWidth: 980, borderCollapse: 'separate', borderSpacing: 0 }}>
+              <table style={{ width: '100%', minWidth: 1120, borderCollapse: 'separate', borderSpacing: 0 }}>
                 <thead>
                   <tr>
                     <th style={{ textAlign: 'left', padding: '18px 20px', fontSize: 13, fontWeight: 600, color: 'var(--w-texto-3)', background: 'var(--w-cream)', borderBottom: '1px solid var(--w-linea)', minWidth: 190 }}>Para tu estudio</th>
@@ -167,7 +190,7 @@ export function ComparativaArgentina() {
             </div>
           </Reveal>
           <p style={{ fontSize: 13, color: 'var(--w-texto-3)', margin: '16px 4px 0', lineHeight: 1.6 }}>
-            Información pública consultada el 24 de noviembre de 2026; lo de Centra, revisado el 5 de diciembre de 2026. Reservalo: su página de precios para fitness. Turnito: su ranking de apps de reservas para gimnasios en Argentina (23-feb-2026); los datos de MiduApp, CrossHero y Fitco salen de ese mismo ranking, escrito por un competidor, y Fitco no publica precios en su web. «No consta» significa que la fuente no lo indica, no que no exista. Los precios en pesos cambian a menudo: verificá siempre con la fuente actual. Reservalo, Turnito, MiduApp, CrossHero y Fitco son marcas de sus respectivos propietarios; esta comparación es orientativa y sin ánimo de menoscabo.
+            Información pública consultada el 24 de noviembre de 2026; lo de Centra, revisado el 5 de diciembre de 2026. Reservalo: su página de precios para fitness. Turnito: su ranking de apps de reservas para gimnasios en Argentina (23-feb-2026); los datos de MiduApp, CrossHero y Fitco salen de ese mismo ranking, escrito por un competidor, y Fitco no publica precios en su web. Crossfy: su propia web, consultada el 5 de diciembre de 2026. «No consta» significa que la fuente no lo indica, no que no exista. Los precios en pesos cambian a menudo: verificá siempre con la fuente actual. Reservalo, Turnito, MiduApp, CrossHero, Fitco y Crossfy son marcas de sus respectivos propietarios; esta comparación es orientativa y sin ánimo de menoscabo.
           </p>
         </div>
       </section>

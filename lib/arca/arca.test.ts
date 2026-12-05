@@ -210,7 +210,7 @@ test('WSFEv1: último autorizado y consultar (existe / 602 no existe)', async ()
 test('PDF: letra y código, CAE, QR, «IVA contenido» en la B, desglose en la A y marca de prueba', async () => {
   const { generarFacturaArcaHTML } = await import('./pdf.ts');
   const emisor = { cuit: CUIT, razonSocial: 'Estudio <b>', domicilio: 'Av. Argentina 1', ingresosBrutos: '123', inicioActividades: '2024-03-01', condicion: 'MONOTRIBUTO' as const };
-  const base = { entorno: 'produccion' as const, puntoVenta: 3, numero: 42, fecha: '2026-11-22', docTipo: 99, docNro: '0', condicionIvaReceptor: 5, receptorNombre: null, concepto: 'Bono 8 clases', cae: '76123456789012', caeVto: '2026-12-02' };
+  const base = { entorno: 'produccion' as const, puntoVenta: 3, numero: 42, fecha: '2026-11-22', docTipo: 99, docNro: '0', condicionIvaReceptor: 5, receptorNombre: null, concepto: 'Pack 8 clases', cae: '76123456789012', caeVto: '2026-12-02' };
   const c = generarFacturaArcaHTML({ ...base, tipoCbte: 11, total: 12000, neto: 12000, iva: 0, exento: 0, alicuota: null }, emisor);
   assert.ok(c.includes('<b>C</b><span>Cód. 011</span>'));
   assert.ok(c.includes('00003-00000042'));

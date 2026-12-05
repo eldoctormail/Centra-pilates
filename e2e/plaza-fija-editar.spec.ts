@@ -230,7 +230,7 @@ test.describe('Clase fija: asignar y cambiar eligiendo la clase', () => {
   test('si el servidor dice que no (sin cuota), se enseña, el diálogo sigue abierto y la lista no cambia', async ({ page }) => {
     const { guardados } = await montar(page, {
       sesiones: [...MARTES_10, ...JUEVES_18],
-      guardar: [{ status: 400, body: { ok: false, error: 'Para tener clase fija necesita una cuota activa que incluya esta clase. Con bono se reserva clase a clase.' } }],
+      guardar: [{ status: 400, body: { ok: false, error: 'Para tener clase fija necesita una cuota activa que incluya esta clase. Con pack se reserva clase a clase.' } }],
     });
     await page.getByRole('button', { name: 'Agregar clase fija' }).click();
     const dialogo = page.getByRole('dialog');

@@ -139,7 +139,7 @@ export const ETIQUETA_VARIABLE: Record<string, string> = {
 const MUESTRA: Record<string, string> = {
   clase: 'Reformer', cuando: 'jueves 25 a las 18:30', hora: '18:30', fecha: '30 de septiembre',
   antelacion: '24 horas', faltan: 'faltan 24 horas', sala: 'Sala Norte', instructora: 'Ana', sustituta: 'Marta',
-  concepto: 'Bono 10', importe: '75', sesiones: '2', plan: 'Bono 10', precioAnterior: conMoneda(69),
+  concepto: 'Pack 10', importe: '75', sesiones: '2', plan: 'Pack 10', precioAnterior: conMoneda(69),
   precioNuevo: conMoneda(75), clases: '1 clase', remitente: 'Ana', quienEscribe: 'Pilates Luz', autor: 'El estudio',
   previsualizacion: ': «¿Nos vemos el jueves?»', titulo: 'Consentimiento', respuesta: 'Te hemos guardado el lugar.',
   motivoTexto: '', estudio: 'Pilates Luz', nombre: 'Reformer Lunes 18:00', hasta: '30 de septiembre',

@@ -7,7 +7,7 @@ import { urlDe } from '@/lib/seo/paginas';
 export const metadata: Metadata = {
   title: 'Centro de Ayuda — Documentación de Centra',
   description:
-    'La documentación oficial de Centra: cómo configurar tu estudio, reservas, pagos, bonos, el portal de reservas, el widget y qué hacer cuando algo falla.',
+    'La documentación oficial de Centra: cómo configurar tu estudio, reservas, pagos, packs, el portal de reservas, el widget y qué hacer cuando algo falla.',
   alternates: { canonical: urlDe('/ayuda') },
   openGraph: {
     siteName: 'Centra',

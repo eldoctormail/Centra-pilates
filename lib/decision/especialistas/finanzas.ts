@@ -73,18 +73,18 @@ function reglaF1(sus: Suscripcion, idx: IndicesSenal, now: Date): Candidata | nu
   // no el de la fila que disparó la regla.
   const restantes = saldoTotal;
   const motivoMotor = restantes === 0
-    ? `${socio.nombre} ha gastado todas las sesiones de su bono. Es el momento de proponerle renovar antes de que se enfríe.`
-    : `A ${socio.nombre} le queda 1 sesión de su bono. Si le proponemos renovar ahora, no se queda sin venir.`;
+    ? `${socio.nombre} ha gastado todas las sesiones de su pack. Es el momento de proponerle renovar antes de que se enfríe.`
+    : `A ${socio.nombre} le queda 1 sesión de su pack. Si le proponemos renovar ahora, no se queda sin venir.`;
 
   return {
     especialista: 'FINANZAS',
     tipo: 'PROPONER_RENOVACION_BONO',
     dedupeKey: `FINANZAS:PROPONER_RENOVACION_BONO:${socio.id}`,
-    tituloMotor: `A ${socio.nombre} se le acaba el bono`,
+    tituloMotor: `A ${socio.nombre} se le acaba el pack`,
     motivoMotor,
     datosUsados: { nombre: socio.nombre, sesionesRestantes: restantes, plan: plan.nombre, precio: plan.precio },
     riesgo: 'PERDIDA',
-    impacto: plan.precio > 0 ? { valor: redondear2(plan.precio), unidad: 'EUR', formula: `renovación del bono ${plan.nombre}: ${conMoneda(plan.precio, '')}` } : undefined,
+    impacto: plan.precio > 0 ? { valor: redondear2(plan.precio), unidad: 'EUR', formula: `renovación del pack ${plan.nombre}: ${conMoneda(plan.precio, '')}` } : undefined,
     confianza,
     accion: { tipo: 'CONTACTO_MANUAL', canal: 'WHATSAPP', textoSugerido: motivoMotor },
     socioId: socio.id,
@@ -146,7 +146,7 @@ function reglaF2(sus: Suscripcion, idx: IndicesSenal, s: SnapshotEstudio, now: D
   if (!confianza) return null;
 
   const ahorroMensualEur = redondear2((costeEfectivoPorSesion - costeMensualPorSesion) * freq * 4.33);
-  const motivoMotor = `${socio.nombre} lleva varios bonos de ${plan.nombre} seguidos y viene ${redondear2(freq)}×/semana de media. Con el plan ${planMensual.nombre} pagaría menos por lo mismo — le ahorraría unos ${conMoneda(ahorroMensualEur, '')}/mes.`;
+  const motivoMotor = `${socio.nombre} lleva varios packs de ${plan.nombre} seguidos y viene ${redondear2(freq)}×/semana de media. Con el plan ${planMensual.nombre} pagaría menos por lo mismo — le ahorraría unos ${conMoneda(ahorroMensualEur, '')}/mes.`;
 
   return {
     especialista: 'FINANZAS',
@@ -254,7 +254,7 @@ function reglaF3(sus: Suscripcion, idx: IndicesSenal, now: Date): Candidata | nu
     },
     riesgo: 'PERDIDA',
     impacto: plan.precio > 0
-      ? { valor: redondear2(plan.precio), unidad: 'EUR', formula: `renovación del bono ${plan.nombre}: ${conMoneda(plan.precio, '')}` }
+      ? { valor: redondear2(plan.precio), unidad: 'EUR', formula: `renovación del pack ${plan.nombre}: ${conMoneda(plan.precio, '')}` }
       : undefined,
     confianza,
     accion: { tipo: 'CONTACTO_MANUAL', canal: 'WHATSAPP', textoSugerido: motivoMotor },

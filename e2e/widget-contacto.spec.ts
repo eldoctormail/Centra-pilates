@@ -30,7 +30,7 @@ function fx() {
     salas: [{ id: 'sala-1', studioId: S, nombre: 'Sala 1', capacidad: 10 }],
     instructores: [{ id: 'ins-1', studioId: S, nombre: 'Ana', rol: 'INSTRUCTOR' }],
     spots: [],
-    planesTarifa: [{ id: 'p-bono', studioId: S, tipo: 'BONO', activo: true, precio: 100, nombre: 'Bono 10 clases', sesiones: 10 }],
+    planesTarifa: [{ id: 'p-bono', studioId: S, tipo: 'BONO', activo: true, precio: 100, nombre: 'Pack 10 clases', sesiones: 10 }],
     sesiones: [{ id: 's1', studioId: S, tipoClaseId: 'tc-r', salaId: 'sala-1', instructorId: 'ins-1', inicio: '2026-08-12T10:00:00', fin: '2026-08-12T10:50:00', aforoMaximo: 10, cancelada: false }],
     videosOnDemand: [], rewardRules: [], rewardCatalog: [], levelDefinitions: [], achievementDefinitions: [],
     challengeDefinitions: [], citasServicios: [], citasDisponibilidad: [], aforoReservas: [], socia: null,
@@ -77,7 +77,7 @@ async function rellenar(page: Page, o: { privacidad?: boolean } = {}) {
   if (o.privacidad !== false) await page.getByRole('checkbox', { name: /información sobre privacidad/ }).check();
 }
 
-test('incrustado: el formulario y nada más (ni horario, ni bonos, ni pie)', async ({ page }) => {
+test('incrustado: el formulario y nada más (ni horario, ni packs, ni pie)', async ({ page }) => {
   await abrir(page, 'embed=1&tab=contacto&ref=web-contacto');
   await expect(page.getByRole('button', { name: 'Enviar mensaje' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Reformer a las/ })).toHaveCount(0);

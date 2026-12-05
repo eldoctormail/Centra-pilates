@@ -76,7 +76,7 @@ async function montar(page: Page, opts: {
   await page.route('**/rest/v1/suscripciones**', route =>
     json(route, opts.suscripciones ?? [{ id: 'sus-1', plan_id: 'plan-1', sesiones_restantes: 7, fecha_fin: '2026-09-01', estado: 'ACTIVA' }]));
   await page.route('**/rest/v1/socios**', route => json(route, [{ id: 'soc-1', nombre: 'María', apellidos: 'Soler' }]));
-  await page.route('**/rest/v1/planes_tarifa**', route => json(route, [{ id: 'plan-1', nombre: 'Bono 10' }]));
+  await page.route('**/rest/v1/planes_tarifa**', route => json(route, [{ id: 'plan-1', nombre: 'Pack 10' }]));
 
   await page.goto('/dashboard');
 }

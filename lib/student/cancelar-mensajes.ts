@@ -34,5 +34,5 @@ export function mensajeTrasCancelar(
   // Una clase fija nunca descontó una sesión: no hay nada que devolver ni que
   // perder, y lo que importa saber es que su clase fija sigue.
   if (opciones.esClaseFija) return `${prefijo} · tu clase fija sigue activa ✓`;
-  return res.bonoDevuelto ? 'Cancelada · sesión devuelta a tu bono ✓' : 'Cancelada — la sesión no se devuelve';
+  return res.bonoDevuelto ? 'Cancelada · sesión devuelta a tu pack ✓' : 'Cancelada — la sesión no se devuelve';
 }

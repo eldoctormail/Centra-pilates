@@ -29,7 +29,7 @@ export const CENTROS: Record<TipoCentro, { etiqueta: string; detalle: string; em
     contexto: { clase: 'Barre', estudio: 'Estudio Plié', disciplina: 'barre' }, primero: 'ausencia_recuperacion',
   },
   varias: {
-    etiqueta: 'Varias disciplinas', detalle: 'Bonos que valen para unas clases y no para otras', emoji: '✨',
+    etiqueta: 'Varias disciplinas', detalle: 'Packs que valen para unas clases y no para otras', emoji: '✨',
     contexto: { clase: 'Pilates Reformer', estudio: 'Estudio Cuerpo y Mente', disciplina: 'varias disciplinas' }, primero: 'orden_consumo_bonos',
   },
   otro: {

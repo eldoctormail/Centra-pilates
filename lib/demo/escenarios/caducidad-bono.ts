@@ -38,10 +38,10 @@ export const parametros = z.strictObject({
   devolverEnTardia: z.boolean().default(false),
 }).superRefine((p, ctx) => {
   if (p.restantesAntesDeReservar > p.sesionesTotales) {
-    ctx.addIssue({ code: 'custom', path: ['restantesAntesDeReservar'], message: 'No pueden quedar más sesiones que las del bono.' });
+    ctx.addIssue({ code: 'custom', path: ['restantesAntesDeReservar'], message: 'No pueden quedar más sesiones que las del pack.' });
   }
   if (indiceDia(p.caducaDia) < indiceDia(p.diaClase)) {
-    ctx.addIssue({ code: 'custom', path: ['caducaDia'], message: 'La clase tiene que ser antes de que caduque el bono.' });
+    ctx.addIssue({ code: 'custom', path: ['caducaDia'], message: 'La clase tiene que ser antes de que caduque el pack.' });
   }
 });
 export type Parametros = z.infer<typeof parametros>;
@@ -57,7 +57,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
   const fechaReserva = sumarDias(fechaAviso, -1);
 
   const plan = {
-    id: 'plan-bono', studioId: 'demo', nombre: `Bono ${p.sesionesTotales} clases`, descripcion: null, precio: 0,
+    id: 'plan-bono', studioId: 'demo', nombre: `Pack ${p.sesionesTotales} clases`, descripcion: null, precio: 0,
     tipo: 'BONO', sesiones: p.sesionesTotales, validezDias: null, activo: true,
   } as unknown as PlanTarifa;
   const suscripcion = (restantes: number): Suscripcion => ({
@@ -97,7 +97,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
     const eventos: { texto: string; tono: 'neutro' | 'ok' | 'aviso' | 'malo' }[] = [];
     if (d === p.diaClase) eventos.push({ texto: `${ctx.clase} · ${HORA_CLASE}`, tono: 'neutro' });
     if (fechaDeDia(d) === fechaAviso) eventos.push({ texto: `Avisá: no va (${haceCuanto(p.avisoHorasAntes)})`, tono: tardia ? 'aviso' : 'ok' });
-    if (d === p.caducaDia) eventos.push({ texto: 'Último día del bono', tono: 'aviso' });
+    if (d === p.caducaDia) eventos.push({ texto: 'Último día del pack', tono: 'aviso' });
     return { dia: ETIQUETA_DIA[d], eventos };
   });
 
@@ -123,12 +123,12 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
       fuente: 'debeDevolverBono · «devolver sesión en cancelación tardía»',
     },
     vigencia: {
-      texto: 'El bono vale todo su último día y deja de valer al siguiente. Lo que sobra no se arrastra.',
+      texto: 'El pack vale todo su último día y deja de valer al siguiente. Lo que sobra no se arrastra.',
       fuente: 'tieneEntitlementActivo / bonoConsumible: fechaFin >= hoy',
     },
     caducado: {
-      texto: 'A un bono ya caducado no se le devuelve ninguna sesión.',
-      fuente: 'bonoDevolvible: solo bonos vigentes',
+      texto: 'A un pack ya caducado no se le devuelve ninguna sesión.',
+      fuente: 'bonoDevolvible: solo packs vigentes',
     },
   };
 
@@ -141,54 +141,54 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
         { tipo: 'tabla', filas: [
           { k: 'Ventana de cancelación', v: p.ventanaCancelacionHoras > 0 ? `${p.ventanaCancelacionHoras} h antes de la clase` : 'Sin ventana' },
           { k: 'Devolver sesión si se avisa tarde', v: p.devolverEnTardia ? 'Sí' : 'No' },
-          { k: 'Bono', v: `${p.sesionesTotales} clases, vale hasta el ${ETIQUETA_DIA[p.caducaDia]}` },
+          { k: 'Pack', v: `${p.sesionesTotales} clases, vale hasta el ${ETIQUETA_DIA[p.caducaDia]}` },
         ] },
       ],
       porQue: [regla.ventana, regla.devolucion],
       configura: [
         { donde: 'Configuración → Reservas → Cancelar y recuperar', ajuste: 'Plazo para cancelar sin perder la sesión (horas antes)', valor: p.ventanaCancelacionHoras > 0 ? `${p.ventanaCancelacionHoras} h` : 'Sin ventana' },
-        { donde: 'Configuración → Reservas → Cancelar y recuperar', ajuste: 'Devolver la sesión del bono en cancelaciones tardías', valor: p.devolverEnTardia ? 'Activado' : 'Desactivado' },
-        { donde: 'Productos → plan de tipo bono', ajuste: 'Validez (días desde la compra)', valor: `hasta el ${ETIQUETA_DIA[p.caducaDia]}` },
+        { donde: 'Configuración → Reservas → Cancelar y recuperar', ajuste: 'Devolver la sesión del pack en cancelaciones tardías', valor: p.devolverEnTardia ? 'Activado' : 'Desactivado' },
+        { donde: 'Productos → plan de tipo pack', ajuste: 'Validez (días desde la compra)', valor: `hasta el ${ETIQUETA_DIA[p.caducaDia]}` },
       ],
     },
     {
-      pantalla: ficha(p.restantesAntesDeReservar, fechaReserva, 'El bono de la alumna', `Le quedan ${p.restantesAntesDeReservar} sesiones y vale hasta el ${ETIQUETA_DIA[p.caducaDia]}.`),
-      id: 'bono', titulo: 'La alumna y su bono',
-      proposito: 'Este es el punto de partida: un bono con sesiones por gastar y una fecha de fin.',
+      pantalla: ficha(p.restantesAntesDeReservar, fechaReserva, 'El pack de la alumna', `Le quedan ${p.restantesAntesDeReservar} sesiones y vale hasta el ${ETIQUETA_DIA[p.caducaDia]}.`),
+      id: 'bono', titulo: 'La alumna y su pack',
+      proposito: 'Este es el punto de partida: un pack con sesiones por gastar y una fecha de fin.',
       bloques: [bonoBloque(p.restantesAntesDeReservar, fechaReserva), { tipo: 'semana', dias: eventosSemana.map((d) => ({ ...d, eventos: [] })) }],
       porQue: [regla.vigencia],
     },
     {
       pantalla: ficha(restantesTrasReservar, fechaReserva, 'Reservá la clase', `Se descuenta una sesión: ${p.restantesAntesDeReservar} → ${restantesTrasReservar}.`),
       id: 'reserva', titulo: 'Reservá la clase',
-      proposito: 'Al reservar, Centra descuenta una sesión del bono que corresponde.',
+      proposito: 'Al reservar, Centra descuenta una sesión del pack que corresponde.',
       bloques: [
         bonoBloque(restantesTrasReservar, fechaReserva),
-        { tipo: 'texto', texto: `Reservá la clase del ${ETIQUETA_DIA[p.diaClase]}. El bono pasa de ${p.restantesAntesDeReservar} a ${restantesTrasReservar} sesiones.` },
+        { tipo: 'texto', texto: `Reservá la clase del ${ETIQUETA_DIA[p.diaClase]}. El pack pasa de ${p.restantesAntesDeReservar} a ${restantesTrasReservar} sesiones.` },
       ],
       porQue: [{ texto: 'La sesión se descuenta al reservar, no al asistir.', fuente: 'bonoConsumible + calcularConsumoBono' }],
     },
     {
       pantalla: ficha(restantesTrasAviso, fechaAviso, tardia ? 'Aviso tardío' : 'Aviso a tiempo', devuelta ? `Se le devuelve la sesión: volvé a ${restantesTrasAviso}.` : `No se le devuelve la sesión: se queda en ${restantesTrasAviso}.`),
       id: 'aviso', titulo: 'Avisá de que no puede ir',
-      proposito: 'Acá se decide si la sesión vuelve al bono. Depende solo de cuándo avisa.',
+      proposito: 'Acá se decide si la sesión vuelve al pack. Depende solo de cuándo avisa.',
       bloques: [
         { tipo: 'semana', dias: eventosSemana },
         { tipo: 'resultado',
           titular: tardia ? 'Aviso tardío' : 'Aviso a tiempo',
           detalle: devuelta
-            ? `Se le devuelve la sesión: el bono vuelve a ${restantesTrasAviso}.`
+            ? `Se le devuelve la sesión: el pack vuelve a ${restantesTrasAviso}.`
             : quiereDevolver
-              ? 'La regla pediría devolverla, pero el bono ya no está vigente: no hay dónde devolverla.'
-              : `No se le devuelve la sesión: el bono se queda en ${restantesTrasAviso}.`,
+              ? 'La regla pediría devolverla, pero el pack ya no está vigente: no hay dónde devolverla.'
+              : `No se le devuelve la sesión: el pack se queda en ${restantesTrasAviso}.`,
           tono: devuelta ? 'ok' : 'aviso' },
       ],
       porQue: [regla.ventana, regla.devolucion],
     },
     {
-      pantalla: ficha(restantesTrasAviso, caducaISO, `El último día (${ETIQUETA_DIA[p.caducaDia]})`, 'Hoy el bono todavía vale. Mañana ya no.'),
+      pantalla: ficha(restantesTrasAviso, caducaISO, `El último día (${ETIQUETA_DIA[p.caducaDia]})`, 'Hoy el pack todavía vale. Mañana ya no.'),
       id: 'caducidad', titulo: `Llega el final del ${ETIQUETA_DIA[p.caducaDia]}`,
-      proposito: 'Comprobamos qué vale el bono el último día y qué pasa cuando termina.',
+      proposito: 'Comprobamos qué vale el pack el último día y qué pasa cuando termina.',
       bloques: [
         bonoBloque(restantesTrasAviso, caducaISO),
         { tipo: 'tabla', filas: [
@@ -200,14 +200,14 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
       porQue: [regla.vigencia],
     },
     {
-      pantalla: ficha(restantesTrasAviso, diaSiguiente, sesionesPerdidas === 0 ? 'No se pierde ninguna sesión' : `Caducan ${sesionesPerdidas} sesiones`, 'El bono ya está caducado: lo que sobra no se arrastra.'),
+      pantalla: ficha(restantesTrasAviso, diaSiguiente, sesionesPerdidas === 0 ? 'No se pierde ninguna sesión' : `Caducan ${sesionesPerdidas} sesiones`, 'El pack ya está caducado: lo que sobra no se arrastra.'),
       id: 'resultado', titulo: 'El resultado',
       proposito: 'Qué se queda la alumna y qué se pierde, y por qué.',
       bloques: [
         { tipo: 'resultado',
           titular: sesionesPerdidas === 0 ? 'No se pierde ninguna sesión' : `Caducan ${sesionesPerdidas} ${sesionesPerdidas === 1 ? 'sesión' : 'sesiones'}`,
           detalle: sesionesPerdidas === 0
-            ? 'La alumna gastó todo el bono dentro de su vigencia.'
+            ? 'La alumna gastó todo el pack dentro de su vigencia.'
             : `Las sesiones sin gastar al terminar el ${ETIQUETA_DIA[p.caducaDia]} no se arrastran. Que avisara de su ausencia no cambia la fecha de fin: solo decide si recupera esa sesión antes.`,
           tono: sesionesPerdidas === 0 ? 'ok' : 'aviso' },
         { tipo: 'tabla', filas: [
@@ -226,7 +226,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
       bloques: [
         { tipo: 'tabla', filas: [
           { k: 'Si avisara con solo 1 h de margen', v: devolveriaTardio ? 'Se devolvería la sesión' : 'No se devolvería la sesión', tono: devolveriaTardio ? 'ok' : 'aviso' },
-          { k: `Si avisara después del ${ETIQUETA_DIA[p.caducaDia]}`, v: devolveriaTrasCaducar ? 'Se devolvería' : 'No se devolvería: el bono ya caducó', tono: devolveriaTrasCaducar ? 'ok' : 'aviso' },
+          { k: `Si avisara después del ${ETIQUETA_DIA[p.caducaDia]}`, v: devolveriaTrasCaducar ? 'Se devolvería' : 'No se devolvería: el pack ya caducó', tono: devolveriaTrasCaducar ? 'ok' : 'aviso' },
         ] },
       ],
       porQue: [regla.devolucion, regla.caducado],
@@ -236,36 +236,36 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
   const comprobaciones: Comprobacion[] = [
     { id: 'saldo-cuadra', descripcion: 'Las sesiones al caducar son las de partida, menos la reservada, más la devuelta.',
       ok: sesionesPerdidas === p.restantesAntesDeReservar - 1 + (devuelta ? 1 : 0) },
-    { id: 'vale-el-ultimo-dia', descripcion: 'El bono sigue valiendo todo su último día si le quedan sesiones.',
+    { id: 'vale-el-ultimo-dia', descripcion: 'El pack sigue valiendo todo su último día si le quedan sesiones.',
       ok: vigenteElUltimoDia === (restantesTrasAviso > 0) },
     { id: 'no-vale-al-siguiente', descripcion: 'Al día siguiente no se puede reservar con él.',
       ok: !vigenteAlSiguiente && consumibleAlSiguiente === null },
-    { id: 'devolucion-coherente', descripcion: 'Solo se devuelve la sesión si la regla lo pide y el bono sigue vigente.',
+    { id: 'devolucion-coherente', descripcion: 'Solo se devuelve la sesión si la regla lo pide y el pack sigue vigente.',
       ok: devuelta === (quiereDevolver && fechaAviso <= caducaISO) },
   ];
 
   return {
     escenario: 'caducidad_bono',
-    titulo: 'Caducidad de un bono y ausencia de la alumna',
-    objetivo: 'Entender qué pasa con las sesiones de un bono cuando la alumna avisa de que no va y el bono llega a su fecha de fin.',
-    modulos: ['Planes y bonos', 'Reservas y cancelaciones'],
+    titulo: 'Caducidad de un pack y ausencia de la alumna',
+    objetivo: 'Entender qué pasa con las sesiones de un pack cuando la alumna avisa de que no va y el pack llega a su fecha de fin.',
+    modulos: ['Planes y packs', 'Reservas y cancelaciones'],
     reglasAplicables: [regla.ventana, regla.devolucion, regla.vigencia, regla.caducado],
     entidades: [
       { tipo: 'Estudio', descripcion: `${ctx.estudio} (ficticio), con su política de cancelación.` },
       { tipo: 'Alumna', descripcion: 'Alumna de ejemplo (no es ninguna persona real).' },
-      { tipo: 'Bono', descripcion: `${p.sesionesTotales} clases con fecha de fin el ${ETIQUETA_DIA[p.caducaDia]}.` },
+      { tipo: 'Pack', descripcion: `${p.sesionesTotales} clases con fecha de fin el ${ETIQUETA_DIA[p.caducaDia]}.` },
       { tipo: 'Clase', descripcion: `${ctx.clase} el ${ETIQUETA_DIA[p.diaClase]} a las ${HORA_CLASE}.` },
     ],
-    estadoInicial: `Bono con ${p.restantesAntesDeReservar} sesiones que vale hasta el ${ETIQUETA_DIA[p.caducaDia]}.`,
+    estadoInicial: `Pack con ${p.restantesAntesDeReservar} sesiones que vale hasta el ${ETIQUETA_DIA[p.caducaDia]}.`,
     acciones: ['Reservar la clase', `Avisar de la ausencia (${haceCuanto(p.avisoHorasAntes)})`, `Llegar al final del ${ETIQUETA_DIA[p.caducaDia]}`],
     resultadoEsperado: devuelta
       ? `Se devuelve la sesión y al caducar ${sesionesPerdidas === 0 ? 'no se pierde nada' : `se pierden ${sesionesPerdidas}`}.`
       : `No se devuelve la sesión y al caducar ${sesionesPerdidas === 0 ? 'no se pierde nada' : `se pierden ${sesionesPerdidas}`}.`,
     pasos,
     excepciones: [
-      'Un bono vale todo su último día: caducar «hoy» todavía cuenta como vigente.',
-      'Si la alumna tiene una cuota mensual que cubre la clase, no se descuenta sesión del bono.',
-      'Un bono congelado no corre mientras dura la congelación (la fecha de fin se desplaza).',
+      'Un pack vale todo su último día: caducar «hoy» todavía cuenta como vigente.',
+      'Si la alumna tiene una cuota mensual que cubre la clase, no se descuenta sesión del pack.',
+      'Un pack congelado no corre mientras dura la congelación (la fecha de fin se desplaza).',
     ],
     comprobaciones,
   };

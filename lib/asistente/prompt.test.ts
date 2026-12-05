@@ -50,7 +50,7 @@ test('quien escribe: su referencia va en el contexto, nunca su nombre', () => {
   assert.doesNotMatch(contextoDelDia({ hoy: '2026-10-06', rol: 'PROPIETARIO', quienEscribe: null }), /Quien te escribe/);
 });
 
-test('glosario: «activa» no es «pagando»; quien tiene plan o bono vigente es conPlanOBonoParaReservar', () => {
+test('glosario: «activa» no es «pagando»; quien tiene plan o pack vigente es conPlanOBonoParaReservar', () => {
   assert.match(PROMPT_SISTEMA, /«Activa» NO significa «pagando»/);
   assert.match(PROMPT_SISTEMA, /conPlanOBonoParaReservar en contar_alumnas/);
   assert.match(PROMPT_SISTEMA, /No digas «pagando».*salvo con datos de cobros/);

@@ -33,7 +33,7 @@ const suscripciones = [
   { socioId: 'other', estado: 'ACTIVA', planId: 'p1' },
 ] as unknown as Suscripcion[];
 
-const planesTarifa = [{ id: 'p1', nombre: 'Bono 10' }] as unknown as PlanTarifa[];
+const planesTarifa = [{ id: 'p1', nombre: 'Pack 10' }] as unknown as PlanTarifa[];
 
 const socio = { tags: ['vip'], fechaNacimiento: '1990-03-15' } as unknown as Socio;
 
@@ -80,7 +80,7 @@ test('resumenSocio: diasSinVenir desde la última asistida', () => {
   assert.equal(r.diasSinVenir, 2); // 2026-07-14 → 2026-07-16
 });
 
-test('resumenSocio: bonos comprados vs activos (aislado por socio)', () => {
+test('resumenSocio: packs comprados vs activos (aislado por socio)', () => {
   const r = resumenSocio(base);
   assert.equal(r.bonosComprados, 2); // sus1 + sus2 de soc1
   assert.equal(r.bonosActivos, 1);   // solo sus1 ACTIVA
@@ -143,9 +143,9 @@ test('el plan de la cabecera es la cuota, no una clase suelta gastada que va ant
   }
 });
 
-test('sin cuota, un bono con clases va antes que uno gastado; una cuota vencida no gana a un bono vivo', () => {
+test('sin cuota, un pack con clases va antes que uno gastado; una cuota vencida no gana a un pack vivo', () => {
   const planes = [
-    { id: 'bono', nombre: 'Bono 10', tipo: 'BONO' },
+    { id: 'bono', nombre: 'Pack 10', tipo: 'BONO' },
     { id: 'cuota', nombre: 'Mensual', tipo: 'MENSUAL' },
   ] as unknown as PlanTarifa[];
   const gastado = { id: 'b-0', socioId: 'soc1', estado: 'ACTIVA', planId: 'bono', sesionesRestantes: 0, fechaInicio: '2026-06-01', fechaFin: null };
@@ -156,17 +156,17 @@ test('sin cuota, un bono con clases va antes que uno gastado; una cuota vencida 
 });
 
 test('a igual rango manda el orden de la lista, como antes', () => {
-  const planes = [{ id: 'bono', nombre: 'Bono 10', tipo: 'BONO' }] as unknown as PlanTarifa[];
+  const planes = [{ id: 'bono', nombre: 'Pack 10', tipo: 'BONO' }] as unknown as PlanTarifa[];
   const a = { id: 'b-a', socioId: 'soc1', estado: 'ACTIVA', planId: 'bono', sesionesRestantes: 2, fechaInicio: '2026-07-01', fechaFin: null };
   const b = { id: 'b-b', socioId: 'soc1', estado: 'ACTIVA', planId: 'bono', sesionesRestantes: 5, fechaInicio: '2026-07-01', fechaFin: null };
   assert.equal(resumenSocio({ ...base, suscripciones: [a, b] as unknown as Suscripcion[], planesTarifa: planes }).suscripcion?.id, 'b-a');
   assert.equal(resumenSocio({ ...base, suscripciones: [b, a] as unknown as Suscripcion[], planesTarifa: planes }).suscripcion?.id, 'b-b');
 });
 
-test('a igual rango, la cuota activa va antes que una pausada; un bono caducado cuenta como gastado', () => {
+test('a igual rango, la cuota activa va antes que una pausada; un pack caducado cuenta como gastado', () => {
   const planes = [
     { id: 'cuota', nombre: 'Mensual', tipo: 'MENSUAL' },
-    { id: 'bono', nombre: 'Bono 10', tipo: 'BONO' },
+    { id: 'bono', nombre: 'Pack 10', tipo: 'BONO' },
   ] as unknown as PlanTarifa[];
   const pausada = { id: 'c-p', socioId: 'soc1', estado: 'PAUSADA', planId: 'cuota', sesionesRestantes: null, fechaInicio: '2026-07-01', fechaFin: '2026-08-01' };
   const activa = { id: 'c-a', socioId: 'soc1', estado: 'ACTIVA', planId: 'cuota', sesionesRestantes: null, fechaInicio: '2026-07-10', fechaFin: '2026-08-10' };

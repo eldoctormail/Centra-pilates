@@ -94,7 +94,7 @@ export function textoMovimiento(m: MovimientoBonoVista, ahoraMs: number | null):
     case 'apertura':
       return { cifra: String(m.delta), titulo: `El ${diaMes(m.fecha)} tenías ${m.delta}`, detalle: null };
     case 'compra':
-      return { cifra, titulo: 'Bono activado', detalle: diaMes(m.fecha) };
+      return { cifra, titulo: 'Pack activado', detalle: diaMes(m.fecha) };
     case 'renovacion':
       return { cifra, titulo: 'Renovación', detalle: diaMes(m.fecha) };
     case 'consumo':

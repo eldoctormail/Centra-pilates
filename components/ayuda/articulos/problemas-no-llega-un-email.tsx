@@ -24,7 +24,7 @@ export default function Contenido() {
       </ComoSolucionarlo>
 
       <AyudaResultado>
-        El recordatorio de clase sigue esta misma vía de email; los avisos de bono llegan en su app — ver{' '}
+        El recordatorio de clase sigue esta misma vía de email; los avisos de pack llegan en su app — ver{' '}
         <Link href="/ayuda/automatizaciones/recordatorios-automaticos" style={{ color: 'inherit', textDecoration: 'underline' }}>recordatorios automáticos</Link>.
       </AyudaResultado>
     </>

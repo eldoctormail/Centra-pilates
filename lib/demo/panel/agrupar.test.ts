@@ -11,14 +11,14 @@ const paso = (titulo: string, ruta?: string, extra: Record<string, unknown> = {}
 test('la misma pantalla seguida sale una vez, con los datos del último paso y la historia en orden', () => {
   const g = agruparPasosParaPanel([
     paso('Reglas', '/configuracion?tab=reservas', { reglas: { ventanaCancelacionHoras: 12 } }),
-    paso('Su bono', '/clientas/soc-1', { bonos: [{ nombre: 'B', restantes: 4, total: 10, caducaEnDias: 6 }] }),
+    paso('Su pack', '/clientas/soc-1', { bonos: [{ nombre: 'B', restantes: 4, total: 10, caducaEnDias: 6 }] }),
     paso('Reserva', '/clientas/soc-1', { bonos: [{ nombre: 'B', restantes: 3, total: 10, caducaEnDias: 6 }] }),
     paso('Caducan 3', '/clientas/soc-1', { bonos: [{ nombre: 'B', restantes: 3, total: 10, caducaEnDias: -1 }] }),
   ]);
   assert.deepEqual(g.map((x) => x.pantalla?.ruta), ['/configuracion?tab=reservas', '/clientas/soc-1']);
   assert.equal(g[1].titulo, 'Caducan 3');
   assert.equal(g[1].pantalla?.bonos?.[0].caducaEnDias, -1, 'se ve cómo acaba');
-  assert.deepEqual(g[1].historia, ['Su bono', 'Reserva', 'Caducan 3']);
+  assert.deepEqual(g[1].historia, ['Su pack', 'Reserva', 'Caducan 3']);
   assert.equal(g[0].historia, undefined, 'un paso solo no lleva historia');
 });
 

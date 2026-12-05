@@ -13,7 +13,7 @@ export const CATALOGO = {
   ivaDefecto: 21,
   cobro: { stripeConectado: true, datafonoEmparejado: false, datafonoProveedor: null, sumupDisponible: false },
   productos: [{ id: 'p1', nombre: 'Calcetines antideslizantes', descripcion: null, categoria: 'Ropa', precio: 12, activo: true, stock: 10, stockMinimo: 2, ivaPct: 21, imagenUrl: null, sku: null, codigoBarras: null }],
-  planes: [{ id: 'pl-bono10', nombre: 'Bono 10 clases', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 }],
+  planes: [{ id: 'pl-bono10', nombre: 'Pack 10 clases', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 }],
   caja: CAJA,
   hoy: { ventas: 0, total: 0, ticketMedio: 0, porMetodo: [], ultimas: [] },
 };
@@ -58,7 +58,7 @@ export async function abrirCaja(
     return json(r, {});
   });
   await ir(page, 'pos');
-  await expect(page.getByRole('button', { name: /^Bono 10 clases/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: /^Pack 10 clases/ })).toBeVisible({ timeout: 30_000 });
   return cuenta;
 }
 
@@ -66,7 +66,7 @@ export async function abrirCaja(
 export const hoja = (page: Page) => page.getByRole('dialog', { name: 'Cobrar' });
 
 export async function bonoParaLaura(page: Page) {
-  await page.getByRole('button', { name: /^Bono 10 clases/ }).click();
+  await page.getByRole('button', { name: /^Pack 10 clases/ }).click();
   await page.getByLabel('Buscar').fill('Laura');
   await page.getByRole('button', { name: 'Laura Martín' }).click();
 }

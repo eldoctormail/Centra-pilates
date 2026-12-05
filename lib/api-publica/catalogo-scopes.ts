@@ -41,7 +41,7 @@ export const DESCRIPCION_SCOPE: Record<ScopeOAuth, string> = {
   'reservas:escribir': 'Crear y cancelar reservas',
   'pagos:leer': 'Leer tus cobros, devoluciones y ventas de la caja',
   'facturas:leer': 'Leer tus facturas (con el nombre y el NIF de quien las recibe)',
-  'planes:leer': 'Leer los planes y bonos de tus clientas y tu catálogo de tarifas',
+  'planes:leer': 'Leer los planes y packs de tus clientas y tu catálogo de tarifas',
   'instructores:leer': 'Leer tu equipo de instructoras',
   'notas:leer': 'Leer notas operativas',
   'notas:escribir': 'Crear notas operativas',

@@ -245,7 +245,7 @@ export function queExportar(programa: string): string {
   const reconocido = (PROGRAMAS_RECONOCIDOS as readonly string[]).includes(programa);
   const nombre = programa === OTRO_SOFTWARE ? 'tu programa' : PROGRAMAS.find(p => p.valor === programa)?.etiqueta ?? 'tu programa';
   return reconocido
-    ? `Buscá en ${nombre} la opción de exportar tus clientes a CSV o Excel (y, si la tiene, sus bonos y cuotas). Sus columnas las reconocemos solas.`
+    ? `Buscá en ${nombre} la opción de exportar tus clientes a CSV o Excel (y, si la tiene, sus packs y cuotas). Sus columnas las reconocemos solas.`
     : `Buscá en ${nombre} la opción de exportar tus clientes a CSV o Excel. Si alguna columna no la reconocemos, elegís vos qué es cada una antes de importar nada.`;
 }
 

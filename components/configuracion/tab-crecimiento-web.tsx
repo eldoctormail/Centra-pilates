@@ -212,7 +212,7 @@ function TablaPorWidget({ filas, enfoque }: { filas: EmbudoWidget[] | null; enfo
           <p className="mt-0.5 text-[12px] text-muted-foreground">
             {soloSinEtiqueta
               ? 'Tus visitas llegan por códigos sin etiqueta. Volvé a copiar el código de cada widget y reemplazalo en tu web para verlas separadas acá.'
-              : 'Cada código copiado desde «Widgets» lleva la etiqueta de su widget. Los pegados antes salen juntos en «Sin etiqueta». En planes y bonos la compra se confirma con el pago, fuera de este embudo: por eso no llevan conversión.'}
+              : 'Cada código copiado desde «Widgets» lleva la etiqueta de su widget. Los pegados antes salen juntos en «Sin etiqueta». En planes y packs la compra se confirma con el pago, fuera de este embudo: por eso no llevan conversión.'}
           </p>
         )}
         {sinFila && (

@@ -78,11 +78,11 @@ test('una columna que no conoce se enseña con su nombre en claro, no se esconde
   assert.deepEqual(d.lineas, [{ campo: 'Tras cancelar cuota', antes: 'No', despues: 'Sí' }]);
 });
 
-test('el descuento de una sesión de bono es rutina; un ajuste mayor, o con otro cambio, no', () => {
+test('el descuento de una sesión de pack es rutina; un ajuste mayor, o con otro cambio, no', () => {
   const sub = (o: Partial<FilaAuditoria>) => entrada({ tabla: 'suscripciones', cambios: ['sesiones_restantes'], contexto: { plan_id: 'plan-4', estado: 'ACTIVA' }, ...o });
   assert.equal(esRutina(sub({ antes: { sesiones_restantes: 5 }, despues: { sesiones_restantes: 4 } })), true);
   assert.equal(esRutina(sub({ antes: { sesiones_restantes: 4 }, despues: { sesiones_restantes: 5 } })), true, 'la devolución también');
-  assert.equal(esRutina(sub({ antes: { sesiones_restantes: 0 }, despues: { sesiones_restantes: 10 } })), false, 'recargar un bono no es rutina');
+  assert.equal(esRutina(sub({ antes: { sesiones_restantes: 0 }, despues: { sesiones_restantes: 10 } })), false, 'recargar un pack no es rutina');
   assert.equal(esRutina(sub({ cambios: ['sesiones_restantes', 'estado'], antes: { sesiones_restantes: 5, estado: 'CANCELADA' }, despues: { sesiones_restantes: 4, estado: 'ACTIVA' } })), false);
   assert.equal(esRutina(entrada()), false, 'un recibo nunca es rutina');
 });
@@ -93,9 +93,9 @@ test('el plan de una cuota sale por su nombre; si no se conoce, no se inventa', 
   assert.equal(describirEntrada(e).objeto, null);
   assert.equal(describirEntrada(e, { nombreDePlan: () => null }).objeto, null);
   const cambioDePlan = describirEntrada(entrada({ tabla: 'suscripciones', cambios: ['plan_id'], antes: { plan_id: 'plan-1' }, despues: { plan_id: 'plan-4' } }), {
-    nombreDePlan: id => ({ 'plan-1': 'Bono 8', 'plan-4': 'Mensual Ilimitado' })[id],
+    nombreDePlan: id => ({ 'plan-1': 'Pack 8', 'plan-4': 'Mensual Ilimitado' })[id],
   });
-  assert.deepEqual(cambioDePlan.lineas, [{ campo: 'Plan', antes: 'Bono 8', despues: 'Mensual Ilimitado' }]);
+  assert.deepEqual(cambioDePlan.lineas, [{ campo: 'Plan', antes: 'Pack 8', despues: 'Mensual Ilimitado' }]);
 });
 
 test('quién: el nombre lo pone quien pinta con la plantilla del equipo; sin él, solo el rol', () => {

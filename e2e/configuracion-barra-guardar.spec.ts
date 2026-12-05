@@ -163,12 +163,12 @@ test.describe('La barra de guardar de los cajones de «Cómo reservan mis client
     await expect(barra(page)).toHaveCount(0);
 
     await ventana(page).fill('6');
-    await page.getByRole('switch', { name: /Devolver la sesión del bono en cancelaciones tardías/ }).click();
+    await page.getByRole('switch', { name: /Devolver la sesión del pack en cancelaciones tardías/ }).click();
     await expect(barra(page)).toContainText('Cambios sin guardar en: Cancelar y recuperar');
 
     // Volver a lo guardado a mano también cuenta.
     await ventana(page).fill('24');
-    await page.getByRole('switch', { name: /Devolver la sesión del bono en cancelaciones tardías/ }).click();
+    await page.getByRole('switch', { name: /Devolver la sesión del pack en cancelaciones tardías/ }).click();
     await expect(barra(page)).toHaveCount(0);
     expect(patches).toHaveLength(0);
   });
@@ -419,13 +419,13 @@ test.describe('La barra de guardar de los cajones de «Cómo reservan mis client
     const { patches, puts } = await cajonDe(page, 'cancelar-y-recuperar', 'Cancelar y recuperar');
 
     await ventana(page).fill('6');
-    await page.getByRole('switch', { name: /Devolver la sesión del bono en cancelaciones tardías/ }).click();
+    await page.getByRole('switch', { name: /Devolver la sesión del pack en cancelaciones tardías/ }).click();
     await expect(barra(page)).toContainText('Cambios sin guardar en: Cancelar y recuperar');
 
     await descartar(page).click();
     await expect(barra(page)).toHaveCount(0);
     await expect(ventana(page)).toHaveValue('24');
-    await expect(page.getByRole('switch', { name: /Devolver la sesión del bono en cancelaciones tardías/ })).toHaveAttribute('aria-checked', 'false');
+    await expect(page.getByRole('switch', { name: /Devolver la sesión del pack en cancelaciones tardías/ })).toHaveAttribute('aria-checked', 'false');
     expect(patches).toHaveLength(0);
     expect(puts).toHaveLength(0);
   });

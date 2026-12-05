@@ -30,7 +30,7 @@ const asistidas = (n: number) => (f: Record<string, unknown>) => {
   }));
 };
 
-test('con clases, bono y una recuperación: las tres cifras, cada una a su sitio', async ({ page }) => {
+test('con clases, pack y una recuperación: las tres cifras, cada una a su sitio', async ({ page }) => {
   const { a, pedidas } = await montar(page, {
     bono: 5,
     payload: (f) => {
@@ -42,8 +42,8 @@ test('con clases, bono y una recuperación: las tres cifras, cada una a su sitio
   await expect(tarjeta).toBeVisible({ timeout: 45_000 });
   await expect(tarjeta).toContainText(/3\s*clases con vos/);
   // Cada cifra dice DE QUÉ es (6-oct-2026): «5 · te quedan» no decía si eran sesiones, clases o días.
-  await expect(tarjeta.getByRole('link', { name: '5 sesiones de tu bono, hasta 31 dic' })).toHaveAttribute('href', `/portal/${SLUG}/bonos`);
-  await expect(tarjeta).toContainText(/5\s*sesiones de tu bono · hasta 31 dic/);
+  await expect(tarjeta.getByRole('link', { name: '5 sesiones de tu pack, hasta 31 dic' })).toHaveAttribute('href', `/portal/${SLUG}/bonos`);
+  await expect(tarjeta).toContainText(/5\s*sesiones de tu pack · hasta 31 dic/);
   await expect(tarjeta.getByRole('link', { name: '1 clase por recuperar' })).toHaveAttribute('href', `/portal/${SLUG}/bonos`);
   await expect(tarjeta.getByText(/^te quedan?/)).toHaveCount(0);
   // Las clases no llevan a ninguna parte (el Historial aún no las enseña todas).
@@ -120,6 +120,6 @@ test('studio-data falla: ni cifras ni frases de ausencia, y las filas siguen', a
   await expect.poll(pedidas).toBeGreaterThan(0);
   await expect(page.getByTestId('tarjeta-socia-cargando')).toHaveCount(0, { timeout: 45_000 });
   await expect(page.getByTestId('tarjeta-socia')).toHaveCount(0);
-  await expect(page.getByText(/clases con vos|Aún no viniste|sesiones? de tu bono|por recuperar/)).toHaveCount(0);
+  await expect(page.getByText(/clases con vos|Aún no viniste|sesiones? de tu pack|por recuperar/)).toHaveCount(0);
   await expect(page.getByRole('main').getByRole('link', { name: 'Seguridad' })).toBeVisible();
 });

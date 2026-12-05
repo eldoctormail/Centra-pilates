@@ -45,9 +45,9 @@ const destinatariosLabel: Record<string, string> = {
   ACTIVAS: 'Clientes activos',
   INACTIVAS: 'Clientes inactivos',
   SIN_PLAN: 'Sin plan',
-  BONO: 'Con bono',
+  BONO: 'Con pack',
   VIP: 'VIP',
-  BONO_CADUCA_PRONTO: 'Bono caduca pronto',
+  BONO_CADUCA_PRONTO: 'Pack caduca pronto',
   PAGO_FALLIDO: 'Pago fallido',
   CUMPLE_ESTE_MES: 'Cumple este mes',
 }
@@ -58,8 +58,8 @@ const triggerLabel: Record<string, string> = {
   CUMPLEANOS: 'Cumpleaños de cliente',
   NUEVA_ALTA: 'Nuevo cliente registrado',
   INACTIVIDAD_30D: 'Sin actividad 45 días',
-  BONO_AGOTADO: 'Bono agotado',
-  BONO_QUEDA_1: 'Queda 1 sesión en bono',
+  BONO_AGOTADO: 'Pack agotado',
+  BONO_QUEDA_1: 'Queda 1 sesión en pack',
   CITA_RECORDATORIO: 'Recordatorio de turno',
   SUSCRIPCION_CANCELADA: 'Suscripción cancelada',
   PRIMERA_CLASE: 'Primera clase',
@@ -71,8 +71,8 @@ const triggerDesc: Record<string, string> = {
   CUMPLEANOS: 'El día del cumpleaños del cliente',
   NUEVA_ALTA: 'Cuando se registra un nuevo cliente',
   INACTIVIDAD_30D: 'Si no hay actividad en los últimos 45 días — si ya usás "Automatizaciones" con la regla de Ausencia, esta se solapa con su secuencia (días 7/14/25); activala solo si no usás aquella',
-  BONO_AGOTADO: 'Cuando se agota el bono de sesiones',
-  BONO_QUEDA_1: 'Cuando solo queda 1 sesión en el bono',
+  BONO_AGOTADO: 'Cuando se agota el pack de sesiones',
+  BONO_QUEDA_1: 'Cuando solo queda 1 sesión en el pack',
   CITA_RECORDATORIO: 'Recordatorio antes de una clase reservada',
   SUSCRIPCION_CANCELADA: 'Cuando se cancela una suscripción',
   PRIMERA_CLASE: 'Tras completar la primera clase',
@@ -98,12 +98,12 @@ const TEMPLATES = {
   oferta: {
     label: 'Oferta',
     emoji: '🎁',
-    text: 'Hola {nombre},\n\n¡Tenemos una oferta especial para vos! 🎁\n\nEste mes podés disfrutar de un 20% de descuento en tu renovación de bono.\n\nUsá el código PILATES20 al hacer tu próxima reserva.\n\n¡No dejes que caduque!\n\nUn abrazo,\nEl equipo de Centra',
+    text: 'Hola {nombre},\n\n¡Tenemos una oferta especial para vos! 🎁\n\nEste mes podés disfrutar de un 20% de descuento en tu renovación de pack.\n\nUsá el código PILATES20 al hacer tu próxima reserva.\n\n¡No dejes que caduque!\n\nUn abrazo,\nEl equipo de Centra',
   },
   recordatorio: {
     label: 'Recordatorio',
     emoji: '⏰',
-    text: 'Hola {nombre},\n\nTe recordamos que tu bono está a punto de agotarse. 📅\n\nTe quedan pocas sesiones. ¡Renová hoy y sigue disfrutando de tus clases sin interrupciones!\n\nUn abrazo,\nEl equipo de Centra',
+    text: 'Hola {nombre},\n\nTe recordamos que tu pack está a punto de agotarse. 📅\n\nTe quedan pocas sesiones. ¡Renová hoy y sigue disfrutando de tus clases sin interrupciones!\n\nUn abrazo,\nEl equipo de Centra',
   },
 } as const
 
@@ -267,7 +267,7 @@ function TopClasesCard({ sesiones, reservas, tiposClase }: {
 // ─── Desglose de ingresos por tipo de plan (donut, importes reales cobrados) ──
 
 const PLAN_TIPO_COLOR: Record<string, string> = { MENSUAL: 'var(--brand)', BONO: '#F5D97A', PUNTUAL: '#A6D8F0' }
-const PLAN_TIPO_LABEL: Record<string, string> = { MENSUAL: 'Mensual', BONO: 'Bonos', PUNTUAL: 'Clase suelta' }
+const PLAN_TIPO_LABEL: Record<string, string> = { MENSUAL: 'Mensual', BONO: 'Packs', PUNTUAL: 'Clase suelta' }
 
 function RevenueDonutCard({ recibos, suscripciones, planesTarifa }: {
   recibos: { suscripcionId: string | null; importe: number; importeDevuelto?: number | null; estado: string }[]
@@ -1388,7 +1388,7 @@ export default function MarketingPage() {
               <div className="flex items-center gap-2">
                 <input
                   className={cn(inputCls, 'bg-card')}
-                  placeholder="Ej. recordales que se les acaba el bono y ofreceles 10% en la renovación"
+                  placeholder="Ej. recordales que se les acaba el pack y ofreceles 10% en la renovación"
                   value={objetivoIA}
                   onChange={e => setObjetivoIA(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleGenerarIA() } }}
@@ -1452,9 +1452,9 @@ export default function MarketingPage() {
                   <option value="ACTIVAS">Clientes activos</option>
                   <option value="INACTIVAS">Clientes inactivos</option>
                   <option value="SIN_PLAN">Sin plan</option>
-                  <option value="BONO">Con bono</option>
+                  <option value="BONO">Con pack</option>
                   <option value="VIP">VIP</option>
-                  <option value="BONO_CADUCA_PRONTO">Bono caduca pronto</option>
+                  <option value="BONO_CADUCA_PRONTO">Pack caduca pronto</option>
                   <option value="PAGO_FALLIDO">Pago fallido</option>
                   <option value="CUMPLE_ESTE_MES">Cumple este mes</option>
                 </select>

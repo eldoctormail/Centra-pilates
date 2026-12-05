@@ -30,10 +30,10 @@ export function diasDeCierre(desde: string, hasta: string): number {
  */
 export function notaDiasYaProrrogados(dias: number, diasYaProrrogados: number): string | null {
   if (!(diasYaProrrogados > 0)) return null;
-  if (diasYaProrrogados >= dias) return 'los bonos ya tenían esos días de más';
+  if (diasYaProrrogados >= dias) return 'los packs ya tenían esos días de más';
   return diasYaProrrogados === 1
-    ? '1 día ya se había sumado a los bonos'
-    : `${diasYaProrrogados} días ya se habían sumado a los bonos`;
+    ? '1 día ya se había sumado a los packs'
+    : `${diasYaProrrogados} días ya se habían sumado a los packs`;
 }
 
 /**
@@ -56,9 +56,9 @@ export function consecuenciasDelCierre(p: {
   notaSolapes?: boolean;
 }): string {
   const clases = p.clases === undefined ? 'sus clases' : p.clases === 1 ? 'su clase' : `sus ${p.clases} clases`;
-  const sesion = p.devuelveSesion ? ', que recupera la sesión del bono' : ', sin devolverle la sesión';
+  const sesion = p.devuelveSesion ? ', que recupera la sesión del pack' : ', sin devolverle la sesión';
   const dias = p.dias === 1 ? '1 día' : `${p.dias} días`;
-  return `${p.cuando} nadie podrá reservar. Se cancelan ${clases} avisando a quien tenía reserva${sesion}, y los bonos y `
+  return `${p.cuando} nadie podrá reservar. Se cancelan ${clases} avisando a quien tenía reserva${sesion}, y los packs y `
     + `recuperaciones de todas tus clientes duran ${dias} más.`
     + (p.notaSolapes ? ' Si alguno de esos días ya lo habías cerrado antes, no se suma dos veces.' : '');
 }
@@ -74,7 +74,7 @@ export function textoTrasCerrar(data: {
   const dias = Number(data.dias ?? 0);
   const partes = [`${plural(dias, 'día cerrado', 'días cerrados')}`];
   if (data.clasesCanceladas) partes.push(plural(data.clasesCanceladas, 'clase cancelada', 'clases canceladas'));
-  if (data.bonosAmpliados) partes.push(plural(data.bonosAmpliados, 'bono prorrogado', 'bonos prorrogados'));
+  if (data.bonosAmpliados) partes.push(plural(data.bonosAmpliados, 'pack prorrogado', 'packs prorrogados'));
   const yaProrrogados = notaDiasYaProrrogados(dias, Number(data.diasYaProrrogados ?? 0));
   if (yaProrrogados) partes.push(yaProrrogados);
   if (data.incidencias?.length) partes.push(`con avisos: ${data.incidencias[0]}`);

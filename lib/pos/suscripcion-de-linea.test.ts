@@ -24,13 +24,13 @@ test('trimestral y anual: la fecha de fin respeta `periodicidad_meses`', () => {
   assert.equal(filaSuscripcionDeLinea(plan({ periodicidad_meses: 12 }), ids).fecha_fin, '2027-09-14');
 });
 
-test('un bono sigue caducando por sus días de validez y nace con sus sesiones', () => {
+test('un pack sigue caducando por sus días de validez y nace con sus sesiones', () => {
   const fila = filaSuscripcionDeLinea(plan({ tipo: 'BONO', sesiones: 10, validez_dias: 30 }), ids);
   assert.equal(fila.fecha_fin, '2026-10-14');
   assert.equal(fila.sesiones_restantes, 10);
 });
 
-test('un bono sin validez no caduca por fecha (eso sí es a propósito)', () => {
+test('un pack sin validez no caduca por fecha (eso sí es a propósito)', () => {
   assert.equal(filaSuscripcionDeLinea(plan({ tipo: 'BONO', sesiones: 5, validez_dias: null }), ids).fecha_fin, null);
 });
 

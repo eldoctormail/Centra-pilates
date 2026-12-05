@@ -14,14 +14,14 @@ export default function Contenido() {
           movil={<p>Tocá el botón de menú de la barra de abajo (<strong>Abrir el menú</strong>) y elige <strong>Paquetes</strong>.</p>}
         />
         <p style={{ marginTop: 10 }}>
-          Ahí tenés tus tarifas separadas en Suscripciones, Bonos y Bajo demanda, y el botón <strong>Crear</strong> para una nueva.
+          Ahí tenés tus tarifas separadas en Suscripciones, Packs y Bajo demanda, y el botón <strong>Crear</strong> para una nueva.
         </p>
       </AyudaPaso>
 
       <AyudaPaso numero={2} titulo="Elegí el tipo y completalo">
         <p style={{ margin: 0 }}>
-          Primero el tipo —Cuota, Bono de sesiones o Clase suelta, ver{' '}
-          <Link href="/ayuda/bonos/tipos-de-bono" style={{ color: 'inherit', textDecoration: 'underline' }}>tipos de bono</Link>—; luego nombre, precio, sesiones, caducidad o cada cuánto se cobra según el tipo, y en qué clases vale.
+          Primero el tipo —Cuota, Pack de sesiones o Clase suelta, ver{' '}
+          <Link href="/ayuda/bonos/tipos-de-bono" style={{ color: 'inherit', textDecoration: 'underline' }}>tipos de pack</Link>—; luego nombre, precio, sesiones, caducidad o cada cuánto se cobra según el tipo, y en qué clases vale.
         </p>
       </AyudaPaso>
 

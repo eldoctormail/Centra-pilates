@@ -58,7 +58,7 @@ const CATALOGO = {
       imagenUrl: null, sku: null, codigoBarras: null },
   ],
   planes: [
-    { id: 'plan-bono', nombre: 'Bono Reformer 10', descripcion: null, precio: 80,
+    { id: 'plan-bono', nombre: 'Pack Reformer 10', descripcion: null, precio: 80,
       tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 },
   ],
   caja: { id: 'caja-1', fondoInicial: 100, abiertaEn: '2026-09-07T08:00:00Z', abiertaPor: 'Cloe' },
@@ -443,7 +443,7 @@ test('un artículo agotado no se puede meter en el ticket', async ({ page }) => 
   expect(c.ventas).toBe(0);
 });
 
-test('un bono SÍ se puede cobrar sin ficha, avisando de que queda por asignar', async ({ page }) => {
+test('un pack SÍ se puede cobrar sin ficha, avisando de que queda por asignar', async ({ page }) => {
   // Alguien entra de la calle a pagar una clase de prueba y no da sus datos.
   // Antes esto bloqueaba el botón de cobrar, y el mostrador acababa
   // tecleándolo como importe libre con el concepto a mano: el dinero entraba
@@ -459,10 +459,10 @@ test('un bono SÍ se puede cobrar sin ficha, avisando de que queda por asignar',
     }));
   await abrirCaja(page);
 
-  await page.getByRole('button', { name: /Bono Reformer 10/ }).click();
+  await page.getByRole('button', { name: /Pack Reformer 10/ }).click();
 
   // Avisa...
-  await expect(page.getByText('Sin ficha: el bono quedará por asignar')).toBeVisible();
+  await expect(page.getByText('Sin ficha: el pack quedará por asignar')).toBeVisible();
   // ...pero NO impide.
   await page.getByRole('button', { name: /^Cobrar/ }).click();
   await page.getByRole('button', { name: /^Efectivo/ }).click();
@@ -500,7 +500,7 @@ test('una CUOTA no se puede cobrar sin ficha: se bloquea, se explica, y no sale 
   await page.getByRole('button', { name: /Cuota mensual ilimitada/ }).click();
 
   await expect(page.getByText('Una cuota necesita cliente: buscala arriba')).toBeVisible();
-  await expect(page.getByText('Sin ficha: el bono quedará por asignar')).toHaveCount(0);
+  await expect(page.getByText('Sin ficha: el pack quedará por asignar')).toHaveCount(0);
   const cobrar = page.getByRole('button', { name: /^Cobrar/ });
   await expect(cobrar).toBeDisabled();
   await cobrar.click({ force: true });

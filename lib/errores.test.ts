@@ -78,12 +78,12 @@ test('un 4xx con una frase para una persona NO se sustituye por el texto genéri
   // ese motivo acababa en pantalla como «no se ha podido guardar». La socia se
   // quedaba sin saber que lo único que le faltaba era un bono.
   assert.equal(
-    mensajeDeFalloAlGuardar({ error: 'Necesitás un plan o bono activo para reservar', status: 400 }),
-    'Necesitás un plan o bono activo para reservar',
+    mensajeDeFalloAlGuardar({ error: 'Necesitás un plan o pack activo para reservar', status: 400 }),
+    'Necesitás un plan o pack activo para reservar',
   );
   assert.equal(
-    mensajeDeFalloAlGuardar({ error: 'Tu bono no incluye este tipo de clase', status: 400 }),
-    'Tu bono no incluye este tipo de clase',
+    mensajeDeFalloAlGuardar({ error: 'Tu pack no incluye este tipo de clase', status: 400 }),
+    'Tu pack no incluye este tipo de clase',
   );
 });
 

@@ -31,7 +31,7 @@ const acreedor: AcreedorSEPA = {
 };
 const adeudos: AdeudoSEPA[] = [
   { id: 'r1', nombreDeudor: 'Ana Pérez', iban: 'ES7921000813610123456789', refMandato: 'MND-001', fechaFirma: '2026-01-15', importe: 60, concepto: 'Cuota <julio> & agosto' },
-  { id: 'r2', nombreDeudor: 'Belén Gómez', iban: 'ES6621000418401234567891', refMandato: 'MND-002', fechaFirma: '2026-02-01', importe: 45.5, concepto: 'Bono 10' },
+  { id: 'r2', nombreDeudor: 'Belén Gómez', iban: 'ES6621000418401234567891', refMandato: 'MND-002', fechaFirma: '2026-02-01', importe: 45.5, concepto: 'Pack 10' },
 ];
 const xml = generarRemesaSEPA(acreedor, adeudos, { msgId: 'MSG-2026-07', creDtTm: '2026-07-24T12:00:00', fechaCobro: '2026-07-31' });
 

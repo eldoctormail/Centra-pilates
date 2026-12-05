@@ -111,14 +111,14 @@ test('la nota fijada de cada cliente: la más reciente de EQUIPO, nunca privada,
   assert.equal(m.has('b'), false);
 });
 
-const PLAN_BONO: PlanTarifa = { id: 'pl-b', nombre: 'Bono 10', tipo: 'BONO', tiposClaseIds: [] } as unknown as PlanTarifa;
+const PLAN_BONO: PlanTarifa = { id: 'pl-b', nombre: 'Pack 10', tipo: 'BONO', tiposClaseIds: [] } as unknown as PlanTarifa;
 const sus = (extra: Partial<Suscripcion>): Suscripcion =>
   ({ id: 'sus-1', socioId: 'a', planId: 'pl-b', estado: 'ACTIVA', fechaFin: '2026-12-31', sesionesRestantes: 0, ...extra }) as Suscripcion;
 const SIN_PLAN = { estado: 'SIN_PLAN', precio: 15 } as const;
 const vacia = { marca: null, claseSuelta: false, pagoCon: null, bonoAgotado: null } as const;
 
 test('con qué viene: lo que tiene hoy y cubre la clase, como en el mostrador', () => {
-  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: { estado: 'BONO', planNombre: 'Bono 10', sesionesRestantes: 3 } }), { texto: 'Bono 10 · le quedan 3', aviso: false });
+  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: { estado: 'BONO', planNombre: 'Pack 10', sesionesRestantes: 3 } }), { texto: 'Pack 10 · le quedan 3', aviso: false });
   assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: { estado: 'MENSUAL', planNombre: 'Mensual' } }), { texto: 'Con su Mensual', aviso: false });
   // Sin nada que la pague: lo que diría el mostrador, como aviso.
   assert.equal(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN })?.aviso, true);
@@ -126,31 +126,31 @@ test('con qué viene: lo que tiene hoy y cubre la clase, como en el mostrador', 
 
 test('con qué viene: una reserva ya pagada nunca sale como aviso', () => {
   // Gastó la última sesión en ESTA clase: «le quedan 0», nunca «no tiene bono».
-  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, pagoCon: { planNombre: 'Bono 10', sesionesRestantes: 0, vigente: true } }),
-    { texto: 'Bono 10 · le quedan 0', aviso: false });
+  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, pagoCon: { planNombre: 'Pack 10', sesionesRestantes: 0, vigente: true } }),
+    { texto: 'Pack 10 · le quedan 0', aviso: false });
   // El bono que la pagó caducó o se pausó después: la clase sigue pagada.
-  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, pagoCon: { planNombre: 'Bono 10', sesionesRestantes: 3, vigente: false } }),
-    { texto: 'Pagada con Bono 10', aviso: false });
+  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, pagoCon: { planNombre: 'Pack 10', sesionesRestantes: 3, vigente: false } }),
+    { texto: 'Pagada con Pack 10', aviso: false });
   // Hecha en esta sesión (sin `bonoSuscripcionId` aún) con el último del bono.
-  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, bonoAgotado: { planNombre: 'Bono 10' } }), { texto: 'Bono 10 · le quedan 0', aviso: false });
+  assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, bonoAgotado: { planNombre: 'Pack 10' } }), { texto: 'Pack 10 · le quedan 0', aviso: false });
   assert.deepEqual(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, claseSuelta: true }), { texto: 'Clase suelta', aviso: false });
   // La recuperación ya la nombra la fila: nada que añadir, y nada contradictorio.
   assert.equal(conQueVieneFila({ ...vacia, cobertura: SIN_PLAN, marca: 'recuperacion' }), null);
   // Si tiene otro bono que cubre la clase, manda lo que tiene.
-  assert.equal(conQueVieneFila({ ...vacia, cobertura: { estado: 'BONO', planNombre: 'Bono 5', sesionesRestantes: 5 }, pagoCon: { planNombre: 'Bono 10', sesionesRestantes: 0, vigente: true } })?.texto, 'Bono 5 · le quedan 5');
+  assert.equal(conQueVieneFila({ ...vacia, cobertura: { estado: 'BONO', planNombre: 'Pack 5', sesionesRestantes: 5 }, pagoCon: { planNombre: 'Pack 10', sesionesRestantes: 0, vigente: true } })?.texto, 'Pack 5 · le quedan 5');
 });
 
-test('el bono que pagó la reserva, tal como está hoy', () => {
-  assert.deepEqual(pagoConocido('sus-1', [sus({})], [PLAN_BONO], '2026-10-13'), { planNombre: 'Bono 10', sesionesRestantes: 0, vigente: true });
+test('el pack que pagó la reserva, tal como está hoy', () => {
+  assert.deepEqual(pagoConocido('sus-1', [sus({})], [PLAN_BONO], '2026-10-13'), { planNombre: 'Pack 10', sesionesRestantes: 0, vigente: true });
   assert.equal(pagoConocido('sus-1', [sus({ fechaFin: '2026-10-01' })], [PLAN_BONO], '2026-10-13')?.vigente, false);
   assert.equal(pagoConocido('sus-1', [sus({ estado: 'PAUSADA' })], [PLAN_BONO], '2026-10-13')?.vigente, false);
   assert.equal(pagoConocido(null, [sus({})], [PLAN_BONO], '2026-10-13'), null);
   assert.equal(pagoConocido('otra', [sus({})], [PLAN_BONO], '2026-10-13'), null);
 });
 
-test('un bono suyo agotado que cubre la clase: vigente, a 0 y del tipo de clase', () => {
+test('un pack suyo agotado que cubre la clase: vigente, a 0 y del tipo de clase', () => {
   const d = { socioId: 'a', planesTarifa: [PLAN_BONO], hoyISO: '2026-10-13', tipoClaseId: 'tc-1' };
-  assert.deepEqual(bonoAgotadoQueCubre({ ...d, suscripciones: [sus({})] }), { planNombre: 'Bono 10' });
+  assert.deepEqual(bonoAgotadoQueCubre({ ...d, suscripciones: [sus({})] }), { planNombre: 'Pack 10' });
   assert.equal(bonoAgotadoQueCubre({ ...d, suscripciones: [sus({ sesionesRestantes: 2 })] }), null);
   assert.equal(bonoAgotadoQueCubre({ ...d, suscripciones: [sus({ fechaFin: '2026-10-01' })] }), null);
   assert.equal(bonoAgotadoQueCubre({ ...d, suscripciones: [sus({ socioId: 'b' })] }), null);

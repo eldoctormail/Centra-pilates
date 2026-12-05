@@ -72,7 +72,7 @@ export function cifrasDeLaSocia({
   } else if (t.sesionesEnBonos > 0 && t.bono) {
     const quedan = t.sesionesEnBonos;
     const sesiones = quedan === 1 ? 'sesión' : 'sesiones';
-    const deQue = t.bonosConSesiones > 1 ? `${sesiones} en tus ${t.bonosConSesiones} bonos` : `${sesiones} de tu bono`;
+    const deQue = t.bonosConSesiones > 1 ? `${sesiones} en tus ${t.bonosConSesiones} packs` : `${sesiones} de tu pack`;
     const hasta = t.bonosConSesiones === 1 && t.bono.expiraEn ? `hasta ${diaMes(t.bono.expiraEn, hoy)}` : '';
     cifras.push({
       valor: String(quedan),

@@ -18,10 +18,10 @@ const base = `/portal/${SLUG}`;
 const ID_LARGO = 'rec-renov-sus-web-a1VBUeQFTrYFDKetxhX0Yo59-2026-08';
 
 const RECIBOS = [
-  { id: 'r-tar', concepto: 'Bono 8 sesiones', importe: 96, estado: 'COBRADO', fechaCobro: '2026-08-01', metodoCobro: 'TARJETA' },
+  { id: 'r-tar', concepto: 'Pack 8 sesiones', importe: 96, estado: 'COBRADO', fechaCobro: '2026-08-01', metodoCobro: 'TARJETA' },
   { id: ID_LARGO, concepto: 'Mensual ilimitado', importe: 89, estado: 'PENDIENTE', fechaVencimiento: '2026-09-01', metodoCobro: 'SEPA' },
   { id: 'r-efe', concepto: 'Clase suelta', importe: 18, estado: 'COBRADO', fechaCobro: '2026-07-20', metodoCobro: 'EFECTIVO' },
-  { id: 'r-biz', concepto: 'Bono 4 sesiones', importe: 52, estado: 'COBRADO', fechaCobro: '2026-07-10', metodoCobro: 'BIZUM' },
+  { id: 'r-biz', concepto: 'Pack 4 sesiones', importe: 52, estado: 'COBRADO', fechaCobro: '2026-07-10', metodoCobro: 'BIZUM' },
   { id: 'r-tra', concepto: 'Taller de suelo pélvico', importe: 35, estado: 'COBRADO', fechaCobro: '2026-07-01', metodoCobro: 'TRANSFERENCIA' },
   // NULL en 38 recibos de producción: un cobro en mano que nadie marcó.
   { id: 'r-nulo', concepto: 'Matrícula', importe: 20, estado: 'COBRADO', fechaCobro: '2026-06-01', metodoCobro: null },
@@ -55,7 +55,7 @@ test.describe('Student PWA · pagos', () => {
   test('la lista no le grita el enum de la base de datos', async ({ page }) => {
     await montar(page);
     await page.goto(`${base}/pagos`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByText('Bono 8 sesiones')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Pack 8 sesiones')).toBeVisible({ timeout: 30_000 });
     const texto = await page.locator('main, body').first().innerText();
     expect(texto).not.toContain('Esta página no existe');
 

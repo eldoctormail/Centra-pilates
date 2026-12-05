@@ -166,7 +166,7 @@ export async function emitirReservaCancelada(
                     // arriba — su plan o bono dejó de cubrir la clase
                     // mientras la oferta seguía abierta, no un fallo ajeno.
                     : p.motivo === 'sin_entitlement_propio'
-                      ? ' Tu plan o bono ya no cubría esta clase, así que no hemos podido confirmarte este lugar.'
+                      ? ' Tu plan o pack ya no cubría esta clase, así que no hemos podido confirmarte este lugar.'
                       : '';
     await publish({
       type: EVENTOS.RESERVA_CANCELADA, studioId: p.studioId,
@@ -202,7 +202,7 @@ export async function emitirPlazaFijaNoMaterializada(
     const motivoTexto = p.motivo === 'sesion_cancelada'
       ? ' Esa clase está cancelada esta semana.'
       : p.motivo === 'sin_plan_vigente' || p.motivo === 'suscripcion_pausada'
-        ? ' Tu cuota no está activa o no incluye esta clase, así que no la hemos reservado por vos. Con bono, reservala clase a clase.'
+        ? ' Tu cuota no está activa o no incluye esta clase, así que no la hemos reservado por vos. Con pack, reservala clase a clase.'
         : p.motivo === 'sin_autorizacion'
           ? ' Esta clase necesita que el estudio te dé acceso: escribiles y te la abren.'
           : p.motivo === 'conflicto_horario'

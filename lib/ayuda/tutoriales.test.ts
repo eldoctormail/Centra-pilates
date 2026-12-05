@@ -68,7 +68,7 @@ test('cada persona, en cada ancho, ve al menos dos pasos (los filtros no lo vac�
   }
 });
 
-test('«Hacelo conmigo» del bono, solo para quien puede crear tarifas', () => {
+test('«Hacelo conmigo» del pack, solo para quien puede crear tarifas', () => {
   assert.equal(hazloConmigoPara(PASOS_TUTORIAL['/productos'], { moverDinero: false }), null);
   assert.equal(hazloConmigoPara(PASOS_TUTORIAL['/productos'], { moverDinero: true })?.ejemplo, 'bono');
   assert.equal(hazloConmigoPara(PASOS_TUTORIAL['/configuracion?tab=clases&abrir=tipos-de-clase'], { moverDinero: false })?.ejemplo, 'tipo-clase');

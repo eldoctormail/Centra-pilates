@@ -115,7 +115,7 @@ function sociosDelEstudio(huecoDeUnaPlaza = false) {
 // mismo tipo de clase. Sin esto la lista sale vacía —y con razón—, así que el
 // test no probaría nada.
 const PLAN = {
-  id: 'plan-1', studio_id: STUDIO_ID, nombre: 'Bono 10', descripcion: null,
+  id: 'plan-1', studio_id: STUDIO_ID, nombre: 'Pack 10', descripcion: null,
   precio: 100, tipo: 'BONO', sesiones: 10, validez_dias: null, limite_semanal: null,
   activo: true, oferta_hasta: null, periodicidad_meses: 1, matricula: 0,
 };

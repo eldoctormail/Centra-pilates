@@ -39,7 +39,7 @@ test('reservas y cuotas: la misma forma que sus endpoints, y una reserva no llev
   assert.deepEqual(datos.clase, { inicio: '2026-10-02T08:00:00Z', fin: '2026-10-02T08:50:00Z', nombre: 'Reformer' });
   const json = JSON.stringify(datos);
   for (const fuera of ['Nombre que manda la plataforma', 'recordatorio', 'bono', 'studio_id']) assert.ok(!json.includes(fuera), fuera);
-  const cuota = { id: 'sus-1', studio_id: 's', socio_id: 'soc-1', estado: 'ACTIVA', planes_tarifa: { nombre: 'Bono 10', tipo: 'BONO' }, sesiones_restantes: 7 };
+  const cuota = { id: 'sus-1', studio_id: 's', socio_id: 'soc-1', estado: 'ACTIVA', planes_tarifa: { nombre: 'Pack 10', tipo: 'BONO' }, sesiones_restantes: 7 };
   assert.deepEqual(serializarRecurso('suscripcion', cuota), suscripcionPublica(cuota));
 });
 

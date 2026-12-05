@@ -60,7 +60,7 @@ function EjemploDelUmbral() {
         Ejemplo · así se verá cuando tenga algo que decirte
       </p>
       <p className="mt-2 text-[14px] font-semibold text-foreground">
-        Marta lleva 3 semanas sin venir y su bono caduca el viernes.
+        Marta lleva 3 semanas sin venir y su pack caduca el viernes.
       </p>
       <p className="mt-1 text-[12.5px] text-muted-foreground">
         Venía dos veces por semana desde marzo. Le quedan 4 sesiones sin usar. Escribirle hoy

@@ -48,7 +48,7 @@ test.describe('Configuración · peticiones de clase fija desde la app', () => {
 
     // La explicación dice lo que hace de serie, cómo se pide y el límite de la cuota.
     await expect(page.getByText(/pueden hacer suya una clase que se repite/)).toBeVisible();
-    await expect(page.getByText(/con bono se reserva clase a clase/)).toBeVisible();
+    await expect(page.getByText(/con pack se reserva clase a clase/)).toBeVisible();
 
     // El interruptor de pedir clase fija viene encendido.
     await expect(page.getByRole('switch', { name: /Pueden pedir clase fija/ })).toHaveAttribute('aria-checked', 'true');

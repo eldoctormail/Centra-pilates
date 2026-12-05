@@ -8,7 +8,7 @@ const PRODUCTO = {
   stock: 10, stockMinimo: 2, ivaPct: 21, imagenUrl: null, sku: null, codigoBarras: null,
 };
 const SERVICIO = { ...PRODUCTO, id: 'p2', nombre: 'Toalla', stock: null, activo: false };
-const PLAN = { id: 'pl1', nombre: 'Bono 10 clases', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 };
+const PLAN = { id: 'pl1', nombre: 'Pack 10 clases', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 };
 const CAJA = { id: 'caja-1', fondoInicial: 100, abiertaEn: '2026-10-15T08:00:00Z', abiertaPor: 'Cloe' };
 const CATALOGO = {
   ivaDefecto: 21,
@@ -41,7 +41,7 @@ test('catálogo: la forma de siempre se lee EXACTAMENTE igual (con la caja abier
 test('catálogo: lo que tumbaba la Caja (un `{}`, nada, una lista o texto) es un error que dice qué falta', () => {
   for (const raro of [null, undefined, [], 'error', 0]) assert.match(error(leerCatalogoPOS(raro)), /no trae el catálogo entero\./);
   const todo = error(leerCatalogoPOS({}));
-  for (const parte of ['el IVA por defecto', 'cómo se puede cobrar', 'los productos', 'los bonos y cuotas', 'si la caja está abierta', 'lo vendido hoy']) {
+  for (const parte of ['el IVA por defecto', 'cómo se puede cobrar', 'los productos', 'los packs y cuotas', 'si la caja está abierta', 'lo vendido hoy']) {
     assert.ok(todo.includes(parte), `«${parte}» en «${todo}»`);
   }
   // Nunca «no se ha cobrado nada»: esta lectura se repite justo después de vender.
@@ -51,7 +51,7 @@ test('catálogo: lo que tumbaba la Caja (un `{}`, nada, una lista o texto) es un
 
 test('catálogo: un campo a `null` o una lista que no es lista, también dice cuál', () => {
   assert.match(error(leerCatalogoPOS({ ...CATALOGO, productos: null })), /^La respuesta del servidor ha llegado incompleta: no trae los productos\. /);
-  assert.match(error(leerCatalogoPOS({ ...CATALOGO, planes: { pl1: PLAN } })), /los bonos y cuotas/);
+  assert.match(error(leerCatalogoPOS({ ...CATALOGO, planes: { pl1: PLAN } })), /los packs y cuotas/);
   assert.match(error(leerCatalogoPOS({ ...CATALOGO, hoy: null })), /lo vendido hoy/);
   assert.match(error(leerCatalogoPOS({ ...CATALOGO, ivaDefecto: '21' })), /el IVA por defecto/);
 });

@@ -96,7 +96,7 @@ export function DialogoCobroEnLote({ ids, metodo, abierto, onCerrar, avisos }: {
                   <li>se emite una <strong className="text-foreground">factura con número fiscal</strong>, que ya no se puede borrar;</li>
                 )}
                 {cuotas > 0 && (
-                  <li>se renuevan <strong className="text-foreground">{cuotas} cuota{cuotas !== 1 ? 's' : ''}</strong> (se recarga el bono o se alarga el mes).</li>
+                  <li>se renuevan <strong className="text-foreground">{cuotas} cuota{cuotas !== 1 ? 's' : ''}</strong> (se recarga el pack o se alarga el mes).</li>
                 )}
               </ul>
               <p className="pt-1 text-[13px] font-semibold text-foreground">Esto no se puede deshacer: si después le devolvés el dinero, la renovación no se deshace sola.</p>

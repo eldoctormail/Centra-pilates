@@ -60,7 +60,7 @@ export default function Contenido() {
         Esto no sustituye a{' '}
         <Link href="/ayuda/reservas/reglas-de-reserva-por-clase" style={enlace}>las reglas de reserva</Link> —
         antelación, plan obligatorio o aprobación manual—: se suma a ellas. Una clase puede pedir autorización y
-        además exigir bono activo.
+        además exigir pack activo.
       </AyudaResultado>
     </>
   );

@@ -14,7 +14,7 @@ export const reservas: Capitulo = {
 
     // ── Reservar ──
     g.momento('reservar');
-    await g.mientras('Reservar: quién puede reservar, con cuánta antelación y cuántas reservas a la vez. Exigir un plan o un bono activo está encendido: sin suscripción ni bono con sesiones, no puede reservar.', async () => {
+    await g.mientras('Reservar: quién puede reservar, con cuánta antelación y cuántas reservas a la vez. Exigir un plan o un pack activo está encendido: sin suscripción ni pack con sesiones, no puede reservar.', async () => {
       await abrirCajon(g, 'reservar');
     });
     await g.mientras('Después elegís cuándo se abre la reserva. Siempre abierta es lo más sencillo: en cuanto la clase está en tu horario, se puede reservar. También podés abrirla unos días antes, a la hora de la clase o a una hora fija para todas.', async () => {
@@ -49,7 +49,7 @@ export const reservas: Capitulo = {
       await abrirCajon(g, 'cancelar-y-recuperar');
       await g.escribe(cajon(page).getByLabel(/Plazo para cancelar/), '12');
     });
-    await g.mientras('Debajo decidís si, cuando cancela tarde, se le devuelve la sesión del bono o la recuperación. Lo dejamos como viene: si cancela tarde, la pierde. Cada interruptor te cuenta qué pasa encendido y apagado. Doce horas ya es lo que había, así que cerramos sin cambios.', async () => {
+    await g.mientras('Debajo decidís si, cuando cancela tarde, se le devuelve la sesión del pack o la recuperación. Lo dejamos como viene: si cancela tarde, la pierde. Cada interruptor te cuenta qué pasa encendido y apagado. Doce horas ya es lo que había, así que cerramos sin cambios.', async () => {
       await g.ir(cajon(page).getByRole('switch', { name: /Devolver la sesión del bono/ }));
       await g.pausa(1500);
       await cerrarCajon(g);

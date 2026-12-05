@@ -91,7 +91,7 @@ export function LoTuyo({ slug, t, hoy, racha, hrefMiPlan, hrefClaseFija, hrefTie
       {t.bono && t.saldo && (
         <Linea
           icono="bono" href={hrefMiPlan} testId="lo-tuyo-bono"
-          titulo={<><b>Tu bono</b> · {t.saldo.de != null ? `${t.saldo.quedan} de ${t.saldo.de}` : textoSaldoDe(t.saldo)}</>}
+          titulo={<><b>Tu pack</b> · {t.saldo.de != null ? `${t.saldo.quedan} de ${t.saldo.de}` : textoSaldoDe(t.saldo)}</>}
           sub={`${t.bono.nombre} · ${textoHasta(t.bono).toLowerCase()}`}
         />
       )}
@@ -100,7 +100,7 @@ export function LoTuyo({ slug, t, hoy, racha, hrefMiPlan, hrefClaseFija, hrefTie
       )}
       {recup && <Linea icono="racha" href={hrefMiPlan} testId="lo-tuyo-recuperaciones" titulo={<b>{recup.titulo}</b>} sub={recup.sub} />}
       {sinPlan && hrefTienda && (
-        <Linea icono="bolsa" href={hrefTienda} testId="lo-tuyo-sin-plan" titulo={<b>Sin cuota ni bono</b>} sub="Mirá lo que tiene tu estudio en la tienda" />
+        <Linea icono="bolsa" href={hrefTienda} testId="lo-tuyo-sin-plan" titulo={<b>Sin cuota ni pack</b>} sub="Mirá lo que tiene tu estudio en la tienda" />
       )}
     </section>
   );

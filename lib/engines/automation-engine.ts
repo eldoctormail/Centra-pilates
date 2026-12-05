@@ -522,7 +522,7 @@ export function computeAutomationCandidatos(
         candidatos.push({
           rule, socio,
           titulo: '¿Le proponemos pasarse a un plan ilimitado?',
-          notaInterna: `${socio.nombre} ha comprado el bono "${plan.nombre}" ${ultimasN.length} veces seguidas. Con su ritmo, el plan ${planSugerido.nombre} (${conMoneda(planSugerido.precio, '')}/mes) puede salirle mejor que seguir comprando bonos sueltos. ¿Se lo proponemos?`,
+          notaInterna: `${socio.nombre} ha comprado el pack "${plan.nombre}" ${ultimasN.length} veces seguidas. Con su ritmo, el plan ${planSugerido.nombre} (${conMoneda(planSugerido.precio, '')}/mes) puede salirle mejor que seguir comprando packs sueltos. ¿Se lo proponemos?`,
           proximaAccionEn: null,
           accion: 'PROPONER_PLAN',
           contextoIA: { nombre: socio.nombre, planActual: plan.nombre, planSugerido: planSugerido.nombre, precioSugerido: planSugerido.precio },

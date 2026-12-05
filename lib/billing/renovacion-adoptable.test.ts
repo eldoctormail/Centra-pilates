@@ -25,7 +25,7 @@ test('una cuota sin fecha de fin no se adopta: no hay vencimiento con el que com
   assert.equal(renovacionAdoptable({ tipoPlan: 'MENSUAL', fechaFin: null }, HOY), false);
 });
 
-test('sin saber el plan, no se cobra solo; los bonos y las sueltas siguen como antes', () => {
+test('sin saber el plan, no se cobra solo; los packs y las sueltas siguen como antes', () => {
   assert.equal(renovacionAdoptable({ tipoPlan: null, fechaFin: '2026-01-01' }, HOY), false);
   assert.equal(renovacionAdoptable({ tipoPlan: 'BONO', fechaFin: '2026-12-31' }, HOY), true);
   assert.equal(renovacionAdoptable({ tipoPlan: 'PUNTUAL', fechaFin: null }, HOY), true);

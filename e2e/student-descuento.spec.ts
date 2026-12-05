@@ -15,7 +15,7 @@ async function montar(page: Page, opts: {
 } = {}) {
   await sembrarSociaLista(page);
   const f = fixtureSociaLista() as unknown as Record<string, unknown>;
-  f.planesTarifa = [{ id: 'p-ref', studioId: STUDIO_ID, nombre: 'Bono Reformer', precio: 70, sesiones: 5, activo: true, tipo: 'BONO' }];
+  f.planesTarifa = [{ id: 'p-ref', studioId: STUDIO_ID, nombre: 'Pack Reformer', precio: 70, sesiones: 5, activo: true, tipo: 'BONO' }];
   (f.studio as Record<string, unknown>).stripeAccountId = 'acct_test';
   await page.route('**/api/public/studio-data', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(f) }));
   await page.route((u) => u.pathname === '/api/notifications', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [], unread: 0 }) }));
@@ -37,8 +37,8 @@ async function montar(page: Page, opts: {
 
 async function abrirCompra(page: Page) {
   await page.goto(`${base}/comprar`, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Bono Reformer')).toBeVisible({ timeout: 30_000 });
-  await page.locator('article').filter({ hasText: 'Bono Reformer' }).getByRole('button', { name: 'Comprar' }).click();
+  await expect(page.getByText('Pack Reformer')).toBeVisible({ timeout: 30_000 });
+  await page.locator('article').filter({ hasText: 'Pack Reformer' }).getByRole('button', { name: 'Comprar' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
 }
 

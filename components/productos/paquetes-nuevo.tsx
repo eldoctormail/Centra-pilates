@@ -66,7 +66,7 @@ export function CifrasPaquetes({ planes, suscripciones, verFinanzas, onTipo }: {
         abajo={c.cuotasActivas > 0 ? 'con la cuota en vigor' : 'Nadie tiene cuota todavía'}
       />
       <TarjetaCifra
-        etiqueta="Bonos vendidos"
+        etiqueta="Packs vendidos"
         tono="magenta"
         Icono={Zap}
         href="/productos"
@@ -94,7 +94,7 @@ export function CifrasPaquetes({ planes, suscripciones, verFinanzas, onTipo }: {
           Icono={Users}
           href={null}
           valor={String(c.clientasConPlan)}
-          abajo="con cuota, bono o clase suelta en vigor"
+          abajo="con cuota, pack o clase suelta en vigor"
         />
       )}
       <TarjetaCifra
@@ -430,12 +430,12 @@ const VACIO_TIPO: Record<TipoPlan, { titulo: string; texto: string; ejemplos: { 
   },
   BONO: {
     titulo: 'Vendé clases por adelantado',
-    texto: 'Un bono es un puñado de sesiones que se gastan al reservar. Vos decidís cuándo caduca y para qué clases vale.',
+    texto: 'Un pack es un puñado de sesiones que se gastan al reservar. Vos decidís cuándo caduca y para qué clases vale.',
     ejemplos: [
-      { accion: 'Bono de 10 clases de Reformer', cuando: 'que solo vale para Reformer' },
-      { accion: 'Bono de 5 clases', cuando: 'que caduca a los 2 meses' },
+      { accion: 'Pack de 10 clases de Reformer', cuando: 'que solo vale para Reformer' },
+      { accion: 'Pack de 5 clases', cuando: 'que caduca a los 2 meses' },
     ],
-    accion: 'Crear un bono',
+    accion: 'Crear un pack',
   },
   PUNTUAL: {
     titulo: 'Que puedan venir un día suelto',
@@ -459,11 +459,11 @@ export function VacioPaquetes({ tipo, puedeCrear, onCrear }: { tipo?: TipoPlan; 
         imagen="paquetes"
         tono="magenta"
         Icono={Package}
-        titulo="Poné a la venta tu primera cuota o bono"
+        titulo="Poné a la venta tu primera cuota o pack"
         texto={`Es lo que tus clientes compran para venir a clase. En cuanto lo pongas a la venta, sale en tu página y en la Caja.${puedeCrear ? '' : ` ${SIN_PERMISO}`}`}
         ejemplos={[
           { accion: 'Una cuota mensual', cuando: 'que se renueva sola cada mes' },
-          { accion: 'Un bono de 10 clases', cuando: 'que se gasta al reservar y caduca' },
+          { accion: 'Un pack de 10 clases', cuando: 'que se gasta al reservar y caduca' },
           { accion: 'Una clase suelta', cuando: 'para quien viene un día' },
         ]}
         accion={puedeCrear ? { label: 'Crear mi primera tarifa', onClick: onCrear, Icono: Plus } : undefined}
@@ -488,7 +488,7 @@ export function VacioPaquetes({ tipo, puedeCrear, onCrear }: { tipo?: TipoPlan; 
 
 const EJEMPLOS_TIPO: Record<TipoPlan, string[]> = {
   MENSUAL: ['Mensual, 2 clases por semana', 'Trimestral sin límite'],
-  BONO: ['Bono de 10 clases de Reformer', 'Bono de 5 que caduca en 2 meses'],
+  BONO: ['Pack de 10 clases de Reformer', 'Pack de 5 que caduca en 2 meses'],
   PUNTUAL: ['Clase suelta de Reformer', 'Clase de prueba'],
 };
 

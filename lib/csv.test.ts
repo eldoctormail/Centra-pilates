@@ -265,9 +265,9 @@ test('validarFilasMembresia exige email válido y plan; parsea saldo y fechas', 
   const m: Record<CampoMembresia, number> = { email: 0, plan: 1, sesiones: 2, fecha_inicio: 3, fecha_fin: -1, estado: 4 };
   const filas = validarFilasMembresia(
     [
-      ['ana@b.com', 'Bono 10', '7', '01/02/2024', 'ACTIVA'],
+      ['ana@b.com', 'Pack 10', '7', '01/02/2024', 'ACTIVA'],
       ['sin-plan@b.com', '', '', '', ''],          // falta plan
-      ['no-email', 'Bono 10', '', '', ''],         // email inválido
+      ['no-email', 'Pack 10', '', '', ''],         // email inválido
     ],
     m,
   );

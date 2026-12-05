@@ -100,13 +100,13 @@ test('cobrado sin fecha no bloquea por plazo: manda a Stripe en vez de adivinar'
 
 // ── Bono ya usado ────────────────────────────────────────────────────────────
 
-test('un bono sin empezar se devuelve', () => {
+test('un pack sin empezar se devuelve', () => {
   const p = { ...POLITICA_ABIERTA, soloSinUsar: true };
   const v = evaluarReembolso(p, recibo({ sesionesAlEntregar: 4, sesionesRestantesHoy: 4 }), AHORA);
   assert.equal(v.permitido, true);
 });
 
-test('un bono empezado no, y el mensaje dice cuántas sesiones lleva', () => {
+test('un pack empezado no, y el mensaje dice cuántas sesiones lleva', () => {
   const p = { ...POLITICA_ABIERTA, soloSinUsar: true };
   const v = evaluarReembolso(p, recibo({ sesionesAlEntregar: 4, sesionesRestantesHoy: 1 }), AHORA);
   assert.equal(v.motivo, 'BONO_YA_USADO');
@@ -119,7 +119,7 @@ test('una sola sesión se dice en singular', () => {
   assert.match(v.mensaje!, /1 sesión\b/);
 });
 
-test('con la regla apagada, un bono usado se devuelve igual', () => {
+test('con la regla apagada, un pack usado se devuelve igual', () => {
   const p = { ...POLITICA_ABIERTA, soloSinUsar: false };
   const v = evaluarReembolso(p, recibo({ sesionesAlEntregar: 4, sesionesRestantesHoy: 1 }), AHORA);
   assert.equal(v.permitido, true);

@@ -1,11 +1,10 @@
-// «bono» → «pack» y «plaza» → «lugar» en la WEB PÚBLICA (decisión de Javier,
-// 5-dic-2026): en Argentina un estudio vende «packs de clases» y la alumna
-// reserva «su lugar»; «bono» y «plaza» son de España.
+// «bono» → «pack» y «plaza» → «lugar» (decisión de Javier, 5-dic-2026): en
+// Argentina un estudio vende «packs de clases» y la alumna reserva «su lugar»;
+// «bono» y «plaza» son de España. Corre con el resto del voseo tras cada sync.
 //
-// Solo se aplica a los archivos de la web comercial (aplicar-voseo.mjs decide
-// cuáles con WEB_PUBLICA), no al panel ni a la app de la alumna: ahí la palabra
-// tiene que coincidir con lo que la propietaria ve en sus pantallas, y cambiarla
-// es otra decisión. Corre con el resto del voseo tras cada sync.
+// «pack» va en todo el producto (web, panel, app de la alumna, correos).
+// «lugar» solo en la web pública (WEB_PUBLICA en aplicar-voseo.mjs): el panel
+// ya decía «lugares» donde se ve, y lo que queda allí de «plaza» se mira aparte.
 //
 // «pack» es masculino como «bono»: no hay nada que concuerde. «lugar» es
 // masculino y «plaza» femenina: se ajusta alrededor igual que «cita → turno»
@@ -16,8 +15,8 @@ import { femeninoAMasculino } from './turnos.mjs';
 // La palabra suelta, nunca parte de una ruta o un identificador
 // («/funcionalidades/plazas-fijas», «bonos-y-membresias», «bono.id»). En
 // MAYÚSCULAS es un valor de código (BONO), y se deja.
-const RE_BONO = /(?<![\p{L}\p{N}_\-/.#@=?&])(bono|bonos|Bono|Bonos)(?![\p{L}\p{N}_\-/@&=#]|\\?\.[\p{L}_$])/gu;
-const RE_PLAZA = /(?<![\p{L}\p{N}_\-/.#@=?&])(plaza|plazas|Plaza|Plazas)(?![\p{L}\p{N}_\-/@&=#]|\\?\.[\p{L}_$])/gu;
+const RE_BONO = /(?<![\p{L}\p{N}_\-/.#@=?&])(?<!['"](?=(?:bono|bonos|Bono|Bonos|BONO|BONOS)['"]))(bono|bonos|Bono|Bonos|BONO|BONOS)(?![\p{L}\p{N}_\-/@&=#]|\\?\.[\p{L}_$])/gu;
+const RE_PLAZA = /(?<![\p{L}\p{N}_\-/.#@=?&'"])(plaza|plazas|Plaza|Plazas)(?![\p{L}\p{N}_\-/@&=#'"]|\\?\.[\p{L}_$])/gu;
 
 // Lo que va detrás de «plaza» y concuerda, además de los participios.
 const DESPUES_PLAZA = {
@@ -95,10 +94,21 @@ const ARREGLOS = [
   ['se ofrece a la primera de la lista [y se confirma sola', 'se ofrece a la primera de la lista [y se confirma solo'],
 ];
 
-/** @param {string} texto */
+/** «bono» → «pack». En todo el producto (decisión de Javier, 5-dic-2026): web, panel y app. */
+export function bonoAPack(texto) {
+  if (!/bono/i.test(texto)) return texto;
+  return texto.replace(RE_BONO, (w, _p, i, s) => {
+    // En MAYÚSCULAS suele ser un valor de código (BONO): solo se cambia junto a
+    // otra palabra en mayúsculas («BONO 10 SESIONES»).
+    if (w === w.toUpperCase() && !/[A-ZÁÉÍÓÚ]{2,}\s+$/.test(s.slice(0, i)) && !/^\s+[0-9A-ZÁÉÍÓÚ]{2,}/.test(s.slice(i + w.length))) return w;
+    const pack = w === w.toUpperCase() ? 'PACK' : w[0] === 'B' ? 'Pack' : 'pack';
+    return pack + (/s$/i.test(w) ? (w === w.toUpperCase() ? 'S' : 's') : '');
+  });
+}
+
+/** «bono» → «pack» y «plaza» → «lugar» (este último, solo en la web pública). @param {string} texto */
 export function terminosArgentinos(texto) {
-  let s = texto;
-  if (/bono/i.test(s)) s = s.replace(RE_BONO, (w) => (w[0] === 'B' ? 'P' : 'p') + 'ack' + (w.endsWith('s') ? 's' : ''));
+  let s = bonoAPack(texto);
   if (/plaza/i.test(s)) {
     s = femeninoAMasculino(s, {
       re: RE_PLAZA, singular: 'lugar' + MARCA, plural: 'lugares' + MARCA, despues: DESPUES_PLAZA,

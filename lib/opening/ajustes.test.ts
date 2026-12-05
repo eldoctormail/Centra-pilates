@@ -34,6 +34,6 @@ test('rechaza con un motivo legible lo que la BD no aceptaría', () => {
   assert.match(error({ ventanaSemanas: 20 })!, /1 a 17 semanas/);
   assert.match(error({ sesionesSemanaSinTope: 0.2 })!, /0,5 a 7/);
   assert.match(error({ sesionesSemanaSinTope: 2.25 })!, /un decimal/);
-  assert.match(error({ semanasBonoSinCaducidad: 2.5 })!, /bono/);
+  assert.match(error({ semanasBonoSinCaducidad: 2.5 })!, /pack/);
   assert.match(error({ conversionLeadsPct: '' })!, /interesadas/);
 });

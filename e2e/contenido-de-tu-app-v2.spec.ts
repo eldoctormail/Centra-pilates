@@ -99,7 +99,7 @@ test('la lista dice de cada tarjeta si sale y por qué, y el orden se cambia con
       banner('b-1', 'Taller de suelo pélvico', { orden: 0, fecha_fin: '2026-10-25' }),
       banner('b-2', 'Nuevo horario de sábados', { orden: 1, fecha_inicio: '2026-11-01' }),
       banner('b-3', 'Seguinos en Instagram', { orden: 2, imagen_url: '', link_tipo: 'externo', link_valor: 'https://instagram.com/estudio' }),
-      banner('b-4', 'Bono de verano', { orden: 3, activo: false, link_tipo: 'ninguno', link_valor: '' }),
+      banner('b-4', 'Pack de verano', { orden: 3, activo: false, link_tipo: 'ninguno', link_valor: '' }),
     ],
   });
   const filas = page.getByTestId('fila-tarjeta');
@@ -130,7 +130,7 @@ test('«Al tocarla, lleva a»: una pantalla por su nombre, una web solo entera, 
 
   await page.getByRole('radio', { name: 'Una pantalla de su app' }).click();
   await expect.poll(() => c.patches.at(-1)).toEqual({ link_tipo: 'interno', link_valor: '/reservar' });
-  await page.getByLabel('Pantalla de su app').selectOption({ label: 'Comprar bonos y cuotas (la tienda)' });
+  await page.getByLabel('Pantalla de su app').selectOption({ label: 'Comprar packs y cuotas (la tienda)' });
   await expect.poll(() => c.patches.at(-1)).toEqual({ link_tipo: 'interno', link_valor: '/comprar' });
 
   await page.getByRole('radio', { name: 'Una web' }).click();

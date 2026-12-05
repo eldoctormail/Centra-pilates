@@ -58,7 +58,7 @@ function BloquePremio({ premio }: { premio: PremioResena }) {
         <Button variant="secondary" size="sm" onClick={() => void copiar()}>{copiado ? 'Copiado' : 'Copiar'}</Button>
       </div>
       <p className="t-meta">
-        Usalo al comprar un bono o un plan en esta app, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
+        Usalo al comprar un pack o un plan en esta app, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
       </p>
     </div>
   );

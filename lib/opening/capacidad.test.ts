@@ -32,26 +32,26 @@ test('mensual sin tope y sin historial usa el supuesto configurable', () => {
   assert.deepEqual(r, { plazas: 18, origen: 'ESTIMADA_POR_PLAN', motivo: 'SIN_TOPE' });
 });
 
-test('bono: lo que le queda repartido hasta su caducidad real (fechaFin), no en toda su validez', () => {
+test('pack: lo que le queda repartido hasta su caducidad real (fechaFin), no en toda su validez', () => {
   // 6 sesiones, caduca en 12 semanas → 0,5/semana → 3 en la ventana.
   const r = demanda(sus({ sesionesRestantes: 6, fechaFin: enDias(84) }), plan({ tipo: 'BONO', sesiones: 10, validezDias: 90 }));
   assert.ok(Math.abs(r.plazas - 3) < 0.05, `plazas=${r.plazas}`);
   assert.equal(r.motivo, 'BONO');
 });
 
-test('bono que caduca dentro de la ventana: aporta lo que le queda y ni una más', () => {
+test('pack que caduca dentro de la ventana: aporta lo que le queda y ni una más', () => {
   // 2 sesiones y 1 semana: antes contaba 2/semana × 6 semanas = 12.
   const r = demanda(sus({ sesionesRestantes: 2, fechaFin: enDias(7) }), plan({ tipo: 'BONO', sesiones: 10, validezDias: 90 }));
   assert.equal(r.plazas, 2);
 });
 
-test('bono con historial: la frecuencia observada tampoco pasa de lo que le queda', () => {
+test('pack con historial: la frecuencia observada tampoco pasa de lo que le queda', () => {
   const r = demanda(sus({ sesionesRestantes: 3, fechaFin: enDias(84) }), plan({ tipo: 'BONO', sesiones: 10 }), asistidas(24, 2));
   assert.equal(r.origen, 'OBSERVADA');
   assert.equal(r.plazas, 3);
 });
 
-test('bono sin caducidad usa el supuesto de semanas', () => {
+test('pack sin caducidad usa el supuesto de semanas', () => {
   const r = demanda(sus({ sesionesRestantes: 8 }), plan({ tipo: 'BONO', sesiones: 8, validezDias: null }));
   assert.equal(r.plazas, 6); // 8 / 8 semanas × 6 semanas
 });

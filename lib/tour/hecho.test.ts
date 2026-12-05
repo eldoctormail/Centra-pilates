@@ -27,7 +27,7 @@ test('el caso de Alya: cuatro tarifas activas con precio y un cliente sin plan',
   assert.equal(d.planAsignado, false, 'tiene tarifas pero ninguna asignada: ahí se atascó');
 });
 
-test('asignar un plan (cuota o bono) lo da por hecho', () => {
+test('asignar un plan (cuota o pack) lo da por hecho', () => {
   assert.equal(datosHecho({ ...vacio, suscripciones: [{}] }).planAsignado, true);
 });
 

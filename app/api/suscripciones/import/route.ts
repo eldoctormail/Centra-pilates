@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
     // lugar de inventarse el saldo.
     const saldoBruto = f.sesiones;
     if (saldoBruto != null && !Number.isFinite(saldoBruto)) {
-      errores.push({ fila: numFila, email: emailRaw, motivo: 'El saldo del bono no es un número' });
+      errores.push({ fila: numFila, email: emailRaw, motivo: 'El saldo del pack no es un número' });
       return;
     }
     const sesionesCsv = typeof saldoBruto === 'number' ? Math.max(0, Math.trunc(saldoBruto)) : null;

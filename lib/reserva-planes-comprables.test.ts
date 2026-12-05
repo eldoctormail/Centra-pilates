@@ -14,18 +14,18 @@ const plan = (o: Partial<PlanTarifa> & Pick<PlanTarifa, 'id' | 'nombre' | 'tipo'
 // el enlace público: la visitante daba nombre, teléfono y firmaba el contrato
 // para toparse con «necesitas un plan o bono activo» y ninguna forma de
 // comprarlo.
-test('un estudio que solo vende bonos ya puede vender por el enlace público', () => {
+test('un estudio que solo vende packs ya puede vender por el enlace público', () => {
   const planes = [
-    plan({ id: 'b', nombre: 'Bono 10 sesiones', tipo: 'BONO', precio: 120, sesiones: 10 }),
+    plan({ id: 'b', nombre: 'Pack 10 sesiones', tipo: 'BONO', precio: 120, sesiones: 10 }),
     plan({ id: 'm', nombre: 'Cuota mensual', tipo: 'MENSUAL', precio: 75 }),
   ];
   const r = planesComprablesParaReservar('tc-1', planes);
   assert.deepEqual(r.map(p => p.id), ['b']);
 });
 
-test('la clase suelta va siempre delante del bono, aunque sea más cara de listar', () => {
+test('la clase suelta va siempre delante del pack, aunque sea más cara de listar', () => {
   const planes = [
-    plan({ id: 'b', nombre: 'Bono 10', tipo: 'BONO', precio: 120, sesiones: 10 }),
+    plan({ id: 'b', nombre: 'Pack 10', tipo: 'BONO', precio: 120, sesiones: 10 }),
     plan({ id: 's', nombre: 'Clase suelta', tipo: 'PUNTUAL', precio: 18 }),
   ];
   assert.deepEqual(planesComprablesParaReservar(null, planes).map(p => p.id), ['s', 'b']);
@@ -33,8 +33,8 @@ test('la clase suelta va siempre delante del bono, aunque sea más cara de lista
 
 test('dentro de un tipo, de más barato a más caro', () => {
   const planes = [
-    plan({ id: 'b20', nombre: 'Bono 20', tipo: 'BONO', precio: 220, sesiones: 20 }),
-    plan({ id: 'b10', nombre: 'Bono 10', tipo: 'BONO', precio: 120, sesiones: 10 }),
+    plan({ id: 'b20', nombre: 'Pack 20', tipo: 'BONO', precio: 220, sesiones: 20 }),
+    plan({ id: 'b10', nombre: 'Pack 10', tipo: 'BONO', precio: 120, sesiones: 10 }),
   ];
   assert.deepEqual(planesComprablesParaReservar(null, planes).map(p => p.id), ['b10', 'b20']);
 });
@@ -44,8 +44,8 @@ test('una MENSUAL nunca se ofrece en el pago sin cuenta', () => {
   assert.deepEqual(planesComprablesParaReservar(null, planes), []);
 });
 
-test('no se ofrece un bono que no cubre el tipo de esta clase', () => {
-  const planes = [plan({ id: 'b', nombre: 'Bono Reformer', tipo: 'BONO', precio: 120, sesiones: 10, tiposClaseIds: ['tc-reformer'] })];
+test('no se ofrece un pack que no cubre el tipo de esta clase', () => {
+  const planes = [plan({ id: 'b', nombre: 'Pack Reformer', tipo: 'BONO', precio: 120, sesiones: 10, tiposClaseIds: ['tc-reformer'] })];
   assert.deepEqual(planesComprablesParaReservar('tc-yoga', planes), []);
   assert.deepEqual(planesComprablesParaReservar('tc-reformer', planes).map(p => p.id), ['b']);
 });

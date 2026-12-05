@@ -24,6 +24,6 @@ test('demasiado corto, demasiado largo o con símbolos raros: nada', () => {
 });
 
 test('una búsqueda corriente con cifras sueltas se conserva', () => {
-  assert.equal(anonimizarTermino('bono 10 clases'), 'bono 10 clases');
+  assert.equal(anonimizarTermino('pack 10 clases'), 'pack 10 clases');
   assert.equal(anonimizarTermino('iva 21'), 'iva 21');
 });

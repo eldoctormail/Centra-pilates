@@ -188,7 +188,7 @@ function Mapa({ mapa, textoPeriodo, importado, nombres }: {
     .sort((a, b) => b.nClases - a.nClases || ((a.dow + 6) % 7) - ((b.dow + 6) % 7) || a.inicio.localeCompare(b.inicio))[0];
 
   const fuera: LineaCalculo[] = [
-    { signo: '−', etiqueta: 'Caja (TPV)', detalle: 'Un ticket puede llevar un bono dentro y no se sabe qué parte.', valor: euros(cuadre.caja) },
+    { signo: '−', etiqueta: 'Caja (TPV)', detalle: 'Un ticket puede llevar un pack dentro y no se sabe qué parte.', valor: euros(cuadre.caja) },
     { signo: '−', etiqueta: 'Sesiones privadas', valor: euros(cuadre.sesionesPrivadas) },
     { signo: '−', etiqueta: 'Otros', detalle: 'Matrículas, penalizaciones y cobros sin plan.', valor: euros(cuadre.otros) },
     { signo: '−', etiqueta: 'Cobros sin cliente', valor: euros(cuadre.sinClienta) },
@@ -363,7 +363,7 @@ function Leyenda({ ejemplo, hayColor }: { ejemplo: CeldaEuroPlaza | null; hayCol
       )}
       <p className="text-pretty">
         «—»: menos de {MIN_CLASES_CELDA} clases, muy pocas para fiarse. En gris: no hubo clases. No resta lo que te cuesta
-        dar cada clase. Se lee mejor con un trimestre que con un mes: un bono pagado antes del periodo cuenta {conMoneda('0')} en sus clases.
+        dar cada clase. Se lee mejor con un trimestre que con un mes: un pack pagado antes del periodo cuenta {conMoneda('0')} en sus clases.
       </p>
     </div>
   );

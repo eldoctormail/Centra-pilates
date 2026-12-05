@@ -385,7 +385,7 @@ const SE_ACTUALIZA_SOLO: Record<string, ReactNode> = {
   citas: <>Los servicios que se pueden pedir salen de <EnlaceA href="/configuracion?tab=clases">Mis clases y turnos</EnlaceA>.</>,
   estudio: <>La descripción, la dirección y el horario salen de <EnlaceA href="/configuracion?tab=estudio">Tu estudio</EnlaceA>.</>,
   equipo: <>Salen las instructoras que dan clase, con su foto. Se editan en <EnlaceA href="/equipo">Equipo</EnlaceA>.</>,
-  bonos: <>Sale cada bono activo con su precio. Se editan en <EnlaceA href="/productos">Paquetes</EnlaceA>.</>,
+  bonos: <>Sale cada pack activo con su precio. Se editan en <EnlaceA href="/productos">Paquetes</EnlaceA>.</>,
   contacto: <>Nombre, email y mensaje. Cada consulta te llega a <EnlaceA href="/clientas">Clientes</EnlaceA>.</>,
 };
 
@@ -450,7 +450,7 @@ export function QueEnsena({ w, c, metodo, cambiar, datos, porId, tituloHorario =
             etiqueta="Con qué abre su cuenta"
             valor={c.cuentaInicio}
             onChange={v => cambiar({ cuentaInicio: v })}
-            opciones={[{ valor: 'reservas', nombre: 'Sus reservas' }, { valor: 'bonos', nombre: 'Sus bonos y su perfil' }] as const}
+            opciones={[{ valor: 'reservas', nombre: 'Sus reservas' }, { valor: 'bonos', nombre: 'Sus packs y su perfil' }] as const}
           />
         </Ajuste>
       </Tarjeta>
@@ -521,7 +521,7 @@ function ContenidoHorario({ c, metodo, cambiar, datos, conSolo }: {
         // A la vista, la primera: lo que se ve DEBAJO del horario es lo primero que nota quien lo pega.
         <AjusteInterruptor
           etiqueta={NOMBRE_SOLO_HORARIO}
-          descripcion="Solo se ven tus clases y reservar. Sin tus bonos ni tus cuotas debajo."
+          descripcion="Solo se ven tus clases y reservar. Sin tus packs ni tus cuotas debajo."
           on={c.soloHorario}
           onChange={v => cambiar({ soloHorario: v })}
         />
@@ -613,7 +613,7 @@ function QueSeVende({ c, cambiar, planesPorTipo }: {
   planesPorTipo: Readonly<Record<TipoPlan, number>>;
 }) {
   const [algunos, setAlgunos] = useState(c.tiposPlan.length > 0);
-  const opciones = ([['MENSUAL', 'Cuotas'], ['BONO', 'Bonos'], ['PUNTUAL', 'Clase suelta']] as const)
+  const opciones = ([['MENSUAL', 'Cuotas'], ['BONO', 'Packs'], ['PUNTUAL', 'Clase suelta']] as const)
     .filter(([t]) => planesPorTipo[t] > 0)
     .map(([id, nombre]) => ({ id, nombre: `${nombre} · ${planesPorTipo[id]}` }));
   return (

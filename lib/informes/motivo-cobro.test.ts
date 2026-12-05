@@ -11,7 +11,7 @@ const tipoDe = tipoDePlanPorSuscripcion(
   [{ id: 'pl-m', tipo: 'MENSUAL' }, { id: 'pl-b', tipo: 'BONO' }, { id: 'pl-p', tipo: 'PUNTUAL' }],
 );
 
-test('por el plan de su suscripción: cuota, bono o clase suelta', () => {
+test('por el plan de su suscripción: cuota, pack o clase suelta', () => {
   assert.equal(motivoDelCobro({ id: 'rec-1', suscripcionId: 'sus-m' }, tipoDe), 'CUOTA');
   assert.equal(motivoDelCobro({ id: 'rec-renov-sus-b-2026-10', suscripcionId: 'sus-b' }, tipoDe), 'BONO');
   assert.equal(motivoDelCobro({ id: 'rec-web-abc', suscripcionId: 'sus-p' }, tipoDe), 'CLASE_SUELTA');
@@ -34,7 +34,7 @@ test('sin plan que se sepa, a «Otros»; y nunca por el concepto', () => {
   assert.equal(motivoDelCobro({ id: 'rec-x', suscripcionId: 'sus-huerfana' }, tipoDe), 'OTROS');
   assert.equal(motivoDelCobro({ id: 'rec-x', suscripcionId: 'sus-no-existe' }, tipoDe), 'OTROS');
   // El concepto no es un campo de la regla: «Bono 10» escrito a mano sin plan sigue siendo «Otros».
-  assert.equal(motivoDelCobro({ id: 'rec-x', suscripcionId: null, concepto: 'Bono 10 clases' } as { id: string; suscripcionId: null }, tipoDe), 'OTROS');
+  assert.equal(motivoDelCobro({ id: 'rec-x', suscripcionId: null, concepto: 'Pack 10 clases' } as { id: string; suscripcionId: null }, tipoDe), 'OTROS');
 });
 
 test('seis motivos, cada uno con su rótulo', () => {

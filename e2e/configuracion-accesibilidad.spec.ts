@@ -139,7 +139,7 @@ test.describe('En pantalla ancha', () => {
     // Dentro del cajón de «Reservar» (15-sep, v2), que se abre desde su fila.
     await ir(page, 'configuracion?tab=reservas#reservar');
 
-    const exigir = page.getByRole('switch', { name: /Exigir plan o bono activo/ });
+    const exigir = page.getByRole('switch', { name: /Exigir plan o pack activo/ });
     await expect(exigir).toHaveAttribute('aria-checked', 'true', { timeout: 30_000 });
     await exigir.focus();
     await page.keyboard.press('Space');

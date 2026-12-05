@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 // carga en `node --test`): se comprueba sobre el texto. La comparten el aviso
 // del cron y la herramienta del asistente.
 const src = readFileSync(new URL('./bonos-inactivas-cron.ts', import.meta.url), 'utf8');
-const cuerpo = src.slice(src.indexOf('export async function leerBonosPorCaducar('), src.indexOf('async function bonos('));
+const cuerpo = src.slice(src.indexOf('export async function leerBonosPorCaducar('), src.indexOf('async function packs('));
 
 test('leerBonosPorCaducar va acotada al estudio, paginada y lanza si falla', () => {
   assert.ok(cuerpo.length > 0);
@@ -17,6 +17,6 @@ test('leerBonosPorCaducar va acotada al estudio, paginada y lanza si falla', () 
   assert.match(cuerpo, /\.gte\('fecha_fin', tramo\.desde\)\.lte\('fecha_fin', tramo\.hasta\)/);
 });
 
-test('el cron sigue avisando de los bonos de los próximos 7 días con la función compartida', () => {
+test('el cron sigue avisando de los packs de los próximos 7 días con la función compartida', () => {
   assert.match(src, /leerBonosPorCaducar\(admin, studioId, \{ desde: hoy, hasta: en7 \}\)/);
 });

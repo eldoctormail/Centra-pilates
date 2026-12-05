@@ -21,7 +21,7 @@ const ESPERADO: Record<string, 'socias' | 'membresias'> = {
   // El Excel casero trae la clienta y su bono en la MISMA fila (columna "Bono"),
   // así que además del archivo de clientas sale un análisis derivado con las
   // membresías. Ver el test de abajo.
-  'mis_clientas.csv · bonos y membresías': 'membresias',
+  'mis_clientas.csv · packs y membresías': 'membresias',
 };
 
 for (const plataforma of EJEMPLOS) {
@@ -61,12 +61,12 @@ test('Timp: fecha DD/MM/AAAA europea se normaliza a ISO', () => {
 // Un solo archivo con clienta + bono en la misma fila (lo que exporta media
 // España) debe dar las DOS entidades. Antes ganaba "socias" y los bonos se
 // perdían sin decir nada.
-test('Excel casero: del mismo archivo salen los clientes Y sus bonos', () => {
+test('Excel casero: del mismo archivo salen los clientes Y sus packs', () => {
   const plan = analizarDeterminista(EJEMPLOS.find(e => e.id === 'excel')!.archivos);
   const socias = plan.archivos.find(a => a.entidad === 'socias');
   const bonos = plan.archivos.find(a => a.entidad === 'membresias');
   assert.ok(socias, 'los clientes deben seguir detectándose');
-  assert.ok(bonos, 'los bonos de la columna "Bono" no pueden perderse');
+  assert.ok(bonos, 'los packs de la columna "Bono" no pueden perderse');
   assert.equal(bonos.origenNombre, 'mis_clientas.csv');
   assert.deepEqual(plan.orden, ['socias', 'membresias']);
 });

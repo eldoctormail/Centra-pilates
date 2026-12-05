@@ -57,13 +57,13 @@ type Tab = 'planes' | 'pos' | 'regalo';
 type TipoPlanTab = 'MENSUAL' | 'BONO' | 'PUNTUAL';
 const TIPO_TABS: { v: TipoPlanTab; label: string; singular: string; icon: React.ElementType }[] = [
   { v: 'MENSUAL', label: 'Cuotas', singular: 'cuota', icon: Repeat },
-  { v: 'BONO', label: 'Bonos', singular: 'bono', icon: Zap },
+  { v: 'BONO', label: 'Packs', singular: 'bono', icon: Zap },
   { v: 'PUNTUAL', label: 'Clases sueltas', singular: 'clase suelta', icon: Tag },
 ];
 
 const ETIQUETA_TIPO_TAB = Object.fromEntries(TIPO_TABS.map(t => [t.v, t.label])) as Record<TipoPlanTab, string>;
 
-const TIPO_LABEL: Record<string, string> = { MENSUAL: 'Mensual', BONO: 'Bono sesiones', PUNTUAL: 'Puntual' };
+const TIPO_LABEL: Record<string, string> = { MENSUAL: 'Mensual', BONO: 'Pack sesiones', PUNTUAL: 'Puntual' };
 const TIPO_COLOR: Record<string, { bg: string; text: string }> = {
   MENSUAL: { bg: 'color-mix(in srgb, var(--brand) 10%, var(--card))', text: 'var(--brand-secondary)' },
   BONO: { bg: 'color-mix(in srgb, var(--warning) 12%, var(--card))', text: 'var(--warning)' },
@@ -425,7 +425,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                   {p => (
                     <input {...p} value={form.nombre} onChange={e => set('nombre', e.target.value)}
                       onBlur={() => tocar('nombre')} className={cajaCls(visible('nombre'))}
-                      placeholder={ejemplo?.placeholders.nombre ?? (esBono ? 'Ej. Bono 4 clases' : 'Ej. Mensual ilimitado')} />
+                      placeholder={ejemplo?.placeholders.nombre ?? (esBono ? 'Ej. Pack 4 clases' : 'Ej. Mensual ilimitado')} />
                   )}
                 </Campo>
                 {repetida && (
@@ -450,7 +450,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                     <p className="mt-1 text-xs text-muted-foreground text-pretty">
                       {tipoSugerido === 'PUNTUAL'
                         ? 'Una cuota se cobra sola al cliente cada periodo hasta que se da de baja. Si querés un único pago, cambiala.'
-                        : 'Un bono es un puñado de sesiones que se gastan al reservar y caduca. Si es lo que querés, cambiala; si no, ignora este aviso.'}
+                        : 'Un pack es un puñado de sesiones que se gastan al reservar y caduca. Si es lo que querés, cambiala; si no, ignora este aviso.'}
                     </p>
                     <button type="button" onClick={() => cambiarTipo(tipoSugerido)}
                       className="mt-2 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold hover:bg-muted">
@@ -1336,7 +1336,7 @@ export default function Productos() {
       <Suspense fallback={null}><VistaDeLaUrl nombre="tab" onValor={v => { const t = v ?? 'planes'; if (TABS.some(([x]) => x === t)) setTab(t as Tab); }} /></Suspense>
       <PageHeader
         title="Paquetes"
-        description={posCongelado ? 'Cuotas, bonos y clases sueltas' : 'Cuotas, bonos, clases sueltas y productos de la caja'}
+        description={posCongelado ? 'Cuotas, packs y clases sueltas' : 'Cuotas, packs, clases sueltas y productos de la caja'}
         actions={mueveDinero && tab !== 'regalo' && (<span className="flex flex-wrap items-center gap-2">
           {tab === 'planes' && planesSubibles.length > 0 && (
             <button
@@ -1664,7 +1664,7 @@ export default function Productos() {
           tono="magenta"
           Icono={ShoppingBag}
           titulo="Vendé algo más que clases"
-          texto="Lo que agregues acá se cobra en la Caja, junto con los bonos y las clases sueltas, y queda anotado con lo demás."
+          texto="Lo que agregues acá se cobra en la Caja, junto con los packs y las clases sueltas, y queda anotado con lo demás."
           ejemplos={[
             { accion: 'Agua o una bebida', cuando: 'para quien sale de clase' },
             { accion: 'Calcetines antideslizantes', cuando: 'que te piden en la sala' },

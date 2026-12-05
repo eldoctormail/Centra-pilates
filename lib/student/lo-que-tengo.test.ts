@@ -7,7 +7,7 @@ import type { Bono, PlazaFijaVista } from './tipos.ts';
 // Sin `@/`: con el alias este test dejaría de ejecutarse sin avisar.
 
 const bono = (extra: Partial<Bono> = {}): Bono => ({
-  id: 'b1', nombre: 'Bono 10 clases', creditosTotales: 10, creditosUsados: 3, compradoEn: '2026-10-01', expiraEn: '2026-10-31',
+  id: 'b1', nombre: 'Pack 10 clases', creditosTotales: 10, creditosUsados: 3, compradoEn: '2026-10-01', expiraEn: '2026-10-31',
   estado: 'activo', precio: 120, tipoPlan: 'BONO', sesionesDelPlan: 10, ...extra,
 });
 const cuota = (extra: Partial<Bono> = {}): Bono => bono({
@@ -18,7 +18,7 @@ const plaza = (extra: Partial<PlazaFijaVista> = {}): PlazaFijaVista => ({
   proximaFecha: '2026-10-13', vigenciaHasta: null, sinClase: false, pausa: null, proximas: [], deClaseFija: false, instructora: null, ...extra,
 });
 
-test('solo bono: el bono que se gasta primero, con su saldo de `saldoBono`', () => {
+test('solo pack: el pack que se gasta primero, con su saldo de `saldoBono`', () => {
   const t = loQueTengo({ bonos: [bono()] });
   assert.equal(t.cuota, null);
   assert.equal(t.bono?.id, 'b1');
@@ -26,19 +26,19 @@ test('solo bono: el bono que se gasta primero, con su saldo de `saldoBono`', () 
   assert.equal(t.sesionesEnBonos, 7);
 });
 
-test('un bono renovado no dice «de 10»: «de M» solo cuando es verdad', () => {
+test('un pack renovado no dice «de 10»: «de M» solo cuando es verdad', () => {
   const t = loQueTengo({ bonos: [bono({ creditosTotales: 13, creditosUsados: 2, renovado: true })] });
   assert.deepEqual(t.saldo, { quedan: 11, de: null });
 });
 
-test('cuota y bono: la cuota manda y el bono es lo que «también tenés»', () => {
+test('cuota y pack: la cuota manda y el pack es lo que «también tenés»', () => {
   const t = loQueTengo({ bonos: [bono(), cuota()] });
   assert.equal(t.cuota?.id, 'q1');
   assert.equal(t.bono?.id, 'b1');
   assert.deepEqual(t.otros, []);
 });
 
-test('el bono principal es el mismo que el servidor gastaría primero (acotado antes que el general, luego caducidad)', () => {
+test('el pack principal es el mismo que el servidor gastaría primero (acotado antes que el general, luego caducidad)', () => {
   const general = bono({ id: 'general', expiraEn: '2026-10-20' });
   const acotado = bono({ id: 'acotado', expiraEn: '2026-12-31', tiposClaseIds: ['tc-r'] });
   const t = loQueTengo({ bonos: [general, acotado] });
@@ -48,7 +48,7 @@ test('el bono principal es el mismo que el servidor gastaría primero (acotado a
   assert.deepEqual(t.otros.map((b) => b.id), ['general']);
 });
 
-test('un bono sin sesiones no es «tu bono», y lo que no está activo va a «anteriores», lo más reciente primero', () => {
+test('un pack sin sesiones no es «tu pack», y lo que no está activo va a «anteriores», lo más reciente primero', () => {
   const t = loQueTengo({ bonos: [
     bono({ id: 'viejo', estado: 'expirado', compradoEn: '2026-01-01' }),
     bono({ id: 'agotado', estado: 'agotado', creditosUsados: 10, compradoEn: '2026-06-01' }),
@@ -64,7 +64,7 @@ test('la cuota en pausa sin nada activo se dice (no se le ofrece renovar)', () =
   assert.equal(t.cuotaEnPausa, true);
 });
 
-test('un bono sin límite que NO es cuota va a «otros»: no es tu cuota ni tu bono de sesiones', () => {
+test('un pack sin límite que NO es cuota va a «otros»: no es tu cuota ni tu pack de sesiones', () => {
   const anual = bono({ id: 'anual', creditosTotales: Infinity, creditosUsados: 0, tipoPlan: 'BONO' });
   const t = loQueTengo({ bonos: [anual] });
   assert.equal(t.cuota, null);

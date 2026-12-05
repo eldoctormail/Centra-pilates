@@ -18,7 +18,7 @@ import type { CodigoDescuento } from '../types.ts';
 // ─────────────────────────────────────────────────────────────────────────────
 const CARRITO_ANCLA: LineaTicket[] = [
   { clave: 'a', tipo: 'PRODUCTO', referenciaId: 't-a', nombre: 'Calcetines', precio: 25, cantidad: 2, ivaPct: 21 },
-  { clave: 'p', tipo: 'PLAN', referenciaId: 't-plan', nombre: 'Bono Reformer 10', precio: 80, cantidad: 1, ivaPct: 21 },
+  { clave: 'p', tipo: 'PLAN', referenciaId: 't-plan', nombre: 'Pack Reformer 10', precio: 80, cantidad: 1, ivaPct: 21 },
   { clave: 'c', tipo: 'PRODUCTO', referenciaId: 't-c', nombre: 'Servicio', precio: 9.99, cantidad: 1, ivaPct: 10 },
 ];
 
@@ -100,7 +100,7 @@ test('el descuento manual y el del código se suman, y el conjunto se topa', () 
 // ─── La matrícula: la añade la RPC y no se descuenta ─────────────────────────
 
 const MATRICULA: LineaTicket = {
-  clave: 'matricula', tipo: 'LIBRE', referenciaId: null, nombre: 'Matrícula — Bono Reformer 10',
+  clave: 'matricula', tipo: 'LIBRE', referenciaId: null, nombre: 'Matrícula — Pack Reformer 10',
   precio: 15, cantidad: 1, ivaPct: 21, descontable: false,
 };
 

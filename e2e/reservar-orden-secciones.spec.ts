@@ -33,7 +33,7 @@ const S = 'studio-test';
 // Dos contratables y uno a 0 €, que NO debe ofrecerse en público (F0 · POR-1:
 // cualquiera obtendría clases gratis).
 const PLANES = [
-  { id: 'p1', nombre: 'Bono 5 clases', tipo: 'BONO', precio: 75, sesiones: 5, activo: true, descripcion: null },
+  { id: 'p1', nombre: 'Pack 5 clases', tipo: 'BONO', precio: 75, sesiones: 5, activo: true, descripcion: null },
   { id: 'p2', nombre: 'Mensual ilimitado', tipo: 'MENSUAL', precio: 89, sesiones: null, activo: true, descripcion: null },
   { id: 'p0', nombre: 'Plan interno gratis', tipo: 'BONO', precio: 0, sesiones: 3, activo: true, descripcion: null },
 ];
@@ -190,10 +190,10 @@ test('se puede ocultar aunque esté escrito', async ({ page }) => {
 // instructoras. Lo que más cuesta vender era lo que peor se veía: escondido
 // tras un clic, en la pestaña que menos se abre.
 
-test('los bonos se ven en la página, sin abrir ninguna pestaña', async ({ page }) => {
+test('los packs se ven en la página, sin abrir ninguna pestaña', async ({ page }) => {
   await montar(page);
-  await expect(page.getByRole('heading', { name: 'Bonos y membresías' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('Bono 5 clases')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Packs y membresías' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Pack 5 clases')).toBeVisible();
   await expect(page.getByText('Mensual ilimitado')).toBeVisible();
 });
 
@@ -201,13 +201,13 @@ test('⚠️ un plan a 0 € sigue sin ofrecerse en público', async ({ page }) 
   // La regla no se movió con el bloque: sacarla de sitio es justo cuando se
   // pierden estas cosas, y aquí regalaría clases a cualquiera.
   await montar(page);
-  await expect(page.getByRole('heading', { name: 'Bonos y membresías' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Packs y membresías' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('Plan interno gratis')).toHaveCount(0);
 });
 
 test('la pestaña «El estudio» ya no los lleva: no se duplican', async ({ page }) => {
   await montar(page);
-  await expect(page.getByRole('heading', { name: 'Bonos y membresías' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Packs y membresías' })).toBeVisible({ timeout: 30_000 });
   // Diseño "Centra Portal Reservas": sin barra de pestañas en Clases — "El
   // estudio" vive detrás del menú de la cabecera.
   await page.getByRole('button', { name: 'Más secciones' }).click();
@@ -223,13 +223,13 @@ test('sin ningún plan contratable, la sección no existe', async ({ page }) => 
   // tenerla — mismo criterio que «Sobre nosotros».
   await montar(page, null, { planesTarifa: [] });
   await expect(page.locator('#horario')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('heading', { name: 'Bonos y membresías' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Packs y membresías' })).toHaveCount(0);
 });
 
 test('se pueden ocultar desde el editor', async ({ page }) => {
   await montar(page, { orden: [], ocultos: ['bonos'] });
   await expect(page.locator('#horario')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('heading', { name: 'Bonos y membresías' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Packs y membresías' })).toHaveCount(0);
 });
 
 // ── Los siete textos de VOZ ─────────────────────────────────────────────────

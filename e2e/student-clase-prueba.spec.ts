@@ -16,7 +16,7 @@ import { STRIPE_STUB } from './stripe-stub';
 const base = `/portal/${SLUG}`;
 const json = (b: unknown, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(b) });
 const SUELTA = { id: 'plan-suelta', studioId: STUDIO_ID, nombre: 'Clase suelta', tipo: 'PUNTUAL', sesiones: 1, precio: 15, activo: true };
-const BONO = { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true };
+const BONO = { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true };
 const PRUEBA = { id: 'plan-prueba', studioId: STUDIO_ID, nombre: 'Clase de prueba', tipo: 'PUNTUAL', sesiones: 1, precio: 0, activo: true, esPrueba: true };
 const OP_SUELTA = { tipo: 'suelta', planId: 'plan-suelta', nombre: 'Clase suelta', importe: 15, sesiones: 1, precioPorClase: 15, validezDias: null, quedanTrasEsta: 0 };
 const op = (precio: number) => ({

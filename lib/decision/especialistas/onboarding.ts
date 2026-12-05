@@ -95,7 +95,7 @@ function reglaO2(socio: SnapshotEstudio['socios'][number], idx: IndicesSenal, no
     ? `${socio.nombre} quiere reservar pero aún no tiene plan asignado`
     : `${socio.nombre} no consigue reservar desde que se dio de alta`;
   const motivoMotor = soloFaltaPlan
-    ? `${socio.nombre} lleva solo ${dias} días desde el alta y ya ha intentado reservar ${nIntentos} veces, pero todavía no tiene un plan o bono asignado. No es un fallo del sistema — asignale un plan para que pueda entrar a clase.`
+    ? `${socio.nombre} lleva solo ${dias} días desde el alta y ya ha intentado reservar ${nIntentos} veces, pero todavía no tiene un plan o pack asignado. No es un fallo del sistema — asignale un plan para que pueda entrar a clase.`
     : `${socio.nombre} lleva solo ${dias} días desde el alta y ya ha intentado reservar ${nIntentos} veces sin conseguirlo. Es la peor señal en esta fase — quería empezar y no la dejaron.`;
 
   return {

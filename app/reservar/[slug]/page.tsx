@@ -1816,7 +1816,7 @@ export default function ReservarPage() {
           ? tieneEntitlementActivo(socioId, suscripciones, planesTarifa, hoyEnEstudio(now))
           : false;
         return tieneAlguno
-          ? 'Tu bono no incluye este tipo de clase. Podés reservarla pagando la clase suelta.'
+          ? 'Tu pack no incluye este tipo de clase. Podés reservarla pagando la clase suelta.'
           // ⚠️ Este mensaje ya ha mandado dos veces a un sitio que no existía:
           // primero a «la pestaña El estudio», después a «más abajo, en Bonos
           // y membresías» — una sección que solo se pinta si el estudio la
@@ -2684,9 +2684,9 @@ export default function ReservarPage() {
       const socioIdActual = socia?.socioId ?? null;
       if (socioIdActual && tieneEntitlementActivo(socioIdActual, suscripciones, planesTarifa, hoyEnEstudio(now), tipoClaseId ?? undefined)) return null;
       return {
-        texto: 'Para reservar necesitás un bono o plan activo.',
+        texto: 'Para reservar necesitás un pack o plan activo.',
         href: `/portal/${slug}/comprar`,
-        cta: 'Ver bonos y precios',
+        cta: 'Ver packs y precios',
       };
     };
   })();
@@ -2886,7 +2886,7 @@ export default function ReservarPage() {
   // son los de siempre, no una copia.
   const contenidoPlanes = (
     <div style={{ maxWidth: 1280, marginInline: 'auto' }}>
-      <h2 style={{ fontFamily: serif, fontWeight: pesoTitular('normal'), fontSize: cq(22, 2.6, 34), lineHeight: 1.15, textAlign: 'center', marginBottom: 6 }}>Bonos y membresías</h2>
+      <h2 style={{ fontFamily: serif, fontWeight: pesoTitular('normal'), fontSize: cq(22, 2.6, 34), lineHeight: 1.15, textAlign: 'center', marginBottom: 6 }}>Packs y membresías</h2>
       {/* ⚠️ Sin las clases `text-destructive`/`bg-destructive` del PANEL.
           Esas no participan del modo del widget: medido, el aviso salía
           EXACTAMENTE igual en claro y en oscuro —rojo teja #A8442A sobre
@@ -4519,7 +4519,7 @@ export default function ReservarPage() {
                         confirmación con el acceso a tu cuenta.</>
                       )}
                       {confirmacionPago === 'lista_espera' && (
-                        <>El pago está recibido y tu bono queda en tu cuenta, pero la clase
+                        <>El pago está recibido y tu pack queda en tu cuenta, pero la clase
                         se ha llenado justo antes de confirmar tu lugar: estás en la lista
                         de espera y te avisaremos a{' '}
                         <span className="font-semibold">{loginForm.email}</span> si se libera un sitio.</>
@@ -4596,7 +4596,7 @@ export default function ReservarPage() {
                     código la deja dentro sin contraseña. */}
                 <div className="w-full pt-3 mt-1 border-t border-[var(--portal-line)]">
                   <p className="text-[var(--portal-muted)] text-xs leading-relaxed text-center">
-                    Tus clases y tus bonos están en tu portal.{' '}
+                    Tus clases y tus packs están en tu portal.{' '}
                     {/* ⚠️ En el widget, ABRIR EN OTRA PESTAÑA no es un detalle:
                         es lo que impide que el widget deje de ser un widget.
                         Sin `target`, este enlace navegaba el propio iframe a
@@ -5093,7 +5093,7 @@ export default function ReservarPage() {
                               }}
                               className="font-semibold underline underline-offset-2"
                             >
-                              Ver bonos y membresías
+                              Ver packs y membresías
                             </button>
                           </>
                         );
@@ -5109,7 +5109,7 @@ export default function ReservarPage() {
                             {...(embedMode ? { target: '_blank', rel: 'noopener' } : {})}
                             className="font-semibold underline underline-offset-2"
                           >
-                            Comprar un bono
+                            Comprar un pack
                           </a>
                         </>
                       );

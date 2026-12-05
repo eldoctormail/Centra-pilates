@@ -34,7 +34,7 @@ const ETIQUETA_POR_TIPO: Record<string, { etiqueta: string; dinero?: boolean }> 
   CONVERTIR_PRUEBA: { etiqueta: 'Probá sin comprar' },
   CONTACTAR_LEAD: { etiqueta: 'Sin contestar' },
   IMPULSAR_ONBOARDING: { etiqueta: 'Arranque flojo' },
-  PROPONER_RENOVACION_BONO: { etiqueta: 'Bono por acabar' },
+  PROPONER_RENOVACION_BONO: { etiqueta: 'Pack por acabar' },
   PROPONER_SUSCRIPCION_MENSUAL: { etiqueta: 'Le conviene la cuota' },
   RECUPERAR_PAGOS: { etiqueta: 'Recibo sin cobrar', dinero: true },
   COBRAR_PENDIENTE: { etiqueta: 'Recibo sin cobrar', dinero: true },

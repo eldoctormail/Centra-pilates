@@ -16,10 +16,10 @@ test('clase suelta: se avisa a la socia Y al estudio', () => {
   assert.deepEqual(r, { avisarSocia: true, avisarEstudio: true, sesionesRestantes: 1 });
 });
 
-test('bono de varias sesiones: solo aviso informativo a la socia', () => {
+test('pack de varias sesiones: solo aviso informativo a la socia', () => {
   const r = decidirCierreDeEspera(compra({ sesionesRestantes: 9 }));
   assert.equal(r.avisarSocia, true);
-  assert.equal(r.avisarEstudio, false, 'un bono con saldo no es trabajo para el mostrador');
+  assert.equal(r.avisarEstudio, false, 'un pack con saldo no es trabajo para el mostrador');
   assert.equal(r.sesionesRestantes, 9);
 });
 
@@ -38,7 +38,7 @@ test('sin crédito real: ni socia ni estudio', () => {
   assert.equal(decidirCierreDeEspera(compra({ estadoSuscripcion: null })).avisarSocia, false);
 });
 
-test('la reserva lleva dentro el bono que se pagó por ella', () => {
+test('la reserva lleva dentro el pack que se pagó por ella', () => {
   // La cadena real: un PaymentIntent produce los cuatro ids de la compra, y el
   // barrido solo tiene la reserva a mano. Si `idsDe` cambiara de forma sin que
   // esto cambie con ella, el barrido buscaría una suscripción inexistente y

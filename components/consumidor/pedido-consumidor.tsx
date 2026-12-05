@@ -105,7 +105,7 @@ export function PedidoConsumidor({ slug, tipo, nombreEstudio }: { slug: string; 
           <label className="pc-f">
             <span className="pc-eti">{tipo === 'ARREPENTIMIENTO' ? 'Qué compra querés revocar' : 'Qué querés dar de baja'}<em>Opcional</em></span>
             <textarea className="pc-in" maxLength={1000} value={f.detalle} onChange={ev => { const v = ev.target.value; setF(x => ({ ...x, detalle: v })); }}
-              placeholder={tipo === 'ARREPENTIMIENTO' ? 'Por ejemplo: el bono de 8 clases que compré el martes' : 'Por ejemplo: mi plan mensual'} />
+              placeholder={tipo === 'ARREPENTIMIENTO' ? 'Por ejemplo: el pack de 8 clases que compré el martes' : 'Por ejemplo: mi plan mensual'} />
           </label>
           <div className="pc-trampa" aria-hidden>
             <label>No completar <input tabIndex={-1} autoComplete="off" value={trampa} onChange={ev => setTrampa(ev.target.value)} name={CAMPO_TRAMPA} /></label>

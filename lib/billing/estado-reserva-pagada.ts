@@ -58,7 +58,7 @@ export async function estadoDeLaReserva(
       if (sus) {
         const { data: plan } = await admin.from('planes_tarifa').select('nombre').eq('id', sus.plan_id as string).eq('studio_id', studioId).maybeSingle();
         bono = {
-          nombre: (plan?.nombre as string | undefined) ?? 'Tu bono',
+          nombre: (plan?.nombre as string | undefined) ?? 'Tu pack',
           sesionesRestantes: (sus.sesiones_restantes as number | null) ?? null,
           fechaFin: (sus.fecha_fin as string | null) ?? null,
         };

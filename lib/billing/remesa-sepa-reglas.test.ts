@@ -284,7 +284,7 @@ test('la renovación de una cuota sin vencer, en pausa o cancelada no entra en l
   assert.equal(renovacionEnEsperaDeFila(pausada, hoy), 'CUOTA_PAUSADA');
   assert.equal(renovacionEnEsperaDeFila(cancelada, hoy), 'CUOTA_CANCELADA');
   assert.equal(renovacionEnEsperaDeFila(canceladaReintentar, hoy), null, 'al cancelar se dijo «sigue reintentando»: es deuda');
-  assert.equal(renovacionEnEsperaDeFila(bono, hoy), null, 'la de un bono la decide quien la creó');
+  assert.equal(renovacionEnEsperaDeFila(bono, hoy), null, 'la de un pack la decide quien la creó');
   assert.equal(renovacionEnEsperaDeFila(venta, hoy), null, 'una venta no es una renovación');
   assert.equal(renovacionEnEsperaDeFila({ ...sinVencer, suscripciones: null }, hoy), null, 'sin cuota, como antes');
 

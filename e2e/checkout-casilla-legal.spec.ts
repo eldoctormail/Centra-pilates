@@ -30,7 +30,7 @@ const LEGAL = {
 async function montar(page: Page, opts: { conTextos?: boolean } = {}) {
   await sembrarSociaLista(page);
   const f = fixtureSociaLista() as unknown as Record<string, unknown>;
-  f.planesTarifa = [{ id: 'p-ref', studioId: STUDIO_ID, nombre: 'Bono Reformer', precio: 70, sesiones: 5, activo: true, tipo: 'BONO' }];
+  f.planesTarifa = [{ id: 'p-ref', studioId: STUDIO_ID, nombre: 'Pack Reformer', precio: 70, sesiones: 5, activo: true, tipo: 'BONO' }];
   const studio = f.studio as Record<string, unknown>;
   studio.stripeAccountId = 'acct_test';
   if (opts.conTextos !== false) {
@@ -61,8 +61,8 @@ async function montar(page: Page, opts: { conTextos?: boolean } = {}) {
 
 async function abrirPago(page: Page) {
   await page.goto(`${base}/comprar`, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Bono Reformer')).toBeVisible({ timeout: 30_000 });
-  await page.locator('article').filter({ hasText: 'Bono Reformer' }).getByRole('button', { name: 'Comprar' }).click();
+  await expect(page.getByText('Pack Reformer')).toBeVisible({ timeout: 30_000 });
+  await page.locator('article').filter({ hasText: 'Pack Reformer' }).getByRole('button', { name: 'Comprar' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Continuar al pago' }).click();
 }

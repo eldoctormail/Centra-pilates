@@ -32,7 +32,7 @@ export type PantallaId = (typeof PANTALLA_IDS)[number];
 export const PANTALLA_LABEL: Record<PantallaId, string> = {
   home: 'Inicio',
   clases: 'Clases',
-  bonos: 'Bonos',
+  bonos: 'Packs',
   reservar: 'Reservar',
 };
 
@@ -620,10 +620,10 @@ export const CAMPOS_PROXIMA_CLASE = [
   { tipo: 'texto', id: 'proximaVolanta', etiqueta: 'Etiqueta', grupo: 'Próxima clase', porDefecto: 'Tu próxima clase', maxLargo: 40 },
   { tipo: 'texto', id: 'proximaBoton', etiqueta: 'Botón', grupo: 'Próxima clase', porDefecto: 'Ver mi acceso', maxLargo: 30 },
   // Se le acaba el bono.
-  { tipo: 'texto', id: 'bonoVolanta', etiqueta: 'Etiqueta', grupo: 'Bono acabándose', porDefecto: 'Tu bono se acaba', maxLargo: 40 },
-  { tipo: 'texto', id: 'bonoTitulo', etiqueta: 'Titular', grupo: 'Bono acabándose', porDefecto: 'Te queda una sesión', maxLargo: 50 },
-  { tipo: 'texto', id: 'bonoTexto', etiqueta: 'Texto', grupo: 'Bono acabándose', porDefecto: 'Renovalo y seguís igual', maxLargo: 70 },
-  { tipo: 'texto', id: 'bonoBoton', etiqueta: 'Botón', grupo: 'Bono acabándose', porDefecto: 'Renovar mi bono', maxLargo: 30 },
+  { tipo: 'texto', id: 'bonoVolanta', etiqueta: 'Etiqueta', grupo: 'Pack acabándose', porDefecto: 'Tu pack se acaba', maxLargo: 40 },
+  { tipo: 'texto', id: 'bonoTitulo', etiqueta: 'Titular', grupo: 'Pack acabándose', porDefecto: 'Te queda una sesión', maxLargo: 50 },
+  { tipo: 'texto', id: 'bonoTexto', etiqueta: 'Texto', grupo: 'Pack acabándose', porDefecto: 'Renovalo y seguís igual', maxLargo: 70 },
+  { tipo: 'texto', id: 'bonoBoton', etiqueta: 'Botón', grupo: 'Pack acabándose', porDefecto: 'Renovar mi pack', maxLargo: 30 },
   // Racha en riesgo — la etiqueta lleva el número de semanas, no se toca.
   { tipo: 'texto', id: 'rachaTitulo', etiqueta: 'Titular', grupo: 'Racha en riesgo', porDefecto: 'No la pierdas ahora', maxLargo: 50 },
   { tipo: 'texto', id: 'rachaTexto', etiqueta: 'Texto', grupo: 'Racha en riesgo', porDefecto: 'Reserva esta semana', maxLargo: 70 },
@@ -724,7 +724,7 @@ export const CAMPOS_LISTADO_BONOS = [
     ayuda: 'Sale sobre el título. Vacío = sin foto, como hasta ahora.',
   },
   { tipo: 'texto', id: 'antetitulo', etiqueta: 'Texto pequeño de arriba', porDefecto: 'Saldo y planes', maxLargo: 40 },
-  { tipo: 'texto', id: 'titulo', etiqueta: 'Título de la pantalla', porDefecto: 'Bonos', maxLargo: 40 },
+  { tipo: 'texto', id: 'titulo', etiqueta: 'Título de la pantalla', porDefecto: 'Packs', maxLargo: 40 },
 ] as const satisfies readonly CampoSchema[];
 
 export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
@@ -793,9 +793,9 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
         config: { titulo: '¿Nos vemos esta semana?', textoBoton: 'Ver clases', href: '/clases' },
       },
       {
-        nombre: 'Comprar bono',
-        descripcion: 'Botón que lleva a los bonos.',
-        config: { titulo: 'Renová tu bono', textoBoton: 'Ver bonos', href: '/bonos' },
+        nombre: 'Comprar pack',
+        descripcion: 'Botón que lleva a los packs.',
+        config: { titulo: 'Renová tu pack', textoBoton: 'Ver packs', href: '/bonos' },
       },
     ],
   },
@@ -867,7 +867,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
     icono: 'CalendarRange', origen: 'sistema', estilizable: false, campos: CAMPOS_LISTADO_CLASES,
   },
   listadoBonos: {
-    id: 'sistema', sistemaId: 'listadoBonos', nombre: 'Tu bono y accesos rápidos',
+    id: 'sistema', sistemaId: 'listadoBonos', nombre: 'Tu pack y accesos rápidos',
     icono: 'Ticket', origen: 'sistema', estilizable: false, campos: CAMPOS_LISTADO_BONOS,
   },
   // /reservar (Fase 1 de su generalización a bloques): las 6 secciones de
@@ -886,7 +886,7 @@ export const REGISTRO_BLOQUES: Record<ClaveBloque, DefinicionBloque> = {
     icono: 'CalendarRange', origen: 'sistema', estilizable: false, campos: CAMPOS_RESERVAR_HORARIO,
   },
   reservarBonos: {
-    id: 'sistema', sistemaId: 'reservarBonos', nombre: 'Bonos y membresías',
+    id: 'sistema', sistemaId: 'reservarBonos', nombre: 'Packs y membresías',
     descripcion: 'Tus planes, con el botón de contratar.',
     icono: 'Ticket', origen: 'sistema', estilizable: false, campos: [],
   },

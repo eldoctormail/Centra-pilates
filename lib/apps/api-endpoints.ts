@@ -28,11 +28,11 @@ const GRUPO_DE: Record<string, string> = {
   clientas: 'Clientes',
   reservas: 'Reservas',
   recibos: 'Cobros y facturas', facturas: 'Cobros y facturas', ventas: 'Cobros y facturas', devoluciones: 'Cobros y facturas',
-  suscripciones: 'Planes y bonos', tarifas: 'Planes y bonos', planes: 'Planes y bonos',
+  suscripciones: 'Planes y packs', tarifas: 'Planes y packs', planes: 'Planes y packs',
   notas: 'Notas y tareas', tareas: 'Notas y tareas',
   eventos: 'Eventos',
 };
-export const ORDEN_GRUPOS = ['Tu estudio', 'Clientes', 'Reservas', 'Cobros y facturas', 'Planes y bonos', 'Notas y tareas', 'Eventos'] as const;
+export const ORDEN_GRUPOS = ['Tu estudio', 'Clientes', 'Reservas', 'Cobros y facturas', 'Planes y packs', 'Notas y tareas', 'Eventos'] as const;
 
 interface OperacionCruda { summary?: string; deprecated?: boolean; 'x-scope'?: string }
 

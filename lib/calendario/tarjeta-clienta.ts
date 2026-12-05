@@ -152,7 +152,7 @@ export function pagoConocido(
   const s = suscripciones.find(x => x.id === bonoSuscripcionId);
   if (!s) return null;
   const plan = planesTarifa.find(p => p.id === s.planId);
-  return { planNombre: plan?.nombre ?? 'su bono', sesionesRestantes: s.sesionesRestantes, vigente: vigenteHoy(s, hoyISO) };
+  return { planNombre: plan?.nombre ?? 'su pack', sesionesRestantes: s.sesionesRestantes, vigente: vigenteHoy(s, hoyISO) };
 }
 
 /**
@@ -297,7 +297,7 @@ export const ALUMNA_DE_MUESTRA = {
     estado: 'CONFIRMADA',
     claseEmpezada: false,
     claseTerminada: false,
-    conQueViene: { texto: 'Bono 10 clases · le quedan 3', aviso: false },
+    conQueViene: { texto: 'Pack 10 clases · le quedan 3', aviso: false },
     confirmacionPedidaEn: '2026-01-01T00:00:00.000Z',
     confirmadoEn: null,
     cumpleanos: 'Hoy es su cumpleaños',

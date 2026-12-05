@@ -15,7 +15,7 @@ test('sin derecho y con lugar: se puede cobrar', () => {
   assert.deepEqual(decidirPlazaAntesDeCobrar(base), { ok: true });
 });
 
-test('ya la tiene cubierta (bono, cuota, recuperación, o la cola con su bono): no se le vende nada', () => {
+test('ya la tiene cubierta (pack, cuota, recuperación, o la cola con su pack): no se le vende nada', () => {
   for (const origen of ['bono', 'cuota', 'recuperacion']) {
     const r = decidirPlazaAntesDeCobrar({ ...base, conDerecho: { puede: true, codigo: null, estado: 'CONFIRMADA', pagador: { origen } } });
     assert.equal(r.ok ? null : r.codigo, 'ya-cubierta', origen);

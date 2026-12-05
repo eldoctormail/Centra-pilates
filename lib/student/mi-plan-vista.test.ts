@@ -49,7 +49,7 @@ test('el anillo dice DE QUÉ queda, nunca la cifra suelta', () => {
   assert.equal(textoSaldoDe({ quedan: 1, de: null }), '1 sesión');
 });
 
-test('la caducidad del bono, con aviso a una semana', () => {
+test('la caducidad del pack, con aviso a una semana', () => {
   assert.deepEqual(etiquetaCaducidad({ expiraEn: '2026-11-07' }, HOY), { texto: 'Caduca en 26 días', aviso: false, dias: 26 });
   assert.deepEqual(etiquetaCaducidad({ expiraEn: '2026-10-13' }, HOY), { texto: 'Caduca mañana', aviso: true, dias: 1 });
   assert.deepEqual(etiquetaCaducidad({ expiraEn: HOY }, HOY), { texto: 'Caduca hoy', aviso: true, dias: 0 });
@@ -74,7 +74,7 @@ test('recuperaciones', () => {
 });
 
 test('la tienda dice lo que vende ESTE estudio', () => {
-  assert.equal(subtituloTienda([{ familia: 'bono' }, { familia: 'suscripcion' }, { familia: 'suelta' }]), 'Bonos, cuotas y clases sueltas');
+  assert.equal(subtituloTienda([{ familia: 'bono' }, { familia: 'suscripcion' }, { familia: 'suelta' }]), 'Packs, cuotas y clases sueltas');
   assert.equal(subtituloTienda([{ familia: 'suscripcion' }]), 'Cuotas');
   assert.equal(subtituloTienda([]), null);
 });
@@ -110,9 +110,9 @@ test('la línea del recibo', () => {
   assert.equal(lineaRecibo(pago({ vence: null }), HOY), 'Cuota de octubre');
 });
 
-test('cada cosa con su palabra: nunca «bono» para una cuota', () => {
+test('cada cosa con su palabra: nunca «pack» para una cuota', () => {
   assert.equal(verLoQueEs(cuota()), 'Ver tu cuota');
-  assert.equal(verLoQueEs({ creditosTotales: 10, tipoPlan: 'BONO' }), 'Ver tu bono');
+  assert.equal(verLoQueEs({ creditosTotales: 10, tipoPlan: 'BONO' }), 'Ver tu pack');
 });
 
 test('lo que puede pagar en la app: lo que dice el servidor, y la renovación sin tarjeta si no dijo otra cosa', () => {

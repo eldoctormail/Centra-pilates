@@ -77,7 +77,7 @@ test('mensajeParaSocia: ENVIAR_REACTIVACION sin descuento no lo menciona', () =>
 // Antes las dos mandaban el texto de F1, así que a una socia con 4 clases sin
 // tocar se le decía que se le estaba acabando el bono y se le pedía dinero.
 
-test('bono que CADUCA con sesiones sin usar (F3): habla del tiempo, no de renovar', () => {
+test('pack que CADUCA con sesiones sin usar (F3): habla del tiempo, no de renovar', () => {
   const m = mensajeParaSocia('PROPONER_RENOVACION_BONO',
     { nombre: 'Carmen', sesionesRestantes: 4, diasParaCaducar: 20 }, 'Pilates Boutique');
   assert.ok(m);
@@ -88,7 +88,7 @@ test('bono que CADUCA con sesiones sin usar (F3): habla del tiempo, no de renova
   assert.doesNotMatch(m!.asunto, /renovamos/i);
 });
 
-test('bono AGOTADO (F1): sigue proponiendo renovar', () => {
+test('pack AGOTADO (F1): sigue proponiendo renovar', () => {
   const m = mensajeParaSocia('PROPONER_RENOVACION_BONO',
     { nombre: 'Isabel', sesionesRestantes: 1 }, 'X');
   assert.match(m!.asunto, /Renovamos/i);
@@ -118,7 +118,7 @@ const CLASES: Array<[string, Record<string, string | number | boolean>, boolean,
   ['ENVIAR_REACTIVACION', { nombre: 'Ana', descuentoPct: 15 }, true, 'una oferta con descuento'],
   ['CONTACTAR_LEAD', { nombre: 'Ana' }, true, 'una interesada: no es cliente'],
   ['CONVERTIR_PRUEBA', { nombre: 'Ana' }, true, 'tras la clase de prueba'],
-  ['PROPONER_RENOVACION_BONO', { nombre: 'Ana', sesionesRestantes: 1 }, true, 'F1: «¿Renovamos tu bono?»'],
+  ['PROPONER_RENOVACION_BONO', { nombre: 'Ana', sesionesRestantes: 1 }, true, 'F1: «¿Renovamos tu pack?»'],
   ['PROPONER_RENOVACION_BONO', { nombre: 'Ana', sesionesRestantes: 4, diasParaCaducar: 10 }, false, 'F3: clases ya pagadas que caducan'],
   ['CONGELAR_MEMBRESIA', { nombre: 'Ana' }, false, 'pausar su cuota le ahorra dinero, no le vende nada'],
   ['COBRAR_PENDIENTE', { nombre: 'Ana', total: 60 }, false, 'una deuda'],

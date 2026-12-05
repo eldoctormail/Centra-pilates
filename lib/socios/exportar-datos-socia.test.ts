@@ -127,7 +127,7 @@ function fixture(sociaExtra: Fila = {}): Record<string, Fila[]> {
       { id: 2, studio_id: 'st1', socio_id: 's1', reserva_id: 'r-deleted', ocurrido_en: '2026-08-31T10:00:00Z', operacion: 'DELETE', actor_tipo: 'SISTEMA', origen: 'SERVIDOR', antes: { estado: 'CANCELADA' }, despues: null, actor_uid: null },
       { id: 3, studio_id: 'st2', socio_id: 's1', reserva_id: 'r-other', ocurrido_en: '2026-08-31T10:00:00Z', operacion: 'DELETE', actor_tipo: 'SISTEMA', origen: 'SERVIDOR' },
     ],
-    recibos: [{ id: 'rc1', studio_id: 'st1', socio_id: 's1', concepto: 'Bono 8', importe: 80, estado: 'COBRADO', fecha_vencimiento: '2026-09-01' }],
+    recibos: [{ id: 'rc1', studio_id: 'st1', socio_id: 's1', concepto: 'Pack 8', importe: 80, estado: 'COBRADO', fecha_vencimiento: '2026-09-01' }],
     facturas: [{ id: 'f1', studio_id: 'st1', recibo_id: 'rc1', numero_completo: 'A-1', fecha_emision: '2026-09-01', receptor_nombre: 'Ana Ruiz', total: 80 }],
     mandatos_sepa: [{ id: 'm1', studio_id: 'st1', socio_id: 's1', iban: 'ES9121000418450200051332', estado: 'ACTIVO' }],
     conversacion_participantes: [{ conversacion_id: 'cv1', socio_id: 's1' }],

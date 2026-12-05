@@ -55,13 +55,13 @@ async function abrir(page: Page) {
   await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible({ timeout: 60_000 });
 }
 
-test('recién llegada en un estudio que NO exige plan: no se le dice que hace falta un bono', async ({ page }) => {
+test('recién llegada en un estudio que NO exige plan: no se le dice que hace falta un pack', async ({ page }) => {
   // Sin precio suelto pero sin plan exigido, el servidor las reserva sin cobrar (RESERVA_SIN_PAGAR, la regla de la ficha).
   const { a, pedidas } = await montar(page, { payload: (f) => { (f.studio as Record<string, unknown>).reservaExigirPlan = false; } });
   await abrir(page);
   const tarjeta = page.getByTestId('primera-clase');
   await expect(page.getByTestId('primera-clase-cifra')).toHaveText('En los próximos 7 días hay 2 clases con lugar.', { timeout: 45_000 });
-  await expect(tarjeta).not.toContainText('hace falta un bono');
+  await expect(tarjeta).not.toContainText('hace falta un pack');
   expect(pedidas()).toBeGreaterThan(0);
   expect(a.sinMockear()).toEqual([]);
 });
@@ -76,7 +76,7 @@ test('recién llegada: bienvenida, la cifra real de clases con lugar y su primer
   await expect(tarjeta).toContainText('Bienvenida a Centra');
   await expect(page.getByTestId('primera-clase-cifra')).toHaveText('En los próximos 7 días hay 2 clases con lugar.');
   // El andamiaje no vende clase suelta: las dos solo se reservan con bono o cuota, y la tarjeta lo dice.
-  await expect(tarjeta).toContainText('Para reservarlas hace falta un bono o una cuota.');
+  await expect(tarjeta).toContainText('Para reservarlas hace falta un pack o una cuota.');
 
   // La valoración inicial, delante EN ORDEN DE LECTURA. En el móvil va encima;
   // desde 1024 px Inicio es una rejilla de dos columnas por filas
@@ -93,7 +93,7 @@ test('recién llegada: bienvenida, la cifra real de clases con lugar y su primer
 
   // Sin «Tu ritmo» ni sus ceros; lo de siempre sigue.
   await expect(page.getByRole('region', { name: 'Lo tuyo' })).toHaveCount(0);
-  await expect(page.getByText('Sin bono activo')).toHaveCount(0);
+  await expect(page.getByText('Sin pack activo')).toHaveCount(0);
   await expect(page.getByText('No tenés clases próximas')).toHaveCount(0);
   await expect(page.getByRole('navigation', { name: 'Accesos rápidos' })).toBeVisible();
 
@@ -173,7 +173,7 @@ test('alta de hace años (importada con su fecha): no es recién llegada', async
 });
 
 // Desde la maqueta de oct-2026 lo que tiene (bono, cuota) vive en Mi plan: «Lo tuyo» solo sale en Inicio con algo que pagar.
-test('con su bono: ni tarjeta de bienvenida ni «Lo tuyo» en Inicio', async ({ page }) => {
+test('con su pack: ni tarjeta de bienvenida ni «Lo tuyo» en Inicio', async ({ page }) => {
   const { a, pedidas } = await montar(page, { bono: 5 });
   await abrir(page);
   await expect(page.getByText('No tenés clases próximas')).toBeVisible({ timeout: 45_000 });

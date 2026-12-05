@@ -11,7 +11,7 @@ export const datos: Capitulo = {
       'Duodécimo capítulo: datos y seguridad. Llevate una copia de los datos de tu estudio y decidí cómo se tratan.');
 
     g.momento('exportar');
-    await g.mientras('Exportar mis datos. Es la forma de llevarte una copia: un archivo CSV por tabla, que abre Excel. Clientes, reservas, suscripciones y bonos, recibos, pagos importados, ficha de salud, notas y consentimientos. Los datos son tuyos, y siempre podés llevártelos.', async () => {
+    await g.mientras('Exportar mis datos. Es la forma de llevarte una copia: un archivo CSV por tabla, que abre Excel. Clientes, reservas, suscripciones y packs, recibos, pagos importados, ficha de salud, notas y consentimientos. Los datos son tuyos, y siempre podés llevártelos.', async () => {
       await g.ir(fila(page, 'exportar'));
     });
     await g.dice('Un aviso importante: la ficha de salud y las notas de progreso salen solo de los clientes con consentimiento de salud vigente, y la descarga queda registrada. No la descargamos en este vídeo.');

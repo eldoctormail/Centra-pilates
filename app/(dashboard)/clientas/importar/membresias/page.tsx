@@ -17,7 +17,7 @@ type Paso = 1 | 2 | 3;
 
 const PLANTILLA_HEADERS = ['Email', 'Plan', 'Sesiones restantes', 'Fecha de inicio', 'Fecha de fin', 'Estado'];
 const PLANTILLA_EJEMPLO = [
-  ['ana@ejemplo.com', 'Bono 10 sesiones', '7', '01/02/2024', '', 'ACTIVA'],
+  ['ana@ejemplo.com', 'Pack 10 sesiones', '7', '01/02/2024', '', 'ACTIVA'],
   ['lucia@ejemplo.com', 'Mensual ilimitado', '', '15/01/2024', '', 'ACTIVA'],
 ];
 
@@ -112,7 +112,7 @@ export default function ImportarMembresiasPage() {
       <PageHeader
         back={{ href: '/clientas/importar', label: 'Volver a importar clientes' }}
         title="Importar membresías"
-        description="Traé las membresías y bonos activos de tus clientes desde un CSV."
+        description="Traé las membresías y packs activos de tus clientes desde un CSV."
       />
 
       {/* Aviso de requisitos */}

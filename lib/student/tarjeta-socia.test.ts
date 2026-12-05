@@ -11,7 +11,7 @@ const href = (r: string) => `/portal/e${r}`;
 const reserva = (id: string, estado: Reserva['estado'], claseId = 'c-' + id): Pick<Reserva, 'id' | 'claseId' | 'estado'> => ({ id, claseId, estado });
 function bono(extra: Partial<Bono> = {}): Bono {
   return {
-    id: 'b1', nombre: 'Bono 10', creditosTotales: 10, creditosUsados: 5, compradoEn: '2026-09-01', expiraEn: '2026-11-12',
+    id: 'b1', nombre: 'Pack 10', creditosTotales: 10, creditosUsados: 5, compradoEn: '2026-09-01', expiraEn: '2026-11-12',
     estado: 'activo', precio: 100, tipoPlan: 'BONO', sesionesDelPlan: 10, ...extra,
   };
 }
@@ -24,7 +24,7 @@ function base(extra: Partial<Parameters<typeof cifrasDeLaSocia>[0]> = {}): Param
   };
 }
 
-test('las tres cifras de quien tiene de todo: clases, bono y recuperación', () => {
+test('las tres cifras de quien tiene de todo: clases, pack y recuperación', () => {
   const r = cifrasDeLaSocia(base({
     reservas: [reserva('1', 'asistida'), reserva('2', 'asistida'), reserva('3', 'asistida'), reserva('4', 'no-asistida')],
     bonos: [bono()], recuperacionesDisponibles: 1,
@@ -32,16 +32,16 @@ test('las tres cifras de quien tiene de todo: clases, bono y recuperación', () 
   assert.equal(r.sinCifras, null);
   assert.deepEqual(r.cifras.map((c) => [c.valor, c.texto, c.destino]), [
     ['3', 'clases con vos', null],
-    ['5', 'sesiones de tu bono · hasta 12 nov', '/portal/e/bonos'],
+    ['5', 'sesiones de tu pack · hasta 12 nov', '/portal/e/bonos'],
     ['1', 'clase por recuperar', '/portal/e/bonos'],
   ]);
-  assert.equal(r.cifras[1].etiqueta, '5 sesiones de tu bono, hasta 12 nov');
+  assert.equal(r.cifras[1].etiqueta, '5 sesiones de tu pack, hasta 12 nov');
   assert.equal(r.cifras[2].etiqueta, '1 clase por recuperar');
 });
 
-test('singulares: 1 clase con vos, 1 sesión de tu bono, 2 clases por recuperar', () => {
+test('singulares: 1 clase con vos, 1 sesión de tu pack, 2 clases por recuperar', () => {
   const r = cifrasDeLaSocia(base({ reservas: [reserva('1', 'asistida')], bonos: [bono({ creditosUsados: 9 })], recuperacionesDisponibles: 2 }));
-  assert.deepEqual(r.cifras.map((c) => c.texto), ['clase con vos', 'sesión de tu bono · hasta 12 nov', 'clases por recuperar']);
+  assert.deepEqual(r.cifras.map((c) => c.texto), ['clase con vos', 'sesión de tu pack · hasta 12 nov', 'clases por recuperar']);
 });
 
 test('nunca una cifra en cero, y como mucho tres (los puntos solo si queda hueco)', () => {
@@ -52,7 +52,7 @@ test('nunca una cifra en cero, y como mucho tres (los puntos solo si queda hueco
   assert.ok(!llena.cifras.some((c) => c.destino?.endsWith('/logros')));
   const conHueco = cifrasDeLaSocia(base({ bonos: [bono()], puntos: 40, nombreCreditos: 'pétalos' }));
   assert.deepEqual(conHueco.cifras.map((c) => [c.valor, c.texto, c.destino]), [
-    ['5', 'sesiones de tu bono · hasta 12 nov', '/portal/e/bonos'],
+    ['5', 'sesiones de tu pack · hasta 12 nov', '/portal/e/bonos'],
     ['40', 'pétalos', '/portal/e/logros'],
   ]);
   for (const c of [...vacia.cifras, ...llena.cifras, ...conHueco.cifras]) assert.notEqual(c.valor, '0');
@@ -69,28 +69,28 @@ test('la cuota dice lo mismo que «Lo tuyo»: su tope, «con máximo por activid
   assert.ok(!JSON.stringify(sinTope).includes('sin límite'));
 });
 
-test('cuota y bono a la vez: manda la cuota (la mensual gana)', () => {
+test('cuota y pack a la vez: manda la cuota (la mensual gana)', () => {
   const r = cifrasDeLaSocia(base({ bonos: [bono(), cuota()] }));
   assert.equal(r.cifras.length, 1);
   assert.equal(r.cifras[0].valor, 'Cuota');
 });
 
-test('bono sin caducidad, y de otro año', () => {
-  assert.equal(cifrasDeLaSocia(base({ bonos: [bono({ expiraEn: null })] })).cifras[0].texto, 'sesiones de tu bono');
-  assert.equal(cifrasDeLaSocia(base({ bonos: [bono({ expiraEn: '2027-01-15' })] })).cifras[0].texto, 'sesiones de tu bono · hasta 15 ene 2027');
+test('pack sin caducidad, y de otro año', () => {
+  assert.equal(cifrasDeLaSocia(base({ bonos: [bono({ expiraEn: null })] })).cifras[0].texto, 'sesiones de tu pack');
+  assert.equal(cifrasDeLaSocia(base({ bonos: [bono({ expiraEn: '2027-01-15' })] })).cifras[0].texto, 'sesiones de tu pack · hasta 15 ene 2027');
 });
 
-test('dos bonos con sesiones: se suman y se dice en cuántos', () => {
+test('dos packs con sesiones: se suman y se dice en cuántos', () => {
   const r = cifrasDeLaSocia(base({ bonos: [bono(), bono({ id: 'b2', creditosUsados: 7 }), bono({ id: 'b3', creditosUsados: 10 })] }));
-  assert.deepEqual([r.cifras[0].valor, r.cifras[0].texto, r.cifras[0].etiqueta], ['8', 'sesiones en tus 2 bonos', '8 sesiones en tus 2 bonos']);
+  assert.deepEqual([r.cifras[0].valor, r.cifras[0].texto, r.cifras[0].etiqueta], ['8', 'sesiones en tus 2 packs', '8 sesiones en tus 2 packs']);
 });
 
-test('un bono caducado o en pausa no cuenta', () => {
+test('un pack caducado o en pausa no cuenta', () => {
   const r = cifrasDeLaSocia(base({ bonos: [bono({ estado: 'expirado' }), bono({ id: 'b2', estado: 'pausado' })] }));
   assert.equal(r.cifras.length, 0);
 });
 
-test('recuperaciones: a Fija si tiene clase fija; si no, a Bonos', () => {
+test('recuperaciones: a Fija si tiene clase fija; si no, a Packs', () => {
   // Las recuperaciones viven en Mi plan: la cifra lleva allí siempre, tenga o no clase fija.
   assert.equal(cifrasDeLaSocia(base({ recuperacionesDisponibles: 1 })).cifras[0].destino, '/portal/e/bonos');
   assert.equal(cifrasDeLaSocia(base({ recuperacionesDisponibles: 1 })).cifras[0].destino, '/portal/e/bonos');
@@ -131,7 +131,7 @@ test('ninguna cifra dice «te quedan» a secas: cada una dice de qué es (decisi
   for (const c of casos) {
     for (const cifra of cifrasDeLaSocia(c).cifras) {
       assert.doesNotMatch(cifra.texto, /^te quedan?\b/);
-      assert.match(cifra.texto, /bono|cuota|clase|sesi|semana|actividad/);
+      assert.match(cifra.texto, /pack|cuota|clase|sesi|semana|actividad/);
     }
   }
 });

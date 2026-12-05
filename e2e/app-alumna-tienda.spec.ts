@@ -12,7 +12,7 @@ import { SLUG, STUDIO_ID, SOCIO_ID, fixtureSociaLista, sembrarSociaLista } from 
 
 const base = `/portal/${SLUG}`;
 const json = (b: unknown, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(b) });
-const NOMBRE_LARGO = 'Bono 10 clases de mañana y de tarde en todas las salas del estudio';
+const NOMBRE_LARGO = 'Pack 10 clases de mañana y de tarde en todas las salas del estudio';
 
 const PLANES = [
   { id: 'plan-cuota', studioId: STUDIO_ID, nombre: 'Cuota mensual 2 días', tipo: 'MENSUAL', sesiones: null, precio: 69, activo: true, periodicidadMeses: 1, limiteSemanal: 2, tiposClaseIds: ['tc-r', 'tc-m'] },

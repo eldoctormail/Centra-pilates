@@ -64,7 +64,7 @@ const PANTALLAS: Pantalla[] = [
   {
     id: 'cobros',
     problema: '«Cada mes persigo a las mismas cinco personas»',
-    titular: 'Cobrás las cuotas y los bonos automáticamente',
+    titular: 'Cobrás las cuotas y los packs automáticamente',
     apoyo: 'El día que toca, Centra cobra la tarjeta guardada y envía el recibo. Si un pago falla, lo reintenta y te avisa.',
     puntos: ['Cobro el día 1', 'Recibo y factura', 'Reintento si falla'],
     Escena: EscenaCobros,

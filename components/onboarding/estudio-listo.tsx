@@ -142,7 +142,7 @@ export function EstudioListo({
               <h2 id="alumnas-t" className="text-[18px] font-bold leading-tight">Traé a tus clientes</h2>
               <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">
                 {migrable
-                  ? `Exportá de ${ans.software} tus clientes, bonos y horario y subilos: los leemos solos, ves el plan antes de importar nada y se puede deshacer. Sin coste.`
+                  ? `Exportá de ${ans.software} tus clientes, packs y horario y subilos: los leemos solos, ves el plan antes de importar nada y se puede deshacer. Sin coste.`
                   : 'Si las tenés en Excel o en otro programa, subilo: lo leemos solo, ves el plan antes de importar nada y se puede deshacer. Sin coste.'}
               </p>
               <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">

@@ -43,7 +43,7 @@ test('los planes se crean SIEMPRE como borrador no vendible', () => {
   }
 });
 
-test('sin decir que usa bonos ni membresías no se crea ningún plan', () => {
+test('sin decir que usa packs ni membresías no se crea ningún plan', () => {
   assert.deepEqual(planificarConfiguracion({ numSalas: 1, aforosPorSala: [5] }).planes, []);
 });
 
@@ -127,7 +127,7 @@ test('el mismo cuestionario da siempre el mismo plan', () => {
 test('las etiquetas del asistente se traducen a números', () => {
   const r = interpretarRespuestasWizard({
     salas: '2 salas', aforo: '8 lugares', duracion: '50 minutos',
-    clases: ['Reformer'], cobro: ['Bonos de sesiones'],
+    clases: ['Reformer'], cobro: ['Packs de sesiones'],
   });
   assert.equal(r.numSalas, 2);
   assert.equal(r.aforosPorSala?.[0], 8);
@@ -208,7 +208,7 @@ test('elegir «Clase suelta» crea su borrador, no se tira', () => {
 
 test('los tres modos de cobro conviven, y ninguno se crea vendible', () => {
   const p = planificarConfiguracion(interpretarRespuestasWizard({
-    cobro: ['Bonos de sesiones', 'Cuota mensual', 'Clase suelta'],
+    cobro: ['Packs de sesiones', 'Cuota mensual', 'Clase suelta'],
   }));
   assert.deepEqual(p.planes.map(x => x.tipo), ['BONO', 'MENSUAL', 'PUNTUAL']);
   // Regla 1 de la cabecera: nada que pueda cobrar dinero se crea activo.

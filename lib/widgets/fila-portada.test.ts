@@ -6,7 +6,7 @@ import type { AvisoSoloHorario } from './solo-horario.ts';
 
 const SOLO: AvisoSoloHorario = {
   modo: 'copiar',
-  texto: 'Si en tu web te salen los bonos y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.',
+  texto: 'Si en tu web te salen los packs y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.',
   accion: { texto: 'Copiar el código nuevo', hace: 'copiar' },
 };
 
@@ -129,7 +129,7 @@ test('«Tu horario, tus clases»: sin aviso del panel no sale, y con él la fila
   assert.equal(filaDePortada(fila(), AHORA).aviso, null);
   const r = filaDePortada(fila({}, { soloHorario: SOLO }), AHORA);
   assert.equal(r.aviso?.clave, 'solo-horario');
-  assert.match(r.aviso!.texto, /bonos y las cuotas debajo del horario/);
+  assert.match(r.aviso!.texto, /packs y las cuotas debajo del horario/);
   assert.deepEqual(r.aviso!.accion, { texto: 'Copiar el código nuevo', hace: 'copiar' });
   // Sin botón (la barra de publicar ya está a la vista), el aviso sigue siendo cierto.
   const sinBoton = filaDePortada(fila({}, { soloHorario: { ...SOLO, modo: 'publicar', accion: null } }), AHORA);

@@ -156,7 +156,7 @@ test('clasesConPlazaProximas: sin reloj no descarta las de hoy por la hora', () 
   assert.equal(clasesConPlazaProximas(clases, [], HOY, null).total, 2);
 });
 
-test('clasesConPlazaProximas: «solo con bono» solo si TODAS lo son', () => {
+test('clasesConPlazaProximas: «solo con pack» solo si TODAS lo son', () => {
   const todas = [libre('a', '2026-10-09', '09:00', { sinPrecioSuelto: true }), libre('b', '2026-10-10', '09:00', { sinPrecioSuelto: true })];
   assert.equal(clasesConPlazaProximas(todas, [], HOY, A_LAS_1620).soloConBono, true);
   const mezcla = [...todas, libre('c', '2026-10-11', '09:00')];
@@ -169,7 +169,7 @@ test('clasesConPlazaProximas: «solo con bono» solo si TODAS lo son', () => {
   assert.equal(clasesConPlazaProximas(sinDato, [], HOY, A_LAS_1620).soloConBono, true);
 });
 
-test('tuRitmoTieneAlgoQueContar: una asistida o un bono activo; una no asistida sola, no', () => {
+test('tuRitmoTieneAlgoQueContar: una asistida o un pack activo; una no asistida sola, no', () => {
   assert.equal(tuRitmoTieneAlgoQueContar([reserva('r', 'x', 'asistida')], null), true);
   assert.equal(tuRitmoTieneAlgoQueContar([reserva('r', 'x', 'no-asistida')], null), false);
   assert.equal(tuRitmoTieneAlgoQueContar([], { id: 'cuota' }), true);

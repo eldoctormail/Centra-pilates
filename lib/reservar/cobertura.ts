@@ -156,8 +156,8 @@ export function textoCobertura(c: Cobertura): string | null {
       // verificado en captura que el mismo número dos veces en 40 px se lee como
       // un descuadre. Aquí lo que hace falta es el POR QUÉ y qué está comprando.
       return c.precio != null
-        ? 'Tu bono no cubre esta clase · se cobra como clase suelta'
-        : 'Tu bono no cubre este tipo de clase';
+        ? 'Tu pack no cubre esta clase · se cobra como clase suelta'
+        : 'Tu pack no cubre este tipo de clase';
     case 'SIN_PLAN':
       return c.precio != null ? `Clase suelta · ${conMoneda(c.precio)}` : null;
     case 'ANONIMA':
@@ -183,7 +183,7 @@ export function textoCoberturaCorto(c: Cobertura): string | null {
     case 'MENSUAL':
       return 'Incluida en tu plan';
     case 'BONO':
-      return 'Con tu bono · 1 sesión';
+      return 'Con tu pack · 1 sesión';
     case 'NO_CUBRE_ESTA_CLASE':
     case 'SIN_PLAN':
     case 'ANONIMA':
@@ -224,7 +224,7 @@ export function textoCoberturaListaEspera(c: Cobertura): string | null {
       return `Si se libera un hueco, se descontará de tu ${c.planNombre}`;
     case 'NO_CUBRE_ESTA_CLASE':
       return c.precio != null
-        ? 'Tu bono no cubre esta clase · si se libera un hueco, se cobra como clase suelta'
+        ? 'Tu pack no cubre esta clase · si se libera un hueco, se cobra como clase suelta'
         : null;
     case 'SIN_PLAN':
       return c.precio != null ? `Si se libera un hueco, se cobra · ${conMoneda(c.precio)}` : null;

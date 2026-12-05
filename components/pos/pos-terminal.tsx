@@ -179,7 +179,7 @@ export function PosTerminal() {
     const presentes = new Set(articulos.map((a) => a.categoria));
     const orden: Categoria[] = [
       { valor: 'TODO', label: 'Todo' },
-      { valor: 'BONOS', label: 'Bonos' },
+      { valor: 'BONOS', label: 'Packs' },
       { valor: 'CLASES', label: 'Clases' },
       { valor: 'CUOTAS', label: 'Cuotas' },
       { valor: 'PRODUCTO', label: 'Tienda' },
@@ -636,7 +636,7 @@ export function PosTerminal() {
                 ref={buscadorRef}
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                placeholder="Buscar artículo, bono o cliente…"
+                placeholder="Buscar artículo, pack o cliente…"
                 aria-label="Buscar"
                 className="w-full h-14 pl-11 pr-11 rounded-2xl border border-border bg-card text-[16px] text-foreground placeholder:text-muted-foreground outline-none focus:border-foreground transition-colors"
               />
@@ -930,7 +930,7 @@ export function PosTerminal() {
                 <span className={cn('flex-1 text-[14px] truncate', cliente ? 'text-foreground font-medium' : cuotaSinFicha ? 'text-destructive font-medium' : bonoSinFicha ? 'text-warning font-medium' : 'text-muted-foreground')}>
                   {cliente ? `${cliente.nombre} ${cliente.apellidos ?? ''}`
                     : cuotaSinFicha ? 'Una cuota necesita cliente: buscala arriba'
-                    : bonoSinFicha ? 'Sin ficha: el bono quedará por asignar' : 'Venta sin cliente'}
+                    : bonoSinFicha ? 'Sin ficha: el pack quedará por asignar' : 'Venta sin cliente'}
                 </span>
                 {cliente && (
                   <span

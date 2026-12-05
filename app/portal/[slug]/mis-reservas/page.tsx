@@ -472,7 +472,7 @@ export default function MisReservasPage() {
           >
             <p style={{ margin: 0, fontSize: 'var(--t-small)', fontWeight: 700, color: aviso?.devolveriaCredito ? 'var(--accent-soft-foreground)' : 'var(--warning-foreground)' }}>
               {aviso?.devolveriaCredito
-                ? 'Estás dentro del plazo: deberías recuperar la sesión de tu bono.'
+                ? 'Estás dentro del plazo: deberías recuperar la sesión de tu pack.'
                 : `Quedan menos de ${aviso?.horasVentana ?? estudio.politicaCancelacionHoras} h: es probable que la sesión no se devuelva.`}
             </p>
             {penalizacionSel && (

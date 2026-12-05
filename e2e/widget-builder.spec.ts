@@ -274,7 +274,7 @@ test.describe('Centra Widgets — cada control conectado al código y a la vista
     await abrir(page, 'Más cosas para tu web');
     const mas = page.getByRole('radiogroup', { name: 'Más cosas para tu web' });
     // «Bonos y packs» sigue siendo su propia tarjeta.
-    await expect(mas.getByRole('radio', { name: /Bonos y packs/ })).toBeVisible();
+    await expect(mas.getByRole('radio', { name: /Packs y packs/ })).toBeVisible();
     // Los «Próximamente» se ven, pero no son un botón.
     await expect(page.getByText('Tarjetas regalo', { exact: true })).toBeVisible();
     await expect(page.getByRole('radio', { name: /Tarjetas regalo/ })).toHaveCount(0);

@@ -46,3 +46,15 @@ test('relativo, dos puntos y «propia»', () => {
   assert.equal(t('Dales su plaza una vez y olvidate: Centra se la reserva cada semana'), 'Dales su lugar una vez y olvidate: Centra se lo reserva cada semana');
   assert.equal(t('compitiendo por su propia plaza'), 'compitiendo por su propio lugar');
 });
+
+test('bono en MAYÚSCULAS y entre comillas de código', () => {
+  assert.equal(t('BONO 10 SESIONES'), 'PACK 10 SESIONES');
+  assert.equal(t('BONO'), 'BONO');
+  assert.equal(t("tipo === 'BONO' ? x : y"), "tipo === 'BONO' ? x : y");
+  assert.equal(t("'origen', 'bono'"), "'origen', 'bono'");
+});
+
+test('una palabra suelta entre comillas es código; una frase entre comillas, no', () => {
+  assert.equal(t(`"BONO: 'Bono de sesiones'"`), `"BONO: 'Pack de sesiones'"`);
+  assert.equal(t('"Ana Ruiz","Bono 10","100.00"'), '"Ana Ruiz","Pack 10","100.00"');
+});

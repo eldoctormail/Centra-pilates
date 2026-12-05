@@ -182,12 +182,12 @@ export function EscenaCobros({ activa }: PropsEscena) {
       activa={activa}
       pie="Ninguna de las tres recibió un recordatorio tuyo."
       antes={<>
-        <Suelto texto="Marta · Bono 10 sesiones" meta="Sin pagar" />
+        <Suelto texto="Marta · Pack 10 sesiones" meta="Sin pagar" />
         <Suelto texto="Lucía · Cuota mensual" meta="Sin pagar" />
         <Suelto texto="Ana · Cuota mensual" meta="Sin pagar" />
       </>}
       despues={<>
-        <Resuelto texto="Marta · Bono 10 sesiones" meta={conMoneda('90,00')} />
+        <Resuelto texto="Marta · Pack 10 sesiones" meta={conMoneda('90,00')} />
         <Resuelto texto="Lucía · Cuota mensual" meta={conMoneda('65,00')} />
         <Resuelto texto="Ana · Cuota mensual" meta={conMoneda('65,00')} />
       </>}

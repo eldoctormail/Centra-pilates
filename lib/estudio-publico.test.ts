@@ -78,7 +78,7 @@ const plan = (id: string, precio = 100, sesiones: number | null = 10) =>
   ({ id, studioId: 'st', nombre: id, precio, sesiones } as PlanTarifa);
 const sus = (planId: string) => ({ planId } as Suscripcion);
 
-test('gana el bono que más se ha contratado de verdad', () => {
+test('gana el pack que más se ha contratado de verdad', () => {
   const planes = [plan('a'), plan('b'), plan('c')];
   const ventas = [sus('a'), sus('b'), sus('b'), sus('b'), sus('c')];
   assert.equal(planMasElegido(planes, ventas), 'b');

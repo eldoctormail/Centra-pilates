@@ -85,7 +85,7 @@ async function renderPorTipo(
         html: correoEsperaSinPlaza({ ...clase, sesionesRestantes: sesiones, caducaEl: d.caducaEl, urlHorario: d.urlHorario, emailEstudio: marca.replyTo }),
         subject: asunto ?? (sesiones <= 1
           ? `Tu clase de ${d.claseNombre} se llenó: tu pago sigue disponible`
-          : `No se liberó sitio en ${d.claseNombre}, pero tu bono está intacto`),
+          : `No se liberó sitio en ${d.claseNombre}, pero tu pack está intacto`),
       };
     }
   }

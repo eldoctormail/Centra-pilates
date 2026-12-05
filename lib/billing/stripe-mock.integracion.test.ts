@@ -254,13 +254,13 @@ test('1c · Recibos: con una sesión anterior abierta por otro importe, la cierr
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PLANES = [
-  { id: 'plan-bono', studio_id: STUDIO, nombre: 'Bono 10', precio: 90, activo: true, tipo: 'BONO', matricula: 0, es_prueba: false },
+  { id: 'plan-bono', studio_id: STUDIO, nombre: 'Pack 10', precio: 90, activo: true, tipo: 'BONO', matricula: 0, es_prueba: false },
   { id: 'plan-mensual', studio_id: STUDIO, nombre: 'Mensual', precio: 60, activo: true, tipo: 'MENSUAL', matricula: 0, es_prueba: false },
   { id: 'plan-suelta', studio_id: STUDIO, nombre: 'Clase suelta', precio: 15, activo: true, tipo: 'BONO', matricula: 0, es_prueba: false },
 ];
 
 for (const caso of [
-  { nombre: '2a · Tienda: comprar un bono', planId: 'plan-bono', centimos: 9000, usoFuturo: false },
+  { nombre: '2a · Tienda: comprar un pack', planId: 'plan-bono', centimos: 9000, usoFuturo: false },
   { nombre: '2b · Tienda: contratar una cuota mensual (guarda la tarjeta para renovar)', planId: 'plan-mensual', centimos: 6000, usoFuturo: true },
 ]) {
   test(caso.nombre, { skip: omitir }, async () => {

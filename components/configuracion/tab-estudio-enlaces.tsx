@@ -264,7 +264,7 @@ export function DetalleDireccionYEnlaces({ showToast }: Pick<PropsFormularioCajo
             <EnlacePublico
               icono={Smartphone}
               titulo="App de tus clientes"
-              detalle="El enlace que compartís con tus clientes: Instagram, WhatsApp, la puerta o tus folletos. Entran con su email, reservan, ven su bono y su progreso, y se instala en el celular."
+              detalle="El enlace que compartís con tus clientes: Instagram, WhatsApp, la puerta o tus folletos. Entran con su email, reservan, ven su pack y su progreso, y se instala en el celular."
               nota={miWebNueva ? (
                 <>Cómo se instala y cómo se ve, en{' '}
                   <Link href="/configuracion/apariencia?paso=instalar" className="font-medium text-foreground underline underline-offset-2 hover:no-underline">Mi app → Compártela</Link>.</>

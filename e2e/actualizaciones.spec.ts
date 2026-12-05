@@ -20,9 +20,9 @@ const json = (r: Route, b: unknown) => r.fulfill({ status: 200, contentType: 'ap
 const FOTO = 'https://dwqvdycjcffqwfkzapvi.supabase.co/storage/v1/object/public/changelog-media/x/y.webp';
 
 const VERSIONES = [
-  { id: '1', version: '0.38', titulo: 'Renovar el bono en un toque', fecha_publicacion: '2026-09-07', changelog_cambios: [
-    { etiqueta: 'NUEVA_FUNCIONALIDAD', texto: 'Tus clientes renuevan su bono desde la app.', orden: 0, imagen_url: FOTO },
-    { etiqueta: 'ARREGLO', texto: 'Una reserva podía confirmarse sin descontar la sesión del bono.', orden: 1, imagen_url: null },
+  { id: '1', version: '0.38', titulo: 'Renovar el pack en un toque', fecha_publicacion: '2026-09-07', changelog_cambios: [
+    { etiqueta: 'NUEVA_FUNCIONALIDAD', texto: 'Tus clientes renuevan su pack desde la app.', orden: 0, imagen_url: FOTO },
+    { etiqueta: 'ARREGLO', texto: 'Una reserva podía confirmarse sin descontar la sesión del pack.', orden: 1, imagen_url: null },
   ] },
   { id: '2', version: '0.37', titulo: 'Clases online con Zoom', fecha_publicacion: '2026-08-21', changelog_cambios: [
     { etiqueta: 'MEJORA', texto: 'El listado de clientes carga más rápido.', orden: 0 },
@@ -61,7 +61,7 @@ test('pinta la última versión y su lista', async ({ page }) => {
   await page.goto('/actualizaciones', { waitUntil: 'domcontentloaded' });
   await noRevento(page);
   // La primera manda en el bloque destacado (es el único `h2` de la pantalla)…
-  await expect(page.getByRole('heading', { name: 'Renovar el bono en un toque' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Renovar el pack en un toque' })).toBeVisible();
   // …y la siguiente baja al timeline, donde la fila ENTERA es un botón que abre
   // el detalle. Se comprueba por su rol y no por su texto: así el test falla si
   // la fila deja de poder abrirse, no solo si desaparece la letra.
@@ -91,10 +91,10 @@ test('el filtro recorta los CAMBIOS, no solo las versiones', async ({ page }) =>
   // si se ha escondido media lista—, así que la 0.38 baja al timeline.
   await expect(page.getByText('Última actualización')).toHaveCount(0);
   // Se queda porque trae un arreglo…
-  await expect(page.getByRole('button', { name: /Renovar el bono en un toque/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Renovar el pack en un toque/ })).toBeVisible();
   // …pero SIN su función nueva: si siguiera ahí, el filtro no filtraría nada,
   // solo escondería versiones enteras.
-  await expect(page.getByText('Tus clientes renuevan su bono desde la app.')).toHaveCount(0);
+  await expect(page.getByText('Tus clientes renuevan su pack desde la app.')).toHaveCount(0);
   // Y la 0.37, que es solo una mejora, desaparece entera.
   await expect(page.getByRole('button', { name: /Clases online con Zoom/ })).toHaveCount(0);
 });

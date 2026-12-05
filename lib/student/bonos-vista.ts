@@ -53,7 +53,7 @@ export function textoReservadas(clases: Pick<Clase, 'fecha'>[]): string | null {
   const dias = clases.slice(0, 2).map((c) => fechaCorta(c.fecha).split(' ').slice(0, 2).join(' '));
   const resto = clases.length - dias.length;
   const lista = resto > 0 ? `${dias.join(', ')} y ${resto} más` : dias.join(' y ');
-  return `${clases.length === 1 ? 'Ya reservada' : 'Ya reservadas'} con este bono: ${lista}`;
+  return `${clases.length === 1 ? 'Ya reservada' : 'Ya reservadas'} con este pack: ${lista}`;
 }
 
 /** «Sirve para Reformer y Mat» o «Sirve para cualquier clase» (sin tipos = todas, la regla del servidor). */
@@ -88,12 +88,12 @@ export function avisoBono(bonos: Bono[], principal: Bono | null, hoy: string): s
     const n = diasHasta(hoy, principal.expiraEn);
     if (n >= 0 && n <= 7) {
       const cuando = n === 0 ? 'hoy' : n === 1 ? 'mañana' : `en ${n} días`;
-      return `Tu bono caduca ${cuando}: las sesiones que no uses se pierden.`;
+      return `Tu pack caduca ${cuando}: las sesiones que no uses se pierden.`;
     }
   }
   if (total > 0 && total <= 2) {
     const cuantas = total === 1 ? 'Una sesión más' : 'Dos sesiones más';
-    return `${cuantas} y ${vivos.length > 1 ? 'se acaban tus bonos' : 'se acaba tu bono'}.`;
+    return `${cuantas} y ${vivos.length > 1 ? 'se acaban tus packs' : 'se acaba tu pack'}.`;
   }
   return null;
 }

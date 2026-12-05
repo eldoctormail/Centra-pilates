@@ -33,7 +33,7 @@ test('⚠️ rechaza con LA MISMA excepción que siempre (el detalle de evaluar_
   assert.match(CUERPO, /raise exception 'SESION_NO_ENCONTRADA'/);
 });
 
-test('⚠️ conserva todo lo que es de ESCRITURA y de seguridad: candados, recuperación, inserción y cobro defensivo del bono', () => {
+test('⚠️ conserva todo lo que es de ESCRITURA y de seguridad: candados, recuperación, inserción y cobro defensivo del pack', () => {
   const orden = [
     'validar_studio_mismatch', 'validar_socio_del_studio', 'pg_advisory_xact_lock', 'for update', 'select public.evaluar_reserva(',
     'intentar_consumir_recuperacion_semanal', 'insert into reservas', 'consumir_bono_interno',

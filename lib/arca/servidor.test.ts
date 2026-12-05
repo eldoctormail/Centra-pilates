@@ -136,7 +136,7 @@ async function configurar(condicion: 'MONOTRIBUTO' | 'RESPONSABLE_INSCRIPTO' = '
 beforeEach(async () => {
   tablas = {
     studios: [{ id: S, iva_por_defecto: 21 }],
-    recibos: ['r1', 'r2', 'r3'].map(id => ({ id, studio_id: S, estado: 'COBRADO', importe: 12100, importe_devuelto: 0, fecha_cobro: '2026-11-21T14:00:00Z', concepto: 'Bono 8 clases' })),
+    recibos: ['r1', 'r2', 'r3'].map(id => ({ id, studio_id: S, estado: 'COBRADO', importe: 12100, importe_devuelto: 0, fecha_cobro: '2026-11-21T14:00:00Z', concepto: 'Pack 8 clases' })),
   };
   arca = { logins: 0, caes: 0, emitidos: new Map(), proximo: null, numerosPedidos: [] };
 });

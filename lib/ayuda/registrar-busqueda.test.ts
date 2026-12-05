@@ -27,7 +27,7 @@ test('con resultados, con menos de tres letras o cancelada: no se avisa de nada'
     r.cambio('ab', 0); mock.timers.tick(ESPERA_MS * 2);
     r.cambio('algo raro', 0); r.cancelar(); mock.timers.tick(ESPERA_MS * 2);
     // Si aparecen resultados antes de que venza la espera (siguió tecleando), se cancela.
-    r.cambio('bono cadu', 0); mock.timers.tick(500); r.cambio('bono caducidad', 1); mock.timers.tick(ESPERA_MS * 2);
+    r.cambio('pack cadu', 0); mock.timers.tick(500); r.cambio('pack caducidad', 1); mock.timers.tick(ESPERA_MS * 2);
     assert.deepEqual(enviados, []);
   } finally { mock.timers.reset(); }
 });

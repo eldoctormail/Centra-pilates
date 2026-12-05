@@ -206,7 +206,7 @@ export function DetallePlataformasExternas({ showToast, solo }: { showToast: Mos
         {solo ? `Activala si vendés lugares en ${NOMBRE_PLATAFORMA[solo]}.` : 'Marcá las plataformas en las que vendés lugares.'}{' '}
         Cuando alguien reserve allí, anotalo en la clase
         (<span className="font-semibold text-foreground">Agregar → {NOMBRE_PLATAFORMA[solo ?? 'CLASSPASS']}</span>): ocupa su lugar,
-        no gasta bonos ni pasa por tus cobros, y sale en la lista con la etiqueta de la plataforma.
+        no gasta packs ni pasa por tus cobros, y sale en la lista con la etiqueta de la plataforma.
       </p>
       <ul className="divide-y divide-border rounded-2xl border border-border">
         {DEL_PAIS.filter(p => !solo || p === solo).map(p => {

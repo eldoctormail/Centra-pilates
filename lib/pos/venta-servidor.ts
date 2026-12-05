@@ -101,7 +101,7 @@ export async function entregarVentaPOS(
       // Vender un bono sin ficha es a propósito (decisión del fundador, 14-sep): queda
       // «por asignar». Antes decía «no se pudo entregar», que suena a fallo del cobro
       // y no dice qué hacer. Ahora dice que está cobrado, que falta darle dueña, y dónde.
-      avisos.push(`«${linea.nombre}» está cobrado pero sin entregar: no tiene cliente. Asignalo desde «Ventas» (verás «Bono por asignar») y se le entrega a su ficha.`);
+      avisos.push(`«${linea.nombre}» está cobrado pero sin entregar: no tiene cliente. Asignalo desde «Ventas» (verás «Pack por asignar») y se le entrega a su ficha.`);
       continue;
     }
 
@@ -127,7 +127,7 @@ export async function entregarVentaPOS(
     );
     if (errSus && errSus.code !== YA_EXISTIA) {
       avisos.push(`«${plan.nombre}» no se pudo entregar.`);
-      Sentry.captureMessage('[pos] venta cobrada pero el bono no se entregó', {
+      Sentry.captureMessage('[pos] venta cobrada pero el pack no se entregó', {
         level: 'error', tags: { area: 'cobros' },
         extra: { ventaId, lineaId: linea.id, planId: plan.id, error: errSus.message },
       });

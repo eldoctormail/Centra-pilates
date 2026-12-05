@@ -361,7 +361,7 @@ test('asistencias-sin-premio: a Sentry va solo el número, sin filas ni ids', as
   assert.deepEqual(aviso?.extra, { comprobacion: ID_ASISTENCIAS_SIN_PREMIO, valor: 4 });
 });
 
-test('asistencias-sin-premio: el cron diario de bonos la vigila y la vista solo la lee el servidor', () => {
+test('asistencias-sin-premio: el cron diario de packs la vigila y la vista solo la lee el servidor', () => {
   const ruta = readFileSync(new URL('../../app/api/cron/notif-bonos/route.ts', import.meta.url), 'utf8');
   assert.ok(ruta.includes('ID_ASISTENCIAS_SIN_PREMIO'), 'sin cablear, nadie se entera');
   const mig = readFileSync(new URL('../../supabase/migrations/20261019151701_vista_asistencias_sin_premio.sql', import.meta.url), 'utf8');

@@ -91,7 +91,7 @@ test.describe('Inicio · feriados con clases', () => {
     expect(cuenta.cierres).toHaveLength(0);
     await dialogo.getByRole('button', { name: 'Sí, cerrar ese día' }).click();
 
-    await expect(page.getByText('Martes 8 de diciembre: 1 día cerrado · 6 clases canceladas · 30 bonos prorrogados')).toBeVisible();
+    await expect(page.getByText('Martes 8 de diciembre: 1 día cerrado · 6 clases canceladas · 30 packs prorrogados')).toBeVisible();
     await expect(page.getByTestId('festivo-por-decidir')).toHaveCount(0);
     expect(cuenta.cierres).toEqual([{ desde: '2026-12-08', hasta: '2026-12-08', motivo: 'Feriado: Inmaculada' }]);
   });

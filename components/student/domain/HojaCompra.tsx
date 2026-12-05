@@ -80,7 +80,7 @@ export function HojaCompra({ textosLegales,
   paraClase?: { nombre: string; onReservar: () => void };
 }) {
   // Cada cosa con su palabra: una cuota no es «tu bono» (decisión del fundador, 6-oct-2026).
-  const loQueCompra = plan?.tipo === 'MENSUAL' ? 'tu cuota' : plan?.tipo === 'PUNTUAL' ? 'tu clase suelta' : 'tu bono';
+  const loQueCompra = plan?.tipo === 'MENSUAL' ? 'tu cuota' : plan?.tipo === 'PUNTUAL' ? 'tu clase suelta' : 'tu pack';
   // ⚠️ El padre TIENE que montar esto con `key={plan?.id}` (ver
   // app/portal/[slug]/comprar/page.tsx). Sin una key que cambie por plan,
   // React reutiliza esta misma instancia al cambiar de `plan` — cancelar la

@@ -116,7 +116,7 @@ async function pagarHastaDone(page: Page, modoConfirm: 'succeeded' | 'throw' | '
   await pulsarPagar(page, modoConfirm);
   // Ancla ESTABLE del paso 'done' (existe en todos los estados de
   // confirmación): el título cambia con el polling, esto no.
-  await expect(page.getByText('Tus clases y tus bonos están en tu portal', { exact: false })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('Tus clases y tus packs están en tu portal', { exact: false })).toBeVisible({ timeout: 20_000 });
 }
 
 test('webhook retrasado: confirmando → confirmada con los datos REALES, tras ≥2 polls', async ({ page }) => {
@@ -196,7 +196,7 @@ test('lista de espera: el aforo voló entre pago y reserva → se dice claro', a
 
   await expect(page.getByText('¡En lista de espera!')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('la clase se ha llenado justo antes de confirmar tu lugar', { exact: false })).toBeVisible();
-  await expect(page.getByText('tu bono queda en tu cuenta', { exact: false })).toBeVisible();
+  await expect(page.getByText('tu pack queda en tu cuenta', { exact: false })).toBeVisible();
   expect(polls, 'sin polls el test no prueba nada').toBeGreaterThanOrEqual(2);
   // Ni confirmación ni calendario: no hay plaza que guardar.
   await expect(page.getByText('¡Lugar confirmado!')).not.toBeVisible();

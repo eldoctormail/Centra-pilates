@@ -33,7 +33,7 @@ import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { aVoseo } from './convertir.mjs';
-import { terminosArgentinos } from './terminos-web.mjs';
+import { bonoAPack, terminosArgentinos } from './terminos-web.mjs';
 
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
 const CARPETAS = ['app', 'components', 'lib', 'emails', 'e2e', 'demo', 'movil/www'];
@@ -112,14 +112,14 @@ function esModulo(nodo) {
 
 // Una regex se convierte por trozos: cada alternativa o grupo puede empezar frase
 // (/^(Tocá|Abre|Agrega)/, /escribe al estudio/).
-function convertirRegex(cuerpo, web) {
+function convertirRegex(cuerpo, web, esTest) {
   return cuerpo
     .split(/(\(\?:|\(\?<?[=!]|[|()^$])/)
-    .map((t, i) => (i % 2 ? t : mostrarEscapes(pasar(aVoseo(ocultarEscapes(t), { regex: true }), web))))
+    .map((t, i) => (i % 2 ? t : mostrarEscapes(esTest ? pasar(aVoseo(ocultarEscapes(t), { regex: true }), web) : aVoseo(ocultarEscapes(t), { regex: true }))))
     .join('');
 }
 
-const pasar = (texto, web) => (web ? terminosArgentinos(texto) : texto);
+const pasar = (texto, web) => (web ? terminosArgentinos(texto) : bonoAPack(texto));
 
 /** Cambios [inicio, fin, nuevo] en un archivo de código. */
 function cambiosEnCodigo(ruta, src, omitidas) {
@@ -127,6 +127,9 @@ function cambiosEnCodigo(ruta, src, omitidas) {
   const sf = ts.createSourceFile(ruta, src, ts.ScriptTarget.Latest, true, kind);
   const cambios = [];
   const web = esWebPublica(ruta);
+  // «bono» → «pack» en una regex solo si es de un test (busca el texto de la
+  // pantalla): en el código, una regex compara rutas y eventos (/^bono\./).
+  const esTest = /\.(test|spec)\.[cm]?[jt]sx?$/.test(ruta) || ruta.startsWith('e2e/');
   const K = ts.SyntaxKind;
   const visitar = (n) => {
     let ini, fin, inicioDeFrase = true;
@@ -153,7 +156,14 @@ function cambiosEnCodigo(ruta, src, omitidas) {
       // «plural(n, 'cita', 'citas')» parece una clave, pero es la palabra que se ve.
       const palabraDePlural = ts.isCallExpression(n.parent) && n.parent.expression.getText(sf) === 'plural'
         && n.parent.arguments.indexOf(n) > 0;
+      const esRegex = n.kind === K.RegularExpressionLiteral;
       const esClave = !palabraDePlural && !/\s/.test(crudo) && /^[a-z0-9_\-./:@#]*$/.test(crudo);
+      // Una regex de un test que parece una clave (/bono/) busca igual el texto
+      // de la pantalla: ahí solo «bono» → «pack», sin el resto del voseo.
+      if (esClave && esRegex && esTest) {
+        const nuevo = crudo.split(/(\(\?:|\(\?<?[=!]|[|()^$])/).map((t, i) => (i % 2 ? t : bonoAPack(t))).join('');
+        if (nuevo !== crudo) cambios.push([ini, fin, nuevo, crudo]);
+      }
       // Con tildes «descompuestas» (NFD) es un test de normalización: no se toca.
       const descompuesta = /[\u0300-\u036f]/.test(crudo) || /\\u030[0-9a-f]/i.test(crudo);
       // Una cadena que empieza por «//» o «/*» busca un comentario del código
@@ -161,7 +171,7 @@ function cambiosEnCodigo(ruta, src, omitidas) {
       const buscaComentario = /^\s*(?:\/\/|\/\*)/.test(crudo);
       if (!esClave && !descompuesta && !buscaComentario && /\p{L}{2}/u.test(crudo)) {
         const nuevo = n.kind === K.RegularExpressionLiteral
-          ? convertirRegex(crudo, web)
+          ? convertirRegex(crudo, web, esTest)
           : mostrarEscapes(pasar(aVoseo(ocultarEscapes(crudo), { inicioDeFrase }), web));
         if (nuevo !== crudo) {
           const enLaBase = (n.kind === K.StringLiteral || n.kind === K.NoSubstitutionTemplateLiteral)
@@ -183,7 +193,7 @@ function cambiosEnHtml(src) {
   for (const m of src.matchAll(/>([^<>]+)</g)) {
     const crudo = m[1];
     if (!/\p{L}{2}/u.test(crudo) || /^\s*\{\{[^}]*\}\}\s*$/.test(crudo)) continue;
-    const nuevo = aVoseo(crudo);
+    const nuevo = bonoAPack(aVoseo(crudo));
     if (nuevo !== crudo) cambios.push([m.index + 1, m.index + 1 + crudo.length, nuevo, crudo]);
   }
   return cambios;
@@ -202,7 +212,7 @@ for (const abs of rutas) {
   if (vistos.has(rel) || ARCHIVOS_EXCLUIDOS.has(rel) || rel.startsWith('scripts/voseo/')) continue;
   vistos.add(rel);
   const src = readFileSync(abs, 'utf8');
-  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src) && !(esWebPublica(rel) && /\b(bono|plaza)s?\b/i.test(src))) continue;
+  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src) && !/\b[Bb]onos?\b/.test(src) && !(esWebPublica(rel) && /\b(bono|plaza)s?\b/i.test(src))) continue;
   const cambios = extname(abs) === '.html' ? cambiosEnHtml(src) : cambiosEnCodigo(rel, src, omitidas);
   if (!cambios.length) continue;
   archivosCambiados++;

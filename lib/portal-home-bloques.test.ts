@@ -37,7 +37,7 @@ test('DEFAULT_BLOQUES_POR_PANTALLA.home: ningún bloque de sistema llega oculto 
   assert.deepEqual(ocultos, []);
 });
 
-test('DEFAULT_BLOQUES_POR_PANTALLA: Clases y Bonos tienen un único bloque sistema', () => {
+test('DEFAULT_BLOQUES_POR_PANTALLA: Clases y Packs tienen un único bloque sistema', () => {
   assert.deepEqual(DEFAULT_BLOQUES_POR_PANTALLA.clases.map((b) => (b.kind === 'sistema' ? b.sistemaId : b.kind)), ['listadoClases']);
   assert.deepEqual(DEFAULT_BLOQUES_POR_PANTALLA.bonos.map((b) => (b.kind === 'sistema' ? b.sistemaId : b.kind)), ['listadoBonos']);
 });
@@ -351,7 +351,7 @@ test('BLOQUE_SISTEMA_LABEL derivado no cambia ni una coma — hay e2e que buscan
     invitarAmiga: 'Invitá a una amiga',
     contenidoEstudio: 'Contenido del estudio',
     listadoClases: 'Calendario de clases',
-    listadoBonos: 'Tu bono y accesos rápidos',
+    listadoBonos: 'Tu pack y accesos rápidos',
     tiraSemana: 'Tira de la semana',
     progresoSemanal: 'Progreso semanal',
     retos: 'Retos',
@@ -360,7 +360,7 @@ test('BLOQUE_SISTEMA_LABEL derivado no cambia ni una coma — hay e2e que buscan
     // que este oráculo detecte una divergencia futura entre los dos sitios.
     reservarPortada: 'Portada',
     reservarHorario: 'Horario y reservas',
-    reservarBonos: 'Bonos y membresías',
+    reservarBonos: 'Packs y membresías',
     reservarSobre: 'Sobre nosotros',
     reservarCifras: 'Cifras del estudio',
     reservarContacto: 'Contacto y pie',
@@ -721,7 +721,7 @@ test('un texto guardado por el estudio NO se pisa con el de fábrica', () => {
   assert.equal(c.antetitulo, 'Traé a quien quieras');
 });
 
-test('los módulos de Clases, Bonos, Progreso y Retos también tienen campos', () => {
+test('los módulos de Clases, Packs, Progreso y Retos también tienen campos', () => {
   for (const sis of ['listadoClases', 'listadoBonos', 'progresoSemanal', 'retos']) {
     assert.ok(getDefinicionBloque(sis)!.campos.length > 0, sis);
   }
@@ -734,7 +734,7 @@ test('⚠️ y sus porDefecto también SON los literales del render', () => {
   assert.equal(campo('listadoClases', 'vacioDia').porDefecto, 'No hay clases este día.');
   assert.equal(campo('listadoClases', 'vacioMias').porDefecto, 'Todavía no tenés ninguna clase reservada.');
   assert.equal(campo('listadoBonos', 'antetitulo').porDefecto, 'Saldo y planes');
-  assert.equal(campo('listadoBonos', 'titulo').porDefecto, 'Bonos');
+  assert.equal(campo('listadoBonos', 'titulo').porDefecto, 'Packs');
   assert.equal(campo('progresoSemanal', 'titulo').porDefecto, 'Tu semana');
   assert.equal(campo('retos', 'titulo').porDefecto, 'Retos');
 });
@@ -830,7 +830,7 @@ test('un bloque reordenable que el estudio quitó NO se le vuelve a meter', () =
   assert.equal(ids.includes('estaSemana'), false);
 });
 
-test('en Clases y Bonos no hay fijos: su lista guardada sale intacta', () => {
+test('en Clases y Packs no hay fijos: su lista guardada sale intacta', () => {
   const guardado = { draft: [{ id: 'l', kind: 'sistema', sistemaId: 'listadoClases' }], publicado: [] };
   assert.deepEqual(resolveBloquesPantalla(guardado, 'clases').draft.map((b) => b.id), ['l']);
 });

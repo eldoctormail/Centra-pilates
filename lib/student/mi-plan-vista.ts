@@ -137,7 +137,7 @@ export function textoRecuperaciones(r: { disponibles: number; proximaCaducidad: 
 // ── La tienda ───────────────────────────────────────────────────────────────
 
 const NOMBRE_FAMILIA: [FamiliaProducto, string][] = [
-  ['bono', 'bonos'], ['suscripcion', 'cuotas'], ['suelta', 'clases sueltas'], ['servicio', 'sesiones'], ['producto', 'productos'],
+  ['bono', 'packs'], ['suscripcion', 'cuotas'], ['suelta', 'clases sueltas'], ['servicio', 'sesiones'], ['producto', 'productos'],
 ];
 
 /** «Bonos, cuotas y clases sueltas»: lo que de verdad vende ESTE estudio, en el orden de la tienda. `null` = nada. */
@@ -226,7 +226,7 @@ export function lineaRecibo(p: Pick<Pago, 'concepto' | 'vence'>, hoy: string): s
 
 /** «Ver tu cuota» o «Ver tu bono» según lo que es (la palabra de cada cosa, nunca «bono» para una cuota). */
 export function verLoQueEs(b: Pick<Bono, 'creditosTotales' | 'tipoPlan'> | null | undefined): string {
-  return esCuota(b) ? 'Ver tu cuota' : 'Ver tu bono';
+  return esCuota(b) ? 'Ver tu cuota' : 'Ver tu pack';
 }
 
 /**

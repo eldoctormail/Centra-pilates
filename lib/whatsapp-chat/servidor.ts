@@ -170,7 +170,7 @@ async function reservar(c: Contexto, socia: Socia, sesionId: string) {
   if ('error' in res) {
     // El texto del rechazo ya es el que ve la alumna en su app («Esta clase está completa», «No tienes un plan que cubra
     // esta clase»…). Si lo que le falta es comprar algo, la salida es la app: por aquí no se cobra.
-    await enviarWhatsAppTexto(c.creds, c.de, `${res.error}${c.urlApp ? `\n\nSi necesitás un plan o un bono, lo tenés en tu app: ${c.urlApp}` : ''}`);
+    await enviarWhatsAppTexto(c.creds, c.de, `${res.error}${c.urlApp ? `\n\nSi necesitás un plan o un pack, lo tenés en tu app: ${c.urlApp}` : ''}`);
     return;
   }
   const enEspera = res.estado === 'LISTA_ESPERA';

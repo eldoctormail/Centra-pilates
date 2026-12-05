@@ -33,25 +33,25 @@ async function montar(page: Page, ajustar: (f: Record<string, unknown>) => void 
 
 /** Bono acotado a un tipo de clase distinto al de la sesión del fixture (tc-r). */
 function bonoQueNoCubre(f: Record<string, unknown>) {
-  f.planesTarifa = [{ id: 'plan-mat', studioId: STUDIO_ID, nombre: 'Bono Mat 10', precio: 90, sesiones: 10, activo: true, tipo: 'BONO', tiposClaseIds: ['tc-mat'] }];
+  f.planesTarifa = [{ id: 'plan-mat', studioId: STUDIO_ID, nombre: 'Pack Mat 10', precio: 90, sesiones: 10, activo: true, tipo: 'BONO', tiposClaseIds: ['tc-mat'] }];
   const socia = f.socia as Record<string, unknown>;
   socia.suscripciones = [{ id: 'sus-mat', studioId: STUDIO_ID, socioId: 'socio-e2e-1', planId: 'plan-mat', estado: 'ACTIVA', sesionesRestantes: 8, fechaInicio: '2026-08-01', fechaFin: null }];
 }
 
 test.describe('Student PWA · resto de la auditoría', () => {
-  test('un bono que NO cubre este tipo de clase no promete «no pagás nada hoy»', async ({ page }) => {
+  test('un pack que NO cubre este tipo de clase no promete «no pagás nada hoy»', async ({ page }) => {
     await montar(page, bonoQueNoCubre);
     await page.goto(`${base}/reservar/${SESION_ID}`);
     await page.getByRole('button', { name: /^Reservar clase$/ }).first().click({ timeout: 30_000 });
     // El bono es de Mat y la clase es Reformer: se dice, en vez de prometer. En la HOJA: con «exigir plan» en el payload
     // (como en producción) la tarjeta «Cómo vienes» de detrás trae la misma nota (`notaSinBono`).
-    await expect(page.getByLabel('Reservar clase').getByText(/tu bono no incluye este tipo de clase/i)).toBeVisible();
+    await expect(page.getByLabel('Reservar clase').getByText(/tu pack no incluye este tipo de clase/i)).toBeVisible();
     await expect(page.getByText(/no pagás nada hoy/i)).toHaveCount(0);
   });
 
-  test('un bono SIN tipos acotados sigue cubriendo cualquier clase', async ({ page }) => {
+  test('un pack SIN tipos acotados sigue cubriendo cualquier clase', async ({ page }) => {
     await montar(page, (f) => {
-      f.planesTarifa = [{ id: 'plan-gen', studioId: STUDIO_ID, nombre: 'Bono 10', precio: 90, sesiones: 10, activo: true, tipo: 'BONO' }];
+      f.planesTarifa = [{ id: 'plan-gen', studioId: STUDIO_ID, nombre: 'Pack 10', precio: 90, sesiones: 10, activo: true, tipo: 'BONO' }];
       (f.socia as Record<string, unknown>).suscripciones = [{ id: 'sus-gen', studioId: STUDIO_ID, socioId: 'socio-e2e-1', planId: 'plan-gen', estado: 'ACTIVA', sesionesRestantes: 8, fechaInicio: '2026-08-01', fechaFin: null }];
     });
     await page.goto(`${base}/reservar/${SESION_ID}`);

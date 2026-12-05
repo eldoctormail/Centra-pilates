@@ -22,7 +22,7 @@ const MARCA = '#4B2E83';
 async function montar(page: Page, restantes: number | null, estado = 'ACTIVA') {
   await sembrarSociaLista(page);
   const f = fixtureSociaLista() as unknown as Record<string, unknown>;
-  f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
+  f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
   (f.socia as Record<string, unknown>).suscripciones = [{
     id: 'sus-1', socioId: SOCIO_ID, planId: 'plan-bono', estado,
     sesionesRestantes: restantes, fechaInicio: '2026-08-01', fechaFin: '2026-12-31',
@@ -41,7 +41,7 @@ async function montar(page: Page, restantes: number | null, estado = 'ACTIVA') {
  * con un anillo en vez de barra: su progreso es `anillo-progreso`. Uno caducado o cancelado sigue con su tarjeta y su `.bar`.
  */
 async function colores(page: Page) {
-  await expect(page.getByText('Bono 8 sesiones').first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Pack 8 sesiones').first()).toBeVisible({ timeout: 30_000 });
   return page.evaluate(() => {
     const anillo = document.querySelector('[data-testid="anillo-progreso"]');
     const i = anillo ?? document.querySelector('.bar > i');
@@ -73,7 +73,7 @@ function aRgb(hex: string) {
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 }
 
-test.describe('Student PWA · la barra de un bono', () => {
+test.describe('Student PWA · la barra de un pack', () => {
   test.describe.configure({ timeout: 120_000 });
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -95,7 +95,7 @@ test.describe('Student PWA · la barra de un bono', () => {
     expect(c.relleno, 'le queda una y el anillo celebra').toBe(aRgb(c.aviso));
   });
 
-  test('un bono expirado no se pinta de la marca: no queda nada que gastar', async ({ page }) => {
+  test('un pack expirado no se pinta de la marca: no queda nada que gastar', async ({ page }) => {
     // Conserva su porcentaje —pudo caducar con sesiones dentro— así que del
     // color de marca parecería disponible.
     await montar(page, 5, 'CANCELADA');

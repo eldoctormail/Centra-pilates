@@ -133,7 +133,7 @@ test('pide confirmación antes de cancelar nada, y manda el rango real', async (
   expect(cuerpo.hasta).toBe('2026-08-16');
   // Hecho: el cajón se cierra y se cuenta qué ha pasado.
   await expect(cajon(page)).toHaveCount(0);
-  await expect(page.getByText('7 días cerrados · 12 clases canceladas · 30 bonos prorrogados')).toBeVisible();
+  await expect(page.getByText('7 días cerrados · 12 clases canceladas · 30 packs prorrogados')).toBeVisible();
 });
 
 // ─── La lista de cierres puestos, y quitar uno ───────────────────────────────

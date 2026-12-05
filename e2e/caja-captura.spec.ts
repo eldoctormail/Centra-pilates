@@ -25,8 +25,8 @@ const CATALOGO = {
     { id: 'p4', nombre: 'Toalla', descripcion: null, categoria: 'PRODUCTO', precio: 18, activo: true, stock: null, stockMinimo: 0, ivaPct: 21, imagenUrl: null, sku: null, codigoBarras: null },
   ],
   planes: [
-    { id: 'pl1', nombre: 'Bono Reformer 10', descripcion: null, precio: 80, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 },
-    { id: 'pl2', nombre: 'Bono Mat 5', descripcion: null, precio: 45, tipo: 'BONO', sesiones: 5, validezDias: 60, ivaPct: 21 },
+    { id: 'pl1', nombre: 'Pack Reformer 10', descripcion: null, precio: 80, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 },
+    { id: 'pl2', nombre: 'Pack Mat 5', descripcion: null, precio: 45, tipo: 'BONO', sesiones: 5, validezDias: 60, ivaPct: 21 },
     { id: 'pl3', nombre: 'Clase suelta', descripcion: null, precio: 15, tipo: 'PUNTUAL', sesiones: 1, validezDias: 30, ivaPct: 21 },
     { id: 'pl4', nombre: 'Mensual ilimitado', descripcion: null, precio: 89, tipo: 'MENSUAL', sesiones: null, validezDias: null, ivaPct: 21 },
   ],
@@ -62,7 +62,7 @@ test('captura del TPV', async ({ page }) => {
   await page.getByPlaceholder(/Buscar artículo/i).waitFor({ timeout: 30_000 });
   await page.screenshot({ path: 'test-results/pos-vacio.png' });
 
-  await page.getByRole('button', { name: /^Bono Reformer 10/ }).click();
+  await page.getByRole('button', { name: /^Pack Reformer 10/ }).click();
   await page.getByRole('button', { name: /^Calcetines Pilates/ }).click();
   await page.getByRole('button', { name: /^Calcetines Pilates/ }).click();
   await page.getByPlaceholder(/Buscar artículo/i).fill('María');

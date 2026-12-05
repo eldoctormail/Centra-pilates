@@ -11,7 +11,7 @@ test('con cliente, la cuota se cobra', () => {
   assert.equal(cuotaSinClienta(['MENSUAL'], 'soc-1'), false);
 });
 
-test('un bono o una clase suelta sin cliente SÍ (quedan «por asignar», a propósito)', () => {
+test('un pack o una clase suelta sin cliente SÍ (quedan «por asignar», a propósito)', () => {
   assert.equal(cuotaSinClienta(['BONO'], null), false);
   assert.equal(cuotaSinClienta(['PUNTUAL'], null), false);
   assert.equal(cuotaSinClienta([], null), false);

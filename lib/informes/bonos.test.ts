@@ -26,7 +26,7 @@ test('«a punto de caducar»: activa, con sesiones y con fin dentro del tramo, l
   assert.equal(bonoPorCaducar(sus('a', 's', 'bono10', 3, '2026-11-14T22:00:00+00:00'), tramo), true);
 });
 
-test('el estado de los bonos: vivos y sesiones de saldoSesionesBono, y los que caducan en 30 días', () => {
+test('el estado de los packs: vivos y sesiones de saldoSesionesBono, y los que caducan en 30 días', () => {
   const e = estadoDeLosBonos([
     sus('b1', 'ana', 'bono10', 6, '2026-12-14'), // vivo, caduca en 60 días
     sus('b2', 'ana', 'suelta', 1, '2026-11-12'), // vivo, caduca en 28 días
@@ -42,7 +42,7 @@ test('el estado de los bonos: vivos y sesiones de saldoSesionesBono, y los que c
   assert.equal(DIAS_CADUCAN_PRONTO, 30);
 });
 
-test('sin bonos, todo a cero (y no se inventa nada)', () => {
+test('sin packs, todo a cero (y no se inventa nada)', () => {
   const e = estadoDeLosBonos([sus('c1', 'lia', 'mensual', null, '2026-11-01')], PLANES, HOY);
   assert.deepEqual(e, { vivos: 0, sesionesQueQuedan: 0, caducanPronto: [], sesionesQueCaducan: 0 });
 });
@@ -51,7 +51,7 @@ test('la regla es la de leerBonosPorCaducar: si cambia el filtro SQL, esto falla
   // El aviso automático y el asistente leen «a punto de caducar» con esta consulta.
   // Informes aplica el mismo filtro en el navegador: las dos tienen que decir lo mismo.
   const src = readFileSync(new URL('../notificaciones/bonos-inactivas-cron.ts', import.meta.url), 'utf8');
-  const cuerpo = src.slice(src.indexOf('export async function leerBonosPorCaducar('), src.indexOf('async function bonos('));
+  const cuerpo = src.slice(src.indexOf('export async function leerBonosPorCaducar('), src.indexOf('async function packs('));
   assert.match(cuerpo, /\.eq\('estado', 'ACTIVA'\)/);
   assert.match(cuerpo, /\.not\('sesiones_restantes', 'is', null\)\.gt\('sesiones_restantes', 0\)/);
   assert.match(cuerpo, /\.not\('fecha_fin', 'is', null\)\.gte\('fecha_fin', tramo\.desde\)\.lte\('fecha_fin', tramo\.hasta\)/);

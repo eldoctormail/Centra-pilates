@@ -20,7 +20,7 @@ test('el momento de un cierre: los dos extremos cuentan como días cerrados', ()
   assert.equal(momentoCierre({ desde: '2026-12-10', hasta: '2026-12-19' }, hoy), 'pasado');
 });
 
-test('uno que viene se quita, y la confirmación dice que las clases y los bonos no vuelven atrás', () => {
+test('uno que viene se quita, y la confirmación dice que las clases y los packs no vuelven atrás', () => {
   const a = accionCierre({ desde: '2026-12-24', hasta: '2026-12-26' }, hoy)!;
   assert.equal(a.momento, 'proximo');
   assert.equal(a.boton, 'Quitar este cierre');
@@ -50,7 +50,7 @@ test('la advertencia no promete nada de lo que no se hace', () => {
   assert.match(LO_QUE_NO_VUELVE, /no se avisa a nadie/);
   // Y dice qué pasa con los días de más si el cierre se vuelve a poner: no se
   // suman otra vez (prorrogar_por_cierre, ver prorroga-una-vez.test.ts).
-  assert.match(LO_QUE_NO_VUELVE, /Si volvés a cerrar esos días, a los bonos no se les suman otra vez\./);
+  assert.match(LO_QUE_NO_VUELVE, /Si volvés a cerrar esos días, a los packs no se les suman otra vez\./);
 });
 
 test('reparte: los que vienen del más cercano al más lejano; los pasados, el más reciente primero', () => {

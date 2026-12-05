@@ -4,11 +4,11 @@ import { AyudaResultado } from '@/components/ayuda/AyudaPasos';
 export default function Contenido() {
   return (
     <>
-      <p>Centra soporta tres tipos de plan, y podés combinarlos: un cliente puede tener a la vez, por ejemplo, una cuota y un bono suelto.</p>
+      <p>Centra soporta tres tipos de plan, y podés combinarlos: un cliente puede tener a la vez, por ejemplo, una cuota y un pack suelto.</p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, margin: '20px 0' }}>
         {[
-          ['Bono de sesiones', 'Un número fijo de clases para consumir antes de una fecha de caducidad. Ideal para quien no viene cada semana.'],
+          ['Pack de sesiones', 'Un número fijo de clases para consumir antes de una fecha de caducidad. Ideal para quien no viene cada semana.'],
           ['Cuota', 'Acceso recurrente que se cobra sola cada mes, trimestre, semestre o año, con o sin límite de clases.'],
           ['Clase suelta', 'Un pago único, sin renovación — para quien prueba tu estudio por primera vez.'],
         ].map(([tipo, texto]) => (
@@ -21,7 +21,7 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Limitar un plan a un tipo de clase</h2>
       <p>
-        Cualquiera de los tres puede restringirse a un tipo de clase concreto (por ejemplo, un bono solo válido para
+        Cualquiera de los tres puede restringirse a un tipo de clase concreto (por ejemplo, un pack solo válido para
         &ldquo;Reformer&rdquo;) en vez de cubrir todas tus clases por igual.</p>
 
       <AyudaResultado>

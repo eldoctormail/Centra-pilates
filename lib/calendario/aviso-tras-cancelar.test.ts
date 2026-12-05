@@ -17,10 +17,10 @@ test('un cliente sin avisar vendrá a una clase que no existe: en rojo, lo que h
   assert.match(avisoTrasCancelar({ ...CLASE, avisadas: 0, sinAvisar: 2 }).texto, /^A 2 clientes no les ha llegado el aviso: escribiles o llamalas\./);
 });
 
-test('una sesión que no volvió al bono: en rojo, el problema antes que la confirmación', () => {
-  const r = avisoTrasCancelar({ ...CLASE, avisadas: 3, sinAvisar: 0, avisoBono: 'No hemos podido devolver la sesión al bono de un cliente. Revisalo a mano.' });
+test('una sesión que no volvió al pack: en rojo, el problema antes que la confirmación', () => {
+  const r = avisoTrasCancelar({ ...CLASE, avisadas: 3, sinAvisar: 0, avisoBono: 'No hemos podido devolver la sesión al pack de un cliente. Revisalo a mano.' });
   assert.equal(r.error, true);
-  assert.equal(r.texto, 'No hemos podido devolver la sesión al bono de un cliente. Revisalo a mano. La clase sí está cancelada.');
+  assert.equal(r.texto, 'No hemos podido devolver la sesión al pack de un cliente. Revisalo a mano. La clase sí está cancelada.');
 });
 
 test('sin cancelar sus reservas: en rojo y dice qué hacer', () => {

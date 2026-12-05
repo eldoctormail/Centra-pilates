@@ -61,7 +61,7 @@ async function montar(page: Page, opts: { factura?: boolean } = {}) {
   const f = fixtureSociaLista() as unknown as Record<string, unknown>;
   const socia = f.socia as Record<string, unknown>;
   socia.recibos = [{
-    id: 'rec-1', studioId: STUDIO_ID, socioId: 'socio-e2e-1', concepto: 'Bono 10 clases',
+    id: 'rec-1', studioId: STUDIO_ID, socioId: 'socio-e2e-1', concepto: 'Pack 10 clases',
     importe: 100, estado: 'COBRADO', fechaCobro: '2026-08-01', fechaVencimiento: '2026-08-01',
     metodoCobro: 'Tarjeta',
   }];

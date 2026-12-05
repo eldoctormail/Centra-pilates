@@ -111,7 +111,7 @@ test('pierdeBonoAlCancelar: la regla del servidor (tardía y sin devolución), y
 
 test('textoConfirmarCancelar: sin ventana no promete «gratis hasta 0h antes»', () => {
   assert.equal(textoConfirmarCancelar({ espera: true, pierdeBono: false, ventana: 12 }), '¿Querés salir de la lista de espera de esta clase?');
-  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: true, ventana: 12 }), '¿Querés cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del bono.');
+  assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: true, ventana: 12 }), '¿Querés cancelar esta reserva? Con menos de 12h de antelación no se te devolverá la sesión del pack.');
   assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: false, ventana: 12 }), '¿Querés cancelar esta reserva? Es gratis hasta 12h antes.');
   assert.equal(textoConfirmarCancelar({ espera: false, pierdeBono: false, ventana: 0 }), '¿Querés cancelar esta reserva?');
 });

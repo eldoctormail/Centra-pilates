@@ -4,7 +4,7 @@ import { calcularEstadoSuscripcion, textoCaducidad } from './suscripcion-estado.
 import type { PlanTarifa, Suscripcion } from './types.ts';
 
 const plan = (o: Partial<PlanTarifa> & { id: string }): PlanTarifa => ({
-  studioId: 's', nombre: 'Bono 10', descripcion: null, precio: 175, tipo: 'BONO', sesiones: 10, activo: true, ...o,
+  studioId: 's', nombre: 'Pack 10', descripcion: null, precio: 175, tipo: 'BONO', sesiones: 10, activo: true, ...o,
 } as PlanTarifa);
 
 const sus = (o: Partial<Suscripcion> = {}): Suscripcion => ({
@@ -25,7 +25,7 @@ test('PAUSADA/CANCELADA/EXPIRADA no calculan countdown de caducidad', () => {
   assert.deepEqual(calcularEstadoSuscripcion(sus({ estado: 'EXPIRADA' }), plan({ id: 'p1' }), HOY), { kind: 'expirada' });
 });
 
-test('un bono manual (sin stripeSubscriptionId) cuenta clases restantes y días a caducar', () => {
+test('un pack manual (sin stripeSubscriptionId) cuenta clases restantes y días a caducar', () => {
   const e = calcularEstadoSuscripcion(
     sus({ sesionesRestantes: 7, fechaFin: '2026-08-28' }),
     plan({ id: 'p1', sesiones: 10 }),
@@ -35,7 +35,7 @@ test('un bono manual (sin stripeSubscriptionId) cuenta clases restantes y días 
   assert.equal(textoCaducidad(e), 'Caduca en 18 días');
 });
 
-test('bono con ≤3 días o ≤2 clases se marca urgente', () => {
+test('pack con ≤3 días o ≤2 clases se marca urgente', () => {
   const porDias = calcularEstadoSuscripcion(sus({ sesionesRestantes: 8, fechaFin: '2026-08-12' }), plan({ id: 'p1' }), HOY);
   assert.equal(porDias.kind === 'bono' && porDias.urgente, true);
 
@@ -43,7 +43,7 @@ test('bono con ≤3 días o ≤2 clases se marca urgente', () => {
   assert.equal(porSesiones.kind === 'bono' && porSesiones.urgente, true);
 });
 
-test('bono caducado (fechaFin en el pasado) lo dice en negativo, no como "urgente que llega"', () => {
+test('pack caducado (fechaFin en el pasado) lo dice en negativo, no como "urgente que llega"', () => {
   const e = calcularEstadoSuscripcion(sus({ sesionesRestantes: 3, fechaFin: '2026-08-08' }), plan({ id: 'p1' }), HOY);
   assert.equal(e.kind === 'bono' && e.caducado, true);
   assert.equal(textoCaducidad(e), 'Caducado hace 2 días');
@@ -57,7 +57,7 @@ test('caduca hoy y caduca en 1 día usan singular/plural correctos', () => {
   assert.equal(textoCaducidad(manana), 'Caduca en 1 día');
 });
 
-test('bono sin fecha_fin no tiene countdown que mostrar', () => {
+test('pack sin fecha_fin no tiene countdown que mostrar', () => {
   const e = calcularEstadoSuscripcion(sus({ sesionesRestantes: 5 }), plan({ id: 'p1' }), HOY);
   assert.equal(e.kind === 'bono' && e.diasCaduca, null);
   assert.equal(textoCaducidad(e), null);

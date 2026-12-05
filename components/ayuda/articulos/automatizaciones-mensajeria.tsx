@@ -37,7 +37,7 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Esto es lo que mandás <strong>vos</strong>. Lo que sale solo —recordatorios, avisos de bono a punto de
+        Esto es lo que mandás <strong>vos</strong>. Lo que sale solo —recordatorios, avisos de pack a punto de
         acabar— lo hace Centra de serie, sin configurar nada (ver{' '}
         <Link href="/ayuda/automatizaciones/recordatorios-automaticos" style={{ color: 'inherit', textDecoration: 'underline' }}>avisos automáticos</Link>), y lo que ya se ha
         enviado se comprueba en el{' '}

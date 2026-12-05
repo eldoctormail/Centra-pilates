@@ -89,7 +89,7 @@ test('con la flecha, el mes pasado cerrado frente al de antes entero, y por qué
   await expect(titular).toContainText(`(${euros(100)})`);
 
   const motivos = page.getByTestId('informe-motivos');
-  for (const [motivo, n] of [['Bonos', 130], ['Clases sueltas', 15], ['Caja (TPV)', 25], ['Sesiones privadas', 30], ['Cuotas', 0]] as const) {
+  for (const [motivo, n] of [['Packs', 130], ['Clases sueltas', 15], ['Caja (TPV)', 25], ['Sesiones privadas', 30], ['Cuotas', 0]] as const) {
     await expect(motivos.locator('div').filter({ hasText: motivo }).first()).toContainText(euros(n));
   }
   // Pagaron dos clientas, 175 € entre las dos (la caja sin clienta no cuenta): 87,50 €.

@@ -80,7 +80,7 @@ export async function bonosPorCaducar(input: EntradaBonos, ctx: ContextoHerramie
   const conSocia = bonos.filter(b => b.socio_id)
     .sort((a, b) => a.fecha_fin.localeCompare(b.fecha_fin) || a.id.localeCompare(b.id));
   const primeros = conSocia.slice(0, MAX_FILAS).map(b => ({
-    id: b.id, ref: ctx.refs.socia(b.socio_id!), plan: (b.plan_id && plan.get(b.plan_id)) || 'Bono',
+    id: b.id, ref: ctx.refs.socia(b.socio_id!), plan: (b.plan_id && plan.get(b.plan_id)) || 'Pack',
     restantes: b.sesiones_restantes, caduca: diaLargo(b.fecha_fin.slice(0, 10)),
   }));
   return {
@@ -92,7 +92,7 @@ export async function bonosPorCaducar(input: EntradaBonos, ctx: ContextoHerramie
     },
     bloques: [{
       tipo: 'bonos',
-      titulo: `Bonos que caducan en ${input.dias} días`,
+      titulo: `Packs que caducan en ${input.dias} días`,
       href: '/clientas',
       total: conSocia.length,
       bonos: primeros.map(b => ({ suscripcionId: b.id, alumna: b.ref, plan: b.plan, restantes: b.restantes, caduca: b.caduca })),

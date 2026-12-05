@@ -21,8 +21,8 @@ const base = `/portal/${SLUG}`;
 const json = (b: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(b) });
 
 const PLANES = [
-  { id: 'plan-bono8', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
-  { id: 'plan-bono4', studioId: STUDIO_ID, nombre: 'Bono 4 sesiones', tipo: 'BONO', sesiones: 4, precio: 56, activo: true },
+  { id: 'plan-bono8', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
+  { id: 'plan-bono4', studioId: STUDIO_ID, nombre: 'Pack 4 sesiones', tipo: 'BONO', sesiones: 4, precio: 56, activo: true },
   { id: 'plan-mes', studioId: STUDIO_ID, nombre: 'Mensual ilimitado', tipo: 'MENSUAL', sesiones: null, precio: 89, activo: true, periodicidadMeses: 1 },
   { id: 'plan-suelta', studioId: STUDIO_ID, nombre: 'Clase suelta', tipo: 'PUNTUAL', sesiones: 1, precio: 16, activo: true },
 ];
@@ -50,12 +50,12 @@ const recibo = (id: string, importe: number, estado: string, fecha: string) => (
 
 // ── Comprar ────────────────────────────────────────────────────────────────
 
-test('la tienda dice lo que sale cada clase, para poder comparar bonos', async ({ page }) => {
+test('la tienda dice lo que sale cada clase, para poder comparar packs', async ({ page }) => {
   await montar(page);
   await page.goto(`${base}/comprar`);
 
-  const bono8 = page.locator('article').filter({ hasText: 'Bono 8 sesiones' });
-  const bono4 = page.locator('article').filter({ hasText: 'Bono 4 sesiones' });
+  const bono8 = page.locator('article').filter({ hasText: 'Pack 8 sesiones' });
+  const bono4 = page.locator('article').filter({ hasText: 'Pack 4 sesiones' });
   await expect(bono8.getByTestId('precio-por-clase')).toHaveText('12 €/clase');
   await expect(bono4.getByTestId('precio-por-clase')).toHaveText('14 €/clase');
 });

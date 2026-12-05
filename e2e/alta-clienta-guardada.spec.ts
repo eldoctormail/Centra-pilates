@@ -25,7 +25,7 @@ const STUDIO_ROW = {
 };
 
 const PLANES = [
-  { id: 'plan-1', studio_id: STUDIO_ID, nombre: 'Bono 10 sesiones', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, limite_semanal: null, activo: true },
+  { id: 'plan-1', studio_id: STUDIO_ID, nombre: 'Pack 10 sesiones', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, limite_semanal: null, activo: true },
 ];
 
 function json(route: Route, body: unknown, status = 200) {
@@ -111,7 +111,7 @@ test.describe('El alta de un cliente solo cuenta si se guarda', () => {
     await expect(page.getByText('María Soler Puig')).toHaveCount(0);
   });
 
-  test('si la BD acepta, guardá en orden: primero la socia, luego su bono', async ({ page }) => {
+  test('si la BD acepta, guardá en orden: primero la socia, luego su pack', async ({ page }) => {
     const escrituras = await montar(page);
     await rellenarAlta(page, true);
 

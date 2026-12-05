@@ -418,7 +418,7 @@ function FormGastar({ t, onCerrar, onHecho }: { t: Vista; onCerrar: () => void; 
 
         <div>
           <label htmlFor="rg-gastar-nota" className={etiqueta}>Nota (opcional)</label>
-          <input id="rg-gastar-nota" className={campo} maxLength={300} value={nota} onChange={e => setNota(e.target.value)} placeholder="Por ejemplo, bono de 10 clases" />
+          <input id="rg-gastar-nota" className={campo} maxLength={300} value={nota} onChange={e => setNota(e.target.value)} placeholder="Por ejemplo, pack de 10 clases" />
           <p className="text-[12px] text-muted-foreground mt-1.5">Queda en el historial de la tarjeta junto a tu nombre.</p>
         </div>
 

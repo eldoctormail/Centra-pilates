@@ -24,7 +24,7 @@ function delServidor(subs: CuotaMin[], planes: PlanCuotaMin[], tipoClaseId: stri
 
 const CASOS: { nombre: string; subs: CuotaMin[]; planes: PlanCuotaMin[]; tipo: string | null }[] = [
   { nombre: 'una cuota mensual activa', subs: [suscripcion('m')], planes: [plan('m', 'MENSUAL')], tipo: 'tc-r' },
-  { nombre: 'un bono, aunque esté activo', subs: [suscripcion('b')], planes: [plan('b', 'BONO')], tipo: 'tc-r' },
+  { nombre: 'un pack, aunque esté activo', subs: [suscripcion('b')], planes: [plan('b', 'BONO')], tipo: 'tc-r' },
   { nombre: 'un plan de clase suelta', subs: [suscripcion('p')], planes: [plan('p', 'PUNTUAL')], tipo: 'tc-r' },
   { nombre: 'sin ninguna suscripción', subs: [], planes: [plan('m', 'MENSUAL')], tipo: 'tc-r' },
   { nombre: 'una cuota cancelada', subs: [suscripcion('m', { estado: 'CANCELADA' })], planes: [plan('m', 'MENSUAL')], tipo: 'tc-r' },
@@ -33,7 +33,7 @@ const CASOS: { nombre: string; subs: CuotaMin[]; planes: PlanCuotaMin[]; tipo: s
   { nombre: 'una cuota acotada a otro tipo de clase', subs: [suscripcion('m')], planes: [plan('m', 'MENSUAL', ['tc-mat'])], tipo: 'tc-r' },
   { nombre: 'una cuota acotada a este tipo de clase', subs: [suscripcion('m')], planes: [plan('m', 'MENSUAL', ['tc-r'])], tipo: 'tc-r' },
   { nombre: 'una cuota que apunta a un plan que ya no está', subs: [suscripcion('borrado')], planes: [plan('m', 'MENSUAL')], tipo: 'tc-r' },
-  { nombre: 'un bono y, además, una cuota', subs: [suscripcion('b'), suscripcion('m')], planes: [plan('b', 'BONO'), plan('m', 'MENSUAL')], tipo: 'tc-r' },
+  { nombre: 'un pack y, además, una cuota', subs: [suscripcion('b'), suscripcion('m')], planes: [plan('b', 'BONO'), plan('m', 'MENSUAL')], tipo: 'tc-r' },
   { nombre: 'una clase sin tipo', subs: [suscripcion('m')], planes: [plan('m', 'MENSUAL', ['tc-mat'])], tipo: null },
 ];
 

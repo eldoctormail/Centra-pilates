@@ -244,7 +244,7 @@ test('renovación es la marca del recibo, no el texto del concepto', () => {
   assert.equal(esRenovacion({ es_renovacion: null }), false);
   assert.equal(esRenovacion(null), false);
   // Un concepto «Renovación …» sin la marca no cuenta.
-  assert.equal(esRenovacion({ es_renovacion: null, concepto: 'Renovación Bono 10' } as { es_renovacion: null }), false);
+  assert.equal(esRenovacion({ es_renovacion: null, concepto: 'Renovación Pack 10' } as { es_renovacion: null }), false);
 });
 
 test('el ref_id de los créditos de renovación es el id del recibo (la RPC lo exige)', () => {

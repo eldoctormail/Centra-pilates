@@ -151,7 +151,7 @@ export function pierdeBonoAlCancelar(
  */
 export function textoConfirmarCancelar(o: { espera: boolean; pierdeBono: boolean; ventana: number }): string {
   if (o.espera) return '¿Querés salir de la lista de espera de esta clase?';
-  if (o.pierdeBono) return `¿Querés cancelar esta reserva? Con menos de ${o.ventana}h de antelación no se te devolverá la sesión del bono.`;
+  if (o.pierdeBono) return `¿Querés cancelar esta reserva? Con menos de ${o.ventana}h de antelación no se te devolverá la sesión del pack.`;
   if (o.ventana > 0) return `¿Querés cancelar esta reserva? Es gratis hasta ${o.ventana}h antes.`;
   return '¿Querés cancelar esta reserva?';
 }

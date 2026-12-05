@@ -18,7 +18,7 @@ function sus(p: Partial<Suscripcion> & Pick<Suscripcion, 'socioId' | 'planId'>):
   };
 }
 function plan(p: Partial<PlanTarifa> & Pick<PlanTarifa, 'id' | 'tipo'>): PlanTarifa {
-  return { studioId: 'e1', nombre: 'Bono 10', descripcion: null, precio: 100, sesiones: 10, validezDias: null, limiteSemanal: null, activo: true, ...p };
+  return { studioId: 'e1', nombre: 'Pack 10', descripcion: null, precio: 100, sesiones: 10, validezDias: null, limiteSemanal: null, activo: true, ...p };
 }
 
 // ── bonoConsumible ───────────────────────────────────────────────────────────
@@ -53,7 +53,7 @@ test('bonoConsumible null si el plan es MENSUAL (no de sesiones)', () => {
 // la razón, y el cobro descontaba de otro DISTINTO que estaba vacío. Ninguna de
 // las dos funciones estaba mal por separado — y por eso ningún test de una sola
 // de ellas lo habría cazado.
-test('la puerta y el cobro coinciden: si hay saldo, ambas lo ven en el MISMO bono', () => {
+test('la puerta y el cobro coinciden: si hay saldo, ambas lo ven en el MISMO pack', () => {
   const suscripciones = [
     sus({ id: 'sus-aaa', socioId: 'a', planId: 'p1', sesionesRestantes: 0 }),
     sus({ id: 'sus-zzz', socioId: 'a', planId: 'p1', sesionesRestantes: 4 }),
@@ -63,7 +63,7 @@ test('la puerta y el cobro coinciden: si hay saldo, ambas lo ven en el MISMO bon
   assert.equal(bonoConsumible('a', suscripciones, planes)?.suscripcion.id, 'sus-zzz');
 });
 
-test('sin ningún bono con saldo, ni la puerta deja entrar ni el cobro elige nada', () => {
+test('sin ningún pack con saldo, ni la puerta deja entrar ni el cobro elige nada', () => {
   const suscripciones = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: 0 })];
   const planes = [plan({ id: 'p1', tipo: 'BONO' })];
   assert.equal(tieneEntitlementActivo('a', suscripciones, planes, '2026-08-11'), false);
@@ -80,7 +80,7 @@ test('bonoConsumible acepta plan PUNTUAL', () => {
   assert.ok(bonoConsumible('a', suscripciones, [plan({ id: 'p1', tipo: 'PUNTUAL' })]));
 });
 
-test('bonoConsumible ignora un bono ACTIVA pero caducado (fechaFin < hoy)', () => {
+test('bonoConsumible ignora un pack ACTIVA pero caducado (fechaFin < hoy)', () => {
   const suscripciones = [sus({ socioId: 'a', planId: 'p1', fechaFin: '2026-07-01' })];
   assert.equal(bonoConsumible('a', suscripciones, [plan({ id: 'p1', tipo: 'BONO' })], '2026-07-25'), null);
 });
@@ -96,7 +96,7 @@ test('bonoConsumible con varias activas elige la que caduca antes (determinista)
 
 // Decisión cerrada (motor de derechos): con varios bonos que cubren la clase manda la ESPECIFICIDAD,
 // luego la caducidad, luego el id. Su gemela en SQL es `elegir_bono_consumible` (migr 20261002134242).
-test('bonoConsumible: el bono acotado a ese tipo de clase se gasta antes que el general, aunque caduque después', () => {
+test('bonoConsumible: el pack acotado a ese tipo de clase se gasta antes que el general, aunque caduque después', () => {
   const suscripciones = [
     sus({ id: 'sus-general', socioId: 'a', planId: 'p-todo', fechaFin: '2026-08-01' }),
     sus({ id: 'sus-reformer', socioId: 'a', planId: 'p-reformer', fechaFin: '2026-12-31' }),
@@ -112,7 +112,7 @@ test('bonoConsumible: el bono acotado a ese tipo de clase se gasta antes que el 
   assert.equal(bonoDevolvible('a', suscripciones, planes, '2026-07-25', 'tc-reformer')?.suscripcion.id, 'sus-reformer');
 });
 
-test('bonoConsumible: entre dos bonos igual de específicos sigue mandando la caducidad, y después el id', () => {
+test('bonoConsumible: entre dos packs igual de específicos sigue mandando la caducidad, y después el id', () => {
   const planes = [
     plan({ id: 'p1', tipo: 'BONO', tiposClaseIds: ['tc-reformer'] }),
     plan({ id: 'p2', tipo: 'BONO', tiposClaseIds: ['tc-reformer', 'tc-mat'] }),
@@ -147,7 +147,7 @@ test('calcularConsumoBono nunca baja de 0', () => {
 // de su WHERE (I-10). Lo que se prueba aquí es a QUÉ bono hay que devolverle la
 // sesión, que es donde estaba el fallo.
 
-test('bonoDevolvible SÍ elige un bono agotado — el caso que bonoConsumible descarta', () => {
+test('bonoDevolvible SÍ elige un pack agotado — el caso que bonoConsumible descarta', () => {
   const suscripciones = [sus({ id: 's-0', socioId: 'a', planId: 'p1', sesionesRestantes: 0 })];
   const planes = [plan({ id: 'p1', tipo: 'BONO', sesiones: 10 })];
   // Este es el bug I-5: cancelar la clase que gastó la ÚLTIMA sesión no
@@ -156,7 +156,7 @@ test('bonoDevolvible SÍ elige un bono agotado — el caso que bonoConsumible de
   assert.equal(bonoDevolvible('a', suscripciones, planes)?.suscripcion.id, 's-0');
 });
 
-test('bonoDevolvible ignora el bono que ya está al total del plan (no hay hueco)', () => {
+test('bonoDevolvible ignora el pack que ya está al total del plan (no hay hueco)', () => {
   const suscripciones = [sus({ id: 's-lleno', socioId: 'a', planId: 'p1', sesionesRestantes: 10 })];
   assert.equal(bonoDevolvible('a', suscripciones, [plan({ id: 'p1', tipo: 'BONO', sesiones: 10 })]), null);
 });
@@ -173,7 +173,7 @@ test('bonoDevolvible respeta la cobertura por tipo de clase, igual que consumir'
   assert.equal(bonoDevolvible('a', suscripciones, planes, '2026-07-26', 'tc-mat'), null);
 });
 
-test('bonoDevolvible no resucita un bono caducado', () => {
+test('bonoDevolvible no resucita un pack caducado', () => {
   const suscripciones = [sus({ id: 's-cad', socioId: 'a', planId: 'p1', sesionesRestantes: 0, fechaFin: '2026-07-01' })];
   assert.equal(bonoDevolvible('a', suscripciones, [plan({ id: 'p1', tipo: 'BONO' })], '2026-07-25'), null);
 });
@@ -191,12 +191,12 @@ test('bonoDevolvible usa el MISMO orden que consumir: devuelve al que caduca ant
 // ── tieneEntitlementActivo (C-4) ──────────────────────────────────────────────
 const HOY = '2026-07-10';
 
-test('tieneEntitlementActivo: bono ACTIVO con sesiones restantes → true', () => {
+test('tieneEntitlementActivo: pack ACTIVO con sesiones restantes → true', () => {
   const s = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: 3 })];
   assert.equal(tieneEntitlementActivo('a', s, [plan({ id: 'p1', tipo: 'BONO' })], HOY), true);
 });
 
-test('tieneEntitlementActivo: bono ACTIVO sin sesiones (0) → false', () => {
+test('tieneEntitlementActivo: pack ACTIVO sin sesiones (0) → false', () => {
   const s = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: 0 })];
   assert.equal(tieneEntitlementActivo('a', s, [plan({ id: 'p1', tipo: 'BONO' })], HOY), false);
 });
@@ -231,17 +231,17 @@ test('tieneEntitlementActivo: cuenta solo la suscripción de la socia indicada',
 });
 
 // ── F2: caducidad del bono (fecha_fin) ────────────────────────────────────────
-test('tieneEntitlementActivo: bono con saldo pero CADUCADO (fecha_fin pasada) → false', () => {
+test('tieneEntitlementActivo: pack con saldo pero CADUCADO (fecha_fin pasada) → false', () => {
   const s = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: 5, fechaFin: '2026-07-01' })];
   assert.equal(tieneEntitlementActivo('a', s, [plan({ id: 'p1', tipo: 'BONO' })], HOY), false);
 });
 
-test('tieneEntitlementActivo: bono con saldo y fecha_fin futura → true', () => {
+test('tieneEntitlementActivo: pack con saldo y fecha_fin futura → true', () => {
   const s = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: 5, fechaFin: '2026-08-01' })];
   assert.equal(tieneEntitlementActivo('a', s, [plan({ id: 'p1', tipo: 'BONO' })], HOY), true);
 });
 
-test('tieneEntitlementActivo: bono sin fecha_fin (legado, null) sigue valiendo → true', () => {
+test('tieneEntitlementActivo: pack sin fecha_fin (legado, null) sigue valiendo → true', () => {
   const s = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: 5, fechaFin: null })];
   assert.equal(tieneEntitlementActivo('a', s, [plan({ id: 'p1', tipo: 'BONO' })], HOY), true);
 });
@@ -290,7 +290,7 @@ test('un plan sin tipos asignados cubre todas las clases (como siempre)', () => 
 test('un plan acotado cubre los suyos y NO los demás', () => {
   const p = plan({ id: 'p1', tipo: 'BONO', tiposClaseIds: ['tc-ref-ini', 'tc-ref-int'] });
   assert.equal(planCubreTipoClase(p, 'tc-ref-ini'), true);
-  assert.equal(planCubreTipoClase(p, 'tc-ref-int'), true, 'un bono de reformer cubre sus niveles');
+  assert.equal(planCubreTipoClase(p, 'tc-ref-int'), true, 'un pack de reformer cubre sus niveles');
   assert.equal(planCubreTipoClase(p, 'tc-mat'), false);
 });
 
@@ -301,7 +301,7 @@ test('sin clase concreta delante no se descarta la cobertura', () => {
   assert.equal(planCubreTipoClase(p, null), true);
 });
 
-test('un bono de Reformer no da derecho a reservar Mat', () => {
+test('un pack de Reformer no da derecho a reservar Mat', () => {
   const suscripciones = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: 5 })];
   const planes = [plan({ id: 'p1', tipo: 'BONO', tiposClaseIds: ['tc-reformer'] })];
   assert.equal(tieneEntitlementActivo('a', suscripciones, planes, '2026-07-26', 'tc-reformer'), true);
@@ -310,7 +310,7 @@ test('un bono de Reformer no da derecho a reservar Mat', () => {
   assert.equal(tieneEntitlementActivo('a', suscripciones, planes, '2026-07-26'), true);
 });
 
-test('con dos bonos a la vez se descuenta el que CUBRE la clase, no el que caduca antes', () => {
+test('con dos packs a la vez se descuenta el que CUBRE la clase, no el que caduca antes', () => {
   // El bug silencioso: bonoConsumible ordena por fechaFin. Con un bono de Mat
   // que caduca antes, reservar un Reformer le habría quitado una sesión de Mat.
   const suscripciones = [
@@ -327,7 +327,7 @@ test('con dos bonos a la vez se descuenta el que CUBRE la clase, no el que caduc
   assert.equal(bonoConsumible('a', suscripciones, planes, '2026-07-26', 'tc-prenatal'), null);
 });
 
-test('el desempate por caducidad sigue mandando entre bonos que SÍ cubren', () => {
+test('el desempate por caducidad sigue mandando entre packs que SÍ cubren', () => {
   const suscripciones = [
     sus({ id: 'sus-b', socioId: 'a', planId: 'p1', sesionesRestantes: 5, fechaFin: '2026-12-01' }),
     sus({ id: 'sus-a', socioId: 'a', planId: 'p1', sesionesRestantes: 5, fechaFin: '2026-08-01' }),
@@ -379,7 +379,7 @@ test('sin plan: el error ofrece comprar', () => {
   assert.equal(seArreglaComprando(ERROR_SIN_PLAN), true);
 });
 
-test('bono que no cubre este tipo de clase: también se arregla comprando', () => {
+test('pack que no cubre este tipo de clase: también se arregla comprando', () => {
   // Puede pagar la clase suelta, que se vende en la misma pantalla.
   assert.equal(seArreglaComprando(ERROR_BONO_NO_CUBRE), true);
 });
@@ -443,7 +443,7 @@ test('calcularReactivacion: PUNTUAL se comporta como BONO (misma rama)', () => {
 // no se descontaba de ningún sitio. Doce sesiones pagadas que no se iban a
 // gastar nunca, sin un error por ninguna parte.
 
-test('⚠️ un bono agotado no puede ser el elegido habiendo otros con saldo', () => {
+test('⚠️ un pack agotado no puede ser el elegido habiendo otros con saldo', () => {
   const suscripciones = [
     sus({ id: 'sus-web-a1CyAA', socioId: 'a', planId: 'p1', sesionesRestantes: 0 }),
     sus({ id: 'sus-web-a1VCh2', socioId: 'a', planId: 'p1', sesionesRestantes: 4 }),
@@ -451,7 +451,7 @@ test('⚠️ un bono agotado no puede ser el elegido habiendo otros con saldo', 
   ];
   const planes = [plan({ id: 'p1', tipo: 'BONO', sesiones: 4 })];
   const elegido = bonoConsumible('a', suscripciones, planes, '2026-08-11');
-  assert.ok(elegido, 'con saldo disponible tiene que haber bono del que descontar');
+  assert.ok(elegido, 'con saldo disponible tiene que haber pack del que descontar');
   assert.ok(elegido!.sesionesRestantes > 0, 'nunca se elige uno a cero');
   // El id del agotado es el más bajo: sin el filtro, el desempate lo elegía.
   assert.notEqual(elegido!.suscripcion.id, 'sus-web-a1CyAA');
@@ -487,7 +487,7 @@ test('la caducidad sigue mandando entre los que SÍ tienen saldo', () => {
 
 const HOY_S = '2026-08-18';
 
-test('saldoSesionesBono suma TODOS los bonos vigentes, no el primero', () => {
+test('saldoSesionesBono suma TODOS los packs vigentes, no el primero', () => {
   const suscripciones = [
     sus({ id: 's1', socioId: 'a', planId: 'p1', sesionesRestantes: 3, fechaFin: '2026-10-10' }),
     sus({ id: 's2', socioId: 'a', planId: 'p1', sesionesRestantes: 4, fechaFin: '2026-10-17' }),
@@ -497,7 +497,7 @@ test('saldoSesionesBono suma TODOS los bonos vigentes, no el primero', () => {
   assert.deepEqual(saldoSesionesBono('a', suscripciones, planes, HOY_S), { restantes: 9, total: 12, bonos: 3 });
 });
 
-test('saldoSesionesBono: comprar otro bono sube el saldo', () => {
+test('saldoSesionesBono: comprar otro pack sube el saldo', () => {
   const planes = [plan({ id: 'p1', tipo: 'BONO', sesiones: 4 })];
   const antes = [sus({ id: 's1', socioId: 'a', planId: 'p1', sesionesRestantes: 3 })];
   const despues = [...antes, sus({ id: 's2', socioId: 'a', planId: 'p1', sesionesRestantes: 4 })];
@@ -516,7 +516,7 @@ test('saldoSesionesBono no cuenta caducados, PAUSADAS ni de otra socia', () => {
   assert.deepEqual(saldoSesionesBono('a', suscripciones, planes, HOY_S), { restantes: 1, total: 4, bonos: 1 });
 });
 
-test('saldoSesionesBono: un bono agotado cuenta en el denominador, no en el saldo', () => {
+test('saldoSesionesBono: un pack agotado cuenta en el denominador, no en el saldo', () => {
   // Si saliera del total, «12/24» pasaría a «12/20» al gastar un bono entero:
   // el total comprado bajaría solo. Mismo criterio que bonos-portal.
   const planes = [plan({ id: 'p1', tipo: 'BONO', sesiones: 4 })];
@@ -527,7 +527,7 @@ test('saldoSesionesBono: un bono agotado cuenta en el denominador, no en el sald
   assert.deepEqual(saldoSesionesBono('a', suscripciones, planes, HOY_S), { restantes: 4, total: 8, bonos: 2 });
 });
 
-test('saldoSesionesBono: sin bonos devuelve null, no 0', () => {
+test('saldoSesionesBono: sin packs devuelve null, no 0', () => {
   // Un 0 se lee como «se le acabó»; null es «no tiene nada que contar».
   const planes = [plan({ id: 'p1', tipo: 'MENSUAL', sesiones: null })];
   const suscripciones = [sus({ socioId: 'a', planId: 'p1', sesionesRestantes: null })];
@@ -535,7 +535,7 @@ test('saldoSesionesBono: sin bonos devuelve null, no 0', () => {
   assert.equal(saldoSesionesBono('a', [], planes, HOY_S), null);
 });
 
-test('saldoSesionesBono respeta los tipos de clase del bono', () => {
+test('saldoSesionesBono respeta los tipos de clase del pack', () => {
   const planes = [
     plan({ id: 'p-ref', tipo: 'BONO', sesiones: 10, tiposClaseIds: ['tc-reformer'] }),
     plan({ id: 'p-mat', tipo: 'BONO', sesiones: 5, tiposClaseIds: ['tc-mat'] }),
@@ -554,7 +554,7 @@ test('saldoSesionesBono respeta los tipos de clase del bono', () => {
 // (uno es un contexto de React, el otro habla con Supabase). El bug del
 // 2026-09-04 se coló justo por ahí: la lógica pura ya distinguía los tipos, y
 // aun así los dos caminos insertaban el recibo.
-test('⚠️ ningún camino de consumo de bono crea un recibo de «Renovación»', async () => {
+test('⚠️ ningún camino de consumo de pack crea un recibo de «Renovación»', async () => {
   const { readFile } = await import('node:fs/promises');
   // Eran dos gemelos. El de cliente (`consumirSesionBono`, studio-context) se
   // borró cuando el panel pasó a reservar por el servidor: queda un solo sitio
@@ -574,19 +574,19 @@ test('⚠️ ningún camino de consumo de bono crea un recibo de «Renovación»
     const cuerpo = siguiente === -1 ? resto : resto.slice(0, siguiente);
     assert.ok(
       !/concepto:\s*`Renovación/.test(cuerpo),
-      `${funcion} (${fichero}) vuelve a crear un recibo de renovación al agotarse un bono: `
+      `${funcion} (${fichero}) vuelve a crear un recibo de renovación al agotarse un pack: `
       + 'eso entra en el dunning y le cobra la tarjeta a la socia por algo que no ha pedido',
     );
   }
 });
 
-test('un bono agotado sí AVISA — el aviso no era el problema, la deuda sí', () => {
+test('un pack agotado sí AVISA — el aviso no era el problema, la deuda sí', () => {
   // Quitar el recibo no puede llevarse por delante la notificación: la
   // propietaria y la socia siguen necesitando saber que se acabó.
   assert.equal(avisaBonoAgotado({ tipo: 'BONO' }), true);
 });
 
-test('⚠️ una clase suelta ni renueva ni avisa de «bono agotado»', () => {
+test('⚠️ una clase suelta ni renueva ni avisa de «pack agotado»', () => {
   // El arreglo del 2026-08-20: usar una clase suelta ES su ciclo de vida, no
   // quedarse sin bono. Si al quitar el recibo se hubiera quitado el guard
   // entero, PUNTUAL habría empezado a anunciar «bono agotado» al usarse.
@@ -634,7 +634,7 @@ test('un BONO sin caducidad sigue sin caducar — eso sí es intencionado', () =
   assert.equal(ciclo.sesionesRestantes, 4);
 });
 
-test('una CLASE SUELTA se comporta como el bono', () => {
+test('una CLASE SUELTA se comporta como el pack', () => {
   const ciclo = cicloInicialDe({ tipo: 'PUNTUAL', sesiones: 1, validezDias: 30 }, '2026-09-06T10:00:00Z');
   assert.equal(ciclo.fechaFin, '2026-10-06');
   assert.equal(ciclo.sesionesRestantes, 1);
@@ -714,7 +714,7 @@ test('⚠️ un valor imposible cae a mensual, no a una fecha absurda', () => {
   }
 });
 
-test('la periodicidad no toca a los bonos ni a las clases sueltas', () => {
+test('la periodicidad no toca a los packs ni a las clases sueltas', () => {
   // Ahí el ciclo lo marcan `validezDias`/`sesiones`. Si se colara, un bono con
   // una periodicidad heredada cambiaría de caducidad sin que nadie la tocara.
   const bono = cicloInicialDe(
@@ -861,7 +861,7 @@ test('el natural ya cae en día 1: no hace falta redondear más', () => {
 //
 // 2026-10-07T22:30Z son las 00:30 del 8 de octubre en Madrid. Un bono con fecha_fin = 7 de octubre YA CADUCÓ para el estudio
 // (y para el panel y el cron de las 08:00), pero con el día UTC por defecto seguía sirviendo hasta las 02:00.
-test('sin hoyISO, un bono que caducó «ayer» en Madrid ya no se puede usar (00:30 del día 8, 22:30Z del 7)', () => {
+test('sin hoyISO, un pack que caducó «ayer» en Madrid ya no se puede usar (00:30 del día 8, 22:30Z del 7)', () => {
   mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-10-07T22:30:00Z') });
   try {
     const suscripciones = [sus({ socioId: 'a', planId: 'p1', fechaFin: '2026-10-07', sesionesRestantes: 3 })];
@@ -873,7 +873,7 @@ test('sin hoyISO, un bono que caducó «ayer» en Madrid ya no se puede usar (00
   }
 });
 
-test('y a esa misma hora, un bono que caduca HOY (el 8) sigue sirviendo', () => {
+test('y a esa misma hora, un pack que caduca HOY (el 8) sigue sirviendo', () => {
   mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-10-07T22:30:00Z') });
   try {
     const suscripciones = [sus({ socioId: 'a', planId: 'p1', fechaFin: '2026-10-08', sesionesRestantes: 3 })];

@@ -15,7 +15,7 @@ test('con «cobrar el día 1», la renovación que vence a fin de mes es la cuot
   assert.equal(mesDeLaCuota(r('1', 'a', 'COBRADO', '2026-12-03', { esRenovacion: false }), true), '2026-12');
 });
 
-test('pagadas, pendientes y sin recibo; ni bonos ni anulados ni bajas', () => {
+test('pagadas, pendientes y sin recibo; ni packs ni anulados ni bajas', () => {
   const filas = cuotasDelMes({
     mes: '2026-12', mesActual: '2026-12', alineadoDia1: true, planes,
     suscripciones: [sus('a'), sus('b'), sus('c'), sus('d', 'ACTIVA', 'bono'), sus('e', 'CANCELADA')],

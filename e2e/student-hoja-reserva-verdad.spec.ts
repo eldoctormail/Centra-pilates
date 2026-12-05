@@ -19,7 +19,7 @@ import { STRIPE_STUB } from './stripe-stub';
 const base = `/portal/${SLUG}`;
 const json = (b: unknown, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(b) });
 const SUELTA = { id: 'plan-suelta', studioId: STUDIO_ID, nombre: 'Clase suelta', tipo: 'PUNTUAL', sesiones: 1, precio: 15, activo: true };
-const BONO = { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true };
+const BONO = { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true };
 const MENSUAL = { id: 'plan-mes', studioId: STUDIO_ID, nombre: 'Mensual ilimitado', tipo: 'MENSUAL', sesiones: null, precio: 89, activo: true, periodicidadMeses: 1 };
 
 async function montar(page: Page, o: { exige: boolean; stripe: boolean }) {
@@ -53,7 +53,7 @@ async function abrirHoja(page: Page) {
   return page.locator('[role="dialog"]').last();
 }
 
-test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)', () => {
+test.describe('Student PWA · la hoja de reserva dice la verdad sin pack (P01)', () => {
   test.describe.configure({ timeout: 120_000 });
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -61,7 +61,7 @@ test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)',
     const m = await montar(page, { exige: true, stripe: false });
     await m.responder({ cuerpo: { ok: true, estado: 'CONFIRMADA' } });
     const hoja = await abrirHoja(page);
-    await expect(hoja.getByText('Para esta clase necesitás un bono. Este estudio no vende online: pedilo en recepción.')).toBeVisible({ timeout: 30_000 });
+    await expect(hoja.getByText('Para esta clase necesitás un pack. Este estudio no vende online: pedilo en recepción.')).toBeVisible({ timeout: 30_000 });
     await expect(hoja.getByRole('button', { name: /^Confirmar/ })).toHaveCount(0);
     await hoja.getByRole('button', { name: 'Cerrar' }).click();
     expect(m.reservas, 'se mandó una reserva que el servidor iba a rechazar').toHaveLength(0);
@@ -79,10 +79,10 @@ test.describe('Student PWA · la hoja de reserva dice la verdad sin bono (P01)',
 
   test('«pagás en el estudio» y el servidor dice que no: su texto, nunca una confirmación', async ({ page }) => {
     const m = await montar(page, { exige: false, stripe: false });
-    await m.responder({ cuerpo: { error: 'Necesitás un plan o bono activo para reservar', codigo: 'sin-plan' }, status: 400 });
+    await m.responder({ cuerpo: { error: 'Necesitás un plan o pack activo para reservar', codigo: 'sin-plan' }, status: 400 });
     const hoja = await abrirHoja(page);
     await hoja.getByRole('button', { name: 'Reservar · pagás en el estudio' }).click();
-    await expect(page.getByText(/Necesitás un plan o bono activo/).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Necesitás un plan o pack activo/).first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Reserva confirmada')).toHaveCount(0);
     expect(m.reservas.length).toBeGreaterThanOrEqual(1);
   });

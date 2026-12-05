@@ -26,7 +26,7 @@ async function montar(page: Page, o: {
   f.socia.renovacionPorPagar = o.conRenovacion === false ? null : RENOVACION;
   if (o.agotado) {
     // Un bono gastado: sin nada activo, Bonos ofrece «Renovar mi plan».
-    (f as Record<string, unknown>).planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
+    (f as Record<string, unknown>).planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
     f.socia.suscripciones = [{ id: 'sus-1', socioId: SOCIO_ID, planId: 'plan-bono', estado: 'EXPIRADA', sesionesRestantes: 0, fechaInicio: '2026-06-01', fechaFin: '2026-07-31' }];
   }
   await page.route('**/api/public/studio-data', (r) => r.fulfill(json(f)));
@@ -128,7 +128,7 @@ test.describe('Student PWA · pagar un recibo sin salir de la app (RECIBOS)', ()
   test('«Renovar mi plan» prepara el recibo y lo paga en la misma hoja', async ({ page }) => {
     const m = await montar(page, { conRenovacion: false, agotado: true });
     await page.goto(`${base}/bonos`);
-    await page.getByRole('button', { name: /^Renovar mi (cuota|bono)$/ }).click({ timeout: 30_000 });
+    await page.getByRole('button', { name: /^Renovar mi (cuota|pack)$/ }).click({ timeout: 30_000 });
     await expect(page.getByTestId('checkout-incrustado')).toBeVisible({ timeout: 30_000 });
     expect(m.renovar).toHaveLength(1);
     expect(m.checkout[0]).toMatchObject({ reciboId: 'rec-renov-sus-1-2026-10-06', modo: 'incrustado' });

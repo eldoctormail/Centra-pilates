@@ -44,7 +44,7 @@ const de = (s: SnapshotEstudio, dedupe: string): Candidata | undefined =>
 
 // ── F3 · bono que caduca con sesiones sin usar ──────────────────────────────
 
-const BONO = plan({ id: 'bono10', nombre: 'Bono 10', tipo: 'BONO', sesiones: 10, precio: 175 });
+const BONO = plan({ id: 'bono10', nombre: 'Pack 10', tipo: 'BONO', sesiones: 10, precio: 175 });
 
 function conBono(sesionesRestantes: number | null, fechaFin: string | null) {
   return snapshot({
@@ -54,7 +54,7 @@ function conBono(sesionesRestantes: number | null, fechaFin: string | null) {
   });
 }
 
-test('F3: le quedan 5 sesiones y el bono caduca en 3 días → avisa', () => {
+test('F3: le quedan 5 sesiones y el pack caduca en 3 días → avisa', () => {
   const c = de(conBono(5, enDias(3)), 'PROPONER_RENOVACION_BONO');
   assert.ok(c);
   assert.equal(c.datosUsados.sesionesRestantes, 5);
@@ -63,18 +63,18 @@ test('F3: le quedan 5 sesiones y el bono caduca en 3 días → avisa', () => {
   assert.equal(c.confianza.nivel, 'ALTA');
 });
 
-test('F3: un bono que caduca dentro de mucho todavía no es noticia', () => {
+test('F3: un pack que caduca dentro de mucho todavía no es noticia', () => {
   assert.equal(de(conBono(5, enDias(60)), 'PROPONER_RENOVACION_BONO'), undefined);
 });
 
-test('F3: un bono YA caducado no se avisa — no hay nada que salvar', () => {
+test('F3: un pack YA caducado no se avisa — no hay nada que salvar', () => {
   assert.equal(de(conBono(5, enDias(-2)), 'PROPONER_RENOVACION_BONO'), undefined);
 });
 
-test('F3: con 1 sesión manda F1 (bono agotado), que es lo urgente de verdad', () => {
+test('F3: con 1 sesión manda F1 (pack agotado), que es lo urgente de verdad', () => {
   const c = de(conBono(1, enDias(3)), 'PROPONER_RENOVACION_BONO');
   assert.ok(c);
-  assert.match(c.tituloMotor, /se le acaba el bono/);
+  assert.match(c.tituloMotor, /se le acaba el pack/);
 });
 
 test('F3: sin fecha de caducidad no se inventa ninguna', () => {

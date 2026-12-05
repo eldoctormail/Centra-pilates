@@ -37,7 +37,7 @@ export const cobros: Capitulo = {
 
     // ── Stripe y datáfono ──
     g.momento('integracion-stripe');
-    await g.mientras('Cobro con tarjeta con Stripe. Cobrás bonos y cuotas con tarjeta en tu propia cuenta de Stripe, y el dinero entra directo en ella. Acá sale como no disponible: es un estudio de ejemplo y no vamos a conectar ninguna cuenta ni cobrar nada.', async () => {
+    await g.mientras('Cobro con tarjeta con Stripe. Cobrás packs y cuotas con tarjeta en tu propia cuenta de Stripe, y el dinero entra directo en ella. Acá sale como no disponible: es un estudio de ejemplo y no vamos a conectar ninguna cuenta ni cobrar nada.', async () => {
       await g.ir(fila(page, 'integracion-stripe'));
     });
     g.momento('datafono');
@@ -104,6 +104,6 @@ export const cobros: Capitulo = {
     });
     await volverDeHerramienta(g, 'Cobros y facturas');
 
-    await g.dice('Al final de la pantalla hay dos filas que llevan a otras pantallas: Paquetes, donde están tus planes, bonos y precios, y Cobros, donde ves quién te debe, lo cobrado y tus facturas. Se configuran allí porque es donde se usan.');
+    await g.dice('Al final de la pantalla hay dos filas que llevan a otras pantallas: Paquetes, donde están tus planes, packs y precios, y Cobros, donde ves quién te debe, lo cobrado y tus facturas. Se configuran allí porque es donde se usan.');
   },
 };

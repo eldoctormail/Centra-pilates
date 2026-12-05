@@ -28,7 +28,7 @@ const PLAN_CUOTA = {
   limite_semanal: 2, periodicidad_meses: 1, matricula: 0, activo: true,
 };
 const PLAN_BONO = {
-  id: 'plan-bono', studio_id: STUDIO_ID, nombre: 'Bono 10 sesiones',
+  id: 'plan-bono', studio_id: STUDIO_ID, nombre: 'Pack 10 sesiones',
   descripcion: null, precio: 90, tipo: 'BONO', sesiones: 10, validez_dias: 90,
   limite_semanal: null, periodicidad_meses: null, matricula: 0, activo: true,
 };
@@ -113,11 +113,11 @@ test('«Ahora no» cierra la pregunta sin guardar ninguna clase fija', async ({ 
   expect(cuenta.plazas).toHaveLength(0);
 });
 
-test('con un bono no se pregunta: la clase fija es solo con cuota', async ({ page }) => {
+test('con un pack no se pregunta: la clase fija es solo con cuota', async ({ page }) => {
   const cuenta = await montar(page);
-  await elegirPlan(page, /Bono 10 sesiones/);
+  await elegirPlan(page, /Pack 10 sesiones/);
 
   await expect.poll(() => cuenta.altas.length, { timeout: 10_000 }).toBeGreaterThan(0);
-  await expect(page.getByText('Plan "Bono 10 sesiones" asignado')).toBeVisible();
+  await expect(page.getByText('Plan "Pack 10 sesiones" asignado')).toBeVisible();
   await expect(page.getByText('¿Le das una clase fija?')).toHaveCount(0);
 });

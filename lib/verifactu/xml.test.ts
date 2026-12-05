@@ -20,7 +20,7 @@ const BASE: RegistroAltaXml = {
   numSerieFactura: 'A-2026-0001',
   fechaExpedicionFactura: '05-09-2026',
   tipoFactura: 'F2',
-  descripcionOperacion: 'Bono 8 clases',
+  descripcionOperacion: 'Pack 8 clases',
   desglose: [LINEA],
   cuotaTotal: 11.11,
   importeTotal: 64,
@@ -236,10 +236,10 @@ test('se escapa todo lo que va dentro de una etiqueta', () => {
   const xml = xmlRegistroAlta({
     ...BASE,
     emisor: { nombreRazon: 'Cuerpo & Mente', nif: '99999999R' },
-    descripcionOperacion: 'Bono <8> clases',
+    descripcionOperacion: 'Pack <8> clases',
   });
   assert.match(xml, /Cuerpo &amp; Mente/);
-  assert.match(xml, /Bono &lt;8&gt; clases/);
+  assert.match(xml, /Pack &lt;8&gt; clases/);
   assert.doesNotMatch(xml, /<sf:NombreRazonEmisor>Cuerpo & /);
 });
 

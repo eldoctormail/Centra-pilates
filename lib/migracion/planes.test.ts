@@ -9,29 +9,29 @@ import { normalizarNombrePlan, planesSinCasar, aplicarMapeoPlanes } from './plan
 // las filas fallaban y no había dónde decir que son la misma.
 
 const CATALOGO = [
-  { id: 'p1', nombre: 'Bono 10 Reformer' },
+  { id: 'p1', nombre: 'Pack 10 Reformer' },
   { id: 'p2', nombre: 'Mensual ilimitado' },
 ];
 
 test('normalizar ignora mayúsculas, acentos y espacios de sobra', () => {
-  const base = normalizarNombrePlan('Bono 10 Sesiones');
-  assert.equal(normalizarNombrePlan('BONO 10 SESIONES'), base);
-  assert.equal(normalizarNombrePlan('Bono 10 Sesiónes'), base);
-  assert.equal(normalizarNombrePlan('  Bono 10 Sesiones  '), base);
+  const base = normalizarNombrePlan('Pack 10 Sesiones');
+  assert.equal(normalizarNombrePlan('PACK 10 SESIONES'), base);
+  assert.equal(normalizarNombrePlan('Pack 10 Sesiónes'), base);
+  assert.equal(normalizarNombrePlan('  Pack 10 Sesiones  '), base);
   // El interior también: un doble espacio de un copy-paste no puede tumbar la fila.
-  assert.equal(normalizarNombrePlan('Bono  10   Sesiones'), base);
+  assert.equal(normalizarNombrePlan('Pack  10   Sesiones'), base);
 });
 
 test('pero no ignora lo que de verdad distingue una tarifa de otra', () => {
-  assert.notEqual(normalizarNombrePlan('Bono 10 Reformer'), normalizarNombrePlan('Bono 10 Mat'));
-  assert.notEqual(normalizarNombrePlan('Bono 10'), normalizarNombrePlan('Bono 20'));
+  assert.notEqual(normalizarNombrePlan('Pack 10 Reformer'), normalizarNombrePlan('Pack 10 Mat'));
+  assert.notEqual(normalizarNombrePlan('Pack 10'), normalizarNombrePlan('Pack 20'));
 });
 
 test('los planes que no existen se listan con cuántas filas arrastran', () => {
   const filas = [
     { plan: '10 Class Pack' }, { plan: '10 Class Pack' }, { plan: '10 Class Pack' },
     { plan: 'Monthly Unlimited' },
-    { plan: 'Bono 10 Reformer' }, // este SÍ existe
+    { plan: 'Pack 10 Reformer' }, // este SÍ existe
   ];
   const p = planesSinCasar(filas, CATALOGO);
   // Ordenados por impacto: primero el que salva más filas.
@@ -52,16 +52,16 @@ test('aplicar el mapeo pone el nombre real de la tarifa', () => {
   // El servidor sigue casando por nombre: basta con dejar puesto el suyo.
   const filas = [{ plan: '10 Class Pack', email: 'a@b.com' }];
   const out = aplicarMapeoPlanes(filas, { [normalizarNombrePlan('10 Class Pack')]: 'p1' }, CATALOGO);
-  assert.equal(out[0].plan, 'Bono 10 Reformer');
+  assert.equal(out[0].plan, 'Pack 10 Reformer');
   assert.equal(out[0].email, 'a@b.com', 'no toca el resto de la fila');
 });
 
 test('mapear a "no importar" descarta esas filas antes de mandarlas', () => {
   // Más honesto que mandarlas para que el servidor las rechace y salgan como
   // incidencias en el acta: la dueña ya dijo que no las quería.
-  const filas = [{ plan: 'Drop-in' }, { plan: 'Bono 10 Reformer' }];
+  const filas = [{ plan: 'Drop-in' }, { plan: 'Pack 10 Reformer' }];
   const out = aplicarMapeoPlanes(filas, { [normalizarNombrePlan('Drop-in')]: '' }, CATALOGO);
-  assert.deepEqual(out.map(f => f.plan), ['Bono 10 Reformer']);
+  assert.deepEqual(out.map(f => f.plan), ['Pack 10 Reformer']);
 });
 
 test('sin mapeo no se toca nada', () => {
@@ -96,5 +96,5 @@ test('el caso de Cloe entero: catálogo propio + export de Momence', () => {
   assert.deepEqual(planesSinCasar(filas, CATALOGO, mapeo), [], 'ya no queda nada pendiente');
 
   const out = aplicarMapeoPlanes(filas, mapeo, CATALOGO);
-  assert.deepEqual(out.map(f => f.plan), ['Bono 10 Reformer', 'Bono 10 Reformer', 'Mensual ilimitado']);
+  assert.deepEqual(out.map(f => f.plan), ['Pack 10 Reformer', 'Pack 10 Reformer', 'Mensual ilimitado']);
 });

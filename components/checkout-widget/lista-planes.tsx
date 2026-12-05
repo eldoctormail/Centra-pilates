@@ -124,7 +124,7 @@ export function ListaPlanes({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14, fontFamily: sans }}>
-      <h2 style={{ fontSize: 20, color: t.ink, fontWeight: 800 }}>Planes y bonos</h2>
+      <h2 style={{ fontSize: 20, color: t.ink, fontWeight: 800 }}>Planes y packs</h2>
       {!socioId && (
         <p style={{ fontSize: 12.5, color: t.muted }}>
           {onIniciarSesion ? (

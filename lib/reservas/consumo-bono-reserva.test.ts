@@ -75,7 +75,7 @@ test('columna inexistente: 42703 de Postgres o PGRST204 de la caché, nada más'
   for (const e of [null, undefined, {}, { code: 'PGRST202' }, { code: '57014' }]) assert.equal(esColumnaInexistente(e), false);
 });
 
-test('⚠️ al cancelar, una reserva rastreada que nunca se cobró de un bono no recupera sesión', () => {
+test('⚠️ al cancelar, una reserva rastreada que nunca se cobró de un pack no recupera sesión', () => {
   // Rastreada y cobrada de un bono: se devuelve.
   assert.equal(devolucionPermitida({ bono_consumo_rastreado: true, bono_suscripcion_id: 'sus-1' }), true);
   // Rastreada sin cobro: sin decidir (cobro en vuelo) o decidida sin bono.
@@ -211,7 +211,7 @@ test('⚠️ si la RPC por reserva no está, es un FALLO: ya no hay descuento vi
   assert.deepEqual(bd.llamadas, ['consumir_sesion_bono_reserva']);
 });
 
-test('⚠️ «sin bono» se registra: si compra un bono después, el reintento no le cobra esa clase', async () => {
+test('⚠️ «sin pack» se registra: si compra un pack después, el reintento no le cobra esa clase', async () => {
   const bd = crearBD({ migracion: 'aplicada' });
   bd.insertarReserva('res-1');
   const primera = await descontarSesionDeReserva(bd.cliente, { ...PEDIDO, suscripcionId: null, reservaId: 'res-1', reintento: false });
@@ -222,10 +222,10 @@ test('⚠️ «sin bono» se registra: si compra un bono después, el reintento 
   const reintento = await descontarSesionDeReserva(bd.cliente, { ...PEDIDO, suscripcionId: 'sus-2', reservaId: 'res-1', reintento: true });
   assert.equal(reintento.resultado, 'YA_DECIDIDA');
   assert.equal(efectosTrasConsumo('CONFIRMADA', reintento, true), false);
-  assert.equal(bd.saldo('sus-2'), 10, 'el bono nuevo queda intacto');
+  assert.equal(bd.saldo('sus-2'), 10, 'el pack nuevo queda intacto');
 });
 
-test('«sin saldo» también se registra: rellenar el bono no convierte el reintento en cobro', async () => {
+test('«sin saldo» también se registra: rellenar el pack no convierte el reintento en cobro', async () => {
   const bd = crearBD({ migracion: 'aplicada' });
   bd.insertarReserva('res-1');
   const r = await descontarSesionDeReserva(bd.cliente, { ...PEDIDO, suscripcionId: 'sus-2', reservaId: 'res-1', reintento: false });
@@ -333,7 +333,7 @@ function cuerpoDe(fuente: string, nombre: string): string {
   return sig === -1 ? fuente.slice(ini) : fuente.slice(ini, ini + 1 + sig);
 }
 
-test('⚠️ todo cobro de bono en servidor dice de QUÉ reserva es, y nunca «sin reserva»', () => {
+test('⚠️ todo cobro de pack en servidor dice de QUÉ reserva es, y nunca «sin reserva»', () => {
   const llamadas = [...ADMIN.matchAll(/consumirBonoServidor\(admin/g)].map(m => llamadaDesde(ADMIN, m.index!));
   assert.ok(llamadas.length >= 3, 'no se encuentran las llamadas: revisá este guardián');
   for (const l of llamadas) {
@@ -342,7 +342,7 @@ test('⚠️ todo cobro de bono en servidor dice de QUÉ reserva es, y nunca «s
   }
 });
 
-test('⚠️ los reintentos del mostrador y del pago completan el bono en vez de callarse', () => {
+test('⚠️ los reintentos del mostrador y del pago completan el pack en vez de callarse', () => {
   for (const nombre of ['crearReservaMostrador', 'reservarPlazaTrasPagoPublico']) {
     const cuerpo = cuerpoDe(ADMIN, nombre);
     const rama = cuerpo.slice(cuerpo.indexOf('YA_RESERVADA'));
@@ -381,7 +381,7 @@ test('⚠️ al caer al descuento viejo no se escribe ninguna marca a mano', () 
   assert.doesNotMatch(MODULO, /\.from\(/, 'la protección de esa ventana es el orden de las migraciones, no una escritura suelta');
 });
 
-test('⚠️ migración 1 de 2: candado, decisión sin bono, estados espejo de TS, solo service_role y SIN default', () => {
+test('⚠️ migración 1 de 2: candado, decisión sin pack, estados espejo de TS, solo service_role y SIN default', () => {
   assert.match(MIGR_A, /from public\.reservas as r[\s\S]*?for update;/, 'sin FOR UPDATE sobre la reserva no hay idempotencia bajo concurrencia');
   assert.match(MIGR_A, /if p_suscripcion_id is null then[\s\S]*?bono_decidido_en = now\(\)[\s\S]*?'SIN_BONO'/);
   const estados = MIGR_A.match(/v_estado not in \(([^)]*)\)/)?.[1].match(/'(\w+)'/g)?.map(s => s.slice(1, -1));

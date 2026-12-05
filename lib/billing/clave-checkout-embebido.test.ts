@@ -72,7 +72,7 @@ test('dos estudios distintos nunca comparten clave', () => {
   );
 });
 
-test('compra suelta de bono (sin clase): conserva la ventana de un minuto', () => {
+test('compra suelta de pack (sin clase): conserva la ventana de un minuto', () => {
   // Sin `sesionId` repetir la compra SÍ puede ser legítimo (comprar dos bonos),
   // así que aquí la ventana se mantiene a propósito.
   const sinClase = { ...BASE, sesionId: null };

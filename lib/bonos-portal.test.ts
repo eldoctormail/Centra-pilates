@@ -4,7 +4,7 @@ import { bonoActivo, plazaFijaTexto, fechaLarga } from './bonos-portal.ts';
 import type { PlanTarifa, PlazaFija, Sala, Suscripcion, TipoClase } from './types.ts';
 
 const plan = (o: Partial<PlanTarifa> & { id: string }): PlanTarifa => ({
-  studioId: 's', nombre: 'Bono 10', descripcion: null, precio: 175, tipo: 'BONO', sesiones: 10, ...o,
+  studioId: 's', nombre: 'Pack 10', descripcion: null, precio: 175, tipo: 'BONO', sesiones: 10, ...o,
 } as PlanTarifa);
 
 const sus = (o: Partial<Suscripcion> & { id: string; planId: string }): Suscripcion => ({
@@ -18,7 +18,7 @@ const TIPOS: TipoClase[] = [
 ];
 const SALAS: Sala[] = [{ id: 'sala-1', studioId: 's', nombre: 'Sala Norte', capacidad: 8 } as Sala];
 
-test('sin socia identificada no hay bono', () => {
+test('sin socia identificada no hay pack', () => {
   assert.equal(bonoActivo([sus({ id: 'a', planId: 'p1' })], [plan({ id: 'p1' })], TIPOS, null), null);
 });
 
@@ -34,18 +34,18 @@ test('el saldo y la barra salen de sesionesRestantes y del plan', () => {
   assert.equal(b?.precio, 175);
 });
 
-test('un bono acotado a UN tipo lo dice en el nombre; con varios, no', () => {
+test('un pack acotado a UN tipo lo dice en el nombre; con varios, no', () => {
   const uno = bonoActivo(
     [sus({ id: 'a', planId: 'p1' })],
     [plan({ id: 'p1', tiposClaseIds: ['tc-1'] })], TIPOS, 'soc-1',
   );
-  assert.equal(uno?.nombre, 'Bono 10 · Reformer');
+  assert.equal(uno?.nombre, 'Pack 10 · Reformer');
 
   const varios = bonoActivo(
     [sus({ id: 'a', planId: 'p1' })],
     [plan({ id: 'p1', tiposClaseIds: ['tc-1', 'tc-2'] })], TIPOS, 'soc-1',
   );
-  assert.equal(varios?.nombre, 'Bono 10');
+  assert.equal(varios?.nombre, 'Pack 10');
 });
 
 test('un mensual ilimitado NO pinta barra de progreso', () => {
@@ -97,7 +97,7 @@ test('el saldo no se sale de la barra aunque los datos vengan raros', () => {
   assert.equal(b?.progreso, 1);
 });
 
-test('con un único bono activo, otrosActivos va vacío', () => {
+test('con un único pack activo, otrosActivos va vacío', () => {
   const b = bonoActivo(
     [sus({ id: 'a', planId: 'p1', sesionesRestantes: 8, fechaFin: '2026-09-30' })],
     [plan({ id: 'p1' })], TIPOS, 'soc-1',
@@ -105,34 +105,34 @@ test('con un único bono activo, otrosActivos va vacío', () => {
   assert.deepEqual(b?.otrosActivos, []);
 });
 
-test('con 2 bonos activos, el elegido sigue siendo el que caduca antes y el otro sale en otrosActivos', () => {
+test('con 2 packs activos, el elegido sigue siendo el que caduca antes y el otro sale en otrosActivos', () => {
   const b = bonoActivo(
     [
       sus({ id: 'pronto', planId: 'p1', sesionesRestantes: 2, fechaFin: '2026-08-05' }),
       sus({ id: 'tarde', planId: 'p2', sesionesRestantes: 4, fechaFin: '2026-12-31' }),
     ],
-    [plan({ id: 'p1', nombre: 'Bono 4', sesiones: 4 }), plan({ id: 'p2', nombre: 'Bono 8', sesiones: 8 })],
+    [plan({ id: 'p1', nombre: 'Pack 4', sesiones: 4 }), plan({ id: 'p2', nombre: 'Pack 8', sesiones: 8 })],
     TIPOS, 'soc-1',
   );
   assert.equal(b?.suscripcionId, 'pronto');
   assert.equal(b?.otrosActivos.length, 1);
-  assert.equal(b?.otrosActivos[0]?.nombre, 'Bono 8');
+  assert.equal(b?.otrosActivos[0]?.nombre, 'Pack 8');
   assert.equal(b?.otrosActivos[0]?.restantes, 4);
 });
 
-test('con 3+ bonos activos, otrosActivos trae todos menos el elegido', () => {
+test('con 3+ packs activos, otrosActivos trae todos menos el elegido', () => {
   const b = bonoActivo(
     [
       sus({ id: 'a', planId: 'p1', sesionesRestantes: 2, fechaFin: '2026-08-05' }),
       sus({ id: 'b', planId: 'p2', sesionesRestantes: 4, fechaFin: '2026-09-01' }),
       sus({ id: 'c', planId: 'p3', sesionesRestantes: 1, fechaFin: '2026-10-01' }),
     ],
-    [plan({ id: 'p1', nombre: 'Bono 4' }), plan({ id: 'p2', nombre: 'Bono 8' }), plan({ id: 'p3', nombre: 'Bono 2' })],
+    [plan({ id: 'p1', nombre: 'Pack 4' }), plan({ id: 'p2', nombre: 'Pack 8' }), plan({ id: 'p3', nombre: 'Pack 2' })],
     TIPOS, 'soc-1',
   );
   assert.equal(b?.suscripcionId, 'a');
   assert.equal(b?.otrosActivos.length, 2);
-  assert.deepEqual(b?.otrosActivos.map(o => o.nombre), ['Bono 8', 'Bono 2']);
+  assert.deepEqual(b?.otrosActivos.map(o => o.nombre), ['Pack 8', 'Pack 2']);
 });
 
 // ── Plaza fija ───────────────────────────────────────────────────────────────
@@ -174,14 +174,14 @@ test('la caducidad se escribe en palabras, y el año solo si no es este', () => 
 // desempate «menos sesiones primero» buscaba el bono que se acaba antes — y un
 // bono ya gastado es justo el que NO puede usar.
 
-test('⚠️ un bono agotado no puede ser el titular habiendo otros con saldo', () => {
+test('⚠️ un pack agotado no puede ser el titular habiendo otros con saldo', () => {
   const b = bonoActivo(
     [
       sus({ id: 'sus-web-a1CyAA', planId: 'p1', sesionesRestantes: 0 }),
       sus({ id: 'sus-web-a1VCh2', planId: 'p1', sesionesRestantes: 4 }),
       sus({ id: 'sus-web-a1wx3R', planId: 'p1', sesionesRestantes: 4 }),
     ],
-    [plan({ id: 'p1', nombre: 'Bono 4 clases', sesiones: 4 })],
+    [plan({ id: 'p1', nombre: 'Pack 4 clases', sesiones: 4 })],
     TIPOS, 'soc-1',
   );
   assert.notEqual(b?.suscripcionId, 'sus-web-a1CyAA', 'el agotado nunca manda en el titular');
@@ -196,15 +196,15 @@ test('el total dice cuántas le quedan DE VERDAD, sumando la cola', () => {
       sus({ id: 's-b', planId: 'p1', sesionesRestantes: 4 }),
       sus({ id: 's-c', planId: 'p1', sesionesRestantes: 4 }),
     ],
-    [plan({ id: 'p1', nombre: 'Bono 4 clases', sesiones: 4 })],
+    [plan({ id: 'p1', nombre: 'Pack 4 clases', sesiones: 4 })],
     TIPOS, 'soc-1',
   );
   // Doce: es la cifra que la alumna no encontraba por ningún lado.
   assert.equal(b?.totalRestantes, 12);
-  assert.equal(b?.restantes, 4, 'el titular sigue siendo el bono en curso, no la suma');
+  assert.equal(b?.restantes, 4, 'el titular sigue siendo el pack en curso, no la suma');
 });
 
-test('con un solo bono el total coincide con el titular', () => {
+test('con un solo pack el total coincide con el titular', () => {
   const b = bonoActivo(
     [sus({ id: 's1', planId: 'p1', sesionesRestantes: 7 })],
     [plan({ id: 'p1', sesiones: 10 })], TIPOS, 'soc-1',
@@ -238,14 +238,14 @@ test('la caducidad sigue mandando entre los que tienen saldo', () => {
 // fracción del bono elegido. No era falso, pero no respondía a lo que la socia
 // había ido a mirar, y parecía que había perdido sesiones pagadas.
 
-test('totalSesiones/totalRestantes suman TODOS los bonos, no solo el del titular', () => {
+test('totalSesiones/totalRestantes suman TODOS los packs, no solo el del titular', () => {
   const b = bonoActivo(
     [
       sus({ id: 's1', planId: 'p4', sesionesRestantes: 2, fechaFin: '2026-09-30' }),
       sus({ id: 's2', planId: 'p4', sesionesRestantes: 4, fechaFin: null }),
       sus({ id: 's3', planId: 'p8', sesionesRestantes: 6, fechaFin: '2026-10-15' }),
     ],
-    [plan({ id: 'p4', nombre: 'Bono 4', sesiones: 4 }), plan({ id: 'p8', nombre: 'Bono 8', sesiones: 8 })],
+    [plan({ id: 'p4', nombre: 'Pack 4', sesiones: 4 }), plan({ id: 'p8', nombre: 'Pack 8', sesiones: 8 })],
     [], 'soc-1',
   );
   // El titular sigue siendo el que caduca antes: 2 de 4.
@@ -257,7 +257,7 @@ test('totalSesiones/totalRestantes suman TODOS los bonos, no solo el del titular
   assert.equal(b?.progresoTotal, 12 / 16);
 });
 
-test('un bono AGOTADO sigue contando en los dos lados de la fracción', () => {
+test('un pack AGOTADO sigue contando en los dos lados de la fracción', () => {
   // Si saliera del denominador, «4/8» pasaría a «4/4» al gastar el primero:
   // el total comprado bajaría solo, que no tiene sentido.
   const b = bonoActivo(
@@ -265,7 +265,7 @@ test('un bono AGOTADO sigue contando en los dos lados de la fracción', () => {
       sus({ id: 's1', planId: 'p4', sesionesRestantes: 0, fechaFin: '2026-09-01' }),
       sus({ id: 's2', planId: 'p4', sesionesRestantes: 4, fechaFin: '2026-10-01' }),
     ],
-    [plan({ id: 'p4', nombre: 'Bono 4', sesiones: 4 })],
+    [plan({ id: 'p4', nombre: 'Pack 4', sesiones: 4 })],
     [], 'soc-1',
   );
   assert.equal(b?.totalRestantes, 4);
@@ -285,13 +285,13 @@ test('un mensual ilimitado no entra en los agregados: no tiene sesiones que suma
   assert.equal(b?.progresoTotal, null);
 });
 
-test('mensual + bono: los agregados cuentan solo el bono', () => {
+test('mensual + pack: los agregados cuentan solo el pack', () => {
   const b = bonoActivo(
     [
       sus({ id: 's1', planId: 'pm', sesionesRestantes: null, fechaFin: '2026-12-31' }),
       sus({ id: 's2', planId: 'p4', sesionesRestantes: 3, fechaFin: '2026-09-30' }),
     ],
-    [plan({ id: 'pm', nombre: 'Ilimitado', sesiones: null, tipo: 'MENSUAL' }), plan({ id: 'p4', nombre: 'Bono 4', sesiones: 4 })],
+    [plan({ id: 'pm', nombre: 'Ilimitado', sesiones: null, tipo: 'MENSUAL' }), plan({ id: 'p4', nombre: 'Pack 4', sesiones: 4 })],
     [], 'soc-1',
   );
   assert.equal(b?.totalRestantes, 3);
@@ -300,39 +300,39 @@ test('mensual + bono: los agregados cuentan solo el bono', () => {
 
 // ── La lista, que sustituye al párrafo ──────────────────────────────────────
 
-test('bonos: los devuelve todos en orden de consumo, con el titular primero', () => {
+test('packs: los devuelve todos en orden de consumo, con el titular primero', () => {
   const b = bonoActivo(
     [
       sus({ id: 's1', planId: 'p4', sesionesRestantes: 2, fechaFin: '2026-09-30' }),
       sus({ id: 's2', planId: 'p8', sesionesRestantes: 6, fechaFin: '2026-10-15' }),
     ],
-    [plan({ id: 'p4', nombre: 'Bono 4', sesiones: 4 }), plan({ id: 'p8', nombre: 'Bono 8', sesiones: 8 })],
+    [plan({ id: 'p4', nombre: 'Pack 4', sesiones: 4 }), plan({ id: 'p8', nombre: 'Pack 8', sesiones: 8 })],
     [], 'soc-1',
   );
   assert.equal(b?.bonos.length, 2);
-  assert.equal(b?.bonos[0]?.nombre, 'Bono 4');
+  assert.equal(b?.bonos[0]?.nombre, 'Pack 4');
   assert.deepEqual([b?.bonos[0]?.restantes, b?.bonos[0]?.total], [2, 4]);
-  assert.equal(b?.bonos[1]?.nombre, 'Bono 8');
+  assert.equal(b?.bonos[1]?.nombre, 'Pack 8');
   assert.equal(b?.bonos[1]?.agotado, false);
 });
 
-test('bonos: con uno solo, la lista tiene ese uno (no va vacía como otrosActivos)', () => {
+test('packs: con uno solo, la lista tiene ese uno (no va vacía como otrosActivos)', () => {
   const b = bonoActivo(
     [sus({ id: 's1', planId: 'p4', sesionesRestantes: 3, fechaFin: '2026-09-30' })],
-    [plan({ id: 'p4', nombre: 'Bono 4', sesiones: 4 })],
+    [plan({ id: 'p4', nombre: 'Pack 4', sesiones: 4 })],
     [], 'soc-1',
   );
   assert.equal(b?.bonos.length, 1);
   assert.deepEqual(b?.otrosActivos, []);
 });
 
-test('bonos: el agotado se marca, no se esconde — lo pagó', () => {
+test('packs: el agotado se marca, no se esconde — lo pagó', () => {
   const b = bonoActivo(
     [
       sus({ id: 's1', planId: 'p4', sesionesRestantes: 0, fechaFin: '2026-09-01' }),
       sus({ id: 's2', planId: 'p4', sesionesRestantes: 4, fechaFin: '2026-10-01' }),
     ],
-    [plan({ id: 'p4', nombre: 'Bono 4', sesiones: 4 })],
+    [plan({ id: 'p4', nombre: 'Pack 4', sesiones: 4 })],
     [], 'soc-1',
   );
   assert.equal(b?.bonos.length, 2);

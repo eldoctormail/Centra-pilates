@@ -38,7 +38,7 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Nuevo cobro</h2>
       <p>
-        Para cobrar algo que no tiene recibo todavía (un bono, un producto, una clase). Te pregunta si ya te lo ha
+        Para cobrar algo que no tiene recibo todavía (un pack, un producto, una clase). Te pregunta si ya te lo ha
         pagado: si es ahora, elegís cómo y queda cobrado; si lo paga después, queda en «Quién me debe» con su fecha.
         Antes de cobrar te dice si se apunta en la caja y si sale factura. En efectivo no sale factura sola: si te la
         pide, marca «Hacerle factura». Si apagaste «Facturar automáticamente» (Configuración → Cobros y facturas),
@@ -158,7 +158,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Cambios del equipo</h2>
       <p>
         Solo la propietaria la ve. Cada vez que alguien de tu equipo <strong>crea, cambia o borra</strong> un recibo,
-        una cuota o bono, un plan o un ingreso manual, <strong>pide un reembolso</strong>, le devuelve a mano el dinero
+        una cuota o pack, un plan o un ingreso manual, <strong>pide un reembolso</strong>, le devuelve a mano el dinero
         de un cobro, marca un recibo como devuelto por el banco o <strong>como cobrado a mano</strong> o por el banco,
         lo vuelve a pasar por el banco, <strong>lanza un cobro</strong> con el método de pago guardado, vende una clase suelta en el
         calendario, devuelve una venta de la caja, emite una factura rectificativa o aprueba cobrar una penalización, queda acá: quién fue, cuándo, y qué valor había antes. Es lo que
@@ -171,7 +171,7 @@ export default function Contenido() {
         persona de tu equipo, ni un intento de cobro que el banco rechaza (no cambia ningún dato: eso lo ves en{' '}
         {ES ? 'Stripe' : 'Mercado Pago'}). Las ventas de la caja y sus entradas y salidas de efectivo llevan su propio registro, con quién las
         hizo, en la propia Caja. Todavía no recoge lo que se importa desde otra plataforma. Los descuentos de una sola
-        sesión de un bono se esconden por defecto para que no tapen lo importante, y podés mostrarlos.
+        sesión de un pack se esconden por defecto para que no tapen lo importante, y podés mostrarlos.
       </p>
       <p style={{ margin: 0 }}>
         Cada entrada se guarda <strong>{PLAZO_CONSERVACION_ANIOS} años</strong> y después se borra sola.{' '}

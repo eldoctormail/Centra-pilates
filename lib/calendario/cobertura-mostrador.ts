@@ -30,9 +30,9 @@ export function lineaCoberturaMostrador(c: Cobertura): LineaCobertura {
         sinCobertura: false,
       };
     case 'NO_CUBRE_ESTA_CLASE':
-      return { texto: 'Su bono o su cuota no cubren esta clase', sinCobertura: true };
+      return { texto: 'Su pack o su cuota no cubren esta clase', sinCobertura: true };
     case 'SIN_PLAN':
     case 'ANONIMA':
-      return { texto: 'No tiene bono ni cuota que valga para esta clase', sinCobertura: true };
+      return { texto: 'No tiene pack ni cuota que valga para esta clase', sinCobertura: true };
   }
 }

@@ -204,7 +204,7 @@ export const SUGERENCIAS: readonly Sugerencia[] = [
   { texto: '¿Quién lleva más de 30 días sin venir?', dinero: false },
   { texto: '¿Qué pagos tengo pendientes?', dinero: true },
   { texto: '¿Qué franja va peor este mes?', dinero: false },
-  { texto: '¿Qué bonos caducan esta semana?', dinero: false },
+  { texto: '¿Qué packs caducan esta semana?', dinero: false },
   { texto: 'Haceme un resumen del estudio', dinero: false },
   { texto: 'Quiero hacer un taller: ¿qué día me conviene?', dinero: false },
 ];

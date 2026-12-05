@@ -28,7 +28,7 @@ function fixture(extra: Record<string, unknown> = {}) {
     instructores: [{ id: 'ins-1', studioId: S, nombre: 'Ana Ferrer', rol: 'INSTRUCTOR', activo: true }],
     spots: [],
     planesTarifa: [
-      { id: 'p-bono', studioId: S, nombre: 'Bono 8 clases', precio: 140, tipo: 'BONO', sesiones: 8, activo: true },
+      { id: 'p-bono', studioId: S, nombre: 'Pack 8 clases', precio: 140, tipo: 'BONO', sesiones: 8, activo: true },
       { id: 'p-mes', studioId: S, nombre: 'Mensual Ilimitado', descripcion: 'Clases ilimitadas', precio: 95, tipo: 'MENSUAL', sesiones: null, activo: true },
     ],
     // Solo hay clases mañana. La sesión ANTIGUA es de hace un año, en sábado, a

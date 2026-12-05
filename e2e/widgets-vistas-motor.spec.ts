@@ -44,7 +44,7 @@ function fx() {
     spots: [],
     planesTarifa: [
       { id: 'p-cuota', studioId: S, tipo: 'MENSUAL', activo: true, precio: 89, nombre: 'Cuota Reformer', periodicidadMeses: 1 },
-      { id: 'p-bono', studioId: S, tipo: 'BONO', activo: true, precio: 100, nombre: 'Bono 10 clases', sesiones: 10 },
+      { id: 'p-bono', studioId: S, tipo: 'BONO', activo: true, precio: 100, nombre: 'Pack 10 clases', sesiones: 10 },
     ],
     sustitucionesConfirmadas: [],
     sesiones: [mk('12', '10', 's1'), mk('13', '10', 's2')],
@@ -85,9 +85,9 @@ async function abrir(page: Page, query: string) {
 
 test('«Planes y precios»: solo los planes, con su pago, y nada del horario', async ({ page }) => {
   await abrir(page, 'embed=1&tab=planes&ref=web-planes');
-  await expect(page.getByRole('heading', { name: 'Bonos y membresías' })).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: 'Packs y membresías' })).toHaveCount(1);
   await expect(page.getByText('Cuota Reformer')).toBeVisible();
-  await expect(page.getByText('Bono 10 clases')).toBeVisible();
+  await expect(page.getByText('Pack 10 clases')).toBeVisible();
   await expect(page.getByRole('button', { name: /Contratar/ })).toHaveCount(2);
   // Ni el horario ni las secciones de la página completa.
   await expect(page.locator('.reserva-slot-row')).toHaveCount(0);
@@ -95,9 +95,9 @@ test('«Planes y precios»: solo los planes, con su pago, y nada del horario', a
   await expect(page.locator('footer')).toHaveCount(0);
 });
 
-test('«Bonos y packs»: `planes=BONO` deja solo los bonos', async ({ page }) => {
+test('«Packs y packs»: `planes=BONO` deja solo los packs', async ({ page }) => {
   await abrir(page, 'embed=1&tab=planes&planes=BONO');
-  await expect(page.getByText('Bono 10 clases')).toBeVisible();
+  await expect(page.getByText('Pack 10 clases')).toBeVisible();
   await expect(page.getByText('Cuota Reformer')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Contratar/ })).toHaveCount(1);
 });

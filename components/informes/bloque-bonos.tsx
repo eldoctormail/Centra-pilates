@@ -19,20 +19,20 @@ export function BloqueBonos({ estado, hoy, nombreDe, nombrePlan }: {
   const claseBloque = useClaseBloque();
   return (
     <section aria-labelledby="informe-bonos" className={`space-y-4 ${claseBloque}`} data-testid="informe-bonos">
-      <CabeceraBloque id="informe-bonos" titulo="Estado de los bonos">
+      <CabeceraBloque id="informe-bonos" titulo="Estado de los packs">
         Así están hoy, sin depender del periodo que mires arriba.
       </CabeceraBloque>
 
       {!estado ? (
         <p role="alert" className="rounded-xl bg-warning/10 px-4 py-3 text-[13px] font-medium text-foreground">
-          No se han podido cargar los bonos del todo, así que no enseñamos cifras que podrían estar mal. Recargá la
+          No se han podido cargar los packs del todo, así que no enseñamos cifras que podrían estar mal. Recargá la
           página; si sigue pasando, contactá con soporte.
         </p>
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
-            <Cifra etiqueta="Bonos en uso" valor={estado.vivos} nota="Sin caducar, les queden sesiones o no." />
-            <Cifra etiqueta="Sesiones por dar" valor={estado.sesionesQueQuedan} nota="Lo que les queda a tus clientes entre todos sus bonos." />
+            <Cifra etiqueta="Packs en uso" valor={estado.vivos} nota="Sin caducar, les queden sesiones o no." />
+            <Cifra etiqueta="Sesiones por dar" valor={estado.sesionesQueQuedan} nota="Lo que les queda a tus clientes entre todos sus packs." />
             <Cifra
               etiqueta={`Caducan en ${DIAS_CADUCAN_PRONTO} días`}
               valor={estado.caducanPronto.length}
@@ -49,7 +49,7 @@ export function BloqueBonos({ estado, hoy, nombreDe, nombrePlan }: {
             </p>
             {estado.caducanPronto.length === 0 ? (
               <p className="mt-3 text-[13px] text-muted-foreground">
-                Ningún bono caduca en los próximos {DIAS_CADUCAN_PRONTO} días con sesiones sin usar.
+                Ningún pack caduca en los próximos {DIAS_CADUCAN_PRONTO} días con sesiones sin usar.
               </p>
             ) : (
               <ul className="mt-3 divide-y divide-border" data-testid="informe-bonos-caducan">

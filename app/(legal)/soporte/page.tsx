@@ -24,7 +24,7 @@ export default function Soporte() {
 
       <h2>Si vas a clase en un estudio</h2>
       <p>
-        Tus reservas, tus bonos, tu cuota y tus pagos los gestiona tu estudio. Para cambiar una reserva, una
+        Tus reservas, tus packs, tu cuota y tus pagos los gestiona tu estudio. Para cambiar una reserva, una
         devolución o cualquier duda sobre una clase, escribile: en la app tenés su teléfono, su correo y cómo
         llegar en <strong>Ayuda</strong>.
       </p>

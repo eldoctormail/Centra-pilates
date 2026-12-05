@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 const SQL = readFileSync(
   new URL('../../supabase/migrations/20260925132205_cancel1_devolucion_bono_debida_y_barrido.sql', import.meta.url), 'utf8');
 
-test('⚠️ la marca solo se escribe si la política concede la devolución y el bono era rastreado', () => {
+test('⚠️ la marca solo se escribe si la política concede la devolución y el pack era rastreado', () => {
   const upd = SQL.indexOf("update reservas set estado = 'CANCELADA'");
   assert.ok(upd > 0, 'no se encuentra el UPDATE de la cancelación');
   const bloque = SQL.slice(upd, SQL.indexOf('where id = p_reserva_id', upd));

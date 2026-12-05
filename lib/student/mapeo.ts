@@ -261,7 +261,7 @@ export function bonoDeSuscripcion(
     bajaAlVencer: s.bajaAlVencer === true,
     precioPorClase: opciones.precioPorClase ?? null,
     id: s.id,
-    nombre: plan?.nombre ?? 'Bono',
+    nombre: plan?.nombre ?? 'Pack',
     creditosTotales: ilimitado ? Infinity : totales,
     creditosUsados: ilimitado ? 0 : Math.max(0, totales - restantes),
     compradoEn: s.fechaInicio,

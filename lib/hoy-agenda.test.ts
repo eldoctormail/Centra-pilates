@@ -320,7 +320,7 @@ function sesionCompleta(p: Partial<Sesion> & Pick<Sesion, 'id' | 'inicio' | 'fin
   };
 }
 const PLAN: PlanTarifa = {
-  id: 'plan-1', studioId: 'estudio-1', nombre: 'Bono 10', precio: 100, tipo: 'BONO',
+  id: 'plan-1', studioId: 'estudio-1', nombre: 'Pack 10', precio: 100, tipo: 'BONO',
   sesionesIncluidas: 10, validezDias: null, activo: true,
 } as PlanTarifa;
 function sus(socioId: string): Suscripcion {

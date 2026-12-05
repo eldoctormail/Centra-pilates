@@ -120,8 +120,8 @@ const FILTROS_MAS: { id: Exclude<FiltroMas, ''>; label: string }[] = [
   // de «Por decidir» del Resumen llega aquí.
   { id: 'seguimiento_hoy', label: 'Con seguimiento para hoy' },
   { id: 'sin_venir_30d', label: 'Sin venir en 30 días' },
-  { id: 'con_plan', label: 'Con plan o bono' },
-  { id: 'sin_plan', label: 'Sin plan ni bono' },
+  { id: 'con_plan', label: 'Con plan o pack' },
+  { id: 'sin_plan', label: 'Sin plan ni pack' },
   // Las que no pueden entrar a la app (lib/clientas/sin-correo.ts): el mismo corte que cuenta el aviso de arriba.
   { id: 'sin_correo', label: 'Sin correo (no pueden entrar a la app)' },
   { id: 'sin_consentimiento_mkt', label: 'Sin consentimiento de marketing' },
@@ -129,7 +129,7 @@ const FILTROS_MAS: { id: Exclude<FiltroMas, ''>; label: string }[] = [
 // P2.8: solo con el interruptor `CLIENTAS_FILTROS` encendido para el estudio.
 const FILTROS_MAS_NUEVOS: { id: Exclude<FiltroMas, ''>; label: string; definicion: string }[] = [
   // No «nada»: no mira las citas ni la Caja, solo planes, bonos y clases sueltas.
-  { id: 'nunca_compro', label: 'Nunca ha comprado un plan ni un bono', definicion: DEFINICION_NUNCA_COMPRO },
+  { id: 'nunca_compro', label: 'Nunca ha comprado un plan ni un pack', definicion: DEFINICION_NUNCA_COMPRO },
   { id: 'varios_planes', label: 'Varios planes a la vez', definicion: DEFINICION_VARIOS_PLANES },
 ];
 // Ancho que necesitan las columnas de siempre sin partirse, y cada extra (P2.8).
@@ -2666,7 +2666,7 @@ export default function Socios() {
                   {(p.matricula ?? 0) > 0 && (
                     <p className="text-muted-foreground">A quien sea su primer plan en el estudio se le anota también la matrícula ({euros(p.matricula ?? 0)}), salvo que entre en una promoción de matrícula gratis.</p>
                   )}
-                  <p className="text-muted-foreground">La cuota que tengan ahora se sustituye; los bonos con sesiones se conservan.</p>
+                  <p className="text-muted-foreground">La cuota que tengan ahora se sustituye; los packs con sesiones se conservan.</p>
                 </div>
               );
             })()}
@@ -2705,8 +2705,8 @@ export default function Socios() {
             <div className="space-y-4 mt-2">
               <p className="text-[13px] text-foreground">
                 {resultadoAmpliar.bonos === 0 && resultadoAmpliar.recuperaciones === 0
-                  ? 'No había ningún bono ni recuperación en vigor que ampliar.'
-                  : `Ampliados ${diasAmpliar} días: ${resultadoAmpliar.bonos} bono${resultadoAmpliar.bonos !== 1 ? 's' : ''} y ${resultadoAmpliar.recuperaciones} recuperaci${resultadoAmpliar.recuperaciones !== 1 ? 'ones' : 'ón'}.`}
+                  ? 'No había ningún pack ni recuperación en vigor que ampliar.'
+                  : `Ampliados ${diasAmpliar} días: ${resultadoAmpliar.bonos} pack${resultadoAmpliar.bonos !== 1 ? 's' : ''} y ${resultadoAmpliar.recuperaciones} recuperaci${resultadoAmpliar.recuperaciones !== 1 ? 'ones' : 'ón'}.`}
               </p>
               <button
                 onClick={cerrarAmpliar}
@@ -2727,7 +2727,7 @@ export default function Socios() {
                 />
               </FF>
               <p className="text-[12px] text-muted-foreground">
-                Se suman a los bonos en vigor y a las recuperaciones sin usar. Las cuotas
+                Se suman a los packs en vigor y a las recuperaciones sin usar. Las cuotas
                 mensuales no se tocan: su fecha marca el próximo cobro. Lo que ya haya
                 caducado no se recupera, así que ampliá antes de cerrar.
               </p>

@@ -70,12 +70,12 @@ test.describe('el tutorial de la pantalla', () => {
     await estudioNuevo(page);
     await ir(page, 'productos');
 
-    await expect(titulo(page)).toHaveText('Suscripción, bono o clase suelta', { timeout: 20_000 });
+    await expect(titulo(page)).toHaveText('Suscripción, pack o clase suelta', { timeout: 20_000 });
     await expect(tarjeta(page)).toHaveAttribute('aria-modal', 'false');
     await page.keyboard.press('ArrowRight');
     await expect(titulo(page)).toHaveText('Borrador: no sale en tu página');
     await page.keyboard.press('ArrowLeft');
-    await expect(titulo(page)).toHaveText('Suscripción, bono o clase suelta');
+    await expect(titulo(page)).toHaveText('Suscripción, pack o clase suelta');
     await page.keyboard.press('Escape');
     await expect(tarjeta(page)).toHaveCount(0);
     expect((await progresoGuardado(page))['/productos']).toEqual({ version: 1, como: 'saltado' });
@@ -87,7 +87,7 @@ test.describe('el tutorial de la pantalla', () => {
     await expect(tarjeta(page)).toHaveCount(0);
 
     await boton.click();
-    await expect(titulo(page)).toHaveText('Suscripción, bono o clase suelta');
+    await expect(titulo(page)).toHaveText('Suscripción, pack o clase suelta');
     await expect(boton).toHaveAccessibleName('Enseñame «Paquetes» paso a paso');
     // Abierto con el «?», el foco entra en la tarjeta (y las teclas van con él).
     await expect(tarjeta(page)).toBeFocused();
@@ -143,7 +143,7 @@ test.describe('el tutorial de la pantalla', () => {
   test('irse a otra pantalla lo cierra sin anotar nada (y allí se abre el suyo)', async ({ page }) => {
     await estudioNuevo(page);
     await ir(page, 'productos');
-    await expect(titulo(page)).toHaveText('Suscripción, bono o clase suelta', { timeout: 20_000 });
+    await expect(titulo(page)).toHaveText('Suscripción, pack o clase suelta', { timeout: 20_000 });
 
     // La máscara no tapa el menú: se puede ir a Clientas con el tutorial abierto.
     await page.locator('a[href="/clientas"]:visible').first().click();
@@ -220,7 +220,7 @@ test.describe('el tutorial de la pantalla', () => {
     expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   });
 
-  test('«Hacelo conmigo» del bono: el ejemplo va en gris y «Crear» sin escribir no escribe nada (y escribiendo, sí)', async ({ page }) => {
+  test('«Hacelo conmigo» del pack: el ejemplo va en gris y «Crear» sin escribir no escribe nada (y escribiendo, sí)', async ({ page }) => {
     await estudioNuevo(page);
     const altas: unknown[] = [];
     await page.route('**/rest/v1/planes_tarifa**', (r) => {
@@ -231,29 +231,29 @@ test.describe('el tutorial de la pantalla', () => {
     await expect(tarjeta(page)).toBeVisible({ timeout: 20_000 });
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    await expect(titulo(page)).toHaveText('Creá tu primer bono');
+    await expect(titulo(page)).toHaveText('Creá tu primer pack');
     await tarjeta(page).getByRole('button', { name: 'Hacelo conmigo' }).click();
 
     const d = page.getByRole('dialog', { name: 'Nueva tarifa' });
     await expect(d).toBeVisible();
     await expect(tarjeta(page)).toHaveCount(0);
-    await expect(d.getByTestId('banda-ejemplo')).toContainText('Nada se guarda hasta que pulses «Crear bono de sesiones»');
-    await expect(d.getByRole('radio', { name: /Bono de sesiones/ })).toHaveAttribute('aria-checked', 'true');
+    await expect(d.getByTestId('banda-ejemplo')).toContainText('Nada se guarda hasta que pulses «Crear pack de sesiones»');
+    await expect(d.getByRole('radio', { name: /Pack de sesiones/ })).toHaveAttribute('aria-checked', 'true');
     const nombre = d.getByLabel('Nombre', { exact: false }).first();
     await expect(nombre).toHaveValue('');
-    await expect(nombre).toHaveAttribute('placeholder', 'Bono 10 clases');
+    await expect(nombre).toHaveAttribute('placeholder', 'Pack 10 clases');
 
-    await d.getByRole('button', { name: 'Crear bono de sesiones' }).click();
+    await d.getByRole('button', { name: 'Crear pack de sesiones' }).click();
     await page.waitForTimeout(800);
     await expect(d).toBeVisible();
     expect(altas).toHaveLength(0);
 
     // Control positivo: con los datos escritos, la misma pantalla SÍ crea.
-    await nombre.fill('Bono 10 clases');
+    await nombre.fill('Pack 10 clases');
     await d.getByLabel('Precio', { exact: false }).first().fill('120');
     await d.getByLabel('Sesiones que incluye').fill('10');
     await d.getByLabel('Caducidad').fill('90');
-    await d.getByRole('button', { name: 'Crear bono de sesiones' }).click();
+    await d.getByRole('button', { name: 'Crear pack de sesiones' }).click();
     await expect(d).toBeHidden();
     expect(altas).toHaveLength(1);
   });

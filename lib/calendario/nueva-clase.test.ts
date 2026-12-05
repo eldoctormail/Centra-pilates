@@ -223,11 +223,11 @@ test('sin estudio cargado todavía, los valores de fábrica (los de Configuraci�
 
 test('los planes a la venta que la incluyen, por nombre; los inactivos no', () => {
   const planes = [
-    { nombre: 'Bono 10', activo: true, tiposClaseIds: [] },
-    { nombre: 'Bono Mat', activo: true, tiposClaseIds: ['tc-mat'] },
+    { nombre: 'Pack 10', activo: true, tiposClaseIds: [] },
+    { nombre: 'Pack Mat', activo: true, tiposClaseIds: ['tc-mat'] },
     { nombre: 'Viejo', activo: false, tiposClaseIds: [] },
   ];
-  assert.deepEqual(planesQueLaIncluyen(planes, 'tc-1'), ['Bono 10']);
-  assert.deepEqual(planesQueLaIncluyen(planes, 'tc-mat'), ['Bono 10', 'Bono Mat']);
+  assert.deepEqual(planesQueLaIncluyen(planes, 'tc-1'), ['Pack 10']);
+  assert.deepEqual(planesQueLaIncluyen(planes, 'tc-mat'), ['Pack 10', 'Pack Mat']);
   assert.deepEqual(planesQueLaIncluyen([], 'tc-1'), []);
 });

@@ -41,7 +41,7 @@ function fixtureBonoSoloReformer() {
     ],
     planesTarifa: [
       // `tiposClaseIds` acotado: es lo que hace que el bono NO valga para Mat.
-      { id: 'p-bono', studioId: STUDIO_ID, nombre: 'Bono 10 Reformer', tipo: 'BONO', precio: 90, sesiones: 10, activo: true, tiposClaseIds: ['tc-r'] },
+      { id: 'p-bono', studioId: STUDIO_ID, nombre: 'Pack 10 Reformer', tipo: 'BONO', precio: 90, sesiones: 10, activo: true, tiposClaseIds: ['tc-r'] },
       // Clase suelta PUNTUAL: de aquí sale el precio que debe seguir viéndose en Mat.
       { id: 'p-suelta', studioId: STUDIO_ID, nombre: 'Clase suelta', tipo: 'PUNTUAL', precio: 15, sesiones: 1, activo: true },
     ],
@@ -80,7 +80,7 @@ async function sembrar(page: Page) {
   await page.locator('#horario').waitFor({ timeout: 150_000 });
 }
 
-test('la clase cubierta dice de qué bono sale y cuánto queda después', async ({ page }) => {
+test('la clase cubierta dice de qué pack sale y cuánto queda después', async ({ page }) => {
   await sembrar(page);
   await page.getByRole('button', { name: /Reformer a las 10:00/ }).click();
 
@@ -89,11 +89,11 @@ test('la clase cubierta dice de qué bono sale y cuánto queda después', async 
   // aparece también en la lista de "Bonos y membresías" más abajo en la misma
   // página, y `getByText(/Bono 10 Reformer/)` casaría con las dos cosas.
   // 5 sesiones antes → 4 DESPUÉS de reservar; el saldo útil es el de después.
-  await expect(page.getByText(/Descuenta 1 sesión de tu Bono 10 Reformer · te quedarán 4/))
+  await expect(page.getByText(/Descuenta 1 sesión de tu Pack 10 Reformer · te quedarán 4/))
     .toBeVisible({ timeout: 30_000 });
 });
 
-test('la clase que el bono NO cubre conserva su precio (el bug de la cobertura compartida)', async ({ page }) => {
+test('la clase que el pack NO cubre conserva su precio (el bug de la cobertura compartida)', async ({ page }) => {
   await sembrar(page);
 
   // Se abre PRIMERO el Reformer cubierto: es justo lo que envenenaba el cálculo
@@ -137,6 +137,6 @@ test('sin sesión no se afirma nada sobre el saldo de nadie', async ({ page }) =
   await page.getByRole('button', { name: /Reformer a las 10:00/ }).click();
   await expect(page.getByRole('heading', { name: /entrá para reservar/i })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/te quedarán/)).toHaveCount(0);
-  await expect(page.getByText(/tu Bono/)).toHaveCount(0);
+  await expect(page.getByText(/tu Pack/)).toHaveCount(0);
   await expect(page.getByText(/15\s?€/)).toHaveCount(0);
 });

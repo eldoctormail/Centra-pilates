@@ -24,7 +24,7 @@ test('con las reglas de fábrica: sin límite para reservar y cancela gratis has
   assert.equal(paso(pasos, 'llena').que, 'Entrá en la lista de espera');
 });
 
-test('pedir plan o bono se resuelve como en el servidor: sin nada a la venta no se exige', () => {
+test('pedir plan o pack se resuelve como en el servidor: sin nada a la venta no se exige', () => {
   const pide = { ...estudio, reservaExigirPlan: true };
   const exige = (planes?: { activo: boolean; esPrueba?: boolean }[]) => reglasEfectivasDeTipo(pide, null, planes).reservaExigirPlan;
   assert.equal(exige(), true, 'sin planes, el ajuste tal cual');
@@ -32,7 +32,7 @@ test('pedir plan o bono se resuelve como en el servidor: sin nada a la venta no 
   assert.equal(exige([{ activo: false }]), false, 'solo planes archivados');
   assert.equal(exige([{ activo: true, esPrueba: true }]), false, 'solo la clase de prueba');
   assert.equal(exige([{ activo: true }]), true);
-  assert.match(paso(lineaDeTiempoReserva(reglasEfectivasDeTipo(pide, null, []), JUEVES_18), 'cierra').detalle, /sin plan ni bono/);
+  assert.match(paso(lineaDeTiempoReserva(reglasEfectivasDeTipo(pide, null, []), JUEVES_18), 'cierra').detalle, /sin plan ni pack/);
 });
 
 test('a hora fija: se abre ese día a esa hora, y si en esta clase no llega a abrirse lo avisa', () => {
@@ -126,8 +126,8 @@ test('qué cambia cada tipo, en palabras (y nada si no cambia)', () => {
 
 test('clases por semana: lo que pone cada plan activo', () => {
   assert.equal(resumenClasesPorSemana([
-    { nombre: 'Mensual 2', limiteSemanal: 2 }, { nombre: 'Bono 10', limiteSemanal: null }, { nombre: 'Viejo', limiteSemanal: 1, activo: false },
+    { nombre: 'Mensual 2', limiteSemanal: 2 }, { nombre: 'Pack 10', limiteSemanal: null }, { nombre: 'Viejo', limiteSemanal: 1, activo: false },
   ]), 'Mensual 2 2×/semana · 1 plan más sin tope');
-  assert.equal(resumenClasesPorSemana([{ nombre: 'Bono', limiteSemanal: null }]), 'Ningún plan pone tope');
+  assert.equal(resumenClasesPorSemana([{ nombre: 'Pack', limiteSemanal: null }]), 'Ningún plan pone tope');
   assert.equal(resumenClasesPorSemana([]), null);
 });

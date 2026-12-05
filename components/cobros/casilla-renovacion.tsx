@@ -32,7 +32,7 @@ export function CasillaRenovacion({ planNombre, marcada, onCambio, desactivada }
       <span>
         <span className="font-semibold">Es la renovación de su plan ({planNombre})</span>
         <span className="mt-0.5 block text-muted-foreground">
-          {desactivada ?? 'Al cobrarlo se renueva el plan: se recarga el bono o se extiende la cuota. Dejalo sin marcar si es otra cosa (un producto, una clase suelta…): entonces solo se cobra.'}
+          {desactivada ?? 'Al cobrarlo se renueva el plan: se recarga el pack o se extiende la cuota. Dejalo sin marcar si es otra cosa (un producto, una clase suelta…): entonces solo se cobra.'}
         </span>
       </span>
     </label>

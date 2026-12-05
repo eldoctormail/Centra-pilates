@@ -5,7 +5,7 @@ import { canjesDe, creditosPorAsistir, formasDeGanar, hayGamificacion, logrosDe,
 const niveles = [
   { id: 'n1', nombre: 'Inicio', orden: 1, umbralCreditos: 0, color: '#aaa', icono: '🌱', beneficios: null },
   { id: 'n2', nombre: 'Constante', orden: 2, umbralCreditos: 100, color: '#bbb', icono: '⭐', beneficios: null },
-  { id: 'n3', nombre: 'Veterana', orden: 3, umbralCreditos: 500, color: '#ccc', icono: '🏆', beneficios: '10% en bonos' },
+  { id: 'n3', nombre: 'Veterana', orden: 3, umbralCreditos: 500, color: '#ccc', icono: '🏆', beneficios: '10% en packs' },
 ];
 
 test('el nivel sale del total GANADO, no del saldo: canjear no baja de nivel', () => {

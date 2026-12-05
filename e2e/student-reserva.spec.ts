@@ -73,7 +73,7 @@ test.describe('Student PWA · reservar', () => {
     await page.route('**/api/public/reserva', (r) => {
       if (r.request().method() !== 'POST') return r.continue();
       intentos += 1;
-      return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Acá hace falta un bono para reservar.', codigo: 'sin-plan' }) });
+      return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Acá hace falta un pack para reservar.', codigo: 'sin-plan' }) });
     });
     await abrirHoja(page);
     await expect(page.getByRole('button', { name: 'Ver opciones' })).toBeVisible({ timeout: 30_000 });
@@ -82,7 +82,7 @@ test.describe('Student PWA · reservar', () => {
     await expect(page.getByRole('button', { name: 'Intentar de nuevo' })).toHaveCount(0);
   });
 
-  test('un tope de la cuota NO ofrece comprar: reintentar o hablar con el estudio, no un bono', async ({ page }) => {
+  test('un tope de la cuota NO ofrece comprar: reintentar o hablar con el estudio, no un pack', async ({ page }) => {
     let intentos = 0;
     await page.route('**/api/public/reserva', (r) => {
       if (r.request().method() !== 'POST') return r.continue();

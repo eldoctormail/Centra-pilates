@@ -538,7 +538,7 @@ export function PanelTipoClase({
               >
                 {reglasDeDinero ? (
                   <CampoHeredado
-                    label="¿Hace falta bono o plan para reservar?"
+                    label="¿Hace falta pack o plan para reservar?"
                     ayuda="Si no hace falta, cualquiera con ficha puede tomar sitio y ya lo cobrás vos aparte."
                     heredado={form.reservaExigirPlan === 'hereda'}
                     onHeredar={() => setForm(f => ({ ...f, reservaExigirPlan: 'hereda' }))}
@@ -548,7 +548,7 @@ export function PanelTipoClase({
                     resumenEstudio={resumenSiNo(studio?.reservaExigirPlan ?? true, 'sí hace falta', 'no hace falta')}
                   >
                     <Fichas
-                      etiquetaGrupo="¿Hace falta bono o plan para reservar?"
+                      etiquetaGrupo="¿Hace falta pack o plan para reservar?"
                       opciones={[{ valor: 'si' as const, label: 'Sí hace falta' }, { valor: 'no' as const, label: 'No hace falta' }]}
                       value={form.reservaExigirPlan === 'no' ? 'no' : 'si'}
                       onChange={v => setForm(f => ({ ...f, reservaExigirPlan: v }))}
@@ -556,7 +556,7 @@ export function PanelTipoClase({
                   </CampoHeredado>
                 ) : (
                   <CampoSoloLectura
-                    label="¿Hace falta bono o plan para reservar?"
+                    label="¿Hace falta pack o plan para reservar?"
                     valor={valorReglaDeDinero('reservaExigirPlan', form, studio ?? {})}
                   />
                 )}
@@ -929,8 +929,8 @@ export function PanelTipoClase({
               <div className="flex items-start gap-2 px-1 pb-1">
                 <Sparkles size={13} className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <p className={ayudaCls}>
-                  Qué bonos y planes sirven para esta clase se decide en{' '}
-                  <span className="font-medium text-foreground">Paquetes</span>, desde cada plan. Un bono
+                  Qué packs y planes sirven para esta clase se decide en{' '}
+                  <span className="font-medium text-foreground">Paquetes</span>, desde cada plan. Un pack
                   sin clases marcadas vale para todas.
                 </p>
               </div>
@@ -953,7 +953,7 @@ function fichasReservas(form: ClaseForm, studio: Studio | null): FichaResumen[] 
   const lista = form.requiereCheckinQr === 'hereda' ? studio?.requiereCheckinQr ?? true : form.requiereCheckinQr === 'si';
   const minimo = num(form.minimoAsistentesPorClase, studio?.minimoAsistentesPorClase ?? 0) ?? 0;
   const fichas: (FichaResumen | false)[] = [
-    { texto: plan ? 'Con bono o plan' : 'Sin bono', propio: form.reservaExigirPlan !== 'hereda' },
+    { texto: plan ? 'Con pack o plan' : 'Sin pack', propio: form.reservaExigirPlan !== 'hereda' },
     { texto: cierre <= 0 ? 'Se reserva hasta el último momento' : `Cerrá ${enPalabrasMinutos(cierre)} antes`, propio: form.reservaVentanaMinimaMinutos.trim() !== '' },
     { texto: apertura == null ? 'Se abre sin límite' : `Se abre ${apertura} ${apertura === 1 ? 'día' : 'días'} antes`, propio: form.reservaAntelacionMaximaDias.trim() !== '' },
     { texto: aprueba ? 'Las aprobás vos' : 'Se confirman solas', propio: form.requiereAprobacion !== 'hereda' },

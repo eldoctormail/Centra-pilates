@@ -21,7 +21,7 @@ export default function Contenido() {
       <p>
         Si preferís crearla vos (por ejemplo, alguien que te escribe por WhatsApp antes de reservar), podés darla de
         alta directamente en Clientes, con nombre y apellidos como mínimo (el email es opcional, aunque sin él no
-        podrá entrar a su app). Si podés cobrar, le asignás un plan o bono en el mismo momento o más tarde.
+        podrá entrar a su app). Si podés cobrar, le asignás un plan o pack en el mismo momento o más tarde.
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Si venís de otro software</h2>
@@ -31,7 +31,7 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        En cuanto existe, su ficha ya está lista para reservas, bonos, notas y su acceso al portal — ver{' '}
+        En cuanto existe, su ficha ya está lista para reservas, packs, notas y su acceso al portal — ver{' '}
         <Link href="/ayuda/clientes/ficha-de-clienta" style={{ color: 'inherit', textDecoration: 'underline' }}>la ficha de cliente</Link>.
       </AyudaResultado>
     </>
