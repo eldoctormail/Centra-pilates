@@ -184,6 +184,22 @@ Cada compra de plan queda en `compras_mercadopago` con lo que se decidió cobrar
 
 Sin Turnstile configurado (lo normal en un servidor propio), la compra de regalos queda protegida por el límite de peticiones y el campo trampa contra bots, sin captcha. Si un pago llega a un recibo que ya estaba cobrado, no se aplica dos veces; queda anotado como `no_aplicable` y hay que devolverlo desde Mercado Pago.
 
+### Débito automático de la cuota
+
+Con esto, la alumna que tiene una cuota la paga sola cada mes: la autoriza una vez en Mercado Pago (con tarjeta o con dinero en su cuenta) y Mercado Pago le cobra la renovación. Viene apagado.
+
+1. En tu aplicación de Mercado Pago › **Webhooks**, sumá a la misma dirección los eventos de **Planes y suscripciones** (además de **Pagos**). Sin ellos, el débito igual funciona, pero Centra se entera tarde (cuando la alumna abre Mi plan o con el repaso diario).
+2. En Centra, **Apps e integraciones › Mercado Pago › Débito automático de la cuota**: encendelo.
+3. La alumna lo activa desde **Mi plan** de su app, con el correo de su cuenta de Mercado Pago, y lo autoriza en Mercado Pago. Lo puede dar de baja desde el mismo lugar (o desde su cuenta de Mercado Pago).
+
+Cómo funciona:
+
+- El recibo de renovación se sigue creando como siempre, el día después del vencimiento. Ese mismo día, a las 12, Mercado Pago cobra, y el cobro da el recibo por pagado (renovación, factura y aviso a la alumna, como cualquier pago). Si ya debía la renovación al activarlo, se cobra en el momento.
+- Mientras Mercado Pago intenta cobrar (hasta 12 días después del vencimiento), la app no le ofrece pagar esa cuota a mano, para que no se cobre dos veces. Si el cobro no sale, después de eso lo paga ella como siempre.
+- Una vez por día (`docker compose exec cron llamar debitos-cuota` para forzarlo) Centra repasa cada débito: lo cancela si la cuota terminó, se da de baja al vencer o la alumna ya no está; lo pausa y lo reanuda con la cuota; y le pone el precio nuevo si subiste el de su plan (la alumna recibe el aviso de subida 7 días antes, como siempre).
+- Apagarlo no cancela los débitos que ya están activos: solo deja de ofrecerlo. Para cortar uno, la alumna lo da de baja, o le das de baja la cuota.
+- Un cobro que no cuadra (otro importe, una cuota ya pagada) **no** se aplica: queda en `pagos_mercadopago` como `rechazado` o `no_aplicable`, con un aviso en Sentry, y hay que devolverlo desde Mercado Pago.
+
 ## Cobrarle el plan a cada estudio (Mercado Pago)
 
 Esto es lo que cada estudio le paga a Centra por mes, con **tu** cuenta de Mercado Pago (no la del estudio). Se cobra con suscripciones de Mercado Pago: la propietaria elige el plan en **Configuración › Plan** (o `/suscripcion`), pone la tarjeta en Mercado Pago y se le cobra solo cada mes. Hace falta dominio con HTTPS.

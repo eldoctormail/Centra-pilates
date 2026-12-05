@@ -1188,6 +1188,8 @@ export interface RowStudios {
   app_pide_valoracion: boolean | null;
   // migr 20261202113202.
   guia_pasos_saltados: string[] | null;
+  // migr 20261205120000.
+  debito_cuota_mp: boolean | null;
 }
 
 export interface RowSuscripciones {
@@ -4793,6 +4795,20 @@ export interface RowAvisosMargenGratis {
   avisado_en: string;
 }
 
+export interface RowDebitosCuota {
+  preapproval_id: string;
+  studio_id: string;
+  socio_id: string;
+  suscripcion_id: string;
+  estado: string;
+  importe: number;
+  moneda: string;
+  frecuencia_meses: number;
+  url_autorizar: string | null;
+  creado_en: string;
+  actualizado_en: string;
+}
+
 
 export type ReservasInsert = {
   id?: string | null;
@@ -6329,6 +6345,7 @@ export type StudiosInsert = {
   app_muestra_progreso?: boolean | null | null;
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
+  debito_cuota_mp?: boolean | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6510,6 +6527,7 @@ export type StudiosUpdate = {
   app_muestra_progreso?: boolean | null | null;
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
+  debito_cuota_mp?: boolean | null | null;
 }
 
 export type SuscripcionesInsert = {
@@ -13274,6 +13292,34 @@ export type AvisosMargenGratisUpdate = {
   avisado_en?: string | null;
 }
 
+export type DebitosCuotaInsert = {
+  preapproval_id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  suscripcion_id?: string | null;
+  estado?: string | null;
+  importe?: number | null;
+  moneda?: string | null;
+  frecuencia_meses?: number | null;
+  url_autorizar?: string | null | null;
+  creado_en?: string | null;
+  actualizado_en?: string | null;
+}
+
+export type DebitosCuotaUpdate = {
+  preapproval_id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  suscripcion_id?: string | null;
+  estado?: string | null;
+  importe?: number | null;
+  moneda?: string | null;
+  frecuencia_meses?: number | null;
+  url_autorizar?: string | null | null;
+  creado_en?: string | null;
+  actualizado_en?: string | null;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -14751,6 +14797,11 @@ export type Database = {
         Row: RowAvisosMargenGratis;
         Insert: AvisosMargenGratisInsert;
         Update: AvisosMargenGratisUpdate;
+      };
+      debitos_cuota: {
+        Row: RowDebitosCuota;
+        Insert: DebitosCuotaInsert;
+        Update: DebitosCuotaUpdate;
       };
     };
   };

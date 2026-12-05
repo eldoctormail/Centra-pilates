@@ -138,3 +138,21 @@ test('la renovación que acaba de crear el cron para una domiciliada sin tarjeta
   assert.equal(leTocaPagarlaAElla(cobroDeReciboAlumna(recienCreada, ctx())), true);
   assert.equal(leTocaPagarlaAElla(cobroDeReciboAlumna(recienCreada, ctx({ pagableOnline: false }))), true);
 });
+
+test('débito automático de Mercado Pago: su renovación pendiente la cobra Mercado Pago (no se ofrece pagarla ni se avisa «sin tarjeta»)', () => {
+  const conDebito = ctx({ debitosMp: new Set(['sus-1']) });
+  const c = cobroDeReciboAlumna(recibo(), conDebito);
+  assert.deepEqual(c, { como: 'TARJETA', desde: null, via: 'mercadopago' });
+  assert.equal(leTocaPagarlaAElla(c), false);
+  // Pasada la ventana de reintentos de Mercado Pago, el cobro no salió: la paga ella.
+  assert.deepEqual(cobroDeReciboAlumna(recibo(), ctx({ debitosMp: new Set(['sus-1']), hoy: '2026-10-30' })), { como: 'APP' });
+  // Un FALLIDO, una venta suelta u otra cuota: como siempre.
+  assert.deepEqual(cobroDeReciboAlumna(recibo({ estado: 'FALLIDO' }), conDebito), { como: 'APP' });
+  assert.deepEqual(cobroDeReciboAlumna(recibo({ es_renovacion: false }), conDebito), { como: 'APP' });
+  assert.deepEqual(cobroDeReciboAlumna(recibo({ suscripcion_id: 'sus-2' }), conDebito), { como: 'APP' });
+  // La cuota en pausa manda antes.
+  assert.deepEqual(
+    cobroDeReciboAlumna(recibo(), ctx({ debitosMp: new Set(['sus-1']), cuotas: new Map([['sus-1', { ...cuotaActiva, estado: 'PAUSADA' }]]) })),
+    { como: 'ESTUDIO', motivo: 'cuota-en-pausa' },
+  );
+});

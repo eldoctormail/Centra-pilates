@@ -19,6 +19,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { buscarPagos } from './api.ts';
 import { leerReferencia } from './referencia.ts';
 import { procesarPago } from './procesar-pago.ts';
+import { completarReferenciasDebito } from './debito-cuota.ts';
 import { barrerComprasCaducadas } from './compra-plan-servidor.ts';
 import { hayQueProcesar } from './conciliar-reglas.ts';
 
@@ -52,7 +53,8 @@ export async function conciliarMercadoPago(
       });
       break;
     }
-    const pagos = res.datos.results ?? [];
+    // Los cobros del débito automático que llegan sin referencia propia llevan la de su débito.
+    const pagos = await completarReferenciasDebito(admin, res.datos.results ?? []);
     r.revisados += pagos.length;
     // De Centra y, con una cuenta del panel, solo de su estudio (procesarPago lo vuelve a mirar).
     const nuestros = pagos.filter(p => {

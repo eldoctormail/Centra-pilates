@@ -44,6 +44,8 @@ export interface PagoMercadoPago {
   payment_method_id?: string;
   payer?: { email?: string | null };
   live_mode?: boolean;
+  /** En un cobro de una suscripción (preapproval) trae `preapproval_id`. */
+  metadata?: Record<string, unknown> | null;
 }
 
 type Resultado<T> = { ok: true; datos: T } | { ok: false; status: number; error: string };

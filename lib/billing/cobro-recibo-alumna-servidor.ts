@@ -10,6 +10,7 @@
 // Sin `@/`: lo prueba `node --test` con un cliente falso.
 
 import { estudioCobraConMercadoPago } from '../mercadopago/cuenta.ts';
+import { cuotasConDebito } from '../mercadopago/debito-cuota-lectura.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   cobroDeReciboAlumna, type CobroDeReciboAlumna, type ContextoCobroAlumna, type FilaReciboAlumna,
@@ -64,7 +65,10 @@ export async function contextoCobroAlumna(
     ]);
   if (mandatoRes.error || cuotasRes.error || penalizacionesRes.error) return null;
   // Cobra online con su cuenta de Stripe o, autoalojado, con su cuenta de Mercado Pago (panel o servidor).
-  const pagableOnline = Boolean(p.estudio.stripe_account_id) || await estudioCobraConMercadoPago(admin, p.studioId);
+  const conMercadoPago = !p.estudio.stripe_account_id && await estudioCobraConMercadoPago(admin, p.studioId);
+  const pagableOnline = Boolean(p.estudio.stripe_account_id) || conMercadoPago;
+  // Débito automático (solo con Mercado Pago y si debe algo). Tolerante: si no se puede leer, ninguno (se le ofrece pagar).
+  const debitosMp = conMercadoPago && deudas.length > 0 ? await cuotasConDebito(admin, p.studioId, p.socioId) : undefined;
   return {
     pagableOnline,
     socio: p.socio,
@@ -75,6 +79,7 @@ export async function contextoCobroAlumna(
     penalizaciones: new Map(((penalizacionesRes.data ?? []) as Record<string, unknown>[])
       .filter((x) => typeof x.recibo_id === 'string').map((x) => [x.recibo_id as string, x.estado as string])),
     hoy: p.hoy,
+    ...(debitosMp && debitosMp.size > 0 ? { debitosMp } : {}),
   };
 }
 

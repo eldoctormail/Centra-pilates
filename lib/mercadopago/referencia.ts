@@ -11,6 +11,9 @@
 //                                            fila de `compras_mercadopago`)
 //   `tentare:regalo:<studioId>:<regaloId>`   comprar una tarjeta regalo (fila
 //                                            de `regalos_mercadopago`)
+//   `tentare:deb:<studioId>:<suscripcionId>` el débito automático de una cuota
+//                                            (preapproval de la alumna en la
+//                                            cuenta del estudio, `debitos_cuota`)
 
 const PREFIJO = 'tentare';
 const ID = /^[A-Za-z0-9_-]{1,120}$/;
@@ -18,7 +21,8 @@ const ID = /^[A-Za-z0-9_-]{1,120}$/;
 export type Referencia =
   | { tipo: 'recibo'; studioId: string; reciboId: string }
   | { tipo: 'compra'; studioId: string; compraId: string }
-  | { tipo: 'regalo'; studioId: string; regaloId: string };
+  | { tipo: 'regalo'; studioId: string; regaloId: string }
+  | { tipo: 'debito'; studioId: string; suscripcionId: string };
 
 function comprobarIds(...ids: string[]): void {
   if (!ids.every(id => ID.test(id))) throw new Error('Id con caracteres no admitidos en la referencia de Mercado Pago');
@@ -39,6 +43,11 @@ export function referenciaDeRegalo(studioId: string, regaloId: string): string {
   return `${PREFIJO}:regalo:${studioId}:${regaloId}`;
 }
 
+export function referenciaDeDebito(studioId: string, suscripcionId: string): string {
+  comprobarIds(studioId, suscripcionId);
+  return `${PREFIJO}:deb:${studioId}:${suscripcionId}`;
+}
+
 export function leerReferencia(ref: string | null | undefined): Referencia | null {
   if (!ref) return null;
   const partes = ref.split(':');
@@ -48,6 +57,7 @@ export function leerReferencia(ref: string | null | undefined): Referencia | nul
   if (tipo === 'rec') return { tipo: 'recibo', studioId, reciboId: id };
   if (tipo === 'compra') return { tipo: 'compra', studioId, compraId: id };
   if (tipo === 'regalo') return { tipo: 'regalo', studioId, regaloId: id };
+  if (tipo === 'deb') return { tipo: 'debito', studioId, suscripcionId: id };
   return null;
 }
 

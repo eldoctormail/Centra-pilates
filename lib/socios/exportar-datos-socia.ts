@@ -114,6 +114,7 @@ export const COBERTURA_TABLAS: Record<string, { seccion: Seccion } | { excluida:
   actividad_reciente: { excluida: 'Feed interno del panel redactado para el personal; repite hechos que ya salen en reservas y pagos.' },
   automation_logs: { excluida: 'Registro técnico de las automatizaciones del estudio; lo que llegó a la socia consta en otros.comunicacionesRecibidas.' },
   compras_mercadopago: { excluida: 'Registro interno de cada compra de plan abierta con Mercado Pago (qué plan, importe y si se pagó); lo que pagó sale en recibos, y lo que le dio, en suscripciones.' },
+  debitos_cuota: { excluida: 'Registro interno del débito automático de su cuota en Mercado Pago (id de la suscripción, estado e importe); lo que pagó sale en recibos y lo que tiene, en suscripciones.' },
   pagos_clase: { excluida: 'Registro interno de cada pago de una clase (estado, importes y cuándo se comprobó el lugar); lo que pagó sale en recibos, y lo que le dio, en reservas y suscripciones.' },
   movimientos_derecho: { excluida: 'Libro interno de auditoría de su saldo de sesiones (incluye la cuenta del equipo que hizo cada ajuste, que son datos de esas personas); el resultado, con sus sesiones restantes, reservas y recuperaciones, sale en sus secciones.' },
   auditoria_estudio: { excluida: 'Libro interno de auditoría de los cambios de dinero hechos por el equipo (son datos de esas personas); los importes y recibos de ella salen en su sección de pagos.' },

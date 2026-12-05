@@ -4,8 +4,11 @@
 //
 //   POST /preapproval                 crea la suscripción → init_point
 //   GET  /preapproval/{id}            la suscripción, tal cual la tiene Mercado Pago
-//   PUT  /preapproval/{id}            cancelarla (status: cancelled)
+//   PUT  /preapproval/{id}            cancelarla, pausarla o cambiar el importe
 //   GET  /authorized_payments/{id}    un cobro mensual de una suscripción
+//
+// Las usa también el débito automático de la cuota de las alumnas (lib/mercadopago/debito-cuota.ts), con el token
+// de la cuenta del ESTUDIO.
 
 import { pedir } from '../../mercadopago/api.ts';
 import type { PagoAutorizado, Preapproval } from './reglas.ts';
@@ -30,4 +33,10 @@ export function cancelarSuscripcion(token: string, id: string) {
 export function leerPagoAutorizado(token: string, id: string) {
   if (!/^\d{1,20}$/.test(id)) return malId();
   return pedir<PagoAutorizado>(token, `/authorized_payments/${id}`, { method: 'GET' });
+}
+
+/** Cambiar una suscripción: estado (`paused`/`authorized`) o importe (`auto_recurring.transaction_amount`). */
+export function actualizarSuscripcion(token: string, id: string, cambios: { status?: 'paused' | 'authorized'; auto_recurring?: { transaction_amount: number; currency_id: string } }) {
+  if (!ID.test(id)) return malId();
+  return pedir<Preapproval>(token, `/preapproval/${id}`, { method: 'PUT', body: JSON.stringify(cambios) });
 }

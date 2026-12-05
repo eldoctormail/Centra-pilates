@@ -21,6 +21,10 @@
 //      de qué cuenta viene: lo dice la firma, que solo cuadra con la clave de su
 //      cuenta. Con esa cuenta se relee el pago, y una cuenta del panel solo
 //      aplica pagos de su estudio (lib/mercadopago/cuenta.ts).
+//   8. Débito automático de la cuota (lib/mercadopago/debito-cuota.ts): los avisos
+//      de «Planes y suscripciones» (`subscription_preapproval`: la alumna lo
+//      autorizó o se canceló; `subscription_authorized_payment`: un cobro del
+//      mes) se releen igual en la API. El cobro se aplica con `procesarPago`.
 
 import { NextRequest, NextResponse } from 'next/server';
 import * as Sentry from '@sentry/nextjs';
@@ -29,6 +33,9 @@ import { cuentaPuedeAplicar, todasLasCuentas } from '@/lib/mercadopago/cuenta';
 import { verificarFirma } from '@/lib/mercadopago/firma';
 import { leerPago } from '@/lib/mercadopago/api';
 import { procesarPago } from '@/lib/mercadopago/procesar-pago';
+import { completarReferenciasDebito, sincronizarDebito } from '@/lib/mercadopago/debito-cuota';
+import { leerPagoAutorizado, leerSuscripcion } from '@/lib/billing/mp-plataforma/api';
+import { leerReferencia, referenciaDeDebito } from '@/lib/mercadopago/referencia';
 
 const etiquetas = { area: 'cobros', pasarela: 'mercadopago' } as const;
 
@@ -64,10 +71,36 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Firma no válida' }, { status: 401 });
   }
 
-  // Solo pagos. El resto de avisos (merchant_order, etc.) se contesta 200 para que no se reintenten.
-  if (tipo !== 'payment' || !dataId) return NextResponse.json({ recibido: true, ignorado: tipo ?? 'sin-tipo' });
+  const conCuentaPropia = new Set(cuentas.flatMap(c => (c.studioId ? [c.studioId] : [])));
+  const puede = (s: string) => cuentaPuedeAplicar(cuenta, s, conCuentaPropia);
 
-  const leido = await leerPago(cuenta.accessToken, dataId);
+  // Débito automático: la alumna autorizó (o se canceló) su suscripción.
+  if (tipo === 'subscription_preapproval' && dataId) {
+    const s = await sincronizarDebito(admin, cuenta.accessToken, dataId, puede);
+    if (!s.ok) return NextResponse.json({ error: 'No se pudo leer la suscripción' }, { status: s.status });
+    return NextResponse.json({ recibido: true, debito: s.fila?.estado ?? null });
+  }
+
+  // Un cobro del débito: se busca el pago de verdad y se aplica como cualquier otro.
+  let pagoId = dataId;
+  let preapprovalId: string | null = null;
+  if (tipo === 'subscription_authorized_payment' && dataId) {
+    const autorizado = await leerPagoAutorizado(cuenta.accessToken, dataId);
+    if (!autorizado.ok) {
+      if (autorizado.status === 404 || autorizado.status === 400) return NextResponse.json({ recibido: true, ignorado: 'cobro-desconocido' });
+      return NextResponse.json({ error: 'No se pudo leer el cobro' }, { status: 502 });
+    }
+    const idPago = autorizado.datos.payment?.id;
+    // Programado o sin pago todavía: llegará otro aviso cuando haya pago.
+    if (idPago === null || idPago === undefined) return NextResponse.json({ recibido: true, estado: autorizado.datos.status });
+    pagoId = String(idPago);
+    preapprovalId = autorizado.datos.preapproval_id;
+  } else if (tipo !== 'payment' || !dataId) {
+    // El resto de avisos (merchant_order, etc.) se contesta 200 para que no se reintenten.
+    return NextResponse.json({ recibido: true, ignorado: tipo ?? 'sin-tipo' });
+  }
+
+  const leido = await leerPago(cuenta.accessToken, pagoId!);
   if (!leido.ok) {
     // 404 = ese pago no es de esta cuenta (o no existe): reintentar no lo arregla.
     if (leido.status === 404) return NextResponse.json({ recibido: true, ignorado: 'pago-desconocido' });
@@ -76,8 +109,14 @@ export async function POST(req: NextRequest) {
     });
     return NextResponse.json({ error: 'No se pudo leer el pago' }, { status: 502 });
   }
-  const pago = leido.datos;
-  const conCuentaPropia = new Set(cuentas.flatMap(c => (c.studioId ? [c.studioId] : [])));
-  const r = await procesarPago(admin, pago, 'webhook', s => cuentaPuedeAplicar(cuenta, s, conCuentaPropia));
+  let [pago] = await completarReferenciasDebito(admin, [leido.datos]);
+  // Un cobro de suscripción sin referencia propia: la de su suscripción, releída en Mercado Pago.
+  if (!leerReferencia(pago.external_reference) && preapprovalId) {
+    const pre = await leerSuscripcion(cuenta.accessToken, preapprovalId);
+    if (!pre.ok && pre.status !== 404) return NextResponse.json({ error: 'No se pudo leer la suscripción' }, { status: 502 });
+    const ref = pre.ok ? leerReferencia(pre.datos.external_reference) : null;
+    if (ref?.tipo === 'debito') pago = { ...pago, external_reference: referenciaDeDebito(ref.studioId, ref.suscripcionId) };
+  }
+  const r = await procesarPago(admin, pago, 'webhook', puede);
   return NextResponse.json(r.cuerpo, { status: r.status });
 }
