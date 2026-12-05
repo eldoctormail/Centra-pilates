@@ -440,6 +440,66 @@ export async function emitirPagoFallido(
   }
 }
 
+// Pago por transferencia: la alumna avisó «ya transferí» → al mostrador, una vez por aviso.
+export async function emitirTransferenciaAvisada(
+  admin: SupabaseClient, p: { studioId: string; avisoId: string; reciboId: string; socioId: string; importe: number },
+): Promise<void> {
+  try {
+    const [{ data: recibo }, { data: socio }] = await Promise.all([
+      admin.from('recibos').select('concepto').eq('id', p.reciboId).eq('studio_id', p.studioId).maybeSingle(),
+      admin.from('socios').select('nombre, apellidos').eq('id', p.socioId).eq('studio_id', p.studioId).maybeSingle(),
+    ]);
+    await publish({
+      type: EVENTOS.TRANSFERENCIA_AVISADA, studioId: p.studioId,
+      data: {
+        concepto: (recibo?.concepto as string | null) ?? 'un recibo', importe: p.importe,
+        socia: `${socio?.nombre ?? ''} ${socio?.apellidos ?? ''}`.trim() || 'Un cliente',
+        socioId: p.socioId, reciboId: p.reciboId,
+      },
+      resource: { type: 'recibo', id: p.reciboId },
+      dedupKey: `transferencia-avisada:${p.avisoId}`,
+    });
+  } catch (e) {
+    console.error('[notifications] emitirTransferenciaAvisada:', e instanceof Error ? e.message : e);
+  }
+}
+
+// El mostrador no encontró la transferencia → a la alumna, con el motivo. El recibo vuelve a poder pagarse.
+export async function emitirTransferenciaRechazada(
+  admin: SupabaseClient, p: { studioId: string; avisoId: string; reciboId: string; socioId: string; respuesta: string },
+): Promise<void> {
+  try {
+    const { data: studio } = await admin.from('studios').select('slug').eq('id', p.studioId).maybeSingle();
+    await publish({
+      type: EVENTOS.TRANSFERENCIA_RECHAZADA, studioId: p.studioId,
+      data: { socioId: p.socioId, respuesta: p.respuesta, slug: (studio?.slug as string | null) ?? '', reciboId: p.reciboId },
+      resource: { type: 'recibo', id: p.reciboId },
+      dedupKey: `transferencia-rechazada:${p.avisoId}`,
+    });
+  } catch (e) {
+    console.error('[notifications] emitirTransferenciaRechazada:', e instanceof Error ? e.message : e);
+  }
+}
+
+// Apto físico: vence pronto o venció hoy → a la alumna y al mostrador. Un aviso por alumna, fecha y momento.
+export async function emitirAptoFisicoVence(
+  admin: SupabaseClient,
+  p: { studioId: string; socioId: string; socia: string; slug: string; vence: string; momento: 'antes' | 'hoy'; cuando: string },
+): Promise<boolean> {
+  try {
+    const r = await publish({
+      type: EVENTOS.APTO_FISICO_VENCE, studioId: p.studioId,
+      data: { socioId: p.socioId, socia: p.socia, slug: p.slug, cuando: p.cuando },
+      resource: { type: 'socio', id: p.socioId },
+      dedupKey: `apto-fisico:${p.studioId}:${p.socioId}:${p.vence}:${p.momento}`,
+    });
+    return r.length > 0;
+  } catch (e) {
+    console.error('[notifications] emitirAptoFisicoVence:', e instanceof Error ? e.message : e);
+    return false;
+  }
+}
+
 // Su renovación no se va a cobrar sola (sin tarjeta guardada): a la socia, una vez
 // por recibo. El estudio no recibe aviso: lo cuenta su bandeja «por decidir».
 // ⚠️ Solo si le toca pagarla a ELLA (`leTocaPagarlaAElla`, la misma regla con la que su

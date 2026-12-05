@@ -197,6 +197,11 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
     detalle: 'Débito automático de la cuota con Mercado Pago: de qué cuota y por cuánto. Sin datos personales (el correo del pagador vive en Mercado Pago); respaldo de los cobros. El barrido diario cancela en Mercado Pago el de una alumna suprimida o de baja.',
     documentadaEn: '20261205120000_debitos_cuota_mercadopago.sql',
   },
+  transferencias_avisadas: {
+    accion: 'CONSERVAR',
+    detalle: 'Aviso de pago por transferencia («ya transferí») y su revisión: recibo, importe y fechas. Respaldo del cobro (fiscal), seudónimo por socio_id; el comprobante vive en un bucket privado.',
+    documentadaEn: '20261205200000_transferencias_y_apto_fisico.sql',
+  },
   pedidos_consumidor: {
     accion: 'CONSERVAR',
     detalle: 'Pedido de arrepentimiento o de baja (Ley 24.240, Disposición 954/2025): es la constancia de que se pidió y de cuándo, y hay que poder probarlo.',

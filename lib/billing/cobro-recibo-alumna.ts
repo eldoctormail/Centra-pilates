@@ -66,7 +66,7 @@ export type CobroDeReciboAlumna =
   | { como: 'BANCO'; via: 'sepa' | 'remesa'; desde: string | null; cuandoVenza?: boolean }
   | { como: 'TARJETA'; desde: string | null; via?: 'mercadopago' }
   | { como: 'EN_MARCHA' }
-  | { como: 'ESTUDIO'; motivo: 'sin-pago-online' | 'cuota-en-pausa' | 'pendiente-estudio' };
+  | { como: 'ESTUDIO'; motivo: 'sin-pago-online' | 'cuota-en-pausa' | 'pendiente-estudio' | 'transferencia-en-revision' };
 
 /** La cuota de un recibo, para saber si la remesa lo mete (`renovacionDeCuotaEnEspera`). */
 export interface CuotaDelReciboAlumna { estado: string | null; fechaFin: string | null; tipoPlan: string | null }
@@ -86,6 +86,11 @@ export interface ContextoCobroAlumna {
   hoy: string;
   /** Sus cuotas con débito automático de Mercado Pago autorizado, por id de suscripción. Ausente = ninguna. */
   debitosMp?: ReadonlySet<string>;
+  /**
+   * Recibos de los que ella avisó «ya transferí» y el estudio todavía no confirmó ni rechazó
+   * (`transferencias_avisadas` PENDIENTE). Ausente = ninguno.
+   */
+  transferenciasEnRevision?: ReadonlySet<string>;
 }
 
 const dia = (iso: string | null | undefined): string | null => (iso ? iso.slice(0, 10) : null);
@@ -102,6 +107,9 @@ export function cobroDeReciboAlumna(r: FilaReciboAlumna, ctx: ContextoCobroAlumn
 
   // Ya se está cobrando: abrir otro pago sería el segundo cobro (el checkout lo rechaza igual).
   if (r.cobro_off_session_clave || r.cobro_mostrador_pi) return { como: 'EN_MARCHA' };
+
+  // Avisó que lo pagó por transferencia y el estudio lo está revisando: ofrecerle pagarlo otra vez sería el doble pago.
+  if (ctx.transferenciasEnRevision?.has(r.id)) return { como: 'ESTUDIO', motivo: 'transferencia-en-revision' };
 
   // La penalización sin el cobro decidido (sin aprobar, anulada…): ni la app ni la remesa. Sin saber su estado, tampoco.
   const esPenalizacion = r.id.startsWith(PREFIJO_RECIBO_PENALIZACION);

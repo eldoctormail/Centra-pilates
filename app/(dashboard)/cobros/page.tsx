@@ -22,6 +22,7 @@ import { DialogoNuevoCobro } from '@/components/cobros/dialogo-nuevo-cobro';
 import { useAccionesRecibo, type AvisosCobros } from '@/components/cobros/use-acciones-recibo';
 import { useDatosCobros, type DatosCobros } from '@/components/cobros/use-datos-cobros';
 import { CuotasDelMes } from '@/components/cobros/cuotas-del-mes';
+import { TransferenciasPorConfirmar } from '@/components/cobros/transferencias-por-confirmar';
 import { HistorialDinero } from '@/components/auditoria/historial-dinero';
 import { Toast, useToast } from '@/components/ui/toast';
 import { CifrasCobros, GraficaCobros, type DestinoCifra } from '@/components/cobros/cifras-cobros';
@@ -201,6 +202,8 @@ export default function Cobros() {
         ))}
       </nav>
 
+      {/* Lo que las alumnas avisaron que pagaron por transferencia: va antes que la deuda (solo Argentina). */}
+      {tab === 'deudas' && <TransferenciasPorConfirmar avisos={avisos} />}
       {tab === 'deudas' && (panelNuevo ? (estrenando ? (
         <PantallaVacia
           imagen="cobros"

@@ -73,6 +73,8 @@ export interface PayloadPublico {
     /** `RACHA_UNICA` encendida para este estudio: la racha la calcula el servidor (`/api/public/racha`). */
     rachaUnica?: boolean;
     penalizacionImporteEur?: number | null;
+    /** Alias/CBU para pagar un recibo por transferencia (`datosTransferenciaDeFila`). `null` = el estudio no lo ofrece. */
+    transferencia?: import('../transferencia/reglas.ts').DatosTransferencia | null;
   } | null;
   sesiones: Sesion[];
   tiposClase: TipoClase[];

@@ -200,6 +200,21 @@ Cómo funciona:
 - Apagarlo no cancela los débitos que ya están activos: solo deja de ofrecerlo. Para cortar uno, la alumna lo da de baja, o le das de baja la cuota.
 - Un cobro que no cuadra (otro importe, una cuota ya pagada) **no** se aplica: queda en `pagos_mercadopago` como `rechazado` o `no_aplicable`, con un aviso en Sentry, y hay que devolverlo desde Mercado Pago.
 
+### Pago por transferencia
+
+La alumna paga una cuota o un pack pendiente por transferencia, avisa desde su app y recepción lo confirma. No usa Mercado Pago y no hace falta configurar nada en el servidor.
+
+1. Aplicá la migración `20261205200000_transferencias_y_apto_fisico.sql` (crea el bucket privado `comprobantes-transferencia`).
+2. En Centra, **Configuración › Cobros › Pago por transferencia**: cargá el alias o el CBU/CVU, el titular y el banco (solo la propietaria).
+3. En **Recibos** de su app, la alumna ve «Pagar por transferencia» con tus datos, transfiere, toca «Ya transferí» y puede subir el comprobante.
+4. En **Cobros › Deudas** aparece «Transferencias por confirmar» (y suma en «por decidir» de Inicio). «Me llegó» lo da por cobrado (método transferencia, con factura y aviso a la alumna como cualquier cobro); «No me llegó» le avisa a ella con el motivo.
+
+Mientras una transferencia está en revisión, la app no le ofrece pagar ese recibo por Mercado Pago. Si la cuota tiene débito automático activo, no se deja confirmar a mano (se cobraría dos veces).
+
+### Apto físico
+
+En la ficha de la alumna (**Editar › Apto físico: vale hasta**) se carga hasta cuándo vale su certificado. La ficha muestra una pastilla cuando faltan 15 días o menos y cuando venció, y una vez por día (`docker compose exec cron llamar apto-fisico` para forzarlo) Centra le avisa a ella y al mostrador 15 días antes y el día que vence. No bloquea reservas.
+
 ## Cobrarle el plan a cada estudio (Mercado Pago)
 
 Esto es lo que cada estudio le paga a Centra por mes, con **tu** cuenta de Mercado Pago (no la del estudio). Se cobra con suscripciones de Mercado Pago: la propietaria elige el plan en **Configuración › Plan** (o `/suscripcion`), pone la tarjeta en Mercado Pago y se le cobra solo cada mes. Hace falta dominio con HTTPS.

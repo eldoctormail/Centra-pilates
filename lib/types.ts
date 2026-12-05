@@ -526,6 +526,8 @@ export interface Socio {
   tags?: string[];
   /** Género gramatical de las palabras que hablan de ella o de él (lib/genero.ts). Sin indicar = femenino, como siempre. */
   genero?: Genero | null;
+  /** Último día en que vale su apto físico (certificado médico), `yyyy-mm-dd`. Sin cargar = null (migr 20261205200000). */
+  aptoFisicoVence?: string | null;
   aceptacionContrato?: AceptacionContrato;
   // Art. 9 RGPD: consentimiento específico para tratar datos de salud (aparte
   // del contrato general). undefined = no lo ha dado — condiciones_salud no

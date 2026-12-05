@@ -828,6 +828,8 @@ export interface RowSocios {
   genero: string | null;
   // migr 20261122004106.
   resena_pedida_en: string | null;
+  // migr 20261205200000.
+  apto_fisico_vence: string | null;
 }
 
 export interface RowSoporteSolicitudes {
@@ -1190,6 +1192,14 @@ export interface RowStudios {
   guia_pasos_saltados: string[] | null;
   // migr 20261205120000.
   debito_cuota_mp: boolean | null;
+  // migr 20261205200000.
+  transferencia_alias: string | null;
+  // migr 20261205200000.
+  transferencia_cbu: string | null;
+  // migr 20261205200000.
+  transferencia_titular: string | null;
+  // migr 20261205200000.
+  transferencia_banco: string | null;
 }
 
 export interface RowSuscripciones {
@@ -4809,6 +4819,22 @@ export interface RowDebitosCuota {
   actualizado_en: string;
 }
 
+export interface RowTransferenciasAvisadas {
+  id: string;
+  studio_id: string;
+  socio_id: string;
+  recibo_id: string;
+  importe: number;
+  comprobante_path: string | null;
+  nota: string | null;
+  estado: string;
+  motivo_rechazo: string | null;
+  creado_en: string;
+  resuelto_en: string | null;
+  resuelto_por: string | null;
+  resuelto_por_nombre: string | null;
+}
+
 
 export type ReservasInsert = {
   id?: string | null;
@@ -6070,6 +6096,7 @@ export type SociosInsert = {
   cumple_mm_dd?: string | null | null;
   genero?: string | null | null;
   resena_pedida_en?: string | null | null;
+  apto_fisico_vence?: string | null | null;
 }
 
 export type SociosUpdate = {
@@ -6122,6 +6149,7 @@ export type SociosUpdate = {
   cumple_mm_dd?: string | null | null;
   genero?: string | null | null;
   resena_pedida_en?: string | null | null;
+  apto_fisico_vence?: string | null | null;
 }
 
 export type SoporteSolicitudesInsert = {
@@ -6346,6 +6374,10 @@ export type StudiosInsert = {
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
   debito_cuota_mp?: boolean | null | null;
+  transferencia_alias?: string | null | null;
+  transferencia_cbu?: string | null | null;
+  transferencia_titular?: string | null | null;
+  transferencia_banco?: string | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6528,6 +6560,10 @@ export type StudiosUpdate = {
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
   debito_cuota_mp?: boolean | null | null;
+  transferencia_alias?: string | null | null;
+  transferencia_cbu?: string | null | null;
+  transferencia_titular?: string | null | null;
+  transferencia_banco?: string | null | null;
 }
 
 export type SuscripcionesInsert = {
@@ -13320,6 +13356,38 @@ export type DebitosCuotaUpdate = {
   actualizado_en?: string | null;
 }
 
+export type TransferenciasAvisadasInsert = {
+  id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  recibo_id?: string | null;
+  importe?: number | null;
+  comprobante_path?: string | null | null;
+  nota?: string | null | null;
+  estado?: string | null;
+  motivo_rechazo?: string | null | null;
+  creado_en?: string | null;
+  resuelto_en?: string | null | null;
+  resuelto_por?: string | null | null;
+  resuelto_por_nombre?: string | null | null;
+}
+
+export type TransferenciasAvisadasUpdate = {
+  id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  recibo_id?: string | null;
+  importe?: number | null;
+  comprobante_path?: string | null | null;
+  nota?: string | null | null;
+  estado?: string | null;
+  motivo_rechazo?: string | null | null;
+  creado_en?: string | null;
+  resuelto_en?: string | null | null;
+  resuelto_por?: string | null | null;
+  resuelto_por_nombre?: string | null | null;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -14802,6 +14870,11 @@ export type Database = {
         Row: RowDebitosCuota;
         Insert: DebitosCuotaInsert;
         Update: DebitosCuotaUpdate;
+      };
+      transferencias_avisadas: {
+        Row: RowTransferenciasAvisadas;
+        Insert: TransferenciasAvisadasInsert;
+        Update: TransferenciasAvisadasUpdate;
       };
     };
   };

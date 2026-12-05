@@ -159,7 +159,7 @@ export const SECCIONES = [
   {
     id: 'cobros',
     titulo: 'Cobros y facturas',
-    resumen: FUNCIONES_DE_ESPANA ? 'Datos fiscales, facturas, domiciliaciones y devoluciones' : 'Datos fiscales, comprobantes y devoluciones',
+    resumen: FUNCIONES_DE_ESPANA ? 'Datos fiscales, facturas, domiciliaciones y devoluciones' : 'Datos fiscales, comprobantes, transferencias y devoluciones',
     frase: 'Cómo te pagan tus clientes y qué sale en tus facturas.',
     roles: SOLO_PROPIETARIA,
     tarjetas: [
@@ -167,6 +167,7 @@ export const SECCIONES = [
       { id: 'factura-electronica', titulo: 'Factura electrónica de ARCA', frase: 'Tu CUIT, punto de venta y certificado para emitir facturas con CAE desde cada recibo cobrado.', guardado: 'accion', palabras: ['arca', 'afip', 'cae', 'factura c', 'factura b', 'monotributo', 'certificado'] },
       { id: 'datos-fiscales', titulo: 'Datos fiscales e IVA', frase: FUNCIONES_DE_ESPANA ? 'Razón social, NIF e IVA de tus facturas. Cambiar el IVA solo afecta a las facturas nuevas.' : 'Razón social, CUIT e IVA de tus comprobantes. Cambiar el IVA solo afecta a los nuevos.', guardado: 'barra', palabras: ['nif', 'cif', 'cuit', 'razón social', 'facturas', 'impuestos'] },
       { id: 'cuando-se-cobra-la-cuota', titulo: 'Cuándo se cobra la cuota mensual', frase: 'Cada cliente en su aniversario, o todas el día 1 de cada mes.', guardado: 'barra', palabras: ['día 1', 'fecha de cobro', 'aniversario', 'mensual'] },
+      { id: 'transferencia', titulo: 'Pago por transferencia', frase: 'Tu alias o CBU para que tus clientes paguen un recibo desde su banco. Avisan desde su app y vos lo confirmás en Cobros.', guardado: 'barra', palabras: ['alias', 'cbu', 'cvu', 'transferencia', 'banco', 'comprobante'] },
       { id: 'domiciliaciones', titulo: 'Domiciliaciones bancarias', frase: 'Los datos que pide tu banco para cobrar recibos domiciliados. Con ellos generás la remesa en Cobros.', guardado: 'barra', palabras: ['sepa', 'banco', 'remesa', 'recibos'] },
       { id: 'devoluciones', titulo: 'Devoluciones', frase: FUNCIONES_DE_ESPANA ? 'Permite devolver un cobro desde la ficha del cliente; el dinero vuelve a su tarjeta.' : 'Permite devolver un cobro de Mercado Pago desde la ficha del cliente; el dinero vuelve por donde pagó.', guardado: 'barra', palabras: ['reembolso', 'devolver'] },
       { id: 'si-se-cancela-una-cuota', titulo: 'Si se cancela una cuota', frase: 'Qué pasa con su recibo pendiente al cancelarla, y si el cliente puede renovarla sola desde su app.', guardado: 'barra', palabras: ['recibo pendiente', 'deuda', 'anular recibo', 'reintentos', 'impago', 'renovar'] },
@@ -542,7 +543,7 @@ export function esTarjetaId(v: string): v is TarjetaId {
  */
 const TARJETAS_SOLO_ESPANA: ReadonlySet<string> = new Set(['domiciliaciones', 'integracion-stripe', 'datafono', 'si-cancela-tarde-o-no-viene']);
 /** Y al revés: lo que solo sirve en Argentina. */
-const TARJETAS_SOLO_ARGENTINA: ReadonlySet<string> = new Set(['factura-electronica']);
+const TARJETAS_SOLO_ARGENTINA: ReadonlySet<string> = new Set(['factura-electronica', 'transferencia']);
 
 /** ¿La tarjeta es de otro país que el del formato regional? (no la ve nadie acá) */
 export function tarjetaDeOtroPais(id: string): boolean {

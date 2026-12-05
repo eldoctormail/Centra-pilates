@@ -18,3 +18,5 @@
 # Precios de /interno/precios en las páginas ya generadas (al compilar salen los
 # de serie). También corre al arrancar el contenedor de cron. Si no cambió nada, no hace nada.
 */10 * * * * /usr/local/bin/llamar precios-al-dia
+# Apto físico de las alumnas: aviso 15 días antes y el día que vence (a ella y al mostrador).
+30 9 * * *   /usr/local/bin/llamar apto-fisico

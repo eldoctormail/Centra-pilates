@@ -65,6 +65,9 @@ const POR_EVENTO: Record<string, TipoAviso> = {
   'pago.fallido': 'atencion',
   'pago.devuelto': 'atencion',
   'pago.penalizacion': 'atencion',
+  // El estudio no encontró su transferencia: el recibo sigue debido y tiene que hacer algo.
+  'transferencia.rechazada': 'atencion',
+  'apto_fisico.vence': 'atencion',
   'renovacion.sin_tarjeta': 'atencion',
   // PAY-6: la próxima renovación va a costarle más. Le cuesta dinero, igual
   // que el resto del grupo — no es una buena noticia con confeti ni un simple

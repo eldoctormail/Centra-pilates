@@ -156,3 +156,11 @@ test('débito automático de Mercado Pago: su renovación pendiente la cobra Mer
     { como: 'ESTUDIO', motivo: 'cuota-en-pausa' },
   );
 });
+
+test('con una transferencia avisada y sin revisar, el recibo no se le vuelve a ofrecer: lo está revisando el estudio', () => {
+  const c = cobroDeReciboAlumna(recibo(), ctx({ transferenciasEnRevision: new Set(['rec-1']) }));
+  assert.deepEqual(c, { como: 'ESTUDIO', motivo: 'transferencia-en-revision' });
+  assert.equal(leTocaPagarlaAElla(c), false);
+  // Otro recibo de la misma alumna sigue como siempre.
+  assert.deepEqual(cobroDeReciboAlumna(recibo({ id: 'rec-2' }), ctx({ transferenciasEnRevision: new Set(['rec-1']) })), { como: 'APP' });
+});

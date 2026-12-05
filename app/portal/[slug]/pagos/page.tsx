@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { StudentShell } from '@/components/student/shell/StudentShell';
 import { PageHeader } from '@/components/student/shell/PageHeader';
@@ -20,6 +20,8 @@ import { useToast } from '@/components/student/ui/Toast';
 import { avisoDeRetorno } from '@/lib/student/retorno-pago';
 import { esperarReciboPagado } from '@/lib/student/estado-compra';
 import { EmptyState, ErrorState, ListSkeleton, OfflineState } from '@/components/student/ui/States';
+import { HojaTransferencia } from '@/components/student/domain/HojaTransferencia';
+import { sePuedePagarPorTransferencia } from '@/lib/transferencia/reglas';
 
 // Recibos (§A.14; «Recibos» desde el 6-oct-2026, antes «Pagos»). Sus recibos agrupados por mes y, arriba, lo que debe.
 //
@@ -34,13 +36,16 @@ function Pagos() {
   const href = usePortalHref();
   const cargar = useCallback(async () => {
     const [pagos, renovacion, d] = await Promise.all([getPagos(estudio.slug), getRenovacionPorPagar(estudio.slug), catalogo(estudio.slug)]);
-    return { pagos, renovacion, stripeAccountId: d?.studio?.stripeAccountId ?? null };
+    return { pagos, renovacion, stripeAccountId: d?.studio?.stripeAccountId ?? null, transferencia: d?.studio?.transferencia ?? null };
   }, [estudio.slug]);
   const { data, estado, reintentar, refrescar } = useAsync(cargar, (d) => d.pagos.length === 0);
   const pagos = data?.pagos ?? null;
   const trasPagar = useCallback(() => { invalidarCatalogo(estudio.slug, { conservarVistas: true }); void refrescar(); }, [estudio.slug, refrescar]);
   const pago = usePagarRecibo({ stripeAccountId: data?.stripeAccountId ?? null, onCambio: trasPagar });
   const { marcarConfirmando } = pago;
+  // Pagar por transferencia: la hoja con el alias/CBU y el «Ya transferí» (el recibo queda en revisión, no pagado).
+  const [transferir, setTransferir] = useState<Pago | null>(null);
+  const transferencia = data?.transferencia ?? null;
 
   const sinCobrar = pagosPendientes(pagos ?? []);
   const pendiente = totalPendiente(pagos ?? []);
@@ -83,16 +88,29 @@ function Pagos() {
       return <p role="status" className="t-meta" data-testid="confirmando-pago" style={{ margin: 0, fontWeight: 700 }}>Confirmando tu pago… No vuelvas a pagar.</p>;
     }
     const pagable = porPagar.find((x) => x.reciboId === p.id);
+    // Por transferencia: lo que le toca pagar a ella (también en un estudio sin pago online, «pagalo en el estudio»).
+    const porTransferencia = sePuedePagarPorTransferencia(p.cobro, transferencia) ? (
+      <Button
+        full={ancho} size={ancho ? undefined : 'sm'} variant={pagable ? 'secondary' : 'primary'} disabled={!!pago.preparando}
+        onClick={() => setTransferir(p)} data-testid="pagar-por-transferencia"
+      >
+        Pagar por transferencia
+      </Button>
+    ) : null;
     if (pagable) {
       return (
-        <Button
-          full={ancho} size={ancho ? undefined : 'sm'} loading={pago.preparando === p.id} disabled={!!pago.preparando}
-          onClick={() => void pago.pagar(pagable)} data-testid="pagar-recibo"
-        >
-          {pago.preparando === p.id ? 'Preparando el pago…' : `Pagar ${euros(p.importe)}`}
-        </Button>
+        <span style={{ display: 'flex', flexDirection: ancho ? 'column' : 'row', gap: 8, flexWrap: 'wrap' }}>
+          <Button
+            full={ancho} size={ancho ? undefined : 'sm'} loading={pago.preparando === p.id} disabled={!!pago.preparando}
+            onClick={() => void pago.pagar(pagable)} data-testid="pagar-recibo"
+          >
+            {pago.preparando === p.id ? 'Preparando el pago…' : `Pagar ${euros(p.importe)}`}
+          </Button>
+          {porTransferencia}
+        </span>
       );
     }
+    if (porTransferencia) return porTransferencia;
     // Sin entrada del servidor para una deuda: no ha podido comprobar quién la cobra. No se ofrece nada, y se dice.
     const frase = p.cobro ? textoCobro(p.cobro, hoy) : 'No hemos podido comprobar cómo se paga. Volvé a mirarlo en un momento.';
     return frase ? <p className="t-meta" data-testid="quien-cobra" style={{ margin: 0, fontWeight: 600 }}>{frase}</p> : null;
@@ -157,6 +175,12 @@ function Pagos() {
         {data && <Link href={href('/bonos')} className="t-small tap" style={{ alignSelf: 'center', marginTop: 6, fontWeight: 800, color: 'var(--accent)' }}>Ver Mi plan</Link>}
       </div>
       {pago.elemento}
+      {transferir && transferencia && (
+        <HojaTransferencia
+          studioId={estudio.id} reciboId={transferir.id} concepto={transferir.concepto} importe={transferir.importe}
+          datos={transferencia} onCerrar={() => setTransferir(null)} onAvisada={trasPagar}
+        />
+      )}
     </StudentShell>
   );
 }

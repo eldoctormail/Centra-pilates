@@ -154,6 +154,13 @@ export const REGLAS: Record<string, ReglaEvento> = {
   [EVENTOS.BAJA_REVISADA]:         { category: 'sustituciones', priority: 'MEDIA', canales: ['PUSH'], audiencia: 'instructora-del-evento' },
   // Sin EMAIL: el dunning ya manda su propio correo a la socia (1.er aviso).
   [EVENTOS.PAGO_FALLIDO]:          { category: 'pagos',    priority: 'ALTA',   canales: ['PUSH'], audiencia: 'mostrador-y-socia' },
+  // ALTA + PUSH, como una reserva por aprobar: hay una alumna que cree haber pagado y un recibo que no se puede
+  // volver a pagar hasta que alguien lo revise.
+  [EVENTOS.TRANSFERENCIA_AVISADA]:   { category: 'pagos', priority: 'ALTA', canales: ['PUSH'], audiencia: 'mostrador' },
+  // PUSH + EMAIL: la alumna tiene que hacer algo (volver a avisar o pagar de otra forma) y el recibo sigue debido.
+  [EVENTOS.TRANSFERENCIA_RECHAZADA]: { category: 'pagos', priority: 'ALTA', canales: ['PUSH', 'EMAIL'], audiencia: 'socia-del-evento' },
+  // MEDIA: hay días para sacar turno con el médico. EMAIL además del push porque es un papel que se tramita fuera.
+  [EVENTOS.APTO_FISICO_VENCE]: { category: 'reservas', priority: 'MEDIA', canales: ['PUSH', 'EMAIL'], audiencia: 'mostrador-y-socia' },
   [EVENTOS.PAGO_REALIZADO]:        { category: 'pagos',    priority: 'BAJA',   canales: [],       audiencia: 'socia-del-evento' },
   // Solo in-app a propósito: el canal que importa aquí es el toast+sonido en
   // tiempo real de la campana (realtime, no un "canal" del catálogo) cuando el
@@ -814,6 +821,28 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     // Donde puede ARREGLARLO, no donde puede verlo: el aviso le pide revisar su
     // método de pago, y una lista de recibos no tiene ningún botón que sirva.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/perfil/pago`,
+  },
+  // Pago por transferencia: la alumna avisó y el mostrador lo confirma (o lo rechaza) en Cobros.
+  ...paraRoles(EVENTOS.TRANSFERENCIA_AVISADA, ROLES_POR_AUDIENCIA.mostrador, {
+    title: 'Transferencia por confirmar',
+    body: `{socia} avisó que pagó {concepto} (${conMoneda('{importe}')}) por transferencia. Fijate si te llegó y confirmalo.`,
+    deepLink: () => `/cobros?tab=deudas#transferencias`,
+  }),
+  [`${EVENTOS.TRANSFERENCIA_RECHAZADA}#SOCIA`]: {
+    title: 'Revisá tu transferencia',
+    body: `{respuesta}`,
+    deepLink: (d: Datos) => `/portal/${s(d.slug)}/pagos`,
+  },
+  // Apto físico: a la alumna y al mostrador, con la frase ya armada (`{cuando}`: «vence el 20 dic» / «venció hoy»).
+  ...paraRoles(EVENTOS.APTO_FISICO_VENCE, ROLES_POR_AUDIENCIA.mostrador, {
+    title: 'Apto físico',
+    body: 'El apto físico de {socia} {cuando}.',
+    deepLink: (d: Datos) => `/clientas/${s(d.socioId)}`,
+  }),
+  [`${EVENTOS.APTO_FISICO_VENCE}#SOCIA`]: {
+    title: 'Tu apto físico',
+    body: 'Tu apto físico {cuando}. Traé uno nuevo al estudio para seguir entrenando sin problema.',
+    deepLink: (d: Datos) => `/portal/${s(d.slug)}/perfil`,
   },
   [`${EVENTOS.PAGO_REALIZADO}#SOCIA`]: {
     title: 'Pago recibido',
