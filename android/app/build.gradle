@@ -6,6 +6,8 @@ android {
     defaultConfig {
         // El id con el que la conoce Android (y, el día que se publique, Google Play:
         // ahí ya no se puede cambiar). `namespace` es solo el paquete del código.
+        // ⚠️ Si cambia, cambia también BUNDLE_ANDROID (lib/app-nativa/app-estudio.ts):
+        // si no, /app la toma por la app de un estudio y no llega a la entrada.
         applicationId(findProperty('centraAppId') ?: "ar.centra.app")
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
