@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { fetchRevenue, type RevenueInterno } from '@/lib/interno/client';
 import { LOCALE_MONEDA, MONEDA } from '@/lib/moneda';
+import { CON_MERCADOPAGO, NOMBRE_PASARELA } from '@/lib/pasarela';
 
 // En la moneda del despliegue (lib/moneda.ts): pesos en Argentina.
 const eur = (cents: number) =>
@@ -69,7 +70,7 @@ export default function RevenueInterno() {
   useEffect(() => { void cargar(); }, [cargar]);
 
   if (error) return <p className="text-[13.5px] text-muted-foreground">{error}</p>;
-  if (!d) return <p className="text-[13.5px] text-muted-foreground">Leyendo el libro de billing y preguntando a Stripe…</p>;
+  if (!d) return <p className="text-[13.5px] text-muted-foreground">Leyendo el libro de billing y preguntando a {NOMBRE_PASARELA}…</p>;
 
   const { metricas: m, enVivo: v } = d;
   const mov = m.movimientosMrr;
@@ -105,17 +106,17 @@ export default function RevenueInterno() {
 
       {!v.stripeDisponible && (
         <div className="rounded-2xl border border-red-500/30 bg-red-500/[0.04] px-4 py-3.5 text-[12.5px] text-muted-foreground">
-          <p className="flex items-center gap-1.5 font-bold text-foreground"><AlertTriangle className="size-3.5" aria-hidden />{v.fuente ?? 'Stripe'} no ha contestado</p>
+          <p className="flex items-center gap-1.5 font-bold text-foreground"><AlertTriangle className="size-3.5" aria-hidden />{v.fuente ?? NOMBRE_PASARELA} no ha contestado</p>
           <p className="mt-1">{v.avisoStripe} El MRR y las renovaciones salen «—» a propósito: un 0 se leería como «no cobrás nada».</p>
         </div>
       )}
 
       <section aria-labelledby="ahora">
-        <h2 id="ahora" className="mb-2 text-[12px] font-bold uppercase tracking-wide text-muted-foreground">Ahora mismo · {v.fuente ?? 'Stripe'} en vivo</h2>
+        <h2 id="ahora" className="mb-2 text-[12px] font-bold uppercase tracking-wide text-muted-foreground">Ahora mismo · {v.fuente ?? NOMBRE_PASARELA} en vivo</h2>
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
           <Tarjeta titulo="MRR" acento valor={v.mrrEuros === null ? '—' : eur(v.mrrEuros * 100)} pie="Lo que se cobraría cada mes con lo vivo hoy (un anual cuenta entre 12). No es dinero recibido." />
           <Tarjeta titulo="ARR" valor={v.arrEuros === null ? '—' : eur(v.arrEuros * 100)} pie="MRR × 12. Una proyección, no lo facturado del año." />
-          <Tarjeta titulo="Estudios de pago" valor={v.pagando === null ? '—' : String(v.pagando)} pie={`Suscripciones cobrando de verdad en ${v.fuente ?? 'Stripe'}.`} />
+          <Tarjeta titulo="Estudios de pago" valor={v.pagando === null ? '—' : String(v.pagando)} pie={`Suscripciones cobrando de verdad en ${v.fuente ?? NOMBRE_PASARELA}.`} />
           <Tarjeta titulo="Activas al final" valor={String(m.activasAlFinal)} pie="Según el libro, al cierre del periodo." />
         </div>
       </section>
@@ -123,8 +124,8 @@ export default function RevenueInterno() {
       <section aria-labelledby="periodo">
         <h2 id="periodo" className="mb-2 text-[12px] font-bold uppercase tracking-wide text-muted-foreground">En el periodo · libro de billing</h2>
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-          <Tarjeta titulo="Facturado" valor={eur(m.facturado.brutoCents)} pie={`${m.facturado.facturas} factura(s) emitidas · ${eur(m.facturado.netoIvaCents)} sin IVA. Un anual cuenta una vez, entero.`} />
-          <Tarjeta titulo="Cobrado" acento valor={eur(m.cobrado.brutoCents)} pie={`${m.cobrado.facturas} cobro(s) por fecha de pago · ${eur(m.cobrado.netoIvaCents)} sin IVA.`} />
+          <Tarjeta titulo="Facturado" valor={eur(m.facturado.brutoCents)} pie={`${m.facturado.facturas} factura(s) emitidas${CON_MERCADOPAGO ? '' : ` · ${eur(m.facturado.netoIvaCents)} sin IVA`}. Un anual cuenta una vez, entero.`} />
+          <Tarjeta titulo="Cobrado" acento valor={eur(m.cobrado.brutoCents)} pie={`${m.cobrado.facturas} cobro(s) por fecha de pago${CON_MERCADOPAGO ? '' : ` · ${eur(m.cobrado.netoIvaCents)} sin IVA`}.`} />
           <Tarjeta titulo="Churn de estudios" valor={pct(m.churn.logosPct)} pie={m.churn.activasAlInicio === 0 ? 'Nadie vivo al empezar el periodo.' : `${m.churn.bajasDeEsaCohorte} de ${m.churn.activasAlInicio} que estaban al empezar.`} />
           <Tarjeta titulo="Churn de MRR" valor={pct(m.churn.mrrPct)} pie={m.churn.mrrAlInicioCents === 0 ? 'Sin MRR al empezar.' : `${eur(m.churn.mrrPerdidoCents)} de ${eur(m.churn.mrrAlInicioCents)}.`} />
         </div>
@@ -143,7 +144,7 @@ export default function RevenueInterno() {
 
         <section className="rounded-2xl border border-border bg-card px-4 py-3.5" aria-labelledby="plan">
           <h2 id="plan" className="text-[13px] font-bold text-foreground">Ingresos por plan</h2>
-          <p className="mb-1 text-[11.5px] text-muted-foreground">Cada factura, al plan que tenía la suscripción ese día. Bruto, con IVA.</p>
+          <p className="mb-1 text-[11.5px] text-muted-foreground">Cada factura, al plan que tenía la suscripción ese día.{CON_MERCADOPAGO ? '' : ' Bruto, con IVA.'}</p>
           {m.porPlan.length === 0 ? <p className="py-2 text-[13px] text-muted-foreground">Sin facturas en el periodo.</p> : m.porPlan.map((p) => (
             <Fila key={p.plan} etiqueta={NOMBRE_PLAN[p.plan] ?? p.plan} nota={`facturado ${eur(p.facturadoBrutoCents)}`} valor={`cobrado ${eur(p.cobradoBrutoCents)}`} />
           ))}
@@ -159,7 +160,7 @@ export default function RevenueInterno() {
 
         <section className="rounded-2xl border border-border bg-card px-4 py-3.5" aria-labelledby="renov">
           <h2 id="renov" className="text-[13px] font-bold text-foreground">Próximas renovaciones (30 días)</h2>
-          <p className="mb-1 text-[11.5px] text-muted-foreground">Importe mensual equivalente, de lo que {v.fuente ?? 'Stripe'} cobra hoy.</p>
+          <p className="mb-1 text-[11.5px] text-muted-foreground">Importe mensual equivalente, de lo que {v.fuente ?? NOMBRE_PASARELA} cobra hoy.</p>
           {v.renovaciones.length === 0
             ? <p className="py-2 text-[13px] text-muted-foreground">{v.stripeDisponible ? 'Ninguna en los próximos 30 días.' : '—'}</p>
             : v.renovaciones.map((r) => <Fila key={`${r.nombre}${r.renuevaEl}`} etiqueta={r.nombre} nota={`${fecha(r.renuevaEl)} · ${NOMBRE_PLAN[r.plan ?? ''] ?? r.plan ?? '—'}`} valor={eur(r.eurosMes * 100)} />)}

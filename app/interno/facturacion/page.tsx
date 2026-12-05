@@ -15,6 +15,7 @@ import Link from 'next/link';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { formatEuro } from '@/lib/utils';
 import { MONEDA_SIMBOLO } from '@/lib/moneda';
+import { CON_MERCADOPAGO, NOMBRE_PASARELA } from '@/lib/pasarela';
 import { fetchFacturacion, fetchImpagos, type Facturacion, type ImpagosSaas, type LineaFacturacionCliente } from '@/lib/interno/client';
 
 // En la moneda del despliegue (pesos en Argentina, euros en España): la de lib/moneda.ts.
@@ -78,7 +79,9 @@ function PagosFallidos() {
   if (d.abiertos.length === 0) {
     return (
       <p className="text-[12.5px] text-muted-foreground">
-        Ningún pago fallido ahora mismo. Se avisa a la propietaria los días {d.politica.dias.join(', ')} desde el primer fallo.
+        Ningún pago fallido ahora mismo.{CON_MERCADOPAGO
+          ? ' Si Mercado Pago rechaza un cobro, aparece acá: Mercado Pago lo reintenta solo y la propietaria lo ve en su panel.'
+          : ` Se avisa a la propietaria los días ${d.politica.dias.join(', ')} desde el primer fallo.`}
       </p>
     );
   }
@@ -94,15 +97,16 @@ function PagosFallidos() {
           </div>
           <p className="mt-0.5 text-[12px] text-muted-foreground">
             {i.estado === 'ESCALADO' ? 'Escalado · ' : ''}
-            Día {i.diasAbierto} · {i.intentos} intento(s) de Stripe
-            {i.siguienteIntento ? ` · próximo ${fecha(i.siguienteIntento)}` : ' · Stripe no tiene más reintentos programados'}
+            Día {i.diasAbierto} · {i.intentos} intento(s) de {NOMBRE_PASARELA}
+            {i.siguienteIntento ? ` · próximo ${fecha(i.siguienteIntento)}` : ` · ${NOMBRE_PASARELA} no tiene más reintentos programados`}
             {i.suspendido ? ' · ya suspendido' : ''}
           </p>
           <p className="text-[12px] text-muted-foreground">
             {i.motivo ?? 'Motivo: el banco no lo ha dicho.'}{' '}
-            {i.avisos.length > 0
-              ? `Avisada los días ${i.avisos.map((a) => a.dia).join(', ')}.`
-              : 'Todavía no se le ha avisado.'}
+            {CON_MERCADOPAGO ? 'Desde acá no se le manda ningún aviso: lo ve en su panel.'
+              : i.avisos.length > 0
+                ? `Avisada los días ${i.avisos.map((a) => a.dia).join(', ')}.`
+                : 'Todavía no se le ha avisado.'}
           </p>
         </div>
       ))}

@@ -8,6 +8,8 @@ import { filtroClavesQueLleganA } from '@/lib/api-publica/gestion-reglas';
 import { apiActivaSegunFila } from '@/lib/api-publica/acceso';
 import { credencialesWellhub } from '@/lib/plataformas/wellhub/cliente';
 import { vinculosDeLaFicha } from '@/lib/interno/vinculos-gratis-ficha';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
+import { preapprovalDe } from '@/lib/billing/mp-plataforma/reglas';
 
 export const runtime = 'nodejs';
 
@@ -68,6 +70,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       .or(filtroClavesQueLleganA({ studioId: id, cadenaId: (studio.cadena_id as string | null) ?? null })).is('revocada_en', null),
     db.from('plataforma_conexiones').select('id_externo, producto_externo_id').eq('studio_id', id).eq('plataforma', 'WELLHUB').maybeSingle(),
   ]);
+  // Argentina: su cuenta de Mercado Pago para cobrarles a sus alumnas y su factura de ARCA (solo si existen: sin
+  // leer secretos).
+  const [mpCuenta, arca] = CON_MERCADOPAGO
+    ? await Promise.all([
+      db.from('mercadopago_config').select('cuenta_nombre').eq('studio_id', id).maybeSingle(),
+      db.from('arca_config').select('entorno').eq('studio_id', id).maybeSingle(),
+    ])
+    : [{ data: null }, { data: null }];
 
   // Facturación DEL ESTUDIO a sus socias (su negocio), no lo que nos paga a
   // nosotros. Sirve para dimensionar la cuenta y detectar quién crece.
@@ -131,6 +141,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       clienteStripeId: (studio.stripe_customer_id as string | null) ?? cadenaStripeCustomerId,
       cobraConStripeConnect: Boolean(studio.stripe_account_id),
       facturaComoCadena: Boolean(studio.cadena_id),
+      // Argentina (Mercado Pago + ARCA). `null` con Stripe.
+      mercadoPago: CON_MERCADOPAGO ? {
+        suscripcionId: preapprovalDe(studio.subscription_id as string | null),
+        cuentaParaAlumnas: mpCuenta.data ? ((mpCuenta.data as { cuenta_nombre: string | null }).cuenta_nombre ?? 'conectada') : null,
+        arca: arca.data ? ((arca.data as { entorno: string }).entorno) : null,
+      } : null,
     },
     suspension: {
       suspendido: Boolean(studio.suspendido_en),
