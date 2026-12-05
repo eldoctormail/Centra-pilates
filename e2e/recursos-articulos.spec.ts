@@ -76,22 +76,22 @@ test('la calculadora de rentabilidad arranca con el ejemplo del artículo y resp
   }).toPass({ timeout: 20_000 });
 });
 
-test('la calculadora de bonos arranca con el ejemplo del artículo y avisa de lo que el artículo explica', async ({ page }) => {
+test('la calculadora de packs arranca con el ejemplo del artículo y avisa de lo que el artículo explica', async ({ page }) => {
   await page.goto('/recursos/bonos-de-pilates', { waitUntil: 'domcontentloaded' });
-  const calc = page.getByRole('region', { name: 'Calculadora de precios de bonos' });
+  const calc = page.getByRole('region', { name: 'Calculadora de precios de packs' });
   // El ejemplo de la tabla de encima: cuota de 2 clases a 130 €/mes, 16,25 € la sesión.
   await expect(calc).toContainText('16,25 €');
   await expect(calc).not.toContainText('más barato por sesión que la cuota');
   // Un bono de 10 al 30 % sale más barato que la cuota (18,75 €): avisa.
   await expect(async () => {
-    await calc.getByLabel(/Descuento del bono de 10/).fill('');
-    await calc.getByLabel(/Descuento del bono de 10/).fill('30');
+    await calc.getByLabel(/Descuento del pack de 10/).fill('');
+    await calc.getByLabel(/Descuento del pack de 10/).fill('30');
     await expect(calc).toContainText('más barato por sesión que la cuota', { timeout: 1_000 });
     // 60 s: con el servidor de desarrollo en frío, el JS de la calculadora se
     // compila al pedirlo y la página tarda en hidratarse (medido: más de 20 s).
   }).toPass({ timeout: 60_000 });
   // Con un coste de 14 € sin IVA, la cuota de 2 clases (13,43 € sin IVA) no lo cubre.
-  await calc.getByLabel(/Tu coste por plaza/).fill('14');
+  await calc.getByLabel(/Tu coste por lugar/).fill('14');
   await expect(calc).toContainText('por debajo de tu coste');
 });
 

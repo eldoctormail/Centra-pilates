@@ -61,6 +61,8 @@ const WEB_PUBLICA = [
   'app/soluciones/', 'app/glosario/', 'app/sobre-tentare/', 'app/empieza/', 'app/blog/',
   'components/landing/', 'components/web/', 'components/recursos/', 'components/funcionalidades/',
   'components/soluciones/', 'lib/recursos/', 'lib/seo/', 'lib/landing/', 'lib/blog/',
+  // Los e2e que buscan textos de la web (si uno nuevo falla por «bono»/«plaza», va acá).
+  'e2e/recursos-articulos.spec.ts', 'e2e/web-armazon.spec.ts',
 ];
 const esWebPublica = (rel) => WEB_PUBLICA.some((w) => (w.endsWith('/') ? rel.startsWith(w) : rel === w));
 
