@@ -122,8 +122,8 @@ test.describe('Crear la cuenta de alguien del equipo desde el panel', () => {
     await expect(cred).toBeVisible();
     await expect(cred).toContainText('alex@tentare.app');
     await expect(cred).toContainText('unaClaveInicial1');
-    // En el servidor propio se entra por la dirección del servidor (#20), no por tentare.app.
-    await expect(cred).toContainText('localhost:3000/login');
+    // La dirección de ESTE servidor (cada instalación tiene la suya), no tentare.app.
+    await expect(cred).toContainText(`${new URL(page.url()).host}/login`);
     await expect(cred).toContainText(/no se puede volver a ver/);
 
     expect(enviado).toMatchObject({ email: 'alex@tentare.app', password: 'unaClaveInicial1' });

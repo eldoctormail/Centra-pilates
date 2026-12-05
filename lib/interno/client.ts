@@ -110,6 +110,8 @@ export interface FichaEstudio {
   duena: { email: string | null; ultimoAcceso: string | null; alta: string | null } | null;
   pagos: {
     tieneClienteStripe: boolean; clienteStripeId: string | null; cobraConStripeConnect: boolean;
+    /** Argentina: suscripción de Mercado Pago a Centra, cuenta de MP para cobrar a sus alumnas y entorno de ARCA. `null` con Stripe. */
+    mercadoPago?: { suscripcionId: string | null; cuentaParaAlumnas: string | null; arca: string | null } | null;
     // 37ª pasada de auditoría: una sede de cadena factura con el cliente de
     // Stripe de la cadena, no uno propio — sin este flag, "sin cliente de
     // Stripe" en una sede de cadena parecía un problema de cobro real.

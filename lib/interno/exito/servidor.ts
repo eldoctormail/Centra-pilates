@@ -7,6 +7,8 @@ import { esPlanGratis, LIMITE_RESERVAS_MES } from '@/lib/billing/plan-gratis';
 import { ADDONS, precioMensual, type Addon, type Plan } from '@/lib/billing/entitlements';
 import { diasDesde } from '@/lib/billing/impagos/reglas';
 import { hoyEnEstudio } from '@/lib/utils';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
+import { PREFIJO_FACTURA_MP } from '@/lib/billing/mp-plataforma/libro';
 import {
   construirAlertas, DIAS_RENOVACION_CERCA, tarjetaCaducaAntes,
   type Alerta, type EntradaExito, type ImpagoFila, type RenovacionCerca,
@@ -51,7 +53,7 @@ export async function leerExito(
   const [marcas, incidentes, facturas, usos, visitas, ia] = await Promise.all([
     db.from('estudio_marcas_uso').select('studio_id, panel_dia'),
     db.from('billing_incidentes_pago').select('stripe_invoice_id, studio_id, cadena_id, estado, importe_cents, motivo_texto, intentos, abierto_en, avisos').in('estado', ['ABIERTO', 'ESCALADO']),
-    db.from('billing_facturas').select('stripe_invoice_id, motivo'),
+    db.from('billing_facturas').select('stripe_invoice_id, motivo, studio_id, cadena_id, estado, total_cents, intentos, creada_en'),
     db.from('uso_plan_gratis').select('studio_id, alumnas_activas, reservas_30_dias, excedido_desde, medido_en'),
     db.from('billing_visitas_planes').select('studio_id, dia').gte('dia', hoyEnEstudio(new Date(ahora.getTime() - 14 * 86_400_000))),
     db.from('ia_consumos').select('studio_id, unidades_sin_saldo').gt('unidades_sin_saldo', 0).gte('creado_en', hace(30)),
@@ -68,7 +70,7 @@ export async function leerExito(
 
   // Stripe en vivo: quién paga, quién ha programado la baja, cuándo renueva.
   const vivo = vivoPrevio !== undefined ? vivoPrevio : await leerFacturacion(db);
-  if (!vivo || vivo.avisoStripe) avisos.push(`Stripe no ha contestado${vivo?.avisoStripe ? ` (${vivo.avisoStripe})` : ''}: no se calculan bajas programadas, renovaciones ni contrataciones sin terminar.`);
+  if (!vivo || vivo.avisoStripe) avisos.push(`${vivo?.resultado.fuente ?? 'Stripe'} no ha contestado${vivo?.avisoStripe ? ` (${vivo.avisoStripe})` : ''}: no se calculan bajas programadas, renovaciones ni contrataciones sin terminar.`);
   const lineas = vivo && !vivo.avisoStripe ? vivo.resultado.lineas : [];
   const subs = vivo && !vivo.avisoStripe ? vivo.subs : [];
   const clave = process.env.STRIPE_SECRET_KEY;
@@ -89,6 +91,12 @@ export async function leerExito(
       if (!finUnix) return [];
       return [{ estudioId: idDeLinea(l), nombre: l.nombre, plan: l.planEnBd, eurosMes: l.eurosMes, hasta: new Date(finUnix * 1000).toISOString() }];
     });
+  // Con Mercado Pago: la suscripción ya está dada de baja allá pero acá sigue con acceso hasta el fin de lo pagado.
+  if (CON_MERCADOPAGO) {
+    for (const l of lineas.filter((x) => x.fuente === 'mercadopago' && x.estado === 'cancelado' && (x.estadoEnBd === 'active' || x.estadoEnBd === 'past_due') && x.renuevaEl)) {
+      bajas.push({ estudioId: idDeLinea(l), nombre: l.nombre, plan: l.planEnBd, eurosMes: l.eurosMes, hasta: l.renuevaEl as string });
+    }
+  }
   const conBaja = new Set(bajas.map((b) => b.nombre));
 
   // ── Renovaciones cercanas con motivo (la tarjeta se mira solo en las pocas que renuevan esta semana) ──
@@ -144,6 +152,18 @@ export async function leerExito(
       avisosDias: (i.avisos ?? []).filter((a) => a.tipo !== 'saltado').map((a) => a.dia), esPrimerPago: motivoFactura.get(i.stripe_invoice_id) === 'subscription_create', estado: i.estado,
     };
   });
+  // Con Mercado Pago un cobro rechazado no abre incidente: es una factura abierta del libro (lib/billing/mp-plataforma/libro.ts).
+  if (CON_MERCADOPAGO) {
+    for (const f of (facturas.data ?? []) as Array<{ stripe_invoice_id: string; studio_id: string | null; cadena_id: string | null; estado: string; total_cents: number; intentos: number | null; creada_en: string }>) {
+      if (!f.stripe_invoice_id.startsWith(PREFIJO_FACTURA_MP) || f.estado !== 'open') continue;
+      const e = f.studio_id ? porId.get(f.studio_id) : undefined;
+      impagos.push({
+        estudioId: f.studio_id, nombre: e ? nombreDe(e) : f.cadena_id ? `Cadena ${f.cadena_id}` : 'Cliente sin identificar', plan: e?.plan ?? null,
+        importeCents: f.total_cents, diasAbierto: diasDesde(f.creada_en, ahora), intentos: f.intentos ?? 1, motivo: null,
+        avisosDias: [], esPrimerPago: false, estado: 'ABIERTO',
+      });
+    }
+  }
 
   // ── Clientes de pago sin uso (solo con marca de uso: sin ella no hay dato) ──
   const sinUso = lineas.filter((l) => l.tipo === 'estudio' && l.estado === 'pagando').flatMap((l) => {

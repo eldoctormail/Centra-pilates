@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { fetchEstudios, type EstudioFila } from '@/lib/interno/client';
 import { PildoraSalud, SaludDetalle, textoSuscripcion } from './salud';
+import { CON_MERCADOPAGO, NOMBRE_PASARELA } from '@/lib/pasarela';
 
 const fecha = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
@@ -84,7 +85,9 @@ function Tabla({ titulo, filas, pie, apagado }: {
               <span className="block text-[13.5px] font-semibold text-foreground truncate">{f.nombre}</span>
               <span className="block text-[11.5px] text-muted-foreground truncate">
                 /{f.slug} · {f.plan}
-                {f.tieneClienteStripe && <span className="text-success font-semibold"> · Stripe</span>}
+                {CON_MERCADOPAGO
+                  ? f.dePago && <span className="text-success font-semibold"> · Mercado Pago</span>
+                  : f.tieneClienteStripe && <span className="text-success font-semibold"> · Stripe</span>}
               </span>
             </span>
             <span className="text-[13px] tabular-nums text-right text-foreground">{f.socias}</span>
@@ -108,7 +111,7 @@ function ClientesDePago({ filas }: { filas: EstudioFila[] }) {
     <section data-testid="clientes-de-pago">
       <h2 className="text-[12px] font-bold uppercase tracking-wide text-muted-foreground mb-2">Clientes de pago ({filas.length})</h2>
       {lista.length === 0 ? (
-        <p className="text-[13px] text-muted-foreground">Nadie con suscripción de Stripe todavía.</p>
+        <p className="text-[13px] text-muted-foreground">Nadie con suscripción de {NOMBRE_PASARELA} todavía.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {lista.map(f => (

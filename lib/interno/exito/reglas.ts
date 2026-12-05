@@ -8,6 +8,7 @@
 //   · Ninguna alerta sin dato que la sostenga. Si la fuente no se pudo leer, no se inventa nada.
 import { ZONA_HORARIA } from '../../zona-horaria.ts';
 import { conMoneda, LOCALE_MONEDA } from '../../moneda.ts';
+import { NOMBRE_PASARELA } from '../../pasarela.ts';
 import { PLAN_INFO, type Plan } from '../../billing/entitlements.ts';
 import { precio } from '../../billing/intervalo-ui.ts';
 
@@ -126,11 +127,11 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
         id: `impago-persistente:${i.estudioId ?? i.nombre}`, tipo: 'impago-persistente', familia: 'billing', severidad: i.estado === 'ESCALADO' || i.diasAbierto >= 7 ? 'alta' : 'media',
         estudioId: i.estudioId, nombre: i.nombre, titulo: `${i.nombre} lleva ${i.diasAbierto} días sin pagar su plan`,
         contexto: [
-          `Importe: ${eurCents(i.importeCents)} (${nombrePlan(i.plan)}) · ${i.intentos} ${plural(i.intentos, 'intento', 'intentos')} de Stripe.`,
+          `Importe: ${eurCents(i.importeCents)} (${nombrePlan(i.plan)}) · ${i.intentos} ${plural(i.intentos, 'intento', 'intentos')} de ${NOMBRE_PASARELA}.`,
           i.motivo ?? 'El banco no ha dicho el motivo.',
           i.avisosDias.length > 0 ? `Avisada por correo los días ${i.avisosDias.join(', ')}.` : 'Sin avisos por correo todavía.',
         ],
-        accion: 'Llamale antes de que Stripe agote los reintentos y cancele la suscripción. Suspender el estudio es una decisión tuya, desde su ficha: acá no se hace nada solo.',
+        accion: `Llamale antes de que ${NOMBRE_PASARELA} agote los reintentos y cancele la suscripción. Suspender el estudio es una decisión tuya, desde su ficha: acá no se hace nada solo.`,
         href: '/interno/facturacion', eurosMes: null,
       });
     }

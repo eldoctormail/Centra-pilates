@@ -7,6 +7,8 @@ import { leerExito } from '@/lib/interno/exito/servidor';
 import { esDePago } from '@/lib/interno/salud-estudio';
 import { saludDe } from '@/lib/interno/salud-estudio-servidor';
 import { corteTurnoTentare } from '@/lib/moderacion/denuncias';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
+import { movimientoDelLibro } from '@/lib/billing/mp-plataforma/libro';
 import { altaDesdeFila, pasoDeAlta } from '@/lib/alta/abandono';
 import { esEstadoApp, type EstadoApp } from '@/lib/app-nativa/pedir-app';
 import { esPlanGratis } from '@/lib/billing/plan-gratis';
@@ -197,7 +199,16 @@ export async function GET(req: NextRequest) {
     const urgentes = r.alertas.filter(a => a.severidad === 'alta');
     return { n: r.alertas.length, urgentes: urgentes.length, primera: (urgentes[0] ?? r.alertas[0])?.titulo ?? '' };
   };
-  const [f, den, lla, app, alt, est, exi] = await Promise.all([facturacionP, denuncias(), llamadas(), apps(), altas(), estudios(), exito()]);
+  // Con Mercado Pago no hay lista de suscripciones de Stripe: las altas y bajas de 30 días salen del libro de billing.
+  const eventosMp = async () => {
+    if (!CON_MERCADOPAGO || !puede('billing.read')) return null;
+    const { data, error } = await db.from('billing_eventos').select('tipo, subscription_id, mrr_lista_despues_cents, ocurrido_en')
+      .like('subscription_id', 'mp-%').in('tipo', ['ALTA', 'CANCELADA'])
+      .gte('ocurrido_en', new Date(ahora.getTime() - 30 * 86_400_000).toISOString()).limit(2000);
+    if (error) { noLeidos.push('altas y bajas de Mercado Pago'); return null; }
+    return data as Array<{ tipo: string; subscription_id: string | null; mrr_lista_despues_cents: number | null; ocurrido_en: string }>;
+  };
+  const [f, den, lla, app, alt, est, exi, evMp] = await Promise.all([facturacionP, denuncias(), llamadas(), apps(), altas(), estudios(), exito(), eventosMp()]);
 
   const stripeOk = f !== null && f.avisoStripe === null;
   const impagosStripe = new Set(stripeOk ? f.resultado.lineas.filter(l => l.estado === 'impago').map(l => l.id) : []);
@@ -225,7 +236,7 @@ export async function GET(req: NextRequest) {
     dinero: !puede('billing.read') ? { motivo: sinPermisoDinero }
       : !f ? { motivo: 'No se ha podido leer la facturación.' }
       : f.avisoStripe ? { motivo: `Sin respuesta de ${f.resultado.fuente}: ${f.avisoStripe}` }
-      : { mrrEuros: f.resultado.mrrEuros, pagando: f.resultado.pagando, movimiento: movimientoSuscripciones(f.subs, ahora) },
+      : { mrrEuros: f.resultado.mrrEuros, pagando: f.resultado.pagando, movimiento: CON_MERCADOPAGO ? movimientoDelLibro(evMp ?? [], ahora) : movimientoSuscripciones(f.subs, ahora) },
     actividad: !puede('studios.read') ? { motivo: sinPermisoEstudios }
       : est?.actividad ?? { motivo: 'No se han podido leer las reservas por estudio.' },
     reservas: !puede('studios.read') ? { motivo: sinPermisoEstudios }

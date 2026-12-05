@@ -3,6 +3,8 @@ import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { exigirPermiso } from '@/lib/interno/auth';
 import { leerFacturacion } from '@/lib/interno/facturacion-servidor';
 import { hoyEnEstudio } from '@/lib/utils';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
+import { incidentesDeFacturasMp, type FacturaMpLeida } from '@/lib/billing/mp-plataforma/libro';
 import {
   calcularMetricas, leerPeriodo, periodoDe, type EventoLibroFila, type FacturaLibroFila, type IncidenteLibroFila, type PeriodoNombre,
 } from '@/lib/billing/metricas/reglas';
@@ -33,7 +35,7 @@ export async function GET(req: NextRequest) {
 
   const [eventos, facturas, incidentes, vivo] = await Promise.all([
     db.from('billing_eventos').select('stripe_event_id, tipo, studio_id, cadena_id, subscription_id, plan_despues, mrr_lista_antes_cents, mrr_lista_despues_cents, detalle, ocurrido_en').order('ocurrido_en').limit(LIMITE),
-    db.from('billing_facturas').select('stripe_invoice_id, subscription_id, estado, total_cents, pagado_cents, impuestos_cents, devuelto_cents, creada_en, pagada_en').order('creada_en').limit(LIMITE),
+    db.from('billing_facturas').select('stripe_invoice_id, subscription_id, estado, total_cents, pagado_cents, impuestos_cents, devuelto_cents, creada_en, pagada_en, intentos').order('creada_en').limit(LIMITE),
     db.from('billing_incidentes_pago').select('estado, importe_cents, abierto_en, recuperado_en').limit(LIMITE),
     leerFacturacion(db),
   ]);
@@ -44,9 +46,20 @@ export async function GET(req: NextRequest) {
   const metricas = calcularMetricas({
     eventos: (eventos.data ?? []) as EventoLibroFila[],
     facturas: (facturas.data ?? []) as FacturaLibroFila[],
-    incidentes: (incidentes.data ?? []) as IncidenteLibroFila[],
+    // Con Mercado Pago los pagos fallidos no abren incidente (ese libro manda los correos de Stripe): se leen de
+    // las facturas abiertas del libro (lib/billing/mp-plataforma/libro.ts).
+    incidentes: [
+      ...((incidentes.data ?? []) as IncidenteLibroFila[]),
+      ...(CON_MERCADOPAGO ? incidentesDeFacturasMp((facturas.data ?? []) as FacturaMpLeida[]) as IncidenteLibroFila[] : []),
+    ],
     periodo, plan,
   });
+  if (CON_MERCADOPAGO) {
+    // Los avisos de la lib hablan de Stripe y del IVA español: con Mercado Pago, los que valen.
+    metricas.avisos = metricas.avisos
+      .filter((a) => !a.includes('Stripe'))
+      .concat('«Cobrado» es lo que Mercado Pago aprobó, sin descontar su comisión (el libro no la guarda). El libro empieza a llenarse desde que se instaló esta versión: lo anterior no está.');
+  }
   if ((eventos.data?.length ?? 0) >= LIMITE || (facturas.data?.length ?? 0) >= LIMITE) {
     metricas.avisos.push(`El libro supera ${LIMITE} filas: las cifras pueden estar incompletas.`);
   }

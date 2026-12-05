@@ -3,6 +3,8 @@ import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { exigirPermiso } from '@/lib/interno/auth';
 import { registrar } from '@/lib/interno/auditoria';
 import { CLAVE_POLITICA, diasDesde, leerPolitica } from '@/lib/billing/impagos/reglas';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
+import { PREFIJO_FACTURA_MP } from '@/lib/billing/mp-plataforma/libro';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -24,7 +26,27 @@ export async function GET(req: NextRequest) {
   ]);
   if (abiertos.error || recientes.error) return NextResponse.json({ error: 'No se han podido leer los incidentes.' }, { status: 500 });
 
-  const filas = [...(abiertos.data ?? []), ...(recientes.data ?? [])] as Array<Record<string, unknown>>;
+  // Con Mercado Pago un cobro rechazado no abre incidente (ese libro manda los correos pensados para Stripe): es
+  // una factura abierta del libro (lib/billing/mp-plataforma/libro.ts). Mercado Pago reintenta solo.
+  let filasAbiertas = (abiertos.data ?? []) as Array<Record<string, unknown>>;
+  let filasRecientes = (recientes.data ?? []) as Array<Record<string, unknown>>;
+  if (CON_MERCADOPAGO) {
+    const { data: mp, error: eMp } = await db.from('billing_facturas')
+      .select('stripe_invoice_id, studio_id, cadena_id, estado, total_cents, intentos, siguiente_intento, creada_en, pagada_en, ultimo_evento_en')
+      .like('stripe_invoice_id', `${PREFIJO_FACTURA_MP}%`).gt('intentos', 0).order('creada_en', { ascending: false }).limit(200);
+    if (eMp) return NextResponse.json({ error: 'No se han podido leer los cobros de Mercado Pago.' }, { status: 500 });
+    const comoIncidente = (f: Record<string, unknown>) => ({
+      stripe_invoice_id: f.stripe_invoice_id, studio_id: f.studio_id, cadena_id: f.cadena_id,
+      estado: f.estado === 'open' ? 'ABIERTO' : f.estado === 'paid' ? 'RECUPERADO' : 'CANCELADO',
+      importe_cents: f.total_cents, intentos: f.intentos, motivo_texto: null, siguiente_intento: f.siguiente_intento,
+      abierto_en: f.creada_en, recuperado_en: f.estado === 'paid' ? f.pagada_en : null, avisos: [],
+    });
+    const filasMp = ((mp ?? []) as Array<Record<string, unknown>>).map(comoIncidente);
+    filasAbiertas = [...filasAbiertas, ...filasMp.filter((f) => f.estado === 'ABIERTO')];
+    filasRecientes = [...filasRecientes, ...filasMp.filter((f) => f.estado !== 'ABIERTO').slice(0, 10)];
+  }
+
+  const filas = [...filasAbiertas, ...filasRecientes];
   const idsEstudio = [...new Set(filas.map((f) => f.studio_id as string | null).filter((x): x is string => !!x))];
   const idsCadena = [...new Set(filas.map((f) => f.cadena_id as string | null).filter((x): x is string => !!x))];
   const [estudios, cadenas] = await Promise.all([
@@ -58,8 +80,8 @@ export async function GET(req: NextRequest) {
   };
 
   return NextResponse.json({
-    abiertos: (abiertos.data ?? []).map((f) => mapear(f as Record<string, unknown>)),
-    recientes: (recientes.data ?? []).map((f) => mapear(f as Record<string, unknown>)),
+    abiertos: filasAbiertas.map(mapear),
+    recientes: filasRecientes.map(mapear),
     politica: leerPolitica(ajuste.data?.valor),
   });
 }

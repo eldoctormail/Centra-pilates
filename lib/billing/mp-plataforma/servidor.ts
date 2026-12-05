@@ -19,6 +19,7 @@ import {
   type Cambios, type Decision, type FilaEstudio, type Preapproval, type TablaMp,
 } from './reglas';
 import { facturarMensualidad } from './factura-centra';
+import { apuntarCambio, apuntarCobro } from './libro';
 import { emitirFactura } from '@/lib/arca/servidor';
 
 export const COLUMNAS_MP = 'id, plan, subscription_status, subscription_id, current_period_end, cadena_id';
@@ -40,12 +41,17 @@ export async function leerFila(admin: SupabaseClient, studioId: string, tabla: T
 }
 
 /** Escribe los cambios solo si la fila sigue con la misma suscripción que se leyó. */
-export async function escribir(admin: SupabaseClient, fila: FilaEstudio, cambios: Cambios, tabla: TablaMp = 'studios'): Promise<boolean> {
+export async function escribir(
+  admin: SupabaseClient, fila: FilaEstudio, cambios: Cambios, tabla: TablaMp = 'studios', pre: Preapproval | null = null,
+): Promise<boolean> {
   let q = admin.from(tabla).update(cambios).eq('id', fila.id);
   q = fila.subscription_id === null ? q.is('subscription_id', null) : q.eq('subscription_id', fila.subscription_id);
   const { data, error } = await q.select('id');
   if (error) throw new Error(`actualizar ${tabla === 'studios' ? 'estudio' : 'cadena'}: ${error.message}`);
-  return (data?.length ?? 0) > 0;
+  const escrito = (data?.length ?? 0) > 0;
+  // El libro de billing (/interno → Revenue y Customer Success): alta, cambio de plan o baja. Nunca lanza.
+  if (escrito) await apuntarCambio(admin, tabla, fila, cambios, pre);
+  return escrito;
 }
 
 /** ¿La cadena de esta sede paga? Entonces la sede no lleva suscripción propia. Lanza si no se puede leer. */
@@ -81,7 +87,9 @@ async function cancelarSueltasDeLaCadena(admin: SupabaseClient, token: string, c
   }
 }
 
-async function aplicar(admin: SupabaseClient, token: string, fila: FilaEstudio, d: Decision, tabla: TablaMp = 'studios'): Promise<Resultado> {
+async function aplicar(
+  admin: SupabaseClient, token: string, fila: FilaEstudio, d: Decision, tabla: TablaMp = 'studios', pre: Preapproval | null = null,
+): Promise<Resultado> {
   if (!d.aplicar) {
     if (d.cancelar) {
       // Una vieja que seguía cobrando (su baja falló al cambiar de plan): se da de baja ahora.
@@ -100,7 +108,7 @@ async function aplicar(admin: SupabaseClient, token: string, fila: FilaEstudio, 
     }
     return { tipo: 'ignorado', motivo: d.motivo };
   }
-  if (!(await escribir(admin, fila, d.cambios, tabla))) return { tipo: 'reintentar', motivo: 'cambio-en-medio' };
+  if (!(await escribir(admin, fila, d.cambios, tabla, pre))) return { tipo: 'reintentar', motivo: 'cambio-en-medio' };
   console.info('[mp-plataforma] suscripción al día', { tabla, id: fila.id, ...d.cambios });
   if (d.cancelarAnterior) {
     // La nueva ya está escrita: la vieja deja de cobrar. Si Mercado Pago no
@@ -155,7 +163,7 @@ export async function sincronizarSuscripcion(
     if (r.ok) actual = r.datos;
     else if (r.status !== 404 && r.status !== 400) return { tipo: 'reintentar', motivo: `mercadopago-${r.status}` };
   }
-  return aplicar(admin, token, fila, decidirPorSuscripcion(fila, leida.datos, ahora, actual), ref.tabla);
+  return aplicar(admin, token, fila, decidirPorSuscripcion(fila, leida.datos, ahora, actual), ref.tabla, leida.datos);
 }
 
 /** La sede principal de una cadena (la más antigua): a su nombre va la factura de la mensualidad. */
@@ -183,7 +191,11 @@ export async function sincronizarPago(admin: SupabaseClient, token: string, pago
   const fila = await leerFila(admin, ref.id, ref.tabla);
   if (!fila) return { tipo: 'ignorado', motivo: ref.tabla === 'studios' ? 'estudio-desconocido' : 'cadena-desconocida' };
   if (ref.tabla === 'studios' && (await cadenaPaga(admin, fila.cadena_id))) return { tipo: 'ignorado', motivo: 'la-paga-su-cadena' };
-  const resultado = await aplicar(admin, token, fila, decidirPorPago(fila, pago), ref.tabla);
+  const resultado = await aplicar(admin, token, fila, decidirPorPago(fila, pago), ref.tabla, leida.datos);
+  // El cobro en el libro de billing (cobrado, rechazado o abandonado). Nunca lanza.
+  if (resultado.tipo !== 'reintentar' && fila.subscription_id === `mp:${pago.preapproval_id}`) {
+    await apuntarCobro(admin, ref.tabla, ref.id, pago, leida.datos, ahora);
+  }
   // La factura de Centra de este cobro (apagada sin CENTRA_FACTURACION_ESTUDIO_ID). Un fallo no tumba el aviso:
   // el recibo queda cobrado y la factura se emite a mano desde Cobros del estudio de Centra.
   const aFacturar = ref.tabla === 'studios' ? ref.id : await sedePrincipal(admin, ref.id);
