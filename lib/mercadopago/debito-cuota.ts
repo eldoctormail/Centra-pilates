@@ -25,7 +25,7 @@ import { configDelEstudio } from './cuenta.ts';
 import {
   decidirBarridoDebito, decidirCobroDebito, esEstadoDebito, ESTADOS_VIVOS, type EstadoDebito, type ReciboRenovacion,
 } from './debito-cuota-reglas.ts';
-import { anotar, resp, type ResultadoProceso } from './procesar-pago.ts';
+import { anotar, loAplicoOtroProceso, resp, type ResultadoProceso } from './procesar-pago.ts';
 import { importeCoincide, leerReferencia, referenciaDeDebito } from './referencia.ts';
 
 const etiquetas = { area: 'cobros', pasarela: 'mercadopago', flujo: 'debito-cuota' } as const;
@@ -127,6 +127,8 @@ export async function procesarPagoDebito(
       const { data: previo, error } = await admin.from('recibos').select('estado, importe').eq('id', reciboId).eq('studio_id', studioId).maybeSingle();
       if (error) return resp({ error: 'Base de datos no disponible' }, { status: 503 });
       if (!previo || !['PENDIENTE', 'FALLIDO'].includes(previo.estado as string) || !importeCoincide(Number(previo.importe), decision.importe)) {
+        // Lo creó y cobró este mismo pago desde el otro camino (aviso y conciliador a la vez): no es un cobro de más.
+        if (await loAplicoOtroProceso(admin, pago.id)) return resp({ recibido: true, yaAplicado: true });
         Sentry.captureMessage('[debito-cuota] cobro del débito con una renovación que ya no se debe: revisar y devolver', {
           level: 'error', tags: etiquetas, extra: { paymentId: pago.id, studioId, reciboId, estado: previo?.estado },
         });
@@ -147,6 +149,7 @@ export async function procesarPagoDebito(
     const ok = await anotar(admin, pago, studioId, reciboId, 'aplicado', 'débito automático');
     return resp({ recibido: true, aplicado: true, anotado: ok });
   }
+  if (await loAplicoOtroProceso(admin, pago.id)) return resp({ recibido: true, yaAplicado: true });
   Sentry.captureMessage('[debito-cuota] cobro del débito de una renovación que ya no estaba pendiente: posible doble cobro, devolver', {
     level: 'error', tags: etiquetas, extra: { paymentId: pago.id, studioId, reciboId },
   });

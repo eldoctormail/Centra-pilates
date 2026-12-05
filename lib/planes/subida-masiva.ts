@@ -54,3 +54,23 @@ export function planDeSubida(
       return { id: p.id, nombre: p.nombre, antes: Number(p.precio), despues, sinCambio: !(despues > Number(p.precio)) };
     });
 }
+
+/** Días de antelación con que sale el aviso de subida (`VENTANA_AVISO_DIAS` de `lib/inngest/renovaciones.ts`). */
+export const DIAS_AVISO_SUBIDA = 7;
+
+/**
+ * Cuántas cuotas de estas tarifas se renuevan dentro de la ventana del aviso (de hoy a `hasta`, días del estudio): a
+ * esas alumnas el aviso les llega con menos de 7 días, porque el precio nuevo vale desde ya. La baja programada no
+ * renueva y no cuenta.
+ */
+export function cuotasConPocoAviso(
+  suscripciones: readonly { planId: string; estado: string; fechaFin?: string | null; bajaAlVencer?: boolean | null }[],
+  planIds: ReadonlySet<string>,
+  hoy: string,
+  hasta: string,
+): number {
+  return suscripciones.filter(s => {
+    const fin = s.fechaFin?.slice(0, 10);
+    return s.estado === 'ACTIVA' && s.bajaAlVencer !== true && planIds.has(s.planId) && !!fin && fin >= hoy && fin <= hasta;
+  }).length;
+}

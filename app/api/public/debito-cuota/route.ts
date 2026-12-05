@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import * as Sentry from '@sentry/nextjs';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -181,8 +182,10 @@ export async function POST(req: NextRequest) {
       frecuenciaMeses: alta.frecuenciaMeses, email: String(body.email), backUrl,
       inicio: inicioDelDebito({ fechaFin: d.cuota!.fechaFin, hayRenovacionPendiente: !!d.renovacionPendiente, ahora: new Date() }),
     });
-    // Un doble toque en el mismo minuto no crea dos suscripciones.
-    const idem = `deb-${c.studioId}-${c.suscripcionId}-${Math.floor(Date.now() / 60_000)}`;
+    // Un doble toque en el mismo minuto no crea dos suscripciones. Con el correo y el importe en la clave: si cambian en
+    // ese minuto, el de antes ya se canceló arriba, y con la misma clave Mercado Pago devolvería ESE (cancelado).
+    const huella = createHash('sha256').update(`${String(body.email).trim().toLowerCase()}|${alta.importe}`).digest('hex').slice(0, 16);
+    const idem = `deb-${c.studioId}-${c.suscripcionId}-${Math.floor(Date.now() / 60_000)}-${huella}`;
     const creada = await crearSuscripcion(config.accessToken, cuerpo, idem);
     if (!creada.ok || !creada.datos.id || !creada.datos.init_point) {
       const correo = creada.ok ? false : /payer_email|email/i.test(creada.error);

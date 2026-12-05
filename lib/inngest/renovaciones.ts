@@ -29,6 +29,7 @@ import { ejecutarDecisionAlineacion } from '@/lib/billing/alineacion-dia1-cron';
 import { aplicarRenovacionServidor } from '@/lib/billing/renovacion-server';
 import { hoyEnEstudio } from '@/lib/utils';
 import { normalizarDiasMinimos } from '@/lib/billing/prorrateo';
+import { cuotasDelEstudioConDebito } from '@/lib/mercadopago/debito-cuota-lectura';
 
 export const renovacionesDispatcher = inngest.createFunction(
   { id: 'renovaciones-dispatcher', triggers: [{ cron: '0 8 * * *' }] },
@@ -352,6 +353,11 @@ async function generarRecibosRenovacion(studioId: string, nowISO: string, conMet
   // Modo B (alinear al día 1 cobrando la parte proporcional). Con él apagado —lo
   // normal— `decidirRenovacion` devuelve siempre `normal` y esto no cambia nada.
   const ajustes = await ajustesAlineacion(studioId);
+  // Débito automático de Mercado Pago (Argentina): esas cuotas no se alinean con una parte proporcional. El débito
+  // cobra la cuota entera y no casaría con ese recibo parcial; renuevan en su día, como sin alineación.
+  const conDebito = ajustes.proporcional
+    ? await cuotasDelEstudioConDebito(admin, studioId, vencidas.map(s => s.id as string))
+    : new Set<string>();
   const alineacionExistente = new Map<string, ReciboAlineacionExistente>();
   if (ajustes.proporcional) {
     const ids = vencidas.filter(s => s.fecha_fin).map(s => idReciboAlineacion(s.id as string, s.fecha_fin as string));
@@ -370,7 +376,7 @@ async function generarRecibosRenovacion(studioId: string, nowISO: string, conMet
     if (conRecibo.has(sus.id as string)) continue;
     const plan = planById.get(sus.plan_id as string)!;
     const decision = decidirRenovacion({
-      modoProporcional: ajustes.proporcional,
+      modoProporcional: ajustes.proporcional && !conDebito.has(sus.id as string),
       suscripcionId: sus.id as string,
       fechaFin: (sus.fecha_fin as string | null) ?? null,
       plan: { tipo: 'MENSUAL', precio: Number(plan.precio), periodicidadMeses: ((plan.periodicidad_meses as number | null) ?? 1) as 1 },
