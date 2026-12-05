@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUNDLE_TENTARE, esAppDeEstudio, esBundleDeEstudio, tipoDeApp } from './app-estudio.ts';
+import { BUNDLE_ANDROID, BUNDLE_TENTARE, esAppDeEstudio, esBundleDeEstudio, tipoDeApp } from './app-estudio.ts';
 
 test('la web y la app «Centra» no son una app de estudio', () => {
   assert.equal(tipoDeApp(null), 'general');
   assert.equal(tipoDeApp(undefined), 'general');
   assert.equal(tipoDeApp(BUNDLE_TENTARE), 'general');
+  assert.equal(tipoDeApp(BUNDLE_ANDROID), 'general');
 });
 
 test('un bundle con el formato de Apple, en minúsculas, sí lo es', () => {

@@ -9,12 +9,17 @@
 // al estudio las sigue decidiendo el servidor.
 
 export const BUNDLE_TENTARE = 'app.tentare';
+/** La app «Centra» de Android (`applicationId` de android/app/build.gradle): es la
+ *  genérica, no la de un estudio. Sin esto, /app la tomaba por la app de un estudio
+ *  sin dar de alta y decía «no disponible». */
+export const BUNDLE_ANDROID = 'ar.centra.app';
 
 /** El mismo formato que la columna `apps_estudio.bundle_id`. */
 export function esBundleDeEstudio(bundle: unknown): bundle is string {
   return typeof bundle === 'string'
     && bundle === bundle.toLowerCase()
     && bundle !== BUNDLE_TENTARE
+    && bundle !== BUNDLE_ANDROID
     && bundle.length <= 155
     && /^[a-z][a-z0-9-]*(\.[a-z0-9-]+)+$/.test(bundle);
 }
