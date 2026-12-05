@@ -7,7 +7,7 @@
 // Sin 'use client': módulo de funciones, solo lo llaman componentes de cliente.
 
 import { portalAuthHeader } from '@/lib/student/api-publica';
-import { datosRegistroToken, permisoPushNativo, registrarPushNativo } from '@/lib/nativo/puente';
+import { datosRegistroToken, permisoPushNativo, registrarPushNativo, PUSH_SIN_FCM } from '@/lib/nativo/puente';
 import { tocaRenovarPush, type ContextoPush } from '@/lib/student/push-estado';
 
 /** El endpoint con el que el servidor guardó ESTE dispositivo (`apns://…`). Uno por app y aparato. */
@@ -24,7 +24,10 @@ type Resultado = { ok: true } | { ok: false; motivo: 'unsupported' | 'denied' | 
 /** Registra el token en APNs y lo guarda en el servidor para ESTE estudio. */
 async function registrar(studioId: string): Promise<Resultado> {
   const t = await registrarPushNativo();
-  if ('error' in t) return { ok: false, motivo: t.error === 'permiso-denegado' ? 'denied' : 'error', detalle: t.error };
+  if ('error' in t) {
+    if (t.error === PUSH_SIN_FCM) return { ok: false, motivo: 'unsupported', detalle: t.error };
+    return { ok: false, motivo: t.error === 'permiso-denegado' ? 'denied' : 'error', detalle: t.error };
+  }
   const nativo = await datosRegistroToken(t.token);
   if (!nativo) return { ok: false, motivo: 'error', detalle: 'sin identificador de la app' };
   const res = await fetch('/api/notifications/subscribe', {

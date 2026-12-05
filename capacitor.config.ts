@@ -23,9 +23,23 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // es lo que queremos: dentro de la app solo hay Centra.
 
 // ⚠️ Si cambia, cambia también en movil/www/index.html (botón de reintentar).
-const URL_DE_ARRANQUE = 'https://www.tentare.app/app';
+const URL_POR_DEFECTO = 'https://www.tentare.app/app';
+
+// `CENTRA_URL_APP` (solo el origen, p. ej. `https://app.centra.com.ar` o, para
+// una APK de PRUEBA en la red de casa, `http://192.168.68.124:3000`) apunta la
+// carcasa a otro servidor sin tocar este fichero. Lo usa la app de Android
+// (docs/APP-ANDROID.md); scripts/preparar-android.mjs reescribe con ella el
+// botón de reintentar de la copia empaquetada de movil/www/index.html.
+const ORIGEN_PROPIO = (process.env.CENTRA_URL_APP || '').trim().replace(/\/+$/, '');
+if (ORIGEN_PROPIO && !/^https?:\/\/[^/?#]+$/.test(ORIGEN_PROPIO)) {
+  throw new Error(`CENTRA_URL_APP tiene que ser solo un origen (http(s)://host[:puerto]), no «${ORIGEN_PROPIO}»`);
+}
+export const URL_DE_ARRANQUE = ORIGEN_PROPIO ? `${ORIGEN_PROPIO}/app` : URL_POR_DEFECTO;
 // Los mismos hosts que valida lib/nativo/enlaces.ts para los enlaces entrantes.
-const HOSTS_PROPIOS = ['www.tentare.app', 'tentare.app'];
+const HOSTS_PROPIOS = ORIGEN_PROPIO ? [new URL(ORIGEN_PROPIO).hostname] : ['www.tentare.app', 'tentare.app'];
+// ⚠️ HTTP sin cifrar SOLO para la APK de prueba contra una IP de la red local:
+// Android lo bloquea de serie y una app publicada tiene que ir por HTTPS.
+const SIN_CIFRAR = ORIGEN_PROPIO.startsWith('http://');
 
 const config: CapacitorConfig = {
   appId: process.env.TENTARE_APP_ID || 'app.tentare',
@@ -40,6 +54,7 @@ const config: CapacitorConfig = {
     url: URL_DE_ARRANQUE,
     allowNavigation: HOSTS_PROPIOS,
     errorPath: 'index.html',
+    cleartext: SIN_CIFRAR,
   },
   ios: {
     // Lo que respeta el notch y la barra de inicio lo decide la web con

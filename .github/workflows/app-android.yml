@@ -1,0 +1,121 @@
+# Compila la APK de PRUEBA de Android (debug, sin firmar para tienda) y la deja
+# para descargar en la pestaña Actions › App de Android › el run › Artifacts.
+# Paso a paso para instalarla en docs/APP-ANDROID.md.
+#
+#   a mano      Actions › App de Android › Run workflow, con la dirección del
+#               servidor (por defecto, la variable CENTRA_URL_APP_ANDROID)
+#   push a main o PR que toca la app: la compila con esa variable
+#
+# La dirección es SOLO el origen: `http://192.168.68.124:3000` para probar en la
+# wifi de casa, `https://app.tudominio.com.ar` cuando haya dominio. Con http,
+# Android deja pasar tráfico sin cifrar (capacitor.config.ts → cleartext); con
+# https, no. La versión para Google Play (.aab firmado) va aparte, con la clave.
+
+name: App de Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Dirección del servidor (solo el origen, p. ej. http://192.168.68.124:3000)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'movil/**'
+      - 'capacitor.config.ts'
+      - 'lib/nativo/**'
+      - 'scripts/preparar-android.mjs'
+      - 'package-lock.json'
+      - '.github/workflows/app-android.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'movil/**'
+      - 'capacitor.config.ts'
+      - 'scripts/preparar-android.mjs'
+      - '.github/workflows/app-android.yml'
+
+concurrency:
+  group: app-android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: APK de prueba
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 30
+    env:
+      CENTRA_URL_APP: ${{ inputs.url || vars.CENTRA_URL_APP_ANDROID || 'http://192.168.68.124:3000' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Restaurar node_modules
+        id: cache-nm
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+
+      - name: Instalar dependencias
+        if: steps.cache-nm.outputs.cache-hit != 'true'
+        run: npm ci
+
+      # Capacitor 8 compila con Java 21. El SDK de Android ya viene en la máquina.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Preparar el proyecto (cap sync + URL del servidor)
+        run: node scripts/preparar-android.mjs
+
+      - name: Compilar la APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon \
+            -PcentraVersionCode=${{ github.run_number }} \
+            -PcentraVersionName=1.0.${{ github.run_number }}-prueba
+
+      - name: Renombrar
+        run: |
+          mkdir -p salida
+          cp android/app/build/outputs/apk/debug/app-debug.apk "salida/centra-prueba-${{ github.run_number }}.apk"
+          echo "### APK de prueba lista" >> "$GITHUB_STEP_SUMMARY"
+          echo "Apunta a \`$CENTRA_URL_APP\`. Bajala desde **Artifacts** (abajo de todo)." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: centra-android-prueba
+          path: salida/*.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      # Además del artifact (que pide entrar a GitHub y viene en .zip), en main y
+      # a mano se deja en una «release» fija, para bajarla desde el celular con
+      # un enlace directo: .../releases/download/android-prueba/centra-prueba.apk
+      - name: Publicar en la release «android-prueba»
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp salida/*.apk salida/centra-prueba.apk
+          gh release delete android-prueba --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create android-prueba salida/centra-prueba.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "App de Android (prueba)" \
+            --notes "APK de prueba (build ${{ github.run_number }}), apunta a $CENTRA_URL_APP. Solo para instalar a mano; no es la de Google Play."

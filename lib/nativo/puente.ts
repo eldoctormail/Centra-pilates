@@ -25,7 +25,7 @@ import { descargarBlob } from '../descargar-blob.ts';
 import { esUrlAbrible, esVueltaDeOAuth, rutaDeAviso, rutaInternaDeEnlace } from './enlaces.ts';
 import { bytesABase64, nombreDeFicheroSeguro } from './ficheros.ts';
 import { prepararNonceApple } from './nonce.ts';
-import { esNativoSegun } from './plataforma.ts';
+import { esNativoSegun, plataformaSegun } from './plataforma.ts';
 import { esCancelacion, formaDeCompartir } from './compartir.ts';
 import type { TintaBarra } from './barra-de-estado.ts';
 import type { AvisoPulsado, RegistroTokenNativo, ResultadoLoginApple } from './tipos.ts';
@@ -34,6 +34,8 @@ export type { AvisoPulsado, RegistroTokenNativo, ResultadoLoginApple } from './t
 export { esVueltaDeOAuth } from './enlaces.ts';
 
 const ESPERA_PUSH_MS = 20_000;
+/** El error de `registrarPushNativo` en Android mientras no haya FCM. */
+export const PUSH_SIN_FCM = 'sin-avisos-en-android';
 const ESPERA_OAUTH_MS = 10 * 60_000;
 const ESPERA_WIDGET_MS = 2_500;
 
@@ -232,6 +234,13 @@ export async function estiloBarraDeEstado(tinta: TintaBarra): Promise<void> {
  */
 export async function registrarPushNativo(): Promise<{ token: string } | { error: string }> {
   if (!esAppNativa()) return { error: 'solo-en-la-app' };
+  // En Android los avisos irían por Firebase (FCM), que todavía no está montado
+  // (ni `google-services.json` en la app ni el envío en el servidor, que solo
+  // sabe hablar con APNs). Sin Firebase, `register()` tumba la app entera: se
+  // corta aquí y la pantalla lo trata como «este aparato no admite avisos».
+  if (plataformaSegun((window as unknown as { Capacitor?: unknown }).Capacitor) === 'android') {
+    return { error: PUSH_SIN_FCM };
+  }
   const { PushNotifications } = await import('@capacitor/push-notifications');
 
   let permiso = await PushNotifications.checkPermissions();
