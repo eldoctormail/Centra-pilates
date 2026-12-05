@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { proximoFinAlineadoDia1, proximoFinDesdeVencimiento, proximoFinNatural } from '../bono-logic.ts';
 import { seguirCreditosAlRecibo } from './creditos-recibo-server.ts';
 import { terminaEnFinDeMes, PREFIJO_RECIBO_ALINEACION } from './prorrateo.ts';
+import { cuotasDelEstudioConDebito } from '../mercadopago/debito-cuota-lectura.ts';
 import { finDeEntregaAlineacion } from './alineacion-dia1.ts';
 import { hoyEnEstudio } from '../utils.ts';
 import * as Sentry from '@sentry/nextjs';
@@ -314,6 +315,14 @@ async function entregarRenovacion(
             });
           }
           alinear = estPro?.cobro_proporcional_alta_activo === true;
+        }
+        // Débito automático de Mercado Pago (Argentina): Mercado Pago cobra siempre el mismo día del mes y no deja
+        // moverlo. Una cuota con débito que se realineara al día 1 quedaría vencida días antes de cada cobro (y, pasados
+        // los reintentos, se le pediría pagarla a mano y luego llegaría el cobro del débito): sigue en su aniversario.
+        // Una que ya vence a fin de mes sí sigue alineada: su débito cobra el día 1.
+        if (alinear && !esAlineacion && !terminaEnFinDeMes(sus.fecha_fin as string)
+          && (await cuotasDelEstudioConDebito(admin, studioId, [sus.id as string])).has(sus.id as string)) {
+          alinear = false;
         }
         fechaFin = alinear
           ? proximoFinAlineadoDia1(sus.fecha_fin as string, { periodicidadMeses: plan.periodicidad_meses })
