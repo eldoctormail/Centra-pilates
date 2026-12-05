@@ -1194,8 +1194,11 @@ export interface RowStudios {
   debito_cuota_mp: boolean | null;
   // migr 20261205200000.
   transferencia_alias: string | null;
+  // migr 20261205200000.
   transferencia_cbu: string | null;
+  // migr 20261205200000.
   transferencia_titular: string | null;
+  // migr 20261205200000.
   transferencia_banco: string | null;
 }
 
@@ -4802,6 +4805,20 @@ export interface RowAvisosMargenGratis {
   avisado_en: string;
 }
 
+export interface RowDebitosCuota {
+  preapproval_id: string;
+  studio_id: string;
+  socio_id: string;
+  suscripcion_id: string;
+  estado: string;
+  importe: number;
+  moneda: string;
+  frecuencia_meses: number;
+  url_autorizar: string | null;
+  creado_en: string;
+  actualizado_en: string;
+}
+
 export interface RowTransferenciasAvisadas {
   id: string;
   studio_id: string;
@@ -4816,20 +4833,6 @@ export interface RowTransferenciasAvisadas {
   resuelto_en: string | null;
   resuelto_por: string | null;
   resuelto_por_nombre: string | null;
-}
-
-export interface RowDebitosCuota {
-  preapproval_id: string;
-  studio_id: string;
-  socio_id: string;
-  suscripcion_id: string;
-  estado: string;
-  importe: number;
-  moneda: string;
-  frecuencia_meses: number;
-  url_autorizar: string | null;
-  creado_en: string;
-  actualizado_en: string;
 }
 
 
@@ -13325,6 +13328,34 @@ export type AvisosMargenGratisUpdate = {
   avisado_en?: string | null;
 }
 
+export type DebitosCuotaInsert = {
+  preapproval_id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  suscripcion_id?: string | null;
+  estado?: string | null;
+  importe?: number | null;
+  moneda?: string | null;
+  frecuencia_meses?: number | null;
+  url_autorizar?: string | null | null;
+  creado_en?: string | null;
+  actualizado_en?: string | null;
+}
+
+export type DebitosCuotaUpdate = {
+  preapproval_id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  suscripcion_id?: string | null;
+  estado?: string | null;
+  importe?: number | null;
+  moneda?: string | null;
+  frecuencia_meses?: number | null;
+  url_autorizar?: string | null | null;
+  creado_en?: string | null;
+  actualizado_en?: string | null;
+}
+
 export type TransferenciasAvisadasInsert = {
   id?: string | null;
   studio_id?: string | null;
@@ -13355,34 +13386,6 @@ export type TransferenciasAvisadasUpdate = {
   resuelto_en?: string | null | null;
   resuelto_por?: string | null | null;
   resuelto_por_nombre?: string | null | null;
-}
-
-export type DebitosCuotaInsert = {
-  preapproval_id?: string | null;
-  studio_id?: string | null;
-  socio_id?: string | null;
-  suscripcion_id?: string | null;
-  estado?: string | null;
-  importe?: number | null;
-  moneda?: string | null;
-  frecuencia_meses?: number | null;
-  url_autorizar?: string | null | null;
-  creado_en?: string | null;
-  actualizado_en?: string | null;
-}
-
-export type DebitosCuotaUpdate = {
-  preapproval_id?: string | null;
-  studio_id?: string | null;
-  socio_id?: string | null;
-  suscripcion_id?: string | null;
-  estado?: string | null;
-  importe?: number | null;
-  moneda?: string | null;
-  frecuencia_meses?: number | null;
-  url_autorizar?: string | null | null;
-  creado_en?: string | null;
-  actualizado_en?: string | null;
 }
 
 export type Database = {
@@ -14863,15 +14866,15 @@ export type Database = {
         Insert: AvisosMargenGratisInsert;
         Update: AvisosMargenGratisUpdate;
       };
-      transferencias_avisadas: {
-        Row: RowTransferenciasAvisadas;
-        Insert: TransferenciasAvisadasInsert;
-        Update: TransferenciasAvisadasUpdate;
-      };
       debitos_cuota: {
         Row: RowDebitosCuota;
         Insert: DebitosCuotaInsert;
         Update: DebitosCuotaUpdate;
+      };
+      transferencias_avisadas: {
+        Row: RowTransferenciasAvisadas;
+        Insert: TransferenciasAvisadasInsert;
+        Update: TransferenciasAvisadasUpdate;
       };
     };
   };
