@@ -122,7 +122,7 @@ export function BloqueDobleFactor() {
         </div>
       ) : estado.soloInterno ? (
         <p className="text-[12px] text-muted-foreground">
-          Desactivada en el panel. Tu app de códigos de Tentare Internal solo se pide al entrar en la zona interna.
+          Desactivada en el panel. Tu app de códigos de Centra Interno solo se pide al entrar en la zona interna.
         </p>
       ) : (
         <Link

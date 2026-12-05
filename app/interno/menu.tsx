@@ -18,6 +18,7 @@ import {
 import { fetchEstudios, type EstudioFila, type SesionInterna } from '@/lib/interno/client';
 import type { Hoy } from '@/lib/interno/hoy';
 import { tieneAlguno, tienePermiso, type Permiso } from '@/lib/interno/permisos';
+import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
 
 type Seccion = { href: string; etiqueta: string; icono: typeof Home; permisos: Permiso[] };
 
@@ -40,7 +41,8 @@ export const GRUPOS: Array<{ titulo: string; secciones: Seccion[] }> = [
       { href: '/interno/bajas', etiqueta: 'Bajas (en seco)', icono: Hourglass, permisos: ['studios.read'] },
       // Veri*Factu: la declaración responsable y los poderes IZ860 los gestiona el
       // productor/apoderado en persona, así que solo `admin.full`.
-      { href: '/interno/verifactu', etiqueta: 'Veri*Factu', icono: FileCheck2, permisos: ['admin.full'] },
+      // Solo España (AEAT): con el formato de Argentina no se lista.
+      ...(FUNCIONES_DE_ESPANA ? [{ href: '/interno/verifactu', etiqueta: 'Veri*Factu', icono: FileCheck2, permisos: ['admin.full'] as Permiso[] }] : []),
     ],
   },
   {
