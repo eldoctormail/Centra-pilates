@@ -209,6 +209,8 @@ La alumna paga una cuota o un pack pendiente por transferencia, avisa desde su a
 3. En **Recibos** de su app, la alumna ve «Pagar por transferencia» con tus datos, transfiere, toca «Ya transferí» y puede subir el comprobante.
 4. En **Cobros › Deudas** aparece «Transferencias por confirmar» (y suma en «por decidir» de Inicio). «Me llegó» lo da por cobrado (método transferencia, con factura y aviso a la alumna como cualquier cobro); «No me llegó» le avisa a ella con el motivo.
 
+También puede **comprar un pack o una cuota** por transferencia desde la tienda de su app («Pagar por transferencia» en la hoja de compra): Centra calcula el importe con las mismas reglas que Mercado Pago (código, prorrateo, matrícula) y, cuando recepción toca «Me llegó», le entrega el plan con su recibo cobrado. «Pagar y reservar» una clase sigue siendo solo con Mercado Pago. Hace falta la migración `20261205220000_transferencia_compra_pack.sql`.
+
 Mientras una transferencia está en revisión, la app no le ofrece pagar ese recibo por Mercado Pago. Si la cuota tiene débito automático activo, no se deja confirmar a mano (se cobraría dos veces).
 
 ### Apto físico

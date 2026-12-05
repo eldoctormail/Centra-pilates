@@ -4833,6 +4833,12 @@ export interface RowTransferenciasAvisadas {
   resuelto_en: string | null;
   resuelto_por: string | null;
   resuelto_por_nombre: string | null;
+  // migr 20261205220000.
+  plan_id: string | null;
+  // migr 20261205220000.
+  compra: any | null;
+  // migr 20261205220000.
+  recibo_entregado_id: string | null;
 }
 
 
@@ -13370,6 +13376,9 @@ export type TransferenciasAvisadasInsert = {
   resuelto_en?: string | null | null;
   resuelto_por?: string | null | null;
   resuelto_por_nombre?: string | null | null;
+  plan_id?: string | null | null;
+  compra?: any | null | null;
+  recibo_entregado_id?: string | null | null;
 }
 
 export type TransferenciasAvisadasUpdate = {
@@ -13386,6 +13395,9 @@ export type TransferenciasAvisadasUpdate = {
   resuelto_en?: string | null | null;
   resuelto_por?: string | null | null;
   resuelto_por_nombre?: string | null | null;
+  plan_id?: string | null | null;
+  compra?: any | null | null;
+  recibo_entregado_id?: string | null | null;
 }
 
 export type Database = {

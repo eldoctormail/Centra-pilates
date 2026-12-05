@@ -54,3 +54,21 @@ test('el texto del rechazo lleva el motivo si lo hay', () => {
   assert.match(textoRechazo('No figura en el banco'), /«No figura en el banco»/);
   assert.doesNotMatch(textoRechazo(''), /«/);
 });
+
+test('compra por transferencia: total, lectura de la columna y concepto', async () => {
+  const { compraDeFila, conceptoDeCompra, idAvisoCompra, mensajeImporteCambio, totalDeCompra } = await import('./reglas.ts');
+  assert.equal(totalDeCompra({ importePlan: 1000.1, matricula: 200.2 }), 1200.3);
+  const c = compraDeFila({ planNombre: 'Pack 8 clases', importePlan: 24000, matricula: 0, cupoMatriculaReservado: false, email: 'a@example.com' });
+  assert.ok(c);
+  assert.equal(c.codigoDescuentoId, null);
+  assert.equal(conceptoDeCompra(c), 'Compra: Pack 8 clases');
+  assert.equal(conceptoDeCompra({ planNombre: 'Cuota', matricula: 5000 }), 'Compra: Cuota + matrícula');
+  assert.equal(compraDeFila(null), null);
+  assert.equal(compraDeFila({ planNombre: 'X', importePlan: 0 }), null);
+  assert.equal(compraDeFila({ importePlan: 10 }), null);
+  // Los ids de la entrega salen de los 24 primeros caracteres: el aviso cabe entero.
+  const id = idAvisoCompra(1_764_000_000_000, 'abc123');
+  assert.ok(id.length <= 24 && id.startsWith('tc-'));
+  assert.notEqual(idAvisoCompra(1_764_000_000_000, 'abc123'), idAvisoCompra(1_764_000_000_001, 'abc123'));
+  assert.match(mensajeImporteCambio(1500, (n) => `$ ${n}`), /\$ 1500/);
+});

@@ -60,6 +60,7 @@ function Comprar() {
       productos: catalogoTienda(d?.planesTarifa ?? [], d?.citasServicios ?? [], d?.productosFisicos ?? []),
       planes: d?.planesTarifa ?? [],
       stripeAccountId: d?.studio?.stripeAccountId ?? null,
+      transferencia: d?.studio?.transferencia ?? null,
       // La CASILLA (checkout-embebido.tsx) es opt-in a propósito: solo exige
       // marcar algo cuando el estudio ha reescrito de verdad alguna condición
       // — casi ninguno lo ha hecho, y forzar una casilla contra el texto por
@@ -240,6 +241,8 @@ function Comprar() {
         socioId={socia?.socioId ?? null}
         socioEmail={socia?.email ?? null}
         stripeAccountId={data?.stripeAccountId ?? null}
+        transferencia={data?.transferencia ?? null}
+        onTransferenciaAvisada={() => invalidarCatalogo(estudio.slug, { conservarVistas: true })}
         textosLegales={data?.textosLegales ?? null}
         onCerrar={() => setComprando(null)}
         onComprado={() => {

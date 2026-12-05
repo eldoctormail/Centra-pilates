@@ -442,21 +442,24 @@ export async function emitirPagoFallido(
 
 // Pago por transferencia: la alumna avisó «ya transferí» → al mostrador, una vez por aviso.
 export async function emitirTransferenciaAvisada(
-  admin: SupabaseClient, p: { studioId: string; avisoId: string; reciboId: string; socioId: string; importe: number },
+  admin: SupabaseClient,
+  p: { studioId: string; avisoId: string; reciboId: string | null; socioId: string; importe: number; concepto?: string },
 ): Promise<void> {
   try {
     const [{ data: recibo }, { data: socio }] = await Promise.all([
-      admin.from('recibos').select('concepto').eq('id', p.reciboId).eq('studio_id', p.studioId).maybeSingle(),
+      p.reciboId
+        ? admin.from('recibos').select('concepto').eq('id', p.reciboId).eq('studio_id', p.studioId).maybeSingle()
+        : Promise.resolve({ data: null }),
       admin.from('socios').select('nombre, apellidos').eq('id', p.socioId).eq('studio_id', p.studioId).maybeSingle(),
     ]);
     await publish({
       type: EVENTOS.TRANSFERENCIA_AVISADA, studioId: p.studioId,
       data: {
-        concepto: (recibo?.concepto as string | null) ?? 'un recibo', importe: p.importe,
+        concepto: p.concepto ?? (recibo?.concepto as string | null) ?? 'un recibo', importe: p.importe,
         socia: `${socio?.nombre ?? ''} ${socio?.apellidos ?? ''}`.trim() || 'Un cliente',
         socioId: p.socioId, reciboId: p.reciboId,
       },
-      resource: { type: 'recibo', id: p.reciboId },
+      resource: p.reciboId ? { type: 'recibo', id: p.reciboId } : { type: 'socio', id: p.socioId },
       dedupKey: `transferencia-avisada:${p.avisoId}`,
     });
   } catch (e) {
@@ -466,14 +469,14 @@ export async function emitirTransferenciaAvisada(
 
 // El mostrador no encontró la transferencia → a la alumna, con el motivo. El recibo vuelve a poder pagarse.
 export async function emitirTransferenciaRechazada(
-  admin: SupabaseClient, p: { studioId: string; avisoId: string; reciboId: string; socioId: string; respuesta: string },
+  admin: SupabaseClient, p: { studioId: string; avisoId: string; reciboId: string | null; socioId: string; respuesta: string },
 ): Promise<void> {
   try {
     const { data: studio } = await admin.from('studios').select('slug').eq('id', p.studioId).maybeSingle();
     await publish({
       type: EVENTOS.TRANSFERENCIA_RECHAZADA, studioId: p.studioId,
       data: { socioId: p.socioId, respuesta: p.respuesta, slug: (studio?.slug as string | null) ?? '', reciboId: p.reciboId },
-      resource: { type: 'recibo', id: p.reciboId },
+      resource: p.reciboId ? { type: 'recibo', id: p.reciboId } : { type: 'socio', id: p.socioId },
       dedupKey: `transferencia-rechazada:${p.avisoId}`,
     });
   } catch (e) {

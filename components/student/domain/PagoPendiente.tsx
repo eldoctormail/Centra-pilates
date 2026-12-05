@@ -77,7 +77,7 @@ export function usePagarRecibo({ stripeAccountId, onCambio }: {
  * Lo primero de Mi plan cuando hay algo que pagar (maqueta: «Pago pendiente · Cuota de octubre · 89 € · [Pagar 89 €]»).
  * Con un recibo, se paga aquí mismo; con varios, a Recibos, donde se ve cada uno.
  */
-export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPagar, hrefRecibos, renovacionSinPagoOnline }: {
+export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPagar, hrefRecibos, renovacionSinPagoOnline, conTransferencia }: {
   porPagar: PorPagar[];
   hoy: string;
   preparando: string | null;
@@ -87,7 +87,14 @@ export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPa
   hrefRecibos: string;
   /** Su renovación no se cobra sola y el estudio no cobra online: se dice dónde pagarla. */
   renovacionSinPagoOnline?: { concepto: string; importe: number } | null;
+  /** El estudio cargó su alias/CBU: se ofrece pagar por transferencia (la hoja vive en Recibos). */
+  conTransferencia?: boolean;
 }) {
+  const transferir = conTransferencia ? (
+    <Link href={hrefRecibos} className="btn btn--secondary btn--full tap" data-testid="pendiente-por-transferencia" style={{ marginTop: 'var(--s-1)' }}>
+      Pagar por transferencia
+    </Link>
+  ) : null;
   const uno = porPagar.length === 1 ? porPagar[0] : null;
   if (porPagar.length === 0 && !renovacionSinPagoOnline) return null;
   const total = porPagar.reduce((s, p) => s + p.importe, 0);
@@ -117,9 +124,12 @@ export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPa
           {confirmando.has(uno.reciboId) ? (
             <p role="status" className="note note--info" style={{ marginTop: 'var(--s-1)' }}>Confirmando tu pago… No vuelvas a pagar.</p>
           ) : (
-            <Button full loading={preparando === uno.reciboId} disabled={!!preparando} onClick={() => onPagar(uno)} style={{ marginTop: 'var(--s-1)' }}>
-              {preparando === uno.reciboId ? 'Preparando el pago…' : `Pagar ${euros(uno.importe)}`}
-            </Button>
+            <>
+              <Button full loading={preparando === uno.reciboId} disabled={!!preparando} onClick={() => onPagar(uno)} style={{ marginTop: 'var(--s-1)' }}>
+                {preparando === uno.reciboId ? 'Preparando el pago…' : `Pagar ${euros(uno.importe)}`}
+              </Button>
+              {transferir}
+            </>
           )}
         </>
       ) : porPagar.length > 1 ? (
@@ -131,7 +141,12 @@ export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPa
       ) : renovacionSinPagoOnline && (
         <>
           <p className="t-card-title t-num" style={{ margin: 0 }}>{renovacionSinPagoOnline.concepto} · {euros(renovacionSinPagoOnline.importe)}</p>
-          <p className="t-meta" style={{ margin: 0 }}>{CON_MERCADOPAGO ? 'Tu cuota se ha renovado y está pendiente de pago. Pagala en el estudio.' : 'No se ha podido cobrar sola porque no tenés una tarjeta guardada. Pagala en el estudio.'}</p>
+          <p className="t-meta" style={{ margin: 0 }}>
+            {conTransferencia
+              ? 'Tu cuota se renovó y está pendiente de pago. Pagala por transferencia o en el estudio.'
+              : CON_MERCADOPAGO ? 'Tu cuota se ha renovado y está pendiente de pago. Pagala en el estudio.' : 'No se ha podido cobrar sola porque no tenés una tarjeta guardada. Pagala en el estudio.'}
+          </p>
+          {transferir}
         </>
       )}
     </section>
