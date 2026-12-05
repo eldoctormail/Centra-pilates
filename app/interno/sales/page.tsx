@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { Loader2, Plus, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button.tsx';
 import { Input } from '@/components/ui/input.tsx';
 import { useSesionInterna } from '../layout.tsx';
@@ -12,12 +12,79 @@ type SalesLead = RowSalesLeads;
 
 const ESTADOS_PIPELINE = ['NUEVO', 'INVESTIGANDO', 'LISTO', 'CONTACTADO'] as const;
 
+const FORM_VACIO = { email: '', estudio_nombre: '', nombre_contacto: '', telefono: '', ciudad: '' };
+
+// El botón «Nuevo lead» existía sin `onClick` (no hacía nada) aunque el POST de
+// /api/interno/sales/leads ya estaba hecho. Este es el formulario que faltaba.
+function FormNuevoLead({ onCreado, onCerrar }: { onCreado: () => void; onCerrar: () => void }) {
+  const [f, setF] = useState(FORM_VACIO);
+  const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const set = (k: keyof typeof FORM_VACIO) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setF(v => ({ ...v, [k]: e.target.value }));
+
+  const enviar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!f.email.trim()) { setError('El email es obligatorio.'); return; }
+    setGuardando(true);
+    setError(null);
+    try {
+      const resp = await fetch('/api/interno/sales/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
+        body: JSON.stringify({ ...f, origen: 'MANUAL' }),
+      });
+      if (!resp.ok) {
+        const cuerpo = await resp.json().catch(() => null) as { error?: string } | null;
+        const msg = cuerpo?.error ?? '';
+        setError(/duplicate|uq_sales_leads_email/i.test(msg)
+          ? 'Ya hay un lead con ese email.'
+          : msg || 'No se pudo crear el lead.');
+        return;
+      }
+      onCreado();
+      onCerrar();
+    } catch {
+      setError('No se pudo crear el lead.');
+    } finally {
+      setGuardando(false);
+    }
+  };
+
+  return (
+    <form onSubmit={enviar} className="rounded-lg border bg-card p-4 space-y-3" data-testid="form-nuevo-lead">
+      <div className="flex items-center justify-between">
+        <p className="font-semibold text-sm">Nuevo lead</p>
+        <button type="button" onClick={onCerrar} aria-label="Cerrar">
+          <X className="w-4 h-4 text-muted-foreground" />
+        </button>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-3">
+        <Input type="email" placeholder="Email (obligatorio)" value={f.email} onChange={set('email')} autoFocus />
+        <Input placeholder="Nombre del estudio" value={f.estudio_nombre} onChange={set('estudio_nombre')} />
+        <Input placeholder="Persona de contacto" value={f.nombre_contacto} onChange={set('nombre_contacto')} />
+        <Input placeholder="Teléfono" value={f.telefono} onChange={set('telefono')} />
+        <Input placeholder="Ciudad" value={f.ciudad} onChange={set('ciudad')} />
+      </div>
+      {error && <p className="text-sm text-destructive">{error}</p>}
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="outline" onClick={onCerrar}>Cancelar</Button>
+        <Button type="submit" disabled={guardando}>
+          {guardando && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+          Crear lead
+        </Button>
+      </div>
+    </form>
+  );
+}
+
 export default function PageSalesOS() {
   const _sesion = useSesionInterna();
   const [leads, setLeads] = useState<SalesLead[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [creando, setCreando] = useState(false);
 
   // ⚠️ Auditoría 2026-09-21: estos dos `fetch` NO mandaban la cabecera
   // `Authorization`, y las dos rutas la exigen (`comprobarAdminInterno` lee
@@ -114,11 +181,13 @@ export default function PageSalesOS() {
           <h1 className="text-3xl font-bold">Sales OS</h1>
           <p className="text-sm text-muted-foreground mt-1">CRM de captación de estudios</p>
         </div>
-        <Button>
+        <Button onClick={() => setCreando(true)} disabled={creando}>
           <Plus className="w-4 h-4 mr-2" />
-          Nuevo Lead
+          Nuevo lead
         </Button>
       </div>
+
+      {creando && <FormNuevoLead onCreado={() => void cargarLeads()} onCerrar={() => setCreando(false)} />}
 
       {error && (
         <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
@@ -162,7 +231,7 @@ export default function PageSalesOS() {
                   key={lead.id}
                   draggable
                   onDragStart={e => handleDragStart(e, lead)}
-                  className="bg-white border rounded-md p-3 cursor-move hover:shadow-md transition-shadow"
+                  className="bg-card border rounded-md p-3 cursor-move hover:shadow-md transition-shadow"
                 >
                   <p className="text-sm font-medium truncate">
                     {lead.estudio_nombre || lead.nombre_contacto || lead.email}

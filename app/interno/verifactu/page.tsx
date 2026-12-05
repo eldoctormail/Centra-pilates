@@ -14,6 +14,8 @@ import {
   fetchVerifactuEstudios, accionVerifactuEstudios, type VerifactuEstudiosInterno, type RepresentacionVerifactuInterna,
   type EstudioVerifactuInterno,
 } from '@/lib/interno/client';
+import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
+import { SoloEspana } from '@/components/configuracion/solo-espana';
 
 /** Una autorización en revisión: el apoderado la comprueba en la sede y la verifica o la rechaza. */
 function Revision({ r, onAccion }: { r: RepresentacionVerifactuInterna; onAccion: (c: Record<string, unknown>) => Promise<void> }) {
@@ -101,7 +103,15 @@ function hoyDdMmAaaa(): string {
   return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
 }
 
+// Veri*Factu es de la AEAT (España): con el formato de Argentina se oculta del
+// menú (menu.tsx) y la ruta enseña el aviso. La lógica sigue entera.
 export default function VerifactuInternoPage() {
+  return FUNCIONES_DE_ESPANA
+    ? <VerifactuInterno />
+    : <SoloEspana que="Veri*Factu" volver={{ href: '/interno', etiqueta: 'Volver al panel interno' }} />;
+}
+
+function VerifactuInterno() {
   const [dr, setDr] = useState<DeclaracionVerifactuInterna | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [fecha, setFecha] = useState(hoyDdMmAaaa());

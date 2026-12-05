@@ -100,7 +100,7 @@ export default function PantallaMfaInterno() {
         }
       }
       const { data, error: e } = await supabase.auth.mfa.enroll({
-        factorType: 'totp', friendlyName: NOMBRE_FACTOR_INTERNO, issuer: 'Tentare Internal',
+        factorType: 'totp', friendlyName: NOMBRE_FACTOR_INTERNO, issuer: 'Centra Interno',
       });
       if (e || !data) { setError(mensajeDeError(e)); return; }
       setEnrolando({ factorId: data.id, qr: data.totp.qr_code, secreto: data.totp.secret });
@@ -183,7 +183,7 @@ export default function PantallaMfaInterno() {
     cuerpo = (
       <>
         <p className="text-[13.5px] text-muted-foreground">
-          Abrí tu app de autenticación y escribí el código de <strong className="text-foreground">Tentare Internal</strong>.
+          Abrí tu app de autenticación y escribí el código de <strong className="text-foreground">Centra Interno</strong>.
         </p>
         {campoCodigo}
       </>

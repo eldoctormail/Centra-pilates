@@ -78,6 +78,12 @@ const FRASES = [
   // Los correos de acceso pedían el logo a la web del original: ahora, a la
   // propia instalación (SITE_URL de Supabase = la dirección de la app).
   ['https://www.tentare.app/logo-horizontal.png', '{{ .SiteURL }}/logo-horizontal.png', 'supabase/templates/'],
+  // El segundo factor de /interno: el `friendlyName` sigue siendo 'Tentare Internal'
+  // (es un dato que compara la BD, ver INTOCABLES), pero lo que se LEE —el nombre
+  // que muestra Google Authenticator (`issuer`) y los textos— dice la marca.
+  ["issuer: 'Tentare Internal'", `issuer: '${MARCA} Interno'`, 'app/interno/mfa/'],
+  ['<strong className="text-foreground">Tentare Internal</strong>', `<strong className="text-foreground">${MARCA} Interno</strong>`, 'app/interno/mfa/'],
+  ['Tu app de códigos de Tentare Internal', `Tu app de códigos de ${MARCA} Interno`, 'components/auth/'],
 ];
 
 function* archivos(dir) {

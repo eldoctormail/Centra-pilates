@@ -9,10 +9,11 @@ test('normalizarEmail', () => {
 
 test('normalizarTelefono', () => {
   // E.164 formato
-  assert.strictEqual(normalizarTelefono('34 123 456 789'), '+34123456789');
-  assert.strictEqual(normalizarTelefono('0034 123 456 789'), '+34123456789');
-  assert.strictEqual(normalizarTelefono('0123 456 789'), '+34123456789');
-  assert.strictEqual(normalizarTelefono('+34 123 456 789'), '+34123456789');
+  assert.strictEqual(normalizarTelefono('54 11 1234 5678'), '+541112345678');
+  assert.strictEqual(normalizarTelefono('0054 11 1234 5678'), '+541112345678');
+  assert.strictEqual(normalizarTelefono('011 1234 5678'), '+541112345678');
+  assert.strictEqual(normalizarTelefono('+54 11 1234 5678'), '+541112345678');
+  assert.strictEqual(normalizarTelefono('11 1234 5678'), '+541112345678');
   assert.strictEqual(normalizarTelefono(null), null);
   assert.strictEqual(normalizarTelefono(''), null);
   assert.strictEqual(normalizarTelefono(undefined), null);

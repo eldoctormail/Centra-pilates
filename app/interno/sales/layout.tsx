@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { LayoutGrid, Settings } from 'lucide-react';
+import { LayoutGrid } from 'lucide-react';
 import { useSesionInterna } from '../layout.tsx';
 
+// «Configuración» apuntaba a /interno/sales/config, una página que nunca se
+// construyó (404). Se quita el enlace hasta que haya algo que configurar.
 const SECCIONES = [
   { href: '/interno/sales', label: 'CRM', icon: LayoutGrid },
-  { href: '/interno/sales/config', label: 'Configuración', icon: Settings },
 ];
 
 export default function LayoutSales({ children }: { children: React.ReactNode }) {
