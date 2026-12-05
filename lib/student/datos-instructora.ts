@@ -401,7 +401,7 @@ export async function getSaludAlumna(slug: string, socioId: string): Promise<Sal
  */
 export async function guardarNotaSesion(
   slug: string, socioId: string,
-  nota: { textoLibre: string; progreso?: string; alertas?: string; planProximaSesion?: string; sesionId?: string | null },
+  nota: { textoLibre: string; progreso?: string; alertas?: string; planProximaSesion?: string; ejerciciosCasa?: string; sesionId?: string | null },
 ): Promise<{ ok: true; nota: SaludNota } | { ok: false; error: string }> {
   try {
     const res = await postInstructora('alumnas', { slug, accion: 'nota', socioId, nota });

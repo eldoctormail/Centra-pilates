@@ -2095,7 +2095,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                         )}
                         {aiResult.ejerciciosCasa && (
                           <div>
-                            <p className="text-[10px] font-bold text-success uppercase tracking-wide mb-0.5">Ejercicios casa</p>
+                            <p className="text-[10px] font-bold text-success uppercase tracking-wide mb-0.5">Ejercicios para casa · los ve la alumna en su app</p>
                             <p className="text-sm text-foreground">{aiResult.ejerciciosCasa}</p>
                           </div>
                         )}

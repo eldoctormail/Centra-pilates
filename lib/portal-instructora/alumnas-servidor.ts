@@ -309,7 +309,7 @@ export async function guardarNotaDeSesion(
     progreso: p.nota.progreso,
     alertas: p.nota.alertas,
     plan_proxima_sesion: p.nota.planProximaSesion,
-    ejercicios_casa: null,
+    ejercicios_casa: p.nota.ejerciciosCasa,
     creada_en: ahora.toISOString(),
   };
   const { error: eInsert } = await admin.from('notas_progreso').insert(fila);
@@ -318,6 +318,7 @@ export async function guardarNotaDeSesion(
   const [nota] = notasPropias([{
     id: fila.id, instructorId: p.instructorId, creadaEn: fila.creada_en, textoLibre: fila.texto_libre,
     progreso: fila.progreso, alertas: fila.alertas, planProximaSesion: fila.plan_proxima_sesion,
+    ejerciciosCasa: fila.ejercicios_casa,
   }], p.instructorId);
   if (!nota) throw new Error('La nota guardada no se ha podido leer');
   return nota;
@@ -363,7 +364,7 @@ export async function saludDeAlumna(
     admin.from('condiciones_salud').select('etiqueta, zona, restricciones, severidad, estado')
       .eq('studio_id', p.studioId).eq('socio_id', p.socioId).eq('estado', 'ACTIVA'),
     admin.from('notas_progreso')
-      .select('id, instructor_id, texto_libre, progreso, alertas, plan_proxima_sesion, creada_en')
+      .select('id, instructor_id, texto_libre, progreso, alertas, plan_proxima_sesion, ejercicios_casa, creada_en')
       .eq('studio_id', p.studioId).eq('socio_id', p.socioId).eq('instructor_id', p.instructorId)
       .order('creada_en', { ascending: false }).limit(MAX_NOTAS),
   ]);
@@ -395,6 +396,7 @@ export async function saludDeAlumna(
       progreso: (n.progreso as string | null) ?? null,
       alertas: (n.alertas as string | null) ?? null,
       planProximaSesion: (n.plan_proxima_sesion as string | null) ?? null,
+      ejerciciosCasa: (n.ejercicios_casa as string | null) ?? null,
     })), p.instructorId),
   };
 }

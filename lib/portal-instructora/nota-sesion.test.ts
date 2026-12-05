@@ -5,19 +5,20 @@ import { MAX_CAMPO_NOTA, MAX_TEXTO_NOTA, leerNotaDeSesion } from './nota-sesion.
 test('una nota con solo «qué tal ha ido» vale; el resto queda en null', () => {
   assert.deepEqual(leerNotaDeSesion({ textoLibre: '  Mejor movilidad de cadera  ' }), {
     ok: true,
-    nota: { textoLibre: 'Mejor movilidad de cadera', progreso: null, alertas: null, planProximaSesion: null, sesionId: null },
+    nota: { textoLibre: 'Mejor movilidad de cadera', progreso: null, alertas: null, planProximaSesion: null, ejerciciosCasa: null, sesionId: null },
   });
 });
 
 test('recoge los apartados opcionales y la clase', () => {
   const r = leerNotaDeSesion({
-    textoLibre: 'Bien', progreso: 'Aguanta la plancha', alertas: '', planProximaSesion: 'Trabajar puente', sesionId: 'ses-1',
+    textoLibre: 'Bien', progreso: 'Aguanta la plancha', alertas: '', planProximaSesion: 'Trabajar puente', ejerciciosCasa: 'Respiración costal', sesionId: 'ses-1',
   });
   assert.equal(r.ok, true);
   if (r.ok) {
     assert.equal(r.nota.progreso, 'Aguanta la plancha');
     assert.equal(r.nota.alertas, null, 'vacío = sin valor');
     assert.equal(r.nota.planProximaSesion, 'Trabajar puente');
+    assert.equal(r.nota.ejerciciosCasa, 'Respiración costal');
     assert.equal(r.nota.sesionId, 'ses-1');
   }
 });
@@ -31,6 +32,7 @@ test('respeta los límites de longitud', () => {
   assert.equal(leerNotaDeSesion({ textoLibre: 'a'.repeat(MAX_TEXTO_NOTA) }).ok, true);
   assert.equal(leerNotaDeSesion({ textoLibre: 'a'.repeat(MAX_TEXTO_NOTA + 1) }).ok, false);
   assert.equal(leerNotaDeSesion({ textoLibre: 'ok', alertas: 'a'.repeat(MAX_CAMPO_NOTA + 1) }).ok, false);
+  assert.equal(leerNotaDeSesion({ textoLibre: 'ok', ejerciciosCasa: 'a'.repeat(MAX_CAMPO_NOTA + 1) }).ok, false);
 });
 
 test('tipos raros o campos del servidor no cuelan', () => {
@@ -39,7 +41,7 @@ test('tipos raros o campos del servidor no cuelan', () => {
   // `instructorId`, `socioId`, `creadaEn`… se ignoran: no forman parte de la nota.
   const r = leerNotaDeSesion({ textoLibre: 'ok', instructorId: 'otra', socioId: 'otra', creadaEn: '2020-01-01' });
   assert.equal(r.ok, true);
-  if (r.ok) assert.deepEqual(Object.keys(r.nota).sort(), ['alertas', 'planProximaSesion', 'progreso', 'sesionId', 'textoLibre']);
+  if (r.ok) assert.deepEqual(Object.keys(r.nota).sort(), ['alertas', 'ejerciciosCasa', 'planProximaSesion', 'progreso', 'sesionId', 'textoLibre']);
 });
 
 test('quita caracteres de control pero conserva los saltos de línea', () => {

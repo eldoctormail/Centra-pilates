@@ -180,6 +180,8 @@ export default function PerfilPage() {
             // app. El encargo lo pide explícitamente («Perfil → Valoración
             // inicial»), y coincide con el criterio del resto de esta lista.
             { label: 'Valoración inicial', href: href('/valoracion'), icono: 'editar' },
+            // Lo que le dejó su instructora en la nota de la sesión (solo ese campo).
+            { label: 'Ejercicios para casa', href: href('/ejercicios'), icono: 'racha' },
             // Antes no había ninguna entrada: la única forma de cambiar la
             // contraseña era el flujo de recuperación por correo, que es para
             // cuando NO te acuerdas.
