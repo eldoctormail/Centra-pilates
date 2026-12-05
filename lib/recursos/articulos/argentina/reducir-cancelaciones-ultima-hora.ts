@@ -19,8 +19,8 @@ const articulo: Articulo = {
   slug: 'reducir-cancelaciones-ultima-hora',
   titulo: 'Cómo reducir las cancelaciones de último momento y los faltazos en tus clases',
   tituloSeo: 'Reducir cancelaciones de último momento y faltazos',
-  descripcion: 'Lo que miden los estudios sobre recordatorios, las ventanas que usan SoulCycle, Barry\'s o CorePower y seis medidas para que no se pierda ninguna plaza.',
-  resumen: 'Por qué se falta a una clase, lo que dicen cinco estudios sobre los recordatorios, las reglas de las cadenas grandes y un plan en seis pasos para perder menos plazas.',
+  descripcion: 'Lo que miden los estudios sobre recordatorios, las ventanas que usan SoulCycle, Barry\'s o CorePower y seis medidas para que no se pierda ningún lugar.',
+  resumen: 'Por qué se falta a una clase, lo que dicen cinco estudios sobre los recordatorios, las reglas de las cadenas grandes y un plan en seis pasos para perder menos lugares.',
   categoria: 'operacion',
   seccion: 'Operación',
   publicado: '2026-11-27',
@@ -36,15 +36,15 @@ const articulo: Articulo = {
   respuesta:
     'Para perder menos lugares por cancelaciones de último momento y faltazos hacen falta tres cosas: dos recordatorios (uno el día anterior y otro poco antes), cancelar desde el celular sin tener que escribirle a nadie y una lista de espera que ocupe el lugar liberado. En turnos médicos, la revisión Cochrane de 2013 midió que un recordatorio por SMS sube la asistencia del 67,8 % al 78,6 %. Una consecuencia clara, como perder la clase, ayuda si la alumna la conoce antes de reservar.',
   entradilla:
-    'Una alumna que avisa a las nueve de la noche que mañana a las nueve no viene no es el problema. El problema es la que no avisa, y la plaza que nadie llega a ocupar. Esto es lo que se sabe de por qué se falta, lo que funciona para que se falte menos y cómo medirlo en tu estudio.',
+    'Una alumna que avisa a las nueve de la noche que mañana a las nueve no viene no es el problema. El problema es la que no avisa, y el lugar que nadie llega a ocupar. Esto es lo que se sabe de por qué se falta, lo que funciona para que se falte menos y cómo medirlo en tu estudio.',
   secciones: [
     {
       id: 'por-que-cuesta',
-      titulo: 'Por qué una cancelación tardía cuesta más que una plaza vacía',
+      titulo: 'Por qué una cancelación tardía cuesta más que un lugar vacío',
       bloques: [
         {
           t: 'p',
-          texto: 'Una plaza que nunca se reservó estuvo a la venta toda la semana. Una cancelada a último momento estuvo ocupada justo cuando alguien la habría querido, y vuelve a estar libre cuando ya no da tiempo a ofrecérsela a nadie. En las clases con lista de espera, cada cancelación tardía es una alumna que se quedó fuera.',
+          texto: 'Un lugar que nunca se reservó estuvo a la venta toda la semana. Una cancelada a último momento estuvo ocupada justo cuando alguien la habría querido, y vuelve a estar libre cuando ya no da tiempo a ofrecérsela a nadie. En las clases con lista de espera, cada cancelación tardía es una alumna que se quedó fuera.',
         },
         {
           t: 'p',
@@ -54,13 +54,13 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**El olvido.** Reservó el domingo para el jueves y se le pasó. Lo arregla un recordatorio.',
-            '**El imprevisto.** Se enfermó o le cambió el turno. Lo arregla que cancelar sea fácil y rápido, para que la plaza vuelva a tiempo.',
+            '**El imprevisto.** Se enfermó o le cambió el turno. Lo arregla que cancelar sea fácil y rápido, para que el lugar vuelva a tiempo.',
             '**La decisión.** Sabe que no va a ir y no avisa, porque no le cuesta nada. Lo arregla una consecuencia clara, que conozca antes de reservar.',
           ],
         },
         {
           t: 'p',
-          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga un abono o un pack y no viene, ya pagó. Lo que perdés no es su dinero, es la plaza que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
+          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga un abono o un pack y no viene, ya pagó. Lo que perdés no es su dinero, es el lugar que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
         },
       ],
     },
@@ -126,7 +126,7 @@ const articulo: Articulo = {
     },
     {
       id: 'seis-medidas',
-      titulo: 'Seis medidas para perder menos plazas, por orden',
+      titulo: 'Seis medidas para perder menos lugares, por orden',
       bloques: [
         {
           t: 'pasos',
@@ -137,19 +137,19 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Que cancelar sea más fácil que no ir',
-              texto: 'Si cancelar exige escribirte a las once de la noche, mucha gente no lo hará. Desde el celular, en dos toques y sin hablar con nadie, la plaza vuelve antes.',
+              texto: 'Si cancelar exige escribirte a las once de la noche, mucha gente no lo hará. Desde el celular, en dos toques y sin hablar con nadie, el lugar vuelve antes.',
             },
             {
               titulo: 'Una ventana por tipo de clase',
-              texto: 'El reformer, con pocas plazas y lista de espera, merece más antelación que una clase de suelo con sitio de sobra. Una sola regla para todo el horario es demasiado dura en unas clases o demasiado blanda en otras.',
+              texto: 'El reformer, con pocos lugares y lista de espera, merece más antelación que una clase de suelo con sitio de sobra. Una sola regla para todo el horario es demasiado dura en unas clases o demasiado blanda en otras.',
             },
             {
               titulo: 'Una lista de espera que se mueva sola',
-              texto: 'La plaza que se libera tiene que llegar a la siguiente de la cola sin que nadie lo haga a mano. Si la clase es en menos de una hora, mejor preguntarle antes de meterla: si no, el faltazo simplemente cambia de nombre.',
+              texto: 'El lugar que se libera tiene que llegar a la siguiente de la cola sin que nadie lo haga a mano. Si la clase es en menos de una hora, mejor preguntarle antes de meterla: si no, el faltazo simplemente cambia de nombre.',
             },
             {
               titulo: 'Una consecuencia clara y proporcional',
-              texto: 'Lo habitual es dar la clase por usada. Un cargo aparte solo tiene sentido si las plazas se pierden a menudo, y exige que la alumna lo haya aceptado antes de pagar.',
+              texto: 'Lo habitual es dar la clase por usada. Un cargo aparte solo tiene sentido si los lugares se pierden a menudo, y exige que la alumna lo haya aceptado antes de pagar.',
             },
             {
               titulo: 'Mirar los números cada mes',
@@ -160,7 +160,7 @@ const articulo: Articulo = {
         {
           t: 'nota',
           titulo: 'Antes de cobrar por no venir',
-          texto: 'Empezá por los recordatorios y por cancelar desde el celular, que no molestan a nadie. Si al cabo de un mes seguís perdiendo plazas en las mismas clases, entonces planteate endurecer la regla en esas clases, no en todas.',
+          texto: 'Empezá por los recordatorios y por cancelar desde el celular, que no molestan a nadie. Si al cabo de un mes seguís perdiendo lugares en las mismas clases, entonces planteate endurecer la regla en esas clases, no en todas.',
         },
       ],
     },
@@ -178,14 +178,14 @@ const articulo: Articulo = {
           filas: [
             ['Cancelaciones tardías', 'Canceladas fuera de plazo ÷ reservas', '24 ÷ 400 = 6 %'],
             ['Faltazos', 'No presentadas sin cancelar ÷ reservas', '16 ÷ 400 = 4 %'],
-            ['Lugares recolocados', 'Plazas liberadas que acabó ocupando otra alumna', '9 de 24'],
+            ['Lugares recolocados', 'Lugares liberados que acabó ocupando otra alumna', '9 de 24'],
             ['Lugares perdidos', 'Tardías no recolocadas + faltazos', '15 + 16 = 31'],
           ],
           nota: 'Cifras de ejemplo para explicar la cuenta; poné las de tu estudio.',
         },
         {
           t: 'p',
-          texto: 'La que manda es la última. Con 31 lugares perdidos al mes y un precio medio de $18.000 la clase, son $558.000 de lugares que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada plaza, mirá la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
+          texto: 'La que manda es la última. Con 31 lugares perdidos al mes y un precio medio de $18.000 la clase, son $558.000 de lugares que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada lugar, mirá la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
         },
         {
           t: 'p',
@@ -203,12 +203,12 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'La alumna cancela desde su app con la ventana que fijas para cada tipo de clase, y la plaza pasa a la primera de la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Las clases canceladas a tiempo vuelven a su pack y las tardías se descuentan solas. Lo explica [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
+          texto: 'La alumna cancela desde su app con la ventana que fijas para cada tipo de clase, y el lugar pasa a la primera de la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Las clases canceladas a tiempo vuelven a su pack y las tardías se descuentan solas. Lo explica [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
         },
         {
           t: 'producto',
-          titulo: 'Que las plazas no se pierdan por un olvido',
-          texto: 'Recordatorios que salen solos, cancelación desde el celular con la ventana de cada clase y una lista de espera que ocupa la plaza sin que tengas que escribir a nadie.',
+          titulo: 'Que los lugares no se pierdan por un olvido',
+          texto: 'Recordatorios que salen solos, cancelación desde el celular con la ventana de cada clase y una lista de espera que ocupa el lugar sin que tengas que escribir a nadie.',
         },
       ],
     },
@@ -236,7 +236,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Sirve de algo la lista de espera si cancelan a último momento?',
-      a: 'Sí, si se mueve sola y avisa por un canal que se lee al momento. Con menos de una hora, conviene que la alumna confirme la plaza antes de dársela; si no, el faltazo solo cambia de persona.',
+      a: 'Sí, si se mueve sola y avisa por un canal que se lee al momento. Con menos de una hora, conviene que la alumna confirme el lugar antes de dársela; si no, el faltazo solo cambia de persona.',
     },
   ],
   fuentes: [

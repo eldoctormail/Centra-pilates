@@ -58,17 +58,17 @@ const FAQ = [
   },
   {
     q: '¿Puedo cobrar distinto el reformer y el mat?',
-    a: 'Sí. Los bonos y las cuotas pueden ser de un tipo de clase concreto, así que el reformer y el mat tienen cada uno su precio. Una alumna puede tener a la vez un bono de reformer y una cuota de mat. ' + (ES
+    a: 'Sí. Los packs y las cuotas pueden ser de un tipo de clase concreto, así que el reformer y el mat tienen cada uno su precio. Una alumna puede tener a la vez un pack de reformer y una cuota de mat. ' + (ES
       ? 'Para venderlos online hace falta conectar tu cuenta de Stripe; también podés anotar pagos en efectivo o por transferencia.'
       : 'Para venderlos online hace falta conectar tu cuenta de Mercado Pago; también podés anotar pagos en efectivo, posnet o transferencia.'),
   },
   {
-    q: '¿Cómo funcionan las plazas fijas?',
+    q: '¿Cómo funcionan los lugares fijos?',
     a: 'La alumna pide desde la app su hueco de cada semana (por ejemplo, el reformer de los martes a las 19:00) y vos lo aprobás. A partir de ahí se le reserva sola cada semana, y desde el panel podés pausarla o quitarla.',
   },
   {
-    q: '¿Qué pasa con una plaza cuando alguien cancela?',
-    a: 'Si hay lista de espera, la plaza pasa sola a la primera de la cola, al instante o con el plazo que vos decidas para que la acepte.' + (ES
+    q: '¿Qué pasa con un lugar cuando alguien cancela?',
+    a: 'Si hay lista de espera, el lugar pasa solo a la primera de la cola, al instante o con el plazo que vos decidas para que la acepte.' + (ES
       ? ' Y si querés, podés activar una penalización por cancelación tardía o por no presentarse, que se cobra a la tarjeta guardada de la alumna con su consentimiento.'
       : ''),
   },
@@ -93,7 +93,7 @@ export default function EstudioDePilatesReformerPage() {
         miga="Pilates reformer"
         busqueda="Software para estudios de Pilates reformer"
         titular={<>Vendés reformers a una hora. Centra los gestiona así.</>}
-        entrada={<>Cada sala con su aforo, cada máquina con su plaza, las alumnas de siempre con su sitio fijo y una lista de espera que ofrece sola la plaza que se libera. Para estudios de Pilates reformer en {ES ? 'España' : 'Argentina'}.</>}
+        entrada={<>Cada sala con su aforo, cada máquina con su lugar, las alumnas de siempre con su sitio fijo y una lista de espera que ofrece sola el lugar que se libera. Para estudios de Pilates reformer en {ES ? 'España' : 'Argentina'}.</>}
         foto={{
           src: '/landing/fotos/reformers-madera-tapizado-negro-plazas-movil-1170.webp',
           srcAvif: '/landing/fotos/reformers-madera-tapizado-negro-plazas-movil-1170.avif',
@@ -103,7 +103,7 @@ export default function EstudioDePilatesReformerPage() {
         }}
         avisos={[
           { etiqueta: 'Reserva · Reformer 4', estado: 'Confirmada', texto: 'Lucía reservó el martes a las 19:00' },
-          { etiqueta: 'Lista de espera', estado: 'Plaza ocupada', texto: 'Carmen entra en la clase de las 19:00' },
+          { etiqueta: 'Lista de espera', estado: 'Lugar ocupado', texto: 'Carmen entra en la clase de las 19:00' },
         ]}
         pieFoto="Sala de reformers con dos avisos de ejemplo de Centra: una reserva confirmada en el reformer 4 y una alumna de la lista de espera que entra en la clase de las 19:00."
       />
@@ -124,68 +124,68 @@ export default function EstudioDePilatesReformerPage() {
           { cifra: 'Gratis', texto: 'Centra Founding Studio, hasta 150 reservas al mes' },
         ]}
       >
-        Uno que trate cada reformer como una plaza: que la alumna reserve su máquina desde el celular, que el aforo de
-        cada sala se respete solo, que la plaza que se libera pase a la lista de espera sin escribir un WhatsApp y que
+        Uno que trate cada reformer como un lugar: que la alumna reserve su máquina desde el celular, que el aforo de
+        cada sala se respete solo, que el lugar que se libera pase a la lista de espera sin escribir un WhatsApp y que
         el reformer y el mat puedan tener reglas y precios distintos. Centra hace todo eso, junto con los cobros, los
-        bonos y las sustituciones de instructoras, gratis hasta 150 reservas al mes, y sin permanencia.
+        packs y las sustituciones de instructoras, gratis hasta 150 reservas al mes, y sin permanencia.
       </ResumenSolucion>
 
       <Situaciones
         titulo="Tres momentos que se repiten en cualquier estudio de reformer"
         items={[
-          { hora: 'Martes · 18:40', titulo: 'Una cancelación a última hora', texto: 'Una alumna cancela su reformer de las 19:00. La plaza pasa a la primera de la lista de espera, que recibe el aviso en el celular. Vos no hacés nada.' },
+          { hora: 'Martes · 18:40', titulo: 'Una cancelación a última hora', texto: 'Una alumna cancela su reformer de las 19:00. El lugar pasa a la primera de la lista de espera, que recibe el aviso en el celular. Vos no hacés nada.' },
           { hora: 'Lunes · 9:00', titulo: 'El reformer 6 no funciona', texto: 'Lo marcás como averiado y la capacidad de esa clase baja sola: nadie puede reservar una máquina que no está.' },
-          { hora: 'Septiembre', titulo: 'Las de siempre vuelven', texto: 'Cada alumna con plaza fija tiene su reformer de los martes reservado cada semana, sin pedirlo cada vez.' },
+          { hora: 'Septiembre', titulo: 'Las de siempre vuelven', texto: 'Cada alumna con lugar fijo tiene su reformer de los martes reservado cada semana, sin pedirlo cada vez.' },
         ]}
       />
 
       <FilaProducto
         eyebrow="Reservas por máquina"
         titulo="Reservas por reformer y aforo por sala"
-        pieza={{ descripcion: 'La alumna confirma su plaza en la app, en un iPhone: la sesión que gasta de su bono y el mapa de la sala para elegir su reformer.', contenido: <AppAlumna captura="elegirReformer" />, movil: true }}
+        pieza={{ descripcion: 'La alumna confirma su lugar en la app, en un iPhone: la sesión que gasta de su pack y el mapa de la sala para elegir su reformer.', contenido: <AppAlumna captura="elegirReformer" />, movil: true }}
         puntos={[
           'La ocupación del día, sala por sala, en el propio calendario',
           'Reglas distintas para el reformer y para el mat',
-          'Dos alumnas nunca se quedan la misma plaza: el aforo se comprueba al reservar, con bloqueo',
+          'Dos alumnas nunca se quedan el mismo lugar: el aforo se comprueba al reservar, con bloqueo',
         ]}
         enlace={{ href: '/funcionalidades/calendario-y-salas', texto: 'Cómo funcionan el calendario y las salas' }}
       >
         <p>En Centra el aforo no es un número que escribís en cada clase: sale de la sala. Si definís los puestos, la alumna ve qué reformers quedan libres al reservar y elige el suyo; si no, reserva por aforo.</p>
-        <p>Cada tipo de clase tiene sus reglas: con cuánta antelación se reserva, hasta cuándo se cancela, si exige bono y si admite lista de espera.</p>
+        <p>Cada tipo de clase tiene sus reglas: con cuánta antelación se reserva, hasta cuándo se cancela, si exige pack y si admite lista de espera.</p>
       </FilaProducto>
 
       <FilaProducto
         invertida
         eyebrow="Lista de espera"
-        titulo="La plaza que se libera no se pierde"
+        titulo="El lugar que se libera no se pierde"
         pieza={{ descripcion: 'La app de una alumna con la marca de su estudio, en un iPhone: su próxima clase, accesos a reservar y a su plan y su progreso de la semana.', contenido: <AppAlumna />, movil: true }}
         puntos={[
           'Avisos en el celular de la alumna, desde la app con tu marca',
-          'Plazo para aceptar la plaza, si lo querés, por tipo de clase',
+          'Plazo para aceptar el lugar, si lo querés, por tipo de clase',
           'Penalización opcional por cancelar tarde o no venir, con tarjeta guardada y consentimiento',
         ]}
         enlace={{ href: '/funcionalidades/lista-de-espera', texto: 'Cómo funciona la lista de espera' }}
       >
-        <p>Cuando alguien cancela, la plaza pasa sola a la primera de la cola: al instante o con un plazo para aceptarla que elegís vos. Si no la acepta a tiempo, se ofrece a la siguiente.</p>
+        <p>Cuando alguien cancela, el lugar pasa solo a la primera de la cola: al instante o con un plazo para aceptarla que elegís vos. Si no la acepta a tiempo, se ofrece a la siguiente.</p>
       </FilaProducto>
 
       <FilaProducto
-        eyebrow="Bonos, cuotas y plazas fijas"
+        eyebrow="Packs, cuotas y lugares fijos"
         titulo="El reformer y el mat, cada uno con su precio"
         captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientas del panel de Centra con datos de muestra: filtros por estado y una fila por alumna con su plan, su saldo, su última clase y avisos', ancho: 1110, alto: 489 }}
         puntos={[
-          'Bonos con caducidad y recuperaciones',
+          'Packs con caducidad y recuperaciones',
           'Cuotas mensuales, con o sin límite de clases a la semana',
           ES ? 'Cobro automático con tarjeta y remesa SEPA para tu banco' : 'Cobro online con Mercado Pago, desde la app de la alumna',
         ]}
-        enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Bonos y cuotas' }}
+        enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Packs y cuotas' }}
       >
-        <p>Los bonos y las cuotas pueden ser de un tipo de clase concreto, así que un bono de reformer y una cuota de mat conviven en la misma alumna. Las <Link href="/funcionalidades/plazas-fijas">plazas fijas</Link> reservan solas el sitio semanal de quien viene siempre, y se pausan cuando se va de vacaciones.</p>
+        <p>Los packs y las cuotas pueden ser de un tipo de clase concreto, así que un pack de reformer y una cuota de mat conviven en la misma alumna. Las <Link href="/funcionalidades/plazas-fijas">lugares fijos</Link> reservan solos el sitio semanal de quien viene siempre, y se pausan cuando se va de vacaciones.</p>
       </FilaProducto>
 
       <BandaOscura
         eyebrow="Calculadora"
-        titulo="¿Cuánto te cuestan las plazas de reformer vacías?"
+        titulo="¿Cuánto te cuestan los lugares de reformer vacíos?"
         lado={<CalculadoraPlazasVacias />}
       >
         <p>Un reformer que sale a la venta y no se reserva no vuelve: la clase de las 19:00 de este martes no se puede vender el miércoles. Poné los números de tu estudio y mirá cuánto vale lo que se queda sin vender cada mes.</p>
@@ -201,8 +201,8 @@ export default function EstudioDePilatesReformerPage() {
         filas={[
           ['Cancelar sin perder la sesión', 'Hasta 24 h antes', 'Hasta 2 h antes'],
           ['Reservar con antelación', 'Hasta 14 días', 'Hasta 7 días'],
-          ['Exige bono o cuota', 'Sí', 'No: se puede reservar sin bono'],
-          ['Lista de espera', 'Con 30 minutos para aceptar', 'Plaza al instante'],
+          ['Exige pack o cuota', 'Sí', 'No: se puede reservar sin pack'],
+          ['Lista de espera', 'Con 30 minutos para aceptar', 'Lugar al instante'],
           ['Mínimo para dar la clase', '3 alumnas', 'Sin mínimo'],
         ]}
       />

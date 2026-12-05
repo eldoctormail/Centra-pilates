@@ -35,7 +35,7 @@ const CASOS = [
     color: '#C2503A',
   },
   {
-    q: 'Cancelá una plaza fija',
+    q: 'Cancelá un lugar fijo',
     bono: 'Nunca se descontó — si cancela a tiempo, recupera la clase',
     plaza: 'Se libera',
     color: '#3E7C86',
@@ -64,7 +64,7 @@ export function QuePasaConElBono() {
         <table style={{ width: '100%', minWidth: 560, borderCollapse: 'separate', borderSpacing: 0, fontSize: 13.5 }}>
           <thead>
             <tr>
-              {['Qué ha pasado', 'Su bono', 'Su plaza'].map((c, i) => (
+              {['Qué ha pasado', 'Su pack', 'Su lugar'].map((c, i) => (
                 <th key={c} style={{ textAlign: 'left', padding: '11px 14px', fontSize: 12.5, fontWeight: 600, color: '#62736A', borderBottom: '1px solid #DCE8E1', minWidth: i === 0 ? 190 : 160 }}>{c}</th>
               ))}
             </tr>

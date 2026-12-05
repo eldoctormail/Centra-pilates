@@ -24,12 +24,12 @@ const n0 = (n: number) => n.toLocaleString(LOCALE_MONEDA, { maximumFractionDigit
 const enMoneda = (n: number) => formatoMoneda(n, MONEDA === 'EUR' ? 2 : 0);
 
 const ASISTENTES = [
-  { n: 'Nora', plan: `Bono de 10 · ${muestra(120)}`, regla: `${n0(BONO_10)} / 10`, imputado: BONO_10 / 10 },
+  { n: 'Nora', plan: `Pack de 10 · ${muestra(120)}`, regla: `${n0(BONO_10)} / 10`, imputado: BONO_10 / 10 },
   { n: 'Marta', plan: `Mensual ${muestra(79)} · viene 2×/semana`, regla: `${n0(MENSUAL)} / (2 × 4,33)`, imputado: MENSUAL / (2 * 4.33) },
   { n: 'Elena', plan: `Mensual ${muestra(79)} · viene 1×/semana`, regla: `${n0(MENSUAL)} / (1 × 4,33)`, imputado: MENSUAL / 4.33 },
   { n: 'Lucía', plan: `Clase suelta · ${muestra(22)}`, regla: 'precio del plan', imputado: SUELTA },
-  { n: 'Ana', plan: `Bono de 20 · ${muestra(200)}`, regla: `${n0(BONO_20)} / 20`, imputado: BONO_20 / 20 },
-  { n: 'Sara', plan: `Bono de 10 · ${muestra(120)}`, regla: `${n0(BONO_10)} / 10`, imputado: BONO_10 / 10 },
+  { n: 'Ana', plan: `Pack de 20 · ${muestra(200)}`, regla: `${n0(BONO_20)} / 20`, imputado: BONO_20 / 20 },
+  { n: 'Sara', plan: `Pack de 10 · ${muestra(120)}`, regla: `${n0(BONO_10)} / 10`, imputado: BONO_10 / 10 },
 ];
 
 // Cada línea se redondea como se pinta, para que la suma cuadre con lo que se ve.

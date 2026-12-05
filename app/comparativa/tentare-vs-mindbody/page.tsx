@@ -28,7 +28,7 @@ const ROWS: ComparativaRow[] = [
   { feature: 'Precio público en la web', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA'], them: ['partial', 'Desde 99 € al mes por ubicación; el resto de planes, «hablemos»'] },
   { feature: 'Sin permanencia', tentare: ['yes', 'Sí, mes a mes'], them: ['partial', 'Depende del plan y de las condiciones que contrates; la baja puede requerir preaviso'] },
   { feature: 'Comisión por clientas nuevas del marketplace', tentare: ['yes', 'Sin marketplace ni comisión'], them: ['partial', '20 % (tope de 30 $ o su equivalente) en la primera compra de una clienta nueva'] },
-  { feature: 'Elegir plaza en la sala', tentare: ['yes', 'Plaza por reformer si la sala tiene sus puestos definidos'], them: ['yes', '«Client Pick-a-Spot», en el plan Accelerate'] },
+  { feature: 'Elegir lugar en la sala', tentare: ['yes', 'Lugar por reformer si la sala tiene sus puestos definidos'], them: ['yes', '«Client Pick-a-Spot», en el plan Accelerate'] },
   { feature: 'App con la marca del estudio', tentare: ['yes', 'Con tu nombre, tu icono, tu logo y tus colores, en todos los planes; se instala desde el navegador'], them: ['partial', 'App de marca como complemento de pago (precio no publicado)'] },
   { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'La antelación para cancelar puede ser distinta por tipo de clase (p. ej. reformer vs. mat)'], them: ['yes', '«Booking window» y «cancellation window» configurables por servicio, según su web de ayuda'] },
   { feature: 'Aforo por sala individual', tentare: ['yes', 'Aforo por clase, con la capacidad de la sala como referencia; una avería baja el aforo de las clases de esa sala'], them: ['partial', 'Asigná una sala o recurso a la clase o turno, pero el aforo se fija por clase, no por sala, según su ayuda'] },
@@ -68,7 +68,7 @@ const ANALISIS: SeccionAnalisis[] = [
       <>
         <p>Su página de precios indica «a partir de 99 € al mes por local», sin IVA (119,79 € con IVA), y el resto de planes se consultan con ellos. A eso hay que sumar dos cosas que no están en la cuota:</p>
         <ul>
-          <li><strong>La comisión del marketplace.</strong> Cuando una clienta nueva te encuentra en el marketplace de Mindbody y compra, se queda el 20 % de esa primera compra, con un tope de 30 $. Si vende tu bono de 10 clases a 120 €, son 24 € para Mindbody.</li>
+          <li><strong>La comisión del marketplace.</strong> Cuando una clienta nueva te encuentra en el marketplace de Mindbody y compra, se queda el 20 % de esa primera compra, con un tope de 30 $. Si vende tu pack de 10 clases a 120 €, son 24 € para Mindbody.</li>
           <li><strong>La app con tu marca.</strong> Es un complemento de pago, sin precio publicado.</li>
         </ul>
         <p>En Centra la app con tu nombre, tu logo y tus colores va incluida en todos los planes, y Centra no se queda nada de tus cobros: solo pagás la comisión de Stripe por cobrar con tarjeta. <Link href="/funcionalidades/app-para-alumnas">Cómo es la app de tus alumnas</Link>.</p>
@@ -86,7 +86,7 @@ const ANALISIS: SeccionAnalisis[] = [
   {
     titulo: 'Cómo cambiarte de Mindbody a Centra',
     cuerpo: (
-      <p>El importador de Centra lee los archivos CSV o Excel que exportás de Mindbody: clientas, bonos, clases y reservas, con un acta para revisarlo antes de guardar y un botón para deshacerlo. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
+      <p>El importador de Centra lee los archivos CSV o Excel que exportás de Mindbody: clientas, packs, clases y reservas, con un acta para revisarlo antes de guardar y un botón para deshacerlo. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
     ),
   },
 ];

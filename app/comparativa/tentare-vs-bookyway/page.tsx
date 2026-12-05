@@ -27,11 +27,11 @@ export const metadata: Metadata = {
 const ROWS: ComparativaRow[] = [
   { feature: 'Sin permanencia', tentare: ['yes', 'Sí, mes a mes'], them: ['yes', 'Sin suscripción ni cancelación, según su web'] },
   { feature: 'Datos alojados en la UE', tentare: ['yes', 'Base de datos en la UE; algunos proveedores, fuera (ver privacidad)'], them: ['partial', 'No consta en su web pública'] },
-  { feature: 'Elegir reformer al reservar', tentare: ['yes', 'Plaza por reformer si la sala tiene sus puestos definidos'], them: ['partial', '«Reformer» es un tipo de actividad; no consta elegir máquina'] },
+  { feature: 'Elegir reformer al reservar', tentare: ['yes', 'Lugar por reformer si la sala tiene sus puestos definidos'], them: ['partial', '«Reformer» es un tipo de actividad; no consta elegir máquina'] },
   { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['partial', 'No consta en su web pública'] },
   // Nuevos ejes (bookyway.com/es/ y bookyway.com/es/sistema-de-reservas/, revisados el 29-sep-2026):
   { feature: 'Aforo por sala individual', tentare: ['yes', 'Aforo propio por sala, no solo un aforo global por clase; en el reformer, capacidad por puesto'], them: ['partial', 'No consta en su web pública'] },
-  { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, bono exigido y lista de espera se fijan por tipo de clase; lo que no se toca hereda del estudio'], them: ['partial', 'Su web solo menciona límites de reservas semanales generales; no consta configuración por tipo de actividad'] },
+  { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, pack exigido y lista de espera se fijan por tipo de clase; lo que no se toca hereda del estudio'], them: ['partial', 'Su web solo menciona límites de reservas semanales generales; no consta configuración por tipo de actividad'] },
   { feature: 'App instalable con la marca del estudio', tentare: ['yes', 'Instalable desde el navegador con el nombre, el icono y los colores del estudio; no pasa por App Store ni Google Play'], them: ['partial', 'App de reservas «para cualquier negocio», descargable en App Store y Google Play; no consta personalización de marca por estudio'] },
   { feature: 'Empezar gratis, sin tarjeta', tentare: ['yes', 'Sí: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta'], them: ['partial', '30 días de prueba, según su web («Prueba BookyWay gratis durante 30 días»); no consta si pide tarjeta de crédito'] },
 ];
@@ -54,7 +54,7 @@ const RESUMEN: ResumenCompetidor = {
   precio: 'Sin suscripción: 1,50 € por cada usuario adicional tras 30 días',
   permanencia: 'Sin suscripción ni cancelación',
   destacado: { etiqueta: 'Elegir reformer', suyo: 'No consta: «Reformer» es un tipo de actividad', nuestro: 'Sí: cada alumna elige su máquina' },
-  respuesta: <>BookyWay es una app de reservas para muchos tipos de negocio que cobra por usuario en lugar de por mes. Para un estudio de Pilates en España, con alumnas que entran y salen cada temporada, un precio mensual fijo es más fácil de prever, y Centra suma plaza por reformer, plazas fijas, cobros y sustituciones: gratis hasta 150 reservas al mes, sin permanencia.</>,
+  respuesta: <>BookyWay es una app de reservas para muchos tipos de negocio que cobra por usuario en lugar de por mes. Para un estudio de Pilates en España, con alumnas que entran y salen cada temporada, un precio mensual fijo es más fácil de prever, y Centra suma lugar por reformer, lugares fijos, cobros y sustituciones: gratis hasta 150 reservas al mes, sin permanencia.</>,
 };
 
 const ANALISIS: SeccionAnalisis[] = [
@@ -79,7 +79,7 @@ export default function TentareVsBookyWayPage() {
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}
-      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: plaza por reformer, plazas fijas, cobros recurrentes y sustituciones de instructoras, con un precio mensual fijo y público. Empezá gratis, sin tarjeta.</>}
+      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: lugar por reformer, lugares fijos, cobros recurrentes y sustituciones de instructoras, con un precio mensual fijo y público. Empezá gratis, sin tarjeta.</>}
       footnote="Basado en la información pública de BookyWay (bookyway.com) a 29 de septiembre de 2026. «No consta» significa que su web pública no lo indica, no que no exista. Las funciones y precios cambian con el tiempo; verifica siempre con la fuente actual. BookyWay es marca de su respectivo propietario; esta comparación es orientativa y sin ánimo de menoscabo."
       faq={FAQ}
     />

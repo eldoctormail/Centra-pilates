@@ -147,7 +147,7 @@ export function DialogoEmitirArca({ recibo, alumna, ivaEstudio, onCerrar, onEmit
             >
               {enviando ? 'Pidiendo el CAE a ARCA…' : `Emitir factura ${letra}`}
             </button>
-            <p className="text-xs text-muted-foreground">Una factura emitida no se borra. Si hay que anularla, se hace con una nota de crédito (por ahora, desde ARCA).</p>
+            <p className="text-xs text-muted-foreground">Una factura emitida no se borra. Si hay que anularla, se hace con una nota de crédito: si devolvés el pago, desde el mismo recibo.</p>
           </div>
         )}
       </DialogContent>

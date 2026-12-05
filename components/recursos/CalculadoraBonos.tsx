@@ -16,11 +16,11 @@ const EJEMPLO: EntradaBonos = { suelta: 25, descuentoBono5: 12, descuentoBono10:
 
 const CAMPOS: { clave: keyof EntradaBonos; etiqueta: string; ayuda: string; paso: number; sufijo: string }[] = [
   { clave: 'suelta', etiqueta: 'Precio de la clase suelta', ayuda: 'Lo que cobrás por venir un día, con IVA', paso: 0.5, sufijo: '€' },
-  { clave: 'descuentoBono5', etiqueta: 'Descuento del bono de 5', ayuda: 'Por sesión, frente a la suelta (en la muestra, del 7 % al 20 %)', paso: 1, sufijo: '%' },
-  { clave: 'descuentoBono10', etiqueta: 'Descuento del bono de 10', ayuda: 'Por sesión, frente a la suelta (en la muestra, del 7 % al 33 %)', paso: 1, sufijo: '%' },
+  { clave: 'descuentoBono5', etiqueta: 'Descuento del pack de 5', ayuda: 'Por sesión, frente a la suelta (en la muestra, del 7 % al 20 %)', paso: 1, sufijo: '%' },
+  { clave: 'descuentoBono10', etiqueta: 'Descuento del pack de 10', ayuda: 'Por sesión, frente a la suelta (en la muestra, del 7 % al 33 %)', paso: 1, sufijo: '%' },
   { clave: 'descuentoCuota1', etiqueta: 'Descuento de la cuota de 1 clase', ayuda: 'Por sesión, frente a la suelta: 4 clases al mes', paso: 1, sufijo: '%' },
   { clave: 'descuentoCuota2', etiqueta: 'Descuento de la cuota de 2 clases', ayuda: 'Por sesión, frente a la suelta: 8 clases al mes', paso: 1, sufijo: '%' },
-  { clave: 'costePorPlaza', etiqueta: 'Tu coste por plaza ocupada, sin IVA', ayuda: 'Opcional: para avisarte si un escalón no lo cubre', paso: 0.5, sufijo: '€' },
+  { clave: 'costePorPlaza', etiqueta: 'Tu coste por lugar ocupado, sin IVA', ayuda: 'Opcional: para avisarte si un escalón no lo cubre', paso: 0.5, sufijo: '€' },
 ];
 
 const euros = (n: number) => `${n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
@@ -42,7 +42,7 @@ function CalculadoraBonosEspana() {
 
   return (
     <section aria-labelledby={`${id}-t`} style={{ background: '#fff', border: '1px solid #E0E5D0', borderRadius: 20, padding: 'clamp(18px,3vw,26px)', margin: '26px 0' }}>
-      <h3 id={`${id}-t`} style={{ margin: '0 0 4px', fontSize: 19, fontWeight: 800, letterSpacing: '-.02em' }}>Calculadora de precios de bonos</h3>
+      <h3 id={`${id}-t`} style={{ margin: '0 0 4px', fontSize: 19, fontWeight: 800, letterSpacing: '-.02em' }}>Calculadora de precios de packs</h3>
       <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#5A5A52' }}>Los números de partida son los del ejemplo de arriba (medianas de reformer en grupo en 32 estudios españoles): cambialos por los tuyos.</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 14 }}>
         {CAMPOS.map((c) => (
@@ -87,7 +87,7 @@ function CalculadoraBonosEspana() {
       </div>
       {r.bonoCanibalizaCuota && (
         <p style={{ margin: '12px 0 0', fontSize: 13.5, lineHeight: 1.5, color: '#7A3B2A' }}>
-          El bono de 10 sale más barato por sesión que la cuota de una clase semanal: así empujas a tus clientes fuera de la cuota. Subí un poco el bono o rebaja la cuota.
+          El pack de 10 sale más barato por sesión que la cuota de una clase semanal: así empujas a tus clientes fuera de la cuota. Subí un poco el pack o rebaja la cuota.
         </p>
       )}
       <p style={{ margin: '12px 0 0', fontSize: 12, color: '#6B6B63', lineHeight: 1.5 }}>
@@ -107,7 +107,7 @@ const CAMPOS_AR: { clave: Exclude<keyof EntradaPacks, 'responsableInscripto'>; e
   { clave: 'descuentoPack4', etiqueta: 'Descuento del pack de 4', ayuda: 'Por clase, frente a la suelta', paso: 1, sufijo: '%' },
   { clave: 'descuentoPack8', etiqueta: 'Descuento del pack de 8', ayuda: 'Por clase, frente a la suelta', paso: 1, sufijo: '%' },
   { clave: 'descuentoPack12', etiqueta: 'Descuento del pack de 12', ayuda: 'Por clase, frente a la suelta', paso: 1, sufijo: '%' },
-  { clave: 'costePorPlaza', etiqueta: 'Tu costo por plaza ocupada, sin IVA', ayuda: 'Opcional: para avisarte si un pack no lo cubre', paso: 100, sufijo: '$' },
+  { clave: 'costePorPlaza', etiqueta: 'Tu costo por lugar ocupado, sin IVA', ayuda: 'Opcional: para avisarte si un pack no lo cubre', paso: 100, sufijo: '$' },
 ];
 
 const pesos = (n: number) => formatoMoneda(n, 0);

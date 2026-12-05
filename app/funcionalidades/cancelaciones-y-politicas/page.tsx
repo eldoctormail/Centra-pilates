@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: '¿Tengo que cancelarle yo la reserva o dársela de baja de la plaza fija?',
-    a: 'No. Lo hace ella desde su portal, dentro de la ventana que hayas configurado — sin escribirte para avisarte. Si tiene plaza fija, cancela solo esa clase y su plaza sigue ahí la semana siguiente. A tu panel llega ya resuelto.',
+    q: '¿Tengo que cancelarle yo la reserva o dársela de baja del lugar fijo?',
+    a: 'No. Lo hace ella desde su portal, dentro de la ventana que hayas configurado — sin escribirte para avisarte. Si tiene lugar fijo, cancela solo esa clase y su lugar sigue ahí la semana siguiente. A tu panel llega ya resuelto.',
   },
   {
     q: '¿Tengo que cobrar por cancelar tarde?',
-    a: 'No, y viene desactivado. La penalización económica es opcional y muchos estudios funcionan bien solo con la ventana de cancelación y con no devolver la sesión. Activala si tu problema es que las plazas se quedan vacías a última hora de forma sistemática.',
+    a: 'No, y viene desactivado. La penalización económica es opcional y muchos estudios funcionan bien solo con la ventana de cancelación y con no devolver la sesión. Activala si tu problema es que los lugares se quedan vacíos a última hora de forma sistemática.',
   },
   {
     q: '¿Se cobra sola o tengo que aprobarla?',
@@ -33,8 +33,8 @@ const FAQ = [
     a: 'Entonces no se le cobra. El consentimiento se guarda con el texto legal completo que aceptó, no con un número de versión: en cuanto agregás la cláusula de penalización, quien firmó el texto anterior deja de tener consentimiento vigente para esto — automáticamente, sin que tengas que revisar a nadie.',
   },
   {
-    q: 'Si alguien cancela tarde, ¿su plaza se queda bloqueada?',
-    a: 'No. La plaza se libera igual y se ofrece a la lista de espera. Que ella pierda la sesión y que la clase salga llena son dos cosas distintas, y castigar lo primero no debería costarte lo segundo.',
+    q: 'Si alguien cancela tarde, ¿su lugar se queda bloqueado?',
+    a: 'No. El lugar se libera igual y se ofrece a la lista de espera. Que ella pierda la sesión y que la clase salga llena son dos cosas distintas, y castigar lo primero no debería costarte lo segundo.',
   },
   {
     q: '¿Puedo tener una política distinta para el reformer y para el mat?',
@@ -51,15 +51,15 @@ export default function CancelacionesPage() {
     <FeatureShell
       path={PATH}
       busqueda="Política de cancelación y no-shows en clases de Pilates"
-      h1={<>La plaza vacía de las 19:00.</>}
-      intro={<>Alguien cancela veinte minutos antes y esa plaza ya no la ocupa nadie. Acá decidís qué pasa con su sesión, con el hueco y —si querés— con su tarjeta.</>}
-      chips={['Ventana por tipo de clase', 'Devolución de bono configurable', 'Penalización opcional']}
+      h1={<>El lugar vacío de las 19:00.</>}
+      intro={<>Alguien cancela veinte minutos antes y ese lugar ya no lo ocupa nadie. Acá decidís qué pasa con su sesión, con el hueco y —si querés— con su tarjeta.</>}
+      chips={['Ventana por tipo de clase', 'Devolución de pack configurable', 'Penalización opcional']}
       visual={<LaVentana />}
     >
       <Seccion id="problema" titulo="Cancelar tarde no es lo mismo que cancelar">
         <Entradilla>
           Una alumna que avisa el día antes te deja tiempo para llenar el hueco. Una que avisa veinte minutos antes te
-          deja una plaza vacía y una clase que ya no puede crecer.
+          deja un lugar vacío y una clase que ya no puede crecer.
         </Entradilla>
         <p>
           Todos los estudios lo saben y casi ninguno lo aplica, porque aplicarlo a mano significa acordarse de quién
@@ -84,31 +84,31 @@ export default function CancelacionesPage() {
         </p>
       </Seccion>
 
-      <Seccion id="bono" titulo="Qué pasa con su bono">
+      <Seccion id="bono" titulo="Qué pasa con su pack">
         <p>
           Todo esto lo hace <strong>ella</strong>, desde su portal, dentro de la ventana que vos configuraste — no un paso
-          de mostrador que tengas que resolver a mano. Cancelá y ve si recupera la sesión; si tiene plaza fija, cancela
-          solo esa clase y la semana siguiente su plaza sigue ahí. A vos te llega hecho, no por hacer.
+          de mostrador que tengas que resolver a mano. Cancelá y ve si recupera la sesión; si tiene lugar fijo, cancela
+          solo esa clase y la semana siguiente su lugar sigue ahí. A vos te llega hecho, no por hacer.
         </p>
         <QuePasaConElBono />
         <p>
-          Fijate en dos filas. La primera: una cancelación tardía <strong>no le devuelve la sesión, pero sí libera la
-          plaza</strong>. Son decisiones separadas a propósito; castigar a quien canceló tarde no debería costarte además
-          la plaza.
+          Fijate en dos filas. La primera: una cancelación tardía <strong>no le devuelve la sesión, pero sí libera el
+          lugar</strong>. Son decisiones separadas a propósito; castigar a quien canceló tarde no debería costarte además
+          el lugar.
         </p>
         <p>
           La segunda: cuando se cae una clase entera —la cancelás vos, no llega al mínimo de asistentes o cerrás el
-          centro—, el bono <strong>vuelve por defecto</strong>. No lo ha decidido la alumna. Si preferís otra cosa, es
+          centro—, el pack <strong>vuelve por defecto</strong>. No lo ha decidido la alumna. Si preferís otra cosa, es
           un solo ajuste para los tres casos.
         </p>
-        <Limite titulo="Una plaza fija no devuelve bono, devuelve recuperación">
+        <Limite titulo="Un lugar fijo no devuelve pack, devuelve recuperación">
           Porque nunca consumió uno: sus reservas se crean solas cada semana sin descontar sesiones. Si cancela a tiempo y
           su plan le limita las clases por semana, su compensación es un crédito con fecha de caducidad. Sin esa distinción,
-          cancelar una plaza fija regalaría las dos cosas a la vez.
+          cancelar un lugar fijo regalaría las dos cosas a la vez.
         </Limite>
       </Seccion>
 
-      <Seccion id="penalizacion" titulo="Y si querés, cobrar por la plaza perdida">
+      <Seccion id="penalizacion" titulo="Y si querés, cobrar por el lugar perdido">
         <p>
           Esto es opcional y viene apagado. Podés fijar un importe por cancelación tardía y por no presentarse, con la
           tarjeta que la socia ya tiene guardada. Antes de que se cobre nada, el sistema comprueba tres cosas.
@@ -171,7 +171,7 @@ export default function CancelacionesPage() {
             { titulo: 'Nada cambia hasta que marcás una clase', body: 'Si no encendés la casilla en ninguna, ni siquiera aparece el bloque en las fichas.' },
             { titulo: 'Vale también en mostrador', body: 'Si recepción pudiera saltársela, creerías que la regla se cumple mientras media plantilla la esquiva.' },
             { titulo: 'Retirarla surte efecto ya', body: 'Y si estaba en lista de espera, deja de promocionarse: pasa a la siguiente, sin cancelarle nada.' },
-            { titulo: 'Se suma al resto de reglas', body: 'Una clase puede pedir autorización y además exigir bono activo o antelación mínima.' },
+            { titulo: 'Se suma al resto de reglas', body: 'Una clase puede pedir autorización y además exigir pack activo o antelación mínima.' },
           ]}
         />
       </Seccion>

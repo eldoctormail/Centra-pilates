@@ -82,7 +82,7 @@ export default function AutorPage() {
             <div>
               <div className="bl-prosa">
                 <p>
-                  Centra es un software de gestión para estudios de Pilates y yoga en España: reservas, cobros, bonos y la gestión del equipo, en un solo panel y con una app con la marca de cada estudio para sus alumnas.
+                  Centra es un software de gestión para estudios de Pilates y yoga en España: reservas, cobros, packs y la gestión del equipo, en un solo panel y con una app con la marca de cada estudio para sus alumnas.
                 </p>
               </div>
               <ul className="bl-datos-lista">

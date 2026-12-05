@@ -181,7 +181,7 @@ const articulo: Articulo = {
         {
           t: 'nota',
           titulo: 'Si se cancela la clase',
-          texto: 'Hola, sentimos tener que cancelar la clase de mañana a las 9:00. Te hemos devuelto la sesión y tenés plaza en la de las 19:00 si te viene bien.',
+          texto: 'Hola, sentimos tener que cancelar la clase de mañana a las 9:00. Te hemos devuelto la sesión y tenés lugar en la de las 19:00 si te viene bien.',
         },
         {
           t: 'p',

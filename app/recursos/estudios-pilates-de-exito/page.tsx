@@ -138,7 +138,7 @@ export default function EstudiosPilatesExitoPage() {
             <><strong>Clases que se caen sin avisar</strong> cuando una instructora falta, en vez de resolverse con una sustituta.</>,
             <><strong>Recordatorios que no llegan</strong> o llegan tarde, por email cuando la socia solo mira WhatsApp.</>,
             <><strong>Huecos que se quedan vacíos</strong> en vez de llenarse con lista de espera automática.</>,
-            <><strong>Bonos que caducan sin aviso</strong>, y la socia se entera al intentar reservar.</>,
+            <><strong>Packs que caducan sin aviso</strong>, y la socia se entera al intentar reservar.</>,
           ]}
         />
 

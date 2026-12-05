@@ -92,7 +92,7 @@ export function DebitoCuota({ studioId, suscripcionId, alVolver }: { studioId: s
         </>
       )}
       {estado.estado === 'pausado' && (
-        <p className="t-meta" style={{ margin: 0 }}>En pausa, como tu cuota. Vuelve a cobrar cuando tu cuota se reanude.</p>
+        <p className="t-meta" style={{ margin: 0 }}>En pausa, como tu cuota. Volvé a cobrar cuando tu cuota se reanude.</p>
       )}
       {estado.estado === 'pendiente' && (
         <>

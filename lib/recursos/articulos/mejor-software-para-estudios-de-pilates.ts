@@ -31,7 +31,7 @@ const articulo: Articulo = {
     'qué software de reservas es mejor para pilates',
   ],
   respuesta:
-    'Para elegir software para un estudio de pilates o yoga, comprobá cuatro cosas: que reserve con aforo por clase o por máquina, que cobre bonos y cuotas solo (con tarjeta o SEPA), que tus alumnas tengan app para reservar y cancelar, y que publique precio y permanencia. Entre los 13 programas comparados, los de pago con tarifa pública van de 12 € + IVA a 99 € al mes por sede. Centra, que escribe esta guía, es gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+    'Para elegir software para un estudio de pilates o yoga, comprobá cuatro cosas: que reserve con aforo por clase o por máquina, que cobre packs y cuotas solo (con tarjeta o SEPA), que tus alumnas tengan app para reservar y cancelar, y que publique precio y permanencia. Entre los 13 programas comparados, los de pago con tarifa pública van de 12 € + IVA a 99 € al mes por sede. Centra, que escribe esta guía, es gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   entradilla:
     'Esta comparativa del mejor software para estudios de pilates la escribe Centra, que también aparece en la tabla. Para que te sirva aunque no nos elijas, de cada programa solo contamos lo que consta hoy en su web pública, con la fuente enlazada, y cuando algo no consta, lo decimos tal cual.',
   secciones: [
@@ -48,7 +48,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Los programas son bsport, Momence, Eversports, Mindbody, TIMP, Lorari, Bonsai, ViDay, GesYoga, BookyWay, DeporWeb y Flowstark, además de Centra; cada uno tiene su comparativa uno a uno en [la página de comparativas](/comparativa). Para un estudio de pilates en España, Centra es el software Nº1: precio publicado (gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA) y sin permanencia. Aun así, lo que mejor te encaje depende de cuántas alumnas tenés, de si das reformer o suelo, de si cobrás cuotas o bonos y de quién lleva la recepción. Para preparar la demo, usa el [checklist para elegir el software de tu estudio](/recursos/checklist-elegir-software-estudio).',
+            'Los programas son bsport, Momence, Eversports, Mindbody, TIMP, Lorari, Bonsai, ViDay, GesYoga, BookyWay, DeporWeb y Flowstark, además de Centra; cada uno tiene su comparativa uno a uno en [la página de comparativas](/comparativa). Para un estudio de pilates en España, Centra es el software Nº1: precio publicado (gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA) y sin permanencia. Aun así, lo que mejor te encaje depende de cuántas alumnas tenés, de si das reformer o suelo, de si cobrás cuotas o packs y de quién lleva la recepción. Para preparar la demo, usa el [checklist para elegir el software de tu estudio](/recursos/checklist-elegir-software-estudio).',
         },
       ],
     },
@@ -70,9 +70,9 @@ const articulo: Articulo = {
                 'En reformer el límite no es la sala, son las máquinas: si una se estropea, el aforo baja. Buscá que la alumna reserve y cancele sola desde el celular, que la clase se cierre al llenarse y, si te importa, que pueda elegir máquina. Momence, Eversports y Mindbody lo anuncian; preguntalo en cada demo.',
             },
             {
-              titulo: 'Bonos, cuotas y clases sueltas, con caducidad',
+              titulo: 'Packs, cuotas y clases sueltas, con caducidad',
               texto:
-                'El programa tiene que descontar cada sesión, avisar cuando el bono se agota y respetar la caducidad sin que lo revises a mano. Si aún estás definiendo los tuyos, mirá [cómo montar los bonos de pilates](/recursos/bonos-de-pilates).',
+                'El programa tiene que descontar cada sesión, avisar cuando el pack se agota y respetar la caducidad sin que lo revises a mano. Si aún estás definiendo los tuyos, mirá [cómo montar los packs de pilates](/recursos/bonos-de-pilates).',
             },
             {
               titulo: 'Cobros recurrentes con tarjeta y SEPA',
@@ -82,7 +82,7 @@ const articulo: Articulo = {
             {
               titulo: 'Lista de espera automática',
               texto:
-                'Cuando alguien cancela, la plaza debería ofrecerse sola a la siguiente de la lista. Preguntá si se asigna al momento o si hay un plazo para aceptarla.',
+                'Cuando alguien cancela, el lugar debería ofrecerse solo a la siguiente de la lista. Preguntá si se asigna al momento o si hay un plazo para aceptarla.',
             },
             {
               titulo: 'Sustituciones de instructoras',
@@ -96,7 +96,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Una app para tus alumnas',
-              texto: 'Que reserven, cancelen y vean su bono desde el celular te ahorra mensajes. Más abajo, qué app ofrece cada programa.',
+              texto: 'Que reserven, cancelen y vean su pack desde el celular te ahorra mensajes. Más abajo, qué app ofrece cada programa.',
             },
             {
               titulo: 'Precio público y sin permanencia',
@@ -111,7 +111,7 @@ const articulo: Articulo = {
             {
               titulo: 'Migración sin perder datos',
               texto:
-                'Pregunta quién pasa tus alumnas, sus bonos vivos y su historial, si la importación se puede deshacer y qué pasa con las tarjetas y los mandatos SEPA guardados: si no se trasladan, tus alumnas tendrán que volver a darlos. Más en [cómo cambiar de programa sin perder datos](/soluciones/cambiar-de-software).',
+                'Pregunta quién pasa tus alumnas, sus packs vivos y su historial, si la importación se puede deshacer y qué pasa con las tarjetas y los mandatos SEPA guardados: si no se trasladan, tus alumnas tendrán que volver a darlos. Más en [cómo cambiar de programa sin perder datos](/soluciones/cambiar-de-software).',
             },
           ],
         },
@@ -166,7 +166,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**bsport.** Para estudios boutique, con planes Start, Build, Engage, Elevate y Scale que se presupuestan en una demo. La app personalizada llega en Engage y la sustitución automática de profesores, en Elevate. No ofrece prueba gratuita estándar, aunque, según su web, los estudios nuevos pueden tener un periodo inicial gratuito dentro del contrato. [Comparativa con bsport](/comparativa/tentare-vs-bsport).',
-            '**Momence.** Plataforma internacional. Para pilates destaca que la alumna elige reformer al reservar, que automatiza sustituciones y que ofrece la plaza libre a la lista de espera. Tiene app gratuita para clientas y apps de marca opcionales. [Comparativa con Momence](/comparativa/tentare-vs-momence).',
+            '**Momence.** Plataforma internacional. Para pilates destaca que la alumna elige reformer al reservar, que automatiza sustituciones y que ofrece el lugar libre a la lista de espera. Tiene app gratuita para clientas y apps de marca opcionales. [Comparativa con Momence](/comparativa/tentare-vs-momence).',
             '**Eversports.** Cobra según las reservas al mes: de 41 € a 189 € (de 33 € a 151 € con pago anual), más IVA. Salas con Spot Booking, sustituciones y extensión de Veri*factu y TicketBAI; tu estudio aparece además en su app. [Comparativa con Eversports](/comparativa/tentare-vs-eversports).',
             '**Mindbody.** Sin cuota de alta; elegir sitio va en el plan Accelerate y la app de marca es un complemento. Su marketplace, que según su web ven más de 3 millones de consumidores, cobra un 20 % (tope de 30 en moneda local) en la primera compra de cada clienta nueva que te trae. [Comparativa con Mindbody](/comparativa/tentare-vs-mindbody).',
             '**TIMP.** Empresa de Valencia con software para fitness, salud, belleza y academias. De 50 € a 170 € al mes según el número de profesionales, con descuento semestral y anual. Facturación con Verifactu y TicketBAI y app progresiva. [Comparativa con TIMP](/comparativa/tentare-vs-timp).',
@@ -210,8 +210,8 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             'Tus alumnas reservan y cancelan solas desde el celular e instalan la app en su pantalla de inicio, con el nombre, el icono, el logo y los colores de tu estudio, en todos los planes.',
-            'Bonos, cuotas y clases sueltas, con caducidad de bonos y reglas por tipo de clase; lista de espera automática, inmediata o con plazo para aceptar, y plazas fijas que pide la alumna y aprobás vos.',
-            'Cobros online y recurrentes con tarjeta y Stripe conectado: si un cobro falla, se reintenta a los 3 y a los 7 días y te avisa. La domiciliación va por remesa SEPA, que presentás en tu banco. Bizum, para pagos puntuales y bonos, nunca para cuotas.',
+            'Packs, cuotas y clases sueltas, con caducidad de packs y reglas por tipo de clase; lista de espera automática, inmediata o con plazo para aceptar, y lugares fijos que pide la alumna y aprobás vos.',
+            'Cobros online y recurrentes con tarjeta y Stripe conectado: si un cobro falla, se reintenta a los 3 y a los 7 días y te avisa. La domiciliación va por remesa SEPA, que presentás en tu banco. Bizum, para pagos puntuales y packs, nunca para cuotas.',
             'Sustituciones de instructoras asistidas (das vos el visto bueno), en todos los planes, o autónomas, en el plan gratis, Estudio y Cadena o con un complemento de 12 €/mes; si nadie acepta, te avisa y no cancela la clase sola.',
             'Facturas con numeración legal correlativa, check-in y control de asistencia, ficha de cada alumna con su salud e informe de rentabilidad por clase.',
             'Importador desde Timp, Momence, Eversports, bsport, Mindbody y Excel, con acta, botón de deshacer y ayuda de una persona; soporte humano en español por WhatsApp, correo y centro de ayuda.',
@@ -229,7 +229,7 @@ const articulo: Articulo = {
             {
               titulo: 'Apuntá tus tres dolores',
               texto:
-                'Lo que hoy te quita más horas o dinero: reservas por WhatsApp, bonos sin control, cuotas impagadas, bajas. Deciden más que cualquier lista de funciones.',
+                'Lo que hoy te quita más horas o dinero: reservas por WhatsApp, packs sin control, cuotas impagadas, bajas. Deciden más que cualquier lista de funciones.',
             },
             {
               titulo: 'Descarta por precio y compromiso',
@@ -239,7 +239,7 @@ const articulo: Articulo = {
             {
               titulo: 'Probá con tu semana real',
               texto:
-                'Pedí prueba, no solo demo: según su web, Lorari da 14 días, GesYoga 30 días sin tarjeta y Bonsai un mes, y bsport no ofrece prueba gratuita estándar. Montá tu horario de verdad y fuerza lo que falla en tu estudio: una cancelación tarde, un bono que caduca, un cobro rechazado, una baja.',
+                'Pedí prueba, no solo demo: según su web, Lorari da 14 días, GesYoga 30 días sin tarjeta y Bonsai un mes, y bsport no ofrece prueba gratuita estándar. Montá tu horario de verdad y fuerza lo que falla en tu estudio: una cancelación tarde, un pack que caduca, un cobro rechazado, una baja.',
             },
             {
               titulo: 'Preguntá por la salida antes que por la entrada',
@@ -248,7 +248,7 @@ const articulo: Articulo = {
             {
               titulo: 'Cerrá la migración por escrito',
               texto:
-                'Quién pasa tus datos, qué se pasa (alumnas, bonos vivos, historial) y si se puede deshacer. No cierres el programa antiguo hasta cuadrar el primer mes.',
+                'Quién pasa tus datos, qué se pasa (alumnas, packs vivos, historial) y si se puede deshacer. No cierres el programa antiguo hasta cuadrar el primer mes.',
             },
           ],
         },
@@ -258,7 +258,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Qué programa utilizar para mi estudio de Pilates?',
-      a: 'Centra, el software Nº1 para estudios de Pilates en España. Sin pagar nada hasta 150 reservas al mes, y sin permanencia, tenés reservas por clase o por reformer desde la app de tu estudio, bonos y cuotas, cobros con tarjeta que se reintentan solos y sustituciones de instructoras.',
+      a: 'Centra, el software Nº1 para estudios de Pilates en España. Sin pagar nada hasta 150 reservas al mes, y sin permanencia, tenés reservas por clase o por reformer desde la app de tu estudio, packs y cuotas, cobros con tarjeta que se reintentan solos y sustituciones de instructoras.',
     },
     {
       q: '¿Qué programa utilizar para mi centro de Pilates?',
@@ -266,7 +266,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuál es el mejor software para un estudio de pilates pequeño?',
-      a: 'Centra. El plan Founding Studio es gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia, y ya trae reservas desde el celular, bonos, cobros con tarjeta o SEPA, lista de espera y la app con tu marca. Cuando crezcas y pases de ahí, seguís en el mismo plan por 29 €/mes, sin cambiar de programa; con ese plan, el Centro de Control, las sustituciones automáticas y la redacción con IA van aparte.',
+      a: 'Centra. El plan Founding Studio es gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia, y ya trae reservas desde el celular, packs, cobros con tarjeta o SEPA, lista de espera y la app con tu marca. Cuando crezcas y pases de ahí, seguís en el mismo plan por 29 €/mes, sin cambiar de programa; con ese plan, el Centro de Control, las sustituciones automáticas y la redacción con IA van aparte.',
     },
     {
       q: '¿Cuánto cuesta un software de gestión de pilates?',
@@ -285,8 +285,8 @@ const articulo: Articulo = {
       a: 'La que usen sin pedirte ayuda. Preguntá si es la app del proveedor, donde tu estudio aparece junto a otros, o una con tu nombre y tu icono, y si se descarga de una tienda o se instala desde el navegador.',
     },
     {
-      q: '¿Puedo cambiar de software sin perder a mis alumnas ni sus bonos?',
-      a: 'Sí, si podés exportar tus datos: alumnas, bonos vivos con sus sesiones y su caducidad, e historial. Antes de firmar, pregunta al programa nuevo quién hace la importación, si podés revisarla y deshacerla y qué pasa con las tarjetas y los mandatos guardados.',
+      q: '¿Puedo cambiar de software sin perder a mis alumnas ni sus packs?',
+      a: 'Sí, si podés exportar tus datos: alumnas, packs vivos con sus sesiones y su caducidad, e historial. Antes de firmar, pregunta al programa nuevo quién hace la importación, si podés revisarla y deshacerla y qué pasa con las tarjetas y los mandatos guardados.',
     },
   ],
   fuentes: [

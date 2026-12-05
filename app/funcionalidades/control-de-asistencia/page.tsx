@@ -30,7 +30,7 @@ const FAQ = [
   },
   {
     q: '¿Puede alguien colarse con una captura del QR de otra?',
-    a: 'El QR solo dice quién es: al escanearlo, Centra comprueba en ese momento si ella tiene plaza en esa clase, y si no la tiene no entra nadie. Quien escanea ve su nombre y su foto para comparar, un segundo escaneo avisa de que ya había entrado, y la alumna puede generar un QR nuevo desde su app si ha compartido una captura. En los estudios con Kisi la puerta no se abre sola: la abre quien está mirando.',
+    a: 'El QR solo dice quién es: al escanearlo, Centra comprueba en ese momento si ella tiene lugar en esa clase, y si no lo tiene no entra nadie. Quien escanea ve su nombre y su foto para comparar, un segundo escaneo avisa de que ya había entrado, y la alumna puede generar un QR nuevo desde su app si ha compartido una captura. En los estudios con Kisi la puerta no se abre sola: la abre quien está mirando.',
   },
   {
     q: '¿Puedo cobrar por no presentarse?',
@@ -44,13 +44,13 @@ export default function AsistenciaPage() {
       path={PATH}
       busqueda="Control de asistencia para clases de Pilates y yoga"
       h1={<>Reservar no es venir.</>}
-      intro={<>Cada alumna lleva su QR en la app: lo escaneáis en la puerta y Centra comprueba en ese momento si tiene plaza en su clase. O no escaneáis nada y la asistencia se marca sola. Y enterate de quién reserva y falla antes de que se te note en el aforo.</>}
+      intro={<>Cada alumna lleva su QR en la app: lo escaneáis en la puerta y Centra comprueba en ese momento si tiene lugar en su clase. O no escaneáis nada y la asistencia se marca sola. Y enterate de quién reserva y falla antes de que se te note en el aforo.</>}
       chips={['QR de acceso de cada alumna', 'Marcado automático al terminar', 'Riesgo de plantón graduado']}
       visual={<SemaforoDelAcceso />}
     >
-      <Seccion id="problema" titulo="La diferencia entre plazas vendidas y plazas ocupadas">
+      <Seccion id="problema" titulo="La diferencia entre lugares vendidos y lugares ocupados">
         <Entradilla>
-          Una clase con diez reservas y siete personas en la sala no es una clase llena: es una clase en la que tres plazas
+          Una clase con diez reservas y siete personas en la sala no es una clase llena: es una clase en la que tres lugares
           se quedaron sin nadie y sin nadie a quien ofrecérselas.
         </Entradilla>
         <p>
@@ -85,13 +85,13 @@ export default function AsistenciaPage() {
         </p>
         <p>
           Lo importante pasa al escanearlo. Centra mira <strong>en ese momento</strong> su reserva para la clase de ahora:
-          con reserva confirmada o plaza fija, entra; si está pendiente de aprobación, tiene la ficha desactivada o un
+          con reserva confirmada o lugar fijo, entra; si está pendiente de aprobación, tiene la ficha desactivada o un
           recibo impagado, decide quien escanea; sin reserva, con la reserva cancelada o en lista de espera, no entra, y la
           pantalla dice por qué.
         </p>
         <Rejilla
           items={[
-            { titulo: 'Una captura no basta', body: 'Solo sirve si su dueña tiene plaza en ese momento. Quien escanea ve su nombre y su foto, un segundo escaneo avisa de que ya había entrado, y la alumna puede cambiar su QR desde la app si lo ha compartido.' },
+            { titulo: 'Una captura no basta', body: 'Solo sirve si su dueña tiene lugar en ese momento. Quien escanea ve su nombre y su foto, un segundo escaneo avisa de que ya había entrado, y la alumna puede cambiar su QR desde la app si lo ha compartido.' },
             { titulo: 'Enseñarlo no marca nada', body: 'Marcar la asistencia lo hace el estudio al leerlo, nunca la alumna desde su celular. La asistencia da recompensas, y lo que da algo no puede otorgárselo quien lo recibe.' },
             { titulo: 'La puerta la abre una persona', body: 'Con una cerradura Kisi conectada, tras un acceso permitido aparece «Abrir la puerta». El QR no la abre solo: así una captura no abre el estudio con recepción vacía.' },
           ]}

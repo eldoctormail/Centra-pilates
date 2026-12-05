@@ -199,7 +199,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En el software, Centra cubre lo que en algunas franquicias pone la central: tus alumnas reservan y cancelan solas desde el celular, vendés bonos y cuotas, cobrás de forma recurrente con tarjeta a través de Stripe o por remesa SEPA en tu banco, la lista de espera funciona sola y gestionás las sustituciones de instructoras con tu visto bueno. Es gratis hasta 150 reservas al mes, sin permanencia, y si abrís más sedes, el plan Cadena, de 249 €/mes con IVA, las reúne en [un solo acceso](/funcionalidades/multi-centro).',
+            'En el software, Centra cubre lo que en algunas franquicias pone la central: tus alumnas reservan y cancelan solas desde el celular, vendés packs y cuotas, cobrás de forma recurrente con tarjeta a través de Stripe o por remesa SEPA en tu banco, la lista de espera funciona sola y gestionás las sustituciones de instructoras con tu visto bueno. Es gratis hasta 150 reservas al mes, sin permanencia, y si abrís más sedes, el plan Cadena, de 249 €/mes con IVA, las reúne en [un solo acceso](/funcionalidades/multi-centro).',
         },
       ],
     },
@@ -297,7 +297,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Si montás tu propio estudio, empieza con el sistema listo',
     texto:
-      'Reservas desde el celular, bonos, cobros recurrentes, lista de espera y sustituciones en un solo programa. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+      'Reservas desde el celular, packs, cobros recurrentes, lista de espera y sustituciones en un solo programa. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Las condiciones de las franquicias cambian: reconfirmar la tabla en cada revisión. La ficha de Nexes en Tormo Franquicias es de 2023.',

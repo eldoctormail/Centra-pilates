@@ -18,7 +18,7 @@ const ANTES = dic({
   nueva: 'nuevo', nuevas: 'nuevos', próxima: 'próximo', próximas: 'próximos',
   primera: 'primer', primeras: 'primeros', última: 'último', últimas: 'últimos',
   otra: 'otro', otras: 'otros', ninguna: 'ningún', alguna: 'algún', algunas: 'algunos',
-  misma: 'mismo', mismas: 'mismos', toda: 'todo', todas: 'todos',
+  misma: 'mismo', mismas: 'mismos', toda: 'todo', todas: 'todos', propia: 'propio', propias: 'propios',
   nuestra: 'nuestro', nuestras: 'nuestros', vuestra: 'su',
   siguiente: 'siguiente', cada: 'cada', tu: 'tu', tus: 'tus', su: 'su', sus: 'sus', mi: 'mi', mis: 'mis',
   dicha: 'dicho', cuya: 'cuyo', cuántas: 'cuántos', muchas: 'muchos', pocas: 'pocos',
@@ -54,8 +54,9 @@ const conCaso = (modelo, palabra) => {
   return palabra;
 };
 
-function masculinoDetras(w) {
+function masculinoDetras(w, extra = {}) {
   const k = w.toLowerCase();
+  if (Object.hasOwn(extra, k)) return conCaso(w, extra[k]);
   if (DESPUES[k]) return conCaso(w, DESPUES[k]);
   const m = PARTICIPIO.exec(k);
   if (m && m[1].length >= 3 && !NO_PARTICIPIO.has(k.replace(/s$/, ''))) return conCaso(w, `${m[1]}${m[2] === 'ada' ? 'ado' : 'ido'}${m[3]}`);
@@ -68,22 +69,41 @@ const RE_CITA = /(?<![\p{L}\p{N}_\-/.#@=?&])(cita|citas|Cita|Citas|CITA|CITAS)(?
 
 export function citaATurno(texto) {
   if (!/cita/i.test(texto)) return texto;
+  return femeninoAMasculino(texto, {
+    re: RE_CITA, singular: 'turno', plural: 'turnos',
+    // «se cita», «te cita», «El aviso cita el artículo»: el verbo citar, se deja.
+    saltar: (antes, tras, w, plural, desde) => {
+      const previa = (/(\p{L}+)\s+$/u.exec(antes) || [])[1]?.toLowerCase();
+      const esVerbo = !plural && /^\s+(?:el|la|los|las|este|esta|estos|estas|un|una|expresamente|textualmente)(?![\p{L}])/u.test(tras)
+        && (previa === undefined ? antes.trim() !== '' || desde > 0 : !(previa in ANTES) && !PREPOSICIONES.has(previa));
+      return esVerbo || (/(?:^|[^\p{L}])(?:se|te|me|lo|le|les|nos|los|las)\s+$/u.test(antes) && !plural) || /Square\s+$/u.test(antes);
+    },
+  });
+}
+
+/**
+ * Cambia un sustantivo femenino por uno masculino (cita → turno, plaza → lugar)
+ * y ajusta lo que concuerda alrededor: hasta dos palabras antes y una después.
+ * `re` encuentra la palabra (con flag g); `saltar` dice si un caso concreto no
+ * es el sustantivo y se deja como está.
+ * @param {string} texto
+ * @param {{ re: RegExp, singular: string, plural: string, despues?: Record<string,string>,
+ *   saltar?: (antes: string, tras: string, w: string, plural: boolean, desde: number) => boolean }} op
+ */
+export function femeninoAMasculino(texto, op) {
   const s = texto;
+  const extraDespues = op.despues ?? {};
   let salida = '';
   let desde = 0;
-  for (const m of s.matchAll(RE_CITA)) {
+  for (const m of s.matchAll(op.re)) {
     const ini = m.index;
     const fin = ini + m[0].length;
     // Lo de antes que todavía no se ha copiado: ahí se ajustan hasta dos palabras.
     let antes = s.slice(desde, ini);
     const w = m[0];
     const plural = /s$/i.test(w);
-    // «se cita», «te cita»: el verbo citar, se deja.
     const tras = s.slice(fin);
-    const previa = (/(\p{L}+)\s+$/u.exec(antes) || [])[1]?.toLowerCase();
-    const esVerbo = !plural && /^\s+(?:el|la|los|las|este|esta|estos|estas|un|una|expresamente|textualmente)(?![\p{L}])/u.test(tras)
-      && (previa === undefined ? antes.trim() !== '' || desde > 0 : !(previa in ANTES) && !PREPOSICIONES.has(previa));
-    if (esVerbo || /(?:^|[^\p{L}])(?:se|te|me|lo|le|les|nos|los|las)\s+$/u.test(antes) && !plural || /Square\s+$/u.test(antes)) {
+    if (op.saltar?.(antes, tras, w, plural, desde)) {
       salida += antes + w; desde = fin; continue;
     }
     // Se recorre hacia atrás: «cabeza» es lo que queda por mirar y «cola», lo ya
@@ -115,17 +135,17 @@ export function citaATurno(texto) {
     }
     antes = cabeza + cola;
     salida += antes;
-    salida += conCaso(w, plural ? 'turnos' : 'turno');
+    salida += conCaso(w, plural ? op.plural : op.singular);
     // Una palabra de detrás.
     const md = /^(\s+(?:ya\s+|no\s+)?)(\p{L}+)(?![\p{L}])/u.exec(tras);
     desde = fin;
     const mv = /^(\s+(?:ya\s+|no\s+)?(?:está|estaba|estará|queda|quedó|quedará|fue|será|sigue|seguirá|ha sido|es)\s+(?:ya\s+|bien\s+)?)(\p{L}+)(?![\p{L}])/u.exec(tras);
     const mvp = /^(\s+(?:ya\s+|no\s+)?(?:están|estaban|quedan|quedaron|fueron|serán|siguen|son)\s+(?:ya\s+)?)(\p{L}+)(?![\p{L}])/u.exec(tras);
     const pred = plural ? mvp : mv;
-    if (pred && masculinoDetras(pred[2])) {
-      salida += pred[1] + masculinoDetras(pred[2]); desde = fin + pred[0].length;
+    if (pred && masculinoDetras(pred[2], extraDespues)) {
+      salida += pred[1] + masculinoDetras(pred[2], extraDespues); desde = fin + pred[0].length;
     } else if (md) {
-      const n = masculinoDetras(md[2]);
+      const n = masculinoDetras(md[2], extraDespues);
       if (n) { salida += md[1] + n; desde = fin + md[0].length; }
     }
   }

@@ -81,7 +81,7 @@ export function LineaDeVida() {
   const hitos = [
     { t: 'Alta', d: 'Marzo · vino por una recomendación', c: '#3E6B52' },
     { t: 'Primera clase', d: 'Reformer iniciación, con Marta', c: '#3E6B52' },
-    { t: 'Bono 10', d: 'Comprado en abril · quedan 3 sesiones', c: '#3E7C86' },
+    { t: 'Pack 10', d: 'Comprado en abril · quedan 3 sesiones', c: '#3E7C86' },
     { t: 'Molestia lumbar', d: 'Junio · adaptaciones activas, semáforo ámbar', c: '#C79A2E' },
     { t: 'Tres semanas sin venir', d: 'La regla de ausencia ya le ha escrito', c: '#C2503A' },
   ];

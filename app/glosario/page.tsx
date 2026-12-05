@@ -44,7 +44,7 @@ const CATEGORIAS: { id: CategoriaId; nombre: string; icon: LucideIcon }[] = [
   { id: 'modelo', nombre: 'Modelo de estudio y disciplinas', icon: Sparkles },
   { id: 'reservas', nombre: 'Reservas, aforo y cancelaciones', icon: CalendarCheck },
   { id: 'equipo', nombre: 'Equipo e instructoras', icon: Users },
-  { id: 'cobros', nombre: 'Cobros, bonos y fiscalidad', icon: Receipt },
+  { id: 'cobros', nombre: 'Cobros, packs y fiscalidad', icon: Receipt },
   { id: 'seguridad', nombre: 'Seguridad y datos de la alumna', icon: ShieldCheck },
 ];
 
@@ -54,7 +54,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'producto',
     name: 'Software de gestión para estudios de Pilates',
     description:
-      'Aplicación que centraliza las tareas administrativas de un estudio de Pilates: reservas de clases, cobros y facturación, ficha de cada alumna (historial, bonos, lesiones), calendario de salas e instructoras, y comunicación automática (recordatorios, avisos de cambios).',
+      'Aplicación que centraliza las tareas administrativas de un estudio de Pilates: reservas de clases, cobros y facturación, ficha de cada alumna (historial, packs, lesiones), calendario de salas e instructoras, y comunicación automática (recordatorios, avisos de cambios).',
     extra: 'Sustituye la combinación habitual de agenda en papel o Excel, un grupo de WhatsApp para coordinar al equipo, y una hoja aparte para llevar los cobros.',
   },
   {
@@ -62,7 +62,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'producto',
     name: 'CRM para estudios de Pilates',
     description:
-      'Sistema que centraliza el historial de cada alumna —asistencia, bonos, comunicaciones, notas— para que el estudio pueda gestionar la relación con ella más allá de la reserva puntual: recordatorios de renovación, seguimiento de inactividad, avisos personalizados.',
+      'Sistema que centraliza el historial de cada alumna —asistencia, packs, comunicaciones, notas— para que el estudio pueda gestionar la relación con ella más allá de la reserva puntual: recordatorios de renovación, seguimiento de inactividad, avisos personalizados.',
   },
   {
     slug: 'app-de-marca-pwa',
@@ -94,14 +94,14 @@ const TERMINOS_ESPANA: Termino[] = [
     name: 'Pilates reformer',
     description:
       'Modalidad de pilates que se practica sobre una máquina con muelles y una plataforma deslizante — el "reformer" — que agrega resistencia variable al ejercicio. Se diferencia del pilates mat (en el suelo, sin máquina) en el coste de la clase y el aforo por sala.',
-    guia: { href: '/recursos/precios-reformer-mat', label: 'Reformer vs. mat: coste por plaza y precio' },
+    guia: { href: '/recursos/precios-reformer-mat', label: 'Reformer vs. mat: coste por lugar y precio' },
   },
   {
     slug: 'pilates-mat',
     categoria: 'modelo',
     name: 'Pilates mat (suelo)',
     description:
-      'Modalidad de pilates que se practica en el suelo, sobre una esterilla y a veces con accesorios pequeños (aro, pelota, banda). El aforo lo limita el espacio de la sala, no el número de máquinas, por eso la plaza cuesta menos que en reformer.',
+      'Modalidad de pilates que se practica en el suelo, sobre una esterilla y a veces con accesorios pequeños (aro, pelota, banda). El aforo lo limita el espacio de la sala, no el número de máquinas, por eso el lugar cuesta menos que en reformer.',
     extra: 'En los estudios españoles que venden los dos formatos con la misma tarifa, el reformer cuesta de 1,27 a 2,2 veces el suelo.',
     guia: { href: '/recursos/precio-clase-de-pilates', label: 'Precio de una clase de pilates' },
   },
@@ -126,7 +126,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'reservas',
     name: 'Lista de espera automática',
     description:
-      'Función de un software de reservas que, cuando una clase está completa y alguien cancela, ofrece automáticamente la plaza liberada a la siguiente persona anotada en la lista de espera, sin que el estudio tenga que intervenir a mano.',
+      'Función de un software de reservas que, cuando una clase está completa y alguien cancela, ofrece automáticamente el lugar liberado a la siguiente persona anotada en la lista de espera, sin que el estudio tenga que intervenir a mano.',
     guia: { href: '/funcionalidades/lista-de-espera', label: 'Cómo funciona la lista de espera automática' },
   },
   {
@@ -134,7 +134,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'reservas',
     name: 'Tasa de ocupación de una clase',
     description:
-      'Porcentaje de plazas reservadas sobre las plazas que se ofrecen, por clase, por franja o en todo el horario. Es el número que más mueve la rentabilidad de un estudio, porque los costes de una clase son casi los mismos esté llena o a medias.',
+      'Porcentaje de lugares reservados sobre los lugares que se ofrecen, por clase, por franja o en todo el horario. Es el número que más mueve la rentabilidad de un estudio, porque los costes de una clase son casi los mismos esté llena o a medias.',
     guia: { href: '/recursos/precios-reformer-mat', label: 'Cuánto factura un reformer según la ocupación' },
   },
   {
@@ -156,7 +156,7 @@ const TERMINOS_ESPANA: Termino[] = [
   {
     slug: 'plaza-fija',
     categoria: 'reservas',
-    name: 'Plaza fija',
+    name: 'Lugar fijo',
     description:
       'Reserva recurrente de una alumna en el mismo horario semanal, sin tener que reservar clase a clase. Suele combinarse con un sistema de recuperaciones para las semanas en las que la alumna no puede asistir.',
   },
@@ -165,15 +165,15 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'reservas',
     name: 'Recuperación de clase',
     description:
-      'Sesión que una alumna con plaza fija o bono puede usar más adelante cuando falta a su horario habitual, en lugar de perder esa sesión sin más. El estudio define las condiciones: en cuánto tiempo, en qué otros horarios y con qué límite.',
+      'Sesión que una alumna con lugar fijo o pack puede usar más adelante cuando falta a su horario habitual, en lugar de perder esa sesión sin más. El estudio define las condiciones: en cuánto tiempo, en qué otros horarios y con qué límite.',
   },
   {
     slug: 'ventana-de-cancelacion',
     categoria: 'reservas',
     name: 'Ventana de cancelación',
     description:
-      'Plazo mínimo antes del inicio de una clase dentro del cual una alumna puede cancelar su reserva sin penalización y recuperando su sesión o su plaza en el bono. Cancelar fuera de esa ventana suele tratarse como si hubiera asistido.',
-    guia: { href: '/funcionalidades/cancelaciones-y-politicas', label: 'Qué pasa con el bono y la plaza al cancelar' },
+      'Plazo mínimo antes del inicio de una clase dentro del cual una alumna puede cancelar su reserva sin penalización y recuperando su sesión o su lugar en el pack. Cancelar fuera de esa ventana suele tratarse como si hubiera asistido.',
+    guia: { href: '/funcionalidades/cancelaciones-y-politicas', label: 'Qué pasa con el pack y el lugar al cancelar' },
   },
   {
     slug: 'penalizacion-no-show',
@@ -211,25 +211,25 @@ const TERMINOS_ESPANA: Termino[] = [
   {
     slug: 'bono-vs-suscripcion',
     categoria: 'cobros',
-    name: 'Bono de clases vs. suscripción',
+    name: 'Pack de clases vs. suscripción',
     description:
-      'Dos modelos de cobro habituales en un estudio. Un bono es un paquete cerrado de sesiones que se consumen y caducan; una suscripción es un cobro recurrente —normalmente mensual— que da acceso a un número de clases o ilimitado mientras esté activa.',
+      'Dos modelos de cobro habituales en un estudio. Un pack es un paquete cerrado de sesiones que se consumen y caducan; una suscripción es un cobro recurrente —normalmente mensual— que da acceso a un número de clases o ilimitado mientras esté activa.',
     extra: 'Difieren en cómo se comporta la caja del estudio (ingreso puntual vs. recurrente) y en el nivel de compromiso que asume la alumna.',
   },
   {
     slug: 'caducidad-del-bono',
     categoria: 'cobros',
-    name: 'Caducidad de un bono de clases',
+    name: 'Caducidad de un pack de clases',
     description:
-      'Plazo en el que la alumna tiene que gastar las sesiones de un bono; pasado ese plazo, las que queden se pierden. Tiene que constar por escrito antes de la venta. En 8 de cada 10 estudios españoles revisados que publican el plazo, el bono de 10 sesiones caduca entre los 2 y los 4 meses.',
-    guia: { href: '/recursos/bonos-de-pilates', label: 'Qué caducidad poner a un bono de pilates' },
+      'Plazo en el que la alumna tiene que gastar las sesiones de un pack; pasado ese plazo, las que queden se pierden. Tiene que constar por escrito antes de la venta. En 8 de cada 10 estudios españoles revisados que publican el plazo, el pack de 10 sesiones caduca entre los 2 y los 4 meses.',
+    guia: { href: '/recursos/bonos-de-pilates', label: 'Qué caducidad poner a un pack de pilates' },
   },
   {
     slug: 'clase-suelta',
     categoria: 'cobros',
     name: 'Clase suelta',
     description:
-      'Una sola sesión que se paga sin bono ni cuota, para quien viene de forma puntual o a probar. Es la opción más cara por sesión: en reformer en grupo, 25 € de mediana en los estudios españoles revisados, frente a 18,75 € con una cuota de una clase semanal.',
+      'Una sola sesión que se paga sin pack ni cuota, para quien viene de forma puntual o a probar. Es la opción más cara por sesión: en reformer en grupo, 25 € de mediana en los estudios españoles revisados, frente a 18,75 € con una cuota de una clase semanal.',
     guia: { href: '/recursos/precio-clase-de-pilates', label: 'Precio de una clase de pilates' },
   },
   {
@@ -237,7 +237,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'cobros',
     name: 'Cobro recurrente y domiciliación SEPA',
     description:
-      'Cobro automático y periódico de una cuota o bono con una tarjeta guardada o una cuenta bancaria domiciliada (SEPA), sin que la alumna tenga que pagar a mano cada mes. Incluye normalmente reintentos automáticos cuando un cobro falla antes de darlo por impagado.',
+      'Cobro automático y periódico de una cuota o pack con una tarjeta guardada o una cuenta bancaria domiciliada (SEPA), sin que la alumna tenga que pagar a mano cada mes. Incluye normalmente reintentos automáticos cuando un cobro falla antes de darlo por impagado.',
     guia: { href: '/funcionalidades/cobros-recurrentes', label: 'Cobro recurrente, SEPA y recuperación de impagos' },
   },
   {
@@ -245,7 +245,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'cobros',
     name: 'Margen de contribución por clase',
     description:
-      'Diferencia entre lo que ingresa una clase concreta —repartiendo el precio de bonos y cuotas entre las sesiones que cubren— y el coste de la instructora que la imparte, calculado con su tarifa por hora real. Sirve para ver qué clases dan dinero de verdad, no solo cuáles se llenan.',
+      'Diferencia entre lo que ingresa una clase concreta —repartiendo el precio de packs y cuotas entre las sesiones que cubren— y el coste de la instructora que la imparte, calculado con su tarifa por hora real. Sirve para ver qué clases dan dinero de verdad, no solo cuáles se llenan.',
     guia: { href: '/funcionalidades/informes-y-rentabilidad', label: 'Informes de rentabilidad y margen por clase' },
   },
   {
@@ -253,8 +253,8 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'cobros',
     name: 'Plan por tipo de clase',
     description:
-      'Bono o suscripción que solo da acceso a un tipo concreto de clase —por ejemplo, solo reformer— en lugar de a todo el catálogo del estudio. Permite precios distintos según el coste real de cada tipo de clase.',
-    guia: { href: '/funcionalidades/bonos-y-membresias', label: 'Bonos, cuotas y planes por tipo de clase' },
+      'Pack o suscripción que solo da acceso a un tipo concreto de clase —por ejemplo, solo reformer— en lugar de a todo el catálogo del estudio. Permite precios distintos según el coste real de cada tipo de clase.',
+    guia: { href: '/funcionalidades/bonos-y-membresias', label: 'Packs, cuotas y planes por tipo de clase' },
   },
   {
     slug: 'verifactu',

@@ -58,10 +58,10 @@ const METODO = [
 
 const DATOS_PROPIOS = [
   { href: '/recursos/precio-clase-de-pilates', titulo: 'Precio de una clase de pilates', texto: 'Lo que cobran 32 estudios de 8 ciudades por reformer, suelo y privada.' },
-  { href: '/recursos/bonos-de-pilates', titulo: 'Bonos de pilates', texto: 'Tamaños, descuentos y caducidades reales, con una calculadora de precios.' },
+  { href: '/recursos/bonos-de-pilates', titulo: 'Packs de pilates', texto: 'Tamaños, descuentos y caducidades reales, con una calculadora de precios.' },
   { href: '/recursos/rentabilidad-estudio-de-pilates', titulo: 'Rentabilidad de un estudio', texto: 'La cuenta completa y una calculadora del punto de equilibrio.' },
-  { href: '/recursos/precios-reformer-mat', titulo: 'Reformer vs. mat', texto: 'Coste por plaza y cuánto factura un reformer según la ocupación.' },
-  { href: '/soluciones/estudio-de-pilates-reformer', titulo: 'Calculadora de plazas vacías', texto: 'Lo que cuestan al mes las plazas de reformer que no se reservan.' },
+  { href: '/recursos/precios-reformer-mat', titulo: 'Reformer vs. mat', texto: 'Coste por lugar y cuánto factura un reformer según la ocupación.' },
+  { href: '/soluciones/estudio-de-pilates-reformer', titulo: 'Calculadora de lugares vacíos', texto: 'Lo que cuestan al mes los lugares de reformer que no se reservan.' },
   { href: '/comparativa', titulo: 'Comparativa de 13 programas', texto: 'Precio, permanencia y funciones, con lo que consta en la web de cada uno.' },
 ];
 
@@ -93,7 +93,7 @@ export default function SobreTentarePage() {
         <div className="st-ancho">
           <h1 className="st-h1">Sobre Centra.</h1>
           <p className="st-entrada">
-            Centra es un software de gestión para estudios de Pilates y yoga en {ES ? 'España' : 'Argentina'}: reservas, cobros, bonos y sustituciones de instructoras, en un solo panel y con una app con la marca de cada estudio para sus alumnas.
+            Centra es un software de gestión para estudios de Pilates y yoga en {ES ? 'España' : 'Argentina'}: reservas, cobros, packs y sustituciones de instructoras, en un solo panel y con una app con la marca de cada estudio para sus alumnas.
           </p>
         </div>
       </header>

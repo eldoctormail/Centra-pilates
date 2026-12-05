@@ -75,7 +75,7 @@ export function CuatroFormasDeMarcar() {
 
 export function SemaforoDelAcceso() {
   const filas = [
-    { c: '#4E9E7F', t: 'Acceso permitido', d: 'Reserva confirmada o plaza fija para la clase de ahora. Si pasáis lista, queda marcada.' },
+    { c: '#4E9E7F', t: 'Acceso permitido', d: 'Reserva confirmada o lugar fijo para la clase de ahora. Si pasáis lista, queda marcada.' },
     { c: '#D9A441', t: 'Revisar', d: 'Pendiente de aprobación, ficha desactivada o un recibo impagado: decidí quien escanea.' },
     { c: '#C2503A', t: 'Acceso denegado', d: 'Sin reserva, cancelada, en lista de espera o de otra clase. La pantalla dice por qué.' },
   ];

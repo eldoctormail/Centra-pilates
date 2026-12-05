@@ -67,12 +67,13 @@ export function FacturacionArgentina({ path }: { path: string }) {
             ['PDF con el QR de ARCA', 'Sí'],
             ['Entorno de prueba, sin validez fiscal', 'Sí'],
             ['Emitirla sola al cobrar', 'No: se emite desde el recibo, con un botón'],
-            ['Notas de crédito', 'Todavía no'],
+            ['Nota de crédito de lo que devolvés', 'Sí, desde el mismo recibo'],
           ]}
         />
         <Limite titulo="Dónde está el límite, dicho claro">
-          Hoy la factura se emite a mano desde cada recibo cobrado, y las notas de crédito todavía no están: si devolvés un
-          pago, la nota de crédito la hacés desde ARCA. Nada de esto es asesoramiento fiscal; el encaje con tu situación lo
+          Hoy la factura se emite a mano desde cada recibo cobrado: no sale sola cuando la alumna paga. Si devolvés un pago
+          facturado, la nota de crédito de lo devuelto se emite desde el mismo recibo; para corregir una factura sin
+          devolución, la nota la hacés desde ARCA. Nada de esto es asesoramiento fiscal; el encaje con tu situación lo
           confirma tu contador.
         </Limite>
       </Seccion>

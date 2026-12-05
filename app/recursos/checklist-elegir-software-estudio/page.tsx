@@ -40,9 +40,9 @@ const TOC = [
 ];
 
 const CRITERIOS: [string, string, string][] = [
-  ['Reservas y aforo', 'En reformer la plaza es una máquina; en yoga o mat, un sitio en la sala. Si el aforo es un número global, se te cuelan o se te quedan huecos.', '¿El aforo se fija por sala o por máquina, o es un número por clase?'],
-  ['Lista de espera', 'Una plaza libre a última hora es dinero perdido si nadie la ofrece a tiempo.', '¿Se ofrece sola a la siguiente? ¿Hay plazo para aceptarla?'],
-  ['Bonos y cuotas', 'Casi todos los estudios venden bonos, cuotas y clases sueltas a la vez.', '¿Caducidad, pausas y planes limitados a un tipo de clase, todo en el mismo sitio?'],
+  ['Reservas y aforo', 'En reformer el lugar es una máquina; en yoga o mat, un sitio en la sala. Si el aforo es un número global, se te cuelan o se te quedan huecos.', '¿El aforo se fija por sala o por máquina, o es un número por clase?'],
+  ['Lista de espera', 'Un lugar libre a última hora es dinero perdido si nadie lo ofrece a tiempo.', '¿Se ofrece sola a la siguiente? ¿Hay plazo para aceptarla?'],
+  ['Packs y cuotas', 'Casi todos los estudios venden packs, cuotas y clases sueltas a la vez.', '¿Caducidad, pausas y planes limitados a un tipo de clase, todo en el mismo sitio?'],
   ['Cobros', 'Lo que se cobra a mano se olvida; lo que falla, se reintenta.', '¿Tarjeta y domiciliación SEPA? ¿Qué pasa con un pago que falla?'],
   ['Facturas', 'En España hacen falta facturas con numeración legal, no solo recibos.', '¿Numeración correlativa? ¿Cómo lo resuelven con Veri*Factu?'],
   ['App y reserva online', 'La alumna reserva desde el celular y tu web no debería mandarla a otra página.', '¿App con tu marca? ¿Widget para incrustar en tu web?'],
@@ -55,7 +55,7 @@ const CRITERIOS: [string, string, string][] = [
 const FAQ = [
   {
     q: '¿Sirve el mismo software para un estudio de yoga y uno de pilates?',
-    a: 'En lo común sí: reservas, bonos, cuotas, cobros y lista de espera funcionan igual. Lo que cambia es el aforo: en pilates reformer cada plaza es una máquina, y conviene que el programa lo entienda. Centra nació con foco en Pilates y el mismo motor funciona para yoga y para centros que combinan las dos disciplinas.',
+    a: 'En lo común sí: reservas, packs, cuotas, cobros y lista de espera funcionan igual. Lo que cambia es el aforo: en pilates reformer cada lugar es una máquina, y conviene que el programa lo entienda. Centra nació con foco en Pilates y el mismo motor funciona para yoga y para centros que combinan las dos disciplinas.',
   },
   {
     q: '¿Cuánto cuesta un software para un estudio de pilates o yoga?',
@@ -67,7 +67,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto debería tardar en migrar mis datos actuales?',
-    a: 'Días, no semanas, si el proveedor se implica de verdad. Si la respuesta en la demo es "eso lo hacés vos con un CSV" sin más ayuda, cuenta con perder varias tardes — y con errores en el traspaso de bonos o historial.',
+    a: 'Días, no semanas, si el proveedor se implica de verdad. Si la respuesta en la demo es "eso lo hacés vos con un CSV" sin más ayuda, cuenta con perder varias tardes — y con errores en el traspaso de packs o historial.',
   },
   {
     q: '¿Vale la pena mirar varias fuentes de reseñas o con una basta?',

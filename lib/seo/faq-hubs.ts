@@ -46,8 +46,8 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
   {
     // Fuente: /funcionalidades/bonos-y-membresias (primera pregunta) y
     // /soluciones/estudio-de-pilates-reformer (cobrar distinto reformer y mat).
-    q: '¿Puede una alumna tener un bono y una cuota a la vez?',
-    a: 'Sí, y es más común de lo que parece: la cuota mensual para el mat y un bono suelto para el reformer, por ejemplo. Cada plan cubre los tipos de clase que le digas y, al reservar, se usa el que corresponda.',
+    q: '¿Puede una alumna tener un pack y una cuota a la vez?',
+    a: 'Sí, y es más común de lo que parece: la cuota mensual para el mat y un pack suelto para el reformer, por ejemplo. Cada plan cubre los tipos de clase que le digas y, al reservar, se usa el que corresponda.',
   },
   {
     // Fuente: /funcionalidades/cobros-recurrentes (comisión, Stripe y remesa
@@ -95,7 +95,7 @@ export const FAQ_SOLUCIONES: PreguntaFaq[] = [
     // público») y la pregunta «¿Hay funciones pensadas solo para yoga?» de
     // /soluciones/estudio-de-yoga.
     q: '¿Cambiá el programa o el precio según sea Pilates, reformer o yoga?',
-    a: 'No. Es el mismo producto y el mismo precio público para todos los tipos de estudio. Lo que cambia es cómo lo configurás —tus tipos de clase, tus salas, tus bonos y tus reglas de reserva—, y cada página de esta sección cuenta Centra desde lo que más le importa a ese estudio.',
+    a: 'No. Es el mismo producto y el mismo precio público para todos los tipos de estudio. Lo que cambia es cómo lo configurás —tus tipos de clase, tus salas, tus packs y tus reglas de reserva—, y cada página de esta sección cuenta Centra desde lo que más le importa a ese estudio.',
   },
   {
     // Fuente: /soluciones/estudio-de-yoga y /soluciones/estudio-de-pilates-reformer
@@ -118,7 +118,7 @@ export const FAQ_SOLUCIONES: PreguntaFaq[] = [
   {
     // Fuente: /soluciones/cambiar-de-software (acta, deshacer, tarjetas no se
     // migran) y /precios («la migración no se cobra aparte»).
-    q: '¿Puedo traer mis alumnas y mis bonos desde otro programa?',
+    q: '¿Puedo traer mis alumnas y mis packs desde otro programa?',
     a: 'Sí. El importador lee archivos CSV o Excel de cualquier programa y te enseña lo que va a traer antes de guardarlo. Podés deshacer la importación con un botón y la migración no se cobra aparte. Las tarjetas guardadas no se migran: cada alumna introduce la suya una vez.',
   },
   {

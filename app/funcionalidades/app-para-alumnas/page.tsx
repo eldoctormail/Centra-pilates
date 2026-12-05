@@ -38,7 +38,7 @@ const FAQ = [
     a: 'Apenas. El nombre de la app instalada, el icono, el color y los correos que recibe son de tu estudio; Centra solo aparece en una línea discreta al pie de su perfil y de la página de reservas. La app de marca está incluida en todos los planes, también en Founding Studio, que es gratis.',
   },
   {
-    q: '¿Puede gestionar su plaza fija ella sola?',
+    q: '¿Puede gestionar su lugar fijo ella sola?',
     a: 'En parte. Si un día no puede venir, cancela esa sesión concreta desde su portal y, si le corresponde recuperación, se genera sola. La pausa, si lo tenés activado, la pide desde su app y la aprobás vos.',
   },
 ];
@@ -49,7 +49,7 @@ export default function AppAlumnasPage() {
       path={PATH}
       busqueda="App para estudios de Pilates y yoga, con tu marca"
       h1={<>Tu estudio, en su pantalla de inicio.</>}
-      intro={<>Reservar, comprar su bono, ver cuántas sesiones le quedan y su progreso — en una app con tu nombre y tu logo, instalada en su celular sin pasar por ninguna tienda.</>}
+      intro={<>Reservar, comprar su pack, ver cuántas sesiones le quedan y su progreso — en una app con tu nombre y tu logo, instalada en su celular sin pasar por ninguna tienda.</>}
       chips={['Icono y nombre de tu estudio', 'Avisos al celular', 'Sin App Store']}
       foto={{ src: '/disciplinas/pilates.jpg', alt: 'Estudio de Pilates con reformers preparados', encuadre: 'center 55%' }}
       visual={<MockMovil />}
@@ -61,7 +61,7 @@ export default function AppAlumnasPage() {
         </Entradilla>
         <p>
           El salto no es de WhatsApp a un formulario web: es a un sitio donde ella tiene <strong>lo suyo</strong> — sus
-          reservas, su bono, su historial— y donde el estudio se llama como se llama tu estudio. Cuando la app que abre
+          reservas, su pack, su historial— y donde el estudio se llama como se llama tu estudio. Cuando la app que abre
           lleva el logo de un proveedor de software, la relación es con el proveedor.
         </p>
       </Seccion>
@@ -73,7 +73,7 @@ export default function AppAlumnasPage() {
         </CapturaMovil>
         <p>
           Además de consultar, puede actuar: cancelar dentro de plazo, anotarse a la lista de espera de una clase llena,
-          comprar un bono cuando se le acaba y aceptar una plaza que se libera. Si tiene plaza fija cada semana, cancela un
+          comprar un pack cuando se le acaba y aceptar un lugar que se libera. Si tiene lugar fijo cada semana, cancela un
           día suelto ella sola y recupera la sesión que le corresponde; la pausa, si lo tenés activado, la pide desde su
           app y la aprobás vos. Las reglas que se aplican en cada caso son las que vos configurás en{' '}
           <Link href="/funcionalidades/reservas-online">reservas</Link> y en{' '}
@@ -128,7 +128,7 @@ export default function AppAlumnasPage() {
       <Seccion id="avisos" titulo="Los avisos que recibe">
         <p>
           La app instalada puede mandar notificaciones al celular, y ese es el canal que hace que la lista de espera
-          funcione: una plaza que se libera a las diez de la noche no sirve de nada por email.
+          funcione: un lugar que se libera a las diez de la noche no sirve de nada por email.
         </p>
         <p>
           Cada alumna ajusta qué quiere recibir desde su propio perfil, por categorías. El detalle de qué se envía y por

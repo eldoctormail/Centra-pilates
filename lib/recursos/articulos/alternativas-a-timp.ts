@@ -6,7 +6,7 @@ const articulo: Articulo = {
   tituloSeo: 'Alternativas a TIMP en 2026: la Nº1 en pilates y 5 más',
   descripcion: '¿Querés dejar TIMP? Seis alternativas para estudios de pilates y yoga, con precio, permanencia, app y sustituciones, y cómo llevarte tus datos.',
   resumen:
-    'Para estudios que quieren dejar TIMP: qué empuja a cambiar, seis alternativas lado a lado según su web pública y cómo llevarte alumnas, bonos e historial sin perder nada.',
+    'Para estudios que quieren dejar TIMP: qué empuja a cambiar, seis alternativas lado a lado según su web pública y cómo llevarte alumnas, packs e historial sin perder nada.',
   categoria: 'software',
   seccion: 'Elegir software',
   publicado: '2026-10-01',
@@ -67,7 +67,7 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Programa', 'Precio publicado', 'Permanencia', 'Probá gratis', 'App con tu marca', 'Sustituciones de instructoras', 'Veri*Factu', 'Ayuda para migrar'],
           filas: [
-            ['TIMP (de donde venís)', 'De 50 a 170 €/mes por centro, según profesionales; el IVA no consta', '3 meses mínimos en la mayoría de planes', '15 días', 'App instalable con tu logo y tus colores, en todos los planes', 'No consta; cambiás vos a la profesional', 'Verifactu y TicketBAI con su módulo', 'Traslada tu base de datos y los bonos pendientes'],
+            ['TIMP (de donde venís)', 'De 50 a 170 €/mes por centro, según profesionales; el IVA no consta', '3 meses mínimos en la mayoría de planes', '15 días', 'App instalable con tu logo y tus colores, en todos los planes', 'No consta; cambiás vos a la profesional', 'Verifactu y TicketBAI con su módulo', 'Traslada tu base de datos y los packs pendientes'],
             ['Centra', 'Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido; no cobra por instructora', 'Sin permanencia', 'Sin prueba: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta', 'Tu marca completa en todos los planes. Se instala desde el navegador', 'Asistidas en todos los planes; autónomas en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes', 'Numeración legal correlativa; Veri*Factu (huella y envío a la AEAT), todavía no activo', 'Importador con vista previa y botón de deshacer'],
             ['ViDay', 'Individual desde 39 €/mes; con equipo, desde 44 € con 2 profesionales y 5 € por cada una más; sin IVA', 'Sin permanencia', 'No consta; ofrece una demo', 'Con tu logo, en todos los planes', 'No consta', 'VeriFactu desde el plan Pro; TicketBAI, según su página de pilates', 'Migración incluida'],
             ['Eversports', 'De 33 a 151 €/mes con pago anual (41 € mes a mes el plan de entrada), sin IVA, según reservas; su web enseña tachada una configuración de 99 €', 'No consta; el plan anual se factura por año', 'No consta', 'No consta; tu estudio aparece en la app de Eversports', '«Gestión de sustituciones»', 'Extensión de Veri*factu y TicketBAI con fiskaly', 'No consta en su página de precios'],
@@ -139,12 +139,12 @@ const articulo: Articulo = {
             {
               titulo: 'Exportá tus clientas y lo que tengan vivo',
               texto:
-                'Su centro de ayuda explica que, con los resultados del filtro de clientes, podés exportarlos a una hoja de cálculo. Sacá también los bonos vivos con sus sesiones y su caducidad, las reservas futuras y los pagos. Si algo no sale, pedíselo: sus condiciones dicen que, al darte de baja, TIMP devuelve, destruye o entrega tus datos a un nuevo encargado del tratamiento según tus instrucciones.',
+                'Su centro de ayuda explica que, con los resultados del filtro de clientes, podés exportarlos a una hoja de cálculo. Sacá también los packs vivos con sus sesiones y su caducidad, las reservas futuras y los pagos. Si algo no sale, pedíselo: sus condiciones dicen que, al darte de baja, TIMP devuelve, destruye o entrega tus datos a un nuevo encargado del tratamiento según tus instrucciones.',
             },
             {
               titulo: 'Importa en el programa nuevo y revisa antes de confirmar',
               texto:
-                'En Centra subís esos archivos y ves una vista previa antes de tocar nada: qué se va a crear, qué filas quedan en cuarentena por dudosas y qué avisos hay. Se importan clientas con su historial de bonos y asistencia, bonos y membresías, clases y horario, reservas, turnos y pagos históricos, y cada lote tiene botón de deshacer. Si lo preferís, la migración la hace el equipo de Centra: [cambiarte de software](/soluciones/cambiar-de-software).',
+                'En Centra subís esos archivos y ves una vista previa antes de tocar nada: qué se va a crear, qué filas quedan en cuarentena por dudosas y qué avisos hay. Se importan clientas con su historial de packs y asistencia, packs y membresías, clases y horario, reservas, turnos y pagos históricos, y cada lote tiene botón de deshacer. Si lo preferís, la migración la hace el equipo de Centra: [cambiarte de software](/soluciones/cambiar-de-software).',
             },
             {
               titulo: 'Tarjetas y domiciliaciones',
@@ -154,7 +154,7 @@ const articulo: Articulo = {
             {
               titulo: 'Haz convivir los dos unas semanas',
               texto:
-                'No apagues TIMP hasta cuadrar el primer mes en el programa nuevo: bonos con sus sesiones, cuotas y reservas. Mandá a tus alumnas el enlace de la app nueva con tiempo, no el día del cambio.',
+                'No apagues TIMP hasta cuadrar el primer mes en el programa nuevo: packs con sus sesiones, cuotas y reservas. Mandá a tus alumnas el enlace de la app nueva con tiempo, no el día del cambio.',
             },
           ],
         },

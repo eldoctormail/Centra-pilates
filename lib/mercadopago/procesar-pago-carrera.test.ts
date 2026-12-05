@@ -26,7 +26,7 @@ test('loAplicoOtroProceso: sí si el otro ya lo anotó como aplicado', async () 
   assert.equal(await loAplicoOtroProceso(adminCon(['ya_estaba']), 1, 0), true);
 });
 
-test('loAplicoOtroProceso: espera un poco a que el otro termine de anotar', async () => {
+test('loAplicoOtroProceso: esperá un poco a que el otro termine de anotar', async () => {
   assert.equal(await loAplicoOtroProceso(adminCon([null, 'aplicado']), 1, 0), true);
 });
 

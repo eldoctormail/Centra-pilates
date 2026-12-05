@@ -87,7 +87,7 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: 'Hecho para estudios de Pilates y yoga',
     cuerpo: (
       <>
-        <p>TIMP sirve para negocios muy distintos: fisioterapia, estética, academias, yoga o pilates. Centra está hecho para estudios de clases: plaza por reformer, aforo por sala, plazas fijas, bonos por tipo de clase y lista de espera que se gestiona sola. <Link href="/soluciones/estudio-de-pilates-reformer">Centra para estudios de reformer</Link>.</p>
+        <p>TIMP sirve para negocios muy distintos: fisioterapia, estética, academias, yoga o pilates. Centra está hecho para estudios de clases: lugar por reformer, aforo por sala, lugares fijos, packs por tipo de clase y lista de espera que se gestiona sola. <Link href="/soluciones/estudio-de-pilates-reformer">Centra para estudios de reformer</Link>.</p>
         <p>Su web tampoco menciona sustituciones de instructoras. En Centra, si una instructora no puede, el sistema busca quién la cubre, la contacta y avisa a las alumnas. <Link href="/funcionalidades/sustituciones">Así funcionan</Link>.</p>
       </>
     ),
@@ -95,7 +95,7 @@ const ANALISIS: SeccionAnalisis[] = [
   {
     titulo: 'Cómo cambiarte de TIMP a Centra',
     cuerpo: (
-      <p>El importador de Centra lee los archivos CSV o Excel que exportás de TIMP: clientas, bonos, clases y reservas, con un acta para revisarlo y un botón para deshacerlo. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.{FUNCIONES_DE_ESPANA && <> Y si aún estás comparando, tenemos una guía con <Link href="/recursos/alternativas-a-timp">las alternativas a TIMP</Link>.</>}</p>
+      <p>El importador de Centra lee los archivos CSV o Excel que exportás de TIMP: clientas, packs, clases y reservas, con un acta para revisarlo y un botón para deshacerlo. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.{FUNCIONES_DE_ESPANA && <> Y si aún estás comparando, tenemos una guía con <Link href="/recursos/alternativas-a-timp">las alternativas a TIMP</Link>.</>}</p>
     ),
   },
 ];

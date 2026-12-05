@@ -29,7 +29,7 @@ const ROWS: ComparativaRow[] = [
   { feature: 'Cuota de alta', tentare: ['yes', 'Sin cuota de alta'], them: ['partial', 'Su página de precios la enseña tachada (99 €), aunque sus preguntas frecuentes aún la mencionan'] },
   { feature: 'Sin permanencia', tentare: ['yes', 'Sí, mes a mes'], them: ['partial', 'No consta en su web pública; el plan anual se factura por año'] },
   { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['yes', '«Gestión de sustituciones», según su web'] },
-  { feature: 'Elegir plaza en la sala', tentare: ['yes', 'Plaza por reformer si la sala tiene sus puestos definidos'], them: ['yes', '«Gestión de salas y Spot Booking», según su web'] },
+  { feature: 'Elegir lugar en la sala', tentare: ['yes', 'Lugar por reformer si la sala tiene sus puestos definidos'], them: ['yes', '«Gestión de salas y Spot Booking», según su web'] },
   // Ejes añadidos el 29-sep-2026 (eversportsmanager.com/es, /es-ES/precios y
   // /es-ES/funciones-de-gestion, revisadas esa fecha).
   { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación mínima/máxima y lista de espera propias por tipo de clase'], them: ['partial', 'No consta en su web pública'] },
@@ -68,7 +68,7 @@ const ANALISIS: SeccionAnalisis[] = [
     cuerpo: (
       <>
         <p>Eversports Manager cobra por tramos de reservas al mes, sin IVA. Con pago mensual: Light hasta 49 reservas, 41 €; Starter hasta 199, 69 €; Accelerate hasta 599, 106 €; Professional hasta 1.499, 149 €, y Champion, 189 €. Pagando el año salen a 33, 55, 85, 119 y 151 € al mes. Su página de precios enseña tachada la configuración de 99 €, aunque sus preguntas frecuentes todavía la mencionan: preguntalo antes de firmar.</p>
-        <p>Pon números a un estudio de reformer normal: 8 máquinas, 5 clases al día y 22 días abiertos son 880 plazas al mes. Con una ocupación del 80 %, unas 700 reservas. Eso cae en el tramo Professional: 149 € + IVA, es decir, unos 180 € al mes con pago mensual, o 144 € al mes pagando el año entero por adelantado.</p>
+        <p>Pon números a un estudio de reformer normal: 8 máquinas, 5 clases al día y 22 días abiertos son 880 lugares al mes. Con una ocupación del 80 %, unas 700 reservas. Eso cae en el tramo Professional: 149 € + IVA, es decir, unos 180 € al mes con pago mensual, o 144 € al mes pagando el año entero por adelantado.</p>
         <p>El mismo estudio, con 700 reservas al mes, paga en Centra 29 €/mes con IVA; con 150 reservas al mes o menos, no pagaría nada. Pasado ese punto, el precio ya no cambia con las reservas: llenar más clases no te sube la cuota. <Link href="/precios">Ver los planes</Link>.</p>
       </>
     ),
@@ -77,7 +77,7 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: 'Lo que más pesa en un estudio de Pilates',
     cuerpo: (
       <>
-        <p>En Centra cada tipo de clase tiene sus propias reglas: antelación para reservar y cancelar, si exige bono, si admite lista de espera. El reformer y el mat no tienen por qué compartir política, y lo que no cambiás lo hereda del estudio. <Link href="/funcionalidades/reservas-online">Así funcionan las reservas</Link>.</p>
+        <p>En Centra cada tipo de clase tiene sus propias reglas: antelación para reservar y cancelar, si exige pack, si admite lista de espera. El reformer y el mat no tienen por qué compartir política, y lo que no cambiás lo hereda del estudio. <Link href="/funcionalidades/reservas-online">Así funcionan las reservas</Link>.</p>
         <p>Y cuando una instructora no puede dar su clase, Centra propone quién la cubre, la contacta y avisa a las alumnas. Puede hacerlo sola, sin esperar a que lo apruebes, en el plan gratis, en Estudio y en Cadena; en Founding Studio de pago, con el complemento de 12 €/mes.</p>
       </>
     ),
@@ -85,7 +85,7 @@ const ANALISIS: SeccionAnalisis[] = [
   {
     titulo: 'Cómo cambiarte de Eversports a Centra',
     cuerpo: (
-      <p>El importador lee los archivos CSV o Excel que exportás de Eversports: te enseña un acta con las clientas, bonos, clases y reservas que va a traer, y lo podés deshacer con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
+      <p>El importador lee los archivos CSV o Excel que exportás de Eversports: te enseña un acta con las clientas, packs, clases y reservas que va a traer, y lo podés deshacer con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
     ),
   },
 ];

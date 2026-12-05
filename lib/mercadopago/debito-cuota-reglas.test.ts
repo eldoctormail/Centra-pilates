@@ -71,7 +71,7 @@ test('cuerpo del preapproval: en la moneda, cada N meses, con la fecha solo si l
 const PAGO = { status: 'approved', currency_id: 'ARS', transaction_amount: 30000 };
 const COBRO = { pago: PAGO, moneda: 'ARS', cuota: { id: 'sus-1', estado: 'ACTIVA', fechaFin: '2026-12-20', precio: 30000 }, recibos: [], hoy: '2026-12-21' };
 
-test('cobro: confirma la renovación que se debe con ese importe', () => {
+test('cobro: confirmá la renovación que se debe con ese importe', () => {
   const recibos = [{ id: 'rec-renov-sus-1-2026-12', estado: 'PENDIENTE', importe: '30000.00' }];
   assert.deepEqual(decidirCobroDebito({ ...COBRO, recibos }), { accion: 'confirmar', reciboId: 'rec-renov-sus-1-2026-12' });
   // Un FALLIDO también (lo pagó el reintento de Mercado Pago).

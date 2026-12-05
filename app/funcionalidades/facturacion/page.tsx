@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Tengo que emitir yo las facturas una a una?',
-    a: 'No. La facturación viene encendida y, con tu NIF configurado, cada cobro genera su factura: la cuota mensual que se cobra sola, el bono que compra una alumna desde el portal, la venta de mostrador con tarjeta. La excepción es el efectivo, que no la emite solo: la generás desde el recibo si te la piden.',
+    a: 'No. La facturación viene encendida y, con tu NIF configurado, cada cobro genera su factura: la cuota mensual que se cobra sola, el pack que compra una alumna desde el portal, la venta de mostrador con tarjeta. La excepción es el efectivo, que no la emite solo: la generás desde el recibo si te la piden.',
   },
   {
     q: '¿Y si mis facturas ya las hace mi gestoría?',

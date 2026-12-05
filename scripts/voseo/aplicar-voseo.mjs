@@ -33,6 +33,7 @@ import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { aVoseo } from './convertir.mjs';
+import { terminosArgentinos } from './terminos-web.mjs';
 
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
 const CARPETAS = ['app', 'components', 'lib', 'emails', 'e2e', 'demo', 'movil/www'];
@@ -51,6 +52,17 @@ const ARCHIVOS_EXCLUIDOS = new Set([
   // Compilado desde lib/demo/panel/ con scripts/build-demo-panel.mjs.
   'public/demo-panel.js',
 ]);
+
+// La web comercial (y sus tests): ahí además «bono» → «pack» y «plaza» →
+// «lugar» (./terminos-web.mjs). El panel y la app de la alumna no: ahí la
+// palabra tiene que ser la de sus pantallas.
+const WEB_PUBLICA = [
+  'app/page.tsx', 'app/funcionalidades/', 'app/recursos/', 'app/precios/', 'app/comparativa/',
+  'app/soluciones/', 'app/glosario/', 'app/sobre-tentare/', 'app/empieza/', 'app/blog/',
+  'components/landing/', 'components/web/', 'components/recursos/', 'components/funcionalidades/',
+  'components/soluciones/', 'lib/recursos/', 'lib/seo/', 'lib/landing/', 'lib/blog/',
+];
+const esWebPublica = (rel) => WEB_PUBLICA.some((w) => (w.endsWith('/') ? rel.startsWith(w) : rel === w));
 
 const soloRevisar = process.argv.includes('--check');
 const ver = process.argv.includes('--ver');
@@ -98,18 +110,21 @@ function esModulo(nodo) {
 
 // Una regex se convierte por trozos: cada alternativa o grupo puede empezar frase
 // (/^(Tocá|Abre|Agrega)/, /escribe al estudio/).
-function convertirRegex(cuerpo) {
+function convertirRegex(cuerpo, web) {
   return cuerpo
     .split(/(\(\?:|\(\?<?[=!]|[|()^$])/)
-    .map((t, i) => (i % 2 ? t : mostrarEscapes(aVoseo(ocultarEscapes(t), { regex: true }))))
+    .map((t, i) => (i % 2 ? t : mostrarEscapes(pasar(aVoseo(ocultarEscapes(t), { regex: true }), web))))
     .join('');
 }
+
+const pasar = (texto, web) => (web ? terminosArgentinos(texto) : texto);
 
 /** Cambios [inicio, fin, nuevo] en un archivo de código. */
 function cambiosEnCodigo(ruta, src, omitidas) {
   const kind = ruta.endsWith('x') ? ts.ScriptKind.TSX : ruta.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
   const sf = ts.createSourceFile(ruta, src, ts.ScriptTarget.Latest, true, kind);
   const cambios = [];
+  const web = esWebPublica(ruta);
   const K = ts.SyntaxKind;
   const visitar = (n) => {
     let ini, fin, inicioDeFrase = true;
@@ -144,8 +159,8 @@ function cambiosEnCodigo(ruta, src, omitidas) {
       const buscaComentario = /^\s*(?:\/\/|\/\*)/.test(crudo);
       if (!esClave && !descompuesta && !buscaComentario && /\p{L}{2}/u.test(crudo)) {
         const nuevo = n.kind === K.RegularExpressionLiteral
-          ? convertirRegex(crudo)
-          : mostrarEscapes(aVoseo(ocultarEscapes(crudo), { inicioDeFrase }));
+          ? convertirRegex(crudo, web)
+          : mostrarEscapes(pasar(aVoseo(ocultarEscapes(crudo), { inicioDeFrase }), web));
         if (nuevo !== crudo) {
           const enLaBase = (n.kind === K.StringLiteral || n.kind === K.NoSubstitutionTemplateLiteral)
             && !palabraDePlural && EN_LA_BASE.has(crudo);
@@ -185,7 +200,7 @@ for (const abs of rutas) {
   if (vistos.has(rel) || ARCHIVOS_EXCLUIDOS.has(rel) || rel.startsWith('scripts/voseo/')) continue;
   vistos.add(rel);
   const src = readFileSync(abs, 'utf8');
-  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src)) continue;
+  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src) && !(esWebPublica(rel) && /\b(bono|plaza)s?\b/i.test(src))) continue;
   const cambios = extname(abs) === '.html' ? cambiosEnHtml(src) : cambiosEnCodigo(rel, src, omitidas);
   if (!cambios.length) continue;
   archivosCambiados++;

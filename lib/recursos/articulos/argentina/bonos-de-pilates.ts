@@ -103,7 +103,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Nunca por debajo de tu costo por plaza.** El escalón más barato tiene que cubrir lo que te cuesta una plaza ocupada; cómo calcularlo, en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). Si sos responsable inscripto, comparalo sin el IVA.',
+            '**Nunca por debajo de tu costo por lugar.** El escalón más barato tiene que cubrir lo que te cuesta un lugar ocupado; cómo calcularlo, en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). Si sos responsable inscripto, comparalo sin el IVA.',
             '**Muestra el precio por clase.** La alumna compara sin hacer cuentas, y ve por qué le conviene el pack más grande.',
             '**Pocas opciones.** Suelta y tres packs alcanzan. Cada producto de más es una pregunta más en recepción.',
             '**Descuenta la comisión.** A lo que se cobra por link de pago, Mercado Pago le resta un 4,39 % si el dinero se acredita a 10 días. Por eso muchos estudios publican un precio en efectivo más bajo.',
@@ -156,7 +156,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Con cuánta anticipación se cancela sin perder la clase.** Cuanta más demanda tenga una franja, más largo conviene el plazo, y solo sirve si la plaza que se libera se ofrece enseguida a la lista de espera.',
+            '**Con cuánta anticipación se cancela sin perder la clase.** Cuanta más demanda tenga una franja, más largo conviene el plazo, y solo sirve si el lugar que se libera se ofrece enseguida a la lista de espera.',
             '**Hasta cuándo se recupera.** Una recuperación que se puede usar dentro del mismo mes, o hasta el vencimiento del pack, no se acumula sin fin.',
             '**Qué pasa en un feriado o si el estudio cierra.** Avisa con tiempo y di si la clase se recupera o se descuenta del próximo pack.',
             '**Si se puede pausar un abono.** Por viaje o por lesión: cuántas veces al año, por cuánto tiempo y con qué aviso.',
@@ -165,7 +165,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Cómo escribir la política, en [la política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases), y más ideas para que no queden plazas vacías, en [cómo reducir las cancelaciones de último momento](/recursos/reducir-cancelaciones-ultima-hora). En Centra fijas esas reglas por tipo de clase, y la lista de espera ofrece la plaza liberada al momento: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
+            'Cómo escribir la política, en [la política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases), y más ideas para que no queden lugares vacíos, en [cómo reducir las cancelaciones de último momento](/recursos/reducir-cancelaciones-ultima-hora). En Centra fijas esas reglas por tipo de clase, y la lista de espera ofrece el lugar liberado al momento: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
         },
       ],
     },
@@ -176,7 +176,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Un pack para todo.** Lo más común: Aditi deja usar sus packs en cualquier clase (reformer, mat y otras) y Raquel Sosa vende packs grupales de «reformer, wunda y mat». Simple, pero el precio tiene que cubrir la plaza más cara, la de reformer.',
+            '**Un pack para todo.** Lo más común: Aditi deja usar sus packs en cualquier clase (reformer, mat y otras) y Raquel Sosa vende packs grupales de «reformer, wunda y mat». Simple, pero el precio tiene que cubrir el lugar más cara, la de reformer.',
             '**Packs separados por formato.** Uno de reformer y otro de mat, cada uno con su precio. Te deja ofrecer un mat más barato para quien empieza.',
             '**Un pack con créditos.** La clase de reformer descuenta más créditos que la de mat: mantenés la diferencia sin multiplicar productos.',
           ],
@@ -184,7 +184,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con seis máquinas frente a doce colchonetas y los mismos costos, la plaza de reformer cuesta el doble. La cuenta completa, en [reformer vs. mat](/recursos/precios-reformer-mat).',
+            'Con seis máquinas frente a doce colchonetas y los mismos costos, el lugar de reformer cuesta el doble. La cuenta completa, en [reformer vs. mat](/recursos/precios-reformer-mat).',
         },
       ],
     },

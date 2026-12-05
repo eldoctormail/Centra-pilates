@@ -10,7 +10,7 @@ const articulo: Articulo = {
   slug: 'como-gestionar-un-estudio-de-pilates',
   titulo: 'Cómo gestionar un estudio de Pilates: los cinco sistemas y la rutina semanal que lo sostienen',
   tituloSeo: 'Cómo gestionar un estudio de Pilates: 5 sistemas',
-  descripcion: 'Cómo gestionar un estudio de Pilates sin vivir pegada al celular: horario y aforo, reservas, bonos y cobros, equipo y los números que mirás cada semana.',
+  descripcion: 'Cómo gestionar un estudio de Pilates sin vivir pegada al celular: horario y aforo, reservas, packs y cobros, equipo y los números que mirás cada semana.',
   resumen: 'Los cinco sistemas que mantienen un estudio de Pilates en marcha (horario, reservas, cobros, equipo y números), con cifras de estudios españoles y una rutina semanal de media hora.',
   categoria: 'operacion',
   seccion: 'Operación',
@@ -25,9 +25,9 @@ const articulo: Articulo = {
     'qué hay que controlar en un estudio de pilates',
   ],
   respuesta:
-    'Gestionar un estudio de Pilates es mantener cinco sistemas en marcha a la vez: el horario y el aforo de cada clase, las reservas con su política de cancelación y su lista de espera, la venta y el cobro de bonos y cuotas, el equipo de instructoras con un plan para las bajas, y unos pocos números que mirás cada semana: ocupación, cobros pendientes y margen por clase. Lo que se repite cada día conviene automatizarlo; tu criterio, para lo que no se repite.',
+    'Gestionar un estudio de Pilates es mantener cinco sistemas en marcha a la vez: el horario y el aforo de cada clase, las reservas con su política de cancelación y su lista de espera, la venta y el cobro de packs y cuotas, el equipo de instructoras con un plan para las bajas, y unos pocos números que mirás cada semana: ocupación, cobros pendientes y margen por clase. Lo que se repite cada día conviene automatizarlo; tu criterio, para lo que no se repite.',
   entradilla:
-    'Un estudio de Pilates rara vez se complica por las clases. Se complica por todo lo que pasa alrededor: el mensaje de las once de la noche para cambiar una reserva, el bono que caducó sin que nadie avisara, la instructora que se pone mala a primera hora o el recibo que no entró. Acá tenés la gestión ordenada en cinco sistemas y una rutina semanal, con cifras de estudios españoles.',
+    'Un estudio de Pilates rara vez se complica por las clases. Se complica por todo lo que pasa alrededor: el mensaje de las once de la noche para cambiar una reserva, el pack que caducó sin que nadie avisara, la instructora que se pone mala a primera hora o el recibo que no entró. Acá tenés la gestión ordenada en cinco sistemas y una rutina semanal, con cifras de estudios españoles.',
   secciones: [
     {
       id: 'cinco-sistemas',
@@ -40,9 +40,9 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Horario y aforo', texto: '¿Qué clases doy, a qué hora, en qué sala, con cuántas plazas y quién las da? Es la base de todo lo demás.' },
-            { titulo: 'Reservas y cancelaciones', texto: '¿Quién viene a cada clase, hasta cuándo puede cancelar sin perder la sesión y qué pasa con la plaza que se libera?' },
-            { titulo: 'Bonos, cuotas y cobros', texto: '¿Qué vendés, cuánto cuesta cada sesión, cuándo caduca y cómo entra el dinero sin perseguir a nadie?' },
+            { titulo: 'Horario y aforo', texto: '¿Qué clases doy, a qué hora, en qué sala, con cuántos lugares y quién los da? Es la base de todo lo demás.' },
+            { titulo: 'Reservas y cancelaciones', texto: '¿Quién viene a cada clase, hasta cuándo puede cancelar sin perder la sesión y qué pasa con el lugar que se libera?' },
+            { titulo: 'Packs, cuotas y cobros', texto: '¿Qué vendés, cuánto cuesta cada sesión, cuándo caduca y cómo entra el dinero sin perseguir a nadie?' },
             { titulo: 'Equipo', texto: '¿Quién puede dar cada clase, cuánto te cuesta y qué hacés cuando alguien no puede venir?' },
             { titulo: 'Números', texto: '¿Qué clases se llenan, cuáles no, qué te deben y cuánto deja cada clase después de pagar a la instructora?' },
           ],
@@ -68,7 +68,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Cómo lo hace un estudio de máquinas, plaza por plaza, en [software para estudios de Pilates reformer](/soluciones/estudio-de-pilates-reformer).',
+          texto: 'Cómo lo hace un estudio de máquinas, lugar por lugar, en [software para estudios de Pilates reformer](/soluciones/estudio-de-pilates-reformer).',
         },
       ],
     },
@@ -78,14 +78,14 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'La reserva es el momento en que la alumna se compromete, y la cancelación es donde se pierden plazas. Una plaza cancelada a última hora es peor que una que nunca se reservó: ya no hay tiempo de dársela a otra. Tres decisiones lo resuelven casi todo:',
+          texto: 'La reserva es el momento en que la alumna se compromete, y la cancelación es donde se pierden lugares. Un lugar cancelado a última hora es peor que una que nunca se reservó: ya no hay tiempo de dársela a otra. Tres decisiones lo resuelven casi todo:',
         },
         {
           t: 'tabla',
           cabecera: ['Decisión', 'Qué fijar', 'Referencia'],
           filas: [
             ['Ventana de cancelación', 'Con cuántas horas se cancela sin perder la sesión', 'Entre 2 y 24 horas en los estudios españoles revisados'],
-            ['Lista de espera', 'Si la plaza se da sola a la siguiente y con qué plazo para aceptarla', 'Sin plazo, la plaza se confirma sola; con plazo, la alumna la acepta (corto si la clase empieza pronto)'],
+            ['Lista de espera', 'Si el lugar se da solo a la siguiente y con qué plazo para aceptarla', 'Sin plazo, el lugar se confirma solo; con plazo, la alumna la acepta (corto si la clase empieza pronto)'],
             ['Faltas sin avisar', 'Si se pierde la sesión y si cobrás algo más', 'Perder la sesión es lo habitual; una penalización tiene que ser moderada'],
           ],
           nota: 'Ventanas publicadas por seis estudios de pilates y yoga, consultadas el 25-sep-2026: ver nuestra guía de la política de cancelación de clases.',
@@ -98,11 +98,11 @@ const articulo: Articulo = {
     },
     {
       id: 'bonos-cuotas-y-cobros',
-      titulo: 'Bonos, cuotas y cobros: que el dinero entre solo',
+      titulo: 'Packs, cuotas y cobros: que el dinero entre solo',
       bloques: [
         {
           t: 'p',
-          texto: 'Un catálogo corto vende mejor que uno largo: clase suelta, bono de 5, bono de 10 y cuota mensual cubren casi todo. Lo importante es que cada escalón salga más barato por sesión que el anterior y que la caducidad esté por escrito antes de vender.',
+          texto: 'Un catálogo corto vende mejor que uno largo: clase suelta, pack de 5, pack de 10 y cuota mensual cubren casi todo. Lo importante es que cada escalón salga más barato por sesión que el anterior y que la caducidad esté por escrito antes de vender.',
         },
         {
           t: 'cifras',
@@ -110,9 +110,9 @@ const articulo: Articulo = {
           cifras: [
             { valor: '25 €', etiqueta: 'clase suelta de reformer en grupo (mediana)' },
             { valor: '18,75 €', etiqueta: 'cada sesión con cuota de una clase a la semana' },
-            { valor: '21 %', etiqueta: 'ahorro mediano del bono de 10 frente a la suelta' },
+            { valor: '21 %', etiqueta: 'ahorro mediano del pack de 10 frente a la suelta' },
           ],
-          nota: 'Tarifas publicadas por 32 estudios de 8 ciudades, consultadas el 25-sep-2026: ver precio de una clase de pilates y bonos de pilates.',
+          nota: 'Tarifas publicadas por 32 estudios de 8 ciudades, consultadas el 25-sep-2026: ver precio de una clase de pilates y packs de pilates.',
         },
         {
           t: 'lista',
@@ -124,11 +124,11 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Cómo diseñar la escalera de precios paso a paso, en [bonos de pilates](/recursos/bonos-de-pilates).',
+          texto: 'Cómo diseñar la escalera de precios paso a paso, en [packs de pilates](/recursos/bonos-de-pilates).',
         },
         {
           t: 'llamada',
-          texto: 'Con Stripe conectado, Centra cobra las cuotas solas con la tarjeta guardada, reintenta lo que falla y te avisa de lo que queda pendiente; si cobrás por domiciliación, te prepara la remesa SEPA para tu banco; los bonos los compra la alumna desde su app.',
+          texto: 'Con Stripe conectado, Centra cobra las cuotas solas con la tarjeta guardada, reintenta lo que falla y te avisa de lo que queda pendiente; si cobrás por domiciliación, te prepara la remesa SEPA para tu banco; los packs los compra la alumna desde su app.',
         },
       ],
     },
@@ -167,7 +167,7 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Indicador', 'Cómo se calcula', 'Qué te dice'],
           filas: [
-            ['Ocupación', 'Plazas reservadas entre plazas ofrecidas, por clase y por franja', 'Qué horario sobra y qué clase pide otra igual'],
+            ['Ocupación', 'Lugares reservados entre lugares ofrecidos, por clase y por franja', 'Qué horario sobra y qué clase pide otra igual'],
             ['Cobros pendientes', 'Recibos sin cobrar y su antigüedad', 'A quién hay que escribir antes de que sea una baja'],
             ['Altas y bajas', 'Alumnas que empiezan y que dejan de venir en el mes', 'Si el estudio crece o solo rota'],
             ['Cancelaciones tardías y faltas', 'Las que llegan fuera de plazo y las que no avisan', 'Si tu política funciona o hay que tocarla'],
@@ -192,7 +192,7 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             { titulo: 'Lunes: la semana que empieza', texto: 'Clases con poca ocupación, bajas previstas del equipo y avisos que haya que mandar. Si una clase va casi vacía, decidí hoy si la movés, la anunciás o la juntas con otra.' },
-            { titulo: 'Miércoles: el dinero', texto: 'Recibos que han fallado, bonos que caducan este mes y alumnas a las que les queda una sesión. Es el mejor momento para ofrecer la renovación.' },
+            { titulo: 'Miércoles: el dinero', texto: 'Recibos que han fallado, packs que caducan este mes y alumnas a las que les queda una sesión. Es el mejor momento para ofrecer la renovación.' },
             { titulo: 'Viernes: la semana que viene', texto: 'Lista de espera de las clases llenas, horario de la semana siguiente y cualquier cambio de instructora ya cerrado y avisado.' },
             { titulo: 'Fin de mes: el cierre', texto: 'Ingresos, altas y bajas, ocupación por franja y margen por clase. Las facturas, a tu gestoría. Y una sola decisión para el mes siguiente.' },
           ],
@@ -213,16 +213,16 @@ const articulo: Articulo = {
           cabecera: ['Que lo haga el sistema', 'Que lo decidas vos'],
           filas: [
             ['Reservar y cancelar con tus reglas', 'El horario y los precios'],
-            ['Dar la plaza libre a la lista de espera', 'Las excepciones a tu política'],
+            ['Dar el lugar libre a la lista de espera', 'Las excepciones a tu política'],
             ['Recordar la clase del día siguiente', 'Quién entra en tu equipo'],
             ['Cobrar y reintentar lo que falla', 'Cómo hablás con una alumna que deja de venir'],
-            ['Avisar del bono que se acaba', 'Qué clase abrís o cerrás'],
+            ['Avisar del pack que se acaba', 'Qué clase abrís o cerrás'],
           ],
         },
         {
           t: 'producto',
           titulo: 'Centra lleva los cinco sistemas en un solo panel',
-          texto: 'El horario con aforo por sala y por reformer, las reservas con lista de espera, las cuotas con cobro automático y los bonos que la alumna compra desde su app, el equipo con sus sustituciones y los informes de ocupación y margen por clase. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+          texto: 'El horario con aforo por sala y por reformer, las reservas con lista de espera, las cuotas con cobro automático y los packs que la alumna compra desde su app, el equipo con sus sustituciones y los informes de ocupación y margen por clase. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
         },
       ],
     },
@@ -230,7 +230,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Qué tiene que hacer el programa con el que llevás el estudio?',
-      a: 'Uno que reserve con el aforo de cada clase o de cada máquina, que cobre bonos y cuotas solo (con tarjeta o domiciliación), que dé a tus alumnas una app para reservar y cancelar, y que lleve el horario de tu equipo. Comprobá también que publique su precio y si tiene permanencia; los programas comparados, en la guía del mejor software para estudios de pilates.',
+      a: 'Uno que reserve con el aforo de cada clase o de cada máquina, que cobre packs y cuotas solo (con tarjeta o domiciliación), que dé a tus alumnas una app para reservar y cancelar, y que lleve el horario de tu equipo. Comprobá también que publique su precio y si tiene permanencia; los programas comparados, en la guía del mejor software para estudios de pilates.',
     },
     {
       q: '¿A partir de qué ocupación es rentable un estudio de Pilates?',
@@ -271,7 +271,7 @@ const articulo: Articulo = {
     texto: 'Horario, reservas, cobros, equipo y números en un panel, con una app con tu marca para tus alumnas. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
-    'Cifras de precios y bonos: de los artículos de precio y bonos (25-sep-2026); si se actualizan, cambiar acá.',
+    'Cifras de precios y packs: de los artículos de precio y packs (25-sep-2026); si se actualizan, cambiar acá.',
     'Salarios: tablas del convenio de 2025 y SMI 2026; revisar cuando se publique el VI convenio.',
   ],
 };

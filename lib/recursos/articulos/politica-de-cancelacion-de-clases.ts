@@ -16,7 +16,7 @@ const articulo: Articulo = {
     'política de cancelación pilates',
     'se puede cobrar una clase no cancelada',
     'penalización por no asistir a clase',
-    'derecho de desistimiento en un bono de clases',
+    'derecho de desistimiento en un pack de clases',
   ],
   respuesta: 'Una política de cancelación de clases dice con cuántas horas se puede cancelar sin perder la sesión (entre 2 y 24 en los estudios españoles revisados), qué pasa si se cancela tarde o no se viene, cómo funcionan la lista de espera, las recuperaciones y las congelaciones, y qué ocurre si cancela el estudio. Para aplicarla, la alumna tiene que conocerla y aceptarla antes de pagar, y no puede incluir penalizaciones desproporcionadas: la ley de consumidores las declara abusivas.',
   entradilla: 'Tu política de cancelación de clases no es un cartel en la recepción: es parte del contrato con cada alumna. Acá tenés lo que tiene que decir, las ventanas que usan estudios españoles, dónde pone la ley los límites y una plantilla, cláusula a cláusula, para tu estudio.',
@@ -33,11 +33,11 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Ventana:** con cuántas horas de antelación se cancela sin perder nada, y si cambia según el tipo de clase.',
-            '**Qué se pierde:** qué pasa con la sesión del bono, de la cuota o con la clase suelta si se cancela tarde o no se viene.',
+            '**Qué se pierde:** qué pasa con la sesión del pack, de la cuota o con la clase suelta si se cancela tarde o no se viene.',
             '**Penalización:** si cobrás algo más, cuánto y en qué casos. Es opcional.',
-            '**Lista de espera:** qué pasa con la plaza liberada y cuánto tiempo tiene la siguiente para aceptarla.',
+            '**Lista de espera:** qué pasa con el lugar liberado y cuánto tiempo tiene la siguiente para aceptarla.',
             '**Recuperaciones y congelaciones:** si se recuperan clases, en qué plazo y si se puede pausar la cuota.',
-            '**Bonos y cuotas:** caducidad, si son personales y cómo se da de baja una cuota.',
+            '**Packs y cuotas:** caducidad, si son personales y cómo se da de baja una cuota.',
             '**Fuerza mayor:** enfermedad o accidente, y qué justificante pedís.',
             '**Cuando cancela el estudio:** qué recibe la alumna si se anula o cambia una clase.',
             '**Comunicación:** por dónde se cancela y por dónde avisás vos.',
@@ -55,7 +55,7 @@ const articulo: Articulo = {
           cabecera: ['Estudio', 'Ventana', 'Qué dice su web'],
           filas: [
             ['True Pilates (Zaragoza)', '24 horas', 'Fuera de plazo, «la clase será contada»'],
-            ['Estación Pilates (Madrid)', '12 horas', 'Más tarde, o sin aviso, se consume la clase del bono o de la mensualidad'],
+            ['Estación Pilates (Madrid)', '12 horas', 'Más tarde, o sin aviso, se consume la clase del pack o de la mensualidad'],
             ['Olimpia (Madrid)', '6 horas para socias, 12 para el resto', 'Plazo para cancelar o cambiar la reserva'],
             ['Pilates Estudio (Madrid)', '4 horas', 'Con ese aviso, recuperas la clase hasta 6 meses después'],
             ['Corestudio (Sevilla)', '3 horas en grupo; 12 en individuales y en pareja', 'Recuperas con aviso previo y si hay hueco'],
@@ -65,7 +65,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Ninguno de los seis anuncia en su web una multa: la consecuencia es perder la sesión. Una ventana larga deja tiempo para ocupar la plaza desde la lista de espera; una corta es más cómoda para la alumna. Cómo encaja con la caducidad de los bonos, en [bonos de pilates](/recursos/bonos-de-pilates).',
+          texto: 'Ninguno de los seis anuncia en su web una multa: la consecuencia es perder la sesión. Una ventana larga deja tiempo para ocupar el lugar desde la lista de espera; una corta es más cómoda para la alumna. Cómo encaja con la caducidad de los packs, en [packs de pilates](/recursos/bonos-de-pilates).',
         },
       ],
     },
@@ -89,13 +89,13 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Qué es «desproporcionado» no lo fija ninguna cifra: se valora caso por caso (artículo 82.3) y la cláusula abusiva la anula un juez (artículo 83). Lo prudente es que la consecuencia normal sea perder la sesión, y que una penalización, si la ponés, sea moderada y responda a un perjuicio real: la plaza que no pudiste ofrecer.',
+          texto: 'Qué es «desproporcionado» no lo fija ninguna cifra: se valora caso por caso (artículo 82.3) y la cláusula abusiva la anula un juez (artículo 83). Lo prudente es que la consecuencia normal sea perder la sesión, y que una penalización, si la ponés, sea moderada y responda a un perjuicio real: el lugar que no pudiste ofrecer.',
         },
       ],
     },
     {
       id: 'derecho-de-desistimiento',
-      titulo: 'Derecho de desistimiento en un bono de clases comprado online',
+      titulo: 'Derecho de desistimiento en un pack de clases comprado online',
       bloques: [
         {
           t: 'p',
@@ -109,8 +109,8 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Compra', 'Desistimiento de 14 días', 'Por qué'],
           filas: [
-            ['Clase suelta online, para un día y una hora', 'Probablemente no', 'Tiene fecha concreta y ocupa una plaza limitada'],
-            ['Bono online sin fechas', 'Probablemente sí', 'No prevé una fecha ni un periodo de ejecución concretos'],
+            ['Clase suelta online, para un día y una hora', 'Probablemente no', 'Tiene fecha concreta y ocupa un lugar limitado'],
+            ['Pack online sin fechas', 'Probablemente sí', 'No prevé una fecha ni un periodo de ejecución concretos'],
             ['Cuota mensual online', 'Dudoso', 'Tiene un periodo, el mes, pero la excepción se interpreta en sentido estricto'],
             ['Compra en recepción', 'No, salvo que vos lo ofrezcas', 'La ley lo da en contratos a distancia o fuera del establecimiento'],
           ],
@@ -136,19 +136,19 @@ const articulo: Articulo = {
           items: [
             {
               titulo: 'Ámbito',
-              texto: 'Estas condiciones se aplican a todas las clases de [nombre del estudio] ([razón social y NIF], [dirección]), se reserven en la web, en la app o en recepción, y a sus bonos, cuotas y clases sueltas. Forman parte de las condiciones de compra.',
+              texto: 'Estas condiciones se aplican a todas las clases de [nombre del estudio] ([razón social y NIF], [dirección]), se reserven en la web, en la app o en recepción, y a sus packs, cuotas y clases sueltas. Forman parte de las condiciones de compra.',
             },
             {
               titulo: 'Reserva',
-              texto: 'Para asistir hay que reservar. La reserva es personal, queda confirmada cuando recibís el aviso y descuenta una sesión de tu bono o de tu cuota, o requiere pagar la clase suelta.',
+              texto: 'Para asistir hay que reservar. La reserva es personal, queda confirmada cuando recibís el aviso y descuenta una sesión de tu pack o de tu cuota, o requiere pagar la clase suelta.',
             },
             {
               titulo: 'Cancelación a tiempo',
-              texto: 'Podés cancelar sin coste hasta [12] horas antes de la clase ([24] en [reformer / privadas]) desde [la app / la web]. La sesión vuelve a tu bono o a tu cuota y, si pagaste una clase suelta, [te devolvemos el importe / queda como saldo para otra].',
+              texto: 'Podés cancelar sin coste hasta [12] horas antes de la clase ([24] en [reformer / privadas]) desde [la app / la web]. La sesión vuelve a tu pack o a tu cuota y, si pagaste una clase suelta, [te devolvemos el importe / queda como saldo para otra].',
             },
             {
               titulo: 'Cancelación tardía y no presentarse',
-              texto: 'Si cancelás con menos de [12] horas de antelación o no venís sin avisar, la sesión se da por usada: se descuenta de tu bono o de tu cuota, y la clase suelta no se devuelve.',
+              texto: 'Si cancelás con menos de [12] horas de antelación o no venís sin avisar, la sesión se da por usada: se descuenta de tu pack o de tu cuota, y la clase suelta no se devuelve.',
             },
             {
               titulo: 'Penalización económica (opcional)',
@@ -156,7 +156,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Lista de espera',
-              texto: 'Si una clase está llena, podés anotarte a la lista de espera. Cuando se libera una plaza, se ofrece a la primera de la lista [y se confirma sola / y tiene [60] minutos para aceptarla]. Desde entonces se aplican las mismas reglas de cancelación.',
+              texto: 'Si una clase está llena, podés anotarte a la lista de espera. Cuando se libera un lugar, se ofrece a la primera de la lista [y se confirma solo / y tiene [60] minutos para aceptarla]. Desde entonces se aplican las mismas reglas de cancelación.',
             },
             {
               titulo: 'Cancelación o cambios por parte del estudio',
@@ -167,8 +167,8 @@ const articulo: Articulo = {
               texto: 'Las clases canceladas a tiempo se recuperan en [el mismo mes / las [4] semanas siguientes], según disponibilidad. Podés congelar tu cuota [una vez al año, hasta [30] días], avisando con [15] días de antelación.',
             },
             {
-              titulo: 'Bonos, cuotas y bajas',
-              texto: 'Los bonos son personales y caducan a los [3] meses de la compra. La cuota se renueva cada [mes]; podés darte de baja cuando quieras, por la misma vía por la que te apuntaste ([la app / la web / recepción]), y si lo hacés antes del día [1], no se te cobra el mes siguiente.',
+              titulo: 'Packs, cuotas y bajas',
+              texto: 'Los packs son personales y caducan a los [3] meses de la compra. La cuota se renueva cada [mes]; podés darte de baja cuando quieras, por la misma vía por la que te apuntaste ([la app / la web / recepción]), y si lo hacés antes del día [1], no se te cobra el mes siguiente.',
             },
             {
               titulo: 'Fuerza mayor y justificantes',
@@ -176,7 +176,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Aceptación y cambios',
-              texto: 'Al comprar un bono, una cuota o una clase aceptás estas condiciones, que tenés siempre disponibles en [enlace]. Si las cambiamos, te avisaremos con [15] días de antelación, y las nuevas se aplicarán a las compras y renovaciones posteriores, nunca a lo ya pagado.',
+              texto: 'Al comprar un pack, una cuota o una clase aceptás estas condiciones, que tenés siempre disponibles en [enlace]. Si las cambiamos, te avisaremos con [15] días de antelación, y las nuevas se aplicarán a las compras y renovaciones posteriores, nunca a lo ya pagado.',
             },
           ],
         },
@@ -207,7 +207,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'En Centra, las alumnas cancelan solas desde el celular, y las reglas se fijan por tipo de clase, entre ellas la antelación para cancelar sin perder la sesión (podés cerrar el reformer antes que el mat). La plaza liberada pasa sola a la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Y si activás la penalización por cancelación tardía o por no venir, el estudio puede cobrarla a la tarjeta guardada de la alumna, de forma automática o cuando vos la aprobás, y solo si ella aceptó esa cláusula: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
+          texto: 'En Centra, las alumnas cancelan solas desde el celular, y las reglas se fijan por tipo de clase, entre ellas la antelación para cancelar sin perder la sesión (podés cerrar el reformer antes que el mat). El lugar liberado pasa solo a la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Y si activás la penalización por cancelación tardía o por no venir, el estudio puede cobrarla a la tarjeta guardada de la alumna, de forma automática o cuando vos la aprobás, y solo si ella aceptó esa cláusula: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
         },
       ],
     },
@@ -222,7 +222,7 @@ const articulo: Articulo = {
       a: 'Puede serlo si la alumna la conoce y la acepta antes de comprar, está redactada con claridad y el importe es moderado. Si es desproporcionada, un juez puede anularla (artículos 85.6 y 83 del TRLGDCU). Para tu caso, consulta a una abogada o al organismo de consumo de tu comunidad.',
     },
     {
-      q: '¿Tiene derecho de desistimiento un bono de clases?',
+      q: '¿Tiene derecho de desistimiento un pack de clases?',
       a: 'Si se compró online y no tiene fechas, probablemente sí: 14 días naturales desde la compra, pagando la parte ya usada si pidió empezar antes. Una clase con día y hora concretos probablemente entra en la excepción del ocio con fecha, y lo comprado en recepción no tiene este derecho por ley.',
     },
     {
@@ -261,10 +261,10 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Que tu política se aplique sola, igual para todas',
-    texto: 'Con Centra, tus alumnas cancelan desde el celular dentro de la ventana que fijas para cada tipo de clase, y la plaza pasa sola a la lista de espera. Empezá gratis, sin tarjeta.',
+    texto: 'Con Centra, tus alumnas cancelan desde el celular dentro de la ventana que fijas para cada tipo de clase, y el lugar pasa solo a la lista de espera. Empezá gratis, sin tarjeta.',
   },
   revision: [
-    'Parte legal (TRLGDCU, LCGC y LSSI): que la revise una abogada de consumo antes de publicar. La tabla de desistimiento es una lectura prudente de los artículos 102 y 103.l y de la guía de la Comisión Europea; no se ha encontrado resolución española sobre bonos o cuotas de clases comprados online.',
+    'Parte legal (TRLGDCU, LCGC y LSSI): que la revise una abogada de consumo antes de publicar. La tabla de desistimiento es una lectura prudente de los artículos 102 y 103.l y de la guía de la Comisión Europea; no se ha encontrado resolución española sobre packs o cuotas de clases comprados online.',
     'Ventanas de los seis estudios consultadas el 25-sep-2026: cambian a menudo. Olimpia publica su política en inglés («6 hour cancellation/modification window vs 12 hours for non-members»); la traducción es nuestra.',
     'Plantilla: las cifras entre corchetes (horas, importes, plazos) son ejemplos para rellenar, no recomendaciones ni datos de mercado.',
   ],

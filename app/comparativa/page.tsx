@@ -202,9 +202,9 @@ const ROWS: {
     flowstark: ['partial', 'No consta'],
   },
   {
-    feature: 'Elegir plaza o reformer al reservar',
+    feature: 'Elegir lugar o reformer al reservar',
     tentare: ['yes', 'Si la sala tiene sus puestos definidos'],
-    bsport: ['yes', 'Selección de plazas'], // pro.bsport.io, revisado el 7-oct-2026
+    bsport: ['yes', 'Selección de lugares'], // pro.bsport.io, revisado el 7-oct-2026
     momence: ['yes', 'Spot scheduling'],
     eversports: ['yes', 'Spot booking'],
     mindbody: ['yes', 'Pick-a-Spot (plan Accelerate)'],
@@ -291,7 +291,7 @@ export default async function ComparativaPage() {
                 <span className="cm-categoria">Comparativa de software para estudios de Pilates: precios y funciones</span>{' '}
                 Centra frente a los 13 software con los que más se compara.
               </h1>
-              <p className="cm-sub">Para un <strong>estudio de pilates en España</strong>, Centra gana donde se nota cada día y cada fin de mes: precio público, sin comisión sobre tus cobros, sustituciones de instructoras y plazas fijas. Comparalo vos misma.</p>
+              <p className="cm-sub">Para un <strong>estudio de pilates en España</strong>, Centra gana donde se nota cada día y cada fin de mes: precio público, sin comisión sobre tus cobros, sustituciones de instructoras y lugares fijos. Comparalo vos misma.</p>
               <div className="cm-acciones">
                 <Link href={ALTA} className="cm-boton cm-negro">{CTA_ALTA}</Link>
                 <Link href={demoHref} className="cm-boton">Pedir una demo</Link>
@@ -305,7 +305,7 @@ export default async function ComparativaPage() {
               <div className="cm-marco"><Image src="/assets/foto-reformer.webp" alt="Una clase de Pilates en reformer" width={1400} height={1620} sizes="(max-width: 1000px) 60vw, 360px" priority /></div>
               {/* Lo flotante es decorado: la captura (datos de muestra) y una clase de ejemplo. */}
               <div className="cm-flota cm-panel" aria-hidden="true"><Image src="/producto/v3/panel-calendario-1400.webp" alt="" width={1400} height={729} sizes="(max-width: 1000px) 60vw, 400px" /></div>
-              <div className="cm-flota cm-clase" aria-hidden="true"><b>Reformer · 18:00</b><span>8 de 8 plazas · 2 en lista de espera</span><i className="cm-barra" /><span>Ejemplo</span></div>
+              <div className="cm-flota cm-clase" aria-hidden="true"><b>Reformer · 18:00</b><span>8 de 8 lugares · 2 en lista de espera</span><i className="cm-barra" /><span>Ejemplo</span></div>
             </figure>
           </header>
           <ul className="cm-ancho cm-cifras">
@@ -350,7 +350,7 @@ export default async function ComparativaPage() {
               <span className="cm-circulo"><ArrowRight size={24} aria-hidden /></span>
               <div>
                 <h4>Cambiá sin empezar de cero</h4>
-                <p>El importador lee los CSV o Excel de tu programa actual: alumnas, bonos, reservas y clases. Revisás un acta y, si algo no cuadra, lo deshacés. Las tarjetas guardadas no se pueden pasar.</p>
+                <p>El importador lee los CSV o Excel de tu programa actual: alumnas, packs, reservas y clases. Revisás un acta y, si algo no cuadra, lo deshacés. Las tarjetas guardadas no se pueden pasar.</p>
               </div>
               <Link href="/soluciones/cambiar-de-software" className="cm-boton cm-chico">Cómo cambiar de software</Link>
             </div>
@@ -366,13 +366,13 @@ export default async function ComparativaPage() {
             <div className="cm-bloque">
               <figure className="cm-visual">
                 <Image className="cm-foto" src="/landing-nueva/cobros-960.webp" alt="Una alumna consulta su celular" width={960} height={1349} sizes="(max-width: 1000px) 80vw, 460px" />
-                <div className="cm-flota cm-arriba" aria-hidden="true"><b>Plaza libre</b><span>La siguiente de la lista sube sola</span></div>
+                <div className="cm-flota cm-arriba" aria-hidden="true"><b>Lugar libre</b><span>La siguiente de la lista sube sola</span></div>
                 <div className="cm-flota cm-abajo" aria-hidden="true"><b>Reserva confirmada</b><span>Reformer · jueves 18:00</span></div>
               </figure>
               <div className="cm-texto">
                 <h3>Reservas y lista de espera</h3>
                 <Punto titulo="Tus alumnas reservan solas" texto="Desde la app con el nombre y los colores de tu estudio, o desde tu página de reservas." enlace="Ver reservas online" href="/funcionalidades/reservas-online" />
-                <Punto titulo="La plaza que se libera no se pierde" texto="La lista de espera avisa y sube a la siguiente." enlace="Ver lista de espera" href="/funcionalidades/lista-de-espera" />
+                <Punto titulo="El lugar que se libera no se pierde" texto="La lista de espera avisa y sube a la siguiente." enlace="Ver lista de espera" href="/funcionalidades/lista-de-espera" />
               </div>
             </div>
 
@@ -391,8 +391,8 @@ export default async function ComparativaPage() {
 
             <div className="cm-bloque">
               <figure className="cm-visual cm-pantallas">
-                <div className="cm-pantalla"><Image src="/producto/v3/panel-hoy-1600.webp" alt="El inicio del panel de Centra con las clases de hoy y sus plazas (datos de muestra)" width={1600} height={1000} sizes="(max-width: 1000px) 90vw, 600px" /></div>
-                <div className="cm-pantalla2"><Image src="/producto/v3/panel-tentare-1200.webp" alt="Centra responde con las clases de mañana y las plazas de cada una (datos de muestra)" width={1200} height={649} sizes="(max-width: 1000px) 80vw, 480px" /></div>
+                <div className="cm-pantalla"><Image src="/producto/v3/panel-hoy-1600.webp" alt="El inicio del panel de Centra con las clases de hoy y sus lugares (datos de muestra)" width={1600} height={1000} sizes="(max-width: 1000px) 90vw, 600px" /></div>
+                <div className="cm-pantalla2"><Image src="/producto/v3/panel-tentare-1200.webp" alt="Centra responde con las clases de mañana y los lugares de cada una (datos de muestra)" width={1200} height={649} sizes="(max-width: 1000px) 80vw, 480px" /></div>
               </figure>
               <div className="cm-texto">
                 <h3>Tu estudio de un vistazo</h3>

@@ -72,14 +72,14 @@ export const MENU_PRODUCTO: GrupoMenu[] = [
       { href: '/funcionalidades/calendario-y-salas', label: 'Calendario y salas' },
       { href: '/funcionalidades/clases-recurrentes', label: 'Clases recurrentes' },
       { href: '/funcionalidades/lista-de-espera', label: 'Lista de espera' },
-      { href: '/funcionalidades/plazas-fijas', label: 'Plazas fijas' },
+      { href: '/funcionalidades/plazas-fijas', label: 'Lugares fijos' },
       { href: '/funcionalidades/cancelaciones-y-politicas', label: 'Cancelaciones y no-shows' },
     ],
   },
   {
-    titulo: 'Cobros, bonos y cuotas',
+    titulo: 'Cobros, packs y cuotas',
     enlaces: [
-      { href: '/funcionalidades/bonos-y-membresias', label: 'Bonos y cuotas' },
+      { href: '/funcionalidades/bonos-y-membresias', label: 'Packs y cuotas' },
       { href: '/funcionalidades/cobros-recurrentes', label: 'Cobros automáticos' },
       { href: '/funcionalidades/facturacion', label: 'Facturación' },
     ],
@@ -115,9 +115,9 @@ export const MENU_PRODUCTO: GrupoMenu[] = [
  * casi igual competiría con /funcionalidades/multi-centro en el buscador.
  */
 export const MENU_SOLUCIONES: EnlaceConResumen[] = [
-  { href: '/soluciones/programa-de-gestion-para-estudio-de-pilates', label: 'Programa de gestión', resumen: 'El programa que lleva el estudio entero: reservas, bonos, cobros, facturas y equipo.' },
-  { href: '/soluciones/estudio-de-pilates-reformer', label: 'Estudio de Pilates reformer', resumen: 'Cada reformer, una plaza: aforo por sala, plazas fijas y lista de espera.' },
-  { href: '/soluciones/estudio-de-yoga', label: 'Estudio de yoga', resumen: 'Reservas, bonos y sustituciones para tu estudio de yoga.' },
+  { href: '/soluciones/programa-de-gestion-para-estudio-de-pilates', label: 'Programa de gestión', resumen: 'El programa que lleva el estudio entero: reservas, packs, cobros, facturas y equipo.' },
+  { href: '/soluciones/estudio-de-pilates-reformer', label: 'Estudio de Pilates reformer', resumen: 'Cada reformer, un lugar: aforo por sala, lugares fijos y lista de espera.' },
+  { href: '/soluciones/estudio-de-yoga', label: 'Estudio de yoga', resumen: 'Reservas, packs y sustituciones para tu estudio de yoga.' },
   { href: '/soluciones/abrir-un-estudio', label: 'Abrir un estudio', resumen: 'Tu horario, tus reservas y tu app, listos antes de la primera clase.' },
   { href: '/funcionalidades/multi-centro', label: 'Varias sedes', resumen: 'Dos o más centros, con datos separados y un solo acceso.' },
   { href: '/soluciones/cambiar-de-software', label: 'Cambiar de software', resumen: 'Cambiarte sin perder tus datos.' },
@@ -144,7 +144,7 @@ export const PIE_PUBLICO: GrupoMenu[] = [
       { href: '/funcionalidades/reservas-online', label: 'Reservas online' },
       { href: '/funcionalidades/calendario-y-salas', label: 'Calendario y salas' },
       { href: '/funcionalidades/lista-de-espera', label: 'Lista de espera' },
-      { href: '/funcionalidades/bonos-y-membresias', label: 'Bonos y cuotas' },
+      { href: '/funcionalidades/bonos-y-membresias', label: 'Packs y cuotas' },
       { href: '/funcionalidades/cobros-recurrentes', label: 'Cobros automáticos' },
       { href: '/funcionalidades/app-para-alumnas', label: 'App con tu marca' },
       { href: '/funcionalidades/gestion-de-instructoras', label: 'Instructoras' },

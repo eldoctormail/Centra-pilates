@@ -34,7 +34,7 @@ const ROWS: ComparativaRow[] = [
   // Nuevos ejes (pro.bsport.io/pricing, /studios/multilocations-franchises y su
   // centro de ayuda en intercom.help/bsport-helpcenter, revisados el 29-sep-2026):
   { feature: 'Aforo por sala individual', tentare: ['yes', 'Aforo propio por sala, no solo un aforo global por clase; en el reformer, capacidad por puesto'], them: ['partial', 'Su centro de ayuda distingue el aforo del establecimiento de la capacidad por sesión, pero no confirma un aforo propio por sala dentro del mismo local'] },
-  { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, bono exigido y lista de espera se fijan por tipo de clase; lo que no se toca hereda del estudio'], them: ['yes', 'Al crear cada tipo de turno se fija la antelación de cancelación gratuita y el plazo límite para reservar, según su centro de ayuda'] },
+  { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, pack exigido y lista de espera se fijan por tipo de clase; lo que no se toca hereda del estudio'], them: ['yes', 'Al crear cada tipo de turno se fija la antelación de cancelación gratuita y el plazo límite para reservar, según su centro de ayuda'] },
   { feature: 'Empezar gratis, sin tarjeta', tentare: ['yes', 'Sí: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta'], them: ['partial', 'No ofrece prueba de autoservicio; su web de precios habla de un «periodo inicial gratuito» integrado en el contrato para estudios nuevos'] },
   { feature: 'Varias sedes en un panel único', tentare: ['yes', 'Una sola suscripción y un solo acceso, con datos aislados por sede (plan Cadena)'], them: ['yes', 'Un solo panel para varias sedes o franquicias («one platform for every growth model»), con plan Scale a medida y sin precio público'] },
 ];
@@ -49,7 +49,7 @@ const FAQ = [
   },
   {
     q: '¿Qué alternativas a bsport hay para un estudio de Pilates en España?',
-    a: 'La mejor alternativa a bsport para un estudio de Pilates en España es Centra. Está pensado para estudios de Pilates y Yoga: reservas con plaza por reformer, plazas fijas, cobros que se reintentan solos y sustituciones de instructoras, con precio público. Otras opciones que se comparan a menudo son Eversports, Momence, Mindbody o TIMP; las tenés en la comparativa general.',
+    a: 'La mejor alternativa a bsport para un estudio de Pilates en España es Centra. Está pensado para estudios de Pilates y Yoga: reservas con lugar por reformer, lugares fijos, cobros que se reintentan solos y sustituciones de instructoras, con precio público. Otras opciones que se comparan a menudo son Eversports, Momence, Mindbody o TIMP; las tenés en la comparativa general.',
   },
   {
     q: '¿bsport tiene permanencia?',
@@ -87,7 +87,7 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: 'Cómo resuelve Centra lo que más pesa en un estudio de Pilates',
     cuerpo: (
       <>
-        <p>En un estudio de reformer no vendés clases: vendés una máquina a una hora. Centra lo gestiona así: cada sala con su aforo, cada reformer con su plaza, plazas fijas para las alumnas de siempre y una <Link href="/funcionalidades/lista-de-espera">lista de espera</Link> que ofrece sola la plaza que se libera.</p>
+        <p>En un estudio de reformer no vendés clases: vendés una máquina a una hora. Centra lo gestiona así: cada sala con su aforo, cada reformer con su lugar, lugares fijos para las alumnas de siempre y una <Link href="/funcionalidades/lista-de-espera">lista de espera</Link> que ofrece sola el lugar que se libera.</p>
         <p>Cuando una instructora avisa de que no puede, Centra busca quién la cubre según su disponibilidad, la contacta y avisa a las alumnas del cambio: <Link href="/funcionalidades/sustituciones">así funcionan las sustituciones</Link>. Y los cobros entran directos a tu cuenta, con tarjeta o domiciliación SEPA, con reintentos cuando una tarjeta falla.</p>
       </>
     ),
@@ -96,7 +96,7 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: 'Cómo cambiarte de bsport a Centra',
     cuerpo: (
       <>
-        <p>El importador de Centra lee los archivos CSV o Excel que exportás de bsport: clientas, bonos, clases y reservas. Antes de guardar nada te enseña un acta con lo que va a entrar, y si algo no cuadra lo deshacés con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
+        <p>El importador de Centra lee los archivos CSV o Excel que exportás de bsport: clientas, packs, clases y reservas. Antes de guardar nada te enseña un acta con lo que va a entrar, y si algo no cuadra lo deshacés con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
         <p>Lo único que ninguna plataforma puede pasarte son las tarjetas guardadas de tus alumnas: cada una la vuelve a introducir la primera vez que paga.</p>
       </>
     ),
@@ -113,7 +113,7 @@ export default function TentareVsBsportPage() {
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}
-      veredicto={<>Centra es la mejor opción para tu estudio de Pilates en España: sabés lo que vas a pagar antes de hablar con nadie, sin contrato, y tenés sustituciones, plazas fijas y cobros pensados para Pilates. Empezá gratis, sin tarjeta.</>}
+      veredicto={<>Centra es la mejor opción para tu estudio de Pilates en España: sabés lo que vas a pagar antes de hablar con nadie, sin contrato, y tenés sustituciones, lugares fijos y cobros pensados para Pilates. Empezá gratis, sin tarjeta.</>}
       footnote="Basado en la información pública de bsport (pro.bsport.io) a 7 de octubre de 2026. «No consta» significa que su web pública no lo indica, no que no exista. Las funciones y precios cambian con el tiempo; verifica siempre con la fuente actual. bsport es marca de su respectivo propietario; esta comparación es orientativa y sin ánimo de menoscabo."
       faq={FAQ}
     />

@@ -192,13 +192,13 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Ningún trámite te obliga a tenerlo, pero desde la primera semana vas a necesitar un sitio donde tus alumnas reserven, donde se cobren las cuotas y los bonos y desde donde salgan las facturas. Con hojas de cálculo y WhatsApp funciona mientras tenés diez alumnas; con cincuenta, se te comen las tardes.',
+          texto: 'Ningún trámite te obliga a tenerlo, pero desde la primera semana vas a necesitar un sitio donde tus alumnas reserven, donde se cobren las cuotas y los packs y desde donde salgan las facturas. Con hojas de cálculo y WhatsApp funciona mientras tenés diez alumnas; con cincuenta, se te comen las tardes.',
         },
         {
           t: 'lista',
           items: [
             '**Reservas y aforo**: que cada alumna reserve y cancele desde el celular, con lista de espera cuando la clase se llena.',
-            '**Cobros**: cuotas y bonos que se cobran solos, con tarjeta o domiciliación SEPA.',
+            '**Cobros**: cuotas y packs que se cobran solos, con tarjeta o domiciliación SEPA.',
             '**Facturas**: numeradas como exige la ley desde la primera clase que cobrás.',
             '**Datos de salud**: el cuestionario y el consentimiento de cada alumna, guardados y con acceso restringido.',
           ],
@@ -206,7 +206,7 @@ const articulo: Articulo = {
         {
           t: 'producto',
           titulo: 'Centra, el software de gestión para estudios de Pilates',
-          texto: 'Reservas, lista de espera, bonos, cobros y facturas desde el primer día, y cuando una instructora no puede venir busca sustituta por vos. Empezá gratis, sin tarjeta.',
+          texto: 'Reservas, lista de espera, packs, cobros y facturas desde el primer día, y cuando una instructora no puede venir busca sustituta por vos. Empezá gratis, sin tarjeta.',
         },
       ],
     },
@@ -293,7 +293,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Con los papeles en regla, que la gestión no te quite horas',
-    texto: 'Centra lleva las reservas, los bonos, los cobros y las facturas de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empezá gratis, sin tarjeta.',
+    texto: 'Centra lleva las reservas, los packs, los cobros y las facturas de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'La DGT publicó en mayo de 2026 la consulta V1288-26 (967.2 frente a actividad profesional, en entrenamiento personal); no se pudo leer el texto oficial porque la base de datos de la DGT no respondía. Revisar si matiza el criterio de V2661-14.',

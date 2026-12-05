@@ -719,7 +719,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Anular',
-        texto: 'Una factura emitida no se edita ni se borra. Por ahora, si hay que anularla, la nota de crédito se hace desde ARCA.',
+        texto: 'Una factura emitida no se edita ni se borra. Si devolvés el pago, en el recibo aparece «Emitir nota de crédito de ARCA» por lo devuelto; para corregirla sin devolución, la nota se hace desde ARCA.',
       },
       {
         titulo: 'Tu contador',

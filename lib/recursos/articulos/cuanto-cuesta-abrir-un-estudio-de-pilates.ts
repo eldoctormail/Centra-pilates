@@ -143,15 +143,15 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Sumale las **comisiones de cobro**. Stripe, por ejemplo, cobra en España un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo, un 2,8 % + 0,25 € con tarjeta premium y 0,35 € por adeudo directo SEPA, sin cuota mensual. En un bono de 100 € pagado con tarjeta estándar (ejemplo), la comisión sería de 1,75 €.',
+          texto: 'Sumale las **comisiones de cobro**. Stripe, por ejemplo, cobra en España un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo, un 2,8 % + 0,25 € con tarjeta premium y 0,35 € por adeudo directo SEPA, sin cuota mensual. En un pack de 100 € pagado con tarjeta estándar (ejemplo), la comisión sería de 1,75 €.',
         },
         {
           t: 'p',
-          texto: '**Marketing de apertura.** Web con reservas, fotos de la sala, perfil en Google, anuncios locales y preventa de bonos. No hay una cifra estándar: fija un presupuesto cerrado y mide qué canal te trae alumnas que se quedan.',
+          texto: '**Marketing de apertura.** Web con reservas, fotos de la sala, perfil en Google, anuncios locales y preventa de packs. No hay una cifra estándar: fija un presupuesto cerrado y mide qué canal te trae alumnas que se quedan.',
         },
         {
           t: 'llamada',
-          texto: 'El software de gestión es de las partidas más pequeñas del presupuesto: Centra es gratis hasta 150 reservas al mes, sin permanencia, y lleva reservas, bonos y cobros desde la primera clase.',
+          texto: 'El software de gestión es de las partidas más pequeñas del presupuesto: Centra es gratis hasta 150 reservas al mes, sin permanencia, y lleva reservas, packs y cobros desde la primera clase.',
         },
       ],
     },
@@ -220,7 +220,7 @@ const articulo: Articulo = {
     { q: '¿Cuánto cuesta montar un negocio de pilates?', a: 'Lo que tiene precio público suma unos 20.100 € en nuestro ejemplo: 6 reformers de gama de entrada, una silla, esterillas, el registro de la marca y 12 meses de software y de cuota de autónoma. Aparte van la fianza, la obra, las tasas y los seguros, que dependen de tu local y de tu municipio. Con reformers de gama alta, solo las máquinas pasan de 36.000 €.' },
     {
       q: '¿En cuánto tiempo se recupera la inversión de un estudio de pilates?',
-      a: 'No hay una cifra honesta que valga para todos: depende de la ocupación, de los precios y de los gastos fijos de tu local. Calculá cuántas plazas necesitás vender al mes para cubrir gastos y qué margen te queda por encima; con eso sale tu plazo.',
+      a: 'No hay una cifra honesta que valga para todos: depende de la ocupación, de los precios y de los gastos fijos de tu local. Calculá cuántos lugares necesitás vender al mes para cubrir gastos y qué margen te queda por encima; con eso sale tu plazo.',
     },
   ],
   fuentes: [
@@ -256,7 +256,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Comprobá desde el primer mes si cada clase se paga',
-    texto: 'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora) y cobra bonos y cuotas online desde el primer día. Empezá gratis, sin tarjeta.',
+    texto: 'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora) y cobra packs y cuotas online desde el primer día. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Los precios de equipamiento (Elina Pilates, Aerobic y Fitness, Merrithew) son del 25-sep-2026 y cambian a menudo: revisarlos antes de publicar.',

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const ROWS: ComparativaRow[] = [
   { feature: 'Precio público en la web', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA'], them: ['no', 'No publica cifras: pedí hablar con ellos'] },
   { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['yes', '«Automate instructor substitutions», según su web'] },
-  { feature: 'Elegir reformer al reservar', tentare: ['yes', 'Plaza por reformer si la sala tiene sus puestos definidos'], them: ['yes', '«Spot scheduling», según su web'] },
+  { feature: 'Elegir reformer al reservar', tentare: ['yes', 'Lugar por reformer si la sala tiene sus puestos definidos'], them: ['yes', '«Spot scheduling», según su web'] },
   { feature: 'Marketplace de consumidores', tentare: ['yes', 'Sin marketplace'], them: ['yes', 'Sin marketplace: «strictly a booking app», según su web'] },
   { feature: 'Reglas de cancelación por tipo de clase', tentare: ['yes', 'La antelación para cancelar puede ser distinta por tipo de clase (p. ej. reformer vs. mat)'], them: ['yes', 'Política de cancelación con «override» por plantilla de clase, según su centro de ayuda'] },
   { feature: 'Empezar gratis, sin tarjeta', tentare: ['yes', 'Sí: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta'], them: ['yes', '«No se requiere tarjeta de crédito» en su alta, según su web'] },
@@ -57,7 +57,7 @@ const RESUMEN: ResumenCompetidor = {
   precio: 'No lo publica: pedí hablar con ellos',
   permanencia: 'No consta en su web pública',
   destacado: { etiqueta: 'Varias sedes', suyo: 'Panel corporativo solo para franquicias de 6 sedes o más', nuestro: 'Plan Cadena, sin mínimo de sedes' },
-  respuesta: <>Momence es una plataforma internacional para estudios, con reservas por plaza y sustituciones, pero no publica precios: hay que hablar con su equipo para saber cuánto cuesta. Para un estudio de Pilates o yoga en España que quiere el precio a la vista, soporte en español y una app con su marca desde el primer plan, la alternativa es Centra: gratis hasta 150 reservas al mes, sin permanencia.</>,
+  respuesta: <>Momence es una plataforma internacional para estudios, con reservas por lugar y sustituciones, pero no publica precios: hay que hablar con su equipo para saber cuánto cuesta. Para un estudio de Pilates o yoga en España que quiere el precio a la vista, soporte en español y una app con su marca desde el primer plan, la alternativa es Centra: gratis hasta 150 reservas al mes, sin permanencia.</>,
 };
 
 const ANALISIS: SeccionAnalisis[] = [

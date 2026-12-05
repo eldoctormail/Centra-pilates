@@ -44,8 +44,8 @@ export const REGLAS = [
     escribe: true,
   },
   {
-    n: 'Bono casi agotado',
-    disparo: 'Compra el mismo bono varias veces seguidas',
+    n: 'Pack casi agotado',
+    disparo: 'Compra el mismo pack varias veces seguidas',
     hace: 'Te propone ofrecerle un plan ilimitado. La propuesta pasa por vos antes de salir.',
     umbral: '3 compras seguidas',
     escribe: false,

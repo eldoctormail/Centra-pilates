@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: '¿Y si alguien paga en efectivo o por Bizum?',
-    a: 'El efectivo se registra como cobro de mostrador, para que el histórico refleje todo lo que entra y no solo lo que pasa por pasarela; su factura no sale sola, la generás desde el recibo si la clienta la pide. Bizum pasa por Stripe y vale para bonos y pagos sueltos: las cuotas mensuales se cobran solo con tarjeta o domiciliación.',
+    a: 'El efectivo se registra como cobro de mostrador, para que el histórico refleje todo lo que entra y no solo lo que pasa por pasarela; su factura no sale sola, la generás desde el recibo si la clienta la pide. Bizum pasa por Stripe y vale para packs y pagos sueltos: las cuotas mensuales se cobran solo con tarjeta o domiciliación.',
   },
 ];
 
@@ -55,7 +55,7 @@ export default function CobrosPage() {
       <Seccion id="problema" titulo="El dinero no se pierde de golpe, se pierde a goteo">
         <Entradilla>
           Casi ningún estudio tiene un problema de morosidad. Tiene un problema de fricción: cuatro tarjetas que caducaron,
-          dos cuotas que nadie reclamó y un bono que se pagó en efectivo y no se anotó.
+          dos cuotas que nadie reclamó y un pack que se pagó en efectivo y no se anotó.
         </Entradilla>
         <p>
           Sumado, eso es más dinero al año que cualquier subida de precios que te dé miedo hacer. Y no se arregla con
@@ -132,8 +132,8 @@ export default function CobrosPage() {
       <Seccion id="faq" titulo="Preguntas frecuentes">
         <FeatureFaq items={FAQ} />
         <p style={{ marginTop: 26 }}>
-          Qué vendés exactamente —bonos, cuotas, plazas fijas— se configura en{' '}
-          <Link href="/funcionalidades/bonos-y-membresias">bonos y membresías</Link>.
+          Qué vendés exactamente —packs, cuotas, lugares fijos— se configura en{' '}
+          <Link href="/funcionalidades/bonos-y-membresias">packs y membresías</Link>.
         </p>
       </Seccion>
 

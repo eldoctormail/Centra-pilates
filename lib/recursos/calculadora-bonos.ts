@@ -82,8 +82,8 @@ export function calcularBonos(e: EntradaBonos): ResultadoBonos {
   };
   const escalones = [
     fila('suelta', 'Clase suelta', 1),
-    fila('bono5', 'Bono de 5 sesiones', 5),
-    fila('bono10', 'Bono de 10 sesiones', 10),
+    fila('bono5', 'Pack de 5 sesiones', 5),
+    fila('bono10', 'Pack de 10 sesiones', 10),
     fila('cuota1', 'Cuota de 1 clase a la semana', SESIONES_CUOTA_1),
     fila('cuota2', 'Cuota de 2 clases a la semana', SESIONES_CUOTA_2),
   ];

@@ -14,10 +14,10 @@ import { PanelClaro, PanelOscuro } from './comunes';
 
 const PANTALLAS = [
   { t: 'Inicio', d: 'Su próxima clase, y qué le conviene hacer ahora' },
-  { t: 'Clases', d: 'El horario, con filtros y plazas reales' },
-  { t: 'Mis reservas', d: 'Lo que tiene tomado, lo que cancela y su plaza fija' },
+  { t: 'Clases', d: 'El horario, con filtros y lugares reales' },
+  { t: 'Mis reservas', d: 'Lo que tiene tomado, lo que cancela y su lugar fijo' },
   { t: 'Mi plan', d: 'Qué tiene contratado y cuánto le queda' },
-  { t: 'Comprar', d: 'Bonos y planes, pagando ahí mismo' },
+  { t: 'Comprar', d: 'Packs y planes, pagando ahí mismo' },
   { t: 'Progreso', d: 'Clases hechas y horas en sala' },
   { t: 'Perfil', d: 'Sus datos y sus preferencias de aviso' },
   { t: 'Invitar', d: 'Traer a una amiga' },
@@ -77,7 +77,7 @@ export function MockMovil() {
           {[
             ['Su nombre, no el nuestro', 'El icono, el título y el color son del estudio'],
             ['Se abre sin navegador', 'A pantalla completa, como cualquier app'],
-            ['Avisos al celular', 'Plaza liberada, clase de mañana, bono que se acaba'],
+            ['Avisos al celular', 'Lugar liberado, clase de mañana, pack que se acaba'],
           ].map(([t, d]) => (
             <div key={t} style={{ display: 'flex', gap: 11, alignItems: 'flex-start' }}>
               <span style={{ flexShrink: 0, width: 17, height: 17, borderRadius: 5, background: 'rgba(217,194,158,.16)', color: '#BFDCCB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, marginTop: 2 }}>✓</span>

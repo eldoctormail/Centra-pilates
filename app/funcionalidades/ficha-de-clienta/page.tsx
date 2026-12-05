@@ -34,7 +34,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo importar mis fichas desde otra plataforma?',
-    a: 'Sí. Hay asistentes de importación por CSV para alumnas, bonos, reservas, clases, turnos y plazas fijas, y cada importación deja constancia de lo que entró para que puedas comprobar que no falta nada.',
+    a: 'Sí. Hay asistentes de importación por CSV para alumnas, packs, reservas, clases, turnos y lugares fijos, y cada importación deja constancia de lo que entró para que puedas comprobar que no falta nada.',
   },
   {
     q: '¿Se puede saber quién lleva tiempo sin venir?',
@@ -48,14 +48,14 @@ export default function FichaPage() {
       path={PATH}
       busqueda="CRM y ficha de alumna para estudios de Pilates"
       h1={<>Saber quién es antes de que entre por la puerta.</>}
-      intro={<>Historial, bonos, asistencia y notas de progreso de cada alumna. Y sus limitaciones físicas donde tienen que estar: delante de quien le va a dar la clase.</>}
+      intro={<>Historial, packs, asistencia y notas de progreso de cada alumna. Y sus limitaciones físicas donde tienen que estar: delante de quien le va a dar la clase.</>}
       chips={['Historial completo', 'Ficha de salud operativa', 'Consentimiento trazable']}
       foto={{ src: '/disciplinas/pilates.jpg', alt: 'Alumna en una clase de Pilates reformer', encuadre: 'center 30%' }}
       captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientas del panel de Centra con datos de muestra: filtros por estado y una fila por alumna con su plan, su saldo, su última clase y avisos', pie: 'Cada fila dice lo que necesitás antes de saludarla: su plan, lo que le queda, su última clase y si hay algo que mirar.', ancho: 1110, alto: 489 }}
     >
       <Seccion id="problema" titulo="La información existe. Está repartida en cinco sitios">
         <Entradilla>
-          Su bono, en una hoja de cálculo. Su lesión de rodilla, en un WhatsApp de hace ocho meses. Cuántas veces ha venido
+          Su pack, en una hoja de cálculo. Su lesión de rodilla, en un WhatsApp de hace ocho meses. Cuántas veces ha venido
           este mes, en la memoria de quien está en recepción ese día.
         </Entradilla>
         <p>
@@ -113,11 +113,11 @@ export default function FichaPage() {
           columnas={2}
           items={[
             { titulo: 'Notas de progreso', body: 'Qué se trabajó, cómo respondió y el plan para la próxima sesión. La continuidad entre instructoras.' },
-            { titulo: 'Bonos y sesiones restantes', body: 'Qué tiene contratado y cuánto le queda, sin abrir otra pantalla.' },
+            { titulo: 'Packs y sesiones restantes', body: 'Qué tiene contratado y cuánto le queda, sin abrir otra pantalla.' },
             { titulo: 'Asistencia real', body: 'A qué vino, a qué faltó y desde cuándo no aparece.' },
             { titulo: 'Mensajería', body: 'La conversación con el estudio, centralizada y no en el celular personal de nadie.' },
             { titulo: 'Libreta de mostrador', body: 'Vista rápida de contacto y notas, pensada para responder con alguien delante.' },
-            { titulo: 'Importación desde otra plataforma', body: 'Alumnas, bonos, reservas, clases, turnos y plazas fijas por CSV.' },
+            { titulo: 'Importación desde otra plataforma', body: 'Alumnas, packs, reservas, clases, turnos y lugares fijos por CSV.' },
           ]}
         />
       </Seccion>
@@ -126,7 +126,7 @@ export default function FichaPage() {
         <p>
           Todo lo que se registra acá es lo que hace que las{' '}
           <Link href="/funcionalidades/automatizaciones-y-avisos">reglas automáticas</Link> tengan algo que mirar: la
-          ausencia se detecta sobre la asistencia real, el aviso de bono casi agotado sobre las sesiones que quedan, y el
+          ausencia se detecta sobre la asistencia real, el aviso de pack casi agotado sobre las sesiones que quedan, y el
           seguimiento de alta nueva sobre la fecha en que entró.
         </p>
       </Seccion>
