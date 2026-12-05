@@ -9,7 +9,7 @@ export default function Contenido() {
     <>
       <AyudaAntesDeEmpezar>
         Cerrás una semana por vacaciones, cae un puente o tenés que parar por obras. Nadie debería perder días
-        de bono por eso, y no vas a entrar en cincuenta fichas de una en una.
+        de pack por eso, y no vas a entrar en cincuenta fichas de una en una.
       </AyudaAntesDeEmpezar>
 
       <AyudaPaso numero={1} titulo="Seleccioná a quién afecta">
@@ -24,13 +24,13 @@ export default function Contenido() {
       </AyudaPaso>
 
       <AyudaPaso numero={3} titulo="Comprobá lo que se movió">
-        Al terminar te dice exactamente cuántos bonos y cuántas recuperaciones ha ampliado. Si sale «No había
-        ningún bono ni recuperación en vigor que ampliar», es que esos clientes no tenían nada vivo — no es un error.
+        Al terminar te dice exactamente cuántos packs y cuántas recuperaciones ha ampliado. Si sale «No había
+        ningún pack ni recuperación en vigor que ampliar», es que esos clientes no tenían nada vivo — no es un error.
       </AyudaPaso>
 
       <h2 style={h2}>Qué se amplía y qué no</h2>
       <ul style={{ paddingLeft: 20, lineHeight: 1.7 }}>
-        <li><strong>Sí:</strong> los bonos de sesiones y clases sueltas en vigor, y las recuperaciones sin usar.</li>
+        <li><strong>Sí:</strong> los packs de sesiones y clases sueltas en vigor, y las recuperaciones sin usar.</li>
         <li><strong>No: las cuotas.</strong> En una mensualidad, esa fecha es la del próximo cobro — moverla no le regala días, le cambia cuándo se le cobra. Si querés compensar a quien tiene mensual, es otra conversación (un mes gratis, un descuento), no esto.</li>
       </ul>
 
@@ -38,14 +38,14 @@ export default function Contenido() {
       <p>
         Cuando el motivo son vacaciones, un puente o unas obras, lo que querés es un{' '}
         <Link href="/ayuda/configuracion/cierres-del-centro" style={enlace}>cierre del centro</Link>: además de
-        cancelar las clases de esas fechas y avisar a quien tenía reserva, <strong>alarga solo</strong> los bonos y
+        cancelar las clases de esas fechas y avisar a quien tenía reserva, <strong>alarga solo</strong> los packs y
         las recuperaciones de todas tus clientes esos mismos días, sin que selecciones a nadie. Esta pantalla es para
         lo otro: regalar días a quien vos elijas, sin cerrar.
       </p>
 
       <h2 style={h2}>Amplía antes de cerrar, no después</h2>
       <p>
-        Lo que ya ha caducado <strong>no vuelve</strong>. Si cerrás del 1 al 7 y a alguien le caducaba el bono el
+        Lo que ya ha caducado <strong>no vuelve</strong>. Si cerrás del 1 al 7 y a alguien le caducaba el pack el
         día 3, ampliar el día 8 no lo resucita. Hacelo antes de irte y no tendrás que ir persona por persona
         después.
       </p>

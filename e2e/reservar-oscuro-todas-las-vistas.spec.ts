@@ -58,7 +58,7 @@ function fx() {
     // Con planes: la pestaña de bonos y el selector de producto son superficie
     // propia, y sin ellos no se pintan.
     planesTarifa: [
-      { id: 'p1', nombre: 'Bono 5 clases', tipo: 'BONO', precio: 75, sesiones: 5, activo: true, descripcion: null },
+      { id: 'p1', nombre: 'Pack 5 clases', tipo: 'BONO', precio: 75, sesiones: 5, activo: true, descripcion: null },
       { id: 'p2', nombre: 'Mensual ilimitado', tipo: 'MENSUAL', precio: 89, sesiones: null, activo: true, descripcion: null },
     ],
     // Varios días con clase: la vista Mes pinta celdas con densidad y la Semana

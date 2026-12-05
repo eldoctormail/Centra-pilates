@@ -32,7 +32,7 @@ const SOCIO = {
 };
 // Un bono de 10 con 8 sin gastar: exactamente el caso que el botón no tocaba.
 const PLAN_BONO = {
-  id: 'plan-bono', studio_id: STUDIO_ID, nombre: 'Bono 10 Reformer',
+  id: 'plan-bono', studio_id: STUDIO_ID, nombre: 'Pack 10 Reformer',
   descripcion: null, precio: 120, tipo: 'BONO', sesiones: 10, validez_dias: 90,
   limite_semanal: null, activo: true,
 };
@@ -89,7 +89,7 @@ async function montar(page: Page, rutasExtra?: () => Promise<void>) {
   return escrituras;
 }
 
-test('cancelar un bono con saldo escribe de verdad — y avisa de lo que se pierde', async ({ page }) => {
+test('cancelar un pack con saldo escribe de verdad — y avisa de lo que se pierde', async ({ page }) => {
   const escrituras = await montar(page);
 
   await page.getByRole('button', { name: 'Cancelar suscripción' }).click();
@@ -97,7 +97,7 @@ test('cancelar un bono con saldo escribe de verdad — y avisa de lo que se pier
   // Antes de tocar nada: la confirmación dice cuántas sesiones pagadas se van.
   // Es la diferencia entre una decisión y un susto.
   const dialogo = page.getByRole('dialog');
-  await expect(dialogo).toContainText('Bono 10 Reformer');
+  await expect(dialogo).toContainText('Pack 10 Reformer');
   await expect(dialogo).toContainText('8 sesiones sin usar');
 
   await dialogo.getByRole('button', { name: 'Cancelar suscripción' }).click();

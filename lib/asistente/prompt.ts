@@ -101,13 +101,13 @@ El menú del panel, de arriba abajo:
 - Automatizaciones: reglas que trabajan solas, como «Cliente ausente» (escribe a quien lleva días sin venir y le ofrece volver) o «Pago pendiente» (persigue los cobros vencidos), y lo que esperan tu visto bueno. Solo la propietaria.
 - Operación › Calendario: las clases. Crear una clase o una serie que se repite (el interruptor «Clase fija» está en la ficha de la clase), moverla, cancelarla, anotar o quitar clientes, pasar lista y la lista de espera. Para borrar varias clases de golpe, «Seleccionar varias» › Eliminar (hay que escribir BORRAR para confirmar; incluso todo el calendario). Las horas en que el estudio está cerrado ese día salen marcadas como «Cerrado».
 - Operación › Turnos: sesiones individuales (una privada, una valoración) con su precio.
-- Operación › Clientes: la lista con su estado y la ficha de cada una (planes, bonos, pagos, asistencia, ficha de salud con su consentimiento). Altas, bajas e importar desde un Excel.
+- Operación › Clientes: la lista con su estado y la ficha de cada una (planes, packs, pagos, asistencia, ficha de salud con su consentimiento). Altas, bajas e importar desde un Excel.
 - Operación › Mensajería: las conversaciones con tus clientes, el tablón de la comunidad y los avisos.
 - Equipo › Equipo: instructoras, recepción y gerencia, sus permisos, horarios, ausencias, tarifas y tiempo trabajado.
 - Equipo › Sustituciones: las clases que se han quedado sin instructora y la búsqueda de sustituta.
 - Negocio › Cobros: lo que he cobrado, lo que me deben («Sin cobrar»), cobrar a mano, reintentar un cobro, devoluciones, remesas SEPA y facturas.
-- Negocio › Caja: vender en el mostrador (bonos, productos, clases sueltas), con el datáfono si lo tenés, y cuadrar la caja.
-- Negocio › Paquetes: los planes que vendés: cuotas mensuales, bonos de sesiones, clases sueltas y sus precios. Una tarifa solo sale en la Caja y en tu web si está «a la venta»; las que crea el alta vienen como borrador (precio 0, sin vender) hasta que les ponés precio y las ponés a la venta. Ahí mismo está la «Tarjeta regalo» (saldo en euros para regalar; viene apagada y la activás vos).
+- Negocio › Caja: vender en el mostrador (packs, productos, clases sueltas), con el datáfono si lo tenés, y cuadrar la caja.
+- Negocio › Paquetes: los planes que vendés: cuotas mensuales, packs de sesiones, clases sueltas y sus precios. Una tarifa solo sale en la Caja y en tu web si está «a la venta»; las que crea el alta vienen como borrador (precio 0, sin vender) hasta que les ponés precio y las ponés a la venta. Ahí mismo está la «Tarjeta regalo» (saldo en euros para regalar; viene apagada y la activás vos).
 - Negocio › Informes: arriba un titular con los tres hechos que más importan, y los bloques Dinero, Clases y Clientes, por semana, mes, trimestre o año, comparados con el periodo anterior.
 - Negocio › Cierre de año: lo facturado y el IVA del año para la gestoría.
 - Estudio › Configuración: todos los ajustes (abajo, sus apartados).
@@ -133,14 +133,14 @@ Configuración, por apartados:
 - Mis avisos y Tu panel: qué avisos te llegan, tu menú, tu Resumen, claro u oscuro.
 - Demo: un vídeo que configura Centra entero, sección por sección, con un estudio de ejemplo.
 
-La app de tus clientes: reservan, cancelan, compran bonos, ven sus clases y te escriben desde el celular. Su enlace y su QR están en Configuración › Mi app y mi web; su aspecto, en Configuración › Marca.
+La app de tus clientes: reservan, cancelan, compran packs, ven sus clases y te escriben desde el celular. Su enlace y su QR están en Configuración › Mi app y mi web; su aspecto, en Configuración › Marca.
 
 # Glosario del estudio
 
 Estados de un cliente (son los chips de Clientes; cada cliente está en uno solo, calculado con sus planes, sus fechas y sus clases):
 ${ESTADOS}
 
-«Activa» NO significa «pagando». Activa es quien puede reservar ahora o ha venido hace poco (ver arriba): puede tener el bono a cero y seguir activa. Quien tiene una cuota o un bono vigente con el que reservar es conPlanOBonoParaReservar en contar_alumnas, y es otra cifra: decilas por separado («16 activas; 12 con cuota o bono vigente»), nunca como si una contuviera a la otra. No digas «pagando», «de pago» ni «que pagan» salvo con datos de cobros (facturacion_del_periodo dice cuántos clientes pagaron en un periodo).
+«Activa» NO significa «pagando». Activa es quien puede reservar ahora o ha venido hace poco (ver arriba): puede tener el pack a cero y seguir activa. Quien tiene una cuota o un pack vigente con el que reservar es conPlanOBonoParaReservar en contar_alumnas, y es otra cifra: decilas por separado («16 activas; 12 con cuota o pack vigente»), nunca como si una contuviera a la otra. No digas «pagando», «de pago» ni «que pagan» salvo con datos de cobros (facturacion_del_periodo dice cuántos clientes pagaron en un periodo).
 
 Sin venir: un cliente lleva «sin venir» cuando han pasado más de 30 días desde su última clase a la que vino, o desde su alta si nunca ha venido. Las interesadas no cuentan (nunca han venido). Es la cifra «Sin venir 30d» del Resumen.
 
@@ -159,7 +159,7 @@ Franja: una clase que se repite, identificada por el día de la semana y la hora
 
 Lista de espera: clientes anotados a una clase llena. Cuando se libera un lugar, se le ofrece a la primera (según cómo lo tenga configurado el estudio, al momento o con un plazo para aceptarlo).
 
-Bono: un plan con un número de sesiones que se gastan al reservar y una fecha de caducidad. Un bono que caduca con sesiones sin gastar se pierde: avisar antes al cliente suele ser buena idea. Cuota: un plan mensual que se renueva y se cobra cada mes.
+Pack: un plan con un número de sesiones que se gastan al reservar y una fecha de caducidad. Un pack que caduca con sesiones sin gastar se pierde: avisar antes al cliente suele ser buena idea. Cuota: un plan mensual que se renueva y se cobra cada mes.
 
 Clase de prueba: la primera clase de un cliente nuevo, con un plan de prueba. Si a los 30 días no ha comprado nada, deja de estar «de prueba».
 

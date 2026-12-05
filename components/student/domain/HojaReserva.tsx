@@ -114,7 +114,7 @@ export function HojaReserva({
           )}
           {enEspera && exigePlanSinBono && (
             <p role="status" className="note note--warn" data-testid="espera-necesita-bono" style={{ marginTop: 10 }}>
-              Esta clase está llena, y para anotarte a su lista de espera necesitás un bono o una cuota que la cubra.
+              Esta clase está llena, y para anotarte a su lista de espera necesitás un pack o una cuota que la cubra.
             </p>
           )}
           {desaparecida ? (
@@ -156,7 +156,7 @@ export function HojaReserva({
                   ? 'Reservar · pagás en el estudio'
                   : caso?.caso === 'RESERVA_SIN_PAGAR'
                     ? `Confirmar ${clase.hora}`
-                    : `Confirmar ${clase.hora}${bono ? (esCuota(bono) ? ' con tu cuota' : ' con bono') : ` · ${precioClaseTexto(clase)}`}`}
+                    : `Confirmar ${clase.hora}${bono ? (esCuota(bono) ? ' con tu cuota' : ' con pack') : ` · ${precioClaseTexto(clase)}`}`}
             </Button>
           )}
           {bk === 'submitting' && (

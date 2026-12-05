@@ -77,7 +77,7 @@ export function PieWeb() {
               <LogoTentare formato="horizontal" tinta="negativo" alto={28} decorativo />
             </Link>
             <p className="w-pie-lema">
-              Software para estudios de Pilates y yoga. Reservas, app con tu marca, bonos y cobros, con precio
+              Software para estudios de Pilates y yoga. Reservas, app con tu marca, packs y cobros, con precio
               público y sin permanencia.
             </p>
             <ul className="w-pie-contacto">

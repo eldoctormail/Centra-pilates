@@ -15,7 +15,7 @@ export const avisos: Capitulo = {
       await g.clic(page.locator('#fila-herramienta-tus-avisos'));
       await page.getByRole('heading', { name: 'Tipos de aviso', exact: true }).waitFor();
     });
-    await g.mientras('Hay un tipo por cada cosa que pasa en tu estudio: reservas, clases, sustituciones, pagos y bonos, mensajes y el Centro de Control. Para cada uno, dos interruptores: uno para verlo dentro del panel y otro para recibirlo como notificación push.', async () => {
+    await g.mientras('Hay un tipo por cada cosa que pasa en tu estudio: reservas, clases, sustituciones, pagos y packs, mensajes y el Centro de Control. Para cada uno, dos interruptores: uno para verlo dentro del panel y otro para recibirlo como notificación push.', async () => {
       await g.ir(interruptor(page, 'Reservas en la app'));
     });
     await g.mientras('Cada interruptor se guarda al tocarlo. Por ejemplo, no queremos notificaciones push de mensajes en el celular: las apagamos.', async () => {

@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 const EXPORTABLES: { tabla: string; label: string }[] = [
   { tabla: 'clientas', label: 'Clientes' },
   { tabla: 'reservas', label: 'Reservas y asistencia' },
-  { tabla: 'suscripciones', label: 'Suscripciones y bonos' },
+  { tabla: 'suscripciones', label: 'Suscripciones y packs' },
   { tabla: 'recibos', label: 'Recibos' },
   { tabla: 'pagos_historicos', label: 'Pagos históricos importados' },
   // Desde el 2-oct-2026: es también la devolución de los datos al darse de baja.

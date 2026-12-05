@@ -13,7 +13,7 @@ const ctx = (c: Partial<ContextoCobroAlumna> = {}): ContextoCobroAlumna => ({
   penalizaciones: new Map(), hoy: HOY, ...c,
 });
 
-test('una renovación pendiente sin cobro automático se paga desde la app (lo que ya ofrecía Bonos)', () => {
+test('una renovación pendiente sin cobro automático se paga desde la app (lo que ya ofrecía Packs)', () => {
   assert.deepEqual(cobroDeReciboAlumna(recibo(), ctx()), { como: 'APP' });
 });
 

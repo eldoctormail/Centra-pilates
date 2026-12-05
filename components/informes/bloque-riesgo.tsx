@@ -40,7 +40,7 @@ export function BloqueRiesgo({ riesgo, hoy, nombreDe }: {
           <Lista
             testId="informe-riesgo-sin-renovar"
             titulo="Sin renovar"
-            explicacion={`Se les acabó el plan o el bono hace ${DIAS_SIN_RENOVAR} días o menos y no han vuelto a comprar.`}
+            explicacion={`Se les acabó el plan o el pack hace ${DIAS_SIN_RENOVAR} días o menos y no han vuelto a comprar.`}
             vacio="Nadie se ha quedado sin plan."
             clientas={riesgo.sinRenovar}
             href={ENLACE_SIN_RENOVAR}

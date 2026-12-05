@@ -14,8 +14,8 @@ const articulo: Articulo = {
   slug: 'reducir-cancelaciones-ultima-hora',
   titulo: 'Cómo reducir las cancelaciones de última hora y los plantones en tus clases',
   tituloSeo: 'Reducir cancelaciones de última hora y no-shows',
-  descripcion: 'Lo que miden los estudios sobre recordatorios, las ventanas que usan SoulCycle, Barry\'s o CorePower y seis medidas para que no se pierda ninguna plaza.',
-  resumen: 'Por qué se falta a una clase, lo que dicen cinco estudios sobre los recordatorios, las reglas de las cadenas grandes y un plan en seis pasos para perder menos plazas.',
+  descripcion: 'Lo que miden los estudios sobre recordatorios, las ventanas que usan SoulCycle, Barry\'s o CorePower y seis medidas para que no se pierda ningún lugar.',
+  resumen: 'Por qué se falta a una clase, lo que dicen cinco estudios sobre los recordatorios, las reglas de las cadenas grandes y un plan en seis pasos para perder menos lugares.',
   categoria: 'operacion',
   seccion: 'Operación',
   publicado: '2026-08-06',
@@ -29,17 +29,17 @@ const articulo: Articulo = {
     'cuántos recordatorios mandar antes de una clase',
   ],
   respuesta:
-    'Para perder menos plazas por cancelaciones de última hora y plantones hacen falta tres cosas: dos recordatorios (uno la víspera y otro poco antes), cancelar desde el celular sin tener que escribir a nadie y una lista de espera que ocupe la plaza liberada. En turnos médicos, la revisión Cochrane de 2013 midió que un recordatorio por SMS sube la asistencia del 67,8 % al 78,6 %. Una consecuencia clara, como perder la sesión, ayuda si la alumna la conoce antes de reservar.',
+    'Para perder menos lugares por cancelaciones de última hora y plantones hacen falta tres cosas: dos recordatorios (uno la víspera y otro poco antes), cancelar desde el celular sin tener que escribir a nadie y una lista de espera que ocupe el lugar liberado. En turnos médicos, la revisión Cochrane de 2013 midió que un recordatorio por SMS sube la asistencia del 67,8 % al 78,6 %. Una consecuencia clara, como perder la sesión, ayuda si la alumna la conoce antes de reservar.',
   entradilla:
-    'Una alumna que avisa a las nueve de la noche de que mañana a las nueve no viene no es el problema. El problema es la que no avisa, y la plaza que nadie llega a ocupar. Esto es lo que se sabe de por qué se falta, lo que funciona para que se falte menos y cómo medirlo en tu estudio.',
+    'Una alumna que avisa a las nueve de la noche de que mañana a las nueve no viene no es el problema. El problema es la que no avisa, y el lugar que nadie llega a ocupar. Esto es lo que se sabe de por qué se falta, lo que funciona para que se falte menos y cómo medirlo en tu estudio.',
   secciones: [
     {
       id: 'por-que-cuesta',
-      titulo: 'Por qué una cancelación tardía cuesta más que una plaza vacía',
+      titulo: 'Por qué una cancelación tardía cuesta más que un lugar vacío',
       bloques: [
         {
           t: 'p',
-          texto: 'Una plaza que nunca se reservó estuvo a la venta toda la semana. Una cancelada a última hora estuvo ocupada justo cuando alguien la habría querido, y vuelve a estar libre cuando ya no da tiempo a ofrecérsela a nadie. En las clases con lista de espera, cada cancelación tardía es una alumna que se quedó fuera.',
+          texto: 'Un lugar que nunca se reservó estuvo a la venta toda la semana. Una cancelada a última hora estuvo ocupada justo cuando alguien la habría querido, y vuelve a estar libre cuando ya no da tiempo a ofrecérsela a nadie. En las clases con lista de espera, cada cancelación tardía es una alumna que se quedó fuera.',
         },
         {
           t: 'p',
@@ -49,13 +49,13 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**El olvido.** Reservó el domingo para el jueves y se le pasó. Lo arregla un recordatorio.',
-            '**El imprevisto.** Se puso mala o le cambió el turno. Lo arregla que cancelar sea fácil y rápido, para que la plaza vuelva a tiempo.',
+            '**El imprevisto.** Se puso mala o le cambió el turno. Lo arregla que cancelar sea fácil y rápido, para que el lugar vuelva a tiempo.',
             '**La decisión.** Sabe que no va a ir y no avisa, porque no le cuesta nada. Lo arregla una consecuencia clara, que conozca antes de reservar.',
           ],
         },
         {
           t: 'p',
-          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga una cuota o un bono y no viene, ya pagó. Lo que perdés no es su dinero, es la plaza que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
+          texto: 'Hay un matiz que se olvida al hacer cuentas: si la alumna paga una cuota o un pack y no viene, ya pagó. Lo que perdés no es su dinero, es el lugar que otra habría pagado y, a la larga, a ella: quien falla mucho suele acabar dejando de venir. Por eso la cuenta importa sobre todo en las franjas que se llenan.',
         },
       ],
     },
@@ -108,7 +108,7 @@ const articulo: Articulo = {
             ['SoulCycle', 'Hasta las 17:00 del día anterior', 'La clase se da por usada'],
             ['Barry\'s', '12 horas antes', 'Se pierde la clase y, con membresía, hay un cargo que cambia según la ciudad'],
             ['CorePower Yoga (Nueva York)', '10 horas antes', '15 $ por cancelar tarde y 25 $ por no presentarse'],
-            ['CorePower Yoga (resto de estudios)', '2 horas antes', '15 $; con bono de clases, se pierde la clase en lugar del cargo'],
+            ['CorePower Yoga (resto de estudios)', '2 horas antes', '15 $; con pack de clases, se pierde la clase en lugar del cargo'],
             ['ClassPass (en los estudios que venden en ella)', '12 horas antes, salvo en los estudios que no tienen ventana', 'Cuenta como cancelación tardía y el estudio suele cobrar igual la reserva'],
           ],
           nota: 'Páginas de ayuda y preguntas frecuentes de cada empresa, consultadas el 7-oct-2026. SoulCycle, Barry\'s y CorePower son cadenas de Estados Unidos y Reino Unido.',
@@ -121,7 +121,7 @@ const articulo: Articulo = {
     },
     {
       id: 'seis-medidas',
-      titulo: 'Seis medidas para perder menos plazas, por orden',
+      titulo: 'Seis medidas para perder menos lugares, por orden',
       bloques: [
         {
           t: 'pasos',
@@ -132,19 +132,19 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Que cancelar sea más fácil que no ir',
-              texto: 'Si cancelar exige escribirte a las once de la noche, mucha gente no lo hará. Desde el celular, en dos toques y sin hablar con nadie, la plaza vuelve antes.',
+              texto: 'Si cancelar exige escribirte a las once de la noche, mucha gente no lo hará. Desde el celular, en dos toques y sin hablar con nadie, el lugar vuelve antes.',
             },
             {
               titulo: 'Una ventana por tipo de clase',
-              texto: 'El reformer, con pocas plazas y lista de espera, merece más antelación que una clase de suelo con sitio de sobra. Una sola regla para todo el horario es demasiado dura en unas clases o demasiado blanda en otras.',
+              texto: 'El reformer, con pocos lugares y lista de espera, merece más antelación que una clase de suelo con sitio de sobra. Una sola regla para todo el horario es demasiado dura en unas clases o demasiado blanda en otras.',
             },
             {
               titulo: 'Una lista de espera que se mueva sola',
-              texto: 'La plaza que se libera tiene que llegar a la siguiente de la cola sin que nadie lo haga a mano. Si la clase es en menos de una hora, mejor preguntarle antes de meterla: si no, el plantón simplemente cambia de nombre.',
+              texto: 'El lugar que se libera tiene que llegar a la siguiente de la cola sin que nadie lo haga a mano. Si la clase es en menos de una hora, mejor preguntarle antes de meterla: si no, el plantón simplemente cambia de nombre.',
             },
             {
               titulo: 'Una consecuencia clara y proporcional',
-              texto: 'Lo habitual es dar la sesión por usada. Un cargo aparte solo tiene sentido si las plazas se pierden a menudo, y exige que la alumna lo haya aceptado antes de pagar.',
+              texto: 'Lo habitual es dar la sesión por usada. Un cargo aparte solo tiene sentido si los lugares se pierden a menudo, y exige que la alumna lo haya aceptado antes de pagar.',
             },
             {
               titulo: 'Mirar los números cada mes',
@@ -155,7 +155,7 @@ const articulo: Articulo = {
         {
           t: 'nota',
           titulo: 'Antes de cobrar por no venir',
-          texto: 'Empezá por los recordatorios y por cancelar desde el celular, que no molestan a nadie. Si al cabo de un mes seguís perdiendo plazas en las mismas clases, entonces planteate endurecer la regla en esas clases, no en todas.',
+          texto: 'Empezá por los recordatorios y por cancelar desde el celular, que no molestan a nadie. Si al cabo de un mes seguís perdiendo lugares en las mismas clases, entonces planteate endurecer la regla en esas clases, no en todas.',
         },
       ],
     },
@@ -173,14 +173,14 @@ const articulo: Articulo = {
           filas: [
             ['Cancelaciones tardías', 'Canceladas fuera de plazo ÷ reservas', '24 ÷ 400 = 6 %'],
             ['Plantones', 'No presentadas sin cancelar ÷ reservas', '16 ÷ 400 = 4 %'],
-            ['Plazas recolocadas', 'Plazas liberadas que acabó ocupando otra alumna', '9 de 24'],
-            ['Plazas perdidas', 'Tardías no recolocadas + plantones', '15 + 16 = 31'],
+            ['Lugares recolocados', 'Lugares liberados que acabó ocupando otra alumna', '9 de 24'],
+            ['Lugares perdidos', 'Tardías no recolocadas + plantones', '15 + 16 = 31'],
           ],
           nota: 'Cifras de ejemplo para explicar la cuenta; poné las de tu estudio.',
         },
         {
           t: 'p',
-          texto: 'La que manda es la última. Con 31 plazas perdidas al mes y un precio medio de 18,75 € la sesión, son 581,25 € de plazas que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada plaza, mirá la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
+          texto: 'La que manda es la última. Con 31 lugares perdidos al mes y un precio medio de 18,75 € la sesión, son 581,25 € de lugares que se podrían haber vendido, aunque solo cuentan de verdad las que tenían a alguien esperando. Para saber cuánto te cuesta cada lugar, mirá la cuenta de [reformer y mat](/recursos/precios-reformer-mat).',
         },
         {
           t: 'p',
@@ -198,12 +198,12 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'La alumna cancela desde su app con la ventana que fijas para cada tipo de clase, y la plaza pasa a la primera de la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Si querés, podés activar una penalización por cancelar tarde o no venir: viene apagada; cuando la encendés, se cobra a la tarjeta guardada de la alumna, solo si aceptó esa cláusula y solo cuando la aprobás, salvo que elijas el cobro automático. Lo explica [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
+          texto: 'La alumna cancela desde su app con la ventana que fijas para cada tipo de clase, y el lugar pasa a la primera de la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarla. Si querés, podés activar una penalización por cancelar tarde o no venir: viene apagada; cuando la encendés, se cobra a la tarjeta guardada de la alumna, solo si aceptó esa cláusula y solo cuando la aprobás, salvo que elijas el cobro automático. Lo explica [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
         },
         {
           t: 'producto',
-          titulo: 'Que las plazas no se pierdan por un olvido',
-          texto: 'Recordatorios que salen solos, cancelación desde el celular con la ventana de cada clase y una lista de espera que ocupa la plaza sin que tengas que escribir a nadie.',
+          titulo: 'Que los lugares no se pierdan por un olvido',
+          texto: 'Recordatorios que salen solos, cancelación desde el celular con la ventana de cada clase y una lista de espera que ocupa el lugar sin que tengas que escribir a nadie.',
         },
       ],
     },
@@ -231,7 +231,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Sirve de algo la lista de espera si cancelan a última hora?',
-      a: 'Sí, si se mueve sola y avisa por un canal que se lee al momento. Con menos de una hora, conviene que la alumna confirme la plaza antes de dársela; si no, el plantón solo cambia de persona.',
+      a: 'Sí, si se mueve sola y avisa por un canal que se lee al momento. Con menos de una hora, conviene que la alumna confirme el lugar antes de dársela; si no, el plantón solo cambia de persona.',
     },
   ],
   fuentes: [
@@ -252,8 +252,8 @@ const articulo: Articulo = {
     '/funcionalidades/automatizaciones-y-avisos',
   ],
   cta: {
-    titulo: 'Menos plazas perdidas, sin estar pendiente del celular',
-    texto: 'Empezá gratis con Centra, sin tarjeta: poné tu ventana de cancelación por tipo de clase, deja que los recordatorios salgan solos y que la lista de espera ocupe las plazas que se liberan.',
+    titulo: 'Menos lugares perdidos, sin estar pendiente del celular',
+    texto: 'Empezá gratis con Centra, sin tarjeta: poné tu ventana de cancelación por tipo de clase, deja que los recordatorios salgan solos y que la lista de espera ocupe los lugares que se liberan.',
   },
   revision: [
     'Reglas de SoulCycle, Barry\'s, CorePower y ClassPass: sus páginas, 7-oct-2026; cambian sin aviso, revisar cada seis meses.',

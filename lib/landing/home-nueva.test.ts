@@ -36,7 +36,7 @@ function rutasEstaticas(dir = join(RAIZ, 'app'), prefijo = ''): string[] {
 const EXISTENTES = new Set(rutasEstaticas());
 
 /** Lo que §5 de la auditoría marca como «NO prometer», más lo ya retirado. */
-export const PROMESA_PROHIBIDA = /\bSMS\b|ClassPass|Wellhub|Urban Sports|App Store|Google Play|Android|Apple Wallet|Hacienda|\bAEAT\b|QR de cotejo|dat[áa]fono|tarjeta regalo|kiosko|v[íi]deo bajo demanda|desde una foto|€ por plaza|7 d[íi]as|prueba gratuita|cubre las bajas sol[ao]|campañas de marketing|newsletter/i;
+export const PROMESA_PROHIBIDA = /\bSMS\b|ClassPass|Wellhub|Urban Sports|App Store|Google Play|Android|Apple Wallet|Hacienda|\bAEAT\b|QR de cotejo|dat[áa]fono|tarjeta regalo|kiosko|v[íi]deo bajo demanda|desde una foto|€ por lugar|7 d[íi]as|prueba gratuita|cubre las bajas sol[ao]|campañas de marketing|newsletter/i;
 
 /** Texto visible de un .tsx: lo que va entre etiquetas y en cadenas de comillas simples (los datos). */
 function textos(fuente: string): string {
@@ -110,7 +110,7 @@ test('CONTROL: el detector de promesas caza lo que debe y deja pasar lo verdader
   assert.match('Integración con ClassPass', PROMESA_PROHIBIDA);
   assert.match('Tu app en Google Play', PROMESA_PROHIBIDA);
   assert.match('Prueba de 7 días', PROMESA_PROHIBIDA);
-  assert.doesNotMatch('Cuotas y bonos con la tarjeta guardada o por SEPA.', PROMESA_PROHIBIDA);
+  assert.doesNotMatch('Cuotas y packs con la tarjeta guardada o por SEPA.', PROMESA_PROHIBIDA);
   assert.match(textos("<p>Avisos por SMS</p>"), PROMESA_PROHIBIDA);
   assert.doesNotMatch(textos("// SMS no existe\n<p>Avisos</p>"), PROMESA_PROHIBIDA);
 });

@@ -961,7 +961,7 @@ function Dashboard() {
           {[
             { href: '/calendario', Icon: Users, value: resumenHoy.alumnosHoy, label: 'Clientes hoy', alert: false, privada: false },
             ...(verFinanzas ? [{ href: '/cobros', Icon: CreditCard, value: pendientesTotal as number | string, label: 'Pagos pendientes', alert: pendientesTotal > 0, privada: false }] : []),
-            { href: '/clientas', Icon: AlertTriangle, value: resumenHoy.bonosCaducanHoy, label: 'Bonos que caducan hoy', alert: resumenHoy.bonosCaducanHoy > 0, privada: false },
+            { href: '/clientas', Icon: AlertTriangle, value: resumenHoy.bonosCaducanHoy, label: 'Packs que caducan hoy', alert: resumenHoy.bonosCaducanHoy > 0, privada: false },
             { href: '/clientas?mas=sin_venir_30d', Icon: Clock, value: sinVenir30d ?? '—', label: 'Sin venir 30d', alert: (sinVenir30d ?? 0) > 0, privada: false },
             // Ocupación semana e Ingresos del mes ya NO van aquí: se repetían
             // tal cual (mismo número, mismo enlace a /informes) en la tarjeta

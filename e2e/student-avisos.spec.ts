@@ -61,14 +61,14 @@ test.describe('Student PWA · Avisos', () => {
     await montar(page, {
       avisos: [
         aviso('n1', 'reserva.confirmada', 'reservas', '2026-08-12T07:15:00+02:00', 'Reserva confirmada', { resourceType: 'sesion', resourceId: 'otra' }),
-        aviso('n2', 'bono.por_caducar', 'pagos', '2026-08-11T19:00:00+02:00', 'Tu bono está por caducar'),
+        aviso('n2', 'bono.por_caducar', 'pagos', '2026-08-11T19:00:00+02:00', 'Tu pack está por caducar'),
         aviso('n3', 'comunidad.post_nuevo', 'marketing', '2026-08-10T12:00:00+02:00', 'Novedad en el tablón'),
         aviso('n4', 'clase.sustituta', 'clases', '2026-08-03T10:00:00+02:00', 'Tu clase sigue en pie'),
       ],
     });
     await page.goto(`${base}/notificaciones`);
     await expect(page.getByRole('heading', { name: 'Avisos', exact: true })).toBeVisible({ timeout: 30_000 });
-    for (const [grupo, titulo] of [['Hoy', 'Reserva confirmada'], ['Ayer', 'Tu bono está por caducar'], ['Esta semana', 'Novedad en el tablón'], ['Antes', 'Tu clase sigue en pie']]) {
+    for (const [grupo, titulo] of [['Hoy', 'Reserva confirmada'], ['Ayer', 'Tu pack está por caducar'], ['Esta semana', 'Novedad en el tablón'], ['Antes', 'Tu clase sigue en pie']]) {
       await expect(page.getByRole('region', { name: grupo, exact: true })).toContainText(titulo);
     }
     // El cambio de profesora (aviso de sustituta) lleva el icono de instructoras.
@@ -79,7 +79,7 @@ test.describe('Student PWA · Avisos', () => {
     await page.getByRole('button', { name: 'Pagos' }).click();
     await expect(page.getByRole('button', { name: 'Pagos' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('aviso')).toHaveCount(1);
-    await expect(page.getByTestId('aviso')).toContainText('Tu bono está por caducar');
+    await expect(page.getByTestId('aviso')).toContainText('Tu pack está por caducar');
     // El bono que se acaba lleva «Renovar», a Bonos.
     await expect(page.getByRole('link', { name: 'Renovar' })).toHaveAttribute('href', `${base}/bonos`);
 

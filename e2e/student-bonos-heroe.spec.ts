@@ -28,7 +28,7 @@ async function montar(page: Page, o: OpcionesSocia & { payload?: (f: Record<stri
   return { a, pedidas: () => pedidas };
 }
 
-test('el bono, con su anillo: lo que queda, de cuántas, cuándo caduca, a 12 € la clase y la que ya tiene reservada con él', async ({ page }) => {
+test('el pack, con su anillo: lo que queda, de cuántas, cuándo caduca, a 12 € la clase y la que ya tiene reservada con él', async ({ page }) => {
   const { a, pedidas } = await montar(page, {
     bono: 5, reservada: true,
     payload: (f) => {
@@ -38,26 +38,26 @@ test('el bono, con su anillo: lo que queda, de cuántas, cuándo caduca, a 12 �
   });
   const heroe = page.getByTestId('bono-hero');
   await expect(heroe.getByTestId('bono-restantes')).toHaveText('5', { timeout: 45_000 });
-  await expect(heroe).toContainText('Bono 8 sesiones');
+  await expect(heroe).toContainText('Pack 8 sesiones');
   // El anillo dice DE QUÉ queda: «5 de 8 sesiones», nunca «Te quedan» con el 8 suelto.
   await expect(heroe.getByTestId('bono-caduca')).toHaveText('5 de 8 sesiones · hasta el 31 dic');
   // Caduca lejos (141 días): sin píldora, ya lo dice «hasta el 31 dic».
   await expect(heroe.getByTestId('bono-caduca-pronto')).toHaveCount(0);
   await expect(heroe.getByText('Te quedan', { exact: true })).toHaveCount(0);
   await expect(heroe.getByTestId('bono-precio-clase')).toHaveText('12 € por clase');
-  await expect(heroe.getByTestId('bono-reservadas')).toHaveText('Ya reservada con este bono: mié 12');
+  await expect(heroe.getByTestId('bono-reservadas')).toHaveText('Ya reservada con este pack: mié 12');
   await expect(heroe).toContainText('Sirve para cualquier clase');
   await expect(heroe.getByRole('link').first()).toHaveAttribute('href', `${BONOS}/sus-1`);
   await expect(heroe.getByTestId('bono-movimientos')).toHaveAttribute('href', `${BONOS}/sus-1`);
   // Solo bono: es «Tu bono», no «También tienes».
-  await expect(heroe).toContainText('Tu bono');
+  await expect(heroe).toContainText('Tu pack');
   await expect(heroe.getByTestId('bono-se-usa')).toHaveCount(0);
   await expect(page.getByTestId('bono-aviso')).toHaveCount(0);
   expect(pedidas()).toBeGreaterThan(0);
   expect(a.sinMockear()).toEqual([]);
 });
 
-test('sin un único recibo cobrado no hay «€ por clase», y una reserva sin bono anotado no se le atribuye', async ({ page }) => {
+test('sin un único recibo cobrado no hay «€ por clase», y una reserva sin pack anotado no se le atribuye', async ({ page }) => {
   const { pedidas } = await montar(page, {
     bono: 5, reservada: true,
     payload: (f) => { socia(f).recibos = [recibo('r1', 'sus-1', 48), recibo('r2', 'sus-1', 48)]; },
@@ -72,7 +72,7 @@ test('sin un único recibo cobrado no hay «€ por clase», y una reserva sin b
 test('con una sesión, el aviso lo dice sin «Renovar» y lleva a la tienda', async ({ page }) => {
   const { pedidas } = await montar(page, { bono: 1 });
   const aviso = page.getByTestId('bono-aviso');
-  await expect(aviso).toContainText('Una sesión más y se acaba tu bono.', { timeout: 45_000 });
+  await expect(aviso).toContainText('Una sesión más y se acaba tu pack.', { timeout: 45_000 });
   await expect(aviso.getByRole('link', { name: 'Tienda' })).toHaveAttribute('href', `/portal/${SLUG}/comprar`);
   await expect(page.getByText(/Renová/)).toHaveCount(0);
   expect(pedidas()).toBeGreaterThan(0);

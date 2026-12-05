@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 const faq = () => [
   {
     q: '¿Centra sirve para un estudio de yoga?',
-    a: 'Sí. Las reservas, los bonos, las mensualidades, la lista de espera, los cobros y la app con tu marca funcionan igual para el yoga que para el Pilates: cada estilo es un tipo de clase con su nombre, su horario, su aforo y su precio.',
+    a: 'Sí. Las reservas, los packs, las mensualidades, la lista de espera, los cobros y la app con tu marca funcionan igual para el yoga que para el Pilates: cada estilo es un tipo de clase con su nombre, su horario, su aforo y su precio.',
   },
   {
     q: '¿Sirve para un centro que combina yoga y Pilates?',
@@ -66,7 +66,7 @@ const faq = () => [
   },
   {
     q: '¿Hay funciones pensadas solo para yoga?',
-    a: 'No: es la misma plataforma para yoga y Pilates. Lo que cambia es cómo la configurás vos: los nombres de tus clases, tus bonos, tus mensualidades y tus reglas de reserva.',
+    a: 'No: es la misma plataforma para yoga y Pilates. Lo que cambia es cómo la configurás vos: los nombres de tus clases, tus packs, tus mensualidades y tus reglas de reserva.',
   },
   {
     q: '¿Cuánto cuesta Centra para un estudio de yoga?',
@@ -81,7 +81,7 @@ export default function EstudioDeYogaPage() {
         miga="Estudio de yoga"
         busqueda="Software para estudios de yoga"
         titular={<>Tu estudio de yoga, sin perseguir reservas ni cuotas.</>}
-        entrada={<>Tus alumnas reservan desde una app con el nombre de tu estudio, los bonos y las mensualidades se cobran solos y la lista de espera llena el hueco de quien cancela. Hatha, vinyasa, yin o prenatal: cada estilo con su horario, su aforo y su precio.</>}
+        entrada={<>Tus alumnas reservan desde una app con el nombre de tu estudio, los packs y las mensualidades se cobran solos y la lista de espera llena el hueco de quien cancela. Hatha, vinyasa, yin o prenatal: cada estilo con su horario, su aforo y su precio.</>}
         foto={{
           src: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.webp',
           srcAvif: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.avif',
@@ -105,7 +105,7 @@ export default function EstudioDeYogaPage() {
           { cifra: 'Gratis', texto: 'Founding Studio, con la app con tu marca, hasta 150 reservas al mes' },
         ]}
       >
-        Uno que te quite el trabajo de mostrador: reservas online con lista de espera, bonos y mensualidades que se
+        Uno que te quite el trabajo de mostrador: reservas online con lista de espera, packs y mensualidades que se
         cobran y se renuevan solos, una app con la marca de tu estudio para tus alumnas y un sitio donde ver quién viene
         y cuánto deja cada clase. Centra hace todo eso para estudios de yoga y de Pilates, gratis hasta 150 reservas
         al mes, y sin permanencia.
@@ -114,7 +114,7 @@ export default function EstudioDeYogaPage() {
       <Situaciones
         titulo="Una semana normal en un estudio de yoga"
         items={[
-          { hora: 'Domingo · 22:10', titulo: 'Reservan sin escribirte', texto: 'La alumna abre la app de tu estudio, ve la clase de vinyasa del lunes con plazas libres y reserva. Vos no contestás ningún mensaje.' },
+          { hora: 'Domingo · 22:10', titulo: 'Reservan sin escribirte', texto: 'La alumna abre la app de tu estudio, ve la clase de vinyasa del lunes con lugares libres y reserva. Vos no contestás ningún mensaje.' },
           { hora: 'Día 1 del mes', titulo: 'Las mensualidades se cobran solas', texto: 'La cuota se cobra con la tarjeta guardada y, si una falla, Centra vuelve a intentarlo antes de avisarte.' },
           { hora: 'Sábado', titulo: 'Un taller con su propio precio', texto: 'El taller de inversiones va en el mismo calendario que tus clases semanales, con su aforo y su precio.' },
         ]}
@@ -136,17 +136,17 @@ export default function EstudioDeYogaPage() {
 
       <FilaProducto
         invertida
-        eyebrow="Bonos y mensualidades"
-        titulo="Clase suelta, bono y mensualidad, a la vez"
+        eyebrow="Packs y mensualidades"
+        titulo="Clase suelta, pack y mensualidad, a la vez"
         pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado, quién se reintenta solo y las próximas cuotas.', contenido: <PanelCobros completo /> }}
         puntos={[
           'Mensualidades con o sin límite de clases a la semana',
-          'Bonos con caducidad, que podés ampliar en lote si cerrás en agosto',
+          'Packs con caducidad, que podés ampliar en lote si cerrás en agosto',
           ES ? 'Cobro con tarjeta, con reintentos cuando falla, y remesa SEPA para tu banco' : 'Cobro online con Mercado Pago, y efectivo, posnet o transferencia en el mostrador',
         ]}
-        enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Bonos y cuotas' }}
+        enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Packs y cuotas' }}
       >
-        <p>Un estudio de yoga vende de todo: la clase suelta para quien viene de paso, el bono para quien viene a ratos y la mensualidad para las de siempre. En Centra conviven en la misma alumna, cada uno con su caducidad, y se cobran sin que tengas que perseguir a nadie.</p>
+        <p>Un estudio de yoga vende de todo: la clase suelta para quien viene de paso, el pack para quien viene a ratos y la mensualidad para las de siempre. En Centra conviven en la misma alumna, cada uno con su caducidad, y se cobran sin que tengas que perseguir a nadie.</p>
       </FilaProducto>
 
       <TablaSolucion
@@ -154,9 +154,9 @@ export default function EstudioDeYogaPage() {
         cabeceras={['Lo que vendés', 'Para quién', 'En Centra']}
         filas={[
           ['Clase suelta', 'Quien viene de paso o a probar', 'Una tarifa puntual que gasta una sesión'],
-          ['Bono de 10 clases', 'Quien viene a ratos', 'Bono con caducidad, de un estilo o de todos'],
+          ['Pack de 10 clases', 'Quien viene a ratos', 'Pack con caducidad, de un estilo o de todos'],
           ['Mensualidad', 'Las alumnas de siempre', 'Cuota mensual con o sin límite semanal'],
-          ['Clase fija semanal', 'Quien quiere su sitio de los martes', 'Plaza fija que se reserva sola, con mensualidad'],
+          ['Clase fija semanal', 'Quien quiere su sitio de los martes', 'Lugar fijo que se reserva solo, con mensualidad'],
           ['Taller', 'Un sábado con un tema propio', 'Una clase con su propio precio y aforo'],
         ]}
       />
@@ -164,7 +164,7 @@ export default function EstudioDeYogaPage() {
       <FilaProducto
         eyebrow="App con tu marca"
         titulo="Tu estudio, en la pantalla de inicio de tus alumnas"
-        pieza={{ descripcion: 'Mi plan en la app de una alumna, en un iPhone: su bono con las sesiones que le quedan, su próxima clase, la tienda y sus recibos.', contenido: <AppAlumna captura="miPlan" />, movil: true }}
+        pieza={{ descripcion: 'Mi plan en la app de una alumna, en un iPhone: su pack con las sesiones que le quedan, su próxima clase, la tienda y sus recibos.', contenido: <AppAlumna captura="miPlan" />, movil: true }}
         puntos={[
           'En todos los planes, también en el gratuito',
           'Avisos de sus reservas y de la lista de espera',
@@ -172,7 +172,7 @@ export default function EstudioDeYogaPage() {
         ]}
         enlace={{ href: '/funcionalidades/app-para-alumnas', texto: 'Cómo es la app de tus alumnas' }}
       >
-        <p>Tus alumnas instalan la app de tu estudio desde el navegador, sin pasar por ninguna tienda: tu nombre, tu icono y tus colores. Desde ahí reservan, compran su bono y ven sus próximas clases.</p>
+        <p>Tus alumnas instalan la app de tu estudio desde el navegador, sin pasar por ninguna tienda: tu nombre, tu icono y tus colores. Desde ahí reservan, compran su pack y ven sus próximas clases.</p>
       </FilaProducto>
 
       <FilaProducto
@@ -181,7 +181,7 @@ export default function EstudioDeYogaPage() {
         titulo="Saber quién viene y qué necesita"
         captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientas del panel de Centra con datos de muestra: filtros por estado y una fila por alumna con su plan, su saldo, su última clase y avisos', ancho: 1110, alto: 489 }}
         puntos={[
-          'Asistencia, bono e historial de cada alumna',
+          'Asistencia, pack e historial de cada alumna',
           'Ficha de salud con lesiones y adaptaciones, visible solo para quien debe verla',
           'Una regla, si la encendés, que pregunta por quien lleva tiempo sin venir',
         ]}
@@ -196,7 +196,7 @@ export default function EstudioDeYogaPage() {
 
       <CierreSolucion
         titulo="Probalo con tu estudio de yoga."
-        texto="Montá tu horario, tus bonos y tu app en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
+        texto="Montá tu horario, tus packs y tu app en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />
     </SolucionShell>
   );

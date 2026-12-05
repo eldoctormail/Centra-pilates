@@ -170,7 +170,7 @@ export const SECCIONES = [
       { id: 'domiciliaciones', titulo: 'Domiciliaciones bancarias', frase: 'Los datos que pide tu banco para cobrar recibos domiciliados. Con ellos generás la remesa en Cobros.', guardado: 'barra', palabras: ['sepa', 'banco', 'remesa', 'recibos'] },
       { id: 'devoluciones', titulo: 'Devoluciones', frase: FUNCIONES_DE_ESPANA ? 'Permite devolver un cobro desde la ficha del cliente; el dinero vuelve a su tarjeta.' : 'Permite devolver un cobro de Mercado Pago desde la ficha del cliente; el dinero vuelve por donde pagó.', guardado: 'barra', palabras: ['reembolso', 'devolver'] },
       { id: 'si-se-cancela-una-cuota', titulo: 'Si se cancela una cuota', frase: 'Qué pasa con su recibo pendiente al cancelarla, y si el cliente puede renovarla sola desde su app.', guardado: 'barra', palabras: ['recibo pendiente', 'deuda', 'anular recibo', 'reintentos', 'impago', 'renovar'] },
-      { id: 'congelar-una-cuota', titulo: 'Congelar una cuota o un bono', frase: 'Si se puede congelar una cuota o un bono, y cuántos días como máximo alarga su fecha de fin.', guardado: 'barra', palabras: ['congelar', 'congelación', 'pausar', 'pausa', 'vacaciones', 'baja temporal', 'descongelar'] },
+      { id: 'congelar-una-cuota', titulo: 'Congelar una cuota o un pack', frase: 'Si se puede congelar una cuota o un pack, y cuántos días como máximo alarga su fecha de fin.', guardado: 'barra', palabras: ['congelar', 'congelación', 'pausar', 'pausa', 'vacaciones', 'baja temporal', 'descongelar'] },
       // Salió de Motivación el 20-oct: un descuento es dinero, no constancia, y no
       // depende del plan de gamificación.
       { id: 'codigos-descuento', titulo: 'Códigos de descuento', frase: 'Códigos que tus clientes usan al pagar, o que canjeas vos en el mostrador.', guardado: 'catalogo', herramienta: 'codigos-descuento', palabras: ['descuento', 'promoción', 'cupón', 'oferta'] },
@@ -184,7 +184,7 @@ export const SECCIONES = [
     roles: SOLO_PROPIETARIA,
     tarjetas: [
       { id: 'contrato-y-privacidad', titulo: 'Contrato y privacidad', frase: 'Los textos que acepta cada cliente al darse de alta. Se guarda qué aceptó, cuándo y con qué nombre.', guardado: 'barra', palabras: ['términos', 'condiciones', 'rgpd', 'firma'] },
-      { id: 'compra-desde-tu-enlace', titulo: 'Compra desde tu enlace', frase: 'Si alguien que aún no es cliente compra un bono en tu página: que se registre antes de pagar o que pague directamente.', guardado: 'barra', palabras: ['registro', 'comprar un bono'] },
+      { id: 'compra-desde-tu-enlace', titulo: 'Compra desde tu enlace', frase: 'Si alguien que aún no es cliente compra un pack en tu página: que se registre antes de pagar o que pague directamente.', guardado: 'barra', palabras: ['registro', 'comprar un pack'] },
       { id: 'datos-extra-de-la-ficha', titulo: 'Datos extra de la ficha', frase: 'Preguntas tuyas, como su objetivo o cómo te conoció. Salen en el alta, en su ficha y, si querés, en su app.', guardado: 'catalogo', palabras: ['campos', 'preguntas'] },
       { id: 'preguntas-en-su-app', titulo: 'Preguntar los datos extra en su app', frase: 'Tu cliente contesta tus «Datos extra» en su app antes de reservar o comprar. Las obligatorias no se saltan.', guardado: 'al-pulsar', palabras: ['preguntas', 'obligatorias', 'registro', 'alta', 'formulario'] },
       { id: 'valoracion-inicial', titulo: 'Valoración inicial', frase: 'Tus clientes te cuentan qué buscan antes de sus primeras clases.', guardado: 'al-pulsar', palabras: ['objetivos'] },
@@ -311,7 +311,7 @@ export const SECCIONES = [
     // dejan una fila que lo dice. El id de sección sigue siendo `conexiones`
     // para no romper `?tab=conexiones`, marcadores ni callbacks de OAuth.
     tarjetas: [
-      { id: 'integracion-stripe', titulo: 'Cobro con tarjeta (Stripe)', frase: 'Cobrá bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.', guardado: 'accion', palabras: ['pago online', 'tarjeta'] },
+      { id: 'integracion-stripe', titulo: 'Cobro con tarjeta (Stripe)', frase: 'Cobrá packs y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.', guardado: 'accion', palabras: ['pago online', 'tarjeta'] },
       { id: 'datafono', titulo: 'Datáfono', frase: 'Mandás el importe desde la Caja y la venta queda cobrada sola. Hoy, el de Stripe; SumUp y el de tu banco, próximamente.', guardado: 'accion', palabras: ['tpv', 'lector', 'terminal', 'stripe terminal', 'sumup', 'datáfono del banco', 'tarjeta', 'caja', 'mostrador'] },
       { id: 'integracion-whatsapp', titulo: 'WhatsApp', frase: 'Recordatorios y avisos desde tu número de WhatsApp Business.', guardado: 'accion', palabras: ['mensajes'] },
       { id: 'integracion-gmail', titulo: 'Gmail (ya no se usa)', frase: 'Ya no trae contactos. Si lo tenías conectado, desconectalo desde acá.', guardado: 'accion', condicion: 'gmailConectado' },
@@ -335,7 +335,7 @@ export const SECCIONES = [
     tarjetas: [
       // La única forma de llevarte tus datos: «Exportar a Excel» se retiró el
       // 15-sep y su ancla vieja lleva aquí (lib/configuracion/destino.ts).
-      { id: 'exportar', titulo: 'Exportar mis datos', frase: 'Un archivo CSV por tabla, que abre Excel: clientes, reservas, suscripciones y bonos, recibos, pagos importados, ficha de salud, notas y consentimientos.', guardado: 'accion', palabras: ['descargar', 'copia', 'csv', 'excel'] },
+      { id: 'exportar', titulo: 'Exportar mis datos', frase: 'Un archivo CSV por tabla, que abre Excel: clientes, reservas, suscripciones y packs, recibos, pagos importados, ficha de salud, notas y consentimientos.', guardado: 'accion', palabras: ['descargar', 'copia', 'csv', 'excel'] },
       // Contrato de encargo (2-oct-2026): el estudio decide si la IA redacta
       // sola con datos de sus alumnas (lib/decision/redaccion-ia.ts).
       // Verificación en dos pasos (2-oct-2026): cada persona la activa en «Mi
@@ -439,7 +439,7 @@ export interface FilaAOtraPantalla {
 }
 
 export const FILAS_A_OTRA_PANTALLA = [
-  { id: 'fila-paquetes', seccion: 'cobros', titulo: 'Paquetes', resumen: 'Tus planes, bonos y precios', href: '/productos' },
+  { id: 'fila-paquetes', seccion: 'cobros', titulo: 'Paquetes', resumen: 'Tus planes, packs y precios', href: '/productos' },
   { id: 'fila-cobros', seccion: 'cobros', titulo: 'Cobros', resumen: 'Quién te debe, lo cobrado y tus facturas', href: '/cobros' },
   { id: 'fila-automatizaciones', seccion: 'comunicacion', titulo: 'Automatizaciones', resumen: 'Lo que Centra hace solo y las reglas que encendés vos', href: '/automatizaciones' },
   // El modo de autonomía y la tarifa se cambian en su pantalla: su único

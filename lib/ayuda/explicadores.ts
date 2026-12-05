@@ -46,8 +46,8 @@ export const EXPLICADORES: Record<IdExplicador, Explicador> = {
         dibujo: 'repartoAlumna',
         lineas: [
           `Ana pagó ${conMoneda('60')} en el periodo y vino 4 veces: cada clase suya aporta ${conMoneda('15')}.`,
-          `Marta compró en el periodo un bono de ${conMoneda('80')} y vino 4 veces: ${conMoneda('20')} cada una.`,
-          `Quien viene con un bono comprado antes ocupa su lugar, pero acá aporta ${conMoneda('0')}.`,
+          `Marta compró en el periodo un pack de ${conMoneda('80')} y vino 4 veces: ${conMoneda('20')} cada una.`,
+          `Quien viene con un pack comprado antes ocupa su lugar, pero acá aporta ${conMoneda('0')}.`,
         ],
       },
       {
@@ -71,7 +71,7 @@ export const EXPLICADORES: Record<IdExplicador, Explicador> = {
         dibujo: 'dosSalas',
         lineas: [
           `Un Reformer de 4 lugares lleno (100 %), con clientes de cuota que vienen mucho: 4 × ${conMoneda('5')} = ${conMoneda('20')}, ${conMoneda('5')} por lugar.`,
-          `Un Mat de 10 lugares con 7 clientes (70 %) de bono: 7 × ${conMoneda('10')} = ${conMoneda('70')}, ${conMoneda('7')} por lugar.`,
+          `Un Mat de 10 lugares con 7 clientes (70 %) de pack: 7 × ${conMoneda('10')} = ${conMoneda('70')}, ${conMoneda('7')} por lugar.`,
           'Mirando solo el porcentaje, parecería mejor la que menos trae por lugar.',
         ],
       },
@@ -82,12 +82,12 @@ export const EXPLICADORES: Record<IdExplicador, Explicador> = {
           'Cada casilla es un día y una hora. No resta lo que te cuesta dar cada clase.',
           `Cuanto más marcada la casilla, más ${MONEDA_SIMBOLO} por lugar que tus otras horas: no hay un número bueno en general.`,
           '«—» son menos de 4 clases: muy pocas para fiarse. Cada casilla abre su cálculo.',
-          `Se lee mejor con un trimestre ya cerrado: un bono pagado antes cuenta ${conMoneda('0')}, uno comprado al final carga su precio entero en sus pocas clases, y un feriado pesa menos.`,
+          `Se lee mejor con un trimestre ya cerrado: un pack pagado antes cuenta ${conMoneda('0')}, uno comprado al final carga su precio entero en sus pocas clases, y un feriado pesa menos.`,
         ],
       },
     ],
     recetas: [
-      'Cuota, bono o clase suelta = lo que pagó en el periodo ÷ sus clases.',
+      'Cuota, pack o clase suelta = lo que pagó en el periodo ÷ sus clases.',
       `ClassPass, Wellhub o USC = ${conMoneda('0')}, pero ocupa lugar.`,
       'Faltó sin avisar = cuenta: ocupó el lugar.',
       'Caja, sesiones privadas, matrículas y pagos importados = no se reparten.',

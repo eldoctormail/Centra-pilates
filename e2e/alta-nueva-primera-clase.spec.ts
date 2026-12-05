@@ -13,7 +13,7 @@ import { json, montarAlta } from './onboarding-andamio';
 // y lo que la pantalla corta antes de llamar exige CERO.
 
 const CORS = { 'access-control-allow-origin': '*' };
-const AVISO_VENTA_SIN_STRIPE = 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Stripe, no puede comprarlo online. Conectá Stripe o vendéselo vos en el mostrador.';
+const AVISO_VENTA_SIN_STRIPE = 'Un cliente nuevo todavía no puede reservar desde tu app: pedís pack para reservar y, sin Stripe, no puede comprarlo online. Conectá Stripe o vendéselo vos en el mostrador.';
 
 type Respuesta = { status: number; body: unknown; espera?: number };
 const EXITO_SI: Respuesta = {

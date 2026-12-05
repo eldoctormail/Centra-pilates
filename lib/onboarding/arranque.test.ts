@@ -65,6 +65,6 @@ test('solo «justo después»: lo que ya estaba hecho al abrir el panel no se ce
 });
 
 test('la frase en pasado: la de cada paso, o la genérica si no tiene', () => {
-  assert.equal(fraseDeHecho({ id: 'bonos', label: 'Configurá tus bonos y membresías' }), 'Tu primera tarifa está creada.');
+  assert.equal(fraseDeHecho({ id: 'bonos', label: 'Configurá tus packs y membresías' }), 'Tu primera tarifa está creada.');
   assert.equal(fraseDeHecho({ id: 'otro', label: 'Haz algo' }), '«Haz algo»: hecho.');
 });

@@ -20,7 +20,7 @@ const REG: RegistroParaXml = {
 
 const FAC: FacturaParaXml = {
   baseImponible: 52.89, tipoIva: 21, cuotaIva: 11.11, receptorNombre: 'Cliente de Ejemplo', receptorNif: '12345678Z',
-  tipoRectificativa: null, descripcion: 'Bono 8 clases', rectificada: null,
+  tipoRectificativa: null, descripcion: 'Pack 8 clases', rectificada: null,
 };
 
 test('F1: emisor y huella salen del REGISTRO (congelado), el destinatario de la factura, y ClaveRegimen 01', () => {

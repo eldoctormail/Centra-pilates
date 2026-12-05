@@ -10,9 +10,9 @@ import { cabeceraSensible, construirPromptClasificacion, enmascararMuestra } fro
 
 const CABECERAS = ['Cliente', 'Correo', 'Móvil', 'DNI', 'F. nacimiento', 'Estado', 'Plan', 'Importe', 'Lesiones', 'IBAN', 'Notas', 'Hora'];
 const FILAS = [
-  ['Lucía Ferrández Poveda', 'lucia.ferrandez@ejemplo.test', '611 222 333', '12345678Z', '03/04/1988', 'Active', 'Bono 10', '85,00', 'Hernia discal L5', 'ES91 2100 0418 4502 0005 1332', 'Prefiere la sala 2', '10:00'],
+  ['Lucía Ferrández Poveda', 'lucia.ferrandez@ejemplo.test', '611 222 333', '12345678Z', '03/04/1988', 'Active', 'Pack 10', '85,00', 'Hernia discal L5', 'ES91 2100 0418 4502 0005 1332', 'Prefiere la sala 2', '10:00'],
   ['Begoña Arrieta', 'bego@ejemplo.test', '+34 699 888 777', 'X1234567L', '21/11/1979', 'Active', 'Mensual', '59', 'Embarazo 20 semanas', 'ES79 2100 0813 6101 2345 6789', 'Viene con su hija', '18:30'],
-  ['Maite', 'maite@ejemplo.test', '622333444', '87654321X', '1990-01-15', 'Cancelled', 'Bono 10', '85,00', '', '', '', '09:15'],
+  ['Maite', 'maite@ejemplo.test', '622333444', '87654321X', '1990-01-15', 'Cancelled', 'Pack 10', '85,00', '', '', '', '09:15'],
 ];
 
 const SENSIBLES = [

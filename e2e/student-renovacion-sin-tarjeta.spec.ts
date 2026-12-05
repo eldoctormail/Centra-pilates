@@ -34,7 +34,7 @@ test.describe('Student PWA · renovación que no se cobra sola', () => {
   test.describe.configure({ timeout: 120_000 });
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('se la enseña en Bonos y «Pagar ahora» paga ESE recibo, con su sesión', async ({ page }) => {
+  test('se la enseña en Packs y «Pagar ahora» paga ESE recibo, con su sesión', async ({ page }) => {
     const { pagos } = await montar(page, RENOVACION);
     await page.goto(`${base}/bonos`);
     const tarjeta = page.getByTestId('renovacion-por-pagar');

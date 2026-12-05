@@ -324,10 +324,10 @@ const TEXTO_MOTIVO: Record<MotivoNoReserva, (r: ExtraNo) => string | null | unde
     ? `Solo dejás reservar con ${r.antelacionDias} ${r.antelacionDias === 1 ? 'día' : 'días'} de antelación: tu primera clase no se podrá reservar hasta el ${diaDeApertura(new Date(r.abreEl))}.`
     : undefined),
   NECESITA_AUTORIZACION: () => `${NO_PUEDE_AUN}: estas clases son solo para clientes autorizados, y a un cliente nuevo tendrías que abrírselas vos desde su ficha.`,
-  SIN_PLAN_QUE_CUBRA: () => `${NO_PUEDE_AUN}: pedís bono para reservar y ninguno de tus planes a la venta incluye estas clases.`,
+  SIN_PLAN_QUE_CUBRA: () => `${NO_PUEDE_AUN}: pedís pack para reservar y ninguno de tus planes a la venta incluye estas clases.`,
   // El mismo caso que ya avisaba el cliente (evaluación del 13-sep), con la misma frase.
   STRIPE_SIN_CUENTA: () => AVISO_VENTA_SIN_STRIPE,
-  STRIPE_NO_PUEDE: () => `${NO_PUEDE_AUN}: pedís bono para reservar y ${NOMBRE_PASARELA} aún no puede cobrar. Termina la verificación en ${NOMBRE_PASARELA} o vendéselo vos en el mostrador.`,
+  STRIPE_NO_PUEDE: () => `${NO_PUEDE_AUN}: pedís pack para reservar y ${NOMBRE_PASARELA} aún no puede cobrar. Termina la verificación en ${NOMBRE_PASARELA} o vendéselo vos en el mostrador.`,
 };
 
 const esMotivo = (m: string): m is MotivoNoReserva => Object.hasOwn(TEXTO_MOTIVO, m);
@@ -337,7 +337,7 @@ const esMotivo = (m: string): m is MotivoNoReserva => Object.hasOwn(TEXTO_MOTIVO
  * contestado (o no hay clave para preguntarle). No se sabe si cobra, y eso es lo
  * que se dice: ni la promesa ni un «no cobra» que quizá no es verdad.
  */
-const TEXTO_STRIPE_SIN_COMPROBAR = `No hemos podido comprobar si ${NOMBRE_PASARELA} ya puede cobrar, y pedís bono para reservar: mientras no cobre, un cliente nuevo no podrá comprarlo desde tu app. Miralo en ${NOMBRE_PASARELA} o vendéselo vos en el mostrador.`;
+const TEXTO_STRIPE_SIN_COMPROBAR = `No hemos podido comprobar si ${NOMBRE_PASARELA} ya puede cobrar, y pedís pack para reservar: mientras no cobre, un cliente nuevo no podrá comprarlo desde tu app. Miralo en ${NOMBRE_PASARELA} o vendéselo vos en el mostrador.`;
 
 /**
  * El aviso que se pinta bajo «Tu estudio ya puede recibir reservas».

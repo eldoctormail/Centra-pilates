@@ -26,7 +26,7 @@ import { btnPrimary, btnSecondary, cardCls } from '@/components/configuracion/es
 // ─────────────────────────────────────────────────────────────────────────────
 
 const INTERRUPTORES: { clave: Exclude<keyof TarjetaClase, 'salud'>; titulo: string; frase: string }[] = [
-  { clave: 'conQueViene', titulo: 'Con qué viene', frase: 'Su bono y cuántas sesiones le quedan, o si viene con su cuota.' },
+  { clave: 'conQueViene', titulo: 'Con qué viene', frase: 'Su pack y cuántas sesiones le quedan, o si viene con su cuota.' },
   { clave: 'confirmacion', titulo: 'Si ha confirmado', frase: 'Solo cuando se le pidió confirmar que viene.' },
   { clave: 'cumpleanos', titulo: 'Su cumpleaños', frase: 'Si cumple años el día de la clase.' },
   { clave: 'notaFijada', titulo: 'Su nota fijada', frase: 'La nota fijada arriba en su ficha que ve todo el equipo. Las privadas no salen acá.' },

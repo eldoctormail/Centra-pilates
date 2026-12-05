@@ -15,9 +15,14 @@ import { OrganizationStructuredData } from '@/components/OrganizationStructuredD
 //  · Turnito: su ranking de febrero de 2026. MiduApp, CrossHero y Fitco salen
 //    de ese mismo ranking, que es de un competidor: se avisa. Las páginas de
 //    Fitco no publican precio.
+//  · Crossfy: su propia web (inicio, preguntas frecuentes, funciones de la app y
+//    su comparativa con Fitco), consultada el 5-dic-2026 (Javier lo pidió ese día).
 // «No consta» = la fuente no lo dice; nunca se rellena con «sí» ni con «no».
 // Lo de Centra sale de lo que hace el producto en Argentina (lib/mercadopago,
-// lib/arca, sin WhatsApp desde que se retiró Twilio).
+// lib/arca, lib/whatsapp: el estudio conecta su propio número de WhatsApp
+// Business). Revisado contra el código el 5-dic-2026: débito automático de la
+// cuota (PR 13), nota de crédito de ARCA (PR 18) y recordatorios por WhatsApp
+// ya están; la factura sola al cobrar y la transferencia desde la app, no.
 
 type Verdict = 'yes' | 'no' | 'partial';
 
@@ -27,7 +32,7 @@ function Mark({ v, label }: { v: Verdict; label: string }) {
   return <><span style={{ color, fontWeight: 600 }}>{symbol}</span> {label}</>;
 }
 
-const COLUMNAS = ['Reservalo', 'Turnito', 'MiduApp', 'CrossHero', 'Fitco'] as const;
+const COLUMNAS = ['Reservalo', 'Turnito', 'MiduApp', 'CrossHero', 'Fitco', 'Crossfy'] as const;
 
 const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, string][] }[] = [
   {
@@ -39,6 +44,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['yes', 'Unos ARS 38.000/mes hasta 100 socios'],
       ['yes', '35 USD/mes'],
       ['partial', 'No lo publica en su web'],
+      ['yes', 'U$S 68/mes, o U$S 53 con el plan anual; sin límite de socios'],
     ],
   },
   {
@@ -50,6 +56,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['yes', 'Sin cobro por uso, según su web'],
+      ['yes', 'Sin comisiones de plataforma, según su web'],
     ],
   },
   {
@@ -61,42 +68,72 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
       ['partial', 'No consta'],
       ['partial', 'Integrado, según el ranking'],
       ['yes', 'Integración con Mercado Pago'],
+      ['yes', 'El dinero va directo a tu cuenta'],
     ],
   },
   {
     feature: 'Factura electrónica de ARCA',
-    tentare: ['yes', 'Desde el recibo cobrado, con su CAE'],
+    tentare: ['yes', 'Desde el recibo cobrado, con su CAE, y nota de crédito si devolvés'],
     otros: [
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['yes', 'Incluida en todos los planes'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
+      ['partial', 'No consta'],
+    ],
+  },
+  {
+    feature: 'Débito automático de la cuota',
+    tentare: ['yes', 'Con Mercado Pago, si lo activás; la alumna lo autoriza desde su app'],
+    otros: [
+      ['partial', 'No consta'],
+      ['partial', 'No consta'],
+      ['partial', 'No consta'],
+      ['partial', 'No consta'],
+      ['partial', 'No consta'],
+      ['partial', 'No consta'],
     ],
   },
   {
     feature: 'Recordatorios por WhatsApp',
-    tentare: ['no', 'No: avisos por la app y por email'],
+    tentare: ['yes', 'Con tu propio número de WhatsApp Business; sin él, por la app y por email'],
     otros: [
       ['yes', 'En Pro, hasta 100 mensajes al mes'],
       ['yes', 'Automáticos'],
       ['no', 'Solo email, según el ranking'],
       ['no', 'Push y email, según el ranking'],
       ['partial', 'Emails y notificaciones'],
+      ['partial', 'No consta; el soporte sí es por WhatsApp'],
     ],
   },
   {
     feature: 'Lista de espera',
-    tentare: ['yes', 'Con plazo para aceptar la plaza, si lo activás'],
+    tentare: ['yes', 'Con plazo para aceptar el lugar, si lo activás'],
     otros: [
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
       ['partial', 'No consta'],
+      ['yes', 'Incluida en las reservas'],
     ],
   },
 ];
+
+// La app de las alumnas en App Store y Google Play (Centra no está: «Lo que Centra todavía no tiene»).
+FILAS.push({
+  feature: 'App en App Store y Google Play',
+  tentare: ['no', 'No: se instala desde el navegador, con tu nombre y tu logo'],
+  otros: [
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['partial', 'No consta'],
+    ['yes', 'Sí, con la marca del gimnasio'],
+  ],
+});
 
 const td = (ultima: boolean) => ({ padding: '15px 16px', fontSize: 12.5, color: 'var(--w-texto-2)', borderBottom: ultima ? undefined : '1px solid var(--w-linea)' });
 
@@ -125,7 +162,7 @@ export function ComparativaArgentina() {
               <ArrowRight size={14} />
             </div>
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-              <table style={{ width: '100%', minWidth: 980, borderCollapse: 'separate', borderSpacing: 0 }}>
+              <table style={{ width: '100%', minWidth: 1120, borderCollapse: 'separate', borderSpacing: 0 }}>
                 <thead>
                   <tr>
                     <th style={{ textAlign: 'left', padding: '18px 20px', fontSize: 13, fontWeight: 600, color: 'var(--w-texto-3)', background: 'var(--w-cream)', borderBottom: '1px solid var(--w-linea)', minWidth: 190 }}>Para tu estudio</th>
@@ -153,7 +190,7 @@ export function ComparativaArgentina() {
             </div>
           </Reveal>
           <p style={{ fontSize: 13, color: 'var(--w-texto-3)', margin: '16px 4px 0', lineHeight: 1.6 }}>
-            Información pública consultada el 24 de noviembre de 2026. Reservalo: su página de precios para fitness. Turnito: su ranking de apps de reservas para gimnasios en Argentina (23-feb-2026); los datos de MiduApp, CrossHero y Fitco salen de ese mismo ranking, escrito por un competidor, y Fitco no publica precios en su web. «No consta» significa que la fuente no lo indica, no que no exista. Los precios en pesos cambian a menudo: verifica siempre con la fuente actual. Reservalo, Turnito, MiduApp, CrossHero y Fitco son marcas de sus respectivos propietarios; esta comparación es orientativa y sin ánimo de menoscabo.
+            Información pública consultada el 24 de noviembre de 2026; lo de Centra, revisado el 5 de diciembre de 2026. Reservalo: su página de precios para fitness. Turnito: su ranking de apps de reservas para gimnasios en Argentina (23-feb-2026); los datos de MiduApp, CrossHero y Fitco salen de ese mismo ranking, escrito por un competidor, y Fitco no publica precios en su web. Crossfy: su propia web, consultada el 5 de diciembre de 2026. «No consta» significa que la fuente no lo indica, no que no exista. Los precios en pesos cambian a menudo: verificá siempre con la fuente actual. Reservalo, Turnito, MiduApp, CrossHero, Fitco y Crossfy son marcas de sus respectivos propietarios; esta comparación es orientativa y sin ánimo de menoscabo.
           </p>
         </div>
       </section>
@@ -164,12 +201,16 @@ export function ComparativaArgentina() {
           <Reveal delay={80}><h2 style={{ fontWeight: 600, fontSize: 'clamp(26px,3.8vw,42px)', lineHeight: 1.05, letterSpacing: 'var(--w-track-h2)', margin: '0 0 28px', color: 'var(--w-sobre-noche)' }}>Lo que Centra todavía no tiene.</h2></Reveal>
           <div className="cmp-two">
             <Reveal style={{ background: 'var(--w-noche)', border: '1px solid rgba(255,255,255,.07)', borderRadius: 18, padding: 24 }}>
-              <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>Recordatorios por WhatsApp</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>Reservalo y Turnito mandan recordatorios por WhatsApp. Centra avisa a tus alumnas por la app y por email, no por WhatsApp.</p>
+              <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>Factura sola al cobrar</h3>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La factura de ARCA se emite desde cada recibo cobrado, con un botón: no sale sola cuando la alumna paga. La nota de crédito, en cambio, ya la hacés desde Centra cuando devolvés un pago.</p>
             </Reveal>
             <Reveal delay={90} style={{ background: 'var(--w-noche)', border: '1px solid rgba(255,255,255,.07)', borderRadius: 18, padding: 24 }}>
-              <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>Notas de crédito y factura automática</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La factura de ARCA se emite desde cada recibo cobrado, con un botón, y las notas de crédito todavía no están: si devolvés un pago, la nota la hacés desde ARCA.</p>
+              <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>Pago por transferencia desde la app</h3>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>Tus alumnas pagan desde la app con Mercado Pago. Si te transfieren a tu alias o CBU, el pago lo marcás cobrado a mano: la app todavía no muestra tus datos bancarios ni recibe el comprobante.</p>
+            </Reveal>
+            <Reveal delay={180} style={{ background: 'var(--w-noche)', border: '1px solid rgba(255,255,255,.07)', borderRadius: 18, padding: 24 }}>
+              <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>App en las tiendas</h3>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La app de tus alumnas lleva tu nombre y tu logo y se instala desde el navegador, pero no está en App Store ni en Google Play.</p>
             </Reveal>
           </div>
           <Reveal><p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--w-sobre-noche-2)', margin: '24px 0 0' }}>
@@ -189,8 +230,8 @@ export function ComparativaArgentina() {
       <PieWeb />
 
       <style>{`
-        .cmp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        @media (max-width: 760px) {
+        .cmp-two { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        @media (max-width: 960px) {
           .cmp-two { grid-template-columns: 1fr; }
           .cmp-hint { display: flex !important; }
         }

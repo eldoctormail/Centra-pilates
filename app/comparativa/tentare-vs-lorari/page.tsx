@@ -29,7 +29,7 @@ const ROWS: ComparativaRow[] = [
   { feature: 'Comisión de la plataforma por cobro', tentare: ['yes', 'Ninguna de Centra (solo la de Stripe)'], them: ['partial', 'Los cobros por Stripe llevan sus comisiones; no consta si Lorari agrega la suya'] },
   { feature: 'App con la marca del estudio', tentare: ['yes', 'Con tu nombre, tu icono, tu logo y tus colores, en todos los planes; se instala desde el navegador'], them: ['yes', '«Tu app con tu logo», según su web'] },
   // Revisado el 7-oct-2026 en lorari.com/pricing: la lista de espera va en el plan Pro.
-  { feature: 'Lista de espera automática', tentare: ['yes', 'En todos los planes: la plaza que se libera pasa sola a la siguiente'], them: ['partial', 'Lista de espera por WhatsApp, desde el plan Pro'] },
+  { feature: 'Lista de espera automática', tentare: ['yes', 'En todos los planes: el lugar que se libera pasa solo a la siguiente'], them: ['partial', 'Lista de espera por WhatsApp, desde el plan Pro'] },
   { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['partial', 'No consta en su web pública'] },
   { feature: 'Aforo por sala individual', tentare: ['yes', 'Cada sala tiene su propio aforo (y su mapa de puestos, si lo usás), no un número global por clase'], them: ['partial', 'Mencioná «control de capacidad y espacios» sin detallar si el aforo se fija por sala'] },
   { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'La antelación para cancelar puede ser distinta por tipo de clase (p. ej. reformer vs. mat)'], them: ['partial', 'Hablá de reprogramar «según las políticas del centro», sin detallar si son distintas por tipo de clase'] },
@@ -80,7 +80,7 @@ const ANALISIS: SeccionAnalisis[] = [
   {
     titulo: 'Cómo cambiarte de Lorari a Centra',
     cuerpo: (
-      <p>El importador de Centra lee archivos de Excel y CSV: exporta tus alumnas y bonos de Lorari, subilos y revisá el acta antes de guardar; si algo no cuadra, lo deshacés con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
+      <p>El importador de Centra lee archivos de Excel y CSV: exporta tus alumnas y packs de Lorari, subilos y revisá el acta antes de guardar; si algo no cuadra, lo deshacés con un botón. <Link href="/soluciones/cambiar-de-software">Cómo es el cambio</Link>.</p>
     ),
   },
 ];
@@ -95,7 +95,7 @@ export default function TentareVsLorariPage() {
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}
-      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: sustituciones de instructoras, plazas fijas, aforo por sala y cobros que se reintentan solos, con precio público en cada plan. Empezá gratis, sin tarjeta.</>}
+      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: sustituciones de instructoras, lugares fijos, aforo por sala y cobros que se reintentan solos, con precio público en cada plan. Empezá gratis, sin tarjeta.</>}
       footnote="Basado en la información pública de Lorari (lorari.com) a 7 de octubre de 2026. «No consta» significa que su web pública no lo indica, no que no exista. Las funciones y precios cambian con el tiempo; verifica siempre con la fuente actual. Lorari es marca de su respectivo propietario; esta comparación es orientativa y sin ánimo de menoscabo."
       faq={FAQ}
     />

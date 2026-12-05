@@ -99,14 +99,14 @@ test('un precio raro avisa con los topes de la maqueta y NUNCA bloquea', () => {
   assert.equal(raro.bloquea, false);
   assert.equal(raro.texto, '¿Seguro? 900,00 € es mucho para una clase suelta. Revisá el número.');
   assert.equal(infoPrecio({ precio: '80', venta: 'suelta', gratis: false }).estado, 'ok', 'el tope no avisa');
-  assert.equal(infoPrecio({ precio: '601', venta: 'bono', gratis: false }).texto, '¿Seguro? 601,00 € es mucho para un bono. Revisá el número.');
+  assert.equal(infoPrecio({ precio: '601', venta: 'bono', gratis: false }).texto, '¿Seguro? 601,00 € es mucho para un pack. Revisá el número.');
   assert.equal(infoPrecio({ precio: '300', venta: 'cuota', gratis: false }).estado, 'ok');
   assert.equal(infoPrecio({ precio: '300,01', venta: 'cuota', gratis: false }).estado, 'raro');
   // Y deja publicar.
   assert.equal(planificarPrimeraClase(form({ precio: '900' }), AHORA).ok, true);
 });
 
-test('validar: nombre, hora pasada, medianoche, otra persona, sala, lugares y bono', () => {
+test('validar: nombre, hora pasada, medianoche, otra persona, sala, lugares y pack', () => {
   assert.deepEqual(validarPrimeraClase(form(), AHORA), {});
   assert.equal(validarPrimeraClase(form({ nombre: '  ' }), AHORA).nombre, 'Ponele un nombre: así sale en tu app.');
   assert.match(validarPrimeraClase(form({ nombre: 'x'.repeat(61) }), AHORA).nombre ?? '', /Como mucho 60/);
@@ -154,7 +154,7 @@ test('el plan: instantes en hora de Madrid a través del cambio de hora, tarifa 
 
   const bono = planificarPrimeraClase(form({ venta: 'bono', precio: '90', bonoClases: '10', semanal: false, quien: 'otra', otraPersona: ' Marta ' }), AHORA);
   assert.ok(bono.ok);
-  assert.deepEqual(bono.plan.tarifa, { tipo: 'BONO', nombre: 'Bono 10 clases', precio: 90, sesiones: 10 });
+  assert.deepEqual(bono.plan.tarifa, { tipo: 'BONO', nombre: 'Pack 10 clases', precio: 90, sesiones: 10 });
   assert.equal(bono.plan.sesiones.length, 1);
   assert.deepEqual(bono.plan.instructor, { propia: false, nombre: 'Marta' });
 
@@ -210,7 +210,7 @@ test('el resumen y la vista previa dicen lo que se crea y cómo se paga', () => 
   assert.equal(resumenPrimeraClase(form({ precio: '' }), 'Lucía')[4], 'La tarifa «Clase suelta» a falta el precio, activa');
 
   assert.deepEqual(lineaDeVenta(form()), { tarifa: '20,00 € la clase', pago: 'Se paga en el estudio' });
-  assert.deepEqual(lineaDeVenta(form({ venta: 'bono', precio: '90', cobro: 'online' })), { tarifa: 'Bono de 10 clases · 90,00 €', pago: 'Con tarjeta al reservar' });
+  assert.deepEqual(lineaDeVenta(form({ venta: 'bono', precio: '90', cobro: 'online' })), { tarifa: 'Pack de 10 clases · 90,00 €', pago: 'Con tarjeta al reservar' });
   assert.deepEqual(lineaDeVenta(form({ gratis: true })), { tarifa: 'Gratis', pago: 'Se reserva sin pagar nada' });
   // La tarjeta de /reservar solo pinta el precio de la clase suelta.
   assert.equal(precioEnTarjeta(form()), 20);

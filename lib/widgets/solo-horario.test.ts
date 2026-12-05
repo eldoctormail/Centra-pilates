@@ -27,7 +27,7 @@ const aviso = (x: { copia?: Copiado | null; ahora?: ConfigConstructor; metodoAho
 test('el aviso de recuperarlo, con las palabras del fundador y sin llamar a la opción de otra manera', () => {
   const a = aviso({})!;
   assert.equal(a.modo, 'copiar');
-  assert.equal(a.texto, 'Si en tu web te salen los bonos y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.');
+  assert.equal(a.texto, 'Si en tu web te salen los packs y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.');
   assert.deepEqual(a.accion, { texto: 'Copiar el código nuevo', hace: 'copiar' });
   assert.equal(NOMBRE_SOLO_HORARIO, 'Tu horario, tus clases');
   // Ningún texto de este paso habla de «nada más debajo».

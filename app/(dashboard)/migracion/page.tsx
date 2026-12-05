@@ -948,7 +948,7 @@ export default function MigracionPage() {
           </div>
 
           <p className="text-[13px] text-muted-foreground">
-            Comprobá los números contra tu software anterior (nº de clientes, bonos activos, clases de la semana).{!deshecho && (actaIncompleta(resultados) || hayIncidencias) ? ' Ojo: hay filas que no han entrado del todo; arriba tenés cuáles y por qué.' : ' ¿Todo cuadra? Ya está — no había más que hacer.'}
+            Comprobá los números contra tu software anterior (nº de clientes, packs activos, clases de la semana).{!deshecho && (actaIncompleta(resultados) || hayIncidencias) ? ' Ojo: hay filas que no han entrado del todo; arriba tenés cuáles y por qué.' : ' ¿Todo cuadra? Ya está — no había más que hacer.'}
           </p>
 
           <div className="flex gap-3">

@@ -107,18 +107,18 @@ test('una cuota CANCELADA con fin futuro no la deja reservar: no es Activa', () 
   assert.equal(r.derecho, false);
 });
 
-test('dos disciplinas: bono de Reformer agotado + cuota de Mat vigente → Activa, y al revés', () => {
+test('dos disciplinas: pack de Reformer agotado + cuota de Mat vigente → Activa, y al revés', () => {
   assert.equal(estado({ suscripciones: [sus({ planId: 'bono-reformer', sesionesRestantes: 0 }), sus({ planId: 'mensual' })] }).estado, 'ACTIVA');
   assert.equal(estado({ suscripciones: [sus({ planId: 'mensual', fechaFin: hace(10) }), sus({ planId: 'bono-mat', sesionesRestantes: 3 })] }).estado, 'ACTIVA');
 });
 
-test('bono con sesiones pero caducado ayer: Sin renovar desde ayer', () => {
+test('pack con sesiones pero caducado ayer: Sin renovar desde ayer', () => {
   const r = estado({ suscripciones: [sus({ planId: 'bono-reformer', fechaInicio: hace(90), fechaFin: hace(1), sesionesRestantes: 3 })], ultimaAsistencia: clase(40) });
   assert.equal(r.estado, 'SIN_RENOVAR');
   assert.equal(r.desde, hace(1));
 });
 
-test('bono agotado que caduca dentro de mucho y última clase hace 90 días: Inactiva (un fin futuro no es actividad)', () => {
+test('pack agotado que caduca dentro de mucho y última clase hace 90 días: Inactiva (un fin futuro no es actividad)', () => {
   const r = estado({ suscripciones: [sus({ planId: 'bono-reformer', fechaInicio: hace(120), fechaFin: hace(-270), sesionesRestantes: 0 })], ultimaAsistencia: clase(90) });
   assert.equal(r.estado, 'INACTIVA');
 });

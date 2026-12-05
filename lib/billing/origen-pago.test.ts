@@ -13,7 +13,7 @@ test('la socia que paga desde su portal vuelve a su portal, no al panel', () => 
   assert.doesNotMatch(u.successUrl, /\/cobros/);
 });
 
-test('comprar un bono desde el portal termina en «Mis bonos», con el plan que se compró', () => {
+test('comprar un pack desde el portal termina en «Mis packs», con el plan que se compró', () => {
   const r = urlsDeRetorno({
     origen: 'portal', appUrl: 'https://x.app', slug: 'estudio', esCompraDePlan: true, planId: 'p1',
   });
@@ -21,7 +21,7 @@ test('comprar un bono desde el portal termina en «Mis bonos», con el plan que 
   assert.equal(r.cancelUrl, 'https://x.app/portal/estudio/bonos?compra=cancelada');
 });
 
-test('pagar un RECIBO desde el portal sigue yendo al historial: una factura no es un bono', () => {
+test('pagar un RECIBO desde el portal sigue yendo al historial: una factura no es un pack', () => {
   const r = urlsDeRetorno({
     origen: 'portal', appUrl: 'https://x.app', slug: 'estudio', esCompraDePlan: false, reciboId: 'r1',
   });

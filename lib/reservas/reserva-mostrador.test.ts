@@ -94,7 +94,7 @@ function funcionQueContiene(fuente: string, i: number): string | null {
   return decls.length ? decls[decls.length - 1][1] : null;
 }
 
-test('⚠️ un dueño por hecho: solo los tres dueños descuentan bono en servidor', () => {
+test('⚠️ un dueño por hecho: solo los tres dueños descuentan pack en servidor', () => {
   const duenos = new Set(['trasReservaCreada', 'trasPlazaConfirmada', 'trasPromocionDeEspera']);
   const llamadas = [...ADMIN.matchAll(/consumirBonoServidor\(/g)]
     .map(m => m.index!)

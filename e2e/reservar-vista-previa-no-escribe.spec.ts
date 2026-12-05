@@ -127,7 +127,7 @@ for (const caso of [{ previa: true }, { previa: false }]) {
 function fixtureConPlanes() {
   return {
     ...fixtureSociaLista(),
-    planesTarifa: [{ id: 'p-b10', studioId: STUDIO_ID, nombre: 'Bono 10', tipo: 'BONO', precio: 175, sesiones: 10, activo: true }],
+    planesTarifa: [{ id: 'p-b10', studioId: STUDIO_ID, nombre: 'Pack 10', tipo: 'BONO', precio: 175, sesiones: 10, activo: true }],
   };
 }
 
@@ -152,7 +152,7 @@ for (const caso of [{ previa: true }, { previa: false }]) {
     await page.goto(panel);
     const marco = page.frameLocator('#previa');
     await marco.locator('#horario').waitFor({ timeout: 150_000 });
-    const boton = marco.getByRole('button', { name: /Bono 10|Contratar|Elegir/ }).first();
+    const boton = marco.getByRole('button', { name: /Pack 10|Contratar|Elegir/ }).first();
     await boton.scrollIntoViewIfNeeded();
     await boton.click({ timeout: 30_000 });
     await page.waitForTimeout(2000);

@@ -28,9 +28,9 @@ export default function Contenido() {
       </p>
 
       </>)}
-      <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Bonos, no</h2>
+      <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Packs, no</h2>
       <p>
-        Un bono de sesiones no se renueva solo: al agotarse o caducar, el cliente necesita comprar uno nuevo o que se
+        Un pack de sesiones no se renueva solo: al agotarse o caducar, el cliente necesita comprar uno nuevo o que se
         lo asignes vos. Solo las cuotas tienen renovación automática.
       </p>
 

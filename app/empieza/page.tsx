@@ -25,13 +25,13 @@ import { G2_NOTA, G2_RESENAS, G2_URL } from '@/lib/seo/g2';
 
 export const metadata: Metadata = {
   title: 'Empezá gratis con Centra',
-  description: `Reservas, bonos y cobros de tu estudio de pilates en una app con tu nombre. ${GRATIS_CON_LIMITES}, sin tarjeta.`,
+  description: `Reservas, packs y cobros de tu estudio de pilates en una app con tu nombre. ${GRATIS_CON_LIMITES}, sin tarjeta.`,
   robots: { index: false, follow: true },
 };
 
 const VENTAJAS = [
   'Tus clientes reservan y cancelan solas desde el celular',
-  'Los bonos se descuentan solos y las cuotas se cobran con la tarjeta guardada',
+  'Los packs se descuentan solos y las cuotas se cobran con la tarjeta guardada',
   'Si falla una instructora, Centra busca sustituta por vos',
 ];
 
@@ -50,7 +50,7 @@ export default function EmpiezaPage() {
             Tu estudio de pilates, sin Excel ni WhatsApp
           </h1>
           <p className="text-lg leading-snug" style={{ color: MUTED }}>
-            Reservas, bonos y cobros en una app con el nombre de tu estudio.
+            Reservas, packs y cobros en una app con el nombre de tu estudio.
           </p>
           <Link href={ALTA} className={`${btnCta} px-6 py-4 text-center text-lg font-bold`}>
             Crear mi estudio gratis

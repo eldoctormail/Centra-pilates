@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ahorroPorcentaje } from './ahorro-plan.ts';
 
-test('un bono de 10 clases a 160 € frente a 20 € sueltas ahorra un 20 %', () => {
+test('un pack de 10 clases a 160 € frente a 20 € sueltas ahorra un 20 %', () => {
   assert.equal(ahorroPorcentaje({ precio: 160, sesiones: 10 }, 20), 20);
 });
 

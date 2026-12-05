@@ -30,7 +30,7 @@ export function etiquetaOcurrencia(o: { resultado: ResultadoOcurrencia; codigo?:
       return o.codigo === 'impago' ? 'Tenés un pago pendiente'
         : o.codigo === 'necesita-autorizacion' ? 'Necesita el acceso del estudio'
         : o.codigo === 'apertura-suave' || o.codigo === 'faltan-preguntas' ? 'Aún no podés reservarla'
-        : 'Sin sesiones en tu bono';
+        : 'Sin sesiones en tu pack';
     case 'ERROR': return 'No se ha podido';
   }
 }
@@ -64,9 +64,9 @@ export interface ResumenFinal {
 export function resumenFinal(r: ResumenFinal): string {
   const partes = [`Reservadas ${r.reservadas} de ${r.pedidas}`];
   if (r.descontadas > 0) {
-    partes.push(`se ${r.descontadas === 1 ? 'ha descontado' : 'han descontado'} ${sesion(r.descontadas)} de tu bono${r.saldoDespues !== null ? `; te quedan ${r.saldoDespues}` : ''}`);
+    partes.push(`se ${r.descontadas === 1 ? 'ha descontado' : 'han descontado'} ${sesion(r.descontadas)} de tu pack${r.saldoDespues !== null ? `; te quedan ${r.saldoDespues}` : ''}`);
   }
-  if (r.paro?.motivo === 'SIN_DERECHO') partes.push('tu bono se ha quedado sin sesiones: no se reservaron las últimas');
+  if (r.paro?.motivo === 'SIN_DERECHO') partes.push('tu pack se ha quedado sin sesiones: no se reservaron las últimas');
   else if (r.paro?.motivo === 'FUERA_DE_VENTANA') partes.push('las últimas aún no se pueden reservar');
   else if (r.paro?.motivo === 'SUPERA_TOPE') partes.push('llegaste a tu máximo de reservas: no se reservaron las últimas');
   else if (r.paro) partes.push('se ha parado antes de acabar');

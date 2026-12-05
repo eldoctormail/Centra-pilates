@@ -23,12 +23,12 @@ function sus(s: Partial<Suscripcion> & { planId: string }): Suscripcion {
   } as Suscripcion;
 }
 
-const BONO_REFORMER = plan({ id: 'p-bono-ref', nombre: 'Bono 10 Reformer', tipo: 'BONO', tiposClaseIds: [REFORMER] });
+const BONO_REFORMER = plan({ id: 'p-bono-ref', nombre: 'Pack 10 Reformer', tipo: 'BONO', tiposClaseIds: [REFORMER] });
 const MENSUAL_TODO = plan({ id: 'p-mensual', nombre: 'Mensual Ilimitado', tipo: 'MENSUAL' });
 
 // ── El bug 1: la cobertura es POR CLASE ──────────────────────────────────────
 
-test('un bono de Reformer NO cubre Mat: el precio sigue visible en Mat', () => {
+test('un pack de Reformer NO cubre Mat: el precio sigue visible en Mat', () => {
   // Este es el bug: `cubierta` se calculaba una vez con el tipo de la clase
   // abierta y se aplicaba a todo el listado, así que abrir un Reformer cubierto
   // borraba el precio de las clases de Mat que sí hay que pagar.
@@ -63,13 +63,13 @@ test('se distingue "no tengo plan" de "mi plan no cubre esta clase"', () => {
 
 // ── El bug 2: decir QUÉ consume ──────────────────────────────────────────────
 
-test('dice de qué bono sale y cuánto queda DESPUÉS', () => {
+test('dice de qué pack sale y cuánto queda DESPUÉS', () => {
   const c = coberturaDeClase({
     socioId: SOCIA, suscripciones: [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 5 })],
     planesTarifa: [BONO_REFORMER], hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15,
   });
   const texto = textoCobertura(c);
-  assert.match(texto!, /Bono 10 Reformer/);
+  assert.match(texto!, /Pack 10 Reformer/);
   assert.match(texto!, /te quedarán 4/, 'el saldo es el de DESPUÉS de reservar');
 });
 
@@ -90,7 +90,7 @@ test('la mensual no promete descontar sesiones', () => {
   assert.doesNotMatch(textoCobertura(c)!, /sesi/i);
 });
 
-test('con mensual Y bono a la vez gana la mensual (no se descuenta nada)', () => {
+test('con mensual Y pack a la vez gana la mensual (no se descuenta nada)', () => {
   // Con planes por tipo de clase una socia puede tener las dos cosas; decirle
   // "te quedan 3" cuando no se le va a restar nada sería mentira.
   const c = coberturaDeClase({
@@ -105,8 +105,8 @@ test('con mensual Y bono a la vez gana la mensual (no se descuenta nada)', () =>
   assert.equal(c.estado, 'MENSUAL');
 });
 
-test('con varios bonos que cubren, el saldo es la SUMA, sin depender del orden', () => {
-  const otro = plan({ id: 'p-bono-2', nombre: 'Bono 5', tipo: 'BONO', tiposClaseIds: [REFORMER] });
+test('con varios packs que cubren, el saldo es la SUMA, sin depender del orden', () => {
+  const otro = plan({ id: 'p-bono-2', nombre: 'Pack 5', tipo: 'BONO', tiposClaseIds: [REFORMER] });
   const a = [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 9 }), sus({ id: 'sus-b', planId: otro.id, sesionesRestantes: 2 })];
   const base = { socioId: SOCIA, planesTarifa: [BONO_REFORMER, otro], hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15 };
   const c1 = coberturaDeClase({ ...base, suscripciones: a });
@@ -115,12 +115,12 @@ test('con varios bonos que cubren, el saldo es la SUMA, sin depender del orden',
   assert.equal(c1.estado === 'BONO' && c1.sesionesRestantes, 11, 'tiene 9 + 2, no 2');
 });
 
-test('comprar otro bono SUBE lo que se le dice que le queda', () => {
+test('comprar otro pack SUBE lo que se le dice que le queda', () => {
   // El fallo real (producción, 2026-08-18): con 3 sesiones vivas compró un bono
   // de 4 y la pantalla siguió diciendo lo mismo, porque enseñaba UN bono en vez
   // del saldo. Nada se perdía —la fila nueva estaba en la base— pero desde
   // fuera es indistinguible de "he pagado y no me lo han dado".
-  const nuevo = plan({ id: 'p-bono-4', nombre: 'Bono 4 clases', tipo: 'BONO', sesiones: 4, tiposClaseIds: [REFORMER] });
+  const nuevo = plan({ id: 'p-bono-4', nombre: 'Pack 4 clases', tipo: 'BONO', sesiones: 4, tiposClaseIds: [REFORMER] });
   const base = { socioId: SOCIA, planesTarifa: [BONO_REFORMER, nuevo], hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15 };
   const antes = coberturaDeClase({
     ...base, suscripciones: [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 3, fechaFin: '2026-10-10' })],
@@ -137,11 +137,11 @@ test('comprar otro bono SUBE lo que se le dice que le queda', () => {
   assert.match(textoCobertura(despues)!, /te quedarán 6/);
 });
 
-test('se nombra el bono que de verdad se va a descontar, no otro', () => {
+test('se nombra el pack que de verdad se va a descontar, no otro', () => {
   // El que caduca antes, aunque tenga MÁS saldo que el otro: es el que elige
   // `bonoConsumible`. Nombrar uno y descontar de otro deja a la socia viendo
   // bajar un bono que la pantalla no había mencionado.
-  const caducaAntes = plan({ id: 'p-urgente', nombre: 'Bono que caduca ya', tipo: 'BONO', tiposClaseIds: [REFORMER] });
+  const caducaAntes = plan({ id: 'p-urgente', nombre: 'Pack que caduca ya', tipo: 'BONO', tiposClaseIds: [REFORMER] });
   const suscripciones = [
     sus({ id: 'sus-largo', planId: BONO_REFORMER.id, sesionesRestantes: 2, fechaFin: '2026-12-31' }),
     sus({ id: 'sus-urgente', planId: caducaAntes.id, sesionesRestantes: 8, fechaFin: '2026-08-20' }),
@@ -151,8 +151,8 @@ test('se nombra el bono que de verdad se va a descontar, no otro', () => {
     hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15,
   });
   const elegido = bonoConsumible(SOCIA, suscripciones, [BONO_REFORMER, caducaAntes], HOY, REFORMER);
-  assert.equal(c.estado === 'BONO' && c.planNombre, 'Bono que caduca ya');
-  assert.equal(c.estado === 'BONO' && c.planNombre, elegido!.plan.nombre, 'la pantalla y el consumo, el mismo bono');
+  assert.equal(c.estado === 'BONO' && c.planNombre, 'Pack que caduca ya');
+  assert.equal(c.estado === 'BONO' && c.planNombre, elegido!.plan.nombre, 'la pantalla y el consumo, el mismo pack');
 });
 
 // ── Casos que no deben afirmar nada ──────────────────────────────────────────
@@ -176,7 +176,7 @@ test('sin precio de clase suelta configurado no se inventa un importe', () => {
   assert.equal(precioDeCobertura(c), null);
 });
 
-test('un bono caducado o sin sesiones no cubre; una suscripción PAUSADA tampoco', () => {
+test('un pack caducado o sin sesiones no cubre; una suscripción PAUSADA tampoco', () => {
   const base = { socioId: SOCIA, planesTarifa: [BONO_REFORMER], hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15 };
   for (const s of [
     sus({ planId: BONO_REFORMER.id, sesionesRestantes: 0 }),
@@ -187,7 +187,7 @@ test('un bono caducado o sin sesiones no cubre; una suscripción PAUSADA tampoco
   }
 });
 
-test('un bono que caduca HOY todavía vale', () => {
+test('un pack que caduca HOY todavía vale', () => {
   const c = coberturaDeClase({
     socioId: SOCIA, suscripciones: [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 2, fechaFin: HOY })],
     planesTarifa: [BONO_REFORMER], hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15,
@@ -242,13 +242,13 @@ test('coberturaDeClase y tieneEntitlementActivo NUNCA se contradicen', () => {
 // solo si acepta la oferta más tarde. Reutilizar `textoCobertura` a secas
 // diría "Descuenta 1 sesión... te quedarán N" antes de que pase nada.
 
-test('lista de espera con bono: en futuro condicional, nunca como un hecho ya pasado', () => {
+test('lista de espera con pack: en futuro condicional, nunca como un hecho ya pasado', () => {
   const c = coberturaDeClase({
     socioId: SOCIA, suscripciones: [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 5 })],
     planesTarifa: [BONO_REFORMER], hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15,
   });
   const texto = textoCoberturaListaEspera(c);
-  assert.match(texto!, /Bono 10 Reformer/);
+  assert.match(texto!, /Pack 10 Reformer/);
   assert.match(texto!, /si se libera un hueco/i);
   assert.doesNotMatch(texto!, /te quedarán/, 'no debe sonar a que ya se ha descontado');
 });
@@ -284,16 +284,16 @@ test('lista de espera sin plan: precio también en futuro condicional', () => {
 // diga `coberturaDeClase`. Un caso nuevo (una cobertura nueva, un tipo de plan
 // nuevo) entra solo en la matriz y la propiedad se le aplica sin tocar el test.
 // Enumerar ejemplares no cierra una familia; esto sí.
-test('invariante: si la cobertura dice MENSUAL, no se consume NI se devuelve bono', () => {
+test('invariante: si la cobertura dice MENSUAL, no se consume NI se devuelve pack', () => {
   const GYRO = 'tc-gyro';
   const MENSUAL_MAQUINA = plan({
     id: 'p-mens-maq', nombre: 'Cuota Máquina', tipo: 'MENSUAL', tiposClaseIds: [REFORMER],
   });
-  const BONO_TODO = plan({ id: 'p-bono-todo', nombre: 'Bono 10', tipo: 'BONO', sesiones: 10 });
+  const BONO_TODO = plan({ id: 'p-bono-todo', nombre: 'Pack 10', tipo: 'BONO', sesiones: 10 });
 
   const escenarios: { nombre: string; suscripciones: Suscripcion[]; planes: PlanTarifa[] }[] = [
     {
-      nombre: 'mensual ilimitada + bono suelto',
+      nombre: 'mensual ilimitada + pack suelto',
       suscripciones: [
         sus({ id: 's-mens', planId: MENSUAL_TODO.id }),
         sus({ id: 's-bono', planId: BONO_TODO.id, sesionesRestantes: 4 }),
@@ -303,7 +303,7 @@ test('invariante: si la cobertura dice MENSUAL, no se consume NI se devuelve bon
     {
       // El caso que abre la cuota combinada (migr 20260907030553): mensual que
       // solo cubre Máquina, y un bono para lo demás.
-      nombre: 'cuota por actividad + bono para el resto',
+      nombre: 'cuota por actividad + pack para el resto',
       suscripciones: [
         sus({ id: 's-mens', planId: MENSUAL_MAQUINA.id }),
         sus({ id: 's-bono', planId: BONO_TODO.id, sesionesRestantes: 4 }),
@@ -311,7 +311,7 @@ test('invariante: si la cobertura dice MENSUAL, no se consume NI se devuelve bon
       planes: [MENSUAL_MAQUINA, BONO_TODO],
     },
     {
-      nombre: 'mensual con fecha fin todavía vigente + bono',
+      nombre: 'mensual con fecha fin todavía vigente + pack',
       suscripciones: [
         sus({ id: 's-mens', planId: MENSUAL_TODO.id, fechaFin: '2026-12-31' }),
         sus({ id: 's-bono', planId: BONO_TODO.id, sesionesRestantes: 4 }),
@@ -321,7 +321,7 @@ test('invariante: si la cobertura dice MENSUAL, no se consume NI se devuelve bon
     {
       // Control negativo: la mensual CADUCÓ. Aquí el bono sí debe pagar, o el
       // arreglo sería un apagón de cobros disfrazado de invariante.
-      nombre: 'mensual caducada + bono (el bono SÍ paga)',
+      nombre: 'mensual caducada + pack (el pack SÍ paga)',
       suscripciones: [
         sus({ id: 's-mens', planId: MENSUAL_TODO.id, fechaFin: '2026-01-31' }),
         sus({ id: 's-bono', planId: BONO_TODO.id, sesionesRestantes: 4 }),
@@ -360,14 +360,14 @@ test('invariante: si la cobertura dice MENSUAL, no se consume NI se devuelve bon
       }
       if (c.estado === 'MENSUAL') {
         vecesQueLaMensualGano++;
-        assert.equal(consumible, null, `${donde}: la pantalla dice «incluida» y el servidor descontaría un bono`);
+        assert.equal(consumible, null, `${donde}: la pantalla dice «incluida» y el servidor descontaría un pack`);
         assert.equal(devolvible, null, `${donde}: cancelar regalaría una sesión que nunca se gastó`);
       }
       if (c.estado === 'BONO') {
         vecesQuePagoElBono++;
-        assert.ok(consumible, `${donde}: la pantalla nombra un bono y el servidor no descontaría de ninguno`);
+        assert.ok(consumible, `${donde}: la pantalla nombra un pack y el servidor no descontaría de ninguno`);
         assert.equal(consumible!.plan.nombre, c.planNombre,
-          `${donde}: se nombra un bono y se descuenta de otro`);
+          `${donde}: se nombra un pack y se descuenta de otro`);
       }
     }
   }
@@ -383,9 +383,9 @@ test('invariante: si la cobertura dice MENSUAL, no se consume NI se devuelve bon
 // La fila de arriba dice lo que cuesta en dos palabras, como la app de la
 // alumna; la nota de abajo, de dónde sale. Juntas no pueden repetir el importe.
 
-test('la fila corta: con bono, con plan, o el precio de la clase suelta', () => {
+test('la fila corta: con pack, con plan, o el precio de la clase suelta', () => {
   const base = { socioId: SOCIA, planesTarifa: [BONO_REFORMER, MENSUAL_TODO], hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15 };
-  assert.equal(textoCoberturaCorto(coberturaDeClase({ ...base, suscripciones: [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 5 })] })), 'Con tu bono · 1 sesión');
+  assert.equal(textoCoberturaCorto(coberturaDeClase({ ...base, suscripciones: [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 5 })] })), 'Con tu pack · 1 sesión');
   assert.equal(textoCoberturaCorto(coberturaDeClase({ ...base, suscripciones: [sus({ planId: MENSUAL_TODO.id })] })), 'Incluida en tu plan');
   assert.equal(textoCoberturaCorto(coberturaDeClase({ ...base, suscripciones: [] })), '15 € clase suelta');
   assert.equal(textoCoberturaCorto(coberturaDeClase({ ...base, socioId: null, suscripciones: [] })), '15 € clase suelta');
@@ -417,7 +417,7 @@ test('la nota larga se queda cuando dice algo que la fila no dice', () => {
     hoyISO: HOY, tipoClaseId: REFORMER, precioClaseSuelta: 15,
   });
   // De qué bono sale y cuánto queda: e2e/reservar-que-me-cuesta.spec.ts busca esta frase entera.
-  assert.equal(notaCobertura(conBono), 'Descuenta 1 sesión de tu Bono 10 Reformer · te quedarán 4');
+  assert.equal(notaCobertura(conBono), 'Descuenta 1 sesión de tu Pack 10 Reformer · te quedarán 4');
   const noCubre = coberturaDeClase({
     socioId: SOCIA, suscripciones: [sus({ planId: BONO_REFORMER.id, sesionesRestantes: 5 })], planesTarifa: [BONO_REFORMER],
     hoyISO: HOY, tipoClaseId: MAT, precioClaseSuelta: 15,

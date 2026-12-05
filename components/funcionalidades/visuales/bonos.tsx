@@ -16,7 +16,7 @@ const MODELOS = [
     color: '#214E36',
   },
   {
-    n: 'Bono de sesiones',
+    n: 'Pack de sesiones',
     tipo: 'BONO',
     quien: 'La que viene cuando puede',
     detalle: ['Número de sesiones cerrado', 'Caducidad opcional en días', 'Aviso cuando le queda una'],
@@ -26,11 +26,11 @@ const MODELOS = [
     n: 'Clase suelta',
     tipo: 'PUNTUAL',
     quien: 'La que prueba, o la visita',
-    detalle: ['Un pago, una clase', 'Sin compromiso', 'Puerta de entrada al bono'],
+    detalle: ['Un pago, una clase', 'Sin compromiso', 'Puerta de entrada al pack'],
     color: '#3E6B52',
   },
   {
-    n: 'Plaza fija',
+    n: 'Lugar fijo',
     tipo: 'SEMANAL',
     quien: 'La de los martes a las 19:00',
     detalle: ['Su hueco, su sala, su reformer', 'Las reservas se crean solas', 'Si falta, genera recuperación'],
@@ -42,7 +42,7 @@ export function CuatroModelos() {
   return (
     <PanelClaro
       titulo="Cómo cobra un estudio de Pilates"
-      nota="Los cuatro conviven en el mismo estudio y en la misma socia: puede tener una cuota mensual para el mat y un bono suelto de reformer a la vez."
+      nota="Los cuatro conviven en el mismo estudio y en la misma socia: puede tener una cuota mensual para el mat y un pack suelto de reformer a la vez."
     >
       <div className="bon-modelos" style={{ display: 'grid', gap: 12 }}>
         {MODELOS.map((m) => (
@@ -72,8 +72,8 @@ export function CuatroModelos() {
 export function PlazaFijaYRecuperacion() {
   return (
     <PanelClaro
-      titulo="La plaza fija y su recuperación"
-      nota="La recuperación es un crédito con fecha de caducidad, no una sesión devuelta al bono. Así se distingue lo que la socia pagó de lo que el estudio le concedió, y ese crédito no se acumula para siempre."
+      titulo="El lugar fijo y su recuperación"
+      nota="La recuperación es un crédito con fecha de caducidad, no una sesión devuelta al pack. Así se distingue lo que la socia pagó de lo que el estudio le concedió, y ese crédito no se acumula para siempre."
     >
       <div style={{ display: 'grid', gap: 12 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', background: '#E8F1EC', border: '1px solid #D3E4DA', borderRadius: 12, padding: '14px 16px', flexWrap: 'wrap' }}>
@@ -85,7 +85,7 @@ export function PlazaFijaYRecuperacion() {
             ['Cada semana', 'Su reserva se crea sola, sin que tenga que entrar a reservar.'],
             ['Si un martes no puede', 'Cancela como cualquier reserva y se le genera una recuperación.'],
             ['La recuperación', 'Vale para otra clase, y caduca en la fecha que fijes.'],
-            ['Si se va de vacaciones', 'La plaza se pausa; al volver sigue siendo suya.'],
+            ['Si se va de vacaciones', 'El lugar se pausa; al volver sigue siendo suya.'],
           ].map(([t, d]) => (
             <div key={t}>
               <span style={{ fontSize: 13.5, fontWeight: 700 }}>{t}. </span>
@@ -103,10 +103,10 @@ export function AjustesDelPlan() {
     <PanelOscuro titulo="Lo que define un plan">
       <div style={{ display: 'grid', gap: 11 }}>
         {[
-          ['Precio y tipo', 'Mensual, bono de N sesiones o clase suelta'],
+          ['Precio y tipo', 'Mensual, pack de N sesiones o clase suelta'],
           ['Caducidad', 'A los N días de la compra, o sin caducidad'],
           ['Tope semanal', 'Máximo de sesiones por semana, si lo querés'],
-          ['Tipos de clase que cubre', 'Un «Bono 10 Reformer» que no sirve para Mat'],
+          ['Tipos de clase que cubre', 'Un «Pack 10 Reformer» que no sirve para Mat'],
           ['Congelación', 'Pausa que empuja la fecha de fin en vez de comérsela'],
         ].map(([t, d]) => (
           <div key={t} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>

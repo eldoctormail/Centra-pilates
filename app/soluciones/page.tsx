@@ -45,16 +45,16 @@ const FOTO: Record<string, { src: string; alt: string; pos?: string }> = {
 
 /** Para quién es cada una y qué trae de concreto. */
 const PARA: Record<string, { si: string; trae: string[] }> = {
-  '/soluciones/programa-de-gestion-para-estudio-de-pilates': { si: 'Querés un solo programa para reservas, bonos, cobros, facturas y equipo.', trae: ['Calendario con salas', ES ? 'Cobro con tarjeta o SEPA' : 'Cobro con Mercado Pago', ES ? 'Facturas' : 'Factura electrónica de ARCA'] },
-  '/soluciones/estudio-de-pilates-reformer': { si: 'Tus reformers son las plazas y cada una se reserva por separado.', trae: ['Aforo por sala', 'Plazas fijas', 'Lista de espera'] },
-  '/soluciones/estudio-de-yoga': { si: 'Das yoga, solo o junto al Pilates, y vendés clase suelta, bono y mensualidad.', trae: ['Cada estilo, un tipo de clase', 'Talleres con precio propio', 'Mensualidades'] },
+  '/soluciones/programa-de-gestion-para-estudio-de-pilates': { si: 'Querés un solo programa para reservas, packs, cobros, facturas y equipo.', trae: ['Calendario con salas', ES ? 'Cobro con tarjeta o SEPA' : 'Cobro con Mercado Pago', ES ? 'Facturas' : 'Factura electrónica de ARCA'] },
+  '/soluciones/estudio-de-pilates-reformer': { si: 'Tus reformers son los lugares y cada una se reserva por separado.', trae: ['Aforo por sala', 'Lugares fijos', 'Lista de espera'] },
+  '/soluciones/estudio-de-yoga': { si: 'Das yoga, solo o junto al Pilates, y vendés clase suelta, pack y mensualidad.', trae: ['Cada estilo, un tipo de clase', 'Talleres con precio propio', 'Mensualidades'] },
   '/soluciones/abrir-un-estudio': { si: 'Estás montando tu estudio y querés empezar con todo listo.', trae: ['Tu horario', 'Tu página de reservas', 'Tu app'] },
   '/funcionalidades/multi-centro': { si: 'Tenés dos o más centros y no querés mezclar sus datos.', trae: ['Un solo acceso', 'Datos separados', 'Instructoras en varios centros'] },
-  '/soluciones/cambiar-de-software': { si: 'Venís de otro programa y no querés perder tus datos.', trae: ['Clientas y bonos', 'Reservas y pagos', 'Reversible con un clic'] },
+  '/soluciones/cambiar-de-software': { si: 'Venís de otro programa y no querés perder tus datos.', trae: ['Clientas y packs', 'Reservas y pagos', 'Reversible con un clic'] },
 };
 
 const IGUAL = [
-  { titulo: 'El mismo producto', texto: 'Reservas, bonos, cobros, app y equipo son los mismos en todos los tipos de estudio. Cambiá cómo los configurás: tus clases, tus bonos y tus reglas.' },
+  { titulo: 'El mismo producto', texto: 'Reservas, packs, cobros, app y equipo son los mismos en todos los tipos de estudio. Cambiá cómo los configurás: tus clases, tus packs y tus reglas.' },
   { titulo: 'El mismo precio público', texto: `Empezás gratis, con ${LIMITES_GRATIS}, y los planes de pago están en `, enlace: { href: '/precios', texto: 'Precios' }, cola: '. Sin permanencia.' },
   { titulo: 'Sin comisión sobre tus cobros', texto: 'Centra no agrega ninguna comisión a lo que cobrás a tus alumnas. Solo pagás la de ' + (ES ? 'Stripe' : 'Mercado Pago') + ' por procesar cada pago.' },
 ] as const;
@@ -78,7 +78,7 @@ export default function SolucionesPage() {
           <div className="hx-area-texto">
             <Etiqueta oscuro icono={<Layers size={15} strokeWidth={1.6} />}>La más buscada</Etiqueta>
             <h2 id="hx-sol-pilates-t">Estudio de Pilates</h2>
-            <p>Reservas y lista de espera, app con tu marca, bonos, cuotas y cobros automáticos: todo lo que necesita un estudio de Pilates, en un solo programa.</p>
+            <p>Reservas y lista de espera, app con tu marca, packs, cuotas y cobros automáticos: todo lo que necesita un estudio de Pilates, en un solo programa.</p>
             <Link href="/" className="lf-boton lf-boton--claro">
               <span>Software para estudios de Pilates</span>
               <span className="lf-boton-flecha" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.8} /></span>

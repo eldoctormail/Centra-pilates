@@ -56,7 +56,7 @@ export type PlazaAntesDeCobrar =
 /** Lo que se le dice. Siempre con lo que NO ha pasado: no se le ha cobrado nada. */
 export const MENSAJES_PLAZA: Record<CodigoPlazaAntesDeCobrar, string> = {
   'llena-con-espera': 'Esta clase se acaba de llenar. No te hemos cobrado nada.',
-  'ya-cubierta': 'Ya tenés con qué venir a esta clase: reservala con tu bono o tu cuota. No te hemos cobrado nada.',
+  'ya-cubierta': 'Ya tenés con qué venir a esta clase: reservala con tu pack o tu cuota. No te hemos cobrado nada.',
   'requiere-aprobacion': 'En esta clase el estudio aprueba cada reserva: pedísela al estudio. No te hemos cobrado nada.',
   'necesita-entrar': 'Ya tenés cuenta en este estudio: entra con tu email para reservar. No te hemos cobrado nada.',
   impago: 'Tenés un pago pendiente con el estudio: pagalo antes de reservar. No te hemos cobrado nada.',

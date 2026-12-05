@@ -26,7 +26,7 @@ test('la caducidad es una fecha, como en la app: «caduca jue 31 dic»', () => {
   assert.equal(saldoBono(bono({ caducaEn: null }), HOY).caduca, 'Sin caducidad');
 });
 
-test('un bono con la fecha ya pasada lo dice, aunque siga activo en la base', () => {
+test('un pack con la fecha ya pasada lo dice, aunque siga activo en la base', () => {
   const s = saldoBono(bono({ caducaEn: '2026-08-04' }), HOY);
   assert.equal(s.etiqueta, 'Caducado');
   assert.equal(s.caduca, 'caducó mar 4 ago');
@@ -34,7 +34,7 @@ test('un bono con la fecha ya pasada lo dice, aunque siga activo en la base', ()
   assert.equal(saldoBono(bono({ caducaEn: HOY }), HOY).etiqueta, 'Activo');
 });
 
-test('un bono agotado se enseña con su cero (lo pagó y lo gastó), con la barra vacía', () => {
+test('un pack agotado se enseña con su cero (lo pagó y lo gastó), con la barra vacía', () => {
   const s = saldoBono(bono({ restantes: 0, agotado: true }), HOY);
   assert.equal(s.etiqueta, 'Agotado');
   assert.equal(s.cifra, 0);

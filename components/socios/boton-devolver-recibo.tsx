@@ -119,7 +119,7 @@ export function BotonDevolverRecibo({
           `El dinero vuelve a la tarjeta con la que pagó (tarda unos días en aparecer en su banco) y el recibo `
           + `quedará marcado como devuelto. Esto no se puede deshacer desde Centra.`
           + (recibo.sesionesAlEntregar != null
-            ? ' Después te preguntaremos si querés quitarle también las sesiones del bono.'
+            ? ' Después te preguntaremos si querés quitarle también las sesiones del pack.'
             : '')
         }
         textoConfirmar={enviando ? 'Devolviendo…' : 'Sí, devolver'}

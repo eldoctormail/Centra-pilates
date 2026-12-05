@@ -5,7 +5,7 @@ export default function Contenido() {
   return (
     <>
       <p>
-        En el checkout de un plan o bono, el cliente paga con el formulario de pago de Stripe — que ya muestra Apple
+        En el checkout de un plan o pack, el cliente paga con el formulario de pago de Stripe — que ya muestra Apple
         Pay o Google Pay solos si su dispositivo y navegador los soportan, sin que tengas que activar nada aparte.
       </p>
 

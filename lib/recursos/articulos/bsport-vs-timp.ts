@@ -19,7 +19,7 @@ const articulo: Articulo = {
     'bsport o timp para un estudio de pilates',
   ],
   respuesta:
-    'bsport vs TIMP: los dos cubren reservas, bonos, cobros y app para tus alumnas. bsport está hecho para estudios boutique: no publica precios y reserva la app con tu marca y las sustituciones automáticas a sus planes altos. TIMP sirve a muchos negocios de clases y turnos: de 50 a 170 € al mes por centro, 3 meses mínimos en la mayoría de planes y 15 días de prueba. Como alternativa con precio publicado, Centra es gratis hasta 150 reservas al mes, sin permanencia, y la app con tu marca va en todos los planes.',
+    'bsport vs TIMP: los dos cubren reservas, packs, cobros y app para tus alumnas. bsport está hecho para estudios boutique: no publica precios y reserva la app con tu marca y las sustituciones automáticas a sus planes altos. TIMP sirve a muchos negocios de clases y turnos: de 50 a 170 € al mes por centro, 3 meses mínimos en la mayoría de planes y 15 días de prueba. Como alternativa con precio publicado, Centra es gratis hasta 150 reservas al mes, sin permanencia, y la app con tu marca va en todos los planes.',
   entradilla:
     'Si estás evaluando bsport para tu estudio de pilates y te han hablado de TIMP, acá tenés bsport vs TIMP lado a lado, con lo que consta hoy en la web de cada uno, para quién encaja cada uno y qué preguntar en la demo. Lo escribe Centra, que no es ninguno de los dos.',
   secciones: [
@@ -91,7 +91,7 @@ const articulo: Articulo = {
             ],
             ['Lista de espera', 'Automática', 'Desde el plan Basic: aviso a todas a la vez o por orden, con plazo'],
             ['Sustituciones de instructoras', 'Automáticas en el plan Elevate', 'No consta; se cambia a mano el profesional de la sesión'],
-            ['Migración', 'Equipo de migración propio', 'Equipo que traslada tu base de datos y los bonos pendientes'],
+            ['Migración', 'Equipo de migración propio', 'Equipo que traslada tu base de datos y los packs pendientes'],
             [
               'Idioma y soporte',
               'Web en cinco idiomas, español incluido; gestor de cuenta y soporte «en tu idioma»',
@@ -217,7 +217,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Y a los dos: qué se migra (alumnas, bonos vivos, historial), qué pasa con las tarjetas guardadas y cómo te llevás tus datos si te vas. Más en [cómo cambiar de programa sin perder datos](/soluciones/cambiar-de-software).',
+            'Y a los dos: qué se migra (alumnas, packs vivos, historial), qué pasa con las tarjetas guardadas y cómo te llevás tus datos si te vas. Más en [cómo cambiar de programa sin perder datos](/soluciones/cambiar-de-software).',
         },
       ],
     },

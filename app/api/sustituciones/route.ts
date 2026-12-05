@@ -437,13 +437,13 @@ export async function PATCH(req: NextRequest) {
         extra: {
           sesionId: sust.sesion_id, studioId: sesion.studioId,
           detalle: cancelacion.error instanceof Error ? cancelacion.error.message : String(cancelacion.error),
-          queHacer: 'Las reservas de esa sesión siguen CONFIRMADA/LISTA_ESPERA y NO se han devuelto bonos. Cancelarlas a mano y revisar los bonos afectados.',
+          queHacer: 'Las reservas de esa sesión siguen CONFIRMADA/LISTA_ESPERA y NO se han devuelto packs. Cancelarlas a mano y revisar los packs afectados.',
         },
       });
       return NextResponse.json({
         ok: true,
         alumnas,
-        aviso: 'La clase se ha cancelado y hemos avisado a los clientes, pero no hemos podido liberar sus reservas ni devolver los bonos. Revisalo en el calendario.',
+        aviso: 'La clase se ha cancelado y hemos avisado a los clientes, pero no hemos podido liberar sus reservas ni devolver los packs. Revisalo en el calendario.',
       });
     }
     if (cancelacion.fallos > 0) {
@@ -451,8 +451,8 @@ export async function PATCH(req: NextRequest) {
         ok: true,
         alumnas,
         aviso: cancelacion.fallos === 1
-          ? 'La clase se ha cancelado, pero no hemos podido devolver la sesión al bono de un cliente. Revisalo a mano.'
-          : `La clase se ha cancelado, pero no hemos podido devolver la sesión al bono de ${cancelacion.fallos} clientes. Revisalo a mano.`,
+          ? 'La clase se ha cancelado, pero no hemos podido devolver la sesión al pack de un cliente. Revisalo a mano.'
+          : `La clase se ha cancelado, pero no hemos podido devolver la sesión al pack de ${cancelacion.fallos} clientes. Revisalo a mano.`,
       });
     }
 

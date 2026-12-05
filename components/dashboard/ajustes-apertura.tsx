@@ -19,7 +19,7 @@ const CAMPOS: Campo[] = [
   { clave: 'objetivoPreventaPct', etiqueta: 'Objetivo de preventa', ayuda: 'Qué parte de los lugares querés tener vendidos antes de abrir.', sufijo: '%', min: 1, max: 100 },
   { clave: 'ventanaSemanas', etiqueta: 'Previsión', ayuda: 'Cuántas semanas hacia delante se calculan.', sufijo: 'semanas', min: 1, max: 17 },
   { clave: 'sesionesSemanaSinTope', etiqueta: 'Clases por semana de una cuota ilimitada', ayuda: 'Para las que aún no han venido nunca.', sufijo: 'por semana', min: 0.5, max: 7, paso: 0.5 },
-  { clave: 'semanasBonoSinCaducidad', etiqueta: 'Un bono sin caducidad se gasta en', ayuda: 'Para repartir sus sesiones en el tiempo.', sufijo: 'semanas', min: 1, max: 52 },
+  { clave: 'semanasBonoSinCaducidad', etiqueta: 'Un pack sin caducidad se gasta en', ayuda: 'Para repartir sus sesiones en el tiempo.', sufijo: 'semanas', min: 1, max: 52 },
   { clave: 'conversionLeadsPct', etiqueta: 'Interesadas que acaban anotándose', ayuda: 'Solo para la línea de interesadas; no cuenta en la ocupación.', sufijo: '%', min: 0, max: 100 },
   { clave: 'umbralAmarilloPct', etiqueta: 'Avisar de que se va llenando a partir de', ayuda: 'Ocupación prevista.', sufijo: '%', min: 1, max: 99 },
   { clave: 'umbralRojoPct', etiqueta: 'Avisar de que te quedás sin lugares a partir de', ayuda: 'Ocupación prevista.', sufijo: '%', min: 1, max: 150 },

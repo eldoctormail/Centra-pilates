@@ -8,7 +8,7 @@ test('el motivo se agrupa sin lo que cambia de una fila a otra', () => {
     plantillaDeMotivo('No hay ninguna clase de "Yoga" el 2026-10-12 a las 08:00'),
     'No hay ninguna clase de "…" el … a las …',
   );
-  assert.equal(plantillaDeMotivo('No existe el plan «Bono 5 clases» en tu catálogo'), 'No existe el plan «…» en tu catálogo');
+  assert.equal(plantillaDeMotivo('No existe el plan «Pack 5 clases» en tu catálogo'), 'No existe el plan «…» en tu catálogo');
 });
 
 test('agrupa por motivo, ordena por cuántas y deja tres ejemplos', () => {

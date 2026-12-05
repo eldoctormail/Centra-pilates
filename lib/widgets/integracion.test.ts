@@ -160,7 +160,7 @@ test('Mi cuenta abre las dos pestañas y empieza donde se elija', () => {
   assert.equal(params(urlEmbebido(entrada('cuenta', { cuentaInicio: 'bonos' }))).get('tab'), 'cuenta');
 });
 
-test('Planes filtra por tipo; Bonos lleva el filtro fijo aunque la config diga otra cosa', () => {
+test('Planes filtra por tipo; Packs lleva el filtro fijo aunque la config diga otra cosa', () => {
   assert.equal(params(urlEmbebido(entrada('planes'))).get('planes'), null);
   assert.equal(params(urlEmbebido(entrada('planes', { tiposPlan: ['MENSUAL', 'BONO'] }))).get('planes'), 'MENSUAL,BONO');
   assert.equal(params(urlEmbebido(entrada('bonos', { tiposPlan: ['MENSUAL'] }))).get('planes'), 'BONO');
@@ -347,7 +347,7 @@ test('⚠️ literal fijo: el código por defecto de TODOS los widgets, métodos
     }
   }
   assert.equal(partes.length, 164);
-  assert.equal(huella(partes.join('\n\n')), 'i80q2x');
+  assert.equal(huella(partes.join('\n\n')), 'lqdk4p');
 });
 
 

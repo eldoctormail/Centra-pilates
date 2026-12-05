@@ -41,7 +41,7 @@ export const PLANS = [
     price: 'Gratis',
     // Getters: los precios se editan desde /interno/precios.
     get desc() { return `Para empezar. ${TOPE_GRATIS}; ${siPasasConComplementos()}.`; },
-    features: [TODO_MENOS_SEDES, 'Reservas y calendario', 'Cobros, bonos y facturas', 'App con tu marca'],
+    features: [TODO_MENOS_SEDES, 'Reservas y calendario', 'Cobros, packs y facturas', 'App con tu marca'],
     cta: CTA_ALTA,
     dark: false,
     popular: false,
@@ -91,11 +91,11 @@ export const PLANS = [
 export const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: '¿Qué programa necesito para gestionar un centro de Pilates o yoga?',
-    a: 'Uno que lleve en un solo sitio las reservas por clase o por reformer con su lista de espera, los bonos y las cuotas, los cobros y el calendario. Centra es un software hecho para estudios y centros de Pilates que reúne todo eso en un panel, con una app con tu marca para las alumnas. Interfaz y soporte en español.',
+    a: 'Uno que lleve en un solo sitio las reservas por clase o por reformer con su lista de espera, los packs y las cuotas, los cobros y el calendario. Centra es un software hecho para estudios y centros de Pilates que reúne todo eso en un panel, con una app con tu marca para las alumnas. Interfaz y soporte en español.',
   },
   {
     q: '¿Puedo traer mis alumnas desde Excel u otro programa?',
-    a: 'Sí. El importador lee los archivos CSV o Excel que exportás de cualquier programa: alumnas, bonos, reservas y clases. Te enseña un acta con los números para comprobar que todo cuadra y, si algo no te convence, lo deshacés con un botón. Las tarjetas guardadas no se pueden pasar de una plataforma a otra.',
+    a: 'Sí. El importador lee los archivos CSV o Excel que exportás de cualquier programa: alumnas, packs, reservas y clases. Te enseña un acta con los números para comprobar que todo cuadra y, si algo no te convence, lo deshacés con un botón. Las tarjetas guardadas no se pueden pasar de una plataforma a otra.',
   },
   {
     q: '¿Cuánto cuesta Centra?',
@@ -107,17 +107,17 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: '¿Sirve también para estudios de yoga?',
-    a: 'Sí. Las clases, las salas, las reservas con lista de espera, los bonos, las cuotas y los cobros funcionan igual para yoga, para Pilates o para un centro que combine las dos disciplinas: vos das nombre a cada tipo de clase. Lo que es propio del Pilates reformer, como el mapa para elegir máquina, es opcional y no hace falta en una sala de yoga.',
+    a: 'Sí. Las clases, las salas, las reservas con lista de espera, los packs, las cuotas y los cobros funcionan igual para yoga, para Pilates o para un centro que combine las dos disciplinas: vos das nombre a cada tipo de clase. Lo que es propio del Pilates reformer, como el mapa para elegir máquina, es opcional y no hace falta en una sala de yoga.',
   },
   {
     q: '¿Mis alumnas tienen una app?',
-    a: 'Sí: una app con el nombre, el logo y los colores de tu estudio. Se agrega a la pantalla de inicio del celular, y desde ella reservan, cancelan, ven su bono y pagan sus recibos; reciben los avisos en el celular y por email. Si prefieren no instalar nada, también pueden reservar desde tu página de reservas.',
+    a: 'Sí: una app con el nombre, el logo y los colores de tu estudio. Se agrega a la pantalla de inicio del celular, y desde ella reservan, cancelan, ven su pack y pagan sus recibos; reciben los avisos en el celular y por email. Si prefieren no instalar nada, también pueden reservar desde tu página de reservas.',
   },
   {
     q: '¿Cómo cobro a mis alumnas?',
     a: ES
       ? 'Con tarjeta a través de tu cuenta de Stripe, y Bizum para pagos sueltos. Con la tarjeta guardada, las cuotas se cobran solas y, si un cobro falla, se reintenta automáticamente. Si cobrás por domiciliación, Centra te prepara la remesa SEPA para que la presentes en tu banco. También podés anotar pagos en efectivo o por transferencia; cada cobro genera su recibo y, salvo el efectivo, su factura.'
-      : 'Online, con tu cuenta de Mercado Pago: la alumna compra su bono o paga su cuota desde la app y el dinero va a tu cuenta. En el mostrador anotás efectivo, posnet, transferencia o QR. Cada cobro genera su recibo, y desde él podés emitir la factura electrónica de ARCA.',
+      : 'Online, con tu cuenta de Mercado Pago: la alumna compra su pack o paga su cuota desde la app y el dinero va a tu cuenta. En el mostrador anotás efectivo, posnet, transferencia o QR. Cada cobro genera su recibo, y desde él podés emitir la factura electrónica de ARCA.',
   },
   {
     q: '¿Sirve para varios centros o sedes?',

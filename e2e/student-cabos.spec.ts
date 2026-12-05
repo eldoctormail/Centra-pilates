@@ -45,8 +45,8 @@ async function ir(page: Page, url: string) {
 /** Dos bonos: uno acotado a Reformer y otro que sirve para cualquier clase. */
 function conBonosAcotados(f: Record<string, unknown>) {
   f.planesTarifa = [
-    { id: 'plan-ref', studioId: STUDIO_ID, nombre: 'Bono Reformer', precio: 70, sesiones: 5, activo: true, tipo: 'BONO', tiposClaseIds: ['tc-r'] },
-    { id: 'plan-todo', studioId: STUDIO_ID, nombre: 'Bono abierto', precio: 60, sesiones: 5, activo: true, tipo: 'BONO', tiposClaseIds: [] },
+    { id: 'plan-ref', studioId: STUDIO_ID, nombre: 'Pack Reformer', precio: 70, sesiones: 5, activo: true, tipo: 'BONO', tiposClaseIds: ['tc-r'] },
+    { id: 'plan-todo', studioId: STUDIO_ID, nombre: 'Pack abierto', precio: 60, sesiones: 5, activo: true, tipo: 'BONO', tiposClaseIds: [] },
   ];
 }
 
@@ -59,28 +59,28 @@ test.describe('Student PWA · cabos sueltos de la auditoría', () => {
   // de correr una carrera.
   test.describe.configure({ timeout: 120_000 });
 
-  test('la tienda dice a qué tipo de clase está acotado un bono, ANTES de pagar', async ({ page }) => {
+  test('la tienda dice a qué tipo de clase está acotado un pack, ANTES de pagar', async ({ page }) => {
     // Lo decidía el servidor (`planCubreTipoClase`) y la tienda se lo callaba:
     // el bono se compraba, y el rechazo llegaba al ir a reservar.
     await montar(page, conBonosAcotados);
     await ir(page, `${base}/comprar`);
-    await expect(page.getByText('Bono Reformer')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Pack Reformer')).toBeVisible({ timeout: 30_000 });
     // Desde P09 cada tarjeta dice para qué clases sirve: el acotado, las suyas;
     // el abierto, «todas». Lo que se comprueba es lo mismo: que el acotado lo
     // dice y que el abierto no se anuncia como acotado.
-    await expect(page.locator('article').filter({ hasText: 'Bono Reformer' }).getByTestId('cobertura')).toHaveText('Para Reformer');
-    await expect(page.locator('article').filter({ hasText: 'Bono abierto' }).getByTestId('cobertura')).toHaveText('Para todas las clases');
+    await expect(page.locator('article').filter({ hasText: 'Pack Reformer' }).getByTestId('cobertura')).toHaveText('Para Reformer');
+    await expect(page.locator('article').filter({ hasText: 'Pack abierto' }).getByTestId('cobertura')).toHaveText('Para todas las clases');
   });
 
   test('la hoja de compra repite la restricción en la pantalla del pago', async ({ page }) => {
     await montar(page, conBonosAcotados);
     await ir(page, `${base}/comprar`);
-    await expect(page.getByText('Bono Reformer')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Pack Reformer')).toBeVisible({ timeout: 30_000 });
     // El «Comprar» de ESA tarjeta, no el primero de la lista: dentro de cada
     // familia se ordena de más barato a más caro, así que el primero es el
     // bono abierto —el que no tiene restricción— y el test habría comprobado
     // la ausencia del aviso creyendo comprobar su presencia.
-    await page.locator('article').filter({ hasText: 'Bono Reformer' })
+    await page.locator('article').filter({ hasText: 'Pack Reformer' })
       .getByRole('button', { name: 'Comprar' }).click();
     await expect(page.getByTestId('cobertura-compra')).toHaveText('Solo para Reformer');
   });

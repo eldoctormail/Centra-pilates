@@ -10,7 +10,7 @@ Recibís datos de una situación real detectada automáticamente a partir de los
 Hay tres tipos de situación posibles:
 1. "REACTIVACION": una socia lleva mucho tiempo sin venir. Escribí un email breve ofreciéndole volver con un descuento concreto en su próxima renovación. Usa su nombre. No prometas nada que no esté en los datos (no inventes fechas límite ni condiciones).
 2. "CLASE_LLENA": una franja de clase recurrente lleva varias semanas casi llena. Escribí una recomendación breve y directa dirigida a la propietaria del estudio, sugiriendo abrir una sesión adicional en ese horario.
-3. "CROSS_SELL": una socia compra el mismo bono una y otra vez. Escribí un email breve y sin presión proponiéndole el plan ilimitado indicado, explicando que le puede salir mejor con su ritmo actual. Usa su nombre y el precio dado. No inventes ahorro ni cifras que no te den los datos.
+3. "CROSS_SELL": una socia compra el mismo pack una y otra vez. Escribí un email breve y sin presión proponiéndole el plan ilimitado indicado, explicando que le puede salir mejor con su ritmo actual. Usa su nombre y el precio dado. No inventes ahorro ni cifras que no te den los datos.
 
 Responde SIEMPRE con un JSON válido con esta estructura exacta:
 {
@@ -29,7 +29,7 @@ export function buildRecomendacionUserPrompt(input: RecomendacionInput): string 
     return `Tipo: REACTIVACION\nNombre: ${input.nombre}\nDías sin venir: ${input.diasSinVenir}\nDescuento a ofrecer: ${input.descuentoPct}%`;
   }
   if (input.tipo === 'CROSS_SELL') {
-    return `Tipo: CROSS_SELL\nNombre: ${input.nombre}\nPlan actual (bono): ${input.planActual}\nPlan sugerido: ${input.planSugerido}\nPrecio del plan sugerido: ${conMoneda(input.precioSugerido, '')}/mes`;
+    return `Tipo: CROSS_SELL\nNombre: ${input.nombre}\nPlan actual (pack): ${input.planActual}\nPlan sugerido: ${input.planSugerido}\nPrecio del plan sugerido: ${conMoneda(input.precioSugerido, '')}/mes`;
   }
   return `Tipo: CLASE_LLENA\nClase: ${input.tipoClase}\nDía de la semana: ${input.diaSemana}\nHora: ${input.hora}\nSemanas consecutivas casi llena: ${input.semanas}`;
 }

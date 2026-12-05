@@ -111,7 +111,7 @@ export default function MultiCentroPage() {
           vista consolidada, es honesto que lo sepas ahora.
         </Limite>
         <p>
-          Tampoco hay traspaso de alumnas entre centros ni bonos que sirvan en varias sedes: cada centro es una base
+          Tampoco hay traspaso de alumnas entre centros ni packs que sirvan en varias sedes: cada centro es una base
           independiente. Y las recomendaciones del Centro de Control se calculan por sede, con los datos de esa sede — no
           hay un análisis de cadena que compare unos centros con otros.
         </p>

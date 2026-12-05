@@ -31,7 +31,7 @@ const base = { studio_id: 'studio-test', suscripcion_id: null, fecha_devolucion:
 const RECIBOS = [
   // Renovación cobrada HOY con vencimiento dentro de 70 días (otro mes): cuenta
   // en el mes de cobro, no en el de vencimiento.
-  { ...base, id: 'rec-renov', socio_id: 'soc-1', concepto: 'Renovación Bono 10', importe: 100, estado: 'COBRADO', fecha_vencimiento: masDias(HOY, 70), fecha_cobro: HOY, importe_devuelto: 0, metodo_cobro: 'TARJETA' },
+  { ...base, id: 'rec-renov', socio_id: 'soc-1', concepto: 'Renovación Pack 10', importe: 100, estado: 'COBRADO', fecha_vencimiento: masDias(HOY, 70), fecha_cobro: HOY, importe_devuelto: 0, metodo_cobro: 'TARJETA' },
   // Cobrado hoy con 20 € reembolsados: cuentan 40.
   { ...base, id: 'rec-parcial', socio_id: 'soc-3', concepto: 'Mensual', importe: 60, estado: 'COBRADO', fecha_vencimiento: HOY, fecha_cobro: HOY, importe_devuelto: 20, metodo_cobro: 'TARJETA' },
   // Devuelto por el banco: deuda, no ingreso.

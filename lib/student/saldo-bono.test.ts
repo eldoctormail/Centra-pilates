@@ -10,7 +10,7 @@ const bono = (o: Record<string, unknown> = {}) => ({
   expiraEn: '2026-12-31', estado: 'activo', ...o,
 });
 
-test('saldoBono: «de 8» solo en un bono de un ciclo y sin más de las que trae su plan', () => {
+test('saldoBono: «de 8» solo en un pack de un ciclo y sin más de las que trae su plan', () => {
   assert.deepEqual(saldoBono(bono()), { quedan: 5, de: 8, ilimitado: false });
   // Renovado: renovar SUMA al mismo bono, «de 8» ya no es verdad.
   assert.equal(saldoBono(bono({ creditosTotales: 8, creditosUsados: 1, renovado: true })).de, null);

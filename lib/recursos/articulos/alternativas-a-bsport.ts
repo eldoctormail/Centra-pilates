@@ -6,7 +6,7 @@ const articulo: Articulo = {
   tituloSeo: 'Alternativas a bsport en 2026: la Nº1 en pilates y 5 más',
   descripcion: '¿Querés dejar bsport? Seis alternativas para estudios de pilates en España, con precio, permanencia, app con tu marca y qué pasa con tus datos.',
   resumen:
-    'Para estudios que quieren dejar bsport: por qué cambian, seis alternativas lado a lado según su web pública y cómo cambiarte sin perder alumnas, bonos ni historial.',
+    'Para estudios que quieren dejar bsport: por qué cambian, seis alternativas lado a lado según su web pública y cómo cambiarte sin perder alumnas, packs ni historial.',
   categoria: 'software',
   seccion: 'Elegir software',
   publicado: '2026-10-01',
@@ -24,7 +24,7 @@ const articulo: Articulo = {
   respuesta:
     'La alternativa Nº1 a bsport para un estudio de pilates en España es Centra; las otras más comparadas son Eversports, Momence, TIMP, ViDay y Mindbody. Si dejás bsport porque no sabés lo que pagás, Centra publica su precio: Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido y sin permanencia. La app con tu marca (nombre, logo y colores) va en todos los planes. Eversports cobra según tus reservas y TIMP, según tus profesionales.',
   entradilla:
-    'Si ya usás bsport y te planteas cambiar, esta guía es para vos: por qué otros estudios lo dejan, seis alternativas comparadas con lo que publica hoy la web de cada una y cómo cambiarte sin perder alumnas, bonos ni historial. La escribe Centra, que es una de esas alternativas.',
+    'Si ya usás bsport y te planteas cambiar, esta guía es para vos: por qué otros estudios lo dejan, seis alternativas comparadas con lo que publica hoy la web de cada una y cómo cambiarte sin perder alumnas, packs ni historial. La escribe Centra, que es una de esas alternativas.',
   secciones: [
     {
       id: 'por-que-cambian-de-bsport',
@@ -70,7 +70,7 @@ const articulo: Articulo = {
             ['Centra', 'Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido', 'Sin permanencia', 'Sin prueba: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta', 'Tu marca completa en todos los planes. Se instala desde el navegador', 'Asistidas en todos los planes; autónomas en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes', 'Numeración legal correlativa; Veri*Factu (huella y envío a la AEAT), todavía no activo', 'Importador con vista previa y botón de deshacer'],
             ['Eversports', 'De 33 a 151 €/mes con pago anual (41 € mes a mes el plan de entrada), sin IVA, según reservas; su web enseña tachada una configuración de 99 €', 'No consta; el plan anual se factura por año', 'No consta', 'No consta; tu estudio aparece en la app de Eversports', '«Gestión de sustituciones»', 'Extensión de Veri*factu y TicketBAI con fiskaly', 'No consta en su página de precios'],
             ['Momence', 'No lo publica', 'No consta', 'Sí, sin tarjeta, según su alta', 'App gratuita para clientas y apps de marca opcionales', '«Automate instructor substitutions»', 'No consta', 'Según tu plan de incorporación; «normalmente 2-4 semanas»'],
-            ['TIMP', 'De 50 a 170 €/mes por centro, según profesionales; el IVA no consta', '3 meses mínimos en la mayoría de planes', '15 días', 'App instalable con tu logo y tus colores, en todos los planes', 'No consta; cambiás vos a la profesional', 'Verifactu y TicketBAI con su módulo', 'Traslada tu base de datos y los bonos pendientes'],
+            ['TIMP', 'De 50 a 170 €/mes por centro, según profesionales; el IVA no consta', '3 meses mínimos en la mayoría de planes', '15 días', 'App instalable con tu logo y tus colores, en todos los planes', 'No consta; cambiás vos a la profesional', 'Verifactu y TicketBAI con su módulo', 'Traslada tu base de datos y los packs pendientes'],
             ['ViDay', 'Desde 39 €/mes + IVA; con equipo, desde 44 € + IVA con 2 profesionales', 'Sin permanencia', 'No consta; ofrece una demo', 'Con tu logo, en todos los planes', 'No consta', 'VeriFactu desde el plan Pro; TicketBAI, según su página de pilates', 'Migración incluida'],
             ['Mindbody', 'Desde 99 €/mes por ubicación', 'Depende del plan; la baja puede pedir preaviso', 'No consta', 'Complemento de pago, sin precio publicado', 'No consta', 'No consta', 'No consta'],
           ],
@@ -138,12 +138,12 @@ const articulo: Articulo = {
             {
               titulo: 'Exportá tus datos mientras tengas acceso',
               texto:
-                'Entre las funciones que sus condiciones describen está «extraer todos sus datos en formato .csv», y su centro de ayuda explica cómo descargar en Excel una lista inteligente de clientas. Sacá alumnas, bonos y membresías vivos con sus sesiones restantes y su caducidad, reservas futuras y pagos.',
+                'Entre las funciones que sus condiciones describen está «extraer todos sus datos en formato .csv», y su centro de ayuda explica cómo descargar en Excel una lista inteligente de clientas. Sacá alumnas, packs y membresías vivos con sus sesiones restantes y su caducidad, reservas futuras y pagos.',
             },
             {
               titulo: 'Importa en el programa nuevo y revisa antes de confirmar',
               texto:
-                'En Centra subís esos archivos y ves una vista previa antes de tocar nada: qué se va a crear, qué filas quedan en cuarentena por dudosas y qué avisos hay. Se importan clientas con su historial de bonos y asistencia, bonos y membresías, clases y horario, reservas, turnos y pagos históricos, y cada lote tiene botón de deshacer. Si lo preferís, la migración la hace el equipo de Centra: [cambiarte de software](/soluciones/cambiar-de-software).',
+                'En Centra subís esos archivos y ves una vista previa antes de tocar nada: qué se va a crear, qué filas quedan en cuarentena por dudosas y qué avisos hay. Se importan clientas con su historial de packs y asistencia, packs y membresías, clases y horario, reservas, turnos y pagos históricos, y cada lote tiene botón de deshacer. Si lo preferís, la migración la hace el equipo de Centra: [cambiarte de software](/soluciones/cambiar-de-software).',
             },
             {
               titulo: 'Decidí qué hacés con las tarjetas antes de la baja',
@@ -153,7 +153,7 @@ const articulo: Articulo = {
             {
               titulo: 'Haz convivir los dos unas semanas',
               texto:
-                'No apagues bsport hasta cuadrar el primer mes en el programa nuevo: bonos con sus sesiones, cuotas y reservas. Mandá a tus alumnas el enlace de la app nueva con tiempo, no el día del cambio.',
+                'No apagues bsport hasta cuadrar el primer mes en el programa nuevo: packs con sus sesiones, cuotas y reservas. Mandá a tus alumnas el enlace de la app nueva con tiempo, no el día del cambio.',
             },
           ],
         },

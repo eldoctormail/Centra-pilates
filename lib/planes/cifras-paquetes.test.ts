@@ -43,7 +43,7 @@ test('el ingreso recurrente es solo de cuotas y por mes: una trimestral de 240 â
   assert.equal(c.clientasConPlan, 3, 'ana, bea y eva');
 });
 
-test('bonos vendidos: los que empezaron este mes hasta hoy, frente al mes pasado a estas alturas', () => {
+test('packs vendidos: los que empezaron este mes hasta hoy, frente al mes pasado a estas alturas', () => {
   const c = cifrasPaquetes({
     planes,
     hoy: HOY,

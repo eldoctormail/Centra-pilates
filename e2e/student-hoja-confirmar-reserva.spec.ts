@@ -53,13 +53,13 @@ async function montar(page: Page, o: {
   if (bonoALaVenta) {
     f.planesTarifa = [
       ...(f.planesTarifa as unknown[] ?? []),
-      { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
+      { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
     ];
   }
   if (conBono) {
     f.planesTarifa = [
       ...(f.planesTarifa as unknown[] ?? []),
-      { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
+      { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
     ];
     (f.socia as Record<string, unknown>).suscripciones = [
       { id: 'sus-1', socioId: SOCIO_ID, planId: 'plan-bono', estado: 'ACTIVA', sesionesRestantes: 5, fechaInicio: '2026-08-01', fechaFin: '2026-12-31' },
@@ -102,7 +102,7 @@ test.describe('Student PWA · hoja de confirmar la reserva', () => {
     await montar(page, { bonoALaVenta: true });
     const aviso = await abrirHoja(page);
     await expect(aviso).toHaveAttribute('data-tono', 'bloqueo');
-    await expect(aviso).toContainText('necesitás un bono');
+    await expect(aviso).toContainText('necesitás un pack');
     await expect(aviso.locator('[data-icono]'), 'un ✓ encima de «no podés reservar esto»').toHaveAttribute('data-icono', 'cerrar');
     const hoja = page.locator('[role="dialog"]').last();
     await expect(hoja.getByRole('button', { name: /^Confirmar/ })).toHaveCount(0);
@@ -113,7 +113,7 @@ test.describe('Student PWA · hoja de confirmar la reserva', () => {
     await montar(page, { exigirPlan: null });
     const aviso = await abrirHoja(page);
     await expect(aviso).toHaveAttribute('data-tono', 'bloqueo');
-    await expect(aviso).toContainText('solo se reserva con bono');
+    await expect(aviso).toContainText('solo se reserva con pack');
     await expect(page.getByTestId('ver-opciones')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Confirmar 10:00 igualmente' })).toBeVisible();
   });
@@ -125,11 +125,11 @@ test.describe('Student PWA · hoja de confirmar la reserva', () => {
     const aviso = await abrirHoja(page);
     // Ni la ficha de detrás: «Solo con bono» en la fila corta mentía igual. La tarjeta lo dice con sus palabras.
     await expect(page.getByTestId('pago-corto')).toHaveCount(0);
-    await expect(page.getByTestId('como-vienes')).toContainText('Esta clase no necesita bono');
+    await expect(page.getByTestId('como-vienes')).toContainText('Esta clase no necesita pack');
     await expect(aviso).toHaveAttribute('data-tono', 'ok');
     await expect(aviso).toHaveText(/Reservas sin pagar nada ahora\./);
     const hoja = page.locator('[role="dialog"]').last();
-    expect(await hoja.innerText()).not.toContain('solo se reserva con bono');
+    expect(await hoja.innerText()).not.toContain('solo se reserva con pack');
     await hoja.getByRole('button', { name: 'Confirmar 10:00', exact: true }).click();
     // La hoja promete que se puede: tiene que haberlo intentado de verdad.
     await expect.poll(reservas).toBeGreaterThan(0);
@@ -144,7 +144,7 @@ test.describe('Student PWA · hoja de confirmar la reserva', () => {
     await expect(aviso.locator('[data-icono]')).toHaveAttribute('data-icono', 'aviso');
   });
 
-  test('y con bono que cubre sí es buena noticia, con su ✓', async ({ page }) => {
+  test('y con pack que cubre sí es buena noticia, con su ✓', async ({ page }) => {
     await montar(page, { conBono: true });
     const aviso = await abrirHoja(page);
     await expect(aviso).toHaveAttribute('data-tono', 'ok');
@@ -179,6 +179,6 @@ test.describe('Student PWA · hoja de confirmar la reserva', () => {
     const hoja = page.locator('[role="dialog"]').last();
     await expect(hoja).toContainText('Sin coste');
     await expect(hoja.locator('[data-tono]'), 'la lista de espera no cobra nada, no hay «cómo se paga» que contar').toHaveCount(0);
-    expect(await hoja.innerText(), 'le niega la clase a quien tiene bono').not.toContain('solo se reserva con bono');
+    expect(await hoja.innerText(), 'le niega la clase a quien tiene pack').not.toContain('solo se reserva con pack');
   });
 });

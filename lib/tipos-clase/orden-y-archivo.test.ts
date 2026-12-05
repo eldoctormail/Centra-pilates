@@ -79,15 +79,15 @@ test('impactoDeArchivar cuenta clases futuras, clientes distintas, series y la �
 
 test('impactoDeArchivar: un plan solo sirve «solo para este» si no cubre ningún otro activo', () => {
   const planes = [
-    { nombre: 'Bono Mat', activo: true, tiposClaseIds: ['tc-mat'] },
+    { nombre: 'Pack Mat', activo: true, tiposClaseIds: ['tc-mat'] },
     { nombre: 'Mat y Circuito', activo: true, tiposClaseIds: ['tc-mat', 'tc-circuito'] }, // el otro ya está archivado
     { nombre: 'Mat y Reformer', activo: true, tiposClaseIds: ['tc-mat', 'tc-reformer'] }, // sigue sirviendo
     { nombre: 'Todas', activo: true, tiposClaseIds: [] }, // para todas: sigue sirviendo
-    { nombre: 'Bono Mat viejo', activo: false, tiposClaseIds: ['tc-mat'] }, // no está a la venta
-    { nombre: 'Bono Reformer', activo: true, tiposClaseIds: ['tc-reformer'] }, // no es de este tipo
+    { nombre: 'Pack Mat viejo', activo: false, tiposClaseIds: ['tc-mat'] }, // no está a la venta
+    { nombre: 'Pack Reformer', activo: true, tiposClaseIds: ['tc-reformer'] }, // no es de este tipo
   ];
   const i = impactoDeArchivar({ tipoId: 'tc-mat', tipos, sesiones: [], reservas: [], planes, ahora: AHORA });
-  assert.deepEqual(i.planesSoloDeEste, ['Bono Mat', 'Mat y Circuito']);
+  assert.deepEqual(i.planesSoloDeEste, ['Pack Mat', 'Mat y Circuito']);
 });
 
 test('frasesImpactoArchivar: sin clases lo dice, y no inventa series ni planes', () => {
@@ -97,11 +97,11 @@ test('frasesImpactoArchivar: sin clases lo dice, y no inventa series ni planes',
 
 test('frasesImpactoArchivar: con cifras, fecha en hora de Madrid y en singular/plural', () => {
   const f = frasesImpactoArchivar({
-    clasesFuturas: 3, ultimaClase: '2026-10-20T23:30:00+02:00', alumnas: 1, series: 2, planesSoloDeEste: ['Bono Mat'],
+    clasesFuturas: 3, ultimaClase: '2026-10-20T23:30:00+02:00', alumnas: 1, series: 2, planesSoloDeEste: ['Pack Mat'],
   });
   assert.equal(f[0], 'Tiene 3 clases programadas, la última el 20 de octubre, con 1 cliente anotado. Se quedan como están y se pueden seguir reservando.');
   assert.match(f[1], /^Sus 2 clases que se repiten dejan de renovarse/);
-  assert.match(f[2], /^«Bono Mat» solo sirve para este tipo/);
+  assert.match(f[2], /^«Pack Mat» solo sirve para este tipo/);
   assert.match(f[2], /desactivalo en Paquetes\.$/);
 
   const una = frasesImpactoArchivar({ clasesFuturas: 1, ultimaClase: '2026-10-02T18:00:00+02:00', alumnas: 0, series: 1, planesSoloDeEste: ['A', 'B'] });

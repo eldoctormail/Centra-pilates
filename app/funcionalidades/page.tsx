@@ -47,7 +47,7 @@ const BLOQUES: Bloque[] = [
     icono: <CalendarDays size={15} strokeWidth={1.6} />,
     etiqueta: 'Reservas y horario',
     titulo: 'Que las clases se llenen.',
-    texto: 'Tus alumnas reservan solas desde el celular y vos ponés las reglas, clase por clase: antelación, cancelación, lista de espera y plazas fijas.',
+    texto: 'Tus alumnas reservan solas desde el celular y vos ponés las reglas, clase por clase: antelación, cancelación, lista de espera y lugares fijos.',
     paths: ['/funcionalidades/reservas-online', '/funcionalidades/lista-de-espera', '/funcionalidades/plazas-fijas', '/funcionalidades/calendario-y-salas', '/funcionalidades/clases-recurrentes', '/funcionalidades/cancelaciones-y-politicas', '/funcionalidades/control-de-asistencia'],
     escena: <EscenaReservas />,
   },
@@ -66,8 +66,8 @@ const BLOQUES: Bloque[] = [
     etiqueta: 'Cobros y facturas',
     titulo: 'Que el dinero entre y cuadre.',
     texto: ES
-      ? 'Bonos, cuotas y cobros con tarjeta o remesa SEPA, y una factura numerada por cada cobro que llega a tu gestoría sin que la emitas a mano.'
-      : 'Bonos, cuotas y cobros con Mercado Pago o en el mostrador, y la factura electrónica de ARCA desde cada cobro.',
+      ? 'Packs, cuotas y cobros con tarjeta o remesa SEPA, y una factura numerada por cada cobro que llega a tu gestoría sin que la emitas a mano.'
+      : 'Packs, cuotas y cobros con Mercado Pago o en el mostrador, y la factura electrónica de ARCA desde cada cobro.',
     paths: ['/funcionalidades/bonos-y-membresias', '/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
     escena: <EscenaCobros />,
   },

@@ -20,7 +20,7 @@ async function montar(page: Page, o: { llena?: boolean; conBono?: boolean; reloj
   await sembrarSociaLista(page, { relojMadrid: o.relojMadrid });
   const f = fixtureSociaLista() as unknown as Record<string, unknown>;
   if (o.conBono) {
-    f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
+    f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
     (f.socia as Record<string, unknown>).suscripciones = [
       { id: 'sus-1', socioId: SOCIO_ID, planId: 'plan-bono', estado: 'ACTIVA', sesionesRestantes: 5, fechaInicio: '2026-08-01', fechaFin: '2026-12-31' },
     ];

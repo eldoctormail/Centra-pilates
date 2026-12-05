@@ -88,7 +88,7 @@ export function leerCatalogoPOS(raw: unknown): Leido<CatalogoPOS> {
   if (!esNumero(raw.ivaDefecto)) faltan.push('el IVA por defecto');
   if (!esObjeto(raw.cobro)) faltan.push('cómo se puede cobrar');
   if (!Array.isArray(raw.productos)) faltan.push('los productos');
-  if (!Array.isArray(raw.planes)) faltan.push('los bonos y cuotas');
+  if (!Array.isArray(raw.planes)) faltan.push('los packs y cuotas');
   const caja = leerCajaAbierta(raw.caja);
   if (caja === undefined) faltan.push('si la caja está abierta');
   const hoy = esObjeto(raw.hoy) && esNumero(raw.hoy.ventas) && esNumero(raw.hoy.total) && esNumero(raw.hoy.ticketMedio) ? raw.hoy : null;

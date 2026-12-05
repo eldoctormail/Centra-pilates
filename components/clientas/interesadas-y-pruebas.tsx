@@ -456,7 +456,7 @@ function DialogoApuntarInteresada({ onCerrar, onHecho, onVerFicha }: {
             rows={3}
             value={mensaje}
             onChange={e => setMensaje(e.target.value.slice(0, LIMITES_CONSULTA.mensaje))}
-            placeholder="Ej.: Quiere empezar en octubre, por las tardes. Preguntá por el bono de 10."
+            placeholder="Ej.: Quiere empezar en octubre, por las tardes. Preguntá por el pack de 10."
             className="w-full resize-none rounded-xl border border-input bg-card px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [@media(pointer:fine)]:text-[13.5px]"
           />
         </label>

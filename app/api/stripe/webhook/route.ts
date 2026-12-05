@@ -2040,7 +2040,7 @@ async function procesarEvento(
         let sesionesTexto = '';
         if (fila?.estado === 'REVERTIDA' && fila.aplicado?.automatica === true) {
           // PR-14: la reversión la hizo Centra sola (clase pagada que se quedó sin plaza), no la propietaria.
-          sesionesTexto = ' Al ver la devolución, Centra le retiró el bono de esa compra y su sitio en la lista de espera: si no vas a devolverle el dinero, devolvéselo a mano.';
+          sesionesTexto = ' Al ver la devolución, Centra le retiró el pack de esa compra y su sitio en la lista de espera: si no vas a devolverle el dinero, devolvéselo a mano.';
         } else if (fila?.estado === 'REVERTIDA') {
           const delta = rec.entrega_tipo === 'BONO'
             && typeof rec.entrega_sesiones_antes === 'number'

@@ -51,7 +51,7 @@ async function mockear(page: Page, opts: {
       status: 200,
       body: c.tenti === 1
         ? { turno: { tipo: 'pregunta', texto: '¿Avisá con más de 12 horas de antelación?', opciones: ['Sí', 'No'] } }
-        : { turno: { tipo: 'demo', escenario: 'caducidad_bono', parametros: {}, resumen: 'Querés ver qué pasa con un bono cuando el cliente avisa de que no va.', aclaracion: 'En Centra cada bono caduca en su fecha de fin, no un día fijo de la semana.', demo: demo('caducidad_bono') } },
+        : { turno: { tipo: 'demo', escenario: 'caducidad_bono', parametros: {}, resumen: 'Querés ver qué pasa con un pack cuando el cliente avisa de que no va.', aclaracion: 'En Centra cada pack caduca en su fecha de fin, no un día fijo de la semana.', demo: demo('caducidad_bono') } },
     };
     return json(route, r.body, r.status);
   });
@@ -111,7 +111,7 @@ async function hastaTenti(page: Page) {
 }
 async function hastaRecorrido(page: Page) {
   await hastaTenti(page);
-  await escribirATenti(page, 'Quiero ver la caducidad de un bono');
+  await escribirATenti(page, 'Quiero ver la caducidad de un pack');
   await page.getByRole('button', { name: 'Sí', exact: true }).click();
   await expect(page.getByText('Estamos preparando tu recorrido personalizado')).toBeVisible();
   await page.getByRole('button', { name: 'Ver mi demo ya' }).click();
@@ -158,7 +158,7 @@ test.describe('pantalla de la demo', () => {
 
     // Lo que Tenti entendió y la aclaración honesta, a la vista en el primer paso.
     await expect(page.getByText('Esto es lo que he entendido')).toBeVisible();
-    await expect(page.getByText('cada bono caduca en su fecha de fin')).toBeVisible();
+    await expect(page.getByText('cada pack caduca en su fecha de fin')).toBeVisible();
 
     // «Ver cómo se configura» y «¿Por qué ocurre esto?» despliegan y se pliegan.
     const configura = page.getByRole('button', { name: 'Ver cómo se configura' });
@@ -370,7 +370,7 @@ test.describe('pantalla de la demo', () => {
     const c = await mockear(page, {
       tenti: () => ({ status: 200, body: { turno: { tipo: 'degradado', motivo: 'proveedor', texto: 'Ahora mismo no consigo entender bien tu caso. Mientras tanto, estas son las demos que puedo enseñarte:', alternativas: [
         { id: 'ausencia_recuperacion', titulo: 'Ausencia avisada y recuperación semanal', descripcion: 'Si un cliente con límite semanal gana una recuperación.' },
-        { id: 'caducidad_bono', titulo: 'Caducidad de un bono y ausencia del cliente', descripcion: 'Qué pasa con las sesiones de un bono.' },
+        { id: 'caducidad_bono', titulo: 'Caducidad de un pack y ausencia del cliente', descripcion: 'Qué pasa con las sesiones de un pack.' },
       ] } } }),
     });
     await hastaTenti(page);
@@ -599,7 +599,7 @@ test.describe('rutas reales de la demo', () => {
   });
 
   test('Tenti sin proveedor de IA: salida de emergencia con demos del catálogo, nunca un error', async ({ request }) => {
-    const r = await post(request, 'tenti', { sesion: SESION_BUENA, historial: [{ rol: 'usuario', texto: 'Quiero ver la caducidad de un bono' }] });
+    const r = await post(request, 'tenti', { sesion: SESION_BUENA, historial: [{ rol: 'usuario', texto: 'Quiero ver la caducidad de un pack' }] });
     expect(r.status()).toBe(200);
     const { turno } = await r.json();
     expect(turno.tipo).toBe('degradado');

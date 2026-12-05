@@ -22,7 +22,7 @@ test.setTimeout(180_000);
 
 const PLANES = [
   { id: 'p-cuota', studioId: STUDIO_ID, tipo: 'MENSUAL', activo: true, precio: 89, nombre: 'Cuota Reformer', periodicidadMeses: 1 },
-  { id: 'p-bono', studioId: STUDIO_ID, tipo: 'BONO', activo: true, precio: 100, nombre: 'Bono 10 clases', sesiones: 10 },
+  { id: 'p-bono', studioId: STUDIO_ID, tipo: 'BONO', activo: true, precio: 100, nombre: 'Pack 10 clases', sesiones: 10 },
 ];
 
 /** Un estudio con cuota y bono a la venta y una visitante sin sesión (lo que ve quien llega a su web). */
@@ -46,31 +46,31 @@ async function abrir(page: Page, query: string) {
 
 const tarjeta = (page: Page) => page.getByRole('button', { name: /Reformer a las 10:00/ });
 
-test('CONTROL: sin `solo=1`, debajo del horario sale lo de siempre (bonos y cuotas, «Sobre nosotros» y el pie)', async ({ page }) => {
+test('CONTROL: sin `solo=1`, debajo del horario sale lo de siempre (packs y cuotas, «Sobre nosotros» y el pie)', async ({ page }) => {
   await montarVisitante(page);
   await abrir(page, 'embed=1&tab=clases');
   await expect(tarjeta(page)).toBeVisible();
   await expect(page.locator('#bonos-membresias')).toHaveCount(1);
   await expect(page.locator('#bonos-membresias').getByText('Cuota Reformer')).toBeVisible();
-  await expect(page.locator('#bonos-membresias').getByText('Bono 10 clases')).toBeVisible();
+  await expect(page.locator('#bonos-membresias').getByText('Pack 10 clases')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Quiénes somos' })).toHaveCount(1);
   await expect(page.locator('footer')).toHaveCount(1);
 });
 
-test('CONTROL: `pie=0` sin `solo=1` solo quita el pie; la banda de bonos sigue (el fallo)', async ({ page }) => {
+test('CONTROL: `pie=0` sin `solo=1` solo quita el pie; la banda de packs sigue (el fallo)', async ({ page }) => {
   await montarVisitante(page);
   await abrir(page, 'embed=1&tab=clases&pie=0');
   await expect(page.locator('footer')).toHaveCount(0);
   await expect(page.locator('#bonos-membresias')).toHaveCount(1);
 });
 
-test('con `solo=1`: el horario y nada de la página completa debajo (ni bonos ni cuotas, ni «Sobre nosotros», ni el pie)', async ({ page }) => {
+test('con `solo=1`: el horario y nada de la página completa debajo (ni packs ni cuotas, ni «Sobre nosotros», ni el pie)', async ({ page }) => {
   await montarVisitante(page);
   await abrir(page, 'embed=1&tab=clases&solo=1');
   await expect(tarjeta(page)).toBeVisible();
   await expect(page.locator('#bonos-membresias')).toHaveCount(0);
   await expect(page.getByText('Cuota Reformer')).toHaveCount(0);
-  await expect(page.getByText('Bono 10 clases')).toHaveCount(0);
+  await expect(page.getByText('Pack 10 clases')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Quiénes somos' })).toHaveCount(0);
   await expect(page.getByText('Somos tres y llevamos ocho años.')).toHaveCount(0);
   await expect(page.locator('footer')).toHaveCount(0);
@@ -118,27 +118,27 @@ async function intentarReservarSinPlan(page: Page, query: string) {
   if (await confirmar.waitFor({ timeout: 15_000 }).then(() => true).catch(() => false)) await confirmar.click();
 }
 
-test('CONTROL: sin `solo=1`, reservar sin plan lleva a «Ver bonos y membresías» (la banda existe en la página)', async ({ page }) => {
+test('CONTROL: sin `solo=1`, reservar sin plan lleva a «Ver packs y membresías» (la banda existe en la página)', async ({ page }) => {
   await montarSociaSinPlan(page);
   await abrir(page, 'embed=1&tab=clases');
   // Antes de abrir la clase (con ella abierta, la página esconde sus secciones): la banda está.
   await expect(page.locator('#bonos-membresias')).toHaveCount(1);
   await intentarReservarSinPlan(page, 'embed=1&tab=clases');
-  const aviso = page.getByRole('alert').or(page.locator('[class*=destructive]')).filter({ hasText: /Necesitás un plan o bono/ }).first();
+  const aviso = page.getByRole('alert').or(page.locator('[class*=destructive]')).filter({ hasText: /Necesitás un plan o pack/ }).first();
   await expect(aviso).toBeVisible({ timeout: 15_000 });
-  await expect(aviso.getByRole('button', { name: 'Ver bonos y membresías' })).toBeVisible();
+  await expect(aviso.getByRole('button', { name: 'Ver packs y membresías' })).toBeVisible();
 });
 
-test('con `solo=1`, reservar sin plan NO manda a una banda que no está: «Comprar un bono» se abre en otra pestaña', async ({ page }) => {
+test('con `solo=1`, reservar sin plan NO manda a una banda que no está: «Comprar un pack» se abre en otra pestaña', async ({ page }) => {
   const { intentos } = await montarSociaSinPlan(page);
   await intentarReservarSinPlan(page, 'embed=1&tab=clases&solo=1');
-  const aviso = page.locator('[class*=destructive]').filter({ hasText: /Necesitás un plan o bono/ }).first();
+  const aviso = page.locator('[class*=destructive]').filter({ hasText: /Necesitás un plan o pack/ }).first();
   await expect(aviso).toBeVisible({ timeout: 15_000 });
   // Ni el botón que hace scroll a la nada…
-  await expect(page.getByRole('button', { name: 'Ver bonos y membresías' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ver packs y membresías' })).toHaveCount(0);
   await expect(page.locator('#bonos-membresias')).toHaveCount(0);
   // …sino la tienda del portal, FUERA del marco de la web del estudio.
-  const comprar = aviso.getByRole('link', { name: 'Comprar un bono' });
+  const comprar = aviso.getByRole('link', { name: 'Comprar un pack' });
   await expect(comprar).toBeVisible();
   await expect(comprar).toHaveAttribute('href', `/portal/${SLUG}/comprar`);
   await expect(comprar).toHaveAttribute('target', '_blank');

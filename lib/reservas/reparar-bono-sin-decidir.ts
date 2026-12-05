@@ -51,7 +51,7 @@ export async function repararBonosSinDecidir(): Promise<ResumenReparacionBonos> 
       .lt('creado_en', corte)
       .order('id').range(from, to),
   );
-  exigirLectura(error, 'leyendo reservas con bono sin decidir');
+  exigirLectura(error, 'leyendo reservas con pack sin decidir');
   if (!candidatas.length) return { candidatas: 0, reparadas: 0, siguenSinDecidir: [] };
 
   for (const r of candidatas) {
@@ -64,7 +64,7 @@ export async function repararBonosSinDecidir(): Promise<ResumenReparacionBonos> 
     .from('reservas').select('id')
     .in('id', candidatas.map((c) => c.id))
     .is('bono_decidido_en', null);
-  exigirLectura(errRelectura, 'releyendo reservas tras el reintento de bono');
+  exigirLectura(errRelectura, 'releyendo reservas tras el reintento de pack');
 
   const siguenSinDecidir = (siguenRotas ?? []).map((r) => r.id as string);
   return { candidatas: candidatas.length, reparadas: candidatas.length - siguenSinDecidir.length, siguenSinDecidir };

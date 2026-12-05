@@ -275,7 +275,7 @@ export function avisosDeConfiguracion(d: DatosConfiguracion): AvisoConfiguracion
     && avisoVentaOnline({ stripeAccountId: s.stripeAccountId, reservaExigirPlan: s.reservaExigirPlan, numPlanesActivos: d.numPlanesActivos })) {
     avisos.push({
       id: 'venta-online',
-      texto: 'Un cliente nuevo no puede comprar online el bono que pedís para reservar',
+      texto: 'Un cliente nuevo no puede comprar online el pack que pedís para reservar',
       etiqueta: 'Sin venta online',
       tono: 'pendiente',
       ...en(d.stripeDisponible ? 'integracion-stripe' : 'reservar'),
@@ -798,7 +798,7 @@ export function resumenDevoluciones(s: Partial<Pick<Studio, 'reembolsosActivos' 
   const plazo = s.reembolsoPlazoDias ?? 14;
   return unir([
     plazo > 0 ? `hasta ${contar(plazo, 'día', 'días')}` : 'sin plazo',
-    (s.reembolsoSoloSinUsar ?? true) ? 'bonos, solo sin empezar' : null,
+    (s.reembolsoSoloSinUsar ?? true) ? 'packs, solo sin empezar' : null,
   ]);
 }
 
@@ -929,7 +929,7 @@ export function resumenRegla(
         r.reservaMaxPorDia ? `máx. ${r.reservaMaxPorDia} al día` : null,
         // Aprobar a mano cambia más la vida de la alumna que pedir bono: va antes.
         r.requiereAprobacion ? 'la aprobás vos' : null,
-        !r.reservaExigirPlan ? 'sin plan ni bono' : e.nadaALaVenta ? 'sin plan ni bono hasta que vendas uno' : 'con plan o bono',
+        !r.reservaExigirPlan ? 'sin plan ni pack' : e.nadaALaVenta ? 'sin plan ni pack hasta que vendas uno' : 'con plan o pack',
         r.bloquearReservaImpago ? 'no con un pago fallido' : null,
       ]);
     }

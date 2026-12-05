@@ -8,8 +8,8 @@ import { cicloInicialDe } from '../bono-logic.ts';
 
 const PLANES = [
   { id: 'p1', nombre: 'Mensual Ilimitado', tipo: 'MENSUAL', precio: 85, sesiones: null, activo: true },
-  { id: 'p2', nombre: 'Bono 8 clases', tipo: 'BONO', precio: 64, sesiones: 8, activo: true, validezDias: 90 },
-  { id: 'p3', nombre: 'Bono 4 clases', tipo: 'BONO', precio: 36, sesiones: 4, activo: true },
+  { id: 'p2', nombre: 'Pack 8 clases', tipo: 'BONO', precio: 64, sesiones: 8, activo: true, validezDias: 90 },
+  { id: 'p3', nombre: 'Pack 4 clases', tipo: 'BONO', precio: 36, sesiones: 4, activo: true },
   { id: 'p4', nombre: 'Clase suelta', tipo: 'PUNTUAL', precio: 12, sesiones: 1, activo: true },
 ];
 
@@ -18,7 +18,7 @@ const SERVICIOS = [
   { id: 's2', nombre: 'Valoración interna', precio: 0, activo: true, autoReservable: false },
 ];
 
-test('Casos 1–4 · aparecen suscripciones, bonos, sueltas y privadas con su precio', () => {
+test('Casos 1–4 · aparecen suscripciones, packs, sueltas y privadas con su precio', () => {
   const c = catalogoTienda(PLANES, SERVICIOS);
   const porId = Object.fromEntries(c.map((p) => [p.id, p]));
   assert.equal(porId.p1.familia, 'suscripcion'); assert.equal(porId.p1.precio, 85);
@@ -49,7 +49,7 @@ test('un tipo de plan desconocido NO se inventa una familia', () => {
   assert.equal(catalogoTienda([{ id: 'x', nombre: 'Raro', tipo: 'CUPON', precio: 10, activo: true }], []).length, 0);
 });
 
-test('orden: suscripciones, bonos, suelta, servicios — y dentro, de barato a caro', () => {
+test('orden: suscripciones, packs, suelta, servicios — y dentro, de barato a caro', () => {
   const c = catalogoTienda(PLANES, SERVICIOS);
   assert.deepEqual(c.map((p) => p.id), ['p1', 'p3', 'p2', 'p4', 's1']);
 });
@@ -90,10 +90,10 @@ test('resumen de una privada incluye su duración', () => {
 const NOMBRES = new Map([['t1', 'Reformer'], ['t2', 'Mat'], ['t3', 'Barre']]);
 
 function bono(tiposClaseIds: string[]) {
-  return catalogoTienda([{ id: 'b', nombre: 'Bono', tipo: 'BONO', precio: 50, sesiones: 5, activo: true, tiposClaseIds }], [])[0];
+  return catalogoTienda([{ id: 'b', nombre: 'Pack', tipo: 'BONO', precio: 50, sesiones: 5, activo: true, tiposClaseIds }], [])[0];
 }
 
-test('cobertura: sin tipos declarados, el bono vale para todo y no se dice nada', () => {
+test('cobertura: sin tipos declarados, el pack vale para todo y no se dice nada', () => {
   // La regla del servidor (`cubreTipo`): lista vacía = sirve para cualquier
   // tipo. Escribir «Solo para…» ahí sería inventar una restricción.
   assert.equal(coberturaProducto(bono([]), NOMBRES), null);
@@ -244,8 +244,8 @@ test('⚠️ la «clase de prueba» no se vende en la tienda de la app', () => {
 const TIENDA = catalogoTienda([
   { id: 'cuota', nombre: 'Cuota mensual 2 días', tipo: 'MENSUAL', precio: 69, sesiones: null, activo: true, limiteSemanal: 2, tiposClaseIds: ['tc-r', 'tc-m'] },
   { id: 'tri', nombre: 'Trimestral', tipo: 'MENSUAL', precio: 180, sesiones: null, activo: true, periodicidadMeses: 3 },
-  { id: 'bono10', nombre: 'Bono 10 clases', tipo: 'BONO', precio: 136, sesiones: 10, activo: true, validezDias: 150 },
-  { id: 'anual', nombre: 'Bono anual 50 clases', tipo: 'BONO', precio: 600, sesiones: 50, activo: true, validezDias: 365 },
+  { id: 'bono10', nombre: 'Pack 10 clases', tipo: 'BONO', precio: 136, sesiones: 10, activo: true, validezDias: 150 },
+  { id: 'anual', nombre: 'Pack anual 50 clases', tipo: 'BONO', precio: 600, sesiones: 50, activo: true, validezDias: 365 },
   { id: 'suelta', nombre: 'Clase suelta', tipo: 'PUNTUAL', precio: 20, sesiones: 1, activo: true, validezDias: 30 },
 ], [{ id: 'priv', nombre: 'Privada 1:1', precio: 45.5, duracionMin: 60, activo: true, autoReservable: true }],
 [{ id: 'agua', nombre: 'Botella', precio: 12, descripcion: null, imagenUrl: null }]);
@@ -266,7 +266,7 @@ test('el precio y el botón llevan el importe, con el periodo de la cuota', () =
   assert.equal(textoBotonCompra(de('agua')), null);
 });
 
-test('«ahorrás un N %» solo en bonos y solo si es verdad frente a la suelta', () => {
+test('«ahorrás un N %» solo en packs y solo si es verdad frente a la suelta', () => {
   const suelta = [{ tipo: 'PUNTUAL', precio: 20, activo: true, sesiones: 1 }];
   // 13,60 €/clase frente a 20 € = 32 % (redondeado hacia abajo).
   assert.equal(ahorroFrenteASuelta(de('bono10'), suelta), 32);
@@ -280,9 +280,9 @@ test('«ahorrás un N %» solo en bonos y solo si es verdad frente a la suelta',
   assert.equal(ahorroFrenteASuelta(de('suelta'), suelta), null);
 });
 
-test('⚠️ el ahorro se compara con una suelta que sirva para LAS CLASES del bono', () => {
+test('⚠️ el ahorro se compara con una suelta que sirva para LAS CLASES del pack', () => {
   const [bonoMat] = catalogoTienda([
-    { id: 'bmat', nombre: 'Bono 10 Mat', tipo: 'BONO', precio: 120, sesiones: 10, activo: true, tiposClaseIds: ['tc-m'] },
+    { id: 'bmat', nombre: 'Pack 10 Mat', tipo: 'BONO', precio: 120, sesiones: 10, activo: true, tiposClaseIds: ['tc-m'] },
   ], []);
   const sueltaReformer = { tipo: 'PUNTUAL', precio: 25, activo: true, sesiones: 1, tiposClaseIds: ['tc-r'] };
   // La única suelta es de Reformer: una clase de Mat no se puede comprar suelta

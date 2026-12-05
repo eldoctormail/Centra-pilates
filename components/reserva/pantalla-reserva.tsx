@@ -709,7 +709,7 @@ export function PantallaReserva({
                     // La regla de `primeraVezConPlan` (lib/billing/matricula-online.ts): se
                     // cobra hasta su primer bono o cuota; las sueltas y la prueba no cuentan.
                     <p style={{ margin: '6px 0 0', fontSize: 12, lineHeight: 1.4, color: 'var(--portal-muted)' }}>
-                      Se cobra si aún no tuviste un bono o una cuota en este estudio (las clases sueltas y la de prueba no cuentan), salvo que haya una promoción. Antes de pagar verás el importe exacto.
+                      Se cobra si aún no tuviste un pack o una cuota en este estudio (las clases sueltas y la de prueba no cuentan), salvo que haya una promoción. Antes de pagar verás el importe exacto.
                     </p>
                   )}
 

@@ -21,7 +21,7 @@ const PLANES = [
   plan({ id: 'mensual', tipo: 'MENSUAL', sesiones: null }),
 ];
 
-test('a las 00:30 de Madrid, un bono que caducó ayer ya no suma (en UTC aún era ayer)', () => {
+test('a las 00:30 de Madrid, un pack que caducó ayer ya no suma (en UTC aún era ayer)', () => {
   // 17-nov-2026, horario de invierno (+01:00): las 23:30 UTC del 16 son las 00:30 del 17.
   const ahora = new Date('2026-11-16T23:30:00Z');
   const hoy = hoyEnEstudio(ahora);
@@ -35,7 +35,7 @@ test('a las 00:30 de Madrid, un bono que caducó ayer ya no suma (en UTC aún er
   ];
   const saldo = saldoBonosPorSocia(suscripciones, PLANES, hoy);
   assert.equal(saldo.get('a'), 2, 'el que caduca hoy cuenta; el de ayer, no');
-  assert.equal(saldo.has('b'), false, 'sin bono vigente no hay «Quedan N»');
+  assert.equal(saldo.has('b'), false, 'sin pack vigente no hay «Quedan N»');
 
   // Con el «hoy» de UTC volvían a contar los dos: el bug.
   const conUtc = saldoBonosPorSocia(suscripciones, PLANES, ahora.toISOString().slice(0, 10));
@@ -51,7 +51,7 @@ test('en verano la franja es de dos horas: a las 01:30 de Madrid ya es el día s
   assert.equal(saldoBonosPorSocia(suscripciones, PLANES, hoy).has('a'), false);
 });
 
-test('suma todos los bonos vigentes de cada socia y deja fuera lo que no es saldo', () => {
+test('suma todos los packs vigentes de cada socia y deja fuera lo que no es saldo', () => {
   const suscripciones = [
     sus({ id: '1', socioId: 'a', planId: 'bono', sesionesRestantes: 3 }),
     sus({ id: '2', socioId: 'a', planId: 'suelta', sesionesRestantes: 1 }),
@@ -64,7 +64,7 @@ test('suma todos los bonos vigentes de cada socia y deja fuera lo que no es sald
   const saldo = saldoBonosPorSocia(suscripciones, PLANES, '2026-11-17');
   assert.equal(saldo.get('a'), 4);
   assert.equal(saldo.has('b'), false, 'una cuota no tiene saldo');
-  assert.equal(saldo.get('c'), 0, 'agotado pero vigente: le quedan 0, no «sin bono»');
+  assert.equal(saldo.get('c'), 0, 'agotado pero vigente: le quedan 0, no «sin pack»');
   assert.equal(saldo.has('d'), false);
 });
 

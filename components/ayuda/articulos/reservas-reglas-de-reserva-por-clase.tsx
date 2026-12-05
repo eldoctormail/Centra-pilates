@@ -14,7 +14,7 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Las cuatro reglas</h2>
       <ul style={{ margin: '0 0 20px', paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 10, fontSize: 15, lineHeight: 1.6 }}>
-        <li><strong>Exigir plan o bono activo</strong> — sin un plan que cubra ese tipo de clase, no se puede reservar.</li>
+        <li><strong>Exigir plan o pack activo</strong> — sin un plan que cubra ese tipo de clase, no se puede reservar.</li>
         <li><strong>Antelación mínima</strong> — cuánto tiempo antes del inicio deja de poder reservarse.</li>
         <li><strong>Antelación máxima</strong> — con cuánta anticipación se abre la reserva (para no llenar una clase con semanas de adelanto si no querés).</li>
         <li><strong>Lista de espera</strong> — si una clase llena admite lista de espera o simplemente deja de aceptar reservas.</li>
@@ -23,7 +23,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Aprobación manual</h2>
       <p>
         Además de esas cuatro, podés exigir que una reserva de un tipo de clase concreto quede pendiente de tu
-        aprobación en vez de confirmarse sola. Mientras está pendiente, no ocupa aforo ni consume bono — solo se
+        aprobación en vez de confirmarse sola. Mientras está pendiente, no ocupa aforo ni consume pack — solo se
         descuenta cuando la aprobás, y ahí se vuelve a comprobar el aforo por si ya se ha llenado mientras
         esperaba (si no queda sitio, pasa a la lista de espera).
       </p>
@@ -36,7 +36,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Dónde se configuran</h2>
       <p>
         Los valores del estudio están en Configuración &gt; Cómo reservan mis clientes, una fila por regla:
-        &ldquo;Reservar&rdquo; (plan o bono y antelación) y &ldquo;Lista de espera&rdquo;; la aprobación a mano también
+        &ldquo;Reservar&rdquo; (plan o pack y antelación) y &ldquo;Lista de espera&rdquo;; la aprobación a mano también
         está en &ldquo;Reservar&rdquo;. Si algún tipo de clase la cambia, su fila lo dice (&ldquo;2 tipos lo cambian&rdquo;). Los de un tipo de clase concreto, al editar ese tipo en Configuración &gt; Mis
         clases y turnos. Mientras un tipo de clase muestra &ldquo;Ajuste del estudio&rdquo;, usa el del estudio; tocá
         &ldquo;Personalizar&rdquo; para darle el suyo.

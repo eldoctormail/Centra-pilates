@@ -23,6 +23,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(await publicarBloques(sesion.studioId, pantalla));
   } catch (e) {
     return errorInterno('portal-bloques:publicar', e,
-      'No se han podido publicar los bloques. Vuelve a intentarlo.');
+      'No se han podido publicar los bloques. Volvé a intentarlo.');
   }
 }

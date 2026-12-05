@@ -36,6 +36,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ejecutadoEn: new Date().toISOString(), ...resumen });
   } catch (err) {
     Sentry.captureException(err, { tags: { cron: 'reparar-bono-sin-decidir' } });
-    return errorInterno('cron/reparar-bono-sin-decidir:POST', err, 'Error reparando reservas con bono sin decidir.');
+    return errorInterno('cron/reparar-bono-sin-decidir:POST', err, 'Error reparando reservas con pack sin decidir.');
   }
 }

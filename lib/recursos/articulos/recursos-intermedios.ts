@@ -45,8 +45,8 @@ export const RECURSOS_INTERMEDIOS = {
     vive: { articulo: 'rentabilidad-estudio-de-pilates', bloque: 'herramienta', id: 'calculadora-rentabilidad' },
   },
   'calculadora-bonos': {
-    texto: 'Si dudás entre bonos y cuota, la calculadora te dice cuánto sale cada sesión según el descuento y avisa si un escalón queda por debajo de tu coste.',
-    enlace: 'Probar la calculadora de bonos',
+    texto: 'Si dudás entre packs y cuota, la calculadora te dice cuánto sale cada sesión según el descuento y avisa si un escalón queda por debajo de tu coste.',
+    enlace: 'Probar la calculadora de packs',
     href: '/recursos/bonos-de-pilates#como-disenar-bonos-de-pilates',
     vive: { articulo: 'bonos-de-pilates', bloque: 'herramienta', id: 'calculadora-bonos' },
   },
@@ -57,13 +57,13 @@ export const RECURSOS_INTERMEDIOS = {
     vive: { articulo: 'politica-de-cancelacion-de-clases', bloque: 'descarga', id: 'plantilla-politica-cancelacion' },
   },
   'plantilla-control-asistencia': {
-    texto: 'Para empezar sin programa hay una plantilla gratuita en Excel para llevar la asistencia y los bonos de tus alumnas.',
+    texto: 'Para empezar sin programa hay una plantilla gratuita en Excel para llevar la asistencia y los packs de tus alumnas.',
     enlace: 'Ver la plantilla de control de asistencia',
     href: '/recursos/plantilla-control-de-asistencia-pilates',
   },
   'calculadora-plazas-vacias': {
-    texto: 'Poné los números de tu estudio y mirá cuánto valen las plazas de reformer que se quedan sin vender cada mes.',
-    enlace: 'Abrir la calculadora de plazas vacías',
+    texto: 'Poné los números de tu estudio y mirá cuánto valen los lugares de reformer que se quedan sin vender cada mes.',
+    enlace: 'Abrir la calculadora de lugares vacíos',
     href: '/soluciones/estudio-de-pilates-reformer',
   },
 } as const satisfies Record<string, RecursoIntermedio>;

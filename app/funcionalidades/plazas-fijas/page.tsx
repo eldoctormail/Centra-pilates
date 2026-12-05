@@ -17,31 +17,31 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: '¿Qué es una plaza fija?',
+    q: '¿Qué es un lugar fijo?',
     a: 'Es el sitio de una alumna en una clase que se repite todas las semanas: mismo día, misma hora y misma sala. Centra le reserva esa clase sola cada semana, sin que ella tenga que entrar a reservar ni vos anotarla a mano.',
   },
   {
     q: '¿Hace falta que tenga cuota?',
-    a: 'Sí. La plaza fija es para quien tiene una cuota activa que incluya esa clase. Con un bono de sesiones se reserva clase a clase, porque cada reserva descuenta una sesión y un hueco semanal automático se comería el bono sin que nadie lo decidiera.',
+    a: 'Sí. El lugar fijo es para quien tiene una cuota activa que incluya esa clase. Con un pack de sesiones se reserva clase a clase, porque cada reserva descuenta una sesión y un hueco semanal automático se comería el pack sin que nadie lo decidiera.',
   },
   {
     q: '¿Qué pasa si se va dos semanas de vacaciones?',
-    a: 'Se pausa la plaza con fechas. Esas semanas no se le reserva la clase, las que ya tenía en esas fechas se cancelan sin penalización, y al acabar la pausa vuelve sola. No hay que acordarse de reactivarla.',
+    a: 'Se pausa el lugar con fechas. Esas semanas no se le reserva la clase, las que ya tenía en esas fechas se cancelan sin penalización, y al acabar la pausa vuelve sola. No hay que acordarse de reactivarla.',
   },
   {
     q: 'Durante la pausa, ¿su sitio se queda vacío?',
-    a: 'Vos decidís. De serie conserva su sitio, que es lo que espera casi todo el mundo. Si preferís aprovecharlo, podés activar que las pausas largas lo liberen para otra alumna: entonces, una semana antes de que acabe, Centra le devuelve la plaza si su sitio sigue libre, y si no te lo pregunta a vos.',
+    a: 'Vos decidís. De serie conserva su sitio, que es lo que espera casi todo el mundo. Si preferís aprovecharlo, podés activar que las pausas largas lo liberen para otra alumna: entonces, una semana antes de que acabe, Centra le devuelve el lugar si su sitio sigue libre, y si no te lo pregunta a vos.',
   },
   {
     q: 'Si se queda sin cuota, ¿pierde las clases que ya tenía reservadas?',
-    a: 'Lo elegís vos, en Configuración. Podés conservarlas con tus reglas de siempre, conservarlas sin penalización si falta, o liberarlas para que entre otra persona. En las tres, su plaza se queda guardada y las clases que ya pasaron no se tocan.',
+    a: 'Lo elegís vos, en Configuración. Podés conservarlas con tus reglas de siempre, conservarlas sin penalización si falta, o liberarlas para que entre otra persona. En las tres, su lugar se queda guardado y las clases que ya pasaron no se tocan.',
   },
   {
     q: '¿Pueden pedirla ellas desde la app?',
-    a: 'Solo si lo activás. Con ese ajuste encendido, una alumna pide la plaza fija desde una clase que se repite, o pide una pausa de la suya, y vos lo aprobás o lo rechazás desde Resumen. Hasta que decidís, su plaza no cambia.',
+    a: 'Solo si lo activás. Con ese ajuste encendido, una alumna pide el lugar fijo desde una clase que se repite, o pide una pausa de la suya, y vos lo aprobás o lo rechazás desde Resumen. Hasta que decidís, su lugar no cambia.',
   },
   {
-    q: '¿Puede tener dos plazas fijas?',
+    q: '¿Puede tener dos lugares fijos?',
     a: 'Sí, tantas como franjas distintas: lunes a las 10:00 y jueves a las 18:00, por ejemplo. Lo que no puede es tener dos en la misma franja; eso lo impide la propia base de datos, no solo la pantalla.',
   },
 ];
@@ -50,14 +50,14 @@ export default function PlazasFijasPage() {
   return (
     <FeatureShell
       path={PATH}
-      busqueda="Plazas fijas para las alumnas de tu estudio de Pilates"
+      busqueda="Lugares fijos para las alumnas de tu estudio de Pilates"
       h1={<>Su sitio de los martes, reservado sin que nadie lo pida.</>}
-      intro={<>La alumna que viene siempre a la misma clase no debería tener que reservarla cada semana. Le das su plaza una vez y Centra se la reserva, la pausa cuando se va de vacaciones y la suelta si deja de tener cuota.</>}
+      intro={<>La alumna que viene siempre a la misma clase no debería tener que reservarla cada semana. Le das su lugar una vez y Centra se lo reserva, lo pausa cuando se va de vacaciones y lo suelta si deja de tener cuota.</>}
       chips={['Reserva automática cada semana', 'Pausa con fechas', 'Reglas que elegís vos']}
       visual={
-        <PanelClaro titulo="La semana de una plaza fija" nota="Seis semanas por delante, siempre">
+        <PanelClaro titulo="La semana de un lugar fijo" nota="Seis semanas por delante, siempre">
           <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8 }}>
-            <li>Le das la plaza eligiendo la clase a la que viene.</li>
+            <li>Le das el lugar eligiendo la clase a la que viene.</li>
             <li>Sus próximas clases quedan reservadas al momento.</li>
             <li>Cada noche, Centra reserva la semana que entra en el horizonte.</li>
             <li>Si cancela una suelta, sigue teniendo la de la semana siguiente.</li>
@@ -65,7 +65,7 @@ export default function PlazasFijasPage() {
         </PanelClaro>
       }
     >
-      <Seccion id="problema" titulo="La alumna de siempre compitiendo por su propia plaza">
+      <Seccion id="problema" titulo="La alumna de siempre compitiendo por su propio lugar">
         <Entradilla>
           En casi todos los estudios hay un grupo que no cambia: las mismas seis personas, el mismo día, la misma hora,
           desde hace dos años. Y cada semana tienen que entrar a reservar como si fueran nuevas.
@@ -73,19 +73,19 @@ export default function PlazasFijasPage() {
         <p>
           Eso tiene dos costes. El primero es suyo: si un martes se le olvida, pierde su sitio de siempre con alguien que
           reservó antes. El segundo es tuyo, y es peor — acabás apuntándolas vos a mano, semana tras semana, o guardando
-          plazas de palabra en una lista que solo existe en tu cabeza.
+          lugares de palabra en una lista que solo existe en tu cabeza.
         </p>
         <p>
-          La plaza fija convierte esa costumbre en una regla del sistema: <strong>su hueco semanal es suyo</strong> y se
+          El lugar fijo convierte esa costumbre en una regla del sistema: <strong>su hueco semanal es suyo</strong> y se
           reserva solo.
         </p>
       </Seccion>
 
-      <Seccion id="como" titulo="Cómo se da una plaza fija">
+      <Seccion id="como" titulo="Cómo se da un lugar fijo">
         <p>
           Desde la ficha de la alumna o desde el calendario, <strong>eligiendo la clase</strong> en la que querés que
-          entre. El día, la hora y la sala se sacan de esa clase: no se escriben a mano, así que no hay forma de crear una
-          plaza en un hueco donde no hay clase.
+          entre. El día, la hora y la sala se sacan de esa clase: no se escriben a mano, así que no hay forma de crear un
+          lugar en un hueco donde no hay clase.
         </p>
         <Rejilla
           items={[
@@ -103,25 +103,25 @@ export default function PlazasFijasPage() {
             },
             {
               titulo: 'Y su sitio, si lo usás',
-              body: 'Si tu sala tiene sitios numerados —reformers, camas—, la plaza puede llevar el suyo, y nadie más lo ocupa.',
+              body: 'Si tu sala tiene sitios numerados —reformers, camas—, el lugar puede llevar el suyo, y nadie más lo ocupa.',
             },
           ]}
         />
         <p>
-          Al asignar una cuota a una clienta, Centra te pregunta si querés darle también plaza fija. Es el momento en que
+          Al asignar una cuota a una clienta, Centra te pregunta si querés darle también lugar fijo. Es el momento en que
           se decide de verdad, y hasta ahora había que acordarse aparte.
         </p>
       </Seccion>
 
       <Seccion id="pausa" titulo="Vacaciones, una lesión, un mes fuera">
         <p>
-          Se pausa la plaza entre dos fechas. Las clases que ya tenía reservadas en esas fechas se cancelan sin
+          Se pausa el lugar entre dos fechas. Las clases que ya tenía reservadas en esas fechas se cancelan sin
           penalización —y si hay alguien en lista de espera, entra en su lugar—, y al llegar el final vuelve sola.
         </p>
         <Tabla
           cabeceras={['', 'Conserva su sitio (de serie)', 'Su sitio queda libre']}
           filas={[
-            ['Durante la pausa', 'Nadie ocupa su sitio', 'Otra alumna puede tener esa plaza'],
+            ['Durante la pausa', 'Nadie ocupa su sitio', 'Otra alumna puede tener ese lugar'],
             ['Cuándo se suelta', '—', 'Al empezar la pausa, si dura más de una semana'],
             ['Al terminar', 'Vuelve sola', 'Vuelve si su sitio sigue libre; si no, te lo pregunta'],
             ['Quién decide', 'Vos, en Configuración', 'Vos, en Configuración'],
@@ -135,7 +135,7 @@ export default function PlazasFijasPage() {
 
       <Seccion id="sin-cuota" titulo="Qué pasa cuando deja de tener cuota">
         <p>
-          Una cuota se cancela, se pausa, vence o se cambia por un bono. Su plaza fija sigue guardada y Centra deja de
+          Una cuota se cancela, se pausa, vence o se cambia por un pack. Su lugar fijo sigue guardado y Centra deja de
           reservarle clases nuevas. Con las que ya tenía reservadas, elegís entre tres comportamientos:
         </p>
         <Tabla
@@ -143,7 +143,7 @@ export default function PlazasFijasPage() {
           filas={[
             ['Como hasta ahora', 'Las conserva, con tus reglas de cancelación de siempre.'],
             ['Mantenerlas sin penalización', 'Las conserva, pero si falta o cancela tarde no se le cobra nada.'],
-            ['Liberar sus clases', 'Se cancelan todas sus reservas futuras de esa plaza, sin penalización. Si hay lista de espera, entra la siguiente.'],
+            ['Liberar sus clases', 'Se cancelan todas sus reservas futuras de ese lugar, sin penalización. Si hay lista de espera, entra la siguiente.'],
           ]}
         />
         <p>
@@ -155,15 +155,15 @@ export default function PlazasFijasPage() {
 
       <Seccion id="autoservicio" titulo="Que la pidan ellas, si vos querés">
         <p>
-          De serie, las plazas fijas se dan en recepción. Si lo activás, tus alumnas pueden <strong>pedirlas</strong> desde
-          su app: la plaza, desde una clase que se repite, o una pausa de la que ya tienen.
+          De serie, los lugares fijos se dan en recepción. Si lo activás, tus alumnas pueden <strong>pedirlas</strong> desde
+          su app: el lugar, desde una clase que se repite, o una pausa de la que ya tienen.
         </p>
         <PanelClaro titulo="Una petición, paso a paso">
           <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8 }}>
-            <li>Ella la pide desde su app. Su plaza no cambia.</li>
+            <li>Ella la pide desde su app. Su lugar no cambia.</li>
             <li>A vos te llega un aviso y la petición espera en Resumen.</li>
             <li>Si pasaría del límite de clases por semana de su cuota, te lo dice ahí.</li>
-            <li>Al aprobarla, la plaza se crea con las mismas reglas que si la dieras vos.</li>
+            <li>Al aprobarla, el lugar se crea con las mismas reglas que si la dieras vos.</li>
             <li>Ella recibe tu respuesta en su app, con el motivo si decís que no.</li>
           </ol>
         </PanelClaro>
@@ -172,11 +172,11 @@ export default function PlazasFijasPage() {
       <Seccion id="casos" titulo="Tres situaciones de una semana normal">
         <div style={{ margin: '24px 0 0' }}>
           <CasoDeUso hora="Martes" titulo="Cancelá una suelta">
-            Avisá de que este martes no puede. Se cancela solo esa clase; su plaza del martes siguiente sigue intacta. Si
+            Avisá de que este martes no puede. Se cancela solo esa clase; su lugar del martes siguiente sigue intacto. Si
             cancela a tiempo y su cuota tiene límite semanal, se le guarda una recuperación.
           </CasoDeUso>
           <CasoDeUso hora="1 de agosto" titulo="Se va tres semanas">
-            Pausas su plaza del 1 al 21. Sus clases de esas fechas se cancelan sin penalización y el 22 vuelve sola, sin que
+            Pausas su lugar del 1 al 21. Sus clases de esas fechas se cancelan sin penalización y el 22 vuelve sola, sin que
             nadie tenga que acordarse.
           </CasoDeUso>
           <CasoDeUso hora="Fin de mes" titulo="No renueva la cuota">
@@ -188,16 +188,16 @@ export default function PlazasFijasPage() {
 
       <Seccion id="limites" titulo="Lo que hay que tener en cuenta">
         <Limite titulo="No reserva una clase que empieza dentro de tu plazo de cancelación">
-          Si das una plaza fija un lunes por la tarde para la clase del martes a las 9:00 y tu plazo de cancelación es de
+          Si das un lugar fijo un lunes por la tarde para la clase del martes a las 9:00 y tu plazo de cancelación es de
           24 horas, esa primera clase no se le reserva sola. Sería meterla en una clase que ya no puede cancelar sin coste.
           A partir de la semana siguiente, todo normal.
         </Limite>
-        <Limite titulo="La plaza está anclada al día y la hora, no a la serie">
-          Si movés una clase suelta a otra hora, la plaza fija no se mueve con ella: sigue anclada a su franja de siempre.
-          Para cambiarle el horario a una alumna, se edita su plaza fija.
+        <Limite titulo="El lugar está anclado al día y la hora, no a la serie">
+          Si movés una clase suelta a otra hora, el lugar fijo no se mueve con ella: sigue anclada a su franja de siempre.
+          Para cambiarle el horario a una alumna, se edita su lugar fijo.
         </Limite>
         <p>
-          Y una regla que no se puede saltar: una alumna no puede tener dos plazas fijas en la misma franja. Lo impide la
+          Y una regla que no se puede saltar: una alumna no puede tener dos lugares fijos en la misma franja. Lo impide la
           base de datos, así que no depende de que la pantalla lo compruebe bien.
         </p>
       </Seccion>
@@ -208,7 +208,7 @@ export default function PlazasFijasPage() {
 
       <Seccion id="relacionado" titulo="Con qué se relaciona">
         <p>
-          La plaza fija vive encima de tu catálogo de <Link href="/funcionalidades/bonos-y-membresias">bonos y cuotas</Link>{' '}
+          El lugar fijo vive encima de tu catálogo de <Link href="/funcionalidades/bonos-y-membresias">packs y cuotas</Link>{' '}
           —solo funciona con cuota—, reserva con las mismas reglas que las{' '}
           <Link href="/funcionalidades/reservas-online">reservas online</Link>, libera hueco a la{' '}
           <Link href="/funcionalidades/lista-de-espera">lista de espera</Link> cuando cancela, y se ve en el{' '}
@@ -216,13 +216,13 @@ export default function PlazasFijasPage() {
           <Link href="/funcionalidades/clases-recurrentes">clases que se repiten</Link>.
         </p>
         <p>
-          Paso a paso, en el centro de ayuda: <Link href="/ayuda/bonos/plazas-fijas">cómo funcionan las plazas fijas</Link>.
+          Paso a paso, en el centro de ayuda: <Link href="/ayuda/bonos/plazas-fijas">cómo funcionan los lugares fijos</Link>.
         </p>
       </Seccion>
 
       <CierreCta
         titulo="Deja de anotar a mano a las de siempre"
-        body="Dales su plaza una vez y olvidate: Centra se la reserva cada semana, con tus reglas."
+        body="Dales su lugar una vez y olvidate: Centra se lo reserva cada semana, con tus reglas."
       />
     </FeatureShell>
   );

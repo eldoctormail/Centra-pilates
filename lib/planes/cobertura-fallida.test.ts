@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { avisoCoberturaFallida } from './cobertura-fallida.ts';
 
-const base = { nombre: 'Bono 10 clases', editando: false, aLaVenta: true, desactivada: false };
+const base = { nombre: 'Pack 10 clases', editando: false, aLaVenta: true, desactivada: false };
 
 test('nunca dice «no se ha guardado»: la tarifa existe en los cuatro casos', () => {
   for (const caso of [
@@ -17,7 +17,7 @@ test('nunca dice «no se ha guardado»: la tarifa existe en los cuatro casos', (
 
 test('creada y retirada de la venta: lo dice, y cómo volver a ponerla', () => {
   const t = avisoCoberturaFallida({ ...base, desactivada: true });
-  assert.match(t, /«Bono 10 clases» se ha creado/);
+  assert.match(t, /«Pack 10 clases» se ha creado/);
   assert.match(t, /sin poner a la venta/);
   assert.match(t, /volvé a ponerla a la venta/);
 });
@@ -34,7 +34,7 @@ test('creada como borrador: no habla de retirarla', () => {
 
 test('editando: los cambios sí, la cobertura no, y nunca promete «las de antes» (podían ser todas)', () => {
   const t = avisoCoberturaFallida({ ...base, editando: true });
-  assert.match(t, /Los cambios de «Bono 10 clases» se han guardado, pero no a qué clases da acceso\. Abrila con el lápiz y revisalas\./);
+  assert.match(t, /Los cambios de «Pack 10 clases» se han guardado, pero no a qué clases da acceso\. Abrila con el lápiz y revisalas\./);
   assert.doesNotMatch(t, /las de antes/);
 });
 

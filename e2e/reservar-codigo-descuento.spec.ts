@@ -68,14 +68,14 @@ async function abrirPlanes(page: Page) {
   const fixture = fixtureClaseConPlanPuntual();
   fixture.planesTarifa = [
     ...fixture.planesTarifa,
-    { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 10 clases', tipo: 'BONO', precio: 150, sesiones: 10, activo: true },
+    { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 10 clases', tipo: 'BONO', precio: 150, sesiones: 10, activo: true },
   ];
   await page.route('**/rest/v1/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ id: STUDIO_ID }) }));
   await page.route('**/api/theme**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ primary: '#2C352C', secondary: '#6B7A64', logoUrl: null, radius: 12 }) }));
   await page.route('**/api/public/studio-data', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
   await page.route('**/api/public/session', (r) => r.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: 'sin sesión' }) }));
   await page.goto(`/reservar/${SLUG}?tab=planes&embed=1`);
-  await expect(page.getByText('Bono 10 clases')).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText('Pack 10 clases')).toBeVisible({ timeout: 60_000 });
 }
 
 test('planes: un código caducado se dice ANTES de ir a Stripe, y no se sale a pagar', async ({ page }) => {
@@ -164,7 +164,7 @@ test('con matrícula, el «Total a pagar» de tus datos la suma, y un código v�
   await expect(page.getByTestId('linea-matricula')).toContainText('Matrícula de alta');
   await expect(page.getByTestId('linea-matricula')).toContainText('+20 €');
   await expect(page.getByTestId('total-a-pagar')).toHaveText('38 €');
-  await expect(page.getByText('Se cobra si aún no tuviste un bono o una cuota en este estudio')).toBeVisible();
+  await expect(page.getByText('Se cobra si aún no tuviste un pack o una cuota en este estudio')).toBeVisible();
 
   let validaciones = 0;
   await page.route('**/api/public/validar-codigo-descuento', (r) => {
@@ -184,7 +184,7 @@ test('sin matrícula, el paso de datos se queda como estaba', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Tus datos' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('total-a-pagar')).toHaveText('18 €');
   await expect(page.getByTestId('linea-matricula')).toHaveCount(0);
-  await expect(page.getByText('Se cobra si aún no tuviste un bono o una cuota')).toHaveCount(0);
+  await expect(page.getByText('Se cobra si aún no tuviste un pack o una cuota')).toHaveCount(0);
 });
 
 // ── El botón de pago, con matrícula: dice lo que cobra el PaymentIntent (condición del fundador) ──
@@ -196,7 +196,7 @@ test('con matrícula: el botón de pago es el cargo, al céntimo, toque o no toq
   await expect(page.getByRole('button', { name: 'Pagar 35 € y reservar' })).toBeVisible({ timeout: 15_000 });
 });
 
-test('con matrícula que al final no toca (ya tuvo un bono): el botón dice lo que se cobra, no la estimación', async ({ page }) => {
+test('con matrícula que al final no toca (ya tuvo un pack): el botón dice lo que se cobra, no la estimación', async ({ page }) => {
   await hastaElPago(page, { importe: 15, descuento: 3, codigoAplicado: true, matricula: 0, total: 15 }, conMatricula(20));
   await expect(page.getByRole('button', { name: 'Pagar 15 € y reservar' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('button', { name: /Pagar 35/ })).toHaveCount(0);

@@ -23,7 +23,7 @@ const PRODUCTOS = [
 ];
 
 const PLAN = {
-  id: 'plan-1', studioId: STUDIO_ID, nombre: 'Bono 10 clases', tipo: 'BONO',
+  id: 'plan-1', studioId: STUDIO_ID, nombre: 'Pack 10 clases', tipo: 'BONO',
   precio: 100, sesiones: 10, activo: true, validezDias: 60,
 };
 
@@ -55,9 +55,9 @@ test.describe('Productos físicos en «Comprar»', () => {
     // constantes del DOM: `Node` no existe en el contexto de Node.js donde
     // corre el test, solo dentro de `evaluate`.
     const texto = await page.locator('body').innerText();
-    expect(texto.indexOf('Bono 10 clases')).toBeGreaterThan(-1);
+    expect(texto.indexOf('Pack 10 clases')).toBeGreaterThan(-1);
     expect(texto.indexOf('Calcetines antideslizantes'))
-      .toBeGreaterThan(texto.indexOf('Bono 10 clases'));
+      .toBeGreaterThan(texto.indexOf('Pack 10 clases'));
   });
 
   test('NO hay botón de comprar en un producto físico', async ({ page }) => {
@@ -69,7 +69,7 @@ test.describe('Productos físicos en «Comprar»', () => {
     // sería mentira —no hay fulfilment detrás— y uno que no hiciera nada, peor.
     const tarjeta = page.locator('article').filter({ hasText: 'Calcetines antideslizantes' });
     await expect(tarjeta.getByRole('button', { name: /comprar|contratar/i })).toHaveCount(0);
-    const tarjetaBono = page.locator('article').filter({ hasText: 'Bono 10 clases' });
+    const tarjetaBono = page.locator('article').filter({ hasText: 'Pack 10 clases' });
     await expect(tarjetaBono.getByRole('button', { name: /comprar/i })).toBeVisible();
   });
 
@@ -86,7 +86,7 @@ test.describe('Productos físicos en «Comprar»', () => {
     // Un estudio que no vende nada físico no debe ver un título vacío.
     await montar(page, (f) => { f.productosFisicos = []; });
     await page.goto(`${base}/comprar`);
-    await expect(page.getByText('Bono 10 clases')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Pack 10 clases')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('heading', { name: 'En el estudio' })).toHaveCount(0);
     await expect(page.getByTestId('aviso-productos')).toHaveCount(0);
   });

@@ -53,7 +53,7 @@ test('una devolución dice por qué solo cuando se sabe', () => {
 });
 
 test('compra, renovación, ajuste y apertura', () => {
-  assert.deepEqual(textoMovimiento(ser(fila({ tipo: 'COMPRA', delta: 8 })), ANTES), { cifra: '+8', titulo: 'Bono activado', detalle: '5 oct' });
+  assert.deepEqual(textoMovimiento(ser(fila({ tipo: 'COMPRA', delta: 8 })), ANTES), { cifra: '+8', titulo: 'Pack activado', detalle: '5 oct' });
   assert.equal(textoMovimiento(ser(fila({ tipo: 'RENOVACION', delta: 8 })), ANTES).titulo, 'Renovación');
   assert.deepEqual(textoMovimiento(ser(fila({ tipo: 'AJUSTE_SIN_CONTEXTO', delta: -2 })), ANTES), { cifra: '−2', titulo: 'Ajuste del saldo', detalle: '5 oct' });
   assert.equal(textoMovimiento(ser(fila({ tipo: 'REVERSION_VENTA', delta: -8 })), ANTES).titulo, 'Ajuste del saldo');

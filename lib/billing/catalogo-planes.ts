@@ -108,7 +108,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
       { nombre: 'Widget de reservas en tu web', detalle: 'Se incrusta en tu página actual; no hace falta cambiarla.', valor: TODOS },
       { nombre: 'Lista de espera automática', detalle: 'Cuando alguien cancela, el lugar se ofrece solo a la siguiente.', valor: TODOS },
       { nombre: 'Reglas de reserva por tipo de clase', detalle: 'Antelación, plan obligatorio, aprobación manual y mínimo de asistentes.', valor: TODOS },
-      { nombre: 'Políticas de cancelación y no-show', detalle: 'Ventana de cancelación, devolución de bono y penalización opcional.', valor: TODOS },
+      { nombre: 'Políticas de cancelación y no-show', detalle: 'Ventana de cancelación, devolución de pack y penalización opcional.', valor: TODOS },
       { nombre: 'Lugares fijos y recuperaciones', detalle: 'Su hueco de cada semana, reservado solo. Se pausa por vacaciones sin perder el sitio, y vos decidís qué pasa con sus clases si se queda sin cuota.', valor: TODOS },
     ],
   },
@@ -118,7 +118,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
     filas: [
       { nombre: 'Calendario por semana, día y sala', valor: TODOS },
       { nombre: 'Series recurrentes y duplicado de clases', detalle: 'Tu horario de siempre, creado de una vez. Te avisa antes de que una serie se acabe, y puede renovarse sola.', valor: TODOS },
-      { nombre: 'Cierres por vacaciones, puentes u obras', detalle: 'Cerrás unos días: se cancelan sus clases, se avisa a quien tenía reserva y los bonos de todas duran esos días más.', valor: TODOS },
+      { nombre: 'Cierres por vacaciones, puentes u obras', detalle: 'Cerrás unos días: se cancelan sus clases, se avisa a quien tenía reserva y los packs de todas duran esos días más.', valor: TODOS },
       { nombre: 'Salas con aforo propio', detalle: 'El aforo de la clase lo hereda de la sala.', valor: TODOS },
       { nombre: 'Turnos individuales', detalle: 'Valoraciones y sesiones uno a uno, con su propio cobro.', valor: TODOS },
       { nombre: 'Control de asistencia y check-in', valor: TODOS },
@@ -186,12 +186,12 @@ export const CATEGORIAS: CategoriaPlan[] = [
   },
   {
     id: 'bonos',
-    titulo: 'Bonos y cuotas',
+    titulo: 'Packs y cuotas',
     filas: [
-      { nombre: 'Bonos de sesiones con caducidad', valor: TODOS },
+      { nombre: 'Packs de sesiones con caducidad', valor: TODOS },
       { nombre: 'Cuotas mensuales y renovación automática', valor: TODOS },
-      { nombre: 'Planes por tipo de clase', detalle: 'Un bono que solo sirve para Reformer, por ejemplo.', valor: TODOS },
-      { nombre: 'Varios bonos activos a la vez', valor: TODOS },
+      { nombre: 'Planes por tipo de clase', detalle: 'Un pack que solo sirve para Reformer, por ejemplo.', valor: TODOS },
+      { nombre: 'Varios packs activos a la vez', valor: TODOS },
     ],
   },
   {
@@ -232,7 +232,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
     titulo: 'Automatizaciones y avisos',
     filas: [
       { nombre: 'Recordatorios de clase', detalle: 'De serie: aviso al celular y por email, o por WhatsApp si lo tenés conectado.', valor: TODOS },
-      { nombre: 'Avisos de bono a punto de acabarse', valor: TODOS },
+      { nombre: 'Avisos de pack a punto de acabarse', valor: TODOS },
       { nombre: 'Aviso de alumna que lleva tiempo sin venir', valor: TODOS },
       { nombre: 'Automatizaciones con tus reglas', detalle: 'Ausencias, pagos pendientes, altas nuevas…: vos ponés los umbrales y el mensaje.', valor: TODOS },
     ],
@@ -261,7 +261,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
     id: 'app',
     titulo: 'App de tus alumnas',
     filas: [
-      { nombre: 'Portal de la alumna', detalle: 'Reserva, bonos, facturas y pase de acceso, desde el celular.', valor: TODOS },
+      { nombre: 'Portal de la alumna', detalle: 'Reserva, packs, facturas y pase de acceso, desde el celular.', valor: TODOS },
       { nombre: 'Se instala en la pantalla de inicio', valor: TODOS },
       { nombre: 'Ocultar tu página mientras la preparás', detalle: 'Enseña un aviso en vez de tus clases, y con una clave dejás entrar solo a quien vos quieras.', valor: TODOS },
       { nombre: 'Tu dirección propia', detalle: `${DOMINIO_VISIBLE}/portal/tu-estudio`, valor: TODOS },
@@ -345,7 +345,7 @@ export function resumenCorto(plan: Plan, anterior: Plan | null): string[] {
   const max = PLAN_ENTITLEMENTS[plan].maxSocios;
   const tope = max === Infinity ? 'Alumnas ilimitadas' : `Hasta ${max} alumnas activas`;
   if (!anterior) {
-    return [tope, 'Reservas, agenda y salas', 'Cobros, bonos y facturación', 'App para tus alumnas'];
+    return [tope, 'Reservas, agenda y salas', 'Cobros, packs y facturación', 'App para tus alumnas'];
   }
   // Se omite el tope: ya es el primer punto. Sin esto, el plan Estudio decía
   // «Alumnas ilimitadas» y justo debajo «Alumnas activas: sin límite» — la

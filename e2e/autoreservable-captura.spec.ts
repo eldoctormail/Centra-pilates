@@ -32,7 +32,7 @@ async function montar(page: Page, plan: 'cuota' | 'bono', opciones: { laTiene?: 
       { id: 'sus-c', socioId: SOCIO_ID, planId: 'plan-cuota', estado: 'ACTIVA', sesionesRestantes: null, fechaInicio: '2026-08-01', fechaFin: null },
     ];
   } else {
-    f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
+    f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
     socia.suscripciones = [
       { id: 'sus-b', socioId: SOCIO_ID, planId: 'plan-bono', estado: 'ACTIVA', sesionesRestantes: 5, fechaInicio: '2026-08-01', fechaFin: '2026-12-31' },
     ];
@@ -57,7 +57,7 @@ async function montar(page: Page, plan: 'cuota' | 'bono', opciones: { laTiene?: 
     status: 200, contentType: 'application/json',
     body: JSON.stringify({
       ok: true, accion: 'previsualizar', n: 4, ocurrencias: OCURRENCIAS,
-      bono: { suscripcionId: 'sus-b', plan: 'Bono 8 sesiones', saldoAntes: 5, saldoDespues: 1, fechaFin: '2026-12-31' },
+      bono: { suscripcionId: 'sus-b', plan: 'Pack 8 sesiones', saldoAntes: 5, saldoDespues: 1, fechaFin: '2026-12-31' },
       resumen: { reservadas: 4, descontadas: 4, pedidas: 4, paro: null },
     }),
   }));
@@ -116,7 +116,7 @@ test.describe('captura: Clase fija', () => {
     await page.screenshot({ path: `${OUT}/05-auto-apagar-confirmacion.png` });
   });
 
-  test('solo con bono: las próximas clases', async ({ page }) => {
+  test('solo con pack: las próximas clases', async ({ page }) => {
     await montar(page, 'bono');
     await page.goto(`${base}/reservar/ses-10`, { waitUntil: 'domcontentloaded' });
     await page.getByTestId('reservar-proximas').waitFor({ timeout: 60_000 });
@@ -131,7 +131,7 @@ test.describe('captura: Clase fija en un celular pequeño', () => {
   test.describe.configure({ timeout: 180_000 });
   test.use({ viewport: { width: 375, height: 667 }, deviceScaleFactor: 2 });
 
-  test('la tarjeta, la hoja y el bono caben y se pueden recorrer', async ({ page }) => {
+  test('la tarjeta, la hoja y el pack caben y se pueden recorrer', async ({ page }) => {
     await montar(page, 'cuota');
     await abrirFicha(page);
     await page.screenshot({ path: `${OUT}/11-pequeno-apagado.png` });
@@ -141,7 +141,7 @@ test.describe('captura: Clase fija en un celular pequeño', () => {
     await page.screenshot({ path: `${OUT}/12-pequeno-hoja.png` });
   });
 
-  test('el bono en pequeño: el bloque se recorre hasta el botón', async ({ page }) => {
+  test('el pack en pequeño: el bloque se recorre hasta el botón', async ({ page }) => {
     await montar(page, 'bono');
     await page.goto(`${base}/reservar/ses-10`, { waitUntil: 'domcontentloaded' });
     await page.getByTestId('proximas-resumen').waitFor({ timeout: 60_000 });

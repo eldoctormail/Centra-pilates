@@ -37,7 +37,7 @@ test.describe('Student PWA · ficha de una clase', () => {
   test.describe.configure({ timeout: 120_000 });
   test.use({ viewport: MOVIL });
 
-  test('con bono: la foto sola arriba, el título debajo, «Cómo venís» con su saldo y las cinco filas', async ({ page }) => {
+  test('con pack: la foto sola arriba, el título debajo, «Cómo venís» con su saldo y las cinco filas', async ({ page }) => {
     const a = await abrir(page, { reglasCreditos: [{ trigger: 'ASISTENCIA_CLASE', creditos: 10 }] });
     const heroe = await page.getByTestId('ficha-heroe').boundingBox();
     const titulo = await page.getByRole('heading', { level: 1 }).boundingBox();
@@ -45,7 +45,7 @@ test.describe('Student PWA · ficha de una clase', () => {
     expect(heroe!.y + heroe!.height - 24, 'el título tiene que ir DEBAJO de la foto').toBeLessThanOrEqual(titulo!.y + 1);
 
     const cv = page.getByTestId('como-vienes');
-    await expect(cv).toContainText('Bono 8 sesiones');
+    await expect(cv).toContainText('Pack 8 sesiones');
     await expect(cv).toContainText('Te quedan 5');
     // En la primera pantalla, sin hacer scroll.
     const caja = await cv.boundingBox();
@@ -104,7 +104,7 @@ test.describe('Student PWA · ficha de una clase', () => {
     await expect(cv).not.toContainText(/Te quedan|sesi/);
   });
 
-  test('cuota + bono acotado a Reformer: la tarjeta y la hoja dicen CUOTA (la mensual gana), y una sola vez', async ({ page }) => {
+  test('cuota + pack acotado a Reformer: la tarjeta y la hoja dicen CUOTA (la mensual gana), y una sola vez', async ({ page }) => {
     await abrir(page, { bono: null, cuotaYBonoAcotado: true });
     await expect(page.getByTestId('como-vienes')).toContainText('Incluida en tu cuota');
     await expect(page.getByTestId('pago-corto')).toHaveCount(0);
@@ -139,11 +139,11 @@ test.describe('Student PWA · ficha de una clase', () => {
     await expect(page.getByTestId('como-vienes')).toHaveCount(0);
   });
 
-  test('bono que no cubre: la tarjeta lo dice con sus palabras, y la frase de la hoja sale UNA vez', async ({ page }) => {
+  test('pack que no cubre: la tarjeta lo dice con sus palabras, y la frase de la hoja sale UNA vez', async ({ page }) => {
     await abrir(page, { bonoQueNoCubre: true });
-    await expect(page.getByTestId('como-vienes')).toContainText('Tu Bono Mat no sirve para Reformer');
+    await expect(page.getByTestId('como-vienes')).toContainText('Tu Pack Mat no sirve para Reformer');
     await page.getByRole('button', { name: /^Reservar clase$/ }).click();
-    await expect(page.getByText(/tu bono no incluye este tipo de clase/i)).toHaveCount(1);
+    await expect(page.getByText(/tu pack no incluye este tipo de clase/i)).toHaveCount(1);
   });
 
   test('«Cómo llegar» abre Mapas con la dirección y la ciudad del estudio', async ({ page }) => {

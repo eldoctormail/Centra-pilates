@@ -4,7 +4,7 @@ import { bonoParaClase, cubreTipo, esCuota, tieneBonoQueNoCubre, type BonoMin } 
 
 const bono = (o: Partial<BonoMin> = {}): BonoMin => ({ estado: 'activo', creditosUsados: 0, creditosTotales: 10, ...o });
 
-test('sin tipos declarados, el bono vale para cualquier clase', () => {
+test('sin tipos declarados, el pack vale para cualquier clase', () => {
   assert.equal(cubreTipo(bono(), 'tc-reformer'), true);
   assert.equal(cubreTipo(bono({ tiposClaseIds: [] }), 'tc-reformer'), true);
 });
@@ -14,7 +14,7 @@ test('acotado a Mat NO cubre un Reformer', () => {
   assert.equal(cubreTipo(bono({ tiposClaseIds: ['tc-mat'] }), 'tc-mat'), true);
 });
 
-test('elige el bono que cubre, no el primero con saldo', () => {
+test('elige el pack que cubre, no el primero con saldo', () => {
   const soloMat = bono({ tiposClaseIds: ['tc-mat'] });
   const general = bono({ creditosUsados: 2 });
   // El de Mat va primero en la lista, pero la clase es Reformer.
@@ -29,7 +29,7 @@ test('elige el bono que cubre, no el primero con saldo', () => {
 // 2) El 2-oct-2026 producto decidió que de verdad hay que «gastar antes el acotado» (el comodín
 //    se guarda para lo que el acotado no cubre). Se llevó a `elegirBono` y a
 //    `elegir_bono_consumible` (SQL, migr 20261002134242) y la app lo hereda: hay UNA regla.
-test('con dos bonos que sirven, manda el ACOTADO aunque el general caduque antes', () => {
+test('con dos packs que sirven, manda el ACOTADO aunque el general caduque antes', () => {
   const soloMat = bono({ id: 'b-mat', tiposClaseIds: ['tc-mat'], expiraEn: '2026-12-31' });
   const general = bono({ id: 'b-gen', expiraEn: '2026-09-08' });
   assert.equal(bonoParaClase([general, soloMat], 'tc-mat'), soloMat);
@@ -37,7 +37,7 @@ test('con dos bonos que sirven, manda el ACOTADO aunque el general caduque antes
   assert.equal(bonoParaClase([general, soloMat], 'tc-reformer'), general);
 });
 
-test('entre bonos igual de específicos manda la caducidad, y después el id', () => {
+test('entre packs igual de específicos manda la caducidad, y después el id', () => {
   const a = bono({ id: 'b-a', tiposClaseIds: ['tc-mat'], expiraEn: '2026-12-31' });
   const b = bono({ id: 'b-b', tiposClaseIds: ['tc-mat', 'tc-reformer'], expiraEn: '2026-09-08' });
   assert.equal(bonoParaClase([a, b], 'tc-mat'), b);
@@ -46,20 +46,20 @@ test('entre bonos igual de específicos manda la caducidad, y después el id', (
   assert.equal(bonoParaClase([d, c], 'tc-mat'), c);
 });
 
-test('sin bono que cubra, null — aunque tenga otros bonos', () => {
+test('sin pack que cubra, null — aunque tenga otros packs', () => {
   assert.equal(bonoParaClase([bono({ tiposClaseIds: ['tc-mat'] })], 'tc-reformer'), null);
 });
 
-test('un bono agotado o caducado no cuenta; el ilimitado (totales 0) sí', () => {
+test('un pack agotado o caducado no cuenta; el ilimitado (totales 0) sí', () => {
   assert.equal(bonoParaClase([bono({ creditosUsados: 10, creditosTotales: 10 })], 'tc-x'), null);
   assert.equal(bonoParaClase([bono({ estado: 'caducado' })], 'tc-x'), null);
   assert.ok(bonoParaClase([bono({ creditosTotales: 0, creditosUsados: 99 })], 'tc-x'));
 });
 
-test('«tenés bono pero no vale acá» se distingue de «no tenés bono»', () => {
+test('«tenés pack pero no vale acá» se distingue de «no tenés pack»', () => {
   assert.equal(tieneBonoQueNoCubre([bono({ tiposClaseIds: ['tc-mat'] })], 'tc-reformer'), true);
-  assert.equal(tieneBonoQueNoCubre([], 'tc-reformer'), false, 'sin bonos no es «no cubre»');
-  assert.equal(tieneBonoQueNoCubre([bono()], 'tc-reformer'), false, 'con bono general sí cubre');
+  assert.equal(tieneBonoQueNoCubre([], 'tc-reformer'), false, 'sin packs no es «no cubre»');
+  assert.equal(tieneBonoQueNoCubre([bono()], 'tc-reformer'), false, 'con pack general sí cubre');
 });
 
 // ── Paridad con el servidor ───────────────────────────────────────────────────
@@ -69,7 +69,7 @@ test('«tenés bono pero no vale acá» se distingue de «no tenés bono»', () 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-test('la app elige el mismo bono que el servidor: el acotado primero; entre iguales, el que caduca antes', () => {
+test('la app elige el mismo pack que el servidor: el acotado primero; entre iguales, el que caduca antes', () => {
   const bonos = [
     { id: 'b-acotado', estado: 'activo', creditosUsados: 0, creditosTotales: 10,
       tiposClaseIds: ['tc-1'], expiraEn: '2026-12-31' },
@@ -116,7 +116,7 @@ test('el comparador es copia del que usa el servidor, en TypeScript y en SQL', (
   const sql = readFileSync(join(raiz, 'supabase/migrations/20261002134242_reglas_derechos_noshow_y_especificidad.sql'), 'utf8');
   const orden = sql.slice(sql.indexOf('order by case when exists ('));
   assert.ok(orden.indexOf('plan_tipos_clase') < orden.indexOf("coalesce(s.fecha_fin, '9999-12-31'::date)"),
-    'En SQL el bono acotado tiene que ir ANTES que la caducidad, como en TypeScript.');
+    'En SQL el pack acotado tiene que ir ANTES que la caducidad, como en TypeScript.');
   assert.ok(orden.indexOf("coalesce(s.fecha_fin, '9999-12-31'::date)") < orden.indexOf('s.id collate "C"'));
 });
 
@@ -129,24 +129,24 @@ const cuota = (o: Partial<BonoMin> = {}): BonoMin => bono({ id: 'c-mes', tipoPla
 test('esCuota: manda el tipo del plan; sin tipo, el contador', () => {
   assert.equal(esCuota(cuota()), true);
   assert.equal(esCuota(bono({ tipoPlan: 'MENSUAL', creditosTotales: 10 })), true, 'una mensual con contador sigue siendo cuota');
-  assert.equal(esCuota(bono({ tipoPlan: 'BONO', creditosTotales: Infinity })), false, 'un bono sin límite NO es una cuota');
+  assert.equal(esCuota(bono({ tipoPlan: 'BONO', creditosTotales: Infinity })), false, 'un pack sin límite NO es una cuota');
   assert.equal(esCuota(bono({ creditosTotales: Infinity })), true, 'sin tipo, el ilimitado se lee como cuota (lo de antes)');
   assert.equal(esCuota(bono()), false);
   assert.equal(esCuota(null), false);
 });
 
-test('cuota general + bono acotado a Reformer: en un Reformer paga la CUOTA', () => {
+test('cuota general + pack acotado a Reformer: en un Reformer paga la CUOTA', () => {
   const reformer = bono({ id: 'b-ref', tipoPlan: 'BONO', tiposClaseIds: ['tc-reformer'] });
   assert.equal(bonoParaClase([reformer, cuota()], 'tc-reformer')?.id, 'c-mes');
 });
 
-test('cuota acotada a Mat + bono general: en un Reformer paga el BONO', () => {
+test('cuota acotada a Mat + pack general: en un Reformer paga el BONO', () => {
   const general = bono({ id: 'b-gen', tipoPlan: 'BONO' });
   assert.equal(bonoParaClase([cuota({ tiposClaseIds: ['tc-mat'] }), general], 'tc-reformer')?.id, 'b-gen');
   assert.equal(bonoParaClase([cuota({ tiposClaseIds: ['tc-mat'] }), general], 'tc-mat')?.id, 'c-mes');
 });
 
-test('una cuota caducada, en pausa o cancelada no gana: paga el bono', () => {
+test('una cuota caducada, en pausa o cancelada no gana: paga el pack', () => {
   const general = bono({ id: 'b-gen', tipoPlan: 'BONO' });
   for (const estado of ['expirado', 'pausado', 'cancelado']) {
     assert.equal(bonoParaClase([cuota({ estado }), general], 'tc-reformer')?.id, 'b-gen', estado);
@@ -158,7 +158,7 @@ test('el contador de una cuota no cuenta: una mensual a 0 sigue cubriendo (el mo
   assert.equal(bonoParaClase([mensualA0], 'tc-reformer')?.id, 'c-mes');
 });
 
-test('sin tipo de clase, la cuota no se da por buena antes que el bono (igual que el servidor)', () => {
+test('sin tipo de clase, la cuota no se da por buena antes que el pack (igual que el servidor)', () => {
   const general = bono({ id: 'b-gen', tipoPlan: 'BONO', expiraEn: '2026-10-01' });
   // Sin saber de qué clase hablamos, el servidor no afirma que la cuota la cubra (`tipoClaseId == null` → no).
   assert.equal(bonoParaClase([general, cuota({ expiraEn: '2026-12-31' })], null)?.id, 'b-gen');
@@ -177,20 +177,20 @@ test('paridad ejecutada: la app anuncia lo mismo que descontaría el servidor', 
   const planes: (PlanMin & { studioId: string; tipo: string; sesiones: number | null })[] = [
     { id: 'p-mes', studioId: 'st', nombre: 'Mensual', tipo: 'MENSUAL', sesiones: null, precio: 69 },
     { id: 'p-mes-mat', studioId: 'st', nombre: 'Mensual Mat', tipo: 'MENSUAL', sesiones: null, precio: 49, tiposClaseIds: ['tc-mat'] },
-    { id: 'p-bono', studioId: 'st', nombre: 'Bono 8', tipo: 'BONO', sesiones: 8, precio: 96 },
-    { id: 'p-bono-ref', studioId: 'st', nombre: 'Bono Reformer', tipo: 'BONO', sesiones: 10, precio: 120, tiposClaseIds: ['tc-reformer'] },
+    { id: 'p-bono', studioId: 'st', nombre: 'Pack 8', tipo: 'BONO', sesiones: 8, precio: 96 },
+    { id: 'p-bono-ref', studioId: 'st', nombre: 'Pack Reformer', tipo: 'BONO', sesiones: 10, precio: 120, tiposClaseIds: ['tc-reformer'] },
     { id: 'p-suelta', studioId: 'st', nombre: 'Clase suelta', tipo: 'PUNTUAL', sesiones: 1, precio: 20 },
   ];
   const sus = (id: string, planId: string, o: Partial<SuscripcionMin> = {}) =>
     ({ id, socioId: 'so-1', studioId: 'st', planId, estado: 'ACTIVA', fechaInicio: '2026-09-01', fechaFin: '2026-12-31', sesionesRestantes: 5, ...o });
   const escenarios: { nombre: string; subs: ReturnType<typeof sus>[] }[] = [
-    { nombre: 'solo bono', subs: [sus('s-bono', 'p-bono')] },
-    { nombre: 'cuota + bono acotado', subs: [sus('s-mes', 'p-mes', { sesionesRestantes: null }), sus('s-ref', 'p-bono-ref')] },
-    { nombre: 'cuota de Mat + bono general', subs: [sus('s-mes-mat', 'p-mes-mat', { sesionesRestantes: null }), sus('s-bono', 'p-bono')] },
-    { nombre: 'cuota caducada + bono', subs: [sus('s-mes', 'p-mes', { sesionesRestantes: null, fechaFin: '2026-10-01' }), sus('s-bono', 'p-bono')] },
-    { nombre: 'cuota en pausa + bono', subs: [sus('s-mes', 'p-mes', { sesionesRestantes: null, estado: 'PAUSADA' }), sus('s-bono', 'p-bono')] },
-    { nombre: 'bono agotado + suelta', subs: [sus('s-bono', 'p-bono', { sesionesRestantes: 0 }), sus('s-suelta', 'p-suelta', { sesionesRestantes: 1 })] },
-    { nombre: 'bono acotado + general', subs: [sus('s-bono', 'p-bono', { fechaFin: '2026-10-20' }), sus('s-ref', 'p-bono-ref', { fechaFin: '2027-01-31' })] },
+    { nombre: 'solo pack', subs: [sus('s-bono', 'p-bono')] },
+    { nombre: 'cuota + pack acotado', subs: [sus('s-mes', 'p-mes', { sesionesRestantes: null }), sus('s-ref', 'p-bono-ref')] },
+    { nombre: 'cuota de Mat + pack general', subs: [sus('s-mes-mat', 'p-mes-mat', { sesionesRestantes: null }), sus('s-bono', 'p-bono')] },
+    { nombre: 'cuota caducada + pack', subs: [sus('s-mes', 'p-mes', { sesionesRestantes: null, fechaFin: '2026-10-01' }), sus('s-bono', 'p-bono')] },
+    { nombre: 'cuota en pausa + pack', subs: [sus('s-mes', 'p-mes', { sesionesRestantes: null, estado: 'PAUSADA' }), sus('s-bono', 'p-bono')] },
+    { nombre: 'pack agotado + suelta', subs: [sus('s-bono', 'p-bono', { sesionesRestantes: 0 }), sus('s-suelta', 'p-suelta', { sesionesRestantes: 1 })] },
+    { nombre: 'pack acotado + general', subs: [sus('s-bono', 'p-bono', { fechaFin: '2026-10-20' }), sus('s-ref', 'p-bono-ref', { fechaFin: '2027-01-31' })] },
     { nombre: 'renovado con saldo acumulado', subs: [sus('s-bono', 'p-bono', { sesionesRestantes: 11 })] },
     { nombre: 'sin nada', subs: [] },
   ];

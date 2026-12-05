@@ -93,9 +93,9 @@ export function comoVienes({ clase, bonos, disp, reservas, yaNoSeReserva, planes
   // 15 €» mentirían, el servidor la reserva sin cobrar (6-oct-2026). Otra frase que la de la hoja («Reservas sin pagar
   // nada ahora», `notaSinBono`): las dos en la misma pantalla romperían a getByText (ver la guardia del test).
   const precio = sinBono?.caso === 'RESERVA_SIN_PAGAR' && (clase.sinPrecioSuelto || clase.precioSuelto !== 0)
-    ? { texto: 'Esta clase no necesita bono', tono: 'ok' as const }
+    ? { texto: 'Esta clase no necesita pack', tono: 'ok' as const }
     : clase.sinPrecioSuelto
-    ? { texto: 'Esta clase solo se reserva con bono o cuota', tono: 'bloqueo' as const }
+    ? { texto: 'Esta clase solo se reserva con pack o cuota', tono: 'bloqueo' as const }
     : clase.precioSuelto === 0
       ? { texto: 'Esta clase es gratis', tono: 'ok' as const }
       : { texto: `Clase suelta · ${euros(clase.precioSuelto)}`, tono: 'coste' as const };
@@ -109,15 +109,15 @@ export function comoVienes({ clase, bonos, disp, reservas, yaNoSeReserva, planes
     const conCredito = conSaldo.filter((b) => !Number.isFinite(b.creditosTotales) || b.creditosUsados < b.creditosTotales);
     return conCredito.length === 1
       ? `Tu ${conCredito[0].nombre} no sirve para ${clase.tipo}`
-      : `Ninguno de tus bonos sirve para ${clase.tipo}`;
+      : `Ninguno de tus packs sirve para ${clase.tipo}`;
   };
 
   if (sinBono && sinBono.caso !== 'RESERVA_SIN_PAGAR') {
     if (sinBono.caso === 'PAGA_AQUI') {
       return {
         caso: tieneBonoQueNoCubre(bonos, clase.tipoClaseId) ? 'bono-no-cubre' : 'sin-nada',
-        titulo: 'Sin bono para esta clase',
-        detalle: `Clase suelta o bono, desde ${euros(sinBono.desde)}`,
+        titulo: 'Sin pack para esta clase',
+        detalle: `Clase suelta o pack, desde ${euros(sinBono.desde)}`,
         enlace: { texto: 'Ver opciones', destino: 'tienda' },
         tono: 'coste',
       };
@@ -131,7 +131,7 @@ export function comoVienes({ clase, bonos, disp, reservas, yaNoSeReserva, planes
     if (sinBono.motivo === 'precio-especial') {
       return { caso: noCubre ? 'bono-no-cubre' : 'sin-nada', titulo: noCubre ? tituloNoCubre() : 'Esta clase se reserva en el estudio', detalle: noCubre ? 'Tiene precio especial: se reserva en el estudio' : 'Tiene precio especial', tono: 'bloqueo' };
     }
-    return { caso: noCubre ? 'bono-no-cubre' : 'sin-nada', titulo: noCubre ? tituloNoCubre() : 'Esta clase necesita bono', detalle: 'Se consigue en recepción', tono: 'bloqueo' };
+    return { caso: noCubre ? 'bono-no-cubre' : 'sin-nada', titulo: noCubre ? tituloNoCubre() : 'Esta clase necesita pack', detalle: 'Se consigue en recepción', tono: 'bloqueo' };
   }
 
   if (tieneBonoQueNoCubre(bonos, clase.tipoClaseId)) {

@@ -196,7 +196,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuántos reformers necesito para abrir?',
-      a: 'Depende del local y de cuántas alumnas querés por clase: cada reformer es una plaza. Hacé la cuenta al revés, desde las plazas que necesitás llenar para cubrir los gastos del mes, con la calculadora de este artículo.',
+      a: 'Depende del local y de cuántas alumnas querés por clase: cada reformer es un lugar. Hacé la cuenta al revés, desde los lugares que necesitás llenar para cubrir los gastos del mes, con la calculadora de este artículo.',
     },
     {
       q: '¿Cuánto cuesta alquilar un local para un estudio en Buenos Aires?',

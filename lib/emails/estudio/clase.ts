@@ -130,7 +130,7 @@ export function correoCancelacionClase(p: PropsClase & { bonoDevuelto?: boolean 
     titular: 'Tu clase se ha cancelado',
     parrafos: [
       p.intro?.trim() || `Hola ${p.socioNombre}, lamentamos avisarte de que esta clase se ha cancelado. No hace falta que te presentes.`,
-      p.bonoDevuelto ? 'Te hemos devuelto la sesión a tu bono: podés reservar otra clase cuando quieras.' : null,
+      p.bonoDevuelto ? 'Te hemos devuelto la sesión a tu pack: podés reservar otra clase cuando quieras.' : null,
     ],
     // Fecha y hora tachadas: es lo que de un vistazo dice «esto ya no existe».
     detalle: { titulo: p.claseNombre, filas: filas(p).map(f => (f.label === 'Fecha' || f.label === 'Hora' ? { ...f, tachado: true } : f)) },
@@ -151,7 +151,7 @@ export function correoPlazaLiberada(p: PropsClase & { bonoConsumido?: boolean })
     parrafos: [
       p.intro?.trim() || `Hola ${p.socioNombre}, estabas en lista de espera y ha quedado un sitio libre. Tu reserva ya está confirmada.`,
       // Nunca se le descuenta una sesión sin decírselo.
-      p.bonoConsumido ? 'Se ha descontado una sesión de tu bono para confirmar este lugar.' : null,
+      p.bonoConsumido ? 'Se ha descontado una sesión de tu pack para confirmar este lugar.' : null,
     ],
     nota: 'Si ya no podés asistir, cancela tu lugar cuanto antes para dejárselo a otra persona.',
   });

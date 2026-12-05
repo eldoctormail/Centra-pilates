@@ -21,8 +21,8 @@ const FAQ = [
   {
     q: '¿Cómo pagan mis alumnas al reservar?',
     a: ES
-      ? 'Con tarjeta a través de tu cuenta de Stripe. Si a una alumna le falta bono, lo compra en la propia página y reserva sin salir; Bizum también vale para bonos y pagos sueltos. Las cuotas mensuales se cobran con la tarjeta guardada o por domiciliación, con la remesa SEPA que presentás en tu banco, y el efectivo se registra como cobro de mostrador.'
-      : 'Online, a través de tu cuenta de Mercado Pago. Si a una alumna le falta bono, lo compra en la propia página y reserva sin salir. Las cuotas mensuales se renuevan desde la app de la alumna, y el efectivo, el posnet o la transferencia se registran como cobro de mostrador.',
+      ? 'Con tarjeta a través de tu cuenta de Stripe. Si a una alumna le falta pack, lo compra en la propia página y reserva sin salir; Bizum también vale para packs y pagos sueltos. Las cuotas mensuales se cobran con la tarjeta guardada o por domiciliación, con la remesa SEPA que presentás en tu banco, y el efectivo se registra como cobro de mostrador.'
+      : 'Online, a través de tu cuenta de Mercado Pago. Si a una alumna le falta pack, lo compra en la propia página y reserva sin salir. Las cuotas mensuales se renuevan desde la app de la alumna, y el efectivo, el posnet o la transferencia se registran como cobro de mostrador.',
   },
   {
     q: '¿Cuánto cuesta un software de reservas y pagos para un estudio de Pilates?',
@@ -36,19 +36,19 @@ const FAQ = [
   },
   {
     q: '¿Puedo poner reglas distintas para el reformer y para el mat?',
-    a: 'Sí, esa es exactamente la idea. Cada tipo de clase puede sobrescribir las reglas del estudio: antelación, cancelación, si exige bono, si admite lista de espera, si necesita aprobación. Lo que no sobrescribes, lo hereda.',
+    a: 'Sí, esa es exactamente la idea. Cada tipo de clase puede sobrescribir las reglas del estudio: antelación, cancelación, si exige pack, si admite lista de espera, si necesita aprobación. Lo que no sobrescribes, lo hereda.',
   },
   {
-    q: '¿Se puede reservar sin bono?',
-    a: 'Depende de cómo lo configures. Podés exigir bono o plan activo en general y dejar una excepción para la clase de prueba, o al revés. La regla se aplica al reservar, no al llegar a la sala.',
+    q: '¿Se puede reservar sin pack?',
+    a: 'Depende de cómo lo configures. Podés exigir pack o plan activo en general y dejar una excepción para la clase de prueba, o al revés. La regla se aplica al reservar, no al llegar a la sala.',
   },
   {
-    q: '¿Qué pasa si dos alumnas reservan la última plaza a la vez?',
-    a: 'Entrá una sola. La comprobación de aforo y la ocupación de la plaza se hacen en la misma operación en base de datos, con bloqueo, así que no hay ventana entre comprobar y reservar. La segunda ve que ya no hay hueco.',
+    q: '¿Qué pasa si dos alumnas reservan el último lugar a la vez?',
+    a: 'Entrá una sola. La comprobación de aforo y la ocupación del lugar se hacen en la misma operación en base de datos, con bloqueo, así que no hay ventana entre comprobar y reservar. La segunda ve que ya no hay hueco.',
   },
   {
     q: '¿Puedo revisar las reservas antes de aceptarlas?',
-    a: 'Sí, activando la aprobación manual. La reserva entra pendiente y no ocupa plaza ni consume bono hasta que la aprobás; al aprobarla se vuelve a comprobar el aforo en ese momento, porque puede haber cambiado.',
+    a: 'Sí, activando la aprobación manual. La reserva entra pendiente y no ocupa lugar ni consume pack hasta que la aprobás; al aprobarla se vuelve a comprobar el aforo en ese momento, porque puede haber cambiado.',
   },
 ];
 
@@ -60,7 +60,7 @@ export default function ReservasPage() {
       h1={<>Reservan solas, a las siete de la mañana.</>}
       intro={<>Tus alumnas reservan y cancelan desde el celular sin escribirte. Y las reglas de tu estudio —qué se puede reservar, cuándo y con qué— se aplican solas, clase por clase.</>}
       chips={['Sin instalar nada', 'Reglas por tipo de clase', 'Aforo a prueba de carreras']}
-      pieza={{ descripcion: 'Reservar en la app de una alumna, en un iPhone: las clases de mañana con su hora, su sala, su instructora y las plazas que quedan.', contenido: <AppAlumna captura="reservar" />, movil: true }}
+      pieza={{ descripcion: 'Reservar en la app de una alumna, en un iPhone: las clases de mañana con su hora, su sala, su instructora y los lugares que quedan.', contenido: <AppAlumna captura="reservar" />, movil: true }}
     >
       <Seccion id="problema" titulo="El coste real de reservar por WhatsApp">
         <Entradilla>
@@ -68,9 +68,9 @@ export default function ReservasPage() {
           difícil. Todos interrumpen.
         </Entradilla>
         <p>
-          Y lo caro no son los mensajes: es que la información vive en una conversación. Nadie sabe cuántas plazas quedan sin
-          contar cabezas hacia atrás, dos personas pueden quedarse con la misma plaza, y si una alumna cancela a las once de
-          la noche esa plaza no se recupera hasta que alguien lo lee por la mañana.
+          Y lo caro no son los mensajes: es que la información vive en una conversación. Nadie sabe cuántos lugares quedan sin
+          contar cabezas hacia atrás, dos personas pueden quedarse con el mismo lugar, y si una alumna cancela a las once de
+          la noche ese lugar no se recupera hasta que alguien lo lee por la mañana.
         </p>
         <p>
           Una página de reservas propia resuelve las tres cosas de golpe, pero solo si sabe aplicar <em>tus</em> reglas. Un
@@ -99,12 +99,12 @@ export default function ReservasPage() {
             { titulo: 'Lista, semana o día', body: 'Tres vistas de la misma agenda. En el celular casi todo el mundo usa la de semana.' },
             { titulo: 'Filtros que se usan', body: 'Por tipo de clase e instructora.' },
             { titulo: 'Tu marca, no la nuestra', body: 'Colores, tipografía, logo y hasta el icono del navegador son de tu estudio.' },
-            { titulo: 'Compra si le falta bono', body: 'Si no tiene sesiones, puede comprar ahí mismo y reservar sin salir.' },
+            { titulo: 'Compra si le falta pack', body: 'Si no tiene sesiones, puede comprar ahí mismo y reservar sin salir.' },
           ]}
         />
         <p>
           Esa página es la cara pública de tu estudio y forma parte de la{' '}
-          <Link href="/funcionalidades/app-para-alumnas">app de marca</Link>: sus reservas, sus bonos y su progreso viven
+          <Link href="/funcionalidades/app-para-alumnas">app de marca</Link>: sus reservas, sus packs y su progreso viven
           en el mismo sitio, con tus colores y tu logo.
         </p>
         <Limite titulo="Esa página no sustituye a tu ficha de Google">
@@ -116,8 +116,8 @@ export default function ReservasPage() {
 
       <Seccion id="pagos" titulo="Reservar y pagar en el mismo paso">
         <Entradilla>
-          Un software de reservas y pagos deja que la alumna vea el horario, reserve plaza y pague —con bono, clase suelta
-          o cuota— sin pasar por WhatsApp, y que vos veas quién ha reservado, cuántas plazas quedan y qué se ha cobrado.
+          Un software de reservas y pagos deja que la alumna vea el horario, reserve lugar y pague —con pack, clase suelta
+          o cuota— sin pasar por WhatsApp, y que vos veas quién ha reservado, cuántos lugares quedan y qué se ha cobrado.
         </Entradilla>
         <p>
           En Centra la reserva comprueba el aforo y las reglas de la clase en la misma operación.{' '}
@@ -132,19 +132,19 @@ export default function ReservasPage() {
             ? 'El detalle de cómo se cobra una cuota, qué pasa cuando una tarjeta falla y cómo se devuelve un pago está en'
             : 'El detalle de cómo se cobra una cuota y cómo se devuelve un pago está en'}{' '}
           <Link href="/funcionalidades/cobros-recurrentes">{ES ? 'cobros automáticos y SEPA' : 'cobros'}</Link>; cómo se venden y caducan los
-          bonos, en <Link href="/funcionalidades/bonos-y-membresias">bonos y membresías</Link>.
+          packs, en <Link href="/funcionalidades/bonos-y-membresias">packs y membresías</Link>.
         </p>
       </Seccion>
 
       <Seccion id="llenas" titulo="Cuando la clase está llena — y cuando se vacía">
         <CicloDeReserva />
         <p>
-          Una clase completa no es el final del camino: es donde se decide si esa plaza se recupera cuando alguien cancela.
+          Una clase completa no es el final del camino: es donde se decide si ese lugar se recupera cuando alguien cancela.
           Eso lo lleva la <Link href="/funcionalidades/lista-de-espera">lista de espera</Link>, que puede promocionar al
           instante o dar un plazo para aceptar.
         </p>
         <p>
-          Y al otro lado está qué pasa cuando alguien se cae: si recupera su sesión, si la plaza se libera igualmente y si
+          Y al otro lado está qué pasa cuando alguien se cae: si recupera su sesión, si el lugar se libera igualmente y si
           querés cobrar por una cancelación a última hora. Eso tiene su propia página en{' '}
           <Link href="/funcionalidades/cancelaciones-y-politicas">cancelaciones y no-shows</Link>.
         </p>

@@ -95,7 +95,7 @@ test.describe('«Poné en marcha tu estudio» del alta nueva', () => {
   });
 
   test('con clase que un cliente nuevo no puede reservar, dice qué falta en vez de «crea tu primera clase»', async ({ page }) => {
-    await montar(page, { estado: { ...RECIEN, avisoClase: { texto: 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Stripe, no puede comprarlo online.', href: '/configuracion?tab=conexiones#integracion-stripe' } } });
+    await montar(page, { estado: { ...RECIEN, avisoClase: { texto: 'Un cliente nuevo todavía no puede reservar desde tu app: pedís pack para reservar y, sin Stripe, no puede comprarlo online.', href: '/configuracion?tab=conexiones#integracion-stripe' } } });
     const clase = tarea(page, 'primera-clase');
     await expect(clase).toContainText('sin Stripe, no puede comprarlo online', { timeout: 60_000 });
     await expect(clase.getByRole('link', { name: 'Ver qué falta' })).toHaveAttribute('href', '/configuracion?tab=conexiones#integracion-stripe');

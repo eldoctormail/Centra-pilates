@@ -61,7 +61,7 @@ export function BloqueClientas({ clientas, nuevas, nuevasAntes, comparacion, sin
             <p className="text-[24px] font-semibold text-muted-foreground">—</p>
           )}
           <p className="text-[12px] text-muted-foreground text-pretty">
-            Hoy, no en el periodo: pueden reservar (cuota vigente o bono con sesiones) o han venido en los últimos {DIAS_VINO_HACE_POCO} días.
+            Hoy, no en el periodo: pueden reservar (cuota vigente o pack con sesiones) o han venido en los últimos {DIAS_VINO_HACE_POCO} días.
             Es el mismo número que en Resumen.
             {conteos && (conteos.PAUSADA > 0 || conteos.SIN_RENOVAR > 0) && (
               <>
@@ -115,7 +115,7 @@ export function BloqueClientas({ clientas, nuevas, nuevasAntes, comparacion, sin
         <div>
           <h3 className="text-[13.5px] font-semibold text-foreground">Cuántas siguen viniendo, por mes en que empezaron</h3>
           <p className="text-[12.5px] text-muted-foreground text-pretty">
-            No depende del periodo de arriba: siempre los seis últimos meses. De los clientes que compraron su primer plan o bono
+            No depende del periodo de arriba: siempre los seis últimos meses. De los clientes que compraron su primer plan o pack
             cada mes, cuántas vinieron a alguna clase en su segundo mes y en su tercero. No cuentan las importadas ni las que ya
             venían de antes. «—»: ese mes aún no ha pasado entero para todas.
           </p>

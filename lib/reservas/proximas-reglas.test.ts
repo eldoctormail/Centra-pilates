@@ -83,7 +83,7 @@ test('el intento: la clave es el INTENTO, y el id de reserva nunca es de lugar f
   }
 });
 
-test('resumirLote: cuántas quedan reservadas y cuántas descuentan una sesión del bono', () => {
+test('resumirLote: cuántas quedan reservadas y cuántas descuentan una sesión del pack', () => {
   assert.deepEqual(resumirLote([
     { resultado: 'SE_RESERVARA', pagador: 'bono' }, { resultado: 'RESERVADA', pagador: 'bono' }, { resultado: 'RESERVADA', pagador: 'cuota' },
     { resultado: 'COMPLETA' }, { resultado: 'SIN_DERECHO' }, { resultado: 'NO_INTENTADA' },

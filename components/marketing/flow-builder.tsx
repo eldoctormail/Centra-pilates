@@ -26,7 +26,7 @@ const TRIGGERS: { value: TriggerAutomatizacion; label: string; desc: string }[] 
   { value: 'SUSCRIPCION_EXPIRA_7D', label: 'Suscripción expira en 7 días', desc: 'Aviso de renovación' },
   { value: 'SUSCRIPCION_CANCELADA', label: 'Suscripción cancelada', desc: 'Cuando se cancela una suscripción' },
   { value: 'INACTIVIDAD_30D', label: 'Sin actividad 30 días', desc: 'Reactivación de clientes inactivos' },
-  { value: 'BONO_AGOTADO', label: 'Bono agotado', desc: 'Cuando se agota el bono' },
+  { value: 'BONO_AGOTADO', label: 'Pack agotado', desc: 'Cuando se agota el pack' },
 ]
 
 interface CampoDef { key: string; label: string; textarea?: boolean; placeholder?: string }

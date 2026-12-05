@@ -22,7 +22,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Cancelación tardía</h2>
       <p>
         Cada tipo de clase tiene su propia ventana de cancelación: cancelar dentro de ese margen antes del inicio se
-        cuenta como tardía, igual que un no-show, a efectos de si el bono se devuelve o no.
+        cuenta como tardía, igual que un no-show, a efectos de si el pack se devuelve o no.
       </p>
 
       {/* Con Mercado Pago (Argentina) no hay penalización: va a la tarjeta guardada en Stripe. */}

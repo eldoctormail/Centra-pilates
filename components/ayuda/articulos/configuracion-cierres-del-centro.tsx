@@ -17,8 +17,8 @@ export default function Contenido() {
     <>
       <AyudaAntesDeEmpezar>
         Cerrás en agosto, cae un puente o tenés la sala en obras. En vez de ir clase por clase cancelando y luego
-        acordarte de compensar los bonos, marcas las fechas una vez y Centra hace las tres cosas: cancela, avisa y
-        alarga los bonos.
+        acordarte de compensar los packs, marcas las fechas una vez y Centra hace las tres cosas: cancela, avisa y
+        alarga los packs.
       </AyudaAntesDeEmpezar>
 
       <h2 style={{ ...h2, marginTop: 4 }}>Dónde se pone</h2>
@@ -41,22 +41,22 @@ export default function Contenido() {
         </li>
         <li>
           <strong>Se cancelan las clases</strong> de esas fechas y <strong>se avisa a quien tenía reserva</strong>. Si
-          le devuelve o no la sesión del bono lo decide tu ajuste de siempre para una clase cancelada entera, y el
+          le devuelve o no la sesión del pack lo decide tu ajuste de siempre para una clase cancelada entera, y el
           resumen previo te dice cuál de las dos cosas va a pasar.
         </li>
         <li>
-          <strong>Los bonos y las recuperaciones duran esos días más</strong>. Y no solo los de quien tenía clase
-          reservada: los de <strong>todas</strong> tus clientes. Si cerrás siete días, cualquier bono pierde siete
+          <strong>Los packs y las recuperaciones duran esos días más</strong>. Y no solo los de quien tenía clase
+          reservada: los de <strong>todas</strong> tus clientes. Si cerrás siete días, cualquier pack pierde siete
           días de vigencia, hubiera reservado o no.
         </li>
       </ul>
       <p>
         Los días se suman <strong>una sola vez</strong>. Si volvés a cerrar unas fechas que ya habías cerrado —o
-        amplías un cierre existente—, a los bonos no se les regala dos veces: Centra lleva la cuenta de qué días ya
+        amplías un cierre existente—, a los packs no se les regala dos veces: Centra lleva la cuenta de qué días ya
         se prorrogaron y te lo dice en el resultado.
       </p>
       <p>
-        Al terminar te dice cuántos días cerraste, cuántas clases se han cancelado y cuántos bonos se han
+        Al terminar te dice cuántos días cerraste, cuántas clases se han cancelado y cuántos packs se han
         prorrogado.
       </p>
 
@@ -79,8 +79,8 @@ export default function Contenido() {
       </p>
       <ul style={lista}>
         <li><strong>Las clases canceladas no vuelven, ni sus reservas.</strong> Si las querés, se crean otra vez.</li>
-        <li><strong>Los bonos se quedan con sus días de más</strong>, y no se avisa a nadie de que el cierre se ha quitado.</li>
-        <li>Si volvés a cerrar esas mismas fechas, a los bonos <strong>no</strong> se les suman otra vez.</li>
+        <li><strong>Los packs se quedan con sus días de más</strong>, y no se avisa a nadie de que el cierre se ha quitado.</li>
+        <li>Si volvés a cerrar esas mismas fechas, a los packs <strong>no</strong> se les suman otra vez.</li>
       </ul>
 
       <h2 style={h2}>Cierres y clases que se repiten</h2>
@@ -112,7 +112,7 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Si solo querés regalar días de bono sin cerrar —una compensación, un detalle con un grupo—, eso es otra
+        Si solo querés regalar días de pack sin cerrar —una compensación, un detalle con un grupo—, eso es otra
         cosa: se hace desde{' '}
         <Link href="/ayuda/bonos/ampliar-caducidades-en-lote" style={enlace}>Clientes, ampliando la caducidad</Link>{' '}
         a quien vos elijas. El cierre es para cuando de verdad no hay clases.

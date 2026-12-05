@@ -28,7 +28,7 @@ async function montar(page: Page, o: OpcionesSocia, responder: (cuerpo: Record<s
   return { a, cuerpos };
 }
 
-test('el bono enseña sus movimientos, con por qué entró o salió cada sesión', async ({ page }) => {
+test('el pack enseña sus movimientos, con por qué entró o salió cada sesión', async ({ page }) => {
   const { a, cuerpos } = await montar(page, { bono: 5 }, (_c, r) => r.fulfill(json({
     movimientos: { movimientos: MOVIMIENTOS, hayMas: false, cuadra: true, historialCompleto: true, desde: '2026-08-01T09:00:00Z' }, semanas: [],
   })));
@@ -41,7 +41,7 @@ test('el bono enseña sus movimientos, con por qué entró o salió cada sesión
   await expect(lista).toContainText('Reformer · mar 11 ago');
   await expect(lista).toContainText('Fuiste');
   await expect(lista).toContainText('Devuelta: reserva cancelada a tiempo');
-  await expect(lista).toContainText('Bono activado');
+  await expect(lista).toContainText('Pack activado');
   await expect(lista).not.toContainText(/Compraste/);
   expect(cuerpos.length).toBeGreaterThan(0);
   expect(cuerpos[0]).toMatchObject({ slug: SLUG, bono: 'sus-1' });

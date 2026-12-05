@@ -92,7 +92,7 @@ function fx(slug: string, conSocia: boolean) {
     spots: [],
     planesTarifa: [
       { id: 'plan-suelto', studioId: S, nombre: 'Clase suelta', tipo: 'PUNTUAL', precio: 18, sesiones: 1, activo: true },
-      { id: 'plan-bono', studioId: S, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
+      { id: 'plan-bono', studioId: S, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
     ],
     sesiones,
     videosOnDemand: [], rewardRules: [], rewardCatalog: [], levelDefinitions: [], achievementDefinitions: [],
@@ -304,7 +304,7 @@ test('móvil: cancelar pide confirmación en línea, y «No, mantener» la cierr
   // Dentro de la misma tarjeta, no en un modal aparte. La clase es a las 10:00
   // y son las 08:00: dentro de las 12 h, así que avisa de que la sesión del
   // bono no vuelve (el texto de siempre, sin tocar).
-  await expect(primera.getByText(/¿Querés cancelar esta reserva\? Con menos de 12h de antelación no se te devolverá la sesión del bono\./)).toBeVisible();
+  await expect(primera.getByText(/¿Querés cancelar esta reserva\? Con menos de 12h de antelación no se te devolverá la sesión del pack\./)).toBeVisible();
   await expect(primera.getByRole('button', { name: 'Sí, cancelar' })).toBeVisible();
   // Mientras se decide, la acción de la tarjeta se retira: no hay dos «cancelar».
   await expect(primera.getByRole('button', { name: 'Cancelar reserva' })).toHaveCount(0);
@@ -373,7 +373,7 @@ test('sin haber entrado, «Mis reservas» invita a acceder', async ({ page }) =>
 // ── «Mi cuenta» ─────────────────────────────────────────────────────────────
 
 for (const slug of ['tentare', 'tentare-carbon']) {
-  test(`${slug}, móvil (390×844): «Mi cuenta → Bonos» dice «Te quedan 5 de 8 sesiones», y pasa AA`, async ({ page }) => {
+  test(`${slug}, móvil (390×844): «Mi cuenta → Packs» dice «Te quedan 5 de 8 sesiones», y pasa AA`, async ({ page }) => {
     await montar(page, slug, MOVIL);
     await abrirCuenta(page, `/reservar/${slug}?tab=cuenta`);
 
@@ -384,7 +384,7 @@ for (const slug of ['tentare', 'tentare-carbon']) {
 
     const bono = page.getByRole('article').filter({ hasText: 'Te quedan' });
     await expect(bono).toHaveCount(1);
-    await expect(bono.getByRole('heading', { name: 'Bono 8 sesiones' })).toBeVisible();
+    await expect(bono.getByRole('heading', { name: 'Pack 8 sesiones' })).toBeVisible();
     await expect(bono).toContainText('Te quedan 5 de 8 sesiones');
     await expect(bono.getByText('caduca jue 31 dic', { exact: true })).toBeVisible();
     await expect(bono.getByText('Activo', { exact: true })).toBeVisible();
@@ -440,7 +440,7 @@ test('incrustada (embed=1&tab=misreservas): sigue saliendo, sin la píldora que 
   await expect(page.getByRole('button', { name: 'Agregar al calendario' })).toBeVisible();
 });
 
-test('incrustada (embed=1&tab=cuenta): sigue saliendo con los bonos, y sin «Reservar una clase»', async ({ page }) => {
+test('incrustada (embed=1&tab=cuenta): sigue saliendo con los packs, y sin «Reservar una clase»', async ({ page }) => {
   await montar(page, 'tentare', MOVIL);
   await page.goto('/reservar/tentare?embed=1&tab=cuenta');
   await expect(page.getByRole('heading', { level: 2, name: 'Mi cuenta' })).toBeVisible({ timeout: 150_000 });

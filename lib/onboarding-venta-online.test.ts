@@ -16,7 +16,7 @@ const BASE: DatosOnboarding = {
   reservaExigirPlan: true, numPlanesActivos: 1, numPlanesBorrador: 1,
 };
 
-test('avisa justo en el caso que bloquea: exige bono + tarifa activa + sin Stripe', () => {
+test('avisa justo en el caso que bloquea: exige pack + tarifa activa + sin Stripe', () => {
   assert.match(avisoVentaOnline(BASE) ?? '', /no puede comprarlo online/);
 });
 
@@ -55,5 +55,5 @@ test('con tarifas en borrador no dice que no existen: dice qué falta para vende
 
 test('sin ninguna tarifa, el aviso de siempre', () => {
   const r = calcularOnboarding({ ...BASE, numPlanesTarifa: 0, numPlanesActivos: 0, numPlanesBorrador: 0 });
-  assert.equal(r.recomendaciones.find(x => x.id === 'bonos')?.texto, 'Todavía no creaste ningún bono ni membresía.');
+  assert.equal(r.recomendaciones.find(x => x.id === 'bonos')?.texto, 'Todavía no creaste ningún pack ni membresía.');
 });

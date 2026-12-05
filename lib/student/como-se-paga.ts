@@ -58,12 +58,12 @@ export function comoSePaga(
   }
   if (bonoNoCubre) {
     return clase.sinPrecioSuelto
-      ? { texto: 'Tu bono no incluye este tipo de clase, y esta solo se reserva con bono.', tono: 'bloqueo' }
-      : { texto: `Tu bono no incluye este tipo de clase: se cobra como suelta, ${euros(clase.precioSuelto)}.`, tono: 'coste' };
+      ? { texto: 'Tu pack no incluye este tipo de clase, y esta solo se reserva con pack.', tono: 'bloqueo' }
+      : { texto: `Tu pack no incluye este tipo de clase: se cobra como suelta, ${euros(clase.precioSuelto)}.`, tono: 'coste' };
   }
   return clase.sinPrecioSuelto
-    ? { texto: 'Esta clase solo se reserva con bono o cuota.', tono: 'bloqueo' }
-    : { texto: `Sin bono activo: clase suelta ${euros(clase.precioSuelto)}.`, tono: 'coste' };
+    ? { texto: 'Esta clase solo se reserva con pack o cuota.', tono: 'bloqueo' }
+    : { texto: `Sin pack activo: clase suelta ${euros(clase.precioSuelto)}.`, tono: 'coste' };
 }
 
 /**
@@ -73,9 +73,9 @@ export function comoSePaga(
  */
 export function textoPagoCorto(clase: ClaseMin, bono: BonoMin | null): string {
   if (esCuota(bono)) return 'Incluida en tu cuota';
-  if (ilimitadoNoCuota(bono)) return 'Incluida en tu bono';
-  if (bono) return 'Con tu bono · 1 sesión';
-  return clase.sinPrecioSuelto ? 'Solo con bono' : `${euros(clase.precioSuelto)} clase suelta`;
+  if (ilimitadoNoCuota(bono)) return 'Incluida en tu pack';
+  if (bono) return 'Con tu pack · 1 sesión';
+  return clase.sinPrecioSuelto ? 'Solo con pack' : `${euros(clase.precioSuelto)} clase suelta`;
 }
 
 /**
@@ -147,7 +147,7 @@ const TEXTO_RESERVA_SIN_PAGAR = 'Reservas sin pagar nada ahora';
 
 /** La nota de la hoja para cada caso (el tono es el de `CARA`). */
 export function notaSinBono(c: ComoVieneSinBono, bonoNoCubre: boolean): { texto: string; tono: TonoPago } {
-  const necesita = bonoNoCubre ? 'Tu bono no incluye este tipo de clase.' : 'Para esta clase necesitás un bono.';
+  const necesita = bonoNoCubre ? 'Tu pack no incluye este tipo de clase.' : 'Para esta clase necesitás un pack.';
   switch (c.caso) {
     case 'PIDE_BONO_EN_ESTUDIO':
       if (c.motivo === 'precio-especial') return { texto: 'Esta clase tiene un precio especial: reservala en el estudio.', tono: 'bloqueo' };
@@ -155,7 +155,7 @@ export function notaSinBono(c: ComoVieneSinBono, bonoNoCubre: boolean): { texto:
         ? { texto: `${necesita} Este estudio no vende online: pedilo en recepción.`, tono: 'bloqueo' }
         : { texto: `${necesita} Desde la app no se vende ninguno que sirva para esta clase: pedilo en recepción.`, tono: 'bloqueo' };
     case 'PAGA_AQUI':
-      return { texto: `${necesita} Podés pagarla acá: clase suelta o bono, desde ${euros(c.desde)}.`, tono: 'coste' };
+      return { texto: `${necesita} Podés pagarla acá: clase suelta o pack, desde ${euros(c.desde)}.`, tono: 'coste' };
     case 'PAGA_EN_ESTUDIO':
       return { texto: `Pagás ${euros(c.importe)} en el estudio, el día de la clase.`, tono: 'coste' };
     case 'RESERVA_SIN_PAGAR':

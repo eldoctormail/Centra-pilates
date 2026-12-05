@@ -35,7 +35,7 @@ const SOCIOS = [
 ].map(s => ({ ...s, studio_id: STUDIO_ID, email: `${s.id}@example.com`, telefono: null, activo: true, fecha_alta: '2026-01-01T09:00:00+00:00', lead_stage: 'ACTIVA', campos_extra: {}, tags: [] }));
 const PLANES = [
   { id: 'pl-mensual', studio_id: STUDIO_ID, nombre: 'Mensual', precio: 60, tipo: 'MENSUAL', sesiones: null, validez_dias: null, activo: true },
-  { id: 'pl-bono', studio_id: STUDIO_ID, nombre: 'Bono 4', precio: 80, tipo: 'BONO', sesiones: 4, validez_dias: 90, activo: true },
+  { id: 'pl-bono', studio_id: STUDIO_ID, nombre: 'Pack 4', precio: 80, tipo: 'BONO', sesiones: 4, validez_dias: 90, activo: true },
   { id: 'pl-suelta', studio_id: STUDIO_ID, nombre: 'Clase suelta', precio: 10, tipo: 'PUNTUAL', sesiones: 1, validez_dias: 30, activo: true },
 ];
 const sus = (id: string, socio: string, plan: string) => ({ id, studio_id: STUDIO_ID, socio_id: socio, plan_id: plan, estado: 'EXPIRADA', fecha_inicio: cobroEn, fecha_fin: cobroEn, sesiones_restantes: 0, stripe_subscription_id: null });

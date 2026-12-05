@@ -33,10 +33,10 @@ export const SEGMENTOS_AUDIENCIA: {
   // enseña Clientas): «activas» son sus «Activa», no «las que no están de baja».
   { id: 'ACTIVAS', etiqueta: 'Solo socias activas', descripcion: 'Las que pueden reservar con su plan o han venido en el último mes' },
   { id: 'INACTIVAS', etiqueta: 'Las que se enfriaron', descripcion: 'Sin renovar, inactivas o dadas de baja' },
-  { id: 'SIN_PLAN', etiqueta: 'Sin plan ni bono', descripcion: 'No tienen ningún plan ni bono con el que reservar ahora mismo' },
-  { id: 'BONO', etiqueta: 'Con plan o bono', descripcion: 'Pueden reservar ahora mismo con un plan o bono' },
+  { id: 'SIN_PLAN', etiqueta: 'Sin plan ni pack', descripcion: 'No tienen ningún plan ni pack con el que reservar ahora mismo' },
+  { id: 'BONO', etiqueta: 'Con plan o pack', descripcion: 'Pueden reservar ahora mismo con un plan o pack' },
   { id: 'VIP', etiqueta: 'VIP', descripcion: 'Las que marcaste con la etiqueta VIP' },
-  { id: 'BONO_CADUCA_PRONTO', etiqueta: 'Se les caduca el bono', descripcion: 'Les quedan sesiones y menos de 14 días' },
+  { id: 'BONO_CADUCA_PRONTO', etiqueta: 'Se les caduca el pack', descripcion: 'Les quedan sesiones y menos de 14 días' },
   { id: 'PAGO_FALLIDO', etiqueta: 'Con un pago fallido', descripcion: 'Tienen algún recibo sin cobrar' },
   { id: 'CUMPLE_ESTE_MES', etiqueta: 'Cumpleañeras del mes', descripcion: 'Cumplen años este mes' },
 ];

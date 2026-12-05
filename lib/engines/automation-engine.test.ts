@@ -322,10 +322,10 @@ test('CLASE_MANANA: socia sin teléfono → ENVIAR_EMAIL', () => {
 });
 
 // ── BONO_SESIONES_BAJAS: cross-sell ────────────────────────────────────────────
-test('BONO_SESIONES_BAJAS: 3 bonos seguidos + sin sesiones + hay plan mensual → PROPONER_PLAN', () => {
+test('BONO_SESIONES_BAJAS: 3 packs seguidos + sin sesiones + hay plan mensual → PROPONER_PLAN', () => {
   const r = rule({ trigger: 'BONO_SESIONES_BAJAS', condicion: { comprasSeguidas: 3 } });
   const s = socio({ id: 'a' });
-  const bono = planTarifa({ id: 'plan-bono', tipo: 'BONO', nombre: 'Bono 10' });
+  const bono = planTarifa({ id: 'plan-bono', tipo: 'BONO', nombre: 'Pack 10' });
   const mensual = planTarifa({ id: 'plan-mensual', tipo: 'MENSUAL', nombre: 'Ilimitado', precio: 79 });
   const subs = [
     suscripcion({ socioId: 'a', planId: 'plan-bono', estado: 'ACTIVA', sesionesRestantes: 0, fechaInicio: diasAntes(1) }),
@@ -347,7 +347,7 @@ test('BONO_SESIONES_BAJAS: 3 bonos seguidos + sin sesiones + hay plan mensual �
 test('BONO_SESIONES_BAJAS: ya propuesto hace tiempo (fuera de la ventana de automationLogs) → no se repite (AU-3)', () => {
   const r = rule({ trigger: 'BONO_SESIONES_BAJAS', condicion: { comprasSeguidas: 3 } });
   const s = socio({ id: 'a' });
-  const bono = planTarifa({ id: 'plan-bono', tipo: 'BONO', nombre: 'Bono 10' });
+  const bono = planTarifa({ id: 'plan-bono', tipo: 'BONO', nombre: 'Pack 10' });
   const mensual = planTarifa({ id: 'plan-mensual', tipo: 'MENSUAL', nombre: 'Ilimitado', precio: 79 });
   const subs = [
     suscripcion({ socioId: 'a', planId: 'plan-bono', estado: 'ACTIVA', sesionesRestantes: 0, fechaInicio: diasAntes(1) }),
@@ -366,7 +366,7 @@ test('BONO_SESIONES_BAJAS: ya propuesto hace tiempo (fuera de la ventana de auto
 test('BONO_SESIONES_BAJAS: sin plan mensual en la casa → sin candidato (nada que proponer)', () => {
   const r = rule({ trigger: 'BONO_SESIONES_BAJAS', condicion: { comprasSeguidas: 3 } });
   const s = socio({ id: 'a' });
-  const bono = planTarifa({ id: 'plan-bono', tipo: 'BONO', nombre: 'Bono 10' });
+  const bono = planTarifa({ id: 'plan-bono', tipo: 'BONO', nombre: 'Pack 10' });
   const subs = [
     suscripcion({ socioId: 'a', planId: 'plan-bono', estado: 'ACTIVA', sesionesRestantes: 0, fechaInicio: diasAntes(1) }),
     suscripcion({ socioId: 'a', planId: 'plan-bono', estado: 'CANCELADA', sesionesRestantes: 0, fechaInicio: diasAntes(30) }),
@@ -452,7 +452,7 @@ test('RENOVACION_COBRADA: recibo cobrado con suscripción → confirma, y no se 
   assert.equal(c2.length, 0, 'no debe repetirse para el mismo recibo ya confirmado');
 });
 
-test('RENOVACION_COBRADA: una VENTA (bono, clase suelta, plaza fija) con suscripción no es una renovación → no manda «Renovación confirmada»', () => {
+test('RENOVACION_COBRADA: una VENTA (pack, clase suelta, plaza fija) con suscripción no es una renovación → no manda «Renovación confirmada»', () => {
   // 24-nov-2026: 476 de 484 correos de este tipo en 30 días eran ventas, que ya reciben su «Pago confirmado».
   const r = rule({ trigger: 'RENOVACION_COBRADA', condicion: {} });
   const s = socio({ id: 'a' });

@@ -76,7 +76,7 @@ export default function Contenido() {
       <AyudaResultado>
         Si lo que querés es cerrar unos días concretos y no esconder el estudio entero, no es esto: son los{' '}
         <Link href="/ayuda/configuracion/cierres-del-centro" style={enlace}>cierres del centro</Link>, que además
-        cancelan las clases de esas fechas y alargan los bonos.
+        cancelan las clases de esas fechas y alargan los packs.
       </AyudaResultado>
     </>
   );

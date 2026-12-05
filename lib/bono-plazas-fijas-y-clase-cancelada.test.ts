@@ -43,7 +43,7 @@ function cuerpoDe(nombre: string): string {
   throw new Error(`no se pudo delimitar el cuerpo de ${nombre}`);
 }
 
-test('⚠️ I-1 · «Eliminar clase» no devuelve bono a los lugares fijos, ni a ciegas', () => {
+test('⚠️ I-1 · «Eliminar clase» no devuelve pack a los lugares fijos, ni a ciegas', () => {
   // Fase 2 del motor de derechos: ya no hay una selección de «confirmadas» ni un `+1` en el
   // navegador. «Eliminar» cancela las reservas y las libera POR EL SERVIDOR antes de borrar la
   // clase (el borrado se lleva las reservas por cascada), y quien decide qué se devuelve es
@@ -52,7 +52,7 @@ test('⚠️ I-1 · «Eliminar clase» no devuelve bono a los lugares fijos, ni 
   // Solo el código: los comentarios que cuentan la historia pueden nombrarla.
   const codigo = FUENTE.split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n');
   assert.ok(!/\b(devolverSesionBono|dbDevolverSesionBono)\b/.test(codigo),
-    'ha vuelto la devolución a ciegas desde el navegador: sin la reserva no sabe qué bono pagó ni si hubo pago');
+    'ha vuelto la devolución a ciegas desde el navegador: sin la reserva no sabe qué pack pagó ni si hubo pago');
   // `cuerpoDe` no sirve aquí: el tipo de retorno de deleteSesion lleva llaves antes del cuerpo.
   const ini = FUENTE.indexOf('async function deleteSesion(');
   assert.notEqual(ini, -1, 'no existe deleteSesion');

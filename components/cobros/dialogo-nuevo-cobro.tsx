@@ -174,7 +174,7 @@ function Formulario({ onCerrar, onOcupado, avisos, socioFijo }: {
         )}
       </Campo>
       <Campo texto="Concepto">
-        <input className={inputCls} placeholder="Bono 10 clases" value={concepto} onChange={e => setConcepto(e.target.value)} aria-label="Concepto" />
+        <input className={inputCls} placeholder="Pack 10 clases" value={concepto} onChange={e => setConcepto(e.target.value)} aria-label="Concepto" />
       </Campo>
       <Campo texto={factura ? 'Importe (con IVA)' : 'Importe'}>
         <div className="relative">

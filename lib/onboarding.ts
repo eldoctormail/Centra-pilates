@@ -86,8 +86,8 @@ export function avisoVentaOnline(
 
 /** El aviso de arriba, tal cual: lo repite el servidor cuando confirma el mismo caso (lib/onboarding/puede-reservar.ts). */
 export const AVISO_VENTA_SIN_STRIPE = CON_MERCADOPAGO
-  ? 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Mercado Pago, no puede comprarlo online. Conectá tu cuenta de Mercado Pago o vendéselo vos en el mostrador.'
-  : 'Un cliente nuevo todavía no puede reservar desde tu app: pedís bono para reservar y, sin Stripe, no puede comprarlo online. Conectá Stripe o vendéselo vos en el mostrador.';
+  ? 'Un cliente nuevo todavía no puede reservar desde tu app: pedís pack para reservar y, sin Mercado Pago, no puede comprarlo online. Conectá tu cuenta de Mercado Pago o vendéselo vos en el mostrador.'
+  : 'Un cliente nuevo todavía no puede reservar desde tu app: pedís pack para reservar y, sin Stripe, no puede comprarlo online. Conectá Stripe o vendéselo vos en el mostrador.';
 
 /**
  * Lo que el panel ya tiene cargado (`useStudio()`) y hace falta para el checklist.
@@ -286,7 +286,7 @@ export function calcularOnboarding(d: DatosOnboarding): {
     // crean en el calendario, con «Crear clase» → «Clase» o «Clase semanal».
     { id: 'horario', label: 'Programá tus clases', descripcion: 'Sin clases en el calendario, la app de tus clientes no tiene nada que enseñar. Crealas en el calendario con «Crear clase»: una suelta o una clase semanal.', minutos: 2, done: d.numSesiones > 0, href: '/calendario' },
     { id: 'clientes', label: 'Agregá tus primeras clientes', descripcion: 'Empezá con las que ya tenés — el resto se apuntará sola desde la app de tus clientes.', minutos: 3, done: d.numSocios > 0, href: '/clientas?nuevo=1', labelSecundario: '¿Venís de otro software? Importá tus datos', hrefSecundario: '/migracion' },
-    { id: 'bonos', label: 'Configurá tus bonos y membresías', descripcion: 'Planes de pago recurrente o por sesiones — sin esto, cada cliente paga clase a clase.', minutos: 4, done: d.numPlanesTarifa > 0, href: '/productos' },
+    { id: 'bonos', label: 'Configurá tus packs y membresías', descripcion: 'Planes de pago recurrente o por sesiones — sin esto, cada cliente paga clase a clase.', minutos: 4, done: d.numPlanesTarifa > 0, href: '/productos' },
   ];
   // ⚠️ EL CANDADO DE STRIPE ERA FALSO. Este paso exigía `stripeAccountId`, y
   // para recibir una reserva Stripe NO hace falta: se comprobó contra el camino
@@ -335,7 +335,7 @@ export function calcularOnboarding(d: DatosOnboarding): {
   const portal: PasoOnboarding[] = [
     // Solo lo que hoy sale en su app: las tarjetas de «Descubre». El mensaje destacado
     // no lo pinta ninguna pantalla (cuando lo pinte, este paso vuelve a nombrarlo).
-    { id: 'portal-contenido', label: 'Publicá una tarjeta en su app', descripcion: 'Una tarjeta con foto en «Descubrí», en el inicio de su app: un taller, un bono o tu Instagram.', minutos: 3, done: d.hayTarjetaEnLaApp, href: '/configuracion?tab=web&abrir=contenido-de-tu-app' },
+    { id: 'portal-contenido', label: 'Publicá una tarjeta en su app', descripcion: 'Una tarjeta con foto en «Descubrí», en el inicio de su app: un taller, un pack o tu Instagram.', minutos: 3, done: d.hayTarjetaEnLaApp, href: '/configuracion?tab=web&abrir=contenido-de-tu-app' },
   ];
 
   const categorias: CategoriaOnboarding[] = [
@@ -437,7 +437,7 @@ function calcularRecomendaciones(d: DatosOnboarding): RecomendacionOnboarding[] 
           id: 'bonos',
           texto: borradores > 0
             ? `Tenés ${borradores} ${borradores === 1 ? 'tarifa' : 'tarifas'} en borrador: ${borradores === 1 ? 'ponele precio y activala' : 'poneles precio y activalas'} para poder vender.`
-            : 'Todavía no creaste ningún bono ni membresía.',
+            : 'Todavía no creaste ningún pack ni membresía.',
           href: '/productos',
         }
       : null,

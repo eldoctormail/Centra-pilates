@@ -102,7 +102,7 @@ test('alta nueva: la primera clase es la RESERVABLE, nunca «tiene un tipo de cl
 });
 
 test('alta nueva: con clase que aún no se puede reservar, se dice qué falta y se lleva a arreglarlo', () => {
-  const aviso = { texto: 'Un cliente nuevo todavía no puede reservar desde tu página: pedís bono…', href: '/configuracion?tab=conexiones#integracion-stripe' };
+  const aviso = { texto: 'Un cliente nuevo todavía no puede reservar desde tu página: pedís pack…', href: '/configuracion?tab=conexiones#integracion-stripe' };
   const t = primerosPasosAltaNueva({ ...RECIEN, avisoClase: aviso }).tareas[1];
   assert.equal(t.para, aviso.texto);
   assert.deepEqual(t.accion, { label: 'Ver qué falta', href: aviso.href });

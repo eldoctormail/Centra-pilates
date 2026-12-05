@@ -69,7 +69,7 @@ export default function WidgetVsIframePage() {
         toc={TOC}
       >
         <p style={{ fontSize: 19, lineHeight: 1.6, color: '#1A1A1A' }}>¿Tu botón de &quot;Reserva acá&quot; lleva a las alumnas fuera de tu web justo cuando están a punto de confirmar la clase? Es el problema más común en estudios de pilates: la alumna abandona tu página, pierde el contexto de tu marca y, en muchos casos, no vuelve. El método que elijas para integrar las reservas en la web de tu estudio de pilates determina directamente cuántas de esas alumnas potenciales llegan al final del proceso sin abandonar.</p>
-        <p>No es un detalle técnico secundario: es la diferencia entre llenar tus clases y tener plazas vacías. En este artículo encontrarás las tres opciones reales para integrar un sistema de reservas para pilates en tu web, cómo instalar cada una en las plataformas más habituales, qué configurar una vez el sistema está en marcha y qué revisar antes de publicarlo.</p>
+        <p>No es un detalle técnico secundario: es la diferencia entre llenar tus clases y tener lugares vacíos. En este artículo encontrarás las tres opciones reales para integrar un sistema de reservas para pilates en tu web, cómo instalar cada una en las plataformas más habituales, qué configurar una vez el sistema está en marcha y qué revisar antes de publicarlo.</p>
 
         <p>Si todavía no tenés claro si merece la pena integrarlo, empieza por <Link href="/recursos/reservas-en-tu-web" style={{ color: ACC, textDecoration: 'underline', textUnderlineOffset: 3 }}>por qué mandar a la alumna a otra web te cuesta reservas</Link>; esta guía es la de instalación.</p>
 
@@ -102,7 +102,7 @@ export default function WidgetVsIframePage() {
         <p>WordPress es la plataforma que más opciones ofrece para instalar un sistema de reservas para pilates. El proceso básico es siempre el mismo, aunque varía ligeramente según el maquetador que uses.</p>
         <ol style={{ paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 10, margin: '16px 0' }}>
           <li>Andá a <em>Plugins &gt; Agregar nuevo</em> en tu panel de WordPress, busca el <a href="https://www.booknetic.com/es/blog/mejores-plugins-wordpress-reservas-gimnasios-fitness" target="_blank" rel="noopener noreferrer nofollow" style={{ color: 'inherit', textDecorationColor: '#C7C7BC' }}>plugin de reservas para pilates</a> de tu proveedor e instalalo.</li>
-          <li>Configurá el plugin con tus clases, horarios, capacidad de plazas y notificaciones básicas.</li>
+          <li>Configurá el plugin con tus clases, horarios, capacidad de lugares y notificaciones básicas.</li>
           <li>Creá o editá la página donde querés mostrar el calendario de reservas online.</li>
           <li>Inserta el widget según tu maquetador: con el editor de bloques nativo podés usar el bloque específico del plugin o un bloque de shortcode; con Elementor, arrastra el widget del plugin al lienzo o usa el widget de shortcode con el código del proveedor; si el proveedor facilita un fragmento de código HTML, pegalo en un bloque de HTML personalizado.</li>
           <li>Publicá la página y hacé una reserva de prueba completa antes de comunicarlo a tus alumnas.</li>
@@ -113,13 +113,13 @@ export default function WidgetVsIframePage() {
         <p>Un punto que se pasa por alto con frecuencia: si el widget de reservas no es adaptable al celular por defecto, ajusta manualmente la altura mínima del contenedor. Muchos problemas de visualización vienen de acá, no del código en sí. Antes de dar nada por publicado, hacé la reserva completa en el celular, comprobá que no hay errores en la consola del navegador y verificá que el correo de confirmación llega correctamente.</p>
 
         <h2 id="s3">Qué configurar una vez el widget de reservas ya está en tu web</h2>
-        <p>Instalar el widget es solo el primer paso. Si lo publicás sin configurar pagos, bonos y recordatorios, tendrás un formulario con buen aspecto que no funciona como debería. Esto es lo que necesitás tener listo desde el primer día.</p>
+        <p>Instalar el widget es solo el primer paso. Si lo publicás sin configurar pagos, packs y recordatorios, tendrás un formulario con buen aspecto que no funciona como debería. Esto es lo que necesitás tener listo desde el primer día.</p>
 
-        <h3>Pagos y tipos de bono</h3>
-        <p>Configurá los productos de pago antes de publicar: clase suelta, bono de sesiones con fecha de caducidad y cuota mensual recurrente. En España, los métodos más habituales en este sector son tarjeta a través de Redsys para pagos online y Bizum, que gana terreno cada año; para cuotas periódicas, la domiciliación SEPA sigue siendo la opción más robusta. Comprobá que tu proveedor los soporta todos y que el cobro automático funciona antes de lanzar. La automatización real llega cuando el pago y la reserva van juntos: si permitís reservar sin pagar, perderás una parte importante del control sobre tu agenda.</p>
+        <h3>Pagos y tipos de pack</h3>
+        <p>Configurá los productos de pago antes de publicar: clase suelta, pack de sesiones con fecha de caducidad y cuota mensual recurrente. En España, los métodos más habituales en este sector son tarjeta a través de Redsys para pagos online y Bizum, que gana terreno cada año; para cuotas periódicas, la domiciliación SEPA sigue siendo la opción más robusta. Comprobá que tu proveedor los soporta todos y que el cobro automático funciona antes de lanzar. La automatización real llega cuando el pago y la reserva van juntos: si permitís reservar sin pagar, perderás una parte importante del control sobre tu agenda.</p>
 
         <h3>Políticas de cancelación y lista de espera</h3>
-        <p>Definí un plazo de cancelación gratuita, por ejemplo, hasta 12 o 24 horas antes de la clase, y decidí qué ocurre si la alumna cancela fuera de plazo: pérdida de la sesión del bono, ninguna acción o algún tipo de penalización. No hay una respuesta única; depende del modelo de cada estudio. Lo que sí es imprescindible es activar la lista de espera automática: si alguien cancela dentro del plazo, la plaza se ofrece a la siguiente alumna sin que tengas que intervenir. Centra gestiona este proceso de forma completamente automática, incluido el aviso a la alumna en lista de espera.</p>
+        <p>Definí un plazo de cancelación gratuita, por ejemplo, hasta 12 o 24 horas antes de la clase, y decidí qué ocurre si la alumna cancela fuera de plazo: pérdida de la sesión del pack, ninguna acción o algún tipo de penalización. No hay una respuesta única; depende del modelo de cada estudio. Lo que sí es imprescindible es activar la lista de espera automática: si alguien cancela dentro del plazo, el lugar se ofrece a la siguiente alumna sin que tengas que intervenir. Centra gestiona este proceso de forma completamente automática, incluido el aviso a la alumna en lista de espera.</p>
 
         <h3>Recordatorios automáticos que reducen el absentismo</h3>
         <p>Configurá avisos por correo electrónico, notificación de aplicación o WhatsApp 24 horas y 1 hora antes de la clase. Los recordatorios bien configurados son una de las acciones con mayor retorno inmediato: reducen las ausencias sin que tengas que hacer nada. Es una configuración que se completa en cinco minutos y que te ahorra llamadas y mensajes a lo largo de toda la semana.</p>
@@ -163,7 +163,7 @@ export default function WidgetVsIframePage() {
         <p>Integrar un sistema de reservas para pilates en tu web no es solo pegar el código de incrustación: los pagos, las cancelaciones, los recordatorios y el cumplimiento legal son parte del mismo proceso, no agregados opcionales. Un sistema que funciona a medias genera desconfianza en el momento más crítico.</p>
         <p>Revisá ahora con qué opción trabaja tu estudio. Si hay fricción en el proceso de reserva o el widget que tenés no refleja tu marca, es el mejor momento para cambiarlo. Centra está diseñado específicamente para estudios de pilates y ofrece este tipo de integración gratis hasta 150 reservas al mes, sin permanencia, con el widget de reservas en tu propia web y con tus colores.</p>
 
-        <CtaBlock title="El widget nativo, sin montarlo vos a mano" body="Centra gestiona pagos, bonos, cancelaciones, lista de espera y recordatorios desde el mismo widget — sin iframe y con tu marca en todo momento." />
+        <CtaBlock title="El widget nativo, sin montarlo vos a mano" body="Centra gestiona pagos, packs, cancelaciones, lista de espera y recordatorios desde el mismo widget — sin iframe y con tu marca en todo momento." />
 
         <RelatedLinks
           items={[

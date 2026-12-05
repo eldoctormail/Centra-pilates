@@ -48,7 +48,7 @@ test('eliminar una clase cancela y libera sus reservas por el servidor ANTES de 
 });
 
 test('si el servidor no puede devolver, la clase NO se borra', async ({ page }) => {
-  const { orden, cuerposDevolver } = await abrir(page, { status: 500, cuerpo: { error: 'No se ha podido devolver el bono.' } });
+  const { orden, cuerposDevolver } = await abrir(page, { status: 500, cuerpo: { error: 'No se ha podido devolver el pack.' } });
   await eliminarLaClase(page);
 
   // Se intentó devolver (contador): sin esto el test pasaría aunque nunca se hubiera llamado.

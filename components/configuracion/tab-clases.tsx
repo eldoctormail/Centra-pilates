@@ -183,7 +183,7 @@ function FilaTipoClase({
             </span>
           ) : exigePlan ? (
             <span className="inline-flex items-center gap-1 rounded bg-warning/15 px-1.5 py-0.5 text-xs font-medium text-foreground">
-              <AlertTriangle size={11} aria-hidden />Ningún plan ni bono activo la incluye
+              <AlertTriangle size={11} aria-hidden />Ningún plan ni pack activo la incluye
             </span>
           ) : null}
           {estudio && (chips.length === 0 ? (

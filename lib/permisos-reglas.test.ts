@@ -32,7 +32,7 @@ test('datos privados de la socia (NIF, dirección, nacimiento, firma, pago): sol
 // que la base de datos va a rechazar; la cerradura está en la migración 0112 y
 // las dos tienen que decir exactamente lo mismo.
 
-test('recepción SÍ mueve dinero: cobra en mostrador y vende bonos', () => {
+test('recepción SÍ mueve dinero: cobra en mostrador y vende packs', () => {
   assert.equal(puedeMoverDinero('RECEPCION'), true);
 });
 
@@ -256,7 +256,7 @@ test('recepción y propietaria sí importan: es trabajo de mostrador', () => {
   }
 });
 
-test('el manager importa clientes pero no bonos: los bonos son dinero', () => {
+test('el manager importa clientes pero no packs: los packs son dinero', () => {
   assert.equal(puedeVer('MANAGER', '/clientas/importar'), true);
   assert.equal(puedeVer('MANAGER', '/clientas/importar/plazas-fijas'), true);
   assert.equal(puedeVer('MANAGER', '/citas/importar'), true);

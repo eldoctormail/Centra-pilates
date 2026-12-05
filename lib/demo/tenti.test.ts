@@ -36,7 +36,7 @@ test('el modelo solo ve preguntar mientras quedan preguntas', () => {
 });
 
 test('una propuesta válida se convierte en demo construida por el servidor', () => {
-  const t = interpretarSalida({ name: 'proponer_demo', input: { escenario: 'caducidad_bono', parametros: { diaClase: 'miercoles', caducaDia: 'domingo' }, resumen: 'Querés ver la caducidad de un bono.' } }, ctx);
+  const t = interpretarSalida({ name: 'proponer_demo', input: { escenario: 'caducidad_bono', parametros: { diaClase: 'miercoles', caducaDia: 'domingo' }, resumen: 'Querés ver la caducidad de un pack.' } }, ctx);
   assert.equal(t?.tipo, 'demo');
   if (t?.tipo === 'demo') {
     assert.equal(t.demo.escenario, 'caducidad_bono');

@@ -49,7 +49,7 @@ export function RejillaDeSala() {
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, color: '#A9BDB0', marginBottom: 6 }}><span>Aforo de la sala</span><span style={{ color: '#fff' }}>10</span></div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, color: '#A9BDB0', marginBottom: 10 }}><span>Fuera de servicio</span><span style={{ color: '#E0785F' }}>−1</span></div>
           <div style={{ borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span style={{ fontSize: 13.5, color: '#A9BDB0' }}>Plazas reales</span>
+            <span style={{ fontSize: 13.5, color: '#A9BDB0' }}>Lugares reales</span>
             <span style={{ fontSize: 26, fontWeight: 800, color: '#fff', letterSpacing: '-.03em' }}>9</span>
           </div>
         </div>

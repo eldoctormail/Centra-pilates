@@ -30,7 +30,7 @@ async function portalDeMuestra(page: Page, { alDia = false }: { alDia?: boolean 
   socia.suscripciones = [{ ...socia.suscripciones[0], fechaInicio: dia(-32), fechaFin: dia(58), sesionesRestantes: 6 }];
   socia.recibos = [
     { ...socia.recibos[0], fechaVencimiento: dia(-34), fechaCobro: dia(-34), estado: 'COBRADO', cobro: undefined },
-    { ...socia.recibos[1], concepto: 'Bono 10', importe: 120, fechaVencimiento: dia(2), estado: 'PENDIENTE', cobro: { como: 'APP' } },
+    { ...socia.recibos[1], concepto: 'Pack 10', importe: 120, fechaVencimiento: dia(2), estado: 'PENDIENTE', cobro: { como: 'APP' } },
   ];
   // «Al día»: Mi plan sin el recibo pendiente arriba (la web lo enseña como su plan, no como una deuda).
   if (alDia) socia.recibos = [socia.recibos[0]];
@@ -234,22 +234,22 @@ test.describe('panel · resto', () => {
     test.setTimeout(240_000);
     await panelDeMuestra(page);
     await page.route('**/rest/v1/planes_tarifa**', (r) => json(r, [
-      { id: 'pt-ref', studio_id: STUDIO, nombre: 'Bono 10 Reformer', precio: 130, tipo: 'BONO', sesiones: 10, activo: true },
+      { id: 'pt-ref', studio_id: STUDIO, nombre: 'Pack 10 Reformer', precio: 130, tipo: 'BONO', sesiones: 10, activo: true },
       { id: 'pt-mes', studio_id: STUDIO, nombre: 'Mensual ilimitado', precio: 89, tipo: 'MENSUAL', sesiones: null, activo: true },
     ]));
     const filas = ['email,membershipName,creditsRemaining'];
-    for (let i = 1; i <= 38; i++) filas.push(`cliente${String(i).padStart(2, '0')}@example.com,${i % 3 ? 'Bono 10 Reformer' : 'Mensual ilimitado'},${i % 3 ? (i % 9) + 1 : ''}`);
+    for (let i = 1; i <= 38; i++) filas.push(`cliente${String(i).padStart(2, '0')}@example.com,${i % 3 ? 'Pack 10 Reformer' : 'Mensual ilimitado'},${i % 3 ? (i % 9) + 1 : ''}`);
     await page.route('**/api/migracion/analizar**', (r) => json(r, {
       orden: ['membresias'], avisos: [],
-      archivos: [{ nombre: 'bonos-y-membresias.csv', entidad: 'membresias', entidadEtiqueta: 'Bonos y membresías', origen: 'auto', confianza: 1,
+      archivos: [{ nombre: 'bonos-y-membresias.csv', entidad: 'membresias', entidadEtiqueta: 'Packs y membresías', origen: 'auto', confianza: 1,
         columnas: ['email', 'membershipName', 'creditsRemaining'], mapeo: { email: 0, plan: 1, sesiones: 2, fecha_inicio: -1, fecha_fin: -1, estado: -1 },
-        total: 38, ok: 38, duplicadas: 0, errores: 0, muestra: [{ email: 'alumna01@example.com', plan: 'Bono 10 Reformer', sesiones: 2 }], cuarentena: [], avisos: [] }],
+        total: 38, ok: 38, duplicadas: 0, errores: 0, muestra: [{ email: 'alumna01@example.com', plan: 'Pack 10 Reformer', sesiones: 2 }], cuarentena: [], avisos: [] }],
     }));
     await page.route('**/api/suscripciones/import**', (r) => json(r, { total: 38, importadas: 38, duplicadas: 0, errores: [] }));
     await ir(page, 'migracion');
     await page.locator('input[type=file]').setInputFiles({ name: 'bonos-y-membresias.csv', mimeType: 'text/csv', buffer: Buffer.from(filas.join('\n'), 'utf8') });
     await page.getByRole('button', { name: /^Analizar 1 archivo$/ }).click();
-    await page.getByText(/Bonos y membresías/i).first().waitFor({ timeout: 30_000 });
+    await page.getByText(/Packs y membresías/i).first().waitFor({ timeout: 30_000 });
     await page.waitForTimeout(1200);
     await sinFab(page);
     await page.screenshot({ path: `${DESTINO}/panel-migracion-revision.png` });

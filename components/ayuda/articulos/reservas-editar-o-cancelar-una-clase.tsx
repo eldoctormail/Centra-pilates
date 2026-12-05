@@ -38,7 +38,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Cancelar una clase</h2>
       <p>
         Al cancelar, la clase se marca como cancelada y cada cliente con una reserva CONFIRMADA en ella recibe un
-        aviso. Por defecto recuperan además la sesión en su bono; si preferís que no, desactivá &ldquo;Devolver la
+        aviso. Por defecto recuperan además la sesión en su pack; si preferís que no, desactivá &ldquo;Devolver la
         sesión al cancelar una clase entera&rdquo; en Configuración &gt; Cómo reservan mis clientes. Ese mismo
         ajuste decide qué pasa cuando una clase se cancela sola por no llegar al mínimo de asistentes o por un cierre
         del centro.

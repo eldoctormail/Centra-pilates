@@ -164,7 +164,7 @@ const articulo: Articulo = {
           filas: [
             ['The StudiOm Yoga', 'Madrid', '25 €', '65 €'],
             ['Numen Yoga', 'Madrid', '25 €', '70 € (4 clases)'],
-            ['More Yoga', 'Madrid', '18 €', '60 € (bono de 4 clases, 30 días)'],
+            ['More Yoga', 'Madrid', '18 €', '60 € (pack de 4 clases, 30 días)'],
             ['Zama Yoga', 'Barcelona', '26 €', '57,50 € (4 clases)'],
             ['FIGA Yoga Studio', 'Barcelona', '15 €', '50 € (4 clases)'],
             ['Centro Yoga Iturbi', 'Valencia', '18 €', '45 €'],
@@ -191,7 +191,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Con la cuota mediana, cada clase sale a 12,50 € si contás cuatro al mes, y la rebaja frente a la suelta va del 17 % al 45 %. El aéreo se cobra más: en Prana (Alicante), 55 € al mes la clase semanal, frente a 45 € la general. Cómo montar la escalera de bonos y cuotas, en [bonos de pilates](/recursos/bonos-de-pilates); qué pasa cuando alguien falta, en tu [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
+          texto: 'Con la cuota mediana, cada clase sale a 12,50 € si contás cuatro al mes, y la rebaja frente a la suelta va del 17 % al 45 %. El aéreo se cobra más: en Prana (Alicante), 55 € al mes la clase semanal, frente a 45 € la general. Cómo montar la escalera de packs y cuotas, en [packs de pilates](/recursos/bonos-de-pilates); qué pasa cuando alguien falta, en tu [política de cancelación de clases](/recursos/politica-de-cancelacion-de-clases).',
         },
       ],
     },
@@ -216,15 +216,15 @@ const articulo: Articulo = {
     },
     {
       id: 'reservas-y-cobros',
-      titulo: 'Reservas, bonos y cobros desde la primera clase',
+      titulo: 'Reservas, packs y cobros desde la primera clase',
       bloques: [
         {
           t: 'p',
-          texto: 'Tus alumnas tienen que poder reservar y cancelar sin escribirte, y los bonos, descontarse y caducar sin hojas de cálculo. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática, y las cuotas se cobran con tarjeta a través de Stripe, con dos reintentos si un cobro falla, o por domiciliación con la remesa SEPA para tu banco. Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
+          texto: 'Tus alumnas tienen que poder reservar y cancelar sin escribirte, y los packs, descontarse y caducar sin hojas de cálculo. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática, y las cuotas se cobran con tarjeta a través de Stripe, con dos reintentos si un cobro falla, o por domiciliación con la remesa SEPA para tu banco. Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
         },
         {
           t: 'llamada',
-          texto: 'Centra funciona igual para yoga que para pilates: reservas, bonos, cuotas y lista de espera, gratis hasta 150 reservas al mes, sin permanencia.',
+          texto: 'Centra funciona igual para yoga que para pilates: reservas, packs, cuotas y lista de espera, gratis hasta 150 reservas al mes, sin permanencia.',
         },
       ],
     },
@@ -310,7 +310,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Abrí tu estudio de yoga con las reservas resueltas',
-    texto: 'Centra deja listos las reservas, los bonos, las cuotas y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus alumnas. Empezá gratis, sin tarjeta.',
+    texto: 'Centra deja listos las reservas, los packs, las cuotas y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus alumnas. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Precios de material (Yogaes y Zafuki) y tarifas de los 14 estudios consultados el 25-sep-2026: cambian a menudo, revisarlos antes de publicar. La mayoría de los estudios no dice si sus precios incluyen IVA.',

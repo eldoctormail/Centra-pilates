@@ -42,7 +42,7 @@ async function abrir(page: Page, ruta: string) {
 }
 
 test.describe('Mi plan · los tres perfiles', () => {
-  test('con bono: «Tu bono» con su anillo, la tienda y los recibos; lo anterior, plegado', async ({ page }) => {
+  test('con pack: «Tu pack» con su anillo, la tienda y los recibos; lo anterior, plegado', async ({ page }) => {
     const a = await montar(page, {
       bono: 6,
       payload: (f) => {
@@ -52,7 +52,7 @@ test.describe('Mi plan · los tres perfiles', () => {
     await abrir(page, '/bonos');
     await expect(page.getByRole('heading', { name: 'Mi plan' })).toBeVisible();
     const bono = page.getByTestId('bono-hero');
-    await expect(bono).toContainText('Tu bono');
+    await expect(bono).toContainText('Tu pack');
     await expect(bono.getByTestId('bono-restantes')).toHaveText('6');
     await expect(bono.getByTestId('bono-caduca')).toHaveText('6 de 8 sesiones · hasta el 31 dic');
     await expect(page.getByTestId('cuota-hero')).toHaveCount(0);
@@ -91,7 +91,7 @@ test.describe('Mi plan · los tres perfiles', () => {
     expect(a.sinMockear()).toEqual([]);
   });
 
-  test('con cuota y además un bono: el bono va en «También tenés» y dice cuándo se usa', async ({ page }) => {
+  test('con cuota y además un pack: el pack va en «También tenés» y dice cuándo se usa', async ({ page }) => {
     const a = await montar(page, { bono: 4, cuota: true });
     await abrir(page, '/bonos');
     await expect(page.getByTestId('cuota-hero')).toBeVisible({ timeout: 30_000 });
@@ -108,7 +108,7 @@ test.describe('Mi plan · los tres perfiles', () => {
   test('recién llegada sin nada: no se le promete lo que su estudio no vende', async ({ page }) => {
     const a = await montar(page, { bono: null, conTienda: false });
     await abrir(page, '/bonos');
-    await expect(page.getByText('Aún no tenés cuota ni bono')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Aún no tenés cuota ni pack')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/clases sueltas desde el horario/i)).toHaveCount(0);
     await expect(page.getByTestId('mi-plan-tienda')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Ver la tienda' })).toHaveCount(0);
@@ -127,7 +127,7 @@ test.describe('Mis clases → «Clase fija»', () => {
     await expect(page.getByRole('heading', { name: 'Tu clase, cada semana' })).toBeVisible();
   });
 
-  test('solo con bono: no hay pestaña «Clase fija» (y `?tab=fija` cae en Próximas)', async ({ page }) => {
+  test('solo con pack: no hay pestaña «Clase fija» (y `?tab=fija` cae en Próximas)', async ({ page }) => {
     await montar(page, { bono: 5 });
     await abrir(page, '/mis-reservas?tab=fija');
     await expect(page.getByRole('tab', { name: 'Próximas' })).toHaveAttribute('aria-selected', 'true');
@@ -283,7 +283,7 @@ test.describe('Inicio y Perfil · lo que tiene por pagar', () => {
     });
   }
 
-  test('con bono y un recibo que puede pagar: «Lo tuyo» lo dice primero y lleva a Recibos; Perfil, en la fila de Recibos', async ({ page }) => {
+  test('con pack y un recibo que puede pagar: «Lo tuyo» lo dice primero y lleva a Recibos; Perfil, en la fila de Recibos', async ({ page }) => {
     const a = await conRecibo(page, { como: 'APP' });
     await abrir(page, '');
     const pago = page.getByRole('region', { name: 'Lo tuyo' }).getByTestId('lo-tuyo-pago');

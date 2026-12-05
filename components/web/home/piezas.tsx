@@ -93,18 +93,18 @@ export const CAPTURAS_APP = {
   // scripts/capturas-landing.mjs, que les añade el hueco de la barra de estado.
   reservar: {
     n: 'app-alumna-reservar-manana',
-    alt: 'Reservar en la app de la alumna: las clases de mañana con su foto, su hora, su sala, su instructora y las plazas que quedan',
+    alt: 'Reservar en la app de la alumna: las clases de mañana con su foto, su hora, su sala, su instructora y los lugares que quedan',
     tinta: 'oscura',
   },
   miPlan: {
     // En Argentina, el último recibo en pesos en vez de «175 €» (…-ar-*).
     n: ES ? 'app-alumna-mi-plan' : 'app-alumna-mi-plan-ar',
-    alt: 'Mi plan en la app de la alumna: su bono con las sesiones que le quedan y hasta cuándo, su próxima clase, la tienda y sus recibos',
+    alt: 'Mi plan en la app de la alumna: su pack con las sesiones que le quedan y hasta cuándo, su próxima clase, la tienda y sus recibos',
     tinta: 'oscura',
   },
   elegirReformer: {
     n: 'app-alumna-elegir-reformer',
-    alt: 'La alumna confirma su plaza en la app: la clase, la sesión que gasta de su bono, la cancelación gratuita y el mapa de la sala para elegir su reformer',
+    alt: 'La alumna confirma su lugar en la app: la clase, la sesión que gasta de su pack, la cancelación gratuita y el mapa de la sala para elegir su reformer',
     tinta: 'clara',
   },
 } as const;
@@ -141,7 +141,7 @@ export function AgendaDia({ className = '' }: { className?: string }) {
 export function PanelCobros({ className = '', completo = false }: { className?: string; completo?: boolean }) {
   const filas = [
     { ini: 'LM', nombre: 'Laura Martín', concepto: 'Mensual ilimitado', importe: muestra(75), estado: 'Se reintenta solo', tono: 'aviso' as Tono },
-    { ini: 'CD', nombre: 'Carmen Del Río', concepto: 'Bono 10 clases', importe: muestra(120), estado: 'Cobrado', tono: 'ok' as Tono },
+    { ini: 'CD', nombre: 'Carmen Del Río', concepto: 'Pack 10 clases', importe: muestra(120), estado: 'Cobrado', tono: 'ok' as Tono },
     { ini: 'MG', nombre: 'María García', concepto: 'Mensual 2 días', importe: muestra(59), estado: 'Se cobra solo', tono: 'neutro' as Tono },
     { ini: 'BO', nombre: 'Bea Ortega', concepto: 'Clase suelta', importe: muestra(18), estado: 'Sin cobrar', tono: 'error' as Tono },
   ];

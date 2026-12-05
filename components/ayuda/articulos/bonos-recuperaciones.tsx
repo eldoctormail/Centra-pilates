@@ -8,7 +8,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Una recuperación es una clase que le debés a un cliente. No es una sesión de bono ni un plan: vive
+        Una recuperación es una clase que le debés a un cliente. No es una sesión de pack ni un plan: vive
         aparte, tiene su propia fecha de caducidad y se ve en su ficha.
       </AyudaAntesDeEmpezar>
 
@@ -16,12 +16,12 @@ export default function Contenido() {
       <p>Las formas más habituales, y conviene distinguirlas:</p>
       <ul style={{ paddingLeft: 20, lineHeight: 1.7 }}>
         <li><strong>Se la concedés vos</strong> desde su ficha, con el botón «Dar recuperación». Es lo normal cuando avisa de que no puede venir y querés compensarla.</li>
-        <li><strong>Se genera sola</strong> cuando cancela <strong>a tiempo</strong> una clase que tenía por su clase fija, desde su app o desde el mostrador, si su plan le limita las clases por semana. Ahí no se le devuelve sesión de bono, porque no se le había descontado ninguna: la recuperación es la compensación. Sin límite semanal no se crea, porque puede volver a reservar cuando quiera y no le serviría de nada. Y si tenés activado el reparto al cerrar la semana (el punto siguiente), tampoco se crea al cancelar: le llega al cerrarla, y solo si no volvió a usar ese hueco.</li>
+        <li><strong>Se genera sola</strong> cuando cancela <strong>a tiempo</strong> una clase que tenía por su clase fija, desde su app o desde el mostrador, si su plan le limita las clases por semana. Ahí no se le devuelve sesión de pack, porque no se le había descontado ninguna: la recuperación es la compensación. Sin límite semanal no se crea, porque puede volver a reservar cuando quiera y no le serviría de nada. Y si tenés activado el reparto al cerrar la semana (el punto siguiente), tampoco se crea al cancelar: le llega al cerrarla, y solo si no volvió a usar ese hueco.</li>
         <li><strong>Sola al cerrar la semana</strong>, si activás «Dar recuperaciones solas al cerrar la semana»: a quien canceló a tiempo y no pudo recuperar el hueco, solo en planes con límite semanal.</li>
       </ul>
       <p>
-        Cancelar una clase normal a tiempo con bono <strong>no</strong> genera recuperación: le devuelve la sesión a
-        su bono, que es lo que esperaría. Podés leer cómo funciona esa ventana en{' '}
+        Cancelar una clase normal a tiempo con pack <strong>no</strong> genera recuperación: le devuelve la sesión a
+        su pack, que es lo que esperaría. Podés leer cómo funciona esa ventana en{' '}
         <Link href="/ayuda/reservas/reglas-de-reserva-por-clase" style={enlace}>reglas de reserva</Link>.
       </p>
 

@@ -42,13 +42,13 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Por eso el **IVA de un gimnasio** y el de un estudio de pilates son el mismo: 21 % sobre la cuota, el bono o la clase suelta, lo cobre una autónoma o una sociedad. Tampoco cambia por ser una clase particular: para la DGT, las clases para practicar deporte no son «clases a título particular».',
+            'Por eso el **IVA de un gimnasio** y el de un estudio de pilates son el mismo: 21 % sobre la cuota, el pack o la clase suelta, lo cobre una autónoma o una sociedad. Tampoco cambia por ser una clase particular: para la DGT, las clases para practicar deporte no son «clases a título particular».',
         },
         {
           t: 'cifras',
           titulo: 'Los tres tipos que te podés encontrar',
           cifras: [
-            { valor: '21 %', etiqueta: 'Clases, bonos y cuotas de un estudio privado' },
+            { valor: '21 %', etiqueta: 'Clases, packs y cuotas de un estudio privado' },
             { valor: '10 %', etiqueta: 'Solo espectáculos deportivos de aficionados' },
             { valor: '3 %', etiqueta: 'IGIC en Canarias para el pilates, desde 2025' },
           ],
@@ -161,7 +161,7 @@ const articulo: Articulo = {
     },
     {
       id: 'iva-en-precios-bonos-y-facturas',
-      titulo: 'Cómo poner el IVA en tus precios, bonos y facturas',
+      titulo: 'Cómo poner el IVA en tus precios, packs y facturas',
       bloques: [
         {
           t: 'pasos',
@@ -172,9 +172,9 @@ const articulo: Articulo = {
                 'A tus alumnas, que son consumidoras, les debés el precio final con impuestos incluidos (artículo 20 de la Ley General para la Defensa de los Consumidores y Usuarios). Ejemplo: de una clase suelta de 15 € con IVA, tu ingreso son 12,40 € y 2,60 € son IVA.',
             },
             {
-              titulo: 'El IVA de un bono se devenga al cobrarlo',
+              titulo: 'El IVA de un pack se devenga al cobrarlo',
               texto:
-                'Si la alumna paga por adelantado, el IVA se devenga al cobrar, no cuando usa las clases (artículo 75.Dos de la Ley). Para fijar tarifas, mirá [bonos de pilates](/recursos/bonos-de-pilates) y [precio de una clase de pilates](/recursos/precio-clase-de-pilates).',
+                'Si la alumna paga por adelantado, el IVA se devenga al cobrar, no cuando usa las clases (artículo 75.Dos de la Ley). Para fijar tarifas, mirá [packs de pilates](/recursos/bonos-de-pilates) y [precio de una clase de pilates](/recursos/precio-clase-de-pilates).',
             },
             {
               titulo: 'Usá factura simplificada con tus alumnas',
@@ -218,7 +218,7 @@ const articulo: Articulo = {
       a: 'Sí, el 21 %. La exención de las clases particulares cubre materias de los planes de estudio oficiales, y Hacienda no incluye ahí las clases para practicar deporte (V2661-14).',
     },
     {
-      q: '¿Cuándo se paga el IVA de un bono de pilates?',
+      q: '¿Cuándo se paga el IVA de un pack de pilates?',
       a: 'Cuando lo cobrás: si la alumna paga por adelantado, el IVA se devenga en ese momento, aunque use las clases después (artículo 75.Dos de la Ley del IVA).',
     },
   ],

@@ -8,12 +8,12 @@ const plan = (o: Partial<PlanTarifa> & { id: string }): PlanTarifa => ({
 } as PlanTarifa);
 
 const SUELTA = plan({ id: 'suelta', nombre: 'Clase suelta', tipo: 'PUNTUAL', sesiones: 1, precio: 15 });
-const BONO8 = plan({ id: 'bono8', nombre: 'Bono 8', precio: 96, sesiones: 8, validezDias: 60 });
-const BONO_MAT = plan({ id: 'bono-mat', nombre: 'Bono Mat', precio: 50, sesiones: 5, tiposClaseIds: ['tc-mat'] });
+const BONO8 = plan({ id: 'bono8', nombre: 'Pack 8', precio: 96, sesiones: 8, validezDias: 60 });
+const BONO_MAT = plan({ id: 'bono-mat', nombre: 'Pack Mat', precio: 50, sesiones: 5, tiposClaseIds: ['tc-mat'] });
 const MENSUAL = plan({ id: 'mes', nombre: 'Mensual', tipo: 'MENSUAL', sesiones: null, precio: 89 });
 const PRUEBA = plan({ id: 'prueba', nombre: 'Prueba', tipo: 'PUNTUAL', sesiones: 1, precio: 5, esPrueba: true });
 
-test('la suelta al precio de su tarifa y los bonos que cubren la clase; ni cuotas ni la prueba', () => {
+test('la suelta al precio de su tarifa y los packs que cubren la clase; ni cuotas ni la prueba', () => {
   const r = opcionesDeClase({ planes: [MENSUAL, BONO8, SUELTA, BONO_MAT, PRUEBA], tipoClaseId: 'tc-r' });
   assert.equal(r.precioEspecial, false);
   assert.deepEqual(r.opciones.map((o) => o.planId), ['suelta', 'bono8']);
@@ -26,7 +26,7 @@ test('la suelta al precio de su tarifa y los bonos que cubren la clase; ni cuota
   assert.equal(b.validezDias, 60);
 });
 
-test('un bono acotado a otro tipo de clase no se ofrece; al suyo, sí', () => {
+test('un pack acotado a otro tipo de clase no se ofrece; al suyo, sí', () => {
   assert.ok(!opcionesDeClase({ planes: [BONO_MAT], tipoClaseId: 'tc-r' }).opciones.length);
   assert.deepEqual(opcionesDeClase({ planes: [BONO_MAT], tipoClaseId: 'tc-mat' }).opciones.map((o) => o.planId), ['bono-mat']);
 });

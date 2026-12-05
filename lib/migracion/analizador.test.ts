@@ -6,7 +6,7 @@ import { analizarArchivos } from './analizador.ts';
 // sinónimos) y la degradación a "sin clasificar" — la IA es fallback opcional.
 delete process.env.ANTHROPIC_API_KEY;
 
-const CTX = { planes: ['Bono 10'], instructores: ['Ana'], salas: ['Sala Reformer'], servicios: [] };
+const CTX = { planes: ['Pack 10'], instructores: ['Ana'], salas: ['Sala Reformer'], servicios: [] };
 
 test('clasifica un export de clientes y valida todas las filas', async () => {
   const csv = 'Nombre;Apellidos;Email;Teléfono\nMaría;Soler;maria@test.com;600111222\nNora;Ruiz;nora@test.com;600333444\n';
@@ -33,11 +33,11 @@ test('filas malas van a cuarentena con motivo, nunca se descartan en silencio', 
 });
 
 test('membresías con plan inexistente generan aviso de contexto', async () => {
-  const csv = 'Email;Plan;Sesiones\nmaria@test.com;Bono 20;20\n';
+  const csv = 'Email;Plan;Sesiones\nmaria@test.com;Pack 20;20\n';
   const plan = await analizarArchivos([{ nombre: 'bonos.csv', contenido: csv }], CTX);
   const a = plan.archivos[0];
   assert.equal(a.entidad, 'membresias');
-  assert.ok(a.avisos.some(av => av.includes('bono 20')));
+  assert.ok(a.avisos.some(av => av.includes('pack 20')));
 });
 
 test('formato irreconocible queda sin clasificar (decide el humano)', async () => {
@@ -51,17 +51,17 @@ test('formato irreconocible queda sin clasificar (decide el humano)', async () =
 // El caso que perdía los bonos: Momence/Timp/Eversports exportan la clienta y
 // su bono en la MISMA fila. Antes ganaba "socias" y las columnas del bono se
 // tiraban en silencio → 850 clientas y 0 bonos, con el acta en verde.
-test('un CSV con cliente Y bono en la misma fila importa las dos cosas', async () => {
+test('un CSV con cliente Y pack en la misma fila importa las dos cosas', async () => {
   const csv =
     'First Name;Last Name;Email;Phone;Membership;Credits Remaining;Expiry Date;Status\n' +
-    'Nora;Ruiz;nora@test.com;611333444;Bono 10;4;14/09/2026;Active\n' +
-    'Lucía;García;lucia@test.com;622555666;Bono 10;9;20/10/2026;Active\n';
-  const plan = await analizarArchivos([{ nombre: 'momence.csv', contenido: csv }], { ...CTX, planes: ['Bono 10'] });
+    'Nora;Ruiz;nora@test.com;611333444;Pack 10;4;14/09/2026;Active\n' +
+    'Lucía;García;lucia@test.com;622555666;Pack 10;9;20/10/2026;Active\n';
+  const plan = await analizarArchivos([{ nombre: 'momence.csv', contenido: csv }], { ...CTX, planes: ['Pack 10'] });
 
   const socias = plan.archivos.find(a => a.entidad === 'socias');
   const bonos = plan.archivos.find(a => a.entidad === 'membresias');
   assert.ok(socias, 'debe seguir detectando los clientes');
-  assert.ok(bonos, 'debe detectar además los bonos del mismo archivo');
+  assert.ok(bonos, 'debe detectar además los packs del mismo archivo');
   assert.equal(socias.ok, 2);
   assert.equal(bonos.ok, 2);
 
@@ -102,7 +102,7 @@ test('sin columnas propias no inventa una segunda entidad', async () => {
 
 test('membresías sin archivo de clientes → aviso global; orden respeta dependencias', async () => {
   const socias = 'Nombre;Email\nMaría;maria@test.com\n';
-  const bonos = 'Email;Plan\nmaria@test.com;Bono 10\n';
+  const bonos = 'Email;Plan\nmaria@test.com;Pack 10\n';
   const plan = await analizarArchivos(
     [{ nombre: 'bonos.csv', contenido: bonos }, { nombre: 'clientas.csv', contenido: socias }],
     CTX,
@@ -120,10 +120,10 @@ test('membresías sin archivo de clientes → aviso global; orden respeta depend
 // una por socia — incluidas las que tenían la celda vacía. Una recuperación es
 // una clase gratis que el estudio le debe a alguien: confirmar el plan de
 // migración le regalaba clases que nunca prometió.
-test('una columna de caducidad de bono NO genera recuperaciones inventadas', async () => {
+test('una columna de caducidad de pack NO genera recuperaciones inventadas', async () => {
   const csv = [
     'First Name,Last Name,Email Address,Membership,Credits Remaining,Expiry Date',
-    'Elena,Sanz,elena@test.com,Bono 10,4,2026-11-30',
+    'Elena,Sanz,elena@test.com,Pack 10,4,2026-11-30',
     'Pilar,Muñoz,pilar@test.com,Cuota mensual,,',
   ].join('\n');
   const plan = await analizarArchivos([{ nombre: 'clientas.csv', contenido: csv }], CTX);

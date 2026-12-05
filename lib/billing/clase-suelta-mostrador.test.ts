@@ -256,7 +256,7 @@ test('cubierta por la cuota: con el recibo cobrado o con un cobro en marcha, no 
   }
 });
 
-test('cubierta por la cuota: la reserva que ya no cuelga de esta clase suelta (otro bono) no se toca', async () => {
+test('cubierta por la cuota: la reserva que ya no cuelga de esta clase suelta (otro pack) no se toca', async () => {
   const { admin, tablas } = adminFalso({ suscripciones: [gastada()], recibos: [pendiente()], reservas: [{ ...colgando(), bono_suscripcion_id: 'sus-otro' }] });
   assert.equal(await anularClaseSueltaCubiertaPorCuota(admin, ANULAR_CUOTA, callado), 'anulada');
   assert.equal(tablas.reservas[0].bono_suscripcion_id, 'sus-otro');

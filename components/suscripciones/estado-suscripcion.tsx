@@ -67,7 +67,7 @@ export function EstadoSuscripcion({
     return (
       <div className={cn('inline-flex items-center gap-1 font-semibold', lineaCls, className)} style={{ color: TONO_COLOR.destructive }}>
         <XCircle size={12} />
-        Bono expirado
+        Pack expirado
       </div>
     );
   }

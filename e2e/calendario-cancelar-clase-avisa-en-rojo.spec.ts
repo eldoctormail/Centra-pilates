@@ -13,14 +13,14 @@ import { abrirClaseConReservas } from './calendario-clase-con-reservas';
 test.use({ timezoneId: 'Europe/Madrid', viewport: { width: 1440, height: 900 } });
 test.describe.configure({ timeout: 120_000 });
 
-test('la sesión no vuelve al bono: «Clase cancelada» sale en rojo y dice qué revisar', async ({ page }) => {
-  const { cuerposDevolver } = await abrirClaseConReservas(page, { status: 500, cuerpo: { error: 'No se ha podido devolver el bono.' } });
+test('la sesión no vuelve al pack: «Clase cancelada» sale en rojo y dice qué revisar', async ({ page }) => {
+  const { cuerposDevolver } = await abrirClaseConReservas(page, { status: 500, cuerpo: { error: 'No se ha podido devolver el pack.' } });
   await page.getByRole('button', { name: 'Más acciones de la clase' }).click({ timeout: 30_000 });
   await page.getByRole('menu', { name: 'Más acciones de la clase' }).getByRole('menuitem', { name: /Cancelar esta clase/ }).click();
   await page.getByRole('alertdialog').or(page.getByRole('dialog')).getByRole('button', { name: /cancelar (la )?clase|sí, cancelar/i }).click();
 
   await expect.poll(() => cuerposDevolver.length, { timeout: 20_000 }).toBeGreaterThan(0);
-  const aviso = page.getByRole('alert').filter({ hasText: 'No hemos podido devolver la sesión al bono' });
+  const aviso = page.getByRole('alert').filter({ hasText: 'No hemos podido devolver la sesión al pack' });
   await expect(aviso).toBeVisible({ timeout: 15_000 });
   await expect(aviso).toContainText('La clase sí está cancelada');
   await expect(page.getByRole('status').filter({ hasText: 'No hemos podido devolver' })).toHaveCount(0);

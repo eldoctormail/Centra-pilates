@@ -239,7 +239,7 @@ export function comoConseguirla(
   tieneCuota: boolean,
 ): { pasos: string[]; muestraInterruptor: boolean; conBono: string | null } {
   const desdeLaApp = estudio.puedePedirPlazaFija === true;
-  const cuota = 'Consigue una cuota que cubra tus clases: la clase fija va con cuota, no con bono';
+  const cuota = 'Consigue una cuota que cubra tus clases: la clase fija va con cuota, no con pack';
   if (!desdeLaApp) {
     return {
       pasos: tieneCuota
@@ -255,7 +255,7 @@ export function comoConseguirla(
     return {
       pasos: [cuota, 'Abrí la clase a la que vas siempre y activa «Clase fija»', confirma],
       muestraInterruptor: false,
-      conBono: 'Con bono, desde la ficha de una clase podés reservar varias semanas de una vez.',
+      conBono: 'Con pack, desde la ficha de una clase podés reservar varias semanas de una vez.',
     };
   }
   return { pasos: ['Abrí la clase a la que vas siempre', 'Activa «Clase fija» y elige hasta cuándo', confirma], muestraInterruptor: true, conBono: null };

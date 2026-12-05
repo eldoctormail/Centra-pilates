@@ -162,7 +162,7 @@ export async function POST(req: NextRequest) {
             origen: s.metadata?.origen ?? null,
             pista: 'Ruido esperado: lo entrega /api/stripe/webhook. ⚠️ NO quites checkout.session.completed '
               + 'de este destino para silenciarlo: con él se acreditan los packs de consultas del asistente '
-              + '(lib/asistente/packs-stripe.ts). Si además el bono NO llega, el problema no es este aviso: '
+              + '(lib/asistente/packs-stripe.ts). Si además el pack NO llega, el problema no es este aviso: '
               + 'mira el destino de Connect.',
           },
         });

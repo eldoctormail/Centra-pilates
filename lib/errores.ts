@@ -126,7 +126,7 @@ export function mensajeDeFalloAlGuardar(error: unknown): string {
   }
   // Política de congelación del estudio (migr 20261110121938): la base de datos rechaza congelar si la propietaria lo apagó.
   if (/CONGELACION_NO_PERMITIDA/.test(msg)) {
-    return 'Tu estudio tiene apagada la congelación de cuotas y bonos. Podés encenderla en Configuración → Cobros y facturas → Congelar una cuota o un bono.';
+    return 'Tu estudio tiene apagada la congelación de cuotas y packs. Podés encenderla en Configuración → Cobros y facturas → Congelar una cuota o un pack.';
   }
   if (/ETAPA_AGOTADA/.test(msg)) {
     return 'Los lugares de esa oferta se han agotado. Si querés vender más, ampliá el cupo de la etapa en Resumen.';

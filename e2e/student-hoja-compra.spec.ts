@@ -23,7 +23,7 @@ async function montar(page: Page, o: { conStripe?: boolean } = {}) {
   f.planesTarifa = [
     { id: 'plan-mes', studioId: STUDIO_ID, nombre: 'Mensual ilimitado', tipo: 'MENSUAL', sesiones: null, precio: 89, activo: true, periodicidadMeses: 1 },
     { id: 'plan-tri', studioId: STUDIO_ID, nombre: 'Trimestral', tipo: 'MENSUAL', sesiones: null, precio: 240, activo: true, periodicidadMeses: 3 },
-    { id: 'plan-bono8', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
+    { id: 'plan-bono8', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
   ];
   const json = (b: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(b) });
   await page.route('**/api/public/studio-data', (r) => r.fulfill(json(f)));
@@ -63,13 +63,13 @@ test.describe('Student PWA · hoja de compra', () => {
     expect(texto).toContain('240 €/trimestre');
   });
 
-  test('un bono NO lleva periodo: se paga una vez', async ({ page }) => {
+  test('un pack NO lleva periodo: se paga una vez', async ({ page }) => {
     await montar(page);
     await page.goto(`${base}/comprar`, { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /^Comprar · / }).first().click({ timeout: 30_000 });
     const texto = await textoDeLaHoja(page);
     expect(texto).toContain('96 €');
-    expect(texto, 'a un bono se le ha colado un periodo').not.toMatch(/96 €\s*\/\s*\w/);
+    expect(texto, 'a un pack se le ha colado un periodo').not.toMatch(/96 €\s*\/\s*\w/);
   });
 
   test('sin pagos activados no se ofrece pagar, y se dice por qué', async ({ page }) => {
@@ -208,7 +208,7 @@ test.describe('Student PWA · hoja de compra', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PI = 'pi_3AbcDEF1234567';
-const ENTREGADA = { estado: 'en_proceso', compra: { entregada: true, plan: 'Bono 8 sesiones', sesionesRestantes: 8, fechaFin: '2026-12-31' } };
+const ENTREGADA = { estado: 'en_proceso', compra: { entregada: true, plan: 'Pack 8 sesiones', sesionesRestantes: 8, fechaFin: '2026-12-31' } };
 
 type Respuesta = { status: number; body?: unknown; headers?: Record<string, string>; abortar?: boolean };
 
@@ -245,9 +245,9 @@ test.describe('Student PWA · hoja de compra · después de pagar (P01)', () => 
   test.describe.configure({ timeout: 120_000 });
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('mientras el servidor no lo confirma: «Activando tu bono…», nunca «Compra realizada»', async ({ page }) => {
+  test('mientras el servidor no lo confirma: «Activando tu pack…», nunca «Compra realizada»', async ({ page }) => {
     const peticiones = await pagarYEsperar(page, () => ({ status: 200, body: { estado: 'en_proceso' } }));
-    await expect(page.getByText('Pago recibido. Activando tu bono…')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Pago recibido. Activando tu pack…')).toBeVisible({ timeout: 15_000 });
     await expect.poll(() => peticiones.length, { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
     await expect(page.getByText('Compra realizada')).toHaveCount(0);
     // Pregunta con SU sesión y por su pago, no por email.
@@ -256,10 +256,10 @@ test.describe('Student PWA · hoja de compra · después de pagar (P01)', () => 
     expect(peticiones[0].url).not.toContain('email=');
   });
 
-  test('cuando el servidor dice que está: «activo · te quedan N», y a Mis bonos comprobando', async ({ page }) => {
+  test('cuando el servidor dice que está: «activo · te quedan N», y a Mis packs comprobando', async ({ page }) => {
     const peticiones = await pagarYEsperar(page, (n) => (n < 2 ? { status: 200, body: { estado: 'en_proceso' } } : { status: 200, body: ENTREGADA }));
     await expect(page.getByText('Compra realizada')).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByTestId('compra-entregada')).toContainText('Bono 8 sesiones activo · te quedan 8 clases');
+    await expect(page.getByTestId('compra-entregada')).toContainText('Pack 8 sesiones activo · te quedan 8 clases');
     expect(peticiones.length).toBeGreaterThanOrEqual(2);
     await page.getByRole('button', { name: 'Ver Mi plan' }).click();
     await expect(page).toHaveURL(/\/bonos\?compra=ok&plan=plan-bono8/, { timeout: 30_000 });
@@ -267,7 +267,7 @@ test.describe('Student PWA · hoja de compra · después de pagar (P01)', () => 
 
   test('si el servidor falla siempre: el texto de «tarda», sin ✓ y sin «vuelve a pagar»', async ({ page }) => {
     const peticiones = await pagarYEsperar(page, () => ({ status: 500, body: { error: 'x' } }));
-    await expect(page.getByText('Pago recibido. Activando tu bono…')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Pago recibido. Activando tu pack…')).toBeVisible({ timeout: 15_000 });
     await adelantar(page, 8);
     await expect(page.getByText('El pago está hecho')).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText(/No vuelvas a pagar/)).toBeVisible();
@@ -280,7 +280,7 @@ test.describe('Student PWA · hoja de compra · después de pagar (P01)', () => 
     const peticiones = await pagarYEsperar(page, (n) => (n === 1
       ? { status: 429, headers: { 'retry-after': '2' }, body: { error: 'Demasiadas peticiones' } }
       : n < 4 ? { status: 200, body: { estado: 'en_proceso' } } : { status: 200, body: ENTREGADA }));
-    await expect(page.getByText('Pago recibido. Activando tu bono…')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Pago recibido. Activando tu pack…')).toBeVisible({ timeout: 15_000 });
     // Ni error ni ✓ por el 429.
     // (El `alert` vacío de la página es el anunciador de rutas de Next: se mira solo dentro de la hoja.)
     await expect(page.locator('[role="dialog"] [role="alert"]')).toHaveCount(0);

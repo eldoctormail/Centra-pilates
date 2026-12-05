@@ -562,8 +562,8 @@ export function exigePlanAlReservar(exigirPlan: boolean, planes: { activo: boole
 // Los dos motivos por los que el servidor rechaza una reserva y la salida es
 // COMPRAR algo. Viven aquí, y no sueltos en el módulo de servidor, para que la
 // pantalla que los recibe pueda reconocerlos sin copiar la frase a mano.
-export const ERROR_SIN_PLAN = 'Necesitás un plan o bono activo para reservar';
-export const ERROR_BONO_NO_CUBRE = 'Tu bono no incluye este tipo de clase';
+export const ERROR_SIN_PLAN = 'Necesitás un plan o pack activo para reservar';
+export const ERROR_BONO_NO_CUBRE = 'Tu pack no incluye este tipo de clase';
 
 /**
  * ¿Este fallo al reservar se arregla comprando algo?

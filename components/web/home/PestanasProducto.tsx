@@ -35,7 +35,7 @@ export const PESTANAS_PRODUCTO: readonly PestanaProducto[] = [
     titulo: 'Reservas a cualquier hora, sin contestar mensajes.',
     puntos: [
       'Tus alumnas reservan desde tu app o tu página de reservas, y pagan al reservar.',
-      'Si la clase está llena, entran en lista de espera y la plaza se ofrece sola a la siguiente.',
+      'Si la clase está llena, entran en lista de espera y el lugar se ofrece solo a la siguiente.',
       'Cada tipo de clase con sus reglas: antelación, plan obligatorio o aprobación manual.',
     ],
     enlace: { href: '/funcionalidades/reservas-online', texto: 'Ver las reservas online' },
@@ -51,7 +51,7 @@ export const PESTANAS_PRODUCTO: readonly PestanaProducto[] = [
       ES
         ? 'Si un cobro falla, se reintenta solo y a la alumna le llega un aviso.'
         : 'Lo que falta cobrar queda a la vista en Cobros, alumna por alumna.',
-      'Bonos con caducidad, clase suelta, matrícula y códigos de descuento.',
+      'Packs con caducidad, clase suelta, matrícula y códigos de descuento.',
     ],
     enlace: { href: '/funcionalidades/cobros-recurrentes', texto: 'Ver los cobros recurrentes' },
   },

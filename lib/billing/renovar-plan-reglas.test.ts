@@ -20,7 +20,7 @@ test('una cuota en PAUSADA no la renueva el cliente: 409 con código que la app 
   assert.equal(MENSAJE_CUOTA_EN_PAUSA, 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.');
 });
 
-test('lo de siempre sigue: la cuota vencida o el bono agotado (ACTIVA) y lo ya terminado (EXPIRADA)', () => {
+test('lo de siempre sigue: la cuota vencida o el pack agotado (ACTIVA) y lo ya terminado (EXPIRADA)', () => {
   assert.deepEqual(renovacionPorLaAlumna('ACTIVA', NO), { ok: true });
   assert.deepEqual(renovacionPorLaAlumna('EXPIRADA', NO), { ok: true });
 });
@@ -80,7 +80,7 @@ test('renovables: las ACTIVA; sin ninguna, la más reciente (las filas vienen de
   assert.deepEqual(suscripcionesRenovables([]), []);
 });
 
-test('pedida: suya y admitida; un bono viejo con otro activo, no; una ajena o inexistente, 404', () => {
+test('pedida: suya y admitida; un pack viejo con otro activo, no; una ajena o inexistente, 404', () => {
   const filas = [s('vieja', 'EXPIRADA'), s('activa', 'ACTIVA')];
   assert.equal((elegirSuscripcionARenovar(filas, 'activa') as { sus: { id: string } }).sus.id, 'activa');
   const vieja = elegirSuscripcionARenovar(filas, 'vieja');

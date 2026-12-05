@@ -57,7 +57,7 @@ export function Etapas() {
             <div className="wh-etapa-cuerpo">
               <p className="wh-etapa-et">Ya tengo estudio y quiero cambiar</p>
               <h3 className="wh-h3"><Link href="/soluciones/cambiar-de-software">Traé tus datos y seguí donde estabas.</Link></h3>
-              <p className="wh-texto">Alumnas, bonos, horario y reservas desde tu programa actual, vos misma o con nuestra ayuda.</p>
+              <p className="wh-texto">Alumnas, packs, horario y reservas desde tu programa actual, vos misma o con nuestra ayuda.</p>
               {/* Programas de España: en Argentina sus comparativas no se publican (lib/seo/paginas.ts). */}
               {FUNCIONES_DE_ESPANA && (
                 <p className="wh-etapa-vienes">¿Venís de…?{' '}

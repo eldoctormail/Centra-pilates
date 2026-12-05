@@ -110,8 +110,8 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             { titulo: 'Sumá tus costos fijos del mes', texto: 'Alquiler, expensas, servicios, la instructora, el monotributo o tus impuestos, el software y el mantenimiento de los reformers.' },
-            { titulo: 'Calculá las plazas que de verdad vendés', texto: 'Clases por semana, por plazas por clase, por la ocupación real (no la ideal). Un 60 % o 70 % es una base prudente para empezar.' },
-            { titulo: 'Dividí', texto: 'Costos del mes entre plazas vendidas: ese es tu costo por plaza. Tu precio por clase dentro del pack tiene que estar por encima, con margen.' },
+            { titulo: 'Calculá los lugares que de verdad vendés', texto: 'Clases por semana, por lugares por clase, por la ocupación real (no la ideal). Un 60 % o 70 % es una base prudente para empezar.' },
+            { titulo: 'Dividí', texto: 'Costos del mes entre lugares vendidos: ese es tu costo por lugar. Tu precio por clase dentro del pack tiene que estar por encima, con margen.' },
             { titulo: 'Compará con tu zona', texto: 'Mirá tres o cuatro estudios cerca del tuyo, con la fecha en que mirás. Si estás muy por encima, tiene que verse por qué.' },
             { titulo: 'Decidí cuándo actualizás', texto: 'Fija de antemano cada cuánto revisás precios (por ejemplo, cada dos o tres meses) y avisalo a tus alumnas con tiempo.' },
           ],
@@ -138,7 +138,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En un contexto de precios que suben, el pack con vencimiento corto te deja actualizar el precio en cada renovación sin cambiar las condiciones de lo que la alumna ya pagó. Cómo armarlos está en [los bonos de pilates](/recursos/bonos-de-pilates).',
+            'En un contexto de precios que suben, el pack con vencimiento corto te deja actualizar el precio en cada renovación sin cambiar las condiciones de lo que la alumna ya pagó. Cómo armarlos está en [los packs de pilates](/recursos/bonos-de-pilates).',
         },
       ],
     },

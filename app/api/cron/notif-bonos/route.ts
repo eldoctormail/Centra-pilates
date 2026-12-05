@@ -45,6 +45,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ejecutadoEn: new Date().toISOString(), ...resumen });
   } catch (err) {
     Sentry.captureException(err, { tags: { cron: 'notif-bonos' } });
-    return errorInterno('cron/notif-bonos:POST', err, 'Error avisando de bonos a punto de caducar.');
+    return errorInterno('cron/notif-bonos:POST', err, 'Error avisando de packs a punto de caducar.');
   }
 }

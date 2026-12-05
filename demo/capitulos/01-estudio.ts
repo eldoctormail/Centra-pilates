@@ -61,7 +61,7 @@ export const estudio: Capitulo = {
       await g.escribe(cajon(page).getByLabel(/Hasta/), '2026-12-26');
       await g.escribe(cajon(page).getByLabel(/Motivo/), 'Navidad');
     });
-    await g.mientras('Fijate en el resumen: nadie podrá reservar esos días, se cancelan las clases avisando a quien tenía reserva, y los bonos de todas tus clientes duran esos días más. Al guardar te pide confirmar, porque no se deshace solo.', async () => {
+    await g.mientras('Fijate en el resumen: nadie podrá reservar esos días, se cancelan las clases avisando a quien tenía reserva, y los packs de todas tus clientes duran esos días más. Al guardar te pide confirmar, porque no se deshace solo.', async () => {
       await g.guarda();
       await g.pausa(1200);
     });

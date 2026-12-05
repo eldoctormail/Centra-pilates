@@ -11,8 +11,8 @@ const form = (parche: Partial<FormularioPlan> = {}): FormularioPlan => ({ ...pla
 
 // ── Lo que costó dinero ─────────────────────────────────────────────────────
 
-test('un bono guarda su caducidad (el bug: fecha_fin NULL, bonos eternos)', () => {
-  const d = formularioAPlan(form({ nombre: 'Bono 10', precio: '120', tipo: 'BONO', sesiones: '10', validezDias: '60' }));
+test('un pack guarda su caducidad (el bug: fecha_fin NULL, packs eternos)', () => {
+  const d = formularioAPlan(form({ nombre: 'Pack 10', precio: '120', tipo: 'BONO', sesiones: '10', validezDias: '60' }));
   assert.equal(d.validezDias, 60);
   assert.equal(d.sesiones, 10);
   assert.equal(d.precio, 120);
@@ -45,15 +45,15 @@ test('un precio de 0 es válido (una clase de prueba gratis)', () => {
   assert.equal(motivoNoGuardable(form({ nombre: 'Prueba', precio: '0' })), null);
 });
 
-test('sesiones o días a 0 o negativos se descartan: sería un bono nacido muerto', () => {
+test('sesiones o días a 0 o negativos se descartan: sería un pack nacido muerto', () => {
   const d = formularioAPlan(form({ nombre: 'B', precio: '50', tipo: 'BONO', sesiones: '0', validezDias: '-5' }));
   assert.equal(d.sesiones, null);
   assert.equal(d.validezDias, null);
 });
 
 test('los espacios se limpian y una descripción vacía es null, no ""', () => {
-  const d = formularioAPlan(form({ nombre: '  Bono 10  ', precio: '50', descripcion: '   ' }));
-  assert.equal(d.nombre, 'Bono 10');
+  const d = formularioAPlan(form({ nombre: '  Pack 10  ', precio: '50', descripcion: '   ' }));
+  assert.equal(d.nombre, 'Pack 10');
   assert.equal(d.descripcion, null);
 });
 
@@ -61,7 +61,7 @@ test('los espacios se limpian y una descripción vacía es null, no ""', () => {
 
 test('editar y volver a guardar sin tocar nada no cambia el plan', () => {
   const guardado = {
-    id: 'plan-1', studioId: 's-1', nombre: 'Bono 10 clases', descripcion: 'Diez sesiones',
+    id: 'plan-1', studioId: 's-1', nombre: 'Pack 10 clases', descripcion: 'Diez sesiones',
     precio: 120, tipo: 'BONO', sesiones: 10, validezDias: 60, limiteSemanal: null, limiteMensual: null,
     tiposClaseIds: ['tc-1'], activo: true, ofertaHasta: null,
     periodicidadMeses: 1, matricula: 0,
@@ -101,8 +101,8 @@ test('dice QUÉ falta, no solo que no se puede', () => {
   assert.match(motivoNoGuardable(form({ nombre: 'X', precio: '-1' })) ?? '', /negativo/i);
 });
 
-test('un bono sin sesiones no se puede guardar: no daría derecho a nada', () => {
-  const f = form({ nombre: 'Bono', precio: '90', tipo: 'BONO' });
+test('un pack sin sesiones no se puede guardar: no daría derecho a nada', () => {
+  const f = form({ nombre: 'Pack', precio: '90', tipo: 'BONO' });
   assert.match(motivoNoGuardable(f) ?? '', /sesiones/i);
   assert.equal(motivoNoGuardable({ ...f, sesiones: '10' }), null);
 });
@@ -127,14 +127,14 @@ test('erroresPlan señala el campo, no una frase suelta', () => {
   const e = erroresPlan({ ...planVacio(), tipo: 'BONO' });
   assert.equal(e.nombre, 'Ponele un nombre a la tarifa');
   assert.equal(e.precio, 'Falta el precio');
-  assert.equal(e.sesiones, 'Un bono necesita cuántas sesiones incluye');
+  assert.equal(e.sesiones, 'Un pack necesita cuántas sesiones incluye');
 });
 
 test('⚠️ un 0 en caducidad es un error, no «sin caducidad»', () => {
   // `enteroPositivo` convierte "0" en null, que aguas abajo significa «no
   // caduca nunca» — lo contrario de lo que acaba de escribir la propietaria.
   // Vacío sí es «sin caducidad», y eso debe seguir siendo válido.
-  const base = { ...planVacio(), nombre: 'Bono', precio: '40', tipo: 'BONO' as const, sesiones: '4' };
+  const base = { ...planVacio(), nombre: 'Pack', precio: '40', tipo: 'BONO' as const, sesiones: '4' };
   assert.ok(erroresPlan({ ...base, validezDias: '0' }).validezDias);
   assert.ok(erroresPlan({ ...base, validezDias: '-5' }).validezDias);
   assert.equal(erroresPlan({ ...base, validezDias: '' }).validezDias, undefined);
@@ -161,16 +161,16 @@ test('motivoNoGuardable sigue diciendo lo mismo que antes, en el mismo orden', (
   assert.equal(motivoNoGuardable({ ...planVacio(), nombre: 'X', precio: '-1' }), 'El precio no puede ser negativo');
   assert.equal(
     motivoNoGuardable({ ...planVacio(), nombre: 'X', precio: '10', tipo: 'BONO' }),
-    'Un bono necesita cuántas sesiones incluye',
+    'Un pack necesita cuántas sesiones incluye',
   );
   assert.equal(motivoNoGuardable({ ...planVacio(), nombre: 'X', precio: '10' }), null);
 });
 
 // ── Resumen automático ───────────────────────────────────────────────────────
 
-test('resumenCondicionesPlan redacta el bono sin que nadie lo repita a mano', () => {
+test('resumenCondicionesPlan redacta el pack sin que nadie lo repita a mano', () => {
   const r = resumenCondicionesPlan({
-    ...planVacio(), tipo: 'BONO', nombre: 'Bono 4', precio: '40',
+    ...planVacio(), tipo: 'BONO', nombre: 'Pack 4', precio: '40',
     sesiones: '4', validezDias: '60',
   });
   assert.deepEqual(r, ['4 sesiones', 'Válido durante 60 días desde la compra']);
@@ -252,7 +252,7 @@ test('la periodicidad solo se guarda en una cuota; el resto queda en 1', () => {
   assert.equal(cuota.periodicidadMeses, 3);
   // Un bono no tiene ciclo que renovar: arrastrar un «cada 3 meses» que
   // ninguna pantalla enseñaría es dato muerto que algún día se leería.
-  const bono = formularioAPlan(form({ nombre: 'Bono', precio: '120', tipo: 'BONO', sesiones: '10', periodicidadMeses: '3' }));
+  const bono = formularioAPlan(form({ nombre: 'Pack', precio: '120', tipo: 'BONO', sesiones: '10', periodicidadMeses: '3' }));
   assert.equal(bono.periodicidadMeses, 1);
 });
 
@@ -272,9 +272,9 @@ test('el resumen para el cliente dice el ciclo REAL y que la matrícula es una v
   assert.ok(!resumenCondicionesPlan(form({ nombre: 'X', precio: '60' })).some(l => l.includes('atrícula')));
 });
 
-test('un bono con matrícula también la anuncia', () => {
+test('un pack con matrícula también la anuncia', () => {
   const lineas = resumenCondicionesPlan(form({
-    nombre: 'Bono', precio: '120', tipo: 'BONO', sesiones: '10', validezDias: '60', matricula: '25',
+    nombre: 'Pack', precio: '120', tipo: 'BONO', sesiones: '10', validezDias: '60', matricula: '25',
   }));
   assert.ok(lineas.some(l => l.includes('25 €')), lineas.join(' | '));
 });
@@ -417,16 +417,16 @@ test('una cuota que se llama «Clase suelta» avisa: cobraría cada mes', () => 
   assert.equal(tipoSugeridoPorNombre('Sesión única', 'MENSUAL'), 'PUNTUAL');
 });
 
-test('un «Bono» que no es bono avisa, sea cuota o clase suelta', () => {
-  assert.equal(tipoSugeridoPorNombre('Bono 10 clases', 'MENSUAL'), 'BONO');
-  assert.equal(tipoSugeridoPorNombre('Bono 10 clases', 'PUNTUAL'), 'BONO');
+test('un «Pack» que no es pack avisa, sea cuota o clase suelta', () => {
+  assert.equal(tipoSugeridoPorNombre('Pack 10 clases', 'MENSUAL'), 'BONO');
+  assert.equal(tipoSugeridoPorNombre('Pack 10 clases', 'PUNTUAL'), 'BONO');
 });
 
 test('sin contradicción no avisa (incluida una cuota «8 clases al mes»)', () => {
   assert.equal(tipoSugeridoPorNombre('Mensual ilimitado', 'MENSUAL'), null);
   assert.equal(tipoSugeridoPorNombre('8 clases al mes', 'MENSUAL'), null);
   assert.equal(tipoSugeridoPorNombre('Clase suelta', 'PUNTUAL'), null);
-  assert.equal(tipoSugeridoPorNombre('Bono 10 clases', 'BONO'), null);
+  assert.equal(tipoSugeridoPorNombre('Pack 10 clases', 'BONO'), null);
   assert.equal(tipoSugeridoPorNombre('', 'MENSUAL'), null);
 });
 
@@ -438,9 +438,9 @@ test('crear «Tarifa Clase Suelta» otra vez encuentra la que ya existe', () => 
 });
 
 test('mismo nombre pero otro tipo, o la propia tarifa al editarla, no es duplicado', () => {
-  const existentes = [{ id: 'a', nombre: 'Bono 10', tipo: 'BONO' as const }];
-  assert.equal(tarifaDuplicada('Bono 10', 'MENSUAL', existentes), null);
-  assert.equal(tarifaDuplicada('Bono 10', 'BONO', existentes, 'a'), null);
+  const existentes = [{ id: 'a', nombre: 'Pack 10', tipo: 'BONO' as const }];
+  assert.equal(tarifaDuplicada('Pack 10', 'MENSUAL', existentes), null);
+  assert.equal(tarifaDuplicada('Pack 10', 'BONO', existentes, 'a'), null);
   assert.equal(tarifaDuplicada('', 'BONO', existentes), null);
 });
 
@@ -448,7 +448,7 @@ import { precioSospechoso, agruparTiposClase } from './formulario.ts';
 
 const tar = (id: string, tipo: 'MENSUAL' | 'BONO' | 'PUNTUAL', precio: number, activo = true) => ({ id, tipo, precio, activo });
 
-test('precioSospechoso: 1010 € con bonos de 90 y 150 € → avisa con la más cara', () => {
+test('precioSospechoso: 1010 € con packs de 90 y 150 € → avisa con la más cara', () => {
   assert.deepEqual(precioSospechoso('1010', 'BONO', [tar('a', 'BONO', 90), tar('b', 'BONO', 150)]), { maxOtras: 150 });
 });
 test('precioSospechoso: un precio razonable, o poca referencia, o otro tipo, no avisa', () => {
@@ -492,7 +492,7 @@ test('máximo mensual: se combina con el semanal (los dos opcionales)', () => {
   assert.equal(sin.limiteMensual, null);
 });
 
-test('⚠️ máximo mensual: un bono o una clase suelta NUNCA lo guardan (la base lo rechaza con un CHECK)', () => {
+test('⚠️ máximo mensual: un pack o una clase suelta NUNCA lo guardan (la base lo rechaza con un CHECK)', () => {
   // Pasar de cuota a bono dejando el campo escrito no puede acabar en la columna.
   for (const tipo of ['BONO', 'PUNTUAL'] as const) {
     const d = formularioAPlan(form({ nombre: 'X', precio: '10', tipo, sesiones: '5', limiteMensual: '4' }));

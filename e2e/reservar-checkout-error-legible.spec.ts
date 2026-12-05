@@ -37,7 +37,7 @@ function fixtureConPlanes() {
   return {
     ...fixtureSociaLista(),
     planesTarifa: [
-      { id: 'p-b10', studioId: STUDIO_ID, nombre: 'Bono 10', tipo: 'BONO', precio: 175, sesiones: 10, activo: true },
+      { id: 'p-b10', studioId: STUDIO_ID, nombre: 'Pack 10', tipo: 'BONO', precio: 175, sesiones: 10, activo: true },
       { id: 'p-mes', studioId: STUDIO_ID, nombre: 'Ilimitado', tipo: 'MENSUAL', precio: 129, sesiones: null, activo: true },
     ],
   };
@@ -60,7 +60,7 @@ async function abrirYRomperElPago(page: Page, url: string) {
     if (await page.locator('#horario').waitFor({ timeout: 30_000 }).then(() => true).catch(() => false)) break;
   }
 
-  const boton = page.getByRole('button', { name: /Bono 10|Contratar|Elegir/ }).first();
+  const boton = page.getByRole('button', { name: /Pack 10|Contratar|Elegir/ }).first();
   await boton.scrollIntoViewIfNeeded();
   await boton.click({ timeout: 30_000 });
   await expect(avisoPago(page)).toBeVisible({ timeout: 30_000 });

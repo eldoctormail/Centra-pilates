@@ -137,8 +137,8 @@ export function evaluarListo(d: DatosListo, now: Date, puedeAbrir: (href: string
     id: 'venta', titulo: 'Algo que vender', bloquea: d.exigirPlan,
     estado: cubren.length > 0 ? 'OK' : 'FALTA',
     detalle: cubren.length > 0 ? ''
-      : vendibles.length > 0 ? 'Pedís bono para reservar y ninguno de tus planes a la venta cubre las clases de tu apertura.'
-      : d.exigirPlan ? 'Pedís bono para reservar y no tenés ningún plan a la venta.'
+      : vendibles.length > 0 ? 'Pedís pack para reservar y ninguno de tus planes a la venta cubre las clases de tu apertura.'
+      : d.exigirPlan ? 'Pedís pack para reservar y no tenés ningún plan a la venta.'
       : 'No tenés ningún plan a la venta.',
   });
 
@@ -147,7 +147,7 @@ export function evaluarListo(d: DatosListo, now: Date, puedeAbrir: (href: string
     id: 'stripe', titulo: 'Cobro online', bloquea: d.exigirPlan,
     estado: d.stripe === 'PUEDE' ? 'OK' : d.stripe === 'SIN_RESPUESTA' ? 'SIN_COMPROBAR' : 'FALTA',
     detalle: d.stripe === 'PUEDE' ? ''
-      : d.stripe === 'SIN_CUENTA' ? `${NOMBRE_PASARELA} sin conectar: nadie puede comprar un bono desde tu página.`
+      : d.stripe === 'SIN_CUENTA' ? `${NOMBRE_PASARELA} sin conectar: nadie puede comprar un pack desde tu página.`
       : d.stripe === 'NO_PUEDE' ? `${NOMBRE_PASARELA} está conectado pero aún no puede cobrar: termina la verificación en ${NOMBRE_PASARELA}.`
       : `${NOMBRE_PASARELA} no ha contestado. Volvé a comprobarlo en un momento.`,
   });

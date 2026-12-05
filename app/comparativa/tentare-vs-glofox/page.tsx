@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: 'Centra vs Glofox',
-    description: 'Precio, permanencia, plaza por reformer y sustitución de instructoras, comparados con lo que consta en la web pública de Glofox.',
+    description: 'Precio, permanencia, lugar por reformer y sustitución de instructoras, comparados con lo que consta en la web pública de Glofox.',
     url: urlDe(PATH),
   },
 };
@@ -29,11 +29,11 @@ export const metadata: Metadata = {
 const ROWS: ComparativaRow[] = [
   { feature: 'Precio público en la web', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA'], them: ['partial', 'Anuncia planes desde 99 USD/mes, en dólares; su web remite a pedir una demo para el precio'] },
   { feature: 'Sin permanencia', tentare: ['yes', 'Sí, mes a mes'], them: ['partial', 'No consta en su web pública'] },
-  { feature: 'Plaza por reformer individual', tentare: ['yes', 'Cada alumna reserva su reformer concreto, si la sala tiene sus puestos definidos'], them: ['partial', 'No consta en su web pública'] },
-  { feature: 'Lista de espera automática', tentare: ['yes', 'Por clase: la plaza que se libera pasa a la siguiente'], them: ['partial', 'No consta en su web pública'] },
+  { feature: 'Lugar por reformer individual', tentare: ['yes', 'Cada alumna reserva su reformer concreto, si la sala tiene sus puestos definidos'], them: ['partial', 'No consta en su web pública'] },
+  { feature: 'Lista de espera automática', tentare: ['yes', 'Por clase: el lugar que se libera pasa a la siguiente'], them: ['partial', 'No consta en su web pública'] },
   { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas, contacta y avisa; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['partial', 'No consta como función nativa en su web pública'] },
   { feature: 'App con la marca del estudio', tentare: ['yes', 'Con tu nombre, tu icono, tu logo y tus colores, en todos los planes; se instala desde el navegador'], them: ['yes', 'App con marca propia, según su web'] },
-  { feature: 'Reglas de reserva y cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, bono exigido y lista de espera se fijan por tipo de clase'], them: ['yes', 'Aforo, ventana de reserva y cancelación configurables por clase, según su web'] },
+  { feature: 'Reglas de reserva y cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, pack exigido y lista de espera se fijan por tipo de clase'], them: ['yes', 'Aforo, ventana de reserva y cancelación configurables por clase, según su web'] },
   { feature: 'Cobros con Stripe y domiciliación', tentare: ['yes', 'Stripe para la tarjeta; para la domiciliación, Centra genera la remesa SEPA que presentás en tu banco'], them: ['yes', 'Stripe y GoCardless, según su web'] },
   { feature: 'Empezar gratis, sin tarjeta', tentare: ['yes', 'Sí: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta'], them: ['partial', 'No consta en su web pública'] },
   { feature: 'Varias sedes en un panel único', tentare: ['yes', 'Una sola suscripción y un solo acceso, con datos aislados por sede (plan Cadena)'], them: ['yes', 'Plan para varias sedes y franquicias, según su web'] },
@@ -55,7 +55,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo pasar mis datos de Glofox a Centra?',
-    a: 'Sí, con el importador de Centra: te enseña un acta con lo importado antes de guardar nada y podés deshacerlo con un botón. Conviene exportar antes tus clientas, bonos y reservas desde Glofox.',
+    a: 'Sí, con el importador de Centra: te enseña un acta con lo importado antes de guardar nada y podés deshacerlo con un botón. Conviene exportar antes tus clientas, packs y reservas desde Glofox.',
   },
 ];
 
@@ -81,7 +81,7 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: 'Lo que cambia en un estudio con reformers',
     cuerpo: (
       <>
-        <p>En un estudio de reformer no vendés clases: vendés una máquina a una hora. Centra gestiona cada sala con su aforo y cada reformer con su plaza, con <Link href="/funcionalidades/plazas-fijas">plazas fijas</Link> para las alumnas de siempre y <Link href="/funcionalidades/lista-de-espera">lista de espera</Link> en cada clase.</p>
+        <p>En un estudio de reformer no vendés clases: vendés una máquina a una hora. Centra gestiona cada sala con su aforo y cada reformer con su lugar, con <Link href="/funcionalidades/plazas-fijas">lugares fijos</Link> para las alumnas de siempre y <Link href="/funcionalidades/lista-de-espera">lista de espera</Link> en cada clase.</p>
         <p>Cuando una instructora avisa de que no puede, <Link href="/funcionalidades/sustituciones">Centra busca quién la cubre</Link> según su disponibilidad, la contacta y avisa a las alumnas del cambio.</p>
       </>
     ),
@@ -107,7 +107,7 @@ export default function TentareVsGlofoxPage() {
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}
-      veredicto={<>Si tu estudio es de Pilates con reformers y equipo de instructoras, Centra encaja mejor: precio en euros publicado, sin permanencia, plaza por reformer y sustituciones. Glofox puede tener sentido si gestionás un centro de fitness de más volumen y ya trabajás con su ecosistema.</>}
+      veredicto={<>Si tu estudio es de Pilates con reformers y equipo de instructoras, Centra encaja mejor: precio en euros publicado, sin permanencia, lugar por reformer y sustituciones. Glofox puede tener sentido si gestionás un centro de fitness de más volumen y ya trabajás con su ecosistema.</>}
       footnote="Basado en la información pública de Glofox (www.glofox.com) a 29 de septiembre de 2026. «No consta» significa que su web pública no lo indica, no que no exista. Las funciones y precios cambian: verifica siempre con el proveedor."
       faq={FAQ}
     />

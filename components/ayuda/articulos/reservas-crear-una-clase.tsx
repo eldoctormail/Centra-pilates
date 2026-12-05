@@ -29,7 +29,7 @@ export default function Contenido() {
           reservarla. La hora de fin sale de la duración del tipo de clase hasta que la cambiás a mano, y si la clase
           cae fuera del horario de tu estudio ese día o en un cierre del centro te lo avisa, aunque podés crearla
           igual. En &ldquo;Cómo se reserva esta clase&rdquo; ves sus reglas: cuándo se abre y se cierra la reserva,
-          qué bono o plan hace falta, hasta cuándo se cancela sin perder la sesión y la lista de espera.
+          qué pack o plan hace falta, hasta cuándo se cancela sin perder la sesión y la lista de espera.
         </p>
       </AyudaPaso>
 

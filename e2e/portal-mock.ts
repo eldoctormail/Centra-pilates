@@ -89,8 +89,8 @@ const HISTORIAL_BASE = Array.from({ length: 12 }, (_, i) => {
 
 // Catálogo del estudio: un bono acotado a Reformer, uno libre y un mensual.
 const PLANES = [
-  { id: 'plan-b10', studioId: STUDIO_ID, nombre: 'Bono 10', descripcion: null, precio: 175, tipo: 'BONO', sesiones: 10, activo: true, validezDias: 90, limiteSemanal: null, tiposClaseIds: ['tc-1'] },
-  { id: 'plan-b5', studioId: STUDIO_ID, nombre: 'Bono 5', descripcion: null, precio: 95, tipo: 'BONO', sesiones: 5, activo: true, validezDias: 60, limiteSemanal: null },
+  { id: 'plan-b10', studioId: STUDIO_ID, nombre: 'Pack 10', descripcion: null, precio: 175, tipo: 'BONO', sesiones: 10, activo: true, validezDias: 90, limiteSemanal: null, tiposClaseIds: ['tc-1'] },
+  { id: 'plan-b5', studioId: STUDIO_ID, nombre: 'Pack 5', descripcion: null, precio: 95, tipo: 'BONO', sesiones: 5, activo: true, validezDias: 60, limiteSemanal: null },
   { id: 'plan-mes', studioId: STUDIO_ID, nombre: 'Ilimitado', descripcion: 'Clases ilimitadas', precio: 129, tipo: 'MENSUAL', sesiones: null, activo: true },
   { id: 'plan-suelta', studioId: STUDIO_ID, nombre: 'Clase suelta', descripcion: null, precio: 20, tipo: 'PUNTUAL', sesiones: 1, activo: true },
 ];
@@ -109,8 +109,8 @@ const PLAZA_FIJA = {
 
 // Uno cobrado con factura (enseña «PDF») y uno pendiente (enseña «Pagar»).
 const RECIBOS = [
-  { id: 'rec-1', studioId: STUDIO_ID, socioId: SOCIA.socioId, concepto: 'Bono 10', importe: 175, estado: 'COBRADO', fechaVencimiento: '2026-07-01', fechaCobro: '2026-07-01', metodoCobro: 'TARJETA' },
-  { id: 'rec-2', studioId: STUDIO_ID, socioId: SOCIA.socioId, concepto: 'Bono 10', importe: 175, estado: 'PENDIENTE', fechaVencimiento: '2026-08-01', fechaCobro: null, metodoCobro: null },
+  { id: 'rec-1', studioId: STUDIO_ID, socioId: SOCIA.socioId, concepto: 'Pack 10', importe: 175, estado: 'COBRADO', fechaVencimiento: '2026-07-01', fechaCobro: '2026-07-01', metodoCobro: 'TARJETA' },
+  { id: 'rec-2', studioId: STUDIO_ID, socioId: SOCIA.socioId, concepto: 'Pack 10', importe: 175, estado: 'PENDIENTE', fechaVencimiento: '2026-08-01', fechaCobro: null, metodoCobro: null },
 ];
 const FACTURAS = [
   { id: 'fac-1', studioId: STUDIO_ID, reciboId: 'rec-1', numero: 'F-2026-001', fecha: '2026-07-01', baseImponible: 144.63, iva: 30.37, total: 175 },
@@ -130,7 +130,7 @@ const AVISOS_BASE = [
   { id: 'n-2', title: 'María Soler cubre el viernes', body: 'Tu Barre Sculpt del 31 de julio mantiene hora y sala.',
     deepLink: null, category: 'clases', priority: 'NORMAL', eventType: 'clase.sustituida',
     resourceType: null, resourceId: null, readAt: null, createdAt: haceHoras(26) },
-  { id: 'n-3', title: 'Te quedan 8 sesiones', body: 'Tu Bono 10 caduca el 30 de septiembre.',
+  { id: 'n-3', title: 'Te quedan 8 sesiones', body: 'Tu Pack 10 caduca el 30 de septiembre.',
     deepLink: null, category: 'pagos', priority: 'NORMAL', eventType: 'bono.por_agotarse',
     resourceType: null, resourceId: null, readAt: haceHoras(40), createdAt: haceHoras(50) },
   { id: 'n-4', title: 'Nuevo taller el 12 de agosto', body: 'El descanso también es entrenamiento. 8 lugares.',

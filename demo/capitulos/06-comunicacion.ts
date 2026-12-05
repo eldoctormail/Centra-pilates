@@ -36,7 +36,7 @@ export const comunicacion: Capitulo = {
       await g.clic(page.locator('#fila-herramienta-avisos-del-movil'));
       await page.getByRole('heading', { name: 'Avisos en el celular', exact: true }).waitFor();
     });
-    await g.mientras('Arriba elegís con cuánta antelación llega el primer recordatorio y el segundo, el de justo antes de la clase. Debajo hay un aviso por cada situación: reserva confirmada, plaza libre en la lista de espera, bono a punto de caducar y muchos más.', async () => {
+    await g.mientras('Arriba elegís con cuánta antelación llega el primer recordatorio y el segundo, el de justo antes de la clase. Debajo hay un aviso por cada situación: reserva confirmada, plaza libre en la lista de espera, pack a punto de caducar y muchos más.', async () => {
       await g.ir(page.getByLabel('Primer recordatorio'));
       await g.ir(page.getByLabel('Segundo recordatorio'));
     });

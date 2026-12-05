@@ -79,7 +79,7 @@ export function HistorialDinero({ studioId, socioId }: { studioId: string; socio
         <details className="group">
           <summary className="cursor-pointer select-none text-[13px] font-medium text-brand-medio hover:underline">Qué se registra</summary>
           <p className="mt-1.5 text-xs">
-            Cada vez que alguien de tu equipo crea, cambia o borra un recibo, una cuota o bono, un plan o un ingreso
+            Cada vez que alguien de tu equipo crea, cambia o borra un recibo, una cuota o pack, un plan o un ingreso
             manual, pide un reembolso, le devuelve a mano el dinero de un cobro, marca un recibo como devuelto por el banco,
             como cobrado a mano o como cobrado por el banco, lo vuelve a pasar por el banco, vende una clase suelta en el
             calendario, lanza un cobro con el método de pago guardado («Cobrar con su tarjeta» o aprobar una propuesta en
@@ -169,13 +169,13 @@ export function HistorialDinero({ studioId, socioId }: { studioId: string; socio
           </ul>
 
           {filas.length === 0 && (
-            <p className="text-sm text-muted-foreground">Solo hay descuentos de sesión de bonos en esta página.</p>
+            <p className="text-sm text-muted-foreground">Solo hay descuentos de sesión de packs en esta página.</p>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
               <input type="checkbox" checked={verRutina} onChange={e => setVerRutina(e.target.checked)} />
-              Mostrar también los descuentos de sesión de los bonos{!verRutina && ocultas > 0 ? ` (${ocultas} ocultos)` : ''}
+              Mostrar también los descuentos de sesión de los packs{!verRutina && ocultas > 0 ? ` (${ocultas} ocultos)` : ''}
             </label>
             {hayMas && (
               <button

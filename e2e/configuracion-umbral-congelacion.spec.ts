@@ -83,16 +83,16 @@ test.describe('Cobrar a partir de la falta N', () => {
   });
 });
 
-test.describe('Congelar una cuota o un bono', () => {
+test.describe('Congelar una cuota o un pack', () => {
   test('de serie se puede congelar sin tope; poner un máximo se guarda con sus días', async ({ page }) => {
     const { patches } = await abrir(page, 'configuracion?tab=cobros');
     await expect(valor(page, 'congelar-una-cuota')).toHaveText('se puede, sin tope', { timeout: 30_000 });
     await page.locator('#congelar-una-cuota').click();
-    await expect(cajon(page).getByText('Cada día congelado alarga su cuota o bono, sin límite: como hasta ahora.')).toBeVisible();
+    await expect(cajon(page).getByText('Cada día congelado alarga su cuota o pack, sin límite: como hasta ahora.')).toBeVisible();
 
     await cajon(page).getByRole('switch', { name: 'Poner un máximo de días de congelación' }).click();
     await cajon(page).getByLabel('Máximo de días por congelación').fill('20');
-    await expect(cajon(page).getByText('Si un cliente está congelada 40 días, su cuota o bono se alarga como máximo 20.')).toBeVisible();
+    await expect(cajon(page).getByText('Si un cliente está congelada 40 días, su cuota o pack se alarga como máximo 20.')).toBeVisible();
     await guardar(page).click();
     await expect(page.getByText('Guardada la política de congelación')).toBeVisible({ timeout: 15_000 });
     expect(patches).toEqual([{ congelacion_permitida: true, congelacion_max_dias: 20 }]);
@@ -103,8 +103,8 @@ test.describe('Congelar una cuota o un bono', () => {
     const { patches } = await abrir(page, 'configuracion?tab=cobros', { fila: { congelacion_max_dias: 15 } });
     await expect(valor(page, 'congelar-una-cuota')).toHaveText('alarga hasta 15 días', { timeout: 30_000 });
     await page.locator('#congelar-una-cuota').click();
-    await cajon(page).getByRole('switch', { name: 'Se pueden congelar cuotas y bonos' }).click();
-    await expect(cajon(page).getByText('Nadie del equipo podrá congelar una cuota o un bono mientras esté apagado.')).toBeVisible();
+    await cajon(page).getByRole('switch', { name: 'Se pueden congelar cuotas y packs' }).click();
+    await expect(cajon(page).getByText('Nadie del equipo podrá congelar una cuota o un pack mientras esté apagado.')).toBeVisible();
     await guardar(page).click();
     await expect(page.getByText('Guardada la política de congelación')).toBeVisible({ timeout: 15_000 });
     expect(patches).toEqual([{ congelacion_permitida: false, congelacion_max_dias: null }]);
@@ -115,7 +115,7 @@ test.describe('Congelar una cuota o un bono', () => {
     const { patches } = await abrir(page, 'configuracion?tab=cobros', { fallo: true });
     await expect(valor(page, 'congelar-una-cuota')).toHaveText('se puede, sin tope', { timeout: 30_000 });
     await page.locator('#congelar-una-cuota').click();
-    await cajon(page).getByRole('switch', { name: 'Se pueden congelar cuotas y bonos' }).click();
+    await cajon(page).getByRole('switch', { name: 'Se pueden congelar cuotas y packs' }).click();
     await guardar(page).click();
     await expect(cajon(page).getByRole('alert')).toBeVisible();
     expect(patches.length, 'se intentó guardar').toBeGreaterThan(0);

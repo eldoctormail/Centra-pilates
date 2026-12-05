@@ -68,7 +68,7 @@ const pestana = (page: Page, nombre: string) => page.getByRole('tab', { name: no
 
 test('pestañas por tema; el Resumen lleva las cifras del periodo y las de hoy', async ({ page }) => {
   await abrir(page);
-  for (const nombre of ['Resumen', 'Dinero', 'Clases', 'Clientes', 'Bonos']) {
+  for (const nombre of ['Resumen', 'Dinero', 'Clases', 'Clientes', 'Packs']) {
     await expect(pestana(page, nombre)).toBeVisible({ timeout: 30_000 });
   }
   await expect(pestana(page, 'Resumen')).toHaveAttribute('aria-selected', 'true');
@@ -76,18 +76,18 @@ test('pestañas por tema; el Resumen lleva las cifras del periodo y las de hoy',
   const hoyEn = page.getByTestId('informe-hoy');
   await expect(hoyEn.getByRole('link', { name: 'Sin renovar' })).toContainText('1');
   await expect(hoyEn.getByRole('link', { name: 'Activas sin venir' })).toContainText('1');
-  await expect(hoyEn.getByRole('link', { name: 'Bonos por caducar' })).toContainText('1 sesión sin usar');
+  await expect(hoyEn.getByRole('link', { name: 'Packs por caducar' })).toContainText('1 sesión sin usar');
   // Lo de las otras pestañas está, pero no se ve (sale al imprimir).
   await expect(page.getByTestId('informe-bonos')).toBeHidden();
 });
 
-test('Bonos: los que hay, lo que queda y los que caducan con sesiones, cada uno a su ficha', async ({ page }) => {
+test('Packs: los que hay, lo que queda y los que caducan con sesiones, cada uno a su ficha', async ({ page }) => {
   await abrir(page);
-  await pestana(page, 'Bonos').click({ timeout: 30_000 });
+  await pestana(page, 'Packs').click({ timeout: 30_000 });
   const bloque = page.getByTestId('informe-bonos');
   await expect(bloque).toBeVisible();
   // Bono de María (6) y clase suelta de Carmen (1); el de Laura ya caducó.
-  await expect(bloque).toContainText(/Bonos en uso\s*2/);
+  await expect(bloque).toContainText(/Packs en uso\s*2/);
   await expect(bloque).toContainText(/Sesiones por dar\s*7/);
   const caducan = page.getByTestId('informe-bonos-caducan');
   await expect(caducan.getByRole('listitem')).toHaveCount(1);
@@ -117,25 +117,25 @@ test('Clientes en riesgo: las mismas listas que los filtros de Clientes, y enlaz
 
 test('la pestaña vive en la URL: recargar vuelve a la misma', async ({ page }) => {
   await abrir(page);
-  await pestana(page, 'Bonos').click({ timeout: 30_000 });
+  await pestana(page, 'Packs').click({ timeout: 30_000 });
   await expect(page).toHaveURL(/\/informes\?pestana=bonos$/);
   await page.reload();
-  await expect(pestana(page, 'Bonos')).toHaveAttribute('aria-selected', 'true', { timeout: 30_000 });
+  await expect(pestana(page, 'Packs')).toHaveAttribute('aria-selected', 'true', { timeout: 30_000 });
   await expect(page.getByTestId('informe-bonos')).toBeVisible();
   await pestana(page, 'Resumen').click();
   await expect(page).toHaveURL(/\/informes$/);
 });
 
-test('si las suscripciones no llegan, ni cifras de bonos ni listas de riesgo: un aviso', async ({ page }) => {
+test('si las suscripciones no llegan, ni cifras de packs ni listas de riesgo: un aviso', async ({ page }) => {
   const { pedidasSuscripciones } = await abrir(page, { suscripcionesFallan: true });
-  await expect(pestana(page, 'Bonos')).toBeVisible({ timeout: 30_000 });
+  await expect(pestana(page, 'Packs')).toBeVisible({ timeout: 30_000 });
   expect(pedidasSuscripciones()).toBeGreaterThan(0);
-  await expect(page.getByTestId('informe-hoy').getByRole('link', { name: 'Bonos por caducar' })).toContainText('No se ha podido cargar');
+  await expect(page.getByTestId('informe-hoy').getByRole('link', { name: 'Packs por caducar' })).toContainText('No se ha podido cargar');
 
-  await pestana(page, 'Bonos').click();
+  await pestana(page, 'Packs').click();
   const bloque = page.getByTestId('informe-bonos');
-  await expect(bloque.getByRole('alert')).toContainText('No se han podido cargar los bonos');
-  await expect(bloque).not.toContainText('Bonos en uso');
+  await expect(bloque.getByRole('alert')).toContainText('No se han podido cargar los packs');
+  await expect(bloque).not.toContainText('Packs en uso');
   await expect(page.getByTestId('informe-bonos-caducan')).toHaveCount(0);
 
   await pestana(page, 'Clientes').click();

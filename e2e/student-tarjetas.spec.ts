@@ -18,7 +18,7 @@ async function montar(page: Page, o: { borrar?: { status: number; body: unknown 
   await sembrarSociaLista(page);
   const f = fixtureSociaLista() as unknown as Record<string, Record<string, unknown> | unknown[]>;
   Object.assign(f.studio as Record<string, unknown>, { stripeAccountId: 'acct_test_123' });
-  f.planesTarifa = [{ id: 'plan-bono8', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
+  f.planesTarifa = [{ id: 'plan-bono8', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true }];
   // Los page.route propios, SIEMPRE después del andamiaje.
   await page.route('**/api/public/studio-data', (r) => r.fulfill(json(f)));
   await page.route((u) => u.pathname === '/api/notifications', (r) => r.fulfill(json({ items: [], unread: 0 })));

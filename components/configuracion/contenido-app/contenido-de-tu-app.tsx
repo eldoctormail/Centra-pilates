@@ -488,14 +488,14 @@ function VacioTarjetas({ creando, onNueva }: { creando: boolean; onNueva: () => 
       </span>
       <h3 className="text-[24px] font-semibold tracking-tight text-foreground">Pon tarjetas en el inicio de su app</h3>
       <p className="max-w-[52ch] text-[14.5px] text-muted-foreground">
-        Una foto con un título, debajo de su próxima clase. Sirven para anunciar un taller, un bono o tu Instagram. Si no ponés ninguna, esa parte no sale en su app.
+        Una foto con un título, debajo de su próxima clase. Sirven para anunciar un taller, un pack o tu Instagram. Si no ponés ninguna, esa parte no sale en su app.
       </p>
       <div className="rounded-2xl border border-border bg-card p-4">
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Ejemplos</p>
         <ul className="space-y-2 text-[13.5px] text-foreground">
           {[
             ['Taller de suelo pélvico el sábado', 'y, al tocarla, a reservar.'],
-            ['Bono de 10 clases con un 10 % menos', 'y, al tocarla, a comprarlo.'],
+            ['Pack de 10 clases con un 10 % menos', 'y, al tocarla, a comprarlo.'],
             ['Seguinos en Instagram', 'y, al tocarla, a tu perfil.'],
           ].map(([b, r]) => (
             <li key={b} className="flex items-start gap-2">

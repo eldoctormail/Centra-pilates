@@ -547,7 +547,7 @@ export type CampoMembresia = 'email' | 'plan' | 'sesiones' | 'fecha_inicio' | 'f
 export const CAMPOS_MEMBRESIA: CampoMeta2[] = [
   { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
   { campo: 'plan', etiqueta: 'Plan / Tarifa', obligatorio: true },
-  { campo: 'sesiones', etiqueta: 'Sesiones restantes (bono)', obligatorio: false },
+  { campo: 'sesiones', etiqueta: 'Sesiones restantes (pack)', obligatorio: false },
   { campo: 'fecha_inicio', etiqueta: 'Fecha de inicio', obligatorio: false },
   { campo: 'fecha_fin', etiqueta: 'Fecha de fin', obligatorio: false },
   { campo: 'estado', etiqueta: 'Estado', obligatorio: false },
@@ -561,10 +561,10 @@ const SINONIMOS_MEMBRESIA: Record<CampoMembresia, string[]> = {
   // su export de clientas traía «Remaining» y «Expiration Date» pero ningún
   // plan, así que el bloque de bonos no se derivaba y los saldos se quedaban
   // fuera («No se importan estas columnas…»). Visto en la evaluación del 13-sep.
-  plan: ['plan', 'tarifa', 'membresia', 'membership', 'membership name', 'membership type', 'plan name', 'bono', 'abono', 'nombre del bono', 'nombre del abono', 'class pack', 'pack', 'producto', 'suscripcion', 'subscription', 'paquete', 'pricing option', 'pricing options', 'pricing option name'],
+  plan: ['plan', 'tarifa', 'membresia', 'membership', 'membership name', 'membership type', 'plan name', 'bono', 'abono', 'nombre del pack', 'nombre del abono', 'class pack', 'pack', 'producto', 'suscripcion', 'subscription', 'paquete', 'pricing option', 'pricing options', 'pricing option name'],
   // Momence exporta "Credits Remaining"; Eversports, "Remaining"; Timp, "Sesiones
   // disponibles". Sin estos sinónimos el bono entraba sin saldo (= sin sesiones).
-  sesiones: ['sesiones', 'sesiones restantes', 'sesiones disponibles', 'clases restantes', 'clases disponibles', 'saldo', 'saldo restante', 'creditos', 'creditos restantes', 'credits', 'credits remaining', 'remaining credits', 'sessions', 'sessions remaining', 'restantes', 'remaining', 'bonos restantes'],
+  sesiones: ['sesiones', 'sesiones restantes', 'sesiones disponibles', 'clases restantes', 'clases disponibles', 'saldo', 'saldo restante', 'creditos', 'creditos restantes', 'credits', 'credits remaining', 'remaining credits', 'sessions', 'sessions remaining', 'restantes', 'remaining', 'packs restantes'],
   fecha_inicio: ['fecha inicio', 'fecha de inicio', 'inicio', 'alta', 'fecha de alta', 'fecha compra', 'fecha de compra', 'start', 'start date', 'purchase date', 'desde'],
   // "Expiry Date" (Momence/bsport) y "Valid until" (Eversports) no casaban con
   // "expira": el bono se importaba sin caducidad y no vencía nunca.
@@ -681,7 +681,7 @@ export function validarFilasMembresia(
       return {
         ...base,
         estado: 'error' as const,
-        motivo: `No entiendo el saldo «${sesionesRaw}». Dejalo en un número (4) o vacío para dar el bono completo.`,
+        motivo: `No entiendo el saldo «${sesionesRaw}». Dejalo en un número (4) o vacío para dar el pack completo.`,
       };
     }
     return { ...base, estado: 'ok' as const };

@@ -115,10 +115,10 @@ test('un CSV de clientes NO se clasifica como recuperaciones', () => {
   if (r.tipo === 'ok') assert.equal(r.analisis.entidad, 'socias');
 });
 
-test('un CSV de bonos NO se clasifica como recuperaciones', () => {
+test('un CSV de packs NO se clasifica como recuperaciones', () => {
   const r = clasificarArchivoDeterminista(
-    { nombre: 'bonos.csv', contenido: 'Email;Plan;Credits Remaining;Expiry Date\nmaria@test.com;Bono 10;4;31/12/2026\n' },
-    { planes: ['Bono 10'], instructores: [], salas: [], servicios: [] },
+    { nombre: 'bonos.csv', contenido: 'Email;Plan;Credits Remaining;Expiry Date\nmaria@test.com;Pack 10;4;31/12/2026\n' },
+    { planes: ['Pack 10'], instructores: [], salas: [], servicios: [] },
   );
   assert.equal(r.tipo, 'ok');
   if (r.tipo === 'ok') assert.equal(r.analisis.entidad, 'membresias');

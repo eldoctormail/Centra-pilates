@@ -65,7 +65,7 @@ const params = { studioId: 'studio-1', reciboId: 'rec-1' };
 /** El snapshot que quedó escrito en el recibo. */
 const snapshot = (u: Record<string, Fila[]>) => u.recibos[0];
 
-test('bono agotado: recargá Y deja constancia de que el saldo previo era 0', async () => {
+test('pack agotado: recargá Y deja constancia de que el saldo previo era 0', async () => {
   const { admin, updates, rpcs } = fakeAdmin({
     sus: { id: 'sus-1', plan_id: 'plan-1', sesiones_restantes: 0, fecha_fin: '2026-09-01', estado: 'EXPIRADA' },
     plan: BONO,
@@ -91,7 +91,7 @@ test('bono agotado: recargá Y deja constancia de que el saldo previo era 0', as
   assert.equal(s.entrega_fecha_fin_despues, '2026-09-01');
 });
 
-test('I-6 · bono con saldo: AHORA sí entrega, sumando en vez de no hacer nada', async () => {
+test('I-6 · pack con saldo: AHORA sí entrega, sumando en vez de no hacer nada', async () => {
   // Antes esto devolvía `aplicada: false` sin tocar nada: el dinero cobrado y el
   // servicio sin entregar, registrado en una columna que no mira ninguna alerta.
   // El guard `sesiones_restantes !== 0` confundía "ya lo recargué" con "todavía
@@ -249,7 +249,7 @@ test('recibo sin suscripción (una penalización): NINGUNA, no en blanco', async
 
 // ── Venta inicial vs renovación ──────────────────────────────────────────────
 
-test('⚠️ cobrar la PRIMERA venta de un bono NO regala otra tanda de sesiones', async () => {
+test('⚠️ cobrar la PRIMERA venta de un pack NO regala otra tanda de sesiones', async () => {
   // Recepción asigna un «Bono 10» desde la ficha: `assignPlan` crea la
   // suscripción YA con sus 10 sesiones y un recibo PENDIENTE. Pulsar «Cobrar
   // online» entraba aquí, `renovar_bono_idempotente` SUMA, y la socia acababa
@@ -411,7 +411,7 @@ test('créditos: los tres confirmadores de cobro de servidor pasan por aplicarRe
 
 // ── Cuando la entrega NO se pudo: quien cobra a mano tiene que saberlo ────────
 
-test('bono: si la recarga falla, el resultado lo dice (`fallo`) y NO se da por entregada', async () => {
+test('pack: si la recarga falla, el resultado lo dice (`fallo`) y NO se da por entregada', async () => {
   const { admin } = fakeAdmin({
     sus: { id: 'sus-1', plan_id: 'plan-1', sesiones_restantes: 0, fecha_fin: null, estado: 'ACTIVA' },
     plan: BONO, rpcError: 'deadlock detected',

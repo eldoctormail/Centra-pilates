@@ -12,12 +12,12 @@ import type { ProductoTienda } from './tienda.ts';
 
 const HOY = '2026-10-07'; // miércoles
 const bono = (extra: Partial<Bono> = {}): Bono => ({
-  id: 'b1', nombre: 'Bono 8 sesiones', creditosTotales: 8, creditosUsados: 5, compradoEn: '2026-10-01', expiraEn: '2026-10-31',
+  id: 'b1', nombre: 'Pack 8 sesiones', creditosTotales: 8, creditosUsados: 5, compradoEn: '2026-10-01', expiraEn: '2026-10-31',
   estado: 'activo', precio: 96, tipoPlan: 'BONO', sesionesDelPlan: 8, ...extra,
 });
 const cuota = (extra: Partial<Bono> = {}): Bono => bono({ id: 'q1', nombre: 'Mensual', creditosTotales: Infinity, creditosUsados: 0, tipoPlan: 'MENSUAL', ...extra });
 
-test('esBonoDeSesiones: solo un bono vivo de sesiones, nunca la cuota ni uno caducado', () => {
+test('esBonoDeSesiones: solo un pack vivo de sesiones, nunca la cuota ni uno caducado', () => {
   assert.equal(esBonoDeSesiones(bono()), true);
   assert.equal(esBonoDeSesiones(cuota()), false);
   assert.equal(esBonoDeSesiones(bono({ estado: 'expirado' })), false);
@@ -25,7 +25,7 @@ test('esBonoDeSesiones: solo un bono vivo de sesiones, nunca la cuota ni uno cad
 
 const clase = (id: string, fecha: string, hora: string) => ({ id, fecha, hora, inicio: `${fecha}T${hora}:00+02:00`, fin: `${fecha}T${hora}:50+02:00` });
 
-test('reservadasConBono: solo las confirmadas, de ESTE bono y sin terminar', () => {
+test('reservadasConBono: solo las confirmadas, de ESTE pack y sin terminar', () => {
   const clases = [clase('c1', '2026-10-08', '10:00'), clase('c2', '2026-10-09', '10:00'), clase('c3', '2026-10-06', '10:00'), clase('c4', '2026-10-10', '10:00')];
   const reservas = [
     { id: 'r1', claseId: 'c1', estado: 'confirmada' as const, bonoId: 'b1' },
@@ -40,9 +40,9 @@ test('reservadasConBono: solo las confirmadas, de ESTE bono y sin terminar', () 
 
 test('textoReservadas: una, dos y más', () => {
   assert.equal(textoReservadas([]), null);
-  assert.equal(textoReservadas([{ fecha: '2026-10-08' }]), 'Ya reservada con este bono: jue 8');
-  assert.equal(textoReservadas([{ fecha: '2026-10-08' }, { fecha: '2026-10-09' }]), 'Ya reservadas con este bono: jue 8 y vie 9');
-  assert.equal(textoReservadas([{ fecha: '2026-10-08' }, { fecha: '2026-10-09' }, { fecha: '2026-10-12' }, { fecha: '2026-10-13' }]), 'Ya reservadas con este bono: jue 8, vie 9 y 2 más');
+  assert.equal(textoReservadas([{ fecha: '2026-10-08' }]), 'Ya reservada con este pack: jue 8');
+  assert.equal(textoReservadas([{ fecha: '2026-10-08' }, { fecha: '2026-10-09' }]), 'Ya reservadas con este pack: jue 8 y vie 9');
+  assert.equal(textoReservadas([{ fecha: '2026-10-08' }, { fecha: '2026-10-09' }, { fecha: '2026-10-12' }, { fecha: '2026-10-13' }]), 'Ya reservadas con este pack: jue 8, vie 9 y 2 más');
 });
 
 test('textoSirvePara: sin tipos es cualquier clase; con tipos, sus nombres', () => {
@@ -58,14 +58,14 @@ test('textoCaducidadHeroe', () => {
   assert.equal(textoCaducidadHeroe({ expiraEn: null }, HOY), 'Sin caducidad');
 });
 
-test('avisoBono: caduca pronto o le queda poco, sumando sus bonos; nunca «Renová» ni «Te quedan»', () => {
+test('avisoBono: caduca pronto o le queda poco, sumando sus packs; nunca «Renová» ni «Te quedan»', () => {
   assert.equal(avisoBono([bono()], bono(), HOY), null);
   const pocas = bono({ creditosUsados: 7 });
-  assert.equal(avisoBono([pocas], pocas, HOY), 'Una sesión más y se acaba tu bono.');
+  assert.equal(avisoBono([pocas], pocas, HOY), 'Una sesión más y se acaba tu pack.');
   // Con otro bono con saldo, no le queda poco.
   assert.equal(avisoBono([pocas, bono({ id: 'b2', creditosUsados: 2 })], pocas, HOY), null);
   const caduca = bono({ expiraEn: '2026-10-10' });
-  assert.equal(avisoBono([caduca], caduca, HOY), 'Tu bono caduca en 3 días: las sesiones que no uses se pierden.');
+  assert.equal(avisoBono([caduca], caduca, HOY), 'Tu pack caduca en 3 días: las sesiones que no uses se pierden.');
   for (const t of [avisoBono([pocas], pocas, HOY), avisoBono([caduca], caduca, HOY)]) {
     assert.ok(!/Renová|Te quedan/.test(t ?? ''));
   }
@@ -94,7 +94,7 @@ test('textoUltimoRecibo: el último de esa cuota, con la palabra de /pagos', () 
 });
 
 const producto = (extra: Partial<ProductoTienda>): ProductoTienda => ({
-  id: 'x', familia: 'bono', nombre: 'Bono 5', descripcion: null, precio: 65, sesiones: 5, validezDias: null, duracionMin: null,
+  id: 'x', familia: 'bono', nombre: 'Pack 5', descripcion: null, precio: 65, sesiones: 5, validezDias: null, duracionMin: null,
   limiteSemanal: null, imagenUrl: null, periodicidadMeses: null, tiposClaseIds: [], limitePorTipo: {}, ...extra,
 });
 
@@ -111,7 +111,7 @@ test('masParaCuota: solo lo que da clases que la cuota NO incluye; con una cuota
   assert.deepEqual(masParaCuota({ tiposClaseIds: [] }, productos, ['ref', 'barre'], {}), { productos: [], noIncluye: [] });
 });
 
-test('precioPorClaseDe: solo con UN recibo cobrado, sin devolver, sin renovar y en un bono con sesiones', () => {
+test('precioPorClaseDe: solo con UN recibo cobrado, sin devolver, sin renovar y en un pack con sesiones', () => {
   const plan = { tipo: 'BONO', sesiones: 8 };
   const cobrado = { estado: 'COBRADO', importe: 96 };
   assert.equal(precioPorClaseDe(plan, false, [cobrado]), 12);
@@ -132,10 +132,10 @@ test('textoPrecioPorClase', () => {
   assert.equal(textoPrecioPorClase({ precioPorClase: null }), null);
 });
 
-test('el payload trae lo que el héroe y la cuota necesitan: el bono que pagó cada reserva, el precio por clase y la baja al vencer', () => {
+test('el payload trae lo que el héroe y la cuota necesitan: el pack que pagó cada reserva, el precio por clase y la baja al vencer', () => {
   const d = {
     studio: { id: 'st' },
-    planesTarifa: [{ id: 'p8', nombre: 'Bono 8', sesiones: 8, precio: 96, tipo: 'BONO' }, { id: 'pm', nombre: 'Mensual', sesiones: null, precio: 69, tipo: 'MENSUAL' }],
+    planesTarifa: [{ id: 'p8', nombre: 'Pack 8', sesiones: 8, precio: 96, tipo: 'BONO' }, { id: 'pm', nombre: 'Mensual', sesiones: null, precio: 69, tipo: 'MENSUAL' }],
     socia: {
       socio: { id: 'soc' },
       suscripciones: [

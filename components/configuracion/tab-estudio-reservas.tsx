@@ -276,8 +276,8 @@ export function FormReservar({ excepciones, ...props }: PropsCajonRegla) {
     <>
       <div className={CUERPO}>
         <InterruptorCampo
-          titulo="Exigir plan o bono activo para reservar"
-          detalle="Sin suscripción activa ni bono con sesiones, no puede reservar."
+          titulo="Exigir plan o pack activo para reservar"
+          detalle="Sin suscripción activa ni pack con sesiones, no puede reservar."
           on={form.reservaExigirPlan}
           onChange={v => cambiar('reservaExigirPlan', v)}
         />
@@ -428,7 +428,7 @@ export function FormCancelarYRecuperar({ excepciones, ...props }: PropsCajonRegl
           )}
         </Campo>
         <InterruptorCampo
-          titulo="Devolver la sesión del bono en cancelaciones tardías"
+          titulo="Devolver la sesión del pack en cancelaciones tardías"
           detalle="Desactivado: pierde la sesión, y el lugar se libera igual (recomendado)."
           on={form.cancelacionDevolverBonoTardia}
           onChange={v => cambiar('cancelacionDevolverBonoTardia', v)}

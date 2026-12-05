@@ -66,7 +66,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Un matiz importante: si quien llena la clase valle es una alumna con abono que antes venía a las 19:00, no ingresás más, solo cambiás su plaza de hora. Eso merece la pena si la de las 19:00 tiene lista de espera, porque liberas un sitio que otra va a pagar. Si no la tiene, moviste a una alumna sin ganar nada.',
+          texto: 'Un matiz importante: si quien llena la clase valle es una alumna con abono que antes venía a las 19:00, no ingresás más, solo cambiás su lugar de hora. Eso merece la pena si la de las 19:00 tiene lista de espera, porque liberas un sitio que otra va a pagar. Si no la tiene, moviste a una alumna sin ganar nada.',
         },
       ],
     },
@@ -125,7 +125,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Ofrecela como clase de prueba',
-              texto: 'Si das una primera clase gratis o con precio especial, que sea en la franja que tiene sitio. Quien prueba encuentra plaza y vos no quitás plazas en hora punta.',
+              texto: 'Si das una primera clase gratis o con precio especial, que sea en la franja que tiene sitio. Quien prueba encuentra lugar y vos no quitás lugares en hora punta.',
             },
             {
               titulo: 'Ponele precio de franja',
@@ -133,7 +133,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Plataformas de pases de clases',
-              texto: 'Te traen alumnas nuevas a las plazas que sobran, pero suelen pagar por visita menos que tu precio directo, y quien viene por la plataforma no siempre se queda. Usalas para las plazas que, si no, se quedarían vacías.',
+              texto: 'Te traen alumnas nuevas a los lugares que sobran, pero suelen pagar por visita menos que tu precio directo, y quien viene por la plataforma no siempre se queda. Usalas para los lugares que, si no, se quedarían vacíos.',
             },
           ],
         },
@@ -185,7 +185,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Mirá de dónde viene la gente',
-              texto: 'Si son alumnas nuevas o que antes no venían, ingresás más. Si son las de otra hora, solo moviste plazas.',
+              texto: 'Si son alumnas nuevas o que antes no venían, ingresás más. Si son las de otra hora, solo moviste lugares.',
             },
             {
               titulo: 'Decidí con la tabla de arriba',
@@ -205,7 +205,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Y en la agenda del día, cada clase con plazas libres tiene un botón, «Rellenar hueco», que te enseña a quién tiene sentido avisar: primero la lista de espera y después las alumnas con pack o abono para esa clase que ya han venido antes y aceptaron recibir avisos. Vos elegís a quién, y sale por WhatsApp si lo tenés conectado o por correo.',
+          texto: 'Y en la agenda del día, cada clase con lugares libres tiene un botón, «Rellenar hueco», que te enseña a quién tiene sentido avisar: primero la lista de espera y después las alumnas con pack o abono para esa clase que ya han venido antes y aceptaron recibir avisos. Vos elegís a quién, y sale por WhatsApp si lo tenés conectado o por correo.',
         },
         {
           t: 'producto',
@@ -234,7 +234,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Sirven las plataformas de pases para llenar las clases valle?',
-      a: 'Pueden traerte alumnas nuevas a lugares que se quedarían vacíos, pero suelen pagar por visita menos que tu precio directo. Usalas para las plazas que sobran y cuida que no sustituya a alumnas que pagarían el precio normal.',
+      a: 'Pueden traerte alumnas nuevas a lugares que se quedarían vacíos, pero suelen pagar por visita menos que tu precio directo. Usalas para los lugares que sobran y cuida que no sustituya a alumnas que pagarían el precio normal.',
     },
     {
       q: '¿Qué horario funciona peor en un estudio?',

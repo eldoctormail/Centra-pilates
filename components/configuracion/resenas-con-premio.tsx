@@ -168,7 +168,7 @@ function Cuerpo({ respuesta, resenas, onGuardado }: { respuesta: RespuestaResena
         <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4">
           <span className="min-w-0">
             <span className="block text-sm font-medium text-foreground">Regalar un descuento a quien valora una clase</span>
-            <span className="block text-sm text-muted-foreground text-pretty">Una vez por cliente. Es un código que se canjea en la Caja o al comprar un bono o un plan en su app.</span>
+            <span className="block text-sm text-muted-foreground text-pretty">Una vez por cliente. Es un código que se canjea en la Caja o al comprar un pack o un plan en su app.</span>
           </span>
           <Toggle on={form.conPremio} onChange={v => cambiar({ conPremio: v })} />
         </label>

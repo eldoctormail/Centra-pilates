@@ -179,7 +179,7 @@ async function abrirBea(page: Page) {
   await abrirAnadir(page);
   // Bea no trae bono: su fila lo dice y se despliega para cobrarle.
   const bea = page.getByRole('button', { name: /Bea Ruiz/ });
-  await expect(bea).toContainText('No tiene bono ni cuota que valga para esta clase');
+  await expect(bea).toContainText('No tiene pack ni cuota que valga para esta clase');
   await bea.click();
 }
 
@@ -198,7 +198,7 @@ test.describe('Cobrar la clase suelta al agregar a un cliente', () => {
     expect(cobros).toHaveLength(0);
   });
 
-  test('a quien no trae bono se le vende la clase suelta al reservar y se cobra después, por el servidor y con el método', async ({ page }) => {
+  test('a quien no trae pack se le vende la clase suelta al reservar y se cobra después, por el servidor y con el método', async ({ page }) => {
     const { orden, reservas, recibos, cobros } = await montarCalendario(page);
     await abrirBea(page);
     // Ningún método viene marcado: sin elegirlo no se cobra.
@@ -248,16 +248,16 @@ test.describe('Cobrar la clase suelta al agregar a un cliente', () => {
     expect(cobros).toHaveLength(0);
   });
 
-  test('si el servidor ve que ya traía bono (la pantalla tenía su cartera vieja), no se cobra', async ({ page }) => {
+  test('si el servidor ve que ya traía pack (la pantalla tenía su cartera vieja), no se cobra', async ({ page }) => {
     const { reservas, cobros } = await montarCalendario(page, {
       // Renovó el bono desde su app y el iPad aún no lo sabe: el servidor lo lee al reservar y no vende.
-      reserva: { status: 200, body: { ok: true, estado: 'CONFIRMADA', posicionEspera: null, reservaId: 'x', repetida: false, cubiertaPor: { tipo: 'BONO', plan: 'Bono 10 clases' }, venta: null, avisoVenta: null } },
+      reserva: { status: 200, body: { ok: true, estado: 'CONFIRMADA', posicionEspera: null, reservaId: 'x', repetida: false, cubiertaPor: { tipo: 'BONO', plan: 'Pack 10 clases' }, venta: null, avisoVenta: null } },
     });
     await abrirBea(page);
     await page.getByRole('button', { name: 'Efectivo', exact: true }).click();
     await page.getByRole('button', { name: /Cobrar 15,00 € y agregarla/ }).click();
 
-    await expect(page.getByText('Bea entra con su Bono 10 clases, que ya cubría esta clase: no se le ha cobrado nada'))
+    await expect(page.getByText('Bea entra con su Pack 10 clases, que ya cubría esta clase: no se le ha cobrado nada'))
       .toBeVisible({ timeout: 30_000 });
     expect(reservas.length, 'tiene que haber reservado').toBe(1);
     expect(cobros).toHaveLength(0);

@@ -118,7 +118,7 @@ test.describe('Student PWA · valorar la clase', () => {
     await expect(premio).toContainText('GRACIAS-AB12CD');
     await expect(premio).toContainText('19 de diciembre de 2026');
     // Dónde se canjea, tal cual es: comprar un bono o un plan, o recepción. Nada de «clase suelta».
-    await expect(premio).toContainText(/al comprar un bono o un plan/i);
+    await expect(premio).toContainText(/al comprar un pack o un plan/i);
     await expect(premio).not.toContainText(/clase suelta/i);
 
     const enlace = page.getByTestId('enlace-resenas');

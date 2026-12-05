@@ -118,7 +118,7 @@ export const LISTA = [
   { id: CONVERSACION, titulo: '¿Qué clases hay mañana?', ultimaEn: new Date().toISOString() },
   { id: '0b0c0d0e-1111-4222-8333-944445555666', titulo: '¿Quién lleva más de 30 días sin venir?', ultimaEn: new Date().toISOString() },
   { id: '1b0c0d0e-1111-4222-8333-944445555666', titulo: 'Haceme un resumen del estudio', ultimaEn: new Date(Date.now() - 86_400_000).toISOString() },
-  { id: '2b0c0d0e-1111-4222-8333-944445555666', titulo: '¿Qué bonos caducan esta semana?', ultimaEn: new Date(Date.now() - 3 * 86_400_000).toISOString() },
+  { id: '2b0c0d0e-1111-4222-8333-944445555666', titulo: '¿Qué packs caducan esta semana?', ultimaEn: new Date(Date.now() - 3 * 86_400_000).toISOString() },
   { id: '3b0c0d0e-1111-4222-8333-944445555666', titulo: 'Quiero hacer un taller: ¿qué día me conviene?', ultimaEn: new Date(Date.now() - 12 * 86_400_000).toISOString() },
   { id: '4b0c0d0e-1111-4222-8333-944445555666', titulo: '¿Cuánto cobré con Laura Martín el mes pasado?', ultimaEn: new Date(Date.now() - 40 * 86_400_000).toISOString() },
 ];

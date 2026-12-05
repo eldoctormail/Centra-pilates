@@ -32,12 +32,12 @@ export interface EntradaCatalogo {
 export const CATALOGO = {
   caducidad_bono: {
     id: 'caducidad_bono',
-    titulo: 'Caducidad de un bono y ausencia de la alumna',
-    descripcion: 'Qué pasa con las sesiones de un bono cuando la alumna avisa de que no va y el bono llega a su fecha de fin.',
+    titulo: 'Caducidad de un pack y ausencia de la alumna',
+    descripcion: 'Qué pasa con las sesiones de un pack cuando la alumna avisa de que no va y el pack llega a su fecha de fin.',
     guiaParametros: [
-      'sesionesTotales (1-20): sesiones del bono.',
+      'sesionesTotales (1-20): sesiones del pack.',
       'restantesAntesDeReservar (1-20, ≤ sesionesTotales): sesiones que le quedan antes de reservar la clase.',
-      'caducaDia (lunes…domingo, sin tildes): el día en que termina la vigencia del bono.',
+      'caducaDia (lunes…domingo, sin tildes): el día en que termina la vigencia del pack.',
       'diaClase (lunes…domingo, sin tildes, no posterior a caducaDia): día de la clase a la que avisa de que no va.',
       'avisoHorasAntes (1-72): con cuántas horas de antelación avisa.',
       'ventanaCancelacionHoras (0-48): plazo del estudio para cancelar sin perder la sesión; 0 = sin plazo.',
@@ -64,10 +64,10 @@ export const CATALOGO = {
   },
   orden_consumo_bonos: {
     id: 'orden_consumo_bonos',
-    titulo: 'De qué bono se descuenta la sesión',
-    descripcion: 'Qué bono gasta Centra cuando una alumna tiene varios y reserva una clase (y qué pasa si tiene cuota mensual).',
+    titulo: 'De qué pack se descuenta la sesión',
+    descripcion: 'Qué pack gasta Centra cuando una alumna tiene varios y reserva una clase (y qué pasa si tiene cuota mensual).',
     guiaParametros: [
-      'bonos (2-3): cada uno {alcance: "todas"|"solo_esta_clase"|"solo_otra_clase", caducaEnDias: 0-120 o null si no caduca, restantes: 0-20}.',
+      'packs (2-3): cada uno {alcance: "todas"|"solo_esta_clase"|"solo_otra_clase", caducaEnDias: 0-120 o null si no caduca, restantes: 0-20}.',
       'tieneCuotaMensualQueCubre (true/false): si además tiene una cuota mensual que cubre la clase.',
     ].join('\n'),
     esquema: ordenConsumo.parametros,

@@ -5,9 +5,9 @@ const articulo: Articulo = {
   titulo: 'Plantilla de control de asistencia para clases de pilates (Excel gratis)',
   tituloSeo: 'Plantilla de control de asistencia (Excel)',
   descripcion:
-    'Descargá gratis la plantilla en Excel para llevar la asistencia y los bonos de tu estudio: cómo usarla paso a paso, qué calcula sola y dónde se queda corta.',
+    'Descargá gratis la plantilla en Excel para llevar la asistencia y los packs de tu estudio: cómo usarla paso a paso, qué calcula sola y dónde se queda corta.',
   resumen:
-    'Una plantilla gratuita de Excel con alumnas, clases y asistencia que descuenta sola las sesiones de cada bono, con instrucciones paso a paso y sus límites dichos claro.',
+    'Una plantilla gratuita de Excel con alumnas, clases y asistencia que descuenta sola las sesiones de cada pack, con instrucciones paso a paso y sus límites dichos claro.',
   categoria: 'operacion',
   seccion: 'Operación',
   publicado: '2026-09-25',
@@ -17,10 +17,10 @@ const articulo: Articulo = {
     'control de asistencia a clases en Excel',
     'Excel para controlar la asistencia de alumnos',
     'formato de control de asistencia a clases',
-    'plantilla Excel para bonos de clases',
+    'plantilla Excel para packs de clases',
   ],
   respuesta:
-    'Una plantilla de control de asistencia para clases es una hoja de cálculo donde anotás quién reserva, quién viene y quién cancela tarde, y que descuenta sola las sesiones de cada bono. La que te dejamos acá es gratuita, se abre en Excel o en Hojas de cálculo de Google y tiene cuatro pestañas (instrucciones, alumnas, clases y asistencia) con fórmulas para las sesiones restantes, el estado del bono y la ocupación de cada clase.',
+    'Una plantilla de control de asistencia para clases es una hoja de cálculo donde anotás quién reserva, quién viene y quién cancela tarde, y que descuenta sola las sesiones de cada pack. La que te dejamos acá es gratuita, se abre en Excel o en Hojas de cálculo de Google y tiene cuatro pestañas (instrucciones, alumnas, clases y asistencia) con fórmulas para las sesiones restantes, el estado del pack y la ocupación de cada clase.',
   entradilla:
     'Si llevás la asistencia en una libreta o en las notas del celular, esta plantilla de control de asistencia para clases te ordena lo básico: quién vino, cuántas sesiones le quedan a cada alumna y cómo de llenas van tus clases. Te explicamos cómo usarla y, con la misma claridad, dónde se queda corta.',
   secciones: [
@@ -31,7 +31,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Acá la tenés: [descarga la plantilla en Excel (.xlsx)](/recursos/plantillas/control-asistencia-pilates.xlsx). Es gratuita, se descarga sin registrarte y funciona en Excel y en Hojas de cálculo de Google, que abre y edita archivos .xlsx. Está pensada para un estudio de pilates, pero sirve para cualquier clase con aforo y bonos: yoga, barre o entrenamiento funcional.',
+            'Acá la tenés: [descarga la plantilla en Excel (.xlsx)](/recursos/plantillas/control-asistencia-pilates.xlsx). Es gratuita, se descarga sin registrarte y funciona en Excel y en Hojas de cálculo de Google, que abre y edita archivos .xlsx. Está pensada para un estudio de pilates, pero sirve para cualquier clase con aforo y packs: yoga, barre o entrenamiento funcional.',
         },
         {
           t: 'p',
@@ -49,7 +49,7 @@ const articulo: Articulo = {
           cabecera: ['Hoja', 'Lo que rellenás vos', 'Lo que se calcula solo'],
           filas: [
             ['Cómo usarla', 'Nada: son las instrucciones', '—'],
-            ['Alumnas', 'Nombre, teléfono, email, tipo de bono, sesiones compradas, fecha de compra y caducidad', 'Sesiones usadas (las cuenta en «Asistencia» desde la fecha de compra), sesiones restantes y estado: Activo, Agotado o Caducado'],
+            ['Alumnas', 'Nombre, teléfono, email, tipo de pack, sesiones compradas, fecha de compra y caducidad', 'Sesiones usadas (las cuenta en «Asistencia» desde la fecha de compra), sesiones restantes y estado: Activo, Agotado o Caducado'],
             ['Clases', 'ID de la clase, fecha, hora, tipo, instructora, sala y aforo', 'Reservas, asistencias y ocupación en % (asistencias entre aforo)'],
             ['Asistencia', 'Fecha, ID de la clase, alumna y si asistió: Sí, No o Canceló tarde', 'Descuenta sesión: Sí cuando asistió o canceló tarde'],
           ],
@@ -77,7 +77,7 @@ const articulo: Articulo = {
             {
               titulo: 'Da de alta a tus alumnas',
               texto:
-                'Una fila por alumna y bono en «Alumnas»: nombre, tipo de bono, sesiones compradas, fecha de compra y caducidad. Escribí el nombre siempre igual; mejor aún, copialo de esta hoja cada vez que lo necesites en otra.',
+                'Una fila por alumna y pack en «Alumnas»: nombre, tipo de pack, sesiones compradas, fecha de compra y caducidad. Escribí el nombre siempre igual; mejor aún, copialo de esta hoja cada vez que lo necesites en otra.',
             },
             {
               titulo: 'Creá las clases de la semana',
@@ -87,17 +87,17 @@ const articulo: Articulo = {
             {
               titulo: 'Apuntá cada reserva',
               texto:
-                'Cuando una alumna reserve, agregá una fila en «Asistencia» con la fecha de la clase, su ID y el nombre de la alumna, escrito igual que en «Alumnas». No te saltes la fecha: el bono solo cuenta las sesiones desde su fecha de compra. Dejá «Asistió» en blanco hasta que pase la clase.',
+                'Cuando una alumna reserve, agregá una fila en «Asistencia» con la fecha de la clase, su ID y el nombre de la alumna, escrito igual que en «Alumnas». No te saltes la fecha: el pack solo cuenta las sesiones desde su fecha de compra. Dejá «Asistió» en blanco hasta que pase la clase.',
             },
             {
               titulo: 'Marcá la asistencia al acabar',
               texto:
-                'Sí si vino, Canceló tarde si avisó fuera de plazo y No si no vino. En los dos primeros casos «Descuenta sesión» se pone en Sí y esa sesión sale de su bono. Si alguien falta sin avisar y en tu estudio eso cuenta como sesión gastada, marcalo como Canceló tarde, porque «No» no descuenta. Si cancela a tiempo, borra su fila y la plaza queda libre.',
+                'Sí si vino, Canceló tarde si avisó fuera de plazo y No si no vino. En los dos primeros casos «Descuenta sesión» se pone en Sí y esa sesión sale de su pack. Si alguien falta sin avisar y en tu estudio eso cuenta como sesión gastada, marcalo como Canceló tarde, porque «No» no descuenta. Si cancela a tiempo, borra su fila y el lugar queda libre.',
             },
             {
               titulo: 'Revisá las alumnas cada semana',
               texto:
-                'En «Alumnas» verás las sesiones restantes y el estado de cada bono. Filtrá por Agotado y Caducado y sabrás a quién escribir para renovar.',
+                'En «Alumnas» verás las sesiones restantes y el estado de cada pack. Filtrá por Agotado y Caducado y sabrás a quién escribir para renovar.',
             },
             {
               titulo: 'Mirá la ocupación',
@@ -110,17 +110,17 @@ const articulo: Articulo = {
     },
     {
       id: 'bonos-y-caducidad',
-      titulo: 'Plantilla Excel para bonos de clases: sesiones y caducidad',
+      titulo: 'Plantilla Excel para packs de clases: sesiones y caducidad',
       bloques: [
         {
           t: 'p',
           texto:
-            'El estado del bono sale de dos datos: la fecha de caducidad y las sesiones restantes. Si ya pasó la fecha, está Caducado, aunque le queden sesiones; si no le quedan sesiones, Agotado; si no, Activo. Y solo cuentan las sesiones desde la fecha de compra del bono.',
+            'El estado del pack sale de dos datos: la fecha de caducidad y las sesiones restantes. Si ya pasó la fecha, está Caducado, aunque le queden sesiones; si no le quedan sesiones, Agotado; si no, Activo. Y solo cuentan las sesiones desde la fecha de compra del pack.',
         },
         {
           t: 'p',
           texto:
-            'Un ejemplo: una alumna compra el 1 de octubre un bono de 8 sesiones que caduca el 31 de octubre. Viene 6 veces y cancela tarde una: la plantilla le descuenta 7 y le queda 1. Si pasa el 31 de octubre sin usarla, el bono aparece como Caducado.',
+            'Un ejemplo: una alumna compra el 1 de octubre un pack de 8 sesiones que caduca el 31 de octubre. Viene 6 veces y cancela tarde una: la plantilla le descuenta 7 y le queda 1. Si pasa el 31 de octubre sin usarla, el pack aparece como Caducado.',
         },
         {
           t: 'nota',
@@ -131,7 +131,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Cuando una alumna renueve, agregá otra fila en «Alumnas» con su mismo nombre, el bono nuevo y su fecha de compra: como cada fila solo cuenta desde su fecha de compra, el bono nuevo empieza de cero. Dejá la fila anterior como historial, pero no la mires para saber lo que le queda, porque sigue sumando las clases nuevas. Si aún estás decidiendo qué bonos vender y a qué precio, lee [cómo plantear los bonos de pilates](/recursos/bonos-de-pilates).',
+            'Cuando una alumna renueve, agregá otra fila en «Alumnas» con su mismo nombre, el pack nuevo y su fecha de compra: como cada fila solo cuenta desde su fecha de compra, el pack nuevo empieza de cero. Dejá la fila anterior como historial, pero no la mires para saber lo que le queda, porque sigue sumando las clases nuevas. Si aún estás decidiendo qué packs vender y a qué precio, lee [cómo plantear los packs de pilates](/recursos/bonos-de-pilates).',
         },
       ],
     },
@@ -147,10 +147,10 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**No avisa a nadie.** Ni a la alumna cuyo bono caduca mañana ni a la siguiente de la lista cuando se libera una plaza. Los mensajes los mandás vos.',
+            '**No avisa a nadie.** Ni a la alumna cuyo pack caduca mañana ni a la siguiente de la lista cuando se libera un lugar. Los mensajes los mandás vos.',
             '**No cobra.** Podés anotar quién ha pagado, pero el cobro, el recibo y la factura van por otro lado.',
-            '**No hay lista de espera.** Ves que una clase está llena comparando «Reservas» con el aforo, pero la hoja no guarda el orden de quién esperaba ni ofrece la plaza a nadie.',
-            '**Se desincroniza si la usan dos personas.** Si recepción y una instructora trabajan cada una con su copia, acabaréis con dos versiones distintas. Compartirla en Hojas de cálculo de Google ayuda, porque editáis el mismo archivo, pero nada impide que dos personas den la misma última plaza a la vez.',
+            '**No hay lista de espera.** Ves que una clase está llena comparando «Reservas» con el aforo, pero la hoja no guarda el orden de quién esperaba ni ofrece el lugar a nadie.',
+            '**Se desincroniza si la usan dos personas.** Si recepción y una instructora trabajan cada una con su copia, acabaréis con dos versiones distintas. Compartirla en Hojas de cálculo de Google ayuda, porque editáis el mismo archivo, pero nada impide que dos personas den la mismo último lugar a la vez.',
             '**Depende de que escribas igual.** Para una fórmula, «Lucía G.» y «Lucia G.» son dos alumnas distintas, y la sesión no se descuenta donde toca.',
             '**Tiene las filas contadas.** Las columnas grises traen la fórmula puesta en un número limitado de filas; cuando llegues al final, copiala hacia abajo o empezá un archivo nuevo cada trimestre.',
           ],
@@ -178,14 +178,14 @@ const articulo: Articulo = {
             'Actualizarla después de cada clase se te acumula.',
             'Hay más de una persona anotando reservas.',
             'Te escriben para preguntar cuántas sesiones les quedan.',
-            'Tenés lista de espera y se te escapan plazas.',
+            'Tenés lista de espera y se te escapan lugares.',
             'Cobrás cuotas mensuales y cada mes persigues pagos.',
           ],
         },
         {
           t: 'p',
           texto:
-            'En ese punto, un programa hace lo mismo sin que lo teclees. Centra, por ejemplo, tiene [check-in y control de asistencia](/funcionalidades/control-de-asistencia), bonos con caducidad y lista de espera automática, y tus alumnas reservan y cancelan solas desde el celular. Si ya tenés a tus alumnas en esta plantilla, su importador lee Excel. Centra es gratis hasta 150 reservas al mes; y si preferís otras herramientas sin coste, mirá qué más podés montar con [software de pilates gratis](/recursos/software-pilates-gratis).',
+            'En ese punto, un programa hace lo mismo sin que lo teclees. Centra, por ejemplo, tiene [check-in y control de asistencia](/funcionalidades/control-de-asistencia), packs con caducidad y lista de espera automática, y tus alumnas reservan y cancelan solas desde el celular. Si ya tenés a tus alumnas en esta plantilla, su importador lee Excel. Centra es gratis hasta 150 reservas al mes; y si preferís otras herramientas sin coste, mirá qué más podés montar con [software de pilates gratis](/recursos/software-pilates-gratis).',
         },
       ],
     },
@@ -193,7 +193,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Cómo se hace un control de asistencia a clases en Excel?',
-      a: 'Con tres tablas relacionadas: las alumnas con su bono, las clases con su aforo y una fila por cada alumna en cada clase con si vino, no vino o canceló tarde. Con eso, una fórmula cuenta las sesiones gastadas y otra calcula la ocupación. Es lo que trae la plantilla de este artículo, lista para usar.',
+      a: 'Con tres tablas relacionadas: las alumnas con su pack, las clases con su aforo y una fila por cada alumna en cada clase con si vino, no vino o canceló tarde. Con eso, una fórmula cuenta las sesiones gastadas y otra calcula la ocupación. Es lo que trae la plantilla de este artículo, lista para usar.',
     },
     {
       q: '¿La plantilla funciona en Google Sheets?',
@@ -204,8 +204,8 @@ const articulo: Articulo = {
       a: 'En la plantilla, descuenta sesión: la columna «Descuenta sesión» se pone en Sí cuando la alumna asistió o canceló tarde. Si en tu estudio no cobrás las cancelaciones tardías, marcalas como No.',
     },
     {
-      q: '¿Puedo llevar los bonos de varias sesiones con esta plantilla?',
-      a: 'Sí. Cada alumna tiene tipo de bono, sesiones compradas, fecha de compra y caducidad, y la hoja calcula las sesiones usadas, las restantes y si el bono está activo, agotado o caducado.',
+      q: '¿Puedo llevar los packs de varias sesiones con esta plantilla?',
+      a: 'Sí. Cada alumna tiene tipo de pack, sesiones compradas, fecha de compra y caducidad, y la hoja calcula las sesiones usadas, las restantes y si el pack está activo, agotado o caducado.',
     },
     {
       q: '¿Puedo guardar los datos de mis alumnas en un Excel?',
@@ -213,7 +213,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cada cuánto hay que actualizar la hoja de asistencia?',
-      a: 'Después de cada clase. Si lo dejás para el final de la semana, olvidarás quién canceló tarde y los bonos dejarán de cuadrar.',
+      a: 'Después de cada clase. Si lo dejás para el final de la semana, olvidarás quién canceló tarde y los packs dejarán de cuadrar.',
     },
   ],
   fuentes: [
@@ -229,12 +229,12 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Cuando la hoja se te quede pequeña',
     texto:
-      'Empezá gratis con Centra, sin tarjeta: check-in y control de asistencia, bonos con caducidad y lista de espera automática. Si venís de esta plantilla, podés importar tu Excel.',
+      'Empezá gratis con Centra, sin tarjeta: check-in y control de asistencia, packs con caducidad y lista de espera automática. Si venís de esta plantilla, podés importar tu Excel.',
   },
   revision: [
     'El texto se ha cotejado con public/recursos/plantillas/control-asistencia-pilates.xlsx tal como estaba el 25-sep-2026 (hojas, columnas, fórmulas de «Sesiones usadas», «Estado», «Reservas», «Asistencias», «Ocupación %» y «Descuenta sesión»). Si se regenera la plantilla, volver a cotejarlo.',
     'La plantilla trae fórmulas en las filas 2 a 301 de cada hoja (rangos de COUNTIFS hasta la 5.001); el texto no da la cifra para no quedarse desfasado.',
-    'Tras renovar un bono, la fila del bono anterior sigue sumando las clases nuevas (cuenta desde su propia fecha de compra); el texto lo advierte.',
+    'Tras renovar un pack, la fila del pack anterior sigue sumando las clases nuevas (cuenta desde su propia fecha de compra); el texto lo advierte.',
   ],
 };
 

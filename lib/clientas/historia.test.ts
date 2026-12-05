@@ -37,7 +37,7 @@ test('el dinero solo para quien lo puede ver', () => {
     recibos: [
       { id: 'r1', concepto: 'Mensual septiembre', importe: 59, estado: 'COBRADO', fechaVencimiento: '2026-09-12', fechaCobro: '2026-09-12', fechaDevolucion: null },
       { id: 'r2', concepto: 'Mensual octubre', importe: 59, estado: 'FALLIDO', fechaVencimiento: '2026-09-30', fechaCobro: null, fechaDevolucion: null },
-      { id: 'r3', concepto: 'Bono', importe: 99.5, estado: 'PENDIENTE', fechaVencimiento: '2026-09-28', fechaCobro: null, fechaDevolucion: null },
+      { id: 'r3', concepto: 'Pack', importe: 99.5, estado: 'PENDIENTE', fechaVencimiento: '2026-09-28', fechaCobro: null, fechaDevolucion: null },
     ],
     planes: [{ id: 's1', plan: 'Mensual 2×/semana', fechaInicio: '2025-03-14' }],
   };

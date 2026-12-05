@@ -34,7 +34,7 @@ export const NOMBRE_TIPO_PLAN: Record<TipoPlan, string> = {
   // tabla llamaba «mensual» a una tarifa que se cobra cada tres meses. Cada
   // cuánto se cobra se dice junto al precio, que es donde importa.
   MENSUAL: 'Cuota',
-  BONO: 'Bono de sesiones',
+  BONO: 'Pack de sesiones',
   PUNTUAL: 'Clase suelta',
 };
 
@@ -62,7 +62,8 @@ export function tipoSugeridoPorNombre(nombre: string, tipo: TipoPlan): TipoPlan 
   if (tipo === 'MENSUAL' && /\b(suelta|sueltas|suelto|puntual|puntuales|drop[- ]?in|sesion unica|clase unica)\b/.test(n)) {
     return 'PUNTUAL';
   }
-  if (tipo !== 'BONO' && /\bbonos?\b/.test(n)) return 'BONO';
+  // «Pack 10 clases» es como se dice en Argentina; «bono», en España.
+  if (tipo !== 'BONO' && /\b(bonos?|packs?)\b/.test(n)) return 'BONO';
   return null;
 }
 
@@ -389,7 +390,7 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
   if (caducaPorDias(f.tipo) && !enteroPositivo(f.sesiones)) {
     e.sesiones = f.sesiones.trim()
       ? 'Tiene que ser un número entero mayor que 0'
-      : 'Un bono necesita cuántas sesiones incluye';
+      : 'Un pack necesita cuántas sesiones incluye';
   }
   // Estos dos son OPCIONALES: vacío es válido y significa «sin caducidad» /
   // «sin tope». Solo se protesta cuando hay algo escrito que no vale.
@@ -416,7 +417,7 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
   // (`planes_tarifa_prueba_forma`): mejor decirlo aquí que un «no se ha podido
   // guardar» al pulsar.
   if (f.esPrueba) {
-    if (f.tipo === 'MENSUAL') e.esPrueba = 'Una cuota no puede ser clase de prueba: elegí clase suelta o bono';
+    if (f.tipo === 'MENSUAL') e.esPrueba = 'Una cuota no puede ser clase de prueba: elegí clase suelta o pack';
     if (caducaPorDias(f.tipo) && !enteroPositivo(f.validezDias)) {
       e.validezDias = e.validezDias ?? 'Una clase de prueba necesita caducidad: ¿en cuántos días hay que usarla?';
     }

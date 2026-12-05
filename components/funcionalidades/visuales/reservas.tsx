@@ -7,7 +7,7 @@ import { PanelClaro, PanelOscuro, PasoVertical } from './comunes';
 // oferta de lista de espera (reservas.oferta_expira_en + el cron que la caduca).
 
 const REGLAS = [
-  { r: 'Exigir bono o plan activo', estudio: 'Sí', tipo: 'Hereda', ej: 'salvo en la clase de prueba' },
+  { r: 'Exigir pack o plan activo', estudio: 'Sí', tipo: 'Hereda', ej: 'salvo en la clase de prueba' },
   { r: 'Antelación mínima para reservar', estudio: '2 h antes', tipo: '30 min', ej: 'el mat aguanta último minuto' },
   { r: 'Antelación máxima para reservar', estudio: '14 días', tipo: 'Hereda', ej: '' },
   { r: 'Permitir lista de espera', estudio: 'Sí', tipo: 'Hereda', ej: '' },
@@ -56,10 +56,10 @@ export function CicloDeReserva() {
         Desde el enlace del estudio, en el celular. Sin instalar nada.
       </PasoVertical>
       <PasoVertical tono="oscuro" indice="2" titulo="Se comprueban las reglas">
-        ¿Tiene bono? ¿Queda plaza? ¿Está dentro de la antelación permitida?
+        ¿Tiene pack? ¿Queda lugar? ¿Está dentro de la antelación permitida?
       </PasoVertical>
       <PasoVertical tono="oscuro" indice="3" titulo="Se confirma y se descuenta">
-        La plaza se ocupa y se consume la sesión del bono, en una sola operación.
+        El lugar se ocupa y se consume la sesión del pack, en una sola operación.
       </PasoVertical>
       <PasoVertical tono="oscuro" indice="4" titulo="Recibe su confirmación" ultimo>
         Y el recordatorio antes de la clase, sin tener que activar nada.
@@ -73,7 +73,7 @@ export function CicloDeReserva() {
 export function CicloDeLaOferta() {
   return (
     <PanelClaro
-      titulo="Se libera una plaza: qué pasa en los minutos siguientes"
+      titulo="Se libera un lugar: qué pasa en los minutos siguientes"
       nota="Sin plazo configurado, la primera de la cola entra directamente y se acabó. Con plazo, el sistema le abre una oferta y espera — y si no responde, la pierde y se la ofrece a la siguiente."
     >
       <div style={{ display: 'grid', gap: 0 }}>
@@ -86,8 +86,8 @@ export function CicloDeLaOferta() {
         <PasoVertical indice="3" titulo="Se le abre una oferta con plazo" color="#C79A2E">
           Recibe el aviso en el celular con el tiempo que tiene para aceptar. Su sitio en la cola no se toca todavía.
         </PasoVertical>
-        <PasoVertical indice="4a" titulo="Aceptá → plaza confirmada" color="#4E9E7F">
-          Se le descuenta el bono en ese momento, no antes.
+        <PasoVertical indice="4a" titulo="Aceptá → lugar confirmado" color="#4E9E7F">
+          Se le descuenta el pack en ese momento, no antes.
         </PasoVertical>
         <PasoVertical indice="4b" titulo="No responde → pierde el sitio" color="#62736A" ultimo>
           Y la oferta pasa a la siguiente. Es duro a propósito: si volviera al final de la cola, la clase se quedaría vacía
@@ -105,7 +105,7 @@ export function EsperaSinPlazo() {
         <div style={{ background: 'rgba(255,255,255,.04)', border: '1px solid rgba(255,255,255,.09)', borderRadius: 12, padding: '15px 16px' }}>
           <div style={{ fontWeight: 600, fontSize: 11.5, color: '#8FB8A0', marginBottom: 8 }}>Por defecto</div>
           <div style={{ fontSize: 14.5, fontWeight: 700, color: '#fff', marginBottom: 5 }}>Promoción instantánea</div>
-          <div style={{ fontSize: 13, lineHeight: 1.5, color: 'rgba(255,255,255,.65)' }}>La plaza se confirma sola a la primera de la cola. Rápido, y nadie se queda sin cubrir el hueco.</div>
+          <div style={{ fontSize: 13, lineHeight: 1.5, color: 'rgba(255,255,255,.65)' }}>El lugar se confirma solo a la primera de la cola. Rápido, y nadie se queda sin cubrir el hueco.</div>
         </div>
         <div style={{ background: 'rgba(217,194,158,.1)', border: '1px solid rgba(217,194,158,.22)', borderRadius: 12, padding: '15px 16px' }}>
           <div style={{ fontWeight: 600, fontSize: 11.5, color: '#BFDCCB', marginBottom: 8 }}>Con plazo</div>

@@ -81,7 +81,7 @@ const PESTANAS: { id: PestanaInforme; nombre: string }[] = [
   { id: 'dinero', nombre: 'Dinero' },
   { id: 'clases', nombre: 'Clases' },
   { id: 'clientas', nombre: 'Clientes' },
-  { id: 'bonos', nombre: 'Bonos' },
+  { id: 'bonos', nombre: 'Packs' },
 ];
 
 // El mapa de «€ por plaza» (pieza E) entra APAGADO (interruptor
@@ -546,7 +546,7 @@ export default function Informes() {
           </PanelInforme>
           <PanelInforme id="bonos" visible={pestana}>
             {bonos !== undefined && (
-              <BloqueBonos estado={bonos} hoy={hoy} nombreDe={nombreCompleto} nombrePlan={id => planesPorId.get(id) ?? 'Bono'} />
+              <BloqueBonos estado={bonos} hoy={hoy} nombreDe={nombreCompleto} nombrePlan={id => planesPorId.get(id) ?? 'Pack'} />
             )}
           </PanelInforme>
         </ReanimarAlCambiar>
@@ -621,7 +621,7 @@ function HoyEnElEstudio({ riesgo, bonos, onIr }: {
           abajo={riesgo ? `más de ${DIAS_SIN_VENIR} días sin venir a clase` : sinDato(riesgo)}
         />
         <TarjetaCifra
-          etiqueta="Bonos por caducar"
+          etiqueta="Packs por caducar"
           tono="indigo"
           Icono={Ticket}
           href="/informes?pestana=bonos"

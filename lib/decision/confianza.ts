@@ -287,7 +287,7 @@ export function confianzaRenovarBono(c: {
   socioActivo: boolean;
 }): Confianza | null {
   const criterios: Criterio[] = [
-    { valor: c.bonoCasiAgotado, etiqueta: 'bono con 1 o 0 sesiones restantes' },
+    { valor: c.bonoCasiAgotado, etiqueta: 'pack con 1 o 0 sesiones restantes' },
     { valor: c.socioActivo, etiqueta: 'socia activa' },
   ];
   const { bonoCasiAgotado: a, socioActivo: b } = c;
@@ -310,7 +310,7 @@ export function confianzaProponerSuscripcionMensual(c: {
 }): Confianza | null {
   const criterios: Criterio[] = [
     { valor: c.ahorroClaro, etiqueta: 'ahorraría un 20% o más pasándose a mensual' },
-    { valor: c.patronSostenido, etiqueta: 'lleva comprando bonos seguidos del mismo tipo' },
+    { valor: c.patronSostenido, etiqueta: 'lleva comprando packs seguidos del mismo tipo' },
   ];
   const { ahorroClaro: a, patronSostenido: b } = c;
   return evaluarNivel(criterios, false, a && b, b && !a);
@@ -461,7 +461,7 @@ export function confianzaBonoCaducaSinUsar(c: {
   bastantesSesionesSinUsar: boolean;
 }): Confianza | null {
   const criterios: Criterio[] = [
-    { valor: c.caducaPronto, etiqueta: 'el bono caduca en los próximos días' },
+    { valor: c.caducaPronto, etiqueta: 'el pack caduca en los próximos días' },
     { valor: c.bastantesSesionesSinUsar, etiqueta: 'le quedan varias sesiones pagadas sin usar' },
   ];
   const { caducaPronto: a, bastantesSesionesSinUsar: b } = c;

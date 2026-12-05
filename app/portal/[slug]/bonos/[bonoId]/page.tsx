@@ -81,7 +81,7 @@ export default function DetalleBonoPage() {
           `/pagos/[id]`, «Tu reserva» en `/mis-reservas/[id]`—, y en las dos la
           tarjeta es la que nombra la cosa. Esta era la única que lo repetía. */}
       {/* «Tu cuota» o «Tu bono»: una cuota no es un bono (decisión del fundador, «una palabra para cada cosa»). */}
-      <PageHeader titulo={cuota ? 'Tu cuota' : 'Tu bono'} back />
+      <PageHeader titulo={cuota ? 'Tu cuota' : 'Tu pack'} back />
 
       <div className="px grid-lg-2" style={{ ['--lg2-gap' as string]: '12px', marginTop: 14 }}>
         <CreditCard bono={b} />

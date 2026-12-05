@@ -10,19 +10,19 @@ test('singular y plural', () => {
 
 test('resumenPrevio: cuántas clases, cuántas sesiones se descontarán y cuántas le quedan; sin nada, lo dice', () => {
   assert.equal(
-    resumenPrevio({ reservadas: 4, descontadas: 4, bono: { plan: 'Bono 8 sesiones', saldoDespues: 1 } }),
-    'Se reservarán 4 clases y se descontarán 4 sesiones de tu «Bono 8 sesiones»: te quedarán 1.',
+    resumenPrevio({ reservadas: 4, descontadas: 4, bono: { plan: 'Pack 8 sesiones', saldoDespues: 1 } }),
+    'Se reservarán 4 clases y se descontarán 4 sesiones de tu «Pack 8 sesiones»: te quedarán 1.',
   );
-  assert.equal(resumenPrevio({ reservadas: 1, descontadas: 1, bono: { plan: 'Bono', saldoDespues: 0 } }), 'Se reservarán 1 clase y se descontarán 1 sesión de tu «Bono»: te quedarán 0.');
+  assert.equal(resumenPrevio({ reservadas: 1, descontadas: 1, bono: { plan: 'Pack', saldoDespues: 0 } }), 'Se reservarán 1 clase y se descontarán 1 sesión de tu «Pack»: te quedarán 0.');
   assert.equal(resumenPrevio({ reservadas: 3, descontadas: 0, bono: null }), 'Se reservarán 3 clases.', 'con cuota no se descuenta nada: no se dice');
   assert.equal(resumenPrevio({ reservadas: 0, descontadas: 0, bono: null }), 'Ahora mismo no se puede reservar ninguna de estas clases.');
 });
 
 test('resumenFinal: reservadas X de N, lo descontado de verdad y por qué se paró', () => {
-  assert.equal(resumenFinal({ reservadas: 4, pedidas: 4, descontadas: 4, saldoDespues: 1, paro: null }), 'Reservadas 4 de 4 · se han descontado 4 sesiones de tu bono; te quedan 1.');
+  assert.equal(resumenFinal({ reservadas: 4, pedidas: 4, descontadas: 4, saldoDespues: 1, paro: null }), 'Reservadas 4 de 4 · se han descontado 4 sesiones de tu pack; te quedan 1.');
   assert.equal(resumenFinal({ reservadas: 3, pedidas: 4, descontadas: 3, saldoDespues: 0, paro: { motivo: 'SIN_DERECHO' } }),
-    'Reservadas 3 de 4 · se han descontado 3 sesiones de tu bono; te quedan 0 · tu bono se ha quedado sin sesiones: no se reservaron las últimas.');
-  assert.equal(resumenFinal({ reservadas: 1, pedidas: 4, descontadas: 1, saldoDespues: 5, paro: null }), 'Reservadas 1 de 4 · se ha descontado 1 sesión de tu bono; te quedan 5.');
+    'Reservadas 3 de 4 · se han descontado 3 sesiones de tu pack; te quedan 0 · tu pack se ha quedado sin sesiones: no se reservaron las últimas.');
+  assert.equal(resumenFinal({ reservadas: 1, pedidas: 4, descontadas: 1, saldoDespues: 5, paro: null }), 'Reservadas 1 de 4 · se ha descontado 1 sesión de tu pack; te quedan 5.');
   assert.equal(resumenFinal({ reservadas: 0, pedidas: 2, descontadas: 0, saldoDespues: null, paro: { motivo: 'ERROR' } }), 'Reservadas 0 de 2 · se ha parado antes de acabar.');
 });
 

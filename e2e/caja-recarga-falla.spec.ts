@@ -19,7 +19,7 @@ const CATALOGO = {
   ivaDefecto: 21,
   cobro: { stripeConectado: true, datafonoEmparejado: false, datafonoProveedor: null, sumupDisponible: false },
   productos: [{ id: 'p1', nombre: 'Calcetines antideslizantes', descripcion: null, categoria: 'Ropa', precio: 12, activo: true, stock: 10, stockMinimo: 2, ivaPct: 21, imagenUrl: null, sku: null, codigoBarras: null }],
-  planes: [{ id: 'pl-bono10', nombre: 'Bono 10 clases', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 }],
+  planes: [{ id: 'pl-bono10', nombre: 'Pack 10 clases', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validezDias: 90, ivaPct: 21 }],
   caja: CAJA,
   hoy: { ventas: 1, total: 12, ticketMedio: 12, porMetodo: [], ultimas: [] },
 };

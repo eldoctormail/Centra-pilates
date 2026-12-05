@@ -345,7 +345,7 @@ export function AsistenteRapido({
                 </div>
                 {migrable && (
                   <p className="mt-4 rounded-xl border border-border bg-card px-3.5 py-2.5 text-[13px] text-muted-foreground" data-testid="aviso-migracion">
-                    Venís de <strong className="text-foreground">{ans.software}</strong>: al terminar te enseñamos cómo traer tus clientes, bonos y horario.
+                    Venís de <strong className="text-foreground">{ans.software}</strong>: al terminar te enseñamos cómo traer tus clientes, packs y horario.
                   </p>
                 )}
               </>

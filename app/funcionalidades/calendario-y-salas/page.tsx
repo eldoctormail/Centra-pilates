@@ -51,7 +51,7 @@ export default function CalendarioPage() {
     >
       <Seccion id="problema" titulo="El aforo de un estudio de Pilates no es un número">
         <Entradilla>
-          En un gimnasio, una clase de veinte plazas son veinte plazas. En un estudio de reformer, son diez máquinas — y si
+          En un gimnasio, una clase de veinte lugares son veinte lugares. En un estudio de reformer, son diez máquinas — y si
           una se rompe el martes, esa semana son nueve.
         </Entradilla>
         <p>
@@ -60,7 +60,7 @@ export default function CalendarioPage() {
           aforo en cada una de las clases afectadas — y de volver a subirlo cuando el técnico pase.
         </p>
         <p>
-          Casi nadie se acuerda de lo segundo. El resultado es un estudio que vende nueve plazas durante meses porque nunca
+          Casi nadie se acuerda de lo segundo. El resultado es un estudio que vende nueve lugares durante meses porque nunca
           restauró el aforo.
         </p>
       </Seccion>

@@ -27,11 +27,11 @@ test('teclear deprisa es UNA escritura, con lo último, cuando se deja de escrib
   const s = servidor();
   const estados: EstadoGuardado['e'][] = [];
   const g = new GuardadoDiferido<{ titulo: string }>(s.guardar, (e) => estados.push(e.e), 600, relojes);
-  for (const t of ['B', 'Bo', 'Bon', 'Bono']) g.cambiar({ titulo: t });
+  for (const t of ['B', 'Bo', 'Bon', 'Pack']) g.cambiar({ titulo: t });
   assert.equal(s.llamadas.length, 0, 'mientras se escribe, no sale nada');
   avanzar();
   assert.equal(s.llamadas.length, 1);
-  assert.deepEqual(s.llamadas[0].cambios, { titulo: 'Bono' });
+  assert.deepEqual(s.llamadas[0].cambios, { titulo: 'Pack' });
   s.llamadas[0].responder({ ok: true });
   await tick();
   assert.deepEqual(estados, ['pendiente', 'pendiente', 'pendiente', 'pendiente', 'guardando', 'guardado']);
@@ -42,7 +42,7 @@ test('lo que se teclea mientras otra escritura va de camino sale en cuanto vuelv
   const s = servidor();
   const estados: EstadoGuardado['e'][] = [];
   const g = new GuardadoDiferido<{ titulo: string; texto: string }>(s.guardar, (e) => estados.push(e.e), 600, relojes);
-  g.cambiar({ titulo: 'Bono' });
+  g.cambiar({ titulo: 'Pack' });
   avanzar();
   g.cambiar({ texto: 'Diez clases' });
   avanzar();
@@ -62,7 +62,7 @@ test('si el servidor dice que no, lo no guardado se queda, se dice, y sale con e
   const s = servidor();
   let ultimo: EstadoGuardado = { e: 'quieto' };
   const g = new GuardadoDiferido<{ titulo: string; texto: string }>(s.guardar, (e) => { ultimo = e; }, 600, relojes);
-  g.cambiar({ titulo: 'Bono' });
+  g.cambiar({ titulo: 'Pack' });
   avanzar();
   s.llamadas[0].responder({ ok: false, error: 'No tenés permiso.' });
   await tick();
@@ -71,7 +71,7 @@ test('si el servidor dice que no, lo no guardado se queda, se dice, y sale con e
   assert.equal(s.llamadas.length, 1, 'nunca se reintenta solo');
   g.cambiar({ texto: 'Diez' });
   avanzar();
-  assert.deepEqual(s.llamadas[1].cambios, { titulo: 'Bono', texto: 'Diez' }, 'lo que falló va con lo nuevo');
+  assert.deepEqual(s.llamadas[1].cambios, { titulo: 'Pack', texto: 'Diez' }, 'lo que falló va con lo nuevo');
   s.llamadas[1].responder({ ok: true });
 });
 
@@ -81,11 +81,11 @@ test('si lo de debajo falla y encima se tecleó algo del mismo campo, gana lo ú
   const g = new GuardadoDiferido<{ titulo: string }>(s.guardar, () => {}, 600, relojes);
   g.cambiar({ titulo: 'Bon' });
   avanzar();
-  g.cambiar({ titulo: 'Bono' });
+  g.cambiar({ titulo: 'Pack' });
   s.llamadas[0].responder({ ok: false, error: 'Sin red' });
   await tick();
   void g.vaciar();
-  assert.deepEqual(s.llamadas[1].cambios, { titulo: 'Bono' });
+  assert.deepEqual(s.llamadas[1].cambios, { titulo: 'Pack' });
   s.llamadas[1].responder({ ok: true });
 });
 
@@ -98,7 +98,7 @@ test('«inmediato» (un interruptor, una fecha) sale sin esperar, y vaciar() man
   assert.equal(cuantos(), 0);
   s.llamadas[0].responder({ ok: true });
   await tick();
-  g.cambiar({ titulo: 'Bono' });
+  g.cambiar({ titulo: 'Pack' });
   void g.vaciar();
   assert.equal(s.llamadas.length, 2, 'al salir del campo o cambiar de ficha no se espera');
   assert.equal(cuantos(), 0, 'y no queda un temporizador que lo mande otra vez');
@@ -109,7 +109,7 @@ test('una escritura que lanza en vez de contestar cuenta como fallo, no como gua
   const { relojes, avanzar } = relojesFalsos();
   let ultimo: EstadoGuardado = { e: 'quieto' };
   const g = new GuardadoDiferido<{ titulo: string }>(() => Promise.reject(new Error('fetch failed')), (e) => { ultimo = e; }, 600, relojes);
-  g.cambiar({ titulo: 'Bono' });
+  g.cambiar({ titulo: 'Pack' });
   avanzar();
   await tick();
   assert.equal(ultimo.e, 'error');

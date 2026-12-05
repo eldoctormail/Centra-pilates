@@ -7,7 +7,7 @@ export default function Contenido() {
   return (
     <>
       <QueEstaPasando>
-        Un cliente intenta pagar un plan o bono y algo falla en el checkout: la tarjeta se rechaza, el formulario no
+        Un cliente intenta pagar un plan o pack y algo falla en el checkout: la tarjeta se rechaza, el formulario no
         avanza, o se queda colgado en &ldquo;Procesando el pago…&rdquo;.
       </QueEstaPasando>
 

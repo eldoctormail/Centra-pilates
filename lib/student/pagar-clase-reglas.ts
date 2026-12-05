@@ -218,7 +218,7 @@ export function textoCompensacion(
     case 'YA_TENIA_RESERVA':
       return { titulo: 'Ya tenías esta clase', cuerpo: `No te hemos reservado otro lugar.${aFavor}${avisado}` };
     case 'PAGADO_SIN_USAR':
-      return { titulo: 'Tenés tu lugar', cuerpo: `Tu lugar se pagó con otro bono tuyo, así que lo que acabás de comprar sigue intacto.${aFavor}` };
+      return { titulo: 'Tenés tu lugar', cuerpo: `Tu lugar se pagó con otro pack tuyo, así que lo que acabás de comprar sigue intacto.${aFavor}` };
     case 'SIN_PLAZA':
       return { titulo: 'Pago hecho, pero sin lugar', cuerpo: `La clase se llenó mientras pagabas.${aFavor}${avisado}` };
     case 'CLASE_CERRADA':

@@ -384,7 +384,7 @@ test('⚠️ Modo B (bundle real): "Planes" carga el checkout bajo demanda (widg
   expect(peticionesCheckoutJs, 'widget-checkout.js no debe pedirse antes de abrir "Planes"').toHaveLength(0);
 
   await boton.click();
-  await expect(page.getByRole('heading', { name: 'Planes y bonos' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Planes y packs' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('Clase suelta')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Comprar' })).toBeVisible();
   expect(peticionesCheckoutJs.length).toBeGreaterThan(0);
@@ -395,7 +395,7 @@ test('⚠️ Modo B (bundle real): "Planes" carga el checkout bajo demanda (widg
   page.on('console', msg => { if (msg.type() === 'error') erroresConsola.push(msg.text()); });
   await page.getByRole('button', { name: 'Cerrar' }).first().click();
   await boton.click();
-  await expect(page.getByRole('heading', { name: 'Planes y bonos' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Planes y packs' })).toBeVisible({ timeout: 30_000 });
   expect(erroresConsola.join('\n')).not.toContain('createRoot()');
 });
 

@@ -398,7 +398,7 @@ export function AnadirAClase({
                         {hrefVenderBono && (
                           <Link href={hrefVenderBono(c.id)}
                             className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 text-[13px] font-medium text-foreground hover:bg-muted">
-                            <Ticket size={14} aria-hidden />Venderle un bono
+                            <Ticket size={14} aria-hidden />Venderle un pack
                           </Link>
                         )}
                         <button type="button" onClick={() => { onCortesia(c.id); cerrar(); }}

@@ -41,7 +41,7 @@ const SOCIOS = [
 ];
 const PLANES = [
   { id: 'pl-mensual', studio_id: STUDIO_ID, nombre: 'Mensual', precio: 89, tipo: 'MENSUAL', sesiones: null, validez_dias: null, activo: true, es_prueba: false },
-  { id: 'pl-bono', studio_id: STUDIO_ID, nombre: 'Bono 10', precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, activo: true, es_prueba: false },
+  { id: 'pl-bono', studio_id: STUDIO_ID, nombre: 'Pack 10', precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, activo: true, es_prueba: false },
 ];
 const cuota = (id: string, socio: string, plan: string, estado: string, ini: number, fin: number, restantes: number | null) => ({
   id, studio_id: STUDIO_ID, socio_id: socio, plan_id: plan, estado,

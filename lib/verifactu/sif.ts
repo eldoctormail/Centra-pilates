@@ -136,7 +136,7 @@ export const COMPONENTES_Y_FUNCIONALIDADES =
   'Software ofrecido como servicio (SaaS) al que cada usuario accede por navegador web o por su aplicación; ' +
   'no requiere instalar hardware ni software propio del usuario. Se ejecuta en servidores en la nube del ' +
   'productor, con una base de datos donde se generan y conservan las facturas y sus registros de facturación. ' +
-  'Funcionalidades principales: gestión de un estudio (clientes, reservas, planes y bonos), cobro de recibos, ' +
+  'Funcionalidades principales: gestión de un estudio (clientes, reservas, planes y packs), cobro de recibos, ' +
   'expedición de facturas completas y simplificadas y de facturas rectificativas a partir de esos cobros, ' +
   'generación simultánea de su registro de facturación encadenado mediante huella SHA-256, código QR ' +
   'tributario en la factura, y generación y remisión automática a la sede electrónica de la AEAT de ' +

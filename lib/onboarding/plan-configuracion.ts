@@ -210,7 +210,7 @@ export function planificarConfiguracion(r: RespuestasOperativa): PlanConfiguraci
   // sesiones porque es lo primero que se busca en la lista de planes.
   const planes: PlanAPlanificar[] = [];
   if (r.usaBonos) {
-    planes.push({ nombre: 'Bono 10 sesiones', tipo: 'BONO', precio: 0, sesiones: 10, activo: false });
+    planes.push({ nombre: 'Pack 10 sesiones', tipo: 'BONO', precio: 0, sesiones: 10, activo: false });
   }
   if (r.usaMembresias) {
     planes.push({ nombre: 'Cuota mensual', tipo: 'MENSUAL', precio: 0, sesiones: null, activo: false });
@@ -308,7 +308,7 @@ export function montadoTrasConfigurar(
 export const OPCIONES_SALAS = ['1 sala', '2 salas', '3 salas', '4 o más'] as const;
 export const OPCIONES_AFORO = ['4 lugares', '6 lugares', '8 lugares', '10 lugares', '12 o más'] as const;
 export const OPCIONES_DURACION = ['45 minutos', '50 minutos', '55 minutos', '60 minutos'] as const;
-export const OPCIONES_COBRO = ['Bonos de sesiones', 'Cuota mensual', 'Clase suelta'] as const;
+export const OPCIONES_COBRO = ['Packs de sesiones', 'Cuota mensual', 'Clase suelta'] as const;
 export const OPCIONES_IMPARTE = ['Sí, yo doy clases', 'No, solo gestiono'] as const;
 
 /** Franjas de clase. La etiqueta LLEVA las horas y las horas viven en la misma
@@ -363,7 +363,7 @@ export function interpretarRespuestasWizard(ans: {
     aforosPorSala: aforos,
     duracionMinutos: numeroDeEtiqueta(ans.duracion),
     tiposClase: ans.clases ?? [],
-    usaBonos: cobro.includes('Bonos de sesiones'),
+    usaBonos: cobro.includes('Packs de sesiones'),
     usaMembresias: cobro.includes('Cuota mensual'),
     usaClaseSuelta: cobro.includes('Clase suelta'),
     // Se compara contra la etiqueta EXACTA que se pinta, que sale de

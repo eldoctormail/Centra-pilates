@@ -133,7 +133,7 @@ type Fixture = Record<string, unknown>;
 export function conBono(f: Fixture, o: { cuota?: boolean; tipos?: string[]; restantes?: number } = {}): Fixture {
   const plan = o.cuota
     ? { ...PLAN_MENSUAL, ...(o.tipos ? { tiposClaseIds: o.tipos } : {}) }
-    : { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true, ...(o.tipos ? { tiposClaseIds: o.tipos } : {}) };
+    : { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true, ...(o.tipos ? { tiposClaseIds: o.tipos } : {}) };
   f.planesTarifa = [...((f.planesTarifa as unknown[]) ?? []), plan];
   (f.socia as Fixture).suscripciones = [{
     id: o.cuota ? 'sus-mes' : 'sus-1', socioId: SOCIO_ID, planId: plan.id, estado: 'ACTIVA',

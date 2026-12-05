@@ -53,7 +53,7 @@ export function MovimientosBono({ slug, bonoId, compacta, hrefTodo }: {
 
   const visibles = compacta ? todos.slice(0, 4) : todos;
   return (
-    <section data-testid="movimientos-bono" aria-label="Movimientos del bono">
+    <section data-testid="movimientos-bono" aria-label="Movimientos del pack">
       <div className="row row--between" style={{ marginBottom: 7 }}>
         <p className="t-label" style={{ margin: 0 }}>Movimientos</p>
         {compacta && hrefTodo && estado === 'ready' && todos.length > 0 && (
@@ -69,7 +69,7 @@ export function MovimientosBono({ slug, bonoId, compacta, hrefTodo }: {
           </div>
         )}
         {estado === 'offline' && !data && <p className="t-small" style={{ padding: '12px 0' }}>Sin conexión. Los movimientos se cargan al volver la red.</p>}
-        {estado === 'empty' && <p className="t-small t-dim" style={{ padding: '12px 0' }} data-testid="movimientos-vacio">Aún no hay movimientos anotados de este bono.</p>}
+        {estado === 'empty' && <p className="t-small t-dim" style={{ padding: '12px 0' }} data-testid="movimientos-vacio">Aún no hay movimientos anotados de este pack.</p>}
         {estado === 'ready' && visibles.map((mv, i) => {
           const t = textoMovimiento(mv, ahoraMs);
           return (

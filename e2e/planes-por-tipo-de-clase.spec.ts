@@ -139,17 +139,17 @@ async function abrirPlanes(page: Page) {
   // spec son bonos, así que se entra en su pestaña.
   await page.goto('/productos');
   await expect(page.getByRole('button', { name: 'Crear', exact: true })).toBeVisible({ timeout: 30_000 });
-  await page.getByRole('button', { name: /^Bonos/ }).click();
+  await page.getByRole('button', { name: /^Packs/ }).click();
 }
 
-test.describe('Un bono que solo vale para ciertas clases', () => {
+test.describe('Un pack que solo vale para ciertas clases', () => {
   test('acotar un plan a Reformer guarda el vínculo y sigue ahí al recargar', async ({ page }) => {
     const { vinculos } = await mockBackend(page);
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
     await page.getByRole('button', { name: 'Crear', exact: true }).click();
-    await page.getByPlaceholder('Ej. Bono 4 clases').fill('Bono 10 Reformer');
+    await page.getByPlaceholder('Ej. Pack 4 clases').fill('Pack 10 Reformer');
     // `exact`: `getByPlaceholder` es SUBCADENA, y «4» también casa con el
     // «Ej. Bono 4 clases» del nombre (modo estricto → dos elementos).
     await page.getByPlaceholder('0,00', { exact: true }).first().fill('130');
@@ -162,7 +162,7 @@ test.describe('Un bono que solo vale para ciertas clases', () => {
     await expect(reformer).not.toBeChecked();
     await reformer.check();
 
-    await page.getByRole('button', { name: 'Crear bono de sesiones' }).click();
+    await page.getByRole('button', { name: 'Crear pack de sesiones' }).click();
 
     // Lo que importa: llegó a la BD como fila de vínculo, no solo a la pantalla.
     await expect.poll(() => vinculos.length, { timeout: 15_000 }).toBe(1);
@@ -171,7 +171,7 @@ test.describe('Un bono que solo vale para ciertas clases', () => {
     // La comprobación de la dueña: recargar y ver si le dijimos la verdad.
     await page.reload();
     await expect(page.getByRole('button', { name: 'Crear', exact: true })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('button', { name: /^Bonos/ }).click();
+    await page.getByRole('button', { name: /^Packs/ }).click();
     await page.getByRole('button', { name: 'Editar plan' }).first().click();
     await expect(page.getByRole('checkbox', { name: 'Reformer' })).toBeChecked();
     await expect(page.getByRole('checkbox', { name: 'Mat' })).not.toBeChecked();
@@ -181,7 +181,7 @@ test.describe('Un bono que solo vale para ciertas clases', () => {
     // Compatibilidad hacia atrás: los planes que ya existían no tienen vínculos
     // y no deben empezar a excluir clases por su cuenta.
     const { vinculos } = await mockBackend(page, {
-      planesIniciales: [planRow('plan-viejo', 'Bono 10 sesiones')],
+      planesIniciales: [planRow('plan-viejo', 'Pack 10 sesiones')],
     });
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
@@ -211,7 +211,7 @@ test.describe('Un bono que solo vale para ciertas clases', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 test.describe('La cobertura se ve en la lista de tarifas', () => {
   test('un plan sin acotar dice que sirve para todas', async ({ page }) => {
-    await mockBackend(page, { planesIniciales: [planRow('plan-1', 'Bono 10 sesiones')] });
+    await mockBackend(page, { planesIniciales: [planRow('plan-1', 'Pack 10 sesiones')] });
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
@@ -220,7 +220,7 @@ test.describe('La cobertura se ve en la lista de tarifas', () => {
 
   test('un plan acotado nombra las clases que cubre, sin tener que abrirlo', async ({ page }) => {
     await mockBackend(page, {
-      planesIniciales: [planRow('plan-1', 'Bono 10 Reformer')],
+      planesIniciales: [planRow('plan-1', 'Pack 10 Reformer')],
       vinculosIniciales: [{ plan_id: 'plan-1', tipo_clase_id: 'tc-reformer', studio_id: STUDIO_ID }],
     });
     await seedSesionDeDuena(page);
@@ -236,11 +236,11 @@ test.describe('La cobertura se ve en la lista de tarifas', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 test.describe('El tipo de tarifa se dice en castellano', () => {
   test('la tarjeta no enseña la constante en mayúsculas', async ({ page }) => {
-    await mockBackend(page, { planesIniciales: [planRow('plan-1', 'Bono 10 sesiones')] });
+    await mockBackend(page, { planesIniciales: [planRow('plan-1', 'Pack 10 sesiones')] });
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
-    await expect(page.getByText('Bono 10 sesiones')).toBeVisible();
+    await expect(page.getByText('Pack 10 sesiones')).toBeVisible();
     await expect(page.getByText('BONO', { exact: true })).toHaveCount(0);
   });
 
@@ -249,7 +249,7 @@ test.describe('El tipo de tarifa se dice en castellano', () => {
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
-    for (const nombre of [/^Cuotas/, /^Bonos/, /^Clases sueltas/]) {
+    for (const nombre of [/^Cuotas/, /^Packs/, /^Clases sueltas/]) {
       await expect(page.getByRole('button', { name: nombre })).toBeVisible();
     }
     for (const constante of ['MENSUAL', 'BONO', 'PUNTUAL']) {

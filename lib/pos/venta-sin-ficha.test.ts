@@ -45,7 +45,7 @@ test('la RPC del TPV no rechaza una venta sin ficha por el mero hecho de llevar 
   assert.doesNotMatch(
     cuerpo,
     /IF\s+p_socio_id\s+IS\s+NULL\s+THEN\s+RAISE\s+EXCEPTION\s+'PLAN_SIN_CLIENTA/i,
-    `${fichero}: el veto general por vender un plan sin ficha ha vuelto. Un bono o una ` +
+    `${fichero}: el veto general por vender un plan sin ficha ha vuelto. Un pack o una ` +
       'clase de prueba se cobran sin datos a propósito (20260907170322_pos_venta_sin_ficha); ' +
       'la salida que queda si no es teclearlo como importe LIBRE, fuera del catálogo.',
   );

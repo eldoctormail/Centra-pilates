@@ -296,10 +296,10 @@ export default function NetworkLandingPage() {
               <h2 className="m-0 font-extrabold leading-[1.04] tracking-[-.035em] text-[clamp(30px,4.4vw,62px)]">Todo tu estudio.<br />En un solo lugar.</h2>
             </Reveal>
             <Reveal delayMs={120} className="flex-1 min-w-[280px] max-w-[560px]">
-              <p className="mt-1.5 text-[clamp(15px,1.4vw,18px)] leading-[1.65]" style={{ color: MUTED }}>Horario, reservas, bonos, pagos e instructoras — sin hojas de cálculo ni WhatsApp. Vos abrís Centra por la mañana y ya sabés qué pasa hoy en tu estudio.</p>
+              <p className="mt-1.5 text-[clamp(15px,1.4vw,18px)] leading-[1.65]" style={{ color: MUTED }}>Horario, reservas, packs, pagos e instructoras — sin hojas de cálculo ni WhatsApp. Vos abrís Centra por la mañana y ya sabés qué pasa hoy en tu estudio.</p>
               <div className="flex flex-wrap gap-[22px] mt-[22px]">
                 <p className="m-0 text-[13.5px] font-extrabold">Reservas <span className="block text-[12px] font-semibold" style={{ color: MUTED_2 }}>con lista de espera</span></p>
-                <p className="m-0 text-[13.5px] font-extrabold">Pagos <span className="block text-[12px] font-semibold" style={{ color: MUTED_2 }}>bonos y mensualidades</span></p>
+                <p className="m-0 text-[13.5px] font-extrabold">Pagos <span className="block text-[12px] font-semibold" style={{ color: MUTED_2 }}>packs y mensualidades</span></p>
                 <p className="m-0 text-[13.5px] font-extrabold">Equipo <span className="block text-[12px] font-semibold" style={{ color: MUTED_2 }}>sustituciones incluidas</span></p>
               </div>
             </Reveal>
@@ -335,7 +335,7 @@ export default function NetworkLandingPage() {
         <div className="max-w-[1340px] mx-auto flex flex-wrap gap-[clamp(26px,4vw,70px)] items-center">
           <Reveal className="flex-1 min-w-[280px]">
             <h2 className="m-0 font-extrabold leading-[1.04] tracking-[-.035em] text-[clamp(30px,4.4vw,62px)]">Tu web también reserva.</h2>
-            <p className="mt-[18px] text-[clamp(15px,1.4vw,18px)] leading-[1.65] max-w-[52ch]" style={{ color: MUTED }}>El portal de reservas se incrusta en tu página: mismo horario, mismos bonos, pago incluido. Un fragmento de código y tu web vende lugares mientras das clase.</p>
+            <p className="mt-[18px] text-[clamp(15px,1.4vw,18px)] leading-[1.65] max-w-[52ch]" style={{ color: MUTED }}>El portal de reservas se incrusta en tu página: mismo horario, mismos packs, pago incluido. Un fragmento de código y tu web vende lugares mientras das clase.</p>
           </Reveal>
           <Reveal delayMs={140} className="flex-1 min-w-[280px] max-w-[520px] rounded-[20px] overflow-hidden" style={{ background: '#fff', border: `1px solid ${BORDE}`, boxShadow: '0 30px 70px -30px rgba(20,20,15,.25)' }}>
             <div className="flex items-center gap-1.5 px-3.5 py-2.5" style={{ background: SAGE }}>
@@ -370,7 +370,7 @@ export default function NetworkLandingPage() {
           </Reveal>
           <div className="flex justify-start sm:justify-end mt-[clamp(30px,5vh,56px)]">
             <Reveal className="max-w-[560px]">
-              <p className="m-0 text-[clamp(15px,1.4vw,18px)] leading-[1.7]" style={{ color: 'rgba(250,249,245,.85)' }}>Horario en el bolsillo, lugar y cama elegidas en tres toques, bono siempre a la vista y lista de espera que avisa sola. Y si una clase se llena, la app ofrece la siguiente.</p>
+              <p className="m-0 text-[clamp(15px,1.4vw,18px)] leading-[1.7]" style={{ color: 'rgba(250,249,245,.85)' }}>Horario en el bolsillo, lugar y cama elegidas en tres toques, pack siempre a la vista y lista de espera que avisa sola. Y si una clase se llena, la app ofrece la siguiente.</p>
             </Reveal>
           </div>
         </div>

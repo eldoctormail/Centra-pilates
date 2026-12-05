@@ -64,9 +64,9 @@ test.describe('Bizum fuera de las cuotas', () => {
     });
   }
 
-  test('contraprueba: un bono sí ofrece Bizum', async ({ page }) => {
-    await montar(page, { id: 'p-bono', nombre: 'Bono Reformer', precio: 70, sesiones: 5, tipo: 'BONO' });
-    await abrirPago(page, 'Bono Reformer', 'Comprar');
+  test('contraprueba: un pack sí ofrece Bizum', async ({ page }) => {
+    await montar(page, { id: 'p-bono', nombre: 'Pack Reformer', precio: 70, sesiones: 5, tipo: 'BONO' });
+    await abrirPago(page, 'Pack Reformer', 'Comprar');
     await expect(page.getByRole('button', { name: 'Pagar 70 €', exact: true })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('button', { name: 'Pagar con Bizum' })).toHaveCount(1);
   });

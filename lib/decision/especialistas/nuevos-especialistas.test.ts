@@ -15,7 +15,7 @@ let n = 0;
 const socio = (p: Partial<Socio> & Pick<Socio, 'id'>): Socio =>
   ({ studioId: 'e1', nombre: 'Ana', apellidos: 'G', email: 'a@b.c', telefono: null, nif: null, fechaAlta: '2025-01-01', activo: true, ...p });
 const plan = (p: Partial<PlanTarifa> & Pick<PlanTarifa, 'id' | 'tipo'>): PlanTarifa =>
-  ({ studioId: 'e1', nombre: 'Bono 8', descripcion: null, precio: 64, sesiones: 8, activo: true, ...p });
+  ({ studioId: 'e1', nombre: 'Pack 8', descripcion: null, precio: 64, sesiones: 8, activo: true, ...p });
 const sus = (socioId: string, planId: string, p: Partial<Suscripcion> = {}): Suscripcion =>
   ({ id: `sus-${++n}`, studioId: 'e1', socioId, planId, estado: 'ACTIVA', fechaInicio: diasAntes(30), fechaFin: null, sesionesRestantes: null, stripeSubscriptionId: null, ...p });
 const sesion = (instructorId: string, inicio: string): Sesion =>
@@ -30,7 +30,7 @@ function snap(p: Partial<SnapshotEstudio>): SnapshotEstudio {
 }
 const M = new Map() as MemoriaEstudio;
 
-test('FINANZAS: bono con 1 sesión restante → PROPONER_RENOVACION_BONO', () => {
+test('FINANZAS: pack con 1 sesión restante → PROPONER_RENOVACION_BONO', () => {
   const s = snap({ socios: [socio({ id: '1', nombre: 'Lucía' })], planesTarifa: [plan({ id: 'b', tipo: 'BONO' })], suscripciones: [sus('1', 'b', { sesionesRestantes: 1 })] });
   const c = finanzas.detectar(s, M, NOW);
   assert.equal(c.length, 1);
@@ -38,7 +38,7 @@ test('FINANZAS: bono con 1 sesión restante → PROPONER_RENOVACION_BONO', () =>
   assert.equal(c[0].especialista, 'FINANZAS');
 });
 
-test('FINANZAS: bono con 5 sesiones o plan MENSUAL → no dispara', () => {
+test('FINANZAS: pack con 5 sesiones o plan MENSUAL → no dispara', () => {
   assert.equal(finanzas.detectar(snap({ socios: [socio({ id: '1' })], planesTarifa: [plan({ id: 'b', tipo: 'BONO' })], suscripciones: [sus('1', 'b', { sesionesRestantes: 5 })] }), M, NOW).length, 0);
   assert.equal(finanzas.detectar(snap({ socios: [socio({ id: '1' })], planesTarifa: [plan({ id: 'm', tipo: 'MENSUAL', sesiones: null })], suscripciones: [sus('1', 'm', { sesionesRestantes: 0 })] }), M, NOW).length, 0);
 });
@@ -46,7 +46,7 @@ test('FINANZAS: bono con 5 sesiones o plan MENSUAL → no dispara', () => {
 // P2-5: una socia con plan MENSUAL (reformer) Y un bono de mat sueltos a la vez
 // (posible desde planes_por_tipo_de_clase) — el índice de UNA sola suscripción
 // por socia solo veía la primera y el bono agotado quedaba invisible.
-test('FINANZAS: socia con MENSUAL + BONO simultáneos → el bono casi agotado SÍ se detecta', () => {
+test('FINANZAS: socia con MENSUAL + BONO simultáneos → el pack casi agotado SÍ se detecta', () => {
   const s = snap({
     socios: [socio({ id: '1', nombre: 'Marta' })],
     planesTarifa: [plan({ id: 'm', tipo: 'MENSUAL', sesiones: null }), plan({ id: 'b', tipo: 'BONO' })],
@@ -62,7 +62,7 @@ test('FINANZAS: socia con MENSUAL + BONO simultáneos → el bono casi agotado S
 // delante agotó uno. F1 miraba fila a fila, así que la propietaria recibía «se
 // le acaba el bono» sobre alguien que no se acerca a quedarse sin nada. El
 // aviso solo tiene sentido sobre el saldo de la socia, no sobre el de una fila.
-test('FINANZAS: un bono agotado pero OTRO con saldo → no se avisa de renovación', () => {
+test('FINANZAS: un pack agotado pero OTRO con saldo → no se avisa de renovación', () => {
   const s = snap({
     socios: [socio({ id: '1', nombre: 'Lamine' })],
     planesTarifa: [plan({ id: 'b', tipo: 'BONO' })],
@@ -74,7 +74,7 @@ test('FINANZAS: un bono agotado pero OTRO con saldo → no se avisa de renovaci�
   assert.equal(finanzas.detectar(s, M, NOW).filter(c => c.tipo === 'PROPONER_RENOVACION_BONO').length, 0);
 });
 
-test('FINANZAS: agotados TODOS sus bonos → sí se avisa, con el saldo real', () => {
+test('FINANZAS: agotados TODOS sus packs → sí se avisa, con el saldo real', () => {
   const s = snap({
     socios: [socio({ id: '1', nombre: 'Lamine' })],
     planesTarifa: [plan({ id: 'b', tipo: 'BONO' })],
@@ -88,7 +88,7 @@ test('FINANZAS: agotados TODOS sus bonos → sí se avisa, con el saldo real', (
   assert.equal(c[0].datosUsados.sesionesRestantes, 1, 'el saldo de la socia, no el de la fila que disparó');
 });
 
-test('FINANZAS: dos socias distintas con bonos casi agotados → una candidata por socia', () => {
+test('FINANZAS: dos socias distintas con packs casi agotados → una candidata por socia', () => {
   const s = snap({
     socios: [socio({ id: '1', nombre: 'Marta' }), socio({ id: '2', nombre: 'Elena' })],
     planesTarifa: [plan({ id: 'b', tipo: 'BONO' })],
@@ -103,7 +103,7 @@ test('FINANZAS: dos socias distintas con bonos casi agotados → una candidata p
 const asistida = (socioId: string, hace: number): Reserva =>
   ({ id: `r-${++n}`, studioId: 'e1', socioId, sesionId: 's', estado: 'ASISTIDA', spotId: null, posicionEspera: null, ofertaExpiraEn: null, checkInEn: null, creadoEn: diasAntes(hace) });
 
-test('FINANZAS F2: bono repetido (2+) más caro por sesión que la mensual equivalente, con frecuencia alta → PROPONER_SUSCRIPCION_MENSUAL', () => {
+test('FINANZAS F2: pack repetido (2+) más caro por sesión que la mensual equivalente, con frecuencia alta → PROPONER_SUSCRIPCION_MENSUAL', () => {
   // Bono 4 sesiones/40€ = 10€/sesión. Mensual 60€/mes. ~3x/semana → mensual sale a
   // 60/(3*4.33) ≈ 4,62€/sesión — ahorro de sobra por encima del 20%.
   const asistencias = Array.from({ length: 24 }, (_, i) => asistida('1', i * 2.3));
@@ -111,7 +111,7 @@ test('FINANZAS F2: bono repetido (2+) más caro por sesión que la mensual equiv
     socios: [socio({ id: '1', nombre: 'Carla' })],
     reservas: asistencias,
     planesTarifa: [
-      plan({ id: 'b', tipo: 'BONO', nombre: 'Bono 4', precio: 40, sesiones: 4 }),
+      plan({ id: 'b', tipo: 'BONO', nombre: 'Pack 4', precio: 40, sesiones: 4 }),
       plan({ id: 'm', tipo: 'MENSUAL', nombre: 'Mensual libre', precio: 60, sesiones: null }),
     ],
     suscripciones: [
@@ -126,13 +126,13 @@ test('FINANZAS F2: bono repetido (2+) más caro por sesión que la mensual equiv
   assert.equal(f2[0].riesgo, 'OPORTUNIDAD');
 });
 
-test('FINANZAS F2: un solo bono (sin renovación previa) no dispara — falta el patrón sostenido', () => {
+test('FINANZAS F2: un solo pack (sin renovación previa) no dispara — falta el patrón sostenido', () => {
   const asistencias = Array.from({ length: 24 }, (_, i) => asistida('1', i * 2.3));
   const s = snap({
     socios: [socio({ id: '1' })],
     reservas: asistencias,
     planesTarifa: [
-      plan({ id: 'b', tipo: 'BONO', nombre: 'Bono 4', precio: 40, sesiones: 4 }),
+      plan({ id: 'b', tipo: 'BONO', nombre: 'Pack 4', precio: 40, sesiones: 4 }),
       plan({ id: 'm', tipo: 'MENSUAL', nombre: 'Mensual libre', precio: 60, sesiones: null }),
     ],
     suscripciones: [sus('1', 'b', { fechaInicio: diasAntes(20), sesionesRestantes: 3 })],
@@ -145,7 +145,7 @@ test('FINANZAS F2: sin plan MENSUAL en el estudio → no dispara (no hay nada re
   const s = snap({
     socios: [socio({ id: '1' })],
     reservas: asistencias,
-    planesTarifa: [plan({ id: 'b', tipo: 'BONO', nombre: 'Bono 4', precio: 40, sesiones: 4 })],
+    planesTarifa: [plan({ id: 'b', tipo: 'BONO', nombre: 'Pack 4', precio: 40, sesiones: 4 })],
     suscripciones: [
       sus('1', 'b', { fechaInicio: diasAntes(20), sesionesRestantes: 3 }),
       sus('1', 'b', { fechaInicio: diasAntes(50), estado: 'CANCELADA', sesionesRestantes: 0 }),
@@ -179,7 +179,7 @@ test('FINANZAS F2: no infla la frecuencia con asistencias de OTRA disciplina (P2
       ...sesionesMat.map((se, i) => asistidaEn(se.id, diasMat[i])),
     ],
     planesTarifa: [
-      plan({ id: 'b', tipo: 'BONO', nombre: 'Bono 4 Reformer', precio: 40, sesiones: 4, tiposClaseIds: ['reformer'] }),
+      plan({ id: 'b', tipo: 'BONO', nombre: 'Pack 4 Reformer', precio: 40, sesiones: 4, tiposClaseIds: ['reformer'] }),
       // Mensual carísimo: a la frecuencia REAL de Reformer (1x/semana) no compensaría.
       plan({ id: 'm', tipo: 'MENSUAL', nombre: 'Mensual Reformer', precio: 90, sesiones: null, tiposClaseIds: ['reformer'] }),
     ],
@@ -197,7 +197,7 @@ test('FINANZAS F2: frecuencia insuficiente (menos de 4 asistencias recientes) �
     socios: [socio({ id: '1' })],
     reservas: [asistida('1', 1), asistida('1', 8)],
     planesTarifa: [
-      plan({ id: 'b', tipo: 'BONO', nombre: 'Bono 4', precio: 40, sesiones: 4 }),
+      plan({ id: 'b', tipo: 'BONO', nombre: 'Pack 4', precio: 40, sesiones: 4 }),
       plan({ id: 'm', tipo: 'MENSUAL', nombre: 'Mensual libre', precio: 60, sesiones: null }),
     ],
     suscripciones: [

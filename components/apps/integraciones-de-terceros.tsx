@@ -55,8 +55,8 @@ const PLATAFORMA_DE = {
 } as const;
 
 const QUE_HACE: Record<PestanaIntegracion, string> = {
-  mercadopago: 'Tus alumnas pagan bonos, cuotas, recibos, clases y tarjetas regalo con Mercado Pago, y el dinero entra en tu cuenta.',
-  stripe: 'Cobrá bonos y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.',
+  mercadopago: 'Tus alumnas pagan packs, cuotas, recibos, clases y tarjetas regalo con Mercado Pago, y el dinero entra en tu cuenta.',
+  stripe: 'Cobrá packs y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.',
   datafono: 'Mandás el importe desde la Caja y la venta queda cobrada sola. Hoy, el lector de Stripe; el de tu banco, más adelante.',
   whatsapp: WHATSAPP_CON_ENLACE ? 'Escribile a tus alumnas desde tu WhatsApp con el mensaje ya escrito, o conectá WhatsApp Business para que los recordatorios salgan solos.' : 'Recordatorios y avisos desde tu número de WhatsApp Business.',
   'google-calendar': 'Copiá las clases de las próximas 4 semanas a tu calendario al tocar «Sincronizar ahora»; no se actualiza solo.',

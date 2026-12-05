@@ -171,7 +171,7 @@ test('precioMensualDePlanRenovado: la renovación de una trimestral cuenta lo qu
   assert.equal(precioMensualDePlanRenovado({ precio: 80, tipo: 'MENSUAL', periodicidad_meses: null }), 80);
 });
 
-test('precioMensualDePlanRenovado: un bono no se divide, y sin precio no se inventa uno', () => {
+test('precioMensualDePlanRenovado: un pack no se divide, y sin precio no se inventa uno', () => {
   assert.equal(precioMensualDePlanRenovado({ precio: 150, tipo: 'BONO', periodicidad_meses: 3 }), 150);
   assert.equal(precioMensualDePlanRenovado({ precio: null, tipo: 'MENSUAL', periodicidad_meses: 3 }), null);
   assert.equal(precioMensualDePlanRenovado(null), null);
@@ -194,7 +194,7 @@ function estudioQueDespiertaALosEspecialistas(): SnapshotEstudio {
   ];
   const planesTarifa: PlanTarifa[] = [
     plan({ id: 'cuota', nombre: 'Ilimitado', precio: 90 }),
-    plan({ id: 'bono10', nombre: 'Bono 10', tipo: 'BONO', precio: 150, sesiones: 10 }),
+    plan({ id: 'bono10', nombre: 'Pack 10', tipo: 'BONO', precio: 150, sesiones: 10 }),
   ];
   const suscripciones: Suscripcion[] = [
     suscripcion({ socioId: 'laura', planId: 'cuota', fechaFin: diasAntes(-10) }),

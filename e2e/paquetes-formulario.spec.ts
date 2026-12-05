@@ -121,25 +121,25 @@ async function abrirFormulario(page: Page) {
 const dialogo = (page: Page) => page.getByRole('dialog', { name: 'Nueva tarifa' });
 
 test.describe('Crear una tarifa sin tener que pensar', () => {
-  test('un bono de 4 sesiones se crea eligiendo tipo y rellenando 4 cosas', async ({ page }) => {
+  test('un pack de 4 sesiones se crea eligiendo tipo y rellenando 4 cosas', async ({ page }) => {
     const { planes } = await mockBackend(page);
     await seedSesionDeDuena(page);
     await abrirFormulario(page);
     const d = dialogo(page);
 
-    await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
-    await d.getByLabel('Nombre', { exact: false }).first().fill('Bono 4 clases');
+    await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
+    await d.getByLabel('Nombre', { exact: false }).first().fill('Pack 4 clases');
     // ⚠️ Con COMA: es como se escribe un precio en España.
     await d.getByLabel('Precio', { exact: false }).first().fill('40,50');
     await d.getByLabel('Sesiones que incluye').fill('4');
     await d.getByLabel('Caducidad').fill('60');
 
-    await d.getByRole('button', { name: 'Crear bono de sesiones' }).click();
+    await d.getByRole('button', { name: 'Crear pack de sesiones' }).click();
     await expect(d).toBeHidden();
 
     expect(planes).toHaveLength(1);
     const guardado = planes[0];
-    expect(guardado.nombre).toBe('Bono 4 clases');
+    expect(guardado.nombre).toBe('Pack 4 clases');
     // El corazón del test: 40,50 € son 40.5, no 40.
     expect(guardado.precio).toBe(40.5);
     expect(guardado.tipo).toBe('BONO');
@@ -162,7 +162,7 @@ test.describe('Crear una tarifa sin tener que pensar', () => {
     await expect(d.getByText('Precio al mes')).toBeVisible();
 
     // Al cambiar a bono aparecen, y al volver desaparecen otra vez.
-    await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
+    await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
     await expect(d.getByLabel('Sesiones que incluye')).toBeVisible();
     await d.getByRole('radio', { name: /^Cuota/ }).click();
     await expect(d.getByLabel('Sesiones que incluye')).toHaveCount(0);
@@ -219,7 +219,7 @@ test.describe('Que no se pueda guardar un disparate', () => {
     await expect(d.getByRole('alert').filter({ hasText: 'Ponele un nombre a la tarifa' })).toBeVisible();
 
     // Al arreglarlo, ese error desaparece y queda el que sigue faltando.
-    await nombre.fill('Bono 10');
+    await nombre.fill('Pack 10');
     await expect(nombre).toHaveAttribute('aria-invalid', 'false');
     await expect(d.getByRole('alert').filter({ hasText: 'Falta el precio' })).toBeVisible();
   });
@@ -230,8 +230,8 @@ test.describe('Que no se pueda guardar un disparate', () => {
     await abrirFormulario(page);
     const d = dialogo(page);
 
-    await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
-    await d.getByLabel('Nombre', { exact: false }).first().fill('Bono raro');
+    await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
+    await d.getByLabel('Nombre', { exact: false }).first().fill('Pack raro');
     await d.getByLabel('Precio', { exact: false }).first().fill('40');
     await d.getByLabel('Sesiones que incluye').fill('4');
     await d.getByLabel('Caducidad').fill('0');
@@ -253,7 +253,7 @@ test.describe('Errores que se ven y precios que se revisan', () => {
 
     // Una clase de prueba sin caducidad: el error cae en «Caducidad», que con el
     // modal desplazado queda fuera de vista mientras «Crear» está fijo abajo.
-    await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
+    await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
     await d.getByLabel('Nombre', { exact: false }).first().fill('Clase de prueba');
     await d.getByLabel('Precio', { exact: false }).first().fill('10');
     await d.getByLabel('Sesiones que incluye').fill('1');
@@ -268,15 +268,15 @@ test.describe('Errores que se ven y precios que se revisan', () => {
   test('un precio absurdo frente a las otras tarifas avisa, pero no impide guardar', async ({ page }) => {
     const base = { studio_id: STUDIO_ID, tipo: 'BONO', sesiones: 10, validez_dias: null, activo: true, descripcion: null };
     const { planes } = await mockBackend(page, [
-      { ...base, id: 'p1', nombre: 'Bono 10 Mat', precio: 90 },
-      { ...base, id: 'p2', nombre: 'Bono 10 Reformer', precio: 150 },
+      { ...base, id: 'p1', nombre: 'Pack 10 Mat', precio: 90 },
+      { ...base, id: 'p2', nombre: 'Pack 10 Reformer', precio: 150 },
     ]);
     await seedSesionDeDuena(page);
     await abrirFormulario(page);
     const d = dialogo(page);
 
-    await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
-    await d.getByLabel('Nombre', { exact: false }).first().fill('Bono nuevo');
+    await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
+    await d.getByLabel('Nombre', { exact: false }).first().fill('Pack nuevo');
     await d.getByLabel('Sesiones que incluye').fill('10');
     const precio = d.getByLabel('Precio', { exact: false }).first();
 
@@ -301,12 +301,12 @@ test.describe('Lo que el cliente va a ver', () => {
     const d = dialogo(page);
     const resumen = d.locator('aside');
 
-    await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
-    await d.getByLabel('Nombre', { exact: false }).first().fill('Bono 4 clases');
+    await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
+    await d.getByLabel('Nombre', { exact: false }).first().fill('Pack 4 clases');
     await d.getByLabel('Precio', { exact: false }).first().fill('40,50');
     await d.getByLabel('Sesiones que incluye').fill('4');
 
-    await expect(resumen.getByText('Bono 4 clases')).toBeVisible();
+    await expect(resumen.getByText('Pack 4 clases')).toBeVisible();
     await expect(resumen.getByText('40,50', { exact: false })).toBeVisible();
     // Las condiciones las redacta la app: nadie tiene que repetirlas a mano en
     // la descripción, que era lo que pasaba («Válido 2 meses» escrito a pelo).
@@ -332,7 +332,7 @@ test.describe('Lo que el cliente va a ver', () => {
     await d.getByRole('checkbox', { name: 'Reformer' }).check();
     await expect(resumen.getByText('Reformer')).toBeVisible();
 
-    await d.getByLabel('Nombre', { exact: false }).first().fill('Bono Reformer');
+    await d.getByLabel('Nombre', { exact: false }).first().fill('Pack Reformer');
     await d.getByLabel('Precio', { exact: false }).first().fill('130');
     await d.getByRole('button', { name: /^Crear/ }).click();
     await expect(d).toBeHidden();
@@ -375,7 +375,7 @@ test.describe('No perder lo escrito', () => {
 
 test.describe('Editar una tarifa que ya existe', () => {
   const BONO_EXISTENTE = {
-    id: 'plan-bono-10', studio_id: STUDIO_ID, nombre: 'Bono 10 Reformer',
+    id: 'plan-bono-10', studio_id: STUDIO_ID, nombre: 'Pack 10 Reformer',
     descripcion: 'Para quien viene dos veces por semana', precio: 130,
     tipo: 'BONO', sesiones: 10, validez_dias: 90, limite_semanal: null, activo: true,
   };
@@ -387,12 +387,12 @@ test.describe('Editar una tarifa que ya existe', () => {
     // La lista arranca en «Suscripciones»; el bono vive en «Bonos».
     // (Esa pestaña se llamaba «Paquetes» hasta que ese pasó a ser el nombre de
     // la sección entera y habría quedado un «Paquetes › Paquetes».)
-    await page.getByRole('button', { name: 'Bonos', exact: true }).click();
+    await page.getByRole('button', { name: 'Packs', exact: true }).click();
     await page.getByRole('button', { name: /Editar/ }).first().click();
 
     const d = page.getByRole('dialog', { name: 'Editar tarifa' });
     await expect(d).toBeVisible();
-    await expect(d.getByLabel('Nombre', { exact: false }).first()).toHaveValue('Bono 10 Reformer');
+    await expect(d.getByLabel('Nombre', { exact: false }).first()).toHaveValue('Pack 10 Reformer');
     await expect(d.getByLabel('Precio', { exact: false }).first()).toHaveValue('130');
     await expect(d.getByLabel('Sesiones que incluye')).toHaveValue('10');
     await expect(d.getByLabel('Caducidad')).toHaveValue('90');
@@ -450,19 +450,19 @@ test('crear una tarifa que el servidor rechaza: un solo envío aunque se pulse d
   await abrirFormulario(page);
   const d = dialogo(page);
 
-  await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
-  await d.getByLabel('Nombre', { exact: false }).first().fill('Bono 4 clases');
+  await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
+  await d.getByLabel('Nombre', { exact: false }).first().fill('Pack 4 clases');
   await d.getByLabel('Precio', { exact: false }).first().fill('40');
   await d.getByLabel('Sesiones que incluye').fill('4');
   await d.getByLabel('Caducidad').fill('60');
-  await d.getByRole('button', { name: 'Crear bono de sesiones' }).dblclick();
+  await d.getByRole('button', { name: 'Crear pack de sesiones' }).dblclick();
 
   await expect.poll(() => posts, { timeout: 15_000 }).toBeGreaterThan(0);
   await expect(d.getByRole('alert').filter({ hasText: 'No se ha guardado' })).toBeVisible({ timeout: 15_000 });
   // Un doble clic ya no crea dos tarifas.
   expect(posts).toBe(1);
   // El formulario sigue abierto con lo escrito: no se pierde nada.
-  await expect(d.getByLabel('Nombre', { exact: false }).first()).toHaveValue('Bono 4 clases');
+  await expect(d.getByLabel('Nombre', { exact: false }).first()).toHaveValue('Pack 4 clases');
 });
 
 // ── La tarifa se crea pero fallan sus clases (seguimiento de P0.3) ─────────────
@@ -489,17 +489,17 @@ test.describe('si la tarifa se crea pero no sus clases', () => {
     await abrirFormulario(page);
     const d = dialogo(page);
 
-    await d.getByRole('radio', { name: /Bono de sesiones/ }).click();
-    await d.getByLabel('Nombre', { exact: false }).first().fill('Bono Reformer');
+    await d.getByRole('radio', { name: /Pack de sesiones/ }).click();
+    await d.getByLabel('Nombre', { exact: false }).first().fill('Pack Reformer');
     await d.getByLabel('Precio', { exact: false }).first().fill('40');
     await d.getByLabel('Sesiones que incluye').fill('4');
     await d.getByLabel('Caducidad').fill('60');
     await d.getByRole('radio', { name: /Solo algunas clases/ }).click();
     await d.getByRole('checkbox', { name: 'Reformer' }).check();
-    await d.getByRole('button', { name: 'Crear bono de sesiones' }).click();
+    await d.getByRole('button', { name: 'Crear pack de sesiones' }).click();
 
     await expect(d).toBeHidden();
-    await expect(page.getByRole('alert').filter({ hasText: '«Bono Reformer» se ha creado, pero no hemos podido guardar a qué clases da acceso' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: '«Pack Reformer» se ha creado, pero no hemos podido guardar a qué clases da acceso' })).toBeVisible();
     await expect(page.getByText('No se ha guardado')).toHaveCount(0);
     expect(altasCobertura).toBeGreaterThan(0);
     // Una sola tarifa, y retirada de la venta para que nadie la compre valiendo para todas las clases.

@@ -193,7 +193,7 @@ export function cuandoCorto(f: Pick<FormPrimeraClase, 'fecha' | 'hora' | 'semana
 /** Lo que aviso de «precio raro»: más de esto, se pregunta «¿Seguro?». */
 export const TOPES_PRECIO_RARO: Readonly<Record<Venta, number>> = { suelta: 80, bono: 600, cuota: 300 };
 
-const QUE_ES: Readonly<Record<Venta, string>> = { suelta: 'una clase suelta', bono: 'un bono', cuota: 'una cuota' };
+const QUE_ES: Readonly<Record<Venta, string>> = { suelta: 'una clase suelta', bono: 'un pack', cuota: 'una cuota' };
 
 /**
  * El número que ha escrito: «20», «18,50», «1.200,00», «20 €». `null` si no
@@ -243,7 +243,7 @@ export function infoPrecio(f: Pick<FormPrimeraClase, 'precio' | 'venta' | 'grati
 
 /** El nombre de la tarifa, como los de Paquetes. */
 export function nombreTarifa(venta: Venta, clasesBono: number | null): string {
-  if (venta === 'bono') return `Bono ${clasesBono ?? ''} clases`.replace(/\s+/g, ' ');
+  if (venta === 'bono') return `Pack ${clasesBono ?? ''} clases`.replace(/\s+/g, ' ');
   return venta === 'cuota' ? 'Cuota mensual' : 'Clase suelta';
 }
 
@@ -307,7 +307,7 @@ export function validarPrimeraClase(
   const precio = infoPrecio(f);
   if (precio.bloquea) e.precio = precio.texto;
   if (!f.gratis && f.venta === 'bono' && clasesDelBono(f.bonoClases) === null) {
-    e.bonoClases = 'Escribí cuántas clases trae el bono, por ejemplo 10.';
+    e.bonoClases = 'Escribí cuántas clases trae el pack, por ejemplo 10.';
   }
 
   // Un choque con lo que ya hay: la base de datos rechazaría TODAS las fechas.
@@ -462,7 +462,7 @@ export function lineaDeVenta(f: FormPrimeraClase): { tarifa: string; pago: strin
   const n = leerPrecio(f.precio);
   const p = n !== null && !Number.isNaN(n) && n > 0 ? euros(n) : conMoneda('—');
   const tarifa = f.venta === 'bono'
-    ? `Bono de ${clasesDelBono(f.bonoClases) ?? '—'} clases · ${p}`
+    ? `Pack de ${clasesDelBono(f.bonoClases) ?? '—'} clases · ${p}`
     : f.venta === 'cuota' ? `Cuota mensual · ${p}/mes` : `${p} la clase`;
   return { tarifa, pago: f.cobro === 'estudio' ? 'Se paga en el estudio' : 'Con tarjeta al reservar' };
 }
@@ -492,7 +492,7 @@ const ERRORES_RPC: Readonly<Record<string, { texto: string; campo?: CampoPrimera
   SALA_INVALIDA: { texto: 'Ponele nombre a la sala, aunque sea «Sala 1».', campo: 'sala' },
   AFORO_INVALIDO: { texto: `Entre 1 y ${MAX_PLAZAS} lugares.`, campo: 'plazas' },
   SIN_PRECIO: { texto: TEXTO_PRECIO.falta, campo: 'precio' },
-  BONO_INVALIDO: { texto: 'Escribí cuántas clases trae el bono, por ejemplo 10.', campo: 'bonoClases' },
+  BONO_INVALIDO: { texto: 'Escribí cuántas clases trae el pack, por ejemplo 10.', campo: 'bonoClases' },
   INSTRUCTORA_INVALIDA: { texto: 'Falta tu nombre para tu ficha de instructora. Escribilo en «Quién la da» y volvé a publicar.' },
   INSTRUCTORA_DE_BAJA: { texto: 'Esa ficha de instructora está dada de baja en Equipo. Elegí a otra persona o recuperala en Equipo.' },
 };

@@ -88,7 +88,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/reservas-online',
     titulo: 'Reservas y pagos para estudios de Pilates y yoga | Centra',
     descripcion:
-      'Tus alumnas reservan y pagan desde el celular, 24/7: bono, clase suelta o cuota, con tarjeta. Reglas por tipo de clase. Empezá gratis.',
+      'Tus alumnas reservan y pagan desde el celular, 24/7: pack, clase suelta o cuota, con tarjeta. Reglas por tipo de clase. Empezá gratis.',
     grupo: 'funcionalidades',
     etiqueta: 'Reservas online',
     resumen: 'Reservan solas desde el celular, con las reglas que vos pongas.',
@@ -101,10 +101,10 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/lista-de-espera',
     titulo: 'Lista de espera automática para Pilates y yoga | Centra',
     descripcion:
-      'Cuando alguien cancela, la plaza se ofrece sola a la siguiente de la lista — con un plazo de aceptación configurable por tipo de clase. El hueco no se pierde.',
+      'Cuando alguien cancela, el lugar se ofrece solo a la siguiente de la lista — con un plazo de aceptación configurable por tipo de clase. El hueco no se pierde.',
     grupo: 'funcionalidades',
     etiqueta: 'Lista de espera',
-    resumen: 'La plaza que se libera se ofrece sola, con plazo para aceptarla.',
+    resumen: 'El lugar que se libera se ofrece solo, con plazo para aceptarla.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -151,12 +151,12 @@ const FUNCIONALIDADES: PaginaSeo[] = [
   },
   {
     path: '/funcionalidades/bonos-y-membresias',
-    titulo: 'Gestión de bonos y cuotas para Pilates y yoga | Centra',
+    titulo: 'Gestión de packs y cuotas para Pilates y yoga | Centra',
     descripcion:
-      'Bonos de sesiones con caducidad, cuotas mensuales, planes por tipo de clase y plazas fijas con recuperaciones: los cuatro modelos de cobro de un estudio.',
+      'Packs de sesiones con caducidad, cuotas mensuales, planes por tipo de clase y lugares fijos con recuperaciones: los cuatro modelos de cobro de un estudio.',
     grupo: 'funcionalidades',
-    etiqueta: 'Bonos y membresías',
-    resumen: 'Bonos, cuotas, planes por tipo de clase y plazas fijas.',
+    etiqueta: 'Packs y membresías',
+    resumen: 'Packs, cuotas, planes por tipo de clase y lugares fijos.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -164,11 +164,11 @@ const FUNCIONALIDADES: PaginaSeo[] = [
   },
   {
     path: '/funcionalidades/plazas-fijas',
-    titulo: 'Plazas fijas: el sitio semanal de tus alumnas | Centra',
+    titulo: 'Lugares fijos: el sitio semanal de tus alumnas | Centra',
     descripcion:
-      'Da a una alumna su plaza en la clase de cada semana y Centra se la reserva sola. Con pausa para vacaciones y peticiones desde su propia app.',
+      'Da a una alumna su lugar en la clase de cada semana y Centra se lo reserva solo. Con pausa para vacaciones y peticiones desde su propia app.',
     grupo: 'funcionalidades',
-    etiqueta: 'Plazas fijas',
+    etiqueta: 'Lugares fijos',
     resumen: 'Su hueco semanal, reservado solo, con pausa y reglas propias.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
@@ -193,7 +193,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     titulo: ES ? 'Cobros automáticos y SEPA para Pilates y yoga | Centra' : 'Cobros con Mercado Pago para Pilates y yoga | Centra',
     descripcion: ES
       ? 'Cobro automático con la tarjeta guardada, tres intentos escalonados cuando falla, reembolsos desde el panel y remesa SEPA 19.14 para tu banco de siempre.'
-      : 'Tus alumnas pagan bonos y cuotas desde su app con Mercado Pago; efectivo, posnet y transferencia en el mostrador, y devoluciones desde el panel.',
+      : 'Tus alumnas pagan packs y cuotas desde su app con Mercado Pago; efectivo, posnet y transferencia en el mostrador, y devoluciones desde el panel.',
     grupo: 'funcionalidades',
     etiqueta: ES ? 'Cobros recurrentes' : 'Cobros',
     resumen: ES ? 'Cobrá solo, reintentá lo que falla y avisá cuando toca.' : 'Cobrá con Mercado Pago y en el mostrador, y ve lo que falta.',
@@ -228,7 +228,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/ficha-de-clienta',
     titulo: 'Ficha de alumna y CRM para Pilates y yoga | Centra',
     descripcion:
-      'Historial, bonos, asistencia y notas de cada alumna en un sitio, con ficha de salud (lesiones y adaptaciones) visible solo para quien debe verla.',
+      'Historial, packs, asistencia y notas de cada alumna en un sitio, con ficha de salud (lesiones y adaptaciones) visible solo para quien debe verla.',
     grupo: 'funcionalidades',
     etiqueta: 'Ficha de clienta',
     resumen: 'Todo lo de cada alumna en una ficha, incluida su ficha de salud.',
@@ -279,10 +279,10 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/cancelaciones-y-politicas',
     titulo: 'Política de cancelación y no-shows para tu estudio | Centra',
     descripcion:
-      'Ventana de cancelación por tipo de clase, qué pasa con el bono y, si querés, penalización por cancelar tarde o no presentarse, con consentimiento previo.',
+      'Ventana de cancelación por tipo de clase, qué pasa con el pack y, si querés, penalización por cancelar tarde o no presentarse, con consentimiento previo.',
     grupo: 'funcionalidades',
     etiqueta: 'Cancelaciones y no-shows',
-    resumen: 'Qué pasa con la plaza, con el bono y —si querés— con el cobro.',
+    resumen: 'Qué pasa con el lugar, con el pack y —si querés— con el cobro.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -414,7 +414,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/',
     titulo: `Software de gestión para Pilates y yoga en ${ES ? 'España' : 'Argentina'} | Centra`,
     descripcion:
-      'Programa para centros de Pilates y yoga: llena tus clases con reservas y lista de espera, app con tu marca para tus alumnas, bonos y cobros. Empezá gratis.',
+      'Programa para centros de Pilates y yoga: llena tus clases con reservas y lista de espera, app con tu marca para tus alumnas, packs y cobros. Empezá gratis.',
     grupo: 'home',
     etiqueta: 'Inicio',
     prioridad: 1,
@@ -442,7 +442,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/funcionalidades',
     titulo: 'Funcionalidades: software para Pilates y yoga | Centra',
     descripcion:
-      'Todo lo que hace Centra, área por área: reservas, lista de espera, salas, instructoras, sustituciones, bonos, cobros, facturación, fichas e informes.',
+      'Todo lo que hace Centra, área por área: reservas, lista de espera, salas, instructoras, sustituciones, packs, cobros, facturación, fichas e informes.',
     grupo: 'funcionalidades',
     etiqueta: 'Funcionalidades',
     resumen: 'El mapa completo del producto, área por área.',
@@ -630,7 +630,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/comparativa/tentare-vs-glofox',
     titulo: '¿Glofox merece la pena? Precios y alternativa para Pilates',
     descripcion:
-      'Glofox: precio publicado (en dólares), permanencia, plaza por reformer y sustitución de instructoras, frente a Centra (gratis hasta 150 reservas al mes, sin permanencia).',
+      'Glofox: precio publicado (en dólares), permanencia, lugar por reformer y sustitución de instructoras, frente a Centra (gratis hasta 150 reservas al mes, sin permanencia).',
     grupo: 'software',
     etiqueta: 'Centra vs Glofox',
     prioridad: 0.7,
@@ -643,7 +643,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/cambiar-de-software',
     titulo: 'Cambiarte a Centra desde otro software, sin perder nada',
     descripcion:
-      'Migración de clientas, bonos, clases, reservas y pagos históricos, revisada antes de tocar nada y reversible con un clic.',
+      'Migración de clientas, packs, clases, reservas y pagos históricos, revisada antes de tocar nada y reversible con un clic.',
     grupo: 'soluciones',
     etiqueta: 'Cambiarte de software',
     resumen: 'Cambiarte sin perder tus datos.',
@@ -663,12 +663,12 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     // demanda real que lo justifique, no antes — mismo criterio que ya se
     // aplicó a `/soluciones/cambiar-de-software`.
     path: '/soluciones/estudio-de-yoga',
-    titulo: 'Software para estudios de yoga: reservas y bonos | Centra',
+    titulo: 'Software para estudios de yoga: reservas y packs | Centra',
     descripcion:
-      'Reservas, bonos, mensualidades y cobros automáticos para tu estudio de yoga, con app con tu marca. Empezá gratis, sin tarjeta.',
+      'Reservas, packs, mensualidades y cobros automáticos para tu estudio de yoga, con app con tu marca. Empezá gratis, sin tarjeta.',
     grupo: 'soluciones',
     etiqueta: 'Estudio de Yoga',
-    resumen: 'Reservas, bonos y sustituciones para tu estudio de yoga.',
+    resumen: 'Reservas, packs y sustituciones para tu estudio de yoga.',
     prioridad: 0.6,
     changeFrequency: 'monthly',
     actualizado: '2026-10-07',
@@ -701,10 +701,10 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/estudio-de-pilates-reformer',
     titulo: 'Reservas por reformer: software para Pilates | Centra',
     descripcion:
-      'Reservas por reformer, aforo por sala, plazas fijas y lista de espera automática para estudios de Pilates reformer. Empezá gratis, sin tarjeta.',
+      'Reservas por reformer, aforo por sala, lugares fijos y lista de espera automática para estudios de Pilates reformer. Empezá gratis, sin tarjeta.',
     grupo: 'soluciones',
     etiqueta: 'Estudio de Pilates reformer',
-    resumen: 'Cada reformer, una plaza: aforo por sala, plazas fijas y lista de espera.',
+    resumen: 'Cada reformer, un lugar: aforo por sala, lugares fijos y lista de espera.',
     prioridad: 0.8,
     changeFrequency: 'monthly',
     actualizado: '2026-10-07',
@@ -717,11 +717,11 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/programa-de-gestion-para-estudio-de-pilates',
     titulo: ES ? 'Programa de gestión para estudios de Pilates en España' : 'Programa de gestión para estudios de Pilates en Argentina',
     descripcion: ES
-      ? 'Reservas, calendario con salas, bonos, cobros con tarjeta o remesa SEPA, facturas y sustituciones para estudios de Pilates en España. Empezá gratis.'
-      : 'Reservas, calendario con salas, bonos, cobros con Mercado Pago, factura electrónica ARCA y sustituciones para estudios de Pilates en Argentina. Empezá gratis.',
+      ? 'Reservas, calendario con salas, packs, cobros con tarjeta o remesa SEPA, facturas y sustituciones para estudios de Pilates en España. Empezá gratis.'
+      : 'Reservas, calendario con salas, packs, cobros con Mercado Pago, factura electrónica ARCA y sustituciones para estudios de Pilates en Argentina. Empezá gratis.',
     grupo: 'soluciones',
     etiqueta: 'Programa de gestión',
-    resumen: 'El programa que lleva el estudio entero: reservas, bonos, cobros, facturas y equipo.',
+    resumen: 'El programa que lleva el estudio entero: reservas, packs, cobros, facturas y equipo.',
     prioridad: 0.8,
     changeFrequency: 'monthly',
     actualizado: '2026-10-16',
@@ -733,7 +733,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones',
     titulo: 'Soluciones: Pilates, reformer y yoga | Centra',
     descripcion:
-      'Centra para cada tipo de estudio: Pilates, Pilates reformer, yoga, varias sedes o quien viene de otro programa. Reservas, bonos y cobros con precio público.',
+      'Centra para cada tipo de estudio: Pilates, Pilates reformer, yoga, varias sedes o quien viene de otro programa. Reservas, packs y cobros con precio público.',
     grupo: 'soluciones',
     etiqueta: 'Soluciones',
     resumen: 'Centra según el tipo de estudio.',
@@ -840,7 +840,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   {
     path: '/ayuda',
     titulo: 'Centro de Ayuda — Documentación de Centra',
-    descripcion: 'La documentación oficial de Centra: cómo configurar tu estudio, reservas, pagos, bonos, el portal de reservas, el widget y qué hacer cuando algo falla.',
+    descripcion: 'La documentación oficial de Centra: cómo configurar tu estudio, reservas, pagos, packs, el portal de reservas, el widget y qué hacer cuando algo falla.',
     grupo: 'ayuda',
     etiqueta: 'Centro de Ayuda',
     resumen: 'Documentación oficial de Centra, paso a paso.',

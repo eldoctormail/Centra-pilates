@@ -59,7 +59,7 @@ test('numerosPermitidosMensaje incluye datosUsados y el texto base', () => {
 });
 
 test('sin datos, solo valen las cifras del mensaje base', () => {
-  const soloBase: MensajeSocia = { asunto: 'Hola', cuerpo: 'Quedan 3 sesiones de tu bono.' };
+  const soloBase: MensajeSocia = { asunto: 'Hola', cuerpo: 'Quedan 3 sesiones de tu pack.' };
   const p = numerosPermitidosMensaje(soloBase, undefined);
   assert.ok(p.has('3'));
   const r = validarMensajePersonalizado(json('Hola', 'Quedan 9 sesiones.'), soloBase, p);

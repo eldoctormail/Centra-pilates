@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { CABECERA_COBRADO, csvLoCobrado, rangoDelMes, type FilaCobrada } from './export-cobrado.ts';
 
 const fila = (p: Partial<FilaCobrada>): FilaCobrada => ({
-  fechaCobro: '2026-10-02', nombre: 'Ana Ruiz', concepto: 'Bono 10', importe: 100, importeDevuelto: 0, neto: 100, metodo: 'EFECTIVO', estado: 'COBRADO', ...p,
+  fechaCobro: '2026-10-02', nombre: 'Ana Ruiz', concepto: 'Pack 10', importe: 100, importeDevuelto: 0, neto: 100, metodo: 'EFECTIVO', estado: 'COBRADO', ...p,
 });
 
 test('el archivo de la gestoría: BOM, cabecera, ordenado por fecha, con comillas escapadas', () => {
@@ -14,7 +14,7 @@ test('el archivo de la gestoría: BOM, cabecera, ordenado por fecha, con comilla
   assert.ok(csv.startsWith('﻿'), 'con BOM: Excel en español lo abre con sus tildes');
   const lineas = csv.slice(1).split('\n');
   assert.equal(lineas[0], CABECERA_COBRADO.map(c => `"${c}"`).join(','));
-  assert.equal(lineas[1], '"2026-10-01","Ana Ruiz","Bono 10","100.00","20.00","80.00","","COBRADO"');
+  assert.equal(lineas[1], '"2026-10-01","Ana Ruiz","Pack 10","100.00","20.00","80.00","","COBRADO"');
   assert.equal(lineas[2], '"2026-10-05","Ana Ruiz","Clase ""suelta""","15.00","0.00","15.00","EFECTIVO","COBRADO"');
 });
 

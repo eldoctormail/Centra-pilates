@@ -39,7 +39,7 @@ test('⚠️ un 400 del servidor NO se anuncia como reserva confirmada', async (
   let intentos = 0;
   await page.route('**/api/public/reserva', (r) => {
     intentos += 1;
-    return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Sin bono activo' }) });
+    return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'Sin pack activo' }) });
   });
 
   await abrirHojaDeClase(page);
@@ -51,7 +51,7 @@ test('⚠️ un 400 del servidor NO se anuncia como reserva confirmada', async (
   expect(txt, 'anunció la reserva como confirmada con el servidor en 400').not.toContain('¡Reserva confirmada!');
   // Y además lo DICE: callarse un «no» deja a la clienta creyendo que tiene
   // plaza, que es exactamente el daño de #500.
-  expect(txt).toContain('Sin bono activo');
+  expect(txt).toContain('Sin pack activo');
 });
 
 test('⚠️ un 500 con HTML (no JSON) tampoco se anuncia como éxito', async ({ page }) => {

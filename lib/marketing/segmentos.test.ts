@@ -38,7 +38,7 @@ test('ACTIVAS / INACTIVAS: por su estado — «activas» son las Activa, no «la
   assert.deepEqual(resolverDestinatariasCampana('INACTIVAS', { socios, suscripciones: [], estados }).map(s => s.id), ['2', '3', '5']);
 });
 
-test('SIN_PLAN / BONO: puede reservar ahora mismo con un plan o bono (no «tiene una fila ACTIVA»)', () => {
+test('SIN_PLAN / BONO: puede reservar ahora mismo con un plan o pack (no «tiene una fila ACTIVA»)', () => {
   const socios = [socio({ id: '1' }), socio({ id: '2' })];
   const estados = new Map([['1', estado('ACTIVA', true)], ['2', estado('SIN_RENOVAR', false)]]);
   // Una suscripción ACTIVA sin sesiones ya no da derecho: no cuenta como «con bono».
@@ -70,7 +70,7 @@ test('VIP: solo socias con el tag VIP', () => {
 
 // ── Paso 6: señales ya existentes (docs/marketing-integrations-arquitectura.md §4/§6) ──
 
-test('BONO_CADUCA_PRONTO: bono con sesiones y caduca en 10 días → sí; en 30 días → no', () => {
+test('BONO_CADUCA_PRONTO: pack con sesiones y caduca en 10 días → sí; en 30 días → no', () => {
   const socios = [socio({ id: '1' }), socio({ id: '2' }), socio({ id: '3' })];
   const suscripciones = [
     suscripcion({ socioId: '1', sesionesRestantes: 4, fechaFin: enDias(10) }),

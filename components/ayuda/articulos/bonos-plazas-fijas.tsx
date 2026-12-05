@@ -28,10 +28,10 @@ export default function Contenido() {
         <li><strong>Al darle una cuota</strong>, te preguntamos si le das clase fija.</li>
       </ul>
       <p>
-        En los tres casos <strong>hace falta que tenga una cuota</strong> que incluya esa clase. Con un bono o con
-        clases sueltas no hay clase fija: se reserva clase a clase. Por eso a un cliente con bono no le sale el
+        En los tres casos <strong>hace falta que tenga una cuota</strong> que incluya esa clase. Con un pack o con
+        clases sueltas no hay clase fija: se reserva clase a clase. Por eso a un cliente con pack no le sale el
         interruptor: en su lugar, en la ficha de la clase, puede reservar de una vez las próximas semanas, descontando una
-        sesión de su bono por cada una.
+        sesión de su pack por cada una.
       </p>
 
       <h2 style={h2}>Qué ve tu cliente</h2>
@@ -63,11 +63,11 @@ export default function Contenido() {
       <p>
         Y al asignarle una <strong>cuota</strong> —desde su ficha, o al darla de alta o editarla con una cuota— te
         preguntamos si le das clase fija, que es justo cuando sabés a qué clases viene: «Elegir sus clases» abre el
-        mismo diálogo y «Ahora no» no guarda nada. Con un bono, o si ya tiene clase fija, no se pregunta.
+        mismo diálogo y «Ahora no» no guarda nada. Con un pack, o si ya tiene clase fija, no se pregunta.
       </p>
       <p>
-        Hace falta que tenga una <strong>cuota</strong> activa que incluya esa clase. Con bono no se puede: las
-        reservas de una clase fija no descuentan sesiones, así que con bono se reserva clase a clase. Si la cuota
+        Hace falta que tenga una <strong>cuota</strong> activa que incluya esa clase. Con pack no se puede: las
+        reservas de una clase fija no descuentan sesiones, así que con pack se reserva clase a clase. Si la cuota
         tiene un máximo de clases por semana y con las que elegís se pasaría, te avisa antes y podés asignarlas
         igualmente.
       </p>
@@ -134,7 +134,7 @@ export default function Contenido() {
       <h2 style={h2}>Cuando una semana no puede venir</h2>
       <p>
         Que pulse <strong>«No puedo asistir»</strong> en esa semana, en su tarjeta «Tu clase fija» o en «Mis clases». Solo se
-        cancela esa clase; al ser clase fija no se le devuelve sesión de bono —no se le había descontado ninguna—. Si
+        cancela esa clase; al ser clase fija no se le devuelve sesión de pack —no se le había descontado ninguna—. Si
         cancela a tiempo y su plan le limita las clases por semana, se le guarda una{' '}
         <Link href="/ayuda/bonos/recuperaciones" style={enlace}>recuperación</Link>. La semana siguiente su lugar
         sigue ahí, y el sistema no vuelve a reservarle la que canceló.

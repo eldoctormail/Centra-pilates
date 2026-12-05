@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { esperaAntesDe, leerEstadoCompra, resumenDeCompra } from './estado-compra-reglas.ts';
 import { RETARDOS_POLL_MS } from '../billing/estado-pago-publico.ts';
 
-const compra = { entregada: true, plan: 'Bono 8 sesiones', sesionesRestantes: 8, fechaFin: '2026-12-31' };
+const compra = { entregada: true, plan: 'Pack 8 sesiones', sesionesRestantes: 8, fechaFin: '2026-12-31' };
 
 test('solo `compra.entregada` del servidor es «entregada»', () => {
   assert.deepEqual(leerEstadoCompra(200, null, { estado: 'en_proceso', compra }), { tipo: 'entregada', compra });
@@ -43,10 +43,10 @@ test('un Retry-After alarga la espera, nunca la acorta', () => {
 });
 
 test('el resumen dice qué tiene, sin inventar sesiones a una cuota', () => {
-  assert.equal(resumenDeCompra(compra), 'Bono 8 sesiones activo · te quedan 8 clases');
-  assert.equal(resumenDeCompra({ ...compra, sesionesRestantes: 1 }), 'Bono 8 sesiones activo · te queda 1 clase');
+  assert.equal(resumenDeCompra(compra), 'Pack 8 sesiones activo · te quedan 8 clases');
+  assert.equal(resumenDeCompra({ ...compra, sesionesRestantes: 1 }), 'Pack 8 sesiones activo · te queda 1 clase');
   assert.equal(resumenDeCompra({ ...compra, plan: 'Mensual', sesionesRestantes: null, fechaFin: null }), 'Mensual activo · clases ilimitadas');
-  assert.equal(resumenDeCompra(compra, () => '31 dic'), 'Bono 8 sesiones activo · te quedan 8 clases hasta el 31 dic');
+  assert.equal(resumenDeCompra(compra, () => '31 dic'), 'Pack 8 sesiones activo · te quedan 8 clases hasta el 31 dic');
 });
 
 // ── RECIBOS: pagar un recibo desde la app ──

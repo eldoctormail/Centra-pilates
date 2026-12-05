@@ -21,7 +21,7 @@ const FAQ = [
   {
     q: '¿Por qué dos alumnas de la misma clase aportan importes distintos?',
     a: ES
-      ? 'Porque pagan de forma distinta. Una con bono de 10 por 120 € aporta 12 € por sesión; una con mensualidad de 79 € que viene dos veces por semana aporta unos 9 €, y otra con la misma mensualidad que viene una vez aporta el doble. Repartir el ingreso mensual a partes iguales entre las clases escondería exactamente eso.'
+      ? 'Porque pagan de forma distinta. Una con pack de 10 por 120 € aporta 12 € por sesión; una con mensualidad de 79 € que viene dos veces por semana aporta unos 9 €, y otra con la misma mensualidad que viene una vez aporta el doble. Repartir el ingreso mensual a partes iguales entre las clases escondería exactamente eso.'
       : 'Porque pagan de forma distinta. Una con pack de 10 por $ 96.000 aporta $ 9.600 por clase; una con abono de $ 63.000 que viene dos veces por semana aporta unos $ 7.300, y otra con el mismo abono que viene una vez aporta el doble. Repartir el ingreso mensual a partes iguales entre las clases escondería exactamente eso.',
   },
   {
@@ -84,7 +84,7 @@ export default function InformesPage() {
         <Tabla
           cabeceras={['Cómo paga', 'Lo que aporta a esa clase']}
           filas={[
-            ['Bono de sesiones', 'Precio del bono dividido entre sus sesiones'],
+            ['Pack de sesiones', 'Precio del pack dividido entre sus sesiones'],
             ['Cuota mensual', 'Precio mensual repartido según las veces que viene de verdad al mes'],
             ['Clase suelta', 'El precio de la clase suelta'],
             ['Sin plan que cubra esa clase', 'El precio puntual de la sesión, si lo tiene'],
@@ -122,8 +122,8 @@ export default function InformesPage() {
           columnas={2}
           items={[
             { titulo: 'Ingresos del periodo', body: 'Total cobrado, número de cobros y cuántas alumnas distintas han pagado, con la evolución por día.' },
-            { titulo: 'Ventas por tipo', body: 'Planes, bonos, clases sueltas y otros — con la variación frente al periodo anterior de igual duración.' },
-            { titulo: 'Ocupación por tipo de clase', body: 'Plazas ocupadas sobre aforo. Donde se ven las franjas que salen medio vacías todas las semanas.' },
+            { titulo: 'Ventas por tipo', body: 'Planes, packs, clases sueltas y otros — con la variación frente al periodo anterior de igual duración.' },
+            { titulo: 'Ocupación por tipo de clase', body: 'Lugares ocupados sobre aforo. Donde se ven las franjas que salen medio vacías todas las semanas.' },
             { titulo: 'Retención por cohorte', body: 'Qué porcentaje de las que entraron cada mes sigue viniendo. La métrica que anticipa el problema antes de que se vea en la caja.' },
             { titulo: 'Estado de tus clientas', body: 'Cuántas están activas hoy, cuántas en pausa o sin renovar, y cuántas son nuevas en el periodo.' },
             { titulo: 'Margen por clase', body: 'El margen de cada clase del periodo, por tipo de clase y por franja.' },

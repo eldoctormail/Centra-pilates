@@ -17,10 +17,10 @@ import { STRIPE_STUB } from './stripe-stub';
 const base = `/portal/${SLUG}`;
 const json = (b: unknown, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(b) });
 const SUELTA = { id: 'plan-suelta', studioId: STUDIO_ID, nombre: 'Clase suelta', tipo: 'PUNTUAL', sesiones: 1, precio: 15, activo: true };
-const BONO = { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true };
+const BONO = { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true };
 const OPCIONES = [
   { tipo: 'suelta', planId: 'plan-suelta', nombre: 'Clase suelta', importe: 15, sesiones: 1, precioPorClase: 15, validezDias: null, quedanTrasEsta: 0 },
-  { tipo: 'bono', planId: 'plan-bono', nombre: 'Bono 8 sesiones', importe: 96, sesiones: 8, precioPorClase: 12, ahorroPct: 20, validezDias: 90, quedanTrasEsta: 7 },
+  { tipo: 'bono', planId: 'plan-bono', nombre: 'Pack 8 sesiones', importe: 96, sesiones: 8, precioPorClase: 12, ahorroPct: 20, validezDias: 90, quedanTrasEsta: 7 },
 ];
 const PI = 'pi_3ClaseE2E000001';
 const OK_OPCIONES = { pagosOnline: true, plaza: { ok: true }, precioEspecial: false, opciones: OPCIONES };
@@ -123,7 +123,7 @@ test.describe('Student PWA · pagar y reservar una clase (P06)', () => {
     expect(c.checkout).toHaveLength(1);
   });
 
-  test('elegir el bono: el cobro lleva ESE plan', async ({ page }) => {
+  test('elegir el pack: el cobro lleva ESE plan', async ({ page }) => {
     const c = await montar(page);
     await abrirPago(page);
     await page.locator('[role="dialog"] [data-plan="plan-bono"]').click({ timeout: 30_000 });

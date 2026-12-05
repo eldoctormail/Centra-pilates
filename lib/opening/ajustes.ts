@@ -58,7 +58,7 @@ export function validarAjustes(b: unknown): { ok: true; fila: FilaConfig } | { o
   if (!(semanas >= 1 && semanas <= 17)) return { ok: false, error: 'La previsión abarca de 1 a 17 semanas' };
   if (!(sinTope >= 0.5 && sinTope <= 7)) return { ok: false, error: 'Las clases por semana de una cuota sin tope van de 0,5 a 7' };
   if (Math.round(sinTope * 10) !== sinTope * 10) return { ok: false, error: 'Las clases por semana admiten un decimal como mucho' };
-  if (!(bono >= 1 && bono <= 52)) return { ok: false, error: 'Las semanas de un bono sin caducidad van de 1 a 52' };
+  if (!(bono >= 1 && bono <= 52)) return { ok: false, error: 'Las semanas de un pack sin caducidad van de 1 a 52' };
 
   return {
     ok: true,

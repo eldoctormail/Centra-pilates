@@ -378,7 +378,7 @@ export function queCambiaElTipo(tarjeta: TarjetaReglasId, t: TipoConReglas, e: R
       const min = heredaOverride(t.reservaVentanaMinimaMinutos, e.reservaVentanaMinimaMinutos);
       if (min !== e.reservaVentanaMinimaMinutos) partes.push(min > 0 ? `se cierra ${duracion(min)} antes` : 'se reserva hasta que empieza');
       const plan = heredaOverride(t.reservaExigirPlan, e.reservaExigirPlan);
-      if (plan !== e.reservaExigirPlan) partes.push(plan ? 'con plan o bono' : 'sin plan ni bono');
+      if (plan !== e.reservaExigirPlan) partes.push(plan ? 'con plan o pack' : 'sin plan ni pack');
       const aprobar = heredaOverride(t.requiereAprobacion, e.requiereAprobacion);
       if (aprobar !== e.requiereAprobacion) partes.push(aprobar ? 'la aprobás vos' : 'sin aprobarla');
       return partes.join(', ');
@@ -537,7 +537,7 @@ export const OPCIONES_PLAZA_FIJA_SIN_CUOTA: readonly { valor: PoliticaPlazaFijaS
 // apagada.
 
 export const EXPLICACION_PLAZA_FIJA_DESDE_APP =
-  'Una clase fija es un lugar que tu cliente deja reservada cada semana. De serie, tus clientes pueden hacer suya una clase que se repite desde su app: en la ficha de la clase activan «Clase fija» y eligen cuánto tiempo. Solo la piden las que tienen una cuota que incluya esa clase (con bono se reserva clase a clase). Si lo apagás, las clases fijas las das vos en recepción.';
+  'Una clase fija es un lugar que tu cliente deja reservada cada semana. De serie, tus clientes pueden hacer suya una clase que se repite desde su app: en la ficha de la clase activan «Clase fija» y eligen cuánto tiempo. Solo la piden las que tienen una cuota que incluya esa clase (con pack se reserva clase a clase). Si lo apagás, las clases fijas las das vos en recepción.';
 
 export const OPCIONES_APROBACION_PLAZA_FIJA: readonly { valor: ReglasReserva['plazaFijaAprobacion']; titulo: string; detalle: string }[] = [
   { valor: 'MANUAL', titulo: 'La apruebo yo', detalle: 'Recibís un aviso y decidís vos en Resumen. Hasta entonces, su lugar no cambia. Es lo más seguro.' },

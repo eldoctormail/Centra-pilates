@@ -13,7 +13,7 @@ const articulo: Articulo = {
   descripcion:
     'Cuánto gana un estudio de pilates en Argentina: ingresos, costos y punto de equilibrio en pesos, con precios publicados en noviembre de 2026 y una calculadora.',
   resumen:
-    'La cuenta que dice si tu estudio gana plata: plazas, clases, ocupación y precio por plaza, costos fijos y variables, punto de equilibrio y un ejemplo en pesos.',
+    'La cuenta que dice si tu estudio gana plata: lugares, clases, ocupación y precio por lugar, costos fijos y variables, punto de equilibrio y un ejemplo en pesos.',
   categoria: 'rentabilidad',
   seccion: 'Rentabilidad',
   publicado: '2026-11-27',
@@ -27,7 +27,7 @@ const articulo: Articulo = {
     'negocio de pilates es rentable',
   ],
   respuesta:
-    'Un estudio de pilates es rentable si vende suficientes plazas a un precio que cubra sus costos y tu sueldo. Los ingresos son plazas por clase × clases por semana × 4,33 × ocupación × lo que te deja cada plaza. En nuestro ejemplo de 6 reformers, 30 clases semanales y $18.000 por clase, el estudio cubre gastos hacia el 31 % de ocupación y necesita cerca del 42 % para dejarte además $1.500.000 al mes.',
+    'Un estudio de pilates es rentable si vende suficientes lugares a un precio que cubra sus costos y tu sueldo. Los ingresos son lugares por clase × clases por semana × 4,33 × ocupación × lo que te deja cada lugar. En nuestro ejemplo de 6 reformers, 30 clases semanales y $18.000 por clase, el estudio cubre gastos hacia el 31 % de ocupación y necesita cerca del 42 % para dejarte además $1.500.000 al mes.',
   entradilla:
     '¿Es rentable un estudio de pilates? No hay una cifra que valga para todos: hay una cuenta. Te la damos entera, en pesos y con precios publicados, con un ejemplo que podés cambiar por tus números en la calculadora.',
   secciones: [
@@ -38,15 +38,15 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un estudio de pilates vende plazas, y cada clase tiene un techo: sus reformers o sus colchonetas. La rentabilidad no depende de si el pilates está de moda, sino de cuatro números que podés medir:',
+            'Un estudio de pilates vende lugares, y cada clase tiene un techo: sus reformers o sus colchonetas. La rentabilidad no depende de si el pilates está de moda, sino de cuatro números que podés medir:',
         },
         {
           t: 'lista',
           items: [
-            '**Plazas por clase:** cuántas máquinas o colchonetas entran en la sala.',
+            '**Lugares por clase:** cuántas máquinas o colchonetas entran en la sala.',
             '**Clases por semana:** cuántas franjas abrís de verdad.',
-            '**Ocupación:** qué parte de esas plazas vendés y no quedan vacías.',
-            '**Lo que te deja cada plaza:** el precio medio por clase, menos impuestos y la comisión de cobro.',
+            '**Ocupación:** qué parte de esos lugares vendés y no quedan vacíos.',
+            '**Lo que te deja cada lugar:** el precio medio por clase, menos impuestos y la comisión de cobro.',
           ],
         },
         {
@@ -64,12 +64,12 @@ const articulo: Articulo = {
           t: 'nota',
           titulo: 'La fórmula',
           texto:
-            '**Ingresos por mes = plazas por clase × clases por semana × 4,33 × ocupación × lo que te deja cada plaza.** 4,33 son las semanas de un mes promedio (52 ÷ 12).',
+            '**Ingresos por mes = lugares por clase × clases por semana × 4,33 × ocupación × lo que te deja cada lugar.** 4,33 son las semanas de un mes promedio (52 ÷ 12).',
         },
         {
           t: 'p',
           texto:
-            'El número más engañoso es el precio por plaza. Casi nadie paga la clase suelta: la mayoría compra packs, y en un pack cada clase sale más barata. Un estudio de Recoleta publica en noviembre de 2026 su pack de 8 clases a $144.000, es decir **$18.000 por clase**, cuando su clase de prueba vale $25.000. Más tarifas en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
+            'El número más engañoso es el precio por lugar. Casi nadie paga la clase suelta: la mayoría compra packs, y en un pack cada clase sale más barata. Un estudio de Recoleta publica en noviembre de 2026 su pack de 8 clases a $144.000, es decir **$18.000 por clase**, cuando su clase de prueba vale $25.000. Más tarifas en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
         },
         {
           t: 'p',
@@ -79,7 +79,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Calculá el tuyo con datos reales: lo que cobraste por clases el último mes, sin impuestos ni comisiones, dividido por las plazas que se reservaron.',
+            'Calculá el tuyo con datos reales: lo que cobraste por clases el último mes, sin impuestos ni comisiones, dividido por los lugares que se reservaron.',
         },
       ],
     },
@@ -98,7 +98,7 @@ const articulo: Articulo = {
             '**Local y gastos generales:** alquiler, expensas, ABL, luz, gas, internet y seguro. El alquiler comercial medio de CABA ronda $1.146.657 por mes, y en un ejemplo de 90 m² los gastos que no son alquiler suman $1,19 millones más (detalle en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates)).',
             '**Instructoras:** fijo por clase dada, haya dos alumnas o seis. El convenio de gimnasios fija en octubre de 2026 un básico de $8.790 por hora para una profesora de Educación Física, antes de presentismo, aguinaldo y cargas sociales ([cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates)).',
             '**Reserva para máquinas:** un reformer de fabricante argentino se publica desde $1.700.000. Aparta cada mes lo necesario para cambiar resortes, tapizado y, con los años, la máquina entera.',
-            '**Variables:** la comisión de cobro y poco más. Por eso una plaza vendida de más es casi toda ganancia.',
+            '**Variables:** la comisión de cobro y poco más. Por eso un lugar vendido de más es casi toda ganancia.',
           ],
         },
       ],
@@ -111,9 +111,9 @@ const articulo: Articulo = {
           t: 'pasos',
           items: [
             { titulo: 'Suma los costos fijos del mes', texto: 'Local y gastos generales, reserva para máquinas e instructoras de todas las clases del mes (costo por clase × clases por semana × 4,33).' },
-            { titulo: 'Calculá las plazas del mes', texto: 'Plazas por clase × clases por semana × 4,33.' },
-            { titulo: 'Calculá lo que deja cada plaza', texto: 'Precio medio por clase, menos IVA si sos responsable inscripto, menos la comisión de cobro.' },
-            { titulo: 'Dividí', texto: 'Ocupación de equilibrio = costos fijos del mes ÷ (plazas del mes × lo que deja cada plaza).' },
+            { titulo: 'Calculá los lugares del mes', texto: 'Lugares por clase × clases por semana × 4,33.' },
+            { titulo: 'Calculá lo que deja cada lugar', texto: 'Precio medio por clase, menos IVA si sos responsable inscripto, menos la comisión de cobro.' },
+            { titulo: 'Dividí', texto: 'Ocupación de equilibrio = costos fijos del mes ÷ (lugares del mes × lo que deja cada lugar).' },
             { titulo: 'Sumate a vos', texto: 'Repetí la cuenta sumando a los costos lo que querés sacar por mes para vos. Esa es la ocupación que necesitás de verdad.' },
           ],
         },
@@ -127,13 +127,13 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un estudio monotributista con **6 reformers y 30 clases por semana**, todas dadas por una instructora a **$12.000 la clase** (un supuesto: algo más que la hora de convenio, para cubrir lo que se suma al básico). Cobrá **$18.000 por clase** con Mercado Pago a 10 días, así que cada plaza le deja $17.210. Sus fijos: el alquiler medio de CABA, $1,19 millones de otros gastos y $180.000 de reserva para máquinas (6 reformers de $1.800.000 en cinco años).',
+            'Un estudio monotributista con **6 reformers y 30 clases por semana**, todas dadas por una instructora a **$12.000 la clase** (un supuesto: algo más que la hora de convenio, para cubrir lo que se suma al básico). Cobrá **$18.000 por clase** con Mercado Pago a 10 días, así que cada lugar le deja $17.210. Sus fijos: el alquiler medio de CABA, $1,19 millones de otros gastos y $180.000 de reserva para máquinas (6 reformers de $1.800.000 en cinco años).',
         },
         {
           t: 'cifras',
           titulo: 'El ejemplo, en números',
           cifras: [
-            { valor: '779', etiqueta: 'plazas por mes (6 × 30 × 4,33)' },
+            { valor: '779', etiqueta: 'lugares por mes (6 × 30 × 4,33)' },
             { valor: '$4.075.457', etiqueta: 'costos del mes: $1.558.800 de instructoras y $2.516.657 fijos' },
             { valor: '31 %', etiqueta: 'ocupación para no perder plata' },
             { valor: '42 %', etiqueta: 'ocupación para dejarte además $1.500.000' },
@@ -164,10 +164,10 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Llenar las horas flojas** antes que abrir clases nuevas: una plaza vendida en una clase que ya se da es casi toda ganancia.',
+            '**Llenar las horas flojas** antes que abrir clases nuevas: un lugar vendido en una clase que ya se da es casi toda ganancia.',
             '**Actualizar precios con regla fija**, por ejemplo cada vez que se actualiza el alquiler, y avisarlo con anticipación.',
-            '**Empujar los packs más grandes y los abonos:** bajan un poco el precio por clase pero aseguran la plaza y el ingreso del mes.',
-            '**Cuidar las cancelaciones de último momento:** una plaza que se libera tarde casi nunca se vuelve a vender. Ver [cómo reducir cancelaciones](/recursos/reducir-cancelaciones-ultima-hora).',
+            '**Empujar los packs más grandes y los abonos:** bajan un poco el precio por clase pero aseguran el lugar y el ingreso del mes.',
+            '**Cuidar las cancelaciones de último momento:** un lugar que se libera tarde casi nunca se vuelve a vender. Ver [cómo reducir cancelaciones](/recursos/reducir-cancelaciones-ultima-hora).',
           ],
         },
       ],
@@ -179,7 +179,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Usar el precio de la clase suelta** como precio por plaza, cuando casi todas compran packs.',
+            '**Usar el precio de la clase suelta** como precio por lugar, cuando casi todas compran packs.',
             '**No contar tu sueldo:** si no te pagás, el estudio no es rentable, aunque la cuenta dé positiva.',
             '**Olvidar la comisión de cobro y el IVA** cuando sos responsable inscripto.',
             '**Hacer la cuenta una vez y no volver a mirarla** con precios y costos que cambian cada pocos meses.',

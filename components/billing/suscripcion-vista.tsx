@@ -84,7 +84,7 @@ function UsoDelPlan({ estado, className }: { estado: EstadoBilling | null; class
         {uso.texto}
       </Link>
       <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">
-        Cuentan las que pueden reservar ahora (cuota vigente o bono con sesiones) o han venido en los últimos {DIAS_VINO_HACE_POCO} días.
+        Cuentan las que pueden reservar ahora (cuota vigente o pack con sesiones) o han venido en los últimos {DIAS_VINO_HACE_POCO} días.
         {uso.excedido && ' Pasaste el tope de tu plan: el plan Estudio no tiene límite.'}
       </p>
     </div>

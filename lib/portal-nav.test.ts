@@ -49,7 +49,7 @@ test('resolveNavConfig: migra ids retirados (clases/bonos→reservas, videos→e
 });
 
 test('resolveNavConfig: al migrar, gana el primer id legacy fusionado en la misma pestaña destino', () => {
-  const r = resolveNavConfig({ etiquetas: { clases: 'Agenda', bonos: 'Mis bonos' } });
+  const r = resolveNavConfig({ etiquetas: { clases: 'Agenda', bonos: 'Mis packs' } });
   assert.deepEqual(r.etiquetas, { reservas: 'Agenda' });
 });
 

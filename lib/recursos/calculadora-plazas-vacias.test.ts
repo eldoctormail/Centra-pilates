@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { calcularPlazasVacias } from './calculadora-plazas-vacias.ts';
 
-test('8 reformers, 30 clases, 80 % y 18,75 €: unas 208 plazas vacías y 3.900 € al mes', () => {
+test('8 reformers, 30 clases, 80 % y 18,75 €: unas 208 lugares vacíos y 3.900 € al mes', () => {
   const r = calcularPlazasVacias({ reformers: 8, clasesPorSemana: 30, ocupacionPct: 80, ingresoPorPlaza: 18.75 });
   assert.equal(Math.round(r.plazasOfertadasMes), 1040);
   assert.equal(Math.round(r.plazasVaciasMes), 208);

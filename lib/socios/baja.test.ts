@@ -5,7 +5,7 @@ import { bajaSinConsecuencias, planDeBaja, type CuotaDeLaClienta, type PlanDeLaC
 const HOY = '2026-10-01';
 const PLANES: PlanDeLaCuota[] = [
   { id: 'mensual', nombre: 'Mensual 2×/semana', tipo: 'MENSUAL' },
-  { id: 'bono', nombre: 'Bono 10', tipo: 'BONO' },
+  { id: 'bono', nombre: 'Pack 10', tipo: 'BONO' },
   { id: 'prueba', nombre: 'Clase de prueba', tipo: 'BONO' },
 ];
 const cuota = (c: Partial<CuotaDeLaClienta>): CuotaDeLaClienta => ({ id: 'c', planId: 'mensual', estado: 'ACTIVA', fechaFin: '2026-10-12', ...c });
@@ -34,7 +34,7 @@ test('una cuota mensual pausada se cancela', () => {
   assert.deepEqual(planDeBaja([cuota({ id: 'p', estado: 'PAUSADA' })], PLANES, [], HOY).cancelarAhora.map(c => c.id), ['p']);
 });
 
-test('bonos y pruebas no se tocan: no se renuevan solos y, si vuelve, los tiene', () => {
+test('packs y pruebas no se tocan: no se renuevan solos y, si vuelve, los tiene', () => {
   const p = planDeBaja([cuota({ id: 'b', planId: 'bono' }), cuota({ id: 'pr', planId: 'prueba', estado: 'PAUSADA' })], PLANES, [], HOY);
   assert.deepEqual(p.intactas.map(c => c.id), ['b', 'pr']);
   assert.deepEqual([...p.alVencer, ...p.cancelarAhora], []);
@@ -46,7 +46,7 @@ test('lo cancelado o caducado no entra en la baja', () => {
   assert.deepEqual(p.intactas, []);
 });
 
-test('con dos planes a la vez (mensual + bono) cada uno va por su lado', () => {
+test('con dos planes a la vez (mensual + pack) cada uno va por su lado', () => {
   const p = planDeBaja([cuota({ id: 'm' }), cuota({ id: 'b', planId: 'bono' })], PLANES, [], HOY);
   assert.deepEqual(p.alVencer.map(c => c.id), ['m']);
   assert.deepEqual(p.intactas.map(c => c.id), ['b']);

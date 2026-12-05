@@ -62,7 +62,7 @@ export const ENTIDADES: Record<EntidadMigracion, DefEntidad> = {
     validar: (r, m) => validarFilas(r, m as Parameters<typeof validarFilas>[1]) as unknown as FilaValidadaComun[],
   },
   membresias: {
-    etiqueta: 'Bonos y membresías',
+    etiqueta: 'Packs y membresías',
     campos: CAMPOS_MEMBRESIA,
     mapear: (h) => autoMapearMembresia(h) as Record<string, number>,
     validar: (r, m) => validarFilasMembresia(r, m as Parameters<typeof validarFilasMembresia>[1]) as unknown as FilaValidadaComun[],

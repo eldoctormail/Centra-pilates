@@ -60,10 +60,10 @@ export const PUSH_POR_TIPO: Record<RolConPushPorTipo, GrupoPush[]> = {
       ],
     },
     {
-      titulo: 'Bonos y pagos',
+      titulo: 'Packs y pagos',
       tipos: [
-        { evento: EVENTOS.BONO_POR_CADUCAR, titulo: 'Bono a punto de caducar' },
-        { evento: EVENTOS.BONO_AGOTADO, titulo: 'Bono agotado' },
+        { evento: EVENTOS.BONO_POR_CADUCAR, titulo: 'Pack a punto de caducar' },
+        { evento: EVENTOS.BONO_AGOTADO, titulo: 'Pack agotado' },
         { evento: EVENTOS.PAGO_FALLIDO, titulo: 'Problema con un pago' },
         { evento: EVENTOS.PAGO_PENALIZACION, titulo: 'Cargo por cancelación tardía' },
         { evento: EVENTOS.RENOVACION_SIN_TARJETA, titulo: 'Renovación pendiente de pago' },

@@ -184,7 +184,7 @@ async function seguirTrasRevertir(
   // No se le quitó el bono: queda la revisión de la devolución PENDIENTE para que la
   // propietaria decida con los números delante. Solo se avisa si fue por estar usado.
   if (!r.bono_revertido && r.motivo_sin_revertir === 'BONO_USADO') {
-    avisoMensaje('[pago de clase] devuelto con el bono ya usado: queda para revisar a mano', {
+    avisoMensaje('[pago de clase] devuelto con el pack ya usado: queda para revisar a mano', {
       level: 'warning', tags: { area: 'cobros', tipo: 'pago-clase-reembolso-bono-usado' },
       extra: { studioId: p.studioId, reciboId: p.reciboId, pagoClaseId, suscripcionId: r.suscripcion_entregada_id, motivo: p.motivo },
     });

@@ -740,7 +740,7 @@ const interruptorSolo = (page: Page) => page.getByRole('switch', { name: 'Tu hor
 const codigoVisible = (page: Page) => page.locator('pre');
 /** La foto de una config de ANTES de la opción: sin el campo (así la guardó el panel de antes). */
 const { soloHorario: _sinCampo, ...CONFIG_DE_ANTES } = CONFIG_POR_DEFECTO;
-const TEXTO_RECOPIAR = 'Si en tu web te salen los bonos y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.';
+const TEXTO_RECOPIAR = 'Si en tu web te salen los packs y las cuotas debajo del horario, volvé a copiar el código: el nuevo trae «Tu horario, tus clases» activado. El que ya tenés pegado no cambia solo.';
 const filaHorario = (page: Page) => page.getByRole('list', { name: 'Tus widgets' }).getByRole('listitem').filter({ hasText: 'Horario y reservas' });
 
 /** Lo pegado ANTES de la opción: un código de siempre (sin `solo=1`), con su foto sin el campo. */
@@ -756,7 +756,7 @@ test('«Tu horario, tus clases» está a la vista en «Qué ponés», ENCENDIDA 
   // A la vista (no escondida en «Más opciones»), con su explicación en positivo.
   await expect(interruptorSolo(page)).toBeVisible();
   await expect(interruptorSolo(page)).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByText('Solo se ven tus clases y reservar. Sin tus bonos ni tus cuotas debajo.')).toBeVisible();
+  await expect(page.getByText('Solo se ven tus clases y reservar. Sin tus packs ni tus cuotas debajo.')).toBeVisible();
   expect(await page.locator('body').innerText(), 'ningún texto de este paso habla de «nada más debajo»').not.toMatch(/nada más debajo/i);
   // El código nuevo lleva `solo=1`, y la vista previa también: ve lo mismo que copia.
   await expect(codigoVisible(page)).toContainText('solo=1');
@@ -790,7 +790,7 @@ test('«Tu horario, tus clases» no se ofrece donde no existe: en un enlace no s
   await montar(page, { direccion: 'pilatescentro.example.com', widgetBuilder: { horario: { ...CONFIG_POR_DEFECTO, metodo: 'enlace' } } });
   await empezar(page);
   await expect(interruptorSolo(page)).toHaveCount(0);
-  await expect(page.getByText(/Sin tus bonos ni tus cuotas debajo/)).toHaveCount(0);
+  await expect(page.getByText(/Sin tus packs ni tus cuotas debajo/)).toHaveCount(0);
   await expect(codigoVisible(page)).not.toContainText('solo=1');
 });
 
@@ -1166,7 +1166,7 @@ test.describe('capturas de «Tu horario, tus clases» (solo con CAPTURAS_SOLO=<c
   test.setTimeout(900_000);
   const PLANES_CAPTURA = [
     { id: 'p-cuota', studioId: STUDIO_ID, tipo: 'MENSUAL', activo: true, precio: 89, nombre: 'Cuota Reformer', periodicidadMeses: 1 },
-    { id: 'p-bono', studioId: STUDIO_ID, tipo: 'BONO', activo: true, precio: 100, nombre: 'Bono 10 clases', sesiones: 10 },
+    { id: 'p-bono', studioId: STUDIO_ID, tipo: 'BONO', activo: true, precio: 100, nombre: 'Pack 10 clases', sesiones: 10 },
   ];
   async function foto(page: Page, nombre: string) {
     const plegar = page.getByRole('button', { name: 'Plegar «Primeros pasos»' });

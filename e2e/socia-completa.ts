@@ -177,10 +177,10 @@ export async function sembrarSociaCompleta(page: Page, o: OpcionesSocia = {}): P
 
   f.planesTarifa = conTienda
     ? [
-        { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
+        { id: 'plan-bono', studioId: STUDIO_ID, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
         { ...PLAN_MENSUAL, ...(typeof o.cuota === 'object' && o.cuota.limiteSemanal != null ? { limiteSemanal: o.cuota.limiteSemanal } : {}) },
-        ...(o.cuotaYBonoAcotado ? [{ id: 'plan-bono-ref', studioId: STUDIO_ID, nombre: 'Bono Reformer', tipo: 'BONO', sesiones: 10, precio: 120, activo: true, tiposClaseIds: ['tc-r'] }] : []),
-        ...(o.bonoQueNoCubre ? [{ id: 'plan-bono-mat', studioId: STUDIO_ID, nombre: 'Bono Mat', tipo: 'BONO', sesiones: 10, precio: 90, activo: true, tiposClaseIds: ['tc-mat'] }] : []),
+        ...(o.cuotaYBonoAcotado ? [{ id: 'plan-bono-ref', studioId: STUDIO_ID, nombre: 'Pack Reformer', tipo: 'BONO', sesiones: 10, precio: 120, activo: true, tiposClaseIds: ['tc-r'] }] : []),
+        ...(o.bonoQueNoCubre ? [{ id: 'plan-bono-mat', studioId: STUDIO_ID, nombre: 'Pack Mat', tipo: 'BONO', sesiones: 10, precio: 90, activo: true, tiposClaseIds: ['tc-mat'] }] : []),
       ]
     : [];
 
@@ -230,7 +230,7 @@ export async function sembrarSociaCompleta(page: Page, o: OpcionesSocia = {}): P
   f.aforoReservas = filasAforo;
 
   s.recibos = Array.from({ length: recibos }, (_, i) => ({
-    id: `rec-${i + 1}`, socioId: SOCIO_ID, concepto: i === 0 ? 'Bono 8 sesiones' : 'Mensual ilimitado',
+    id: `rec-${i + 1}`, socioId: SOCIO_ID, concepto: i === 0 ? 'Pack 8 sesiones' : 'Mensual ilimitado',
     importe: i === 0 ? 96 : 89, estado: i === 0 ? 'COBRADO' : 'PENDIENTE',
     fechaCobro: i === 0 ? '2026-08-01' : null, fechaVencimiento: i === 0 ? null : '2026-09-01',
     metodoCobro: i === 0 ? 'TARJETA' : 'SEPA', suscripcionId: i === 0 ? 'sus-1' : null,

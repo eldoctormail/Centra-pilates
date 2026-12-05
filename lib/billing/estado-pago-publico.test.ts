@@ -157,14 +157,14 @@ test('la ruta elige el aviso por pago y, si ya tenía reserva, contesta lo que T
 import { compraDeSuscripcion, modoDeIdentidad } from './estado-pago-publico.ts';
 
 test('compraDeSuscripcion: sin suscripción todavía, nada que anunciar', () => {
-  assert.equal(compraDeSuscripcion(null, 'Bono 8'), null);
-  assert.equal(compraDeSuscripcion(undefined, 'Bono 8'), null);
+  assert.equal(compraDeSuscripcion(null, 'Pack 8'), null);
+  assert.equal(compraDeSuscripcion(undefined, 'Pack 8'), null);
 });
 
-test('compraDeSuscripcion: un bono entregado dice qué es, cuántas quedan y hasta cuándo', () => {
+test('compraDeSuscripcion: un pack entregado dice qué es, cuántas quedan y hasta cuándo', () => {
   assert.deepEqual(
-    compraDeSuscripcion({ estado: 'ACTIVA', sesiones_restantes: 8, fecha_fin: '2026-12-31' }, 'Bono 8 sesiones'),
-    { entregada: true, plan: 'Bono 8 sesiones', sesionesRestantes: 8, fechaFin: '2026-12-31' },
+    compraDeSuscripcion({ estado: 'ACTIVA', sesiones_restantes: 8, fecha_fin: '2026-12-31' }, 'Pack 8 sesiones'),
+    { entregada: true, plan: 'Pack 8 sesiones', sesionesRestantes: 8, fechaFin: '2026-12-31' },
   );
 });
 
@@ -175,11 +175,11 @@ test('compraDeSuscripcion: una cuota (ilimitada) no inventa un número de sesion
 });
 
 test('compraDeSuscripcion: una suscripción que ya no está viva (reembolsada) no se anuncia como activa', () => {
-  assert.equal(compraDeSuscripcion({ estado: 'CANCELADA', sesiones_restantes: 0, fecha_fin: null }, 'Bono'), null);
+  assert.equal(compraDeSuscripcion({ estado: 'CANCELADA', sesiones_restantes: 0, fecha_fin: null }, 'Pack'), null);
 });
 
 test('compraDeSuscripcion: sin nombre de plan, uno neutro', () => {
-  assert.equal(compraDeSuscripcion({ estado: 'ACTIVA', sesiones_restantes: 1, fecha_fin: null }, null)?.plan, 'Tu bono');
+  assert.equal(compraDeSuscripcion({ estado: 'ACTIVA', sesiones_restantes: 1, fecha_fin: null }, null)?.plan, 'Tu pack');
 });
 
 test('modoDeIdentidad: con cabecera Authorization, la sesión y nada más', () => {

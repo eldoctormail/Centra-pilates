@@ -190,7 +190,7 @@ function ContenidoBaja({ socio, onCerrar, onHecho }: { socio: Socio; onCerrar: (
             )}
             {plan.intactas.length > 0 && (
               <Linea>
-                {plan.intactas.length === 1 ? <>Su «{plan.intactas[0].plan}» no se toca</> : <>Sus bonos no se tocan</>}: no se renuevan solos, y si vuelve los tiene.
+                {plan.intactas.length === 1 ? <>Su «{plan.intactas[0].plan}» no se toca</> : <>Sus packs no se tocan</>}: no se renuevan solos, y si vuelve los tiene.
               </Linea>
             )}
             {bajaSinConsecuencias(plan) && plan.intactas.length === 0 && (

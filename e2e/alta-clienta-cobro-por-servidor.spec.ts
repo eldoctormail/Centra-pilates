@@ -27,9 +27,9 @@ const STUDIO_ROW = {
 };
 
 const PLANES = [
-  { id: 'plan-1', studio_id: STUDIO_ID, nombre: 'Bono 10 sesiones', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, limite_semanal: null, activo: true },
+  { id: 'plan-1', studio_id: STUDIO_ID, nombre: 'Pack 10 sesiones', descripcion: null, precio: 130, tipo: 'BONO', sesiones: 10, validez_dias: 90, limite_semanal: null, activo: true },
   // Un bono y no una mensual: la mensual abre «¿Le das una plaza fija?» al terminar el alta.
-  { id: 'plan-2', studio_id: STUDIO_ID, nombre: 'Bono con matrícula', descripcion: null, precio: 60, tipo: 'BONO', sesiones: 8, validez_dias: 60, limite_semanal: null, activo: true, matricula: 25 },
+  { id: 'plan-2', studio_id: STUDIO_ID, nombre: 'Pack con matrícula', descripcion: null, precio: 60, tipo: 'BONO', sesiones: 8, validez_dias: 60, limite_semanal: null, activo: true, matricula: 25 },
 ];
 
 function json(route: Route, body: unknown, status = 200) {
@@ -143,7 +143,7 @@ test.describe('Alta con «ya está cobrado»', () => {
 
     expect(recibos).toHaveLength(2);
     expect(recibos.map(r => r.estado)).toEqual(['PENDIENTE', 'PENDIENTE']);
-    expect(recibos.map(r => r.concepto).sort()).toEqual(['Alta — Bono con matrícula', 'Matrícula — Bono con matrícula']);
+    expect(recibos.map(r => r.concepto).sort()).toEqual(['Alta — Pack con matrícula', 'Matrícula — Pack con matrícula']);
     expect(cobros[0].reciboIds.slice().sort()).toEqual(recibos.map(r => r.id as string).sort());
     expect(cobros[0].metodo).toBe('BIZUM');
   });

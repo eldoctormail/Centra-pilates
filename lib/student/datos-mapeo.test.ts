@@ -85,10 +85,10 @@ test('estado de pago: un estado desconocido no se pinta como cobro en marcha', (
 
 // ── Bonos: la traducción más cara de equivocar ──────────────────────────────
 
-const PLAN_BONO = { id: 'p1', nombre: 'Bono 8 clases', sesiones: 8, precio: 64 };
+const PLAN_BONO = { id: 'p1', nombre: 'Pack 8 clases', sesiones: 8, precio: 64 };
 const PLAN_MENSUAL = { id: 'p2', nombre: 'Mensual Ilimitado', sesiones: null, precio: 85 };
 
-test('bono ilimitado: sesionesRestantes null es ILIMITADO, no cero', () => {
+test('pack ilimitado: sesionesRestantes null es ILIMITADO, no cero', () => {
   const b = bonoDeSuscripcion(
     { id: 's1', planId: 'p2', estado: 'ACTIVA', fechaInicio: '2026-09-01', fechaFin: null, sesionesRestantes: null },
     PLAN_MENSUAL,
@@ -106,7 +106,7 @@ test('una cuota lleva su límite semanal: la tarjeta del inicio dice «2 clases/
   assert.equal(bonoDeSuscripcion(sus, PLAN_MENSUAL, Date.parse('2026-09-03')).limiteSemanal, null);
 });
 
-test('bono limitado: usadas = incluidas − restantes', () => {
+test('pack limitado: usadas = incluidas − restantes', () => {
   const b = bonoDeSuscripcion(
     { id: 's2', planId: 'p1', estado: 'ACTIVA', fechaInicio: '2026-08-01', fechaFin: '2026-12-01', sesionesRestantes: 5 },
     PLAN_BONO,
@@ -117,7 +117,7 @@ test('bono limitado: usadas = incluidas − restantes', () => {
   assert.equal(b.estado, 'activo');
 });
 
-test('bono agotado: sin sesiones pero dentro de plazo', () => {
+test('pack agotado: sin sesiones pero dentro de plazo', () => {
   const b = bonoDeSuscripcion(
     { id: 's3', planId: 'p1', estado: 'ACTIVA', fechaInicio: '2026-08-01', fechaFin: '2026-12-01', sesionesRestantes: 0 },
     PLAN_BONO,
@@ -126,7 +126,7 @@ test('bono agotado: sin sesiones pero dentro de plazo', () => {
   assert.equal(b.estado, 'agotado');
 });
 
-test('bono caducado: la fecha manda sobre el saldo', () => {
+test('pack caducado: la fecha manda sobre el saldo', () => {
   // Con sesiones de sobra pero fuera de plazo, sigue siendo expirado: es lo que
   // el servidor va a decir al intentar usarlo.
   const b = bonoDeSuscripcion(
@@ -137,7 +137,7 @@ test('bono caducado: la fecha manda sobre el saldo', () => {
   assert.equal(b.estado, 'expirado');
 });
 
-test('⚠️ el bono vale TODO su último día, no hasta la medianoche UTC', () => {
+test('⚠️ el pack vale TODO su último día, no hasta la medianoche UTC', () => {
   // El bug: `caducado` comparaba `new Date(s.fechaFin).getTime() < ahora`, y
   // `fechaFin` es 'YYYY-MM-DD', que `new Date()` lee como MEDIANOCHE UTC. A
   // cualquier hora de su último día válido el bono ya salía «Expirado»: tarjeta
@@ -190,7 +190,7 @@ test('una suscripción no activa dice lo que le pasa: en pausa, cancelada o expi
   assert.equal(con('PAUSADA', '2026-06-01'), 'expirado');
 });
 
-test('bono sin plan: no revienta y enseña su saldo REAL, sin «de cuántas»', () => {
+test('pack sin plan: no revienta y enseña su saldo REAL, sin «de cuántas»', () => {
   // Un plan borrado deja la suscripción huérfana. La pantalla tiene que pintar algo, no caerse. Antes llegaba con
   // `creditosTotales: 0` —«bono activo sin contador»—, y la hoja decía «Sin bono activo» al lado de «Con tu bono».
   const b = bonoDeSuscripcion(
@@ -198,14 +198,14 @@ test('bono sin plan: no revienta y enseña su saldo REAL, sin «de cuántas»', 
     undefined,
     Date.parse('2026-09-03'),
   );
-  assert.equal(b.nombre, 'Bono');
+  assert.equal(b.nombre, 'Pack');
   assert.equal(b.creditosTotales - b.creditosUsados, 2);
   assert.equal(b.sesionesDelPlan, null);
   assert.equal(b.tipoPlan, null);
   assert.equal(b.precio, 0);
 });
 
-test('saldo REAL: un bono renovado de 8 con 11 dice 11, no 8', () => {
+test('saldo REAL: un pack renovado de 8 con 11 dice 11, no 8', () => {
   // `renovar_bono_idempotente` SUMA al mismo bono. Con «totales = sesiones del plan» la app pintaba 8.
   const b = bonoDeSuscripcion(
     { id: 's7', planId: 'p1', estado: 'ACTIVA', fechaInicio: '2026-08-01', fechaFin: '2026-12-01', sesionesRestantes: 11 },
@@ -217,7 +217,7 @@ test('saldo REAL: un bono renovado de 8 con 11 dice 11, no 8', () => {
   assert.equal(b.estado, 'activo');
 });
 
-test('el bono lleva el tipo de su plan, sus sesiones y sus topes por actividad (solo los de verdad)', () => {
+test('el pack lleva el tipo de su plan, sus sesiones y sus topes por actividad (solo los de verdad)', () => {
   const sus = { id: 's8', planId: 'p2', estado: 'ACTIVA', fechaInicio: '2026-09-01', fechaFin: null, sesionesRestantes: null };
   const b = bonoDeSuscripcion(sus, { ...PLAN_MENSUAL, tipo: 'MENSUAL', limitePorTipo: { 'tc-ref': 2, 'tc-mat': null } }, Date.parse('2026-09-03'));
   assert.equal(b.tipoPlan, 'MENSUAL');

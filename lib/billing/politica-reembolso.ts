@@ -155,7 +155,7 @@ export function evaluarReembolso(
     const gastadas = sesionesConsumidas(recibo);
     if (gastadas != null && gastadas > 0) {
       return no('BONO_YA_USADO',
-        `Ya ha usado ${gastadas} ${gastadas === 1 ? 'sesión' : 'sesiones'} de este bono. El estudio solo devuelve bonos sin empezar.`);
+        `Ya ha usado ${gastadas} ${gastadas === 1 ? 'sesión' : 'sesiones'} de este pack. El estudio solo devuelve packs sin empezar.`);
     }
   }
 

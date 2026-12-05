@@ -6,7 +6,7 @@ export default function Contenido() {
     <>
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '4px 0 12px' }}>Caducidad</h2>
       <p>
-        Un bono de sesiones caduca a los días que marcaste en su Caducidad al crearlo en Paquetes, contados desde
+        Un pack de sesiones caduca a los días que marcaste en su Caducidad al crearlo en Paquetes, contados desde
         que lo compra, se hayan gastado o no todas sus sesiones. Si lo dejaste vacío, no caduca. Una vez caducado, sus sesiones restantes ya no cuentan para reservar.
       </p>
 
@@ -19,7 +19,7 @@ export default function Contenido() {
 
       <AyudaResultado>
         Pausar no es lo mismo que cancelar: un plan en pausa sigue siendo suyo y vuelve en cuanto tocás
-        «Reanudar» — no hace falta volver a venderle nada. Si un cliente dice que su bono no aparece,{' '}
+        «Reanudar» — no hace falta volver a venderle nada. Si un cliente dice que su pack no aparece,{' '}
         <Link href="/ayuda/problemas/un-bono-no-aparece" style={{ color: 'inherit', textDecoration: 'underline' }}>mira acá primero</Link>.
       </AyudaResultado>
     </>

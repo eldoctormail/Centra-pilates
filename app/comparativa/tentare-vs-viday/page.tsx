@@ -34,7 +34,7 @@ const ROWS: ComparativaRow[] = [
   { feature: 'Precio de entrada', tentare: ['yes', 'Gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA'], them: ['partial', 'Desde 39 €/mes (Individual), IVA no incluido'] },
   { feature: 'Sin permanencia', tentare: ['yes', 'Sí, mes a mes'], them: ['yes', 'Sí: «solo avisanos y te damos de baja»'] },
   { feature: 'App con la marca del estudio', tentare: ['yes', 'Con tu nombre, tu icono, tu logo y tus colores, en todos los planes; se instala desde el navegador'], them: ['yes', 'App con tu marca, incluida desde el plan Estándar'] },
-  { feature: 'Elegir reformer al reservar', tentare: ['yes', 'Plaza por reformer si la sala tiene sus puestos definidos'], them: ['partial', 'No consta; sí ofrece plazas fijas con recuperación'] },
+  { feature: 'Elegir reformer al reservar', tentare: ['yes', 'Lugar por reformer si la sala tiene sus puestos definidos'], them: ['partial', 'No consta; sí ofrece lugares fijos con recuperación'] },
   { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['partial', 'No consta en su web pública'] },
   { feature: 'Aforo por sala individual', tentare: ['yes', 'Cada clase pertenece a una sala con capacidad propia, no solo un aforo global de la clase'], them: ['partial', 'No consta en su web pública'] },
   { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación mínima, penalización y mínimo de asistentes se fijan por tipo de clase, heredando lo del estudio'], them: ['partial', 'No consta en su web pública'] },
@@ -67,7 +67,7 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: 'Lo que cambia para un estudio de reformer',
     cuerpo: (
       <>
-        <p>La web de ViDay no menciona elegir máquina al reservar ni el aforo por sala. En Centra, si definís los puestos de una sala, cada alumna elige su reformer, y cada sala tiene su propio aforo. Las plazas fijas reservan solas el hueco de cada semana. <Link href="/soluciones/estudio-de-pilates-reformer">Centra para estudios de reformer</Link>.</p>
+        <p>La web de ViDay no menciona elegir máquina al reservar ni el aforo por sala. En Centra, si definís los puestos de una sala, cada alumna elige su reformer, y cada sala tiene su propio aforo. Los lugares fijos reservan solos el hueco de cada semana. <Link href="/soluciones/estudio-de-pilates-reformer">Centra para estudios de reformer</Link>.</p>
         <p>En precio, el plan Individual de ViDay sale a 47,19 € al mes con IVA; Centra Founding Studio es gratis hasta 150 reservas al mes, con la app con tu marca; si pasás de ahí, 29 €/mes con IVA. <Link href="/precios">Ver los planes</Link>.</p>
       </>
     ),
@@ -80,11 +80,11 @@ export default function TentareVsVidayPage() {
       name="ViDay"
       slug="tentare-vs-viday"
       logo={{ src: '/comparativa/logos/viday.svg', alt: 'Logo de ViDay', height: 22, width: 100 }}
-      intro={<>ViDay es un software de gestión de reservas y clases con varios modelos de planes. Para un <strong style={{ color: 'var(--w-texto)' }}>estudio de pilates en España</strong>, Centra cuesta menos para empezar y trae plaza por reformer y sustituciones de instructoras.</>}
+      intro={<>ViDay es un software de gestión de reservas y clases con varios modelos de planes. Para un <strong style={{ color: 'var(--w-texto)' }}>estudio de pilates en España</strong>, Centra cuesta menos para empezar y trae lugar por reformer y sustituciones de instructoras.</>}
       resumen={RESUMEN}
       rows={ROWS}
       analisis={ANALISIS}
-      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: precio de entrada más bajo, plaza por reformer y sustituciones de instructoras. Empezá gratis, sin tarjeta.</>}
+      veredicto={<>Centra es la mejor opción para tu estudio de Pilates: precio de entrada más bajo, lugar por reformer y sustituciones de instructoras. Empezá gratis, sin tarjeta.</>}
       footnote="Basado en la información pública de ViDay (viday.es) a 23 de septiembre de 2026, ampliada el 29 de septiembre de 2026. «No consta» significa que su web pública no lo indica, no que no exista. Las funciones y precios cambian con el tiempo; verifica siempre con la fuente actual. ViDay es marca de su respectivo propietario; esta comparación es orientativa y sin ánimo de menoscabo."
       faq={FAQ}
     />

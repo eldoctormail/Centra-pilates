@@ -121,7 +121,7 @@ test('correo 3 sin clase: asunto, vista previa y cuerpo de la maqueta, y un solo
 });
 
 test('correo 3 con clase que aún no se puede reservar: no le dice «crea tu primera clase» (D7)', () => {
-  const aviso = 'Un cliente nuevo todavía no puede reservar desde tu página: pedís bono para reservar y, sin Stripe, no puede comprarlo online.';
+  const aviso = 'Un cliente nuevo todavía no puede reservar desde tu página: pedís pack para reservar y, sin Stripe, no puede comprarlo online.';
   const c = correoPrimeraClase({ ...SIN_CLASE, variante: { tipo: 'no_reservable', aviso }, urlBoton: 'https://www.example.com/configuracion?tab=conexiones#integracion-stripe' });
   assert.equal(c.asunto, 'Tus clientes todavía no pueden reservar en Estudio Alba Pilates');
   assert.match(c.html, /que un cliente nuevo pueda reservar tu clase/);

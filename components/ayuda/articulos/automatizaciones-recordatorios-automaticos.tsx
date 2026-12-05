@@ -23,7 +23,7 @@ export default function Contenido() {
           app; de serie 1 h antes, o 30 min o 2 h si lo preferís. Si reserva cuando el primero ya ha pasado, el email
           (y el WhatsApp) le llega en los minutos siguientes a reservar, siempre que no esté ya encima el segundo.
         </li>
-        <li>Aviso de que un bono está a punto de caducar o se ha quedado sin clases.</li>
+        <li>Aviso de que un pack está a punto de caducar o se ha quedado sin clases.</li>
         <li>Aviso a la propietaria cuando una sustitución se queda sin candidatas.</li>
         <li>«Clase cubierta» cuando una sustituta acepta la clase.</li>
       </ul>

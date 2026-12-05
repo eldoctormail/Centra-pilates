@@ -207,14 +207,14 @@ export default function Cobros() {
           tono="verde"
           Icono={CreditCard}
           titulo="Cobrá tu primera cuota"
-          texto="Acá verás quién te debe, lo que cobraste y lo que viene. Cada cuota o bono que vendas deja acá su recibo, y lo que te paguen en mano lo anotás vos."
+          texto="Acá verás quién te debe, lo que cobraste y lo que viene. Cada cuota o pack que vendas deja acá su recibo, y lo que te paguen en mano lo anotás vos."
           ejemplos={[
-            { accion: 'Vendé una cuota o un bono', cuando: 'y su recibo aparece acá' },
+            { accion: 'Vendé una cuota o un pack', cuando: 'y su recibo aparece acá' },
             { accion: 'Apuntá un pago en mano', cuando: `en efectivo, ${METODO_MOVIL.etiqueta} o transferencia` },
             { accion: 'Cada renovación de una cuota', cuando: 'sale acá sola el día que toca' },
           ]}
           accion={{ label: 'Nuevo cobro', onClick: () => setNuevoCobro(true), Icono: Plus }}
-          secundaria={{ label: 'Crear una cuota o un bono', href: '/productos' }}
+          secundaria={{ label: 'Crear una cuota o un pack', href: '/productos' }}
         />
       ) : (
         <>

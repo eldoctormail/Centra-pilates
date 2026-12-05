@@ -69,7 +69,7 @@ test('⚠️ elegir_bono_consumible: la misma elección que `elegirBono` (TS)', 
   const cuerpo = cuerpoVigente('elegir_bono_consumible');
   assert.match(cuerpo, /p_tipo_clase_id is not null and exists/, 'la mensual gana, y solo ante una clase concreta');
   assert.match(cuerpo, /p\.tipo = 'MENSUAL'/);
-  assert.match(cuerpo, /s\.sesiones_restantes > 0/, 'un bono agotado no es candidato');
+  assert.match(cuerpo, /s\.sesiones_restantes > 0/, 'un pack agotado no es candidato');
   assert.match(cuerpo, /p\.tipo in \('BONO', 'PUNTUAL'\)/);
   assert.match(cuerpo, /plan_cubre_tipo_clase\(p\.id, p_tipo_clase_id\)/);
   assert.match(cuerpo, /s\.fecha_fin is null or s\.fecha_fin >= p_hoy/, 'vigente');
@@ -163,19 +163,19 @@ test('TS ordena los ids en binario (el `collate "C"` de la base de datos): «sus
     id, studioId: 'e1', socioId: 'a', planId: 'p1', estado: 'ACTIVA',
     fechaInicio: '2026-01-01', fechaFin: '2026-12-31', sesionesRestantes: 2, stripeSubscriptionId: null,
   });
-  const plan: PlanTarifa = { id: 'p1', studioId: 'e1', tipo: 'BONO', nombre: 'Bono', descripcion: null, precio: 50, sesiones: 5, validezDias: null, limiteSemanal: null, activo: true };
+  const plan: PlanTarifa = { id: 'p1', studioId: 'e1', tipo: 'BONO', nombre: 'Pack', descripcion: null, precio: 50, sesiones: 5, validezDias: null, limiteSemanal: null, activo: true };
   assert.equal(bonoConsumible('a', [sus('sus-a1'), sus('sus-B1')], [plan], '2026-09-30', 'tc')?.suscripcion.id, 'sus-B1');
 });
 
 // ── La reserva directa (migración 20260930094536) ────────────────────────────
 
-test('⚠️ reservar_plaza: si TS eligió un bono, la base de datos lo vuelve a elegir bajo el candado', () => {
+test('⚠️ reservar_plaza: si TS eligió un pack, la base de datos lo vuelve a elegir bajo el candado', () => {
   const cuerpo = cuerpoVigente('reservar_plaza');
   const candado = cuerpo.search(/pg_advisory_xact_lock\(hashtext\(p_studio_id \|\| ':' \|\| p_socio_id\)\)/);
   // P06 (migr 20261006052831): antes de la regla general, lo que entregó el pago de la clase.
   const eleccion = cuerpo.search(/case\s+(?:when p_consumir_suscripcion_id is not null then p_consumir_suscripcion_id\s+)?when p_suscripcion_id is null then null\s+else public\.elegir_bono_consumible\(p_studio_id, p_socio_id, v_tipo_clase_id\) end/);
   assert.ok(candado > -1 && eleccion > candado, 'la elección, dentro del candado');
-  assert.doesNotMatch(cuerpo, /consumir_bono_interno\(p_reserva_id, p_suscripcion_id, p_studio_id\)/, 'nunca el bono elegido fuera del candado');
+  assert.doesNotMatch(cuerpo, /consumir_bono_interno\(p_reserva_id, p_suscripcion_id, p_studio_id\)/, 'nunca el pack elegido fuera del candado');
 });
 
 test('la función de descuento antigua está retirada y nadie la llama', () => {

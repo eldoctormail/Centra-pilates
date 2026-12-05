@@ -46,7 +46,7 @@ const articulo: Articulo = {
           cabecera: ['Fase', 'Lo que tenés que tener hecho', 'Más detalle'],
           filas: [
             ['1. Concepto', 'Formato (reformer, mat o mixto), público y horario tipo', 'Paso 1, abajo'],
-            ['2. Números', 'Inversión inicial, gastos fijos del mes y plazas que necesitás vender', '[Cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates)'],
+            ['2. Números', 'Inversión inicial, gastos fijos del mes y lugares que necesitás vender', '[Cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates)'],
             ['3. Local', 'Uso admitido por el municipio, metros para tus máquinas, techo, piso, vestuario y baños', 'Pasos 3 y 4, abajo'],
             ['4. Equipamiento', 'Máquinas elegidas, con plazo de entrega, armado y garantía', 'Precios por fabricante en el artículo de costos'],
             ['5. Trámites', 'CUIT, monotributo o responsable inscripto, Ingresos Brutos, habilitación, seguro y, en CABA, lo que pide la Ley 139', '[Requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates)'],
@@ -69,10 +69,10 @@ const articulo: Articulo = {
         },
         {
           t: 'tabla',
-          cabecera: ['Formato', 'Equipamiento por plaza', 'Cupo de la clase', 'Lo que implica'],
+          cabecera: ['Formato', 'Equipamiento por lugar', 'Cupo de la clase', 'Lo que implica'],
           filas: [
             ['Mat', 'Una colchoneta de 10 mm de caucho: unos $33.620', 'Lo marcan los metros de la sala', 'Menos inversión; podés ampliar la clase sin comprar máquinas'],
-            ['Reformer', 'Un reformer de fabricante argentino: de $1.700.000 a $4.200.000', 'Una alumna por máquina', 'Más inversión y más metros por plaza; el precio tiene que pagar la máquina'],
+            ['Reformer', 'Un reformer de fabricante argentino: de $1.700.000 a $4.200.000', 'Una alumna por máquina', 'Más inversión y más metros por lugar; el precio tiene que pagar la máquina'],
             ['Mixto', 'Las dos cosas', 'Mat en una sala y máquinas en otra, o por turnos', 'Llenas franjas distintas con públicos distintos, con más horario que coordinar'],
           ],
           nota: 'Precios de lista de iProfe y Xtend Pilates (reformers) y de Mercado Libre (colchoneta), consultados el 27-nov-2026. Más modelos, en el artículo de costos.',
@@ -109,22 +109,22 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'La pregunta que decide si el estudio se sostiene es cuántas plazas tenés que vender al mes para cubrir los gastos fijos:',
+          texto: 'La pregunta que decide si el estudio se sostiene es cuántos lugares tenés que vender al mes para cubrir los gastos fijos:',
         },
         {
           t: 'lista',
           ordenada: true,
           items: [
-            'Calculá el margen por plaza: lo que te deja de media cada alumna por clase, después de la comisión de cobro y de impuestos, menos lo que te cuesta esa plaza (lo que pagás a la instructora por la clase dividido entre las plazas).',
-            'Dividí tus gastos fijos mensuales entre ese margen: son las plazas que necesitás vender al mes.',
-            'Comparalo con tu capacidad: clases por semana × plazas por clase × 4,33 semanas que tiene de media un mes.',
+            'Calculá el margen por lugar: lo que te deja de media cada alumna por clase, después de la comisión de cobro y de impuestos, menos lo que te cuesta ese lugar (lo que pagás a la instructora por la clase dividido entre los lugares).',
+            'Dividí tus gastos fijos mensuales entre ese margen: son los lugares que necesitás vender al mes.',
+            'Comparalo con tu capacidad: clases por semana × lugares por clase × 4,33 semanas que tiene de media un mes.',
           ],
         },
         {
           t: 'nota',
           titulo: 'Ejemplo con cifras inventadas',
           texto:
-            'Si tus gastos fijos fueran $4.000.000 al mes y cada plaza te dejara $10.000 de margen, necesitarías vender 400 plazas al mes. Con 6 reformers son unas 67 clases llenas al mes, o 100 clases con dos tercios de ocupación. No son cifras de mercado: cambialas por las tuyas.',
+            'Si tus gastos fijos fueran $4.000.000 al mes y cada lugar te dejara $10.000 de margen, necesitarías vender 400 lugares al mes. Con 6 reformers son unas 67 clases llenas al mes, o 100 clases con dos tercios de ocupación. No son cifras de mercado: cambialas por las tuyas.',
         },
         {
           t: 'p',
@@ -210,7 +210,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Fija los precios desde tus números, no desde los del estudio de enfrente: cada plaza tiene que pagar su parte de alquiler, de máquina y de instructora. Cómo ponerle precio a una clase, en [precio de una clase de pilates](/recursos/precio-clase-de-pilates); la diferencia entre reformer y mat, en [reformer vs. mat](/recursos/precios-reformer-mat). La oferta mínima para abrir:',
+            'Fija los precios desde tus números, no desde los del estudio de enfrente: cada lugar tiene que pagar su parte de alquiler, de máquina y de instructora. Cómo ponerle precio a una clase, en [precio de una clase de pilates](/recursos/precio-clase-de-pilates); la diferencia entre reformer y mat, en [reformer vs. mat](/recursos/precios-reformer-mat). La oferta mínima para abrir:',
         },
         {
           t: 'lista',
@@ -312,7 +312,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Es rentable abrir un estudio de pilates?',
-      a: 'Puede serlo, pero depende sobre todo de la ocupación: los gastos fijos se pagan igual con la sala llena que medio vacía. Calculá las plazas que necesitás vender antes de firmar nada y revisá la ocupación por franja cada semana desde que abras.',
+      a: 'Puede serlo, pero depende sobre todo de la ocupación: los gastos fijos se pagan igual con la sala llena que medio vacía. Calculá los lugares que necesitás vender antes de firmar nada y revisá la ocupación por franja cada semana desde que abras.',
     },
     {
       q: '¿Me inscribo en el monotributo o armo una sociedad?',

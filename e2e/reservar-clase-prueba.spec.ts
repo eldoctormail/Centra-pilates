@@ -171,7 +171,7 @@ test('⚠️ regresión: fuera de `?prueba=1` la oferta no existe (precio y pago
   expect(api.body()).toMatchObject({ planId: 'plan-suelto' });
 });
 
-test('⚠️ debajo de la oferta no van tus bonos (la suelta a su precio competiría con la prueba)', async ({ page }) => {
+test('⚠️ debajo de la oferta no van tus packs (la suelta a su precio competiría con la prueba)', async ({ page }) => {
   await abrir(page, 'tab=clases&prueba=1&embed=1');
   await expect(page.getByText('SOLO PARA TU PRIMERA VISITA')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('#bonos-membresias')).toHaveCount(0);

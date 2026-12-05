@@ -69,8 +69,8 @@ export const CAMPOS_FIJOS_META: Record<CampoFijoSegmento, {
   dias_desde_alta: { etiqueta: 'Días desde el alta', tipo: 'numero', comparadores: ['mayor_que', 'menor_que'] },
   cumpleanos_en_proximos_dias: { etiqueta: 'Cumpleaños en los próximos N días', tipo: 'numero', comparadores: ['menor_que'] },
   etiqueta: { etiqueta: 'Tiene la etiqueta', tipo: 'texto', comparadores: ['igual', 'distinto'] },
-  bono_caduca_en_dias: { etiqueta: 'Su bono caduca en menos de N días', tipo: 'numero', comparadores: ['menor_que'] },
-  sin_bono_activo: { etiqueta: 'Sin plan ni bono con el que reservar', tipo: 'booleano', comparadores: ['es_verdadero', 'es_falso'] },
+  bono_caduca_en_dias: { etiqueta: 'Su pack caduca en menos de N días', tipo: 'numero', comparadores: ['menor_que'] },
+  sin_bono_activo: { etiqueta: 'Sin plan ni pack con el que reservar', tipo: 'booleano', comparadores: ['es_verdadero', 'es_falso'] },
   // El mismo estado que enseña Clientas (lib/clientas/estado.ts).
   estado: {
     etiqueta: 'Estado', tipo: 'texto', comparadores: ['igual', 'distinto'],

@@ -692,7 +692,7 @@ export function HojaCobro({
                   prueba visible de que el TPV no es una caja aparte. */}
               {fase.entrega && (
                 <ul className="text-[13px] text-muted-foreground space-y-0.5">
-                  {fase.entrega.bonos > 0 && <li>✓ {fase.entrega.bonos === 1 ? 'Bono agregado a su ficha' : `${fase.entrega.bonos} bonos agregados a su ficha`}</li>}
+                  {fase.entrega.bonos > 0 && <li>✓ {fase.entrega.bonos === 1 ? 'Pack agregado a su ficha' : `${fase.entrega.bonos} packs agregados a su ficha`}</li>}
                   {fase.entrega.creditos > 0 && <li>✓ {fase.entrega.creditos} créditos para el cliente</li>}
                   {fase.entrega.facturaSellada && <li>✓ Factura emitida</li>}
                   {fase.entrega.avisos.map((a) => (

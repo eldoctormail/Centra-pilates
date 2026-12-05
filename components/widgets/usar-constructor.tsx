@@ -365,7 +365,7 @@ export function useConstructorWidgets({ slug, showToast, ...opciones }: {
       fraseAntelacionMaxima(reglasEstudio, vivos),
       studio?.permiteListaEspera === false ? 'Sin lista de espera: una clase llena no admite más.' : 'Con la clase llena, se apuntan a la lista de espera.',
       studio?.requiereAprobacion ? 'Cada reserva espera tu visto bueno.' : null,
-      studio?.reservaExigirPlan ? 'Para reservar hace falta un plan o bono activo.' : null,
+      studio?.reservaExigirPlan ? 'Para reservar hace falta un plan o pack activo.' : null,
     ].filter((r): r is string => !!r);
     return {
       // Para elegir, los activos. Uno archivado que ya estaba elegido se queda
@@ -667,7 +667,7 @@ function avisosDeDatos(id: string, d: { pruebas: number; pruebaDePago: boolean; 
   );
   if ((id === 'planes' || id === 'bonos') && !d.stripe) a.push({ texto: 'Para vender online necesitás los cobros con tarjeta conectados.', enlace: ir('/configuracion?tab=conexiones#integracion-stripe', 'Conectarlos') });
   if (id === 'planes' && d.planes === 0) a.push({ texto: 'No tenés planes a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un plan') });
-  if (id === 'bonos' && d.bonos === 0) a.push({ texto: 'No tenés bonos a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un bono') });
+  if (id === 'bonos' && d.bonos === 0) a.push({ texto: 'No tenés packs a la venta: el widget saldría vacío.', enlace: ir('/productos', 'Crear un pack') });
   if (id === 'prueba' && d.pruebas === 0) a.push({ texto: 'No tenés ninguna clase de prueba activa: tu web diría «Ahora no hay clase de prueba». Marcá una tarifa como clase de prueba en Paquetes.', enlace: ir('/productos', 'Ir a Paquetes') });
   if (id === 'prueba' && d.pruebaDePago && !d.stripe) a.push({ texto: 'Tu clase de prueba es de pago y no tenés los cobros con tarjeta conectados.', enlace: ir('/configuracion?tab=conexiones#integracion-stripe', 'Conectarlos') });
   if (id === 'citas' && d.citas === 0) a.push({ texto: 'Ningún servicio de turno se puede reservar online todavía: el widget saldría vacío.', enlace: ir('/configuracion?tab=clases', 'Revisar servicios') });

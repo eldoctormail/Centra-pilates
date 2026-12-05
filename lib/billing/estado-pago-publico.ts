@@ -120,7 +120,7 @@ export function compraDeSuscripcion(
   if (!sus || sus.estado !== 'ACTIVA') return null;
   return {
     entregada: true,
-    plan: nombrePlan?.trim() || 'Tu bono',
+    plan: nombrePlan?.trim() || 'Tu pack',
     sesionesRestantes: typeof sus.sesiones_restantes === 'number' ? sus.sesiones_restantes : null,
     fechaFin: sus.fecha_fin ?? null,
   };

@@ -37,7 +37,7 @@ export default function Contenido() {
       </AyudaPaso>
 
       <AyudaResultado>
-        En cuanto está conectada, tus clientes pagan bonos, cuotas, recibos, clases y tarjetas regalo con Mercado
+        En cuanto está conectada, tus clientes pagan packs, cuotas, recibos, clases y tarjetas regalo con Mercado
         Pago, y el dinero entra en tu cuenta. Las devoluciones se piden desde la ficha del cliente: ver{' '}
         <Link href="/ayuda/pagos/reembolsos" style={{ color: 'inherit', textDecoration: 'underline' }}>reembolsos</Link>.
         {' '}Si encendés «Débito automático de la cuota» en la misma pantalla, cada cliente con cuota puede activarlo desde

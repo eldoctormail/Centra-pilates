@@ -48,7 +48,7 @@ const { fichero, sql: SQL, cuerpo: CUERPO } = migracionVigente();
 
 test('aplicar-cierre no llama nunca a ampliar_caducidades: ni en el camino del duplicado ni en ningún otro', () => {
   assert.doesNotMatch(APLICAR, /ampliar_caducidades/,
-    'Llamarla directo no deja rastro: un reintento del POST (23505) volvería a alargar todos los bonos.');
+    'Llamarla directo no deja rastro: un reintento del POST (23505) volvería a alargar todos los packs.');
   const rpcs = [...APLICAR.matchAll(/\.rpc\(\s*'(\w+)'/g)].map(m => m[1]);
   assert.deepEqual(rpcs, ['prorrogar_por_cierre'], 'la única prórroga es la RPC que la apunta');
   assert.match(APLICAR, /p_cierre_id:\s*cierreId\b/, 'idempotente por el id del cierre');
@@ -128,11 +128,11 @@ test('los días que cuenta la ruta son los mismos días naturales que cuenta el 
   assert.equal(diasDeCierre('2026-10-19', '2026-10-25'), 7);
 });
 
-test('el resumen dice cuándo los bonos ya tenían los días, y calla si no', () => {
+test('el resumen dice cuándo los packs ya tenían los días, y calla si no', () => {
   assert.equal(notaDiasYaProrrogados(7, 0), null);
-  assert.equal(notaDiasYaProrrogados(7, 7), 'los bonos ya tenían esos días de más');
-  assert.equal(notaDiasYaProrrogados(7, 1), '1 día ya se había sumado a los bonos');
-  assert.equal(notaDiasYaProrrogados(8, 6), '6 días ya se habían sumado a los bonos');
+  assert.equal(notaDiasYaProrrogados(7, 7), 'los packs ya tenían esos días de más');
+  assert.equal(notaDiasYaProrrogados(7, 1), '1 día ya se había sumado a los packs');
+  assert.equal(notaDiasYaProrrogados(8, 6), '6 días ya se habían sumado a los packs');
   // Una respuesta sin el campo (servidor viejo) no inventa nada.
   assert.equal(notaDiasYaProrrogados(7, undefined as unknown as number), null);
 });

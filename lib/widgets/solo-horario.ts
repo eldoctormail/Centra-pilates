@@ -34,7 +34,7 @@ export interface AvisoSoloHorario {
   accion: { texto: string; hace: 'copiar' | 'activar-solo-horario' } | null;
 }
 
-const DEBAJO = 'Si en tu web te salen los bonos y las cuotas debajo del horario';
+const DEBAJO = 'Si en tu web te salen los packs y las cuotas debajo del horario';
 
 export function avisoSoloHorario(x: {
   widget: WidgetDisponible;

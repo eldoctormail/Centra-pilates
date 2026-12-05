@@ -53,7 +53,7 @@ const FECHA_COBRO = fechaCobroEsteMes();
 const RECIBOS = [
   {
     id: 'rec-1', studio_id: STUDIO_ID, socio_id: 'soc-1', suscripcion_id: null,
-    concepto: 'Bono 10', importe: IMPORTE, estado: 'COBRADO',
+    concepto: 'Pack 10', importe: IMPORTE, estado: 'COBRADO',
     fecha_vencimiento: FECHA_COBRO.slice(0, 10), fecha_cobro: FECHA_COBRO,
     fecha_devolucion: null, intentos_reintento: 0, metodo_cobro: 'TARJETA',
   },

@@ -30,7 +30,7 @@ test('interpretarLiberacion: lee lo que contesta liberar_derecho', () => {
   assert.deepEqual(sinBono, { resultado: 'OK', bono: 'SIN_CONSUMO', saldo: null, recuperacionRestituida: true, socioId: 'soc-1' });
 });
 
-test('interpretarLiberacion: los resultados que no liberan nada llegan sin bono', () => {
+test('interpretarLiberacion: los resultados que no liberan nada llegan sin pack', () => {
   for (const resultado of ['RESERVA_NO_ENCONTRADA', 'RESERVA_ACTIVA', 'SESION_NO_CANCELADA'] as const) {
     const l = interpretarLiberacion({ resultado });
     assert.equal(l?.resultado, resultado);
@@ -124,17 +124,17 @@ test('⚠️ solo se devuelve lo que ESA reserva consumió: el lugar fijo y la c
   assert.match(cuerpo, /'SIN_HUECO'/);
   // La recuperación usada por la reserva se restituye aunque la política no devuelva el bono.
   const recuperacion = cuerpo.indexOf("update public.recuperaciones");
-  assert.ok(recuperacion > cuerpo.indexOf("'POLITICA_NO_DEVUELVE'"), 'la restitución de la recuperación va fuera de la política del bono');
+  assert.ok(recuperacion > cuerpo.indexOf("'POLITICA_NO_DEVUELVE'"), 'la restitución de la recuperación va fuera de la política del pack');
   assert.match(cuerpo, /rc\.usada_en_reserva_id = p_reserva_id[\s\S]*rc\.estado = 'USADA'/);
 });
 
-test('⚠️ pagador único: una reserva pagada con recuperación no consume bono, antes de decidir ninguno', () => {
+test('⚠️ pagador único: una reserva pagada con recuperación no consume pack, antes de decidir ninguno', () => {
   const consumir = MIGRACION.slice(
     MIGRACION.indexOf('create or replace function public.consumir_bono_interno'),
     MIGRACION.indexOf('create or replace function public.liberar_derecho'));
   const pagadaConRecuperacion = consumir.indexOf("rc.usada_en_reserva_id = p_reserva_id");
   assert.ok(pagadaConRecuperacion > 0, 'consumir_bono_interno ya no mira si la paga una recuperación');
-  assert.ok(pagadaConRecuperacion < consumir.indexOf('if p_suscripcion_id is null then'), 'la comprobación va ANTES de elegir bono');
+  assert.ok(pagadaConRecuperacion < consumir.indexOf('if p_suscripcion_id is null then'), 'la comprobación va ANTES de elegir pack');
   assert.ok(pagadaConRecuperacion < consumir.indexOf("update public.suscripciones as s"), 'la comprobación va ANTES de descontar nada');
   // Sigue marcando la decisión: sin marca, el reparador de bonos sin decidir lo decidiría después.
   const bloque = consumir.slice(pagadaConRecuperacion, consumir.indexOf("return;", pagadaConRecuperacion));

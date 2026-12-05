@@ -7,7 +7,7 @@ const base = (p: Partial<EntradaEconomia> = {}): EntradaEconomia => ({
   planes: [
     { id: 'm2', nombre: 'Mensual 2x', tipo: 'MENSUAL', precio: 121, periodicidadMeses: null, limiteSemanal: 2, activo: true },
     { id: 'ilim', nombre: 'Ilimitado', tipo: 'MENSUAL', precio: 242, periodicidadMeses: null, limiteSemanal: null, activo: true },
-    { id: 'bono', nombre: 'Bono 10', tipo: 'BONO', precio: 150, periodicidadMeses: null, limiteSemanal: null, activo: true },
+    { id: 'bono', nombre: 'Pack 10', tipo: 'BONO', precio: 150, periodicidadMeses: null, limiteSemanal: null, activo: true },
   ],
   ivaPct: 21,
   cuotasActivas: [],

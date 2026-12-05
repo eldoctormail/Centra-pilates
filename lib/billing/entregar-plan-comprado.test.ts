@@ -19,7 +19,7 @@ const entregarPlanComprado = (admin: never, compra: CompraPlan) => entregarConEf
 // tests fijan qué tiene que quedar guardado después de un cobro.
 
 const PLAN = {
-  id: 'plan-1', nombre: 'Bono 10 sesiones', precio: 130, tipo: 'BONO',
+  id: 'plan-1', nombre: 'Pack 10 sesiones', precio: 130, tipo: 'BONO',
   sesiones: 10, validez_dias: 90, studio_id: 'studio-1',
 };
 
@@ -183,7 +183,7 @@ test('sin importe cobrado se cae al precio del plan (comportamiento de siempre)'
   assert.equal(insertado.recibos[0].importe, 130, 'el precio del plan del fake');
 });
 
-test('una compra entrega bono Y recibo cobrado, no solo cobra', async () => {
+test('una compra entrega pack Y recibo cobrado, no solo cobra', async () => {
   const { admin, insertado } = fakeAdmin();
   const r = await entregarPlanComprado(admin, { ...COMPRA, socioId: 'soc-existente' });
 
@@ -194,7 +194,7 @@ test('una compra entrega bono Y recibo cobrado, no solo cobra', async () => {
   const sus = insertado.suscripciones[0];
   assert.equal(sus.socio_id, 'soc-existente');
   assert.equal(sus.estado, 'ACTIVA');
-  assert.equal(sus.sesiones_restantes, 10, 'el bono entra con sus sesiones');
+  assert.equal(sus.sesiones_restantes, 10, 'el pack entra con sus sesiones');
   assert.ok(sus.fecha_fin, 'con validez_dias tiene caducidad');
 
   const rec = insertado.recibos[0];
@@ -457,7 +457,7 @@ test('invitada cuyo email YA tiene ficha: se entrega a esa ficha, no se cobra si
 
   assert.equal(r.ok, true, 'no puede quedarse en cobrado-sin-entregar');
   assert.equal(r.ok && r.socioId, 'soc-de-siempre');
-  assert.equal(insertado.suscripciones[0].socio_id, 'soc-de-siempre', 'el bono va a la ficha dueña de ese email');
+  assert.equal(insertado.suscripciones[0].socio_id, 'soc-de-siempre', 'el pack va a la ficha dueña de ese email');
   assert.equal(insertado.recibos.length, 1, 'y queda su recibo');
 });
 
@@ -515,7 +515,7 @@ test('un ciclo prometido mal formado, absurdo o en un plan que no es cuota se ig
   }
   const bono = fakeAdmin({ plan: PLAN });
   await entregarPlanComprado(bono.admin, { ...COMPRA, socioId: 'soc-1', cicloFinISO: masDias(hoy, 3) });
-  assert.notEqual(bono.insertado.suscripciones[0].fecha_fin, masDias(hoy, 3), 'un bono no toma el ciclo de una cuota');
+  assert.notEqual(bono.insertado.suscripciones[0].fecha_fin, masDias(hoy, 3), 'un pack no toma el ciclo de una cuota');
 });
 
 test('el reintento del webhook con el mismo ciclo prometido no duplica ni cambia nada', async () => {

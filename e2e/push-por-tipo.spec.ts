@@ -54,7 +54,7 @@ test.describe('Cliente · push por tipo de aviso', () => {
     await expect(interruptor(page, 'Reserva confirmada')).toHaveAttribute('aria-checked', 'false');
     // Sin fila de `clases`: encendido, que es el defecto del motor.
     await expect(interruptor(page, 'Clase cancelada')).toHaveAttribute('aria-checked', 'true');
-    await expect(interruptor(page, 'Bono agotado')).toHaveAttribute('aria-checked', 'true');
+    await expect(interruptor(page, 'Pack agotado')).toHaveAttribute('aria-checked', 'true');
     // El email sigue siendo por categoría.
     await expect(interruptor(page, 'Recibos y confirmaciones por email')).toHaveAttribute('aria-checked', 'true');
     // El interruptor que no apagaba nada ya no está.
@@ -110,7 +110,7 @@ test.describe('Instructora · push por tipo de aviso', () => {
     const cubrir = interruptor(page, 'Te piden cubrir una clase');
     await expect(cubrir).toHaveAttribute('aria-checked', 'true', { timeout: 30_000 });
     // Solo lo suyo: nada de avisos de alumna aquí.
-    await expect(interruptor(page, 'Bono agotado')).toHaveCount(0);
+    await expect(interruptor(page, 'Pack agotado')).toHaveCount(0);
 
     await cubrir.click();
     await expect.poll(() => puts.length).toBe(1);

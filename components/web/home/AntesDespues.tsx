@@ -136,7 +136,7 @@ export function AntesDespues({ captura }: { captura: string }) {
               onKeyDown={() => { gesto.current = true; }}
               onInput={(e) => poner(Number(e.currentTarget.value))}
               className="wh-ad-rango"
-              aria-label="Comparar: a la izquierda, pedir la plaza por WhatsApp; a la derecha, reservarla en la app"
+              aria-label="Comparar: a la izquierda, pedir el lugar por WhatsApp; a la derecha, reservarla en la app"
               aria-valuetext="Mitad y mitad"
             />
           </div>
@@ -145,7 +145,7 @@ export function AntesDespues({ captura }: { captura: string }) {
         <div className="wh-ad-texto">
           <h2 id="wh-ad-h" className="wh-h2">Del WhatsApp a la app de tu estudio.</h2>
           <p className="wh-lead">
-            Antes, una plaza era una conversación: preguntar, esperar a que acabaras la clase y, a veces, llegar tarde.
+            Antes, un lugar era una conversación: preguntar, esperar a que acabaras la clase y, a veces, llegar tarde.
             Ahora la alumna la ve libre y la reserva ella, a la hora que sea.
           </p>
           <p className="wh-ad-pista">Deslizá el celular para comparar.</p>

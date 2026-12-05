@@ -115,7 +115,7 @@ const BLOQUES: { dia: number; fila: number; clase: string; hora: string; tono: '
   { dia: 0, fila: 2, clase: 'Reformer', hora: '10:00 – 11:00', tono: 'c' },
   { dia: 3, fila: 2, clase: 'Barre', hora: '10:00 – 11:00', tono: 'a' },
 ];
-const IMPORTANDO = ['Clientas (1.248)', 'Bonos y membresías', 'Clases y calendario', 'Historial de pagos'] as const;
+const IMPORTANDO = ['Clientas (1.248)', 'Packs y membresías', 'Clases y calendario', 'Historial de pagos'] as const;
 
 function Portatil() {
   return (
@@ -152,7 +152,7 @@ function Portatil() {
 }
 
 function ActaCsv() {
-  const filas = [['Clientas', '1.248'], ['Bonos', '320'], ['Clases', '185'], ['Pagos', '2.341']] as const;
+  const filas = [['Clientas', '1.248'], ['Packs', '320'], ['Clases', '185'], ['Pagos', '2.341']] as const;
   return (
     <div className="cs-acta" aria-hidden="true">
       <div className="cs-acta-cab">
@@ -183,7 +183,7 @@ export default function CambiarDeSoftwarePage() {
             <p className="cs-pildora">Cambiarte de software</p>
             <h1 className="cs-h1">Cambiate a Centra, <span>sin perder nada.</span></h1>
             <p className="cs-entrada">
-              Tu <strong>estudio de Pilates</strong> se lleva sus clientas, sus bonos, su calendario y su historial. Lo hacés vos misma en
+              Tu <strong>estudio de Pilates</strong> se lleva sus clientas, sus packs, su calendario y su historial. Lo hacés vos misma en
               el panel, sin parar el estudio.
             </p>
             <div className="cs-acciones">

@@ -20,7 +20,7 @@ test('una cuota activa y vigente que cubre la clase da derecho a lugar fijo', ()
   assert.equal(cuotaParaPlazaFija('soc-1', [sus({ planId: 'mensual' })], [cuota], HOY, 'tc-ref')?.id, 'mensual');
 });
 
-test('con bono NO: sus reservas de lugar fijo nunca descuentan sesiones', () => {
+test('con pack NO: sus reservas de lugar fijo nunca descuentan sesiones', () => {
   const bono = plan({ id: 'bono', tipo: 'BONO', sesiones: 10 });
   assert.equal(cuotaParaPlazaFija('soc-1', [sus({ planId: 'bono', sesionesRestantes: 8 })], [bono], HOY, 'tc-ref'), null);
 });

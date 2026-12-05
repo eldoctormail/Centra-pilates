@@ -31,7 +31,7 @@ export const SECCIONES_RESERVAR: SeccionReservar[] = [
   { id: 'horario', label: 'Horario y reservas', ayuda: 'Las clases y el calendario.' },
   // Detrás del horario a propósito: se mira el precio DESPUÉS de ver que hay
   // clases a las que se puede ir. Sin planes contratables no se pinta.
-  { id: 'bonos', label: 'Bonos y membresías', ayuda: 'Tus planes, con el botón de contratar.' },
+  { id: 'bonos', label: 'Packs y membresías', ayuda: 'Tus planes, con el botón de contratar.' },
   // La única cuyo contenido entero escribe el estudio. Si no ha escrito nada,
   // no se pinta — y por eso su ayuda dice qué hay que hacer para verla.
   { id: 'sobre', label: 'Sobre nosotros', ayuda: 'Lo que contás de tu estudio. Sin texto, no se ve.' },

@@ -69,7 +69,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Un matiz importante: si quien llena la clase valle es una alumna con cuota que antes venía a las 19:00, no ingresás más, solo cambiás su plaza de hora. Eso merece la pena si la de las 19:00 tiene lista de espera, porque liberas un sitio que otra va a pagar. Si no la tiene, moviste a una alumna sin ganar nada.',
+          texto: 'Un matiz importante: si quien llena la clase valle es una alumna con cuota que antes venía a las 19:00, no ingresás más, solo cambiás su lugar de hora. Eso merece la pena si la de las 19:00 tiene lista de espera, porque liberas un sitio que otra va a pagar. Si no la tiene, moviste a una alumna sin ganar nada.',
         },
       ],
     },
@@ -108,7 +108,7 @@ const articulo: Articulo = {
           items: [
             {
               titulo: 'Avisá a quien puede venir',
-              texto: 'No a toda tu base: a quien tiene cuota o bono que le sirve para esa clase y ya ha venido alguna vez a esa hora o al lado. Un aviso a diez personas que pueden reservar funciona mejor que uno a doscientas que no.',
+              texto: 'No a toda tu base: a quien tiene cuota o pack que le sirve para esa clase y ya ha venido alguna vez a esa hora o al lado. Un aviso a diez personas que pueden reservar funciona mejor que uno a doscientas que no.',
             },
             {
               titulo: 'Cambiá el formato para el público de esa hora',
@@ -128,15 +128,15 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Ofrecela como clase de prueba',
-              texto: 'Si das una primera clase gratis o con precio especial, que sea en la franja que tiene sitio. Quien prueba encuentra plaza y vos no quitás plazas en hora punta.',
+              texto: 'Si das una primera clase gratis o con precio especial, que sea en la franja que tiene sitio. Quien prueba encuentra lugar y vos no quitás lugares en hora punta.',
             },
             {
               titulo: 'Ponele precio de franja',
-              texto: 'Una cuota o un bono solo de mañanas, por ejemplo, de lunes a viernes antes de las 16:00. Mirá la sección de abajo antes de hacerlo.',
+              texto: 'Una cuota o un pack solo de mañanas, por ejemplo, de lunes a viernes antes de las 16:00. Mirá la sección de abajo antes de hacerlo.',
             },
             {
               titulo: 'Plataformas como ClassPass',
-              texto: 'Te traen alumnas nuevas a las plazas que sobran, pero suelen pagar por visita menos que tu precio directo, y quien viene por la plataforma no siempre se queda. Usalas para las plazas que, si no, se quedarían vacías.',
+              texto: 'Te traen alumnas nuevas a los lugares que sobran, pero suelen pagar por visita menos que tu precio directo, y quien viene por la plataforma no siempre se queda. Usalas para los lugares que, si no, se quedarían vacíos.',
             },
           ],
         },
@@ -159,12 +159,12 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**El descuento va en la franja, no en la marca.** Una cuota de mañanas más barata no rebaja tu precio: es otro producto, con sus horarios. Un descuento del 30 % en todo, sí.',
-            '**Siempre con un precio mínimo.** El suelo es lo que pagás a la instructora por la clase dividido entre las alumnas que vienen de verdad: con 25 € de instructora y tres alumnas, 8,33 € por plaza sin IVA, unos 10,08 € con IVA. Por debajo, aunque vengan esas tres alumnas, la clase no paga ni a la instructora.',
+            '**Siempre con un precio mínimo.** El suelo es lo que pagás a la instructora por la clase dividido entre las alumnas que vienen de verdad: con 25 € de instructora y tres alumnas, 8,33 € por lugar sin IVA, unos 10,08 € con IVA. Por debajo, aunque vengan esas tres alumnas, la clase no paga ni a la instructora.',
           ],
         },
         {
           t: 'p',
-          texto: 'Antes de lanzarla, comprobá que no le quita sitio a una cuota más cara: si la cuota de mañanas sirve también para la clase de las 15:30, que se llena, alguien dejará la cuota normal. Podés comparar precios por sesión en la [calculadora de bonos](/recursos/bonos-de-pilates).',
+          texto: 'Antes de lanzarla, comprobá que no le quita sitio a una cuota más cara: si la cuota de mañanas sirve también para la clase de las 15:30, que se llena, alguien dejará la cuota normal. Podés comparar precios por sesión en la [calculadora de packs](/recursos/bonos-de-pilates).',
         },
       ],
     },
@@ -189,7 +189,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Mirá de dónde viene la gente',
-              texto: 'Si son alumnas nuevas o que antes no venían, ingresás más. Si son las de otra hora, solo moviste plazas.',
+              texto: 'Si son alumnas nuevas o que antes no venían, ingresás más. Si son las de otra hora, solo moviste lugares.',
             },
             {
               titulo: 'Decidí con la tabla de arriba',
@@ -205,11 +205,11 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'En los informes de Centra tenés la ocupación por tipo de clase, que es donde se ven las franjas que salen medio vacías todas las semanas, y el margen de cada clase sobre lo que cobra la instructora, por tipo de clase y por franja: es la primera línea de la tabla de arriba, calculada con lo que paga de verdad cada alumna según su cuota o su bono. Lo explica [informes y rentabilidad](/funcionalidades/informes-y-rentabilidad).',
+          texto: 'En los informes de Centra tenés la ocupación por tipo de clase, que es donde se ven las franjas que salen medio vacías todas las semanas, y el margen de cada clase sobre lo que cobra la instructora, por tipo de clase y por franja: es la primera línea de la tabla de arriba, calculada con lo que paga de verdad cada alumna según su cuota o su pack. Lo explica [informes y rentabilidad](/funcionalidades/informes-y-rentabilidad).',
         },
         {
           t: 'p',
-          texto: 'Y en la agenda del día, cada clase con plazas libres tiene un botón, «Rellenar hueco», que te enseña a quién tiene sentido avisar: primero la lista de espera y después las alumnas con bono o cuota para esa clase que ya han venido antes y aceptaron recibir avisos. Vos elegís a quién, y sale por WhatsApp si lo tenés conectado o por correo.',
+          texto: 'Y en la agenda del día, cada clase con lugares libres tiene un botón, «Rellenar hueco», que te enseña a quién tiene sentido avisar: primero la lista de espera y después las alumnas con pack o cuota para esa clase que ya han venido antes y aceptaron recibir avisos. Vos elegís a quién, y sale por WhatsApp si lo tenés conectado o por correo.',
         },
         {
           t: 'producto',
@@ -230,7 +230,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Bajar el precio de una clase valle devalúa el estudio?',
-      a: 'Un descuento en todo, sí. Una cuota o un bono solo para esa franja, no: es otro producto, con sus horarios, y tu precio normal sigue siendo la referencia. Pon siempre un precio mínimo que, con las alumnas que vienen de verdad, pague al menos a la instructora.',
+      a: 'Un descuento en todo, sí. Una cuota o un pack solo para esa franja, no: es otro producto, con sus horarios, y tu precio normal sigue siendo la referencia. Pon siempre un precio mínimo que, con las alumnas que vienen de verdad, pague al menos a la instructora.',
     },
     {
       q: '¿Cuándo hay que quitar una clase?',
@@ -238,7 +238,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Sirve ClassPass para llenar las clases valle?',
-      a: 'Puede traerte alumnas nuevas a plazas que se quedarían vacías, pero suele pagar por visita menos que tu precio directo. Usalo para las plazas que sobran y cuida que no sustituya a alumnas que pagarían el precio normal.',
+      a: 'Puede traerte alumnas nuevas a lugares que se quedarían vacíos, pero suele pagar por visita menos que tu precio directo. Usalo para los lugares que sobran y cuida que no sustituya a alumnas que pagarían el precio normal.',
     },
     {
       q: '¿Qué horario funciona peor en un estudio?',

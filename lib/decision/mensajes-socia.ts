@@ -84,13 +84,13 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
         return {
           comercial: false,
           asunto: `Te quedan ${restantes} clases por usar, ${nombre}`,
-          cuerpo: `¡Hola ${nombre}! Te quedan ${restantes} clases de tu bono en ${estudio} y caduca ${cuando}. No quiero que las pierdas habiéndolas pagado — decime qué días te vienen bien y te guardo sitio.`,
+          cuerpo: `¡Hola ${nombre}! Te quedan ${restantes} clases de tu pack en ${estudio} y caduca ${cuando}. No quiero que las pierdas habiéndolas pagado — decime qué días te vienen bien y te guardo sitio.`,
         };
       }
       return {
         comercial: true,
-        asunto: `¿Renovamos tu bono, ${nombre}?`,
-        cuerpo: `¡Hola ${nombre}! Se te está acabando el bono en ${estudio}. ¿Te preparo uno nuevo para que no pierdas el ritmo? Decime y lo dejamos listo.`,
+        asunto: `¿Renovamos tu pack, ${nombre}?`,
+        cuerpo: `¡Hola ${nombre}! Se te está acabando el pack en ${estudio}. ¿Te preparo uno nuevo para que no pierdas el ritmo? Decime y lo dejamos listo.`,
       };
     }
     // ENVIAR_REACTIVACION es el tipo con MÁS autonomía declarada (2) y acción

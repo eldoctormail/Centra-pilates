@@ -22,10 +22,10 @@ const EJEMPLO: EntradaRentabilidad = ES
   : { plazasPorClase: 6, clasesPorSemana: 30, ocupacionPct: 60, ingresoPorPlaza: 17210, costeInstructoraPorClase: 12000, costesFijosMes: 2516657 };
 
 const CAMPOS: { clave: keyof EntradaRentabilidad; etiqueta: string; ayuda: string; paso: number; sufijo: string }[] = [
-  { clave: 'plazasPorClase', etiqueta: 'Plazas por clase', ayuda: 'Máquinas o esterillas', paso: 1, sufijo: '' },
+  { clave: 'plazasPorClase', etiqueta: 'Lugares por clase', ayuda: 'Máquinas o esterillas', paso: 1, sufijo: '' },
   { clave: 'clasesPorSemana', etiqueta: 'Clases a la semana', ayuda: 'Todas las salas', paso: 1, sufijo: '' },
-  { clave: 'ocupacionPct', etiqueta: 'Ocupación media', ayuda: 'Plazas llenas de cada 100', paso: 1, sufijo: '%' },
-  { clave: 'ingresoPorPlaza', etiqueta: 'Ingreso medio por plaza', ayuda: ES ? 'Sin IVA ni comisiones, con bonos y cuotas prorrateados' : 'Sin impuestos ni comisiones, con packs y abonos prorrateados', paso: ES ? 0.01 : 100, sufijo: MONEDA_SIMBOLO },
+  { clave: 'ocupacionPct', etiqueta: 'Ocupación media', ayuda: 'Lugares llenas de cada 100', paso: 1, sufijo: '%' },
+  { clave: 'ingresoPorPlaza', etiqueta: 'Ingreso medio por lugar', ayuda: ES ? 'Sin IVA ni comisiones, con packs y cuotas prorrateados' : 'Sin impuestos ni comisiones, con packs y abonos prorrateados', paso: ES ? 0.01 : 100, sufijo: MONEDA_SIMBOLO },
   { clave: 'costeInstructoraPorClase', etiqueta: 'Coste de instructora por clase', ayuda: 'Lo que te cuesta cada clase dada', paso: ES ? 1 : 100, sufijo: MONEDA_SIMBOLO },
   { clave: 'costesFijosMes', etiqueta: 'Costes fijos al mes', ayuda: ES ? 'Alquiler, suministros, seguros, software, reserva para máquinas…' : 'Alquiler, expensas, servicios, seguro, software, reserva para máquinas…', paso: ES ? 1 : 1000, sufijo: MONEDA_SIMBOLO },
 ];

@@ -80,7 +80,7 @@ export function GraficaIngresos({ recibos, hoy, alDia, href, pie }: {
           puntos={serie.map(m => ({ eje: ejeMes(m.clave), nombre: nombreMes(m.clave) + (m.actual ? ' (va a medias)' : ''), valor: m.total }))}
           formato={formatoEuros}
           formatoEje={formatoEjeEuros}
-          vacio="Acá verás lo que cobrás cada mes en cuanto cobres la primera cuota o el primer bono."
+          vacio="Acá verás lo que cobrás cada mes en cuanto cobres la primera cuota o el primer pack."
         />
       </CifraPrivada>
     </TarjetaGrafica>

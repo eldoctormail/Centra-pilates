@@ -12,7 +12,7 @@ test('salir de la lista de espera no es cancelar una clase, sea fija o no', () =
 });
 
 test('una clase normal: dice lo que hizo el servidor con la sesión, como siempre', () => {
-  assert.equal(mensajeTrasCancelar({ eraConfirmada: true, bonoDevuelto: true }, normal), 'Cancelada · sesión devuelta a tu bono ✓');
+  assert.equal(mensajeTrasCancelar({ eraConfirmada: true, bonoDevuelto: true }, normal), 'Cancelada · sesión devuelta a tu pack ✓');
   assert.equal(mensajeTrasCancelar({ eraConfirmada: true }, normal), 'Cancelada — la sesión no se devuelve');
   assert.equal(
     mensajeTrasCancelar({ eraConfirmada: true, recuperacionCreada: true, recuperacionCaducaEl: '2026-10-31' }, normal),
@@ -25,7 +25,7 @@ test('una clase fija: nunca habla de «sesión devuelta» ni de «no se devuelve
   assert.equal(sinNada, 'Cancelada solo esta semana · tu clase fija sigue activa ✓');
   assert.doesNotMatch(sinNada, /devuel/);
   // Aunque una respuesta rara trajera `bonoDevuelto`, una clase fija no toca el bono.
-  assert.doesNotMatch(mensajeTrasCancelar({ eraConfirmada: true, bonoDevuelto: true }, fija), /bono/);
+  assert.doesNotMatch(mensajeTrasCancelar({ eraConfirmada: true, bonoDevuelto: true }, fija), /pack/);
 });
 
 test('una clase fija cancelada a tiempo con cuota limitada: se guarda una recuperación y lo dice', () => {

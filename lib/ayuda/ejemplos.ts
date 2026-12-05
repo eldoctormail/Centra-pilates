@@ -29,7 +29,7 @@ export const EJEMPLOS: Readonly<Record<IdEjemplo, Ejemplo>> = {
   },
   bono: {
     // Sin «de Reformer»: obligaría a elegir en «Clases incluidas» un tipo que quizá no existe.
-    banda: `Ejemplo · el texto en gris es solo una guía: escribí «Bono 10 clases», ${conMoneda('120')}, 10 sesiones y 90 en «Caducidad». Nada se guarda hasta que pulses «Crear bono de sesiones».`,
-    placeholders: { nombre: 'Bono 10 clases', precio: '120,00', sesiones: '10' },
+    banda: `Ejemplo · el texto en gris es solo una guía: escribí «Pack 10 clases», ${conMoneda('120')}, 10 sesiones y 90 en «Caducidad». Nada se guarda hasta que pulses «Crear pack de sesiones».`,
+    placeholders: { nombre: 'Pack 10 clases', precio: '120,00', sesiones: '10' },
   },
 };

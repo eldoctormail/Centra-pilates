@@ -101,7 +101,7 @@ interface InfoTabla {
 
 export const TABLAS_AUDITADAS: Readonly<Record<string, InfoTabla>> = {
   recibos: { uno: 'un recibo', etiqueta: 'Recibos', desdeElPanel: true, principales: ['concepto', 'importe', 'estado', 'fecha_vencimiento', 'metodo_cobro'] },
-  suscripciones: { uno: 'una cuota o bono', etiqueta: 'Cuotas y bonos', desdeElPanel: true, principales: ['plan_id', 'estado', 'sesiones_restantes', 'fecha_inicio', 'fecha_fin'] },
+  suscripciones: { uno: 'una cuota o pack', etiqueta: 'Cuotas y packs', desdeElPanel: true, principales: ['plan_id', 'estado', 'sesiones_restantes', 'fecha_inicio', 'fecha_fin'] },
   ingresos_manuales: { uno: 'un ingreso manual', etiqueta: 'Ingresos manuales', desdeElPanel: true, principales: ['concepto', 'fecha', 'base_imponible', 'total'] },
   planes_tarifa: { uno: 'un plan', etiqueta: 'Planes', desdeElPanel: true, principales: ['nombre', 'precio', 'tipo', 'sesiones', 'activo'] },
   // Sin trigger: solo la escribe la ruta de servidor que aprueba el cobro.

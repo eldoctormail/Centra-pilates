@@ -12,7 +12,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Qué encuentra ahí</h2>
       <ul style={{ margin: '0 0 20px', paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 15, lineHeight: 1.6 }}>
         <li>Su próxima clase reservada, con opción de cancelar dentro del plazo permitido.</li>
-        <li>Su plan o bono activo y cuántas sesiones le quedan.</li>
+        <li>Su plan o pack activo y cuántas sesiones le quedan.</li>
         <li>Su historial de clases.</li>
         <li>Créditos, logros y nivel, si tu estudio tiene activada la gamificación.</li>
       </ul>

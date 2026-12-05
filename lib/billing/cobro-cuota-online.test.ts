@@ -55,7 +55,7 @@ test('ajuste activo: el servidor recalcula el importe con el MISMO motor que el 
   assert.equal(r.importe, prorrateoDeAlta({ tipo: 'MENSUAL', precio: 50 }, '2026-10-15', 3, 'panel')!.importe);
 });
 
-test('pagar y reservar una clase, pagar un recibo, un bono o una trimestral no se prorratean', async () => {
+test('pagar y reservar una clase, pagar un recibo, un pack o una trimestral no se prorratean', async () => {
   const { admin } = fakeAdmin({ studios: ACTIVO });
   assert.equal((await cobroCuotaOnline(admin, { ...BASE, conSesion: true })).tipo, 'normal');
   assert.equal((await cobroCuotaOnline(admin, { ...BASE, conRecibo: true })).tipo, 'normal');

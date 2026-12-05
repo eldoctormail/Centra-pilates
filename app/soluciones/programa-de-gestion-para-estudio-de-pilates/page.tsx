@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 const faq = () => [
   {
     q: '¿Qué es un programa de gestión para un estudio de Pilates?',
-    a: 'Es el software con el que se lleva el estudio entero: el calendario de clases y salas, las reservas de las alumnas, los bonos y las cuotas, los cobros, las facturas y el equipo de instructoras. La diferencia con una agenda de turnos es que entiende el aforo por sala o por reformer, las listas de espera y los bonos de sesiones.',
+    a: 'Es el software con el que se lleva el estudio entero: el calendario de clases y salas, las reservas de las alumnas, los packs y las cuotas, los cobros, las facturas y el equipo de instructoras. La diferencia con una agenda de turnos es que entiende el aforo por sala o por reformer, las listas de espera y los packs de sesiones.',
   },
   {
     q: `¿Cuánto cuesta un programa de gestión para un estudio de Pilates en ${ES ? 'España' : 'Argentina'}?`,
@@ -81,7 +81,7 @@ export default function ProgramaDeGestionPage() {
         miga="Programa de gestión"
         busqueda={`Programa de gestión para un estudio de Pilates en ${ES ? 'España' : 'Argentina'}`}
         titular={<>El programa que lleva tu estudio entero, no solo las reservas.</>}
-        entrada={<>Calendario con salas, reservas de las alumnas, bonos y cuotas, cobros, facturas y sustituciones de instructoras, en un solo panel y en español. Para estudios de Pilates en {ES ? 'España' : 'Argentina'}.</>}
+        entrada={<>Calendario con salas, reservas de las alumnas, packs y cuotas, cobros, facturas y sustituciones de instructoras, en un solo panel y en español. Para estudios de Pilates en {ES ? 'España' : 'Argentina'}.</>}
         foto={{
           src: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.webp',
           srcAvif: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.avif',
@@ -106,9 +106,9 @@ export default function ProgramaDeGestionPage() {
         ]}
       >
         Cuatro cosas en un mismo sitio: el calendario con sus salas y su aforo, las reservas de las alumnas con lista de
-        espera y bonos, {ES ? 'los cobros con tarjeta o por remesa SEPA con facturas de numeración legal' : 'los cobros con Mercado Pago o en el mostrador con factura electrónica de ARCA'}, y el equipo de
+        espera y packs, {ES ? 'los cobros con tarjeta o por remesa SEPA con facturas de numeración legal' : 'los cobros con Mercado Pago o en el mostrador con factura electrónica de ARCA'}, y el equipo de
         instructoras con sus sustituciones. Un programa que solo reserva te deja el resto en hojas de cálculo; uno que
-        sirve para cualquier negocio de turnos no entiende un bono de sesiones ni un reformer. Centra está hecho para
+        sirve para cualquier negocio de turnos no entiende un pack de sesiones ni un reformer. Centra está hecho para
         estudios de Pilates y yoga en {ES ? 'España' : 'Argentina'}, gratis hasta 150 reservas al mes, y sin permanencia.
       </ResumenSolucion>
 
@@ -130,26 +130,26 @@ export default function ProgramaDeGestionPage() {
         puntos={[
           'Series de clases recurrentes y varias salas, cada una con su aforo',
           'Reservas y cancelaciones desde el celular, con las reglas que pongas por tipo de clase',
-          'Lista de espera que ofrece sola la plaza que se libera',
+          'Lista de espera que ofrece sola el lugar que se libera',
         ]}
         enlace={{ href: '/funcionalidades/reservas-online', texto: 'Reservas y pagos online' }}
       >
-        <p>Es lo primero que se nota: dejás de contestar mensajes para reservar y cancelar. Las <Link href="/funcionalidades/plazas-fijas">plazas fijas</Link> reservan solas cada semana el sitio de tus alumnas de siempre.</p>
+        <p>Es lo primero que se nota: dejás de contestar mensajes para reservar y cancelar. Las <Link href="/funcionalidades/plazas-fijas">lugares fijos</Link> reservan solos cada semana el sitio de tus alumnas de siempre.</p>
       </FilaProducto>
 
       <FilaProducto
         invertida
-        eyebrow="Bonos, cuotas y cobros"
+        eyebrow="Packs, cuotas y cobros"
         titulo="Cobros que no dependen de que alguien se acuerde"
         pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado, quién se reintenta solo y las próximas cuotas.', contenido: <PanelCobros completo /> }}
         puntos={[
-          'Bonos de sesiones con caducidad y cuotas mensuales con renovación automática',
+          'Packs de sesiones con caducidad y cuotas mensuales con renovación automática',
           ES ? 'Cobro con tarjeta, directo a tu cuenta de Stripe, y remesa SEPA para tu banco' : 'Cobro online, directo a tu cuenta de Mercado Pago',
           'Centra no agrega comisión sobre lo que cobrás',
         ]}
         enlace={{ href: '/funcionalidades/cobros-recurrentes', texto: ES ? 'Cobros automáticos y SEPA' : 'Cobros con Mercado Pago' }}
       >
-        <p>Los <Link href="/funcionalidades/bonos-y-membresias">bonos y las cuotas</Link> pueden ser de un tipo de clase concreto, así que el reformer y el mat tienen cada uno su precio. Las facturas se emiten automáticamente, con <Link href="/funcionalidades/facturacion">numeración legal correlativa</Link>.</p>
+        <p>Los <Link href="/funcionalidades/bonos-y-membresias">packs y las cuotas</Link> pueden ser de un tipo de clase concreto, así que el reformer y el mat tienen cada uno su precio. Las facturas se emiten automáticamente, con <Link href="/funcionalidades/facturacion">numeración legal correlativa</Link>.</p>
       </FilaProducto>
 
       <FilaProducto
@@ -171,8 +171,8 @@ export default function ProgramaDeGestionPage() {
         intro={<p>Diez minutos con esta lista evitan el error más caro: contratar algo pensado para otro tipo de negocio. {ES ? <> Hay una versión más larga en la <Link href="/recursos/checklist-elegir-software-estudio">checklist para elegir software</Link>.</> : null}</p>}
         cabeceras={['Qué comprobar', 'Por qué importa', 'En Centra']}
         filas={[
-          ['Aforo por sala o por reformer', 'Un estudio vende plazas, no turnos sueltos', 'Aforo propio por sala y plazas por reformer'],
-          ['Bonos, cuotas y lista de espera', 'Es como se vende y se llena una clase', 'Los tres, con reglas por tipo de clase'],
+          ['Aforo por sala o por reformer', 'Un estudio vende lugares, no turnos sueltos', 'Aforo propio por sala y lugares por reformer'],
+          ['Packs, cuotas y lista de espera', 'Es como se vende y se llena una clase', 'Los tres, con reglas por tipo de clase'],
           ES
             ? ['Cobro con tarjeta y SEPA', 'La mayoría de cuotas se cobran así en España', 'Tarjeta con Stripe y remesa SEPA para tu banco, sin comisión de Centra']
             : ['Cobro online y en el mostrador', 'Las alumnas pagan con Mercado Pago, en efectivo o por transferencia', 'Mercado Pago, efectivo, posnet, transferencia y QR, sin comisión de Centra'],

@@ -15,7 +15,7 @@ export default function Contenido() {
         <p>Desde Clientes &gt; Importar, arrastra tu CSV o Excel. Las columnas mínimas que necesita son <strong>Nombre</strong> y <strong>Email</strong>; podés descargar una plantilla de ejemplo si no la tenés clara.</p>
         <AyudaCaptura
           src="/help/clientes/importar-clientes.png"
-          alt="Pantalla de importación de clientes: subir archivo CSV o Excel, con enlaces a migración automática, importar bonos e importar clases fijas"
+          alt="Pantalla de importación de clientes: subir archivo CSV o Excel, con enlaces a migración automática, importar packs e importar clases fijas"
           caption="Paso 1 de 3 — subir archivo."
         />
       </AyudaPaso>
@@ -29,7 +29,7 @@ export default function Contenido() {
       </AyudaPaso>
 
       <AyudaResultado>
-        Esta pantalla importa solo los datos del cliente. Si además querés traer sus bonos y membresías activas, o
+        Esta pantalla importa solo los datos del cliente. Si además querés traer sus packs y membresías activas, o
         sus clases fijas semanales, esta misma pantalla enlaza a esos dos importadores aparte — o, si venís de otra
         plataforma entera, prueba la migración automática (arrastrás tus exports tal cual y Centra los reconoce
         solos, con deshacer).

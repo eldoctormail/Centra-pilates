@@ -194,7 +194,7 @@ export function seReservaSinNadaQueCobrar(c: { sinPrecioSuelto?: boolean; exigeP
  */
 export function precioClaseTexto(c: { precioSuelto: number; sinPrecioSuelto?: boolean; exigePlan?: boolean | null }): string {
   if (seReservaSinNadaQueCobrar(c)) return 'Sin pagar';
-  if (c.sinPrecioSuelto) return 'Solo con bono';
+  if (c.sinPrecioSuelto) return 'Solo con pack';
   if (c.precioSuelto === 0) return 'Gratis';
   return euros(c.precioSuelto);
 }

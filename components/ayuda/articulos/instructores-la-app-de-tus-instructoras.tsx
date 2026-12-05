@@ -36,7 +36,7 @@ export default function Contenido() {
       <p>
         Si esa persona <strong>también es cliente tuya</strong>, la app le pregunta{' '}
         <strong>«¿Cómo querés entrar?»</strong> y elige entre <strong>«Como instructora»</strong> (su agenda, sus
-        clientes y cuándo puede dar clase) o <strong>«Como cliente»</strong> (reservar clases y ver sus bonos). Si
+        clientes y cuándo puede dar clase) o <strong>«Como cliente»</strong> (reservar clases y ver sus packs). Si
         entra como cliente no pierde nada: volvé a su parte de instructora con el enlace del correo.
       </p>
       <p>

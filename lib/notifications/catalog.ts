@@ -954,14 +954,14 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/mis-reservas/${s(d.reservaId)}`,
   },
   [`${EVENTOS.BONO_POR_CADUCAR}#SOCIA`]: {
-    title: 'Tu bono está por caducar',
-    body: 'Te quedan {sesiones} sesiones y tu bono caduca el {fecha}. Renová para no perderlas.',
+    title: 'Tu pack está por caducar',
+    body: 'Te quedan {sesiones} sesiones y tu pack caduca el {fecha}. Renová para no perderlas.',
     // «Renueva» es comprar, no consultar: al escaparate.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/comprar`,
   },
   [`${EVENTOS.BONO_AGOTADO}#SOCIA`]: {
-    title: 'Se te ha agotado el bono',
-    body: 'Usaste la última sesión de tu bono de {plan}. Renová para seguir reservando.',
+    title: 'Se te ha agotado el pack',
+    body: 'Usaste la última sesión de tu pack de {plan}. Renová para seguir reservando.',
     // Igual que el anterior: «renueva» es comprar.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/comprar`,
   },
@@ -1234,7 +1234,7 @@ export const CATEGORIA_ETIQUETA: Record<NotificationCategory, string> = {
   reservas: 'Reservas',
   clases: 'Clases',
   sustituciones: 'Sustituciones',
-  pagos: 'Pagos y bonos',
+  pagos: 'Pagos y packs',
   marketing: 'Novedades y promociones',
   sistema: 'Sistema',
   decisiones: 'Centro de Control',

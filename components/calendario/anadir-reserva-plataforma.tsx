@@ -100,7 +100,7 @@ export function AnadirReservaPlataforma({
         {enviando ? 'Anotando…' : `Anotar reserva de ${nombrePlataforma}`}
       </button>
       <p className="text-[10px] text-muted-foreground">
-        Ocupa un lugar de la clase. No gasta bonos ni pasa por tus cobros.
+        Ocupa un lugar de la clase. No gasta packs ni pasa por tus cobros.
       </p>
     </form>
   );

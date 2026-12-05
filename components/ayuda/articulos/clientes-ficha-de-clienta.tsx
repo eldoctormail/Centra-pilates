@@ -6,7 +6,7 @@ export default function Contenido() {
   return (
     <>
       <p>
-        La ficha de un cliente reúne todo lo que hay de ella en un sitio: sus datos, su plan o bono activo, el
+        La ficha de un cliente reúne todo lo que hay de ella en un sitio: sus datos, su plan o pack activo, el
         historial de clases a las que ha asistido o faltado, sus pagos y facturas, y las notas que tu equipo va
         dejando sobre su progreso.
       </p>
@@ -35,7 +35,7 @@ export default function Contenido() {
       <AyudaResultado>
         Todo lo que ves en la ficha viene de acciones reales (reservas, cobros, notas que ha escrito tu equipo) —
         nada se calcula ni se estima. Relacionado:{' '}
-        <Link href="/ayuda/bonos/tipos-de-bono" style={{ color: 'inherit', textDecoration: 'underline' }}>bonos y membresías</Link> y{' '}
+        <Link href="/ayuda/bonos/tipos-de-bono" style={{ color: 'inherit', textDecoration: 'underline' }}>packs y membresías</Link> y{' '}
         <Link href="/ayuda/instructores/permisos-por-rol" style={{ color: 'inherit', textDecoration: 'underline' }}>permisos por rol</Link>.
       </AyudaResultado>
     </>

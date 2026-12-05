@@ -82,7 +82,7 @@ const resultadoConfig: Record<ResultadoLog, { label: string; color: string; bg: 
 const triggerLabels: Record<string, string> = {
   AUSENCIA_DIAS:       'Ausencia de cliente',
   PAGO_PENDIENTE_DIAS: 'Pago pendiente',
-  BONO_SESIONES_BAJAS: 'Bono casi agotado',
+  BONO_SESIONES_BAJAS: 'Pack casi agotado',
   NUEVA_SOCIA:         'Nuevo cliente',
   CLASE_MANANA:        'Clase mañana',
   RENOVACION_COBRADA:  'Renovación cobrada',
@@ -116,7 +116,7 @@ const REGLAS_SUGERIDAS: Omit<AutomationRule, 'id' | 'studioId' | 'ejecutadaVeces
     icono: '📈', trigger: 'CLASE_LLENA_RECURRENTE', condicion: { semanasConsecutivas: 3, ocupacionMinima: 0.95 }, pasos: [], activa: false,
   },
   {
-    nombre: 'Bono casi agotado', descripcion: 'Si un cliente compra el mismo bono varias veces seguidas, te propone ofrecerle pasarse a un plan ilimitado (con tu aprobación)',
+    nombre: 'Pack casi agotado', descripcion: 'Si un cliente compra el mismo pack varias veces seguidas, te propone ofrecerle pasarse a un plan ilimitado (con tu aprobación)',
     icono: '🔁', trigger: 'BONO_SESIONES_BAJAS', condicion: { comprasSeguidas: 3 }, pasos: [], activa: false,
   },
   {
@@ -171,7 +171,7 @@ const HECHO_DE_SERIE: string[] = [
   'Recordá cada clase a quien ha reservado: 24 h antes por email y en su app (y por WhatsApp si lo tenés conectado), y 1 h antes en su app. Si reserva con menos de 24 h, el email y el WhatsApp le llegan poco después de reservar (si falta más de 1 h y cuarto).',
   'Confirmá cada reserva en la app del cliente en cuanto la hace.',
   'Cuando alguien cancela, pasa el lugar a la siguiente de la lista de espera y se lo cuenta.',
-  'Avisá al cliente cuando su bono se queda sin clases o está a punto de caducar.',
+  'Avisá al cliente cuando su pack se queda sin clases o está a punto de caducar.',
   'Reintentá los cobros con tarjeta guardada que fallan, y avisá al cliente.',
   'Pedí una valoración después de clase.',
 ];
@@ -345,7 +345,7 @@ function pasosDeRegla(rule: AutomationRule): PasoVisible[] {
       ];
     case 'BONO_SESIONES_BAJAS':
       return [
-        { accion: 'PROPONER_PLAN', cuando: `Tras ${n('comprasSeguidas', 3)} bonos iguales seguidos, te propone ofrecerle un plan ilimitado. Lo aprobás vos` },
+        { accion: 'PROPONER_PLAN', cuando: `Tras ${n('comprasSeguidas', 3)} packs iguales seguidos, te propone ofrecerle un plan ilimitado. Lo aprobás vos` },
       ];
     case 'NUEVA_SOCIA':
       return [
@@ -831,7 +831,7 @@ const ICONO_DE_TRIGGER: Record<string, { Icono: React.ElementType; tono: Tono }>
 const CUANDO_DE_TRIGGER: Record<string, string> = {
   AUSENCIA_DIAS: 'Cuando un cliente lleva días sin venir',
   PAGO_PENDIENTE_DIAS: 'Cuando un recibo lleva días sin pagarse',
-  BONO_SESIONES_BAJAS: 'Cuando un cliente compra el mismo bono varias veces',
+  BONO_SESIONES_BAJAS: 'Cuando un cliente compra el mismo pack varias veces',
   NUEVA_SOCIA: 'Cuando se da de alta un cliente nuevo',
   CLASE_MANANA: 'El día antes de cada clase',
   RENOVACION_COBRADA: 'Cuando se cobra la renovación de una cuota',
@@ -844,7 +844,7 @@ const HECHO_DE_SERIE_NUEVO: { titulo: string; Icono: React.ElementType; tono: To
   { titulo: 'Recordatorio de cada clase', Icono: Bell, tono: 'azul' },
   { titulo: 'Confirmación al reservar', Icono: CheckCircle2, tono: 'verde' },
   { titulo: 'Lista de espera que avanza sola', Icono: ListOrdered, tono: 'indigo' },
-  { titulo: 'Aviso de bono que se acaba', Icono: Ticket, tono: 'magenta' },
+  { titulo: 'Aviso de pack que se acaba', Icono: Ticket, tono: 'magenta' },
   { titulo: 'Reintento de cobros fallidos', Icono: RefreshCw, tono: 'verde' },
   { titulo: 'Valoración después de clase', Icono: Star, tono: 'azul' },
 ];

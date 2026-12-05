@@ -28,7 +28,7 @@ const AVISOS: Array<{ id: string; eventType: string; category: string; title: st
   { id: 'n-rec', eventType: 'reserva.recordatorio_1h', category: 'reservas', title: 'Tu clase es dentro de 1 hora', icono: 'reloj' },
   { id: 'n-cla', eventType: 'clase.cancelada', category: 'clases', title: 'Se ha cancelado tu clase', icono: 'cerrar' },
   { id: 'n-pag', eventType: 'pago.fallido', category: 'pagos', title: 'No hemos podido cobrarte', icono: 'alerta' },
-  { id: 'n-bon', eventType: 'bono.por_caducar', category: 'pagos', title: 'Tu bono caduca pronto', icono: 'bono' },
+  { id: 'n-bon', eventType: 'bono.por_caducar', category: 'pagos', title: 'Tu pack caduca pronto', icono: 'bono' },
   { id: 'n-val', eventType: 'clase.valorar', category: 'reservas', title: '¿Qué tal la clase?', icono: 'estrella' },
   { id: 'n-com', eventType: 'comunidad.post_nuevo', category: 'mensajeria', title: 'Novedad en la comunidad', icono: 'megafono' },
 ];

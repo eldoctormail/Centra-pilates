@@ -220,10 +220,10 @@ export function FormDevoluciones({ onGuardado }: PropsFormularioCajon) {
 
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-sm font-medium text-foreground">Solo bonos sin empezar</p>
-                <p className="text-sm text-muted-foreground text-pretty">Un bono con sesiones gastadas no se devuelve. Mensuales y turnos, sí.</p>
+                <p className="text-sm font-medium text-foreground">Solo packs sin empezar</p>
+                <p className="text-sm text-muted-foreground text-pretty">Un pack con sesiones gastadas no se devuelve. Mensuales y turnos, sí.</p>
               </div>
-              <Toggle on={form.soloSinUsar} onChange={v => cambiar({ soloSinUsar: v })} ariaLabel="Solo bonos sin empezar" />
+              <Toggle on={form.soloSinUsar} onChange={v => cambiar({ soloSinUsar: v })} ariaLabel="Solo packs sin empezar" />
             </div>
           </>
         )}
@@ -450,17 +450,17 @@ export function FormCongelacion({ onGuardado }: PropsFormularioCajon) {
       <div className="space-y-4 pb-6">
         <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
           <span>
-            <span className="block text-sm font-medium text-foreground">Se pueden congelar cuotas y bonos</span>
+            <span className="block text-sm font-medium text-foreground">Se pueden congelar cuotas y packs</span>
             <span className="block text-sm text-muted-foreground text-pretty">Un cliente que no puede venir una temporada la pausa y no pierde lo que ya pagó. Apagado, no se puede congelar nada nuevo; lo que ya está congelado se reanuda con normalidad.</span>
           </span>
-          <Toggle on={form.permitida} onChange={v => setForm(f => ({ ...f, permitida: v }))} ariaLabel="Se pueden congelar cuotas y bonos" />
+          <Toggle on={form.permitida} onChange={v => setForm(f => ({ ...f, permitida: v }))} ariaLabel="Se pueden congelar cuotas y packs" />
         </div>
         {form.permitida && (
           <div className="space-y-3 rounded-lg border border-border p-3">
             <div className="flex items-center justify-between gap-4">
               <span>
                 <span className="block text-sm font-medium text-foreground">Poner un máximo de días</span>
-                <span className="block text-sm text-muted-foreground text-pretty">Cada día congelado alarga la fecha de fin de su cuota o bono. Con un máximo, una congelación olvidada no lo alarga sin fin: los días de más no se suman.</span>
+                <span className="block text-sm text-muted-foreground text-pretty">Cada día congelado alarga la fecha de fin de su cuota o pack. Con un máximo, una congelación olvidada no lo alarga sin fin: los días de más no se suman.</span>
               </span>
               <Toggle on={form.tope} onChange={v => setForm(f => ({ ...f, tope: v }))} ariaLabel="Poner un máximo de días de congelación" />
             </div>
@@ -482,10 +482,10 @@ export function FormCongelacion({ onGuardado }: PropsFormularioCajon) {
         )}
         <p className="text-sm text-muted-foreground text-pretty" role="note">
           {!form.permitida
-            ? 'Nadie del equipo podrá congelar una cuota o un bono mientras esté apagado.'
+            ? 'Nadie del equipo podrá congelar una cuota o un pack mientras esté apagado.'
             : form.tope
-              ? `Si un cliente está congelada 40 días, su cuota o bono se alarga como máximo ${form.dias}.`
-              : 'Cada día congelado alarga su cuota o bono, sin límite: como hasta ahora.'}
+              ? `Si un cliente está congelada 40 días, su cuota o pack se alarga como máximo ${form.dias}.`
+              : 'Cada día congelado alarga su cuota o pack, sin límite: como hasta ahora.'}
         </p>
       </div>
       <BarraGuardar

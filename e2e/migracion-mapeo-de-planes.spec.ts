@@ -35,7 +35,7 @@ const STUDIO_ROW = {
 
 // El catálogo de la dueña, en español.
 const TARIFAS = [
-  { id: 'pt-ref', studio_id: STUDIO_ID, nombre: 'Bono 10 Reformer', precio: 150, tipo: 'BONO', sesiones: 10, activo: true },
+  { id: 'pt-ref', studio_id: STUDIO_ID, nombre: 'Pack 10 Reformer', precio: 150, tipo: 'BONO', sesiones: 10, activo: true },
   { id: 'pt-mes', studio_id: STUDIO_ID, nombre: 'Mensual ilimitado', precio: 89, tipo: 'MENSUAL', sesiones: null, activo: true },
 ];
 
@@ -74,7 +74,7 @@ const ANALISIS = {
   orden: ['membresias'],
   avisos: [],
   archivos: [{
-    nombre: 'bonos.csv', entidad: 'membresias', entidadEtiqueta: 'Bonos y membresías',
+    nombre: 'bonos.csv', entidad: 'membresias', entidadEtiqueta: 'Packs y membresías',
     origen: 'auto', confianza: 1, columnas: ['email', 'membershipName', 'creditsRemaining'],
     mapeo: { email: 0, plan: 1, sesiones: 2, fecha_inicio: -1, fecha_fin: -1, estado: -1 },
     total: 4, ok: 4, duplicadas: 0, errores: 0,
@@ -113,7 +113,7 @@ async function subirYRevisar(page: Page, csv = CSV_MOMENCE) {
     name: 'bonos.csv', mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf8'),
   });
   await page.getByRole('button', { name: /Analizar/i }).click();
-  await expect(page.getByText(/Bonos y membresías/i).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Packs y membresías/i).first()).toBeVisible({ timeout: 30_000 });
 }
 
 test.describe('Emparejar los planes del CSV con las tarifas del estudio', () => {
@@ -181,7 +181,7 @@ test.describe('Emparejar los planes del CSV con las tarifas del estudio', () => 
     // Mismo archivo pero con los nombres del catálogo de la dueña.
     await subirYRevisar(page, [
       'email,membershipName,creditsRemaining',
-      'maria@example.com,Bono 10 Reformer,4',
+      'maria@example.com,Pack 10 Reformer,4',
       'bego@example.com,Mensual ilimitado,',
     ].join('\n'));
 
@@ -228,7 +228,7 @@ test.describe('Tenti en Analizar: piensa solo mientras analiza', () => {
     expect(await ocupado.evaluate(el => getComputedStyle(el).opacity)).toBe('1');
 
     analisis.estado.soltar();
-    await expect(page.getByText(/Bonos y membresías/i).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Packs y membresías/i).first()).toBeVisible({ timeout: 30_000 });
   });
 
   test('importando, Tenti trabaja (sin spinner); con todo dentro, el acta lo celebra', async ({ page }) => {
@@ -239,7 +239,7 @@ test.describe('Tenti en Analizar: piensa solo mientras analiza', () => {
     // Los planes ya casan: sin panel de emparejar, el botón de importar está listo.
     await subirYRevisar(page, [
       'email,membershipName,creditsRemaining',
-      'maria@example.com,Bono 10 Reformer,4',
+      'maria@example.com,Pack 10 Reformer,4',
       'bego@example.com,Mensual ilimitado,',
     ].join('\n'));
 
@@ -265,7 +265,7 @@ test.describe('Tenti en Analizar: piensa solo mientras analiza', () => {
     await page.route('**/api/suscripciones/import**', route => { intentos++; return json(route, { error: 'No se pudo guardar' }, 500); });
     await subirYRevisar(page, [
       'email,membershipName,creditsRemaining',
-      'maria@example.com,Bono 10 Reformer,4',
+      'maria@example.com,Pack 10 Reformer,4',
     ].join('\n'));
 
     await page.getByRole('button', { name: /^Importar \d+ registros?/ }).click();

@@ -111,7 +111,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c1.3', ruta: '/dashboard', selector: 'buscador', tipo: 'mira', soloEscritorio: true,
         titulo: 'El buscador',
-        texto: 'Cuando no sepas dónde está algo, empieza por acá. Escribí dos palabras —«IVA», «bono», el nombre de un cliente— y te lleva directa.',
+        texto: 'Cuando no sepas dónde está algo, empieza por acá. Escribí dos palabras —«IVA», «pack», el nombre de un cliente— y te lleva directa.',
         accion: 'Mirá la barra de arriba: ahí escribís lo que buscás. El atajo es ⌘K (Ctrl+K en Windows).',
       },
     ],
@@ -229,8 +229,8 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c5.1', ruta: '/productos', selector: 'paquetes-vista', tipo: 'mira',
         titulo: 'Acá viven tus tarifas',
-        texto: 'En «Paquetes» está todo lo que vendés. Una suscripción se cobra sola cada mes; un bono es un puñado de sesiones que se gastan; una clase suelta se compra de una en una.',
-        accion: 'Mirá las pestañas: «Suscripciones», «Bonos» y «Clases sueltas».',
+        texto: 'En «Paquetes» está todo lo que vendés. Una suscripción se cobra sola cada mes; un pack es un puñado de sesiones que se gastan; una clase suelta se compra de una en una.',
+        accion: 'Mirá las pestañas: «Suscripciones», «Packs» y «Clases sueltas».',
       },
       {
         id: 'c5.2', ruta: '/productos', selector: 'paquetes-vista', tipo: 'hacer', hecho: 'tarifaActiva',
@@ -242,7 +242,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c5.3', ruta: '/productos', selector: 'paquetes-vista', tipo: 'mira',
         titulo: '¿Qué clases cubre cada tarifa?',
-        texto: 'Cada tarifa dice qué clases se pueden reservar con ella: todas, o solo algunas. Así un bono de Reformer no vale para Suelo. Si no marcás nada, vale para todas.',
+        texto: 'Cada tarifa dice qué clases se pueden reservar con ella: todas, o solo algunas. Así un pack de Reformer no vale para Suelo. Si no marcás nada, vale para todas.',
         accion: 'Al abrir una tarifa verás «Clases incluidas»: ahí elegís cuáles cubre.',
       },
       {
@@ -310,7 +310,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c6.6', ruta: '/pos', selector: 'pos-vista', tipo: 'mira',
         titulo: 'La Caja',
-        texto: 'Para vender en el mostrador un bono, un producto o una clase suelta. La venta queda registrada en tus cobros.',
+        texto: 'Para vender en el mostrador un pack, un producto o una clase suelta. La venta queda registrada en tus cobros.',
         accion: 'Mirá cómo se arma una venta.',
       },
     ],

@@ -97,7 +97,7 @@ export default function FichaEstudioInterno({ params }: { params: Promise<{ id: 
                 ? `Mercado Pago · ${textoSuscripcion(f.prueba.estado)}`
                 : f.pagos.facturaComoCadena ? 'La paga su cadena' : `Sin débito de Mercado Pago (${textoSuscripcion(f.prueba.estado)})`}
             </Dato>
-            <Dato etiqueta="Cobra a sus alumnas con Mercado Pago">{f.pagos.mercadoPago.cuentaParaAlumnas ? `Sí · ${f.pagos.mercadoPago.cuentaParaAlumnas}` : 'No conectó la suya'}</Dato>
+            <Dato etiqueta="Les cobra a sus alumnas con Mercado Pago">{f.pagos.mercadoPago.cuentaParaAlumnas ? `Sí · ${f.pagos.mercadoPago.cuentaParaAlumnas}` : 'No conectó la suya'}</Dato>
             <Dato etiqueta="Factura electrónica (ARCA)">
               {f.pagos.mercadoPago.arca === 'produccion' ? 'Sí' : f.pagos.mercadoPago.arca ? 'En prueba (homologación)' : 'No'}
             </Dato>

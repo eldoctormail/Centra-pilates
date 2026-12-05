@@ -11,7 +11,7 @@ export default function Contenido() {
 
       <AyudaPaso numero={1} titulo="Montá el ticket">
         <p>
-          Tocá lo que vendés. En el catálogo están tus productos y tus paquetes —cuotas, bonos y clases sueltas—,
+          Tocá lo que vendés. En el catálogo están tus productos y tus paquetes —cuotas, packs y clases sueltas—,
           los mismos que en Paquetes: no hay que darlos de alta dos veces.
         </p>
         <p style={{ margin: 0 }}>
@@ -57,14 +57,14 @@ export default function Contenido() {
         </>)}
       </AyudaPaso>
 
-      <AyudaPaso numero={3} titulo="Si vendés un bono, di de quién es">
+      <AyudaPaso numero={3} titulo="Si vendés un pack, di de quién es">
         <p>
-          Al cobrar podés asignar la venta a un cliente, y el bono se le entrega ahí mismo con sus sesiones
+          Al cobrar podés asignar la venta a un cliente, y el pack se le entrega ahí mismo con sus sesiones
           contadas. El cobro le aparece en su historial como cualquier otro.
         </p>
         <p style={{ margin: 0 }}>
           Y si cobrás una clase de prueba de pie, sin ficha todavía, no pasa nada: desde <strong>Ventas</strong>{' '}
-          podés asignar esa venta más tarde —ese mismo día o tres semanas después— y entonces se crea el bono y
+          podés asignar esa venta más tarde —ese mismo día o tres semanas después— y entonces se crea el pack y
           el recibo pasa a su ficha.
         </p>
       </AyudaPaso>

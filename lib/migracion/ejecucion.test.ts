@@ -10,7 +10,7 @@ test('toda entidad del orden de ejecución tiene sus dependencias declaradas y n
   }
 });
 
-test('si falla el horario, los bonos y membresías SÍ se intentan; las reservas no', () => {
+test('si falla el horario, los packs y membresías SÍ se intentan; las reservas no', () => {
   const fallidas = new Set<EntidadMigracion>(['clases']);
   assert.deepEqual(bloqueadaPor('membresias', fallidas), []);
   assert.deepEqual(bloqueadaPor('reservas', fallidas), ['clases']);

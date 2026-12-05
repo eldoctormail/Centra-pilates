@@ -248,7 +248,7 @@ test('una conexión que falla lleva a su tarjeta, y una que se recuperó no avis
   assert.deepEqual(resumenesDeConfiguracion(con({}, { integraciones: [fallando('WHATSAPP')] })).conexiones.estado, { tono: 'problema', etiqueta: 'Con problemas' });
 });
 
-test('pedir bono sin poder comprarlo online: a Stripe si se puede conectar, si no a la regla', () => {
+test('pedir pack sin poder comprarlo online: a Stripe si se puede conectar, si no a la regla', () => {
   const vende = { numPlanesActivos: 2 };
   const [conStripe] = avisosDeConfiguracion(con({}, { ...vende, stripeDisponible: true }));
   assert.deepEqual([conStripe.id, conStripe.seccion, conStripe.ancla], ['venta-online', 'conexiones', 'integracion-stripe']);
@@ -533,7 +533,7 @@ test('domiciliaciones y devoluciones: lo guardado, lo que falta y, sin cargar, n
   assert.equal(resumenDomiciliaciones({}), null);
 
   assert.equal(resumenDevoluciones({ reembolsosActivos: false, reembolsoPlazoDias: 30 }), 'Apagadas: devolvés desde Stripe');
-  assert.equal(resumenDevoluciones({ reembolsosActivos: true, reembolsoPlazoDias: 14, reembolsoSoloSinUsar: true }), 'Hasta 14 días · bonos, solo sin empezar');
+  assert.equal(resumenDevoluciones({ reembolsosActivos: true, reembolsoPlazoDias: 14, reembolsoSoloSinUsar: true }), 'Hasta 14 días · packs, solo sin empezar');
   assert.equal(resumenDevoluciones({ reembolsosActivos: true, reembolsoPlazoDias: 0, reembolsoSoloSinUsar: false }), 'Sin plazo');
   assert.equal(resumenDevoluciones({ reembolsosActivos: true, reembolsoPlazoDias: 1, reembolsoSoloSinUsar: false }), 'Hasta 1 día');
   assert.equal(resumenDevoluciones({}), null);
@@ -598,7 +598,7 @@ test('las filas de cobros y altas caben en una línea del celular (los avisos va
 test('reglas de reserva: lo principal delante, y los tipos que la cambian antes que el detalle', () => {
   const r = reglasGuardadas(null);
   const sin = { excepciones: 0 };
-  assert.equal(resumenRegla('reservar', r, sin), 'Cualquier antelación · con plan o bono');
+  assert.equal(resumenRegla('reservar', r, sin), 'Cualquier antelación · con plan o pack');
   assert.equal(resumenRegla('reservar', { ...r, reservaAntelacionMaximaDias: 30, requiereAprobacion: true }, sin), 'Hasta 30 días antes · la aprobás vos');
   // A dos líneas (la sección de reglas) caben los que acotan cuándo y cuánto
   // reserva; lo que no cabe se cae por el final (el detalle completo lo cuenta
@@ -606,20 +606,20 @@ test('reglas de reserva: lo principal delante, y los tipos que la cambian antes 
   const dosLineas = { excepciones: 0, max: MAX_RESUMEN_REGLA };
   assert.equal(
     resumenRegla('reservar', { ...r, reservaAntelacionMaximaDias: 2, reservaVentanaMinimaMinutos: 30, reservaMaxSimultaneas: 3, bloquearReservaImpago: true }, dosLineas),
-    'Hasta 2 días antes · se cierra 30 min antes · máx. 3 a la vez · con plan o bono',
+    'Hasta 2 días antes · se cierra 30 min antes · máx. 3 a la vez · con plan o pack',
   );
   assert.equal(
     resumenRegla('reservar', { ...r, reservaAntelacionMaximaDias: 7, reservaMaxPorDia: 1 }, dosLineas),
-    'Hasta 7 días antes · máx. 1 al día · con plan o bono',
+    'Hasta 7 días antes · máx. 1 al día · con plan o pack',
   );
   assert.equal(
     resumenRegla('reservar', { ...r, reservaAntelacionMaximaDias: 2, reservaAntelacionHora: '20:00' }, dosLineas),
-    'Se abre 2 días antes a las 20:00 · con plan o bono',
+    'Se abre 2 días antes a las 20:00 · con plan o pack',
   );
-  assert.equal(resumenRegla('reservar', { ...r, bloquearReservaImpago: true }, dosLineas), 'Cualquier antelación · con plan o bono · no con un pago fallido');
+  assert.equal(resumenRegla('reservar', { ...r, bloquearReservaImpago: true }, dosLineas), 'Cualquier antelación · con plan o pack · no con un pago fallido');
   // Pide plan sin vender ninguno: el servidor no lo exige (`exigePlanAlReservar`).
-  assert.equal(resumenRegla('reservar', r, { ...dosLineas, nadaALaVenta: true }), 'Cualquier antelación · sin plan ni bono hasta que vendas uno');
-  assert.equal(resumenRegla('reservar', { ...r, reservaExigirPlan: false }, { ...dosLineas, nadaALaVenta: true }), 'Cualquier antelación · sin plan ni bono');
+  assert.equal(resumenRegla('reservar', r, { ...dosLineas, nadaALaVenta: true }), 'Cualquier antelación · sin plan ni pack hasta que vendas uno');
+  assert.equal(resumenRegla('reservar', { ...r, reservaExigirPlan: false }, { ...dosLineas, nadaALaVenta: true }), 'Cualquier antelación · sin plan ni pack');
   assert.equal(resumenRegla('cancelar-y-recuperar', r, sin), 'Hasta 12 h antes · después pierde la sesión');
   assert.equal(resumenRegla('cancelar-y-recuperar', { ...r, cancelacionVentanaHoras: 0 }, sin), 'Cancela hasta el último momento');
   assert.equal(resumenRegla('si-se-cancela-una-clase', r, sin), 'Devuelve la sesión · sin mínimo');

@@ -17,17 +17,17 @@ test('con el ejemplo del artículo sale la misma escalera que su tabla', () => {
   assert.equal(por.cuota2.porSesion, 16.25);
   assert.equal(por.cuota2.precio, 130);
   assert.equal(por.cuota2.ahorro, 35);
-  assert.equal(r.bonoCanibalizaCuota, false, 'el bono de 10 (20 €) sale más caro por sesión que la cuota (18,75 €)');
+  assert.equal(r.bonoCanibalizaCuota, false, 'el pack de 10 (20 €) sale más caro por sesión que la cuota (18,75 €)');
 });
 
-test('el coste por plaza se compara sin IVA', () => {
+test('el coste por lugar se compara sin IVA', () => {
   // Sin IVA: cuota de 1 a 15,50 € y de 2 a 13,43 €. Con un coste de 14 €, solo
   // la de 2 queda por debajo (comparando con IVA, 16,25 € la habría dado por buena).
   const r = calcularBonos({ ...EJEMPLO, costePorPlaza: 14 });
   assert.deepEqual(r.escalones.filter((e) => e.porDebajoDelCoste).map((e) => e.id), ['cuota2']);
 });
 
-test('un bono de 10 más rebajado que la cuota se la come', () => {
+test('un pack de 10 más rebajado que la cuota se la come', () => {
   assert.equal(calcularBonos({ ...EJEMPLO, descuentoBono10: 30 }).bonoCanibalizaCuota, true);
 });
 

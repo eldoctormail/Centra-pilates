@@ -1505,7 +1505,7 @@ export default function Calendario() {
       setEliminarLote({ hechas: hechas + fallos.length, total: borran.length });
     }
     const pendiente = [
-      bonosSinDevolver > 0 ? `En ${bonosSinDevolver === 1 ? '1 clase' : `${bonosSinDevolver} clases`} no hemos podido devolver la sesión al bono de algún cliente: revisalo a mano.` : null,
+      bonosSinDevolver > 0 ? `En ${bonosSinDevolver === 1 ? '1 clase' : `${bonosSinDevolver} clases`} no hemos podido devolver la sesión al pack de algún cliente: revisalo a mano.` : null,
       sinAvisar > 0 ? `A ${sinAvisar === 1 ? '1 cliente no le ha' : `${sinAvisar} clientes no les ha`} llegado el aviso: escribiles o llamalas.` : null,
     ].filter(Boolean).join(' ');
     (fallos.length || pendiente ? showToastError : showToast)(fallos.length
@@ -2123,7 +2123,7 @@ export default function Calendario() {
     const socio = socios.find(s => s.id === socioId);
     const nombre = socio ? `${socio.nombre} ${socio.apellidos}` : 'El cliente';
     if (await confirmarAddReserva(sesionId, socioId)) {
-      addActividadReciente('NUEVA_RESERVA', `Cortesía · ${nombre} agregada sin bono (sin cargo)`, socioId);
+      addActividadReciente('NUEVA_RESERVA', `Cortesía · ${nombre} agregada sin pack (sin cargo)`, socioId);
     }
   }
 
@@ -4156,7 +4156,7 @@ export default function Calendario() {
         onOpenChange={setConfirmCancelarSerie}
         titulo={`¿Cancelar ${sesionesSerieRestantes.length === 1 ? 'la próxima clase' : `${sesionesSerieRestantes.length} clases`} de esta serie?`}
         descripcion={`${sinEstaEnLaSerie ? `Desde la próxima: ${sinEstaEnLaSerie}.` : 'Desde esta clase en adelante.'} ${apuntadasSerieRestante > 0
-          ? `${apuntadasSerieRestante} reserva${apuntadasSerieRestante !== 1 ? 's' : ''} se cancelará${apuntadasSerieRestante !== 1 ? 'n' : ''}${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — se les devuelve la sesión del bono' : ''} y los clientes recibirán un aviso. Las clases anteriores de la serie no se tocan.`
+          ? `${apuntadasSerieRestante} reserva${apuntadasSerieRestante !== 1 ? 's' : ''} se cancelará${apuntadasSerieRestante !== 1 ? 'n' : ''}${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — se les devuelve la sesión del pack' : ''} y los clientes recibirán un aviso. Las clases anteriores de la serie no se tocan.`
           : 'Ninguna tiene clientes anotados, y las clases anteriores de la serie no se tocan.'}`}
         textoConfirmar="Cancelar serie"
         destructivo
@@ -4168,7 +4168,7 @@ export default function Calendario() {
         onOpenChange={setConfirmEliminar}
         titulo="¿Eliminar esta clase?"
         descripcion={apuntadasSesionActual > 0
-          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} anotada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su bono se devuelve' : ''} y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
+          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} anotada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su pack se devuelve' : ''} y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
           : 'La clase no tiene clientes anotados.'}
         textoConfirmar="Eliminar clase"
         destructivo
@@ -4572,7 +4572,7 @@ export default function Calendario() {
                     ? 'No cierres esta ventana: cada clase avisa a sus clientes antes de borrarse.'
                     : alumnas === 0
                       ? 'Ninguna tiene clientes anotados.'
-                      : <><strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> anotada{alumnas === 1 ? '' : 's'} se quedará{alumnas === 1 ? '' : 'n'} sin lugar{(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su bono se devuelve' : ''} y recibirá{alumnas === 1 ? '' : 'n'} un aviso por cada clase suya que se borre.</>}
+                      : <><strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> anotada{alumnas === 1 ? '' : 's'} se quedará{alumnas === 1 ? '' : 'n'} sin lugar{(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su pack se devuelve' : ''} y recibirá{alumnas === 1 ? '' : 'n'} un aviso por cada clase suya que se borre.</>}
                   {!enCurso && descartadas > 0 && (
                     <> {descartadas} de las marcadas no se {descartadas === 1 ? 'borra' : 'borran'}: ya {descartadas === 1 ? 'empezó' : 'empezaron'}.</>
                   )}

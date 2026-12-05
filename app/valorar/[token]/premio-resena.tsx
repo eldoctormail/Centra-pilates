@@ -48,7 +48,7 @@ export function PremioResena({ premio, enlace }: { premio?: PremioResena | null;
           </div>
           {copiado === 'fallo' && <p className="mt-1.5 text-xs text-destructive" role="alert">No se ha podido copiar. Anotalo a mano.</p>}
           <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-            Usalo al comprar un bono o un plan en la app del estudio, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
+            Usalo al comprar un pack o un plan en la app del estudio, o díselo a recepción.{premio.expira ? ` Vale hasta el ${diaLargo(premio.expira)}.` : ''}
           </p>
         </div>
       )}

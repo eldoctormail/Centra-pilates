@@ -72,7 +72,7 @@ function fx(slug: string, conSocia: boolean) {
     spots: [],
     planesTarifa: [
       { id: 'plan-suelto', studioId: S, nombre: 'Clase suelta', tipo: 'PUNTUAL', precio: 18, sesiones: 1, activo: true },
-      { id: 'plan-bono', studioId: S, nombre: 'Bono 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
+      { id: 'plan-bono', studioId: S, nombre: 'Pack 8 sesiones', tipo: 'BONO', sesiones: 8, precio: 96, activo: true },
     ],
     sesiones,
     videosOnDemand: [], rewardRules: [], rewardCatalog: [], levelDefinitions: [], achievementDefinitions: [],
@@ -247,7 +247,7 @@ for (const slug of ['tentare', 'tentare-carbon']) {
     await expect(page.getByText('Iniciación', { exact: true })).toBeVisible();
     await expect(page.getByText('Hoy · 12:30', { exact: true })).toBeVisible();
     await expect(page.getByText('9 lugares libres', { exact: true })).toBeVisible();
-    await expect(page.getByText('Con tu bono · 1 sesión', { exact: true })).toBeVisible();
+    await expect(page.getByText('Con tu pack · 1 sesión', { exact: true })).toBeVisible();
     await expect(page.getByText('Lucía Ortega', { exact: true })).toBeVisible();
     for (const clave of ['Cuándo', 'Dónde', 'Capacidad', 'Cancelación']) {
       await expect(page.getByText(clave, { exact: true })).toBeVisible();
@@ -257,7 +257,7 @@ for (const slug of ['tentare', 'tentare-carbon']) {
     await expect(page.getByText('12 personas · 9 libres', { exact: true })).toBeVisible();
     await expect(page.getByText('Gratis hasta 12 h antes', { exact: true })).toBeVisible();
     // De qué bono sale y cuánto queda: una vez, no repetido en la fila.
-    await expect(page.getByText(/Descuenta 1 sesión de tu Bono 8 sesiones · te quedarán 4/)).toHaveCount(1);
+    await expect(page.getByText(/Descuenta 1 sesión de tu Pack 8 sesiones · te quedarán 4/)).toHaveCount(1);
 
     // Nada se sale por el lado (la foto va a todo el ancho de la columna).
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOVIL.width);
@@ -336,7 +336,7 @@ test('móvil: las flechas mueven la opción de lo que se compra (patrón «radio
   const grupo = page.getByRole('radiogroup', { name: 'Qué compras para reservar esta clase' });
   await grupo.getByRole('radio', { name: /Clase suelta/ }).focus();
   await page.keyboard.press('ArrowDown');
-  const bono = grupo.getByRole('radio', { name: /Bono 8 sesiones/ });
+  const bono = grupo.getByRole('radio', { name: /Pack 8 sesiones/ });
   await expect(bono).toHaveAttribute('aria-checked', 'true');
   await expect(bono).toBeFocused();
   // Y el total lo sigue: es el precio de lo elegido.

@@ -38,7 +38,7 @@ test('el primer fallo y el definitivo no dicen lo mismo ni se ven igual', () => 
 test('el importe sale con dos decimales y en euros', () => {
   // Sin `maximumFractionDigits`, `toLocaleString` usa tres por defecto y el
   // total de un justificante salía como «249,235 €».
-  const html = correoRecibo({ socioNombre: 'Ana', concepto: 'Bono 10 sesiones', importe: 249.235, fechaCobro: '2026-08-04T10:00:00.000Z', marca: MARCA });
+  const html = correoRecibo({ socioNombre: 'Ana', concepto: 'Pack 10 sesiones', importe: 249.235, fechaCobro: '2026-08-04T10:00:00.000Z', marca: MARCA });
   assert.ok(!html.includes('249,235'), 'tres decimales en un justificante de pago');
   assert.match(html, /249,24/);
 });

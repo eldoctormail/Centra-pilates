@@ -54,7 +54,7 @@ const pagada = (extra: Partial<TransaccionSumup> = {}): TransaccionSumup => ({
 
 test('iniciar manda céntimos, la referencia de vuelta y la URL de aviso, y guarda una referencia sumup: fechada', async () => {
   const { cliente, llamadas } = doble();
-  const r = await proveedor(cliente).iniciar({ importeCentimos: 1250, concepto: 'Bono 10', ref: { ventaId: 'v-1' } });
+  const r = await proveedor(cliente).iniciar({ importeCentimos: 1250, concepto: 'Pack 10', ref: { ventaId: 'v-1' } });
   assert.equal(r.ok, true);
   if (!r.ok) return;
   assert.equal(r.estado, 'PENDIENTE');

@@ -217,26 +217,26 @@ function MiPlan() {
                   <Ilustracion nombre="bono" alto={76} />
                   <p className="t-small" style={{ fontWeight: 800 }}>Tu cuota está en pausa</p>
                   <p className="t-meta">{CUOTA_EN_PAUSA}</p>
-                  <Link href={href('/comprar')} className="t-small tap" style={{ fontWeight: 800, color: 'var(--accent)' }}>o comprar un bono distinto</Link>
+                  <Link href={href('/comprar')} className="t-small tap" style={{ fontWeight: 800, color: 'var(--accent)' }}>o comprar un pack distinto</Link>
                 </div>
               ) : t.anteriores.length > 0 && !deudaAjena ? (
                 // B-1: si ya tuvo un plan, renovar ESE (mismo plan, mismo precio) es más directo que elegir de nuevo.
                 <div className="card card--pad stack" style={{ ['--gap' as string]: 'var(--s-2)', alignItems: 'center', textAlign: 'center' }}>
                   <Ilustracion nombre="bono" alto={76} />
-                  <p className="t-small" style={{ fontWeight: 800 }}>Sin cuota ni bono activos</p>
+                  <p className="t-small" style={{ fontWeight: 800 }}>Sin cuota ni pack activos</p>
                   <p className="t-meta">Lo que tenías está agotado o ha caducado.</p>
                   <button type="button" className="btn btn--primary btn--sm" disabled={renovando} onClick={() => void renovar()}>
-                    {renovando ? 'Preparando el pago…' : esCuota(t.anteriores[0]) ? 'Renovar mi cuota' : 'Renovar mi bono'}
+                    {renovando ? 'Preparando el pago…' : esCuota(t.anteriores[0]) ? 'Renovar mi cuota' : 'Renovar mi pack'}
                   </button>
                 </div>
               ) : !tieneAlgo(t) && porPagar.length === 0 && (
                 // La recién llegada: no se le promete nada que su estudio no venda.
                 <EmptyState
                   ilustracion="bono"
-                  titulo="Aún no tenés cuota ni bono"
+                  titulo="Aún no tenés cuota ni pack"
                   cuerpo={tienda
-                    ? 'Cuando compres una cuota o un bono, acá verás lo que te queda y hasta cuándo.'
-                    : 'Cuando tu estudio te dé una cuota o un bono, acá verás lo que te queda y hasta cuándo.'}
+                    ? 'Cuando compres una cuota o un pack, acá verás lo que te queda y hasta cuándo.'
+                    : 'Cuando tu estudio te dé una cuota o un pack, acá verás lo que te queda y hasta cuándo.'}
                   accion={tienda ? 'Ver la tienda' : undefined}
                   href={tienda ? href('/comprar') : undefined}
                 />
@@ -288,7 +288,7 @@ function MiPlan() {
           studioId={estudio.id}
           stripeAccountId={stripeAccountId}
           que={{ renovar: true }}
-          titulo={t && esCuota(t.anteriores[0]) ? 'Renovar mi cuota' : 'Renovar mi bono'}
+          titulo={t && esCuota(t.anteriores[0]) ? 'Renovar mi cuota' : 'Renovar mi pack'}
           importe={null}
           onCerrar={() => setHojaRenovar(false)}
           onPagado={trasPagar}

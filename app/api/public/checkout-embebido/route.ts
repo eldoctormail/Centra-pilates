@@ -469,7 +469,7 @@ export async function POST(req: NextRequest) {
   // para esta compra.
   if (!(importe > 0)) {
     return conCorsWidget(req, NextResponse.json(
-      { error: `Ese código deja la compra en ${conMoneda(0)}. Pedí a tu estudio que te dé el bono directamente.` },
+      { error: `Ese código deja la compra en ${conMoneda(0)}. Pedí a tu estudio que te dé el pack directamente.` },
       { status: 409 },
     ));
   }

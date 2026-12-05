@@ -73,14 +73,14 @@ test('escribir deprisa en un banner no se come letras, sale en pocas escrituras 
   // pasar contra el código viejo y ver que falla por las letras, no por no encontrar el campo.
   const titulo = page.getByPlaceholder('Título del banner');
   await titulo.fill('');
-  await titulo.pressSequentially('Bono de bienvenida', { delay: 15 });
-  await expect(titulo).toHaveValue('Bono de bienvenida');
+  await titulo.pressSequentially('Pack de bienvenida', { delay: 15 });
+  await expect(titulo).toHaveValue('Pack de bienvenida');
   await expect(page.getByTestId('estado-guardado')).toHaveText('Guardado', { timeout: 15_000 });
-  await expect(titulo).toHaveValue('Bono de bienvenida');
+  await expect(titulo).toHaveValue('Pack de bienvenida');
 
   expect(e.patches.length).toBeGreaterThan(0);
   expect(e.patches.length, 'se agrupan: no una escritura por tecla').toBeLessThan(5);
-  expect(e.patches.at(-1)).toEqual({ titulo: 'Bono de bienvenida' });
+  expect(e.patches.at(-1)).toEqual({ titulo: 'Pack de bienvenida' });
 });
 
 test('si no se puede guardar, lo dice en rojo, nunca «Guardado», y «Reintentar» lo manda otra vez', async ({ page }) => {

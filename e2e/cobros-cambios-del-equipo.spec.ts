@@ -38,7 +38,7 @@ const CAMBIOS = [
     origen: 'servidor', cambios: ['reembolso_solicitado_en', 'reembolso_stripe_id'],
     antes: { reembolso_solicitado_en: null, reembolso_stripe_id: null },
     despues: { reembolso_solicitado_en: '2026-09-25T12:30:00+00:00', reembolso_stripe_id: 're_123' },
-    contexto: { accion: 'REEMBOLSO_PEDIDO', concepto: 'Bono 10 clases', importe: 130 }, motivo: null,
+    contexto: { accion: 'REEMBOLSO_PEDIDO', concepto: 'Pack 10 clases', importe: 130 }, motivo: null,
   }),
   fila(5),
   // Un descuento de UNA sesión de un bono: ruido diario, oculto por defecto.
@@ -56,7 +56,7 @@ const CAMBIOS = [
     contexto: { concepto: 'Taller de verano' }, antes: null, despues: { concepto: 'Taller de verano', total: 300 },
   }),
   fila(1, {
-    tabla: 'planes_tarifa', socio_id: null, cambios: ['precio'], contexto: { nombre: 'Bono 8' },
+    tabla: 'planes_tarifa', socio_id: null, cambios: ['precio'], contexto: { nombre: 'Pack 8' },
     antes: { precio: 45 }, despues: { precio: 50 },
   }),
 ];
@@ -137,10 +137,10 @@ test.describe('Cobros · «Cambios del equipo»', () => {
     await expect(items(page).filter({ hasText: 'Cambió un recibo' })).not.toContainText('Motivo:');
 
     await expect(items(page).filter({ hasText: 'Creó un ingreso manual' })).toContainText('300,00 €');
-    await expect(items(page).filter({ hasText: 'Cambió un plan' })).toContainText('Bono 8');
+    await expect(items(page).filter({ hasText: 'Cambió un plan' })).toContainText('Pack 8');
     // Una acción de servidor se cuenta por lo que hizo, con el importe primero.
     const reembolso = items(page).filter({ hasText: 'Pidió un reembolso' });
-    await expect(reembolso).toContainText('Bono 10 clases');
+    await expect(reembolso).toContainText('Pack 10 clases');
     await expect(reembolso).toContainText('130,00 €');
     // Dice de qué NO habla, para que su ausencia no se lea como «no ha pasado» (desplegado).
     await page.getByText('Qué se registra').click();

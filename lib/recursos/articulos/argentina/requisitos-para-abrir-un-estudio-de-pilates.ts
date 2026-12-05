@@ -226,7 +226,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Con los papeles en regla, que la gestión no te quite horas',
-    texto: 'Centra lleva las reservas, los bonos, los cobros con Mercado Pago y la factura electrónica de ARCA de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empezá gratis.',
+    texto: 'Centra lleva las reservas, los packs, los cobros con Mercado Pago y la factura electrónica de ARCA de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empezá gratis.',
   },
   revision: [
     'Ley 139: la página del Boletín Oficial indica que la Ley 6779/2024 derogó su artículo 1 (la definición de gimnasio) y que la Ley 6316/2020 sustituyó el artículo 3; se leyó el texto original. Revisar el texto actualizado del Digesto antes de publicar.',

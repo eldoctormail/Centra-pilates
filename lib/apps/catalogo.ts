@@ -69,8 +69,8 @@ const COMPLEMENTOS: AppDeTienda[] = LISTA_ADDONS.map((a): AppDeTienda => ({
 }));
 
 const INTEGRACIONES: AppDeTienda[] = ([
-  { id: 'mercadopago', nombre: 'Mercado Pago', frase: 'Cobrá bonos, cuotas y clases online en tu propia cuenta de Mercado Pago.', categoria: 'cobros', pestana: 'mercadopago' },
-  { id: 'stripe', nombre: 'Stripe', frase: 'Cobrá bonos y cuotas con tarjeta en tu propia cuenta: el dinero entra directo en ella.', categoria: 'cobros', pestana: 'stripe' },
+  { id: 'mercadopago', nombre: 'Mercado Pago', frase: 'Cobrá packs, cuotas y clases online en tu propia cuenta de Mercado Pago.', categoria: 'cobros', pestana: 'mercadopago' },
+  { id: 'stripe', nombre: 'Stripe', frase: 'Cobrá packs y cuotas con tarjeta en tu propia cuenta: el dinero entra directo en ella.', categoria: 'cobros', pestana: 'stripe' },
   { id: 'datafono', nombre: 'Datáfono', frase: 'Mandás el importe desde la Caja y la venta queda cobrada sola.', categoria: 'cobros', pestana: 'datafono' },
   // En Argentina los botones «WhatsApp» del panel abren tu propio WhatsApp con el mensaje escrito (wa.me) sin conectar
   // nada; conectar WhatsApp Business (API de Meta) es opcional (decisiones del 27-nov-2026). Ver WHATSAPP_CON_ENLACE.

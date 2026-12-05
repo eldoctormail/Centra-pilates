@@ -28,7 +28,7 @@ test.describe('Student PWA · aislamiento', () => {
     // Sin portada (maqueta de oct-2026), la guardia tapa la pantalla entera con su marco ocupado.
     await expect(page.locator('[aria-busy="true"]').first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('navigation')).toHaveCount(0);
-    await expect(page.getByText(/huecos de hoy|tu próxima clase|tu bono/i)).toHaveCount(0);
+    await expect(page.getByText(/huecos de hoy|tu próxima clase|tu pack/i)).toHaveCount(0);
   });
 
   test('todos los enlaces de la app cuelgan del slug del estudio', async ({ page }) => {

@@ -132,7 +132,7 @@ test('instructoras: llegan con nombre e iniciales', () => {
   }
 });
 
-test('sin socia: reservas, bonos y pagos vienen vacíos, no rotos', () => {
+test('sin socia: reservas, packs y pagos vienen vacíos, no rotos', () => {
   const anonimo: PayloadMin = { ...payload, socia: null };
   assert.deepEqual(proyectarReservas(anonimo), []);
   assert.deepEqual(proyectarBonos(anonimo, Date.now()), []);

@@ -6,7 +6,7 @@ test('una cuota (mensual, trimestral o anual: todas son MENSUAL) no admite Bizum
   assert.equal(bizumPermitidoPara('MENSUAL'), false);
 });
 
-test('bono, clase suelta y cobros sin plan sí', () => {
+test('pack, clase suelta y cobros sin plan sí', () => {
   assert.equal(bizumPermitidoPara('BONO'), true);
   assert.equal(bizumPermitidoPara('PUNTUAL'), true);
   assert.equal(bizumPermitidoPara('SIN_PLAN'), true);

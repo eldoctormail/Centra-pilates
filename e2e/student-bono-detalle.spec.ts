@@ -20,21 +20,21 @@ async function montar(page: Page, opts: { total?: number; restantes?: number } =
   const { total = 8, restantes = 5 } = opts;
   await sembrarSociaLista(page);
   const f = fixtureSociaLista() as unknown as Record<string, unknown>;
-  f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: `Bono ${total} sesiones`, tipo: 'BONO', sesiones: total, precio: 96, activo: true }];
+  f.planesTarifa = [{ id: 'plan-bono', studioId: STUDIO_ID, nombre: `Pack ${total} sesiones`, tipo: 'BONO', sesiones: total, precio: 96, activo: true }];
   const socia = f.socia as Record<string, unknown>;
   socia.suscripciones = [{
     id: 'sus-1', socioId: SOCIO_ID, studioId: STUDIO_ID, planId: 'plan-bono', estado: 'ACTIVA',
     sesionesRestantes: restantes, fechaInicio: '2026-07-01', fechaFin: '2026-09-30', creadoEn: '2026-07-01T10:00:00Z',
   }];
   socia.recibos = [{
-    id: 'rec-1', socioId: SOCIO_ID, studioId: STUDIO_ID, concepto: `Bono ${total} sesiones`, importe: 96,
+    id: 'rec-1', socioId: SOCIO_ID, studioId: STUDIO_ID, concepto: `Pack ${total} sesiones`, importe: 96,
     estado: 'COBRADO', fechaCobro: '2026-07-01', metodoCobro: 'Tarjeta', suscripcionId: 'sus-1',
   }];
   await page.route('**/api/public/studio-data', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(f) }));
   await page.route((u) => u.pathname === '/api/notifications', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [], unread: 0 }) }));
 }
 
-test.describe('Student PWA · ficha de un bono', () => {
+test.describe('Student PWA · ficha de un pack', () => {
   test.describe.configure({ timeout: 120_000 });
 
   test('la pantalla no se contradice sobre cuántas sesiones ha gastado', async ({ page }) => {
@@ -62,17 +62,17 @@ test.describe('Student PWA · ficha de un bono', () => {
     await expect(page.getByText('de 8 sesiones')).toBeVisible();
   });
 
-  test('el nombre del bono se dice UNA vez, no en el título y en la tarjeta', async ({ page }) => {
+  test('el nombre del pack se dice UNA vez, no en el título y en la tarjeta', async ({ page }) => {
     // Las tres fichas de la app se titulan igual de genérico —«Recibo»,
     // «Tu reserva», «Tu bono»— y dejan que la tarjeta nombre la cosa. Esta
     // era la única que ponía el nombre arriba Y debajo, a dos filas.
     await montar(page, { total: 8, restantes: 5 });
     await page.goto(`${base}/bonos/sus-1`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('heading', { name: 'Tu bono' })).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('Bono 8 sesiones')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Tu pack' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Pack 8 sesiones')).toHaveCount(1);
   });
 
-  test('un bono recién comprado dice que no ha gastado nada, sin inventarse una lista', async ({ page }) => {
+  test('un pack recién comprado dice que no ha gastado nada, sin inventarse una lista', async ({ page }) => {
     await montar(page, { total: 8, restantes: 8 });
     await page.goto(`${base}/bonos/sus-1`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('Te quedan')).toBeVisible({ timeout: 30_000 });

@@ -212,7 +212,7 @@ export function RellenarHuecoPanel({
           <EmptyState
             icono={Users}
             titulo="No hay nadie que encaje"
-            descripcion="Nadie tiene ahora mismo bono o plan activo para esta clase y haber venido antes. Podés anotar a quien quieras desde la propia clase."
+            descripcion="Nadie tiene ahora mismo pack o plan activo para esta clase y haber venido antes. Podés anotar a quien quieras desde la propia clase."
             compacto
           />
         ) : (
@@ -266,7 +266,7 @@ export function RellenarHuecoPanel({
               <section>
                 <h3 className="mb-2 text-[12px] font-semibold text-foreground">Podrían encajar</h3>
                 <p className="mb-2.5 text-[11px] text-muted-foreground">
-                  Todas tienen bono o plan en vigor para esta clase y ya han venido antes.
+                  Todas tienen pack o plan en vigor para esta clase y ya han venido antes.
                 </p>
                 <ul className="flex flex-col gap-1.5">
                   {avisables.map(c => {

@@ -124,7 +124,7 @@ export const CAPITULOS: CapituloGuia[] = [
     apartados: [
       {
         titulo: 'Qué es Centra',
-        texto: 'Es el sitio donde vive tu estudio: tu horario, tus clientes, sus bonos, sus reservas y su dinero. Vos decidís las reglas una vez; a partir de ahí tus clientes reservan solas desde su celular y vos dejás de llevar la cuenta en una libreta o en un grupo de WhatsApp.',
+        texto: 'Es el sitio donde vive tu estudio: tu horario, tus clientes, sus packs, sus reservas y su dinero. Vos decidís las reglas una vez; a partir de ahí tus clientes reservan solas desde su celular y vos dejás de llevar la cuenta en una libreta o en un grupo de WhatsApp.',
       },
       {
         titulo: 'Las seis zonas del panel',
@@ -142,7 +142,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
     ],
     acciones: [{ label: 'Ver un tour del panel', tour: true }],
-    consejo: 'Si venís de otro software, no empieces metiendo datos a mano: en «Traer mis datos» se suben tus clientes, bonos, horario y reservas de una vez, y se puede deshacer.',
+    consejo: 'Si venís de otro software, no empieces metiendo datos a mano: en «Traer mis datos» se suben tus clientes, packs, horario y reservas de una vez, y se puede deshacer.',
     pasos: [],
   },
 
@@ -180,7 +180,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Cerrar por vacaciones',
-        texto: 'Si cerrás unos días, decilo en «Cerrar el centro», dentro de Mi estudio. Centra cancela las clases de esas fechas, avisa a quien tuviera reserva, devuelve las sesiones de bono y —esto es lo que nadie hace a mano— alarga la caducidad de los bonos y las recuperaciones de todas tus clientes tantos días como dure el cierre.',
+        texto: 'Si cerrás unos días, decilo en «Cerrar el centro», dentro de Mi estudio. Centra cancela las clases de esas fechas, avisa a quien tuviera reserva, devuelve las sesiones de pack y —esto es lo que nadie hace a mano— alarga la caducidad de los packs y las recuperaciones de todas tus clientes tantos días como dure el cierre.',
       },
     ],
     acciones: [
@@ -278,7 +278,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Reglas propias, solo para la excepción',
-        texto: 'Cada tipo puede sobrescribir las reglas de reserva del estudio: hasta cuándo se puede cancelar, si hace falta bono, si hay lista de espera, cuántos clientes mínimo para que salga. Cuando no lo tocás, hereda lo del estudio y te lo dice en pantalla. Empezá sin tocar nada: personaliza solo la clase que sea de verdad distinta.',
+        texto: 'Cada tipo puede sobrescribir las reglas de reserva del estudio: hasta cuándo se puede cancelar, si hace falta pack, si hay lista de espera, cuántos clientes mínimo para que salga. Cuando no lo tocás, hereda lo del estudio y te lo dice en pantalla. Empezá sin tocar nada: personaliza solo la clase que sea de verdad distinta.',
       },
       {
         titulo: 'Clases con autorización',
@@ -319,7 +319,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Cancelar una clase',
-        texto: 'Al cancelar podés avisar a las anotadas y devolverles la sesión del bono. Cuando cancelás vos, lo normal es devolver: no fue decisión suya. Esa preferencia se configura una vez en las reglas de reserva y luego se aplica sola.',
+        texto: 'Al cancelar podés avisar a las anotadas y devolverles la sesión del pack. Cuando cancelás vos, lo normal es devolver: no fue decisión suya. Esa preferencia se configura una vez en las reglas de reserva y luego se aplica sola.',
       },
       {
         titulo: 'Incidencias',
@@ -384,7 +384,7 @@ export const CAPITULOS: CapituloGuia[] = [
     nivel: 'recomendado',
     minutos: 9,
     queAprendes: [
-      'La ventana de cancelación y qué pasa con la sesión del bono',
+      'La ventana de cancelación y qué pasa con la sesión del pack',
       'Cómo funciona la lista de espera y el plazo para aceptar un lugar',
       'Recuperaciones: qué son y cuándo se ganan',
       'Aprobar reservas a mano y mínimo de asistentes',
@@ -405,7 +405,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Aprobar vos cada reserva',
-        texto: 'Si tu estudio funciona así, podés exigir que apruebes cada reserva. Una reserva pendiente no ocupa lugar ni gasta bono: eso se decide al aprobarla, no al pedirla.',
+        texto: 'Si tu estudio funciona así, podés exigir que apruebes cada reserva. Una reserva pendiente no ocupa lugar ni gasta pack: eso se decide al aprobarla, no al pedirla.',
       },
       {
         titulo: 'Mínimo de asistentes',
@@ -430,11 +430,11 @@ export const CAPITULOS: CapituloGuia[] = [
     id: 'que-vendes',
     numero: '08',
     titulo: 'Qué vendés',
-    resumen: 'Cuotas, bonos y clases sueltas: qué es cada uno y cuál le conviene a tu estudio.',
+    resumen: 'Cuotas, packs y clases sueltas: qué es cada uno y cuál le conviene a tu estudio.',
     nivel: 'recomendado',
     minutos: 7,
     queAprendes: [
-      'La diferencia real entre una cuota, un bono y una clase suelta',
+      'La diferencia real entre una cuota, un pack y una clase suelta',
       'Caducidades y límites semanales',
       'La matrícula, y cómo regalarla a las primeras',
     ],
@@ -442,11 +442,11 @@ export const CAPITULOS: CapituloGuia[] = [
     apartados: [
       {
         titulo: 'Los tres tipos',
-        texto: 'Una **cuota** se cobra sola cada mes (o trimestre, semestre o año) hasta que se den de baja. Un **bono** es un puñado de sesiones que se van gastando al reservar. Una **clase suelta** es un pago único sin renovación. La mayoría de los estudios viven de cuotas y usan bonos para quien viene con menos constancia.',
+        texto: 'Una **cuota** se cobra sola cada mes (o trimestre, semestre o año) hasta que se den de baja. Un **pack** es un puñado de sesiones que se van gastando al reservar. Una **clase suelta** es un pago único sin renovación. La mayoría de los estudios viven de cuotas y usan packs para quien viene con menos constancia.',
       },
       {
         titulo: 'Caducidad',
-        texto: 'Un bono puede caducar a los X días de comprarlo. Sin caducidad, un bono de diez sesiones comprado hace dos años sigue vivo. Ponele caducidad: es lo que convierte un bono en una razón para venir esta semana.',
+        texto: 'Un pack puede caducar a los X días de comprarlo. Sin caducidad, un pack de diez sesiones comprado hace dos años sigue vivo. Ponele caducidad: es lo que convierte un pack en una razón para venir esta semana.',
       },
       {
         titulo: 'Límites semanales',
@@ -461,7 +461,7 @@ export const CAPITULOS: CapituloGuia[] = [
         texto: 'Un cargo único la primera vez que alguien contrata con vos. Va en un recibo aparte del de la cuota, para que las renovaciones no la vuelvan a cobrar. Y podés hacer promoción: gratis hasta una fecha, para las primeras N personas, o las dos cosas.',
       },
     ],
-    acciones: [{ label: 'Crear un bono o una cuota', href: '/productos' }],
+    acciones: [{ label: 'Crear un pack o una cuota', href: '/productos' }],
     consejo: 'Los precios que escribís llevan el IVA incluido. Cambiar el IVA general solo cambia cómo se desglosa en la factura, nunca lo que paga tu cliente.',
     pasos: ['bonos'],
   },
@@ -488,7 +488,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Cuando un cliente compra por internet',
-        texto: 'Pagá con tarjeta desde su app o desde tu web. Se le entrega el bono o la cuota al instante, se le genera el recibo y, si tenés la facturación lista, su factura. Vos no tenés que hacer nada.',
+        texto: 'Pagá con tarjeta desde su app o desde tu web. Se le entrega el pack o la cuota al instante, se le genera el recibo y, si tenés la facturación lista, su factura. Vos no tenés que hacer nada.',
       },
       {
         titulo: 'Cobrar en el mostrador',
@@ -529,7 +529,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Cuando un cliente compra por internet',
-        texto: 'Pagá con Mercado Pago desde su app o desde tu web. Se le entrega el bono o la cuota al instante y se le genera el recibo. Vos no tenés que hacer nada.',
+        texto: 'Pagá con Mercado Pago desde su app o desde tu web. Se le entrega el pack o la cuota al instante y se le genera el recibo. Vos no tenés que hacer nada.',
       },
       {
         titulo: 'Cobrar en el mostrador',
@@ -565,11 +565,11 @@ export const CAPITULOS: CapituloGuia[] = [
       'Qué hay en una ficha y quién puede ver cada parte',
       'Etiquetas, campos propios y grupos para hablarles',
     ],
-    porQue: 'La ficha es de donde salen las reservas, los bonos y los cobros: sin ella, lo demás no tiene a quién anotar.',
+    porQue: 'La ficha es de donde salen las reservas, los packs y los cobros: sin ella, lo demás no tiene a quién anotar.',
     apartados: [
       {
         titulo: 'No las teclees: traelas',
-        texto: 'Si venís de otro software, «Traer mis datos» sube tus clientes, sus bonos, tu horario, sus reservas y sus pagos históricos. Te enseña antes qué va a hacer, avisa de lo que no entiende, y se puede deshacer entero después. Teclear doscientas fichas a mano no es un buen primer día.',
+        texto: 'Si venís de otro software, «Traer mis datos» sube tus clientes, sus packs, tu horario, sus reservas y sus pagos históricos. Te enseña antes qué va a hacer, avisa de lo que no entiende, y se puede deshacer entero después. Teclear doscientas fichas a mano no es un buen primer día.',
       },
       {
         titulo: 'La ficha',
@@ -581,7 +581,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Grupos para hablarles',
-        texto: 'Podés guardar grupos con condiciones —«lleva 30 días sin venir», «su bono caduca en una semana», «cumple años este mes»— y usarlos para escribirles. Se recalculan solos: no es una lista que se queda vieja.',
+        texto: 'Podés guardar grupos con condiciones —«lleva 30 días sin venir», «su pack caduca en una semana», «cumple años este mes»— y usarlos para escribirles. Se recalculan solos: no es una lista que se queda vieja.',
       },
       {
         titulo: 'Consentimientos',
@@ -613,7 +613,7 @@ export const CAPITULOS: CapituloGuia[] = [
     apartados: [
       {
         titulo: 'Qué puede hacer ella sola',
-        texto: 'Reservar y cancelar, ver cuántas sesiones le quedan y cuándo le caducan, comprar un bono o una cuota, consultar sus recibos y facturas, escribirte, y llevar sus datos. Todo sin llamarte.',
+        texto: 'Reservar y cancelar, ver cuántas sesiones le quedan y cuándo le caducan, comprar un pack o una cuota, consultar sus recibos y facturas, escribirte, y llevar sus datos. Todo sin llamarte.',
       },
       {
         titulo: 'Se instala sin tienda de aplicaciones',
@@ -719,7 +719,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Anular',
-        texto: 'Una factura emitida no se edita ni se borra. Por ahora, si hay que anularla, la nota de crédito se hace desde ARCA.',
+        texto: 'Una factura emitida no se edita ni se borra. Si devolvés el pago, en el recibo aparece «Emitir nota de crédito de ARCA» por lo devuelto; para corregirla sin devolución, la nota se hace desde ARCA.',
       },
       {
         titulo: 'Tu contador',
@@ -797,7 +797,7 @@ export const CAPITULOS: CapituloGuia[] = [
     apartados: [
       {
         titulo: 'Lo que ya va solo',
-        texto: 'No tenés que encender nada para lo básico: Centra recuerda cada clase a quien ha reservado, confirma las reservas, pasa el lugar libre a la lista de espera, avisa del bono que se acaba y reintenta los cobros que fallan. Las automatizaciones son para lo que depende de cómo trabajás vos.',
+        texto: 'No tenés que encender nada para lo básico: Centra recuerda cada clase a quien ha reservado, confirma las reservas, pasa el lugar libre a la lista de espera, avisa del pack que se acaba y reintenta los cobros que fallan. Las automatizaciones son para lo que depende de cómo trabajás vos.',
       },
       {
         titulo: 'Recuperar a quien no viene',

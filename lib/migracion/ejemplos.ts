@@ -46,10 +46,10 @@ export const EJEMPLOS: EjemploPlataforma[] = [
         nombre: 'eversports_memberships.csv',
         contenido:
           'Email address,Membership Name,Sessions left,Validity end,Status\n' +
-          'maria.soler@ejemplo.test,Bono 10 Reformer,4,2026-09-14,Active\n' +
+          'maria.soler@ejemplo.test,Pack 10 Reformer,4,2026-09-14,Active\n' +
           'nora.ruiz@ejemplo.test,Cuota Mensual Mat,,2026-08-01,Active\n' +
-          'lucia.g@ejemplo.test,Bono 10 Reformer,9,2026-10-20,Active\n' +
-          'ana.fernandez@ejemplo.test,Bono 5 Barre,1,2026-08-30,Active\n',
+          'lucia.g@ejemplo.test,Pack 10 Reformer,9,2026-10-20,Active\n' +
+          'ana.fernandez@ejemplo.test,Pack 5 Barre,1,2026-08-30,Active\n',
       },
     ],
   },
@@ -97,10 +97,10 @@ export const EJEMPLOS: EjemploPlataforma[] = [
       {
         nombre: 'timp_bonos.csv',
         contenido:
-          'Email;Bono;Sesiones restantes;Caducidad;Estado\n' +
-          'maria.soler@ejemplo.test;Bono 10 sesiones;4;14/09/2026;Activo\n' +
-          'lucia.g@ejemplo.test;Bono 10 sesiones;9;20/10/2026;Activo\n' +
-          'ana.fernandez@ejemplo.test;Bono 5 sesiones;1;30/08/2026;Activo\n',
+          'Email;Pack;Sesiones restantes;Caducidad;Estado\n' +
+          'maria.soler@ejemplo.test;Pack 10 sesiones;4;14/09/2026;Activo\n' +
+          'lucia.g@ejemplo.test;Pack 10 sesiones;9;20/10/2026;Activo\n' +
+          'ana.fernandez@ejemplo.test;Pack 5 sesiones;1;30/08/2026;Activo\n',
       },
     ],
   },
@@ -123,9 +123,9 @@ export const EJEMPLOS: EjemploPlataforma[] = [
         nombre: 'nubapp_abonos.csv',
         contenido:
           'Email;Abono;Sesiones;Fecha fin;Activo\n' +
-          'maria.soler@ejemplo.test;Bono 10;4;14/09/2026;Sí\n' +
+          'maria.soler@ejemplo.test;Pack 10;4;14/09/2026;Sí\n' +
           'nora.ruiz@ejemplo.test;Cuota mensual;;01/08/2026;Sí\n' +
-          'lucia.g@ejemplo.test;Bono 10;9;20/10/2026;Sí\n',
+          'lucia.g@ejemplo.test;Pack 10;9;20/10/2026;Sí\n',
       },
     ],
   },
@@ -137,12 +137,12 @@ export const EJEMPLOS: EjemploPlataforma[] = [
       {
         nombre: 'mis_clientas.csv',
         contenido:
-          'Nombre y apellidos,Whatsapp,Correo,Alta,Bono\n' +
-          'María Soler,600111222,maria.soler@ejemplo.test,14/3/23,Bono 10\n' +
+          'Nombre y apellidos,Whatsapp,Correo,Alta,Pack\n' +
+          'María Soler,600111222,maria.soler@ejemplo.test,14/3/23,Pack 10\n' +
           'Nora Ruiz,611333444,nora.ruiz@ejemplo.test,2/5/23,Mensual\n' +
-          'Lucía García,622555666,lucia.g@ejemplo.test,20/1/24,Bono 10\n' +
-          'Ana,633777888,ana.fernandez@ejemplo.test,11/6/24,Bono 5\n' +
-          'Sin Email,644000000,,1/2/24,Bono 10\n',
+          'Lucía García,622555666,lucia.g@ejemplo.test,20/1/24,Pack 10\n' +
+          'Ana,633777888,ana.fernandez@ejemplo.test,11/6/24,Pack 5\n' +
+          'Sin Email,644000000,,1/2/24,Pack 10\n',
       },
     ],
   },

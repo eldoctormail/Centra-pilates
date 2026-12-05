@@ -64,7 +64,7 @@ export function AsignarVenta({ ventaId, onHecho }: { ventaId: string; onHecho: (
   return (
     <div className="rounded-2xl border border-border bg-background p-3 space-y-2">
       <p className="text-[12.5px] text-muted-foreground">
-        Se le entregará el bono de esta venta y el cobro pasará a su ficha.
+        Se le entregará el pack de esta venta y el cobro pasará a su ficha.
       </p>
       <input
         autoFocus

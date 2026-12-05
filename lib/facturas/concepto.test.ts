@@ -7,7 +7,7 @@ import {
 
 // El caso que motivó todo: una factura de un bono decía lo mismo que una cuota.
 test('el concepto guardado es el que se pinta', () => {
-  assert.equal(conceptoDeFactura({ concepto: 'Bono 10 clases' }), 'Bono 10 clases');
+  assert.equal(conceptoDeFactura({ concepto: 'Pack 10 clases' }), 'Pack 10 clases');
   assert.equal(conceptoDeFactura({ concepto: 'Cuota mensual' }), 'Cuota mensual');
 });
 
@@ -24,13 +24,13 @@ test('un concepto en blanco no imprime un hueco', () => {
 });
 
 test('se recorta el espacio de los lados, no el de dentro', () => {
-  assert.equal(conceptoDeFactura({ concepto: '  Bono 10 clases  ' }), 'Bono 10 clases');
+  assert.equal(conceptoDeFactura({ concepto: '  Pack 10 clases  ' }), 'Pack 10 clases');
 });
 
 // ─── AEAT ───────────────────────────────────────────────────────────────────
 
 test('a la AEAT va el concepto real cuando lo hay', () => {
-  assert.equal(descripcionAeatDeFactura({ concepto: 'Bono 10 clases' }), 'Bono 10 clases');
+  assert.equal(descripcionAeatDeFactura({ concepto: 'Pack 10 clases' }), 'Pack 10 clases');
 });
 
 // Las que están en la cola AHORA se sellaron sin concepto: a Hacienda le sigue
@@ -69,10 +69,10 @@ test('lo que se pinta no hereda el tope de la AEAT', () => {
 // serie (R) y su `rectifica_a` — el concepto no repite eso.
 
 test('la rectificativa hereda el concepto de la factura que corrige', () => {
-  const original = { concepto: 'Bono 10 clases' };
+  const original = { concepto: 'Pack 10 clases' };
   const rectificativa = { concepto: original.concepto };
-  assert.equal(conceptoDeFactura(rectificativa), 'Bono 10 clases');
-  assert.equal(descripcionAeatDeFactura(rectificativa), 'Bono 10 clases');
+  assert.equal(conceptoDeFactura(rectificativa), 'Pack 10 clases');
+  assert.equal(descripcionAeatDeFactura(rectificativa), 'Pack 10 clases');
 });
 
 // Si la original es de las 40 anteriores al cambio, no tiene concepto: la

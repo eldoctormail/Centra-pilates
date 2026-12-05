@@ -54,12 +54,12 @@ async function montar(page: Page) {
 }
 
 test.describe('Cómo reservan mis clientes: solo lo que sí se decidió nace activado', () => {
-  test('sin dato del servidor, "exigir plan" arranca activado y "devolver bono" no', async ({ page }) => {
+  test('sin dato del servidor, "exigir plan" arranca activado y "devolver pack" no', async ({ page }) => {
     await montar(page);
 
     // El <label> hace de nombre accesible del botón (elemento "labelable").
-    const toggleDevolver = page.getByRole('switch', { name: /Devolver la sesión del bono/ });
-    const toggleExigir = page.getByRole('switch', { name: /Exigir plan o bono activo/ });
+    const toggleDevolver = page.getByRole('switch', { name: /Devolver la sesión del pack/ });
+    const toggleExigir = page.getByRole('switch', { name: /Exigir plan o pack activo/ });
 
     // Cada una en el cajón de su fila (15-sep, v2).
     await page.locator('#reservar').click({ timeout: 30_000 });
@@ -76,7 +76,7 @@ test.describe('Cómo reservan mis clientes: solo lo que sí se decidió nace act
   test('el texto sigue llamando "(recomendado)" a la opción que protege de verdad', async ({ page }) => {
     await montar(page);
     await page.locator('#cancelar-y-recuperar').click({ timeout: 30_000 });
-    await expect(page.getByText('Devolver la sesión del bono en cancelaciones tardías')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('Devolver la sesión del pack en cancelaciones tardías')).toBeVisible({ timeout: 30_000 });
 
     // Protectora = que la cancelación tardía SÍ pierda la sesión. Esa es la
     // que el copy recomienda, no la contraria.

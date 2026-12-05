@@ -155,7 +155,7 @@ export function PasoImportar({ studio, onAtras, onListo, onIrA, saliendo }: {
           Subí lo que tengas, en CSV o Excel. Te enseñamos el plan con ejemplos antes de importar nada, y se puede deshacer.
         </p>
         <div className="flex flex-wrap gap-1">
-          {['Clientes', 'Bonos y cuotas', 'Clases', 'Reservas', 'Pagos', 'Recuperaciones'].map(c => (
+          {['Clientes', 'Packs y cuotas', 'Clases', 'Reservas', 'Pagos', 'Recuperaciones'].map(c => (
             <span key={c} className="rounded-full bg-muted px-2 py-1 font-mono text-[11px] leading-none text-muted-foreground">{c}</span>
           ))}
         </div>

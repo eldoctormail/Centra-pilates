@@ -74,7 +74,7 @@ type Campo = CampoPrimeraClase | 'nombrePropio';
 
 const VENTAS: readonly { id: Venta; texto: string; etiquetaPrecio: string }[] = [
   { id: 'suelta', texto: 'Clase suelta', etiquetaPrecio: 'Precio por clase' },
-  { id: 'bono', texto: 'Bono', etiquetaPrecio: 'Precio del bono' },
+  { id: 'bono', texto: 'Pack', etiquetaPrecio: 'Precio del pack' },
   { id: 'cuota', texto: 'Cuota mensual', etiquetaPrecio: 'Precio al mes' },
 ];
 
@@ -543,7 +543,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
                 <div hidden={foco && sub === PANTALLA_COBRO}>
                   <span className="flex items-center gap-1.5">
                     <span className={CLASE_ETIQUETA}>Cómo la vendés</span>
-                    <InfoTip label="Cómo se vende una clase">Clase suelta: paga una clase. Bono: varias clases por adelantado. Cuota: un precio al mes.</InfoTip>
+                    <InfoTip label="Cómo se vende una clase">Clase suelta: paga una clase. Pack: varias clases por adelantado. Cuota: un precio al mes.</InfoTip>
                   </span>
                   <Segmento
                     etiqueta="Cómo la vendés"
@@ -573,7 +573,7 @@ export function PrimeraClase({ studio, onAtras, onPublicada, saliendo = false, e
                   </div>
                   {form.venta === 'bono' && (
                     <div>
-                      <label htmlFor={`${id}-bono`} className={CLASE_ETIQUETA}>Clases del bono</label>
+                      <label htmlFor={`${id}-bono`} className={CLASE_ETIQUETA}>Clases del pack</label>
                       <input
                         id={`${id}-bono`}
                         ref={el => { campos.current.bonoClases = el; }}

@@ -201,7 +201,7 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'facturacion_del_periodo',
     clase: 'lectura',
-    descripcion: 'Lo cobrado en un periodo (bruto con IVA, antes de comisiones, neto de devoluciones, por la fecha de cobro), el número de cobros, el desglose por motivo (cuotas, bonos, clases sueltas, sesiones privadas, caja, otros), cuántos clientes pagaron y el ingreso medio por cliente, comparado con el mismo tramo del periodo anterior. Es la misma cifra que «Lo que he cobrado» y que Informes › Dinero. Usala para «¿cuánto he facturado este mes?» o «¿cuánto cobré el trimestre pasado?».',
+    descripcion: 'Lo cobrado en un periodo (bruto con IVA, antes de comisiones, neto de devoluciones, por la fecha de cobro), el número de cobros, el desglose por motivo (cuotas, packs, clases sueltas, sesiones privadas, caja, otros), cuántos clientes pagaron y el ingreso medio por cliente, comparado con el mismo tramo del periodo anterior. Es la misma cifra que «Lo que he cobrado» y que Informes › Dinero. Usala para «¿cuánto he facturado este mes?» o «¿cuánto cobré el trimestre pasado?».',
     esquema: objeto({
       periodo: enumerado(PERIODO_CON_ANIO, 'El periodo (anio = año natural).'),
       cual: enumerado(CUAL, 'actual: el periodo en curso, hasta hoy; anterior: el periodo anterior entero.'),
@@ -222,11 +222,11 @@ export const DEFINICIONES: readonly DefinicionHerramienta<unknown>[] = [
   def({
     nombre: 'bonos_por_caducar',
     clase: 'lectura',
-    descripcion: 'Los bonos activos con sesiones sin gastar que caducan en los próximos días: de quién son, de qué plan, cuántas sesiones les quedan y cuándo caducan. Hasta 20, el que antes caduca primero. Usala para «¿qué bonos caducan esta semana?» o «¿a quién se le va a perder el bono?».',
+    descripcion: 'Los packs activos con sesiones sin gastar que caducan en los próximos días: de quién son, de qué plan, cuántas sesiones les quedan y cuándo caducan. Hasta 20, el que antes caduca primero. Usala para «¿qué packs caducan esta semana?» o «¿a quién se le va a perder el pack?».',
     esquema: objeto({ dias: enumerado([7, 14, 30], 'Cuántos días mirar desde hoy.') }),
     zod: zBonos,
     permitida: rol => delAsistente(rol) && puedeGestionarClientas(rol),
-    etiqueta: (input) => `Mirando los bonos que caducan en ${input.dias} días…`,
+    etiqueta: (input) => `Mirando los packs que caducan en ${input.dias} días…`,
   }),
   def({
     nombre: 'datos_para_un_evento',

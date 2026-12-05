@@ -3677,8 +3677,8 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
           const fallos = await devolverBonosEnServidor(aDevolver.map(r => r.id), motivo);
           if (fallos > 0) {
             avisoBono = fallos === 1
-              ? 'No hemos podido devolver la sesión al bono de un cliente. Revisalo a mano.'
-              : `No hemos podido devolver la sesión al bono de ${fallos} clientes. Revisalo a mano.`;
+              ? 'No hemos podido devolver la sesión al pack de un cliente. Revisalo a mano.'
+              : `No hemos podido devolver la sesión al pack de ${fallos} clientes. Revisalo a mano.`;
           }
         }
       }
@@ -4139,10 +4139,10 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       if (!plan || !avisaBonoAgotado(plan)) continue;
       const socio = socios.find(s => s.id === socioId);
       const nombreSocio = socio ? `${socio.nombre} ${socio.apellidos}` : 'Socia';
-      toastAviso.show(`Bono agotado: ${nombreSocio} ha consumido su última sesión de ${plan.nombre}.`);
+      toastAviso.show(`Pack agotado: ${nombreSocio} ha consumido su última sesión de ${plan.nombre}.`);
       addActividadReciente(
         'PAGO_PENDIENTE',
-        `Bono agotado — ${nombreSocio} puede querer renovar ${plan.nombre}`,
+        `Pack agotado — ${nombreSocio} puede querer renovar ${plan.nombre}`,
         socioId,
         `/socios/${socioId}`,
       );

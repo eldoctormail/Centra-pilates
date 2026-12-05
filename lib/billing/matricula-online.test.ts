@@ -195,7 +195,7 @@ test('⚠️ la clase de prueba NO cuenta como plan: la matrícula se cobra en e
   assert.equal(await primeraVezConPlan(fakeAdmin({ countSuscripciones: 2, countPruebas: 1 }), 'studio-1', 'soc-1', null), false);
 });
 
-test('⚠️ una clase suelta tampoco cuenta como plan (decisión del fundador, 2-oct-2026): la matrícula va con su primer bono o cuota', async () => {
+test('⚠️ una clase suelta tampoco cuenta como plan (decisión del fundador, 2-oct-2026): la matrícula va con su primer pack o cuota', async () => {
   // Solo ha venido a sueltas → sigue siendo su primera vez.
   assert.equal(await primeraVezConPlan(fakeAdmin({ countSuscripciones: 3, countSueltas: 3 }), 'studio-1', 'soc-1', null), true);
   // Una prueba, dos sueltas y un bono → ya no.

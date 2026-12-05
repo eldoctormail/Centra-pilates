@@ -69,13 +69,13 @@ export function correoEsperaSinPlaza(p: PropsEsperaSinPlaza): string {
     marca: p.marca,
     preheader: claseSuelta
       ? `Tu clase de ${p.claseNombre} se llenó — tu pago sigue disponible`
-      : `No se liberó sitio en ${p.claseNombre}, pero tu bono está intacto`,
+      : `No se liberó sitio en ${p.claseNombre}, pero tu pack está intacto`,
     titular: 'No se liberó sitio',
     parrafos: [
       `Hola ${p.socioNombre}, al final no se liberó ningún sitio en ${p.claseNombre} y la clase ya ha pasado.`,
       claseSuelta
         ? `Tu pago no se ha perdido: tenés una sesión disponible en ${p.marca.estudioNombre}, que podés gastar en cualquier clase del horario${hasta}.`
-        : `Tu bono no se ha tocado: te quedan ${p.sesionesRestantes} sesiones${p.caducaEl ? `, y podés usarlas${hasta}` : ' para usar cuando quieras'}.`,
+        : `Tu pack no se ha tocado: te quedan ${p.sesionesRestantes} sesiones${p.caducaEl ? `, y podés usarlas${hasta}` : ' para usar cuando quieras'}.`,
     ],
     detalle: { titulo: p.claseNombre, filas: [
       { label: 'Fecha', value: p.fecha },

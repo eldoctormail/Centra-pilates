@@ -18,7 +18,7 @@ const articulo: Articulo = {
     'pasos para abrir un estudio de pilates',
     'montar un negocio de pilates',
   ],
-  respuesta: 'Para abrir un estudio de pilates, sigue este orden: decidí el concepto (reformer, mat o mixto) y a quién te dirigís; hacé los números antes de firmar nada; buscá un local donde quepan las máquinas y el ayuntamiento admita la actividad; elegí el equipamiento; date de alta en Hacienda y en la Seguridad Social y tramita la licencia o declaración responsable; fija precios, bonos y normas de cancelación; prepara equipo, reservas y cobros; y lanza con preventa y clases de prueba.',
+  respuesta: 'Para abrir un estudio de pilates, sigue este orden: decidí el concepto (reformer, mat o mixto) y a quién te dirigís; hacé los números antes de firmar nada; buscá un local donde quepan las máquinas y el ayuntamiento admita la actividad; elegí el equipamiento; date de alta en Hacienda y en la Seguridad Social y tramita la licencia o declaración responsable; fija precios, packs y normas de cancelación; prepara equipo, reservas y cobros; y lanza con preventa y clases de prueba.',
   entradilla: 'Cómo abrir un estudio de pilates sin tirar dinero: empezando por el concepto y los números, no por los reformers. Esta guía sigue el orden que evita los errores caros, con lo que cuesta cada paso, lo que exige la normativa y lo que conviene tener listo antes de abrir la puerta.',
   secciones: [
     {
@@ -34,11 +34,11 @@ const articulo: Articulo = {
           cabecera: ['Fase', 'Lo que tenés que tener hecho', 'Más detalle'],
           filas: [
             ['1. Concepto', 'Formato (reformer, mat o mixto), público y horario tipo', 'Paso 1, abajo'],
-            ['2. Números', 'Inversión inicial, gastos fijos del mes y plazas que necesitás vender', '[Cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates)'],
+            ['2. Números', 'Inversión inicial, gastos fijos del mes y lugares que necesitás vender', '[Cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates)'],
             ['3. Local', 'Uso admitido por el ayuntamiento, metros para tus máquinas, techo, suelo, vestuario y aseos', 'Pasos 3 y 4, abajo'],
             ['4. Equipamiento', 'Máquinas elegidas, con plazo de entrega, montaje y garantía para uso profesional', 'Precios por marca en el artículo de costes'],
             ['5. Trámites', 'Altas en Hacienda y Seguridad Social, licencia o declaración responsable, seguro, datos y hojas de reclamaciones', '[Requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates)'],
-            ['6. Precios', 'Clase suelta, bonos, cuota, caducidad y política de cancelación', '[Precio de una clase de pilates](/recursos/precio-clase-de-pilates)'],
+            ['6. Precios', 'Clase suelta, packs, cuota, caducidad y política de cancelación', '[Precio de una clase de pilates](/recursos/precio-clase-de-pilates)'],
             ['7. Equipo y sistema', 'Instructoras contratadas, horario publicado, reservas y cobros online funcionando', '[Cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates)'],
             ['8. Lanzamiento', 'Preventa, clases de prueba, perfil en Google y redes, y las primeras semanas medidas', 'Paso 8, abajo'],
           ],
@@ -56,10 +56,10 @@ const articulo: Articulo = {
         },
         {
           t: 'tabla',
-          cabecera: ['Formato', 'Equipamiento por plaza', 'Aforo de la clase', 'Lo que implica'],
+          cabecera: ['Formato', 'Equipamiento por lugar', 'Aforo de la clase', 'Lo que implica'],
           filas: [
             ['Mat', 'Una esterilla de estudio: 20,70 € la de 180 × 58 cm, 592,90 € la profesional con asas', 'Lo marcan los metros de la sala', 'Menos inversión; podés ampliar la clase sin comprar máquinas'],
-            ['Reformer', 'Un reformer profesional: de 2.891,90 € a 6.037,90 €', 'Una alumna por máquina', 'Más inversión y más metros por plaza; el precio tiene que pagar la máquina'],
+            ['Reformer', 'Un reformer profesional: de 2.891,90 € a 6.037,90 €', 'Una alumna por máquina', 'Más inversión y más metros por lugar; el precio tiene que pagar la máquina'],
             ['Mixto', 'Las dos cosas', 'Mat en una sala y máquinas en otra, o por turnos', 'Llenas franjas distintas con públicos distintos, con más horario que coordinar'],
           ],
           nota: 'Precios con IVA de la tienda oficial europea de Elina Pilates, consultados el 25 de septiembre de 2026. Más marcas y modelos, en el artículo de costes.',
@@ -93,21 +93,21 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'La pregunta que decide si el estudio se sostiene es cuántas plazas tenés que vender al mes para cubrir los gastos fijos:',
+          texto: 'La pregunta que decide si el estudio se sostiene es cuántos lugares tenés que vender al mes para cubrir los gastos fijos:',
         },
         {
           t: 'lista',
           ordenada: true,
           items: [
-            'Calculá el margen por plaza: lo que ingresás de media por alumna y clase, sin IVA, menos lo que te cuesta esa plaza (lo que pagás a la instructora por la clase dividido entre las plazas).',
-            'Dividí tus gastos fijos mensuales entre ese margen: son las plazas que necesitás vender al mes.',
-            'Comparalo con tu capacidad: clases a la semana × plazas por clase × 4,33 semanas que tiene de media un mes.',
+            'Calculá el margen por lugar: lo que ingresás de media por alumna y clase, sin IVA, menos lo que te cuesta ese lugar (lo que pagás a la instructora por la clase dividido entre los lugares).',
+            'Dividí tus gastos fijos mensuales entre ese margen: son los lugares que necesitás vender al mes.',
+            'Comparalo con tu capacidad: clases a la semana × lugares por clase × 4,33 semanas que tiene de media un mes.',
           ],
         },
         {
           t: 'nota',
           titulo: 'Ejemplo con cifras inventadas',
-          texto: 'Si tus gastos fijos fueran 4.000 € al mes y cada plaza te dejara 10 € de margen, necesitarías vender 400 plazas al mes. Con 6 reformers son unas 67 clases llenas al mes, o 100 clases con dos tercios de ocupación. No son cifras de mercado: cambialas por las tuyas.',
+          texto: 'Si tus gastos fijos fueran 4.000 € al mes y cada lugar te dejara 10 € de margen, necesitarías vender 400 lugares al mes. Con 6 reformers son unas 67 clases llenas al mes, o 100 clases con dos tercios de ocupación. No son cifras de mercado: cambialas por las tuyas.',
         },
         {
           t: 'p',
@@ -183,19 +183,19 @@ const articulo: Articulo = {
     },
     {
       id: 'precios-y-bonos',
-      titulo: 'Paso 6: precios, bonos y normas de cancelación',
+      titulo: 'Paso 6: precios, packs y normas de cancelación',
       bloques: [
         {
           t: 'p',
-          texto: 'Fija los precios desde tus números, no desde los del estudio de enfrente: cada plaza tiene que pagar su parte de alquiler, de máquina y de instructora. Cómo ponerle precio a una clase, en [precio de una clase de pilates](/recursos/precio-clase-de-pilates); la diferencia entre reformer y mat, en [reformer vs. mat](/recursos/precios-reformer-mat). La oferta mínima para abrir:',
+          texto: 'Fija los precios desde tus números, no desde los del estudio de enfrente: cada lugar tiene que pagar su parte de alquiler, de máquina y de instructora. Cómo ponerle precio a una clase, en [precio de una clase de pilates](/recursos/precio-clase-de-pilates); la diferencia entre reformer y mat, en [reformer vs. mat](/recursos/precios-reformer-mat). La oferta mínima para abrir:',
         },
         {
           t: 'lista',
           items: [
             '**Clase suelta**, para quien quiere probar sin compromiso.',
-            '**Bonos** de varias sesiones con caducidad, que dan compromiso sin atar a nadie: cómo diseñarlos, en [bonos de pilates](/recursos/bonos-de-pilates).',
+            '**Packs** de varias sesiones con caducidad, que dan compromiso sin atar a nadie: cómo diseñarlos, en [packs de pilates](/recursos/bonos-de-pilates).',
             '**Cuota mensual**, si buscás ingresos recurrentes.',
-            '**Clase de prueba**, gratis o a precio reducido, con una fecha límite para pasar a bono.',
+            '**Clase de prueba**, gratis o a precio reducido, con una fecha límite para pasar a pack.',
             '**Política de cancelación**: con cuántas horas se puede cancelar sin perder la sesión y qué pasa con quien no viene. Escribila antes de abrir y aplicala a todas por igual; tenés ideas en [cómo reducir las cancelaciones de última hora](/recursos/reducir-cancelaciones-ultima-hora).',
           ],
         },
@@ -211,15 +211,15 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Después, el sistema. El primer día tus alumnas tienen que poder reservar y cancelar sin escribirte, la lista de espera tiene que funcionar sola y los bonos, descontarse y caducar sin hojas de cálculo. Y tenés que cobrar online: con Stripe, por ejemplo, la tarifa estándar en España es de un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo y 0,35 € por adeudo SEPA, sin cuota mensual.',
+          texto: 'Después, el sistema. El primer día tus alumnas tienen que poder reservar y cancelar sin escribirte, la lista de espera tiene que funcionar sola y los packs, descontarse y caducar sin hojas de cálculo. Y tenés que cobrar online: con Stripe, por ejemplo, la tarifa estándar en España es de un 1,5 % + 0,25 € por pago con tarjeta estándar del Espacio Económico Europeo y 0,35 € por adeudo SEPA, sin cuota mensual.',
         },
         {
           t: 'p',
-          texto: 'Es lo que hace [Centra](/funcionalidades/reservas-online): tus alumnas reservan y cancelan desde el celular e instalan la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática; hay bonos con caducidad, cuotas mensuales y clases sueltas, con reglas por tipo de clase; y los cobros recurrentes con tarjeta y Stripe se reintentan dos veces si fallan y te avisan; la domiciliación va por remesa SEPA, que presentás en tu banco. Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia ([precios](/precios)). Si ya tenés web, las reservas se ponen dentro con un widget: [reservas en tu web](/recursos/reservas-en-tu-web).',
+          texto: 'Es lo que hace [Centra](/funcionalidades/reservas-online): tus alumnas reservan y cancelan desde el celular e instalan la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática; hay packs con caducidad, cuotas mensuales y clases sueltas, con reglas por tipo de clase; y los cobros recurrentes con tarjeta y Stripe se reintentan dos veces si fallan y te avisan; la domiciliación va por remesa SEPA, que presentás en tu banco. Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia ([precios](/precios)). Si ya tenés web, las reservas se ponen dentro con un widget: [reservas en tu web](/recursos/reservas-en-tu-web).',
         },
         {
           t: 'llamada',
-          texto: 'Que tus alumnas reserven, tengan su bono y paguen desde el celular el día que abrís es cosa de dejarlo configurado antes: Centra lo trae de serie, gratis hasta 150 reservas al mes, sin permanencia.',
+          texto: 'Que tus alumnas reserven, tengan su pack y paguen desde el celular el día que abrís es cosa de dejarlo configurado antes: Centra lo trae de serie, gratis hasta 150 reservas al mes, sin permanencia.',
         },
       ],
     },
@@ -230,7 +230,7 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Preventa', texto: 'Bonos de fundadora a precio de apertura, con plazas y plazo limitados: caja para los primeros meses y alumnas desde el primer día.' },
+            { titulo: 'Preventa', texto: 'Packs de fundadora a precio de apertura, con lugares y plazo limitados: caja para los primeros meses y alumnas desde el primer día.' },
             { titulo: 'Clases de prueba', texto: 'En las horas que prevés más flojas, y a cada alumna que prueba, una propuesta concreta para seguir.' },
             { titulo: 'Google y redes', texto: 'Perfil de empresa en Google con horario, fotos reales y enlace para reservar; en redes, la sala, el equipo y cómo es una clase.' },
             { titulo: 'Alianzas de barrio', texto: 'Fisioterapeutas, matronas, clubes y comercios cercanos: ofreceles una clase para su equipo o su público.' },
@@ -245,7 +245,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Ocupación por franja**: qué horas se llenan y cuáles no. Las franjas flojas se trabajan antes de quitarlas: [cómo subir la ocupación de las clases valle](/recursos/ocupacion-clases-valle).',
-            '**Conversión de la clase de prueba**: cuántas de las que prueban compran bono o cuota.',
+            '**Conversión de la clase de prueba**: cuántas de las que prueban compran pack o cuota.',
             '**Cancelaciones tardías y ausencias**: si se disparan, la política no se está aplicando.',
           ],
         },
@@ -279,7 +279,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Es rentable abrir un estudio de pilates?',
-      a: 'Puede serlo, pero depende sobre todo de la ocupación: los gastos fijos se pagan igual con la sala llena que medio vacía. Calculá las plazas que necesitás vender antes de firmar nada y revisá la ocupación por franja cada semana desde que abras.',
+      a: 'Puede serlo, pero depende sobre todo de la ocupación: los gastos fijos se pagan igual con la sala llena que medio vacía. Calculá los lugares que necesitás vender antes de firmar nada y revisá la ocupación por franja cada semana desde que abras.',
     },
     {
       q: '¿Me doy de alta como autónoma o creo una sociedad?',
@@ -323,7 +323,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Abrí con las reservas y los cobros resueltos',
-    texto: 'Centra deja listos las reservas, los bonos, la lista de espera y los cobros de tu estudio antes de la primera clase. Empezá gratis, sin tarjeta.',
+    texto: 'Centra deja listos las reservas, los packs, la lista de espera y los cobros de tu estudio antes de la primera clase. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Precios de reformers y esterillas (Elina Pilates, Aerobic y Fitness) consultados el 25-sep-2026: cambian a menudo, revisarlos antes de publicar.',

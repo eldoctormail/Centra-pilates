@@ -127,7 +127,7 @@ test.describe('Apertura del estudio en la home', () => {
 
     await expect(page.getByText('75 %')).toBeVisible();
     await expect(page.getByText('240 en 24 clases')).toBeVisible();
-    await expect(page.getByText('15 de tus cuotas aún no tienen historial: las estimamos por su plan (los 3 bonos, repartiendo lo que les queda hasta que caducan; las 12 ilimitadas, a 2 clases por semana).')).toBeVisible();
+    await expect(page.getByText('15 de tus cuotas aún no tienen historial: las estimamos por su plan (los 3 packs, repartiendo lo que les queda hasta que caducan; las 12 ilimitadas, a 2 clases por semana).')).toBeVisible();
     await expect(page.getByText(/tus 7 interesadas/)).toBeVisible();
     if (CAPTURAS) {
       const tarjeta = page.getByText('Abrís en 14 días').locator('xpath=ancestor::div[contains(@class,"rounded-2xl")][1]');

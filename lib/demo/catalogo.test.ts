@@ -65,7 +65,7 @@ test('con devolver en tardía activado, el aviso tardío también devuelve', () 
   if (r.ok) assert.match(r.valor.resultadoEsperado, /^Se devuelve la sesión/);
 });
 
-test('un bono que se agota no pierde nada al caducar', () => {
+test('un pack que se agota no pierde nada al caducar', () => {
   const r = construirDemo('caducidad_bono', { restantesAntesDeReservar: 1, avisoHorasAntes: 2, ventanaCancelacionHoras: 12, devolverEnTardia: false });
   assert.ok(r.ok);
   if (r.ok) assert.match(r.valor.resultadoEsperado, /no se pierde nada/);
@@ -97,7 +97,7 @@ test('orden de consumo: el específico antes que el comodín, y la mensual gana'
   const b = construirDemo('orden_consumo_bonos', { bonos, tieneCuotaMensualQueCubre: true });
   assert.ok(a.ok && b.ok);
   if (!(a.ok && b.ok)) return;
-  assert.equal(a.valor.resultadoEsperado, 'Se descuenta de Bono B.');
+  assert.equal(a.valor.resultadoEsperado, 'Se descuenta de Pack B.');
   assert.equal(b.valor.resultadoEsperado, 'No se descuenta ninguna sesión.');
   assert.ok(a.valor.comprobaciones.every((c) => c.ok) && b.valor.comprobaciones.every((c) => c.ok));
 });
@@ -109,7 +109,7 @@ test('orden de consumo: entre dos del mismo tipo, el que caduca antes; un agotad
     { alcance: 'todas', caducaEnDias: 20, restantes: 2 },
   ] });
   assert.ok(r.ok);
-  if (r.ok) { assert.equal(r.valor.resultadoEsperado, 'Se descuenta de Bono C.'); assert.ok(r.valor.comprobaciones.every((c) => c.ok)); }
+  if (r.ok) { assert.equal(r.valor.resultadoEsperado, 'Se descuenta de Pack C.'); assert.ok(r.valor.comprobaciones.every((c) => c.ok)); }
 });
 
 test('el catálogo describe todos sus escenarios al modelo', () => {
