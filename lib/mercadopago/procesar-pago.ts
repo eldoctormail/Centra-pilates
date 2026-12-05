@@ -36,6 +36,22 @@ export interface ResultadoProceso { status: number; cuerpo: Record<string, unkno
 const etiquetas = { area: 'cobros', pasarela: 'mercadopago' } as const;
 export const resp = (cuerpo: Record<string, unknown>, init?: { status: number }): ResultadoProceso => ({ status: init?.status ?? 200, cuerpo });
 
+/**
+ * ¿Este MISMO pago lo acaba de aplicar otro proceso? El aviso de Mercado Pago y el repaso del conciliador pueden
+ * procesar el mismo pago a la vez: uno cobra el recibo y el otro lo encuentra ya cobrado. Sin esto, el segundo
+ * anotaba «no_aplicable» encima del «aplicado» del primero y mandaba a Sentry «devolver» un pago bueno. Mira dos
+ * veces, con un respiro, porque el primero anota justo después de cobrar.
+ */
+export async function loAplicoOtroProceso(admin: SupabaseClient, paymentId: string | number, esperaMs = 1500): Promise<boolean> {
+  for (let intento = 0; intento < 2; intento++) {
+    const { data } = await admin.from('pagos_mercadopago').select('desenlace').eq('payment_id', String(paymentId)).maybeSingle();
+    const desenlace = (data as { desenlace?: string } | null)?.desenlace;
+    if (desenlace === 'aplicado' || desenlace === 'ya_estaba') return true;
+    if (intento === 0 && esperaMs > 0) await new Promise((r) => setTimeout(r, esperaMs));
+  }
+  return false;
+}
+
 export async function anotar(
   admin: SupabaseClient,
   pago: PagoMercadoPago,
@@ -177,6 +193,8 @@ export async function procesarPago(
 
   // El recibo no se cerró con este pago: ya estaba cobrado por otra vía o anulado.
   // El dinero entró dos veces (o a un recibo perdonado): hay que devolverlo a mano.
+  // Salvo que lo haya cobrado ESTE mismo pago desde el otro camino (aviso y conciliador a la vez).
+  if (await loAplicoOtroProceso(admin, pago.id)) return resp({ recibido: true, yaAplicado: true });
   Sentry.captureMessage('[mercadopago/webhook] pago aprobado de un recibo que ya no estaba pendiente: posible doble cobro, devolver en Mercado Pago', {
     level: 'error', tags: etiquetas, extra: { paymentId: pago.id, studioId, reciboId, estadoRecibo: recibo.estado },
   });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { leerPorcentaje, planDeSubida, precioSubido } from './subida-masiva.ts';
+import { cuotasConPocoAviso, leerPorcentaje, planDeSubida, precioSubido } from './subida-masiva.ts';
 
 test('sube el porcentaje y redondea al múltiplo más cercano', () => {
   assert.equal(precioSubido(30000, 8, 100), 32400);
@@ -28,4 +28,19 @@ test('el porcentaje se lee con coma o punto, con %, y con tope', () => {
   assert.equal(leerPorcentaje('-5'), null);
   assert.equal(leerPorcentaje('abc'), null);
   assert.equal(leerPorcentaje('500'), null);
+});
+
+test('cuotasConPocoAviso: solo las activas de esas tarifas que renuevan dentro de la ventana', () => {
+  const planes = new Set(['cuota']);
+  const sus = [
+    { planId: 'cuota', estado: 'ACTIVA', fechaFin: '2026-12-05' },
+    { planId: 'cuota', estado: 'ACTIVA', fechaFin: '2026-12-12' },
+    { planId: 'cuota', estado: 'ACTIVA', fechaFin: '2026-12-13' },
+    { planId: 'cuota', estado: 'ACTIVA', fechaFin: '2026-12-04' },
+    { planId: 'cuota', estado: 'ACTIVA', fechaFin: '2026-12-08', bajaAlVencer: true },
+    { planId: 'cuota', estado: 'PAUSADA', fechaFin: '2026-12-08' },
+    { planId: 'otra', estado: 'ACTIVA', fechaFin: '2026-12-08' },
+    { planId: 'cuota', estado: 'ACTIVA', fechaFin: null },
+  ];
+  assert.equal(cuotasConPocoAviso(sus, planes, '2026-12-05', '2026-12-12'), 2);
 });

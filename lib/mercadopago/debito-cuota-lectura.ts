@@ -48,3 +48,20 @@ export async function recibosQueCobraElDebito(
   }
   return fuera;
 }
+
+/**
+ * De estas cuotas de un estudio, las que tienen el débito automático autorizado. Lo usa el cron de renovaciones para no
+ * alinearlas al día 1 con una parte proporcional: el débito cobra la cuota entera y ese recibo parcial no lo casaría
+ * (la alumna pagaría y la cuota no quedaría cobrada). Tolerante: si no se puede leer, ninguna (se alinea como siempre).
+ */
+export async function cuotasDelEstudioConDebito(admin: SupabaseClient, studioId: string, suscripcionIds: readonly string[]): Promise<Set<string>> {
+  if (suscripcionIds.length === 0) return new Set();
+  try {
+    const { data, error } = await admin.from('debitos_cuota').select('suscripcion_id')
+      .eq('studio_id', studioId).eq('estado', 'authorized').in('suscripcion_id', [...suscripcionIds]);
+    if (error) return new Set();
+    return new Set(((data ?? []) as { suscripcion_id: string }[]).map((f) => f.suscripcion_id));
+  } catch {
+    return new Set();
+  }
+}

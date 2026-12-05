@@ -13,8 +13,10 @@ import { useStudio } from '@/lib/studio-context';
 import type { PlanTarifa } from '@/lib/types';
 import { formatoMoneda, MONEDA_SIMBOLO } from '@/lib/moneda';
 import { NOMBRE_TIPO_PLAN } from '@/lib/planes/formulario';
-import { leerPorcentaje, planDeSubida, REDONDEOS, SUBIDA_MAXIMA_PCT, type Redondeo } from '@/lib/planes/subida-masiva';
-import { cn } from '@/lib/utils';
+import {
+  cuotasConPocoAviso, DIAS_AVISO_SUBIDA, leerPorcentaje, planDeSubida, REDONDEOS, SUBIDA_MAXIMA_PCT, type Redondeo,
+} from '@/lib/planes/subida-masiva';
+import { cn, hoyEnEstudio, masDias } from '@/lib/utils';
 import { LOCALE } from '@/lib/locale';
 
 export function SubirPrecios({ planes, onCerrar, onHecho }: {
@@ -24,7 +26,7 @@ export function SubirPrecios({ planes, onCerrar, onHecho }: {
   /** Lo que se dice al terminar: `error` si algo no se guardó. */
   onHecho: (r: { ok: string } | { error: string }) => void;
 }) {
-  const { updatePlan } = useStudio();
+  const { updatePlan, suscripciones } = useStudio();
   const [texto, setTexto] = useState('');
   const [redondeo, setRedondeo] = useState<Redondeo>(100);
   // De serie, las que están a la venta. Una retirada se puede marcar a mano.
@@ -35,7 +37,11 @@ export function SubirPrecios({ planes, onCerrar, onHecho }: {
   const filas = useMemo(() => (pct === null ? [] : planDeSubida(planes, pct, redondeo)), [planes, pct, redondeo]);
   const deFila = new Map(filas.map(f => [f.id, f]));
   const aSubir = filas.filter(f => elegidas.has(f.id) && !f.sinCambio);
-  const hayCuotas = aSubir.some(f => planes.find(p => p.id === f.id)?.tipo === 'MENSUAL');
+  const cuotasASubir = new Set(aSubir.filter(f => planes.find(p => p.id === f.id)?.tipo === 'MENSUAL').map(f => f.id));
+  const hayCuotas = cuotasASubir.size > 0;
+  // Las que renuevan esta semana: el precio nuevo vale ya, así que su aviso llega con menos de 7 días.
+  const hoy = hoyEnEstudio();
+  const conPocoAviso = hayCuotas ? cuotasConPocoAviso(suscripciones, cuotasASubir, hoy, masDias(hoy, DIAS_AVISO_SUBIDA)) : 0;
 
   function alternar(id: string) {
     setElegidas(prev => { const s = new Set(prev); if (s.has(id)) s.delete(id); else s.add(id); return s; });
@@ -142,7 +148,14 @@ export function SubirPrecios({ planes, onCerrar, onHecho }: {
 
         <div className="rounded-xl bg-muted px-3.5 py-3 text-[12.5px] leading-snug text-muted-foreground space-y-1.5">
           <p>El precio nuevo vale para lo que se venda o se renueve desde ahora. Lo que ya está cobrado o pendiente de cobro no cambia.</p>
-          {hayCuotas && <p>A las alumnas con cuota les llega un aviso unos 7 días antes de su próxima renovación, con el precio anterior y el nuevo.</p>}
+          {hayCuotas && <p>A las alumnas con cuota les llega un aviso con el precio anterior y el nuevo, 7 días antes de su próxima renovación. Si tienen el débito automático de Mercado Pago, se les cobra el precio nuevo.</p>}
+          {conPocoAviso > 0 && (
+            <p className="text-foreground" data-testid="subir-precios-poco-aviso">
+              {conPocoAviso === 1 ? '1 alumna renueva' : `${conPocoAviso} alumnas renuevan`} en los próximos 7 días: el precio nuevo
+              {conPocoAviso === 1 ? ' le' : ' les'} toca igual, así que se {conPocoAviso === 1 ? 'entera' : 'enteran'} con menos tiempo (y sin aviso
+              si {conPocoAviso === 1 ? 'renueva' : 'renuevan'} hoy).
+            </p>
+          )}
         </div>
       </div>
 
