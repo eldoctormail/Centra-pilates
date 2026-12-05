@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { FeatureShell } from '@/components/funcionalidades/FeatureShell';
-import { CasoDeUso, CierreCta, Entradilla, FeatureFaq, Limite, Seccion } from '@/components/funcionalidades/bloques';
+import { CasoDeUso, CierreCta, Entradilla, FeatureFaq, Seccion } from '@/components/funcionalidades/bloques';
 import { PanelCobros } from '@/components/web/home/piezas';
 
-// La página de cobros con el formato de Argentina (es-AR): Mercado Pago y el
-// mostrador, sin tarjeta guardada, reintentos ni remesas SEPA, que aquí no
-// existen. La versión de España sigue en page.tsx sin tocar. Cada frase sale de
+// La página de cobros con el formato de Argentina (es-AR): Mercado Pago (con el
+// débito automático de la cuota, lib/mercadopago/debito-cuota*.ts) y el
+// mostrador, sin tarjeta guardada en Centra ni remesas SEPA, que aquí no
+// existen. Frase del débito aprobada por Javier el 5-dic-2026. La versión de España sigue en page.tsx sin tocar. Cada frase sale de
 // lo que hace el producto: lib/mercadopago (Checkout Pro, conciliador cada 30 min
 // en deploy/crontab, reembolso-servidor.ts) y lib/cobros/metodo-movil.ts.
 
@@ -63,10 +64,10 @@ export function CobrosArgentina({ path }: { path: string }) {
           Cuando toca renovar una cuota, a la alumna le llega el aviso para pagarla desde la app. Lo que sigue sin pagar
           aparece en Cobros, alumna por alumna.
         </p>
-        <Limite titulo="No hay cobro automático con tarjeta guardada">
-          Con Mercado Pago, cada pago lo hace la alumna: Centra no guarda tarjetas ni cobra solo el día 1. Por eso el aviso
-          de renovación y la lista de lo que falta cobrar son la pieza central.
-        </Limite>
+        <p>
+          La cuota puede cobrarse sola con el débito automático de Mercado Pago: la alumna lo autoriza una vez y Centra no
+          guarda ninguna tarjeta.
+        </p>
       </Seccion>
 
       <Seccion id="mostrador" titulo="Lo que se paga en el mostrador">
