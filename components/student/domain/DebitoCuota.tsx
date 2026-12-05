@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { portalAuthHeader } from '@/lib/student/api-publica';
 import type { EstadoDebitoAlumna } from '@/lib/mercadopago/debito-cuota-reglas';
 import { euros } from '@/lib/student/formato';
@@ -37,10 +37,14 @@ export function DebitoCuota({ studioId, suscripcionId, alVolver }: { studioId: s
   const [enCurso, setEnCurso] = useState<'activar' | 'cancelar' | null>(null);
   const [confirmarBaja, setConfirmarBaja] = useState(false);
 
-  const leer = useCallback(async () => {
-    try { setEstado(await pedir(studioId, suscripcionId)); } catch { setEstado({ ofrecido: false }); }
+  useEffect(() => {
+    let vivo = true;
+    void pedir(studioId, suscripcionId).then(
+      (e) => { if (vivo) setEstado(e); },
+      () => { if (vivo) setEstado({ ofrecido: false }); },
+    );
+    return () => { vivo = false; };
   }, [studioId, suscripcionId]);
-  useEffect(() => { void leer(); }, [leer]);
 
   // Vuelta de Mercado Pago: el aviso puede tardar un poco; se dice lo que contesta el servidor.
   useEffect(() => {
