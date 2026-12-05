@@ -35,7 +35,8 @@ export const GRUPOS: Array<{ titulo: string; secciones: Seccion[] }> = [
       { href: '/interno/precios', etiqueta: 'Precios de los planes', icono: Tag, permisos: ['billing.read'] },
       { href: '/interno/revenue', etiqueta: 'Revenue', icono: TrendingUp, permisos: ['billing.read'] },
       { href: '/interno/exito', etiqueta: 'Customer Success', icono: HeartHandshake, permisos: ['billing.read'] },
-      { href: '/interno/apps-estudio', etiqueta: 'Apps en la App Store', icono: Smartphone, permisos: ['studios.read'] },
+      // Centra no publica apps propias en Argentina: se oculta (la ruta enseña el aviso).
+      ...(FUNCIONES_DE_ESPANA ? [{ href: '/interno/apps-estudio', etiqueta: 'Apps en la App Store', icono: Smartphone, permisos: ['studios.read'] as Permiso[] }] : []),
       { href: '/interno/visita-guiada', etiqueta: 'Visita guiada', icono: Route, permisos: ['studios.read'] },
       // Lo que diría la máquina de bajas, sin hacer nada (solo lectura).
       { href: '/interno/bajas', etiqueta: 'Bajas (en seco)', icono: Hourglass, permisos: ['studios.read'] },
@@ -58,7 +59,8 @@ export const GRUPOS: Array<{ titulo: string; secciones: Seccion[] }> = [
     secciones: [
       // Denuncias de la app de los estudios que le tocan a Centra (App Store 1.2).
       { href: '/interno/denuncias', etiqueta: 'Denuncias', icono: Flag, permisos: ['app.moderate'] },
-      { href: '/interno/network', etiqueta: 'Network', icono: Network, permisos: ['network.moderate'] },
+      // Network es de España: en Argentina se oculta (la ruta enseña el aviso).
+      ...(FUNCIONES_DE_ESPANA ? [{ href: '/interno/network', etiqueta: 'Network', icono: Network, permisos: ['network.moderate'] as Permiso[] }] : []),
     ],
   },
   {

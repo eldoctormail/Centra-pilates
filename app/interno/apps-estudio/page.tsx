@@ -20,11 +20,28 @@ import { cambiarAppEstudio, fetchAppsEstudio, type AppDeEstudioInterna } from '@
 import { tienePermiso } from '@/lib/interno/permisos';
 import { ESTADOS_APP, textoDeEstado, type EstadoApp } from '@/lib/app-nativa/pedir-app';
 import { useSesionInterna } from '../layout';
+import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
+import { SoloEspana } from '@/components/configuracion/solo-espana';
 
 const fecha = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: ZONA_HORARIA }) : '—';
 
-export default function AppsEstudioInterno() {
+// Centra todavía no publica apps propias de los estudios en la App Store: en
+// Argentina la sección se oculta del menú (menu.tsx) y la ruta enseña el aviso.
+// La lógica sigue entera, por si un día se publican.
+export default function AppsEstudioInternoPage() {
+  return FUNCIONES_DE_ESPANA
+    ? <AppsEstudioInterno />
+    : (
+      <SoloEspana
+        que="Apps en la App Store"
+        explicacion="Centra todavía no publica apps propias de los estudios en la App Store. Las alumnas usan la app web del estudio, que se instala desde el navegador."
+        volver={{ href: '/interno', etiqueta: 'Volver al panel interno' }}
+      />
+    );
+}
+
+function AppsEstudioInterno() {
   const sesion = useSesionInterna();
   const puedeEditar = tienePermiso(sesion.permisos, 'studios.update');
   const [apps, setApps] = useState<AppDeEstudioInterna[] | null>(null);

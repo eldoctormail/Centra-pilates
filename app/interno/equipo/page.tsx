@@ -271,7 +271,8 @@ function Alta({ mis, onCreado }: { mis: readonly string[]; onCreado: () => void 
         </p>
         <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
           <dt className="text-muted-foreground">Entrá en</dt>
-          <dd className="font-mono text-foreground">tentare.app/login</dd>
+          {/* La dirección de ESTE servidor, no la de Tentare: cada despliegue tiene la suya. */}
+          <dd className="font-mono text-foreground">{typeof window === 'undefined' ? '' : window.location.host}/login</dd>
           <dt className="text-muted-foreground">Email</dt>
           <dd className="font-mono text-foreground">{entregar.email}</dd>
           <dt className="text-muted-foreground">Contraseña</dt>
