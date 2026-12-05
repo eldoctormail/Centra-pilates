@@ -12,7 +12,7 @@ import { avisoCoberturaFallida } from '@/lib/planes/cobertura-fallida';
 import { useStudio } from '@/lib/studio-context';
 import { esRutaCongelada } from '@/lib/frozen-features';
 import { useRol, puedeMoverDinero, puedeVerFinanzas } from '@/lib/permisos';
-import { Plus, Pencil, Trash2, Tag, Users, Repeat, Zap, ShoppingBag, X, Search, Package, Check, Boxes, AlertTriangle, Image as ImageIcon } from 'lucide-react';
+import { Plus, Pencil, Trash2, Tag, Users, Repeat, Zap, ShoppingBag, X, Search, Package, Check, Boxes, AlertTriangle, Image as ImageIcon, TrendingUp } from 'lucide-react';
 import type { PlanTarifa, ProductoPOS, TipoPlan } from '@/lib/types';
 import { cn, uid, formatFechaLarga, hoyEnEstudio } from '@/lib/utils';
 import { nombrePeriodo } from '@/lib/bono-logic';
@@ -22,6 +22,7 @@ import { subirFotoProducto, eliminarFotoProducto } from '@/lib/portal-storage';
 import { FOTO_PRODUCTO_TIPOS as FOTO_TIPOS, FOTO_PRODUCTO_MAX_BYTES as FOTO_MAX_BYTES } from '@/lib/portal-storage';
 import { PageHeader } from '@/components/ui/page-header';
 import { PanelRegalo } from '@/components/regalo/panel-regalo';
+import { SubirPrecios } from '@/components/planes/subir-precios';
 import { VistaDeLaUrl, useUrlSigueALaVista } from '@/components/layout/vista-de-la-url';
 import { EmptyState } from '@/components/ui/empty-state';
 import { DashboardSheet } from '@/components/ui/dashboard-sheet';
@@ -1161,6 +1162,7 @@ export default function Productos() {
   const [tipoTab, setTipoTab] = useState<TipoPlanTab>('MENSUAL');
   const [busqueda, setBusqueda] = useState('');
   const [planModal, setPlanModal] = useState<PlanTarifa | null | 'new'>(null);
+  const [subiendoPrecios, setSubiendoPrecios] = useState(false);
   // «Hazlo conmigo» (P1.3): el tutorial pide un ejemplo de bono y esta pantalla
   // abre su «Nuevo» de siempre, en la pestaña de bonos, con el ejemplo en gris.
   const tutorial = useTutorial();
@@ -1322,6 +1324,9 @@ export default function Productos() {
     if (res.ok) setAviso(`"${plan.nombre}" ya está a la venta`); else setAvisoError(res.error);
   }
 
+  // «Subir precios»: todas las tarifas menos las archivadas (esas ya no se venden ni renuevan precio nuevo).
+  const planesSubibles = planesTarifa.filter(p => !p.archivadoEn);
+
   const planesFiltrados = planesTarifa
     .filter(p => p.tipo === tipoTab)
     .filter(p => p.nombre.toLowerCase().includes(busqueda.trim().toLowerCase()));
@@ -1332,7 +1337,15 @@ export default function Productos() {
       <PageHeader
         title="Paquetes"
         description={posCongelado ? 'Cuotas, bonos y clases sueltas' : 'Cuotas, bonos, clases sueltas y productos de la caja'}
-        actions={mueveDinero && tab !== 'regalo' && (panelNuevo ? (
+        actions={mueveDinero && tab !== 'regalo' && (<span className="flex flex-wrap items-center gap-2">
+          {tab === 'planes' && planesSubibles.length > 0 && (
+            <button
+              type="button" onClick={() => setSubiendoPrecios(true)} data-testid="abrir-subir-precios"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-card px-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted">
+              <TrendingUp size={15} aria-hidden />Subir precios
+            </button>
+          )}
+          {panelNuevo ? (
           // La acción principal, con el degradado del logo.
           <span data-tour={tab === 'planes' ? 'paquetes-crear' : undefined} className="inline-flex">
             <BotonVivo
@@ -1351,8 +1364,16 @@ export default function Productos() {
             <Plus size={15} />
             {tab === 'planes' ? 'Crear' : 'Nuevo producto'}
           </button>
-        ))}
+        )}</span>)}
       />
+
+      {subiendoPrecios && (
+        <SubirPrecios
+          planes={planesSubibles}
+          onCerrar={() => setSubiendoPrecios(false)}
+          onHecho={r => { setSubiendoPrecios(false); if ('ok' in r) setAviso(r.ok); else setAvisoError(r.error); }}
+        />
+      )}
 
       {panelNuevo && <CifrasPaquetes planes={planesTarifa} suscripciones={suscripciones} verFinanzas={verFinanzas} onTipo={verTipo} />}
 

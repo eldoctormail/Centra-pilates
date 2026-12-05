@@ -15,13 +15,15 @@ REPO="$(cd "$DEPLOY/.." && pwd)"
 SB="${1:?Uso: migrar.sh /ruta/a/supabase-project}"
 SB="$(cd "$SB" && pwd)"
 
-leer() { grep -E "^$2=" "$1" | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//'; }
+. "$DEPLOY/scripts/comun.sh"
 
 APP_URL=$(leer "$DEPLOY/.env" NEXT_PUBLIC_APP_URL | sed 's:/*$::')
 CRON_SECRETO=$(leer "$DEPLOY/.env" SUPABASE_CRON_SECRET)
 
 [ -n "$APP_URL" ] || { echo "Falta NEXT_PUBLIC_APP_URL en $DEPLOY/.env"; exit 1; }
 [ -n "$CRON_SECRETO" ] || { echo "Falta SUPABASE_CRON_SECRET en $DEPLOY/.env (generar-secretos.sh)"; exit 1; }
+
+compose_al_dia
 
 # Las plantillas de correo (el código de 6 cifras) y los ajustes de Centra
 # sobre el compose de Supabase, siempre al día con este repo.

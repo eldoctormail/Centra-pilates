@@ -57,3 +57,26 @@ esperar_supabase() {
     sleep 2
   done
 }
+
+# ¿Algo de Centra o de Supabase escucha hacia afuera? Solo avisa (no frena):
+# con dominio, todo tiene que entrar por el túnel. Mira lo que publicó Docker,
+# que se salta el firewall del sistema (ufw).
+puertos_abiertos() {
+  abiertos="$(docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null \
+    | tr ',' '\n' | grep -E '(0\.0\.0\.0|\[?::\]?):(3000|5432|6543|8000|8443)->' || true)"
+  [ -z "$abiertos" ] && { echo "→ Puertos: nada abierto hacia afuera"; return; }
+  echo "  ⚠ Siguen abiertos hacia afuera (cualquiera que llegue a la IP del servidor los ve):"
+  echo "$abiertos" | sed 's/^/      /'
+  echo "    Revisá deploy/PRODUCCION.md, «Cerrar los puertos»."
+}
+
+# `ports: !override` (docker-compose.tentare.yml) necesita Compose 2.24.4 o más
+# nuevo. Con uno viejo, Supabase no arranca: mejor decirlo antes.
+compose_al_dia() {
+  v="$(docker compose version --short 2>/dev/null | sed 's/^v//')"
+  [ -n "$v" ] || return 0
+  menor="$(printf '%s\n2.24.4\n' "$v" | sort -t. -k1,1n -k2,2n -k3,3n | head -1)"
+  [ "$menor" = "2.24.4" ] && return 0
+  echo "Docker Compose $v es muy viejo: hace falta 2.24.4 o más nuevo (actualizá Docker)."
+  exit 1
+}
