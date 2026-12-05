@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { verificarSesionStaff } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { errorInterno } from '@/lib/errores-servidor';
@@ -13,6 +14,16 @@ export const dynamic = 'force-dynamic';
 // SOLO la propietaria: es SU cuenta, donde entra el dinero. El token y la clave
 // del webhook entran por aquí, se comprueban con Mercado Pago y se guardan
 // cifrados; nunca vuelven a salir del servidor.
+
+/** La cuenta (sin secretos) y si el estudio ofrece el débito automático de la cuota. */
+async function respuesta(admin: SupabaseClient, studioId: string) {
+  const [cuenta, estudio] = await Promise.all([
+    cuentaPublica(admin, studioId),
+    admin.from('studios').select('debito_cuota_mp').eq('id', studioId).maybeSingle(),
+  ]);
+  if (estudio.error) throw new Error(estudio.error.message);
+  return { ...cuenta, debitoCuota: estudio.data?.debito_cuota_mp === true };
+}
 
 async function sesionPropietaria(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
@@ -29,7 +40,7 @@ export async function GET(req: NextRequest) {
   const s = await sesionPropietaria(req);
   if ('error' in s) return s.error;
   try {
-    return NextResponse.json(await cuentaPublica(s.admin, s.sesion.studioId));
+    return NextResponse.json(await respuesta(s.admin, s.sesion.studioId));
   } catch (err) {
     return errorInterno('mercadopago/configuracion:GET', err, 'No se pudo leer la cuenta de Mercado Pago.');
   }
@@ -60,11 +71,20 @@ export async function POST(req: NextRequest) {
           : 'Mercado Pago no contestó. Probá de nuevo en unos minutos.';
         return NextResponse.json({ error }, { status: 502 });
       }
-      return NextResponse.json({ ...(await cuentaPublica(admin, sesion.studioId)), prueba: { cuenta: u.datos.nickname ?? String(u.datos.id) } });
+      return NextResponse.json({ ...(await respuesta(admin, sesion.studioId)), prueba: { cuenta: u.datos.nickname ?? String(u.datos.id) } });
+    } else if (body?.accion === 'debito') {
+      // Ofrecer (o no) el débito automático de la cuota a las alumnas. Apagarlo no cancela los que ya están activos.
+      if (typeof body.activo !== 'boolean') return NextResponse.json({ error: 'Falta activo' }, { status: 400 });
+      if (body.activo) {
+        const c = await configDelEstudio(admin, sesion.studioId);
+        if (!c.ok) return NextResponse.json({ error: 'Primero conectá tu cuenta de Mercado Pago.' }, { status: 409 });
+      }
+      const { error } = await admin.from('studios').update({ debito_cuota_mp: body.activo }).eq('id', sesion.studioId);
+      if (error) throw new Error(error.message);
     } else {
       return NextResponse.json({ error: 'Acción no válida' }, { status: 400 });
     }
-    return NextResponse.json(await cuentaPublica(admin, sesion.studioId));
+    return NextResponse.json(await respuesta(admin, sesion.studioId));
   } catch (err) {
     if (err instanceof MercadoPagoNoDisponible) return NextResponse.json({ error: err.message }, { status: 409 });
     return errorInterno('mercadopago/configuracion:POST', err, 'No se pudo guardar la cuenta de Mercado Pago.');

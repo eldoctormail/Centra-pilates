@@ -34,6 +34,9 @@ import { appUrl } from '@/lib/app-url';
 import { conCorsWidget, respuestaPreflightWidget } from '@/lib/cors-widget';
 import { MONEDA } from '@/lib/moneda';
 import { configDelEstudio } from '@/lib/mercadopago/cuenta';
+import { cuotasConDebito } from '@/lib/mercadopago/debito-cuota-lectura';
+import { loCobraElDebito } from '@/lib/mercadopago/debito-cuota-reglas';
+import { hoyEnEstudio } from '@/lib/utils';
 import { crearPreferencia } from '@/lib/mercadopago/api';
 import { nuevoIdCompra, referenciaDeCompra, referenciaDeRecibo, urlsDeClase } from '@/lib/mercadopago/referencia';
 import { barrerComprasCaducadas, caducidadDeCompra, decidirCompraDePlan, reservarMatriculaDeCompra } from '@/lib/mercadopago/compra-plan-servidor';
@@ -90,7 +93,7 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
 
   const { data: recibo, error } = await admin
     .from('recibos')
-    .select('importe, concepto, estado, studio_id, socio_id, cobro_off_session_clave, cobro_mostrador_pi, cobro_mostrador_checkout_session_id, importe_devuelto, reembolso_stripe_id, reembolso_solicitado_en, suscripcion_id, es_renovacion')
+    .select('importe, concepto, estado, studio_id, socio_id, cobro_off_session_clave, cobro_mostrador_pi, cobro_mostrador_checkout_session_id, importe_devuelto, reembolso_stripe_id, reembolso_solicitado_en, suscripcion_id, es_renovacion, fecha_vencimiento')
     .eq('id', reciboId)
     .maybeSingle();
   if (error) return NextResponse.json({ error: 'No hemos podido leer el recibo. Intentalo en un momento.' }, { status: 503 });
@@ -111,6 +114,16 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
     if (errCuota) return NextResponse.json({ error: 'No hemos podido comprobar tu plan. Intentalo en un momento.' }, { status: 503 });
     if (!pagoOnlineDeRenovacionPermitido({ es_renovacion: true }, (cuota?.estado as string | null) ?? null)) {
       return NextResponse.json({ error: MENSAJE_CUOTA_EN_PAUSA, codigo: CODIGO_CUOTA_EN_PAUSA }, { status: 409 });
+    }
+    // Débito automático: la renovación que va a cobrar (o está reintentando) Mercado Pago no se paga a mano, o se
+    // cobraría dos veces. Misma regla que la app (`loCobraElDebito`).
+    if (recibo.socio_id) {
+      const debitos = await cuotasConDebito(admin, studioId, recibo.socio_id as string);
+      if (loCobraElDebito({ ...recibo, estado: recibo.estado as string }, debitos, hoyEnEstudio())) {
+        return NextResponse.json({
+          error: 'Esta cuota la cobra el débito automático de Mercado Pago. No hace falta pagarla.', codigo: 'cobra-el-debito',
+        }, { status: 409 });
+      }
     }
   }
   const penalizacion = await bloqueoCobroManualDePenalizacion(admin, { studioId, reciboId, contexto: 'checkout_alumna' });

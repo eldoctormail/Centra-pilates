@@ -8,6 +8,8 @@
 //   · Tarjeta regalo (`tentare:regalo:…`): la crea (o la anula) `procesarRegalo`.
 //   · Compra de plan (`tentare:compra:…`): la entrega `entregarPlanComprado`
 //     y, si la compra lleva una clase, la reserva `reservarClasePagada`.
+//   · Débito automático de una cuota (`tentare:deb:…`): da por cobrada la
+//     renovación que se debe (`procesarPagoDebito`, lib/mercadopago/debito-cuota.ts).
 //   Los mismos dueños que usa Stripe.
 //
 // El pago que recibe esta función tiene que venir de la API de Mercado Pago
@@ -32,9 +34,9 @@ export type Desenlace = 'aplicado' | 'ya_estaba' | 'no_aplicable' | 'rechazado' 
 export interface ResultadoProceso { status: number; cuerpo: Record<string, unknown> }
 
 const etiquetas = { area: 'cobros', pasarela: 'mercadopago' } as const;
-const resp = (cuerpo: Record<string, unknown>, init?: { status: number }): ResultadoProceso => ({ status: init?.status ?? 200, cuerpo });
+export const resp = (cuerpo: Record<string, unknown>, init?: { status: number }): ResultadoProceso => ({ status: init?.status ?? 200, cuerpo });
 
-async function anotar(
+export async function anotar(
   admin: SupabaseClient,
   pago: PagoMercadoPago,
   studioId: string,
@@ -123,6 +125,10 @@ export async function procesarPago(
   }
 
   if (ref.tipo === 'compra') return entregarCompra(admin, pago, ref.studioId, ref.compraId);
+  if (ref.tipo === 'debito') {
+    const { procesarPagoDebito } = await import('./debito-cuota.ts');
+    return procesarPagoDebito(admin, pago, studioId, ref.suscripcionId);
+  }
   if (!reciboId) return resp({ recibido: true, ignorado: 'referencia-rara' });
 
   const { data: recibo, error: errRecibo } = await admin.from('recibos')

@@ -17,6 +17,8 @@ import { euros, hoyISO } from '@/lib/student/formato';
 import { useAhoraMs } from '@/lib/student/use-ahora';
 import { CreditCard } from '@/components/student/domain/CreditCard';
 import { TarjetaCuota } from '@/components/student/domain/TarjetaCuota';
+import { DebitoCuota } from '@/components/student/domain/DebitoCuota';
+import { pasarelaEsMercadoPago } from '@/lib/mercadopago/config';
 import { TarjetaBono } from '@/components/student/domain/TarjetaBono';
 import { PagoPendienteCard, usePagarRecibo } from '@/components/student/domain/PagoPendiente';
 import { ESTADO_PAGO } from '@/components/student/domain/PaymentItem';
@@ -170,6 +172,10 @@ function MiPlan() {
                 hrefClaseFija={`${href('/mis-reservas')}?tab=fija`}
                 debe={deudaDeLaCuota(cargado.pagos, t.cuota.id, hoy)}
               />
+            )}
+            {/* Débito automático de la cuota (Mercado Pago): solo si el estudio lo ofrece; lo decide el servidor. */}
+            {t.cuota && pasarelaEsMercadoPago() && (
+              <DebitoCuota studioId={estudio.id} suscripcionId={t.cuota.id} alVolver={sp.get('debito') === '1'} />
             )}
 
             {t.bono && t.saldo && (

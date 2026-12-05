@@ -99,6 +99,7 @@ test('lo que lo cobra otro se dice, y así no se paga dos veces', () => {
   assert.match(textoCobro({ como: 'BANCO', via: 'remesa', desde: null, cuandoVenza: true }, HOY) ?? '', /cuando venza tu cuota/);
   assert.match(textoCobro({ como: 'ESTUDIO', motivo: 'pendiente-estudio' }, HOY) ?? '', /todavía tiene que revisarlo/);
   assert.equal(textoCobro({ como: 'TARJETA', desde: '2026-10-13' }, HOY), 'Se cobrará de tu tarjeta guardada mañana. No tenés que hacer nada.');
+  assert.equal(textoCobro({ como: 'TARJETA', desde: null, via: 'mercadopago' }, HOY), 'Se cobra solo con tu débito automático de Mercado Pago. No tenés que hacer nada.');
   assert.equal(textoCobro({ como: 'ESTUDIO', motivo: 'sin-pago-online' }, HOY), 'Pagalo en el estudio.');
   assert.match(textoCobro({ como: 'ESTUDIO', motivo: 'cuota-en-pausa' }, HOY) ?? '', /en pausa/);
 });

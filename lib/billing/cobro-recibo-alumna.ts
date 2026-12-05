@@ -20,6 +20,9 @@
 //     salvo la renovación que la remesa deja fuera (`renovacionDeCuotaEnEspera`, la misma que usa la remesa): de una cuota
 //     cancelada no la cobra nadie (la paga ella); de una que aún no ha vencido, irá cuando venza. La FECHA de una remesa no
 //     se sabe (la prepara el estudio a mano): no se promete ninguna.
+//   · Débito automático de Mercado Pago (Argentina, `lib/mercadopago/debito-cuota-reglas.ts`): la renovación PENDIENTE de
+//     una cuota con débito autorizado la cobra Mercado Pago (`TARJETA` con `via: 'mercadopago'`) mientras dure su ventana
+//     de reintentos; pasada, lo paga ella. El checkout de Mercado Pago lo rechaza con la misma regla.
 //
 // Lo calcula el SERVIDOR (fetchPublicStudioData), que es el único que ve los métodos guardados, los mandatos, la cuenta de
 // Stripe y las penalizaciones; la app solo pinta. Puro y sin `@/`: lo prueba `node --test`.
@@ -28,6 +31,7 @@ import { esReciboCobrable } from './deuda-recibo.ts';
 import { elegirMetodoCobro, type SocioMetodoPago } from './metodo-cobro.ts';
 import { ESTADOS_QUE_DEJAN_PAGAR_A_LA_ALUMNA, PREFIJO_RECIBO_PENALIZACION } from './penalizacion-aprobar-reglas.ts';
 import { renovacionDeCuotaEnEspera } from './renovacion-adoptable.ts';
+import { loCobraElDebito } from '../mercadopago/debito-cuota-reglas.ts';
 
 export interface FilaReciboAlumna {
   id: string;
@@ -52,14 +56,15 @@ export interface FilaReciboAlumna {
  * - `APP`: lo paga ella desde la app (con la hoja de pago).
  * - `BANCO`: domiciliación. `via: 'sepa'` = el SEPA de Stripe del cobro diario, con `desde` = el día programado;
  *   `via: 'remesa'` = la remesa del estudio, sin fecha (la prepara el estudio); `cuandoVenza` = renovación aún sin vencer.
- * - `TARJETA`: su tarjeta guardada, sola. `desde`: el día del cobro programado.
+ * - `TARJETA`: su tarjeta guardada, sola. `desde`: el día del cobro programado. `via: 'mercadopago'`: su débito automático
+ *   de Mercado Pago.
  * - `EN_MARCHA`: ya se le está cobrando (datáfono o cargo en vuelo).
  * - `ESTUDIO`: no se paga desde la app. `motivo` lo dice.
  */
 export type CobroDeReciboAlumna =
   | { como: 'APP' }
   | { como: 'BANCO'; via: 'sepa' | 'remesa'; desde: string | null; cuandoVenza?: boolean }
-  | { como: 'TARJETA'; desde: string | null }
+  | { como: 'TARJETA'; desde: string | null; via?: 'mercadopago' }
   | { como: 'EN_MARCHA' }
   | { como: 'ESTUDIO'; motivo: 'sin-pago-online' | 'cuota-en-pausa' | 'pendiente-estudio' };
 
@@ -79,6 +84,8 @@ export interface ContextoCobroAlumna {
   penalizaciones: ReadonlyMap<string, string>;
   /** Día del estudio, `yyyy-mm-dd`. */
   hoy: string;
+  /** Sus cuotas con débito automático de Mercado Pago autorizado, por id de suscripción. Ausente = ninguna. */
+  debitosMp?: ReadonlySet<string>;
 }
 
 const dia = (iso: string | null | undefined): string | null => (iso ? iso.slice(0, 10) : null);
@@ -106,6 +113,9 @@ export function cobroDeReciboAlumna(r: FilaReciboAlumna, ctx: ContextoCobroAlumn
   const cuota = r.suscripcion_id ? ctx.cuotas.get(r.suscripcion_id) ?? null : null;
   // En pausa: ni el checkout ni el dunning la cobran. ANTES que el reintento: el dunning la omite cada día sin desprogramarla.
   if (r.es_renovacion === true && cuota?.estado === 'PAUSADA') return { como: 'ESTUDIO', motivo: 'cuota-en-pausa' };
+
+  // La renovación que va a cobrar su débito de Mercado Pago (o que está reintentando): no se ofrece pagarla a mano.
+  if (loCobraElDebito(r, ctx.debitosMp, ctx.hoy)) return { como: 'TARJETA', desde: null, via: 'mercadopago' };
 
   // Con un pago abierto por ella (Checkout) o un PaymentIntent suelto, ni el dunning (`.is('checkout_session_id', null)`) ni
   // la remesa (`COLUMNAS_COBRO_EN_MARCHA`) lo cobran: si se abandonó, la sesión se mantiene y nadie más lo va a cobrar. Lo

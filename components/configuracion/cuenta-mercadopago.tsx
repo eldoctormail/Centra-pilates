@@ -13,7 +13,7 @@ import { Campo } from '@/components/configuracion/formulario-estudio';
 import { inputCls } from '@/components/configuracion/estilos';
 import type { CuentaPublica } from '@/lib/mercadopago/cuenta';
 
-type Respuesta = CuentaPublica & { prueba?: { cuenta: string } };
+type Respuesta = CuentaPublica & { prueba?: { cuenta: string }; debitoCuota?: boolean };
 
 const boton = 'rounded-lg bg-foreground px-3 py-2 text-sm font-semibold text-background disabled:opacity-50';
 const botonSec = 'rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground disabled:opacity-50';
@@ -34,7 +34,7 @@ async function llamar(cuerpo?: Record<string, unknown>): Promise<{ ok: true; cue
 export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => void }) {
   const [cuenta, setCuenta] = useState<Respuesta | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [enCurso, setEnCurso] = useState<'guardar' | 'probar' | 'quitar' | null>(null);
+  const [enCurso, setEnCurso] = useState<'guardar' | 'probar' | 'quitar' | 'debito' | null>(null);
   const [accessToken, setAccessToken] = useState('');
   const [webhookSecret, setWebhookSecret] = useState('');
   const [cambiando, setCambiando] = useState(false);
@@ -49,7 +49,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
     return () => { vivo = false; };
   }, []);
 
-  async function hacer(paso: 'guardar' | 'probar' | 'quitar', cuerpo: Record<string, unknown>, ok: (c: Respuesta) => string) {
+  async function hacer(paso: 'guardar' | 'probar' | 'quitar' | 'debito', cuerpo: Record<string, unknown>, ok: (c: Respuesta) => string) {
     if (enCurso) return;
     setEnCurso(paso);
     setError(null);
@@ -57,7 +57,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
     setEnCurso(null);
     if (!r.ok) { setError(r.error); return; }
     setCuenta(r.cuenta);
-    if (paso !== 'probar') { setAccessToken(''); setWebhookSecret(''); setCambiando(false); setConfirmarQuitar(false); }
+    if (paso !== 'probar' && paso !== 'debito') { setAccessToken(''); setWebhookSecret(''); setCambiando(false); setConfirmarQuitar(false); }
     showToast(ok(r.cuenta));
   }
 
@@ -95,7 +95,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
           <ol className="list-decimal space-y-1 pl-5 text-muted-foreground text-pretty">
             <li>Entrá a <span className="font-mono">mercadopago.com.ar/developers</span> con la cuenta donde querés recibir el dinero y abrí <strong>Tus integraciones</strong>. Si no tenés una aplicación, creá una de tipo <strong>Pagos online · Checkout Pro</strong>.</li>
             <li>En la aplicación, <strong>Credenciales de producción</strong>: copiá el <strong>Access Token</strong> (empieza con <span className="font-mono">APP_USR-</span>). Para probar sin plata real, usá el de una cuenta vendedora de prueba.</li>
-            <li>En <strong>Webhooks</strong>, cargá la dirección de abajo con el evento <strong>Pagos</strong>, guardá y copiá la <strong>clave secreta</strong>.</li>
+            <li>En <strong>Webhooks</strong>, cargá la dirección de abajo con el evento <strong>Pagos</strong> (y <strong>Planes y suscripciones</strong>, si vas a ofrecer el débito automático de la cuota), guardá y copiá la <strong>clave secreta</strong>.</li>
           </ol>
           <div className="grid grid-cols-1 gap-4">
             <Campo label="Access Token">
@@ -140,6 +140,25 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
           <p className="text-muted-foreground">Falta NEXT_PUBLIC_APP_URL en el servidor: sin ella no se sabe la dirección.</p>
         )}
       </section>
+
+      {cuenta.configurada && (
+        <section className="space-y-2" data-testid="debito-cuota-mp">
+          <h3 className="font-semibold text-foreground">Débito automático de la cuota</h3>
+          <p className="text-muted-foreground text-pretty">
+            {cuenta.debitoCuota
+              ? 'Encendido: tus alumnas con cuota pueden activarlo desde Mi plan, en su app, y Mercado Pago les cobra la renovación sola cada mes.'
+              : 'Tus alumnas con cuota la pagan solas cada mes: la autorizan una vez en Mercado Pago, desde Mi plan, y Mercado Pago les cobra la renovación.'}
+            {' '}Para que Centra se entere al momento, en Webhooks sumá el evento <strong>Planes y suscripciones</strong>.
+            {cuenta.debitoCuota && ' Apagarlo no corta los débitos que ya están activos: solo deja de ofrecerlo.'}
+          </p>
+          <button
+            type="button" className={cuenta.debitoCuota ? botonSec : boton} disabled={!!enCurso}
+            onClick={() => void hacer('debito', { accion: 'debito', activo: !cuenta.debitoCuota }, c => (c.debitoCuota ? 'Débito automático encendido' : 'Débito automático apagado'))}
+          >
+            {enCurso === 'debito' ? 'Guardando…' : cuenta.debitoCuota ? 'Dejar de ofrecerlo' : 'Ofrecerlo a mis alumnas'}
+          </button>
+        </section>
+      )}
 
       {delPanel && !cambiando && (
         <section className="flex flex-wrap gap-2">

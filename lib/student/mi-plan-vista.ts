@@ -201,7 +201,10 @@ export function textoCobro(c: CobroDeReciboAlumna, hoy: string): string | null {
           : 'Tu estudio lo pasará a tu banco. No tenés que hacer nada.';
       }
       return `Lo cobrará tu banco${el(c.desde)}. No tenés que hacer nada.`;
-    case 'TARJETA': return `Se cobrará de tu tarjeta guardada${el(c.desde)}. No tenés que hacer nada.`;
+    case 'TARJETA':
+      return c.via === 'mercadopago'
+        ? 'Se cobra solo con tu débito automático de Mercado Pago. No tenés que hacer nada.'
+        : `Se cobrará de tu tarjeta guardada${el(c.desde)}. No tenés que hacer nada.`;
     case 'EN_MARCHA': return 'Se está cobrando ahora mismo. Si no se completa, podrás pagarlo acá.';
     case 'ESTUDIO':
       return c.motivo === 'cuota-en-pausa' ? 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.'

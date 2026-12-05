@@ -24,7 +24,8 @@ export default function Contenido() {
       <AyudaPaso numero={2} titulo="Carga el webhook">
         <p>
           En Apps e integraciones › Mercado Pago está la dirección del webhook, con un botón para copiarla. En tu
-          aplicación de Mercado Pago, en «Webhooks», pegala con el evento «Pagos», guardá y copiá la clave secreta.
+          aplicación de Mercado Pago, en «Webhooks», pegala con el evento «Pagos» (y «Planes y suscripciones», si vas a ofrecer el débito automático de la
+          cuota), guardá y copiá la clave secreta.
         </p>
       </AyudaPaso>
 
@@ -39,6 +40,8 @@ export default function Contenido() {
         En cuanto está conectada, tus clientes pagan bonos, cuotas, recibos, clases y tarjetas regalo con Mercado
         Pago, y el dinero entra en tu cuenta. Las devoluciones se piden desde la ficha del cliente: ver{' '}
         <Link href="/ayuda/pagos/reembolsos" style={{ color: 'inherit', textDecoration: 'underline' }}>reembolsos</Link>.
+        {' '}Si encendés «Débito automático de la cuota» en la misma pantalla, cada cliente con cuota puede activarlo desde
+        Mi plan, en su app: lo autoriza una vez en Mercado Pago y la renovación se le cobra sola.
       </AyudaResultado>
     </>
   );

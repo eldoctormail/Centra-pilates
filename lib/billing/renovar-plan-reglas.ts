@@ -148,7 +148,9 @@ export function renovacionQuePagaElla(cobro: CobroDeReciboAlumna | null): Renova
       ? 'Tu estudio pasará tu renovación a tu banco. No tenés que hacer nada.'
       : 'Tu renovación la cobrará tu banco. No tenés que hacer nada.')
     : cobro?.como === 'TARJETA'
-      ? 'Tu renovación se cobrará de tu tarjeta guardada. No tenés que hacer nada.'
+      ? (cobro.via === 'mercadopago'
+        ? 'Tu renovación la cobra tu débito automático de Mercado Pago. No tenés que hacer nada.'
+        : 'Tu renovación se cobrará de tu tarjeta guardada. No tenés que hacer nada.')
       : 'Tu renovación no se paga desde acá. Hablá con tu estudio.';
   return { ok: false, codigo: CODIGO_RENOVACION_LA_COBRA_OTRO, error };
 }
