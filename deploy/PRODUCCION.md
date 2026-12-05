@@ -40,7 +40,7 @@ Usa dos direcciones, por ejemplo `app.tudominio.com.ar` para la app y `supabase.
    | `app` | *(vacío)* | `HTTP` · `localhost:3000` |
    | `supabase` | `^/(auth|rest|storage|realtime)/v1/` | `HTTP` · `localhost:8000` |
 
-   ⚠️ **El path de Supabase es importante.** Publica solo lo que usa la app. Sin él, también quedaría en internet **Supabase Studio**, el panel de administración de la base, protegido apenas por usuario y contraseña. Desde tu red local lo seguís abriendo en `http://IP-de-la-Pi:8000`.
+   ⚠️ **El path de Supabase es importante.** Publica solo lo que usa la app. Sin él, también quedaría en internet **Supabase Studio**, el panel de administración de la base, protegido apenas por usuario y contraseña. Para abrir Studio, ver [Cerrar los puertos](#cerrar-los-puertos).
 
 ## 3. Pasar a producción
 
@@ -58,11 +58,35 @@ Si algo falla, no toca nada. También avisa si el token de Mercado Pago es de pr
 
 Después pone las direcciones, enciende el túnel, aplica las migraciones y vuelve a compilar la app (en la Pi, con Supabase parado mientras compila), o descarga la de GitHub si `APP_IMAGE` está puesta.
 
+También deja la app y Supabase escuchando **solo para el propio servidor** (ver abajo) y al final avisa si algo sigue abierto.
+
 Al terminar, cargá en Mercado Pago (modo producción › Webhooks › evento **Pagos**) la dirección que muestra:
 
 ```
 https://app.tudominio.com.ar/api/mercadopago/webhook
 ```
+
+### Cerrar los puertos
+
+Con el túnel, a la app y a Supabase se entra solo por tu dominio. Nada tiene que quedar abierto en la IP del servidor, y menos en una VPS, donde esa IP está en internet:
+
+| Puerto | Qué es | Después de `produccion.sh` |
+| --- | --- | --- |
+| 3000 | La app | Solo el propio servidor (`APP_ESCUCHA=127.0.0.1` en `deploy/.env`) |
+| 8000 | Supabase y **Studio** | Solo el propio servidor (`API_GW_HTTP_PORT`, `KONG_HTTP_PORT` en el `.env` de Supabase) |
+| 5432 y 6543 | La base (el pooler) | Siempre solo el propio servidor (`docker-compose.tentare.yml`) |
+
+Docker se salta el firewall del sistema (`ufw`): por eso se cierra en la configuración y no con `ufw`. **En una VPS, además**, en el firewall del panel del proveedor (Hostinger, por ejemplo) dejá entrar solo el **22** (SSH). El túnel sale desde el servidor y no necesita ningún puerto de entrada.
+
+**Para abrir Studio** desde tu computadora, con un túnel SSH:
+
+```sh
+ssh -L 8000:127.0.0.1:8000 usuario@IP-del-servidor
+```
+
+y, con esa ventana abierta, `http://localhost:8000` en el navegador.
+
+Si volvés a usar la instalación por IP (`deploy/scripts/cambiar-ip.sh`), el script vuelve a abrir el 3000 y el 8000, porque sin dominio el navegador entra directo por ahí.
 
 ## 4. Copias de seguridad
 
@@ -165,6 +189,7 @@ La base de ahora no se borra: queda en `volumes/db/data.antes-de-restaurar-…`.
 
 - [ ] `https://app.tudominio.com.ar` abre, con el candado.
 - [ ] `https://supabase.tudominio.com.ar/` da error: Studio **no** se ve desde internet. En cambio, `https://supabase.tudominio.com.ar/auth/v1/health` contesta, aunque sea «No API key found»: eso confirma que el túnel llega.
+- [ ] Desde otra red (el celular sin Wi-Fi), `http://IP-del-servidor:8000` y `http://IP-del-servidor:3000` **no** abren.
 - [ ] Una alumna de prueba entra con su correo y le llega el código.
 - [ ] Una compra real chica, con tu propia tarjeta, se acredita. Después, devolvela desde el panel.
 - [ ] Al día siguiente, `ULTIMA-COPIA-OK` tiene la fecha de esa madrugada.

@@ -62,6 +62,17 @@ poner "$ENV_APP" NEXT_PUBLIC_APP_URL "$URL_APP"
 poner "$ENV_APP" NEXT_PUBLIC_SUPABASE_URL "$URL_SB"
 poner "$ENV_APP" COMPOSE_PROFILES tunel
 
+# Con el túnel, nada tiene que escuchar hacia afuera: el túnel entra por
+# localhost. Sin esto, en una VPS quedarían abiertos http://IP:3000 y
+# http://IP:8000, y en el 8000 está Studio (la base entera, con usuario y
+# contraseña). API_GW_HTTP_PORT es el gateway de las versiones nuevas de
+# Supabase; KONG_* el de las anteriores.
+echo "→ Puertos solo para el propio servidor"
+poner "$ENV_APP" APP_ESCUCHA 127.0.0.1
+poner "$ENV_SB" API_GW_HTTP_PORT 127.0.0.1:8000
+poner "$ENV_SB" KONG_HTTP_PORT 127.0.0.1:8000
+poner "$ENV_SB" KONG_HTTPS_PORT 127.0.0.1:8443
+
 calcular_memoria
 compilar
 echo "→ Supabase"
@@ -69,6 +80,7 @@ echo "→ Supabase"
 esperar_supabase
 "$DEPLOY/scripts/migrar.sh" "$SB"
 (cd "$DEPLOY" && docker compose up -d)
+puertos_abiertos
 
 cat <<EOF
 
@@ -77,6 +89,8 @@ cat <<EOF
   App:       $URL_APP
   Supabase:  $URL_SB   (solo /auth, /rest, /storage y /realtime)
   Webhook de Mercado Pago:  $URL_APP/api/mercadopago/webhook
+
+  Studio (panel de la base): solo por túnel SSH, ver deploy/PRODUCCION.md.
 
 Siguiente: la lista «Primer día» de deploy/PRODUCCION.md.
 EOF

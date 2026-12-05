@@ -62,3 +62,20 @@ test('las plantillas de correo del servidor propio son las de config.toml, con s
   assert.ok(migrar.includes('supabase/templates/*.html') && migrar.includes('"$SB/plantillas'), 'migrar.sh copia las plantillas');
   assert.ok(compose.includes('./plantillas:/usr/share/nginx/html:ro'));
 });
+
+test('con dominio, nada del servidor queda abierto hacia afuera', () => {
+  const compose = readFileSync(join(RAIZ, 'deploy/supabase/docker-compose.tentare.yml'), 'utf8');
+  // La base (el pooler) nunca en todas las interfaces: !override REEMPLAZA la lista del compose oficial.
+  assert.match(compose, /supavisor:\n\s+ports: !override\n\s+- "127\.0\.0\.1:\$\{POSTGRES_PORT\}:5432"\n\s+- "127\.0\.0\.1:\$\{POOLER_PROXY_PORT_TRANSACTION\}:6543"/);
+  const app = readFileSync(join(RAIZ, 'deploy/docker-compose.yml'), 'utf8');
+  assert.ok(app.includes('"${APP_ESCUCHA:-0.0.0.0}:${APP_PORT:-3000}:3000"'), 'la app escucha donde diga APP_ESCUCHA');
+  const prod = readFileSync(join(RAIZ, 'deploy/scripts/produccion.sh'), 'utf8');
+  for (const linea of ['poner "$ENV_APP" APP_ESCUCHA 127.0.0.1', 'poner "$ENV_SB" API_GW_HTTP_PORT 127.0.0.1:8000', 'poner "$ENV_SB" KONG_HTTP_PORT 127.0.0.1:8000']) {
+    assert.ok(prod.includes(linea), `produccion.sh: ${linea}`);
+  }
+  assert.ok(prod.indexOf('APP_ESCUCHA 127.0.0.1') < prod.indexOf('docker compose up -d'), 'los puertos se cierran antes de levantar');
+  const ip = readFileSync(join(RAIZ, 'deploy/scripts/cambiar-ip.sh'), 'utf8');
+  assert.ok(ip.includes('poner "$ENV_APP" APP_ESCUCHA 0.0.0.0'), 'por IP se vuelve a abrir la app');
+  const migrar = readFileSync(join(RAIZ, 'deploy/scripts/migrar.sh'), 'utf8');
+  assert.ok(migrar.indexOf('compose_al_dia') < migrar.indexOf('docker-compose.tentare.yml" "$SB/"'), 'comprueba Compose antes de copiar el !override');
+});

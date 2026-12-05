@@ -56,7 +56,14 @@ export const renovacionesDispatcher = inngest.createFunction(
       // Ambas consultas son MÁS amplias que las del worker, nunca más estrechas:
       // un estudio con trabajo no se queda fuera. Uno sin nada gastaba cada día
       // un run y sus steps para no tocar ninguna fila.
-      const [vencidas, porAdoptar] = await Promise.all([
+      // Y (fork de Argentina, 5-dic-2026) alguna cuota ACTIVA que se renueva dentro de
+      // la ventana del aviso de subida de precio (`avisarSubidaPrecioRenovacion`): sin
+      // esto, un estudio sin nada vencido ese día no avisaba a nadie de que su cuota
+      // sube, aunque hubiera subido los precios (lo que hace «Subir precios»).
+      const limiteAviso = new Date(nowISO);
+      limiteAviso.setUTCDate(limiteAviso.getUTCDate() + VENTANA_AVISO_DIAS);
+      const hastaAviso = limiteAviso.toISOString().slice(0, 10);
+      const [vencidas, porAdoptar, porAvisar] = await Promise.all([
         fetchAllRows<{ studio_id: string }>('(global)', 'suscripciones',
           (from, to) => admin.from('suscripciones').select('studio_id')
             .eq('estado', 'ACTIVA')
@@ -74,10 +81,18 @@ export const renovacionesDispatcher = inngest.createFunction(
             .is('checkout_session_id', null)
             .order('id')
             .range(from, to)),
+        fetchAllRows<{ studio_id: string }>('(global)', 'suscripciones',
+          (from, to) => admin.from('suscripciones').select('studio_id')
+            .eq('estado', 'ACTIVA')
+            .gte('fecha_fin', hoy)
+            .lte('fecha_fin', hastaAviso)
+            .order('id')
+            .range(from, to)),
       ]);
       if (vencidas.error) throw new Error(vencidas.error.message);
       if (porAdoptar.error) throw new Error(porAdoptar.error.message);
-      const conTrabajo = new Set([...vencidas.data, ...porAdoptar.data].map(r => r.studio_id));
+      if (porAvisar.error) throw new Error(porAvisar.error.message);
+      const conTrabajo = new Set([...vencidas.data, ...porAdoptar.data, ...porAvisar.data].map(r => r.studio_id));
       return { nowISO, studios: activos.filter(s => conTrabajo.has(s.id)) };
     });
 
