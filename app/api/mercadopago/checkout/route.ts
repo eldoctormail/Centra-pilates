@@ -37,7 +37,7 @@ import { configDelEstudio } from '@/lib/mercadopago/cuenta';
 import { cuotasConDebito } from '@/lib/mercadopago/debito-cuota-lectura';
 import { loCobraElDebito } from '@/lib/mercadopago/debito-cuota-reglas';
 import { transferenciasSinRevisar } from '@/lib/billing/cobro-recibo-alumna-servidor';
-import { MENSAJE_EN_REVISION_CHECKOUT } from '@/lib/transferencia/reglas';
+import { MENSAJE_COMPRA_YA_AVISADA, MENSAJE_EN_REVISION_CHECKOUT } from '@/lib/transferencia/reglas';
 import { hoyEnEstudio } from '@/lib/utils';
 import { crearPreferencia } from '@/lib/mercadopago/api';
 import { nuevoIdCompra, referenciaDeCompra, referenciaDeRecibo, urlsDeClase } from '@/lib/mercadopago/referencia';
@@ -211,6 +211,13 @@ async function checkoutPlan(
     return NextResponse.json(resto, { status });
   }
   const c = decision.compra;
+
+  // Ya avisó que pagó este plan por transferencia y el estudio lo está revisando: no se cobra dos veces.
+  if (c.socioId) {
+    const { data: enRevision } = await admin.from('transferencias_avisadas').select('id')
+      .eq('studio_id', p.studioId).eq('socio_id', c.socioId).eq('plan_id', p.planId).eq('estado', 'PENDIENTE').limit(1).maybeSingle();
+    if (enRevision) return NextResponse.json({ error: MENSAJE_COMPRA_YA_AVISADA, codigo: 'transferencia-en-revision' }, { status: 409 });
+  }
 
   // ¿Ya hay una compra abierta igual, con margen de tiempo? Se reutiliza.
   const margen = new Date(Date.now() + 30 * 60 * 1000).toISOString();

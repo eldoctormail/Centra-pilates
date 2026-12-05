@@ -56,7 +56,7 @@ export function TransferenciasPorConfirmar({ avisos }: { avisos: AvisosCobros })
         return;
       }
       setRechazando(null);
-      if (accion === 'confirmar') avisos.ok(d.aviso ?? `Cobrado: ${t.concepto} de ${t.socia}`);
+      if (accion === 'confirmar') avisos.ok(d.aviso ?? `${t.esCompra ? 'Entregado' : 'Cobrado'}: ${t.concepto} de ${t.socia}`);
       else if (accion === 'rechazar') avisos.ok(`Le avisamos a ${t.socia} que no encontraste la transferencia`);
       else avisos.ok('Quitado de la lista');
       await cargar();

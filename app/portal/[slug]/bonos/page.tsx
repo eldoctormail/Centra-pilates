@@ -61,7 +61,7 @@ function MiPlan() {
       getReservas(estudio.slug), getClases(estudio.slug), getPagos(estudio.slug), getProductosTienda(estudio.slug), catalogo(estudio.slug),
       getInstructoras(estudio.slug), getGamificacion(estudio.slug),
     ]);
-    return { bonos, plazaFija, renovacion, nombresTipo, reservas, clases, pagos, productos, stripeAccountId: d?.studio?.stripeAccountId ?? null, instructoras, gamificacion };
+    return { bonos, plazaFija, renovacion, nombresTipo, reservas, clases, pagos, productos, stripeAccountId: d?.studio?.stripeAccountId ?? null, conTransferencia: !!d?.studio?.transferencia, instructoras, gamificacion };
   }, [estudio.slug]);
   const { data: cargado, estado, reintentar, refrescar } = useAsync(cargar, () => false, `cliente:${estudio.slug}:bonos`);
   const actualizar = useCallback(async () => {
@@ -164,6 +164,7 @@ function MiPlan() {
               porPagar={porPagar} hoy={hoy} preparando={pago.preparando} confirmando={pago.confirmando}
               onPagar={(p) => void pago.pagar(p)} hrefRecibos={href('/pagos')}
               renovacionSinPagoOnline={porPagar.length === 0 ? renovacionSinPagoOnline : null}
+              conTransferencia={cargado.conTransferencia}
             />
 
             {t.cuota && (

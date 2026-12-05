@@ -126,7 +126,10 @@ export function idAvisoTransferencia(reciboId: string, ahoraMs: number, azar: st
 /** Una fila de «Transferencias por confirmar» en Cobros (`/api/cobros/transferencias`). */
 export interface TransferenciaPorConfirmar {
   id: string;
-  reciboId: string;
+  /** El recibo que se avisó, o `null` si es la COMPRA de un pack o una cuota (segunda etapa). */
+  reciboId: string | null;
+  /** Compra nueva: al confirmarla se le ENTREGA el plan (no hay recibo que cobrar). */
+  esCompra: boolean;
   socioId: string;
   socia: string;
   concepto: string;
@@ -138,6 +141,69 @@ export interface TransferenciaPorConfirmar {
   comprobantePdf: boolean;
   /** El recibo ya no se debe (cobrado por otro lado, anulado…): solo se puede descartar el aviso. */
   yaNoSeDebe: boolean;
+}
+
+// ── Compra de un pack o una cuota por transferencia (segunda etapa) ───────────
+
+/**
+ * Lo que decidió el servidor al avisar (`decidirCompraDePlan` + matrícula), guardado en
+ * `transferencias_avisadas.compra`. Al confirmar se entrega TAL CUAL: nada se recalcula
+ * con los precios de ese día (como hace Mercado Pago con `compras_mercadopago`).
+ */
+export interface CompraPorTransferencia {
+  planNombre: string;
+  /** Lo que se paga por el plan (con código y prorrateo), sin la matrícula. */
+  importePlan: number;
+  matricula: number;
+  /** Se reservó una plaza de matrícula gratis: si se rechaza, se devuelve. */
+  cupoMatriculaReservado: boolean;
+  codigoDescuentoId: string | null;
+  terminosHash: string | null;
+  terminosAceptadosEn: string | null;
+  cicloFin: string | null;
+  cuotaTexto: string | null;
+  email: string | null;
+}
+
+export function totalDeCompra(c: Pick<CompraPorTransferencia, 'importePlan' | 'matricula'>): number {
+  return Math.round((c.importePlan + (c.matricula || 0)) * 100) / 100;
+}
+
+/** Lee la columna `compra` (jsonb); `null` si no tiene la forma esperada. */
+export function compraDeFila(v: unknown): CompraPorTransferencia | null {
+  if (!v || typeof v !== 'object') return null;
+  const c = v as Record<string, unknown>;
+  const num = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : Number(x));
+  const txt = (x: unknown) => (typeof x === 'string' && x ? x : null);
+  const importePlan = num(c.importePlan);
+  const matricula = num(c.matricula ?? 0);
+  if (!(importePlan > 0) || !(matricula >= 0) || typeof c.planNombre !== 'string') return null;
+  return {
+    planNombre: c.planNombre, importePlan, matricula, cupoMatriculaReservado: c.cupoMatriculaReservado === true,
+    codigoDescuentoId: txt(c.codigoDescuentoId), terminosHash: txt(c.terminosHash), terminosAceptadosEn: txt(c.terminosAceptadosEn),
+    cicloFin: txt(c.cicloFin), cuotaTexto: txt(c.cuotaTexto), email: txt(c.email),
+  };
+}
+
+/**
+ * Id del aviso de una compra. Corto a propósito: la entrega deriva sus ids de los 24
+ * primeros caracteres (`idsDe`: `rec-web-…`, `sus-web-…`), así que dos compras no
+ * pueden compartirlos y un reintento de la misma da los mismos.
+ */
+export function idAvisoCompra(ahoraMs: number, azar: string): string {
+  return `tc-${ahoraMs.toString(36)}-${azar}`.slice(0, 24);
+}
+
+/** Concepto de la fila en Cobros para una compra. */
+export function conceptoDeCompra(c: Pick<CompraPorTransferencia, 'planNombre' | 'matricula'>): string {
+  return c.matricula > 0 ? `Compra: ${c.planNombre} + matrícula` : `Compra: ${c.planNombre}`;
+}
+
+export const MENSAJE_COMPRA_YA_AVISADA = 'Ya avisaste que pagaste este plan por transferencia: tu estudio lo está revisando.';
+
+/** El importe que vio no es el que da hoy el servidor (cambió el precio, el código o la matrícula). */
+export function mensajeImporteCambio(total: number, formatear: (n: number) => string): string {
+  return `El importe cambió: ahora es ${formatear(total)}. Revisalo antes de transferir.`;
 }
 
 // ── Lo que se dice ───────────────────────────────────────────────────────────

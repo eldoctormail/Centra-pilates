@@ -91,7 +91,7 @@ export interface CompraPlan {
    * arqueo daba TARJETA a cobros que no lo eran. El conciliador no lo sabe —
    * reconstruye desde Stripe sin el cargo— y por eso sigue cayendo al defecto.
    */
-  metodoCobro?: 'TARJETA' | 'BIZUM' | 'MERCADOPAGO';
+  metodoCobro?: 'TARJETA' | 'BIZUM' | 'MERCADOPAGO' | 'TRANSFERENCIA';
   /**
    * `session.payment_intent`: el cargo real en Stripe.
    *
@@ -142,7 +142,8 @@ export interface CompraPlan {
    * La compra web nacía fuera del ciclo que F-12/F-13 unificó para el resto
    * de caminos de cobro (nunca sellaba factura ni marcaba `conciliado_en`).
    */
-  fuente: FuenteConfirmacion;
+  /** `manual`: lo confirmó una persona (una transferencia que recepción vio en el banco). */
+  fuente: FuenteConfirmacion | 'manual';
   /**
    * P-1 (auditoría 26ª pasada): cuánto de `importeCobradoCentimos` era la
    * matrícula — decidido ANTES de cobrar (`primeraVezConPlan`, en el

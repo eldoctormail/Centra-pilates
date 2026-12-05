@@ -6,7 +6,9 @@ import { Sheet } from '@/components/student/ui/Sheet';
 import { Button } from '@/components/student/ui/Button';
 import { CheckoutEmbebido } from '@/components/checkout-widget/checkout-embebido';
 import { MODO_TOKENS } from '@/lib/portal-paleta';
-import { comprobarCodigo, iniciarCompra, comprarConBizum, comprarConMercadoPago, clavePublicableStripe } from '@/lib/student/comprar';
+import { comprobarCodigo, cotizarTransferencia, iniciarCompra, comprarConBizum, comprarConMercadoPago, clavePublicableStripe } from '@/lib/student/comprar';
+import { HojaTransferencia } from '@/components/student/domain/HojaTransferencia';
+import type { DatosTransferencia } from '@/lib/transferencia/reglas';
 import { pasarelaEsMercadoPago } from '@/lib/mercadopago/config';
 import { euros, fechaLarga } from '@/lib/student/formato';
 import { piDeClientSecret } from '@/lib/billing/estado-pago-publico';
@@ -47,8 +49,12 @@ type Estado =
 
 export function HojaCompra({ textosLegales,
   plan, cobertura, studioId, socioId, socioEmail, stripeAccountId, onCerrar, onComprado, onSesionCaducada,
-  onSegundoPaso, enlaceEstudio, paraClase,
+  onSegundoPaso, enlaceEstudio, paraClase, transferencia, onTransferenciaAvisada,
 }: {
+  /** Alias/CBU del estudio: con ellos (y sesión) se ofrece pagar por transferencia. `null` = no se ofrece. */
+  transferencia?: DatosTransferencia | null;
+  /** Avisó «Ya transferí»: el plan queda en revisión del estudio (no está comprado todavía). */
+  onTransferenciaAvisada?: () => void;
   plan: PlanTarifa | null;
   /** Condiciones y privacidad del estudio, para poder leerlas ANTES de pagar. */
   textosLegales?: { politicaPrivacidad: string; terminosServicio: string } | null;
@@ -150,6 +156,18 @@ export function HojaCompra({ textosLegales,
   const [aceptaMp, setAceptaMp] = useState(false);
   const [legalMp, setLegalMp] = useState<{ titulo: string; texto: string } | null>(null);
 
+  // Por transferencia: el servidor cotiza (mismas reglas que Mercado Pago) y recién entonces se enseñan los datos.
+  const [porTransferencia, setPorTransferencia] = useState<{ total: number } | null>(null);
+  const [cotizando, setCotizando] = useState(false);
+  const pagarPorTransferencia = useCallback(async () => {
+    if (!plan || cotizando) return;
+    setCotizando(true);
+    const r = await cotizarTransferencia(studioId, plan.id, codigo.trim() || null, aceptaMp);
+    setCotizando(false);
+    if (r.ok) { setPorTransferencia({ total: r.total }); return; }
+    setEstado({ fase: 'error', mensaje: r.error, sesionCaducada: r.sesionCaducada });
+  }, [plan, cotizando, studioId, codigo, aceptaMp]);
+
   const arrancar = useCallback(async () => {
     if (!plan) return;
     setEstado({ fase: 'preparando' });
@@ -196,6 +214,20 @@ export function HojaCompra({ textosLegales,
   }, [plan, studioId, socioId, socioEmail, codigo]);
 
   if (!plan) return null;
+
+  if (porTransferencia && transferencia) {
+    return (
+      <HojaTransferencia
+        studioId={studioId}
+        compra={{ planId: plan.id, codigoDescuento: codigo.trim() || null, aceptaCondiciones: aceptaMp }}
+        concepto={plan.nombre}
+        importe={porTransferencia.total}
+        datos={transferencia}
+        onCerrar={onCerrar}
+        onAvisada={() => onTransferenciaAvisada?.()}
+      />
+    );
+  }
 
   // El estudio todavía no puede cobrar. Se dice ANTES de que pulse, no después
   // de un error de Stripe que no significa nada para ella.
@@ -347,6 +379,14 @@ export function HojaCompra({ textosLegales,
             <Button full onClick={() => void arrancar()} disabled={mercadoPago && !aceptaMp} style={{ marginTop: 'var(--s-4)' }}>
               {mercadoPago ? 'Ir a pagar con Mercado Pago' : 'Continuar al pago'}
             </Button>
+            {transferencia && socioId && (
+              <Button
+                full variant="secondary" loading={cotizando} disabled={(mercadoPago && !aceptaMp) || cotizando}
+                onClick={() => void pagarPorTransferencia()} style={{ marginTop: 8 }} data-testid="comprar-por-transferencia"
+              >
+                Pagar por transferencia
+              </Button>
+            )}
           </>
         ) : estado.fase === 'preparando' ? (
           <p className="t-meta" style={{ margin: '12px 0' }}>Preparando el pago…</p>

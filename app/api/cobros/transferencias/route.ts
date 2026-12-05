@@ -17,7 +17,12 @@ import {
 import { recibosQueCobraElDebito } from '@/lib/mercadopago/debito-cuota-lectura';
 import { mensajeLoCobraElDebito } from '@/lib/mercadopago/debito-cuota-reglas';
 import { emitirTransferenciaRechazada } from '@/lib/notifications/emit';
-import { MAX_MOTIVO_RECHAZO, textoRechazo, type TransferenciaPorConfirmar } from '@/lib/transferencia/reglas';
+import {
+  MAX_MOTIVO_RECHAZO, compraDeFila, conceptoDeCompra, textoRechazo, totalDeCompra, type TransferenciaPorConfirmar,
+} from '@/lib/transferencia/reglas';
+import { entregarPlanComprado } from '@/lib/billing/entregar-plan-comprado';
+import { consumirCodigoDescuentoSiAplica } from '@/lib/billing/confirmar-cobro';
+import { liberarCupoMatriculaUnaVez } from '@/lib/billing/matricula-online';
 
 export const dynamic = 'force-dynamic';
 
@@ -62,19 +67,21 @@ export async function GET(req: NextRequest) {
   const { sesion, admin } = a;
 
   const { data: avisos, error } = await admin.from('transferencias_avisadas')
-    .select('id, recibo_id, socio_id, importe, nota, comprobante_path, creado_en')
+    .select('id, recibo_id, plan_id, compra, socio_id, importe, nota, comprobante_path, creado_en')
     .eq('studio_id', sesion.studioId).eq('estado', 'PENDIENTE')
     .order('creado_en', { ascending: true }).limit(100);
   if (error) return errorInterno('cobros/transferencias:GET', error, 'No se pudieron leer las transferencias por confirmar.');
-  const filas = (avisos ?? []) as { id: string; recibo_id: string; socio_id: string; importe: number; nota: string | null; comprobante_path: string | null; creado_en: string }[];
+  const filas = (avisos ?? []) as { id: string; recibo_id: string | null; plan_id: string | null; compra: unknown; socio_id: string; importe: number; nota: string | null; comprobante_path: string | null; creado_en: string }[];
   if (filas.length === 0) return NextResponse.json({ transferencias: [] });
 
-  const reciboIds = [...new Set(filas.map(f => f.recibo_id))];
+  const reciboIds = [...new Set(filas.map(f => f.recibo_id).filter((x): x is string => !!x))];
   const socioIds = [...new Set(filas.map(f => f.socio_id))];
   const rutas = filas.map(f => f.comprobante_path).filter((r): r is string => !!r);
   const [recibosRes, sociosRes, firmadasRes] = await Promise.all([
-    admin.from('recibos').select('id, concepto, estado, importe, importe_devuelto, reembolso_stripe_id, reembolso_solicitado_en')
-      .eq('studio_id', sesion.studioId).in('id', reciboIds),
+    reciboIds.length > 0
+      ? admin.from('recibos').select('id, concepto, estado, importe, importe_devuelto, reembolso_stripe_id, reembolso_solicitado_en')
+        .eq('studio_id', sesion.studioId).in('id', reciboIds)
+      : Promise.resolve({ data: [], error: null }),
     admin.from('socios').select('id, nombre, apellidos').eq('studio_id', sesion.studioId).in('id', socioIds),
     rutas.length > 0 ? admin.storage.from(BUCKET).createSignedUrls(rutas, CADUCIDAD_URL_SEGUNDOS) : Promise.resolve({ data: [], error: null }),
   ]);
@@ -88,19 +95,29 @@ export async function GET(req: NextRequest) {
   ((firmadasRes.data ?? []) as { signedUrl?: string | null }[]).forEach((f, i) => { if (f?.signedUrl) url.set(rutas[i], f.signedUrl); });
 
   const transferencias: TransferenciaPorConfirmar[] = filas.map(f => {
-    const r = recibos.get(f.recibo_id);
     const s = socios.get(f.socio_id);
+    const socia = `${s?.nombre ?? ''} ${s?.apellidos ?? ''}`.trim() || 'Cliente';
+    const comprobante = {
+      comprobanteUrl: f.comprobante_path ? url.get(f.comprobante_path) ?? null : null,
+      comprobantePdf: !!f.comprobante_path?.endsWith('.pdf'),
+    };
+    if (!f.recibo_id) {
+      const compra = compraDeFila(f.compra);
+      return {
+        id: f.id, reciboId: null, esCompra: true, socioId: f.socio_id, socia,
+        concepto: compra ? conceptoDeCompra(compra) : 'Compra',
+        importe: Number(f.importe), nota: f.nota, creadoEn: f.creado_en, ...comprobante, yaNoSeDebe: false,
+      };
+    }
+    const r = recibos.get(f.recibo_id);
     const debe = !!r && esReciboCobrable({
       estado: r.estado as string, importe: Number(r.importe ?? 0), importe_devuelto: Number(r.importe_devuelto ?? 0),
       reembolso_stripe_id: (r.reembolso_stripe_id as string | null) ?? null, reembolso_solicitado_en: (r.reembolso_solicitado_en as string | null) ?? null,
     });
     return {
-      id: f.id, reciboId: f.recibo_id, socioId: f.socio_id,
-      socia: `${s?.nombre ?? ''} ${s?.apellidos ?? ''}`.trim() || 'Cliente',
+      id: f.id, reciboId: f.recibo_id, esCompra: false, socioId: f.socio_id, socia,
       concepto: (r?.concepto as string | null) ?? 'Recibo',
-      importe: Number(f.importe), nota: f.nota, creadoEn: f.creado_en,
-      comprobanteUrl: f.comprobante_path ? url.get(f.comprobante_path) ?? null : null,
-      comprobantePdf: !!f.comprobante_path?.endsWith('.pdf'),
+      importe: Number(f.importe), nota: f.nota, creadoEn: f.creado_en, ...comprobante,
       yaNoSeDebe: !debe,
     };
   });
@@ -122,11 +139,11 @@ export async function POST(req: NextRequest) {
   }
 
   const { data: aviso, error: errAviso } = await admin.from('transferencias_avisadas')
-    .select('id, recibo_id, socio_id, estado').eq('id', id).eq('studio_id', sesion.studioId).maybeSingle();
+    .select('id, recibo_id, plan_id, compra, socio_id, estado').eq('id', id).eq('studio_id', sesion.studioId).maybeSingle();
   if (errAviso) return errorInterno('cobros/transferencias:leer', errAviso, 'No se pudo leer el aviso. Intentalo otra vez.');
   if (!aviso) return NextResponse.json({ error: 'Ese aviso no existe' }, { status: 404 });
   if (aviso.estado !== 'PENDIENTE') return NextResponse.json({ error: 'Este aviso ya se resolvió.', yaResuelto: true }, { status: 409 });
-  const reciboId = aviso.recibo_id as string;
+  const reciboAvisado = (aviso.recibo_id as string | null) ?? null;
   const socioId = aviso.socio_id as string;
 
   /** Cierra el aviso SOLO si sigue pendiente (dos personas a la vez: gana una). */
@@ -142,9 +159,24 @@ export async function POST(req: NextRequest) {
     const r = await cerrar('RECHAZADA', motivo);
     if (!r.ok) return errorInterno('cobros/transferencias:rechazar', r.error, 'No se pudo guardar. Intentalo otra vez.');
     if (!r.cambio) return NextResponse.json({ error: 'Este aviso ya se resolvió.', yaResuelto: true }, { status: 409 });
-    await emitirTransferenciaRechazada(admin, { studioId: sesion.studioId, avisoId: id, reciboId, socioId, respuesta: textoRechazo(motivo) });
+    // Una compra rechazada devuelve la plaza de matrícula gratis que se había llevado (una sola vez por aviso).
+    const compraRechazada = reciboAvisado ? null : compraDeFila(aviso.compra);
+    if (compraRechazada?.cupoMatriculaReservado && aviso.plan_id) {
+      try { await liberarCupoMatriculaUnaVez(admin, id, aviso.plan_id as string, sesion.studioId); } catch (e) {
+        Sentry.captureMessage('[cobros] transferencia rechazada: no se pudo devolver el lugar de matrícula', {
+          level: 'warning', tags: { area: 'cobros', tipo: 'transferencia' }, extra: { avisoId: id, studioId: sesion.studioId, error: String(e) },
+        });
+      }
+    }
+    await emitirTransferenciaRechazada(admin, { studioId: sesion.studioId, avisoId: id, reciboId: reciboAvisado, socioId, respuesta: textoRechazo(motivo) });
     return NextResponse.json({ ok: true, estado: 'RECHAZADA' });
   }
+
+  if (!reciboAvisado) {
+    if (accion === 'descartar') return NextResponse.json({ error: 'Una compra se confirma o se rechaza.' }, { status: 409 });
+    return confirmarCompra(admin, sesion, { id, socioId, planId: aviso.plan_id as string | null, compra: aviso.compra });
+  }
+  const reciboId = reciboAvisado;
 
   if (accion === 'descartar') {
     // Solo si el recibo ya no se debe: un aviso de algo que sigue debiéndose se confirma o se rechaza.
@@ -219,5 +251,87 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     ok: true, estado: 'CONFIRMADA', transicion: resultado.transicion,
     ...(resultado.renovacionFallida ? { aviso: 'Se cobró, pero no se pudo renovar su plan: revisalo en su ficha.' } : {}),
+  });
+}
+
+// ── Confirmar una COMPRA: se entrega el plan con lo decidido al avisar ─────────
+//
+// El aviso pasa a CONFIRMADA ANTES de entregar (compare-and-set): así un «No me llegó»
+// a la vez no puede quedar rechazado con el plan ya entregado. Si la entrega falla, se
+// devuelve a PENDIENTE para poder reintentar. La entrega es idempotente por el id del
+// aviso (`idsDe`: rec-web-…), igual que un webhook repetido de Mercado Pago.
+async function confirmarCompra(
+  admin: NonNullable<ReturnType<typeof getSupabaseAdmin>>,
+  sesion: NonNullable<Awaited<ReturnType<typeof verificarSesionStaff>>>,
+  a: { id: string; socioId: string; planId: string | null; compra: unknown },
+) {
+  const compra = compraDeFila(a.compra);
+  if (!compra || !a.planId) {
+    Sentry.captureMessage('[cobros] aviso de compra por transferencia sin compra legible', {
+      level: 'error', tags: { area: 'cobros', tipo: 'transferencia' }, extra: { avisoId: a.id, studioId: sesion.studioId },
+    });
+    return NextResponse.json({ error: 'Este aviso no tiene la compra guardada. Rechazalo y vendele el plan desde su ficha.' }, { status: 409 });
+  }
+
+  const { data: tomada, error: errTomar } = await admin.from('transferencias_avisadas').update({
+    estado: 'CONFIRMADA', resuelto_en: new Date().toISOString(), resuelto_por: sesion.userId, resuelto_por_nombre: sesion.nombre,
+  }).eq('id', a.id).eq('studio_id', sesion.studioId).eq('estado', 'PENDIENTE').select('id');
+  if (errTomar) return errorInterno('cobros/transferencias:compra:tomar', errTomar, 'No se pudo guardar. Intentalo otra vez.');
+  if (!(tomada ?? []).length) return NextResponse.json({ error: 'Este aviso ya se resolvió.', yaResuelto: true }, { status: 409 });
+
+  const devolverAPendiente = async () => {
+    await admin.from('transferencias_avisadas').update({ estado: 'PENDIENTE', resuelto_en: null, resuelto_por: null, resuelto_por_nombre: null })
+      .eq('id', a.id).eq('studio_id', sesion.studioId).eq('estado', 'CONFIRMADA').is('recibo_entregado_id', null);
+  };
+
+  const total = totalDeCompra(compra);
+  let entrega;
+  try {
+    entrega = await entregarPlanComprado(admin, {
+      sessionId: a.id,
+      studioId: sesion.studioId,
+      planId: a.planId,
+      socioId: a.socioId,
+      terminosHash: compra.terminosHash,
+      terminosAceptadosEn: compra.terminosAceptadosEn,
+      email: compra.email,
+      nombre: null,
+      importeCobradoCentimos: Math.round(total * 100),
+      matriculaCobradaCentimos: Math.round(compra.matricula * 100),
+      paymentIntentId: null,
+      origenLead: null,
+      metodoCobro: 'TRANSFERENCIA',
+      esInvitada: false,
+      fuente: 'manual',
+      cicloFinISO: compra.cicloFin,
+      cuotaTexto: compra.cuotaTexto,
+    });
+  } catch (e) {
+    await devolverAPendiente();
+    Sentry.captureException(e instanceof Error ? e : new Error('Excepción entregando una compra por transferencia'), {
+      tags: { area: 'cobros', tipo: 'transferencia' }, extra: { avisoId: a.id, studioId: sesion.studioId },
+    });
+    return NextResponse.json({ error: 'No se pudo entregar el plan. Intentalo otra vez.' }, { status: 500 });
+  }
+  if (!entrega.ok) {
+    await devolverAPendiente();
+    Sentry.captureMessage('[cobros] transferencia confirmada pero el plan no se pudo entregar', {
+      level: 'error', tags: { area: 'cobros', tipo: 'transferencia' }, extra: { avisoId: a.id, studioId: sesion.studioId, motivo: entrega.motivo, detalle: entrega.detalle },
+    });
+    const error = entrega.motivo === 'plan-no-encontrado'
+      ? 'Ese plan ya no existe. Rechazá el aviso y vendele otro desde su ficha.'
+      : 'No se pudo entregar el plan. Intentalo otra vez.';
+    return NextResponse.json({ error }, { status: entrega.motivo === 'error' ? 500 : 409 });
+  }
+
+  await consumirCodigoDescuentoSiAplica(admin, {
+    codigoDescuentoId: compra.codigoDescuentoId, reciboId: entrega.reciboId, studioId: sesion.studioId,
+    socioId: entrega.socioId, fuente: 'transferencia confirmada',
+  });
+  await admin.from('transferencias_avisadas').update({ recibo_entregado_id: entrega.reciboId })
+    .eq('id', a.id).eq('studio_id', sesion.studioId);
+  return NextResponse.json({
+    ok: true, estado: 'CONFIRMADA', transicion: 'aplicada',
+    ...(entrega.pruebaRepetida ? { aviso: 'Se entregó, pero ya tenía otra clase de prueba: revisalo en su ficha.' } : {}),
   });
 }

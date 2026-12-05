@@ -265,3 +265,39 @@ export function clavePublicableStripe(): string | null {
   const k = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
   return typeof k === 'string' && k.startsWith('pk_') ? k : null;
 }
+
+/**
+ * Pago por transferencia de un plan (segunda etapa): cuánto transferir. Lo decide el
+ * servidor con las mismas reglas que la compra con Mercado Pago; no guarda nada.
+ * Nunca lanza.
+ */
+export async function cotizarTransferencia(
+  studioId: string, planId: string, codigoDescuento: string | null, aceptaCondiciones: boolean,
+): Promise<
+  | { ok: true; total: number; importe: number; matricula: number; descuento: number; codigoAplicado: boolean }
+  | { ok: false; error: string; sesionCaducada?: boolean }
+> {
+  try {
+    const form = new FormData();
+    form.set('accion', 'cotizar');
+    form.set('studioId', studioId);
+    form.set('planId', planId);
+    if (codigoDescuento) form.set('codigoDescuento', codigoDescuento);
+    form.set('aceptaCondiciones', aceptaCondiciones ? 'true' : 'false');
+    const res = await fetch('/api/public/transferencia/compra', { method: 'POST', headers: { ...(await portalAuthHeader()) }, body: form });
+    if (res.status === 401) return { ok: false, sesionCaducada: true, error: 'Tu sesión caducó. Volvé a entrar.' };
+    const cuerpo = (await res.json().catch(() => null)) as {
+      total?: number; importe?: number; matricula?: number; descuento?: number; codigoAplicado?: boolean; error?: string; codigo?: string;
+    } | null;
+    if (cuerpo?.codigo === 'faltan-preguntas') avisarFaltanPreguntas();
+    if (!res.ok || typeof cuerpo?.total !== 'number') {
+      return { ok: false, error: cuerpo?.error ?? 'No pudimos calcular el importe. Probá en un momento.' };
+    }
+    return {
+      ok: true, total: cuerpo.total, importe: Number(cuerpo.importe ?? cuerpo.total), matricula: Number(cuerpo.matricula ?? 0),
+      descuento: Number(cuerpo.descuento ?? 0), codigoAplicado: cuerpo.codigoAplicado === true,
+    };
+  } catch {
+    return { ok: false, error: 'No pudimos conectar. Revisá tu conexión y probá de nuevo.' };
+  }
+}

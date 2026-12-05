@@ -18,9 +18,15 @@ import { cbuLegible, MAX_COMPROBANTE_BYTES, MAX_NOTA, TIPOS_COMPROBANTE, type Da
  * Copiar: `copiarAlPortapapeles` dice si de verdad copió (Safari puede no hacerlo). Si no, se avisa y el dato sigue en
  * pantalla para copiarlo a mano.
  */
-export function HojaTransferencia({ studioId, reciboId, concepto, importe, datos, onCerrar, onAvisada }: {
+export function HojaTransferencia({ studioId, reciboId, compra, concepto, importe: importeInicial, datos, onCerrar, onAvisada }: {
   studioId: string;
-  reciboId: string;
+  /** Pagar un recibo que ya existe… */
+  reciboId?: string;
+  /**
+   * …o COMPRAR un plan (segunda etapa). El importe ya lo cotizó el servidor; al avisar se manda como `totalVisto` y,
+   * si cambió entre medias, el servidor contesta el nuevo y no guarda nada.
+   */
+  compra?: { planId: string; codigoDescuento: string | null; aceptaCondiciones: boolean };
   concepto: string;
   importe: number;
   datos: DatosTransferencia;
@@ -34,6 +40,7 @@ export function HojaTransferencia({ studioId, reciboId, concepto, importe, datos
   const [error, setError] = useState<string | null>(null);
   const [hecho, setHecho] = useState(false);
   const [copiado, setCopiado] = useState<string | null>(null);
+  const [importe, setImporte] = useState(importeInicial);
   const input = useRef<HTMLInputElement>(null);
 
   async function copiar(que: 'alias' | 'cbu', texto: string) {
@@ -56,14 +63,25 @@ export function HojaTransferencia({ studioId, reciboId, concepto, importe, datos
     try {
       const form = new FormData();
       form.set('studioId', studioId);
-      form.set('reciboId', reciboId);
+      if (compra) {
+        form.set('accion', 'avisar');
+        form.set('planId', compra.planId);
+        if (compra.codigoDescuento) form.set('codigoDescuento', compra.codigoDescuento);
+        form.set('aceptaCondiciones', compra.aceptaCondiciones ? 'true' : 'false');
+        form.set('totalVisto', String(importe));
+      } else if (reciboId) {
+        form.set('reciboId', reciboId);
+      }
       if (nota.trim()) form.set('nota', nota.trim());
       if (archivo) form.set('comprobante', archivo);
-      const res = await fetch('/api/public/transferencia', { method: 'POST', headers: { ...(await portalAuthHeader()) }, body: form });
-      const cuerpo = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; codigo?: string } | null;
+      const ruta = compra ? '/api/public/transferencia/compra' : '/api/public/transferencia';
+      const res = await fetch(ruta, { method: 'POST', headers: { ...(await portalAuthHeader()) }, body: form });
+      const cuerpo = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; codigo?: string; total?: number } | null;
       if (res.ok && cuerpo?.ok) { setHecho(true); onAvisada(); return; }
       // Ya estaba avisada (otra pestaña, doble toque): es el mismo final que un aviso bueno.
       if (cuerpo?.codigo === 'ya-avisada') { setHecho(true); onAvisada(); return; }
+      // El importe cambió: se enseña el nuevo y no se guardó nada.
+      if (cuerpo?.codigo === 'importe-cambio' && typeof cuerpo.total === 'number') setImporte(cuerpo.total);
       setError(cuerpo?.error ?? 'No pudimos guardar tu aviso. Probá de nuevo en un momento.');
     } catch {
       setError('No pudimos conectar. Revisá tu conexión y probá de nuevo.');
@@ -94,7 +112,9 @@ export function HojaTransferencia({ studioId, reciboId, concepto, importe, datos
           <>
             <p className="t-card-title" style={{ margin: 0 }}>¡Listo! Avisamos a tu estudio</p>
             <p className="t-meta" style={{ margin: 0 }}>
-              Cuando confirmen que les llegó la transferencia, el recibo queda pagado y te avisamos. Mientras tanto no vuelvas a pagarlo.
+              {compra
+                ? 'Cuando confirmen que les llegó la transferencia, tenés tu plan en Mi plan y te avisamos. Mientras tanto no vuelvas a pagarlo.'
+                : 'Cuando confirmen que les llegó la transferencia, el recibo queda pagado y te avisamos. Mientras tanto no vuelvas a pagarlo.'}
             </p>
             <Button full onClick={onCerrar}>Entendido</Button>
           </>
@@ -135,7 +155,9 @@ export function HojaTransferencia({ studioId, reciboId, concepto, importe, datos
             <Button full loading={enviando} disabled={enviando} onClick={() => void avisar()} data-testid="transferencia-avisar">
               Ya transferí
             </Button>
-            <p className="t-meta" style={{ margin: 0 }}>El recibo queda pagado cuando tu estudio confirme que le llegó la plata.</p>
+            <p className="t-meta" style={{ margin: 0 }}>
+              {compra ? 'Tu plan queda activo cuando tu estudio confirme que le llegó la plata.' : 'El recibo queda pagado cuando tu estudio confirme que le llegó la plata.'}
+            </p>
           </>
         )}
       </div>
