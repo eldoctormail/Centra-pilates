@@ -77,6 +77,13 @@ export const EVENTOS = {
   // dice qué se decidió: el resultado y la nota se leen dentro de la app.
   BAJA_REVISADA: 'baja.revisada',
   PAGO_FALLIDO: 'pago.fallido',
+  // Pago por transferencia (Argentina, 5-dic-2026): la alumna avisó «ya transferí» y el mostrador tiene que
+  // confirmarlo en Cobros (al confirmar, sale el PAGO_REALIZADO de siempre); si no lo encuentra, se lo rechaza.
+  TRANSFERENCIA_AVISADA: 'transferencia.avisada',
+  TRANSFERENCIA_RECHAZADA: 'transferencia.rechazada',
+  // Apto físico (Argentina, 5-dic-2026): el certificado de la alumna vence pronto o venció. Un aviso a ella y al
+  // mostrador 15 días antes y otro el día que vence (cron `apto-fisico`).
+  APTO_FISICO_VENCE: 'apto_fisico.vence',
   PAGO_REALIZADO: 'pago.realizado',
   // Mismo hecho que PAGO_REALIZADO (mismo recibo, mismo publish desde
   // emitirPagoRealizado), pero PAGO_REALIZADO es BAJA/sin canales porque su

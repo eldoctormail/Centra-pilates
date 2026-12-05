@@ -9,6 +9,7 @@ import { addDias, etiquetaDia, euros, fechaCorta } from './formato.ts';
 import { esCuota } from './bono-cubre.ts';
 import { primerDiaDeCobro } from '../billing/renovacion-adoptable.ts';
 import type { CobroDeReciboAlumna } from '../billing/cobro-recibo-alumna.ts';
+import { TEXTO_EN_REVISION } from '../transferencia/reglas.ts';
 import type { FamiliaProducto } from './tienda.ts';
 import type { Bono, Pago, PlazaFijaVista } from './tipos.ts';
 import { nombreDia } from './plaza-fija.ts';
@@ -209,7 +210,8 @@ export function textoCobro(c: CobroDeReciboAlumna, hoy: string): string | null {
     case 'ESTUDIO':
       return c.motivo === 'cuota-en-pausa' ? 'Tu cuota está en pausa. Hablá con tu estudio para reanudarla.'
         : c.motivo === 'pendiente-estudio' ? 'Tu estudio todavía tiene que revisarlo: aún no tenés que pagarlo.'
-          : 'Pagalo en el estudio.';
+          : c.motivo === 'transferencia-en-revision' ? TEXTO_EN_REVISION
+            : 'Pagalo en el estudio.';
   }
 }
 

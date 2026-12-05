@@ -1,6 +1,6 @@
 'use client';
 
-import { Ban, CalendarClock, Snowflake, CreditCard, FileText, Landmark, Package, Receipt, RotateCcw, Wallet } from 'lucide-react';
+import { Ban, Banknote, CalendarClock, Snowflake, CreditCard, FileText, Landmark, Package, Receipt, RotateCcw, Wallet } from 'lucide-react';
 import { useStudio } from '@/lib/studio-context';
 import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
 import {
@@ -14,6 +14,7 @@ import { FormAlCancelarCuota, FormCobroDia1, FormCongelacion, FormDevoluciones, 
 import { CajonAjuste, useCajonAbierto } from '@/components/configuracion/shell/cajon-ajuste';
 import { FilaAjuste, FilaExterna, FilaOtraSeccion, GrupoFilas } from '@/components/configuracion/shell/fila-ajuste';
 import { FilaHerramienta } from '@/components/configuracion/shell/fila-herramienta';
+import { FormPagoTransferencia, resumenTransferencia, useTransferencia } from '@/components/configuracion/transferencia';
 
 // Cobros y facturas: cómo te pagan tus alumnas y qué sale en tus facturas.
 //
@@ -28,8 +29,8 @@ import { FilaHerramienta } from '@/components/configuracion/shell/fila-herramien
 // datáfono se conectan en Integraciones (16-oct-2026): aquí queda una fila que
 // lleva allí, y sus enlaces de siempre (`#integracion-stripe`) también.
 
-type CajonId = Extract<TarjetaId, 'facturacion' | 'factura-electronica' | 'datos-fiscales' | 'cuando-se-cobra-la-cuota' | 'domiciliaciones' | 'devoluciones' | 'si-se-cancela-una-cuota' | 'congelar-una-cuota'>;
-const CAJONES = ['facturacion', 'factura-electronica', 'datos-fiscales', 'cuando-se-cobra-la-cuota', 'domiciliaciones', 'devoluciones', 'si-se-cancela-una-cuota', 'congelar-una-cuota'] as const satisfies readonly CajonId[];
+type CajonId = Extract<TarjetaId, 'facturacion' | 'factura-electronica' | 'datos-fiscales' | 'cuando-se-cobra-la-cuota' | 'transferencia' | 'domiciliaciones' | 'devoluciones' | 'si-se-cancela-una-cuota' | 'congelar-una-cuota'>;
+const CAJONES = ['facturacion', 'factura-electronica', 'datos-fiscales', 'cuando-se-cobra-la-cuota', 'transferencia', 'domiciliaciones', 'devoluciones', 'si-se-cancela-una-cuota', 'congelar-una-cuota'] as const satisfies readonly CajonId[];
 
 type FilaDeCobros = Extract<(typeof FILAS_A_OTRA_PANTALLA)[number], { seccion: 'cobros' }>;
 const esDeCobros = (f: (typeof FILAS_A_OTRA_PANTALLA)[number]): f is FilaDeCobros => f.seccion === 'cobros';
@@ -39,6 +40,8 @@ const ICONOS_OTRA_PANTALLA: Record<FilaDeCobros['id'], typeof Package> = { 'fila
 export function SeccionCobros({ showToast }: { showToast: (m: string) => void }) {
   const { studio, dataLoaded, planesTarifa, codigosDescuento } = useStudio();
   const { cajon, abrir, cerrar } = useCajonAbierto(CAJONES);
+  // Alias/CBU para pagos por transferencia (solo Argentina): lo lee y lo guarda el servidor.
+  const transferencia = useTransferencia();
   function guardado(texto: string) {
     cerrar();
     showToast(texto);
@@ -87,6 +90,10 @@ export function SeccionCobros({ showToast }: { showToast: (m: string) => void })
           />
         )}
         <FilaAjuste id="cuando-se-cobra-la-cuota" icono={CalendarClock} valor={cargado ? resumenCobroDia1(cargado) : null} onAbrir={abrir} />
+        {/* Pago por transferencia: solo Argentina (lib/locale.ts). */}
+        {!FUNCIONES_DE_ESPANA && (
+          <FilaAjuste id="transferencia" icono={Banknote} valor={resumenTransferencia(transferencia.estado)} onAbrir={abrir} />
+        )}
         {/* Remesas SEPA: solo España (lib/locale.ts). */}
         {FUNCIONES_DE_ESPANA && (
           <FilaAjuste id="domiciliaciones" icono={Landmark} valor={cargado ? resumenDomiciliaciones(cargado) : null} onAbrir={abrir} />
@@ -127,6 +134,9 @@ export function SeccionCobros({ showToast }: { showToast: (m: string) => void })
       </CajonAjuste>
       <CajonAjuste id="cuando-se-cobra-la-cuota" abierto={cajon === 'cuando-se-cobra-la-cuota'} onCerrar={cerrar}>
         <FormCobroDia1 {...props} />
+      </CajonAjuste>
+      <CajonAjuste id="transferencia" abierto={cajon === 'transferencia'} onCerrar={cerrar}>
+        <FormPagoTransferencia estado={transferencia.estado} onGuardadoEstado={transferencia.setEstado} onGuardado={guardado} />
       </CajonAjuste>
       <CajonAjuste id="domiciliaciones" abierto={cajon === 'domiciliaciones'} onCerrar={cerrar}>
         <FormDomiciliaciones {...props} />

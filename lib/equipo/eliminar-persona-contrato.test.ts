@@ -286,6 +286,7 @@ const COLUMNAS_NOMBRE_DECIDIDAS: Record<string, string> = {
   'regalos_mercadopago.comprador_nombre': 'fuera: quien paga un regalo con Mercado Pago (un tercero, normalmente cliente), como tarjetas_regalo',
   'regalos_mercadopago.destinatario_nombre': 'fuera: quien recibe ese regalo (un tercero), como tarjetas_regalo',
   'comprobantes_arca.receptor_nombre': 'fuera: el receptor de un comprobante de ARCA (cliente), fiscal, como facturas',
+  'transferencias_avisadas.resuelto_por_nombre': 'fuera: quién del equipo confirmó o rechazó una transferencia; constancia de un cobro que se conserva, como la auditoría de dinero',
   'mercadopago_config.cuenta_nombre': 'fuera: el nombre de la cuenta de Mercado Pago conectada del ESTUDIO, no de una persona del equipo',
   'plataforma_auditoria.actor_nombre': 'fuera: equipo de Centra, no del estudio',
   'sales_leads.estudio_nombre': 'fuera: prospección de Centra',

@@ -1,4 +1,5 @@
 import { conMoneda } from '../moneda.ts';
+import { datosTransferenciaDeFila } from '../transferencia/reglas.ts';
 import { estudioCobraConMercadoPago } from '../mercadopago/cuenta.ts';
 import 'server-only';
 import { after } from 'next/server';
@@ -513,6 +514,9 @@ function studioPublico(r: RowStudios) {
     // cualquier integración de Connect), pero SIN esta línea el checkout
     // embebido se rompería en silencio con `stripeAccountId: undefined`.
     stripeAccountId: r.stripe_account_id ?? null,
+    // Pago por transferencia (Argentina): alias/CBU y titular, para que la alumna pague un recibo desde su banco y
+    // avise. Es lo que el estudio quiere que vea cualquiera que le pague; sin titular o sin alias ni CBU, `null`.
+    transferencia: datosTransferenciaDeFila(r),
   };
 }
 

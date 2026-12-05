@@ -36,6 +36,8 @@ import { MONEDA } from '@/lib/moneda';
 import { configDelEstudio } from '@/lib/mercadopago/cuenta';
 import { cuotasConDebito } from '@/lib/mercadopago/debito-cuota-lectura';
 import { loCobraElDebito } from '@/lib/mercadopago/debito-cuota-reglas';
+import { transferenciasSinRevisar } from '@/lib/billing/cobro-recibo-alumna-servidor';
+import { MENSAJE_EN_REVISION_CHECKOUT } from '@/lib/transferencia/reglas';
 import { hoyEnEstudio } from '@/lib/utils';
 import { crearPreferencia } from '@/lib/mercadopago/api';
 import { nuevoIdCompra, referenciaDeCompra, referenciaDeRecibo, urlsDeClase } from '@/lib/mercadopago/referencia';
@@ -107,6 +109,10 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
   }
   if (recibo.cobro_mostrador_pi || recibo.cobro_mostrador_checkout_session_id) {
     return NextResponse.json({ error: MENSAJE_PAGO_ONLINE_CON_COBRO_DE_LA_CAJA }, { status: 409 });
+  }
+  // Avisó que lo pagó por transferencia y el estudio lo está revisando: pagarlo también acá sería pagarlo dos veces.
+  if (recibo.socio_id && (await transferenciasSinRevisar(admin, studioId, recibo.socio_id as string)).has(reciboId)) {
+    return NextResponse.json({ error: MENSAJE_EN_REVISION_CHECKOUT, codigo: 'transferencia-en-revision' }, { status: 409 });
   }
   if (recibo.es_renovacion === true && recibo.suscripcion_id) {
     const { data: cuota, error: errCuota } = await admin.from('suscripciones')

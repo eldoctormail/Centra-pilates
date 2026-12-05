@@ -36,6 +36,18 @@ export interface EstudioCobroAlumna {
 }
 
 const ESTADOS_DEUDA = ['PENDIENTE', 'FALLIDO', 'DEVUELTO'];
+
+/** Los recibos de esta alumna con un aviso de transferencia PENDIENTE. Si no se puede leer, ninguno. */
+export async function transferenciasSinRevisar(admin: SupabaseClient, studioId: string, socioId: string): Promise<Set<string>> {
+  try {
+    const { data, error } = await admin.from('transferencias_avisadas').select('recibo_id')
+      .eq('studio_id', studioId).eq('socio_id', socioId).eq('estado', 'PENDIENTE');
+    if (error || !data) return new Set();
+    return new Set((data as { recibo_id: string }[]).map((x) => x.recibo_id));
+  } catch {
+    return new Set();
+  }
+}
 const vacio = { data: [] as Record<string, unknown>[], error: null };
 
 /**
@@ -69,6 +81,9 @@ export async function contextoCobroAlumna(
   const pagableOnline = Boolean(p.estudio.stripe_account_id) || conMercadoPago;
   // Débito automático (solo con Mercado Pago y si debe algo). Tolerante: si no se puede leer, ninguno (se le ofrece pagar).
   const debitosMp = conMercadoPago && deudas.length > 0 ? await cuotasConDebito(admin, p.studioId, p.socioId) : undefined;
+  // Avisos de transferencia sin revisar. Tolerante como el débito: si no se puede leer (p. ej. la migración aún no se
+  // aplicó), ninguno; el mostrador igual ve el aviso y el cobro a mano no admite dos veces el mismo recibo.
+  const transferenciasEnRevision = deudas.length > 0 ? await transferenciasSinRevisar(admin, p.studioId, p.socioId) : undefined;
   return {
     pagableOnline,
     socio: p.socio,
@@ -80,6 +95,7 @@ export async function contextoCobroAlumna(
       .filter((x) => typeof x.recibo_id === 'string').map((x) => [x.recibo_id as string, x.estado as string])),
     hoy: p.hoy,
     ...(debitosMp && debitosMp.size > 0 ? { debitosMp } : {}),
+    ...(transferenciasEnRevision && transferenciasEnRevision.size > 0 ? { transferenciasEnRevision } : {}),
   };
 }
 

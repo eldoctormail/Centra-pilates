@@ -92,6 +92,8 @@ export interface ConteosEstudio {
    * plazo de ley: el de arrepentimiento, 10 días corridos desde la compra.
    */
   pedidosConsumidor?: number | null;
+  /** Argentina: avisos «ya transferí» de las alumnas que nadie confirmó ni rechazó (Cobros). */
+  transferenciasPorConfirmar?: number | null;
   /**
    * Falta el NIF del estudio: sin él no sale ninguna factura (factura siempre,
    * 2-oct-2026). Cobros que se quedaron sin la suya por eso; 1 si aún no hay
@@ -206,6 +208,9 @@ const LINEAS: DefLinea[] = [
   // si nadie lo revisa en 24 h, lo revisa Centra. Se decide en su tarjeta.
   { id: 'pedidosConsumidor', bandeja: 'decidir', href: '/clientas/pedidos',
     uno: 'Un pedido de arrepentimiento o de baja por atender', varios: n => `${n} pedidos de arrepentimiento o de baja por atender` },
+  // Una alumna cree haber pagado y su recibo no se puede volver a pagar hasta que alguien mire el banco.
+  { id: 'transferenciasPorConfirmar', bandeja: 'decidir', href: '/cobros?tab=deudas#transferencias',
+    uno: 'Una transferencia por confirmar', varios: n => `${n} transferencias por confirmar` },
   { id: 'denunciasPorRevisar', bandeja: 'decidir', href: null,
     uno: 'Una denuncia de la app por revisar', varios: n => `${n} denuncias de la app por revisar` },
   // Lo primero que tiene que poner: sin NIF, ningún cobro saca su factura.

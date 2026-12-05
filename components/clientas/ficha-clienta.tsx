@@ -21,6 +21,7 @@ import type { PlanTarifa } from '@/lib/types';
 import { diferenciaCambioPlan, prorrateoDeAlta, type DiferenciaCambioPlan } from '@/lib/billing/prorrateo';
 import { ETIQUETA_GENERO, GENEROS, etiquetaFija, generoDe, mayuscula, trato, type Genero } from '@/lib/genero';
 import { textoRetiro } from '@/lib/socios/consentimiento-retirado';
+import { DIAS_AVISO as DIAS_APTO, estadoApto, fechaApto, textoPastillaApto } from '@/lib/apto-fisico/reglas';
 import { anularClaseSueltaPorCuota, borrarContacto, consultarRetiroMarketing, enviarEmailBienvenida, enviarEmailCampana, obtenerComunicacionesSocio, obtenerPagosHistoricosSocio, reactivarBuzonRoto, type ComunicacionFicha } from '@/lib/api-client';
 import { atajosDeRenovacion, puedeCambiarFechaRenovacion } from '@/lib/cobros/fecha-renovacion-reglas';
 import { useRol, puedeVerFichaClinica, puedeVerSemaforo, semaforoDesdeServidor, puedeMoverDinero, puedeVerFinanzas, puedeGestionarClientas, puedeVerDatosPrivadosSocia, puedeVerAuditoriaFinanciera, puedeGestionarCalendario, puedeBorrarDatosClienta, puedeVerNotasInternas } from '@/lib/permisos';
@@ -406,9 +407,9 @@ export function FichaClienta({ id, modo = 'pagina' }: {
   const [msgForm, setMsgForm] = useState({ asunto: '', cuerpo: '' });
   const [enviandoMsg, setEnviandoMsg] = useState(false);
   const [editForm, setEditForm] = useState<{
-    nombre: string; apellidos: string; email: string; telefono: string; nif: string; genero: Genero | '';
+    nombre: string; apellidos: string; email: string; telefono: string; nif: string; genero: Genero | ''; aptoFisicoVence: string;
     camposExtra: Record<string, string | number | boolean | null>;
-  }>({ nombre: '', apellidos: '', email: '', telefono: '', nif: '', genero: '', camposExtra: {} });
+  }>({ nombre: '', apellidos: '', email: '', telefono: '', nif: '', genero: '', aptoFisicoVence: '', camposExtra: {} });
   // `esRenovacion` sin marcar por defecto: un cobro suelto es una venta, no una renovación del plan.
 
   // ── Historial real de comunicaciones (comunicaciones_socio) ─────────────────
@@ -692,6 +693,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       telefono: socio!.telefono ?? '',
       nif: socio!.nif ?? '',
       genero: generoDe(socio!.genero) ?? '',
+      aptoFisicoVence: socio!.aptoFisicoVence ?? '',
       camposExtra: socio!.camposExtra ?? {},
     });
     setShowEdit(true);
@@ -707,6 +709,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       telefono: editForm.telefono || null,
       nif: editForm.nif || null,
       genero: editForm.genero || null,
+      aptoFisicoVence: editForm.aptoFisicoVence || null,
       camposExtra: editForm.camposExtra,
     }, { puedeVerPrivados: veDatosPrivados, original: socio }));
     // El diálogo solo se cierra si de verdad se guardó: cerrarlo con el error
@@ -1008,6 +1011,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
   const estadoEsta = estadosTodas.porSocio.get(id) ?? null;
   const aviso = avisoDe(id);
   const hoyTxt = hoyISO ?? localDate(now);
+  const textoApto = textoPastillaApto(estadoApto(socio.aptoFisicoVence, hoyTxt));
 
   // Los contactos apuntados a mano (tipo 'contacto'), del más reciente al más antiguo.
   const contactosSuyos: ContactoApuntado[] = comunicaciones
@@ -1336,6 +1340,16 @@ export function FichaClienta({ id, modo = 'pagina' }: {
             <>
               {estadoEsta && <PastillaEstado estado={estadoEsta.estado} desde={textoDesde(estadoEsta, hoyTxt, { baja: bajasSuyas.find(b => !b.altaEn) })} grande />}
               {aviso && <PastillaAviso aviso={aviso} ella={t.ella} />}
+              {textoApto && (
+                <span
+                  data-testid="pastilla-apto-fisico"
+                  title={socio.aptoFisicoVence ? `Apto físico válido hasta el ${fechaApto(socio.aptoFisicoVence)}` : undefined}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-warning/10 px-2.5 py-1 text-[12.5px] font-medium text-warning"
+                >
+                  <HeartPulse size={13} aria-hidden />
+                  {textoApto}
+                </span>
+              )}
               {plazaFijaViva && (
                 <span
                   data-testid="etiqueta-clienta-fija"
@@ -2714,6 +2728,18 @@ export function FichaClienta({ id, modo = 'pagina' }: {
             </FF>
             <p className="-mt-2 text-[11px] text-muted-foreground">
               Solo cambia cómo se escribe en el panel («cliente»/«cliente», «cliente»/«alumno»). Sin indicar, en femenino.
+            </p>
+            <FF label="Apto físico: vale hasta">
+              <input
+                type="date"
+                data-testid="editar-apto-fisico"
+                className={inputCls}
+                value={editForm.aptoFisicoVence}
+                onChange={e => setEditForm(f => ({ ...f, aptoFisicoVence: e.target.value }))}
+              />
+            </FF>
+            <p className="-mt-2 text-[11px] text-muted-foreground">
+              Te avisamos a vos y a ella {DIAS_APTO} días antes y el día que vence. Vacío, sin avisos.
             </p>
             <div className="grid grid-cols-2 gap-4">
               <FF label="Teléfono">

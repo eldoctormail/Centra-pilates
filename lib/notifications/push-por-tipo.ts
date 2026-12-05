@@ -49,6 +49,7 @@ export const PUSH_POR_TIPO: Record<RolConPushPorTipo, GrupoPush[]> = {
         { evento: EVENTOS.CLASE_FIJA_TERMINA_PRONTO, titulo: 'Tu clase fija termina pronto', detalle: 'Para que sepas cuándo termina y puedas ampliarla o volver a pedirla' },
         { evento: EVENTOS.RECUPERACION_OTORGADA, titulo: 'Clases para recuperar' },
         { evento: EVENTOS.VALORAR_CLASE, titulo: 'Valorar la clase después de ir' },
+        { evento: EVENTOS.APTO_FISICO_VENCE, titulo: 'Tu apto físico vence', detalle: '15 días antes y el día que vence' },
       ],
     },
     {
@@ -68,6 +69,7 @@ export const PUSH_POR_TIPO: Record<RolConPushPorTipo, GrupoPush[]> = {
         { evento: EVENTOS.PAGO_PENALIZACION, titulo: 'Cargo por cancelación tardía' },
         { evento: EVENTOS.RENOVACION_SIN_TARJETA, titulo: 'Renovación pendiente de pago' },
         { evento: EVENTOS.SUSCRIPCION_PRECIO_SUBE, titulo: 'Cambio de precio de tu cuota' },
+        { evento: EVENTOS.TRANSFERENCIA_RECHAZADA, titulo: 'Tu estudio no encontró una transferencia' },
       ],
     },
     {
