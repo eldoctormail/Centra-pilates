@@ -31,9 +31,19 @@ La app de Android es la misma carcasa de Capacitor que la de iOS
 5. Play Protect puede decir que no conoce la app: «Más detalles › Instalar de
    todas formas».
 
+La primera vez que se abre pide la **dirección del servidor**, con el puerto
+(por ejemplo `http://192.168.0.10:3000`; viene escrita la de compilación). Se
+guarda en el celular. Si un día no conecta, la pantalla de «Sin conexión» tiene
+«Cambiar servidor»: no hace falta recompilar cuando cambia la IP. Si conecta a
+un servidor equivocado, Ajustes › Apps › Centra › Almacenamiento › Borrar datos
+la deja como recién instalada. Esto existe SOLO en la APK de prueba
+(`ServidorPlugin.java`, `BuildConfig.DEBUG`): la de la tienda abre siempre la
+dirección con la que se compiló.
+
 ⚠️ Solo anda **con el celular en la misma wifi que el servidor**: una IP
-`192.168.x.x` no se ve desde datos móviles ni desde otra red. Si cambia la IP del
-servidor, hay que volver a correr el workflow con la nueva.
+`192.168.x.x` no se ve desde datos móviles ni desde otra red. Y tiene que ser la
+IP de la máquina en la wifi, no la de Docker (`172.17.x.x`/`172.18.x.x` son la
+red interna de Docker y el celular no las ve).
 
 Una versión nueva se instala encima de la anterior (cada build sube el número).
 

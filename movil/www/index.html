@@ -78,6 +78,15 @@
       cursor: pointer;
     }
     button:disabled { opacity: 0.6; }
+    form { margin: 24px 0 0; text-align: left; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+    input {
+      width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--borde); background: transparent; color: var(--tinta);
+      -webkit-user-select: text; user-select: text;
+    }
+    form button { width: 100%; margin-top: 12px; }
+    button.secundario { background: transparent; color: var(--tinta); border: 1px solid var(--borde); }
   </style>
 </head>
 <body>
@@ -101,6 +110,15 @@
       <p class="nota">Guardadas en este iPhone. Pueden haber cambiado desde la última vez que abriste la app.</p>
     </section>
     <button type="button" id="reintentar">Volver a intentarlo</button>
+    <!-- Solo en la APK de prueba de Android (ServidorPlugin): elegir el servidor
+         sin recompilar. En iOS y en la app de la tienda no aparece. -->
+    <form id="servidor" hidden novalidate>
+      <label for="servidor-url">Dirección del servidor</label>
+      <input id="servidor-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://192.168.0.10:3000">
+      <p class="nota" id="servidor-error" role="alert"></p>
+      <button type="submit" id="servidor-guardar">Conectar</button>
+      <button type="button" id="servidor-cambiar" class="secundario" hidden>Cambiar servidor</button>
+    </form>
   </main>
   <script>
     // La carcasa deja el logo del arranque hasta que alguien lo quita.
@@ -138,12 +156,62 @@
         .then(function (r) { if (r && r.json) pintarClases(r.json); })
         .catch(function () {});
     } catch (e) {}
+    var destino = 'https://www.tentare.app/app';
     var boton = document.getElementById('reintentar');
     boton.addEventListener('click', function () {
       boton.disabled = true;
       boton.textContent = 'Abriendo…';
-      window.location.replace('https://www.tentare.app/app');
+      window.location.replace(destino);
     });
+
+    // APK de prueba de Android: el servidor se elige aquí (ServidorPlugin.java).
+    // Sin ninguno guardado, esta página es la de arranque y lo pide; con uno que
+    // no contesta, es la de «Sin conexión» y ofrece cambiarlo.
+    var servidor = null;
+    try { servidor = window.Capacitor.Plugins.Servidor; } catch (e) {}
+    if (servidor) {
+      Promise.resolve().then(function () { return servidor.leer(); }).then(function (r) {
+        if (!r || !r.editable) return;
+        var form = document.getElementById('servidor');
+        var campo = document.getElementById('servidor-url');
+        var error = document.getElementById('servidor-error');
+        var guardar = document.getElementById('servidor-guardar');
+        var cambiar = document.getElementById('servidor-cambiar');
+        campo.value = r.url || r.porDefecto || '';
+        form.hidden = false;
+        if (r.url) {
+          // Hay servidor y no contestó: el formulario queda plegado tras «Cambiar servidor».
+          destino = r.url + '/app';
+          document.getElementById('explicacion').textContent =
+            'No pudimos abrir ' + r.url + '. Comprobá que el celular está en la misma wifi que el servidor.';
+          [campo, guardar, document.querySelector('label[for="servidor-url"]')].forEach(function (n) { n.hidden = true; });
+          cambiar.hidden = false;
+          cambiar.addEventListener('click', function () {
+            [campo, guardar, document.querySelector('label[for="servidor-url"]')].forEach(function (n) { n.hidden = false; });
+            cambiar.hidden = true;
+            campo.focus();
+          });
+        } else {
+          document.querySelector('h1').textContent = 'Conectar con Centra';
+          document.getElementById('explicacion').textContent =
+            'Escribí la dirección de tu servidor, con el puerto. El celular tiene que estar en la misma wifi.';
+          boton.hidden = true;
+        }
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          error.textContent = '';
+          var url = campo.value.trim().replace(/\/+$/, '');
+          if (url && !/^https?:\/\//i.test(url)) url = 'http://' + url;
+          guardar.disabled = true;
+          guardar.textContent = 'Conectando…';
+          servidor.guardar({ url: url }).catch(function (e) {
+            error.textContent = (e && e.message) || 'No se pudo guardar.';
+            guardar.disabled = false;
+            guardar.textContent = 'Conectar';
+          });
+        });
+      }).catch(function () {});
+    }
   </script>
 </body>
 </html>
