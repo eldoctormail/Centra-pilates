@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mensajeDeudaWhatsApp } from './mensaje-deuda.ts';
+import { enlacePagosEnLaApp, mensajeDeudaWhatsApp } from './mensaje-deuda.ts';
 import { formatEuro } from '../utils.ts';
 
 test('un recibo: el nombre de pila, el estudio, el importe y el concepto entero', () => {
@@ -16,7 +16,16 @@ test('dos recibos se nombran; más, se cuentan; el total es la suma', () => {
   assert.match(tres, /\(3 recibos\)/);
 });
 
-test('nunca promete un enlace para pagar (no existe)', () => {
+test('sin enlace de la app (el estudio no cobra online), no promete pagar por enlace', () => {
   const m = mensajeDeudaWhatsApp({ nombre: 'Ana', estudio: 'E', recibos: [{ concepto: 'x', importe: 10 }] });
   assert.doesNotMatch(m, /enlace/i);
+});
+
+test('con el estudio cobrando online, el enlace a Pagos de su app y recepción como alternativa', () => {
+  const enlace = enlacePagosEnLaApp('https://app.centra.com.ar/', 'pilates-sur');
+  assert.equal(enlace, 'https://app.centra.com.ar/portal/pilates-sur/pagos');
+  const m = mensajeDeudaWhatsApp({ nombre: 'Ana López', estudio: 'Pilates Sur', recibos: [{ concepto: 'Diciembre', importe: 30000 }], enlaceApp: enlace });
+  assert.ok(m.includes(`Lo podés pagar desde la app, en Pagos: ${enlace} .`), m);
+  assert.match(m, /recepción/);
+  assert.doesNotMatch(m, /¿Te viene bien pasarte/);
 });

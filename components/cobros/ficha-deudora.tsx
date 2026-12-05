@@ -5,7 +5,7 @@
 // SOLO los botones que funcionan para ella. Al lado de la lista desde 1180 px; en
 // un cajón o una hoja por debajo (lo decide quien la pinta).
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle, Banknote, Building2, CalendarClock, ChevronRight, CreditCard, Link2, Loader2, MessageCircle, X,
@@ -19,6 +19,7 @@ import { TEXTO_PEDIR_TARJETA } from '@/lib/cobros/medio-de-cobro';
 import { mensajeDeudaWhatsApp } from '@/lib/cobros/mensaje-deuda';
 import { resumenDeLote, textoLoteCobrado } from '@/lib/cobros/marcar-cobrado';
 import { enlaceWhatsApp } from '@/lib/decision/mensajes-socia';
+import { authHeader } from '@/lib/api-client';
 import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { CifraPrivada } from '@/components/ui/cifra-privada';
 import { DialogoMetodoCobro } from './dialogo-metodo-cobro';
@@ -27,6 +28,23 @@ import { PastillaEstado } from './piezas';
 import type { AccionesRecibo, AvisosCobros } from './use-acciones-recibo';
 import type { DatosCobros } from './use-datos-cobros';
 import { METODO_MOVIL } from '@/lib/cobros/metodo-movil';
+
+// El enlace a «Pagos» de la app, si el estudio cobra online: una lectura por estudio y
+// carga del panel (no cambia mientras se cobra). Si falla, `null` y se vuelve a pedir la
+// próxima vez: el mensaje manda a recepción, como antes.
+const enlacesApp = new Map<string, Promise<string | null>>();
+function leerEnlacePagoEnLaApp(studioId: string): Promise<string | null> {
+  const ya = enlacesApp.get(studioId);
+  if (ya) return ya;
+  const p = (async () => {
+    const res = await fetch('/api/cobros/pago-en-la-app', { headers: await authHeader() });
+    if (!res.ok) { enlacesApp.delete(studioId); return null; }
+    const j = await res.json().catch(() => null) as { enlace?: unknown } | null;
+    return typeof j?.enlace === 'string' ? j.enlace : null;
+  })().catch(() => { enlacesApp.delete(studioId); return null; });
+  enlacesApp.set(studioId, p);
+  return p;
+}
 
 export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
   grupo: GrupoDeDeuda<Recibo>;
@@ -38,6 +56,14 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
   const { studio, cobrarRecibosDeUnaClienta } = useStudio();
   const [eligiendo, setEligiendo] = useState(false);
   const [cobrando, setCobrando] = useState(false);
+  const [enlaceApp, setEnlaceApp] = useState<string | null>(null);
+  const studioId = studio?.id ?? null;
+  useEffect(() => {
+    if (!studioId) return;
+    let vivo = true;
+    void leerEnlacePagoEnLaApp(studioId).then(e => { if (vivo) setEnlaceApp(e); });
+    return () => { vivo = false; };
+  }, [studioId]);
   const socio = datos.socioDe(grupo.socioId);
   const nombre = datos.nombreDe(grupo.socioId);
   const esClienta = grupo.tipo === 'CLIENTA' && !!socio;
@@ -61,7 +87,7 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
   const seCobraSolo = reintentos.find(({ x }) => x?.tipo === 'SE_COBRA_SOLO');
   const noSeCobraSolo = reintentos.find(({ x }) => x?.tipo === 'NO_SE_COBRA_SOLO');
 
-  const mensaje = esClienta ? mensajeDeudaWhatsApp({ nombre, estudio: studio?.nombre ?? 'el estudio', recibos: grupo.recibos }) : null;
+  const mensaje = esClienta ? mensajeDeudaWhatsApp({ nombre, estudio: studio?.nombre ?? 'el estudio', recibos: grupo.recibos, enlaceApp }) : null;
   const whatsapp = esClienta && mensaje ? enlaceWhatsApp(socio.telefono, mensaje) : null;
 
   async function cobrarTodo(metodo: MetodoCobro) {
