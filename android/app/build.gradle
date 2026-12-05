@@ -22,6 +22,10 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    buildFeatures {
+        // MainActivity y ServidorPlugin miran BuildConfig.DEBUG.
+        buildConfig = true
+    }
     buildTypes {
         release {
             minifyEnabled false
