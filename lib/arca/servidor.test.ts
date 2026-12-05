@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 process.env.INTEGRACIONES_CLAVE_CIFRADO = randomBytes(32).toString('base64');
 
-const { emitirFactura, generarPedido, guardarCertificado, guardarDatos, leerConfig, listarComprobantes } = await import('./servidor.ts');
+const { emitirFactura, emitirNotaCredito, generarPedido, guardarCertificado, guardarDatos, leerConfig, listarComprobantes } = await import('./servidor.ts');
 
 // ─── Una base en memoria con lo justo de supabase-js ─────────────────────────
 type Fila = Record<string, unknown>;
@@ -29,7 +29,7 @@ function falsoAdmin(): SupabaseClient {
         if (tabla === 'comprobantes_arca') {
           const vivos = filas().filter(f => f.estado !== 'RECHAZADO');
           const dupNum = vivos.some(f => f.studio_id === fila.studio_id && f.entorno === fila.entorno && f.punto_venta === fila.punto_venta && f.tipo_cbte === fila.tipo_cbte && f.numero === fila.numero);
-          const dupRec = vivos.some(f => f.recibo_id === fila.recibo_id && f.entorno === fila.entorno && [1, 6, 11].includes(f.tipo_cbte as number));
+          const dupRec = [1, 6, 11].includes(fila.tipo_cbte as number) && vivos.some(f => f.recibo_id === fila.recibo_id && f.entorno === fila.entorno && [1, 6, 11].includes(f.tipo_cbte as number));
           if (dupNum || dupRec) return { data: null, error: { code: '23505', message: 'duplicate' } };
         }
         filas().push(fila);
@@ -245,4 +245,47 @@ test('cambiar de entorno pide un certificado nuevo', async () => {
   const c = await leerConfig(admin, S);
   assert.equal(c?.certificadoPem, null);
   assert.ok(c?.clavePem);
+});
+
+test('nota de crédito: anula lo devuelto de un recibo facturado, una sola vez', async () => {
+  await configurar('RESPONSABLE_INSCRIPTO');
+  const f = await emitirFactura(admin, { studioId: S, reciboId: 'r1', receptor: CF, fetch: fetchArca });
+  assert.ok(f.ok && f.comprobante.tipoCbte === 6);
+  // Sin devolución no hace falta.
+  const nada = await emitirNotaCredito(admin, { studioId: S, reciboId: 'r1', fetch: fetchArca });
+  assert.ok(!nada.ok && nada.status === 409);
+
+  // Devolución parcial: nota B (8) por lo devuelto, con IVA incluido y la factura asociada.
+  tablas.recibos[0].importe_devuelto = 6050;
+  const cuerpos: string[] = [];
+  const espia = (url: string, init: { headers: Record<string, string>; body: string }) => { cuerpos.push(init.body); return fetchArca(url, init); };
+  const nc = await emitirNotaCredito(admin, { studioId: S, reciboId: 'r1', fetch: espia });
+  assert.ok(nc.ok);
+  if (!nc.ok) return;
+  assert.equal(nc.comprobante.tipoCbte, 8);
+  assert.equal(nc.comprobante.numero, 1);
+  assert.equal(nc.comprobante.total, 6050);
+  assert.equal(nc.comprobante.neto, 5000);
+  assert.equal(nc.comprobante.iva, 1050);
+  const solicitud = cuerpos.find(c => c.includes('<ar:FeCAEReq>')) ?? '';
+  assert.match(solicitud, /<ar:CbtesAsoc><ar:CbteAsoc><ar:Tipo>6<\/ar:Tipo><ar:PtoVta>3<\/ar:PtoVta><ar:Nro>1<\/ar:Nro>/);
+  assert.ok(solicitud.indexOf('<ar:CbtesAsoc>') < solicitud.indexOf('<ar:Iva>'), 'CbtesAsoc va antes de Iva');
+
+  // Repetir no emite otra.
+  const otra = await emitirNotaCredito(admin, { studioId: S, reciboId: 'r1', fetch: fetchArca });
+  assert.ok(otra.ok && otra.comprobante.numero === 1);
+  assert.equal(arca.caes, 2);
+
+  // Se devuelve el resto: otra nota solo por la diferencia.
+  tablas.recibos[0].importe_devuelto = 12100;
+  const resto = await emitirNotaCredito(admin, { studioId: S, reciboId: 'r1', fetch: fetchArca });
+  assert.ok(resto.ok && resto.comprobante.numero === 2 && resto.comprobante.total === 6050);
+});
+
+test('nota de crédito sin factura emitida: no se emite', async () => {
+  await configurar();
+  tablas.recibos[0].importe_devuelto = 100;
+  const nc = await emitirNotaCredito(admin, { studioId: S, reciboId: 'r1', fetch: fetchArca });
+  assert.ok(!nc.ok && nc.status === 409);
+  assert.equal(arca.caes, 0);
 });

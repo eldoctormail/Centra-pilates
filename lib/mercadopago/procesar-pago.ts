@@ -316,9 +316,23 @@ async function entregarCompra(admin: SupabaseClient, pago: PagoMercadoPago, stud
     });
   }
 
-  await admin.from('compras_mercadopago')
+  const { data: marcada, error: errMarca } = await admin.from('compras_mercadopago')
     .update({ estado: 'pagada', payment_id: String(pago.id), actualizado_en: new Date().toISOString() })
-    .eq('id', compraId).neq('estado', 'pagada');
+    .eq('id', compraId).neq('estado', 'pagada').select('id');
+  if (errMarca) return resp({ error: 'No se pudo marcar la compra pagada' }, { status: 503 });
+  if (!marcada?.length) {
+    // Otro pago la marcó entre medias (dos pagos casi a la vez de la misma compra):
+    // la entrega es idempotente y no se repitió, pero este cobro sobra.
+    const { data: ahora } = await admin.from('compras_mercadopago').select('payment_id').eq('id', compraId).maybeSingle();
+    const primerPago = (ahora?.payment_id as string | null) ?? null;
+    if (primerPago && primerPago !== String(pago.id)) {
+      Sentry.captureMessage('[mercadopago/webhook] segundo pago de una compra ya pagada: devolver en Mercado Pago', {
+        level: 'error', tags: etiquetas, extra: { paymentId: pago.id, studioId, compraId, primerPago, carrera: true },
+      });
+      await anotar(admin, pago, studioId, null, 'no_aplicable', `la compra ya se pagó con el pago ${primerPago}: devolver en Mercado Pago`, compraId);
+      return resp({ recibido: true, aplicado: false });
+    }
+  }
   const anotado = await anotar(admin, pago, studioId, entrega.reciboId, 'aplicado', null, compraId);
   return resp({ recibido: true, entregado: true, anotado });
 }

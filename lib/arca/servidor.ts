@@ -18,8 +18,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { clavesDelEntorno, cifrarCredencial, descifrarCredencial } from '../integraciones/cifrado-credenciales.ts';
 import { hoyEnEstudio } from '../utils.ts';
 import {
-  armarSolicitud, documentoDelReceptor, importes, letraDeFactura, letraDeTipo, numeroCompleto, cuitValido,
-  type CondicionEmisor, type EntornoArca, type Letra, type Solicitud,
+  armarSolicitud, documentoDelReceptor, esNotaCredito, faltaAcreditar, importes, letraDeFactura, letraDeTipo, numeroCompleto, cuitValido,
+  TIPO_NOTA_CREDITO, type CondicionEmisor, type Documento, type EntornoArca, type Importes, type Letra, type Solicitud,
 } from './reglas.ts';
 import { ArcaSinRespuesta, type Fetch } from './soap.ts';
 import { pedirTicket, ticketVigente } from './wsaa.ts';
@@ -309,45 +309,124 @@ export async function emitirFactura(admin: SupabaseClient, p: {
     const trasResolver = (await listarComprobantes(admin, p.studioId, c.entorno, [p.reciboId])).find(x => x.estado === 'EMITIDO' && [1, 6, 11].includes(x.tipoCbte));
     if (trasResolver) return { ok: true, comprobante: trasResolver };
 
-    const numero = (await ultimoAutorizado(p.fetch, c.entorno, cred, c.puntoVenta, tipoCbte)) + 1;
     const hoy = hoyEnEstudio(ahora);
-    const solicitud = armarSolicitud({
-      puntoVenta: c.puntoVenta, letra, numero, fecha: hoy,
+    return await numerarYPedirCae(admin, c, cred, p.fetch, {
+      reciboId: p.reciboId, letra, tipoCbte, receptorNombre: p.receptor.nombre, concepto: rec.concepto, documento: doc.valor,
+      condicionIva: p.receptor.condicionIva, importes: imp.valor, hoy,
       fechaServicio: rec.fecha_cobro ? hoyEnEstudio(new Date(rec.fecha_cobro)) : hoy,
-      documento: doc.valor, condicionIvaReceptor: p.receptor.condicionIva, importes: imp.valor,
+      queEs: 'la factura',
     });
-    const { data: fila, error: e2 } = await admin.from('comprobantes_arca').insert({
-      studio_id: p.studioId, recibo_id: p.reciboId, entorno: c.entorno, cuit_emisor: c.cuit,
-      punto_venta: c.puntoVenta, tipo_cbte: tipoCbte, numero, fecha: hoy,
-      doc_tipo: doc.valor.docTipo, doc_nro: doc.valor.docNro, condicion_iva_receptor: p.receptor.condicionIva,
-      receptor_nombre: p.receptor.nombre?.slice(0, 200) ?? null, concepto: rec.concepto?.slice(0, 300) ?? null,
-      imp_total: imp.valor.total, imp_neto: imp.valor.neto, imp_iva: imp.valor.iva, imp_op_ex: imp.valor.exento, alicuota: imp.valor.alicuota,
-      estado: 'PENDIENTE', solicitud,
-    }).select(COLUMNAS_CBTE).single();
-    if (e2) {
-      if ((e2 as { code?: string }).code === '23505') return { ok: false, status: 409, error: 'Se está emitiendo otra factura en este momento. Volvé a intentar en unos segundos.' };
-      throw e2;
+  } catch (err) {
+    const r = errorDeArca(err);
+    if (r) return r;
+    throw err;
+  }
+}
+
+/** Pasos 2 a 4: número siguiente, fila PENDIENTE con la solicitud entera y CAE. */
+async function numerarYPedirCae(admin: SupabaseClient, c: ConfigArca, cred: Credenciales, f: Fetch, d: {
+  reciboId: string; letra: Letra; tipoCbte: number; receptorNombre: string | null; concepto: string | null;
+  documento: Documento; condicionIva: number; importes: Importes; hoy: string; fechaServicio: string;
+  anula?: { tipoCbte: number; puntoVenta: number; numero: number; cuit: string; fecha: string };
+  queEs: 'la factura' | 'la nota de crédito';
+}): Promise<ResultadoEmitir> {
+  const numero = (await ultimoAutorizado(f, c.entorno, cred, c.puntoVenta, d.tipoCbte)) + 1;
+  const solicitud = armarSolicitud({
+    puntoVenta: c.puntoVenta, letra: d.letra, numero, fecha: d.hoy, fechaServicio: d.fechaServicio,
+    documento: d.documento, condicionIvaReceptor: d.condicionIva, importes: d.importes, anula: d.anula,
+  });
+  const { data: fila, error: e2 } = await admin.from('comprobantes_arca').insert({
+    studio_id: c.studioId, recibo_id: d.reciboId, entorno: c.entorno, cuit_emisor: c.cuit,
+    punto_venta: c.puntoVenta, tipo_cbte: d.tipoCbte, numero, fecha: d.hoy,
+    doc_tipo: d.documento.docTipo, doc_nro: d.documento.docNro, condicion_iva_receptor: d.condicionIva,
+    receptor_nombre: d.receptorNombre?.slice(0, 200) ?? null, concepto: d.concepto?.slice(0, 300) ?? null,
+    imp_total: d.importes.total, imp_neto: d.importes.neto, imp_iva: d.importes.iva, imp_op_ex: d.importes.exento, alicuota: d.importes.alicuota,
+    estado: 'PENDIENTE', solicitud,
+  }).select(COLUMNAS_CBTE).single();
+  if (e2) {
+    if ((e2 as { code?: string }).code === '23505') return { ok: false, status: 409, error: 'Se está emitiendo otro comprobante en este momento. Volvé a intentar en unos segundos.' };
+    throw e2;
+  }
+
+  let r;
+  try {
+    r = await solicitarCae(f, c.entorno, cred, solicitud);
+  } catch (err) {
+    if (err instanceof ArcaSinRespuesta) {
+      return { ok: false, status: 504, error: `ARCA no contestó. ${d.queEs === 'la factura' ? 'La factura' : 'La nota de crédito'} ${numeroCompleto(c.puntoVenta, numero)} quedó pendiente: volvé a intentar y se completa sola.` };
+    }
+    throw err;
+  }
+  if (r.resultado === 'A') {
+    await marcar(admin, fila.id, { estado: 'EMITIDO', cae: r.cae, cae_vto: r.caeVto, mensajes: r.mensajes, emitido_en: new Date().toISOString() });
+    return { ok: true, comprobante: { ...aComprobante(fila as FilaCbte), estado: 'EMITIDO', cae: r.cae, caeVto: r.caeVto, mensajes: r.mensajes } };
+  }
+  await marcar(admin, fila.id, { estado: 'RECHAZADO', mensajes: r.mensajes });
+  return { ok: false, status: 422, error: `ARCA rechazó ${d.queEs}: ${mensajeArca(r.mensajes) || 'sin motivo'}`, mensajes: r.mensajes };
+}
+
+function errorDeArca(err: unknown): ResultadoEmitir | null {
+  if (err instanceof ArcaSinRespuesta) return { ok: false, status: 504, error: 'ARCA no contestó. Probá de nuevo en unos minutos.' };
+  if (err instanceof ErrorArca) return { ok: false, status: 502, error: `ARCA devolvió un error: ${mensajeArca(err.mensajes) || err.message}`, mensajes: err.mensajes };
+  if (err instanceof ArcaNoDisponible) return { ok: false, status: 409, error: err.message };
+  return null;
+}
+
+/**
+ * Nota de crédito de lo devuelto de un recibo que ya tiene factura emitida
+ * (RG 4291: una devolución se documenta con nota de crédito asociada a la
+ * factura). Mismo orden que la factura; el importe es lo devuelto que aún no
+ * tiene nota (`faltaAcreditar`), con la letra, el receptor y la alícuota de la
+ * factura que anula.
+ */
+export async function emitirNotaCredito(admin: SupabaseClient, p: {
+  studioId: string; reciboId: string; fetch: Fetch; ahora?: Date;
+}): Promise<ResultadoEmitir> {
+  const ahora = p.ahora ?? new Date();
+  const c = await leerConfig(admin, p.studioId);
+  if (!c?.clavePem || !c.certificadoPem) return { ok: false, status: 409, error: 'La factura electrónica de ARCA no está configurada.' };
+
+  const { data: rec, error: e1 } = await admin.from('recibos')
+    .select('id, studio_id, estado, importe, importe_devuelto, fecha_cobro, concepto')
+    .eq('id', p.reciboId).eq('studio_id', p.studioId).maybeSingle();
+  if (e1) throw e1;
+  if (!rec) return { ok: false, status: 404, error: 'Recibo no encontrado.' };
+
+  const existentes = await listarComprobantes(admin, p.studioId, c.entorno, [p.reciboId]);
+  const factura = existentes.find(x => x.estado === 'EMITIDO' && [1, 6, 11].includes(x.tipoCbte));
+  if (!factura) return { ok: false, status: 409, error: 'Este recibo no tiene factura de ARCA emitida: no hace falta nota de crédito.' };
+  const letra = letraDeTipo(factura.tipoCbte) as Letra;
+  const tipoCbte = TIPO_NOTA_CREDITO[letra];
+
+  try {
+    const cred = await credenciales(admin, c, p.fetch, ahora);
+    await resolverPendientes(admin, c, cred, p.fetch, tipoCbte);
+
+    const notas = (await listarComprobantes(admin, p.studioId, c.entorno, [p.reciboId])).filter(x => esNotaCredito(x.tipoCbte));
+    const monto = faltaAcreditar({ importeDevuelto: Number(rec.importe_devuelto ?? 0), totalFactura: factura.total, notas: notas.map(n => n.total) });
+    if (monto <= 0) {
+      const ultima = notas.find(n => n.estado === 'EMITIDO');
+      if (ultima) return { ok: true, comprobante: ultima };
+      return { ok: false, status: 409, error: 'Este recibo no tiene nada devuelto: no hace falta nota de crédito.' };
     }
 
-    let r;
-    try {
-      r = await solicitarCae(p.fetch, c.entorno, cred, solicitud);
-    } catch (err) {
-      if (err instanceof ArcaSinRespuesta) {
-        return { ok: false, status: 504, error: `ARCA no contestó. La factura ${numeroCompleto(c.puntoVenta, numero)} quedó pendiente: volvé a intentar y se completa sola.` };
-      }
-      throw err;
-    }
-    if (r.resultado === 'A') {
-      await marcar(admin, fila.id, { estado: 'EMITIDO', cae: r.cae, cae_vto: r.caeVto, mensajes: r.mensajes, emitido_en: new Date().toISOString() });
-      return { ok: true, comprobante: { ...aComprobante(fila as FilaCbte), estado: 'EMITIDO', cae: r.cae, caeVto: r.caeVto, mensajes: r.mensajes } };
-    }
-    await marcar(admin, fila.id, { estado: 'RECHAZADO', mensajes: r.mensajes });
-    return { ok: false, status: 422, error: `ARCA rechazó la factura: ${mensajeArca(r.mensajes) || 'sin motivo'}`, mensajes: r.mensajes };
+    // La misma alícuota que la factura: exenta si la factura fue exenta.
+    const alicuota = letra === 'C' ? 0 : factura.exento > 0 && factura.iva === 0 ? 0 : (factura.alicuota ?? 0);
+    const imp = importes(monto, letra, alicuota);
+    if (!imp.ok) return { ok: false, status: 400, error: imp.error };
+
+    const hoy = hoyEnEstudio(ahora);
+    return await numerarYPedirCae(admin, c, cred, p.fetch, {
+      reciboId: p.reciboId, letra, tipoCbte, receptorNombre: factura.receptorNombre,
+      concepto: `Devolución: ${factura.concepto ?? rec.concepto ?? 'servicios'}`,
+      documento: { docTipo: factura.docTipo, docNro: factura.docNro }, condicionIva: factura.condicionIvaReceptor,
+      importes: imp.valor, hoy, fechaServicio: factura.fecha,
+      anula: { tipoCbte: factura.tipoCbte, puntoVenta: factura.puntoVenta, numero: factura.numero, cuit: c.cuit, fecha: factura.fecha },
+      queEs: 'la nota de crédito',
+    });
   } catch (err) {
-    if (err instanceof ArcaSinRespuesta) return { ok: false, status: 504, error: 'ARCA no contestó. Probá de nuevo en unos minutos.' };
-    if (err instanceof ErrorArca) return { ok: false, status: 502, error: `ARCA devolvió un error: ${mensajeArca(err.mensajes) || err.message}`, mensajes: err.mensajes };
-    if (err instanceof ArcaNoDisponible) return { ok: false, status: 409, error: err.message };
+    const r = errorDeArca(err);
+    if (r) return r;
     throw err;
   }
 }

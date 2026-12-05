@@ -29,7 +29,7 @@ export type IdAccionRecibo =
   | 'COBRAR' | 'COBRAR_SIN_ELLA' | 'EL_BANCO_LO_DEVOLVIO' | 'REINTENTAR_POR_EL_BANCO'
   | 'EL_BANCO_LO_HA_COBRADO' | 'NO_LLEGO_AL_BANCO' | 'LO_CIERRA_STRIPE'
   | 'VER_FACTURA' | 'HACERLE_FACTURA' | 'LE_HE_DEVUELTO_EL_DINERO' | 'DEVOLVER_DESDE_SU_FICHA' | 'ELIMINAR' | 'CAMBIAR_IMPORTE'
-  | 'FACTURA_ARCA' | 'VER_FACTURA_ARCA';
+  | 'FACTURA_ARCA' | 'VER_FACTURA_ARCA' | 'NOTA_CREDITO_ARCA' | 'VER_NOTA_CREDITO_ARCA';
 
 export interface AccionDeRecibo {
   id: IdAccionRecibo;
@@ -75,8 +75,13 @@ export interface ContextoDeAcciones {
    * Factura electrónica de ARCA (Argentina), si el estudio la tiene configurada.
    * `factura`: la que ya tiene el recibo («C 00003-00000042»), o null.
    * `pendiente`: se pidió y ARCA no contestó; emitir de nuevo la completa.
+   * `notaCredito`: con factura emitida, lo devuelto que aún no tiene nota de
+   * crédito (`falta`, en pesos), si hay una sin contestar y la última emitida.
    */
-  arca?: { factura: string | null; pendiente: boolean } | null;
+  arca?: {
+    factura: string | null; pendiente: boolean;
+    notaCredito?: { falta: number; pendiente: boolean; emitida: string | null };
+  } | null;
 }
 
 export function accionesDeRecibo(r: ReciboParaAcciones, ctx: ContextoDeAcciones): AccionDeRecibo[] {
@@ -140,8 +145,16 @@ export function accionesDeRecibo(r: ReciboParaAcciones, ctx: ContextoDeAcciones)
   if (s === 'COBRADO' || s === 'REEMBOLSADO') {
     if (ctx.arca) {
       // ARCA: la factura legal. Solo de lo cobrado del todo (una devolución pide nota de crédito).
-      if (ctx.arca.factura) acciones.push({ id: 'VER_FACTURA_ARCA', texto: `Ver factura ${ctx.arca.factura}` });
-      else if (s === 'COBRADO' && !(Number(r.importeDevuelto ?? 0) > 0)) {
+      if (ctx.arca.factura) {
+        acciones.push({ id: 'VER_FACTURA_ARCA', texto: `Ver factura ${ctx.arca.factura}` });
+        const nc = ctx.arca.notaCredito;
+        if (nc?.emitida) acciones.push({ id: 'VER_NOTA_CREDITO_ARCA', texto: `Ver nota de crédito ${nc.emitida}` });
+        if (nc && (nc.falta > 0 || nc.pendiente)) {
+          acciones.push(nc.pendiente
+            ? { id: 'NOTA_CREDITO_ARCA', texto: 'Completar la nota de crédito de ARCA', nota: 'Se pidió y ARCA no contestó: se completa sin duplicarla' }
+            : { id: 'NOTA_CREDITO_ARCA', texto: 'Emitir nota de crédito de ARCA', nota: 'Devolviste plata de un cobro facturado: la nota anula esa parte de la factura' });
+        }
+      } else if (s === 'COBRADO' && !(Number(r.importeDevuelto ?? 0) > 0)) {
         acciones.push(ctx.arca.pendiente
           ? { id: 'FACTURA_ARCA', texto: 'Completar la factura de ARCA', nota: 'Se pidió y ARCA no contestó: se completa sin duplicarla' }
           : { id: 'FACTURA_ARCA', texto: 'Emitir factura de ARCA', nota: 'Con CAE' });

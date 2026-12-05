@@ -18,7 +18,7 @@ import { hoyEnEstudio } from '@/lib/utils';
 import { emiteFacturas } from '@/lib/factura-automatica';
 import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
 import { useArca } from '@/components/arca/use-arca';
-import { letraDeTipo, numeroCompleto } from '@/lib/arca/reglas';
+import { faltaAcreditar, letraDeTipo, numeroCompleto } from '@/lib/arca/reglas';
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
@@ -101,13 +101,23 @@ export function useDatosCobros(): DatosCobros {
       return x?.tipo === 'SE_COBRA_SOLO' ? cuandoEnPalabras(x.cuando, hoy) : null;
     };
     // Factura de ARCA (Argentina): solo si el estudio la tiene lista.
-    const arcaDe = (reciboId: string) => {
+    const arcaDe = (r: Recibo) => {
       if (!arca.activa) return null;
-      const c = arca.porRecibo.get(reciboId);
+      const c = arca.porRecibo.get(r.id);
       if (!c) return { factura: null, pendiente: false };
-      return c.estado === 'EMITIDO'
-        ? { factura: `${letraDeTipo(c.tipoCbte) ?? ''} ${numeroCompleto(c.puntoVenta, c.numero)}`, pendiente: false }
-        : { factura: null, pendiente: true };
+      if (c.estado !== 'EMITIDO') return { factura: null, pendiente: true };
+      // Lo devuelto de un recibo facturado se anula con nota de crédito.
+      const notas = arca.notasPorRecibo.get(r.id) ?? [];
+      const falta = faltaAcreditar({ importeDevuelto: Number(r.importeDevuelto ?? 0), totalFactura: c.total, notas: notas.map(n => n.total) });
+      const emitida = notas.find(n => n.estado === 'EMITIDO');
+      return {
+        factura: `${letraDeTipo(c.tipoCbte) ?? ''} ${numeroCompleto(c.puntoVenta, c.numero)}`, pendiente: false,
+        notaCredito: {
+          falta,
+          pendiente: notas.some(n => n.estado === 'PENDIENTE'),
+          emitida: emitida ? `${letraDeTipo(emitida.tipoCbte) ?? ''} ${numeroCompleto(emitida.puntoVenta, emitida.numero)}` : null,
+        },
+      };
     };
     const accionesDe = (r: Recibo) => {
       const medio = r.socioId ? medioDe(r.socioId) : null;
@@ -120,7 +130,7 @@ export function useDatosCobros(): DatosCobros {
         cobroSinElla: medio?.estado === 'LISTO' && medio.online ? { boton: medio.online.boton } : null,
         cuota: r.suscripcionId ? (cuotaPorId.get(r.suscripcionId) ?? null) : null,
         seCobraSoloEl: seCobraSoloEl(r),
-        arca: arcaDe(r.id),
+        arca: arcaDe(r),
       });
     };
     return {

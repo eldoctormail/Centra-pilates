@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import forge from 'node-forge';
 import {
-  armarSolicitud, documentoDelReceptor, importes, letraDeFactura, numeroCompleto, urlQr, cuitValido, fechaDeArca,
+  armarSolicitud, documentoDelReceptor, faltaAcreditar, importes, letraDeFactura, numeroCompleto, urlQr, cuitValido, fechaDeArca,
 } from './reglas.ts';
 import { aXml, etiqueta, texto } from './soap.ts';
 import { armarTra, firmarTra, isoArgentina, leerRespuestaLogin, ticketVigente } from './wsaa.ts';
@@ -225,4 +225,31 @@ test('PDF: letra y código, CAE, QR, «IVA contenido» en la B, desglose en la A
   const a = generarFacturaArcaHTML({ ...base, tipoCbte: 1, docTipo: 80, docNro: CUIT, condicionIvaReceptor: 1, total: 12100, neto: 10000, iva: 2100, exento: 0, alicuota: 21 }, { ...emisor, condicion: 'RESPONSABLE_INSCRIPTO' });
   assert.ok(a.includes('IVA 21 %'));
   assert.ok(a.includes('Importe neto gravado'));
+});
+
+test('faltaAcreditar: lo devuelto menos las notas, sin pasarse de la factura', () => {
+  assert.equal(faltaAcreditar({ importeDevuelto: 0, totalFactura: 1000, notas: [] }), 0);
+  assert.equal(faltaAcreditar({ importeDevuelto: 400, totalFactura: 1000, notas: [] }), 400);
+  assert.equal(faltaAcreditar({ importeDevuelto: 1000, totalFactura: 1000, notas: [400] }), 600);
+  assert.equal(faltaAcreditar({ importeDevuelto: 1000, totalFactura: 1000, notas: [400, 600] }), 0);
+  assert.equal(faltaAcreditar({ importeDevuelto: 1500, totalFactura: 1000, notas: [] }), 1000);
+});
+
+test('una nota de crédito lleva su tipo y la factura que anula', () => {
+  const imp = importes(500, 'C', 0);
+  assert.ok(imp.ok);
+  if (!imp.ok) return;
+  const s = armarSolicitud({
+    puntoVenta: 3, letra: 'C', numero: 7, fecha: '2026-12-05', fechaServicio: '2026-11-21',
+    documento: { docTipo: 99, docNro: '0' }, condicionIvaReceptor: 5, importes: imp.valor,
+    anula: { tipoCbte: 11, puntoVenta: 3, numero: 42, cuit: CUIT, fecha: '2026-11-21' },
+  });
+  assert.equal(s.tipoCbte, 13);
+  assert.deepEqual(s.detalle.CbtesAsoc, { CbteAsoc: [{ Tipo: 11, PtoVta: 3, Nro: 42, Cuit: CUIT, CbteFch: '20261121' }] });
+  const sinAnular = armarSolicitud({
+    puntoVenta: 3, letra: 'C', numero: 7, fecha: '2026-12-05', fechaServicio: '2026-11-21',
+    documento: { docTipo: 99, docNro: '0' }, condicionIvaReceptor: 5, importes: imp.valor,
+  });
+  assert.equal(sinAnular.tipoCbte, 11);
+  assert.equal('CbtesAsoc' in sinAnular.detalle, false);
 });
