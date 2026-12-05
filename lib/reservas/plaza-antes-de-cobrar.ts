@@ -45,7 +45,7 @@ export interface EvaluacionReserva {
  */
 export type CodigoPlazaAntesDeCobrar =
   | 'llena-con-espera' | 'ya-cubierta' | 'requiere-aprobacion' | 'necesita-entrar'
-  | 'impago' | 'ya-reservada' | 'conflicto-horario' | 'limite-semanal' | 'limite-semanal-actividad'
+  | 'impago' | 'ya-reservada' | 'conflicto-horario' | 'limite-semanal' | 'limite-semanal-actividad' | 'limite-mensual'
   | 'max-simultaneas' | 'max-por-dia' | 'aforo-lleno' | 'spot-ocupado' | 'spot-no-disponible'
   | 'necesita-autorizacion' | 'estudio-cerrado' | 'sesion-no-encontrada' | 'no-autorizado' | 'error';
 
@@ -64,6 +64,7 @@ export const MENSAJES_PLAZA: Record<CodigoPlazaAntesDeCobrar, string> = {
   'conflicto-horario': 'Ya tenés otra clase a esa hora. No te hemos cobrado nada.',
   'limite-semanal': 'Ya llegaste a las clases de esta semana de tu cuota. No te hemos cobrado nada.',
   'limite-semanal-actividad': 'Ya llegaste a las clases de esta semana de esta actividad. No te hemos cobrado nada.',
+  'limite-mensual': 'Ya llegaste a las clases de este mes de tu cuota. No te hemos cobrado nada.',
   'max-simultaneas': 'Llegaste al máximo de reservas a la vez de este estudio. No te hemos cobrado nada.',
   'max-por-dia': 'Llegaste al máximo de clases por día de este estudio. No te hemos cobrado nada.',
   'aforo-lleno': 'Esta clase está completa y no tiene lista de espera. No te hemos cobrado nada.',
