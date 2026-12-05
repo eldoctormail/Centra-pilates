@@ -182,7 +182,11 @@ type LeerUsuario = typeof leerUsuario;
  */
 export async function guardarCuenta(
   admin: SupabaseClient,
-  p: { studioId: string; userId: string | null; accessToken: string; webhookSecret: string },
+  p: {
+    studioId: string; userId: string | null; accessToken: string; webhookSecret: string;
+    /** Justo antes de guardar, con la cuenta nueva ya comprobada: si devuelve un error, no se guarda. */
+    antesDeGuardar?: (cuentaNuevaId: string) => Promise<{ status: number; error: string } | null>;
+  },
   leer: LeerUsuario = leerUsuario,
 ): Promise<{ ok: true } | { ok: false; status: number; error: string }> {
   const claves = clavesDelEntorno();
@@ -193,6 +197,10 @@ export async function guardarCuenta(
   if (!u.ok) {
     if (u.status === 401 || u.status === 403) return { ok: false, status: 400, error: 'Mercado Pago no reconoce ese Access Token. Revisá que esté entero y que sea de la aplicación correcta.' };
     return { ok: false, status: 502, error: 'Mercado Pago no contestó. Probá de nuevo en unos minutos.' };
+  }
+  if (p.antesDeGuardar) {
+    const frena = await p.antesDeGuardar(String(u.datos.id));
+    if (frena) return { ok: false, ...frena };
   }
   const fila = {
     studio_id: p.studioId,

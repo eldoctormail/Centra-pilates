@@ -8,9 +8,10 @@ import { verificarUsuarioSupabase } from '@/lib/auth-server';
 import { enforceRateLimit } from '@/lib/rate-limit';
 import { errorInterno } from '@/lib/errores-servidor';
 import { esReciboCobrable } from '@/lib/billing/deuda-recibo';
+import { cuotasConDebito } from '@/lib/mercadopago/debito-cuota-lectura';
 import { paginaCerradaParaPeticion } from '@/lib/publico/pagina-cerrada-peticion';
 import {
-  CODIGO_RENOVACION_COBRANDOSE, elegirSuscripcionARenovar, MENSAJE_RENOVACION_COBRANDOSE, planSeRenueva,
+  CODIGO_RENOVACION_COBRANDOSE, CODIGO_RENOVACION_LA_COBRA_OTRO, elegirSuscripcionARenovar, MENSAJE_RENOVACION_COBRANDOSE, planSeRenueva,
   reciboPrevioDeRenovacion, renovacionPorLaAlumna, renovacionQuePagaElla,
 } from '@/lib/billing/renovar-plan-reglas';
 
@@ -128,6 +129,16 @@ export async function POST(req: NextRequest) {
     // app decide qué ofrecer (`lib/billing/cobro-recibo-alumna.ts`). Si va en la remesa, la cobra su tarjeta guardada con
     // el reintento programado o se está cobrando, 409 y no se crea nada (otro recibo del mismo ciclo sería el doble cobro).
     if (reutilizable) return await respuestaReutilizar(admin, body.studioId, reutilizable.id);
+
+    // Débito automático de Mercado Pago: la cuota que paga sola cada mes no se renueva antes a mano. Pagaría este ciclo
+    // dos veces (el cobro del débito llegaría con la cuota ya pagada y habría que devolverlo). Si quiere pagar de otra
+    // forma, primero da de baja el débito en Mi plan.
+    if (plan.tipo === 'MENSUAL' && (await cuotasConDebito(admin, body.studioId, socioId)).has(sus.id)) {
+      return NextResponse.json({
+        error: 'Tu cuota la paga sola el débito automático de Mercado Pago. Si preferís pagarla de otra forma, primero dalo de baja en Mi plan.',
+        codigo: CODIGO_RENOVACION_LA_COBRA_OTRO,
+      }, { status: 409 });
+    }
 
     // Hora del estudio, no UTC: el id lleva el MES, y entre las 00:00 y las 02:00 del día 1 en Madrid el día UTC aún es el
     // del mes anterior (el recibo nacería con el id del mes pasado y chocaría con el que el cron ya creó).

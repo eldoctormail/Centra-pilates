@@ -173,6 +173,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
               <p className="text-foreground text-pretty">
                 Tus alumnas dejan de poder pagar online. Lo ya cobrado no se toca: sigue en tu cuenta de Mercado Pago.
                 Si el servidor tiene una cuenta en su <span className="font-mono">.env</span>, se pasa a cobrar con esa.
+                Los débitos automáticos de tus alumnas se dan de baja (con otra cuenta no veríamos sus cobros): cada una lo puede volver a activar desde Mi plan.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={boton} disabled={!!enCurso} onClick={() => void hacer('quitar', { accion: 'quitar' }, () => 'Mercado Pago desconectado')}>
