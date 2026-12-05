@@ -141,7 +141,7 @@ export function ModalNotaVoz({ socioId, nombreSocia, instructorId, sesionId, onC
             {resultado.progreso && <p className="text-sm text-foreground"><span className="font-bold">Progreso: </span>{resultado.progreso}</p>}
             {resultado.alertas && <p className="text-sm text-foreground"><span className="font-bold">Alertas: </span>{resultado.alertas}</p>}
             {resultado.planProximaSesion && <p className="text-sm text-foreground"><span className="font-bold">Próxima sesión: </span>{resultado.planProximaSesion}</p>}
-            {resultado.ejerciciosCasa && <p className="text-sm text-foreground"><span className="font-bold">Ejercicios casa: </span>{resultado.ejerciciosCasa}</p>}
+            {resultado.ejerciciosCasa && <p className="text-sm text-foreground"><span className="font-bold">Ejercicios para casa (los ve la alumna en su app): </span>{resultado.ejerciciosCasa}</p>}
             <div className="flex gap-2 pt-2 border-t border-border">
               <button onClick={guardar} disabled={guardandoNota} className="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-xs font-bold hover:brightness-95 transition-colors disabled:opacity-60">
                 <CheckCircle2 size={12} /> {guardandoNota ? 'Guardando…' : 'Guardar nota'}

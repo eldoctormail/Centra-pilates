@@ -170,6 +170,7 @@ function SaludAbierta({ salud, online, onEscribir }: { salud: SaludAlumna; onlin
             {n.progreso && <p className="t-small"><strong>Progreso:</strong> {n.progreso}</p>}
             {n.alertas && <p className="t-small"><strong>Alertas:</strong> {n.alertas}</p>}
             {n.planProximaSesion && <p className="t-small"><strong>Próxima sesión:</strong> {n.planProximaSesion}</p>}
+            {n.ejerciciosCasa && <p className="t-small"><strong>Para casa (lo ve ella):</strong> {n.ejerciciosCasa}</p>}
           </div>
         ))}
     </>
@@ -192,6 +193,7 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
   const [progreso, setProgreso] = useState('');
   const [alertas, setAlertas] = useState('');
   const [plan, setPlan] = useState('');
+  const [casa, setCasa] = useState('');
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -203,12 +205,12 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
     setGuardando(true);
     setError(null);
     const r = await guardarNotaSesion(slug, socioId, {
-      textoLibre: texto, progreso, alertas, planProximaSesion: plan, sesionId: sesionId || null,
+      textoLibre: texto, progreso, alertas, planProximaSesion: plan, ejerciciosCasa: casa, sesionId: sesionId || null,
     });
     setGuardando(false);
     if (!r.ok) { setError(r.error); return; }
     onGuardada(r.nota);
-    setTexto(''); setProgreso(''); setAlertas(''); setPlan('');
+    setTexto(''); setProgreso(''); setAlertas(''); setPlan(''); setCasa('');
     onClose();
     toast('Nota guardada');
   };
@@ -216,7 +218,7 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
   return (
     <Sheet open={abierta} onClose={cerrar} label="Escribir una nota de la sesión">
       <h3 className="t-h2">Nota de la sesión</h3>
-      <p className="t-meta" style={{ marginTop: 4 }}>La ves vos y la dirección del estudio. Escribí solo lo que sirve para sus clases.</p>
+      <p className="t-meta" style={{ marginTop: 4 }}>La ves vos y la dirección del estudio, salvo los ejercicios para casa, que los ve también ella. Escribí solo lo que sirve para sus clases.</p>
 
       {clases.length > 0 && (
         <>
@@ -245,6 +247,14 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
 
       <label htmlFor="nota-plan" className="t-label" style={{ display: 'block', marginTop: 12 }}>Para la próxima sesión (opcional)</label>
       <input id="nota-plan" value={plan} onChange={(e) => setPlan(e.target.value)} disabled={guardando} maxLength={MAX_CAMPO_NOTA} style={CAMPO} />
+
+      <label htmlFor="nota-casa" className="t-label" style={{ display: 'block', marginTop: 12 }}>Ejercicios para casa (opcional)</label>
+      <textarea
+        id="nota-casa" value={casa} onChange={(e) => setCasa(e.target.value)} disabled={guardando}
+        rows={3} maxLength={MAX_CAMPO_NOTA} placeholder="Por ejemplo: 10 respiraciones costales al despertar, 2 series de puente de glúteos"
+        style={{ ...CAMPO, resize: 'none' }} data-testid="nota-casa"
+      />
+      <p className="t-meta" style={{ marginTop: 4 }}>Esto lo ve tu alumna en su app.</p>
 
       {error && (
         <p role="alert" style={{ margin: '12px 0 0', background: 'var(--destructive-soft)', color: 'var(--destructive-foreground)', borderRadius: 12, padding: '10px 13px', fontSize: 'var(--t-small)', fontWeight: 700 }}>

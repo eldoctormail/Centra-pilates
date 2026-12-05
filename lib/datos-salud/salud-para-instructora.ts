@@ -62,11 +62,12 @@ export interface NotaPropia {
   progreso: string | null;
   alertas: string | null;
   planProximaSesion: string | null;
+  ejerciciosCasa: string | null;
 }
 
 export type NotaParaInstructora = Pick<
   NotaProgreso, 'id' | 'instructorId' | 'creadaEn' | 'textoLibre' | 'progreso' | 'alertas' | 'planProximaSesion'
->;
+> & { ejerciciosCasa?: string | null };
 
 /** Solo las que escribió ella, de la más reciente a la más antigua. */
 export function notasPropias(notas: readonly NotaParaInstructora[], instructorId: string): NotaPropia[] {
@@ -80,6 +81,7 @@ export function notasPropias(notas: readonly NotaParaInstructora[], instructorId
       progreso: n.progreso ?? null,
       alertas: n.alertas ?? null,
       planProximaSesion: n.planProximaSesion ?? null,
+      ejerciciosCasa: n.ejerciciosCasa ?? null,
     }));
 }
 
