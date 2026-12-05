@@ -146,6 +146,8 @@ export type FormularioPlan = {
   sesiones: string;
   validezDias: string;
   limiteSemanal: string;
+  /** Solo cuotas MENSUALES: máximo de clases por mes natural. Vacío = sin máximo. */
+  limiteMensual: string;
   /** Vacío = el plan vale para todas las clases (lo de siempre). */
   tiposClaseIds: string[];
   /**
@@ -202,6 +204,7 @@ export function planVacio(): FormularioPlan {
     sesiones: '',
     validezDias: '',
     limiteSemanal: '',
+    limiteMensual: '',
     tiposClaseIds: [],
     limitePorTipo: {},
     activo: true,
@@ -235,6 +238,7 @@ export function planAFormulario(p: PlanTarifa): FormularioPlan {
     sesiones: texto(p.sesiones),
     validezDias: texto(p.validezDias),
     limiteSemanal: texto(p.limiteSemanal),
+    limiteMensual: texto(p.limiteMensual),
     tiposClaseIds: p.tiposClaseIds ?? [],
     limitePorTipo: Object.fromEntries(
       Object.entries(p.limitePorTipo ?? {}).map(([k, v]) => [k, texto(v)]),
@@ -294,6 +298,9 @@ export function formularioAPlan(f: FormularioPlan): DatosPlan {
     sesiones: conCaducidad ? enteroPositivo(f.sesiones) : null,
     validezDias: conCaducidad ? enteroPositivo(f.validezDias) : null,
     limiteSemanal: enteroPositivo(f.limiteSemanal),
+    // Solo una cuota MENSUAL tiene máximo al mes (la base lo exige con un CHECK): al pasar a bono o clase suelta se
+    // guarda null aunque el campo siga escrito en el formulario.
+    limiteMensual: f.tipo === 'MENSUAL' ? enteroPositivo(f.limiteMensual) : null,
     tiposClaseIds: f.tiposClaseIds,
     // Solo de los tipos MARCADOS: un número dejado atrás al desmarcar no puede
     // acabar en la BD, donde significaría un tope sobre una actividad que este
@@ -354,7 +361,7 @@ function limitesDeTipos(f: FormularioPlan): { limitePorTipo?: Record<string, num
 }
 
 /** Los campos del formulario que pueden llevar un error propio. */
-export type CampoPlan = 'nombre' | 'precio' | 'sesiones' | 'validezDias' | 'limiteSemanal' | 'matricula' | 'esPrueba';
+export type CampoPlan = 'nombre' | 'precio' | 'sesiones' | 'validezDias' | 'limiteSemanal' | 'limiteMensual' | 'matricula' | 'esPrueba';
 
 /**
  * Qué está mal, CAMPO A CAMPO.
@@ -392,6 +399,9 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
   if (f.limiteSemanal.trim() && !enteroPositivo(f.limiteSemanal)) {
     e.limiteSemanal = 'Tiene que ser un número de clases mayor que 0';
   }
+  if (f.tipo === 'MENSUAL' && f.limiteMensual.trim() && !enteroPositivo(f.limiteMensual)) {
+    e.limiteMensual = 'Tiene que ser un número de clases mayor que 0';
+  }
   // La matrícula es opcional (vacío = sin matrícula), pero si hay algo escrito
   // tiene que ser un importe de verdad: `importeNoNegativo` cae a 0 en
   // silencio, y guardar «sin matrícula» cuando se ha escrito «30 €uros» es
@@ -427,7 +437,7 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
  */
 export function motivoNoGuardable(f: FormularioPlan): string | null {
   const e = erroresPlan(f);
-  const orden: CampoPlan[] = ['nombre', 'precio', 'sesiones', 'validezDias', 'limiteSemanal', 'matricula', 'esPrueba'];
+  const orden: CampoPlan[] = ['nombre', 'precio', 'sesiones', 'validezDias', 'limiteSemanal', 'limiteMensual', 'matricula', 'esPrueba'];
   for (const campo of orden) if (e[campo]) return e[campo]!;
   return null;
 }
@@ -454,6 +464,8 @@ export function resumenCondicionesPlan(f: FormularioPlan): string[] {
     const lineas = [`Se renueva y se cobra cada ${periodo}`];
     const tope = enteroPositivo(f.limiteSemanal);
     if (tope) lineas.push(`Máximo ${tope} ${tope === 1 ? 'clase' : 'clases'} por semana`);
+    const topeMes = enteroPositivo(f.limiteMensual);
+    if (topeMes) lineas.push(`Máximo ${topeMes} ${topeMes === 1 ? 'clase' : 'clases'} por mes`);
     return conMatricula(lineas);
   }
 
