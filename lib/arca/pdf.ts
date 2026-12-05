@@ -11,7 +11,7 @@
 // En homologación sale tachada «SIN VALIDEZ FISCAL».
 
 import { qrSvgMarkup } from '../qr-svg.ts';
-import { letraDeTipo, nombreCondicionEmisor, nombreCondicionIva, numeroCompleto, urlQr, type CondicionEmisor, type EntornoArca } from './reglas.ts';
+import { esNotaCredito, letraDeTipo, nombreCondicionEmisor, nombreCondicionIva, numeroCompleto, urlQr, type CondicionEmisor, type EntornoArca } from './reglas.ts';
 
 export interface EmisorArca {
   cuit: string;
@@ -40,6 +40,8 @@ export interface FacturaArcaImprimible {
   alicuota: number | null;
   cae: string;
   caeVto: string;
+  /** Nota de crédito: la factura que anula («Factura C 00001-00000005»). */
+  anula?: string | null;
 }
 
 function esc(s: string): string {
@@ -53,6 +55,7 @@ const NOMBRE_DOC: Record<number, string> = { 80: 'CUIT', 86: 'CUIL', 96: 'DNI', 
 
 export function generarFacturaArcaHTML(f: FacturaArcaImprimible, e: EmisorArca): string {
   const letra = letraDeTipo(f.tipoCbte) ?? '?';
+  const titulo = esNotaCredito(f.tipoCbte) ? 'Nota de crédito' : 'Factura';
   const prueba = f.entorno === 'homologacion';
   const doc = f.docTipo === 99 ? 'A consumidor final' : `${NOMBRE_DOC[f.docTipo] ?? 'Doc.'} ${f.docNro}`;
   const qr = urlQr({ fecha: f.fecha, cuit: e.cuit, puntoVenta: f.puntoVenta, tipoCbte: f.tipoCbte, numero: f.numero, importe: f.total, docTipo: f.docTipo, docNro: f.docNro, cae: f.cae });
@@ -66,7 +69,7 @@ export function generarFacturaArcaHTML(f: FacturaArcaImprimible, e: EmisorArca):
     : '';
   return `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"/>
-<title>Factura ${letra} ${numeroCompleto(f.puntoVenta, f.numero)}</title>
+<title>${titulo} ${letra} ${numeroCompleto(f.puntoVenta, f.numero)}</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, Arial, sans-serif; font-size: 12px; color: #1A1A1A; padding: 32px; max-width: 760px; margin: 0 auto; position: relative; }
@@ -100,8 +103,9 @@ ${prueba ? '<div class="prueba">SIN VALIDEZ FISCAL · PRUEBA</div>' : ''}
   </div>
   <div class="letra"><b>${letra}</b><span>Cód. ${String(f.tipoCbte).padStart(3, '0')}</span></div>
   <div>
-    <h1>FACTURA</h1>
+    <h1>${titulo.toUpperCase()}</h1>
     <div class="dato">N.º <b>${numeroCompleto(f.puntoVenta, f.numero)}</b></div>
+    ${f.anula ? `<div class="dato">Anula: ${esc(f.anula)}</div>` : ''}
     <div class="dato">Fecha: <b>${fecha(f.fecha)}</b></div>
     <div class="dato">CUIT: ${esc(e.cuit)}</div>
     ${e.ingresosBrutos ? `<div class="dato">Ingresos brutos: ${esc(e.ingresosBrutos)}</div>` : ''}

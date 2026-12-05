@@ -155,7 +155,7 @@ export function DialogoEmitirArca({ recibo, alumna, ivaEstudio, onCerrar, onEmit
   );
 }
 
-export function imprimirFacturaArca(c: ComprobanteArca, emisor: Parameters<typeof abrirFacturaArca>[1]) {
+export function imprimirFacturaArca(c: ComprobanteArca, emisor: Parameters<typeof abrirFacturaArca>[1], anula?: string | null) {
   if (!c.cae || !c.caeVto) return;
-  abrirFacturaArca({ ...c, cae: c.cae, caeVto: c.caeVto }, emisor);
+  abrirFacturaArca({ ...c, cae: c.cae, caeVto: c.caeVto, anula: anula ?? null }, emisor);
 }

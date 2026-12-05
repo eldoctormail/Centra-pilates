@@ -8,7 +8,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { authHeader } from '@/lib/api-client';
 import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
-import type { CondicionEmisor, EntornoArca } from '@/lib/arca/reglas';
+import { esNotaCredito, type CondicionEmisor, type EntornoArca } from '@/lib/arca/reglas';
 import type { EmisorArca } from '@/lib/arca/pdf';
 import type { ComprobanteArca, Receptor } from '@/lib/arca/servidor';
 
@@ -19,9 +19,11 @@ export interface EstadoArca {
   condicion: CondicionEmisor | null;
   emisor: EmisorArca | null;
   porRecibo: Map<string, ComprobanteArca>;
+  /** Notas de crédito por recibo (las de lo devuelto). */
+  notasPorRecibo: Map<string, ComprobanteArca[]>;
 }
 
-const VACIO: EstadoArca = { cargado: false, activa: false, entorno: null, condicion: null, emisor: null, porRecibo: new Map() };
+const VACIO: EstadoArca = { cargado: false, activa: false, entorno: null, condicion: null, emisor: null, porRecibo: new Map(), notasPorRecibo: new Map() };
 let estado: EstadoArca = VACIO;
 let pedido: Promise<void> | null = null;
 const oyentes = new Set<() => void>();
@@ -39,11 +41,13 @@ export function recargarArca(): Promise<void> {
       const d = res.ok ? await res.json().catch(() => null) : null;
       if (!d) { publicar({ ...VACIO, cargado: true }); return; }
       const porRecibo = new Map<string, ComprobanteArca>();
+      const notasPorRecibo = new Map<string, ComprobanteArca[]>();
       for (const c of (d.comprobantes ?? []) as ComprobanteArca[]) {
-        // Una factura por recibo (las notas de crédito, cuando existan, irán aparte).
+        // Una factura por recibo; las notas de crédito, aparte.
         if ([1, 6, 11].includes(c.tipoCbte) && !porRecibo.has(c.reciboId)) porRecibo.set(c.reciboId, c);
+        else if (esNotaCredito(c.tipoCbte)) notasPorRecibo.set(c.reciboId, [...(notasPorRecibo.get(c.reciboId) ?? []), c]);
       }
-      publicar({ cargado: true, activa: !!d.activa, entorno: d.entorno ?? null, condicion: d.condicion ?? null, emisor: d.emisor ?? null, porRecibo });
+      publicar({ cargado: true, activa: !!d.activa, entorno: d.entorno ?? null, condicion: d.condicion ?? null, emisor: d.emisor ?? null, porRecibo, notasPorRecibo });
     } catch {
       publicar({ ...VACIO, cargado: true });
     }
@@ -78,6 +82,23 @@ export async function emitirFacturaArca(reciboId: string, receptor: Receptor): P
     // Pase lo que pase, se vuelve a leer: un pendiente pudo quedar resuelto.
     void recargarArca();
     if (!res.ok || !d?.comprobante) return { ok: false, error: d?.error ?? 'No se pudo emitir la factura.' };
+    return { ok: true, comprobante: d.comprobante as ComprobanteArca };
+  } catch {
+    return { ok: false, error: 'No se pudo emitir: revisá la conexión. Si volvés a intentar, no se duplica.' };
+  }
+}
+
+/** La nota de crédito de lo devuelto de un recibo que ya tiene factura. */
+export async function emitirNotaCreditoArca(reciboId: string): Promise<RespuestaEmitir> {
+  try {
+    const res = await fetch('/api/arca/emitir', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
+      body: JSON.stringify({ reciboId, notaCredito: true }),
+    });
+    const d = await res.json().catch(() => null);
+    void recargarArca();
+    if (!res.ok || !d?.comprobante) return { ok: false, error: d?.error ?? 'No se pudo emitir la nota de crédito.' };
     return { ok: true, comprobante: d.comprobante as ComprobanteArca };
   } catch {
     return { ok: false, error: 'No se pudo emitir: revisá la conexión. Si volvés a intentar, no se duplica.' };

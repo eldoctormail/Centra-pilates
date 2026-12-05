@@ -27,6 +27,10 @@ export const ENDPOINTS: Record<EntornoArca, { wsaa: string; wsfe: string }> = {
 export const TIPO_CBTE = { FACTURA_A: 1, NOTA_CREDITO_A: 3, FACTURA_B: 6, NOTA_CREDITO_B: 8, FACTURA_C: 11, NOTA_CREDITO_C: 13 } as const;
 export type Letra = 'A' | 'B' | 'C';
 export const TIPO_FACTURA: Record<Letra, number> = { A: 1, B: 6, C: 11 };
+export const TIPO_NOTA_CREDITO: Record<Letra, number> = { A: 3, B: 8, C: 13 };
+export function esNotaCredito(tipo: number): boolean {
+  return tipo === 3 || tipo === 8 || tipo === 13;
+}
 export function letraDeTipo(tipo: number): Letra | null {
   return tipo === 1 || tipo === 3 ? 'A' : tipo === 6 || tipo === 8 ? 'B' : tipo === 11 || tipo === 13 ? 'C' : null;
 }
@@ -178,7 +182,18 @@ export interface DetalleSolicitud {
   MonId: 'PES';
   MonCotiz: 1;
   CondicionIVAReceptorId: number;
+  /** Solo en una nota de crédito: la factura que anula (en parte o entera). Va antes de Iva (orden del WSDL). */
+  CbtesAsoc?: { CbteAsoc: ComprobanteAsociado[] };
   Iva: { Id: number; BaseImp: number; Importe: number }[];
+}
+
+export interface ComprobanteAsociado {
+  Tipo: number;
+  PtoVta: number;
+  Nro: number;
+  Cuit: string;
+  /** YYYYMMDD */
+  CbteFch: string;
 }
 
 export interface Solicitud {
@@ -198,13 +213,18 @@ export function armarSolicitud(p: {
   documento: Documento;
   condicionIvaReceptor: number;
   importes: Importes;
+  /** Nota de crédito: la factura que anula. Sin esto, es una factura. */
+  anula?: { tipoCbte: number; puntoVenta: number; numero: number; cuit: string; fecha: string };
 }): Solicitud {
   const hoy = fechaArca(p.fecha);
   const servicio = fechaArca(p.fechaServicio);
   const imp = p.importes;
+  const asoc = p.anula
+    ? { CbtesAsoc: { CbteAsoc: [{ Tipo: p.anula.tipoCbte, PtoVta: p.anula.puntoVenta, Nro: p.anula.numero, Cuit: p.anula.cuit, CbteFch: fechaArca(p.anula.fecha) }] } }
+    : {};
   return {
     puntoVenta: p.puntoVenta,
-    tipoCbte: TIPO_FACTURA[p.letra],
+    tipoCbte: p.anula ? TIPO_NOTA_CREDITO[p.letra] : TIPO_FACTURA[p.letra],
     detalle: {
       Concepto: 2,
       DocTipo: p.documento.docTipo,
@@ -225,6 +245,7 @@ export function armarSolicitud(p: {
       MonId: 'PES',
       MonCotiz: 1,
       CondicionIVAReceptorId: p.condicionIvaReceptor,
+      ...asoc,
       Iva: imp.alicuotaId !== null ? [{ Id: imp.alicuotaId, BaseImp: imp.neto, Importe: imp.iva }] : [],
     },
   };
@@ -252,4 +273,15 @@ export function urlQr(c: {
   };
   // El JSON es ASCII: btoa vale igual en el navegador (el PDF) y en Node.
   return `https://www.afip.gob.ar/fe/qr/?p=${btoa(JSON.stringify(datos))}`;
+}
+
+/**
+ * Cuánto falta acreditar con nota de crédito: lo devuelto del recibo menos las
+ * notas que ya tiene (emitidas o pendientes de ARCA), sin pasarse de la factura.
+ * 0 = no hace falta ninguna.
+ */
+export function faltaAcreditar(p: { importeDevuelto: number; totalFactura: number; notas: number[] }): number {
+  const devuelto = Math.min(Math.max(0, p.importeDevuelto || 0), p.totalFactura);
+  const yaAcreditado = p.notas.reduce((a, n) => a + n, 0);
+  return Math.max(0, redondear(devuelto - yaAcreditado));
 }

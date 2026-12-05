@@ -95,15 +95,17 @@ export interface PaginaPagos {
 }
 
 /**
- * Pagos de la cuenta creados entre dos instantes, del más nuevo al más viejo.
- * `GET /v1/payments/search` con rango por `date_created`; la API pagina con
- * `limit` (máx. 100) y `offset`.
+ * Pagos de la cuenta que CAMBIARON entre dos instantes (creados, aprobados,
+ * devueltos, con contracargo…), del más reciente al más viejo.
+ * `GET /v1/payments/search` con rango por `date_last_updated`: por fecha de
+ * creación, la devolución de un pago de hace una semana cuyo aviso se perdió no
+ * aparecía nunca. La API pagina con `limit` (máx. 100) y `offset`.
  */
 export function buscarPagos(token: string, p: { desde: Date; hasta: Date; offset: number; limit?: number }) {
   const q = new URLSearchParams({
-    sort: 'date_created',
+    sort: 'date_last_updated',
     criteria: 'desc',
-    range: 'date_created',
+    range: 'date_last_updated',
     begin_date: p.desde.toISOString(),
     end_date: p.hasta.toISOString(),
     limit: String(Math.min(100, Math.max(1, p.limit ?? 100))),

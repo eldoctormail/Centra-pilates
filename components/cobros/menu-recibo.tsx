@@ -24,6 +24,8 @@ const ICONO: Record<IdAccionRecibo, LucideIcon> = {
   HACERLE_FACTURA: FileText,
   FACTURA_ARCA: FileText,
   VER_FACTURA_ARCA: FileText,
+  NOTA_CREDITO_ARCA: RotateCcw,
+  VER_NOTA_CREDITO_ARCA: FileText,
   LE_HE_DEVUELTO_EL_DINERO: RotateCcw,
   DEVOLVER_DESDE_SU_FICHA: UserRound,
   ELIMINAR: Trash2,

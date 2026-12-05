@@ -3,9 +3,10 @@
 // Mercado Pago reintenta un aviso durante un tiempo, pero si el servidor estuvo
 // caído, la clave del webhook mal puesta o el dominio sin resolver, un pago
 // aprobado puede no llegar nunca: la alumna pagó y no tiene su bono o su
-// recibo sigue pendiente. Este barrido repasa los pagos de la cuenta de los
-// últimos días y aplica, con la MISMA función que el webhook (`procesarPago`),
-// los que Centra no tiene anotados o tiene en otro estado.
+// recibo sigue pendiente. Este barrido repasa los pagos de la cuenta que
+// cambiaron en los últimos días (también la devolución de un pago viejo) y
+// aplica, con la MISMA función que el webhook (`procesarPago`), los que Centra
+// no tiene anotados o tiene en otro estado.
 //
 // También cierra las compras de plan caducadas de todos los estudios (devuelve
 // su plaza de matrícula gratis), por si nadie abrió una compra nueva en ese

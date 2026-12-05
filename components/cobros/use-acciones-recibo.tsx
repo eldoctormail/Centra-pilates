@@ -34,7 +34,8 @@ import { DialogoMetodoCobro } from '@/components/cobros/dialogo-metodo-cobro';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { DialogoEmitirArca, imprimirFacturaArca } from '@/components/arca/dialogo-emitir-arca';
-import { useArca } from '@/components/arca/use-arca';
+import { emitirNotaCreditoArca, useArca } from '@/components/arca/use-arca';
+import { letraDeTipo, numeroCompleto } from '@/lib/arca/reglas';
 
 export interface AvisosCobros {
   ok: (mensaje: string) => void;
@@ -255,6 +256,19 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
         if (c && arca.emisor) imprimirFacturaArca(c, arca.emisor);
         return;
       }
+      case 'VER_NOTA_CREDITO_ARCA': {
+        const f = arca.porRecibo.get(r.id);
+        const nc = (arca.notasPorRecibo.get(r.id) ?? []).find(x => x.estado === 'EMITIDO');
+        if (nc && arca.emisor) imprimirFacturaArca(nc, arca.emisor, f ? `Factura ${letraDeTipo(f.tipoCbte) ?? ''} ${numeroCompleto(f.puntoVenta, f.numero)}` : null);
+        return;
+      }
+      case 'NOTA_CREDITO_ARCA':
+        void enUnaVez(r.id, async () => {
+          const res = await emitirNotaCreditoArca(r.id);
+          if (res.ok) avisos.ok(`Nota de crédito emitida: ${numeroCompleto(res.comprobante.puntoVenta, res.comprobante.numero)}, CAE ${res.comprobante.cae ?? ''}.`);
+          else avisos.error(res.error);
+        });
+        return;
       case 'HACERLE_FACTURA':
         void enUnaVez(r.id, async () => {
           const res = await reintentarSelladoFactura(r.id);

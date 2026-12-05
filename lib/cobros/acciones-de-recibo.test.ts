@@ -112,3 +112,17 @@ test('ARCA: emitir de lo cobrado del todo, completar si quedó pendiente, ver la
   // Sin ARCA, todo como antes.
   assert.ok(ids(accionesDeRecibo(cobrado, { ...CTX, estudioFactura: true })).includes('HACERLE_FACTURA'));
 });
+
+test('ARCA: lo devuelto de un recibo facturado pide nota de crédito, y la emitida se puede ver', () => {
+  const conArca = (notaCredito: { falta: number; pendiente: boolean; emitida: string | null }) =>
+    ({ ...CTX, estudioFactura: true, arca: { factura: 'C 00003-00000042', pendiente: false, notaCredito } });
+  const devuelto = r({ estado: 'DEVUELTO', importe: 100, importeDevuelto: 100, metodoCobro: 'EFECTIVO', fechaCobro: '2026-11-20' });
+  const arcaDe = (ctx: ReturnType<typeof conArca>) => accionesDeRecibo(devuelto, ctx).filter(x => x.id.includes('ARCA')).map(x => [x.id, x.texto]);
+  assert.deepEqual(arcaDe(conArca({ falta: 100, pendiente: false, emitida: null })), [
+    ['VER_FACTURA_ARCA', 'Ver factura C 00003-00000042'], ['NOTA_CREDITO_ARCA', 'Emitir nota de crédito de ARCA'],
+  ]);
+  assert.deepEqual(arcaDe(conArca({ falta: 0, pendiente: true, emitida: null })).at(-1), ['NOTA_CREDITO_ARCA', 'Completar la nota de crédito de ARCA']);
+  assert.deepEqual(arcaDe(conArca({ falta: 0, pendiente: false, emitida: 'C 00003-00000007' })), [
+    ['VER_FACTURA_ARCA', 'Ver factura C 00003-00000042'], ['VER_NOTA_CREDITO_ARCA', 'Ver nota de crédito C 00003-00000007'],
+  ]);
+});
