@@ -9,6 +9,17 @@ services:
   functions:
     profiles: ["desactivado"]
 
+  # La base NUNCA queda abierta a internet. El compose oficial publica el pooler
+  # (Supavisor) en todas las interfaces: en una VPS, eso es Postgres al alcance
+  # de cualquiera, con la contraseña como única defensa. Centra no lo usa desde
+  # afuera (migrar.sh y copia.sh entran con `docker exec`), así que queda solo
+  # para el propio servidor. `!override` reemplaza la lista en vez de sumarle
+  # (Docker Compose 2.24.4 o más nuevo; migrar.sh lo comprueba).
+  supavisor:
+    ports: !override
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+      - "127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543"
+
   # Los correos de acceso con la marca de Centra y el CÓDIGO de 6 cifras (lo
   # que la app le pide a la alumna y al alta del estudio). Sin esto, Supabase
   # autoalojado manda sus plantillas de fábrica, con un enlace y sin código.

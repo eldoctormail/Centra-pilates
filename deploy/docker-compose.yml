@@ -25,7 +25,9 @@ services:
       INNGEST_BASE_URL: http://inngest:8288
       INNGEST_DEV: "0"
     ports:
-      - "${APP_PORT:-3000}:3000"
+      # Con dominio (produccion.sh), APP_ESCUCHA=127.0.0.1: la app solo se ve
+      # por el túnel de Cloudflare, no por http://IP:3000.
+      - "${APP_ESCUCHA:-0.0.0.0}:${APP_PORT:-3000}:3000"
     depends_on:
       - inngest
     healthcheck:
