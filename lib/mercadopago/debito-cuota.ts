@@ -77,7 +77,7 @@ export async function procesarPagoDebito(
   admin: SupabaseClient, pago: PagoMercadoPago, studioId: string, suscripcionId: string,
 ): Promise<ResultadoProceso> {
   const [cuotaRes, recibosRes] = await Promise.all([
-    admin.from('suscripciones').select('id, socio_id, estado, fecha_fin, planes_tarifa(nombre, precio)')
+    admin.from('suscripciones').select('id, socio_id, estado, fecha_fin, planes_tarifa(nombre, precio, periodicidad_meses)')
       .eq('id', suscripcionId).eq('studio_id', studioId).maybeSingle(),
     admin.from('recibos').select('id, estado, importe, fecha_vencimiento')
       .eq('studio_id', studioId).eq('suscripcion_id', suscripcionId).eq('es_renovacion', true)
@@ -85,11 +85,14 @@ export async function procesarPagoDebito(
   ]);
   if (cuotaRes.error || recibosRes.error) return resp({ error: 'Base de datos no disponible' }, { status: 503 });
   const cuota = cuotaRes.data as { id: string; socio_id: string; estado: string | null; fecha_fin: string | null; planes_tarifa: unknown } | null;
-  const plan = (Array.isArray(cuota?.planes_tarifa) ? cuota?.planes_tarifa[0] : cuota?.planes_tarifa) as { nombre?: string; precio?: number | string } | null | undefined;
+  const plan = (Array.isArray(cuota?.planes_tarifa) ? cuota?.planes_tarifa[0] : cuota?.planes_tarifa) as
+    { nombre?: string; precio?: number | string; periodicidad_meses?: number | null } | null | undefined;
   const ahora = new Date();
   const decision = decidirCobroDebito({
     pago, moneda: MONEDA,
-    cuota: cuota ? { estado: cuota.estado, fechaFin: cuota.fecha_fin, precio: Number(plan?.precio) } : null,
+    cuota: cuota ? {
+      id: cuota.id, estado: cuota.estado, fechaFin: cuota.fecha_fin, precio: Number(plan?.precio), frecuenciaMeses: plan?.periodicidad_meses ?? 1,
+    } : null,
     recibos: (recibosRes.data ?? []) as ReciboRenovacion[],
     hoy: hoyEnEstudio(ahora),
   });
@@ -110,9 +113,9 @@ export async function procesarPagoDebito(
   if (decision.accion === 'confirmar') {
     reciboId = decision.reciboId;
   } else {
-    // El cobro llegó antes que el cron de renovaciones: el recibo con su MISMO id (`rec-renov-<cuota>-<mes UTC>`), para
-    // que el cron choque por PK y no cree otro.
-    reciboId = `rec-renov-${suscripcionId}-${ahora.toISOString().slice(0, 7)}`;
+    // El cobro llegó antes que el cron de renovaciones (mismo id que el cron, para que choquen por PK) o antes del
+    // vencimiento tras una pausa (id por vencimiento). Ver `idReciboDebito`.
+    reciboId = decision.reciboId;
     const { error: insErr } = await admin.from('recibos').insert({
       id: reciboId, studio_id: studioId, socio_id: cuota!.socio_id, suscripcion_id: suscripcionId,
       concepto: `Renovación ${plan?.nombre ?? 'cuota'}`, importe: decision.importe, estado: 'PENDIENTE', es_renovacion: true,
@@ -124,10 +127,10 @@ export async function procesarPagoDebito(
       const { data: previo, error } = await admin.from('recibos').select('estado, importe').eq('id', reciboId).eq('studio_id', studioId).maybeSingle();
       if (error) return resp({ error: 'Base de datos no disponible' }, { status: 503 });
       if (!previo || !['PENDIENTE', 'FALLIDO'].includes(previo.estado as string) || !importeCoincide(Number(previo.importe), decision.importe)) {
-        Sentry.captureMessage('[debito-cuota] cobro del débito con una renovación de este mes que ya no se debe: revisar y devolver', {
+        Sentry.captureMessage('[debito-cuota] cobro del débito con una renovación que ya no se debe: revisar y devolver', {
           level: 'error', tags: etiquetas, extra: { paymentId: pago.id, studioId, reciboId, estado: previo?.estado },
         });
-        await anotar(admin, pago, studioId, reciboId, 'no_aplicable', 'débito automático: la renovación de este mes ya no se debe. Devolver en Mercado Pago.');
+        await anotar(admin, pago, studioId, reciboId, 'no_aplicable', 'débito automático: esa renovación ya no se debe. Devolver en Mercado Pago.');
         return resp({ recibido: true, aplicado: false });
       }
     }
@@ -229,52 +232,91 @@ export async function barrerDebitos(admin: SupabaseClient): Promise<ResumenBarri
   if (error) { r.errores++; return r; }
   const porEstudio = new Map<string, FilaDebito[]>();
   for (const f of (data ?? []) as FilaDebito[]) porEstudio.set(f.studio_id, [...(porEstudio.get(f.studio_id) ?? []), f]);
-
-  for (const [studioId, filas] of porEstudio) {
-    let token: string;
-    try {
-      const c = await configDelEstudio(admin, studioId);
-      if (!c.ok) { r.errores++; continue; }
-      token = c.accessToken;
-    } catch { r.errores++; continue; }
-    const [cuotasRes, sociasRes] = await Promise.all([
-      admin.from('suscripciones').select('id, estado, baja_al_vencer, planes_tarifa(tipo, precio)').eq('studio_id', studioId).in('id', filas.map((f) => f.suscripcion_id)),
-      admin.from('socios').select('id, activo, borrado_en').eq('studio_id', studioId).in('id', [...new Set(filas.map((f) => f.socio_id))]),
-    ]);
-    if (cuotasRes.error || sociasRes.error) { r.errores++; continue; }
-    const cuotas = new Map(((cuotasRes.data ?? []) as Record<string, unknown>[]).map((c) => [c.id as string, c]));
-    const socias = new Map(((sociasRes.data ?? []) as Record<string, unknown>[]).map((s) => [s.id as string, s]));
-
-    for (const fila of filas) {
-      r.revisados++;
-      const s = await sincronizarDebito(admin, token, fila.preapproval_id);
-      if (!s.ok) { r.errores++; continue; }
-      const actual = s.fila ?? fila;
-      const c = cuotas.get(fila.suscripcion_id);
-      const plan = (Array.isArray(c?.planes_tarifa) ? (c?.planes_tarifa as unknown[])[0] : c?.planes_tarifa) as { tipo?: string; precio?: number | string } | null | undefined;
-      const socia = socias.get(fila.socio_id);
-      const accion = decidirBarridoDebito({
-        estado: actual.estado, importe: Number(actual.importe),
-        cuota: c ? { estado: (c.estado as string | null) ?? null, bajaAlVencer: c.baja_al_vencer === true, tipoPlan: plan?.tipo ?? null, precio: Number(plan?.precio) } : null,
-        socia: socia ? { deAlta: socia.activo !== false && !socia.borrado_en } : null,
-      });
-      if (accion.accion === 'nada') continue;
-      if (accion.accion === 'cancelar') {
-        if (await cancelarDebito(admin, token, actual, accion.motivo)) r.cancelados++; else r.errores++;
-        continue;
-      }
-      const cambio = accion.accion === 'importe'
-        ? await actualizarSuscripcion(token, actual.preapproval_id, { auto_recurring: { transaction_amount: accion.importe, currency_id: actual.moneda } })
-        : await actualizarSuscripcion(token, actual.preapproval_id, { status: accion.accion === 'pausar' ? 'paused' : 'authorized' });
-      if (!cambio.ok) {
-        r.errores++;
-        Sentry.captureMessage('[debito-cuota] no se pudo ajustar un débito en Mercado Pago', {
-          level: 'warning', tags: etiquetas, extra: { preapprovalId: actual.preapproval_id, accion: accion.accion, status: cambio.status, error: cambio.error },
-        });
-        continue;
-      }
-      if (await guardarEstado(admin, actual, cambio.datos)) r.cambiados++; else r.errores++;
-    }
-  }
+  for (const [studioId, filas] of porEstudio) await ajustarFilas(admin, studioId, filas, r);
   return r;
+}
+
+/**
+ * Lo mismo que el barrido, ya y solo para los débitos de una cuota. Lo pide el panel justo después de pausar, reanudar
+ * o dar de baja una cuota (`/api/mercadopago/debito-cuota/ajustar`): si no, entre ese momento y el barrido del día
+ * siguiente Mercado Pago podía cobrar una cuota en pausa o ya terminada.
+ */
+export async function ajustarDebitosDeCuota(admin: SupabaseClient, studioId: string, suscripcionId: string): Promise<ResumenBarrido> {
+  const r: ResumenBarrido = { revisados: 0, cancelados: 0, cambiados: 0, errores: 0 };
+  const { data, error } = await admin.from('debitos_cuota').select(COLUMNAS_DEBITO)
+    .eq('studio_id', studioId).eq('suscripcion_id', suscripcionId).in('estado', ESTADOS_VIVOS as string[]);
+  if (error) { r.errores++; return r; }
+  const filas = (data ?? []) as FilaDebito[];
+  if (filas.length > 0) await ajustarFilas(admin, studioId, filas, r);
+  return r;
+}
+
+/** Ajusta a su cuota los débitos vivos de UN estudio (relee cada uno en Mercado Pago). Suma en `r`. */
+async function ajustarFilas(admin: SupabaseClient, studioId: string, filas: FilaDebito[], r: ResumenBarrido): Promise<void> {
+  let token: string;
+  try {
+    const c = await configDelEstudio(admin, studioId);
+    if (!c.ok) { r.errores++; return; }
+    token = c.accessToken;
+  } catch { r.errores++; return; }
+  const [cuotasRes, sociasRes] = await Promise.all([
+    admin.from('suscripciones').select('id, estado, baja_al_vencer, planes_tarifa(tipo, precio)').eq('studio_id', studioId).in('id', filas.map((f) => f.suscripcion_id)),
+    admin.from('socios').select('id, activo, borrado_en').eq('studio_id', studioId).in('id', [...new Set(filas.map((f) => f.socio_id))]),
+  ]);
+  if (cuotasRes.error || sociasRes.error) { r.errores++; return; }
+  const cuotas = new Map(((cuotasRes.data ?? []) as Record<string, unknown>[]).map((c) => [c.id as string, c]));
+  const socias = new Map(((sociasRes.data ?? []) as Record<string, unknown>[]).map((s) => [s.id as string, s]));
+
+  for (const fila of filas) {
+    r.revisados++;
+    const s = await sincronizarDebito(admin, token, fila.preapproval_id);
+    if (!s.ok) { r.errores++; continue; }
+    const actual = s.fila ?? fila;
+    const c = cuotas.get(fila.suscripcion_id);
+    const plan = (Array.isArray(c?.planes_tarifa) ? (c?.planes_tarifa as unknown[])[0] : c?.planes_tarifa) as { tipo?: string; precio?: number | string } | null | undefined;
+    const socia = socias.get(fila.socio_id);
+    const accion = decidirBarridoDebito({
+      estado: actual.estado, importe: Number(actual.importe),
+      cuota: c ? { estado: (c.estado as string | null) ?? null, bajaAlVencer: c.baja_al_vencer === true, tipoPlan: plan?.tipo ?? null, precio: Number(plan?.precio) } : null,
+      socia: socia ? { deAlta: socia.activo !== false && !socia.borrado_en } : null,
+    });
+    if (accion.accion === 'nada') continue;
+    if (accion.accion === 'cancelar') {
+      if (await cancelarDebito(admin, token, actual, accion.motivo)) r.cancelados++; else r.errores++;
+      continue;
+    }
+    const cambio = accion.accion === 'importe'
+      ? await actualizarSuscripcion(token, actual.preapproval_id, { auto_recurring: { transaction_amount: accion.importe, currency_id: actual.moneda } })
+      : await actualizarSuscripcion(token, actual.preapproval_id, { status: accion.accion === 'pausar' ? 'paused' : 'authorized' });
+    if (!cambio.ok) {
+      r.errores++;
+      Sentry.captureMessage('[debito-cuota] no se pudo ajustar un débito en Mercado Pago', {
+        level: 'warning', tags: etiquetas, extra: { preapprovalId: actual.preapproval_id, accion: accion.accion, status: cambio.status, error: cambio.error },
+      });
+      continue;
+    }
+    if (await guardarEstado(admin, actual, cambio.datos)) r.cambiados++; else r.errores++;
+  }
+}
+
+// ── Cuenta de Mercado Pago del estudio ───────────────────────────────────────
+
+/**
+ * Cancela en Mercado Pago todos los débitos vivos de un estudio, con el token de la cuenta en la que se crearon. Lo
+ * llama `/api/mercadopago/configuracion` ANTES de quitar o cambiar la cuenta: con otra cuenta (o sin ninguna) Centra ya
+ * no ve esos cobros, Mercado Pago seguiría cobrándole a la alumna y la renovación quedaría sin pagar.
+ * `pendientes`: los que Mercado Pago no dejó cancelar (entonces no se cambia la cuenta).
+ */
+export async function cancelarDebitosDelEstudio(
+  admin: SupabaseClient, studioId: string, token: string,
+): Promise<{ ok: true; cancelados: number } | { ok: false; pendientes: number }> {
+  const { data, error } = await admin.from('debitos_cuota').select(COLUMNAS_DEBITO)
+    .eq('studio_id', studioId).in('estado', ESTADOS_VIVOS as string[]);
+  if (error) throw new Error(error.message);
+  let cancelados = 0;
+  let pendientes = 0;
+  for (const f of (data ?? []) as FilaDebito[]) {
+    if (await cancelarDebito(admin, token, f, 'el estudio quitó o cambió su cuenta de Mercado Pago')) cancelados++; else pendientes++;
+  }
+  return pendientes > 0 ? { ok: false, pendientes } : { ok: true, cancelados };
 }

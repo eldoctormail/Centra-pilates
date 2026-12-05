@@ -3,7 +3,10 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { verificarSesionStaff } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { errorInterno } from '@/lib/errores-servidor';
+import * as Sentry from '@sentry/nextjs';
 import { leerUsuario } from '@/lib/mercadopago/api';
+import { cancelarDebitosDelEstudio } from '@/lib/mercadopago/debito-cuota';
+import { ESTADOS_VIVOS } from '@/lib/mercadopago/debito-cuota-reglas';
 import {
   MercadoPagoNoDisponible, configDelEstudio, cuentaPublica, guardarCuenta, quitarCuenta, validarCuenta,
 } from '@/lib/mercadopago/cuenta';
@@ -23,6 +26,49 @@ async function respuesta(admin: SupabaseClient, studioId: string) {
   ]);
   if (estudio.error) throw new Error(estudio.error.message);
   return { ...cuenta, debitoCuota: estudio.data?.debito_cuota_mp === true };
+}
+
+/**
+ * Antes de quitar la cuenta o cambiarla por OTRA (`cuentaNuevaId`, null = quitar): los débitos automáticos de las
+ * alumnas viven en la cuenta de ahora. Con otra cuenta, o sin ninguna, Centra ya no vería sus cobros, Mercado Pago
+ * seguiría cobrándoles y la renovación quedaría sin pagar (y a los 12 días se les pediría pagarla otra vez). Así que se
+ * cancelan antes, con el token de la cuenta de ahora; si Mercado Pago no deja cancelar alguno, no se cambia nada.
+ * Las alumnas lo pueden volver a activar con la cuenta nueva desde Mi plan.
+ */
+async function soltarDebitosAntesDeCambiar(
+  admin: SupabaseClient, studioId: string, cuentaNuevaId: string | null,
+): Promise<{ status: number; error: string } | null> {
+  const { count, error } = await admin.from('debitos_cuota').select('preapproval_id', { count: 'exact', head: true })
+    .eq('studio_id', studioId).in('estado', ESTADOS_VIVOS as string[]);
+  if (error) throw new Error(error.message);
+  if (!count) return null;
+  let vieja: Awaited<ReturnType<typeof configDelEstudio>>;
+  try {
+    vieja = await configDelEstudio(admin, studioId);
+  } catch (err) {
+    // La cuenta de ahora no se puede descifrar: tampoco se pueden cancelar sus débitos. No se deja al estudio atascado
+    // sin poder cambiarla, pero que se vea: hay que cancelarlos a mano en Mercado Pago.
+    Sentry.captureMessage('[debito-cuota] se cambia una cuenta de Mercado Pago con débitos vivos que no se pudieron cancelar', {
+      level: 'error', tags: { area: 'cobros', pasarela: 'mercadopago' }, extra: { studioId, debitos: count, error: String(err) },
+    });
+    return null;
+  }
+  if (!vieja.ok) return null;
+  if (cuentaNuevaId) {
+    // ¿Es la misma cuenta (otro token, la clave del webhook nueva)? Entonces los débitos siguen sirviendo.
+    const pub = await cuentaPublica(admin, studioId);
+    const idVieja = pub.origen === 'panel' ? pub.cuentaId : await leerUsuario(vieja.accessToken).then((u) => (u.ok ? String(u.datos.id) : null));
+    if (idVieja === cuentaNuevaId) return null;
+  }
+  const r = await cancelarDebitosDelEstudio(admin, studioId, vieja.accessToken);
+  if (!r.ok) {
+    return {
+      status: 502,
+      error: `Mercado Pago no dejó dar de baja ${r.pendientes === 1 ? '1 débito automático' : `${r.pendientes} débitos automáticos`} de tus alumnas. `
+        + 'Probá de nuevo en unos minutos: hasta entonces no cambiamos la cuenta, para que no se les cobre sin que lo veamos.',
+    };
+  }
+  return null;
 }
 
 async function sesionPropietaria(req: NextRequest) {
@@ -57,9 +103,12 @@ export async function POST(req: NextRequest) {
       if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
       const r = await guardarCuenta(admin, {
         studioId: sesion.studioId, userId: sesion.userId ?? null, accessToken: v.accessToken, webhookSecret: v.webhookSecret,
+        antesDeGuardar: (cuentaNuevaId) => soltarDebitosAntesDeCambiar(admin, sesion.studioId, cuentaNuevaId),
       });
       if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
     } else if (body?.accion === 'quitar') {
+      const frena = await soltarDebitosAntesDeCambiar(admin, sesion.studioId, null);
+      if (frena) return NextResponse.json({ error: frena.error }, { status: frena.status });
       await quitarCuenta(admin, sesion.studioId);
     } else if (body?.accion === 'probar') {
       const c = await configDelEstudio(admin, sesion.studioId);

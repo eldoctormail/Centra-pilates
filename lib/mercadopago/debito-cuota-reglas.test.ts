@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  cuerpoPreapprovalDebito, decidirAltaDebito, decidirBarridoDebito, decidirCobroDebito, inicioDelDebito, loCobraElDebito,
+  cuerpoPreapprovalDebito, decidirAltaDebito, decidirBarridoDebito, decidirCobroDebito, finReintentosDebito, idReciboDebito, inicioDelDebito,
+  loCobraElDebito, mensajeLoCobraElDebito,
   type CuotaParaDebito,
 } from './debito-cuota-reglas.ts';
 import { leerReferencia, referenciaDeDebito } from './referencia.ts';
@@ -68,7 +69,7 @@ test('cuerpo del preapproval: en la moneda, cada N meses, con la fecha solo si l
 });
 
 const PAGO = { status: 'approved', currency_id: 'ARS', transaction_amount: 30000 };
-const COBRO = { pago: PAGO, moneda: 'ARS', cuota: { estado: 'ACTIVA', fechaFin: '2026-12-20', precio: 30000 }, recibos: [], hoy: '2026-12-21' };
+const COBRO = { pago: PAGO, moneda: 'ARS', cuota: { id: 'sus-1', estado: 'ACTIVA', fechaFin: '2026-12-20', precio: 30000 }, recibos: [], hoy: '2026-12-21' };
 
 test('cobro: confirma la renovación que se debe con ese importe', () => {
   const recibos = [{ id: 'rec-renov-sus-1-2026-12', estado: 'PENDIENTE', importe: '30000.00' }];
@@ -77,10 +78,36 @@ test('cobro: confirma la renovación que se debe con ese importe', () => {
   assert.deepEqual(decidirCobroDebito({ ...COBRO, recibos: [{ ...recibos[0], estado: 'FALLIDO' }] }), { accion: 'confirmar', reciboId: recibos[0].id });
 });
 
-test('cobro: sin recibo todavía (llegó antes que el cron) se crea si la cuota vence en estos días', () => {
-  assert.deepEqual(decidirCobroDebito({ ...COBRO, hoy: '2026-12-19' }), { accion: 'crear', importe: 30000 });
-  assert.deepEqual(decidirCobroDebito(COBRO), { accion: 'crear', importe: 30000 });
-  assert.equal(decidirCobroDebito({ ...COBRO, hoy: '2026-12-01' }).accion, 'sobrante');
+test('cobro: sin recibo todavía (llegó antes que el cron) se crea con el id del cron', () => {
+  // Vencida: el mismo id que el cron de renovaciones (choca por PK, nunca dos).
+  assert.deepEqual(decidirCobroDebito(COBRO), { accion: 'crear', importe: 30000, reciboId: 'rec-renov-sus-1-2026-12' });
+  // Vence en estos días: id por vencimiento.
+  assert.deepEqual(decidirCobroDebito({ ...COBRO, hoy: '2026-12-19' }), { accion: 'crear', importe: 30000, reciboId: 'rec-renov-sus-1-2026-12-20' });
+});
+
+test('cobro: tras una pausa Mercado Pago cobra antes del vencimiento, y se aplica como renovación adelantada', () => {
+  // Congelada 19 días: el vencimiento pasó del 1 al 20, pero Mercado Pago sigue cobrando el día 1.
+  assert.deepEqual(decidirCobroDebito({ ...COBRO, hoy: '2026-12-01' }), { accion: 'crear', importe: 30000, reciboId: 'rec-renov-sus-1-2026-12-20' });
+  // Dos vencimientos en el mismo mes (el recibo del mes ya es el de la renovación anterior): ids distintos.
+  assert.equal(idReciboDebito('sus-1', '2026-12-28', '2026-12-05'), 'rec-renov-sus-1-2026-12-28');
+  assert.equal(idReciboDebito('sus-1', '2026-12-02', '2026-12-05'), 'rec-renov-sus-1-2026-12');
+});
+
+test('cobro: con el ciclo ya pagado (vence a un ciclo o más), es un cobro de más', () => {
+  assert.equal(decidirCobroDebito({ ...COBRO, hoy: '2026-11-25' }).accion, 'sobrante');
+  assert.equal(decidirCobroDebito({ ...COBRO, hoy: '2026-11-15' }).accion, 'sobrante');
+  assert.equal(decidirCobroDebito({ ...COBRO, cuota: { ...COBRO.cuota, fechaFin: null } }).accion, 'sobrante');
+  // Una cuota trimestral se puede adelantar más días, pero no un trimestre entero.
+  const trimestral = { ...COBRO, cuota: { ...COBRO.cuota, frecuenciaMeses: 3 } };
+  assert.equal(decidirCobroDebito({ ...trimestral, hoy: '2026-10-20' }).accion, 'crear');
+  assert.equal(decidirCobroDebito({ ...trimestral, hoy: '2026-09-20' }).accion, 'sobrante');
+});
+
+test('mostrador: hasta cuándo reintenta Mercado Pago y qué se le dice', () => {
+  assert.equal(finReintentosDebito('2026-12-20'), '2027-01-01');
+  assert.equal(finReintentosDebito(null), null);
+  assert.match(mensajeLoCobraElDebito('2027-01-01'), /hasta el 01\/01/);
+  assert.match(mensajeLoCobraElDebito(null), /débito automático/);
 });
 
 test('cobro: lo que no casa no se aplica', () => {

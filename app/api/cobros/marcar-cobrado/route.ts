@@ -18,6 +18,9 @@ import {
   bloqueadosPorPenalizacion, preparadorDeStripe, soltarPagosEnMarchaAntesDeCobrar,
 } from '@/lib/cobros/antes-de-cobrar-a-mano-servidor';
 import { COLUMNAS_COBRO_EN_MARCHA } from '@/lib/billing/remesa-sepa-reglas';
+import { recibosQueCobraElDebito } from '@/lib/mercadopago/debito-cuota-lectura';
+import { mensajeLoCobraElDebito } from '@/lib/mercadopago/debito-cuota-reglas';
+import { hoyEnEstudio } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 // Hasta 50 recibos en serie, cada uno con su sellado Veri*Factu. El panel manda
@@ -105,6 +108,9 @@ export async function POST(req: NextRequest) {
   // cobro del datáfono o Bizum abandonado se cancela y se suelta; si ya se pagó o sigue
   // en curso, no se cobra. El lote ya deja fuera ambos; el banco no cobra en el mostrador.
   const unoAUno = !peticion.lote && !porElBanco;
+  // Débito automático de Mercado Pago (Argentina): la renovación que va a cobrar (o está reintentando) el débito de la
+  // alumna no se cobra en el mostrador, o le saldría dos veces. El banco no aplica (aquí no hay remesas con débito).
+  const delDebito = porElBanco ? new Map<string, string | null>() : await recibosQueCobraElDebito(admin, sesion.studioId, peticion.reciboIds, hoyEnEstudio());
   const prepararStripe = preparadorDeStripe(admin, sesion.studioId);
 
   const resultados: ResultadoReciboMarcado[] = [];
@@ -120,6 +126,10 @@ export async function POST(req: NextRequest) {
     const motivo = remesa?.ok ? remesa.motivoPorRecibo.get(reciboId) : null;
     if (motivo) {
       resultados.push(resultadoNoCobrable(reciboId, motivo));
+      continue;
+    }
+    if (delDebito.has(reciboId)) {
+      resultados.push(resultadoNoCobrable(reciboId, mensajeLoCobraElDebito(delDebito.get(reciboId) ?? null)));
       continue;
     }
     if (conCobroEnMarcha.has(reciboId)) {

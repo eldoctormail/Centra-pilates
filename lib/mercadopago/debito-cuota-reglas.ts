@@ -31,6 +31,16 @@ export const DIAS_REINTENTO_MP = 12;
  * en estos días. Más lejos, es un cobro de más (la cuota ya está pagada) y no se aplica.
  */
 export const DIAS_ADELANTO_COBRO = 5;
+/**
+ * Un cobro que llega ANTES del vencimiento (la cuota vence más allá de `DIAS_ADELANTO_COBRO`) se aplica como renovación
+ * adelantada si la cuota vence dentro de este margen por cada mes del ciclo, menos `MARGEN_YA_PAGADA_DIAS`. Pasa
+ * siempre tras congelar la cuota: descongelarla corre el vencimiento, pero Mercado Pago no deja mover el día de cobro
+ * (`PUT /preapproval` no acepta `start_date`), así que a partir de ahí cobra unos días antes de cada vencimiento. Como la
+ * renovación extiende desde el vencimiento (nunca desde hoy), pagar unos días antes no le quita ni le regala días.
+ * Con el ciclo ya pagado, el vencimiento está a un ciclo entero o más: eso sí es un cobro de más.
+ */
+const DIAS_POR_MES_ADELANTO = 30;
+const MARGEN_YA_PAGADA_DIAS = 10;
 /** Hora (UTC) del primer cobro: las 12:00 de Argentina, después del cron de renovaciones (05:00). */
 const HORA_PRIMER_COBRO_UTC = 'T15:00:00.000Z';
 
@@ -156,8 +166,11 @@ export type DecisionCobroDebito =
   /** No aprobado (pendiente, rechazado, en proceso): se anota y no se toca nada. */
   | { accion: 'pendiente' }
   | { accion: 'confirmar'; reciboId: string }
-  /** No hay recibo de renovación todavía (el cobro llegó antes que el cron): se crea con este importe y se confirma. */
-  | { accion: 'crear'; importe: number }
+  /**
+   * No hay recibo de renovación todavía (el cobro llegó antes que el cron, o antes del vencimiento tras una pausa): se
+   * crea con este id e importe y se confirma.
+   */
+  | { accion: 'crear'; importe: number; reciboId: string }
   /** Cobrado pero no se aplica: hay que revisarlo y devolverlo en Mercado Pago. */
   | { accion: 'rechazar'; detalle: string }
   | { accion: 'sobrante'; detalle: string };
@@ -169,7 +182,7 @@ export type DecisionCobroDebito =
 export function decidirCobroDebito(p: {
   pago: { status: string; currency_id: string; transaction_amount: number };
   moneda: string;
-  cuota: { estado: string | null; fechaFin: string | null; precio: number } | null;
+  cuota: { id: string; estado: string | null; fechaFin: string | null; precio: number; frecuenciaMeses?: number | null } | null;
   recibos: readonly ReciboRenovacion[];
   hoy: string;
 }): DecisionCobroDebito {
@@ -189,10 +202,23 @@ export function decidirCobroDebito(p: {
   if (!importeCoincide(pago.transaction_amount, p.cuota.precio)) {
     return { accion: 'rechazar', detalle: `cobrado ${pago.transaction_amount}, la cuota cuesta ${p.cuota.precio}` };
   }
-  if (p.cuota.fechaFin && p.cuota.fechaFin.slice(0, 10) <= masDiasISO(p.hoy, DIAS_ADELANTO_COBRO)) {
-    return { accion: 'crear', importe: p.cuota.precio };
-  }
-  return { accion: 'sobrante', detalle: `la cuota está pagada hasta ${p.cuota.fechaFin ?? '¿?'}: posible cobro de más` };
+  const fin = p.cuota.fechaFin?.slice(0, 10) ?? null;
+  if (!fin) return { accion: 'sobrante', detalle: 'la cuota no tiene vencimiento: posible cobro de más' };
+  const meses = Math.min(12, Math.max(1, Math.round(Number(p.cuota.frecuenciaMeses) || 1)));
+  const tope = masDiasISO(p.hoy, Math.max(DIAS_ADELANTO_COBRO, meses * DIAS_POR_MES_ADELANTO - MARGEN_YA_PAGADA_DIAS));
+  if (fin > tope) return { accion: 'sobrante', detalle: `la cuota está pagada hasta ${fin}: posible cobro de más` };
+  return { accion: 'crear', importe: p.cuota.precio, reciboId: idReciboDebito(p.cuota.id, fin, p.hoy) };
+}
+
+/**
+ * El id del recibo que crea un cobro del débito. Vencida (el cobro llegó antes que el cron de renovaciones): el MISMO id
+ * que el cron (`rec-renov-<cuota>-<mes>`), para que choquen por clave y no salgan dos. Antes del vencimiento (cobro
+ * adelantado): uno por vencimiento (`rec-renov-<cuota>-<yyyy-mm-dd>`), porque el del mes puede ser el de la renovación
+ * anterior, ya cobrada (tras una pausa, dos vencimientos caen en el mismo mes).
+ */
+export function idReciboDebito(suscripcionId: string, fechaFin: string, hoy: string): string {
+  const fin = fechaFin.slice(0, 10);
+  return fin < hoy ? `rec-renov-${suscripcionId}-${hoy.slice(0, 7)}` : `rec-renov-${suscripcionId}-${fin}`;
 }
 
 // ── Lo que ve la alumna ──────────────────────────────────────────────────────
@@ -224,6 +250,18 @@ export function loCobraElDebito(
   if (!debitos.has(r.suscripcion_id)) return false;
   if (!r.fecha_vencimiento) return true;
   return hoy <= masDiasISO(r.fecha_vencimiento, DIAS_REINTENTO_MP);
+}
+
+/** Último día en que Mercado Pago puede cobrar todavía la renovación de este vencimiento (sus reintentos). */
+export function finReintentosDebito(fechaVencimiento: string | null | undefined): string | null {
+  return fechaVencimiento ? masDiasISO(fechaVencimiento, DIAS_REINTENTO_MP) : null;
+}
+
+/** Lo que se le dice al mostrador cuando intenta cobrar a mano una renovación que cobra el débito. */
+export function mensajeLoCobraElDebito(hasta: string | null): string {
+  const fecha = hasta ? ` hasta el ${hasta.slice(8, 10)}/${hasta.slice(5, 7)}` : '';
+  return `Esta renovación la cobra el débito automático de Mercado Pago de la alumna (Mercado Pago reintenta${fecha}). `
+    + 'Si la cobrás acá, se le cobraría dos veces. Si quiere pagarla de otra forma, que primero dé de baja el débito en Mi plan de su app.';
 }
 
 // ── Barrido diario ───────────────────────────────────────────────────────────

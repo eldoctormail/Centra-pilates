@@ -1983,6 +1983,19 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     return canceladas.size;
   }
 
+  // Débito automático de Mercado Pago (Argentina): tras pausar, reanudar o dar de baja una cuota, que su débito se
+  // pause, se reanude o se cancele YA (si no, el barrido de la mañana siguiente; entretanto Mercado Pago podía cobrar
+  // una cuota en pausa). Best-effort y sin esperar: la cuota ya está guardada y, si falla, lo hace el barrido.
+  function ajustarDebitoDeCuota(susId: string): void {
+    void (async () => {
+      await fetch('/api/mercadopago/debito-cuota/ajustar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
+        body: JSON.stringify({ suscripcionId: susId }),
+      });
+    })().catch(() => {});
+  }
+
   // Pausa con fechas (vacaciones, lesión…): no cambia el estado, la plaza sigue
   // ACTIVA con su sitio y el motor se salta esas semanas. Va por el servidor
   // porque suelta las clases ya reservadas en esas fechas y, al quitar o acortar
@@ -3391,6 +3404,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     const res = await dbCongelarSuscripcion(susId, getCurrentStudioId(), motivo ?? null);
     if (!res.ok) return res;
     setSuscripciones(prev => prev.map(s => s.id === susId ? { ...s, estado: 'PAUSADA' as const } : s));
+    ajustarDebitoDeCuota(susId);
     // Pausada no cubre: fuera las clases de su plaza fija (al reanudar, el motor
     // se las vuelve a reservar esa noche).
     await soltarClasesPlazaFijaSinCuota(sus.socioId);
@@ -3405,6 +3419,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     const res = await dbDescongelarSuscripcion(susId, getCurrentStudioId());
     if (!res.ok) return res;
     setSuscripciones(prev => prev.map(s => s.id === susId ? { ...s, estado: 'ACTIVA' as const, fechaFin: res.fechaFin } : s));
+    ajustarDebitoDeCuota(susId);
     return { ok: true };
   }
 
@@ -3469,6 +3484,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     const res = await dbUpdateSuscripcion(susId, { estado: 'CANCELADA' });
     if (!res.ok) return res;
     setSuscripciones(prev => prev.map(s => s.id === susId ? { ...s, estado: 'CANCELADA' as const } : s));
+    ajustarDebitoDeCuota(susId);
     await soltarClasesPlazaFijaSinCuota(sus.socioId);
 
     // El rastro que ya dejaba el camino viejo (`assignPlan` registra «quitó el
@@ -3504,6 +3520,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     const res = await dbUpdateSuscripcion(susId, { bajaAlVencer: programar });
     if (!res.ok) return res;
     setSuscripciones(prev => prev.map(s => s.id === susId ? { ...s, bajaAlVencer: programar } : s));
+    if (programar) ajustarDebitoDeCuota(susId);
     // Con la baja programada, lo reservado DESPUÉS de su fin ya no lo cubre.
     if (programar) await soltarClasesPlazaFijaSinCuota(sus.socioId);
 
