@@ -15,6 +15,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Star, FileText, Loader2 } from 'lucide-react';
+import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
+import { SoloEspana } from '@/components/configuracion/solo-espana';
 import {
   fetchPerfilesNetworkInterno, cambiarEstadoPerfilNetworkInterno, destacarPerfilNetworkInterno, type PerfilNetworkInterno,
   fetchVerificacionesNetworkInterno, type VerificacionNetworkInterna,
@@ -737,7 +739,22 @@ function TabAnalitica() {
 
 const PESTANAS = ['Perfiles', 'Identidad', 'Verificaciones', 'Reportes', 'Reseñas', 'Analítica'] as const;
 
-export default function ModeracionNetworkInterna() {
+// Centra Network nació para España (identidad con DNI/NIE, contenido de allá):
+// en Argentina la sección se oculta del menú (menu.tsx) y la ruta enseña el aviso.
+// La lógica sigue entera.
+export default function ModeracionNetworkInternaPage() {
+  return FUNCIONES_DE_ESPANA
+    ? <ModeracionNetworkInterna />
+    : (
+      <SoloEspana
+        que="Centra Network"
+        explicacion="La bolsa de instructoras de Network está pensada para España y no está abierta en Argentina, así que no hay nada que moderar."
+        volver={{ href: '/interno', etiqueta: 'Volver al panel interno' }}
+      />
+    );
+}
+
+function ModeracionNetworkInterna() {
   const [pestana, setPestana] = useState<(typeof PESTANAS)[number]>('Perfiles');
 
   return (

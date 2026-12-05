@@ -10,7 +10,12 @@ import { ZONA_HORARIA } from '../../../../lib/zona-horaria.ts';
 import Link from 'next/link';
 import { useState } from 'react';
 import { accionEstudio } from '@/lib/interno/client';
-import { TEXTO_MOTIVO, type VinculoFicha } from '@/lib/billing/vinculos-gratis';
+import { TEXTO_MOTIVO as TEXTO_MOTIVO_ORIGINAL, type MotivoVinculo, type VinculoFicha } from '@/lib/billing/vinculos-gratis';
+import { NOMBRE_ID_FISCAL } from '@/lib/nif';
+
+// El texto de la lib es el de España (NIF). Se adapta solo aquí, en la vista, para no
+// tocar la lib que se sincroniza con el original: en Argentina el dato fiscal es el CUIT.
+const TEXTO_MOTIVO: Record<MotivoVinculo, string> = { ...TEXTO_MOTIVO_ORIGINAL, nif: `El mismo ${NOMBRE_ID_FISCAL}` };
 import { useSesionInterna } from '../../layout';
 import { tienePermiso } from '@/lib/interno/permisos';
 
