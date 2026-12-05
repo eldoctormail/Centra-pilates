@@ -19,6 +19,7 @@ import { ampliacionDePrueba, estadoTrial, DIAS_AMPLIACION_PRUEBA } from '@/lib/b
 import { PLANES, PLAN_INFO } from '@/lib/billing/entitlements';
 import { useSesionInterna } from '../../layout';
 import { tienePermiso } from '@/lib/interno/permisos';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
 
 const dia = (iso: string) =>
   new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: ZONA_HORARIA });
@@ -64,7 +65,9 @@ export function AccionesEstudio({ id, plan, suspendido, motivo, reviewBoost, api
       setSuspendiendo(false); setMotivoNuevo(''); setConfirmandoPrueba(false);
       setAviso(
         r.pruebaHasta ? `Prueba ampliada hasta el ${dia(r.pruebaHasta)}. Ya puede volver a entrar.`
-        : r.avisoStripe ? 'Plan cambiado. Ojo: esto NO cambia lo que se le cobra — eso se ajusta en Stripe.'
+        : r.avisoStripe ? (CON_MERCADOPAGO
+          ? 'Plan cambiado. Ojo: esto NO cambia lo que le cobra Mercado Pago — el débito sigue con el importe de antes hasta que ella cambie de plan desde su panel.'
+          : 'Plan cambiado. Ojo: esto NO cambia lo que se le cobra — eso se ajusta en Stripe.')
         : exito ?? 'Hecho.',
       );
       router.refresh();

@@ -89,40 +89,59 @@ export default function FichaEstudioInterno({ params }: { params: Promise<{ id: 
           <Dato etiqueta="Su facturación">{conMoneda(f.uso.facturacionPropia30d.toLocaleString(LOCALE_MONEDA))}</Dato>
         </Bloque>
 
-        <Bloque titulo="Pagos">
-          <Dato etiqueta="Suscripción a Centra">
-            {f.prueba.conSuscripcionStripe ? textoSuscripcion(f.prueba.estado) : `Sin suscripción de Stripe (${textoSuscripcion(f.prueba.estado)})`}
-          </Dato>
-          <Dato etiqueta="Cliente en Stripe">{f.pagos.tieneClienteStripe ? 'Sí' : 'No'}</Dato>
-          <Dato etiqueta="Cobrá a sus socias (Connect)">{f.pagos.cobraConStripeConnect ? 'Sí' : 'No'}</Dato>
-          {/* 37ª pasada de auditoría: una sede de cadena factura con el
-              cliente de Stripe de LA CADENA, no el suyo propio — sin este
-              aviso, "Cliente en Stripe: Sí" con el enlace apuntando a un
-              customer_id que no es el de esta fila parecía un error. */}
-          {f.pagos.facturaComoCadena && (
-            <p className="mt-1 text-[12px] text-muted-foreground leading-snug">
-              Esta sede pertenece a una cadena: factura con el cliente de Stripe de la cadena, no uno propio.
+        {f.pagos.mercadoPago ? (
+          // Argentina: la mensualidad a Centra va por Mercado Pago y las facturas por ARCA (Stripe no existe acá).
+          <Bloque titulo="Pagos">
+            <Dato etiqueta="Suscripción a Centra">
+              {f.pagos.mercadoPago.suscripcionId
+                ? `Mercado Pago · ${textoSuscripcion(f.prueba.estado)}`
+                : f.pagos.facturaComoCadena ? 'La paga su cadena' : `Sin débito de Mercado Pago (${textoSuscripcion(f.prueba.estado)})`}
+            </Dato>
+            <Dato etiqueta="Cobra a sus alumnas con Mercado Pago">{f.pagos.mercadoPago.cuentaParaAlumnas ? `Sí · ${f.pagos.mercadoPago.cuentaParaAlumnas}` : 'No conectó la suya'}</Dato>
+            <Dato etiqueta="Factura electrónica (ARCA)">
+              {f.pagos.mercadoPago.arca === 'produccion' ? 'Sí' : f.pagos.mercadoPago.arca ? 'En prueba (homologación)' : 'No'}
+            </Dato>
+            <p className="mt-2 text-[12px] text-muted-foreground leading-snug">
+              El estado es el del último aviso de Mercado Pago. El importe y la próxima renovación, en Cobros a estudios.
+              {f.pagos.mercadoPago.suscripcionId && <> Id de la suscripción en Mercado Pago: <span className="font-mono">{f.pagos.mercadoPago.suscripcionId}</span>.</>}
             </p>
-          )}
-          {/* ⚠️ Este texto decía que el estado de la suscripción «no se guarda
-              aquí». Sí se guarda: el webhook de Stripe lo escribe en
-              `studios.subscription_status` a cada cambio. Lo que no está aquí
-              es el importe exacto ni la próxima renovación: eso, en Stripe o en
-              /interno/facturacion, que lo lee de Stripe. */}
-          <p className="mt-2 text-[12px] text-muted-foreground leading-snug">
-            El estado es el del último aviso de Stripe. El importe y la próxima renovación, en Facturación o en Stripe.
-            {f.pagos.clienteStripeId && (
-              <>
-                {' '}
-                <a href={`https://dashboard.stripe.com/customers/${f.pagos.clienteStripeId}`}
-                   target="_blank" rel="noopener noreferrer"
-                   className="font-semibold text-brand-medio inline-flex items-center gap-1">
-                  Ver en Stripe <ExternalLink size={11} />
-                </a>
-              </>
+          </Bloque>
+        ) : (
+          <Bloque titulo="Pagos">
+            <Dato etiqueta="Suscripción a Centra">
+              {f.prueba.conSuscripcionStripe ? textoSuscripcion(f.prueba.estado) : `Sin suscripción de Stripe (${textoSuscripcion(f.prueba.estado)})`}
+            </Dato>
+            <Dato etiqueta="Cliente en Stripe">{f.pagos.tieneClienteStripe ? 'Sí' : 'No'}</Dato>
+            <Dato etiqueta="Cobrá a sus socias (Connect)">{f.pagos.cobraConStripeConnect ? 'Sí' : 'No'}</Dato>
+            {/* 37ª pasada de auditoría: una sede de cadena factura con el
+                cliente de Stripe de LA CADENA, no el suyo propio — sin este
+                aviso, "Cliente en Stripe: Sí" con el enlace apuntando a un
+                customer_id que no es el de esta fila parecía un error. */}
+            {f.pagos.facturaComoCadena && (
+              <p className="mt-1 text-[12px] text-muted-foreground leading-snug">
+                Esta sede pertenece a una cadena: factura con el cliente de Stripe de la cadena, no uno propio.
+              </p>
             )}
-          </p>
-        </Bloque>
+            {/* ⚠️ Este texto decía que el estado de la suscripción «no se guarda
+                aquí». Sí se guarda: el webhook de Stripe lo escribe en
+                `studios.subscription_status` a cada cambio. Lo que no está aquí
+                es el importe exacto ni la próxima renovación: eso, en Stripe o en
+                /interno/facturacion, que lo lee de Stripe. */}
+            <p className="mt-2 text-[12px] text-muted-foreground leading-snug">
+              El estado es el del último aviso de Stripe. El importe y la próxima renovación, en Facturación o en Stripe.
+              {f.pagos.clienteStripeId && (
+                <>
+                  {' '}
+                  <a href={`https://dashboard.stripe.com/customers/${f.pagos.clienteStripeId}`}
+                     target="_blank" rel="noopener noreferrer"
+                     className="font-semibold text-brand-medio inline-flex items-center gap-1">
+                    Ver en Stripe <ExternalLink size={11} />
+                  </a>
+                </>
+              )}
+            </p>
+          </Bloque>
+        )}
 
         <Bloque titulo={`Equipo (${f.equipo.length})`}>
           {f.equipo.length === 0 ? (

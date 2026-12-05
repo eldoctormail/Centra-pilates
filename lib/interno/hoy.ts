@@ -16,6 +16,7 @@
 import type Stripe from 'stripe';
 import { eurosAlMes } from './facturacion-real.ts';
 import { conMoneda, LOCALE_MONEDA } from '../moneda.ts';
+import { NOMBRE_PASARELA } from '../pasarela.ts';
 import { estadoGratis, LIMITE_RESERVAS_MES, type EstadoGratis, type UsoGratis } from '../billing/plan-gratis.ts';
 import { PLAN_INFO, type Plan } from '../billing/entitlements.ts';
 import type { EstadoApp } from '../app-nativa/pedir-app.ts';
@@ -103,7 +104,7 @@ export function tareasDeHoy(f: FuentesTareas, ahora: Date): Tarea[] {
     out.push({
       tipo: 'impago', tono: 'rojo', n: impagos.length, href: '/interno/facturacion',
       titulo: uno ? `${impagos[0].nombre} no ha pagado su plan` : `${impagos.length} estudios no han pagado su plan`,
-      porque: `${uno ? 'Stripe tiene su suscripción' : `Stripe tiene sus suscripciones (${listaNombres(impagos.map(i => i.nombre))})`} como impagada: ese dinero no está entrando.`,
+      porque: `${uno ? `${NOMBRE_PASARELA} tiene su suscripción` : `${NOMBRE_PASARELA} tiene sus suscripciones (${listaNombres(impagos.map(i => i.nombre))})`} como impagada: ese dinero no está entrando.`,
       boton: uno ? 'Ver su cobro' : 'Ver sus cobros',
     });
   }
@@ -113,7 +114,7 @@ export function tareasDeHoy(f: FuentesTareas, ahora: Date): Tarea[] {
     const primero = descuadres[0];
     out.push({
       tipo: 'descuadre', tono: 'rojo', n: descuadres.length, href: '/interno/facturacion',
-      titulo: `${descuadres.length} ${plural(descuadres.length, 'cuenta no cuadra', 'cuentas no cuadran')} con Stripe`,
+      titulo: `${descuadres.length} ${plural(descuadres.length, 'cuenta no cuadra', 'cuentas no cuadran')} con ${NOMBRE_PASARELA}`,
       porque: `${primero.nombre}${primero.motivo ? `: ${primero.motivo.charAt(0).toLowerCase()}${primero.motivo.slice(1)}` : ''}. O es una cortesía o es un cobro que se ha perdido.`,
       boton: plural(descuadres.length, 'Revisarla', 'Revisarlas'),
     });
@@ -263,22 +264,22 @@ export function cifrasDelNegocio(e: EntradaCifras): Cifra[] {
   if ('motivo' in e.dinero) {
     const motivo = e.dinero.motivo;
     cifras.push(
-      { id: 'mrr', titulo: 'Lo que cobramos al mes', valor: null, cambio: null, fuente: 'Stripe', motivo },
-      { id: 'pagan', titulo: 'Estudios que pagan', valor: null, cambio: null, fuente: 'Stripe', motivo },
+      { id: 'mrr', titulo: 'Lo que cobramos al mes', valor: null, cambio: null, fuente: NOMBRE_PASARELA, motivo },
+      { id: 'pagan', titulo: 'Estudios que pagan', valor: null, cambio: null, fuente: NOMBRE_PASARELA, motivo },
     );
   } else {
     const { mrrEuros, pagando, movimiento: m } = e.dinero;
     const neto = Math.round((m.eurosAltas - m.eurosBajas) * 100) / 100;
     cifras.push({
       id: 'mrr', titulo: 'Lo que cobramos al mes', valor: eur(mrrEuros), motivo: null,
-      fuente: 'Stripe · altas − bajas en 30 días',
+      fuente: `${NOMBRE_PASARELA} · altas − bajas en 30 días`,
       cambio: m.altas === 0 && m.bajas === 0
         ? { texto: 'Sin altas ni bajas en 30 días', sube: null }
         : { texto: `${conSigno(neto, eur)} en 30 días`, sube: neto === 0 ? null : neto > 0 },
     });
     const partes = [m.altas > 0 ? `+${m.altas} ${plural(m.altas, 'alta', 'altas')}` : null, m.bajas > 0 ? `−${m.bajas} ${plural(m.bajas, 'baja', 'bajas')}` : null].filter(Boolean);
     cifras.push({
-      id: 'pagan', titulo: 'Estudios que pagan', valor: String(pagando), motivo: null, fuente: 'Stripe',
+      id: 'pagan', titulo: 'Estudios que pagan', valor: String(pagando), motivo: null, fuente: NOMBRE_PASARELA,
       cambio: partes.length === 0
         ? { texto: 'Sin altas ni bajas en 30 días', sube: null }
         : { texto: `${partes.join(' · ')} en 30 días`, sube: m.altas === m.bajas ? null : m.altas > m.bajas },

@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import type { SaludEstudio } from '@/lib/interno/salud-estudio';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
 
 const NIVEL: Record<SaludEstudio['nivel'], { texto: string; clase: string }> = {
   bien: { texto: 'Bien', clase: 'bg-success/10 text-success' },
@@ -8,8 +9,9 @@ const NIVEL: Record<SaludEstudio['nivel'], { texto: string; clase: string }> = {
 };
 
 const SUSCRIPCION: Record<string, string> = {
-  active: 'Pagando', trialing: 'En prueba (Stripe)', past_due: 'Impago', unpaid: 'Impago',
-  incomplete: 'Pago incompleto', canceled: 'Cancelada', trial_expirado: 'Prueba vencida',
+  // Con Mercado Pago la prueba es la local de 7 días (no hay prueba de la pasarela).
+  active: 'Pagando', trialing: CON_MERCADOPAGO ? 'En prueba' : 'En prueba (Stripe)', past_due: 'Impago', unpaid: 'Impago',
+  incomplete: 'Pago incompleto', canceled: 'Cancelada', trial_expirado: 'Prueba vencida', gratis: 'Plan gratis',
 };
 
 export const textoSuscripcion = (estado: string | null) => (estado ? SUSCRIPCION[estado] ?? estado : '—');
