@@ -54,3 +54,12 @@ test('el límite de un correo por minuto NO es un error: ya salió un código, y
   assert.equal(segundosHastaOtroCorreo('Email rate limit exceeded'), null);
   assert.equal(segundosHastaOtroCorreo('Invalid login credentials'), null);
 });
+
+test('poner contraseña a una cuenta con factor sin aal2: se dice en español y se puede seguir', () => {
+  const crudo = 'AAL2 session is required to update email or password when MFA is enabled.';
+  assert.equal(codigoDeError(crudo), 'pide-segundo-paso');
+  assert.equal(codigoDeError('insufficient_aal'), 'pide-segundo-paso');
+  const texto = traducirAuth(crudo);
+  assert.ok(texto && /verificación en dos pasos/.test(texto));
+  assert.ok(!/AAL2|MFA/.test(texto!));
+});

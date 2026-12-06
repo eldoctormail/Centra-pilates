@@ -115,7 +115,12 @@ export function useAuthStudent(slug: string) {
    */
   const fijarPassword = useCallback(async (password: string): Promise<ResultadoAuth> => {
     const { error } = await supabasePortal.auth.updateUser({ password });
-    return error ? { error: (traducirAuth(error.message) ?? mensajeSeguro(error.message, 'No se ha podido guardar la contraseña. Intentalo de nuevo.')) } : { ok: true };
+    if (!error) return { ok: true };
+    const crudo = `${error.message} ${(error as { code?: string }).code ?? ''}`;
+    return {
+      error: traducirAuth(crudo) ?? mensajeSeguro(error.message, 'No se ha podido guardar la contraseña. Intentalo de nuevo.'),
+      codigo: codigoDeError(crudo),
+    };
   }, []);
 
   /**
