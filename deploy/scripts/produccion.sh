@@ -31,6 +31,7 @@ case "$URL_SB" in https://*) ;; *) falta "La dirección de Supabase tiene que em
 case "$(leer "$ENV_SB" SMTP_HOST)" in
   ''|smtp.example.com|mailpit) falta "Falta un SMTP real en Supabase (SMTP_HOST…): sin él, las alumnas no reciben el código para entrar" ;;
 esac
+[ "$(leer "$ENV_SB" SMTP_PORT)" = "1025" ] && falta "SMTP_PORT=1025 en Supabase: es el buzón de pruebas (Mailpit), el código de acceso no saldría"
 case "$(leer "$ENV_APP" MERCADOPAGO_ACCESS_TOKEN)" in
   APP_USR-*) ;;
   TEST-*) aviso "MERCADOPAGO_ACCESS_TOKEN es de PRUEBA: los cobros no serán reales (salvo en los estudios que conecten su cuenta en el panel)." ;;
@@ -43,7 +44,8 @@ case "$(leer "$ENV_APP" RESEND_API_KEY)" in
     case "$(leer "$ENV_APP" SMTP_HOST)" in
       '') falta "RESEND_API_KEY=local_… sin SMTP_HOST en deploy/.env: los correos de la app no salen" ;;
       mailpit) falta "SMTP_HOST=mailpit en deploy/.env: los correos de la app quedarían en el buzón de pruebas" ;;
-    esac ;;
+    esac
+    [ "$(leer "$ENV_APP" SMTP_PORT)" = "1025" ] && falta "SMTP_PORT=1025 en deploy/.env: es el buzón de pruebas (Mailpit), los correos de la app no saldrían" ;;
 esac
 
 if [ -n "$problemas" ]; then

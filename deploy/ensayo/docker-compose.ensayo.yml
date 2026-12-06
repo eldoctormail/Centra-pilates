@@ -6,6 +6,11 @@
 # salir a internet, y se leen en http://IP-DEL-SERVIDOR:8025.
 # En Supabase va con SMTP_HOST=mailpit, SMTP_PORT=1025 y SMTP_USER/SMTP_PASS
 # VACÍOS: no hay TLS, y con usuario Auth no manda nada («unencrypted connection»).
+#
+# El 1025 se publica para los correos de la PROPIA app: su contenedor vive en
+# otra red de Docker (la de deploy/) y no ve el nombre «mailpit», así que entra
+# por la IP de la máquina (SMTP_HOST=IP-DEL-SERVIDOR, SMTP_PORT=1025 en
+# deploy/.env). Es un buzón de pruebas: no lo dejes en un servidor con alumnas.
 services:
   mailpit:
     image: axllent/mailpit:latest
@@ -17,3 +22,4 @@ services:
       MP_MAX_MESSAGES: "500"
     ports:
       - "8025:8025"
+      - "1025:1025"

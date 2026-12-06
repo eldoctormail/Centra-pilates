@@ -247,6 +247,65 @@ En el Mac, dale a Docker 8 GB de memoria o más (Docker Desktop › Settings ›
 
 ---
 
+## 9. Ver los correos sin SMTP (buzón de pruebas)
+
+Mientras no tengas un SMTP de verdad, podés mandar todos los correos a **Mailpit**, un buzón que los guarda sin enviarlos y los muestra en una página web. Sirve para los dos tipos de correo:
+
+- **Los de acceso** (el código de 6 cifras, confirmar la cuenta, recuperar la contraseña) los manda Supabase, con los `SMTP_*` de `~/supabase-project/.env`.
+- **Los de la propia app** (invitaciones, avisos, constancias) los manda la app, con `RESEND_API_KEY` y los `SMTP_*` de `deploy/.env`. Sin configurar, **no salen y no quedan en ningún log**: se saltean en silencio.
+
+**1. Sumar el buzón a Supabase**
+
+```sh
+cd ~/centra-pilates && git pull
+cp deploy/ensayo/docker-compose.ensayo.yml ~/supabase-project/
+grep COMPOSE_FILE ~/supabase-project/.env
+```
+
+En `~/supabase-project/.env`, agregale `:docker-compose.ensayo.yml` al final de `COMPOSE_FILE` (queda, por ejemplo, `COMPOSE_FILE=docker-compose.yml:docker-compose.tentare.yml:docker-compose.ensayo.yml`) y dejá así los `SMTP_*`:
+
+```
+SMTP_HOST=mailpit
+SMTP_PORT=1025
+SMTP_USER=
+SMTP_PASS=
+SMTP_ADMIN_EMAIL=pruebas@example.com
+```
+
+Usuario y contraseña **vacíos**: con usuario, Supabase se niega a mandar sin cifrar y el alta da error 500.
+
+```sh
+cd ~/supabase-project && docker compose up -d
+```
+
+**2. Mandar también los de la app al buzón**
+
+En `deploy/.env` (la IP es la de la máquina, la misma de `NEXT_PUBLIC_APP_URL`; acá no sirve `mailpit` porque la app vive en otra red de Docker):
+
+```
+RESEND_API_KEY=local_PEGÁ-ACÁ-LO-QUE-DA-openssl
+RESEND_BASE_URL=http://127.0.0.1:3000/api/correo-local
+RESEND_FROM=Centra <pruebas@example.com>
+SMTP_HOST=TU-IP
+SMTP_PORT=1025
+SMTP_USER=
+SMTP_PASS=
+```
+
+La clave se saca con `openssl rand -hex 16` (pegás el resultado después de `local_`). Después:
+
+```sh
+cd ~/centra-pilates/deploy && docker compose up -d --force-recreate app
+```
+
+**3. Leerlos**
+
+Abrí `http://TU-IP:8025`: ahí aparece cada correo, con su HTML, apenas se manda. Para probar, pedí el código de acceso en `/login` o en la app de una alumna.
+
+**Si no llega nada:** `docker logs supabase-auth --tail 50` (errores de Supabase al mandar) y `docker compose logs app --tail 50` desde `deploy/` (los de la app).
+
+**Antes de usarlo con alumnas de verdad** cambiá los dos `SMTP_*` por un SMTP real (ver `deploy/PRODUCCION.md`) y sacá `:docker-compose.ensayo.yml` de `COMPOSE_FILE`. `deploy/scripts/produccion.sh` no te deja pasar a producción con el buzón puesto.
+
 ## Resumen rápido (para la próxima vez)
 
 ```sh
