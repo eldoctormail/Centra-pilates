@@ -35,7 +35,7 @@ function fechaLarga(iso: string): string {
   return new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-/** Un blob de color muy suave para una esquina — el «morado-rosa sutil» del kit, sin depender de `filter: blur()`. */
+/** Un blob de color muy suave para una esquina (colores del isotipo de Centra), sin depender de `filter: blur()`. */
 function Blob({ top, left, right, bottom, size, from, to }: {
   top?: number; left?: number; right?: number; bottom?: number; size: number; from: string; to: string;
 }) {
@@ -110,9 +110,9 @@ export function certificadoJsx({
         overflow: 'hidden',
       }}
     >
-      <Blob top={-200} left={-200} size={650} from="rgba(180,83,126,0.24)" to="rgba(180,83,126,0.06)" />
-      <Blob top={-250} right={-225} size={600} from="rgba(76,156,176,0.22)" to="rgba(76,156,176,0.05)" />
-      <Blob bottom={-275} left={-175} size={550} from="rgba(180,83,126,0.16)" to="rgba(180,83,126,0.04)" />
+      <Blob top={-200} left={-200} size={650} from="rgba(230,124,54,0.20)" to="rgba(230,124,54,0.05)" />
+      <Blob top={-250} right={-225} size={600} from="rgba(128,178,158,0.24)" to="rgba(128,178,158,0.06)" />
+      <Blob bottom={-275} left={-175} size={550} from="rgba(136,52,38,0.12)" to="rgba(136,52,38,0.03)" />
 
       <div
         style={{
@@ -125,7 +125,7 @@ export function certificadoJsx({
         }}
       >
         <div style={{ display: 'flex', fontSize: 74, fontWeight: 800, color: SOLIDO, letterSpacing: -2, textAlign: 'center' }}>
-          {esFounding ? 'TENTARE FOUNDING STUDIO' : 'CERTIFICADO TENTARE VERIFIED STUDIO'}
+          {esFounding ? 'CENTRA FOUNDING STUDIO' : 'CERTIFICADO CENTRA VERIFIED STUDIO'}
         </div>
         <div style={{ display: 'flex', marginTop: 20, fontSize: 30, fontWeight: 700, color: GRIS, letterSpacing: 10 }}>
           {esFounding ? `FOUNDING MEMBER · ${anioEmision}` : 'CERTIFICACIÓN OFICIAL'}

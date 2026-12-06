@@ -12,7 +12,7 @@
 // de la demo: node scripts/build-demo-panel.mjs
 //
 // Qué SÍ cambia: la palabra suelta «Tentare» (textos, títulos, correos, tests
-// que los comprueban) y las dos frases en mayúsculas de la lista de abajo.
+// que los comprueban) y las frases en mayúsculas de la lista de abajo.
 // Qué NO cambia, a propósito:
 //   · nombres de código (`LogoTentare`, `TENTARE_URL`, `correoTentare`): no se
 //     ven y renombrarlos daría conflictos en cada sincronización;
@@ -70,9 +70,12 @@ const INTOCABLES = [
 
 /** Frases exactas que también cambian: [de, a, solo en archivos que empiezan por]. */
 const FRASES = [
-  // Las dos en mayúsculas que se leen en pantalla (las demás son datos).
+  // Las que van en mayúsculas y se leen en pantalla (las demás son datos).
   ['TODO LO DEMÁS, TENTARE.', `TODO LO DEMÁS, ${MARCA.toUpperCase()}.`],
   ['QUÉ ES TENTARE', `QUÉ ES ${MARCA.toUpperCase()}`],
+  // Los títulos del certificado de estudio (la imagen que se descarga y se comparte).
+  ['TENTARE FOUNDING STUDIO', `${MARCA.toUpperCase()} FOUNDING STUDIO`, 'lib/certificados/'],
+  ['CERTIFICADO TENTARE VERIFIED STUDIO', `CERTIFICADO ${MARCA.toUpperCase()} VERIFIED STUDIO`, 'lib/certificados/'],
   // El pie de los correos al estudio y de los correos de acceso.
   ['Software para estudios de Pilates · Hecho en España', 'Software para estudios de Pilates · Hecho en Argentina'],
   // Los correos de acceso pedían el logo a la web del original: ahora, a la
