@@ -25,7 +25,7 @@ import { mensajeDePassword } from '../auth/password-errores.ts';
  * email de la cuenta existente está CONFIRMADO, ahí nace una SEGUNDA cuenta.
  * Medido en producción: 18 de 57 usuarios están en ese estado.
  */
-export type CodigoAuth = 'sin-confirmar';
+export type CodigoAuth = 'sin-confirmar' | 'pide-segundo-paso';
 
 /** Qué clase de fallo es, para poder ofrecer la salida correcta. */
 export function codigoDeError(mensaje: string): CodigoAuth | undefined {
@@ -33,9 +33,11 @@ export function codigoDeError(mensaje: string): CodigoAuth | undefined {
   // Se acepta el texto Y el `error_code` de gotrue: las versiones nuevas
   // mandan `email_not_confirmed` y las viejas «Email not confirmed». Atarse a
   // uno solo dejaría el caso sin detectar en cuanto cambiara la versión.
-  return m.includes('email not confirmed') || m.includes('email_not_confirmed')
-    ? 'sin-confirmar'
-    : undefined;
+  if (m.includes('email not confirmed') || m.includes('email_not_confirmed')) return 'sin-confirmar';
+  // La cuenta tiene un factor verificado (también el de la zona interna, que en
+  // la app no cuenta) y gotrue no deja cambiar la contraseña sin `aal2`.
+  if (m.includes('aal2') || m.includes('insufficient_aal')) return 'pide-segundo-paso';
+  return undefined;
 }
 
 /**
@@ -53,6 +55,9 @@ export function traducirAuth(mensaje: string): string | null {
   if (segundosHastaOtroCorreo(mensaje) !== null) return 'Te acabamos de mandar un código. Mirá tu correo; si no llega, podrás pedir otro en un minuto.';
   if (m.includes('rate limit') || m.includes('too many')) return 'Demasiados intentos. Esperá un minuto y volvé a intentarlo.';
   if (codigoDeError(mensaje) === 'sin-confirmar') return 'Tenés que confirmar tu email antes de entrar.';
+  if (codigoDeError(mensaje) === 'pide-segundo-paso') {
+    return 'Tu cuenta tiene verificación en dos pasos, así que la contraseña no se puede cambiar desde acá. Podés entrar igual con el código del correo.';
+  }
   if (m.includes('user already registered')) return 'Ya existe una cuenta con ese email. Entrá con tu contraseña o con un código.';
   // No un `m.includes('password')` a secas: decía «demasiado corta» aunque el
   // motivo fuera otro (una contraseña filtrada, por ejemplo).

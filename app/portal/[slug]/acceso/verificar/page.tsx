@@ -57,6 +57,10 @@ function Verificar() {
   const [global, setGlobal] = useState('');
   const [cargando, setCargando] = useState(false);
   const [listo, setListo] = useState(false);
+  // gotrue no deja poner contraseña a una cuenta con factor verificado sin `aal2`
+  // (pasa con el factor de la zona interna, que en la app no pide código). La
+  // contraseña es opcional: se ofrece seguir sin ella.
+  const [sinPassword, setSinPassword] = useState(false);
 
   const emailMostrado = usuarioEmail ?? sp.get('email') ?? 'tu email';
 
@@ -234,7 +238,18 @@ function Verificar() {
     setErr(''); setGlobal(''); setCargando(true);
 
     const res = await fijarPassword(pass);
-    if ('error' in res) { setCargando(false); setGlobal(res.error); return; }
+    if ('error' in res) {
+      setCargando(false);
+      setGlobal(res.error);
+      if (res.codigo === 'pide-segundo-paso') setSinPassword(true);
+      return;
+    }
+    await trasLaContrasena();
+  };
+
+  /** Lo que sigue a la contraseña, o a saltarla: el alta si faltaba, y adentro. */
+  const trasLaContrasena = async () => {
+    setCargando(true);
 
     // Una instructora que llega por la invitación del estudio solo elige su
     // contraseña: no hay alta de alumna que firmar.
@@ -407,7 +422,17 @@ function Verificar() {
         value={pass} onChange={(e) => setPass(e.target.value)} error={err}
         hint="Al menos 8 caracteres."
       />
-      <Button type="submit" full loading={cargando}>Guardar y entrar</Button>
+      <Button type="submit" full loading={cargando} disabled={sinPassword}>Guardar y entrar</Button>
+      {sinPassword && (
+        <Button type="button" full variant="secondary" disabled={cargando} onClick={() => {
+          setGlobal('');
+          // Ya es alumna (venía a cambiar la contraseña): no hay alta que firmar.
+          if (socia) { r.replace(destinoTrasEntrar()); return; }
+          void trasLaContrasena();
+        }}>
+          Entrar sin contraseña
+        </Button>
+      )}
     </form>
   );
 }
