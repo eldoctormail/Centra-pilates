@@ -4,8 +4,8 @@ import { verificarUsuarioSupabase, verificarSesionStaff } from '@/lib/auth-serve
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { socioAutenticado } from '@/lib/db/supabase-data-admin';
 import { errorInterno } from '@/lib/errores-servidor';
-import { endpointApns, endpointWebPushValido } from '@/lib/notifications/apns-endpoint';
-import { BUNDLE_TENTARE } from '@/lib/app-nativa/app-estudio';
+import { endpointApns, endpointFcm, endpointWebPushValido } from '@/lib/notifications/apns-endpoint';
+import { BUNDLE_ANDROID, BUNDLE_TENTARE } from '@/lib/app-nativa/app-estudio';
 import { estudioDeLaApp } from '@/lib/app-nativa/app-de-cadena';
 
 // Guarda / elimina la suscripción Web Push del usuario (propietaria/instructora/
@@ -32,8 +32,13 @@ export async function POST(req: NextRequest) {
   // Del iPhone: un token, sin claves de cifrado (APNs no las usa). El bundle, siempre en minúsculas:
   // es como se guarda en `apps_estudio` y como se compara al enviar.
   const bundleNativo = typeof b?.nativo?.bundleId === 'string' ? b.nativo.bundleId.toLowerCase() : null;
+  // Del Android: el token de FCM, que distingue mayúsculas (no se toca), y siempre de la app «Centra»
+  // (aún no hay apps de estudio para Android).
   const endpointNativo = b?.nativo
-    ? (b.nativo.plataforma === 'ios' && b.nativo.token && bundleNativo ? endpointApns(bundleNativo, b.nativo.token) : null)
+    ? (!b.nativo.token || !bundleNativo ? null
+      : b.nativo.plataforma === 'ios' ? endpointApns(bundleNativo, b.nativo.token)
+        : b.nativo.plataforma === 'android' && bundleNativo === BUNDLE_ANDROID ? endpointFcm(bundleNativo, b.nativo.token)
+          : null)
     : undefined;
   if (endpointNativo === null) return NextResponse.json({ error: 'token de la app incompleto' }, { status: 400 });
   const sub = endpointNativo
@@ -66,7 +71,7 @@ export async function POST(req: NextRequest) {
   // el límite de seguridad (ese es la pertenencia de arriba): un bundle inventado solo
   // daría un token que Apple rechaza. La app «Centra» sirve a cualquier estudio.
   // En una cadena la app es UNA (su fila va con la sede principal) y vale para todas sus sedes.
-  if (endpointNativo && bundleNativo && bundleNativo !== BUNDLE_TENTARE) {
+  if (endpointNativo && bundleNativo && bundleNativo !== BUNDLE_TENTARE && bundleNativo !== BUNDLE_ANDROID) {
     let duenaId: string;
     try { duenaId = (await estudioDeLaApp(admin, b.studioId)).studioId; }
     catch (e) { return errorInterno('notifications/subscribe:cadena', e, 'No se ha podido guardar la suscripción. Intentalo de nuevo.'); }

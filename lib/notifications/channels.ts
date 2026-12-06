@@ -15,6 +15,7 @@ import { remitentePorMarca } from '../emails/remitente.ts';
 import { conReintentoResend } from '../emails/resend-reintentos.ts';
 import { urlMonograma } from '../monograma-estudio.ts';
 import { configApns, enviarApns, esEndpointApns, leerEndpointApns } from './apns.ts';
+import { configFcm, enviarFcm, esEndpointFcm } from './fcm.ts';
 import { BUNDLE_TENTARE } from '../app-nativa/app-estudio.ts';
 import { estudioDeLaApp } from '../app-nativa/app-de-cadena.ts';
 
@@ -99,11 +100,14 @@ const ESPERA_REINTENTO_MS = [400, 1_200];
 export function hostDeEndpoint(endpoint: string): string {
   // El token de la app de iOS no es una URL: va a APNs (lib/notifications/apns.ts).
   if (esEndpointApns(endpoint)) return 'api.push.apple.com';
+  // El de la app de Android tampoco: va a FCM (lib/notifications/fcm.ts).
+  if (esEndpointFcm(endpoint)) return 'fcm.android';
   try { return new URL(endpoint).host; } catch { return 'desconocido'; }
 }
 
 /** El nombre corto que se enseña: fcm, apple, ios, mozilla, windows… */
 export function proveedorDePush(host: string): string {
+  if (host === 'fcm.android') return 'android';
   if (host.includes('fcm.googleapis') || host.includes('googleapis')) return 'fcm';
   // La app nativa (APNs) y el Web Push de Safari son los dos de Apple: sin
   // distinguirlos, «apple:403 apple:201» no decía si el iPhone había recibido
@@ -226,7 +230,9 @@ const push: Canal = {
     const vapidListo = !!(publicKey && privateKey);
     // La app de iOS: sus tokens viven en la misma tabla (`apns://…`) y van por APNs.
     const apns = configApns();
-    if (!vapidListo && !apns) return { status: 'SKIPPED', error: 'push no configurado (VAPID pendiente)' };
+    // La app de Android: `fcm://…`, por Firebase.
+    const fcm = configFcm();
+    if (!vapidListo && !apns && !fcm) return { status: 'SKIPPED', error: 'push no configurado (VAPID pendiente)' };
 
     const { data: todas, error: errSubs } = await admin.from('push_subscription')
       .select('id, studio_id, endpoint, p256dh, auth, failure_count').eq('user_id', destinatario.userId);
@@ -256,9 +262,16 @@ const push: Canal = {
     const delAviso = suscripcionesDelAviso(todas as { endpoint: string; studio_id: string | null }[], sedesDeLaApp, bundlesActivos);
     if (delAviso.length === 0) return { status: 'SKIPPED', error: 'sin suscripción push para este estudio en sus dispositivos' };
     // Solo las que este servidor sabe mandar: sin VAPID no hay web; sin clave de APNs, no hay iPhone.
-    const subs = (delAviso as typeof todas).filter((s) => (esEndpointApns(s.endpoint as string) ? !!apns : vapidListo));
+    const sabeMandar = (endpoint: string) => (esEndpointApns(endpoint) ? !!apns : esEndpointFcm(endpoint) ? !!fcm : vapidListo);
+    const subs = (delAviso as typeof todas).filter((s) => sabeMandar(s.endpoint as string));
     if (subs.length === 0) {
-      return { status: 'SKIPPED', error: apns ? 'push web no configurado (VAPID pendiente)' : 'avisos de la app de iOS sin configurar (falta la clave de APNs)' };
+      const tipos = (delAviso as typeof todas).map((s) => s.endpoint as string);
+      const error = tipos.some(esEndpointFcm) && !fcm
+        ? 'avisos de la app de Android sin configurar (falta FCM_SERVICE_ACCOUNT)'
+        : tipos.some(esEndpointApns) && !apns
+          ? 'avisos de la app de iOS sin configurar (falta la clave de APNs)'
+          : 'push web no configurado (VAPID pendiente)';
+      return { status: 'SKIPPED', error };
     }
 
     // El icono mostraba SIEMPRE el logo genérico de Centra (hardcodeado en
@@ -291,7 +304,9 @@ const push: Canal = {
       subs as EndpointPush[], payload, notificacion.priority,
       (sub, cuerpo, opciones) => (esEndpointApns(sub.endpoint)
         ? enviarApns(sub.endpoint, cuerpo, opciones, apns!)
-        : webpush!.sendNotification(sub, cuerpo, opciones)),
+        : esEndpointFcm(sub.endpoint)
+          ? enviarFcm(sub.endpoint, cuerpo, opciones, fcm!)
+          : webpush!.sendNotification(sub, cuerpo, opciones)),
     );
 
     const caducadas = resultados.filter((r) => r.estado === 'caducada').map((r) => r.id);

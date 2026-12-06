@@ -15,6 +15,9 @@ android {
         // encima de la anterior sin desinstalar.
         versionCode((findProperty('centraVersionCode') ?: "1") as Integer)
         versionName(findProperty('centraVersionName') ?: "1.0")
+        // Con `google-services.json` (lo escribe el workflow desde un secreto) hay
+        // Firebase y avisos push; sin él, la app no intenta registrarse.
+        buildConfigField "boolean", "CON_FCM", file('google-services.json').exists() ? "true" : "false"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

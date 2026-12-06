@@ -1,2 +1,5 @@
 /build/*
 !/build/.npmkeep
+
+# Firebase: lo escribe el workflow desde el secreto GOOGLE_SERVICES_JSON (repo público).
+google-services.json
