@@ -21,6 +21,8 @@ No hace falta Node en el servidor: `migrar.sh` aplica las migraciones con `psql`
 
 **Paso a paso con la imagen de GitHub** (encontrar la carpeta, cambiar la IP, arrancar y comprobar): [`deploy/INSTRUCTIVO.md`](INSTRUCTIVO.md).
 
+**¿Tu carpeta todavía se llama `~/pilates-saas`?** El repo pasó a `eldoctormail/centra-pilates` el 2-dic-2026. Cómo apuntarla al repo nuevo sin clonar de cero: [`deploy/INSTRUCTIVO.md`](INSTRUCTIVO.md#ya-tenés-la-carpeta-vieja-pilates-saas).
+
 **Antes de abrir:** hay un ensayo general con Mercado Pago de prueba y sin dominio, en [`deploy/ensayo/`](ensayo/PRUEBAS.md).
 
 **Para abrir:** dominio propio con túnel de Cloudflare, copias de seguridad y cortes de luz, en [`deploy/PRODUCCION.md`](PRODUCCION.md).

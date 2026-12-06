@@ -50,11 +50,13 @@ El servidor solo la descarga (`APP_IMAGE` en `deploy/.env`), así que no hace fa
 Actualizar un servidor que ya anda:
 
 ```sh
-cd ~/pilates-saas
+cd ~/centra-pilates
 git pull
 deploy/scripts/migrar.sh ~/supabase-project   # solo si hay migraciones nuevas
 cd deploy && docker compose pull app && docker compose up -d
 ```
+
+Si tu carpeta todavía se llama `~/pilates-saas` (el nombre del repo viejo), en [`deploy/INSTRUCTIVO.md`](deploy/INSTRUCTIVO.md#ya-tenés-la-carpeta-vieja-pilates-saas) está cómo pasarla al repo nuevo sin clonar de cero.
 
 Para cambiar la IP del servidor: `deploy/scripts/cambiar-ip.sh ~/supabase-project <IP>`.
 

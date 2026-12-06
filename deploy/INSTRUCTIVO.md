@@ -8,15 +8,15 @@ Supone que Supabase ya está instalado en `~/supabase-project` y que `deploy/.en
 
 ## 1. Encontrar la carpeta del proyecto
 
-La carpeta buena es la **copia hecha con git**, normalmente `~/pilates-saas`.
+La carpeta buena es la **copia hecha con git**, normalmente `~/centra-pilates`.
 
 ```sh
-cd ~/pilates-saas
+cd ~/centra-pilates
 git status
 ```
 
 - Si dice `On branch main` (o `En la rama main`), es la correcta.
-- Si dice `fatal: not a git repository`, estás en otra carpeta. Las que se bajan como ZIP desde GitHub (suelen llamarse `pilates-saas-main`) **no sirven**: no se pueden actualizar con `git pull`. Podés borrarlas para no confundirte.
+- Si dice `fatal: not a git repository`, estás en otra carpeta. Las que se bajan como ZIP desde GitHub (suelen llamarse `centra-pilates-main` o `pilates-saas-main`) **no sirven**: no se pueden actualizar con `git pull`. Podés borrarlas para no confundirte.
 
 ¿No la encontrás? Buscala así (tarda un poco):
 
@@ -29,14 +29,34 @@ Cada línea que salga es una copia git; la carpeta es lo que está antes de `/.g
 ¿No hay ninguna? Bajala de nuevo:
 
 ```sh
-cd ~ && git clone https://github.com/eldoctormail/centra-pilates.git pilates-saas
+cd ~ && git clone https://github.com/eldoctormail/centra-pilates.git
 ```
 
-(El repo se llama `centra-pilates`, pero la carpeta queda como `~/pilates-saas` para que sirvan todos los comandos de abajo.)
+(Ojo: si clonás de cero, tenés que recuperar tu `deploy/.env` de la carpeta vieja, porque no está en GitHub.)
 
-(Ojo: en ese caso tenés que recuperar tu `deploy/.env` de la carpeta vieja, porque no está en GitHub.)
+### ¿Ya tenés la carpeta vieja `~/pilates-saas`?
 
-> **Todos los comandos de abajo se corren desde `~/pilates-saas`**, salvo los que dicen `cd deploy` antes.
+Hasta el 2-dic-2026 el repo era `eldoctormail/pilates-saas` y la carpeta se llamaba `~/pilates-saas`. No hace falta clonar de nuevo: se apunta la misma carpeta al repo nuevo y se le cambia el nombre. Tu `deploy/.env` y todo lo demás se quedan donde están.
+
+```sh
+cd ~/pilates-saas
+git remote set-url origin https://github.com/eldoctormail/centra-pilates.git
+git remote -v                     # las líneas de origin tienen que decir centra-pilates
+git fetch origin && git status    # sin errores
+cd ~ && mv ~/pilates-saas ~/centra-pilates
+```
+
+- Si `git remote -v` muestra también un `upstream` con `EcomRodrii/pilates-saas`, dejalo así: es el sistema original del que se traen cambios, y ese no cambió de nombre.
+- Los contenedores no se enteran del cambio de nombre (el proyecto de Docker se llama `tentare` esté donde esté la carpeta), así que la app sigue andando. Desde ahora, `docker compose` se corre desde `~/centra-pilates/deploy`.
+- En `deploy/.env`, si `APP_IMAGE` todavía dice `ghcr.io/eldoctormail/pilates-saas`, cambialo a `ghcr.io/eldoctormail/centra-pilates:latest` (la vieja ya no se actualiza).
+- Si `git fetch` dice `Repository not found`, revisá que la URL esté bien escrita.
+- **Si programaste la copia diaria** (`programar-copia.sh`), el temporizador guarda la ruta vieja y dejaría de copiar. Volvé a programarla con la ruta nueva:
+
+  ```sh
+  sudo ~/centra-pilates/deploy/scripts/programar-copia.sh ~/supabase-project 04:30
+  ```
+
+> **Todos los comandos de abajo se corren desde `~/centra-pilates`**, salvo los que dicen `cd deploy` antes.
 
 ---
 
@@ -61,7 +81,7 @@ La IP vive en **dos** archivos: `deploy/.env` (la app) y `~/supabase-project/.en
 ### Opción fácil (recomendada): el script
 
 ```sh
-cd ~/pilates-saas
+cd ~/centra-pilates
 deploy/scripts/cambiar-ip.sh ~/supabase-project 192.168.1.50
 ```
 
@@ -97,7 +117,7 @@ sed -i '' 's/192\.168\.1\.40/192.168.1.50/g' deploy/.env ~/supabase-project/.env
 sed -i 's/192\.168\.1\.40/192.168.1.50/g' deploy/.env ~/supabase-project/.env
 ```
 
-Después reiniciá Supabase: `cd ~/supabase-project && docker compose up -d && cd ~/pilates-saas`.
+Después reiniciá Supabase: `cd ~/supabase-project && docker compose up -d && cd ~/centra-pilates`.
 
 > **¿Alcanza con cambiar el `.env`, o hay que recompilar?** Alcanza. La imagen trae direcciones de relleno y las cambia por las de `deploy/.env` cada vez que arranca (`deploy/scripts/aplicar-urls.mjs`). Basta con `docker compose up -d` (paso 5).
 
@@ -136,7 +156,7 @@ La imagen está privada en GitHub. Dos salidas:
 
 ## 5. Actualizar y arrancar
 
-Desde `~/pilates-saas`:
+Desde `~/centra-pilates`:
 
 ```sh
 git pull
@@ -159,13 +179,13 @@ Los comandos dependen de **dónde estás parado**:
 
 | Comando | Se corre desde |
 | --- | --- |
-| `git pull`, `deploy/scripts/...` | `~/pilates-saas` |
-| `docker compose ...` (de la app) | `~/pilates-saas/deploy` |
+| `git pull`, `deploy/scripts/...` | `~/centra-pilates` |
+| `docker compose ...` (de la app) | `~/centra-pilates/deploy` |
 | `docker compose ...` (de Supabase) | `~/supabase-project` |
 
 - `no such file or directory: deploy/scripts/migrar.sh` → estás dentro de `deploy/`. Hacé `cd ..`.
 - `no configuration file provided: not found` → estás fuera de `deploy/`. Hacé `cd deploy`.
-- Si te perdés: `pwd` te dice dónde estás, y `cd ~/pilates-saas` te vuelve al principio.
+- Si te perdés: `pwd` te dice dónde estás, y `cd ~/centra-pilates` te vuelve al principio.
 
 ---
 
@@ -230,7 +250,7 @@ En el Mac, dale a Docker 8 GB de memoria o más (Docker Desktop › Settings ›
 ## Resumen rápido (para la próxima vez)
 
 ```sh
-cd ~/pilates-saas
+cd ~/centra-pilates
 git status                                   # ¿es la carpeta buena?
 ipconfig getifaddr en0                        # Mac  (Linux: hostname -I)
 deploy/scripts/cambiar-ip.sh ~/supabase-project TU-IP   # solo si cambió la IP
