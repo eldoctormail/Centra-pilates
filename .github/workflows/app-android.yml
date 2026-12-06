@@ -83,6 +83,18 @@ jobs:
       - name: Preparar el proyecto (cap sync + URL del servidor)
         run: node scripts/preparar-android.mjs
 
+      # Sin el secreto, la APK sale sin avisos (CON_FCM = false) y todo lo demás anda igual.
+      - name: Configuración de Firebase (avisos push)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            echo "Avisos push: encendidos (google-services.json desde el secreto)."
+          else
+            echo "Avisos push: apagados (falta el secreto GOOGLE_SERVICES_JSON)."
+          fi
+
       - name: Compilar la APK
         working-directory: android
         run: |

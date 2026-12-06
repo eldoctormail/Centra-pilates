@@ -5,11 +5,12 @@
 
 /** Lo que la app manda como `nativo` en `POST /api/notifications/subscribe`
  *  (`{ studioId, nativo }`, con `Authorization: Bearer <token de la sesión>`) para
- *  recibir avisos push por APNs. El servidor lo guarda como `apns://<bundleId>/<token>`. */
+ *  recibir avisos push: por APNs en iOS (`apns://<bundleId>/<token>`) y por FCM en
+ *  Android (`fcm://<applicationId>/<token>`). */
 export interface RegistroTokenNativo {
-  /** Token de dispositivo de APNs, en hexadecimal. */
+  /** Token de dispositivo: de APNs (hexadecimal) o de FCM. */
   token: string;
-  plataforma: 'ios';
+  plataforma: 'ios' | 'android';
   /** Bundle id de la app que lo pide: `app.tentare`, o el de la app de un
    *  estudio. APNs exige mandar el aviso con el `apns-topic` de ESA app. */
   bundleId: string;

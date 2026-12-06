@@ -47,12 +47,35 @@ red interna de Docker y el celular no las ve).
 
 Una versión nueva se instala encima de la anterior (cada build sube el número).
 
+### Avisos push (Firebase)
+
+Los avisos de Android van por Firebase Cloud Messaging. Se encienden con dos
+piezas, y sin ellas la app anda igual pero dice «avisos no disponibles»:
+
+1. **Proyecto de Firebase** (gratis): en https://console.firebase.google.com
+   «Crear un proyecto» (Analytics no hace falta).
+2. **La app de Android dentro del proyecto**: ícono de Android, nombre del
+   paquete `ar.centra.app`, «Registrar app» y bajar `google-services.json`.
+   Ese archivo NO va al repo (es público): se pega entero en GitHub, en
+   Settings › Secrets and variables › Actions › New repository secret, con el
+   nombre `GOOGLE_SERVICES_JSON`. El workflow lo escribe antes de compilar y la
+   APK sale con avisos (`BuildConfig.CON_FCM`).
+3. **La clave del servidor**: en Firebase, ⚙ Configuración del proyecto ›
+   Cuentas de servicio › «Generar nueva clave privada». Baja un JSON. En el
+   servidor, en una línea: `base64 -i clave.json` (Mac) y el resultado va en
+   `deploy/.env` como `FCM_SERVICE_ACCOUNT=…`. Después
+   `docker compose -f deploy/docker-compose.yml up -d app`. Guardá ese JSON
+   fuera del repo: es una llave.
+4. Volver a correr el workflow «App de Android», reinstalar la APK y, en la
+   app, encender los avisos en Perfil.
+
+El celular se guarda como `fcm://ar.centra.app/<token>` en `push_subscription`
+y usa el mismo canal que web e iOS (`lib/notifications/fcm.ts`). Sin la clave,
+el envío a Android se saltea y lo dice en el historial del aviso.
+
 ### Lo que todavía no anda en Android
 
-- **Avisos push**: en Android van por Firebase (FCM), que no está montado (ni
-  `google-services.json` en la app ni el envío en el servidor, que solo sabe
-  APNs). La app los muestra como «no disponibles» en vez de colgarse
-  (`registrarPushNativo`, `PUSH_SIN_FCM`).
+
 - Los plugins propios de iOS (widget de próxima clase, avisos locales, bloqueo
   con Face ID) no existen en Android: las funciones devuelven «no disponible».
 - Enlaces que abren la app desde un correo (App Links): hacen falta dominio y
@@ -67,7 +90,8 @@ Una versión nueva se instala encima de la anterior (cada build sube el número)
    `android/app/build.gradle` o `-PcentraAppId=…`): en Play no se cambia nunca.
 4. Clave de firma (keystore) guardada fuera del repo y un job de `bundleRelease`
    que firme el `.aab`. Sin esa clave no se puede actualizar la app nunca más.
-5. FCM para los avisos.
+5. Avisos: los mismos de la APK de prueba (sección «Avisos push»), con el
+   `google-services.json` del id definitivo.
 
 ## Íconos
 

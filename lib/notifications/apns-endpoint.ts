@@ -43,3 +43,33 @@ export function endpointWebPushValido(endpoint: unknown): endpoint is string {
   const host = url.hostname.toLowerCase();
   return HOSTS_WEB_PUSH.some((h) => host === h || host.endsWith(`.${h}`));
 }
+
+// ── Android (Firebase Cloud Messaging) ──────────────────────────────────────
+// El token del celular Android se guarda igual que el de iOS, como
+// `fcm://<applicationId>/<token>`, y lo manda lib/notifications/fcm.ts.
+
+export const PREFIJO_FCM = 'fcm://';
+
+/** Un token de registro de FCM: letras, números, `_`, `-` y `:` (hoy ~160 caracteres). */
+const TOKEN_FCM_VALIDO = /^[A-Za-z0-9_:-]{100,4096}$/;
+
+export function endpointFcm(applicationId: string, token: string): string | null {
+  if (!BUNDLE_VALIDO.test(applicationId) || !TOKEN_FCM_VALIDO.test(token)) return null;
+  return `${PREFIJO_FCM}${applicationId}/${token}`;
+}
+
+export function esEndpointFcm(endpoint: string): boolean {
+  return endpoint.startsWith(PREFIJO_FCM);
+}
+
+/** `fcm://<applicationId>/<token>` → sus partes, o `null` si no lo es. */
+export function leerEndpointFcm(endpoint: string): { applicationId: string; token: string } | null {
+  if (!esEndpointFcm(endpoint)) return null;
+  const resto = endpoint.slice(PREFIJO_FCM.length);
+  const barra = resto.indexOf('/');
+  if (barra < 0) return null;
+  const applicationId = resto.slice(0, barra);
+  const token = resto.slice(barra + 1);
+  if (!BUNDLE_VALIDO.test(applicationId) || !TOKEN_FCM_VALIDO.test(token)) return null;
+  return { applicationId, token };
+}

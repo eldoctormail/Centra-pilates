@@ -33,7 +33,7 @@ async function registrar(studioId: string): Promise<Resultado> {
   const res = await fetch('/api/notifications/subscribe', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(await portalAuthHeader()) },
-    body: JSON.stringify({ studioId, nativo, userAgent: 'TentareApp iOS' }),
+    body: JSON.stringify({ studioId, nativo, userAgent: nativo.plataforma === 'android' ? 'CentraApp Android' : 'TentareApp iOS' }),
   });
   const datos = (await res.json().catch(() => null)) as { endpoint?: string } | null;
   if (!res.ok || !datos?.endpoint) return { ok: false, motivo: 'error', detalle: `el servidor respondió ${res.status}` };

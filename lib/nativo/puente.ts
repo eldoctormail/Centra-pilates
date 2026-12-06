@@ -234,11 +234,11 @@ export async function estiloBarraDeEstado(tinta: TintaBarra): Promise<void> {
  */
 export async function registrarPushNativo(): Promise<{ token: string } | { error: string }> {
   if (!esAppNativa()) return { error: 'solo-en-la-app' };
-  // En Android los avisos irían por Firebase (FCM), que todavía no está montado
-  // (ni `google-services.json` en la app ni el envío en el servidor, que solo
-  // sabe hablar con APNs). Sin Firebase, `register()` tumba la app entera: se
-  // corta aquí y la pantalla lo trata como «este aparato no admite avisos».
-  if (plataformaSegun((window as unknown as { Capacitor?: unknown }).Capacitor) === 'android') {
+  // En Android los avisos van por Firebase (FCM). Una APK compilada sin
+  // `google-services.json` no lo tiene, y ahí `register()` tumba la app entera:
+  // se pregunta antes (`CentraAvisos.disponible`, android/…/AvisosPlugin.java)
+  // y la pantalla lo trata como «este aparato no admite avisos».
+  if (plataformaActual() === 'android' && !(await hayFirebaseEnAndroid())) {
     return { error: PUSH_SIN_FCM };
   }
   const { PushNotifications } = await import('@capacitor/push-notifications');
@@ -271,6 +271,22 @@ export async function registrarPushNativo(): Promise<{ token: string } | { error
   });
 }
 
+function plataformaActual(): 'ios' | 'android' | null {
+  return plataformaSegun((window as unknown as { Capacitor?: unknown }).Capacitor);
+}
+
+interface PluginAvisosAndroid { disponible(): Promise<{ disponible: boolean }> }
+const conAvisosAndroid = pluginPropio<PluginAvisosAndroid>('CentraAvisos');
+
+/** ¿La APK lleva Firebase? Sin el plugin (una APK vieja), no. */
+async function hayFirebaseEnAndroid(): Promise<boolean> {
+  try {
+    return await conAvisosAndroid((p) => p.disponible().then((r) => r?.disponible === true));
+  } catch {
+    return false;
+  }
+}
+
 /** El permiso de avisos de la app, SIN pedirlo: para pintar el estado. */
 export async function permisoPushNativo(): Promise<'granted' | 'denied' | 'default'> {
   if (!esAppNativa()) return 'default';
@@ -286,7 +302,7 @@ export async function permisoPushNativo(): Promise<'granted' | 'denied' | 'defau
 /** El `nativo` de `POST /api/notifications/subscribe` para un token ya obtenido. */
 export async function datosRegistroToken(token: string): Promise<RegistroTokenNativo | null> {
   const bundleId = await bundleIdDeLaApp();
-  return bundleId ? { token, plataforma: 'ios', bundleId } : null;
+  return bundleId ? { token, plataforma: plataformaActual() === 'android' ? 'android' : 'ios', bundleId } : null;
 }
 
 /**

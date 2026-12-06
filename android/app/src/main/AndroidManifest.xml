@@ -24,6 +24,15 @@
 
         </activity>
 
+        <!-- Avisos push (FCM): el ícono pequeño de la barra de estado tiene que ser
+             una silueta blanca; el color lo pone Android. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_centra" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/ic_launcher_background_acento" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -38,4 +47,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: sin esto el pedido de permiso de avisos se niega solo. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

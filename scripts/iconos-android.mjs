@@ -4,6 +4,7 @@
 //
 //   node scripts/iconos-android.mjs
 
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -54,5 +55,19 @@ for (const [dir, [ancho, alto]] of Object.entries(SPLASH)) {
     .composite([{ input: dibujo, gravity: 'centre' }])
     .png()
     .toFile(path.join(RES, dir, 'splash.png'));
+}
+// Ícono de los avisos (barra de estado): la silueta del isotipo en blanco, 24 dp.
+for (const [dpi, f] of Object.entries(DENSIDADES)) {
+  const lado = Math.round(24 * f);
+  const dibujo = await sharp(ISOTIPO).trim().resize({ width: Math.round(lado * 0.9), height: Math.round(lado * 0.9), fit: 'inside' })
+    .ensureAlpha().extractChannel('alpha').raw().toBuffer({ resolveWithObject: true });
+  const blanco = await sharp({ create: { width: dibujo.info.width, height: dibujo.info.height, channels: 3, background: '#FFFFFF' } })
+    .joinChannel(dibujo.data, { raw: { width: dibujo.info.width, height: dibujo.info.height, channels: 1 } })
+    .png().toBuffer();
+  const dir = path.join(RES, `drawable-${dpi}`);
+  fs.mkdirSync(dir, { recursive: true });
+  await sharp({ create: { width: lado, height: lado, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: blanco, gravity: 'centre' }])
+    .png().toFile(path.join(dir, 'ic_stat_centra.png'));
 }
 console.log('Íconos y pantalla de carga de Android generados.');
