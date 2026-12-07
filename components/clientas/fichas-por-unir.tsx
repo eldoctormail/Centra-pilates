@@ -5,6 +5,9 @@
 // app con el suyo no hay ficha que casar y nace una vacía, sin su plan ni su lugar. Aquí se unen con la del estudio.
 // La sugerencia sale del nombre (lib/clientas/sugerir-union.ts) pero SIEMPRE la confirma una persona: unir mal le da el plan
 // de una clienta a otra. No pinta nada si no hay ninguna.
+// Tampoco si el estudio no tiene NINGUNA ficha sin correo ni cuenta (las únicas con las que se puede unir): entonces la
+// ficha nueva es simplemente una clienta nueva que se dio de alta sola, no un duplicado, y el aviso mentía («tu ficha no
+// tenía su correo») con un desplegable vacío que no dejaba elegir nada.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useState } from 'react';
@@ -29,7 +32,7 @@ export function FichasPorUnir({ puede }: { puede: boolean }) {
     return () => { vivo = false; };
   }, [puede]);
 
-  if (!puede || !datos || datos.nuevas.length === 0) return null;
+  if (!puede || !datos || datos.nuevas.length === 0 || datos.candidatas.length === 0) return null;
 
   async function unir(nuevaId: string) {
     const destino = elegida[nuevaId];

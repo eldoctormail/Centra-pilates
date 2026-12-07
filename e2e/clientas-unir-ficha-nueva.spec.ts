@@ -42,3 +42,15 @@ test('si el servidor dice que no, se explica y no se recarga', async ({ page }) 
   await aviso.getByRole('button', { name: 'Sí, unir' }).click();
   await expect(aviso.getByRole('alert')).toContainText('no se puede unir sola');
 });
+
+test('sin fichas sin correo en el estudio no hay nada que unir: no sale el aviso', async ({ page }) => {
+  await montar(page);
+  let leido = 0;
+  await page.route('**/api/clientas/unir', route => {
+    leido++;
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ nuevas: [{ id: 'n', nombre: 'Ana', email: 'a@example.com', sugerido: null, seguridad: 'ninguna' }], candidatas: [], sinCorreo: 0 }) });
+  });
+  await ir(page, 'clientas');
+  await expect.poll(() => leido, { timeout: 60_000 }).toBeGreaterThan(0);
+  await expect(page.getByTestId('fichas-por-unir')).toHaveCount(0);
+});
