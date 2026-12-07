@@ -27,6 +27,10 @@ import type { OpcionalAlta, PrimerosPasosAltaNueva, TareaAltaConEstado } from '@
 
 const CARPETA_IMAGENES = '/ilustraciones/arranque';
 
+/** Centra (Argentina): la tarjeta `stripe` cobra con Mercado Pago, así que su imagen
+ *  es la de Mercado Pago y pesos. `stripe.webp` se queda para no chocar con el original. */
+const IMAGEN_DE: Record<string, string> = { stripe: 'mercado-pago' };
+
 /** Lo que dice cada opcional en su tarjeta (el registro solo trae título y nota). */
 const PARA_OPCIONAL: Record<string, string> = {
   marca: 'Tu logo y tu color en la app de tus clientes.',
@@ -71,7 +75,7 @@ function HuecoImagen({ id }: { id: string }) {
       {!falla && (
         // eslint-disable-next-line @next/next/no-img-element -- ilustración decorativa opcional: sin fichero, el hueco queda como está
         <img
-          src={`${CARPETA_IMAGENES}/${id}.webp`}
+          src={`${CARPETA_IMAGENES}/${IMAGEN_DE[id] ?? id}.webp`}
           alt=""
           loading="lazy"
           onLoad={() => setCargada(true)}
