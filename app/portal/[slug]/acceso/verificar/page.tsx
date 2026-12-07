@@ -19,6 +19,7 @@ import { invalidarCatalogo } from '@/lib/student/catalogo';
 import { Sello } from '@/components/student/ui/Sello';
 import { useCaptcha, ERROR_CAPTCHA } from '@/components/auth/turnstile-widget';
 import { useCodigoDelCorreo } from '@/lib/student/codigo-del-correo';
+import { uuidV4 } from '@/lib/utils';
 
 /**
  * DESIGN CONFLICT #2 — código por correo frente a enlace por correo.
@@ -134,7 +135,7 @@ function Verificar() {
       body: JSON.stringify({
         accion: 'registrar',
         studioId: estudio.id,
-        id: crypto.randomUUID(),
+        id: uuidV4(),
         nombre: firma.firma,
         telefono: firma.telefono ?? '',
         aceptacion: { fecha: firma.fecha, firma: firma.firma, versionTexto: firma.versionTexto },
@@ -157,10 +158,13 @@ function Verificar() {
     if (!res.ok) {
       // Las dos negativas que tienen salida propia: es instructora (va a su
       // parte) o el estudio la tiene como instructora y aún no ha elegido.
-      const cuerpo = await res.json().catch(() => null) as { code?: unknown } | null;
+      const cuerpo = await res.json().catch(() => null) as { code?: unknown; error?: unknown } | null;
       if (cuerpo?.code === 'INVITACION_INSTRUCTORA') return { ok: false as const, motivo: 'invitacion-instructora' as const };
       if (cuerpo?.code === 'ES_INSTRUCTORA') return { ok: false as const, motivo: 'es-instructora' as const };
-      return { ok: false as const, motivo: 'servidor' as const };
+      // El motivo que da el servidor (ya escrito para la alumna), para que el
+      // estudio sepa qué pasó en vez de un «no hemos podido» a ciegas.
+      const detalle = typeof cuerpo?.error === 'string' ? cuerpo.error.trim().slice(0, 200) : '';
+      return { ok: false as const, motivo: 'servidor' as const, detalle: detalle || `error ${res.status}` };
     }
 
     olvidarFirma(slug);
@@ -210,7 +214,13 @@ function Verificar() {
       // Autenticada pero sin ficha en este estudio: se intenta firmar el alta.
       // Un fallo de red aquí no puede dejarla en «Entrando…» para siempre: se
       // trata como un alta rechazada, que sí tiene mensaje y salida.
-      const res = await firmarAlta().catch(() => ({ ok: false as const, motivo: 'servidor' as const }));
+      // ⚠️ Un fallo ANTES de llegar al servidor también cae aquí: con
+      // `crypto.randomUUID()` (solo existe en HTTPS) la app servida por HTTP en
+      // un servidor propio no pedía el alta nunca y solo decía «no pudimos».
+      const res = await firmarAlta().catch((e: unknown) => ({
+        ok: false as const, motivo: 'servidor' as const,
+        detalle: e instanceof TypeError && /fetch|network/i.test(e.message) ? 'sin conexión con el servidor' : 'error en la app',
+      }));
       if (res.ok) { r.replace(destinoTrasEntrar()); return; }
       if (res.motivo === 'invitacion-instructora') { r.replace(href('/acceso/elegir')); return; }
       if (res.motivo === 'es-instructora') { r.replace(href('/equipo')); return; }
@@ -226,7 +236,8 @@ function Verificar() {
       // (Antes el caso realista era el tope de socias del plan; desde el
       // 1-oct-2026 el tope no bloquea altas, pero el servidor puede seguir
       // rechazando por otros motivos.)
-      setGlobal('No hemos podido darte de alta en este estudio. Hablá con el estudio o intentalo de nuevo en un rato.');
+      const detalle = 'detalle' in res && res.detalle ? ` (${res.detalle})` : '';
+      setGlobal(`No pudimos darte de alta en este estudio${detalle}. Hablá con el estudio o intentalo de nuevo en un rato.`);
     })();
     // `firmarAlta` se recrea en cada render y meterlo en las dependencias
     // volvería a lanzarlo en bucle; lo que decide es el estado de sesión.
