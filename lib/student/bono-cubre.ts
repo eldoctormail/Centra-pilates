@@ -40,8 +40,11 @@ export function esCuota(b: Pick<BonoMin, 'creditosTotales' | 'tipoPlan'> | null 
 /** La regla del servidor: sin tipos declarados, el plan vale para todo. */
 export function cubreTipo(b: Pick<BonoMin, 'tiposClaseIds'>, tipoClaseId: string | null | undefined): boolean {
   const tipos = b.tiposClaseIds;
-  if (!tipos || tipos.length === 0) return true;
   if (!tipoClaseId) return true;
+  // Un taller (`tll-`, lib/tipos-clase/taller.ts) solo lo cubre un plan que lo nombre.
+  // Copia a mano de `cubrePorLista` porque este archivo va sin imports; la ata `taller.test.ts`.
+  if (tipoClaseId.startsWith('tll-')) return !!tipos && tipos.includes(tipoClaseId);
+  if (!tipos || tipos.length === 0) return true;
   return tipos.includes(tipoClaseId);
 }
 

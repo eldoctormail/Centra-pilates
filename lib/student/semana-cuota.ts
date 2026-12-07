@@ -12,6 +12,7 @@
 //     el servidor o le gastaba otra recuperación sin avisar.
 
 import { ESTADOS_QUE_USAN_LA_SEMANA } from '../recuperaciones/derecho-semanal.ts';
+import { cubrePorLista } from '../tipos-clase/taller.ts';
 
 export { ESTADOS_QUE_USAN_LA_SEMANA };
 
@@ -45,7 +46,7 @@ export interface SemanaCuota {
   porTipo: { tipoClaseId: string; limite: number; cuentan: number }[];
 }
 
-const cubre = (p: PlanSemana, tipo: string | null) => p.tiposClaseIds.length === 0 || !tipo || p.tiposClaseIds.includes(tipo);
+const cubre = (p: PlanSemana, tipo: string | null) => cubrePorLista(p.tiposClaseIds, tipo);
 
 export function contarSemana(
   reservas: readonly ReservaSemana[],

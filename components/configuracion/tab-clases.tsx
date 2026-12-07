@@ -12,7 +12,7 @@ import {
   SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { btnPrimary, cardCls } from '@/components/configuracion/estilos';
+import { btnPrimary, btnSecondary, cardCls } from '@/components/configuracion/estilos';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { PanelTipoClase } from '@/components/configuracion/panel-tipo-clase';
 import { validarArchivoBanner } from '@/lib/configuracion/banner-clase';
@@ -39,6 +39,7 @@ import { cn, fechaCortaEstudio, uid } from '@/lib/utils';
 import { AlertTriangle, Archive, ChevronDown, Copy, GripVertical, Pencil, Plus, Ticket, Trash2, Undo2, Video } from 'lucide-react';
 import { useTutorial } from '@/lib/tutorial-context';
 import { EJEMPLOS } from '@/lib/ayuda/ejemplos';
+import { cubrePorLista, esTipoTaller, PREFIJO_TIPO_TALLER } from '@/lib/tipos-clase/taller';
 
 // Las reglas propias de un tipo, dichas como en «Cómo reservan mis alumnas»:
 // UNA fuente (`queCambiaElTipo`), la misma que usa esa pantalla. Solo lo que
@@ -55,7 +56,7 @@ function reglasPropias(tc: TipoClase, estudio: ReglasReserva): string[] {
 /** Los planes y bonos activos que sirven para esta clase (sin clases marcadas = todas). */
 function planesQueLaCubren(tc: TipoClase, planes: readonly PlanTarifa[]): string[] {
   return planes
-    .filter(p => p.activo !== false && (!p.tiposClaseIds?.length || p.tiposClaseIds.includes(tc.id)))
+    .filter(p => p.activo !== false && cubrePorLista(p.tiposClaseIds, tc.id))
     .map(p => p.nombre);
 }
 
@@ -168,6 +169,9 @@ function FilaTipoClase({
       <div className="min-w-0">
         <p className="flex items-center gap-1.5 text-[14px] font-semibold text-foreground">
           <span className="truncate">{tc.nombre}</span>
+          {esTipoTaller(tc.id) && (
+            <span className="shrink-0 rounded-full bg-muted px-1.5 py-px text-[11px] font-medium text-muted-foreground">Taller</span>
+          )}
           {tc.esOnline && (
             <Video size={12} className="shrink-0 text-muted-foreground" aria-label="Clase online" />
           )}
@@ -283,7 +287,7 @@ function FilaArchivado({ tc, quedan, recuperando, onRecuperar, onEliminar }: {
 }
 
 export function TabClases({ showToast }: { showToast: MostrarToast }) {
-  const { studio, dataLoaded, tiposClase, planesTarifa, sesiones, reservas, addTipoClase, updateTipoClase, deleteTipoClase } = useStudio();
+  const { studio, dataLoaded, tiposClase, planesTarifa, sesiones, reservas, addTipoClase, updateTipoClase, deleteTipoClase, addPlan } = useStudio();
   const estudio = dataLoaded ? reglasGuardadas(studio) : null;
   // En el orden que ve la alumna: el que se guardó al arrastrar, y detrás, por
   // nombre, los que nunca se han colocado. Hasta el primer arrastre, por nombre,
@@ -400,8 +404,24 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
   const [bannerNuevo, setBannerNuevo] = useState<string | null>(null);
   // El banner propio elegido al crear: se sube cuando la clase ya existe (Storage exige que exista).
   const [bannerArchivo, setBannerArchivo] = useState<File | null>(null);
+  // Taller o evento (`tll-`, lib/tipos-clase/taller.ts): lo cubre solo su entrada, que se crea con él.
+  const [modoTaller, setModoTaller] = useState(false);
+  const [precioEntrada, setPrecioEntrada] = useState('');
+
+  const openNuevoTaller = useCallback(() => {
+    setForm({ ...emptyClaseForm(colorSalaPorDefecto(tiposClase.length)), reservaExigirPlan: 'si' });
+    setModoTaller(true);
+    setPrecioEntrada('');
+    setBannerNuevo(null);
+    setBannerArchivo(null);
+    setEditId(null);
+    setErrorGuardar(null);
+    setConEjemplo(false);
+    setModal('nueva');
+  }, [tiposClase.length]);
 
   const openNueva = useCallback(() => {
+    setModoTaller(false);
     setForm(emptyClaseForm(colorSalaPorDefecto(tiposClase.length)));
     setBannerNuevo(null);
     setBannerArchivo(null);
@@ -416,6 +436,8 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
   // borraría el de la otra.
   const openDuplicar = useCallback((t: TipoClase) => {
     setForm({ ...claseToForm(t), nombre: `${t.nombre} (copia)` });
+    setModoTaller(esTipoTaller(t.id));
+    setPrecioEntrada('');
     setBannerNuevo(null);
     setEditId(null);
     setErrorGuardar(null);
@@ -425,6 +447,7 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
 
   const openEditar = useCallback((t: TipoClase) => {
     setForm(claseToForm(t));
+    setModoTaller(esTipoTaller(t.id));
     setEditId(t.id);
     setErrorGuardar(null);
     setConEjemplo(false);
@@ -453,12 +476,30 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
       setErrorGuardar(null);
       // El logo nace vacío y subir un banner propio necesita el id de la clase (Storage): se hace con «Editar». Sí se
       // puede elegir al crear uno de los de Centra, que es solo una dirección.
-      const fields = camposParaGuardar(form, { modo: 'nueva', reglasDeDinero });
-      const idNuevo = `tc-${uid()}`;
+      const camposForm = camposParaGuardar(form, { modo: 'nueva', reglasDeDinero });
+      // Un taller siempre exige su entrada (también lo exige la base: `tipos_clase_taller_exige_plan`).
+      const fields = modoTaller ? { ...camposForm, reservaExigirPlan: true } : camposForm;
+      const precio = Number(precioEntrada.replace(',', '.'));
+      if (modoTaller && !(Number.isFinite(precio) && precio > 0)) {
+        setGuardando(false);
+        setErrorGuardar('Poné cuánto cuesta la entrada.');
+        return;
+      }
+      const idNuevo = modoTaller ? `${PREFIJO_TIPO_TALLER}${uid()}` : `tc-${uid()}`;
       // Con archivo propio, la clase nace sin banner y se sube justo después (el blob del navegador no se guarda).
       const res = await addTipoClase({ ...fields, fotoUrl: bannerArchivo ? null : bannerNuevo, logoUrl: null }, idNuevo);
       if (!res.ok) { setGuardando(false); setErrorGuardar(res.error); return; }
       let avisoBanner: string | null = null;
+      if (modoTaller) {
+        // La entrada: una tarifa PUNTUAL de una sesión que solo sirve para este taller.
+        const entrada = await addPlan({
+          nombre: `Entrada: ${fields.nombre}`, descripcion: null, precio, tipo: 'PUNTUAL', sesiones: 1,
+          validezDias: null, tiposClaseIds: [idNuevo], activo: true,
+        });
+        if (!entrada.ok) {
+          avisoBanner = `No se pudo crear su entrada (${entrada.error}). Creala en Tarifas: una clase suelta que sirva solo para este taller.`;
+        }
+      }
       if (bannerArchivo) {
         const subida = await subirFotoClase(idNuevo, bannerArchivo);
         if ('error' in subida) avisoBanner = `No se pudo subir el banner (${subida.error}). Subilo con «Editar».`;
@@ -489,14 +530,16 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
       setErrorGuardar(null);
       // Sin las reglas de dinero si no es la propietaria: no se mandan los
       // mismos valores, se dejan fuera del cambio (ver `camposParaGuardar`).
-      const res = await updateTipoClase(editId, camposParaGuardar(form, { modo: 'editar', reglasDeDinero }));
+      const cambios = camposParaGuardar(form, { modo: 'editar', reglasDeDinero });
+      if (modoTaller && 'reservaExigirPlan' in cambios) cambios.reservaExigirPlan = true;
+      const res = await updateTipoClase(editId, cambios);
       setGuardando(false);
       if (!res.ok) { setErrorGuardar(res.error); return; }
       showToast('Tipo de clase actualizado');
     }
     setModal(null);
     setConEjemplo(false);
-  }, [modal, editId, form, bannerNuevo, bannerArchivo, reglasDeDinero, addTipoClase, updateTipoClase, showToast, tiposClase.length]);
+  }, [modal, editId, form, bannerNuevo, bannerArchivo, reglasDeDinero, addTipoClase, updateTipoClase, addPlan, modoTaller, precioEntrada, showToast, tiposClase.length]);
 
   // Un PATCH por cada tipo cuya posición cambia (`cambiosDeOrden`), en paralelo,
   // y cada uno comprueba que tocó su fila (`dbUpdateTipoClase`). El contexto
@@ -606,12 +649,18 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
             </p>
           )}
         </div>
-        <AccionHerramienta>
-          <button data-tour="tipos-clase-nuevo" className={btnPrimary} onClick={openNueva}>
-            <Plus size={14} />
-            Nuevo tipo de clase
-          </button>
-        </AccionHerramienta>
+        <div className="flex flex-wrap items-center gap-2">
+          <AccionHerramienta>
+            <button className={btnSecondary} onClick={openNuevoTaller}>
+              <Plus size={14} />
+              Nuevo taller o evento
+            </button>
+            <button data-tour="tipos-clase-nuevo" className={btnPrimary} onClick={openNueva}>
+              <Plus size={14} />
+              Nuevo tipo de clase
+            </button>
+          </AccionHerramienta>
+        </div>
       </div>
 
       {activos.length === 0 && <AyudaDelPaso paso="tipos" />}
@@ -712,6 +761,7 @@ export function TabClases({ showToast }: { showToast: MostrarToast }) {
         bannerNuevo={bannerNuevo}
         onBannerArchivo={setBannerArchivo}
         onBannerNuevo={setBannerNuevo}
+        taller={modoTaller ? { precioEntrada, onPrecioEntrada: setPrecioEntrada } : null}
         ejemplo={conEjemplo && modal === 'nueva' ? EJEMPLOS['tipo-clase'] : undefined}
       />
 

@@ -51,6 +51,7 @@ import type { RowCodigosDescuento } from '@/lib/db-types';
 import { bloqueoPorSuscripcion } from '@/lib/billing/billing-guard';
 import { paginaCerradaParaPeticion } from '@/lib/publico/pagina-cerrada-peticion';
 import { cierreAperturaSuave, MENSAJE_APERTURA_SUAVE } from '@/lib/opening/apertura-suave';
+import { cubreEnCompra } from '@/lib/tipos-clase/taller';
 
 // Fase 3 del "Booking Experience Engine" — checkout embebido dentro del widget
 // (Modo B): sustituye `stripe.checkout.sessions.create()` (redirect de página
@@ -507,7 +508,7 @@ export async function POST(req: NextRequest) {
       .from('plan_tipos_clase').select('tipo_clase_id').eq('plan_id', body.planId);
     // Sin filas = el plan cubre TODOS los tipos (mismo criterio que
     // hidratarTiposDePlanes/tieneEntitlementActivo en el resto del repo).
-    if (tiposDelPlan && tiposDelPlan.length > 0 && !tiposDelPlan.some(t => t.tipo_clase_id === sesion.tipo_clase_id)) {
+    if (!cubreEnCompra((tiposDelPlan ?? []).map(t => t.tipo_clase_id as string), sesion.tipo_clase_id as string | null)) {
       return conCorsWidget(req, NextResponse.json({ error: 'Este plan no cubre el tipo de esta clase' }, { status: 400 }));
     }
     // Apertura suave: no se cobra una clase que luego no podría reservar. Si lo

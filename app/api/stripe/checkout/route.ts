@@ -60,6 +60,7 @@ import { MENSAJE_PAGO_ONLINE_CON_COBRO_DE_LA_CAJA } from '@/lib/pos/referencia-c
 import { telefonoValido } from '@/lib/csv';
 import { paginaCerradaParaPeticion } from '@/lib/publico/pagina-cerrada-peticion';
 import { cierreAperturaSuave, MENSAJE_APERTURA_SUAVE } from '@/lib/opening/apertura-suave';
+import { cubreEnCompra } from '@/lib/tipos-clase/taller';
 
 // Inicia un pago con Stripe Checkout sobre la cuenta conectada del estudio
 // (direct charge: el importe va a la cuenta del estudio; la plataforma recauda
@@ -568,7 +569,7 @@ export async function POST(req: NextRequest) {
       }
       const { data: tiposDelPlan } = await admin
         .from('plan_tipos_clase').select('tipo_clase_id').eq('plan_id', body.planId);
-      if (tiposDelPlan && tiposDelPlan.length > 0 && !tiposDelPlan.some(t => t.tipo_clase_id === sesion.tipo_clase_id)) {
+      if (!cubreEnCompra((tiposDelPlan ?? []).map(t => t.tipo_clase_id as string), sesion.tipo_clase_id as string | null)) {
         return conCorsWidget(req, NextResponse.json({ error: 'Este plan no cubre el tipo de esta clase' }, { status: 400 }));
       }
       // Apertura suave: mismo criterio que checkout-embebido, antes de cobrar.

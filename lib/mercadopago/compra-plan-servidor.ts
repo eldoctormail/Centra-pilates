@@ -47,6 +47,7 @@ import { leerDatosInvitada, type DatosInvitada } from './invitada.ts';
 import { IMPORTE_MINIMO_EUR, tienePrecioEspecial } from '../reservar/opciones-de-clase.ts';
 
 import { caducidadDeCompra } from './caducidad.ts';
+import { cubreEnCompra } from '@/lib/tipos-clase/taller';
 export { caducidadDeCompra } from './caducidad.ts';
 
 export type Rechazo = { status: number; error: string; codigo?: string; necesitaRegistro?: boolean; posicionEspera?: number };
@@ -251,7 +252,7 @@ async function comprobarClase(
   const tipoClaseId = (sesion.tipo_clase_id as string | null) ?? null;
 
   const { data: tiposDelPlan } = await admin.from('plan_tipos_clase').select('tipo_clase_id').eq('plan_id', p.planId);
-  if (tiposDelPlan && tiposDelPlan.length > 0 && !tiposDelPlan.some(t => t.tipo_clase_id === tipoClaseId)) {
+  if (!cubreEnCompra((tiposDelPlan ?? []).map(t => t.tipo_clase_id as string), tipoClaseId)) {
     return no(400, 'Este plan no cubre el tipo de esta clase');
   }
 

@@ -8,6 +8,7 @@
 
 import type { Suscripcion, PlanTarifa, TipoPlan } from '@/lib/types';
 import { hoyEnEstudio } from './utils.ts';
+import { cubrePorLista } from './tipos-clase/taller.ts';
 
 // ── ¿Este plan cubre ESTA clase? ─────────────────────────────────────────────
 //
@@ -24,10 +25,7 @@ import { hoyEnEstudio } from './utils.ts';
 // usa `reservar_plaza` para el límite semanal por actividad. Si cambia una,
 // cambia la otra: la regla es la misma en los dos lados.
 export function planCubreTipoClase(plan: Pick<PlanTarifa, 'tiposClaseIds'>, tipoClaseId?: string | null): boolean {
-  const tipos = plan.tiposClaseIds;
-  if (!tipos || tipos.length === 0) return true;
-  if (!tipoClaseId) return true;
-  return tipos.includes(tipoClaseId);
+  return cubrePorLista(plan.tiposClaseIds, tipoClaseId);
 }
 
 // ¿Le sirve de algo a la socia una recuperación de esta clase con este plan?

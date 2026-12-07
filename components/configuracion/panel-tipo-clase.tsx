@@ -132,6 +132,7 @@ export function PanelTipoClase({
   bannerNuevo = null,
   onBannerNuevo,
   onBannerArchivo,
+  taller = null,
 }: {
   open: boolean;
   modo: 'nueva' | 'editar';
@@ -164,6 +165,11 @@ export function PanelTipoClase({
   onBannerNuevo?: (url: string | null) => void;
   /** Al crear: el archivo de banner propio elegido (se sube al guardar, cuando la clase ya tiene id). */
   onBannerArchivo?: (file: File | null) => void;
+  /**
+   * Taller o evento (`tll-`, lib/tipos-clase/taller.ts): no lo cubren las cuotas ni los packs generales. Al
+   * crearlo se pide el precio de la entrada (`precioEntrada`); al editarlo, la entrada se cambia en Tarifas.
+   */
+  taller?: { precioEntrada?: string; onPrecioEntrada?: (v: string) => void } | null;
 }) {
   // Los errores no saltan mientras se escribe: aparecen al intentar guardar y,
   // a partir de ahí, se corrigen en vivo. Un "Ponle un nombre" en rojo antes de
@@ -181,10 +187,15 @@ export function PanelTipoClase({
 
   const errorNombre = intentado && nombreVacio ? 'Ponele un nombre a la clase — es lo primero que ve tu cliente.' : null;
   const errorDuracion = intentado && duracionInvalida ? 'Decinos cuánto dura: al menos 5 minutos.' : null;
+  const esTaller = !!taller;
+  const pidePrecio = esTaller && modo === 'nueva';
+  const precioEntrada = Number(String(taller?.precioEntrada ?? '').replace(',', '.'));
+  const precioInvalido = pidePrecio && !(Number.isFinite(precioEntrada) && precioEntrada > 0);
+  const errorPrecio = intentado && precioInvalido ? 'Poné cuánto cuesta la entrada.' : null;
 
   async function intentarGuardar(otra = false) {
     setIntentado(true);
-    if (nombreVacio || duracionInvalida || ventanaImposible) return;
+    if (nombreVacio || duracionInvalida || ventanaImposible || precioInvalido) return;
     await onGuardar(otra);
     // La siguiente clase nace limpia: sin el «Ponle un nombre» en rojo.
     if (otra) setIntentado(false);
@@ -199,15 +210,20 @@ export function PanelTipoClase({
   // formulario: se enseña el campo libre con su valor.
   const duracionSuelta = !DURACIONES_HABITUALES.includes(duracion);
   const esNueva = modo === 'nueva';
+  const titulo = esTaller
+    ? (esNueva ? 'Nuevo taller o evento' : 'Editar taller o evento')
+    : (esNueva ? 'Nuevo tipo de clase' : 'Editar tipo de clase');
   const bannerAuto = imagenDeClase({ nombre: form.nombre });
   return (
     <MarcoFormulario
       open={open}
       onClose={cerrar}
-      etiqueta={esNueva ? 'Nuevo tipo de clase' : 'Editar tipo de clase'}
+      etiqueta={titulo}
       miga="Tipos de clase"
-      titulo={esNueva ? 'Nuevo tipo de clase' : 'Editar tipo de clase'}
-      descripcion="Definí cómo es esta clase y cómo la verán tus clientes. Lo demás lo hereda de tu estudio."
+      titulo={titulo}
+      descripcion={esTaller
+        ? 'Un taller, workshop, jornada o profesorado con su propia entrada: las cuotas y los packs generales no lo incluyen. Después lo programás en la agenda como cualquier clase.'
+        : 'Definí cómo es esta clase y cómo la verán tus clientes. Lo demás lo hereda de tu estudio.'}
       ancho="amplio"
       errorGuardar={errorGuardar}
       atajo={esNueva ? 'crearla' : 'guardar'}
@@ -237,7 +253,7 @@ export function PanelTipoClase({
             </button>
           )}
           <button className={cn(botonPrincipal, 'sm:flex-none', esNueva && 'col-span-2 sm:col-span-1')} onClick={() => intentarGuardar()} disabled={guardando}>
-            {guardando ? 'Guardando…' : esNueva ? 'Crear tipo de clase' : 'Guardar cambios'}
+            {guardando ? 'Guardando…' : esNueva ? (esTaller ? 'Crear taller' : 'Crear tipo de clase') : 'Guardar cambios'}
           </button>
         </>
       }
@@ -249,7 +265,7 @@ export function PanelTipoClase({
       )}
               {/* NIVEL 1 — lo básico, siempre a la vista */}
               <Tarjeta>
-                {esNueva && nombreVacio && !ejemplo && (
+                {esNueva && nombreVacio && !ejemplo && !esTaller && (
                   <div>
                     <p className="mb-1.5 text-[13px] font-[450] leading-5 text-foreground">Empezá con una plantilla</p>
                     <div className="flex flex-wrap gap-1.5">
@@ -286,6 +302,27 @@ export function PanelTipoClase({
                     autoFocus={esNueva}
                   />
                 </Campo>
+
+                {pidePrecio && (
+                  <Campo
+                    label="Precio de la entrada"
+                    ayuda="Creamos la tarifa «Entrada» de este taller: tu clienta la paga al reservar. Si querés, después armás en Tarifas un pack que lo incluya."
+                    error={errorPrecio}
+                  >
+                    <input
+                      className={cn(campoCls, 'w-40', errorPrecio && 'shadow-[0_0_0_2px_var(--pn-peligro-lleno,var(--destructive))]')}
+                      inputMode="decimal"
+                      value={taller?.precioEntrada ?? ''}
+                      onChange={e => taller?.onPrecioEntrada?.(e.target.value)}
+                      placeholder="Ej: 15000"
+                      aria-label="Precio de la entrada"
+                      aria-invalid={!!errorPrecio}
+                    />
+                  </Campo>
+                )}
+                {esTaller && !esNueva && (
+                  <p className={ayudaCls}>El precio de la entrada se cambia en Tarifas: buscá «Entrada: {form.nombre || 'este taller'}».</p>
+                )}
 
                 <Campo label="Descripción" ayuda="Qué se trabaja y para quién es. Aparece en la página de reservas.">
                   <textarea
@@ -536,7 +573,11 @@ export function PanelTipoClase({
                 ayuda="Cuándo y cómo puede tu cliente tomar sitio en esta clase. Sin tocar nada, valen las reglas de tu estudio."
                 fichas={fichasReservas(form, studio)}
               >
-                {reglasDeDinero ? (
+                {esTaller ? (
+                  <Campo label="¿Hace falta pack o plan para reservar?">
+                    <p className="text-[13px] leading-5 text-foreground">Sí, siempre: su entrada o un pack que incluya este taller. Las cuotas y los packs para todas las clases no sirven.</p>
+                  </Campo>
+                ) : reglasDeDinero ? (
                   <CampoHeredado
                     label="¿Hace falta pack o plan para reservar?"
                     ayuda="Si no hace falta, cualquiera con ficha puede tomar sitio y ya lo cobrás vos aparte."

@@ -16,12 +16,14 @@
 // vendiendo en la tienda del portal, donde quien compra ya está identificada.
 
 import type { PlanTarifa } from './types.ts';
+import { cubrePorLista } from './tipos-clase/taller.ts';
 
 /** ¿Cubre este plan las clases de este tipo? Sin tipos marcados, cubre todas
  *  (mismo criterio que `hidratarTiposDePlanes`/`tieneEntitlementActivo`). */
 export function planCubreTipo(plan: PlanTarifa, tipoClaseId: string | null | undefined): boolean {
-  if (!plan.tiposClaseIds || plan.tiposClaseIds.length === 0) return true;
-  return !!tipoClaseId && plan.tiposClaseIds.includes(tipoClaseId);
+  // Aquí, sin clase delante y con tipos marcados, NO cubre (más estricto que la regla general).
+  if (!tipoClaseId) return !plan.tiposClaseIds || plan.tiposClaseIds.length === 0;
+  return cubrePorLista(plan.tiposClaseIds, tipoClaseId);
 }
 
 /**
