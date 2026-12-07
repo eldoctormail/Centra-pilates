@@ -234,7 +234,7 @@ test.describe('Lo que se aprueba, dentro de la bandeja', () => {
     await tarjeta.getByRole('button', { name: 'Lo hablamos', exact: true }).click();
 
     await expect(page.getByTestId('bajas-por-revisar')).toHaveCount(0, { timeout: 15_000 });
-    await expect(page.getByText('Anotado: lo habláis')).toBeVisible();
+    await expect(page.getByText('Anotado: lo hablan')).toBeVisible();
     expect(intentos.post).toBe(1);
     expect(intentos.cuerpo).toEqual({ id: 'bi-1', decision: 'LO_HABLAMOS', nota: 'Lo vemos el jueves' });
   });

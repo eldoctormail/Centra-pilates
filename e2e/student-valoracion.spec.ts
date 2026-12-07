@@ -166,7 +166,7 @@ test.describe('Student PWA · valoración inicial', () => {
     await seguir(page);
     // La pantalla SÍ le enseña el texto: no se le pide un sí a ciegas.
     await expect(page.getByText(/información sobre tu salud/i)).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('button', { name: /sí, podéis guardarlo/i }).click();
+    await page.getByRole('button', { name: /sí, pueden guardarlo/i }).click();
 
     await expect.poll(() => cuerpoConsentimiento, { timeout: 30_000 }).not.toBeNull();
     expect(Object.keys(cuerpoConsentimiento ?? {})).not.toContain('textoConsentimiento');

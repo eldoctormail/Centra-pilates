@@ -437,7 +437,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
         }
       >
         <Tarjeta>
-          <Campo label="Nombre de la sala" ayuda="Como la llamáis en el estudio. La verá el cliente al reservar.">
+          <Campo label="Nombre de la sala" ayuda="Como la llaman en el estudio. La verá el cliente al reservar.">
             <input
               className={campoCls}
               value={form.nombre}

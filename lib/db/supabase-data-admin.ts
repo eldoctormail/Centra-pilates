@@ -3217,7 +3217,7 @@ export async function crearReservaPublica(params: {
       // Mismo criterio que el mensaje de autorización de al lado: no se la
       // juzga ni se le detalla la deuda en una pantalla pública. Se le dice a
       // quién preguntar.
-      return { error: 'Tenés un pago pendiente con el estudio. Escribiles y lo resolvéis.' as const, codigo: 'impago' as const };
+      return { error: 'Tenés un pago pendiente con el estudio. Escribiles y lo resuelven.' as const, codigo: 'impago' as const };
     }
     // RES-4: Verificación de entitlement ahora DENTRO del lock (migración
     // 20260918000000). Si la socia no tiene plan/bono activo que cubra esta

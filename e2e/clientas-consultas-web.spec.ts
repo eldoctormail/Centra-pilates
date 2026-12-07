@@ -20,7 +20,7 @@ const STUDIO_ROW = {
 };
 const CONSULTA = {
   id: 'cc-1', nombre: 'Nueva Visitante', email: 'nueva@example.com', telefono: '+34 611 222 333',
-  mensaje: '¿Tenéis clases para principiantes?', origen: 'web-contacto', estado: 'nueva',
+  mensaje: '¿Tienen clases para principiantes?', origen: 'web-contacto', estado: 'nueva',
   creada_en: '2026-09-26T10:00:00Z', atendida_en: null,
 };
 
@@ -87,7 +87,7 @@ async function abrirInteresadas(page: Page) {
 
 // «⋯» de la fila de la consulta: el otro canal, llamar y cerrarla.
 async function menuDeLaConsulta(page: Page) {
-  await page.getByRole('listitem').filter({ hasText: '¿Tenéis clases para principiantes?' })
+  await page.getByRole('listitem').filter({ hasText: '¿Tienen clases para principiantes?' })
     .getByRole('button', { name: 'Más acciones' }).click();
   return page.getByRole('menu', { name: 'Más acciones' });
 }
@@ -97,7 +97,7 @@ test('la consulta de la web cuenta en su pestaña y se ve allí, con cómo respo
   await expect(page.getByRole('tab', { name: /^Interesadas y pruebas\s*1$/ })).toBeVisible({ timeout: 60_000 });
   await abrirInteresadas(page);
   await expect(page.getByRole('heading', { name: /Preguntaron/ })).toBeVisible();
-  await expect(page.getByText('¿Tenéis clases para principiantes?')).toBeVisible();
+  await expect(page.getByText('¿Tienen clases para principiantes?')).toBeVisible();
   // Con teléfono, lo primero es WhatsApp; el correo y la llamada, en «⋯».
   await expect(page.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/34611222333\?text=/);
   const menu = await menuDeLaConsulta(page);
@@ -131,7 +131,7 @@ test('marcar como atendida: solo desaparece si la fila vuelve', async ({ page })
   await (await menuDeLaConsulta(page)).getByRole('menuitem', { name: 'Ya la he atendido' }).click();
   await expect.poll(api.patches, { timeout: 15_000 }).toBe(1);
   expect(api.cuerpos[0]).toMatchObject({ estado: 'atendida' });
-  await expect(page.getByText('¿Tenéis clases para principiantes?')).toHaveCount(0);
+  await expect(page.getByText('¿Tienen clases para principiantes?')).toHaveCount(0);
 });
 
 test('descartar («no le interesa»): sale de la lista solo si la fila vuelve', async ({ page }) => {
@@ -140,7 +140,7 @@ test('descartar («no le interesa»): sale de la lista solo si la fila vuelve', 
   await (await menuDeLaConsulta(page)).getByRole('menuitem', { name: 'No le interesa: descartar' }).click();
   await expect.poll(api.patches, { timeout: 15_000 }).toBe(1);
   expect(api.cuerpos[0]).toMatchObject({ estado: 'descartada' });
-  await expect(page.getByText('¿Tenéis clases para principiantes?')).toHaveCount(0);
+  await expect(page.getByText('¿Tienen clases para principiantes?')).toHaveCount(0);
 });
 
 for (const [nombre, patch] of [
@@ -154,7 +154,7 @@ for (const [nombre, patch] of [
     await expect.poll(api.patches, { timeout: 15_000 }).toBeGreaterThan(0);
     // Por texto: el anunciador de rutas de Next también es un role="alert".
     await expect(page.getByText(/No se ha podido marcar como atendida/)).toBeVisible();
-    await expect(page.getByText('¿Tenéis clases para principiantes?')).toBeVisible();
+    await expect(page.getByText('¿Tienen clases para principiantes?')).toBeVisible();
   });
 
   test(`⚠️ descartar con ${nombre}: la consulta sigue y se dice`, async ({ page }) => {
@@ -163,7 +163,7 @@ for (const [nombre, patch] of [
     await (await menuDeLaConsulta(page)).getByRole('menuitem', { name: 'No le interesa: descartar' }).click();
     await expect.poll(api.patches, { timeout: 15_000 }).toBeGreaterThan(0);
     await expect(page.getByText(/No se ha podido descartar/)).toBeVisible();
-    await expect(page.getByText('¿Tenéis clases para principiantes?')).toBeVisible();
+    await expect(page.getByText('¿Tienen clases para principiantes?')).toBeVisible();
   });
 }
 
@@ -173,7 +173,7 @@ test('marcar como atendida cuando otra persona ya la atendió: sale de la lista 
   await (await menuDeLaConsulta(page)).getByRole('menuitem', { name: 'Ya la he atendido' }).click();
   await expect.poll(api.patches, { timeout: 15_000 }).toBeGreaterThan(0);
   await expect.poll(api.relecturas, { timeout: 15_000 }).toBeGreaterThan(0);
-  await expect(page.getByText('¿Tenéis clases para principiantes?')).toHaveCount(0);
+  await expect(page.getByText('¿Tienen clases para principiantes?')).toHaveCount(0);
   await expect(page.getByText(/No se ha podido marcar como atendida/)).toHaveCount(0);
 });
 

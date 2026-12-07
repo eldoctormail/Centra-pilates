@@ -77,7 +77,7 @@ const PASOS_ESTUDIO = [
 ] as const;
 
 const CONFIANZA_ITEMS = [
-  { titulo: 'Sin agencia. Sin comisión.', texto: 'Instructora y estudio habláis directamente — Centra no se queda en medio ni cobra nada sobre lo que acordéis.' },
+  { titulo: 'Sin agencia. Sin comisión.', texto: 'Instructora y estudio hablan directamente — Centra no se queda en medio ni cobra nada sobre lo que acuerden.' },
   { titulo: 'Email verificado', texto: 'Todo perfil confirma su email antes de publicarse.' },
   { titulo: 'Experiencia confirmada', texto: 'Podés pedir que un estudio que ya usa Centra confirme que trabajaste ahí — se marca como verificada en tu perfil.' },
   { titulo: 'Actividad reciente', texto: 'Se nota si seguís buscando o si tu perfil lleva meses parado.' },
@@ -86,7 +86,7 @@ const CONFIANZA_ITEMS = [
 const CASOS_USO = [
   { titulo: 'Necesitás una sustitución', texto: 'Un estudio se queda sin quien dé la clase de mañana y busca una instructora disponible en su zona.' },
   { titulo: 'Buscás nuevas oportunidades', texto: 'Terminaste una certificación de Reformer y querés que los estudios que buscan ese perfil te encuentren.' },
-  { titulo: 'Querés incorporar una especialidad', texto: 'Tu estudio quiere ofrecer Yoga prenatal y hoy no tenéis a nadie formada en eso.' },
+  { titulo: 'Querés incorporar una especialidad', texto: 'Tu estudio quiere ofrecer Yoga prenatal y hoy no tenés a nadie formada en eso.' },
 ] as const;
 
 const FAQ_ITEMS = [

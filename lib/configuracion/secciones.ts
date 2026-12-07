@@ -189,7 +189,7 @@ export const SECCIONES = [
       { id: 'datos-extra-de-la-ficha', titulo: 'Datos extra de la ficha', frase: 'Preguntas tuyas, como su objetivo o cómo te conoció. Salen en el alta, en su ficha y, si querés, en su app.', guardado: 'catalogo', palabras: ['campos', 'preguntas'] },
       { id: 'preguntas-en-su-app', titulo: 'Preguntar los datos extra en su app', frase: 'Tu cliente contesta tus «Datos extra» en su app antes de reservar o comprar. Las obligatorias no se saltan.', guardado: 'al-pulsar', palabras: ['preguntas', 'obligatorias', 'registro', 'alta', 'formulario'] },
       { id: 'valoracion-inicial', titulo: 'Valoración inicial', frase: 'Tus clientes te cuentan qué buscan antes de sus primeras clases.', guardado: 'al-pulsar', palabras: ['objetivos'] },
-      { id: 'cuestionario-de-salud', titulo: 'Cuestionario de salud', frase: 'Preguntas de salud que rellenáis vos o tus instructoras en la ficha de cada cliente; ella no lo rellena.', guardado: 'catalogo', palabras: ['lesiones'] },
+      { id: 'cuestionario-de-salud', titulo: 'Cuestionario de salud', frase: 'Preguntas de salud que completan vos o tus instructoras en la ficha de cada cliente; ella no lo rellena.', guardado: 'catalogo', palabras: ['lesiones'] },
       { id: 'etiquetas', titulo: 'Etiquetas', frase: 'Agrupá a tus clientes a tu manera, como «Mamás»: las ponés en su ficha y filtras por ellas.', guardado: 'catalogo', palabras: ['etiqueta', 'vip', 'grupo', 'grupos', 'agrupar', 'segmento', 'color', 'colores'] },
     ],
   },

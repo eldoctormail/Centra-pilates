@@ -8,7 +8,7 @@ export default function Contenido() {
       {ES ? (<>
       <p>
         Una cuota (mensual, trimestral, semestral o anual) con tarjeta guardada se cobra sola al vencer —
-        no hace falta que vos ni el cliente hagáis nada para que siga activa. Si la cobrás por domiciliación (con su
+        no hace falta que vos ni el cliente hagan nada para que siga activa. Si la cobrás por domiciliación (con su
         mandato firmado), el recibo queda pendiente y entra en la próxima remesa que prepares para tu banco. Sin
         ninguna de las dos, el recibo queda pendiente en Cobros para cobrarlo a mano.
       </p>

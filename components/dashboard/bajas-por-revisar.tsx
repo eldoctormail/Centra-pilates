@@ -59,7 +59,7 @@ export function BajasPorRevisar({ onToast }: { onToast: MostrarToast }) {
       return;
     }
     quitar(b.id);
-    onToast(decision === 'EN_ORDEN' ? 'Anotado: todo en orden' : 'Anotado: lo habláis');
+    onToast(decision === 'EN_ORDEN' ? 'Anotado: todo en orden' : 'Anotado: lo hablan');
   }
 
   if (!items?.length) return null;

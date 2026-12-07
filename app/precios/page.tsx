@@ -52,7 +52,7 @@ const FAQ = [
     a: 'No. Podés pagar mes a mes o por años, y cancelar cuando quieras. Tus datos son tuyos: podés exportar alumnas, historial y facturas en cualquier momento, también al irte.',
   },
   {
-    q: '¿Os lleváis una comisión de lo que cobro a mis alumnas?',
+    q: '¿Se quedan con una comisión de lo que cobro a mis alumnas?',
     a: 'No. Centra no agrega ninguna comisión sobre tus cobros ni tiene un marketplace donde competir por tus clientas. ' + (ES
       ? 'Lo que sí pagás es la comisión de Stripe por procesar cada pago, que es de Stripe y la ves en su propio panel.'
       : 'Lo que sí pagás es la comisión de Mercado Pago por procesar cada pago, que es de Mercado Pago y la ves en su propio panel.'),

@@ -218,7 +218,7 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
   return (
     <Sheet open={abierta} onClose={cerrar} label="Escribir una nota de la sesión">
       <h3 className="t-h2">Nota de la sesión</h3>
-      <p className="t-meta" style={{ marginTop: 4 }}>La ves vos y la dirección del estudio, salvo los ejercicios para casa, que los ve también ella. Escribí solo lo que sirve para sus clases.</p>
+      <p className="t-meta" style={{ marginTop: 4 }}>La ven vos y la dirección del estudio, salvo los ejercicios para casa, que los ve también ella. Escribí solo lo que sirve para sus clases.</p>
 
       {clases.length > 0 && (
         <>

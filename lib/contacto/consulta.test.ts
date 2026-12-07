@@ -6,7 +6,7 @@ import { validarConsulta, validarConsultaManual, enlaceRespuesta, CONSERVACION_M
 
 const base = {
   slug: 'estudio-alma', nombre: '  Ana   Pérez ', email: ' Ana@Example.com ', telefono: '+34 600 000 000',
-  mensaje: ' ¿Tenéis clases para principiantes? ', aceptaPrivacidad: true, origen: 'web-contacto',
+  mensaje: ' ¿Tienen clases para principiantes? ', aceptaPrivacidad: true, origen: 'web-contacto',
 };
 
 test('una consulta correcta sale limpia: espacios, email en minúsculas, teléfono y etiqueta', () => {
@@ -14,7 +14,7 @@ test('una consulta correcta sale limpia: espacios, email en minúsculas, teléfo
   assert.ok(r.ok);
   assert.deepEqual(r.consulta, {
     slug: 'estudio-alma', nombre: 'Ana Pérez', email: 'ana@example.com', telefono: '+34 600 000 000',
-    mensaje: '¿Tenéis clases para principiantes?', origen: 'web-contacto',
+    mensaje: '¿Tienen clases para principiantes?', origen: 'web-contacto',
   });
 });
 

@@ -294,7 +294,7 @@ export default function ValoracionPage() {
           )}
           {error && <p role="alert" className="note note--danger">{error}</p>}
           <Button full loading={guardando} disabled={!online || (porEdad === 'FALTA_FECHA' && !nacimiento)} onClick={() => void aceptarSalud()}>
-            Sí, podéis guardarlo
+            Sí, pueden guardarlo
           </Button>
           {/* Saltar NO es una salida de emergencia: es una opción legítima con
               el mismo peso visual que un secundario cualquiera. Presentarla

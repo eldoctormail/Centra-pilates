@@ -92,6 +92,7 @@ const ARREGLOS = [
   ['lo pausa cuando se va de vacaciones y la suelta', 'lo pausa cuando se va de vacaciones y lo suelta'],
   ['se le libera un lugar, ofrecida a la primera', 'se le libera un lugar, ofrecido a la primera'],
   ['se ofrece a la primera de la lista [y se confirma sola', 'se ofrece a la primera de la lista [y se confirma solo'],
+  [' den la mismo último lugar', ' den el mismo último lugar'],
 ];
 
 /** «bono» → «pack». En todo el producto (decisión de Javier, 5-dic-2026): web, panel y app. */

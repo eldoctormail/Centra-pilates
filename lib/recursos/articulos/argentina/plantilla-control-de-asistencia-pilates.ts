@@ -77,7 +77,7 @@ const articulo: Articulo = {
             {
               titulo: 'Guardá tu copia',
               texto:
-                'Descargala y abrila en Excel, o subila a Google Drive y abrila con Hojas de cálculo de Google si la vais a usar dos personas.',
+                'Descargala y abrila en Excel, o subila a Google Drive y abrila con Hojas de cálculo de Google si la van a usar dos personas.',
             },
             {
               titulo: 'Da de alta a tus alumnas',
@@ -155,7 +155,7 @@ const articulo: Articulo = {
             '**No avisa a nadie.** Ni a la alumna cuyo pack vence mañana ni a la siguiente de la lista cuando se libera un lugar. Los mensajes los mandás vos.',
             '**No cobra.** Podés anotar quién ha pagado, pero el cobro, el recibo y la factura van por otro lado.',
             '**No hay lista de espera.** Ves que una clase está llena comparando «Reservas» con el aforo, pero la hoja no guarda el orden de quién esperaba ni ofrece el lugar a nadie.',
-            '**Se desincroniza si la usan dos personas.** Si recepción y una instructora trabajan cada una con su copia, acabaréis con dos versiones distintas. Compartirla en Hojas de cálculo de Google ayuda, porque editáis el mismo archivo, pero nada impide que dos personas den la mismo último lugar a la vez.',
+            '**Se desincroniza si la usan dos personas.** Si recepción y una instructora trabajan cada una con su copia, van a terminar con dos versiones distintas. Compartirla en Hojas de cálculo de Google ayuda, porque editan el mismo archivo, pero nada impide que dos personas den el mismo último lugar a la vez.',
             '**Depende de que escribas igual.** Para una fórmula, «Lucía G.» y «Lucia G.» son dos alumnas distintas, y la sesión no se descuenta donde toca.',
             '**Tiene las filas contadas.** Las columnas grises traen la fórmula puesta en un número limitado de filas; cuando llegues al final, copiala hacia abajo o empezá un archivo nuevo cada trimestre.',
           ],
@@ -202,7 +202,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿La plantilla funciona en Google Sheets?',
-      a: 'Sí. Hojas de cálculo de Google abre, edita y convierte archivos .xlsx. Si la vais a usar varias personas, subila a Drive y compártela: así editáis todas el mismo archivo en lugar de copias distintas.',
+      a: 'Sí. Hojas de cálculo de Google abre, edita y convierte archivos .xlsx. Si la van a usar varias personas, subila a Drive y compártela: así editan todas el mismo archivo en lugar de copias distintas.',
     },
     {
       q: '¿Una cancelación tarde cuenta como asistencia?',

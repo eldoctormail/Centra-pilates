@@ -63,7 +63,7 @@ export const SITUACION_PAGADA_SIN_PLAZA: Record<SituacionPagadaSinPlaza, { texto
     porPago: true,
   },
   'ya-pendiente-aprobacion': {
-    texto: ' pero ya tenía esa clase pendiente de que la aprobéis: este pago no se ha usado y su crédito está intacto.',
+    texto: ' pero ya tenía esa clase pendiente de que la aprueben: este pago no se ha usado y su crédito está intacto.',
     dedup: 'reserva-pagada-ya-pendiente',
     porPago: true,
   },

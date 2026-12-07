@@ -77,7 +77,7 @@ export default function Privacidad() {
       <ul>
         <li>
           <strong>Quién lee lo que escribís.</strong> Un mensaje al estudio lo lee el equipo del estudio que atiende
-          los mensajes. Un mensaje a tu instructora lo leéis tu instructora y vos, y también lo puede leer la persona
+          los mensajes. Un mensaje a tu instructora lo leen tu instructora y vos, y también lo puede leer la persona
           responsable del estudio; te lo avisamos en la propia conversación. Un comentario en el tablón lo ve quien
           puede ver esa publicación; en las publicaciones dirigidas solo a un grupo de alumnas, cada alumna ve
           únicamente sus comentarios y los del estudio.

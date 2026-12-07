@@ -20,7 +20,7 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Notas de progreso</h2>
       <p>
         Sirven para dejar constancia de cómo va un cliente sesión a sesión — no son una valoración del cliente,
-        son un apunte de seguimiento pensado para que vos o sus instructoras retoméis el hilo. Como son datos de
+        son un apunte de seguimiento pensado para que vos o sus instructoras retomen el hilo. Como son datos de
         salud, exigen su consentimiento, y recepción no las ve: ve solo las notas internas.
       </p>
 

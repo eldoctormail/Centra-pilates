@@ -136,7 +136,7 @@ export function SeOcupaDelResto() {
           </Tarjeta>
 
           <Tarjeta clase="wh-bt-t3" retardo={16} etiqueta="Asistencia" titulo="Reservar no es venir."
-            texto="Cada alumna lleva su QR en la app y lo escaneáis en la puerta: Centra comprueba en ese momento si tiene lugar en su clase."
+            texto="Cada alumna lleva su QR en la app y lo escaneás en la puerta: Centra comprueba en ese momento si tiene lugar en su clase."
             href="/funcionalidades/control-de-asistencia" enlace="Cómo se controla la asistencia">
             <FotoPersonas />
             <Aviso icono="hecho" titulo="María L. · Escaneado" linea="Reformer Fundamental, 09:00 · lugar confirmado" clase="wh-bt-flota-abajo" />

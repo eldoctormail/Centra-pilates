@@ -16,6 +16,7 @@
 // ─── Utilidades ────────────────────────────────────────────────────────────
 
 import { citaATurno } from './turnos.mjs';
+import { vosotrosAUstedes } from './vosotros.mjs';
 
 const L = '\\p{L}\\p{N}_';
 // Antes de una palabra no puede haber letra ni guion/barra (claves como
@@ -396,14 +397,15 @@ const RE_PALABRA = new RegExp(`${ANTES}(\\p{L}+)${DESPUES}`, 'gu');
 
 /**
  * @param {string} texto  contenido de una cadena (sin comillas)
- * @param {{ inicioDeFrase?: boolean, regex?: boolean }} [op]  si el texto empieza una frase
+ * @param {{ inicioDeFrase?: boolean, regex?: boolean, vosotros?: boolean }} [op]  si el texto empieza una frase
  *   (una cadena entera sí; el trozo de una plantilla que viene después de
  *   `${…}`, no)
  */
 export function aVoseo(texto, op = {}) {
   const inicioDeFrase = op.inicioDeFrase !== false;
   const trozoDeRegex = op.regex === true;
-  let s = texto;
+  // 0. «vosotros» → «ustedes» (./vosotros.mjs): «Vos y recepción veis» → «ven».
+  let s = op.vosotros === false ? texto : vosotrosAUstedes(texto);
 
   // 1. «has» + participio → pretérito. «¿Te has…?» queda «¿Te olvidaste…?».
   s = s.replace(new RegExp(`${ANTES}(has|Has|HAS) (\\p{L}+)${DESPUES}`, 'gu'), (m, has, part) => {

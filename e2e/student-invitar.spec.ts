@@ -47,7 +47,7 @@ test.describe('Student PWA · invitar a una amiga', () => {
     // está en el DOM aunque esté cerrado.
     const hoja = page.getByRole('dialog', { name: 'Invitar a una amiga' });
     await expect(hoja).toBeVisible();
-    await expect(hoja).not.toContainText(/gratis|regalo|ganáis|premio/i);
+    await expect(hoja).not.toContainText(/gratis|regalo|ganan|premio/i);
   });
 
   test('el alta MANDA quién invitó — el eslabón que faltaba', async ({ page }) => {

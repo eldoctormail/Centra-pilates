@@ -389,7 +389,7 @@ function HojaMensaje({ mensaje, onClose, denunciar, bloquear, nombreOtraParte, o
           <>
             <h3 className="t-h2" style={{ margin: 0 }}>¿Bloquear a {quien}?</h3>
             <p className="t-meta" style={{ margin: '6px 0 0', lineHeight: 1.5 }}>
-              En este estudio, ninguna de las dos podréis escribir en esta conversación. El estudio lo sabrá para revisarlo. Podrás desbloquearla cuando quieras.
+              En este estudio, ninguna de las dos va a poder escribir en esta conversación. El estudio lo sabrá para revisarlo. Podrás desbloquearla cuando quieras.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
               <Button full variant="danger" loading={ocupado === 'bloquear'} onClick={() => void alBloquear()}>Bloquear</Button>

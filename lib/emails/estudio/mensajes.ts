@@ -26,7 +26,7 @@ export function correoValoracion(p: PropsValoracion): string {
     boton: { href: p.url, texto: 'Valorar la clase' },
     // Sin portada: el correo es una pregunta corta y una foto delante la aleja.
     conPortada: false,
-    nota: 'Sin instalar nada. Solo vos y tu estudio veis esto.',
+    nota: 'Sin instalar nada. Solo vos y tu estudio ven esto.',
   });
 }
 

@@ -414,7 +414,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/bonos-de-pilates",
       "/recursos/reducir-cancelaciones-ultima-hora"
     ],
-    "palabras": 1688,
+    "palabras": 1690,
     "actualizado": "2026-10-16"
   },
   {
@@ -803,7 +803,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/bonos-de-pilates",
       "/recursos/reducir-cancelaciones-ultima-hora"
     ],
-    "palabras": 1744,
+    "palabras": 1746,
     "actualizado": "2026-11-27"
   },
   {

@@ -54,7 +54,7 @@ export const altas: Capitulo = {
     });
 
     g.momento('cuestionario-de-salud');
-    await g.mientras('Cuestionario de salud. Son preguntas de salud, como lesiones, que rellenáis vos o tus instructoras en la ficha de cada cliente. Ella no lo rellena. Agregamos una pregunta.', async () => {
+    await g.mientras('Cuestionario de salud. Son preguntas de salud, como lesiones, que completan vos o tus instructoras en la ficha de cada cliente. Ella no lo rellena. Agregamos una pregunta.', async () => {
       await abrirCajon(g, 'cuestionario-de-salud');
       await g.escribe(cajon(page).getByRole('textbox', { name: 'Pregunta', exact: true }), '¿Tenés alguna lesión o molestia?');
       await g.clic(cajon(page).getByRole('button', { name: 'Agregar pregunta' }));
