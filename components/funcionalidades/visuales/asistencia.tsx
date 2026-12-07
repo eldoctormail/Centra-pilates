@@ -24,7 +24,7 @@ import { PanelClaro, PanelOscuro } from './comunes';
 const VIAS = [
   {
     n: 'Enseña su QR',
-    d: 'Lo lleva en su app. Lo leéis con la cámara del mostrador y Centra comprueba su reserva al momento.',
+    d: 'Lo lleva en su app. Lo leés con la cámara del mostrador y Centra comprueba su reserva al momento.',
     pie: 'Con Kisi, la puerta la abre quien mira',
     c: '#214E36',
   },
@@ -35,13 +35,13 @@ const VIAS = [
     c: '#3E7C86',
   },
   {
-    n: 'Lo marcáis a mano',
+    n: 'Lo marcás a mano',
     d: 'Desde la lista de asistentes de la clase, como toda la vida.',
     pie: 'Siempre disponible',
     c: '#3E6B52',
   },
   {
-    n: 'No hacéis nada',
+    n: 'No hacés nada',
     d: 'Si confías en que quien reserva viene, al terminar la clase se marca sola.',
     pie: 'Para estudios sin mostrador',
     c: '#4E9E7F',
@@ -75,7 +75,7 @@ export function CuatroFormasDeMarcar() {
 
 export function SemaforoDelAcceso() {
   const filas = [
-    { c: '#4E9E7F', t: 'Acceso permitido', d: 'Reserva confirmada o lugar fijo para la clase de ahora. Si pasáis lista, queda marcada.' },
+    { c: '#4E9E7F', t: 'Acceso permitido', d: 'Reserva confirmada o lugar fijo para la clase de ahora. Si pasás lista, queda marcada.' },
     { c: '#D9A441', t: 'Revisar', d: 'Pendiente de aprobación, ficha desactivada o un recibo impagado: decidí quien escanea.' },
     { c: '#C2503A', t: 'Acceso denegado', d: 'Sin reserva, cancelada, en lista de espera o de otra clase. La pantalla dice por qué.' },
   ];

@@ -33,6 +33,7 @@ import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { aVoseo } from './convertir.mjs';
+import { RESTO_VOSOTROS } from './vosotros.mjs';
 import { bonoAPack, terminosArgentinos } from './terminos-web.mjs';
 
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
@@ -65,6 +66,12 @@ const WEB_PUBLICA = [
   'e2e/recursos-articulos.spec.ts', 'e2e/web-armazon.spec.ts',
 ];
 const esWebPublica = (rel) => WEB_PUBLICA.some((w) => (w.endsWith('/') ? rel.startsWith(w) : rel === w));
+
+// Donde el «vosotros» se queda a propósito: correos de ejemplo de /interno,
+// escritos para estudios de España (y la regex que los lee).
+const VOSOTROS_A_PROPOSITO = ['lib/interno/prospeccion', 'e2e/interno-prospeccion'];
+const restosVosotros = [];
+const conVosotros = (ruta) => !VOSOTROS_A_PROPOSITO.some((v) => ruta.startsWith(v));
 
 const soloRevisar = process.argv.includes('--check');
 const ver = process.argv.includes('--ver');
@@ -112,10 +119,10 @@ function esModulo(nodo) {
 
 // Una regex se convierte por trozos: cada alternativa o grupo puede empezar frase
 // (/^(Tocá|Abre|Agrega)/, /escribe al estudio/).
-function convertirRegex(cuerpo, web, esTest) {
+function convertirRegex(cuerpo, web, esTest, vosotros) {
   return cuerpo
     .split(/(\(\?:|\(\?<?[=!]|[|()^$])/)
-    .map((t, i) => (i % 2 ? t : mostrarEscapes(esTest ? pasar(aVoseo(ocultarEscapes(t), { regex: true }), web) : aVoseo(ocultarEscapes(t), { regex: true }))))
+    .map((t, i) => (i % 2 ? t : mostrarEscapes(esTest ? pasar(aVoseo(ocultarEscapes(t), { regex: true, vosotros }), web) : aVoseo(ocultarEscapes(t), { regex: true, vosotros }))))
     .join('');
 }
 
@@ -171,8 +178,11 @@ function cambiosEnCodigo(ruta, src, omitidas) {
       const buscaComentario = /^\s*(?:\/\/|\/\*)/.test(crudo);
       if (!esClave && !descompuesta && !buscaComentario && /\p{L}{2}/u.test(crudo)) {
         const nuevo = n.kind === K.RegularExpressionLiteral
-          ? convertirRegex(crudo, web, esTest)
-          : mostrarEscapes(pasar(aVoseo(ocultarEscapes(crudo), { inicioDeFrase }), web));
+          ? convertirRegex(crudo, web, esTest, conVosotros(ruta))
+          : mostrarEscapes(pasar(aVoseo(ocultarEscapes(crudo), { inicioDeFrase, vosotros: conVosotros(ruta) }), web));
+        if (RESTO_VOSOTROS.test(nuevo) && conVosotros(ruta)) {
+          restosVosotros.push(`${ruta}: ${nuevo.trim().replace(/\s+/g, ' ').slice(0, 120)}`);
+        }
         if (nuevo !== crudo) {
           const enLaBase = (n.kind === K.StringLiteral || n.kind === K.NoSubstitutionTemplateLiteral)
             && !palabraDePlural && EN_LA_BASE.has(crudo);
@@ -230,6 +240,10 @@ for (const abs of rutas) {
 if (omitidas.length && (ver || process.argv.includes('--omitidas'))) {
   console.log(`\nSin tocar por estar también en supabase/migrations (${omitidas.length}):`);
   for (const o of omitidas) console.log(`  ${o}`);
+}
+if (restosVosotros.length) {
+  console.log(`\nQuedan formas de «vosotros» sin regla (sumalas a scripts/voseo/vosotros.mjs):`);
+  for (const r of restosVosotros) console.log(`  ${r}`);
 }
 const resumen = `${textosCambiados} texto(s) en ${archivosCambiados} archivo(s)`;
 if (soloRevisar) {

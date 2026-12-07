@@ -132,7 +132,7 @@ function confirmacion(antes: DevolucionesForm, ahora: Politica) {
   if (!antes.activos && ahora.reembolsosActivos) {
     return {
       titulo: '¿Permitir devolver desde Centra?',
-      descripcion: `Vos y recepción veréis «Devolver» en los pagos de cada cliente (${politica.toLowerCase()}). Cada devolución mueve dinero de verdad a su forma de pago original.`,
+      descripcion: `Vos y recepción van a ver «Devolver» en los pagos de cada cliente (${politica.toLowerCase()}). Cada devolución mueve dinero de verdad a su forma de pago original.`,
       textoConfirmar: 'Sí, permitirlo',
     };
   }
@@ -190,7 +190,7 @@ export function FormDevoluciones({ onGuardado }: PropsFormularioCajon) {
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-sm font-medium text-foreground">Permitir devolver desde Centra</p>
-            <p className="text-sm text-muted-foreground text-pretty">Vos y recepción veis «Devolver» en sus pagos.</p>
+            <p className="text-sm text-muted-foreground text-pretty">Vos y recepción ven «Devolver» en los pagos de cada cliente.</p>
           </div>
           <Toggle on={form.activos} onChange={v => cambiar({ activos: v })} ariaLabel="Permitir devolver desde Centra" />
         </div>

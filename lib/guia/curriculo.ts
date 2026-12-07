@@ -230,7 +230,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Su tarifa por hora',
-        texto: 'Podés guardar la tarifa de cada instructora para preparar las liquidaciones. Solo vos y quien lleve la sede la veis; ella puede consultar la suya, pero nunca la de otra ni cambiar la propia.',
+        texto: 'Podés guardar la tarifa de cada instructora para preparar las liquidaciones. Solo vos y quien lleve la sede la ven; ella puede consultar la suya, pero nunca la de otra ni cambiar la propia.',
       },
       {
         titulo: 'Control horario: contratada o autónoma',
@@ -573,7 +573,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'La ficha',
-        texto: 'Cada cliente tiene su resumen, sus reservas, sus pagos, sus comunicaciones y sus documentos. Si tu estudio lleva ficha clínica, también su historial de molestias y lesiones — esa parte solo la ves vos y tus instructoras, nunca recepción, y solo existe si el cliente dio su consentimiento aparte.',
+        texto: 'Cada cliente tiene su resumen, sus reservas, sus pagos, sus comunicaciones y sus documentos. Si tu estudio lleva ficha clínica, también su historial de molestias y lesiones — esa parte solo la ven vos y tus instructoras, nunca recepción, y solo existe si el cliente dio su consentimiento aparte.',
       },
       {
         titulo: 'Etiquetas y campos propios',

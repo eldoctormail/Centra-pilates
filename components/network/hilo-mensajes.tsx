@@ -170,7 +170,7 @@ export function HiloMensajes({ solicitudId }: { solicitudId: string }) {
             ? (limiteRestante === 1
               ? 'Te queda 1 mensaje antes de aceptar el contacto.'
               : `Te quedan ${limiteRestante} mensajes antes de aceptar el contacto.`)
-            : 'Hablá con más detalle una vez aceptéis el contacto — llegaste al límite de mensajes antes de aceptar.'}
+            : 'Hablá con más detalle una vez que acepten el contacto — llegaste al límite de mensajes antes de aceptar.'}
         </p>
       )}
 
@@ -219,7 +219,7 @@ function TarjetaFormalizacion({
     return (
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-emerald-50 text-emerald-800 text-[12.5px]">
         <Check size={14} className="shrink-0" />
-        Ya formáis equipo — contrato {TIPO_CONTRATO_LABEL[formalizacion.tipoContrato]}.
+        Ya forman equipo — contrato {TIPO_CONTRATO_LABEL[formalizacion.tipoContrato]}.
       </div>
     );
   }
@@ -231,7 +231,7 @@ function TarjetaFormalizacion({
     if (miMarca && otraMarca) {
       return (
         <div className="px-4 py-2.5 border-b border-border bg-muted text-[12.5px] text-muted-foreground">
-          Las dos partes habéis confirmado ({TIPO_CONTRATO_LABEL[formalizacion.tipoContrato]}). Completando el alta…
+          Las dos partes confirmaron ({TIPO_CONTRATO_LABEL[formalizacion.tipoContrato]}). Completando el alta…
         </div>
       );
     }

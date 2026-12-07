@@ -44,7 +44,7 @@ export default function AsistenciaPage() {
       path={PATH}
       busqueda="Control de asistencia para clases de Pilates y yoga"
       h1={<>Reservar no es venir.</>}
-      intro={<>Cada alumna lleva su QR en la app: lo escaneáis en la puerta y Centra comprueba en ese momento si tiene lugar en su clase. O no escaneáis nada y la asistencia se marca sola. Y enterate de quién reserva y falla antes de que se te note en el aforo.</>}
+      intro={<>Cada alumna lleva su QR en la app: lo escaneás en la puerta y Centra comprueba en ese momento si tiene lugar en su clase. O no escaneás nada y la asistencia se marca sola. Y enterate de quién reserva y falla antes de que se te note en el aforo.</>}
       chips={['QR de acceso de cada alumna', 'Marcado automático al terminar', 'Riesgo de plantón graduado']}
       visual={<SemaforoDelAcceso />}
     >
@@ -73,7 +73,7 @@ export default function AsistenciaPage() {
           recompensas sin pisar la sala nunca.
         </p>
         <p>
-          Y el modo automático no pisa lo que ya hayáis marcado a mano: si alguien puso «no asistió» desde la lista de
+          Y el modo automático no pisa lo que ya hayas marcado a mano: si alguien puso «no asistió» desde la lista de
           asistentes, esa reserva se queda como está.
         </p>
       </Seccion>

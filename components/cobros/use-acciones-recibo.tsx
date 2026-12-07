@@ -476,7 +476,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
             <h3 id="titulo-pedir-tarjeta" className="text-[17px] font-bold text-foreground">Pedirle la tarjeta a {pedirTarjetaA.nombre}</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               Para cobrarle sin que esté delante hace falta que ella autorice una tarjeta una vez.
-              Generá el enlace y mandáselo por donde habléis normalmente: lo rellena en Stripe,
+              Generá el enlace y mandáselo por donde hablen normalmente: lo rellena en Stripe,
               no acá, y su tarjeta no pasa en ningún momento por Centra.
             </p>
             {enlaceTarjeta && (

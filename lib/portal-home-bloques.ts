@@ -646,7 +646,7 @@ export const CAMPOS_ESTA_SEMANA = [
 export const CAMPOS_INVITAR_AMIGA = [
   { tipo: 'texto', id: 'antetitulo', etiqueta: 'Texto pequeño de arriba', porDefecto: 'Traé a quien quieras', maxLargo: 40 },
   { tipo: 'texto', id: 'titulo', etiqueta: 'Titular', porDefecto: 'La calma se comparte mejor.', maxLargo: 70 },
-  { tipo: 'texto', id: 'subtitulo', etiqueta: 'Texto de apoyo', porDefecto: 'Invitá a una amiga y ganáis las dos', maxLargo: 80 },
+  { tipo: 'texto', id: 'subtitulo', etiqueta: 'Texto de apoyo', porDefecto: 'Invitá a una amiga y ganan las dos', maxLargo: 80 },
 ] as const satisfies readonly CampoSchema[];
 
 export const CAMPOS_CONTENIDO_ESTUDIO = [] as const satisfies readonly CampoSchema[];

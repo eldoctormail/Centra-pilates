@@ -124,7 +124,7 @@ test('las cuatro guardias de la sesión enseñan su motivo y no son avería', ()
     // los conocía. Van con assert propio —y no solo en el tipo— porque quitar
     // la entrada de CODIGOS_DE_NEGOCIO es lo que rompe el comportamiento, y
     // los tests estructurales no lo verían.
-    ['impago', 'Tenés un pago pendiente con el estudio. Escribiles y lo resolvéis.'],
+    ['impago', 'Tenés un pago pendiente con el estudio. Escribiles y lo resuelven.'],
     ['estudio-cerrado', 'El estudio está cerrado ese día'],
   ] as Array<[string, string]>) {
     const d = desenlaceDeRespuesta({ error: msg, codigo });

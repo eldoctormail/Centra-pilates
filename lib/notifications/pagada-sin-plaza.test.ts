@@ -79,7 +79,7 @@ test('en la cola o pendiente de aprobar NO se dice «ya tenía lugar», y se lle
   assert.match(cola, /lista de espera/);
   assert.doesNotMatch(cola, /ya tenía lugar/);
   const pendiente = render(pl.body, { ...base, situacion: SITUACION_PAGADA_SIN_PLAZA['ya-pendiente-aprobacion'].texto });
-  assert.match(pendiente, /pendiente de que la aprobéis/);
+  assert.match(pendiente, /pendiente de que la aprueben/);
   assert.doesNotMatch(pendiente, /ya tenía lugar/);
   assert.equal(avisoLlevaALaFicha('ya-en-espera'), false);
   assert.equal(avisoLlevaALaFicha('ya-pendiente-aprobacion'), false);

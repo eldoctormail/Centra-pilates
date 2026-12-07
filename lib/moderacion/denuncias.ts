@@ -23,7 +23,7 @@ export type RolEquipo = 'PROPIETARIO' | 'MANAGER' | 'RECEPCION' | 'INSTRUCTOR';
 export const TEXTO_GRACIAS_DENUNCIA = 'Gracias. Lo revisaremos.';
 
 /** Lo que ve en la app quien ha bloqueado a alguien. */
-export const TEXTO_BLOQUEO_HECHO = 'Hecho. Ya no podréis escribiros en esta conversación.';
+export const TEXTO_BLOQUEO_HECHO = 'Hecho. Ya no van a poder escribirse en esta conversación.';
 
 /**
  * A quién va una denuncia nueva. A Centra cuando el estudio es parte: su

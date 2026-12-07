@@ -73,7 +73,7 @@ async function rellenar(page: Page, o: { privacidad?: boolean } = {}) {
   await page.getByLabel('Nombre', { exact: true }).fill('Nueva Visitante');
   await page.getByLabel('Email', { exact: true }).fill('nueva@example.com');
   await page.getByLabel(/Teléfono/).fill('+34 611 222 333');
-  await page.getByLabel('Mensaje').fill('¿Tenéis clases para principiantes por la tarde?');
+  await page.getByLabel('Mensaje').fill('¿Tienen clases para principiantes por la tarde?');
   if (o.privacidad !== false) await page.getByRole('checkbox', { name: /información sobre privacidad/ }).check();
 }
 
@@ -145,7 +145,7 @@ for (const [nombre, fallo, texto] of [
     // Filtrado: el anunciador de rutas de Next también es un role="alert".
     await expect(page.getByRole('alert').filter({ hasText: texto })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Gracias/ })).toHaveCount(0);
-    await expect(page.getByLabel('Mensaje')).toHaveValue('¿Tenéis clases para principiantes por la tarde?');
+    await expect(page.getByLabel('Mensaje')).toHaveValue('¿Tienen clases para principiantes por la tarde?');
   });
 }
 

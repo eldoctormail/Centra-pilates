@@ -699,7 +699,7 @@ test('⚠️ los porDefecto SON los textos que estaban escritos a fuego en el re
   assert.equal(campo('estaSemana', 'enlaceTexto').porDefecto, 'Agenda →');
   assert.equal(campo('invitarAmiga', 'antetitulo').porDefecto, 'Traé a quien quieras');
   assert.equal(campo('invitarAmiga', 'titulo').porDefecto, 'La calma se comparte mejor.');
-  assert.equal(campo('invitarAmiga', 'subtitulo').porDefecto, 'Invitá a una amiga y ganáis las dos');
+  assert.equal(campo('invitarAmiga', 'subtitulo').porDefecto, 'Invitá a una amiga y ganan las dos');
 });
 
 test('un bloque de sistema guardado SIN config se lee con los textos de siempre', () => {

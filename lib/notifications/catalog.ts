@@ -1035,7 +1035,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   // A la ficha: es donde se ve la solicitud y donde se ejecuta o se rechaza.
   ...paraRoles(EVENTOS.SOLICITUD_DERECHOS, ROLES_POR_AUDIENCIA.mostrador, {
     title: 'Solicitud sobre datos personales',
-    body: '{socia} ha pedido {accion}. Tenéis hasta el {plazo} para responder desde su ficha.',
+    body: '{socia} ha pedido {accion}. Tienen hasta el {plazo} para responder desde su ficha.',
     deepLink: (d: Datos) => `/clientas/${s(d.socioId)}`,
   }),
   // ⚠️ Sin nombre, email ni mensaje: el aviso se guarda más tiempo que la
