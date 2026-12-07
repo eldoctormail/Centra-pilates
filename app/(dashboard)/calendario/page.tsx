@@ -73,6 +73,7 @@ import { SemanaFranjas } from '@/components/calendario/semana-franjas';
 import { FichaClase, type ModoFicha, type PestanaFicha } from '@/components/calendario/ficha-clase';
 import { cifrasDeClase } from '@/lib/calendario/cifras-clase';
 import { ClientasDeClase } from '@/components/calendario/clientas-de-clase';
+import { unirReservasDeLaVista, faltanEnElContexto } from '@/lib/calendario/reservas-de-la-vista';
 import { AnadirAClase, type MetodoSuelta } from '@/components/calendario/anadir-a-clase';
 import { SustitutaDeClase, type DatosSustitutaClase } from '@/components/calendario/sustituta-de-clase';
 import { enlaceWhatsApp } from '@/lib/decision/mensajes-socia';
@@ -653,7 +654,7 @@ function instructoraVisible<T extends { activo: boolean; nombre: string }>(
 
 export default function Calendario() {
   const {
-    sesiones, reservas, socios, spots, tiposClase, salas, instructores,
+    sesiones, reservas: reservasContexto, socios, spots, tiposClase, salas, instructores,
     suscripciones, planesTarifa, studio, plazasFijas, recuperaciones,
     addSesion, updateSesion, deleteSesion, addSesionesSerie, editarSerieDesde,
     cancelarReservasDeSesiones, cancelarSerieDesde,
@@ -662,6 +663,27 @@ export default function Calendario() {
     addActividadReciente, marcarCobrado, recibos, resetDatosPilates, dataLoaded, assignPlan,
   } = useStudio();
   const { user } = useAuth();
+  const [datosVista, setDatosVista] = useState<DatosVista | null>(null);
+  // La rejilla cuenta con `datosVista` y la ficha de la clase con el contexto,
+  // que se carga una vez al entrar: una reserva hecha desde la app con el panel
+  // abierto salía «1/8» en la rejilla y «Nadie anotada todavía» al abrirla. Se
+  // suman las dos (lib/calendario/reservas-de-la-vista.ts) y, si la vista trae
+  // algo que el contexto no conoce (la reserva o una alumna nueva, que haría
+  // falta para su nombre), se vuelve a cargar el contexto una vez.
+  const reservas = useMemo(
+    () => unirReservasDeLaVista(reservasContexto, datosVista?.reservas),
+    [reservasContexto, datosVista],
+  );
+  const faltanClave = useMemo(
+    () => faltanEnElContexto(reservasContexto, new Set(socios.map(x => x.id)), datosVista?.reservas).join(','),
+    [reservasContexto, socios, datosVista],
+  );
+  const recargadoPorRef = useRef<string>('');
+  useEffect(() => {
+    if (!dataLoaded || !faltanClave || recargadoPorRef.current === faltanClave) return;
+    recargadoPorRef.current = faltanClave;
+    resetDatosPilates();
+  }, [faltanClave, dataLoaded, resetDatosPilates]);
   // Un solo sistema de toast (antes había dos en paralelo) — con soporte de
   // Deshacer (punto 4), reutilizado por las 6 acciones de la franja.
   // `showToastError`: en rojo y 8 s, para lo que no ha salido (un cobro sin
@@ -2128,7 +2150,7 @@ export default function Calendario() {
   }
 
   // ── Rediseño: datos de vista (rejilla/métricas/franja/panel) por rango+rol ──
-  const [datosVista, setDatosVista] = useState<DatosVista | null>(null);
+  // (`datosVista` se declara más arriba: las reservas de la clase lo necesitan.)
   // ⚠️ TRES condiciones, y las tres hacen falta para no acusar de vacío a un
   // estudio que no lo está:
   //
