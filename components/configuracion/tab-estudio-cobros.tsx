@@ -19,7 +19,8 @@ import { Campo } from '@/components/configuracion/formulario-estudio';
 import { AlineacionAlumnasActuales } from '@/components/configuracion/alineacion-alumnas-actuales';
 import { ExportarRegistrosVerifactu } from '@/components/configuracion/exportar-registros-verifactu';
 import type { EstadoEstudioVerifactu } from '@/lib/verifactu/apoderamiento';
-import { formatoMoneda } from '@/lib/moneda';
+import { formatoMoneda, MONEDA_SIMBOLO } from '@/lib/moneda';
+import { CUOTA_MAX, CUOTA_MIN } from '@/lib/pausas/reglas';
 import {
   ALTA_AUN_CERRADA, SIN_PODER_VIGENTE, SOLO_CON_ENVIO_ACTIVO, avisoPermanencia, envioActivado, ofrecerAlta, pasoDelAlta, puedeEmitir,
 } from '@/lib/verifactu/facturacion-activa';
@@ -411,12 +412,13 @@ export function FormCobroDia1({ onGuardado }: PropsFormularioCajon) {
 // hasta cuándo vale lo que la alumna ya pagó, así que «Guardar» no pregunta; las congelaciones ya en marcha se reanudan
 // con la regla que haya EN ESE MOMENTO.
 
-interface CongelacionForm { permitida: boolean; tope: boolean; dias: number }
+interface CongelacionForm { permitida: boolean; tope: boolean; dias: number; cuota: string }
 const DIAS_CONGELACION_DE_SERIE = 30;
 const studioToCongelacion = (s: Studio | null): CongelacionForm => ({
   permitida: s?.congelacionPermitida ?? true,
   tope: typeof s?.congelacionMaxDias === 'number' && s.congelacionMaxDias > 0,
   dias: typeof s?.congelacionMaxDias === 'number' && s.congelacionMaxDias > 0 ? s.congelacionMaxDias : DIAS_CONGELACION_DE_SERIE,
+  cuota: s?.pausaCuotaMensual ? String(s.pausaCuotaMensual).replace('.', ',') : '',
 });
 
 export function FormCongelacion({ onGuardado }: PropsFormularioCajon) {
@@ -434,7 +436,12 @@ export function FormCongelacion({ onGuardado }: PropsFormularioCajon) {
 
   async function alGuardar(): Promise<string | null> {
     const enviado = form;
+    // Vacío = al pausar se propone «sin cobrar».
+    const cuota = enviado.cuota.trim() ? Math.round(Number(enviado.cuota.trim().replace(',', '.')) * 100) / 100 : null;
+    if (cuota !== null && !(cuota >= CUOTA_MIN && cuota <= CUOTA_MAX)) return `La cuota de mantenimiento tiene que ser un importe entre ${formatoMoneda(CUOTA_MIN, 'auto')} y ${formatoMoneda(CUOTA_MAX, 'auto')}, o quedarse vacía.`;
     const res = await updateStudio({
+      // Solo si se ha tocado: guardar el resto de la política no la reescribe.
+      ...(enviado.cuota !== base.cuota ? { pausaCuotaMensual: cuota } : {}),
       congelacionPermitida: enviado.permitida,
       congelacionMaxDias: enviado.permitida && enviado.tope ? enviado.dias : null,
     });
@@ -478,6 +485,16 @@ export function FormCongelacion({ onGuardado }: PropsFormularioCajon) {
                 )}
               </Campo>
             )}
+          </div>
+        )}
+        {form.permitida && (
+          <div className="rounded-lg border border-border p-3">
+            <Campo label={`Cuota de mantenimiento al pausar (${MONEDA_SIMBOLO} al mes)`} ayuda="Lo que se te propone al pausar una membresía desde la ficha, por conservar la plaza. Podés cambiarlo o no cobrar en cada caso. Vacío = se propone sin cobro.">
+              {id => (
+                <input id={id} inputMode="decimal" className={inputCls} value={form.cuota} placeholder="20"
+                  onChange={e => setForm(f => ({ ...f, cuota: e.target.value }))} />
+              )}
+            </Campo>
           </div>
         )}
         <p className="text-sm text-muted-foreground text-pretty" role="note">

@@ -81,8 +81,8 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/soluciones/cambiar-de-software",
       "/precios"
     ],
-    "palabras": 2957,
-    "actualizado": "2026-10-15"
+    "palabras": 2961,
+    "actualizado": "2026-12-07"
   },
   {
     "slug": "bsport-vs-timp",
@@ -396,8 +396,8 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/checklist-elegir-software-estudio",
       "/precios"
     ],
-    "palabras": 1971,
-    "actualizado": "2026-10-16"
+    "palabras": 1993,
+    "actualizado": "2026-12-07"
   },
   {
     "slug": "plantilla-control-de-asistencia-pilates",

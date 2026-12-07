@@ -7,9 +7,10 @@ import { StudentShell } from '@/components/student/shell/StudentShell';
 import { PageHeader } from '@/components/student/shell/PageHeader';
 import { useEstudio, usePortalHref } from '@/components/student/contexto';
 import { useAsync } from '@/lib/student/useAsync';
-import { getBonos, getClases, getInstructoras, getNombresTiposClase, getPagos, getPlazaFija, getProductosTienda, getRenovacionPorPagar, getReservas } from '@/lib/student/datos';
+import { getBonos, getClases, getInstructoras, getNombresTiposClase, getPagos, getPausa, getPlazaFija, getProductosTienda, getRenovacionPorPagar, getReservas } from '@/lib/student/datos';
 import { avisoBono, masParaCuota, reservadasConBono } from '@/lib/student/bonos-vista';
 import { loQueTengo, tieneAlgo } from '@/lib/student/lo-que-tengo';
+import { textoPausaAlumna } from '@/lib/pausas/reglas';
 import { esCuota } from '@/lib/student/bono-cubre';
 import { deudaDeLaCuota, diaMes, hayDeudaQueNoSePagaAqui, porPagarEnLaApp, subtituloTienda, textoRecuperaciones } from '@/lib/student/mi-plan-vista';
 import { pagosPendientes } from '@/lib/student/pagos-agrupados';
@@ -56,12 +57,12 @@ function MiPlan() {
   const cargar = useCallback(async () => {
     // Todo del MISMO payload cacheado.
     // Instructoras y gamificación salen del MISMO catálogo: «Próximas clases» y «Mis logros» no piden nada de más.
-    const [bonos, plazaFija, renovacion, nombresTipo, reservas, clases, pagos, productos, d, instructoras, gamificacion] = await Promise.all([
+    const [bonos, plazaFija, renovacion, nombresTipo, reservas, clases, pagos, productos, d, instructoras, gamificacion, pausa] = await Promise.all([
       getBonos(estudio.slug), getPlazaFija(estudio.slug), getRenovacionPorPagar(estudio.slug), getNombresTiposClase(estudio.slug),
       getReservas(estudio.slug), getClases(estudio.slug), getPagos(estudio.slug), getProductosTienda(estudio.slug), catalogo(estudio.slug),
-      getInstructoras(estudio.slug), getGamificacion(estudio.slug),
+      getInstructoras(estudio.slug), getGamificacion(estudio.slug), getPausa(estudio.slug),
     ]);
-    return { bonos, plazaFija, renovacion, nombresTipo, reservas, clases, pagos, productos, stripeAccountId: d?.studio?.stripeAccountId ?? null, conTransferencia: !!d?.studio?.transferencia, instructoras, gamificacion };
+    return { bonos, plazaFija, renovacion, nombresTipo, reservas, clases, pagos, productos, stripeAccountId: d?.studio?.stripeAccountId ?? null, conTransferencia: !!d?.studio?.transferencia, instructoras, gamificacion, pausa };
   }, [estudio.slug]);
   const { data: cargado, estado, reintentar, refrescar } = useAsync(cargar, () => false, `cliente:${estudio.slug}:bonos`);
   const actualizar = useCallback(async () => {
@@ -167,6 +168,13 @@ function MiPlan() {
               conTransferencia={cargado.conTransferencia}
             />
 
+            {cargado.pausa && (
+              <section className="card card--pad stack" data-testid="membresia-en-pausa" style={{ ['--gap' as string]: 'var(--s-1)' }}>
+                <p className="t-small" style={{ fontWeight: 800 }}>{textoPausaAlumna(cargado.pausa).titulo}</p>
+                <p className="t-meta">{textoPausaAlumna(cargado.pausa).cuerpo}</p>
+              </section>
+            )}
+
             {t.cuota && (
               <TarjetaCuota
                 slug={estudio.slug} cuota={t.cuota} pagos={cargado.pagos} fijas={t.fijas} nombresTipo={nombresTipo} hoy={hoy}
@@ -212,7 +220,7 @@ function MiPlan() {
             )}
 
             {/* Sin nada activo: lo que había (renovar ESE plan), la cuota en pausa, o la recién llegada. */}
-            {sinNadaActivo && (
+            {sinNadaActivo && !cargado?.pausa && (
               t.cuotaEnPausa ? (
                 <div className="card card--pad stack" data-testid="cuota-en-pausa" style={{ ['--gap' as string]: 'var(--s-2)', alignItems: 'center', textAlign: 'center' }}>
                   <Ilustracion nombre="bono" alto={76} />

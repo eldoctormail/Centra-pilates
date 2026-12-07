@@ -85,6 +85,7 @@ export const EVENTOS = {
   // mostrador 15 días antes y otro el día que vence (cron `apto-fisico`).
   APTO_FISICO_VENCE: 'apto_fisico.vence',
   PAGO_REALIZADO: 'pago.realizado',
+  PAGO_MENSUAL_PENDIENTE: 'pago.mensual_pendiente',
   // Mismo hecho que PAGO_REALIZADO (mismo recibo, mismo publish desde
   // emitirPagoRealizado), pero PAGO_REALIZADO es BAJA/sin canales porque su
   // destinataria es la socia (un recibo más, nada que celebrar desde su lado).

@@ -37,6 +37,10 @@ const FAQ = [
     q: '¿Puedo congelar la cuota de alguien que se va un mes?',
     a: 'Sí. La congelación empuja la fecha de fin en lugar de comerse los días, así que al volver conserva lo que le quedaba. Es lo que evita la conversación incómoda de agosto.',
   },
+  {
+    q: '¿Puedo limitar las clases de una cuota por mes?',
+    a: 'Sí. En una cuota mensual podés fijar un máximo de clases por mes natural y combinarlo con el límite semanal. El tope se aplica en las reservas de la app y del portal, también al aceptar un lugar de la lista de espera. Los lugares fijos quedan fuera.',
+  },
 ];
 
 export default function BonosPage() {
@@ -45,8 +49,8 @@ export default function BonosPage() {
       path={PATH}
       busqueda="Gestión de packs y cuotas para estudios de Pilates"
       h1={<>Cuatro formas de cobrar, en el mismo estudio.</>}
-      intro={<>Cuota mensual, pack de sesiones, clase suelta y lugar fijo semanal. Con caducidades, topes y planes que solo valen para ciertas clases.</>}
-      chips={['Planes por tipo de clase', 'Lugar fijo y recuperaciones', 'Congelación de cuotas']}
+      intro={<>Cuota mensual, pack de sesiones, clase suelta y lugar fijo semanal. Con caducidades, límites por semana o mes y planes que solo valen para ciertas clases.</>}
+      chips={['Planes por tipo de clase', 'Máximo mensual y semanal', 'Lugar fijo y recuperaciones']}
       visual={<AjustesDelPlan />}
     >
       <Seccion id="modelos" titulo="Un estudio de Pilates no vende una sola cosa">
@@ -72,7 +76,7 @@ export default function BonosPage() {
           columnas={2}
           items={[
             { titulo: 'Validez en días', body: 'Un pack de 10 que caduca a los 90 días desde la compra. O sin caducidad, si preferís.' },
-            { titulo: 'Tope semanal', body: 'Ilimitado pero con un máximo de sesiones por semana — para que «ilimitado» no signifique tres clases diarias.' },
+            { titulo: 'Topes semanal y mensual', body: 'Limitá cuántas clases reserva una alumna por semana y, en las cuotas mensuales, por mes natural. Podés activar ambos límites.' },
             { titulo: 'Tipos de clase que cubre', body: 'El «Pack 10 Reformer» que no sirve para mat. Si no acotas nada, cubre todo.' },
             { titulo: 'Congelación', body: 'Pausar la suscripción empujando la fecha de fin, para que los días parados no se pierdan.' },
           ]}
@@ -81,6 +85,11 @@ export default function BonosPage() {
           Al reservar, el sistema comprueba estas reglas antes de dar el lugar. No es una etiqueta informativa: si el pack no
           cubre ese tipo de clase, la reserva no entra. Cómo se aplica cada regla está en{' '}
           <Link href="/funcionalidades/reservas-online">reservas online</Link>.
+        </p>
+        <p>
+          El máximo mensual de una cuota también se aplica al reservar desde la app o el portal y al aceptar una oferta de
+          la lista de espera. Cuenta el mes natural en hora de Madrid; una clase fija no consume ese tope.{' '}
+          <Link href="/ayuda/bonos/limite-mensual-de-clases">Ver cómo configurarlo</Link>.
         </p>
       </Seccion>
 
