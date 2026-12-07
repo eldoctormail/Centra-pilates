@@ -4851,16 +4851,6 @@ export interface RowTransferenciasAvisadas {
   recibo_entregado_id: string | null;
 }
 
-export interface RowVentasOferta {
-  id: string;
-  studio_id: string;
-  plan_id: string;
-  canal: string;
-  importe: number;
-  fecha: string;
-  creado_en: string;
-}
-
 export interface RowResumenMensualEnvios {
   studio_id: string;
   mes: string;
@@ -4884,6 +4874,16 @@ export interface RowPausasMembresia {
   modificada_por: string | null;
   finalizada_en: string | null;
   finalizada_por: string | null;
+}
+
+export interface RowVentasOferta {
+  id: string;
+  studio_id: string;
+  plan_id: string;
+  canal: string;
+  importe: number;
+  fecha: string;
+  creado_en: string;
 }
 
 
@@ -13455,26 +13455,6 @@ export type TransferenciasAvisadasUpdate = {
   recibo_entregado_id?: string | null | null;
 }
 
-export type VentasOfertaInsert = {
-  id?: string | null;
-  studio_id?: string | null;
-  plan_id?: string | null;
-  canal?: string | null;
-  importe?: number | null;
-  fecha?: string | null;
-  creado_en?: string | null;
-}
-
-export type VentasOfertaUpdate = {
-  id?: string | null;
-  studio_id?: string | null;
-  plan_id?: string | null;
-  canal?: string | null;
-  importe?: number | null;
-  fecha?: string | null;
-  creado_en?: string | null;
-}
-
 export type ResumenMensualEnviosInsert = {
   studio_id?: string | null;
   mes?: string | null;
@@ -13523,6 +13503,26 @@ export type PausasMembresiaUpdate = {
   modificada_por?: string | null | null;
   finalizada_en?: string | null | null;
   finalizada_por?: string | null | null;
+}
+
+export type VentasOfertaInsert = {
+  id?: string | null;
+  studio_id?: string | null;
+  plan_id?: string | null;
+  canal?: string | null;
+  importe?: number | null;
+  fecha?: string | null;
+  creado_en?: string | null;
+}
+
+export type VentasOfertaUpdate = {
+  id?: string | null;
+  studio_id?: string | null;
+  plan_id?: string | null;
+  canal?: string | null;
+  importe?: number | null;
+  fecha?: string | null;
+  creado_en?: string | null;
 }
 
 export type Database = {
@@ -15013,11 +15013,6 @@ export type Database = {
         Insert: TransferenciasAvisadasInsert;
         Update: TransferenciasAvisadasUpdate;
       };
-      ventas_oferta: {
-        Row: RowVentasOferta;
-        Insert: VentasOfertaInsert;
-        Update: VentasOfertaUpdate;
-      };
       resumen_mensual_envios: {
         Row: RowResumenMensualEnvios;
         Insert: ResumenMensualEnviosInsert;
@@ -15027,6 +15022,11 @@ export type Database = {
         Row: RowPausasMembresia;
         Insert: PausasMembresiaInsert;
         Update: PausasMembresiaUpdate;
+      };
+      ventas_oferta: {
+        Row: RowVentasOferta;
+        Insert: VentasOfertaInsert;
+        Update: VentasOfertaUpdate;
       };
     };
   };
