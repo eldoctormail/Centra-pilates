@@ -6,6 +6,7 @@
 // mismo motivo que el resto del fichero.
 import { LOCALE } from '../locale.ts';
 import { ZONA_HORARIA } from '../zona-horaria.ts';
+import type { PausaDeAlumna } from '../pausas/reglas.ts';
 import { horaEstudio, hoyEnEstudio } from '../utils.ts';
 import { importeIngresado, situacionRecibo } from '../billing/situacion-recibo.ts';
 import { horasDeCobroTardio, penalizacionTardiaQueSeCobraria } from '../billing/penalizacion-importe.ts';
@@ -363,6 +364,8 @@ export interface PayloadMin {
     /** Tipos de clase marcados como favoritos (`favoritos_clase`). */
     favoritos?: { tipoClaseId: string }[];
     plazasFijas?: PlazaFijaMin[];
+    /** Su pausa de membresía abierta o programada. */
+    pausa?: PausaDeAlumna | null;
     /** Sus peticiones de plaza fija sin contestar (solo las que pidió ella). */
     peticionesPlazaFija?: PeticionPlazaFijaMin[];
     /** Su renovación que NO se va a cobrar sola (sin tarjeta guardada). Ver `lib/billing/renovacion-sin-tarjeta.ts`. */

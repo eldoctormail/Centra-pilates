@@ -45,7 +45,7 @@ export interface EvaluacionReserva {
  */
 export type CodigoPlazaAntesDeCobrar =
   | 'llena-con-espera' | 'ya-cubierta' | 'requiere-aprobacion' | 'necesita-entrar'
-  | 'impago' | 'ya-reservada' | 'conflicto-horario' | 'limite-semanal' | 'limite-semanal-actividad' | 'limite-mensual'
+  | 'impago' | 'en-pausa' | 'ya-reservada' | 'conflicto-horario' | 'limite-semanal' | 'limite-semanal-actividad' | 'limite-mensual'
   | 'max-simultaneas' | 'max-por-dia' | 'aforo-lleno' | 'spot-ocupado' | 'spot-no-disponible'
   | 'necesita-autorizacion' | 'estudio-cerrado' | 'sesion-no-encontrada' | 'no-autorizado' | 'error';
 
@@ -60,6 +60,7 @@ export const MENSAJES_PLAZA: Record<CodigoPlazaAntesDeCobrar, string> = {
   'requiere-aprobacion': 'En esta clase el estudio aprueba cada reserva: pedísela al estudio. No te hemos cobrado nada.',
   'necesita-entrar': 'Ya tenés cuenta en este estudio: entra con tu email para reservar. No te hemos cobrado nada.',
   impago: 'Tenés un pago pendiente con el estudio: pagalo antes de reservar. No te hemos cobrado nada.',
+  'en-pausa': 'Tenés la membresía en pausa: habla con el estudio para volver antes. No te hemos cobrado nada.',
   'ya-reservada': 'Ya tenés esta clase reservada (o estás en su lista de espera). No te hemos cobrado nada.',
   'conflicto-horario': 'Ya tenés otra clase a esa hora. No te hemos cobrado nada.',
   'limite-semanal': 'Ya llegaste a las clases de esta semana de tu cuota. No te hemos cobrado nada.',

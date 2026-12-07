@@ -66,8 +66,8 @@ const BLOQUES: Bloque[] = [
     etiqueta: 'Cobros y facturas',
     titulo: 'Que el dinero entre y cuadre.',
     texto: ES
-      ? 'Packs, cuotas y cobros con tarjeta o remesa SEPA, y una factura numerada por cada cobro que llega a tu gestoría sin que la emitas a mano.'
-      : 'Packs, cuotas y cobros con Mercado Pago o en el mostrador, y la factura electrónica de ARCA desde cada cobro.',
+      ? 'Packs y cuotas con límites por semana o mes, cobros con tarjeta o remesa SEPA y una factura numerada por cada cobro.'
+      : 'Packs y cuotas con límites por semana o mes, cobros con Mercado Pago o en el mostrador, y la factura electrónica de ARCA desde cada cobro.',
     paths: ['/funcionalidades/bonos-y-membresias', '/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
     escena: <EscenaCobros />,
   },

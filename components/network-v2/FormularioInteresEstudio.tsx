@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { CAMPO_TRAMPA } from '@/lib/auth/trampa-bots';
 import { capturarEvento } from '@/lib/posthog-cliente';
 import { NW_TINTA, NW_MUTED, NW_BORDE, NW_PRODUCTO } from './tokens';
+import { LEGAL } from '@/lib/legal-info';
 
 // Captación de demanda de estudio cuando la oferta de instructoras todavía
 // es pequeña (brief puntos 16/17/19) — llama a /api/network/interes, que
@@ -84,7 +85,7 @@ export function FormularioInteresEstudio({
       </button>
       {estado === 'error' && (
         <p className="text-[13px]" style={{ color: NW_MUTED }}>
-          No se ha podido enviar. Escribinos a hola@tentare.app.
+          No se ha podido enviar. Escribinos a {LEGAL.email}.
         </p>
       )}
     </form>

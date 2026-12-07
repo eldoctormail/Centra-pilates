@@ -153,13 +153,13 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/bonos-y-membresias',
     titulo: 'Gestión de packs y cuotas para Pilates y yoga | Centra',
     descripcion:
-      'Packs de sesiones con caducidad, cuotas mensuales, planes por tipo de clase y lugares fijos con recuperaciones: los cuatro modelos de cobro de un estudio.',
+      'Packs de sesiones con caducidad, cuotas mensuales con límites por semana o mes, planes por tipo de clase y lugares fijos con recuperaciones.',
     grupo: 'funcionalidades',
     etiqueta: 'Packs y membresías',
-    resumen: 'Packs, cuotas, planes por tipo de clase y lugares fijos.',
+    resumen: 'Packs, cuotas con límites de clases, planes por tipo de clase y lugares fijos.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
-    actualizado: PUBLICADO,
+    actualizado: '2026-12-06',
     relacionadas: ['/funcionalidades/cobros-recurrentes', '/funcionalidades/reservas-online', '/funcionalidades/ficha-de-clienta', '/funcionalidades/plazas-fijas', '/recursos/bonos-de-pilates'],
   },
   {
@@ -846,7 +846,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     resumen: 'Documentación oficial de Centra, paso a paso.',
     prioridad: 0.8,
     changeFrequency: 'weekly',
-    actualizado: '2026-08-28',
+    actualizado: '2026-12-06',
   },
   {
     path: '/edicion/invierno-26',
@@ -867,7 +867,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     etiqueta: 'Novedades',
     prioridad: 0.5,
     changeFrequency: 'weekly',
-    actualizado: '2026-08-28',
+    actualizado: '2026-12-06',
     relacionadas: ['/ayuda'],
   },
 
@@ -896,7 +896,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     etiqueta,
     prioridad: 0.3,
     changeFrequency: 'yearly',
-    actualizado: '2026-08-13',
+    actualizado: path === '/soporte' ? '2026-12-06' : '2026-08-13',
   })),
 ];
 
