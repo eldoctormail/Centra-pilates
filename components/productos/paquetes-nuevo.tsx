@@ -21,7 +21,8 @@ import {
 } from 'lucide-react';
 import { MenuAcciones } from '@/components/ui/menu-acciones';
 import type { PlanTarifa, Suscripcion, TipoPlan } from '@/lib/types';
-import { cn, formatFechaLarga, hoyEnEstudio } from '@/lib/utils';
+import { cn, hoyEnEstudio } from '@/lib/utils';
+import { LineaOferta } from './oferta-tarifa';
 import { nombrePeriodo } from '@/lib/bono-logic';
 import { EXPLICACION_TIPO_PLAN, NOMBRE_TIPO_PLAN } from '@/lib/planes/formulario';
 import { cifrasPaquetes, datosDeTarjeta, precioCorto } from '@/lib/planes/cifras-paquetes';
@@ -210,7 +211,7 @@ export function TarjetaPlanNueva({ plan, clientas, cobertura, mueveDinero, onEdi
         {plan.esPrueba && <p className="font-medium text-foreground">Solo primera visita, en el widget «Clase de prueba»</p>}
         {/* Una matrícula que solo se ve abriendo la tarifa es una matrícula que se olvida de cobrar. */}
         {(plan.matricula ?? 0) > 0 && <p>+ {precioCorto(plan.matricula ?? 0)} de matrícula la primera vez</p>}
-        {plan.ofertaHasta && <p className="font-semibold" style={{ color: 'var(--warning)' }}>Oferta hasta {formatFechaLarga(plan.ofertaHasta)}</p>}
+        <LineaOferta plan={plan} className="font-semibold" />
       </div>
 
       {plan.descripcion && <p className="border-t border-border pt-3 text-[12.5px] text-muted-foreground">{plan.descripcion}</p>}

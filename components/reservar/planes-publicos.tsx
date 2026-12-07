@@ -15,7 +15,7 @@
 import { useSyncExternalStore, type CSSProperties } from 'react';
 import { Layers, Repeat, Ticket } from 'lucide-react';
 import type { PlanTarifa } from '@/lib/types';
-import { maquetaPlanes, precioEnEuros, resumenPlan, type TipoTarjetaPlan } from '@/lib/reservar/tarjeta-plan';
+import { maquetaPlanes, ofertaDePlanPublico, precioEnEuros, resumenPlan, type TipoTarjetaPlan } from '@/lib/reservar/tarjeta-plan';
 import { ahorroPorcentaje } from '@/lib/reservar/ahorro-plan';
 
 interface Props {
@@ -79,6 +79,8 @@ export function PlanesPublicos({ planes, destacadoId, precioClaseSuelta, cargand
         )}
         <ul style={{ listStyle: 'none', margin: 0, padding: 6 }}>
           {planes.map(p => {
+            // Oferta relámpago: `precio` ya es el de oferta (servidor); aquí solo el tachado y la fecha.
+            const oferta = ofertaDePlanPublico(p);
             const r = resumenPlan(p);
             const destacado = p.id === destacadoId;
             const ahorro = ahorroPorcentaje(p, precioClaseSuelta);
@@ -91,6 +93,7 @@ export function PlanesPublicos({ planes, destacadoId, precioClaseSuelta, cargand
                 <Icono tipo={r.tipo} />
                 <div style={{ flex: '1 1 auto', minWidth: 0 }}>
                   {destacado && <span style={{ ...pastilla, marginBottom: 5 }}>EL MÁS ELEGIDO</span>}
+                  {oferta && <span data-testid="oferta-publica" style={{ ...pastilla, marginBottom: 5, marginLeft: destacado ? 6 : 0 }}>{oferta.hasta.toUpperCase()}</span>}
                   <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--portal-ink)', lineHeight: 1.25 }}>{p.nombre}</div>
                   <div style={{ fontSize: 12.5, color: 'var(--portal-muted)', marginTop: 3 }}>{detalle}</div>
                   {ahorro !== null && (
@@ -99,6 +102,7 @@ export function PlanesPublicos({ planes, destacadoId, precioClaseSuelta, cargand
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, flex: '0 0 auto' }}>
                   <div style={{ fontSize: 19, fontWeight: 700, color: 'var(--portal-ink)', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>
+                    {oferta && <s style={{ fontSize: 12, fontWeight: 500, color: 'var(--portal-muted)', marginRight: 6 }}>{precioEnEuros(oferta.antes)}</s>}
                     {precioEnEuros(p.precio)}<span style={{ fontSize: 12, fontWeight: 500, color: 'var(--portal-muted)' }}>{r.sufijoPrecio}</span>
                   </div>
                   <button type="button" onClick={() => onContratar(p)} disabled={cargandoId === p.id}
@@ -123,6 +127,7 @@ export function PlanesPublicos({ planes, destacadoId, precioClaseSuelta, cargand
     // recordar el precio anterior al bajar.
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 14, marginTop: 22, alignItems: 'stretch' }}>
       {planes.map(p => {
+        const oferta = ofertaDePlanPublico(p);
         const r = resumenPlan(p);
         const destacado = p.id === destacadoId;
         const ahorro = ahorroPorcentaje(p, precioClaseSuelta);
@@ -137,7 +142,9 @@ export function PlanesPublicos({ planes, destacadoId, precioClaseSuelta, cargand
             )}
             <Icono tipo={r.tipo} />
             <div style={{ flex: '1 1 auto' }}>
+              {oferta && <span data-testid="oferta-publica" style={{ ...pastilla, marginBottom: 6 }}>{oferta.hasta.toUpperCase()}</span>}
               <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--portal-ink)', lineHeight: 1.25 }}>{p.nombre}</div>
+              {oferta && <s style={{ display: 'block', fontSize: 14, color: 'var(--portal-muted)', marginTop: 8 }}>{precioEnEuros(oferta.antes)}{r.sufijoPrecio}</s>}
               <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--portal-ink)', letterSpacing: '-0.02em', marginTop: 8, whiteSpace: 'nowrap' }}>
                 {precioEnEuros(p.precio)}<span style={{ fontSize: 13, fontWeight: 500, color: 'var(--portal-muted)' }}>{r.sufijoPrecio}</span>
               </div>

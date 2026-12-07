@@ -897,6 +897,8 @@ export function mapPlanTarifa(r: RowPlanesTarifa): PlanTarifa {
     activo: r.activo,
     archivadoEn: r.archivado_en ?? null,
     ofertaHasta: r.oferta_hasta ?? null,
+    precioOferta: r.precio_oferta != null ? Number(r.precio_oferta) : null,
+    ofertaDesde: r.oferta_desde ?? null,
     // `?? 1` y `?? 0`: la BD los trae NOT NULL con default, pero los tipos
     // generados los dan como opcionales y un plan leído de un backup viejo
     // podría no traerlos. Los defaults son el comportamiento de siempre.
@@ -1650,6 +1652,8 @@ const COLUMNAS_PLAN = {
   activo: 'activo',
   archivadoEn: 'archivado_en',
   ofertaHasta: 'oferta_hasta',
+  // `ofertaDesde` NO entra: la pone un trigger al empezar una oferta nueva.
+  precioOferta: 'precio_oferta',
   periodicidadMeses: 'periodicidad_meses',
   matricula: 'matricula',
   // `matriculaGratisUsados` NO entra aquí a propósito: es un CONTADOR que lleva

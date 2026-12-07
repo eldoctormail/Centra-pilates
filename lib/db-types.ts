@@ -482,6 +482,10 @@ export interface RowPlanesTarifa {
   archivado_en: string | null;
   // migr 20261204231502.
   limite_mensual: number | null;
+  // migr 20261207200000.
+  precio_oferta: number | null;
+  // migr 20261207200000.
+  oferta_desde: string | null;
 }
 
 export interface RowPostsComunidad {
@@ -4673,6 +4677,8 @@ export interface RowComprasMercadopago {
   widget_sesion: string | null;
   // migr 20261122020400.
   datos_adicionales: any | null;
+  // migr 20261207200000.
+  con_oferta: boolean | null;
 }
 
 export interface RowRegalosMercadopago {
@@ -4839,6 +4845,16 @@ export interface RowTransferenciasAvisadas {
   compra: any | null;
   // migr 20261205220000.
   recibo_entregado_id: string | null;
+}
+
+export interface RowVentasOferta {
+  id: string;
+  studio_id: string;
+  plan_id: string;
+  canal: string;
+  importe: number;
+  fecha: string;
+  creado_en: string;
 }
 
 
@@ -5634,6 +5650,8 @@ export type PlanesTarifaInsert = {
   es_prueba?: boolean | null | null;
   archivado_en?: string | null | null;
   limite_mensual?: number | null | null;
+  precio_oferta?: number | null | null;
+  oferta_desde?: string | null | null;
 }
 
 export type PlanesTarifaUpdate = {
@@ -5656,6 +5674,8 @@ export type PlanesTarifaUpdate = {
   es_prueba?: boolean | null | null;
   archivado_en?: string | null | null;
   limite_mensual?: number | null | null;
+  precio_oferta?: number | null | null;
+  oferta_desde?: string | null | null;
 }
 
 export type PostsComunidadInsert = {
@@ -13041,6 +13061,7 @@ export type ComprasMercadopagoInsert = {
   origen_lead?: string | null | null;
   widget_sesion?: string | null | null;
   datos_adicionales?: any | null | null;
+  con_oferta?: boolean | null | null;
 }
 
 export type ComprasMercadopagoUpdate = {
@@ -13072,6 +13093,7 @@ export type ComprasMercadopagoUpdate = {
   origen_lead?: string | null | null;
   widget_sesion?: string | null | null;
   datos_adicionales?: any | null | null;
+  con_oferta?: boolean | null | null;
 }
 
 export type RegalosMercadopagoInsert = {
@@ -13398,6 +13420,26 @@ export type TransferenciasAvisadasUpdate = {
   plan_id?: string | null | null;
   compra?: any | null | null;
   recibo_entregado_id?: string | null | null;
+}
+
+export type VentasOfertaInsert = {
+  id?: string | null;
+  studio_id?: string | null;
+  plan_id?: string | null;
+  canal?: string | null;
+  importe?: number | null;
+  fecha?: string | null;
+  creado_en?: string | null;
+}
+
+export type VentasOfertaUpdate = {
+  id?: string | null;
+  studio_id?: string | null;
+  plan_id?: string | null;
+  canal?: string | null;
+  importe?: number | null;
+  fecha?: string | null;
+  creado_en?: string | null;
 }
 
 export type Database = {
@@ -14887,6 +14929,11 @@ export type Database = {
         Row: RowTransferenciasAvisadas;
         Insert: TransferenciasAvisadasInsert;
         Update: TransferenciasAvisadasUpdate;
+      };
+      ventas_oferta: {
+        Row: RowVentasOferta;
+        Insert: VentasOfertaInsert;
+        Update: VentasOfertaUpdate;
       };
     };
   };

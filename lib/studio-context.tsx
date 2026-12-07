@@ -269,6 +269,7 @@ import {
 } from '@/lib/booking-logic';
 import { calcularReactivacion, avisaBonoAgotado } from '@/lib/bono-logic';
 import { cicloYCobroDeAlta, conceptoAltaProrrateada, periodoDeCuotaAnterior } from '@/lib/billing/prorrateo';
+import { conPrecioDeHoy } from '@/lib/planes/oferta';
 import { puedeCambiarFechaRenovacion, validarFechaRenovacion } from '@/lib/cobros/fecha-renovacion-reglas';
 
 /** Cambio de cuota a una más cara cobrando la diferencia proporcional (la confirma el servidor). */
@@ -2650,7 +2651,8 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       if (plan) {
         planNombreAlta = plan.nombre;
         const susId = `sus-${uid()}`;
-        const cicloAlta = cicloYCobroDeAlta(plan, ahora, hoy, studio?.cobroProporcionalAltaActivo === true, studio?.cobroProporcionalDiasMinimos);
+        // Con oferta relámpago en marcha, el alta se cobra al precio de oferta (lib/planes/oferta.ts).
+        const cicloAlta = cicloYCobroDeAlta(conPrecioDeHoy(plan, hoy), ahora, hoy, studio?.cobroProporcionalAltaActivo === true, studio?.cobroProporcionalDiasMinimos);
         const sus: Suscripcion = {
           id: susId,
           studioId: getCurrentStudioId(),
@@ -3189,7 +3191,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       ? periodoDeCuotaAnterior({ socioId, suscripciones, recibos, planes: planesTarifa, hoyISO: hoyAlta })
       : null;
     const cicloAlta = plan
-      ? cicloYCobroDeAlta(plan, ahoraAlta, hoyAlta, studio?.cobroProporcionalAltaActivo === true && !sustituyeCuotaActiva, studio?.cobroProporcionalDiasMinimos, periodoAnterior)
+      ? cicloYCobroDeAlta(conPrecioDeHoy(plan, hoyAlta), ahoraAlta, hoyAlta, studio?.cobroProporcionalAltaActivo === true && !sustituyeCuotaActiva, studio?.cobroProporcionalDiasMinimos, periodoAnterior)
       : null;
     const nueva: Suscripcion | null = plan ? {
       id: `sus-${uid()}`,

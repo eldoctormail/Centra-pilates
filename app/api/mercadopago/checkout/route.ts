@@ -255,6 +255,8 @@ async function checkoutPlan(
     terminos_hash: c.terminosHash, ciclo_fin: c.cicloFin, cuota_texto: c.cuotaTexto,
     cupo_matricula_reservado: cupoReservado, expira_en: expira.toISOString(),
     sesion_id: c.sesionId, spot_id: c.spotId,
+    // Solo con oferta: la columna es de la migr 20261207200000 y sin oferta no hace falta escribirla.
+    ...(c.conOferta ? { con_oferta: true } : {}),
     ...(c.invitada ? {
       es_invitada: true, nombre: c.invitada.nombre, telefono: c.invitada.telefono, origen_lead: c.invitada.origenLead,
       widget_sesion: c.invitada.widgetSesion, datos_adicionales: c.invitada.datosAdicionales,

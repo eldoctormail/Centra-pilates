@@ -797,12 +797,21 @@ export interface PlanTarifa {
   activo: boolean;
   /** Retirado con historial: no se muestra en el panel ni se vende, pero sus suscripciones siguen. */
   archivadoEn?: string | null;
-  // P2 (auditoría "Veredicto de Marta"): fecha de fin de una oferta temporal
-  // sobre `precio` — PURAMENTE informativa, no cambia ningún cálculo de
-  // dinero. La propietaria sigue fijando el precio rebajado a mano en
-  // `precio`; esto solo pinta un aviso para que se acuerde de subirlo de
-  // vuelta al pasar la fecha. null = sin oferta activa.
+  // Último día ('YYYY-MM-DD', día del estudio) de una oferta. Con `precioOferta`
+  // es una OFERTA RELÁMPAGO: hasta ese día se cobra `precioOferta` y desde el
+  // siguiente `precio`, sin que nadie toque nada (lib/planes/oferta.ts y
+  // `precio_vigente_plan` en SQL). Sin `precioOferta` es el recordatorio de
+  // antes («Oferta hasta…»), que no cambia ningún cálculo. null = sin oferta.
   ofertaHasta?: string | null;
+  /** Precio de oferta hasta `ofertaHasta` (incluido). Solo BONO/MENSUAL. null = sin oferta. */
+  precioOferta?: number | null;
+  /** Día en que empezó la oferta actual. SOLO LECTURA: lo pone la base (trigger). */
+  ofertaDesde?: string | null;
+  /**
+   * SOLO en el catálogo público (`paraCatalogoPublico`): con una oferta en marcha,
+   * `precio` ya es el de oferta y esto el de siempre. En el panel no existe.
+   */
+  precioNormal?: number | null;
   /**
    * Cada cuántos meses se cobra y se extiende una CUOTA (`tipo: 'MENSUAL'`).
    *

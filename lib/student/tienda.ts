@@ -45,8 +45,15 @@ export interface ProductoTienda {
   familia: FamiliaProducto;
   nombre: string;
   descripcion: string | null;
-  /** En euros. Nunca calculado aquí: es el del backend. */
+  /** En euros. Nunca calculado aquí: es el del backend. Con oferta, el de oferta (lo que se cobra hoy). */
   precio: number;
+  /**
+   * Oferta relámpago: el precio de siempre (tachado) y el último día de la oferta.
+   * `null`/ausente = sin oferta. En una suscripción la oferta es para el primer pago:
+   * las renovaciones vuelven a `precioNormal`.
+   */
+  precioNormal?: number | null;
+  ofertaHasta?: string | null;
   /** Sesiones que incluye. `null` = ilimitado (mensual) o no aplica. */
   sesiones: number | null;
   /** Días de validez desde la compra. `null` = sin caducidad. */
@@ -107,6 +114,9 @@ export interface PlanTienda {
   esPrueba?: boolean | null;
   /** Techo semanal POR ACTIVIDAD (`plan_tipos_clase.limite_semanal`, migr 20260907030553). */
   limitePorTipo?: Record<string, number | null> | null;
+  /** Oferta relámpago en marcha: `precio` ya es el de oferta y esto el de siempre (`paraCatalogoPublico`). */
+  precioNormal?: number | null;
+  ofertaHasta?: string | null;
 }
 
 export interface ServicioTienda {
@@ -167,12 +177,17 @@ export function catalogoTienda(
       // `flatMap` con [] en vez de `map` + `filter`: un tipo desconocido
       // desaparece sin dejar un `null` que luego haya que estrechar.
       if (!familia) return [];
+      const normal = typeof p.precioNormal === 'number' && p.precioNormal > (p.precio as number)
+        && (familia === 'suscripcion' || familia === 'bono') && typeof p.ofertaHasta === 'string'
+        ? p.precioNormal : null;
       return [{
         id: p.id,
         familia,
         nombre: p.nombre,
         descripcion: p.descripcion ?? null,
         precio: p.precio as number,
+        precioNormal: normal,
+        ofertaHasta: normal !== null ? (p.ofertaHasta as string).slice(0, 10) : null,
         sesiones: p.sesiones ?? null,
         validezDias: p.validezDias ?? null,
         duracionMin: null,
@@ -505,4 +520,34 @@ export function topesPorActividad(
     ? partes[0]
     : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
   return `${cuerpo} por semana`;
+}
+
+/**
+ * El cartel de la oferta relámpago de un producto, o `null` sin oferta.
+ *
+ * `antes` es el precio de siempre (se pinta tachado), `hasta` el último día
+ * («hasta el 12 de diciembre») y `despues` solo en suscripciones: la oferta es el
+ * primer pago, las renovaciones vuelven al precio normal, y eso se dice ANTES de
+ * pagar.
+ */
+export function ofertaDeTienda(p: ProductoTienda): { antes: string; hasta: string; rebaja: number | null; despues: string | null } | null {
+  const normal = p.precioNormal;
+  if (typeof normal !== 'number' || !(normal > p.precio) || typeof p.ofertaHasta !== 'string') return null;
+  const [, mes, dia] = p.ofertaHasta.split('-').map(Number);
+  if (!mes || !dia) return null;
+  const rebaja = Math.floor(((normal - p.precio) / normal) * 100);
+  const antes = p.familia === 'suscripcion'
+    ? `${precioEnEuros(normal)}/${nombrePeriodo({ periodicidadMeses: p.periodicidadMeses })}`
+    : precioEnEuros(normal);
+  return {
+    antes,
+    hasta: `Oferta hasta el ${dia} de ${MESES[mes - 1]}`,
+    rebaja: rebaja >= 1 ? rebaja : null,
+    despues: p.familia === 'suscripcion' ? `Precio de oferta en el primer pago; después, ${antes}.` : null,
+  };
+}
+
+/** Los productos con oferta en marcha, para el cartel de Inicio y de la tienda. */
+export function productosEnOferta(productos: readonly ProductoTienda[]): ProductoTienda[] {
+  return productos.filter((p) => ofertaDeTienda(p) !== null);
 }
