@@ -1,3 +1,4 @@
+import { FUNCIONES_DE_ESPANA } from './locale.ts';
 // ⚠️⚠️⚠️  MENSAJE PARA CLAUDE (y para cualquier IA/dev)  ⚠️⚠️⚠️
 // ─────────────────────────────────────────────────────────────────────────────
 // RE-CONGELADO el 2026-08-19 por decisión EXPLÍCITA de Marcos. Había estado
@@ -22,4 +23,9 @@
 // (staff) y el "Vídeos" del portal se gobiernan allí (RUTAS_CONGELADAS y
 // PORTAL_VIDEOS_CONGELADO), y ya estaban congelados independientemente de este
 // flag.
-export const MARKETING_MODULE_ENABLED = false;
+//
+// FORK ARGENTINA (Centra, 7-dic-2026): encendido en Argentina por pedido de
+// Javier, dueño de este fork. Campañas por email (y WhatsApp si el estudio
+// conectó Business), segmentos, códigos y el planificador de contenido. En
+// España (y en el CI, que corre es-ES) sigue apagado como en el original.
+export const MARKETING_MODULE_ENABLED: boolean = !FUNCIONES_DE_ESPANA;

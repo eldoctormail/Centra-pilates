@@ -9,6 +9,7 @@
 // A diferencia de la semana, NO hay «pagadas con recuperación»: una recuperación no paga lo que pasa del máximo mensual.
 
 import { ESTADOS_QUE_USAN_LA_SEMANA } from '../recuperaciones/derecho-semanal.ts';
+import { cubrePorLista } from '../tipos-clase/taller.ts';
 
 /** Los días 1 del mes de `hoy` y del siguiente (YYYY-MM-DD, día del estudio): [primero, siguiente). */
 export function limitesDelMes(hoy: string): { primero: string; siguiente: string } {
@@ -35,7 +36,7 @@ export function contarMes(
     if (r.claseCancelada === true) return false;
     const t = Date.parse(r.inicio);
     if (!(t >= desde && t < hasta)) return false;
-    return plan.tiposClaseIds.length === 0 || !r.tipoClaseId || plan.tiposClaseIds.includes(r.tipoClaseId);
+    return cubrePorLista(plan.tiposClaseIds, r.tipoClaseId);
   }).length;
   return { limite: plan.limiteMensual, cuentan, desde: ventana.desde, hasta: ventana.hasta };
 }

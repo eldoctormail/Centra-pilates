@@ -32,6 +32,8 @@ const SERVIDOR = new Set([
   'lib/auth/captcha-servidor.ts',
   'lib/analytics.ts',
   'lib/notifications/engine.ts',
+  // Avisos de Android por Firebase: lo llama solo el canal PUSH del servidor (channels.ts), con la cuenta de servicio.
+  'lib/notifications/fcm.ts',
   'lib/plataformas/usc/cliente.ts',
   'lib/plataformas/wellhub/cliente.ts',
   'lib/fetch-externo.ts',

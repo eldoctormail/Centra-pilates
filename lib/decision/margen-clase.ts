@@ -14,6 +14,7 @@ import type { SnapshotEstudio } from './tipos.ts';
 import { PREFIJO_SUSCRIPCION_DE_CLASE_SUELTA } from '../reservas/clase-suelta.ts';
 import { precioMensualDeCuota } from '../bono-logic.ts';
 import { construirIndices, frecuenciaHabitual, precioMedioSesion, type IndicesSenal } from './senales.ts';
+import { cubrePorLista } from '../tipos-clase/taller.ts';
 
 export interface MargenSesion {
   sesionId: string;
@@ -53,7 +54,7 @@ function suscripcionParaClase(reserva: Reserva, tipoClaseId: string, s: Snapshot
     if (sus.id.startsWith(PREFIJO_SUSCRIPCION_DE_CLASE_SUELTA)) return false;
     const plan = idx.planPorId.get(sus.planId);
     if (!plan) return false;
-    return !plan.tiposClaseIds || plan.tiposClaseIds.length === 0 || plan.tiposClaseIds.includes(tipoClaseId);
+    return cubrePorLista(plan.tiposClaseIds, tipoClaseId);
   });
   if (cubren.length === 0) return null;
   const especifica = cubren.find(sus => (idx.planPorId.get(sus.planId)?.tiposClaseIds?.length ?? 0) > 0);

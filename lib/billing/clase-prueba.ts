@@ -29,6 +29,7 @@ import { hoyEnEstudio } from '../utils.ts';
 import type { PlanTarifa } from '../types.ts';
 import { quienPaga } from './clave-checkout-embebido.ts';
 import { esTablaQueFalta } from '../db/tabla-que-falta.ts';
+import { cubrePorLista } from '../tipos-clase/taller.ts';
 
 const YA_EXISTIA = '23505';
 
@@ -198,7 +199,8 @@ export async function pruebaParaSocia(admin: SupabaseClient, studioId: string, s
 
 /** ¿La oferta sirve para una clase de este tipo? Sin tipos marcados, para todas (como `planCubreTipo`). */
 export function pruebaCubreTipo(o: Pick<OfertaPrueba, 'tiposClaseIds'>, tipoClaseId: string | null): boolean {
-  return o.tiposClaseIds.length === 0 || (!!tipoClaseId && o.tiposClaseIds.includes(tipoClaseId));
+  if (!tipoClaseId) return o.tiposClaseIds.length === 0;
+  return cubrePorLista(o.tiposClaseIds, tipoClaseId);
 }
 
 export type ResultadoPruebaGratis =
@@ -253,7 +255,7 @@ export async function concederClasePruebaGratis(admin: SupabaseClient, p: {
     .eq('studio_id', p.studioId).eq('plan_id', p.planId);
   if (errTipos) return { ok: false, codigo: 'error', error: 'No hemos podido leer la oferta.' };
   const cubiertos = (tipos ?? []).map(t => (t as { tipo_clase_id: string }).tipo_clase_id);
-  if (cubiertos.length > 0 && (!s.tipo_clase_id || !cubiertos.includes(s.tipo_clase_id))) {
+  if (cubiertos.length > 0 ? (!s.tipo_clase_id || !cubiertos.includes(s.tipo_clase_id)) : !cubrePorLista(cubiertos, s.tipo_clase_id)) {
     return { ok: false, codigo: 'prueba-no-cubre', error: 'La clase de prueba no sirve para esta clase.' };
   }
 
