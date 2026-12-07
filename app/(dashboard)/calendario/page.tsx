@@ -3085,6 +3085,8 @@ export default function Calendario() {
   const rolCalendario = useRol();
   const verFichaClinica = puedeVerFichaClinica(rolCalendario);
   const verSemaforo = puedeVerSemaforo(rolCalendario);
+  // Las camas se arman en Configuración → Salas (solo propietaria y gerencia).
+  const armaCamas = rolCalendario === 'PROPIETARIO' || rolCalendario === 'MANAGER';
   const { condicionesSalud, respuestasSesion, registrarRespuestaSesion, cargarFichaClienta, notasInternas, datosIncompletos } = useStudio();
 
   // ⚠️ Aquí no es solo que la lista se vea vacía. `registrarRespuestaSesion`
@@ -3621,7 +3623,7 @@ export default function Calendario() {
       onPestana={setPestanaPanel}
       nClientas={reservasActuales.filter(r => r.estado !== 'CANCELADA' && r.estado !== 'LISTA_ESPERA').length}
       cifras={cifrasDeClase(reservasActuales)}
-      conPlazas={spotsActuales.length > 0}
+      conPlazas={spotsActuales.length > 0 || armaCamas}
       clientas={
         <>
           {((verFichaClinica && alertasClase.length > 0) || gestionaClientas) && (
@@ -3778,6 +3780,16 @@ export default function Calendario() {
             if (!res.ok) showToastError(res.error ?? 'No hemos podido asignar el sitio. Intentalo de nuevo.');
           }}
         />
+      ) : armaCamas ? (
+        // Sin camas en la sala, la pestaña sigue a la vista para quien puede
+        // armarlas: si no, nadie encuentra dónde se hace (Configuración → Mi
+        // estudio → Salas → Camas).
+        <div className="rounded-xl border border-dashed border-border p-4 text-center text-[13px] text-muted-foreground">
+          <p>Esta sala todavía no tiene camas armadas, así que tus clientes no pueden elegir su lugar.</p>
+          <Link href="/configuracion?abrir=salas" className="mt-2 inline-block font-semibold text-foreground underline underline-offset-2">
+            Armar las camas de la sala
+          </Link>
+        </div>
       ) : undefined}
       sustituciones={<HistorialSesion eventos={eventosHistorial} />}
     />
