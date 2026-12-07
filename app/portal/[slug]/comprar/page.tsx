@@ -9,7 +9,7 @@ import { catalogo } from '@/lib/student/catalogo';
 import { precioPorSesion } from '@/lib/student/precio-por-clase';
 import { precioEnEuros } from '@/lib/reservar/tarjeta-plan';
 import {
-  AVISO_PRODUCTOS, ahorroFrenteASuelta, catalogoTienda, coberturaDeTipos, paraQueClases, precioDeTienda, renovacionDeCuota,
+  AVISO_PRODUCTOS, ahorroFrenteASuelta, catalogoTienda, coberturaDeTipos, paraQueClases, precioDeTienda, renovacionDeCuota, ofertaDeTienda,
   resumenProducto, textoBotonCompra, TITULO_FAMILIA, vigenciaDeCompra, type FamiliaProducto, type ProductoTienda,
 } from '@/lib/student/tienda';
 import { EmptyState, ErrorState, ListSkeleton, OfflineState } from '@/components/student/ui/States';
@@ -294,6 +294,7 @@ function TarjetaProducto({ p, nombresTipo, planesTarifa, ahora, delay, onComprar
   const renovacion = renovacionDeCuota(p);
   const para = paraQueClases(p, nombresTipo);
   const boton = textoBotonCompra(p);
+  const oferta = ofertaDeTienda(p);
   return (
     <article className="card a-up" style={{ padding: '15px 16px', animationDelay: `${delay}ms` }}>
       {/* La foto solo si la hay, y sin reservarle hueco cuando no: hoy NINGÚN
@@ -310,6 +311,13 @@ function TarjetaProducto({ p, nombresTipo, planesTarifa, ahora, delay, onComprar
       )}
       {/* El nombre ENTERO, en su propia línea: compartiendo fila con el precio,
           un «Bono 10 clases mañana y tarde» se partía en tres renglones. */}
+      {/* Oferta relámpago: el cartel va ANTES del nombre, que es lo primero que se lee. Lo
+          decide el servidor (solo manda la oferta en marcha hoy): aquí no se mira la fecha. */}
+      {oferta && (
+        <p data-testid="oferta" className="t-small" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, margin: '0 0 6px', padding: '2px 10px', borderRadius: 999, background: 'var(--brand)', color: 'var(--brand-foreground, #fff)', fontWeight: 600 }}>
+          {oferta.rebaja !== null ? `Oferta −${oferta.rebaja} %` : 'Oferta'} · {oferta.hasta.replace('Oferta hasta', 'hasta')}
+        </p>
+      )}
       <h3 className="t-title" style={{ overflowWrap: 'anywhere' }}>{p.nombre}</h3>
       {resumen && <p className="t-meta" style={{ margin: '3px 0 0' }}>{resumen}</p>}
 
@@ -317,6 +325,11 @@ function TarjetaProducto({ p, nombresTipo, planesTarifa, ahora, delay, onComprar
         <span data-testid="precio" className="t-num" style={{ fontSize: 'calc(var(--t-h1) * var(--heading-scale))', fontFamily: 'var(--font-heading)', fontWeight: 'var(--heading-weight)', letterSpacing: '-.02em', lineHeight: 1.1 }}>
           {precioDeTienda(p)}
         </span>
+        {oferta && (
+          <span data-testid="precio-antes" className="t-meta t-num" style={{ textDecoration: 'line-through' }} aria-label={`Antes ${oferta.antes}`}>
+            {oferta.antes}
+          </span>
+        )}
         {/* El número que de verdad decide: el mismo precio, escrito por clase.
             `precioPorSesion` devuelve `null` en lo que no se divide (una cuota,
             una suelta) y entonces no se escribe nada. El ahorro va en su propio
@@ -331,6 +344,7 @@ function TarjetaProducto({ p, nombresTipo, planesTarifa, ahora, delay, onComprar
 
       {vigencia && <p data-testid="vigencia" className="t-small" style={{ marginTop: 6 }}>{vigencia}</p>}
       {renovacion && <p data-testid="renovacion" className="t-small" style={{ marginTop: 6 }}>{renovacion}</p>}
+      {oferta?.despues && <p data-testid="oferta-despues" className="t-small" style={{ marginTop: 3 }}>{oferta.despues}</p>}
       {/* Para qué clases sirve, ANTES de pagar: un bono acotado a un tipo de
           clase se rechaza al reservar cualquier otro. */}
       {para && <p data-testid="cobertura" className="t-meta" style={{ marginTop: 3 }}>{para}</p>}

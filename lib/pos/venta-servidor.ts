@@ -7,6 +7,7 @@ import { sellarFacturaDeRecibo } from '@/lib/billing/sellar-factura-server';
 import { seguirCreditosAlRecibo } from '@/lib/billing/creditos-recibo-server';
 import { emiteFacturaAutomatica } from '@/lib/factura-automatica';
 import { confirmarPlazaPOS } from '@/lib/opening/cupo';
+import { registrarVentaOferta } from '@/lib/planes/ventas-oferta-servidor';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Lo que pasa DESPUÉS de que una venta quede cobrada.
@@ -79,7 +80,7 @@ export async function entregarVentaPOS(
 
   const { data: lineas } = await admin
     .from('ventas_pos_lineas')
-    .select('id, tipo, referencia_id, nombre, total, suscripcion_id')
+    .select('id, tipo, referencia_id, nombre, total, suscripcion_id, precio_unitario')
     .eq('venta_id', ventaId).eq('studio_id', studioId)
     .order('orden');
 
@@ -107,7 +108,8 @@ export async function entregarVentaPOS(
 
     const { data: plan } = await admin
       .from('planes_tarifa')
-      .select('id, nombre, sesiones, validez_dias, tipo, periodicidad_meses')
+      // `*`: lee el precio de oferta si la columna ya existe (migr 20261207200000) sin caerse si no.
+      .select('*')
       .eq('id', linea.referencia_id).eq('studio_id', studioId)
       .maybeSingle();
     if (!plan) { avisos.push(`«${linea.nombre}» ya no existe en el catálogo.`); continue; }
@@ -137,7 +139,17 @@ export async function entregarVentaPOS(
     await admin.from('ventas_pos_lineas')
       .update({ suscripcion_id: suscripcionId })
       .eq('id', linea.id).eq('studio_id', studioId);
-    if (!errSus) suscripcionesCreadas++;
+    if (!errSus) {
+      suscripcionesCreadas++;
+      // Oferta relámpago: la Caja cobró el precio de oferta (`precio_vigente_plan` al
+      // registrar la venta) → se cuenta. Idempotente por la línea.
+      const ofertaPlan = (plan as { precio_oferta?: number | null }).precio_oferta;
+      const cobrado = Number((linea as { precio_unitario?: number | null }).precio_unitario);
+      if (ofertaPlan != null && Number.isFinite(cobrado) && Math.abs(cobrado - Number(ofertaPlan)) < 0.005
+          && cobrado < Number((plan as { precio?: number }).precio)) {
+        await registrarVentaOferta(admin, { id: `pos-${linea.id}`, studioId, planId: plan.id as string, canal: 'caja', importe: cobrado });
+      }
+    }
   }
 
   // ── 2. Recibo COBRADO ────────────────────────────────────────────────────

@@ -163,6 +163,8 @@ export interface PlanMin {
   nombre: string;
   sesiones: number | null;
   precio: number;
+  /** Con una oferta relámpago en marcha, el precio de siempre (`precio` es el de oferta). */
+  precioNormal?: number | null;
   /** `PUNTUAL` es el plan de clase suelta — el que fija su precio. */
   tipo?: string | null;
   /** El checkout exige `activo`; enseñar el precio de un plan apagado
@@ -267,7 +269,9 @@ export function bonoDeSuscripcion(
     compradoEn: s.fechaInicio,
     expiraEn: s.fechaFin,
     estado,
-    precio: plan?.precio ?? 0,
+    // El de siempre: con una oferta en marcha el catálogo trae en `precio` el de oferta, y
+    // lo que ya tiene (y su renovación) va al precio normal.
+    precio: plan?.precioNormal ?? plan?.precio ?? 0,
   };
 }
 

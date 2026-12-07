@@ -21,6 +21,7 @@ import {
   MAX_MOTIVO_RECHAZO, compraDeFila, conceptoDeCompra, textoRechazo, totalDeCompra, type TransferenciaPorConfirmar,
 } from '@/lib/transferencia/reglas';
 import { entregarPlanComprado } from '@/lib/billing/entregar-plan-comprado';
+import { registrarVentaOferta } from '@/lib/planes/ventas-oferta-servidor';
 import { consumirCodigoDescuentoSiAplica } from '@/lib/billing/confirmar-cobro';
 import { liberarCupoMatriculaUnaVez } from '@/lib/billing/matricula-online';
 
@@ -328,6 +329,11 @@ async function confirmarCompra(
     codigoDescuentoId: compra.codigoDescuentoId, reciboId: entrega.reciboId, studioId: sesion.studioId,
     socioId: entrega.socioId, fuente: 'transferencia confirmada',
   });
+  if (compra.conOferta) {
+    await registrarVentaOferta(admin, {
+      id: a.id, studioId: sesion.studioId, planId: a.planId, canal: 'transferencia', importe: compra.importePlan,
+    });
+  }
   await admin.from('transferencias_avisadas').update({ recibo_entregado_id: entrega.reciboId })
     .eq('id', a.id).eq('studio_id', sesion.studioId);
   return NextResponse.json({

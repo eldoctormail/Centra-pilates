@@ -63,7 +63,7 @@ test('editar y volver a guardar sin tocar nada no cambia el plan', () => {
   const guardado = {
     id: 'plan-1', studioId: 's-1', nombre: 'Pack 10 clases', descripcion: 'Diez sesiones',
     precio: 120, tipo: 'BONO', sesiones: 10, validezDias: 60, limiteSemanal: null, limiteMensual: null,
-    tiposClaseIds: ['tc-1'], activo: true, ofertaHasta: null,
+    tiposClaseIds: ['tc-1'], activo: true, ofertaHasta: null, precioOferta: null,
     periodicidadMeses: 1, matricula: 0,
     // Como `ofertaHasta`: se emiten siempre (es lo que permite APAGAR la
     // promoción vaciando las casillas), así que la ida y vuelta los devuelve.
@@ -514,4 +514,18 @@ test('máximo mensual: las condiciones del plan lo dicen', () => {
   const l = resumenCondicionesPlan(form({ nombre: 'M', precio: '60', tipo: 'MENSUAL', limiteMensual: '4' }));
   assert.ok(l.includes('Máximo 4 clases por mes'), l.join(' | '));
   assert.ok(resumenCondicionesPlan(form({ nombre: 'M', precio: '60', tipo: 'MENSUAL', limiteMensual: '1' })).includes('Máximo 1 clase por mes'));
+});
+
+test('una oferta relámpago va y vuelve, y se apaga vaciando el precio de oferta', () => {
+  const conOferta = {
+    id: 'plan-2', studioId: 's-1', nombre: 'Pack 8', descripcion: null, precio: 40000, tipo: 'BONO', sesiones: 8,
+    validezDias: 30, limiteSemanal: null, limiteMensual: null, tiposClaseIds: [], activo: true,
+    ofertaHasta: '2099-12-12', precioOferta: 32000, periodicidadMeses: 1, matricula: 0,
+    matriculaGratisHasta: null, matriculaGratisCupos: null, esPrueba: false,
+  } as PlanTarifa;
+  assert.equal(formularioAPlan(planAFormulario(conOferta)).precioOferta, 32000);
+  assert.equal(formularioAPlan({ ...planAFormulario(conOferta), precioOferta: '' }).precioOferta, null);
+  // Sin fecha, o en una clase suelta, no se guarda (la base lo rechazaría).
+  assert.equal(formularioAPlan({ ...planAFormulario(conOferta), ofertaHasta: '' }).precioOferta, null);
+  assert.equal(formularioAPlan({ ...planAFormulario(conOferta), tipo: 'PUNTUAL' }).precioOferta, null);
 });

@@ -163,6 +163,8 @@ export interface CompraPorTransferencia {
   cicloFin: string | null;
   cuotaTexto: string | null;
   email: string | null;
+  /** Se decidió con el precio de oferta de la tarifa: al confirmarse cuenta en `ventas_oferta`. */
+  conOferta?: boolean;
 }
 
 export function totalDeCompra(c: Pick<CompraPorTransferencia, 'importePlan' | 'matricula'>): number {
@@ -182,6 +184,7 @@ export function compraDeFila(v: unknown): CompraPorTransferencia | null {
     planNombre: c.planNombre, importePlan, matricula, cupoMatriculaReservado: c.cupoMatriculaReservado === true,
     codigoDescuentoId: txt(c.codigoDescuentoId), terminosHash: txt(c.terminosHash), terminosAceptadosEn: txt(c.terminosAceptadosEn),
     cicloFin: txt(c.cicloFin), cuotaTexto: txt(c.cuotaTexto), email: txt(c.email),
+    conOferta: c.conOferta === true,
   };
 }
 

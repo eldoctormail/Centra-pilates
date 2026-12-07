@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
   const compra: CompraPorTransferencia = {
     planNombre: c.planNombre, importePlan: c.importePlan, matricula, cupoMatriculaReservado: cupoReservado,
     codigoDescuentoId: c.codigoDescuentoId, terminosHash: c.terminosHash, terminosAceptadosEn: new Date().toISOString(),
-    cicloFin: c.cicloFin, cuotaTexto: c.cuotaTexto, email: c.email,
+    cicloFin: c.cicloFin, cuotaTexto: c.cuotaTexto, email: c.email, conOferta: c.conOferta,
   };
 
   let ruta: string | null = null;

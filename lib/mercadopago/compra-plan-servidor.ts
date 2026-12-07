@@ -47,6 +47,9 @@ import { leerDatosInvitada, type DatosInvitada } from './invitada.ts';
 import { IMPORTE_MINIMO_EUR, tienePrecioEspecial } from '../reservar/opciones-de-clase.ts';
 
 import { caducidadDeCompra } from './caducidad.ts';
+import { ofertaVigente, precioVigente } from '../planes/oferta.ts';
+import { hoyEnEstudio } from '../utils.ts';
+import type { PlanTarifa } from '../types.ts';
 import { cubreEnCompra } from '@/lib/tipos-clase/taller';
 export { caducidadDeCompra } from './caducidad.ts';
 
@@ -62,6 +65,8 @@ export interface CompraDecidida {
   planNombre: string;
   /** Lo que se cobra por el plan (con código y prorrateo), sin la matrícula. */
   importePlan: number;
+  /** Se decidió con el precio de oferta de la tarifa (se cuenta en `ventas_oferta` al cobrarse). */
+  conOferta: boolean;
   /** Matrícula que se cobra en el mismo pago (0 si no hay o la cubre la promoción). */
   matricula: number;
   /** Se reservó una plaza de matrícula gratis: si la compra caduca, se devuelve. */
@@ -138,7 +143,9 @@ export async function decidirCompraDePlan(
 
   const { data: plan, error } = await admin
     .from('planes_tarifa')
-    .select('nombre, precio, studio_id, activo, matricula, tipo, es_prueba, periodicidad_meses')
+    // `*` y no la lista: así lee la oferta si la columna ya existe y no se cae si el
+    // código llega antes que la migración 20261207200000 (sin oferta, `precio`).
+    .select('*')
     .eq('id', p.planId)
     .maybeSingle();
   if (error) return { ok: false, rechazo: { status: 503, error: 'No hemos podido leer el plan. Intentalo en un momento.' } };
@@ -167,14 +174,23 @@ export async function decidirCompraDePlan(
   });
   if (rechazoPrueba) return { ok: false, rechazo: { status: rechazoPrueba.status, error: rechazoPrueba.error, codigo: rechazoPrueba.codigo } };
 
-  let importe = Number(plan.precio);
+  // Oferta relámpago: el precio de HOY en el estudio (lib/planes/oferta.ts). En una
+  // cuota también lo prorratea `cobroCuotaOnline`; las renovaciones vuelven a `precio`.
+  const planOferta = {
+    precio: Number(plan.precio), tipo: plan.tipo as PlanTarifa['tipo'], esPrueba: plan.es_prueba === true,
+    precioOferta: plan.precio_oferta != null ? Number(plan.precio_oferta) : null, ofertaHasta: (plan.oferta_hasta as string | null) ?? null,
+  };
+  const hoyOferta = hoyEnEstudio();
+  const conOferta = ofertaVigente(planOferta, hoyOferta);
+  const precioHoy = precioVigente(planOferta, hoyOferta);
+  let importe = precioHoy;
   let cicloFin: string | null = null;
   let cuotaTexto: string | null = null;
   let cuotaFrase: string | null = null;
   let prorrateada = false;
   const cobroCuota = await cobroCuotaOnline(admin, {
     studioId: p.studioId, planId: p.planId,
-    plan: { tipo: plan.tipo as string, precio: Number(plan.precio), periodicidad_meses: plan.periodicidad_meses as number | null },
+    plan: { tipo: plan.tipo as string, precio: precioHoy, periodicidad_meses: plan.periodicidad_meses as number | null },
     socioId, conSesion: sesionId !== null, conRecibo: false,
   });
   if (cobroCuota.tipo === 'rechazo') return { ok: false, rechazo: { status: cobroCuota.status, error: cobroCuota.error, codigo: cobroCuota.codigo } };
@@ -224,7 +240,7 @@ export async function decidirCompraDePlan(
     matriculaCatalogo: Number(plan.matricula) || 0,
     compra: {
       socioId, email, invitada, planId: p.planId, planNombre: plan.nombre as string,
-      importePlan: importe, codigoDescuentoId, codigoAplicado: codigoDescuentoId !== null, descuento,
+      importePlan: importe, conOferta, codigoDescuentoId, codigoAplicado: codigoDescuentoId !== null, descuento,
       terminosHash: sello?.hash ?? null, cicloFin, cuotaTexto, cuotaFrase,
       sesionId, spotId, cierreClase,
     },

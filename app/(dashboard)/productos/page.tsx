@@ -14,7 +14,9 @@ import { esRutaCongelada } from '@/lib/frozen-features';
 import { useRol, puedeMoverDinero, puedeVerFinanzas } from '@/lib/permisos';
 import { Plus, Pencil, Trash2, Tag, Users, Repeat, Zap, ShoppingBag, X, Search, Package, Check, Boxes, AlertTriangle, Image as ImageIcon, TrendingUp } from 'lucide-react';
 import type { PlanTarifa, ProductoPOS, TipoPlan } from '@/lib/types';
-import { cn, uid, formatFechaLarga, hoyEnEstudio } from '@/lib/utils';
+import { cn, uid, hoyEnEstudio } from '@/lib/utils';
+import { LineaOferta } from '@/components/productos/oferta-tarifa';
+import { admiteOferta } from '@/lib/planes/oferta';
 import { nombrePeriodo } from '@/lib/bono-logic';
 import { estadoStock } from '@/lib/pos/ticket';
 import { HojaStock } from '@/components/pos/hoja-stock';
@@ -294,6 +296,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
     sesiones: form.tipo === 'BONO', validezDias: form.tipo !== 'MENSUAL',
     matricula: form.matricula.trim() !== '',
     esPrueba: form.tipo !== 'MENSUAL',
+    precioOferta: admiteOferta({ tipo: form.tipo, esPrueba: form.esPrueba }),
   };
   const camposConErrorVisibles = (Object.keys(errores) as CampoPlan[]).some(c => enPantalla[c]);
   const sucio = JSON.stringify(form) !== JSON.stringify(inicial);
@@ -700,18 +703,48 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
                   )}
                 </div>}
 
-                {/* Venía solo en Configuración → Planes y tarifas, que era la
-                    segunda pantalla de tarifas y se ha quitado (evaluación del
-                    13-sep: «dos sitios para lo mismo»). Informativa, como allí:
-                    no cambia el precio al pasar la fecha. */}
-                <Campo
-                  id={`${uid}-oferta`} etiqueta="Oferta hasta"
-                  ayuda="Opcional. Marcá el precio como oferta hasta esa fecha; al pasarla no cambia solo, lo cambiás vos.">
-                  {p => (
-                    <input {...p} value={form.ofertaHasta} onChange={e => set('ofertaHasta', e.target.value)}
-                      type="date" className={cn(cajaCls(), 'max-w-[240px]')} />
-                  )}
-                </Campo>
+                {/* Oferta relámpago (7-dic-2026): un precio rebajado con su último día. Se
+                    cobra solo en la app, /reservar, la Caja y las altas del panel, y al día
+                    siguiente de la fecha vuelve solo al precio normal (lib/planes/oferta.ts).
+                    En una clase suelta o de prueba no hay precio de oferta: queda la fecha
+                    sola, como recordatorio, que es lo que era antes. */}
+                {admiteOferta({ tipo: form.tipo, esPrueba: form.esPrueba }) ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Campo
+                      id={`${uid}-precio-oferta`} etiqueta="Precio de oferta" error={visible('precioOferta')}
+                      ayuda={form.tipo === 'MENSUAL'
+                        ? 'Opcional. Se cobra en la compra mientras dure la oferta; las renovaciones van al precio normal.'
+                        : 'Opcional. Se cobra mientras dure la oferta y después vuelve solo al precio normal.'}>
+                      {p => (
+                        <div className="relative max-w-[240px]">
+                          <span aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">{MONEDA_SIMBOLO}</span>
+                          <input {...p} value={form.precioOferta} onChange={e => set('precioOferta', e.target.value)}
+                            onBlur={() => tocar('precioOferta')} type="text" inputMode="decimal"
+                            className={cn(cajaCls(visible('precioOferta')), 'pl-7 tabular-nums')} placeholder="Sin oferta" />
+                        </div>
+                      )}
+                    </Campo>
+                    <Campo
+                      id={`${uid}-oferta`} etiqueta="Oferta hasta"
+                      ayuda={form.precioOferta.trim()
+                        ? 'Último día con el precio de oferta, incluido. Al día siguiente vuelve solo al precio normal.'
+                        : 'Sin precio de oferta, es solo un recordatorio: al pasar la fecha el precio no cambia.'}>
+                      {p => (
+                        <input {...p} value={form.ofertaHasta} onChange={e => set('ofertaHasta', e.target.value)}
+                          onBlur={() => tocar('precioOferta')} type="date" className={cn(cajaCls(), 'max-w-[240px]')} />
+                      )}
+                    </Campo>
+                  </div>
+                ) : (
+                  <Campo
+                    id={`${uid}-oferta`} etiqueta="Oferta hasta"
+                    ayuda="Opcional. Marcá el precio como oferta hasta esa fecha; al pasarla no cambia solo, lo cambiás vos.">
+                    {p => (
+                      <input {...p} value={form.ofertaHasta} onChange={e => set('ofertaHasta', e.target.value)}
+                        type="date" className={cn(cajaCls(), 'max-w-[240px]')} />
+                    )}
+                  </Campo>
+                )}
               </Seccion>
 
               {tiposClase.length > 0 && (
@@ -1592,11 +1625,7 @@ export default function Productos() {
                         return nombres.length === 0 ? 'Sirve para todas las clases' : `Solo para ${nombres.join(' · ')}`;
                       })()}
                     </p>
-                    {plan.ofertaHasta && (
-                      <p className="text-xs font-semibold mt-0.5" style={{ color: 'var(--warning)' }}>
-                        Oferta hasta {formatFechaLarga(plan.ofertaHasta)}
-                      </p>
-                    )}
+                    <LineaOferta plan={plan} />
                   </div>
                   <div className="text-right">
                     <div className="flex items-center gap-1 text-muted-foreground">

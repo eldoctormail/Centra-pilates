@@ -1,3 +1,5 @@
+import { precioVigente } from '@/lib/planes/oferta';
+import type { PlanTarifa } from '@/lib/types';
 import { NextRequest, NextResponse } from 'next/server';
 import { verificarSesionStaff } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
@@ -48,7 +50,8 @@ export async function GET(req: NextRequest) {
       .order('orden', { ascending: true, nullsFirst: false })
       .order('nombre'),
     admin.from('planes_tarifa')
-      .select('id, nombre, descripcion, precio, tipo, sesiones, validez_dias, activo')
+      // `*`: con la oferta relámpago (migr 20261207200000) si la columna ya existe.
+      .select('*')
       .eq('studio_id', sesion.studioId).eq('activo', true)
       .order('tipo').order('precio'),
     admin.from('studios').select('iva_por_defecto, stripe_account_id, stripe_terminal_reader_id, sumup_reader_id')
@@ -120,7 +123,11 @@ export async function GET(req: NextRequest) {
       id: p.id,
       nombre: p.nombre,
       descripcion: p.descripcion,
-      precio: Number(p.precio),
+      // El precio de HOY (oferta relámpago): el mismo que cobra `registrar_venta_pos`.
+      precio: precioVigente({
+        precio: Number(p.precio), tipo: p.tipo as PlanTarifa['tipo'], esPrueba: p.es_prueba === true,
+        precioOferta: p.precio_oferta != null ? Number(p.precio_oferta) : null, ofertaHasta: p.oferta_hasta ?? null,
+      }, hoyEnEstudio()),
       tipo: p.tipo,
       sesiones: p.sesiones,
       validezDias: p.validez_dias,

@@ -26,6 +26,7 @@ import { puertaPublica, catalogoPaginaOculta } from '@/lib/publico/acceso-pagina
 import { getThemePublicado } from '@/lib/theme-data';
 import { enviarEmailTransaccional, type DatosClaseEmail } from '@/lib/emails/send-server';
 import { uid, fechaLargaEstudio, horaEstudio, franjaLocalDe, hoyEnEstudio, inicioDelDiaEstudio, finDelDiaEstudio, masDias } from '@/lib/utils';
+import { paraCatalogoPublico } from '@/lib/planes/oferta';
 import { cierreAperturaSuave, MENSAJE_APERTURA_SUAVE } from '@/lib/opening/apertura-suave';
 import { escaparLike } from '@/lib/escapar-like';
 import {
@@ -943,7 +944,9 @@ export async function fetchPublicStudioData(
         const f = r as { dia_semana: number; abierto: boolean; hora_apertura: string | null; hora_cierre: string | null };
         return { diaSemana: f.dia_semana, abierto: f.abierto, horaApertura: f.hora_apertura, horaCierre: f.hora_cierre };
       }),
-      planesTarifa: planesConTiposPub,
+      // Oferta relámpago: `precio` es lo que se cobra HOY y `precioNormal` el de
+      // siempre (lib/planes/oferta.ts). Al terminar, vuelve sola en la siguiente carga.
+      planesTarifa: planesConTiposPub.map((p) => paraCatalogoPublico(p, hoyEnEstudio())),
       videosOnDemand: (videosRes?.data ?? []).map(mapVideoOnDemand),
       rewardRules: reglasDeCreditosVivas ? (rewardRulesRes?.data ?? []).map(mapRewardRule) : [],
       rewardCatalog: (rewardCatalogRes?.data ?? []).map(mapRewardCatalogItem),

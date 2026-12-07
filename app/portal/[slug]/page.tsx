@@ -26,6 +26,7 @@ import { Descubre } from '@/components/student/domain/Descubre';
 import { ProximaClaseVacia } from '@/components/student/domain/ProximaClaseVacia';
 import { ActivarAvisos } from '@/components/student/domain/ActivarAvisos';
 import { MensajeDestacado } from '@/components/student/domain/MensajeDestacado';
+import { CartelOferta } from '@/components/student/domain/CartelOferta';
 import { ValoracionCard } from '@/components/student/domain/ValoracionCard';
 import { TuProgreso } from '@/components/student/domain/TuProgreso';
 import { RetoDeAhora } from '@/components/student/domain/RetoDeAhora';
@@ -226,6 +227,9 @@ export default function InicioPage() {
 
             {/* El mensaje que el estudio destaca (decisión 11A): solo si lo ha escrito. */}
             <MensajeDestacado slug={estudio.slug} />
+
+            {/* Oferta relámpago del estudio: solo si hay una en marcha hoy. */}
+            {data.hayAlgoALaVenta && <CartelOferta slug={estudio.slug} hrefTienda={href('/comprar')} />}
 
             <BaldosasInicio
               hrefReservar={href('/reservar')}

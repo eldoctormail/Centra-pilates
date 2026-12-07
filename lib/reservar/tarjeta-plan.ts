@@ -63,3 +63,19 @@ export function resumenPlan(p: Plan): ResumenPlan {
 export function maquetaPlanes(tipos: readonly string[]): 'lista' | 'columnas' {
   return tipos.length === 1 ? 'lista' : 'columnas';
 }
+
+const MESES_OFERTA = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/**
+ * Oferta relámpago de un plan del catálogo público, o `null`. El servidor ya pone
+ * en `precio` el de oferta y en `precioNormal` el de siempre, solo con la oferta en
+ * marcha (`paraCatalogoPublico`): aquí no se mira la fecha.
+ */
+export function ofertaDePlanPublico(p: Pick<PlanTarifa, 'tipo' | 'precio'> & Partial<Pick<PlanTarifa, 'precioNormal' | 'ofertaHasta'>>):
+  { antes: number; hasta: string } | null {
+  const normal = p.precioNormal;
+  if (typeof normal !== 'number' || !(normal > p.precio) || (p.tipo !== 'BONO' && p.tipo !== 'MENSUAL')) return null;
+  const [, mes, dia] = String(p.ofertaHasta ?? '').slice(0, 10).split('-').map(Number);
+  if (!mes || !dia) return null;
+  return { antes: normal, hasta: `Oferta hasta el ${dia} de ${MESES_OFERTA[mes - 1]}` };
+}

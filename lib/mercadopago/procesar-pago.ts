@@ -300,6 +300,16 @@ async function entregarCompra(admin: SupabaseClient, pago: PagoMercadoPago, stud
     reciboId: entrega.reciboId, studioId, socioId: entrega.socioId, fuente: 'mercadopago webhook',
   });
 
+  // Oferta relámpago: se cuenta la venta si la compra se decidió con el precio de
+  // oferta. Lectura aparte y tolerante (columna de la migr 20261207200000).
+  const { data: oferta } = await admin.from('compras_mercadopago').select('con_oferta').eq('id', compraId).maybeSingle();
+  if (oferta?.con_oferta === true) {
+    const { registrarVentaOferta } = await import('../planes/ventas-oferta-servidor.ts');
+    await registrarVentaOferta(admin, {
+      id: compraId, studioId, planId: compra.plan_id as string, canal: 'mercadopago', importe: Number(compra.importe_plan) || 0,
+    });
+  }
+
   // «Pagar y reservar»: con el plan ya entregado, la clase. Best-effort (el
   // dinero y el plan ya están): si no hay plaza, `reservarClasePagada` avisa al
   // mostrador. Idempotente por el id de la compra (`res-web-…`), así que el

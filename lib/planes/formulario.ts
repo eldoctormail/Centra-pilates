@@ -20,6 +20,8 @@ import type { PlanTarifa, TipoPlan } from '@/lib/types';
 // `node --test`, y este módulo tiene tests propios. El `import type` de arriba
 // sí puede usarlo porque desaparece al quitar los tipos.
 import { mesesDeCiclo, nombrePeriodo } from '../bono-logic.ts';
+import { admiteOferta, errorDeOferta } from './oferta.ts';
+import { hoyEnEstudio } from '../utils.ts';
 
 // Cómo se llaman los tipos de tarifa EN CASTELLANO.
 //
@@ -162,10 +164,12 @@ export type FormularioPlan = {
    */
   limitePorTipo: Record<string, string>;
   activo: boolean;
-  // P2 (auditoría "Veredicto de Marta"): fecha 'YYYY-MM-DD' de fin de una
-  // oferta temporal sobre `precio`, o '' = sin oferta. Puramente informativa
-  // (ver comentario en lib/types.ts) — no participa en ningún cálculo aquí.
+  // Fecha 'YYYY-MM-DD' del último día de la oferta, o '' = sin oferta. Con
+  // `precioOferta` es una oferta relámpago (se cobra sola y vence sola,
+  // lib/planes/oferta.ts); sin él, el recordatorio de siempre.
   ofertaHasta: string;
+  /** Precio de oferta hasta `ofertaHasta`. '' = sin oferta. Solo cuotas y packs. */
+  precioOferta: string;
   /**
    * Cada cuántos meses se cobra la cuota, como string porque sale de un
    * `<select>`. Solo se usa con `tipo: 'MENSUAL'`.
@@ -210,6 +214,7 @@ export function planVacio(): FormularioPlan {
     limitePorTipo: {},
     activo: true,
     ofertaHasta: '',
+    precioOferta: '',
     periodicidadMeses: '1',
     matricula: '',
     matriculaGratisHasta: '',
@@ -246,6 +251,7 @@ export function planAFormulario(p: PlanTarifa): FormularioPlan {
     ),
     activo: p.activo,
     ofertaHasta: p.ofertaHasta ?? '',
+    precioOferta: texto(p.precioOferta),
     periodicidadMeses: String(mesesDeCiclo(p)),
     // 0 = sin matrícula, y el input se enseña VACÍO, no con un «0» que hay que
     // borrar antes de escribir. Vacío vuelve a 0 en `formularioAPlan`, así que
@@ -285,6 +291,14 @@ function enteroPositivo(v: string): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+/** El precio de oferta que se guarda, o null (sin oferta, o donde no cabe). */
+function precioOfertaDe(f: FormularioPlan): number | null {
+  if (!f.precioOferta.trim() || !f.ofertaHasta.trim()) return null;
+  if (!admiteOferta({ tipo: f.tipo, esPrueba: f.esPrueba })) return null;
+  const o = precioANumero(f.precioOferta);
+  return Number.isFinite(o) && o > 0 ? Math.round(o * 100) / 100 : null;
+}
+
 /** Formulario → lo que se guarda. Es LA regla, y solo vive aquí. */
 export function formularioAPlan(f: FormularioPlan): DatosPlan {
   const conCaducidad = caducaPorDias(f.tipo);
@@ -316,6 +330,9 @@ export function formularioAPlan(f: FormularioPlan): DatosPlan {
     ...limitesDeTipos(f),
     activo: f.activo,
     ofertaHasta: f.ofertaHasta.trim() || null,
+    // Se emite SIEMPRE (quitarla es escribir null; ver `ofertaHasta`). Solo en cuotas y
+    // packs que no sean de prueba, y solo con fecha: el CHECK de la base exige lo mismo.
+    precioOferta: precioOfertaDe(f),
     // Fuera de una cuota no hay ciclo que renovar (un bono manda por
     // `validezDias`, un puntual no se renueva), así que se guarda 1 — el valor
     // por defecto de la columna — en vez de arrastrar un «cada 3 meses» que
@@ -362,7 +379,7 @@ function limitesDeTipos(f: FormularioPlan): { limitePorTipo?: Record<string, num
 }
 
 /** Los campos del formulario que pueden llevar un error propio. */
-export type CampoPlan = 'nombre' | 'precio' | 'sesiones' | 'validezDias' | 'limiteSemanal' | 'limiteMensual' | 'matricula' | 'esPrueba';
+export type CampoPlan = 'nombre' | 'precio' | 'sesiones' | 'validezDias' | 'limiteSemanal' | 'limiteMensual' | 'matricula' | 'esPrueba' | 'precioOferta';
 
 /**
  * Qué está mal, CAMPO A CAMPO.
@@ -425,6 +442,20 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
     if (enteroPositivo(f.matriculaGratisCupos)) e.esPrueba = e.esPrueba ?? 'Una clase de prueba no lleva promoción de matrícula';
   }
 
+  // Oferta relámpago: las MISMAS reglas que el CHECK `planes_tarifa_oferta_valida`.
+  // En una clase suelta o de prueba el campo no se pinta y no se guarda (`precioOfertaDe`): no se protesta.
+  if (f.precioOferta.trim() && admiteOferta({ tipo: f.tipo, esPrueba: f.esPrueba })) {
+    const o = precioANumero(f.precioOferta);
+    if (!Number.isFinite(o)) e.precioOferta = 'Escribí el precio de oferta en números';
+    else {
+      const err = errorDeOferta({
+        tipo: f.tipo, esPrueba: f.esPrueba, precio: Number.isFinite(precio) ? precio : 0,
+        precioOferta: o, ofertaHasta: f.ofertaHasta.trim() || null, hoyISO: hoyEnEstudio(),
+      });
+      if (err) e.precioOferta = err;
+    }
+  }
+
   return e;
 }
 
@@ -438,7 +469,7 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
  */
 export function motivoNoGuardable(f: FormularioPlan): string | null {
   const e = erroresPlan(f);
-  const orden: CampoPlan[] = ['nombre', 'precio', 'sesiones', 'validezDias', 'limiteSemanal', 'limiteMensual', 'matricula', 'esPrueba'];
+  const orden: CampoPlan[] = ['nombre', 'precio', 'sesiones', 'validezDias', 'limiteSemanal', 'limiteMensual', 'matricula', 'esPrueba', 'precioOferta'];
   for (const campo of orden) if (e[campo]) return e[campo]!;
   return null;
 }
