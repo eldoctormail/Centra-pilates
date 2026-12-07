@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic';
 //
 // ⚠️ El estudio sale SIEMPRE de la sesión y el rol se comprueba AQUÍ (las
 // lecturas van con service-role): el mismo permiso que gestionar el calendario.
-// Apagado mientras el interruptor `CALENDARIO_PLAZAS_LIBRES` no lo encienda.
+// En este fork va encendido de serie; `CALENDARIO_PLAZAS_LIBRES=off` lo apaga.
 // Qué se hace con los datos (y por qué falla cerrado) vive en
 // `lib/calendario/plazas-libres-servidor.ts`, con sus pruebas; aquí solo se
 // conectan las lecturas.
