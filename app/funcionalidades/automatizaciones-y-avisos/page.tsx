@@ -130,19 +130,59 @@ export default function AutomatizacionesPage() {
         </p>
       </Seccion>
 
-      <Seccion id="limites" titulo="Lo que esto no es">
-        <Limite titulo="No es una herramienta de campañas de marketing">
-          No hay envíos masivos a una base segmentada, ni constructor de embudos, ni publicación en redes. El módulo de
-          marketing y el de contenido existen en el código pero están desactivados mientras el producto se centra en la
-          operación del estudio. Lo que sí podés hacer hoy es lo de esta página: reglas sobre hechos concretos y avisos
-          transaccionales.
-        </Limite>
-        <p>
-          Es una diferencia importante a la hora de comparar. Si lo que buscás es una plataforma de email marketing, esta no
-          lo es. Si lo que buscás es que nadie se quede sin recordatorio y que te enteres de una ausencia antes de que sea
-          una baja, esto es exactamente eso.
-        </p>
-      </Seccion>
+      {!ES && (
+        <Seccion id="marketing" titulo="Disparadores de marketing: los encendés y apagás vos">
+          <p>
+            Además de las reglas de arriba, en Marketing › Automatizaciones tenés disparadores que escriben solos a tus
+            alumnas cuando pasa algo concreto. Cada uno tiene su interruptor: lo encendés cuando te sirve y lo apagás
+            cuando no, sin borrar el mensaje que escribiste.
+          </p>
+          <Tabla
+            cabeceras={['Disparador', 'Cuándo salta']}
+            filas={[
+              ['Nueva alumna', 'Cuando se registra alguien nuevo'],
+              ['Primera clase', 'Después de su primera clase'],
+              ['Cumpleaños', 'El día de su cumpleaños'],
+              ['Queda 1 clase en el pack', 'Cuando le queda una sola sesión'],
+              ['Pack agotado', 'Cuando gastó todas las sesiones'],
+              ['La cuota vence en 7 días', 'Una semana antes de que venza'],
+              ['La cuota vence mañana', 'El día anterior al vencimiento'],
+              ['Cuota cancelada', 'Cuando da de baja su cuota'],
+              ['Sin venir 45 días', 'Si no tuvo actividad en un mes y medio'],
+              ['Recordatorio de turno', 'Antes de un turno reservado'],
+            ]}
+          />
+          <p>
+            Salen por email, por WhatsApp si conectaste tu WhatsApp Business, o como aviso en la app. Por email y por
+            WhatsApp solo le llegan a quien aceptó recibir novedades de tu estudio, y cada correo lleva su enlace para
+            darse de baja.
+          </p>
+        </Seccion>
+      )}
+
+      {ES ? (
+        <Seccion id="limites" titulo="Lo que esto no es">
+          <Limite titulo="No es una herramienta de campañas de marketing">
+            No hay envíos masivos a una base segmentada, ni constructor de embudos, ni publicación en redes. El módulo de
+            marketing y el de contenido existen en el código pero están desactivados mientras el producto se centra en la
+            operación del estudio. Lo que sí podés hacer hoy es lo de esta página: reglas sobre hechos concretos y avisos
+            transaccionales.
+          </Limite>
+          <p>
+            Es una diferencia importante a la hora de comparar. Si lo que buscás es una plataforma de email marketing, esta no
+            lo es. Si lo que buscás es que nadie se quede sin recordatorio y que te enteres de una ausencia antes de que sea
+            una baja, esto es exactamente eso.
+          </p>
+        </Seccion>
+      ) : (
+        <Seccion id="limites" titulo="Lo que esto no es">
+          <Limite titulo="No es un constructor de embudos">
+            Tenés campañas por email con segmentos y los disparadores de arriba, pero no hay constructor de embudos con
+            ramas ni publicación automática en redes. Está pensado para un estudio que quiere avisar bien a sus alumnas,
+            no para una agencia de marketing.
+          </Limite>
+        </Seccion>
+      )}
 
       <Seccion id="faq" titulo="Preguntas frecuentes">
         <FeatureFaq items={FAQ} />
