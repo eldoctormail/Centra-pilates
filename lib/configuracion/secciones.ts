@@ -99,7 +99,7 @@ export const SECCIONES = [
   {
     id: 'estudio',
     titulo: 'Mi estudio',
-    resumen: 'Datos, horario, salas y sedes',
+    resumen: 'Datos, horario, salas, camas y sedes',
     frase: 'Quién sos, dónde estás y cuándo abrís: lo que ven tus clientes y lo que usa la agenda.',
     roles: SEDE,
     // Cada tarjeta de Mi estudio es una FILA con su valor de hoy, y se cambia en
@@ -111,7 +111,7 @@ export const SECCIONES = [
       { id: 'contacto', titulo: 'Contacto', frase: 'Dónde te escriben o te llaman tus clientes, y tu web.', guardado: 'barra', palabras: ['teléfono', 'email', 'web'] },
       { id: 'horario', titulo: 'Horario', frase: 'Cuándo abrís cada día: la agenda distingue un día cerrado de uno sin clases.', guardado: 'barra', roles: SEDE, palabras: ['apertura', 'abrir', 'días'] },
       { id: 'cerrar-el-centro', titulo: 'Cerrar el centro', frase: 'Vacaciones, un puente o una reforma: se cancelan sus clases, y acá ves y quitás los cierres que pusiste.', guardado: 'barra', roles: SEDE, palabras: ['vacaciones', 'feriados', 'festivos', 'cierre'] },
-      { id: 'salas', titulo: 'Salas', frase: 'Tus salas y cuántas personas caben: esa cifra es el tope de lugares de cada clase.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'salas', roles: SEDE, palabras: ['aforo', 'capacidad', 'lugares', 'cupos', 'plazas', 'averías', 'máquinas'] },
+      { id: 'salas', titulo: 'Salas', frase: 'Tus salas, cuántas personas caben y sus camas: con las camas armadas, tus clientes eligen su reformer al reservar.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'salas', roles: SEDE, palabras: ['aforo', 'capacidad', 'lugares', 'cupos', 'plazas', 'averías', 'máquinas', 'camas', 'reformers', 'mapa de camas', 'plano', 'elegir lugar', 'spots'] },
       { id: 'sedes', titulo: 'Sedes', frase: 'Tus otras sedes: cambiate a una o agregá otra.', guardado: 'accion', condicion: 'multiSede', palabras: ['cambiar de sede', 'centros', 'cadena'] },
       { id: 'certificado', titulo: 'Certificado Centra Verified Studio', frase: 'Un certificado oficial y verificable de que tu estudio está al día con Centra: para imprimir o compartir.', guardado: 'accion', palabras: ['certificación', 'verificado', 'diploma', 'sello'] },
     ],
@@ -600,7 +600,7 @@ function deTarjeta(id: HerramientaId & TarjetaId, resumen: string): HerramientaC
 
 /** En el orden de las secciones, y dentro de cada una en el de sus tarjetas. */
 export const HERRAMIENTAS: readonly HerramientaConfiguracion[] = [
-  deTarjeta('salas', 'Tus salas, su aforo y las máquinas en avería'),
+  deTarjeta('salas', 'Tus salas, su aforo, sus camas y las máquinas en avería'),
   deTarjeta('tipos-de-clase', 'Nombre, duración, lugares y sus propias reglas'),
   deTarjeta('codigos-descuento', 'Códigos que usan tus clientes al pagar'),
   deTarjeta('correos-automaticos', 'Apagalos o cambiá lo que dicen'),
