@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/db/supabase';
+import { uuidV4 } from '@/lib/utils';
 
 // Buzón de documentos (Community & Messaging OS, P2) — lado STAFF, subida del
 // binario en sí. Mismo patrón que `lib/network/portfolio-storage.ts`: el
@@ -26,7 +27,7 @@ export async function subirDocumentoSocioArchivo(
   if (invalido) return { error: invalido };
 
   const extension = file.name.includes('.') ? file.name.split('.').pop() : null;
-  const path = `${studioId}/${Date.now()}-${crypto.randomUUID()}${extension ? `.${extension}` : ''}`;
+  const path = `${studioId}/${Date.now()}-${uuidV4()}${extension ? `.${extension}` : ''}`;
 
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
   if (error) return { error: error.message };

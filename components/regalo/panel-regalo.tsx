@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { authHeader } from '@/lib/api-client';
 import { puedeMoverDinero, useRol } from '@/lib/permisos';
-import { hoyEnEstudio } from '@/lib/utils';
+import { hoyEnEstudio, uuidV4 } from '@/lib/utils';
 import {
   EMAIL_VALIDO, NOMBRE_ESTADO_REGALO, diasParaCaducar, formatearEuros, type AjustesRegalo, type EstadoRegalo,
 } from '@/lib/regalo/reglas';
@@ -385,7 +385,7 @@ function FormGastar({ t, onCerrar, onHecho }: { t: Vista; onCerrar: () => void; 
     e.preventDefault();
     if (enviando || !valido) return;
     const firma = `${importe}|${nota.trim()}`;
-    if (!idem.current || idem.current.firma !== firma) idem.current = { firma, key: crypto.randomUUID() };
+    if (!idem.current || idem.current.firma !== firma) idem.current = { firma, key: uuidV4() };
     setEnviando(true); setError(null);
     const r = await llamar(`/api/regalo/${t.id}`, 'POST', { accion: 'usar', importeEur: importe, idemKey: idem.current.key, ...(nota.trim() ? { nota: nota.trim() } : {}) });
     setEnviando(false);

@@ -19,6 +19,7 @@ import { invalidarCatalogo } from '@/lib/student/catalogo';
 import { Sello } from '@/components/student/ui/Sello';
 import { useCaptcha, ERROR_CAPTCHA } from '@/components/auth/turnstile-widget';
 import { useCodigoDelCorreo } from '@/lib/student/codigo-del-correo';
+import { uuidV4 } from '@/lib/utils';
 
 /**
  * DESIGN CONFLICT #2 — código por correo frente a enlace por correo.
@@ -134,7 +135,7 @@ function Verificar() {
       body: JSON.stringify({
         accion: 'registrar',
         studioId: estudio.id,
-        id: crypto.randomUUID(),
+        id: uuidV4(),
         nombre: firma.firma,
         telefono: firma.telefono ?? '',
         aceptacion: { fecha: firma.fecha, firma: firma.firma, versionTexto: firma.versionTexto },
@@ -213,7 +214,13 @@ function Verificar() {
       // Autenticada pero sin ficha en este estudio: se intenta firmar el alta.
       // Un fallo de red aquí no puede dejarla en «Entrando…» para siempre: se
       // trata como un alta rechazada, que sí tiene mensaje y salida.
-      const res = await firmarAlta().catch(() => ({ ok: false as const, motivo: 'servidor' as const, detalle: 'sin conexión con el servidor' }));
+      // ⚠️ Un fallo ANTES de llegar al servidor también cae aquí: con
+      // `crypto.randomUUID()` (solo existe en HTTPS) la app servida por HTTP en
+      // un servidor propio no pedía el alta nunca y solo decía «no pudimos».
+      const res = await firmarAlta().catch((e: unknown) => ({
+        ok: false as const, motivo: 'servidor' as const,
+        detalle: e instanceof TypeError && /fetch|network/i.test(e.message) ? 'sin conexión con el servidor' : 'error en la app',
+      }));
       if (res.ok) { r.replace(destinoTrasEntrar()); return; }
       if (res.motivo === 'invitacion-instructora') { r.replace(href('/acceso/elegir')); return; }
       if (res.motivo === 'es-instructora') { r.replace(href('/equipo')); return; }
