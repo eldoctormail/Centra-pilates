@@ -4954,6 +4954,86 @@ export async function dbDeleteSala(id: string): Promise<ResultadoEscritura> {
   return falloEscritura('[dbDeleteSala]', error);
 }
 
+// ── Camas de una sala (spots) ────────────────────────────────────────────────
+// Las escribe el editor de Configuración → Salas (lib/salas/camas.ts). Misma
+// RLS que las salas (`puede_gestionar_sede()`), así que también cuentan filas.
+// Borrar una cama deja en NULL el `spot_id` de lo que la apuntaba (FK ON DELETE
+// SET NULL, migr 20260902163103): por eso el editor mira ANTES si tiene
+// reservas próximas o clases fijas y no deja quitarla.
+
+const SIN_PERMISO_CAMAS = 'No tenés permiso para cambiar las camas de la sala. Pedíselo a la propietaria o a la responsable de sede.';
+
+function spotToDb(s: Spot) {
+  return {
+    id: s.id,
+    sala_id: s.salaId,
+    studio_id: s.studioId ?? STUDIO_ID,
+    numero: s.numero,
+    nombre: s.nombre,
+    fila: s.fila,
+    columna: s.columna,
+    tipo: s.tipo,
+    activo: s.activo,
+  };
+}
+
+export async function dbInsertSpots(spots: Spot[]): Promise<ResultadoEscritura> {
+  if (spots.length === 0) return ESCRITURA_OK;
+  const { error } = await supabase.from('spots').insert(spots.map(spotToDb));
+  return error ? falloEscritura('[dbInsertSpots]', error) : ESCRITURA_OK;
+}
+
+export async function dbUpdateSpot(id: string, changes: Partial<Pick<Spot, 'numero' | 'nombre' | 'fila' | 'columna' | 'tipo' | 'activo'>>): Promise<ResultadoEscritura> {
+  const { data: tocadas, error } = await supabase.from('spots').update(changes).eq('id', id).select('id');
+  if (error) return falloEscritura('[dbUpdateSpot]', error);
+  if (!tocadas?.length) return sinFilasTocadas('spots', id, SIN_PERMISO_CAMAS);
+  return ESCRITURA_OK;
+}
+
+export async function dbDeleteSpot(id: string): Promise<ResultadoEscritura> {
+  const { data: borradas, error } = await supabase.from('spots').delete().eq('id', id).select('id');
+  if (error) return falloEscritura('[dbDeleteSpot]', error);
+  if (!borradas?.length) return sinFilasTocadas('spots', id, SIN_PERMISO_CAMAS);
+  return ESCRITURA_OK;
+}
+
+/**
+ * Cuánto se usa cada cama de aquí en adelante: reservas en clases que aún no
+ * empezaron (confirmadas, en espera o por aprobar) y clases fijas vivas. Se lee
+ * de la base y no del estado del panel, que solo tiene una ventana de reservas.
+ */
+export async function dbUsoFuturoDeCamas(ids: string[]): Promise<
+  { ok: true; uso: Record<string, { reservas: number; fijas: number }> } | { ok: false; error: string }
+> {
+  const uso: Record<string, { reservas: number; fijas: number }> = {};
+  if (ids.length === 0) return { ok: true, uso };
+  const ahora = new Date().toISOString();
+  const [res, fijas] = await Promise.all([
+    supabase.from('reservas').select('spot_id, sesiones!inner(inicio)')
+      .in('spot_id', ids)
+      .in('estado', ['CONFIRMADA', 'LISTA_ESPERA', 'PENDIENTE_APROBACION'])
+      .gte('sesiones.inicio', ahora),
+    supabase.from('plazas_fijas').select('spot_id')
+      .in('spot_id', ids)
+      .in('estado', ['ACTIVA', 'PAUSADA'])
+      // Una clase fija vencida sigue ACTIVA (nadie la da de baja al vencer): no cuenta.
+      .or(`vigencia_hasta.is.null,vigencia_hasta.gte.${hoyEnEstudio()}`),
+  ]);
+  if (res.error || fijas.error) {
+    reportDbError('[dbUsoFuturoDeCamas]', res.error ?? fijas.error);
+    return { ok: false, error: 'No pudimos comprobar si esas camas tienen reservas. Probá de nuevo en un momento.' };
+  }
+  for (const r of (res.data ?? []) as { spot_id: string | null }[]) {
+    if (!r.spot_id) continue;
+    (uso[r.spot_id] ??= { reservas: 0, fijas: 0 }).reservas++;
+  }
+  for (const r of (fijas.data ?? []) as { spot_id: string | null }[]) {
+    if (!r.spot_id) continue;
+    (uso[r.spot_id] ??= { reservas: 0, fijas: 0 }).fijas++;
+  }
+  return { ok: true, uso };
+}
+
 // A-2: las mutaciones de equipo (alta/edición/baja) pasan por /api/equipo, que
 // exige verificarSesionStaff con rol PROPIETARIO (o autoedición de la propia
 // ficha) — antes escribían directamente a `instructores` con el cliente anónimo,

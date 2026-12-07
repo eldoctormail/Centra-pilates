@@ -13,7 +13,8 @@ import { useStudio } from '@/lib/studio-context';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { Sala } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { AlertTriangle, DoorOpen, Pencil, Plus, Trash2, Wrench } from 'lucide-react';
+import { AlertTriangle, DoorOpen, LayoutGrid, Pencil, Plus, Trash2, Wrench } from 'lucide-react';
+import { EditorCamas } from '@/components/configuracion/editor-camas';
 import type { MostrarToast } from '@/components/ui/toast';
 
 type SalaForm = {
@@ -51,7 +52,14 @@ function salaToForm(s: Sala): SalaForm {
 }
 
 export function TabSalas({ showToast }: { showToast: MostrarToast }) {
-  const { salas, sesiones, reservas, addSala, updateSala, updateSesion, deleteSala, bloqueosMaquina, marcarAveria, quitarAveria } = useStudio();
+  const { salas, sesiones, reservas, spots, addSala, updateSala, updateSesion, deleteSala, bloqueosMaquina, marcarAveria, quitarAveria } = useStudio();
+  // Sala cuyo plano de camas se está editando (editor-camas.tsx).
+  const [camasDe, setCamasDe] = useState<Sala | null>(null);
+  const camasPorSala = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const sp of spots) if (sp.salaId && sp.activo !== false) m.set(sp.salaId, (m.get(sp.salaId) ?? 0) + 1);
+    return m;
+  }, [spots]);
 
   // Orden estable: sin él la lista cambiaba de sitio al recargar.
   const salasOrdenadas = useMemo(() => [...salas].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')), [salas]);
@@ -285,6 +293,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
                     </td>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-1">
+                        <BotonCamas n={camasPorSala.get(sala.id) ?? 0} onClick={() => setCamasDe(sala)} />
                         <button
                           onClick={() => openEditar(sala)}
                           className="p-1.5 rounded-lg hover:bg-background text-muted-foreground hover:text-foreground transition-colors"
@@ -318,6 +327,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
                     </div>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
+                    <BotonCamas n={camasPorSala.get(sala.id) ?? 0} onClick={() => setCamasDe(sala)} />
                     <button onClick={() => openEditar(sala)} className="p-1.5 rounded-lg hover:bg-background text-muted-foreground" aria-label="Editar sala">
                       <Pencil size={14} />
                     </button>
@@ -592,6 +602,8 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
         </DialogContent>
       </Dialog>
 
+      {camasDe && <EditorCamas sala={camasDe} onClose={() => setCamasDe(null)} showToast={showToast} />}
+
       <ConfirmDialog
         open={!!confirmDel}
         onOpenChange={open => !open && setConfirmDel(null)}
@@ -633,3 +645,18 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
 // ─────────────────────────────────────────────────────────────────────────────
 // TAB: INTEGRACIONES
 // ─────────────────────────────────────────────────────────────────────────────
+
+// Abre el plano de camas de la sala. Con el número a la vista: si dice 0, la
+// alumna no tiene dónde elegir lugar al reservar.
+function BotonCamas({ n, onClick }: { n: number; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[12px] font-medium text-muted-foreground hover:bg-background hover:text-foreground transition-colors"
+      aria-label="Editar las camas de la sala"
+    >
+      <LayoutGrid size={14} />
+      {n === 0 ? 'Camas' : n === 1 ? '1 cama' : `${n} camas`}
+    </button>
+  );
+}

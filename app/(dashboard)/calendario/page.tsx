@@ -3291,7 +3291,12 @@ export default function Calendario() {
     return socios.filter(s => s.activo && !sociosEnClase.has(s.id));
   }, [reservasActuales, socios]);
 
-  const spotsActuales = sesionActual ? spots.filter(sp => sp.salaId === sesionActual.salaId) : [];
+  // Una cama «fuera de uso» (Configuración → Salas → Camas) no se ofrece para
+  // asignar; solo se pinta si alguien de esta clase ya la tiene.
+  const spotsActuales = sesionActual
+    ? spots.filter(sp => sp.salaId === sesionActual.salaId
+      && (sp.activo !== false || reservasActuales.some(r => r.spotId === sp.id)))
+    : [];
 
   const eventosHistorial = useMemo(() => {
     if (!datosVista || !sesionId) return [];
