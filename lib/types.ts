@@ -33,7 +33,7 @@ export type CobroAlta =
 // consume bono, mismo criterio que LISTA_ESPERA — se decide al aprobar.
 export type EstadoReserva = 'CONFIRMADA' | 'LISTA_ESPERA' | 'ASISTIDA' | 'CANCELADA' | 'NO_ASISTIO' | 'PENDIENTE_APROBACION';
 export type NivelClase = 'TODOS' | 'PRINCIPIANTE' | 'MEDIO' | 'AVANZADO';
-export type TipoSpot = 'REFORMER' | 'MAT' | 'OTRO';
+export type TipoSpot = 'REFORMER' | 'MAT' | 'SILLA' | 'OTRO';
 
 /** Ver `Studio.modoFacturacion`. */
 export type ModoFacturacion = 'facturas' | 'verifactu' | 'sin_facturas';

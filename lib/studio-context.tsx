@@ -62,7 +62,7 @@ import {
   dbInsertTipoClase, dbUpdateTipoClase, dbDeleteTipoClase,
   dbUpsertContenidoPortal, dbInsertBannerPortal, dbUpdateBannerPortal, dbDeleteBannerPortal,
   dbInsertNovedadEstudio, dbUpdateNovedadEstudio, dbDeleteNovedadEstudio,
-  dbInsertSala, dbUpdateSala, dbDeleteSala,
+  dbInsertSala, dbUpdateSala, dbDeleteSala, dbInsertSpots, dbUpdateSpot, dbDeleteSpot,
   dbInsertInstructor, dbUpdateInstructor, dbDeleteInstructor,
   dbUpdateStudio, dbUpdateHorarioEstudio, dbUpdateStudioConfig, resolverEstudioDeLaSesion, setCurrentStudioId, getCurrentStudioId,
   setDbErrorListener, dbMisLikesComunidad,
@@ -290,6 +290,7 @@ import { integracionActiva } from '@/lib/integraciones/activas';
 import { useDashboardChartsStore } from '@/lib/stores/use-dashboard-charts-store';
 import { useProgressNotesStore } from '@/lib/stores/use-progress-notes-store';
 import type { AparienciaWidget } from '@/lib/reservar/apariencia-widget';
+import type { CambiosDeCamas } from '@/lib/salas/camas';
 
 // ─── Studio config (policy / terms) ─────────────────────────────────────────
 //
@@ -758,6 +759,8 @@ interface StudioContextValue {
   addSala: (fields: Omit<Sala, 'id' | 'studioId'>) => Promise<ResultadoEscritura>;
   updateSala: (id: string, changes: Partial<Omit<Sala, 'id' | 'studioId'>>) => Promise<ResultadoEscritura>;
   deleteSala: (id: string) => Promise<ResultadoEscritura>;
+  // Camas de una sala (editor de Configuración → Salas, lib/salas/camas.ts).
+  guardarCamasDeSala: (salaId: string, cambios: CambiosDeCamas) => Promise<ResultadoEscritura>;
   // F2 (B2.7): averías de máquina. hasta=null → avería abierta.
   marcarAveria: (salaId: string, spotId: string | null, motivo: string | null, hasta: string | null) => Promise<ResultadoEscritura>;
   quitarAveria: (id: string) => Promise<ResultadoEscritura>;
@@ -1873,6 +1876,32 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     if (!res.ok) return res;
     setSalas(prev => prev.filter(s => s.id !== id));
     return res;
+  }
+
+  // Camas: no optimista, como las salas. Se borra primero (libera nombres), se
+  // cambia después y se crea al final; cada paso que la base acepta se pinta, y
+  // al primer fallo se para y se devuelve el motivo (lo ya guardado queda).
+  async function guardarCamasDeSala(salaId: string, cambios: CambiosDeCamas): Promise<ResultadoEscritura> {
+    for (const id of cambios.borradas) {
+      const r = await dbDeleteSpot(id);
+      if (!r.ok) return r;
+      setSpots(prev => prev.filter(s => s.id !== id));
+    }
+    for (const c of cambios.cambiadas) {
+      const campos = { numero: c.numero, nombre: c.nombre, fila: c.fila, columna: c.columna, tipo: c.tipo, activo: c.activo };
+      const r = await dbUpdateSpot(c.id, campos);
+      if (!r.ok) return r;
+      setSpots(prev => prev.map(s => (s.id === c.id ? { ...s, ...campos } : s)));
+    }
+    const studioId = getCurrentStudioId();
+    const nuevas: Spot[] = cambios.nuevas.map(c => ({
+      id: c.id, salaId, studioId, numero: c.numero, nombre: c.nombre,
+      fila: c.fila, columna: c.columna, tipo: c.tipo, activo: c.activo,
+    }));
+    const r = await dbInsertSpots(nuevas);
+    if (!r.ok) return r;
+    if (nuevas.length > 0) setSpots(prev => [...prev, ...nuevas]);
+    return r;
   }
 
   // F2 (B2.7): marcar/quitar avería de máquina. El aforo real lo calcula
@@ -6160,6 +6189,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     addSala,
     updateSala,
     deleteSala,
+    guardarCamasDeSala,
     marcarAveria,
     quitarAveria,
     asignarPlazaFija,
