@@ -7,7 +7,7 @@
 import { LOCALE } from '../../lib/locale.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Bell, Check, X, Inbox, PartyPopper, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, Bell, Check, X, Inbox, MessageCircle, PartyPopper, Volume2, VolumeX } from 'lucide-react';
 import Link from 'next/link';
 import { DashboardDrawer } from '@/components/ui/dashboard-drawer';
 import { usePanelNuevo, useShellNuevo } from '@/lib/estudio/panel-nuevo-cliente';
@@ -19,6 +19,7 @@ import { useAuth } from '@/lib/auth-context';
 import { EVENTOS } from '@/lib/notifications/eventos';
 import { reproducirChaChing, sonidoVentaSilenciado, alternarSonidoVenta } from '@/lib/notifications/sound';
 import { fetchMisEstudios } from '@/lib/supabase-data';
+import { pedirRecuentoSinLeer } from '@/lib/mensajeria/sin-leer-eventos';
 
 // Esta campana es la del PANEL: enseña lo que NO es de socia, y de todas las
 // sedes de la cadena (un pago fallido de la sede B tiene que verse aunque estés
@@ -99,7 +100,8 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
   const [abierto, setAbierto] = useState(false);
   const [items, setItems] = useState<NotifItem[]>([]);
   const [unread, setUnread] = useState(0);
-  const [ventaToast, setVentaToast] = useState<{ title: string; body: string } | null>(null);
+  // El aviso flotante de lo que llega por Realtime: una venta o un mensaje nuevo.
+  const [ventaToast, setVentaToast] = useState<{ title: string; body: string; tipo: 'venta' | 'mensaje'; href: string | null } | null>(null);
   // Nombre de sede por studio_id, SOLO para poder etiquetar cada aviso — el
   // ámbito `staff` deliberadamente no acota por sede (ver AMBITO_STAFF más
   // arriba y lib/notifications/ambito.ts), así que sin esto una propietaria
@@ -154,7 +156,9 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
   }, [cargar]);
 
   // Tiempo real solo para `venta.registrada` (petición del fundador: la venta
-  // tiene que verse AL MOMENTO, no esperar hasta 60s del polling de arriba).
+  // tiene que verse AL MOMENTO, no esperar hasta 60s del polling de arriba) y,
+  // desde el 7-dic-2026, para `mensaje.recibido`: el dueño no se enteraba de
+  // que una alumna le había escrito hasta el siguiente tic.
   // No se convierte TODO el sistema a realtime — el resto sigue con el tic de
   // 60s, que ya basta para lo que no es "dinero entrando ahora mismo".
   //
@@ -180,7 +184,9 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
           { event: 'INSERT', schema: 'public', table: 'notification', filter: `recipient_user_id=eq.${uid}` },
           payload => {
             const fila = payload.new as unknown as FilaNotification;
-            if (fila.event_type !== EVENTOS.VENTA_REGISTRADA) return;
+            const esVenta = fila.event_type === EVENTOS.VENTA_REGISTRADA;
+            const esMensaje = fila.event_type === EVENTOS.MENSAJE_RECIBIDO;
+            if (!esVenta && !esMensaje) return;
             const item: NotifItem = {
               id: fila.id, title: fila.title, body: fila.body, deepLink: fila.deep_link,
               category: fila.category, priority: fila.priority, eventType: fila.event_type,
@@ -189,8 +195,16 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
             };
             setItems(prev => (prev.some(x => x.id === item.id) ? prev : [item, ...prev]));
             setUnread(u => u + 1);
-            setVentaToast({ title: fila.title, body: fila.body });
-            reproducirChaChing();
+            if (esVenta) {
+              setVentaToast({ title: fila.title, body: fila.body, tipo: 'venta', href: null });
+              reproducirChaChing();
+              return;
+            }
+            // Un mensaje de una alumna (7-dic-2026): el globito de «Mensajería»
+            // se recuenta YA y sale un aviso que lleva al hilo. Sin sonido: el
+            // cha-ching es de las ventas.
+            pedirRecuentoSinLeer();
+            setVentaToast({ title: fila.title, body: fila.body, tipo: 'mensaje', href: fila.deep_link });
           },
         )
         .subscribe();
@@ -270,11 +284,15 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
       {ventaToast && (
         <div
           role="status"
-          onClick={() => { setVentaToast(null); setAbierto(true); }}
+          onClick={() => {
+            const destino = ventaToast.href;
+            setVentaToast(null);
+            if (destino) router.push(destino); else setAbierto(true);
+          }}
           className="fixed top-4 right-4 z-[60] w-[320px] max-w-[calc(100vw-24px)] flex items-start gap-3 bg-card border border-border rounded-2xl shadow-2xl px-4 py-3 cursor-pointer animate-in fade-in slide-in-from-top-2"
         >
           <span className="mt-0.5 flex items-center justify-center w-8 h-8 rounded-full bg-brand/10 text-brand-medio shrink-0">
-            <PartyPopper size={16} />
+            {ventaToast.tipo === 'mensaje' ? <MessageCircle size={16} /> : <PartyPopper size={16} />}
           </span>
           <span className="flex-1 min-w-0">
             <span className="block text-[13px] font-bold text-foreground">{ventaToast.title}</span>

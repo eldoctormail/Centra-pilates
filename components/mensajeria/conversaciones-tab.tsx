@@ -23,6 +23,7 @@ import { supabase } from '@/lib/db/supabase';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useShellNuevo } from '@/lib/estudio/panel-nuevo-cliente';
 import { anadirMensaje, tieneSinLeer } from '@/lib/mensajeria/presentacion';
+import { EVENTO_SIN_LEER, pedirRecuentoSinLeer } from '@/lib/mensajeria/sin-leer-eventos';
 import { sociasConRelacion } from '@/lib/mensajeria-portal';
 import {
   BandejaVacia, FilaConversacion, HiloVista, NuevaConversacion, SinHiloElegido, SkeletonLista,
@@ -64,10 +65,13 @@ async function api<T>(url: string, init?: RequestInit): Promise<{ ok: true; data
 }
 
 /** Marca el hilo leído hasta el mensaje `hasta` (el último pintado; `null` si ninguno). */
-function marcarLeidoHasta(conversacionId: string, hasta: string | null) {
-  return api(`/api/mensajeria/conversaciones/${conversacionId}/leido`, {
+async function marcarLeidoHasta(conversacionId: string, hasta: string | null) {
+  const r = await api(`/api/mensajeria/conversaciones/${conversacionId}/leido`, {
     method: 'PATCH', body: JSON.stringify({ hasta }),
   });
+  // El globito del menú baja en el acto, sin esperar a su próximo tic.
+  if (r.ok) pedirRecuentoSinLeer();
+  return r;
 }
 
 // ── Hilo (datos + Realtime) ─────────────────────────────────────────────────
@@ -321,6 +325,14 @@ export function ConversacionesTab({ conversacionPedida = null }: { conversacionP
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- carga inicial de la bandeja.
   useEffect(() => { void cargarLista(); }, [cargarLista]);
+
+  // Un mensaje nuevo (la campana lo trae por Realtime) o un hilo recién leído:
+  // la bandeja se pone al día sola, sin recargar la página.
+  useEffect(() => {
+    const alAviso = () => { void cargarLista(); };
+    window.addEventListener(EVENTO_SIN_LEER, alAviso);
+    return () => window.removeEventListener(EVENTO_SIN_LEER, alAviso);
+  }, [cargarLista]);
 
   // Abrir el hilo del enlace, una vez por petición y solo si la bandeja lo trae.
   // Se limpia la URL (como el salto a una clase en /calendario): recargar no lo

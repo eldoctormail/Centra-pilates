@@ -25,6 +25,8 @@ import { useEstadosClientas } from '@/lib/clientas/use-estados-clientas';
 import { SEGMENTOS_AUDIENCIA, resolverDestinatariasCampana } from '@/lib/marketing/segmentos';
 import { fetchNotificaciones, accionNotificacion, type NotifItem, type AmbitoNotif } from '@/lib/notifications/client';
 import { ConversacionesTab } from '@/components/mensajeria/conversaciones-tab';
+import { useMensajesSinLeerStaff } from '@/lib/mensajeria/use-sin-leer-staff';
+import { EVENTO_SIN_LEER } from '@/lib/mensajeria/sin-leer-eventos';
 import { ComunidadFeed } from '@/components/comunidad/comunidad-feed';
 import { LEGAL } from '@/lib/legal-info';
 
@@ -458,6 +460,7 @@ export default function Mensajeria() {
     if (leerBorradorMensajeria(window.location.search)) setTab('enviar');
   }, []);
 
+  const conversacionesSinLeer = useMensajesSinLeerStaff(true);
   const [notifItems, setNotifItems] = useState<NotifItem[]>([]);
   const [noLeidas, setNoLeidas] = useState(0);
 
@@ -469,6 +472,10 @@ export default function Mensajeria() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void cargarNotif();
+    // Un mensaje nuevo que la campana trae por Realtime entra también en esta lista.
+    const alAviso = () => { void cargarNotif(); };
+    window.addEventListener(EVENTO_SIN_LEER, alAviso);
+    return () => window.removeEventListener(EVENTO_SIN_LEER, alAviso);
   }, [cargarNotif]);
 
   async function marcarLeida(n: NotifItem) {
@@ -494,7 +501,8 @@ export default function Mensajeria() {
   const TABS = [
     { id: 'notificaciones' as Tab, label: 'Notificaciones', icon: Bell, count: noLeidas },
     { id: 'comunidad' as Tab, label: 'Comunidad', icon: MessageCircle, count: 0 },
-    { id: 'conversaciones' as Tab, label: 'Conversaciones', icon: Inbox, count: 0 },
+    // Las conversaciones con algo sin leer: el mismo número que el globito del menú.
+    { id: 'conversaciones' as Tab, label: 'Conversaciones', icon: Inbox, count: conversacionesSinLeer },
     ...(escribeAClientas ? [{ id: 'enviar' as Tab, label: 'Enviar mensaje', icon: Send, count: 0 }] : []),
   ];
   // Panel nuevo: cada pestaña dice qué hay dentro (la auditoría: «nada explica
