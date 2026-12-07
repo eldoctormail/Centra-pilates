@@ -10,7 +10,7 @@
 // que se queda como está para el menú de siempre. Esto solo lo lee el marco a sangre.
 
 import {
-  puedeGestionarClientas, puedeMoverDinero, puedeVerAuditoriaFinanciera, puedeVerFinanzas,
+  puedeGestionarCalendario, puedeGestionarClientas, puedeMoverDinero, puedeVerAuditoriaFinanciera, puedeVerFinanzas,
 } from './permisos-reglas.ts';
 import { esRutaCongelada } from './frozen-features.ts';
 import type { Rol } from './types';
@@ -33,7 +33,7 @@ export const SUBMENUS: Readonly<Record<string, readonly SubItem[]>> = {
   ],
   '/calendario': [
     { href: '/calendario', label: 'Calendario', porDefecto: true },
-    { href: '/calendario/plazas-libres', label: 'Lugares libres' },
+    { href: '/calendario/plazas-libres', label: 'Lugares libres', puede: puedeGestionarCalendario },
     { href: '/calendario/importar', label: 'Importar horario' },
   ],
   '/mensajeria': [

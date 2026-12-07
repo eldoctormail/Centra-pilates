@@ -31,3 +31,24 @@ test('guardia: el mapa de € por lugar lee su variable solo en el servidor', as
   const cliente = readFileSync(new URL('./informes/euro-plaza-cliente.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(cliente, /process\.env|INFORMES_EURO_PLAZA/);
 });
+
+test('«Lugares libres» va encendida de serie: sin variable no rebota al Calendario; «off» la apaga', async () => {
+  const { plazasLibresEncendidaPara } = await import('./interruptor-por-estudio.ts');
+  assert.equal(plazasLibresEncendidaPara(undefined, 'st-1'), true);
+  assert.equal(plazasLibresEncendidaPara('', 'st-1'), true);
+  assert.equal(plazasLibresEncendidaPara('  ', 'st-1'), true);
+  assert.equal(plazasLibresEncendidaPara('on', 'st-1'), true);
+  assert.equal(plazasLibresEncendidaPara('off', 'st-1'), false);
+  assert.equal(plazasLibresEncendidaPara('estudios:st-2', 'st-1'), false);
+  assert.equal(plazasLibresEncendidaPara('estudios:st-1', 'st-1'), true);
+});
+
+test('el menú solo enseña «Lugares libres» a quien puede gestionar el calendario (si no, la pantalla rebota)', async () => {
+  const { submenuDe } = await import('./nav-submenus.ts');
+  const { puedeGestionarCalendario } = await import('./permisos-reglas.ts');
+  const roles = ['PROPIETARIO', 'MANAGER', 'RECEPCION', 'INSTRUCTOR'] as const;
+  for (const rol of roles) {
+    const ve = submenuDe('/calendario', rol, () => true).some(f => f.href === '/calendario/plazas-libres');
+    assert.equal(ve, puedeGestionarCalendario(rol), rol);
+  }
+});

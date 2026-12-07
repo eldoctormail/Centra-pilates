@@ -23,8 +23,15 @@ export const avisoFestivosEncendido = (studioId: string) => encendidaPara(proces
 /** «Repetir este mes» en el Calendario (P1.7). */
 export const repetirMesEncendido = (studioId: string) => encendidaPara(process.env.CALENDARIO_REPETIR_MES, studioId);
 
-/** «Plazas libres» en el Calendario (P3.9, pieza F). */
-export const plazasLibresEncendido = (studioId: string) => encendidaPara(process.env.CALENDARIO_PLAZAS_LIBRES, studioId);
+/**
+ * «Plazas libres» en el Calendario (P3.9, pieza F). En este fork va ENCENDIDA de serie (7-dic-2026): el menú del
+ * Calendario la enlaza siempre («Lugares libres») y, con la variable sin poner en el servidor, la pantalla abría y
+ * a los segundos volvía sola al Calendario. Es solo lectura (cuenta plazas). Para apagarla, cualquier valor que no
+ * sea `on` ni `estudios:…` (p. ej. `off`).
+ */
+export const plazasLibresEncendidaPara = (valor: string | undefined, studioId: string): boolean =>
+  (valor ?? '').trim() === '' ? true : encendidaPara(valor, studioId);
+export const plazasLibresEncendido = (studioId: string) => plazasLibresEncendidaPara(process.env.CALENDARIO_PLAZAS_LIBRES, studioId);
 
 /**
  * El mapa de «€ por plaza ofertada» en Informes (pieza E). ⚠️ NO SE ENCIENDE
