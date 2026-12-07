@@ -118,6 +118,14 @@ export default function Contenido() {
           : '«Descargar para tu contador» baja lo cobrado del periodo que estás viendo: el mismo archivo que Informes.'}
       </p>
 
+      <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Cuotas del mes, una a una</h2>
+      <p>
+        En «Mes a mes» podés revisar quién tiene pagada la cuota mensual del periodo y quién la tiene pendiente.
+        Elegí un mes, filtrá «Solo sin pagar» y, si el pago se hizo fuera de Centra, marcá la cuota como pagada
+        desde su fila. En el mes actual también aparecen las cuotas activas que todavía no tienen recibo, para que
+        no se queden fuera del repaso. Esta vista es para cuotas mensuales; no incluye packs ni clases sueltas.
+      </p>
+
       {ES ? (<>
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Facturas o «Para tu gestoría»</h2>
       <p>

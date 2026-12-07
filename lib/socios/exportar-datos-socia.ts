@@ -96,6 +96,7 @@ export const COBERTURA_TABLAS: Record<string, { seccion: Seccion } | { excluida:
   accesos_escaneos: { seccion: 'otros' },
   // Por qué se dio de baja y cuándo volvió (migr 20261001105825).
   bajas_clienta: { seccion: 'otros' },
+  pausas_membresia: { seccion: 'otros' },
   // Lo que preguntó antes de ser clienta, enlazado a su ficha (migr 20261001105825).
   consultas_contacto: { seccion: 'otros' },
   // Argentina: sus pedidos de arrepentimiento o de baja (Disp. 954/2025), con su código de constancia.
@@ -277,7 +278,7 @@ export async function exportarDatosSocia(db: LectorBd, o: OpcionesExportacion): 
     saldo, movimientos, canjes, recompensas, logros, progresoLogros, retos, progresoRetos, participacionesRetos,
     participaciones, valoraciones, preferenciasClase, favoritos, documentos,
     comunicaciones, excepciones, autorizadas, eventos, solicitudes, consentimientosSalud, aceptacionesContrato, consentimientosMarketing, memoria, recomendaciones,
-    accesos, bajas, consultasSuyas, pedidosConsumidor, avisos, camposPersonalizados, comentariosTablon, denuncias,
+    accesos, bajas, pausas, consultasSuyas, pedidosConsumidor, avisos, camposPersonalizados, comentariosTablon, denuncias,
     meGusta, bloqueosTablon, normasAceptadas,
     valoracionesIniciales, valoracionesInicialesSalud, condiciones, respuestasCuestionario, respuestasSesion, notasProgreso,
   ] = await Promise.all([
@@ -334,6 +335,7 @@ export async function exportarDatosSocia(db: LectorBd, o: OpcionesExportacion): 
     tabla('accesos_escaneos', 'id, ocurrido_en, sesion_id, resultado, motivo, decision', 'ocurrido_en'),
     // Sin quién la dio de baja ni quién la apuntó: son cuentas del personal.
     tabla('bajas_clienta', 'id, motivo, baja_en, alta_en', 'baja_en'),
+    tabla('pausas_membresia', 'id, desde, vuelve_el, cuota_mensual, estado, finalizada_el, creada_en', 'creada_en'),
     tabla('consultas_contacto', 'id, canal, mensaje, estado, creada_en', 'creada_en'),
     tabla('pedidos_consumidor', 'codigo, tipo, detalle, estado, creado_en, atendido_en', 'creado_en'),
     authUserId
@@ -588,6 +590,7 @@ export async function exportarDatosSocia(db: LectorBd, o: OpcionesExportacion): 
         })),
         // Sus bajas: por qué y, si volvió, cuándo.
         bajas: bajas.map(b => ({ motivo: str(b.motivo), fecha: str(b.baja_en), volvio: str(b.alta_en) })),
+        pausas: pausas.map(p => ({ desde: str(p.desde), vuelve: str(p.vuelve_el), cuotaMensual: p.cuota_mensual == null ? null : Number(p.cuota_mensual), estado: str(p.estado), terminada: str(p.finalizada_el) })),
         // Lo que preguntó al estudio antes de ser clienta.
         consultas: consultasSuyas.map(c => ({ canal: str(c.canal), mensaje: str(c.mensaje), estado: str(c.estado), fecha: str(c.creada_en) })),
         // Argentina: sus pedidos de arrepentimiento o de baja, con el código de constancia.

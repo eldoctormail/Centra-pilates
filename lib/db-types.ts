@@ -1204,6 +1204,8 @@ export interface RowStudios {
   transferencia_titular: string | null;
   // migr 20261205200000.
   transferencia_banco: string | null;
+  // migr 20261207180516.
+  pausa_cuota_mensual: number | null;
 }
 
 export interface RowSuscripciones {
@@ -1796,6 +1798,8 @@ export interface RowCongelaciones {
   dias_aplicados: number | null;
   motivo: string | null;
   creada_en: string;
+  // migr 20261207180516.
+  pausa_id: string | null;
 }
 
 export interface RowMigracionBatches {
@@ -4857,6 +4861,31 @@ export interface RowVentasOferta {
   creado_en: string;
 }
 
+export interface RowResumenMensualEnvios {
+  studio_id: string;
+  mes: string;
+  enviado_en: string;
+}
+
+export interface RowPausasMembresia {
+  id: string;
+  studio_id: string;
+  socio_id: string;
+  desde: string;
+  vuelve_el: string | null;
+  cuota_mensual: number | null;
+  cobro_automatico: boolean;
+  cobrar_desde: string | null;
+  estado: string;
+  finalizada_el: string | null;
+  creada_en: string;
+  creada_por: string | null;
+  modificada_en: string | null;
+  modificada_por: string | null;
+  finalizada_en: string | null;
+  finalizada_por: string | null;
+}
+
 
 export type ReservasInsert = {
   id?: string | null;
@@ -6404,6 +6433,7 @@ export type StudiosInsert = {
   transferencia_cbu?: string | null | null;
   transferencia_titular?: string | null | null;
   transferencia_banco?: string | null | null;
+  pausa_cuota_mensual?: number | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6590,6 +6620,7 @@ export type StudiosUpdate = {
   transferencia_cbu?: string | null | null;
   transferencia_titular?: string | null | null;
   transferencia_banco?: string | null | null;
+  pausa_cuota_mensual?: number | null | null;
 }
 
 export type SuscripcionesInsert = {
@@ -7603,6 +7634,7 @@ export type CongelacionesInsert = {
   dias_aplicados?: number | null | null;
   motivo?: string | null | null;
   creada_en?: string | null;
+  pausa_id?: string | null | null;
 }
 
 export type CongelacionesUpdate = {
@@ -7614,6 +7646,7 @@ export type CongelacionesUpdate = {
   dias_aplicados?: number | null | null;
   motivo?: string | null | null;
   creada_en?: string | null;
+  pausa_id?: string | null | null;
 }
 
 export type MigracionBatchesInsert = {
@@ -13442,6 +13475,56 @@ export type VentasOfertaUpdate = {
   creado_en?: string | null;
 }
 
+export type ResumenMensualEnviosInsert = {
+  studio_id?: string | null;
+  mes?: string | null;
+  enviado_en?: string | null;
+}
+
+export type ResumenMensualEnviosUpdate = {
+  studio_id?: string | null;
+  mes?: string | null;
+  enviado_en?: string | null;
+}
+
+export type PausasMembresiaInsert = {
+  id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  desde?: string | null;
+  vuelve_el?: string | null | null;
+  cuota_mensual?: number | null | null;
+  cobro_automatico?: boolean | null;
+  cobrar_desde?: string | null | null;
+  estado?: string | null;
+  finalizada_el?: string | null | null;
+  creada_en?: string | null;
+  creada_por?: string | null | null;
+  modificada_en?: string | null | null;
+  modificada_por?: string | null | null;
+  finalizada_en?: string | null | null;
+  finalizada_por?: string | null | null;
+}
+
+export type PausasMembresiaUpdate = {
+  id?: string | null;
+  studio_id?: string | null;
+  socio_id?: string | null;
+  desde?: string | null;
+  vuelve_el?: string | null | null;
+  cuota_mensual?: number | null | null;
+  cobro_automatico?: boolean | null;
+  cobrar_desde?: string | null | null;
+  estado?: string | null;
+  finalizada_el?: string | null | null;
+  creada_en?: string | null;
+  creada_por?: string | null | null;
+  modificada_en?: string | null | null;
+  modificada_por?: string | null | null;
+  finalizada_en?: string | null | null;
+  finalizada_por?: string | null | null;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -14934,6 +15017,16 @@ export type Database = {
         Row: RowVentasOferta;
         Insert: VentasOfertaInsert;
         Update: VentasOfertaUpdate;
+      };
+      resumen_mensual_envios: {
+        Row: RowResumenMensualEnvios;
+        Insert: ResumenMensualEnviosInsert;
+        Update: ResumenMensualEnviosUpdate;
+      };
+      pausas_membresia: {
+        Row: RowPausasMembresia;
+        Insert: PausasMembresiaInsert;
+        Update: PausasMembresiaUpdate;
       };
     };
   };

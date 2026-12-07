@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { correoInactividad } from './inactividad.ts';
+import { LEGAL } from '../../legal-info.ts';
 
 const BASE = { estudioNombre: 'Estudio de prueba', dias: 34, urlPanel: 'https://app.example.com/dashboard' };
 
@@ -10,7 +11,8 @@ test('dice los días y el estudio, y deja dos salidas: entrar y escribir', () =>
   assert.match(preheader, /34 días/);
   assert.match(html, /desde hace 34 días/);
   assert.match(html, /href="https:\/\/app\.example\.com\/dashboard"/);
-  assert.match(html, /href="mailto:hola@tentare\.app"/);
+  // El correo de contacto sale de LEGAL (en Centra, el del titular de la instalación).
+  assert.ok(html.includes(`href="mailto:${LEGAL.email}"`));
 });
 
 test('⚠️ no amenaza con nada que no esté decidido: ni baja, ni borrado, ni suspensión, ni plazos', () => {
