@@ -687,7 +687,12 @@ export async function fetchAforoPublico(slug: string): Promise<
 
 export async function fetchPublicStudioData(
   slug: string,
-  usuario?: { authUserId: string; email: string },
+  /**
+   * La socia de la sesión, o la PROMESA de saberlo: la ruta la pasa sin esperar
+   * para que la comprobación del token (GoTrue) corra a la vez que se resuelve
+   * el estudio por slug, en vez de antes (8-dic-2026).
+   */
+  usuario?: { authUserId: string; email: string } | Promise<{ authUserId: string; email: string } | undefined>,
   opts?: {
     liviano?: boolean;
     /** El pase de la página oculta de ESTE estudio (su cookie), si llega. */
@@ -722,11 +727,45 @@ export async function fetchPublicStudioData(
   // llamador manda el JWT ya verificado y la comprobación de socia se hace
   // AQUÍ, reutilizando el `studioId` que ya se acaba de resolver arriba —
   // una sola resolución por slug, no dos.
-  let member: { socioId: string; email: string } | undefined;
-  if (usuario) {
-    const socioId = await socioAutenticado(usuario.authUserId, studioId);
-    if (socioId) member = { socioId, email: usuario.email };
-  }
+  //
+  // Rendimiento (8-dic-2026): quién es la socia, el catálogo, el tema con sus
+  // bloques y las clases vigentes con su aforo NO dependen entre sí, y antes se
+  // esperaban en fila (seis viajes a la base de datos, uno detrás de otro, antes
+  // de leer nada de la socia). Ahora arrancan a la vez y cada uno se espera
+  // donde se usa. El `.catch(() => {})` solo evita que un fallo de una lectura
+  // mientras se espera OTRA sea un «unhandled rejection» (que en Node tumba el
+  // proceso): el `await` de más abajo sigue lanzando el mismo error que antes.
+  const miembroPromesa: Promise<{ socioId: string; email: string } | undefined> = Promise.resolve(usuario)
+    .then(async (u) => {
+      if (!u) return undefined;
+      const socioId = await socioAutenticado(u.authUserId, studioId);
+      return socioId ? { socioId, email: u.email } : undefined;
+    });
+  miembroPromesa.catch(() => {});
+  const temaYBloquesPromesa = Promise.all([getThemePublicado(studioId), getLayout(studioId)]);
+  temaYBloquesPromesa.catch(() => {});
+  // Clases que todavía no terminaron, su aforo y los lugares apartados (ver el
+  // comentario largo junto a `camposLayout`, más abajo, sobre por qué solo las
+  // vigentes). `reservas` y los apartados se acotan a esas sesiones, así que
+  // van después de ellas, pero a la vez entre sí.
+  const clasesVigentesPromesa = (async () => {
+    const { data: sesionesData, error: errSesiones } = await fetchAllRows(studioId, 'sesiones', (from, to) =>
+      admin.from('sesiones').select('id, studio_id, tipo_clase_id, sala_id, instructor_id, inicio, fin, aforo_maximo, cancelada, precio_puntual, google_event_id, serie_id, zoom_meeting_id')
+        .eq('studio_id', studioId).gte('fin', new Date().toISOString()).order('id').range(from, to));
+    if (errSesiones) throw new Error(`catálogo público: sesiones: ${errSesiones.message}`);
+    const sesionIdsVigentes = (sesionesData ?? []).map(s => s.id as string);
+    const [{ data: reservasAforo, error: errReservas }, aforoApartadas] = await Promise.all([
+      sesionIdsVigentes.length === 0
+        ? { data: [] as { id: string; sesion_id: string; estado: string; spot_id: string | null }[], error: null }
+        : reservasDeSesiones(admin, studioId, sesionIdsVigentes),
+      aforoApartadasDe(admin as never, studioId, sesionIdsVigentes),
+    ]);
+    // Mismo criterio que el catálogo: un horario o un aforo truncados por un
+    // fallo no se sirven como si fueran completos.
+    if (errReservas) throw new Error(`catálogo público: reservas: ${errReservas.message}`);
+    return { sesionesData, reservasAforo, aforoApartadas };
+  })();
+  clasesVigentesPromesa.catch(() => {});
 
   // Catálogo público (nada de PII): clases, horarios, salas, instructoras,
   // planes, spots, vídeos y la configuración de gamificación (niveles, logros,
@@ -1023,7 +1062,7 @@ export async function fetchPublicStudioData(
   // estaba editando" (2026-08-19): dependía de QUÉ se acabara de publicar.
   // `getLayout` ya está en `cache()` de React (mismo criterio que
   // `getThemePublicado`), así que esto tampoco reintroduce queries de más.
-  const [temaPublicado, layout] = await Promise.all([getThemePublicado(studioId), getLayout(studioId)]);
+  const [temaPublicado, layout] = await temaYBloquesPromesa;
 
   // Solo lo que el portal necesita como VALOR JS (no CSS): el resto del tema
   // sigue siendo puramente CSS server-rendered (ThemeStyle), esto es la
@@ -1139,20 +1178,8 @@ export async function fetchPublicStudioData(
   // catálogo público es "qué se puede reservar", nunca "qué reservó
   // alguien" — una vez la clase termina, ya no hace falta.
   //
-  // Secuencial y no en el mismo Promise.all de antes: `reservas` se acota a
-  // las sesiones que YA quedaron dentro de la ventana, así que necesita sus
-  // ids resueltos primero.
-  const { data: sesionesData, error: errSesiones } = await fetchAllRows(studioId, 'sesiones', (from, to) =>
-    admin.from('sesiones').select('id, studio_id, tipo_clase_id, sala_id, instructor_id, inicio, fin, aforo_maximo, cancelada, precio_puntual, google_event_id, serie_id, zoom_meeting_id')
-      .eq('studio_id', studioId).gte('fin', new Date().toISOString()).order('id').range(from, to));
-  if (errSesiones) throw new Error(`catálogo público: sesiones: ${errSesiones.message}`);
-  const sesionIdsVigentes = (sesionesData ?? []).map(s => s.id as string);
-  const { data: reservasAforo, error: errReservas } = sesionIdsVigentes.length === 0
-    ? { data: [] as { id: string; sesion_id: string; estado: string; spot_id: string | null }[], error: null }
-    : await reservasDeSesiones(admin, studioId, sesionIdsVigentes);
-  // Mismo criterio que el catálogo: un horario o un aforo truncados por un
-  // fallo no se sirven como si fueran completos.
-  if (errReservas) throw new Error(`catálogo público: reservas: ${errReservas.message}`);
+  // La lectura arrancó arriba, a la vez que el catálogo (`clasesVigentesPromesa`).
+  const { sesionesData, reservasAforo, aforoApartadas } = await clasesVigentesPromesa;
 
   const base = {
     studio: studioPublico(studioRow as RowStudios),
@@ -1161,9 +1188,10 @@ export async function fetchPublicStudioData(
     ...camposTema,
     ...camposLayout,
     aforoReservas: (reservasAforo ?? []) as { id: string; sesion_id: string; estado: string; spot_id: string | null }[],
-    aforoApartadas: await aforoApartadasDe(admin as never, studioId, sesionIdsVigentes),
+    aforoApartadas,
   };
 
+  const member = await miembroPromesa;
   if (!member) return { ...base, socia: null };
 
   // Datos de la socia. La autorización YA está hecha arriba: `member.socioId`
@@ -1181,28 +1209,16 @@ export async function fetchPublicStudioData(
   // porque las ESCRITURAS van por `validarSociaPublica`, que sí la autoriza
   // por `auth_user_id`. Lectura y escritura autorizaban por criterios
   // distintos, y el que fallaba lo hacía en silencio.
-  const { data: socioRow } = await admin
-    .from('socios').select('*')
-    .eq('id', member.socioId).eq('studio_id', studioId).maybeSingle();
-
-  if (!socioRow) return { ...base, socia: null };
-
-  // Red: la divergencia ya no bloquea, pero deja rastro. Significa que el email
-  // de acceso y el de la ficha se han separado, y hay sitios que todavía
-  // asumen que van juntos (lib/portal-auth.tsx, `actualizarEmail`).
-  // `warning`, no `error`: no hay nada roto que arreglar en caliente.
-  if ((socioRow.email ?? '').trim().toLowerCase() !== member.email.trim().toLowerCase()) {
-    capturarMensaje(
-      'fetchPublicStudioData: el email de la ficha no coincide con el de la sesión',
-      'warning',
-      // Sin emails ni nombre: es PII. Con los ids se localiza la fila.
-      { tags: { area: 'portal-socia' }, extra: { studioId, socioId: member.socioId } },
-    );
-  }
-
+  //
+  // Su fila y sus dieciséis lecturas van a la vez (antes, la fila primero y el
+  // resto después: un viaje más). Si la fila no aparece, lo leído se descarta
+  // sin salir de aquí: todo va acotado por su id y el estudio, como siempre.
   const sid = member.socioId;
-  const [susRes, resRes, recRes, credRes, histRes, redRes, achProgRes, chalProgRes, txRes, citasRes, plazasRes, favRes, retoRes, recupRes, peticionesRes, pausaRes] =
-    await Promise.all([
+  const [{ data: socioRow }, lecturasDeLaSocia] = await Promise.all([
+    admin
+      .from('socios').select('*')
+      .eq('id', member.socioId).eq('studio_id', studioId).maybeSingle(),
+    Promise.all([
       admin.from('suscripciones').select('*').eq('studio_id', studioId).eq('socio_id', sid),
       admin.from('reservas').select('*').eq('studio_id', studioId).eq('socio_id', sid),
       admin.from('recibos').select('*').eq('studio_id', studioId).eq('socio_id', sid),
@@ -1235,7 +1251,26 @@ export async function fetchPublicStudioData(
       // Su pausa de membresía abierta o programada (una como mucho, lo asegura la base de datos).
       admin.from('pausas_membresia').select('desde, vuelve_el, cuota_mensual, estado')
         .eq('studio_id', studioId).eq('socio_id', sid).neq('estado', 'FINALIZADA').limit(1),
-    ]);
+    ]),
+  ]);
+
+  if (!socioRow) return { ...base, socia: null };
+
+  // Red: la divergencia ya no bloquea, pero deja rastro. Significa que el email
+  // de acceso y el de la ficha se han separado, y hay sitios que todavía
+  // asumen que van juntos (lib/portal-auth.tsx, `actualizarEmail`).
+  // `warning`, no `error`: no hay nada roto que arreglar en caliente.
+  if ((socioRow.email ?? '').trim().toLowerCase() !== member.email.trim().toLowerCase()) {
+    capturarMensaje(
+      'fetchPublicStudioData: el email de la ficha no coincide con el de la sesión',
+      'warning',
+      // Sin emails ni nombre: es PII. Con los ids se localiza la fila.
+      { tags: { area: 'portal-socia' }, extra: { studioId, socioId: member.socioId } },
+    );
+  }
+
+  const [susRes, resRes, recRes, credRes, histRes, redRes, achProgRes, chalProgRes, txRes, citasRes, plazasRes, favRes, retoRes, recupRes, peticionesRes, pausaRes] =
+    lecturasDeLaSocia;
 
   // ⚠️ Si falla alguna de las lecturas de las que sale «no tiene nada» (suscripciones, reservas, clases fijas,
   // recuperaciones, citas), se dice: la app daría la bienvenida —«Bienvenida a X», «Aún no has venido a ninguna clase»—
@@ -1254,31 +1289,35 @@ export async function fetchPublicStudioData(
   // renovación sin tarjeta tampoco, ver `renovacionPorPagar` abajo), que es lo seguro con dinero de por medio. Las
   // lecturas viven en `contextoCobroAlumna`: las mismas que usan `/api/public/renovar-plan` y el aviso del cron.
   const recibosAlumna = (recRes.data ?? []) as unknown as FilaReciboAlumna[];
-  const ctxCobro = recRes.error ? null : await contextoCobroAlumna(admin, {
-    studioId, socioId: sid, estudio: studioRow as unknown as EstudioCobroAlumna,
-    socio: socioRow as unknown as SocioMetodoPago, recibos: recibosAlumna, hoy: hoyEnEstudio(),
-  });
+  // Las tres últimas lecturas (quién cobra sus recibos, si el estudio cobra en
+  // línea y sus facturas) no dependen entre sí: van a la vez (8-dic-2026).
+  const misRecibos = (recRes.data ?? []).map(mapRecibo);
+  const misReciboIds = misRecibos.map(r => r.id);
+  const [ctxCobro, cobraEnLinea, { data: facData }] = await Promise.all([
+    (async () => recRes.error ? null : await contextoCobroAlumna(admin, {
+      studioId, socioId: sid, estudio: studioRow as unknown as EstudioCobroAlumna,
+      socio: socioRow as unknown as SocioMetodoPago, recibos: recibosAlumna, hoy: hoyEnEstudio(),
+    }))(),
+    // ¿Cobra online? Su cuenta de Stripe o, autoalojado, su cuenta de Mercado Pago (panel o servidor).
+    (async () => Boolean(studioRow.stripe_account_id) || await estudioCobraConMercadoPago(admin, studioId))(),
+    // Facturas no tiene socio_id directo, pero SÍ recibo_id: antes se traía la
+    // tabla ENTERA del estudio para filtrarla en el cliente por reciboId. Con
+    // PostgREST truncando a 1000 filas por defecto, una socia de un estudio con
+    // más de 1000 facturas históricas podía dejar de ver algunas de las suyas
+    // (auditoría 2026-07-29, hallazgo 2.3) — y de paso se traía miles de filas
+    // ajenas para tirar casi todas. Filtrando por sus propios recibo_id, la
+    // consulta nunca puede rozar ese límite (acotada al historial de UNA socia).
+    // El corto-circuito con longitud 0 no es por corrección (`.in()` con un array
+    // vacío ya devuelve cero filas en PostgREST), es a propósito para no gastar
+    // un viaje de red entero en una socia recién dada de alta que aún no tiene
+    // ningún recibo.
+    misReciboIds.length > 0
+      ? admin.from('facturas').select('*').eq('studio_id', studioId).in('recibo_id', misReciboIds)
+      : Promise.resolve({ data: [] as RowFacturas[] }),
+  ]);
   const lecturaCobroOk = ctxCobro !== null;
   const cobrosDeSusRecibos = ctxCobro ? cobrosDeRecibosAlumna(recibosAlumna, ctxCobro) : {};
 
-  // ¿Cobra online? Su cuenta de Stripe o, autoalojado, su cuenta de Mercado Pago (panel o servidor).
-  const cobraEnLinea = Boolean(studioRow.stripe_account_id) || await estudioCobraConMercadoPago(admin, studioId);
-  const misRecibos = (recRes.data ?? []).map(mapRecibo);
-  const misReciboIds = misRecibos.map(r => r.id);
-  // Facturas no tiene socio_id directo, pero SÍ recibo_id: antes se traía la
-  // tabla ENTERA del estudio para filtrarla en el cliente por reciboId. Con
-  // PostgREST truncando a 1000 filas por defecto, una socia de un estudio con
-  // más de 1000 facturas históricas podía dejar de ver algunas de las suyas
-  // (auditoría 2026-07-29, hallazgo 2.3) — y de paso se traía miles de filas
-  // ajenas para tirar casi todas. Filtrando por sus propios recibo_id, la
-  // consulta nunca puede rozar ese límite (acotada al historial de UNA socia).
-  // El corto-circuito con longitud 0 no es por corrección (`.in()` con un array
-  // vacío ya devuelve cero filas en PostgREST), es a propósito para no gastar
-  // un viaje de red entero en una socia recién dada de alta que aún no tiene
-  // ningún recibo.
-  const { data: facData } = misReciboIds.length > 0
-    ? await admin.from('facturas').select('*').eq('studio_id', studioId).in('recibo_id', misReciboIds)
-    : { data: [] as RowFacturas[] };
 
   return {
     ...base,

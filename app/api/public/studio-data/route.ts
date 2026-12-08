@@ -48,14 +48,23 @@ export async function POST(req: NextRequest) {
   // mismo que a una visitante: el catálogo público, que `/reservar` y el widget
   // necesitan igual, y nada personal. `segundoPasoPendiente` es para que la app
   // no lo pinte como «sin sesión».
-  const conPaso = await usuarioSupabaseConPaso(req);
-  const user = conPaso?.paso === 'ok' ? conPaso.usuario : null;
-  const segundoPasoPendiente = conPaso?.paso === 'doble_factor';
+  //
+  // Rendimiento (8-dic-2026): la comprobación del token NO se espera aquí. Se le
+  // pasa la promesa a `fetchPublicStudioData`, que la espera justo donde
+  // necesita a la socia: así GoTrue y la búsqueda del estudio por slug van a la
+  // vez. El `.catch` vacío solo evita un rechazo sin atender mientras tanto; el
+  // `await` de más abajo sigue lanzando el error.
+  const conPasoPromesa = usuarioSupabaseConPaso(req);
+  const sociaPromesa = conPasoPromesa.then((conPaso) => (conPaso?.paso === 'ok'
+    ? { authUserId: conPaso.usuario.userId, email: conPaso.usuario.email }
+    : undefined));
+  conPasoPromesa.catch(() => {});
+  sociaPromesa.catch(() => {});
 
   try {
     const data = await fetchPublicStudioData(
       slug,
-      user ? { authUserId: user.userId, email: user.email } : undefined,
+      sociaPromesa,
       // Con la página oculta, sin este pase solo se devuelve el aviso (ver
       // `catalogoPaginaOculta`). Desde la web del estudio no llega nunca.
       { liviano, paseAcceso: (studioId) => req.cookies.get(nombreCookieAcceso(studioId))?.value },
@@ -63,6 +72,7 @@ export async function POST(req: NextRequest) {
     if (!data) {
       return conCorsWidget(req, NextResponse.json({ error: 'Estudio no encontrado' }, { status: 404 }));
     }
+    const segundoPasoPendiente = (await conPasoPromesa)?.paso === 'doble_factor';
     // Con la página oculta no hay `studio` (`catalogoPaginaOculta`): tampoco estilo.
     const studio = (data as { studio?: { id?: unknown; colorPrimario?: unknown } }).studio;
     if (conEstilo && typeof studio?.id === 'string') {
