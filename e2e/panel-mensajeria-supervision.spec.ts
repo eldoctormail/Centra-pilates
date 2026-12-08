@@ -28,6 +28,10 @@ const HILO_EQUIPO = {
   solo_lectura: true,
 };
 
+// La pestaña lleva su número de no leídos («Conversaciones 1») desde que el
+// globito se enciende al momento: el nombre accesible incluye la cifra.
+const CONVERSACIONES = /^Conversaciones(\s*\d+)?$/;
+
 test('la propietaria lee los hilos de su equipo con clientes sin poder escribir en ellos', async ({ page }) => {
   await montar(page);
   const ambitos: string[] = [];
@@ -50,7 +54,7 @@ test('la propietaria lee los hilos de su equipo con clientes sin poder escribir 
 
   await ir(page, 'mensajeria');
   // `/mensajeria` abre en otra pestaña: primero «Conversaciones», luego el ámbito.
-  await page.getByRole('button', { name: 'Conversaciones', exact: true }).click({ timeout: 30_000 });
+  await page.getByRole('button', { name: CONVERSACIONES }).click({ timeout: 30_000 });
   await page.getByRole('tab', { name: 'Equipo con clientes' }).click({ timeout: 30_000 });
   await page.getByRole('listitem').filter({ hasText: PREGUNTA }).click({ timeout: 30_000 });
 
@@ -104,7 +108,7 @@ test('el enlace del aviso de un mensaje abre ese hilo en «Conversaciones»', as
 
   // El hilo abierto es el único sitio con compositor: la bandeja sola no lo tiene.
   await expect(page.getByRole('textbox', { name: 'Mensaje' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('button', { name: 'Conversaciones', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: CONVERSACIONES })).toBeVisible();
   expect(cuenta.bandeja).toBeGreaterThan(0);
   await expect.poll(() => cuenta.mensajesCargados, { timeout: 15_000 }).toBeGreaterThan(0);
   // Abrirlo lo marca leído (y con él, su aviso en la campana).

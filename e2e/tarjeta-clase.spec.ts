@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
-import { montar, ir } from './panel-sembrado';
+import { montar, ir, respuestaCalendario } from './panel-sembrado';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // P3.11 — qué se ve de cada alumna en la lista de una clase (diseño 22), tras
@@ -80,11 +80,14 @@ async function abrirClase(page: Page, o: {
     // De prueba y sin más reservas que esta: su primera vez.
     socia('soc-3', 'Carmen', 'Del Río Sánchez', 'PRUEBA', manana),
   ]));
-  await page.route('**/rest/v1/reservas**', (r) => json(r, [
+  const reservas = [
     reserva('res-maria', 'soc-1', { bono_suscripcion_id: 'sus-1' }),
     reserva('res-laura', 'soc-2', { confirmacion_pedida_en: '2026-09-01T10:00:00Z' }),
     reserva('res-carmen', 'soc-3'),
-  ]));
+  ];
+  await page.route('**/rest/v1/reservas**', (r) => json(r, reservas));
+  // Lo mismo por /api/calendario: la clase suma las dos fuentes.
+  await page.route((u) => u.pathname === '/api/calendario', (r) => json(r, respuestaCalendario(reservas)));
   await page.route('**/rest/v1/notas_internas**', (r) => json(r, [{
     id: 'nota-1', studio_id: STUDIO_ID, socio_id: 'soc-1', texto: 'Trae su propia esterilla', tipo: 'NOTA',
     creado_en: '2026-09-01T09:00:00Z', autor_uid: UID, visibilidad: 'EQUIPO', fijada: true, editada_en: null,

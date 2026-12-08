@@ -12,14 +12,40 @@ import type { Reserva } from '../types.ts';
 // primera y no a la segunda: la rejilla decía 1/8 y la clase, «Nadie anotada
 // todavía». Aquí se suman: lo que tiene el contexto se queda como está (lleva lo
 // optimista del propio mostrador) y lo que solo trae la vista se añade.
+//
+// «Lo mismo» no es solo el mismo id: una alumna tiene UNA reserva activa por
+// clase (índice `uq_reserva_activa_socio_sesion`), así que si el contexto ya la
+// tiene activa en esa clase, la de la vista es la misma persona y no se suma.
+// Sin esto, dos fuentes que no comparten id (un mock, o una reserva rehecha)
+// pintaban a la alumna dos veces en la lista.
+
+/** Los estados que cuenta el índice único de la base (migr 20260730192445). */
+const ACTIVA = new Set<Reserva['estado']>(['CONFIRMADA', 'LISTA_ESPERA', 'ASISTIDA', 'PENDIENTE_APROBACION']);
+
+const claveActiva = (r: Reserva) =>
+  r.socioId && ACTIVA.has(r.estado) ? `${r.sesionId}|${r.socioId}` : null;
+
+function yaEnElContexto(delContexto: readonly Reserva[]) {
+  const ids = new Set(delContexto.map(r => r.id));
+  const activas = new Set<string>();
+  for (const r of delContexto) {
+    const k = claveActiva(r);
+    if (k) activas.add(k);
+  }
+  return (r: Reserva) => {
+    if (ids.has(r.id)) return true;
+    const k = claveActiva(r);
+    return k !== null && activas.has(k);
+  };
+}
 
 export function unirReservasDeLaVista(
   delContexto: readonly Reserva[],
   deLaVista: readonly Reserva[] | null | undefined,
 ): Reserva[] {
   if (!deLaVista || deLaVista.length === 0) return delContexto as Reserva[];
-  const conocidas = new Set(delContexto.map(r => r.id));
-  const nuevas = deLaVista.filter(r => !conocidas.has(r.id));
+  const conocida = yaEnElContexto(delContexto);
+  const nuevas = deLaVista.filter(r => !conocida(r));
   return nuevas.length === 0 ? (delContexto as Reserva[]) : [...delContexto, ...nuevas];
 }
 
@@ -32,11 +58,11 @@ export function faltanEnElContexto(
   deLaVista: readonly Reserva[] | null | undefined,
 ): string[] {
   if (!deLaVista) return [];
-  const conocidas = new Set(delContexto.map(r => r.id));
+  const conocida = yaEnElContexto(delContexto);
   const faltan = new Set<string>();
   for (const r of deLaVista) {
     if (r.estado === 'CANCELADA') continue;
-    if (!conocidas.has(r.id)) faltan.add(`r:${r.id}`);
+    if (!conocida(r)) faltan.add(`r:${r.id}`);
     if (r.socioId && !r.nombreExterno && !sociosIds.has(r.socioId)) faltan.add(`s:${r.socioId}`);
   }
   return [...faltan].sort();
