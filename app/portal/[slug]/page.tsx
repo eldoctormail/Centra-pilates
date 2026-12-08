@@ -37,6 +37,10 @@ import { TirarParaActualizar } from '@/components/student/ui/TirarParaActualizar
 import { clasesConPlazaProximas, esRecienLlegada } from '@/lib/student/momento-inicio';
 import { PrimeraClaseCard } from '@/components/student/domain/PrimeraClaseCard';
 import { QueTalLaClase } from '@/components/student/domain/QueTalLaClase';
+import { useCapaNueva } from '@/lib/student/use-capa-nueva';
+import { InicioNuevo } from '@/components/student/domain/InicioNuevo';
+import { nombreCreditos } from '@/lib/creditos-nombre';
+import { barraDePremios, siguientePremio } from '@/lib/student/gamificacion';
 
 // Inicio: copia de la maqueta de los cuatro iPhones (fundador, 19-oct-2026). Ver el comentario del `return`.
 //
@@ -148,6 +152,7 @@ export default function InicioPage() {
   // por un fallo de lectura) NO: con la duda, Inicio queda como siempre. La vista previa del panel enseña a propósito
   // la de una recién llegada, que es como la vería una alumna nueva.
   const vistaPrevia = useEnVistaPreviaDelPanel();
+  const nueva = useCapaNueva();
   const recienLlegada = !!data && (vistaPrevia || esRecienLlegada(data.huella, hoy));
   const primera = data && recienLlegada ? clasesConPlazaProximas(data.clases, data.reservas, hoy, ahoraMs) : null;
   // «Lo tuyo»: con algo que contar (cuota, bono, clase fija o recuperaciones). Sin nada de eso, la línea «Sin cuota ni
@@ -188,7 +193,7 @@ export default function InicioPage() {
     <StudentShell conLema vistaPrevia>
       <TirarParaActualizar onRefrescar={actualizar} />
       <div className="px" style={{ display: 'flex', flexDirection: 'column', gap: 18, paddingTop: 6, paddingBottom: 8 }}>
-        <h1 className="saludo-inicio a-up" suppressHydrationWarning>{nombrePila ? `Hola, ${nombrePila}` : 'Hola'}</h1>
+        {!nueva && <h1 className="saludo-inicio a-up" suppressHydrationWarning>{nombrePila ? `Hola, ${nombrePila}` : 'Hola'}</h1>}
 
         {estado === 'loading' && (
           <>
@@ -207,7 +212,27 @@ export default function InicioPage() {
             {/* La recién llegada (P03): la valoración inicial va DELANTE de su primera clase; es lo que el estudio espera de
                 ella. A las demás, debajo de las baldosas. */}
             {valoracionDelante && <ValoracionCard studioId={estudio.id} href={href('/valoracion')} />}
-            {proxima ? (
+            {nueva ? (
+              <InicioNuevo
+                proxima={proxima ? { clase: proxima.c, instructora: data.instructoras.find((i) => i.id === proxima.c.instructoraId), reservaId: proxima.r.id } : null}
+                hoy={hoy}
+                primeraClase={!proxima && recienLlegada && !!primera}
+                fidelidad={gamificacion?.hay ? {
+                  href: href('/logros'), saldo: gamificacion.saldo, moneda: nombreCreditos(estudio.creditosNombre),
+                  frase: siguientePremio(gamificacion.recompensas, nombreCreditos(estudio.creditosNombre)),
+                  ...barraDePremios(gamificacion.recompensas, gamificacion.saldo),
+                } : null}
+                filas={[
+                  { href: href('/mis-reservas'), icono: 'actividad', label: 'Actividad' },
+                  { href: href('/bonos'), icono: 'bono', label: 'Mi pack', valor: loTengo?.cuota?.nombre ?? (loTengo?.saldo ? `${loTengo.sesionesEnBonos} ${loTengo.sesionesEnBonos === 1 ? 'clase' : 'clases'}` : undefined) },
+                  { href: `${href('/reservar')}?filtro=Favoritas`, icono: 'favorito', label: 'Favoritos' },
+                  { href: href('/instructoras'), icono: 'instructoras', label: 'Instructoras' },
+                  { href: href('/perfil'), icono: 'perfil', label: 'Perfil' },
+                ]}
+              />
+            ) : null}
+
+            {!nueva && (proxima ? (
               <TarjetaProximaClase
                 reserva={proxima.r} clase={proxima.c} hoy={hoy} href={href}
                 instructora={data.instructoras.find((i) => i.id === proxima.c.instructoraId)}
@@ -223,6 +248,12 @@ export default function InicioPage() {
               />
             ) : (
               <ProximaClaseVacia huecosHoy={libresHoy.length} hrefReservar={href('/reservar')} />
+            ))}
+            {nueva && !proxima && recienLlegada && primera && (
+              <PrimeraClaseCard
+                estudio={estudio.nombre} genero={data.alumna?.genero} clasesConPlaza={primera.total} soloConBono={primera.soloConBono}
+                hrefReservar={href('/reservar')} hrefPrecios={data.hayAlgoALaVenta ? href('/comprar') : null}
+              />
             )}
 
             {/* El mensaje que el estudio destaca (decisión 11A): solo si lo ha escrito. */}
@@ -231,12 +262,14 @@ export default function InicioPage() {
             {/* Oferta relámpago del estudio: solo si hay una en marcha hoy. */}
             {data.hayAlgoALaVenta && <CartelOferta slug={estudio.slug} hrefTienda={href('/comprar')} />}
 
-            <BaldosasInicio
-              hrefReservar={href('/reservar')}
-              hrefMiPlan={href('/bonos')}
-              hrefComunidad={href('/comunidad')}
-              hrefFavoritas={`${href('/reservar')}?filtro=Favoritas`}
-            />
+            {!nueva && (
+              <BaldosasInicio
+                hrefReservar={href('/reservar')}
+                hrefMiPlan={href('/bonos')}
+                hrefComunidad={href('/comunidad')}
+                hrefFavoritas={`${href('/reservar')}?filtro=Favoritas`}
+              />
+            )}
 
             {hayQuePagar && loTuyo}
             {!valoracionDelante && <ValoracionCard studioId={estudio.id} href={href('/valoracion')} />}

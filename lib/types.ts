@@ -153,6 +153,8 @@ export interface Studio {
   // en /network/estudios, donde puede encontrarlo alguien que no lo conocía
   // todavía. Sin RLS propia: hereda las políticas ya existentes de studios.
   visibleEnNetwork: boolean;
+  /** Sale en «Descubrir» de la app Centra. De serie sí. */
+  visibleEnApp: boolean;
   creadoEn: string;
   stripeAccountId: string | null;
   googleCalendarEmail: string | null;
@@ -1963,6 +1965,8 @@ export interface VideoOnDemand {
 }
 
 export interface PostComunidad {
+  /** El estudio lo ha sacado a la app Centra (solo lo escribe el servidor, al publicar). */
+  visibleFuera?: boolean;
   id: string;
   studioId: string;
   autorId: string | null;

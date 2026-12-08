@@ -2064,6 +2064,50 @@ filas de 30 px pegadas, ⌘B / Ctrl B para plegar, tarjeta de vistas o rótulo a
 - No se copian iconos, fuentes ni hojas de estilo de Shopify: solo medidas y comportamiento, con recursos propios.
 - Lo vigilan `e2e/menu-lateral.spec.ts` y `e2e/shell-nuevo-captura.spec.ts`. La vista de Configuración va aparte.
 
+## La app Tentare: descubrir y gestionar (7-dic-2026, decisiones del fundador)
+
+- **Descubrir** (`/app/descubrir`, quien aún no va a ningún estudio): salen los estudios con dirección, alguien en el
+  equipo y alguna clase por delante (`faltaParaSalir`, 8-dic-2026; antes salían todos) y cada uno puede quitarse
+  (`studios.visible_en_app`, encendido de serie; tampoco los de demostración ni con la página pública oculta). Solo lo que ya
+  es público en `/reservar`. Una app de un solo estudio nunca enseña otros.
+- **Gestionar** (`/app/gestion`): la propietaria ve LA MISMA pantalla que una clienta y la edita ahí (`components/app-descubrir/Ficha.tsx`
+  es una sola para las dos). No es un menú aparte ni el panel: no volver a proponerlo. Usa la sesión del panel (RLS) y no lleva
+  ninguna pantalla de pago (Apple).
+
+## Estudio en pausa por abandono (8-dic-2026, decisión del fundador)
+
+Si nadie del equipo entra en 30 días, el estudio sale del buscador y no acepta reservas ni compras públicas; vuelve solo
+cuando alguien entra. Aviso por correo a los 21. Quien paga y las demos, nunca; la actividad de alumnas no cuenta. La regla
+vive en `estudios_en_pausa()` y la aplica la puerta de siempre (`paginaCerradaParaPeticion`). Escribir al estudio y pagar
+un recibo que se debe siguen abiertos. ⚠️ Un panel cerrado por el límite gratis NO pausa a sus alumnas (decisión del 16-oct).
+
+## La capa global de la app Tentare (8-dic-2026)
+
+**Un solo camino** (decisión del fundador: «ni registrarse, ni entrar, ni buscar… todo es un caos»): `/app` (bienvenida,
+iniciar sesión y crear cuenta CON contraseña, y código, según su maqueta: `components/app-entrada/AccesoNuevo.tsx`; el código
+sigue siendo la salida de quien no tiene contraseña) → su estudio si es uno, o `/app/inicio` → `/app/buscar` (campo y lista) → `/app/buscar/<slug>` → tocar una
+clase la abre en `/portal/<slug>`, que pide entrar o unirse y vuelve a ella. Apagado de serie:
+`NEXT_PUBLIC_APP_CAPA_GLOBAL=on`, o `/app?nueva=1` en un móvil para probarlo (`lib/app-nativa/capa-global.ts`).
+Al encenderlo para todos se borran la bienvenida, `/app/descubrir` y `/app/estudio/<slug>`; no añadas nada en ellas.
+Sin ningún estudio, tras el código del correo va `/app/codigo` (código del estudio, buscarlo o escanear su QR; «No tengo
+estudio» → Buscar). El código sale del id (`codigo-estudio.ts`, sin columna; no se puede cambiar) y el panel solo lo enseña
+con el interruptor en `on`. Buscar lleva el mapa de Apple (MapKit JS) solo con `NEXT_PUBLIC_MAPKIT_TOKEN` (token restringido
+al dominio, lo crea el fundador); las direcciones se sitúan en el móvil, sin escribir en la BD.
+**Estilo:** blanco, fotos grandes y listas; sin cajas con borde, ilustraciones ni degradados (rechazó unas maquetas «muy IA»
+y, después, la versión de solo listas: «muy básico»). Un estudio solo enseña SU foto como portada; sin ella, su color.
+
+**Dentro del estudio, la misma capa** (aprobado el 8-dic-2026 mirando Momence lado a lado): cabecera del estudio con
+«Mensaje» y su QR, secciones arriba (Inicio, Clases, Bonos, Comunidad) y **sin barra abajo**; Actividad, bono, fidelidad,
+favoritos, instructoras y perfil se abren desde Inicio. Va tras el mismo interruptor (`useCapaNueva`, `data-capa="nueva"`,
+`student-nuevo.css`); apagado, la app de la alumna es la de siempre. Rechazó antes una capa de solo estilos sobre las
+pantallas viejas: un rediseño copia la estructura de una app real y se enseña al lado antes de programar.
+
+**Fuera del estudio solo sale lo que el estudio marca** (8-dic-2026): `posts_comunidad.visible_fuera` (de serie `false`,
+solo audiencia «Todas», la escribe SOLO el servidor) y `estudios_seguidos` (seguir no crea ficha ni da datos al estudio; el
+panel solo ve cuántas cuentas). En el panel, «fuera» solo aparece con `NEXT_PUBLIC_APP_CAPA_GLOBAL=on`.
+**La cifra de seguidores es pública** (fundador, 8-dic-2026; quiénes, nunca) y solo se sigue con cuenta de Tentare. Lo que se
+comparte de un estudio es su ficha pública `/estudios/<slug>`.
+
 ## Tentare Brain = Decision OS (no construir uno nuevo)
 
 El "Tentare Brain" es `lib/decision/`, que ya existe y corre dos veces al día

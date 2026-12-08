@@ -511,6 +511,8 @@ export interface RowPostsComunidad {
   evento_aforo: number | null;
   // migr 20260826095321.
   evento_lugar: string | null;
+  // migr 20261208124723.
+  visible_fuera: boolean | null;
 }
 
 export interface RowPreferenciasSocio {
@@ -1206,6 +1208,8 @@ export interface RowStudios {
   transferencia_banco: string | null;
   // migr 20261207180516.
   pausa_cuota_mensual: number | null;
+  // migr 20261207190421.
+  visible_en_app: boolean | null;
   // migr 20261208150000.
   asistencia_huella: boolean | null;
 }
@@ -4422,6 +4426,8 @@ export interface RowEstudioMarcasUso {
   app_dia: string | null;
   panel_origen: string | null;
   actualizado_en: string;
+  // migr 20261208123324.
+  pausa_avisada_dia: string | null;
 }
 
 export interface RowEstudioSituacionDiaria {
@@ -4885,6 +4891,12 @@ export interface RowVentasOferta {
   canal: string;
   importe: number;
   fecha: string;
+  creado_en: string;
+}
+
+export interface RowEstudiosSeguidos {
+  auth_user_id: string;
+  studio_id: string;
   creado_en: string;
 }
 
@@ -5758,6 +5770,7 @@ export type PostsComunidadInsert = {
   evento_fecha?: string | null | null;
   evento_aforo?: number | null | null;
   evento_lugar?: string | null | null;
+  visible_fuera?: boolean | null | null;
 }
 
 export type PostsComunidadUpdate = {
@@ -5777,6 +5790,7 @@ export type PostsComunidadUpdate = {
   evento_fecha?: string | null | null;
   evento_aforo?: number | null | null;
   evento_lugar?: string | null | null;
+  visible_fuera?: boolean | null | null;
 }
 
 export type PreferenciasSocioInsert = {
@@ -6468,6 +6482,7 @@ export type StudiosInsert = {
   transferencia_titular?: string | null | null;
   transferencia_banco?: string | null | null;
   pausa_cuota_mensual?: number | null | null;
+  visible_en_app?: boolean | null | null;
   asistencia_huella?: boolean | null | null;
 }
 
@@ -6656,6 +6671,7 @@ export type StudiosUpdate = {
   transferencia_titular?: string | null | null;
   transferencia_banco?: string | null | null;
   pausa_cuota_mensual?: number | null | null;
+  visible_en_app?: boolean | null | null;
   asistencia_huella?: boolean | null | null;
 }
 
@@ -12659,6 +12675,7 @@ export type EstudioMarcasUsoInsert = {
   app_dia?: string | null | null;
   panel_origen?: string | null | null;
   actualizado_en?: string | null;
+  pausa_avisada_dia?: string | null | null;
 }
 
 export type EstudioMarcasUsoUpdate = {
@@ -12667,6 +12684,7 @@ export type EstudioMarcasUsoUpdate = {
   app_dia?: string | null | null;
   panel_origen?: string | null | null;
   actualizado_en?: string | null;
+  pausa_avisada_dia?: string | null | null;
 }
 
 export type EstudioSituacionDiariaInsert = {
@@ -13558,6 +13576,18 @@ export type VentasOfertaUpdate = {
   canal?: string | null;
   importe?: number | null;
   fecha?: string | null;
+  creado_en?: string | null;
+}
+
+export type EstudiosSeguidosInsert = {
+  auth_user_id?: string | null;
+  studio_id?: string | null;
+  creado_en?: string | null;
+}
+
+export type EstudiosSeguidosUpdate = {
+  auth_user_id?: string | null;
+  studio_id?: string | null;
   creado_en?: string | null;
 }
 
@@ -15127,6 +15157,11 @@ export type Database = {
         Row: RowVentasOferta;
         Insert: VentasOfertaInsert;
         Update: VentasOfertaUpdate;
+      };
+      estudios_seguidos: {
+        Row: RowEstudiosSeguidos;
+        Insert: EstudiosSeguidosInsert;
+        Update: EstudiosSeguidosUpdate;
       };
       huella_equipos: {
         Row: RowHuellaEquipos;
