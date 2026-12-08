@@ -504,7 +504,7 @@ export function HiloVista({
         </div>
       ) : (
         <div className="flex items-end gap-2 px-3 py-3 border-t border-border shrink-0">
-          <div className="flex-1 min-w-0 rounded-2xl border border-border bg-card focus-within:border-brand transition-colors">
+          <div data-campo-foco className="flex-1 min-w-0 rounded-2xl border border-border bg-card focus-within:border-brand transition-colors">
             <textarea
               ref={areaRef}
               value={cuerpo}

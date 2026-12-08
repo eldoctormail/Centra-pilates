@@ -2050,7 +2050,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                         {SIN_CONSENTIMIENTO_SALUD} Hasta entonces no se pueden crear ni consultar sus notas de sesión.
                       </p>
                     )}
-                    <div className="rounded-xl border border-border overflow-hidden focus-within:border-foreground transition-colors mb-3">
+                    <div data-campo-foco className="rounded-xl border border-border overflow-hidden focus-within:border-foreground transition-colors mb-3">
                       <textarea
                         rows={3}
                         placeholder='Ej: "Hoy mejoró la alineación en el roll-up. Sigue con tensión cervical. Próxima sesión: movilidad torácica. Ejercicios de respiración para casa."'
