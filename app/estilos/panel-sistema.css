@@ -198,7 +198,11 @@
   transition: box-shadow var(--pn-dur-150) var(--pn-ease);
 }
 .panel-app[data-shell-nuevo]:not(.dark) :is(textarea, select):not([class*='bg-transparent']):hover { box-shadow: var(--pn-sombra-control-hover); }
-.panel-app[data-shell-nuevo] :is(textarea, select):focus-visible { outline: 2px solid var(--pn-foco); outline-offset: 1px; }
+.panel-app[data-shell-nuevo] :is(textarea, select):not([class*='bg-transparent']):focus-visible { outline: 2px solid var(--pn-foco); outline-offset: 1px; }
+/* Un campo transparente vive dentro de una caja redondeada que hace de campo (la respuesta de Conversaciones, notas…):
+   el anillo va en esa caja (`data-campo-foco`), que tiene la forma; en el propio textarea salía un rectángulo encima. */
+.panel-app[data-shell-nuevo] textarea[class*='bg-transparent']:focus-visible { outline: none; }
+.panel-app[data-shell-nuevo] [data-campo-foco]:has(textarea:focus-visible) { outline: 2px solid var(--pn-foco); outline-offset: 1px; }
 @media (max-width: 767px) {
   .panel-app[data-shell-nuevo] :is(textarea, select) { font-size: 16px; }
 }

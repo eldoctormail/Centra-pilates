@@ -96,7 +96,7 @@ export function NotasDelEquipo({ socioId, notas, rol, autoras, hoyISO, ella = 'e
 
   return (
     <TarjetaFicha titulo="Notas del equipo" icono={<StickyNote size={16} />}>
-      <div className="rounded-xl border border-input bg-card transition-colors focus-within:border-foreground">
+      <div data-campo-foco className="rounded-xl border border-input bg-card transition-colors focus-within:border-foreground">
         <textarea
           rows={2}
           value={texto}
