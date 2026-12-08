@@ -1108,7 +1108,6 @@ export interface RowStudios {
   preguntas_alta_activas: boolean | null;
   // migr 20260927235435.
   control_acceso_qr: boolean | null;
-  asistencia_huella: boolean;
   // migr 20260928204621.
   zona_horaria: string | null;
   // migr 20260929112340.
@@ -1207,6 +1206,8 @@ export interface RowStudios {
   transferencia_banco: string | null;
   // migr 20261207180516.
   pausa_cuota_mensual: number | null;
+  // migr 20261208150000.
+  asistencia_huella: boolean | null;
 }
 
 export interface RowSuscripciones {
@@ -3690,45 +3691,13 @@ export interface RowAccesosEscaneos {
   socio_id: string | null;
   sesion_id: string | null;
   reserva_id: string | null;
-  actor_uid: string | null;
+  actor_uid: string;
   actor_rol: string;
   origen: string;
   resultado: string;
   motivo: string;
   decision: string | null;
   decision_de: number | null;
-  asistencia_marcada: boolean;
-}
-
-export interface RowHuellaEquipos {
-  id: string;
-  studio_id: string;
-  numero_serie: string;
-  nombre: string;
-  token_hash: string | null;
-  activo: boolean;
-  creado_en: string;
-  ultimo_contacto_en: string | null;
-}
-
-export interface RowHuellaVinculos {
-  studio_id: string;
-  pin: string;
-  socio_id: string;
-  creado_en: string;
-}
-
-export interface RowHuellaMarcaciones {
-  id: number;
-  studio_id: string;
-  fuente: string;
-  pin: string;
-  marcada_en: string;
-  recibida_en: string;
-  socio_id: string | null;
-  escaneo_id: number | null;
-  resultado: string | null;
-  motivo: string | null;
   asistencia_marcada: boolean;
 }
 
@@ -4917,6 +4886,38 @@ export interface RowVentasOferta {
   importe: number;
   fecha: string;
   creado_en: string;
+}
+
+export interface RowHuellaEquipos {
+  id: string;
+  studio_id: string;
+  numero_serie: string;
+  nombre: string;
+  token_hash: string | null;
+  activo: boolean;
+  creado_en: string;
+  ultimo_contacto_en: string | null;
+}
+
+export interface RowHuellaVinculos {
+  studio_id: string;
+  pin: string;
+  socio_id: string;
+  creado_en: string;
+}
+
+export interface RowHuellaMarcaciones {
+  id: number;
+  studio_id: string;
+  fuente: string;
+  pin: string;
+  marcada_en: string;
+  recibida_en: string;
+  socio_id: string | null;
+  escaneo_id: number | null;
+  resultado: string | null;
+  motivo: string | null;
+  asistencia_marcada: boolean;
 }
 
 
@@ -6418,7 +6419,6 @@ export type StudiosInsert = {
   es_demo?: boolean | null | null;
   preguntas_alta_activas?: boolean | null | null;
   control_acceso_qr?: boolean | null | null;
-  asistencia_huella?: boolean | null;
   zona_horaria?: string | null | null;
   cobro_dia_1_activo?: boolean | null | null;
   modo_facturacion?: string | null | null;
@@ -6468,6 +6468,7 @@ export type StudiosInsert = {
   transferencia_titular?: string | null | null;
   transferencia_banco?: string | null | null;
   pausa_cuota_mensual?: number | null | null;
+  asistencia_huella?: boolean | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6606,7 +6607,6 @@ export type StudiosUpdate = {
   es_demo?: boolean | null | null;
   preguntas_alta_activas?: boolean | null | null;
   control_acceso_qr?: boolean | null | null;
-  asistencia_huella?: boolean | null;
   zona_horaria?: string | null | null;
   cobro_dia_1_activo?: boolean | null | null;
   modo_facturacion?: string | null | null;
@@ -6656,6 +6656,7 @@ export type StudiosUpdate = {
   transferencia_titular?: string | null | null;
   transferencia_banco?: string | null | null;
   pausa_cuota_mensual?: number | null | null;
+  asistencia_huella?: boolean | null | null;
 }
 
 export type SuscripcionesInsert = {
@@ -11224,70 +11225,6 @@ export type SociosQrAccesoUpdate = {
   revocado_por?: string | null | null;
 }
 
-export type HuellaEquiposInsert = {
-  id?: string | null;
-  studio_id?: string | null;
-  numero_serie?: string | null;
-  nombre?: string | null;
-  token_hash?: string | null;
-  activo?: boolean | null;
-  creado_en?: string | null;
-  ultimo_contacto_en?: string | null;
-}
-
-export type HuellaEquiposUpdate = {
-  id?: string | null;
-  studio_id?: string | null;
-  numero_serie?: string | null;
-  nombre?: string | null;
-  token_hash?: string | null;
-  activo?: boolean | null;
-  creado_en?: string | null;
-  ultimo_contacto_en?: string | null;
-}
-
-export type HuellaVinculosInsert = {
-  studio_id?: string | null;
-  pin?: string | null;
-  socio_id?: string | null;
-  creado_en?: string | null;
-}
-
-export type HuellaVinculosUpdate = {
-  studio_id?: string | null;
-  pin?: string | null;
-  socio_id?: string | null;
-  creado_en?: string | null;
-}
-
-export type HuellaMarcacionesInsert = {
-  id?: number | null;
-  studio_id?: string | null;
-  fuente?: string | null;
-  pin?: string | null;
-  marcada_en?: string | null;
-  recibida_en?: string | null;
-  socio_id?: string | null;
-  escaneo_id?: number | null;
-  resultado?: string | null;
-  motivo?: string | null;
-  asistencia_marcada?: boolean | null;
-}
-
-export type HuellaMarcacionesUpdate = {
-  id?: number | null;
-  studio_id?: string | null;
-  fuente?: string | null;
-  pin?: string | null;
-  marcada_en?: string | null;
-  recibida_en?: string | null;
-  socio_id?: string | null;
-  escaneo_id?: number | null;
-  resultado?: string | null;
-  motivo?: string | null;
-  asistencia_marcada?: boolean | null;
-}
-
 export type AccesosEscaneosInsert = {
   id?: number | null;
   studio_id?: string | null;
@@ -13624,6 +13561,70 @@ export type VentasOfertaUpdate = {
   creado_en?: string | null;
 }
 
+export type HuellaEquiposInsert = {
+  id?: string | null;
+  studio_id?: string | null;
+  numero_serie?: string | null;
+  nombre?: string | null;
+  token_hash?: string | null | null;
+  activo?: boolean | null;
+  creado_en?: string | null;
+  ultimo_contacto_en?: string | null | null;
+}
+
+export type HuellaEquiposUpdate = {
+  id?: string | null;
+  studio_id?: string | null;
+  numero_serie?: string | null;
+  nombre?: string | null;
+  token_hash?: string | null | null;
+  activo?: boolean | null;
+  creado_en?: string | null;
+  ultimo_contacto_en?: string | null | null;
+}
+
+export type HuellaVinculosInsert = {
+  studio_id?: string | null;
+  pin?: string | null;
+  socio_id?: string | null;
+  creado_en?: string | null;
+}
+
+export type HuellaVinculosUpdate = {
+  studio_id?: string | null;
+  pin?: string | null;
+  socio_id?: string | null;
+  creado_en?: string | null;
+}
+
+export type HuellaMarcacionesInsert = {
+  id?: number | null;
+  studio_id?: string | null;
+  fuente?: string | null;
+  pin?: string | null;
+  marcada_en?: string | null;
+  recibida_en?: string | null;
+  socio_id?: string | null | null;
+  escaneo_id?: number | null | null;
+  resultado?: string | null | null;
+  motivo?: string | null | null;
+  asistencia_marcada?: boolean | null;
+}
+
+export type HuellaMarcacionesUpdate = {
+  id?: number | null;
+  studio_id?: string | null;
+  fuente?: string | null;
+  pin?: string | null;
+  marcada_en?: string | null;
+  recibida_en?: string | null;
+  socio_id?: string | null | null;
+  escaneo_id?: number | null | null;
+  resultado?: string | null | null;
+  motivo?: string | null | null;
+  asistencia_marcada?: boolean | null;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -14712,21 +14713,6 @@ export type Database = {
         Insert: SociosQrAccesoInsert;
         Update: SociosQrAccesoUpdate;
       };
-      huella_equipos: {
-        Row: RowHuellaEquipos;
-        Insert: HuellaEquiposInsert;
-        Update: HuellaEquiposUpdate;
-      };
-      huella_vinculos: {
-        Row: RowHuellaVinculos;
-        Insert: HuellaVinculosInsert;
-        Update: HuellaVinculosUpdate;
-      };
-      huella_marcaciones: {
-        Row: RowHuellaMarcaciones;
-        Insert: HuellaMarcacionesInsert;
-        Update: HuellaMarcacionesUpdate;
-      };
       accesos_escaneos: {
         Row: RowAccesosEscaneos;
         Insert: AccesosEscaneosInsert;
@@ -15141,6 +15127,21 @@ export type Database = {
         Row: RowVentasOferta;
         Insert: VentasOfertaInsert;
         Update: VentasOfertaUpdate;
+      };
+      huella_equipos: {
+        Row: RowHuellaEquipos;
+        Insert: HuellaEquiposInsert;
+        Update: HuellaEquiposUpdate;
+      };
+      huella_vinculos: {
+        Row: RowHuellaVinculos;
+        Insert: HuellaVinculosInsert;
+        Update: HuellaVinculosUpdate;
+      };
+      huella_marcaciones: {
+        Row: RowHuellaMarcaciones;
+        Insert: HuellaMarcacionesInsert;
+        Update: HuellaMarcacionesUpdate;
       };
     };
   };
