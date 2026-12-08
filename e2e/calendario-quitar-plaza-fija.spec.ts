@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
-import { montar, ir } from './panel-sembrado';
+import { montar, ir, respuestaCalendario } from './panel-sembrado';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // La lista de una clase dice quién viene por su plaza fija y quién gasta una
@@ -30,11 +30,14 @@ const reserva = (id: string, socioId: string) => ({
 async function abrirClase(page: Page, cancelar: { status?: number; body: unknown }) {
   await montar(page);
   // Registradas DESPUÉS de `montar`: ganan a sus comodines.
-  await page.route('**/rest/v1/reservas**', r => json(r, [
+  const reservas = [
     reserva('res-pf-maria', 'soc-1'),
     reserva('res-laura', 'soc-2'),
     reserva('res-carmen', 'soc-3'),
-  ]));
+  ];
+  await page.route('**/rest/v1/reservas**', (r) => json(r, reservas));
+  // Lo mismo por /api/calendario: la clase suma las dos fuentes.
+  await page.route((u) => u.pathname === '/api/calendario', (r) => json(r, respuestaCalendario(reservas)));
   await page.route('**/rest/v1/recuperaciones**', r => json(r, [{
     id: 'recup-1', studio_id: STUDIO_ID, socio_id: 'soc-2', origen_reserva_id: null, motivo: null,
     caduca_el: '2026-12-31', estado: 'USADA', usada_en_reserva_id: 'res-laura', creada_en: '2026-09-01T09:00:00Z',

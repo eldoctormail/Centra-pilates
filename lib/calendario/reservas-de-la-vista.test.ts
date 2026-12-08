@@ -28,3 +28,12 @@ test('pide recargar si falta la reserva o la alumna (alta nueva desde la app)', 
   assert.deepEqual(faltanEnElContexto([r('a', 'ana')], new Set(['ana']), [r('a', 'ana')]), []);
   assert.deepEqual(faltanEnElContexto([], new Set(['ana']), [r('x', 'ana', 'CANCELADA')]), []);
 });
+
+test('la misma alumna activa en la misma clase no sale dos veces aunque el id no coincida', () => {
+  const ctx = [r('a', 'ana')];
+  assert.equal(unirReservasDeLaVista(ctx, [r('otro-id', 'ana')]), ctx);
+  assert.deepEqual(faltanEnElContexto(ctx, new Set(['ana']), [r('otro-id', 'ana')]), []);
+  // Cancelada en el contexto: la nueva de la vista sí es otra reserva.
+  const cancelada = [r('a', 'ana', 'CANCELADA')];
+  assert.deepEqual(unirReservasDeLaVista(cancelada, [r('b', 'ana')]).map(x => x.id), ['a', 'b']);
+});

@@ -369,13 +369,24 @@ const mapSesionCal = (s: typeof SESIONES[number]) => ({
 });
 
 /** Fila cruda de `reservas` → lo que devuelve `/api/calendario` (camelCase). */
-const mapReservaCal = (r: typeof RESERVAS[number]) => ({
+const mapReservaCal = (r: Omit<typeof RESERVAS[number], 'cancelada_tardia'> & { cancelada_tardia: boolean | null }) => ({
   id: r.id, studioId: r.studio_id, sesionId: r.sesion_id, socioId: r.socio_id,
   estado: r.estado, spotId: r.spot_id, posicionEspera: r.posicion_espera,
   ofertaExpiraEn: r.oferta_expira_en, checkInEn: r.check_in_en, creadoEn: r.creado_en,
   confirmacionPedidaEn: r.confirmacion_pedida_en, confirmadoEn: r.confirmado_en,
   recordatorioConfirmacionEn: r.recordatorio_confirmacion_en,
   valoracionExperiencia: r.valoracion_experiencia, canceladaTardia: r.cancelada_tardia,
+});
+
+/** Lo que contesta `/api/calendario`. Un spec que siembra SUS reservas en
+ *  `rest/v1/reservas` pasa las mismas aquí: el calendario suma las dos fuentes
+ *  (lib/calendario/reservas-de-la-vista.ts), y si no coinciden la clase enseña
+ *  las del panel sembrado además de las del spec. */
+export const respuestaCalendario = (reservas: Parameters<typeof mapReservaCal>[0][] = RESERVAS) => ({
+  sesiones: SESIONES.map(mapSesionCal), reservas: reservas.map(mapReservaCal), sustituciones: [],
+  salas: SALAS.map((s) => ({ id: s.id, studioId: STUDIO_ID, nombre: s.nombre, capacidad: s.capacidad })),
+  instructores: EQUIPO.map((e) => ({ id: e.id, studioId: STUDIO_ID, nombre: e.nombre, rol: e.rol, color: e.color, activo: e.activo })),
+  horaApertura: '07:00', horaCierre: '21:00', horarioSemana: [], rol: 'PROPIETARIO',
 });
 
 const json = (r: Route, b: unknown, s = 200) =>
@@ -431,12 +442,7 @@ export async function montar(page: Page): Promise<CoberturaPanel> {
     tiposDisponibles: ['ENVIAR_EMAIL', 'CONTACTO_MANUAL'],
     maxDiarioTope: 50,
   }));
-  await page.route((u) => u.pathname === '/api/calendario', (r) => json(r, {
-    sesiones: SESIONES.map(mapSesionCal), reservas: RESERVAS.map(mapReservaCal), sustituciones: [],
-    salas: SALAS.map((s) => ({ id: s.id, studioId: STUDIO_ID, nombre: s.nombre, capacidad: s.capacidad })),
-    instructores: EQUIPO.map((e) => ({ id: e.id, studioId: STUDIO_ID, nombre: e.nombre, rol: e.rol, color: e.color, activo: e.activo })),
-    horaApertura: '07:00', horaCierre: '21:00', horarioSemana: [], rol: 'PROPIETARIO',
-  }));
+  await page.route((u) => u.pathname === '/api/calendario', (r) => json(r, respuestaCalendario()));
 
   await page.route((u) => u.pathname === '/api/equipo/ausencias', (r) => json(r, { ausencias: [] }));
   // ⚠️ Era `{ tarifas: [{ importeHora }] }`, una forma que no existe: la ruta
