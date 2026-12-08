@@ -1504,6 +1504,7 @@ export function mapPostComunidad(r: RowPostsComunidad): PostComunidad {
     eventoFecha: r.evento_fecha ?? null,
     eventoAforo: r.evento_aforo ?? null,
     eventoLugar: r.evento_lugar ?? null,
+    visibleFuera: (r as { visible_fuera?: boolean }).visible_fuera === true,
   } as PostComunidad;
 }
 
@@ -4498,6 +4499,7 @@ export async function dbCrearPostComunidad(p: PostComunidad): Promise<PostComuni
       body: JSON.stringify({
         id: p.id, texto: p.texto, audiencia: p.audiencia, imagenUrl: p.imagenUrl ?? null,
         tipo: p.tipo, eventoFecha: p.eventoFecha ?? null, eventoAforo: p.eventoAforo ?? null, eventoLugar: p.eventoLugar ?? null,
+        visibleFuera: p.visibleFuera ?? false,
       }),
     });
     if (!res.ok) {
@@ -4578,6 +4580,23 @@ export async function dbDeletePostComunidad(id: string): Promise<boolean> {
     return false;
   } catch (e) {
     reportDbError('[dbDeletePostComunidad]', e);
+    return false;
+  }
+}
+
+/** «Dejar de enseñar fuera». Solo el servidor escribe esa marca; `false` si no lo ha hecho. */
+export async function dbOcultarFueraPost(id: string): Promise<boolean> {
+  try {
+    const res = await fetch(`/api/comunidad/posts/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', ...(await staffAuthHeader()) },
+      body: JSON.stringify({ visibleFuera: false }),
+    });
+    if (res.status === 204) return true;
+    reportDbError('[dbOcultarFueraPost]', await cuerpoDeError(res));
+    return false;
+  } catch (e) {
+    reportDbError('[dbOcultarFueraPost]', e);
     return false;
   }
 }
@@ -5259,6 +5278,7 @@ export async function dbUpdateStudio(changes: Partial<Studio>): Promise<Resultad
   if ('recuperacionSoloEnLaSemana' in changes) db.recuperacion_solo_en_la_semana = changes.recuperacionSoloEnLaSemana;
   if ('instructorasCreanClases' in changes) db.instructoras_crean_clases = changes.instructorasCreanClases;
   if ('visibleEnNetwork' in changes) db.visible_en_network = changes.visibleEnNetwork;
+  if ('visibleEnApp' in changes) db.visible_en_app = changes.visibleEnApp;
   if ('onboardingDescartadoEn' in changes) db.onboarding_descartado_en = changes.onboardingDescartadoEn;
   if ('bienvenidaVistaEn' in changes) db.bienvenida_vista_en = changes.bienvenidaVistaEn;
   if ('onbCentros' in changes) db.onb_centros = changes.onbCentros;
@@ -5617,6 +5637,7 @@ function mapStudio(r: RowStudios, horario?: RowStudioHorario[]): Studio {
     ownerAuthUserId: r.owner_auth_user_id ?? null,
     slug: r.slug ?? null,
     visibleEnNetwork: r.visible_en_network ?? false,
+    visibleEnApp: r.visible_en_app ?? true,
     creadoEn: r.creado_en,
     stripeAccountId: r.stripe_account_id ?? null,
     googleCalendarEmail: r.google_calendar_email ?? null,

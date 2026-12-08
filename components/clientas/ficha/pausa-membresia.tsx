@@ -49,10 +49,10 @@ function avisoDeReservas(r: { canceladas?: number; sinCancelar?: number } | unde
   if (r?.sinCancelar) {
     onAviso(r.sinCancelar < 0
       ? `${base}, pero no se han podido revisar sus reservas: miralas en «Próximas clases».`
-      : `${base}, pero ${r.sinCancelar} reserva(s) no se han podido cancelar: miralas en «Próximas clases».`, { variant: 'error' });
+      : `${base}, pero ${r.sinCancelar === 1 ? '1 reserva no se ha podido cancelar: mirala' : `${r.sinCancelar} reservas no se han podido cancelar: miralas`} en «Próximas clases».`, { variant: 'error' });
     return;
   }
-  onAviso(r?.canceladas ? `${base}. Se han cancelado ${r.canceladas} reserva(s), sin penalización.` : `${base}.`);
+  onAviso(r?.canceladas ? `${base}. ${r.canceladas === 1 ? 'Se ha cancelado 1 reserva' : `Se han cancelado ${r.canceladas} reservas`}, sin penalización.` : `${base}.`);
 }
 
 /** Lo que se ve dentro de la tarjeta «Plan»: la pausa abierta y las anteriores. */
@@ -259,7 +259,7 @@ export function DialogoPausa({ socioId, nombre, pausas, reservasFuturas, maxDias
 
           {aCancelar > 0 && (
             <p className="rounded-xl bg-warning/10 px-3 py-2 text-[12.5px] font-medium text-warning">
-              Se cancelan {aCancelar === 1 ? 'su reserva' : `sus ${aCancelar} reservas`} en esas fechas, sin penalización y devolviendo la sesión del pack.
+              {aCancelar === 1 ? 'Se cancela su reserva' : `Se cancelan sus ${aCancelar} reservas`} en esas fechas, sin penalización y devolviendo la sesión del pack.
             </p>
           )}
           {error && <p role="alert" className="text-[12.5px] font-medium text-destructive">{error}</p>}

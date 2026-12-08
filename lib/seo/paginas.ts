@@ -730,6 +730,18 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // Índice de /soluciones: hasta el 23-sep era un 404 aunque colgaran de él
   // tres páginas.
   {
+    path: '/estudios',
+    titulo: 'Estudios de Pilates y yoga con reserva online | Centra',
+    descripcion:
+      'Encontrá un estudio de Pilates o yoga: dirección, horario, precios y reserva online. Estudios que gestionan sus clases con Centra.',
+    grupo: 'software',
+    etiqueta: 'Estudios',
+    resumen: 'Los estudios en los que podés reservar online.',
+    prioridad: 0.7,
+    changeFrequency: 'daily',
+    relacionadas: ['/soluciones'],
+  },
+  {
     path: '/soluciones',
     titulo: 'Soluciones: Pilates, reformer y yoga | Centra',
     descripcion:
