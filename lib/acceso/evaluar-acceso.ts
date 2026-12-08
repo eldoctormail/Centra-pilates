@@ -41,6 +41,8 @@ export type MotivoAcceso =
   | 'SIN_RESERVA' | 'RESERVA_CANCELADA' | 'LISTA_ESPERA' | 'NO_ASISTIO' | 'RESERVA_OTRA_CLASE'
   | 'CLASE_CANCELADA' | 'CLASE_TERMINADA' | 'CLASE_NO_EMPEZADA' | 'SIN_CLASE_AHORA'
   | 'QR_NO_RECONOCIDO' | 'QR_SUSTITUIDO' | 'QR_OTRO_ESTUDIO'
+  // Lector de huellas: un ID que no es de ninguna clienta
+  | 'HUELLA_NO_VINCULADA'
   // Tras decidir un 🟠
   | 'APROBADA_SIN_PLAZA' | 'CLASE_YA_EMPEZADA' | 'NO_PERMITIDO';
 

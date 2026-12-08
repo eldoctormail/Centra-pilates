@@ -90,6 +90,7 @@ export function explicacionAcceso(motivo: MotivoVisible, d: DatosTexto): string 
     case 'QR_NO_RECONOCIDO': return 'No reconocemos este QR. Pedile que abra Perfil → QR de acceso en su app.';
     case 'QR_SUSTITUIDO': return 'Este QR ya no vale: lo cambió por uno nuevo. Pedile que abra el de su app.';
     case 'QR_OTRO_ESTUDIO': return 'Este QR es de otro estudio.';
+    case 'HUELLA_NO_VINCULADA': return 'Este ID del lector de huellas no está vinculado a ningún cliente. Vinculalo en Asistencia con huella.';
     case 'APROBADA_SIN_PLAZA': return 'Aprobada, pero la clase está llena: queda en lista de espera.';
     case 'CLASE_YA_EMPEZADA': return 'La clase ya había empezado: una reserva pendiente no se puede aprobar después del inicio.';
     case 'NO_PERMITIDO': return 'No se le ha permitido el acceso.';
@@ -133,6 +134,7 @@ export const MOTIVO_CORTO: Record<MotivoAcceso, string> = {
   QR_NO_RECONOCIDO: 'QR no reconocido',
   QR_SUSTITUIDO: 'QR ya sustituido',
   QR_OTRO_ESTUDIO: 'QR de otro estudio',
+  HUELLA_NO_VINCULADA: 'Huella sin vincular',
   APROBADA_SIN_PLAZA: 'Aprobada, sin lugar libre',
   CLASE_YA_EMPEZADA: 'No se pudo aprobar: clase empezada',
   NO_PERMITIDO: 'No se le dejó pasar',

@@ -94,6 +94,8 @@ export const COBERTURA_TABLAS: Record<string, { seccion: Seccion } | { excluida:
   solicitudes_derechos: { seccion: 'otros' },
   // Cada vez que el estudio leyó su QR en la puerta y qué salió (migr 20260927235435).
   accesos_escaneos: { seccion: 'otros' },
+  huella_vinculos: { seccion: 'otros' },
+  huella_marcaciones: { excluida: 'Cada marcación suya con huella ya sale en su historial de accesos (accesos_escaneos), con su resultado.' },
   // Por qué se dio de baja y cuándo volvió (migr 20261001105825).
   bajas_clienta: { seccion: 'otros' },
   pausas_membresia: { seccion: 'otros' },
@@ -278,7 +280,7 @@ export async function exportarDatosSocia(db: LectorBd, o: OpcionesExportacion): 
     saldo, movimientos, canjes, recompensas, logros, progresoLogros, retos, progresoRetos, participacionesRetos,
     participaciones, valoraciones, preferenciasClase, favoritos, documentos,
     comunicaciones, excepciones, autorizadas, eventos, solicitudes, consentimientosSalud, aceptacionesContrato, consentimientosMarketing, memoria, recomendaciones,
-    accesos, bajas, pausas, consultasSuyas, pedidosConsumidor, avisos, camposPersonalizados, comentariosTablon, denuncias,
+    accesos, huellaVinculos, bajas, pausas, consultasSuyas, pedidosConsumidor, avisos, camposPersonalizados, comentariosTablon, denuncias,
     meGusta, bloqueosTablon, normasAceptadas,
     valoracionesIniciales, valoracionesInicialesSalud, condiciones, respuestasCuestionario, respuestasSesion, notasProgreso,
   ] = await Promise.all([
@@ -333,6 +335,8 @@ export async function exportarDatosSocia(db: LectorBd, o: OpcionesExportacion): 
     tabla('recomendaciones', 'id, tipo, titulo, motivo, estado, creado_en'),
     // Sin quién escaneó (`actor_uid`): es la cuenta del personal.
     tabla('accesos_escaneos', 'id, ocurrido_en, sesion_id, resultado, motivo, decision', 'ocurrido_en'),
+    // El ID que le dio el lector de huellas. La huella no: vive solo en el lector.
+    tabla('huella_vinculos', 'pin, creado_en', 'creado_en'),
     // Sin quién la dio de baja ni quién la apuntó: son cuentas del personal.
     tabla('bajas_clienta', 'id, motivo, baja_en, alta_en', 'baja_en'),
     tabla('pausas_membresia', 'id, desde, vuelve_el, cuota_mensual, estado, finalizada_el, creada_en', 'creada_en'),
@@ -603,6 +607,8 @@ export async function exportarDatosSocia(db: LectorBd, o: OpcionesExportacion): 
           fecha: str(a.ocurrido_en), clase: clase(a.sesion_id)?.clase ?? null,
           resultado: str(a.resultado), motivo: str(a.motivo), decision: str(a.decision),
         })),
+        // Su número de usuario en el lector de huellas, si tiene.
+        idLectorHuella: huellaVinculos.map(v => ({ id: str(v.pin), desde: str(v.creado_en) })),
         // Lo que escribió en el tablón, también lo que el estudio retiró.
         tablon: {
           comentarios: porFecha(comentariosTablon, 'creado_en').map(c => ({

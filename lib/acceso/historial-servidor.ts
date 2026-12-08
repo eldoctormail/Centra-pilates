@@ -20,7 +20,7 @@ export interface FilaHistorial {
   motivo: MotivoAcceso;
   /** La decisión tomada tras un 🟠, si esta fila es eso. */
   decision: 'DEJAR_PASAR' | 'APROBAR' | 'NO_PERMITIR' | null;
-  origen: 'PANEL' | 'APP_INSTRUCTORA';
+  origen: 'PANEL' | 'APP_INSTRUCTORA' | 'HUELLA';
   asistenciaMarcada: boolean;
   alumna: { id: string; nombre: string } | null;
   clase: Pick<ClaseDetalle, 'nombre' | 'inicio' | 'sala'> | null;
@@ -30,6 +30,7 @@ export interface FilaHistorial {
 
 const ROL_LEGIBLE: Record<string, string> = {
   PROPIETARIO: 'Propietaria', MANAGER: 'Gerencia', RECEPCION: 'Recepción', INSTRUCTOR: 'Instructora',
+  LECTOR_HUELLA: 'el lector de huellas',
 };
 
 /** Tope por consulta: un día de un estudio grande cabe de sobra; la ficha pide menos. */
@@ -53,7 +54,7 @@ export async function historialDeAccesos(
   const filas = (data ?? []) as {
     id: number; ocurrido_en: string; resultado: Veredicto; motivo: MotivoAcceso; decision: FilaHistorial['decision'];
     origen: FilaHistorial['origen']; asistencia_marcada: boolean; socio_id: string | null; sesion_id: string | null;
-    actor_uid: string; actor_rol: string;
+    actor_uid: string | null; actor_rol: string;
   }[];
   if (filas.length === 0) return [];
 
@@ -92,7 +93,7 @@ export async function historialDeAccesos(
       // sin nombre resuelto se enseña sin él, nunca con el id.
       alumna: f.socio_id ? { id: f.socio_id, nombre: socias.get(f.socio_id) || 'Cliente' } : null,
       clase: clase ? { nombre: clase.nombre, inicio: clase.inicio, sala: clase.sala } : null,
-      quien: equipo.get(f.actor_uid) ?? ROL_LEGIBLE[f.actor_rol] ?? 'Equipo',
+      quien: (f.actor_uid ? equipo.get(f.actor_uid) : undefined) ?? ROL_LEGIBLE[f.actor_rol] ?? 'Equipo',
     };
   });
 }

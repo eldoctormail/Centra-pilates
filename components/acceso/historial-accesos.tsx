@@ -1,7 +1,7 @@
 'use client';
 
 // El historial de accesos del panel: qué pasó cada vez que alguien leyó un QR de
-// alumna. Lo usan «Control de acceso» (un día entero) y la ficha de la clienta
+// alumna (o marcó con su huella en el lector). Lo usan «Control de acceso» (un día entero) y la ficha de la clienta
 // (sus últimos accesos). Una fila por escaneo; las decisiones tras un 🟠
 // («aprobó y dejó pasar», «no permitió el acceso») son su propia fila, con quién
 // las tomó.
@@ -80,7 +80,9 @@ export function HistorialAccesos({ filas, cargando, error, conAlumna, conFecha, 
               {f.asistenciaMarcada && ' · asistencia marcada'}
             </p>
             <p className="text-xs text-muted-foreground">
-              {f.decision ? `${f.quien} ${DECISION_LEGIBLE[f.decision]}` : `Escaneó ${f.quien}`}
+              {f.decision
+                ? `${capitalizarPrimera(f.quien)} ${DECISION_LEGIBLE[f.decision]}`
+                : f.origen === 'HUELLA' ? 'Marcó con su huella' : `Escaneó ${f.quien}`}
               {f.origen === 'APP_INSTRUCTORA' ? ' · desde su app' : ''}
             </p>
           </div>

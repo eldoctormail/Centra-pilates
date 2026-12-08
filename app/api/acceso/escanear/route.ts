@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   if (actor instanceof NextResponse) return actor;
   // Por persona Y dispositivo (la clave es IP + usuario): en un iPad de recepción
   // que comparten varias, cada una tiene su propio cupo.
-  const limited = await enforceRateLimit(req, 'acceso-escanear', { max: 60, windowSeconds: 60 }, actor.uid);
+  const limited = await enforceRateLimit(req, 'acceso-escanear', { max: 60, windowSeconds: 60 }, actor.uid ?? undefined);
   if (limited) return limited;
 
   const body = (await req.json().catch(() => null)) as { lectura?: unknown; sesionId?: unknown } | null;

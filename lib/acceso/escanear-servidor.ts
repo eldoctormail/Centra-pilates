@@ -32,13 +32,14 @@ import { resolverReservaPendiente } from '@/lib/db/supabase-data-admin';
 import type { PlazaFija } from '@/lib/types';
 import { esReservaPlazaFija } from '../reservas/plaza-fija-id.ts';
 
-export type Origen = 'PANEL' | 'APP_INSTRUCTORA';
+export type Origen = 'PANEL' | 'APP_INSTRUCTORA' | 'HUELLA';
 export type AccionAcceso = 'APROBAR' | 'DEJAR_PASAR' | 'NO_PERMITIR';
 /** `disponible` = el estudio tiene Kisi y se puede abrir con el botón; nunca se abre sola. */
 export type EstadoPuerta = 'sin-kisi' | 'disponible' | 'abierta' | 'fallo';
 
 export interface Actor {
-  uid: string;
+  /** `null` solo con `origen: 'HUELLA'`: lo leyó un equipo, no una persona. */
+  uid: string | null;
   rol: string;
   studioId: string;
   origen: Origen;
@@ -99,14 +100,14 @@ export type ErrorEscaneo = { error: string; status: 400 | 403 | 404 | 409 };
 type Admin = SupabaseClient;
 
 export interface FilaSesion { id: string; inicio: string; fin: string; cancelada: boolean | null; tipo_clase_id: string | null; sala_id: string | null; instructor_id: string | null }
-interface FilaEstudio { control_acceso_qr: boolean | null; requiere_checkin_qr: boolean | null; bloquear_reserva_impago: boolean | null }
+export interface FilaEstudio { control_acceso_qr: boolean | null; requiere_checkin_qr: boolean | null; bloquear_reserva_impago: boolean | null }
 
 export const COLS_SESION = 'id, inicio, fin, cancelada, tipo_clase_id, sala_id, instructor_id';
 const MIN = 60_000;
 
 const aClase = (s: FilaSesion): ClaseEnPuerta => ({ id: s.id, inicio: s.inicio, fin: s.fin, cancelada: s.cancelada === true });
 
-async function estudio(admin: Admin, studioId: string): Promise<FilaEstudio> {
+export async function estudio(admin: Admin, studioId: string): Promise<FilaEstudio> {
   const { data, error } = await admin.from('studios')
     .select('control_acceso_qr, requiere_checkin_qr, bloquear_reserva_impago').eq('id', studioId).single();
   if (error) throw error;
@@ -161,6 +162,8 @@ async function pasaLista(admin: Admin, studioId: string, sesion: FilaSesion, por
 }
 
 interface FilaRegistro {
+  /** Cuándo pasó, si no es ahora: la marcación de un lector que la manda tarde. */
+  ocurrido_en?: string;
   socio_id: string | null; sesion_id: string | null; reserva_id: string | null;
   resultado: Veredicto; motivo: MotivoAcceso; asistencia_marcada?: boolean;
   decision?: AccionAcceso; decision_de?: number;
@@ -172,9 +175,10 @@ interface FilaRegistro {
  * la decisión tras un 🟠, que necesita su fila para no decidirse dos veces: ahí
  * el error sube al llamador.
  */
-async function registrar(admin: Admin, actor: Actor, f: FilaRegistro): Promise<{ id: number | null; duplicada: boolean }> {
+export async function registrar(admin: Admin, actor: Actor, f: FilaRegistro): Promise<{ id: number | null; duplicada: boolean }> {
   const { data, error } = await admin.from('accesos_escaneos').insert({
     studio_id: actor.studioId, actor_uid: actor.uid, actor_rol: actor.rol, origen: actor.origen,
+    ...(f.ocurrido_en ? { ocurrido_en: f.ocurrido_en } : {}),
     socio_id: f.socio_id, sesion_id: f.sesion_id, reserva_id: f.reserva_id,
     resultado: f.resultado, motivo: f.motivo, asistencia_marcada: f.asistencia_marcada ?? false,
     decision: f.decision ?? null, decision_de: f.decision_de ?? null,
@@ -303,6 +307,28 @@ export async function escanearQr(
   };
   if (fila.revocado_en) return sinAlumna('QR_SUSTITUIDO', socioId, alumna);
 
+  return accesoDeSocia(admin, actor, m, { socioId, socia, alumna, elegida, est, ahoraMs });
+}
+
+export interface SociaEnPuerta { activo: boolean | null }
+
+/**
+ * Lo que pasa cuando ya se sabe QUIÉN es: su situación en las clases de ahora,
+ * marcar la asistencia con un 🟢 y dejarlo en el registro. Lo comparten el QR
+ * (`escanearQr`) y el lector de huellas (`lib/huella/procesar.ts`): identificar
+ * cambia, la regla es una.
+ */
+export async function accesoDeSocia(
+  admin: Admin, actor: Actor, m: Marcadores,
+  p: {
+    socioId: string; socia: SociaEnPuerta; alumna: RespuestaEscaneo['alumna'];
+    elegida: FilaSesion | null; est: FilaEstudio; ahoraMs: number;
+  },
+): Promise<RespuestaEscaneo> {
+  const { socioId, socia, alumna, elegida, est, ahoraMs } = p;
+  // Lo que pasó antes de ahora (un lector que manda tarde) se registra con su hora.
+  const ocurrido = Math.abs(Date.now() - ahoraMs) > 60_000 ? new Date(ahoraMs).toISOString() : undefined;
+
   // ── Su situación ahora ─────────────────────────────────────────────────────
   const deAhora = await sesionesDeAhora(admin, actor, ahoraMs);
   const sesiones = new Map<string, FilaSesion>(deAhora.map(s => [s.id, s]));
@@ -365,6 +391,7 @@ export async function escanearQr(
   }
 
   const reg = await registrar(admin, actor, {
+    ocurrido_en: ocurrido,
     socio_id: socioId, sesion_id: ev.clase?.id ?? elegida?.id ?? null, reserva_id: ev.reserva?.id ?? null,
     resultado: ev.veredicto, motivo: ev.motivo, asistencia_marcada: asistenciaMarcada,
   });

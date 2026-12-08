@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Code2, KeyRound, Mail, Wallet } from 'lucide-react';
+import { Code2, Fingerprint, KeyRound, Mail, Wallet } from 'lucide-react';
 import { useRol, puedeGestionarAppsOAuth, puedeGestionarClavesApi } from '@/lib/permisos';
 import { resumenAppsConAcceso } from '@/lib/configuracion/resumenes';
 import { seccionDeTarjeta, seccionPorId, tarjetaPorId, type TarjetaId } from '@/lib/configuracion/secciones';
@@ -151,6 +151,15 @@ export function SeccionConexiones({ showToast }: { showToast: (m: string) => voi
         <FilaConexionOAuth c={google} logo={<GoogleCalendarIcon size={20} />} onAbrir={() => abrir('integracion-google_calendar')} />
         <FilaConexionOAuth c={zoom} logo={<ZoomIcon size={36} />} onAbrir={() => abrir('integracion-zoom')} />
         <FilaConexionConClave c={kisi} logo={<KisiIcon size={36} />} onAbrir={() => abrir('integracion-kisi')} />
+        {/* Apagado de serie: se activa y se configura en su propia pantalla, que también usa recepción. */}
+        <FilaExterna
+          id="fila-lector-huellas"
+          icono={Fingerprint}
+          titulo="Lector de huellas (ZKTeco)"
+          valor={null}
+          descripcion="Tus clientes marcan con su huella y Centra les marca la asistencia en la clase que reservaron."
+          href="/calendario/huella"
+        />
       </GrupoFilas>
 
       <GrupoFilas titulo="Marketing">
