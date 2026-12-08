@@ -286,7 +286,8 @@ export default function ControlDeAccesoPage() {
         <Link href={fijada ? `/calendario?sesion=${encodeURIComponent(fijada)}` : '/calendario'} className="font-semibold underline">
           Marcala en la lista de la clase
         </Link>
-        .
+        . ¿Tenés lector de huellas?{' '}
+        <Link href="/calendario/huella" className="font-semibold underline">Asistencia con huella</Link>
       </p>
 
       {/* Historial de accesos: qué pasó cada vez que alguien leyó un QR, con

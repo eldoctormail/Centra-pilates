@@ -98,6 +98,8 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
   intentos_reserva_fallidos: { accion: 'BORRAR', detalle: 'Log de intentos.' },
   socios_qr_acceso: { accion: 'BORRAR', detalle: 'Su QR de acceso (solo el hash) y los revocados.' },
   accesos_escaneos: { accion: 'BORRAR', detalle: 'Cada lectura de su QR en la puerta (historial de accesos).' },
+  huella_vinculos: { accion: 'BORRAR', detalle: 'Qué ID del lector de huellas era ella (la huella vive solo en el lector).' },
+  huella_marcaciones: { accion: 'BORRAR', detalle: 'Cada marcación suya en el lector de huellas.' },
   recordatorio_envios: { accion: 'BORRAR', detalle: 'Deduplicación de recordatorios.' },
   favoritos_clase: { accion: 'BORRAR', detalle: 'Favoritos.' },
   avisos_hueco: { accion: 'BORRAR', detalle: 'Avisos de hueco enviados.' },

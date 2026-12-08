@@ -10,7 +10,7 @@ test('cada motivo tiene su frase (ninguno cae en blanco)', () => {
     'RESERVA_CONFIRMADA', 'PLAZA_FIJA', 'YA_ENTRO', 'PENDIENTE_APROBACION', 'CLIENTA_DESACTIVADA', 'IMPAGO', 'VARIAS_CLASES',
     'SIN_RESERVA', 'RESERVA_CANCELADA', 'LISTA_ESPERA', 'NO_ASISTIO', 'RESERVA_OTRA_CLASE', 'CLASE_CANCELADA', 'CLASE_TERMINADA',
     'CLASE_NO_EMPEZADA', 'SIN_CLASE_AHORA', 'QR_NO_RECONOCIDO', 'QR_SUSTITUIDO', 'QR_OTRO_ESTUDIO', 'APROBADA_SIN_PLAZA',
-    'CLASE_YA_EMPEZADA', 'NO_PERMITIDO', 'ESTADO_A_REVISAR',
+    'CLASE_YA_EMPEZADA', 'NO_PERMITIDO', 'ESTADO_A_REVISAR', 'HUELLA_NO_VINCULADA',
   ];
   for (const m of motivos) assert.ok(explicacionAcceso(m, vacio).length > 10, m);
 });
@@ -50,10 +50,15 @@ test('estado de la reserva en palabras', () => {
 test('historial: cada motivo del registro tiene su etiqueta corta, y la lista es la del CHECK de la tabla', async () => {
   const { readFileSync, readdirSync } = await import('node:fs');
   const dir = new URL('../../supabase/migrations/', import.meta.url);
-  const fichero = readdirSync(dir).find(n => n.endsWith('_control_acceso_qr.sql'));
+  // La lista vigente es la de la ÚLTIMA migración que rehace el CHECK
+  // (20261208150000 sumó la huella); antes, la de la tabla original.
+  const conCheck = readdirSync(dir).filter(n => n.endsWith('.sql')).sort()
+    .filter(n => readFileSync(new URL(n, dir), 'utf8').includes('add constraint accesos_escaneos_motivo_check'));
+  const fichero = conCheck.at(-1) ?? readdirSync(dir).find(n => n.endsWith('_control_acceso_qr.sql'));
   assert.ok(fichero, 'no se encuentra la migración del control de acceso');
   const sql = readFileSync(new URL(fichero, dir), 'utf8');
-  const bloque = sql.slice(sql.indexOf('motivo text not null check (motivo in ('), sql.indexOf('decision text check'));
+  const desde = conCheck.length ? sql.indexOf('add constraint accesos_escaneos_motivo_check') : sql.indexOf('motivo text not null check (motivo in (');
+  const bloque = sql.slice(desde, conCheck.length ? sql.indexOf('));', desde) : sql.indexOf('decision text check'));
   const delCheck = [...bloque.matchAll(/'([A-Z_]+)'/g)].map(m => m[1]).sort();
   assert.ok(delCheck.length > 15, 'el parser no ve los motivos del CHECK');
   assert.deepEqual(Object.keys(MOTIVO_CORTO).sort(), delCheck);
