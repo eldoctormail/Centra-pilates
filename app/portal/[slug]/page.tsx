@@ -227,6 +227,7 @@ export default function InicioPage() {
                   { href: href('/bonos'), icono: 'bono', label: 'Mi pack', valor: loTengo?.cuota?.nombre ?? (loTengo?.saldo ? `${loTengo.sesionesEnBonos} ${loTengo.sesionesEnBonos === 1 ? 'clase' : 'clases'}` : undefined) },
                   { href: `${href('/reservar')}?filtro=Favoritas`, icono: 'favorito', label: 'Favoritos' },
                   { href: href('/instructoras'), icono: 'instructoras', label: 'Instructoras' },
+                  { href: href('/amigas'), icono: 'personas', label: 'Amigas' },
                   { href: href('/perfil'), icono: 'perfil', label: 'Perfil' },
                 ]}
               />

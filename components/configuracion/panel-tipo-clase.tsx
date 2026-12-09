@@ -944,7 +944,7 @@ export function PanelTipoClase({
                 }]}
               >
                 <Campo
-                  label="¿Qué especialidad es, para Centra Network?"
+                  label="¿Qué especialidad es, para el buscador de Centra?"
                   ayuda="Sin elegir ninguna, esta clase no sugiere a nadie de fuera de tu equipo."
                 >
                   <select
@@ -953,7 +953,7 @@ export function PanelTipoClase({
                     onChange={e =>
                       setForm(f => ({ ...f, especialidadNetwork: e.target.value as ClaseForm['especialidadNetwork'] }))
                     }
-                    aria-label="Especialidad en Centra Network"
+                    aria-label="Especialidad en el buscador de Centra"
                   >
                     <option value="">Sin mapear (no sugiere Network)</option>
                     {ESPECIALIDADES_NETWORK.map(e => (

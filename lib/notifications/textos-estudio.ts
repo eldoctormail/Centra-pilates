@@ -109,6 +109,7 @@ export function textoEnLista(
 export const ETIQUETA_VARIABLE: Record<string, string> = {
   clase: 'nombre de la clase',
   cuando: 'día y hora',
+  quien: 'quién lo envía',
   hora: 'hora',
   fecha: 'fecha',
   antelacion: 'cuánto falta («1 hora»)',
