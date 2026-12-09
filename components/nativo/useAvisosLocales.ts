@@ -7,7 +7,7 @@ import { avisosLocales, jsonParaAvisosLocales } from '@/lib/nativo/avisos-locale
 import { avisosLocalesEncendidos } from '@/lib/nativo/avisos-locales-pref';
 
 /**
- * Programa en el iPhone el aviso «tu clase empieza en 15 minutos» de cada reserva
+ * Programa en el celular el aviso «tu clase empieza en 15 minutos» de cada reserva
  * confirmada. Se llama desde Inicio con lo que ya cargó. En la web no hace nada.
  * Si la alumna los apagó en Preferencias, quita los que hubiera.
  *

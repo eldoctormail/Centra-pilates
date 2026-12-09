@@ -43,7 +43,7 @@ export default function PreferenciasPage() {
   // permiso + suscripción del SW acotado a la app. `null` hasta leerlo.
   const [push, setPush] = useState<EstadoPush | null>(null);
   const [ocupadoPush, setOcupadoPush] = useState(false);
-  // Avisos de clase programados en el iPhone (solo en la app de iOS). null = no aplica.
+  // Avisos de clase programados en el celular (app de iOS o de Android). null = no aplica.
   const [avisosLocal, setAvisosLocal] = useState<boolean | null>(null);
   // Bloqueo con Face ID: solo en la app y si el iPhone lo permite (y el build lo trae).
   const [bloqueo, setBloqueo] = useState<EstadoBloqueo | null>(null);
@@ -172,7 +172,7 @@ export default function PreferenciasPage() {
               <div className="card" style={{ overflow: 'hidden', marginTop: 12 }} data-testid="avisos-locales">
                 <Interruptor
                   label="Aviso 15 minutos antes de tu clase"
-                  sub="Lo programa tu iPhone, así que llega aunque no tengas conexión."
+                  sub="Lo programa tu celular, así que llega aunque no tengas conexión."
                   on={avisosLocal}
                   onChange={cambiarAvisosLocales}
                 />

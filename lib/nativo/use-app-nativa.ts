@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { esAppNativa } from './puente.ts';
+import { esAppIOS, esAppNativa } from './puente.ts';
 
 const nada = () => () => {};
 
@@ -12,4 +12,9 @@ const nada = () => () => {};
  */
 export function useAppNativa(): boolean {
   return useSyncExternalStore(nada, esAppNativa, () => false);
+}
+
+/** Como `useAppNativa`, pero solo la app de iOS (no la de Android). */
+export function useAppIOS(): boolean {
+  return useSyncExternalStore(nada, esAppIOS, () => false);
 }

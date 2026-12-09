@@ -76,8 +76,19 @@ el envío a Android se saltea y lo dice en el historial del aviso.
 ### Lo que todavía no anda en Android
 
 
-- Los plugins propios de iOS (widget de próxima clase, avisos locales, bloqueo
-  con Face ID) no existen en Android: las funciones devuelven «no disponible».
+- Los plugins propios de iOS (widget de próxima clase, bloqueo con Face ID,
+  entrar con Apple) no existen en Android. El botón «con Apple» se enseña SOLO
+  en iOS (`esAppIOS` / `useAppIOS`, lib/nativo/).
+- El «Aviso 15 minutos antes de tu clase» SÍ está: `AvisosLocalesPlugin.java`
+  (mismo nombre y métodos que el de iOS) con `AlarmManager` + `AvisoClaseReceiver`.
+  Usa el permiso de avisos que ya dio la alumna. Android borra las alarmas al
+  reiniciar el celular: se vuelven a programar al abrir la app. Sin permiso de
+  alarmas exactas (Play lo reserva a apps de alarma) puede llegar unos minutos
+  tarde con el celular en reposo.
+- «Continuar con Google» vuelve a la app por `<applicationId>://auth/vuelta`
+  (intent-filter en `AndroidManifest.xml`). Para que ande, esa dirección
+  (`ar.centra.app://auth/vuelta`) tiene que estar en las «Redirect URLs» de
+  Supabase y Google tiene que estar configurado como proveedor.
 - Enlaces que abren la app desde un correo (App Links): hacen falta dominio y
   `assetlinks.json`.
 

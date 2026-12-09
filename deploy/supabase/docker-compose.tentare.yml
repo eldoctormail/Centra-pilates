@@ -43,3 +43,12 @@ services:
       GOTRUE_MAILER_SUBJECTS_RECOVERY: 'Recupera tu contraseña en Centra'
       GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: 'Tu código para entrar en Centra'
       GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE: 'Confirma tu nuevo email en Centra'
+      # «Continuar con Google» (web y app). Apagado si no se completan en el .env
+      # de Supabase: GOOGLE_ENABLED=true, GOOGLE_CLIENT_ID y GOOGLE_SECRET (el
+      # cliente OAuth de Google Cloud). La dirección de vuelta que se carga en
+      # Google es `${API_EXTERNAL_URL}/callback`. ⚠️ Google NO acepta una IP ni
+      # http: hace falta un dominio con HTTPS (docs/APP-ANDROID.md).
+      GOTRUE_EXTERNAL_GOOGLE_ENABLED: ${GOOGLE_ENABLED:-false}
+      GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOTRUE_EXTERNAL_GOOGLE_SECRET: ${GOOGLE_SECRET:-}
+      GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: ${API_EXTERNAL_URL}/callback

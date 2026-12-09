@@ -275,6 +275,16 @@ function plataformaActual(): 'ios' | 'android' | null {
   return plataformaSegun((window as unknown as { Capacitor?: unknown }).Capacitor);
 }
 
+/**
+ * ¿La abre la app de iOS? Lo que solo existe en el iPhone (entrar con Apple, el
+ * bloqueo con Face ID) se
+ * enseña SOLO ahí: en Android esos plugins no existen y el botón fallaría.
+ * (Los avisos de 15 min SÍ existen en Android: van con `esAppNativa`.)
+ */
+export function esAppIOS(): boolean {
+  return typeof window !== 'undefined' && plataformaActual() === 'ios';
+}
+
 interface PluginAvisosAndroid { disponible(): Promise<{ disponible: boolean }> }
 const conAvisosAndroid = pluginPropio<PluginAvisosAndroid>('CentraAvisos');
 
@@ -372,6 +382,7 @@ let pluginApple: PluginApple | null = null;
  */
 export async function loginConApple(): Promise<ResultadoLoginApple> {
   if (!esAppNativa()) return { error: 'solo-en-la-app' };
+  if (!esAppIOS()) return { error: 'solo-en-ios' };
   try {
     if (!pluginApple) {
       const { registerPlugin } = await import('@capacitor/core');
@@ -577,10 +588,11 @@ export async function borrarClasesDelWidget(): Promise<void> {
   } catch { /* sin plugin: no hay widget que limpiar */ }
 }
 
-// ─── Avisos de clase en el iPhone ─────────────────────────────────────────
+// ─── Avisos de clase en el celular ────────────────────────────────────────
 //
-// Programados con `UNUserNotificationCenter` (`AvisosLocalesPlugin`): saltan sin
-// red. Lo que se programa lo arma `lib/nativo/avisos-locales.ts`. No piden
+// Programados en el dispositivo: en iOS con `UNUserNotificationCenter`
+// (`AvisosLocalesPlugin.swift`), en Android con `AlarmManager`
+// (`AvisosLocalesPlugin.java`, mismo nombre y métodos). Saltan sin red. Lo que se programa lo arma `lib/nativo/avisos-locales.ts`. No piden
 // permiso: usan el que la alumna ya diera a los avisos de la app.
 
 interface PluginAvisosLocales {

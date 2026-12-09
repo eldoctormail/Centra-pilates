@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ServidorPlugin.class);
         registerPlugin(AvisosPlugin.class);
+        registerPlugin(AvisosLocalesPlugin.class);
         // Solo la APK de PRUEBA (debug) deja elegir el servidor desde el celular.
         // La de la tienda (release) abre siempre la dirección con la que se compiló.
         if (BuildConfig.DEBUG) {
