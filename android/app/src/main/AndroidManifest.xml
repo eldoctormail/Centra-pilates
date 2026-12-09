@@ -45,6 +45,9 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/ic_launcher_background_acento" />
 
+        <!-- Aviso «tu clase empieza en 15 minutos» (AvisosLocalesPlugin). -->
+        <receiver android:name=".AvisoClaseReceiver" android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

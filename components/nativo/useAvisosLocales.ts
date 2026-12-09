@@ -2,12 +2,12 @@
 
 import { useEffect } from 'react';
 import type { Clase, Instructora, Reserva } from '@/lib/student/tipos';
-import { borrarAvisosLocales, esAppIOS, programarAvisosLocales } from '@/lib/nativo/puente';
+import { borrarAvisosLocales, esAppNativa, programarAvisosLocales } from '@/lib/nativo/puente';
 import { avisosLocales, jsonParaAvisosLocales } from '@/lib/nativo/avisos-locales';
 import { avisosLocalesEncendidos } from '@/lib/nativo/avisos-locales-pref';
 
 /**
- * Programa en el iPhone el aviso «tu clase empieza en 15 minutos» de cada reserva
+ * Programa en el celular el aviso «tu clase empieza en 15 minutos» de cada reserva
  * confirmada. Se llama desde Inicio con lo que ya cargó. En la web no hace nada.
  * Si la alumna los apagó en Preferencias, quita los que hubiera.
  *
@@ -23,7 +23,7 @@ export function useAvisosLocales(
   const clases = datos?.clases;
   const instructoras = datos?.instructoras;
   useEffect(() => {
-    if (!esAppIOS() || !reservas || !clases || !instructoras) return;
+    if (!esAppNativa() || !reservas || !clases || !instructoras) return;
     if (!avisosLocalesEncendidos()) {
       void borrarAvisosLocales();
       return;

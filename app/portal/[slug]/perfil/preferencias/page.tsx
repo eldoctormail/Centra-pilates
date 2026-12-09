@@ -10,7 +10,7 @@ import { useToast } from '@/components/student/ui/Toast';
 import { getConsentimientoMarketing, getPreferencias, guardarConsentimientoMarketing, guardarPreferencia } from '@/lib/student/perfil-y-avisos';
 import { ErrorState, ListSkeleton, OfflineState } from '@/components/student/ui/States';
 import { activarPushStudent, contextoPushStudent, desactivarPushStudent } from '@/lib/student/push';
-import { borrarAvisosLocales, cambiarBloqueo, esAppIOS, esAppNativa, estadoBloqueo, type EstadoBloqueo } from '@/lib/nativo/puente';
+import { borrarAvisosLocales, cambiarBloqueo, esAppNativa, estadoBloqueo, type EstadoBloqueo } from '@/lib/nativo/puente';
 import { avisosLocalesEncendidos, guardarAvisosLocales } from '@/lib/nativo/avisos-locales-pref';
 import { estadoPush, textoPush, type EstadoPush } from '@/lib/student/push-estado';
 import { OposicionPerfilado } from '@/components/student/domain/OposicionPerfilado';
@@ -43,7 +43,7 @@ export default function PreferenciasPage() {
   // permiso + suscripción del SW acotado a la app. `null` hasta leerlo.
   const [push, setPush] = useState<EstadoPush | null>(null);
   const [ocupadoPush, setOcupadoPush] = useState(false);
-  // Avisos de clase programados en el iPhone (solo en la app de iOS). null = no aplica.
+  // Avisos de clase programados en el celular (app de iOS o de Android). null = no aplica.
   const [avisosLocal, setAvisosLocal] = useState<boolean | null>(null);
   // Bloqueo con Face ID: solo en la app y si el iPhone lo permite (y el build lo trae).
   const [bloqueo, setBloqueo] = useState<EstadoBloqueo | null>(null);
@@ -54,8 +54,7 @@ export default function PreferenciasPage() {
     // Sin fila, email apagado: es el defecto del endpoint, no una suposición.
     setEmailPagos(prefs.find((p) => p.category === 'pagos')?.email ?? false);
     setPush(estadoPush(await contextoPushStudent(estudio.slug, estudio.id)));
-    // Solo la app de iOS los programa (AvisosLocalesPlugin); en Android no hay plugin.
-    setAvisosLocal(esAppIOS() ? avisosLocalesEncendidos() : null);
+    setAvisosLocal(esAppNativa() ? avisosLocalesEncendidos() : null);
     void estadoBloqueo().then((e) => setBloqueo(e && e.disponible ? e : null));
     setMarketing(await getConsentimientoMarketing(estudio.id));
     return estadoInicialPush('SOCIA', prefs);
@@ -173,7 +172,7 @@ export default function PreferenciasPage() {
               <div className="card" style={{ overflow: 'hidden', marginTop: 12 }} data-testid="avisos-locales">
                 <Interruptor
                   label="Aviso 15 minutos antes de tu clase"
-                  sub="Lo programa tu iPhone, así que llega aunque no tengas conexión."
+                  sub="Lo programa tu celular, así que llega aunque no tengas conexión."
                   on={avisosLocal}
                   onChange={cambiarAvisosLocales}
                 />
