@@ -48,8 +48,8 @@ export function softwareApplicationLd() {
     '@id': `${BASE_URL}/#software`,
     name: 'Centra',
     applicationCategory: 'BusinessApplication',
-    // Web (panel y app de la alumna desde el navegador) e iOS (la app Tentare en App Store). Android no: no hay app en Google Play.
-    operatingSystem: 'Web, iOS',
+    // Web (panel y app de la alumna desde el navegador) y Android (la app Centra en Google Play). iOS no: no hay app en App Store.
+    operatingSystem: 'Web, Android',
     url: BASE_URL,
     publisher: { '@id': ID_ORGANIZACION },
     description:

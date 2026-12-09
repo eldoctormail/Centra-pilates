@@ -29,7 +29,8 @@ async function portalDeMuestra(page: Page, { alDia = false }: { alDia?: boolean 
   const socia = datos.socia;
   socia.suscripciones = [{ ...socia.suscripciones[0], fechaInicio: dia(-32), fechaFin: dia(58), sesionesRestantes: 6 }];
   socia.recibos = [
-    { ...socia.recibos[0], fechaVencimiento: dia(-34), fechaCobro: dia(-34), estado: 'COBRADO', cobro: undefined },
+    // CAPTURAS_IMPORTE: el importe del último recibo en la moneda del estudio (en Centra, pesos: 45000).
+    { ...socia.recibos[0], importe: Number(process.env.CAPTURAS_IMPORTE ?? socia.recibos[0].importe), fechaVencimiento: dia(-34), fechaCobro: dia(-34), estado: 'COBRADO', cobro: undefined },
     { ...socia.recibos[1], concepto: 'Pack 10', importe: 120, fechaVencimiento: dia(2), estado: 'PENDIENTE', cobro: { como: 'APP' } },
   ];
   // «Al día»: Mi plan sin el recibo pendiente arriba (la web lo enseña como su plan, no como una deuda).
@@ -60,8 +61,8 @@ async function nombrar(page: Page) {
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       if (n.textContent?.trim() === 'Centra') n.textContent = 'Estudio Alma';
       else if (n.textContent?.includes(' · Centra')) n.textContent = n.textContent.replace(' · Centra', ' · Estudio Alma');
-      else if (n.textContent?.trim() === 'Calle Test 1') n.textContent = 'Calle Larios 12';
-      else if (n.textContent?.trim() === 'T' && n.parentElement?.closest('header')) n.textContent = 'A';
+      else if (n.textContent?.trim() === 'Calle Test 1') n.textContent = 'Av. Santa Fe 1234';
+      else if (['T', 'C'].includes(n.textContent?.trim() ?? '') && n.parentElement?.closest('header')) n.textContent = 'A';
     }
   });
 }

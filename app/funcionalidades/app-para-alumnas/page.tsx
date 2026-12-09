@@ -4,8 +4,7 @@ import { FeatureShell } from '@/components/funcionalidades/FeatureShell';
 import { CapturaMovil, CierreCta, Entradilla, FeatureFaq, Limite, Rejilla, Seccion } from '@/components/funcionalidades/bloques';
 import { InstalableVsNativa, MockMovil, PantallasDelPortal } from '@/components/funcionalidades/visuales/app-alumnas';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
-import { BadgeAppStore } from '@/components/web/BadgeAppStore';
-import { APP_STORE_ID } from '@/lib/landing/app-store';
+import { BadgeGooglePlay } from '@/components/web/BadgeGooglePlay';
 import { AppAlumna } from '@/components/web/home/piezas';
 
 const PATH = '/funcionalidades/app-para-alumnas';
@@ -15,15 +14,13 @@ export const metadata: Metadata = {
   title: pagina.titulo,
   description: pagina.descripcion,
   alternates: { canonical: urlDe(PATH) },
-  // En un iPhone, Safari ofrece la app arriba de la página.
-  itunes: { appId: APP_STORE_ID },
-  openGraph: { siteName: 'Tentare', type: 'website', locale: 'es_ES', title: pagina.titulo, description: pagina.descripcion, url: urlDe(PATH) },
+  openGraph: { siteName: 'Centra', type: 'website', locale: 'es_ES', title: pagina.titulo, description: pagina.descripcion, url: urlDe(PATH) },
 };
 
 const FAQ = [
   {
-    q: '¿Está en App Store y en Google Play?',
-    a: 'En App Store, sí: la app se llama Tentare y, al entrar con su correo, tu alumna ve tu estudio con tu logo y tus colores. En Google Play no. Y no hay una app con el nombre de tu estudio en las tiendas: si quieres su icono con tu nombre, se instala desde el navegador con «Añadir a pantalla de inicio».',
+    q: '¿Está en Google Play y en App Store?',
+    a: 'En Google Play, sí: la app se llama Centra y, al entrar con su correo, tu alumna ve tu estudio con tu logo y tus colores. En App Store no. Y no hay una app con el nombre de tu estudio en las tiendas: si querés su icono con tu nombre, se instala desde el navegador con «Agregar a pantalla de inicio».',
   },
   {
     q: '¿Tienen que crearse una cuenta y recordar otra contraseña?',
@@ -34,8 +31,8 @@ const FAQ = [
     a: 'Sí, con un editor propio (en todos los planes): paleta, tipografías, forma de los botones y qué bloques aparecen en su pantalla de inicio. Se previsualiza antes de publicarlo, así que nada cambia para tus alumnas hasta que vos lo publicás.',
   },
   {
-    q: '¿Los avisos llegan al móvil de verdad?',
-    a: 'Sí, como notificación del sistema. En iPhone llegan con la app de Tentare de App Store, o con la tuya añadida a la pantalla de inicio (iOS 16.4 o superior). En Android funciona sin instalar.',
+    q: '¿Los avisos llegan al celular de verdad?',
+    a: 'Sí, como notificación del sistema. En Android llegan con la app de Centra de Google Play, o desde el navegador sin instalar nada. En iPhone, la tuya tiene que estar agregada a la pantalla de inicio (iOS 16.4 o superior).',
   },
   {
     q: '¿Aparece Centra por algún lado?',
@@ -53,8 +50,8 @@ export default function AppAlumnasPage() {
       path={PATH}
       busqueda="App para estudios de Pilates y yoga, con tu marca"
       h1={<>Tu estudio, en su pantalla de inicio.</>}
-      intro={<>Reservar, comprar su bono, ver cuántas sesiones le quedan y su progreso — con tu nombre y tu logo, en la app de Tentare de App Store o instalada desde el navegador.</>}
-      chips={['En App Store', 'Tu logo y tus colores', 'Avisos al móvil']}
+      intro={<>Reservar, comprar su pack, ver cuántas sesiones le quedan y su progreso — con tu nombre y tu logo, en la app de Centra de Google Play o instalada desde el navegador.</>}
+      chips={['En Google Play', 'Tu logo y tus colores', 'Avisos al celular']}
       foto={{ src: '/disciplinas/pilates.jpg', alt: 'Estudio de Pilates con reformers preparados', encuadre: 'center 55%' }}
       visual={<MockMovil />}
     >
@@ -72,7 +69,7 @@ export default function AppAlumnasPage() {
 
       <Seccion id="pantallas" titulo="Qué tiene dentro">
         <PantallasDelPortal />
-        <CapturaMovil pie="La app de un estudio en el móvil de su alumna: su próxima clase, el botón para escribir al estudio y accesos a las clases, sus bonos y la comunidad. El nombre, el logo y el color son del estudio, no de Tentare.">
+        <CapturaMovil pie="La app de un estudio en el celular de su alumna: su próxima clase, el botón para escribir al estudio y accesos a las clases, sus packs y la comunidad. El nombre, el logo y el color son del estudio, no de Centra.">
           <AppAlumna />
         </CapturaMovil>
         <p>
@@ -112,24 +109,24 @@ export default function AppAlumnasPage() {
         </p>
       </Seccion>
 
-      <Seccion id="app-store" titulo="En el iPhone, desde App Store">
+      <Seccion id="google-play" titulo="En Android, desde Google Play">
         <p>
-          Tus alumnas descargan <strong>Tentare</strong>, entran con su correo y se encuentran tu estudio. Además de
-          reservar, en el iPhone tienen avisos, su próxima clase en un widget o preguntándosela a Siri, sus próximas
-          clases aunque se queden sin conexión y bloqueo con Face ID si lo quieren.
+          Tus alumnas descargan <strong>Centra</strong>, entran con su correo y se encuentran tu estudio. La encuentran
+          en la tienda como cualquier otra app, se abre directo en tu estudio sin buscar ningún enlace y los avisos les
+          llegan al celular como notificación.
         </p>
-        <p><BadgeAppStore /></p>
+        <p><BadgeGooglePlay /></p>
       </Seccion>
 
       <Seccion id="instalable" titulo="Y con tu nombre, desde el navegador">
         <p>
-          La app de App Store se llama Tentare. Si quieres el icono con el nombre de tu estudio, o tu alumna usa Android,
+          La app de Google Play se llama Centra. Si querés el icono con el nombre de tu estudio, o tu alumna usa iPhone,
           se instala desde el navegador. Estas son las diferencias:
         </p>
         <InstalableVsNativa />
         <Limite titulo="Lo que todavía no hay">
-          No hay una app publicada con el nombre de tu estudio en las tiendas, ni app de Tentare en Google Play. Si eso es
-          un requisito para ti, es mejor que lo sepas antes de empezar.
+          No hay una app publicada con el nombre de tu estudio en las tiendas, ni app de Centra en App Store. Si eso es
+          un requisito para vos, es mejor que lo sepas antes de empezar.
         </Limite>
       </Seccion>
 
@@ -142,9 +139,9 @@ export default function AppAlumnasPage() {
           Cada alumna ajusta qué quiere recibir desde su propio perfil, por categorías. El detalle de qué se envía y por
           qué vía está en <Link href="/funcionalidades/automatizaciones-y-avisos">automatizaciones y avisos</Link>.
         </p>
-        <Limite titulo="En iPhone, hace falta tener una de las dos instalada">
-          Con la app de Tentare de App Store llegan sin más. Si usan la del navegador, Apple solo entrega los avisos cuando
-          está añadida a la pantalla de inicio, a partir de iOS 16.4. En Android llegan sin instalar nada.
+        <Limite titulo="En iPhone, hace falta tenerla instalada">
+          En Android llegan sin más, con la app de Centra de Google Play o desde el navegador. En iPhone, Apple solo
+          entrega los avisos cuando la app del navegador está agregada a la pantalla de inicio, a partir de iOS 16.4.
         </Limite>
       </Seccion>
 

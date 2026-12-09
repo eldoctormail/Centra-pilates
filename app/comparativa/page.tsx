@@ -476,7 +476,7 @@ export default async function ComparativaPage() {
             <div className="cm-nohay">
               <article>
                 <h4>Una app con tu nombre en las tiendas</h4>
-                <p>Tus alumnas tienen la app de Tentare en App Store, con el logo y los colores de tu estudio dentro, y en cualquier móvil pueden instalarla desde el navegador con tu nombre y tu icono. Lo que no hay es una app publicada con el nombre de tu estudio, ni app de Tentare en Google Play. Bsport, Eversports, Mindbody y otros ofrecen apps propias para los clientes del estudio.</p>
+                <p>Tus alumnas tienen la app de Centra en Google Play, con el logo y los colores de tu estudio dentro, y en cualquier celular pueden instalarla desde el navegador con tu nombre y tu icono. Lo que no hay es una app publicada con el nombre de tu estudio, ni app de Centra en App Store. Bsport, Eversports, Mindbody y otros ofrecen apps propias para los clientes del estudio.</p>
               </article>
               <article>
                 <h4>Un marketplace que te traiga clientas</h4>

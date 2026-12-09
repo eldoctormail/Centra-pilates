@@ -32,10 +32,10 @@ const ROWS: ComparativaRow[] = [
   { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['partial', 'No consta en su web pública'] },
   // Nuevos ejes (deporweb.es/gestion-de-clientes, /pilates/ y
   // /app-gestionar-gimnasio/, revisados el 29-sep-2026):
-  { feature: 'Aforo por sala individual', tentare: ['yes', 'Aforo propio por sala, no solo un aforo global por clase; en el reformer, capacidad por puesto'], them: ['partial', 'Menciona «reserva de zonas»; no consta un aforo propio por sala'] },
-  { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, bono exigido y lista de espera se fijan por tipo de clase; lo que no se toca hereda del estudio'], them: ['partial', 'No consta en su web pública'] },
-  { feature: 'App instalable con la marca del estudio', tentare: ['yes', 'Instalable desde el navegador con el nombre, el icono y los colores del estudio. En App Store está la app de Tentare, con la marca del estudio dentro'], them: ['partial', 'Su app lleva «colores, logos y estética» propios del centro, según su web; no consta si se instala sin pasar por App Store/Google Play'] },
-  { feature: 'Varias sedes en un panel único', tentare: ['yes', 'Una sola suscripción y un solo acceso, con datos aislados por sede (plan Cadena)'], them: ['partial', 'Ofrece una opción de «cadena de gimnasios» que remite a solicitar demo; no consta si es un panel único con una sola suscripción'] },
+  { feature: 'Aforo por sala individual', tentare: ['yes', 'Aforo propio por sala, no solo un aforo global por clase; en el reformer, capacidad por puesto'], them: ['partial', 'Mencioná «reserva de zonas»; no consta un aforo propio por sala'] },
+  { feature: 'Reglas de reserva/cancelación por tipo de clase', tentare: ['yes', 'Antelación, cancelación, pack exigido y lista de espera se fijan por tipo de clase; lo que no se toca hereda del estudio'], them: ['partial', 'No consta en su web pública'] },
+  { feature: 'App instalable con la marca del estudio', tentare: ['yes', 'Instalable desde el navegador con el nombre, el icono y los colores del estudio. En Google Play está la app de Centra, con la marca del estudio dentro'], them: ['partial', 'Su app lleva «colores, logos y estética» propios del centro, según su web; no consta si se instala sin pasar por App Store/Google Play'] },
+  { feature: 'Varias sedes en un panel único', tentare: ['yes', 'Una sola suscripción y un solo acceso, con datos aislados por sede (plan Cadena)'], them: ['partial', 'Ofrecé una opción de «cadena de gimnasios» que remite a solicitar demo; no consta si es un panel único con una sola suscripción'] },
 ];
 
 

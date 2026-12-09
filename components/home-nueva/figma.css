@@ -201,7 +201,7 @@
 .lf-check { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; background: #e3ede7; color: #2a5a40; }
 .lf-beneficios li h3 { font-size: 24px; line-height: 1.3; letter-spacing: -.012em; }
 .lf-beneficios li p { margin-top: 10px; max-width: 22em; font-size: 16px; line-height: 1.45; color: var(--lf-suave); }
-/* La app en el App Store: título, distintivo y las imágenes de su ficha, alternando altura. */
+/* La app en Google Play: título, distintivo y las imágenes de su ficha, alternando altura. */
 .lf-app { max-width: 1440px; margin: 0 auto; padding: 40px 0 120px; }
 .lf-app .lf-cabeza { padding-inline: 24px; }
 .lf-app .lf-cabeza p { max-width: 30em; font-size: 18px; line-height: 1.5; color: #55625b; }

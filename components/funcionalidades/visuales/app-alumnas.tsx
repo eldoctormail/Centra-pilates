@@ -9,8 +9,8 @@ import { PanelClaro, PanelOscuro } from './comunes';
 // e iOS 16.4+).
 //
 // ⚠️ Encuadre no negociable: la app CON EL NOMBRE DEL ESTUDIO se instala desde el
-// navegador y no está en las tiendas. En App Store está «Tentare» (4-dic-2026), con
-// la marca del estudio dentro. Nada en Google Play.
+// navegador y no está en las tiendas. En Google Play está «Centra» (app de Android,
+// android/), con la marca del estudio dentro. Nada en App Store.
 
 const PANTALLAS = [
   { t: 'Inicio', d: 'Su próxima clase, y qué le conviene hacer ahora' },
@@ -97,7 +97,7 @@ export function InstalableVsNativa() {
   const filas: [string, string, string][] = [
     ['Se instala en el celular', 'Sí — desde el navegador', 'Sí — desde la tienda'],
     ['Icono y nombre de tu estudio', 'Sí', 'Sí'],
-    ['Avisos al móvil', 'Sí (en iPhone, con la app instalada)', 'Sí'],
+    ['Avisos al celular', 'Sí (en iPhone, con la app instalada)', 'Sí'],
     ['Sale en las tiendas con tu nombre', 'No', 'Sí'],
     ['Tiempo hasta estar disponible', 'Inmediato', 'Semanas de revisión'],
     ['Actualizaciones', 'Solas, al abrirla', 'La alumna tiene que actualizar'],
@@ -106,7 +106,7 @@ export function InstalableVsNativa() {
   return (
     <PanelClaro
       titulo="Instalable desde el navegador vs. app de tienda"
-      nota="Lo decimos así de claro porque el sector vende «app propia» sin matizar. La diferencia que sí notarás: en la tienda no sale con tu nombre. En iPhone, tus alumnas tienen además la app de Tentare en App Store."
+      nota="Lo decimos así de claro porque el sector vende «app propia» sin matizar. La diferencia que sí notarás: en la tienda no sale con tu nombre. En Android, tus alumnas tienen además la app de Centra en Google Play."
     >
       <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <table style={{ width: '100%', minWidth: 540, borderCollapse: 'separate', borderSpacing: 0, fontSize: 13.5 }}>

@@ -12,7 +12,7 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Pausar la membresía</h2>
       <p>
-        Si un cliente deja de venir una temporada, puedes pausar su membresía: sus cuotas y bonos se congelan mientras
+        Si un cliente deja de venir una temporada, podés pausar su membresía: sus cuotas y packs se congelan mientras
         dura.{' '}
         <Link href="/ayuda/bonos/pausar-la-membresia" style={{ color: 'inherit', textDecoration: 'underline' }}>Cómo pausar una membresía</Link>.
       </p>

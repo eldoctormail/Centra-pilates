@@ -134,7 +134,7 @@ export default function FuncionalidadesPage() {
             <Etiqueta icono={<CircleHelp size={15} strokeWidth={1.6} />}>Con franqueza</Etiqueta>
             <h2 id="hx-limites-t">Y lo que todavía no hacemos</h2>
             <p>
-              No hay una app con el nombre de tu estudio en las tiendas —tus alumnas usan la de Tentare en App Store o la instalan desde el
+              No hay una app con el nombre de tu estudio en las tiendas —tus alumnas usan la de Centra en Google Play o la instalan desde el
               navegador—, ni herramienta de campañas de email marketing, ni pantalla de kiosko para fichar en tablet. Está en la <Link href="/comparativa">comparativa</Link>, sin rodeos.
             </p>
           </div>

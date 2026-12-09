@@ -117,15 +117,15 @@ export const BENEFICIOS = {
 } as const;
 
 export const APP = {
-  titulo: 'Tu estudio, en su iPhone.',
-  texto: 'Reservan, ven su bono y reciben tus avisos desde la app Tentare.',
-  // Las mismas imágenes de la ficha del App Store (estudio y datos de muestra).
+  titulo: 'Tu estudio, en su celular.',
+  texto: 'Reservan, ven su pack y reciben tus avisos desde la app Centra en Google Play.',
+  // Las imágenes de la ficha de Google Play, rediseñadas con la marca Centra (estudio y datos de muestra).
   pantallas: [
-    { n: '1-reserva', alt: 'Reserva tus clases: el horario del estudio en la app, con las plazas libres' },
-    { n: '2-plaza', alt: 'Elige tu plaza: el día, la hora y las plazas que quedan' },
-    { n: '3-todo', alt: 'Todo en un sitio: clases, reservas, bonos, comunidad, créditos y mensajes' },
-    { n: '4-gestiona', alt: 'Gestiona tus reservas, también tu puesto en la lista de espera' },
-    { n: '5-bono', alt: 'Controla tu bono: las sesiones que quedan y hasta cuándo' },
+    { n: '1-reserva', alt: 'Reservá tus clases: el horario del estudio en la app, con los lugares libres' },
+    { n: '2-lugar', alt: 'Elegí tu lugar: el mapa de la sala para elegir tu reformer' },
+    { n: '3-todo', alt: 'Todo en un lugar: clases, reservas, packs, comunidad, créditos y mensajes' },
+    { n: '4-reservas', alt: 'Gestioná tus reservas, también tu puesto en la lista de espera' },
+    { n: '5-pack', alt: 'Controlá tu pack: las sesiones que quedan y hasta cuándo' },
   ],
 } as const;
 

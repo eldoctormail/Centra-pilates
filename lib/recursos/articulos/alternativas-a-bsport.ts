@@ -66,8 +66,8 @@ const articulo: Articulo = {
           t: 'tabla',
           cabecera: ['Programa', 'Precio publicado', 'Permanencia', 'Probá gratis', 'App con tu marca', 'Sustituciones de instructoras', 'Veri*Factu', 'Ayuda para migrar'],
           filas: [
-            ['bsport (de donde vienes)', 'No lo publica', 'No consta', 'No hay prueba estándar', 'En App Store y Google Play, desde el plan Engage', 'Automáticas, en el plan Elevate', 'Con Fiskaly; lo activa tu gestor de cuenta', 'Equipo de migración propio'],
-            ['Tentare', 'Founding Studio gratis (hasta 150 reservas al mes; si pasas de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido', 'Sin permanencia', 'Sin prueba: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta', 'Tu marca completa en todos los planes. Se instala desde el navegador; en App Store está la de Tentare', 'Asistidas en todos los planes; autónomas en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes', 'Numeración legal correlativa; Veri*Factu (huella y envío a la AEAT), todavía no activo', 'Importador con vista previa y botón de deshacer'],
+            ['bsport (de donde venís)', 'No lo publica', 'No consta', 'No hay prueba estándar', 'En App Store y Google Play, desde el plan Engage', 'Automáticas, en el plan Elevate', 'Con Fiskaly; lo activa tu gestor de cuenta', 'Equipo de migración propio'],
+            ['Centra', 'Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido', 'Sin permanencia', 'Sin prueba: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta', 'Tu marca completa en todos los planes. Se instala desde el navegador; en Google Play está la de Centra', 'Asistidas en todos los planes; autónomas en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes', 'Numeración legal correlativa; Veri*Factu (huella y envío a la AEAT), todavía no activo', 'Importador con vista previa y botón de deshacer'],
             ['Eversports', 'De 33 a 151 €/mes con pago anual (41 € mes a mes el plan de entrada), sin IVA, según reservas; su web enseña tachada una configuración de 99 €', 'No consta; el plan anual se factura por año', 'No consta', 'No consta; tu estudio aparece en la app de Eversports', '«Gestión de sustituciones»', 'Extensión de Veri*factu y TicketBAI con fiskaly', 'No consta en su página de precios'],
             ['Momence', 'No lo publica', 'No consta', 'Sí, sin tarjeta, según su alta', 'App gratuita para clientas y apps de marca opcionales', '«Automate instructor substitutions»', 'No consta', 'Según tu plan de incorporación; «normalmente 2-4 semanas»'],
             ['TIMP', 'De 50 a 170 €/mes por centro, según profesionales; el IVA no consta', '3 meses mínimos en la mayoría de planes', '15 días', 'App instalable con tu logo y tus colores, en todos los planes', 'No consta; cambiás vos a la profesional', 'Verifactu y TicketBAI con su módulo', 'Traslada tu base de datos y los packs pendientes'],
@@ -108,12 +108,12 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Quieres saber el precio y no atarte:** Tentare y ViDay publican precio y no tienen permanencia; TIMP publica precio, pero pide 3 meses mínimos en la mayoría de planes.',
-            '**Quieres app con tu marca sin pagar un plan alto:** Tentare (tu marca completa en todos los planes, también en Founding Studio, gratis hasta 150 reservas al mes), TIMP (en todos sus planes) y ViDay (en todos sus planes).',
-            '**Quieres que la sustituta se busque sola:** Tentare, en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes; Eversports y Momence también lo anuncian.',
-            '**Tu app tiene que estar en App Store y Google Play:** Momence y Mindbody ofrecen apps de marca como opción o complemento. La de Tentare en App Store lleva su nombre, no el de tu estudio, y no está en Google Play.',
-            '**Facturas con TicketBAI porque tu estudio está en el País Vasco:** Eversports, TIMP y ViDay lo anuncian. Tentare no lo tiene.',
-            '**Quieres que la alumna elija su reformer:** Momence, Eversports y Mindbody (plan Accelerate) lo anuncian en su web.',
+            '**Querés saber el precio y no atarte:** Centra y ViDay publican precio y no tienen permanencia; TIMP publica precio, pero pide 3 meses mínimos en la mayoría de planes.',
+            '**Querés app con tu marca sin pagar un plan alto:** Centra (tu marca completa en todos los planes, también en Founding Studio, gratis hasta 150 reservas al mes), TIMP (en todos sus planes) y ViDay (en todos sus planes).',
+            '**Querés que la sustituta se busque sola:** Centra, en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes; Eversports y Momence también lo anuncian.',
+            '**Tu app tiene que estar en App Store y Google Play:** Momence y Mindbody ofrecen apps de marca como opción o complemento. La de Centra en Google Play lleva su nombre, no el de tu estudio, y no está en App Store.',
+            '**Facturas con TicketBAI porque tu estudio está en el País Vasco:** Eversports, TIMP y ViDay lo anuncian. Centra no lo tiene.',
+            '**Querés que la alumna elija su reformer:** Momence, Eversports y Mindbody (plan Accelerate) lo anuncian en su web.',
           ],
         },
         {
@@ -170,11 +170,11 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            'Necesitas tu app en App Store y Google Play con el nombre del estudio: bsport la publica desde Engage, y la de Tentare con tu nombre se instala desde el navegador.',
-            'Vives de agregadores: bsport anuncia ClassPass, Urban Sports Club, Wellhub, Wellpass y myClubs, y en Tentare todavía no están disponibles.',
-            'Tu estudio está en el País Vasco y facturas con TicketBAI: bsport lo activa con Fiskaly; Tentare no tiene TicketBAI.',
-            'Necesitas ya el envío automático de facturas a la AEAT: en Tentare está construido, pero todavía no está activado para ningún estudio.',
-            'Te queda contrato por delante: mira las fechas antes de pagar dos programas a la vez.',
+            'Necesitás tu app en App Store y Google Play con el nombre del estudio: bsport la publica desde Engage, y la de Centra con tu nombre se instala desde el navegador.',
+            'Vivís de agregadores: bsport anuncia ClassPass, Urban Sports Club, Wellhub, Wellpass y myClubs, y en Centra todavía no están disponibles.',
+            'Tu estudio está en el País Vasco y facturas con TicketBAI: bsport lo activa con Fiskaly; Centra no tiene TicketBAI.',
+            'Necesitás ya el envío automático de facturas a la AEAT: en Centra está construido, pero todavía no está activado para ningún estudio.',
+            'Te queda contrato por delante: mirá las fechas antes de pagar dos programas a la vez.',
             'Tu equipo lo domina y el precio te cuadra: entonces lo que te sobra no es bsport, es el cambio.',
           ],
         },
@@ -196,7 +196,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué alternativa a bsport tiene app con la marca del estudio?',
-      a: 'Tentare (tu marca completa —nombre, icono, logo y colores— en todos los planes), TIMP (en todos sus planes) y ViDay (en todos sus planes). Momence y Mindbody ofrecen apps de marca como opción o complemento. Si la necesitas en App Store y Google Play, pregúntalo: la de Tentare en App Store lleva su nombre; la que lleva el tuyo se instala desde el navegador.',
+      a: 'Centra (tu marca completa —nombre, icono, logo y colores— en todos los planes), TIMP (en todos sus planes) y ViDay (en todos sus planes). Momence y Mindbody ofrecen apps de marca como opción o complemento. Si la necesitás en App Store y Google Play, preguntalo: la de Centra en Google Play lleva su nombre; la que lleva el tuyo se instala desde el navegador.',
     },
     {
       q: '¿Pierdo mis datos si me voy de bsport?',

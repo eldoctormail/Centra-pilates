@@ -412,7 +412,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'pausar-la-membresia', categoria: 'bonos', tipo: 'guia',
     titulo: 'Pausar la membresía de un cliente',
-    descripcion: 'Cómo dejar en pausa un plan unos meses, con o sin cuota de mantenimiento, y qué pasa con sus reservas y sus bonos.',
+    descripcion: 'Cómo dejar en pausa un plan unos meses, con o sin cuota de mantenimiento, y qué pasa con sus reservas y sus packs.',
     actualizado: '2026-12-09',
     relacionados: ['bonos/caducidad-de-un-bono', 'bonos/ampliar-caducidades-en-lote'],
     estado: 'publicado',
@@ -473,8 +473,8 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   // ─── Portal de reservas ─────────────────────────────────────────────────
   {
     slug: 'descargar-la-app', categoria: 'portal', tipo: 'guia',
-    titulo: 'La app Tentare en el App Store',
-    descripcion: 'Cómo la descargan y entran tus clientes con iPhone, qué tiene de más y qué usan en Android.',
+    titulo: 'La app Centra en Google Play',
+    descripcion: 'Cómo la descargan y entran tus clientes con Android, qué tiene de más y qué usan en iPhone.',
     actualizado: '2026-12-09',
     relacionados: ['portal/que-es-el-portal', 'portal/acceso-de-una-clienta'],
     estado: 'publicado',

@@ -78,7 +78,7 @@ const FAQ = [
   },
   {
     q: '¿Mis alumnas tienen que descargarse una app?',
-    a: 'No hace falta. Reservan desde el navegador del móvil con el enlace de tu estudio. Si quieren, lo añaden a su pantalla de inicio y se comporta como una app, con tu nombre, tu icono y tus colores. En iPhone pueden descargar además la app de Tentare del App Store.',
+    a: 'No hace falta. Reservan desde el navegador del celular con el enlace de tu estudio. Si quieren, lo agregan a su pantalla de inicio y se comporta como una app, con tu nombre, tu icono y tus colores. En Android pueden descargar además la app de Centra de Google Play.',
   },
   {
     q: '¿Puedo cambiarme a Centra desde otro programa?',
@@ -157,8 +157,8 @@ export default function EstudioDePilatesReformerPage() {
       <FilaProducto
         invertida
         eyebrow="Lista de espera"
-        titulo="La plaza que se libera no se pierde"
-        pieza={{ descripcion: 'La app de una alumna con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio y accesos a su actividad, su bono y su perfil.', contenido: <AppAlumna />, movil: true }}
+        titulo="El lugar que se libera no se pierde"
+        pieza={{ descripcion: 'La app de una alumna con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio y accesos a su actividad, su pack y su perfil.', contenido: <AppAlumna />, movil: true }}
         puntos={[
           'Avisos en el celular de la alumna, desde la app con tu marca',
           'Plazo para aceptar el lugar, si lo querés, por tipo de clase',

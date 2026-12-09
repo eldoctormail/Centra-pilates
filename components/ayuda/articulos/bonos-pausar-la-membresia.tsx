@@ -12,10 +12,10 @@ export default function Contenido() {
     <>
       <p>
         Para quien deja de venir una temporada sin darse de baja: una lesión, un embarazo, un verano fuera. En su ficha
-        pulsas <strong>«Pausar»</strong>.
+        tocás <strong>«Pausar»</strong>.
       </p>
 
-      <h2 style={titulo}>Qué eliges</h2>
+      <h2 style={titulo}>Qué elegís</h2>
       <ul style={lista}>
         <li>Desde qué día empieza.</li>
         <li>Cuándo vuelve, o sin fecha de vuelta.</li>
@@ -25,25 +25,25 @@ export default function Contenido() {
       <h2 style={titulo}>Qué pasa mientras dura</h2>
       <ul style={lista}>
         <li>No puede reservar clases en esas fechas.</li>
-        <li>Las reservas que caen dentro se cancelan sin penalización y se devuelve la sesión del bono.</li>
-        <li>Sus cuotas y bonos se congelan: al terminar, la fecha de fin se alarga (con el máximo que hayas puesto en Configuración).</li>
+        <li>Las reservas que caen dentro se cancelan sin penalización y se devuelve la sesión del pack.</li>
+        <li>Sus cuotas y packs se congelan: al terminar, la fecha de fin se alarga (con el máximo que hayas puesto en Configuración).</li>
       </ul>
 
       <h2 style={titulo}>La cuota de mantenimiento</h2>
       <p>
-        El primer cobro se crea el día que empieza la pausa y después cada mes. Queda pendiente para que lo cobres tú, o
-        se cobra solo con su tarjeta o cuenta guardada si marcas esa opción: márcala solo si ha aceptado ese cobro.
+        El primer cobro se crea el día que empieza la pausa y después cada mes. Queda pendiente para que lo cobres vos, o
+        se cobra solo con su tarjeta o cuenta guardada si marcás esa opción: marcala solo si aceptó ese cobro.
       </p>
 
       <h2 style={titulo}>Cómo termina</h2>
       <p>
-        Con fecha de vuelta, termina sola. Sin ella, pulsas <strong>«Terminar pausa»</strong>. Terminar antes no devuelve
+        Con fecha de vuelta, termina sola. Sin ella, tocás <strong>«Terminar pausa»</strong>. Terminar antes no devuelve
         lo ya cobrado.
       </p>
 
       <AyudaResultado>
-        Pausar no es cancelar: sigue de alta, con su historial y su plan. Si lo que quieres es alargar bonos a mucha gente
-        a la vez, mira{' '}
+        Pausar no es cancelar: sigue de alta, con su historial y su plan. Si lo que querés es alargar packs a mucha gente
+        a la vez, mirá{' '}
         <Link href="/ayuda/bonos/ampliar-caducidades-en-lote" style={{ color: 'inherit', textDecoration: 'underline' }}>ampliar caducidades en lote</Link>.
       </AyudaResultado>
     </>

@@ -75,9 +75,9 @@ export default function BonosPage() {
         <Rejilla
           columnas={2}
           items={[
-            { titulo: 'Validez en días', body: 'Un bono de 10 que caduca a los 90 días desde la compra. O sin caducidad, si prefieres.' },
-            { titulo: 'Topes semanal y mensual', body: 'Limita cuántas clases reserva una alumna por semana y, en las cuotas mensuales, por mes natural. Puedes activar ambos límites.' },
-            { titulo: 'Tipos de clase que cubre', body: 'El «Bono 10 Reformer» que no sirve para mat. Si no acotas nada, cubre todo.' },
+            { titulo: 'Validez en días', body: 'Un pack de 10 que caduca a los 90 días desde la compra. O sin caducidad, si preferís.' },
+            { titulo: 'Topes semanal y mensual', body: 'Limitá cuántas clases reserva una alumna por semana y, en las cuotas mensuales, por mes natural. Podés activar ambos límites.' },
+            { titulo: 'Tipos de clase que cubre', body: 'El «Pack 10 Reformer» que no sirve para mat. Si no acotas nada, cubre todo.' },
             { titulo: 'Pausa de membresía', body: 'Sin cobrar o con una cuota de mantenimiento. La fecha de fin se alarga para que los días parados no se pierdan.' },
           ]}
         />
@@ -127,8 +127,8 @@ export default function BonosPage() {
         />
         <p>
           Para el caso de una sola alumna que se va de viaje o se lesiona hay algo mejor que ampliar: <strong>pausar su
-          membresía</strong>. Eliges cuándo vuelve y si le cobras una cuota de mantenimiento; mientras dura no puede
-          reservar y su plan se congela, con el máximo de días que tú marques.{' '}
+          membresía</strong>. Elegís cuándo vuelve y si le cobrás una cuota de mantenimiento; mientras dura no puede
+          reservar y su plan se congela, con el máximo de días que vos marques.{' '}
           <Link href="/ayuda/bonos/pausar-la-membresia">Cómo funciona la pausa</Link>.
         </p>
       </Seccion>
