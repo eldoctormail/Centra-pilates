@@ -16,7 +16,7 @@ import { Icono } from '@/components/student/ui/Icono';
 import { FilaPersona } from '@/components/student/domain/FilaPersona';
 import { useCompartir } from '@/lib/student/use-compartir';
 import { qrSvgMarkup } from '@/lib/qr-svg';
-import { aceptarAmiga, getAmigas, pedirPorEnlace, quitarAmiga, type Amiga } from '@/lib/student/amigas';
+import { aceptarAmiga, bloquearAmiga, getAmigas, pedirPorEnlace, pedirPorUsuario, quitarAmiga, type Amiga } from '@/lib/student/amigas';
 import { cuandoEstudio } from '@/lib/utils';
 
 export default function AmigasPage() {
@@ -39,6 +39,8 @@ function Amigas() {
   const [verQr, setVerQr] = useState(false);
   const [abierta, setAbierta] = useState<Amiga | null>(null);
   const [ocupada, setOcupada] = useState<string | null>(null);
+  const [aBloquear, setABloquear] = useState<Amiga | null>(null);
+  const [usuario, setUsuario] = useState('');
 
   const hacer = async (clave: string, accion: () => ReturnType<typeof quitarAmiga>, bien: string) => {
     setOcupada(clave);
@@ -118,9 +120,12 @@ function Amigas() {
                       enLinea={a.conexion?.enLinea}
                       sub={a.conexion?.texto ?? null}
                       derecha={(
-                        <button type="button" className="tap tap--icono" aria-label={`Quitar a ${a.nombre}`} onClick={() => setAbierta(a)}>
-                          <Icono nombre="cerrar" tamano={18} />
-                        </button>
+                        <span className="fila-persona__botones">
+                          <button type="button" className="tap" aria-label={`Bloquear a ${a.nombre}`} onClick={() => setABloquear(a)}>Bloquear</button>
+                          <button type="button" className="tap tap--icono" aria-label={`Quitar a ${a.nombre}`} onClick={() => setAbierta(a)}>
+                            <Icono nombre="cerrar" tamano={18} />
+                          </button>
+                        </span>
                       )}
                     >
                       {a.clases && a.clases.length > 0 && (
@@ -154,6 +159,21 @@ function Amigas() {
               </section>
             )}
 
+            <section>
+              <p className="t-label">Agregar por nombre de usuario</p>
+              {data.miNombreUsuario && <p className="t-meta">Tu nombre de usuario: <strong>@{data.miNombreUsuario}</strong>. Díselo a quien quieras que te agregue.</p>}
+              <form
+                className="stack"
+                onSubmit={(e) => { e.preventDefault(); void hacer('usuario', () => pedirPorUsuario(estudio.id, usuario), 'Solicitud enviada.').then((ok) => { if (ok) setUsuario(''); }); }}
+              >
+                <input
+                  className="input" value={usuario} onChange={(e) => setUsuario(e.target.value)} placeholder="@LunaVeloz482"
+                  aria-label="Nombre de usuario de tu amiga" autoCapitalize="none" autoCorrect="off" maxLength={31}
+                />
+                <Button full type="submit" loading={ocupada === 'usuario'} disabled={usuario.trim().length < 3}>Agregar</Button>
+              </form>
+            </section>
+
             <div className="stack">
               <Button full onClick={() => void compartirEnlace()}>{hayHoja ? 'Compartir mi enlace' : 'Copiar mi enlace'}</Button>
               <Button full variant="secondary" onClick={() => setVerQr(true)}>Enseñar mi código QR</Button>
@@ -162,11 +182,11 @@ function Amigas() {
         )}
       </div>
 
-      <Sheet open={verQr} onClose={() => setVerQr(false)} label="Mi código para añadirme">
+      <Sheet open={verQr} onClose={() => setVerQr(false)} label="Mi código para agregarme">
         <h3 className="t-h2" style={{ textAlign: 'center' }}>Agregame</h3>
         <p className="t-meta" style={{ textAlign: 'center', marginTop: 4 }}>Que lo escanee con la cámara. Después aceptás vos.</p>
         {verQr && data?.activo && (
-          <div className="qr-amiga" dangerouslySetInnerHTML={{ __html: qrSvgMarkup(enlace(), { margen: 2, etiqueta: 'Código QR para añadirme como amiga' }) }} />
+          <div className="qr-amiga" dangerouslySetInnerHTML={{ __html: qrSvgMarkup(enlace(), { margen: 2, etiqueta: 'Código QR para agregarme como amiga' }) }} />
         )}
       </Sheet>
 
@@ -179,6 +199,17 @@ function Amigas() {
         tono="danger"
         loading={ocupada !== null && ocupada === abierta?.id}
         onConfirm={() => { if (abierta) void hacer(abierta.id, () => quitarAmiga(estudio.id, abierta.id), 'Quitada.').then((ok) => { if (ok) setAbierta(null); }); }}
+      />
+
+      <ConfirmationDialog
+        open={aBloquear !== null}
+        onClose={() => setABloquear(null)}
+        titulo={aBloquear ? `¿Bloquear a ${aBloquear.nombre}?` : ''}
+        cuerpo="Van a dejar de ver sus clases y su última conexión, y no podrá volver a pedirte amistad. No se le avisa."
+        confirmar="Bloquear"
+        tono="danger"
+        loading={ocupada !== null && ocupada === aBloquear?.id}
+        onConfirm={() => { if (aBloquear) void hacer(aBloquear.id, () => bloquearAmiga(estudio.id, aBloquear.id), 'Bloqueada.').then((ok) => { if (ok) setABloquear(null); }); }}
       />
 
       <ConfirmationDialog
