@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import type { Clase, Instructora, Reserva } from '@/lib/student/tipos';
-import { borrarAvisosLocales, esAppNativa, programarAvisosLocales } from '@/lib/nativo/puente';
+import { borrarAvisosLocales, esAppIOS, programarAvisosLocales } from '@/lib/nativo/puente';
 import { avisosLocales, jsonParaAvisosLocales } from '@/lib/nativo/avisos-locales';
 import { avisosLocalesEncendidos } from '@/lib/nativo/avisos-locales-pref';
 
@@ -23,7 +23,7 @@ export function useAvisosLocales(
   const clases = datos?.clases;
   const instructoras = datos?.instructoras;
   useEffect(() => {
-    if (!esAppNativa() || !reservas || !clases || !instructoras) return;
+    if (!esAppIOS() || !reservas || !clases || !instructoras) return;
     if (!avisosLocalesEncendidos()) {
       void borrarAvisosLocales();
       return;

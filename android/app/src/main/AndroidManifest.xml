@@ -22,6 +22,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Vuelta de «Continuar con Google» (lib/nativo/google.ts): Google
+                 redirige a `<applicationId>://auth/vuelta?code=…` y esto la trae
+                 a la app (evento `appUrlOpen`). Sin él, la vuelta se quedaba en
+                 el navegador. Solo viaja un CÓDIGO (PKCE), nunca los tokens.
+                 En Supabase, `<applicationId>://auth/vuelta` va en «Redirect URLs». -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${applicationId}" android:host="auth" />
+            </intent-filter>
+
         </activity>
 
         <!-- Avisos push (FCM): el ícono pequeño de la barra de estado tiene que ser

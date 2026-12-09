@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { supabasePortal } from '@/lib/db/supabase-portal';
 import { loginConApple } from '@/lib/nativo/puente';
 import { nombreDeApple } from '@/lib/nativo/nombre-apple';
-import { useAppNativa } from '@/lib/nativo/use-app-nativa';
+import { useAppIOS } from '@/lib/nativo/use-app-nativa';
 import { capturarExcepcion } from '@/lib/sentry-cliente';
 
 /**
@@ -26,7 +26,8 @@ export function BotonApple({ onEntrado, onError, disabled, texto = 'Iniciar sesi
   onError: (mensaje: string) => void;
   disabled?: boolean;
 }) {
-  const enApp = useAppNativa();
+  // Solo en el iPhone: la app de Android no tiene «Iniciar sesión con Apple».
+  const enApp = useAppIOS();
   const [abriendo, setAbriendo] = useState(false);
   if (!enApp) return null;
 

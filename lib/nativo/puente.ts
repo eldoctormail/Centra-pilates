@@ -275,6 +275,15 @@ function plataformaActual(): 'ios' | 'android' | null {
   return plataformaSegun((window as unknown as { Capacitor?: unknown }).Capacitor);
 }
 
+/**
+ * ¿La abre la app de iOS? Lo que solo existe en el iPhone (entrar con Apple, el
+ * bloqueo con Face ID, los avisos de 15 min programados en el celular) se
+ * enseña SOLO ahí: en Android esos plugins no existen y el botón fallaría.
+ */
+export function esAppIOS(): boolean {
+  return typeof window !== 'undefined' && plataformaActual() === 'ios';
+}
+
 interface PluginAvisosAndroid { disponible(): Promise<{ disponible: boolean }> }
 const conAvisosAndroid = pluginPropio<PluginAvisosAndroid>('CentraAvisos');
 
@@ -372,6 +381,7 @@ let pluginApple: PluginApple | null = null;
  */
 export async function loginConApple(): Promise<ResultadoLoginApple> {
   if (!esAppNativa()) return { error: 'solo-en-la-app' };
+  if (!esAppIOS()) return { error: 'solo-en-ios' };
   try {
     if (!pluginApple) {
       const { registerPlugin } = await import('@capacitor/core');

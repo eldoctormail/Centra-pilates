@@ -77,7 +77,13 @@ el envío a Android se saltea y lo dice en el historial del aviso.
 
 
 - Los plugins propios de iOS (widget de próxima clase, avisos locales, bloqueo
-  con Face ID) no existen en Android: las funciones devuelven «no disponible».
+  con Face ID, entrar con Apple) no existen en Android. Lo que se ve de ellos
+  (el botón «con Apple», el interruptor «Aviso 15 minutos antes») se enseña
+  SOLO en iOS (`esAppIOS` / `useAppIOS`, lib/nativo/).
+- «Continuar con Google» vuelve a la app por `<applicationId>://auth/vuelta`
+  (intent-filter en `AndroidManifest.xml`). Para que ande, esa dirección
+  (`ar.centra.app://auth/vuelta`) tiene que estar en las «Redirect URLs» de
+  Supabase y Google tiene que estar configurado como proveedor.
 - Enlaces que abren la app desde un correo (App Links): hacen falta dominio y
   `assetlinks.json`.
 

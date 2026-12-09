@@ -10,7 +10,7 @@ import { useToast } from '@/components/student/ui/Toast';
 import { getConsentimientoMarketing, getPreferencias, guardarConsentimientoMarketing, guardarPreferencia } from '@/lib/student/perfil-y-avisos';
 import { ErrorState, ListSkeleton, OfflineState } from '@/components/student/ui/States';
 import { activarPushStudent, contextoPushStudent, desactivarPushStudent } from '@/lib/student/push';
-import { borrarAvisosLocales, cambiarBloqueo, esAppNativa, estadoBloqueo, type EstadoBloqueo } from '@/lib/nativo/puente';
+import { borrarAvisosLocales, cambiarBloqueo, esAppIOS, esAppNativa, estadoBloqueo, type EstadoBloqueo } from '@/lib/nativo/puente';
 import { avisosLocalesEncendidos, guardarAvisosLocales } from '@/lib/nativo/avisos-locales-pref';
 import { estadoPush, textoPush, type EstadoPush } from '@/lib/student/push-estado';
 import { OposicionPerfilado } from '@/components/student/domain/OposicionPerfilado';
@@ -54,7 +54,8 @@ export default function PreferenciasPage() {
     // Sin fila, email apagado: es el defecto del endpoint, no una suposición.
     setEmailPagos(prefs.find((p) => p.category === 'pagos')?.email ?? false);
     setPush(estadoPush(await contextoPushStudent(estudio.slug, estudio.id)));
-    setAvisosLocal(esAppNativa() ? avisosLocalesEncendidos() : null);
+    // Solo la app de iOS los programa (AvisosLocalesPlugin); en Android no hay plugin.
+    setAvisosLocal(esAppIOS() ? avisosLocalesEncendidos() : null);
     void estadoBloqueo().then((e) => setBloqueo(e && e.disponible ? e : null));
     setMarketing(await getConsentimientoMarketing(estudio.id));
     return estadoInicialPush('SOCIA', prefs);
