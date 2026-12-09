@@ -102,6 +102,8 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
   huella_marcaciones: { accion: 'BORRAR', detalle: 'Cada marcación suya en el lector de huellas.' },
   recordatorio_envios: { accion: 'BORRAR', detalle: 'Deduplicación de recordatorios.' },
   favoritos_clase: { accion: 'BORRAR', detalle: 'Favoritos.' },
+  ondemand_progreso: { accion: 'BORRAR', detalle: 'Lo que vio y guardó en las clases online.' },
+  ondemand_autorizadas: { accion: 'BORRAR', detalle: 'Colecciones para las que se la autorizó.' },
   avisos_hueco: { accion: 'BORRAR', detalle: 'Avisos de hueco enviados.' },
   widget_eventos: { accion: 'ANONIMIZAR', detalle: '`socio_id` a NULL: el evento cuenta para la analítica del widget sin anotar a nadie.' },
   instructor_dependency_snapshots: {
