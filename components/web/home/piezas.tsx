@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { MarcoIphone } from '@/components/ui/marco-iphone';
 import { LogoTentare } from '@/components/marca/logo-tentare';
 import { muestra } from '@/lib/moneda';
-import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Fragmentos del producto para la home nueva (fase 2.2, 19-oct-2026).
