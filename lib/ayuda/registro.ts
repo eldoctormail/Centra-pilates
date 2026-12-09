@@ -590,6 +590,15 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
     estado: 'publicado',
   },
   {
+    slug: 'clases-online', categoria: 'app', tipo: 'guia',
+    titulo: 'Clases online: tus vídeos en la app',
+    descripcion: 'Subí tus vídeos a YouTube, pegá el enlace, agrupalos en colecciones y decidí quién los ve.',
+    terminos: ['on demand', 'vídeos', 'videos', 'youtube', 'clases grabadas', 'directos', 'programas'],
+    actualizado: '2026-12-09',
+    relacionados: ['app/que-ve-una-alumna'],
+    estado: 'publicado',
+  },
+  {
     slug: 'que-ve-una-alumna', categoria: 'app', tipo: 'guia',
     titulo: 'Qué ve un cliente en su portal',
     descripcion: 'Su próxima clase, su plan y sesiones restantes, créditos, logros y nivel.',
