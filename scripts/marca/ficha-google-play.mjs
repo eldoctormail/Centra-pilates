@@ -49,7 +49,7 @@ const mosaico = [
   ['foto', 'Reservas', archivo('public/landing/fotos/alumna-sonriente-caja-reformer-estudio-pilates-heroe-1280.webp')],
   ['color', 'Packs', C.naranja, '<rect x="8" y="16" width="48" height="34" rx="8"/><path d="M8 28h48"/><path d="M18 40h12"/>'],
   ['foto', 'Comunidad', archivo('public/landing/fotos/sala-pilates-espejos-arco-anoche-840.webp')],
-  ['color', 'Créditos', C.agua, '<circle cx="32" cy="32" r="22"/><path d="M32 20v24M24 27c0-4 16-4 16 0s-16 6-16 10 16 4 16 0"/>'],
+  ['color', 'Créditos', C.agua, '<circle cx="32" cy="32" r="22"/><text x="32" y="41.5" text-anchor="middle" font-size="27" font-weight="700" stroke="none" fill="#FBF6EE" font-family="Inter, sans-serif">$</text>'],
   ['color', 'Mensajes', C.bordo, '<path d="M10 14h44v28H28l-12 10V42h-6z"/>'],
 ].map(([tipo, nombre, v, icono]) => tipo === 'foto'
   ? `<div class="baldosa" style="background-image:url('${v}')"><span>${nombre}</span></div>`
