@@ -48,9 +48,8 @@ export function softwareApplicationLd() {
     '@id': `${BASE_URL}/#software`,
     name: 'Centra',
     applicationCategory: 'BusinessApplication',
-    // «Web» y no «iOS, Android»: no hay app nativa en las tiendas. La app de la
-    // alumna se instala desde el navegador (PWA) y el panel es web.
-    operatingSystem: 'Web',
+    // Web (panel y app de la alumna desde el navegador) y Android (la app Centra en Google Play). iOS no: no hay app en App Store.
+    operatingSystem: 'Web, Android',
     url: BASE_URL,
     publisher: { '@id': ID_ORGANIZACION },
     description:

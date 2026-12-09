@@ -17,7 +17,7 @@ const dia = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().s
 
 /** El portal montado y con las fechas puestas en el presente (las del mock son de agosto). */
 async function portalDeMuestra(page: Page, { alDia = false }: { alDia?: boolean } = {}) {
-  await page.addInitScript(() => localStorage.setItem('tenti-traje', 'ninguno'));
+  await page.addInitScript(() => { localStorage.setItem('tenti-traje', 'ninguno'); localStorage.setItem('tentare:capa-global', '1'); });
   await page.clock.setFixedTime(new Date(new Date().setHours(15, 48, 0, 0)));
   await montarPortal(page, { conSesion: true, conTarjeta: true });
   // Se lee lo que el mock contesta, se ajusta y se vuelve a contestar.
@@ -29,7 +29,8 @@ async function portalDeMuestra(page: Page, { alDia = false }: { alDia?: boolean 
   const socia = datos.socia;
   socia.suscripciones = [{ ...socia.suscripciones[0], fechaInicio: dia(-32), fechaFin: dia(58), sesionesRestantes: 6 }];
   socia.recibos = [
-    { ...socia.recibos[0], fechaVencimiento: dia(-34), fechaCobro: dia(-34), estado: 'COBRADO', cobro: undefined },
+    // CAPTURAS_IMPORTE: el importe del último recibo en la moneda del estudio (en Centra, pesos: 45000).
+    { ...socia.recibos[0], importe: Number(process.env.CAPTURAS_IMPORTE ?? socia.recibos[0].importe), fechaVencimiento: dia(-34), fechaCobro: dia(-34), estado: 'COBRADO', cobro: undefined },
     { ...socia.recibos[1], concepto: 'Pack 10', importe: 120, fechaVencimiento: dia(2), estado: 'PENDIENTE', cobro: { como: 'APP' } },
   ];
   // «Al día»: Mi plan sin el recibo pendiente arriba (la web lo enseña como su plan, no como una deuda).
@@ -60,8 +61,8 @@ async function nombrar(page: Page) {
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       if (n.textContent?.trim() === 'Centra') n.textContent = 'Estudio Alma';
       else if (n.textContent?.includes(' · Centra')) n.textContent = n.textContent.replace(' · Centra', ' · Estudio Alma');
-      else if (n.textContent?.trim() === 'Calle Test 1') n.textContent = 'Calle Larios 12';
-      else if (n.textContent?.trim() === 'T' && n.parentElement?.closest('header')) n.textContent = 'A';
+      else if (n.textContent?.trim() === 'Calle Test 1') n.textContent = 'Av. Santa Fe 1234';
+      else if (['T', 'C'].includes(n.textContent?.trim() ?? '') && n.parentElement?.closest('header')) n.textContent = 'A';
     }
   });
 }
@@ -107,7 +108,7 @@ test.describe('app del cliente', () => {
     await page.waitForTimeout(800);
     await nombrar(page);
     await page.screenshot({ path: `${DESTINO}/app-horario-manana.png` });
-    await page.getByText('10:15 · 55 min').click();
+    await page.getByText('Ver clase', { exact: true }).nth(1).click();
     await page.waitForURL(/reservar\/ses-4/, { timeout: 60_000 });
     await page.waitForTimeout(2500);
     await page.waitForTimeout(1500);

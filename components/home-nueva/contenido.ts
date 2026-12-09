@@ -116,6 +116,19 @@ export const BENEFICIOS = {
   ],
 } as const;
 
+export const APP = {
+  titulo: 'Tu estudio, en su celular.',
+  texto: 'Reservan, ven su pack y reciben tus avisos desde la app Centra en Google Play.',
+  // Las imágenes de la ficha de Google Play, rediseñadas con la marca Centra (estudio y datos de muestra).
+  pantallas: [
+    { n: '1-reserva', alt: 'Reservá tus clases: el horario del estudio en la app, con los lugares libres' },
+    { n: '2-lugar', alt: 'Elegí tu lugar: el mapa de la sala para elegir tu reformer' },
+    { n: '3-todo', alt: 'Todo en un lugar: clases, reservas, packs, comunidad, créditos y mensajes' },
+    { n: '4-reservas', alt: 'Gestioná tus reservas, también tu puesto en la lista de espera' },
+    { n: '5-pack', alt: 'Controlá tu pack: las sesiones que quedan y hasta cuándo' },
+  ],
+} as const;
+
 export const CTA = {
   etiqueta: 'Empezá hoy',
   titulo: 'Tu estudio merece una forma mejor de gestionarse.',

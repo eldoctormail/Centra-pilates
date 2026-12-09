@@ -4,6 +4,7 @@ import { FeatureShell } from '@/components/funcionalidades/FeatureShell';
 import { CapturaMovil, CierreCta, Entradilla, FeatureFaq, Limite, Rejilla, Seccion } from '@/components/funcionalidades/bloques';
 import { InstalableVsNativa, MockMovil, PantallasDelPortal } from '@/components/funcionalidades/visuales/app-alumnas';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
+import { BadgeGooglePlay } from '@/components/web/BadgeGooglePlay';
 import { AppAlumna } from '@/components/web/home/piezas';
 
 const PATH = '/funcionalidades/app-para-alumnas';
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: '¿Está en App Store y en Google Play?',
-    a: 'No, y es lo primero que decimos porque el sector suele venderlo sin matizar. Tus alumnas la instalan desde el navegador con «Agregar a pantalla de inicio»: queda su icono con tu nombre, se abre a pantalla completa y recibe avisos. Lo único que no podés hacer es decirle a alguien «buscanos en la tienda».',
+    q: '¿Está en Google Play y en App Store?',
+    a: 'En Google Play, sí: la app se llama Centra y, al entrar con su correo, tu alumna ve tu estudio con tu logo y tus colores. En App Store no. Y no hay una app con el nombre de tu estudio en las tiendas: si querés su icono con tu nombre, se instala desde el navegador con «Agregar a pantalla de inicio».',
   },
   {
     q: '¿Tienen que crearse una cuenta y recordar otra contraseña?',
@@ -31,7 +32,7 @@ const FAQ = [
   },
   {
     q: '¿Los avisos llegan al celular de verdad?',
-    a: 'Sí, como notificación del sistema. En iPhone hay una condición de Apple: la app tiene que estar instalada en la pantalla de inicio y el celular ser iOS 16.4 o superior. En Android funciona sin instalar.',
+    a: 'Sí, como notificación del sistema. En Android llegan con la app de Centra de Google Play, o desde el navegador sin instalar nada. En iPhone, la tuya tiene que estar agregada a la pantalla de inicio (iOS 16.4 o superior).',
   },
   {
     q: '¿Aparece Centra por algún lado?',
@@ -49,8 +50,8 @@ export default function AppAlumnasPage() {
       path={PATH}
       busqueda="App para estudios de Pilates y yoga, con tu marca"
       h1={<>Tu estudio, en su pantalla de inicio.</>}
-      intro={<>Reservar, comprar su pack, ver cuántas sesiones le quedan y su progreso — en una app con tu nombre y tu logo, instalada en su celular sin pasar por ninguna tienda.</>}
-      chips={['Icono y nombre de tu estudio', 'Avisos al celular', 'Sin App Store']}
+      intro={<>Reservar, comprar su pack, ver cuántas sesiones le quedan y su progreso — con tu nombre y tu logo, en la app de Centra de Google Play o instalada desde el navegador.</>}
+      chips={['En Google Play', 'Tu logo y tus colores', 'Avisos al celular']}
       foto={{ src: '/disciplinas/pilates.jpg', alt: 'Estudio de Pilates con reformers preparados', encuadre: 'center 55%' }}
       visual={<MockMovil />}
     >
@@ -68,7 +69,7 @@ export default function AppAlumnasPage() {
 
       <Seccion id="pantallas" titulo="Qué tiene dentro">
         <PantallasDelPortal />
-        <CapturaMovil pie="La app de un estudio en el celular de su alumna: su próxima clase, sus accesos a reservar, a su plan y a la comunidad, y su progreso de la semana. El nombre, el logo y el color son del estudio, no de Centra.">
+        <CapturaMovil pie="La app de un estudio en el celular de su alumna: su próxima clase, el botón para escribir al estudio y accesos a las clases, sus packs y la comunidad. El nombre, el logo y el color son del estudio, no de Centra.">
           <AppAlumna />
         </CapturaMovil>
         <p>
@@ -108,21 +109,25 @@ export default function AppAlumnasPage() {
         </p>
       </Seccion>
 
-      <Seccion id="instalable" titulo="Dicho claro: no es una app de tienda">
+      <Seccion id="google-play" titulo="En Android, desde Google Play">
         <p>
-          Esto es donde la mayoría de comparativas se ponen vagas, así que acá va la tabla completa.
+          Tus alumnas descargan <strong>Centra</strong>, entran con su correo y se encuentran tu estudio. La encuentran
+          en la tienda como cualquier otra app, se abre directo en tu estudio sin buscar ningún enlace y los avisos les
+          llegan al celular como notificación.
+        </p>
+        <p><BadgeGooglePlay /></p>
+      </Seccion>
+
+      <Seccion id="instalable" titulo="Y con tu nombre, desde el navegador">
+        <p>
+          La app de Google Play se llama Centra. Si querés el icono con el nombre de tu estudio, o tu alumna usa iPhone,
+          se instala desde el navegador. Estas son las diferencias:
         </p>
         <InstalableVsNativa />
-        <Limite titulo="La diferencia que sí vas a notar">
-          No podés decirle a nadie «buscanos en App Store». La instalación pasa por compartir tu enlace y que ella lo
-          agregue a su pantalla de inicio — un paso más que hay que explicar la primera vez. A cambio, no hay revisiones de
-          tienda, ni versiones antiguas de tus alumnas conviviendo con la nueva, ni actualización que nadie se descarga.
+        <Limite titulo="Lo que todavía no hay">
+          No hay una app publicada con el nombre de tu estudio en las tiendas, ni app de Centra en App Store. Si eso es
+          un requisito para vos, es mejor que lo sepas antes de empezar.
         </Limite>
-        <p>
-          Es la misma limitación que reconocemos en la{' '}
-          <Link href="/comparativa/tentare-vs-bsport">comparativa con bsport</Link>. Si tener presencia en las tiendas es
-          un requisito para vos, es honesto que lo sepas antes de contratar y no después.
-        </p>
       </Seccion>
 
       <Seccion id="avisos" titulo="Los avisos que recibe">
@@ -134,10 +139,9 @@ export default function AppAlumnasPage() {
           Cada alumna ajusta qué quiere recibir desde su propio perfil, por categorías. El detalle de qué se envía y por
           qué vía está en <Link href="/funcionalidades/automatizaciones-y-avisos">automatizaciones y avisos</Link>.
         </p>
-        <Limite titulo="En iPhone, los avisos exigen tenerla instalada">
-          Es una condición de Apple, no nuestra: Safari solo entrega notificaciones web a apps agregadas a la pantalla de
-          inicio, y a partir de iOS 16.4. En Android llegan sin instalar nada. Conviene tenerlo en cuenta al pedirle a tu
-          clientela que la instale.
+        <Limite titulo="En iPhone, hace falta tenerla instalada">
+          En Android llegan sin más, con la app de Centra de Google Play o desde el navegador. En iPhone, Apple solo
+          entrega los avisos cuando la app del navegador está agregada a la pantalla de inicio, a partir de iOS 16.4.
         </Limite>
       </Seccion>
 

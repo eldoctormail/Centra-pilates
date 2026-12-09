@@ -292,7 +292,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/app-para-alumnas',
     titulo: 'App para estudios de Pilates y yoga, con tu marca | Centra',
     descripcion:
-      'Tus alumnas reservan, compran y ven su progreso desde una app con tu nombre, tu logo y tus colores, que se instala en su celular sin pasar por ninguna tienda.',
+      'Tus alumnas reservan, compran y ven su progreso con tu nombre, tu logo y tus colores: desde la app de Centra en Google Play o instalada desde el navegador.',
     grupo: 'funcionalidades',
     etiqueta: 'App de marca',
     resumen: 'Tu estudio en su celular, con tu nombre y no con el nuestro.',
