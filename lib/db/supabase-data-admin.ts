@@ -2753,7 +2753,7 @@ type MotivoIntentoFallido =
   // amplía 20260930215029, que de paso vuelve a meter SIN_ENTITLEMENT: la
   // restricción viva lo había perdido y esas filas no se guardaban.
   | 'MAX_POR_DIA'
-  // Máximo de clases al mes de la cuota mensual: el CHECK lo amplía 20261203100100.
+  // Máximo de clases al mes de la cuota mensual: el CHECK lo amplía 20261208230550.
   | 'LIMITE_MENSUAL';
 
 const ERROR_EN_PAUSA = 'Tenés la membresía en pausa. Hablá con tu estudio si querés volver antes.';

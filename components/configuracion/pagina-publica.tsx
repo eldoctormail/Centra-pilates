@@ -35,7 +35,7 @@ const SI_LA_OCULTAS = [
   'Tus clientes también ven el aviso al abrir su app, aunque tengan cuenta.',
   'Los widgets de tu web enseñan el aviso, también el calendario incrustado: ahí no se reserva ni con la clave.',
   'Si cambiás o quitás la clave, quien ya había entrado se queda fuera.',
-  'En Centra Network seguís saliendo si lo tenés encendido, pero tu enlace lleva al aviso.',
+  'Sales del buscador de la app Centra hasta que vuelvas a enseñarla.',
   'Le pedimos a Google que no la enseñe.',
 ];
 

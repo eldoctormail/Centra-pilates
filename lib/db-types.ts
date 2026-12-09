@@ -836,6 +836,12 @@ export interface RowSocios {
   resena_pedida_en: string | null;
   // migr 20261205200000.
   apto_fisico_vence: string | null;
+  // migr 20261209000435.
+  amigas_ven_mis_clases: boolean | null;
+  // migr 20261209000435.
+  app_vista_en: string | null;
+  // migr 20261209000435.
+  app_conexion_oculta: boolean | null;
 }
 
 export interface RowSoporteSolicitudes {
@@ -1212,6 +1218,8 @@ export interface RowStudios {
   visible_en_app: boolean | null;
   // migr 20261208150000.
   asistencia_huella: boolean | null;
+  // migr 20261209000435.
+  amigas_activas: boolean | null;
 }
 
 export interface RowSuscripciones {
@@ -6200,6 +6208,9 @@ export type SociosInsert = {
   genero?: string | null | null;
   resena_pedida_en?: string | null | null;
   apto_fisico_vence?: string | null | null;
+  amigas_ven_mis_clases?: boolean | null | null;
+  app_vista_en?: string | null | null;
+  app_conexion_oculta?: boolean | null | null;
 }
 
 export type SociosUpdate = {
@@ -6253,6 +6264,9 @@ export type SociosUpdate = {
   genero?: string | null | null;
   resena_pedida_en?: string | null | null;
   apto_fisico_vence?: string | null | null;
+  amigas_ven_mis_clases?: boolean | null | null;
+  app_vista_en?: string | null | null;
+  app_conexion_oculta?: boolean | null | null;
 }
 
 export type SoporteSolicitudesInsert = {
@@ -6484,6 +6498,7 @@ export type StudiosInsert = {
   pausa_cuota_mensual?: number | null | null;
   visible_en_app?: boolean | null | null;
   asistencia_huella?: boolean | null | null;
+  amigas_activas?: boolean | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6673,6 +6688,7 @@ export type StudiosUpdate = {
   pausa_cuota_mensual?: number | null | null;
   visible_en_app?: boolean | null | null;
   asistencia_huella?: boolean | null | null;
+  amigas_activas?: boolean | null | null;
 }
 
 export type SuscripcionesInsert = {
