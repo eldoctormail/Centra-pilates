@@ -21,7 +21,7 @@ type Pestana = 'canjear' | 'ganar' | 'canjes' | 'retos';
 const ESTADO_CANJE = { PENDIENTE: 'Pendiente', ENTREGADO: 'Entregada', CANCELADO: 'Cancelada' } as const;
 
 const comoSeRecibe = (p: RecompensaVista) => p.efecto === 'CLASE_GRATIS'
-  ? 'Te la damos al momento: reserva con ella cuando quieras'
+  ? 'Te la damos al momento: reservá con ella cuando quieras'
   : 'Te la entregan en el estudio';
 
 /** Por qué no se puede canjear. El orden importa: «te faltan 20» de algo agotado la manda a ahorrar para nada. */
