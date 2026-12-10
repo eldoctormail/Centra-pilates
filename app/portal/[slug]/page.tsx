@@ -193,7 +193,7 @@ export default function InicioPage() {
     <StudentShell conLema vistaPrevia>
       <TirarParaActualizar onRefrescar={actualizar} />
       <div className="px" style={{ display: 'flex', flexDirection: 'column', gap: 18, paddingTop: 6, paddingBottom: 8 }}>
-        {!nueva && <h1 className="saludo-inicio a-up" suppressHydrationWarning>{nombrePila ? `Hola, ${nombrePila}` : 'Hola'}</h1>}
+        <h1 className="saludo-inicio a-up" suppressHydrationWarning>{nombrePila ? `Hola, ${nombrePila}` : 'Hola'}</h1>
 
         {estado === 'loading' && (
           <>
@@ -214,7 +214,7 @@ export default function InicioPage() {
             {valoracionDelante && <ValoracionCard studioId={estudio.id} href={href('/valoracion')} />}
             {nueva ? (
               <InicioNuevo
-                proxima={proxima ? { clase: proxima.c, instructora: data.instructoras.find((i) => i.id === proxima.c.instructoraId), reservaId: proxima.r.id } : null}
+                proxima={proxima ? { clase: proxima.c, instructora: data.instructoras.find((i) => i.id === proxima.c.instructoraId), reservaId: proxima.r.id, enCurso: estaEnCurso(proxima.c, ahoraMs) } : null}
                 hoy={hoy}
                 primeraClase={!proxima && recienLlegada && !!primera}
                 fidelidad={gamificacion?.hay ? {
