@@ -12,6 +12,12 @@ const foto = async (page: Page, nombre: string) => {
 };
 
 const en = (horas: number) => new Date(Date.now() + horas * 3_600_000).toISOString();
+// Las dos clases de la ficha tienen que caer el MISMO día del estudio: la ficha enseña solo el primer día con clases,
+// y con «ahora + 3 h» pasada la medianoche del estudio (de 21 a 22 h en Madrid) «Mat fluido» se iba al día siguiente.
+const ZONA = process.env.NEXT_PUBLIC_ZONA_HORARIA || 'America/Argentina/Buenos_Aires';
+const diaDe = (horas: number) => new Intl.DateTimeFormat('en-CA', { timeZone: ZONA }).format(new Date(Date.now() + horas * 3_600_000));
+const DESFASE = diaDe(2) === diaDe(3.84) ? 0 : 4;
+const enFicha = (horas: number) => en(horas + DESFASE);
 const clase = (id: string, horas: number, nombre: string, disciplina: string, libres = 4) => ({ id, inicio: en(horas), nombre, disciplina, libres });
 const estudio = (slug: string, nombre: string, ciudad: string, provincia: string, resto: object = {}) => ({
   slug, nombre, ciudad, provincia, color: '#3E6A82', foto: null, disciplinas: ['reformer'], clases: [], ...resto,
@@ -30,8 +36,8 @@ const ESTUDIOS = [
 const FICHA = {
   estudio: { slug: 'aurora', nombre: 'Estudio Aurora', direccion: 'C/ de ejemplo, 12', descripcion: 'Grupos pequeños y mucha calma.', ciudad: 'Barcelona', color: '#3E6A82', foto: '/landing/fotos/sala-pilates-espejos-arco-anoche-1120.webp' },
   clases: [
-    { id: 's1', inicio: en(2), fin: en(2.84), nombre: 'Reformer inicial', foto: '/landing/fotos/reformers-madera-tapizado-negro-plazas-1024.webp', nivel: 'PRINCIPIANTE', descripcion: 'Primeros pasos en la máquina, en grupo pequeño y sin prisa.', instructora: 'Laia Prueba', instructoraFoto: null, sala: 'Sala 1', aforo: 8, libres: 3, precio: 18, abreEl: null },
-    { id: 's5', inicio: en(3), fin: en(3.84), nombre: 'Mat fluido', foto: null, nivel: 'TODOS', descripcion: null, instructora: 'Núria Prueba', instructoraFoto: null, sala: null, aforo: 10, libres: 0, precio: null, abreEl: null },
+    { id: 's1', inicio: enFicha(2), fin: enFicha(2.84), nombre: 'Reformer inicial', foto: '/landing/fotos/reformers-madera-tapizado-negro-plazas-1024.webp', nivel: 'PRINCIPIANTE', descripcion: 'Primeros pasos en la máquina, en grupo pequeño y sin prisa.', instructora: 'Laia Prueba', instructoraFoto: null, sala: 'Sala 1', aforo: 8, libres: 3, precio: 18, abreEl: null },
+    { id: 's5', inicio: enFicha(3), fin: enFicha(3.84), nombre: 'Mat fluido', foto: null, nivel: 'TODOS', descripcion: null, instructora: 'Núria Prueba', instructoraFoto: null, sala: null, aforo: 10, libres: 0, precio: null, abreEl: null },
   ],
 };
 
