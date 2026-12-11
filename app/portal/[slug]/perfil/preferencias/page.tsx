@@ -10,7 +10,7 @@ import { useToast } from '@/components/student/ui/Toast';
 import { getConsentimientoMarketing, getPreferencias, guardarConsentimientoMarketing, guardarPreferencia } from '@/lib/student/perfil-y-avisos';
 import { ErrorState, ListSkeleton, OfflineState } from '@/components/student/ui/States';
 import { activarPushStudent, contextoPushStudent, desactivarPushStudent } from '@/lib/student/push';
-import { borrarAvisosLocales, cambiarBloqueo, esAppNativa, estadoBloqueo, type EstadoBloqueo } from '@/lib/nativo/puente';
+import { borrarAvisosLocales, cambiarBloqueo, esAppIOS, esAppNativa, estadoBloqueo, type EstadoBloqueo } from '@/lib/nativo/puente';
 import { avisosLocalesEncendidos, guardarAvisosLocales } from '@/lib/nativo/avisos-locales-pref';
 import { estadoPush, textoPush, type EstadoPush } from '@/lib/student/push-estado';
 import { OposicionPerfilado } from '@/components/student/domain/OposicionPerfilado';
@@ -119,13 +119,13 @@ export default function PreferenciasPage() {
     if (!valor) void borrarAvisosLocales();
   };
 
-  // Lo hace el iPhone: pide Face ID para encender y para apagar. Se enseña lo que CONTESTA.
+  // Lo hace el celular: pide Face ID o la huella para encender y para apagar. Se enseña lo que CONTESTA.
   const alternarBloqueo = async (valor: boolean) => {
     setOcupadoBloqueo(true);
     try {
       const activo = await cambiarBloqueo(valor);
       if (activo === null) {
-        toast('No hemos podido cambiar el bloqueo en este dispositivo.', { variant: 'error' });
+        toast('No pudimos cambiar el bloqueo en este dispositivo.', { variant: 'error' });
         return;
       }
       setBloqueo((b) => (b ? { ...b, activo } : b));
@@ -182,8 +182,8 @@ export default function PreferenciasPage() {
             {bloqueo && (
               <div className="card" style={{ overflow: 'hidden', marginTop: 12 }} data-testid="bloqueo-app">
                 <Interruptor
-                  label={bloqueo.tipo === 'código' ? 'Bloquear la app con el código' : `Bloquear la app con ${bloqueo.tipo}`}
-                  sub="Se pide al abrirla y al volver a ella pasado medio minuto. Solo en este iPhone."
+                  label={etiquetaBloqueo(bloqueo.tipo)}
+                  sub={`Se pide al abrirla y al volver a ella pasado medio minuto. Solo en este ${esAppIOS() ? 'iPhone' : 'celular'}.`}
                   on={bloqueo.activo}
                   disabled={ocupadoBloqueo}
                   onChange={(v) => void alternarBloqueo(v)}
@@ -226,4 +226,11 @@ export default function PreferenciasPage() {
       </div>
     </StudentShell>
   );
+}
+
+/** Cómo se llama el bloqueo en el interruptor, según lo que tiene el celular. */
+function etiquetaBloqueo(tipo: EstadoBloqueo['tipo']): string {
+  if (tipo === 'código') return 'Bloquear la app con el código';
+  if (tipo === 'biometría') return 'Bloquear la app con huella o rostro';
+  return `Bloquear la app con ${tipo}`;
 }

@@ -120,7 +120,7 @@
     // La carcasa deja el logo del arranque hasta que alguien lo quita.
     try { window.Capacitor.Plugins.SplashScreen.hide(); } catch (e) {}
     // Sin red, las próximas clases que la app guardó la última vez (las mismas del
-    // widget; ProximaClasePlugin.leer). Todo con `textContent`: son textos del
+    // widget de iOS; ProximaClasePlugin.leer, en iOS y en Android). Todo con `textContent`: son textos del
     // estudio, nunca HTML. Si no hay nada guardado, la página se queda como estaba.
     function pintarClases(json) {
       var datos = JSON.parse(json);
@@ -128,8 +128,9 @@
       var clases = (datos.clases || []).filter(function (c) { return new Date(c.fin).getTime() > ahora; });
       if (!clases.length) return;
       var lista = document.getElementById('lista');
-      var dia = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-      var hora = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' });
+      // Formato de Argentina con reloj de 24 h, el mismo que la web (lib/locale.ts).
+      var dia = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
+      var hora = new Intl.DateTimeFormat('es-AR-u-hc-h23', { hour: '2-digit', minute: '2-digit' });
       clases.forEach(function (c) {
         var li = document.createElement('li');
         var titulo = document.createElement('strong');

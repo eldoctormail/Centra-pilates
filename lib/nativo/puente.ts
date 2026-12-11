@@ -555,8 +555,9 @@ function pluginPropio<P>(nombre: string): <R>(usar: (plugin: P) => Promise<R>) =
 
 // ─── Widget «Mi próxima clase» ────────────────────────────────────────────
 //
-// La app guarda las próximas clases de la alumna en el grupo de apps de iOS y
-// el widget de la pantalla de inicio las lee sin red (`ProximaClasePlugin`,
+// La app guarda las próximas clases de la alumna en el celular: en iOS, en el
+// grupo de apps, donde las lee el widget; en iOS y en Android, también la página
+// «Sin conexión» (movil/www). Plugin `ProximaClasePlugin` (Swift y Java,
 // ios/App/App/). Lo que se guarda lo arma `lib/nativo/widget-clases.ts`.
 
 interface PluginProximaClase {
@@ -626,16 +627,17 @@ export async function borrarAvisosLocales(): Promise<void> {
   } catch { /* sin plugin: no hay nada que quitar */ }
 }
 
-// ─── Bloqueo de la app con Face ID ────────────────────────────────────────
+// ─── Bloqueo de la app con Face ID / huella ───────────────────────────────
 //
-// Opcional y del dispositivo (`BloqueoPlugin`): lo aplica el iPhone, no la web.
-// Encender y apagar piden Face ID / código; al cerrar sesión se apaga sin pedir.
+// Opcional y del dispositivo (`BloqueoPlugin`): lo aplica el celular, no la web
+// (`BloqueoPlugin.swift` en iOS, `BloqueoPlugin.java` en Android, mismos métodos).
+// Encender y apagar piden autenticarse; al cerrar sesión se apaga sin pedir.
 
 export interface EstadoBloqueo {
-  /** El iPhone tiene Face ID, Touch ID o código. */
+  /** El celular tiene Face ID, Touch ID, huella/rostro o bloqueo de pantalla. */
   disponible: boolean;
-  /** Cómo llamarlo en pantalla. */
-  tipo: 'Face ID' | 'Touch ID' | 'código';
+  /** Cómo llamarlo en pantalla. `biometría` = huella o rostro de Android. */
+  tipo: 'Face ID' | 'Touch ID' | 'biometría' | 'código';
   activo: boolean;
 }
 
