@@ -76,9 +76,17 @@ el envío a Android se saltea y lo dice en el historial del aviso.
 ### Lo que todavía no anda en Android
 
 
-- Los plugins propios de iOS (widget de próxima clase, bloqueo con Face ID,
-  entrar con Apple) no existen en Android. El botón «con Apple» se enseña SOLO
-  en iOS (`esAppIOS` / `useAppIOS`, lib/nativo/).
+- El widget de próxima clase, Siri y entrar con Apple no existen en Android. El
+  botón «con Apple» se enseña SOLO en iOS (`esAppIOS` / `useAppIOS`, lib/nativo/).
+- Las «próximas clases sin conexión» SÍ están: `ProximaClasePlugin.java` (mismo
+  nombre y métodos que el de iOS) las guarda en `SharedPreferences`, y la página
+  «Sin conexión» las enseña sin red. Caducan a los 14 días, como en iOS, y se
+  borran al cerrar sesión.
+- El bloqueo de la app SÍ está: `BloqueoPlugin.java` (mismo nombre y métodos que
+  el de iOS) con `BiometricPrompt` (huella o rostro, y si no, el PIN/patrón del
+  celular). Se enciende en Perfil → Preferencias; solo aparece si el celular
+  tiene bloqueo de pantalla. En Android 13 o más, la vista previa de «Recientes»
+  va en blanco mientras está encendido.
 - El «Aviso 15 minutos antes de tu clase» SÍ está: `AvisosLocalesPlugin.java`
   (mismo nombre y métodos que el de iOS) con `AlarmManager` + `AvisoClaseReceiver`.
   Usa el permiso de avisos que ya dio la alumna. Android borra las alarmas al
