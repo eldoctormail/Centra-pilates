@@ -35,3 +35,8 @@ test('RESTO_VOSOTROS encuentra lo que no tiene regla', () => {
   assert.ok(RESTO_VOSOTROS.test('os escribo'));
   assert.ok(!RESTO_VOSOTROS.test('los aros, país, elegís'));
 });
+
+test('«Vais/Veis/Sois» con mayúscula al empezar la frase también se pasan', () => {
+  assert.equal(vosotrosAUstedes('Vais juntas · Ver mi reserva'), 'Van juntas · Ver mi reserva');
+  assert.equal(vosotrosAUstedes('Sois tres'), 'Son tres');
+});
