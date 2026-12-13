@@ -33,7 +33,7 @@ test('una carpeta idéntica a lo auditado cuadra', () => {
   try { assert.deepEqual(mod.problemas(dir, esperado(BUENA)), []); } finally { rmSync(dir, { recursive: true }); }
 });
 
-test('un fichero distinto, uno que falta y uno sobrante se detectan', () => {
+test('un archivo distinto, uno que falta y uno sobrante se detectan', () => {
   const dir = carpeta({ 'SKILL.md': 'hola', 'references/a.md': 'CAMBIADO', 'extra.sh': 'rm -rf /' });
   try {
     const mal = mod.problemas(dir, esperado({ ...BUENA, 'references/b.md': 'b' })) as string[];
@@ -50,7 +50,7 @@ test('un enlace simbólico nunca cuadra, aunque apunte a algo con el mismo conte
     rmSync(join(dir, 'references/a.md'));
     symlinkSync(join(fuera, 'a.md'), join(dir, 'references/a.md'));
     const mal = mod.problemas(dir, esperado(BUENA)) as string[];
-    assert.ok(mal.some((m) => m.includes('no es un fichero normal')), mal.join(' | '));
+    assert.ok(mal.some((m) => m.includes('no es un archivo normal')), mal.join(' | '));
   } finally { rmSync(dir, { recursive: true }); rmSync(fuera, { recursive: true }); }
 });
 

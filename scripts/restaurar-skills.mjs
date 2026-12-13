@@ -103,7 +103,7 @@ export function problemas(dir, esperado) {
     if (!reales.includes(ruta)) out.push(`falta ${ruta}`);
     else if (sha(join(dir, ruta)) !== hash) out.push(`distinto ${ruta}`);
   }
-  for (const ruta of reales) if (!esperado.hashes.has(ruta)) out.push(ruta.startsWith('!') ? `no es un fichero normal ${ruta.slice(1)}` : `sobra ${ruta}`);
+  for (const ruta of reales) if (!esperado.hashes.has(ruta)) out.push(ruta.startsWith('!') ? `no es un archivo normal ${ruta.slice(1)}` : `sobra ${ruta}`);
   return out;
 }
 
