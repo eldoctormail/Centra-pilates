@@ -201,6 +201,7 @@ export const PIE_PUBLICO: GrupoMenu[] = [
   {
     titulo: 'Empresa',
     enlaces: [
+      { href: '/desarrolladores', label: 'API y desarrolladores' },
       { href: '/sobre-tentare', label: 'Sobre Centra' },
       ...(ES ? [{ href: '/blog', label: 'Blog del fundador' }] : []),
       { href: '/seguridad', label: 'Seguridad y datos' },

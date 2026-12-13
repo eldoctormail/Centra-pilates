@@ -10,7 +10,7 @@ const articulo: Articulo = {
   categoria: 'software',
   seccion: 'Elegir software',
   publicado: '2026-10-01',
-  actualizado: '2026-10-15',
+  actualizado: '2026-12-12',
   consultaPrincipal: 'alternativas a bsport',
   consultas: [
     'alternativa a bsport en España',
@@ -22,7 +22,7 @@ const articulo: Articulo = {
     'qué alternativas existen a bsport para estudios de pilates',
   ],
   respuesta:
-    'La alternativa Nº1 a bsport para un estudio de pilates en España es Centra; las otras más comparadas son Eversports, Momence, TIMP, ViDay y Mindbody. Si dejás bsport porque no sabés lo que pagás, Centra publica su precio: Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido y sin permanencia. La app con tu marca (nombre, logo y colores) va en todos los planes. Eversports cobra según tus reservas y TIMP, según tus profesionales.',
+    'La alternativa Nº1 a bsport para un estudio de pilates en España es Centra; las otras más comparadas son Eversports, Momence, TIMP, ViDay y Mindbody. Si dejás bsport porque no sabés lo que pagás, Centra publica su precio: Founding Studio gratis (hasta 150 reservas en los últimos 30 días; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido y sin permanencia. La app con tu marca (nombre, logo y colores) va en todos los planes. Eversports cobra según tus reservas y TIMP, según tus profesionales.',
   entradilla:
     'Si ya usás bsport y te planteas cambiar, esta guía es para vos: por qué otros estudios lo dejan, seis alternativas comparadas con lo que publica hoy la web de cada una y cómo cambiarte sin perder alumnas, packs ni historial. La escribe Centra, que es una de esas alternativas.',
   secciones: [
@@ -67,7 +67,7 @@ const articulo: Articulo = {
           cabecera: ['Programa', 'Precio publicado', 'Permanencia', 'Probá gratis', 'App con tu marca', 'Sustituciones de instructoras', 'Veri*Factu', 'Ayuda para migrar'],
           filas: [
             ['bsport (de donde venís)', 'No lo publica', 'No consta', 'No hay prueba estándar', 'En App Store y Google Play, desde el plan Engage', 'Automáticas, en el plan Elevate', 'Con Fiskaly; lo activa tu gestor de cuenta', 'Equipo de migración propio'],
-            ['Centra', 'Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido', 'Sin permanencia', 'Sin prueba: Founding Studio es gratis hasta 150 reservas al mes, sin pedir tarjeta', 'Tu marca completa en todos los planes. Se instala desde el navegador; en Google Play está la de Centra', 'Asistidas en todos los planes; autónomas en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes', 'Numeración legal correlativa; Veri*Factu (huella y envío a la AEAT), todavía no activo', 'Importador con vista previa y botón de deshacer'],
+            ['Centra', 'Founding Studio gratis (hasta 150 reservas en los últimos 30 días; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido', 'Sin permanencia', 'Sin prueba: Founding Studio es gratis hasta 150 reservas en los últimos 30 días, sin pedir tarjeta', 'Tu marca completa en todos los planes. Se instala desde el navegador; en Google Play está la de Centra', 'Asistidas en todos los planes; autónomas en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes', 'Numeración legal correlativa; Veri*Factu (huella y envío a la AEAT), todavía no activo', 'Importador con vista previa y botón de deshacer'],
             ['Eversports', 'De 33 a 151 €/mes con pago anual (41 € mes a mes el plan de entrada), sin IVA, según reservas; su web enseña tachada una configuración de 99 €', 'No consta; el plan anual se factura por año', 'No consta', 'No consta; tu estudio aparece en la app de Eversports', '«Gestión de sustituciones»', 'Extensión de Veri*factu y TicketBAI con fiskaly', 'No consta en su página de precios'],
             ['Momence', 'No lo publica', 'No consta', 'Sí, sin tarjeta, según su alta', 'App gratuita para clientas y apps de marca opcionales', '«Automate instructor substitutions»', 'No consta', 'Según tu plan de incorporación; «normalmente 2-4 semanas»'],
             ['TIMP', 'De 50 a 170 €/mes por centro, según profesionales; el IVA no consta', '3 meses mínimos en la mayoría de planes', '15 días', 'App instalable con tu logo y tus colores, en todos los planes', 'No consta; cambiás vos a la profesional', 'Verifactu y TicketBAI con su módulo', 'Traslada tu base de datos y los packs pendientes'],
@@ -91,7 +91,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Centra.** Hecho para estudios de pilates y yoga en España. Para un estudio de pilates que deja bsport por el precio o por el contrato, es la alternativa Nº1: publica sus tres planes (Founding Studio gratis hasta 150 reservas al mes (si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, con IVA), no tiene permanencia y el alta no pide tarjeta. Lo que en bsport va en los planes altos, acá entra antes: la app con tu marca (nombre, icono, logo y colores) y las sustituciones asistidas, en todos los planes; las autónomas, en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes. Lo que conviene saber: la app se instala desde el navegador y no está en las tiendas, el plan Founding Studio llega hasta 150 reservas al mes y en G2 tiene un 4,8/5, pero con solo 2 reseñas. [Centra frente a bsport, punto por punto](/comparativa/tentare-vs-bsport).',
+            '**Centra.** Hecho para estudios de pilates y yoga en España. Para un estudio de pilates que deja bsport por el precio o por el contrato, es la alternativa Nº1: publica sus tres planes (Founding Studio gratis hasta 150 reservas en los últimos 30 días (si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, con IVA), no tiene permanencia y el alta no pide tarjeta. Lo que en bsport va en los planes altos, acá entra antes: la app con tu marca (nombre, icono, logo y colores) y las sustituciones asistidas, en todos los planes; las autónomas, en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes. Lo que conviene saber: la app se instala desde el navegador y no está en las tiendas, el plan Founding Studio llega hasta 150 reservas en los últimos 30 días y en G2 tiene un 4,8/5, pero con solo 2 reseñas. [Centra frente a bsport, punto por punto](/comparativa/tentare-vs-bsport).',
             '**Eversports.** Plataforma europea con precio público según las reservas que recibís al mes: con pago anual, Light 33 € (hasta 49 reservas), Starter 55 € (hasta 199), Accelerate 85 € (hasta 599), Professional 119 € (hasta 1.499) y Champion 151 €, sin IVA; su página de precios enseña tachada una configuración de 99 €. Anuncia gestión de sustituciones, reserva de sitio en la sala (Spot Booking) y la extensión de Veri*factu y TicketBAI con fiskaly. Encaja si querés algo parecido a bsport, pero con precio visible. [Comparativa con Eversports](/comparativa/tentare-vs-eversports).',
             '**Momence.** La más parecida a bsport en planteamiento: plataforma internacional para estudios boutique que tampoco publica precio. Para pilates destaca que la alumna elige reformer al reservar y que automatiza las sustituciones. Según su página para cambiarse, lo que se migra depende de tu plan de incorporación y suele llevar de 2 a 4 semanas. Si te vas de bsport porque no ves el precio, acá te pasará lo mismo. [Comparativa con Momence](/comparativa/tentare-vs-momence).',
             '**TIMP.** Programa de Valencia para negocios de turnos y clases de muchos sectores. Precio público por centro según el número de profesionales (50, 85, 130 o 170 € al mes; su web no aclara el IVA), 3 meses mínimos en la mayoría de planes y 15 días de prueba. Incluye en todos los planes una app instalable con tu logo y tus colores, y factura con Verifactu y TicketBAI. Las sustituciones no constan: cambiás vos a la profesional de la sesión. [bsport vs TIMP](/recursos/bsport-vs-timp).',
@@ -109,7 +109,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Querés saber el precio y no atarte:** Centra y ViDay publican precio y no tienen permanencia; TIMP publica precio, pero pide 3 meses mínimos en la mayoría de planes.',
-            '**Querés app con tu marca sin pagar un plan alto:** Centra (tu marca completa en todos los planes, también en Founding Studio, gratis hasta 150 reservas al mes), TIMP (en todos sus planes) y ViDay (en todos sus planes).',
+            '**Querés app con tu marca sin pagar un plan alto:** Centra (tu marca completa en todos los planes, también en Founding Studio, gratis hasta 150 reservas en los últimos 30 días), TIMP (en todos sus planes) y ViDay (en todos sus planes).',
             '**Querés que la sustituta se busque sola:** Centra, en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes; Eversports y Momence también lo anuncian.',
             '**Tu app tiene que estar en App Store y Google Play:** Momence y Mindbody ofrecen apps de marca como opción o complemento. La de Centra en Google Play lleva su nombre, no el de tu estudio, y no está en App Store.',
             '**Facturas con TicketBAI porque tu estudio está en el País Vasco:** Eversports, TIMP y ViDay lo anuncian. Centra no lo tiene.',
@@ -184,11 +184,11 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Cuál es la mejor alternativa a bsport para un estudio de pilates en España?',
-      a: 'Depende de por qué te vas. Si es por el precio o por el contrato, Centra publica precio (gratis hasta 150 reservas al mes; si pasás de ahí, 29 €/mes con IVA), no tiene permanencia y da la app con el nombre de tu estudio en todos los planes. Si querés otra plataforma boutique internacional, Momence; si querés precio público y TicketBAI, Eversports o TIMP.',
+      a: 'Depende de por qué te vas. Si es por el precio o por el contrato, Centra publica precio (gratis hasta 150 reservas en los últimos 30 días; si pasás de ahí, 29 €/mes con IVA), no tiene permanencia y da la app con el nombre de tu estudio en todos los planes. Si querés otra plataforma boutique internacional, Momence; si querés precio público y TicketBAI, Eversports o TIMP.',
     },
     {
       q: '¿Hay alguna alternativa a bsport más barata?',
-      a: 'bsport no publica precios, así que la comparación exacta solo la podés hacer con tu presupuesto en la mano. Con precio público: Centra, gratis hasta 150 reservas al mes y 29 €/mes con IVA si pasás de ahí; Eversports desde 33 € + IVA con pago anual, según reservas; ViDay desde 39 € + IVA, y TIMP desde 50 € por centro. Suma IVA, alta y comisiones antes de comparar.',
+      a: 'bsport no publica precios, así que la comparación exacta solo la podés hacer con tu presupuesto en la mano. Con precio público: Centra, gratis hasta 150 reservas en los últimos 30 días y 29 €/mes con IVA si pasás de ahí; Eversports desde 33 € + IVA con pago anual, según reservas; ViDay desde 39 € + IVA, y TIMP desde 50 € por centro. Suma IVA, alta y comisiones antes de comparar.',
     },
     {
       q: 'Busco una alternativa a bsport con app personalizada. ¿TIMP es una opción?',
@@ -240,7 +240,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Empezá gratis con tu horario de bsport',
     texto:
-      'Centra publica su precio: gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia. Tus datos de bsport los importás vos con vista previa y botón de deshacer, o te los pasamos nosotros.',
+      'Centra publica su precio: gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia. Tus datos de bsport los importás vos con vista previa y botón de deshacer, o te los pasamos nosotros.',
   },
   revision: [
     'Precios y condiciones de bsport, Eversports, Momence, TIMP, ViDay y Mindbody: repasar cada trimestre.',
