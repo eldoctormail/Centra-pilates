@@ -64,7 +64,7 @@ function conCaso(orig, nuevo) {
 }
 
 export function vosotrosAUstedes(texto) {
-  if (!RE_RAPIDO.test(texto) && !/\bsois\b|\bveis\b|\bvais\b/u.test(texto)) return texto;
+  if (!RE_RAPIDO.test(texto) && !/\bsois\b|\bveis\b|\bvais\b/iu.test(texto)) return texto;
   let s = texto;
   for (const [re, a] of FRASES) s = s.replace(re, a);
   return s.replace(RE_FORMA, (m) => conCaso(m, FORMAS[m.toLowerCase()]));

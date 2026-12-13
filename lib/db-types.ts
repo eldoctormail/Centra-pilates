@@ -5005,6 +5005,10 @@ export interface RowNombresUsuario {
   auth_user_id: string;
   nombre: string;
   creado_en: string;
+  // migr 20261213125951.
+  elegido: boolean | null;
+  // migr 20261213125951.
+  cambios: number | null;
 }
 
 
@@ -13842,12 +13846,16 @@ export type NombresUsuarioInsert = {
   auth_user_id?: string | null;
   nombre?: string | null;
   creado_en?: string | null;
+  elegido?: boolean | null | null;
+  cambios?: number | null | null;
 }
 
 export type NombresUsuarioUpdate = {
   auth_user_id?: string | null;
   nombre?: string | null;
   creado_en?: string | null;
+  elegido?: boolean | null | null;
+  cambios?: number | null | null;
 }
 
 export type Database = {
