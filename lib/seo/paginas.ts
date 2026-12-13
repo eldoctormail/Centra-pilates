@@ -397,6 +397,14 @@ const paginaDeGuia = (g: Guia): PaginaSeo => ({
 
 const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   {
+    path: '/desarrolladores',
+    titulo: 'API de Centra: documentación para desarrolladores',
+    descripcion: 'Conectá tu estudio con la API v1 de Centra: autenticación, permisos, sedes, paginación, errores y especificación OpenAPI para crear integraciones.',
+    grupo: 'software', etiqueta: 'API y desarrolladores',
+    prioridad: 0.6, changeFrequency: 'monthly', actualizado: '2026-12-12',
+    relacionadas: ['/funcionalidades', '/seguridad', '/ayuda'],
+  },
+  {
     // Título y descripción de la home (6-oct-2026): `app/page.tsx` los lee de
     // aquí (`paginaDe('/')`), igual que el sitemap y los tests. Título ≤ 60 y
     // descripción ≤ 155 para que Google no los recorte; la keyword principal
@@ -805,15 +813,15 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // las guías y el JSON-LD de la organización (`founder`).
   {
     path: '/sobre-tentare',
-    titulo: 'Sobre Centra: quién hay detrás del software',
+    titulo: 'Qué es Centra: producto, funciones y empresa',
     descripcion:
-      `Centra es un software de gestión para estudios de Pilates y yoga ${ES ? 'hecho en España' : 'para Argentina'}. Quién lo hace, cómo trabajamos y cómo contactar con nosotros.`,
+      `Centra es un software para estudios de Pilates y yoga en ${ES ? 'España' : 'Argentina'}. Conocé sus funciones, precios, integraciones disponibles y quién está detrás.`,
     grupo: 'software',
     etiqueta: 'Sobre Centra',
     resumen: 'Quién hay detrás y cómo trabajamos.',
     prioridad: 0.5,
     changeFrequency: 'yearly',
-    actualizado: '2026-10-07',
+    actualizado: '2026-12-12',
     relacionadas: ['/seguridad', '/precios', '/comparativa'],
   },
   {

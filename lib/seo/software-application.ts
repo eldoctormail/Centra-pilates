@@ -1,6 +1,6 @@
 import { PLANS } from '@/components/landing/data';
 import { BASE_URL } from '@/lib/seo/paginas';
-import { TODO_MENOS_SEDES, precioMesWeb } from '@/lib/landing/founding-gratis';
+import { condicionesFoundingPublicas, TODO_MENOS_SEDES, precioMesWeb } from '@/lib/landing/founding-gratis';
 import { ID_ORGANIZACION } from '@/components/OrganizationStructuredData';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import { MONEDA } from '@/lib/moneda';
@@ -26,7 +26,7 @@ export function ofertasPlanesLd() {
       name: plan.name,
       price,
       priceCurrency: MONEDA,
-      description: plan.id === 'BASE' ? `${plan.desc} ${TODO_MENOS_SEDES}.` : plan.desc,
+      description: plan.id === 'BASE' ? `${condicionesFoundingPublicas()} En el nivel gratuito: ${TODO_MENOS_SEDES.toLowerCase()}.` : plan.desc,
       url: `${BASE_URL}/precios`,
       availability: 'https://schema.org/InStock',
       eligibleRegion: { '@type': 'Country', name: 'ES' },

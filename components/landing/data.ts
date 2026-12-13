@@ -1,4 +1,4 @@
-import { COMPLEMENTOS_CORTO, complementosDePago, CTA_ALTA, GRATIS_RESERVAS_MES, precioFoundingPago, siPasasConComplementos, TODO_MENOS_SEDES, TOPE_GRATIS } from '@/lib/landing/founding-gratis';
+import { COMPLEMENTOS_CORTO, condicionesFoundingPublicas, CTA_ALTA, siPasasConComplementos, TODO_MENOS_SEDES, TOPE_GRATIS } from '@/lib/landing/founding-gratis';
 import { PLAN_ENTITLEMENTS, PLAN_INFO } from '@/lib/billing/entitlements';
 import { precio } from '@/lib/billing/intervalo-ui';
 import { MENU_PUBLICO } from '@/lib/seo/navegacion-publica';
@@ -99,7 +99,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: '¿Cuánto cuesta Centra?',
-    get a() { return `Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas al mes, con todas las funcionalidades menos varias sedes; si pasás de ahí, cuesta ${precio(precioFoundingPago())} al mes con IVA, sin tope, y con ese plan ${complementosDePago()} se contratan aparte. El plan ${PLANS[1].name} cuesta ${precio(PLAN_INFO.ESTUDIO.precioMes)}, y ${PLANS[2].name}, para varias sedes, ${precio(PLAN_INFO.CADENA.precioMes)}. Pagás mes a mes y Centra no se queda comisión de lo que cobrás a tus alumnas.`; },
+    get a() { return `${condicionesFoundingPublicas()} El plan ${PLANS[1].name} cuesta ${precio(PLAN_INFO.ESTUDIO.precioMes)}, y ${PLANS[2].name}, para varias sedes, ${precio(PLAN_INFO.CADENA.precioMes)}. Pagás mes a mes y Centra no se queda comisión de lo que cobrás a tus alumnas.`; },
   },
   {
     q: '¿Hay permanencia?',
