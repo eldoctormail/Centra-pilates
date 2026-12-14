@@ -5,7 +5,8 @@ import { idsEstudios } from '@/lib/inngest/estudios.ts';
 import { dbListFeatureFlagRows } from '@/lib/decision/db';
 import { enviarEmailInformeMensual } from '@/lib/emails/resumen-semanal-server';
 import { emailDeLaPropietaria } from '@/lib/notifications/recipients';
-import { inicioDelDiaEstudio, hoyEnEstudio } from '@/lib/utils';
+import { inicioDelDiaEstudio, hoyEnEstudio, TZ_ESTUDIO } from '@/lib/utils';
+import { formatoMoneda } from '@/lib/moneda';
 import { importeIngresado } from '@/lib/billing/situacion-recibo';
 import { periodoMesAnterior } from '@/lib/inngest/resumen-mensual-fechas.ts';
 import * as Sentry from '@sentry/nextjs';
@@ -14,10 +15,12 @@ type AdminClient = NonNullable<ReturnType<typeof getSupabaseAdmin>>;
 type DiaInforme = { dia: string; clases: number; ocupadas: number; plazas: number };
 
 const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-const euros = (n: number) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+// Fork Argentina (revisión del 14-dic-2026): estaban escritos el euro y la zona de Madrid, y el informe llegaba en € y
+// contaba como martes una clase del lunes a las 21:00. El nombre `euros` se conserva para no chocar con el original.
+const euros = (n: number) => formatoMoneda(n);
 
 function diaDe(inicio: string): string {
-  return new Intl.DateTimeFormat('es-ES', { weekday: 'long', timeZone: 'Europe/Madrid' }).format(new Date(inicio));
+  return new Intl.DateTimeFormat('es-ES', { weekday: 'long', timeZone: TZ_ESTUDIO }).format(new Date(inicio));
 }
 
 async function traerTodas<T>(consulta: (desde: number, hasta: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {

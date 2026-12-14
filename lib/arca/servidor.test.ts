@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 process.env.INTEGRACIONES_CLAVE_CIFRADO = randomBytes(32).toString('base64');
 
-const { emitirFactura, emitirNotaCredito, generarPedido, guardarCertificado, guardarDatos, leerConfig, listarComprobantes } = await import('./servidor.ts');
+const { emitirFactura, emitirNotaCredito, generarPedido, guardarCertificado, guardarDatos, leerConfig, listarComprobantes, fechaDeServicio } = await import('./servidor.ts');
 
 // ─── Una base en memoria con lo justo de supabase-js ─────────────────────────
 type Fila = Record<string, unknown>;
@@ -288,4 +288,9 @@ test('nota de crédito sin factura emitida: no se emite', async () => {
   const nc = await emitirNotaCredito(admin, { studioId: S, reciboId: 'r1', fetch: fetchArca });
   assert.ok(!nc.ok && nc.status === 409);
   assert.equal(arca.caes, 0);
+});
+
+test('fecha de servicio: el día del cobro tal cual (en Argentina el 1-dic no puede salir 30-nov)', () => {
+  assert.equal(fechaDeServicio('2026-12-01', '2026-12-14'), '2026-12-01');
+  assert.equal(fechaDeServicio(null, '2026-12-14'), '2026-12-14');
 });

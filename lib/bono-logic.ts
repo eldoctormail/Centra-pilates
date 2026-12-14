@@ -288,9 +288,17 @@ export function saldoSesionesBono(
 // — un alta cobrada a la 01:30 de Madrid (23:30 UTC del día anterior) hacía
 // arrancar la validez del bono un día antes de cuando la clienta lo compró.
 // Mismo bug que ya documenta `hoyEnEstudio`.
-export function calcularFechaFinBono(fechaInicioISO: string, validezDias: number | null): string | null {
+//
+// Una fecha sola ('YYYY-MM-DD', el «hoy» del estudio que pasan la entrega online, la Caja y la clase suelta) se toma TAL
+// CUAL: `new Date('2026-12-14')` es la medianoche UTC, que en Argentina (UTC−3) todavía es el 13 → el plan vencía un día
+// antes (revisión del 14-dic-2026). En Madrid (UTC+1/+2) no se notaba.
+export function diaDeInicio(fechaOInstante: string, tz?: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(fechaOInstante) ? fechaOInstante : hoyEnEstudio(new Date(fechaOInstante), tz);
+}
+
+export function calcularFechaFinBono(fechaInicioISO: string, validezDias: number | null, tz?: string): string | null {
   if (validezDias === null || validezDias <= 0) return null;
-  const base = new Date(`${hoyEnEstudio(new Date(fechaInicioISO))}T00:00:00Z`);
+  const base = new Date(`${diaDeInicio(fechaInicioISO, tz)}T00:00:00Z`);
   base.setUTCDate(base.getUTCDate() + validezDias);
   return base.toISOString().slice(0, 10);
 }
@@ -347,15 +355,16 @@ export function calcularReactivacion(
 export function cicloInicialDe(
   plan: Pick<PlanTarifa, 'tipo' | 'sesiones' | 'validezDias'> & Partial<Pick<PlanTarifa, 'periodicidadMeses'>>,
   ahoraISO: string,
+  tz?: string,
 ): { fechaFin: string | null; sesionesRestantes: number | null } {
   if (plan.tipo === 'MENSUAL') {
     // P-9 (auditoría 21ª pasada): mismo bug que ya arregla
     // `calcularFechaFinBono` — el día del estudio, no el de UTC.
-    const nuevaFin = new Date(`${hoyEnEstudio(new Date(ahoraISO))}T00:00:00Z`);
+    const nuevaFin = new Date(`${diaDeInicio(ahoraISO, tz)}T00:00:00Z`);
     nuevaFin.setUTCMonth(nuevaFin.getUTCMonth() + mesesDeCiclo(plan));
     return { fechaFin: nuevaFin.toISOString().slice(0, 10), sesionesRestantes: null };
   }
-  return { fechaFin: calcularFechaFinBono(ahoraISO, plan.validezDias ?? null), sesionesRestantes: plan.sesiones };
+  return { fechaFin: calcularFechaFinBono(ahoraISO, plan.validezDias ?? null, tz), sesionesRestantes: plan.sesiones };
 }
 
 /**

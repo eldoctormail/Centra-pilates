@@ -59,6 +59,13 @@ test('la hora de la clase sale en hora de Madrid, no en la del servidor (UTC)', 
   assert.match(cuandoCorto('2026-12-15T17:00:00Z'), /18:00$/);
 });
 
+test('Argentina: la hora de la clase sale en la zona del estudio (UTC−3), no en la de Madrid', () => {
+  // 21:00 UTC = 18:00 en Argentina (antes decía las 22:00, la hora de Madrid).
+  assert.match(cuandoCorto('2026-12-15T21:00:00Z', 'America/Argentina/Buenos_Aires'), /15 dic · 18:00$/);
+  // Y el día también: las 01:30 UTC del 16 son todavía las 22:30 del 15.
+  assert.match(cuandoCorto('2026-12-16T01:30:00Z', 'America/Argentina/Buenos_Aires'), /15 dic · 22:30$/);
+});
+
 test('los textos no prometen lo que no pasa: tardía sin devolución lo dice, con devolución también', () => {
   const c = { sesionId: 's', nombre: 'Pilates Reformer', inicioISO: '2026-10-13T16:00:00Z' };
   assert.match(textos.cancelada(c, { tardia: true, bonoDevuelto: false }), /no se devuelve/);
