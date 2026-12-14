@@ -49,7 +49,7 @@ export default function ComunidadPage() {
 
   return (
     <StudentShell>
-      <PageHeader titulo="Comunidad" back />
+      <PageHeader titulo="Tu Wellness Club" back />
       <div className="px" style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 560 }}>
         {estado === 'loading' && <ListSkeleton n={3} h={120} />}
         {estado === 'error' && (soloMirar
@@ -57,7 +57,7 @@ export default function ComunidadPage() {
           : <ErrorState onRetry={reintentar} />)}
         {estado === 'offline' && <OfflineState cuerpo="Necesitás conexión para ver el tablón." />}
         {estado === 'empty' && (
-          <EmptyState ilustracion="charla" titulo="Aún no hay publicaciones" cuerpo="Cuando el estudio publique algo, lo verás acá." />
+          <EmptyState ilustracion="charla" titulo="Welcome to the Club" cuerpo="Novedades, experiencias y buena compañía. Tu estudio, también acá." />
         )}
         {estado === 'ready' && posts.map((p, i) => <PostCard key={p.id} post={p} studioId={estudio.id} delay={Math.min(i, 8) * 50} />)}
         {estado === 'ready' && puedeCargarMas && (

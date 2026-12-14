@@ -376,7 +376,7 @@ export default function EntradaApp() {
           <form onSubmit={(e) => { e.preventDefault(); void continuar(); }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }} noValidate>
             {!fijo.app && <Atras onClick={() => { setGlobal(''); setFase('bienvenida'); }}>Volver</Atras>}
             <div>
-              <h1 className="t-h1">{!fijo.app && quiere === 'registro' ? 'Creá tu cuenta' : fijo.app ? `Reservá en ${sedesDeLaApp(fijo.app) ? fijo.app.nombreApp : fijo.app.nombre}` : 'Reservá en tu estudio'}</h1>
+              <h1 className="t-h1">{!fijo.app && quiere === 'registro' ? 'Creá tu cuenta' : fijo.app ? `Reservá en ${sedesDeLaApp(fijo.app) ? fijo.app.nombreApp : fijo.app.nombre}` : 'Tu bienestar empieza acá'}</h1>
               <p className="t-meta" style={{ marginTop: 4 }}>
                 {!fijo.app && quiere === 'registro'
                   ? 'Escribí tu email y te mandamos un código. Sin contraseñas.'
@@ -486,7 +486,7 @@ export default function EntradaApp() {
           <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div>
               <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Tus estudios'}</h1>
-              <p className="t-meta" style={{ marginTop: 4 }}>{estudios.length > 1 ? 'Estos estudios ya te tienen. ¿A cuál entrás?' : 'Este estudio ya te tiene.'}</p>
+              <p className="t-meta" style={{ marginTop: 4 }}>{estudios.length > 1 ? 'Tus espacios de bienestar. ¿A cuál entrás hoy?' : 'Tu estudio te espera.'}</p>
             </div>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {estudios.map((e, i) => {
@@ -552,8 +552,8 @@ export default function EntradaApp() {
 
         {fase === 'sin-estudios' && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Aún no tenés estudio'}</h1>
-            <p className="t-meta" style={{ margin: 0 }}>Buscá el tuyo para anotarte, o abrí en este celular el enlace que te haya pasado tu estudio.</p>
+            <h1 className="t-h1">{nombre ? `Hola, ${nombre}` : 'Encontrá tu lugar'}</h1>
+            <p className="t-meta" style={{ margin: 0 }}>Encontrá un estudio donde sentirte bien, o abrí en este celular el enlace de tu estudio.</p>
             <BuscarEstudio />
             {!deEstudio && <Link href="/app/descubrir" style={{ ...enlace, textAlign: 'center' }}>Ver estudios cerca de vos</Link>}
             <div style={{ marginTop: 8, padding: 14, borderRadius: 16, background: 'var(--muted)' }}>

@@ -120,7 +120,7 @@ function Pantalla() {
           if (prefs.hecho) { r.back(); return; }
           guardar({ modo: 'estudio' }); r.push('/app');
         }} onSaltar={() => { setTexto(''); guardar({ lugar: null }); ir('que'); }} />
-        <h1 className="dsc-q">¿Por dónde te movés?</h1>
+        <h1 className="dsc-q">¿Dónde empieza tu ritual?</h1>
         <label className="dsc-campo">
           <Search size={18} strokeWidth={1.75} aria-hidden />
           <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Tu ciudad" aria-label="Tu ciudad" />
@@ -139,7 +139,7 @@ function Pantalla() {
           ))}
         </ul>
         {!cargando && Array.isArray(estudios) && !ciudades.length && (
-          <p className="dsc-sub">Todavía no hay estudios ahí. Tocá «Saltar» para ver todos.</p>
+          <p className="dsc-sub">Aún no hay estudios en esa zona. Tocá «Saltar» y descubrí otros lugares.</p>
         )}
       </main>
     );
@@ -153,8 +153,8 @@ function Pantalla() {
     return (
       <main className="dsc-hoja">
         <Cabecera paso={2} onAtras={() => r.back()} onSaltar={() => { guardar({ disciplinas: [] }); ir('cerca'); }} />
-        <h1 className="dsc-q">¿Qué querés probar?</h1>
-        <p className="dsc-sub">Podés elegir varias.</p>
+        <h1 className="dsc-q">¿Qué te apetece explorar?</h1>
+        <p className="dsc-sub">Elegí lo que va con vos. Podés marcar varias disciplinas.</p>
         <div className="dsc-mosaico">
           {DISCIPLINAS.filter((d) => !Array.isArray(estudios) || cuantos(d.id) > 0).map((d) => (
             <button key={d.id} type="button" aria-pressed={prefs.disciplinas.includes(d.id)} onClick={() => alternar(d.id)}>
@@ -181,7 +181,7 @@ function Pantalla() {
       <main className="dsc-hoja">
         <Cabecera paso={3} onAtras={() => r.back()} onSaltar={terminar} />
         <h1 className="dsc-q">
-          {cargando ? 'Buscando…' : !cerca.length ? 'Nada con eso todavía'
+          {cargando ? 'Buscando…' : !cerca.length ? 'Sigamos explorando'
             : `${plural(cerca.length, 'estudio', 'estudios')} ${prefs.lugar ? 'cerca de vos' : 'para vos'}`}
         </h1>
         <p className="dsc-sub">{prefs.lugar ? 'Y más en toda España.' : 'En toda España.'}</p>
@@ -293,7 +293,7 @@ function Pantalla() {
       </ul>
       {Array.isArray(estudios) && !resultados.length && (
         <div className="dsc-aviso">
-          <p>{favoritos ? 'Toca el corazón de un estudio para tenerlo acá.' : enMiZona ? 'Ningún estudio con esos filtros.' : 'Todavía no hay estudios en esa zona.'}</p>
+          <p>{favoritos ? 'Guardá los lugares que van con vos. Toca el corazón de un estudio para verlo acá.' : enMiZona ? 'Ningún estudio con esos filtros.' : 'Todavía no hay estudios en esa zona.'}</p>
           {!favoritos && hayFiltro && (
             <button type="button" className="dsc-btn" onClick={() => { setTexto(''); setFiltros({ cuando: null, tarde: false }); guardar({ lugar: null, disciplinas: [] }); }}>
               Ver todos

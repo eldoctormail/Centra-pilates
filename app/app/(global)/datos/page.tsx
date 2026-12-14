@@ -46,7 +46,7 @@ export default function TusDatos() {
   return (
     <main className="gl-codigo">
       <h1>{conNombre ? `Hola, ${nombre.split(' ')[0]}` : '¿Cómo te llamás?'}</h1>
-      <p className="gl-nota">Así te reconocerá tu estudio.</p>
+      <p className="gl-nota">Empecemos por vos. Así te reconocerá tu estudio.</p>
       <form noValidate onSubmit={(e) => { e.preventDefault(); void guardar(); }}>
         {!conNombre && (
           <label className="gl-dato">

@@ -43,11 +43,11 @@ export function ProximaClaseVacia({ huecosHoy, hrefReservar }: {
     >
       <div className="stack" style={{ ['--gap' as string]: 'var(--s-2)', minWidth: 0, flex: 1 }}>
         <p className="t-label" style={{ margin: 0 }}>Tu próxima clase</p>
-        <p className="t-card-title" style={{ margin: 0 }}>No tenés clases próximas</p>
+        <p className="t-card-title" style={{ margin: 0 }}>Un momento para vos</p>
         <p className="t-small t-dim" style={{ margin: 0 }}>
           {huecosHoy > 0
             ? `Hay ${huecosHoy} ${huecosHoy === 1 ? 'clase' : 'clases'} hoy con lugar libre.`
-            : 'Mirá el horario para encontrar tu próxima clase.'}
+            : 'Encontrá una clase y reservá un momento para vos.'}
         </p>
         <Link
           href={hrefReservar}

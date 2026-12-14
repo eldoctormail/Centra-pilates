@@ -580,7 +580,7 @@ function plantillasMensajeDigest(): Record<string, Plantilla> {
 function plantillaPostComunidadNuevo(): Record<string, Plantilla> {
   return {
     [`${EVENTOS.POST_COMUNIDAD_NUEVO}#SOCIA`]: {
-      title: 'Nuevo en el tablón',
+      title: 'Novedades de tu comunidad',
       body: '{autor} ha publicado algo nuevo{previsualizacion}.',
       deepLink: (d: Datos) => `/portal/${s(d.slug)}/comunidad`,
     },
@@ -632,7 +632,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   [`${EVENTOS.RESERVA_CONFIRMADA}#SOCIA`]: {
     title: 'Reserva confirmada',
-    body: 'Tu lugar en {clase} del {cuando} está confirmado. ¡Te esperamos!',
+    body: 'Tu lugar en {clase} del {cuando} está confirmado. Un momento para vos.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
   [`${EVENTOS.RESERVA_LISTA_ESPERA}#SOCIA`]: {
@@ -712,12 +712,12 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/mis-reservas?tab=fijas`,
   },
   [`${EVENTOS.AMIGA_SOLICITUD}#SOCIA`]: {
-    title: '{quien} quiere ser tu amiga',
-    body: 'Si aceptás, van a poder ver cuándo van a clase según lo que cada una tenga encendido.',
+    title: '{quien} quiere conectar con vos',
+    body: 'Si aceptás, van a poder compartir sus clases según sus ajustes de privacidad.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/amigas`,
   },
   [`${EVENTOS.AMIGA_AVISA_CLASE}#SOCIA`]: {
-    title: '{quien} te avisa de una clase',
+    title: '{quien} te propone una clase',
     body: '{clase}, {cuando}. ¿Te anotás?',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
@@ -988,17 +988,17 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     // escrita en `{antelacion}`. Sin día relativo («mañana»): en los bordes de
     // medianoche la clase es HOY, y así la frase es verdad siempre.
     title: 'Tu clase es en {antelacion}',
-    body: 'Recordá: {clase} a las {hora}. ¡Te esperamos!',
+    body: 'Tu momento de movimiento: {clase} a las {hora}. Te esperamos.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
   [`${EVENTOS.RECORDATORIO_1H}#SOCIA`]: {
     title: 'Tu clase es en {antelacion}',
-    body: '{clase} a las {hora}. ¡Nos vemos en un rato!',
+    body: 'Un rato para vos: {clase} a las {hora}. Nos vemos en clase.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
   [`${EVENTOS.VALORAR_CLASE}#SOCIA`]: {
     title: '¿Qué tal la clase?',
-    body: 'Contanos cómo fue {clase} con {instructora}. Un minuto, y ayudas al estudio.',
+    body: '¿Cómo te sentiste en {clase} con {instructora}? Compartí tu experiencia con el estudio.',
     // Al detalle de SU reserva: ahí vive la tarjeta de valorar (solo tras asistir).
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/mis-reservas/${s(d.reservaId)}`,
   },
