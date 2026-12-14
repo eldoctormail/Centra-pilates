@@ -5009,6 +5009,23 @@ export interface RowNombresUsuario {
   elegido: boolean | null;
   // migr 20261213125951.
   cambios: number | null;
+  // migr 20261213231414.
+  estado: string | null;
+}
+
+export interface RowNombresUsuarioReglas {
+  tipo: string;
+  valor: string;
+  modo: string;
+  studio_id: string | null;
+  activo: boolean;
+}
+
+export interface RowNombresUsuarioRevision {
+  auth_user_id: string;
+  nombre: string;
+  decision: string;
+  cambio_gratuito: boolean;
 }
 
 
@@ -13848,6 +13865,7 @@ export type NombresUsuarioInsert = {
   creado_en?: string | null;
   elegido?: boolean | null | null;
   cambios?: number | null | null;
+  estado?: string | null | null;
 }
 
 export type NombresUsuarioUpdate = {
@@ -13856,6 +13874,37 @@ export type NombresUsuarioUpdate = {
   creado_en?: string | null;
   elegido?: boolean | null | null;
   cambios?: number | null | null;
+  estado?: string | null | null;
+}
+
+export type NombresUsuarioReglasInsert = {
+  tipo?: string | null;
+  valor?: string | null;
+  modo?: string | null;
+  studio_id?: string | null | null;
+  activo?: boolean | null;
+}
+
+export type NombresUsuarioReglasUpdate = {
+  tipo?: string | null;
+  valor?: string | null;
+  modo?: string | null;
+  studio_id?: string | null | null;
+  activo?: boolean | null;
+}
+
+export type NombresUsuarioRevisionInsert = {
+  auth_user_id?: string | null;
+  nombre?: string | null;
+  decision?: string | null;
+  cambio_gratuito?: boolean | null;
+}
+
+export type NombresUsuarioRevisionUpdate = {
+  auth_user_id?: string | null;
+  nombre?: string | null;
+  decision?: string | null;
+  cambio_gratuito?: boolean | null;
 }
 
 export type Database = {
@@ -15405,6 +15454,16 @@ export type Database = {
         Row: RowNombresUsuario;
         Insert: NombresUsuarioInsert;
         Update: NombresUsuarioUpdate;
+      };
+      nombres_usuario_reglas: {
+        Row: RowNombresUsuarioReglas;
+        Insert: NombresUsuarioReglasInsert;
+        Update: NombresUsuarioReglasUpdate;
+      };
+      nombres_usuario_revision: {
+        Row: RowNombresUsuarioRevision;
+        Insert: NombresUsuarioRevisionInsert;
+        Update: NombresUsuarioRevisionUpdate;
       };
     };
   };
