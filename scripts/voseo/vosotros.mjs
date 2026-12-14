@@ -47,7 +47,7 @@ const FORMAS = {
   resolvéis: 'resuelven', rellenáis: 'completan', lleváis: 'llevan', necesitáis: 'necesitan', habéis: 'han',
   // subjuntivo
   acordéis: 'acuerden', aceptéis: 'acepten', hayáis: 'hayan', retoméis: 'retomen', habléis: 'hablen',
-  hagáis: 'hagan', aprobéis: 'aprueben', podáis: 'puedan', tengáis: 'tengan', veáis: 'vean', queráis: 'quieran',
+  seáis: 'sean', hagáis: 'hagan', aprobéis: 'aprueben', podáis: 'puedan', tengáis: 'tengan', veáis: 'vean', queráis: 'quieran',
   // futuro
   veréis: 'van a ver', dejaréis: 'van a dejar', podréis: 'van a poder', acabaréis: 'van a terminar', tendréis: 'van a tener',
   // pronombres y posesivos

@@ -94,10 +94,10 @@ test('las filas: una baldosa por fila, «Seguridad», sin «Mi plan», y el mét
   await expect(main.getByRole('link', { name: /Escribir al estudio/ })).toBeVisible();
   await expect(main.getByRole('link', { name: /Privacidad y datos/ })).toBeVisible();
   await expect(main.getByRole('link', { name: /Método de pago/ })).toContainText('Visa ··4242');
-  // Una baldosa por fila: 6 de cuenta (con «Amigas» y, en Centra, «Ejercicios para casa»), 4 de comprar y pagar
-  // (con «Tarjeta regalo»), 6 del estudio y cerrar sesión.
+  // Una baldosa por fila: 7 de cuenta (con «Amigas», «Mi trayectoria» y, en Centra, «Ejercicios para casa»),
+  // 4 de comprar y pagar (con «Tarjeta regalo»), 6 del estudio y cerrar sesión.
   await expect(main.getByRole('link', { name: /Ejercicios para casa/ })).toHaveAttribute('href', `/portal/${SLUG}/ejercicios`);
-  await expect(main.locator('[data-baldosa]')).toHaveCount(17);
+  await expect(main.locator('[data-baldosa]')).toHaveCount(18);
   expect(pedidas()).toBeGreaterThan(0);
   expect(a.sinMockear()).toEqual([]);
 });

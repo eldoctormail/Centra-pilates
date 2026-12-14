@@ -155,6 +155,7 @@ export default function PerfilPage() {
 
           <ProfileSection
             items={[
+              { label: 'Mi trayectoria', href: href('/perfil/trayectoria'), icono: 'actividad' },
               { label: 'Mis datos', href: href('/perfil/datos'), icono: 'perfil' },
               { label: 'Avisos', href: href('/perfil/preferencias'), icono: 'campana' },
               { label: 'Pagos', href: href('/pagos'), icono: 'tarjeta', valor: valorRecibos ?? valorMetodo, valorDestacado: !!valorRecibos },
@@ -254,6 +255,7 @@ export default function PerfilPage() {
         <ProfileSection
           titulo="Cuenta"
           items={[
+            { label: 'Mi trayectoria', href: href('/perfil/trayectoria'), icono: 'actividad' },
             { label: 'Datos personales', href: href('/perfil/datos'), valor: socia?.email ?? undefined, icono: 'perfil' },
             { label: 'Preferencias', href: href('/perfil/preferencias'), icono: 'ajustes' },
             // Aquí y no en Ajustes: es información SUYA, no una opción de la
