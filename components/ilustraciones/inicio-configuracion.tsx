@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { IdTarjetaInicio } from '@/lib/inicio/tarjetas-configuracion';
+import { MONEDA_SIMBOLO } from '@/lib/moneda';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Las ilustraciones de las tarjetas del Inicio de configuración (24-nov-2026, `SHELL_NUEVO`).
@@ -25,28 +26,28 @@ export const ESTILOS_ILUSTRACION = `
 @media (prefers-reduced-motion: reduce) { .ic-capa { transition: none; transform: none; } }
 `;
 
-const TINTA = '#141414';
-const PAPEL = '#fff';
-const GRIS = '#e4e6e8';
-const GRIS2 = '#c9cdd1';
-const LINEA = 'rgba(0,0,0,.15)';
-const AZUL = 'var(--t-blue-500)';
-const AZUL_S = 'var(--t-blue-100)';
-const MAG = 'var(--t-magenta-500)';
-const MAG_S = 'var(--t-magenta-100)';
-const ARENA = '#e9dcc6';
-const SALVIA = '#b9cdb4';
+export const TINTA = '#141414';
+export const PAPEL = '#fff';
+export const GRIS = '#e4e6e8';
+export const GRIS2 = '#c9cdd1';
+export const LINEA = 'rgba(0,0,0,.15)';
+export const AZUL = 'var(--t-blue-500)';
+export const AZUL_S = 'var(--t-blue-100)';
+export const MAG = 'var(--t-magenta-500)';
+export const MAG_S = 'var(--t-magenta-100)';
+export const ARENA = '#e9dcc6';
+export const SALVIA = '#b9cdb4';
 
 interface PropsCapa { dx?: number; dy?: number; rot?: number; esc?: number; sombra?: boolean; children: ReactNode }
 
 /** Una capa que se mueve con `--act`. */
-function Capa({ dx = 0, dy = 0, rot = 0, esc = 0, sombra = true, children }: PropsCapa) {
+export function Capa({ dx = 0, dy = 0, rot = 0, esc = 0, sombra = true, children }: PropsCapa) {
   const estilo = { '--dx': dx, '--dy': dy, '--rot': rot, '--esc': esc } as CSSProperties;
   return <g className={sombra ? 'ic-capa ic-capa-sombra' : 'ic-capa'} style={estilo}>{children}</g>;
 }
 
 /** Una pieza blanca con borde interior discontinuo, como las baldosas de las tarjetas de Shopify. */
-function Baldosa({ x, y, w, h, r = 9, discontinuo = true }: { x: number; y: number; w: number; h: number; r?: number; discontinuo?: boolean }) {
+export function Baldosa({ x, y, w, h, r = 9, discontinuo = true }: { x: number; y: number; w: number; h: number; r?: number; discontinuo?: boolean }) {
   return (
     <>
       <rect x={x} y={y} width={w} height={h} rx={r} fill={PAPEL} />
@@ -56,14 +57,14 @@ function Baldosa({ x, y, w, h, r = 9, discontinuo = true }: { x: number; y: numb
   );
 }
 
-const Persona = ({ x, y, color, s = 1 }: { x: number; y: number; color: string; s?: number }) => (
+export const Persona = ({ x, y, color, s = 1 }: { x: number; y: number; color: string; s?: number }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <circle cx="0" cy="-14" r="9" fill="#f3d9c4" />
     <path d="M-17 18c1-16 8-22 17-22s16 6 17 22z" fill={color} />
   </g>
 );
 
-const ESCENAS: Record<IdTarjetaInicio, () => ReactNode> = {
+export const ESCENAS: Record<IdTarjetaInicio, () => ReactNode> = {
   // Datos del estudio: una hoja con líneas, un reloj y una etiqueta.
   estudio: () => (<>
     <Capa dx={-7} dy={5} rot={-4}><Baldosa x={64} y={26} w={86} h={92} /><rect x={78} y={42} width={40} height={6} rx={3} fill={TINTA} /><rect x={78} y={56} width={58} height={5} rx={2.5} fill={GRIS} /><rect x={78} y={67} width={50} height={5} rx={2.5} fill={GRIS} /><rect x={78} y={78} width={58} height={5} rx={2.5} fill={GRIS} /><rect x={78} y={96} width={26} height={10} rx={5} fill={AZUL_S} /></Capa>
@@ -107,7 +108,7 @@ const ESCENAS: Record<IdTarjetaInicio, () => ReactNode> = {
   cobros: () => (<>
     <Capa dx={10} dy={-8} rot={5}><rect x={114} y={26} width={104} height={64} rx={10} fill={AZUL_S} /><rect x={114} y={38} width={104} height={12} fill="rgba(20,24,28,.55)" /></Capa>
     <Capa dx={-9} dy={7} rot={-4}><rect x={68} y={52} width={104} height={64} rx={10} fill={PAPEL} /><rect x={68} y={52} width={104} height={64} rx={10} fill="none" stroke="rgba(20,24,28,.09)" /><rect x={82} y={66} width={22} height={16} rx={4} fill={ARENA} /><rect x={82} y={92} width={60} height={5} rx={2.5} fill={GRIS} /><rect x={82} y={102} width={36} height={5} rx={2.5} fill={GRIS} /><circle cx={150} cy={70} r={8} fill={MAG} fillOpacity=".85" /><circle cx={158} cy={70} r={8} fill={AZUL} fillOpacity=".7" /></Capa>
-    <Capa dx={4} dy={-10} rot={-16} esc={0.08}><circle cx={226} cy={96} r={15} fill={ARENA} /><circle cx={226} cy={96} r={15} fill="none" stroke="rgba(0,0,0,.14)" /><text x={226} y={102} textAnchor="middle" fontSize="16" fontWeight="600" fill={TINTA} fontFamily="system-ui, sans-serif">€</text></Capa>
+    <Capa dx={4} dy={-10} rot={-16} esc={0.08}><circle cx={226} cy={96} r={15} fill={ARENA} /><circle cx={226} cy={96} r={15} fill="none" stroke="rgba(0,0,0,.14)" /><text x={226} y={102} textAnchor="middle" fontSize="16" fontWeight="600" fill={TINTA} fontFamily="system-ui, sans-serif">{MONEDA_SIMBOLO}</text></Capa>
   </>),
   // Horario: calendario con una clase que se desliza.
   horario: () => (<>
