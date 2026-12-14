@@ -9,7 +9,7 @@ import {
   ArrowLeft, ArrowRight, Users, PartyPopper, ClipboardPaste,
 } from 'lucide-react';
 import {
-  autoMapear, validarFilas, serializeCsv, CAMPOS_SOCIA,
+  autoMapear, validarFilas, nombresExistentes, serializeCsv, CAMPOS_SOCIA,
   type CampoSocia, type ParsedCsv, type FilaSocia,
 } from '@/lib/csv';
 import { esArchivoTabularValido, leerArchivoTabular, ACCEPT_ARCHIVO_TABULAR, MENSAJE_ARCHIVO_NO_VALIDO } from '@/lib/importar-archivo';
@@ -76,13 +76,14 @@ export default function ImportarSociasPage() {
   // servidor (`app/api/socios/import`) ya las omite aparte, esto es solo para
   // que la previsualización no prometa importar lo que luego se va a omitir.
   const emailsExistentes = useMemo(
-    () => new Set(socios.map((s) => s.email.toLowerCase())),
+    () => new Set(socios.map((s) => s.email.toLowerCase()).filter(Boolean)),
     [socios],
   );
+  const nombresYa = useMemo(() => nombresExistentes(socios), [socios]);
 
   const validadas = useMemo(
-    () => (parsed ? validarFilas(parsed.rows, mapeo, { emailsExistentes }) : []),
-    [parsed, mapeo, emailsExistentes],
+    () => (parsed ? validarFilas(parsed.rows, mapeo, { emailsExistentes, nombresExistentes: nombresYa }) : []),
+    [parsed, mapeo, emailsExistentes, nombresYa],
   );
   const conteo = useMemo(() => {
     let ok = 0, dup = 0, err = 0;
@@ -94,7 +95,7 @@ export default function ImportarSociasPage() {
     return { ok, dup, err };
   }, [validadas]);
 
-  const obligatoriosMapeados = mapeo.nombre >= 0 && mapeo.email >= 0;
+  const obligatoriosMapeados = mapeo.nombre >= 0;
   // Pegando, el tope del servidor (en filas que se ENVÍAN: las listas) se dice
   // ANTES de importar, no con un 413 al final.
   const demasiadasPegadas = !!pegado && conteo.ok > MAX_FILAS_PEGADAS;
@@ -339,7 +340,7 @@ export default function ImportarSociasPage() {
             >
               <Download size={14} /> Descargar plantilla de ejemplo
             </button>
-            <span className="text-muted-foreground">Columnas mínimas: <strong className="text-foreground">Nombre</strong> y <strong className="text-foreground">Email</strong>.</span>
+            <span className="text-muted-foreground">Solo hace falta el <strong className="text-foreground">Nombre</strong>: el email se puede agregar después en cada ficha.</span>
           </div>
 
           <div className="text-[13px] pt-1">
@@ -455,7 +456,7 @@ export default function ImportarSociasPage() {
             </div>
             {!obligatoriosMapeados && (
               <p className="text-[12px] mt-4 flex items-center gap-1.5" style={{ color: 'var(--destructive, #8E3722)' }}>
-                <AlertTriangle size={14} /> Asigná al menos <strong>Nombre</strong> y <strong>Email</strong> para continuar.
+                <AlertTriangle size={14} /> Asigná al menos <strong>Nombre</strong> para continuar.
               </p>
             )}
           </div>

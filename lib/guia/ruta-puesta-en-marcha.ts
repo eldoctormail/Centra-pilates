@@ -17,6 +17,7 @@
 import { CON_MERCADOPAGO, HREF_CONECTAR_PASARELA } from '../pasarela.ts';
 
 export type IdPaso =
+  | 'cuenta' | 'estudio-creado' | 'datos-basicos'
   | 'estudio' | 'salas' | 'instructoras' | 'tipos' | 'reglas-reserva' | 'reglas-cancelacion'
   | 'tarifas' | 'cobros' | 'horario' | 'alumnas' | 'marca' | 'lanzamiento';
 
@@ -55,11 +56,40 @@ export interface PasoRuta {
   revision?: boolean;
   /** Cómo se llama lo hecho. */
   hecho: string;
+  /** Qué pide el paso: sin él no se puede operar (obligatoria), conviene (recomendada) o es a gusto (opcional). */
+  nivel: NivelPaso;
 }
+
+export type NivelPaso = 'obligatoria' | 'recomendada' | 'opcional';
+
+/** Los hitos de arranque: hechos de verdad al entrar (la cuenta y el estudio existen). Nada se marca por un clic. */
+export const IDS_HITOS: readonly IdPaso[] = ['cuenta', 'estudio-creado', 'datos-basicos'];
 
 export const PASOS_RUTA: readonly PasoRuta[] = [
   {
-    id: 'estudio', icono: 'estudio', titulo: 'Tus datos y tu horario', minutos: 3, saltable: true,
+    id: 'cuenta', icono: 'estudio', titulo: 'Crear tu cuenta', saltable: false, nivel: 'obligatoria',
+    que: 'Tu acceso a Centra, con tu correo.',
+    porque: 'Es lo que te identifica como propietaria y protege los datos de tu estudio.',
+    como: ['Ya está hecho: entraste con tu correo.', 'Podés cambiar tu contraseña desde tu perfil.'],
+    hecho: 'Cuenta creada',
+  },
+  {
+    id: 'estudio-creado', icono: 'estudio', titulo: 'Crear tu estudio', saltable: false, nivel: 'obligatoria', requiere: ['cuenta'],
+    que: 'Tu estudio ya existe en Centra, con su propio espacio y sus datos separados.',
+    porque: 'Todo lo que configures (salas, clases, clientas) cuelga de tu estudio.',
+    como: ['Ya está hecho: lo creaste al darte de alta.', 'Si tenés varias sedes, las abrís después desde tu suscripción.'],
+    hecho: 'Estudio creado',
+  },
+  {
+    id: 'datos-basicos', icono: 'estudio', titulo: 'Nombre y dirección', saltable: false, nivel: 'obligatoria', requiere: ['estudio-creado'],
+    que: 'El nombre y la dirección con los que te encuentran tus clientas.',
+    porque: 'Salen en tu página de reservas y en los avisos que reciben tus clientas.',
+    como: ['Se rellenan al darte de alta.', 'Podés cambiarlos cuando quieras en Configuración.'],
+    boton: { label: 'Revisar mis datos', href: '/configuracion?tab=estudio' },
+    hecho: 'Nombre y dirección puestos',
+  },
+  {
+    id: 'estudio', nivel: 'recomendada', icono: 'estudio', titulo: 'Tus datos y tu horario', minutos: 3, saltable: true,
     que: 'El nombre, la dirección y los datos fiscales de tu estudio, y las horas a las que abrís.',
     porque: 'Salen en tus facturas y en la página de reservas. Sin NIF no se puede facturar ningún cobro.',
     como: ['Revisá el nombre y la dirección que pusiste al crear el estudio.', 'Agregá tu razón social y tu NIF.', 'Si tenés varias sedes, abrilas después, desde tu suscripción.'],
@@ -68,7 +98,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya tenés tus datos fiscales',
   },
   {
-    id: 'salas', icono: 'sala', titulo: 'Creá tu sala', minutos: 2, saltable: false,
+    id: 'salas', nivel: 'obligatoria', icono: 'sala', titulo: 'Creá tu sala', minutos: 2, saltable: false,
     que: 'Una sala es el espacio físico donde das clase. Cada una tiene un aforo: los lugares que caben.',
     porque: 'El aforo de la sala es el límite real de lugares de cada clase. Sin sala no se puede programar nada.',
     como: ['Ponele un nombre (por ejemplo «Sala Reformer»).', 'Di cuántas personas caben.', 'Un solo espacio, una sala. Si tenés varios, crea una por espacio.'],
@@ -76,7 +106,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya tenés sala',
   },
   {
-    id: 'instructoras', icono: 'equipo', titulo: 'Agregá a quien da las clases', minutos: 2, saltable: false,
+    id: 'instructoras', nivel: 'obligatoria', icono: 'equipo', titulo: 'Agregá a quien da las clases', minutos: 2, saltable: false,
     que: 'Una instructora es la persona asignada a cada clase. Si das vos las clases, sos vos.',
     porque: 'Toda clase necesita a alguien asignado: así se sabe quién la da y se pueden gestionar sustituciones.',
     como: ['Escribe su nombre y su correo.', 'No hace falta que tenga cuenta para aparecer en el horario.', 'La recepción y los permisos de tu equipo se ven después, en Equipo.'],
@@ -84,7 +114,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya tenés instructora',
   },
   {
-    id: 'tipos', icono: 'clase', titulo: 'Creá tu primer tipo de clase', minutos: 2, saltable: false,
+    id: 'tipos', nivel: 'obligatoria', icono: 'clase', titulo: 'Creá tu primer tipo de clase', minutos: 2, saltable: false,
     que: 'Un tipo de clase es una plantilla (Reformer, Mat, Prenatal…), no una clase en el calendario.',
     porque: 'Se define una vez y sirve para todo el horario. Una clase del calendario será un tipo, un día, una hora, una sala y una instructora.',
     como: ['Dale nombre y duración.', 'Agregá una frase de qué se trabaja.', 'Empieza con uno; luego creas los que quieras.'],
@@ -92,7 +122,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya tenés tipo de clase',
   },
   {
-    id: 'reglas-reserva', icono: 'reglas', titulo: 'Decidí cómo se reserva', minutos: 4, saltable: true, revision: true,
+    id: 'reglas-reserva', nivel: 'recomendada', icono: 'reglas', titulo: 'Decidí cómo se reserva', minutos: 4, saltable: true, revision: true,
     que: 'Las reglas de reserva dicen quién puede reservar, con cuánta antelación y qué pasa si la clase se llena.',
     porque: 'Son las reglas con las que Centra va a tratar a tus clientas. Mejor verlas ahora que enterarte con la primera reserva.',
     como: ['Mirá si exigís un paquete activo para reservar.', 'Mirá la lista de espera y su plazo para aceptar un lugar.', 'Cada tipo de clase puede tener sus propias reglas.'],
@@ -101,7 +131,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Reglas de reserva revisadas',
   },
   {
-    id: 'reglas-cancelacion', icono: 'reglas', titulo: 'Decidí cómo se cancela', minutos: 4, saltable: true, revision: true,
+    id: 'reglas-cancelacion', nivel: 'recomendada', icono: 'reglas', titulo: 'Decidí cómo se cancela', minutos: 4, saltable: true, revision: true,
     que: 'Las reglas de cancelación dicen hasta cuándo se puede cancelar gratis y qué pasa si se cancela tarde.',
     porque: 'Cancelar a tiempo y cancelar tarde no se tratan igual. Conviene que lo decidas vos y no lo descubras con una queja.',
     como: ['Elegí las horas de antelación para cancelar sin consecuencias.', 'Decidí si una cancelación tardía devuelve la sesión del pack y la recuperación.', 'Los cargos por cancelar tarde o no presentarse se activan aparte.'],
@@ -110,7 +140,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Reglas de cancelación revisadas',
   },
   {
-    id: 'tarifas', icono: 'tarifa', titulo: 'Poné precio a tus clases', minutos: 4, saltable: true, requiere: ['tipos'],
+    id: 'tarifas', nivel: 'recomendada', icono: 'tarifa', titulo: 'Poné precio a tus clases', minutos: 4, saltable: true, requiere: ['tipos'],
     que: 'Un paquete es lo que paga tu clienta: una clase suelta (1 sesión), un pack de varias clases o una cuota que se renueva.',
     porque: 'Con paquetes, tu clienta compra desde su app y vos no vas cobrando clase a clase. Cada uno puede valer solo para ciertos tipos de clase.',
     como: ['Empezá por una clase suelta o un pack.', 'Elegí para qué tipos de clase vale (vacío = todas).', 'Una cuota es para ingresos recurrentes; podés crearla más tarde.'],
@@ -119,7 +149,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya tenés paquetes',
   },
   {
-    id: 'cobros', icono: 'cobro', titulo: 'Decidí cómo cobrás', minutos: 5, saltable: true,
+    id: 'cobros', nivel: 'opcional', icono: 'cobro', titulo: 'Decidí cómo cobrás', minutos: 5, saltable: true,
     ...(CON_MERCADOPAGO ? {
       que: 'Podés cobrar en el estudio (efectivo, posnet, transferencia) o online conectando Mercado Pago.',
       porque: 'Para recibir reservas NO hace falta Mercado Pago. Solo si querés que tus clientas paguen desde su app.',
@@ -136,7 +166,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya cobrás online',
   },
   {
-    id: 'horario', icono: 'calendario', titulo: 'Programá tus clases', minutos: 3, saltable: false, requiere: ['salas', 'instructoras', 'tipos'],
+    id: 'horario', nivel: 'obligatoria', icono: 'calendario', titulo: 'Programá tus clases', minutos: 3, saltable: false, requiere: ['salas', 'instructoras', 'tipos'],
     que: 'Una clase es un tipo de clase en un día y una hora, con una sala y una instructora.',
     porque: 'Sin clases en el calendario, la app de tus clientas no tiene nada que enseñar y nadie puede reservar.',
     como: ['Elegí tipo, sala, instructora y hora.', 'Para lunes, miércoles y viernes a las 9:00 crea una sola clase semanal, no tres sueltas.', 'Con una semana programada ya podés recibir reservas.'],
@@ -145,7 +175,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya tenés clases en el calendario',
   },
   {
-    id: 'alumnas', icono: 'alumnas', titulo: 'Traé a tus clientas', minutos: 3, saltable: true,
+    id: 'alumnas', nivel: 'recomendada', icono: 'alumnas', titulo: 'Traé a tus clientas', minutos: 3, saltable: true,
     que: 'Una ficha es una clienta: su correo, su teléfono y su historial. Podés traerlas de tu programa anterior.',
     porque: 'Las clientas con ficha entran a la app con su correo. Si ya las tenés en otro programa, no empezás de cero.',
     como: ['Importá el Excel o el archivo de tu programa anterior.', 'O dalas de alta una a una con su correo.', 'No hace falta que estén todas desde el primer día.'],
@@ -155,7 +185,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya tenés clientas',
   },
   {
-    id: 'marca', icono: 'marca', titulo: 'La app de tus clientas', minutos: 2, saltable: true,
+    id: 'marca', nivel: 'opcional', icono: 'marca', titulo: 'La app de tus clientas', minutos: 2, saltable: true,
     que: 'La app con tu logo y tu color, y tu página de reservas, que podés integrar en tu web.',
     porque: 'Es lo que ve tu clienta al reservar y pagar. La app es lo que le das por defecto; la página de reservas, para tu web.',
     como: ['Subí tu logo y elegí tu color.', 'Mirá cómo queda antes de guardar.', 'Compartí el enlace de la app por WhatsApp o con el QR.'],
@@ -164,7 +194,7 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
     hecho: 'Ya es tu marca',
   },
   {
-    id: 'lanzamiento', icono: 'reserva', titulo: 'Abrí tus reservas', saltable: false, requiere: ['horario'],
+    id: 'lanzamiento', nivel: 'obligatoria', icono: 'reserva', titulo: 'Abrí tus reservas', saltable: false, requiere: ['horario'],
     que: 'Cuando tenés sala, instructora, tipo de clase y una clase programada, ya podés recibir reservas.',
     porque: 'La primera reserva real es la prueba de que todo funciona. Se marca sola cuando una clienta reserva desde tu app.',
     como: ['Compartí tu enlace o tu QR con tus clientas.', 'Pedí a una amiga que pruebe a reservar.', 'Si algo no funciona, escribinos: te responde una persona.'],
@@ -175,6 +205,10 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
 
 /** Los datos reales de los que sale qué está hecho: los pasa quien llama. */
 export interface DatosRuta {
+  /** Hitos de arranque, con dato real: la cuenta, el estudio y su nombre y dirección. */
+  cuenta?: boolean;
+  estudioCreado?: boolean;
+  datosBasicos?: boolean;
   estudio: boolean;
   salas: boolean;
   instructoras: boolean;
@@ -221,6 +255,7 @@ const IMPRESCINDIBLES: readonly IdPaso[] = ['salas', 'instructoras', 'tipos', 'h
 
 export function rutaPuestaEnMarcha(d: DatosRuta): RutaPuestaEnMarcha {
   const hecho: Record<IdPaso, boolean> = {
+    cuenta: d.cuenta ?? false, 'estudio-creado': d.estudioCreado ?? false, 'datos-basicos': d.datosBasicos ?? false,
     estudio: d.estudio, salas: d.salas, instructoras: d.instructoras, tipos: d.tipos,
     'reglas-reserva': false, 'reglas-cancelacion': false,
     tarifas: d.tarifas, cobros: d.cobros, horario: d.horario, alumnas: d.alumnas, marca: d.marca, lanzamiento: d.primeraReserva,
