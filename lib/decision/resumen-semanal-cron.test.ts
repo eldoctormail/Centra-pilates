@@ -36,3 +36,10 @@ test('el cron mensual conserva la autenticación y programa solo el día 1 de ca
   assert.match(migracion, /resumen_semanal_envios/);
   assert.match(migracion, /resumen_mensual_envios/);
 });
+
+test('Argentina: el informe usa la moneda y la zona del despliegue, no € ni Madrid escritos a mano', () => {
+  assert.doesNotMatch(fuente, /currency: 'EUR'/);
+  assert.doesNotMatch(fuente, /'Europe\/Madrid'/);
+  assert.match(fuente, /formatoMoneda\(n\)/);
+  assert.match(fuente, /timeZone: TZ_ESTUDIO/);
+});

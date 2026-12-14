@@ -7,6 +7,8 @@
 // SIN ESTADO: cada botón lleva en su `id` lo que hace y sobre qué reserva o clase. Así no hay tabla de conversaciones que
 // caduque, y un botón antiguo pulsado tarde se vuelve a comprobar entero contra la base de datos (el id nunca autoriza nada).
 
+import { TZ_ESTUDIO } from '../utils.ts';
+
 /** Lo que la alumna quiere hacer, ya interpretado. */
 export type Intencion =
   | { tipo: 'menu' }
@@ -94,11 +96,14 @@ export function interpretarMensaje(m: MensajeEntrante): Intencion {
   return { tipo: 'menu' };
 }
 
-/** «mar 13 oct · 18:00», en la hora del estudio (Madrid) y no en la del servidor, que es UTC. */
-export function cuandoCorto(inicioISO: string): string {
+/**
+ * «mar 13 oct · 18:00», en la hora del estudio y no en la del servidor, que es UTC. La zona es la del despliegue
+ * (`TZ_ESTUDIO`): estaba escrita «Europe/Madrid» y en Argentina el bot decía las 22:00 de una clase de las 18:00.
+ */
+export function cuandoCorto(inicioISO: string, tz: string = TZ_ESTUDIO): string {
   const d = new Date(inicioISO);
-  const dia = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: 'numeric', month: 'short' }).format(d);
-  const hora = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+  const dia = new Intl.DateTimeFormat('es-ES', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+  const hora = new Intl.DateTimeFormat('es-ES', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
   return `${dia.replace('.', '')} · ${hora}`;
 }
 

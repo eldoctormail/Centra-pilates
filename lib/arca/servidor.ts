@@ -17,6 +17,16 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { clavesDelEntorno, cifrarCredencial, descifrarCredencial } from '../integraciones/cifrado-credenciales.ts';
 import { hoyEnEstudio } from '../utils.ts';
+
+/**
+ * El día del servicio de la factura: el del cobro. `recibos.fecha_cobro` es una columna `date` («2026-12-01») y se toma
+ * tal cual: `new Date('2026-12-01')` es la medianoche UTC, que en Argentina todavía es el 30 de noviembre (la factura
+ * salía con el servicio del día anterior). Un instante, por si algún día llega uno, se pasa al día del estudio.
+ */
+export function fechaDeServicio(fechaCobro: string | null | undefined, hoy: string): string {
+  if (!fechaCobro) return hoy;
+  return /^\d{4}-\d{2}-\d{2}$/.test(fechaCobro) ? fechaCobro : hoyEnEstudio(new Date(fechaCobro));
+}
 import {
   armarSolicitud, documentoDelReceptor, esNotaCredito, faltaAcreditar, importes, letraDeFactura, letraDeTipo, numeroCompleto, cuitValido,
   TIPO_NOTA_CREDITO, type CondicionEmisor, type Documento, type EntornoArca, type Importes, type Letra, type Solicitud,
@@ -313,7 +323,7 @@ export async function emitirFactura(admin: SupabaseClient, p: {
     return await numerarYPedirCae(admin, c, cred, p.fetch, {
       reciboId: p.reciboId, letra, tipoCbte, receptorNombre: p.receptor.nombre, concepto: rec.concepto, documento: doc.valor,
       condicionIva: p.receptor.condicionIva, importes: imp.valor, hoy,
-      fechaServicio: rec.fecha_cobro ? hoyEnEstudio(new Date(rec.fecha_cobro)) : hoy,
+      fechaServicio: fechaDeServicio(rec.fecha_cobro, hoy),
       queEs: 'la factura',
     });
   } catch (err) {

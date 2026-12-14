@@ -7,7 +7,7 @@ import {
   bonoConsumible, bonoDevolvible, calcularConsumoBono, tieneEntitlementActivo,
   calcularFechaFinBono, nuevaFechaFinTrasCongelar, planCubreTipoClase,
   seArreglaComprando, ERROR_SIN_PLAN, ERROR_BONO_NO_CUBRE, calcularReactivacion,
-  saldoSesionesBono, avisaBonoAgotado, cicloInicialDe,
+  saldoSesionesBono, avisaBonoAgotado, cicloInicialDe, diaDeInicio,
   mesesDeCiclo, nombrePeriodo, precioMensualDeCuota, proximoFinAlineadoDia1, proximoFinDesdeVencimiento } from './bono-logic.ts';
 
 // ── Fixtures ─────────────────────────────────────────────────────────────────
@@ -882,4 +882,24 @@ test('y a esa misma hora, un pack que caduca HOY (el 8) sigue sirviendo', () => 
   } finally {
     mock.timers.reset();
   }
+});
+
+// Revisión del 14-dic-2026 (Argentina, UTC−3): la entrega online, la Caja y la clase suelta pasan el «hoy» del estudio
+// como fecha sola. `new Date('2026-12-14')` es la medianoche UTC, que en Argentina todavía es el 13: los planes vendidos
+// así vencían un día antes que los dados de alta desde el panel. En Madrid no se notaba (UTC+1).
+const AR = 'America/Argentina/Buenos_Aires';
+
+test('Argentina: una fecha sola se toma tal cual (cuota y pack vendidos por la web o la Caja)', () => {
+  const mensual = cicloInicialDe({ tipo: 'MENSUAL', sesiones: null, validezDias: null, periodicidadMeses: 1 }, '2026-12-14', AR);
+  assert.equal(mensual.fechaFin, '2027-01-14');
+  const bono = cicloInicialDe({ tipo: 'BONO', sesiones: 8, validezDias: 30 }, '2026-12-14', AR);
+  assert.equal(bono.fechaFin, '2027-01-13');
+  assert.equal(calcularFechaFinBono('2026-12-01', 60, AR), '2027-01-30');
+});
+
+test('Argentina: con instante, manda el día del estudio (las 22:30 del 14 son el 15 en UTC)', () => {
+  const panel = cicloInicialDe({ tipo: 'MENSUAL', sesiones: null, validezDias: null, periodicidadMeses: 1 }, '2026-12-15T01:30:00.000Z', AR);
+  assert.equal(panel.fechaFin, '2027-01-14');
+  assert.equal(diaDeInicio('2026-12-15T01:30:00.000Z', AR), '2026-12-14');
+  assert.equal(diaDeInicio('2026-12-14', AR), '2026-12-14');
 });
