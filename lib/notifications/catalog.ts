@@ -342,6 +342,7 @@ export const REGLAS: Record<string, ReglaEvento> = {
   // Amigas: solo PUSH y avisos de la app, nunca correo.
   [EVENTOS.AMIGA_SOLICITUD]: { category: 'mensajeria', priority: 'MEDIA', canales: ['PUSH'], audiencia: 'socia-del-evento' },
   [EVENTOS.AMIGA_AVISA_CLASE]: { category: 'mensajeria', priority: 'MEDIA', canales: ['PUSH'], audiencia: 'socia-del-evento' },
+  [EVENTOS.AMIGA_RESPONDE]: { category: 'mensajeria', priority: 'MEDIA', canales: ['PUSH'], audiencia: 'socia-del-evento' },
   // Digest de baja frecuencia (cron cada 3h, dedup por día): el ÚNICO canal
   // EMAIL de toda la mensajería, para no saturar Resend con un correo por
   // mensaje. BAJA prioridad — es un recordatorio, no algo urgente.
@@ -715,6 +716,11 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     title: '{quien} quiere conectar con vos',
     body: 'Si aceptás, van a poder compartir sus clases según sus ajustes de privacidad.',
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/amigas`,
+  },
+  [`${EVENTOS.AMIGA_RESPONDE}#SOCIA`]: {
+    title: '{quien} {respuesta}',
+    body: '{clase}, {cuando}.',
+    deepLink: (d: Datos) => `/portal/${s(d.slug)}/reservar/${s(d.sesionId)}`,
   },
   [`${EVENTOS.AMIGA_AVISA_CLASE}#SOCIA`]: {
     title: '{quien} te propone una clase',
