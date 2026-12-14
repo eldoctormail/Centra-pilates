@@ -8,7 +8,8 @@ import { normalizarPin } from '@/lib/huella/adms';
 // Qué ID de usuario del lector es qué clienta. Lo hace quien da de alta clientas
 // (propietaria, gerencia, recepción): la huella se registra en el mostrador.
 //
-//   POST   { pin, socioId } → vincular (reemplaza el ID anterior de esa clienta).
+//   POST   { pin, socioId } → vincular. Una clienta puede tener varios ID: uno por lector, porque cada lector numera a
+//                              sus usuarios por su cuenta (migr 20261214141000). El ID es único en el estudio.
 //   DELETE ?pin=…           → desvincular.
 
 async function sesionMostrador(req: NextRequest) {
@@ -39,10 +40,6 @@ export async function POST(req: NextRequest) {
   if (ocupado && ocupado.socio_id !== body.socioId) {
     return errorPeticion(`El ID ${pin} ya es de otro cliente. Desvinculalo primero.`, 409);
   }
-  // Una clienta, un ID: si ya tenía otro, se cambia.
-  const { error: eDel } = await admin.from('huella_vinculos').delete()
-    .eq('studio_id', sesion.studioId).eq('socio_id', body.socioId).neq('pin', pin);
-  if (eDel) return errorInterno('huella/vinculos:POST', eDel, 'No pudimos vincular la huella.');
   const { error } = await admin.from('huella_vinculos')
     .upsert({ studio_id: sesion.studioId, pin, socio_id: body.socioId }, { onConflict: 'studio_id,pin' });
   if (error) {
