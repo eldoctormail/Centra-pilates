@@ -58,8 +58,8 @@ export default function MensajesPage() {
         {estado === 'empty' && (
           <EmptyState
             ilustracion="charla"
-            titulo="Aún no tenés conversaciones"
-            cuerpo="Si tenés una duda, escribile al estudio y te contestarán por acá."
+            titulo="Tu estudio, más cerca"
+            cuerpo="Dudas, ideas o algo que quieras compartir: escribí a tu estudio por acá."
             accion="Escribir al estudio"
             onAccion={() => void escribirAlEstudio()}
           />
