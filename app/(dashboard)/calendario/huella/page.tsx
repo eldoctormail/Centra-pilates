@@ -258,7 +258,7 @@ function Vinculos({ estado, socios, onCambio }: {
       <h2 className="text-base font-bold text-foreground">Qué ID es cada cliente</h2>
       <p className="text-sm text-muted-foreground text-pretty">
         Cuando registrás la huella de alguien en el lector, el equipo le da un número de usuario (ID). Anotalo acá para que Centra sepa quién es.
-        La huella queda solo en el lector: Centra no la guarda.
+        Si tenés más de un lector y en cada uno tiene otro número, vinculá los dos. La huella queda solo en el lector: Centra no la guarda.
       </p>
 
       {estado.sinVincular.length > 0 && (
