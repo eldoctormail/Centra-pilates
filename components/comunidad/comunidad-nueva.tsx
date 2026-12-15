@@ -18,6 +18,7 @@ import { authHeader } from '@/lib/api-client';
 import { SEGMENTOS_AUDIENCIA, etiquetaSegmento } from '@/lib/marketing/segmentos';
 import type { DestinatariosCampana, PostComunidad } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { AnotadasEvento } from '@/components/comunidad/anotadas-evento';
 import {
   eventoDraftAOpts, eventoDraftVacio, isoADatetimeLocal, timeAgo,
   type BorradorEvento, type OpcionesPublicar,
@@ -233,6 +234,7 @@ export function ComunidadNueva(p: PropsComunidadNueva) {
                 <img src={abierta.imagenUrl} alt="" className="max-h-72 w-full rounded-[var(--pn-radio-control,0.75rem)] object-cover" />
               )}
               {abierta.tipo === 'EVENTO' && <p className="text-[13px] font-semibold text-foreground">{textoEvento(abierta)}</p>}
+              {abierta.tipo === 'EVENTO' && <AnotadasEvento postId={abierta.id} aforo={abierta.eventoAforo} />}
               <p className="whitespace-pre-line break-words text-[13px] leading-relaxed text-foreground">{abierta.texto}</p>
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" size="sm" aria-pressed={p.liked.has(abierta.id)} aria-label={`Me gusta (${abierta.likes})`} onClick={() => p.onLike(abierta.id)}>

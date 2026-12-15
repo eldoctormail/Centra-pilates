@@ -270,6 +270,9 @@ export const EVENTOS = {
   // cualquier `audiencia` (incluida 'TODAS') — la propietaria decide con
   // quién compartir el post, no si merece un aviso.
   POST_COMUNIDAD_NUEVO: 'comunidad.post_nuevo',
+  // Una alumna se anota a un evento del tablón (Mensajería → Comunidad): aviso
+  // al mostrador en la campana. Antes nadie del estudio se enteraba.
+  EVENTO_COMUNIDAD_APUNTADA: 'comunidad.evento_apuntada',
   // Community & Messaging OS (P2, buzón de documentos): el estudio le sube un
   // documento (plan firmado, factura, contrato, "otro"). Audiencia única
   // dirigida (`data.socioId`), NO una lista — reusa 'socia-del-evento', mismo

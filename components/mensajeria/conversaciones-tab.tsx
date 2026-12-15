@@ -22,7 +22,7 @@ import { authHeader, cerrarConversacionPanel } from '@/lib/api-client';
 import { supabase } from '@/lib/db/supabase';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useShellNuevo } from '@/lib/estudio/panel-nuevo-cliente';
-import { anadirMensaje, tieneSinLeer } from '@/lib/mensajeria/presentacion';
+import { anadirMensaje, hiloSondeado, intervaloSondeoHilo, tieneSinLeer } from '@/lib/mensajeria/presentacion';
 import { EVENTO_SIN_LEER, pedirRecuentoSinLeer } from '@/lib/mensajeria/sin-leer-eventos';
 import { sociasConRelacion } from '@/lib/mensajeria-portal';
 import {
@@ -131,14 +131,52 @@ function Hilo({
     }
   }, [conversacionId, soloLectura]);
 
+  // Respaldo del tiempo real: el canal de Realtime puede no llegar nunca (en un
+  // Supabase autoalojado por http://IP pasa: el WebSocket no conecta, o conecta
+  // y el broadcast desde la BD no sale). Sin esto, un mensaje de la app no se
+  // veía en el panel hasta recargar. Se pide el hilo cada pocos segundos si el
+  // canal no está suscrito y, de todos modos, cada 15 s; se pausa con la
+  // pestaña oculta y solo repinta (y marca leído) si llegó algo.
+  const canalConectadoRef = useRef(false);
+  // Último id ya visto por el sondeo: marcar leído solo cuando llega uno nuevo.
+  const ultimoSondeadoRef = useRef<string | null>(null);
+  const sondear = useCallback(async () => {
+    const resultado = await api<{ mensajes: RowMensajes[] }>(`/api/mensajeria/conversaciones/${conversacionId}/mensajes?limite=50`);
+    const servidor = resultado.ok ? (resultado.data as { mensajes?: unknown } | undefined)?.mensajes : null;
+    if (!Array.isArray(servidor)) return;
+    setMensajes(prev => hiloSondeado(prev, servidor as RowMensajes[]) ?? prev);
+    const ultimo = (servidor as RowMensajes[])[servidor.length - 1]?.id ?? null;
+    if (!soloLectura && ultimo && ultimo !== ultimoSondeadoRef.current) void marcarLeidoHasta(conversacionId, ultimo);
+    ultimoSondeadoRef.current = ultimo;
+  }, [conversacionId, soloLectura]);
+
+  useEffect(() => {
+    let vivo = true;
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const programar = () => {
+      t = setTimeout(async () => {
+        if (!vivo) return;
+        if (!document.hidden) await sondear();
+        if (vivo) programar();
+      }, intervaloSondeoHilo(canalConectadoRef.current));
+    };
+    programar();
+    const alVolver = () => { if (!document.hidden && vivo) void sondear(); };
+    document.addEventListener('visibilitychange', alVolver);
+    return () => {
+      vivo = false;
+      if (t) clearTimeout(t);
+      document.removeEventListener('visibilitychange', alVolver);
+    };
+  }, [sondear]);
+
   // Carga inicial vía fetch tal cual; el refresco continuo pasa de polling a
   // Realtime Broadcast-from-DB (diseño validado por tentare-arquitecto,
   // Community & Messaging OS). Canal `conversacion:{id}` (`private: true`,
   // broadcast con la fila `mensajes` completa en el evento `INSERT`) — mismo
   // patrón `setAuth` antes de suscribir + reenvío en `TOKEN_REFRESHED` que ya
   // usan lib/studio-context.tsx / use-team-chat-store.ts / notification-bell.tsx.
-  // Sin fallback a polling si el WebSocket falla (decisión ya tomada):
-  // degradación aceptable, se ve al reabrir/refrescar el hilo.
+  // El respaldo por sondeo está en el efecto de arriba (`sondear`).
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- cambio de conversación: limpia el hilo anterior antes de cargar el nuevo.
     setMensajes(null);
@@ -172,7 +210,7 @@ function Hilo({
           if (escribiendoTimeoutRef.current) clearTimeout(escribiendoTimeoutRef.current);
           escribiendoTimeoutRef.current = setTimeout(() => setEscribiendoOtros(false), TYPING_TIMEOUT_MS);
         })
-        .subscribe();
+        .subscribe(estado => { canalConectadoRef.current = estado === 'SUBSCRIBED'; });
       canalRef.current = canal;
     })();
 
@@ -184,6 +222,7 @@ function Hilo({
 
     return () => {
       vivo = false;
+      canalConectadoRef.current = false;
       authSub.subscription.unsubscribe();
       if (canal) supabase.removeChannel(canal);
       canalRef.current = null;

@@ -21,6 +21,7 @@ import { EVENTOS } from './catalog.ts';
 import { criterioArchivadoMensajeDia } from './mensaje-dia-archivado.ts';
 import { claveAvisoSustituta, selloDelPanel } from './cambio-de-clase.ts';
 import { quienEscribeALaAlumna } from './aviso-mensaje.ts';
+import { textoCupo, tituloEvento } from './evento-comunidad.ts';
 import {
   avisoLlevaALaFicha, dedupKeyPagadaSinPlaza, SITUACION_PAGADA_SIN_PLAZA, type SituacionPagadaSinPlaza,
 } from './pagada-sin-plaza.ts';
@@ -1572,6 +1573,30 @@ export async function emitirPostComunidadNuevo(
     });
   } catch (e) {
     console.error('[notifications] emitirPostComunidadNuevo:', e instanceof Error ? e.message : e);
+  }
+}
+
+// Una alumna se anota a un evento del tablón: aviso al mostrador. dedupKey por
+// evento y alumna: anotarse, borrarse y volver a anotarse no repite el aviso.
+export async function emitirEventoComunidadApuntada(
+  admin: SupabaseClient,
+  p: { studioId: string; postId: string; socioId: string; textoEvento: string | null; totalAsistentes: number | null; aforo: number | null },
+): Promise<void> {
+  try {
+    const { data: socio } = await admin.from('socios').select('nombre, apellidos').eq('id', p.socioId).maybeSingle();
+    const socia = `${socio?.nombre ?? ''} ${socio?.apellidos ?? ''}`.trim() || 'Una alumna';
+    await publish({
+      type: EVENTOS.EVENTO_COMUNIDAD_APUNTADA, studioId: p.studioId,
+      data: {
+        socia, socioId: p.socioId, postId: p.postId,
+        evento: tituloEvento(p.textoEvento),
+        cupo: textoCupo(p.totalAsistentes, p.aforo),
+      },
+      resource: { type: 'post_comunidad', id: p.postId },
+      dedupKey: `evento-comunidad-apuntada:${p.postId}:${p.socioId}`,
+    });
+  } catch (e) {
+    console.error('[notifications] emitirEventoComunidadApuntada:', e instanceof Error ? e.message : e);
   }
 }
 
