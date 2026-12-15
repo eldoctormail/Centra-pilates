@@ -12,6 +12,7 @@ import { resolverPlantilla, envioDesactivado, interpolar, interpolarPersonalizac
 import { validarDatosEmail } from '@/lib/emails/validar-datos';
 import { esDominioReservado } from '@/lib/emails/dominios-reservados';
 import { remitentePorMarca } from '@/lib/emails/remitente';
+import { motivoFalloEnvio } from '@/lib/emails/motivo-fallo-envio';
 import { registrarComunicacion } from '@/lib/db/supabase-data-admin';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { escaparLike } from '@/lib/escapar-like';
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey || apiKey.startsWith('re_XXXX')) {
-    return json('Resend no configurado. Agregá RESEND_API_KEY en .env.local', 503);
+    return json('El correo no está configurado: falta RESEND_API_KEY en deploy/.env (o en .env.local en desarrollo). Ver deploy/.env.example.', 503);
   }
 
   const resend = new Resend(apiKey);
@@ -271,8 +272,10 @@ export async function POST(req: NextRequest) {
   }
 
   if (error) {
-    return errorInterno('emails:send', error,
-      'No se ha podido enviar el email. Comprobá que la dirección sea correcta e intentalo de nuevo.');
+    // La causa concreta (Mailpit apagado, dominio sin verificar, clave mala…)
+    // en vez de un 500 genérico: ver lib/emails/motivo-fallo-envio.ts.
+    const motivo = motivoFalloEnvio(error);
+    return errorInterno('emails:send', error, motivo.mensaje, motivo.status);
   }
 
   return NextResponse.json({ id: data?.id });

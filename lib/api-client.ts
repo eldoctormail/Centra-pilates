@@ -2108,7 +2108,7 @@ export async function enviarEmailCampana(params: {
   asunto: string;
   contenido: string;
   socioId?: string;
-}): Promise<boolean> {
+}): Promise<{ ok: boolean; error?: string }> {
   try {
     const res = await fetch('/api/emails/send', {
       method: 'POST',
@@ -2121,9 +2121,12 @@ export async function enviarEmailCampana(params: {
         socioId: params.socioId,
       }),
     });
-    return res.ok;
+    if (res.ok) return { ok: true };
+    // El motivo que da el servidor (ver lib/emails/motivo-fallo-envio.ts).
+    const cuerpo = (await res.json().catch(() => null)) as { error?: string } | null;
+    return { ok: false, error: cuerpo?.error };
   } catch {
-    return false;
+    return { ok: false };
   }
 }
 

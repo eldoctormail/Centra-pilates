@@ -114,7 +114,7 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
   const [mensaje, setMensaje] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [resultado, setResultado] = useState<{ ok: number; fallidos: number; enCola?: boolean } | null>(null);
+  const [resultado, setResultado] = useState<{ ok: number; fallidos: number; enCola?: boolean; motivo?: string } | null>(null);
 
   // Atajos de la tarjeta de apertura (lib/opening/comunicaciones.ts): llegan con
   // a quién y qué decir ya escrito. Solo rellenan el formulario; enviar sigue
@@ -180,7 +180,10 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
           headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
           body: JSON.stringify({ tipo: 'automatizacion', to: s.email, toName: s.nombre, data: { titulo: asunto, mensaje } }),
         });
-        setResultado({ ok: res.ok ? 1 : 0, fallidos: res.ok ? 0 : 1 });
+        // El servidor dice por qué no salió (Mailpit apagado, dominio sin
+        // verificar…): se enseña tal cual en vez del «intentalo más tarde».
+        const motivo = res.ok ? undefined : ((await res.json().catch(() => null)) as { error?: string } | null)?.error;
+        setResultado({ ok: res.ok ? 1 : 0, fallidos: res.ok ? 0 : 1, motivo });
       } catch {
         setResultado({ ok: 0, fallidos: 1 });
       } finally {
@@ -244,8 +247,9 @@ function Compositor({ socios }: { socios: SocioParaBroadcast[] }) {
           </p>
         )}
         {huboFallos && !resultado.enCola && (
-          <p className="text-sm text-warning">
-            No hemos podido enviarlo. Intentalo de nuevo en unos minutos; si sigue fallando, escribinos a {LEGAL.emailSoporte}.
+          <p className="text-sm text-warning max-w-md">
+            {resultado.motivo
+              ?? <>No hemos podido enviarlo. Intentalo de nuevo en unos minutos; si sigue fallando, escribinos a {LEGAL.emailSoporte}.</>}
           </p>
         )}
         <button onClick={reset} className="text-xs font-semibold text-brand-medio hover:underline mt-2">Escribir otro mensaje</button>
