@@ -350,6 +350,8 @@ export const REGLAS: Record<string, ReglaEvento> = {
   // Community & Messaging OS (P1): solo PUSH, nunca EMAIL — mismo criterio de
   // coste que mensaje.recibido (cero canal nuevo de pago por esta pieza).
   [EVENTOS.POST_COMUNIDAD_NUEVO]: { category: 'mensajeria', priority: 'MEDIA', canales: ['PUSH'], audiencia: 'socias-de-lista' },
+  // Solo campana (como reserva.creada): informativo, sin push ni correo.
+  [EVENTOS.EVENTO_COMUNIDAD_APUNTADA]: { category: 'mensajeria', priority: 'BAJA', canales: [], audiencia: 'mostrador' },
   // Community & Messaging OS (P2): a diferencia de mensaje.recibido/
   // post_nuevo (solo PUSH, evento frecuente), un documento nuevo es discreto
   // y de valor alto — SÍ merece EMAIL (no se repite constantemente como un
@@ -618,6 +620,12 @@ function paraRoles(evento: string, roles: readonly NotificationRole[], p: Planti
 }
 
 export const PLANTILLAS: Record<string, Plantilla> = {
+  // Alumna anotada a un evento del tablón → la dueña y el mostrador.
+  ...paraRoles(EVENTOS.EVENTO_COMUNIDAD_APUNTADA, ROLES_POR_AUDIENCIA.mostrador, {
+    title: 'Nueva anotada en un evento',
+    body: '{socia} se anotó a {evento}{cupo}.',
+    deepLink: () => '/mensajeria?tab=comunidad',
+  }),
   // Reserva creada → la dueña y el mostrador (nueva inscripción)
   ...paraRoles(EVENTOS.RESERVA_CREADA, ROLES_POR_AUDIENCIA.mostrador, {
     title: 'Nueva reserva',

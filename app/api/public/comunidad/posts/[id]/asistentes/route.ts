@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { verificarUsuarioSupabase } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { socioAutenticado } from '@/lib/db/supabase-data-admin';
 import { enforceRateLimit } from '@/lib/rate-limit';
 import { errorInterno, errorPeticion } from '@/lib/errores-servidor';
 import { socioEnLaAudiencia } from '@/lib/comunidad/audiencia';
+import { emitirEventoComunidadApuntada } from '@/lib/notifications/emit';
 import type { RowPostsComunidad } from '@/lib/db-types';
 import type { DestinatariosCampana } from '@/lib/types';
 
@@ -97,6 +98,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   }
 
   const totalAsistentes = await contarAsistentes(admin, postId);
+  // Aviso al estudio en la campana (antes nadie se enteraba de la inscripción).
+  // Después de responder: el aviso nunca frena ni rompe el anotarse.
+  const post = cargado.post;
+  after(() => emitirEventoComunidadApuntada(admin, {
+    studioId, postId, socioId,
+    textoEvento: post.texto ?? null,
+    totalAsistentes: typeof totalAsistentes === 'number' ? totalAsistentes : null,
+    aforo: post.evento_aforo ?? null,
+  }));
   return NextResponse.json({ apuntada: true, totalAsistentes });
 }
 

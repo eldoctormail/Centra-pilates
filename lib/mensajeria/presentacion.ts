@@ -279,6 +279,22 @@ export function unaLinea(texto: string | null | undefined, max = 120): string {
  * mensaje dos veces —con la respuesta del POST y con el broadcast del INSERT—
  * y en cualquier orden. Si ya estaba, devuelve el mismo array: sin re-render.
  */
+/**
+ * Lo que trae un sondeo del hilo frente a lo que ya se pinta. Devuelve `null`
+ * si no cambió nada (mismos ids en el mismo orden), para no repintar ni volver
+ * a marcar leído en cada vuelta. Gana lo del servidor: también refleja un
+ * mensaje retirado o uno que llegó por el canal y el servidor ya tiene.
+ */
+export function hiloSondeado<T extends { id: string }>(actual: T[] | null, servidor: T[]): T[] | null {
+  if (actual && actual.length === servidor.length && actual.every((m, i) => m.id === servidor[i]!.id)) return null;
+  return servidor;
+}
+
+/** Cada cuánto se vuelve a pedir el hilo abierto: rápido si el tiempo real no conectó. */
+export function intervaloSondeoHilo(canalConectado: boolean): number {
+  return canalConectado ? 15_000 : 4_000;
+}
+
 export function anadirMensaje<T extends { id: string }>(hilo: T[] | null, fila: T): T[] {
   const actual = hilo ?? [];
   return actual.some(m => m.id === fila.id) ? actual : [...actual, fila];

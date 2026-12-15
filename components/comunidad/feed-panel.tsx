@@ -25,6 +25,7 @@ import { Label } from '@/components/ui/label';
 import { SEGMENTOS_AUDIENCIA, etiquetaSegmento } from '@/lib/marketing/segmentos';
 import { Interruptor } from '@/components/ui/interruptor';
 import type { DestinatariosCampana, PostComunidad } from '@/lib/types';
+import { AnotadasEvento } from '@/components/comunidad/anotadas-evento';
 
 // ─── Paleta categórica de avatares (NO es marca: distingue personas) ────────
 
@@ -866,6 +867,7 @@ function TicketEventoPanel({ post }: { post: PostComunidad }) {
           <Users size={13} className="shrink-0" aria-hidden />
           {aforo ? `Aforo de ${aforo} lugares` : 'Sin límite de aforo'}
         </p>
+        <AnotadasEvento postId={post.id} aforo={aforo} />
       </div>
     </div>
   );
