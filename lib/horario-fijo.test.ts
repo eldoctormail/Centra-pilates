@@ -78,10 +78,16 @@ test('empareja lugares fijos por hueco y marca las que están en pausa', () => {
   ];
   const t = construirHorario(SESIONES, SERIES, plazas, AHORA).dias[1].tarjetas[0];
   assert.deepEqual(t.plazasFijas, [
-    { id: 'activa', socioId: 'soc-1', enPausa: false },
-    { id: 'pausada', socioId: 'soc-2', enPausa: true },
-    { id: 'con-fechas', socioId: 'soc-3', enPausa: true },
+    { id: 'activa', socioId: 'soc-1', enPausa: false, sinCuota: false },
+    { id: 'pausada', socioId: 'soc-2', enPausa: true, sinCuota: false },
+    { id: 'con-fechas', socioId: 'soc-3', enPausa: true, sinCuota: false },
   ]);
+});
+
+test('un lugar activo de quien no tiene cuota vigente sale marcado sin cuota', () => {
+  const plazas = [plaza({ id: 'con' }), plaza({ id: 'sin', socioId: 'soc-2' }), plaza({ id: 'pausa', socioId: 'soc-3', estado: 'PAUSADA' })];
+  const t = construirHorario(SESIONES, SERIES, plazas, AHORA, socioId => socioId === 'soc-1').dias[1].tarjetas[0];
+  assert.deepEqual(t.plazasFijas.map(p => [p.id, p.sinCuota]), [['con', false], ['sin', true], ['pausa', false]]);
 });
 
 test('un lugar fijo cuyo hueco ya no tiene clase sale como huérfana', () => {
