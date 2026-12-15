@@ -965,9 +965,9 @@ export function FichaClienta({ id, modo = 'pagina' }: {
     // Antes solo actualizaba estado local y decía "Email enviado" sin enviar nada.
     // Ahora manda el email de verdad por Resend (/api/emails/send).
     setEnviandoMsg(true);
-    const ok = await enviarEmailCampana({ to: socio.email, toName: socio.nombre, asunto: msgForm.asunto.trim(), contenido: msgForm.cuerpo.trim(), socioId: socio.id });
+    const envio = await enviarEmailCampana({ to: socio.email, toName: socio.nombre, asunto: msgForm.asunto.trim(), contenido: msgForm.cuerpo.trim(), socioId: socio.id });
     setEnviandoMsg(false);
-    if (!ok) { setToastError('No se pudo enviar el email'); return; }
+    if (!envio.ok) { setToastError(envio.error ?? 'No se pudo enviar el email'); return; }
     // El registro real lo crea el servidor (/api/emails/send); se recarga el
     // historial en vez de simularlo aquí para reflejar el estado que la BD
     // acaba de guardar, no una suposición optimista.
