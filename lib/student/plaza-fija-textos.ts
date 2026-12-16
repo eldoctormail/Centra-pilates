@@ -55,6 +55,15 @@ export const TEXTOS_PLAZA_FIJA = {
   /** Sin cuota que la cubra: no hay interruptor, solo esta frase. */
   autoSoloConCuota: 'Con una cuota que incluya esta clase, podés hacerla tu clase fija y no tener que reservarla cada semana.',
 
+  // ── «Y cuando la tengas», en la pestaña aún vacía: qué pasa después y cómo se deja ──
+  luegoTitulo: 'Y cuando la tengas',
+  luegoReserva: 'Se te reserva sola cada semana. La verás acá, con tus próximos días.',
+  luegoUnDia: '¿Un día no podés? Cancelás solo ese día y tu clase fija sigue.',
+  /** Con el ajuste del estudio encendido sale «Dejar mi clase fija»; sin él, no hay botón. */
+  luegoDejarla: (desdeLaApp: boolean) => desdeLaApp
+    ? '¿Ya no la querés? La dejás acá mismo, con «Dejar mi clase fija».'
+    : '¿Ya no la querés? Escribí a tu estudio y te la quita.',
+
   // ── Su tarjeta, cuando ya la tiene ──
   tarjetaUna: 'Tu clase fija',
   tarjetaVarias: 'Tus clases fijas',
