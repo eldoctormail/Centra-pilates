@@ -10,6 +10,7 @@
 
 import { portalAuthHeader } from '@/lib/student/api-publica';
 import type { OfertaPrueba } from '@/lib/billing/clase-prueba';
+import { avisarFaltaFirma } from '@/lib/student/firma-acuerdos';
 import { avisarFaltanPreguntas } from '@/lib/student/preguntas-alta';
 import {
   esperaAntesDeConsultar, leerInicioPagoClase, leerInicioPagoMercadoPago, leerOpcionesClase, leerReservaPagada, leerReservaPrueba,
@@ -71,6 +72,7 @@ export async function iniciarPagoDeClaseMercadoPago(p: {
     });
     const l = leerInicioPagoMercadoPago(res.status, await res.json().catch(() => null));
     if (l.tipo === 'faltan-preguntas') avisarFaltanPreguntas();
+    if (l.tipo === 'rechazo' && l.codigo === 'falta-firma') avisarFaltaFirma(p.sesionId);
     return l;
   } catch {
     return { tipo: 'error', mensaje: 'No hemos podido iniciar el pago. Comprobá tu conexión — no se te ha cobrado nada.' };
@@ -147,6 +149,7 @@ export async function reservarPruebaGratis(p: {
     });
     const cuerpo = await res.json().catch(() => null);
     if ((cuerpo as { codigo?: unknown } | null)?.codigo === 'faltan-preguntas') avisarFaltanPreguntas();
+    if ((cuerpo as { codigo?: unknown } | null)?.codigo === 'falta-firma') avisarFaltaFirma(null);
     return leerReservaPrueba(res.status, cuerpo);
   } catch {
     // No se sabe si llegó: el texto honesto es mirar sus reservas antes de reintentar.

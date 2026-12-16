@@ -6,7 +6,8 @@ import { Sheet } from '@/components/student/ui/Sheet';
 import { Button } from '@/components/student/ui/Button';
 import { Sello } from '@/components/student/ui/Sello';
 import { CheckoutEmbebido } from '@/components/checkout-widget/checkout-embebido';
-import { MODO_TOKENS } from '@/lib/portal-paleta';
+import { tokensDePago } from '@/lib/student/tokens-pago';
+import { useCapaNueva } from '@/lib/student/use-capa-nueva';
 import { clavePublicableStripe } from '@/lib/student/comprar';
 import {
   esperarCompraMercadoPago, esperarReservaDePago, iniciarPagoDeClase, iniciarPagoDeClaseMercadoPago, pedirOpcionesClase,
@@ -89,6 +90,7 @@ export function HojaPagarYReservar({
   /** Vuelve de pagar en Mercado Pago: la compra cuyo desenlace hay que esperar (en vez de comprobar la plaza). */
   compraMercadoPago?: string | null;
 }) {
+  const capaNueva = useCapaNueva();
   const [estado, setEstado] = useState<Fase>({ fase: 'comprobando' });
   const [elegida, setElegida] = useState<string | null>(null);
   const [acepta, setAcepta] = useState(false);
@@ -404,7 +406,7 @@ export function HojaPagarYReservar({
               )}
               {publishableKey && stripeAccountId && (
                 <CheckoutEmbebido
-                  t={MODO_TOKENS.dia}
+                  t={tokensDePago(capaNueva)}
                   plan={estado.plan}
                   clientSecret={estado.clientSecret}
                   publishableKey={publishableKey}

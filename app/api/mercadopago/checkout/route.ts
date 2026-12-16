@@ -43,6 +43,7 @@ import { crearPreferencia } from '@/lib/mercadopago/api';
 import { nuevoIdCompra, referenciaDeCompra, referenciaDeRecibo, urlsDeClase } from '@/lib/mercadopago/referencia';
 import { barrerComprasCaducadas, caducidadDeCompra, decidirCompraDePlan, reservarMatriculaDeCompra } from '@/lib/mercadopago/compra-plan-servidor';
 import { liberarCupoMatriculaUnaVez } from '@/lib/billing/matricula-online';
+import { bloqueoPorFirmaAcuerdos } from '@/lib/db/firma-acuerdos-admin';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 // El widget de la web del estudio llama desde OTRO origen: mismas cabeceras CORS que
@@ -211,6 +212,12 @@ async function checkoutPlan(
     return NextResponse.json(resto, { status });
   }
   const c = decision.compra;
+
+  // Pagar Y reservar: la firma de acuerdos se comprueba ANTES de cobrar, nunca después (igual que en Stripe).
+  if (p.sesionId) {
+    const sinFirma = await bloqueoPorFirmaAcuerdos(p.studioId, c.socioId ?? null, p.sesionId);
+    if (sinFirma) return sinFirma;
+  }
 
   // Ya avisó que pagó este plan por transferencia y el estudio lo está revisando: no se cobra dos veces.
   if (c.socioId) {
