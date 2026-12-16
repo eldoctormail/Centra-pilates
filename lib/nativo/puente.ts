@@ -225,6 +225,18 @@ export async function estiloBarraDeEstado(tinta: TintaBarra): Promise<void> {
 
 // ─── Avisos push (APNs) ───────────────────────────────────────────────────
 
+/** Saca el aviso de iOS «¿Permitir notificaciones?» si aún no se le ha preguntado. No registra nada. */
+export async function pedirPermisoPushNativo(): Promise<void> {
+  if (!esAppNativa()) return;
+  // Android sin FCM no puede recibir avisos: no se pregunta por algo que no va a llegar (ver registrarPushNativo).
+  if (plataformaActual() === 'android' && !(await hayFirebaseEnAndroid())) return;
+  try {
+    const { PushNotifications } = await import('@capacitor/push-notifications');
+    const { receive } = await PushNotifications.checkPermissions();
+    if (receive === 'prompt' || receive === 'prompt-with-rationale') await PushNotifications.requestPermissions();
+  } catch { /* sin plugin no hay aviso que sacar */ }
+}
+
 /**
  * Pide permiso para avisos, registra el aparato en APNs y devuelve su token.
  *
