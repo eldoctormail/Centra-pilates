@@ -145,3 +145,23 @@ export interface UsuarioMercadoPago {
 export function leerUsuario(token: string) {
   return pedir<UsuarioMercadoPago>(token, '/users/me', { method: 'GET' });
 }
+
+/**
+ * Pagos de la cuenta por fecha de creación, del más reciente al más viejo
+ * (para el panel «Centra Payments»). Trae los campos de comisión, neto y
+ * liberación (`fee_details`, `transaction_details`, `money_release_date`).
+ */
+export function listarPagosRecientes<T = PagoMercadoPago>(token: string, p: { desde: Date; hasta: Date; offset: number; limit?: number }) {
+  const q = new URLSearchParams({
+    sort: 'date_created',
+    criteria: 'desc',
+    range: 'date_created',
+    begin_date: p.desde.toISOString(),
+    end_date: p.hasta.toISOString(),
+    limit: String(Math.min(100, Math.max(1, p.limit ?? 50))),
+    offset: String(Math.max(0, p.offset)),
+  });
+  return pedir<{ results: T[]; paging: { total: number; limit: number; offset: number } }>(
+    token, `/v1/payments/search?${q.toString()}`, { method: 'GET' }, 15_000,
+  );
+}

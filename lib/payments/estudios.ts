@@ -11,3 +11,8 @@ export function paymentsActivo(studioId: string | null | undefined): boolean {
   if (CON_MERCADOPAGO) return false;
   return !!studioId && ESTUDIOS_CON_PAYMENTS.has(studioId);
 }
+
+/** Centra Payments con Mercado Pago: para todos los estudios cuando el servidor cobra con MP. */
+export function paymentsMercadoPagoActivo(): boolean {
+  return CON_MERCADOPAGO;
+}

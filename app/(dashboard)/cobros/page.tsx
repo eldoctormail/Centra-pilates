@@ -5,7 +5,8 @@ import { VistaDeLaUrl, useUrlSigueALaVista } from '@/components/layout/vista-de-
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { PanelPayments } from '@/components/cobros/payments/panel-payments';
 import { puedeVerFinanzas } from '@/lib/permisos-reglas';
-import { paymentsActivo } from '@/lib/payments/estudios';
+import { paymentsActivo, paymentsMercadoPagoActivo } from '@/lib/payments/estudios';
+import { PanelMercadoPago } from '@/components/cobros/payments/panel-mercadopago';
 import { CreditCard, Landmark, Plus } from 'lucide-react';
 import { cn, formatEuro } from '@/lib/utils';
 import { useStudio } from '@/lib/studio-context';
@@ -59,7 +60,8 @@ export default function Cobros() {
   const { studio, recibos, suscripciones, dataLoaded, resetDatosPilates } = useStudio();
   const rol = useRol();
   const verHistorial = puedeVerAuditoriaFinanciera(rol);
-  const verPayments = puedeVerFinanzas(rol) && paymentsActivo(studio?.id);
+  const payMp = paymentsMercadoPagoActivo();
+  const verPayments = puedeVerFinanzas(rol) && (payMp || paymentsActivo(studio?.id));
   const datos = useDatosCobros();
   // Un solo canal de avisos para toda la pantalla, con el error en su color.
   const avisos: AvisosCobros = useMemo(() => ({ ok: toast.show, error: toast.showError }), [toast.show, toast.showError]);
@@ -150,7 +152,7 @@ export default function Cobros() {
       <Suspense fallback={null}><VistaDeLaUrl nombre="tab" onValor={v => { const t = tabDeLaUrl(v) ?? 'deudas'; if (t !== 'historial' || verHistorial) setTab(t); }} /></Suspense>
       <PageHeader
         title="Cobros"
-        description={tab === 'payments' ? 'Tus transacciones, ingresos al banco y cuenta de pagos' : panelNuevo ? 'Quién te debe, lo que cobraste y lo que viene' : <LineaResumen datos={datos} />}
+        description={tab === 'payments' ? (payMp ? 'Tus cobros de Mercado Pago: comisión, neto y cuándo se libera' : 'Tus transacciones, ingresos al banco y cuenta de pagos') : panelNuevo ? 'Quién te debe, lo que cobraste y lo que viene' : <LineaResumen datos={datos} />}
         actions={panelNuevo ? (
           <div className="flex items-center gap-2">
             {datos.estudioHaceRemesas && (
@@ -245,7 +247,7 @@ export default function Cobros() {
       {tab === 'facturas' && (sinFacturacion ? <ParaTuGestoria hoy={datos.hoy} avisos={avisos} /> : <PanelFacturas />)}
       {tab === 'historial' && verHistorial && studio && <HistorialDinero studioId={studio.id} />}
 
-      {tab === 'payments' && verPayments && <PanelPayments key={studio?.id} />}
+      {tab === 'payments' && verPayments && (payMp ? <PanelMercadoPago key={studio?.id} /> : <PanelPayments key={studio?.id} />)}
       {acciones.dialogos}
       <DialogoNuevoCobro abierto={nuevoCobro} onCerrar={() => setNuevoCobro(false)} avisos={avisos} />
       {datos.estudioHaceRemesas && <DialogoRemesaSepa abierto={remesa} onCerrar={() => setRemesa(false)} />}

@@ -6,9 +6,13 @@ import { getSupabaseAdmin } from "@/lib/db/supabase-admin";
 import { puedeVerFinanzas } from "@/lib/permisos-reglas";
 import { comprobarModoStripe, modoDeClave } from "@/lib/billing/modo-stripe";
 import { enforceRateLimit } from "@/lib/rate-limit";
-import { paymentsActivo } from "@/lib/payments/estudios";
+import { paymentsActivo, paymentsMercadoPagoActivo } from "@/lib/payments/estudios";
 
-export async function contextoPayments(req: NextRequest, propietario = false) {
+export async function contextoPayments(
+  req: NextRequest,
+  propietario = false,
+  pasarela: "stripe" | "mercadopago" = "stripe",
+) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion)
     return {
@@ -25,7 +29,12 @@ export async function contextoPayments(req: NextRequest, propietario = false) {
       ),
     } as const;
   // Antes que nada con efectos: un estudio sin Payments no lee ni mueve dinero por aquí.
-  if (!paymentsActivo(sesion.studioId))
+  // Centra: las rutas de Stripe y la de Mercado Pago no se cruzan.
+  const activo =
+    pasarela === "mercadopago"
+      ? paymentsMercadoPagoActivo()
+      : paymentsActivo(sesion.studioId);
+  if (!activo)
     return {
       error: NextResponse.json(
         { error: "Centra Payments no está activado en este estudio" },
