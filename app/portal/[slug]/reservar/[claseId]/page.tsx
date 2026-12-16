@@ -1,5 +1,6 @@
 'use client';
 
+import { tarifaALaVista } from '@/lib/student/tienda';
 import { nombreCreditos } from '@/lib/creditos-nombre';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -310,7 +311,7 @@ export default function FichaClasePage() {
           {!online && <OfflineState cuerpo="Podés ver la clase, pero reservar necesita conexión." />}
     </>
   );
-  const planes = (data?.planesTarifa ?? []).filter((p) => p.precio > 0);
+  const planes = (data?.planesTarifa ?? []).filter(tarifaALaVista);
 
   return (
     // La foto sube hasta arriba (`headerTransparente`) y SIN la barra del
