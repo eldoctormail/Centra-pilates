@@ -1,6 +1,7 @@
 'use client';
 
 import { botonesConsumidorActivos, NOMBRE_BOTON, rutaPedido } from '@/lib/consumidor/pedidos';
+import { useValoracionActiva } from '@/lib/student/use-valoracion-activa';
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { TRANSICION_ADELANTE } from '@/lib/student/transiciones';
@@ -43,6 +44,7 @@ import { getAmigas } from '@/lib/student/amigas';
 // compartido eso es dejar la cuenta abierta.
 export default function PerfilPage() {
   const { estudio } = useEstudio();
+  const valoracion = useValoracionActiva(estudio.id);
   // El id de la socia, que es lo que lleva el enlace de invitación.
   const { socia: sesion } = useSesionStudent(estudio.slug);
   const href = usePortalHref();
@@ -138,11 +140,21 @@ export default function PerfilPage() {
         <PageHeader titulo="Perfil" sub="Tu bienestar tiene su espacio." />
         {estado === 'error' && <div className="px" style={{ marginTop: 14 }}><ErrorState cuerpo="No hemos podido cargar tus datos. Lo demás de esta pantalla sigue funcionando." onRetry={reintentar} /></div>}
         <div className="px lista-amigas" data-testid="perfil-nuevo">
-          <Link href={href('/amigas/mi-perfil')} transitionTypes={TRANSICION_ADELANTE} className="perfil-cabeza tap">
-            <AvatarSocia nombre={socia?.nombre} apellidos={socia?.apellidos} fotoUrl={fotoFirmada} size={84} />
-            <span className="t-h2">{nombreCompleto}</span>
-            {amigas?.activo && amigas.miNombreUsuario && <span className="t-meta">@{amigas.miNombreUsuario}</span>}
-            <span className="t-meta">Ver mi perfil</span>
+          <Link href={href('/amigas/mi-perfil')} transitionTypes={TRANSICION_ADELANTE} className="ficha-cuenta tap">
+            <span className="ficha-cuenta__quien">
+              <AvatarSocia nombre={socia?.nombre} apellidos={socia?.apellidos} fotoUrl={fotoFirmada} size={48} />
+              <span className="trunc">
+                <span className="ficha-cuenta__nombre trunc">{nombreCompleto}</span>
+                {socia?.email && <span className="t-meta trunc">{socia.email}</span>}
+                {amigas?.activo && amigas.miNombreUsuario && <span className="t-meta">@{amigas.miNombreUsuario}</span>}
+              </span>
+            </span>
+            {tarjeta && tarjeta.cifras.length > 0 && (
+              <span className="ficha-cuenta__cifras">
+                {tarjeta.cifras.map((c) => <span key={c.texto} className="t-meta"><strong className="t-num">{c.valor}</strong> {c.texto}</span>)}
+              </span>
+            )}
+            <span className="t-meta ficha-cuenta__ver">Ver mi perfil</span>
           </Link>
 
           {amigas?.activo !== false && (
@@ -154,6 +166,7 @@ export default function PerfilPage() {
           )}
 
           <ProfileSection
+            titulo="Cuenta"
             items={[
               { label: 'Mi trayectoria', href: href('/perfil/trayectoria'), icono: 'actividad' },
               { label: 'Mis datos', href: href('/perfil/datos'), icono: 'perfil' },
@@ -164,8 +177,9 @@ export default function PerfilPage() {
             ]}
           />
 
-          <ProfileSection items={[{ label: 'Ayuda y contacto', href: href('/ayuda'), icono: 'ayuda' }]} />
+          <ProfileSection titulo="Configuración" items={[{ label: 'Ayuda y contacto', href: href('/ayuda'), icono: 'ayuda' }]} />
 
+          {sesion?.socioId && <h2 className="titulo-seccion titulo-seccion--grupo">Recomienda y gana</h2>}
           {sesion?.socioId && (
             <InvitarAmiga slug={estudio.slug} socioId={sesion.socioId} nombreEstudio={estudio.nombre} premio={premio} />
           )}
@@ -261,7 +275,7 @@ export default function PerfilPage() {
             // Aquí y no en Ajustes: es información SUYA, no una opción de la
             // app. El encargo lo pide explícitamente («Perfil → Valoración
             // inicial»), y coincide con el criterio del resto de esta lista.
-            { label: 'Valoración inicial', href: href('/valoracion'), icono: 'editar' },
+            ...(valoracion ? [{ label: 'Valoración inicial', href: href('/valoracion'), icono: 'editar' as const }] : []),
             // Lo que le dejó su instructora en la nota de la sesión (solo ese campo).
             { label: 'Ejercicios para casa', href: href('/ejercicios'), icono: 'racha' },
             // Antes no había ninguna entrada: la única forma de cambiar la
