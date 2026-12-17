@@ -51,6 +51,8 @@ export interface RowReservas {
   estado_externo_en: string | null;
   // migr 20261112233833.
   asistencia_origen: string | null;
+  // migr 20261216230000.
+  gasta_clase_cuota: boolean | null;
 }
 
 export interface RowAchievementDefinitions {
@@ -486,6 +488,10 @@ export interface RowPlanesTarifa {
   precio_oferta: number | null;
   // migr 20261207200000.
   oferta_desde: string | null;
+  // migr 20261216230000.
+  cancelacion_tardia_gasta_clase: boolean | null;
+  // migr 20261216233000.
+  plaza_fija_respeta_limite_mensual: boolean | null;
 }
 
 export interface RowPostsComunidad {
@@ -1236,6 +1242,10 @@ export interface RowStudios {
   firma_acuerdos_texto: string | null;
   // migr 20261216020130.
   firma_acuerdos_hash: string | null;
+  // migr 20261216222722.
+  aviso_legal: string | null;
+  // migr 20261216222722.
+  politica_devoluciones: string | null;
 }
 
 export interface RowSuscripciones {
@@ -5179,6 +5189,7 @@ export type ReservasInsert = {
   estado_externo?: string | null | null;
   estado_externo_en?: string | null | null;
   asistencia_origen?: string | null | null;
+  gasta_clase_cuota?: boolean | null | null;
 }
 
 export type ReservasUpdate = {
@@ -5210,6 +5221,7 @@ export type ReservasUpdate = {
   estado_externo?: string | null | null;
   estado_externo_en?: string | null | null;
   asistencia_origen?: string | null | null;
+  gasta_clase_cuota?: boolean | null | null;
 }
 
 export type AchievementDefinitionsInsert = {
@@ -5944,6 +5956,8 @@ export type PlanesTarifaInsert = {
   limite_mensual?: number | null | null;
   precio_oferta?: number | null | null;
   oferta_desde?: string | null | null;
+  cancelacion_tardia_gasta_clase?: boolean | null | null;
+  plaza_fija_respeta_limite_mensual?: boolean | null | null;
 }
 
 export type PlanesTarifaUpdate = {
@@ -5968,6 +5982,8 @@ export type PlanesTarifaUpdate = {
   limite_mensual?: number | null | null;
   precio_oferta?: number | null | null;
   oferta_desde?: string | null | null;
+  cancelacion_tardia_gasta_clase?: boolean | null | null;
+  plaza_fija_respeta_limite_mensual?: boolean | null | null;
 }
 
 export type PostsComunidadInsert = {
@@ -6718,6 +6734,8 @@ export type StudiosInsert = {
   firma_acuerdos_modo?: string | null | null;
   firma_acuerdos_texto?: string | null | null;
   firma_acuerdos_hash?: string | null | null;
+  aviso_legal?: string | null | null;
+  politica_devoluciones?: string | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6914,6 +6932,8 @@ export type StudiosUpdate = {
   firma_acuerdos_modo?: string | null | null;
   firma_acuerdos_texto?: string | null | null;
   firma_acuerdos_hash?: string | null | null;
+  aviso_legal?: string | null | null;
+  politica_devoluciones?: string | null | null;
 }
 
 export type SuscripcionesInsert = {
