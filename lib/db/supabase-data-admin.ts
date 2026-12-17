@@ -3249,7 +3249,7 @@ export async function crearReservaPublica(params: {
     // la otra actividad de su cuota.
     if (esCodigoReserva(error.message, 'LIMITE_MENSUAL')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'LIMITE_MENSUAL' });
-      return { error: 'Alcanzaste el máximo de clases por mes de tu cuota' as const, codigo: 'limite-mensual' as const };
+      return { error: await mensajeLimiteMensual(admin, params.studioId, params.socioId, params.sesionId), codigo: 'limite-mensual' as const };
     }
     if (esCodigoReserva(error.message, 'LIMITE_SEMANAL_ACTIVIDAD')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'LIMITE_SEMANAL_ACTIVIDAD' });
@@ -8975,4 +8975,20 @@ export async function dbUpdateAutomationRuleServidor(id: string, studioId: strin
 
 export async function dbUpdateAutomatizacionServidor(id: string, studioId: string, changes: Partial<Automatizacion>) {
   return dbUpdateAutomatizacionCon(getSupabaseAdmin() ?? supabase, id, studioId, changes);
+}
+
+/**
+ * El mismo rechazo (`LIMITE_MENSUAL`) sale de un máximo al mes y de una cuota por actividad. En la segunda no se dice
+ * «ya las has usado»: también salta si la clase es anterior al inicio de su cuota.
+ */
+async function mensajeLimiteMensual(admin: SupabaseClient, studioId: string, socioId: string, sesionId: string): Promise<string> {
+  const generico = 'Alcanzaste el máximo de clases por mes de tu cuota';
+  try {
+    const { data: ses } = await admin.from('sesiones').select('tipo_clase_id, inicio').eq('id', sesionId).eq('studio_id', studioId).maybeSingle();
+    if (!ses) return generico;
+    const { data } = await admin.rpc('elegir_grupo_de_cuota', { p_studio_id: studioId, p_socio_id: socioId, p_tipo_clase_id: ses.tipo_clase_id, p_inicio: ses.inicio });
+    return (data as Array<{ aplica: boolean }> | null)?.[0]?.aplica ? 'Tu cuota no tiene sesiones disponibles para esta clase' : generico;
+  } catch {
+    return generico;
+  }
 }

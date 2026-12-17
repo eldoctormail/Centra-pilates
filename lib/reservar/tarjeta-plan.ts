@@ -8,6 +8,7 @@
 import { conMoneda, LOCALE_MONEDA } from '../moneda.ts';
 import type { PlanTarifa } from '../types.ts';
 import { nombrePeriodo } from '../bono-logic.ts';
+import { textoReparto } from '../planes/reparto-texto.ts';
 
 export type TipoTarjetaPlan = 'cuota' | 'bono' | 'suelta';
 
@@ -19,6 +20,8 @@ export interface ResumenPlan {
   vigencia: string;
   /** «/mes» detrás del precio de una cuota; vacío en bonos y sueltas. */
   sufijoPrecio: string;
+  /** «2 de Reformer y 2 de Yoga, al mes». Solo en una cuota con sesiones por actividad. */
+  incluye?: string;
 }
 
 const euros = (n: number) =>
@@ -41,11 +44,12 @@ function vigenciaDeDias(dias: number | null | undefined): string {
   return dias === 1 ? '1 día' : `${dias} días`;
 }
 
-type Plan = Pick<PlanTarifa, 'tipo' | 'precio' | 'sesiones' | 'validezDias' | 'periodicidadMeses'>;
+type Plan = Pick<PlanTarifa, 'tipo' | 'precio' | 'sesiones' | 'validezDias' | 'periodicidadMeses' | 'repartoSesiones'>;
 
-export function resumenPlan(p: Plan): ResumenPlan {
+export function resumenPlan(p: Plan, nombresTipo: Record<string, string> = {}): ResumenPlan {
   if (p.tipo === 'MENSUAL') {
-    return { tipo: 'cuota', porClase: null, vigencia: `Cada ${nombrePeriodo(p)} · sin compromiso`, sufijoPrecio: `/${nombrePeriodo(p)}` };
+    const incluye = textoReparto(p.repartoSesiones, nombresTipo);
+    return { tipo: 'cuota', porClase: null, vigencia: `Cada ${nombrePeriodo(p)} · sin compromiso`, sufijoPrecio: `/${nombrePeriodo(p)}`, ...(incluye ? { incluye } : {}) };
   }
   const porClase = p.sesiones && p.sesiones > 1 && p.precio > 0 ? `${euros(p.precio / p.sesiones)} / clase` : null;
   const tipo: TipoTarjetaPlan = p.tipo === 'PUNTUAL' && (p.sesiones ?? 1) <= 1 ? 'suelta' : 'bono';

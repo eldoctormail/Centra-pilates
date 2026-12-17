@@ -583,7 +583,7 @@ for (const movil of [false, true])
       const menu = page.getByRole("navigation", {
         name: "Secciones de Configuración",
       });
-      await expect(menu.getByRole("link", { name: "Pagos" })).toBeVisible();
+      await expect(menu.getByRole("link", { name: "Centra Payments" })).toBeVisible();
       await expect(
         menu.getByRole("link", { name: "Políticas" }),
       ).toHaveAttribute("aria-current", "page");
