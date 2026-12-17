@@ -3,13 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  clienteAdminLocal, crearSocia, crearStudioConPropietaria, limpiarFixtures, type StudioFixture,
+  clienteAdminLocal, crearSocia, crearStudioConPropietaria, limpiarFixtures, zonaDelEstudio, type StudioFixture,
 } from '../../lib/db/rls-test-helpers.ts';
 
 const admin = clienteAdminLocal();
 let contador = 0;
 const idUnico = (prefijo: string) => `${prefijo}-quinta-${process.pid}-${Date.now()}-${contador++}`;
-/** 12:00 UTC = 13:00 en Madrid en enero y febrero. */
+/** 12:00 UTC: el mismo día en cualquier zona de Europa o América; la hora local de la clase fija se calcula con la zona de la base. */
 const dia = (mes: 1 | 2, d: number) => new Date(Date.UTC(2028, mes - 1, d, 12));
 const LUNES_ENE = [3, 10, 17, 24, 31];
 const LUNES_FEB = [7, 14, 21, 28];
@@ -28,6 +28,9 @@ async function escenario(plan: { respeta: boolean; limite: number | null }, prue
     assert.ok(!error, `${tabla}: ${error?.message}`);
   };
   try {
+    // Centra: la base corre en hora de Argentina, no de Madrid (12:00 UTC = 09:00 allá).
+    const zona = await zonaDelEstudio(admin, studioId);
+    const horaLocal = new Intl.DateTimeFormat('en-GB', { timeZone: zona, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(dia(1, 3));
     const sala = idUnico('sala');
     const tipo = idUnico('tc');
     await meter('salas', { id: sala, studio_id: studioId, nombre: 'Sala', capacidad: 10 });
@@ -50,7 +53,7 @@ async function escenario(plan: { respeta: boolean; limite: number | null }, prue
       fecha_inicio: new Date().toISOString().slice(0, 10), sesiones_restantes: null,
     });
     await meter('plazas_fijas', {
-      id: idUnico('pf'), studio_id: studioId, socio_id: socio, dia_semana: 1, hora_inicio: '13:00', sala_id: sala,
+      id: idUnico('pf'), studio_id: studioId, socio_id: socio, dia_semana: 1, hora_inicio: horaLocal, sala_id: sala,
       tipo_clase_id: tipo, vigencia_desde: '2027-12-01', estado: 'ACTIVA',
     });
 
