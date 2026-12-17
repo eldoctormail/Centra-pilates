@@ -3,6 +3,7 @@
 import { Ban, Banknote, CalendarClock, Snowflake, CreditCard, FileText, Landmark, Package, Receipt, RotateCcw, Wallet } from 'lucide-react';
 import { useStudio } from '@/lib/studio-context';
 import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
+import { paymentsMercadoPagoActivo, paymentsVisible } from '@/lib/payments/estudios';
 import {
   resumenAlCancelarCuota, resumenCobroDia1, resumenCongelacion, resumenDatosFiscales, resumenDevoluciones, resumenDomiciliaciones, resumenFacturacion, resumenHerramienta,
   resumenPlanesActivos,
@@ -67,6 +68,18 @@ export function SeccionCobros({ showToast }: { showToast: (m: string) => void })
       </GrupoFilas>
 
       <GrupoFilas titulo="Cobrar a tus clientes">
+        {paymentsVisible(studio?.id) && (
+          <FilaExterna
+            id="fila-tentare-payments"
+            icono={CreditCard}
+            titulo="Centra Payments"
+            valor={null}
+            descripcion={paymentsMercadoPagoActivo()
+              ? 'Seguí tus cobros de Mercado Pago: comisión, neto y cuándo se libera'
+              : 'Conectá Stripe, seguí tus cobros e ingresos al banco y hacé devoluciones'}
+            href="/configuracion/payments"
+          />
+        )}
         {/* Stripe y el datáfono: solo España. En Argentina se cobra con Mercado Pago. */}
         {!FUNCIONES_DE_ESPANA && (
           <FilaExterna

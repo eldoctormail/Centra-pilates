@@ -16,3 +16,8 @@ export function paymentsActivo(studioId: string | null | undefined): boolean {
 export function paymentsMercadoPagoActivo(): boolean {
   return CON_MERCADOPAGO;
 }
+
+/** Si el estudio ve Centra Payments (Configuración › Pagos): con Mercado Pago, todos; con Stripe, los de la lista. */
+export function paymentsVisible(studioId: string | null | undefined): boolean {
+  return paymentsMercadoPagoActivo() || paymentsActivo(studioId);
+}
