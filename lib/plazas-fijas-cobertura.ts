@@ -45,7 +45,7 @@ export function fraseCobertura(c: Cobertura, vigenciaHasta: string | null, fecha
   if (c.enCalendario === 0) return null;
   const suya = para === 'alumna' ? 'tu clase fija' : 'su clase fija';
   if (c.fuera === 0 || !vigenciaHasta) return `${clases(c.enCalendario)} en el calendario dentro de las fechas de ${suya}.`;
-  const que = para === 'alumna' ? 'pregunta a tu estudio para ampliarla' : 'amplía sus fechas si debe seguir';
+  const que = para === 'alumna' ? 'preguntale a tu estudio para ampliarla' : 'ampliá sus fechas si debe seguir';
   return `${para === 'alumna' ? 'Tu' : 'Su'} clase fija llega hasta el ${fechaCorta(vigenciaHasta)}: ${clases(c.cubiertas)} del calendario. `
     + `${c.fuera === 1 ? 'La 1 siguiente no entra' : `Las ${c.fuera} siguientes no entran`} en ella: ${que}.`;
 }

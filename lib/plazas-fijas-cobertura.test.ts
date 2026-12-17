@@ -11,7 +11,7 @@ test('el caso de producción: 9 viernes, la fija llega al 17 de enero', () => {
   const c = coberturaPlazaFija(viernes, '2027-01-17');
   assert.deepEqual(c, { enCalendario: 9, cubiertas: 5, fuera: 4 });
   assert.equal(fraseCobertura(c, '2027-01-17', corta),
-    'Tu clase fija llega hasta el 17/01/2027: 5 clases del calendario. Las 4 siguientes no entran en ella: pregunta a tu estudio para ampliarla.');
+    'Tu clase fija llega hasta el 17/01/2027: 5 clases del calendario. Las 4 siguientes no entran en ella: preguntale a tu estudio para ampliarla.');
 });
 
 test('no cuenta otra clase de la misma sala y hora en otro día ni de otro tipo', () => {
@@ -38,5 +38,5 @@ test('sin nada fuera, una sola cifra; singular y calendario vacío', () => {
 test('en el panel habla de ella, no de «tu»', () => {
   const f = fraseCobertura(coberturaPlazaFija(viernes, '2027-01-17'), '2027-01-17', corta, 'estudio')!;
   assert.match(f, /^Su clase fija llega hasta el 17\/01\/2027: 5 clases/);
-  assert.match(f, /amplía sus fechas/);
+  assert.match(f, /ampliá sus fechas/);
 });
