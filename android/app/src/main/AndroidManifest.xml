@@ -64,4 +64,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 13+: sin esto el pedido de permiso de avisos se niega solo. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Cámara para leer QR dentro de la app (components/acceso/lector-qr.tsx: el
+         pase de la clase en el portal de la instructora y /app/codigo). Capacitor
+         pide este permiso cuando la web llama a getUserMedia; si no está declarado
+         acá, Android lo niega solo y la cámara nunca se enciende. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 </manifest>
