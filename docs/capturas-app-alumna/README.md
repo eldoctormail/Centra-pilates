@@ -1,9 +1,9 @@
 # Capturas de la app de alumnas (Centra)
 
-Capturas de la app de alumnas con datos ficticios, en formato argentino (es-AR, pesos, hora de Buenos Aires), a tamaño iPhone 16 Pro (402×874 pt).
+Comparación de la app de alumnas con la referencia; las capturas de Centra llevan datos ficticios, en formato argentino (es-AR, pesos, hora de Buenos Aires), a tamaño iPhone 16 Pro (402×874 pt).
 Son de Chrome de escritorio emulando un iPhone, no de la app nativa.
 
-Reemplazan a `docs/referencia-momence/` del original: allí cada imagen ponía un fotograma de otra app (con datos de un usuario real) al lado de la captura con marca Tentare y precios en €. En Centra quedan solo nuestras capturas.
+Vienen de `docs/referencia-momence/` del original. Cada imagen es **izquierda: fotograma del vídeo de referencia (app Momence), tal cual · derecha: captura de Centra**. En los fotogramas se difuminaron el nombre, el correo y el teléfono de la cuenta que aparece (g01 y g02). La mitad de Centra reemplaza a la de Tentare (marca, pesos, es-AR, Mercado Pago).
 
 Para rehacerlas (build con el env de `ci.yml` y `NEXT_PUBLIC_LOCALE=es-AR`, `NEXT_PUBLIC_MONEDA=ARS`, `NEXT_PUBLIC_ZONA_HORARIA=America/Argentina/Buenos_Aires`, sin `NEXT_PUBLIC_APP_CAPA_GLOBAL`):
 
