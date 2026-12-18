@@ -40,6 +40,8 @@ import { transferenciasSinRevisar } from '@/lib/billing/cobro-recibo-alumna-serv
 import { MENSAJE_COMPRA_YA_AVISADA, MENSAJE_EN_REVISION_CHECKOUT } from '@/lib/transferencia/reglas';
 import { hoyEnEstudio } from '@/lib/utils';
 import { crearPreferencia } from '@/lib/mercadopago/api';
+import { metodosDePago } from '@/lib/mercadopago/cuotas';
+import { cuotasMaxDelEstudio } from '@/lib/mercadopago/cuotas-servidor';
 import { nuevoIdCompra, referenciaDeCompra, referenciaDeRecibo, urlsDeClase } from '@/lib/mercadopago/referencia';
 import { barrerComprasCaducadas, caducidadDeCompra, decidirCompraDePlan, reservarMatriculaDeCompra } from '@/lib/mercadopago/compra-plan-servidor';
 import { liberarCupoMatriculaUnaVez } from '@/lib/billing/matricula-online';
@@ -154,7 +156,10 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Este recibo no tiene un importe que se pueda cobrar online.' }, { status: 409 });
   }
 
-  const { data: studio } = await admin.from('studios').select('slug, nombre').eq('id', studioId).maybeSingle();
+  const [{ data: studio }, cuotasMax] = await Promise.all([
+    admin.from('studios').select('slug, nombre').eq('id', studioId).maybeSingle(),
+    cuotasMaxDelEstudio(admin, studioId),
+  ]);
   const base = appUrl().replace(/\/+$/, '');
   const urls = urlsDeRetorno({
     origen, appUrl: base, slug: (studio?.slug as string | null) ?? null, esCompraDePlan: false, reciboId,
@@ -169,8 +174,8 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
     statement_descriptor: String(studio?.nombre ?? '').replace(/[^A-Za-z0-9 ]/g, '').slice(0, 22) || undefined,
     payer: emailPagador ? { email: emailPagador } : undefined,
     metadata: { studio_id: studioId, recibo_id: reciboId },
-    // Sin cupones de efectivo (Rapipago, Pago Fácil): tardan días en acreditarse.
-    payment_methods: { excluded_payment_types: [{ id: 'ticket' }] },
+    // Sin cupones de efectivo (Rapipago, Pago Fácil): tardan días en acreditarse. Y las cuotas que elija el estudio.
+    payment_methods: metodosDePago(cuotasMax),
     // El enlace vale un día: el importe del recibo puede cambiar después.
     expires: true,
     expiration_date_to: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
@@ -274,7 +279,10 @@ async function checkoutPlan(
     return NextResponse.json({ error: 'No hemos podido iniciar el pago. No se te ha cobrado nada: intentalo en un momento.' }, { status: 503 });
   }
 
-  const { data: studio } = await admin.from('studios').select('slug, nombre').eq('id', p.studioId).maybeSingle();
+  const [{ data: studio }, cuotasMax] = await Promise.all([
+    admin.from('studios').select('slug, nombre').eq('id', p.studioId).maybeSingle(),
+    cuotasMaxDelEstudio(admin, p.studioId),
+  ]);
   const base = appUrl().replace(/\/+$/, '');
   const slug = (studio?.slug as string | null) ?? null;
   // Desde la app con una clase: a la ficha de la clase. Desde la app sin clase: a sus bonos.
@@ -294,7 +302,7 @@ async function checkoutPlan(
     statement_descriptor: String(studio?.nombre ?? '').replace(/[^A-Za-z0-9 ]/g, '').slice(0, 22) || undefined,
     payer: c.email ? { email: c.email } : undefined,
     metadata: { studio_id: p.studioId, compra_id: compraId },
-    payment_methods: { excluded_payment_types: [{ id: 'ticket' }] },
+    payment_methods: metodosDePago(cuotasMax),
     expires: true,
     expiration_date_to: expira.toISOString(),
   }, compraId);

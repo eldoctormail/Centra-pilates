@@ -7,6 +7,8 @@ import * as Sentry from '@sentry/nextjs';
 import { leerUsuario } from '@/lib/mercadopago/api';
 import { cancelarDebitosDelEstudio } from '@/lib/mercadopago/debito-cuota';
 import { ESTADOS_VIVOS } from '@/lib/mercadopago/debito-cuota-reglas';
+import { esCuotasMaxValida, normalizarCuotasMax } from '@/lib/mercadopago/cuotas';
+import { cuotasMaxDelEstudio } from '@/lib/mercadopago/cuotas-servidor';
 import {
   MercadoPagoNoDisponible, configDelEstudio, cuentaPublica, guardarCuenta, quitarCuenta, validarCuenta,
 } from '@/lib/mercadopago/cuenta';
@@ -18,14 +20,15 @@ export const dynamic = 'force-dynamic';
 // del webhook entran por aquí, se comprueban con Mercado Pago y se guardan
 // cifrados; nunca vuelven a salir del servidor.
 
-/** La cuenta (sin secretos) y si el estudio ofrece el débito automático de la cuota. */
+/** La cuenta (sin secretos), si el estudio ofrece el débito automático de la cuota y hasta cuántas cuotas con tarjeta. */
 async function respuesta(admin: SupabaseClient, studioId: string) {
-  const [cuenta, estudio] = await Promise.all([
+  const [cuenta, estudio, cuotasMax] = await Promise.all([
     cuentaPublica(admin, studioId),
     admin.from('studios').select('debito_cuota_mp').eq('id', studioId).maybeSingle(),
+    cuotasMaxDelEstudio(admin, studioId),
   ]);
   if (estudio.error) throw new Error(estudio.error.message);
-  return { ...cuenta, debitoCuota: estudio.data?.debito_cuota_mp === true };
+  return { ...cuenta, debitoCuota: estudio.data?.debito_cuota_mp === true, cuotasMax };
 }
 
 /**
@@ -129,6 +132,13 @@ export async function POST(req: NextRequest) {
         if (!c.ok) return NextResponse.json({ error: 'Primero conectá tu cuenta de Mercado Pago.' }, { status: 409 });
       }
       const { error } = await admin.from('studios').update({ debito_cuota_mp: body.activo }).eq('id', sesion.studioId);
+      if (error) throw new Error(error.message);
+    } else if (body?.accion === 'cuotas') {
+      // Hasta cuántas cuotas con tarjeta ve la alumna en el Checkout (null = lo que ofrezca Mercado Pago).
+      if (!body || !('max' in body) || !esCuotasMaxValida(body.max)) {
+        return NextResponse.json({ error: 'Elegí 1, 3, 6, 9 o 12 cuotas, o lo que ofrezca Mercado Pago.' }, { status: 400 });
+      }
+      const { error } = await admin.from('studios').update({ mp_cuotas_max: normalizarCuotasMax(body.max) }).eq('id', sesion.studioId);
       if (error) throw new Error(error.message);
     } else {
       return NextResponse.json({ error: 'Acción no válida' }, { status: 400 });

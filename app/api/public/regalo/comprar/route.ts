@@ -17,6 +17,8 @@ import { metadataDeRegalo, ORIGEN_REGALO } from '@/lib/regalo/sesion';
 import { pasarelaEsMercadoPago } from '@/lib/mercadopago/config';
 import { configDelEstudio } from '@/lib/mercadopago/cuenta';
 import { crearPreferencia } from '@/lib/mercadopago/api';
+import { metodosDePago } from '@/lib/mercadopago/cuotas';
+import { cuotasMaxDelEstudio } from '@/lib/mercadopago/cuotas-servidor';
 import { nuevoIdRegalo, referenciaDeRegalo } from '@/lib/mercadopago/referencia';
 import { MONEDA } from '@/lib/moneda';
 import { appUrl } from '@/lib/app-url';
@@ -157,6 +159,7 @@ async function comprarConMercadoPago(req: NextRequest, admin: SupabaseClient, bo
   });
   if (errAlta) return NextResponse.json({ error: 'No hemos podido abrir el pago. Intentalo de nuevo en un rato.' }, { status: 503 });
 
+  const cuotasMax = await cuotasMaxDelEstudio(admin, estudio.id);
   const pref = await crearPreferencia(config.accessToken, {
     items: [{ id: 'tarjeta-regalo', title: `Tarjeta regalo — ${estudio.nombre}`.slice(0, 250), quantity: 1, unit_price: importeUnidad, currency_id: MONEDA }],
     external_reference: referenciaDeRegalo(estudio.id, regaloId),
@@ -166,7 +169,7 @@ async function comprarConMercadoPago(req: NextRequest, admin: SupabaseClient, bo
     statement_descriptor: estudio.nombre.replace(/[^A-Za-z0-9 ]/g, '').slice(0, 22) || undefined,
     payer: { email: d.compradorEmail },
     metadata: { studio_id: estudio.id, regalo_id: regaloId },
-    payment_methods: { excluded_payment_types: [{ id: 'ticket' }] },
+    payment_methods: metodosDePago(cuotasMax),
     expires: true,
     expiration_date_to: expira.toISOString(),
   }, regaloId);

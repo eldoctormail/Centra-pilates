@@ -1220,6 +1220,8 @@ export interface RowStudios {
   guia_pasos_saltados: string[] | null;
   // migr 20261205120000.
   debito_cuota_mp: boolean | null;
+  // migr 20261218120000.
+  mp_cuotas_max: number | null;
   // migr 20261205200000.
   transferencia_alias: string | null;
   // migr 20261205200000.
@@ -6751,6 +6753,7 @@ export type StudiosInsert = {
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
   debito_cuota_mp?: boolean | null | null;
+  mp_cuotas_max?: number | null | null;
   transferencia_alias?: string | null | null;
   transferencia_cbu?: string | null | null;
   transferencia_titular?: string | null | null;
@@ -6949,6 +6952,7 @@ export type StudiosUpdate = {
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
   debito_cuota_mp?: boolean | null | null;
+  mp_cuotas_max?: number | null | null;
   transferencia_alias?: string | null | null;
   transferencia_cbu?: string | null | null;
   transferencia_titular?: string | null | null;
