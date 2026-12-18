@@ -11,7 +11,7 @@ export const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-
 export const json = (body: unknown, status = 200) => ({ status, contentType: 'application/json', headers: CORS, body: JSON.stringify(body) });
 const USUARIO = { id: 'auth-lucia', email: 'lucia@example.com', aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: { datos_app: true }, created_at: '2026-01-01T00:00:00Z' };
 const icono = (n: string, c: string) => `/icono-estudio?inicial=${n}&color=${encodeURIComponent(c)}&size=192`;
-const estudio = (slug: string, nombre: string, color: string) => ({ slug, nombre, como: 'alumna', ciudad: 'Madrid', color, icono: icono(nombre[0], color) });
+const estudio = (slug: string, nombre: string, color: string) => ({ slug, nombre, como: 'alumna', ciudad: 'Buenos Aires', color, icono: icono(nombre[0], color) });
 
 export const MIS_ESTUDIOS = {
   nombre: 'Lucía',
