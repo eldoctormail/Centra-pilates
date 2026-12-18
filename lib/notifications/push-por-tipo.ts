@@ -43,6 +43,10 @@ export const PUSH_POR_TIPO: Record<RolConPushPorTipo, GrupoPush[]> = {
           evento: EVENTOS.RESERVA_OFERTA_LISTA_ESPERA, titulo: 'Lugar libre en la lista de espera',
           detalle: 'Tenés un plazo para aceptarla: sin este aviso podés perderla',
         },
+        {
+          evento: EVENTOS.CUOTA_ESPERA_PLAZA, titulo: 'Lugar libre en tu mensualidad en espera',
+          detalle: 'Tenés un plazo para comprarla: sin este aviso podés perderla',
+        },
         { evento: EVENTOS.RESERVA_PLAZA_LIBERADA, titulo: 'Lugar conseguido desde la lista de espera' },
         { evento: EVENTOS.RESERVA_PLAZA_FIJA_NO_MATERIALIZADA, titulo: 'Tu clase fija no se ha podido reservar' },
         { evento: EVENTOS.PLAZA_FIJA_RESPUESTA, titulo: 'Respuesta a tu petición de clase fija' },
