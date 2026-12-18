@@ -105,7 +105,7 @@ test('solo se puede cancelar una order recién creada', () => {
   assert.equal(ordenCancelable({ status: 'processed' }), false);
 });
 
-test('el repaso: cierra lo cobrado de esta venta, anula lo vencido y no toca lo ajeno', () => {
+test('el repaso cierra lo cobrado de esta venta, anula lo vencido y no toca lo ajeno', () => {
   const pagada = consultaDesdeOrden(orden({ status: 'processed', total_paid_amount: '45000.00' }));
   assert.equal(accionQrMp(pagada, VENTA, 3), 'cerrar');
   assert.equal(accionQrMp(pagada, 'vpos-otra', 3), 'revisar');

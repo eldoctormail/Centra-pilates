@@ -152,6 +152,11 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
   reto_participaciones: { accion: 'BORRAR', detalle: 'Participación en retos.' },
   socio_companeras: { accion: 'BORRAR', detalle: 'Relaciones con otras socias (solicitante, destinataria o bloqueo).' },
   socios_familia: { accion: 'BORRAR', detalle: 'Cuenta familiar: el vínculo con su titular o con las personas a su cargo (20261218220000).' },
+  tarifa_espera: {
+    accion: 'CONSERVAR',
+    detalle: 'Solo el id de la ficha, la tarifa, el estado y fechas (sin nombre ni contacto). Una ficha de baja o anonimizada no recibe ofertas, y el barrido borra las filas cerradas a los 90 días.',
+    documentadaEn: '20261218130000_mensualidades_espera_capacidad_preaviso.sql',
+  },
   invitaciones_clase: { accion: 'BORRAR', detalle: 'Invitaciones a clase enviadas o recibidas.' },
 
   // ── Operativa ──────────────────────────────────────────────────────────────
