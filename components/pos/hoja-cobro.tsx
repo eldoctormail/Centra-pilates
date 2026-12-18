@@ -4,7 +4,7 @@ import { conMoneda } from '../../lib/moneda.ts';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Banknote, CreditCard, Smartphone, ArrowRightLeft, Loader2, CheckCircle2,
-  XCircle, AlertTriangle, ArrowLeft, Delete, X,
+  XCircle, AlertTriangle, ArrowLeft, Delete, X, QrCode,
 } from 'lucide-react';
 import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
 import { cn, formatEuro } from '@/lib/utils';
@@ -15,6 +15,7 @@ import { confirmarPago, esError, type RespuestaVenta } from '@/lib/pos/cliente';
 import { CODIGO_INTENTO_CERRADO, necesitaAtestiguar, type EstadoPagoPOS } from '@/lib/pos/tipos';
 import type { MetodoPago } from '@/lib/types';
 import { estadoBotonDatafono, mensajeSinConexion } from '@/lib/pos/datafono';
+import { ESPERA_QR_MS } from '@/lib/mercadopago/qr-caja';
 import { BotonFactura } from './boton-factura';
 import { ConectarDatafono } from './conectar-datafono';
 import { useDatafono } from './use-datafono';
@@ -45,11 +46,14 @@ const METODOS_ES: { valor: MetodoPago; label: string; Icono: React.ElementType; 
 ];
 // Argentina (lib/locale.ts): el datáfono es el lector de Stripe y Bizum va por
 // Stripe; ninguno de los dos existe allí. Una tarjeta pasa por tu posnet o tu
-// Point, y un pago por QR o link de Mercado Pago entra como transferencia.
+// Point. El QR de Mercado Pago, si el estudio lo activó (Apps e integraciones ›
+// Mercado Pago), lo confirma Mercado Pago; si no, un pago por QR o link entra
+// como transferencia.
 const METODOS_AR: typeof METODOS_ES = [
-  { valor: 'EFECTIVO',      label: 'Efectivo',      Icono: Banknote,       ayuda: 'Cobrás en el mostrador' },
-  { valor: 'TARJETA',       label: 'Tarjeta',       Icono: CreditCard,     ayuda: 'Posnet o Point' },
-  { valor: 'TRANSFERENCIA', label: 'Transferencia', Icono: ArrowRightLeft, ayuda: 'O QR de Mercado Pago, ya acreditado' },
+  { valor: 'EFECTIVO',      label: 'Efectivo',         Icono: Banknote,       ayuda: 'Cobrás en el mostrador' },
+  { valor: 'MERCADOPAGO',   label: 'QR Mercado Pago',  Icono: QrCode,         ayuda: 'Lo escanea con su celular' },
+  { valor: 'TARJETA',       label: 'Tarjeta',          Icono: CreditCard,     ayuda: 'Posnet o Point' },
+  { valor: 'TRANSFERENCIA', label: 'Transferencia',    Icono: ArrowRightLeft, ayuda: 'O QR de Mercado Pago, ya acreditado' },
 ];
 const METODOS = FUNCIONES_DE_ESPANA ? METODOS_ES : METODOS_AR;
 
@@ -62,7 +66,7 @@ type Fase =
   | { f: 'enviando' }
   // `aviso`: se pidió cancelar y no se ha podido confirmar (el datáfono sigue con
   // el cobro, o no se sabe): se sigue esperando y se dice por qué.
-  | { f: 'esperando'; venta: RespuestaVenta; estado: EstadoPagoPOS; url?: string | null; aviso?: string }
+  | { f: 'esperando'; venta: RespuestaVenta; estado: EstadoPagoPOS; url?: string | null; aviso?: string; metodo?: MetodoPago }
   // `verificado` = lo confirmó un TERCERO (Stripe), no la persona que cobra.
   // La pantalla de éxito tiene que decir cuál de las dos cosas es: «Cobrado» a
   // secas para un cobro que nadie ha comprobado es la mentira que este
@@ -210,7 +214,7 @@ export function HojaCobro({
       setFase({ f: 'exito', venta: r, entrega: r.entrega, verificado: !necesitaAtestiguar(m) });
       return;
     }
-    setFase({ f: 'esperando', venta: r, estado: r.pagoEstado, url: r.pago?.url ?? null });
+    setFase({ f: 'esperando', venta: r, estado: r.pagoEstado, url: r.pago?.url ?? null, metodo: m });
   }, [onCobrar, totalVisto]);
 
   // ── Esperar al proveedor ──────────────────────────────────────────────────
@@ -220,9 +224,12 @@ export function HojaCobro({
   // dependiera de `fase`, cada cambio de estado del pago reiniciaría el bucle
   // y el temporizador de 90 s no llegaría a agotarse nunca.
   const ventaEnCurso = fase.f === 'esperando' ? fase.venta.ventaId : null;
+  // El QR de Mercado Pago vive unos minutos (lib/mercadopago/qr-caja.ts): sacar el
+  // celular y pagar tarda más que acercar una tarjeta.
+  const esperaQr = fase.f === 'esperando' && fase.metodo === 'MERCADOPAGO';
   useEffect(() => {
     if (!ventaEnCurso) return;
-    const limite = Date.now() + ESPERA_MAX_MS;
+    const limite = Date.now() + (esperaQr ? ESPERA_QR_MS : ESPERA_MAX_MS);
     let vivo = true;
     let temporizador: ReturnType<typeof setTimeout>;
 
@@ -236,7 +243,9 @@ export function HojaCobro({
         // Se sigue intentando hasta agotar el tiempo, en vez de dar el cobro
         // por perdido y arriesgarse a cobrar dos veces.
         if (Date.now() < limite) { temporizador = setTimeout(tick, INTERVALO_MS); return; }
-        setFase({ f: 'fallo', mensaje: 'No hemos podido confirmar el cobro. Comprobalo en el panel de tu cuenta de cobro (Stripe o SumUp) ANTES de volver a cobrar.' });
+        setFase({ f: 'fallo', mensaje: esperaQr
+          ? 'No hemos podido confirmar el cobro. Comprobalo en tu cuenta de Mercado Pago ANTES de volver a cobrar.'
+          : 'No hemos podido confirmar el cobro. Comprobalo en el panel de tu cuenta de cobro (Stripe o SumUp) ANTES de volver a cobrar.' });
         return;
       }
 
@@ -267,7 +276,9 @@ export function HojaCobro({
       if (Date.now() >= limite) {
         // Se agotó la espera. NO se afirma que no se cobró: se dice
         // exactamente lo que sabemos, que es nada, y qué hacer.
-        setFase({ f: 'fallo', mensaje: 'Se ha agotado el tiempo de espera. Si la tarjeta llegó a pasarse, la venta aparecerá cobrada en unos segundos — comprobalo antes de volver a cobrar.' });
+        setFase({ f: 'fallo', mensaje: esperaQr
+          ? 'Se agotó el tiempo de espera. Si llegó a pagar el QR, la venta va a aparecer cobrada en unos minutos: comprobalo en Mercado Pago antes de volver a cobrar.'
+          : 'Se ha agotado el tiempo de espera. Si la tarjeta llegó a pasarse, la venta aparecerá cobrada en unos segundos — comprobalo antes de volver a cobrar.' });
         return;
       }
       setFase((prev) => (prev.f === 'esperando' && prev.estado !== r.pagoEstado
@@ -278,12 +289,12 @@ export function HojaCobro({
 
     temporizador = setTimeout(tick, INTERVALO_MS);
     return () => { vivo = false; clearTimeout(temporizador); };
-  }, [ventaEnCurso]);
+  }, [ventaEnCurso, esperaQr]);
 
   async function cancelarEspera() {
     if (fase.f !== 'esperando') return;
     setFase({ f: 'enviando' });
-    const { venta, url } = fase;
+    const { venta, url, metodo } = fase;
     const r = await confirmarPago(venta.ventaId, 'cancelar');
     // Si entre el clic y la cancelación la tarjeta llegó a pasarse, manda lo
     // que diga Stripe: cancelar no puede deshacer un cobro real.
@@ -300,7 +311,7 @@ export function HojaCobro({
     // el PIN— o no se ha podido preguntar), el cobro puede seguir vivo: ofrecer
     // otro método sería abrir la puerta a cobrar dos veces. Se sigue esperando.
     setFase({
-      f: 'esperando', venta, url, estado: esError(r) ? 'PROCESANDO' : r.pagoEstado,
+      f: 'esperando', venta, url, metodo, estado: esError(r) ? 'PROCESANDO' : r.pagoEstado,
       aviso: esError(r)
         ? 'No hemos podido confirmar la cancelación. Espera: no cobres con otro método hasta que se aclare.'
         : 'No se ha podido cancelar: el cobro sigue en marcha. Esperá a que termine; no cobres con otro método.',
@@ -310,6 +321,7 @@ export function HojaCobro({
   const disponible = (m: MetodoPago) => {
     if (m === 'DATAFONO') return estadoDatafono !== 'sin-stripe';
     if (m === 'BIZUM') return cobroDisponible.stripeConectado && bizumPermitido;
+    if (m === 'MERCADOPAGO') return !!cobroDisponible.qrMercadoPago;
     // Se cobran fuera de Centra ANTES de confirmar: sin el total comprobado, no.
     if (necesitaAtestiguar(m)) return !sinComprobar;
     return true;
@@ -442,7 +454,11 @@ export function HojaCobro({
                   </div>
                 </div>
               )}
-              {METODOS.map(({ valor, label: labelBase, Icono, ayuda: ayudaBase }) => {
+              {/* El QR de Mercado Pago solo sale si el estudio lo activó: un botón
+                  apagado con «activalo en Apps» no le sirve a quien está cobrando. */}
+              {METODOS.filter(({ valor }) => valor !== 'MERCADOPAGO' || cobroDisponible.qrMercadoPago).map(({ valor, label: labelBase, Icono, ayuda: ayudaMetodo }) => {
+                // Con el QR integrado, «transferencia» ya no es también el QR.
+                const ayudaBase = valor === 'TRANSFERENCIA' && cobroDisponible.qrMercadoPago ? 'Ya te la hicieron' : ayudaMetodo;
                 const ok = disponible(valor);
                 const esDatafono = valor === 'DATAFONO';
                 const conectar = esDatafono && estadoDatafono === 'sin-conectar';
@@ -474,7 +490,7 @@ export function HojaCobro({
                     className={cn(
                       'h-24 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 transition-all',
                       'active:scale-[0.97]',
-                      valor === 'EFECTIVO' && 'col-span-2',
+                      (valor === 'EFECTIVO' || valor === 'MERCADOPAGO') && 'col-span-2',
                       !ok ? 'border-border/50 bg-muted/40 opacity-50 cursor-not-allowed'
                         : conectar ? 'border-dashed border-foreground/35 bg-background hover:border-foreground/60'
                           : apagadoPeroPulsable ? 'border-border/60 bg-muted/40 opacity-70'
@@ -630,9 +646,14 @@ export function HojaCobro({
                 <>
                   <p className="text-[16px] font-semibold text-foreground">Que escanee este código</p>
                   <div className="w-44 h-44" dangerouslySetInnerHTML={{ __html: qrSvgMarkup(fase.url) }} />
-                  <a href={fase.url} target="_blank" rel="noopener noreferrer" className="text-[13px] text-brand-medio underline">
-                    Abrir el enlace de pago
-                  </a>
+                  {/* El QR de Mercado Pago no es un enlace: es el código que lee su app. */}
+                  {/^https:\/\//.test(fase.url) ? (
+                    <a href={fase.url} target="_blank" rel="noopener noreferrer" className="text-[13px] text-brand-medio underline">
+                      Abrir el enlace de pago
+                    </a>
+                  ) : (
+                    <p className="text-[13px] text-muted-foreground">Con la app de Mercado Pago o la de su banco</p>
+                  )}
                 </>
               ) : (
                 <div className="w-20 h-20 rounded-full bg-info/10 flex items-center justify-center">
@@ -647,7 +668,9 @@ export function HojaCobro({
                 {/* Nunca «Pagado» aquí. Lo que se dice es literalmente lo que
                     sabemos: que estamos esperando a que lo confirme el banco. */}
                 <p className="text-[13px] text-muted-foreground max-w-[280px]">
-                  Esperando la confirmación del banco. No cierres esta pantalla.
+                  {fase.metodo === 'MERCADOPAGO'
+                    ? 'Esperando la confirmación de Mercado Pago. No cierres esta pantalla.'
+                    : 'Esperando la confirmación del banco. No cierres esta pantalla.'}
                 </p>
                 {fase.aviso && (
                   <p role="alert" className="mt-2 rounded-xl bg-warning/10 px-3 py-2 text-[13px] font-medium text-foreground max-w-[300px]">

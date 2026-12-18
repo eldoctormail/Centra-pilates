@@ -1574,7 +1574,8 @@ export interface DisponibilidadCita {
 }
 
 export type CategoriaPOS = 'SESION' | 'PACK' | 'PRODUCTO' | 'OTRO';
-export type MetodoPago = 'EFECTIVO' | 'TARJETA' | 'BIZUM' | 'TRANSFERENCIA' | 'DATAFONO';
+/** MERCADOPAGO = el QR de Mercado Pago de la Caja (Argentina), confirmado por Mercado Pago. */
+export type MetodoPago = 'EFECTIVO' | 'TARJETA' | 'BIZUM' | 'TRANSFERENCIA' | 'DATAFONO' | 'MERCADOPAGO';
 
 export interface ProductoPOS {
   id: string;

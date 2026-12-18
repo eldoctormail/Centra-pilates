@@ -1256,6 +1256,8 @@ export interface RowStudios {
   politica_devoluciones: string | null;
   // migr 20261218120000.
   mp_cuotas_max: number | null;
+  // migr 20261218210000.
+  mp_qr_caja: string | null;
   // migr 20261218120001.
   politica_bloquear_menores: boolean | null;
   // migr 20261218120001.
@@ -6994,6 +6996,7 @@ export type StudiosInsert = {
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
   mp_cuotas_max?: number | null | null;
+  mp_qr_caja?: string | null | null;
   politica_bloquear_menores?: boolean | null | null;
   politica_salud_desactivada?: boolean | null | null;
   politica_ia_desactivada?: boolean | null | null;
@@ -7200,6 +7203,7 @@ export type StudiosUpdate = {
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
   mp_cuotas_max?: number | null | null;
+  mp_qr_caja?: string | null | null;
   politica_bloquear_menores?: boolean | null | null;
   politica_salud_desactivada?: boolean | null | null;
   politica_ia_desactivada?: boolean | null | null;

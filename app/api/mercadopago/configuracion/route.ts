@@ -9,6 +9,7 @@ import { cancelarDebitosDelEstudio } from '@/lib/mercadopago/debito-cuota';
 import { ESTADOS_VIVOS } from '@/lib/mercadopago/debito-cuota-reglas';
 import { esCuotasMaxValida, normalizarCuotasMax } from '@/lib/mercadopago/cuotas';
 import { cuotasMaxDelEstudio } from '@/lib/mercadopago/cuotas-servidor';
+import { apagarQrCaja, encenderQrCaja, qrCajaActivo } from '@/lib/mercadopago/qr-caja-servidor';
 import {
   MercadoPagoNoDisponible, configDelEstudio, cuentaPublica, guardarCuenta, quitarCuenta, validarCuenta,
 } from '@/lib/mercadopago/cuenta';
@@ -20,15 +21,16 @@ export const dynamic = 'force-dynamic';
 // del webhook entran por aquí, se comprueban con Mercado Pago y se guardan
 // cifrados; nunca vuelven a salir del servidor.
 
-/** La cuenta (sin secretos), si el estudio ofrece el débito automático de la cuota y hasta cuántas cuotas con tarjeta. */
+/** La cuenta (sin secretos), si el estudio ofrece el débito automático de la cuota, hasta cuántas cuotas con tarjeta y si cobra con QR en la Caja. */
 async function respuesta(admin: SupabaseClient, studioId: string) {
-  const [cuenta, estudio, cuotasMax] = await Promise.all([
+  const [cuenta, estudio, cuotasMax, qrCaja] = await Promise.all([
     cuentaPublica(admin, studioId),
     admin.from('studios').select('debito_cuota_mp').eq('id', studioId).maybeSingle(),
     cuotasMaxDelEstudio(admin, studioId),
+    qrCajaActivo(admin, studioId),
   ]);
   if (estudio.error) throw new Error(estudio.error.message);
-  return { ...cuenta, debitoCuota: estudio.data?.debito_cuota_mp === true, cuotasMax };
+  return { ...cuenta, debitoCuota: estudio.data?.debito_cuota_mp === true, cuotasMax, qrCaja };
 }
 
 /**
@@ -104,15 +106,19 @@ export async function POST(req: NextRequest) {
     if (body?.accion === 'guardar') {
       const v = validarCuenta(body);
       if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
+      // La caja del QR vive en la cuenta de ahora: con OTRA cuenta no existe. Se apaga y se vuelve a activar.
+      const cuentaAntes = (await cuentaPublica(admin, sesion.studioId)).cuentaId;
       const r = await guardarCuenta(admin, {
         studioId: sesion.studioId, userId: sesion.userId ?? null, accessToken: v.accessToken, webhookSecret: v.webhookSecret,
         antesDeGuardar: (cuentaNuevaId) => soltarDebitosAntesDeCambiar(admin, sesion.studioId, cuentaNuevaId),
       });
       if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
+      if ((await cuentaPublica(admin, sesion.studioId)).cuentaId !== cuentaAntes) await apagarQrCaja(admin, sesion.studioId);
     } else if (body?.accion === 'quitar') {
       const frena = await soltarDebitosAntesDeCambiar(admin, sesion.studioId, null);
       if (frena) return NextResponse.json({ error: frena.error }, { status: frena.status });
       await quitarCuenta(admin, sesion.studioId);
+      await apagarQrCaja(admin, sesion.studioId);
     } else if (body?.accion === 'probar') {
       const c = await configDelEstudio(admin, sesion.studioId);
       if (!c.ok) return NextResponse.json({ error: c.motivo }, { status: 409 });
@@ -140,6 +146,15 @@ export async function POST(req: NextRequest) {
       }
       const { error } = await admin.from('studios').update({ mp_cuotas_max: normalizarCuotasMax(body.max) }).eq('id', sesion.studioId);
       if (error) throw new Error(error.message);
+    } else if (body?.accion === 'qr') {
+      // Cobrar con el QR de Mercado Pago en la Caja. Encender deja lista la caja (POS) en su cuenta.
+      if (typeof body.activo !== 'boolean') return NextResponse.json({ error: 'Falta activo' }, { status: 400 });
+      if (body.activo) {
+        const r = await encenderQrCaja(admin, sesion.studioId);
+        if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
+      } else {
+        await apagarQrCaja(admin, sesion.studioId);
+      }
     } else {
       return NextResponse.json({ error: 'Acción no válida' }, { status: 400 });
     }

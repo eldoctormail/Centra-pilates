@@ -55,7 +55,7 @@ export function esEstadoFinal(e: EstadoPagoPOS): boolean {
  * pintarlo como un cobro verificado.
  */
 export function requiereConfirmacionExterna(metodo: MetodoPago): boolean {
-  return metodo === 'DATAFONO' || metodo === 'BIZUM';
+  return metodo === 'DATAFONO' || metodo === 'BIZUM' || metodo === 'MERCADOPAGO';
 }
 
 /**

@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import * as Sentry from '@sentry/nextjs';
+import { esOrdenDeLaVenta } from '@/lib/mercadopago/qr-caja';
 import { verificarSesionStaff } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { puedeMoverDinero } from '@/lib/permisos-reglas';
@@ -90,6 +92,17 @@ export async function POST(req: NextRequest) {
   }
 
   const estadoProveedor = await cobro.consultar(venta.stripe_payment_intent_id);
+
+  // QR de Mercado Pago: un final (cobrado o no) solo vale si la order es de ESTA
+  // venta (su `external_reference`). Si no, ni se cierra ni se anula: a revisar.
+  if (cobro.proveedor === 'mercadopago' && estadoProveedor.estado !== 'PROCESANDO' && estadoProveedor.estado !== 'PENDIENTE'
+    && !esOrdenDeLaVenta(estadoProveedor, ventaId)) {
+    Sentry.captureMessage('[pos/qr-mp] la order guardada en la venta es de otra venta', {
+      level: 'error', tags: { area: 'cobros', proveedor: 'mercadopago' },
+      extra: { ventaId, studioId: sesion.studioId, referencia: venta.stripe_payment_intent_id, deLaOrder: estadoProveedor.metadata?.ventaId ?? null },
+    });
+    return responder('PENDIENTE_PAGO', 'PROCESANDO', { aviso: 'Este cobro no cuadra con la venta. Revisalo en tu cuenta de Mercado Pago antes de volver a cobrar.' });
+  }
 
   if (estadoProveedor.estado === 'PAGADO') {
     const { data: conf, error } = await admin.rpc('confirmar_pago_venta_pos', {

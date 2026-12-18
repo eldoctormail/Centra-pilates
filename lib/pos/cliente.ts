@@ -40,6 +40,8 @@ export interface CatalogoPOS {
     datafonoProveedor?: 'stripe' | 'sumup' | null;
     /** ¿Se le ofrece SumUp a este estudio? Sin Stripe, es lo que deja conectar un datáfono. */
     sumupDisponible?: boolean;
+    /** ¿El estudio cobra con el QR de Mercado Pago en la Caja? (Apps e integraciones › Mercado Pago) */
+    qrMercadoPago?: boolean;
   };
   productos: ProductoPOSCatalogo[];
   planes: PlanPOSCatalogo[];
