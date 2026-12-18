@@ -5,6 +5,7 @@ import { verificarSesionStaff } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { puedeVerFinanzas } from '@/lib/permisos-reglas';
 import { sumupDisponible } from '@/lib/pos/sumup-lector-servidor';
+import { qrCajaActivo } from '@/lib/mercadopago/qr-caja-servidor';
 import { errorInterno } from '@/lib/errores-servidor';
 import { hoyEnEstudio, inicioDelDiaEstudio } from '@/lib/utils';
 import { NO_SE_PUDO_LEER_LA_CAJA } from '@/lib/pos/mensajes';
@@ -71,6 +72,10 @@ export async function GET(req: NextRequest) {
   const fallo = [prodRes, planRes, studioRes, cajaRes, hoyRes].find((r) => r.error);
   if (fallo) return errorInterno('pos.catalogo', fallo.error, NO_SE_PUDO_LEER_LA_CAJA);
 
+  // El QR de Mercado Pago (Argentina): aparte y sin tumbar la Caja si falla (o si
+  // la migración 20261218210000 aún no está): sin poder leerlo, no se ofrece.
+  const qrMercadoPago = await qrCajaActivo(admin, sesion.studioId).catch(() => false);
+
   const ivaDefecto = Number(studioRes.data?.iva_por_defecto ?? 21);
   const ventasHoy = hoyRes.data ?? [];
 
@@ -100,6 +105,7 @@ export async function GET(req: NextRequest) {
       datafonoProveedor: studioRes.data?.sumup_reader_id ? 'sumup'
         : studioRes.data?.stripe_terminal_reader_id ? 'stripe' : null,
       sumupDisponible: sumupDisponible(sesion.studioId),
+      qrMercadoPago,
     },
     productos: (prodRes.data ?? []).map((p) => ({
       id: p.id,

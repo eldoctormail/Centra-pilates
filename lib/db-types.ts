@@ -1270,6 +1270,8 @@ export interface RowStudios {
   politica_autorizacion_tutor: boolean | null;
   // migr 20261218200000.
   sepa_iban_ultimos4: string | null;
+  // migr 20261218210000.
+  mp_qr_caja: string | null;
 }
 
 export interface RowSuscripciones {
@@ -7001,6 +7003,7 @@ export type StudiosInsert = {
   politica_alta_minima?: boolean | null | null;
   politica_autorizacion_tutor?: boolean | null | null;
   sepa_iban_ultimos4?: string | null | null;
+  mp_qr_caja?: string | null | null;
 }
 
 export type StudiosUpdate = {
@@ -7207,6 +7210,7 @@ export type StudiosUpdate = {
   politica_alta_minima?: boolean | null | null;
   politica_autorizacion_tutor?: boolean | null | null;
   sepa_iban_ultimos4?: string | null | null;
+  mp_qr_caja?: string | null | null;
 }
 
 export type SuscripcionesInsert = {

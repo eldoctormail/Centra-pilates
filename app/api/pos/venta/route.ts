@@ -7,7 +7,7 @@ import { puedeMoverDinero } from '@/lib/permisos-reglas';
 import { bloqueoPorSuscripcion } from '@/lib/billing/billing-guard';
 import { enforceRateLimit } from '@/lib/rate-limit';
 import { errorInterno } from '@/lib/errores-servidor';
-import { uid } from '@/lib/utils';
+import { formatEuro, uid } from '@/lib/utils';
 import { proveedorPara, MAX_CENTIMOS_POS } from '@/lib/pos/terminal';
 import { prepararCobroNuevo } from '@/lib/pos/cobro-del-estudio';
 import { entregarVentaPOS } from '@/lib/pos/venta-servidor';
@@ -51,7 +51,7 @@ export const dynamic = 'force-dynamic';
 // `fallar_pago_venta_pos` lo devuelve.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const METODOS: MetodoPago[] = ['EFECTIVO', 'TARJETA', 'BIZUM', 'TRANSFERENCIA', 'DATAFONO'];
+const METODOS: MetodoPago[] = ['EFECTIVO', 'TARJETA', 'BIZUM', 'TRANSFERENCIA', 'DATAFONO', 'MERCADOPAGO'];
 
 /**
  * Anula una venta que no llegó a cobrarse. Sin `cerrado`, ERROR: el cobro podría
@@ -367,7 +367,7 @@ export async function POST(req: NextRequest) {
       p_venta_id: base.ventaId, p_studio_id: sesion.studioId,
       p_pago_estado: 'ERROR', p_motivo: 'Importe por encima del máximo del TPV',
     });
-    return NextResponse.json({ error: `El importe supera el máximo permitido en el TPV (${conMoneda('10.000')}).` }, { status: 400 });
+    return NextResponse.json({ error: `El importe supera el máximo permitido en el TPV (${formatEuro(MAX_CENTIMOS_POS / 100)}).` }, { status: 400 });
   }
 
   // Quién cobra (Stripe o el datáfono de SumUp de la sede): lib/pos/cobro-del-estudio.ts.
@@ -400,7 +400,7 @@ export async function POST(req: NextRequest) {
   // Solo si sigue pendiente: si el aviso de Stripe ya la cerró (el cobro entra en
   // segundos), PROCESANDO sobre una venta PAGADA lo rechaza `ventas_pos_estado_coherente`
   // y saltaría una alarma falsa.
-  const { error: errRef } = await admin.from('ventas_pos').update({
+  const guardarRef = admin.from('ventas_pos').update({
     stripe_payment_intent_id: inicio.referencia || null,
     // P-1 (27ª pasada): solo Bizum la rellena. Hace falta para poder expirar
     // la Checkout Session de verdad al cancelar — ver lib/pos/terminal.ts.
@@ -408,6 +408,19 @@ export async function POST(req: NextRequest) {
     pago_estado: inicio.estado,
     pago_actualizado_en: new Date().toISOString(),
   }).eq('id', base.ventaId).eq('studio_id', sesion.studioId).eq('estado', 'PENDIENTE_PAGO');
+  // `.select`: para saber si la venta seguía pendiente (filas cambiadas).
+  const { data: filasRef, error: errRef } = await guardarRef.select('id');
+  // QR de Mercado Pago: si la venta ya no estaba pendiente (otra petición con la
+  // misma clave la anuló mientras se creaba la order), ese QR no se enseña: se
+  // cancela, porque cobrado no lo cerraría nadie.
+  if (!errRef && preparado.cobro.proveedor === 'mercadopago' && (filasRef ?? []).length === 0) {
+    await preparado.cobro.cancelar(inicio.referencia);
+    Sentry.captureMessage('[pos/qr-mp] order creada para una venta que ya no estaba pendiente: cancelada', {
+      level: 'warning', tags: { area: 'cobros', proveedor: 'mercadopago' },
+      extra: { ventaId: base.ventaId, referencia: inicio.referencia },
+    });
+    return NextResponse.json({ error: 'Esta venta ya no está pendiente. No se cobró nada: volvé a intentarlo.' }, { status: 409 });
+  }
   if (errRef) {
     // La referencia es lo que permite confirmar después. Sin ella el cobro
     // podría completarse en Stripe y quedarse huérfano — hay que verlo.
@@ -419,6 +432,16 @@ export async function POST(req: NextRequest) {
     // nadie podría preguntar por él: se para el Solo y, si aun así cobra, lo recoge
     // el repaso del historial (lib/pos/cobro-sumup.ts).
     if (preparado.cobro.proveedor === 'sumup') await preparado.cobro.cancelar(inicio.referencia);
+    // El QR de Mercado Pago, igual: sin la referencia guardada nadie le preguntaría
+    // por él, así que se cancela y no se enseña (se paga antes de que lo vea nadie).
+    if (preparado.cobro.proveedor === 'mercadopago') {
+      await preparado.cobro.cancelar(inicio.referencia);
+      const cierre = await anularVentaSinCobro(admin, {
+        studioId: sesion.studioId, ventaId: base.ventaId, plazas: plazasPOS,
+        motivo: 'No se pudo guardar el cobro con QR', cerrado: false,
+      });
+      return NextResponse.json({ error: 'No se pudo preparar el QR. No se cobró nada: probá de nuevo.', ...cierre }, { status: 503 });
+    }
   }
 
   return NextResponse.json({

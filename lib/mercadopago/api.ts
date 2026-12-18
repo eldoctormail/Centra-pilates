@@ -6,6 +6,7 @@
 // Nunca lanza: devuelve { ok: false } con el motivo, y quien llama decide.
 
 import { API_MERCADOPAGO } from './config.ts';
+import type { CuerpoOrdenQr, OrdenMercadoPago } from './qr-caja.ts';
 
 export interface ItemPreferencia {
   id: string;
@@ -164,4 +165,54 @@ export function listarPagosRecientes<T = PagoMercadoPago>(token: string, p: { de
   return pedir<{ results: T[]; paging: { total: number; limit: number; offset: number } }>(
     token, `/v1/payments/search?${q.toString()}`, { method: 'GET' }, 15_000,
   );
+}
+
+// ── QR de la Caja (API de Orders) ────────────────────────────────────────────
+// lib/mercadopago/qr-caja.ts arma los cuerpos y lee las respuestas.
+
+const ID_ORDEN = /^[A-Za-z0-9_-]{1,80}$/;
+
+/** `POST /v1/orders` (tipo QR). La idempotencia hace que un doble toque devuelva la misma order. */
+export function crearOrdenQr(token: string, cuerpo: CuerpoOrdenQr, idempotencia: string) {
+  return pedir<OrdenMercadoPago>(token, '/v1/orders', { method: 'POST', body: JSON.stringify(cuerpo), idempotencia }, 15_000);
+}
+
+/** `GET /v1/orders/{id}`: la order tal cual la tiene Mercado Pago (solo las de los últimos 3 meses). */
+export function leerOrden(token: string, orderId: string) {
+  if (!ID_ORDEN.test(orderId)) return Promise.resolve({ ok: false, status: 400, error: 'id de order no válido' } as const);
+  return pedir<OrdenMercadoPago>(token, `/v1/orders/${orderId}`, { method: 'GET' });
+}
+
+/** `POST /v1/orders/{id}/cancel`: solo funciona con la order en `created` (si ya se pagó, Mercado Pago contesta error). */
+export function cancelarOrden(token: string, orderId: string, idempotencia: string) {
+  if (!ID_ORDEN.test(orderId)) return Promise.resolve({ ok: false, status: 400, error: 'id de order no válido' } as const);
+  return pedir<OrdenMercadoPago>(token, `/v1/orders/${orderId}/cancel`, { method: 'POST', idempotencia });
+}
+
+export interface SucursalMercadoPago { id: string | number; name?: string; external_id?: string | null }
+
+/** Las sucursales de la cuenta (`GET /users/{id}/stores/search`): la caja del QR tiene que colgar de una. */
+export function buscarSucursales(token: string, userId: string) {
+  if (!/^\d{1,20}$/.test(userId)) return Promise.resolve({ ok: false, status: 400, error: 'cuenta no válida' } as const);
+  return pedir<{ results?: SucursalMercadoPago[] }>(token, `/users/${userId}/stores/search?limit=50`, { method: 'GET' });
+}
+
+export interface CajaMercadoPago { id: string | number; external_id?: string | null; store_id?: string | number | null }
+
+/** `POST /v2/pos`: una caja atendida (`pdv`) para QR en la sucursal indicada. */
+export function crearCaja(token: string, p: { storeId: string; externalId: string; nombre: string }, idempotencia: string) {
+  return pedir<CajaMercadoPago>(token, '/v2/pos', {
+    method: 'POST',
+    body: JSON.stringify({
+      name: p.nombre, store_id: p.storeId, external_id: p.externalId,
+      config: { qr: { operating_mode: 'pdv' } },
+    }),
+    idempotencia,
+  });
+}
+
+/** `GET /pos?external_id=…`: si la caja ya existe (se activó antes), se usa esa. */
+export function buscarCaja(token: string, externalId: string) {
+  if (!/^[A-Za-z0-9]{1,40}$/.test(externalId)) return Promise.resolve({ ok: false, status: 400, error: 'caja no válida' } as const);
+  return pedir<{ results?: CajaMercadoPago[] }>(token, `/pos?external_id=${externalId}`, { method: 'GET' });
 }

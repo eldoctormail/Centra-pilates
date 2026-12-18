@@ -8,6 +8,9 @@ import { clienteSumup, proveedorDeReferencia, sumupPuedeCobrarAqui, type Cliente
 import { urlDeAviso } from './sumup-aviso.ts';
 import { crearProveedorSumup, yaNoEsDelMostrador } from './terminal-sumup.ts';
 import { tokenSumup } from './sumup-oauth.ts';
+import { crearProveedorQrMp } from './terminal-mercadopago.ts';
+import { configDelEstudio, MercadoPagoNoDisponible } from '@/lib/mercadopago/cuenta';
+import { esCajaExternaValida } from '@/lib/mercadopago/qr-caja';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Quién cobra en la Caja: el único sitio que lo decide.
@@ -21,10 +24,14 @@ import { tokenSumup } from './sumup-oauth.ts';
 //
 // Las rutas reciben un `CobroListo` con el contexto ya cerrado dentro: no saben de
 // cuentas Connect ni de tokens. Bizum y el resto siguen siendo Stripe, como antes.
+//
+//  · El QR de Mercado Pago (método MERCADOPAGO, Argentina) va siempre a la cuenta
+//    de Mercado Pago del estudio, con la caja que se creó al activarlo
+//    (`studios.mp_qr_caja`). Su referencia es `mp:<order>`.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface CobroListo {
-  proveedor: 'stripe' | 'sumup';
+  proveedor: 'stripe' | 'sumup' | 'mercadopago';
   esAutoritativo: boolean;
   iniciar(p: PeticionCobro): Promise<ResultadoInicio>;
   consultar(referencia: string): Promise<ConsultaCobro>;
@@ -100,6 +107,36 @@ async function cobroSumup(admin: SupabaseClient, studioId: string, o: { exigirLe
   };
 }
 
+async function cobroMercadoPago(admin: SupabaseClient, studioId: string, o: { exigirCaja: boolean }): Promise<CobroPreparado> {
+  let cfg: Awaited<ReturnType<typeof configDelEstudio>>;
+  try {
+    cfg = await configDelEstudio(admin, studioId);
+  } catch (err) {
+    if (err instanceof MercadoPagoNoDisponible) return { ok: false, status: 503, motivo: err.message };
+    return { ok: false, status: 503, motivo: 'No hemos podido leer la cuenta de Mercado Pago del estudio. Intentalo otra vez.' };
+  }
+  if (!cfg.ok) return { ok: false, status: 409, motivo: cfg.motivo };
+  const { data: studio, error } = await admin.from('studios').select('mp_qr_caja').eq('id', studioId).maybeSingle();
+  if (error) return { ok: false, status: 503, motivo: 'No hemos podido leer la caja de Mercado Pago del estudio. Intentalo otra vez.' };
+  const caja = (studio as { mp_qr_caja?: unknown } | null)?.mp_qr_caja;
+  const cajaExterna = esCajaExternaValida(caja) ? caja : null;
+  if (o.exigirCaja && !cajaExterna) {
+    return { ok: false, status: 409, motivo: 'Activá el cobro con QR en Apps e integraciones › Mercado Pago.' };
+  }
+  // Para un cobro ya empezado no hace falta la caja: se pregunta por la order.
+  const prov = crearProveedorQrMp({ token: cfg.accessToken, cajaExterna, studioId });
+  return {
+    ok: true,
+    cobro: {
+      proveedor: 'mercadopago',
+      esAutoritativo: true,
+      iniciar: p => prov.iniciar(p),
+      consultar: ref => prov.consultar(ref),
+      cancelar: ref => prov.cancelar(ref),
+    },
+  };
+}
+
 /**
  * La cuenta de SumUp del estudio para LEER (el historial del barrido). No exige
  * lector ni las claves de cobro: leer no cobra nada.
@@ -115,6 +152,7 @@ export async function cuentaSumupDelEstudio(studioId: string):
 export async function prepararCobroNuevo(
   admin: SupabaseClient, studioId: string, metodo: MetodoPago, o: { origen: string },
 ): Promise<CobroPreparado> {
+  if (metodo === 'MERCADOPAGO') return cobroMercadoPago(admin, studioId, { exigirCaja: true });
   if (metodo === 'DATAFONO') {
     const { data, error } = await admin.from('studios').select('sumup_reader_id').eq('id', studioId).maybeSingle();
     if (error) return { ok: false, status: 503, motivo: 'No hemos podido leer el datáfono del estudio. Intentalo otra vez.' };
@@ -127,7 +165,9 @@ export async function prepararCobroNuevo(
 export async function prepararCobroExistente(
   admin: SupabaseClient, studioId: string, referencia: string, metodo: MetodoPago, o: { origen: string },
 ): Promise<CobroPreparado> {
-  if (proveedorDeReferencia(referencia) === 'sumup') return cobroSumup(admin, studioId, { exigirLector: false });
+  const quien = proveedorDeReferencia(referencia);
+  if (quien === 'sumup') return cobroSumup(admin, studioId, { exigirLector: false });
+  if (quien === 'mercadopago') return cobroMercadoPago(admin, studioId, { exigirCaja: false });
   return cobroStripe(admin, studioId, metodo, o.origen);
 }
 

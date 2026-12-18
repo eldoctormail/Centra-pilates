@@ -42,7 +42,7 @@ interface Detalle {
 
 const METODO: Record<string, string> = {
   EFECTIVO: 'Efectivo', TARJETA: 'Tarjeta', DATAFONO: 'Datáfono',
-  BIZUM: 'Bizum', TRANSFERENCIA: 'Transferencia',
+  BIZUM: 'Bizum', TRANSFERENCIA: 'Transferencia', MERCADOPAGO: 'QR Mercado Pago',
 };
 
 async function pedir<T>(url: string): Promise<T | { error: string }> {
@@ -110,7 +110,11 @@ export function HojaVentas({ onCerrar, onCambio }: { onCerrar: () => void; onCam
       return;
     }
     setResultado(
-      r.enEfectivo
+      // Cobrada con el QR de Mercado Pago: Centra la anota, pero el dinero se
+      // devuelve desde la cuenta de Mercado Pago (no sale del cajón).
+      detalle.venta.metodoPago === 'MERCADOPAGO'
+        ? `Anotada la devolución de ${formatEuro(r.importe)}. Devolvé el dinero desde tu cuenta de Mercado Pago (en Actividad, abrí el cobro y tocá Devolver).`
+        : r.enEfectivo
         // El libro ya lo apuntó, pero el billete lo saca una persona: decirlo
         // evita el descuadre de "el sistema dice que salió y sigue en el cajón".
         ? `Devuelto ${formatEuro(r.importe)}. Sacá el efectivo del cajón.`

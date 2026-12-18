@@ -104,12 +104,15 @@ export function textoFalloConexionSumup(codigo: string | null): string {
  */
 export const SCOPES_SUMUP = ['payments', 'readers.read', 'readers.write', 'transactions.history', 'user.profile_readonly'] as const;
 
-export type ProveedorDeReferencia = 'sumup' | 'stripe';
+export type ProveedorDeReferencia = 'sumup' | 'mercadopago' | 'stripe';
 
 /** Quién cobra lo que hay guardado. `null` = no hay cobro en vuelo. */
 export function proveedorDeReferencia(ref: string | null | undefined): ProveedorDeReferencia | null {
   if (!ref) return null;
-  return ref.startsWith(PREFIJO_SUMUP) ? 'sumup' : 'stripe';
+  if (ref.startsWith(PREFIJO_SUMUP)) return 'sumup';
+  // El QR de Mercado Pago de la Caja (lib/mercadopago/qr-caja.ts, PREFIJO_MP).
+  if (ref.startsWith('mp:')) return 'mercadopago';
+  return 'stripe';
 }
 
 /**

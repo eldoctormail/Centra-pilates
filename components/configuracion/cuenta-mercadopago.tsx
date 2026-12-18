@@ -14,7 +14,7 @@ import { inputCls } from '@/components/configuracion/estilos';
 import type { CuentaPublica } from '@/lib/mercadopago/cuenta';
 import { OPCIONES_CUOTAS, textoCuotas, type CuotasMax } from '@/lib/mercadopago/cuotas';
 
-type Respuesta = CuentaPublica & { prueba?: { cuenta: string }; debitoCuota?: boolean; cuotasMax?: CuotasMax | null };
+type Respuesta = CuentaPublica & { prueba?: { cuenta: string }; debitoCuota?: boolean; cuotasMax?: CuotasMax | null; qrCaja?: boolean };
 
 const boton = 'rounded-lg bg-foreground px-3 py-2 text-sm font-semibold text-background disabled:opacity-50';
 const botonSec = 'rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground disabled:opacity-50';
@@ -35,7 +35,7 @@ async function llamar(cuerpo?: Record<string, unknown>): Promise<{ ok: true; cue
 export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => void }) {
   const [cuenta, setCuenta] = useState<Respuesta | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [enCurso, setEnCurso] = useState<'guardar' | 'probar' | 'quitar' | 'debito' | 'cuotas' | null>(null);
+  const [enCurso, setEnCurso] = useState<'guardar' | 'probar' | 'quitar' | 'debito' | 'cuotas' | 'qr' | null>(null);
   const [accessToken, setAccessToken] = useState('');
   const [webhookSecret, setWebhookSecret] = useState('');
   const [cambiando, setCambiando] = useState(false);
@@ -50,7 +50,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
     return () => { vivo = false; };
   }, []);
 
-  async function hacer(paso: 'guardar' | 'probar' | 'quitar' | 'debito' | 'cuotas', cuerpo: Record<string, unknown>, ok: (c: Respuesta) => string) {
+  async function hacer(paso: 'guardar' | 'probar' | 'quitar' | 'debito' | 'cuotas' | 'qr', cuerpo: Record<string, unknown>, ok: (c: Respuesta) => string) {
     if (enCurso) return;
     setEnCurso(paso);
     setError(null);
@@ -58,7 +58,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
     setEnCurso(null);
     if (!r.ok) { setError(r.error); return; }
     setCuenta(r.cuenta);
-    if (paso !== 'probar' && paso !== 'debito' && paso !== 'cuotas') { setAccessToken(''); setWebhookSecret(''); setCambiando(false); setConfirmarQuitar(false); }
+    if (paso !== 'probar' && paso !== 'debito' && paso !== 'cuotas' && paso !== 'qr') { setAccessToken(''); setWebhookSecret(''); setCambiando(false); setConfirmarQuitar(false); }
     showToast(ok(r.cuenta));
   }
 
@@ -181,6 +181,24 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
               {OPCIONES_CUOTAS.map(n => <option key={n} value={n}>{textoCuotas(n)}</option>)}
             </select>
           </label>
+        </section>
+      )}
+
+      {cuenta.configurada && (
+        <section className="space-y-2" data-testid="qr-caja-mp">
+          <h3 className="font-semibold text-foreground">Cobrar con QR en la Caja</h3>
+          <p className="text-muted-foreground text-pretty">
+            {cuenta.qrCaja
+              ? 'Encendido: en la Caja, al cobrar, elegí «QR Mercado Pago». Sale un código en la pantalla, tu alumna lo escanea con la app de Mercado Pago o la de su banco, y la venta se marca cobrada sola cuando Mercado Pago lo confirma.'
+              : 'Tu alumna escanea un QR en la pantalla de la Caja con la app de Mercado Pago o la de su banco, y la venta se marca cobrada sola cuando Mercado Pago lo confirma. Sin anotarlo a mano como transferencia.'}
+            {!cuenta.qrCaja && ' Al activarlo creamos una caja llamada «Caja Centra» en tu primera sucursal de Mercado Pago (si no tenés ninguna, creala antes en la app de Mercado Pago).'}
+          </p>
+          <button
+            type="button" className={cuenta.qrCaja ? botonSec : boton} disabled={!!enCurso}
+            onClick={() => void hacer('qr', { accion: 'qr', activo: !cuenta.qrCaja }, c => (c.qrCaja ? 'Cobro con QR encendido' : 'Cobro con QR apagado'))}
+          >
+            {enCurso === 'qr' ? 'Guardando…' : cuenta.qrCaja ? 'Apagar el QR' : 'Activar el QR'}
+          </button>
         </section>
       )}
 

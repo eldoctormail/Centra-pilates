@@ -10,6 +10,7 @@ import {
 } from './consulta-stripe.ts';
 import type { EstadoPagoPOS } from './tipos.ts';
 import { mensajeErrorLector } from './datafono.ts';
+import { MONEDA } from '@/lib/moneda';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Proveedores de cobro del TPV.
@@ -116,7 +117,7 @@ export type ResultadoInicio =
     };
 
 export interface ProveedorTerminal {
-  readonly id: 'datafono' | 'bizum' | 'manual';
+  readonly id: 'datafono' | 'bizum' | 'manual' | 'mercadopago';
   readonly nombre: string;
   /**
    * ¿La respuesta de este proveedor es la fuente de verdad del pago?
@@ -434,6 +435,23 @@ const PROVEEDOR_MANUAL: ProveedorTerminal = {
   async cancelar() { /* nada que cancelar */ },
 };
 
+// ─── QR de Mercado Pago (Argentina) ──────────────────────────────────────────
+//
+// Lo confirma Mercado Pago, no quien cobra: la venta nace PENDIENTE_PAGO. El
+// cobro de verdad no va por aquí (no usa Stripe): lo arma `prepararCobroNuevo`
+// en lib/pos/cobro-del-estudio.ts con la cuenta de Mercado Pago del estudio
+// (lib/pos/terminal-mercadopago.ts). Este objeto solo responde «¿lo confirma un
+// tercero?» para quien elige cómo nace la venta.
+
+const PROVEEDOR_QR_MP: ProveedorTerminal = {
+  id: 'mercadopago',
+  nombre: 'QR de Mercado Pago',
+  esAutoritativo: true,
+  async iniciar() { return { ok: false, cerrado: true, error: 'El QR de Mercado Pago se cobra con la cuenta del estudio.' }; },
+  async consultar() { return { estado: 'PROCESANDO' as const }; },
+  async cancelar() { /* lo cancela el proveedor de Mercado Pago */ },
+};
+
 // ─── Selección ───────────────────────────────────────────────────────────────
 
 export function proveedorPara(
@@ -443,6 +461,7 @@ export function proveedorPara(
   switch (metodo) {
     case 'DATAFONO': return crearProveedorDatafono(opts.readerId ?? null);
     case 'BIZUM':    return crearProveedorBizum(opts.origen ?? '');
+    case 'MERCADOPAGO': return PROVEEDOR_QR_MP;
     // TARJETA sin datáfono integrado = el estudio pasa la tarjeta por el TPV
     // de su banco y lo apunta aquí. Es manual y así se registra, sin inventar
     // una confirmación que nadie ha dado.
@@ -500,5 +519,8 @@ export async function contextoCobroDe(
   };
 }
 
-/** Tope del importe de un cobro en mostrador. Un typo no puede ser un cargo absurdo. */
-export const MAX_CENTIMOS_POS = 1_000_000; // 10.000 €
+/**
+ * Tope del importe de un cobro en mostrador. Un typo no puede ser un cargo absurdo.
+ * En pesos, mil veces más (como lib/topes-importe.ts): un pack ya pasa de 10.000.
+ */
+export const MAX_CENTIMOS_POS = MONEDA === 'EUR' ? 1_000_000 : 1_000_000_000; // 10.000 € / $ 10.000.000
