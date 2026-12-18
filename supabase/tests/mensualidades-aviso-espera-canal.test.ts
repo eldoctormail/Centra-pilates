@@ -123,7 +123,7 @@ test('aviso por el canal EMAIL existente con destinatario ficticio; un fallo al 
       // 3) El motor entregó UN correo, a la socia ficticia, por el canal EMAIL declarado en el catálogo; y quedó constancia de la entrega.
       assert.equal(resend.enviados.length, 1);
       assert.equal(resend.enviados[0].to, correoU2);
-      assert.match(resend.enviados[0].subject, /plaza/i);
+      assert.match(resend.enviados[0].subject, /lugar/i);
       const noti = (await admin.from('notification').select('id, event_type, recipient_socio_id').eq('resource_id', f.id)).data!;
       assert.deepEqual(noti.map(x => [x.event_type, x.recipient_socio_id]), [['cuota.espera_plaza', u2]]);
       const entregas = (await admin.from('notification_delivery').select('channel, status').eq('notification_id', noti[0].id)).data!;
