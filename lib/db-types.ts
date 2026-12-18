@@ -1220,8 +1220,6 @@ export interface RowStudios {
   guia_pasos_saltados: string[] | null;
   // migr 20261205120000.
   debito_cuota_mp: boolean | null;
-  // migr 20261218120000.
-  mp_cuotas_max: number | null;
   // migr 20261205200000.
   transferencia_alias: string | null;
   // migr 20261205200000.
@@ -1254,6 +1252,8 @@ export interface RowStudios {
   aviso_legal: string | null;
   // migr 20261216222722.
   politica_devoluciones: string | null;
+  // migr 20261218120000.
+  mp_cuotas_max: number | null;
 }
 
 export interface RowSuscripciones {
@@ -6753,7 +6753,6 @@ export type StudiosInsert = {
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
   debito_cuota_mp?: boolean | null | null;
-  mp_cuotas_max?: number | null | null;
   transferencia_alias?: string | null | null;
   transferencia_cbu?: string | null | null;
   transferencia_titular?: string | null | null;
@@ -6770,6 +6769,7 @@ export type StudiosInsert = {
   firma_acuerdos_hash?: string | null | null;
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
+  mp_cuotas_max?: number | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6952,7 +6952,6 @@ export type StudiosUpdate = {
   app_pide_valoracion?: boolean | null | null;
   guia_pasos_saltados?: string[] | null | null;
   debito_cuota_mp?: boolean | null | null;
-  mp_cuotas_max?: number | null | null;
   transferencia_alias?: string | null | null;
   transferencia_cbu?: string | null | null;
   transferencia_titular?: string | null | null;
@@ -6969,6 +6968,7 @@ export type StudiosUpdate = {
   firma_acuerdos_hash?: string | null | null;
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
+  mp_cuotas_max?: number | null | null;
 }
 
 export type SuscripcionesInsert = {
