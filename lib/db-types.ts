@@ -1256,8 +1256,6 @@ export interface RowStudios {
   politica_devoluciones: string | null;
   // migr 20261218120000.
   mp_cuotas_max: number | null;
-  // migr 20261218210000.
-  mp_qr_caja: string | null;
   // migr 20261218120001.
   politica_bloquear_menores: boolean | null;
   // migr 20261218120001.
@@ -1272,6 +1270,8 @@ export interface RowStudios {
   politica_autorizacion_tutor: boolean | null;
   // migr 20261218200000.
   sepa_iban_ultimos4: string | null;
+  // migr 20261218210000.
+  mp_qr_caja: string | null;
 }
 
 export interface RowSuscripciones {
@@ -6996,7 +6996,6 @@ export type StudiosInsert = {
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
   mp_cuotas_max?: number | null | null;
-  mp_qr_caja?: string | null | null;
   politica_bloquear_menores?: boolean | null | null;
   politica_salud_desactivada?: boolean | null | null;
   politica_ia_desactivada?: boolean | null | null;
@@ -7004,6 +7003,7 @@ export type StudiosInsert = {
   politica_alta_minima?: boolean | null | null;
   politica_autorizacion_tutor?: boolean | null | null;
   sepa_iban_ultimos4?: string | null | null;
+  mp_qr_caja?: string | null | null;
 }
 
 export type StudiosUpdate = {
@@ -7203,7 +7203,6 @@ export type StudiosUpdate = {
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
   mp_cuotas_max?: number | null | null;
-  mp_qr_caja?: string | null | null;
   politica_bloquear_menores?: boolean | null | null;
   politica_salud_desactivada?: boolean | null | null;
   politica_ia_desactivada?: boolean | null | null;
@@ -7211,6 +7210,7 @@ export type StudiosUpdate = {
   politica_alta_minima?: boolean | null | null;
   politica_autorizacion_tutor?: boolean | null | null;
   sepa_iban_ultimos4?: string | null | null;
+  mp_qr_caja?: string | null | null;
 }
 
 export type SuscripcionesInsert = {
