@@ -33,6 +33,7 @@ import { asignarVentaAClienta, esError, ventasPorAsignarDePlan, type VentaPorAsi
 import { cambiosSociaPermitidos } from '@/lib/socios/datos-privados';
 import { FichaSalud } from '@/components/socios/ficha-salud';
 import { FichaPlazaFija } from '@/components/socios/ficha-plaza-fija';
+import { FamiliaClienta } from '@/components/clientas/familia-clienta';
 import { DialogoPlazaFija } from '@/components/plazas-fijas/dialogo-plaza-fija';
 import { textoClasesFijasGuardadas } from '@/lib/plazas-fijas-guardadas';
 import { FichaRecuperaciones } from '@/components/socios/ficha-recuperaciones';
@@ -468,6 +469,12 @@ export function FichaClienta({ id, modo = 'pagina' }: {
   }, [id, verFinanzas]);
 
   const socio = socios.find(s => s.id === id);
+  // Cuentas familiares: las demás clientas del estudio (ni ella ni las dadas de baja borradas), para elegir a quién va a su cargo.
+  const candidatasFamilia = useMemo(
+    () => socios.filter(s => s.id !== id).map(s => ({ id: s.id, nombre: `${s.nombre} ${s.apellidos}`.trim() || 'Sin nombre' }))
+      .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
+    [socios, id],
+  );
 
   // AU-4: si se dio de baja del marketing, se dice antes de registrarle otro consentimiento.
   const [retiroMktLeido, setRetiroMkt] = useState<{ retiradoEn: string; origen: string } | null>(null);
@@ -2038,6 +2045,17 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   {puedeVerNotasInternas(rol) && (
                     <NotasDelEquipo socioId={id} notas={misNotas} rol={rol} autoras={autoras} hoyISO={hoyTxt} ella={t.ella} onToast={setToast} />
                   )}
+
+                {/* Cuentas familiares: la titular reserva y compra por las personas a su cargo desde su app. */}
+                {gestionaClientas && (
+                  <FamiliaClienta
+                    socioId={id}
+                    nombre={socio.nombre || t.ella}
+                    candidatas={candidatasFamilia}
+                    puedeCambiar={gestionaClientas}
+                    onToast={(m) => setToast(m)}
+                  />
+                )}
 
                 <TarjetaFicha titulo="Etiquetas" icono={<Tag size={16} />}>
                   {/* `tactil:gap-4`: con el dedo, la × de 16 px crece 14 a cada lado

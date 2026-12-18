@@ -25,6 +25,7 @@
 // token: quien entra con su sesión nunca compra como invitada.
 
 import 'server-only';
+import { actuarPor } from '@/lib/familia/servidor';
 import type { NextRequest } from 'next/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import * as Sentry from '@sentry/nextjs';
@@ -88,6 +89,11 @@ export interface CompraDecidida {
 export interface PeticionCompra {
   studioId: string;
   planId: string;
+  /**
+   * Cuentas familiares (lib/familia): la titular compra PARA una persona a su cargo. Solo cuenta con sesión;
+   * `actuarPor` comprueba que esa persona esté a cargo de quien firma el JWT, y el plan se le entrega a ella.
+   */
+  paraSocioId?: string | null;
   codigoDescuento?: string | null;
   aceptaCondiciones?: boolean;
   /** «Pagar y reservar»: la clase y, si la sala tiene mapa, el sitio. */
@@ -122,6 +128,11 @@ export async function decidirCompraDePlan(
     socioId = await socioAutenticado(usuario.userId, p.studioId);
     if (!socioId) return { ok: false, rechazo: { status: 403, error: 'No autorizado' } };
     emailSesion = usuario.email ?? null;
+    if (p.paraSocioId) {
+      const por = await actuarPor(admin, { studioId: p.studioId, titularId: socioId, titularAuthUserId: usuario.userId, pedido: p.paraSocioId });
+      if (!por) return { ok: false, rechazo: { status: 403, error: 'Esa persona no está a tu cargo en este estudio.' } };
+      socioId = por.socioId;
+    }
 
     const sinPreguntas = await bloqueoPorPreguntasAlta(p.studioId, socioId, 'comprar');
     if (sinPreguntas) {

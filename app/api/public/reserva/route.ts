@@ -11,6 +11,7 @@ import { paginaCerradaParaPeticion } from '@/lib/publico/pagina-cerrada-peticion
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { concederClasePruebaGratis } from '@/lib/billing/clase-prueba';
 import { accionesDeRechazo } from '@/lib/student/reserva-acciones';
+import { actuarPor } from '@/lib/familia/servidor';
 
 // Crear o cancelar una reserva desde las páginas públicas (reserva/portal).
 // SEGURIDAD: exige sesión real de socia (JWT de Supabase Auth) y deriva su id
@@ -36,6 +37,8 @@ export async function POST(req: NextRequest) {
     valoracion?: number;
     /** «Clase de prueba» GRATIS: el plan de prueba que se estrena con esta reserva. */
     pruebaPlanId?: string;
+    /** Cuentas familiares: reservar o cancelar POR una persona a cargo de quien firma el JWT (lib/familia). */
+    paraSocioId?: string | null;
   } | null;
 
   if (!body?.studioId) {
@@ -44,8 +47,27 @@ export async function POST(req: NextRequest) {
 
   const user = await verificarUsuarioSupabase(req);
   if (!user) return conCorsWidget(req, NextResponse.json({ error: 'No autorizado' }, { status: 401 }));
-  const socioId = await socioAutenticado(user.userId, body.studioId);
-  if (!socioId) return conCorsWidget(req, NextResponse.json({ error: 'No autorizado' }, { status: 401 }));
+  const titularId = await socioAutenticado(user.userId, body.studioId);
+  if (!titularId) return conCorsWidget(req, NextResponse.json({ error: 'No autorizado' }, { status: 401 }));
+
+  // Cuentas familiares: con `paraSocioId`, la reserva es de esa persona y no de la titular, pero SOLO si está a su
+  // cargo (`actuarPor` lo mira en `socios_familia`, con la titular del JWT). `authUserId` pasa a ser el de esa
+  // persona (null si no tiene cuenta), que es contra lo que `validarSociaPublica` compara la ficha. Valorar una clase
+  // es de quien la tomó: por otra persona no.
+  const porFamilia = typeof body.paraSocioId === 'string' && body.paraSocioId.trim() !== '' && body.paraSocioId.trim() !== titularId;
+  if (porFamilia && body.accion !== 'crear' && body.accion !== 'cancelar') {
+    return conCorsWidget(req, NextResponse.json({ error: 'Eso lo tiene que hacer ella desde su cuenta.' }, { status: 403 }));
+  }
+  let socioId = titularId;
+  let authUserId: string | null = user.userId;
+  if (porFamilia) {
+    const admin = getSupabaseAdmin();
+    if (!admin) return conCorsWidget(req, NextResponse.json({ error: 'Servicio no disponible' }, { status: 503 }));
+    const por = await actuarPor(admin, { studioId: body.studioId, titularId, titularAuthUserId: user.userId, pedido: body.paraSocioId });
+    if (!por) return conCorsWidget(req, NextResponse.json({ error: 'Esa persona no está a tu cargo en este estudio.' }, { status: 403 }));
+    socioId = por.socioId;
+    authUserId = por.authUserId;
+  }
 
   // El `codigo` del rechazo VIAJA al cliente además del texto: sin él, el
   // `switch` de lib/student/reserva-codigos.ts caía siempre en el `default`
@@ -88,7 +110,7 @@ export async function POST(req: NextRequest) {
         }
       }
       const r = await crearReservaPublica({
-        studioId: body.studioId, sesionId: body.sesionId, socioId, authUserId: user.userId, spotId: body.spotId ?? null,
+        studioId: body.studioId, sesionId: body.sesionId, socioId, authUserId, spotId: body.spotId ?? null,
       });
       // El rechazo lleva el CÓDIGO (por qué) y las ACCIONES (qué puede hacer ahora), derivadas del código en
       // `lib/student/reserva-acciones.ts`: quien pinte la pantalla no tiene que comparar la frase del error.
@@ -103,7 +125,7 @@ export async function POST(req: NextRequest) {
     if (body.accion === 'cancelar') {
       if (!body.reservaId) return conCorsWidget(req, NextResponse.json({ error: 'Falta la reserva' }, { status: 400 }));
       const r = await cancelarReservaPublica({
-        studioId: body.studioId, reservaId: body.reservaId, socioId, authUserId: user.userId,
+        studioId: body.studioId, reservaId: body.reservaId, socioId, authUserId,
       });
       if ('error' in r) return conCorsWidget(req, NextResponse.json({ error: r.error, ...('codigo' in r ? { codigo: r.codigo } : {}) }, { status: r.error === 'No autorizado' ? 401 : 400 }));
       return conCorsWidget(req, NextResponse.json(r));

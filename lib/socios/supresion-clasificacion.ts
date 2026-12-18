@@ -151,6 +151,7 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
   challenge_history: { accion: 'BORRAR', detalle: 'Retos conseguidos.' },
   reto_participaciones: { accion: 'BORRAR', detalle: 'Participación en retos.' },
   socio_companeras: { accion: 'BORRAR', detalle: 'Relaciones con otras socias (solicitante, destinataria o bloqueo).' },
+  socios_familia: { accion: 'BORRAR', detalle: 'Cuenta familiar: el vínculo con su titular o con las personas a su cargo (20261218220000).' },
   invitaciones_clase: { accion: 'BORRAR', detalle: 'Invitaciones a clase enviadas o recibidas.' },
 
   // ── Operativa ──────────────────────────────────────────────────────────────
@@ -289,6 +290,8 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
  */
 export const COLUMNAS_QUE_APUNTAN_A_SOCIA = [
   'socio_id', 'recipient_socio_id', 'solicitante_id', 'destinataria_id', 'bloqueada_por', 'autor_id',
+  // Cuentas familiares (`socios_familia`, 20261218220000).
+  'titular_id', 'a_cargo_id',
 ] as const;
 
 export function tablasPorAccion(accion: AccionSupresion): string[] {
