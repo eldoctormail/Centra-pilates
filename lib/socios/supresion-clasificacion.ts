@@ -201,6 +201,11 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
     accion: 'BORRAR',
     detalle: 'IBAN. Se borra salvo que haya un recibo SEPA PENDIENTE/EN_CURSO: ese cargo puede devolverse y el mandato es la prueba. Entonces se conserva y la función lo devuelve como retenido.',
   },
+  mandatos_sepa_historial: {
+    accion: 'CONSERVAR',
+    detalle: 'Prueba del mandato SEPA (versión de datos, evidencia, quién y cuándo): id de la ficha y 4 últimos dígitos del IBAN, nunca el completo. Plazo de retención pendiente de la asesoría legal.',
+    documentadaEn: '20261218120100_mandatos_sepa_evidencia.sql',
+  },
   recibos: { accion: 'CONSERVAR', detalle: 'Fiscal. Seudónimo por socio_id.' },
   compras_mercadopago: {
     accion: 'CONSERVAR',
