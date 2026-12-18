@@ -1254,6 +1254,8 @@ export interface RowStudios {
   aviso_legal: string | null;
   // migr 20261216222722.
   politica_devoluciones: string | null;
+  // migr 20261218120000.
+  mp_cuotas_max: number | null;
 }
 
 export interface RowSuscripciones {
@@ -6787,6 +6789,7 @@ export type StudiosInsert = {
   firma_acuerdos_hash?: string | null | null;
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
+  mp_cuotas_max?: number | null | null;
 }
 
 export type StudiosUpdate = {
@@ -6985,6 +6988,7 @@ export type StudiosUpdate = {
   firma_acuerdos_hash?: string | null | null;
   aviso_legal?: string | null | null;
   politica_devoluciones?: string | null | null;
+  mp_cuotas_max?: number | null | null;
 }
 
 export type SuscripcionesInsert = {

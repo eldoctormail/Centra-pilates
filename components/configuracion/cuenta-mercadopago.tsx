@@ -12,8 +12,9 @@ import { cn } from '@/lib/utils';
 import { Campo } from '@/components/configuracion/formulario-estudio';
 import { inputCls } from '@/components/configuracion/estilos';
 import type { CuentaPublica } from '@/lib/mercadopago/cuenta';
+import { OPCIONES_CUOTAS, textoCuotas, type CuotasMax } from '@/lib/mercadopago/cuotas';
 
-type Respuesta = CuentaPublica & { prueba?: { cuenta: string }; debitoCuota?: boolean };
+type Respuesta = CuentaPublica & { prueba?: { cuenta: string }; debitoCuota?: boolean; cuotasMax?: CuotasMax | null };
 
 const boton = 'rounded-lg bg-foreground px-3 py-2 text-sm font-semibold text-background disabled:opacity-50';
 const botonSec = 'rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground disabled:opacity-50';
@@ -34,7 +35,7 @@ async function llamar(cuerpo?: Record<string, unknown>): Promise<{ ok: true; cue
 export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => void }) {
   const [cuenta, setCuenta] = useState<Respuesta | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [enCurso, setEnCurso] = useState<'guardar' | 'probar' | 'quitar' | 'debito' | null>(null);
+  const [enCurso, setEnCurso] = useState<'guardar' | 'probar' | 'quitar' | 'debito' | 'cuotas' | null>(null);
   const [accessToken, setAccessToken] = useState('');
   const [webhookSecret, setWebhookSecret] = useState('');
   const [cambiando, setCambiando] = useState(false);
@@ -49,7 +50,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
     return () => { vivo = false; };
   }, []);
 
-  async function hacer(paso: 'guardar' | 'probar' | 'quitar' | 'debito', cuerpo: Record<string, unknown>, ok: (c: Respuesta) => string) {
+  async function hacer(paso: 'guardar' | 'probar' | 'quitar' | 'debito' | 'cuotas', cuerpo: Record<string, unknown>, ok: (c: Respuesta) => string) {
     if (enCurso) return;
     setEnCurso(paso);
     setError(null);
@@ -57,7 +58,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
     setEnCurso(null);
     if (!r.ok) { setError(r.error); return; }
     setCuenta(r.cuenta);
-    if (paso !== 'probar' && paso !== 'debito') { setAccessToken(''); setWebhookSecret(''); setCambiando(false); setConfirmarQuitar(false); }
+    if (paso !== 'probar' && paso !== 'debito' && paso !== 'cuotas') { setAccessToken(''); setWebhookSecret(''); setCambiando(false); setConfirmarQuitar(false); }
     showToast(ok(r.cuenta));
   }
 
@@ -157,6 +158,29 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
           >
             {enCurso === 'debito' ? 'Guardando…' : cuenta.debitoCuota ? 'Dejar de ofrecerlo' : 'Ofrecerlo a mis alumnas'}
           </button>
+        </section>
+      )}
+
+      {cuenta.configurada && (
+        <section className="space-y-2" data-testid="cuotas-mp">
+          <h3 className="font-semibold text-foreground">Cuotas con tarjeta</h3>
+          <p className="text-muted-foreground text-pretty">
+            Hasta cuántas cuotas ve tu alumna al pagar con tarjeta de crédito un pack, la cuota del mes, un recibo o una tarjeta regalo (el débito automático cobra siempre en un pago).
+            Vos cobrás el precio entero: el interés de las cuotas lo paga ella, salvo que actives <strong>cuotas sin interés</strong> en tu cuenta de Mercado Pago (ahí el costo es tuyo).
+          </p>
+          <label className="block max-w-xs">
+            <span className="sr-only">Máximo de cuotas</span>
+            <select
+              className={inputCls} disabled={!!enCurso} value={cuenta.cuotasMax ?? ''}
+              onChange={e => {
+                const max = e.target.value === '' ? null : Number(e.target.value);
+                void hacer('cuotas', { accion: 'cuotas', max }, c => `Cuotas: ${textoCuotas(c.cuotasMax ?? null).toLowerCase()}`);
+              }}
+            >
+              <option value="">{textoCuotas(null)}</option>
+              {OPCIONES_CUOTAS.map(n => <option key={n} value={n}>{textoCuotas(n)}</option>)}
+            </select>
+          </label>
         </section>
       )}
 
