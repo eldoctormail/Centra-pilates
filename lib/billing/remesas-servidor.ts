@@ -163,7 +163,7 @@ export async function importarFicheroBanco(admin: SupabaseClient, p: { studioId:
   }
   const cierre = await admin.from('banco_importaciones').upsert({
     id: importacionId, studio_id: p.studioId, tipo: fichero.tipo, fichero_sha256: huella, n_lineas: resumen.lineas, n_aplicadas: resumen.aplicadas, importada_por: p.actor.userId,
-  }, { onConflict: 'studio_id,archivo_sha256', ignoreDuplicates: true });
+  }, { onConflict: 'studio_id,fichero_sha256', ignoreDuplicates: true });
   if (cierre.error) return { ok: false, http: 500, error: 'No se ha podido cerrar la importación.' };
   return { ok: true, yaImportado: false, resumen };
 }

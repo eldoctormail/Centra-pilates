@@ -164,7 +164,7 @@ function cambiosEnCodigo(ruta, src, omitidas) {
       const palabraDePlural = ts.isCallExpression(n.parent) && n.parent.expression.getText(sf) === 'plural'
         && n.parent.arguments.indexOf(n) > 0;
       const esRegex = n.kind === K.RegularExpressionLiteral;
-      const esClave = !palabraDePlural && !/\s/.test(crudo) && /^[a-z0-9_\-./:@#]*$/.test(crudo);
+      const esClave = !palabraDePlural && !/\s/.test(crudo) && /^[a-z0-9_\-./:@#,]*$/.test(crudo);
       // Una regex de un test que parece una clave (/bono/) busca igual el texto
       // de la pantalla: ahí solo «bono» → «pack», sin el resto del voseo.
       if (esClave && esRegex && esTest) {
