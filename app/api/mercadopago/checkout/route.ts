@@ -86,6 +86,7 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
   if (!reciboId) {
     return checkoutPlan(req, admin, config.accessToken, {
       studioId, planId,
+      paraSocioId: typeof body?.paraSocioId === 'string' && body.paraSocioId ? body.paraSocioId.slice(0, 128) : null,
       codigoDescuento: typeof body?.codigoDescuento === 'string' ? body.codigoDescuento.trim().slice(0, 64) || null : null,
       aceptaCondiciones: body?.aceptaCondiciones === true,
       sesionId: typeof body?.sesionId === 'string' && body.sesionId ? body.sesionId.slice(0, 128) : null,
@@ -207,6 +208,8 @@ async function checkoutPlan(
   p: {
     studioId: string; planId: string; codigoDescuento: string | null; aceptaCondiciones: boolean; sesionId: string | null; spotId: string | null;
     origen: 'portal' | undefined; invitada: Record<string, unknown> | null;
+    /** Cuentas familiares: comprar para una persona a cargo (lo autoriza `decidirCompraDePlan`). */
+    paraSocioId: string | null;
   },
 ) {
   await barrerComprasCaducadas(admin, p.studioId);

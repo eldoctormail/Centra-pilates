@@ -300,6 +300,8 @@ export default function PerfilPage() {
             ...(valoracion ? [{ label: 'Valoración inicial', href: href('/valoracion'), icono: 'editar' as const }] : []),
             // Lo que le dejó su instructora en la nota de la sesión (solo ese campo).
             { label: 'Ejercicios para casa', href: href('/ejercicios'), icono: 'racha' },
+            // Cuentas familiares: las personas que el estudio puso a su cargo (reservar, cancelar y comprar por ellas).
+            { label: 'Mi familia', href: href('/familia'), icono: 'personas' },
             // Antes no había ninguna entrada: la única forma de cambiar la
             // contraseña era el flujo de recuperación por correo, que es para
             // cuando NO te acuerdas.

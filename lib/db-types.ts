@@ -5410,6 +5410,15 @@ export interface RowIbanRecifradoAuditoria {
   registrada_en: string;
 }
 
+export interface RowSociosFamilia {
+  a_cargo_id: string;
+  titular_id: string;
+  studio_id: string;
+  relacion: string | null;
+  creado_en: string;
+  creado_por: string | null;
+}
+
 
 export type ReservasInsert = {
   id?: string | null;
@@ -14981,6 +14990,24 @@ export type IbanRecifradoAuditoriaUpdate = {
   registrada_en?: string | null;
 }
 
+export type SociosFamiliaInsert = {
+  a_cargo_id?: string | null;
+  titular_id?: string | null;
+  studio_id?: string | null;
+  relacion?: string | null | null;
+  creado_en?: string | null;
+  creado_por?: string | null | null;
+}
+
+export type SociosFamiliaUpdate = {
+  a_cargo_id?: string | null;
+  titular_id?: string | null;
+  studio_id?: string | null;
+  relacion?: string | null | null;
+  creado_en?: string | null;
+  creado_por?: string | null | null;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -16668,6 +16695,11 @@ export type Database = {
         Row: RowIbanRecifradoAuditoria;
         Insert: IbanRecifradoAuditoriaInsert;
         Update: IbanRecifradoAuditoriaUpdate;
+      };
+      socios_familia: {
+        Row: RowSociosFamilia;
+        Insert: SociosFamiliaInsert;
+        Update: SociosFamiliaUpdate;
       };
     };
   };
