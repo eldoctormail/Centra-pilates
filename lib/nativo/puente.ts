@@ -27,6 +27,7 @@ import { bytesABase64, nombreDeFicheroSeguro } from './ficheros.ts';
 import { prepararNonceApple } from './nonce.ts';
 import { esNativoSegun, plataformaSegun } from './plataforma.ts';
 import { esCancelacion, formaDeCompartir } from './compartir.ts';
+import { accionAtras, accionTrasEscape, SELECTOR_MODAL_ABIERTO } from './boton-atras.ts';
 import type { TintaBarra } from './barra-de-estado.ts';
 import type { AvisoPulsado, RegistroTokenNativo, ResultadoLoginApple } from './tipos.ts';
 
@@ -363,6 +364,39 @@ export async function alAbrirEnlace(handler: (ruta: string) => void): Promise<()
   const asa = await App.addListener('appUrlOpen', ({ url }) => {
     const ruta = rutaInternaDeEnlace(url, esquemas);
     if (ruta) handler(ruta);
+  });
+  return () => void asa.remove();
+}
+
+// ─── Botón Atrás de Android ───────────────────────────────────────────────
+
+/**
+ * El botón Atrás de Android: primero cierra la hoja o el modal abierto, después
+ * vuelve de página y, sin página anterior, manda la app al fondo (las reglas en
+ * lib/nativo/boton-atras.ts). Solo en Android: iOS no tiene botón Atrás.
+ * Devuelve cómo dejar de escuchar.
+ */
+export async function alBotonAtras(): Promise<() => void> {
+  if (!esAppNativa() || plataformaActual() !== 'android') return () => {};
+  const { App } = await import('@capacitor/app');
+  const modalAbierto = () => document.querySelector(SELECTOR_MODAL_ABIERTO);
+  const hacer = (accion: 'volver' | 'al-fondo') => {
+    if (accion === 'volver') window.history.back();
+    else void App.minimizeApp();
+  };
+  const asa = await App.addListener('backButton', ({ canGoBack }) => {
+    const modal = modalAbierto();
+    const accion = accionAtras({ hayModal: !!modal, puedeVolver: canGoBack });
+    if (accion !== 'cerrar-modal') { hacer(accion); return; }
+    // Como Escape en la compu: lo escuchan los modales de Radix y los propios.
+    const destino = (document.activeElement as HTMLElement | null) ?? document.body;
+    destino.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
+    // Un modal que no escucha Escape no deja el botón muerto.
+    window.setTimeout(() => {
+      const sigue = !!modal && modal.isConnected && modal.matches(SELECTOR_MODAL_ABIERTO);
+      const despues = accionTrasEscape({ sigueAbierto: sigue, puedeVolver: canGoBack });
+      if (despues) hacer(despues);
+    }, 150);
   });
   return () => void asa.remove();
 }

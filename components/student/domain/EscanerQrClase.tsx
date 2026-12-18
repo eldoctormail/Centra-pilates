@@ -13,7 +13,7 @@
 // apaga (useLectorQr la para al desmontar).
 
 import { useCallback, useEffect, useState } from 'react';
-import { useLectorQr } from '@/components/acceso/lector-qr';
+import { TEXTO_SIN_HTTPS, useLectorQr } from '@/components/acceso/lector-qr';
 import { Button } from '@/components/student/ui/Button';
 import { Icono } from '@/components/student/ui/Icono';
 import { leerTokenQr } from '@/lib/acceso/qr-formato';
@@ -128,6 +128,11 @@ export function EscanerQrClase({ slug, sesionId, onAsistio, onSesionCaducada }: 
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 20, textAlign: 'center', background: 'var(--muted)' }}>
             {camara === 'apagada' && <Button onClick={() => void encender()}>Encender la cámara</Button>}
             {camara === 'pidiendo' && <p className="t-meta">Pidiendo permiso…</p>}
+            {camara === 'sin-https' && (
+              <p className="t-meta" style={{ lineHeight: 1.5 }}>
+                {TEXTO_SIN_HTTPS} Mientras tanto, marcala en la lista.
+              </p>
+            )}
             {camara === 'sin-permiso' && (
               <p className="t-meta" style={{ lineHeight: 1.5 }}>
                 No hay permiso para usar la cámara. Activalo en los ajustes del celular, o marcala en la lista.

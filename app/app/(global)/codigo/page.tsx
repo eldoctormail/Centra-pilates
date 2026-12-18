@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronRight, MapPin, QrCode, Store, X } from 'lucide-react';
-import { useLectorQr } from '@/components/acceso/lector-qr';
+import { TEXTO_SIN_HTTPS, useLectorQr } from '@/components/acceso/lector-qr';
 import { leerEntradaDeEstudio, normalizarCodigo } from '@/lib/app-nativa/codigo-estudio';
 import { CLAVE_SIN_ESTUDIO } from '@/lib/app-nativa/capa-global';
 
@@ -19,7 +19,7 @@ function Escaner({ alLeer, cerrar }: { alLeer: (valor: string) => void; cerrar: 
     <div className="gl-escaner" role="dialog" aria-label="Escanear el QR de tu estudio">
       <video ref={videoRef} playsInline muted />
       <button type="button" onClick={cerrar} aria-label="Cerrar"><X size={22} aria-hidden /></button>
-      <p>{camara === 'sin-permiso' ? 'No podemos usar la cámara. Permítelo en los ajustes o escribe el código.' : 'Apuntá al QR de tu estudio.'}</p>
+      <p>{camara === 'sin-https' ? `${TEXTO_SIN_HTTPS} Escribí el código.` : camara === 'sin-permiso' ? 'No podemos usar la cámara. Permitilo en los ajustes o escribí el código.' : 'Apuntá al QR de tu estudio.'}</p>
     </div>
   );
 }

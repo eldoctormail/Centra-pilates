@@ -37,6 +37,18 @@ public class BloqueoPlugin: CAPPlugin, CAPBridgedPlugin {
 
     static var activo: Bool { UserDefaults.standard.bool(forKey: clave) }
 
+    /// Si se quitó el código del iPhone con el bloqueo de la app encendido, ya no
+    /// hay con qué desbloquearla: el pedido fallaría siempre y la cubierta no se
+    /// iría nunca (solo borrando la app). Sin código el bloqueo no protege nada,
+    /// así que se apaga, como ya lo informa `estado` a la web.
+    static func apagarSiYaNoHayBloqueo() {
+        guard activo else { return }
+        var error: NSError?
+        if !LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) {
+            UserDefaults.standard.set(false, forKey: clave)
+        }
+    }
+
     private var cubierta: UIView?
     private var salioEn: Date?
     private var pidiendo = false
@@ -51,6 +63,7 @@ public class BloqueoPlugin: CAPPlugin, CAPBridgedPlugin {
         c.addObserver(self, selector: #selector(salioAFondo), name: UIApplication.didEnterBackgroundNotification, object: nil)
         c.addObserver(self, selector: #selector(vuelveAEstarActiva), name: UIApplication.didBecomeActiveNotification, object: nil)
         // Apertura en frío: tapada desde el primer fotograma.
+        Self.apagarSiYaNoHayBloqueo()
         if Self.activo {
             bloqueada = true
             pedirAlVolver = true
@@ -127,6 +140,7 @@ public class BloqueoPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc private func vuelveAEstarActiva() {
+        Self.apagarSiYaNoHayBloqueo()
         guard Self.activo else { soltar(); return }
         if pidiendo { return }
         let fuera = salioEn.map { Date().timeIntervalSince($0) } ?? 0

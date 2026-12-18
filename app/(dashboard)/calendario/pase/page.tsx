@@ -23,7 +23,7 @@ import { useStudio } from '@/lib/studio-context';
 import { PageHeader } from '@/components/ui/page-header';
 import { Button } from '@/components/ui/button';
 import { cn, hoyEnEstudio } from '@/lib/utils';
-import { useLectorQr } from '@/components/acceso/lector-qr';
+import { TEXTO_SIN_HTTPS, useLectorQr } from '@/components/acceso/lector-qr';
 import { ResultadoAcceso } from '@/components/acceso/resultado-acceso';
 import { leerTokenQr } from '@/lib/acceso/qr-formato';
 import { horaAcceso } from '@/lib/acceso/textos-acceso';
@@ -269,6 +269,9 @@ export default function ControlDeAccesoPage() {
         {camara !== 'activa' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-6 bg-muted">
             <Camera className="size-7 text-muted-foreground" aria-hidden />
+            {camara === 'sin-https' && (
+              <p className="text-sm text-muted-foreground text-pretty">{TEXTO_SIN_HTTPS} Mientras tanto, marcá la asistencia en la lista de la clase.</p>
+            )}
             {camara === 'sin-permiso' && (
               <p className="text-sm text-muted-foreground text-pretty">No hay permiso para usar la cámara. Activalo en los ajustes del navegador, o marcá la asistencia en la lista de la clase.</p>
             )}
