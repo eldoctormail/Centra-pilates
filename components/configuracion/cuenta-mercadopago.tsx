@@ -165,7 +165,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
         <section className="space-y-2" data-testid="cuotas-mp">
           <h3 className="font-semibold text-foreground">Cuotas con tarjeta</h3>
           <p className="text-muted-foreground text-pretty">
-            Hasta cuántas cuotas ve tu alumna al pagar con tarjeta de crédito un pack, la cuota, un recibo o una tarjeta regalo.
+            Hasta cuántas cuotas ve tu alumna al pagar con tarjeta de crédito un pack, la cuota del mes, un recibo o una tarjeta regalo (el débito automático cobra siempre en un pago).
             Vos cobrás el precio entero: el interés de las cuotas lo paga ella, salvo que actives <strong>cuotas sin interés</strong> en tu cuenta de Mercado Pago (ahí el costo es tuyo).
           </p>
           <label className="block max-w-xs">
