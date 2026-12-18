@@ -17,6 +17,8 @@ import { Plus, Pencil, Trash2, Tag, Users, Repeat, Zap, ShoppingBag, X, Search, 
 import type { PlanTarifa, ProductoPOS, TipoPlan } from '@/lib/types';
 import { cn, uid, hoyEnEstudio, uuidV4 } from '@/lib/utils';
 import { LineaOferta } from '@/components/productos/oferta-tarifa';
+import { HojaLinkPack } from '@/components/productos/link-pack';
+import { enlacePack, sePuedeCompartir } from '@/lib/planes/enlace-pack';
 import { admiteOferta } from '@/lib/planes/oferta';
 import { nombrePeriodo } from '@/lib/bono-logic';
 import { estadoStock } from '@/lib/pos/ticket';
@@ -1419,7 +1421,7 @@ function PosModal({ initial, onSave, onClose, onDelete, onMoverStock }: {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function Productos() {
-  const { planesTarifa: planesConArchivados, addPlan, updatePlan, deletePlan, productosPOS, addProductoPOS, updateProductoPOS, deleteProductoPOS, suscripciones, tiposClase, refrescarTrasVentaPOS, dataLoaded } = useStudio();
+  const { studio, planesTarifa: planesConArchivados, addPlan, updatePlan, deletePlan, productosPOS, addProductoPOS, updateProductoPOS, deleteProductoPOS, suscripciones, tiposClase, refrescarTrasVentaPOS, dataLoaded } = useStudio();
   const [tab, setTab] = useState<Tab>('planes');
   useUrlSigueALaVista('tab', tab, 'planes');
   const [tipoTab, setTipoTab] = useState<TipoPlanTab>('MENSUAL');
@@ -1582,6 +1584,14 @@ export default function Productos() {
 
   const PLAN_ICONS: Record<string, React.ElementType> = { MENSUAL: Repeat, BONO: Zap, PUNTUAL: Tag };
 
+  // Link directo a un pack para Instagram o WhatsApp (lib/planes/enlace-pack.ts). Solo los que se venden en la web;
+  // devuelve undefined para el resto y así no se pinta el botón.
+  const [linkPack, setLinkPack] = useState<{ nombre: string; url: string } | null>(null);
+  const slugEstudio = studio?.slug ?? null;
+  const abrirLinkPack = (plan: PlanTarifa) => (slugEstudio && sePuedeCompartir(plan)
+    ? () => setLinkPack({ nombre: plan.nombre, url: enlacePack(window.location.origin, slugEstudio, plan.id) })
+    : undefined);
+
   async function ponerALaVenta(plan: PlanTarifa) {
     const res = await updatePlan(plan.id, { activo: true });
     if (res.ok) setAviso(`"${plan.nombre}" ya está a la venta`); else setAvisoError(res.error);
@@ -1703,6 +1713,7 @@ export default function Productos() {
                 onEditar={plan => setPlanModal(plan)}
                 onBorrar={plan => setBorrando(plan)}
                 onPonerALaVenta={plan => ponerALaVenta(plan)}
+                onLink={abrirLinkPack}
               />
             </div>
           ) : (
@@ -1717,6 +1728,7 @@ export default function Productos() {
                   onEditar={() => setPlanModal(plan)}
                   onBorrar={() => setBorrando(plan)}
                   onPonerALaVenta={() => ponerALaVenta(plan)}
+                  onLink={abrirLinkPack(plan)}
                 />
               ))}
               {mueveDinero && (
@@ -1871,9 +1883,16 @@ export default function Productos() {
                 )}
 
                 {plan.activo ? (
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--success)' }} />
-                    <span className="text-xs font-medium" style={{ color: 'var(--success)' }}>A la venta</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--success)' }} />
+                      <span className="text-xs font-medium" style={{ color: 'var(--success)' }}>A la venta</span>
+                    </div>
+                    {abrirLinkPack(plan) && (
+                      <button type="button" onClick={abrirLinkPack(plan)} className="text-xs font-semibold text-foreground underline hover:opacity-80">
+                        Link para compartir
+                      </button>
+                    )}
                   </div>
                 ) : (
                   // Un borrador (el que crea el alta, con precio 0) y una tarifa
@@ -2068,6 +2087,7 @@ export default function Productos() {
           setBorrando(null);
         }}
       />
+      {linkPack && <HojaLinkPack nombre={linkPack.nombre} url={linkPack.url} onCerrar={() => setLinkPack(null)} />}
       {aviso && <Toast message={aviso.mensaje} variant={aviso.variant} onDismiss={() => setAvisoEstado(null)} />}
       {stockDe && (
         <HojaStock

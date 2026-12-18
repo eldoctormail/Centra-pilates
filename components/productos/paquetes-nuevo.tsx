@@ -17,7 +17,7 @@
 
 import { useMemo, useState, type ElementType } from 'react';
 import {
-  CalendarClock, Check, Euro, LayoutGrid, Layers, List, Package, Pencil, Plus, Repeat, ShoppingBag, Tag, Trash2, Users, Zap,
+  CalendarClock, Check, Euro, LayoutGrid, Layers, Link2, List, Package, Pencil, Plus, Repeat, ShoppingBag, Tag, Trash2, Users, Zap,
 } from 'lucide-react';
 import { MenuAcciones } from '@/components/ui/menu-acciones';
 import type { PlanTarifa, Suscripcion, TipoPlan } from '@/lib/types';
@@ -151,7 +151,7 @@ export function SelectorTipo({ valor, onCambio, cuantas, etiquetas }: {
 
 // ─── Tarjeta de una tarifa ────────────────────────────────────────────────────
 
-export function TarjetaPlanNueva({ plan, clientas, cobertura, mueveDinero, onEditar, onBorrar, onPonerALaVenta }: {
+export function TarjetaPlanNueva({ plan, clientas, cobertura, mueveDinero, onEditar, onBorrar, onPonerALaVenta, onLink }: {
   plan: PlanTarifa;
   /** Personas distintas con ella en vigor (`clientasPorPlan`). */
   clientas: number;
@@ -161,6 +161,8 @@ export function TarjetaPlanNueva({ plan, clientas, cobertura, mueveDinero, onEdi
   onEditar: () => void;
   onBorrar: () => void;
   onPonerALaVenta: () => void;
+  /** Link directo al pack (lib/planes/enlace-pack.ts). Sin él, o si el pack no se vende en la web, no hay botón. */
+  onLink?: () => void;
 }) {
   const tono = TONO_TIPO[plan.tipo];
   const c = TONOS[tono];
@@ -218,9 +220,16 @@ export function TarjetaPlanNueva({ plan, clientas, cobertura, mueveDinero, onEdi
 
       <div className="mt-auto">
         {plan.activo ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold" style={{ color: 'var(--success)', backgroundColor: 'color-mix(in srgb, var(--success) 12%, transparent)' }}>
-            <Check size={12} strokeWidth={3} aria-hidden />A la venta
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold" style={{ color: 'var(--success)', backgroundColor: 'color-mix(in srgb, var(--success) 12%, transparent)' }}>
+              <Check size={12} strokeWidth={3} aria-hidden />A la venta
+            </span>
+            {onLink && (
+              <button type="button" onClick={onLink} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-[12px] font-semibold text-foreground transition-colors hover:bg-muted">
+                <Link2 size={12} aria-hidden />Link para compartir
+              </button>
+            )}
+          </div>
         ) : (
           // Un borrador y una tarifa retirada no salen en la Caja ni en la web:
           // se dice en claro, no con un «Inactivo» pequeño y gris.
@@ -297,13 +306,14 @@ function EstadoVenta({ plan }: { plan: PlanTarifa }) {
   );
 }
 
-function AccionesPlan({ plan, onEditar, onBorrar, onPonerALaVenta }: { plan: PlanTarifa; onEditar: () => void; onBorrar: () => void; onPonerALaVenta: () => void }) {
+function AccionesPlan({ plan, onEditar, onBorrar, onPonerALaVenta, onLink }: { plan: PlanTarifa; onEditar: () => void; onBorrar: () => void; onPonerALaVenta: () => void; onLink?: () => void }) {
   return (
     <MenuAcciones
       etiqueta={`Acciones de ${plan.nombre}`}
       titulo={plan.nombre}
       acciones={[
         { texto: 'Editar', icono: Pencil, onClick: onEditar },
+        ...(onLink ? [{ texto: 'Link para compartir', icono: Link2, nota: 'Para Instagram o WhatsApp', onClick: onLink }] : []),
         ...(!plan.activo && plan.precio > 0 ? [{ texto: 'Ponerla a la venta', icono: ShoppingBag, nota: 'Sale en la Caja y en la web', onClick: onPonerALaVenta }] : []),
         { texto: 'Eliminar', icono: Trash2, onClick: onBorrar, peligro: true, separar: true },
       ]}
@@ -311,12 +321,14 @@ function AccionesPlan({ plan, onEditar, onBorrar, onPonerALaVenta }: { plan: Pla
   );
 }
 
-export function ListaPlanesNueva({ filas, mueveDinero, onEditar, onBorrar, onPonerALaVenta }: {
+export function ListaPlanesNueva({ filas, mueveDinero, onEditar, onBorrar, onPonerALaVenta, onLink }: {
   filas: FilaPlan[];
   mueveDinero: boolean;
   onEditar: (p: PlanTarifa) => void;
   onBorrar: (p: PlanTarifa) => void;
   onPonerALaVenta: (p: PlanTarifa) => void;
+  /** Link directo al pack; la página solo lo da para los que se venden en la web (`sePuedeCompartir`). */
+  onLink?: (p: PlanTarifa) => (() => void) | undefined;
 }) {
   return (
     <div className="overflow-hidden rounded-t-card border border-border bg-card shadow-t-card">
@@ -364,7 +376,7 @@ export function ListaPlanesNueva({ filas, mueveDinero, onEditar, onBorrar, onPon
                 <td className="px-3 py-3"><EstadoVenta plan={plan} /></td>
                 {mueveDinero && (
                   <td className="px-3 py-3 text-right">
-                    <AccionesPlan plan={plan} onEditar={() => onEditar(plan)} onBorrar={() => onBorrar(plan)} onPonerALaVenta={() => onPonerALaVenta(plan)} />
+                    <AccionesPlan plan={plan} onEditar={() => onEditar(plan)} onBorrar={() => onBorrar(plan)} onPonerALaVenta={() => onPonerALaVenta(plan)} onLink={onLink?.(plan)} />
                   </td>
                 )}
               </tr>
@@ -390,7 +402,7 @@ export function ListaPlanesNueva({ filas, mueveDinero, onEditar, onBorrar, onPon
                 <span className="block text-[15px] font-bold tabular-nums text-foreground">{precioCorto(plan.precio)}</span>
                 {plan.tipo === 'MENSUAL' && <span className="block text-[11.5px] text-muted-foreground">/ {nombrePeriodo(plan)}</span>}
               </span>
-              {mueveDinero && <AccionesPlan plan={plan} onEditar={() => onEditar(plan)} onBorrar={() => onBorrar(plan)} onPonerALaVenta={() => onPonerALaVenta(plan)} />}
+              {mueveDinero && <AccionesPlan plan={plan} onEditar={() => onEditar(plan)} onBorrar={() => onBorrar(plan)} onPonerALaVenta={() => onPonerALaVenta(plan)} onLink={onLink?.(plan)} />}
             </li>
           );
         })}
