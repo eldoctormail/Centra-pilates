@@ -99,6 +99,13 @@ el envío a Android se saltea y lo dice en el historial del aviso.
   Supabase y Google tiene que estar configurado como proveedor.
 - Enlaces que abren la app desde un correo (App Links): hacen falta dominio y
   `assetlinks.json`.
+- Firma de la APK de prueba: `android/app/debug.keystore` (versionada, clave de
+  pruebas con contraseña `android`). Así cada APK nueva se instala encima de la
+  anterior. La primera con esta clave pide desinstalar la vieja UNA vez. No sirve
+  para Google Play: esa va con su propia clave, fuera del repo.
+- Cámara: el permiso `CAMERA` está en el manifiesto para leer QR (pase de la
+  clase, `/app/codigo`). Con la APK por `http://IP` la cámara igual no anda:
+  Android solo la da en páginas `https://` (o `localhost`).
 
 ## Para Google Play (cuando haya dominio)
 

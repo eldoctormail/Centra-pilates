@@ -29,7 +29,23 @@ android {
         // MainActivity y ServidorPlugin miran BuildConfig.DEBUG.
         buildConfig = true
     }
+    // La APK de PRUEBA se firma siempre con la MISMA clave de debug (debug.keystore,
+    // versionada a propósito: es la clave pública de pruebas de Android, no la de
+    // la tienda). Sin esto, cada máquina de GitHub crea una clave nueva y Android
+    // no deja instalar la APK nueva encima de la vieja («conflicto con un paquete
+    // existente»): había que desinstalar y se perdía la sesión.
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

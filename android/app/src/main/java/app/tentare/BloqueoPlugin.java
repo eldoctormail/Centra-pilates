@@ -69,6 +69,7 @@ public class BloqueoPlugin extends Plugin {
     @Override
     public void load() {
         // Apertura en frío: tapada desde el principio; se pide en `handleOnResume`.
+        apagarSiYaNoHayBloqueo();
         if (activo()) {
             bloqueada = true;
             pedirAlVolver = true;
@@ -144,6 +145,7 @@ public class BloqueoPlugin extends Plugin {
 
     @Override
     protected void handleOnResume() {
+        apagarSiYaNoHayBloqueo();
         if (!activo()) {
             soltar();
             return;
@@ -180,6 +182,17 @@ public class BloqueoPlugin extends Plugin {
     private void guardar(boolean valor) {
         prefs().edit().putBoolean(CLAVE, valor).apply();
         ocultarDeRecientes(valor);
+    }
+
+    /**
+     * Si la alumna quitó el bloqueo de pantalla del celular (o borró sus huellas y
+     * no tiene código) con el bloqueo de la app encendido, ya no hay con qué
+     * desbloquearla: el pedido falla siempre y la cubierta no se iría nunca (solo
+     * borrando los datos de la app). Sin bloqueo del celular este no protege nada,
+     * así que se apaga, igual que `estado` ya lo informa apagado a la web.
+     */
+    private void apagarSiYaNoHayBloqueo() {
+        if (activo() && !disponible()) guardar(false);
     }
 
     private boolean disponible() {
