@@ -59,7 +59,8 @@ export default function Terminos() {
       <p>
         Los datos que introducís sobre tus clientas son de tu titularidad y responsabilidad; {LEGAL.marca} los
         trata por tu cuenta como encargado del tratamiento, conforme a la{' '}
-        <a href="/privacidad">Política de Privacidad</a> y a la normativa de protección de datos. Sos
+        <a href="/privacidad">Política de Privacidad</a>, al acuerdo de encargo de datos que la propietaria del estudio
+        acepta desde Configuración → Protección de datos y acuerdo, y a la normativa de protección de datos. Sos
         responsable de contar con la base jurídica adecuada para tratarlos.
       </p>
       <p>
