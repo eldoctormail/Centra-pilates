@@ -189,6 +189,8 @@ export type FormularioPlan = {
    */
   matriculaGratisHasta: string;
   matriculaGratisCupos: string;
+  /** «Máximo de altas activas» de una cuota (Disponibilidad). Vacío = sin límite, como siempre. */
+  maxAltasActivas: string;
   /**
    * «Clase de prueba»: oferta de primera visita (lib/billing/clase-prueba.ts).
    * Solo clase suelta o bono, con caducidad y sin matrícula — lo mismo que
@@ -239,6 +241,7 @@ export function planVacio(): FormularioPlan {
     matricula: '',
     matriculaGratisHasta: '',
     matriculaGratisCupos: '',
+    maxAltasActivas: '',
     esPrueba: false,
   };
 }
@@ -282,6 +285,7 @@ export function planAFormulario(p: PlanTarifa): FormularioPlan {
     matricula: p.matricula ? String(p.matricula) : '',
     matriculaGratisHasta: p.matriculaGratisHasta ?? '',
     matriculaGratisCupos: p.matriculaGratisCupos ? String(p.matriculaGratisCupos) : '',
+    maxAltasActivas: p.maxAltasActivas ? String(p.maxAltasActivas) : '',
     esPrueba: p.esPrueba === true,
   };
 }
@@ -382,6 +386,8 @@ export function formularioAPlan(f: FormularioPlan): DatosPlan {
     // «0 plazas» / un texto ilegible siguen siendo NO HAY promoción (null), no
     // una promoción permanentemente agotada — eso no cambia.
     matriculaGratisCupos: enteroPositivo(f.matriculaGratisCupos),
+    // Solo una cuota lleva máximo (lo exige la base). Siempre se emite: en la edición, `null` quita el límite.
+    ...(f.tipo === 'MENSUAL' ? { maxAltasActivas: enteroPositivo(f.maxAltasActivas) } : {}),
     // Una cuota nunca es prueba (se renovaría a precio de prueba). Siempre se
     // emite, como `ofertaHasta`: en la edición lo `undefined` no se escribe.
     esPrueba: f.tipo !== 'MENSUAL' && f.esPrueba,
@@ -411,7 +417,7 @@ function limitesDeTipos(f: FormularioPlan): { limitePorTipo?: Record<string, num
 }
 
 /** Los campos del formulario que pueden llevar un error propio. */
-export type CampoPlan = 'nombre' | 'precio' | 'sesiones' | 'validezDias' | 'limiteSemanal' | 'limiteMensual' | 'reparto' | 'matricula' | 'esPrueba' | 'precioOferta';
+export type CampoPlan = 'nombre' | 'precio' | 'sesiones' | 'validezDias' | 'limiteSemanal' | 'limiteMensual' | 'reparto' | 'matricula' | 'esPrueba' | 'precioOferta' | 'maxAltas';
 
 /**
  * Qué está mal, CAMPO A CAMPO.
@@ -450,6 +456,10 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
     else if (f.reparto.some(g => !enteroPositivo(g.sesiones) || enteroPositivo(g.sesiones)! > 999)) e.reparto = 'Cada fila necesita cuántas sesiones incluye';
     else if (f.reparto.some(g => g.tipos.length === 0)) e.reparto = 'Cada fila necesita al menos una actividad';
     else if (new Set(tipos).size !== tipos.length) e.reparto = 'Una actividad no puede estar en dos filas';
+  }
+  if (f.tipo === 'MENSUAL' && f.maxAltasActivas.trim()) {
+    const n = Number(f.maxAltasActivas.trim());
+    if (!Number.isInteger(n) || n < 1 || n > 10_000) e.maxAltas = 'Tiene que ser un número entero entre 1 y 10.000, o dejalo vacío para no poner límite';
   }
   if (f.validezDias.trim() && !enteroPositivo(f.validezDias)) {
     e.validezDias = 'Tiene que ser un número de días mayor que 0';
@@ -509,7 +519,7 @@ export function erroresPlan(f: FormularioPlan): Partial<Record<CampoPlan, string
  */
 export function motivoNoGuardable(f: FormularioPlan): string | null {
   const e = erroresPlan(f);
-  const orden: CampoPlan[] = ['nombre', 'precio', 'sesiones', 'validezDias', 'limiteSemanal', 'limiteMensual', 'reparto', 'matricula', 'esPrueba', 'precioOferta'];
+  const orden: CampoPlan[] = ['nombre', 'precio', 'sesiones', 'validezDias', 'limiteSemanal', 'limiteMensual', 'reparto', 'matricula', 'esPrueba', 'precioOferta', 'maxAltas'];
   for (const campo of orden) if (e[campo]) return e[campo]!;
   return null;
 }

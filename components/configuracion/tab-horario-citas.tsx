@@ -211,7 +211,7 @@ export function TabHorarioCitas({ showToast }: { showToast: (m: string) => void 
   return (
     <div className="space-y-4 max-w-4xl">
       <p className="text-[13px] text-muted-foreground">
-        Definí las franjas en las que cada instructora acepta turnos. Los huecos reservables se calculan sobre estas franjas (restando clases y turnos ya ocupados).
+        Definí las franjas en las que cada profesional acepta turnos. Los huecos reservables se calculan sobre estas franjas (restando clases y turnos ya ocupados).
       </p>
 
       {/* Selector de instructora */}
