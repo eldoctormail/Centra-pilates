@@ -25,7 +25,20 @@ declare global {
   }
 }
 
-export type EstadoCamara = 'apagada' | 'pidiendo' | 'activa' | 'sin-permiso';
+/**
+ * `sin-https`: la página no es segura (p. ej. la APK de prueba por `http://IP`).
+ * El navegador no da la cámara ahí aunque haya permiso: decir «sin permiso»
+ * mandaría a buscar un ajuste que no existe.
+ */
+export type EstadoCamara = 'apagada' | 'pidiendo' | 'activa' | 'sin-permiso' | 'sin-https';
+
+/** El texto para cuando la cámara no está por falta de https. */
+export const TEXTO_SIN_HTTPS = 'La cámara solo funciona con la dirección segura (https) del estudio.';
+
+/** ¿Puede esta página pedir la cámara? Sin contexto seguro, `navigator.mediaDevices` ni existe. */
+export function camaraPosible(w: { isSecureContext?: boolean; navigator?: { mediaDevices?: unknown } }): boolean {
+  return w.isSecureContext !== false && !!w.navigator?.mediaDevices;
+}
 
 /** El mismo QR vuelve a contar pasado este rato (otra alumna, o la misma otra vez). */
 const REPETIR_TRAS_MS = 4000;
@@ -43,6 +56,7 @@ export function useLectorQr({ pausado, onLectura }: { pausado: boolean; onLectur
   useEffect(() => { pausadoRef.current = pausado; onLecturaRef.current = onLectura; });
 
   const encender = useCallback(async () => {
+    if (!camaraPosible(window)) { setCamara('sin-https'); return; }
     setCamara('pidiendo');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });

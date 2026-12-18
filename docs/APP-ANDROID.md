@@ -90,7 +90,8 @@ el envío a Android se saltea y lo dice en el historial del aviso.
 - El «Aviso 15 minutos antes de tu clase» SÍ está: `AvisosLocalesPlugin.java`
   (mismo nombre y métodos que el de iOS) con `AlarmManager` + `AvisoClaseReceiver`.
   Usa el permiso de avisos que ya dio la alumna. Android borra las alarmas al
-  reiniciar el celular: se vuelven a programar al abrir la app. Sin permiso de
+  reiniciar el celular o al actualizar la app: `ReprogramarAvisosReceiver` las
+  vuelve a poner con los avisos guardados (y la app, en cada apertura). Sin permiso de
   alarmas exactas (Play lo reserva a apps de alarma) puede llegar unos minutos
   tarde con el celular en reposo.
 - «Continuar con Google» vuelve a la app por `<applicationId>://auth/vuelta`
@@ -103,9 +104,14 @@ el envío a Android se saltea y lo dice en el historial del aviso.
   pruebas con contraseña `android`). Así cada APK nueva se instala encima de la
   anterior. La primera con esta clave pide desinstalar la vieja UNA vez. No sirve
   para Google Play: esa va con su propia clave, fuera del repo.
+- Botón Atrás: primero cierra la hoja o el modal abierto, después vuelve de
+  página y, sin página anterior, manda la app al fondo (`lib/nativo/boton-atras.ts`).
+- Sin copia de seguridad de Google (`allowBackup="false"`): no se lleva la sesión
+  a otro celular.
 - Cámara: el permiso `CAMERA` está en el manifiesto para leer QR (pase de la
   clase, `/app/codigo`). Con la APK por `http://IP` la cámara igual no anda:
-  Android solo la da en páginas `https://` (o `localhost`).
+  Android solo la da en páginas `https://` (o `localhost`). La pantalla lo dice
+  («solo funciona con la dirección segura») en vez de «sin permiso».
 
 ## Para Google Play (cuando haya dominio)
 

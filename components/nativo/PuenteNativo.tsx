@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { abrirFuera, alAbrirEnlace, alPulsarAviso, esAppNativa, estiloBarraDeEstado, esVueltaDeOAuth, ocultarPantallaDeCarga } from '@/lib/nativo/puente';
+import { abrirFuera, alAbrirEnlace, alBotonAtras, alPulsarAviso, esAppNativa, estiloBarraDeEstado, esVueltaDeOAuth, ocultarPantallaDeCarga } from '@/lib/nativo/puente';
 import { destinoDeEnlace } from '@/lib/nativo/destino-enlace';
 import { tintaBarraDeEstado } from '@/lib/nativo/barra-de-estado';
 import { escalaDeTexto } from '@/lib/nativo/escala-texto';
@@ -87,6 +87,7 @@ export function PuenteNativo({ fondoOscuro = false }: { fondoOscuro?: boolean } 
 
     let dejarAvisos: (() => void) | null = null;
     let dejarEnlaces: (() => void) | null = null;
+    let dejarAtras: (() => void) | null = null;
     let vivo = true;
     // Un botón del aviso («Aceptar la plaza», «No puedo ir»): la orden se deja en
     // memoria —nunca en la URL— y la ejecuta Mis clases con la sesión de la alumna.
@@ -102,6 +103,9 @@ export function PuenteNativo({ fondoOscuro = false }: { fondoOscuro?: boolean } 
     // lo abrió (`loginConGoogleNativo`); navegar a ella aquí la gastaría dos veces.
     void alAbrirEnlace((ruta) => { if (!esVueltaDeOAuth(ruta, '/auth/vuelta')) { marcarNavegacionDesdeFuera(); r.push(ruta); } })
       .then((f) => { if (vivo) dejarEnlaces = f; else f(); });
+    // Android: Atrás cierra primero la hoja o el modal abierto (lib/nativo/boton-atras.ts).
+    void alBotonAtras()
+      .then((f) => { if (vivo) dejarAtras = f; else f(); });
 
     return () => {
       vivo = false;
@@ -109,6 +113,7 @@ export function PuenteNativo({ fondoOscuro = false }: { fondoOscuro?: boolean } 
       window.open = abrirOriginal;
       dejarAvisos?.();
       dejarEnlaces?.();
+      dejarAtras?.();
     };
   }, [r]);
 
