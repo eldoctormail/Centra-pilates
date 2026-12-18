@@ -12,6 +12,8 @@ const foto = async (page: Page, nombre: string) => {
 };
 const json = (r: Route, b: unknown, s = 200) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(b) });
 
+const enTresDias = () => new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
+
 /** Cuenta las escrituras en una tabla; con `falla`, el servidor dice que no. */
 async function contar(page: Page, tabla: string, falla = false) {
   const n = { escrituras: 0 };
@@ -30,6 +32,8 @@ test('ve su ficha como las clientas y agrega una clase desde ella', async ({ pag
   await expect(page.getByRole('heading', { name: 'Pilates Centro' })).toBeVisible({ timeout: 90_000 });
   await foto(page, 'g1-ficha');
   await page.getByRole('link', { name: 'Agregar clase' }).click();
+  // Dentro de 3 días: con «hoy a las 23:55», de 23:55 a 24 h de Madrid la hora ya pasó y no se guarda nada.
+  await page.getByLabel('Día', { exact: true }).fill(enTresDias());
   await page.getByLabel('Hora').fill('23:55');
   await foto(page, 'g3-nueva');
   await page.getByRole('button', { name: 'Crear' }).click();
@@ -41,7 +45,9 @@ test('si el servidor rechaza la clase, no dice que está creada', async ({ page 
   await montar(page);
   const n = await contar(page, 'sesiones', true);
   await page.goto('/app/gestion?v=nueva');
+  // Dentro de 3 días: con «hoy a las 23:55», de 23:55 a 24 h de Madrid la hora ya pasó y no se guarda nada.
   await page.getByLabel('Hora').fill('23:55', { timeout: 90_000 });
+  await page.getByLabel('Día', { exact: true }).fill(enTresDias());
   await page.getByRole('button', { name: 'Crear' }).click();
   await expect(page.locator('.ges-error')).toBeVisible();
   await expect(page.getByText('Clase creada.')).toHaveCount(0);
