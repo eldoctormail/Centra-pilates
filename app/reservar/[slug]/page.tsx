@@ -93,6 +93,7 @@ import {
   Loader2, AlertTriangle, Hourglass,
 } from 'lucide-react';
 import { tiposActivos, tiposConVida } from '@/lib/tipos-clase/orden-y-archivo';
+import { PARAM_PACK, packEnlazado } from '@/lib/planes/enlace-pack';
 
 // "Pagar y reservar sin login previo" (docs/reserva-sin-login-diseno.md §4.1):
 // mismo patrón que app/widget-bundle/main.tsx — Modo A (esta página) nunca
@@ -1142,6 +1143,9 @@ export default function ReservarPage() {
   // visual permanente por un campo que casi nadie usa. El servidor valida y
   // aplica el descuento al crear el checkout; aquí solo viaja el texto.
   const [mostrarCodigo, setMostrarCodigo] = useState(false);
+  // Link directo a un pack (`?pack=<planId>`, lib/planes/enlace-pack.ts): de entrada se ve solo ese pack; «Ver todos
+  // los packs» quita el filtro sin tocar la URL.
+  const [verTodosLosPacks, setVerTodosLosPacks] = useState(false);
   const [codigoDescuento, setCodigoDescuento] = useState('');
 
   // `now` es estable entre ticks del reloj (viene de estado), así que esto no
@@ -1208,6 +1212,18 @@ export default function ReservarPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, autenticado, sesiones, searchParams]);
+
+  // Link directo a un pack (`?pack=`): en cuanto la banda de packs está pintada, se lleva la vista a ella, una vez.
+  // Si el pack no está a la venta, la banda no se filtra y tampoco se mueve nada: la página se ve como siempre.
+  const packScrollHecho = useRef(false);
+  useEffect(() => {
+    if (!mounted || packScrollHecho.current || embedMode) return;
+    if (!packEnlazado(planesTarifa.filter(p => p.activo && p.precio > 0 && p.esPrueba !== true), searchParams.get(PARAM_PACK))) return;
+    const banda = document.getElementById('bonos-membresias');
+    if (!banda) return;
+    packScrollHecho.current = true;
+    banda.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [mounted, embedMode, planesTarifa, searchParams]);
 
   // Login con contraseña (loginConPassword, sin viaje de email): a diferencia
   // del magic link, no navega la página ni añade ?sesion=/?acceso=1 a la URL,
@@ -2774,7 +2790,12 @@ export default function ReservarPage() {
   const filtroPlanes = embedMode
     ? (searchParams.get('planes') ?? '').split(',').map(x => x.trim()).filter((x): x is TipoPlan => (TIPOS_PLAN_FILTRO as readonly string[]).includes(x))
     : [];
-  const planesEnVenta = filtroPlanes.length ? planesContratables.filter(p => filtroPlanes.includes(p.tipo)) : planesContratables;
+  // Link directo a un pack (lib/planes/enlace-pack.ts). Solo en la página completa: incrustado manda `?planes=`.
+  const packDelLink = embedMode ? null : packEnlazado(planesContratables, searchParams.get(PARAM_PACK));
+  const soloPackDelLink = !!packDelLink && !verTodosLosPacks;
+  const planesEnVenta = soloPackDelLink
+    ? [packDelLink]
+    : filtroPlanes.length ? planesContratables.filter(p => filtroPlanes.includes(p.tipo)) : planesContratables;
 
   // ── Orden y visibilidad de las secciones ───────────────────────────────────
   // Lo decide el estudio desde el editor de Apariencia (Theme Builder
@@ -2808,7 +2829,8 @@ export default function ReservarPage() {
   // «Ver bonos y membresías» de «Mi cuenta» y el del aviso de «sin plan» al
   // reservar. Con `solo=1` (o cualquier vista única) no está, y un botón que
   // hace scroll a la nada es justo lo que ya se corrigió dos veces aquí.
-  const haySeccionBonos = seccionVisible('bonos') && !vistaUnica && !modoPrueba && planesEnVenta.length > 0;
+  // Con link a un pack, la banda sale aunque el estudio la haya ocultado: es justo lo que se fue a buscar.
+  const haySeccionBonos = (seccionVisible('bonos') || !!packDelLink) && !vistaUnica && !modoPrueba && planesEnVenta.length > 0;
   // Los bloques del CATÁLOGO (banner/texto/cta/faq/galería/vídeo/testimonios/
   // contenedor) que el estudio haya añadido — las 6 secciones de siempre son
   // `sistema` y ya se pintan por su cuenta, JSX fijo, más abajo; estos son
@@ -2943,6 +2965,23 @@ export default function ReservarPage() {
       </div>
       {/* Maquetas «columnas» (comparar tipos) y «lista» (un solo tipo):
           components/reservar/planes-publicos.tsx. El pago, el de siempre. */}
+      {soloPackDelLink && (
+        <div data-testid="pack-del-link" style={{ textAlign: 'center', marginTop: 8, fontSize: 13, color: 'var(--portal-muted)' }}>
+          Te compartieron este pack.
+          {planesContratables.length > 1 && (
+            <>
+              {' '}
+              <button
+                type="button"
+                onClick={() => setVerTodosLosPacks(true)}
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 13, fontWeight: 600, color: 'var(--portal-ink)', textDecoration: 'underline' }}
+              >
+                Ver todos los packs
+              </button>
+            </>
+          )}
+        </div>
+      )}
       <PlanesPublicos
         planes={planesEnVenta}
         nombresTipo={Object.fromEntries(tiposClase.map(tc => [tc.id, tc.nombre]))}
