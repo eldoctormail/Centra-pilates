@@ -10,7 +10,7 @@ test('mapearAnotadas: nombre completo, orden de llegada y embebido como objeto o
     { socio_id: 'a', creado_en: '2026-12-14T10:00:00Z', socios: { nombre: 'Ana', apellidos: 'Pérez' } },
     { socio_id: 'c', creado_en: '2026-12-16T10:00:00Z', socios: null },
   ]);
-  assert.deepEqual(r.map(x => x.nombre), ['Ana Pérez', 'Bea', 'Alumna']);
+  assert.deepEqual(r.map(x => x.nombre), ['Ana Pérez', 'Bea', 'Cliente']);
   assert.deepEqual(mapearAnotadas(null), []);
 });
 

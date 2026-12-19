@@ -873,7 +873,7 @@ export function FormFacturacion({ onGuardado }: PropsFormularioCajon) {
             En Argentina, la factura legal es la electrónica de ARCA, con su CAE. Centra la emite desde cada recibo cobrado cuando configurás «Factura electrónica de ARCA», más abajo en esta misma pantalla.
           </p>
           <p className="mt-2 text-muted-foreground text-pretty">
-            Lo que sale de acá es un comprobante interno numerado, rotulado «Documento no válido como factura», para que la clienta tenga constancia de lo que pagó.
+            Lo que sale de acá es un comprobante interno numerado, rotulado «Documento no válido como factura», para que el cliente tenga constancia de lo que pagó.
           </p>
         </div>
       )}

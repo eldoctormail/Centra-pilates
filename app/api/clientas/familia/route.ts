@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) return NextResponse.json({ error: 'No tenés permiso para ver la familia' }, { status: 403 });
   const socioId = texto(req.nextUrl.searchParams.get('socioId'));
-  if (!socioId) return NextResponse.json({ error: 'Falta la clienta' }, { status: 400 });
+  if (!socioId) return NextResponse.json({ error: 'Falta el cliente' }, { status: 400 });
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
   try {

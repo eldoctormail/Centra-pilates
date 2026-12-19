@@ -69,7 +69,7 @@ async function soltarDebitosAntesDeCambiar(
   if (!r.ok) {
     return {
       status: 502,
-      error: `Mercado Pago no dejó dar de baja ${r.pendientes === 1 ? '1 débito automático' : `${r.pendientes} débitos automáticos`} de tus alumnas. `
+      error: `Mercado Pago no dejó dar de baja ${r.pendientes === 1 ? '1 débito automático' : `${r.pendientes} débitos automáticos`} de tus clientes. `
         + 'Probá de nuevo en unos minutos: hasta entonces no cambiamos la cuenta, para que no se les cobre sin que lo veamos.',
     };
   }
@@ -80,7 +80,7 @@ async function sesionPropietaria(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { error: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) };
   if (sesion.rol !== 'PROPIETARIO') {
-    return { error: NextResponse.json({ error: 'Solo la propietaria conecta la cuenta de Mercado Pago.' }, { status: 403 }) };
+    return { error: NextResponse.json({ error: 'Solo el propietario conecta la cuenta de Mercado Pago.' }, { status: 403 }) };
   }
   const admin = getSupabaseAdmin();
   if (!admin) return { error: NextResponse.json({ error: 'Servidor sin service-role configurada' }, { status: 503 }) };

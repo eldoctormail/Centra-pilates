@@ -11,9 +11,9 @@ const articulo: Articulo = {
   titulo: 'Cómo abrir un estudio de yoga: estilos, local, material, trámites, formación y precios',
   tituloSeo: 'Abrir un estudio de yoga: requisitos y costos',
   descripcion:
-    'Qué pide cada estilo al local (aéreo, sala caliente), material, trámites en ARCA y tu municipio, formación de profesoras y lo que cobran seis estudios del AMBA.',
+    'Qué pide cada estilo al local (aéreo, sala caliente), material, trámites en ARCA y tu municipio, formación de instructores y lo que cobran 6 estudios del AMBA.',
   resumen:
-    'Lo propio de armar un estudio de yoga en Argentina: qué pide cada estilo al local, el material, los trámites, la formación de las profesoras y lo que cobran seis estudios de Buenos Aires.',
+    'Lo propio de armar un estudio de yoga en Argentina: qué pide cada estilo al local, el material, los trámites, la formación de los instructores y lo que cobran seis estudios de Buenos Aires.',
   categoria: 'abrir',
   seccion: 'Abrir un estudio',
   publicado: '2026-11-27',
@@ -27,9 +27,9 @@ const articulo: Articulo = {
     'es rentable un estudio de yoga',
   ],
   respuesta:
-    'Para abrir un estudio de yoga, elegí primero los estilos, porque deciden el local: el aéreo necesita anclajes al techo calculados por un profesional y el de sala caliente, calefacción y ventilación pensadas para eso. Después: material para tu cupo, CUIT y monotributo en ARCA, Ingresos Brutos, la habilitación de tu municipio, seguro, profesoras formadas y precios: en seis estudios de Buenos Aires, $25.000 la clase suelta y $70.000 al mes la clase semanal (medianas).',
+    'Para abrir un estudio de yoga, elegí primero los estilos, porque deciden el local: el aéreo necesita anclajes al techo calculados por un profesional y el de sala caliente, calefacción y ventilación pensadas para eso. Después: material para tu cupo, CUIT y monotributo en ARCA, Ingresos Brutos, la habilitación de tu municipio, seguro, instructores formados y precios: en seis estudios de Buenos Aires, $25.000 la clase suelta y $70.000 al mes la clase semanal (medianas).',
   entradilla:
-    'Cómo abrir un estudio de yoga sin pagar dos veces: antes que el alquiler, mira si el techo aguanta una hamaca, si la sala caliente se puede calefaccionar y ventilar bien y qué formación tienen de verdad tus profesoras. Acá va lo propio del yoga, con sus fuentes; lo que comparte con cualquier estudio, resumido y enlazado.',
+    'Cómo abrir un estudio de yoga sin pagar dos veces: antes que el alquiler, mira si el techo aguanta una hamaca, si la sala caliente se puede calefaccionar y ventilar bien y qué formación tienen de verdad tus instructores. Acá va lo propio del yoga, con sus fuentes; lo que comparte con cualquier estudio, resumido y enlazado.',
   secciones: [
     {
       id: 'que-necesitas',
@@ -48,7 +48,7 @@ const articulo: Articulo = {
             ['2. Local', 'Metros por colchoneta; anclajes calculados o calefacción y ventilación, si los necesitás'],
             ['3. Material', 'Colchonetas, bloques, cinturones, mantas, bolsters y almohadones para todo el cupo'],
             ['4. Trámites', 'Los de cualquier estudio: ARCA, Ingresos Brutos y la habilitación de tu municipio'],
-            ['5. Profesoras', 'Un profesorado o una formación privada: no hay título oficial de yoga'],
+            ['5. Instructores', 'Un profesorado o una formación privada: no hay título oficial de yoga'],
             ['6. Precios', 'En la muestra, $25.000 la clase suelta y $70.000 al mes la clase semanal'],
             ['7. Sistema', 'Reservas, cobros y lista de espera funcionando antes de abrir'],
           ],
@@ -76,7 +76,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            '**Yoga aéreo.** El punto débil no es la hamaca, sino el techo. Uplift Active, fabricante de hamacas, las certifica para 200 kg, pero avisa que algunos movimientos generan fuerzas de 2 a 4 veces el peso de la alumna y que cada anclaje debería aguantar con holgura 1.000 libras (unos 450 kg) y tener una capacidad nominal de 3.000 libras (unos 1.360 kg) o más. Que un ingeniero o un arquitecto matriculado revise el techo antes de colgar nada: si necesita refuerzo, es obra, con su permiso municipal. Y preguntale a tu aseguradora qué revisiones exige.',
+            '**Yoga aéreo.** El punto débil no es la hamaca, sino el techo. Uplift Active, fabricante de hamacas, las certifica para 200 kg, pero avisa que algunos movimientos generan fuerzas de 2 a 4 veces el peso del cliente y que cada anclaje debería aguantar con holgura 1.000 libras (unos 450 kg) y tener una capacidad nominal de 3.000 libras (unos 1.360 kg) o más. Que un ingeniero o un arquitecto matriculado revise el techo antes de colgar nada: si necesita refuerzo, es obra, con su permiso municipal. Y preguntale a tu aseguradora qué revisiones exige.',
         },
         {
           t: 'p',
@@ -86,7 +86,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            '**Metros por alumna, un ejemplo.** Una colchoneta estándar mide unos 180 × 60 cm. Si reservás para cada una 2,4 × 1,2 m (unos 30 cm de paso alrededor: una decisión tuya, no una norma), cada puesto ocupa casi 2,9 m², y una clase de 15 pide unos 43 m², sin contar el lugar de la profesora, el depósito ni los vestuarios.',
+            '**Metros por cliente, un ejemplo.** Una colchoneta estándar mide unos 180 × 60 cm. Si reservás para cada una 2,4 × 1,2 m (unos 30 cm de paso alrededor: una decisión tuya, no una norma), cada puesto ocupa casi 2,9 m², y una clase de 15 pide unos 43 m², sin contar el lugar del instructor, el depósito ni los vestuarios.',
         },
       ],
     },
@@ -97,7 +97,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Sin máquinas, el material es barato por unidad, pero se multiplica por el cupo. Para una clase de 15, calcula una unidad por alumna de colchoneta, cinturón, manta, bolster y almohadón de meditación, y dos bloques por alumna.',
+            'Sin máquinas, el material es barato por unidad, pero se multiplica por el cupo. Para una clase de 15, calcula una unidad por cliente de colchoneta, cinturón, manta, bolster y almohadón de meditación, y dos bloques por cliente.',
         },
         {
           t: 'cifras',
@@ -143,12 +143,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En Argentina no hay un título oficial de profesora de yoga: los profesorados y las formaciones son privados, de escuelas e institutos que certifican su propio programa. Antes de contratar a una profesora, pregunta con qué escuela se formó, cuántas horas y cuánta práctica.',
+            'En Argentina no hay un título oficial de instructor de yoga: los profesorados y las formaciones son privados, de escuelas e institutos que certifican su propio programa. Antes de contratar a un instructor, pregunta con qué escuela se formó, cuántas horas y cuánta práctica.',
         },
         {
           t: 'p',
           texto:
-            '**Yoga Alliance.** Un certificado de Yoga Alliance (RYT 200, por ejemplo) viene de una organización estadounidense sin fines de lucro que se presenta como un registro voluntario de escuelas y profesoras; su credencial de escuela básica, RYS 200, corresponde a una formación de 200 horas. Puede ser buena formación, pero es una acreditación privada, no un título oficial.',
+            '**Yoga Alliance.** Un certificado de Yoga Alliance (RYT 200, por ejemplo) viene de una organización estadounidense sin fines de lucro que se presenta como un registro voluntario de escuelas y instructores; su credencial de escuela básica, RYS 200, corresponde a una formación de 200 horas. Puede ser buena formación, pero es una acreditación privada, no un título oficial.',
         },
         {
           t: 'p',
@@ -203,18 +203,18 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La inversión se va sobre todo en el local y la obra: las colchonetas para 15 alumnas cuestan, en el ejemplo de arriba, unos $504.300, cuando en pilates cada reformer se lleva millones de pesos. El resto (depósito, obra, habilitación, seguros, colchón) tiene su desglose en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
+            'La inversión se va sobre todo en el local y la obra: las colchonetas para 15 clientes cuestan, en el ejemplo de arriba, unos $504.300, cuando en pilates cada reformer se lleva millones de pesos. El resto (depósito, obra, habilitación, seguros, colchón) tiene su desglose en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
         },
         {
           t: 'p',
           texto:
-            'Que sea rentable depende de la ocupación y de lo que pagues por clase a tus profesoras. El método, con calculadora, está en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). En Centra, el informe de rentabilidad por clase le resta a lo que ingresa cada clase lo que cuesta su profesora.',
+            'Que sea rentable depende de la ocupación y de lo que pagues por clase a tus instructores. El método, con calculadora, está en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). En Centra, el informe de rentabilidad por clase le resta a lo que ingresa cada clase lo que cuesta su instructor.',
         },
         {
           t: 'nota',
           titulo: 'Ejemplo con cifras inventadas',
           texto:
-            'Con el abono mediano de la muestra ($70.000 al mes; unos $66.900 después del 4,39 % de Mercado Pago a 10 días), si tus gastos fijos, profesoras incluidas, fueran $3.500.000 al mes, necesitarías 53 alumnas con una clase semanal: unas cuatro clases llenas de 15 por semana. No son cifras de mercado: cambialas por las tuyas.',
+            'Con el abono mediano de la muestra ($70.000 al mes; unos $66.900 después del 4,39 % de Mercado Pago a 10 días), si tus gastos fijos, instructores incluidos, fueran $3.500.000 al mes, necesitarías 53 clientes con una clase semanal: unas cuatro clases llenas de 15 por semana. No son cifras de mercado: cambialas por las tuyas.',
         },
       ],
     },
@@ -225,7 +225,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Tus alumnas tienen que poder reservar y cancelar sin escribirte, y los packs, descontarse y vencer sin planillas. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática, y los abonos y packs se cobran con Mercado Pago. Es gratis hasta 150 reservas al mes, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
+            'Tus clientes tienen que poder reservar y cancelar sin escribirte, y los packs, descontarse y vencer sin planillas. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática, y los abonos y packs se cobran con Mercado Pago. Es gratis hasta 150 reservas al mes, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
         },
         {
           t: 'llamada',
@@ -237,15 +237,15 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Qué necesito para abrir un estudio de yoga?',
-      a: 'Un local que admita la actividad y encaje con tus estilos, material para tu cupo, CUIT y monotributo o responsable inscripto en ARCA, Ingresos Brutos, la habilitación de tu municipio, seguro, profesoras formadas y un sistema de reservas y cobros.',
+      a: 'Un local que admita la actividad y encaje con tus estilos, material para tu cupo, CUIT y monotributo o responsable inscripto en ARCA, Ingresos Brutos, la habilitación de tu municipio, seguro, instructores formados y un sistema de reservas y cobros.',
     },
     {
       q: '¿Cuánto cuesta abrir un estudio de yoga?',
-      a: 'Depende sobre todo del local y de la obra. Las colchonetas para 15 alumnas rondan los $504.300 en nuestro ejemplo (nov-2026); sumale bloques y demás material, depósito, obra, habilitación, seguros y un colchón.',
+      a: 'Depende sobre todo del local y de la obra. Las colchonetas para 15 clientes rondan los $504.300 en nuestro ejemplo (nov-2026); sumale bloques y demás material, depósito, obra, habilitación, seguros y un colchón.',
     },
     {
       q: '¿Hace falta un título oficial para dar clases de yoga?',
-      a: 'No hay un título oficial de profesora de yoga en Argentina: los profesorados son privados. Lo que puede pesar es la norma de tu ciudad, como la Ley 139 en la Ciudad de Buenos Aires.',
+      a: 'No hay un título oficial de instructor de yoga en Argentina: los profesorados son privados. Lo que puede pesar es la norma de tu ciudad, como la Ley 139 en la Ciudad de Buenos Aires.',
     },
     {
       q: '¿Las clases de yoga pagan impuestos?',
@@ -253,7 +253,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Es rentable un estudio de yoga?',
-      a: 'Puede serlo si llenas las clases: sin máquinas la inversión es menor, pero el abono también ($70.000 al mes de mediana en nuestra muestra). Calculá cuántas alumnas necesitás antes de firmar el alquiler.',
+      a: 'Puede serlo si llenas las clases: sin máquinas la inversión es menor, pero el abono también ($70.000 al mes de mediana en nuestra muestra). Calculá cuántos clientes necesitás antes de firmar el alquiler.',
     },
     {
       q: '¿Cuánto cobrar por una clase de yoga?',
@@ -285,7 +285,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Abrí tu estudio de yoga con las reservas resueltas',
     texto:
-      'Centra deja listos las reservas, los packs, los abonos y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus alumnas. Empezá gratis, sin tarjeta.',
+      'Centra deja listos las reservas, los packs, los abonos y la lista de espera de tu estudio antes de la primera clase, con la app del estudio para tus clientes. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Tarifas de los seis estudios consultadas el 27-nov-2026: con la inflación caducan rápido. IndraYoga quedó fuera (rotula la clase suelta como «/mes», a $5.000) y Sivananda no se pudo leer.',

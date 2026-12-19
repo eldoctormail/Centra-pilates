@@ -61,7 +61,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
   },
   {
     feature: 'Cobros con Mercado Pago',
-    tentare: ['yes', 'Desde la app de la alumna'],
+    tentare: ['yes', 'Desde la app del cliente'],
     otros: [
       ['yes', 'Seña con Mercado Pago'],
       ['yes', 'Mercado Pago y señas'],
@@ -85,7 +85,7 @@ const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, str
   },
   {
     feature: 'Débito automático de la cuota',
-    tentare: ['yes', 'Con Mercado Pago, si lo activás; la alumna lo autoriza desde su app'],
+    tentare: ['yes', 'Con Mercado Pago, si lo activás; el cliente lo autoriza desde su app'],
     otros: [
       ['partial', 'No consta'],
       ['partial', 'No consta'],
@@ -202,15 +202,15 @@ export function ComparativaArgentina() {
           <div className="cmp-two">
             <Reveal style={{ background: 'var(--w-noche)', border: '1px solid rgba(255,255,255,.07)', borderRadius: 18, padding: 24 }}>
               <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>Factura sola al cobrar</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La factura de ARCA se emite desde cada recibo cobrado, con un botón: no sale sola cuando la alumna paga. La nota de crédito, en cambio, ya la hacés desde Centra cuando devolvés un pago.</p>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La factura de ARCA se emite desde cada recibo cobrado, con un botón: no sale sola cuando el cliente paga. La nota de crédito, en cambio, ya la hacés desde Centra cuando devolvés un pago.</p>
             </Reveal>
             <Reveal delay={90} style={{ background: 'var(--w-noche)', border: '1px solid rgba(255,255,255,.07)', borderRadius: 18, padding: 24 }}>
               <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>Pago por transferencia desde la app</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>Tus alumnas pagan desde la app con Mercado Pago. Si te transfieren a tu alias o CBU, el pago lo marcás cobrado a mano: la app todavía no muestra tus datos bancarios ni recibe el comprobante.</p>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>Tus clientes pagan desde la app con Mercado Pago. Si te transfieren a tu alias o CBU, el pago lo marcás cobrado a mano: la app todavía no muestra tus datos bancarios ni recibe el comprobante.</p>
             </Reveal>
             <Reveal delay={180} style={{ background: 'var(--w-noche)', border: '1px solid rgba(255,255,255,.07)', borderRadius: 18, padding: 24 }}>
               <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--w-sobre-noche)', margin: '0 0 8px' }}>App en las tiendas</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La app de tus alumnas lleva tu nombre y tu logo y se instala desde el navegador, pero no está en App Store ni en Google Play.</p>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--w-sobre-noche-2)', margin: 0 }}>La app de tus clientes lleva tu nombre y tu logo y se instala desde el navegador, pero no está en App Store ni en Google Play.</p>
             </Reveal>
           </div>
           <Reveal><p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--w-sobre-noche-2)', margin: '24px 0 0' }}>

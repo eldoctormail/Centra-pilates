@@ -49,8 +49,8 @@ export const PESTANAS_PRODUCTO: readonly PestanaProducto[] = [
         ? 'Con la tarjeta guardada, las cuotas se renuevan y se cobran solas; por domiciliación, te prepara la remesa SEPA para tu banco.'
         : 'Cuando toca renovar, a cliente le llega el aviso y paga desde su app con Mercado Pago.',
       ES
-        ? 'Si un cobro falla, se reintenta solo y al la alumna le llega un aviso.'
-        : 'Lo que falta cobrar queda a la vista en Cobros, alumna por alumna.',
+        ? 'Si un cobro falla, se reintenta solo y al el cliente le llega un aviso.'
+        : 'Lo que falta cobrar queda a la vista en Cobros, cliente por cliente.',
       'Packs con caducidad, clase suelta, matrícula y códigos de descuento.',
     ],
     enlace: { href: '/funcionalidades/cobros-recurrentes', texto: 'Ver los cobros recurrentes' },

@@ -20,7 +20,7 @@ export const reservas: Capitulo = {
     await g.mientras('Después elegís cuándo se abre la reserva. Siempre abierta es lo más sencillo: en cuanto la clase está en tu horario, se puede reservar. También podés abrirla unos días antes, a la hora de la clase o a una hora fija para todas.', async () => {
       await g.ir(cajon(page).getByRole('radio', { name: /Siempre abierta/ }));
     });
-    await g.mientras('Y hasta cuándo se puede reservar. Cero minutos significa hasta que empieza. Acá lo cerramos diez minutos antes, para tener la lista cerrada cuando llega la instructora.', async () => {
+    await g.mientras('Y hasta cuándo se puede reservar. Cero minutos significa hasta que empieza. Acá lo cerramos diez minutos antes, para tener la lista cerrada cuando llega el instructor.', async () => {
       await g.escribe(cajon(page).getByLabel('Minutos antes de empezar en que se cierra la reserva'), '10');
     });
     await g.mientras('Limitamos a cuatro las reservas a la vez por cliente, para que nadie acapare el calendario.', async () => {
@@ -125,7 +125,7 @@ export const reservas: Capitulo = {
 
     // ── Avisos a las alumnas ──
     g.momento('ajuste-avisar-alumnas');
-    await g.mientras('Por último, avisos a los clientes. Si por una baja una clase cambia de instructora, se mueve o se cancela, Tentare avisa a sus clientes por email y en su app. Este interruptor se guarda al tocarlo, sin botón de guardar.', async () => {
+    await g.mientras('Por último, avisos a los clientes. Si por una baja una clase cambia de instructor, se mueve o se cancela, Tentare avisa a sus clientes por email y en su app. Este interruptor se guarda al tocarlo, sin botón de guardar.', async () => {
       await g.clic(interruptor(page, 'Avisos a los clientes'));
     });
     await g.dice('Quedan dos filas más en esta pantalla que llevan a otros sitios: las clases por semana, que se ponen en cada plan desde Paquetes, y los recordatorios, que se cambian en Avisos en el celular, en el capítulo de comunicación.');

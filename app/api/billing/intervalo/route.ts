@@ -18,7 +18,7 @@ async function intervaloMp(req: NextRequest) {
   if (!config.ok || !admin) return NextResponse.json({ intervalo: 'mensual' });
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (sesion.rol !== 'PROPIETARIO') return NextResponse.json({ error: 'Solo la propietaria puede ver la suscripción' }, { status: 403 });
+  if (sesion.rol !== 'PROPIETARIO') return NextResponse.json({ error: 'Solo el propietario puede ver la suscripción' }, { status: 403 });
   try {
     const id = preapprovalDe((await destinoDeLaSede(admin, sesion.studioId, sesion.userId))?.fila.subscription_id);
     if (!id) return NextResponse.json({ intervalo: 'mensual' });

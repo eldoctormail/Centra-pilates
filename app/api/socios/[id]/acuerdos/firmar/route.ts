@@ -15,7 +15,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeGestionarClientas(sesion.rol)) {
-    return NextResponse.json({ error: 'No tenés permiso para registrar firmas de una clienta.' }, { status: 403 });
+    return NextResponse.json({ error: 'No tenés permiso para registrar firmas de un cliente.' }, { status: 403 });
   }
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const { data: socio, error } = await admin.from('socios').select('id')
       .eq('id', id).eq('studio_id', sesion.studioId).maybeSingle();
     if (error) throw error;
-    if (!socio) return NextResponse.json({ error: 'Clienta no encontrada' }, { status: 404 });
+    if (!socio) return NextResponse.json({ error: 'Cliente no encontrada' }, { status: 404 });
     const r = await registrarFirmaEnRecepcion(admin, req, {
       studioId: sesion.studioId, socioId: id, plantillaId, trazo: cuerpo.trazo, hashVisto: cuerpo.hashVisto, actorUid: sesion.userId,
     });

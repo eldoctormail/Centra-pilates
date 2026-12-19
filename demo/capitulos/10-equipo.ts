@@ -11,19 +11,19 @@ export const equipo: Capitulo = {
       'Décimo capítulo: mi equipo. Qué puede hacer cada persona de tu equipo, cómo se cubren las bajas y cómo les pagás.');
 
     g.momento('ajuste-instructoras-crean-clases');
-    await g.mientras('Las instructoras crean sus clases. Si lo activás, pueden crear clases suyas desde su app; si no, solo dan las que vos les asignás. Se guarda al tocarlo, sin botón de guardar. Viene encendido y lo dejamos así.', async () => {
-      await g.ir(interruptor(page, 'Las instructoras crean sus clases'));
+    await g.mientras('Los instructores crean sus clases. Si lo activás, pueden crear clases suyas desde su app; si no, solo dan las que vos les asignás. Se guarda al tocarlo, sin botón de guardar. Viene encendido y lo dejamos así.', async () => {
+      await g.ir(interruptor(page, 'Los instructores crean sus clases'));
     });
 
     g.momento('app-de-tus-instructoras');
-    await g.mientras('La app de tus instructoras. Ellas no usan este panel: trabajan en una app propia, a la que entran con su cuenta, donde ven su agenda, avisan de una baja, ponen su disponibilidad y consultan a sus clientes. Acá tenés el enlace para dárselo, con un botón de copiar.', async () => {
+    await g.mientras('La app de tus instructores. Ellas no usan este panel: trabajan en una app propia, a la que entran con su cuenta, donde ven su agenda, avisan de una baja, ponen su disponibilidad y consultan a sus clientes. Acá tenés el enlace para dárselo, con un botón de copiar.', async () => {
       await g.ir(fila(page, 'app-de-tus-instructoras'));
     });
-    await g.mientras('Más abajo, tres filas llevan a otras pantallas. Sustituciones: cuánto decide Tentare cuando alguien no puede dar su clase. Tarifas y liquidaciones: lo que cobra cada instructora y lo que le debés cada mes. Y Equipo: das de alta a cada persona y elegís su rol.', async () => {
+    await g.mientras('Más abajo, tres filas llevan a otras pantallas. Sustituciones: cuánto decide Tentare cuando alguien no puede dar su clase. Tarifas y liquidaciones: lo que cobra cada instructor y lo que le debés cada mes. Y Equipo: das de alta a cada persona y elegís su rol.', async () => {
       await g.ir(page.locator('#fila-sustituciones'));
       await g.ir(page.locator('#fila-liquidaciones'));
       await g.ir(page.locator('#fila-equipo'));
     });
-    await g.dice('Y al final tenés en pocas líneas qué hace cada rol: la propietaria, la gerencia, recepción y las instructoras. Solo es una explicación, porque los roles se dan en la pantalla de Equipo.');
+    await g.dice('Y al final tenés en pocas líneas qué hace cada rol: el propietario, la gerencia, recepción y los instructores. Solo es una explicación, porque los roles se dan en la pantalla de Equipo.');
   },
 };

@@ -18,25 +18,25 @@ import type { Articulo } from '../tipos.ts';
 const articulo: Articulo = {
   slug: 'cubrir-baja-instructora',
   titulo: 'Cómo cubrir la baja de una instructora: protocolo, plazos y lo que dice la ley',
-  tituloSeo: 'Cómo cubrir la baja de una instructora de pilates',
-  descripcion: 'Qué preparar antes de la primera baja, cuánto esperar a cada sustituta, qué decir a las alumnas y quién paga una licencia por enfermedad en Argentina.',
-  resumen: 'El protocolo para cubrir una clase cuando una instructora no puede darla: lo que hay que tener preparado, el orden para avisar, cuánto esperar y lo que dice la Ley de Contrato de Trabajo.',
+  tituloSeo: 'Cómo cubrir la baja de un instructor de pilates',
+  descripcion: 'Qué preparar antes de la primera baja, cuánto esperar a cada sustituta, qué decir a los clientes y quién paga una licencia por enfermedad en Argentina.',
+  resumen: 'El protocolo para cubrir una clase cuando un instructor no puede darla: lo que hay que tener preparado, el orden para avisar, cuánto esperar y lo que dice la Ley de Contrato de Trabajo.',
   categoria: 'sustituciones',
   seccion: 'Sustituciones y equipo',
   publicado: '2026-11-27',
   actualizado: '2026-11-27',
-  consultaPrincipal: 'cubrir baja instructora',
+  consultaPrincipal: 'cubrir baja instructor',
   consultas: [
-    'sustituir a una instructora de pilates',
-    'qué hacer si una profesora no puede dar la clase',
-    'quién paga la licencia por enfermedad de una profesora',
+    'sustituir a un instructor de pilates',
+    'qué hacer si un instructor no puede dar la clase',
+    'quién paga la licencia por enfermedad de un instructor',
     'contrato eventual para reemplazar a una empleada',
     'buscar sustituta para una clase',
   ],
   respuesta:
-    'Para cubrir la baja de una instructora sin pasar la noche al teléfono necesitás tres cosas preparadas antes de que pase: quién puede dar cada formato y a qué horas, en qué orden avisarlas y cuánto esperar a cada una antes de pasar a la siguiente. Si la baja es médica y la instructora es tu empleada, del día 4 al 15 le pagás vos el 60 % de su base reguladora, y podés contratar a alguien con un contrato de sustitución.',
+    'Para cubrir la baja de un instructor sin pasar la noche al teléfono necesitás tres cosas preparadas antes de que pase: quién puede dar cada formato y a qué horas, en qué orden avisarlas y cuánto esperar a cada una antes de pasar a la siguiente. Si la baja es médica y el instructor es tu empleada, del día 4 al 15 le pagás vos el 60 % de su base reguladora, y podés contratar a alguien con un contrato de sustitución.',
   entradilla:
-    'Son las once de la noche y una instructora te escribe que mañana no puede dar la clase de las nueve. Cubrirla no debería depender de cuántas compañeras te contesten al WhatsApp. Este es el protocolo, desde lo que conviene tener preparado hasta lo que dice la ley si la ausencia es por enfermedad.',
+    'Son las once de la noche y un instructor te escribe que mañana no puede dar la clase de las nueve. Cubrirla no debería depender de cuántas compañeras te contesten al WhatsApp. Este es el protocolo, desde lo que conviene tener preparado hasta lo que dice la ley si la ausencia es por enfermedad.',
   secciones: [
     {
       id: 'el-problema',
@@ -44,7 +44,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Cubrir una clase parece cosa de cinco minutos, pero casi nunca lo es. Lo difícil no es la baja, es todo lo que va detrás: saber quién puede dar esa clase en concreto, escribir a una, esperar, escribir a otra, cambiar el horario y avisar a las alumnas antes de que se presenten.',
+          texto: 'Cubrir una clase parece cosa de cinco minutos, pero casi nunca lo es. Lo difícil no es la baja, es todo lo que va detrás: saber quién puede dar esa clase en concreto, escribir a una, esperar, escribir a otra, cambiar el horario y avisar a los clientes antes de que se presenten.',
         },
         {
           t: 'p',
@@ -59,12 +59,12 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Quién da cada formato.** No todas pueden dar reformer, suelo, prenatal o barre. Una tabla sencilla, instructora por formato, evita escribir a quien no puede.',
+            '**Quién da cada formato.** No todas pueden dar reformer, suelo, prenatal o barre. Una tabla sencilla, instructor por formato, evita escribir a quien no puede.',
             '**Cuándo puede cada una.** Su disponibilidad semanal, sus vacaciones y las clases que ya tiene. Así no se le ofrece una clase que se pisa con otra suya.',
             '**El orden.** A quién avisar primero: quien mejor conoce a ese grupo, quien vive más cerca o quien menos horas lleva ese mes.',
             '**Un solo canal para avisar de la baja.** Si una avisa por WhatsApp, otra llama y otra lo dice en el grupo, alguna se pierde.',
             '**Lo que se le paga a la sustituta.** Que lo sepa antes de aceptar: si lo cobra como una clase suya o con un extra por avisar tarde.',
-            '**El mensaje a las alumnas.** Escrito de antemano, en dos versiones: cambiá la instructora o se cancela la clase.',
+            '**El mensaje a los clientes.** Escrito de antemano, en dos versiones: cambiá el instructor o se cancela la clase.',
           ],
         },
       ],
@@ -90,14 +90,14 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Si nadie puede, decidí pronto',
-              texto: 'Fija una hora límite para decidir: cambiar el formato con la instructora que haya, darla vos o cancelarla. Cancelar con tiempo molesta menos que una clase cancelada en la puerta.',
+              texto: 'Fija una hora límite para decidir: cambiar el formato con el instructor que haya, darla vos o cancelarla. Cancelar con tiempo molesta menos que una clase cancelada en la puerta.',
             },
             {
               titulo: 'Confirmalo por escrito y cambiá el horario',
-              texto: 'La sustituta tiene que saber la hora, la sala y cuántas alumnas hay anotadas, y el horario tiene que decir quién da la clase.',
+              texto: 'La sustituta tiene que saber la hora, la sala y cuántos clientes hay anotados, y el horario tiene que decir quién da la clase.',
             },
             {
-              titulo: 'Avisa a las alumnas anotadas',
+              titulo: 'Avisá a los clientes anotados',
               texto: 'Que sepan quién da la clase o que se ha cancelado antes de salir de casa. Es el paso que más caro sale cuando falla.',
             },
             {
@@ -126,7 +126,7 @@ const articulo: Articulo = {
             ['1 hora', '20 min', '40 min'],
             ['30 minutos', '10 min', '20 min'],
           ],
-          nota: 'El plazo es un tercio de lo que falta, con un mínimo de 2 y un máximo de 45 minutos; se vuelve a calcular con cada candidata. Así queda margen para avisar a las alumnas, salvo en una baja de último minuto.',
+          nota: 'El plazo es un tercio de lo que falta, con un mínimo de 2 y un máximo de 45 minutos; se vuelve a calcular con cada candidata. Así queda margen para avisar a los clientes, salvo en una baja de último minuto.',
         },
       ],
     },
@@ -136,7 +136,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Depende de si la instructora es tu empleada en relación de dependencia o trabaja como monotributista y te factura por clase. Si es empleada, una enfermedad o un accidente no relacionados con el trabajo («enfermedad inculpable») le dan una licencia paga que pagás vos, el estudio:',
+          texto: 'Depende de si el instructor es tu empleada en relación de dependencia o trabaja como monotributista y te factura por clase. Si es empleada, una enfermedad o un accidente no relacionados con el trabajo («enfermedad inculpable») le dan una licencia paga que pagás vos, el estudio:',
         },
         {
           t: 'tabla',
@@ -153,21 +153,21 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Si la instructora es **monotributista**, el estudio no le paga nada por estar enferma: cobra solo las clases que da. Tampoco tenés un puesto que guardarle, pero conviene acordar de antemano cómo avisa y quién la cubre.',
+          texto: 'Si el instructor es **monotributista**, el estudio no le paga nada por estar enferma: cobra solo las clases que da. Tampoco tenés un puesto que guardarle, pero conviene acordar de antemano cómo avisa y quién la cubre.',
         },
         {
           t: 'p',
-          texto: 'Si la que falta es tu empleada y la ausencia va a ser larga, podés tomar a otra persona para reemplazarla con un **contrato eventual** (artículo 99 de la Ley de Contrato de Trabajo), que dura mientras dure la necesidad y que tenés que poder justificar. Para clases sueltas, lo habitual es que las cubran las compañeras o una instructora monotributista que factura por clase.',
+          texto: 'Si la que falta es tu empleada y la ausencia va a ser larga, podés tomar a otra persona para reemplazarla con un **contrato eventual** (artículo 99 de la Ley de Contrato de Trabajo), que dura mientras dure la necesidad y que tenés que poder justificar. Para clases sueltas, lo habitual es que las cubran las compañeras o un instructor monotributista que factura por clase.',
         },
         {
           t: 'p',
-          texto: 'Cuánto se paga por hora a una instructora, en relación de dependencia o monotributista, está en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
+          texto: 'Cuánto se paga por hora a un instructor, en relación de dependencia o monotributista, está en [cuánto cobra un instructor de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
         },
       ],
     },
     {
       id: 'avisar-alumnas',
-      titulo: 'Qué decir a las alumnas',
+      titulo: 'Qué decir a los clientes',
       bloques: [
         {
           t: 'p',
@@ -175,7 +175,7 @@ const articulo: Articulo = {
         },
         {
           t: 'nota',
-          titulo: 'Si cambia la instructora',
+          titulo: 'Si cambia el instructor',
           texto: 'Hola, mañana a las 9:00 la clase de reformer la da Lucía en lugar de Ana. Todo lo demás sigue igual. Si preferís cancelar, podés hacerlo sin perder la sesión hasta las 7:00.',
         },
         {
@@ -185,7 +185,7 @@ const articulo: Articulo = {
         },
         {
           t: 'p',
-          texto: 'Lo de dejar cancelar sin perder la sesión cuando cambia la instructora es una decisión tuya, pero cuesta poco y evita la queja de quien venía por ella.',
+          texto: 'Lo de dejar cancelar sin perder la sesión cuando cambia el instructor es una decisión tuya, pero cuesta poco y evita la queja de quien venía por ella.',
         },
       ],
     },
@@ -195,13 +195,13 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'El mejor protocolo no salva un horario en el que una sola instructora da todo el reformer de la mañana. Si una baja te deja sin nadie que pueda dar un formato, el problema no es la noche de la baja: es que ese formato depende de una persona.',
+          texto: 'El mejor protocolo no salva un horario en el que un solo instructor da todo el reformer de la mañana. Si una baja te deja sin nadie que pueda dar un formato, el problema no es la noche de la baja: es que ese formato depende de una persona.',
         },
         {
           t: 'lista',
           items: [
-            '**Al menos dos instructoras por formato.** Aunque la segunda dé solo una clase a la semana, ya conoce la sala y al grupo.',
-            '**Que se roten las franjas.** Un grupo que solo ha tenido una instructora se va con ella.',
+            '**Al menos dos instructores por formato.** Aunque la segunda dé solo una clase a la semana, ya conoce la sala y al grupo.',
+            '**Que se roten las franjas.** Un grupo que solo ha tenido un instructor se va con ella.',
             '**Disponibilidad al día.** Una lista de quién puede cubrir que tiene seis meses no sirve de mucho.',
           ],
         },
@@ -213,11 +213,11 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'En Centra, la instructora avisa desde la app del estudio o desde un enlace en el celular, sin instalar nada. El sistema mira quién da ese formato, su disponibilidad, sus vacaciones y bajas y las clases que ya tiene, y te propone la candidata. En el modo asistido, el que viene puesto, no escribe a nadie hasta que das el visto bueno; después la avisa por correo, con un enlace para aceptar o rechazar, se lo recuerda con los plazos de arriba (también por WhatsApp si lo conectaste) y, si sigue sin contestar, te avisa para que decidas a quién escribir. En el modo autónomo (según tu plan) pasa sola a la siguiente y lo hace todo sin vos.',
+          texto: 'En Centra, el instructor avisa desde la app del estudio o desde un enlace en el celular, sin instalar nada. El sistema mira quién da ese formato, su disponibilidad, sus vacaciones y bajas y las clases que ya tiene, y te propone la candidata. En el modo asistido, el que viene puesto, no escribe a nadie hasta que das el visto bueno; después la avisa por correo, con un enlace para aceptar o rechazar, se lo recuerda con los plazos de arriba (también por WhatsApp si lo conectaste) y, si sigue sin contestar, te avisa para que decidas a quién escribir. En el modo autónomo (según tu plan) pasa sola a la siguiente y lo hace todo sin vos.',
         },
         {
           t: 'p',
-          texto: 'Cuando una acepta, la clase se reasigna y las alumnas reciben el aviso por correo y en su app (viene encendido y se puede apagar). Si se acaban las candidatas, te avisa con las opciones: buscar otra vez, cambiar la clase o cancelarla avisando a las alumnas. Lo que no hace es reorganizar solas las clases ya programadas cuando anotás unas vacaciones: te avisa de las que se quedan sin quien las dé. Todo está en [sustituciones](/funcionalidades/sustituciones).',
+          texto: 'Cuando una acepta, la clase se reasigna y los clientes reciben el aviso por correo y en su app (viene encendido y se puede apagar). Si se acaban las candidatas, te avisa con las opciones: buscar otra vez, cambiar la clase o cancelarla avisando a los clientes. Lo que no hace es reorganizar solas las clases ya programadas cuando anotás unas vacaciones: te avisa de las que se quedan sin quien las dé. Todo está en [sustituciones](/funcionalidades/sustituciones).',
         },
         {
           t: 'producto',
@@ -229,24 +229,24 @@ const articulo: Articulo = {
   ],
   faq: [
     {
-      q: '¿Quién paga la licencia por enfermedad de una instructora?',
+      q: '¿Quién paga la licencia por enfermedad de un instructor?',
       a: 'Si es tu empleada, la pagás vos: cobra su sueldo entero hasta 3 meses (6 si tiene 5 años o más de antigüedad), el doble con cargas de familia, según el artículo 208 de la Ley de Contrato de Trabajo. Si es monotributista, el estudio no le paga nada: cobra las clases que da.',
     },
     {
-      q: '¿Puedo tomar a alguien mientras una instructora está de licencia?',
-      a: 'Sí, con un contrato eventual para reemplazarla mientras dure la ausencia (artículo 99 de la Ley de Contrato de Trabajo). Para clases sueltas, lo habitual es que las cubra una compañera o una instructora monotributista.',
+      q: '¿Puedo tomar a alguien mientras un instructor está de licencia?',
+      a: 'Sí, con un contrato eventual para reemplazarla mientras dure la ausencia (artículo 99 de la Ley de Contrato de Trabajo). Para clases sueltas, lo habitual es que las cubra una compañera o un instructor monotributista.',
     },
     {
       q: '¿Cuánto hay que esperar a que conteste una sustituta?',
       a: 'Depende de lo que falte para la clase. Una regla que funciona: un tercio del tiempo que queda, entre 2 y 45 minutos. Si no contesta, se le recuerda, y si sigue sin contestar en otro plazo igual, se pasa a la siguiente o decidís vos.',
     },
     {
-      q: '¿Es mejor escribir a todas las instructoras a la vez?',
+      q: '¿Es mejor escribir a todos los instructores a la vez?',
       a: 'Suele salir peor: dos dicen que sí y hay que decirle a una que ya no, o nadie contesta porque cada una cree que lo hará otra. Una a una, en un orden decidido de antemano y con un plazo, cubre la clase igual de rápido y sin malentendidos.',
     },
     {
       q: '¿Qué pasa si nadie puede cubrir la clase?',
-      a: 'Decidí pronto entre cambiar el formato, darla vos o cancelarla. Si la cancelás, devuelve la sesión a las alumnas anotadas y ofreceles otra clase; cuanto antes lo sepan, menos molesta.',
+      a: 'Decidí pronto entre cambiar el formato, darla vos o cancelarla. Si la cancelás, devuelve la sesión a los clientes anotados y ofreceles otra clase; cuanto antes lo sepan, menos molesta.',
     },
     {
       q: '¿Hay que pagar más a la sustituta por avisar tarde?',

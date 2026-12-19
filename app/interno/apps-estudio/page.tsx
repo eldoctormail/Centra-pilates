@@ -35,7 +35,7 @@ export default function AppsEstudioInternoPage() {
     : (
       <SoloEspana
         que="Apps en la App Store"
-        explicacion="Centra todavía no publica apps propias de los estudios en la App Store. Las alumnas usan la app web del estudio, que se instala desde el navegador."
+        explicacion="Centra todavía no publica apps propias de los estudios en la App Store. Los clientes usan la app web del estudio, que se instala desde el navegador."
         volver={{ href: '/interno', etiqueta: 'Volver al panel interno' }}
       />
     );

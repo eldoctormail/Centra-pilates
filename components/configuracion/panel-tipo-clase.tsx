@@ -306,7 +306,7 @@ export function PanelTipoClase({
                 {pidePrecio && (
                   <Campo
                     label="Precio de la entrada"
-                    ayuda="Creamos la tarifa «Entrada» de este taller: tu clienta la paga al reservar. Si querés, después armás en Tarifas un pack que lo incluya."
+                    ayuda="Creamos la tarifa «Entrada» de este taller: tu cliente la paga al reservar. Si querés, después armás en Tarifas un pack que lo incluya."
                     error={errorPrecio}
                   >
                     <input

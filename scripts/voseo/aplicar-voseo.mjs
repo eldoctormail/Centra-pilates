@@ -35,6 +35,7 @@ import ts from 'typescript';
 import { aVoseo } from './convertir.mjs';
 import { RESTO_VOSOTROS } from './vosotros.mjs';
 import { bonoAPack, terminosArgentinos } from './terminos-web.mjs';
+import { aVocabularioGeneral } from './vocabulario.mjs';
 
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
 const CARPETAS = ['app', 'components', 'lib', 'emails', 'e2e', 'demo', 'movil/www'];
@@ -72,6 +73,12 @@ const esWebPublica = (rel) => WEB_PUBLICA.some((w) => (w.endsWith('/') ? rel.sta
 const VOSOTROS_A_PROPOSITO = ['lib/interno/prospeccion', 'e2e/interno-prospeccion'];
 const restosVosotros = [];
 const conVosotros = (ruta) => !VOSOTROS_A_PROPOSITO.some((v) => ruta.startsWith(v));
+
+// Donde «alumna», «socia», «instructora»… se quedan (./vocabulario.mjs): los textos
+// legales (lo aceptado es prueba) y las listas de palabras de la IA.
+const SIN_VOCABULARIO = ['(legal)/', 'lib/legal', 'lib/ai/seudonimizar'];
+let rutaActual = '';
+const conVocabulario = (t) => (SIN_VOCABULARIO.some((p) => (p.startsWith('(') ? rutaActual.includes(p) : rutaActual.startsWith(p))) ? t : aVocabularioGeneral(t));
 
 const soloRevisar = process.argv.includes('--check');
 const ver = process.argv.includes('--ver');
@@ -122,11 +129,14 @@ function esModulo(nodo) {
 function convertirRegex(cuerpo, web, esTest, vosotros) {
   return cuerpo
     .split(/(\(\?:|\(\?<?[=!]|[|()^$])/)
-    .map((t, i) => (i % 2 ? t : mostrarEscapes(esTest ? pasar(aVoseo(ocultarEscapes(t), { regex: true, vosotros }), web) : aVoseo(ocultarEscapes(t), { regex: true, vosotros }))))
+    .map((t, i) => (i % 2 ? t : mostrarEscapes(esTest ? pasarTermino(aVoseo(ocultarEscapes(t), { regex: true, vosotros }), web) : aVoseo(ocultarEscapes(t), { regex: true, vosotros }))))
     .join('');
 }
 
-const pasar = (texto, web) => (web ? terminosArgentinos(texto) : bonoAPack(texto));
+const pasarTermino = (texto, web) => (web ? terminosArgentinos(texto) : bonoAPack(texto));
+// El vocabulario (./vocabulario.mjs) no va en regex ni en tests unitarios: ahí se
+// compara código y SQL ('socia', <socia>, recipient_role), no lo que se ve.
+const pasar = (texto, web) => (/\.test\.[cm]?[jt]sx?$/.test(rutaActual) ? pasarTermino(texto, web) : conVocabulario(pasarTermino(texto, web)));
 
 /** Cambios [inicio, fin, nuevo] en un archivo de código. */
 function cambiosEnCodigo(ruta, src, omitidas) {
@@ -203,7 +213,7 @@ function cambiosEnHtml(src) {
   for (const m of src.matchAll(/>([^<>]+)</g)) {
     const crudo = m[1];
     if (!/\p{L}{2}/u.test(crudo) || /^\s*\{\{[^}]*\}\}\s*$/.test(crudo)) continue;
-    const nuevo = bonoAPack(aVoseo(crudo));
+    const nuevo = conVocabulario(bonoAPack(aVoseo(crudo)));
     if (nuevo !== crudo) cambios.push([m.index + 1, m.index + 1 + crudo.length, nuevo, crudo]);
   }
   return cambios;
@@ -221,8 +231,9 @@ for (const abs of rutas) {
   const rel = relative(RAIZ, abs).split('\\').join('/');
   if (vistos.has(rel) || ARCHIVOS_EXCLUIDOS.has(rel) || rel.startsWith('scripts/voseo/')) continue;
   vistos.add(rel);
+  rutaActual = rel;
   const src = readFileSync(abs, 'utf8');
-  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src) && !/\b[Bb]onos?\b/.test(src) && !(esWebPublica(rel) && /\b(bono|plaza)s?\b/i.test(src))) continue;
+  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src) && !/\b[Bb]onos?\b/.test(src) && !(esWebPublica(rel) && /\b(bono|plaza)s?\b/i.test(src)) && !/alumna|socia|clienta|instructora|profesora|propietaria/i.test(src)) continue;
   const cambios = extname(abs) === '.html' ? cambiosEnHtml(src) : cambiosEnCodigo(rel, src, omitidas);
   if (!cambios.length) continue;
   archivosCambiados++;

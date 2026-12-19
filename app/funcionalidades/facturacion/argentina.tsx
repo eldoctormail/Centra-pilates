@@ -12,7 +12,7 @@ import { CierreCta, Entradilla, FeatureFaq, Limite, Seccion, Tabla } from '@/com
 const FAQ = [
   {
     q: '¿Las facturas salen solas?',
-    a: 'No: se emiten desde el recibo cobrado, con un botón. Elegís la condición frente al IVA de la alumna y Centra le pide el CAE a ARCA. La pantalla solo dice «emitida» cuando ARCA devolvió el CAE.',
+    a: 'No: se emiten desde el recibo cobrado, con un botón. Elegís la condición frente al IVA del cliente y Centra le pide el CAE a ARCA. La pantalla solo dice «emitida» cuando ARCA devolvió el CAE.',
   },
   {
     q: '¿Qué necesito para empezar?',
@@ -20,7 +20,7 @@ const FAQ = [
   },
   {
     q: '¿Qué factura emite, A, B o C?',
-    a: 'La que corresponde según tu condición y la de la alumna: si sos monotributista, factura C; si sos responsable inscripto, A o B según la alumna.',
+    a: 'La que corresponde según tu condición y la de la alumna: si sos monotributista, factura C; si sos responsable inscripto, A o B según el cliente.',
   },
   {
     q: '¿Puedo probar sin que valga?',
@@ -62,7 +62,7 @@ export function FacturacionArgentina({ path }: { path: string }) {
         <Tabla
           cabeceras={['Paso', 'Estado hoy']}
           filas={[
-            ['Factura A, B o C según tu condición y la de la alumna', 'Sí'],
+            ['Factura A, B o C según tu condición y la del cliente', 'Sí'],
             ['CAE pedido a ARCA y guardado en el recibo', 'Sí'],
             ['PDF con el QR de ARCA', 'Sí'],
             ['Entorno de prueba, sin validez fiscal', 'Sí'],
@@ -71,7 +71,7 @@ export function FacturacionArgentina({ path }: { path: string }) {
           ]}
         />
         <Limite titulo="Dónde está el límite, dicho claro">
-          Hoy la factura se emite a mano desde cada recibo cobrado: no sale sola cuando la alumna paga. Si devolvés un pago
+          Hoy la factura se emite a mano desde cada recibo cobrado: no sale sola cuando el cliente paga. Si devolvés un pago
           facturado, la nota de crédito de lo devuelto se emite desde el mismo recibo; para corregir una factura sin
           devolución, la nota la hacés desde ARCA. Nada de esto es asesoramiento fiscal; el encaje con tu situación lo
           confirma tu contador.

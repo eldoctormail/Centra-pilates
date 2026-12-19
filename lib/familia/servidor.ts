@@ -57,7 +57,7 @@ export async function vincularFamilia(admin: SupabaseClient, p: {
   studioId: string; titularId: string; aCargoId: string; relacion: string | null; creadoPor: string;
 }): Promise<{ ok: true } | { error: string; status: number }> {
   const existen = await socias(admin, p.studioId, [p.titularId, p.aCargoId]);
-  if (!existen.has(p.titularId) || !existen.has(p.aCargoId)) return { error: 'No encontramos a esa clienta en tu estudio.', status: 404 };
+  if (!existen.has(p.titularId) || !existen.has(p.aCargoId)) return { error: 'No encontramos a ese cliente en tu estudio.', status: 404 };
   const { data, error } = await admin.from('socios_familia').select('titular_id, a_cargo_id, relacion').eq('studio_id', p.studioId);
   if (error) throw new Error(error.message);
   const rechazo = rechazoAlVincular(((data ?? []) as Fila[]).map(aVinculo), p.titularId, p.aCargoId);

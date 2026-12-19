@@ -98,7 +98,7 @@ const articulo: Articulo = {
         {
           t: 'llamada',
           texto:
-            'En Centra la alumna paga su pack con Mercado Pago desde la app, y lo que se cobra en efectivo o por transferencia se apunta en el mostrador, en el mismo histórico.',
+            'En Centra el cliente paga su pack con Mercado Pago desde la app, y lo que se cobra en efectivo o por transferencia se apunta en el mostrador, en el mismo histórico.',
         },
       ],
     },
@@ -109,17 +109,17 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Sumá tus costos fijos del mes', texto: 'Alquiler, expensas, servicios, la instructora, el monotributo o tus impuestos, el software y el mantenimiento de los reformers.' },
+            { titulo: 'Sumá tus costos fijos del mes', texto: 'Alquiler, expensas, servicios, el instructor, el monotributo o tus impuestos, el software y el mantenimiento de los reformers.' },
             { titulo: 'Calculá los lugares que de verdad vendés', texto: 'Clases por semana, por lugares por clase, por la ocupación real (no la ideal). Un 60 % o 70 % es una base prudente para empezar.' },
             { titulo: 'Dividí', texto: 'Costos del mes entre lugares vendidos: ese es tu costo por lugar. Tu precio por clase dentro del pack tiene que estar por encima, con margen.' },
             { titulo: 'Compará con tu zona', texto: 'Mirá tres o cuatro estudios cerca del tuyo, con la fecha en que mirás. Si estás muy por encima, tiene que verse por qué.' },
-            { titulo: 'Decidí cuándo actualizás', texto: 'Fija de antemano cada cuánto revisás precios (por ejemplo, cada dos o tres meses) y avisalo a tus alumnas con tiempo.' },
+            { titulo: 'Decidí cuándo actualizás', texto: 'Fija de antemano cada cuánto revisás precios (por ejemplo, cada dos o tres meses) y avisalo a tus clientes con tiempo.' },
           ],
         },
         {
           t: 'p',
           texto:
-            'Si sos responsable inscripta, recuerda que el precio que cobra la alumna incluye el IVA: está explicado en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates). Para el cálculo completo de ingresos y costos, [la rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates) tiene una calculadora.',
+            'Si sos responsable inscripta, recuerda que el precio que cobra el cliente incluye el IVA: está explicado en [las clases de pilates y el IVA](/recursos/iva-clases-de-pilates). Para el cálculo completo de ingresos y costos, [la rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates) tiene una calculadora.',
         },
       ],
     },
@@ -132,13 +132,13 @@ const articulo: Articulo = {
           items: [
             '**Clase suelta o de prueba**: la más cara por clase. Sirve para quien quiere probar; muchos estudios la descuentan si después compra un pack.',
             '**Pack de clases**: un número de clases con fecha de vencimiento (por ejemplo, 8 clases en un mes). Es el formato más visto en las tarifas publicadas.',
-            '**Abono mensual con frecuencia fija**: una o dos veces por semana, siempre el mismo horario. Da previsibilidad al estudio y a la alumna.',
+            '**Abono mensual con frecuencia fija**: una o dos veces por semana, siempre el mismo horario. Da previsibilidad al estudio y al cliente.',
           ],
         },
         {
           t: 'p',
           texto:
-            'En un contexto de precios que suben, el pack con vencimiento corto te deja actualizar el precio en cada renovación sin cambiar las condiciones de lo que la alumna ya pagó. Cómo armarlos está en [los packs de pilates](/recursos/bonos-de-pilates).',
+            'En un contexto de precios que suben, el pack con vencimiento corto te deja actualizar el precio en cada renovación sin cambiar las condiciones de lo que el cliente ya pagó. Cómo armarlos está en [los packs de pilates](/recursos/bonos-de-pilates).',
         },
       ],
     },
@@ -179,7 +179,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Packs, abonos y clases sueltas en un mismo sitio',
     texto:
-      'En Centra configurás packs, abonos mensuales y clases sueltas con su vencimiento, y tus alumnas reservan y pagan con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
+      'En Centra configurás packs, abonos mensuales y clases sueltas con su vencimiento, y tus clientes reservan y pagan con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Las tarifas cambian cada pocos meses con la inflación: revisar las de Aditi y Allegra (y su fecha) antes de cada actualización del artículo.',

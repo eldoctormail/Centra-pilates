@@ -26,7 +26,7 @@ async function contexto(req: NextRequest, nombre: string) {
   if (!admin) return { respuesta: NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 }) } as const;
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { respuesta: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) } as const;
-  if (sesion.rol !== 'PROPIETARIO') return { respuesta: NextResponse.json({ error: 'Solo la propietaria ve la suscripción' }, { status: 403 }) } as const;
+  if (sesion.rol !== 'PROPIETARIO') return { respuesta: NextResponse.json({ error: 'Solo el propietario ve la suscripción' }, { status: 403 }) } as const;
   return { admin, token: config.accessToken, studioId: sesion.studioId, userId: sesion.userId } as const;
 }
 

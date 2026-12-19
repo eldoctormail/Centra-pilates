@@ -140,7 +140,7 @@ export function TabCampanas({ slug, showToast }: { slug: string; showToast: Most
             <div className="max-w-[56ch]">
               <p className="text-[14px] font-semibold text-foreground">Mide qué acción te llena las clases</p>
               <p className="mt-1 text-[12.5px] text-muted-foreground text-pretty">
-                Creá una campaña para cada cosa que hagas: un post de Instagram, un flyer en el gimnasio de al lado, un evento o una colaboración. Cada una tiene su enlace y su QR, y acá verás sus visitas, sus reservas y las clientas nuevas que trae.
+                Creá una campaña para cada cosa que hagas: un post de Instagram, un flyer en el gimnasio de al lado, un evento o una colaboración. Cada una tiene su enlace y su QR, y acá verás sus visitas, sus reservas y los clientes nuevos que trae.
               </p>
             </div>
             <button type="button" className={btnPrimary} onClick={() => setEdicion({ tipo: 'nueva' })}>

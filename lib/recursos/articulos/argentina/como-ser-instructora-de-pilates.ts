@@ -8,38 +8,38 @@ import type { Articulo } from '../tipos.ts';
 
 const articulo: Articulo = {
   slug: 'como-ser-instructora-de-pilates',
-  titulo: 'Cómo ser instructora de pilates en Argentina: instructorado, título y trabajo',
-  tituloSeo: 'Cómo ser instructora de pilates: cursos y precios',
+  titulo: 'Cómo ser instructor de pilates en Argentina: instructorado, título y trabajo',
+  tituloSeo: 'Cómo ser instructor de pilates: cursos y precios',
   descripcion:
     'Instructorados de mat y reformer con horas y precio en pesos, qué pide la Ley 139 en la Ciudad, STOTT PILATES, el monotributo y cómo conseguir trabajo.',
   resumen:
-    'El camino para ser instructora de pilates en Argentina: qué instructorados hay con sus horas y precios, qué título piden en la Ciudad de Buenos Aires, mat o reformer, el monotributo y cómo encontrar trabajo.',
+    'El camino para ser instructor de pilates en Argentina: qué instructorados hay con sus horas y precios, qué título piden en la Ciudad de Buenos Aires, mat o reformer, el monotributo y cómo encontrar trabajo.',
   categoria: 'sustituciones',
   seccion: 'Sustituciones y equipo',
   publicado: '2026-11-27',
   actualizado: '2026-11-27',
-  consultaPrincipal: 'cómo ser instructora de pilates',
+  consultaPrincipal: 'cómo ser instructor de pilates',
   consultas: [
-    'cómo ser profesora de pilates',
+    'cómo ser instructor de pilates',
     'instructorado de pilates',
-    'dónde estudiar para ser profesora de pilates',
+    'dónde estudiar para ser instructor de pilates',
     'cuánto cuesta un instructorado de pilates',
-    'profesora de pilates trabajo',
+    'instructor de pilates trabajo',
   ],
   respuesta:
-    'Para ser instructora de pilates en Argentina hay que formarse, sumar horas de práctica y cumplir lo que pida tu ciudad. No hay un título nacional de instructora de pilates: lo habitual es un instructorado privado de mat, de reformer o de los dos, que en cuatro institutos revisados cuesta entre $209.700 y $520.000. En la Ciudad de Buenos Aires, además, la Ley 139 pide que las clases las supervise un profesor de Educación Física.',
+    'Para ser instructor de pilates en Argentina hay que formarse, sumar horas de práctica y cumplir lo que pida tu ciudad. No hay un título nacional de instructor de pilates: lo habitual es un instructorado privado de mat, de reformer o de los dos, que en cuatro institutos revisados cuesta entre $209.700 y $520.000. En la Ciudad de Buenos Aires, además, la Ley 139 pide que las clases las supervise un profesor de Educación Física.',
   entradilla:
-    'Para dar clases de pilates no hay una sola puerta: instructorados privados con programas muy distintos, escuelas internacionales con licencia y normas que cambian de una ciudad a otra. Acá tenés cómo ser instructora de pilates paso a paso, con las horas y los precios que publica cada instituto y cómo conseguir tus primeras clases.',
+    'Para dar clases de pilates no hay una sola puerta: instructorados privados con programas muy distintos, escuelas internacionales con licencia y normas que cambian de una ciudad a otra. Acá tenés cómo ser instructor de pilates paso a paso, con las horas y los precios que publica cada instituto y cómo conseguir tus primeras clases.',
   secciones: [
     {
       id: 'como-ser-instructora-de-pilates-paso-a-paso',
-      titulo: 'Cómo ser instructora de pilates, paso a paso',
+      titulo: 'Cómo ser instructor de pilates, paso a paso',
       bloques: [
         {
           t: 'pasos',
           items: [
             {
-              titulo: 'Probá el método como alumna',
+              titulo: 'Probá el método como cliente',
               texto: 'Antes de pagar un instructorado, toma clases: vas a saber si te gusta enseñarlo y qué estilo buscás.',
             },
             {
@@ -48,7 +48,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Elegí instituto y modalidad',
-              texto: 'Presencial, mixta u online. Mirá cuántas horas son con profesora delante y dónde vas a practicar en máquina, no solo el total.',
+              texto: 'Presencial, mixta u online. Mirá cuántas horas son con instructor delante y dónde vas a practicar en máquina, no solo el total.',
             },
             {
               titulo: 'Suma práctica y aprueba la evaluación',
@@ -77,17 +77,17 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En Argentina no existe un título oficial de instructora de pilates. Los instructorados son cursos privados: certifican lo que enseña cada instituto, y algunos suman el aval de una universidad o de una asociación privada, pero ninguno de los que revisamos dice ser un título oficial del Ministerio de Educación.',
+            'En Argentina no existe un título oficial de instructor de pilates. Los instructorados son cursos privados: certifican lo que enseña cada instituto, y algunos suman el aval de una universidad o de una asociación privada, pero ninguno de los que revisamos dice ser un título oficial del Ministerio de Educación.',
         },
         {
           t: 'p',
           texto:
-            'Lo que sí puede pesar es la norma de tu ciudad. La **Ley 139 de la Ciudad de Buenos Aires** regula los gimnasios, y la guía de inspección de la Agencia Gubernamental de Control la aplica a los estudios de pilates. Pedí que las actividades las supervise una profesora o un profesor de **Educación Física** con título reconocido por la Ciudad, y que el personal tenga capacitación en reanimación cardiopulmonar (RCP) y primeros auxilios, con su certificado.',
+            'Lo que sí puede pesar es la norma de tu ciudad. La **Ley 139 de la Ciudad de Buenos Aires** regula los gimnasios, y la guía de inspección de la Agencia Gubernamental de Control la aplica a los estudios de pilates. Pedí que las actividades las supervise un instructor o un profesor de **Educación Física** con título reconocido por la Ciudad, y que el personal tenga capacitación en reanimación cardiopulmonar (RCP) y primeros auxilios, con su certificado.',
         },
         {
           t: 'lista',
           items: [
-            '**Si sos profesora de Educación Física**, el instructorado te suma el método; con tu título podés ser quien supervisa en un estudio de la Ciudad.',
+            '**Si sos instructor de Educación Física**, el instructorado te suma el método; con tu título podés ser quien supervisa en un estudio de la Ciudad.',
             '**Si no lo sos**, podés dar clase con tu instructorado, pero el estudio donde trabajes en la Ciudad tiene que tener a alguien con ese título. Los estudios lo saben: pregunta cómo lo resuelven.',
             '**En todos los casos**, ten al día tu certificado de RCP y primeros auxilios: la Ley 139 lo pide al personal, y cualquier estudio lo va a valorar.',
           ],
@@ -101,7 +101,7 @@ const articulo: Articulo = {
     },
     {
       id: 'donde-estudiar-para-ser-profesora-de-pilates',
-      titulo: 'Dónde estudiar para ser profesora de pilates: instructorados en Argentina',
+      titulo: 'Dónde estudiar para ser instructor de pilates: instructorados en Argentina',
       bloques: [
         {
           t: 'p',
@@ -161,7 +161,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Mat.** El más corto y el más barato, y se puede estudiar online sin máquina. Te sirve para clases de colchoneta, con o sin accesorios.',
-            '**Reformer.** Te abre los estudios de máquinas, que son la mayoría de los que buscan instructoras, pero pide practicar en un reformer.',
+            '**Reformer.** Te abre los estudios de máquinas, que son la mayoría de los que buscan instructores, pero pide practicar en un reformer.',
             '**Mat y reformer juntos.** La opción más común en los institutos que revisamos, y a veces más barata que pagar los dos por separado (en Escuela Core, $600.000 por separado contra $209.700 en el combinado de ESBA).',
           ],
         },
@@ -173,14 +173,14 @@ const articulo: Articulo = {
     },
     {
       id: 'profesora-de-pilates-trabajo',
-      titulo: 'Profesora de pilates: trabajo en estudios, por tu cuenta, a domicilio u online',
+      titulo: 'Instructor de pilates: trabajo en estudios, por tu cuenta, a domicilio u online',
       bloques: [
         { t: 'p', texto: 'Hay tres vías, y se pueden combinar:' },
         {
           t: 'lista',
           items: [
-            '**En estudios y gimnasios.** Lleva tu CV a los de tu zona y ofrecete también para reemplazos: te dan horas de clase y te dan a conocer. Lo que se paga, en relación de dependencia o por hora, lo tenés en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
-            '**En portales de empleo.** Busca «instructora de pilates» en los portales de empleo generales y en los grupos de instructoras de tu ciudad.',
+            '**En estudios y gimnasios.** Lleva tu CV a los de tu zona y ofrecete también para reemplazos: te dan horas de clase y te dan a conocer. Lo que se paga, en relación de dependencia o por hora, lo tenés en [cuánto cobra un instructor de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
+            '**En portales de empleo.** Busca «instructor de pilates» en los portales de empleo generales y en los grupos de instructores de tu ciudad.',
             '**Por tu cuenta.** Como monotributista podés dar clases en varios estudios, a domicilio u online.',
           ],
         },
@@ -192,7 +192,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            '**Contrata un seguro de responsabilidad civil** antes de la primera clase si trabajás por tu cuenta. Si una alumna se lesiona en clase, el reclamo te llega a vos. Si das clases a domicilio o al aire libre, comprobá que la póliza lo cubre.',
+            '**Contrata un seguro de responsabilidad civil** antes de la primera clase si trabajás por tu cuenta. Si un cliente se lesiona en clase, el reclamo te llega a vos. Si das clases a domicilio o al aire libre, comprobá que la póliza lo cubre.',
         },
       ],
     },
@@ -209,7 +209,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             'Di qué formación tenés (mat, reformer u otros aparatos), con qué instituto y cuántas horas.',
-            'Di si sos profesora de Educación Física: en la Ciudad de Buenos Aires puede ser lo que decida.',
+            'Di si sos instructor de Educación Física: en la Ciudad de Buenos Aires puede ser lo que decida.',
             'Indicá tu zona y tu disponibilidad, también para reemplazos.',
             'Tené a mano tu certificado de RCP, tu constancia de monotributo y tu seguro.',
           ],
@@ -219,11 +219,11 @@ const articulo: Articulo = {
   ],
   faq: [
     {
-      q: '¿Cuánto se tarda en ser instructora de pilates?',
+      q: '¿Cuánto se tarda en ser instructor de pilates?',
       a: 'Los instructorados de mat y reformer que revisamos duran unos 4 meses (ESBA declara 300 horas), y el curso de reformer de ICAI son 7 encuentros. A eso sumale la práctica hasta que te sientas segura dando clase.',
     },
     {
-      q: '¿Hay un título oficial de instructora de pilates?',
+      q: '¿Hay un título oficial de instructor de pilates?',
       a: 'No. Los instructorados son cursos privados; algunos los certifica una universidad privada o una asociación, pero ninguno de los que revisamos dice ser un título oficial. El título que sí reconoce la Ciudad de Buenos Aires para supervisar un gimnasio es el de profesor de Educación Física (Ley 139).',
     },
     {
@@ -243,8 +243,8 @@ const articulo: Articulo = {
       a: 'CUIT, clave fiscal y el alta en el monotributo de ARCA para facturar, Ingresos Brutos en tu provincia, un seguro de responsabilidad civil y, si tu ciudad lo pide, el título que exija su norma.',
     },
     {
-      q: '¿Dónde encuentro trabajo de profesora de pilates?',
-      a: 'En los estudios y gimnasios de tu zona, ofreciéndote también para reemplazos, y en los portales de empleo generales buscando «instructora de pilates».',
+      q: '¿Dónde encuentro trabajo de instructor de pilates?',
+      a: 'En los estudios y gimnasios de tu zona, ofreciéndote también para reemplazos, y en los portales de empleo generales buscando «instructor de pilates».',
     },
   ],
   fuentes: [
@@ -269,7 +269,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Y si algún día abrís tu propio estudio',
     texto:
-      'Muchas instructoras terminan armando el suyo. Antes de dar el paso, repasa habilitación, impuestos, local y lo que vas a necesitar para empezar.',
+      'Muchos instructores terminan armando el suyo. Antes de dar el paso, repasa habilitación, impuestos, local y lo que vas a necesitar para empezar.',
     enlace: { href: '/recursos/requisitos-para-abrir-un-estudio-de-pilates', texto: 'Qué necesitás para abrir tu estudio →' },
   },
   revision: [

@@ -148,10 +148,10 @@ export function SubirPrecios({ planes, onCerrar, onHecho }: {
 
         <div className="rounded-xl bg-muted px-3.5 py-3 text-[12.5px] leading-snug text-muted-foreground space-y-1.5">
           <p>El precio nuevo vale para lo que se venda o se renueve desde ahora. Lo que ya está cobrado o pendiente de cobro no cambia.</p>
-          {hayCuotas && <p>A las alumnas con cuota les llega un aviso con el precio anterior y el nuevo, 7 días antes de su próxima renovación. Si tienen el débito automático de Mercado Pago, se les cobra el precio nuevo.</p>}
+          {hayCuotas && <p>A los clientes con cuota les llega un aviso con el precio anterior y el nuevo, 7 días antes de su próxima renovación. Si tienen el débito automático de Mercado Pago, se les cobra el precio nuevo.</p>}
           {conPocoAviso > 0 && (
             <p className="text-foreground" data-testid="subir-precios-poco-aviso">
-              {conPocoAviso === 1 ? '1 alumna renueva' : `${conPocoAviso} alumnas renuevan`} en los próximos 7 días: el precio nuevo
+              {conPocoAviso === 1 ? '1 cliente renueva' : `${conPocoAviso} clientes renuevan`} en los próximos 7 días: el precio nuevo
               {conPocoAviso === 1 ? ' le' : ' les'} toca igual, así que se {conPocoAviso === 1 ? 'entera' : 'enteran'} con menos tiempo (y sin aviso
               si {conPocoAviso === 1 ? 'renueva' : 'renuevan'} hoy).
             </p>

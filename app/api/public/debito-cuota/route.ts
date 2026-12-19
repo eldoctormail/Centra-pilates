@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
     if (body.accion === 'cancelar') {
       // Darse de baja siempre se puede (aunque el estudio ya no lo ofrezca o la página esté cerrada).
       for (const f of d.vivos) {
-        if (!(await cancelarDebito(c.admin, config.accessToken, f, 'la alumna lo dio de baja'))) {
+        if (!(await cancelarDebito(c.admin, config.accessToken, f, 'el cliente lo dio de baja'))) {
           return NextResponse.json({ error: 'Mercado Pago no contestó. Probá de nuevo en unos minutos; tu débito sigue activo.' }, { status: 502 });
         }
       }

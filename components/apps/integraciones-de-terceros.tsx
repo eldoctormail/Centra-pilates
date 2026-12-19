@@ -55,10 +55,10 @@ const PLATAFORMA_DE = {
 } as const;
 
 const QUE_HACE: Record<PestanaIntegracion, string> = {
-  mercadopago: 'Tus alumnas pagan packs, cuotas, recibos, clases y tarjetas regalo con Mercado Pago, y el dinero entra en tu cuenta.',
+  mercadopago: 'Tus clientes pagan packs, cuotas, recibos, clases y tarjetas regalo con Mercado Pago, y el dinero entra en tu cuenta.',
   stripe: 'Cobrá packs y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.',
   datafono: 'Mandás el importe desde la Caja y la venta queda cobrada sola. Hoy, el lector de Stripe; el de tu banco, más adelante.',
-  whatsapp: WHATSAPP_CON_ENLACE ? 'Escribile a tus alumnas desde tu WhatsApp con el mensaje ya escrito, o conectá WhatsApp Business para que los recordatorios salgan solos.' : 'Recordatorios y avisos desde tu número de WhatsApp Business.',
+  whatsapp: WHATSAPP_CON_ENLACE ? 'Escribile a tus clientes desde tu WhatsApp con el mensaje ya escrito, o conectá WhatsApp Business para que los recordatorios salgan solos.' : 'Recordatorios y avisos desde tu número de WhatsApp Business.',
   'google-calendar': 'Copiá las clases de las próximas 4 semanas a tu calendario al tocar «Sincronizar ahora»; no se actualiza solo.',
   zoom: 'Creá una reunión de Zoom para cada clase de los tipos marcados como online.',
   kisi: 'Abrí la puerta de tu estudio sola con cada check-in de tus clientes.',
@@ -233,13 +233,13 @@ function ContenidoDePropietaria({ pestana, showToast }: { pestana: PestanaIntegr
             <div className="space-y-2 text-sm text-muted-foreground text-pretty">
               <p>
                 <span className="font-medium text-foreground">Ya funciona sin conectar nada.</span> En la ficha de cada
-                alumna y en la de quien te debe un pago, el botón de WhatsApp abre tu WhatsApp con el mensaje ya
+                cliente y en la de quien te debe un pago, el botón de WhatsApp abre tu WhatsApp con el mensaje ya
                 escrito: lo revisás y lo mandás vos, desde tu número. Los recordatorios automáticos les llegan por
                 correo y por la app.
               </p>
               <p>
                 <span className="font-medium text-foreground">Opcional: conectá tu WhatsApp Business.</span> Así los
-                recordatorios de clase, los huecos libres y los avisos a instructoras salen solos por WhatsApp, y podés
+                recordatorios de clase, los huecos libres y los avisos a instructores salen solos por WhatsApp, y podés
                 mandar mensajes en grupo desde Mensajería. Necesitás una app de Meta y plantillas aprobadas (abajo, los
                 pasos), y Meta cobra cada conversación que inicia tu estudio.
               </p>

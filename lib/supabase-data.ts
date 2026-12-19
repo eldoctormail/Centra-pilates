@@ -5117,7 +5117,7 @@ export async function dbDeleteSala(id: string): Promise<ResultadoEscritura> {
 // SET NULL, migr 20260902163103): por eso el editor mira ANTES si tiene
 // reservas próximas o clases fijas y no deja quitarla.
 
-const SIN_PERMISO_CAMAS = 'No tenés permiso para cambiar las camas de la sala. Pedíselo a la propietaria o a la responsable de sede.';
+const SIN_PERMISO_CAMAS = 'No tenés permiso para cambiar las camas de la sala. Pedíselo al propietario o a la responsable de sede.';
 
 function spotToDb(s: Spot) {
   return {

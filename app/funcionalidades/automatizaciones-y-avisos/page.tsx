@@ -134,13 +134,13 @@ export default function AutomatizacionesPage() {
         <Seccion id="marketing" titulo="Disparadores de marketing: los encendés y apagás vos">
           <p>
             Además de las reglas de arriba, en Marketing › Automatizaciones tenés disparadores que escriben solos a tus
-            alumnas cuando pasa algo concreto. Cada uno tiene su interruptor: lo encendés cuando te sirve y lo apagás
+            clientes cuando pasa algo concreto. Cada uno tiene su interruptor: lo encendés cuando te sirve y lo apagás
             cuando no, sin borrar el mensaje que escribiste.
           </p>
           <Tabla
             cabeceras={['Disparador', 'Cuándo salta']}
             filas={[
-              ['Nueva alumna', 'Cuando se registra alguien nuevo'],
+              ['Nuevo cliente', 'Cuando se registra alguien nuevo'],
               ['Primera clase', 'Después de su primera clase'],
               ['Cumpleaños', 'El día de su cumpleaños'],
               ['Queda 1 clase en el pack', 'Cuando le queda una sola sesión'],
@@ -178,7 +178,7 @@ export default function AutomatizacionesPage() {
         <Seccion id="limites" titulo="Lo que esto no es">
           <Limite titulo="No es un constructor de embudos">
             Tenés campañas por email con segmentos y los disparadores de arriba, pero no hay constructor de embudos con
-            ramas ni publicación automática en redes. Está pensado para un estudio que quiere avisar bien a sus alumnas,
+            ramas ni publicación automática en redes. Está pensado para un estudio que quiere avisar bien a sus clientes,
             no para una agencia de marketing.
           </Limite>
         </Seccion>

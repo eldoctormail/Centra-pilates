@@ -197,7 +197,7 @@ const TERMINOS_ESPANA: Termino[] = [
     categoria: 'equipo',
     name: 'Riesgo de dependencia de un instructor',
     description:
-      'Indicador que mide qué parte de las clases de un estudio dependen de una sola instructor. Un estudio con dependencia alta sufre más si esa persona causa una baja larga, porque hay pocas alternativas reales para cubrir sus clases.',
+      'Indicador que mide qué parte de las clases de un estudio dependen de un solo instructor. Un estudio con dependencia alta sufre más si esa persona causa una baja larga, porque hay pocas alternativas reales para cubrir sus clases.',
     guia: { href: '/recursos/cubrir-baja-instructora#no-depender', label: 'Que una baja no pare el estudio' },
   },
   {
@@ -300,7 +300,7 @@ const EN_ARGENTINA: Record<string, Termino> = {
     categoria: 'cobros',
     name: 'Cobro con Mercado Pago',
     description:
-      'Pago online de un pack, un abono o una clase que la alumna hace desde su teléfono con Mercado Pago, y que entra en la cuenta de Mercado Pago del estudio. Con Mercado Pago cada pago lo hace la alumna: no hay un cargo automático con tarjeta guardada, así que el aviso de renovación y la lista de lo que falta cobrar son la pieza central.',
+      'Pago online de un pack, un abono o una clase que el cliente hace desde su teléfono con Mercado Pago, y que entra en la cuenta de Mercado Pago del estudio. Con Mercado Pago cada pago lo hace la alumna: no hay un cargo automático con tarjeta guardada, así que el aviso de renovación y la lista de lo que falta cobrar son la pieza central.',
     guia: { href: '/funcionalidades/cobros-recurrentes', label: 'Cobros con Mercado Pago y en el mostrador' },
   },
   verifactu: {

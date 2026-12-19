@@ -225,7 +225,7 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
   },
   debitos_cuota: {
     accion: 'CONSERVAR',
-    detalle: 'Débito automático de la cuota con Mercado Pago: de qué cuota y por cuánto. Sin datos personales (el correo del pagador vive en Mercado Pago); respaldo de los cobros. El barrido diario cancela en Mercado Pago el de una alumna suprimida o de baja.',
+    detalle: 'Débito automático de la cuota con Mercado Pago: de qué cuota y por cuánto. Sin datos personales (el correo del pagador vive en Mercado Pago); respaldo de los cobros. El barrido diario cancela en Mercado Pago el de un cliente suprimido o de baja.',
     documentadaEn: '20261205120000_debitos_cuota_mercadopago.sql',
   },
   transferencias_avisadas: {

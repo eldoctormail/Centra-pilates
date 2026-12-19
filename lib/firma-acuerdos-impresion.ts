@@ -29,7 +29,7 @@ export function escaparHtml(s: string): string {
 
 export function paginaImprimible(d: DatosImpresion): string {
   const e = escaparHtml;
-  const origen = d.origen === 'recepcion' ? 'Firmada en recepción, con el dispositivo del estudio' : d.origen === 'app' ? 'Firmada por la propia clienta desde su app' : '';
+  const origen = d.origen === 'recepcion' ? 'Firmada en recepción, con el dispositivo del estudio' : d.origen === 'app' ? 'Firmada por el propio cliente desde su app' : '';
   const firma = d.trazo
     ? `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Firma de ${e(d.clienta)}"><path d="${e(trazoASvg(d.trazo))}" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`
     : '<p class="aviso">El trazo guardado no se puede mostrar.</p>';
@@ -48,7 +48,7 @@ svg{width:100%;height:160px;border:1px solid #ccc;border-radius:8px;background:#
 </style></head><body>
 <h1>${e(d.documento)}</h1>
 <p class="meta">${e(d.estudio)}</p>
-<dl><dt>Clienta</dt><dd>${e(d.clienta)}</dd><dt>Firmada el</dt><dd>${e(d.firmadoEn)}</dd>${origen ? `<dt>Cómo</dt><dd>${e(origen)}</dd>` : ''}</dl>
+<dl><dt>Cliente</dt><dd>${e(d.clienta)}</dd><dt>Firmada el</dt><dd>${e(d.firmadoEn)}</dd>${origen ? `<dt>Cómo</dt><dd>${e(origen)}</dd>` : ''}</dl>
 <h2 style="font-size:14px;margin:0 0 6px">Texto firmado</h2>
 <div class="texto">${e(d.texto)}</div>
 <h2 style="font-size:14px;margin:0 0 6px">Firma</h2>

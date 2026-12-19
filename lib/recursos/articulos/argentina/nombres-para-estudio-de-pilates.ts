@@ -27,7 +27,7 @@ const articulo: Articulo = {
   respuesta:
     'Un buen nombre para un estudio de pilates es corto, se entiende a la primera por teléfono, no te encasilla si mañana das barre o abrís otra sede y está libre como marca, como dominio .com.ar y en Instagram. Abajo tenés más de 100 ideas por estilos. Ninguna está comprobada: antes de enamorarte, buscala gratis en el buscador de marcas del INPI y en NIC Argentina.',
   entradilla:
-    'El nombre de tu estudio de pilates es lo primero que dicen tus alumnas y lo que más cuesta cambiar después. Acá tenés ideas de nombres para arrancar, cómo filtrarlas y cómo comprobar que nadie tiene ya el tuyo.',
+    'El nombre de tu estudio de pilates es lo primero que dicen tus clientes y lo que más cuesta cambiar después. Acá tenés ideas de nombres para arrancar, cómo filtrarlas y cómo comprobar que nadie tiene ya el tuyo.',
   secciones: [
     {
       id: 'como-elegir-el-nombre',
@@ -69,7 +69,7 @@ const articulo: Articulo = {
             {
               titulo: 'Que se lea bien bajo un icono',
               texto:
-                'Con Centra, tus alumnas instalan la app de tu estudio en la pantalla de inicio del celular, con tu nombre y tu icono. Un nombre corto se lee mejor ahí, en el cartel y en la web.',
+                'Con Centra, tus clientes instalan la app de tu estudio en la pantalla de inicio del celular, con tu nombre y tu icono. Un nombre corto se lee mejor ahí, en el cartel y en la web.',
             },
           ],
         },
@@ -165,7 +165,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con juego de palabras en español y guiños a ejercicios clásicos que tus alumnas reconocerán en la primera semana, como el cien, la sierra, el cisne o la sirena:',
+            'Con juego de palabras en español y guiños a ejercicios clásicos que tus clientes reconocerán en la primera semana, como el cien, la sierra, el cisne o la sirena:',
         },
         {
           t: 'lista',
@@ -222,7 +222,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con tu nombre ganas cercanía, pero el estudio queda atado a vos: si algún día querés venderlo o que otra instructora lleve el peso, cuesta más. Y si usás el nombre de tu barrio, recuerda que la procedencia geográfica sola no se puede registrar como marca.',
+            'Con tu nombre ganas cercanía, pero el estudio queda atado a vos: si algún día querés venderlo o que otro instructor lleve el peso, cuesta más. Y si usás el nombre de tu barrio, recuerda que la procedencia geográfica sola no se puede registrar como marca.',
         },
       ],
     },
@@ -331,11 +331,11 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con el nombre y el dominio asegurados, lleva las reservas a tu web: con el widget de Centra pegas un código y tus alumnas reservan desde tu propia página ([el widget para tu web](/ayuda/widget/que-es-el-widget)). Si estás en plena apertura, sigue con [los requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates).',
+            'Con el nombre y el dominio asegurados, lleva las reservas a tu web: con el widget de Centra pegas un código y tus clientes reservan desde tu propia página ([el widget para tu web](/ayuda/widget/que-es-el-widget)). Si estás en plena apertura, sigue con [los requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates).',
         },
         {
           t: 'llamada',
-          texto: 'Con el nombre elegido, tus alumnas reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono.',
+          texto: 'Con el nombre elegido, tus clientes reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono.',
         },
       ],
     },
@@ -383,7 +383,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Con el nombre elegido, abre tu estudio en Centra',
     texto:
-      'Tus alumnas reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+      'Tus clientes reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Antes de publicar, pasar las ideas por el buscador de marcas del INPI para descartar coincidencias con marcas conocidas del sector en Argentina.',

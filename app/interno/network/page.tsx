@@ -748,7 +748,7 @@ export default function ModeracionNetworkInternaPage() {
     : (
       <SoloEspana
         que="Centra Network"
-        explicacion="La bolsa de instructoras de Network está pensada para España y no está abierta en Argentina, así que no hay nada que moderar."
+        explicacion="La bolsa de instructores de Network está pensada para España y no está abierta en Argentina, así que no hay nada que moderar."
         volver={{ href: '/interno', etiqueta: 'Volver al panel interno' }}
       />
     );

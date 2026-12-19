@@ -52,7 +52,7 @@ export function resumenProducto(): readonly RespuestaProducto[] {
       : {
           id: 'integraciones',
           q: '¿Cómo cobra y qué integraciones tiene?',
-          a: 'Los alumnas pagan packs y cuotas desde su app con Mercado Pago; en el mostrador se registra efectivo, posnet y transferencia. La ayuda documenta además WhatsApp, Google Calendar, Zoom y Zapier, con las condiciones de cada conexión. Google Calendar se sincroniza al tocar «Sincronizar ahora».',
+          a: 'Los clientes pagan packs y cuotas desde su app con Mercado Pago; en el mostrador se registra efectivo, posnet y transferencia. La ayuda documenta además WhatsApp, Google Calendar, Zoom y Zapier, con las condiciones de cada conexión. Google Calendar se sincroniza al tocar «Sincronizar ahora».',
           fuentes: [{ href: '/ayuda/integraciones/integraciones-disponibles', texto: 'Disponibilidad y límites de cada integración' }],
         },
     {

@@ -43,7 +43,7 @@ export const clases: Capitulo = {
 
     // ── Servicios de cita ──
     g.momento('servicios-de-cita');
-    await g.mientras('Los servicios de turno son sesiones individuales, como una clase privada o una valoración. Llevan precio, así que esta parte es solo de la propietaria. Creamos una clase privada de una hora.', async () => {
+    await g.mientras('Los servicios de turno son sesiones individuales, como una clase privada o una valoración. Llevan precio, así que esta parte es solo del propietario. Creamos una clase privada de una hora.', async () => {
       await g.clic(page.getByRole('button', { name: 'Nuevo servicio' }));
       await g.escribe(page.getByLabel('Nombre del servicio'), 'Clase privada');
       await g.escribe(page.getByLabel('Precio (€, opcional)'), '45');
@@ -56,7 +56,7 @@ export const clases: Capitulo = {
 
     // ── Horario de citas ──
     g.momento('horario-de-citas');
-    await g.mientras('El horario de turnos dice en qué horas acepta turnos cada instructora. Los huecos que se pueden reservar se calculan sobre estas franjas, restando las clases y los turnos que ya tiene. Elegimos a Cloe y le damos de lunes a viernes por la mañana.', async () => {
+    await g.mientras('El horario de turnos dice en qué horas acepta turnos cada instructor. Los huecos que se pueden reservar se calculan sobre estas franjas, restando las clases y los turnos que ya tiene. Elegimos a Cloe y le damos de lunes a viernes por la mañana.', async () => {
       await g.clic(page.getByRole('button', { name: 'Franja' }).first());
       await g.escribe(page.getByLabel('Empieza, Lunes'), '09:00');
       await g.escribe(page.getByLabel('Termina, Lunes'), '13:00');

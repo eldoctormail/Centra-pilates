@@ -144,7 +144,7 @@ export function FamiliaClienta({ socioId, nombre, candidatas, puedeCambiar, onTo
               id={`familia-buscar-${socioId}`}
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar clienta"
+              placeholder="Buscar cliente"
               className="w-full rounded-lg border border-border bg-card px-3 py-2 text-[13px] outline-none focus:border-brand"
             />
             <select
@@ -153,7 +153,7 @@ export function FamiliaClienta({ socioId, nombre, candidatas, puedeCambiar, onTo
               aria-label="Clienta"
               className="w-full rounded-lg border border-border bg-card px-3 py-2 text-[13px]"
             >
-              <option value="">Elegí una clienta</option>
+              <option value="">Elegí un cliente</option>
               {opciones.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
             </select>
             <select
@@ -164,7 +164,7 @@ export function FamiliaClienta({ socioId, nombre, candidatas, puedeCambiar, onTo
             >
               {RELACIONES.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
-            <p className="text-[12px] text-muted-foreground">Si todavía no tiene ficha, creala primero desde Clientas (puede ser sin email).</p>
+            <p className="text-[12px] text-muted-foreground">Si todavía no tiene ficha, creala primero desde Clientes (puede ser sin email).</p>
             <div className="flex gap-2">
               <button type="button" disabled={!elegida || guardando} onClick={() => void agregar()} className="rounded-lg bg-brand px-3 py-1.5 text-[12.5px] font-semibold text-brand-foreground disabled:opacity-50">
                 {guardando ? 'Guardando…' : 'Agregar a la familia'}

@@ -257,7 +257,7 @@ export const CATEGORIAS: CategoriaPlan[] = [
       { nombre: 'Retos, logros y rachas', detalle: 'Para que el cliente vuelva sin que se lo tengas que recordar.', valor: porFeature('gamificacion') },
       // Argentina: el módulo de Marketing está prendido (MARKETING_MODULE_ENABLED = !ES, 7-dic-2026, Javier).
       ...(ES ? [] : [
-        { nombre: 'Campañas por email', detalle: 'Mandá novedades y promociones a un grupo de alumnas (activas, en riesgo, inactivas…).', valor: porFeature('marketing') },
+        { nombre: 'Campañas por email', detalle: 'Mandá novedades y promociones a un grupo de clientes (activas, en riesgo, inactivas…).', valor: porFeature('marketing') },
         { nombre: 'Disparadores de marketing', detalle: 'Mensajes automáticos (cumpleaños, pack agotado, cuota por vencer…) que encendés y apagás vos.', valor: porFeature('marketing') },
       ]),
     ],

@@ -76,7 +76,7 @@ export function validarDatosTransferencia(body: unknown): ValidacionTransferenci
     return { ok: false, error: 'El alias tiene entre 6 y 20 caracteres: letras, números, puntos o guiones.' };
   }
   if (cbu && !/^\d{22}$/.test(cbu)) return { ok: false, error: 'El CBU o CVU tiene 22 números.' };
-  if (!titular) return { ok: false, error: 'Poné a nombre de quién está la cuenta, para que tus alumnas lo comprueben al transferir.' };
+  if (!titular) return { ok: false, error: 'Poné a nombre de quién está la cuenta, para que tus clientes lo comprueben al transferir.' };
   if (titular.length > MAX_TITULAR) return { ok: false, error: `El titular puede tener hasta ${MAX_TITULAR} caracteres.` };
   if (banco.length > MAX_BANCO) return { ok: false, error: `El banco puede tener hasta ${MAX_BANCO} caracteres.` };
   return { ok: true, datos: { alias: alias || null, cbu: cbu || null, titular, banco: banco || null } };

@@ -254,7 +254,7 @@ function NotaSheet({ abierta, onClose, slug, socioId, clases, online, onGuardada
         rows={3} maxLength={MAX_CAMPO_NOTA} placeholder="Por ejemplo: 10 respiraciones costales al despertar, 2 series de puente de glúteos"
         style={{ ...CAMPO, resize: 'none' }} data-testid="nota-casa"
       />
-      <p className="t-meta" style={{ marginTop: 4 }}>Esto lo ve tu alumna en su app.</p>
+      <p className="t-meta" style={{ marginTop: 4 }}>Esto lo ve tu cliente en su app.</p>
 
       {error && (
         <p role="alert" style={{ margin: '12px 0 0', background: 'var(--destructive-soft)', color: 'var(--destructive-foreground)', borderRadius: 12, padding: '10px 13px', fontSize: 'var(--t-small)', fontWeight: 700 }}>

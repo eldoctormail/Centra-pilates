@@ -31,7 +31,7 @@ const GRUPOS: { seccion: string; tarjetas: (readonly [string, string])[] }[] = [
       ES
         ? ['Cobro con tarjeta (Stripe)', 'Cobrá packs y cuotas con tarjeta en tu propia cuenta de Stripe: el dinero entra directo en ella.']
         : ['Mercado Pago', 'Tus clientes pagan online y el dinero entra en tu cuenta. Se conecta en Apps e integraciones.'],
-      ['WhatsApp', ES ? 'Recordatorios y avisos desde tu número de WhatsApp Business.' : 'Escribile a tus alumnas desde tu WhatsApp con el mensaje ya escrito, o conectá WhatsApp Business para que los recordatorios salgan solos.'],
+      ['WhatsApp', ES ? 'Recordatorios y avisos desde tu número de WhatsApp Business.' : 'Escribile a tus clientes desde tu WhatsApp con el mensaje ya escrito, o conectá WhatsApp Business para que los recordatorios salgan solos.'],
       ['Google Calendar', 'Copiá las clases de las próximas 4 semanas a tu calendario al tocar «Sincronizar ahora»; no se actualiza solo.'],
       ['Zoom', 'Creá una reunión de Zoom para cada clase de los tipos marcados como online.'],
       ['Kisi', 'Abrí la puerta de tu estudio sola con cada check-in de tus clientes.'],

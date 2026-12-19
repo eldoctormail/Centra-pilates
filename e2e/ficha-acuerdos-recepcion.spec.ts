@@ -11,7 +11,7 @@ const DOC = (estado: string, extra: Record<string, unknown> = {}) => ({
   estado, firmadoEn: estado === 'firmado' ? '2026-12-10T10:00:00Z' : null, texto: 'Uso correcto de las máquinas.', hash: 'h1', ...extra,
 });
 
-test('la propietaria registra la firma de una clienta en recepción', async ({ page }) => {
+test('el propietario registra la firma de un cliente en recepción', async ({ page }) => {
   await montar(page);
   await page.route((u) => u.pathname === '/api/documentos-socio', (r) => json(r, { documentos: [] }));
   let firmado = false;

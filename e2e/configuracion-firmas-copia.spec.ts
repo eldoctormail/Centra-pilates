@@ -32,7 +32,7 @@ async function abrirFirma(page: Page) {
   await page.getByRole('button', { name: /Ana Pérez/ }).click();
 }
 
-test('la propietaria abre la copia imprimible de una firma en otra pestaña', async ({ page, context }) => {
+test('el propietario abre la copia imprimible de una firma en otra pestaña', async ({ page, context }) => {
   await panel(page);
   let pedidas = 0;
   await page.route('**/api/configuracion/firmas-acuerdos/f1/imprimir', r => {

@@ -27,7 +27,7 @@ const articulo: Articulo = {
     'cuántos reformers necesito para abrir un estudio',
   ],
   respuesta:
-    'En noviembre de 2026, una cama reformer de fabricante argentino se publica entre $1.700.000 y $4.200.000, así que seis máquinas van de unos $10 a $25 millones. A eso se suma el local: el alquiler comercial medio en CABA ronda $1,15 millones al mes, y entrar pide unos $2,3 millones entre primer mes y depósito. Después, cada mes, instructoras, servicios, impuestos y software.',
+    'En noviembre de 2026, una cama reformer de fabricante argentino se publica entre $1.700.000 y $4.200.000, así que seis máquinas van de unos $10 a $25 millones. A eso se suma el local: el alquiler comercial medio en CABA ronda $1,15 millones al mes, y entrar pide unos $2,3 millones entre primer mes y depósito. Después, cada mes, instructores, servicios, impuestos y software.',
   entradilla:
     'Las máquinas son la partida más grande, pero no la única: el local, la obra, los trámites y lo que cuesta cada mes deciden si el estudio aguanta los primeros meses. Acá tenés cada partida con precios publicados y su fecha, para armar tu propio presupuesto.',
   secciones: [
@@ -38,7 +38,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Separá siempre lo que pagás **una vez** (máquinas, entrada al local, obra, alta en los organismos) de lo que pagás **cada mes** (alquiler, sueldos u honorarios, servicios, impuestos, software). El primer grupo decide cuánto necesitás para abrir; el segundo, cuántas alumnas necesitás para no perder plata.',
+            'Separá siempre lo que pagás **una vez** (máquinas, entrada al local, obra, alta en los organismos) de lo que pagás **cada mes** (alquiler, sueldos u honorarios, servicios, impuestos, software). El primer grupo decide cuánto necesitás para abrir; el segundo, cuántos clientes necesitás para no perder plata.',
         },
         {
           t: 'lista',
@@ -77,7 +77,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La diferencia entre el más barato y el más caro es de más del doble por máquina. Antes de elegir solo por precio, probá la máquina: el carro, los resortes y el tapizado son lo que usan tus alumnas en cada clase, y lo que más se nota con el uso diario.',
+            'La diferencia entre el más barato y el más caro es de más del doble por máquina. Antes de elegir solo por precio, probá la máquina: el carro, los resortes y el tapizado son lo que usan tus clientes en cada clase, y lo que más se nota con el uso diario.',
         },
       ],
     },
@@ -147,7 +147,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La partida mensual más grande, después del local, es el equipo. Si contratás en relación de dependencia, el convenio de gimnasios (UTEDYC, CCT 738/16) fija en octubre de 2026 un básico de **$1.351.856 a $1.547.040 al mes** por 176 horas, según la categoría, más presentismo, antigüedad, aguinaldo y cargas sociales. Si tus instructoras facturan como monotributistas, pagás la hora que acuerden. El detalle está en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
+            'La partida mensual más grande, después del local, es el equipo. Si contratás en relación de dependencia, el convenio de gimnasios (UTEDYC, CCT 738/16) fija en octubre de 2026 un básico de **$1.351.856 a $1.547.040 al mes** por 176 horas, según la categoría, más presentismo, antigüedad, aguinaldo y cargas sociales. Si tus instructores facturan como monotributistas, pagás la hora que acuerden. El detalle está en [cuánto cobra un instructor de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates).',
         },
         {
           t: 'p',
@@ -157,7 +157,7 @@ const articulo: Articulo = {
         {
           t: 'llamada',
           texto:
-            'Con Centra tus alumnas reservan y pagan sus packs desde el teléfono, y ves qué clases se llenan y cuáles no desde el primer mes.',
+            'Con Centra tus clientes reservan y pagan sus packs desde el teléfono, y ves qué clases se llenan y cuáles no desde el primer mes.',
         },
       ],
     },
@@ -196,7 +196,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Cuántos reformers necesito para abrir?',
-      a: 'Depende del local y de cuántas alumnas querés por clase: cada reformer es un lugar. Hacé la cuenta al revés, desde los lugares que necesitás llenar para cubrir los gastos del mes, con la calculadora de este artículo.',
+      a: 'Depende del local y de cuántos clientes querés por clase: cada reformer es un lugar. Hacé la cuenta al revés, desde los lugares que necesitás llenar para cubrir los gastos del mes, con la calculadora de este artículo.',
     },
     {
       q: '¿Cuánto cuesta alquilar un local para un estudio en Buenos Aires?',
@@ -204,7 +204,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Tengo que pagar SADAIC si pongo música en clase?',
-      a: 'Si el estudio pasa música a sus alumnas, sí: SADAIC y AADI-CAPIF cobran a los gimnasios. La tarifa depende de la categoría del local; pedila por escrito.',
+      a: 'Si el estudio pasa música a sus clientes, sí: SADAIC y AADI-CAPIF cobran a los gimnasios. La tarifa depende de la categoría del local; pedila por escrito.',
     },
     {
       q: '¿Puedo empezar con mat y sin máquinas?',
@@ -234,7 +234,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Comprobá desde el primer mes si cada clase se paga',
     texto:
-      'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora) y cobra packs y abonos con Mercado Pago desde el primer día. Empezá gratis, sin tarjeta.',
+      'Centra te enseña la rentabilidad de cada clase (lo que ingresa menos lo que cuesta el instructor) y cobra packs y abonos con Mercado Pago desde el primer día. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Precios de reformers (iProfe, Xtend) del 27-nov-2026: con la inflación cambian cada pocas semanas, revisarlos en cada actualización.',

@@ -73,7 +73,7 @@ const FAQ = [
   {
     q: '¿Puedo cobrar online desde el primer día?',
     a: ES
-      ? 'Sí, en cuanto conectás tu cuenta de Stripe: los alumnas pagan con tarjeta, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.'
+      ? 'Sí, en cuanto conectás tu cuenta de Stripe: los clientes pagan con tarjeta, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.'
       : 'Sí, en cuanto conectás tu cuenta de Mercado Pago: los clientes pagan desde la app, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.',
   },
   {
@@ -131,7 +131,7 @@ export default function AbrirUnEstudioPage() {
           { hora: 'La semana de apertura', titulo: 'Las primeras reservas llegan solas', texto: 'Tus primeras clientes reservan desde el celular y, si una clase se llena, entran en la lista de espera.' },
           ES
             ? { hora: 'El primer mes', titulo: 'Los packs y las cuotas se cobran solos', texto: <>Con la tarjeta guardada y, si un cobro falla, se reintenta; por domiciliación, con la remesa SEPA que presentás en tu banco. Vos das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros recurrentes</Link>.</> }
-            : { hora: 'El primer mes', titulo: 'Los packs y las cuotas se pagan desde la app', texto: <>Cuando toca renovar, a la alumna le llega el aviso y paga con Mercado Pago. Vos das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros</Link>.</> },
+            : { hora: 'El primer mes', titulo: 'Los packs y las cuotas se pagan desde la app', texto: <>Cuando toca renovar, al cliente le llega el aviso y paga con Mercado Pago. Vos das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros</Link>.</> },
         ]}
       />
 
