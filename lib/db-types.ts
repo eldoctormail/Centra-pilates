@@ -5128,6 +5128,8 @@ export interface RowPerfilGlobal {
   titulo: string | null;
   visible_estudios: boolean;
   actualizado_en: string;
+  // migr 20261219120000.
+  clases_extra: number | null;
 }
 
 export interface RowActivacionEventos {
@@ -14454,6 +14456,7 @@ export type PerfilGlobalInsert = {
   titulo?: string | null | null;
   visible_estudios?: boolean | null;
   actualizado_en?: string | null;
+  clases_extra?: number | null | null;
 }
 
 export type PerfilGlobalUpdate = {
@@ -14463,6 +14466,7 @@ export type PerfilGlobalUpdate = {
   titulo?: string | null | null;
   visible_estudios?: boolean | null;
   actualizado_en?: string | null;
+  clases_extra?: number | null | null;
 }
 
 export type ActivacionEventosInsert = {
