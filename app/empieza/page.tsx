@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const VENTAJAS = [
   'Tus clientes reservan y cancelan solas desde el celular',
   'Los packs se descuentan solos y las cuotas se cobran con la tarjeta guardada',
-  'Si falla una instructora, Centra busca sustituta por vos',
+  'Si falla un instructor, Centra busca sustituta por vos',
 ];
 
 export default function EmpiezaPage() {

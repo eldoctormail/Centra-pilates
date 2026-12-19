@@ -174,7 +174,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c3.3', ruta: '/calendario', selector: 'calendario-vista', tipo: 'mira',
         titulo: 'Abrí una clase',
-        texto: 'Al tocar una clase ves quién viene, anotás a alguien, pasás lista, cambiás de instructora o la cancelás. Es la ficha de la clase.',
+        texto: 'Al tocar una clase ves quién viene, anotás a alguien, pasás lista, cambiás de instructor o la cancelás. Es la ficha de la clase.',
         accion: 'Mirá una clase en el calendario: al tocarla se abre su ficha.',
       },
       {
@@ -186,7 +186,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c3.5', ruta: '/citas', selector: 'citas-vista', tipo: 'mira',
         titulo: 'Turnos individuales',
-        texto: 'Sesiones de una en una con una instructora: una clase privada, una valoración. Los servicios que ofrecés se definen en Configuración → Mis clases y turnos.',
+        texto: 'Sesiones de una en una con un instructor: una clase privada, una valoración. Los servicios que ofrecés se definen en Configuración → Mis clases y turnos.',
         accion: 'Mirá cómo se ve la agenda de turnos.',
       },
     ],
@@ -194,7 +194,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
   {
     id: 'c4',
     titulo: 'Tus clientes',
-    paraQue: 'Para tener a quién venderle una tarifa: sin clientes no hay nada que asignar.',
+    paraQue: 'Para tener a quién venderle una tarifa: sin clientes no hay nado que asignar.',
     minutos: 5,
     aprendido: ['qué significa cada estado de un cliente', 'cómo dar de alta un cliente o traer las de otro programa', 'qué hay en su ficha'],
     pasos: [
@@ -320,31 +320,31 @@ export const CAPITULOS: readonly CapituloVisita[] = [
     titulo: 'Tu equipo',
     paraQue: 'Para que cada clase tenga a alguien que la dé, y saber qué pasa cuando alguien falta.',
     minutos: 4,
-    aprendido: ['quién ve qué en el panel', 'por qué toda clase necesita una instructora', 'cómo funcionan las sustituciones'],
+    aprendido: ['quién ve qué en el panel', 'por qué toda clase necesita un instructor', 'cómo funcionan las sustituciones'],
     pasos: [
       {
         id: 'c7.1', ruta: '/equipo', selector: 'equipo-vista', tipo: 'mira',
         titulo: 'Tu equipo',
-        texto: 'Propietaria, responsable de sede, recepción e instructoras, cada una con lo que le toca ver. Las instructoras no entran a este panel: trabajan desde la app de tu estudio.',
+        texto: 'Propietario, responsable de sede, recepción e instructores, cada una con lo que le toca ver. Los instructores no entran a este panel: trabajan desde la app de tu estudio.',
         accion: 'Mirá a quién tenés ahora en el equipo.',
       },
       {
         id: 'c7.2', ruta: '/equipo', selector: 'equipo-nuevo', tipo: 'hacer', hecho: 'instructores',
         titulo: 'Date de alta si das clase vos',
-        texto: 'Toda clase necesita a alguien asignado. Si das clase vos, agregate como instructora; si tenés equipo, invitalas con su email.',
-        accion: 'Tocá «Nuevo miembro» y agregá a tu primera instructora (vos, si das clase).',
+        texto: 'Toda clase necesita a alguien asignado. Si das clase vos, agregate como instructor; si tenés equipo, invitalas con su email.',
+        accion: 'Tocá «Nuevo miembro» y agregá a tu primer instructor (vos, si das clase).',
         accionSiYaLoTienes: 'Ya tenés equipo. Para agregar a alguien, usa «Nuevo miembro».',
       },
       {
         id: 'c7.3', ruta: '/equipo', selector: 'equipo-vista', tipo: 'mira',
         titulo: 'Su disponibilidad',
-        texto: 'Cada instructora marca cuándo puede trabajar. Así Centra sabe a quién proponer cuando hay una baja y no llama a quien no puede.',
-        accion: 'Mirá cómo aparece cada instructora en el equipo.',
+        texto: 'Cada instructor marca cuándo puede trabajar. Así Centra sabe a quién proponer cuando hay una baja y no llama a quien no puede.',
+        accion: 'Mirá cómo aparece cada instructor en el equipo.',
       },
       {
         id: 'c7.4', ruta: '/sustituciones', selector: 'sustituciones-vista', tipo: 'mira',
         titulo: 'Sustituciones',
-        texto: 'Cuando una instructora no puede venir, Centra propone quién la cubre y por qué. Vos das el visto bueno, o lo dejás en automático si preferís no enterarte.',
+        texto: 'Cuando un instructor no puede venir, Centra propone quién la cubre y por qué. Vos das el visto bueno, o lo dejás en automático si preferís no enterarte.',
         accion: 'Mirá cómo se ve una sustitución cuando la hay.',
       },
     ],

@@ -164,10 +164,10 @@ const ORDEN_CAMPOS = Object.keys(CAMPOS);
 // ── Quién ────────────────────────────────────────────────────────────────────
 
 const ROLES: Readonly<Record<string, string>> = {
-  PROPIETARIO: 'Propietaria',
+  PROPIETARIO: 'Propietario',
   MANAGER: 'Gerencia',
   RECEPCION: 'Recepción',
-  INSTRUCTOR: 'Instructora',
+  INSTRUCTOR: 'Instructor',
 };
 
 /**

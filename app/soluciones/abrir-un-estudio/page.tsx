@@ -73,8 +73,8 @@ const FAQ = [
   {
     q: '¿Puedo cobrar online desde el primer día?',
     a: ES
-      ? 'Sí, en cuanto conectás tu cuenta de Stripe: las alumnas pagan con tarjeta, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.'
-      : 'Sí, en cuanto conectás tu cuenta de Mercado Pago: las alumnas pagan desde la app, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.',
+      ? 'Sí, en cuanto conectás tu cuenta de Stripe: los alumnas pagan con tarjeta, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.'
+      : 'Sí, en cuanto conectás tu cuenta de Mercado Pago: los clientes pagan desde la app, el dinero va a tu cuenta y Centra no se queda comisión sobre lo que cobrás.',
   },
   {
     q: '¿Centra me ayuda con los trámites de apertura?',
@@ -119,7 +119,7 @@ export default function AbrirUnEstudioPage() {
           { cifra: '1 sesión', texto: 'Para tener tu horario, tus packs y tu app listos' },
         ]}
       >
-        Uno que esté listo antes que el local: un horario que tus alumnas puedan reservar desde el celular, packs y
+        Uno que esté listo antes que el local: un horario que tus clientes puedan reservar desde el celular, packs y
         cuotas que se cobren solos y una app con el nombre de tu estudio. Centra lo monta en tu primera sesión, es
         gratis mientras el estudio es pequeño y crece con vos cuando ya no lo es.
       </ResumenSolucion>
@@ -128,7 +128,7 @@ export default function AbrirUnEstudioPage() {
         titulo="Las semanas en que abrís"
         items={[
           { hora: 'Antes de abrir', titulo: 'Publicás tu horario', texto: 'Creas tus clases, tus salas y tus packs, y compartís el enlace de tu página de reservas en Instagram o en WhatsApp.' },
-          { hora: 'La semana de apertura', titulo: 'Las primeras reservas llegan solas', texto: 'Tus primeras alumnas reservan desde el celular y, si una clase se llena, entran en la lista de espera.' },
+          { hora: 'La semana de apertura', titulo: 'Las primeras reservas llegan solas', texto: 'Tus primeras clientes reservan desde el celular y, si una clase se llena, entran en la lista de espera.' },
           ES
             ? { hora: 'El primer mes', titulo: 'Los packs y las cuotas se cobran solos', texto: <>Con la tarjeta guardada y, si un cobro falla, se reintenta; por domiciliación, con la remesa SEPA que presentás en tu banco. Vos das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros recurrentes</Link>.</> }
             : { hora: 'El primer mes', titulo: 'Los packs y las cuotas se pagan desde la app', texto: <>Cuando toca renovar, a la alumna le llega el aviso y paga con Mercado Pago. Vos das las clases. Más en <Link href="/funcionalidades/cobros-recurrentes">cobros</Link>.</> },
@@ -138,7 +138,7 @@ export default function AbrirUnEstudioPage() {
       <FilaProducto
         eyebrow="Tu horario"
         titulo="Tu horario, listo en tu primera sesión"
-        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos alumnas en lista de espera.', contenido: <AgendaDia /> }}
+        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos clientes en lista de espera.', contenido: <AgendaDia /> }}
         puntos={[
           'Clases semanales que programás una vez',
           'Aforo por sala y lista de espera automática',
@@ -152,16 +152,16 @@ export default function AbrirUnEstudioPage() {
       <FilaProducto
         invertida
         eyebrow="Tu app"
-        titulo="Tu estudio, en el celular de tus primeras alumnas"
-        pieza={{ descripcion: 'La app de una alumna con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio y accesos a su actividad, su pack y su perfil.', contenido: <AppAlumna />, movil: true }}
+        titulo="Tu estudio, en el celular de tus primeras clientes"
+        pieza={{ descripcion: 'La app de un cliente con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio y accesos a su actividad, su pack y su perfil.', contenido: <AppAlumna />, movil: true }}
         puntos={[
           'Con tu nombre, tu icono y tus colores',
           'En todos los planes, también en el gratuito',
           'Sin pasar por ninguna tienda de aplicaciones',
         ]}
-        enlace={{ href: '/funcionalidades/app-para-alumnas', texto: 'La app de tus alumnas' }}
+        enlace={{ href: '/funcionalidades/app-para-alumnas', texto: 'La app de tus clientes' }}
       >
-        <p>Tus alumnas la agregan a la pantalla de inicio desde el navegador. Desde ahí reservan, cancelan, compran su pack y ven sus próximas clases.</p>
+        <p>Tus clientes la agregan a la pantalla de inicio desde el navegador. Desde ahí reservan, cancelan, compran su pack y ven sus próximas clases.</p>
       </FilaProducto>
 
       <FilaProducto

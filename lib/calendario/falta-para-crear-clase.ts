@@ -30,8 +30,8 @@ export function faltaParaCrearClase(p: {
     if (!p.haySalas) porCrear.push({ texto: 'Todavía no tenés ninguna sala.', enlace: 'Creala en Configuración', href: '/configuracion?tab=estudio&abrir=salas' });
   }
   if (!p.instructorId && p.exigeInstructora) {
-    faltan.push(p.hayInstructoras ? 'elegir la instructora' : 'una instructora');
-    if (!p.hayInstructoras) porCrear.push({ texto: 'Todavía no tenés ninguna instructora en tu equipo.', enlace: 'Agregala en Equipo', href: '/equipo?nuevo=1' });
+    faltan.push(p.hayInstructoras ? 'elegir el instructor' : 'un instructor');
+    if (!p.hayInstructoras) porCrear.push({ texto: 'Todavía no tenés ningún instructor en tu equipo.', enlace: 'Agregala en Equipo', href: '/equipo?nuevo=1' });
   }
   return faltan.length === 0 ? null : { faltan, porCrear };
 }

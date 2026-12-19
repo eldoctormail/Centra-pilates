@@ -571,7 +571,7 @@ export function validarFilas(
 export type CampoMembresia = 'email' | 'plan' | 'sesiones' | 'fecha_inicio' | 'fecha_fin' | 'estado';
 
 export const CAMPOS_MEMBRESIA: CampoMeta2[] = [
-  { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
+  { campo: 'email', etiqueta: 'Email del cliente', obligatorio: true },
   { campo: 'plan', etiqueta: 'Plan / Tarifa', obligatorio: true },
   { campo: 'sesiones', etiqueta: 'Sesiones restantes (pack)', obligatorio: false },
   { campo: 'fecha_inicio', etiqueta: 'Fecha de inicio', obligatorio: false },
@@ -698,7 +698,7 @@ export function validarFilasMembresia(
     const datos: FilaMembresia = { email, plan, sesiones, fechaInicio, fechaFin, estado };
     const base = { fila: i + 1, datos };
 
-    if (!emailRaw) return { ...base, estado: 'error' as const, motivo: 'Falta el email de la socia' };
+    if (!emailRaw) return { ...base, estado: 'error' as const, motivo: 'Falta el email del cliente' };
     if (!emailValido(emailRaw)) return { ...base, estado: 'error' as const, motivo: 'Email no válido' };
     if (!plan) return { ...base, estado: 'error' as const, motivo: 'Falta el plan' };
     // Antes esta fila entraba con el bono ENTERO del plan. Mejor no importarla y
@@ -724,7 +724,7 @@ export type CampoPlazaFija = 'email' | 'dia_semana' | 'hora_inicio' | 'sala' | '
 interface CampoMetaPlaza { campo: CampoPlazaFija; etiqueta: string; obligatorio: boolean }
 
 export const CAMPOS_PLAZA_FIJA: CampoMetaPlaza[] = [
-  { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
+  { campo: 'email', etiqueta: 'Email del cliente', obligatorio: true },
   { campo: 'dia_semana', etiqueta: 'Día de la semana', obligatorio: true },
   { campo: 'hora_inicio', etiqueta: 'Hora', obligatorio: true },
   { campo: 'sala', etiqueta: 'Sala', obligatorio: true },
@@ -780,7 +780,7 @@ export function validarFilasPlazaFija(
 
     const datos: FilaPlazaFija = { email, diaSemana, horaInicio, sala, vigenciaDesde };
     const base = { fila: i + 1, datos };
-    if (!emailRaw) return { ...base, estado: 'error' as const, motivo: 'Falta el email de la socia' };
+    if (!emailRaw) return { ...base, estado: 'error' as const, motivo: 'Falta el email del cliente' };
     if (!emailValido(emailRaw)) return { ...base, estado: 'error' as const, motivo: 'Email no válido' };
     if (diaSemana === null) return { ...base, estado: 'error' as const, motivo: 'Día de la semana no reconocido' };
     if (!horaInicio) return { ...base, estado: 'error' as const, motivo: 'Hora no válida' };
@@ -798,7 +798,7 @@ export type CampoRecuperacion = 'email' | 'cantidad' | 'caduca_el' | 'motivo';
 interface CampoMetaRecuperacion { campo: CampoRecuperacion; etiqueta: string; obligatorio: boolean }
 
 export const CAMPOS_RECUPERACION: CampoMetaRecuperacion[] = [
-  { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
+  { campo: 'email', etiqueta: 'Email del cliente', obligatorio: true },
   { campo: 'cantidad', etiqueta: 'Cuántas (opcional, por defecto 1)', obligatorio: false },
   { campo: 'caduca_el', etiqueta: 'Caduca el (opcional)', obligatorio: false },
   { campo: 'motivo', etiqueta: 'Motivo (opcional)', obligatorio: false },
@@ -865,7 +865,7 @@ export function validarFilasRecuperacion(
 
     const datos: FilaRecuperacion = { email: emailRaw.toLowerCase(), cantidad, caducaEl, motivo: motivo || null };
     const base = { fila: i + 1, datos };
-    if (!emailRaw) return { ...base, estado: 'error' as const, motivo: 'Falta el email de la socia' };
+    if (!emailRaw) return { ...base, estado: 'error' as const, motivo: 'Falta el email del cliente' };
     if (!emailValido(emailRaw)) return { ...base, estado: 'error' as const, motivo: 'Email no válido' };
     // Ilegible ≠ vacío: una celda que no se entiende va a cuarentena, nunca se
     // convierte en un 1 por defecto — inventarse el saldo es el bug que ya
@@ -907,7 +907,7 @@ export const CAMPOS_CLASE: CampoMetaClase[] = [
   { campo: 'dia_semana', etiqueta: 'Día de la semana (si es recurrente)', obligatorio: false },
   { campo: 'hora_fin', etiqueta: 'Hora de fin', obligatorio: false },
   { campo: 'duracion', etiqueta: 'Duración (min)', obligatorio: false },
-  { campo: 'instructor', etiqueta: 'Instructora', obligatorio: false },
+  { campo: 'instructor', etiqueta: 'Instructor', obligatorio: false },
   { campo: 'sala', etiqueta: 'Sala', obligatorio: false },
   { campo: 'aforo', etiqueta: 'Aforo / lugares', obligatorio: false },
 ];
@@ -1053,7 +1053,7 @@ export type CampoReserva = 'email' | 'clase' | 'fecha' | 'hora_inicio' | 'estado
 interface CampoMetaReserva { campo: CampoReserva; etiqueta: string; obligatorio: boolean }
 
 export const CAMPOS_RESERVA: CampoMetaReserva[] = [
-  { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
+  { campo: 'email', etiqueta: 'Email del cliente', obligatorio: true },
   { campo: 'clase', etiqueta: 'Clase', obligatorio: true },
   { campo: 'fecha', etiqueta: 'Fecha de la clase', obligatorio: true },
   { campo: 'hora_inicio', etiqueta: 'Hora de inicio', obligatorio: true },
@@ -1119,7 +1119,7 @@ export function validarFilasReserva(
     const datos: FilaReserva = { email, clase, fecha: fecha ?? '', horaInicio: horaInicio ?? '', estado };
     const err = (motivo: string): FilaReservaValidada => ({ fila: i + 1, datos, estado: 'error', motivo });
 
-    if (!email) return err('Falta el email de la socia');
+    if (!email) return err('Falta el email del cliente');
     if (!emailValido(email)) return err('El email no es válido');
     if (!clase) return err('Falta el nombre de la clase');
     if (!fecha) return err('Falta la fecha o no se entiende');
@@ -1140,12 +1140,12 @@ export type CampoCita = 'email' | 'servicio' | 'fecha' | 'hora_inicio' | 'duraci
 interface CampoMetaCita { campo: CampoCita; etiqueta: string; obligatorio: boolean }
 
 export const CAMPOS_CITA: CampoMetaCita[] = [
-  { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
+  { campo: 'email', etiqueta: 'Email del cliente', obligatorio: true },
   { campo: 'fecha', etiqueta: 'Fecha', obligatorio: true },
   { campo: 'hora_inicio', etiqueta: 'Hora de inicio', obligatorio: true },
   { campo: 'servicio', etiqueta: 'Servicio / tipo de turno', obligatorio: false },
   { campo: 'duracion', etiqueta: 'Duración (min)', obligatorio: false },
-  { campo: 'instructor', etiqueta: 'Instructora', obligatorio: false },
+  { campo: 'instructor', etiqueta: 'Instructor', obligatorio: false },
   { campo: 'estado', etiqueta: 'Estado', obligatorio: false },
   { campo: 'precio', etiqueta: 'Precio', obligatorio: false },
 ];
@@ -1242,7 +1242,7 @@ export function validarFilasCita(
     };
 
     const err = (motivo: string): FilaCitaValidada => ({ fila: i + 1, datos, estado: 'error', motivo });
-    if (!email) return err('Falta el email de la socia');
+    if (!email) return err('Falta el email del cliente');
     if (!emailValido(email)) return err('El email no es válido');
     if (!fecha) return err('Falta la fecha o no se entiende');
     if (!horaInicio) return err('Falta la hora de inicio o no se entiende');
@@ -1261,7 +1261,7 @@ export type CampoPago = 'email' | 'fecha' | 'concepto' | 'importe' | 'medio_pago
 interface CampoMetaPago { campo: CampoPago; etiqueta: string; obligatorio: boolean }
 
 export const CAMPOS_PAGO: CampoMetaPago[] = [
-  { campo: 'email', etiqueta: 'Email de la socia', obligatorio: true },
+  { campo: 'email', etiqueta: 'Email del cliente', obligatorio: true },
   { campo: 'fecha', etiqueta: 'Fecha del pago', obligatorio: true },
   { campo: 'importe', etiqueta: 'Importe', obligatorio: true },
   { campo: 'concepto', etiqueta: 'Concepto', obligatorio: false },
@@ -1317,7 +1317,7 @@ export function validarFilasPago(
     };
 
     const err = (motivo: string): FilaPagoValidada => ({ fila: i + 1, datos, estado: 'error', motivo });
-    if (!email) return err('Falta el email de la socia');
+    if (!email) return err('Falta el email del cliente');
     if (!emailValido(email)) return err('El email no es válido');
     if (!fecha) return err('Falta la fecha o no se entiende');
     if (importe === null) return err('Falta el importe o no se entiende');

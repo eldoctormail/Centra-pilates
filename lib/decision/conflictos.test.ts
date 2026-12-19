@@ -23,7 +23,7 @@ test('detectarConflictos: ABRIR_SESION e FUSIONAR_SESIONES sobre la misma sala s
   assert.ok(String(resultado[1].datosUsados.conflictoCon).includes('Abrí otra clase'));
 });
 
-test('detectarConflictos: ABRIR_SESION y MOVER_HORARIO comparten instructora → se marcan', () => {
+test('detectarConflictos: ABRIR_SESION y MOVER_HORARIO comparten instructor → se marcan', () => {
   const abrir = candidata({ especialista: 'INGRESOS', tipo: 'ABRIR_SESION', tituloMotor: 'Abrí otra clase', instructorId: 'ins-1' });
   const mover = candidata({ especialista: 'AGENDA', tipo: 'MOVER_HORARIO', tituloMotor: 'Movela de hora', instructorId: 'ins-1' });
   const resultado = detectarConflictos([abrir, mover]);

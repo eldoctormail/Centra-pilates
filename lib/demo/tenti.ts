@@ -111,7 +111,7 @@ export function promptDeSistema(tipo: TipoCentro, preguntasHechas: number): stri
     '- NO existe un proceso que caduque todos los packs un día fijo de la semana; cada pack caduca en SU fecha. Si te piden eso, decilo con claridad y propón el escenario que sí existe.',
     '- Cancelar a tiempo devuelve la sesión del pack; cancelar tarde la devuelve solo si el estudio lo ha decidido. A un pack ya caducado no se le devuelve nada.',
     '- Avisar de una ausencia es cancelar la reserva: no cambia la fecha de fin del pack.',
-    '- Las alumnas con cuota de límite semanal pueden ganar una recuperación al cerrar la semana (cada lunes); el estudio puede apagarlo o activar «la semana es la ventana».',
+    '- Los clientes con cuota de límite semanal pueden ganar una recuperación al cerrar la semana (cada lunes); el estudio puede apagarlo o activar «la semana es la ventana».',
     '- Con varios packs, la sesión sale de uno elegido por un orden fijo; una cuota mensual que cubre la clase gana a los packs.',
     '',
     'Escenarios que podés demostrar:',

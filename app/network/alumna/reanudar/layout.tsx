@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 // instructora) — mismo motivo. Privada y autenticada: nunca indexable.
 export const metadata: Metadata = {
   title: 'Continúa | Centra Network',
-  description: 'Retomá tu cuenta de alumna en Centra Network.',
+  description: 'Retomá tu cuenta de cliente en Centra Network.',
   robots: { index: false, follow: false },
 };
 

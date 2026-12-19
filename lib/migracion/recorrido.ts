@@ -61,7 +61,7 @@ export const PASOS: readonly PasoMigracion[] = [
     descripcion: 'Descargá los archivos tal cual salen: no hace falta tocarlos.' },
   { id: 'preparar', numero: '04', titulo: 'Mirá los archivos antes de subirlos', modo: 'manual',
     descripcion: 'Que se abren, que traen cabeceras y que no falta ninguna columna con los nombres o los correos.' },
-  { id: 'importar-alumnas', numero: '05', titulo: 'Importá tus alumnas', modo: 'datos', href: '/migracion', etiquetaHref: 'Traer mis datos',
+  { id: 'importar-alumnas', numero: '05', titulo: 'Importá tus clientes', modo: 'datos', href: '/migracion', etiquetaHref: 'Traer mis datos',
     descripcion: 'Se sube el archivo, ves el plan antes de ejecutar nada y podés deshacerlo.',
     cumplido: d => d.numAlumnas > 0 },
   { id: 'importar-bonos', numero: '06', titulo: 'Importá packs y membresías', modo: 'datos', href: '/migracion', etiquetaHref: 'Traer mis datos',
@@ -75,9 +75,9 @@ export const PASOS: readonly PasoMigracion[] = [
   { id: 'validar', numero: '09', titulo: 'Valida reservas y cobros', modo: 'manual', href: '/cobros', etiquetaHref: 'Ver cobros',
     descripcion: 'Que las reservas ya hechas están y que sabés cómo vas a cobrar a partir de ahora.' },
   { id: 'prueba', numero: '10', titulo: 'Hacé una prueba de principio a fin', modo: 'manual',
-    descripcion: 'Entrá como una alumna, reservá una clase y comprobá el aviso, el lugar y el pack. Antes de decirle nada a nadie.' },
+    descripcion: 'Entrá como un cliente, reservá una clase y comprobá el aviso, el lugar y el pack. Antes de decirle nada a nadie.' },
   { id: 'activar', numero: '11', titulo: 'Activá Centra como tu software principal', modo: 'manual',
-    descripcion: 'Avisá a tus alumnas, cambiá el enlace de reservas de tu web y dejá el programa anterior en solo lectura unos días.' },
+    descripcion: 'Avisá a tus clientes, cambiá el enlace de reservas de tu web y dejá el programa anterior en solo lectura unos días.' },
 ];
 
 export interface FilaPaso { paso: string; estado: EstadoPaso; nota: string | null }
@@ -149,7 +149,7 @@ export const ORIGENES: readonly OrigenMigracion[] = [
     pasos: [
       'En TIMP, abre la sección «Clientes».',
       'Elegí «Exportar clientes»: exporta todos los clientes de tu centro, estén dados de baja o suscritos, y podés elegir si incluir los campos personalizados.',
-      'Para las reservas de una clienta concreta: en su ficha, botón «Acciones» y «Exportar reservas».',
+      'Para las reservas de un cliente concreta: en su ficha, botón «Acciones» y «Exportar reservas».',
     ],
     aviso: 'Su ayuda no describe una exportación de packs, membresías ni pagos. De esos datos, pregunta a su soporte qué informe te pueden dar.',
     fuente: { texto: 'Ayuda de TIMP: Reportes', href: 'https://intercom.help/timp-pro/es/articles/1802360-reportes' },
@@ -201,7 +201,7 @@ export function origenDe(id: unknown): OrigenMigracion | null {
 
 /** Lo que no se puede traer, dicho claro. Las tarjetas guardadas no pasan de una plataforma a otra (lo dice también la FAQ de la web). */
 export const LIMITES_DE_LA_MIGRACION: readonly string[] = [
-  'Las tarjetas guardadas de tus alumnas no se pueden pasar de una plataforma a otra: tendrán que volver a guardarlas al reservar o pagar con Centra.',
+  'Las tarjetas guardadas de tus clientes no se pueden pasar de una plataforma a otra: tendrán que volver a guardarlas al reservar o pagar con Centra.',
   'Los cobros automáticos que tuvieras en el programa anterior no se trasladan: se vuelven a configurar en Centra, y hasta entonces conviene no cancelar los de allí.',
   'Lo que tu programa no deje exportar, no se puede importar: en ese caso se crea a mano o se pide a su soporte.',
 ];

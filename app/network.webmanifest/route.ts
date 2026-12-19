@@ -23,7 +23,7 @@ export async function GET() {
     {
       name: 'Centra Network',
       short_name: 'Network',
-      description: 'Tu autoservicio de alumna en Centra Network: favoritos, mensajes y solicitudes.',
+      description: 'Tu autoservicio de cliente en Centra Network: favoritos, mensajes y solicitudes.',
       start_url: '/network/alumna/inicio',
       scope: '/network',
       display: 'standalone',

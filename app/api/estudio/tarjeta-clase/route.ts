@@ -27,7 +27,7 @@ export const dynamic = 'force-dynamic';
 export async function PUT(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (sesion.rol !== 'PROPIETARIO') return NextResponse.json({ error: 'Solo la propietaria puede cambiar esto' }, { status: 403 });
+  if (sesion.rol !== 'PROPIETARIO') return NextResponse.json({ error: 'Solo el propietario puede cambiar esto' }, { status: 403 });
   if (!tarjetaClaseEncendida(sesion.studioId)) return NextResponse.json({ error: 'No disponible' }, { status: 404 });
   if (req.nextUrl.searchParams.get('estudio') !== sesion.studioId) {
     return NextResponse.json({ error: 'Cambiaste de sede en otra pestaña: recargá la página y volvé a guardar.' }, { status: 409 });

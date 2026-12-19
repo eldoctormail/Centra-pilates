@@ -17,9 +17,9 @@ export const SEDE_A = ES ? 'Gràcia' : 'Palermo';
 export const SEDE_B = ES ? 'Eixample' : 'Belgrano';
 export const SEDE_C = ES ? 'Sant Cugat' : 'Vicente López';
 const SEDES = [
-  { n: SEDE_A, rol: 'Propietaria', activa: true },
+  { n: SEDE_A, rol: 'Propietario', activa: true },
   { n: SEDE_B, rol: 'Gerencia', activa: false },
-  { n: SEDE_C, rol: 'Instructora', activa: false },
+  { n: SEDE_C, rol: 'Instructor', activa: false },
 ];
 
 export function SelectorDeSede() {
@@ -43,7 +43,7 @@ export function SelectorDeSede() {
         ))}
       </div>
       <p style={{ margin: '15px 0 0', fontSize: 12, lineHeight: 1.5, color: 'rgba(255,255,255,.5)' }}>
-        El rol va junto al nombre a propósito: podés ser propietaria en una sede y solo instructora en otra, y cambiar de
+        El rol va junto al nombre a propósito: podés ser propietario en una sede y solo instructor en otra, y cambiar de
         sede cambia lo que podés hacer.
       </p>
     </PanelOscuro>
@@ -51,7 +51,7 @@ export function SelectorDeSede() {
 }
 
 const FILAS: [string, string, string][] = [
-  ['Alumnas, reservas y cobros', 'Por sede', 'Cada centro solo ve lo suyo'],
+  ['Clientes, reservas y cobros', 'Por sede', 'Cada centro solo ve lo suyo'],
   ['Clases, salas y horario', 'Por sede', 'Nada que compartir entre centros'],
   ['Facturación y numeración', 'Por sede', 'Series independientes'],
   ['Equipo y tarifas', 'Por sede', 'La misma persona, condiciones distintas'],
@@ -63,7 +63,7 @@ export function QueSeCompartYQueNo() {
   return (
     <PanelClaro
       titulo="Qué es de cada sede y qué es de la cadena"
-      nota="La línea está donde tiene sentido operativo: los datos de las alumnas no cruzan de centro, pero no vas a configurar tres veces el mismo menú."
+      nota="La línea está donde tiene sentido operativo: los datos de los clientes no cruzan de centro, pero no vas a configurar tres veces el mismo menú."
     >
       <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <table style={{ width: '100%', minWidth: 520, borderCollapse: 'separate', borderSpacing: 0, fontSize: 13.5 }}>
@@ -97,13 +97,13 @@ export function QueSeCompartYQueNo() {
 export function InstructoraEnDosSedes() {
   return (
     <PanelClaro
-      titulo="La misma instructora, dos condiciones"
+      titulo="El mismo instructor, dos condiciones"
       nota="No es una tabla puente sobre una ficha compartida: es una ficha por sede, y por eso pueden diferir en todo. Lo que las une es su cuenta, para que entre una sola vez."
     >
       <div className="mc-dos" style={{ display: 'grid', gap: 14 }}>
         {[
           { sede: SEDE_A, rol: 'Gerencia', tarifa: `${muestra(38)}/h`, dispo: 'Lunes a viernes, mañanas', c: '#214E36' },
-          { sede: SEDE_C, rol: 'Instructora', tarifa: `${muestra(32)}/h`, dispo: 'Martes y jueves, tardes', c: '#3E7C86' },
+          { sede: SEDE_C, rol: 'Instructor', tarifa: `${muestra(32)}/h`, dispo: 'Martes y jueves, tardes', c: '#3E7C86' },
         ].map((s) => (
           <div key={s.sede} style={{ background: '#F4F9F6', border: '1px solid #E3EEE8', borderRadius: 14, padding: '17px 18px', borderTop: `3px solid ${s.c}` }}>
             <div style={{ fontSize: 15.5, fontWeight: 800, letterSpacing: '-.02em', marginBottom: 12 }}>{s.sede}</div>

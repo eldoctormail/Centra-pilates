@@ -113,7 +113,7 @@ export default function SustitucionesPage() {
   const [autonomiaOk, setAutonomiaOk] = useState(false);      // plan incluye autónomo/vacaciones
   const panelNuevo = usePanelNuevo();
 
-  const nombreInstructor = (id: string | null) => instructores.find(i => i.id === id)?.nombre ?? 'Instructora';
+  const nombreInstructor = (id: string | null) => instructores.find(i => i.id === id)?.nombre ?? 'Instructor';
   const tipoDe = (id: string | null | undefined) => tiposClase.find(t => t.id === id);
 
   async function recargar() {
@@ -425,8 +425,8 @@ export default function SustitucionesPage() {
                 <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
                   <Users size={14} className="shrink-0" aria-hidden />
                   {avisar
-                    ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide la propietaria o la gerencia.'
-                    : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide la propietaria o la gerencia.'}
+                    ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'
+                    : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'}
                 </p>
               )}
             </div>
@@ -452,8 +452,8 @@ export default function SustitucionesPage() {
         <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
           <Users size={14} className="shrink-0" aria-hidden />
           {avisar
-            ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide la propietaria o la gerencia.'
-            : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide la propietaria o la gerencia.'}
+            ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'
+            : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'}
         </p>
       ))}
 
@@ -554,7 +554,7 @@ export default function SustitucionesPage() {
           tono="verde"
           Icono={UserCheck}
           titulo="Ninguna baja ahora mismo"
-          texto="Cuando una instructora no pueda dar una clase, marcala acá y te propondremos a quién avisar, con sus motivos."
+          texto="Cuando un instructor no pueda dar una clase, marcala acá y te propondremos a quién avisar, con sus motivos."
           ejemplos={[
             { accion: 'Te propone sustitutas', cuando: 'según si están libres, si conocen la clase y cuántas horas llevan.' },
             { accion: 'Las avisa por vos', cuando: 'en Asistido, Autónomo o Vacaciones.' },
@@ -566,7 +566,7 @@ export default function SustitucionesPage() {
         <EmptyState escena="agenda"
           icono={Sparkles}
           titulo="Ninguna baja ahora mismo"
-          descripcion="Cuando una instructora no pueda dar una clase, marcala acá y te propondremos a quién avisar — con sus motivos, sin números."
+          descripcion="Cuando un instructor no pueda dar una clase, marcala acá y te propondremos a quién avisar — con sus motivos, sin números."
           cta={{ label: 'Marcar una baja', onClick: () => setNuevaBaja(true), icono: Plus }}
         />
       ) : (
@@ -681,7 +681,7 @@ function ReprogramarDialog({ s, avisarActivo, enProceso, onClose, onConfirm }: {
           <DialogTitle>Reprogramar la clase</DialogTitle>
         </DialogHeader>
         <p className="text-[13px] text-muted-foreground -mt-1">
-          La clase se mueve al hueco nuevo con la misma duración y su instructora original.{' '}
+          La clase se mueve al hueco nuevo con la misma duración y su instructor original.{' '}
           {avisarActivo
             ? 'Los clientes anotados recibirán el cambio por email y en su app, y mantienen su lugar.'
             : 'El aviso a los clientes está desactivado: no les llegará ni email ni aviso en su app.'}
@@ -987,7 +987,7 @@ function SustitucionCard({
                   <p className="text-[18px] font-extrabold text-foreground leading-tight truncate">{hero.nombre}</p>
                   <Estrellas val={valoraciones[hero.instructor_id]} />
                 </div>
-                <p className="text-[13px] font-semibold text-brand-secondary">Instructora de {esp}</p>
+                <p className="text-[13px] font-semibold text-brand-secondary">Instructor de {esp}</p>
               </div>
             </div>
 
@@ -1279,7 +1279,7 @@ function PropuestasNetwork({ s, tipoClase, destacada = false, bloqueada = false,
         onOpenChange={abierto => { if (!abierto) setAAsignar(null); }}
         titulo="¿Le asignás la clase?"
         descripcion={aAsignar
-          ? `${aAsignar.nombre} pasa a dar la clase del ${fmtClase(s.sesiones?.inicio).toLowerCase()}. Ya está en tu equipo: la verás en Equipo y en la liquidación como a cualquier otra instructora.`
+          ? `${aAsignar.nombre} pasa a dar la clase del ${fmtClase(s.sesiones?.inicio).toLowerCase()}. Ya está en tu equipo: la verás en Equipo y en la liquidación como a cualquier otro instructor.`
           : undefined}
         textoConfirmar="Asignar la clase"
         onConfirm={() => { const a = aAsignar; setAAsignar(null); if (a) void asignar(a.perfilId, a.nombre, a.instructorId); }}
@@ -1663,14 +1663,14 @@ function NuevaBajaDialog({
           <DialogTitle>Marcar una baja</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">Elegí las clases que se quedan sin instructora (podés marcar varias: busca su nombre y toca «Elegir todas»). Te propondremos a quién avisar al instante.</p>
+          <p className="text-sm text-muted-foreground">Elegí las clases que se quedan sin instructor (podés marcar varias: busca su nombre y toca «Elegir todas»). Te propondremos a quién avisar al instante.</p>
           {proximasTodas.length > 8 && (
             <input
               type="search"
               value={busquedaClase}
               onChange={e => setBusquedaClase(e.target.value)}
-              placeholder="Buscar por clase, instructora o día…"
-              aria-label="Buscar la clase que se queda sin instructora"
+              placeholder="Buscar por clase, instructor o día…"
+              aria-label="Buscar la clase que se queda sin instructor"
               className="w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all"
             />
           )}
@@ -1701,7 +1701,7 @@ function NuevaBajaDialog({
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: t?.color ?? '#94A3B8' }} />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-bold text-foreground truncate">{t?.nombre ?? 'Clase'} · <span className="font-medium text-muted-foreground">{fmtClase(s.inicio)}</span></p>
-                    <p className="text-[11px] text-muted-foreground">{ins?.nombre ?? 'Sin instructora'}</p>
+                    <p className="text-[11px] text-muted-foreground">{ins?.nombre ?? 'Sin instructor'}</p>
                   </div>
                   {sel && <Check size={16} className="text-brand-medio shrink-0" />}
                 </button>
@@ -1709,7 +1709,7 @@ function NuevaBajaDialog({
             })}
             {ocultas > 0 && (
               <p className="text-[11px] text-muted-foreground py-2 text-center">
-                Y {ocultas} clase{ocultas === 1 ? '' : 's'} más. Escribe el día o la instructora para encontrarla.
+                Y {ocultas} clase{ocultas === 1 ? '' : 's'} más. Escribe el día o el instructor para encontrarla.
               </p>
             )}
           </div>

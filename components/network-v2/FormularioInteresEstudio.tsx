@@ -71,7 +71,7 @@ export function FormularioInteresEstudio({
       </div>
       {variante === 'completo' && (
         <textarea
-          name="mensaje" rows={2} placeholder="¿Qué tipo de instructora necesitás? (especialidad, horario, sustitución puntual…)"
+          name="mensaje" rows={2} placeholder="¿Qué tipo de instructor necesitás? (especialidad, horario, sustitución puntual…)"
           className={inputCls} style={inputStyle}
         />
       )}

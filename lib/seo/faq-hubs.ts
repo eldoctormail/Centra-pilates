@@ -46,7 +46,7 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
   {
     // Fuente: /funcionalidades/bonos-y-membresias (primera pregunta) y
     // /soluciones/estudio-de-pilates-reformer (cobrar distinto reformer y mat).
-    q: '¿Puede una alumna tener un pack y una cuota a la vez?',
+    q: '¿Puede un cliente tener un pack y una cuota a la vez?',
     a: 'Sí, y es más común de lo que parece: la cuota mensual para el mat y un pack suelto para el reformer, por ejemplo. Cada plan cubre los tipos de clase que le digas y, al reservar, se usa el que corresponda.',
   },
   {
@@ -56,7 +56,7 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
       ? '¿Puedo cobrar con tarjeta y por domiciliación SEPA? ¿Se lleva Centra comisión?'
       : '¿Puedo cobrar online y en el mostrador? ¿Se lleva Centra comisión?',
     a: ES
-      ? 'Sí a las dos cosas, y Centra no agrega comisión propia. La tarjeta se cobra desde tu cuenta de Stripe, y lo único que pagás aparte es la comisión de Stripe. Para la domiciliación, Centra genera la remesa SEPA (el cuaderno 19.14 de tu banco) con los recibos del periodo y guarda los mandatos de tus alumnas; la presentás vos en tu banco.'
+      ? 'Sí a las dos cosas, y Centra no agrega comisión propia. La tarjeta se cobra desde tu cuenta de Stripe, y lo único que pagás aparte es la comisión de Stripe. Para la domiciliación, Centra genera la remesa SEPA (el cuaderno 19.14 de tu banco) con los recibos del periodo y guarda los mandatos de tus clientes; la presentás vos en tu banco.'
       : 'Sí a las dos cosas, y Centra no agrega comisión propia. Online, tus alumnas pagan con Mercado Pago desde su app y el dinero va a tu cuenta; lo único que pagás aparte es la comisión de Mercado Pago. En el mostrador anotás efectivo, posnet, transferencia o QR.',
   },
   {
@@ -82,10 +82,10 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
     // Fuente: /seguridad (base de datos en la UE, aislamiento por estudio,
     // proveedores listados en la política de privacidad), /funcionalidades/
     // ficha-de-clienta y puedeVerFichaClinica / semáforo en lib/permisos-reglas.ts.
-    q: '¿Dónde se guardan los datos de mis alumnas y quién ve los de salud?',
+    q: '¿Dónde se guardan los datos de mis clientes y quién ve los de salud?',
     a: ES
-      ? 'En la Unión Europea (Fráncfort), con cada estudio aislado de los demás en la propia base de datos. Los datos de salud se guardan con el consentimiento de la alumna: los ve la propietaria y, de sus alumnas, cada instructora; recepción y gerencia solo ven un semáforo de color. Los proveedores que pueden tratar datos fuera de la UE están listados en la política de privacidad.'
-      : 'En la base de datos de Centra, con cada estudio aislado de los demás. Los datos de salud se guardan con el consentimiento de la alumna: los ve la propietaria y, de sus alumnas, cada instructora; recepción y gerencia solo ven un semáforo de color. Los proveedores que usamos, con su ubicación, están listados en la política de privacidad.',
+      ? 'En la Unión Europea (Fráncfort), con cada estudio aislado de los demás en la propia base de datos. Los datos de salud se guardan con el consentimiento del cliente: los ve el propietario y, de sus clientes, cada instructor; recepción y gerencia solo ven un semáforo de color. Los proveedores que pueden tratar datos fuera de la UE están listados en la política de privacidad.'
+      : 'En la base de datos de Centra, con cada estudio aislado de los demás. Los datos de salud se guardan con el consentimiento del cliente: los ve el propietario y, de sus clientes, cada instructor; recepción y gerencia solo ven un semáforo de color. Los proveedores que usamos, con su ubicación, están listados en la política de privacidad.',
   },
 ];
 
@@ -112,18 +112,18 @@ export const FAQ_SOLUCIONES: PreguntaFaq[] = [
   {
     // Fuente: /soluciones/estudio-de-pilates-reformer y
     // /funcionalidades/app-para-alumnas («sin pasar por ninguna tienda»).
-    q: '¿Mis alumnas tienen que descargarse una app?',
+    q: '¿Mis clientes tienen que descargarse una app?',
     a: 'No hace falta. Reservan desde el navegador del celular con el enlace de tu estudio y, si quieren, la agregan a su pantalla de inicio: se comporta como una app, con tu nombre, tu icono y tus colores.',
   },
   {
     // Fuente: /soluciones/cambiar-de-software (acta, deshacer, tarjetas no se
     // migran) y /precios («la migración no se cobra aparte»).
-    q: '¿Puedo traer mis alumnas y mis packs desde otro programa?',
-    a: 'Sí. El importador lee archivos CSV o Excel de cualquier programa y te enseña lo que va a traer antes de guardarlo. Podés deshacer la importación con un botón y la migración no se cobra aparte. Las tarjetas guardadas no se migran: cada alumna introduce la suya una vez.',
+    q: '¿Puedo traer mis clientes y mis packs desde otro programa?',
+    a: 'Sí. El importador lee archivos CSV o Excel de cualquier programa y te enseña lo que va a traer antes de guardarlo. Podés deshacer la importación con un botón y la migración no se cobra aparte. Las tarjetas guardadas no se migran: cada cliente introduce la suya una vez.',
   },
   {
     // Fuente: /funcionalidades/multi-centro (preguntas 1, 2 y 4) y /precios.
     q: '¿Y si tengo más de una sede?',
-    get a() { return `Con el plan Cadena, que cubre varios centros bajo la misma suscripción (${precioCadena()}/mes) y un solo acceso. Trabajás en una sede cada vez y los datos de las alumnas de cada sede están separados; no hay un panel que sume las cifras de todos los centros.`; },
+    get a() { return `Con el plan Cadena, que cubre varios centros bajo la misma suscripción (${precioCadena()}/mes) y un solo acceso. Trabajás en una sede cada vez y los datos de los clientes de cada sede están separados; no hay un panel que sume las cifras de todos los centros.`; },
   },
 ];

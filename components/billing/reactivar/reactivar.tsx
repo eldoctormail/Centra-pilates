@@ -20,7 +20,7 @@ import { LEGAL } from '@/lib/legal-info';
  * Precios y condiciones son los de Centra: nada de ofertas que no existen.
  */
 const TEXTOS = {
-  BASE: ['Sin límite de alumnas ni de reservas.', 'Seguí justo donde lo dejaste.'],
+  BASE: ['Sin límite de clientes ni de reservas.', 'Seguí justo donde lo dejaste.'],
   ESTUDIO: ['Centro de Control, sustituciones e IA incluidos.', 'Seguí justo donde lo dejaste.'],
 } as const;
 

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const FOTO: Record<string, { src: string; alt: string; pos?: string }> = {
   '/soluciones/estudio-de-pilates-reformer': { src: '/landing/fotos/reformers-madera-tapizado-negro-plazas-640.webp', alt: 'Fila de reformers con tapizado negro en un estudio de Pilates' },
   '/soluciones/programa-de-gestion-para-estudio-de-pilates': { src: '/landing/fotos/sala-pilates-espejos-arco-anoche-560.webp', alt: 'Sala de un estudio de Pilates con espejos y un arco iluminado por la noche' },
-  '/soluciones/estudio-de-yoga': { src: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-432.webp', alt: 'Alumna sonriendo con el celular y una esterilla de yoga', pos: '50% 22%' },
+  '/soluciones/estudio-de-yoga': { src: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-432.webp', alt: 'Cliente sonriendo con el celular y una esterilla de yoga', pos: '50% 22%' },
   '/soluciones/abrir-un-estudio': { src: rutaFoto(FOTOS.selfie, 'movil', 480, 'webp'), alt: FOTOS.selfie.alt },
   '/funcionalidades/multi-centro': { src: '/landing/fotos/sala-pilates-reformers-madera-cierre-768.webp', alt: 'Sala de un estudio de Pilates con una fila de reformers de madera clara' },
 };
@@ -49,14 +49,14 @@ const PARA: Record<string, { si: string; trae: string[] }> = {
   '/soluciones/estudio-de-pilates-reformer': { si: 'Tus reformers son los lugares y cada una se reserva por separado.', trae: ['Aforo por sala', 'Lugares fijos', 'Lista de espera'] },
   '/soluciones/estudio-de-yoga': { si: 'Das yoga, solo o junto al Pilates, y vendés clase suelta, pack y mensualidad.', trae: ['Cada estilo, un tipo de clase', 'Talleres con precio propio', 'Mensualidades'] },
   '/soluciones/abrir-un-estudio': { si: 'Estás montando tu estudio y querés empezar con todo listo.', trae: ['Tu horario', 'Tu página de reservas', 'Tu app'] },
-  '/funcionalidades/multi-centro': { si: 'Tenés dos o más centros y no querés mezclar sus datos.', trae: ['Un solo acceso', 'Datos separados', 'Instructoras en varios centros'] },
-  '/soluciones/cambiar-de-software': { si: 'Venís de otro programa y no querés perder tus datos.', trae: ['Clientas y packs', 'Reservas y pagos', 'Reversible con un clic'] },
+  '/funcionalidades/multi-centro': { si: 'Tenés dos o más centros y no querés mezclar sus datos.', trae: ['Un solo acceso', 'Datos separados', 'Instructores en varios centros'] },
+  '/soluciones/cambiar-de-software': { si: 'Venís de otro programa y no querés perder tus datos.', trae: ['Clientes y packs', 'Reservas y pagos', 'Reversible con un clic'] },
 };
 
 const IGUAL = [
   { titulo: 'El mismo producto', texto: 'Reservas, packs, cobros, app y equipo son los mismos en todos los tipos de estudio. Cambiá cómo los configurás: tus clases, tus packs y tus reglas.' },
   { titulo: 'El mismo precio público', texto: `Empezás gratis, con ${LIMITES_GRATIS}, y los planes de pago están en `, enlace: { href: '/precios', texto: 'Precios' }, cola: '. Sin permanencia.' },
-  { titulo: 'Sin comisión sobre tus cobros', texto: 'Centra no agrega ninguna comisión a lo que cobrás a tus alumnas. Solo pagás la de ' + (ES ? 'Stripe' : 'Mercado Pago') + ' por procesar cada pago.' },
+  { titulo: 'Sin comisión sobre tus cobros', texto: 'Centra no agrega ninguna comisión a lo que cobrás a tus clientes. Solo pagás la de ' + (ES ? 'Stripe' : 'Mercado Pago') + ' por procesar cada pago.' },
 ] as const;
 
 export default function SolucionesPage() {

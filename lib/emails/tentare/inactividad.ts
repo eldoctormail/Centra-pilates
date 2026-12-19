@@ -21,12 +21,12 @@ export function correoInactividad(p: {
     antetitulo: 'Tu cuenta',
     titular: 'Llevamos un tiempo sin verte por Centra',
     parrafos: [
-      `En ${estudio} no ha habido actividad desde hace ${p.dias} días. Tu estudio, tus clientas y tu configuración siguen exactamente como los dejaste.`,
+      `En ${estudio} no ha habido actividad desde hace ${p.dias} días. Tu estudio, tus clientes y tu configuración siguen exactamente como los dejaste.`,
       'Si algo no te encajó o no sabés por dónde seguir, escribinos y lo vemos con vos. Y si ya no vas a usar Centra, también podés decírnoslo.',
     ],
     boton: { href: p.urlPanel, texto: 'Entrar en Centra' },
     enlace: { href: `mailto:${LEGAL.email}`, texto: `Escribirnos a ${LEGAL.email}` },
-    motivo: `Te escribimos porque sos la propietaria de ${estudio} en Centra.`,
+    motivo: `Te escribimos porque sos el propietario de ${estudio} en Centra.`,
   });
   return { asunto: `${estudio}: ¿te echamos una mano?`, preheader, html };
 }

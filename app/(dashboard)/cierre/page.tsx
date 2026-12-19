@@ -849,8 +849,8 @@ function CierreDeAnoPage() {
                     <Input id="gest-email" type="email" value={studio?.gestoriaEmail ?? ''} readOnly placeholder="Sin email guardado" />
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {studio?.gestoriaEmail
-                        ? 'Es el email que ha guardado la propietaria. Solo ella puede cambiarlo.'
-                        : 'Todavía no hay un email de gestoría guardado. Pedí a la propietaria que lo configure enviando el primer cierre.'}
+                        ? 'Es el email que ha guardado el propietario. Solo ella puede cambiarlo.'
+                        : 'Todavía no hay un email de gestoría guardado. Pedí al propietario que lo configure enviando el primer cierre.'}
                     </p>
                   </>
                 )}

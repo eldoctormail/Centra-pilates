@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
   if (!puedeComprarPacks(sesion.rol)) {
     return NextResponse.json({
       error: puedeUsarAsistente(sesion.rol)
-        ? 'Solo la propietaria puede comprar consultas. Pedíselo a ella.'
+        ? 'Solo el propietario puede comprar consultas. Pedíselo a ella.'
         : 'No tenés permiso para esto',
       codigo: 'SOLO_PROPIETARIA',
     }, { status: 403 });

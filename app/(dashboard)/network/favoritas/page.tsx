@@ -22,7 +22,7 @@ export default function FavoritasNetworkPage() {
 
   return (
     <div className="space-y-5 max-w-2xl">
-      <PageHeader title="Mis favoritas" description="Instructoras que guardaste para volver a verlas." />
+      <PageHeader title="Mis favoritas" description="Instructores que guardaste para volver a verlas." />
 
       {!perfiles ? (
         <div className="flex items-center justify-center py-16">
@@ -31,8 +31,8 @@ export default function FavoritasNetworkPage() {
       ) : perfiles.length === 0 ? (
         <EmptyState
           icono={Heart}
-          titulo="Todavía no guardaste ninguna instructora."
-          cta={{ label: 'Buscar instructoras', href: '/network/buscar' }}
+          titulo="Todavía no guardaste ningún instructor."
+          cta={{ label: 'Buscar instructores', href: '/network/buscar' }}
         />
       ) : (
         <div className="space-y-2.5">

@@ -32,7 +32,7 @@ const HILO_EQUIPO = {
 // globito se enciende al momento: el nombre accesible incluye la cifra.
 const CONVERSACIONES = /^Conversaciones(\s*\d+)?$/;
 
-test('la propietaria lee los hilos de su equipo con clientes sin poder escribir en ellos', async ({ page }) => {
+test('el propietario lee los hilos de su equipo con clientes sin poder escribir en ellos', async ({ page }) => {
   await montar(page);
   const ambitos: string[] = [];
   const cuenta = { mensajesCargados: 0, envios: 0, leidos: 0 };

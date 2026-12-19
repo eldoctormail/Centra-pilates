@@ -25,7 +25,7 @@ const articulo: Articulo = {
       id: 'tipos-de-bono-de-clases-de-pilates',
       titulo: 'Tipos de pack de clases de pilates: sesiones, cuota y clase suelta',
       bloques: [
-        { t: 'p', texto: 'Casi todos los estudios combinan cuatro productos, cada uno con su alumna y su riesgo:' },
+        { t: 'p', texto: 'Casi todos los estudios combinan cuatro productos, cada uno con su cliente y su riesgo:' },
         {
           t: 'tabla',
           cabecera: ['Producto', 'Cómo funciona', 'Para quién', 'Riesgo para el estudio'],
@@ -43,13 +43,13 @@ const articulo: Articulo = {
       id: 'bono-o-mensualidad-de-pilates',
       titulo: '¿Pack o mensualidad de pilates? Qué conviene a tu estudio',
       bloques: [
-        { t: 'p', texto: 'Para el estudio, la cuota mensual suele ser mejor negocio: ingresos previsibles, cobro automático y alumnas con hábito. El pack es la puerta de entrada de quien no puede comprometer un día fijo.' },
-        { t: 'p', texto: 'Para la alumna, las dos rebajan la sesión: en reformer, con cuota de una clase semanal sale a 18,75 € de mediana y con pack de 10, a 21,10 €, frente a los 25 € de la suelta. Que la cuota sea la opción más barata tiene sentido: premias el compromiso.' },
+        { t: 'p', texto: 'Para el estudio, la cuota mensual suele ser mejor negocio: ingresos previsibles, cobro automático y clientes con hábito. El pack es la puerta de entrada de quien no puede comprometer un día fijo.' },
+        { t: 'p', texto: 'Para el cliente, las dos rebajan la sesión: en reformer, con cuota de una clase semanal sale a 18,75 € de mediana y con pack de 10, a 21,10 €, frente a los 25 € de la suelta. Que la cuota sea la opción más barata tiene sentido: premias el compromiso.' },
         {
           t: 'lista',
           items: [
             '**Cuota:** si trabajás con lugares fijos y querés la semana llena con antelación.',
-            '**Pack:** para alumnas nuevas, turnos cambiantes o quien viaja.',
+            '**Pack:** para clientes nuevos, turnos cambiantes o quien viaja.',
             '**Clase suelta:** precio de referencia alto que hace atractivos los otros dos.',
           ],
         },
@@ -61,11 +61,11 @@ const articulo: Articulo = {
       titulo: '¿Cuántas clases debe tener un pack?',
       bloques: [
         { t: 'p', texto: 'El tamaño más repetido es el de 10 sesiones, casi siempre con uno de 5: 18 de los 32 estudios venden pack de 10 y 15, de 5. Los hay de 4 a 30 sesiones, pero con dos tamaños te basta.' },
-        { t: 'p', texto: 'La regla: que el pack se pueda gastar en su plazo al ritmo real de la alumna. Diez sesiones a una por semana son diez semanas: un plazo de 10 semanas, como el de un estudio de Madrid, no perdona un catarro.' },
+        { t: 'p', texto: 'La regla: que el pack se pueda gastar en su plazo al ritmo real del cliente. Diez sesiones a una por semana son diez semanas: un plazo de 10 semanas, como el de un estudio de Madrid, no perdona un catarro.' },
         {
           t: 'lista',
           items: [
-            '**Pack de 5:** para probar y para alumnas ocasionales. Caduca entre 1 y 6 meses en la muestra; en 7 de 9 estudios, entre 6 semanas y 3 meses.',
+            '**Pack de 5:** para probar y para clientes ocasionales. Caduca entre 1 y 6 meses en la muestra; en 7 de 9 estudios, entre 6 semanas y 3 meses.',
             '**Pack de 10:** para quien no quiere cuota. En 8 de los 10 estudios que publican su plazo, caduca entre los 2 y los 4 meses; los otros dos dan un año.',
             '**Packs de 20 o más:** para quien viene mucho, con plazos largos: una cadena de Barcelona da 6 meses al de 20 sesiones y 9 al de 30.',
           ],
@@ -93,12 +93,12 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Nunca por debajo de tu coste por lugar.** El escalón más barato, una vez quitado el IVA, tiene que cubrir lo que te cuesta un lugar ocupado; cómo calcularlo, en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates).',
-            '**Premia el compromiso más que el volumen.** Si el pack de 10 sale más barato por sesión que la cuota de una clase semanal, empujas a tus alumnas fuera de la cuota.',
-            '**Enseña el precio por sesión.** Varios estudios de la muestra lo ponen junto a cada tarifa («24,75 €/clase», «20 €/clase»): la alumna compara sin hacer cuentas.',
+            '**Premia el compromiso más que el volumen.** Si el pack de 10 sale más barato por sesión que la cuota de una clase semanal, empujas a tus clientes fuera de la cuota.',
+            '**Enseña el precio por sesión.** Varios estudios de la muestra lo ponen junto a cada tarifa («24,75 €/clase», «20 €/clase»): el cliente compara sin hacer cuentas.',
             '**Pon las condiciones junto al precio.** Caducidad, ventana de cancelación y si es personal e intransferible (como en Tout Suite y True Pilates), igual en la web y en el justificante.',
           ],
         },
-        { t: 'p', texto: 'Hacé la cuenta con tus precios: la calculadora parte del ejemplo de la tabla y te avisa si un escalón queda por debajo de tu coste o si el pack le quita alumnas a la cuota.' },
+        { t: 'p', texto: 'Hacé la cuenta con tus precios: la calculadora parte del ejemplo de la tabla y te avisa si un escalón queda por debajo de tu coste o si el pack le quita clientes a la cuota.' },
         { t: 'herramienta', id: 'calculadora-bonos' },
         { t: 'descarga', recurso: 'simulador-escalera-bonos' },
         { t: 'p', texto: 'Después, llevalo a tu programa de reservas para no controlar caducidades a mano. En Centra configurás [packs, cuotas mensuales y clases sueltas](/funcionalidades/bonos-y-membresias), con la caducidad de cada pack y reglas por tipo de clase; si de momento usás una hoja de cálculo, tenés la [plantilla de control de asistencia](/recursos/plantilla-control-de-asistencia-pilates).' },
@@ -137,18 +137,18 @@ const articulo: Articulo = {
       id: 'cancelaciones-tardias-y-congelaciones',
       titulo: 'Cancelaciones tardías y congelaciones: qué pasa con la sesión del pack',
       bloques: [
-        { t: 'p', texto: 'La regla más extendida: si la alumna cancela a tiempo, la sesión vuelve al pack; si cancela tarde o no viene, se descuenta. Lo que cambia es la ventana:' },
+        { t: 'p', texto: 'La regla más extendida: si el cliente cancela a tiempo, la sesión vuelve al pack; si cancela tarde o no viene, se descuenta. Lo que cambia es la ventana:' },
         {
           t: 'lista',
           items: [
             '**24 horas:** Tout Suite (Zaragoza) —si no, «la clase se descuenta del pack»—, True Pilates (Zaragoza) y Body Mechanics (Barcelona), que deja recuperar la sesión si avisás a tiempo.',
             '**12 horas:** Estación Pilates (Madrid): «Si avisás con al menos 12 horas de antelación, la clase no se descuenta».',
-            '**6 horas:** Olimpia (Madrid), para sus socias; 12 para quien no lo es.',
+            '**6 horas:** Olimpia (Madrid), para sus clientes; 12 para quien no lo es.',
             '**3 o 4 horas:** Corestudio (Sevilla), 3 en grupo (12 en privadas), y Pilates Estudio (Madrid), 4, con recuperación hasta 6 meses después.',
           ],
         },
         { t: 'p', texto: 'Cuanta más demanda tenga una clase, más larga conviene la ventana, y solo sirve si el hueco se ofrece enseguida a la lista de espera. Más en [cómo reducir las cancelaciones de última hora](/recursos/reducir-cancelaciones-ultima-hora).' },
-        { t: 'p', texto: 'Con las congelaciones, dos fórmulas reales: Olimpia deja a sus socias congelar la cuota hasta dos veces al año, y Body Mechanics cobra un 30 % de la mensualidad por guardarte el lugar, como máximo un mes. Escribí la tuya: cuántas veces, cuánto tiempo y con qué aviso.' },
+        { t: 'p', texto: 'Con las congelaciones, dos fórmulas reales: Olimpia deja a sus clientes congelar la cuota hasta dos veces al año, y Body Mechanics cobra un 30 % de la mensualidad por guardarte el lugar, como máximo un mes. Escribí la tuya: cuántas veces, cuánto tiempo y con qué aviso.' },
         { t: 'p', texto: 'En Centra fijas reglas por tipo de clase, como la antelación para cancelar sin perder la sesión, y la lista de espera automática ofrece el lugar liberado al momento o con plazo para aceptarla: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).' },
       ],
     },
@@ -170,11 +170,11 @@ const articulo: Articulo = {
   ],
   faq: [
     { q: '¿Cuánto cuesta un pack de 10 clases de pilates?', a: 'En reformer en grupo, entre 179 y 280 € en los 10 estudios de la muestra que lo publican (mediana: 211 €). En privadas, entre 300 y 550 € (mediana: 456 €). En suelo solo lo publican dos estudios: 125 y 135 €.' },
-    { q: '¿Es legal que caduque un pack de pilates?', a: 'La ley estatal de consumidores obliga a informar con claridad de las condiciones antes de la compra y prohíbe las cláusulas abusivas. Poné la caducidad por escrito y, para un plazo concreto, consulta con la oficina de consumo de tu comunidad.' },
-    { q: '¿Qué pasa si una alumna cancela tarde con pack?', a: 'Lo habitual es que la sesión se descuente. En los estudios revisados, la ventana para cancelar sin perderla va de 3 a 24 horas antes de la clase.' },
+    { q: '¿Es legal que caduque un pack de pilates?', a: 'La ley estatal de consumidores obliga a informar con claridad de los condiciones antes de la compra y prohíbe los cláusulas abusivas. Poné la caducidad por escrito y, para un plazo concreto, consulta con la oficina de consumo de tu comunidad.' },
+    { q: '¿Qué pasa si un cliente cancela tarde con pack?', a: 'Lo habitual es que la sesión se descuente. En los estudios revisados, la ventana para cancelar sin perderla va de 3 a 24 horas antes de la clase.' },
     { q: '¿Se puede congelar un pack o una cuota de pilates?', a: 'Depende de tu política: hay estudios que dejan congelar la cuota hasta dos veces al año y otros que cobran una parte de la cuota por guardar el lugar.' },
     { q: '¿Qué es mejor, pack o mensualidad de pilates?', a: 'Para quien viene cada semana, la mensualidad suele salir más barata por sesión; para horarios cambiantes, el pack. Al estudio, la cuota le da ingresos previsibles.' },
-    { q: '¿Cuántas clases debe tener un pack de pilates?', a: 'Con 5 y 10 sesiones cubrís a casi todas las alumnas: son los tamaños más comunes (15 y 18 de 32 estudios). Ajustá la caducidad al ritmo real: 10 sesiones a una por semana piden al menos 10 semanas.' },
+    { q: '¿Cuántas clases debe tener un pack de pilates?', a: 'Con 5 y 10 sesiones cubrís a casi todos los clientes: son los tamaños más comunes (15 y 18 de 32 estudios). Ajustá la caducidad al ritmo real: 10 sesiones a una por semana piden al menos 10 semanas.' },
   ],
   fuentes: [
     { titulo: 'PILAT3S Gràcia (Barcelona): estudio y precios', url: 'https://pilat3s.com/studio/pilat3s-gracia/', consultada: '2026-09-25' },

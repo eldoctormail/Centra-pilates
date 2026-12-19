@@ -148,7 +148,7 @@ export type ResultadoAplicarEstiloWeb =
 
 const MENSAJES_ESTILO_WEB = {
   cambiado: 'El estilo de tus widgets acaba de cambiar desde otra pestaña. Recargá la página para ver el de ahora.',
-  permiso: 'Solo la propietaria puede cambiar el estilo de tus widgets.',
+  permiso: 'Solo el propietario puede cambiar el estilo de tus widgets.',
   sesion: 'Tu sesión ha caducado. Volvé a entrar para aplicar los cambios.',
   aplicar: 'No se ha aplicado. Tu web sigue como estaba. Volvé a intentarlo.',
   deshacer: 'No se ha podido deshacer. Tu web sigue con el estilo que aplicaste.',

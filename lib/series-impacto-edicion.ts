@@ -237,7 +237,7 @@ export function lineasDeImpacto(i: ImpactoEdicionSerie): LineaImpacto[] {
     const cosas = enumerar([
       ...(i.cambian.hora > 0 ? ['hora'] : []),
       ...(i.cambian.sala > 0 ? ['sala'] : []),
-      ...(i.cambian.instructora > 0 ? ['instructora'] : []),
+      ...(i.cambian.instructora > 0 ? ['instructor'] : []),
     ]);
     out.push({
       tono: 'dato',

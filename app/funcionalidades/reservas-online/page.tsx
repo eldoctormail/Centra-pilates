@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: '¿Cómo pagan mis alumnas al reservar?',
+    q: '¿Cómo pagan mis clientes al reservar?',
     a: ES
-      ? 'Con tarjeta a través de tu cuenta de Stripe. Si a una alumna le falta pack, lo compra en la propia página y reserva sin salir; Bizum también vale para packs y pagos sueltos. Las cuotas mensuales se cobran con la tarjeta guardada o por domiciliación, con la remesa SEPA que presentás en tu banco, y el efectivo se registra como cobro de mostrador.'
-      : 'Online, a través de tu cuenta de Mercado Pago. Si a una alumna le falta pack, lo compra en la propia página y reserva sin salir. Las cuotas mensuales se renuevan desde la app de la alumna, y el efectivo, el posnet o la transferencia se registran como cobro de mostrador.',
+      ? 'Con tarjeta a través de tu cuenta de Stripe. Si a un cliente le falta pack, lo compra en la propia página y reserva sin salir; Bizum también vale para packs y pagos sueltos. Las cuotas mensuales se cobran con la tarjeta guardada o por domiciliación, con la remesa SEPA que presentás en tu banco, y el efectivo se registra como cobro de mostrador.'
+      : 'Online, a través de tu cuenta de Mercado Pago. Si a un cliente le falta pack, lo compra en la propia página y reserva sin salir. Las cuotas mensuales se renuevan desde la app de la alumna, y el efectivo, el posnet o la transferencia se registran como cobro de mostrador.',
   },
   {
     q: '¿Cuánto cuesta un software de reservas y pagos para un estudio de Pilates?',
@@ -31,7 +31,7 @@ const FAQ = [
       : 'Centra es gratis hasta 150 reservas al mes, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no agrega comisión sobre lo que cobrás: solo pagás la de Mercado Pago por procesar cada pago online. Los planes y límites exactos están en la página de precios.',
   },
   {
-    q: '¿Mis alumnas tienen que instalarse una app?',
+    q: '¿Mis clientes tienen que instalarse una app?',
     a: 'No. Reservan desde el navegador del celular con el enlace de tu estudio. Si quieren, pueden agregarlo a su pantalla de inicio y se comporta como una app, con notificaciones incluidas — pero no es un requisito para reservar.',
   },
   {
@@ -43,7 +43,7 @@ const FAQ = [
     a: 'Depende de cómo lo configures. Podés exigir pack o plan activo en general y dejar una excepción para la clase de prueba, o al revés. La regla se aplica al reservar, no al llegar a la sala.',
   },
   {
-    q: '¿Qué pasa si dos alumnas reservan el último lugar a la vez?',
+    q: '¿Qué pasa si dos clientes reservan el último lugar a la vez?',
     a: 'Entrá una sola. La comprobación de aforo y la ocupación del lugar se hacen en la misma operación en base de datos, con bloqueo, así que no hay ventana entre comprobar y reservar. La segunda ve que ya no hay hueco.',
   },
   {
@@ -58,18 +58,18 @@ export default function ReservasPage() {
       path={PATH}
       busqueda="Software de reservas y pagos para estudios de Pilates"
       h1={<>Reservan solas, a las siete de la mañana.</>}
-      intro={<>Tus alumnas reservan y cancelan desde el celular sin escribirte. Y las reglas de tu estudio —qué se puede reservar, cuándo y con qué— se aplican solas, clase por clase.</>}
+      intro={<>Tus clientes reservan y cancelan desde el celular sin escribirte. Y las reglas de tu estudio —qué se puede reservar, cuándo y con qué— se aplican solas, clase por clase.</>}
       chips={['Sin instalar nada', 'Reglas por tipo de clase', 'Aforo a prueba de carreras']}
-      pieza={{ descripcion: 'Reservar en la app de una alumna, en un iPhone: las clases de mañana con su hora, su sala, su instructora y los lugares que quedan.', contenido: <AppAlumna captura="reservar" />, movil: true }}
+      pieza={{ descripcion: 'Reservar en la app de un cliente, en un iPhone: las clases de mañana con su hora, su sala, su instructor y los lugares que quedan.', contenido: <AppAlumna captura="reservar" />, movil: true }}
     >
       <Seccion id="problema" titulo="El coste real de reservar por WhatsApp">
         <Entradilla>
-          Un estudio de sesenta alumnas genera unos cuantos mensajes al día solo para reservar y cancelar. Ninguno es
+          Un estudio de sesenta clientes genera unos cuantos mensajes al día solo para reservar y cancelar. Ninguno es
           difícil. Todos interrumpen.
         </Entradilla>
         <p>
           Y lo caro no son los mensajes: es que la información vive en una conversación. Nadie sabe cuántos lugares quedan sin
-          contar cabezas hacia atrás, dos personas pueden quedarse con el mismo lugar, y si una alumna cancela a las once de
+          contar cabezas hacia atrás, dos personas pueden quedarse con el mismo lugar, y si un cliente cancela a las once de
           la noche ese lugar no se recupera hasta que alguien lo lee por la mañana.
         </p>
         <p>
@@ -92,12 +92,12 @@ export default function ReservasPage() {
         </p>
       </Seccion>
 
-      <Seccion id="pagina" titulo="La página que ven tus alumnas">
+      <Seccion id="pagina" titulo="La página que ven tus clientes">
         <Rejilla
           columnas={2}
           items={[
             { titulo: 'Lista, semana o día', body: 'Tres vistas de la misma agenda. En el celular casi todo el mundo usa la de semana.' },
-            { titulo: 'Filtros que se usan', body: 'Por tipo de clase e instructora.' },
+            { titulo: 'Filtros que se usan', body: 'Por tipo de clase e instructor.' },
             { titulo: 'Tu marca, no la nuestra', body: 'Colores, tipografía, logo y hasta el icono del navegador son de tu estudio.' },
             { titulo: 'Compra si le falta pack', body: 'Si no tiene sesiones, puede comprar ahí mismo y reservar sin salir.' },
           ]}
@@ -116,14 +116,14 @@ export default function ReservasPage() {
 
       <Seccion id="pagos" titulo="Reservar y pagar en el mismo paso">
         <Entradilla>
-          Un software de reservas y pagos deja que la alumna vea el horario, reserve lugar y pague —con pack, clase suelta
+          Un software de reservas y pagos deja que el cliente vea el horario, reserve lugar y pague —con pack, clase suelta
           o cuota— sin pasar por WhatsApp, y que vos veas quién ha reservado, cuántos lugares quedan y qué se ha cobrado.
         </Entradilla>
         <p>
           En Centra la reserva comprueba el aforo y las reglas de la clase en la misma operación.{' '}
           {ES
-            ? 'El cobro con tarjeta va a través de tu cuenta de Stripe, de modo que el dinero va de tu alumna a tu cuenta y Centra no agrega comisión; lo único aparte es la de Stripe. Si cobrás por domiciliación, Centra te prepara la remesa SEPA para tu banco. Las facturas se emiten automáticamente, con numeración legal.'
-            : 'El cobro online va a través de tu cuenta de Mercado Pago, de modo que el dinero va de tu alumna a tu cuenta y Centra no agrega comisión; lo único aparte es la de Mercado Pago. Desde cada cobro emitís la factura electrónica de ARCA.'}{' '}
+            ? 'El cobro con tarjeta va a través de tu cuenta de Stripe, de modo que el dinero va de tu cliente a tu cuenta y Centra no agrega comisión; lo único aparte es la de Stripe. Si cobrás por domiciliación, Centra te prepara la remesa SEPA para tu banco. Las facturas se emiten automáticamente, con numeración legal.'
+            : 'El cobro online va a través de tu cuenta de Mercado Pago, de modo que el dinero va de tu cliente a tu cuenta y Centra no agrega comisión; lo único aparte es la de Mercado Pago. Desde cada cobro emitís la factura electrónica de ARCA.'}{' '}
           Gratis hasta 150 reservas al mes, y sin permanencia: los{' '}
           <Link href="/precios">planes y límites</Link> están en la página de precios.
         </p>

@@ -48,7 +48,7 @@ export function mensajeInvitacionWhatsApp(d: DatosAvisoWhatsApp): string | null 
   const hola = `Hola ${primerNombre(d.nombre)}`;
   const correo = enmascararCorreo(email);
   if (d.rol === 'INSTRUCTOR') {
-    return `${hola}, te he dado acceso a ${d.estudio} en Centra. Entrá en la app del estudio con tu correo ${correo} y, cuando te pregunte cómo querés entrar, elige «Como instructora»: ${d.urlApp}`;
+    return `${hola}, te he dado acceso a ${d.estudio} en Centra. Entrá en la app del estudio con tu correo ${correo} y, cuando te pregunte cómo querés entrar, elige «Como instructor»: ${d.urlApp}`;
   }
   if (!d.invitacionEnviada) return null;
   return `${hola}, te acabo de mandar a ${correo} la invitación para entrar en ${d.estudio} en Centra. Abrila desde ese correo (si no la ves, mirá en spam).`;

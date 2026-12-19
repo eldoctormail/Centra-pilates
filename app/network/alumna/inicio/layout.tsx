@@ -12,7 +12,7 @@ import type { Metadata } from 'next';
 // /panel.webmanifest — ver el comentario ahí.
 export const metadata: Metadata = {
   title: 'Inicio | Centra Network',
-  description: 'Tu autoservicio de alumna en Centra Network.',
+  description: 'Tu autoservicio de cliente en Centra Network.',
   robots: { index: false, follow: false },
   manifest: '/network.webmanifest',
 };

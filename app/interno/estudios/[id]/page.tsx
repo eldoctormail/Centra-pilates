@@ -83,7 +83,7 @@ export default function FichaEstudioInterno({ params }: { params: Promise<{ id: 
         </Bloque>
 
         <Bloque titulo="Uso (últimos 30 días)">
-          <Dato etiqueta="Socias">{f.uso.socias}</Dato>
+          <Dato etiqueta="Clientes">{f.uso.socias}</Dato>
           <Dato etiqueta="Clases creadas">{f.uso.clases}</Dato>
           <Dato etiqueta="Reservas">{f.uso.reservas30d}</Dato>
           <Dato etiqueta="Su facturación">{conMoneda(f.uso.facturacionPropia30d.toLocaleString(LOCALE_MONEDA))}</Dato>
@@ -173,7 +173,7 @@ export default function FichaEstudioInterno({ params }: { params: Promise<{ id: 
       </div>
 
       <p className="text-[12px] text-muted-foreground">
-        Esta ficha no muestra los datos personales de las socias del estudio (nombres, contacto ni fichas de salud).
+        Esta ficha no muestra los datos personales de los clientes del estudio (nombres, contacto ni fichas de salud).
         Abrirla queda registrada en la auditoría.
       </p>
     </div>

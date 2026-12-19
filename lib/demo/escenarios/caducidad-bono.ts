@@ -152,9 +152,9 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
       ],
     },
     {
-      pantalla: ficha(p.restantesAntesDeReservar, fechaReserva, 'El pack de la alumna', `Le quedan ${p.restantesAntesDeReservar} sesiones y vale hasta el ${ETIQUETA_DIA[p.caducaDia]}.`),
-      id: 'bono', titulo: 'La alumna y su pack',
-      proposito: 'Este es el punto de partida: un pack con sesiones por gastar y una fecha de fin.',
+      pantalla: ficha(p.restantesAntesDeReservar, fechaReserva, 'El pack del cliente', `Le quedan ${p.restantesAntesDeReservar} sesiones y vale hasta el ${ETIQUETA_DIA[p.caducaDia]}.`),
+      id: 'bono', titulo: 'El cliente y su pack',
+      proposito: 'Este es el punto del partida: un pack con sesiones por gastar y una fecha del fin.',
       bloques: [bonoBloque(p.restantesAntesDeReservar, fechaReserva), { tipo: 'semana', dias: eventosSemana.map((d) => ({ ...d, eventos: [] })) }],
       porQue: [regla.vigencia],
     },
@@ -202,12 +202,12 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
     {
       pantalla: ficha(restantesTrasAviso, diaSiguiente, sesionesPerdidas === 0 ? 'No se pierde ninguna sesión' : `Caducan ${sesionesPerdidas} sesiones`, 'El pack ya está caducado: lo que sobra no se arrastra.'),
       id: 'resultado', titulo: 'El resultado',
-      proposito: 'Qué se queda la alumna y qué se pierde, y por qué.',
+      proposito: 'Qué se queda el cliente y qué se pierde, y por qué.',
       bloques: [
         { tipo: 'resultado',
           titular: sesionesPerdidas === 0 ? 'No se pierde ninguna sesión' : `Caducan ${sesionesPerdidas} ${sesionesPerdidas === 1 ? 'sesión' : 'sesiones'}`,
           detalle: sesionesPerdidas === 0
-            ? 'La alumna gastó todo el pack dentro de su vigencia.'
+            ? 'El cliente gastó todo el pack dentro de su vigencia.'
             : `Las sesiones sin gastar al terminar el ${ETIQUETA_DIA[p.caducaDia]} no se arrastran. Que avisara de su ausencia no cambia la fecha de fin: solo decide si recupera esa sesión antes.`,
           tono: sesionesPerdidas === 0 ? 'ok' : 'aviso' },
         { tipo: 'tabla', filas: [
@@ -246,13 +246,13 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
 
   return {
     escenario: 'caducidad_bono',
-    titulo: 'Caducidad de un pack y ausencia de la alumna',
-    objetivo: 'Entender qué pasa con las sesiones de un pack cuando la alumna avisa de que no va y el pack llega a su fecha de fin.',
+    titulo: 'Caducidad de un pack y ausencia del cliente',
+    objetivo: 'Entender qué pasa con las sesiones de un pack cuando el cliente avisa de que no va y el pack llega a su fecha de fin.',
     modulos: ['Planes y packs', 'Reservas y cancelaciones'],
     reglasAplicables: [regla.ventana, regla.devolucion, regla.vigencia, regla.caducado],
     entidades: [
       { tipo: 'Estudio', descripcion: `${ctx.estudio} (ficticio), con su política de cancelación.` },
-      { tipo: 'Alumna', descripcion: 'Alumna de ejemplo (no es ninguna persona real).' },
+      { tipo: 'Cliente', descripcion: 'Cliente de ejemplo (no es ninguna persona real).' },
       { tipo: 'Pack', descripcion: `${p.sesionesTotales} clases con fecha de fin el ${ETIQUETA_DIA[p.caducaDia]}.` },
       { tipo: 'Clase', descripcion: `${ctx.clase} el ${ETIQUETA_DIA[p.diaClase]} a las ${HORA_CLASE}.` },
     ],
@@ -264,7 +264,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
     pasos,
     excepciones: [
       'Un pack vale todo su último día: caducar «hoy» todavía cuenta como vigente.',
-      'Si la alumna tiene una cuota mensual que cubre la clase, no se descuenta sesión del pack.',
+      'Si el cliente tiene una cuota mensual que cubre la clase, no se descuenta sesión del pack.',
       'Un pack congelado no corre mientras dura la congelación (la fecha de fin se desplaza).',
     ],
     comprobaciones,

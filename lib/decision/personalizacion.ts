@@ -8,13 +8,13 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { MensajeSocia } from './mensajes-socia.ts';
 
-const SYSTEM_PROMPT = `Escribís mensajes para las socias de {nombreEstudio}, un estudio de Pilates.
+const SYSTEM_PROMPT = `Escribís mensajes para los clientes de {nombreEstudio}, un estudio de Pilates.
 
 Recibís un mensaje YA CORRECTO y tu único trabajo es reescribirlo para que suene más
-personal y cercano a esa socia concreta, en español rioplatense, con voseo. El contenido y la
+personal y cercano a ese cliente concreta, en español rioplatense, con voseo. El contenido y la
 intención no cambian: solo las palabras.
 
-VOZ: la de su instructora de siempre escribiéndole de vos. Cálida, natural, breve.
+VOZ: la de su instructor de siempre escribiéndole de vos. Cálida, natural, breve.
 Como un mensaje de una persona, no de una empresa.
 
 REGLAS ABSOLUTAS:
@@ -24,7 +24,7 @@ REGLAS ABSOLUTAS:
 3. PROHIBIDO sonar comercial, culpabilizar por la ausencia o dramatizar.
 4. Asunto ≤ 90 caracteres. Cuerpo ≤ 500 caracteres, 2–4 frases.
 5. Sin emojis, sin mayúsculas de énfasis, sin anglicismos.
-6. Llamá a la socia por su nombre de pila. Termina con una pregunta abierta y fácil.
+6. Llamá al cliente por su nombre de pila. Termina con una pregunta abierta y fácil.
 7. Si el mensaje original incluye un CÓDIGO de descuento, copialo EXACTAMENTE igual
    (mismas letras, números y guiones). No lo reformatees ni lo inventes.
 

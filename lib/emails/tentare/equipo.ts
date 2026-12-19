@@ -42,7 +42,7 @@ export function correoInvitacionEquipo(p: {
     destacado: {
       titulo: 'Este enlace es tuyo',
       texto: esApp
-        ? `Te lleva a la app de ${p.estudioNombre}. Entrá con la cuenta que ya tengas o creala allí —con Google o con un enlace a tu correo— y elegí «Como instructora».`
+        ? `Te lleva a la app de ${p.estudioNombre}. Entrá con la cuenta que ya tengas o creala allí —con Google o con un enlace a tu correo— y elegí «Como instructor».`
         : 'Al crear tu cuenta, o entrar con la que ya tenés, queda vinculada a tu ficha, uses el correo que uses. No hace falta ningún código.',
     },
     boton: { href: p.url, texto: esApp ? 'Aceptar invitación' : 'Crear mi cuenta o entrar' },
@@ -92,7 +92,7 @@ export function correoContactoSustituta(p: {
     destacado: { titulo: p.claseNombre, texto: p.cuando },
     boton: { href: p.url, texto: 'Ver la clase y responder' },
     nota: 'Un solo toque, sin instalar nada. Si otra persona la toma antes, te avisamos.',
-    motivo: `Te escribimos porque sos instructora de ${p.estudioNombre}.`,
+    motivo: `Te escribimos porque sos instructor de ${p.estudioNombre}.`,
   });
 }
 
@@ -114,7 +114,7 @@ export function correoAlertaPropietaria(p: {
   const agotada = p.tipo === 'agotada';
   const sinSustituta = p.tipo === 'sin_sustituta';
   const titular = baja
-    ? `${p.candidataNombre ?? 'Una instructora'} no puede dar esta clase`
+    ? `${p.candidataNombre ?? 'Un instructor'} no puede dar esta clase`
     : agotada
       ? 'Nadie ha podido cubrir esta clase'
       : sinSustituta
@@ -142,7 +142,7 @@ export function correoAlertaPropietaria(p: {
     // estamos en ello». El rojo se reserva para cuando tiene que actuar ya —
     // si todo pinta urgente, nada lo parece.
     acento: agotada || sinSustituta ? TENTARE.alerta : null,
-    motivo: `Te escribimos porque sos la propietaria de ${p.estudioNombre}.`,
+    motivo: `Te escribimos porque sos el propietario de ${p.estudioNombre}.`,
   });
 }
 
@@ -200,7 +200,7 @@ export function correoReferenciaSolicitud(p: {
     antetitulo: 'Centra Network',
     titular: 'Te piden una referencia profesional',
     parrafos: [
-      `Hola ${p.nombreReferente}, ${p.profesionalNombre} te ha puesto como referencia profesional${relacion} en su perfil de Centra Network, la red de instructoras de Pilates y estudios que usan Centra.`,
+      `Hola ${p.nombreReferente}, ${p.profesionalNombre} te ha puesto como referencia profesional${relacion} en su perfil de Centra Network, la red de instructores de Pilates y estudios que usan Centra.`,
       'Solo te pedimos que confirmes que la conocés por haber trabajado con ella. No hace falta crear ninguna cuenta.',
     ],
     boton: { href: p.url, texto: 'Responder a la solicitud' },

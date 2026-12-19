@@ -291,7 +291,7 @@ function Amigas() {
         open={!!codigoRecibido && !!data?.activo}
         onClose={cerrarEnlace}
         titulo="¿Pedir amistad?"
-        cuerpo="Abriste el enlace de otra clienta del estudio. Si lo enviás, tendrá que aceptarte."
+        cuerpo="Abriste el enlace de otro cliente del estudio. Si lo enviás, tendrá que aceptarte."
         confirmar="Enviar solicitud"
         loading={ocupada === 'enlace'}
         onConfirm={() => void enviarPorEnlace()}

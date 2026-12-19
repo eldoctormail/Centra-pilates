@@ -14,7 +14,7 @@ import { LEGAL } from '@/lib/legal-info';
 // lib/seo/paginas.ts) — sin canonical explícito, cualquier querystring que
 // llegue pegado (utm_*, etc.) se indexaría como una URL distinta.
 export const metadata: Metadata = {
-  title: 'Creá tu perfil de instructora | Centra Network',
+  title: 'Creá tu perfil de instructor | Centra Network',
   description: 'Publicá tu perfil una vez. Los estudios de Pilates y Yoga te contactan a vos cuando tu disponibilidad encaja.',
   alternates: { canonical: `${LEGAL.url}/network/crear-perfil` },
 };

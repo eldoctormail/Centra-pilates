@@ -92,7 +92,7 @@ export const PLAN_ENTITLEMENTS: Record<Plan, Entitlements> = {
 // `precioMes` es un getter: el precio se edita desde /interno/precios y vive en
 // lib/billing/precios-plataforma.ts. Nunca lo copies a una constante del módulo.
 export const PLAN_INFO: Record<Plan, { nombre: string; readonly precioMes: number; resumen: string }> = {
-  BASE: { nombre: 'Founding Studio', get precioMes() { return precioMesDe('BASE'); }, resumen: 'Sin límite de alumnas ni de reservas. Centro de Control, sustituciones automáticas y redacción con IA, aparte.' },
+  BASE: { nombre: 'Founding Studio', get precioMes() { return precioMesDe('BASE'); }, resumen: 'Sin límite de clientes ni de reservas. Centro de Control, sustituciones automáticas y redacción con IA, aparte.' },
   ESTUDIO: { nombre: 'Estudio', get precioMes() { return precioMesDe('ESTUDIO'); }, resumen: 'Todo lo de Founding Studio con Centro de Control, sustituciones automáticas y redacción con IA incluidos, y más consultas al asistente.' },
   CADENA: { nombre: 'Cadena', get precioMes() { return precioMesDe('CADENA'); }, resumen: 'Multi-centro y todo incluido.' },
 };
