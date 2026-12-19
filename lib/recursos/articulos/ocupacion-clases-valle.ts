@@ -39,7 +39,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Hay dos líneas, y conviene no mezclarlas. La primera es **lo que pagás al instructor** por darla: si quitás la clase, eso te lo ahorrás; el alquiler lo pagás igual. La segunda es **lo que cuesta la clase entera**: el instructor más la parte del local (y, en reformer, de las máquinas) que le toca al esa hora.',
+          texto: 'Hay dos líneas, y conviene no mezclarlas. La primera es **lo que pagás al instructor** por darla: si quitás la clase, eso te lo ahorrás; el alquiler lo pagás igual. La segunda es **lo que cuesta la clase entera**: el instructor más la parte del local (y, en reformer, de las máquinas) que le toca a esa hora.',
         },
         {
           t: 'tabla',

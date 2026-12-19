@@ -80,11 +80,11 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Informar antes del cobrar.** Antes del que el cliente quede vinculado le debés, con claridad, las condiciones jurídicas y económicas del contrato, incluidas su duración y las penalizaciones por baja (artículo 60 del TRLGDCU). Si reclama, vos tenés que probar que informaste.',
-            '**Que el haya podido leer.** Una condición general solo forma parte del contrato si el cliente el aceptó y pudo conocerla entera al contratar (artículos 5 y 7 del el LCGC). Online, tiene que estar disponible antes del empezar el compra y poder guardarse (artículo 27.4 del el Ley 34/2002); en recepción, si no hay contrato escrito y entregas justificante del pago, basta un cartel visible o el texto en el documentación del el compra (artículo 5.3 del el LCGC).',
-            '**Clara y del buena fe.** Las cláusulas no negociadas tienen que ser concretas, legibles y equilibradas (artículo 80), y ante el duda se interpretan a favor del el cliente.',
+            '**Informar antes de cobrar.** Antes del que el cliente quede vinculado le debés, con claridad, las condiciones jurídicas y económicas del contrato, incluidas su duración y las penalizaciones por baja (artículo 60 del TRLGDCU). Si reclama, vos tenés que probar que informaste.',
+            '**Que la haya podido leer.** Una condición general solo forma parte del contrato si el cliente la aceptó y pudo conocerla entera al contratar (artículos 5 y 7 de la LCGC). Online, tiene que estar disponible antes de empezar la compra y poder guardarse (artículo 27.4 de la Ley 34/2002); en recepción, si no hay contrato escrito y entregas justificante de pago, basta un cartel visible o el texto en la documentación de la compra (artículo 5.3 de la LCGC).',
+            '**Clara y de buena fe.** Las cláusulas no negociadas tienen que ser concretas, legibles y equilibradas (artículo 80), y ante la duda se interpretan a favor del el cliente.',
             '**Sin cláusulas abusivas.** Lo son, entre otras, las que imponen «una indemnización desproporcionadamente alta» a quien no cumple (artículo 85.6), las que te dejan cambiar el contrato a tu voluntad sin motivos válidos especificados en él (artículo 85.3) y las que te dejan quedarte con lo pagado por clases que no das cuando sos vos quien resuelve el contrato (artículo 87).',
-            '**Bajas sin obstáculos.** En una cuota, el cliente puede darse del baja por el misma vía por el que se anotó, sin perder lo pagado por adelantado ni pagar servicios no prestados, y el contrato tiene que explicar cómo hacerlo (artículo 62). Si pactas permanencia, el penalización por irse antes será proporcional a los días que falten.',
+            '**Bajas sin obstáculos.** En una cuota, el cliente puede darse de baja por la misma vía por la que se anotó, sin perder lo pagado por adelantado ni pagar servicios no prestados, y el contrato tiene que explicar cómo hacerlo (artículo 62). Si pactas permanencia, la penalización por irse antes será proporcional a los días que falten.',
           ],
         },
         {

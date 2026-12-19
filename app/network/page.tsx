@@ -381,7 +381,7 @@ export default function NetworkLandingPage() {
         <div className="max-w-[1340px] mx-auto">
           <div className="flex flex-wrap gap-[clamp(26px,4vw,70px)] items-start">
             <Reveal className="flex-1 min-w-[280px]">
-              <h2 className="m-0 font-extrabold leading-[1.04] tracking-[-.035em] text-[clamp(30px,4.4vw,62px)]">Encontrá el instructor que necesitás.<br />O el oportunidad que buscás.</h2>
+              <h2 className="m-0 font-extrabold leading-[1.04] tracking-[-.035em] text-[clamp(30px,4.4vw,62px)]">Encontrá el instructor que necesitás.<br />O la oportunidad que buscás.</h2>
             </Reveal>
             <Reveal delayMs={120} className="flex-1 min-w-[280px] max-w-[560px]">
               <p className="mt-1.5 text-[clamp(15px,1.4vw,18px)] leading-[1.65]" style={{ color: MUTED }}>La red profesional de Pilates y Yoga donde los estudios encuentran instructores y los instructores encuentran sustituciones, vacantes y colaboraciones — perfiles verificados, disponibilidad real, contacto directo. <strong>Sin agencia. Sin comisión.</strong></p>

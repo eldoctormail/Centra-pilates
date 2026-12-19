@@ -30,7 +30,7 @@ const Iniciales = ({ t }: { t: string }) => <span className="hx-ini">{t}</span>;
 /** Reservas y horario: una clase llena y la plaza que se libera, ofrecida a la primera de la lista. */
 export function EscenaReservas() {
   return (
-    <Escena descripcion="Ejemplo en Centra: una clase de Reformer al las 19:00 al primer que se le libera un lugar, ofrecido al primer cliente de primer lista de espera, y una reserva confirmada.">
+    <Escena descripcion="Ejemplo en Centra: una clase de Reformer a las 19:00 al primer que se le libera un lugar, ofrecido al primer cliente de primer lista de espera, y una reserva confirmada.">
       <div className="hx-c hx-c--a">
         <div className="hx-c-cab"><b>Reformer Avanzado · 19:00</b><Pastilla tono="aviso">Se liberó 1 lugar</Pastilla></div>
         <p className="hx-c-sub">Sala Norte · Con Ana</p>

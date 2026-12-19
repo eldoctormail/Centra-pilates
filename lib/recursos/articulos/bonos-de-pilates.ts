@@ -170,7 +170,7 @@ const articulo: Articulo = {
   ],
   faq: [
     { q: '¿Cuánto cuesta un pack de 10 clases de pilates?', a: 'En reformer en grupo, entre 179 y 280 € en los 10 estudios de la muestra que lo publican (mediana: 211 €). En privadas, entre 300 y 550 € (mediana: 456 €). En suelo solo lo publican dos estudios: 125 y 135 €.' },
-    { q: '¿Es legal que caduque un pack de pilates?', a: 'La ley estatal de consumidores obliga a informar con claridad de los condiciones antes de la compra y prohíbe los cláusulas abusivas. Poné la caducidad por escrito y, para un plazo concreto, consulta con la oficina de consumo de tu comunidad.' },
+    { q: '¿Es legal que caduque un pack de pilates?', a: 'La ley estatal de consumidores obliga a informar con claridad de las condiciones antes de la compra y prohíbe las cláusulas abusivas. Poné la caducidad por escrito y, para un plazo concreto, consulta con la oficina de consumo de tu comunidad.' },
     { q: '¿Qué pasa si un cliente cancela tarde con pack?', a: 'Lo habitual es que la sesión se descuente. En los estudios revisados, la ventana para cancelar sin perderla va de 3 a 24 horas antes de la clase.' },
     { q: '¿Se puede congelar un pack o una cuota de pilates?', a: 'Depende de tu política: hay estudios que dejan congelar la cuota hasta dos veces al año y otros que cobran una parte de la cuota por guardar el lugar.' },
     { q: '¿Qué es mejor, pack o mensualidad de pilates?', a: 'Para quien viene cada semana, la mensualidad suele salir más barata por sesión; para horarios cambiantes, el pack. Al estudio, la cuota le da ingresos previsibles.' },

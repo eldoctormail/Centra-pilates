@@ -231,7 +231,7 @@ export function HorarioDesdeImagen({ onVolver }: { onVolver: () => void }) {
         <p className="text-[14px] font-semibold text-foreground">Revisá la semana antes de crearla</p>
         <p className="mt-1 text-[12.5px] text-muted-foreground">
           Cambiá lo que no esté bien.
-          {filas.some((f) => f.dudosa) && ' Las marcados en ámbar con ⚠ no las hemos leído seguras: miralas y tocá «Está bien».'}
+          {filas.some((f) => f.dudosa) && ' Las marcadas en ámbar con ⚠ no las hemos leído seguras: miralas y tocá «Está bien».'}
           {' '}Los instructores marcados como «nueva» no están en tu equipo y se darán de alta, sin acceso: si alguna no es un instructor, borrala.
           {' '}Sin aforo, se usa el de la sala (o {AFORO_POR_DEFECTO} si no tiene).
         </p>

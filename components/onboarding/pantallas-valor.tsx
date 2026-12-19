@@ -73,7 +73,7 @@ const PANTALLAS: Pantalla[] = [
     id: 'sustituciones',
     problema: '«Si un instructor se cae, se me va la mañana en llamadas»',
     titular: 'Cuando un instructor no puede, buscamos sustituta',
-    apoyo: 'Centra avisa a las que encajan con esa clase, de un en una, hasta que alguna acepta. Y avisa a los clientes.',
+    apoyo: 'Centra avisa a las que encajan con esa clase, de una en una, hasta que alguna acepta. Y avisa a los clientes.',
     puntos: ['Por orden de encaje', 'Avisá a los clientes', 'Sin llamar a nadie'],
     Escena: EscenaSustituciones,
   },

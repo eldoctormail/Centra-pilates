@@ -91,8 +91,8 @@ export default function AsistenciaPage() {
         </p>
         <Rejilla
           items={[
-            { titulo: 'Una captura no basta', body: 'Solo sirve si su dueña tiene lugar en ese momento. Quien escanea ve su nombre y su foto, un segundo escaneo avisa de que ya había entrado, y el cliente puede cambiar su QR desde el app si lo ha compartido.' },
-            { titulo: 'Enseñarlo no marca nada', body: 'Marcar el asistencia lo hace el estudio al leerlo, nunca el cliente desde su celular. La asistencia da recompensas, y lo que da algo no puede otorgárselo quien lo recibe.' },
+            { titulo: 'Una captura no basta', body: 'Solo sirve si su dueña tiene lugar en ese momento. Quien escanea ve su nombre y su foto, un segundo escaneo avisa de que ya había entrado, y el cliente puede cambiar su QR desde la app si lo ha compartido.' },
+            { titulo: 'Enseñarlo no marca nada', body: 'Marcar la asistencia lo hace el estudio al leerlo, nunca el cliente desde su celular. La asistencia da recompensas, y lo que da algo no puede otorgárselo quien lo recibe.' },
             { titulo: 'La puerta la abre una persona', body: 'Con una cerradura Kisi conectada, tras un acceso permitido aparece «Abrir la puerta». El QR no la abre solo: así una captura no abre el estudio con recepción vacía.' },
           ]}
         />

@@ -4331,7 +4331,7 @@ export async function ofrecerPlazaLibre(params: {
     return { error: 'No hay ningún hueco libre en esta clase ahora mismo' };
   }
   if (limite != null && (confirmadas ?? 0) + apartadas >= limite) {
-    return { error: 'Los lugares que quedan están apartados para ClassPass: se liberan si no los vende a tiempo.' };
+    return { error: 'Los lugares que quedan están apartados para ClassPass: se liberan si no las vende a tiempo.' };
   }
 
   // Mismo patrón "hereda" que el resto de reglas de reserva (heredaOverride):

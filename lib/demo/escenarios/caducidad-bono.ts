@@ -154,7 +154,7 @@ export function generar(p: Parametros, ctx: ContextoDemo = CONTEXTO_POR_DEFECTO)
     {
       pantalla: ficha(p.restantesAntesDeReservar, fechaReserva, 'El pack del cliente', `Le quedan ${p.restantesAntesDeReservar} sesiones y vale hasta el ${ETIQUETA_DIA[p.caducaDia]}.`),
       id: 'bono', titulo: 'El cliente y su pack',
-      proposito: 'Este es el punto del partida: un pack con sesiones por gastar y una fecha del fin.',
+      proposito: 'Este es el punto del partida: un pack con sesiones por gastar y una fecha de fin.',
       bloques: [bonoBloque(p.restantesAntesDeReservar, fechaReserva), { tipo: 'semana', dias: eventosSemana.map((d) => ({ ...d, eventos: [] })) }],
       porQue: [regla.vigencia],
     },

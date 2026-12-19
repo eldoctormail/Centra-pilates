@@ -151,7 +151,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: '**Seguro de responsabilidad civil.** Según el Consejo COLEF (mayo de 2024), la mayoría de los leyes autonómicas del deporte obligan a los profesionales a tenerlo: en su recuento, 13 comunidades, entre ellas Andalucía, Cataluña, Madrid y la Comunitat Valenciana. Aunque en la tuya no lo fuera, contratalo: que cubra la responsabilidad profesional (una lesión en clase) y la del local (una caída en el vestuario), y que alcance a todos los instructores.',
+          texto: '**Seguro de responsabilidad civil.** Según el Consejo COLEF (mayo de 2024), la mayoría de las leyes autonómicas del deporte obligan a las profesionales a tenerlo: en su recuento, 13 comunidades, entre ellas Andalucía, Cataluña, Madrid y la Comunitat Valenciana. Aunque en la tuya no lo fuera, contratalo: que cubra la responsabilidad profesional (una lesión en clase) y la del local (una caída en el vestuario), y que alcance a todos los instructores.',
         },
         {
           t: 'p',

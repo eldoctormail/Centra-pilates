@@ -161,7 +161,7 @@ export default function EstudioDePilatesReformerPage() {
         pieza={{ descripcion: 'La app de un cliente con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio y accesos a su actividad, su pack y su perfil.', contenido: <AppAlumna />, movil: true }}
         puntos={[
           'Avisos en el celular del cliente, desde la app con tu marca',
-          'Plazo para aceptar el lugar, si lo querés, por tipo del clase',
+          'Plazo para aceptar el lugar, si lo querés, por tipo de clase',
           'Penalización opcional por cancelar tarde o no venir, con tarjeta guardada y consentimiento',
         ]}
         enlace={{ href: '/funcionalidades/lista-de-espera', texto: 'Cómo funciona la lista de espera' }}
