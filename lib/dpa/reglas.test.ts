@@ -7,9 +7,9 @@ import { DECLARACION_REPRESENTACION, constanciaAceptacion, acuerdoPendiente, esV
 const v = { version: 'v-prueba-1', hash: 'a'.repeat(64), texto: 'TEXTO DE PRUEBA, no es un acuerdo real.', subencargados: [{ proveedor: 'Proveedor ficticio' }], publicada_en: '2026-12-18T10:00:00Z' };
 const a = { id: 'dpa-1', firmante_nombre: 'Ana Ficticia', firmante_cargo: 'Administradora', aceptada_en: '2026-12-18T11:00:00Z', estudio_identidad: { razonSocial: 'Estudio Ficticio SL', nif: 'B00000000', direccion: 'Calle Falsa 1' } };
 
-test('identidad del estudio: sin razón social, NIF o domicilio no se acepta ni se rellena', () => {
-  assert.deepEqual(identidadEstudio({ nombre: 'E', razon_social: ' ', nif: null, direccion: 'x' }), { ok: false, faltan: ['razón social', 'NIF'] });
-  assert.deepEqual(identidadEstudio(null), { ok: false, faltan: ['razón social', 'NIF', 'domicilio'] });
+test('identidad del estudio: sin razón social, CUIT o domicilio no se acepta ni se rellena', () => {
+  assert.deepEqual(identidadEstudio({ nombre: 'E', razon_social: ' ', nif: null, direccion: 'x' }), { ok: false, faltan: ['razón social', 'CUIT'] });
+  assert.deepEqual(identidadEstudio(null), { ok: false, faltan: ['razón social', 'CUIT', 'domicilio'] });
   const ok = identidadEstudio({ nombre: 'E', razon_social: 'Estudio Ficticio SL', nif: 'B00000000', direccion: 'Calle Falsa 1' });
   assert.equal(ok.ok, true);
 });

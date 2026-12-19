@@ -75,7 +75,7 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
       ? '¿Emite Centra las facturas por mí?'
       : '¿Emite Centra la factura electrónica de ARCA?',
     a: ES
-      ? 'Sí, y viene encendido: con tu NIF, cada cobro, salvo el efectivo, genera su factura con numeración correlativa, y el cierre de año sale listo para tu gestoría. Si te las hace la gestoría, apagalo en Configuración → Cobros y facturas. Veri*Factu (la huella, el QR y el envío a la AEAT) todavía no está activo en ningún estudio.'
+      ? 'Sí, y viene encendido: con tu CUIT, cada cobro, salvo el efectivo, genera su factura con numeración correlativa, y el cierre de año sale listo para tu gestoría. Si te las hace la gestoría, apagalo en Configuración → Cobros y facturas. Veri*Factu (la huella, el QR y el envío a la AEAT) todavía no está activo en ningún estudio.'
       : 'Sí, desde cada recibo cobrado: Centra le pide el CAE a ARCA con tu certificado y tu punto de venta, y la factura (A, B o C) sale con el QR de ARCA. Se emite con un botón desde el recibo, no sola al cobrar.',
   },
   {

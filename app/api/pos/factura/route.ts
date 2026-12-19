@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
       motivo: !recibo?.factura_pendiente_sellar
         ? 'Esa venta todavía no tiene factura emitida.'
         : sinNif
-          ? 'La factura saldrá cuando pongas el NIF del estudio (Configuración → Cobros y facturas).'
+          ? 'La factura saldrá cuando pongas el CUIT del estudio (Configuración → Cobros y facturas).'
           : 'La factura se está emitiendo. Estará lista en unos minutos.',
     });
   }

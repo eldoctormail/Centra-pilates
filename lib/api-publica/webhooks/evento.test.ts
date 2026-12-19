@@ -25,7 +25,7 @@ test('datos es la misma forma que el endpoint del recurso (cliente, sin datos fi
   assert.deepEqual(serializarRecurso('venta', f), ventaPublica(f));
   const clienta = serializarRecurso('clienta', f);
   assert.deepEqual(clienta, clientaPublica(f, false));
-  assert.ok(!JSON.stringify(clienta).includes('00000000T'), 'el NIF no viaja en un evento');
+  assert.ok(!JSON.stringify(clienta).includes('00000000T'), 'el CUIT no viaja en un evento');
 });
 
 test('reservas y cuotas: la misma forma que sus endpoints, y una reserva no lleva datos personales', () => {

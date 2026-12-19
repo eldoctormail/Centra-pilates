@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { AyudaResultado } from '@/components/ayuda/AyudaPasos';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 
-const NIF = ES ? 'NIF' : 'CUIT';
+const NIF = ES ? 'CUIT' : 'CUIT';
 
 export default function Contenido() {
   return (

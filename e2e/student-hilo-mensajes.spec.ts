@@ -386,7 +386,7 @@ test.describe('Student PWA · denunciar y bloquear', () => {
   async function rutaModeracion(page: Page, o: { falla?: boolean } = {}) {
     const llamadas: { ruta: string; cuerpo: Record<string, unknown> }[] = [];
     // Registrada DESPUÉS del arnés: Playwright prueba las rutas de la última a la primera.
-    await page.route((u) => /\/conversaciones\/[^/]+\/(denunciar|bloquear)$/.test(u.pathname), (r) => {
+    await page.route((u) => /\/conversaciones\/[^\/]+\/(denunciar|bloquear)$/.test(u.pathname), (r) => {
       const ruta = new URL(r.request().url()).pathname.split('/').pop()!;
       const cuerpo = r.request().postDataJSON() as Record<string, unknown>;
       llamadas.push({ ruta, cuerpo });

@@ -18,16 +18,16 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   if (!puedeVerDatosPrivadosSocia(sesion.rol)) {
-    return NextResponse.json({ error: 'Solo el propietario o recepción pueden cambiar el NIF de un cliente.' }, { status: 403 });
+    return NextResponse.json({ error: 'Solo el propietario o recepción pueden cambiar el DNI/CUIT de un cliente.' }, { status: 403 });
   }
   const limited = await enforceRateLimit(req, 'socios-nif', { max: 60, windowSeconds: 60 }, sesion.studioId);
   if (limited) return limited;
 
   const { id: socioId } = await params;
   const body = (await req.json().catch(() => null)) as { nif?: unknown } | null;
-  if (!body || !('nif' in body)) return NextResponse.json({ error: 'Falta el NIF.' }, { status: 400 });
+  if (!body || !('nif' in body)) return NextResponse.json({ error: 'Falta el DNI/CUIT.' }, { status: 400 });
   const nif = normalizarNifSocia(body.nif);
-  if (nif === undefined) return NextResponse.json({ error: 'El NIF no es válido.' }, { status: 400 });
+  if (nif === undefined) return NextResponse.json({ error: 'El DNI/CUIT no es válido.' }, { status: 400 });
 
   const admin = getSupabaseAdmin();
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 500 });
@@ -39,10 +39,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       .eq('studio_id', sesion.studioId)
       .is('borrado_en', null)
       .select('id');
-    if (error) return errorInterno('socios/nif:PUT', error, 'No se ha podido guardar el NIF.');
+    if (error) return errorInterno('socios/nif:PUT', error, 'No se ha podido guardar el DNI/CUIT.');
     if (!data?.length) return NextResponse.json({ error: 'No encontramos a ese cliente.' }, { status: 404 });
     return NextResponse.json({ ok: true, nif });
   } catch (e) {
-    return errorInterno('socios/nif:PUT', e, 'No se ha podido guardar el NIF.');
+    return errorInterno('socios/nif:PUT', e, 'No se ha podido guardar el DNI/CUIT.');
   }
 }

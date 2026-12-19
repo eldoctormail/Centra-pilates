@@ -67,7 +67,7 @@ export function FormDatosFiscales({ showToast, onGuardado }: PropsFormularioCajo
               onChange={e => { const v = e.target.value; setForm(f => ({ ...f, razonSocial: v })); }} />
           )}
         </Campo>
-        <Campo label={NOMBRE_ID_FISCAL === 'CUIT' ? 'CUIT' : 'NIF / CIF'} error={nifInvalido ? (NOMBRE_ID_FISCAL === 'CUIT' ? 'Revisá el CUIT: son 11 cifras y el dígito verificador no cuadra.' : 'La letra o el dígito de control no cuadran.') : null}>
+        <Campo label={NOMBRE_ID_FISCAL === 'CUIT' ? 'CUIT' : 'CUIT'} error={nifInvalido ? (NOMBRE_ID_FISCAL === 'CUIT' ? 'Revisá el CUIT: son 11 cifras y el dígito verificador no cuadra.' : 'La letra o el dígito de control no cuadran.') : null}>
           {id => (
             <input
               id={id}
@@ -97,7 +97,7 @@ export function FormDatosFiscales({ showToast, onGuardado }: PropsFormularioCajo
       <BarraGuardar
         seccion="cobros"
         cambios={hayCambios ? ['Datos fiscales e IVA'] : []}
-        bloqueo={nifInvalido ? `Revisá el ${NOMBRE_ID_FISCAL === 'CUIT' ? 'CUIT' : 'NIF'} antes de guardar.` : null}
+        bloqueo={nifInvalido ? `Revisá el ${NOMBRE_ID_FISCAL === 'CUIT' ? 'CUIT' : 'CUIT'} antes de guardar.` : null}
         confirmar={cambiaIva ? {
           titulo: `¿Cambiar el IVA al ${form.ivaPorDefecto.replace('.', ',')} %?`,
           descripcion: FUNCIONES_DE_ESPANA

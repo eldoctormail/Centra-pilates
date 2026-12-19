@@ -2825,7 +2825,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
           // Cobrado, pero la factura no se pudo sellar (NIF inválido, red…): el recibo queda COBRADO con la
           // factura pendiente, y quien cobra tiene que saberlo para arreglarlo (Cobros → «Sin factura»).
           if (desenlaces.some(d => d.resultado === 'aplicada' && !d.selladoOk)) {
-            avisos.push('Cobrado, pero la factura ha quedado pendiente de sellar. Revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.');
+            avisos.push('Cobrado, pero la factura ha quedado pendiente de sellar. Revisá el CUIT del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.');
           }
         }
       }
@@ -4809,7 +4809,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
     // dinero entró y ella se quedaría sin su bono o su mes.
     if (d.renovacionFallida) return { ok: false, cobroRegistrado: true, error: MENSAJE_COBRADO_SIN_RENOVAR };
     if (!d.selladoOk) {
-      return { ok: false, cobroRegistrado: true, error: 'Cobrado. La factura ha quedado pendiente: revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.' };
+      return { ok: false, cobroRegistrado: true, error: 'Cobrado. La factura ha quedado pendiente: revisá el CUIT del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.' };
     }
     return { ok: true };
   }
@@ -4958,7 +4958,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
         // (el servidor la dejó pendiente y la reintenta). Nunca «no pasó nada».
         : {
             ok: false, cobroRegistrado: true, numeroFactura: d.numeroFactura,
-            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
+            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisá el CUIT del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
           };
     }
     if (d && esCobroConfirmado(d)) return { ok: true, yaEstaba: true };
@@ -4994,7 +4994,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
         ? { ok: true, numeroFactura: d.numeroFactura }
         : {
             ok: false, cobroRegistrado: true, numeroFactura: d.numeroFactura,
-            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisá el NIF del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
+            error: 'Cobro registrado, pero la factura ha quedado pendiente de sellar. Revisá el CUIT del estudio en Configuración → Cobros y facturas → Datos fiscales e IVA.',
           };
     }
     if (d && esCobroConfirmado(d)) return { ok: true, yaEstaba: true };

@@ -4,11 +4,14 @@ import { LOCALE } from './locale.ts';
 // es el CUIT, y las dos validaciones de abajo lo comprueban a él (con su dígito verificador).
 const esArgentina = (locale: string) => /^es-AR\b/i.test(locale);
 
-/** El nombre del identificador fiscal para las pantallas: «CUIT» en Argentina, «NIF» en España. */
-export const NOMBRE_ID_FISCAL: string = esArgentina(LOCALE) ? 'CUIT' : 'NIF';
+// Los nombres que se ven son siempre los de Argentina, también con el formato de España
+// de CI (pedido de Javier, 19-dic-2026): los textos fijos del panel ya dicen CUIT
+// (scripts/voseo/documento.mjs). Lo que cambia por país es solo la validación de abajo.
+/** El nombre del identificador fiscal del estudio para las pantallas. */
+export const NOMBRE_ID_FISCAL: string = 'CUIT';
 
-/** El documento de una clienta para las pantallas: «DNI o CUIT» en Argentina, «NIF» en España. */
-export const NOMBRE_ID_CLIENTA: string = esArgentina(LOCALE) ? 'DNI o CUIT' : 'NIF';
+/** El documento de un cliente para las pantallas. */
+export const NOMBRE_ID_CLIENTA: string = 'DNI o CUIT';
 
 /**
  * CUIT/CUIL: 11 cifras (con o sin guiones), tipo conocido y dígito verificador (módulo 11 con los

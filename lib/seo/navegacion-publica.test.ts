@@ -86,7 +86,7 @@ test('cada enlace del menú y del pie tiene su página en app/ (el sistema de ar
     if (href === '/') return existsSync(join(app, 'page.tsx'));
     if (existsSync(join(app, href, 'page.tsx')) || existsSync(join(app, '(legal)', href, 'page.tsx'))) return true;
     // Los artículos de /recursos son datos servidos por una ruta dinámica.
-    const m = /^\/recursos\/([^/]+)$/.exec(href);
+    const m = /^\/recursos\/([^\/]+)$/.exec(href);
     return Boolean(m && slugs.has(m[1]) && existsSync(join(app, 'recursos', '[slug]', 'page.tsx')));
   };
   // Un ancla (/terminos#baja) es la misma página.

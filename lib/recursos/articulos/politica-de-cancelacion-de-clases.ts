@@ -136,7 +136,7 @@ const articulo: Articulo = {
           items: [
             {
               titulo: 'Ámbito',
-              texto: 'Estas condiciones se aplican a todas las clases de [nombre del estudio] ([razón social y NIF], [dirección]), se reserven en la web, en la app o en recepción, y a sus packs, cuotas y clases sueltas. Forman parte de las condiciones de compra.',
+              texto: 'Estas condiciones se aplican a todas las clases de [nombre del estudio] ([razón social y CUIT], [dirección]), se reserven en la web, en la app o en recepción, y a sus packs, cuotas y clases sueltas. Forman parte de las condiciones de compra.',
             },
             {
               titulo: 'Reserva',

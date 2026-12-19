@@ -181,7 +181,7 @@ export const RUTAS: Record<string, unknown> = {
     },
   },
   '/clientas': {
-    ...lista('Clientes', 'clientas:leer', 'Cliente', [], 'Con clientas:datos_fiscales incluye NIF y dirección.'),
+    ...lista('Clientes', 'clientas:leer', 'Cliente', [], 'Con clientas:datos_fiscales incluye CUIT y dirección.'),
     post: { summary: 'Crear un cliente', security: [{ bearer: [] }], 'x-scope': 'clientas:escribir', parameters: [IDEMPOTENCIA], responses: { 201: { description: 'Creada' }, ...ERRORES_IDEMPOTENCIA, 409: { description: 'Ya existe un cliente con ese email, u otra petición con la misma Idempotency-Key sigue en marcha' }, ...ERRORES } },
   },
   '/recibos': lista('Recibos (cobros)', 'pagos:leer', 'Recibo', [

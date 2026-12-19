@@ -84,7 +84,7 @@ test('desglose mensual: 12 meses, total en el mes correcto', () => {
   assert.equal(c.meses[0].total, 0);
 });
 
-test('347: agrupa por NIF y solo lista los que superan el umbral', () => {
+test('347: agrupa por CUIT y solo lista los que superan el umbral', () => {
   const c = computeCierreAnual({
     anio: 2025,
     facturas: [

@@ -18,7 +18,7 @@ export interface PlantillaImportar {
 
 export const PLANTILLA_CLIENTAS: PlantillaImportar = {
   archivo: 'plantilla-clientas-tentare.csv',
-  cabeceras: ['Nombre', 'Apellidos', 'Email', 'Teléfono', 'NIF', 'Etiquetas', 'Fecha de alta', 'Dirección', 'Fecha de nacimiento'],
+  cabeceras: ['Nombre', 'Apellidos', 'Email', 'Teléfono', 'DNI/CUIT', 'Etiquetas', 'Fecha de alta', 'Dirección', 'Fecha de nacimiento'],
   ejemplo: [
     ['Ana', 'García López', 'ana@ejemplo.com', '600123456', '12345678Z', 'reformer;mañana', '15/03/2022', 'C/ Mayor 3, Madrid', '02/06/1990'],
     ['Lucía', 'Martín', 'lucia@ejemplo.com', '611654321', '', 'vip', '', '', ''],

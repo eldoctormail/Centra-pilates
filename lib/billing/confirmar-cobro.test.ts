@@ -101,7 +101,7 @@ function efectos(opts: { selladoFalla?: boolean; desactivada?: boolean; renovaci
       orden.push('factura');
       if (opts.desactivada) return { ok: false, desactivada: true, error: 'Este estudio no emite facturas desde Centra.' };
       return opts.selladoFalla
-        ? { ok: false, error: 'Configurá un NIF fiscal válido' }
+        ? { ok: false, error: 'Configurá un CUIT válido' }
         : { ok: true, sellada: true, factura: { numeroCompleto: 'F2026-0007' } };
     },
     apuntarCaja: async (_a, p) => { orden.push('caja'); caja.push(p as unknown as Fila); },

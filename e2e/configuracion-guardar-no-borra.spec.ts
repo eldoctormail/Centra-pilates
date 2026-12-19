@@ -99,12 +99,12 @@ const PRESENTACION = ['anio_fundacion', 'descripcion', 'lema', 'normas_texto'];
 
 test.describe('Datos del estudio: guardar una cosa no borra ni manda otra', () => {
   // Cobros y facturas en filas con su cajón (15-sep, v2): `#datos-fiscales` lo abre.
-  test('elegir el IVA no borra el NIF, pregunta antes, y Guardar manda los dos y nada más', async ({ page }) => {
+  test('elegir el IVA no borra el CUIT, pregunta antes, y Guardar manda los dos y nada más', async ({ page }) => {
     const { patches } = await montar(page, '/configuracion?tab=cobros#datos-fiscales', {
       fila: { ...STUDIO_ROW, razon_social: 'Guardada SL', lema: 'Lema guardado', telefono: '600000000' },
     });
 
-    const nif = page.getByRole('textbox', { name: 'NIF / CIF' });
+    const nif = page.getByRole('textbox', { name: 'CUIT' });
     await expect(nif).toBeVisible({ timeout: 30_000 });
     await nif.fill(NIF);
     await page.getByRole('combobox', { name: 'IVA general' }).selectOption('10');
@@ -202,7 +202,7 @@ test.describe('Datos del estudio: guardar una cosa no borra ni manda otra', () =
     test(`si el servidor dice que no (${respuesta}), no dice «guardados» y no pierde nada`, async ({ page }) => {
       const { patches } = await montar(page, '/configuracion?tab=cobros#datos-fiscales', { respuesta });
 
-      const nif = page.getByRole('textbox', { name: 'NIF / CIF' });
+      const nif = page.getByRole('textbox', { name: 'CUIT' });
       await expect(nif).toBeVisible({ timeout: 30_000 });
       await nif.fill(NIF);
       await page.getByRole('button', { name: 'Guardar', exact: true }).click();
@@ -219,7 +219,7 @@ test.describe('Datos del estudio: guardar una cosa no borra ni manda otra', () =
   test('doble toque en Guardar los datos fiscales: una sola petición', async ({ page }) => {
     const { patches } = await montar(page, '/configuracion?tab=cobros#datos-fiscales', { retrasoMs: 1_000 });
 
-    const nif = page.getByRole('textbox', { name: 'NIF / CIF' });
+    const nif = page.getByRole('textbox', { name: 'CUIT' });
     await expect(nif).toBeVisible({ timeout: 30_000 });
     await nif.fill(NIF);
     await page.getByRole('button', { name: 'Guardar', exact: true }).dblclick();

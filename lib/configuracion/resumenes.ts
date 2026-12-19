@@ -691,11 +691,11 @@ export function resumenDatosFiscales(s: Partial<Pick<Studio, 'razonSocial' | 'ni
   // En el estado de sistema 'sin_facturas' un NIF que falta no deja nada sin
   // factura: se dice para qué hace falta, sin ponerlo en rojo.
   if (aviso && s.modoFacturacion === 'sin_facturas') {
-    return { valor: 'Sin NIF válido · solo hace falta si Centra emite tus facturas', estado: null };
+    return { valor: 'Sin CUIT válido · solo hace falta si Centra emite tus facturas', estado: null };
   }
   if (aviso) {
     return {
-      valor: aviso.tono === 'pendiente' ? 'Revisá el NIF: tus facturas salen con uno que Hacienda no reconoce' : aviso.texto,
+      valor: aviso.tono === 'pendiente' ? 'Revisá el CUIT: tus facturas salen con uno que Hacienda no reconoce' : aviso.texto,
       estado: { tono: aviso.tono, etiqueta: aviso.etiqueta },
     };
   }

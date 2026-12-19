@@ -152,7 +152,7 @@ export function PanelFacturas() {
   }
 
   function exportarCSV(items: typeof filtradas = filtradas) {
-    const headers = ['Número', 'Fecha', 'Receptor', 'NIF', 'Base imp.', 'IVA %', 'Cuota IVA', 'Total'];
+    const headers = ['Número', 'Fecha', 'Receptor', 'DNI/CUIT', 'Base imp.', 'IVA %', 'Cuota IVA', 'Total'];
     const rows = items.map(f => [
       f.numeroCompleto,
       fecha(f.fechaEmision),
@@ -264,7 +264,7 @@ function EstadoAeat({ estado, csv }: { estado?: string | null; csv?: string | nu
           <div className="flex-1">
             <p className="text-sm font-bold text-foreground">No se está emitiendo ninguna factura</p>
             <p className="text-xs font-medium mt-0.5 text-muted-foreground">
-              Falta tu NIF, así que los cobros se registran pero se quedan sin factura. En cuanto lo pongas,
+              Falta tu CUIT, así que los cobros se registran pero se quedan sin factura. En cuanto lo pongas,
               las facturas se emiten solas al cobrar.
             </p>
             {esPropietaria && (
@@ -272,7 +272,7 @@ function EstadoAeat({ estado, csv }: { estado?: string | null; csv?: string | nu
                 href="/configuracion?tab=cobros#datos-fiscales"
                 className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-destructive hover:underline"
               >
-                Poner mi NIF ahora
+                Poner mi CUIT ahora
                 <ChevronRight size={13} />
               </Link>
             )}
@@ -304,7 +304,7 @@ function EstadoAeat({ estado, csv }: { estado?: string | null; csv?: string | nu
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Buscar por número, receptor o NIF..."
+            placeholder="Buscar por número, receptor o DNI/CUIT..."
             value={busqueda}
             onChange={e => setBusqueda(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 text-sm bg-card rounded-xl border border-border focus:outline-none focus:border-foreground placeholder:text-muted-foreground text-foreground transition-colors"
@@ -393,7 +393,7 @@ function EstadoAeat({ estado, csv }: { estado?: string | null; csv?: string | nu
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-t border-muted bg-muted">
-                        {['Número', 'Fecha', 'Receptor', 'NIF', 'Base', 'IVA', 'Total', ''].map(h => (
+                        {['Número', 'Fecha', 'Receptor', 'DNI/CUIT', 'Base', 'IVA', 'Total', ''].map(h => (
                           <th key={h} className="text-left px-4 py-2.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap text-muted-foreground">{h}</th>
                         ))}
                       </tr>

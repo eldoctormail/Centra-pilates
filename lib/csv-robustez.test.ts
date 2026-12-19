@@ -81,7 +81,7 @@ test('una sola columna de nombre se reparte en nombre + apellidos al validar', (
 
 // ── Limpiezas de celda ────────────────────────────────────────────────────────
 
-test('se quita el apóstrofo con que Excel fuerza texto en teléfonos/NIF', () => {
+test('se quita el apóstrofo con que Excel fuerza texto en teléfonos/CUIT', () => {
   const headers = ['Nombre', 'Email', 'Teléfono'];
   const filas = validarFilas([['María', 'MARIA@GMAIL.COM', "'600111222"]], autoMapear(headers));
   assert.equal(filas[0].datos.telefono, '600111222');

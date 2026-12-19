@@ -49,7 +49,7 @@ test('fusión: un cliente que la RPC no trae (o que llega tarde) no se inventa',
 
 const FORM = { nombre: 'Ana', apellidos: 'Ruiz', email: 'ana@x.es', telefono: '600', nif: null as string | null };
 
-test('guardar: sin permiso NO se manda el NIF (con el campo oculto lo borraría)', () => {
+test('guardar: sin permiso NO se manda el CUIT (con el campo oculto lo borraría)', () => {
   const r = cambiosSociaPermitidos(FORM, { puedeVerPrivados: false });
   assert.equal('nif' in r, false);
   assert.deepEqual(r, { nombre: 'Ana', apellidos: 'Ruiz', email: 'ana@x.es', telefono: '600' });
@@ -63,19 +63,19 @@ test('guardar: sin permiso tampoco sale la aceptación (escribe la firma) ni nin
   assert.deepEqual(r, { nombre: 'Ana' });
 });
 
-test('guardar: con permiso y NIF cambiado, se manda', () => {
+test('guardar: con permiso y CUIT cambiado, se manda', () => {
   const r = cambiosSociaPermitidos({ ...FORM, nif: '12345678Z' }, { puedeVerPrivados: true, original: { nif: null } });
   assert.equal(r.nif, '12345678Z');
 });
 
-test('guardar: con permiso pero el NIF no llegó a cargar (RPC caída) y nadie lo tocó → no se manda', () => {
+test('guardar: con permiso pero el CUIT no llegó a cargar (RPC caída) y nadie lo tocó → no se manda', () => {
   // El formulario enseña '' → `nif: null`; la socia tiene NIF en la BD que el
   // panel no ve. Mandarlo lo borraría.
   const r = cambiosSociaPermitidos(FORM, { puedeVerPrivados: true, original: { nif: undefined } });
   assert.equal('nif' in r, false);
 });
 
-test('guardar: con permiso, vaciar un NIF que sí estaba es un cambio y se manda', () => {
+test('guardar: con permiso, vaciar un CUIT que sí estaba es un cambio y se manda', () => {
   const r = cambiosSociaPermitidos(FORM, { puedeVerPrivados: true, original: { nif: '12345678Z' } });
   assert.equal(r.nif, null);
 });
@@ -86,14 +86,14 @@ test('guardar: con permiso y sin original (alta), se manda tal cual', () => {
   assert.deepEqual(r.aceptacionContrato, { firma: 'Ana' });
 });
 
-test('NIF: vacío o solo espacios es borrarlo (null), y se guarda sin espacios alrededor', () => {
+test('DNI/CUIT: vacío o solo espacios es borrarlo (null), y se guarda sin espacios alrededor', () => {
   assert.equal(normalizarNifSocia(null), null);
   assert.equal(normalizarNifSocia(''), null);
   assert.equal(normalizarNifSocia('   '), null);
   assert.equal(normalizarNifSocia(' 12345678Z '), '12345678Z');
 });
 
-test('NIF: un documento extranjero vale; lo que no puede ser un documento, no', () => {
+test('DNI/CUIT: un documento extranjero vale; lo que no puede ser un documento, no', () => {
   assert.equal(normalizarNifSocia('AB1234567'), 'AB1234567');
   assert.equal(normalizarNifSocia('x'.repeat(NIF_SOCIA_MAX + 1)), undefined);
   assert.equal(normalizarNifSocia('123\n45'), undefined);

@@ -12,12 +12,12 @@ export const cobros: Capitulo = {
 
     // ── Datos fiscales ──
     g.momento('datos-fiscales');
-    await g.mientras('Empezamos por los datos fiscales y el IVA, porque de ellos depende todo lo demás. La razón social, el NIF y el IVA de tus facturas.', async () => {
+    await g.mientras('Empezamos por los datos fiscales y el IVA, porque de ellos depende todo lo demás. La razón social, el CUIT y el IVA de tus facturas.', async () => {
       await abrirCajon(g, 'datos-fiscales');
       await g.escribe(cajon(page).getByLabel('Razón social'), 'Estudio Aurora S.L.');
     });
-    await g.mientras('El NIF o CIF. Tentare comprueba que sea válido: si no lo es, tus cobros se quedan sin factura, y la fila te avisa con una etiqueta. Acá ponemos uno de ejemplo.', async () => {
-      await g.escribe(cajon(page).getByLabel('NIF / CIF'), 'B40000002');
+    await g.mientras('El CUIT. Tentare comprueba que sea válido: si no lo es, tus cobros se quedan sin factura, y la fila te avisa con una etiqueta. Acá ponemos uno de ejemplo.', async () => {
+      await g.escribe(cajon(page).getByLabel('CUIT'), 'B40000002');
     });
     await g.mientras('El IVA general es el veintiuno por ciento. Tus precios llevan el IVA incluido, así que cambiarlo cambia el desglose de la factura, no lo que paga el cliente. Y solo afecta a las facturas nuevas. Guardamos.', async () => {
       await g.ir(cajon(page).getByLabel('IVA general'));

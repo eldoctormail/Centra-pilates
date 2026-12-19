@@ -21,7 +21,7 @@ test('cada explicador: de 3 a 9 pasos, 1 a 5 líneas, un ejemplo en euros, recet
 
 test('nada de fórmulas: se cuenta con un caso, no con símbolos de álgebra', () => {
   for (const e of Object.values(EXPLICADORES)) {
-    for (const l of e.pasos.flatMap(p => p.lineas)) assert.doesNotMatch(l, /[Σ∑=]\s*[a-z]|\bx\s*[=/]/i, l);
+    for (const l of e.pasos.flatMap(p => p.lineas)) assert.doesNotMatch(l, /[Σ∑=]\s*[a-z]|\bx\s*[=\/]/i, l);
   }
 });
 

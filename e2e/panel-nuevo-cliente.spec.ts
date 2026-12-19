@@ -148,7 +148,7 @@ test.describe('Nuevo cliente (panel nuevo)', () => {
     expect(escrituras.filter(e => e.tabla === 'socios' && e.metodo === 'POST')).toHaveLength(1);
   });
 
-  test('sin permiso no hay NIF, firma ni plan', async ({ page }) => {
+  test('sin permiso no hay CUIT, firma ni plan', async ({ page }) => {
     await montar(page, 'MANAGER');
     await abrirAlta(page);
     await expect(page.getByText('Datos de facturación')).toHaveCount(0);
@@ -173,7 +173,7 @@ test.describe('Ficha de cliente (panel nuevo)', () => {
     // La plaza dada de baja no es un grupo, y una etiqueta tampoco.
     await expect(ficha.getByText(/jueves 09:00/)).toHaveCount(0);
     await expect(ficha.getByText(/Mañanas · .*Clase fija/)).toHaveCount(0);
-    await expect(ficha.getByText('NIF: 12345678Z')).toBeVisible();
+    await expect(ficha.getByText('DNI/CUIT: 12345678Z')).toBeVisible();
     await expect(ficha.getByRole('tab')).toHaveCount(0);
     await ficha.getByRole('button', { name: 'Más acciones' }).click();
     for (const s of ['Reservas', 'Pagos', 'Salud', 'Documentos', 'Datos y permisos']) {
@@ -193,7 +193,7 @@ test.describe('Ficha de cliente (panel nuevo)', () => {
     await expect(ficha.locator('dt', { hasText: 'Clases este mes' })).toBeVisible();
     await expect(ficha.getByText('Pendiente de cobro')).toHaveCount(0);
     await expect(ficha.getByText('Datos de facturación')).toHaveCount(0);
-    await expect(ficha.getByText(/NIF/)).toHaveCount(0);
+    await expect(ficha.getByText(/DNI\/CUIT/)).toHaveCount(0);
     const mas = ficha.getByRole('button', { name: 'Más acciones' });
     if (await mas.count()) {
       await mas.click();

@@ -23,7 +23,7 @@ import { STRIPE_STUB } from './stripe-stub';
 const base = `/portal/${SLUG}`;
 
 const LEGAL = {
-  politicaPrivacidad: 'Política de privacidad de Pilates Centro. Responsable: Pilates Centro SL, NIF B00000000.',
+  politicaPrivacidad: 'Política de privacidad de Pilates Centro. Responsable: Pilates Centro SL, CUIT B00000000.',
   terminosServicio: 'Condiciones del servicio. Cancelación gratuita hasta 12 horas antes.',
 };
 

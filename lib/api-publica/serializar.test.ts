@@ -53,7 +53,7 @@ for (const [nombre, serializar] of CASOS) {
   });
 }
 
-test('sin el permiso de datos fiscales no salen ni NIF ni dirección', () => {
+test('sin el permiso de datos fiscales no salen ni CUIT ni dirección', () => {
   const c = clientaPublica(fila(COLUMNAS.clientaFiscal, { nif: '00000000T', direccion: 'Calle Falsa 1' }), false);
   assert.ok(!('nif' in c) && !('direccion' in c));
 });

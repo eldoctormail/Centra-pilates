@@ -6,7 +6,7 @@ export default function Contenido() {
       <p>
         Centra emite tus facturas: cada cobro que se completa (salvo en efectivo, donde la hacés si te la piden)
         genera su factura con número correlativo, sin que tengas que crearlas una a una. La encontrás en Cobros
-        &gt; Facturas, con opción de descargarla en PDF. Lo único que hace falta es tu NIF, en Configuración &gt; Cobros y
+        &gt; Facturas, con opción de descargarla en PDF. Lo único que hace falta es tu CUIT, en Configuración &gt; Cobros y
         facturas, en «Datos fiscales e IVA»: sin él no sale ninguna.
       </p>
       <p>
@@ -34,7 +34,7 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Datos fiscales</h2>
       <p>
-        Los datos que aparecen en tus facturas (nombre fiscal, NIF, dirección) salen de lo que tengas configurado en
+        Los datos que aparecen en tus facturas (nombre fiscal, CUIT, dirección) salen de lo que tengas configurado en
         Configuración &gt; Cobros y facturas, en «Datos fiscales e IVA» — revisalos antes de tu primer cobro real.
       </p>
 

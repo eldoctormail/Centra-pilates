@@ -53,7 +53,7 @@ test('estado nulo (fuera de la cola de transmisión) no lleva sello', () => {
   assert.equal(selloParaCliente({ ...SELLADA, verifactuEstado: null }, NIF, PROD), null);
 });
 
-test('sin NIF del emisor no se puede construir la URL de cotejo', () => {
+test('sin CUIT del emisor no se puede construir la URL de cotejo', () => {
   assert.equal(selloParaCliente(SELLADA, '', PROD), null);
 });
 

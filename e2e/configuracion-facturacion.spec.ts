@@ -108,12 +108,12 @@ async function montar(page: Page, ruta: string, opts: { fila?: Record<string, un
 const emitir = (page: Page) => page.getByRole('radiogroup', { name: 'Facturación' })
   .getByRole('radio', { name: /Facturas con Veri\*Factu/ });
 
-test('por defecto factura sin Veri*Factu, y la fila lo dice; sin NIF, el NIF sale como problema', async ({ page }) => {
+test('por defecto factura sin Veri*Factu, y la fila lo dice; sin CUIT, el CUIT sale como problema', async ({ page }) => {
   await montar(page, '/configuracion?tab=cobros');
   const fila = page.locator('#facturacion');
   await expect(fila).toContainText('Facturas sin envío a la AEAT (Veri*Factu desactivado)', { timeout: 30_000 });
   // Factura siempre: sin NIF no sale ninguna, así que el NIF que falta es un problema.
-  await expect(page.locator('#datos-fiscales')).toContainText('Falta el NIF');
+  await expect(page.locator('#datos-fiscales')).toContainText('Falta el CUIT');
   await expect(page.getByRole('radio', { name: /No emitir facturas/ })).toHaveCount(0);
 });
 
@@ -136,11 +136,11 @@ test('activar Veri*Factu pregunta antes, con la consecuencia, y lo guarda el ser
   await expect(page.getByText('Veri*Factu activado')).toBeVisible();
 });
 
-test('sin un NIF válido no se deja activar Veri*Factu (0 peticiones)', async ({ page }) => {
+test('sin un CUIT válido no se deja activar Veri*Factu (0 peticiones)', async ({ page }) => {
   const { patches, envios } = await montar(page, '/configuracion?tab=cobros#facturacion');
   await expect(emitir(page)).toBeVisible({ timeout: 30_000 });
   await emitir(page).click();
-  await expect(page.getByText('Poné un NIF válido en «Datos fiscales e IVA» para emitir facturas.').first()).toBeVisible();
+  await expect(page.getByText('Poné un CUIT válido en «Datos fiscales e IVA» para emitir facturas.').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeDisabled();
   await page.waitForTimeout(400);
   expect(patches).toHaveLength(0);
@@ -175,7 +175,7 @@ test('el propietario puede apagar Veri*Factu: avisá de lo ya enviado y de la pe
   expect(envios[0]).toEqual({ modo: 'facturas' });
 });
 
-test('Facturas sin Veri*Factu: la pestaña es «Facturas», avisa de 2027 sin prometer huella, y sin NIF lo dice en rojo', async ({ page }) => {
+test('Facturas sin Veri*Factu: la pestaña es «Facturas», avisa de 2027 sin prometer huella, y sin CUIT lo dice en rojo', async ({ page }) => {
   await montar(page, '/facturas');
   await expect(page.getByRole('button', { name: 'Facturas', exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('aviso-verifactu-apagado')).toContainText('1 de enero de 2027');
@@ -183,7 +183,7 @@ test('Facturas sin Veri*Factu: la pestaña es «Facturas», avisa de 2027 sin pr
   await expect(page.getByText('No se está emitiendo ninguna factura')).toBeVisible();
 });
 
-test('en el estado de sistema «sin facturas»: la pestaña es «Para tu gestoría», sin el aviso rojo del NIF', async ({ page }) => {
+test('en el estado de sistema «sin facturas»: la pestaña es «Para tu gestoría», sin el aviso rojo del CUIT', async ({ page }) => {
   await montar(page, '/facturas', { fila: { ...FILA, modo_facturacion: 'sin_facturas' } });
   await expect(page.getByRole('button', { name: 'Para tu gestoría' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/Tus facturas las hace tu gestoría/)).toBeVisible();

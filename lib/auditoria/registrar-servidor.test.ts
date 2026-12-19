@@ -59,7 +59,7 @@ test('un alta lleva solo `despues` y una baja solo `antes`, sin `cambios`', () =
   assert.deepEqual(baja.antes, { concepto: 'Taller', total: 300 });
 });
 
-test('un ingreso manual no copia NIF, cliente ni nota: ni en antes, ni en después, ni en el contexto', () => {
+test('un ingreso manual no copia DNI/CUIT, cliente ni nota: ni en antes, ni en después, ni en el contexto', () => {
   const f = fila({
     tabla: 'ingresos_manuales', filaId: 'ing-1', socioId: null,
     antes: { total: 100, nif: 'X1234567L', cliente: 'Cliente Secreto', nota: 'privada' },

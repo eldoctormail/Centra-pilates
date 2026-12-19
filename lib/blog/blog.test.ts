@@ -90,7 +90,7 @@ test('el autor: un solo Person, con @id estable y sin nada que no conste', SOLO_
   }
   // `sameAs` solo con un perfil PERSONAL de LinkedIn verificado: hoy no hay (se pedirá al fundador), y nunca la página de la empresa.
   if (LINKEDIN_PERSONAL === null) assert.ok(!('sameAs' in p), 'sin perfil verificado no hay sameAs');
-  else assert.match(LINKEDIN_PERSONAL, /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^/]+\/?$/);
+  else assert.match(LINKEDIN_PERSONAL, /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^\/]+\/?$/);
   assert.ok(!JSON.stringify(p).includes('company/tentare'), 'la página de la empresa no es un perfil de la persona');
 });
 

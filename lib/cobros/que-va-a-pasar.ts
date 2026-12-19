@@ -63,7 +63,7 @@ export function queVaAPasar(p: {
   }
   if (!nifEmisorValido(p.nifEstudio)) {
     // Se pide igual: queda pendiente y sale en cuanto el estudio ponga su NIF.
-    return { caja, factura: 'Su factura queda pendiente hasta que pongas el NIF del estudio (Configuración → Cobros y facturas).', saleFactura: true, ofrecerHacerFactura: efectivo };
+    return { caja, factura: 'Su factura queda pendiente hasta que pongas el CUIT del estudio (Configuración → Cobros y facturas).', saleFactura: true, ofrecerHacerFactura: efectivo };
   }
   return { caja, factura: 'Sale su factura.', saleFactura: true, ofrecerHacerFactura: efectivo };
 }

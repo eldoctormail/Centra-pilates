@@ -95,7 +95,7 @@ export function FormContratoYPrivacidad({ onGuardado }: PropsFormularioCajon) {
           <p className="flex gap-2 rounded-lg bg-warning/10 px-3 py-2.5 text-sm text-foreground text-pretty">
             <AlertTriangle size={16} className="mt-0.5 shrink-0 text-warning" aria-hidden />
             <span>
-              Sin tu razón social y tu NIF, estos textos no dicen quién responde de los datos.{' '}
+              Sin tu razón social y tu CUIT, estos textos no dicen quién responde de los datos.{' '}
               {/* Dentro de Configuración va por el shell, no por el router (#2030). */}
               <Link
                 href={hrefDeTarjeta('datos-fiscales')}

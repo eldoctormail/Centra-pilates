@@ -20,7 +20,7 @@ export default function Contenido() {
       <AyudaPaso numero={2} titulo="Agregá lo que cobraste fuera de Centra">
         <p style={{ margin: 0 }}>
           ¿Un taller que cobraste por transferencia antes de usar Centra, un alquiler de sala? Se apunta a mano
-          con su fecha, concepto, NIF y tipo de IVA, y entra en los totales. Así el resumen es el de tu negocio,
+          con su fecha, concepto, CUIT y tipo de IVA, y entra en los totales. Así el resumen es el de tu negocio,
           no el de una parte.
         </p>
       </AyudaPaso>

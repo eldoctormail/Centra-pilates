@@ -82,7 +82,7 @@ test('ninguna imagen sin alt, y ninguna en WEBP', () => {
 
 test('no viaja ningún dominio que no le hayamos dado', () => {
   const html = correoEstudio(BASICO);
-  const hosts = new Set([...html.matchAll(/https?:\/\/([^/"'\s)]+)/g)].map(m => m[1]));
+  const hosts = new Set([...html.matchAll(/https?:\/\/([^\/"'\s)]+)/g)].map(m => m[1]));
   // Los xmlns de Office son namespaces, no descargas.
   const descargas = [...hosts].filter(h => !h.includes('schemas.microsoft.com') && !h.includes('www.w3.org'));
   assert.deepEqual(descargas.sort(), ['app.example.com', 'casapilates.example', 'cdn.example.com'].sort());

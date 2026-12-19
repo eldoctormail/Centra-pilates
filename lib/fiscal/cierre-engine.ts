@@ -267,7 +267,7 @@ export function mapIngresoManual(r: RowIngresosManuales): IngresoManual {
 // Datos del "libro de facturas emitidas" para exportar a CSV. Formato único que
 // comparten la descarga del panel y el adjunto del email a la gestoría.
 export function cierreLibroCsvData(cierre: CierreAnual): { headers: string[]; rows: string[][] } {
-  const headers = ['Fecha', 'Nº factura', 'Origen', 'Cliente', 'NIF', 'Base imponible', 'Tipo IVA', 'Cuota IVA', 'Total'];
+  const headers = ['Fecha', 'Nº factura', 'Origen', 'Cliente', 'DNI/CUIT', 'Base imponible', 'Tipo IVA', 'Cuota IVA', 'Total'];
   const rows = cierre.lineas.map((l) => [
     l.fecha, l.numero ?? '', l.origen === 'FACTURA' ? 'Factura Centra' : 'Manual', l.nombre, l.nif ?? '',
     l.base.toFixed(2), String(l.tipoIva), l.cuota.toFixed(2), l.total.toFixed(2),

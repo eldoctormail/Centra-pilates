@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Tengo que emitir yo las facturas una a una?',
-    a: 'No. La facturación viene encendida y, con tu NIF configurado, cada cobro genera su factura: la cuota mensual que se cobra sola, el pack que compra un cliente desde el portal, la venta de mostrador con tarjeta. La excepción es el efectivo, que no la emite solo: la generás desde el recibo si te la piden.',
+    a: 'No. La facturación viene encendida y, con tu CUIT configurado, cada cobro genera su factura: la cuota mensual que se cobra sola, el pack que compra un cliente desde el portal, la venta de mostrador con tarjeta. La excepción es el efectivo, que no la emite solo: la generás desde el recibo si te la piden.',
   },
   {
     q: '¿Y si mis facturas ya las hace mi gestoría?',
@@ -51,7 +51,7 @@ export default function FacturacionPage() {
       path={PATH}
       busqueda="Facturación para estudios de Pilates y yoga"
       h1={<>Cada cobro, su factura. Sin que tengas que saber cómo.</>}
-      intro={<>La facturación viene encendida: con tu NIF, cada cobro —salvo el efectivo— genera su factura con número correlativo. Sin que abras nada. Si tus facturas las lleva tu gestoría, apagala en Configuración → Cobros y facturas: tus clientes reciben su justificante de pago.</>}
+      intro={<>La facturación viene encendida: con tu CUIT, cada cobro —salvo el efectivo— genera su factura con número correlativo. Sin que abras nada. Si tus facturas las lleva tu gestoría, apagala en Configuración → Cobros y facturas: tus clientes reciben su justificante de pago.</>}
       chips={['Numeración a prueba de carreras', 'Rectificativas', 'Cierre anual para la gestoría']}
       visual={<LoQueLlevaLaFactura />}
     >
@@ -90,7 +90,7 @@ export default function FacturacionPage() {
 
       <Seccion id="cadena" titulo="Qué es la huella de Veri*Factu">
         <p>
-          Hoy tus facturas no la llevan: la huella va con Veri*Factu, que todavía no está activo en ningún estudio. Es un SHA-256 calculado sobre los datos fiscales de la factura —NIF del emisor, número y serie, fecha, tipo, cuota
+          Hoy tus facturas no la llevan: la huella va con Veri*Factu, que todavía no está activo en ningún estudio. Es un SHA-256 calculado sobre los datos fiscales de la factura —CUIT del emisor, número y serie, fecha, tipo, cuota
           de IVA, importe total— <strong>más la huella de la factura anterior</strong>, concatenados en el orden exacto que
           fija la AEAT. Ese orden no es un detalle de estilo: si cambiás el orden de dos campos, el resultado deja de
           coincidir con el que Hacienda espera.

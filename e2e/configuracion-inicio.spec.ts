@@ -124,16 +124,16 @@ test.describe('En el portátil', () => {
     await expect(page.locator('[data-estado-ajuste]')).toHaveCount(0);
   });
 
-  test('sin NIF, «Revisá esto» lo dice, su fila también, y lleva a la tarjeta', async ({ page }) => {
+  test('sin CUIT, «Revisá esto» lo dice, su fila también, y lleva a la tarjeta', async ({ page }) => {
     await panel(page, { nif: '' });
     await inicioCargado(page);
 
     const revisa = page.getByRole('region', { name: 'Revisá esto' });
     await expect(revisa).toBeVisible();
     await expect(revisa.getByRole('link')).toHaveCount(1);
-    await expect(fila(page, 'cobros').locator('[data-estado-ajuste]')).toHaveText('Falta el NIF');
+    await expect(fila(page, 'cobros').locator('[data-estado-ajuste]')).toHaveText('Falta el CUIT');
 
-    await revisa.getByRole('link', { name: /Falta tu NIF/ }).click();
+    await revisa.getByRole('link', { name: /Falta tu CUIT/ }).click();
     await expect(page).toHaveURL(/\/configuracion\?tab=cobros#datos-fiscales$/);
     await expect(page.locator('#datos-fiscales-titulo')).toBeFocused({ timeout: 15_000 });
     await expect(page.locator('#datos-fiscales')).toBeInViewport();
