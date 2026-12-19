@@ -17,6 +17,22 @@ import {
   type InicioPagoClase, type InicioPagoMercadoPago, type LecturaOpcionesClase, type LecturaReservaPagada, type LecturaReservaPrueba,
 } from '@/lib/student/pagar-clase-reglas';
 
+/** Sus tarjetas guardadas para la pantalla «Reserva». `null` si no hay o falla: se escribe la tarjeta. */
+export async function pedirSesionDeTarjetas(studioId: string): Promise<string | null> {
+  try {
+    const res = await fetch('/api/public/sesion-tarjetas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(await portalAuthHeader()) },
+      body: JSON.stringify({ studioId }),
+      cache: 'no-store',
+    });
+    const c = await res.json().catch(() => null) as { sesionTarjetas?: unknown } | null;
+    return res.ok && typeof c?.sesionTarjetas === 'string' && c.sesionTarjetas ? c.sesionTarjetas : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function pedirOpcionesClase(studioId: string, sesionId: string, spotId: string | null): Promise<LecturaOpcionesClase> {
   try {
     const res = await fetch('/api/public/opciones-clase', {
@@ -34,7 +50,8 @@ export async function pedirOpcionesClase(studioId: string, sesionId: string, spo
 }
 
 export async function iniciarPagoDeClase(p: {
-  studioId: string; planId: string; socioId: string | null; sesionId: string; spotId: string | null;
+  /** `null`: la compra del bono sin la clase (para apuntarse a su lista de espera): la de la tienda. */
+  studioId: string; planId: string; socioId: string | null; sesionId: string | null; spotId: string | null;
   codigoDescuento: string | null; aceptaCondiciones: boolean;
 }): Promise<InicioPagoClase> {
   try {
@@ -42,7 +59,8 @@ export async function iniciarPagoDeClase(p: {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(await portalAuthHeader()) },
       body: JSON.stringify({
-        studioId: p.studioId, planId: p.planId, socioId: p.socioId, sesionId: p.sesionId, spotId: p.spotId,
+        studioId: p.studioId, planId: p.planId, socioId: p.socioId,
+        ...(p.sesionId ? { sesionId: p.sesionId, spotId: p.spotId } : {}),
         codigoDescuento: p.codigoDescuento || undefined, aceptaCondiciones: p.aceptaCondiciones,
       }),
     });
@@ -60,6 +78,8 @@ export async function iniciarPagoDeClase(p: {
  */
 export async function iniciarPagoDeClaseMercadoPago(p: {
   studioId: string; planId: string; sesionId: string; spotId: string | null; aceptaCondiciones: boolean;
+  /** Solo si el servidor ya lo dio por bueno (`comprobarCodigo`); el checkout lo vuelve a validar. */
+  codigoDescuento?: string | null;
 }): Promise<InicioPagoMercadoPago> {
   try {
     const res = await fetch('/api/mercadopago/checkout', {
@@ -67,7 +87,7 @@ export async function iniciarPagoDeClaseMercadoPago(p: {
       headers: { 'Content-Type': 'application/json', ...(await portalAuthHeader()) },
       body: JSON.stringify({
         studioId: p.studioId, planId: p.planId, sesionId: p.sesionId, spotId: p.spotId,
-        aceptaCondiciones: p.aceptaCondiciones, origen: 'portal',
+        aceptaCondiciones: p.aceptaCondiciones, origen: 'portal', codigoDescuento: p.codigoDescuento ?? null,
       }),
     });
     const l = leerInicioPagoMercadoPago(res.status, await res.json().catch(() => null));

@@ -15,3 +15,10 @@ export function textoListaEspera(plazoMin: number | null | undefined): string {
     ? `Sin coste al anotarte. Si se libera un lugar, te avisamos y tenés ${duracion(plazoMin)} para aceptarlo; si no, pasa a la siguiente persona.`
     : 'Sin coste al anotarte. Si se libera un lugar, te avisamos; al entrar cuenta como una reserva normal.';
 }
+
+/** Lo mismo para quien compra un bono para apuntarse: qué pasa con la plaza y con su bono. */
+export function textoEsperaConBono(plazoMin: number | null | undefined): string {
+  return plazoMin && plazoMin > 0
+    ? `Si se libera un lugar, te avisamos y tenés ${duracion(plazoMin)} para aceptarla; al entrar gastás una clase del pack.`
+    : 'Si se libera un lugar, entrás sola y gastás una clase del pack.';
+}
