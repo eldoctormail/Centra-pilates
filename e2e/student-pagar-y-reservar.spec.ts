@@ -78,7 +78,7 @@ async function abrirPago(page: Page) {
   await page.getByRole('button', { name: /^Reservar clase$/ }).first().click({ timeout: 45_000 });
 }
 
-const boton = (page: Page) => page.getByRole('button', { name: 'Pagar y reservar' });
+const boton = (page: Page) => page.getByRole('button', { name: /^(Reservar|Comprar) ahora/ });
 const precio = (page: Page) => page.locator('.reserva__precio');
 /** La pestaña de la cartera solo sale cuando Stripe dice que el dispositivo la tiene. */
 const aApplePay = (page: Page) => page.getByRole('button', { name: 'Apple Pay', exact: true }).click({ timeout: 30_000 });
@@ -107,7 +107,7 @@ test.describe('Student PWA · pagar y reservar una clase (P06)', () => {
     // Las formas de venir con su precio; por defecto, la primera.
     await expect(page.getByRole('radio')).toHaveCount(2);
     // UNA pantalla: la tarjeta está a la vista y no se ha creado ningún cobro.
-    await expect(page.getByTestId('tarjeta-en-reserva')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId('elegir-tarjeta')).toContainText('Tarjeta agregada', { timeout: 30_000 });
     await expect(precio(page)).toHaveText('15 €');
     expect(c.checkout).toHaveLength(0);
     await boton(page).click({ timeout: 30_000 });
@@ -210,6 +210,25 @@ test.describe('Student PWA · pagar y reservar una clase (P06)', () => {
     await expect(page.getByTestId('reserva-pagada-confirmada')).toBeVisible({ timeout: 20_000 });
     expect(c.reservas, 'la reserva la hace el servidor tras cobrar').toBe(0);
   });
+
+  test('Apple Pay que Stripe anuncia DESPUÉS de montarse: sale su pestaña', async ({ page }) => {
+    await page.addInitScript(() => { (window as unknown as { __TENTARE_EXPRESS_TARDE: boolean }).__TENTARE_EXPRESS_TARDE = true; });
+    await montar(page);
+    await abrirPago(page);
+    await expect(page.getByRole('button', { name: 'Apple Pay', exact: true })).toBeVisible({ timeout: 30_000 });
+  });
+
+  for (const orden of ['antes', 'despues'] as const) {
+    test(`Apple Pay retirado por el aviso nuevo ${orden} del «ready»: no se ofrece`, async ({ page }) => {
+      await page.addInitScript((o) => { Object.assign(window, { __TENTARE_EXPRESS: true, __TENTARE_EXPRESS_QUITADO: o }); }, orden);
+      await montar(page);
+      await abrirPago(page);
+      await page.waitForFunction(() => (window as unknown as { __TENTARE_EXPRESS_AVISADO?: boolean }).__TENTARE_EXPRESS_AVISADO);
+      await expect(page.getByTestId('elegir-tarjeta')).toContainText('Tarjeta agregada', { timeout: 30_000 });
+      await expect(page.getByRole('button', { name: 'Apple Pay', exact: true })).toHaveCount(0);
+      await expect(boton(page)).toBeVisible();
+    });
+  }
 
   test('Apple Pay: si el servidor cobraría otro total, no se confirma nada y se enseña el suyo', async ({ page }) => {
     await page.addInitScript(() => { (window as unknown as { __TENTARE_EXPRESS: boolean }).__TENTARE_EXPRESS = true; });
@@ -370,7 +389,7 @@ test.describe('Student PWA · pagar y reservar una clase (P06)', () => {
     expect(await confirmLlamadas(page)).toBe(1);
     expect(c.estado).toHaveLength(0);
     // Sigue en la misma pantalla, con la tarjeta puesta, y puede reintentar.
-    await expect(page.getByTestId('tarjeta-en-reserva')).toBeVisible();
+    await expect(page.getByTestId('elegir-tarjeta')).toContainText('Tarjeta agregada');
     await expect(boton(page)).toBeEnabled();
   });
 
@@ -385,4 +404,14 @@ test.describe('Student PWA · pagar y reservar una clase (P06)', () => {
     expect(c.checkout).toHaveLength(1);
     expect(await confirmLlamadas(page)).toBe(1);
   });
+});
+
+test('desde el horario (`?reservar=1`): directa a pagar y reservar, sin la hoja «Ver cómo venir»', async ({ page }) => {
+  test.setTimeout(120_000);
+  const c = await montar(page);
+  await page.goto(`${base}/reservar/${SESION_ID}?reservar=1`, { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('dialog', { name: /^Pagar y reservar / })).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId('ver-como-venir')).toHaveCount(0);
+  expect(c.opciones).toHaveLength(1);
+  expect(c.checkout, 'abrir la pantalla no cobra').toHaveLength(0);
 });
