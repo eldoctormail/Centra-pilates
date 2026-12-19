@@ -32,9 +32,17 @@ test('lo que el cobro mira, acá también: modo de Stripe, suscripción del estu
   assert.ok(pos(".eq('estado', 'PAGADO')") < pos('comprobarPlazaAntesDeCobrar(admin'));
 });
 
-test('sin lugar, ninguna opción; sin pagos online, solo la prueba gratis', () => {
-  assert.match(f, /opciones: plaza\.ok \? \[\.\.\.opcionPrueba, \.\.\.\(pagosOnline \? opciones : \[\]\)\] : \[\]/);
+test('sin plaza, ninguna opción; sin pagos online, solo la prueba gratis', () => {
+  assert.match(f, /const vendibles = plaza\.ok \? \(pagosOnline \? opciones : \[\]\) : paraLaEspera;/);
+  assert.match(f, /opciones: plaza\.ok \? \[\.\.\.opcionPrueba, \.\.\.vendibles\.map\(conSuMatricula\)\] : \[\]/);
   assert.match(f, /\(prueba\.gratis \|\| pagosOnline\)/);
+});
+
+test('llena con lista de espera: solo packs pagables, solo con pagos online y sin precio especial (nunca la clase)', () => {
+  assert.match(f, /!plaza\.ok && plaza\.codigo === 'llena-con-espera' && pagosOnline && !precioEspecial/);
+  assert.match(f, /opciones\.filter\(\(o\) => o\.tipo === 'bono' && !o\.noPagable\)/);
+  // La matrícula se PREVÉ (solo lectura): ni se reserva la plaza de la promoción.
+  assert.doesNotMatch(f, /reservarMatricula|reservar_matricula/);
 });
 
 test('P07: la prueba sale del mismo dueño que el cobro y solo si cubre el tipo', () => {
