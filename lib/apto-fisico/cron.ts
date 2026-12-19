@@ -42,7 +42,7 @@ export async function barrerAptosFisicos(admin: SupabaseClient): Promise<{ revis
       const ok = await emitirAptoFisicoVence(admin, {
         studioId: f.studio_id,
         socioId: f.id,
-        socia: (f.nombre ?? '').trim() || 'una alumna',
+        socia: (f.nombre ?? '').trim() || 'un cliente',
         slug: slugDe.get(f.studio_id) ?? '',
         vence: f.apto_fisico_vence,
         momento,

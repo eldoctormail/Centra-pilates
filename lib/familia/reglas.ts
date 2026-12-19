@@ -39,10 +39,10 @@ export type RechazoVinculo =
 
 export const TEXTO_RECHAZO_VINCULO: Record<RechazoVinculo, string> = {
   'misma-persona': 'Elegí a otra persona: no puede estar a cargo de sí misma.',
-  'ya-a-cargo': 'Esa persona ya está a cargo de otra clienta. Quitá ese vínculo primero.',
-  'titular-a-cargo': 'Esta clienta está a cargo de otra persona, así que no puede tener gente a su cargo.',
+  'ya-a-cargo': 'Esa persona ya está a cargo de otro cliente. Quitá ese vínculo primero.',
+  'titular-a-cargo': 'Este cliente está a cargo de otra persona, así que no puede tener gente a su cargo.',
   'a-cargo-con-gente': 'Esa persona ya tiene gente a su cargo. Una familia tiene una sola titular.',
-  tope: `Una clienta puede tener hasta ${MAX_A_CARGO} personas a su cargo.`,
+  tope: `Un cliente puede tener hasta ${MAX_A_CARGO} personas a su cargo.`,
 };
 
 /**

@@ -27,7 +27,7 @@ const articulo: Articulo = {
     'rentabilidad de un reformer',
   ],
   respuesta:
-    'Un lugar de reformer cuesta más que una de mat porque la instructora y el local se reparten entre seis máquinas en lugar de entre doce colchonetas. Con los costos de nuestro ejemplo de CABA, el lugar de reformer cuesta $8.711 al 60 % de ocupación y la de mat, $4.163. Un reformer usado en 30 clases por semana, con $17.210 netos por sesión, factura $1.342.380 al mes al 60 %.',
+    'Un lugar de reformer cuesta más que una de mat porque el instructor y el local se reparten entre seis máquinas en lugar de entre doce colchonetas. Con los costos de nuestro ejemplo de CABA, el lugar de reformer cuesta $8.711 al 60 % de ocupación y la de mat, $4.163. Un reformer usado en 30 clases por semana, con $17.210 netos por sesión, factura $1.342.380 al mes al 60 %.',
   entradilla:
     'En Argentina casi ningún estudio publica un precio distinto para el reformer y para el mat: el mismo pack sirve para los dos. Puede estar bien, pero conviene saber cuánto te cuesta cada lugar antes de decidirlo. Acá está la cuenta en pesos, lo que factura una máquina y lo que publican hoy tres estudios.',
   secciones: [
@@ -38,7 +38,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En mat, sumar una alumna cuesta casi nada: una colchoneta de caucho NBR de 10 mm se vendía en noviembre de 2026 a **$33.620** en Mercado Libre. En reformer, el aforo queda fijado el día que comprás las máquinas, y un reformer nacional cuesta entre **$1.700.000 y $3.100.000** en la tienda de iProfe. La instructora y el alquiler cuestan lo mismo con seis alumnas que con doce, así que cada lugar de reformer carga con una parte más grande de esos costos.',
+            'En mat, sumar un cliente cuesta casi nada: una colchoneta de caucho NBR de 10 mm se vendía en noviembre de 2026 a **$33.620** en Mercado Libre. En reformer, el aforo queda fijado el día que comprás las máquinas, y un reformer nacional cuesta entre **$1.700.000 y $3.100.000** en la tienda de iProfe. El instructor y el alquiler cuestan lo mismo con seis clientes que con doce, así que cada lugar de reformer carga con una parte más grande de esos costos.',
         },
         {
           t: 'lista',
@@ -58,20 +58,20 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'El costo de un lugar es lo que cuesta dar una clase (la instructora más su parte de los gastos fijos) dividido entre los lugares que de verdad se ocupan. Por debajo de esa cifra, llenar la clase te hace perder plata. Un ejemplo con los costos del caso de [la rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates): un local en CABA, 30 clases por semana y una instructora a $12.000 la clase.',
+            'El costo de un lugar es lo que cuesta dar una clase (el instructor más su parte de los gastos fijos) dividido entre los lugares que de verdad se ocupan. Por debajo de esa cifra, llenar la clase te hace perder plata. Un ejemplo con los costos del caso de [la rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates): un local en CABA, 30 clases por semana y un instructor a $12.000 la clase.',
         },
         {
           t: 'tabla',
           cabecera: ['Concepto', 'Reformer (6 máquinas)', 'Mat (12 colchonetas)'],
           filas: [
-            ['Instructora por clase', '$12.000', '$12.000'],
+            ['Instructor por clase', '$12.000', '$12.000'],
             ['Gastos fijos por clase', '$19.359 (local y reserva para máquinas)', '$17.974 (local)'],
             ['Costo de dar la clase', '$31.359', '$29.974'],
             ['Costo por lugar, con la clase llena', '$5.226', '$2.498'],
             ['Costo por lugar, al 60 % de ocupación', '$8.711', '$4.163'],
           ],
           nota:
-            'Ejemplo: $2.516.657 de gastos fijos al mes (alquiler medio de un comercio en CABA según Finaer, $1.146.657, más $1.190.000 de otros gastos y $180.000 de reserva para renovar seis reformers, que en mat no va) y 130 clases al mes. La instructora a $12.000 por clase es un supuesto. Cambialos por los tuyos.',
+            'Ejemplo: $2.516.657 de gastos fijos al mes (alquiler medio de un comercio en CABA según Finaer, $1.146.657, más $1.190.000 de otros gastos y $180.000 de reserva para renovar seis reformers, que en mat no va) y 130 clases al mes. El instructor a $12.000 por clase es un supuesto. Cambialos por los tuyos.',
         },
         {
           t: 'p',
@@ -137,7 +137,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Eso no quiere decir que el mat tenga que ser más caro, ni el reformer más barato. La alumna paga por la máquina lo que no pagaría por el piso, y el reformer en grupo es lo que más se busca. Lo que sí dice la cuenta es que una sala de mat que se llena es muy rentable, y que no conviene descuidarla.',
+            'Eso no quiere decir que el mat tenga que ser más caro, ni el reformer más barato. El cliente paga por la máquina lo que no pagaría por el piso, y el reformer en grupo es lo que más se busca. Lo que sí dice la cuenta es que una sala de mat que se llena es muy rentable, y que no conviene descuidarla.',
         },
       ],
     },
@@ -158,7 +158,7 @@ const articulo: Articulo = {
           t: 'nota',
           titulo: 'Con la inflación, revisa más seguido',
           texto:
-            'Fija de antemano cada cuánto revisás precios (cada dos o tres meses, por ejemplo) y avisa con tiempo. Con packs de vencimiento corto, el precio nuevo entra en la siguiente renovación sin tocar lo que la alumna ya pagó. Lo que cobran otros estudios, con su fecha, está en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
+            'Fija de antemano cada cuánto revisás precios (cada dos o tres meses, por ejemplo) y avisa con tiempo. Con packs de vencimiento corto, el precio nuevo entra en la siguiente renovación sin tocar lo que el cliente ya pagó. Lo que cobran otros estudios, con su fecha, está en [cuánto cuesta una clase de pilates](/recursos/precio-clase-de-pilates).',
         },
       ],
     },
@@ -183,7 +183,7 @@ const articulo: Articulo = {
           t: 'producto',
           titulo: 'El reformer y el mat, cada uno con su precio y sus reglas',
           texto:
-            'En Centra los packs y los abonos pueden ser de un tipo de clase concreto, la alumna elige su reformer al reservar si definís los puestos de la sala, y el lugar que se libera pasa solo a la primera de la lista de espera. Tus alumnas pagan con Mercado Pago desde el teléfono.',
+            'En Centra los packs y los abonos pueden ser de un tipo de clase concreto, el cliente elige su reformer al reservar si definís los puestos de la sala, y el lugar que se libera pasa solo a la primera de la lista de espera. Tus clientes pagan con Mercado Pago desde el teléfono.',
         },
       ],
     },

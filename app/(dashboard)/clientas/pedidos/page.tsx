@@ -46,7 +46,7 @@ export default function PedidosConsumidorPage() {
   }
 
   if (!botonesConsumidorActivos()) return <EmptyState titulo="No disponible" descripcion="Los botones de arrepentimiento y de baja son para estudios en Argentina." />;
-  if (!puedeGestionarClientas(rol)) return <EmptyState titulo="Sin acceso" descripcion="Los pedidos los gestiona quien gestiona las clientas." />;
+  if (!puedeGestionarClientas(rol)) return <EmptyState titulo="Sin acceso" descripcion="Los pedidos los gestiona quien gestiona los clientes." />;
 
   const tarjeta = (p: PedidoConsumidor) => (
     <li key={p.id} className="rounded-t-card border border-border bg-card p-4">

@@ -22,7 +22,7 @@ const FAQ = [
     q: '¿Cómo pagan mis clientes al reservar?',
     a: ES
       ? 'Con tarjeta a través de tu cuenta de Stripe. Si a un cliente le falta pack, lo compra en la propia página y reserva sin salir; Bizum también vale para packs y pagos sueltos. Las cuotas mensuales se cobran con la tarjeta guardada o por domiciliación, con la remesa SEPA que presentás en tu banco, y el efectivo se registra como cobro de mostrador.'
-      : 'Online, a través de tu cuenta de Mercado Pago. Si a un cliente le falta pack, lo compra en la propia página y reserva sin salir. Las cuotas mensuales se renuevan desde la app de la alumna, y el efectivo, el posnet o la transferencia se registran como cobro de mostrador.',
+      : 'Online, a través de tu cuenta de Mercado Pago. Si a un cliente le falta pack, lo compra en la propia página y reserva sin salir. Las cuotas mensuales se renuevan desde la app del cliente, y el efectivo, el posnet o la transferencia se registran como cobro de mostrador.',
   },
   {
     q: '¿Cuánto cuesta un software de reservas y pagos para un estudio de Pilates?',

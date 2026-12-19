@@ -249,7 +249,7 @@ export async function resolverNombreRemitente(
   const { data: studio } = await admin
     .from('studios').select('nombre')
     .eq('id', studioId).eq('owner_auth_user_id', authUserId).maybeSingle();
-  if (studio?.nombre) return `${studio.nombre} (propietaria)`;
+  if (studio?.nombre) return `${studio.nombre} (propietario)`;
 
   return null;
 }

@@ -35,7 +35,7 @@ const articulo: Articulo = {
       id: 'tipos-de-pack-de-pilates',
       titulo: 'Clase suelta, pack y abono mensual: qué es cada uno',
       bloques: [
-        { t: 'p', texto: 'En Argentina casi todos los estudios combinan tres productos, cada uno con su alumna y su riesgo:' },
+        { t: 'p', texto: 'En Argentina casi todos los estudios combinan tres productos, cada uno con su cliente y su riesgo:' },
         {
           t: 'tabla',
           cabecera: ['Producto', 'Cómo funciona', 'Para quién', 'Riesgo para el estudio'],
@@ -48,7 +48,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En la práctica, el pack mensual y el abono se parecen mucho: un pack de 8 clases al mes es un abono de dos veces por semana. La diferencia está en las reglas: si la alumna elige cada semana cuándo viene o tiene su horario fijo, y qué pasa con la clase que no usó.',
+            'En la práctica, el pack mensual y el abono se parecen mucho: un pack de 8 clases al mes es un abono de dos veces por semana. La diferencia está en las reglas: si el cliente elige cada semana cuándo viene o tiene su horario fijo, y qué pasa con la clase que no usó.',
         },
       ],
     },
@@ -104,7 +104,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Nunca por debajo de tu costo por lugar.** El escalón más barato tiene que cubrir lo que te cuesta un lugar ocupado; cómo calcularlo, en [¿es rentable un estudio de pilates?](/recursos/rentabilidad-estudio-de-pilates). Si sos responsable inscripto, comparalo sin el IVA.',
-            '**Muestra el precio por clase.** La alumna compara sin hacer cuentas, y ve por qué le conviene el pack más grande.',
+            '**Muestra el precio por clase.** El cliente compara sin hacer cuentas, y ve por qué le conviene el pack más grande.',
             '**Pocas opciones.** Suelta y tres packs alcanzan. Cada producto de más es una pregunta más en recepción.',
             '**Descuenta la comisión.** A lo que se cobra por link de pago, Mercado Pago le resta un 4,39 % si el dinero se acredita a 10 días. Por eso muchos estudios publican un precio en efectivo más bajo.',
           ],
@@ -118,7 +118,7 @@ const articulo: Articulo = {
         },
         {
           t: 'llamada',
-          texto: 'En Centra la alumna compra su pack con Mercado Pago desde la app, y el sistema le descuenta cada clase y le avisa antes de que venza.',
+          texto: 'En Centra el cliente compra su pack con Mercado Pago desde la app, y el sistema le descuenta cada clase y le avisa antes de que venza.',
         },
       ],
     },
@@ -129,18 +129,18 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Lo habitual en Argentina es que el pack venza al mes. Aditi lo dice en su web: sus packs son «por mes». Espacio Activa describe sus abonos como «una clase a la semana», «dos» y «tres»: la cuenta es también mensual. Con precios que suben cada pocos meses, el vencimiento corto tiene una ventaja clara: el precio nuevo entra en la siguiente compra sin tocar lo que la alumna ya pagó.',
+            'Lo habitual en Argentina es que el pack venza al mes. Aditi lo dice en su web: sus packs son «por mes». Espacio Activa describe sus abonos como «una clase a la semana», «dos» y «tres»: la cuenta es también mensual. Con precios que suben cada pocos meses, el vencimiento corto tiene una ventaja clara: el precio nuevo entra en la siguiente compra sin tocar lo que el cliente ya pagó.',
         },
         {
           t: 'p',
           texto:
-            'La regla: que el pack se pueda usar en su plazo al ritmo real de la alumna. Doce clases en un mes son tres por semana sin fallar ninguna; si una se enferma una semana, las pierde. Decidí de antemano qué hacés con eso (dar unos días más, dejar pasar una o dos clases al mes siguiente, o nada) y escribilo.',
+            'La regla: que el pack se pueda usar en su plazo al ritmo real del cliente. Doce clases en un mes son tres por semana sin fallar ninguna; si una se enferma una semana, las pierde. Decidí de antemano qué hacés con eso (dar unos días más, dejar pasar una o dos clases al mes siguiente, o nada) y escribilo.',
         },
         {
           t: 'nota',
           titulo: 'Lo que dice la ley, en general',
           texto:
-            'La Ley de Defensa del Consumidor (Ley 24.240) obliga a informar de forma cierta, clara y detallada las condiciones de lo que vendés (artículo 4): el vencimiento y la política de cancelación son parte de eso, así que escribilos antes de vender. Si vendés por internet, la alumna puede arrepentirse de la compra (artículo 34 de esa ley y 1.110 del Código Civil y Comercial), y la Disposición 954/2025 obliga a tener un botón de arrepentimiento a simple vista; no aplica a un servicio que ya se usó. Para tu caso concreto, consulta con un abogado o con la oficina de defensa del consumidor de tu provincia.',
+            'La Ley de Defensa del Consumidor (Ley 24.240) obliga a informar de forma cierta, clara y detallada las condiciones de lo que vendés (artículo 4): el vencimiento y la política de cancelación son parte de eso, así que escribilos antes de vender. Si vendés por internet, el cliente puede arrepentirse de la compra (artículo 34 de esa ley y 1.110 del Código Civil y Comercial), y la Disposición 954/2025 obliga a tener un botón de arrepentimiento a simple vista; no aplica a un servicio que ya se usó. Para tu caso concreto, consulta con un abogado o con la oficina de defensa del consumidor de tu provincia.',
         },
       ],
     },
@@ -151,7 +151,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La regla más extendida: si la alumna cancela a tiempo, la clase vuelve al pack o se recupera otro día; si cancela tarde o no viene, se pierde. Lo que tenés que decidir es:',
+            'La regla más extendida: si el cliente cancela a tiempo, la clase vuelve al pack o se recupera otro día; si cancela tarde o no viene, se pierde. Lo que tenés que decidir es:',
         },
         {
           t: 'lista',
@@ -199,12 +199,12 @@ const articulo: Articulo = {
       a: 'La Ley 24.240 obliga a informar las condiciones de forma clara y detallada antes de la compra. Poné el vencimiento por escrito y, para tu caso concreto, consulta con un abogado o con defensa del consumidor de tu provincia.',
     },
     {
-      q: '¿Qué pasa si una alumna cancela tarde?',
+      q: '¿Qué pasa si un cliente cancela tarde?',
       a: 'Lo habitual es que pierda la clase. Lo que tenés que fijar es con cuánta anticipación se puede cancelar sin perderla, y escribirlo antes de vender el pack.',
     },
     {
       q: '¿Cuántas clases debe tener un pack de pilates?',
-      a: 'La escalera más vista es la de 4, 8 y 12 clases al mes: una, dos o tres por semana. Con esas tres y la clase suelta o de prueba cubrís a casi todas las alumnas.',
+      a: 'La escalera más vista es la de 4, 8 y 12 clases al mes: una, dos o tres por semana. Con esas tres y la clase suelta o de prueba cubrís a casi todos los clientes.',
     },
     {
       q: '¿Conviene dar descuento por efectivo?',
@@ -227,7 +227,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Tus packs y abonos, con sus reglas, en un solo sitio',
     texto:
-      'En Centra configurás packs, abonos y clases sueltas con su vencimiento y reglas por tipo de clase, y tus alumnas pagan con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
+      'En Centra configurás packs, abonos y clases sueltas con su vencimiento y reglas por tipo de clase, y tus clientes pagan con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Tarifas de Aditi (24-nov-2026), Raquel Sosa y Espacio Activa (27-nov-2026). Con la inflación, revisarlas en cada actualización.',

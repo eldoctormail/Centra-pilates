@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   if (!admin) return NextResponse.json({ error: 'Servidor no configurado' }, { status: 503 });
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  if (sesion.rol !== 'PROPIETARIO') return NextResponse.json({ error: 'Solo la propietaria puede dar de baja la suscripción' }, { status: 403 });
+  if (sesion.rol !== 'PROPIETARIO') return NextResponse.json({ error: 'Solo el propietario puede dar de baja la suscripción' }, { status: 403 });
 
   const body = await req.json().catch(() => null) as { motivo?: unknown } | null;
   const motivo = typeof body?.motivo === 'string' ? body.motivo.trim().slice(0, 300) : '';
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     // Se relee: solo se anuncia lo que Mercado Pago dice.
     const leida = await leerSuscripcion(config.accessToken, id);
     const cancelada = leida.ok && leida.datos.status === 'cancelled';
-    if (cancelada) console.info('[mp-plataforma] baja pedida por la propietaria', { studioId: sesion.studioId, motivo });
+    if (cancelada) console.info('[mp-plataforma] baja pedida por el propietario', { studioId: sesion.studioId, motivo });
     return NextResponse.json({ ok: cancelada, accesoHasta: fila.current_period_end }, { status: cancelada ? 200 : 502 });
   } catch (err) {
     return errorInterno('billing/mercadopago/baja:POST', err, 'No se pudo confirmar la baja. Recargá la página en unos segundos para ver cómo quedó.');

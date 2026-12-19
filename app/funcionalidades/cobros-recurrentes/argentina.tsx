@@ -13,11 +13,11 @@ import { PanelCobros } from '@/components/web/home/piezas';
 const FAQ = [
   {
     q: '¿Centra se lleva una comisión de lo que cobro?',
-    a: 'No. El dinero va de tu alumna a tu cuenta de Mercado Pago directamente; Centra no se interpone ni agrega comisión propia. Lo único que pagás aparte es la comisión de Mercado Pago, que es suya y la ves en su panel.',
+    a: 'No. El dinero va de tu cliente a tu cuenta de Mercado Pago directamente; Centra no se interpone ni agrega comisión propia. Lo único que pagás aparte es la comisión de Mercado Pago, que es suya y la ves en su panel.',
   },
   {
     q: '¿Necesito una cuenta de Mercado Pago?',
-    a: 'Para cobrar online, sí: la propietaria la conecta desde Apps e integraciones con el Access Token de su cuenta. Sin ella podés seguir anotando cobros a mano (efectivo, posnet, transferencia), y el registro funciona igual.',
+    a: 'Para cobrar online, sí: el propietario la conecta desde Apps e integraciones con el Access Token de su cuenta. Sin ella podés seguir anotando cobros a mano (efectivo, posnet, transferencia), y el registro funciona igual.',
   },
   {
     q: '¿Puedo devolver un pago desde el panel?',
@@ -25,7 +25,7 @@ const FAQ = [
   },
   {
     q: '¿Y si un pago se aprueba pero no aparece?',
-    a: 'Centra se entera de cada pago por el aviso de Mercado Pago y, por si alguno no llega, repasa los pagos de los últimos tres días cada 30 minutos. El pack o la cuota aparecen solos, sin que la alumna vuelva a pagar.',
+    a: 'Centra se entera de cada pago por el aviso de Mercado Pago y, por si alguno no llega, repasa los pagos de los últimos tres días cada 30 minutos. El pack o la cuota aparecen solos, sin que el cliente vuelva a pagar.',
   },
   {
     q: '¿Y si alguien paga en efectivo o por transferencia?',
@@ -39,7 +39,7 @@ export function CobrosArgentina({ path }: { path: string }) {
       path={path}
       busqueda="Cobros con Mercado Pago para estudios de Pilates"
       h1={<>Cobrá sin perseguir a nadie.</>}
-      intro={<>Tus alumnas compran el pack o pagan la cuota desde su app, con Mercado Pago. Lo que se paga en el mostrador se apunta en el momento, y lo que falta cobrar queda a la vista.</>}
+      intro={<>Tus clientes compran el pack o pagan la cuota desde su app, con Mercado Pago. Lo que se paga en el mostrador se apunta en el momento, y lo que falta cobrar queda a la vista.</>}
       chips={['Mercado Pago desde la app', 'Efectivo, posnet y transferencia', 'Devoluciones desde el panel']}
       pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado y las próximas cuotas.', contenido: <PanelCobros completo /> }}
     >
@@ -49,23 +49,23 @@ export function CobrosArgentina({ path }: { path: string }) {
           un pack que se pagó en efectivo y no se anotó.
         </Entradilla>
         <p>
-          No se arregla con disciplina: se arregla haciendo que pagar sea un toque en el teléfono de la alumna y que lo que
+          No se arregla con disciplina: se arregla haciendo que pagar sea un toque en el teléfono del cliente y que lo que
           falta esté en una lista, no en tu memoria.
         </p>
       </Seccion>
 
-      <Seccion id="mercadopago" titulo="Mercado Pago, desde la app de la alumna">
+      <Seccion id="mercadopago" titulo="Mercado Pago, desde la app del cliente">
         <p>
-          Conectás tu cuenta de Mercado Pago y la alumna paga desde su app o desde la página de reservas de tu web, con lo
+          Conectás tu cuenta de Mercado Pago y el cliente paga desde su app o desde la página de reservas de tu web, con lo
           que tenga en Mercado Pago. El dinero va a tu cuenta. Cuando el pago se aprueba, el pack o la cuota quedan activos
           y, si estaba reservando, el lugar se confirma.
         </p>
         <p>
-          Cuando toca renovar una cuota, a la alumna le llega el aviso para pagarla desde la app. Lo que sigue sin pagar
-          aparece en Cobros, alumna por alumna.
+          Cuando toca renovar una cuota, al cliente le llega el aviso para pagarla desde la app. Lo que sigue sin pagar
+          aparece en Cobros, cliente por cliente.
         </p>
         <p>
-          La cuota puede cobrarse sola con el débito automático de Mercado Pago: la alumna lo autoriza una vez y Centra no
+          La cuota puede cobrarse sola con el débito automático de Mercado Pago: el cliente lo autoriza una vez y Centra no
           guarda ninguna tarjeta.
         </p>
       </Seccion>
@@ -73,7 +73,7 @@ export function CobrosArgentina({ path }: { path: string }) {
       <Seccion id="mostrador" titulo="Lo que se paga en el mostrador">
         <p>
           Efectivo, posnet, transferencia o un QR de Mercado Pago: se apunta en el momento, desde la caja o desde la ficha
-          de la alumna, y queda en el mismo histórico que lo que se pagó online. Desde cada cobro podés emitir la{' '}
+          del cliente, y queda en el mismo histórico que lo que se pagó online. Desde cada cobro podés emitir la{' '}
           <Link href="/funcionalidades/facturacion">factura electrónica de ARCA</Link>.
         </p>
       </Seccion>
@@ -81,7 +81,7 @@ export function CobrosArgentina({ path }: { path: string }) {
       <Seccion id="casos" titulo="Tres situaciones de todos los meses">
         <div style={{ margin: '24px 0 0' }}>
           <CasoDeUso hora="Día 1" titulo="Tocá renovar">
-            A cada alumna le llega el aviso y paga desde su app. Nadie manda un recordatorio a mano.
+            A cada cliente le llega el aviso y paga desde su app. Nadie manda un recordatorio a mano.
           </CasoDeUso>
           <CasoDeUso hora="Día 2" titulo="Una paga en efectivo">
             Recepción lo apunta en la caja y la cuota queda pagada, igual que si hubiera pagado online.
@@ -102,7 +102,7 @@ export function CobrosArgentina({ path }: { path: string }) {
 
       <CierreCta
         titulo="Que cobrar deje de ser una tarea"
-        body="Conectá tu cuenta de Mercado Pago, definí tus planes y deja que tus alumnas paguen desde su app."
+        body="Conectá tu cuenta de Mercado Pago, definí tus planes y deja que tus clientes paguen desde su app."
       />
     </FeatureShell>
   );

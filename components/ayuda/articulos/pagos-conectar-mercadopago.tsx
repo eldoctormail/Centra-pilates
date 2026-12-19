@@ -10,7 +10,7 @@ export default function Contenido() {
     <>
       <AyudaAntesDeEmpezar>
         Sin Mercado Pago conectado podés seguir marcando cobros como pagados a mano (efectivo, posnet,
-        transferencia), pero tus clientes no pueden pagar desde su app ni desde tu web. La conecta la propietaria.
+        transferencia), pero tus clientes no pueden pagar desde su app ni desde tu web. La conecta el propietario.
       </AyudaAntesDeEmpezar>
 
       <AyudaPaso numero={1} titulo="Sacá los datos de tu cuenta de Mercado Pago">

@@ -23,7 +23,7 @@ async function propietaria(req: NextRequest) {
   const sesion = await verificarSesionStaff(req);
   if (!sesion) return { res: NextResponse.json({ error: 'No autorizado' }, { status: 401 }) };
   if (sesion.rol !== 'PROPIETARIO') {
-    return { res: NextResponse.json({ error: 'Solo la propietaria gestiona los documentos que firman tus clientes.' }, { status: 403 }) };
+    return { res: NextResponse.json({ error: 'Solo el propietario gestiona los documentos que firman tus clientes.' }, { status: 403 }) };
   }
   const admin = getSupabaseAdmin();
   if (!admin) return { res: NextResponse.json({ error: 'Servidor sin service-role configurada' }, { status: 503 }) };

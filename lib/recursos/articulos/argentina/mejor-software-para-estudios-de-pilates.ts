@@ -29,7 +29,7 @@ const articulo: Articulo = {
     'cuál es el mejor software para un estudio de pilates',
   ],
   respuesta:
-    'Para elegir un sistema para tu estudio de pilates en Argentina, comprobá cuatro cosas: que reserve con cupo por clase y por reformer, que cobre packs y abonos online con Mercado Pago, que tus alumnas puedan reservar y cancelar desde el celular, y que publique su precio y si tiene permanencia. Entre los programas comparados, los que publican tarifa van de $9.900 a $129.900 por mes. Centra, que escribe esta guía, es gratis hasta 150 reservas al mes.',
+    'Para elegir un sistema para tu estudio de pilates en Argentina, comprobá cuatro cosas: que reserve con cupo por clase y por reformer, que cobre packs y abonos online con Mercado Pago, que tus clientes puedan reservar y cancelar desde el celular, y que publique su precio y si tiene permanencia. Entre los programas comparados, los que publican tarifa van de $9.900 a $129.900 por mes. Centra, que escribe esta guía, es gratis hasta 150 reservas al mes.',
   entradilla:
     'Esta comparativa la escribe Centra, que también aparece en la tabla. Para que te sirva aunque no nos elijas, de cada programa solo contamos lo que dice hoy su web pública, con la fuente enlazada, y cuando algo no consta, lo decimos tal cual.',
   secciones: [
@@ -46,7 +46,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Los programas son AgendaPro, Slottin, GymSmartAccess, SyncroFitness y My Gym Online, además de Centra. Elegimos los que venden a estudios de pilates en Argentina y publican en su web, en pesos, al menos parte de sus condiciones. Lo que mejor te encaje depende de cuántas alumnas tenés, de si das reformer o mat, de si vendés packs o abonos y de quién atiende la recepción. Para comparar con más detalle, mirá [la comparativa](/comparativa).',
+            'Los programas son AgendaPro, Slottin, GymSmartAccess, SyncroFitness y My Gym Online, además de Centra. Elegimos los que venden a estudios de pilates en Argentina y publican en su web, en pesos, al menos parte de sus condiciones. Lo que mejor te encaje depende de cuántos clientes tenés, de si das reformer o mat, de si vendés packs o abonos y de quién atiende la recepción. Para comparar con más detalle, mirá [la comparativa](/comparativa).',
         },
       ],
     },
@@ -72,7 +72,7 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Cobro online con Mercado Pago',
-              texto: 'Que la alumna pague el pack o el abono desde el celular y el dinero llegue a tu cuenta, sin perseguir transferencias por WhatsApp. Preguntá si el sistema cobra una comisión propia además de la de Mercado Pago.',
+              texto: 'Que el cliente pague el pack o el abono desde el celular y el dinero llegue a tu cuenta, sin perseguir transferencias por WhatsApp. Preguntá si el sistema cobra una comisión propia además de la de Mercado Pago.',
             },
             {
               titulo: 'Lista de espera automática',
@@ -80,14 +80,14 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Política de cancelación aplicada sola',
-              texto: 'Que la alumna no pueda cancelar sin perder la clase pasado el plazo que fijaste, y que lo vea antes de reservar.',
+              texto: 'Que el cliente no pueda cancelar sin perder la clase pasado el plazo que fijaste, y que lo vea antes de reservar.',
             },
             {
-              titulo: 'Reemplazos de instructoras',
-              texto: 'Cuando una instructora no puede venir, saber quién puede cubrir la clase y avisarle sin hacer diez llamadas.',
+              titulo: 'Reemplazos de instructores',
+              texto: 'Cuando un instructor no puede venir, saber quién puede cubrir la clase y avisarle sin hacer diez llamadas.',
             },
             {
-              titulo: 'Una forma cómoda de reservar para tus alumnas',
+              titulo: 'Una forma cómoda de reservar para tus clientes',
               texto: 'Una app o una web que se abre desde el celular. Lo importante es que reserve y cancele en pocos toques, no si se descarga de una tienda.',
             },
             {
@@ -120,14 +120,14 @@ const articulo: Articulo = {
             ['GymSmartAccess', 'Desde $34.900 por mes', '30 días, sin tarjeta', 'Sin permanencia', 'Mercado Pago y débito automático', 'No consta (cupo por turno)'],
             ['SyncroFitness', 'Gratis, $33.000 o $44.000 por mes', '14 días sin pago previo', 'No consta', 'Cobro a alumnos (medio: no consta)', 'Sí, cupos y camillas por clase'],
             ['My Gym Online', 'No consta en la página revisada', '7 días con el plan Pro, sin tarjeta', 'Sin permanencia', 'Cuotas y packs (medio: no consta)', 'Sí, cupo según la cantidad de reformers'],
-            ['Centra', 'Gratis hasta 150 reservas al mes; los planes de pago, en /precios', 'El plan gratis no vence', 'Sin permanencia', 'Mercado Pago, desde la app de la alumna', 'Sí, por sala y por reformer'],
+            ['Centra', 'Gratis hasta 150 reservas al mes; los planes de pago, en /precios', 'El plan gratis no vence', 'Sin permanencia', 'Mercado Pago, desde la app del cliente', 'Sí, por sala y por reformer'],
           ],
           nota: 'Fuente: web pública de cada programa, consultada el 27-nov-2026 (enlaces en las fuentes). «No consta» = su web no lo dice. Precios en pesos argentinos; cuando la web no aclara si incluye IVA, no lo indicamos.',
         },
         {
           t: 'p',
           texto:
-            'Fijate en dos cosas que la tabla no resuelve sola. La primera, si la comisión que pagás por cobrar es solo la de Mercado Pago (para el link de pago, un 4,39 % si el dinero se acredita a los 10 días) o si el sistema suma la suya. La segunda, qué pasa con tus datos si te vas: si podés exportar alumnas, packs y pagos, y en qué formato.',
+            'Fijate en dos cosas que la tabla no resuelve sola. La primera, si la comisión que pagás por cobrar es solo la de Mercado Pago (para el link de pago, un 4,39 % si el dinero se acredita a los 10 días) o si el sistema suma la suya. La segunda, qué pasa con tus datos si te vas: si podés exportar clientes, packs y pagos, y en qué formato.',
         },
       ],
     },
@@ -139,11 +139,11 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**AgendaPro.** Sistema de agenda para muchos rubros, con una página propia para pilates. Publicá cuatro planes en pesos con IVA incluido (Individual $9.900, Básico $19.900, Premium $39.900 y Pro IA $129.900 por mes) y un descuento del 15 % pagando el año. Integra Mercado Pago, controla cupos en tiempo real y asigna reformers. La factura electrónica figura como complemento «próximamente».',
-            '**Slottin.** Pensado para estudios de pilates, con un plan único de $30.000 por mes con IVA incluido, sin permanencia ni contrato e instalación sin cargo. Las señas se cobran por Mercado Pago directo a tu cuenta y Slottin dice no cobrar comisión propia. Las alumnas no instalan app: reservan desde el navegador del celular. Tiene lugar fijo y lista de espera.',
-            '**GymSmartAccess.** Sistema para gimnasios con una guía para pilates y yoga. Publicá planes desde $34.900 por mes y una prueba de 30 días sin tarjeta, sin permanencia. Cobrá con Mercado Pago y débito automático, el dinero cae en tu cuenta de Mercado Pago, y la alumna entra escaneando un QR, sin app.',
-            '**SyncroFitness.** Tiene página para estudios de pilates con tres planes: uno gratis («ideal para individuos»), básico de $33.000 y premium de $44.000 por mes, y 14 días de prueba sin pago previo. Controlá cupos y camillas por clase. La alumna usa una app web (PWA), sin descargar nada de una tienda. No consta con qué medio cobra a las alumnas.',
+            '**Slottin.** Pensado para estudios de pilates, con un plan único de $30.000 por mes con IVA incluido, sin permanencia ni contrato e instalación sin cargo. Las señas se cobran por Mercado Pago directo a tu cuenta y Slottin dice no cobrar comisión propia. Los clientes no instalan app: reservan desde el navegador del celular. Tiene lugar fijo y lista de espera.',
+            '**GymSmartAccess.** Sistema para gimnasios con una guía para pilates y yoga. Publicá planes desde $34.900 por mes y una prueba de 30 días sin tarjeta, sin permanencia. Cobrá con Mercado Pago y débito automático, el dinero cae en tu cuenta de Mercado Pago, y el cliente entra escaneando un QR, sin app.',
+            '**SyncroFitness.** Tiene página para estudios de pilates con tres planes: uno gratis («ideal para individuos»), básico de $33.000 y premium de $44.000 por mes, y 14 días de prueba sin pago previo. Controlá cupos y camillas por clase. El cliente usa una app web (PWA), sin descargar nada de una tienda. No consta con qué medio cobra a los clientes.',
             '**My Gym Online.** Su guía para estudios de pilates habla de clases con cupo según la cantidad de reformers, cobro de cuotas y packs, alumnos ilimitados en todos los planes y una prueba de una semana con el plan Pro, sin contrato. El precio está en su página de precios, que no revisamos para esta guía.',
-            '**Centra.** Es el sistema que escribe esta guía. Cupo por sala y por reformer, packs y abonos que se descuentan al reservar, lista de espera automática, política de cancelación aplicada sola, reemplazos de instructoras y una app con la marca de tu estudio. Cobrá con Mercado Pago y puede emitir la factura electrónica de ARCA con tu certificado. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia; los planes de pago están en [precios](/precios).',
+            '**Centra.** Es el sistema que escribe esta guía. Cupo por sala y por reformer, packs y abonos que se descuentan al reservar, lista de espera automática, política de cancelación aplicada sola, reemplazos de instructores y una app con la marca de tu estudio. Cobrá con Mercado Pago y puede emitir la factura electrónica de ARCA con tu certificado. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia; los planes de pago están en [precios](/precios).',
           ],
         },
       ],
@@ -155,12 +155,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Casi ninguno de los programas comparados obliga a la alumna a bajar una app de una tienda. Lo habitual es una web que se abre desde el celular (Slottin, GymSmartAccess, My Gym Online) o una app web que se puede agregar a la pantalla de inicio (SyncroFitness, Centra). Para la alumna la diferencia es pequeña: lo que cuenta es que entre rápido, vea sus clases y su pack, y reserve o cancele en dos o tres toques.',
+            'Casi ninguno de los programas comparados obliga al cliente a bajar una app de una tienda. Lo habitual es una web que se abre desde el celular (Slottin, GymSmartAccess, My Gym Online) o una app web que se puede agregar a la pantalla de inicio (SyncroFitness, Centra). Para el cliente la diferencia es pequeña: lo que cuenta es que entre rápido, vea sus clases y su pack, y reserve o cancele en dos o tres toques.',
         },
         {
           t: 'p',
           texto:
-            'Lo que sí cambia es la marca. Si la app se llama como el sistema, tus alumnas ven otro nombre cada vez que reservan; si lleva tu logo y tus colores, el estudio es lo primero que ven. Preguntá por esto en la prueba.',
+            'Lo que sí cambia es la marca. Si la app se llama como el sistema, tus clientes ven otro nombre cada vez que reservan; si lleva tu logo y tus colores, el estudio es lo primero que ven. Preguntá por esto en la prueba.',
         },
       ],
     },
@@ -178,14 +178,14 @@ const articulo: Articulo = {
           items: [
             'Das reformer y necesitás el cupo por cama, con lista de espera que se mueve sola.',
             'Vendés packs con vencimiento y abonos con frecuencia fija, y querés que se descuenten solos.',
-            'Tenés varias instructoras y te pasa que alguna falta a último momento.',
+            'Tenés varios instructores y te pasa que alguna falta a último momento.',
             'Querés empezar sin pagar: es gratis hasta 150 reservas al mes, sin tarjeta.',
           ],
         },
         {
           t: 'p',
           texto:
-            'Si das solo clases individuales con turno uno a uno, una agenda general puede bastarte. Y si recién empezás con pocas alumnas, en [software de pilates gratis](/recursos/software-pilates-gratis) tenés lo que se puede armar sin pagar nada.',
+            'Si das solo clases individuales con turno uno a uno, una agenda general puede bastarte. Y si recién empezás con pocos clientes, en [software de pilates gratis](/recursos/software-pilates-gratis) tenés lo que se puede armar sin pagar nada.',
         },
       ],
     },
@@ -206,15 +206,15 @@ const articulo: Articulo = {
             },
             {
               titulo: 'Probá con tu semana real',
-              texto: 'Carga tu grilla, dos o tres alumnas de prueba y un pack. Reserva, cancela fuera de plazo y paga desde el celular, como lo haría una alumna.',
+              texto: 'Carga tu grilla, dos o tres clientes de prueba y un pack. Reserva, cancela fuera de plazo y paga desde el celular, como lo haría un cliente.',
             },
             {
               titulo: 'Preguntá por la salida antes que por la entrada',
-              texto: 'Si mañana te vas, ¿podés descargar alumnas, packs y pagos? ¿En qué formato? Una respuesta clara ahora te ahorra un problema después.',
+              texto: 'Si mañana te vas, ¿podés descargar clientes, packs y pagos? ¿En qué formato? Una respuesta clara ahora te ahorra un problema después.',
             },
             {
               titulo: 'Cerrá la migración por escrito',
-              texto: 'Qué datos se pasan, quién los pasa y cuándo. Avisá a tus alumnas con una semana de anticipación y dejá el sistema viejo en solo lectura un mes.',
+              texto: 'Qué datos se pasan, quién los pasa y cuándo. Avisá a tus clientes con una semana de anticipación y dejá el sistema viejo en solo lectura un mes.',
             },
           ],
         },
@@ -232,10 +232,10 @@ const articulo: Articulo = {
     },
     {
       q: '¿Hay software de pilates que cobre con Mercado Pago?',
-      a: 'Sí. AgendaPro, Slottin y GymSmartAccess lo dicen en su web, y Centra cobra con Mercado Pago desde la app de la alumna. Preguntá si el sistema cobra una comisión propia además de la de Mercado Pago: Slottin, por ejemplo, dice que no.',
+      a: 'Sí. AgendaPro, Slottin y GymSmartAccess lo dicen en su web, y Centra cobra con Mercado Pago desde la app del cliente. Preguntá si el sistema cobra una comisión propia además de la de Mercado Pago: Slottin, por ejemplo, dice que no.',
     },
     {
-      q: '¿Mis alumnas tienen que bajar una app?',
+      q: '¿Mis clientes tienen que bajar una app?',
       a: 'En casi todos los comparados, no: reservan desde el navegador del celular o desde una app web que se agrega a la pantalla de inicio. Lo importante es que puedan reservar y cancelar en pocos toques.',
     },
     {
@@ -243,8 +243,8 @@ const articulo: Articulo = {
       a: 'Depende. AgendaPro la anuncia como complemento próximamente; en los demás comparados, salvo Centra, no consta en la página revisada. Centra puede emitir la factura electrónica de ARCA con tu certificado. Qué comprobante te toca (C si sos monotributista, B si sos responsable inscripta) te lo confirma tu contador.',
     },
     {
-      q: '¿Puedo cambiar de sistema sin perder a mis alumnas?',
-      a: 'Sí, si el sistema viejo te deja exportar tus datos. Pedí el listado de alumnas con sus packs vigentes, cargalo en el nuevo y avisá a tus alumnas con tiempo. Las tarjetas guardadas no pasan de un sistema a otro: cada alumna vuelve a pagar en el nuevo.',
+      q: '¿Puedo cambiar de sistema sin perder a mis clientes?',
+      a: 'Sí, si el sistema viejo te deja exportar tus datos. Pedí el listado de clientes con sus packs vigentes, cargalo en el nuevo y avisá a tus clientes con tiempo. Las tarjetas guardadas no pasan de un sistema a otro: cada cliente vuelve a pagar en el nuevo.',
     },
   ],
   fuentes: [
@@ -264,7 +264,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Probalo con tu semana real.',
-    texto: 'Carga tu grilla, tus packs y un par de alumnas y reserva desde el celular. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+    texto: 'Carga tu grilla, tus packs y un par de clientes y reserva desde el celular. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Precios y condiciones de la competencia consultados el 27-nov-2026: con la inflación, revisarlos cada pocos meses.',

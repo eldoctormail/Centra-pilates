@@ -85,7 +85,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
             <span className="font-mono">{cuenta.tokenFinal}</span>. Si cargás tu cuenta acá, pasa a cobrar en la tuya.
           </p>
         ) : (
-          <p className="text-muted-foreground text-pretty">Sin conectar: tus alumnas todavía no pueden pagar online.</p>
+          <p className="text-muted-foreground text-pretty">Sin conectar: tus clientes todavía no pueden pagar online.</p>
         )}
         {cuenta.prueba && <p className="text-[color:var(--success)]">Mercado Pago contestó: la cuenta {cuenta.prueba.cuenta} funciona.</p>}
       </section>
@@ -147,8 +147,8 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
           <h3 className="font-semibold text-foreground">Débito automático de la cuota</h3>
           <p className="text-muted-foreground text-pretty">
             {cuenta.debitoCuota
-              ? 'Encendido: tus alumnas con cuota pueden activarlo desde Mi plan, en su app, y Mercado Pago les cobra la renovación sola cada mes.'
-              : 'Tus alumnas con cuota la pagan solas cada mes: la autorizan una vez en Mercado Pago, desde Mi plan, y Mercado Pago les cobra la renovación.'}
+              ? 'Encendido: tus clientes con cuota pueden activarlo desde Mi plan, en su app, y Mercado Pago les cobra la renovación sola cada mes.'
+              : 'Tus clientes con cuota la pagan solos cada mes: la autorizan una vez en Mercado Pago, desde Mi plan, y Mercado Pago les cobra la renovación.'}
             {' '}Para que Centra se entere al momento, en Webhooks sumá el evento <strong>Planes y suscripciones</strong>.
             {cuenta.debitoCuota && ' Apagarlo no corta los débitos que ya están activos: solo deja de ofrecerlo.'}
           </p>
@@ -156,7 +156,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
             type="button" className={cuenta.debitoCuota ? botonSec : boton} disabled={!!enCurso}
             onClick={() => void hacer('debito', { accion: 'debito', activo: !cuenta.debitoCuota }, c => (c.debitoCuota ? 'Débito automático encendido' : 'Débito automático apagado'))}
           >
-            {enCurso === 'debito' ? 'Guardando…' : cuenta.debitoCuota ? 'Dejar de ofrecerlo' : 'Ofrecerlo a mis alumnas'}
+            {enCurso === 'debito' ? 'Guardando…' : cuenta.debitoCuota ? 'Dejar de ofrecerlo' : 'Ofrecerlo a mis clientes'}
           </button>
         </section>
       )}
@@ -165,7 +165,7 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
         <section className="space-y-2" data-testid="cuotas-mp">
           <h3 className="font-semibold text-foreground">Cuotas con tarjeta</h3>
           <p className="text-muted-foreground text-pretty">
-            Hasta cuántas cuotas ve tu alumna al pagar con tarjeta de crédito un pack, la cuota del mes, un recibo o una tarjeta regalo (el débito automático cobra siempre en un pago).
+            Hasta cuántas cuotas ve tu cliente al pagar con tarjeta de crédito un pack, la cuota del mes, un recibo o una tarjeta regalo (el débito automático cobra siempre en un pago).
             Vos cobrás el precio entero: el interés de las cuotas lo paga ella, salvo que actives <strong>cuotas sin interés</strong> en tu cuenta de Mercado Pago (ahí el costo es tuyo).
           </p>
           <label className="block max-w-xs">
@@ -189,8 +189,8 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
           <h3 className="font-semibold text-foreground">Cobrar con QR en la Caja</h3>
           <p className="text-muted-foreground text-pretty">
             {cuenta.qrCaja
-              ? 'Encendido: en la Caja, al cobrar, elegí «QR Mercado Pago». Sale un código en la pantalla, tu alumna lo escanea con la app de Mercado Pago o la de su banco, y la venta se marca cobrada sola cuando Mercado Pago lo confirma.'
-              : 'Tu alumna escanea un QR en la pantalla de la Caja con la app de Mercado Pago o la de su banco, y la venta se marca cobrada sola cuando Mercado Pago lo confirma. Sin anotarlo a mano como transferencia.'}
+              ? 'Encendido: en la Caja, al cobrar, elegí «QR Mercado Pago». Sale un código en la pantalla, tu cliente lo escanea con la app de Mercado Pago o la de su banco, y la venta se marca cobrada sola cuando Mercado Pago lo confirma.'
+              : 'Tu cliente escanea un QR en la pantalla de la Caja con la app de Mercado Pago o la de su banco, y la venta se marca cobrada sola cuando Mercado Pago lo confirma. Sin anotarlo a mano como transferencia.'}
             {!cuenta.qrCaja && ' Al activarlo creamos una caja llamada «Caja Centra» en tu primera sucursal de Mercado Pago (si no tenés ninguna, creala antes en la app de Mercado Pago).'}
           </p>
           <button
@@ -213,9 +213,9 @@ export function CuentaMercadoPago({ showToast }: { showToast: (m: string) => voi
           ) : (
             <div className="w-full space-y-2 rounded-xl border border-border p-3">
               <p className="text-foreground text-pretty">
-                Tus alumnas dejan de poder pagar online. Lo ya cobrado no se toca: sigue en tu cuenta de Mercado Pago.
+                Tus clientes dejan de poder pagar online. Lo ya cobrado no se toca: sigue en tu cuenta de Mercado Pago.
                 Si el servidor tiene una cuenta en su <span className="font-mono">.env</span>, se pasa a cobrar con esa.
-                Los débitos automáticos de tus alumnas se dan de baja (con otra cuenta no veríamos sus cobros): cada una lo puede volver a activar desde Mi plan.
+                Los débitos automáticos de tus clientes se dan de baja (con otra cuenta no veríamos sus cobros): cada una lo puede volver a activar desde Mi plan.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={boton} disabled={!!enCurso} onClick={() => void hacer('quitar', { accion: 'quitar' }, () => 'Mercado Pago desconectado')}>

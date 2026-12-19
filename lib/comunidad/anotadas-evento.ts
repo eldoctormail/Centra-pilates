@@ -23,7 +23,7 @@ export function mapearAnotadas(filas: readonly FilaAnotada[] | null | undefined)
   return (filas ?? [])
     .map(f => {
       const s = Array.isArray(f.socios) ? f.socios[0] : f.socios;
-      const nombre = `${s?.nombre ?? ''} ${s?.apellidos ?? ''}`.trim() || 'Alumna';
+      const nombre = `${s?.nombre ?? ''} ${s?.apellidos ?? ''}`.trim() || 'Cliente';
       return { socioId: f.socio_id, nombre, creadoEn: f.creado_en };
     })
     // La primera que se anotó, arriba: es el orden en que entraron al cupo.

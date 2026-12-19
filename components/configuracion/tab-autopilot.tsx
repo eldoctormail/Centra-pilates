@@ -23,7 +23,7 @@ import type { MostrarToast } from '@/components/ui/toast';
 
 const PERMISO_TIPO: Partial<Record<TipoAccion, { titulo: string; detalle: string }>> = {
   ENVIAR_EMAIL: {
-    titulo: 'Escribir a clientas por email',
+    titulo: 'Escribir a clientes por email',
     detalle: 'Recuperar a quien deja de venir, convertir clases de prueba, renovar packs.',
   },
   CONTACTO_MANUAL: {
@@ -98,7 +98,7 @@ export function TabAutopilot({ showToast, onVerCampanas }: { showToast: MostrarT
       <div className="max-w-[62ch]">
         <h4 id="autopilot-titulo" className="text-[15px] font-semibold text-foreground">Autopilot</h4>
         <p className="mt-0.5 text-[12.5px] text-muted-foreground text-pretty">
-          Centra revisa tu estudio cada día y prepara mensajes para recuperar clientas, convertir clases de prueba y renovar packs. Vos decidís qué sale solo y qué espera tu aprobación.
+          Centra revisa tu estudio cada día y prepara mensajes para recuperar clientes, convertir clases de prueba y renovar packs. Vos decidís qué sale solo y qué espera tu aprobación.
         </p>
       </div>
 
@@ -118,7 +118,7 @@ export function TabAutopilot({ showToast, onVerCampanas }: { showToast: MostrarT
           </div>
           <p className="mt-2 text-[12.5px] text-muted-foreground text-pretty">
             {config.activa
-              ? `Enviá solo lo que permitís abajo: como mucho ${config.maxDiario} al día y un mensaje por clienta cada ${config.diasEntreMensajes} días. Solo a quien aceptó recibir comunicaciones, y siempre con enlace de baja.`
+              ? `Enviá solo lo que permitís abajo: como mucho ${config.maxDiario} al día y un mensaje por cliente cada ${config.diasEntreMensajes} días. Solo a quien aceptó recibir comunicaciones, y siempre con enlace de baja.`
               : 'No envía nada por su cuenta. Lo que prepara te espera abajo para que lo apruebes vos.'}
           </p>
         </div>
@@ -147,7 +147,7 @@ export function TabAutopilot({ showToast, onVerCampanas }: { showToast: MostrarT
               onChange={e => editar({ maxDiario: Math.max(0, Math.min(maxTope, Math.round(Number(e.target.value) || 0))) })} />
           </label>
           <label className="block">
-            <span className="text-[13px] font-medium text-foreground">Días entre mensajes a una misma clienta</span>
+            <span className="text-[13px] font-medium text-foreground">Días entre mensajes a un mismo cliente</span>
             <input type="number" inputMode="numeric" min={DIAS_ENTRE_MENSAJES_MIN} max={DIAS_ENTRE_MENSAJES_MAX}
               className={cn(inputCls, 'mt-1.5 w-28')} value={b.diasEntreMensajes} disabled={guardando}
               onChange={e => editar({ diasEntreMensajes: Math.max(DIAS_ENTRE_MENSAJES_MIN, Math.min(DIAS_ENTRE_MENSAJES_MAX, Math.round(Number(e.target.value) || DIAS_ENTRE_MENSAJES_MIN))) })} />
@@ -217,7 +217,7 @@ export function TabAutopilot({ showToast, onVerCampanas }: { showToast: MostrarT
       {/* Medición */}
       <div className={`${cardCls} flex flex-wrap items-center justify-between gap-3 p-5`}>
         <p className="max-w-[58ch] text-[12.5px] text-muted-foreground text-pretty">
-          Los correos que prepara Autopilot, salgan solos o con tu aprobación, llevan un botón para reservar. Cuántas visitas, reservas y clientas traen se ve en Campañas, como «Autopilot».
+          Los correos que prepara Autopilot, salgan solos o con tu aprobación, llevan un botón para reservar. Cuántas visitas, reservas y clientes traen se ve en Campañas, como «Autopilot».
         </p>
         <button type="button" className={btnSecondary} onClick={onVerCampanas}>Ver en Campañas</button>
       </div>
@@ -226,7 +226,7 @@ export function TabAutopilot({ showToast, onVerCampanas }: { showToast: MostrarT
         open={confirmarActivar}
         onOpenChange={setConfirmarActivar}
         titulo="¿Activar Autopilot?"
-        descripcion={`Desde ahora escribirá a tus clientas sin preguntarte lo que tengas en «Automático»: como mucho ${config.maxDiario} mensajes al día y uno por clienta cada ${config.diasEntreMensajes} días, solo a quien aceptó recibir comunicaciones. Podés pausarlo en cualquier momento.`}
+        descripcion={`Desde ahora escribirá a tus clientes sin preguntarte lo que tengas en «Automático»: como mucho ${config.maxDiario} mensajes al día y uno por cliente cada ${config.diasEntreMensajes} días, solo a quien aceptó recibir comunicaciones. Podés pausarlo en cualquier momento.`}
         textoConfirmar="Activar"
         onConfirm={() => { setConfirmarActivar(false); void cambiarActiva(true); }}
       />

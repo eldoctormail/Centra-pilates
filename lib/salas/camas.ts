@@ -118,7 +118,7 @@ export function puedeQuitarColumna(camas: readonly Cama[], columnas: number): bo
 /** Qué está mal antes de guardar, o `null` si se puede. */
 export function problemaDeCamas(camas: readonly Cama[]): string | null {
   const sinNombre = camas.find(c => c.nombre.trim() === '');
-  if (sinNombre) return 'Hay una cama sin número o nombre. Ponele uno para que la alumna la reconozca.';
+  if (sinNombre) return 'Hay una cama sin número o nombre. Ponele uno para que el cliente la reconozca.';
   const vistos = new Map<string, number>();
   for (const c of camas) {
     const clave = c.nombre.trim().toLowerCase();
@@ -179,6 +179,6 @@ export function avisoCamasEnUso(enUso: readonly { nombre: string; reservas: numb
   });
   const una = enUso.length === 1;
   return `No se puede${una ? '' : 'n'} quitar ${una ? 'la cama' : 'las camas'} ${partes.join(', ')}: `
-    + `${una ? 'tiene' : 'tienen'} alumnas asignadas. Cambialas de cama desde la clase, o marcá la cama «Fuera de uso» `
+    + `${una ? 'tiene' : 'tienen'} clientes asignados. Cambialas de cama desde la clase, o marcá la cama «Fuera de uso» `
     + 'en vez de quitarla: quien ya la tiene la conserva y nadie nueva la puede elegir.';
 }

@@ -48,7 +48,7 @@ export default function EjerciciosCasaPage() {
           <EmptyState
             ilustracion="postura"
             titulo="Todavía no tenés ejercicios"
-            cuerpo="Cuando tu instructora te deje algo para practicar entre clases, lo vas a ver acá."
+            cuerpo="Cuando tu instructor te deje algo para practicar entre clases, lo vas a ver acá."
           />
         )}
 
@@ -74,7 +74,7 @@ export default function EjerciciosCasaPage() {
 
         {estado === 'ready' && data?.consentimiento === 'VIGENTE' && (
           <p className="t-small t-dim" style={{ lineHeight: 1.5 }}>
-            Si algo te duele o te molesta, pará y contáselo a tu instructora en la próxima clase.
+            Si algo te duele o te molesta, pará y contáselo a tu instructor en la próxima clase.
           </p>
         )}
       </div>

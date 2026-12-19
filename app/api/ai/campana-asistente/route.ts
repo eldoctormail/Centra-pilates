@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Objetivo requerido' }, { status: 400 });
     }
 
-    const contexto = `Objetivo de la campaña: ${objetivo}\nTipo de mensaje: ${tipo}\nSegmentos disponibles:\n${segmentos.map(s => `- value="${s.value}" (${s.label}): ${s.count} socias`).join('\n')}`;
+    const contexto = `Objetivo de la campaña: ${objetivo}\nTipo de mensaje: ${tipo}\nSegmentos disponibles:\n${segmentos.map(s => `- value="${s.value}" (${s.label}): ${s.count} clientes`).join('\n')}`;
 
     const message = await client.messages.create({
       model: 'claude-haiku-4-5-20251001',

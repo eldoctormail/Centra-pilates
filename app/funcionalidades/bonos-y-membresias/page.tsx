@@ -126,7 +126,7 @@ export default function BonosPage() {
           ]}
         />
         <p>
-          Para el caso de una sola cliente que se va de viaje o se lesiona hay algo mejor que ampliar: <strong>pausar su
+          Para el caso de un solo cliente que se va de viaje o se lesiona hay algo mejor que ampliar: <strong>pausar su
           membresía</strong>. Elegís cuándo vuelve y si le cobrás una cuota de mantenimiento; mientras dura no puede
           reservar y su plan se congela, con el máximo de días que vos marques.{' '}
           <Link href="/ayuda/bonos/pausar-la-membresia">Cómo funciona la pausa</Link>.
@@ -138,7 +138,7 @@ export default function BonosPage() {
           Definir el plan es la mitad; la otra es que el dinero entre sin que persigas a nadie.{' '}
           {ES
             ? 'Las cuotas se renuevan y se cobran solas con la tarjeta guardada, los packs se pueden comprar desde el portal del cliente, y todo lo que se cobra —salvo el efectivo— genera su factura: la facturación viene encendida.'
-            : 'Cuando toca renovar, a la alumna le llega el aviso y paga desde su app con Mercado Pago; los packs también se compran desde ahí, y desde cada cobro emitís la factura electrónica de ARCA.'}
+            : 'Cuando toca renovar, al cliente le llega el aviso y paga desde su app con Mercado Pago; los packs también se compran desde ahí, y desde cada cobro emitís la factura electrónica de ARCA.'}
         </p>
         <p>
           {ES

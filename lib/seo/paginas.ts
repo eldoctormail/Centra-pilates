@@ -193,7 +193,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     titulo: ES ? 'Cobros automáticos y SEPA para Pilates y yoga | Centra' : 'Cobros con Mercado Pago para Pilates y yoga | Centra',
     descripcion: ES
       ? 'Cobro automático con la tarjeta guardada, tres intentos escalonados cuando falla, reembolsos desde el panel y remesa SEPA 19.14 para tu banco de siempre.'
-      : 'Tus alumnas pagan packs y cuotas desde su app con Mercado Pago; efectivo, posnet y transferencia en el mostrador, y devoluciones desde el panel.',
+      : 'Tus clientes pagan packs y cuotas desde su app con Mercado Pago; efectivo, posnet y transferencia en el mostrador, y devoluciones desde el panel.',
     grupo: 'funcionalidades',
     etiqueta: ES ? 'Cobros recurrentes' : 'Cobros',
     resumen: ES ? 'Cobrá solo, reintentá lo que falla y avisá cuando toca.' : 'Cobrá con Mercado Pago y en el mostrador, y ve lo que falta.',

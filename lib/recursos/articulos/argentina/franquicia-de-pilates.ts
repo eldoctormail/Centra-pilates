@@ -53,7 +53,7 @@ const articulo: Articulo = {
             '**Inversión total.** Ingreso, obra del local, máquinas, decoración, software y lanzamiento. Suele multiplicar varias veces el derecho de ingreso.',
             '**Exclusividad territorial.** La zona en la que la marca no puede abrir otra unidad sin tu acuerdo.',
             '**Duración.** Los años de contrato y cómo se renueva. Las dos marcas que revisamos fijan 5 años.',
-            '**Formación.** Qué formación inicial incluye, cuál es la continua y quién va a formar a tus instructoras.',
+            '**Formación.** Qué formación inicial incluye, cuál es la continua y quién va a formar a tus instructores.',
           ],
         },
       ],
@@ -103,7 +103,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Una franquicia conviene sobre todo si no venís del sector o si la marca tiene tirón en tu zona. Si ya sos instructora y tenés alumnas, pagarías en parte por algo que ya tenés. En los dos casos la pregunta de fondo es cuánto te queda a fin de mes. Lo explicamos en [rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates) y, si vas por tu cuenta, en [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates).',
+            'Una franquicia conviene sobre todo si no venís del sector o si la marca tiene tirón en tu zona. Si ya sos instructor y tenés clientes, pagarías en parte por algo que ya tenés. En los dos casos la pregunta de fondo es cuánto te queda a fin de mes. Lo explicamos en [rentabilidad de un estudio de pilates](/recursos/rentabilidad-estudio-de-pilates) y, si vas por tu cuenta, en [cómo abrir un estudio de pilates](/recursos/como-abrir-un-estudio-de-pilates).',
         },
       ],
     },
@@ -170,7 +170,7 @@ const articulo: Articulo = {
             {
               titulo: '¿Qué estoy obligada a comprar y a usar?',
               texto:
-                'Máquinas, proveedores, reformas, uniformes y programa de reservas. Preguntá si el software va incluido o se paga aparte y si podrás llevarte los datos de tus alumnas si te vas.',
+                'Máquinas, proveedores, reformas, uniformes y programa de reservas. Preguntá si el software va incluido o se paga aparte y si podrás llevarte los datos de tus clientes si te vas.',
             },
             {
               titulo: '¿Cómo salgo, y cuánto cuesta renovar?',
@@ -198,7 +198,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En el software, Centra cubre lo que en algunas franquicias pone la central: tus alumnas reservan y cancelan solas desde el celular, vendés packs y abonos, cobrás con Mercado Pago, la lista de espera funciona sola y gestionás los reemplazos de instructoras con tu visto bueno. Es gratis hasta 150 reservas al mes, sin permanencia, y si abrís más sedes, el plan Cadena las reúne en [un solo acceso](/funcionalidades/multi-centro).',
+            'En el software, Centra cubre lo que en algunas franquicias pone la central: tus clientes reservan y cancelan solos desde el celular, vendés packs y abonos, cobrás con Mercado Pago, la lista de espera funciona sola y gestionás los reemplazos de instructores con tu visto bueno. Es gratis hasta 150 reservas al mes, sin permanencia, y si abrís más sedes, el plan Cadena las reúne en [un solo acceso](/funcionalidades/multi-centro).',
         },
       ],
     },
@@ -226,7 +226,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Franquicia o estudio propio: qué es mejor?',
-      a: 'La franquicia te da marca, método y apoyo a cambio de ingreso y regalías; el estudio propio te da libertad y todo el margen, con más riesgo al empezar. Si ya tenés experiencia y alumnas, el estudio propio suele tener más sentido; si partes de cero, una red probada acorta el aprendizaje.',
+      a: 'La franquicia te da marca, método y apoyo a cambio de ingreso y regalías; el estudio propio te da libertad y todo el margen, con más riesgo al empezar. Si ya tenés experiencia y clientes, el estudio propio suele tener más sentido; si partes de cero, una red probada acorta el aprendizaje.',
     },
   ],
   fuentes: [

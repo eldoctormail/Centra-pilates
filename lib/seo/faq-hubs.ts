@@ -57,7 +57,7 @@ export const FAQ_FUNCIONALIDADES: PreguntaFaq[] = [
       : '¿Puedo cobrar online y en el mostrador? ¿Se lleva Centra comisión?',
     a: ES
       ? 'Sí a las dos cosas, y Centra no agrega comisión propia. La tarjeta se cobra desde tu cuenta de Stripe, y lo único que pagás aparte es la comisión de Stripe. Para la domiciliación, Centra genera la remesa SEPA (el cuaderno 19.14 de tu banco) con los recibos del periodo y guarda los mandatos de tus clientes; la presentás vos en tu banco.'
-      : 'Sí a las dos cosas, y Centra no agrega comisión propia. Online, tus alumnas pagan con Mercado Pago desde su app y el dinero va a tu cuenta; lo único que pagás aparte es la comisión de Mercado Pago. En el mostrador anotás efectivo, posnet, transferencia o QR.',
+      : 'Sí a las dos cosas, y Centra no agrega comisión propia. Online, tus clientes pagan con Mercado Pago desde su app y el dinero va a tu cuenta; lo único que pagás aparte es la comisión de Mercado Pago. En el mostrador anotás efectivo, posnet, transferencia o QR.',
   },
   {
     // Fuente: lib/notificaciones/recordatorio-clase.ts (24 h antes: app + email

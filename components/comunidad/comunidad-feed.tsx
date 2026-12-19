@@ -56,7 +56,7 @@ const PAGINA = 8;
 const LATERAL: Record<string, { Icono: React.ElementType; tono: Tono }> = {
   'Destacadas este mes': { Icono: Trophy, tono: 'magenta' },
   'Próximas clases': { Icono: CalendarDays, tono: 'azul' },
-  'Clientas activas': { Icono: Users, tono: 'verde' },
+  'Clientes activos': { Icono: Users, tono: 'verde' },
   'Logros del mes': { Icono: Target, tono: 'indigo' },
 };
 const ICONO_LOGRO: Record<string, { Icono: React.ElementType; tono: Tono }> = {

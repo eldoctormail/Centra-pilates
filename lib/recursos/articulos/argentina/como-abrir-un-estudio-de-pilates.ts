@@ -51,7 +51,7 @@ const articulo: Articulo = {
             ['4. Equipamiento', 'Máquinas elegidas, con plazo de entrega, armado y garantía', 'Precios por fabricante en el artículo de costos'],
             ['5. Trámites', 'CUIT, monotributo o responsable inscripto, Ingresos Brutos, habilitación, seguro y, en CABA, lo que pide la Ley 139', '[Requisitos para abrir un estudio de pilates](/recursos/requisitos-para-abrir-un-estudio-de-pilates)'],
             ['6. Precios', 'Clase suelta, packs, abono, vencimiento y política de cancelación', '[Precio de una clase de pilates](/recursos/precio-clase-de-pilates)'],
-            ['7. Equipo y sistema', 'Instructoras, horario publicado, reservas y cobros online funcionando', '[Cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates)'],
+            ['7. Equipo y sistema', 'Instructores, horario publicado, reservas y cobros online funcionando', '[Cuánto cobra un instructor de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates)'],
             ['8. Lanzamiento', 'Preventa, clases de prueba, perfil en Google y redes, y las primeras semanas medidas', 'Paso 8, abajo'],
           ],
           nota: 'Orden recomendado. Las fases 3 y 5 se solapan: la consulta al municipio sobre el uso del local va antes de firmar el alquiler, y el alta en ARCA, antes de facturar la primera clase.',
@@ -65,14 +65,14 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'El formato decide casi todo lo demás: cuánto invertís, cuántos metros necesitás, cuántas alumnas entran por clase y cómo ponés precio. Un estudio de mat se equipa con colchonetas y accesorios; uno de reformer, con máquinas que cuestan millones de pesos cada una y que fijan el cupo de cada clase.',
+            'El formato decide casi todo lo demás: cuánto invertís, cuántos metros necesitás, cuántos clientes entran por clase y cómo ponés precio. Un estudio de mat se equipa con colchonetas y accesorios; uno de reformer, con máquinas que cuestan millones de pesos cada una y que fijan el cupo de cada clase.',
         },
         {
           t: 'tabla',
           cabecera: ['Formato', 'Equipamiento por lugar', 'Cupo de la clase', 'Lo que implica'],
           filas: [
             ['Mat', 'Una colchoneta de 10 mm de caucho: unos $33.620', 'Lo marcan los metros de la sala', 'Menos inversión; podés ampliar la clase sin comprar máquinas'],
-            ['Reformer', 'Un reformer de fabricante argentino: de $1.700.000 a $4.200.000', 'Una alumna por máquina', 'Más inversión y más metros por lugar; el precio tiene que pagar la máquina'],
+            ['Reformer', 'Un reformer de fabricante argentino: de $1.700.000 a $4.200.000', 'Un cliente por máquina', 'Más inversión y más metros por lugar; el precio tiene que pagar la máquina'],
             ['Mixto', 'Las dos cosas', 'Mat en una sala y máquinas en otra, o por turnos', 'Llenas franjas distintas con públicos distintos, con más horario que coordinar'],
           ],
           nota: 'Precios de lista de iProfe y Xtend Pilates (reformers) y de Mercado Libre (colchoneta), consultados el 27-nov-2026. Más modelos, en el artículo de costos.',
@@ -105,7 +105,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Antes de firmar nada, separa dos cifras: la **inversión inicial** (máquinas, obra, depósito, habilitación, lanzamiento) y los **gastos fijos de cada mes** (alquiler, expensas, instructoras, seguros, software, monotributo). Con seis reformers, solo máquinas y entrada al local suman entre $13,1 y $27,5 millones; el detalle de cada partida está en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
+            'Antes de firmar nada, separa dos cifras: la **inversión inicial** (máquinas, obra, depósito, habilitación, lanzamiento) y los **gastos fijos de cada mes** (alquiler, expensas, instructores, seguros, software, monotributo). Con seis reformers, solo máquinas y entrada al local suman entre $13,1 y $27,5 millones; el detalle de cada partida está en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
         },
         {
           t: 'p',
@@ -115,7 +115,7 @@ const articulo: Articulo = {
           t: 'lista',
           ordenada: true,
           items: [
-            'Calculá el margen por lugar: lo que te deja de media cada alumna por clase, después de la comisión de cobro y de impuestos, menos lo que te cuesta ese lugar (lo que pagás a la instructora por la clase dividido entre los lugares).',
+            'Calculá el margen por lugar: lo que te deja de media cada cliente por clase, después de la comisión de cobro y de impuestos, menos lo que te cuesta ese lugar (lo que pagás al instructor por la clase dividido entre los lugares).',
             'Dividí tus gastos fijos mensuales entre ese margen: son los lugares que necesitás vender al mes.',
             'Comparalo con tu capacidad: clases por semana × lugares por clase × 4,33 semanas que tiene de media un mes.',
           ],
@@ -145,11 +145,11 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Superficie según las máquinas.** Un reformer mide unos 2,4-2,5 m de largo por 0,65-0,8 m de ancho (tabla de abajo), y alrededor necesitás paso para la instructora y lugar para brazos y piernas. Pedile al fabricante el espacio libre que recomienda.',
+            '**Superficie según las máquinas.** Un reformer mide unos 2,4-2,5 m de largo por 0,65-0,8 m de ancho (tabla de abajo), y alrededor necesitás paso para el instructor y lugar para brazos y piernas. Pedile al fabricante el espacio libre que recomienda.',
             '**Altura de techo**, si vas a usar torre o ejercicios de pie: Merrithew indica, en su SPX Max, un techo mínimo de 2,48 m para los ejercicios de pie.',
-            '**Piso** nivelado y resistente: un reformer de estudio pesa unos 63-66 kg sin la alumna.',
+            '**Piso** nivelado y resistente: un reformer de estudio pesa unos 63-66 kg sin el cliente.',
             '**Salidas y emergencias**: el municipio va a mirar los medios de salida, los matafuegos y la instalación eléctrica; en CABA, además, el botiquín y el servicio de emergencias médicas de la Ley 139.',
-            '**Vestuario, baños y vecinos**: lo que pida tu municipio, lo que esperan tus alumnas y dónde no va a molestar la música a primera hora.',
+            '**Vestuario, baños y vecinos**: lo que pida tu municipio, lo que esperan tus clientes y dónde no va a molestar la música a primera hora.',
           ],
         },
         {
@@ -190,16 +190,16 @@ const articulo: Articulo = {
             { titulo: 'Monotributo o responsable inscripto', texto: 'Si empezás sola o con pocos ingresos, el monotributo es lo habitual. Ojo: la categoría depende también de la superficie del local, la energía eléctrica y el alquiler, no solo de lo que facturás. Si abrís una sociedad o superás los topes, pasás al régimen general. Decidilo con tu contador.' },
             { titulo: 'Ingresos Brutos', texto: 'El alta va en la provincia donde está el estudio. En la Ciudad de Buenos Aires, desde 2026, se paga junto con el monotributo en una sola cuota.' },
             { titulo: 'Habilitación del local', texto: 'La da tu municipio, y es lo que más cambia de una ciudad a otra. Pedí también el permiso de obra si reformas.' },
-            { titulo: 'Ley 139, en la Ciudad de Buenos Aires', texto: 'Clases supervisadas por un profesor de Educación Física, certificado de aptitud física de cada alumna y un servicio de emergencias médicas contratado. En otras ciudades, consulta la norma local.' },
-            { titulo: 'Seguro', texto: 'Responsabilidad civil para el estudio y para quien da clase: si una alumna se lesiona, el reclamo te llega a vos.' },
-            { titulo: 'Datos de salud y música', texto: 'El apto físico y lo que te cuente cada alumna sobre lesiones o embarazo son datos sensibles para la Ley 25.326. Y si pasás música en clase, SADAIC y AADI-CAPIF cobran a los gimnasios.' },
+            { titulo: 'Ley 139, en la Ciudad de Buenos Aires', texto: 'Clases supervisadas por un profesor de Educación Física, certificado de aptitud física de cada cliente y un servicio de emergencias médicas contratado. En otras ciudades, consulta la norma local.' },
+            { titulo: 'Seguro', texto: 'Responsabilidad civil para el estudio y para quien da clase: si un cliente se lesiona, el reclamo te llega a vos.' },
+            { titulo: 'Datos de salud y música', texto: 'El apto físico y lo que te cuente cada cliente sobre lesiones o embarazo son datos sensibles para la Ley 25.326. Y si pasás música en clase, SADAIC y AADI-CAPIF cobran a los gimnasios.' },
           ],
         },
         {
           t: 'nota',
-          titulo: '¿Y si no sos instructora?',
+          titulo: '¿Y si no sos instructor?',
           texto:
-            'Podés ser la dueña sin dar clases. Lo que puede pedir tu ciudad es la titulación de quien las da o las supervisa: en la Ciudad de Buenos Aires, un profesor de Educación Física. Cómo se forma una instructora, en [cómo ser instructora de pilates](/recursos/como-ser-instructora-de-pilates).',
+            'Podés ser la dueña sin dar clases. Lo que puede pedir tu ciudad es la titulación de quien las da o las supervisa: en la Ciudad de Buenos Aires, un profesor de Educación Física. Cómo se forma un instructor, en [cómo ser instructor de pilates](/recursos/como-ser-instructora-de-pilates).',
         },
       ],
     },
@@ -210,7 +210,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Fija los precios desde tus números, no desde los del estudio de enfrente: cada lugar tiene que pagar su parte de alquiler, de máquina y de instructora. Cómo ponerle precio a una clase, en [precio de una clase de pilates](/recursos/precio-clase-de-pilates); la diferencia entre reformer y mat, en [reformer vs. mat](/recursos/precios-reformer-mat). La oferta mínima para abrir:',
+            'Fija los precios desde tus números, no desde los del estudio de enfrente: cada lugar tiene que pagar su parte de alquiler, de máquina y de instructor. Cómo ponerle precio a una clase, en [precio de una clase de pilates](/recursos/precio-clase-de-pilates); la diferencia entre reformer y mat, en [reformer vs. mat](/recursos/precios-reformer-mat). La oferta mínima para abrir:',
         },
         {
           t: 'lista',
@@ -225,7 +225,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Con la inflación, decidí también cada cuánto actualizás precios y avisalo con anticipación: las alumnas lo llevan mejor cuando saben que va a pasar.',
+            'Con la inflación, decidí también cada cuánto actualizás precios y avisalo con anticipación: los clientes lo llevan mejor cuando saben que va a pasar.',
         },
       ],
     },
@@ -236,22 +236,22 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Si no vas a dar todas las clases vos, necesitás instructoras antes de publicar el horario: en relación de dependencia, con el convenio de gimnasios, o monotributistas que te facturan. Lo que cobran, en [cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates). Y decide desde el primer mes quién cubre una baja: [cómo cubrir la baja de una instructora](/recursos/cubrir-baja-instructora).',
+            'Si no vas a dar todas las clases vos, necesitás instructores antes de publicar el horario: en relación de dependencia, con el convenio de gimnasios, o monotributistas que te facturan. Lo que cobran, en [cuánto cobra un instructor de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates). Y decide desde el primer mes quién cubre una baja: [cómo cubrir la baja de un instructor](/recursos/cubrir-baja-instructora).',
         },
         {
           t: 'p',
           texto:
-            'Después, el sistema. El primer día tus alumnas tienen que poder reservar y cancelar sin escribirte, la lista de espera tiene que funcionar sola y los packs, descontarse y vencer sin planillas. Y tenés que cobrar online: con un link de pago de Mercado Pago, por ejemplo, no hay costo fijo y cada cobro paga una comisión según el plazo (un 4,39 % a 10 días, consultado el 27-nov-2026).',
+            'Después, el sistema. El primer día tus clientes tienen que poder reservar y cancelar sin escribirte, la lista de espera tiene que funcionar sola y los packs, descontarse y vencer sin planillas. Y tenés que cobrar online: con un link de pago de Mercado Pago, por ejemplo, no hay costo fijo y cada cobro paga una comisión según el plazo (un 4,39 % a 10 días, consultado el 27-nov-2026).',
         },
         {
           t: 'p',
           texto:
-            'Es lo que hace [Centra](/funcionalidades/reservas-online): tus alumnas reservan y cancelan desde el celular e instalan la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática; hay packs con vencimiento, abonos y clases sueltas, con reglas por tipo de clase; y cobrás con Mercado Pago. Es gratis hasta 150 reservas al mes, sin permanencia ([precios](/precios)). Si ya tenés web, las reservas se ponen dentro con un widget: [el widget para tu web](/ayuda/widget/que-es-el-widget).',
+            'Es lo que hace [Centra](/funcionalidades/reservas-online): tus clientes reservan y cancelan desde el celular e instalan la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática; hay packs con vencimiento, abonos y clases sueltas, con reglas por tipo de clase; y cobrás con Mercado Pago. Es gratis hasta 150 reservas al mes, sin permanencia ([precios](/precios)). Si ya tenés web, las reservas se ponen dentro con un widget: [el widget para tu web](/ayuda/widget/que-es-el-widget).',
         },
         {
           t: 'llamada',
           texto:
-            'Que tus alumnas reserven, tengan su pack y paguen desde el celular el día que abrís es cosa de dejarlo configurado antes: Centra lo trae de serie, gratis hasta 150 reservas al mes, sin permanencia.',
+            'Que tus clientes reserven, tengan su pack y paguen desde el celular el día que abrís es cosa de dejarlo configurado antes: Centra lo trae de serie, gratis hasta 150 reservas al mes, sin permanencia.',
         },
       ],
     },
@@ -262,8 +262,8 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Preventa', texto: 'Packs de fundadora a precio de apertura, con lugares y plazo limitados: caja para los primeros meses y alumnas desde el primer día.' },
-            { titulo: 'Clases de prueba', texto: 'En las horas que prevés más flojas, y a cada alumna que prueba, una propuesta concreta para seguir.' },
+            { titulo: 'Preventa', texto: 'Packs de fundadora a precio de apertura, con lugares y plazo limitados: caja para los primeros meses y clientes desde el primer día.' },
+            { titulo: 'Clases de prueba', texto: 'En las horas que prevés más flojas, y a cada cliente que prueba, una propuesta concreta para seguir.' },
             { titulo: 'Google, Instagram y WhatsApp', texto: 'Perfil de empresa en Google con horario, fotos reales y enlace para reservar; en Instagram, la sala, el equipo y cómo es una clase; y un WhatsApp del estudio para las consultas.' },
             { titulo: 'Alianzas de barrio', texto: 'Kinesiólogos, obstetras, clubes y comercios cercanos: ofreceles una clase para su equipo o su público.' },
             { titulo: 'Semana de apertura', texto: 'Puertas abiertas, horario completo publicado y reservas online funcionando.' },
@@ -292,14 +292,14 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Qué necesito para abrir un estudio de pilates?',
-      a: 'Un concepto claro, un local donde tu municipio admita la actividad y entren las máquinas, el equipamiento, CUIT y el alta en el monotributo o como responsable inscripto, Ingresos Brutos, la habilitación municipal, un seguro de responsabilidad civil, instructoras y, en la Ciudad de Buenos Aires, lo que pide la Ley 139.',
+      a: 'Un concepto claro, un local donde tu municipio admita la actividad y entren las máquinas, el equipamiento, CUIT y el alta en el monotributo o como responsable inscripto, Ingresos Brutos, la habilitación municipal, un seguro de responsabilidad civil, instructores y, en la Ciudad de Buenos Aires, lo que pide la Ley 139.',
     },
     {
       q: '¿Cuánta plata hace falta para armar un estudio de pilates?',
       a: 'Depende del formato y del local. En reformer, las máquinas son la partida grande: un reformer de fabricante argentino va de $1.700.000 a $4.200.000 (nov-2026), así que seis suman de $10,2 a $25,2 millones. Sumale la entrada al local, obra, habilitación, seguros y un colchón para los primeros meses.',
     },
     {
-      q: '¿Hace falta ser instructora para abrir un centro de pilates?',
+      q: '¿Hace falta ser instructor para abrir un centro de pilates?',
       a: 'No. Podés ser la dueña y contratar a quien dé las clases. En la Ciudad de Buenos Aires, la Ley 139 pide que las supervise un profesor de Educación Física; en otras ciudades, consulta la norma local.',
     },
     {

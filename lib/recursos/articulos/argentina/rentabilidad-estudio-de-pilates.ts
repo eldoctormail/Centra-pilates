@@ -52,7 +52,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Enfrente, los costos: instructoras, local, máquinas y cobros. Por encima del punto de equilibrio ganas; por debajo perdés, aunque las horas pico vayan llenas. Y cuenta tu sueldo como un costo más, o la cuenta engaña.',
+            'Enfrente, los costos: instructores, local, máquinas y cobros. Por encima del punto de equilibrio ganas; por debajo perdés, aunque las horas pico vayan llenas. Y cuenta tu sueldo como un costo más, o la cuenta engaña.',
         },
       ],
     },
@@ -96,7 +96,7 @@ const articulo: Articulo = {
           t: 'lista',
           items: [
             '**Local y gastos generales:** alquiler, expensas, ABL, luz, gas, internet y seguro. El alquiler comercial medio de CABA ronda $1.146.657 por mes, y en un ejemplo de 90 m² los gastos que no son alquiler suman $1,19 millones más (detalle en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates)).',
-            '**Instructoras:** fijo por clase dada, haya dos alumnas o seis. El convenio de gimnasios fija en octubre de 2026 un básico de $8.790 por hora para una profesora de Educación Física, antes de presentismo, aguinaldo y cargas sociales ([cuánto cobra una instructora de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates)).',
+            '**Instructoras:** fijo por clase dada, haya dos clientes o seis. El convenio de gimnasios fija en octubre de 2026 un básico de $8.790 por hora para un instructor de Educación Física, antes de presentismo, aguinaldo y cargas sociales ([cuánto cobra un instructor de pilates](/recursos/cuanto-cobra-una-instructora-de-pilates)).',
             '**Reserva para máquinas:** un reformer de fabricante argentino se publica desde $1.700.000. Aparta cada mes lo necesario para cambiar resortes, tapizado y, con los años, la máquina entera.',
             '**Variables:** la comisión de cobro y poco más. Por eso un lugar vendido de más es casi toda ganancia.',
           ],
@@ -110,7 +110,7 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Suma los costos fijos del mes', texto: 'Local y gastos generales, reserva para máquinas e instructoras de todas las clases del mes (costo por clase × clases por semana × 4,33).' },
+            { titulo: 'Suma los costos fijos del mes', texto: 'Local y gastos generales, reserva para máquinas e instructores de todas las clases del mes (costo por clase × clases por semana × 4,33).' },
             { titulo: 'Calculá los lugares del mes', texto: 'Lugares por clase × clases por semana × 4,33.' },
             { titulo: 'Calculá lo que deja cada lugar', texto: 'Precio medio por clase, menos IVA si sos responsable inscripto, menos la comisión de cobro.' },
             { titulo: 'Dividí', texto: 'Ocupación de equilibrio = costos fijos del mes ÷ (lugares del mes × lo que deja cada lugar).' },
@@ -127,18 +127,18 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Un estudio monotributista con **6 reformers y 30 clases por semana**, todas dadas por una instructora a **$12.000 la clase** (un supuesto: algo más que la hora de convenio, para cubrir lo que se suma al básico). Cobrá **$18.000 por clase** con Mercado Pago a 10 días, así que cada lugar le deja $17.210. Sus fijos: el alquiler medio de CABA, $1,19 millones de otros gastos y $180.000 de reserva para máquinas (6 reformers de $1.800.000 en cinco años).',
+            'Un estudio monotributista con **6 reformers y 30 clases por semana**, todas dadas por un instructor a **$12.000 la clase** (un supuesto: algo más que la hora de convenio, para cubrir lo que se suma al básico). Cobrá **$18.000 por clase** con Mercado Pago a 10 días, así que cada lugar le deja $17.210. Sus fijos: el alquiler medio de CABA, $1,19 millones de otros gastos y $180.000 de reserva para máquinas (6 reformers de $1.800.000 en cinco años).',
         },
         {
           t: 'cifras',
           titulo: 'El ejemplo, en números',
           cifras: [
             { valor: '779', etiqueta: 'lugares por mes (6 × 30 × 4,33)' },
-            { valor: '$4.075.457', etiqueta: 'costos del mes: $1.558.800 de instructoras y $2.516.657 fijos' },
+            { valor: '$4.075.457', etiqueta: 'costos del mes: $1.558.800 de instructores y $2.516.657 fijos' },
             { valor: '31 %', etiqueta: 'ocupación para no perder plata' },
             { valor: '42 %', etiqueta: 'ocupación para dejarte además $1.500.000' },
           ],
-          nota: 'Ejemplo con las tarifas, el alquiler, el precio del reformer y la comisión de Mercado Pago citados en este artículo (noviembre de 2026). El costo de instructora por clase es un supuesto. No incluye la cuota del monotributo ni otros impuestos.',
+          nota: 'Ejemplo con las tarifas, el alquiler, el precio del reformer y la comisión de Mercado Pago citados en este artículo (noviembre de 2026). El costo de instructor por clase es un supuesto. No incluye la cuota del monotributo ni otros impuestos.',
         },
         {
           t: 'tabla',
@@ -223,11 +223,11 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Mirá qué clases pagan su costo, una a una',
     texto:
-      'Centra te enseña la ocupación y la rentabilidad de cada clase (lo que ingresa menos lo que cuesta la instructora), y tus alumnas pagan sus packs con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
+      'Centra te enseña la ocupación y la rentabilidad de cada clase (lo que ingresa menos lo que cuesta el instructor), y tus clientes pagan sus packs con Mercado Pago desde el teléfono. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'El precio por clase ($18.000) sale de un solo estudio de Recoleta (ver precio-clase-de-pilates): sumar estudios de otras zonas.',
-    'El costo de instructora por clase ($12.000) es un supuesto del ejemplo: reemplazarlo por un costo de liquidación real si aparece una fuente.',
+    'El costo de instructor por clase ($12.000) es un supuesto del ejemplo: reemplazarlo por un costo de liquidación real si aparece una fuente.',
     'La comisión de Mercado Pago no aclara si incluye IVA: confirmarlo en su página de costos.',
   ],
 };

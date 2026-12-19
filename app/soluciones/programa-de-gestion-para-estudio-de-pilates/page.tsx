@@ -119,7 +119,7 @@ export default function ProgramaDeGestionPage() {
           { hora: 'Miércoles · 9:00', titulo: 'Un instructor no puede venir', texto: 'Centra busca quién puede cubrirla según su disponibilidad, la contacta con tu visto bueno y avisa a los clientes del cambio.' },
           ES
             ? { hora: 'Día 1 · 8:00', titulo: 'Se cobra la cuota del mes', texto: 'Se cobra con la tarjeta guardada, y si un cobro falla se reintenta solo en vez de dejarte una lista de impagos. Si cobrás por domiciliación, tenés lista la remesa SEPA para tu banco.' }
-            : { hora: 'Día 1 · 8:00', titulo: 'Tocá renovar la cuota', texto: 'A cada alumna le llega el aviso y paga desde su app con Mercado Pago. Lo que falta cobrar queda a la vista en Cobros, sin listas a mano.' },
+            : { hora: 'Día 1 · 8:00', titulo: 'Tocá renovar la cuota', texto: 'A cada cliente le llega el aviso y paga desde su app con Mercado Pago. Lo que falta cobrar queda a la vista en Cobros, sin listas a mano.' },
         ]}
       />
 
@@ -175,7 +175,7 @@ export default function ProgramaDeGestionPage() {
           ['Packs, cuotas y lista de espera', 'Es como se vende y se llena una clase', 'Los tres, con reglas por tipo de clase'],
           ES
             ? ['Cobro con tarjeta y SEPA', 'La mayoría de cuotas se cobran así en España', 'Tarjeta con Stripe y remesa SEPA para tu banco, sin comisión de Centra']
-            : ['Cobro online y en el mostrador', 'Las alumnas pagan con Mercado Pago, en efectivo o por transferencia', 'Mercado Pago, efectivo, posnet, transferencia y QR, sin comisión de Centra'],
+            : ['Cobro online y en el mostrador', 'Los clientes pagan con Mercado Pago, en efectivo o por transferencia', 'Mercado Pago, efectivo, posnet, transferencia y QR, sin comisión de Centra'],
           ES
             ? ['Facturas con numeración legal', 'Se exige a quien emite facturas', 'Numeración legal correlativa; Veri*Factu, todavía no activo']
             : ['Factura electrónica', 'ARCA la exige a quien factura', 'Factura electrónica de ARCA con su CAE, desde cada cobro'],

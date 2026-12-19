@@ -78,7 +78,7 @@ export async function MarketplaceLayout({
         </h1>
         <p className="mt-2 text-[15px]" style={{ color: NW_MUTED }}>
           {perfiles.length > 0
-            ? `${perfiles.length} instructora${perfiles.length === 1 ? '' : 's'}${tituloCiudad ? ` en ${tituloCiudad}` : ''}`
+            ? `${perfiles.length} ${perfiles.length === 1 ? 'instructor' : 'instructores'}${tituloCiudad ? ` en ${tituloCiudad}` : ''}`
             : 'Perfiles verificados de Pilates y Yoga, listos para tu estudio.'}
         </p>
       </div>

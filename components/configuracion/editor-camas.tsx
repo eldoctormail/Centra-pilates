@@ -96,8 +96,8 @@ export function EditorCamas({ sala, onClose, showToast }: { sala: Sala; onClose:
         </DialogHeader>
         <div className="space-y-4 text-[13px]">
           <p className="text-muted-foreground">
-            Armá la sala como la ve la alumna desde la puerta. Tocá un casillero vacío para poner una cama y
-            tocá una cama para cambiarle el número o el tipo. Así la alumna puede elegir su lugar al reservar
+            Armá la sala como la ve el cliente desde la puerta. Tocá un casillero vacío para poner una cama y
+            tocá una cama para cambiarle el número o el tipo. Así el cliente puede elegir su lugar al reservar
             y recepción ve quién está en cada cama.
           </p>
 
@@ -123,7 +123,7 @@ export function EditorCamas({ sala, onClose, showToast }: { sala: Sala; onClose:
 
           <div className="rounded-2xl bg-muted p-3">
             <p className="mb-2 rounded-lg bg-card py-1 text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-              Frente · espejo e instructora
+              Frente · espejo e instructor
             </p>
             <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${tamano.columnas}, minmax(0, 1fr))` }}>
               {filas.map(f => columnas.map(c => {

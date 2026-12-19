@@ -176,7 +176,7 @@ export default function EstudioDePilatesReformerPage() {
         puntos={[
           'Packs con caducidad y recuperaciones',
           'Cuotas mensuales, con o sin límite de clases a la semana',
-          ES ? 'Cobro automático con tarjeta y remesa SEPA para tu banco' : 'Cobro online con Mercado Pago, desde la app de la alumna',
+          ES ? 'Cobro automático con tarjeta y remesa SEPA para tu banco' : 'Cobro online con Mercado Pago, desde la app del cliente',
         ]}
         enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Packs y cuotas' }}
       >

@@ -474,15 +474,15 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/precios-reformer-mat",
       "/precios"
     ],
-    "palabras": 2764,
+    "palabras": 2763,
     "actualizado": "2026-11-27"
   },
   {
     "slug": "como-abrir-un-estudio-de-yoga",
     "titulo": "Cómo abrir un estudio de yoga: estilos, local, material, trámites, formación y precios",
     "tituloSeo": "Abrir un estudio de yoga: requisitos y costos",
-    "descripcion": "Qué pide cada estilo al local (aéreo, sala caliente), material, trámites en ARCA y tu municipio, formación de profesoras y lo que cobran seis estudios del AMBA.",
-    "resumen": "Lo propio de armar un estudio de yoga en Argentina: qué pide cada estilo al local, el material, los trámites, la formación de las profesoras y lo que cobran seis estudios de Buenos Aires.",
+    "descripcion": "Qué pide cada estilo al local (aéreo, sala caliente), material, trámites en ARCA y tu municipio, formación de instructores y lo que cobran 6 estudios del AMBA.",
+    "resumen": "Lo propio de armar un estudio de yoga en Argentina: qué pide cada estilo al local, el material, los trámites, la formación de los instructores y lo que cobran seis estudios de Buenos Aires.",
     "categoria": "abrir",
     "seccion": "Abrir un estudio",
     "publicado": "2026-11-27",
@@ -493,7 +493,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/rentabilidad-estudio-de-pilates",
       "/recursos/politica-de-cancelacion-de-clases"
     ],
-    "palabras": 2020,
+    "palabras": 2018,
     "actualizado": "2026-11-27"
   },
   {
@@ -511,7 +511,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/politica-de-cancelacion-de-clases",
       "/funcionalidades"
     ],
-    "palabras": 2204,
+    "palabras": 2202,
     "actualizado": "2026-11-27"
   },
   {
@@ -529,7 +529,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/soluciones/cambiar-de-software",
       "/precios"
     ],
-    "palabras": 2080,
+    "palabras": 2077,
     "actualizado": "2026-11-27"
   },
   {
@@ -566,7 +566,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/iva-clases-de-pilates",
       "/funcionalidades/bonos-y-membresias"
     ],
-    "palabras": 1153,
+    "palabras": 1152,
     "actualizado": "2026-11-26"
   },
   {
@@ -610,7 +610,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
     "slug": "ocupacion-clases-valle",
     "titulo": "Clases valle: cómo llenar las franjas flojas (y cuándo quitarlas)",
     "tituloSeo": "Clases valle: cómo llenar las franjas flojas",
-    "descripcion": "Cuántas alumnas necesita una clase para no perder plata, por qué fallan las franjas flojas y ocho formas de llenarlas antes de bajar el precio.",
+    "descripcion": "Cuántos clientes necesita una clase para no perder plata, por qué fallan las franjas flojas y ocho formas de llenarlas antes de bajar el precio.",
     "resumen": "La cuenta en pesos para saber si una clase valle te cuesta plata, cómo averiguar por qué no se llena y qué hacer con ella: cambiarla, avisar a quien puede venir, ponerle precio de franja o quitarla.",
     "categoria": "rentabilidad",
     "seccion": "Rentabilidad",
@@ -621,7 +621,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/funcionalidades/informes-y-rentabilidad",
       "/recursos/bonos-de-pilates"
     ],
-    "palabras": 2092,
+    "palabras": 2081,
     "actualizado": "2026-11-27"
   },
   {
@@ -658,7 +658,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/funcionalidades/bonos-y-membresias",
       "/funcionalidades/cancelaciones-y-politicas"
     ],
-    "palabras": 1737,
+    "palabras": 1736,
     "actualizado": "2026-11-27"
   },
   {
@@ -677,7 +677,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/funcionalidades/lista-de-espera",
       "/recursos/como-abrir-un-estudio-de-yoga"
     ],
-    "palabras": 2312,
+    "palabras": 2307,
     "actualizado": "2026-11-27"
   },
   {
@@ -695,15 +695,15 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/funcionalidades/lista-de-espera",
       "/funcionalidades/automatizaciones-y-avisos"
     ],
-    "palabras": 1965,
+    "palabras": 1964,
     "actualizado": "2026-11-27"
   },
   {
     "slug": "cuanto-cobra-una-instructora-de-pilates",
-    "titulo": "Cuánto cobra una instructora de pilates en Argentina: convenio, valor hora y monotributo",
-    "tituloSeo": "Cuánto cobra una instructora de pilates en 2026",
-    "descripcion": "El sueldo del convenio de gimnasios (UTEDYC, CCT 738/16) de octubre de 2026, por mes y por hora, y qué cambia si la instructora factura como monotributista.",
-    "resumen": "Lo que cobra una instructora de pilates en Argentina según el convenio de gimnasios, pasado a valor hora, y qué cambia cuando trabaja como monotributista y le factura al estudio.",
+    "titulo": "Cuánto cobra un instructor de pilates en Argentina: convenio, valor hora y monotributo",
+    "tituloSeo": "Cuánto cobra un instructor de pilates en 2026",
+    "descripcion": "El sueldo del convenio de gimnasios (UTEDYC, CCT 738/16) de octubre de 2026, por mes y por hora, y qué cambia si el instructor factura como monotributista.",
+    "resumen": "Lo que cobra un instructor de pilates en Argentina según el convenio de gimnasios, pasado a valor hora, y qué cambia cuando trabaja como monotributista y le factura al estudio.",
     "categoria": "sustituciones",
     "seccion": "Sustituciones y equipo",
     "publicado": "2026-11-24",
@@ -719,9 +719,9 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
   {
     "slug": "cubrir-baja-instructora",
     "titulo": "Cómo cubrir la baja de una instructora: protocolo, plazos y lo que dice la ley",
-    "tituloSeo": "Cómo cubrir la baja de una instructora de pilates",
-    "descripcion": "Qué preparar antes de la primera baja, cuánto esperar a cada sustituta, qué decir a las alumnas y quién paga una licencia por enfermedad en Argentina.",
-    "resumen": "El protocolo para cubrir una clase cuando una instructora no puede darla: lo que hay que tener preparado, el orden para avisar, cuánto esperar y lo que dice la Ley de Contrato de Trabajo.",
+    "tituloSeo": "Cómo cubrir la baja de un instructor de pilates",
+    "descripcion": "Qué preparar antes de la primera baja, cuánto esperar a cada sustituta, qué decir a los clientes y quién paga una licencia por enfermedad en Argentina.",
+    "resumen": "El protocolo para cubrir una clase cuando un instructor no puede darla: lo que hay que tener preparado, el orden para avisar, cuánto esperar y lo que dice la Ley de Contrato de Trabajo.",
     "categoria": "sustituciones",
     "seccion": "Sustituciones y equipo",
     "publicado": "2026-11-27",
@@ -736,10 +736,10 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
   },
   {
     "slug": "como-ser-instructora-de-pilates",
-    "titulo": "Cómo ser instructora de pilates en Argentina: instructorado, título y trabajo",
-    "tituloSeo": "Cómo ser instructora de pilates: cursos y precios",
+    "titulo": "Cómo ser instructor de pilates en Argentina: instructorado, título y trabajo",
+    "tituloSeo": "Cómo ser instructor de pilates: cursos y precios",
     "descripcion": "Instructorados de mat y reformer con horas y precio en pesos, qué pide la Ley 139 en la Ciudad, STOTT PILATES, el monotributo y cómo conseguir trabajo.",
-    "resumen": "El camino para ser instructora de pilates en Argentina: qué instructorados hay con sus horas y precios, qué título piden en la Ciudad de Buenos Aires, mat o reformer, el monotributo y cómo encontrar trabajo.",
+    "resumen": "El camino para ser instructor de pilates en Argentina: qué instructorados hay con sus horas y precios, qué título piden en la Ciudad de Buenos Aires, mat o reformer, el monotributo y cómo encontrar trabajo.",
     "categoria": "sustituciones",
     "seccion": "Sustituciones y equipo",
     "publicado": "2026-11-27",
@@ -767,7 +767,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/precio-clase-de-pilates",
       "/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates"
     ],
-    "palabras": 1388,
+    "palabras": 1384,
     "actualizado": "2026-11-26"
   },
   {
@@ -785,7 +785,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/comparativa",
       "/precios"
     ],
-    "palabras": 1873,
+    "palabras": 1872,
     "actualizado": "2026-11-27"
   },
   {
@@ -793,7 +793,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
     "titulo": "Plantilla de control de asistencia para clases de pilates (Excel gratis)",
     "tituloSeo": "Plantilla de control de asistencia (Excel)",
     "descripcion": "Descargá gratis la plantilla en Excel para llevar la asistencia y los packs de tu estudio: cómo usarla paso a paso, qué calcula sola y dónde se queda corta.",
-    "resumen": "Una plantilla gratuita de Excel con alumnas, clases y asistencia que descuenta sola las clases de cada pack, con instrucciones paso a paso y sus límites dichos claro.",
+    "resumen": "Una plantilla gratuita de Excel con clientes, clases y asistencia que descuenta sola las clases de cada pack, con instrucciones paso a paso y sus límites dichos claro.",
     "categoria": "operacion",
     "seccion": "Operación",
     "publicado": "2026-11-27",
@@ -803,7 +803,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/bonos-de-pilates",
       "/recursos/reducir-cancelaciones-ultima-hora"
     ],
-    "palabras": 1746,
+    "palabras": 1744,
     "actualizado": "2026-11-27"
   },
   {

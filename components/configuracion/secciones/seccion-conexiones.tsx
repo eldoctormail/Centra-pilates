@@ -122,7 +122,7 @@ export function SeccionConexiones({ showToast }: { showToast: (m: string) => voi
             icono={Wallet}
             titulo="Mercado Pago"
             valor={null}
-            descripcion="Tus alumnas pagan online y el dinero entra en tu cuenta. Se conecta en Apps e integraciones."
+            descripcion="Tus clientes pagan online y el dinero entra en tu cuenta. Se conecta en Apps e integraciones."
             href="/apps/integraciones?pestana=mercadopago"
           />
         </GrupoFilas>

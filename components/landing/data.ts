@@ -117,7 +117,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
     q: '¿Cómo cobro a mis clientes?',
     a: ES
       ? 'Con tarjeta a través de tu cuenta de Stripe, y Bizum para pagos sueltos. Con la tarjeta guardada, las cuotas se cobran solas y, si un cobro falla, se reintenta automáticamente. Si cobrás por domiciliación, Centra te prepara la remesa SEPA para que la presentes en tu banco. También podés anotar pagos en efectivo o por transferencia; cada cobro genera su recibo y, salvo el efectivo, su factura.'
-      : 'Online, con tu cuenta de Mercado Pago: la alumna compra su pack o paga su cuota desde la app y el dinero va a tu cuenta. En el mostrador anotás efectivo, posnet, transferencia o QR. Cada cobro genera su recibo, y desde él podés emitir la factura electrónica de ARCA.',
+      : 'Online, con tu cuenta de Mercado Pago: el cliente compra su pack o paga su cuota desde la app y el dinero va a tu cuenta. En el mostrador anotás efectivo, posnet, transferencia o QR. Cada cobro genera su recibo, y desde él podés emitir la factura electrónica de ARCA.',
   },
   {
     q: '¿Sirve para varios centros o sedes?',

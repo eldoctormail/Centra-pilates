@@ -24,7 +24,7 @@ const articulo: Articulo = {
     'certificado de aptitud física gimnasio',
   ],
   respuesta:
-    'Para abrir un estudio de pilates en Argentina necesitás: CUIT y clave fiscal, el alta en el monotributo o como responsable inscripto en ARCA, el alta en Ingresos Brutos de tu provincia, la habilitación o autorización de tu municipio para el local y, en la Ciudad de Buenos Aires, cumplir la Ley 139 de gimnasios: clases supervisadas por un profesor de Educación Física, certificado de aptitud física de cada alumna y un servicio de emergencias médicas contratado.',
+    'Para abrir un estudio de pilates en Argentina necesitás: CUIT y clave fiscal, el alta en el monotributo o como responsable inscripto en ARCA, el alta en Ingresos Brutos de tu provincia, la habilitación o autorización de tu municipio para el local y, en la Ciudad de Buenos Aires, cumplir la Ley 139 de gimnasios: clases supervisadas por un profesor de Educación Física, certificado de aptitud física de cada cliente y un servicio de emergencias médicas contratado.',
   entradilla:
     'Los requisitos para abrir un estudio de pilates no están en una sola ley: se los reparten ARCA, tu provincia y tu municipio. Acá los tenés en el orden en que conviene hacerlos, con la norma o la página oficial de cada uno, y con la Ciudad de Buenos Aires como ejemplo de lo que mira una inspección.',
   secciones: [
@@ -39,9 +39,9 @@ const articulo: Articulo = {
             { titulo: 'Monotributo o responsable inscripto en ARCA', texto: 'Si empezás sola o con pocos ingresos, el monotributo es lo habitual; si lo superás o abrís una sociedad, pasás al régimen general (IVA y Ganancias).' },
             { titulo: 'Ingresos Brutos', texto: 'Es un impuesto provincial. En la Ciudad de Buenos Aires, desde 2026 se paga junto con el monotributo en una sola cuota.' },
             { titulo: 'Habilitación o autorización del local', texto: 'La da tu municipio, y es lo que más cambia de una ciudad a otra. Antes de firmar el alquiler, pregunta si el local admite el uso.' },
-            { titulo: 'Quién da clase y qué piden a las alumnas', texto: 'En CABA, la Ley 139 exige profesor de Educación Física, certificado de aptitud física y emergencias médicas.' },
+            { titulo: 'Quién da clase y qué piden a los clientes', texto: 'En CABA, la Ley 139 exige profesor de Educación Física, certificado de aptitud física y emergencias médicas.' },
             { titulo: 'Seguridad del local', texto: 'Plan de evacuación, matafuegos, instalación eléctrica y sanitarios: lo que revisa la inspección.' },
-            { titulo: 'Datos personales y de salud', texto: 'La ficha de salud de tus alumnas son datos sensibles para la Ley 25.326.' },
+            { titulo: 'Datos personales y de salud', texto: 'La ficha de salud de tus clientes son datos sensibles para la Ley 25.326.' },
           ],
         },
       ],
@@ -120,7 +120,7 @@ const articulo: Articulo = {
     },
     {
       id: 'ley-139',
-      titulo: 'Quién da clase y qué se pide a las alumnas (Ley 139 de CABA)',
+      titulo: 'Quién da clase y qué se pide a los clientes (Ley 139 de CABA)',
       bloques: [
         {
           t: 'p',
@@ -130,7 +130,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Profesor de Educación Física**: las actividades tienen que estar supervisadas por una profesora o un profesor con título reconocido por la Ciudad.',
+            '**Profesor de Educación Física**: las actividades tienen que estar supervisadas por un instructor o un profesor con título reconocido por la Ciudad.',
             '**Certificado de aptitud física** de cada persona que entrena. La guía de la AGC pide que incluya estudios electrocardiográficos, que lo emita un especialista y que se actualice cada año.',
             '**Servicio de emergencias médicas** contratado, y el personal capacitado en reanimación cardiopulmonar y primeros auxilios, con su certificado.',
             '**Botiquín de primeros auxilios**, según la reglamentación.',
@@ -138,9 +138,9 @@ const articulo: Articulo = {
         },
         {
           t: 'producto',
-          titulo: 'El apto físico de cada alumna, en su ficha',
+          titulo: 'El apto físico de cada cliente, en su ficha',
           texto:
-            'En Centra cada alumna tiene su ficha con los datos de salud, que solo ve quien debe verlos. Así sabés, antes de la clase, quién tiene el apto al día.',
+            'En Centra cada cliente tiene su ficha con los datos de salud, que solo ve quien debe verlos. Así sabés, antes de la clase, quién tiene el apto al día.',
         },
       ],
     },
@@ -173,27 +173,27 @@ const articulo: Articulo = {
     },
     {
       id: 'datos-de-salud',
-      titulo: 'Los datos de salud de tus alumnas',
+      titulo: 'Los datos de salud de tus clientes',
       bloques: [
         {
           t: 'p',
           texto:
-            'Lesiones, embarazo o una condición cardíaca son **datos sensibles** para la Ley 25.326 de Protección de los Datos Personales. Pedí solo lo que necesitás para dar la clase con seguridad, guardalo donde no lo vea cualquiera y explicá a tus alumnas para qué lo usás.',
+            'Lesiones, embarazo o una condición cardíaca son **datos sensibles** para la Ley 25.326 de Protección de los Datos Personales. Pedí solo lo que necesitás para dar la clase con seguridad, guardalo donde no lo vea cualquiera y explicá a tus clientes para qué lo usás.',
         },
         {
           t: 'llamada',
-          texto: 'Centra guarda la ficha de salud de cada alumna con su consentimiento y con acceso por rol: recepción no ve el detalle.',
+          texto: 'Centra guarda la ficha de salud de cada cliente con su consentimiento y con acceso por rol: recepción no ve el detalle.',
         },
       ],
     },
   ],
   faq: [
     {
-      q: '¿Necesito ser profesora de Educación Física para abrir un estudio de pilates?',
-      a: 'En la Ciudad de Buenos Aires, la Ley 139 exige que las actividades las supervise una profesora o un profesor de Educación Física con título reconocido por la Ciudad. La dueña puede no serlo, pero el estudio tiene que tener a alguien con ese título. En otras ciudades, consulta la norma local.',
+      q: '¿Necesito ser instructor de Educación Física para abrir un estudio de pilates?',
+      a: 'En la Ciudad de Buenos Aires, la Ley 139 exige que las actividades las supervise un instructor o un profesor de Educación Física con título reconocido por la Ciudad. La dueña puede no serlo, pero el estudio tiene que tener a alguien con ese título. En otras ciudades, consulta la norma local.',
     },
     {
-      q: '¿Qué certificado médico tienen que traer las alumnas?',
+      q: '¿Qué certificado médico tienen que traer los clientes?',
       a: 'En CABA, un certificado de aptitud física. La guía de inspección de la AGC pide que incluya estudios electrocardiográficos, que lo emita un especialista y que se actualice todos los años.',
     },
     {
@@ -226,7 +226,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Con los papeles en regla, que la gestión no te quite horas',
-    texto: 'Centra lleva las reservas, los packs, los cobros con Mercado Pago y la factura electrónica de ARCA de tu estudio desde el primer día, con la ficha de salud de cada alumna. Empezá gratis.',
+    texto: 'Centra lleva las reservas, los packs, los cobros con Mercado Pago y la factura electrónica de ARCA de tu estudio desde el primer día, con la ficha de salud de cada cliente. Empezá gratis.',
   },
   revision: [
     'Ley 139: la página del Boletín Oficial indica que la Ley 6779/2024 derogó su artículo 1 (la definición de gimnasio) y que la Ley 6316/2020 sustituyó el artículo 3; se leyó el texto original. Revisar el texto actualizado del Digesto antes de publicar.',

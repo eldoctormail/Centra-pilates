@@ -27,9 +27,9 @@ const articulo: Articulo = {
     'botón de arrepentimiento en un pack de clases',
   ],
   respuesta:
-    'Una política de cancelación de clases dice con cuánta anticipación se puede cancelar sin perder la clase (entre 2 y 24 horas en cinco estudios de Buenos Aires revisados), qué pasa si se cancela tarde o no se viene, cómo se recuperan clases y qué ocurre si cancela el estudio. Para aplicarla, la alumna tiene que conocerla antes de pagar, y no puede tener cláusulas abusivas: la Ley 24.240 las tiene por no escritas.',
+    'Una política de cancelación de clases dice con cuánta anticipación se puede cancelar sin perder la clase (entre 2 y 24 horas en cinco estudios de Buenos Aires revisados), qué pasa si se cancela tarde o no se viene, cómo se recuperan clases y qué ocurre si cancela el estudio. Para aplicarla, el cliente tiene que conocerla antes de pagar, y no puede tener cláusulas abusivas: la Ley 24.240 las tiene por no escritas.',
   entradilla:
-    'Tu política de cancelación no es un cartel en la recepción: es parte del contrato con cada alumna. Acá tenés lo que tiene que decir, los plazos que publican estudios porteños, dónde pone la ley argentina los límites y una plantilla, cláusula a cláusula, para tu estudio.',
+    'Tu política de cancelación no es un cartel en la recepción: es parte del contrato con cada cliente. Acá tenés lo que tiene que decir, los plazos que publican estudios porteños, dónde pone la ley argentina los límites y una plantilla, cláusula a cláusula, para tu estudio.',
   secciones: [
     {
       id: 'que-debe-decir',
@@ -38,7 +38,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Para que se cancele menos, tenés las tácticas en [cómo reducir las cancelaciones de último momento](/recursos/reducir-cancelaciones-ultima-hora). Esto va del texto que acepta tu alumna al comprar, que en muchos estudios se llama reglamento y tiene que responder a estas preguntas:',
+            'Para que se cancele menos, tenés las tácticas en [cómo reducir las cancelaciones de último momento](/recursos/reducir-cancelaciones-ultima-hora). Esto va del texto que acepta tu cliente al comprar, que en muchos estudios se llama reglamento y tiene que responder a estas preguntas:',
         },
         {
           t: 'lista',
@@ -50,7 +50,7 @@ const articulo: Articulo = {
             '**Packs y abonos:** vencimiento, si son personales, si se pueden pausar y cómo se da de baja un abono.',
             '**Feriados y cierres:** si una clase que cae en feriado se recupera o alarga el pack.',
             '**Fuerza mayor:** enfermedad o accidente, y qué certificado pedís.',
-            '**Cuando cancela el estudio:** qué recibe la alumna si se suspende o cambia una clase.',
+            '**Cuando cancela el estudio:** qué recibe el cliente si se suspende o cambia una clase.',
             '**Comunicación:** por dónde se cancela (la app, la web, WhatsApp) y por dónde avisás vos.',
           ],
         },
@@ -79,7 +79,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Ninguno de los cinco anuncia una multa: la consecuencia es perder la clase. Releve y Espacio Activa además piden que se cancele desde su app de turnos, no por WhatsApp, para que quede registro de la hora. Un plazo largo deja tiempo para ocupar el lugar desde la lista de espera; uno corto es más cómodo para la alumna. Cómo encaja con el vencimiento de los packs, en [packs y abonos de pilates](/recursos/bonos-de-pilates).',
+            'Ninguno de los cinco anuncia una multa: la consecuencia es perder la clase. Releve y Espacio Activa además piden que se cancele desde su app de turnos, no por WhatsApp, para que quede registro de la hora. Un plazo largo deja tiempo para ocupar el lugar desde la lista de espera; uno corto es más cómodo para el cliente. Cómo encaja con el vencimiento de los packs, en [packs y abonos de pilates](/recursos/bonos-de-pilates).',
         },
       ],
     },
@@ -90,15 +90,15 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Tu reglamento es un contrato por adhesión: lo redactás vos y la alumna lo acepta o no, sin negociarlo. Lo regulan la Ley de Defensa del Consumidor (Ley 24.240) y el Código Civil y Comercial (CCyC). Lo que te exigen:',
+            'Tu reglamento es un contrato por adhesión: lo redactás vos y el cliente lo acepta o no, sin negociarlo. Lo regulan la Ley de Defensa del Consumidor (Ley 24.240) y el Código Civil y Comercial (CCyC). Lo que te exigen:',
         },
         {
           t: 'lista',
           items: [
-            '**Informar antes de cobrar.** Le debés a la alumna información cierta, clara y detallada sobre las condiciones de lo que vendés (artículo 4 de la Ley 24.240 y 1.100 del CCyC): el plazo para cancelar, el vencimiento y qué se pierde son parte de eso.',
-            '**Que se entienda.** En un contrato por adhesión las cláusulas tienen que ser comprensibles y autosuficientes, con redacción clara (artículo 985 del CCyC), y ante la duda se interpretan a favor de la alumna (artículo 3 de la Ley 24.240).',
-            '**Sin cláusulas abusivas.** Se tienen por no escritas las que desnaturalizan tus obligaciones, las que restringen los derechos de la alumna o amplían los tuyos, y las que no son razonablemente previsibles (artículo 37 de la Ley 24.240 y 988 del CCyC).',
-            '**Si incumples vos.** Si el estudio no da la clase, la alumna puede exigir que la des, aceptar otra equivalente o rescindir y recuperar lo pagado (artículo 10 bis de la Ley 24.240).',
+            '**Informar antes de cobrar.** Le debés al cliente información cierta, clara y detallada sobre las condiciones de lo que vendés (artículo 4 de la Ley 24.240 y 1.100 del CCyC): el plazo para cancelar, el vencimiento y qué se pierde son parte de eso.',
+            '**Que se entienda.** En un contrato por adhesión las cláusulas tienen que ser comprensibles y autosuficientes, con redacción clara (artículo 985 del CCyC), y ante la duda se interpretan a favor del cliente (artículo 3 de la Ley 24.240).',
+            '**Sin cláusulas abusivas.** Se tienen por no escritas las que desnaturalizan tus obligaciones, las que restringen los derechos del cliente o amplían los tuyos, y las que no son razonablemente previsibles (artículo 37 de la Ley 24.240 y 988 del CCyC).',
+            '**Si incumples vos.** Si el estudio no da la clase, el cliente puede exigir que la des, aceptar otra equivalente o rescindir y recuperar lo pagado (artículo 10 bis de la Ley 24.240).',
             '**Bajas sin obstáculos.** Un abono que se renueva solo se tiene que poder dar de baja por el mismo medio por el que se contrató, y desde la Disposición 954/2025 con un «Botón de baja de servicio» a la vista en tu web o tu app (artículo 10 ter de la Ley 24.240).',
           ],
         },
@@ -181,7 +181,7 @@ const articulo: Articulo = {
             {
               titulo: 'Cancelación o cambios por parte del estudio',
               texto:
-                'Solo suspenderemos una clase o cambiaremos su horario o su instructora por [enfermedad de la instructora sin reemplazo / menos de [3] reservas [2] horas antes / corte de luz o cierre obligado del local], y te avisaremos en cuanto lo sepamos por [canal]. Si suspendemos, recuperas la clase [o te devolvemos lo pagado por ella]; si el cambio no te sirve, podés cancelar sin perderla.',
+                'Solo suspenderemos una clase o cambiaremos su horario o su instructor por [enfermedad del instructor sin reemplazo / menos de [3] reservas [2] horas antes / corte de luz o cierre obligado del local], y te avisaremos en cuanto lo sepamos por [canal]. Si suspendemos, recuperas la clase [o te devolvemos lo pagado por ella]; si el cambio no te sirve, podés cancelar sin perderla.',
             },
             {
               titulo: 'Packs, abonos y bajas',
@@ -218,7 +218,7 @@ const articulo: Articulo = {
         },
         {
           t: 'llamada',
-          texto: 'Para que la política se aplique sola, tus alumnas cancelan desde el celular dentro del plazo que fijas para cada tipo de clase.',
+          texto: 'Para que la política se aplique sola, tus clientes cancelan desde el celular dentro del plazo que fijas para cada tipo de clase.',
         },
       ],
     },
@@ -229,7 +229,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En Centra, las alumnas cancelan solas desde el celular, y las reglas se fijan por tipo de clase, entre ellas la anticipación para cancelar sin perder la clase (podés cerrar el reformer antes que el mat). La hora queda registrada, y el lugar liberado pasa solo a la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarlo. Las clases canceladas a tiempo vuelven al pack y las tardías se descuentan, sin que tengas que anotarlas a mano: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
+            'En Centra, los clientes cancelan solos desde el celular, y las reglas se fijan por tipo de clase, entre ellas la anticipación para cancelar sin perder la clase (podés cerrar el reformer antes que el mat). La hora queda registrada, y el lugar liberado pasa solo a la [lista de espera](/funcionalidades/lista-de-espera), al momento o con un plazo para aceptarlo. Las clases canceladas a tiempo vuelven al pack y las tardías se descuentan, sin que tengas que anotarlas a mano: [cancelaciones y políticas](/funcionalidades/cancelaciones-y-politicas).',
         },
       ],
     },
@@ -237,7 +237,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Se puede cobrar una clase no cancelada?',
-      a: 'Sí, si tu reglamento lo decía y la alumna lo conocía antes de pagar: lo habitual es dar la clase por tomada y descontarla del pack. Cobrar además un cargo es una cláusula penal, y un juez puede reducirla si es desproporcionada (artículo 794 del Código Civil y Comercial).',
+      a: 'Sí, si tu reglamento lo decía y el cliente lo conocía antes de pagar: lo habitual es dar la clase por tomada y descontarla del pack. Cobrar además un cargo es una cláusula penal, y un juez puede reducirla si es desproporcionada (artículo 794 del Código Civil y Comercial).',
     },
     {
       q: '¿Con cuántas horas de anticipación se puede cancelar una clase?',
@@ -252,8 +252,8 @@ const articulo: Articulo = {
       a: 'Tu reglamento tiene que decir qué recibe la alumna: recuperar la clase o que se le devuelva lo pagado por ella. Si no das el servicio, la Ley 24.240 le deja elegir entre exigirlo, aceptar otro equivalente o rescindir con devolución (artículo 10 bis).',
     },
     {
-      q: '¿Puedo cambiar el reglamento a alumnas que ya pagaron?',
-      a: 'No sobre lo ya pagado: una cláusula que te deja cambiar el contrato a tu voluntad amplía tus derechos y restringe los de la alumna, y la ley la tiene por no escrita (artículo 37 de la Ley 24.240 y 988 del CCyC). Avisá con anticipación y aplicá el nuevo a las compras y renovaciones siguientes.',
+      q: '¿Puedo cambiar el reglamento a clientes que ya pagaron?',
+      a: 'No sobre lo ya pagado: una cláusula que te deja cambiar el contrato a tu voluntad amplía tus derechos y restringe los del cliente, y la ley la tiene por no escrita (artículo 37 de la Ley 24.240 y 988 del CCyC). Avisá con anticipación y aplicá el nuevo a las compras y renovaciones siguientes.',
     },
     {
       q: '¿Puedo exigir que cancelen solo por la app?',
@@ -283,7 +283,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Que tu política se aplique sola, igual para todas',
     texto:
-      'Con Centra, tus alumnas cancelan desde el celular dentro del plazo que fijas para cada tipo de clase, y el lugar pasa solo a la lista de espera. Empezá gratis, sin tarjeta.',
+      'Con Centra, tus clientes cancelan desde el celular dentro del plazo que fijas para cada tipo de clase, y el lugar pasa solo a la lista de espera. Empezá gratis, sin tarjeta.',
   },
   revision: [
     'Parte legal (Ley 24.240, CCyC y Disposición 954/2025): que la revise un abogado de consumo antes de publicar. La tabla de arrepentimiento es una lectura de los arts. 1.110 y 1.116 del CCyC; no se encontró jurisprudencia sobre packs de clases ya empezados.',

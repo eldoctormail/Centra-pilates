@@ -26,7 +26,7 @@ const articulo: Articulo = {
     'clases de pilates exentas de IVA',
   ],
   respuesta:
-    'Depende de tu situación en ARCA. Si sos monotributista, el IVA va dentro de la cuota mensual del monotributo: no lo sumás al precio y emitís factura C. Si sos responsable inscripto, la Ley de IVA grava los servicios de gimnasios, así que la clase lleva IVA y emitís factura B a la alumna consumidora final. La exención de la ley es para la enseñanza incorporada a planes oficiales; si encaja con tu estudio lo confirma tu contador.',
+    'Depende de tu situación en ARCA. Si sos monotributista, el IVA va dentro de la cuota mensual del monotributo: no lo sumás al precio y emitís factura C. Si sos responsable inscripto, la Ley de IVA grava los servicios de gimnasios, así que la clase lleva IVA y emitís factura B al cliente consumidora final. La exención de la ley es para la enseñanza incorporada a planes oficiales; si encaja con tu estudio lo confirma tu contador.',
   entradilla:
     'La pregunta por el IVA de una clase de pilates tiene en Argentina una respuesta que empieza por otra pregunta: ¿sos monotributista o responsable inscripto? De eso depende si sumás el impuesto al precio, qué factura emitís y qué tenés que presentar cada mes.',
   secciones: [
@@ -41,10 +41,10 @@ const articulo: Articulo = {
         },
         {
           t: 'tabla',
-          cabecera: ['Tu situación', '¿Sumas IVA al precio?', 'Factura a la alumna'],
+          cabecera: ['Tu situación', '¿Sumas IVA al precio?', 'Factura al cliente'],
           filas: [
             ['Monotributista', 'No: va dentro de la cuota mensual', 'C'],
-            ['Responsable inscripta, alumna consumidora final', 'Sí', 'B'],
+            ['Responsable inscripta, cliente consumidora final', 'Sí', 'B'],
             ['Responsable inscripta, cliente responsable inscripto o monotributista (por ejemplo, una empresa que paga clases a su equipo)', 'Sí', 'A'],
             ['Exenta en IVA', 'No', 'C'],
           ],
@@ -64,7 +64,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La factura que emite una monotributista es siempre la **C**, sea quien sea la alumna. La página de comprobantes de ARCA la define como la que emiten «monotributistas o sujetos exentos en el impuesto al valor agregado por todas sus operaciones», salvo exportaciones. El precio que ponés es el precio final: lo que cobrás es lo que figura en la factura.',
+            'La factura que emite una monotributista es siempre la **C**, sea quien sea el cliente. La página de comprobantes de ARCA la define como la que emiten «monotributistas o sujetos exentos en el impuesto al valor agregado por todas sus operaciones», salvo exportaciones. El precio que ponés es el precio final: lo que cobrás es lo que figura en la factura.',
         },
         {
           t: 'p',
@@ -91,7 +91,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'La tasa general del IVA es del **21 %**; existen además una reducida del 10,5 % y una incrementada del 27 % para casos concretos que no incluyen a los gimnasios. Así, si tu abono mensual cuesta $100.000 más IVA, la alumna paga $121.000; si preferís anunciar precios finales, en $100.000 de precio van unos $82.645 de neto y unos $17.355 de IVA.',
+            'La tasa general del IVA es del **21 %**; existen además una reducida del 10,5 % y una incrementada del 27 % para casos concretos que no incluyen a los gimnasios. Así, si tu abono mensual cuesta $100.000 más IVA, el cliente paga $121.000; si preferís anunciar precios finales, en $100.000 de precio van unos $82.645 de neto y unos $17.355 de IVA.',
         },
         {
           t: 'tabla',
@@ -110,7 +110,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'A la alumna, que casi siempre es consumidora final, le emitís **factura B**. A otro responsable inscripto o a una monotributista, **factura A**. Así lo dice la tabla de comprobantes de ARCA.',
+            'Al cliente, que casi siempre es consumidora final, le emitís **factura B**. A otro responsable inscripto o a una monotributista, **factura A**. Así lo dice la tabla de comprobantes de ARCA.',
         },
       ],
     },
@@ -121,12 +121,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'El artículo 7 de la ley, inciso h), exime a los establecimientos educacionales privados **incorporados a los planes de enseñanza oficial** y a las clases particulares sobre materias de esos planes. Es una exención pensada para la enseñanza formal, no para el entrenamiento. Una clase de pilates para alumnas que vienen a moverse no es, en principio, enseñanza de un plan oficial.',
+            'El artículo 7 de la ley, inciso h), exime a los establecimientos educacionales privados **incorporados a los planes de enseñanza oficial** y a las clases particulares sobre materias de esos planes. Es una exención pensada para la enseñanza formal, no para el entrenamiento. Una clase de pilates para clientes que vienen a moverse no es, en principio, enseñanza de un plan oficial.',
         },
         {
           t: 'p',
           texto:
-            'Puede haber casos distintos, como una formación de instructoras que forme parte de un plan reconocido, o un servicio de salud prestado por una profesional del área. Son situaciones que dependen de cómo estás inscripta y de qué vendés exactamente: confirmalas con tu contador antes de facturar sin IVA, porque una exención mal aplicada se paga después con intereses.',
+            'Puede haber casos distintos, como una formación de instructores que forme parte de un plan reconocido, o un servicio de salud prestado por una profesional del área. Son situaciones que dependen de cómo estás inscripta y de qué vendés exactamente: confirmalas con tu contador antes de facturar sin IVA, porque una exención mal aplicada se paga después con intereses.',
         },
       ],
     },
@@ -137,7 +137,7 @@ const articulo: Articulo = {
         {
           t: 'lista',
           items: [
-            '**Monotributo**: una cuota fija por mes, precios finales sin IVA y factura C. Te conviene mientras tu facturación y tu local entren en una categoría, y si tus alumnas son consumidoras finales.',
+            '**Monotributo**: una cuota fija por mes, precios finales sin IVA y factura C. Te conviene mientras tu facturación y tu local entren en una categoría, y si tus clientes son consumidoras finales.',
             '**Régimen general**: IVA del 21 % sobre tus clases, declaración mensual y Ganancias aparte, pero descontás el IVA de tus compras. Llegás ahí si superás el monotributo o si abrís una sociedad.',
             'Cambiar de régimen cambia tus precios: si pasás al régimen general y no subís nada, el 21 % lo pagás vos. Hacé la cuenta antes de la recategorización, no después.',
           ],
@@ -146,7 +146,7 @@ const articulo: Articulo = {
           t: 'producto',
           titulo: 'La factura, desde el mismo cobro',
           texto:
-            'Centra emite la factura electrónica de ARCA desde el recibo cobrado: factura A, B o C según tu condición y la de la alumna, con su CAE.',
+            'Centra emite la factura electrónica de ARCA desde el recibo cobrado: factura A, B o C según tu condición y la del cliente, con su CAE.',
         },
       ],
     },
@@ -185,8 +185,8 @@ const articulo: Articulo = {
       a: 'La general, del 21 %. La Ley de IVA grava los servicios de gimnasios y no prevé una tasa reducida para las actividades físicas.',
     },
     {
-      q: '¿Qué factura le doy a una alumna?',
-      a: 'Si sos monotributista, factura C. Si sos responsable inscripta y la alumna es consumidora final, factura B.',
+      q: '¿Qué factura le doy a un cliente?',
+      a: 'Si sos monotributista, factura C. Si sos responsable inscripta y el cliente es consumidora final, factura B.',
     },
     {
       q: '¿Una empresa me puede pedir factura A?',

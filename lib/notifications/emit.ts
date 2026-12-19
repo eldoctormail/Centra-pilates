@@ -1584,7 +1584,7 @@ export async function emitirEventoComunidadApuntada(
 ): Promise<void> {
   try {
     const { data: socio } = await admin.from('socios').select('nombre, apellidos').eq('id', p.socioId).maybeSingle();
-    const socia = `${socio?.nombre ?? ''} ${socio?.apellidos ?? ''}`.trim() || 'Una alumna';
+    const socia = `${socio?.nombre ?? ''} ${socio?.apellidos ?? ''}`.trim() || 'Un cliente';
     await publish({
       type: EVENTOS.EVENTO_COMUNIDAD_APUNTADA, studioId: p.studioId,
       data: {

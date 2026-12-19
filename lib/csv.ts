@@ -201,7 +201,7 @@ const SINONIMOS: Record<CampoSocia, string[]> = {
   telefono: ['telefono', 'phone', 'phone number', 'telephone', 'movil', 'móvil', 'tel', 'celular', 'whatsapp', 'mobile', 'numero'],
   nif: ['nif', 'dni', 'documento', 'nie', 'cif', 'id'],
   tags: ['tags', 'etiquetas', 'etiqueta', 'grupo', 'group', 'categoria'],
-  fecha_alta: ['fecha alta', 'fecha de alta', 'alta', 'fecha registro', 'fecha de registro', 'registro', 'miembro desde', 'socia desde', 'member since', 'join date', 'created', 'created at', 'signup'],
+  fecha_alta: ['fecha alta', 'fecha de alta', 'alta', 'fecha registro', 'fecha de registro', 'registro', 'miembro desde', 'cliente desde', 'member since', 'join date', 'created', 'created at', 'signup'],
   direccion: ['direccion', 'address', 'domicilio', 'calle', 'street'],
   fecha_nacimiento: ['fecha nacimiento', 'fecha de nacimiento', 'nacimiento', 'cumpleanos', 'cumpleaños', 'birthdate', 'birth date', 'dob', 'birthday'],
 };

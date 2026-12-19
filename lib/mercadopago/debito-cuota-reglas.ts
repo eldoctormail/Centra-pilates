@@ -260,7 +260,7 @@ export function finReintentosDebito(fechaVencimiento: string | null | undefined)
 /** Lo que se le dice al mostrador cuando intenta cobrar a mano una renovación que cobra el débito. */
 export function mensajeLoCobraElDebito(hasta: string | null): string {
   const fecha = hasta ? ` hasta el ${hasta.slice(8, 10)}/${hasta.slice(5, 7)}` : '';
-  return `Esta renovación la cobra el débito automático de Mercado Pago de la alumna (Mercado Pago reintenta${fecha}). `
+  return `Esta renovación la cobra el débito automático de Mercado Pago del cliente (Mercado Pago reintenta${fecha}). `
     + 'Si la cobrás acá, se le cobraría dos veces. Si quiere pagarla de otra forma, que primero dé de baja el débito en Mi plan de su app.';
 }
 
@@ -284,7 +284,7 @@ export function decidirBarridoDebito(p: {
   socia: { deAlta: boolean } | null;
 }): AccionBarrido {
   if (p.estado === 'cancelled') return { accion: 'nada' };
-  if (!p.socia?.deAlta) return { accion: 'cancelar', motivo: 'la alumna ya no está de alta' };
+  if (!p.socia?.deAlta) return { accion: 'cancelar', motivo: 'el cliente ya no está de alta' };
   const c = p.cuota;
   if (!c) return { accion: 'cancelar', motivo: 'la cuota ya no existe' };
   if (c.estado === 'CANCELADA' || c.estado === 'EXPIRADA') return { accion: 'cancelar', motivo: 'la cuota terminó' };
