@@ -68,8 +68,10 @@ export const LEGAL = {
   // Fecha de última revisión del contenido legal (no la de render).
   // ⚠️ Si cambia, cambia también `VERSION_TEXTOS_LEGALES` (abajo): es lo que se
   // guarda como aceptado en cada alta. Lo vigila lib/legal-info.test.ts.
-  // En Argentina, la de los textos legales argentinos (app/(legal)/*/argentina.tsx).
-  actualizado: ES ? '6 de octubre de 2026' : '27 de noviembre de 2026',
+  // En Argentina, la de los textos legales argentinos (app/(legal)/*/argentina.tsx)
+  // y la de /cookies, que es la misma página en los dos países (19-dic: almacenamiento
+  // de la pestaña en la página de reservas y medición del origen de las altas).
+  actualizado: ES ? '19 de diciembre de 2026' : '19 de diciembre de 2026',
 
   // ── Identificación del titular (LSSI-CE art. 10) ────────────────────────────
   // Persona física (autónomo). Sin datos registrales (ver cabecera).
@@ -101,7 +103,7 @@ export const LEGAL = {
 // el texto legal es una decisión, y la versión aceptada tiene que cambiar con
 // ella, no por un retoque de redacción de la fecha. Si las dos dejan de decir el
 // mismo día, lib/legal-info.test.ts falla.
-export const VERSION_TEXTOS_LEGALES: string = ES ? '2026-10-06' : '2026-11-27';
+export const VERSION_TEXTOS_LEGALES: string = ES ? '2026-12-19' : '2026-12-19';
 
 // Encargados/subencargados del tratamiento realmente usados por el producto
 // (RGPD art. 28). Se listan en la Política de Privacidad. Mantener en sync con
