@@ -3,6 +3,7 @@ import { TELEFONO_EJEMPLO } from '@/lib/locale';
 import { pasarelaEsMercadoPago } from '@/lib/mercadopago/config';
 import { BotonesConsumidor } from '@/components/consumidor/botones-consumidor';
 import { formatoMoneda } from '../../../lib/moneda.ts';
+import { textoListaEspera } from '@/lib/student/texto-espera';
 import { referidorDeAlta } from '@/lib/student/referido';
 import { guardarReferidor, leerReferidor, olvidarReferidor } from '@/lib/student/referido-sesion';
 import { origenDeVisita } from '@/lib/reservar/origen-sesion';
@@ -5055,7 +5056,7 @@ export default function ReservarPage() {
                 <div className="flex flex-col gap-2 mb-4">
                   {bookingSesion.ocupadas >= bookingSesion.aforoMaximo && (
                     <p className="text-warning text-xs font-medium">
-                      Clase llena — te apuntaremos en lista de espera
+                      Clase llena — lista de espera. {textoListaEspera(bookingSesion.tipo?.listaEsperaPlazoAceptacionMinutos ?? studio?.listaEsperaPlazoAceptacionMinutos)}
                     </p>
                   )}
                   {(() => {

@@ -11,14 +11,15 @@ import { Marco } from '@/components/app-global/Marco';
 import { PinEstrella } from '@/components/app-global/PinEstrella';
 import { ContinuarYUnirse } from '@/components/app-global/AceptarYGuardar';
 import { usePedirAvisos } from '@/components/app-global/usePedirAvisos';
-import { fondo } from '@/components/app-global/foto';
+import { FotoDiferida } from '@/components/app-global/FotoDiferida';
 import { MapaEstudios, TOKEN_MAPA } from '@/components/app-global/MapaEstudios';
 import { porCercania, textoDistancia, type Punto } from '@/lib/app-nativa/cerca';
 import { filtrar, type EstudioDescubrir, type Resultado } from '@/lib/descubrir/modelo';
 import { diaEnEstudio } from '@/lib/calendario-hora-estudio';
 import { horaEstudio, masDias, TZ_ESTUDIO } from '@/lib/utils';
+import { LOCALE } from '@/lib/locale';
 
-const semana = new Intl.DateTimeFormat('es-ES', { weekday: 'long', timeZone: TZ_ESTUDIO });
+const semana = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: TZ_ESTUDIO });
 
 function cuando(iso: string): string {
   const hoy = diaEnEstudio(new Date());
@@ -35,7 +36,7 @@ function Recomendado() {
 }
 
 /** Con foto suya, tarjeta con sus próximas horas a un toque; sin ella, una fila. */
-function Estudio({ r: { estudio: e, clases }, km, eligiendo = false }: { r: Resultado; km: number | null; eligiendo?: boolean }) {
+function Estudio({ r: { estudio: e, clases }, km, eligiendo = false, primera = false }: { r: Resultado; km: number | null; eligiendo?: boolean; primera?: boolean }) {
   const distancia = km === null ? null : textoDistancia(km);
   const donde = [e.ciudad, distancia].filter(Boolean).join(' · ');
   const avatar = <AvatarEstudio icono={e.icono ?? ''} nombre={e.nombre} color={e.color} lado={44} radio={22} />;
@@ -60,7 +61,7 @@ function Estudio({ r: { estudio: e, clases }, km, eligiendo = false }: { r: Resu
   return (
     <div className="gl-tarjeta">
       <Link href={ficha(e.slug)} data-resultado={e.slug}>
-        <span className="gl-portada" style={fondo(e.foto)}>{e.recomendado && <Recomendado />}</span>
+        <FotoDiferida src={e.foto} className="gl-portada" alto={primera}>{e.recomendado && <Recomendado />}</FotoDiferida>
         <span className="gl-pie">{avatar}<span><b>{e.nombre}</b><small>{donde}</small></span></span>
       </Link>
       {clases.length > 0 && (
@@ -143,8 +144,13 @@ export default function Buscar() {
   };
 
   const estado = estudios === null ? 'cargando' : estudios === 'error' ? 'error' : 'listo';
-  const salen = Array.isArray(estudios) ? filtrar(estudios, { texto }) : [];
-  const ordenados = yo ? porCercania(salen, (r) => r.estudio.slug, sitios, yo) : salen.map((item) => ({ item, km: null }));
+  // Filtrar y ordenar solo cuando cambia algo de lo que dependen, no en cada render (el mapa, la posición, un marcado).
+  const salen = useMemo(() => (Array.isArray(estudios) ? filtrar(estudios, { texto }) : []), [estudios, texto]);
+  const ordenados = useMemo(
+    () => (yo ? porCercania(salen, (r) => r.estudio.slug, sitios, yo) : salen.map((item) => ({ item, km: null }))),
+    [salen, sitios, yo],
+  );
+  const visibles = useMemo(() => salen.map((r) => r.estudio.slug), [salen]);
   const enElMapa = ordenados.find((o) => o.item.estudio.slug === elegido);
   // La misma lista mientras no cambien los datos: el mapa se monta una vez.
   const mapa = useMemo(() => (Array.isArray(estudios) ? estudios : []), [estudios]);
@@ -171,7 +177,7 @@ export default function Buscar() {
       {TOKEN_MAPA && !eligiendo && mapa.length > 0 && (
         <>
           <div className="gl-mapa-caja">
-            <MapaEstudios estudios={mapa} visibles={salen.map((r) => r.estudio.slug)} yo={yo} alElegir={setElegido} alSituar={setSitios} />
+            <MapaEstudios estudios={mapa} visibles={visibles} yo={yo} alElegir={setElegido} alSituar={setSitios} />
             <button type="button" className="gl-cerca" onClick={cercaDeMi} aria-pressed={Boolean(yo)}>
               <LocateFixed size={16} aria-hidden /> Cerca de mí
             </button>
@@ -188,9 +194,9 @@ export default function Buscar() {
       )}
       {salen.length === 0 && <p className="gl-nota">No sale ningún estudio. Puede que el tuyo aún no use Centra.</p>}
       <ul>
-        {ordenados.map(({ item, km }) => (
+        {ordenados.map(({ item, km }, i) => (
           <li key={item.estudio.slug} className={eligiendo ? 'gl-elegible' : undefined} data-guardado={eligiendo && seguidos.has(item.estudio.slug) ? '' : undefined}>
-            <Estudio r={item} km={km} eligiendo={eligiendo} />
+            <Estudio r={item} km={km} eligiendo={eligiendo} primera={i === 0} />
             {eligiendo && (
               <button type="button" className="gl-marcar" aria-pressed={seguidos.has(item.estudio.slug)} aria-label={`Seguir ${item.estudio.nombre}`} onClick={() => void alternar(item.estudio.slug)}>
                 <Bookmark size={22} strokeWidth={1.8} aria-hidden fill={seguidos.has(item.estudio.slug) ? 'currentColor' : 'none'} />
