@@ -16,3 +16,7 @@ test('no toca rutas, claves, variables de plantilla ni constantes', () => {
     assert.equal(v(t), t);
   }
 });
+
+test('no toca valores de atributos en selectores', () => {
+  assert.equal(v('[data-icono="instructoras"]'), '[data-icono="instructoras"]');
+});

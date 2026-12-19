@@ -46,7 +46,7 @@ const masculino = (w) => {
   return m ? conMayuscula(w, `${m[1]}o${m[3]}`) : null;
 };
 
-const RX = new RegExp(`(?<![${L}0-9/_.\\-#@:=?&{])(alumna|socia|clienta|instructora|profesora|propietaria)(s?)(?![${L}0-9/_\\-:@=&}$]|\\.[${L}0-9])`, 'gi');
+const RX = new RegExp(`(?<![${L}0-9/_.\\-#@:=?&{]|=["'])(alumna|socia|clienta|instructora|profesora|propietaria)(s?)(?![${L}0-9/_\\-:@=&}$]|\\.[${L}0-9])`, 'gi');
 
 export function aVocabularioGeneral(texto) {
   if (!/alumna|socia|clienta|instructora|profesora|propietaria/i.test(texto)) return texto;
