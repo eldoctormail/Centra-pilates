@@ -2660,6 +2660,8 @@ export default function Calendario() {
   // los límites de lo que se pinta nunca recortan una clase real.
   const aperturaMin = datosVista ? Number(datosVista.horaApertura.slice(0, 2)) * 60 : 8 * 60;
   const cierreMin = datosVista ? Number(datosVista.horaCierre.slice(0, 2)) * 60 : 22 * 60;
+  // La Semana enseña todas estas horas (también las vacías) para poder soltar una clase en ellas.
+  const horarioSemana = useMemo(() => ({ desdeHora: aperturaMin / 60, hastaHora: Math.ceil(cierreMin / 60) }), [aperturaMin, cierreMin]);
 
   // ── Las 6 acciones con nombre propio (punto 4) ──────────────────────────────
 
@@ -2932,6 +2934,13 @@ export default function Calendario() {
   function moverEnElDia(sesionId: string, destino: { salaId: string; inicioMin: number }) {
     const s = sesionesEnriquecidas.find(x => x.id === sesionId);
     if (s) moverSesionA(sesionId, { dia: diaEnEstudio(s.inicio), inicioMin: destino.inicioMin, salaId: destino.salaId });
+  }
+
+  // Soltar en una casilla de la Semana: ese día y esa hora, con los mismos minutos (10:30 → 12:30).
+  function moverADiaYHora(sesionId: string, columna: number, hora: number) {
+    const s = sesionesEnriquecidas.find(x => x.id === sesionId);
+    const fecha = dias[columna];
+    if (s && fecha) moverSesionA(sesionId, { dia: localDate(fecha), inicioMin: hora * 60 + (minutosEnEstudio(s.inicio) % 60) });
   }
 
   function moverAOtroDia(sesionId: string, columna: number) {
@@ -4038,6 +4047,8 @@ export default function Calendario() {
                 onSeleccionar={abrirClase}
                 arrastrable={id => { const d = datosPorSesionId.get(id); return !!d && arrastrableSesion(d); }}
                 onMoverADia={moverAOtroDia}
+                onMoverA={moverADiaYHora}
+                horario={horarioSemana}
                 onCrearEn={puedeCrear ? crearEnLaSemana : undefined}
               />
             )}
