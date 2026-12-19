@@ -185,7 +185,10 @@ export function NotificationBell({ oscuro = false }: { oscuro?: boolean } = {}) 
           payload => {
             const fila = payload.new as unknown as FilaNotification;
             const esVenta = fila.event_type === EVENTOS.VENTA_REGISTRADA;
-            const esMensaje = fila.event_type === EVENTOS.MENSAJE_RECIBIDO;
+            // Un comentario de un cliente en Comunidad (19-dic-2026) se trata
+            // igual que un mensaje: cartelito y globito de Mensajería al instante.
+            const esMensaje = fila.event_type === EVENTOS.MENSAJE_RECIBIDO
+              || fila.event_type === EVENTOS.COMENTARIO_COMUNIDAD_NUEVO;
             if (!esVenta && !esMensaje) return;
             const item: NotifItem = {
               id: fila.id, title: fila.title, body: fila.body, deepLink: fila.deep_link,

@@ -25,8 +25,9 @@ import { useEstadosClientas } from '@/lib/clientas/use-estados-clientas';
 import { SEGMENTOS_AUDIENCIA, resolverDestinatariasCampana } from '@/lib/marketing/segmentos';
 import { fetchNotificaciones, accionNotificacion, type NotifItem, type AmbitoNotif } from '@/lib/notifications/client';
 import { ConversacionesTab } from '@/components/mensajeria/conversaciones-tab';
-import { useMensajesSinLeerStaff } from '@/lib/mensajeria/use-sin-leer-staff';
-import { EVENTO_SIN_LEER } from '@/lib/mensajeria/sin-leer-eventos';
+import { useSinLeerMensajeriaStaff } from '@/lib/mensajeria/use-sin-leer-staff';
+import { avisosComunidadSinLeer } from '@/lib/mensajeria/sin-leer-comunidad';
+import { EVENTO_SIN_LEER, pedirRecuentoSinLeer } from '@/lib/mensajeria/sin-leer-eventos';
 import { ComunidadFeed } from '@/components/comunidad/comunidad-feed';
 import { LEGAL } from '@/lib/legal-info';
 
@@ -35,6 +36,14 @@ import { LEGAL } from '@/lib/legal-info';
 // pestaña leía `useStudio().notificaciones` (tabla legacy `notificaciones`,
 // sin consumidor real del motor de avisos actual) y por eso nunca coincidía
 // con lo que la campana mostraba de verdad.
+/** El punto rojo de «hay algo nuevo acá» en una pestaña de Mensajería. */
+function PuntoSinLeer() {
+  return (
+    // aria-label y no texto oculto: así `getByText('Conversaciones')` sigue encontrando la pestaña.
+    <span data-punto-sin-leer role="img" aria-label="sin leer" className="inline-block size-2 shrink-0 rounded-full" style={{ backgroundColor: 'var(--destructive)' }} />
+  );
+}
+
 const AMBITO_STAFF: AmbitoNotif = { ambito: 'staff' };
 
 /**
@@ -464,7 +473,7 @@ export default function Mensajeria() {
     if (leerBorradorMensajeria(window.location.search)) setTab('enviar');
   }, []);
 
-  const conversacionesSinLeer = useMensajesSinLeerStaff(true);
+  const { conversaciones: conversacionesSinLeer } = useSinLeerMensajeriaStaff(true);
   const [notifItems, setNotifItems] = useState<NotifItem[]>([]);
   const [noLeidas, setNoLeidas] = useState(0);
 
@@ -495,6 +504,22 @@ export default function Mensajeria() {
     await accionNotificacion(authHeader, AMBITO_STAFF, 'read-all');
   }
 
+  // Comentarios de Comunidad sin ver: encienden el punto de la pestaña y, al
+  // abrirla, se dan por vistos (también desaparecen del globito del menú).
+  const comunidadSinLeer = useMemo(() => avisosComunidadSinLeer(notifItems), [notifItems]);
+  useEffect(() => {
+    if (tab !== 'comunidad' || comunidadSinLeer.length === 0) return;
+    const ids = new Set(comunidadSinLeer.map(n => n.id));
+    const ahora = new Date().toISOString();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- marca vistos los avisos al abrir la pestaña.
+    setNotifItems(prev => prev.map(x => ids.has(x.id) ? { ...x, readAt: x.readAt ?? ahora } : x));
+    setNoLeidas(u => Math.max(0, u - ids.size));
+    void Promise.all([...ids].map(id => accionNotificacion(authHeader, AMBITO_STAFF, 'read', id)))
+      // Solo si se guardó: si no, recontar traería los mismos avisos sin leer y
+      // este efecto volvería a dispararse en bucle.
+      .then(oks => { if (oks.every(Boolean)) pedirRecuentoSinLeer(); });
+  }, [tab, comunidadSinLeer]);
+
   const notifFiltradas = useMemo(() => {
     const q = busqueda.toLowerCase();
     return notifItems
@@ -503,11 +528,12 @@ export default function Mensajeria() {
   }, [notifItems, busqueda]);
 
   const TABS = [
-    { id: 'notificaciones' as Tab, label: 'Notificaciones', icon: Bell, count: noLeidas },
-    { id: 'comunidad' as Tab, label: 'Comunidad', icon: MessageCircle, count: 0 },
-    // Las conversaciones con algo sin leer: el mismo número que el globito del menú.
-    { id: 'conversaciones' as Tab, label: 'Conversaciones', icon: Inbox, count: conversacionesSinLeer },
-    ...(escribeAClientas ? [{ id: 'enviar' as Tab, label: 'Enviar mensaje', icon: Send, count: 0 }] : []),
+    { id: 'notificaciones' as Tab, label: 'Notificaciones', icon: Bell, count: noLeidas, punto: false },
+    // Comunidad y Conversaciones llevan un punto (no un número): dicen DE DÓNDE
+    // vino lo que enciende el globito de Mensajería en el menú.
+    { id: 'comunidad' as Tab, label: 'Comunidad', icon: MessageCircle, count: 0, punto: comunidadSinLeer.length > 0 },
+    { id: 'conversaciones' as Tab, label: 'Conversaciones', icon: Inbox, count: 0, punto: conversacionesSinLeer > 0 },
+    ...(escribeAClientas ? [{ id: 'enviar' as Tab, label: 'Enviar mensaje', icon: Send, count: 0, punto: false }] : []),
   ];
   // Panel nuevo: cada pestaña dice qué hay dentro (la auditoría: «nada explica
   // qué llega a cada sitio»), con su color, como las tarjetas de Bonsai.
@@ -565,6 +591,7 @@ export default function Mensajeria() {
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] font-semibold text-foreground">
                     {t.label}
                     {t.count > 0 && <span className="rounded-full px-1.5 py-0.5 text-[10.5px] font-bold text-white" style={{ backgroundColor: 'var(--destructive)' }}>{t.count}</span>}
+                    {t.punto && <PuntoSinLeer />}
                   </span>
                   <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{que.texto}</span>
                 </span>
@@ -587,6 +614,7 @@ export default function Mensajeria() {
                 {t.count}
               </span>
             )}
+            {t.punto && <PuntoSinLeer />}
           </button>
         ))}
       </div>
