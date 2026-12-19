@@ -44,3 +44,23 @@ test('la ruta de anotarse dispara el aviso después de responder', () => {
   const post = ruta.slice(ruta.indexOf('export async function POST'), ruta.indexOf('export async function DELETE'));
   assert.match(post, /after\(\(\) => emitirEventoComunidadApuntada\(/);
 });
+
+test('comentario en el tablón: el aviso va al mostrador, solo en la campana, con lo que escribió', () => {
+  const r = REGLAS[EVENTOS.COMENTARIO_COMUNIDAD_NUEVO];
+  assert.equal(r.audiencia, 'mostrador');
+  assert.deepEqual(r.canales, []);
+  for (const rol of ['PROPIETARIO', 'RECEPCION', 'MANAGER'] as const) {
+    const p = plantillaDe(EVENTOS.COMENTARIO_COMUNIDAD_NUEVO, rol);
+    assert.ok(p, `sin plantilla para ${rol}`);
+    assert.equal(render(p.body, { socia: 'Lucía M.', previsualizacion: ': «¡Me encantó la clase!»' }), 'Lucía M. comentó: «¡Me encantó la clase!»');
+    assert.equal(p.deepLink?.({}), '/mensajeria?tab=comunidad');
+  }
+  const emit = readFileSync(join(import.meta.dirname, 'emit.ts'), 'utf8');
+  const bloque = emit.slice(emit.indexOf('export async function emitirComentarioComunidadNuevo')).slice(0, 1500);
+  for (const h of ['socia', 'previsualizacion']) assert.match(bloque, new RegExp(`\\b${h}\\b`));
+});
+
+test('el comentario de un cliente dispara el aviso (después de responder)', () => {
+  const ruta = readFileSync(join(import.meta.dirname, '../../app/api/public/comunidad/comentarios/route.ts'), 'utf8');
+  assert.match(ruta, /after\(\(\) => emitirComentarioComunidadNuevo\(/);
+});

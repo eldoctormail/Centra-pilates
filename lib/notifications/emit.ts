@@ -1600,6 +1600,27 @@ export async function emitirEventoComunidadApuntada(
   }
 }
 
+// Un cliente comenta una publicación del tablón: aviso al mostrador (campana).
+// dedupKey por comentario: un reintento de `after()` no lo repite.
+export async function emitirComentarioComunidadNuevo(
+  admin: SupabaseClient,
+  p: { studioId: string; postId: string; comentarioId: string; socioId: string; autorNombre: string; texto: string },
+): Promise<void> {
+  try {
+    const socia = p.autorNombre.trim() || 'Un cliente';
+    const linea = p.texto.replace(/\s+/g, ' ').trim();
+    const previsualizacion = linea ? `: «${linea.length > 80 ? `${linea.slice(0, 77).trimEnd()}…` : linea}»` : '.';
+    await publish({
+      type: EVENTOS.COMENTARIO_COMUNIDAD_NUEVO, studioId: p.studioId,
+      data: { socia, socioId: p.socioId, postId: p.postId, previsualizacion },
+      resource: { type: 'post_comunidad', id: p.postId },
+      dedupKey: `comentario-comunidad-nuevo:${p.comentarioId}`,
+    });
+  } catch (e) {
+    console.error('[notifications] emitirComentarioComunidadNuevo:', e instanceof Error ? e.message : e);
+  }
+}
+
 // Community & Messaging OS (P2, buzón de documentos): el estudio le sube un
 // documento nuevo a una socia concreta. dedupKey por documentoId — un solo
 // aviso por documento, sea cual sea el nº de reintentos del caller.
