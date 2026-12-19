@@ -357,6 +357,8 @@ export const REGLAS: Record<string, ReglaEvento> = {
   [EVENTOS.POST_COMUNIDAD_NUEVO]: { category: 'mensajeria', priority: 'MEDIA', canales: ['PUSH'], audiencia: 'socias-de-lista' },
   // Solo campana (como reserva.creada): informativo, sin push ni correo.
   [EVENTOS.EVENTO_COMUNIDAD_APUNTADA]: { category: 'mensajeria', priority: 'BAJA', canales: [], audiencia: 'mostrador' },
+  // Igual: solo campana (su globito), sin push ni correo.
+  [EVENTOS.COMENTARIO_COMUNIDAD_NUEVO]: { category: 'mensajeria', priority: 'BAJA', canales: [], audiencia: 'mostrador' },
   // Community & Messaging OS (P2): a diferencia de mensaje.recibido/
   // post_nuevo (solo PUSH, evento frecuente), un documento nuevo es discreto
   // y de valor alto — SÍ merece EMAIL (no se repite constantemente como un
@@ -629,6 +631,12 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   ...paraRoles(EVENTOS.EVENTO_COMUNIDAD_APUNTADA, ROLES_POR_AUDIENCIA.mostrador, {
     title: 'Nueva anotada en un evento',
     body: '{socia} se anotó a {evento}{cupo}.',
+    deepLink: () => '/mensajeria?tab=comunidad',
+  }),
+  // Comentario de un cliente en el tablón → la dueña y el mostrador.
+  ...paraRoles(EVENTOS.COMENTARIO_COMUNIDAD_NUEVO, ROLES_POR_AUDIENCIA.mostrador, {
+    title: 'Nuevo comentario en la Comunidad',
+    body: '{socia} comentó{previsualizacion}',
     deepLink: () => '/mensajeria?tab=comunidad',
   }),
   // Reserva creada → la dueña y el mostrador (nueva inscripción)

@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { verificarUsuarioSupabase } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { socioAutenticado } from '@/lib/db/supabase-data-admin';
@@ -8,6 +8,7 @@ import { socioEnLaAudiencia, audienciaDelPost } from '@/lib/comunidad/audiencia'
 import { antesDePublicar, cuerpoNoPublicar } from '@/lib/moderacion/normas-servidor';
 import { bloqueadasConmigo, filaComentarioDeSocia } from '@/lib/comunidad/comentarios-servidor';
 import { filtrarComentariosParaSocia } from '@/lib/comunidad/comentarios-reglas';
+import { emitirComentarioComunidadNuevo } from '@/lib/notifications/emit';
 import type { DestinatariosCampana } from '@/lib/types';
 
 // Comentarios del tablón para el PORTAL — antes el tablón ni siquiera enseñaba
@@ -148,6 +149,12 @@ export async function POST(req: NextRequest) {
   // está guardado. Incremento ATÓMICO (33ª pasada de auditoría) — ver
   // ajustar_comentarios_count.
   await admin.rpc('ajustar_comentarios_count', { p_post_id: postId, p_studio_id: studioId, p_delta: 1 });
+
+  // Aviso al estudio en la campana (antes un comentario no dejaba ningún globito).
+  // Después de responder: el aviso nunca frena ni rompe el comentar.
+  after(() => emitirComentarioComunidadNuevo(admin, {
+    studioId, postId, comentarioId: fila.id, socioId, autorNombre: fila.autor_nombre, texto,
+  }));
 
   return NextResponse.json({ comentario: { ...mapRow(fila), esMio: true } });
 }

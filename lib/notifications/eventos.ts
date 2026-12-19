@@ -275,6 +275,9 @@ export const EVENTOS = {
   // Una alumna se anota a un evento del tablón (Mensajería → Comunidad): aviso
   // al mostrador en la campana. Antes nadie del estudio se enteraba.
   EVENTO_COMUNIDAD_APUNTADA: 'comunidad.evento_apuntada',
+  // Un cliente comenta una publicación del tablón: aviso al mostrador en la campana
+  // (Centra, pedido de Javier 19-dic-2026: los comentarios no dejaban ningún globito).
+  COMENTARIO_COMUNIDAD_NUEVO: 'comunidad.comentario_nuevo',
   // Community & Messaging OS (P2, buzón de documentos): el estudio le sube un
   // documento (plan firmado, factura, contrato, "otro"). Audiencia única
   // dirigida (`data.socioId`), NO una lista — reusa 'socia-del-evento', mismo
