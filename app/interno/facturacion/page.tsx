@@ -80,8 +80,8 @@ function PagosFallidos() {
     return (
       <p className="text-[12.5px] text-muted-foreground">
         Ningún pago fallido ahora mismo.{CON_MERCADOPAGO
-          ? ' Si Mercado Pago rechaza un cobro, aparece acá: Mercado Pago lo reintenta solo y la propietaria lo ve en su panel.'
-          : ` Se avisa a la propietaria los días ${d.politica.dias.join(', ')} desde el primer fallo.`}
+          ? ' Si Mercado Pago rechaza un cobro, aparece acá: Mercado Pago lo reintenta solo y propietario lo ve en su panel.'
+          : ` Se avisa al propietario los días ${d.politica.dias.join(', ')} desde el primer fallo.`}
       </p>
     );
   }

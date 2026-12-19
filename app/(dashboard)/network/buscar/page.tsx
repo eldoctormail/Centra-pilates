@@ -118,7 +118,7 @@ export default function NetworkBuscadorPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Buscar instructoras"
+        title="Buscar instructores"
         description="Encontrá profesionales de Pilates y Yoga de Centra Network disponibles para tu estudio."
       />
 

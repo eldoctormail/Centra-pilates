@@ -202,23 +202,23 @@ export const CAPITULOS: CapituloGuia[] = [
     minutos: 8,
     queAprendes: [
       'Los cuatro roles y qué ve cada uno',
-      'Por qué la disponibilidad de tus instructoras hace trabajar al buscador de sustitutas',
+      'Por qué la disponibilidad de tus instructores hace trabajar al buscador de sustitutas',
       'Cómo se gestionan vacaciones y bajas',
-      'Cómo sabe Centra qué clases dio cada una y a qué hora (contratada o autónoma)',
+      'Cómo sabe Centra qué clases dio cada una y a qué hora (contratado o autónomo)',
     ],
-    porQue: 'Sin al menos una instructora no podés programar ninguna clase: toda clase necesita quien la dé.',
+    porQue: 'Sin al menos un instructor no podés programar ninguna clase: toda clase necesita quien la dé.',
     apartados: [
       {
         titulo: 'Los cuatro roles',
-        texto: 'Propietaria lo ve todo. Responsable de sede lleva lo operativo y el equipo, pero no el dinero ni la configuración. Recepción cobra y gestiona clientes, pero no ve informes ni configuración. La instructora no entra al panel: trabaja desde la app del estudio en su celular, con sus clases, sus clientes y su disponibilidad. No es una cuestión de confianza: es que cada una vea lo suyo y no se pierda en lo demás.',
+        texto: 'Propietario lo ve todo. Responsable de sede lleva lo operativo y el equipo, pero no el dinero ni la configuración. Recepción cobra y gestiona clientes, pero no ve informes ni configuración. El instructor no entra al panel: trabaja desde la app del estudio en su celular, con sus clases, sus clientes y su disponibilidad. No es una cuestión de confianza: es que cada una vea lo suyo y no se pierda en lo demás.',
       },
       {
         titulo: 'Dar de alta a alguien',
-        texto: 'En Equipo agregás a la persona con su nombre, email y rol. Si le das un email, recibe una invitación para entrar con su propia cuenta. Podés tener instructoras sin cuenta —solo para asignarles clases— y darles acceso más adelante.',
+        texto: 'En Equipo agregás a la persona con su nombre, email y rol. Si le das un email, recibe una invitación para entrar con su propia cuenta. Podés tener instructores sin cuenta —solo para asignarles clases— y darles acceso más adelante.',
       },
       {
         titulo: 'Su disponibilidad, y por qué merece la pena',
-        texto: 'Cada instructora puede decir en qué franjas puede trabajar. Esto alimenta al buscador de sustitutas: cuando alguien no pueda dar una clase, Centra propone quién puede cubrirla explicándote por qué —«ya ha dado esta clase 4 veces», «este mes va holgada de horas»—, en vez de dejarte llamando una por una.',
+        texto: 'Cada instructor puede decir en qué franjas puede trabajar. Esto alimenta al buscador de sustitutas: cuando alguien no pueda dar una clase, Centra propone quién puede cubrirla explicándote por qué —«ya ha dado esta clase 4 veces», «este mes va holgado de horas»—, en vez de dejarte llamando una por una.',
       },
       {
         titulo: 'Que la rellene ella, no vos',
@@ -226,15 +226,15 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Vacaciones y bajas',
-        texto: 'Una ausencia se registra con su rango de fechas y su motivo. A partir de ahí deja de aparecer como candidata en esas fechas. Ojo: registrar una ausencia no reasigna sola las clases que ya tuviera programadas — para eso está «reasignar instructora», que pasa todas sus clases de un rango a otra persona de una vez.',
+        texto: 'Una ausencia se registra con su rango de fechas y su motivo. A partir de ahí deja de aparecer como candidata en esas fechas. Ojo: registrar una ausencia no reasigna sola las clases que ya tuviera programadas — para eso está «reasignar instructor», que pasa todas sus clases de un rango a otra persona de una vez.',
       },
       {
         titulo: 'Su tarifa por hora',
-        texto: 'Podés guardar la tarifa de cada instructora para preparar las liquidaciones. Solo vos y quien lleve la sede la ven; ella puede consultar la suya, pero nunca la de otra ni cambiar la propia.',
+        texto: 'Podés guardar la tarifa de cada instructor para preparar las liquidaciones. Solo vos y quien lleve la sede la ven; ella puede consultar la suya, pero nunca la de otra ni cambiar la propia.',
       },
       {
-        titulo: 'Control horario: contratada o autónoma',
-        texto: 'Cada instructora empieza sus clases desde su app («Empezar clase»); si se le olvida, la app le pregunta después si la dio. En Liquidaciones decís cómo trabaja cada una: contratada (además ficha su jornada, como exige la ley) o autónoma (no ficha y se le paga por clases). Lo revisás todo en Equipo → Tiempo trabajado, y una clase sin confirmar no deja cerrar la liquidación del mes.',
+        titulo: 'Control horario: contratado o autónomo',
+        texto: 'Cada instructor empieza sus clases desde su app («Empezar clase»); si se le olvida, la app le pregunta después si la dio. En Liquidaciones decís cómo trabaja cada una: contratada (además ficha su jornada, como exige la ley) o autónoma (no ficha y se le paga por clases). Lo revisás todo en Equipo → Tiempo trabajado, y una clase sin confirmar no deja cerrar la liquidación del mes.',
       },
     ],
     acciones: [
@@ -242,7 +242,7 @@ export const CAPITULOS: CapituloGuia[] = [
       { label: 'Ver el buscador de sustitutas', href: '/sustituciones' },
       { label: 'Decir si son contratadas o autónomas', href: '/equipo/liquidaciones' },
     ],
-    consejo: 'Aunque des clases vos sola, date de alta como instructora: tus clases necesitan a alguien asignado y así tu calendario cuadra desde el primer día.',
+    consejo: 'Aunque des clases vos sola, date de alta como instructor: tus clases necesitan a alguien asignado y así tu calendario cuadra desde el primer día.',
     // 'invitar-equipo' ya no cuenta aquí: exige más de una persona con cuenta,
     // así que una propietaria que trabaja sola no terminaba NUNCA lo esencial.
     // Se enseña en «Tu día a día», que es cuando de verdad hace falta.
@@ -266,7 +266,7 @@ export const CAPITULOS: CapituloGuia[] = [
     apartados: [
       {
         titulo: 'Tipo de clase ≠ clase',
-        texto: '«Reformer» es un tipo de clase: existe una vez, con su duración, su aforo y su color. «Reformer del martes a las 10:00» es una clase: una fecha concreta con su instructora y sus clientes. Primero se crea el tipo, y luego se programan todas las clases que quieras a partir de él.',
+        texto: '«Reformer» es un tipo de clase: existe una vez, con su duración, su aforo y su color. «Reformer del martes a las 10:00» es una clase: una fecha concreta con su instructor y sus clientes. Primero se crea el tipo, y luego se programan todas las clases que quieras a partir de él.',
       },
       {
         titulo: 'Lo básico',
@@ -573,7 +573,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'La ficha',
-        texto: 'Cada cliente tiene su resumen, sus reservas, sus pagos, sus comunicaciones y sus documentos. Si tu estudio lleva ficha clínica, también su historial de molestias y lesiones — esa parte solo la ven vos y tus instructoras, nunca recepción, y solo existe si el cliente dio su consentimiento aparte.',
+        texto: 'Cada cliente tiene su resumen, sus reservas, sus pagos, sus comunicaciones y sus documentos. Si tu estudio lleva ficha clínica, también su historial de molestias y lesiones — esa parte solo la ven vos y tus instructores, nunca recepción, y solo existe si el cliente dio su consentimiento aparte.',
       },
       {
         titulo: 'Etiquetas y campos propios',
@@ -747,7 +747,7 @@ export const CAPITULOS: CapituloGuia[] = [
     queAprendes: [
       'Qué mirar al abrir el panel',
       'Pasar lista y qué desencadena',
-      'Qué hacer cuando una instructora no puede venir',
+      'Qué hacer cuando un instructor no puede venir',
     ],
     porQue: 'Cuando el estudio ya rueda, Centra deja de ser algo que configurás y pasa a ser algo que usás cinco minutos al día.',
     apartados: [
@@ -761,7 +761,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Una baja de última hora',
-        texto: 'La instructora avisa desde su celular sin entrar al panel, o lo marcás vos. Centra propone quién puede cubrirla y por qué, y según cómo lo tengas configurado las contacta solo o espera tu visto bueno.',
+        texto: 'El instructor avisa desde su celular sin entrar al panel, o lo marcás vos. Centra propone quién puede cubrirla y por qué, y según cómo lo tengas configurado las contacta solo o espera tu visto bueno.',
       },
       {
         titulo: 'Rellenar un hueco',
@@ -769,7 +769,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Cuando el equipo crece',
-        texto: 'Si alguien más va a llevar el mostrador o dar clases, dale su propia cuenta desde Equipo. Cada una ve solo lo suyo, y así las bajas, la disponibilidad y las sustituciones las gestiona cada instructora desde su celular en vez de pasar por vos.',
+        texto: 'Si alguien más va a llevar el mostrador o dar clases, dale su propia cuenta desde Equipo. Cada una ve solo lo suyo, y así las bajas, la disponibilidad y las sustituciones las gestiona cada instructor desde su celular en vez de pasar por vos.',
       },
     ],
     acciones: [
@@ -850,7 +850,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Tu equipo',
-        texto: 'Podés ver retención y conversión por instructora, y si demasiadas clientes dependen de una sola persona. Con pocos datos no inventa un número: dice que no lo sabe.',
+        texto: 'Podés ver retención y conversión por instructor, y si demasiadas clientes dependen de una sola persona. Con pocos datos no inventa un número: dice que no lo sabe.',
       },
       {
         titulo: 'Tus datos son tuyos',

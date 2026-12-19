@@ -462,7 +462,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
                   <p className="mt-2 text-[12.5px] text-muted-foreground">Tus datos y tu app siguen igual. Podés cancelar cuando quieras desde esta misma pantalla.</p>
                 </>
               ) : (
-                <p className="mt-4 rounded-xl bg-muted px-4 py-3 text-[13.5px] text-muted-foreground">Solo la propietaria puede cambiar de plan.</p>
+                <p className="mt-4 rounded-xl bg-muted px-4 py-3 text-[13.5px] text-muted-foreground">Solo el propietario puede cambiar de plan.</p>
               )}
             </section>
           </div>
@@ -546,7 +546,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
               </>
             ) : (
               <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-[13.5px] text-muted-foreground">
-                Solo la propietaria puede gestionar la facturación.
+                Solo el propietario puede gestionar la facturación.
               </p>
             )}
           </div>
@@ -608,7 +608,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
                 </>
               ) : (
                 <p className="text-center text-[13.5px] text-muted-foreground">
-                  Solo la propietaria puede contratar el plan.
+                  Solo el propietario puede contratar el plan.
                 </p>
               )}
             </div>

@@ -53,7 +53,7 @@ export function softwareApplicationLd() {
     url: BASE_URL,
     publisher: { '@id': ID_ORGANIZACION },
     description:
-      `Software para estudios y centros de Pilates y yoga en ${ES ? 'España' : 'Argentina'}: reservas online y lista de espera, app con la marca del estudio para las alumnas, packs, cuotas y cobros, calendario por salas y gestión del equipo.`,
+      `Software para estudios y centros de Pilates y yoga en ${ES ? 'España' : 'Argentina'}: reservas online y lista de espera, app con la marca del estudio para los clientes, packs, cuotas y cobros, calendario por salas y gestión del equipo.`,
     inLanguage: ES ? 'es-ES' : 'es-AR',
     // Lo que el producto hace hoy, en las palabras de la página (nada congelado
     // ni «próximamente»; ver lib/frozen-features.ts).
@@ -65,7 +65,7 @@ export function softwareApplicationLd() {
       'Calendario por salas',
       'Importación desde Excel y otros programas, con acta y botón de deshacer',
       'Asistente «Preguntale a Centra»: consulta datos y prepara clases, salas, eventos y turnos con confirmación',
-      'Gestión de instructoras, disponibilidad y sustituciones con tu visto bueno',
+      'Gestión de instructores, disponibilidad y sustituciones con tu visto bueno',
     ],
     keywords: 'software para estudios de Pilates, software para estudios de yoga, programa para centros de Pilates y yoga',
     audience: { '@type': 'Audience', audienceType: 'Estudios y centros de Pilates y yoga' },

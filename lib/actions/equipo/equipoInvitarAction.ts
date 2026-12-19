@@ -48,7 +48,7 @@ export async function equipoInvitarAction(input: Record<string, unknown>) {
   if (sesion.rol !== 'PROPIETARIO'
       && (!rolesQuePuedeAsignar(sesion.rol).includes(instructor.rol as never)
         || !puedeActivarAccesoDelRol(sesion.rol, instructor.rol as Rol))) {
-    throw new ErrorAccion('No podés invitar a esta persona. Pedíselo a la propietaria.', 403);
+    throw new ErrorAccion('No podés invitar al esta persona. Pedíselo al propietario.', 403);
   }
 
   if (!instructor.email) {

@@ -21,13 +21,13 @@ export function resumenProducto(): readonly RespuestaProducto[] {
     {
       id: 'que-es',
       q: '¿Qué es Centra y para quién está pensado?',
-      a: `Centra es un software de gestión para estudios de Pilates y yoga en ${ES ? 'España' : 'Argentina'}. Reúne reservas, calendario por salas, alumnas, packs, cuotas, pagos, facturación y equipo. Está pensado para estudios independientes y para varias sedes bajo una misma marca.`,
+      a: `Centra es un software de gestión para estudios de Pilates y yoga en ${ES ? 'España' : 'Argentina'}. Reúne reservas, calendario por salas, clientes, packs, cuotas, pagos, facturación y equipo. Está pensado para estudios independientes y para varias sedes bajo una misma marca.`,
       fuentes: [{ href: '/funcionalidades', texto: 'Ver las funcionalidades' }, { href: '/soluciones', texto: 'Soluciones por tipo de estudio' }],
     },
     {
       id: 'reservas-y-espera',
       q: '¿Cómo gestiona las reservas, las cancelaciones y la lista de espera?',
-      a: `Las alumnas pueden reservar y cancelar desde su portal. El estudio configura las reglas de reserva y cancelación por tipo de clase. Cuando queda ${ES ? 'un lugar libre' : 'un lugar libre'}, la lista de espera permite ofrecer${ES ? 'la' : 'lo'} a la siguiente persona con un plazo de aceptación; el pack se descuenta al confirmar, no al recibir la oferta.`,
+      a: `Las clientes pueden reservar y cancelar desde su portal. El estudio configura las reglas de reserva y cancelación por tipo de clase. Cuando queda ${ES ? 'un lugar libre' : 'un lugar libre'}, la lista de espera permite ofrecer${ES ? 'la' : 'lo'} a la siguiente persona con un plazo de aceptación; el pack se descuenta al confirmar, no al recibir la oferta.`,
       fuentes: [{ href: '/funcionalidades/reservas-online', texto: 'Reservas online' }, { href: '/funcionalidades/lista-de-espera', texto: 'Reglas de la lista de espera' }, { href: '/funcionalidades/cancelaciones-y-politicas', texto: 'Cancelaciones y políticas' }],
     },
     {
@@ -38,9 +38,9 @@ export function resumenProducto(): readonly RespuestaProducto[] {
     },
     {
       id: 'app-y-sedes',
-      q: '¿Incluye una app para alumnas y permite gestionar varias sedes?',
-      a: 'El portal para alumnas puede llevar el nombre, logo y colores del estudio y se instala desde el navegador. La gestión de varias sedes corresponde al plan Cadena: un solo acceso y un selector de sede, con datos separados. No hay una vista que sume todas las sedes a la vez.',
-      fuentes: [{ href: '/funcionalidades/app-para-alumnas', texto: 'App y portal para alumnas' }, { href: '/funcionalidades/multi-centro', texto: 'Qué comparte cada sede' }],
+      q: '¿Incluye una app para clientes y permite gestionar varias sedes?',
+      a: 'El portal para clientes puede llevar el nombre, logo y colores del estudio y se instala desde el navegador. La gestión de varias sedes corresponde al plan Cadena: un solo acceso y un selector de sede, con datos separados. No hay una vista que sume todas las sedes a la vez.',
+      fuentes: [{ href: '/funcionalidades/app-para-alumnas', texto: 'App y portal para clientes' }, { href: '/funcionalidades/multi-centro', texto: 'Qué comparte cada sede' }],
     },
     ES
       ? {
@@ -52,7 +52,7 @@ export function resumenProducto(): readonly RespuestaProducto[] {
       : {
           id: 'integraciones',
           q: '¿Cómo cobra y qué integraciones tiene?',
-          a: 'Las alumnas pagan packs y cuotas desde su app con Mercado Pago; en el mostrador se registra efectivo, posnet y transferencia. La ayuda documenta además WhatsApp, Google Calendar, Zoom y Zapier, con las condiciones de cada conexión. Google Calendar se sincroniza al tocar «Sincronizar ahora».',
+          a: 'Los alumnas pagan packs y cuotas desde su app con Mercado Pago; en el mostrador se registra efectivo, posnet y transferencia. La ayuda documenta además WhatsApp, Google Calendar, Zoom y Zapier, con las condiciones de cada conexión. Google Calendar se sincroniza al tocar «Sincronizar ahora».',
           fuentes: [{ href: '/ayuda/integraciones/integraciones-disponibles', texto: 'Disponibilidad y límites de cada integración' }],
         },
     {

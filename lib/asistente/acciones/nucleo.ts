@@ -168,7 +168,7 @@ export function prepararClase(input: EntradaClase, c: CatalogoClase, ahoraMs: nu
     aforo = input.aforo;
   }
 
-  if (input.instructora && c.instructora === 'ambigua') return no('No sé a qué instructora se refiere. Preguntá cuál.');
+  if (input.instructora && c.instructora === 'ambigua') return no('No sé a qué instructor se refiere. Preguntá cuál.');
   if (input.instructora && (!c.instructora || c.instructora === 'ambigua' || !c.instructora.activa)) return no('Esa persona no está activa en el equipo. Preguntá con quién.');
   const instructorId = input.instructora && c.instructora && c.instructora !== 'ambigua' ? c.instructora.id : null;
 
@@ -176,14 +176,14 @@ export function prepararClase(input: EntradaClase, c: CatalogoClase, ahoraMs: nu
   if (cierre) return no(`El estudio está cerrado ese día${cierre.motivo ? ` (${cierre.motivo})` : ''}. Preguntá otro día.`);
 
   const choques = detectarConflictos({ salaId: sala.id, instructorId, inicio, fin }, [...c.existentes]);
-  if (choques.sala.length) return no(`${sala.nombre} ya está ocupada de ${choques.sala.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otra hora u otra sala.`);
-  if (choques.instructor.length) return no(`Esa instructora ya da clase de ${choques.instructor.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otra hora u otra instructora.`);
-  if (instructorId && c.bloqueosInstructora.some(b => bloqueada(b, inicio, fin))) return no('Esa instructora no está disponible ese día (ausencia o bloqueo). Preguntá otro día u otra instructora.');
+  if (choques.sala.length) return no(`${sala.nombre} ya está ocupada de ${choques.sala.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otro hora u otro sala.`);
+  if (choques.instructor.length) return no(`Ese instructor ya da clase de ${choques.instructor.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otro hora u otro instructor.`);
+  if (instructorId && c.bloqueosInstructora.some(b => bloqueada(b, inicio, fin))) return no('Ese instructor no está disponible ese día (ausencia o bloqueo). Preguntá otro día u otro instructor.');
 
   const avisos: string[] = [];
   const horario = avisoHorario(diaSemanaLocal(input.fecha), horaEstudio(inicio), horaEstudio(fin), c.horario);
   if (horario) avisos.push(`${horario} La clase queda fuera de ese horario.`);
-  if (!instructorId) avisos.push('Queda sin instructora asignada.');
+  if (!instructorId) avisos.push('Queda sin instructor asignado.');
 
   const quien = instructorId ? c.marcaInstructora(instructorId) : 'Sin asignar';
   return {
@@ -192,10 +192,10 @@ export function prepararClase(input: EntradaClase, c: CatalogoClase, ahoraMs: nu
     lineas: [
       { etiqueta: 'Clase', valor: tipo.nombre }, { etiqueta: 'Día', valor: dia(input.fecha) },
       { etiqueta: 'Hora', valor: textoHora(inicio, fin) }, { etiqueta: 'Sala', valor: sala.nombre },
-      { etiqueta: 'Instructora', valor: quien }, { etiqueta: 'Lugares', valor: String(aforo) },
+      { etiqueta: 'Instructor', valor: quien }, { etiqueta: 'Lugares', valor: String(aforo) },
     ],
     avisos, efecto: null,
-    resumen: `${tipo.nombre}, ${dia(input.fecha)}, ${textoHora(inicio, fin)}, ${sala.nombre}, ${instructorId ? quien : 'sin instructora'}, ${aforo} lugares`,
+    resumen: `${tipo.nombre}, ${dia(input.fecha)}, ${textoHora(inicio, fin)}, ${sala.nombre}, ${instructorId ? quien : 'sin instructor'}, ${aforo} lugares`,
     destino: { href: '/calendario', texto: 'Ver en Calendario' },
   };
 }
@@ -236,7 +236,7 @@ export function prepararClases(input: EntradaClases, c: CatalogoClases, ahoraMs:
     for (const a of r.avisos) avisos.add(a);
   }
   if (!primera) return no('Faltan los días y las horas. Preguntá cuáles.');
-  const base = primera.lineas.filter(l => l.etiqueta === 'Clase' || l.etiqueta === 'Sala' || l.etiqueta === 'Instructora' || l.etiqueta === 'Lugares');
+  const base = primera.lineas.filter(l => l.etiqueta === 'Clase' || l.etiqueta === 'Sala' || l.etiqueta === 'Instructor' || l.etiqueta === 'Lugares');
   const cuando = clases.map(p => `${diaCorto(p.inicio)} ${textoHora(p.inicio, p.fin)}`);
   return {
     ok: true, tipo: 'CREAR_CLASE', titulo: `Crear ${clases.length} clases`,
@@ -319,16 +319,16 @@ export function prepararCita(input: EntradaCita, c: CatalogoCita, ahoraMs: numbe
   if (!t0.ok) return t0;
   if (c.socia === 'ambigua') return no('No sé a qué cliente se refiere: hay varias con ese nombre. Preguntá cuál.');
   if (!c.socia) return no('No encuentro a ese cliente. Pregunta su nombre completo.');
-  if (c.instructora === 'ambigua') return no('No sé a qué instructora se refiere. Preguntá cuál.');
-  if (!c.instructora || !c.instructora.activa) return no('Falta la instructora del turno. Preguntá con quién es.');
+  if (c.instructora === 'ambigua') return no('No sé a qué instructor se refiere. Preguntá cuál.');
+  if (!c.instructora || !c.instructora.activa) return no('Falta el instructor del turno. Preguntá con quién es.');
   const minutos = input.duracion_min !== undefined && input.duracion_min > 0 ? input.duracion_min : 60;
   const inicio = t0.inicio;
   const fin = new Date(Date.parse(inicio) + minutos * 60_000).toISOString();
   if (fechaEnZona(fin) !== input.fecha) return no('El turno terminaría pasada la medianoche: pregunta una hora más temprana.');
   if (cierreDeFecha(input.fecha, c.cierres)) return no('El estudio está cerrado ese día. Preguntá otro día.');
   const choque = c.ocupada.filter(o => Date.parse(o.inicio) < Date.parse(fin) && Date.parse(inicio) < Date.parse(o.fin));
-  if (choque.length) return no(`Esa instructora ya tiene algo de ${choque.map(o => textoHora(o.inicio, o.fin)).join(' y ')}. Preguntá otra hora.`);
-  if (c.bloqueosInstructora.some(b => bloqueada(b, inicio, fin))) return no('Esa instructora no está disponible ese día (ausencia o bloqueo). Preguntá otro día u otra instructora.');
+  if (choque.length) return no(`Ese instructor ya tiene algo de ${choque.map(o => textoHora(o.inicio, o.fin)).join(' y ')}. Preguntá otro hora.`);
+  if (c.bloqueosInstructora.some(b => bloqueada(b, inicio, fin))) return no('Ese instructor no está disponible ese día (ausencia o bloqueo). Preguntá otro día u otro instructor.');
   const tipo = TIPOS_CITA[input.tipo];
   return {
     ok: true, tipo: 'CREAR_CITA', titulo: 'Crear un turno',

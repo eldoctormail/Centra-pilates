@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 const faq = () => [
   {
     q: '¿Qué es un programa de gestión para un estudio de Pilates?',
-    a: 'Es el software con el que se lleva el estudio entero: el calendario de clases y salas, las reservas de las alumnas, los packs y las cuotas, los cobros, las facturas y el equipo de instructoras. La diferencia con una agenda de turnos es que entiende el aforo por sala o por reformer, las listas de espera y los packs de sesiones.',
+    a: 'Es el software con el que se lleva el estudio entero: el calendario de clases y salas, las reservas de los clientes, los packs y las cuotas, los cobros, las facturas y el equipo de instructores. La diferencia con una agenda de turnos es que entiende el aforo por sala o por reformer, las listas de espera y los packs de sesiones.',
   },
   {
     q: `¿Cuánto cuesta un programa de gestión para un estudio de Pilates en ${ES ? 'España' : 'Argentina'}?`,
@@ -61,7 +61,7 @@ const faq = () => [
       : 'Sí. Cobrá online a través de tu cuenta de Mercado Pago, sin comisión de Centra, y en el mostrador anotás efectivo, posnet, transferencia o QR. Desde cada cobro emitís la factura electrónica de ARCA, con su CAE, con tu propio certificado.',
   },
   {
-    q: '¿Mis alumnas tienen que descargarse una app?',
+    q: '¿Mis clientes tienen que descargarse una app?',
     a: 'No hace falta. Reservan desde el navegador del celular con el enlace de tu estudio, y si quieren la agregan a su pantalla de inicio y se comporta como una app, con tu nombre, tu icono y tus colores.',
   },
   {
@@ -81,7 +81,7 @@ export default function ProgramaDeGestionPage() {
         miga="Programa de gestión"
         busqueda={`Programa de gestión para un estudio de Pilates en ${ES ? 'España' : 'Argentina'}`}
         titular={<>El programa que lleva tu estudio entero, no solo las reservas.</>}
-        entrada={<>Calendario con salas, reservas de las alumnas, packs y cuotas, cobros, facturas y sustituciones de instructoras, en un solo panel y en español. Para estudios de Pilates en {ES ? 'España' : 'Argentina'}.</>}
+        entrada={<>Calendario con salas, reservas de los clientes, packs y cuotas, cobros, facturas y sustituciones de instructores, en un solo panel y en español. Para estudios de Pilates en {ES ? 'España' : 'Argentina'}.</>}
         foto={{
           src: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.webp',
           srcAvif: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.avif',
@@ -105,9 +105,9 @@ export default function ProgramaDeGestionPage() {
             : { cifra: 'ARCA', texto: 'Factura electrónica con CAE, y soporte en español' },
         ]}
       >
-        Cuatro cosas en un mismo sitio: el calendario con sus salas y su aforo, las reservas de las alumnas con lista de
+        Cuatro cosas en un mismo sitio: el calendario con sus salas y su aforo, las reservas de los clientes con lista de
         espera y packs, {ES ? 'los cobros con tarjeta o por remesa SEPA con facturas de numeración legal' : 'los cobros con Mercado Pago o en el mostrador con factura electrónica de ARCA'}, y el equipo de
-        instructoras con sus sustituciones. Un programa que solo reserva te deja el resto en hojas de cálculo; uno que
+        instructores con sus sustituciones. Un programa que solo reserva te deja el resto en hojas de cálculo; uno que
         sirve para cualquier negocio de turnos no entiende un pack de sesiones ni un reformer. Centra está hecho para
         estudios de Pilates y yoga en {ES ? 'España' : 'Argentina'}, gratis hasta 150 reservas al mes, y sin permanencia.
       </ResumenSolucion>
@@ -115,8 +115,8 @@ export default function ProgramaDeGestionPage() {
       <Situaciones
         titulo="Lo que hace el programa en un día normal del estudio"
         items={[
-          { hora: 'Lunes · 7:30', titulo: 'Las alumnas reservan solas', texto: 'Desde el celular, con el enlace de tu estudio. El aforo de la sala se respeta solo y la clase llena abre una lista de espera.' },
-          { hora: 'Miércoles · 9:00', titulo: 'Una instructora no puede venir', texto: 'Centra busca quién puede cubrirla según su disponibilidad, la contacta con tu visto bueno y avisa a las alumnas del cambio.' },
+          { hora: 'Lunes · 7:30', titulo: 'Los clientes reservan solas', texto: 'Desde el celular, con el enlace de tu estudio. El aforo de la sala se respeta solo y la clase llena abre una lista de espera.' },
+          { hora: 'Miércoles · 9:00', titulo: 'Un instructor no puede venir', texto: 'Centra busca quién puede cubrirla según su disponibilidad, la contacta con tu visto bueno y avisa a los clientes del cambio.' },
           ES
             ? { hora: 'Día 1 · 8:00', titulo: 'Se cobra la cuota del mes', texto: 'Se cobra con la tarjeta guardada, y si un cobro falla se reintenta solo en vez de dejarte una lista de impagos. Si cobrás por domiciliación, tenés lista la remesa SEPA para tu banco.' }
             : { hora: 'Día 1 · 8:00', titulo: 'Tocá renovar la cuota', texto: 'A cada alumna le llega el aviso y paga desde su app con Mercado Pago. Lo que falta cobrar queda a la vista en Cobros, sin listas a mano.' },
@@ -126,7 +126,7 @@ export default function ProgramaDeGestionPage() {
       <FilaProducto
         eyebrow="Calendario y reservas"
         titulo="El calendario, las salas y las reservas en un mismo sitio"
-        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos alumnas en lista de espera.', contenido: <AgendaDia /> }}
+        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos clientes en lista de espera.', contenido: <AgendaDia /> }}
         puntos={[
           'Series de clases recurrentes y varias salas, cada una con su aforo',
           'Reservas y cancelaciones desde el celular, con las reglas que pongas por tipo de clase',
@@ -134,7 +134,7 @@ export default function ProgramaDeGestionPage() {
         ]}
         enlace={{ href: '/funcionalidades/reservas-online', texto: 'Reservas y pagos online' }}
       >
-        <p>Es lo primero que se nota: dejás de contestar mensajes para reservar y cancelar. Las <Link href="/funcionalidades/plazas-fijas">lugares fijos</Link> reservan solos cada semana el sitio de tus alumnas de siempre.</p>
+        <p>Es lo primero que se nota: dejás de contestar mensajes para reservar y cancelar. Las <Link href="/funcionalidades/plazas-fijas">lugares fijos</Link> reservan solos cada semana el sitio de tus clientes de siempre.</p>
       </FilaProducto>
 
       <FilaProducto
@@ -154,16 +154,16 @@ export default function ProgramaDeGestionPage() {
 
       <FilaProducto
         eyebrow="Equipo e informes"
-        titulo="Instructoras, sustituciones y números del estudio"
+        titulo="Instructores, sustituciones y números del estudio"
         pieza={{ descripcion: 'Ejemplo de los informes de Centra: lo que deja cada clase y la ocupación por tipo.', contenido: <PanelInformes completo /> }}
         puntos={[
-          'Disponibilidad, vacaciones y tarifa por hora de cada instructora',
-          'Ocupación por tipo de clase y retención de tus alumnas',
+          'Disponibilidad, vacaciones y tarifa por hora de cada instructor',
+          'Ocupación por tipo de clase y retención de tus clientes',
           'Sustituciones con tu visto bueno, o solas en el plan gratis, Estudio y Cadena',
         ]}
-        enlace={{ href: '/funcionalidades/gestion-de-instructoras', texto: 'Gestión de instructoras' }}
+        enlace={{ href: '/funcionalidades/gestion-de-instructoras', texto: 'Gestión de instructores' }}
       >
-        <p>El informe te dice qué clases te dan dinero y cuáles no, con el coste real de la instructora que las da. Así decidís qué franjas merece la pena mantener.</p>
+        <p>El informe te dice qué clases te dan dinero y cuáles no, con el coste real del instructor que las da. Así decidís qué franjas merece la pena mantener.</p>
       </FilaProducto>
 
       <TablaSolucion
@@ -179,7 +179,7 @@ export default function ProgramaDeGestionPage() {
           ES
             ? ['Facturas con numeración legal', 'Se exige a quien emite facturas', 'Numeración legal correlativa; Veri*Factu, todavía no activo']
             : ['Factura electrónica', 'ARCA la exige a quien factura', 'Factura electrónica de ARCA con su CAE, desde cada cobro'],
-          ['Sustitución de instructoras', 'Una baja no debería cancelar la clase', 'Propone candidatas, contacta y avisa'],
+          ['Sustitución de instructores', 'Una baja no debería cancelar la clase', 'Propone candidatas, contacta y avisa'],
           ['Precio público y permanencia', 'Para comparar sin pedir demo', `Gratis hasta 150 reservas al mes; ${siPasas()} con IVA. Sin permanencia`],
           ['Importar tus datos', 'Cambiar de programa no debe costar el histórico', 'Importador con acta y botón de deshacer'],
         ]}

@@ -99,7 +99,7 @@ export function blogLd() {
     '@type': 'Blog',
     '@id': ID_BLOG,
     name: 'Centro de Recursos de Centra',
-    description: 'Guías prácticas para propietarias de estudios de Pilates: ocupación, precios, sustituciones, retención y la parte administrativa que nadie te contó.',
+    description: 'Guías prácticas para propietarios de estudios de Pilates: ocupación, precios, sustituciones, retención y la parte administrativa que nadie te contó.',
     url: `${LEGAL.url}/recursos`,
     inLanguage: IDIOMA,
     publisher: PUBLISHER,

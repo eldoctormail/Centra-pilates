@@ -168,7 +168,7 @@ const ROWS: {
     flowstark: ['partial', 'No consta'],
   },
   {
-    feature: 'Comisión por clientas nuevas del marketplace',
+    feature: 'Comisión por clientes nuevos del marketplace',
     tentare: ['yes', 'Sin marketplace'],
     bsport: ['partial', 'No consta'],
     momence: ['yes', 'Sin marketplace'],
@@ -185,7 +185,7 @@ const ROWS: {
     flowstark: ['partial', 'No consta'],
   },
   {
-    feature: 'Sustitución de instructoras',
+    feature: 'Sustitución de instructores',
     tentare: ['yes', 'Con tu visto bueno; autónoma en gratis, Estudio y Cadena, o con complemento de 12 €/mes'],
     bsport: ['yes', 'Sustituciones automáticas'],
     momence: ['yes', 'Automatiza sustituciones'],
@@ -291,7 +291,7 @@ export default async function ComparativaPage() {
                 <span className="cm-categoria">Comparativa de software para estudios de Pilates: precios y funciones</span>{' '}
                 Centra frente a los 13 software con los que más se compara.
               </h1>
-              <p className="cm-sub">Para un <strong>estudio de pilates en España</strong>, Centra gana donde se nota cada día y cada fin de mes: precio público, sin comisión sobre tus cobros, sustituciones de instructoras y lugares fijos. Comparalo vos misma.</p>
+              <p className="cm-sub">Para un <strong>estudio de pilates en España</strong>, Centra gana donde se nota cada día y cada fin de mes: precio público, sin comisión sobre tus cobros, sustituciones de instructores y lugares fijos. Comparalo vos misma.</p>
               <div className="cm-acciones">
                 <Link href={ALTA} className="cm-boton cm-negro">{CTA_ALTA}</Link>
                 <Link href={demoHref} className="cm-boton">Pedir una demo</Link>
@@ -350,7 +350,7 @@ export default async function ComparativaPage() {
               <span className="cm-circulo"><ArrowRight size={24} aria-hidden /></span>
               <div>
                 <h4>Cambiá sin empezar de cero</h4>
-                <p>El importador lee los CSV o Excel de tu programa actual: alumnas, packs, reservas y clases. Revisás un acta y, si algo no cuadra, lo deshacés. Las tarjetas guardadas no se pueden pasar.</p>
+                <p>El importador lee los CSV o Excel de tu programa actual: clientes, packs, reservas y clases. Revisás un acta y, si algo no cuadra, lo deshacés. Las tarjetas guardadas no se pueden pasar.</p>
               </div>
               <Link href="/soluciones/cambiar-de-software" className="cm-boton cm-chico">Cómo cambiar de software</Link>
             </div>
@@ -365,20 +365,20 @@ export default async function ComparativaPage() {
 
             <div className="cm-bloque">
               <figure className="cm-visual">
-                <Image className="cm-foto" src="/landing-nueva/cobros-960.webp" alt="Una alumna consulta su celular" width={960} height={1349} sizes="(max-width: 1000px) 80vw, 460px" />
+                <Image className="cm-foto" src="/landing-nueva/cobros-960.webp" alt="Un cliente consulta su celular" width={960} height={1349} sizes="(max-width: 1000px) 80vw, 460px" />
                 <div className="cm-flota cm-arriba" aria-hidden="true"><b>Lugar libre</b><span>La siguiente de la lista sube sola</span></div>
                 <div className="cm-flota cm-abajo" aria-hidden="true"><b>Reserva confirmada</b><span>Reformer · jueves 18:00</span></div>
               </figure>
               <div className="cm-texto">
                 <h3>Reservas y lista de espera</h3>
-                <Punto titulo="Tus alumnas reservan solas" texto="Desde la app con el nombre y los colores de tu estudio, o desde tu página de reservas." enlace="Ver reservas online" href="/funcionalidades/reservas-online" />
+                <Punto titulo="Tus clientes reservan solas" texto="Desde la app con el nombre y los colores de tu estudio, o desde tu página de reservas." enlace="Ver reservas online" href="/funcionalidades/reservas-online" />
                 <Punto titulo="El lugar que se libera no se pierde" texto="La lista de espera avisa y sube a la siguiente." enlace="Ver lista de espera" href="/funcionalidades/lista-de-espera" />
               </div>
             </div>
 
             <div className="cm-bloque cm-inverso">
               <figure className="cm-visual">
-                <Image className="cm-foto" src="/landing-nueva/alumna-3-761.webp" alt="Una alumna sobre un reformer de Pilates" width={761} height={1280} sizes="(max-width: 1000px) 80vw, 460px" />
+                <Image className="cm-foto" src="/landing-nueva/alumna-3-761.webp" alt="Un cliente sobre un reformer de Pilates" width={761} height={1280} sizes="(max-width: 1000px) 80vw, 460px" />
                 <div className="cm-flota cm-arriba" aria-hidden="true"><span>Pago recibido</span><b>{muestra(120, 2)}</b></div>
                 <div className="cm-flota cm-abajo" aria-hidden="true"><b>Recibo y factura</b><span>Se generan con el cobro</span></div>
               </figure>
@@ -434,7 +434,7 @@ export default async function ComparativaPage() {
             </div>
             <div className="cm-planes">
               <div><h4>Founding Studio · Gratis</h4><p>{TOPE_GRATIS}; {siPasas()}.</p><Link href={ALTA} className="cm-enlace">{CTA_ALTA}</Link></div>
-              <div><h4>Estudio · {precio(precioMesWeb('ESTUDIO'))}/mes</h4><p>Sin límite de alumnas ni de reservas, con Centro de Control y redacción con IA.</p><Link href="/precios" className="cm-enlace">Ver qué incluye</Link></div>
+              <div><h4>Estudio · {precio(precioMesWeb('ESTUDIO'))}/mes</h4><p>Sin límite de clientes ni de reservas, con Centro de Control y redacción con IA.</p><Link href="/precios" className="cm-enlace">Ver qué incluye</Link></div>
               <div><h4>Cadena · {precio(precioMesWeb('CADENA'))}/mes</h4><p>Varias sedes en una sola cuenta, con catálogo común.</p><Link href="/#contacto" className="cm-enlace">Hablar con el equipo</Link></div>
             </div>
           </div>
@@ -476,11 +476,11 @@ export default async function ComparativaPage() {
             <div className="cm-nohay">
               <article>
                 <h4>Una app con tu nombre en las tiendas</h4>
-                <p>Tus alumnas tienen la app de Centra en Google Play, con el logo y los colores de tu estudio dentro, y en cualquier celular pueden instalarla desde el navegador con tu nombre y tu icono. Lo que no hay es una app publicada con el nombre de tu estudio, ni app de Centra en App Store. Bsport, Eversports, Mindbody y otros ofrecen apps propias para los clientes del estudio.</p>
+                <p>Tus clientes tienen la app de Centra en Google Play, con el logo y los colores de tu estudio dentro, y en cualquier celular pueden instalarla desde el navegador con tu nombre y tu icono. Lo que no hay es una app publicada con el nombre de tu estudio, ni app de Centra en App Store. Bsport, Eversports, Mindbody y otros ofrecen apps propias para los clientes del estudio.</p>
               </article>
               <article>
-                <h4>Un marketplace que te traiga clientas</h4>
-                <p>Mindbody y Eversports tienen su propio marketplace de captación (Mindbody cobra hasta un 20 %, con tope, en la primera compra de cada clienta nueva). Centra no tiene marketplace, y tampoco cobra comisión por clienta nueva.</p>
+                <h4>Un marketplace que te traiga clientes</h4>
+                <p>Mindbody y Eversports tienen su propio marketplace de captación (Mindbody cobra hasta un 20 %, con tope, en la primera compra de cada cliente nuevo). Centra no tiene marketplace, y tampoco cobra comisión por cliente nuevo.</p>
               </article>
             </div>
             <p className="cm-franqueza">Preferimos decírtelo antes de que lo descubras. Si algo de esto es imprescindible para vos hoy, escribinos antes de probar y te decimos con franqueza si Centra te sirve.</p>

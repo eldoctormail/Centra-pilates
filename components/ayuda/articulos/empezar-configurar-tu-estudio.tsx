@@ -24,7 +24,7 @@ export default function Contenido() {
         El logo y el color están en Configuración &gt; Marca: el logo lo subís en «Logo y favicon», que se guarda al
         elegir el archivo, y el color lo probás en «El color de tu marca» antes de tocar «Guardar».
         Los dos los ven tus clientes en tu página de reservas y en su app — es lo
-        primero que distingue tu estudio del de cualquier otra propietaria de Centra.
+        primero que distingue tu estudio del de cualquier otro propietario de Centra.
       </p>
 
       <AyudaResultado>

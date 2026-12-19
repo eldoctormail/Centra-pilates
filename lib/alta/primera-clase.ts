@@ -447,7 +447,7 @@ export function resumenPrimeraClase(f: FormPrimeraClase, nombrePropio: string, y
       ? `Tu sala «${sala}», con ${f.plazas} lugares en esta clase`
       : `La sala «${sala}», con ${f.plazas} lugares`,
     f.quien === 'yo'
-      ? (ya?.fichaPropia ? `Tu ficha de instructora (${quien}), que ya tenés` : `Tu ficha de instructora (${quien})`)
+      ? (ya?.fichaPropia ? `Tu ficha de instructor (${quien}), que ya tenés` : `Tu ficha de instructor (${quien})`)
       : (ya?.instructoras.has(clave(quien)) ? `La ficha de ${quien}, que ya tenés` : `La ficha de ${quien}`),
     `La clase del ${cuandoCorto(f)}`,
     precio.estado === 'gratis'
@@ -493,8 +493,8 @@ const ERRORES_RPC: Readonly<Record<string, { texto: string; campo?: CampoPrimera
   AFORO_INVALIDO: { texto: `Entre 1 y ${MAX_PLAZAS} lugares.`, campo: 'plazas' },
   SIN_PRECIO: { texto: TEXTO_PRECIO.falta, campo: 'precio' },
   BONO_INVALIDO: { texto: 'Escribí cuántas clases trae el pack, por ejemplo 10.', campo: 'bonoClases' },
-  INSTRUCTORA_INVALIDA: { texto: 'Falta tu nombre para tu ficha de instructora. Escribilo en «Quién la da» y volvé a publicar.' },
-  INSTRUCTORA_DE_BAJA: { texto: 'Esa ficha de instructora está dada de baja en Equipo. Elegí a otra persona o recuperala en Equipo.' },
+  INSTRUCTORA_INVALIDA: { texto: 'Falta tu nombre para tu ficha de instructor. Escribilo en «Quién la da» y volvé a publicar.' },
+  INSTRUCTORA_DE_BAJA: { texto: 'Esa ficha de instructor está dado de baja en Equipo. Elegí a otra persona o recuperala en Equipo.' },
 };
 
 /**

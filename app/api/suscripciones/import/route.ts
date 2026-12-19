@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
     }
     const socioId = socioPorEmail.get(email);
     if (!socioId) {
-      errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ninguna socia con ese email (importala primero)' });
+      errores.push({ fila: numFila, email: emailRaw, motivo: 'No hay ningún cliente con ese email (importala primero)' });
       return;
     }
     if (!planNombre) {
@@ -199,7 +199,7 @@ export async function POST(req: NextRequest) {
       }
       return errorInterno('suscripciones:import', error,
         `Se han importado ${importadas} membresías y el proceso se ha detenido ahí. `
-        + 'Comprobá que las socias y los planes del archivo existan ya en tu cuenta, y volvé a subirlo.',
+        + 'Comprobá que los clientes y los planes del archivo existan ya en tu cuenta, y volvé a subirlo.',
         500,
         { importadas, duplicadas, caducadas, conRenovacion, errores },
       );

@@ -208,7 +208,7 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
     out.push({
       id: `varias-sedes:${s.duenaId}`, tipo: 'varias-sedes', familia: 'oportunidad', severidad: 'media',
       estudioId: s.estudios[0]!.id, nombre: s.estudios.map((x) => x.nombre).join(' + '),
-      titulo: `Una misma propietaria lleva ${s.estudios.length} estudios por separado`,
+      titulo: `Un mismo propietario lleva ${s.estudios.length} estudios por separado`,
       contexto: [`Estudios: ${s.estudios.map((x) => x.nombre).join(', ')}.`, `Ninguno está en una cadena; ${PLAN_INFO.CADENA.nombre} es ${precio(PLAN_INFO.CADENA.precioMes)}/mes para varias sedes.`],
       accion: `Preguntale si son sedes de un mismo negocio: ${PLAN_INFO.CADENA.nombre} las junta con un solo plan y un solo cobro. Si son negocios distintos, no hagas nada.`,
       href: fichaDe(s.estudios[0]!.id), eurosMes: null,

@@ -22,7 +22,7 @@ export interface FilaCobrada {
   estado: string;
 }
 
-export const CABECERA_COBRADO = ['Fecha', 'Clienta', 'Concepto', `Cobrado (${MONEDA_SIMBOLO})`, `Devuelto (${MONEDA_SIMBOLO})`, `Neto (${MONEDA_SIMBOLO})`, 'Método', 'Estado'] as const;
+export const CABECERA_COBRADO = ['Fecha', 'Cliente', 'Concepto', `Cobrado (${MONEDA_SIMBOLO})`, `Devuelto (${MONEDA_SIMBOLO})`, `Neto (${MONEDA_SIMBOLO})`, 'Método', 'Estado'] as const;
 
 const celda = (c: string | number) => `"${String(c).replace(/"/g, '""')}"`;
 

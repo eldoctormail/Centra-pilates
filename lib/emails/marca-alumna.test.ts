@@ -54,6 +54,6 @@ test('los emails al EQUIPO sí conservan el nombre de producto', () => {
   // marca paraguas: ya no hay un producto del panel que nombrarles.
   const src = readFileSync(join(raiz, 'lib/sustituciones/email.ts'), 'utf8');
   assert.ok(src.includes("'Centra Manager'"), 'los avisos a gerencia perdieron su marca de producto');
-  assert.ok(src.includes("'Centra'"), 'los avisos a instructoras perdieron la marca de Centra');
+  assert.ok(src.includes("'Centra'"), 'los avisos a instructores perdieron la marca de Centra');
   assert.ok(!src.includes("'Centra Core'"), 'Centra Core se retiró: no se firma con esa marca');
 });

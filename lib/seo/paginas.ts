@@ -88,7 +88,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/reservas-online',
     titulo: 'Reservas y pagos para estudios de Pilates y yoga | Centra',
     descripcion:
-      'Tus alumnas reservan y pagan desde el celular, 24/7: pack, clase suelta o cuota, con tarjeta. Reglas por tipo de clase. Empezá gratis.',
+      'Tus clientes reservan y pagan desde el celular, 24/7: pack, clase suelta o cuota, con tarjeta. Reglas por tipo de clase. Empezá gratis.',
     grupo: 'funcionalidades',
     etiqueta: 'Reservas online',
     resumen: 'Reservan solas desde el celular, con las reglas que vos pongas.',
@@ -125,11 +125,11 @@ const FUNCIONALIDADES: PaginaSeo[] = [
   },
   {
     path: '/funcionalidades/gestion-de-instructoras',
-    titulo: 'Gestión de instructoras de Pilates y yoga | Centra',
+    titulo: 'Gestión de instructores de Pilates y yoga | Centra',
     descripcion:
       'Disponibilidad semanal, vacaciones y bajas, tarifa por hora y liquidación mensual. Y un aviso cuando tu estudio depende demasiado de una sola persona.',
     grupo: 'funcionalidades',
-    etiqueta: 'Gestión de instructoras',
+    etiqueta: 'Gestión de instructores',
     resumen: 'Disponibilidad, horas, tarifas y liquidaciones de todo tu equipo.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
@@ -138,9 +138,9 @@ const FUNCIONALIDADES: PaginaSeo[] = [
   },
   {
     path: '/funcionalidades/sustituciones',
-    titulo: 'Sustituciones de instructoras automáticas | Centra',
+    titulo: 'Sustituciones de instructores automáticas | Centra',
     descripcion:
-      'Una instructora avisa de que no puede y Centra busca sustituta, la contacta con tu visto bueno (o sola, en modo autónomo) y avisa a las alumnas.',
+      'Un instructor avisa de que no puede y Centra busca sustituta, la contacta con tu visto bueno (o sola, en modo autónomo) y avisa a los clientes.',
     grupo: 'funcionalidades',
     etiqueta: 'Sustituciones',
     resumen: 'Centra busca quién cubre la baja y espera tu sí: candidatas, contacto, escalado y aviso.',
@@ -164,9 +164,9 @@ const FUNCIONALIDADES: PaginaSeo[] = [
   },
   {
     path: '/funcionalidades/plazas-fijas',
-    titulo: 'Lugares fijos: el sitio semanal de tus alumnas | Centra',
+    titulo: 'Lugares fijos: el sitio semanal de tus clientes | Centra',
     descripcion:
-      'Da a una alumna su lugar en la clase de cada semana y Centra se lo reserva solo. Con pausa para vacaciones y peticiones desde su propia app.',
+      'Da a un cliente su lugar en la clase de cada semana y Centra se lo reserva solo. Con pausa para vacaciones y peticiones desde su propia app.',
     grupo: 'funcionalidades',
     etiqueta: 'Lugares fijos',
     resumen: 'Su hueco semanal, reservado solo, con pausa y reglas propias.',
@@ -226,12 +226,12 @@ const FUNCIONALIDADES: PaginaSeo[] = [
   },
   {
     path: '/funcionalidades/ficha-de-clienta',
-    titulo: 'Ficha de alumna y CRM para Pilates y yoga | Centra',
+    titulo: 'Ficha de cliente y CRM para Pilates y yoga | Centra',
     descripcion:
-      'Historial, packs, asistencia y notas de cada alumna en un sitio, con ficha de salud (lesiones y adaptaciones) visible solo para quien debe verla.',
+      'Historial, packs, asistencia y notas de cada cliente en un sitio, con ficha de salud (lesiones y adaptaciones) visible solo para quien debe verla.',
     grupo: 'funcionalidades',
-    etiqueta: 'Ficha de clienta',
-    resumen: 'Todo lo de cada alumna en una ficha, incluida su ficha de salud.',
+    etiqueta: 'Ficha de cliente',
+    resumen: 'Todo lo de cada cliente en una ficha, incluida su ficha de salud.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -265,7 +265,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/informes-y-rentabilidad',
     titulo: 'Informes de rentabilidad y ocupación de clases | Centra',
     descripcion:
-      'Ingresos, ocupación por tipo de clase, retención y el margen de cada clase: lo que pagó cada asistente menos la tarifa real de la instructora.',
+      'Ingresos, ocupación por tipo de clase, retención y el margen de cada clase: lo que pagó cada asistente menos la tarifa real del instructor.',
     grupo: 'funcionalidades',
     etiqueta: 'Informes y rentabilidad',
     resumen: 'Qué clases dan dinero de verdad, clase por clase.',
@@ -292,7 +292,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/app-para-alumnas',
     titulo: 'App para estudios de Pilates y yoga, con tu marca | Centra',
     descripcion:
-      'Tus alumnas reservan, compran y ven su progreso con tu nombre, tu logo y tus colores: desde la app de Centra en Google Play o instalada desde el navegador.',
+      'Tus clientes reservan, compran y ven su progreso con tu nombre, tu logo y tus colores: desde la app de Centra en Google Play o instalada desde el navegador.',
     grupo: 'funcionalidades',
     etiqueta: 'App de marca',
     resumen: 'Tu estudio en su celular, con tu nombre y no con el nuestro.',
@@ -306,7 +306,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/control-de-asistencia',
     titulo: 'Control de asistencia en clases de Pilates y yoga | Centra',
     descripcion:
-      'Marcá quién vino con el QR de cada alumna o sin hacer nada, y detecta a quien reserva y falla con un riesgo de plantón que pesa lo reciente.',
+      'Marcá quién vino con el QR de cada cliente o sin hacer nada, y detecta a quien reserva y falla con un riesgo de plantón que pesa lo reciente.',
     grupo: 'funcionalidades',
     etiqueta: 'Control de asistencia',
     resumen: 'Quién vino y quién falló, con o sin escanear nada.',
@@ -319,7 +319,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/multi-centro',
     titulo: 'Software para cadenas de centros de Pilates y yoga | Centra',
     descripcion:
-      'Varias sedes con un solo acceso y datos separados, menú compartido por cadena e instructoras en varios centros con rol y tarifa propios en cada uno.',
+      'Varias sedes con un solo acceso y datos separados, menú compartido por cadena e instructores en varios centros con rol y tarifa propios en cada uno.',
     grupo: 'funcionalidades',
     etiqueta: 'Varias sedes',
     resumen: 'Dos o más centros, con datos separados y un solo acceso.',
@@ -422,7 +422,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/',
     titulo: `Software de gestión para Pilates y yoga en ${ES ? 'España' : 'Argentina'} | Centra`,
     descripcion:
-      'Programa para centros de Pilates y yoga: llena tus clases con reservas y lista de espera, app con tu marca para tus alumnas, packs y cobros. Empezá gratis.',
+      'Programa para centros de Pilates y yoga: llena tus clases con reservas y lista de espera, app con tu marca para tus clientes, packs y cobros. Empezá gratis.',
     grupo: 'home',
     etiqueta: 'Inicio',
     prioridad: 1,
@@ -450,7 +450,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/funcionalidades',
     titulo: 'Funcionalidades: software para Pilates y yoga | Centra',
     descripcion:
-      'Todo lo que hace Centra, área por área: reservas, lista de espera, salas, instructoras, sustituciones, packs, cobros, facturación, fichas e informes.',
+      'Todo lo que hace Centra, área por área: reservas, lista de espera, salas, instructores, sustituciones, packs, cobros, facturación, fichas e informes.',
     grupo: 'funcionalidades',
     etiqueta: 'Funcionalidades',
     resumen: 'El mapa completo del producto, área por área.',
@@ -467,11 +467,11 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // marketplace — ver el comentario sobre PREFIJOS_NO_INDEXABLES más arriba.
   {
     path: '/network',
-    titulo: 'Centra Network — Encontrá tu instructora de Pilates y Yoga',
-    descripcion: 'Directorio público de instructoras de Pilates y Yoga, por especialidad, ciudad y disponibilidad. El alta de perfiles nuevos está cerrada por ahora.',
+    titulo: 'Centra Network — Encontrá tu instructor de Pilates y Yoga',
+    descripcion: 'Directorio público de instructores de Pilates y Yoga, por especialidad, ciudad y disponibilidad. El alta de perfiles nuevos está cerrada por ahora.',
     grupo: 'funcionalidades',
     etiqueta: 'Centra Network',
-    resumen: 'El directorio público de instructoras de Pilates y Yoga.',
+    resumen: 'El directorio público de instructores de Pilates y Yoga.',
     prioridad: 0.8,
     changeFrequency: 'weekly',
     relacionadas: ['/network/instructoras', '/funcionalidades/sustituciones', '/recursos/como-ser-instructora-de-pilates'],
@@ -485,10 +485,10 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // vive en EXCEPCIONES_INDEXABLES, no aquí.
   {
     path: '/network/instructoras',
-    titulo: 'Instructoras de Pilates y Yoga | Centra Network',
-    descripcion: 'Encontrá instructoras de Pilates y Yoga disponibles cerca de vos. Filtrá por especialidad, ubicación y disponibilidad.',
+    titulo: 'Instructores de Pilates y Yoga | Centra Network',
+    descripcion: 'Encontrá instructores de Pilates y Yoga disponibles cerca de vos. Filtrá por especialidad, ubicación y disponibilidad.',
     grupo: 'funcionalidades',
-    etiqueta: 'Marketplace de instructoras',
+    etiqueta: 'Marketplace de instructores',
     resumen: 'El marketplace de Centra Network, con filtros reales.',
     prioridad: 0.7,
     changeFrequency: 'daily',
@@ -501,10 +501,10 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // punto de conversión, no de descubrimiento.
   {
     path: '/network/crear-perfil',
-    titulo: 'Creá tu perfil de instructora | Centra Network',
+    titulo: 'Creá tu perfil de instructor | Centra Network',
     descripcion: 'El alta de perfiles nuevos en Centra Network está cerrada por ahora. Quien ya tiene perfil puede seguir editándolo.',
     grupo: 'funcionalidades',
-    etiqueta: 'Alta de instructora',
+    etiqueta: 'Alta de instructor',
     resumen: 'El alta de perfiles nuevos, cerrada por ahora.',
     prioridad: 0.5,
     changeFrequency: 'monthly',
@@ -520,7 +520,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   {
     path: '/network/terminos',
     titulo: 'Términos y condiciones — Centra Network',
-    descripcion: 'Condiciones de uso de Centra Network: cómo funciona el contacto entre instructoras y estudios, verificación de perfiles y moderación.',
+    descripcion: 'Condiciones de uso de Centra Network: cómo funciona el contacto entre instructores y estudios, verificación de perfiles y moderación.',
     grupo: 'legal',
     etiqueta: 'Términos de Network',
     prioridad: 0.3,
@@ -530,7 +530,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   {
     path: '/network/privacidad',
     titulo: 'Política de privacidad — Centra Network',
-    descripcion: 'Cómo trata Centra Network los datos de instructoras y estudios: qué se publica, qué queda privado y cómo se verifica un perfil.',
+    descripcion: 'Cómo trata Centra Network los datos de instructores y estudios: qué se publica, qué queda privado y cómo se verifica un perfil.',
     grupo: 'legal',
     etiqueta: 'Privacidad de Network',
     prioridad: 0.3,
@@ -638,7 +638,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/comparativa/tentare-vs-glofox',
     titulo: '¿Glofox merece la pena? Precios y alternativa para Pilates',
     descripcion:
-      'Glofox: precio publicado (en dólares), permanencia, lugar por reformer y sustitución de instructoras, frente a Centra (gratis hasta 150 reservas al mes, sin permanencia).',
+      'Glofox: precio publicado (en dólares), permanencia, lugar por reformer y sustitución de instructores, frente a Centra (gratis hasta 150 reservas al mes, sin permanencia).',
     grupo: 'software',
     etiqueta: 'Centra vs Glofox',
     prioridad: 0.7,
@@ -651,7 +651,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones/cambiar-de-software',
     titulo: 'Cambiarte a Centra desde otro software, sin perder nada',
     descripcion:
-      'Migración de clientas, packs, clases, reservas y pagos históricos, revisada antes de tocar nada y reversible con un clic.',
+      'Migración de clientes, packs, clases, reservas y pagos históricos, revisada antes de tocar nada y reversible con un clic.',
     grupo: 'soluciones',
     etiqueta: 'Cambiarte de software',
     resumen: 'Cambiarte sin perder tus datos.',
@@ -766,7 +766,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/recursos',
     titulo: 'Guías: gestionar un estudio de Pilates y yoga | Centra',
     descripcion:
-      'Guías prácticas para propietarias de estudios de Pilates y yoga: ocupación, precios, sustituciones, retención y la parte administrativa que nadie te contó.',
+      'Guías prácticas para propietarios de estudios de Pilates y yoga: ocupación, precios, sustituciones, retención y la parte administrativa que nadie te contó.',
     grupo: 'recursos',
     etiqueta: 'Recursos',
     resumen: 'Guías prácticas de gestión, sin humo.',
@@ -828,8 +828,8 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/seguridad',
     titulo: 'Seguridad y privacidad — Centra',
     descripcion: ES
-      ? 'Cómo protege Centra los datos de tu estudio y de tus alumnas: aislamiento por estudio, base de datos en la UE, RGPD, pagos con Stripe y copias de seguridad.'
-      : 'Cómo protege Centra los datos de tu estudio y de tus alumnas: aislamiento por estudio, Ley 25.326, pagos con Mercado Pago y copias de seguridad.',
+      ? 'Cómo protege Centra los datos de tu estudio y de tus clientes: aislamiento por estudio, base de datos en la UE, RGPD, pagos con Stripe y copias de seguridad.'
+      : 'Cómo protege Centra los datos de tu estudio y de tus clientes: aislamiento por estudio, Ley 25.326, pagos con Mercado Pago y copias de seguridad.',
     grupo: 'recursos',
     etiqueta: 'Seguridad',
     resumen: ES ? 'Aislamiento por estudio, RGPD y base de datos en la UE.' : 'Aislamiento por estudio y Ley 25.326.',
@@ -871,7 +871,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   {
     path: '/edicion/invierno-26',
     titulo: 'Centra Edición Invierno 26 | Todo lo nuevo en Centra',
-    descripcion: 'Más de 250 actualizaciones de Centra desde la versión 1.0: la app de tus alumnas, el calendario, los cobros, tu web y tu equipo.',
+    descripcion: 'Más de 250 actualizaciones de Centra desde la versión 1.0: la app de tus clientes, el calendario, los cobros, tu web y tu equipo.',
     grupo: 'ayuda',
     etiqueta: 'Centra Edición Invierno 26',
     prioridad: 0.6,

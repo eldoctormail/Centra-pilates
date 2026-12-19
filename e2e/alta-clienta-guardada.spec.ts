@@ -111,7 +111,7 @@ test.describe('El alta de un cliente solo cuenta si se guarda', () => {
     await expect(page.getByText('María Soler Puig')).toHaveCount(0);
   });
 
-  test('si la BD acepta, guardá en orden: primero la socia, luego su pack', async ({ page }) => {
+  test('si la BD acepta, guardá en orden: primero el cliente, luego su pack', async ({ page }) => {
     const escrituras = await montar(page);
     await rellenarAlta(page, true);
 

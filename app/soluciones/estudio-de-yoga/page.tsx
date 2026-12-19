@@ -61,8 +61,8 @@ const faq = () => [
     a: 'Sí. Las clases semanales se programan una vez como una serie, y un taller puede ser una clase con su propio precio y su propio aforo, en el mismo calendario.',
   },
   {
-    q: '¿Qué pasa si una profesora no puede dar su clase?',
-    a: `Centra busca quién puede cubrirla según su disponibilidad, la contacta con tu visto bueno y avisa a las alumnas del cambio. Puede hacerlo sola, sin esperar a que lo apruebes, en el plan gratis, en Estudio y en Cadena; en Founding Studio de pago, ${conComplementoSustituciones()}.`,
+    q: '¿Qué pasa si un instructor no puede dar su clase?',
+    a: `Centra busca quién puede cubrirla según su disponibilidad, la contacta con tu visto bueno y avisa a los clientes del cambio. Puede hacerlo sola, sin esperar a que lo apruebes, en el plan gratis, en Estudio y en Cadena; en Founding Studio de pago, ${conComplementoSustituciones()}.`,
   },
   {
     q: '¿Hay funciones pensadas solo para yoga?',
@@ -81,11 +81,11 @@ export default function EstudioDeYogaPage() {
         miga="Estudio de yoga"
         busqueda="Software para estudios de yoga"
         titular={<>Tu estudio de yoga, sin perseguir reservas ni cuotas.</>}
-        entrada={<>Tus alumnas reservan desde una app con el nombre de tu estudio, los packs y las mensualidades se cobran solos y la lista de espera llena el hueco de quien cancela. Hatha, vinyasa, yin o prenatal: cada estilo con su horario, su aforo y su precio.</>}
+        entrada={<>Tus clientes reservan desde una app con el nombre de tu estudio, los packs y las mensualidades se cobran solos y la lista de espera llena el hueco de quien cancela. Hatha, vinyasa, yin o prenatal: cada estilo con su horario, su aforo y su precio.</>}
         foto={{
           src: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.webp',
           srcAvif: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.avif',
-          alt: 'Alumna sonriendo con el celular y una esterilla de yoga',
+          alt: 'Cliente sonriendo con el celular y una esterilla de yoga',
           ancho: 864,
           alto: 1080,
           encuadre: '50% 20%',
@@ -94,7 +94,7 @@ export default function EstudioDeYogaPage() {
           { etiqueta: 'Reserva · Vinyasa 19:30', estado: 'Confirmada', texto: 'Ana reservó desde la app' },
           { etiqueta: 'Mensualidad de octubre', estado: 'Cobrada', texto: 'Con su tarjeta guardada' },
         ]}
-        pieFoto="Alumna con el celular y una esterilla de yoga, con dos avisos de ejemplo de Centra: una reserva confirmada en una clase de vinyasa y una mensualidad cobrada."
+        pieFoto="Cliente con el celular y una esterilla de yoga, con dos avisos de ejemplo de Centra: una reserva confirmada en una clase de vinyasa y una mensualidad cobrada."
       />
 
       <ResumenSolucion
@@ -106,7 +106,7 @@ export default function EstudioDeYogaPage() {
         ]}
       >
         Uno que te quite el trabajo de mostrador: reservas online con lista de espera, packs y mensualidades que se
-        cobran y se renuevan solos, una app con la marca de tu estudio para tus alumnas y un sitio donde ver quién viene
+        cobran y se renuevan solos, una app con la marca de tu estudio para tus clientes y un sitio donde ver quién viene
         y cuánto deja cada clase. Centra hace todo eso para estudios de yoga y de Pilates, gratis hasta 150 reservas
         al mes, y sin permanencia.
       </ResumenSolucion>
@@ -114,7 +114,7 @@ export default function EstudioDeYogaPage() {
       <Situaciones
         titulo="Una semana normal en un estudio de yoga"
         items={[
-          { hora: 'Domingo · 22:10', titulo: 'Reservan sin escribirte', texto: 'La alumna abre la app de tu estudio, ve la clase de vinyasa del lunes con lugares libres y reserva. Vos no contestás ningún mensaje.' },
+          { hora: 'Domingo · 22:10', titulo: 'Reservan sin escribirte', texto: 'El cliente abre la app de tu estudio, ve la clase de vinyasa del lunes con lugares libres y reserva. Vos no contestás ningún mensaje.' },
           { hora: 'Día 1 del mes', titulo: 'Las mensualidades se cobran solas', texto: 'La cuota se cobra con la tarjeta guardada y, si una falla, Centra vuelve a intentarlo antes de avisarte.' },
           { hora: 'Sábado', titulo: 'Un taller con su propio precio', texto: 'El taller de inversiones va en el mismo calendario que tus clases semanales, con su aforo y su precio.' },
         ]}
@@ -123,7 +123,7 @@ export default function EstudioDeYogaPage() {
       <FilaProducto
         eyebrow="Horario por estilos"
         titulo="Cada estilo con su horario, su aforo y sus reglas"
-        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos alumnas en lista de espera.', contenido: <AgendaDia /> }}
+        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos clientes en lista de espera.', contenido: <AgendaDia /> }}
         puntos={[
           'Series semanales que programás una vez',
           'Talleres y clases especiales con su propio precio',
@@ -146,7 +146,7 @@ export default function EstudioDeYogaPage() {
         ]}
         enlace={{ href: '/funcionalidades/bonos-y-membresias', texto: 'Packs y cuotas' }}
       >
-        <p>Un estudio de yoga vende de todo: la clase suelta para quien viene de paso, el pack para quien viene a ratos y la mensualidad para las de siempre. En Centra conviven en la misma alumna, cada uno con su caducidad, y se cobran sin que tengas que perseguir a nadie.</p>
+        <p>Un estudio de yoga vende de todo: la clase suelta para quien viene de paso, el pack para quien viene a ratos y la mensualidad para las de siempre. En Centra conviven en el mismo cliente, cada uno con su caducidad, y se cobran sin que tengas que perseguir a nadie.</p>
       </FilaProducto>
 
       <TablaSolucion
@@ -155,7 +155,7 @@ export default function EstudioDeYogaPage() {
         filas={[
           ['Clase suelta', 'Quien viene de paso o a probar', 'Una tarifa puntual que gasta una sesión'],
           ['Pack de 10 clases', 'Quien viene a ratos', 'Pack con caducidad, de un estilo o de todos'],
-          ['Mensualidad', 'Las alumnas de siempre', 'Cuota mensual con o sin límite semanal'],
+          ['Mensualidad', 'Los clientes de siempre', 'Cuota mensual con o sin límite semanal'],
           ['Clase fija semanal', 'Quien quiere su sitio de los martes', 'Lugar fijo que se reserva solo, con mensualidad'],
           ['Taller', 'Un sábado con un tema propio', 'Una clase con su propio precio y aforo'],
         ]}
@@ -163,31 +163,31 @@ export default function EstudioDeYogaPage() {
 
       <FilaProducto
         eyebrow="App con tu marca"
-        titulo="Tu estudio, en la pantalla de inicio de tus alumnas"
-        pieza={{ descripcion: 'Mi plan en la app de una alumna, en un iPhone: su pack con las sesiones que le quedan, su próxima clase, la tienda y sus recibos.', contenido: <AppAlumna captura="miPlan" />, movil: true }}
+        titulo="Tu estudio, en la pantalla de inicio de tus clientes"
+        pieza={{ descripcion: 'Mi plan en la app de un cliente, en un iPhone: su pack con las sesiones que le quedan, su próxima clase, la tienda y sus recibos.', contenido: <AppAlumna captura="miPlan" />, movil: true }}
         puntos={[
           'En todos los planes, también en el gratuito',
           'Avisos de sus reservas y de la lista de espera',
           'Sin comisión de Centra sobre lo que venden',
         ]}
-        enlace={{ href: '/funcionalidades/app-para-alumnas', texto: 'Cómo es la app de tus alumnas' }}
+        enlace={{ href: '/funcionalidades/app-para-alumnas', texto: 'Cómo es la app de tus clientes' }}
       >
-        <p>Tus alumnas instalan la app de tu estudio desde el navegador, con tu nombre, tu icono y tus colores; y en Android tienen además la app de Centra en Google Play. Desde ahí reservan, compran su pack y ven sus próximas clases.</p>
+        <p>Tus clientes instalan la app de tu estudio desde el navegador, con tu nombre, tu icono y tus colores; y en Android tienen además la app de Centra en Google Play. Desde ahí reservan, compran su pack y ven sus próximas clases.</p>
       </FilaProducto>
 
       <FilaProducto
         invertida
-        eyebrow="Tus alumnas"
+        eyebrow="Tus clientes"
         titulo="Saber quién viene y qué necesita"
-        captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientas del panel de Centra con datos de muestra: filtros por estado y una fila por alumna con su plan, su saldo, su última clase y avisos', ancho: 1110, alto: 489 }}
+        captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientes del panel de Centra con datos de muestra: filtros por estado y una fila por cliente con su plan, su saldo, su última clase y avisos', ancho: 1110, alto: 489 }}
         puntos={[
-          'Asistencia, pack e historial de cada alumna',
+          'Asistencia, pack e historial de cada cliente',
           'Ficha de salud con lesiones y adaptaciones, visible solo para quien debe verla',
           'Una regla, si la encendés, que pregunta por quien lleva tiempo sin venir',
         ]}
-        enlace={{ href: '/funcionalidades/ficha-de-clienta', texto: 'La ficha de cada alumna' }}
+        enlace={{ href: '/funcionalidades/ficha-de-clienta', texto: 'La ficha de cada cliente' }}
       >
-        <p>En una clase prenatal o con alumnas que vienen de una lesión, saber lo que cada una necesita importa. La ficha lo reúne, y la parte de salud solo la ve quien la tiene que ver. Si una profesora no puede dar su clase, Centra <Link href="/funcionalidades/sustituciones">busca quién la cubre</Link> y avisa a las alumnas.</p>
+        <p>En una clase prenatal o con clientes que vienen de una lesión, saber lo que cada una necesita importa. La ficha lo reúne, y la parte de salud solo la ve quien la tiene que ver. Si un instructor no puede dar su clase, Centra <Link href="/funcionalidades/sustituciones">busca quién la cubre</Link> y avisa a los clientes.</p>
       </FilaProducto>
 
       <PlanesSolucion titulo="Lo que cuesta Centra para un estudio de yoga" />

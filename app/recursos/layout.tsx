@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: 'Centro de Recursos — Centra',
-    description: 'Guías prácticas para propietarias de estudios de Pilates.',
+    description: 'Guías prácticas para propietarios de estudios de Pilates.',
     url: urlDe('/recursos'),
     images: [{ url: '/recursos/opengraph-image' }],
   },

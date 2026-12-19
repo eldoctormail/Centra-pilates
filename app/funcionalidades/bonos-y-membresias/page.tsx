@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: '¿Puede una alumna tener un pack y una cuota a la vez?',
+    q: '¿Puede un cliente tener un pack y una cuota a la vez?',
     a: 'Sí, y es más común de lo que parece: la cuota mensual para el mat y un pack suelto para el reformer, por ejemplo. Cada plan cubre los tipos de clase que le digas, y al reservar se usa el que corresponda.',
   },
   {
@@ -27,10 +27,10 @@ const FAQ = [
   },
   {
     q: '¿Qué es exactamente un lugar fijo?',
-    a: 'Un hueco reservado a nombre de una alumna en un día, hora y sala concretos — y en un reformer concreto si trabajás con mapa de puestos. Sus reservas se crean solas cada semana, sin que tenga que entrar a reservar.',
+    a: 'Un hueco reservado a nombre de un cliente en un día, hora y sala concretos — y en un reformer concreto si trabajás con mapa de puestos. Sus reservas se crean solas cada semana, sin que tenga que entrar a reservar.',
   },
   {
-    q: '¿Y si una alumna con lugar fijo no puede venir un día?',
+    q: '¿Y si un cliente con lugar fijo no puede venir un día?',
     a: 'Cancela como cualquier reserva y se le genera una recuperación: un crédito para otra clase, con fecha de caducidad. Es distinto de devolverle una sesión al pack, porque así queda claro qué pagó ella y qué le concediste vos.',
   },
   {
@@ -62,7 +62,7 @@ export default function BonosPage() {
         <CuatroModelos />
         <p>
           Que convivan importa porque la alternativa —forzar a todo el mundo al mismo modelo— es la vía rápida a perder a
-          quien no encaja. La alumna que solo puede venir cada quince días no quiere una mensualidad, y si se la impones se
+          quien no encaja. El cliente que solo puede venir cada quince días no quiere una mensualidad, y si se la impones se
           va.
         </p>
       </Seccion>
@@ -76,7 +76,7 @@ export default function BonosPage() {
           columnas={2}
           items={[
             { titulo: 'Validez en días', body: 'Un pack de 10 que caduca a los 90 días desde la compra. O sin caducidad, si preferís.' },
-            { titulo: 'Topes semanal y mensual', body: 'Limitá cuántas clases reserva una alumna por semana y, en las cuotas mensuales, por mes natural. Podés activar ambos límites.' },
+            { titulo: 'Topes semanal y mensual', body: 'Limitá cuántas clases reserva un cliente por semana y, en las cuotas mensuales, por mes natural. Podés activar ambos límites.' },
             { titulo: 'Tipos de clase que cubre', body: 'El «Pack 10 Reformer» que no sirve para mat. Si no acotas nada, cubre todo.' },
             { titulo: 'Pausa de membresía', body: 'Sin cobrar o con una cuota de mantenimiento. La fecha de fin se alarga para que los días parados no se pierdan.' },
           ]}
@@ -95,7 +95,7 @@ export default function BonosPage() {
 
       <Seccion id="plaza-fija" titulo="El lugar fijo: el modelo que casi nadie modela">
         <p>
-          Es probablemente el formato más español y el peor cubierto por el software internacional. Una alumna no reserva
+          Es probablemente el formato más español y el peor cubierto por el software internacional. Un cliente no reserva
           cada semana: <strong>tiene su sitio</strong>, y la conversación con el estudio va de qué pasa cuando falta, no de
           si le queda lugar.
         </p>
@@ -106,7 +106,7 @@ export default function BonosPage() {
         </p>
         <Limite titulo="Una recuperación no es dinero, y por eso caduca">
           Se concede como crédito con fecha de caducidad, no como sesión devuelta al pack. La diferencia es práctica: sin
-          caducidad se acumulan durante años y acabás con alumnas que tienen derecho a doce clases que nadie recuerda haber
+          caducidad se acumulan durante años y acabás con clientes que tienen derecho a doce clases que nadie recuerda haber
           concedido.
         </Limite>
       </Seccion>
@@ -114,7 +114,7 @@ export default function BonosPage() {
       <Seccion id="caducidades" titulo="Vacaciones, festivos y el cierre de agosto">
         <p>
           Cerrás una semana y de repente tenés un problema administrativo: nadie debería perder días de pack por un cierre
-          tuyo, pero tampoco vas a entrar en cincuenta fichas de una en una. Seleccionás a las alumnas y amplías la
+          tuyo, pero tampoco vas a entrar en cincuenta fichas de una en una. Seleccionás a los clientes y amplías la
           caducidad de todas a la vez, los días que decidas.
         </p>
         <Rejilla
@@ -126,7 +126,7 @@ export default function BonosPage() {
           ]}
         />
         <p>
-          Para el caso de una sola alumna que se va de viaje o se lesiona hay algo mejor que ampliar: <strong>pausar su
+          Para el caso de una sola cliente que se va de viaje o se lesiona hay algo mejor que ampliar: <strong>pausar su
           membresía</strong>. Elegís cuándo vuelve y si le cobrás una cuota de mantenimiento; mientras dura no puede
           reservar y su plan se congela, con el máximo de días que vos marques.{' '}
           <Link href="/ayuda/bonos/pausar-la-membresia">Cómo funciona la pausa</Link>.
@@ -137,7 +137,7 @@ export default function BonosPage() {
         <p>
           Definir el plan es la mitad; la otra es que el dinero entre sin que persigas a nadie.{' '}
           {ES
-            ? 'Las cuotas se renuevan y se cobran solas con la tarjeta guardada, los packs se pueden comprar desde el portal de la alumna, y todo lo que se cobra —salvo el efectivo— genera su factura: la facturación viene encendida.'
+            ? 'Las cuotas se renuevan y se cobran solas con la tarjeta guardada, los packs se pueden comprar desde el portal del cliente, y todo lo que se cobra —salvo el efectivo— genera su factura: la facturación viene encendida.'
             : 'Cuando toca renovar, a la alumna le llega el aviso y paga desde su app con Mercado Pago; los packs también se compran desde ahí, y desde cada cobro emitís la factura electrónica de ARCA.'}
         </p>
         <p>

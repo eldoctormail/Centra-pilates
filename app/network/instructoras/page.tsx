@@ -10,8 +10,8 @@ import { LEGAL } from '@/lib/legal-info';
 // [ciudad] y [ciudad]/[especialidad]) — esta página solo resuelve el
 // filtro desde la querystring, como antes.
 export const metadata: Metadata = {
-  title: 'Instructoras de Pilates y Yoga | Centra Network',
-  description: 'Encontrá instructoras de Pilates y Yoga disponibles cerca de vos. Filtrá por especialidad, ubicación y disponibilidad.',
+  title: 'Instructores de Pilates y Yoga | Centra Network',
+  description: 'Encontrá instructores de Pilates y Yoga disponibles cerca de vos. Filtrá por especialidad, ubicación y disponibilidad.',
   // Canonical fijo a la ruta sin querystring: los filtros (?ciudad=/?especialidades=)
   // no deben indexarse como páginas propias — mismo contenido, mismo destino.
   alternates: { canonical: `${LEGAL.url}/network/instructoras` },
@@ -32,7 +32,7 @@ export default async function MarketplaceInstructorasPage({
     <MarketplaceLayout
       filtro={filtro}
       tituloCiudad={filtro.ciudad}
-      migasPan={[{ name: 'Instructoras', item: `${LEGAL.url}/network/instructoras` }]}
+      migasPan={[{ name: 'Instructores', item: `${LEGAL.url}/network/instructoras` }]}
     />
   );
 }

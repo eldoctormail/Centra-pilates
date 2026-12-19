@@ -28,7 +28,7 @@ const ROWS: ComparativaRow[] = [
   { feature: 'Sin permanencia', tentare: ['yes', 'Sí, mes a mes'], them: ['yes', 'Cancelás cuando quieras; surte efecto al final del periodo'] },
   { feature: 'Datos alojados en la UE', tentare: ['yes', 'Base de datos en la UE; algunos proveedores, fuera (ver privacidad)'], them: ['partial', 'Dice cumplir el RGPD; no consta el país'] },
   { feature: 'Elegir reformer al reservar', tentare: ['yes', 'Lugar por reformer si la sala tiene sus puestos definidos'], them: ['partial', 'No consta en su web pública'] },
-  { feature: 'Sustitución de instructoras', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['partial', 'No consta en su web pública'] },
+  { feature: 'Sustitución de instructores', tentare: ['yes', 'Propone candidatas y contacta con tu visto bueno; autónoma en el plan gratis, Estudio y Cadena, o con un complemento de 12 €/mes'], them: ['partial', 'No consta en su web pública'] },
   // Ejes añadidos el 29-sep-2026 (flowstark.com y flowstark.com/centros-yoga-y-pilates,
   // revisadas esa fecha). Flowstark se centra en cobros y suscripciones, no en
   // reservas de clase con sala — de ahí que estos cuatro ejes no consten.
@@ -56,7 +56,7 @@ const RESUMEN: ResumenCompetidor = {
   precio: 'Gratis hasta 50 clientes o 19 €/mes + impuestos',
   permanencia: 'Cancelás cuando quieras',
   destacado: { etiqueta: 'Reservas de clases', suyo: 'No consta: es una herramienta de cobros', nuestro: 'Reservas con lugar por reformer y lista de espera' },
-  respuesta: <>Flowstark resuelve los cobros recurrentes, pero un estudio de Pilates necesita además reservas con sala y reformer, packs, lugares fijos y alguien que cubra la clase cuando falla una instructora. Si querés todo eso en un solo programa, la alternativa es Centra: gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.</>,
+  respuesta: <>Flowstark resuelve los cobros recurrentes, pero un estudio de Pilates necesita además reservas con sala y reformer, packs, lugares fijos y alguien que cubra la clase cuando falla un instructor. Si querés todo eso en un solo programa, la alternativa es Centra: gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.</>,
 };
 
 const ANALISIS: SeccionAnalisis[] = [
@@ -64,7 +64,7 @@ const ANALISIS: SeccionAnalisis[] = [
     titulo: 'Cobrar es una parte; gestionar el estudio es todo lo demás',
     cuerpo: (
       <>
-        <p>Con una herramienta solo de cobros, las reservas, el horario y las bajas de las instructoras siguen en otro sitio, y casi siempre en WhatsApp. Centra junta las reservas con lugar por reformer, los packs y cuotas, los lugares fijos y los cobros automáticos con reintentos y remesa SEPA. <Link href="/funcionalidades">Ver todo lo que hace</Link>.</p>
+        <p>Con una herramienta solo de cobros, las reservas, el horario y las bajas de los instructores siguen en otro sitio, y casi siempre en WhatsApp. Centra junta las reservas con lugar por reformer, los packs y cuotas, los lugares fijos y los cobros automáticos con reintentos y remesa SEPA. <Link href="/funcionalidades">Ver todo lo que hace</Link>.</p>
       </>
     ),
   },

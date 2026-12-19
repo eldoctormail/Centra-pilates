@@ -225,7 +225,7 @@ export function textoTrasRepetir(r: ResultadoRepetir, destino: string): string {
     ? `${nombreMes(origen)} y ${nombreMes(destino)}`
     : nombreMes(destino);
   const sinInstr = (r.sinInstructora ?? 0) > 0
-    ? [r.sinInstructora === 1 ? '1 queda sin instructora: asignala en el calendario' : `${r.sinInstructora} quedan sin instructora: asignalas en el calendario`]
+    ? [r.sinInstructora === 1 ? '1 queda sin instructor: asignala en el calendario' : `${r.sinInstructora} quedan sin instructor: asignalas en el calendario`]
     : [];
   const base = r.creadas === 1 ? `1 clase creada en ${mes}` : `${r.creadas} clases creadas en ${mes}`;
   if (r.creadas === r.pedidas && r.fallidas === 0) return [base, ...sinInstr].join(' · ');

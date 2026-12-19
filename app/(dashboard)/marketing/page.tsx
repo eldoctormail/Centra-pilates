@@ -1172,7 +1172,7 @@ export default function MarketingPage() {
                 // `pct === null` NO es 0: sin códigos con límite no hay nada
                 // que medir, y un «0 %» se leería como «los emitiste y no los
                 // usó nadie». Misma regla que la probabilidad de aceptación de
-                // una instructora sin historial.
+                // una instructor sin historial.
                 {
                   label: 'Utilización',
                   value: utilizacion.pct === null ? '—' : `${utilizacion.pct}%`,
@@ -1342,7 +1342,7 @@ export default function MarketingPage() {
               Tenés activa <span className="font-semibold text-foreground">&quot;Ausencia de cliente&quot;</span> en
               Automatizaciones (Automatizaciones → días 7/14/25 sin venir). Se solapa con{' '}
               <span className="font-semibold text-foreground">&quot;{confirmarSolape?.nombre}&quot;</span>:
-              una socia inactiva podría recibir avisos de las dos.
+              un cliente inactivo podría recibir avisos de las dos.
             </p>
             <p>
               Podés tener ambas activas a la vez si lo preferís — el sistema evita que

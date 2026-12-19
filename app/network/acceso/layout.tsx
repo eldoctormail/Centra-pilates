@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 // Ver el comentario de app/network/crear-perfil/layout.tsx — mismo motivo.
 export const metadata: Metadata = {
   title: 'Acceso | Centra Network',
-  description: 'Entra en Centra Network: instructoras a su perfil, propietarias a su estudio.',
+  description: 'Entra en Centra Network: instructores a su perfil, propietarios a su estudio.',
   robots: { index: false, follow: false },
 };
 

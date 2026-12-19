@@ -49,22 +49,22 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: '¿Hay permanencia?',
-    a: 'No. Podés pagar mes a mes o por años, y cancelar cuando quieras. Tus datos son tuyos: podés exportar alumnas, historial y facturas en cualquier momento, también al irte.',
+    a: 'No. Podés pagar mes a mes o por años, y cancelar cuando quieras. Tus datos son tuyos: podés exportar clientes, historial y facturas en cualquier momento, también al irte.',
   },
   {
-    q: '¿Se quedan con una comisión de lo que cobro a mis alumnas?',
-    a: 'No. Centra no agrega ninguna comisión sobre tus cobros ni tiene un marketplace donde competir por tus clientas. ' + (ES
+    q: '¿Se quedan con una comisión de lo que cobro a mis clientes?',
+    a: 'No. Centra no agrega ninguna comisión sobre tus cobros ni tiene un marketplace donde competir por tus clientes. ' + (ES
       ? 'Lo que sí pagás es la comisión de Stripe por procesar cada pago, que es de Stripe y la ves en su propio panel.'
       : 'Lo que sí pagás es la comisión de Mercado Pago por procesar cada pago, que es de Mercado Pago y la ves en su propio panel.'),
   },
   {
     q: `¿Qué pasa si supero las ${GRATIS_RESERVAS_MES} reservas al mes del plan Founding Studio?`,
     // Getter: los precios se editan desde /interno/precios.
-    get a() { return `Seguís en ${PLAN_INFO.BASE.nombre} por ${precio(precioFoundingPago())} al mes, con IVA incluido y sin tope de alumnas ni de reservas; con ese plan, ${complementosDePago()} van aparte, como complementos. Tenés ${GRATIS_MARGEN_DIAS} días para pasarte; si no, se cierra el panel y la app de tus alumnas sigue funcionando. Las reservas se cuentan sobre los últimos 30 días, y si tenés varios estudios en el plan gratis, se suman. En el plan gratis, la redacción con IA tiene además un tope de 40 usos al día.`; },
+    get a() { return `Seguís en ${PLAN_INFO.BASE.nombre} por ${precio(precioFoundingPago())} al mes, con IVA incluido y sin tope de clientes ni de reservas; con ese plan, ${complementosDePago()} van aparte, como complementos. Tenés ${GRATIS_MARGEN_DIAS} días para pasarte; si no, se cierra el panel y la app de tus clientes sigue funcionando. Las reservas se cuentan sobre los últimos 30 días, y si tenés varios estudios en el plan gratis, se suman. En el plan gratis, la redacción con IA tiene además un tope de 40 usos al día.`; },
   },
   {
     q: '¿Y si un mes falla el cobro de mi suscripción?',
-    a: 'No se corta el servicio a la primera. Mientras el pago está en reintento el estudio sigue funcionando, para que un problema puntual de tarjeta no deje a tus alumnas sin poder reservar.',
+    a: 'No se corta el servicio a la primera. Mientras el pago está en reintento el estudio sigue funcionando, para que un problema puntual de tarjeta no deje a tus clientes sin poder reservar.',
   },
   {
     q: '¿La migración desde otra plataforma cuesta aparte?',
@@ -120,7 +120,7 @@ export default function PreciosPage() {
             {PLAN_INFO.ESTUDIO.nombre}, que los incluye, y{' '}
             {precio(PLAN_INFO.CADENA.precioMes)} en el plan {PLAN_INFO.CADENA.nombre} (dos o más centros bajo la misma marca).
             Los precios son públicos, con IVA incluido y sin permanencia. Centra no agrega ninguna comisión sobre lo que
-            cobrás a tus alumnas: solo pagás la de {ES ? 'Stripe' : 'Mercado Pago'} por procesar cada cobro online, que es de {ES ? 'Stripe' : 'Mercado Pago'}. Traer
+            cobrás a tus clientes: solo pagás la de {ES ? 'Stripe' : 'Mercado Pago'} por procesar cada cobro online, que es de {ES ? 'Stripe' : 'Mercado Pago'}. Traer
             tus datos desde otra plataforma no se cobra aparte.
           </p>
         </section>

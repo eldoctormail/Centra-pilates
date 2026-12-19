@@ -953,7 +953,7 @@ export function PanelTipoClase({
               {/* NIVEL 4 — instructoras / Network */}
               <SeccionPlegable
                 titulo="Equipo y sustituciones"
-                ayuda="Solo entra en juego cuando te falta instructora para esta clase y querés que Centra te sugiera a alguien de fuera de tu equipo."
+                ayuda="Solo entra en juego cuando te falta instructor para esta clase y querés que Centra te sugiera a alguien de fuera de tu equipo."
                 fichas={[{
                   texto: form.especialidadNetwork
                     ? `Buscá ${ESPECIALIDAD_LABEL[form.especialidadNetwork]} en Network`
