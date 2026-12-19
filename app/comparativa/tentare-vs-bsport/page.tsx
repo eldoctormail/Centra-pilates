@@ -88,7 +88,7 @@ const ANALISIS: SeccionAnalisis[] = [
     cuerpo: (
       <>
         <p>En un estudio de reformer no vendés clases: vendés una máquina a una hora. Centra lo gestiona así: cada sala con su aforo, cada reformer con su lugar, lugares fijos para los clientes de siempre y una <Link href="/funcionalidades/lista-de-espera">lista de espera</Link> que ofrece sola el lugar que se libera.</p>
-        <p>Cuando un instructor avisa de que no puede, Centra busca quién la cubre según su disponibilidad, la contacta y avisa a los clientes del cambio: <Link href="/funcionalidades/sustituciones">así funcionan los sustituciones</Link>. Y los cobros entran directos a tu cuenta, con tarjeta o domiciliación SEPA, con reintentos cuando una tarjeta falla.</p>
+        <p>Cuando un instructor avisa de que no puede, Centra busca quién la cubre según su disponibilidad, la contacta y avisa a los clientes del cambio: <Link href="/funcionalidades/sustituciones">así funcionan las sustituciones</Link>. Y los cobros entran directos a tu cuenta, con tarjeta o domiciliación SEPA, con reintentos cuando una tarjeta falla.</p>
       </>
     ),
   },

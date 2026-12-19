@@ -363,7 +363,7 @@ export async function POST(req: NextRequest) {
 
   if (aInsertar.length === 0 && omitidasPorSolape > 0) {
     return errorPeticion(
-      `No se ha creado ninguna clase: las ${omitidasPorSolape} se pisan con otras en la mismo sala o con el mismo instructor. Corregí esas filas y volvé a subir el archivo.`,
+      `No se ha creado ninguna clase: las ${omitidasPorSolape} se pisan con otras en la misma sala o con el mismo instructor. Corregí esas filas y volvé a subir el archivo.`,
       422, { errores: errores.slice(0, MAX_ERRORES_DEVUELTOS), omitidasPorSolape, tiposCreados: 0 },
     );
   }

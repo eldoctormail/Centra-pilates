@@ -25,7 +25,7 @@ export const MENSAJES_ENVIO_GESTORIA = {
   sinPermiso: 'Solo el propietario o recepción pueden enviar el cierre a la gestoría.',
   emailInvalido: 'Introduce un email de gestoría válido',
   sinEmailGuardado: 'Todavía no hay un email de gestoría guardado. Pedí al propietario que lo configure enviando el primer cierre.',
-  soloPropietariaCambia: 'Solo propietario puede cambiar el email de el gestoría. Envialo al email que ya está guardado.',
+  soloPropietariaCambia: 'Solo propietario puede cambiar el email de la gestoría. Envialo al email que ya está guardado.',
 } as const;
 
 export type DecisionEnvioGestoria =

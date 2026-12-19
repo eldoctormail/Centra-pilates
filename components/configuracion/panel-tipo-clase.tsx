@@ -383,7 +383,7 @@ export function PanelTipoClase({
 
                 <Campo
                   label="¿Cuántos clientes caben?"
-                  ayuda="Los lugares con los que sale cada sesión. Si lo dejás vacío se usan los de la sala donde la programes."
+                  ayuda="Los lugares con las que sale cada sesión. Si lo dejás vacío se usan las de la sala donde la programes."
                 >
                   <Paso
                     value={form.aforoPorDefecto}

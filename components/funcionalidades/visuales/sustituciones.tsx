@@ -105,7 +105,7 @@ export function EscaladoEnElTiempo() {
           En autónomo, la anterior deja de ser la candidata activa y se avisa a la siguiente. En asistido, te avisa a vos para que decidas.
         </PasoVertical>
         <PasoVertical indice="!" titulo="Si se agota el top 3, avisá al propietario" color="#C2503A" ultimo>
-          Con los opciones sobre la mesa: volver al buscar, reprogramar o cancelar avisando al los clientes. Nunca te enteras al llegar al estudio.
+          Con las opciones sobre la mesa: volver a buscar, reprogramar o cancelar avisando al los clientes. Nunca te enteras al llegar al estudio.
         </PasoVertical>
       </div>
     </PanelClaro>

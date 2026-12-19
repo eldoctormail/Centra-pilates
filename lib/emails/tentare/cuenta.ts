@@ -169,7 +169,7 @@ export function correoDatosBorrados(p: { estudioNombre: string; fecha: string })
     parrafos: [
       `El ${p.fecha} borramos de Centra los datos personales de los clientes y del equipo de ${p.estudioNombre}: sus fichas quedan anonimizadas, y se han borrado la salud, las notas, los mensajes, las credenciales de las integraciones y las copias de seguridad.`,
     ],
-    nota: 'Conservamos bloqueados, solo durante el plazo que marca el ley, las facturas, los recibos, los registros de facturación y los mandatos SEPA. Este correo es el confirmación del borrado: guardalo si lo necesitás.',
+    nota: 'Conservamos bloqueados, solo durante el plazo que marca la ley, las facturas, los recibos, los registros de facturación y los mandatos SEPA. Este correo es la confirmación del borrado: guardalo si lo necesitás.',
     motivo: `Te escribimos porque sos el propietario de ${p.estudioNombre} en Centra.`,
   });
 }

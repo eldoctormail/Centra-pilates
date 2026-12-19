@@ -425,8 +425,8 @@ export default function SustitucionesPage() {
                 <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
                   <Users size={14} className="shrink-0" aria-hidden />
                   {avisar
-                    ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'
-                    : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'}
+                    ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o la gerencia.'
+                    : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o la gerencia.'}
                 </p>
               )}
             </div>
@@ -452,8 +452,8 @@ export default function SustitucionesPage() {
         <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
           <Users size={14} className="shrink-0" aria-hidden />
           {avisar
-            ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'
-            : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o el gerencia.'}
+            ? 'Centra avisa a sus clientes por email y en su app cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o la gerencia.'
+            : 'Centra no avisa a los clientes cuando se cubre, se mueve o se cancela una clase. Lo decide el propietario o la gerencia.'}
         </p>
       ))}
 

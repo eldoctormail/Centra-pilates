@@ -85,7 +85,7 @@ export default function ClasesRecurrentesPage() {
           items={[
             {
               titulo: 'Editar desde una fecha',
-              body: 'Cambiás el instructor o el sala a partir del 1 de octubre y se aplica a todas las siguientes, no a las que ya pasaron.',
+              body: 'Cambiás el instructor o la sala a partir del 1 de octubre y se aplica a todas las siguientes, no a las que ya pasaron.',
             },
             {
               titulo: 'Cancelar desde una fecha',

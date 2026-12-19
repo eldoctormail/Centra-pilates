@@ -28,7 +28,7 @@ const articulo: Articulo = {
     'buscar sustituta para una clase',
   ],
   respuesta:
-    'Para cubrir el baja de un instructor sin pasar el noche al teléfono necesitás tres cosas preparadas antes de que pase: quién puede dar cada formato y a qué horas, en qué orden avisarlas y cuánto esperar a cada una antes de pasar a el siguiente. Si el baja es médica y el instructor es tu empleada, del día 4 al 15 le pagás vos el 60 % de su base reguladora, y podés contratar a alguien con un contrato de sustitución.',
+    'Para cubrir la baja de un instructor sin pasar la noche al teléfono necesitás tres cosas preparadas antes de que pase: quién puede dar cada formato y a qué horas, en qué orden avisarlas y cuánto esperar a cada una antes de pasar a la siguiente. Si la baja es médica y el instructor es tu empleada, del día 4 al 15 le pagás vos el 60 % de su base reguladora, y podés contratar a alguien con un contrato de sustitución.',
   entradilla:
     'Son las once de la noche y un instructor te escribe que mañana no puede dar la clase de las nueve. Cubrirla no debería depender de cuántas compañeras te contesten al WhatsApp. Este es el protocolo, desde lo que conviene tener preparado hasta lo que dice la Seguridad Social si la baja es médica.',
   secciones: [
@@ -58,7 +58,7 @@ const articulo: Articulo = {
             '**El orden.** A quién avisar primero: quien mejor conoce a ese grupo, quien vive más cerca o quien menos horas lleva ese mes.',
             '**Un solo canal para avisar de la baja.** Si una avisa por WhatsApp, otra llama y otra lo dice en el grupo, alguna se pierde.',
             '**Lo que se le paga a la sustituta.** Que lo sepa antes de aceptar: si lo cobra como una clase suya o con un extra por avisar tarde.',
-            '**El mensaje a los clientes.** Escrito de antemano, en dos versiones: cambiá el instructor o se cancela el clase.',
+            '**El mensaje a los clientes.** Escrito de antemano, en dos versiones: cambiá el instructor o se cancela la clase.',
           ],
         },
       ],

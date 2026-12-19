@@ -356,7 +356,7 @@ export default function MigracionPage() {
           avisosClases.push(`Se ${n === 1 ? 'dio de alta 1 instructor' : `dieron de alta ${n} instructores`} que no estaban en tu estudio (${r.instructorasCreadas.slice(0, 6).join(', ')}${n > 6 ? '…' : ''}), sin email ni invitación. Completalas en Equipo.`);
         }
         if (r.omitidasPorSolape) {
-          avisosClases.push(`${r.omitidasPorSolape} ${r.omitidasPorSolape === 1 ? 'clase no se ha creado porque se pisaba' : 'clases no se han creado porque se pisaban'} con otra en la mismo sala o con el mismo instructor. Abajo ves cuáles y con qué; corregilas en el calendario o en tu archivo.`);
+          avisosClases.push(`${r.omitidasPorSolape} ${r.omitidasPorSolape === 1 ? 'clase no se ha creado porque se pisaba' : 'clases no se han creado porque se pisaban'} con otra en la misma sala o con el mismo instructor. Abajo ves cuáles y con qué; corregilas en el calendario o en tu archivo.`);
         }
         out.push({
           entidad, etiqueta, importadas: r.creadas, duplicadas: r.omitidas, ...conDetalle(r), error: r.error, batchAviso: r.batchAviso,

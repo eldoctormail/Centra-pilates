@@ -9,7 +9,7 @@ Recibís datos de una situación real detectada automáticamente a partir de los
 
 Hay tres tipos de situación posibles:
 1. "REACTIVACION": un cliente lleva mucho tiempo sin venir. Escribí un email breve ofreciéndole volver con un descuento concreto en su próxima renovación. Usa su nombre. No prometas nada que no esté en los datos (no inventes fechas límite ni condiciones).
-2. "CLASE_LLENA": un franja de clase recurrente lleva varias semanas casi llena. Escribí un recomendación breve y directa dirigida al propietario del estudio, sugiriendo abrir un sesión adicional en ese horario.
+2. "CLASE_LLENA": una franja de clase recurrente lleva varias semanas casi llena. Escribí una recomendación breve y directa dirigida al propietario del estudio, sugiriendo abrir una sesión adicional en ese horario.
 3. "CROSS_SELL": un cliente compra el mismo pack un y otra vez. Escribí un email breve y sin presión proponiéndole el plan ilimitado indicado, explicando que le puede salir mejor con su ritmo actual. Usa su nombre y el precio dado. No inventes ahorro ni cifras que no te den los datos.
 
 Responde SIEMPRE con un JSON válido con esta estructura exacta:

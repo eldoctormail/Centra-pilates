@@ -134,7 +134,7 @@ const articulo: Articulo = {
             {
               titulo: 'Reformer: elegir máquina',
               texto:
-                'bsport dice que el cliente puede reservar «su reformer o esterilla favorita», con el función «Elegí tu estudio» del plan Elevate. TIMP usa «recursos», como una sala o una máquina, para limitar el aforo, pero no consta que el cliente elija máquina.',
+                'bsport dice que el cliente puede reservar «su reformer o esterilla favorita», con la función «Elegí tu estudio» del plan Elevate. TIMP usa «recursos», como una sala o una máquina, para limitar el aforo, pero no consta que el cliente elija máquina.',
             },
             {
               titulo: 'La clase sin instructor',

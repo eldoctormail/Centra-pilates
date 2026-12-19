@@ -40,7 +40,7 @@ const articulo: Articulo = {
         {
           t: 'pasos',
           items: [
-            { titulo: 'Horario y aforo', texto: '¿Qué clases doy, a qué hora, en qué sala, con cuántos lugares y quién los da? Es la base de todo lo demás.' },
+            { titulo: 'Horario y aforo', texto: '¿Qué clases doy, a qué hora, en qué sala, con cuántos lugares y quién las da? Es la base de todo lo demás.' },
             { titulo: 'Reservas y cancelaciones', texto: '¿Quién viene a cada clase, hasta cuándo puede cancelar sin perder la sesión y qué pasa con el lugar que se libera?' },
             { titulo: 'Packs, cuotas y cobros', texto: '¿Qué vendés, cuánto cuesta cada sesión, cuándo caduca y cómo entra el dinero sin perseguir a nadie?' },
             { titulo: 'Equipo', texto: '¿Quién puede dar cada clase, cuánto te cuesta y qué hacés cuando alguien no puede venir?' },

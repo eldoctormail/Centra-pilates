@@ -165,7 +165,7 @@ export const GUIAS: Guia[] = [
     slug: 'reservas-en-tu-web',
     titulo: 'Por qué mandar al cliente a otra web te cuesta reservas',
     tituloSeo: 'Reservas en tu web: widget, plugin o API | Centra',
-    descripcionSeo: 'Cuando cliente sale de tu web para reservar, casi siempre no vuelve. Qué perdés con el redirección y qué opciones hay: widget, plugin de WordPress o API.',
+    descripcionSeo: 'Cuando cliente sale de tu web para reservar, casi siempre no vuelve. Qué perdés con la redirección y qué opciones hay: widget, plugin de WordPress o API.',
     resumen: 'El cliente que sale de tu web para reservar, casi siempre no vuelve. Qué se pierde y qué opciones tenés: widget, plugin o API.',
     categoria: 'software',
     seccion: 'Software y web',

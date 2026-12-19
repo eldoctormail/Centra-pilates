@@ -176,8 +176,8 @@ export function prepararClase(input: EntradaClase, c: CatalogoClase, ahoraMs: nu
   if (cierre) return no(`El estudio está cerrado ese día${cierre.motivo ? ` (${cierre.motivo})` : ''}. Preguntá otro día.`);
 
   const choques = detectarConflictos({ salaId: sala.id, instructorId, inicio, fin }, [...c.existentes]);
-  if (choques.sala.length) return no(`${sala.nombre} ya está ocupada de ${choques.sala.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otro hora u otro sala.`);
-  if (choques.instructor.length) return no(`Ese instructor ya da clase de ${choques.instructor.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otro hora u otro instructor.`);
+  if (choques.sala.length) return no(`${sala.nombre} ya está ocupada de ${choques.sala.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otra hora u otra sala.`);
+  if (choques.instructor.length) return no(`Ese instructor ya da clase de ${choques.instructor.map(s => textoHora(s.inicio, s.fin)).join(' y ')}. Preguntá otra hora u otro instructor.`);
   if (instructorId && c.bloqueosInstructora.some(b => bloqueada(b, inicio, fin))) return no('Ese instructor no está disponible ese día (ausencia o bloqueo). Preguntá otro día u otro instructor.');
 
   const avisos: string[] = [];
@@ -327,7 +327,7 @@ export function prepararCita(input: EntradaCita, c: CatalogoCita, ahoraMs: numbe
   if (fechaEnZona(fin) !== input.fecha) return no('El turno terminaría pasada la medianoche: pregunta una hora más temprana.');
   if (cierreDeFecha(input.fecha, c.cierres)) return no('El estudio está cerrado ese día. Preguntá otro día.');
   const choque = c.ocupada.filter(o => Date.parse(o.inicio) < Date.parse(fin) && Date.parse(inicio) < Date.parse(o.fin));
-  if (choque.length) return no(`Ese instructor ya tiene algo de ${choque.map(o => textoHora(o.inicio, o.fin)).join(' y ')}. Preguntá otro hora.`);
+  if (choque.length) return no(`Ese instructor ya tiene algo de ${choque.map(o => textoHora(o.inicio, o.fin)).join(' y ')}. Preguntá otra hora.`);
   if (c.bloqueosInstructora.some(b => bloqueada(b, inicio, fin))) return no('Ese instructor no está disponible ese día (ausencia o bloqueo). Preguntá otro día u otro instructor.');
   const tipo = TIPOS_CITA[input.tipo];
   return {
