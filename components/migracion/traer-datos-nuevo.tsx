@@ -114,7 +114,7 @@ export function PasosMigracion({ esPropietaria }: { esPropietaria: boolean }) {
 // (`CAMPOS_*` de lib/csv.ts) y de dónde acaba cada cosa: si un importador cambia
 // lo que trae, esta frase cambia con él.
 const QUE_TRAE: Record<EntidadMigracion, { tono: Tono; Icono: ElementType; texto: string }> = {
-  socias: { tono: 'magenta', Icono: Users, texto: 'Con su email, teléfono, NIF, dirección y fecha de alta.' },
+  socias: { tono: 'magenta', Icono: Users, texto: 'Con su email, teléfono, DNI/CUIT, dirección y fecha de alta.' },
   membresias: { tono: 'verde', Icono: Ticket, texto: 'La tarifa de cada una, las sesiones que le quedan y sus fechas, emparejadas con tus tarifas.' },
   clases: { tono: 'azul', Icono: CalendarDays, texto: 'Tu horario, semanal o por fechas, con instructor, sala y aforo.' },
   reservas: { tono: 'indigo', Icono: CalendarCheck, texto: 'Quién va a cada clase, y si asistió o canceló.' },

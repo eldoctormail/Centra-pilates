@@ -103,7 +103,7 @@ export function facturaEmitida(row: { verifactu_hash: string | null; verifactu_s
   return !!row.verifactu_hash || (row.verifactu_seq == null && !!row.numero_completo);
 }
 
-const MENSAJE_FALTA_NIF = 'Configurá un NIF fiscal válido en Configuración → Cobros y facturas → Datos fiscales e IVA antes de emitir facturas (el actual está vacío o es de relleno).';
+const MENSAJE_FALTA_NIF = 'Configurá un CUIT válido en Configuración → Cobros y facturas → Datos fiscales e IVA antes de emitir facturas (el actual está vacío o es de relleno).';
 
 const COLS_SELLO = 'id, verifactu_hash, verifactu_prev_hash, verifactu_ts, verifactu_seq, numero_completo, fecha_emision, receptor_nombre, receptor_nif, base_imponible, tipo_iva, cuota_iva, total';
 
@@ -259,7 +259,7 @@ export async function sellarFacturaDeRecibo(
         // detecta AQUÍ, antes de transmitir, en vez de solo al recibir el
         // rechazo días después.
         if (receptorNIFCalc && !nifEmisorValido(receptorNIFCalc)) {
-          Sentry.captureMessage('Veri*Factu: NIF de receptor con formato dudoso al sellar', {
+          Sentry.captureMessage('Veri*Factu: DNI/CUIT de receptor con formato dudoso al sellar', {
             level: 'warning',
             tags: { area: 'verifactu', studio: studioId },
             // El NIF no viaja a Sentry: con el socioId basta para localizarlo.

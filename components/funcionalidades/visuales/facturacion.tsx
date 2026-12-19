@@ -87,7 +87,7 @@ export function LoQueLlevaLaFactura() {
         {[
           ['Número correlativo', 'Serie por estudio, sin saltos ni duplicados'],
           ['Desglose de IVA', 'Base, cuota y total'],
-          ['Datos del emisor', 'NIF validado antes de sellar'],
+          ['Datos del emisor', 'CUIT validado antes de sellar'],
         ].map(([t, d]) => (
           <div key={t} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
             <span style={{ flexShrink: 0, width: 18, height: 18, borderRadius: 5, background: 'rgba(217,194,158,.16)', color: '#BFDCCB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, marginTop: 2 }}>✓</span>

@@ -215,8 +215,8 @@ const LINEAS: DefLinea[] = [
     uno: 'Una denuncia de la app por revisar', varios: n => `${n} denuncias de la app por revisar` },
   // Lo primero que tiene que poner: sin NIF, ningún cobro saca su factura.
   { id: 'facturasSinNif', bandeja: 'decidir', href: '/configuracion?tab=cobros#datos-fiscales',
-    uno: 'Falta el NIF del estudio: sin él tus cobros no sacan factura',
-    varios: n => `Falta el NIF del estudio: ${n} cobros sin su factura` },
+    uno: 'Falta el CUIT del estudio: sin él tus cobros no sacan factura',
+    varios: n => `Falta el CUIT del estudio: ${n} cobros sin su factura` },
   // Se pasó de 150 reservas al mes: el diálogo de felicitación sale una sola vez y se
   // puede cerrar con «Ahora no», así que esto es lo que queda a la vista hasta que
   // elija plan o vuelva a estar por debajo. Su `n` es 1; el texto lleva los días.

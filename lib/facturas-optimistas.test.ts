@@ -57,9 +57,9 @@ test('sellarFacturaYActualizar revierte la factura optimista y avisa al usuario 
   );
 });
 
-test('el aviso de NIF inválido de sellar-factura-server llega hasta el toast (no se pierde en el camino)', () => {
+test('el aviso de CUIT inválido de sellar-factura-server llega hasta el toast (no se pierde en el camino)', () => {
   const sellarServerSrc = readFileSync(new URL('./billing/sellar-factura-server.ts', import.meta.url), 'utf-8');
-  assert.match(sellarServerSrc, /Configurá un NIF fiscal válido/);
+  assert.match(sellarServerSrc, /Configurá un CUIT válido/);
 
   // La ruta HTTP debe reenviar `r.error` tal cual en el body JSON de error.
   const routeSrc = readFileSync(new URL('../app/api/facturas/sellar/route.ts', import.meta.url), 'utf-8');

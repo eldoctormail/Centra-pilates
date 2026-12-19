@@ -72,7 +72,7 @@ test('pago, tarjeta y SEPA tampoco se dan de alta desde el navegador', () => {
   for (const c of PAGO) assert.doesNotMatch(cuerpo, new RegExp(String.raw`\b${c}\s*:`), `socioToDb manda ${c} en el alta`);
 });
 
-test('el NIF lo escribe el servidor, con el permiso de datos privados y acotado al estudio de la sesión', () => {
+test('el CUIT lo escribe el servidor, con el permiso de datos privados y acotado al estudio de la sesión', () => {
   const ruta = sinComentarios(leer('app/api/socios/[id]/nif/route.ts'));
   assert.match(ruta, /verificarSesionStaff\(req\)/);
   assert.match(ruta, /puedeVerDatosPrivadosSocia\(sesion\.rol\)/);

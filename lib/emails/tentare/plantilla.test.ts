@@ -138,7 +138,7 @@ test('solo clases para el celular, y ningún dominio que no le hayamos dado', ()
   const html = correoTentare(BASICO);
   const clases = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)));
   assert.deepEqual([...clases].sort(), ['h1-mobile', 'px-mobile', 'w-full']);
-  const hosts = new Set([...html.matchAll(/https?:\/\/([^/"'\s)]+)/g)].map(m => m[1]));
+  const hosts = new Set([...html.matchAll(/https?:\/\/([^\/"'\s)]+)/g)].map(m => m[1]));
   const descargas = [...hosts].filter(h => !h.includes('schemas.microsoft.com') && !h.includes('www.w3.org'));
   assert.deepEqual(descargas.sort(), ['app.example.com', 'www.tentare.app']);
   assert.ok(!/letterduck/i.test(html));

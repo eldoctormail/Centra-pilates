@@ -125,7 +125,7 @@ export const AVISO_VERIFACTU_APAGADO =
   'Tus facturas no se envían a la AEAT (Veri*Factu desactivado). Con el calendario publicado hoy, el reglamento de sistemas de facturación obliga desde el 1 de enero de 2027 a las sociedades y desde el 1 de julio de 2027 al resto. Confirmalo con tu asesoría.';
 
 export function fraseVerifactu(p: { nifEstudioValido: boolean; pendientesDeSellar: number; conVerifactu?: boolean }): string {
-  if (!p.nifEstudioValido) return 'No se están sacando facturas: falta el NIF fiscal del estudio.';
+  if (!p.nifEstudioValido) return 'No se están sacando facturas: falta el CUIT del estudio.';
   const base = p.conVerifactu === false
     ? 'Cada cobro saca su factura, numerada, al cobrarse.'
     : 'Cada factura se sella con su huella Veri*Factu al cobrarse.';

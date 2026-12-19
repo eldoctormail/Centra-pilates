@@ -38,7 +38,7 @@ test('automática con el ajuste apagado: no emite, y se lee como «desactivada»
   assert.deepEqual([r.ok, r.desactivada, r.omitida], [false, true, true]);
 });
 
-test('manual con el ajuste apagado: sale (llega a la guarda del NIF, no se frena antes)', async () => {
+test('manual con el ajuste apagado: sale (llega a la guarda del CUIT, no se frena antes)', async () => {
   const { admin, lecturas } = falso({ facturarAutomatico: false });
   const r = await sellarFacturaDeRecibo(admin, { ...P, origen: 'manual' });
   assert.equal(r.omitida, undefined);

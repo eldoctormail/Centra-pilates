@@ -5,7 +5,7 @@
 export interface IdentidadEstudio { nombre: string; razonSocial: string; nif: string; direccion: string }
 
 const CAMPOS: [keyof IdentidadEstudio, string][] = [
-  ['razonSocial', 'razón social'], ['nif', 'NIF'], ['direccion', 'domicilio'],
+  ['razonSocial', 'razón social'], ['nif', 'CUIT'], ['direccion', 'domicilio'],
 ];
 
 /** La identidad legal del estudio sale de SU ficha. Si falta algún dato no se inventa ni se rellena: no se acepta. */
@@ -54,7 +54,7 @@ export function constanciaAceptacion(a: AceptacionDpa, v: Pick<VersionDpa, 'vers
     ]),
     `Aceptado el: ${a.aceptada_en} (hora del servidor)`,
     `Aceptado por: ${a.firmante_nombre}, cargo declarado: ${a.firmante_cargo}`,
-    `Estudio: ${id.razonSocial ?? '—'} · NIF ${id.nif ?? '—'} · ${id.direccion ?? '—'}`,
+    `Estudio: ${id.razonSocial ?? '—'} · CUIT ${id.nif ?? '—'} · ${id.direccion ?? '—'}`,
     `Correo de la cuenta: ${a.email_firmante ?? '—'} (${a.email_verificado === true ? 'verificado' : a.email_verificado === false ? 'sin verificar' : 'sin dato'})`,
     `Autenticación de la sesión: ${a.nivel_autenticacion === 'aal2' ? 'con segundo factor (aal2)' : a.nivel_autenticacion === 'aal1' ? 'sin segundo factor (aal1)' : 'sin dato'}`,
     `Declaración de representación marcada: «${a.declaracion_representacion ?? 'no consta'}»`,

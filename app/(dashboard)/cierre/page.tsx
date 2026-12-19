@@ -225,7 +225,7 @@ function CierreDeAnoPage() {
 
   // ── Exportar ─────────────────────────────────────────────────────────────────
   const descargarCsv = () => {
-    const headers = ['Fecha', 'Nº factura', 'Origen', 'Cliente', 'NIF', 'Base imponible', 'Tipo IVA', 'Cuota IVA', 'Total'];
+    const headers = ['Fecha', 'Nº factura', 'Origen', 'Cliente', 'DNI/CUIT', 'Base imponible', 'Tipo IVA', 'Cuota IVA', 'Total'];
     const rows = cierre.lineas.map((l: CierreLinea) => [
       l.fecha, l.numero ?? '', l.origen === 'FACTURA' ? 'Factura Centra' : 'Manual', l.nombre, l.nif ?? '',
       l.base.toFixed(2), String(l.tipoIva), l.cuota.toFixed(2), l.total.toFixed(2),
@@ -633,7 +633,7 @@ function CierreDeAnoPage() {
                 <Input id="cm-cliente" value={form.cliente} onChange={e => setForm(f => ({ ...f, cliente: e.target.value }))} placeholder="Nombre o empresa" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="cm-nif">NIF (opcional)</Label>
+                <Label htmlFor="cm-nif">DNI/CUIT (opcional)</Label>
                 <Input id="cm-nif" value={form.nif} onChange={e => setForm(f => ({ ...f, nif: e.target.value }))} placeholder="Para el 347" />
               </div>
             </div>
@@ -788,7 +788,7 @@ function CierreDeAnoPage() {
       )}
 
       <p className="text-xs text-muted-foreground/80 leading-relaxed max-w-3xl">
-        <b className="text-muted-foreground">De dónde sale cada dato:</b> se calcula en vivo a partir de tus facturas emitidas en Centra (base imponible, tipo y cuota de IVA, fecha, NIF y sello Verifactu) más los ingresos que agregás a mano. Centra <b>no</b> presenta impuestos ni sustituye a tu asesor: registra ingresos, no gastos ni IVA soportado.
+        <b className="text-muted-foreground">De dónde sale cada dato:</b> se calcula en vivo a partir de tus facturas emitidas en Centra (base imponible, tipo y cuota de IVA, fecha, CUIT y sello Verifactu) más los ingresos que agregás a mano. Centra <b>no</b> presenta impuestos ni sustituye a tu asesor: registra ingresos, no gastos ni IVA soportado.
       </p>
 
       <ConfirmDialog

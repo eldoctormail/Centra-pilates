@@ -933,7 +933,7 @@ export function FormFacturacion({ onGuardado }: PropsFormularioCajon) {
       <BarraGuardar
         seccion="cobros"
         cambios={hayCambios(form, base) ? ['Facturación'] : []}
-        bloqueo={sinNif ? 'Poné un NIF válido en «Datos fiscales e IVA» para emitir facturas.' : bloqueoEnvio}
+        bloqueo={sinNif ? 'Poné un CUIT válido en «Datos fiscales e IVA» para emitir facturas.' : bloqueoEnvio}
         confirmar={confirmacionFacturacion(form.modo, base.modo, activadoAlgunaVez)}
         onGuardar={alGuardar}
         onDescartar={() => setForm(base)}

@@ -91,10 +91,10 @@ export const PASOS_RUTA: readonly PasoRuta[] = [
   {
     id: 'estudio', nivel: 'recomendada', icono: 'estudio', titulo: 'Tus datos y tu horario', minutos: 3, saltable: true,
     que: 'El nombre, la dirección y los datos fiscales de tu estudio, y las horas a las que abrís.',
-    porque: 'Salen en tus facturas y en la página de reservas. Sin NIF no se puede facturar ningún cobro.',
-    como: ['Revisá el nombre y la dirección que pusiste al crear el estudio.', 'Agregá tu razón social y tu NIF.', 'Si tenés varias sedes, abrilas después, desde tu suscripción.'],
+    porque: 'Salen en tus facturas y en la página de reservas. Sin CUIT no se puede facturar ningún cobro.',
+    como: ['Revisá el nombre y la dirección que pusiste al crear el estudio.', 'Agregá tu razón social y tu CUIT.', 'Si tenés varias sedes, abrilas después, desde tu suscripción.'],
     boton: { label: 'Poner mis datos', href: '/configuracion?tab=cobros#datos-fiscales' },
-    siSaltas: 'Podés recibir reservas sin NIF, pero no emitir facturas hasta ponerlo.',
+    siSaltas: 'Podés recibir reservas sin CUIT, pero no emitir facturas hasta ponerlo.',
     hecho: 'Ya tenés tus datos fiscales',
   },
   {

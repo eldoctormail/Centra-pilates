@@ -399,7 +399,7 @@ test('2g · Tienda sin cuenta (invitada) paga una clase: Customer de invitada y 
   sinRechazos(r, db);
   assert.equal(r.status, 200, contexto(r, db));
   assert.ok(unaPeticion('POST', '/v1/customers', r, db).idempotencia?.endsWith(':customer-v3'));
-  unaPeticion('POST', /^\/v1\/customers\/[^/]+$/, r, db);
+  unaPeticion('POST', /^\/v1\/customers\/[^\/]+$/, r, db);
   const pi = parametrosDe(unaPeticion('POST', '/v1/payment_intents', r, db));
   assert.equal(pi.amount, 1500);
 });

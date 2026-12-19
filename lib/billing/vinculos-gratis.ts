@@ -54,7 +54,7 @@ export const RETENCION_RASTRO_MESES = 18;
 /** Cómo se lee cada motivo en /interno. */
 export const TEXTO_MOTIVO: Record<MotivoVinculo, string> = {
   stripe: 'La misma cuenta de Stripe',
-  nif: 'El mismo NIF',
+  nif: 'El mismo CUIT',
   alumnas: 'Comparten la mayoría de sus clientes',
   dispositivo: 'Se dio de alta desde el mismo navegador',
   ip: 'Se dio de alta desde la misma conexión',

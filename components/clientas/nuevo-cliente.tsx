@@ -241,9 +241,9 @@ export function NuevoCliente({
                 <div className={cn(tarjetaCl, 'p-3 md:p-[14px]')}>
                   <label className={cajaCampoCl}>
                     <input className={campoFlotanteCl} placeholder=" " value={datos.nif} autoComplete="off" onChange={e => onCambiar({ nif: e.target.value })} />
-                    <span className={rotuloFlotanteCl}>NIF (opcional)</span>
+                    <span className={rotuloFlotanteCl}>DNI/CUIT (opcional)</span>
                   </label>
-                  <p className={ayudaCl}>Solo hace falta si vas a hacerle factura con su NIF. Se puede agregar más adelante.</p>
+                  <p className={ayudaCl}>Solo hace falta si vas a hacerle factura con su DNI/CUIT. Se puede agregar más adelante.</p>
                 </div>
               </Seccion>
             )}

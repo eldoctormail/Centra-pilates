@@ -137,7 +137,7 @@ export const CAPITULOS: CapituloGuia[] = [
       {
         titulo: 'No necesitás configurarlo todo para empezar',
         texto: FUNCIONES_DE_ESPANA
-          ? 'Para que un cliente reserve no hace falta ni Stripe ni tu NIF. Podés abrir hoy cobrando en el mostrador y dejar lo de cobrar por internet para cuando te apetezca.'
+          ? 'Para que un cliente reserve no hace falta ni Stripe ni tu CUIT. Podés abrir hoy cobrando en el mostrador y dejar lo de cobrar por internet para cuando te apetezca.'
           : 'Para que un cliente reserve no hace falta ni Mercado Pago ni tu CUIT. Podés abrir hoy cobrando en el mostrador y dejar lo de cobrar por internet para cuando te apetezca.',
       },
     ],
@@ -659,7 +659,7 @@ export const CAPITULOS: CapituloGuia[] = [
       'Cuándo se emite una factura sola y cuándo la hacés vos',
       'Cómo se le manda todo a la gestoría',
     ],
-    porQue: 'Centra emite la factura de cada cobro. Lo único que necesita es tu NIF. Veri*Factu (huella, QR y envío a la AEAT) va aparte y está desactivado de entrada.',
+    porQue: 'Centra emite la factura de cada cobro. Lo único que necesita es tu CUIT. Veri*Factu (huella, QR y envío a la AEAT) va aparte y está desactivado de entrada.',
     apartados: [
       {
         titulo: 'Con o sin Veri*Factu',
@@ -667,7 +667,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Lo que hace falta',
-        texto: 'Tu NIF y tu razón social, en la misma pantalla, en «Datos fiscales e IVA». El NIF se valida: uno de relleno no cuela. Sin él Centra cobra igual pero no emite ninguna factura, y te lo avisa en rojo en Facturas y en lo que espera tu visto bueno.',
+        texto: 'Tu CUIT y tu razón social, en la misma pantalla, en «Datos fiscales e IVA». El CUIT se valida: uno de relleno no cuela. Sin él Centra cobra igual pero no emite ninguna factura, y te lo avisa en rojo en Facturas y en lo que espera tu visto bueno.',
       },
       {
         titulo: 'Se emiten solas',
@@ -688,7 +688,7 @@ export const CAPITULOS: CapituloGuia[] = [
       { label: 'Ver mis facturas', href: '/cobros?tab=facturas' },
       { label: 'Cierre para la gestoría', href: '/cierre' },
     ],
-    consejo: 'Poné tu NIF antes de tu primera venta. Las facturas se numeran en orden y con fecha: rellenar hacia atrás lo que se cobró sin facturar es mucho más incómodo que dedicarle dos minutos hoy.',
+    consejo: 'Poné tu CUIT antes de tu primera venta. Las facturas se numeran en orden y con fecha: rellenar hacia atrás lo que se cobró sin facturar es mucho más incómodo que dedicarle dos minutos hoy.',
     pasos: ['estudio'],
   } : {
     id: 'facturar',

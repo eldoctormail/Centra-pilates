@@ -49,7 +49,7 @@ test('cobros sin factura: los de efectivo y los que se quedaron sin sellar, con 
 test('Veri*Factu en una frase que no promete el registro en la AEAT', () => {
   assert.equal(fraseVerifactu({ nifEstudioValido: true, pendientesDeSellar: 0 }), 'Cada factura se sella con su huella Veri*Factu al cobrarse.');
   assert.match(fraseVerifactu({ nifEstudioValido: true, pendientesDeSellar: 2 }), /2 cobros se quedaron sin factura al sellar/);
-  assert.match(fraseVerifactu({ nifEstudioValido: false, pendientesDeSellar: 0 }), /falta el NIF fiscal del estudio/);
+  assert.match(fraseVerifactu({ nifEstudioValido: false, pendientesDeSellar: 0 }), /falta el CUIT del estudio/);
   assert.doesNotMatch(fraseVerifactu({ nifEstudioValido: true, pendientesDeSellar: 0 }), /registrad|AEAT/);
   // Sin Veri*Factu no se promete huella.
   assert.doesNotMatch(fraseVerifactu({ nifEstudioValido: true, pendientesDeSellar: 0, conVerifactu: false }), /Veri\*Factu|huella/);

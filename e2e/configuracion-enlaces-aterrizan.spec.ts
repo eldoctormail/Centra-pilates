@@ -182,7 +182,7 @@ test.describe('Los enlaces a Configuración aterrizan donde dicen', () => {
     await expect(tituloSeccion(page, 'Cobros y facturas')).toBeVisible({ timeout: 30_000 });
     // Su fila, que abre su cajón aquí (15-sep, v2), no una que lleve a Mi estudio.
     await page.locator('#datos-fiscales').click({ timeout: 15_000 });
-    await expect(page.getByRole('textbox', { name: 'NIF / CIF' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('textbox', { name: 'CUIT' })).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('#fila-a-integraciones')).toBeAttached();
     await expect(page.getByText(/mientras terminamos de ordenarlo/)).toHaveCount(0);
 

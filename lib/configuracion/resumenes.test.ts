@@ -216,12 +216,12 @@ test('unir salta la parte que no cabe y sigue con las siguientes', () => {
 
 // ─── Revisa esto ──────────────────────────────────────────────────────────────
 
-test('el NIF: vacío o de relleno no emite facturas; con el control mal, se revisa', () => {
+test('el CUIT: vacío o de relleno no emite facturas; con el control mal, se revisa', () => {
   const nif = (valorNif: string | null) => avisosDeConfiguracion(con({ nif: valorNif as string }));
-  assert.deepEqual(nif('').map(a => [a.id, a.tono, a.etiqueta, a.seccion, a.ancla]), [['nif', 'problema', 'Falta el NIF', 'cobros', 'datos-fiscales']]);
-  assert.deepEqual(nif(null).map(a => a.etiqueta), ['Falta el NIF']);
-  assert.deepEqual(nif('B12345678').map(a => [a.tono, a.etiqueta]), [['problema', 'NIF no válido']]);
-  assert.deepEqual(nif('B12345670').map(a => [a.tono, a.etiqueta]), [['pendiente', 'Revisá el NIF']]);
+  assert.deepEqual(nif('').map(a => [a.id, a.tono, a.etiqueta, a.seccion, a.ancla]), [['nif', 'problema', 'Falta el CUIT', 'cobros', 'datos-fiscales']]);
+  assert.deepEqual(nif(null).map(a => a.etiqueta), ['Falta el CUIT']);
+  assert.deepEqual(nif('B12345678').map(a => [a.tono, a.etiqueta]), [['problema', 'CUIT no válido']]);
+  assert.deepEqual(nif('B12345670').map(a => [a.tono, a.etiqueta]), [['pendiente', 'Revisá el CUIT']]);
   assert.deepEqual(nif(NIF_BUENO), []);
   // Sin el campo, no se sabe: no se avisa.
   const sinNif = { ...ESTUDIO.studio };
@@ -283,7 +283,7 @@ test('«Revisá esto»: por prioridad, como mucho tres, y vacío si no hay nada'
   assert.deepEqual(resumenesDeConfiguracion(todo, 'MANAGER').estudio.estado, { tono: 'pendiente', etiqueta: 'Sin horario' });
 
   // Dos avisos en Cobros: la fila enseña el primero.
-  assert.deepEqual(resumenesDeConfiguracion(todo).cobros.estado, { tono: 'problema', etiqueta: 'Falta el NIF' });
+  assert.deepEqual(resumenesDeConfiguracion(todo).cobros.estado, { tono: 'problema', etiqueta: 'Falta el CUIT' });
   assert.deepEqual(resumenesDeConfiguracion(todo).estudio.estado, { tono: 'pendiente', etiqueta: 'Sin horario' });
 });
 
@@ -494,15 +494,15 @@ test('las sedes: cuántas y en cuál estás; sin cargar, nada', () => {
 
 // ─── Las filas de «Cobros y facturas» y «Alta de alumnas» ────────────────────
 
-test('datos fiscales: razón social, NIF e IVA; con el NIF mal, qué pasa con tus facturas y la pastilla de «Revisá esto»', () => {
+test('datos fiscales: razón social, CUIT e IVA; con el CUIT mal, qué pasa con tus facturas y la pastilla de «Revisá esto»', () => {
   assert.deepEqual(resumenDatosFiscales({ razonSocial: 'Pilates Centro SL', nif: NIF_BUENO, ivaPorDefecto: 21 }), { valor: `Pilates Centro SL · ${NIF_BUENO} · IVA 21 %`, estado: null });
   // Sin razón social no se inventa: va lo que hay.
   assert.equal(resumenDatosFiscales({ razonSocial: ' ', nif: NIF_BUENO.toLowerCase(), ivaPorDefecto: 10 }).valor, `${NIF_BUENO} · IVA 10 %`);
   assert.deepEqual(resumenDatosFiscales({ nif: 'B12345670', ivaPorDefecto: 21 }), {
-    valor: 'Revisá el NIF: tus facturas salen con uno que Hacienda no reconoce', estado: { tono: 'pendiente', etiqueta: 'Revisá el NIF' },
+    valor: 'Revisá el CUIT: tus facturas salen con uno que Hacienda no reconoce', estado: { tono: 'pendiente', etiqueta: 'Revisá el CUIT' },
   });
-  assert.deepEqual(resumenDatosFiscales({ nif: '', ivaPorDefecto: 21 }).estado, { tono: 'problema', etiqueta: 'Falta el NIF' });
-  assert.deepEqual(resumenDatosFiscales({ nif: 'B12345678' }).estado, { tono: 'problema', etiqueta: 'NIF no válido' });
+  assert.deepEqual(resumenDatosFiscales({ nif: '', ivaPorDefecto: 21 }).estado, { tono: 'problema', etiqueta: 'Falta el CUIT' });
+  assert.deepEqual(resumenDatosFiscales({ nif: 'B12345678' }).estado, { tono: 'problema', etiqueta: 'CUIT no válido' });
   // La pastilla de la fila es la misma que la de «Revisa esto».
   for (const nif of ['', 'B12345678', 'B12345670']) {
     const aviso = avisosDeConfiguracion(con({ nif })).find(a => a.id === 'nif')!;
@@ -924,11 +924,11 @@ test('«Facturación»: lo que hace cada modo, sin prometer el envío a la AEAT'
   }
 });
 
-test('sin facturas desde Centra, un NIF que falta no sale en rojo ni como aviso', () => {
-  assert.deepEqual(resumenDatosFiscales({ nif: '', modoFacturacion: 'sin_facturas' }), { valor: 'Sin NIF válido · solo hace falta si Centra emite tus facturas', estado: null });
-  assert.deepEqual(resumenDatosFiscales({ nif: '', modoFacturacion: 'verifactu' }).estado, { tono: 'problema', etiqueta: 'Falta el NIF' });
+test('sin facturas desde Centra, un CUIT que falta no sale en rojo ni como aviso', () => {
+  assert.deepEqual(resumenDatosFiscales({ nif: '', modoFacturacion: 'sin_facturas' }), { valor: 'Sin CUIT válido · solo hace falta si Centra emite tus facturas', estado: null });
+  assert.deepEqual(resumenDatosFiscales({ nif: '', modoFacturacion: 'verifactu' }).estado, { tono: 'problema', etiqueta: 'Falta el CUIT' });
   // Factura siempre (2-oct-2026): sin Veri*Factu, el NIF que falta también sale en rojo.
-  assert.deepEqual(resumenDatosFiscales({ nif: '', modoFacturacion: 'facturas' }).estado, { tono: 'problema', etiqueta: 'Falta el NIF' });
+  assert.deepEqual(resumenDatosFiscales({ nif: '', modoFacturacion: 'facturas' }).estado, { tono: 'problema', etiqueta: 'Falta el CUIT' });
 });
 
 test('plataformas que venden: «Sin activar» o «Manual» mientras no haya conexión automática, y el valor dice si se apunta a mano', () => {

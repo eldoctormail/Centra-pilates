@@ -36,6 +36,7 @@ import { aVoseo } from './convertir.mjs';
 import { RESTO_VOSOTROS } from './vosotros.mjs';
 import { bonoAPack, terminosArgentinos } from './terminos-web.mjs';
 import { aVocabularioGeneral } from './vocabulario.mjs';
+import { aDocumentoArgentino } from './documento.mjs';
 
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
 const CARPETAS = ['app', 'components', 'lib', 'emails', 'e2e', 'demo', 'movil/www'];
@@ -129,14 +130,25 @@ function esModulo(nodo) {
 function convertirRegex(cuerpo, web, esTest, vosotros) {
   return cuerpo
     .split(/(\(\?:|\(\?<?[=!]|[|()^$])/)
-    .map((t, i) => (i % 2 ? t : mostrarEscapes(esTest ? pasarTermino(aVoseo(ocultarEscapes(t), { regex: true, vosotros }), web) : aVoseo(ocultarEscapes(t), { regex: true, vosotros }))))
+    .map((t, i) => (i % 2 ? t : mostrarEscapes(esTest ? enRegex(conDocumento(pasarTermino(aVoseo(ocultarEscapes(t), { regex: true, vosotros }), web))) : aVoseo(ocultarEscapes(t), { regex: true, vosotros }))))
     .join('');
 }
 
 const pasarTermino = (texto, web) => (web ? terminosArgentinos(texto) : bonoAPack(texto));
 // El vocabulario (./vocabulario.mjs) no va en regex ni en tests unitarios: ahí se
 // compara código y SQL ('socia', <socia>, recipient_role), no lo que se ve.
-const pasar = (texto, web) => (/\.test\.[cm]?[jt]sx?$/.test(rutaActual) ? pasarTermino(texto, web) : conVocabulario(pasarTermino(texto, web)));
+const pasar = (texto, web) => conDocumento(/\.test\.[cm]?[jt]sx?$/.test(rutaActual) ? pasarTermino(texto, web) : conVocabulario(pasarTermino(texto, web)));
+
+// «NIF» → «CUIT» (estudio) o «DNI/CUIT» (cliente), con ./documento.mjs. Se queda en lo
+// que solo existe para España (Veri*Factu, AEAT, Network con DNI/NIE), en los textos
+// legales y donde se elige la palabra por país (lib/nif.ts, lib/legal-info.ts).
+const SIN_DOCUMENTO = ['(legal)/', 'lib/legal', 'lib/nif', 'lib/verifactu/', 'app/(dashboard)/configuracion/verifactu/',
+  'app/interno/', 'e2e/verifactu', 'e2e/interno', 'app/network/', 'app/api/network/', 'lib/network/', 'lib/sentry-scrub'];
+let enComparacion = false;
+// En una regex, la barra de «DNI/CUIT» cerraría el literal.
+const enRegex = (t) => t.replace(/(?<!\\)\//g, '\\/');
+const conDocumento = (t) => (enComparacion || SIN_DOCUMENTO.some((p) => (p.startsWith('(') ? rutaActual.includes(p) : rutaActual.startsWith(p)))
+  ? t : aDocumentoArgentino(t, rutaActual));
 
 /** Cambios [inicio, fin, nuevo] en un archivo de código. */
 function cambiosEnCodigo(ruta, src, omitidas) {
@@ -187,6 +199,8 @@ function cambiosEnCodigo(ruta, src, omitidas) {
       // (los comentarios no se tocan): se deja igual que él.
       const buscaComentario = /^\s*(?:\/\/|\/\*)/.test(crudo);
       if (!esClave && !descompuesta && !buscaComentario && /\p{L}{2}/u.test(crudo)) {
+        // `x === 'NIF'` compara un valor, no es un texto que se ve.
+        enComparacion = ts.isBinaryExpression(n.parent) && [K.EqualsEqualsEqualsToken, K.ExclamationEqualsEqualsToken, K.EqualsEqualsToken].includes(n.parent.operatorToken.kind);
         const nuevo = n.kind === K.RegularExpressionLiteral
           ? convertirRegex(crudo, web, esTest, conVosotros(ruta))
           : mostrarEscapes(pasar(aVoseo(ocultarEscapes(crudo), { inicioDeFrase, vosotros: conVosotros(ruta) }), web));
@@ -213,7 +227,7 @@ function cambiosEnHtml(src) {
   for (const m of src.matchAll(/>([^<>]+)</g)) {
     const crudo = m[1];
     if (!/\p{L}{2}/u.test(crudo) || /^\s*\{\{[^}]*\}\}\s*$/.test(crudo)) continue;
-    const nuevo = conVocabulario(bonoAPack(aVoseo(crudo)));
+    const nuevo = conDocumento(conVocabulario(bonoAPack(aVoseo(crudo))));
     if (nuevo !== crudo) cambios.push([m.index + 1, m.index + 1 + crudo.length, nuevo, crudo]);
   }
   return cambios;
@@ -233,7 +247,7 @@ for (const abs of rutas) {
   vistos.add(rel);
   rutaActual = rel;
   const src = readFileSync(abs, 'utf8');
-  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src) && !/\b[Bb]onos?\b/.test(src) && !(esWebPublica(rel) && /\b(bono|plaza)s?\b/i.test(src)) && !/alumna|socia|clienta|instructora|profesora|propietaria/i.test(src)) continue;
+  if (!/[áéíóúñ]|\b(tienes|puedes|quieres|eres|has|ti)\b/i.test(src) && !/\b[Bb]onos?\b/.test(src) && !(esWebPublica(rel) && /\b(bono|plaza)s?\b/i.test(src)) && !/alumna|socia|clienta|instructora|profesora|propietaria/i.test(src) && !/\bNIF\b/.test(src)) continue;
   const cambios = extname(abs) === '.html' ? cambiosEnHtml(src) : cambiosEnCodigo(rel, src, omitidas);
   if (!cambios.length) continue;
   archivosCambiados++;

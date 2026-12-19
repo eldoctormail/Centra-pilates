@@ -62,7 +62,7 @@ test('detalle conserva code, details y hint de un error de Supabase', () => {
   assert.equal(detalle('texto suelto'), 'texto suelto');
 });
 
-test('detalleSaneado enmascara IBAN, NIF y correo del error pero conserva code y hint', () => {
+test('detalleSaneado enmascara IBAN, CUIT y correo del error pero conserva code y hint', () => {
   const causa = {
     message: 'duplicate key value violates unique constraint',
     code: '23505',

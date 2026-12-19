@@ -36,11 +36,11 @@ export function scopesValidos(scopes: string[]): scopes is ScopeOAuth[] {
 export const DESCRIPCION_SCOPE: Record<ScopeOAuth, string> = {
   'clientas:leer': 'Leer tus clientes (nombre y contacto)',
   'clientas:escribir': 'Crear y editar clientes',
-  'clientas:datos_fiscales': 'Leer el NIF y la dirección de tus clientes',
+  'clientas:datos_fiscales': 'Leer el DNI/CUIT y la dirección de tus clientes',
   'reservas:leer': 'Leer tus reservas',
   'reservas:escribir': 'Crear y cancelar reservas',
   'pagos:leer': 'Leer tus cobros, devoluciones y ventas de la caja',
-  'facturas:leer': 'Leer tus facturas (con el nombre y el NIF de quien las recibe)',
+  'facturas:leer': 'Leer tus facturas (con el nombre y el DNI/CUIT de quien las recibe)',
   'planes:leer': 'Leer los planes y packs de tus clientes y tu catálogo de tarifas',
   'instructores:leer': 'Leer tu equipo de instructores',
   'notas:leer': 'Leer notas operativas',

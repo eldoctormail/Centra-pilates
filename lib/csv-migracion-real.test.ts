@@ -110,20 +110,20 @@ test('una fila de solo separadores no se toma como cabecera', () => {
 
 // ── Un identificador ajeno no puede acabar en un campo fiscal ─────────────────
 
-test('el memberId de Momence NO se mete en el NIF', () => {
+test('el memberId de Momence NO se mete en el CUIT', () => {
   // El sinónimo `id` del NIF casaba PARCIAL con `memberId` y guardaba "M-10234"
   // como NIF. Es un campo fiscal: sale en las facturas. Y no daba ningún error
   // porque el NIF no es obligatorio.
   const m = autoMapear(['firstName', 'lastName', 'email', 'memberId']);
-  assert.equal(m.nif, -1, 'memberId no es un NIF');
+  assert.equal(m.nif, -1, 'memberId no es un CUIT');
   assert.equal(m.nombre, 0);
   assert.equal(m.email, 2);
 });
 
-test('pero una columna que SÍ es el NIF sigue mapeando', () => {
+test('pero una columna que SÍ es el CUIT sigue mapeando', () => {
   // El arreglo restringe los sinónimos cortos a coincidencia exacta; los largos
   // y los exactos tienen que seguir funcionando.
-  assert.equal(autoMapear(['Nombre', 'Email', 'NIF']).nif, 2);
+  assert.equal(autoMapear(['Nombre', 'Email', 'DNI/CUIT']).nif, 2);
   assert.equal(autoMapear(['Nombre', 'Email', 'DNI']).nif, 2);
   assert.equal(autoMapear(['Nombre', 'Email', 'Documento de identidad']).nif, 2);
 });

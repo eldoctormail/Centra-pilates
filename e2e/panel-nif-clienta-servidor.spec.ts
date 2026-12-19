@@ -36,12 +36,12 @@ async function editarNif(page: Page, telefono: string) {
   await page.getByRole('menuitem', { name: 'Editar sus datos' }).click();
   const dialogo = page.getByRole('dialog', { name: 'Editar cliente' });
   await dialogo.getByLabel('Teléfono').fill(telefono);
-  await dialogo.getByLabel('NIF (opcional)').fill(NIF);
+  await dialogo.getByLabel('DNI/CUIT (opcional)').fill(NIF);
   await dialogo.getByRole('button', { name: 'Guardar cambios' }).click();
   return dialogo;
 }
 
-test('el propietario cambia el NIF de un cliente y viaja al servidor, no a la tabla', async ({ page }) => {
+test('el propietario cambia el DNI/CUIT de un cliente y viaja al servidor, no a la tabla', async ({ page }) => {
   await montar(page);
   const parches = await espiarSocios(page);
   const envios: { metodo: string; nif: unknown }[] = [];
@@ -61,18 +61,18 @@ test('el propietario cambia el NIF de un cliente y viaja al servidor, no a la ta
   for (const p of parches) expect(p).not.toHaveProperty('nif');
 });
 
-test('si el servidor rechaza el NIF, la ficha no lo da por guardado ni escribe el resto a medias', async ({ page }) => {
+test('si el servidor rechaza el DNI/CUIT, la ficha no lo da por guardado ni escribe el resto a medias', async ({ page }) => {
   await montar(page);
   const parches = await espiarSocios(page);
   let intentos = 0;
   await page.route((u) => u.pathname === '/api/socios/soc-1/nif', (r) => {
     intentos++;
-    return r.fulfill({ status: 403, json: { error: 'Solo el propietario o recepción pueden cambiar el NIF de un cliente.' } });
+    return r.fulfill({ status: 403, json: { error: 'Solo el propietario o recepción pueden cambiar el DNI/CUIT de un cliente.' } });
   });
 
   const dialogo = await editarNif(page, '600999111');
 
-  await expect(page.getByText('Solo el propietario o recepción pueden cambiar el NIF de un cliente.')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Solo el propietario o recepción pueden cambiar el DNI/CUIT de un cliente.')).toBeVisible({ timeout: 30_000 });
   expect(intentos).toBeGreaterThan(0);
   await expect(dialogo).toBeVisible();
   await expect(page.getByText('Cliente actualizada')).toHaveCount(0);

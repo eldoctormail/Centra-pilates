@@ -272,7 +272,7 @@ export function calcularOnboarding(d: DatosOnboarding): {
   const configuracionInicial: PasoOnboarding[] = [
     // Se da por hecho con el NIF, que vive en «Datos fiscales e IVA»: el paso
     // llevaba a Mi estudio y prometía «nombre y contacto», que no cuentan.
-    { id: 'estudio', label: 'Poné tus datos fiscales', descripcion: 'Razón social y NIF: sin NIF no sale ninguna factura de tus cobros.', minutos: 2, done: !!d.nif, href: '/configuracion?tab=cobros#datos-fiscales' },
+    { id: 'estudio', label: 'Poné tus datos fiscales', descripcion: 'Razón social y CUIT: sin CUIT no sale ninguna factura de tus cobros.', minutos: 2, done: !!d.nif, href: '/configuracion?tab=cobros#datos-fiscales' },
     { id: 'marca', label: 'Personalizá tu marca', descripcion: 'Logo y color de tu estudio, en la app de tus clientes y en tu página de reservas.', minutos: 3, done: marcaPersonalizada, href: '/configuracion?tab=marca' },
     { id: 'salas', label: 'Configurá tus salas', descripcion: 'El aforo de cada sala limita cuántos clientes caben en cada clase.', minutos: 2, done: d.numSalas > 0, href: '/configuracion?tab=estudio&abrir=salas' },
     // Mismo criterio que «clientas»: el panel usa una sola palabra para la

@@ -29,7 +29,7 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Datos fiscales e IVA</h2>
       <p>
-        La razón social, el {ES ? 'NIF/CIF' : 'CUIT'} y el IVA general están en Configuración &gt; Cobros y facturas, en la fila «Datos
+        La razón social, el {ES ? 'CUIT' : 'CUIT'} y el IVA general están en Configuración &gt; Cobros y facturas, en la fila «Datos
         fiscales e IVA»: tocala para cambiarlos y tocá «Guardar». Si cambiás el IVA, te pregunta antes. No toca {ES
           ? 'las facturas ya emitidas y selladas con Veri*Factu'
           : 'los comprobantes ya emitidos'} — solo afecta a partir de ese momento.
@@ -44,7 +44,7 @@ export default function Contenido() {
       </p>
 
       <p>
-        Cada botón guarda solo lo de su fila: guardar el teléfono no toca tu {ES ? 'NIF' : 'CUIT'} ni tus textos, y lo que estés
+        Cada botón guarda solo lo de su fila: guardar el teléfono no toca tu {ES ? 'CUIT' : 'CUIT'} ni tus textos, y lo que estés
         escribiendo en otra se queda como está.
       </p>
 
@@ -55,7 +55,7 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Revisá el {ES ? 'NIF' : 'CUIT'} y la dirección antes de tu primer cobro: cambiarlos después no corrige {ES ? 'las facturas' : 'los comprobantes'} que ya se
+        Revisá el {ES ? 'CUIT' : 'CUIT'} y la dirección antes de tu primer cobro: cambiarlos después no corrige {ES ? 'las facturas' : 'los comprobantes'} que ya se
         hayan emitido con los datos anteriores.{ES && (<>{' '}Relacionado:{' '}
         <Link href="/ayuda/pagos/facturas" style={{ color: 'inherit', textDecoration: 'underline' }}>facturas y Veri*Factu</Link>.</>)}
       </AyudaResultado>

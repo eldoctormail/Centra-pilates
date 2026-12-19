@@ -58,11 +58,11 @@ test('stripe: conectado pero sin charges_enabled falta; si no contesta, «sin co
   assert.deepEqual(bloqueantesPendientes(evaluarListo(listo({ stripe: 'SIN_CUENTA', exigirPlan: false }), now, todo)), []);
 });
 
-test('fiscal: el NIF de relleno del demo y los huecos en blanco no pasan', () => {
+test('fiscal: el CUIT de relleno del demo y los huecos en blanco no pasan', () => {
   const c = evaluarListo(listo({ fiscal: { nif: 'B12345678', razonSocial: ' ', direccion: 'Calle 1', codigoPostal: '28001', ciudad: null } }), now, todo)
     .find(x => x.id === 'fiscal')!;
   assert.equal(c.estado, 'FALTA');
-  assert.match(c.detalle, /NIF válido, razón social, ciudad/);
+  assert.match(c.detalle, /CUIT válido, razón social, ciudad/);
 });
 
 test('antelación: avisá si la primera clase aún no se puede reservar, sin bloquear', () => {

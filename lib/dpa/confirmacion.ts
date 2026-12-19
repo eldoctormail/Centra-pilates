@@ -35,7 +35,7 @@ const fechaEstudio = (iso: string) =>
 export function construirConfirmacion(d: DatosConfirmacion): { subject: string; html: string; text: string } {
   const fecha = fechaEstudio(d.aceptadaEn);
   const filas = [
-    ['Estudio', `${d.estudio.razonSocial} · NIF ${d.estudio.nif}`],
+    ['Estudio', `${d.estudio.razonSocial} · CUIT ${d.estudio.nif}`],
     ['Versión del acuerdo', d.version],
     ['Fecha y hora (Madrid)', fecha],
     ['Referencia del registro', d.aceptacionId],

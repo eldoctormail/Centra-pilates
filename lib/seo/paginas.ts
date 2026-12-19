@@ -211,7 +211,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     // cosa y la página diga otra es la peor forma de perder la confianza de
     // quien te está evaluando. Aquí solo va lo que hoy es cierto.
     descripcion: ES
-      ? 'La facturación viene encendida: con tu NIF, cada cobro salvo el efectivo genera su factura numerada, y el cierre de año sale listo para tu gestoría.'
+      ? 'La facturación viene encendida: con tu CUIT, cada cobro salvo el efectivo genera su factura numerada, y el cierre de año sale listo para tu gestoría.'
       : 'Factura electrónica de ARCA desde cada recibo cobrado: A, B o C, con su CAE y el QR de ARCA, con tu certificado y tu punto de venta.',
     grupo: 'funcionalidades',
     etiqueta: 'Facturación',

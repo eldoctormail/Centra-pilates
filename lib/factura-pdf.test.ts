@@ -9,7 +9,7 @@ const factura: FacturaImprimible = {
   baseImponible: 40, tipoIVA: 21, cuotaIVA: 8.4, total: 48.4,
 };
 
-test('generarFacturaHTML escapa el nombre/NIF del receptor: no se puede inyectar un <script>', () => {
+test('generarFacturaHTML escapa el nombre/DNI/CUIT del receptor: no se puede inyectar un <script>', () => {
   const maliciosa = { ...factura, receptorNombre: '<script>alert(1)</script>', receptorNIF: '"><img src=x onerror=alert(2)>' };
   const html = generarFacturaHTML(maliciosa, { nombre: 'Estudio', nif: 'B123', direccion: 'C/ Falsa 1' }, null, null);
   assert.ok(!html.includes('<script>alert(1)</script>'));
@@ -17,7 +17,7 @@ test('generarFacturaHTML escapa el nombre/NIF del receptor: no se puede inyectar
   assert.ok(html.includes('&lt;script&gt;'));
 });
 
-test('generarFacturaHTML escapa el nombre/NIF/dirección del emisor', () => {
+test('generarFacturaHTML escapa el nombre/CUIT/dirección del emisor', () => {
   const emisorMalicioso = { nombre: '<img src=x onerror=alert(1)>', nif: 'B<1>', direccion: '<b>x</b>' };
   const html = generarFacturaHTML(factura, emisorMalicioso, null, null);
   assert.ok(!html.includes('<img src=x onerror=alert(1)>'));
@@ -77,9 +77,9 @@ test('la factura del cliente lleva lo que legalmente le corresponde', () => {
     null,
   );
   assert.ok(html.includes('Pilates Centro SL'), 'datos del estudio');
-  assert.ok(html.includes('B00000000'), 'NIF del estudio');
+  assert.ok(html.includes('B00000000'), 'CUIT del estudio');
   assert.ok(html.includes('Marta Ruiz'), 'datos del cliente');
-  assert.ok(html.includes('12345678Z'), 'NIF del cliente');
+  assert.ok(html.includes('12345678Z'), 'DNI/CUIT del cliente');
   assert.ok(html.includes('F-2026-001'), 'número de factura');
   assert.ok(html.includes('IVA (21%)'), 'desglose de impuestos');
   assert.ok(html.includes('40,00 €') && html.includes('8,40 €') && html.includes('48,40 €'));

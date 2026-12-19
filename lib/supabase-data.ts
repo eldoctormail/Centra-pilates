@@ -2008,10 +2008,10 @@ async function dbGuardarNifSocio(id: string, nif: string | null): Promise<Result
     if (res.ok) return ESCRITURA_OK;
     const cuerpo = (await res.json().catch(() => ({}))) as { error?: string };
     reportDbError('[dbGuardarNifSocio]', { status: res.status, ...cuerpo });
-    return { ok: false, error: cuerpo.error || 'No se ha podido guardar el NIF.' };
+    return { ok: false, error: cuerpo.error || 'No se ha podido guardar el DNI/CUIT.' };
   } catch (e) {
     reportDbError('[dbGuardarNifSocio]', e);
-    return { ok: false, error: 'No se ha podido guardar el NIF. Revisá tu conexión.' };
+    return { ok: false, error: 'No se ha podido guardar el DNI/CUIT. Revisá tu conexión.' };
   }
 }
 

@@ -359,7 +359,7 @@ export function LateralFicha({ contacto, grupos, onGrupos, facturacion, etiqueta
           titulo="Datos de facturación"
           accion={facturacion.onEditar ? <button type="button" onClick={facturacion.onEditar} aria-label="Editar los datos de facturación" className={iconoSeccion}><Pencil size={14} aria-hidden /></button> : undefined}
         >
-          <p>NIF: {facturacion.nif || 'no proporcionado'}</p>
+          <p>DNI/CUIT: {facturacion.nif || 'no proporcionado'}</p>
         </SeccionLateral>
       )}
 

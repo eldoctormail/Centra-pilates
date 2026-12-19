@@ -303,8 +303,8 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c6.5', ruta: '/configuracion', href: '/configuracion?tab=cobros', selector: '#datos-fiscales', tipo: 'hacer', hecho: 'datosFiscales',
         titulo: 'Tus datos fiscales',
-        texto: 'Sin razón social y NIF no sale ninguna factura. Si ahora no los tenés a mano, podés aplazarlo y te lo recordamos al final.',
-        accion: 'Tocá «Datos fiscales e IVA» y rellená razón social y NIF.',
+        texto: 'Sin razón social y CUIT no sale ninguna factura. Si ahora no los tenés a mano, podés aplazarlo y te lo recordamos al final.',
+        accion: 'Tocá «Datos fiscales e IVA» y rellená razón social y CUIT.',
         accionSiYaLoTienes: 'Ya tenés tus datos fiscales. Para cambiarlos, esta es la fila «Datos fiscales e IVA».',
       },
       {

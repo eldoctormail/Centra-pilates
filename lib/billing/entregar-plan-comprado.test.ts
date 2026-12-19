@@ -211,7 +211,7 @@ test('una compra entrega pack Y recibo cobrado, no solo cobra', async () => {
 // que el sellado falla — el test comprueba el camino de fallo: la entrega NO
 // se tumba, y queda `factura_pendiente_sellar` para que el conciliador
 // horario (`reintentarFacturasPendientesDeSellar`) lo reintente.
-test('marca conciliado_en aunque el sellado de factura falle (sin NIF configurado)', async () => {
+test('marca conciliado_en aunque el sellado de factura falle (sin CUIT configurado)', async () => {
   const { admin, actualizado } = fakeAdmin();
   const r = await entregarPlanComprado(admin, { ...COMPRA, socioId: 'soc-existente' });
 
@@ -220,7 +220,7 @@ test('marca conciliado_en aunque el sellado de factura falle (sin NIF configurad
   assert.ok(conciliado, 'debe marcar conciliado_en/conciliado_por, igual que confirmarCobroRecibo');
   assert.equal(conciliado?.conciliado_por, 'webhook');
   assert.ok(actualizado.recibos.some(f => f.factura_pendiente_sellar === true),
-    'sin NIF, el sellado falla y queda pendiente de reintento');
+    'sin CUIT, el sellado falla y queda pendiente de reintento');
 });
 
 // El email de justificante no es idempotente. El compare-and-set de esta vía

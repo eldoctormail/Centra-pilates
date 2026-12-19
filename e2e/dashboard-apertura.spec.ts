@@ -350,7 +350,7 @@ test.describe('¿Lista para abrir?', () => {
     ok('pagina', 'Tu página de reservas'),
     { id: 'antelacion', titulo: 'Reservas abiertas', detalle: 'Solo dejás reservar con 7 días de antelación.', estado: 'FALTA', bloquea: false, href: '/configuracion?tab=reservas#reservar' },
     { id: 'stripe', titulo: 'Cobro online', detalle: 'Stripe no ha contestado. Volvé a comprobarlo en un momento.', estado: 'SIN_COMPROBAR', bloquea: true, href: '/configuracion?tab=conexiones#integracion-stripe' },
-    { id: 'fiscal', titulo: 'Datos fiscales', detalle: 'Falta: NIF válido. Sin ellos no se pueden emitir facturas.', estado: 'FALTA', bloquea: true, href: '/configuracion?tab=cobros#datos-fiscales' },
+    { id: 'fiscal', titulo: 'Datos fiscales', detalle: 'Falta: CUIT válido. Sin ellos no se pueden emitir facturas.', estado: 'FALTA', bloquea: true, href: '/configuracion?tab=cobros#datos-fiscales' },
   ];
 
   test('enumera solo lo que falla, imprescindible primero, y «sin comprobar» nunca pasa por hecho', async ({ page }) => {

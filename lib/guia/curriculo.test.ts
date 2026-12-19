@@ -165,14 +165,14 @@ test('cada capítulo explica el qué, el porqué y a dónde ir', () => {
   }
 });
 
-test('lo ESENCIAL no exige ni Stripe ni el NIF', () => {
+test('lo ESENCIAL no exige ni Stripe ni el CUIT', () => {
   // Se comprobó contra el camino real de reserva que ninguno de los dos hace
   // falta para recibir una reserva, y el propio checklist ya quitó ese candado
   // falso. Si vuelven a colarse aquí, la guía le estaría diciendo a un estudio
   // que cobra en el mostrador que le falta algo que no le falta.
   const esenciales = CAPITULOS.filter(c => c.nivel === 'esencial').flatMap(c => c.pasos);
   assert.ok(!esenciales.includes('stripe'), 'Stripe ha vuelto a lo esencial');
-  assert.ok(!esenciales.includes('estudio'), 'el NIF ha vuelto a lo esencial');
+  assert.ok(!esenciales.includes('estudio'), 'el CUIT ha vuelto a lo esencial');
 });
 
 test('el progreso sale del checklist: estudio vacío 0 %, estudio completo 100 %', () => {

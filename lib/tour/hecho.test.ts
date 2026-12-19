@@ -31,7 +31,7 @@ test('asignar un plan (cuota o pack) lo da por hecho', () => {
   assert.equal(datosHecho({ ...vacio, suscripciones: [{}] }).planAsignado, true);
 });
 
-test('los datos fiscales piden razón social Y NIF', () => {
+test('los datos fiscales piden razón social Y CUIT', () => {
   assert.equal(datosHecho({ ...vacio, studio: { nif: 'B12345678', razonSocial: '', logoUrl: null } }).datosFiscales, false);
   assert.equal(datosHecho({ ...vacio, studio: { nif: '  ', razonSocial: 'Alya SL', logoUrl: null } }).datosFiscales, false);
   assert.equal(datosHecho({ ...vacio, studio: { nif: 'B12345678', razonSocial: 'Alya SL', logoUrl: null } }).datosFiscales, true);

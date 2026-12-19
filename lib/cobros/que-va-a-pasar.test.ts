@@ -25,11 +25,11 @@ test('la factura: sola con tarjeta, Bizum o transferencia; en efectivo, solo si 
   assert.equal(marcada.ofrecerHacerFactura, true, 'la casilla sigue ahí para poder desmarcarla');
 });
 
-test('sin un NIF fiscal válido del estudio la factura se pide igual y queda pendiente, y se dice por qué', () => {
+test('sin un CUIT válido del estudio la factura se pide igual y queda pendiente, y se dice por qué', () => {
   for (const nif of [null, '', 'B12345678']) {
     const r = queVaAPasar({ ...base, metodo: 'TARJETA', nifEstudio: nif });
     assert.equal(r.saleFactura, true, String(nif));
-    assert.match(r.factura ?? '', /queda pendiente hasta que pongas el NIF del estudio/);
+    assert.match(r.factura ?? '', /queda pendiente hasta que pongas el CUIT del estudio/);
   }
 });
 
