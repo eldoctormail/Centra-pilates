@@ -13,7 +13,7 @@ import { useAsync } from '@/lib/student/useAsync';
 import { useAforoEnVivoPortal } from '@/lib/student/use-aforo-portal';
 import { useOnline } from '@/lib/student/useOnline';
 import { useToast } from '@/components/student/ui/Toast';
-import { getClases, getInstructoras, getPlazaFija, getReservas } from '@/lib/student/datos';
+import { getClasesConLasMias, getInstructoras, getPlazaFija, getReservas } from '@/lib/student/datos';
 import { ClaseFijaVacia, MiClaseFija } from '@/components/student/domain/MiClaseFija';
 import { Button } from '@/components/student/ui/Button';
 import { DialogoDejarClaseFija, type PlazaADejar } from '@/components/student/domain/DialogoDejarClaseFija';
@@ -79,7 +79,7 @@ export default function MisReservasPage() {
   const [aceptandoId, setAceptandoId] = useState<string | null>(null);
   const cargar = useCallback(async () => {
     const [reservas, clases, instructoras, plazaFija] = await Promise.all([
-      getReservas(estudio.slug), getClases(estudio.slug), getInstructoras(estudio.slug), getPlazaFija(estudio.slug),
+      getReservas(estudio.slug), getClasesConLasMias(estudio.slug), getInstructoras(estudio.slug), getPlazaFija(estudio.slug),
     ]);
     return { reservas, clases, instructoras, plazaFija };
   }, [estudio.slug]);
