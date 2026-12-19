@@ -2353,7 +2353,7 @@ export default function Socios() {
                   <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`} description="Solo hace falta si vas a facturarle. Se puede agregar más adelante.">
                     <input
                       className={campoCls}
-                      placeholder="12345678A"
+                      placeholder="30123456"
                       value={form.nif}
                       onChange={(e) => setForm((f) => ({ ...f, nif: e.target.value }))}
                     />

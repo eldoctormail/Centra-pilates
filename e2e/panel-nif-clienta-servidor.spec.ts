@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { montar, ir } from './panel-sembrado';
+import { NOMBRE_ID_CLIENTA } from '../lib/nif';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // El NIF de una clienta se guarda por el SERVIDOR (PUT /api/socios/[id]/nif),
@@ -36,7 +37,7 @@ async function editarNif(page: Page, telefono: string) {
   await page.getByRole('menuitem', { name: 'Editar sus datos' }).click();
   const dialogo = page.getByRole('dialog', { name: 'Editar cliente' });
   await dialogo.getByLabel('Teléfono').fill(telefono);
-  await dialogo.getByLabel('DNI/CUIT (opcional)').fill(NIF);
+  await dialogo.getByLabel(`${NOMBRE_ID_CLIENTA} (opcional)`).fill(NIF);
   await dialogo.getByRole('button', { name: 'Guardar cambios' }).click();
   return dialogo;
 }

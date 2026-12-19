@@ -29,8 +29,9 @@ const HILO_EQUIPO = {
 };
 
 // La pestaña lleva su número de no leídos («Conversaciones 1») desde que el
-// globito se enciende al momento: el nombre accesible incluye la cifra.
-const CONVERSACIONES = /^Conversaciones(\s*\d+)?$/;
+// globito se enciende al momento: el nombre accesible incluye la cifra. Con algo
+// sin leer lleva además el punto rojo, cuyo aria-label («sin leer») también suma.
+const CONVERSACIONES = /^Conversaciones(\s*\d+)?(\s*sin leer)?$/;
 
 test('el propietario lee los hilos de su equipo con clientes sin poder escribir en ellos', async ({ page }) => {
   await montar(page);
