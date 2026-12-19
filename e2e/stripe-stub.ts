@@ -69,7 +69,19 @@ window.Stripe = function (pk, opcionesStripe) {
         var listo = tipo === 'expressCheckout'
           ? { elementType: 'expressCheckout', availablePaymentMethods: window.__TENTARE_EXPRESS ? { applePay: true, googlePay: false } : undefined }
           : el;
-        setTimeout(function () { (handlers['ready'] || []).forEach(function (f) { f(listo); }); }, 50);
+        setTimeout(function () {
+          // __TENTARE_EXPRESS_QUITADO: Stripe retira Apple Pay por el aviso de cambio, «antes» o «despues» de un ready que aún lo ofrece.
+          var quitado = tipo === 'expressCheckout' && window.__TENTARE_EXPRESS_QUITADO;
+          var quitar = function () { (handlers['availablepaymentmethodschange'] || []).forEach(function (f) { f({ elementType: 'expressCheckout', paymentMethods: undefined }); }); };
+          if (quitado === 'antes') quitar();
+          (handlers['ready'] || []).forEach(function (f) { f(listo); });
+          if (quitado === 'despues') quitar();
+          if (quitado) window.__TENTARE_EXPRESS_AVISADO = true;
+          // __TENTARE_EXPRESS_TARDE: el aviso ready no ofrece nada y Apple Pay llega después, por el aviso de cambio.
+          if (tipo === 'expressCheckout' && window.__TENTARE_EXPRESS_TARDE) (handlers['availablepaymentmethodschange'] || []).forEach(function (f) { f({ elementType: 'expressCheckout', paymentMethods: { applePay: { available: true } } }); });
+          // La pantalla «Reserva» no deja pagar hasta que la tarjeta está entera: acá, nada más montarse.
+          if (tipo === 'payment') (handlers['change'] || []).forEach(function (f) { f({ elementType: 'payment', complete: window.__TENTARE_TARJETA !== 'incompleta', value: { type: 'card' } }); });
+        }, 50);
       },
       on: function (ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn); return el; },
       off: function () { return el; },
