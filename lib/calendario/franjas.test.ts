@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clasesPorCelda, claveCelda, diasConClases, filasDeFranjas, textoHueco } from './franjas.ts';
+import { clasesPorCelda, claveCelda, diasConClases, filasConHorario, filasDeFranjas, textoHueco } from './franjas.ts';
 import { escalaDia, minutoDeY, textoTramoPlegado, yDeMinuto } from './escala-dia.ts';
 
 const h = (hh: number, mm = 0) => hh * 60 + mm;
@@ -67,4 +67,13 @@ test('una clase antes de la apertura ensancha la rejilla en vez de cortarse', ()
   const e = escalaDia([{ inicioMin: h(7), finMin: h(7, 50) }, { inicioMin: h(9), finMin: h(10) }], { aperturaMin: h(8), cierreMin: h(10), pxPorHora: 60 });
   assert.equal(e.desdeMin, h(7));
   assert.equal(yDeMinuto(e, h(7)), 0);
+});
+
+test('con el horario del estudio, todas sus horas (también las vacías) y las de clases fuera de él', () => {
+  const horas = (f: ReturnType<typeof filasConHorario>) => f.map(x => (x.tipo === 'hora' ? x.hora : -1));
+  assert.deepEqual(horas(filasConHorario([{ inicioMin: 9 * 60 }, { inicioMin: 13 * 60 + 30 }], 8, 14)), [8, 9, 10, 11, 12, 13]);
+  // Una clase a las 7:00 con el estudio abriendo a las 8: su fila también.
+  assert.deepEqual(horas(filasConHorario([{ inicioMin: 7 * 60 }], 8, 10)), [7, 8, 9]);
+  // Horario que no se entiende: las filas de siempre.
+  assert.deepEqual(filasConHorario([{ inicioMin: 9 * 60 }], 10, 10), filasDeFranjas([{ inicioMin: 9 * 60 }]));
 });

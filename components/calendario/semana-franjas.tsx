@@ -5,7 +5,7 @@ import { Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePanelNuevo, useShellNuevo } from '@/lib/estudio/panel-nuevo-cliente';
 import { colorDeOcupacion } from '@/components/dashboard/vivo';
-import { clasesPorCelda, claveCelda, diasConClases, filasDeFranjaVacia, filasDeFranjas, textoHueco, type ClaseEnFranja } from '@/lib/calendario/franjas';
+import { clasesPorCelda, claveCelda, diasConClases, filasConHorario, filasDeFranjaVacia, filasDeFranjas, textoHueco, type ClaseEnFranja } from '@/lib/calendario/franjas';
 import { TarjetaClase, type DatosTarjeta } from './tarjeta-clase';
 
 // La semana por franjas (decisión 4 del rediseño, aprobada el 1-oct-2026): una
@@ -13,7 +13,9 @@ import { TarjetaClase, type DatosTarjeta } from './tarjeta-clase';
 // sin clases plegados. Cabe la semana entera sin desplazarse.
 //
 // Arrastrar una clase a OTRO DÍA la lleva a ese día a la misma hora; la hora
-// exacta se cambia en el Día, que es una rejilla de tiempo de verdad.
+// exacta se cambia en el Día, que es una rejilla de tiempo de verdad. Con
+// `horario` (el Calendario) se ven todas las horas en que abre el estudio y
+// soltar en una casilla la lleva a ese día Y a esa hora (`onMoverA`).
 
 const NOMBRE_DIA = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
@@ -46,6 +48,13 @@ export interface SemanaFranjasProps {
   arrastrable: (id: string) => boolean;
   /** Soltar en otro día: misma hora, ese día. */
   onMoverADia?: (id: string, dia: number) => void;
+  /** Soltar en una casilla (día × hora): con él, manda sobre `onMoverADia`. */
+  onMoverA?: (id: string, dia: number, hora: number) => void;
+  /**
+   * Las horas en que abre el estudio [desde, hasta): con clases, una fila por cada
+   * una aunque esté vacía (no se pliegan), para poder soltar una clase en ellas.
+   */
+  horario?: { desdeHora: number; hastaHora: number };
   /** Tocar una casilla vacía: crear una clase ese día a esa hora. */
   onCrearEn?: (dia: number, hora: number) => void;
   /**
@@ -60,17 +69,19 @@ export interface SemanaFranjasProps {
 
 export function SemanaFranjas({
   fechas, hoyIndex, clases, tarjetas, cerrados, resumenDia, compacta, seleccionadaId, marcadas, enSeleccion,
-  atenuada, onSeleccionar, arrastrable, onMoverADia, onCrearEn, franjaVacia,
+  atenuada, onSeleccionar, arrastrable, onMoverADia, onMoverA, onCrearEn, franjaVacia, horario,
 }: SemanaFranjasProps) {
   const rejillaRef = useRef<HTMLDivElement>(null);
   const panelNuevo = usePanelNuevo();
   const shell = useShellNuevo();
   const [destino, setDestino] = useState<number | null>(null);
+  const [destinoHora, setDestinoHora] = useState<number | null>(null);
   // Sin clases y con franja: sus horas, una fila cada una, y los días a todo lo ancho.
   const semanaVacia = clases.length === 0 && !!franjaVacia;
   const filas = useMemo(
-    () => (clases.length === 0 && franjaVacia ? filasDeFranjaVacia(franjaVacia.desdeHora, franjaVacia.hastaHora) : filasDeFranjas(clases)),
-    [clases, franjaVacia],
+    () => (clases.length === 0 && franjaVacia ? filasDeFranjaVacia(franjaVacia.desdeHora, franjaVacia.hastaHora)
+      : horario ? filasConHorario(clases, horario.desdeHora, horario.hastaHora) : filasDeFranjas(clases)),
+    [clases, franjaVacia, horario],
   );
   const celdas = useMemo(() => clasesPorCelda(clases), [clases]);
   const conClases = useMemo(() => diasConClases(clases, fechas.length), [clases, fechas.length]);
@@ -83,6 +94,16 @@ export function SemanaFranjas({
     for (const c of cabeceras) {
       const r = c.getBoundingClientRect();
       if (x >= r.left && x < r.right) return Number(c.dataset.cabeceraDia);
+    }
+    return null;
+  }
+
+  // Qué hora (fila) hay a esa altura: la de la casilla que la contiene.
+  function horaEnY(y: number): number | null {
+    const filasHora = rejillaRef.current?.querySelectorAll<HTMLElement>('[data-dia-index="0"][data-hora]') ?? [];
+    for (const c of filasHora) {
+      const r = c.getBoundingClientRect();
+      if (y >= r.top && y < r.bottom) return Number(c.dataset.hora);
     }
     return null;
   }
@@ -187,7 +208,7 @@ export function SemanaFranjas({
                       semanaVacia && cerrados[dia] && 'bg-muted/70',
                       hoyIndex === dia && !shell && 'bg-[color-mix(in_srgb,var(--brand)_4%,var(--card))]',
                       hoyIndex === dia && shell && 'bg-[#fafafa]',
-                      destino === dia && 'bg-[color-mix(in_srgb,var(--brand)_10%,var(--card))]',
+                      destino === dia && (!onMoverA || destinoHora === fila.hora) && 'bg-[color-mix(in_srgb,var(--brand)_10%,var(--card))]',
                       crear && conClases[dia] && 'min-h-[52px] cursor-pointer',
                       crear && !conClases[dia] && 'cursor-pointer',
                     )}
@@ -207,8 +228,12 @@ export function SemanaFranjas({
                           atenuada={atenuada(id)}
                           arrastrable={!enSeleccion && arrastrable(id)}
                           onSeleccionar={() => onSeleccionar(id)}
-                          onMoviendo={onMoverADia ? p => setDestino(p ? diaEnX(p.x) : null) : undefined}
-                          onMover={onMoverADia ? x => {
+                          onMoviendo={onMoverA || onMoverADia ? p => { setDestino(p ? diaEnX(p.x) : null); setDestinoHora(p ? horaEnY(p.y) : null); } : undefined}
+                          onMover={onMoverA ? (x, arribaY) => {
+                            const nuevoDia = diaEnX(x);
+                            const nuevaHora = horaEnY(arribaY);
+                            if (nuevoDia != null && nuevaHora != null) onMoverA(id, nuevoDia, nuevaHora);
+                          } : onMoverADia ? x => {
                             const nuevo = diaEnX(x);
                             if (nuevo != null && nuevo !== diaDe.get(id)) onMoverADia(id, nuevo);
                           } : undefined}

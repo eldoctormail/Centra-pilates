@@ -226,7 +226,8 @@ test.describe('Arrastrar entre días (vista Semana)', () => {
     const bloque = page.getByRole('button', { name: /Reformer/i, disabled: false }).first();
     await bloque.waitFor({ timeout: 30_000 });
     const bBox = (await bloque.boundingBox())!;
-    const rejilla = (await page.locator('[data-dia-index="0"]').boundingBox())!;
+    // La casilla de arriba a la izquierda: el primer día en la primera hora (con el horario hay una fila por hora).
+    const rejilla = (await page.locator('[data-dia-index="0"]').first().boundingBox())!;
 
     await page.mouse.move(bBox.x + bBox.width / 2, bBox.y + bBox.height / 2);
     await page.mouse.down();
@@ -257,14 +258,38 @@ test.describe('Arrastrar a otro día en la Semana por franjas', () => {
 
     await page.mouse.move(bBox.x + bBox.width / 2, bBox.y + bBox.height / 2);
     await page.mouse.down();
-    // A otro día y MÁS ABAJO: en la Semana la fila no cambia la hora.
-    await page.mouse.move(destino.x + destino.width / 2, bBox.y + bBox.height / 2 + 40, { steps: 10 });
+    // A otro día, a la misma altura: la fila (la hora) no cambia.
+    await page.mouse.move(destino.x + destino.width / 2, bBox.y + bBox.height / 2, { steps: 10 });
     await page.mouse.up();
 
     await expect(page.getByText('Clase movida')).toBeVisible({ timeout: 30_000 });
     expect(patchBody.valor).toBeTruthy();
     // ses-1 empieza a las 10:00 UTC (12:00 en Madrid) del miércoles 5: dos días después, a la misma hora.
     expect(horaEnEstudio(patchBody.valor.inicio)).toBe(horaEnEstudio(SESION.inicio));
+    const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date(patchBody.valor.inicio));
+    expect(dia).toBe('2026-08-07');
+  });
+
+  // Pedido de Javier (19-dic-2026): la Semana enseña todas las horas en que abre el estudio, también las
+  // que no tienen ninguna clase, y soltar en una de ellas cambia la hora (los minutos se conservan).
+  test('soltarla en una hora sin clases la lleva a esa hora', async ({ page }) => {
+    const { patchBody } = await montar(page, { reservas: [] });
+    await page.getByRole('button', { name: 'Semana', exact: true }).click();
+    const bloque = page.getByRole('button', { name: /Reformer/i, disabled: false }).first();
+    await bloque.waitFor({ timeout: 30_000 });
+    // ses-1 es a las 12:00 (Madrid): la fila de las 15:00 está vacía, pero se ve.
+    const casilla = page.locator('[data-testid="semana-franjas"] [data-dia-index="2"][data-hora="15"]');
+    await casilla.scrollIntoViewIfNeeded();
+    const bBox = (await bloque.boundingBox())!;
+    const cBox = (await casilla.boundingBox())!;
+
+    await page.mouse.move(bBox.x + bBox.width / 2, bBox.y + 4);
+    await page.mouse.down();
+    await page.mouse.move(cBox.x + cBox.width / 2, cBox.y + 6, { steps: 12 });
+    await page.mouse.up();
+
+    await expect(page.getByText('Clase movida')).toBeVisible({ timeout: 30_000 });
+    expect(horaEnEstudio(patchBody.valor.inicio)).toBe(15);
     const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date(patchBody.valor.inicio));
     expect(dia).toBe('2026-08-07');
   });

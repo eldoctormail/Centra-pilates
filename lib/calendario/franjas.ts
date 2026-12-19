@@ -59,6 +59,20 @@ export function filasDeFranjaVacia(desdeHora: number, hastaHora: number): FilaFr
   return Array.from({ length: hasta - desde }, (_, i) => ({ tipo: 'hora' as const, hora: desde + i }));
 }
 
+/**
+ * Las filas de la Semana con el horario del estudio (pedido de Javier, 19-dic-2026): TODAS las
+ * horas en que abre [desde, hasta), tengan clase o no, más las de las clases que caigan fuera.
+ * Sin huecos plegados: así se puede arrastrar una clase a una hora en que no hay ninguna. Un
+ * horario que no se entiende deja las filas de siempre (`filasDeFranjas`).
+ */
+export function filasConHorario(clases: readonly Pick<ClaseEnFranja, 'inicioMin'>[], desdeHora: number, hastaHora: number): FilaFranja[] {
+  const abiertas = filasDeFranjaVacia(desdeHora, hastaHora);
+  if (abiertas.length === 0) return filasDeFranjas(clases);
+  const horas = new Set<number>(abiertas.map(f => (f as { hora: number }).hora));
+  for (const c of clases) horas.add(horaDeFranja(c.inicioMin));
+  return [...horas].sort((a, b) => a - b).map(hora => ({ tipo: 'hora' as const, hora }));
+}
+
 export function claveCelda(dia: number, hora: number): string {
   return `${dia}:${hora}`;
 }
