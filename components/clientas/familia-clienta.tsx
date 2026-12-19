@@ -94,7 +94,7 @@ export function FamiliaClienta({ socioId, nombre, candidatas, puedeCambiar, onTo
       titulo="Familia"
       icono={<Users size={16} />}
       accion={puedeAgregar && !agregando ? (
-        <button type="button" onClick={() => setAgregando(true)} className="zona-tactil inline-flex items-center gap-1 text-[12.5px] font-semibold text-foreground hover:underline underline-offset-2">
+        <button type="button" onClick={() => setAgregando(true)} aria-label="Agregar a la familia" className="zona-tactil inline-flex items-center gap-1 text-[12.5px] font-semibold text-foreground hover:underline underline-offset-2">
           <Plus size={12} aria-hidden /> Agregar
         </button>
       ) : undefined}
