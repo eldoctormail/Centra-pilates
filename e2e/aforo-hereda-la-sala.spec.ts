@@ -95,8 +95,9 @@ async function mockBackend(page: Page) {
 async function abrirNuevaClase(page: Page) {
   await page.goto('/calendario');
   await page.getByRole('button', { name: 'Crear clase', exact: true }).first().click({ timeout: 30_000 });
-  // «Crear clase» pregunta primero qué: una clase de un día.
+  // «Crear clase» empieza por cómo y con qué tipo: una clase de un día, con el primero.
   await page.getByTestId('crear-clase-suelta').click();
+  await page.getByTestId('empezar-con-tipo').first().click();
 }
 
 test.describe('El aforo sabe cuántos lugares tiene la sala', () => {
@@ -147,7 +148,7 @@ test.describe('El aforo sabe cuántos lugares tiene la sala', () => {
     await sala.selectOption('sala-reformer');
     // Acotado al aviso propio: `role="alert"` lo usa también el anunciador de
     // rutas de Next, que está siempre presente y vacío.
-    const avisoAforo = page.getByRole('alert').filter({ hasText: 'plaza' });
+    const avisoAforo = page.getByRole('alert').filter({ hasText: 'lugar' });
     await expect(avisoAforo, 'con el aforo de la sala no hay nada que avisar').toHaveCount(0);
 
     await aforo.fill('12');
@@ -157,6 +158,6 @@ test.describe('El aforo sabe cuántos lugares tiene la sala', () => {
       .toContainText('4 más de los que caben');
 
     // Y no bloquea: hay estudios que meten una colchoneta extra a propósito.
-    await expect(page.getByRole('button', { name: /Crear|Guardar/ }).first()).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Crear clase', exact: true }).last()).toBeEnabled();
   });
 });

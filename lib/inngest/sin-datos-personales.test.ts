@@ -35,3 +35,25 @@ test('confirmacion-riesgo: el paso liberar-* no devuelve los datos de la socia',
   assert.match(s, /return \{ liberada: true \};/);
   assert.match(s, /avisar-liberada-\$\{p\.id\}`, async \(\) => \{\s*const datos = await datosParaEmail\(/);
 });
+
+test('las fichas de socias que devuelven los pasos de lectura salen minimizadas (sin DNI/CUIT, dirección ni firma)', () => {
+  assert.match(leer('./automatizaciones.ts'), /socios: minimizarSocios\(d\.socios\)/);
+  assert.match(leer('./campanas.ts'), /return \{ socios: minimizarSocios\(d\.socios\)/);
+  assert.match(leer('./decision.ts'), /snapshot: \{ \.\.\.snapshot, socios: minimizarSocios\(snapshot\.socios\) \}/);
+});
+
+test('los pasos de rebotes devuelven ids de socia, no emails', () => {
+  const a = leer('./automatizaciones.ts');
+  assert.match(a, /step\.run\('fetch-rebotes-ids', \(\) => idsConEmailRoto\(/);
+  assert.match(a, /step\.run\('fetch-rebotes-mkt-ids', \(\) => idsConEmailRoto\(/);
+  assert.doesNotMatch(a, /step\.run\('fetch-rebotes(-mkt)?',/);
+  const c = leer('./campanas.ts');
+  assert.match(c, /step\.run\('fetch-rebotes-ids', \(\) => idsConEmailRoto\(/);
+  assert.doesNotMatch(c, /step\.run\('fetch-rebotes',/);
+});
+
+test('decision: pendientes y resueltas salen sin título, motivo ni nombres', () => {
+  const s = leer('./decision.ts');
+  assert.match(s, /pendientesActuales: minimizarRecomendaciones\(pendientesActuales\)/);
+  assert.match(s, /resueltas90d: minimizarRecomendaciones\(resueltas90d\)/);
+});

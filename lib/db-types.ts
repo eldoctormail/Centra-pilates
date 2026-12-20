@@ -1276,6 +1276,8 @@ export interface RowStudios {
   sepa_iban_ultimos4: string | null;
   // migr 20261218210000.
   mp_qr_caja: string | null;
+  // migr 20261220140000.
+  recepcion_da_cortesias: boolean | null;
 }
 
 export interface RowSuscripciones {
@@ -1298,6 +1300,8 @@ export interface RowSuscripciones {
   baja_efectiva_en: string | null;
   // migr 20261218130000.
   baja_solicitada_en: string | null;
+  // migr 20261220140000.
+  es_cortesia: boolean | null;
 }
 
 export interface RowTiposClase {
@@ -7107,6 +7111,7 @@ export type StudiosInsert = {
   politica_autorizacion_tutor?: boolean | null | null;
   sepa_iban_ultimos4?: string | null | null;
   mp_qr_caja?: string | null | null;
+  recepcion_da_cortesias?: boolean | null | null;
 }
 
 export type StudiosUpdate = {
@@ -7314,6 +7319,7 @@ export type StudiosUpdate = {
   politica_autorizacion_tutor?: boolean | null | null;
   sepa_iban_ultimos4?: string | null | null;
   mp_qr_caja?: string | null | null;
+  recepcion_da_cortesias?: boolean | null | null;
 }
 
 export type SuscripcionesInsert = {
@@ -7331,6 +7337,7 @@ export type SuscripcionesInsert = {
   cuota_ventana_hasta?: string | null | null;
   baja_efectiva_en?: string | null | null;
   baja_solicitada_en?: string | null | null;
+  es_cortesia?: boolean | null | null;
 }
 
 export type SuscripcionesUpdate = {
@@ -7348,6 +7355,7 @@ export type SuscripcionesUpdate = {
   cuota_ventana_hasta?: string | null | null;
   baja_efectiva_en?: string | null | null;
   baja_solicitada_en?: string | null | null;
+  es_cortesia?: boolean | null | null;
 }
 
 export type TiposClaseInsert = {
