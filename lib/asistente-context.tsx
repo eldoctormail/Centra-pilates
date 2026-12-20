@@ -50,6 +50,28 @@ export function tomarPreguntaPendiente(): string | null {
   return p;
 }
 
+/**
+ * La pregunta pendiente para una pantalla de chat (/asistente, Inicio con Tenti).
+ * Se LEE al confirmarse el montaje (en un efecto) y se BORRA solo después de que
+ * el chat la ha enviado (`olvidar`, en el efecto del padre, que corre después de
+ * los de los hijos). Tomarla al renderizar la perdía: al llegar con
+ * `router.push` la página se monta dos veces y la instancia que la tomaba podía
+ * no llegar a montarse o desmontarse antes de enviarla, y el chat abría vacío
+ * (E2E asistente «⌘K … ya preguntando», intermitente).
+ */
+export function usePreguntaPendiente(): { lista: boolean; pregunta: string | null; olvidar: () => void } {
+  const [estado, setEstado] = useState<{ lista: boolean; pregunta: string | null }>({ lista: false, pregunta: null });
+  useEffect(() => {
+    // Una vez por montaje confirmado: no hay cascada.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEstado({ lista: true, pregunta: preguntaPendiente });
+  }, []);
+  const olvidar = useCallback(() => {
+    if (estado.pregunta !== null && preguntaPendiente === estado.pregunta) preguntaPendiente = null;
+  }, [estado.pregunta]);
+  return { ...estado, olvidar };
+}
+
 const CLAVE = (studioId: string) => `tentare-asistente-disponible:${studioId}`;
 /** Lo que se recuerda la respuesta en esta pestaña: el interruptor se puede cambiar en Vercel. */
 const VIGENCIA_MS = 30 * 60_000;
