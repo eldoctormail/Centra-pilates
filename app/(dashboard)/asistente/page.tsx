@@ -1,12 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
 import { useCore } from '@/lib/core-context';
 import { useRol } from '@/lib/permisos';
 import { puedeVerFinanzas } from '@/lib/permisos-reglas';
-import { tomarPreguntaPendiente, useAsistente, usePuertaAsistente } from '@/lib/asistente-context';
+import { useAsistente, usePreguntaPendiente, usePuertaAsistente } from '@/lib/asistente-context';
 import { VistaChat } from '@/components/asistente/vista-chat';
 
 // /asistente — «Pregúntale a Centra», el chat. Propietaria y gerencia
@@ -20,8 +20,11 @@ export default function AsistentePage() {
   const rol = useRol();
   const { user } = useAuth();
   const { studio, instructores } = useCore();
-  // La pregunta que trajo una puerta: se toma UNA vez, al montar.
-  const [pregunta] = useState(() => tomarPreguntaPendiente());
+  // La pregunta que trajo una puerta: se toma UNA vez, al confirmarse el montaje.
+  const { lista, pregunta, olvidar } = usePreguntaPendiente();
+  // Tras el efecto del chat (los hijos van antes): ya enviada, no se repite.
+  const conChat = lista && puerta && !!studio;
+  useEffect(() => { if (conChat) olvidar(); }, [conChat, olvidar]);
 
   if (!puerta || !studio) {
     // Mientras se pregunta si está encendido, nada (es una fracción de segundo).
@@ -33,6 +36,7 @@ export default function AsistentePage() {
       </div>
     );
   }
+  if (!lista) return null;
   const yo = instructores.find(i => i.authUserId === user?.id);
   const nombre = yo?.nombre?.trim().split(/\s+/)[0] ?? null;
   return <VistaChat studioId={studio.id} veDinero={puedeVerFinanzas(rol)} nombre={nombre} preguntaInicial={pregunta} />;

@@ -306,6 +306,12 @@ test('punto de partida de la marca del panel: solo el equipo activo de ESE estud
 
     const marca = async (studioId: string) => (await sql<{ panel_dia: string; panel_origen: string }[]>`
       select panel_dia::text as panel_dia, panel_origen from public.estudio_marcas_uso where studio_id = ${studioId}`)[0];
+    // Otro archivo de tests (gratis-en-seco) corre en paralelo el informe de TODOS los
+    // estudios: si pilló a estos dos recién creados, ya tienen fila de informe (o una
+    // marca sembrada con la sesión del login) y la siembra se salta. Se borra lo de
+    // estos dos estudios justo antes, para que el informe los vea por primera vez.
+    await sql`delete from public.estudio_situacion_diaria where studio_id in (${p.studioId}, ${otro.studioId})`;
+    await sql`delete from public.estudio_marcas_uso where studio_id in (${p.studioId}, ${otro.studioId})`;
     await sql`select public.registrar_situacion_diaria('2099-01-02'::date)`;
     assert.deepEqual({ ...(await marca(p.studioId)) }, { panel_dia: '2026-04-01', panel_origen: 'sesiones_iniciales' });
     assert.deepEqual({ ...(await marca(otro.studioId)) }, { panel_dia: '2026-06-01', panel_origen: 'sesiones_iniciales' });
