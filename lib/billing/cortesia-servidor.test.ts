@@ -165,6 +165,17 @@ test('alta normal sin prorrateo: un plan con precio se cobra entero; ni sin reci
   assert.equal((await asignarPlan(deps({ proporcional: null }).d, sesion('RECEPCION'), cuota)).status, 500, 'sin saber el ajuste no se adivina');
 });
 
+// Centra: oferta relámpago (20261207200000). El panel cobra el alta con `conPrecioDeHoy`.
+test('alta normal con oferta relámpago vigente: el recibo es el precio de oferta; vencida, el normal', async () => {
+  const conOferta = (hasta: string): PlanCortesia => ({ ...BONO, precioOferta: 90, ofertaHasta: hasta });
+  const vigente = deps({ plan: conOferta('2026-12-31') });
+  assert.equal((await asignarPlan(vigente.d, sesion('PROPIETARIO'), { ...NORMAL, reciboCuota: { ...RECIBO, importe: 90 } })).status, 200);
+  assert.equal(vigente.peticiones[0]?.reciboCuota?.importe, 90);
+  assert.equal((await asignarPlan(deps({ plan: conOferta('2026-12-31') }).d, sesion('PROPIETARIO'), NORMAL)).status, 400, 'con la oferta en marcha, el precio normal ya no es el del alta');
+  assert.equal((await asignarPlan(deps({ plan: conOferta('2026-12-18') }).d, sesion('PROPIETARIO'), { ...NORMAL, reciboCuota: { ...RECIBO, importe: 90 } })).status, 400, 'oferta vencida: se cobra entero');
+  assert.equal((await asignarPlan(deps({ plan: conOferta('2026-12-18') }).d, sesion('PROPIETARIO'), NORMAL)).status, 200);
+});
+
 test('alta normal: el ciclo es el del plan; nunca más sesiones ni más días (con prorrateo, solo más corto)', async () => {
   for (const [proporcional, suscripcion, esperado] of [
     [false, { ...SUS, sesionesRestantes: 11 }, 400], [false, { ...SUS, sesionesRestantes: 9 }, 400],

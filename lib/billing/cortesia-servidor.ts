@@ -20,6 +20,7 @@
 import { puedeDarCortesia, puedeMoverDinero } from '../permisos-reglas.ts';
 import { cicloInicialDe } from '../bono-logic.ts';
 import { validarMotivoCortesia } from './cortesia.ts';
+import { conPrecioDeHoy } from '../planes/oferta.ts';
 import type { EntradaServidor } from '../auditoria/entrada-servidor.ts';
 import type { Rol, TipoPlan } from '../types';
 
@@ -35,6 +36,10 @@ export interface PlanCortesia {
   validezDias: number | null;
   periodicidadMeses: number | null;
   matricula: number | null;
+  /** Centra: oferta relámpago (20261207200000). Con la oferta en marcha, el alta se cobra a ese precio. */
+  precioOferta?: number | null;
+  ofertaHasta?: string | null;
+  esPrueba?: boolean;
 }
 
 export interface FilaSuscripcionNueva {
@@ -180,7 +185,10 @@ export async function asignarPlan(deps: DepsCortesia, sesion: SesionCortesia, cu
 
   const studioId = sesion.studioId;
   const hoy = deps.hoy();
-  const [socia, plan] = await Promise.all([deps.existeSocia(studioId, socioId), deps.leerPlan(studioId, planId)]);
+  const [socia, planLeido] = await Promise.all([deps.existeSocia(studioId, socioId), deps.leerPlan(studioId, planId)]);
+  // Centra: con oferta relámpago vigente, el precio del alta es el de la oferta (el panel
+  // ya lo cobra así con `conPrecioDeHoy`; sin esto el servidor rechazaba el recibo).
+  const plan = planLeido && planLeido !== 'ERROR' ? conPrecioDeHoy(planLeido, hoy) : planLeido;
   if (socia === null || plan === 'ERROR') return { status: 500, body: { error: 'No se ha podido comprobar el plan. Intentalo otra vez.' } };
   if (!socia) return { status: 404, body: { error: 'Ese cliente no existe en tu estudio', codigo: 'SOCIA_NO_ENCONTRADA' } };
   if (!plan) return { status: 404, body: { error: 'Ese plan no existe en tu estudio', codigo: 'PLAN_NO_ENCONTRADO' } };
