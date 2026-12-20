@@ -1,14 +1,14 @@
 'use client';
 
+import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 import { useCore } from '@/lib/core-context';
 import { useRol } from '@/lib/permisos';
 import { puedeVerFinanzas } from '@/lib/permisos-reglas';
-import { tomarPreguntaPendiente } from '@/lib/asistente-context';
+import { usePreguntaPendiente } from '@/lib/asistente-context';
 import { useEstadoEstudio } from '@/lib/estado-estudio-cliente';
 
 // Inicio es solo Tenti (25-nov-2026, decisión del fundador): la conversación de «Pregúntale a Centra» a pantalla
@@ -28,8 +28,11 @@ export function InicioTenti() {
   const { studio, instructores } = useCore();
   const estado = useEstadoEstudio();
   const pendientes = estado ? estado.decidir.reduce((n, l) => n + l.n, 0) : 0;
-  const [pregunta] = useState(() => tomarPreguntaPendiente());
-  if (!studio) return null;
+  const { lista, pregunta, olvidar } = usePreguntaPendiente();
+  // Tras el efecto del chat (los hijos van antes): ya enviada, no se repite.
+  const conChat = lista && !!studio;
+  useEffect(() => { if (conChat) olvidar(); }, [conChat, olvidar]);
+  if (!studio || !lista) return null;
   const yo = instructores.find(i => i.authUserId === user?.id);
   const nombre = yo?.nombre?.trim().split(/\s+/)[0] ?? null;
   return (

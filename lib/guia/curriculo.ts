@@ -628,7 +628,7 @@ export const CAPITULOS: CapituloGuia[] = [
         // ninguna pantalla de su app enseña ninguno de los dos (sí las tarjetas). Y
         // «tablón» es el de Comunidad, que es otra cosa y ese sí se ve.
         titulo: 'Tus tarjetas de «Descubrí»',
-        texto: 'En «Contenido de tu app» (Configuración → Mi app y mi web) publicás las tarjetas con foto que ven al entrar en su app. Cada tarjeta nace oculta: no se publica hasta que vos lo decís.',
+        texto: 'En «Contenido de tu app» (Configuración → Mi app → «Lo que enseña el inicio») publicás las tarjetas con foto que ven al entrar en su app. Cada tarjeta nace oculta: no se publica hasta que vos lo decís.',
       },
       {
         titulo: 'El editor de marca completo, ahora mismo',

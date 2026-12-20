@@ -122,17 +122,20 @@ export function nuevaConversacion() {
 }
 
 let vistas = 0;
+const MS_GRACIA_AL_SALIR = 300;
 /**
  * La vista se monta: devuelve su desmontaje. Al desmontarse la ÚLTIMA se corta
  * lo que esté en vuelo, en la siguiente vuelta del bucle y no en el acto: el
  * StrictMode de desarrollo desmonta y vuelve a montar en el mismo instante, y
- * eso no es salir.
+ * eso no es salir. Tampoco lo es llegar a /asistente con `router.push`: la
+ * página se monta dos veces y entre una y otra pasan unos milisegundos (más con
+ * la máquina cargada), así que se espera un poco más que una vuelta.
  */
 export function montarVista(): () => void {
   vistas++;
   return () => {
     vistas--;
-    setTimeout(() => { if (vistas === 0) cortarAlSalir(); }, 0);
+    setTimeout(() => { if (vistas === 0) cortarAlSalir(); }, MS_GRACIA_AL_SALIR);
   };
 }
 

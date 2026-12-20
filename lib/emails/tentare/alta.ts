@@ -151,7 +151,7 @@ ${parrafo(`Tu clase <b>${escaparHtml(p.claseNombre.trim() || 'de hoy')}</b> est�
 <td valign="middle" style="padding:12px 14px;font-family:${PILA};font-size:14px;line-height:1.55;color:${t.cuerpo};"><b>Tu QR.</b> Imprímelo y ponelo en recepción: al escanearlo, se abre la app de tus clientes.</td>
 </tr></table>
 ${parrafo('Pegalo en tu Instagram o en el grupo de WhatsApp de tus clientes. Entran con su email, sin descargarse nada.')}
-${parrafo('Si querés que reserven desde tu propia web, lo preparás en Configuración › Mi app y mi web.')}
+${parrafo('Si querés que reserven desde tu propia web, lo preparás en Configuración › Mi web, en «Tus widgets».')}
 </td></tr>`,
     botonTentare({ href: p.urlApp, texto: 'Abrir mi app' }),
   ].join('');
