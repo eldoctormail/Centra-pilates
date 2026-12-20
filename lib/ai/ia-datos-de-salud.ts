@@ -10,7 +10,7 @@ import { NextResponse } from 'next/server';
 
 export const MENSAJE_IA_SALUD_APAGADA =
   'La redacción con IA de datos de salud está desactivada mientras se cierra el acuerdo con el proveedor de IA. '
-  + 'Puedes escribirlo a mano.';
+  + 'Podés escribirlo a mano.';
 
 export function iaDatosDeSaludActiva(env: Record<string, string | undefined> = process.env): boolean {
   return env.IA_DATOS_SALUD_ACTIVA?.trim().toLowerCase() === 'si';

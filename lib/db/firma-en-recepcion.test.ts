@@ -39,7 +39,7 @@ const plantilla = (extra: Record<string, unknown> = {}) => ({
 const req = () => new Request('https://x.test/api', { headers: { 'user-agent': 'UA-ficticio', 'x-forwarded-for': '203.0.113.7' } });
 const base = { studioId: 'st-1', socioId: 'so-1', plantillaId: 'pl-1', trazo: TRAZO, hashVisto: HASH, actorUid: 'u-equipo' };
 
-test('firma válida: guarda origen recepción y la cuenta del equipo, y ata la firma al documento', async () => {
+test('firma válida: se guarda el origen recepción y la cuenta del equipo, y ata la firma al documento', async () => {
   const { cliente, inserciones } = admin({ plantillas: [plantilla()] });
   assert.deepEqual(await registrarFirmaEnRecepcion(cliente, req(), base), { ok: true });
   assert.equal(inserciones.length, 1);
