@@ -110,8 +110,8 @@ export const SECCIONES = [
       { id: 'nombre-y-direccion', titulo: 'Nombre y dirección', frase: 'Cómo se llama tu estudio y dónde está: sale en tu página de reservas y en tus correos.', guardado: 'barra', palabras: ['nombre', 'dirección', 'ciudad', 'código postal'] },
       { id: 'contacto', titulo: 'Contacto', frase: 'Dónde te escriben o te llaman tus clientes, y tu web.', guardado: 'barra', palabras: ['teléfono', 'email', 'web'] },
       { id: 'horario', titulo: 'Horario', frase: 'Cuándo abrís cada día: la agenda distingue un día cerrado de uno sin clases.', guardado: 'barra', roles: SEDE, palabras: ['apertura', 'abrir', 'días'] },
-      { id: 'cerrar-el-centro', titulo: 'Cerrar el centro', frase: 'Vacaciones, un puente o una reforma: se cancelan sus clases, y acá ves y quitás los cierres que pusiste.', guardado: 'barra', roles: SEDE, palabras: ['vacaciones', 'feriados', 'festivos', 'cierre'] },
-      { id: 'salas', titulo: 'Salas', frase: 'Tus salas, cuántas personas caben y sus camas: con las camas armadas, tus clientes eligen su reformer al reservar.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'salas', roles: SEDE, palabras: ['aforo', 'capacidad', 'lugares', 'cupos', 'plazas', 'averías', 'máquinas', 'camas', 'reformers', 'mapa de camas', 'plano', 'elegir lugar', 'spots'] },
+      { id: 'cerrar-el-centro', titulo: 'Cerrar el centro', frase: 'Vacaciones, un puente o una reforma: se cancelan sus clases, y acá ves y quitás los cierres que pusiste.', guardado: 'barra', roles: SEDE, palabras: ['vacaciones', 'festivos', 'cierre'] },
+      { id: 'salas', titulo: 'Salas', frase: 'Tus salas, sus camas y cuántas personas caben: esa cifra propone los lugares de las clases nuevas.', guardado: 'catalogo', ancho: 'amplio', herramienta: 'salas', roles: SEDE, palabras: ['aforo', 'capacidad', 'plazas', 'averías', 'máquinas'] },
       { id: 'sedes', titulo: 'Sedes', frase: 'Tus otras sedes: cambiate a una o agregá otra.', guardado: 'accion', condicion: 'multiSede', palabras: ['cambiar de sede', 'centros', 'cadena'] },
       { id: 'certificado', titulo: 'Certificado Centra Verified Studio', frase: 'Un certificado oficial y verificable de que tu estudio está al día con Centra: para imprimir o compartir.', guardado: 'accion', palabras: ['certificación', 'verificado', 'diploma', 'sello'] },
     ],
@@ -297,6 +297,8 @@ export const SECCIONES = [
       // «siempre pueden editar las suyas» dejó de ser verdad al retirarse Centra
       // Core (14-sep): la instructora solo trabaja en la app, y allí no edita clases.
       { id: 'ajuste-instructoras-crean-clases', titulo: 'Los profesionales crean sus clases', frase: 'Si pueden crear clases suyas desde su app o solo dan las que vos les asignás.', guardado: 'al-pulsar', palabras: ['profesoras', 'nueva clase'] },
+      // Cortesías (19-dic-2026): la propietaria siempre puede; esto es solo si recepción también.
+      { id: 'ajuste-recepcion-da-cortesias', titulo: 'Recepción da cortesías', frase: 'Si recepción puede dar un plan sin cobrarlo o perdonar la matrícula. Vos siempre podés.', guardado: 'al-pulsar', palabras: ['cortesía', 'gratis', 'sin cobro', 'matrícula', 'recepción'] },
       { id: 'app-de-tus-instructoras', titulo: 'La app de tu equipo', frase: 'El enlace para que entren con su cuenta a su agenda, sus bajas, su disponibilidad y sus clientes.', guardado: 'accion', palabras: ['app instructores', 'profesoras', 'enlace'] },
     ],
   },

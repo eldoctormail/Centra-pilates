@@ -123,7 +123,10 @@ async function montar(page: Page, borrados: string[], patches: string[]) {
 async function marcarLasTres(page: Page) {
   const bloques = page.getByRole('button', { name: /Reformer/ });
   await expect.poll(() => bloques.count(), { timeout: 20_000 }).toBeGreaterThanOrEqual(3);
-  for (let i = 0; i < 3; i++) await bloques.nth(i).click();
+  // Con el teclado (Enter marca, igual que el clic): a última hora del día la
+  // tercera clase queda bajo la barra flotante de «Seleccionar varias» y el clic
+  // lo intercepta la barra (rojo en CI pasadas las 20 h de Madrid).
+  for (let i = 0; i < 3; i++) await bloques.nth(i).press('Enter');
 }
 
 test('el diálogo cuenta personas distintas y no promete deshacer', async ({ page }) => {
