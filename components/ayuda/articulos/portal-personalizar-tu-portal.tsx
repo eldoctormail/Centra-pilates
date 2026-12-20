@@ -8,8 +8,8 @@ export default function Contenido() {
   return (
     <>
       <p>
-        En <Link href="/configuracion/apariencia" style={{ color: 'inherit', textDecoration: 'underline' }}>Configuración &gt; Marca &gt; Apariencia de tu app</Link>{' '}
-        elegís cómo se ve la app de tus clientes. A la derecha tenés un celular con tu app de verdad, con tus clases: cada
+        En <Link href="/configuracion/apariencia" style={{ color: 'inherit', textDecoration: 'underline' }}>Configuración &gt; Mi app &gt; «Editar app»</Link>{' '}
+        (la pantalla «Apariencia de tu app») elegís cómo se ve la app de tus clientes. A la derecha tenés un celular con tu app de verdad, con tus clases: cada
         cambio se ve ahí al momento, y podés navegar por ella. Tus clientes no ven nada hasta que tocás «Publicar».
       </p>
 

@@ -4,7 +4,7 @@ import { AyudaPaso, AyudaResultado } from '@/components/ayuda/AyudaPasos';
 export default function Contenido() {
   return (
     <>
-      <AyudaPaso numero={1} titulo="Generá tu código en Configuración > Mi app y mi web > Widgets para tu web">
+      <AyudaPaso numero={1} titulo="Generá tu código en Configuración > Mi web > «Tus widgets»">
         <p style={{ margin: 0 }}>
           Cuando te pregunte con qué está hecha tu web, elegí «WordPress»: los pasos que te da al final ya son los de
           WordPress. Elegí qué querés poner, ajustalo y tocá «Copiar código» — ver{' '}

@@ -12,14 +12,10 @@ import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 // argentinos: `node scripts/capturar-ayuda-argentina.mjs`); si no hay versión argentina, no se enseña
 // ninguna (el texto del artículo ya explica cada paso).
 const CAPTURAS_ARGENTINA = new Set([
-  '/help/clientes/ficha-de-clienta.png',
-  '/help/clientes/importar-clientes.png',
   '/help/configuracion/equipo-lista-roles.png',
   '/help/empezar/crear-estudio-paso-1.png',
   '/help/instructores/equipo-nuevo-miembro.png',
   '/help/portal/portal-calendario-publico.png',
-  '/help/reservas/calendario-nueva-clase.png',
-  '/help/reservas/editar-clase-form.png',
 ]);
 
 export function AyudaCaptura({ src: srcEspana, alt: altEspana, caption: captionEspana, pendiente, argentina }: {

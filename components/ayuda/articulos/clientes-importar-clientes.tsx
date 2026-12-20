@@ -1,8 +1,9 @@
-import { AyudaCaptura } from '@/components/ayuda/AyudaCaptura';
 import { AyudaPaso, AyudaAntesDeEmpezar, AyudaResultado } from '@/components/ayuda/AyudaPasos';
 
-// Verificado en vivo el 28-ago-2026 contra Clientas > Importar
-// (cuenta de demostración).
+// Verificado en vivo el 28-ago-2026 contra Clientas > Importar (cuenta de
+// demostración). 20-dic-2026: rutas y nombres contra el código desplegado
+// (`app/(dashboard)/clientas/importar/page.tsx`); se quita la captura, que
+// enseñaba el menú y los textos de entonces («Importar clientas»).
 export default function Contenido() {
   return (
     <>
@@ -12,12 +13,7 @@ export default function Contenido() {
       </AyudaAntesDeEmpezar>
 
       <AyudaPaso numero={1} titulo="Subí tu archivo">
-        <p>Desde Clientes &gt; Importar, arrastra tu CSV o Excel. La única columna imprescindible es <strong>Nombre</strong>: si todavía no tenés el email de alguien, se importa igual y lo agregás después en su ficha. Sin email no podrá entrar en la app ni recibir correos; podés descargar una plantilla de ejemplo si no la tenés clara.</p>
-        <AyudaCaptura
-          src="/help/clientes/importar-clientes.png"
-          alt="Pantalla de importación de clientes: subir archivo CSV o Excel, con enlaces a migración automática, importar packs e importar clases fijas"
-          caption="Paso 1 de 3 — subir archivo."
-        />
+        <p>Desde Clientes &gt; Importar clientes (en el menú, debajo de Clientes), arrastra tu CSV o Excel. La única columna imprescindible es <strong>Nombre</strong>: si todavía no tenés el email de alguien, se importa igual y lo agregás después en su ficha. Sin email no podrá entrar en la app ni recibir correos; podés descargar una plantilla de ejemplo si no la tenés clara.</p>
       </AyudaPaso>
 
       <AyudaPaso numero={2} titulo="Revisá el mapeo de columnas">
@@ -31,7 +27,7 @@ export default function Contenido() {
       <AyudaResultado>
         Esta pantalla importa solo los datos del cliente. Si además querés traer sus packs y membresías activas, o
         sus clases fijas semanales, esta misma pantalla enlaza a esos dos importadores aparte — o, si venís de otra
-        plataforma entera, prueba la migración automática (arrastrás tus exports tal cual y Centra los reconoce
+        plataforma entera, prueba «Traer mis datos» (arrastrás tus exports tal cual y Centra los reconoce
         solos, con deshacer).
       </AyudaResultado>
     </>

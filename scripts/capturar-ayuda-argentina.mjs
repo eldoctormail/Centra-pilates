@@ -279,38 +279,12 @@ const irA = async (page, ruta) => { await page.goto(`${BASE}${ruta}`, { waitUnti
 
 /** Cada captura: archivo (dentro de public/help/ar/), si monta el panel y cómo llega a la pantalla. */
 const CAPTURAS = [
-  { archivo: 'clientes/ficha-de-clienta', panel: true, async abrir(page) { await irA(page, '/clientas/soc-0'); } },
-  { archivo: 'clientes/importar-clientes', panel: true, async abrir(page) { await irA(page, '/clientas/importar'); } },
   { archivo: 'configuracion/equipo-lista-roles', panel: true, async abrir(page) { await irA(page, '/equipo'); } },
   {
     archivo: 'instructores/equipo-nuevo-miembro', panel: true,
     async abrir(page) {
       await irA(page, '/equipo');
       await page.getByRole('button', { name: 'Nuevo miembro' }).first().click();
-      await esperar(page, 1000);
-    },
-  },
-  {
-    archivo: 'reservas/calendario-nueva-clase', panel: true,
-    async abrir(page) {
-      await irA(page, '/calendario');
-      await page.getByRole('button', { name: /Crear clase|Nueva clase/ }).first().click();
-      await esperar(page, 800);
-      // «Crear clase» pregunta primero qué: una clase de un día.
-      await page.getByRole('button', { name: /^Clase\b/ }).first().click().catch(() => {});
-      await esperar(page, 1000);
-    },
-  },
-  {
-    archivo: 'reservas/editar-clase-form', panel: true,
-    async abrir(page) {
-      await irA(page, '/calendario');
-      // La clase de las 17:00 de hoy (todavía no empezó): se abre su ficha y, desde ahí, «Editar».
-      await page.locator('[data-sesion-id="ses-16"]').first().click();
-      await esperar(page, 1000);
-      await page.getByRole('button', { name: 'Más acciones de la clase' }).click();
-      await esperar(page, 500);
-      await page.getByRole('menuitem', { name: /Editar/ }).first().click();
       await esperar(page, 1000);
     },
   },
