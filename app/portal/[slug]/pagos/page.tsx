@@ -7,7 +7,6 @@ import { PageHeader } from '@/components/student/shell/PageHeader';
 import Link from 'next/link';
 import { useEstudio, usePortalHref } from '@/components/student/contexto';
 import { ProfileSection } from '@/components/student/domain/ProfileSection';
-import { useCapaNueva } from '@/lib/student/use-capa-nueva';
 import { useAsync } from '@/lib/student/useAsync';
 import { getPagos, getRenovacionPorPagar } from '@/lib/student/datos';
 import { catalogo, invalidarCatalogo } from '@/lib/student/catalogo';
@@ -24,6 +23,7 @@ import { esperarReciboPagado } from '@/lib/student/estado-compra';
 import { EmptyState, ErrorState, ListSkeleton, OfflineState } from '@/components/student/ui/States';
 import { HojaTransferencia } from '@/components/student/domain/HojaTransferencia';
 import { sePuedePagarPorTransferencia } from '@/lib/transferencia/reglas';
+import { CON_MERCADOPAGO } from '@/lib/pasarela';
 
 // Recibos (§A.14; «Recibos» desde el 6-oct-2026, antes «Pagos»). Sus recibos agrupados por mes y, arriba, lo que debe.
 //
@@ -36,7 +36,6 @@ import { sePuedePagarPorTransferencia } from '@/lib/transferencia/reglas';
 function Pagos() {
   const { estudio } = useEstudio();
   const href = usePortalHref();
-  const nueva = useCapaNueva();
   const cargar = useCallback(async () => {
     const [pagos, renovacion, d] = await Promise.all([getPagos(estudio.slug), getRenovacionPorPagar(estudio.slug), catalogo(estudio.slug)]);
     return { pagos, renovacion, stripeAccountId: d?.studio?.stripeAccountId ?? null, transferencia: d?.studio?.transferencia ?? null };
@@ -121,7 +120,7 @@ function Pagos() {
 
   return (
     <StudentShell>
-      <PageHeader titulo={nueva ? 'Pagos' : 'Recibos'} back />
+      <PageHeader titulo={'Pagos'} back />
 
       <div className="px" style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 14 }}>
         {estado === 'loading' && <ListSkeleton n={3} h={66} />}
@@ -176,9 +175,10 @@ function Pagos() {
           </section>
         ))}
         {/* Diseño nuevo: «Pagos» reúne lo que antes eran tres filas del Perfil. */}
-        {nueva && (
+        {(
           <ProfileSection items={[
-            { label: 'Método de pago', href: href('/perfil/pago'), icono: 'tarjeta' },
+            // Con Mercado Pago (Argentina) no se guarda tarjeta: cada pago se hace en Mercado Pago.
+            ...(CON_MERCADOPAGO ? [] : [{ label: 'Método de pago', href: href('/perfil/pago'), icono: 'tarjeta' as const }]),
             { label: 'Tarjeta regalo', href: href('/regalo'), icono: 'bolsa' },
           ]} />
         )}

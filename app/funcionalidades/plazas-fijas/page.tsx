@@ -38,7 +38,7 @@ const FAQ = [
   },
   {
     q: '¿Pueden pedirla ellas desde la app?',
-    a: 'Solo si lo activás. Con ese ajuste encendido, un cliente pide el lugar fijo desde una clase que se repite, o pide una pausa de la suya, y vos lo aprobás o lo rechazás desde Resumen. Hasta que decidís, su lugar no cambia.',
+    a: 'Con «Peticiones desde su app» encendido, el cliente la pide desde una clase que se repite. Podés aprobar cada petición desde Resumen o activar la aprobación automática: solo se confirma si cumple las reglas de cuota, límite semanal, cupo y aprobación de reservas. Lo que no cumple sigue pendiente para el estudio.',
   },
   {
     q: '¿Puede tener dos lugares fijos?',
@@ -52,10 +52,10 @@ export default function PlazasFijasPage() {
       path={PATH}
       busqueda="Lugares fijos para los clientes de tu estudio de Pilates"
       h1={<>Su sitio de los martes, reservado sin que nadie lo pida.</>}
-      intro={<>El cliente que viene siempre a la misma clase no debería tener que reservarla cada semana. Le das su lugar una vez y Centra se lo reserva, lo pausa cuando se va de vacaciones y lo suelta si deja de tener cuota.</>}
+      intro={<>El cliente que viene siempre a la misma clase no debería tener que reservarla cada semana. Le das su lugar sobre una cuota y Centra se lo reserva. Podés pausarla con fechas y elegir qué pasa con sus reservas cuando se queda sin cuota.</>}
       chips={['Reserva automática cada semana', 'Pausa con fechas', 'Reglas que elegís vos']}
       visual={
-        <PanelClaro titulo="La semana de un lugar fijo" nota="Seis semanas por delante, siempre">
+        <PanelClaro titulo="La semana de un lugar fijo" nota="Reservas sobre las clases que ya tenés programadas">
           <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8 }}>
             <li>Le das el lugar eligiendo la clase a la que viene.</li>
             <li>Sus próximas clases quedan reservadas al momento.</li>
@@ -155,18 +155,19 @@ export default function PlazasFijasPage() {
 
       <Seccion id="autoservicio" titulo="Que la pidan ellas, si vos querés">
         <p>
-          De serie, los lugares fijos se dan en recepción. Si lo activás, tus clientes pueden <strong>pedirlas</strong> desde
-          su app: el lugar, desde una clase que se repite, o una pausa de la que ya tienen.
+          Con «Peticiones desde su app» encendido, tus clientes pueden <strong>pedir una clase fija</strong> desde una
+          clase que se repite. El estudio elige entre aprobar cada petición y aprobar automáticamente las que cumplen sus reglas.
         </p>
         <PanelClaro titulo="Una petición, paso a paso">
           <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 8 }}>
-            <li>Ella la pide desde su app. Su lugar no cambia.</li>
-            <li>A vos te llega un aviso y la petición espera en Resumen.</li>
-            <li>Si pasaría del límite de clases por semana de su cuota, te lo dice ahí.</li>
-            <li>Al aprobarla, el lugar se crea con las mismas reglas que si la dieras vos.</li>
-            <li>Ella recibe tu respuesta en su app, con el motivo si decís que no.</li>
+            <li>El cliente pide la clase fija desde su app, con una cuota que la incluya.</li>
+            <li>En modo manual, la petición espera tu decisión en Resumen.</li>
+            <li>En automático, se revisan las reglas de reserva, el límite semanal, el cupo y los impagos bloqueantes.</li>
+            <li>Si no cumple alguna regla, la revisás vos en Resumen.</li>
+            <li>Al confirmarse, el cliente ve su clase fija en la app.</li>
           </ol>
         </PanelClaro>
+        <p>Los pasos y ajustes están en <Link href="/ayuda/bonos/plazas-fijas">la guía de clases fijas</Link>. Las <Link href="/ayuda/bonos/recuperaciones">recuperaciones</Link> tienen condiciones propias y no equivalen a devolver una sesión de pack.</p>
       </Seccion>
 
       <Seccion id="casos" titulo="Tres situaciones de una semana normal">

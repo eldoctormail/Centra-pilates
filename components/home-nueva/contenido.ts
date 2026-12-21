@@ -13,6 +13,7 @@
 // Lo de las tarjetas de «Funciones» (calendario, gráfica, importes) es ilustrativo, como en el diseño.
 import { LEGAL } from '@/lib/legal-info';
 import { muestra } from '@/lib/moneda';
+import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 
 export const NAV = {
   enlaces: [
@@ -30,12 +31,12 @@ export const HERO = {
   // El <h1> ACTUAL de la home (components/web/home/Heroe.tsx): la categoría que se busca, en pequeño, y la promesa del fundador, en grande.
   categoria: 'Software de gestión para estudios de Pilates y yoga',
   promesa: ['Tu estudio sigue funcionando', 'aunque sueltes el celular.'],
-  texto: 'Reservas, cuotas, cobros y comunidad en una sola plataforma para estudios de pilates, yoga y bienestar.',
+  texto: `Reservas por reformer, lugares fijos, packs, cuotas y cobros en un solo panel. Para estudios de Pilates Reformer, yoga y barre en ${ES ? 'España' : 'Argentina'}.`,
   // El botón principal es empezar gratis; la demo queda como enlace pequeño debajo.
   empezar: { texto: 'Empezar gratis', href: '/crear-estudio' },
   demo: { texto: '¿Preferís que te lo enseñe?', href: '#contacto' },
   como: { texto: 'Ver cómo funciona', href: '#funciones' },
-  panel: 'El panel de Centra: las clases de hoy, sus plazas y lo que falta por hacer',
+  panel: 'El panel de Centra: las clases de hoy, sus lugares y lo que falta por hacer',
 } as const;
 
 export const CONFIANZA = {
@@ -46,9 +47,10 @@ export const FUNCIONES = {
   etiqueta: 'Funciones',
   titulo: 'Todo lo que tu estudio necesita, en un solo lugar.',
   reservas: {
-    titulo: 'Reservas sin complicaciones',
-    texto: 'Tus clientes reservan cuando quieren. Vos gestionás las reservas y los cambios, y siempre lo tenés bajo control.',
-    chips: ['Reservas', 'Cambios de clase', 'Pagos', 'Recordatorios'],
+    titulo: 'Cada reformer, un lugar',
+    texto: 'Cada sala tiene su aforo. Si definís sus puestos, tus clientes eligen su reformer al reservar; cada tipo de clase conserva sus reglas.',
+    chips: ['Aforo por sala', 'Puestos numerados', 'Reglas por clase'],
+    enlace: { href: '/funcionalidades/calendario-y-salas', texto: 'Ver reservas por reformer y salas' },
     instantanea: 'Reserva al instante',
     recordatorios: 'Recordatorios automáticos',
     mes: 'octubre de 2026',
@@ -57,9 +59,10 @@ export const FUNCIONES = {
     elegido: 16,
   },
   clases: {
-    titulo: 'Clases a tu ritmo',
-    texto: 'Organizá tus clases y sigue cada sesión con una agenda que se adapta al ritmo de tu estudio.',
-    chips: ['Clases', 'Horario', 'Instructores', 'Sesiones', 'Disponibilidad'],
+    titulo: 'Su clase fija, cada semana',
+    texto: 'Con una cuota activa, su lugar semanal se reserva solo. Podés pausarlo con fechas y elegir qué pasa con sus reservas si se queda sin cuota.',
+    chips: ['Clase fija con cuota', 'Pausa con fechas', 'Recuperaciones con reglas'],
+    enlace: { href: '/funcionalidades/plazas-fijas', texto: 'Ver clases fijas y recuperaciones' },
     panel: 'Mis clases',
     pestanas: ['Próximas', 'En curso', 'Completadas'],
     filas: [
@@ -71,15 +74,17 @@ export const FUNCIONES = {
   },
   clientes: {
     titulo: 'Cada cliente, más cerca',
-    texto: 'Su ficha, su plan, su asistencia y sus reservas, juntos: conocés a cada cliente y la acompañas mejor.',
+    texto: 'Packs, cuotas y clases sueltas pueden convivir en el mismo cliente, con límites y tipos de clase distintos. Su ficha reúne reservas, asistencia y pagos.',
     chips: ['Fichas', 'Cuotas y packs', 'Asistencia', 'Reservas', 'Constancia'],
+    enlace: { href: '/funcionalidades/bonos-y-membresias', texto: 'Ver packs, cuotas y sus límites' },
     lateral: 'Cliente',
     central: 'Cliente',
   },
   pagos: {
-    titulo: 'Cobros seguros',
-    texto: 'Sigue tus cobros y tus facturas de una forma sencilla y segura.',
-    chips: ['Cobros', 'Facturas', 'Transacciones', 'Recibos', 'Devoluciones'],
+    titulo: 'Cuotas y cobros, con seguimiento',
+    texto: 'Con Stripe conectado, cobra con tarjeta y revisa los reintentos cuando un pago falla. También podés registrar pagos manuales o preparar una remesa SEPA para tu banco.',
+    chips: ['Tarjeta con Stripe', 'Pagos manuales', 'Remesas SEPA', 'Recibos'],
+    enlace: { href: '/funcionalidades/cobros-recurrentes', texto: 'Ver cobros y requisitos' },
     recibido: 'Pago recibido',
     importe: muestra(120, 2),
     ingresos: 'Ingresos del mes',
@@ -87,9 +92,10 @@ export const FUNCIONES = {
     variacion: '+12 % sobre el mes pasado',
   },
   datos: {
-    titulo: 'Decisiones con datos',
-    texto: 'Entiende la actividad de tu estudio con informes claros y una visión completa de tus números.',
+    titulo: 'El margen de cada clase',
+    texto: 'Cruza los ingresos de quienes asistieron con el coste del instructor. Consulta ocupación y margen por clase; ese margen no incluye alquiler ni otros gastos del estudio.',
     chips: ['Analítica', 'Ingresos', 'Ocupación', 'Informes', 'Actividad'],
+    enlace: { href: '/funcionalidades/informes-y-rentabilidad', texto: 'Ver qué miden los informes' },
     panel: 'Actividad del estudio',
     periodo: 'Esta semana',
     barras: [
@@ -106,13 +112,13 @@ export const FUNCIONES = {
 
 export const BENEFICIOS = {
   etiqueta: 'Ventajas',
-  titulo: 'Más tiempo para lo que de verdad importa.',
-  texto: 'Tu trabajo es cuidar de cada persona que entra en tu estudio. Deja que la gestión encuentre su propio ritmo.',
+  titulo: `Por qué elegir Centra para tu estudio en ${ES ? 'España' : 'Argentina'}.`,
+  texto: 'Para elegir el mejor software para tu estudio, comprobá cómo resuelve tu día a día: una cancelación, una baja del equipo, una cuota o la app de tus clientes.',
   lista: [
-    { titulo: 'Simplifica tu día a día.', detalle: null },
-    { titulo: 'Creá mejores experiencias para tus clientes.', detalle: 'Hacé que cada interacción sea más fluida, más sencilla y más agradable para quienes atendés.' },
-    { titulo: 'Ordená la gestión de tu estudio.', detalle: null },
-    { titulo: 'Haz crecer tu negocio con confianza.', detalle: null },
+    { titulo: 'El lugar libre tiene su siguiente paso.', detalle: 'La lista de espera ofrece el hueco por orden, al instante o con un plazo de aceptación. El pack se descuenta al confirmar.', href: '/funcionalidades/lista-de-espera', enlace: 'Cómo funciona la lista de espera' },
+    { titulo: 'Si falta un instructor, tenés un proceso.', detalle: 'Centra busca candidatas por disponibilidad y propone quién puede cubrir. Vos aprobás el contacto o configurás el modo autónomo; revisá las condiciones de tu plan.', href: '/funcionalidades/sustituciones', enlace: 'Ver sustituciones y condiciones' },
+    { titulo: 'Tus reglas de venta, en el catálogo.', detalle: 'Packs por disciplina, cuotas con límites semanales y mensuales, caducidades y recuperaciones diferenciadas de las sesiones de pack.', href: '/funcionalidades/bonos-y-membresias', enlace: 'Ver cómo se configura cada plan' },
+    { titulo: 'Tus clientes reservan con tu marca.', detalle: 'El portal lleva tu nombre, logo y colores y se instala desde el navegador. En iPhone también está la app de Centra; la personalización no implica una app propia en las tiendas.', href: '/funcionalidades/app-para-alumnas', enlace: 'Ver la app y sus límites' },
   ],
 } as const;
 

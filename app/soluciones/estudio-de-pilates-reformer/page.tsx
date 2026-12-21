@@ -195,6 +195,18 @@ export default function EstudioDePilatesReformerPage() {
       </BandaOscura>
 
       <TablaSolucion
+        titulo="¿Cómo gestionar una cuota en un mes con cinco semanas?"
+        intro={<><p>Comprobá qué vendés: un lugar fijo semanal, un pack de sesiones o una cuota con límites de reserva. No son equivalentes. En Centra, el máximo mensual cuenta el mes natural en la hora del estudio; los lugares fijos quedan fuera de ese máximo y las recuperaciones no permiten superarlo.</p><p>Antes de contratar, prepara este ejemplo con datos de prueba. Tenés las reglas completas en <Link href="/ayuda/bonos/limite-mensual-de-clases">el límite mensual de clases</Link> y en <Link href="/ayuda/bonos/recuperaciones">cómo funcionan las recuperaciones</Link>.</p></>}
+        cabeceras={['Caso de prueba', 'Qué comprobar en Centra', 'Condición']}
+        filas={[
+          ['Un mes con cinco martes y una clase fija los martes', 'La clase fija no consume el máximo mensual.', 'Cuota activa que incluya esa clase.'],
+          ['Una cuota con máximo semanal y mensual', 'Las reservas deben cumplir ambos límites; el precio y la renovación no cambian.', 'El máximo mensual es opcional.'],
+          ['Cancelar una clase fija a tiempo', 'Puede generar una recuperación; con reparto semanal se comprueba al cerrar la semana.', 'Cuota con límite semanal y hueco sin volver a usar.'],
+          ['Cancelar una reserva hecha con pack a tiempo', 'Se devuelve la sesión al pack; no se genera una recuperación.', 'Reserva normal con pack, dentro del plazo de cancelación.'],
+        ]}
+      />
+
+      <TablaSolucion
         titulo="Reformer y mat en el mismo estudio, con reglas distintas"
         intro={<p>Cada tipo de clase puede cambiar las reglas del estudio; lo que no cambiás, lo hereda. Así lo configuraría un estudio que tiene las dos:</p>}
         cabeceras={['Regla', 'Reformer (ejemplo)', 'Mat (ejemplo)']}
