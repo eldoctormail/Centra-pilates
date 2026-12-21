@@ -21,8 +21,15 @@ export const fmtDia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madri
 const fmtHora = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false });
 export const json = (r: Route, body: unknown, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 
+/**
+ * El «ahora» de estos tests: hoy a mediodía en la hora del estudio (11:00 UTC son las 12 o las 13 de
+ * Madrid). Con la hora real, una clase «dentro de 30 minutos» cae en el día siguiente pasadas las 23:30
+ * y el test falla solo a esa hora. `montar` pone el mismo reloj en la página.
+ */
+export const AHORA = Date.parse(`${fmtDia.format(new Date())}T11:00:00Z`);
+
 export function clase(id: string, desdeAhoraMin: number, extra: Record<string, unknown> = {}) {
-  const ini = Date.now() + desdeAhoraMin * 60_000;
+  const ini = AHORA + desdeAhoraMin * 60_000;
   const inicio = new Date(ini).toISOString();
   const fin = new Date(ini + 55 * 60_000).toISOString();
   return {
@@ -62,6 +69,7 @@ export async function montar(page: Page, opciones: {
     { reservaId: 'r3', nombre: 'Sofía G.', estado: 'no-vino' },
   ]).map((a) => ({ ...a }));
 
+  await page.clock.install({ time: AHORA }); // sigue andando: la pantalla compara horas de lectura
   // ⚠️ Comodines PRIMERO: gana la ruta registrada más tarde.
   await page.route('**/rest/v1/**', (r) => json(r, []));
   await page.route('**/api/**', (r) => {

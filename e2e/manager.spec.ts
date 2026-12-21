@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { clase, filaAlumna, fmtDia, foto, montar, STUDIO, UID } from './manager-sembrado';
+import { AHORA, clase, filaAlumna, fmtDia, foto, montar, STUDIO, UID } from './manager-sembrado';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Centra Manager (Fase 2, 21-dic-2026), a tamaño de iPhone y con el dedo.
@@ -124,7 +124,7 @@ test('equipo con la clase terminada: «No ha venido» desde «⋯» y corregirlo
 
 test('agenda: la semana de lunes a domingo, puntos en los días con clase y tocar un día enseña las suyas', async ({ page }) => {
   // Otro día de ESTA semana (de lunes a domingo, en la hora del estudio): mañana, o ayer si hoy es domingo.
-  const hoy = fmtDia.format(new Date());
+  const hoy = fmtDia.format(AHORA);
   const diaSemana = (new Date(`${hoy}T12:00:00Z`).getUTCDay() + 6) % 7; // 0 = lunes
   const salto = diaSemana === 6 ? -1 : 1;
   const { registro } = await montar(page, {
