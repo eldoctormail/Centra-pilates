@@ -127,7 +127,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
         id: 'c2.1', ruta: '/configuracion', selector: 'configuracion-vista', tipo: 'mira',
         titulo: 'Configuración, por preguntas',
         texto: 'Acá decidís cómo funciona tu estudio, una vez, y se aplica en todo lo demás. Cada sección responde a una pregunta: «Mi estudio», «Cómo reservan mis clientes», «Cobros y facturas»…',
-        accion: 'Mirá las secciones de la izquierda. Las tarifas no están acá: viven en «Paquetes».',
+        accion: 'Mirá las secciones de la izquierda. Las tarifas no están acá: viven en «Membresías».',
       },
       {
         id: 'c2.2', ruta: '/configuracion', href: '/configuracion?tab=estudio', selector: '#fila-herramienta-salas', tipo: 'hacer', hecho: 'salas',
@@ -229,7 +229,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c5.1', ruta: '/productos', selector: 'paquetes-vista', tipo: 'mira',
         titulo: 'Acá viven tus tarifas',
-        texto: 'En «Paquetes» está todo lo que vendés. Una suscripción se cobra sola cada mes; un pack es un puñado de sesiones que se gastan; una clase suelta se compra de una en una.',
+        texto: 'En «Membresías» está todo lo que vendés. Una suscripción se cobra sola cada mes; un pack es un puñado de sesiones que se gastan; una clase suelta se compra de una en una.',
         accion: 'Mirá las pestañas: «Suscripciones», «Packs» y «Clases sueltas».',
       },
       {

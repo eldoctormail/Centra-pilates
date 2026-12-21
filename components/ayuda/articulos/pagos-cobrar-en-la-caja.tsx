@@ -11,8 +11,8 @@ export default function Contenido() {
 
       <AyudaPaso numero={1} titulo="Montá el ticket">
         <p>
-          Tocá lo que vendés. En el catálogo están tus productos y tus paquetes —cuotas, packs y clases sueltas—,
-          los mismos que en Paquetes: no hay que darlos de alta dos veces.
+          Tocá lo que vendés. En el catálogo están tus productos y tus membresías —cuotas, packs y clases sueltas—,
+          los mismos que en Membresías: no hay que darlos de alta dos veces.
         </p>
         <p style={{ margin: 0 }}>
           ¿Es algo que no está en el catálogo? <strong>Importe libre</strong> te deja teclear el concepto y el

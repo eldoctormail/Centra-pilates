@@ -130,10 +130,10 @@ export const AYUDA_POR_PANTALLA = {
   },
 
   '/productos': {
-    titulo: 'Paquetes',
+    titulo: 'Membresías',
     valor: 'Lo que vendés: cuotas, packs y clases sueltas, con su precio, cuánto duran y a qué clases dan derecho.',
     resumen:
-      'Lo que vendés: cuotas mensuales, packs de sesiones y clases sueltas. Acá ponés el precio, cuánto dura, si se renueva solo y a qué clases da derecho.',
+      'Lo que vendés y quién lo tiene. En Catálogo ponés el precio de cada cuota, pack o clase suelta, cuánto dura, si se renueva solo y a qué clases da derecho. En Contratadas ves la de cada cliente, su saldo y su próximo cobro, y la cambiás, pausas o das de baja.',
     ahorra: 'Explicar por WhatsApp qué incluye cada pack y llevar las caducidades a mano.',
     destino: { categoria: 'bonos', slug: 'tipos-de-bono' },
     tutorial: { version: 1 },

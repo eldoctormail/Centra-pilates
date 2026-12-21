@@ -172,7 +172,7 @@ test.describe('Emparejar los planes del CSV con las tarifas del estudio', () => 
     await subirYRevisar(page);
 
     await expect(panel(page).getByText(/Todavía no tenés tarifas creadas/)).toBeVisible();
-    await expect(panel(page).getByText(/Crealas en Paquetes/)).toBeVisible();
+    await expect(panel(page).getByText(/Crealas en Membresías/)).toBeVisible();
   });
 
   test('si los planes YA casan, no se molesta con el panel', async ({ page }) => {
