@@ -81,7 +81,10 @@ export const MENU_PRODUCTO: GrupoMenu[] = [
     enlaces: [
       { href: '/funcionalidades/bonos-y-membresias', label: 'Packs y cuotas' },
       { href: '/funcionalidades/cobros-recurrentes', label: 'Cobros automáticos' },
+      { href: '/funcionalidades/tpv-y-caja', label: ES ? 'TPV y caja' : 'Caja' },
       { href: '/funcionalidades/facturacion', label: 'Facturación' },
+      // La pantalla de cierre (modelo 303) solo existe en España: lib/seo/paginas.ts, esSoloDeEspana.
+      ...(ES ? [{ href: '/funcionalidades/cierre-de-ano', label: 'Cierre de año' }] : []),
     ],
   },
   {
@@ -90,6 +93,8 @@ export const MENU_PRODUCTO: GrupoMenu[] = [
       { href: '/funcionalidades/app-para-alumnas', label: 'App con tu marca' },
       { href: '/funcionalidades/ficha-de-clienta', label: 'Ficha de cliente' },
       { href: '/funcionalidades/control-de-asistencia', label: 'Control de asistencia' },
+      { href: '/funcionalidades/clase-de-prueba', label: 'Clase de prueba' },
+      { href: '/funcionalidades/citas', label: 'Turnos' },
       { href: '/funcionalidades/automatizaciones-y-avisos', label: 'Automatizaciones y avisos' },
     ],
   },
@@ -98,6 +103,7 @@ export const MENU_PRODUCTO: GrupoMenu[] = [
     enlaces: [
       { href: '/funcionalidades/gestion-de-instructoras', label: 'Gestión de instructores' },
       { href: '/funcionalidades/sustituciones', label: 'Sustituciones' },
+      { href: '/funcionalidades/control-horario', label: 'Control horario' },
     ],
   },
   {

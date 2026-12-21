@@ -6,7 +6,7 @@ import { OrganizationStructuredData } from '@/components/OrganizationStructuredD
 import { AreaHub, CierreHub, Etiqueta, FaqHub, HeroHub, HubShell, type FilaFuncion } from '@/components/web/hub/Hub';
 import { EscenaCobros, EscenaEquipo, EscenaInformes, EscenaAlumnas, EscenaReservas } from '@/components/web/hub/fragmentos';
 import { GRATIS_CON_LIMITES } from '@/lib/landing/founding-gratis';
-import { funcionalidades, paginaDe, urlDe } from '@/lib/seo/paginas';
+import { funcionalidades, noSePublica, paginaDe, urlDe } from '@/lib/seo/paginas';
 import { FAQ_FUNCIONALIDADES } from '@/lib/seo/faq-hubs';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 
@@ -57,7 +57,7 @@ const BLOQUES: Bloque[] = [
     etiqueta: 'Equipo',
     titulo: 'Que el equipo funcione sin vos.',
     texto: 'Quién puede dar qué, cuánto cuesta cada hora y qué pasa el día que un instructor no puede dar su clase.',
-    paths: ['/funcionalidades/gestion-de-instructoras', '/funcionalidades/sustituciones'],
+    paths: ['/funcionalidades/gestion-de-instructoras', '/funcionalidades/sustituciones', '/funcionalidades/control-horario'],
     escena: <EscenaEquipo />,
   },
   {
@@ -68,7 +68,7 @@ const BLOQUES: Bloque[] = [
     texto: ES
       ? 'Packs y cuotas con límites por semana o mes, cobros con tarjeta o remesa SEPA y una factura numerada por cada cobro.'
       : 'Packs y cuotas con límites por semana o mes, cobros con Mercado Pago o en el mostrador, y la factura electrónica de ARCA desde cada cobro.',
-    paths: ['/funcionalidades/bonos-y-membresias', '/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
+    paths: ['/funcionalidades/bonos-y-membresias', '/funcionalidades/cobros-recurrentes', '/funcionalidades/tpv-y-caja', '/funcionalidades/facturacion', '/funcionalidades/cierre-de-ano'],
     escena: <EscenaCobros />,
   },
   {
@@ -77,7 +77,7 @@ const BLOQUES: Bloque[] = [
     etiqueta: 'Clientes y app',
     titulo: 'Que nadie se te escape.',
     texto: 'Cada cliente con su historial, su ficha de salud y su app con tu nombre; y avisos que salen solos cuando algo pide atención.',
-    paths: ['/funcionalidades/ficha-de-clienta', '/funcionalidades/app-para-alumnas', '/funcionalidades/automatizaciones-y-avisos'],
+    paths: ['/funcionalidades/ficha-de-clienta', '/funcionalidades/app-para-alumnas', '/funcionalidades/clase-de-prueba', '/funcionalidades/citas', '/funcionalidades/automatizaciones-y-avisos'],
     escena: <EscenaAlumnas />,
   },
   {
@@ -99,7 +99,7 @@ const SUELTAS = funcionalidades().filter(f => !enBloques.has(f.path));
 function filasDe(paths: string[]): FilaFuncion[] {
   return paths.flatMap(p => {
     const f = paginaDe(p);
-    return f ? [{ href: p, nombre: f.etiqueta, resumen: f.resumen ?? f.descripcion }] : [];
+    return f && !noSePublica(p) ? [{ href: p, nombre: f.etiqueta, resumen: f.resumen ?? f.descripcion }] : [];
   });
 }
 

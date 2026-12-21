@@ -1,0 +1,8 @@
+import type { Disponibilidad as D } from '@/lib/editions/2027/contenido';
+
+/** La etiqueta que dice, sin adornos, quién tiene cada novedad y si hay que encenderla. */
+export function Disponibilidad({ d }: { d: D }) {
+  if (d.tipo === 'todos') return <span className="fe-disp" data-tipo="todos">Para todos los estudios</span>;
+  if (d.tipo === 'app-store') return <span className="fe-disp" data-tipo="app-store">Ya en Google Play</span>;
+  return <span className="fe-disp" data-tipo="activa">Lo activás vos <small>· {d.donde}</small></span>;
+}

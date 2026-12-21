@@ -3,14 +3,14 @@ import type { Articulo } from './tipos.ts';
 const articulo: Articulo = {
   slug: 'mejor-software-para-estudios-de-pilates',
   titulo: 'Mejor software para estudios y centros de Pilates en 2026',
-  tituloSeo: 'Mejor software para estudios de pilates 2026: 13 comparados',
-  descripcion: '¿Cuál te conviene? Precio, permanencia, comisiones, Veri*Factu y sustituciones de 13 programas para pilates, con lo que dice la web de cada uno.',
+  tituloSeo: 'Mejor software de Pilates: compara y prepara tu prueba',
+  descripcion: 'Compará 13 programas de gestión para Pilates y prepará una demo con aforo, packs, cuotas, lista de espera y app. Guión de prueba descargable, con fuentes.',
   resumen:
     'Guía comparativa escrita por Centra: lo que necesita un estudio de pilates, una tabla con 13 programas según su web pública y una ficha breve de cada uno.',
   categoria: 'software',
   seccion: 'Elegir software',
   publicado: '2026-09-25',
-  actualizado: '2026-12-12',
+  actualizado: '2026-12-21',
   consultaPrincipal: 'mejor software para estudios de pilates',
   consultas: [
     'software para estudio de pilates',
@@ -35,6 +35,19 @@ const articulo: Articulo = {
   entradilla:
     'Esta comparativa del mejor software para estudios de pilates la escribe Centra, que también aparece en la tabla. Para que te sirva aunque no nos elijas, de cada programa solo contamos lo que consta hoy en su web pública, con la fuente enlazada, y cuando algo no consta, lo decimos tal cual.',
   secciones: [
+    {
+      id: 'elige-segun-tu-estudio',
+      titulo: 'Qué comparar según cómo trabaja tu estudio',
+      bloques: [
+        { t: 'p', texto: 'Empezá por tu operativa, antes de comparar listas de funciones. Un estudio de Reformer necesita comprobar el aforo por máquina; uno de yoga o barre, el aforo por clase. Si vendés una cuota con clase fija, pregunta por las cinco semanas y las recuperaciones; con pack, por el saldo y la caducidad.' },
+        { t: 'lista', items: [
+          'Para comparar opciones, andá a [la tabla de 13 programas](/recursos/mejor-software-para-estudios-de-pilates#tabla-comparativa) o prepará [tu guión de demo](/recursos/mejor-software-para-estudios-de-pilates#guion-de-prueba).',
+          'Si buscás empezar sin suscripción, consulta [software de Pilates gratis](/recursos/software-pilates-gratis): separa el límite de reservas, el coste del cobro online y las funciones incluidas.',
+          'Si querés ver Centra por disciplina, revisá [Pilates Reformer](/soluciones/estudio-de-pilates-reformer), [yoga](/soluciones/estudio-de-yoga) o [barre](/soluciones#barre).',
+          'Para una comparación concreta con Centra, usa [las comparativas uno a uno](/comparativa). Esta guía sirve para elegir qué programas probar.'
+        ] },
+      ],
+    },
     {
       id: 'como-esta-hecha-esta-comparativa',
       titulo: 'Cómo está hecha esta comparativa y quién la escribe',
@@ -152,6 +165,14 @@ const articulo: Articulo = {
           texto:
             'Dos lecturas rápidas: tres programas (bsport, Momence y DeporWeb) no publican precio, y en facturación y sustituciones lo que más se repite es «no consta». Son las dos preguntas que más te conviene llevar a una demo.',
         },
+      ],
+    },
+    {
+      id: 'guion-de-prueba',
+      titulo: 'Prepará una demo de software con cinco pruebas concretas',
+      bloques: [
+        { t: 'p', texto: 'Este guión propio se agregó el 21 de diciembre de 2026. Usá datos ficticios y los mismos pasos en cada programa. Las reglas enlazadas explican el comportamiento de Centra; los resultados de otros proveedores debés comprobarlos durante su demo. Las fichas y tarifas de la tabla conservan sus fechas de revisión indicadas en las fuentes.' },
+        { t: 'herramienta', id: 'prueba-software' },
       ],
     },
     {

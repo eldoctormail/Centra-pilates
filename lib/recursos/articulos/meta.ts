@@ -68,8 +68,8 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
   {
     "slug": "mejor-software-para-estudios-de-pilates",
     "titulo": "Mejor software para estudios y centros de Pilates en 2026",
-    "tituloSeo": "Mejor software para estudios de pilates 2026: 13 comparados",
-    "descripcion": "¿Cuál te conviene? Precio, permanencia, comisiones, Veri*Factu y sustituciones de 13 programas para pilates, con lo que dice la web de cada uno.",
+    "tituloSeo": "Mejor software de Pilates: compara y prepara tu prueba",
+    "descripcion": "Compará 13 programas de gestión para Pilates y prepará una demo con aforo, packs, cuotas, lista de espera y app. Guión de prueba descargable, con fuentes.",
     "resumen": "Guía comparativa escrita por Centra: lo que necesita un estudio de pilates, una tabla con 13 programas según su web pública y una ficha breve de cada uno.",
     "categoria": "software",
     "seccion": "Elegir software",
@@ -81,8 +81,8 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/soluciones/cambiar-de-software",
       "/precios"
     ],
-    "palabras": 2987,
-    "actualizado": "2026-12-12"
+    "palabras": 3182,
+    "actualizado": "2026-12-21"
   },
   {
     "slug": "bsport-vs-timp",
@@ -384,8 +384,8 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
   {
     "slug": "software-pilates-gratis",
     "titulo": "Software de pilates gratis: qué podés montar sin pagar y qué perdés",
-    "tituloSeo": "Software de pilates gratis: qué sirve y límites",
-    "descripcion": "Google, WhatsApp, Excel y planes a 0 €: qué podés montar gratis en tu estudio de pilates, qué perdés por el camino y cuándo compensa empezar a pagar.",
+    "tituloSeo": "Software de Pilates gratis: límites, reservas y prueba",
+    "descripcion": "Compará los límites del software de Pilates gratis. Comprobá el umbral de reservas de Centra y prepará una prueba de packs, cuotas y cobros antes de elegir.",
     "resumen": "Lo que de verdad podés usar sin pagar en un estudio de pilates, con los límites que publica cada herramienta, el coste oculto de hacerlo a mano y cuándo compensa pagar.",
     "categoria": "software",
     "seccion": "Elegir software",
@@ -396,8 +396,8 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/checklist-elegir-software-estudio",
       "/precios"
     ],
-    "palabras": 1992,
-    "actualizado": "2026-12-07"
+    "palabras": 2097,
+    "actualizado": "2026-12-21"
   },
   {
     "slug": "plantilla-control-de-asistencia-pilates",

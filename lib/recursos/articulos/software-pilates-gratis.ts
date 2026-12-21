@@ -1,17 +1,18 @@
 import type { Articulo } from './tipos.ts';
+import { GRATIS_RESERVAS_MES } from '../../landing/founding-gratis.ts';
 
 const articulo: Articulo = {
   slug: 'software-pilates-gratis',
   titulo: 'Software de pilates gratis: qué podés montar sin pagar y qué perdés',
-  tituloSeo: 'Software de pilates gratis: qué sirve y límites',
+  tituloSeo: 'Software de Pilates gratis: límites, reservas y prueba',
   descripcion:
-    'Google, WhatsApp, Excel y planes a 0 €: qué podés montar gratis en tu estudio de pilates, qué perdés por el camino y cuándo compensa empezar a pagar.',
+    'Compará los límites del software de Pilates gratis. Comprobá el umbral de reservas de Centra y prepará una prueba de packs, cuotas y cobros antes de elegir.',
   resumen:
     'Lo que de verdad podés usar sin pagar en un estudio de pilates, con los límites que publica cada herramienta, el coste oculto de hacerlo a mano y cuándo compensa pagar.',
   categoria: 'software',
   seccion: 'Elegir software',
   publicado: '2026-09-25',
-  actualizado: '2026-12-07',
+  actualizado: '2026-12-21',
   consultaPrincipal: 'software de pilates gratis',
   consultas: [
     'programa de gestión de pilates gratis',
@@ -19,7 +20,7 @@ const articulo: Articulo = {
     'sistema de reservas online gratuito',
   ],
   respuesta:
-    'Sí hay software de pilates gratis, pero con límites. Con una cuenta de Google personal podés publicar una página de reservas, WhatsApp Business es gratuita y hay planes a 0 € pensados para centros, como Bonsai Seed (hasta 100 reservas grupales al mes y un 3 % extra por cobro) o Flowstark Free (cobros, hasta 50 clientes); Centra, que escribe esta guía, es gratis hasta 150 reservas al mes. Sirven para arrancar con pocos clientes; con packs, cuotas y varios instructores, el trabajo a mano crece rápido.',
+    `Sí hay software de Pilates gratis. Compará qué limita cada plan: reservas, clientes, sedes o funciones, y separa la suscripción del coste de procesar pagos. Centra, que escribe esta guía, es gratis hasta ${GRATIS_RESERVAS_MES} reservas de los últimos 30 días; se suma el uso de los estudios gratis del mismo titular. Para comparar programas con y sin plan gratuito, consulta nuestra guía de elección.`,
   entradilla:
     'Cuando abrís un estudio, cada euro cuenta y pagar un programa antes de tener clientes da vértigo. Esto es lo que de verdad podés montar con software de pilates gratis y herramientas sin coste, con los límites que publica cada una, y las señales de que ha llegado el momento de pagar.',
   secciones: [
@@ -54,6 +55,15 @@ const articulo: Articulo = {
           texto:
             'Con una combinación sensata —una página de reservas, WhatsApp Business para las dudas y la [plantilla de control de asistencia](/recursos/plantilla-control-de-asistencia-pilates) para los packs— un estudio pequeño puede funcionar sin pagar suscripción. Un aviso sobre Google: según su ayuda, la página de reservas es siempre pública y enseña el nombre y la foto de la cuenta, así que mejor creala con una cuenta del estudio y no con la tuya personal. Si preferís tener reservas, packs y cobros en un mismo sitio, nuestro [software para Pilates](/) es gratis hasta 150 reservas al mes.',
         },
+      ],
+    },
+    {
+      id: 'comprobar-plan-gratis',
+      titulo: 'Comprobá el límite gratuito con tus reservas, no con tus clientes',
+      bloques: [
+        { t: 'p', texto: 'En Centra cuentan las reservas de clases de los últimos 30 días, por fecha de la clase: las confirmadas y las asistencias o ausencias cuentan; las canceladas, la lista de espera y las pendientes de aprobar quedan fuera. Las clases fijas sí cuentan. El límite no se reinicia al cambiar de mes. Usá el dato de tu panel para orientarte.' },
+        { t: 'p', texto: 'Esta herramienta y su guión se agregaron el 21 de diciembre de 2026; no cambian las fechas de revisión de las tarifas de terceros de la tabla. Para comparar todos los programas, utiliza [la guía de mejor software para estudios de Pilates](/recursos/mejor-software-para-estudios-de-pilates#guion-de-prueba). Acá podés comprobar el umbral y preparar una prueba práctica del plan que estés valorando.' },
+        { t: 'herramienta', id: 'limite-gratis' },
       ],
     },
     {
