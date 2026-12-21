@@ -6,6 +6,7 @@ import { supabase } from '@/lib/db/supabase';
 import { unaVez } from '@/lib/una-vez';
 import { portalAuthHeader } from '@/lib/student/api-publica';
 import type { Factura } from '@/lib/types';
+import type { MovimientoBonoVista } from '@/lib/student/movimientos-bono';
 import type { CambioClaseSerie } from '@/lib/avisos-serie';
 import type { ThemeConfig, ThemeDraft } from '@/lib/theme-schema';
 import type { ErrorContraste } from '@/lib/theme-runtime';
@@ -15,6 +16,7 @@ import type { LayoutConfig, LayoutDraft } from '@/lib/layout-schema';
 import { resolverBloques, type BloqueHome, type PantallaId, conFijos, PANTALLA_IDS } from '@/lib/portal-home-bloques';
 import { mensajeSeguro, mensajeHttp, type ResultadoEscritura } from '@/lib/errores';
 import { CON_MERCADOPAGO } from '@/lib/pasarela';
+import { VERSION_CONTRATO_SIMULAR, type Simulacion } from '@/lib/membresias/simulacion';
 import { hoyEnEstudio } from '@/lib/utils';
 import { leerAvisoCobro, type CobroAprobado } from '@/lib/billing/resultado-cobro';
 import {
@@ -926,6 +928,10 @@ export type ResultadoCambioAlRenovar =
 
 export async function cambiarCuotaAlRenovar(params: {
   socioId: string; suscripcionActualId: string; planNuevoId: string;
+  /** La fecha que enseñó la simulación: si el servidor ya calcula otra, 409 `SIMULACION_CAMBIADA` sin tocar nada. */
+  fechaRenovacionEsperada?: string;
+  /** El precio del plan nuevo que enseñó la simulación: si ya es otro, también 409 `SIMULACION_CAMBIADA`. */
+  precioNuevoEsperado?: number;
 }): Promise<ResultadoCambioAlRenovar> {
   try {
     const res = await fetch('/api/suscripciones/cambiar-al-renovar', {
@@ -1019,6 +1025,42 @@ export async function reactivarSuscripcionServidor(suscripcionId: string, confir
     };
   } catch {
     return { ok: false, codigo: CODIGO_RESPUESTA_PERDIDA, error: 'No hemos podido confirmar la reactivación. Mirá la ficha antes de repetirla.' };
+  }
+}
+
+/** Una página del libro del saldo de una membresía (Membresías → detalle). */
+export interface PaginaMovimientosMembresia {
+  movimientos: MovimientoBonoVista[];
+  hayMas: boolean;
+  /** `false`: el saldo guardado no coincide con la suma del libro (lo marca la conciliación del servidor). */
+  cuadra: boolean;
+  /** `false`: el libro empieza con un saldo de apertura (la membresía es anterior al libro). */
+  historialCompleto: boolean;
+  desde: string | null;
+}
+
+/** El libro del saldo de UNA membresía, para el equipo con permiso de finanzas. Solo lee. Nunca lanza. */
+export async function leerMovimientosMembresia(
+  suscripcionId: string, antes?: { creadoEn: string; id: string } | null,
+): Promise<{ ok: true; pagina: PaginaMovimientosMembresia } | { ok: false; error: string }> {
+  try {
+    const res = await fetch('/api/membresias/movimientos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
+      body: JSON.stringify({ suscripcionId, limite: 10, ...(antes ? { antes } : {}) }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
+    return {
+      ok: true,
+      pagina: {
+        movimientos: Array.isArray(data.movimientos) ? data.movimientos as MovimientoBonoVista[] : [],
+        hayMas: data.hayMas === true, cuadra: data.cuadra !== false, historialCompleto: data.historialCompleto !== false,
+        desde: typeof data.desde === 'string' ? data.desde : null,
+      },
+    };
+  } catch {
+    return { ok: false, error: 'No se ha podido leer el saldo. Probá otra vez.' };
   }
 }
 
@@ -4390,4 +4432,40 @@ export async function previsualizarClaseFijaStaff(
   } catch {
     return { ok: false, error: 'Sin conexión: no se han podido calcular las fechas.' };
   }
+}
+
+// ── Simular (§4 del contrato motor ↔ panel): solo lee; lo que se ve es lo que se confirma ──
+
+export type ResultadoSimular = { ok: true; simulacion: Simulacion } | { ok: false; error: string };
+
+async function pedirSimulacion(url: string, cuerpo: unknown, method: 'POST' | 'PATCH' = 'POST'): Promise<ResultadoSimular> {
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
+      body: JSON.stringify(cuerpo),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data?.version_contrato !== VERSION_CONTRATO_SIMULAR) {
+      return { ok: false, error: mensajeSeguro(data?.error, mensajeHttp(res.status)) };
+    }
+    return { ok: true, simulacion: data as Simulacion };
+  } catch {
+    return { ok: false, error: 'Sin conexión: no se ha podido calcular. Volvé a intentarlo.' };
+  }
+}
+
+/** Cambio de cuota: `ahora` = cobrando la diferencia; `al_renovar` = manteniendo la fecha de renovación. */
+export function simularCambioDeCuota(p: { socioId: string; suscripcionActualId: string; planNuevoId: string; cuando: 'ahora' | 'al_renovar' }) {
+  const url = p.cuando === 'ahora' ? '/api/suscripciones/cambiar-con-diferencia' : '/api/suscripciones/cambiar-al-renovar';
+  return pedirSimulacion(url, { simular: true, socioId: p.socioId, suscripcionActualId: p.suscripcionActualId, planNuevoId: p.planNuevoId });
+}
+
+/** Pausa nueva (POST) o la abierta (PATCH): qué reservas se cancelan y qué no se sabe hasta confirmar. */
+export function simularPausa(
+  socioId: string,
+  datos: { desde: string; vuelveEl: string | null; cuotaMensual: number | null; cobroAutomatico: boolean },
+  modificar: boolean,
+) {
+  return pedirSimulacion(`/api/socios/${encodeURIComponent(socioId)}/pausa`, { ...datos, simular: true }, modificar ? 'PATCH' : 'POST');
 }

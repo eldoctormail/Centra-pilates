@@ -121,6 +121,8 @@ const nextConfig: NextConfig = {
             { source: '/recursos/estudios-pilates-de-exito', destination: '/recursos/como-gestionar-un-estudio-de-pilates', permanent: false },
             { source: '/recursos/checklist-elegir-software-estudio', destination: '/recursos/mejor-software-para-estudios-de-pilates', permanent: false },
             { source: '/recursos/:guia(reservas-en-tu-web|widget-vs-iframe-reservas-pilates)', destination: '/ayuda/widget', permanent: false },
+            // El cierre de año arma el IVA repercutido y el modelo 303 (la pantalla /cierre solo existe en España).
+            { source: '/funcionalidades/cierre-de-ano', destination: '/funcionalidades/facturacion', permanent: false },
             // La «Edición Invierno 26» cuenta las versiones del software original y enlaza a novedades que una
             // instalación nueva no tiene (lib/seo/paginas.ts, esSoloDeEspana).
             { source: '/edicion/:ruta*', destination: '/funcionalidades', permanent: false },

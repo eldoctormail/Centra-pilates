@@ -328,6 +328,71 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     actualizado: PUBLICADO,
     relacionadas: ['/funcionalidades/gestion-de-instructoras', '/precios', '/seguridad'],
   },
+  {
+    path: '/funcionalidades/control-horario',
+    titulo: 'Control horario de instructores de Pilates y yoga | Centra',
+    descripcion:
+      `Jornada con entrada y salida, hora real de cada clase y CSV mensual para tu ${ES ? 'gestoría' : 'contador'}. Para instructores contratados y autónomos de tu estudio.`,
+    grupo: 'funcionalidades',
+    etiqueta: 'Control horario',
+    resumen: `Jornada, hora real de cada clase y CSV para ${ES ? 'la gestoría' : 'tu contador'}.`,
+    prioridad: 0.8,
+    changeFrequency: 'monthly',
+    actualizado: '2026-12-21',
+    relacionadas: ['/funcionalidades/gestion-de-instructoras', '/funcionalidades/sustituciones', '/funcionalidades/control-de-asistencia', '/funcionalidades/informes-y-rentabilidad'],
+  },
+  {
+    path: '/funcionalidades/tpv-y-caja',
+    titulo: ES ? 'TPV y caja para estudios de Pilates y yoga | Centra' : 'Caja y punto de venta para estudios de Pilates y yoga | Centra',
+    descripcion:
+      ES ? 'Vendé packs, clases y productos en el mostrador con efectivo, Bizum, tarjeta o transferencia, y cerrá la caja con un arqueo al final del día.' : 'Vendé packs, clases y productos en el mostrador con efectivo, QR de Mercado Pago, tarjeta o transferencia, y cerrá la caja con un arqueo al final del día.',
+    grupo: 'funcionalidades',
+    etiqueta: ES ? 'TPV y caja' : 'Caja',
+    resumen: 'Cobrá en el mostrador y cuadrá el cajón al cerrar.',
+    prioridad: 0.8,
+    changeFrequency: 'monthly',
+    actualizado: '2026-12-21',
+    relacionadas: ['/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion', '/funcionalidades/bonos-y-membresias', '/funcionalidades/clase-de-prueba'],
+  },
+  {
+    path: '/funcionalidades/citas',
+    titulo: 'Turnos y sesiones privadas de Pilates y yoga | Centra',
+    descripcion:
+      'Valoraciones, sesiones privadas, fisioterapia y sesiones online con duración, aviso de solape y estados, aparte del calendario de clases.',
+    grupo: 'funcionalidades',
+    etiqueta: 'Turnos',
+    resumen: 'Sesiones privadas y valoraciones, aparte de las clases.',
+    prioridad: 0.7,
+    changeFrequency: 'monthly',
+    actualizado: '2026-12-21',
+    relacionadas: ['/funcionalidades/calendario-y-salas', '/funcionalidades/reservas-online', '/funcionalidades/gestion-de-instructoras', '/funcionalidades/facturacion'],
+  },
+  {
+    path: '/funcionalidades/cierre-de-ano',
+    titulo: 'Resumen de ingresos e IVA para tu gestoría | Centra',
+    descripcion:
+      'Base imponible, IVA repercutido y total facturado por trimestre, en CSV o PDF, con envío automático a tu gestoría. Sin Excel, sin presentar impuestos.',
+    grupo: 'funcionalidades',
+    etiqueta: 'Cierre de año',
+    resumen: 'Ingresos e IVA por trimestre, listos para tu gestoría.',
+    prioridad: 0.7,
+    changeFrequency: 'monthly',
+    actualizado: '2026-12-21',
+    relacionadas: ['/funcionalidades/facturacion', '/funcionalidades/informes-y-rentabilidad', '/funcionalidades/cobros-recurrentes'],
+  },
+  {
+    path: '/funcionalidades/clase-de-prueba',
+    titulo: 'Clase de prueba para estudios de Pilates y yoga | Centra',
+    descripcion:
+      'Una clase de prueba por persona nueva, gratis o de pago, con una clase concreta, y el seguimiento de cuántas pruebas acaban comprando.',
+    grupo: 'funcionalidades',
+    etiqueta: 'Clase de prueba',
+    resumen: 'Una prueba por persona nueva y cuántas acaban comprando.',
+    prioridad: 0.7,
+    changeFrequency: 'monthly',
+    actualizado: '2026-12-21',
+    relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/bonos-y-membresias', '/funcionalidades/tpv-y-caja', '/funcionalidades/ficha-de-clienta'],
+  },
 ];
 
 /**
@@ -879,6 +944,30 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     actualizado: '2026-11-23',
     relacionadas: ['/ayuda/novedades', '/ayuda'],
   },
+  // Centra Editions. Las guarda la puerta de publicación (lib/editions/publicacion.ts): hasta que una edición se
+  // publica, su página da 404 y app/sitemap.ts no la incluye.
+  {
+    path: '/editions',
+    titulo: 'Centra Editions · Todas las ediciones',
+    descripcion: 'Las grandes actualizaciones de Centra, contadas edición a edición: qué cambia para tu estudio y para tus clientes.',
+    grupo: 'ayuda',
+    etiqueta: 'Centra Editions',
+    prioridad: 0.5,
+    changeFrequency: 'monthly',
+    relacionadas: ['/edicion/invierno-26'],
+  },
+  {
+    path: '/editions/2027',
+    titulo: 'Centra Editions 2027 · Conectá a tu cliente',
+    descripcion:
+      'Centra en Google Play, una app nueva para tus clientes, un buscador de estudios, comunidad, membresías con tus reglas y campañas que se miden.',
+    grupo: 'ayuda',
+    etiqueta: 'Centra Editions 2027',
+    prioridad: 0.7,
+    changeFrequency: 'monthly',
+    actualizado: '2027-01-01',
+    relacionadas: ['/editions', '/ayuda/novedades'],
+  },
   {
     path: '/ayuda/novedades',
     titulo: 'Novedades de Centra | Centro de Ayuda',
@@ -932,10 +1021,11 @@ export const esComparativaUnoAUno = (path: string): boolean => path.startsWith('
 /**
  * Lo que en Argentina no tiene sentido y no se publica (ni sitemap ni enlaces): la «Edición Invierno 26», que cuenta
  * las versiones del software original (Veri*Factu, euros) y enlaza a novedades que en una instalación nueva no existen
- * (redirige, next.config.ts), y Centra Network, el buscador de instructoras que solo funciona en Barcelona y Madrid.
+ * (redirige, next.config.ts), el cierre de año (IVA repercutido y modelo 303: la pantalla /cierre no existe en
+ * Argentina) y Centra Network, el buscador de instructoras que solo funciona en Barcelona y Madrid.
  */
 export const esSoloDeEspana = (path: string): boolean =>
-  esComparativaUnoAUno(path) || path.startsWith('/edicion/') || path === '/network' || path.startsWith('/network/');
+  esComparativaUnoAUno(path) || path === '/funcionalidades/cierre-de-ano' || path.startsWith('/edicion/') || path === '/network' || path.startsWith('/network/');
 
 export const PAGINAS: PaginaSeo[] = ES ? TODAS_LAS_PAGINAS : TODAS_LAS_PAGINAS.filter((p) => !esSoloDeEspana(p.path));
 

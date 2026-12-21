@@ -224,13 +224,24 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
     if (fase !== 'formulario') tituloRef.current?.focus();
   }, [fase]);
 
+  // Dónde se para la gente: qué campo toca, cuándo escribe, si sale válido y qué pasa al pulsar. Nunca lo escrito.
+  const medidos = useRef(new Set<string>());
+  function medirCampo(campo: CampoRegistro, accion: 'enfoca' | 'escribe' | 'sale', valido?: boolean) {
+    const clave = `${campo}:${accion}`;
+    if (medidos.current.has(clave)) return;
+    medidos.current.add(clave);
+    capturarEvento('alta_estudio_campo', { campo, accion, ...(valido === undefined ? {} : { valido }) });
+  }
+
   function cambiar(campo: CampoRegistro, valor: string) {
+    medirCampo(campo, 'escribe');
     setDatos((d) => ({ ...d, [campo]: valor }));
   }
 
   // Al salir del campo se valida; desde ahí, mientras escribe (los errores se
   // calculan en cada render y se enseñan si el campo ya se tocó).
   function salir(campo: CampoRegistro) {
+    medirCampo(campo, 'sale', !errores[campo]);
     setTocado((t) => (t[campo] ? t : { ...t, [campo]: true }));
   }
 
@@ -298,6 +309,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
     setTocado({ nombre: true, email: true, contrasena: true });
     const primero: CampoRegistro | null = conSesion ? (errores.nombre ? 'nombre' : null) : primerCampoConError(datos);
     if (primero) {
+      capturarEvento('alta_estudio_envio', { resultado: 'invalido', campo: primero });
       refs[primero].current?.focus();
       return;
     }
@@ -323,7 +335,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
     setEnviando(true);
     try {
       const token = await pedirToken();
-      if (token === null) { setError(ERROR_CAPTCHA); return; }
+      if (token === null) { capturarEvento('alta_estudio_envio', { resultado: 'captcha' }); setError(ERROR_CAPTCHA); return; }
 
       const emailUsado = datos.email.trim();
       const { error: errorAlta, needsConfirmation, yaRegistrado, userId } = await signUp(
@@ -333,12 +345,13 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
         token ?? undefined,
       );
       if (yaRegistrado) {
+        capturarEvento('alta_estudio_envio', { resultado: 'ya_registrado' });
         // gotrue contesta 200 con un usuario fantasma y NO manda nada: decir
         // «revisa tu correo» sería mentir.
         setError('Ya hay una cuenta con este email. Iniciá sesión y podrás seguir desde donde lo dejaste.');
         return;
       }
-      if (errorAlta) { setError(mensajeDeErrorAlta(errorAlta)); return; }
+      if (errorAlta) { capturarEvento('alta_estudio_envio', { resultado: 'error_alta' }); setError(mensajeDeErrorAlta(errorAlta)); return; }
       if (userId) {
         identificar(userId);
         capturarEvento('alta_estudio_cuenta_creada');
@@ -352,6 +365,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
       // Confirmación de email desactivada en el proyecto: ya hay sesión.
       await montarEstudio();
     } catch {
+      capturarEvento('alta_estudio_envio', { resultado: 'red' });
       setError(ERROR_RED);
     } finally {
       setEnviando(false);
@@ -599,6 +613,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
                   id={id('nombre')}
                   value={datos.nombre}
                   onChange={(e) => cambiar('nombre', e.target.value)}
+                  onFocus={() => medirCampo('nombre', 'enfoca')}
                   onBlur={() => salir('nombre')}
                   autoComplete="organization"
                   placeholder="Ej. Estudio Alba Pilates"
@@ -666,6 +681,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
                       autoCapitalize="none"
                       value={datos.email}
                       onChange={(e) => cambiar('email', e.target.value)}
+                      onFocus={() => medirCampo('email', 'enfoca')}
                       onBlur={() => salir('email')}
                       autoComplete="email"
                       placeholder="tu@email.com"
@@ -705,6 +721,7 @@ export function AltaNueva({ version, foundingGratis, piel = false }: { version: 
                       type={verContrasena ? 'text' : 'password'}
                       value={datos.contrasena}
                       onChange={(e) => cambiar('contrasena', e.target.value)}
+                      onFocus={() => medirCampo('contrasena', 'enfoca')}
                       onBlur={() => salir('contrasena')}
                       autoComplete="new-password"
                       placeholder="8 caracteres o más"

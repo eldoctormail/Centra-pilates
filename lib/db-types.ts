@@ -57,6 +57,8 @@ export interface RowReservas {
   cuota_suscripcion_id: string | null;
   // migr 20261217010000.
   cuota_grupo_id: string | null;
+  // migr 20261221130000.
+  asistencia_correccion: string | null;
 }
 
 export interface RowAchievementDefinitions {
@@ -1278,6 +1280,8 @@ export interface RowStudios {
   mp_qr_caja: string | null;
   // migr 20261220140000.
   recepcion_da_cortesias: boolean | null;
+  // migr 20261221130000.
+  penalizar_no_show_automatico: boolean | null;
 }
 
 export interface RowSuscripciones {
@@ -5615,6 +5619,7 @@ export type ReservasInsert = {
   gasta_clase_cuota?: boolean | null | null;
   cuota_suscripcion_id?: string | null | null;
   cuota_grupo_id?: string | null | null;
+  asistencia_correccion?: string | null | null;
 }
 
 export type ReservasUpdate = {
@@ -5649,6 +5654,7 @@ export type ReservasUpdate = {
   gasta_clase_cuota?: boolean | null | null;
   cuota_suscripcion_id?: string | null | null;
   cuota_grupo_id?: string | null | null;
+  asistencia_correccion?: string | null | null;
 }
 
 export type AchievementDefinitionsInsert = {
@@ -7181,6 +7187,7 @@ export type StudiosInsert = {
   sepa_iban_ultimos4?: string | null | null;
   mp_qr_caja?: string | null | null;
   recepcion_da_cortesias?: boolean | null | null;
+  penalizar_no_show_automatico?: boolean | null | null;
 }
 
 export type StudiosUpdate = {
@@ -7389,6 +7396,7 @@ export type StudiosUpdate = {
   sepa_iban_ultimos4?: string | null | null;
   mp_qr_caja?: string | null | null;
   recepcion_da_cortesias?: boolean | null | null;
+  penalizar_no_show_automatico?: boolean | null | null;
 }
 
 export type SuscripcionesInsert = {
