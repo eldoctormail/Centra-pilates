@@ -27,7 +27,7 @@ test('propietaria: el día con la línea del negocio, abre la clase de ahora y m
   const { registro } = await montar(page, { rol: 'PROPIETARIO' });
   await page.goto('/manager/hoy');
   await expect(page.getByRole('heading', { name: 'Hoy', level: 1 })).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByTestId('resumen-dia')).toHaveText('3 clases · 12 de 24 plazas ocupadas');
+  await expect(page.getByTestId('resumen-dia')).toHaveText('3 clases · 12 de 24 lugares ocupados');
   await expect(page.getByRole('region', { name: 'Ahora' }).getByTestId('clase-manager')).toHaveCount(1);
   await expect(page.getByRole('region', { name: 'Más tarde' })).toContainText('6/8');
   await expect(page.getByRole('region', { name: 'Más tarde' })).toContainText('+2 en espera');
@@ -117,7 +117,7 @@ test('equipo con la clase terminada: «No ha venido» desde «⋯» y corregirlo
   await hoja2.getByRole('button', { name: 'Quitar «No vino»' }).tap();
   await expect(filaAlumna(page, 'Sofía G.')).toHaveAttribute('data-fila', 'por-marcar');
   // La gerencia no ve importes: el aviso habla de la propietaria, sin cifras.
-  await expect(filaAlumna(page, 'Sofía G.').getByRole('status')).toContainText('avisa al propietario');
+  await expect(filaAlumna(page, 'Sofía G.').getByRole('status')).toContainText('avisá al propietario');
   expect(registro.escrituras.map((e) => `${e.accion}:${e.reservaId}`)).toEqual(['no-vino:r1', 'quitar-no-vino:r3']);
   expect(registro.sinSembrar).toEqual([]);
 });
@@ -160,7 +160,7 @@ test('sin red: abre con lo último leído, dice desde cuándo y no ofrece marcar
   // Se cae la red: la sesión y la agenda no contestan.
   await page.route((u) => u.pathname === '/api/gestion/sesion' || u.pathname === '/api/gestion/agenda', (r) => r.abort('internetdisconnected'));
   await page.reload();
-  await expect(page.getByTestId('resumen-dia')).toHaveText('3 clases · 12 de 24 plazas ocupadas', { timeout: 60_000 });
+  await expect(page.getByTestId('resumen-dia')).toHaveText('3 clases · 12 de 24 lugares ocupados', { timeout: 60_000 });
   await expect(page.getByRole('status').filter({ hasText: /^Sin conexión · datos de las \d\d:\d\d/ })).toBeVisible();
   await foto(page, 'm7-sin-red');
 
