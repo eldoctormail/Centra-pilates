@@ -124,8 +124,8 @@ export function EtapasLanzamiento({ onCambio }: { onCambio?: () => void }) {
       {etapas.length === 0 && !abierto && (
         <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
           {planes.length === 0
-            ? <>Creá primero el plan que querés vender (por ejemplo, una cuota Fundadora a precio especial) en <Link href="/productos" className="text-brand-secondary hover:underline">Paquetes</Link>.</>
-            : 'Vendé los primeros lugares a un precio especial y con fecha límite, por ejemplo una cuota Fundadora.'}
+            ? <>Creá primero el plan que querés vender (por ejemplo, una cuota Fundadora a precio especial) en <Link href="/productos" className="text-brand-secondary hover:underline">Membresías</Link>.</>
+            : 'Vendé las primeras plazas a un precio especial y con fecha límite, por ejemplo una cuota Fundadora.'}
         </p>
       )}
 

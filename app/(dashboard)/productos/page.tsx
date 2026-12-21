@@ -29,6 +29,7 @@ import { FOTO_PRODUCTO_TIPOS as FOTO_TIPOS, FOTO_PRODUCTO_MAX_BYTES as FOTO_MAX_
 import { PageHeader } from '@/components/ui/page-header';
 import { PanelRegalo } from '@/components/regalo/panel-regalo';
 import { SubirPrecios } from '@/components/planes/subir-precios';
+import { MembresiasContratadas } from '@/components/membresias/contratadas';
 import { VistaDeLaUrl, useUrlSigueALaVista } from '@/components/layout/vista-de-la-url';
 import { EmptyState } from '@/components/ui/empty-state';
 import { DashboardSheet } from '@/components/ui/dashboard-sheet';
@@ -45,7 +46,7 @@ import {
   CifrasPaquetes, EleccionTipoNueva, ListaPlanesNueva, SelectorTipo, SelectorVista, TarjetaAnadir, TarjetaPlanNueva, VacioPaquetes, useVistaPaquetes,
 } from '@/components/productos/paquetes-nuevo';
 
-type Tab = 'planes' | 'pos' | 'regalo';
+type Tab = 'planes' | 'contratadas' | 'pos' | 'regalo';
 
 // Paquetes (antes "Membresías", y antes de eso "Productos"): los 3 tipos de
 // plan ya existentes (MENSUAL/BONO/PUNTUAL) se navegan como 3 pestañas por
@@ -494,7 +495,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
   tiposClase: { id: string; nombre: string; archivadoEn?: string | null }[];
   // Al crear desde una pestaña concreta (Suscripciones/Bonos/Clases sueltas),
   // el formulario arranca con ese tipo ya puesto en vez de MENSUAL siempre —
-  // si no, "Añadir" desde "Paquetes" abría un formulario que decía Mensual.
+  // si no, "Añadir" desde "Membresías" abría un formulario que decía Mensual.
   tipoInicial?: PlanTarifa['tipo'];
   /** Devuelve el error del servidor (el formulario lo enseña dentro y no se cierra) o `null` si se guardó. */
   onSave: (f: FormularioPlan) => Promise<string | null>;
@@ -1612,8 +1613,16 @@ export default function Productos() {
   const mueveDinero = puedeMoverDinero(useRol());
   // «Tarjeta regalo» la ve quien ve finanzas (la RLS de sus tablas lo exige); el POS, quien mueve dinero.
   const verFinanzas = puedeVerFinanzas(useRol());
-  const TABS = ([['planes', 'Tarifas'], ['regalo', 'Tarjeta regalo'], ['pos', 'Productos de la caja']] as const)
-    .filter(([v]) => (v !== 'pos' || (!posCongelado && mueveDinero)) && (v !== 'regalo' || verFinanzas));
+  // «Contratadas» enseña saldos, deudas y recibos: la ve quien ve finanzas,
+  // igual que la pestaña «Pagos» de la ficha.
+  const TABS = ([['planes', 'Catálogo'], ['contratadas', 'Contratadas'], ['regalo', 'Tarjeta regalo'], ['pos', 'Productos de la caja']] as const)
+    .filter(([v]) => (v !== 'pos' || (!posCongelado && mueveDinero)) && ((v !== 'regalo' && v !== 'contratadas') || verFinanzas));
+  // Tarifa por la que se filtra «Contratadas» (desde «La tienen» del catálogo).
+  const [planContratadas, setPlanContratadas] = useState<string | null>(null);
+  function verContratadasDe(planId: string) {
+    setPlanContratadas(planId);
+    setTab('contratadas');
+  }
 
   // Count active suscripciones per plan
   const susCount = (planId: string) => suscripciones.filter(s => s.planId === planId && s.estado === 'ACTIVA').length;
@@ -1747,9 +1756,9 @@ export default function Productos() {
     <div data-tour="paquetes-vista" className="space-y-6">
       <Suspense fallback={null}><VistaDeLaUrl nombre="tab" onValor={v => { const t = v ?? 'planes'; if (TABS.some(([x]) => x === t)) setTab(t as Tab); }} /></Suspense>
       <PageHeader
-        title="Paquetes"
-        description={posCongelado ? 'Cuotas, packs y clases sueltas' : 'Cuotas, packs, clases sueltas y productos de la caja'}
-        actions={mueveDinero && tab !== 'regalo' && (<span className="flex flex-wrap items-center gap-2">
+        title="Membresías"
+        description={tab === 'contratadas' ? 'Quién tiene cada cuota o pack, su saldo y su próximo cobro' : posCongelado ? 'Cuotas, packs y clases sueltas' : 'Cuotas, packs, clases sueltas y productos de la caja'}
+        actions={mueveDinero && tab !== 'regalo' && tab !== 'contratadas' && (<span className="flex flex-wrap items-center gap-2">
           {tab === 'planes' && planesSubibles.length > 0 && (
             <button
               type="button" onClick={() => setSubiendoPrecios(true)} data-testid="abrir-subir-precios"
@@ -1787,15 +1796,15 @@ export default function Productos() {
         />
       )}
 
-      {panelNuevo && <CifrasPaquetes planes={planesTarifa} suscripciones={suscripciones} verFinanzas={verFinanzas} onTipo={verTipo} />}
+      {panelNuevo && tab !== 'contratadas' && <CifrasPaquetes planes={planesTarifa} suscripciones={suscripciones} verFinanzas={verFinanzas} onTipo={verTipo} />}
 
       {/* Tabs — la pestaña "Productos de la caja" queda oculta con POS congelado (solo
           se muestra la barra si hay más de una pestaña). */}
       {TABS.length > 1 && (
-        <div data-vistas-en-menu className="flex gap-1 bg-muted p-1 rounded-xl w-fit">
+        <div data-vistas-en-menu className="flex max-w-full gap-1 overflow-x-auto bg-muted p-1 rounded-xl w-fit">
           {TABS.map(([v, l]) => (
             <button key={v} onClick={() => setTab(v)}
-              className="zona-tactil px-4 py-2 rounded-lg text-sm font-semibold transition-all"
+              className="zona-tactil shrink-0 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-semibold transition-all"
               style={tab === v ? { backgroundColor: 'var(--card)', color: 'var(--foreground)', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' } : { color: 'var(--muted-foreground)' }}>
               {l}
             </button>
@@ -1853,6 +1862,7 @@ export default function Productos() {
                 onBorrar={plan => setBorrando(plan)}
                 onPonerALaVenta={plan => ponerALaVenta(plan)}
                 onLink={abrirLinkPack}
+                onVerContratadas={verFinanzas ? plan => verContratadasDe(plan.id) : undefined}
               />
             </div>
           ) : (
@@ -1868,6 +1878,7 @@ export default function Productos() {
                   onBorrar={() => setBorrando(plan)}
                   onPonerALaVenta={() => ponerALaVenta(plan)}
                   onLink={abrirLinkPack(plan)}
+                  onVerContratadas={verFinanzas ? () => verContratadasDe(plan.id) : undefined}
                 />
               ))}
               {mueveDinero && (
@@ -2071,6 +2082,14 @@ export default function Productos() {
       )}
 
       {/* ── TARJETA REGALO ── */}
+      {tab === 'contratadas' && verFinanzas && (
+        <MembresiasContratadas
+          avisos={{ ok: setAviso, error: setAvisoError }}
+          planId={planContratadas}
+          onPlanId={setPlanContratadas}
+        />
+      )}
+
       {tab === 'regalo' && <PanelRegalo />}
 
       {/* ── PRODUCTOS POS ── */}
