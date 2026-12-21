@@ -63,7 +63,7 @@ const AMIGAS = {
 // en una página de Centra eso confunde. Antes de capturar se cambian esos textos —inventados igual— por otros que se leen
 // como un estudio cualquiera. Solo nodos de texto exactos: «Buscar en Centra» (texto de la app) se queda como está.
 const CAMBIOS: Record<string, string> = {
-  Centra: 'Estudio Alma', T: 'A', 'Ana Test': 'Lucía Gómez', 'Calle Test 1': 'Gorriti 4812', 'Sala 1 · Centra': 'Sala 1 · Estudio Alma',
+  Centra: 'Estudio Alma', C: 'A', 'Ana Test': 'Lucía Gómez', 'Calle Test 1': 'Gorriti 4812', 'Sala 1 · Centra': 'Sala 1 · Estudio Alma',
 };
 async function datosDeEjemplo(page: Page) {
   await page.evaluate((cambios) => {
@@ -87,7 +87,7 @@ const EJEMPLOS = [
 const DESCUBRIR = EJEMPLOS.map((x, i) => ({
   slug: `ejemplo-${i}`, nombre: x.nombre, ciudad: x.ciudad, provincia: null, color: x.color,
   icono: `/__ejemplo/logo/${x.logo}.svg`, foto: `/__ejemplo/foto/${x.foto}.webp`, disciplinas: x.d, recomendado: false,
-  clases: [8, 10, 18].map((h, k) => ({ id: `c${i}-${k}`, inicio: `2026-12-12T${String(h - 1).padStart(2, '0')}:00:00Z`, nombre: 'Reformer', disciplina: x.d[0], libres: 2 + i + k })),
+  clases: [8, 10, 18].map((h, k) => ({ id: `c${i}-${k}`, inicio: `2026-12-12T${String(h + 3).padStart(2, '0')}:00:00Z`, nombre: 'Reformer', disciplina: x.d[0], libres: 2 + i + k })),
 }));
 
 async function estudiosDeEjemplo(page: Page) {

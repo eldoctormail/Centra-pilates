@@ -151,7 +151,7 @@ test('propietaria: desde la lista de su clase, un 🟢 apunta la llegada y «Des
   expect(registro.sinSembrar).toEqual([]);
 });
 
-test('instructora: por su ruta y con el slug, contra su clase; decidí un 🟠 sin aprobar ni puerta', async ({ page }) => {
+test('instructora: por su ruta y con el slug, contra su clase; resuelve un 🟠 sin aprobar ni puerta', async ({ page }) => {
   const ahora = clase('c-ahora', -10);
   const { registro } = await montarConQr(page, { rol: 'INSTRUCTOR', clases: [ahora] });
   const cuenta = await sembrarEscaner(page, {

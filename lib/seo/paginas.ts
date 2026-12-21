@@ -1053,7 +1053,7 @@ export function porGrupo(grupo: GrupoSeo): PaginaSeo[] {
 
 /** Las 10 páginas de funcionalidad, en orden, sin el hub. */
 export function funcionalidades(): PaginaSeo[] {
-  return FUNCIONALIDADES;
+  return FUNCIONALIDADES.filter((p) => !noSePublica(p.path));
 }
 
 /**

@@ -6,7 +6,7 @@ import { OrganizationStructuredData } from '@/components/OrganizationStructuredD
 import { AreaHub, CierreHub, Etiqueta, FaqHub, HeroHub, HubShell, type FilaFuncion } from '@/components/web/hub/Hub';
 import { EscenaCobros, EscenaEquipo, EscenaInformes, EscenaAlumnas, EscenaReservas } from '@/components/web/hub/fragmentos';
 import { GRATIS_CON_LIMITES } from '@/lib/landing/founding-gratis';
-import { funcionalidades, paginaDe, urlDe } from '@/lib/seo/paginas';
+import { funcionalidades, noSePublica, paginaDe, urlDe } from '@/lib/seo/paginas';
 import { FAQ_FUNCIONALIDADES } from '@/lib/seo/faq-hubs';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 
@@ -99,7 +99,7 @@ const SUELTAS = funcionalidades().filter(f => !enBloques.has(f.path));
 function filasDe(paths: string[]): FilaFuncion[] {
   return paths.flatMap(p => {
     const f = paginaDe(p);
-    return f ? [{ href: p, nombre: f.etiqueta, resumen: f.resumen ?? f.descripcion }] : [];
+    return f && !noSePublica(p) ? [{ href: p, nombre: f.etiqueta, resumen: f.resumen ?? f.descripcion }] : [];
   });
 }
 

@@ -1,4 +1,4 @@
-# Tentare Editions — cómo se publica una edición
+# Centra Editions — cómo se publica una edición
 
 Una edición con fecha (`lanzamiento` en `lib/editions/registro.ts`) **no existe para nadie** hasta que se cumplen las dos
 llaves a la vez:

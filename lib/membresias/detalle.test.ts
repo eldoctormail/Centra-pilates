@@ -79,7 +79,7 @@ test('un pack con saldo y sin movimientos no se presenta como cero: es «sin reg
   assert.match(AVISO_HISTORIAL[e]!, /no cero/);
 });
 
-test('historial que no suma el saldo vigente: avisá sin pedir que se ajuste para cuadrar', () => {
+test('historial que no suma el saldo vigente: se avisa sin pedir que se ajuste para cuadrar', () => {
   const e = estadoHistorial({ movimientosCargados: 2, hayMas: false, cuadra: false, historialCompleto: true });
   assert.equal(e, 'no-explica');
   assert.match(AVISO_HISTORIAL[e]!, /Vale el saldo vigente/);

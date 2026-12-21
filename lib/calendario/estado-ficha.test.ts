@@ -38,8 +38,8 @@ test('terminada: quien no vino cuenta en el total, y «sin comprobar» aparte (a
   assert.equal(estadoDeFicha(base({ estado: 'FINALIZADA', apuntadas: 2, asistidas: 1 }), AHORA).cifra, '1 de 2 vino');
 });
 
-test('las plazas siguen siendo las ocupadas, no el total de la lista', () => {
-  assert.equal(estadoDeFicha(base({ apuntadas: 4, enLista: 5 }), AHORA).cifra, '4 de 6 plazas');
+test('los lugares siguen siendo los ocupados, no el total de la lista', () => {
+  assert.equal(estadoDeFicha(base({ apuntadas: 4, enLista: 5 }), AHORA).cifra, '4 de 6 lugares');
 });
 
 test('sin instructora y terminada, sin nadie anotado: «Sin clientes»', () => {

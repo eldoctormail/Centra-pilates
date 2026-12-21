@@ -31,7 +31,7 @@ test('quien no ve dinero (la gerencia) recibe el aviso sin importe y sabe a quiÃ
     const aviso = avisoAlQuitarNoShowParaRol({ estado, importe: 12 }, false) ?? '';
     assert.ok(aviso.length > 0, estado);
     assert.doesNotMatch(aviso, /â‚¬|\d/, `${estado}: sin importe`);
-    assert.match(aviso, /propietaria/);
+    assert.match(aviso, /propietari[ao]/);
   }
   assert.equal(avisoAlQuitarNoShowParaRol({ estado: 'DETECTADA', importe: 12 }, false), null);
   assert.equal(avisoAlQuitarNoShowParaRol(null, false), null);

@@ -1,4 +1,4 @@
-# Fotos de Tentare Editions 2027 — origen y licencia
+# Fotos de Centra Editions 2027 — origen y licencia
 
 Todas con la **Licencia de Unsplash** (https://unsplash.com/license): uso comercial gratuito, sin atribución obligatoria,
 sin permiso de por medio. No permite revenderlas tal cual ni usarlas para montar un servicio de fotos que compita con
@@ -45,5 +45,5 @@ e2e/fixtures/editions-portadas/ (solo las sirve la spec de capturas, no la web).
 
 Los logos de esos estudios (e2e/fixtures/editions-logos/) son dibujos propios para la captura.
 
-Las capturas de producto (../*.png) son de Tentare, hechas con e2e/editions-capturas.spec.ts sobre datos inventados.
+Las capturas de producto (../*.png) son de Centra, hechas con e2e/editions-capturas.spec.ts sobre datos inventados.
 La fuente Archivo (../fuente/) es SIL Open Font License 1.1.
