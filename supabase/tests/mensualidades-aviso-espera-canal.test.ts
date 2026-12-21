@@ -13,38 +13,19 @@ import assert from 'node:assert/strict';
 import { barrerEsperaDeCuotas } from '../../lib/cuotas/espera.ts';
 import { procesarEvento, retry } from '../../lib/notifications/process.ts';
 import { CANALES } from '../../lib/notifications/channels.ts';
-import { clienteAdminLocal, crearStudioConPropietaria, crearSocia, limpiarFixtures, sqlLocal, type StudioFixture } from '../../lib/db/rls-test-helpers.ts';
+import { clienteAdminLocal, crearStudioConPropietaria, crearSocia, limpiarFixtures, sqlLocal, ddlSinBloquear, type StudioFixture } from '../../lib/db/rls-test-helpers.ts';
 
 // El interruptor de avisos reales va apagado por defecto: estas pruebas lo encienden explícitamente porque sus canales son dobles.
 const barrer = (a: Parameters<typeof barrerEsperaDeCuotas>[0], pub: Parameters<typeof barrerEsperaDeCuotas>[1]) => barrerEsperaDeCuotas(a, pub, new Date(), { avisosReales: true, studioId: estudioActual });
 // Los ficheros de test corren en paralelo sobre la misma base: cada barrido se limita al estudio de la prueba en curso (las pruebas de un fichero son secuenciales).
 let estudioActual = '';
+/** Solo un test crea el trigger; el resto no debe pedir bloqueos de DDL sobre `tarifa_espera` ni al limpiar. */
+let triggerCreado = false;
 const admin = clienteAdminLocal();
 const sql = sqlLocal();
 let n = 0;
 const id = (p: string) => `${p}-av-${process.pid}-${Date.now()}-${++n}`;
 type Evento = Parameters<typeof procesarEvento>[1];
-
-/**
- * DDL de este fichero (el trigger de fallo sobre `tarifa_espera`). Pide un AccessExclusiveLock sobre una tabla que
- * otros ficheros usan EN PARALELO sobre la misma base, y Postgres puede abortarlo por interbloqueo (40P01) o por
- * espera (55P03). Se reintenta con lock_timeout corto en vez de colgar o fallar el test.
- */
-async function ddl(texto: string): Promise<void> {
-  for (let intento = 1; ; intento++) {
-    try {
-      await sql.begin(async tx => {
-        await tx.unsafe(`set local lock_timeout = '2s'`);
-        await tx.unsafe(texto);
-      });
-      return;
-    } catch (e) {
-      const codigo = (e as { code?: string }).code;
-      if ((codigo !== '40P01' && codigo !== '55P03') || intento >= 8) throw e;
-      await new Promise(r => setTimeout(r, 200 * intento));
-    }
-  }
-}
 
 async function conEstudio<T>(fn: (s: StudioFixture) => Promise<T>): Promise<T> {
   const s = await crearStudioConPropietaria(admin);
@@ -54,9 +35,7 @@ async function conEstudio<T>(fn: (s: StudioFixture) => Promise<T>): Promise<T> {
     await admin.from('studios').update({ cobro_dia_1_activo: true }).eq('id', q);
     return await fn(s);
   } finally {
-    // Solo si quedó puesto: un DROP … IF EXISTS bloquea la tabla igual aunque no haya trigger.
-    const puesto = await sql`select 1 from pg_trigger where tgname = 'trg_test_fallo_oferta' and tgrelid = 'public.tarifa_espera'::regclass`;
-    if (puesto.length > 0) await ddl('drop trigger if exists trg_test_fallo_oferta on public.tarifa_espera');
+    if (triggerCreado) { await ddlSinBloquear(sql, 'drop trigger if exists trg_test_fallo_oferta on public.tarifa_espera'); triggerCreado = false; }
     await admin.from('notification_delivery').delete().in('notification_id', ((await admin.from('notification').select('id').eq('studio_id', q)).data ?? []).map(r => r.id as string));
     await admin.from('notification').delete().eq('studio_id', q);
     await admin.from('tarifa_espera').delete().eq('studio_id', q);
@@ -101,9 +80,10 @@ test('un fallo al OFRECER no revierte la baja: la suscripción queda cancelada y
   await conEstudio(async s => {
     const { q, planId, u2, susId } = await escenario(s);
     // Fallo forzado: cualquier oferta de ESTE estudio revienta dentro del mismo UPDATE que cancela la suscripción.
-    await sql.unsafe(`create or replace function public.trg_test_fallo_oferta_fn() returns trigger language plpgsql as $f$ begin
+    await ddlSinBloquear(sql, `create or replace function public.trg_test_fallo_oferta_fn() returns trigger language plpgsql as $f$ begin
       if new.estado = 'OFRECIDA' and new.studio_id = '${q}' then raise exception 'FALLO_SIMULADO_DE_OFERTA'; end if; return new; end $f$`);
-    await ddl('create trigger trg_test_fallo_oferta before update on public.tarifa_espera for each row execute function public.trg_test_fallo_oferta_fn()');
+    triggerCreado = true;
+    await ddlSinBloquear(sql, `create trigger trg_test_fallo_oferta before update on public.tarifa_espera for each row execute function public.trg_test_fallo_oferta_fn()`);
 
     const baja = await admin.from('suscripciones').update({ estado: 'CANCELADA' }).eq('id', susId);
     assert.ok(!baja.error, `la cancelación no puede fallar por la espera: ${baja.error?.message}`);
@@ -111,7 +91,8 @@ test('un fallo al OFRECER no revierte la baja: la suscripción queda cancelada y
     assert.equal((await admin.from('tarifa_espera').select('estado').eq('plan_id', planId).eq('socio_id', u2).single()).data?.estado, 'ESPERANDO', 'sin oferta todavía');
 
     // El fallo desaparece: el barrido ofrece a la primera y la avisa. Nada se perdió.
-    await ddl('drop trigger trg_test_fallo_oferta on public.tarifa_espera');
+    await ddlSinBloquear(sql, 'drop trigger trg_test_fallo_oferta on public.tarifa_espera');
+    triggerCreado = false;
     const avisados: string[] = [];
     const r = await barrer(admin, async e => { avisados.push(String(e.data.socioId)); return [0]; });
     assert.deepEqual([r.ofertas, r.avisos, r.fallos], [1, 1, 0]);

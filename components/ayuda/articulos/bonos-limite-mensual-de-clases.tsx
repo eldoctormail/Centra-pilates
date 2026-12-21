@@ -26,7 +26,7 @@ export default function Contenido() {
 
       <h2>Qué cuenta como una clase del mes</h2>
       <p>
-        Cuenta el mes natural, en hora de Madrid, y solo las clases de los tipos que cubre esa cuota. Se cuentan las
+        Cuenta el mes natural, en la hora del estudio, y solo las clases de los tipos que cubre esa cuota. Se cuentan las
         reservas confirmadas, la asistencia y las ausencias marcadas; las clases canceladas no cuentan. Una clase que
         todavía espera aprobación no consume el límite hasta que se confirma.
       </p>

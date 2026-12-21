@@ -861,7 +861,7 @@ function PlanModal({ initial, tiposClase, tipoInicial, otrasTarifas, onSave, onC
 
                 {/* Máximo AL MES, solo en cuotas mensuales: «1 clase a la semana» no deja adelantar una
                     clase a quien va a turnos, y sin tope semanal nada frena que vengan a más de las contratadas.
-                    Mes natural (del 1 al último día, hora de Madrid); una recuperación no paga lo que lo pasa.
+                    Mes natural (del 1 al último día, en la hora del estudio); una recuperación no paga lo que lo pasa.
                     Se combina con el semanal de arriba y los dos son opcionales. */}
                 {form.tipo === 'MENSUAL' && !conReparto && (
                   <div>

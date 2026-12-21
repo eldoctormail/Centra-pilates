@@ -31,7 +31,7 @@ const FAQ = [
   },
   {
     q: '¿Y si un cliente con lugar fijo no puede venir un día?',
-    a: 'Cancela como cualquier reserva y se le genera una recuperación: un crédito para otra clase, con fecha de caducidad. Es distinto de devolverle una sesión al pack, porque así queda claro qué pagó ella y qué le concediste vos.',
+    a: 'Si cancela a tiempo una clase fija y su cuota tiene límite semanal, puede generarse una recuperación. Con el reparto al cerrar la semana activado, se concede al cerrarla si no utilizó ese hueco. Una cancelación normal con pack devuelve la sesión al pack; no crea una recuperación. El máximo mensual de la cuota sigue aplicándose al reservar con recuperación.',
   },
   {
     q: '¿Puedo congelar la cuota de alguien que se va un mes?',
@@ -48,8 +48,8 @@ export default function BonosPage() {
     <FeatureShell
       path={PATH}
       busqueda="Gestión de packs y cuotas para estudios de Pilates"
-      h1={<>Cuatro formas de cobrar, en el mismo estudio.</>}
-      intro={<>Cuota mensual, pack de sesiones, clase suelta y lugar fijo semanal. Con caducidades, límites por semana o mes y planes que solo valen para ciertas clases.</>}
+      h1={<>Packs, cuotas y clases sueltas. Cada uno con sus reglas.</>}
+      intro={<>Tres tipos de plan que podés combinar, con caducidades, límites por semana o mes y tipos de clase distintos. El lugar fijo se asigna sobre una cuota: reserva el hueco semanal, no es un cuarto plan de cobro.</>}
       chips={['Planes por tipo de clase', 'Máximo mensual y semanal', 'Lugar fijo y recuperaciones']}
       visual={<AjustesDelPlan />}
     >
@@ -88,18 +88,18 @@ export default function BonosPage() {
         </p>
         <p>
           El máximo mensual de una cuota también se aplica al reservar desde la app o el portal y al aceptar una oferta de
-          la lista de espera. Cuenta el mes natural en hora de Madrid; una clase fija no consume ese tope.{' '}
+          la lista de espera. Cuenta el mes natural en la hora del estudio; una clase fija no consume ese tope.{' '}
           <Link href="/ayuda/bonos/limite-mensual-de-clases">Ver cómo configurarlo</Link>.
         </p>
       </Seccion>
 
-      <Seccion id="plaza-fija" titulo="El lugar fijo: el modelo que casi nadie modela">
+      <Seccion id="plaza-fija" titulo="El lugar fijo: su hueco semanal sobre una cuota">
         <p>
-          Es probablemente el formato más español y el peor cubierto por el software internacional. Un cliente no reserva
-          cada semana: <strong>tiene su sitio</strong>, y la conversación con el estudio va de qué pasa cuando falta, no de
-          si le queda lugar.
+          Un cliente con cuota puede tener <strong>su sitio cada semana</strong>, sin reservarlo cada vez. La clase fija
+          requiere una cuota activa que incluya esa clase. Con pack, cada reserva consume una sesión y se hace clase a clase.
         </p>
         <PlazaFijaYRecuperacion />
+        <p>Consulta <Link href="/ayuda/bonos/tipos-de-bono">los tres tipos de plan</Link>, <Link href="/ayuda/bonos/plazas-fijas">cómo asignar una clase fija</Link> y <Link href="/ayuda/bonos/recuperaciones">cuándo nace una recuperación</Link>.</p>
         <p>
           El lugar se ancla a un hueco —día de la semana, hora local y sala— y sus reservas se materializan solas con
           antelación. Si trabajás con mapa de puestos, puede ser incluso «su reformer», el número cuatro, el de la ventana.

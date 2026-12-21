@@ -6,7 +6,6 @@ import { Sheet } from '@/components/student/ui/Sheet';
 import { Button } from '@/components/student/ui/Button';
 import { CheckoutEmbebido } from '@/components/checkout-widget/checkout-embebido';
 import { tokensDePago } from '@/lib/student/tokens-pago';
-import { useCapaNueva } from '@/lib/student/use-capa-nueva';
 import { apuntarseEnListaDeEspera, comprobarCodigo, cotizarTransferencia, iniciarCompra, comprarConBizum, comprarConMercadoPago, clavePublicableStripe } from '@/lib/student/comprar';
 import { HojaTransferencia } from '@/components/student/domain/HojaTransferencia';
 import type { DatosTransferencia } from '@/lib/transferencia/reglas';
@@ -88,7 +87,6 @@ export function HojaCompra({ textosLegales,
    */
   paraClase?: { nombre: string; onReservar: () => void };
 }) {
-  const capaNueva = useCapaNueva();
   // Cada cosa con su palabra: una cuota no es «tu bono» (decisión del fundador, 6-oct-2026).
   const loQueCompra = plan?.tipo === 'MENSUAL' ? 'tu cuota' : plan?.tipo === 'PUNTUAL' ? 'tu clase suelta' : 'tu pack';
   // ⚠️ El padre TIENE que montar esto con `key={plan?.id}` (ver
@@ -528,7 +526,7 @@ export function HojaCompra({ textosLegales,
             )}
             <CheckoutEmbebido
           textosLegales={textosLegales}
-            t={tokensDePago(capaNueva)}
+            t={tokensDePago()}
             plan={plan}
             clientSecret={estado.clientSecret}
             // La fase «pagando» solo existe con Stripe (con Mercado Pago se redirige), y
