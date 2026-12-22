@@ -412,7 +412,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'membresias-contratadas', categoria: 'bonos', tipo: 'guia',
     titulo: 'Ver y gestionar las membresías de tus clientes',
-    descripcion: 'Contratadas: estado, saldo y próximo cobro de cada cliente, y cómo cambiar, pausar, reactivar o dar de baja.',
+    descripcion: 'Clientes con plan: estado, saldo y próximo cobro de cada cliente, y cómo cambiar, pausar, reactivar o dar de baja.',
     actualizado: '2026-12-20',
     relacionados: ['bonos/crear-un-plan', 'bonos/pausar-la-membresia'],
     estado: 'publicado',

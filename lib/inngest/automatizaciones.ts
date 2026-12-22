@@ -12,7 +12,7 @@ import { correoAutomatizacion } from '@/lib/emails/estudio/mensajes';
 import { marcaCorreoDesde } from '@/lib/emails/estudio/marca-correo';
 import type { MarcaCorreo } from '@/lib/emails/estudio/plantilla';
 import { RECOMENDACION_SYSTEM_PROMPT, buildRecomendacionUserPrompt, type RecomendacionInput } from '@/lib/ai/recomendacion-prompt';
-import { MARCA_INACTIVIDAD } from '@/lib/engines/senales-inactividad';
+import { MARCA_INACTIVIDAD, exigirHistorialCompleto } from '@/lib/engines/senales-inactividad';
 import { resendEmailProvider } from '@/lib/marketing/providers/email-resend';
 import { whatsappMetaProvider } from '@/lib/marketing/providers/whatsapp-meta';
 import { whatsappDelEstudio, type WhatsAppDelEstudio } from '@/lib/whatsapp-estudio';
@@ -642,6 +642,7 @@ async function procesarLoteEstudio(a: ArgsLote): Promise<ResultadoLote> {
   // Guarda de integridad (solo números): ver `verificarLecturaLogs`.
   const logsVistos = d.automationLogs.length + d.automationLogsHistorico.length;
   verificarLecturaLogs(logsVistos, a.minLogs);
+  exigirHistorialCompleto(d.datosIncompletos);
   const marca: MarcaCorreo = marcaCorreoDesde(marcaEstudio, studioNombre);
   // Minimizado: los motores no leen NIF, dirección, firma ni campos libres.
   const socios = minimizarSocios(d.socios);
@@ -703,7 +704,7 @@ async function procesarLoteEstudio(a: ArgsLote): Promise<ResultadoLote> {
       automatizaciones: d.automatizaciones, automationLogs: d.automationLogs,
       automationLogsHistorico: d.automationLogsHistorico,
       socios,
-      suscripciones: d.suscripciones, reservas: d.reservas, citas: d.citas,
+      suscripciones: d.suscripciones, reservas: d.reservas, sesiones: d.sesiones, citas: d.citas,
       consentimientosMarketing, textoConsentimientoVigente,
     },
     now,

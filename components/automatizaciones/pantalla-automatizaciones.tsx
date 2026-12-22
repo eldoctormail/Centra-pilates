@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { usePanelNuevo } from '@/lib/estudio/panel-nuevo-cliente';
 import { Interruptor } from '@/components/ui/interruptor';
-import { PageHeader } from '@/components/ui/page-header';
+import { TituloBloque } from '@/components/rendimiento/piezas';
 import { Baldosa, CabeceraTarjeta, PantallaVacia, Pildoras, TONOS, TarjetaCifra, fondoTenido, type Tono } from '@/components/dashboard/vivo';
 import { cn, formatFechaHora as formatFecha } from '@/lib/utils';
 import { aprobarCobroAutonomo, enviarPruebaAutomatizacion, pedirAutomatizacionesDisponibles, type AlcanceCumpleCliente } from '@/lib/api-client';
@@ -21,7 +21,6 @@ import { registrosDeHoy, saludoDelEstudio } from '@/lib/automatizaciones-hoy';
 import type { AutomationRule, AutomationLog, AccionAutomatica, ResultadoLog } from '@/lib/types';
 import { mensajeSeguro } from '@/lib/errores';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { AyudaDePantalla } from '@/components/ayuda/AyudaDePantalla';
 import { useConteoDecidir } from '@/lib/estado-estudio-cliente';
 import { useRol } from '@/lib/permisos';
 import { puedeGestionarAutomatizaciones } from '@/lib/permisos-reglas';
@@ -256,18 +255,10 @@ function MorningBriefing({ logs }: { logs: AutomationLog[] }) {
                 1,17:1. Las opacidades bajan como mucho a /70 — a /50 la letra
                 pequeña ya no llega a 4,5:1 sobre el primario claro. */}
             <span className="text-sm text-primary-foreground/70 font-medium">Sistema autónomo</span>
-            {/* El (i) va junto a esta etiqueta y no junto al <h1>, porque el
-                título de esta pantalla es un saludo: "Buenas tardes 👋" no es
-                el nombre de nada que explicar. Tinta propia: el resto del
-                panel lo pinta sobre fondo claro, y aquí el fondo es la marca. */}
-            <AyudaDePantalla
-              ruta="/automatizaciones"
-              className="text-primary-foreground/70 hover:bg-primary-foreground/10 hover:text-primary-foreground data-popup-open:bg-primary-foreground/10 data-popup-open:text-primary-foreground"
-            />
           </div>
-          <h1 className="text-2xl font-bold mb-1">
+          <h2 className="text-2xl font-bold mb-1">
             {greeting} 👋
-          </h1>
+          </h2>
           {esperando === 0 ? (
             <p className="text-primary-foreground/70 text-sm">
               {/* Solo afirma lo que cuenta —las automatizaciones que esperan
@@ -333,7 +324,7 @@ function pasosDeRegla(rule: AutomationRule): PasoVisible[] {
   switch (rule.trigger) {
     case 'AUSENCIA_DIAS':
       return [
-        { accion: 'ENVIAR_EMAIL', cuando: `A los ${n('dias', 7)} días sin venir — "te echamos de menos"` },
+        { accion: 'ENVIAR_EMAIL', cuando: `A los ${n('dias', 7)} días sin venir — "te echamos de menos". Si su última clase la importaste de otro programa, no se le escribe hasta que venga una vez con Centra` },
         { accion: 'ENVIAR_EMAIL', cuando: `A los ${n('diasCheckin', 14)} días — pregunta qué tal, sin ofrecerle nada` },
         { accion: 'OFRECER_DESCUENTO', cuando: `A los ${n('diasCritico', 25)} días — te propone una oferta del ${n('descuentoPct', 15)}%. No se envía sin que vos lo apruebes` },
       ];
@@ -455,8 +446,7 @@ function RuleCard({
           {/* Los iconos ToggleLeft/ToggleRight de lucide son outline y sólo mueven
               la bolita ~7px dentro de una píldora simétrica: encendido y apagado
               se veían idénticos, y en un interruptor que decide si salen emails y
-              WhatsApps a clientas eso no vale. Mismo switch relleno que
-              components/decision/piloto-automatico.tsx: color de fondo + bolita
+              WhatsApps a clientas eso no vale. Un switch relleno: color de fondo + bolita
               blanca sólida + desplazamiento, tres señales en vez de una. */}
           <Interruptor
             id={idInterruptor}
@@ -1042,7 +1032,8 @@ function RuleCardNueva({
   );
 }
 
-export default function AutomatizacionesPage() {
+/** Las automatizaciones de siempre, dentro de Rendimiento → Autopilot (antes, su propia pantalla). */
+export function PantallaAutomatizaciones() {
   const {
     studio, automationRules, automationLogs, socios, automatizaciones,
     toggleAutomationRule, addAutomationRule, runAutomation, dismissLog, actualizarLog,
@@ -1235,10 +1226,10 @@ export default function AutomatizacionesPage() {
     <div data-tour="automatizaciones-vista" className={panelNuevo ? 'space-y-5' : 'max-w-4xl'}>
       {panelNuevo ? (
         <>
-          <PageHeader
-            title="Automatizaciones"
-            description="Lo que Centra hace solo por vos cada día, y las reglas que decidís vos."
-            actions={
+          <TituloBloque
+            id="automatizaciones"
+            sub="Lo que Centra hace solo por vos cada día, y las reglas que decidís vos."
+            derecha={
               <button
                 onClick={handleRunNow}
                 disabled={running}
@@ -1248,7 +1239,9 @@ export default function AutomatizacionesPage() {
                 {running ? 'Revisando…' : 'Revisar ahora'}
               </button>
             }
-          />
+          >
+            Automatizaciones
+          </TituloBloque>
           <CifrasAutomatizaciones logs={automationLogs} reglas={automationRules} />
         </>
       ) : (
@@ -1486,6 +1479,8 @@ export default function AutomatizacionesPage() {
               <button
                 key={f.value}
                 onClick={() => setFilterResultado(f.value)}
+                aria-pressed={filterResultado === f.value}
+                data-filtro-elegido={filterResultado === f.value || undefined}
                 className={cn(
                   panelNuevo ? 'rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-all' : 'px-3 py-1 rounded-full text-xs font-medium border transition-all',
                   filterResultado === f.value

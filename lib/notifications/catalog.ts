@@ -1221,7 +1221,7 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   [`${EVENTOS.DECISION_MENSAJE_DIA}#PROPIETARIO`]: {
     title: '{titulo}',
     body: '{motivo}',
-    deepLink: () => `/centro-de-control`,
+    deepLink: () => `/rendimiento`,
   },
   // ── Centra Network (Fase 7) ──
   [`${EVENTOS.RED_VERIFICACION_SOLICITADA}#PROPIETARIO`]: {
@@ -1318,7 +1318,7 @@ export const CATEGORIA_ETIQUETA: Record<NotificationCategory, string> = {
   pagos: 'Pagos y packs',
   marketing: 'Novedades y promociones',
   sistema: 'Sistema',
-  decisiones: 'Centro de Control',
+  decisiones: 'Rendimiento',
   red: 'Centra Network',
   mensajeria: 'Mensajes',
 };

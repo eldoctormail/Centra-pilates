@@ -370,7 +370,7 @@ export const CAPITULOS_2027: Capitulo[] = [
       {
         id: 'deudas-por-whatsapp',
         titulo: 'Recordar una deuda, con el mensaje justo',
-        texto: 'Desde el Centro de Control abrís WhatsApp con un mensaje para esa deuda concreta, comprobada al tocar.',
+        texto: 'Desde Rendimiento abrís WhatsApp con un mensaje para esa deuda concreta, comprobada al tocar.',
         disponibilidad: { tipo: 'todos' },
         fuente: '9fd82a144 · ce2bc22a8',
       },

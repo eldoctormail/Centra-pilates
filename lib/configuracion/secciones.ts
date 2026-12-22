@@ -347,7 +347,7 @@ export const SECCIONES = [
       // Verificación en dos pasos (2-oct-2026): cada persona la activa en «Mi
       // perfil»; aquí la propietaria la exige a todo el equipo del panel.
       { id: 'doble-factor-equipo', titulo: 'Verificación en dos pasos para todo el equipo', frase: 'Quien entra al panel la activará con una app de autenticación y, al entrar, escribirá un código del correo o de la app. Activala antes para vos en «Mi perfil».', guardado: 'al-pulsar', palabras: ['doble factor', '2fa', 'mfa', 'seguridad', 'código', 'contraseña', 'autenticación'] },
-      { id: 'redaccion-ia', titulo: 'Redactar con IA', frase: 'Las sugerencias del Centro de Control y los mensajes de tus automatizaciones se redactan con IA. Si lo apagás, salen con su texto de serie y no se envía ningún dato de tus clientes a la IA.', guardado: 'al-pulsar', palabras: ['inteligencia artificial', 'ia', 'anthropic', 'privacidad', 'rgpd'] },
+      { id: 'redaccion-ia', titulo: 'Redactar con IA', frase: 'Las sugerencias de Rendimiento y los mensajes de tus automatizaciones se redactan con IA. Si lo apagás, salen con su texto de serie y no se envía ningún dato de tus clientes a la IA.', guardado: 'al-pulsar', palabras: ['inteligencia artificial', 'ia', 'anthropic', 'privacidad', 'rgpd'] },
     ],
   },
   // «Plan de Centra» vivía en /suscripcion, fuera de Configuración (fundador, 22-nov-2026: «bórralo del menú y
@@ -450,7 +450,7 @@ export interface FilaAOtraPantalla {
 export const FILAS_A_OTRA_PANTALLA = [
   { id: 'fila-paquetes', seccion: 'cobros', titulo: 'Membresías', resumen: 'Tus planes, packs y precios', href: '/productos' },
   { id: 'fila-cobros', seccion: 'cobros', titulo: 'Cobros', resumen: 'Quién te debe, lo cobrado y tus facturas', href: '/cobros' },
-  { id: 'fila-automatizaciones', seccion: 'comunicacion', titulo: 'Automatizaciones', resumen: 'Lo que Centra hace solo y las reglas que encendés vos', href: '/automatizaciones' },
+  { id: 'fila-automatizaciones', seccion: 'comunicacion', titulo: 'Automatizaciones', resumen: 'Lo que Centra hace solo y las reglas que encendés vos', href: '/rendimiento?tab=autopilot' },
   // El modo de autonomía y la tarifa se cambian en su pantalla: su único
   // escritor es su ruta de servidor (`/api/sustituciones`, `/api/equipo/tarifas`).
   { id: 'fila-sustituciones', seccion: 'equipo', titulo: 'Sustituciones', resumen: 'Cuánto decide Centra cuando alguien no puede dar su clase', href: '/sustituciones' },

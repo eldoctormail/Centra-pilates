@@ -84,10 +84,13 @@ for (const vista of VISTAS) {
       if (vista.tactil) {
         for (const c of cajas) expect(c!.height, 'alto de un día').toBeGreaterThanOrEqual(44);
       }
-      const martes = dialogo.getByRole('button', { name: 'Martes' });
-      await expect(martes).toHaveAttribute('aria-pressed', 'false');
-      await martes.click();
-      await expect(martes).toHaveAttribute('aria-pressed', 'true');
+      // El formulario abre con el día de hoy ya elegido: se toca uno que no lo esté (con «Martes» a mano,
+      // este test fallaba todos los martes).
+      const elegidos = await dias.evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-pressed') === 'true'));
+      const otro = dias.nth(elegidos.indexOf(false));
+      await expect(otro).toHaveAttribute('aria-pressed', 'false');
+      await otro.click();
+      await expect(otro).toHaveAttribute('aria-pressed', 'true');
     });
 
     test('«Crear» y «Atrás» se ven sin bajar hasta el final, y siguen ahí al bajar', async ({ page }) => {

@@ -538,6 +538,12 @@ export type FilaReciboPanel = Omit<RowRecibos,
   | 'entrega_sesiones_antes'
   | 'entrega_fecha_fin_antes' | 'entrega_fecha_fin_despues'
   | 'entrega_estado_antes'
+  // Entrega de una renovación cobrada que repara el conciliador (migr 20261221150000). La
+  // decide y la limpia el servidor; el panel se entera al cobrar (`renovacionPendiente`) y,
+  // más adelante, por `estado_membresia` (contrato §4). Fuera del select a propósito: pedirla
+  // ataría la carga del panel al orden de despliegue (sin la migración, un 400 dejaría el
+  // panel sin recibos).
+  | 'entrega_pendiente_desde'
   // F-12/F-13: cuándo se concilió. El panel no la pinta (la hora del cobro es
   // `cobrado_en`, con su regla).
   | 'conciliado_en'
@@ -5967,7 +5973,7 @@ async function enTandas<T extends readonly unknown[] | []>(
 // construirSnapshot, motor de campañas). Con el cliente anónimo, la RLS
 // (current_studio_id() = null) devolvía CERO filas de socios/recibos/sesiones
 // → el snapshot llegaba vacío y todos los especialistas veían "todo en orden"
-// (bug del Centro de Control). El wrapper de servidor
+// (bug de Rendimiento). El wrapper de servidor
 // (fetchCriticalStudioDataServidor, lib/db/supabase-data-admin.ts) resuelve
 // `getSupabaseAdmin() ?? supabase` y pasa el resultado aquí; el wrapper de
 // cliente (fetchCriticalStudioData, justo debajo) pasa siempre `supabase` —

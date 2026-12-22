@@ -10,7 +10,7 @@ import { confirmarCobro } from '@/lib/billing/confirmar-cobro';
 import { facturaIdManual } from '@/lib/billing/cobro-confirmado-reglas';
 import { esReciboCobrable } from '@/lib/billing/deuda-recibo';
 import { anotarCobroMarcadoAMano, leerReciboAntesDeCobrar } from '@/lib/auditoria/cobro-manual';
-import { penalizacionesDeLosRecibos } from '@/lib/cobros/marcar-cobrado';
+import { MENSAJE_COBRADO_RENOVACION_PENDIENTE, penalizacionesDeLosRecibos } from '@/lib/cobros/marcar-cobrado';
 import {
   bloqueadosPorPenalizacion, preparadorDeStripe, soltarPagosEnMarchaAntesDeCobrar,
 } from '@/lib/cobros/antes-de-cobrar-a-mano-servidor';
@@ -252,6 +252,7 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     ok: true, estado: 'CONFIRMADA', transicion: resultado.transicion,
     ...(resultado.renovacionFallida ? { aviso: 'Se cobró, pero no se pudo renovar su plan: revisalo en su ficha.' } : {}),
+    ...(resultado.renovacionPendiente ? { aviso: MENSAJE_COBRADO_RENOVACION_PENDIENTE } : {}),
   });
 }
 
