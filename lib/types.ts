@@ -456,8 +456,7 @@ export interface Studio {
   // fallback si un estudio no tuviera ninguna fila aquí. undefined = aún no
   // cargado; [] nunca debería darse (el backfill garantiza 7 filas).
   horarioSemana?: DiaHorario[];
-  // Review Boost (feedback interno + reseña honesta + recompensa desacoplada
-  // del clic externo). Mismo patrón que bienvenidaVistaEn: flags "vistos una
+  // Review Boost (opinión privada de la propietaria). Mismo patrón que bienvenidaVistaEn: flags "vistos una
   // vez" en el estudio, evaluados por el cron lib/inngest/review-boost.ts.
   reviewBoostElegibleEn: string | null;
   reviewBoostMostradoEn: string | null;
@@ -1231,6 +1230,8 @@ export interface Instructor {
   avatar?: string | null;
   fotoUrl?: string | null;
   rol: Rol;
+  /** Ausente = sí da clases. */
+  daClases?: boolean;
   authUserId: string | null;
   // Bio pública (P1 auditoría Momence-vs-Tentare) — null = sin bio, no se
   // muestra nada. Pasa a mapInstructorPublico() sin filtrar: es un dato
@@ -1271,6 +1272,8 @@ export interface Sesion {
   // Serie de clases recurrentes (I-3): sesiones creadas juntas comparten id de
   // serie, para editar/cancelar "esta y las siguientes". null = clase suelta.
   serieId?: string | null;
+  /** Se cambió solo esta fecha de la serie: `renovar_serie` no la copia. */
+  esExcepcion?: boolean;
   // Rediseño del Calendario: texto libre, sin categorías ni histórico propio.
   // null/undefined = sin incidencia abierta. "Resolver" la pone a null.
   // Opcional (no obligatorio en cada fixture/factory de Sesion del repo, que

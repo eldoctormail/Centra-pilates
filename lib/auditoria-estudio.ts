@@ -302,6 +302,12 @@ export function fraseDeAccion(accion: unknown): string | null {
 
 export const ACCIONES: Readonly<Record<string, string>> = {
   REEMBOLSO_PEDIDO: 'Pidió un reembolso',
+  USUARIO_CREADO: 'Agregó un usuario',
+  USUARIO_INVITADO: 'Envió una invitación',
+  ROL_CAMBIADO: 'Cambió el rol de un usuario',
+  ACCESO_QUITADO: 'Quitó el acceso a un usuario',
+  ACCESO_DEVUELTO: 'Devolvió el acceso a un usuario',
+  PROPIEDAD_TRANSFERIDA: 'Transfirió la propiedad del estudio',
   PAUSA_INICIADA: 'Pausó una membresía',
   PAUSA_MODIFICADA: 'Cambió una pausa de membresía',
   PAUSA_FINALIZADA: 'Terminó una pausa de membresía',
@@ -334,6 +340,8 @@ export const ACCIONES: Readonly<Record<string, string>> = {
   ASISTENCIA_DESHECHA: 'Quitó una asistencia desde su lista',
   NO_SHOW_MARCADO: 'Marcó que un cliente no vino a su clase',
   NO_SHOW_QUITADO: 'Quitó un «no vino» de un cliente',
+  ASISTENCIA_CORREGIDA_POR_CANCELACION: 'Canceló una clase con asistencias ya registradas: la asistencia pasó a cancelada y se corrigió su pack (la penalización, solo si no estaba cobrada ni en cobro)',
+  PENALIZACION_REVISADA_POR_CANCELACION: 'Canceló una clase con una penalización de «No vino» ya con recibo: el recibo se anuló si estaba limpio, o se conservó sin reintentos para que una persona lo revise',
 };
 
 function objetoDe(e: EntradaAuditoria, o: OpcionesDescripcion): string | null {

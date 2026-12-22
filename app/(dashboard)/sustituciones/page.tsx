@@ -36,6 +36,7 @@ import { BotonVivo, CabeceraTarjeta, PantallaVacia, TONOS, TarjetaCifra, fondoTe
 import { PageHeader } from '@/components/ui/page-header';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ADDONS, PLAN_INFO, planMinimoPara } from '@/lib/billing/entitlements';
+import { queImparten } from '@/lib/equipo';
 
 // El plan más barato con Autónomo y Vacaciones, del entitlement: escrito a mano
 // decía «Estudio» también cuando Founding Studio pasó a incluirlos (15-oct-2026).
@@ -527,7 +528,7 @@ export default function SustitucionesPage() {
 
       <MarcarDisponibilidadDialog
         abierto={marcandoPara !== null}
-        instructoras={instructores.filter(i => i.activo !== false).map(i => ({ id: i.id, nombre: i.nombre }))}
+        instructoras={queImparten(instructores).map(i => ({ id: i.id, nombre: i.nombre }))}
         inicialId={marcandoPara}
         onClose={() => setMarcandoPara(null)}
         onGuardado={(nombre, franjas) => { setMarcandoPara(null); void disponibilidadMarcada(nombre, franjas); }}

@@ -18,7 +18,7 @@ import { TRAZADOS } from './trazados';
 // harían que url(#…) resolviera siempre al primero — y el segundo se pintaría
 // con los colores del primero.
 
-export type FormatoMarca = 'isotipo' | 'horizontal' | 'vertical';
+export type FormatoMarca = 'isotipo' | 'horizontal' | 'vertical' | 'palabra';
 export type TintaMarca = 'auto' | 'color' | 'negativo' | 'tinta' | 'blanco';
 /** Solo los productos con uso real hoy. Añadir uno es copiar su trazado de
  *  docs/marca/productos/<producto>/ a `trazados.ts`; el resto ya es genérico. */
@@ -34,6 +34,8 @@ const ENCUADRE: Record<FormatoMarca, { sin: string; con: string; isotipo: string
   isotipo: { sin: '7 11 106 98', con: '7 11 106 98', isotipo: undefined },
   horizontal: { sin: '7 17 369.08 98', con: '7 17 369.08 111.22', isotipo: 'translate(0,6)' },
   vertical: { sin: '26.82 11 181.86 169.54', con: '26.82 11 181.86 197.16', isotipo: 'translate(58,0)' },
+  // Solo «centra», para cuando el símbolo va al lado como imagen (la cabecera de Editions).
+  palabra: { sin: '124 34.67 250 55.17', con: '124 34.67 250 55.17', isotipo: undefined },
 };
 
 // Cada tinta es un juego de custom properties; los trazados solo leen las
@@ -86,7 +88,7 @@ export function LogoTentare({
   const idDegradado = `marca-tallo-${propio}`;
   const idLuz = `marca-luz-${propio}`;
   const idRecorte = `marca-recorte-${propio}`;
-  const conNombre = formato !== 'isotipo' && producto !== undefined;
+  const conNombre = formato !== 'isotipo' && formato !== 'palabra' && producto !== undefined;
   const encuadre = ENCUADRE[formato];
   const tineDisco = TINE_EL_DISCO(tinta) && producto !== undefined;
 
@@ -134,7 +136,7 @@ export function LogoTentare({
         )}
       </defs>
 
-      <g className="t-marca">
+      {formato !== 'palabra' && <g className="t-marca">
         <g transform={encuadre.isotipo}>
           {/* Centra: las cuatro franjas de la figura, cada una con su color
               (--marca-c1…c5). El color de producto no las toca: solo tiñe
@@ -150,12 +152,12 @@ export function LogoTentare({
             <rect className="t-brillo" x="10" y="0" width="34" height="130" fill={`url(#${idLuz})`} />
           </g>
         )}
-      </g>
+      </g>}
 
       {/* Regla 3 del kit: en horizontal el isotipo va en línea y hace de «t»,
           así que se escribe «entare»; en vertical queda encima, y abajo va
           «tentare» entero con la inicial del color del disco. */}
-      {formato === 'horizontal' && (
+      {(formato === 'horizontal' || formato === 'palabra') && (
         <path className="t-palabra" fill="var(--marca-solido)" d={TRAZADOS.entare80} />
       )}
       {formato === 'vertical' && (

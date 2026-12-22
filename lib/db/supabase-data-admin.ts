@@ -47,7 +47,7 @@ import {
   comoDecisionPropia, conReintentoPorInterbloqueo, consumoYaDecidido, descontarSesionDeReserva, devolucionPermitida, efectosTrasConsumo, esColumnaInexistente,
   ocupaPlaza, interpretarBonoDeReservarPlaza, sesionDescontada, type ConsumoBono,
 } from '@/lib/reservas/consumo-bono-reserva';
-import { llamarCancelarReservasDeSesion, llamarLiberarDerecho, type MotivoLiberacion } from '@/lib/reservas/liberacion';
+import { llamarCancelarReservasDeSesion, llamarCorregirAsistenciasDeSesion, llamarLiberarDerecho, type MotivoLiberacion } from '@/lib/reservas/liberacion';
 import { escribirRegistro } from '@/lib/reservas/escribir-registro';
 import { LEGAL } from '@/lib/legal-info';
 import { selloParaCliente, type SelloCliente } from '@/lib/factura-sello-cliente';
@@ -375,6 +375,7 @@ function mapInstructorPublico(r: RowInstructores): Instructor {
     color: i.color,
     activo: i.activo,
     rol: i.rol,
+    daClases: i.daClases,
     avatar: i.avatar,
     fotoUrl: i.fotoUrl,
     bio: i.bio,
@@ -1683,22 +1684,93 @@ export interface CancelacionDeSesion {
   confirmadas: { reservaId: string; socioId: string }[];
   /** Devoluciones que fallaron al caer a la heurística de las importadas. */
   fallos: number;
+  /** Solo con `corregirAsistencias`: las asistencias (ASISTIDA/NO_ASISTIO) que se pasaron a CANCELADA y qué quedó por revisar. */
+  correccion: {
+    asistencias: number; noVino: number; penalizacionesAnuladas: number; penalizacionesEnCurso: number; penalizacionesCobradas: number;
+    /** Reservas que NO se pudieron corregir (se quedan como estaban); las demás sí. */
+    sinCorregir: number;
+    /** Una fila por reserva corregida (para el libro de auditoría). */
+    filas: { reservaId: string; socioId: string | null; estadoPrevio: string; penalizacion: string | null }[];
+  };
+  /**
+   * La corrección de asistencias FALLÓ (la transacción se deshizo: las asistencias siguen como estaban) pero las reservas
+   * activas SÍ se cancelaron y se liberaron: se devuelven igualmente para que su correo y su bono no se pierdan. Quien
+   * llama debe decirlo y dejar que el estudio reanude (la corrección es idempotente).
+   */
+  correccionFallida: boolean;
 }
+
+export type FilaCorregida = CancelacionDeSesion['correccion']['filas'][number];
 
 export async function cancelarReservasDeSesion(
   admin: SupabaseClient,
-  p: { studioId: string; sesionId: string; tipoClaseId: string | null; motivo: MotivoLiberacion },
+  p: {
+    studioId: string; sesionId: string; tipoClaseId: string | null; motivo: MotivoLiberacion;
+    /**
+     * Cancelar una clase FUTURA con asistencias ya registradas (ASISTIDA/NO_ASISTIO): además de las reservas activas, esas
+     * también pasan a CANCELADA, recuperan su bono y su penalización de no-show se anula (o se señala si no se puede).
+     * Solo lo pide la cancelación del estudio con confirmación: el cierre, las sustituciones y el cron no lo usan.
+     */
+    corregirAsistencias?: boolean;
+    /** Solo con `corregirAsistencias`: ¿quien cancela puede mover dinero? Solo entonces se anula el recibo de una penalización sin rastro de cobro. */
+    puedeMoverDinero?: boolean;
+    /**
+     * Se llama JUSTO tras corregir (antes de los correos y de cualquier otro paso que pueda cortarse), con una fila por
+     * asistencia corregida: quien llama deja constancia en el libro de auditoría. Nunca debe lanzar; si lo hace se avisa y se sigue.
+     */
+    alCorregir?: (filas: FilaCorregida[]) => Promise<void>;
+  },
 ): Promise<({ ok: true } & CancelacionDeSesion) | { ok: false; error: unknown }> {
   const llamada = await llamarCancelarReservasDeSesion(admin, { studioId: p.studioId, sesionId: p.sesionId, motivo: p.motivo });
   if (!llamada.ok) {
     reportDbError('[cancelarReservasDeSesion]', llamada.error);
     return { ok: false, error: llamada.error };
   }
+  let filas = llamada.canceladas;
+  const correccion: CancelacionDeSesion['correccion'] = { asistencias: 0, noVino: 0, penalizacionesAnuladas: 0, penalizacionesEnCurso: 0, penalizacionesCobradas: 0, sinCorregir: 0, filas: [] };
+  let correccionFallida = false;
+  if (p.corregirAsistencias) {
+    // Después de cancelar las activas: un check-in que se colara entre medias ya es ASISTIDA y entra aquí.
+    // ⚠️ Las activas YA están canceladas y liberadas (transacción aparte, ya confirmada): si esta corrección falla (error de
+    // la base, o la función aún sin aplicar) NO se tiran sus filas — perderían su correo y la señal del bono —, se sigue con
+    // ellas y se avisa con `correccionFallida`. La corrección es idempotente: al reanudar se completa sin duplicar nada.
+    let corregidas: Awaited<ReturnType<typeof llamarCorregirAsistenciasDeSesion>>;
+    try {
+      corregidas = await llamarCorregirAsistenciasDeSesion(admin, {
+        studioId: p.studioId, sesionId: p.sesionId, puedeMoverDinero: p.puedeMoverDinero === true,
+      });
+    } catch (error) {
+      corregidas = { ok: false, error };
+    }
+    if (!corregidas.ok) {
+      reportDbError('[cancelarReservasDeSesion:corregir]', corregidas.error);
+      correccionFallida = true;
+      corregidas = { ok: true, canceladas: [] };
+    }
+    // Una reserva que falló (`NO_CORREGIDA`) se queda como estaba: no se cuenta como corregida ni lleva bono ni correo.
+    const sinCorregir = corregidas.canceladas.filter(c => c.penalizacion === 'NO_CORREGIDA');
+    correccion.sinCorregir = sinCorregir.length;
+    corregidas = { ok: true, canceladas: corregidas.canceladas.filter(c => c.penalizacion !== 'NO_CORREGIDA') };
+    for (const c of corregidas.canceladas) {
+      correccion.filas.push({ reservaId: c.reservaId, socioId: c.socioId, estadoPrevio: c.estadoPrevio, penalizacion: c.penalizacion ?? null });
+      // `SOLO_PENALIZACION`: una reserva que no era una asistencia (p. ej. CONFIRMADA) pero tenía una penalización con recibo.
+      if (c.estadoPrevio === 'NO_ASISTIO') correccion.noVino++; else if (c.estadoPrevio === 'ASISTIDA') correccion.asistencias++;
+      if (c.penalizacion === 'ANULADA') correccion.penalizacionesAnuladas++;
+      else if (c.penalizacion === 'EN_CURSO_REVISAR') correccion.penalizacionesEnCurso++;
+      else if (c.penalizacion === 'COBRADA_REVISAR') correccion.penalizacionesCobradas++;
+    }
+    // Solo las asistencias corregidas se tratan como reservas canceladas (correo, bono); las de solo penalización no.
+    filas = [...filas, ...corregidas.canceladas.filter(c => c.estadoPrevio !== 'SOLO_PENALIZACION')];
+    if (correccion.filas.length > 0 && p.alCorregir) {
+      try { await p.alCorregir(correccion.filas); } catch (error) { reportDbError('[cancelarReservasDeSesion:alCorregir]', error); }
+    }
+  }
   const devueltoPorSocia = new Map<string, boolean>();
   const confirmadas: { reservaId: string; socioId: string }[] = [];
   let fallos = 0;
-  for (const r of llamada.canceladas) {
-    if (r.estadoPrevio !== 'CONFIRMADA' || !r.socioId) continue;
+  for (const r of filas) {
+    // Una asistencia corregida también tuvo plaza y consumió: se trata como una confirmada (correo y bono).
+    if (!['CONFIRMADA', 'ASISTIDA', 'NO_ASISTIO'].includes(r.estadoPrevio) || !r.socioId) continue;
     confirmadas.push({ reservaId: r.reservaId, socioId: r.socioId });
     let devuelto = r.bono === 'DEVUELTO';
     // La única excepción a la salida única: una reserva IMPORTADA (no rastreada, no de plaza fija) devuelve
@@ -1710,7 +1782,7 @@ export async function cancelarReservasDeSesion(
     }
     devueltoPorSocia.set(r.socioId, (devueltoPorSocia.get(r.socioId) ?? false) || devuelto);
   }
-  return { ok: true, devueltoPorSocia, canceladas: llamada.canceladas.length, confirmadas, fallos };
+  return { ok: true, devueltoPorSocia, canceladas: filas.length, confirmadas, fallos, correccion, correccionFallida };
 }
 
 // Reúne los datos de una clase para un email transaccional (nombre de clase,
@@ -4703,33 +4775,56 @@ export async function expirarOfertaListaEspera(params: {
 // mantiene el default para no tocar al caller original (el cron de mínimo de
 // asistentes) y, sobre todo, para no duplicar el invariante de más abajo: el
 // aviso va ANTES del UPDATE o se manda a nadie.
+//
+// `estudio_cancela` (Centra Manager, F3a-2): cancelación MANUAL de una clase desde el móvil. Hace lo mismo que las otras
+// dos, pero la clase queda con `cancelada_motivo` NULL (= cancelada a mano, como desde el panel) y el resultado cuenta lo
+// que de verdad salió (correos, bonos) para que la pantalla no prometa más de lo hecho. Quien llama ya ha comprobado el rol
+// y que la clase no ha empezado.
 export async function cancelarSesionPorMinimoNoAlcanzado(params: {
   studioId: string; sesionId: string;
-  motivo?: 'minimo_no_alcanzado' | 'cierre_centro';
-}): Promise<{ ok: true } | { error: string }> {
+  motivo?: 'minimo_no_alcanzado' | 'cierre_centro' | 'estudio_cancela';
+  /** Solo la cancelación del estudio con confirmación: corrige también las asistencias ya registradas (ver `cancelarReservasDeSesion`). */
+  corregirAsistencias?: boolean;
+  /** Solo con `corregirAsistencias`: ver `cancelarReservasDeSesion`. */
+  puedeMoverDinero?: boolean;
+  alCorregir?: (filas: FilaCorregida[]) => Promise<void>;
+}): Promise<
+  | {
+    ok: true; canceladas?: number; correosEnviados?: number; sinCorreo?: number; correosFallidos?: number; bonosSinDevolver?: number;
+    correccion?: CancelacionDeSesion['correccion'];
+    /** La corrección de asistencias falló (las activas sí se cancelaron y avisaron): hay que reanudar. */
+    correccionFallida?: boolean;
+  }
+  | { error: string; claseCancelada?: boolean }
+> {
   const motivo = params.motivo ?? 'minimo_no_alcanzado';
   const admin = getSupabaseAdmin();
   if (!admin) throw new Error('Service role no configurada');
 
-  const { data: ses } = await admin
+  const { data: ses, error: eSes } = await admin
     .from('sesiones').select('tipo_clase_id, cancelada')
     .eq('id', params.sesionId).eq('studio_id', params.studioId).maybeSingle();
+  if (eSes) return { error: 'No se ha podido leer la clase.' };
   if (!ses) return { error: 'Sesión no encontrada' };
   const tipoClaseId = ses.tipo_clase_id as string | null;
 
   if (!ses.cancelada) {
     await admin.from('sesiones')
-      .update({ cancelada: true, cancelada_motivo: motivo })
+      .update({ cancelada: true, cancelada_motivo: motivo === 'estudio_cancela' ? null : motivo })
       .eq('id', params.sesionId).eq('cancelada', false);
   }
 
   // Incluye PENDIENTE_APROBACION (Fase 2a) — cierra un gap que ya existía en
   // dbCancelarReservasPorSesiones (solo CONFIRMADA/LISTA_ESPERA): sin esto,
   // una reserva pendiente de aprobar quedaría huérfana en una sesión cancelada.
-  const { data: afectadas } = await admin
+  const { data: afectadas, error: eAfectadas } = await admin
     .from('reservas').select('id, socio_id, estado')
     .eq('sesion_id', params.sesionId)
-    .in('estado', ['CONFIRMADA', 'LISTA_ESPERA', 'PENDIENTE_APROBACION']);
+    .in('estado', params.corregirAsistencias
+      ? ['CONFIRMADA', 'LISTA_ESPERA', 'PENDIENTE_APROBACION', 'ASISTIDA', 'NO_ASISTIO']
+      : ['CONFIRMADA', 'LISTA_ESPERA', 'PENDIENTE_APROBACION']);
+  // Un fallo de lectura NO es «nadie tenía reserva»: la clase ya está cancelada y sus reservas siguen vivas.
+  if (eAfectadas) return { error: 'La clase se ha cancelado pero no se han podido leer sus reservas.', claseCancelada: true };
   // ORDEN CRÍTICO: el aviso va ANTES del UPDATE, nunca después.
   // `clase.cancelada` resuelve destinatarias en servidor filtrando
   // estado IN ('CONFIRMADA','LISTA_ESPERA','PENDIENTE_APROBACION')
@@ -4739,7 +4834,7 @@ export async function cancelarSesionPorMinimoNoAlcanzado(params: {
   // 0 notificaciones `clase.cancelada` para esa sesión.
   // Mismo invariante que app/api/sustituciones/route.ts y deleteSesion.
   const { emitirClaseCancelada } = await import('@/lib/notifications/emit');
-  await emitirClaseCancelada(admin, { studioId: params.studioId, sesionId: params.sesionId });
+  await emitirClaseCancelada(admin, { studioId: params.studioId, sesionId: params.sesionId, conAsistencias: params.corregirAsistencias === true });
 
   // Y por encima del corte por "no hay reservas": la audiencia incluye a la
   // INSTRUCTORA de la sesión, que también se queda sin clase aunque no se
@@ -4753,6 +4848,9 @@ export async function cancelarSesionPorMinimoNoAlcanzado(params: {
   const cancelacion = await cancelarReservasDeSesion(admin, {
     studioId: params.studioId, sesionId: params.sesionId, tipoClaseId,
     motivo: motivo === 'minimo_no_alcanzado' ? 'minimo_asistentes' : 'estudio_cancela_clase',
+    corregirAsistencias: params.corregirAsistencias === true,
+    puedeMoverDinero: params.puedeMoverDinero === true,
+    alCorregir: params.alCorregir,
   });
   if (!cancelacion.ok) {
     // Nada se ha cancelado ni devuelto (la transacción se deshizo). Se dice, no se da por hecho: la clase queda marcada
@@ -4761,9 +4859,12 @@ export async function cancelarSesionPorMinimoNoAlcanzado(params: {
       tags: { area: 'reservas', op: 'cancelar-por-minimo' },
       extra: { sesionId: params.sesionId, studioId: params.studioId, motivo },
     });
-    return { error: 'La clase se ha cancelado pero no se han podido cancelar sus reservas.' };
+    return { error: 'La clase se ha cancelado pero no se han podido cancelar sus reservas.', claseCancelada: true };
   }
   const { confirmadas, devueltoPorSocia } = cancelacion;
+  let correosEnviados = 0;
+  let sinCorreo = 0;
+  let correosFallidos = 0;
 
   // CLASE_CANCELADA no manda email a propósito (catalog.ts) — aquí SÍ hay
   // dinero de por medio, así que se manda explícito. CancelacionClaseEmail ya
@@ -4775,8 +4876,8 @@ export async function cancelarSesionPorMinimoNoAlcanzado(params: {
       .from('socios').select('id, nombre, email')
       .in('id', confirmadas.map(r => r.socioId));
     for (const s of socias ?? []) {
-      if (!s.email) continue;
-      await enviarEmailTransaccional({
+      if (!s.email) { sinCorreo++; continue; }
+      const envio = await enviarEmailTransaccional({
         tipo: 'cancelacion', to: s.email as string, toName: (s.nombre as string) ?? 'Cliente',
         data: { ...datos, bonoDevuelto: devueltoPorSocia.get(s.id as string) === true },
         studioId: params.studioId,
@@ -4784,11 +4885,15 @@ export async function cancelarSesionPorMinimoNoAlcanzado(params: {
         // (`minimo-no-alcanzado`, con guiones, no el valor de columna con guion
         // bajo). Cambiarlo haría que una sesión ya cancelada antes de este
         // despliegue no reconociera su clave anterior y reenviara el correo.
-        idempotencyKey: `${motivo === 'minimo_no_alcanzado' ? 'minimo-no-alcanzado' : 'cierre-centro'}-${params.sesionId}-${s.id}`
+        idempotencyKey: `${motivo === 'minimo_no_alcanzado' ? 'minimo-no-alcanzado' : motivo === 'estudio_cancela' ? 'estudio-cancela' : 'cierre-centro'}-${params.sesionId}-${s.id}`
       });
+      if (envio.ok) correosEnviados++; else correosFallidos++;
     }
   }
-  return { ok: true };
+  return {
+    ok: true, canceladas: cancelacion.canceladas, correosEnviados, sinCorreo, correosFallidos, bonosSinDevolver: cancelacion.fallos,
+    correccion: cancelacion.correccion, correccionFallida: cancelacion.correccionFallida,
+  };
 }
 
 // `asignarSpotReserva` vivía aquí y se ha borrado: era el read-then-update que

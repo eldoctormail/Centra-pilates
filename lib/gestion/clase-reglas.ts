@@ -1,0 +1,88 @@
+// Textos de Centra Manager al crear o mover una clase puntual. Puro, sin I/O ni alias `@/`: lo prueba `node --test`.
+
+/**
+ * Qué ha chocado, según la restricción que devuelve Postgres (23P01): la de la instructora (0048) o la de la sala
+ * (0074). Habla al EQUIPO («esa instructora»), no a la instructora que crea la suya.
+ */
+export function mensajeSolapeEquipo(detalle: string): string {
+  if (detalle.includes('sesiones_instructor_sin_solape')) return 'Ese instructor ya tiene una clase a esa hora. Elegí otro hueco u otro instructor.';
+  if (detalle.includes('sesiones_sala_sin_solape')) return 'La sala está ocupada a esa hora. Elegí otra sala u otra hora.';
+  return 'Esa hora choca con otra clase. Elegí otro hueco.';
+}
+
+export interface ResumenCancelacion {
+  reservasCanceladas: number; porCorreo: number; sinCorreo: number; correoFallido: number; bonosSinDevolver: number;
+  /** Asistencias ya registradas que se corrigieron al cancelar (ASISTIDA / «No vino»), y qué quedó por revisar a mano. */
+  asistenciasCorregidas?: number; noVinoCorregidas?: number; penalizacionesAnuladas?: number;
+  /** Con detalle SOLO para quien mueve dinero (propietaria, recepción): lo demás recibe `cobrosPorRevisar`. */
+  penalizacionesARevisar?: number;
+  /** Hay cobros de penalización que una persona con permiso de dinero debe revisar (sin cifras: la gerencia no ve el dinero). */
+  cobrosPorRevisar?: boolean;
+  /** Asistencias que no se pudieron corregir (siguen como estaban). */
+  asistenciasSinCorregir?: number;
+  /** Reservas de plataforma con la visita ya validada allí: la plataforma la conserva. */
+  plataformaConVisita?: number;
+}
+
+/** Lo que se pide confirmar antes de cancelar una clase futura que ya tiene asistencias registradas. Dice lo que pasa de verdad. */
+export function textoConfirmarCorreccion(c: { asistidas: number; noVino: number; penalizacionesConRecibo?: number; cobroEnCurso?: number }): string {
+  const partes: string[] = [];
+  if (c.asistidas > 0) partes.push(c.asistidas === 1 ? '1 asistencia registrada' : `${c.asistidas} asistencias registradas`);
+  if (c.noVino > 0) partes.push(c.noVino === 1 ? '1 «No vino»' : `${c.noVino} «No vino»`);
+  const base = `Esta clase tiene ${partes.join(' y ')}. Al cancelarla se corrigen: pasan a canceladas, la sesión vuelve al pack según la política del estudio, las penalizaciones sin cobrar se anulan y el historial se conserva. Los clientes reciben el aviso de cancelación.`;
+  // Solo lo ve quien mueve dinero. Nunca se devuelve dinero solo ni se anula un recibo con rastro de cobro.
+  if ((c.cobroEnCurso ?? 0) > 0) {
+    return `${base} Hay ${c.cobroEnCurso === 1 ? 'una penalización con un cobro en curso' : `${c.cobroEnCurso} penalizaciones con un cobro en curso`} (enlace de pago, datáfono, tarjeta guardada o remesa): no se anula ni se reembolsa nada automáticamente y no se podrá iniciar otro cargo; si el cliente ya lo ha pagado o lo paga, queda en Cobros para que lo revises.`;
+  }
+  if ((c.penalizacionesConRecibo ?? 0) > 0) {
+    return `${base} ${c.penalizacionesConRecibo === 1 ? 'Una penalización tiene' : `${c.penalizacionesConRecibo} penalizaciones tienen`} recibo: se conserva y no se vuelve a cobrar; si alguno ya estaba cobrado, queda en Cobros para que lo revises.`;
+  }
+  return base;
+}
+
+/**
+ * Lo que se dice tras cancelar una clase: lo que el servidor contesta que salió, nunca lo que se pidió. Lo que quede por
+ * arreglar (bono sin devolver, correo que no salió) va primero y como error; la confirmación, después.
+ */
+export function textoTrasCancelar(r: ResumenCancelacion): { texto: string; error: boolean } {
+  const pendiente: string[] = [];
+  if (r.bonosSinDevolver > 0) {
+    pendiente.push(r.bonosSinDevolver === 1
+      ? 'No hemos podido devolver la sesión al pack de un cliente: revisalo en el panel.'
+      : `No hemos podido devolver la sesión al pack de ${r.bonosSinDevolver} clientes: revisalo en el panel.`);
+  }
+  if (r.correoFallido > 0) {
+    pendiente.push(r.correoFallido === 1
+      ? 'A 1 cliente no le ha llegado el correo: avisale.'
+      : `A ${r.correoFallido} clientes no les ha llegado el correo: avisales.`);
+  }
+  if ((r.asistenciasSinCorregir ?? 0) > 0) {
+    pendiente.push(r.asistenciasSinCorregir === 1
+      ? 'No hemos podido corregir 1 asistencia registrada: sigue como estaba, revisala. Abrí la clase y tocá «Completar la cancelación» para reintentarlo.'
+      : `No hemos podido corregir ${r.asistenciasSinCorregir} asistencias registradas: siguen como estaban, revisalas. Abrí la clase y tocá «Completar la cancelación» para reintentarlo.`);
+  }
+  if ((r.plataformaConVisita ?? 0) > 0) {
+    pendiente.push(r.plataformaConVisita === 1
+      ? 'Una reserva de Wellhub tenía la visita ya validada allí: la plataforma conserva el check-in, avisale.'
+      : `${r.plataformaConVisita} reservas de Wellhub tenían la visita ya validada allí: la plataforma conserva el check-in, avisales.`);
+  }
+  // Una penalización con un cobro hecho, en marcha o devuelto por el banco no se anula ni se devuelve sola: se dice y se manda a Cobros.
+  if ((r.penalizacionesARevisar ?? 0) > 0) {
+    pendiente.push(r.penalizacionesARevisar === 1
+      ? 'Una penalización de «No vino» tenía un cobro hecho, en marcha o devuelto por el banco: no se ha tocado, revisala en Cobros.'
+      : `${r.penalizacionesARevisar} penalizaciones de «No vino» tenían un cobro hecho, en marcha o devuelto por el banco: no se han tocado, revisalas en Cobros.`);
+  } else if (r.cobrosPorRevisar) {
+    // La gerencia no mueve dinero: no ve cifras ni decide el recibo; se le dice a quién avisar.
+    pendiente.push('Hay penalizaciones de «No vino» con un cobro por revisar: avisá a recepción o al propietario.');
+  }
+  if (pendiente.length > 0) return { texto: `${pendiente.join(' ')} La clase sí está cancelada.`, error: true };
+  if (r.reservasCanceladas === 0) return { texto: 'Clase cancelada · nadie tenía reserva.', error: false };
+  const reservas = r.reservasCanceladas === 1 ? '1 reserva cancelada' : `${r.reservasCanceladas} reservas canceladas`;
+  const canales = [
+    r.porCorreo > 0 ? `${r.porCorreo} por correo` : '',
+    r.sinCorreo > 0 ? `${r.sinCorreo} sin correo` : '',
+  ].filter(Boolean);
+  const corregidas = (r.asistenciasCorregidas ?? 0) + (r.noVinoCorregidas ?? 0);
+  const correccion = corregidas > 0 ? ` · ${corregidas === 1 ? '1 asistencia corregida' : `${corregidas} asistencias corregidas`}` : '';
+  return { texto: `Clase cancelada · ${reservas}${correccion}${canales.length ? ` · avisos: ${canales.join(', ')}` : ''}`, error: false };
+}
