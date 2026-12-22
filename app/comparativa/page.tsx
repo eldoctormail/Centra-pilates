@@ -434,7 +434,7 @@ export default async function ComparativaPage() {
             </div>
             <div className="cm-planes">
               <div><h4>Founding Studio · Gratis</h4><p>{TOPE_GRATIS}; {siPasas()}.</p><Link href={ALTA} className="cm-enlace">{CTA_ALTA}</Link></div>
-              <div><h4>Estudio · {precio(precioMesWeb('ESTUDIO'))}/mes</h4><p>Sin límite de clientes ni de reservas, con Centro de Control y redacción con IA.</p><Link href="/precios" className="cm-enlace">Ver qué incluye</Link></div>
+              <div><h4>Estudio · {precio(precioMesWeb('ESTUDIO'))}/mes</h4><p>Sin límite de clientes ni de reservas, con las oportunidades y el Autopilot de Rendimiento, y redacción con IA.</p><Link href="/precios" className="cm-enlace">Ver qué incluye</Link></div>
               <div><h4>Cadena · {precio(precioMesWeb('CADENA'))}/mes</h4><p>Varias sedes en una sola cuenta, con catálogo común.</p><Link href="/#contacto" className="cm-enlace">Hablar con el equipo</Link></div>
             </div>
           </div>

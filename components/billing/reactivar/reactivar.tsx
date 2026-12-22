@@ -21,7 +21,7 @@ import { LEGAL } from '@/lib/legal-info';
  */
 const TEXTOS = {
   BASE: ['Sin límite de clientes ni de reservas.', 'Seguí justo donde lo dejaste.'],
-  ESTUDIO: ['Centro de Control, sustituciones e IA incluidos.', 'Seguí justo donde lo dejaste.'],
+  ESTUDIO: ['Oportunidades y Autopilot de Rendimiento, sustituciones e IA incluidos.', 'Seguí justo donde lo dejaste.'],
 } as const;
 
 export function Reactivar({ estudio }: { estudio: string }) {

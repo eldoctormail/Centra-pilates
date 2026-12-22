@@ -299,7 +299,7 @@ export function TablaSolucion({ titulo, intro, cabeceras, filas }: { titulo: str
 const RESUMEN_WEB: Partial<Record<Plan, string>> = {
   // Getter: los precios se editan desde /interno/precios.
   get BASE() { return `${TODO_MENOS_SEDES}. ${TOPE_GRATIS}; ${siPasasConComplementos()}.`; },
-  ESTUDIO: 'Todo lo de Founding Studio con Centro de Control, sustituciones automáticas y redacción con IA incluidos, y más consultas al asistente.',
+  ESTUDIO: 'Todo lo de Founding Studio con oportunidades y Autopilot de Rendimiento, sustituciones automáticas y redacción con IA incluidos, y más consultas al asistente.',
 };
 
 /** Los tres planes, con el precio de lib/billing (nunca escrito a mano). */

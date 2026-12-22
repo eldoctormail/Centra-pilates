@@ -49,7 +49,7 @@ export default function RendimientoInstructorasPage() {
   if (!puedeGestionarEquipo(rol)) {
     return (
       <div className="space-y-5">
-        <PageHeader title="Rendimiento" back={{ href: '/equipo', label: 'Volver a Equipo' }} />
+        <PageHeader title="Rendimiento del equipo" back={{ href: '/equipo', label: 'Volver a Equipo' }} />
         <p className="text-sm text-muted-foreground">No tenés permiso para ver esta pantalla.</p>
       </div>
     );
@@ -58,7 +58,7 @@ export default function RendimientoInstructorasPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="Rendimiento de instructores"
+        title="Rendimiento del equipo"
         description="Retención, conversión de primerizas y red social — últimos 90 días. No cambia nada de la liquidación, solo mide."
         back={{ href: '/equipo', label: 'Volver a Equipo' }}
       />

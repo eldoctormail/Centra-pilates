@@ -4,7 +4,7 @@
 // mientras el estudio no pase de GRATIS_RESERVAS_MES reservas en un mes
 // (sin tope de alumnas desde el 13-nov-2026). Al pasarse tiene GRATIS_MARGEN_DIAS días
 // para pasarse a Founding Studio de pago (precioFoundingPago), sin tope y, desde
-// el 19/20-oct-2026, con el Centro de Control, las sustituciones automáticas y la
+// el 19/20-oct-2026, con Rendimiento, las sustituciones automáticas y la
 // redacción con IA como complementos aparte (complementosDePago); si no, se
 // cierra el panel y la app de sus alumnas sigue funcionando.
 // Pasar del límite lleva ahí: nadie va obligado a Estudio
@@ -63,14 +63,14 @@ export const siPasas = (): string => `si pasás de ahí, ${precio(precioFounding
  * Estudio y Cadena las incluyen. Precios desde el catálogo, nunca a mano.
  */
 export const complementosDePago = (): string =>
-  `el ${ADDONS.decisiones.nombre} (${precio(ADDONS.decisiones.precioMes)}/mes), las sustituciones automáticas (${precio(ADDONS.sustituciones.precioMes)}/mes) y la redacción con IA (${precio(ADDONS.ia.precioMes)}/mes)`;
+  `las oportunidades y el Autopilot de Rendimiento (${precio(ADDONS.decisiones.precioMes)}/mes), las sustituciones automáticas (${precio(ADDONS.sustituciones.precioMes)}/mes) y la redacción con IA (${precio(ADDONS.ia.precioMes)}/mes)`;
 /** Condiciones completas de entrada, compartidas por contenido visible y Offer. */
 export const condicionesFoundingPublicas = (): string =>
   `Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas en los últimos 30 días, sin tarjeta para empezar. Las reservas de varios estudios gratis del mismo titular se suman. Al superar el límite, tenés ${GRATIS_MARGEN_DIAS} días para elegir un plan de pago; Founding Studio de pago cuesta ${precio(precioFoundingPago())}/mes con IVA, sin tope de reservas, y ${complementosDePago()} se contratan aparte. Si no elegís un plan dentro del plazo, se cierra el panel y la app de tus clientes sigue funcionando.`;
 /** Las tres, en corto, para las tarjetas de los planes. */
-export const COMPLEMENTOS_CORTO = 'Centro de Control, sustituciones automáticas y redacción con IA';
+export const COMPLEMENTOS_CORTO = 'Oportunidades y Autopilot de Rendimiento, sustituciones automáticas y redacción con IA';
 /**
- * «si pasas de ahí, 29 €/mes, con Centro de Control, … aparte»: lo que va junto a
+ * «si pasas de ahí, 29 €/mes, con Oportunidades y Autopilot de Rendimiento, … aparte»: lo que va junto a
  * «todas las funcionalidades» del gratis. Sin la coletilla, el «si pasas de ahí»
  * se leía «con lo mismo» (21-oct-2026).
  */
@@ -102,7 +102,7 @@ export function precioMesWeb(plan: Plan): number {
  * Argentina son en pesos y se editan en /interno/precios). Antes cada página la tenía escrita a mano en euros.
  */
 export const respuestaCuantoCuesta = (): string =>
-  `Founding Studio es gratis ${LIMITES_GRATIS}, con todas las funcionalidades menos varias sedes, también la app con tu marca; ${siPasas()}, y con ese plan el Centro de Control, las sustituciones automáticas y la redacción con IA van aparte. ${PLAN_INFO.ESTUDIO.nombre}, ${precio(PLAN_INFO.ESTUDIO.precioMes)}/mes con IVA, los incluye, y ${PLAN_INFO.CADENA.nombre}, ${precio(PLAN_INFO.CADENA.precioMes)}/mes, es para varias sedes. Sin permanencia y sin tarjeta para empezar.`;
+  `Founding Studio es gratis ${LIMITES_GRATIS}, con todas las funcionalidades menos varias sedes, también la app con tu marca; ${siPasas()}, y con ese plan las oportunidades y el Autopilot de Rendimiento, las sustituciones automáticas y la redacción con IA van aparte. ${PLAN_INFO.ESTUDIO.nombre}, ${precio(PLAN_INFO.ESTUDIO.precioMes)}/mes con IVA, los incluye, y ${PLAN_INFO.CADENA.nombre}, ${precio(PLAN_INFO.CADENA.precioMes)}/mes, es para varias sedes. Sin permanencia y sin tarjeta para empezar.`;
 
 /** «con el complemento de 12 €/mes»: las sustituciones solas en Founding Studio de pago. */
 export const conComplementoSustituciones = (): string => `con el complemento de ${precio(ADDONS.sustituciones.precioMes)}/mes`;

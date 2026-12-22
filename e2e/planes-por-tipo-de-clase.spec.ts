@@ -134,12 +134,9 @@ function planRow(id: string, nombre: string): Record<string, unknown> {
 }
 
 async function abrirPlanes(page: Page) {
-  // Las tarifas viven solo en Paquetes desde el 13-sep (Configuración → Planes
-  // y tarifas se quitó). Paquetes abre en «Cuotas»: los planes de este
-  // spec son bonos, así que se entra en su pestaña.
+  // Paquetes abre en «Todos»: los bonos de este spec salen sin filtrar.
   await page.goto('/productos');
-  await expect(page.getByRole('button', { name: 'Crear', exact: true })).toBeVisible({ timeout: 30_000 });
-  await page.getByRole('button', { name: /^Packs/ }).click();
+  await expect(page.getByRole('button', { name: 'Crear tarifa', exact: true })).toBeVisible({ timeout: 30_000 });
 }
 
 test.describe('Un pack que solo vale para ciertas clases', () => {
@@ -148,7 +145,9 @@ test.describe('Un pack que solo vale para ciertas clases', () => {
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
-    await page.getByRole('button', { name: 'Crear', exact: true }).click();
+    await page.getByRole('button', { name: 'Crear tarifa', exact: true }).click();
+    // Desde «Todos» el alta propone cuota: aquí se quiere un bono.
+    await page.getByRole('radio', { name: /Pack de sesiones/ }).click();
     await page.getByPlaceholder('Ej. Pack 4 clases').fill('Pack 10 Reformer');
     // `exact`: `getByPlaceholder` es SUBCADENA, y «4» también casa con el
     // «Ej. Bono 4 clases» del nombre (modo estricto → dos elementos).
@@ -170,9 +169,10 @@ test.describe('Un pack que solo vale para ciertas clases', () => {
 
     // La comprobación de la dueña: recargar y ver si le dijimos la verdad.
     await page.reload();
-    await expect(page.getByRole('button', { name: 'Crear', exact: true })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('button', { name: /^Packs/ }).click();
-    await page.getByRole('button', { name: 'Editar plan' }).first().click();
+    await expect(page.getByRole('button', { name: 'Crear tarifa', exact: true })).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('group', { name: 'Tipo de tarifa' }).getByRole('button', { name: /^Packs/ }).click();
+    await page.getByTestId('fila-plan').first().getByRole('button', { name: /^Acciones de/ }).click();
+    await page.getByRole('menuitem', { name: 'Editar' }).click();
     await expect(page.getByRole('checkbox', { name: 'Reformer' })).toBeChecked();
     await expect(page.getByRole('checkbox', { name: 'Mat' })).not.toBeChecked();
   });
@@ -186,7 +186,8 @@ test.describe('Un pack que solo vale para ciertas clases', () => {
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
-    await page.getByRole('button', { name: 'Editar plan' }).first().click();
+    await page.getByTestId('fila-plan').first().getByRole('button', { name: /^Acciones de/ }).click();
+    await page.getByRole('menuitem', { name: 'Editar' }).click();
     await expect(page.getByRole('radio', { name: /Todas las clases/ })).toHaveAttribute('aria-checked', 'true');
     // Sin «Solo algunas clases» no se enseña la lista de clases: no excluye nada.
     await expect(page.getByRole('checkbox', { name: 'Reformer' })).toHaveCount(0);
@@ -240,17 +241,18 @@ test.describe('El tipo de tarifa se dice en castellano', () => {
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
-    await expect(page.getByText('Pack 10 sesiones')).toBeVisible();
+    await expect(page.getByTestId('fila-plan').getByText('Pack 10 sesiones')).toBeVisible();
     await expect(page.getByText('BONO', { exact: true })).toHaveCount(0);
   });
 
   test('las pestañas de tipo tampoco', async ({ page }) => {
-    await mockBackend(page);
+    // Sin tarifas no hay filtro que mirar: el catálogo vacío es su propia pantalla.
+    await mockBackend(page, { planesIniciales: [planRow('plan-1', 'Pack 10 sesiones')] });
     await seedSesionDeDuena(page);
     await abrirPlanes(page);
 
     for (const nombre of [/^Cuotas/, /^Packs/, /^Clases sueltas/]) {
-      await expect(page.getByRole('button', { name: nombre })).toBeVisible();
+      await expect(page.getByRole('group', { name: 'Tipo de tarifa' }).getByRole('button', { name: nombre })).toBeVisible();
     }
     for (const constante of ['MENSUAL', 'BONO', 'PUNTUAL']) {
       await expect(page.getByRole('button', { name: constante, exact: true })).toHaveCount(0);
