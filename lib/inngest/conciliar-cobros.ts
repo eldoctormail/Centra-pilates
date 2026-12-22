@@ -34,6 +34,7 @@ import { getSupabaseAdmin } from '../db/supabase-admin.ts';
 import { fetchAllRows } from '../supabase-data.ts';
 import { entregarPlanComprado, idsDe } from '../billing/entregar-plan-comprado.ts';
 import { confirmarCobroRecibo, confirmarCobroExitoso, reintentarFacturasPendientesDeSellar, consumirCodigoDescuentoSiAplica } from '../billing/confirmar-cobro.ts';
+import { repararEntregasPendientes } from '../billing/entregas-pendientes.ts';
 import {
   decidirMarcaHuerfana, marcarAdeudoEnCurso, MINUTOS_HUERFANA, soltarMarcaCobroOffSession, ventanaDelIntento,
 } from '../billing/cobro-off-session-marca.ts';
@@ -1120,10 +1121,30 @@ export const conciliarCobrosDispatcher = inngest.createFunction(
   { id: 'conciliar-cobros', triggers: [{ cron: '0 * * * *' }] },
   async ({ step }) => {
     return step.run('conciliar', async () => {
-      const key = process.env.STRIPE_SECRET_KEY;
-      if (!key || key.startsWith('sk_test_XXXX')) return { skipped: 'stripe no configurado' };
       const admin = getSupabaseAdmin();
       if (!admin) return { skipped: 'sin service-role' };
+
+      // Renovaciones cobradas cuya entrega no pudo decidirse: nada más las recoge.
+      // No dependen de la cuenta Connect del estudio (también las cobradas a mano o en el datáfono)
+      // ni de que haya Stripe: Centra cobra con Mercado Pago y su servidor no tiene STRIPE_SECRET_KEY. Va antes de mirar
+      // la clave porque, con la marca puesta, la base tampoco deja renovar a mano (`ENTREGA_RENOVACION_PENDIENTE`).
+      let entregasPendientes: Awaited<ReturnType<typeof repararEntregasPendientes>> | null = null;
+      try {
+        entregasPendientes = await repararEntregasPendientes(admin);
+        if (entregasPendientes.errorLectura || entregasPendientes.atascadas.length || entregasPendientes.fallidas.length) {
+          Sentry.captureMessage('[conciliador] entregas de renovación pendientes sin resolver', {
+            level: 'error', tags: { area: 'cobros', tipo: 'entrega-pendiente' },
+            extra: { ...entregasPendientes, queHacer: 'Recibo cobrado sin periodo o sesiones entregados: mirá el error de la base o el estado de la cuota.' },
+          });
+        }
+      } catch (e) {
+        Sentry.captureException(e instanceof Error ? e : new Error('repararEntregasPendientes'), {
+          level: 'error', tags: { area: 'cobros', tipo: 'entrega-pendiente' },
+        });
+      }
+
+      const key = process.env.STRIPE_SECRET_KEY;
+      if (!key || key.startsWith('sk_test_XXXX')) return { skipped: 'stripe no configurado', entregasPendientes };
 
       // Los cobros del datáfono de SumUp que su aviso no cerró (llega sin firma y
       // puede no llegar). No dependen de Stripe; van primero para que un estudio
@@ -1171,7 +1192,7 @@ export const conciliarCobrosDispatcher = inngest.createFunction(
         Sentry.captureException(e instanceof Error ? e : new Error('barrerPacksSinAcreditar'), { level: 'error', tags: { area: 'cobros', tipo: 'ia-pack-conciliado' } });
       }
 
-      if (!studios.length) return { entregados: 0, sumup, packs };
+      if (!studios.length) return { entregados: 0, sumup, packs, entregasPendientes };
 
       let entregados = 0;
       for (const s of studios) {
@@ -1197,7 +1218,7 @@ export const conciliarCobrosDispatcher = inngest.createFunction(
         });
       }
 
-      return { estudios: studios.length, entregados, facturasSelladas, sumup, packs };
+      return { estudios: studios.length, entregados, facturasSelladas, sumup, packs, entregasPendientes };
     });
   },
 );

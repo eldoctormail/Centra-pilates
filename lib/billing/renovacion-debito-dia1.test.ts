@@ -13,7 +13,14 @@ type Fila = Record<string, unknown>;
 function fakeAdmin(opts: { sus: Fila; conDebito: boolean }) {
   const updates: Fila[] = [];
   const api = {
-    rpc: () => Promise.resolve({ data: [], error: null }),
+    rpc(nombre: string, args: Fila) {
+      // Espejo de `extender_cuota_por_recibo`: aquí la cuota no cambia nunca a la vez.
+      if (nombre === 'extender_cuota_por_recibo') {
+        updates.push({ fecha_fin: args.p_fin_nuevo });
+        return Promise.resolve({ data: { resultado: 'APLICADA', estado: 'ACTIVA' }, error: null });
+      }
+      return Promise.resolve({ data: [], error: null });
+    },
     from(tabla: string) {
       return {
         select() { return this; },
