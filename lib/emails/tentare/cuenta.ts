@@ -231,6 +231,46 @@ export function correoCodigoAcceso(p: { codigo: string; minutos: number }): stri
   });
 }
 
+/**
+ * El código para cambiar el email o la contraseña desde la app (lib/cuenta/cambio-acceso.ts).
+ *   · 'contrasena': al email de la cuenta.
+ *   · 'email_actual' / 'email_nuevo': el cambio de email lleva uno a cada buzón.
+ */
+export function correoCodigoCambioCuenta(p: { codigo: string; minutos: number; que: 'contrasena' | 'email_actual' | 'email_nuevo' }): string {
+  const legible = `${p.codigo.slice(0, 3)} ${p.codigo.slice(3)}`;
+  const titular = p.que === 'contrasena' ? 'Tu código para cambiar la contraseña' : 'Tu código para cambiar el email';
+  const parrafo = p.que === 'email_nuevo'
+    ? 'Escribilo en la app para confirmar que este será el nuevo email de tu cuenta de Centra.'
+    : p.que === 'email_actual'
+      ? 'Escribilo en la app para confirmar que querés cambiar el email de tu cuenta de Centra.'
+      : 'Escribilo en la app para poner una contraseña nueva en tu cuenta de Centra.';
+  return correoTentare({
+    preheader: `${titular}. Caduca en ${p.minutos} minutos.`,
+    antetitulo: 'Tu cuenta',
+    titular,
+    parrafos: [`${parrafo} Caduca en ${p.minutos} minutos y solo sirve una vez.`],
+    destacado: { titulo: 'Código', texto: legible },
+    nota: p.que === 'email_nuevo'
+      ? 'Si no pediste vos este cambio, ignora este correo: sin el código no se cambia nada.'
+      : 'Si no lo pediste vos, ignora este correo y cambia tu contraseña: sin el código no se cambia nada. No compartas este código: nadie de Centra te lo pedirá nunca.',
+    motivo: 'Te escribimos porque alguien ha pedido cambiar el acceso a tu cuenta de Centra.',
+  });
+}
+
+/** Aviso, ya hecho el cambio, al email de la cuenta (el antiguo, si lo que cambió fue el email). */
+export function correoAvisoCambioCuenta(p: { que: 'contrasena' | 'email'; emailNuevo?: string }): string {
+  return correoTentare({
+    preheader: p.que === 'contrasena' ? 'Se ha cambiado la contraseña de tu cuenta.' : 'Se ha cambiado el email de tu cuenta.',
+    antetitulo: 'Tu cuenta',
+    titular: p.que === 'contrasena' ? 'Tu contraseña ha cambiado' : 'Tu email ha cambiado',
+    parrafos: [p.que === 'contrasena'
+      ? 'Acabás de poner una contraseña nueva en tu cuenta de Centra. Hemos cerrado la sesión en tus otros dispositivos.'
+      : `Desde ahora entrás en Centra con ${p.emailNuevo ?? 'tu email nuevo'}. Este email ya no sirve para entrar.`],
+    nota: 'Si no fuiste vos, escribinos cuanto antes a soporte@tentare.app desde este email.',
+    motivo: 'Te escribimos porque se ha cambiado el acceso a tu cuenta de Centra.',
+  });
+}
+
 export function correoInformeMensual(p: {
   propietariaNombre?: string;
   estudioNombre: string;

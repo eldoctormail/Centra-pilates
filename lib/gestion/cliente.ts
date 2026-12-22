@@ -258,3 +258,99 @@ export async function guardarSedeActiva(userId: string, studioId: string): Promi
   const { error } = await supabase.from('sesion_activa').upsert({ auth_user_id: userId, studio_id: studioId });
   return !error;
 }
+
+// ── Clases: crear una puntual y mover hora o sala (solo el equipo; la ruta lo vuelve a comprobar) ──────────
+
+export interface OpcionesClase {
+  tipos: { id: string; nombre: string; duracionMin: number }[];
+  salas: { id: string; nombre: string }[];
+  instructoras: { id: string; nombre: string }[];
+}
+
+export async function leerOpcionesClase(): Promise<OpcionesClase | null> {
+  try {
+    const res = await post('/api/gestion/clase', { accion: 'opciones' });
+    if (!res.ok) return null;
+    const d = await res.json().catch(() => null) as Partial<OpcionesClase> | null;
+    if (!d || !Array.isArray(d.tipos) || !Array.isArray(d.salas) || !Array.isArray(d.instructoras)) return null;
+    return { tipos: d.tipos, salas: d.salas, instructoras: d.instructoras };
+  } catch {
+    return null;
+  }
+}
+
+export type ResultadoClase =
+  | { ok: true; sesionId: string; porCorreo: number; enApp: number; sinCorreo: number; avisoFallido: boolean; sinCambios: boolean }
+  | { ok: false; error: string; sesionCaducada?: boolean };
+
+async function escribirClase(cuerpo: Record<string, unknown>): Promise<ResultadoClase> {
+  let res: Response;
+  try {
+    res = await post('/api/gestion/clase', cuerpo);
+  } catch (e) {
+    if (e instanceof ErrorGestion && e.tipo === 'sin-sesion') return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
+    return { ok: false, error: SIN_RED_AL_MARCAR };
+  }
+  if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
+  const d = await res.json().catch(() => ({})) as { ok?: boolean; sesionId?: string; porCorreo?: number; enApp?: number; sinCorreo?: number; avisoFallido?: boolean; sinCambios?: boolean; error?: unknown };
+  // Lo que se dice es lo que devuelve el servidor, nunca lo que se pidió.
+  if (!res.ok || !d.ok) return { ok: false, error: mensajeSeguro(d.error, 'No se ha guardado. Volvé a intentarlo.') };
+  return { ok: true, sesionId: d.sesionId ?? '', porCorreo: d.porCorreo ?? 0, enApp: d.enApp ?? 0, sinCorreo: d.sinCorreo ?? 0, avisoFallido: d.avisoFallido === true, sinCambios: d.sinCambios === true };
+}
+
+export const crearClasePuntualGestion = (c: { tipoClaseId: string; salaId: string; instructorId: string; fecha: string; hora: string }) =>
+  escribirClase({ accion: 'crear', ...c });
+
+export const moverClaseGestionCliente = (c: { sesionId: string; fecha?: string; hora?: string; salaId?: string }) =>
+  escribirClase({ accion: 'mover', ...c });
+
+export type ResultadoCancelar =
+  | {
+    ok: true; sesionId: string; reservasCanceladas: number; porCorreo: number; sinCorreo: number; correoFallido: number; bonosSinDevolver: number;
+    asistenciasCorregidas: number; noVinoCorregidas: number; penalizacionesAnuladas: number; penalizacionesARevisar: number;
+    cobrosPorRevisar: boolean; asistenciasSinCorregir: number; plataformaConVisita: number;
+  }
+  | {
+    ok: false; error: string; sesionCaducada?: boolean; claseCancelada?: boolean;
+    /** La clase tiene asistencias registradas: no se ha tocado nada hasta que se confirme. */
+    requiereConfirmacion?: { asistidas: number; noVino: number; penalizacionesConRecibo?: number; cobroEnCurso?: number };
+  };
+
+/** Cancela UNA clase (solo el equipo). Lo que se enseña después es lo que el servidor contesta, no lo pedido. */
+export async function cancelarClaseGestionCliente(c: { sesionId: string; confirmarCorreccion?: boolean }): Promise<ResultadoCancelar> {
+  let res: Response;
+  try {
+    res = await post('/api/gestion/clase', { accion: 'cancelar', ...c });
+  } catch (e) {
+    if (e instanceof ErrorGestion && e.tipo === 'sin-sesion') return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
+    return { ok: false, error: SIN_RED_AL_MARCAR };
+  }
+  if (res.status === 401) return { ok: false, error: SESION_CADUCADA, sesionCaducada: true };
+  const d = await res.json().catch(() => ({})) as {
+    ok?: boolean; sesionId?: string; reservasCanceladas?: number; porCorreo?: number; sinCorreo?: number; correoFallido?: number;
+    bonosSinDevolver?: number; claseCancelada?: boolean; error?: unknown;
+    asistenciasCorregidas?: number; noVinoCorregidas?: number; penalizacionesAnuladas?: number; penalizacionesARevisar?: number;
+    cobrosPorRevisar?: boolean; asistenciasSinCorregir?: number; plataformaConVisita?: number;
+    requiereConfirmacion?: { asistidas?: number; noVino?: number; penalizacionesConRecibo?: number; cobroEnCurso?: number };
+  };
+  if (!res.ok || !d.ok) {
+    const rc = d.requiereConfirmacion;
+    return {
+      ok: false, error: mensajeSeguro(d.error, 'No se ha cancelado. Volvé a intentarlo.'),
+      ...(d.claseCancelada ? { claseCancelada: true } : {}),
+      ...(rc ? { requiereConfirmacion: {
+        asistidas: rc.asistidas ?? 0, noVino: rc.noVino ?? 0,
+        ...(rc.penalizacionesConRecibo ? { penalizacionesConRecibo: rc.penalizacionesConRecibo } : {}),
+        ...(rc.cobroEnCurso ? { cobroEnCurso: rc.cobroEnCurso } : {}),
+      } } : {}),
+    };
+  }
+  return {
+    ok: true, sesionId: d.sesionId ?? '', reservasCanceladas: d.reservasCanceladas ?? 0, porCorreo: d.porCorreo ?? 0,
+    sinCorreo: d.sinCorreo ?? 0, correoFallido: d.correoFallido ?? 0, bonosSinDevolver: d.bonosSinDevolver ?? 0,
+    asistenciasCorregidas: d.asistenciasCorregidas ?? 0, noVinoCorregidas: d.noVinoCorregidas ?? 0,
+    penalizacionesAnuladas: d.penalizacionesAnuladas ?? 0, penalizacionesARevisar: d.penalizacionesARevisar ?? 0,
+    cobrosPorRevisar: d.cobrosPorRevisar === true,
+    asistenciasSinCorregir: d.asistenciasSinCorregir ?? 0, plataformaConVisita: d.plataformaConVisita ?? 0,
+  };
+}

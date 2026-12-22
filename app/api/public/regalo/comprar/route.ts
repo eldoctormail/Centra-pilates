@@ -8,7 +8,7 @@ import { captchaDeServidorListo, verificarCaptcha } from '@/lib/auth/captcha-ser
 import { CAMPO_TRAMPA, cayoEnLaTrampa } from '@/lib/auth/trampa-bots';
 import { comprobarModoStripe } from '@/lib/billing/modo-stripe';
 import { applicationFeeAmount } from '@/lib/billing/stripe-fees';
-import { bloqueoPorSuscripcion } from '@/lib/billing/billing-guard';
+import { bloqueoCobroAClienta } from '@/lib/billing/billing-guard';
 import { paginaCerradaParaPeticion } from '@/lib/publico/pagina-cerrada-peticion';
 import { errorInterno } from '@/lib/errores-servidor';
 import { estudioDeSlug } from '@/lib/regalo/estudio-publico';
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
   }
   const cerrada = await paginaCerradaParaPeticion(req, estudio.id);
   if (cerrada) return cerrada;
-  const bloqueo = await bloqueoPorSuscripcion(estudio.id);
+  const bloqueo = await bloqueoCobroAClienta(estudio.id);
   if (bloqueo) return bloqueo;
 
   const importe = validarImporte(estudio.ajustes, body.importeEur);
@@ -130,7 +130,7 @@ async function comprarConMercadoPago(req: NextRequest, admin: SupabaseClient, bo
   if (!estudio.ajustes.activo) return NextResponse.json({ error: 'Este estudio no vende tarjetas regalo por ahora.' }, { status: 409 });
   const cerrada = await paginaCerradaParaPeticion(req, estudio.id);
   if (cerrada) return cerrada;
-  const bloqueo = await bloqueoPorSuscripcion(estudio.id);
+  const bloqueo = await bloqueoCobroAClienta(estudio.id);
   if (bloqueo) return bloqueo;
 
   const importe = validarImporte(estudio.ajustes, body.importeEur);

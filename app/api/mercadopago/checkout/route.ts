@@ -21,7 +21,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import * as Sentry from '@sentry/nextjs';
 import { enforceRateLimit } from '@/lib/rate-limit';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
-import { bloqueoPorSuscripcion } from '@/lib/billing/billing-guard';
+import { bloqueoCobroAClienta } from '@/lib/billing/billing-guard';
 import { esReciboCobrable } from '@/lib/billing/deuda-recibo';
 import { CODIGO_CUOTA_EN_PAUSA, MENSAJE_CUOTA_EN_PAUSA, pagoOnlineDeRenovacionPermitido } from '@/lib/billing/renovar-plan-reglas';
 import { bloqueoCobroManualDePenalizacion } from '@/lib/billing/penalizacion-recibo-server';
@@ -80,7 +80,7 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
   }
   const origen = body?.origen === 'portal' ? 'portal' : undefined;
 
-  const bloqueo = await bloqueoPorSuscripcion(studioId);
+  const bloqueo = await bloqueoCobroAClienta(studioId);
   if (bloqueo) return bloqueo;
 
   if (!reciboId) {

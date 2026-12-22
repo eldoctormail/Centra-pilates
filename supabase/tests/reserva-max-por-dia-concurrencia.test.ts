@@ -61,11 +61,13 @@ test('evaluar_reserva: máximo por día cuenta lista de espera y no asistió, no
     const zona = await zonaDelEstudio(admin, studio.studioId);
     const claseEnLista = await crearSesion(studio.studioId, instanteQueEnUtcEsOtroDia('2027-01-15', zona).toISOString());
     const noAsistio = await crearSesion(studio.studioId, '2027-01-15T10:00:00.000Z');
-    const cancelada = await crearSesion(studio.studioId, '2027-01-15T12:00:00.000Z', true);
+    const cancelada = await crearSesion(studio.studioId, '2027-01-15T12:00:00.000Z');
     const objetivo = await crearSesion(studio.studioId, '2027-01-15T17:00:00.000Z');
     await crearReserva(studio.studioId, socioId, claseEnLista, 'LISTA_ESPERA');
     await crearReserva(studio.studioId, socioId, noAsistio, 'NO_ASISTIO');
     await crearReserva(studio.studioId, socioId, cancelada, 'CONFIRMADA');
+    // Se cancela DESPUÉS de reservar: una reserva activa ya no entra en una clase cancelada.
+    await admin.from('sesiones').update({ cancelada: true }).eq('id', cancelada);
     await crearReserva(studio.studioId, socioId, objetivo, 'CANCELADA');
 
     const { data, error } = await admin.rpc('evaluar_reserva', {

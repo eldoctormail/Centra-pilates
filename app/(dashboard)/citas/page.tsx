@@ -18,6 +18,7 @@ import { BotonVivo, PantallaVacia, TarjetaCifra, type Tono } from '@/components/
 import { CalendarCheck, UserX } from 'lucide-react';
 import { IconoMoneda } from '@/components/ui/icono-moneda';
 import { emiteFacturas as emiteFacturasDelEstudio } from '@/lib/factura-automatica';
+import { paraAsignar } from '@/lib/equipo';
 import {
   Dialog,
   DialogContent,
@@ -815,7 +816,7 @@ export default function CitasPage() {
                 className={inputCls}
               >
                 <option value="">Seleccionar instructor...</option>
-                {instructores.map((i) => (
+                {paraAsignar(instructores, form.instructorId).map((i) => (
                   <option key={i.id} value={i.id}>
                     {i.nombre}
                   </option>
