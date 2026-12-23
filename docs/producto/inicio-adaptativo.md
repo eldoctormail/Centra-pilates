@@ -41,7 +41,7 @@ posponer (7 días) o descartar. Se ven tres por sección (dos en «Descubre») y
 
 - Bloque de la edición: arte propio de cada edición.
 - Tarjetas: imágenes propias en `public/inicio/` (WebP 880×440), generadas con IA (Gemini) y retocadas
-  (pantalla del móvil redibujada con datos inventados, precio del bono corregido, logo de terceros borrado).
+  (pantalla del móvil redibujada con datos inventados, logo de terceros borrado). En Centra dicen «pack», «lugar» y pesos.
   `estudio`, `sala`, `equipo`, `bono`, `cobros`, `app` en la configuración; `apertura` en «Compartir mi enlace».
 - Sin imagen propia todavía (usan la ilustración de la guía): tipos de clase, reglas, horario y clientes.
 - Las tarjetas de atención no llevan imagen.
