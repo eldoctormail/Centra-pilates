@@ -1,3 +1,4 @@
+import { RaizAppManager } from '@/components/app-manager/RaizAppManager';
 import type { Metadata } from 'next';
 import { BASE_URL } from '@/lib/seo/paginas';
 import { GRATIS_CON_LIMITES } from '@/lib/landing/founding-gratis';
@@ -72,18 +73,24 @@ export const metadata: Metadata = {
 // que la que usa el panel para «hoy», a ciertas horas el bono de ejemplo sale caducado un día de más.
 const CARGADOR_PANEL_DEMO = `try{var d=JSON.parse(sessionStorage.getItem('tentare:demo-panel')||'null');if(d&&Date.now()-d.t<72e5&&d.guia&&d.guia.pasos.some(function(p){return p.pantalla&&p.pantalla.ruta.split('?')[0]===location.pathname})){window.__zonaDemo=${JSON.stringify(ZONA_HORARIA)};document.write('<script src="/demo-panel.js"><\\/script>')}}catch(e){}`;
 
+// La app Centra Manager (lib/app-manager/reglas.ts): se marca antes de pintar para no enseñar ni un instante
+// los enlaces de compra y de alta (app/globals.css).
+const MARCAR_APP_MANAGER = `if(navigator.userAgent.indexOf('TentareManager')>-1)document.documentElement.setAttribute('data-app-manager','')`;
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Los precios de los planes se editan desde /interno/precios: se leen aquí
   // (con caché de un minuto) y se pasan al navegador antes que nada.
   const precios = await cargarPrecios();
   return (
-    <html lang="es" className={`${variablesDeFuente} antialiased`}>
+    <html lang="es" className={`${variablesDeFuente} antialiased`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: MARCAR_APP_MANAGER }} />
         <script dangerouslySetInnerHTML={{ __html: CARGADOR_PANEL_DEMO }} />
       </head>
       <body className="bg-background">
         <PreciosCliente precios={precios} />
         <LogSetup />
+        <RaizAppManager />
         {/* Fuera de los providers a propósito: no depende de sesión ni de
             estudio, y así no vuelve a montarse cada vez que uno de los dos
             reevalúa. Decide por sí mismo en qué rutas mide — ver

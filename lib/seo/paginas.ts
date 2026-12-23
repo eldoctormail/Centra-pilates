@@ -818,7 +818,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones',
     titulo: 'Soluciones: Pilates, yoga y barre | Centra',
     descripcion:
-      'Gestión para estudios de Pilates Reformer, yoga y barre: reservas, aforos, packs y cuotas. Consulta cómo configurarlo, sus requisitos y el precio público.',
+      'Gestión para estudios de Pilates (Reformer, Mat o suelo), yoga, barre y wellness: reservas, aforos, packs y cuotas. Cómo configurarlo y precio público.',
     grupo: 'soluciones',
     etiqueta: 'Soluciones',
     resumen: 'Centra según el tipo de estudio.',
@@ -880,7 +880,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/sobre-tentare',
     titulo: 'Qué es Centra: producto, funciones y empresa',
     descripcion:
-      `Centra es un software para estudios de Pilates y yoga en ${ES ? 'España' : 'Argentina'}. Conocé sus funciones, precios, integraciones disponibles y quién está detrás.`,
+      `Centra es un software para estudios boutique de Pilates (Reformer, Mat o suelo), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}. Conocé sus funciones, precios, integraciones y quién está detrás.`,
     grupo: 'software',
     etiqueta: 'Sobre Centra',
     resumen: 'Quién hay detrás y cómo trabajamos.',

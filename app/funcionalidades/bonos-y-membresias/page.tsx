@@ -39,7 +39,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo limitar las clases de una cuota por mes?',
-    a: 'Sí. En una cuota mensual podés fijar un máximo de clases por mes natural y combinarlo con el límite semanal. El tope se aplica en las reservas de la app y del portal, también al aceptar un lugar de la lista de espera. Los lugares fijos quedan fuera.',
+    a: 'Sí. En una cuota mensual podés fijar un máximo de clases por mes natural y combinarlo con el límite semanal. El tope se aplica en las reservas de la app y del portal, también al aceptar un lugar de la lista de espera. De serie, los lugares fijos quedan fuera; si la cuota elige «Se para en su máximo», se reservan solo hasta llegar a él.',
   },
 ];
 
@@ -88,7 +88,7 @@ export default function BonosPage() {
         </p>
         <p>
           El máximo mensual de una cuota también se aplica al reservar desde la app o el portal y al aceptar una oferta de
-          la lista de espera. Cuenta el mes natural en la hora del estudio; una clase fija no consume ese tope.{' '}
+          la lista de espera. Cuenta el mes natural en la hora del estudio; de serie, una clase fija no consume ese tope; con «Se para en su máximo» se reserva solo hasta llegar a él.{' '}
           <Link href="/ayuda/bonos/limite-mensual-de-clases">Ver cómo configurarlo</Link>.
         </p>
       </Seccion>

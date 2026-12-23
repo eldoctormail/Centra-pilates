@@ -41,18 +41,23 @@ const HOSTS_PROPIOS = ORIGEN_PROPIO ? [new URL(ORIGEN_PROPIO).hostname] : ['www.
 // Android lo bloquea de serie y una app publicada tiene que ir por HTTPS.
 const SIN_CIFRAR = ORIGEN_PROPIO.startsWith('http://');
 
+// La app «Centra Manager» (lib/app-manager/reglas.ts): la misma carcasa abriendo el panel, que vive en
+// admin.tentare.app. La web la reconoce por la marca del User-Agent. Se compila con `npm run app:manager`.
+const ES_MANAGER = process.env.TENTARE_APP_ID === 'app.tentare.manager';
+const MARCA_UA_MANAGER = 'TentareManager';
+
 const config: CapacitorConfig = {
   appId: process.env.TENTARE_APP_ID || 'app.tentare',
   appName: process.env.TENTARE_APP_NAME || 'Centra',
   webDir: 'movil/www',
   // La web lo lee para saber que la abre la app (además de `esAppNativa()`,
   // que solo existe una vez ha cargado el JS): sirve en el servidor.
-  appendUserAgent: 'TentareApp',
+  appendUserAgent: ES_MANAGER ? `TentareApp ${MARCA_UA_MANAGER}` : 'TentareApp',
   backgroundColor: '#F8FAFC',
   loggingBehavior: 'debug',
   server: {
-    url: URL_DE_ARRANQUE,
-    allowNavigation: HOSTS_PROPIOS,
+    url: ES_MANAGER ? 'https://admin.tentare.app/manager' : URL_DE_ARRANQUE,
+    allowNavigation: ES_MANAGER ? [...HOSTS_PROPIOS, 'admin.tentare.app'] : HOSTS_PROPIOS,
     errorPath: 'index.html',
     cleartext: SIN_CIFRAR,
   },
