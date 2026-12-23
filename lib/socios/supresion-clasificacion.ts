@@ -318,6 +318,12 @@ export const COLUMNAS_QUE_APUNTAN_A_SOCIA = [
   'titular_id', 'a_cargo_id',
 ] as const;
 
+/**
+ * Tablas donde `titular_id` NO es una clienta (el titular de una cuenta familiar), sino la cuenta de quien
+ * lleva el estudio: la supresión de una clienta no tiene nada que hacer ahí.
+ */
+export const TITULAR_ES_EL_ESTUDIO: readonly string[] = ['resenas_saas_invitaciones'];
+
 export function tablasPorAccion(accion: AccionSupresion): string[] {
   return Object.entries(CLASIFICACION_SUPRESION)
     .filter(([, c]) => c.accion === accion)

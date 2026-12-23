@@ -10,6 +10,7 @@ import { useRol, puedeVerAuditoriaFinanciera } from '@/lib/permisos';
 import { aCentimos, importeEnCurso } from '@/lib/billing/situacion-recibo';
 import { agruparDeudas } from '@/lib/cobros/deudas';
 import { cobradoEnTramo, mismoTramoAnterior, textoDeLaComparacion, tramoVisible } from '@/lib/cobros/lo-cobrado';
+import { DecisionesPendientes } from '@/components/dashboard/decisiones-pendientes';
 import { PageHeader } from '@/components/ui/page-header';
 import { MenuAcciones } from '@/components/ui/menu-acciones';
 import { CifraPrivada } from '@/components/ui/cifra-privada';
@@ -192,6 +193,8 @@ export default function Cobros() {
           </div>
         )}
       />
+
+      <DecisionesPendientes en="/cobros" />
 
       {panelNuevo && <CifrasCobros datos={datos} onIr={irDesdeCifra} />}
 

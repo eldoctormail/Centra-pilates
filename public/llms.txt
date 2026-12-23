@@ -68,7 +68,6 @@ Las páginas enlazadas son la fuente de cada dato y prevalecen sobre este resume
 - [Cambiar de software](https://www.tentare.app/soluciones/cambiar-de-software): traer clientes, packs y clases desde el programa anterior, con revisión antes de aplicar.
 - [Importar clientes](https://www.tentare.app/ayuda/clientes/importar-clientes): cómo traer los clientes desde otro programa, con los pasos y el formato.
 - [Widget de reservas](https://www.tentare.app/ayuda/widget/que-es-el-widget): reservas de Centra dentro de la web del estudio, con HTML, iframe o WordPress.
-- [Reservas en tu web](https://www.tentare.app/recursos/reservas-en-tu-web): opciones para enlazar o incrustar la reserva.
 
 ## Precios y alta
 

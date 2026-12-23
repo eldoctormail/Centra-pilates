@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
-  CLASIFICACION_SUPRESION, COLUMNAS_QUE_APUNTAN_A_SOCIA, tablasPorAccion,
+  CLASIFICACION_SUPRESION, COLUMNAS_QUE_APUNTAN_A_SOCIA, TITULAR_ES_EL_ESTUDIO, tablasPorAccion,
 } from './supresion-clasificacion.ts';
 
 // Cobertura de la supresión: la lista de qué se borra al dar de baja a una
@@ -47,7 +47,8 @@ test('el parser de db-types ve las tablas con cliente (no verde por vacío)', ()
 test('toda tabla de db-types con una columna que apunta a un cliente está clasificado', () => {
   const sinClasificar: string[] = [];
   for (const [tabla, columnas] of tablasDeDbTypes()) {
-    const apunta = COLUMNAS_QUE_APUNTAN_A_SOCIA.some(c => columnas.has(c));
+    const apunta = COLUMNAS_QUE_APUNTAN_A_SOCIA.some(c => columnas.has(c)
+      && !(c === 'titular_id' && TITULAR_ES_EL_ESTUDIO.includes(tabla)));
     if (apunta && !(tabla in CLASIFICACION_SUPRESION)) sinClasificar.push(tabla);
   }
   assert.deepEqual(sinClasificar, [],

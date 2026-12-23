@@ -3,8 +3,8 @@ import type { Articulo } from './tipos.ts';
 const articulo: Articulo = {
   slug: 'mejor-software-para-estudios-de-pilates',
   titulo: 'Mejor software para estudios y centros de Pilates en 2026',
-  tituloSeo: 'Mejor software de Pilates: compara y prepara tu prueba',
-  descripcion: 'Compará 13 programas de gestión para Pilates y prepará una demo con aforo, packs, cuotas, lista de espera y app. Guión de prueba descargable, con fuentes.',
+  tituloSeo: 'Mejor software para estudios de Pilates: 13 opciones',
+  descripcion: 'Compará precios, reservas por reformer, packs y cuotas de 13 programas, entre ellos TIMP, bsport y Centra. Descargá el guion para probarlos en una demo.',
   resumen:
     'Guía comparativa escrita por Centra: lo que necesita un estudio de pilates, una tabla con 13 programas según su web pública y una ficha breve de cada uno.',
   categoria: 'software',
@@ -225,7 +225,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Centra está hecho para estudios de pilates y yoga en España. Founding Studio es gratis (hasta 150 reservas en los últimos 30 días; si pasás de ahí, 29 €/mes), Estudio cuesta 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia y sin pedir tarjeta. Lo que hace:',
+            '[Centra](/soluciones/programa-de-gestion-para-estudio-de-pilates) está hecho para estudios de pilates y yoga en España. Founding Studio es gratis (hasta 150 reservas en los últimos 30 días; si pasás de ahí, 29 €/mes), Estudio cuesta 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia y sin pedir tarjeta. Lo que hace:',
         },
         {
           t: 'lista',

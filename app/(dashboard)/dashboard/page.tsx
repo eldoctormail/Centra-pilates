@@ -65,6 +65,7 @@ import { useInicioAdaptativo, useShellNuevoConEspera } from '@/lib/estudio/panel
 import { useAsistente, usePuertaAsistente } from '@/lib/asistente-context';
 import { useGuiaPasoAPaso } from '@/components/guia/use-guia-paso-a-paso';
 import { InicioTenti } from '@/components/dashboard/inicio-tenti';
+import { pendientesDeGolpe } from '@/lib/cobros/cobro-en-lote';
 
 // Code-split (mismo patrón que components/configuracion/shell/config-shell.tsx):
 // las tres se pintan solo en circunstancias que la mayoría de cargas de
@@ -74,6 +75,7 @@ import { InicioTenti } from '@/components/dashboard/inicio-tenti';
 // ~75 KB de fuente combinados se bajaban en CADA carga de la pantalla más
 // visitada del panel aunque casi nunca fueran a pintar nada.
 const OnboardingChecklist = dynamic(() => import('@/components/dashboard/onboarding-checklist').then(m => m.OnboardingChecklist));
+const InvitacionResena = dynamic(() => import('@/components/growth/invitacion-resena').then(m => m.InvitacionResena), { ssr: false });
 const AperturaEstudio = dynamic(() => import('@/components/dashboard/apertura-estudio').then(m => m.AperturaEstudio));
 const CustomChartsSection = dynamic(() => import('@/components/dashboard/custom-charts').then(m => m.CustomChartsSection));
 
@@ -608,7 +610,7 @@ function Dashboard() {
   // ven) menos los que el cobro automático ya tiene programados. Misma regla que
   // `cobrarTodosPendientes`, para que el diálogo diga lo que de verdad se cobra.
   const cobrarTodos = useMemo(() => {
-    const lista = recibos.filter(r => r.estado === 'PENDIENTE' && !r.proximoReintento);
+    const lista = pendientesDeGolpe(recibos);
     return { n: lista.length, importe: lista.reduce((t, r) => t + r.importe, 0) };
   }, [recibos]);
 
@@ -744,7 +746,7 @@ function Dashboard() {
             {pendientesTotal}
           </span>
         </div>
-        {pendientes.length > 1 && (
+        {pendientes.length > 1 && cobrarTodos.n > 0 && (
           // Pregunta cómo se ha cobrado, y eso es también la confirmación
           // (2-oct-2026): antes un toque cobraba TODO lo pendiente del
           // estudio —no solo los 5 que se ven— sin método, así que nada
@@ -850,7 +852,7 @@ function Dashboard() {
             const cfg = actividadConfig[act.tipo];
             return { id: act.id, etiqueta: cfg.label, color: cfg.color, bg: cfg.bg, texto: limpiarActividad(act.texto), enlace: act.enlace, hace: timeAgo(act.creadoEn, now) };
           })}
-          avisos={<><AvisoIntegracionesCaidas /><AvisoAcuerdoPendiente /></>}
+          avisos={<><AvisoIntegracionesCaidas /><AvisoAcuerdoPendiente /><InvitacionResena /></>}
           bandeja={bandeja}
           centroDeControl={puedeVer(rolActual, '/centro-de-control') ? <ActionCenter nueva /> : null}
           pagosPendientes={pagosPendientes}
@@ -896,6 +898,7 @@ function Dashboard() {
             Se pinta solo si hay algo roto de verdad. */}
         <AvisoIntegracionesCaidas />
         <AvisoAcuerdoPendiente />
+        <InvitacionResena />
 
         {/* ── Hoy en el estudio ───────────────────────────────────────────────
             La agenda real del día: qué clases hay, quién las da, cuánta gente

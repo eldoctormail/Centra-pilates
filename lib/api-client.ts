@@ -1577,6 +1577,8 @@ export interface EstadoBilling {
    * `null` si no se pudo leer.
    */
   opcionesDePlan?: OpcionesDePlan | null;
+  /** Hay una contratación con el primer pago sin completar (solo se le dice a la propietaria). */
+  pagoPendiente?: boolean;
   /** El pago anual se puede contratar ya (están los tres Price anuales). Ausente con un servidor anterior. */
   anual?: boolean;
   /** Complementos de Founding (`ADDONS`). Ausente con un servidor anterior. */
@@ -1623,6 +1625,18 @@ export async function iniciarSuscripcion(
     return data as { url: string };
   } catch {
     return { error: 'No se pudo iniciar la suscripción' };
+  }
+}
+
+/** Retoma el primer pago que quedó a medias. `terminado`: ya caducó y se puede contratar de nuevo. */
+export async function completarPagoSuscripcion(): Promise<{ url: string } | { terminado: true } | { error: string }> {
+  try {
+    const res = await fetch('/api/billing/completar-pago', { method: 'POST', headers: { ...(await authHeader()) } });
+    const data = await res.json();
+    if (!res.ok) return { error: mensajeSeguro(data.error, mensajeHttp(res.status)) };
+    return data as { url: string } | { terminado: true };
+  } catch {
+    return { error: 'No se ha podido recuperar el pago' };
   }
 }
 
@@ -1845,6 +1859,8 @@ export interface ResultadoImport {
   total: number;
   importadas: number;
   duplicadas: number;
+  /** Cuáles se han omitido por repetidas, con la fila de lo ENVIADO (solo clientes). */
+  filasDuplicadas?: number[];
   /** Membresías que entraron ya caducadas por su fecha de fin (solo bonos y membresías). */
   caducadas?: number;
   /** Cuotas activas sin fecha de fin en el archivo: entraron con el final de su ciclo y se renuevan solas desde ahí. */
@@ -1871,6 +1887,7 @@ export async function importarSocias(rows: FilaSocia[], batchId?: string, confir
         total: 0,
         importadas: data.importadas ?? 0,
         duplicadas: data.duplicadas ?? 0,
+        filasDuplicadas: data.filasDuplicadas,
         errores: data.errores ?? [],
         error: mensajeSeguro(data.error, mensajeHttp(res.status)),
       };
@@ -2544,7 +2561,7 @@ export async function borrarAusencia(id: string): Promise<boolean> {
 // sin que se hubiera avisado a nadie. Su hermana `avisarCambioClaseServidor`
 // ya devolvía el resultado por este mismo motivo. Sigue sin bloquear la
 // cancelación: quien llama decide si lo cuenta en el toast.
-export async function avisarClaseCancelada(sesionId: string): Promise<boolean> {
+export async function avisarClaseCancelada(sesionId: string): Promise<{ ok: boolean; comprobantes: Record<string, string> }> {
   try {
     const res = await fetch('/api/clases/avisar-cancelada', {
       method: 'POST',
@@ -2552,8 +2569,10 @@ export async function avisarClaseCancelada(sesionId: string): Promise<boolean> {
       body: JSON.stringify({ sesionId }),
       signal: senalConLimite(10_000),
     });
-    return res.ok;
-  } catch { /* best-effort: no bloquea la cancelación */ return false; }
+    if (!res.ok) return { ok: false, comprobantes: {} };
+    const j = await res.json().catch(() => null) as { comprobantes?: Record<string, string> } | null;
+    return { ok: true, comprobantes: j?.comprobantes ?? {} };
+  } catch { /* best-effort: no bloquea la cancelación */ return { ok: false, comprobantes: {} }; }
 }
 
 // Avisa (in-app/push) a las apuntadas de que su clase cambió de horario/sala.
@@ -2587,10 +2606,11 @@ export async function avisarClaseModificada(
 // aviso enviado dejaría el toast diciendo "8 clientas avisadas" con la bandeja
 // de las ocho vacía.
 // El servidor solo lo manda si la clase YA está cancelada en la BD y la
-// destinataria tiene plaza en ella: se llama después de cancelarla y antes de
-// cancelar sus reservas.
+// destinataria tiene plaza en ella. Con el `comprobante` que da
+// `avisarClaseCancelada` puede salir después de cancelar las reservas; sin él,
+// tiene que salir antes.
 export async function enviarEmailCancelacionClase(params: {
-  to: string; toName: string; sesionId: string;
+  to: string; toName: string; sesionId: string; comprobante?: string;
 }): Promise<boolean> {
   try {
     const res = await fetch('/api/emails/send', {
@@ -2605,7 +2625,7 @@ export async function enviarEmailCancelacionClase(params: {
         tipo: 'cancelacion',
         to: params.to,
         toName: params.toName,
-        data: { sesionId: params.sesionId },
+        data: { sesionId: params.sesionId, comprobante: params.comprobante },
       }),
     });
     if (!res.ok) return false;

@@ -10,6 +10,7 @@ const RESUMEN_PRODUCTO = resumenProducto();
 import { precio as formatoPrecio } from '../billing/intervalo-ui.ts';
 import { paginaDe, urlDe, RUTAS_REDIRECCION, esNoIndexable, BASE_URL } from './paginas.ts';
 import { FUNCIONES_DE_ESPANA as ES } from '../locale.ts';
+import { ARTICULOS_META } from '../recursos/articulos/meta.ts';
 import { articuloDe } from '../ayuda/registro.ts';
 import { EVENTOS_NAVEGADOR } from '../analytics-navegador.ts';
 
@@ -57,6 +58,9 @@ function existeRutaPublica(ruta: string): boolean {
     // Las guías solo de Argentina no se publican con el formato de España: ahí basta con que el artículo exista.
     if (ES && existsSync(`components/ayuda/articulos/${categoria}-${slug}.tsx`)) return true;
     return articuloDe(categoria, slug)?.estado === 'publicado';
+  }
+  if (ruta.startsWith('/recursos/') && ARTICULOS_META.some((a) => ruta === '/recursos/' + a.slug)) {
+    return existsSync('app/recursos/[slug]/page.tsx') && paginaDe(ruta)?.path === ruta;
   }
   if (ruta === '/sitemap.xml') return existsSync('app/sitemap.ts');
   return ['', '/(legal)'].some((g) => existsSync(`app${g}${ruta}/page.tsx`) || existsSync(`app${g}${ruta}/route.ts`));
