@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// El origen canónico es el del despliegue (NEXT_PUBLIC_APP_URL, lib/legal-info.ts); sin él, el de siempre.
+const ORIGEN = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.tentare.app').replace(/\/+$/, '');
+
 // El HTML del servidor contiene el encabezado real. Los spans de la home
 // son presentación, no una dependencia de la hidratación para leer el texto.
 test('la home trae su h1 con texto en el HTML del servidor', async ({ page }) => {
@@ -40,7 +43,7 @@ test.describe('Recorrido comercial en HTML sin JavaScript', () => {
       const respuesta = await page.goto(ruta, { waitUntil: 'domcontentloaded' });
       expect(respuesta?.status()).toBe(200);
       expect(respuesta?.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(noindex|none)\b/i);
-      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', ruta === '/' ? 'https://www.tentare.app' : 'https://www.tentare.app' + ruta);
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', ruta === '/' ? ORIGEN : ORIGEN + ruta);
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1')).toHaveText(/\S/);
       const directivas = await page.locator('meta[name="robots" i], meta[name="googlebot" i]').evaluateAll(
@@ -61,6 +64,12 @@ test('sitemap público conserva Network sin los destinos que redirigen al panel'
   const rutas = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   expect(rutas).toContain('/network');
   expect(rutas).toContain('/network/instructoras');
+  // Solo tentare.app manda esas rutas a su host del panel: en un servidor propio, con un único dominio, se abren
+  // ahí mismo (lib/auth/admin-host.ts) y tienen que estar.
+  if (!/(^|\.)tentare\.app$/.test(new URL(ORIGEN).hostname)) {
+    expect(rutas).toContain('/network/crear-perfil');
+    return;
+  }
   for (const ruta of ['/network/crear-perfil', '/network/terminos', '/network/privacidad']) {
     expect(rutas).not.toContain(ruta);
   }
@@ -116,9 +125,14 @@ test('la comparativa calcula la cuota con el límite gratuito, extras y coma dec
   const reservas = zona.getByLabel(/Reservas de los últimos/);
   const factura = zona.getByLabel(/Cuota actual/);
   const total = zona.getByRole('status');
-  await reservas.fill('150');
-  await factura.fill('85,50');
-  await expect(total).toContainText('85,50 € menos');
+  // Lo escrito antes de que la página hidrate no llega a React: se repite hasta que responde.
+  await expect(async () => {
+    await reservas.fill('');
+    await factura.fill('');
+    await reservas.fill('150');
+    await factura.fill('85,50');
+    await expect(total).toContainText('85,50 € menos', { timeout: 1_000 });
+  }).toPass({ timeout: 20_000 });
   await reservas.fill('151');
   await expect(total).toContainText('56,50 € menos');
   await zona.getByLabel(/Sustituciones automáticas/).check();
