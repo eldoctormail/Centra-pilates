@@ -70,7 +70,7 @@ export default function SolucionesPage() {
         etiqueta={<Etiqueta icono={<Store size={16} strokeWidth={1.6} />}>Soluciones</Etiqueta>}
         categoria="Software para cada tipo de estudio"
         titulo={<>Centra, según tu estudio.</>}
-        texto="Es el mismo producto y el mismo precio para todos. Lo que cambia es por dónde empezar: un estudio de Pilates, uno de reformer, uno de yoga, varias sedes o venir de otro programa."
+        texto="Es el mismo producto y el mismo precio para todos. Lo que cambia es por dónde empezar: un estudio de Pilates (Reformer, Mat o suelo), uno de yoga, de barre o de wellness, varias sedes o venir de otro programa."
       />
 
       <div className="hx-sol">
@@ -79,7 +79,11 @@ export default function SolucionesPage() {
             <Etiqueta oscuro icono={<Layers size={15} strokeWidth={1.6} />}>La más buscada</Etiqueta>
             <h2 id="hx-sol-pilates-t">Estudio de Pilates</h2>
             <p>Reservas y lista de espera, app con tu marca, packs, cuotas y cobros automáticos: todo lo que necesita un estudio de Pilates, en un solo programa.</p>
-            <Link href="/" className="lf-boton lf-boton--claro">
+            <Link
+              href="/"
+              className="lf-boton lf-boton--claro"
+              style={{ maxWidth: '100%', whiteSpace: 'normal', textAlign: 'center', height: 'auto', minHeight: 48, boxSizing: 'border-box' }}
+            >
               <span>Software para estudios de Pilates</span>
               <span className="lf-boton-flecha" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.8} /></span>
             </Link>

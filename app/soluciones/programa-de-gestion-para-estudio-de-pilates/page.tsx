@@ -14,7 +14,8 @@ import {
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
 import { AgendaDia, PanelCobros, PanelInformes } from '@/components/web/home/piezas';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
-import { respuestaCuantoCuesta, siPasas } from '@/lib/landing/founding-gratis';
+import { precio } from '@/lib/billing/intervalo-ui';
+import { precioFoundingPago, respuestaCuantoCuesta, siPasas } from '@/lib/landing/founding-gratis';
 
 // Página de la búsqueda «programa de gestión para un estudio de pilates en
 // España» (11-oct-2026, auditoría SEO): la que no tenía ninguna página propia.
@@ -46,6 +47,14 @@ export const metadata: Metadata = {
 
 // Función, no constante: los precios salen del catálogo (lib/billing/precios-plataforma.ts).
 const faq = () => [
+  {
+    q: '¿Puedo combinar lugares fijos y reservas libres en una clase de Pilates Reformer?',
+    a: 'Sí. Por ejemplo, si tenés seis reformers y dos clientes con lugar fijo en la clase del martes, quedan cuatro lugares para reservas libres antes de que se anote nadie más. Cada cliente con lugar fijo necesita una cuota que incluya esa clase.',
+  },
+  {
+    q: '¿Las 150 reservas gratuitas se cuentan por mes calendario?',
+    a: 'No. Centra cuenta las reservas de los últimos 30 días. El contador no vuelve a cero el día 1. Podés consultar los planes y sus condiciones en la página de precios.',
+  },
   {
     q: '¿Qué es un programa de gestión para un estudio de Pilates?',
     a: 'Es el software con el que se lleva el estudio entero: el calendario de clases y salas, las reservas de los clientes, los packs y las cuotas, los cobros, las facturas y el equipo de instructores. La diferencia con una agenda de turnos es que entiende el aforo por sala o por reformer, las listas de espera y los packs de sesiones.',
@@ -80,8 +89,8 @@ export default function ProgramaDeGestionPage() {
       <HeroSolucion
         miga="Programa de gestión"
         busqueda={`Programa de gestión para un estudio de Pilates en ${ES ? 'España' : 'Argentina'}`}
-        titular={<>El programa que lleva tu estudio entero, no solo las reservas.</>}
-        entrada={<>Calendario con salas, reservas de los clientes, packs y cuotas, cobros, facturas y sustituciones de instructores, en un solo panel y en español. Para estudios de Pilates en {ES ? 'España' : 'Argentina'}.</>}
+        titular={<>Gestioná los lugares de Reformer, los packs y las cuotas.</>}
+        entrada={<>Definí cuántas personas caben en cada sala, quién tiene lugar fijo y qué clases incluye cada cuota. Desde el mismo panel podés revisar cobros, emitir facturas y organizar sustituciones.</>}
         foto={{
           src: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.webp',
           srcAvif: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.avif',
@@ -99,23 +108,23 @@ export default function ProgramaDeGestionPage() {
       <ResumenSolucion
         pregunta={`¿Qué debe hacer un programa de gestión para un estudio de Pilates en ${ES ? 'España' : 'Argentina'}?`}
         datos={[
-          { cifra: 'Gratis', texto: 'Centra Founding Studio, hasta 150 reservas al mes' },
+          { cifra: 'Gratis', texto: 'Centra Founding Studio, hasta 150 reservas en los últimos 30 días' },
           ES
             ? { cifra: 'UE', texto: 'Base de datos en la Unión Europea, con soporte en español' }
             : { cifra: 'ARCA', texto: 'Factura electrónica con CAE, y soporte en español' },
         ]}
       >
-        Cuatro cosas en un mismo sitio: el calendario con sus salas y su aforo, las reservas de los clientes con lista de
-        espera y packs, {ES ? 'los cobros con tarjeta o por remesa SEPA con facturas de numeración legal' : 'los cobros con Mercado Pago o en el mostrador con factura electrónica de ARCA'}, y el equipo de
-        instructores con sus sustituciones. Un programa que solo reserva te deja el resto en hojas de cálculo; uno que
-        sirve para cualquier negocio de turnos no entiende un pack de sesiones ni un reformer. Centra está hecho para
-        estudios de Pilates y yoga en {ES ? 'España' : 'Argentina'}, gratis hasta 150 reservas al mes, y sin permanencia.
+        Imaginá que tenés seis reformers y una sala de suelo para doce personas. En Centra definís el aforo de
+        cada sala en el <Link href="/funcionalidades/calendario-y-salas">calendario</Link> y elegís qué clases admite
+        cada <Link href="/funcionalidades/bonos-y-membresias">pack o cuota</Link>. Si se ocupan los seis reformers y
+        alguien cancela, la <Link href="/funcionalidades/lista-de-espera">lista de espera</Link> permite ofrecer
+        ese lugar a la siguiente persona. El aforo de suelo sigue siendo de doce.
       </ResumenSolucion>
 
       <Situaciones
-        titulo="Lo que hace el programa en un día normal del estudio"
+        titulo="Cómo gestionás las reservas, las sustituciones y el cobro mensual"
         items={[
-          { hora: 'Lunes · 7:30', titulo: 'Los clientes reservan solas', texto: 'Desde el celular, con el enlace de tu estudio. El aforo de la sala se respeta solo y la clase llena abre una lista de espera.' },
+          { hora: 'Lunes · 7:30', titulo: 'Los clientes reservan desde el celular', texto: 'Al reservar desde el enlace del estudio, cada cliente ve los lugares disponibles. Cuando se completa el aforo, puede anotarse a la lista de espera.' },
           { hora: 'Miércoles · 9:00', titulo: 'Un instructor no puede venir', texto: 'Centra busca quién puede cubrirla según su disponibilidad, la contacta con tu visto bueno y avisa a los clientes del cambio.' },
           ES
             ? { hora: 'Día 1 · 8:00', titulo: 'Se cobra la cuota del mes', texto: 'Se cobra con la tarjeta guardada, y si un cobro falla se reintenta solo en vez de dejarte una lista de impagos. Si cobrás por domiciliación, tenés lista la remesa SEPA para tu banco.' }
@@ -180,8 +189,19 @@ export default function ProgramaDeGestionPage() {
             ? ['Facturas con numeración legal', 'Se exige a quien emite facturas', 'Numeración legal correlativa; Veri*Factu, todavía no activo']
             : ['Factura electrónica', 'ARCA la exige a quien factura', 'Factura electrónica de ARCA con su CAE, desde cada cobro'],
           ['Sustitución de instructores', 'Una baja no debería cancelar la clase', 'Propone candidatas, contacta y avisa'],
-          ['Precio público y permanencia', 'Para comparar sin pedir demo', `Gratis hasta 150 reservas al mes; ${siPasas()} con IVA. Sin permanencia`],
+          ['Precio público y permanencia', 'Para comparar sin pedir demo', `Gratis hasta 150 reservas en los últimos 30 días; ${siPasas()} con IVA. Sin permanencia`],
           ['Importar tus datos', 'Cambiar de programa no debe costar el histórico', 'Importador con acta y botón de deshacer'],
+        ]}
+      />
+
+      <TablaSolucion
+        titulo="¿Cuándo pasarías del plan gratuito al de pago?"
+        intro={<p>Sumá las reservas de todas tus clases en los últimos 30 días. Estos ejemplos suponen seis reservas por clase. Consultá los <Link href="/precios">precios y condiciones</Link>.</p>}
+        cabeceras={['Clases en 30 días', 'Reservas totales', 'Founding Studio']}
+        filas={[
+          ['24 clases', '144 reservas', 'Gratis'],
+          ['25 clases', '150 reservas', 'Gratis'],
+          ['26 clases', '156 reservas', `${precio(precioFoundingPago())}/mes con IVA`],
         ]}
       />
 

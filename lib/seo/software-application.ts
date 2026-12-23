@@ -53,7 +53,7 @@ export function softwareApplicationLd() {
     url: BASE_URL,
     publisher: { '@id': ID_ORGANIZACION },
     description:
-      `Software para estudios y centros de Pilates y yoga en ${ES ? 'España' : 'Argentina'}: reservas online y lista de espera, app con la marca del estudio para los clientes, packs, cuotas y cobros, calendario por salas y gestión del equipo.`,
+      `Software de gestión para estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}: reservas online y lista de espera, app con la marca del estudio para los clientes, packs, cuotas y cobros, calendario por salas y gestión del equipo.`,
     inLanguage: ES ? 'es-ES' : 'es-AR',
     // Lo que el producto hace hoy, en las palabras de la página (nada congelado
     // ni «próximamente»; ver lib/frozen-features.ts).

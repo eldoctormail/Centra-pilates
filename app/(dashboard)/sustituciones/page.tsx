@@ -3,6 +3,7 @@
 import { precio } from '@/lib/billing/intervalo-ui';
 import { LOCALE } from '../../../lib/locale.ts';
 import { ZONA_HORARIA } from '../../../lib/zona-horaria.ts';
+import { esAppManager } from '@/lib/app-manager/reglas';
 import { useEffect, useMemo, useRef, useState, useId, type ElementType } from 'react';
 import Link from 'next/link';
 import { useStudio } from '@/lib/studio-context';
@@ -42,7 +43,9 @@ import { queImparten } from '@/lib/equipo';
 // decía «Estudio» también cuando Founding Studio pasó a incluirlos (15-oct-2026).
 const PLAN_AUTONOMIA = PLAN_INFO[planMinimoPara('sustitucionesAutonomas') ?? 'ESTUDIO'].nombre;
 // En Founding con complementos aparte se activa sin cambiar de plan.
-const motivoBloqueo = (complemento: boolean) => complemento
+const motivoBloqueo = (complemento: boolean) => typeof navigator !== 'undefined' && esAppManager(navigator.userAgent)
+  ? 'No incluido en tu plan'
+  : complemento
   ? `Con el complemento «${ADDONS.sustituciones.nombre}» (+${precio(ADDONS.sustituciones.precioMes, '')}/mes)`
   : `Incluido a partir del plan ${PLAN_AUTONOMIA}`;
 

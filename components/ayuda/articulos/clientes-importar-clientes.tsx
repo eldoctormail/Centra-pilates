@@ -21,7 +21,7 @@ export default function Contenido() {
       </AyudaPaso>
 
       <AyudaPaso numero={3} titulo="Corregí lo que salga marcado">
-        <p style={{ margin: 0 }}>Filas con un email inválido o duplicado se marcan antes de importar, no después, y se omiten solas — si querés traerlas, corregilas en el archivo y volvé a subirlo.</p>
+        <p style={{ margin: 0 }}>Filas con un email inválido o duplicado se marcan antes de importar, no después, y se omiten solas — si querés traerlas, corregilas en el archivo y volvé a subirlo. Una fecha que no existe (31/02) no deja fuera al cliente: se importa sin ella y te lo decimos, con la fila, antes y después de importar.</p>
       </AyudaPaso>
 
       <AyudaResultado>

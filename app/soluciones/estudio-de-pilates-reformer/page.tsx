@@ -128,6 +128,7 @@ export default function EstudioDePilatesReformerPage() {
         cada sala se respete solo, que el lugar que se libera pase a la lista de espera sin escribir un WhatsApp y que
         el reformer y el mat puedan tener reglas y precios distintos. Centra hace todo eso, junto con los cobros, los
         packs y las sustituciones de instructores, gratis hasta 150 reservas al mes, y sin permanencia.
+        {' '}Consultá cómo funciona el <Link href="/soluciones/programa-de-gestion-para-estudio-de-pilates">programa de gestión integral para estudios de Pilates</Link> si además necesitás gestionar el resto del negocio.
       </ResumenSolucion>
 
       <Situaciones
@@ -196,10 +197,10 @@ export default function EstudioDePilatesReformerPage() {
 
       <TablaSolucion
         titulo="¿Cómo gestionar una cuota en un mes con cinco semanas?"
-        intro={<><p>Comprobá qué vendés: un lugar fijo semanal, un pack de sesiones o una cuota con límites de reserva. No son equivalentes. En Centra, el máximo mensual cuenta el mes natural en la hora del estudio; los lugares fijos quedan fuera de ese máximo y las recuperaciones no permiten superarlo.</p><p>Antes de contratar, prepara este ejemplo con datos de prueba. Tenés las reglas completas en <Link href="/ayuda/bonos/limite-mensual-de-clases">el límite mensual de clases</Link> y en <Link href="/ayuda/bonos/recuperaciones">cómo funcionan las recuperaciones</Link>.</p></>}
+        intro={<><p>Comprobá qué vendés: un lugar fijo semanal, un pack de sesiones o una cuota con límites de reserva. No son equivalentes. En Centra, el máximo mensual cuenta el mes natural en la hora del estudio; de serie los lugares fijos quedan fuera de ese máximo (la cuota puede elegir «Se para en su máximo») y las recuperaciones no permiten superarlo.</p><p>Antes de contratar, prepará este ejemplo con datos de prueba. Tenés las reglas completas en <Link href="/ayuda/bonos/limite-mensual-de-clases">el límite mensual de clases</Link> y en <Link href="/ayuda/bonos/recuperaciones">cómo funcionan las recuperaciones</Link>.</p></>}
         cabeceras={['Caso de prueba', 'Qué comprobar en Centra', 'Condición']}
         filas={[
-          ['Un mes con cinco martes y una clase fija los martes', 'La clase fija no consume el máximo mensual.', 'Cuota activa que incluya esa clase.'],
+          ['Un mes con cinco martes y una clase fija los martes', 'De serie, la clase fija no consume el máximo mensual; con «Se para en su máximo» se reserva solo hasta llegar a él.', 'Cuota activa que incluya esa clase y con el máximo mensual configurado.'],
           ['Una cuota con máximo semanal y mensual', 'Las reservas deben cumplir ambos límites; el precio y la renovación no cambian.', 'El máximo mensual es opcional.'],
           ['Cancelar una clase fija a tiempo', 'Puede generar una recuperación; con reparto semanal se comprueba al cerrar la semana.', 'Cuota con límite semanal y hueco sin volver a usar.'],
           ['Cancelar una reserva hecha con pack a tiempo', 'Se devuelve la sesión al pack; no se genera una recuperación.', 'Reserva normal con pack, dentro del plazo de cancelación.'],

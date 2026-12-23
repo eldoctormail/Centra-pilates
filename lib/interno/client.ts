@@ -127,8 +127,6 @@ export interface FichaEstudio {
   /** Wellhub por API: el gym y el producto vinculados, y si Centra tiene sus credenciales. */
   wellhub?: { gymId: string | null; productoId: string | null; credenciales: boolean };
   reviewBoost: {
-    elegibleEn: string | null;
-    mostradoEn: string | null;
     feedback: { rating: number; creadoEn: string } | null;
     recompensaCanjeada: boolean;
   };
@@ -204,7 +202,9 @@ export interface Crecimiento {
 
 export const fetchCrecimiento = () => pedir<Crecimiento>('/crecimiento');
 
-export const fetchReviewBoost = () => pedir<import('./review-boost.ts').ResumenReviewBoost>('/crecimiento/review-boost');
+export const fetchReviewBoost = () => pedir<import('./review-boost.ts').ResumenResenas>('/crecimiento/review-boost');
+export const apuntarRecuentoResenas = (r: { plataforma: string; total: number | null; nota: number | null; evidenciaUrl: string }) =>
+  pedir<{ ok: true }>('/crecimiento/review-boost', { method: 'POST', body: JSON.stringify(r) });
 
 /** Altas de estudio sin terminar (`growth.read`). Ver lib/alta/abandono.ts. */
 export interface AltasSinTerminar {
@@ -303,7 +303,7 @@ export const fetchAuditoria = (objetivoId?: string) =>
 // Acciones sobre un estudio. Devuelven el error del servidor tal cual: los
 // mensajes ya están escritos para leerse ("Escribe un motivo de al menos…").
 export const accionEstudio = (id: string, cuerpo: Record<string, unknown>) =>
-  pedir<{ ok: true; avisoStripe?: boolean; reviewBoostElegible?: boolean; pruebaHasta?: string }>(`/estudios/${id}/acciones`, {
+  pedir<{ ok: true; avisoStripe?: boolean; pruebaHasta?: string }>(`/estudios/${id}/acciones`, {
     method: 'POST', body: JSON.stringify(cuerpo),
   });
 

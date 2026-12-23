@@ -362,7 +362,7 @@ export default function ReservarPage() {
     sesiones, reservas, socios, tiposClase, salas, instructores, spots,
     planesTarifa, suscripciones, studioConfig, studio, redesSociales, dataLoaded, errorPublico, recargarPublico,
     refrescarAforo, aforoApartadas,
-    addReserva, updateSocio, cancelarReserva, aceptarOfertaEspera, addSocioFromPortal, darConsentimientoMarketingPublico, planMasElegidoId, sustitucionesConfirmadas, textosReservar, bloquesReservar,
+    addReserva, updateSocio, cancelarReserva, aceptarOfertaEspera, addSocioFromPortal, darConsentimientoMarketingPublico, planMasElegidoId, sustitucionesConfirmadas, textosReservar, presentacionReservar, bloquesReservar,
     citasServicios, citasDisponibilidad, citas, reservarCitaPublica, cancelarCita,
   } = useStudio();
 
@@ -1284,6 +1284,8 @@ export default function ReservarPage() {
   // si el banco confirmó, la reserva llega por email en cuanto el webhook (o
   // el conciliador) la procese.
   const [avisoPagoRetorno, setAvisoPagoRetorno] = useState(false);
+  // El banco aún no ha confirmado el cobro (`processing`): no se le llama «recibido».
+  const [pagoEnProceso, setPagoEnProceso] = useState(false);
   useEffect(() => {
     if (searchParams.get('tentare_pago') !== 'retorno') return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Lee el parámetro de retorno una sola vez y limpia la URL a continuación; depende de la URL, no de props ni estado.
@@ -2245,7 +2247,8 @@ export default function ReservarPage() {
   // usar para pagar, mismo mecanismo que el resto de esta página
   // (enviarEnlace → signInWithOtp). Misma respuesta exista ya cuenta con ese
   // email o no (portal-puerta-unica-acceso): nunca se revela cuál de las dos.
-  async function handlePagoExitoso() {
+  async function handlePagoExitoso({ enProceso }: { enProceso: boolean }) {
+    setPagoEnProceso(enProceso);
     // `booking_completed` de una compra lo anota el servidor al entregarla
     // (lib/reservar/compra-en-embudo.ts): aquí contaría dos veces.
     const token = await pedirToken();
@@ -2320,7 +2323,7 @@ export default function ReservarPage() {
       ? (reservaPrevia === 'lista_espera' ? 'Ya estabas en la lista de espera'
         : reservaPrevia === 'pendiente_aprobacion' ? 'Ya tenías esta clase pendiente'
         : 'Ya tenías lugar en esta clase')
-    : '¡Pago recibido!';
+    : pagoEnProceso ? 'Pago en proceso' : '¡Pago recibido!';
   // Ya tenía plaza CONFIRMADA en la clase: sí tiene a qué ir (calendario incluido).
   const yaTeniaPlazaConfirmada = confirmacionPago === 'ya_tenia_plaza' && reservaPrevia === 'confirmada';
 
@@ -2665,6 +2668,8 @@ export default function ReservarPage() {
   }
 
   const bookingSesion = bookingSesionId ?sesionesRich.find(s => s.id === bookingSesionId) : null;
+  // Con la descripción fuera de la lista, se enseña al elegir la clase: sin sesión, el toque no pasa por la ficha.
+  const descripcionAlElegir = presentacionReservar.sinDescripcion ? bookingSesion?.tipo?.descripcion?.trim() || null : null;
 
   // Marca del estudio (white-label): inyectada como CSS var por <ThemeStyle>
   // server-side. PRIMARY_FG es el texto sobre la marca, autoderivado por
@@ -3321,6 +3326,7 @@ export default function ReservarPage() {
       nombre={estudioNombre}
       ciudad={studio?.ciudad}
       logoUrl={estudioLogo}
+      logoHorizontal={presentacionReservar.logoHorizontal}
       sobreFoto={sobreFoto}
       // Mientras se ve una reserva, ni el menú ni «Mis reservas»: lo de siempre
       // (e2e/reservar-p6-callejones-y-doble-alta.spec.ts, caso A).
@@ -3669,6 +3675,7 @@ export default function ReservarPage() {
           return (
             <FichaClaseUnica
               claseNombre={s.tipo?.nombre ?? 'Clase'}
+              descripcion={presentacionReservar.sinDescripcion ? s.tipo?.descripcion : null}
               inicio={s.inicio}
               fin={s.fin}
               duracionMinutos={s.tipo?.duracionMinutos ?? null}
@@ -3803,6 +3810,8 @@ export default function ReservarPage() {
             <div style={{ marginTop: fichaCalendarioAbierta ? 0 : 20, display: verCalendarioSemanal ? 'none' : undefined }}>
               <ReservaCalendario
                 Tarjeta={temaApp.kit ? TarjetaClaseLista : undefined}
+                fotoAncha={presentacionReservar.fotoAncha}
+                sinDescripcion={presentacionReservar.sinDescripcion}
                 t={tokensCalendario}
                 slots={slots}
                 variant="calendario"
@@ -4537,7 +4546,8 @@ export default function ReservarPage() {
                     <div className="flex items-baseline justify-between gap-3 px-3.5 py-2.5">
                       <dt className="text-[var(--portal-muted-2)] text-xs font-semibold shrink-0">Pago</dt>
                       <dd className="text-[var(--portal-ink)] text-[13px] font-semibold text-right">
-                        Recibido{datosPlan ? ` · ${formatoMoneda(datosPlan.precio, 'auto')}` : ''}
+                        {/* Con la plaza ya confirmada por el servidor, el cobro está hecho aunque el banco tardara. */}
+                        {pagoEnProceso && (confirmacionPago === 'confirmando' || confirmacionPago === 'tardando') ? 'En proceso' : 'Recibido'}{datosPlan ? ` · ${formatoMoneda(datosPlan.precio, 'auto')}` : ''}
                       </dd>
                     </div>
                     {/* La referencia sirve para una sola cosa, y es la que
@@ -4586,7 +4596,7 @@ export default function ReservarPage() {
                         confirmación en cuanto la aprueben.</>
                       )}
                       {confirmacionPago === 'tardando' && (
-                        <>El pago está recibido, pero la confirmación de tu lugar está
+                        <>{pagoEnProceso ? 'Tu banco todavía está procesando el pago, así que' : 'El pago está recibido, pero'} la confirmación de tu lugar está
                         tardando más de lo normal. Te llegará por email a{' '}
                         <span className="font-semibold">{loginForm.email}</span>; si no
                         llega en unos minutos, escribe al estudio y te lo resuelven.</>
@@ -4740,6 +4750,12 @@ export default function ReservarPage() {
                 {!enlaceEnviado ? (
                   <>
                     <h2 className="text-[var(--portal-ink)] font-[var(--font-display),Georgia,serif] font-normal text-lg mb-1">Entrá para reservar</h2>
+                    {descripcionAlElegir && (
+                      <div className="mb-3">
+                        <p className="text-[var(--portal-ink)] text-sm font-bold">{bookingSesion?.tipo?.nombre}</p>
+                        <p className="text-[var(--portal-muted)]" style={{ fontSize: 13, lineHeight: 1.55, marginTop: 4, whiteSpace: 'pre-line' }}>{descripcionAlElegir}</p>
+                      </div>
+                    )}
                     <p className="text-[var(--portal-muted-2)] text-sm mb-5">
                       Escribí tu contraseña si ya la tenés, o solo tu email y te enviamos un correo para entrar.
                     </p>
@@ -5059,6 +5075,9 @@ export default function ReservarPage() {
                     </p>
                   </div>
                 </div>
+                {descripcionAlElegir && (
+                  <p className="text-[var(--portal-muted)] mb-3" style={{ fontSize: 13, lineHeight: 1.55, whiteSpace: 'pre-line' }}>{descripcionAlElegir}</p>
+                )}
                 <div className="flex flex-col gap-2 mb-4">
                   {bookingSesion.ocupadas >= bookingSesion.aforoMaximo && (
                     <p className="text-warning text-xs font-medium">

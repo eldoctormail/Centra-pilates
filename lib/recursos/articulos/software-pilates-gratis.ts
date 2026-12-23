@@ -194,7 +194,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Si llegás a ese punto, Centra es gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia; si pasás de ahí, 29 €/mes con IVA. Si empezaste con una hoja de cálculo, su importador lee Excel y te enseña un acta de lo importado, con botón de deshacer. Tenés los planes en [precios](/precios).',
+            'Si llegás a ese punto, [Centra](/soluciones/programa-de-gestion-para-estudio-de-pilates) es gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia; si pasás de ahí, 29 €/mes con IVA. Si empezaste con una hoja de cálculo, su importador lee Excel y te enseña un acta de lo importado, con botón de deshacer. Tenés los planes en [precios](/precios).',
         },
       ],
     },

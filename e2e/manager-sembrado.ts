@@ -28,8 +28,9 @@ export const json = (r: Route, body: unknown, status = 200) => r.fulfill({ statu
  */
 export const AHORA = Date.parse(`${fmtDia.format(new Date())}T11:00:00Z`);
 
-export function clase(id: string, desdeAhoraMin: number, extra: Record<string, unknown> = {}) {
-  const ini = AHORA + desdeAhoraMin * 60_000;
+/** `ahoraMs`: el «ahora» del que cuelga la clase; por defecto, `AHORA`. Con el reloj del navegador fijo, el mismo. */
+export function clase(id: string, desdeAhoraMin: number, extra: Record<string, unknown> = {}, ahoraMs: number = AHORA) {
+  const ini = ahoraMs + desdeAhoraMin * 60_000;
   const inicio = new Date(ini).toISOString();
   const fin = new Date(ini + 55 * 60_000).toISOString();
   return {
@@ -41,7 +42,7 @@ export function clase(id: string, desdeAhoraMin: number, extra: Record<string, u
 
 function capacidades(rol: Rol) {
   const equipo = rol !== 'INSTRUCTOR';
-  return { equipo, noVino: equipo, verDinero: rol === 'PROPIETARIO' || rol === 'RECEPCION', abrirPanel: equipo, llegadas: rol === 'RECEPCION' };
+  return { equipo, noVino: equipo, clientes: equipo, verDinero: rol === 'PROPIETARIO' || rol === 'RECEPCION', abrirPanel: equipo, llegadas: rol === 'RECEPCION' };
 }
 
 export async function foto(page: Page, nombre: string) {
@@ -60,6 +61,8 @@ export async function montar(page: Page, opciones: {
   avisoAlQuitar?: string;
   /** El estudio usa el control de acceso con QR (se ofrece «Escanear»). */
   qrAcceso?: boolean;
+  /** El reloj de la página; por defecto, `AHORA`. El mismo que se le dio a `clase`. */
+  ahoraMs?: number;
 }) {
   const registro = { sinSembrar: [] as string[], llamadas: [] as string[], rangos: [] as Array<{ desde: string; hasta: string }>, escrituras: [] as Array<{ ruta: string; accion: string; reservaId?: string; slug?: string }>, sedeGuardada: [] as unknown[] };
   const clases = opciones.clases ?? [clase('c-ahora', -10), clase('c-tarde', 180, { confirmadas: 6, enEspera: 2 }), clase('c-antes', -240, { tipo: 'Mat' })];
@@ -69,7 +72,7 @@ export async function montar(page: Page, opciones: {
     { reservaId: 'r3', nombre: 'Sofía G.', estado: 'no-vino' },
   ]).map((a) => ({ ...a }));
 
-  await page.clock.install({ time: AHORA }); // sigue andando: la pantalla compara horas de lectura
+  await page.clock.install({ time: opciones.ahoraMs ?? AHORA }); // sigue andando: la pantalla compara horas de lectura
   // ⚠️ Comodines PRIMERO: gana la ruta registrada más tarde.
   await page.route('**/rest/v1/**', (r) => json(r, []));
   await page.route('**/api/**', (r) => {

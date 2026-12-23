@@ -108,7 +108,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/cancelaciones-y-politicas', '/funcionalidades/calendario-y-salas'],
+    relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/cancelaciones-y-politicas', '/funcionalidades/calendario-y-salas', '/funcionalidades/plazas-fijas', '/funcionalidades/automatizaciones-y-avisos'],
   },
   {
     path: '/funcionalidades/calendario-y-salas',
@@ -134,7 +134,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/sustituciones', '/funcionalidades/calendario-y-salas', '/funcionalidades/informes-y-rentabilidad', '/recursos/cuanto-cobra-una-instructora-de-pilates'],
+    relacionadas: ['/funcionalidades/sustituciones', '/funcionalidades/calendario-y-salas', '/funcionalidades/informes-y-rentabilidad', '/recursos/cuanto-cobra-una-instructora-de-pilates', '/funcionalidades/control-horario'],
   },
   {
     path: '/funcionalidades/sustituciones',
@@ -186,7 +186,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: ACTUALIZADO_1_03,
-    relacionadas: ['/funcionalidades/calendario-y-salas', '/funcionalidades/plazas-fijas', '/funcionalidades/reservas-online'],
+    relacionadas: ['/funcionalidades/calendario-y-salas', '/funcionalidades/plazas-fijas', '/funcionalidades/reservas-online', '/funcionalidades/citas'],
   },
   {
     path: '/funcionalidades/cobros-recurrentes',
@@ -200,7 +200,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/facturacion', '/funcionalidades/bonos-y-membresias', '/precios'],
+    relacionadas: ['/funcionalidades/facturacion', '/funcionalidades/bonos-y-membresias', '/precios', '/funcionalidades/tpv-y-caja'],
   },
   {
     path: '/funcionalidades/facturacion',
@@ -221,7 +221,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     actualizado: PUBLICADO,
     // Veri*Factu es normativa española: con el formato de Argentina solo se enlaza la guía del IVA, que tiene versión argentina.
     relacionadas: ES
-      ? ['/funcionalidades/cobros-recurrentes', '/recursos/facturacion-electronica-verifactu', '/recursos/iva-clases-de-pilates', '/seguridad']
+      ? ['/funcionalidades/cobros-recurrentes', '/recursos/facturacion-electronica-verifactu', '/recursos/iva-clases-de-pilates', '/seguridad', '/funcionalidades/cierre-de-ano']
       : ['/funcionalidades/cobros-recurrentes', '/recursos/iva-clases-de-pilates', '/seguridad'],
   },
   {
@@ -235,7 +235,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/automatizaciones-y-avisos', '/funcionalidades/bonos-y-membresias', '/seguridad'],
+    relacionadas: ['/funcionalidades/automatizaciones-y-avisos', '/funcionalidades/bonos-y-membresias', '/seguridad', '/funcionalidades/citas', '/funcionalidades/clase-de-prueba'],
   },
   {
     path: '/funcionalidades/automatizaciones-y-avisos',
@@ -259,7 +259,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/ficha-de-clienta', '/funcionalidades/lista-de-espera', '/funcionalidades/cobros-recurrentes'],
+    relacionadas: ['/funcionalidades/ficha-de-clienta', '/funcionalidades/lista-de-espera', '/funcionalidades/cobros-recurrentes', '/funcionalidades/multi-centro'],
   },
   {
     path: '/funcionalidades/informes-y-rentabilidad',
@@ -272,7 +272,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/gestion-de-instructoras', '/funcionalidades/calendario-y-salas', '/funcionalidades/bonos-y-membresias', '/recursos/rentabilidad-estudio-de-pilates'],
+    relacionadas: ['/funcionalidades/gestion-de-instructoras', '/funcionalidades/calendario-y-salas', '/funcionalidades/bonos-y-membresias', '/recursos/rentabilidad-estudio-de-pilates', '/funcionalidades/cierre-de-ano'],
   },
 
   {
@@ -299,7 +299,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/ficha-de-clienta', '/funcionalidades/bonos-y-membresias'],
+    relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/ficha-de-clienta', '/funcionalidades/bonos-y-membresias', '/funcionalidades/clase-de-prueba'],
   },
 
   {
@@ -313,7 +313,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     prioridad: 0.8,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
-    relacionadas: ['/funcionalidades/cancelaciones-y-politicas', '/funcionalidades/calendario-y-salas', '/funcionalidades/ficha-de-clienta', '/recursos/plantilla-control-de-asistencia-pilates'],
+    relacionadas: ['/funcionalidades/cancelaciones-y-politicas', '/funcionalidades/calendario-y-salas', '/funcionalidades/ficha-de-clienta', '/recursos/plantilla-control-de-asistencia-pilates', '/funcionalidades/control-horario'],
   },
   {
     path: '/funcionalidades/multi-centro',
@@ -797,7 +797,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     resumen: 'El programa que lleva el estudio entero: reservas, packs, cobros, facturas y equipo.',
     prioridad: 0.8,
     changeFrequency: 'monthly',
-    actualizado: '2026-10-16',
+    actualizado: '2026-12-23',
     relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion', '/recursos/checklist-elegir-software-estudio'],
   },
   // Índice de /soluciones: hasta el 23-sep era un 404 aunque colgaran de él
@@ -818,7 +818,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones',
     titulo: 'Soluciones: Pilates, yoga y barre | Centra',
     descripcion:
-      'Gestión para estudios de Pilates Reformer, yoga y barre: reservas, aforos, packs y cuotas. Consulta cómo configurarlo, sus requisitos y el precio público.',
+      'Gestión para estudios de Pilates (Reformer, Mat o suelo), yoga, barre y wellness: reservas, aforos, packs y cuotas. Cómo configurarlo y precio público.',
     grupo: 'soluciones',
     etiqueta: 'Soluciones',
     resumen: 'Centra según el tipo de estudio.',
@@ -880,7 +880,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/sobre-tentare',
     titulo: 'Qué es Centra: producto, funciones y empresa',
     descripcion:
-      `Centra es un software para estudios de Pilates y yoga en ${ES ? 'España' : 'Argentina'}. Conocé sus funciones, precios, integraciones disponibles y quién está detrás.`,
+      `Centra es un software para estudios boutique de Pilates (Reformer, Mat o suelo), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}. Conocé sus funciones, precios, integraciones y quién está detrás.`,
     grupo: 'software',
     etiqueta: 'Sobre Centra',
     resumen: 'Quién hay detrás y cómo trabajamos.',

@@ -114,7 +114,7 @@ export default function FuncionalidadesPage() {
         etiqueta={<Etiqueta icono={<Compass size={16} strokeWidth={1.6} />}>Producto</Etiqueta>}
         categoria="Funcionalidades del software para estudios de Pilates"
         titulo={<>Todo lo que hace Centra, sin adjetivos.</>}
-        texto={<>{funcionalidades().length} guías de funcionalidades en cinco áreas: reservas por reformer, lugares fijos, lista de espera, packs, cuotas, cobros, equipo y app para estudios de Pilates, yoga y barre. Cada una explica qué resuelve, cómo se configura y sus límites.</>}
+        texto={<>{funcionalidades().length} guías de funcionalidades en cinco áreas: reservas por sala y por reformer, lugares fijos, lista de espera, packs, cuotas, cobros, equipo y app para estudios de Pilates (Reformer, Mat o suelo), yoga, barre y wellness. Cada una explica qué resuelve, cómo se configura y sus límites.</>}
         indice={INDICE}
       />
 
@@ -132,7 +132,7 @@ export default function FuncionalidadesPage() {
           <Etiqueta icono={<Compass size={15} strokeWidth={1.6} />}>Y para el trabajo diario</Etiqueta>
           <h2 id="herramientas-titulo">Tu web, tus datos y tus herramientas conectadas.</h2>
           <p>Además de las guías de arriba, podés revisar cómo traer tus clientes, mostrar las reservas en tu web y conectar un programa propio. Los pasos están en la ayuda pública.</p>
-          <p>Para comparar opciones, usa la <Link href="/recursos/mejor-software-para-estudios-de-pilates">guía para elegir software de Pilates</Link> y revisa <Link href="/precios">los planes y condiciones</Link>.</p>
+          <p>Si buscás gestionar el estudio entero, consultá el <Link href="/soluciones/programa-de-gestion-para-estudio-de-pilates">programa de gestión para estudios de Pilates</Link>. Para comparar opciones, usá la <Link href="/recursos/mejor-software-para-estudios-de-pilates">guía para elegir software de Pilates</Link> y revisá <Link href="/precios">los planes y condiciones</Link>.</p>
         </div>
         <ul>
           <li><div><h3>Importar tus clientes</h3><p>Subí un CSV o Excel, revisá las columnas y corregí las filas marcadas antes de importar. Los packs y las clases fijas tienen importadores separados. <Link href="/ayuda/clientes/importar-clientes">Ver qué se importa y cómo revisarlo</Link>.</p></div></li>

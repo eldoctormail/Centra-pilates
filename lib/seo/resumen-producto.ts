@@ -21,7 +21,7 @@ export function resumenProducto(): readonly RespuestaProducto[] {
     {
       id: 'que-es',
       q: '¿Qué es Centra y para quién está pensado?',
-      a: `Centra es un software de gestión para estudios de Pilates Reformer, yoga y barre en ${ES ? 'España' : 'Argentina'}. Reúne reservas, calendario por salas, clientes, packs, cuotas, pagos, facturación y equipo. Cada disciplina se configura como un tipo de clase; es la misma plataforma para estudios independientes y para varias sedes bajo una misma marca.`,
+      a: `Centra es un software de gestión para estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}. Reúne reservas, calendario por salas, clientes, packs, cuotas, pagos, facturación y equipo. Cada disciplina se configura como un tipo de clase, y otras disciplinas pueden configurarse igual cuando encajan en el motor de reservas (clases con horario, sala, aforo e instructor); es la misma plataforma para estudios independientes y para varias sedes bajo una misma marca.`,
       fuentes: [{ href: '/funcionalidades', texto: 'Ver las funcionalidades' }, { href: '/soluciones', texto: 'Soluciones por tipo de estudio' }],
     },
     {
@@ -33,7 +33,7 @@ export function resumenProducto(): readonly RespuestaProducto[] {
     {
       id: 'plazas-y-recuperaciones',
       q: '¿Cómo gestiona Centra los lugares fijos y las recuperaciones de Pilates?',
-      a: 'La clase fija reserva el lugar semanal de un cliente con una cuota activa que incluya esa clase. Podés aprobar las peticiones de su app o automatizar la aprobación de las que cumplen tus reglas. Cancelar a tiempo una clase fija con límite semanal puede generar una recuperación; si activás el reparto semanal, se comprueba al cerrar la semana. Cancelar una reserva normal con pack devuelve la sesión al pack. Las recuperaciones no permiten superar el máximo mensual de la cuota.',
+      a: 'La clase fija reserva el lugar semanal de un cliente con una cuota activa que incluya esa clase. Podés aprobar las peticiones de su app o automatizar la aprobación de las que cumplen tus reglas. Cancelar a tiempo una clase fija con límite semanal puede generar una recuperación; si activás el reparto semanal, se comprueba al cerrar la semana. Cancelar una reserva normal con pack devuelve la sesión al pack. Las recuperaciones no permiten superar el máximo mensual de la cuota. La clase fija queda fuera de ese máximo salvo que la cuota active «se para en su máximo» para los meses de cinco semanas.',
       fuentes: [{ href: '/funcionalidades/plazas-fijas', texto: 'Clases fijas y aprobación' }, { href: '/ayuda/bonos/recuperaciones', texto: 'Cuándo se concede una recuperación' }, { href: '/ayuda/bonos/limite-mensual-de-clases', texto: 'Límites de la cuota' }],
     },
     {
