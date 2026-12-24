@@ -97,6 +97,7 @@ export default function CitasPage() {
       </Seccion>
 
       <CierreCta
+        path={PATH}
         titulo="Anotá tu primera valoración"
         body="Creá un turno de evaluación de 45 minutos y mirá cómo avisa si el instructor ya tiene otra cosa a esa hora."
       />

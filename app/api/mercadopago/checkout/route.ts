@@ -94,6 +94,7 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
       origen,
       // Sin sesión y con email: compra sin cuenta (invitada). Lo valida `decidirCompraDePlan`.
       invitada: !req.headers.get('authorization') && typeof body?.socioEmail === 'string' ? body : null,
+      cuerpo: body,
     });
   }
 
@@ -207,7 +208,7 @@ async function checkoutPlan(
   accessToken: string,
   p: {
     studioId: string; planId: string; codigoDescuento: string | null; aceptaCondiciones: boolean; sesionId: string | null; spotId: string | null;
-    origen: 'portal' | undefined; invitada: Record<string, unknown> | null;
+    origen: 'portal' | undefined; invitada: Record<string, unknown> | null; cuerpo: Record<string, unknown> | null;
     /** Cuentas familiares: comprar para una persona a cargo (lo autoriza `decidirCompraDePlan`). */
     paraSocioId: string | null;
   },

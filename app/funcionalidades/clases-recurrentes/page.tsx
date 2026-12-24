@@ -183,6 +183,7 @@ export default function ClasesRecurrentesPage() {
       </Seccion>
 
       <CierreCta
+        path={PATH}
         titulo="Que tu horario no se acabe por sorpresa"
         body="Programá tus clases una vez y deja que Centra te avise antes del final."
       />

@@ -91,6 +91,9 @@ export const EVENTOS = {
   // mostrador 15 días antes y otro el día que vence (cron `apto-fisico`).
   APTO_FISICO_VENCE: 'apto_fisico.vence',
   PAGO_REALIZADO: 'pago.realizado',
+  // Una compra online cobrada que no se ha podido entregar (p. ej. una segunda cuota pagada en otra pestaña). El
+  // estudio decide qué hacer con el dinero: Centra no devuelve nada solo.
+  PAGO_SIN_ENTREGAR: 'pago.sin_entregar',
   PAGO_MENSUAL_PENDIENTE: 'pago.mensual_pendiente',
   // Mismo hecho que PAGO_REALIZADO (mismo recibo, mismo publish desde
   // emitirPagoRealizado), pero PAGO_REALIZADO es BAJA/sin canales porque su

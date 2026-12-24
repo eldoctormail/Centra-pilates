@@ -166,6 +166,8 @@ export const REGLAS: Record<string, ReglaEvento> = {
   [EVENTOS.TRANSFERENCIA_RECHAZADA]: { category: 'pagos', priority: 'ALTA', canales: ['PUSH', 'EMAIL'], audiencia: 'socia-del-evento' },
   // MEDIA: hay días para sacar turno con el médico. EMAIL además del push porque es un papel que se tramita fuera.
   [EVENTOS.APTO_FISICO_VENCE]: { category: 'reservas', priority: 'MEDIA', canales: ['PUSH', 'EMAIL'], audiencia: 'mostrador-y-socia' },
+  // CRITICA: es dinero cobrado sin entregar; apagar los avisos de pagos no puede esconderlo.
+  [EVENTOS.PAGO_SIN_ENTREGAR]:     { category: 'pagos',    priority: 'CRITICA',  canales: ['PUSH'], audiencia: 'mostrador' },
   [EVENTOS.PAGO_MENSUAL_PENDIENTE]: { category: 'pagos',   priority: 'MEDIA', canales: ['PUSH'], audiencia: 'socia-del-evento' },
   [EVENTOS.PAGO_REALIZADO]:        { category: 'pagos',    priority: 'BAJA',   canales: [],       audiencia: 'socia-del-evento' },
   // Solo in-app a propósito: el canal que importa aquí es el toast+sonido en
@@ -856,6 +858,13 @@ export const PLANTILLAS: Record<string, Plantilla> = {
     body: '{instructora} no puede cubrir {clase} del {cuando}. {siguiente}',
     deepLink: () => `/sustituciones`,
   },
+  // Cobrado online y sin entregar → dueña y mostrador
+  ...paraRoles(EVENTOS.PAGO_SIN_ENTREGAR, ROLES_POR_AUDIENCIA.mostrador, {
+    // Vale también para un cargo que sobra: no empuja a devolver sin mirar antes si es el único.
+    title: 'Cobro por revisar',
+    body: 'Se cobraron {importe} por {concepto}. Antes de aplicarlo o devolverlo, comprobá en Cobros si ya estaba cobrado o entregado.{referencia}',
+    deepLink: () => `/cobros`,
+  }),
   // Pago fallido → dueña, mostrador y socia (mismo evento, textos por rol)
   ...paraRoles(EVENTOS.PAGO_FALLIDO, ROLES_POR_AUDIENCIA.mostrador, {
     title: 'Pago fallido',

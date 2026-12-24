@@ -25,6 +25,7 @@ import { pasarelaEsMercadoPago } from '@/lib/mercadopago/config';
 import { mpPlataformaLista } from '@/lib/billing/mp-plataforma/config';
 import { cerrarSiVencida } from '@/lib/billing/mp-plataforma/servidor';
 import type { FilaEstudio } from '@/lib/billing/mp-plataforma/reglas';
+import { ofertaDelEstudio } from '@/lib/billing/oferta-fin-de-ano';
 
 /**
  * Las opciones de plan de un estudio que no paga. Uno suelto no lee nada más (le
@@ -192,9 +193,12 @@ export async function GET(req: NextRequest) {
   // resto de cargas del panel no pagan estas lecturas.
   // `null`: no se pudo leer; la pantalla avisa en condicional antes de Cadena.
   let opciones: OpcionesDePlan | null | undefined;
+  // La oferta de fin de año, solo para ENSEÑARLA antes de pagar: quien decide es /api/billing/checkout.
+  let conOferta = false;
   if (studio && sesion.rol === 'PROPIETARIO' && !pagaPlan({ subscriptionStatus, subscriptionId: studio.subscription_id })) {
     opciones = await opcionesDePlan(admin, { ...studio, subscription_status: subscriptionStatus } as SedeConPlan & { cadena_id: string | null })
       .catch(() => null);
+    conOferta = Boolean(await ofertaDelEstudio(admin, studio, process.env.STRIPE_CUPON_FIN_DE_ANO).catch(() => null));
   }
 
   // La huella del alta (vinculos-gratis.ts), solo con HUELLA_ALTA y solo de la
@@ -238,6 +242,7 @@ export async function GET(req: NextRequest) {
     },
     // Qué planes se le ofrecen y qué cancelaría Cadena. Ausente si ya paga.
     ...(opciones !== undefined ? { opcionesDePlan: opciones } : {}),
+    ...(conOferta ? { ofertaFinDeAno: true } : {}),
   });
   if (dispositivoNuevo) {
     respuesta.cookies.set(COOKIE_DISPOSITIVO, dispositivoNuevo, {

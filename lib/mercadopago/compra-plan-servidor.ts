@@ -102,6 +102,14 @@ export interface PeticionCompra {
   spotId?: string | null;
   /** Compra sin cuenta: el cuerpo de la petición, para `leerDatosInvitada`. Solo cuenta sin cabecera Authorization. */
   invitada?: Record<string, unknown> | null;
+  /** El cuerpo de la petición, para quien entró con su correo y no tiene ficha: de él solo se toma el nombre y los datos opcionales. */
+  cuerpo?: Record<string, unknown> | null;
+}
+
+/** ¿El estudio pide registrarse antes de comprar un plan? De serie, sí. */
+async function exigeRegistro(admin: SupabaseClient, studioId: string): Promise<boolean> {
+  const { data } = await admin.from('studios').select('compra_publica_modo').eq('id', studioId).maybeSingle();
+  return (data?.compra_publica_modo ?? 'EXIGIR_REGISTRO') === 'EXIGIR_REGISTRO';
 }
 
 /** Decide la compra o la rechaza. NO reserva la plaza de matrícula (ver `reservarMatriculaDeCompra`). */
@@ -118,6 +126,8 @@ export async function decidirCompraDePlan(
   let socioId: string | null = null;
   let emailSesion: string | null = null;
   let invitada: DatosInvitada | null = null;
+  // El correo de la invitada es el de su sesión (código de 6 cifras, Google o Apple): sin eso no se vende una cuota.
+  let emailVerificado = false;
   // Sin sesión y sin datos con los que crear la ficha (comprar un plan en /reservar sin haber entrado):
   // Stripe pide el email en su página; aquí se pide entrar antes.
   if (!req.headers.get('authorization') && !p.invitada) {
@@ -127,15 +137,24 @@ export async function decidirCompraDePlan(
     const usuario = await verificarUsuarioSupabase(req);
     if (!usuario) return { ok: false, rechazo: { status: 401, error: 'Tu sesión ha caducado. Volvé a entrar: no se te ha cobrado nada.' } };
     socioId = await socioAutenticado(usuario.userId, p.studioId);
-    if (!socioId) return { ok: false, rechazo: { status: 403, error: 'No autorizado' } };
+    if (!socioId) {
+      // Confirmó su correo pero todavía no tiene ficha acá (I-033): compra como invitada, con ESE correo y nunca con otro,
+      // si el estudio vende sin registro. La ficha la crea la entrega.
+      const correo = usuario.email?.trim().toLowerCase() ?? '';
+      const leida = p.sesionId || p.paraSocioId || !correo || await exigeRegistro(admin, p.studioId)
+        ? null : leerDatosInvitada({ ...(p.cuerpo ?? {}), socioEmail: correo });
+      if (!leida?.ok) return { ok: false, rechazo: { status: 403, error: 'No autorizado' } };
+      invitada = leida.datos;
+      emailVerificado = true;
+    }
     emailSesion = usuario.email ?? null;
-    if (p.paraSocioId) {
+    if (p.paraSocioId && socioId) {
       const por = await actuarPor(admin, { studioId: p.studioId, titularId: socioId, titularAuthUserId: usuario.userId, pedido: p.paraSocioId });
       if (!por) return { ok: false, rechazo: { status: 403, error: 'Esa persona no está a tu cargo en este estudio.' } };
       socioId = por.socioId;
     }
 
-    const sinPreguntas = await bloqueoPorPreguntasAlta(p.studioId, socioId, 'comprar');
+    const sinPreguntas = socioId ? await bloqueoPorPreguntasAlta(p.studioId, socioId, 'comprar') : null;
     if (sinPreguntas) {
       const cuerpo = await sinPreguntas.json().catch(() => ({})) as { error?: string; codigo?: string };
       return { ok: false, rechazo: { status: sinPreguntas.status, error: cuerpo.error ?? 'Antes de comprar, contesta las preguntas del estudio.', codigo: cuerpo.codigo } };
@@ -145,11 +164,8 @@ export async function decidirCompraDePlan(
     if (!leida.ok) return { ok: false, rechazo: { status: 400, error: leida.error } };
     invitada = leida.datos;
     // Comprar un plan sin ficha lo decide el estudio; pagar y reservar UNA clase, siempre (como Stripe).
-    if (!p.sesionId) {
-      const { data: cfg } = await admin.from('studios').select('compra_publica_modo').eq('id', p.studioId).maybeSingle();
-      if ((cfg?.compra_publica_modo ?? 'EXIGIR_REGISTRO') === 'EXIGIR_REGISTRO') {
-        return { ok: false, rechazo: { status: 409, error: 'Registrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true } };
-      }
+    if (!p.sesionId && await exigeRegistro(admin, p.studioId)) {
+      return { ok: false, rechazo: { status: 409, error: 'Registrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true } };
     }
   }
 
@@ -206,7 +222,7 @@ export async function decidirCompraDePlan(
   const cobroCuota = await cobroCuotaOnline(admin, {
     studioId: p.studioId, planId: p.planId,
     plan: { tipo: plan.tipo as string, precio: precioHoy, periodicidad_meses: plan.periodicidad_meses as number | null },
-    socioId, conSesion: sesionId !== null, conRecibo: false,
+    socioId, email, emailVerificado, conSesion: sesionId !== null, conRecibo: false,
   });
   if (cobroCuota.tipo === 'rechazo') return { ok: false, rechazo: { status: cobroCuota.status, error: cobroCuota.error, codigo: cobroCuota.codigo } };
   if (cobroCuota.tipo === 'prorrateo') {

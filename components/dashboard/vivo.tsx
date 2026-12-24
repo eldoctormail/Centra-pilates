@@ -22,6 +22,7 @@ import type { CSSProperties, ElementType, ReactNode } from 'react';
 import Link from 'next/link';
 import { Plus, ArrowRight, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { MONEDA } from '@/lib/moneda';
 import { Hero3D, type Escena3D } from '@/components/ilustraciones/hero-3d';
 import { useShellNuevo } from '@/lib/estudio/panel-nuevo-cliente';
 import type { Ocupacion } from '@/lib/inicio/cifras';
@@ -159,12 +160,16 @@ export function Cabecilla({ etiqueta, tono, Icono }: { etiqueta: string; tono: T
 }
 
 
+/** En pesos, un mes son millones («$ 11.889.000»): a 34 px se salía de la tarjeta de media pantalla del celular.
+ * `--cifra-movil` es para la regla del celular de globals.css, que manda sobre la clase. */
+const TAMANO_MOVIL = MONEDA === 'EUR' ? 'text-[34px]' : 'text-[clamp(17px,5vw,34px)] [--cifra-movil:clamp(17px,5vw,28px)]';
+
 /** El número grande con su explicación AL LADO, en dos líneas («1/12» / «1 sesión»). */
 export function NumeroConLado({ valor, arriba, abajo }: { valor: ReactNode; arriba?: ReactNode; abajo: ReactNode }) {
   return (
     // Si no cabe al lado (móvil), la explicación baja debajo del número.
     <div className="mt-auto flex flex-wrap items-end gap-x-2.5 gap-y-1 pt-3">
-      <p data-vivo="cifra-valor" className="whitespace-nowrap text-[34px] font-bold leading-[0.9] tracking-tight text-foreground tabular-nums sm:text-[40px]">{valor}</p>
+      <p data-vivo="cifra-valor" className={cn('whitespace-nowrap font-bold leading-[0.9] tracking-tight text-foreground tabular-nums sm:text-[40px]', TAMANO_MOVIL)}>{valor}</p>
       <div className="min-w-0 pb-0.5 leading-tight">
         {arriba && <p className="truncate text-[13px] font-semibold text-foreground tabular-nums">{arriba}</p>}
         <p className="text-[12px] text-muted-foreground">{abajo}</p>

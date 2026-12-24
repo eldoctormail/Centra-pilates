@@ -11,8 +11,7 @@ import {
   Situaciones,
   SolucionShell,
 } from '@/components/soluciones/LandingSolucion';
-import { AgendaDia, PanelCobros } from '@/components/web/home/piezas';
-import { FOTOS, rutaFoto } from '@/components/landing/fotos';
+import { MiniaturaFuncion } from '@/components/funcionalidades/PortadaFuncion';
 import { GRATIS_CON_LIMITES, GRATIS_MARGEN_DIAS, GRATIS_RESERVAS_MES, precioFoundingPago } from '@/lib/landing/founding-gratis';
 import { precio } from '@/lib/billing/intervalo-ui';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
@@ -87,28 +86,19 @@ const FAQ = [
 ];
 
 export default function AbrirUnEstudioPage() {
-  // Una sala lista y vacía, a la espera de su primera clase (el registro: fotos.ts).
-  const foto = FOTOS.cierre;
   return (
     <SolucionShell path={PATH}>
       <HeroSolucion
+        path={PATH}
         miga="Abrir un estudio"
         busqueda="Software para abrir un estudio de Pilates o yoga"
         titular={<>Abrí tu estudio con las reservas listas desde el primer día.</>}
         entrada={<>Antes de la primera clase ya tenés tu horario, tu página de reservas y la app con el nombre de tu estudio. Empezás gratis y sin tarjeta, y solo pagás si el estudio crece.</>}
-        foto={{
-          src: rutaFoto(foto, 'movil', 1170, 'webp'),
-          srcAvif: rutaFoto(foto, 'movil', 1170, 'avif'),
-          alt: foto.alt,
-          ancho: 1170,
-          alto: 878,
-          encuadre: '58% 60%',
-        }}
         avisos={[
           { etiqueta: 'Primera semana · Lun 09:00', estado: 'Reservada', texto: 'Reservó desde tu página' },
           { etiqueta: 'Pack 10 clases', estado: 'Cobrado', texto: 'Con su tarjeta, en la app' },
         ]}
-        pieFoto="Una sala de Pilates con reformers de madera, lista para su primera clase, con dos avisos de ejemplo de Centra: una reserva de la primera semana hecha desde la página del estudio y un pack cobrado con tarjeta en la app."
+        pieFoto="Una persona cuelga el cartel de abierto en la puerta de su estudio, con dos avisos de ejemplo de Centra: una reserva de la primera semana hecha desde la página del estudio y un pack cobrado con tarjeta en la app."
       />
 
       <ResumenSolucion
@@ -136,9 +126,8 @@ export default function AbrirUnEstudioPage() {
       />
 
       <FilaProducto
-        eyebrow="Tu horario"
         titulo="Tu horario, listo en tu primera sesión"
-        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos clientes en lista de espera.', contenido: <AgendaDia /> }}
+        pantalla={{ foto: 'productoCalendario', alt: 'Calendario semanal del panel de Centra con datos de ejemplo: las clases de cada día con su instructor y sus lugares' }}
         puntos={[
           'Clases semanales que programás una vez',
           'Aforo por sala y lista de espera automática',
@@ -151,9 +140,8 @@ export default function AbrirUnEstudioPage() {
 
       <FilaProducto
         invertida
-        eyebrow="Tu app"
         titulo="Tu estudio, en el celular de tus primeras clientes"
-        pieza={{ descripcion: 'La app de un cliente con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio y accesos a su actividad, su pack y su perfil.', contenido: <AppAlumna />, movil: true }}
+        pieza={{ descripcion: 'La app de un cliente con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio, las clases que ha completado y accesos a su actividad y su pack.', contenido: <AppAlumna /> }}
         puntos={[
           'Con tu nombre, tu icono y tus colores',
           'En todos los planes, también en el gratuito',
@@ -165,9 +153,8 @@ export default function AbrirUnEstudioPage() {
       </FilaProducto>
 
       <FilaProducto
-        eyebrow="Tus cobros"
         titulo="Cobrar sin perseguir a nadie, desde el primer pack"
-        pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado, quién se reintenta solo y las próximas cuotas.', contenido: <PanelCobros completo /> }}
+        pantalla={{ foto: 'productoCobros', alt: 'Pantalla de cobros del panel de Centra con datos de ejemplo: lo cobrado este mes, lo pendiente y las próximas cuotas' }}
         puntos={[
           'Clase suelta, pack y cuota mensual a la vez',
           ES ? 'Tarjeta guardada o remesa SEPA para tu banco' : 'Mercado Pago online, y efectivo, posnet o transferencia en el mostrador',
@@ -181,17 +168,17 @@ export default function AbrirUnEstudioPage() {
       </FilaProducto>
 
       <section className="sol-zona">
-        <div className="sol-ancho">
-          <p className="sol-eyebrow">Antes de firmar el local</p>
+        <div>
           <h2 className="sol-h2">Las guías para abrir tu estudio</h2>
           <div className="sol-prosa">
             <p>Lo que cuesta, lo que pide la ley y cuánto cobrar, con las fuentes a la vista. Escritas para estudios de Pilates y yoga en {ES ? 'España' : 'Argentina'}.</p>
           </div>
-          <div className="sol-rel sol-rel-3">
+          <div className="sol-guias">
             {GUIAS.map((g) => (
-              <Link key={g.href} href={g.href} className="sol-rel-card">
-                <span className="sol-rel-nombre">{g.titulo}</span>
-                <span className="sol-rel-resumen">{g.resumen}</span>
+              <Link key={g.href} href={g.href} className="hx-rel-card">
+                <MiniaturaFuncion path={g.href} />
+                <b>{g.titulo}</b>
+                <span>{g.resumen}</span>
               </Link>
             ))}
           </div>
@@ -203,6 +190,7 @@ export default function AbrirUnEstudioPage() {
       <FaqSolucion titulo="Preguntas antes de abrir" items={FAQ} />
 
       <CierreSolucion
+        path={PATH}
         titulo="Montá tu estudio antes de abrirlo."
         texto="Tu horario, tus packs y tu app, listos en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />

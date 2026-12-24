@@ -5,6 +5,7 @@ import { ArrowRight, ArrowRightLeft, CircleHelp, GraduationCap, Headset } from '
 import { PageShell } from '@/components/recursos/PageShell';
 import { IslaWeb } from '@/components/web/IslaWeb';
 import { PieWeb } from '@/components/web/PieWeb';
+import { FranjaOferta } from '@/components/web/FranjaOferta';
 import { PageBreadcrumb } from '@/components/recursos/ArticleStructuredData';
 import { OrganizationStructuredData } from '@/components/OrganizationStructuredData';
 import { FAQ_ITEMS } from '@/components/landing/data';
@@ -277,6 +278,7 @@ export default async function ComparativaPage() {
       <OrganizationStructuredData />
       <PageBreadcrumb path="/comparativa" name="Comparativa" />
       {/* La cabecera va FUERA de `.cmps`: sus reglas de enlaces pisarían las del menú. */}
+      <FranjaOferta />
       <IslaWeb plana />
       <div className="cmps">
 
@@ -302,9 +304,9 @@ export default async function ComparativaPage() {
               </p>
             </div>
             <figure className="cm-collage">
-              <div className="cm-marco"><Image src="/assets/foto-reformer.webp" alt="Una clase de Pilates en reformer" width={1400} height={1620} sizes="(max-width: 1000px) 60vw, 360px" priority /></div>
+              <div className="cm-marco"><Image src="/assets/foto-reformer.webp" alt="Una clase de Pilates en reformer" title="Clase de reformer" width={1400} height={1620} sizes="(max-width: 1000px) 60vw, 360px" priority /></div>
               {/* Lo flotante es decorado: la captura (datos de muestra) y una clase de ejemplo. */}
-              <div className="cm-flota cm-panel" aria-hidden="true"><Image src="/producto/v3/panel-calendario-1400.webp" alt="" width={1400} height={729} sizes="(max-width: 1000px) 60vw, 400px" /></div>
+              <div className="cm-flota cm-panel" aria-hidden="true"><Image src="/landing-nueva/calendario-clases-software-estudio-pilates-1000.webp" alt="" width={1440} height={895} sizes="(max-width: 1000px) 60vw, 400px" /></div>
               <div className="cm-flota cm-clase" aria-hidden="true"><b>Reformer · 18:00</b><span>8 de 8 lugares · 2 en lista de espera</span><i className="cm-barra" /><span>Ejemplo</span></div>
             </figure>
           </header>
@@ -365,7 +367,7 @@ export default async function ComparativaPage() {
 
             <div className="cm-bloque">
               <figure className="cm-visual">
-                <Image className="cm-foto" src="/landing-nueva/cobros-960.webp" alt="Un cliente consulta su celular" width={960} height={1349} sizes="(max-width: 1000px) 80vw, 460px" />
+                <Image className="cm-foto" src="/landing-nueva/mujer-ropa-deportiva-consulta-movil-960.webp" alt="Un cliente consulta su celular" title="Reservar desde el celular" width={960} height={1349} sizes="(max-width: 1000px) 80vw, 460px" />
                 <div className="cm-flota cm-arriba" aria-hidden="true"><b>Lugar libre</b><span>La siguiente de la lista sube sola</span></div>
                 <div className="cm-flota cm-abajo" aria-hidden="true"><b>Reserva confirmada</b><span>Reformer · jueves 18:00</span></div>
               </figure>
@@ -378,7 +380,7 @@ export default async function ComparativaPage() {
 
             <div className="cm-bloque cm-inverso">
               <figure className="cm-visual">
-                <Image className="cm-foto" src="/landing-nueva/alumna-3-761.webp" alt="Un cliente sobre un reformer de Pilates" width={761} height={1280} sizes="(max-width: 1000px) 80vw, 460px" />
+                <Image className="cm-foto" src="/landing-nueva/selfie-espejo-reformer-estudio-pilates-761.webp" alt="Un cliente sobre un reformer de Pilates" title="Foto en el espejo del estudio" width={761} height={1280} sizes="(max-width: 1000px) 80vw, 460px" />
                 <div className="cm-flota cm-arriba" aria-hidden="true"><span>Pago recibido</span><b>{muestra(120, 2)}</b></div>
                 <div className="cm-flota cm-abajo" aria-hidden="true"><b>Recibo y factura</b><span>Se generan con el cobro</span></div>
               </figure>
@@ -391,8 +393,8 @@ export default async function ComparativaPage() {
 
             <div className="cm-bloque">
               <figure className="cm-visual cm-pantallas">
-                <div className="cm-pantalla"><Image src="/producto/v3/panel-hoy-1600.webp" alt="El inicio del panel de Centra con las clases de hoy y sus lugares (datos de muestra)" width={1600} height={1000} sizes="(max-width: 1000px) 90vw, 600px" /></div>
-                <div className="cm-pantalla2"><Image src="/producto/v3/panel-tentare-1200.webp" alt="Centra responde con las clases de mañana y los lugares de cada una (datos de muestra)" width={1200} height={649} sizes="(max-width: 1000px) 80vw, 480px" /></div>
+                <div className="cm-pantalla"><Image src="/landing-nueva/panel-software-gestion-estudio-pilates-1800.webp" alt="El inicio del panel de Centra con lo que hay que atender hoy (datos de muestra)" title="El panel de Centra" width={1440} height={800} sizes="(max-width: 1000px) 90vw, 600px" /></div>
+                <div className="cm-pantalla2"><Image src="/landing-nueva/informes-ingresos-ocupacion-software-estudio-pilates-1000.webp" alt="Los informes del panel de Centra: lo cobrado y la ocupación del mes (datos de muestra)" title="Informes de ingresos y ocupación" width={1440} height={895} sizes="(max-width: 1000px) 80vw, 480px" /></div>
               </figure>
               <div className="cm-texto">
                 <h3>Tu estudio de un vistazo</h3>

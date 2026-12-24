@@ -22,12 +22,15 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { PartyPopper } from 'lucide-react';
 import { estadoBilling, iniciarSuscripcion, type EstadoBilling } from '@/lib/api-client';
+import { conMoneda } from '@/lib/moneda';
 import { PLAN_INFO } from '@/lib/billing/entitlements';
+import { eurosConOferta } from '@/lib/billing/oferta-fin-de-ano';
 import { textoLimites } from '@/lib/billing/plan-gratis';
 import { alPagarFounding } from '@/lib/landing/founding-gratis';
 import { claveFelicidadesVista, fraseDeFelicidades, tocaFelicitar } from '@/lib/billing/felicidades';
 import { vistaPreviaSolicitada } from '@/lib/growth/vista-previa';
 import { TZ_ESTUDIO, hoyEnEstudio, masDias } from '@/lib/utils';
+import { AvisoOferta } from '@/components/billing/aviso-oferta';
 import { Confeti } from '@/components/demo/Confeti';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 
@@ -78,6 +81,7 @@ export function FelicidadesCrecimiento() {
   const g = estado?.gratis;
   if (!estado || !g || !g.cierraEl) return null;
   const cierraEl = g.cierraEl;
+  const conOferta = estado.ofertaFinDeAno === true;
 
   function cerrar() {
     if (!vistaPrevia) marcarVista(cierraEl);
@@ -89,13 +93,14 @@ export function FelicidadesCrecimiento() {
     if (vistaPrevia) { setAbierto(false); return; }
     setError(null);
     setContratando(true);
-    const r = await iniciarSuscripcion('BASE');
+    const r = await iniciarSuscripcion('BASE', 'mensual', conOferta);
     if ('url' in r) { window.location.assign(r.url); return; }
+    if (r.ofertaAcabada) setEstado(e => (e ? { ...e, ofertaFinDeAno: false } : e));
     setError(r.error);
     setContratando(false);
   }
 
-  const cuota = precio(PLAN_INFO.BASE.precioMes);
+  const cuota = conOferta ? conMoneda(eurosConOferta(PLAN_INFO.BASE.precioMes)) : precio(PLAN_INFO.BASE.precioMes);
   if (enAppManager) return null;
 
   return (
@@ -123,6 +128,7 @@ export function FelicidadesCrecimiento() {
           </p>
         </div>
 
+        {conOferta && <AvisoOferta importe={PLAN_INFO.BASE.precioMes} cada="mes" />}
         {error && <p role="alert" className="text-[12.5px] font-semibold text-destructive">{error}</p>}
 
         <div className="mt-1 flex flex-col gap-2">

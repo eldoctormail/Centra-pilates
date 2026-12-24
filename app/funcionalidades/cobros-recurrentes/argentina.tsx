@@ -101,6 +101,7 @@ export function CobrosArgentina({ path }: { path: string }) {
       </Seccion>
 
       <CierreCta
+        path={path}
         titulo="Que cobrar deje de ser una tarea"
         body="Conectá tu cuenta de Mercado Pago, definí tus planes y deja que tus clientes paguen desde su app."
       />

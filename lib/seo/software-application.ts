@@ -4,6 +4,7 @@ import { condicionesFoundingPublicas, TODO_MENOS_SEDES, precioMesWeb } from '@/l
 import { ID_ORGANIZACION } from '@/components/OrganizationStructuredData';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import { MONEDA } from '@/lib/moneda';
+import { imagenLd, imagenesDePagina } from '@/lib/seo/imagenes-web';
 
 // UN solo nodo SoftwareApplication (`/#software`) para todo el sitio: lo pintan
 // la home y /precios con ESTE mismo objeto. Antes cada una tenía el suyo con el
@@ -55,6 +56,8 @@ export function softwareApplicationLd() {
     description:
       `Software de gestión para estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}: reservas online y lista de espera, app con la marca del estudio para los clientes, packs, cuotas y cobros, calendario por salas y gestión del equipo.`,
     inLanguage: ES ? 'es-ES' : 'es-AR',
+    image: `${BASE_URL}/compartir/software-gestion-estudios-pilates-yoga-barre.jpg`,
+    screenshot: imagenLd(imagenesDePagina('/')[0]),
     // Lo que el producto hace hoy, en las palabras de la página (nada congelado
     // ni «próximamente»; ver lib/frozen-features.ts).
     featureList: [
@@ -67,8 +70,8 @@ export function softwareApplicationLd() {
       'Asistente «Preguntale a Centra»: consulta datos y prepara clases, salas, eventos y turnos con confirmación',
       'Gestión de instructores, disponibilidad y sustituciones con tu visto bueno',
     ],
-    keywords: 'software para estudios de Pilates, software para estudios de yoga, programa para centros de Pilates y yoga',
-    audience: { '@type': 'Audience', audienceType: 'Estudios y centros de Pilates y yoga' },
+    keywords: 'software para estudios de Pilates, software para estudios de yoga, software para estudios de barre, programa para centros de Pilates, yoga y barre',
+    audience: { '@type': 'Audience', audienceType: 'Estudios y centros de Pilates, yoga y barre' },
 
     // TODO: añadir `aggregateRating` ({ '@type': 'AggregateRating', ratingValue,
     // reviewCount }) en cuanto haya reseñas reales del SOFTWARE Centra

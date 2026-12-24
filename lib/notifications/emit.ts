@@ -11,6 +11,8 @@ import { escaparLike } from '../escapar-like.ts';
 // miles/día esto ya es suficiente.)
 // ─────────────────────────────────────────────────────────────────────────────
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { formatoMoneda } from '../moneda.ts';
+import { CON_MERCADOPAGO } from '../pasarela.ts';
 import { publish } from './engine.ts';
 import {
   claveRecordatorioPagoMensual, resolverRecordatorioPagoMensual,
@@ -509,6 +511,33 @@ export async function emitirAptoFisicoVence(
   } catch (e) {
     console.error('[notifications] emitirAptoFisicoVence:', e instanceof Error ? e.message : e);
     return false;
+  }
+}
+
+/**
+ * Cobro online confirmado que no se ha podido entregar. Uno por cobro (`pago` = sesión o PaymentIntent de Stripe):
+ * el webhook reentregado y el conciliador no lo repiten. Solo avisa; no devuelve ni toca dinero.
+ */
+export async function emitirPagoSinEntregar(
+  admin: SupabaseClient,
+  p: { studioId: string; pago: string; importe: number | null; concepto: string; reciboId?: string | null },
+): Promise<void> {
+  try {
+    const { data: studio } = await admin.from('studios').select('slug').eq('id', p.studioId).maybeSingle();
+    await publish({
+      type: EVENTOS.PAGO_SIN_ENTREGAR, studioId: p.studioId,
+      data: {
+        concepto: p.concepto,
+        importe: p.importe == null ? 'un importe online' : formatoMoneda(p.importe, 'auto'),
+        // Sin recibo que abrir en Cobros, la referencia es lo único con lo que encontrarlo en Stripe.
+        referencia: p.reciboId ? '' : ` Referencia${CON_MERCADOPAGO ? '' : ' de Stripe'}: ${p.pago}.`,
+        slug: (studio?.slug as string | null) ?? '',
+      },
+      ...(p.reciboId ? { resource: { type: 'recibo', id: p.reciboId } } : {}),
+      dedupKey: `pago-sin-entregar:${p.pago}`,
+    });
+  } catch (e) {
+    console.error('[notifications] emitirPagoSinEntregar:', e instanceof Error ? e.message : e);
   }
 }
 

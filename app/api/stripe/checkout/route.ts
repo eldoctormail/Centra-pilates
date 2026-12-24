@@ -22,6 +22,8 @@ import {
   type PeticionCheckout,
 } from '@/lib/billing/sesion-checkout';
 import { claveCheckoutPlanModoA } from '@/lib/billing/clave-checkout-embebido';
+import { cerrarCobrosAnterioresDeCuota } from '@/lib/billing/cuota-un-solo-cobro';
+import { cobrosDeApp } from '@/lib/billing/cuota-un-solo-cobro-servidor';
 import { cobroCuotaOnline } from '@/lib/billing/cobro-cuota-online';
 import { CODIGO_PAGO_EN_CURSO, esErrorDeIdempotencia, mensajePagoEnCurso } from '@/lib/billing/pago-en-curso';
 import { resolverDescuentoCheckout } from '@/lib/billing/descuento-checkout';
@@ -149,6 +151,8 @@ export async function POST(req: NextRequest) {
     // este campo se IGNORA y se ofrece solo tarjeta — ver `tipoPlanCobrado` y
     // lib/billing/bizum-permitido.ts.
     bizum?: boolean;
+    /** «Ofrece Bizum si el estudio lo tiene»: nadie lo ha elegido, así que sin él se sigue con tarjeta. */
+    bizumSiHay?: boolean;
     // P-2 (auditoría 58ª): prueba de que la persona marcó la casilla legal
     // ANTES de pagar. Solo se exige (ver `exigeAceptacionExplicita`) cuando el
     // estudio reescribió su política de privacidad o sus términos -- para el
@@ -317,6 +321,9 @@ export async function POST(req: NextRequest) {
   // Con clase concreta (P06): cuándo caduca la sesión, sacado del cierre de la reserva de la clase.
   let expiraPorClase: number | null = null;
   const metadata: Record<string, string> = { studioId: body.studioId };
+  /** El correo de una invitada que ha confirmado que es suyo, para su cuota. */
+  let emailConfirmadoDeCuota: string | null = null;
+  let volverAMirarSusCuotas: (() => ReturnType<typeof cobroCuotaOnline>) | null = null;
   // Lo que el formulario puede cambiar sin ser otro intento (teléfono, sitio, la
   // pestaña del widget, el `?ref=`…). NO va al crear la sesión: con la misma clave
   // de idempotencia, Stripe exige parámetros idénticos y contestaba
@@ -477,6 +484,7 @@ export async function POST(req: NextRequest) {
         if (!usuario) {
           return conCorsWidget(req, NextResponse.json({ error: 'Iniciá sesión para comprar.' }, { status: 401 }));
         }
+        emailConfirmadoDeCuota = usuario.email?.toLowerCase() ?? null;
         socioId = await socioAutenticado(usuario.userId, body.studioId);
         if (!socioId) {
           return conCorsWidget(req, NextResponse.json({ error: 'No autorizado' }, { status: 403 }));
@@ -539,10 +547,17 @@ export async function POST(req: NextRequest) {
     // Cobro proporcional del primer mes (opción del estudio, apagada de serie): el MISMO motor que el
     // panel. El servidor recalcula; lo que la alumna vio solo se compara. Va ANTES del código de descuento
     // (que se aplica sobre la parte que de verdad se cobra) y de la matrícula (que no se prorratea).
-    const cobroCuota = await cobroCuotaOnline(admin, {
+    // Sin ficha, una cuota solo se vende al correo que ha demostrado ser suyo: la sesión tiene que ser de ESE correo.
+    const emailVerificado = !socioId && plan.tipo === 'MENSUAL' && !!socioEmail
+      && (await verificarUsuarioSupabase(req))?.email.toLowerCase() === socioEmail;
+    if (emailVerificado) emailConfirmadoDeCuota = socioEmail;
+    // Fuera de la función: dentro, TypeScript deja de saber que studioId y planId vienen rellenos.
+    const entradaCuota = {
       studioId: body.studioId, planId: body.planId, plan: { tipo: plan.tipo as string, precio: Number(plan.precio), periodicidad_meses: plan.periodicidad_meses as number | null },
-      socioId, conSesion: !!body.sesionId, conRecibo: !!body.reciboId,
-    });
+      socioId, email: socioEmail, emailVerificado, conSesion: !!body.sesionId, conRecibo: !!body.reciboId,
+    };
+    volverAMirarSusCuotas = () => cobroCuotaOnline(admin, entradaCuota);
+    const cobroCuota = await volverAMirarSusCuotas();
     if (cobroCuota.tipo === 'rechazo') {
       return conCorsWidget(req, NextResponse.json(
         { error: cobroCuota.error, codigo: cobroCuota.codigo },
@@ -559,6 +574,8 @@ export async function POST(req: NextRequest) {
     concepto = plan.nombre;
     tipoPlanCobrado = (plan.tipo as string | null | undefined) ?? null;
     metadata.planId = body.planId;
+    // Marca de cuota: al abrir un cobro de cuota se caducan las demás de la misma persona, sean del plan que sean.
+    if (plan.tipo === 'MENSUAL') metadata.cuota = '1';
 
     // Auditoría vs Momence: canje de código de descuento, solo en compra de
     // plan. El servidor SIEMPRE recalcula — el texto del código es lo único
@@ -766,6 +783,22 @@ export async function POST(req: NextRequest) {
     return conCorsWidget(req, NextResponse.json({ error: 'Conectá tu cuenta de Stripe desde Configuración → Integraciones antes de cobrar.' }, { status: 409 }));
   }
 
+  // Una cuota, un solo cobro (I-033). Aquí, antes de reservar matrícula o plaza: si ya pagó una y aún no se ha
+  // entregado, no se abre otra. Las demás abiertas se caducan al final, ya creada la que se devuelve.
+  const esCobroDeCuota = !body.reciboId && !!body.planId && tipoPlanCobrado === 'MENSUAL';
+  const otrosCobrosDeCuota = (sesionActual: string | null) => cerrarCobrosAnterioresDeCuota(stripe.checkout.sessions, admin, {
+    cuenta: studio.stripe_account_id!, studioId: body.studioId!, planId: body.planId!, socioId: socioId ?? null,
+    emailVerificado: emailConfirmadoDeCuota, cobroActual: sesionActual,
+    app: cobrosDeApp(admin, stripe, studio.stripe_account_id!, body.studioId!),
+  });
+  const respuestaCuotaSinCobro = (previo: 'ya-pagada' | 'no-se-sabe') => conCorsWidget(req, previo === 'ya-pagada'
+    ? NextResponse.json({ error: MENSAJE_COMPRA_YA_PAGADA, codigo: 'ya-pagado' }, { status: 409 })
+    : NextResponse.json({ error: MENSAJE_SESION_PREVIA_SIN_COMPROBAR }, { status: 503 }));
+  if (esCobroDeCuota) {
+    const previo = await otrosCobrosDeCuota(null);
+    if (previo !== 'libre') return respuestaCuotaSinCobro(previo);
+  }
+
   // P-1 (auditoría 26ª pasada): la matrícula se cobra la PRIMERA vez que esta
   // socia contrata un plan aquí — nunca sobre el código de descuento (ese es
   // del plan, no de esta venta aparte).
@@ -849,7 +882,10 @@ export async function POST(req: NextRequest) {
   // ocultan el botón (lib/billing/bizum-permitido.ts).
   // En la hoja incrustada no va Bizum: exige salir a la app del banco, y la hoja
   // es justo para no salir. Quien quiera Bizum tiene el enlace de siempre.
-  const conBizum = !incrustado && ofrecerBizum(body.bizum === true, tipoPlanCobrado);
+  // Se pregunta a Stripe solo si alguien lo pide: pedir Bizum sin tenerlo activo en la cuenta CONECTADA tumba
+  // la sesión ENTERA, tarjeta incluida (lib/billing/bizum-activo.ts).
+  const conBizum = !incrustado && ofrecerBizum(body.bizum === true || body.bizumSiHay === true, tipoPlanCobrado)
+    && await bizumActivo(stripe, studio.stripe_account_id);
   // P16: la tarjeta se guarda para cobros automáticos SOLO si hace falta (la cuota). Antes se pedía para todo.
   const guardado = usoFuturoCheckoutHospedado({ tipoPlan: tipoPlanCobrado, esReciboDeRenovacion: reciboEsRenovacion, tieneSuscripcion: reciboTieneSuscripcion });
   if (guardado.avisar) {
@@ -857,13 +893,9 @@ export async function POST(req: NextRequest) {
       level: 'warning', tags: { area: 'cobros' }, extra: { studioId: body.studioId, reciboId: body.reciboId ?? null },
     });
   }
-  // Pedir Bizum sin comprobar que la cuenta CONECTADA lo tiene `active` tumba
-  // la sesión ENTERA (Stripe rechaza el `create` si cualquier método pedido
-  // no está activo) -- también la tarjeta, que sí funcionaría. Confirmado en
-  // producción (2026-09-12): "The payment method type provided: bizum is
-  // invalid" dejaba a la alumna sin poder pagar de ninguna forma. Ver
-  // lib/billing/bizum-activo.ts.
-  if (conBizum && !(await bizumActivo(stripe, studio.stripe_account_id))) {
+  // Sin Bizum activo, quien ha pulsado «Pagar con Bizum» (`bizum`) lee por qué; quien solo venía a pagar
+  // (`bizumSiHay`) sigue con tarjeta. Antes las dos cosas llegaban igual y el estudio sin Bizum no vendía.
+  if (!conBizum && !incrustado && ofrecerBizum(body.bizum === true, tipoPlanCobrado)) {
     // La plaza de matrícula ya está reservada y aquí no nace ningún cobro.
     if (cupoMatriculaReservado) {
       await liberarCupoMatricula(admin, cupoMatriculaReservado.planId, cupoMatriculaReservado.studioId);
@@ -1316,6 +1348,30 @@ export async function POST(req: NextRequest) {
         return conCorsWidget(req, reciboDesaparecido
           ? NextResponse.json({ error: 'Este recibo ya no está pendiente de cobro, o se está cobrando ahora mismo.' }, { status: 409 })
           : NextResponse.json({ error: 'No se pudo iniciar el cobro. Intentalo de nuevo.' }, { status: 500 }));
+      }
+    }
+
+    if (esCobroDeCuota) {
+      const previo = await otrosCobrosDeCuota(session.id);
+      // La anterior pudo entregarse entre la primera comprobación y esta: se vuelve a mirar lo que ya tiene.
+      const yaTiene = previo === 'libre' ? await volverAMirarSusCuotas?.() : null;
+      if (previo !== 'libre' || yaTiene?.tipo === 'rechazo') {
+        // Su URL no llega a entregarse; se cierra además para devolver ya la plaza y la matrícula.
+        try {
+          const e = await stripe.checkout.sessions.expire(session.id, undefined, {
+            stripeAccount: studio.stripe_account_id, idempotencyKey: `checkout-expirar-${session.id}`,
+          });
+          if (e.status === 'expired') {
+            if (plaza) await liberarPlazaPorRef(admin, session.id);
+            await devolverMatriculaDeSesion(session.id);
+          }
+        } catch (errExpirar) {
+          console.error('[stripe/checkout] no se pudo cerrar la sesión de cuota descartada', session.id, errExpirar);
+        }
+        if (previo !== 'libre') return respuestaCuotaSinCobro(previo);
+        if (yaTiene?.tipo === 'rechazo') {
+          return conCorsWidget(req, NextResponse.json({ error: yaTiene.error, codigo: yaTiene.codigo }, { status: yaTiene.status }));
+        }
       }
     }
 

@@ -4,6 +4,32 @@
 
 import { correoTentare, TENTARE } from './plantilla.ts';
 
+export function correoBajaProgramada(p: {
+  estudioNombre: string;
+  /** La suscripción es de una cadena: la baja afecta a todas sus sedes. */
+  cadena?: boolean;
+  /** Ya formateada. Ausente = Stripe no la ha dado. */
+  fecha: string | null;
+  urlSuscripcion: string;
+}): string {
+  const hasta = p.fecha ? `hasta el ${p.fecha}` : 'hasta el final del periodo ya pagado';
+  return correoTentare({
+    preheader: `Seguís teniendo todo ${hasta}`,
+    antetitulo: 'Tu suscripción',
+    titular: 'Baja programada',
+    parrafos: [
+      p.cadena
+        ? `Programaste la baja de la suscripción de tu cadena: afecta a todas sus sedes. Seguís teniendo todo ${hasta}.`
+        : `Programaste la baja de la suscripción de ${p.estudioNombre}. Seguís teniendo todo ${hasta}.`,
+      'No habrá más renovaciones. Si queda algún importe pendiente (una factura sin pagar o un cambio de plan o complemento de este periodo), se cobrará igualmente.',
+      'Podés reactivarla sin coste antes de esa fecha.',
+    ],
+    boton: { href: p.urlSuscripcion, texto: 'Ver mi suscripción' },
+    acento: TENTARE.alerta,
+    motivo: `Te escribimos porque sos el propietario de ${p.estudioNombre} en Centra.`,
+  });
+}
+
 export function correoFalloPagoSaas(p: {
   estudioNombre: string;
   plan: string;

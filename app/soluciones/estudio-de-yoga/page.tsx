@@ -13,7 +13,6 @@ import {
   TablaSolucion,
 } from '@/components/soluciones/LandingSolucion';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
-import { AgendaDia, PanelCobros } from '@/components/web/home/piezas';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import { conComplementoSustituciones, respuestaCuantoCuesta } from '@/lib/landing/founding-gratis';
 
@@ -78,23 +77,16 @@ export default function EstudioDeYogaPage() {
   return (
     <SolucionShell path={PATH}>
       <HeroSolucion
+        path={PATH}
         miga="Estudio de yoga"
         busqueda="Software para estudios de yoga"
         titular={<>Tu estudio de yoga, sin perseguir reservas ni cuotas.</>}
         entrada={<>Tus clientes reservan desde una app con el nombre de tu estudio, los packs y las mensualidades se cobran solos y la lista de espera llena el hueco de quien cancela. Hatha, vinyasa, yin o prenatal: cada estilo con su horario, su aforo y su precio.</>}
-        foto={{
-          src: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.webp',
-          srcAvif: '/landing/fotos-aportadas/alumna-con-movil-y-esterilla-de-yoga-864.avif',
-          alt: 'Cliente sonriendo con el celular y una esterilla de yoga',
-          ancho: 864,
-          alto: 1080,
-          encuadre: '50% 20%',
-        }}
         avisos={[
           { etiqueta: 'Reserva · Vinyasa 19:30', estado: 'Confirmada', texto: 'Ana reservó desde la app' },
           { etiqueta: 'Mensualidad de octubre', estado: 'Cobrada', texto: 'Con su tarjeta guardada' },
         ]}
-        pieFoto="Cliente con el celular y una esterilla de yoga, con dos avisos de ejemplo de Centra: una reserva confirmada en una clase de vinyasa y una mensualidad cobrada."
+        pieFoto="Dos mujeres meditan en una clase de yoga, con dos avisos de ejemplo de Centra: una reserva confirmada en una clase de vinyasa y una mensualidad cobrada."
       />
 
       <ResumenSolucion
@@ -121,9 +113,8 @@ export default function EstudioDeYogaPage() {
       />
 
       <FilaProducto
-        eyebrow="Horario por estilos"
         titulo="Cada estilo con su horario, su aforo y sus reglas"
-        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos clientes en lista de espera.', contenido: <AgendaDia /> }}
+        pantalla={{ foto: 'productoCalendario', alt: 'Calendario semanal del panel de Centra con datos de ejemplo: las clases de cada día con su instructor y sus lugares' }}
         puntos={[
           'Series semanales que programás una vez',
           'Talleres y clases especiales con su propio precio',
@@ -136,9 +127,8 @@ export default function EstudioDeYogaPage() {
 
       <FilaProducto
         invertida
-        eyebrow="Packs y mensualidades"
         titulo="Clase suelta, pack y mensualidad, a la vez"
-        pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado, quién se reintenta solo y las próximas cuotas.', contenido: <PanelCobros completo /> }}
+        pantalla={{ foto: 'productoCobros', alt: 'Pantalla de cobros del panel de Centra con datos de ejemplo: lo cobrado este mes, lo pendiente y las próximas cuotas' }}
         puntos={[
           'Mensualidades con o sin límite de clases a la semana',
           'Packs con caducidad, que podés ampliar en lote si cerrás en agosto',
@@ -162,9 +152,8 @@ export default function EstudioDeYogaPage() {
       />
 
       <FilaProducto
-        eyebrow="App con tu marca"
         titulo="Tu estudio, en la pantalla de inicio de tus clientes"
-        pieza={{ descripcion: 'Mi plan en la app de un cliente, en un iPhone: su pack con las sesiones que le quedan, su próxima clase, la tienda y sus recibos.', contenido: <AppAlumna captura="miPlan" />, movil: true }}
+        pieza={{ descripcion: 'Mi plan en la app de un cliente, en un iPhone: su pack con las sesiones que le quedan, su próxima clase, la tienda y sus recibos.', contenido: <AppAlumna captura="miPlan" /> }}
         puntos={[
           'En todos los planes, también en el gratuito',
           'Avisos de sus reservas y de la lista de espera',
@@ -177,9 +166,8 @@ export default function EstudioDeYogaPage() {
 
       <FilaProducto
         invertida
-        eyebrow="Tus clientes"
         titulo="Saber quién viene y qué necesita"
-        captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientes del panel de Centra con datos de muestra: filtros por estado y una fila por cliente con su plan, su saldo, su última clase y avisos', ancho: 1110, alto: 489 }}
+        pantalla={{ foto: 'productoClientes', alt: 'Listado de clientes del panel de Centra con datos de ejemplo: el plan de cada persona, lo que le queda, su última clase y la próxima' }}
         puntos={[
           'Asistencia, pack e historial de cada cliente',
           'Ficha de salud con lesiones y adaptaciones, visible solo para quien debe verla',
@@ -195,6 +183,7 @@ export default function EstudioDeYogaPage() {
       <FaqSolucion titulo="Preguntas sobre Centra para estudios de yoga" items={faq()} />
 
       <CierreSolucion
+        path={PATH}
         titulo="Probalo con tu estudio de yoga."
         texto="Montá tu horario, tus packs y tu app en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />

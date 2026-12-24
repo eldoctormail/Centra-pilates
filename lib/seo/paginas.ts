@@ -484,8 +484,9 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     // 2: la palabra que falta en el título es justo la que más se busca. El h1
     // ya decía «Software de gestión para estudios de Pilates». La marca vuelve
     // al final: unos dos de cada tres clics de la home llegan buscando «tentare».
+    // 24-dic-2026: entra «Barre» (petición del fundador) y «en España» pasa a decirlo la descripción: los dos no caben en 60 caracteres.
     path: '/',
-    titulo: `Software de gestión para Pilates y yoga en ${ES ? 'España' : 'Argentina'} | Centra`,
+    titulo: 'Software de gestión para Pilates, Yoga y Barre | Centra',
     descripcion:
       `Software para estudios de Pilates Reformer, yoga y barre en ${ES ? 'España' : 'Argentina'}: reservas por sala, lugares fijos, packs, cuotas, cobros y app propia. Empezá gratis.`,
     grupo: 'home',
@@ -493,7 +494,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     prioridad: 1,
     changeFrequency: 'weekly',
     relacionadas: ['/funcionalidades', '/precios', '/comparativa', '/soluciones/programa-de-gestion-para-estudio-de-pilates'],
-    actualizado: '2026-12-21',
+    actualizado: '2026-12-24',
   },
   {
     path: '/precios',
