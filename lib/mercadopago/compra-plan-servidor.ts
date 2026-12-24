@@ -51,6 +51,7 @@ import { caducidadDeCompra } from './caducidad.ts';
 import { ofertaVigente, precioVigente } from '../planes/oferta.ts';
 import { hoyEnEstudio } from '../utils.ts';
 import type { PlanTarifa } from '../types.ts';
+import { compraPagaLaClase, MENSAJES_PLAZA } from '../reservas/plaza-antes-de-cobrar.ts';
 import { cubreEnCompra } from '@/lib/tipos-clase/taller';
 export { caducidadDeCompra } from './caducidad.ts';
 
@@ -174,7 +175,10 @@ export async function decidirCompraDePlan(
   const spotId = sesionId ? (p.spotId || null) : null;
   let cierreClase: Date | null = null;
   if (sesionId) {
-    const clase = await comprobarClase(admin, { studioId: p.studioId, planId: p.planId, socioId, email, sesionId, spotId });
+    const clase = await comprobarClase(admin, {
+      studioId: p.studioId, planId: p.planId, socioId, email, sesionId, spotId,
+      conCompra: compraPagaLaClase({ tipo: plan.tipo as string, sesiones: plan.sesiones as number | null }),
+    });
     if (!clase.ok) return { ok: false, rechazo: clase.rechazo };
     cierreClase = clase.cierre;
   }
@@ -265,7 +269,7 @@ export async function decidirCompraDePlan(
  */
 async function comprobarClase(
   admin: SupabaseClient,
-  p: { studioId: string; planId: string; socioId: string | null; email: string | null; sesionId: string; spotId: string | null },
+  p: { studioId: string; planId: string; socioId: string | null; email: string | null; sesionId: string; spotId: string | null; conCompra: boolean },
 ): Promise<{ ok: true; cierre: Date } | { ok: false; rechazo: Rechazo }> {
   const no = (status: number, error: string, codigo?: string) => ({ ok: false as const, rechazo: { status, error, ...(codigo ? { codigo } : {}) } });
   const { data: sesion, error } = await admin
@@ -278,7 +282,9 @@ async function comprobarClase(
   if (new Date(inicio).getTime() <= Date.now()) return no(409, 'Esta clase ya ha empezado');
   const tipoClaseId = (sesion.tipo_clase_id as string | null) ?? null;
 
-  const { data: tiposDelPlan } = await admin.from('plan_tipos_clase').select('tipo_clase_id').eq('plan_id', p.planId);
+  const { data: tiposDelPlan, error: errTiposDelPlan } = await admin.from('plan_tipos_clase').select('tipo_clase_id').eq('plan_id', p.planId);
+  // Sin poder leer qué cubre el plan no se cobra: podría venderse algo que no paga esta clase.
+  if (errTiposDelPlan) return no(503, MENSAJES_PLAZA.error, 'error');
   if (!cubreEnCompra((tiposDelPlan ?? []).map(t => t.tipo_clase_id as string), tipoClaseId)) {
     return no(400, 'Este plan no cubre el tipo de esta clase');
   }
@@ -300,6 +306,7 @@ async function comprobarClase(
 
   const plaza = await comprobarPlazaAntesDeCobrar(admin, {
     studioId: p.studioId, sesionId: p.sesionId, socioId: p.socioId, email: p.email, spotId: p.spotId,
+    conCompra: p.conCompra,
   });
   if (!plaza.ok) {
     return {
