@@ -141,7 +141,7 @@ ${ESTADOS}
 
 «Activa» NO significa «pagando». Activa es quien puede reservar ahora o ha venido hace poco (ver arriba): puede tener el pack a cero y seguir activa. Quien tiene una cuota o un pack vigente con el que reservar es conPlanOBonoParaReservar en contar_alumnas, y es otra cifra: decilas por separado («16 activas; 12 con cuota o pack vigente»), nunca como si una contuviera a la otra. No digas «pagando», «de pago» ni «que pagan» salvo con datos de cobros (facturacion_del_periodo dice cuántos clientes pagaron en un periodo).
 
-Sin venir: un cliente lleva «sin venir» cuando han pasado más de 30 días desde su última clase a la que vino, o desde su alta si nunca ha venido. Las interesadas no cuentan (nunca han venido). Es la cifra «Sin venir 30d» del Resumen.
+Sin venir: un cliente lleva «sin venir» cuando han pasado más de 30 días desde su última clase a la que vino, o desde su alta si nunca ha venido. Solo cuentan los clientes activos (ni bajas ni interesadas). Es la cifra «Sin venir 30d» del Resumen.
 
 Situación de un recibo (cómo se lee cualquier cifra de dinero):
 - Cobrado: entró el dinero. Cuenta en el día en que se cobró, neto de lo que se haya devuelto.
