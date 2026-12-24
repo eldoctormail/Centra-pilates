@@ -1116,6 +1116,8 @@ export async function fetchPublicStudioData(
     reservarLogoHorizontal: temaPublicado?.reservarLogoHorizontal === true,
     reservarFotoAncha: temaPublicado?.reservarFotoAncha === true,
     reservarSinDescripcion: temaPublicado?.reservarSinDescripcion === true,
+    reservarSinInstructor: temaPublicado?.reservarSinInstructor === true,
+    reservarFiltroDesplegable: temaPublicado?.reservarFiltroDesplegable === true,
     reservarTitular: temaPublicado?.reservarTitular ?? null,
     reservarSubtitulo: temaPublicado?.reservarSubtitulo ?? null,
     reservarCta: temaPublicado?.reservarCta ?? null,
@@ -3105,6 +3107,8 @@ export async function topesDeReservaTS(admin: SupabaseClient, p: {
  */
 export async function comprobarPlazaAntesDeCobrar(admin: SupabaseClient, p: {
   studioId: string; sesionId: string; socioId: string | null; email: string | null; spotId: string | null;
+  /** Lo que va a comprar pagará esta clase (`compraPagaLaClase`): con la cuota de baja, es lo que le deja pagarla. */
+  conCompra: boolean;
 }): Promise<PlazaAntesDeCobrar> {
   try {
     const { data: ses } = await admin.from('sesiones').select('inicio, tipo_clase_id')
@@ -3162,7 +3166,7 @@ export async function comprobarPlazaAntesDeCobrar(admin: SupabaseClient, p: {
     };
     const [conDerecho, paraReservar, topes] = await Promise.all([
       evaluar({ exigir_entitlement: true, saltar_gate_impago: false, permite_lista_espera: permiteListaEspera, spot_id: p.spotId ?? null }),
-      evaluar({ exigir_entitlement: false, saltar_gate_impago: false, permite_lista_espera: permiteListaEspera, spot_id: p.spotId ?? null, requiere_aprobacion: false }),
+      evaluar({ exigir_entitlement: false, saltar_gate_impago: false, permite_lista_espera: permiteListaEspera, spot_id: p.spotId ?? null, requiere_aprobacion: false, con_compra: p.conCompra }),
       topesDeReservaTS(admin, {
         studioId: p.studioId, socioId, sesionId: p.sesionId, inicioISO: ses.inicio as string,
         maxSimultaneas: pol.maxSimultaneas, maxPorDia: pol.maxPorDia, pendientesCuentan: pol.pendientesCuentanParaTope,

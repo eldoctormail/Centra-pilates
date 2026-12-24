@@ -174,7 +174,7 @@ async function conPlazaReal(admin: SupabaseClient, studioId: string, socioId: st
   const out: Clase[] = [];
   for (let i = 0; i < cand.length; i += 8) {
     const trozo = cand.slice(i, i + 8);
-    const rs = await Promise.all(trozo.map((c) => comprobarPlazaAntesDeCobrar(admin, { studioId, sesionId: c.sesionId, socioId, email: null, spotId: null })));
+    const rs = await Promise.all(trozo.map((c) => comprobarPlazaAntesDeCobrar(admin, { studioId, sesionId: c.sesionId, socioId, email: null, spotId: null, conCompra: true })));
     trozo.forEach((c, k) => { const r = rs[k]; if (r.ok || !SIN_PLAZA.has(r.codigo)) out.push(c); });
   }
   return out;
@@ -200,7 +200,7 @@ async function ofrecerPago(admin: SupabaseClient, c: { studioId: string; socia: 
   const nada = (motivo: string): OfertaPago => ({ tipo: 'no-disponible', motivo });
   // Centra: el enlace de pago del chat abre el checkout de Stripe; con Mercado Pago no se ofrece y se reserva desde la app.
   if (CON_MERCADOPAGO) return nada('Esta clase se paga desde la app del estudio.');
-  const plaza = await comprobarPlazaAntesDeCobrar(admin, { studioId: c.studioId, sesionId, socioId: c.socia.id, email: null, spotId: null });
+  const plaza = await comprobarPlazaAntesDeCobrar(admin, { studioId: c.studioId, sesionId, socioId: c.socia.id, email: null, spotId: null, conCompra: true });
   if (!plaza.ok) return nada(plaza.error);
   const [{ data: ses }, { data: planRows }] = await Promise.all([
     admin.from('sesiones').select('tipo_clase_id, precio_puntual').eq('id', sesionId).eq('studio_id', c.studioId).maybeSingle(),
@@ -250,7 +250,7 @@ function puertos(admin: SupabaseClient, e: EntradaReservas, estudio: { nombre: s
     async permiteEspera(sesionId) {
       // La misma regla que aplica el motor al reservar (override por tipo de clase sobre el ajuste del estudio): se pregunta
       // con la comprobación común y no con una copia de la regla.
-      const r = await comprobarPlazaAntesDeCobrar(admin, { studioId: e.studioId, sesionId, socioId: socia.id, email: null, spotId: null });
+      const r = await comprobarPlazaAntesDeCobrar(admin, { studioId: e.studioId, sesionId, socioId: socia.id, email: null, spotId: null, conCompra: true });
       return !r.ok && r.codigo === 'llena-con-espera';
     },
     async solicitarFija(sesionId) {
