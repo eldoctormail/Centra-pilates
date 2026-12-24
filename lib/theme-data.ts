@@ -18,6 +18,7 @@
 import { cache } from 'react';
 import { invalidarCatalogoPublico } from '@/lib/cache/catalogo-estudio';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
+import { e2eSinBaseDeDatos } from '@/lib/e2e-sin-base';
 import {
   resolveTheme,
   themeDraftSchema,
@@ -75,6 +76,9 @@ function sanearFavicon(theme: ThemeConfig, studioId: string): ThemeConfig {
 
 /** Tema PUBLICADO de un estudio (runtime). Fallback: preset viejo → default. */
 export const getThemePublicado = cache(async (studioId: string): Promise<ThemeConfig> => {
+  // La suite E2E sin base de datos ya acababa en este mismo tema, pero tras los reintentos del cliente en las dos
+  // lecturas (~14 s por carga de /reservar). Con una base de verdad se lee siempre.
+  if (e2eSinBaseDeDatos({ E2E_TEST: process.env.E2E_TEST, NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL })) return DEFAULT_THEME;
   const admin = getSupabaseAdmin();
   if (!admin || !studioId) return DEFAULT_THEME;
   const { data } = await admin
@@ -85,6 +89,18 @@ export const getThemePublicado = cache(async (studioId: string): Promise<ThemeCo
   if (data?.config_published) return sanearFavicon(resolveTheme(data.config_published), studioId);
   return themeDesdePreset(admin, studioId);
 });
+
+/**
+ * El publicado, para un formulario que va a guardar encima: si la lectura falla,
+ * lanza. Devolver el de fábrica aquí haría que «Guardar» borrase lo del estudio.
+ */
+export async function getThemePublicadoEstricto(studioId: string): Promise<ThemeConfig> {
+  const admin = getSupabaseAdmin();
+  if (!admin || !studioId) throw new Error('TEMA_SIN_ADMIN');
+  const { error } = await admin.from('studio_theme').select('studio_id').eq('studio_id', studioId).maybeSingle();
+  if (error) throw new Error(`TEMA_LEER: ${error.message}`);
+  return getThemePublicado(studioId);
+}
 
 /** Tema BORRADOR de un estudio (editor/preview). Fallback: publicado → preset → default. */
 export const getThemeBorrador = cache(async (studioId: string): Promise<ThemeConfig> => {

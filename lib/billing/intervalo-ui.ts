@@ -25,6 +25,11 @@ export function precio(n: number, sep: string = ' '): string {
   return conMoneda(euros(n), sep);
 }
 
+/** Como `euros`, con céntimos solo si los hay: «63,20» o «632». */
+export function eurosExactos(n: number): string {
+  return Number.isInteger(n) ? euros(n) : n.toLocaleString(LOCALE_MONEDA, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: n >= 1000 });
+}
+
 /** Lo que se cobra cada vez: el mes, o el año entero por adelantado. */
 export function importeDe(precioMes: number, intervalo: IntervaloUi): number {
   return intervalo === 'anual' ? precioAnual(precioMes) : precioMes;

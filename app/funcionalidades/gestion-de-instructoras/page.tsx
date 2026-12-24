@@ -165,8 +165,9 @@ export default function InstructorasPage() {
       </Seccion>
 
       <CierreCta
+        path={PATH}
         titulo="Sacá de tu cabeza el horario de tu equipo"
-        body="Da de alta a tus instructores con su disponibilidad y deja de ser el único sitio donde vive esa información."
+        body="Da de alta a tus instructores con su disponibilidad y dejá de ser el único sitio donde vive esa información."
       />
     </FeatureShell>
   );

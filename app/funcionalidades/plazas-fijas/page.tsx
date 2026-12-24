@@ -222,6 +222,7 @@ export default function PlazasFijasPage() {
       </Seccion>
 
       <CierreCta
+        path={PATH}
         titulo="Deja de anotar a mano a las de siempre"
         body="Dales su lugar una vez y olvidate: Centra se lo reserva cada semana, con tus reglas."
       />

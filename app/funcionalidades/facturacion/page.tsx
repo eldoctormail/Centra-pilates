@@ -149,6 +149,7 @@ export default function FacturacionPage() {
       </Seccion>
 
       <CierreCta
+        path={PATH}
         titulo="Deja de reconstruir el año en enero"
         body="Factura desde el primer euro con numeración legal correlativa, y llega a la gestoría con los números ya hechos."
       />

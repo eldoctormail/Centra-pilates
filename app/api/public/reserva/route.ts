@@ -39,6 +39,8 @@ export async function POST(req: NextRequest) {
     pruebaPlanId?: string;
     /** Cuentas familiares: reservar o cancelar POR una persona a cargo de quien firma el JWT (lib/familia). */
     paraSocioId?: string | null;
+    /** `'app'` = reserva desde la app de la alumna. */
+    origen?: string;
   } | null;
 
   if (!body?.studioId) {
@@ -111,6 +113,8 @@ export async function POST(req: NextRequest) {
       }
       const r = await crearReservaPublica({
         studioId: body.studioId, sesionId: body.sesionId, socioId, authUserId, spotId: body.spotId ?? null,
+        // La web y el widget mandan correo de confirmación; la app de la alumna ya avisa dentro (`origen: 'app'`).
+        correo: body.origen !== 'app',
       });
       // El rechazo lleva el CÓDIGO (por qué) y las ACCIONES (qué puede hacer ahora), derivadas del código en
       // `lib/student/reserva-acciones.ts`: quien pinte la pantalla no tiene que comparar la frase del error.

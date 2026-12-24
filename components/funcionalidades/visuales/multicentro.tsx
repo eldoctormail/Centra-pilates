@@ -102,10 +102,10 @@ export function InstructoraEnDosSedes() {
     >
       <div className="mc-dos" style={{ display: 'grid', gap: 14 }}>
         {[
-          { sede: SEDE_A, rol: 'Gerencia', tarifa: `${muestra(38)}/h`, dispo: 'Lunes a viernes, mañanas', c: '#214E36' },
-          { sede: SEDE_C, rol: 'Instructor', tarifa: `${muestra(32)}/h`, dispo: 'Martes y jueves, tardes', c: '#3E7C86' },
+          { sede: SEDE_A, rol: 'Gerencia', tarifa: `${muestra(38)}/h`, dispo: 'Lunes a viernes, mañanas' },
+          { sede: SEDE_C, rol: 'Instructor', tarifa: `${muestra(32)}/h`, dispo: 'Martes y jueves, tardes' },
         ].map((s) => (
-          <div key={s.sede} style={{ background: '#F4F9F6', border: '1px solid #E3EEE8', borderRadius: 14, padding: '17px 18px', borderTop: `3px solid ${s.c}` }}>
+          <div key={s.sede} style={{ background: '#F4F9F6', border: '1px solid #E3EEE8', borderRadius: 14, padding: '17px 18px' }}>
             <div style={{ fontSize: 15.5, fontWeight: 800, letterSpacing: '-.02em', marginBottom: 12 }}>{s.sede}</div>
             {[['Rol', s.rol], ['Tarifa', s.tarifa], ['Disponibilidad', s.dispo]].map(([k, v]) => (
               <div key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13.5, padding: '5px 0', borderTop: '1px solid #E3EEE8' }}>

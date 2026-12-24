@@ -83,6 +83,7 @@ export function FacturacionArgentina({ path }: { path: string }) {
       </Seccion>
 
       <CierreCta
+        path={path}
         titulo="Factura sin cambiar de pantalla"
         body="Conectá tu certificado de ARCA y emite la factura electrónica desde el mismo recibo que registra el cobro."
       />

@@ -193,6 +193,7 @@ export default function AutomatizacionesPage() {
       </Seccion>
 
       <CierreCta
+        path={PATH}
         titulo="Encendé dos reglas y olvidate"
         body="El recordatorio de clase ya va de serie. De las reglas, la de cliente ausente y la de pago pendiente son las que más se notan. El resto, cuando quieras."
       />

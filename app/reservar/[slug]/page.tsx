@@ -33,7 +33,11 @@ import { useSociaSession } from '@/lib/use-socia-session';
 import { PlanTarifa, type Reserva, type TipoPlan } from '@/lib/types';
 import { tieneEntitlementActivo, hayAlgoQueContratar, ERROR_SIN_PLAN, seArreglaComprando } from '@/lib/bono-logic';
 import { planesComprablesParaReservar, planCubreTipo } from '@/lib/reserva-planes-comprables';
-import { resolutorCobertura, precioDeCobertura, notaCobertura, textoCoberturaCorto, textoCoberturaListaEspera } from '@/lib/reservar/cobertura';
+import { resolutorCobertura, precioDeCobertura, notaCobertura, textoCoberturaCorto, textoCoberturaListaEspera, pagoPrevisto } from '@/lib/reservar/cobertura';
+import { consultarCoberturaPublica } from '@/lib/reservar/consultar-cobertura';
+import { useCoberturaConsultada } from '@/lib/reservar/use-cobertura-consultada';
+import { avisoDeEspera, vistaCobertura } from '@/lib/student/cobertura-reserva';
+import { seArreglaComprandoPorCodigo } from '@/lib/student/reserva-acciones';
 import {
   contarReservasActivasFuturas,
   aperturaPendiente, heredaOverride, instanteDeApertura, puedeReservarPorAntelacionMaxima, puedeReservarPorVentanaMinima,
@@ -85,6 +89,7 @@ import { estadoParaReservarPublico, piDeClientSecret, RETARDOS_POLL_MS, type Res
 import { LogoTentare } from '@/components/marca/logo-tentare';
 import { FichaClaseUnica } from '@/components/reserva/ficha-clase-unica';
 import { useCodigoDelCorreo } from '@/lib/student/codigo-del-correo';
+import { ConfirmarCorreoCuota } from '@/components/reserva/confirmar-correo-cuota';
 import { esApple } from '@/lib/student/enlaces-clase';
 import { cuandoCorto } from '@/lib/reservar/ficha-clase';
 import { esSinComprobar } from '@/lib/asistencia/sin-comprobar';
@@ -460,7 +465,7 @@ export default function ReservarPage() {
   // con el slug de semilla: siempre la misma para cada estudio, y la misma que
   // en la app.
   const heroFoto = imagenDeEstudio('portada', studio?.imagenBienvenidaUrl, slug);
-  const { socia, usuarioEmail, autenticado, segundoPaso, enviarEnlace, loginConPassword, logout, refrescar } = useSociaSession(slug);
+  const { socia, usuarioEmail, autenticado, isLoading: resolviendoSesion, segundoPaso, enviarEnlace, loginConPassword, logout, refrescar } = useSociaSession(slug);
   // Con la verificación en dos pasos activada y sin pasarla, el código se
   // escribe en la app del estudio (misma sesión) y se vuelve aquí mismo. El
   // servidor no le daría nada personal hasta entonces.
@@ -1068,6 +1073,10 @@ export default function ReservarPage() {
     }
   }, [overlayEmbebidoAbierto, slug]);
   // Callback estable para el calendario (su efecto interno lo lleva en deps).
+  const consultarCobertura = useCallback(
+    (sesionId: string) => consultarCoberturaPublica('', studio?.id ?? '', sesionId),
+    [studio?.id],
+  );
   const alCambiarFicha = useCallback(
     (abierta: boolean, slotId: string | null) => setFichaAbiertaSlotId(abierta ? slotId : null),
     [],
@@ -1162,6 +1171,10 @@ export default function ReservarPage() {
   // los packs» quita el filtro sin tocar la URL.
   const [verTodosLosPacks, setVerTodosLosPacks] = useState(false);
   const [codigoDescuento, setCodigoDescuento] = useState('');
+  // Comprar un plan sin ficha, lo que el servidor pide antes de cobrar. La edad, si el estudio no admite menores.
+  const [edadPorDeclarar, setEdadPorDeclarar] = useState<PlanTarifa | null>(null);
+  // Cuota comprada sin ficha: antes de cobrar se confirma el correo, para no vender una que no se puede entregar.
+  const [cuotaPorConfirmar, setCuotaPorConfirmar] = useState<PlanTarifa | null>(null);
 
   // `now` es estable entre ticks del reloj (viene de estado), así que esto no
   // necesita memo: solo cambia de identidad cuando cambia de verdad la hora.
@@ -1197,7 +1210,8 @@ export default function ReservarPage() {
       leadCompletedRef.current = true;
       trackEventoWidget(studio.id, 'lead_completed', {});
     }
-    if (!mounted || deepLinkHecho.current) return;
+    // Hasta saber si quien ha entrado tiene ficha: abrir antes la tomaba por nueva y le pedía el nombre, sin salida.
+    if (!mounted || resolviendoSesion || deepLinkHecho.current) return;
     const sesionDeepLink = searchParams.get('sesion');
     if (sesionDeepLink) {
       if (!sesiones.some(s => s.id === sesionDeepLink)) return; // esperar a que carguen
@@ -1226,7 +1240,7 @@ export default function ReservarPage() {
       openBooking('');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted, autenticado, sesiones, searchParams]);
+  }, [mounted, autenticado, resolviendoSesion, sesiones, searchParams]);
 
   // Link directo a un pack (`?pack=`): en cuanto la banda de packs está pintada, se lleva la vista a ella, una vez.
   // Si el pack no está a la venta, la banda no se filtra y tampoco se mueve nada: la página se ve como siempre.
@@ -1247,10 +1261,10 @@ export default function ReservarPage() {
   // en el paso 'login' (autenticado/socia se actualizan, pero nada vuelve a
   // llamar a openBooking() para decidir el siguiente paso).
   useEffect(() => {
-    if (bookingSesionId === null || loginStep !== 'login' || !autenticado) return;
+    if (bookingSesionId === null || loginStep !== 'login' || !autenticado || resolviendoSesion) return;
     openBooking(bookingSesionId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autenticado, socia]);
+  }, [autenticado, socia, resolviendoSesion]);
 
   // Retorno de Stripe tras comprar un plan (ver lib/billing/origen-pago.ts,
   // urlsDeRetorno: `${appUrl}/reservar/${slug}?compra=ok|cancelada`). Antes
@@ -1409,6 +1423,20 @@ export default function ReservarPage() {
   // vista, y el servidor decide si la persona puede estrenarla
   // (lib/billing/clase-prueba.ts): aquí nada es la puerta, todo es escaparate.
   const modoPrueba = searchParams.get('prueba') === '1';
+
+  // «Confirma tu plaza» (quien llega por los pasos, no por la ficha): antes de gastar nada se dice quién paga, con la
+  // misma consulta. La prueba no se consulta: su bono se concede al reservar.
+  const { estado: coberturaConfirm, recomprobar: recomprobarConfirm } = useCoberturaConsultada(
+    loginStep === 'confirm' && socia && bookingSesionId && !modoPrueba ? consultarCobertura : null, bookingSesionId ?? '',
+  );
+  const avisoEsperaConfirm = avisoDeEspera(coberturaConfirm);
+  // La clase en la que quien paga cambió al confirmar: hay que volver a tocar.
+  const [revisadaConfirm, setRevisadaConfirm] = useState<string | null>(null);
+  // Lo que se avisó al apuntarse a la espera: la pantalla de después no puede prometer lo contrario.
+  const [avisoApuntada, setAvisoApuntada] = useState<string | null>(null);
+  const revisandoRef = useRef(false);
+  // El «vuelve a confirmar» es de esa apertura: al cerrar o cambiar de clase se olvida.
+  if (revisadaConfirm && revisadaConfirm !== bookingSesionId) setRevisadaConfirm(null);
   const ofertasPrueba = useMemo(
     () => (modoPrueba ? planesTarifa.filter(p => p.activo && p.esPrueba === true).sort((a, b) => a.precio - b.precio) : []),
     [modoPrueba, planesTarifa],
@@ -1527,6 +1555,7 @@ export default function ReservarPage() {
             : notaCobertura(cobertura(s.tipoClaseId)),
           coberturaCorta: modoPrueba ? null : textoCoberturaCorto(cobertura(s.tipoClaseId)),
           coberturaTextoListaEspera: textoCoberturaListaEspera(cobertura(s.tipoClaseId)),
+          pagoPrevisto: modoPrueba ? null : pagoPrevisto(cobertura(s.tipoClaseId)),
         } satisfies ReservaSlot;
       });
   }, [sesionesRich, nowMs, configWidget, modoPrueba, ofertaPruebaPara, filtroTipo, filtroNivel, filtroHorario, filtroDias, filtroInstructor, filtroSala, busqueda, filtroObjetivo, miReservaPorSesion, ocupadasPorSesion, spotsActivosPorSala, spotsOcupadosPorSesion, cobertura, studio?.reservaAntelacionMaximaDias, studio?.reservaAntelacionHora]);
@@ -2471,6 +2500,20 @@ export default function ReservarPage() {
     }
   }
 
+  async function confirmarTrasRevisar() {
+    if (revisandoRef.current) return;
+    revisandoRef.current = true;
+    try {
+      const sigue = await recomprobarConfirm();
+      setRevisadaConfirm(sigue ? null : bookingSesionId);
+      if (!sigue) return;
+      setAvisoApuntada(avisoEsperaConfirm);
+      await handleConfirm();
+    } finally {
+      revisandoRef.current = false;
+    }
+  }
+
   // ── Reserva desde el calendario compartido ─────────────────────────────────
   // Requisito CLAVE del widget PÚBLICO: no romper el step-machine de acceso.
   //  · Socia lista (autenticada, con ficha, contrato firmado y gate OK) → reserva
@@ -2531,7 +2574,7 @@ export default function ReservarPage() {
     setAbrirFichaExterna(v => ({ slotId: slot.id, nonce: v.nonce + 1 }));
   }
 
-  async function handleContratarPlan(plan: PlanTarifa) {
+  async function handleContratarPlan(plan: PlanTarifa, correoConfirmado?: string) {
     setStripeError(null);
     // La vista previa del panel no vende: sin esto, `window.top` sacaba el PANEL
     // entero a Stripe (lib/reservar/vista-previa-sin-escrituras.ts).
@@ -2573,7 +2616,9 @@ export default function ReservarPage() {
           studioId: studio?.id,
           planId: plan.id,
           socioId: socia?.socioId ?? null,
-          socioEmail: socia?.email ?? null,
+          // Sin ficha, el correo solo viaja en la cuota y es el de la sesión: el servidor compara los dos.
+          socioEmail: socia?.email ?? (plan.tipo === 'MENSUAL' ? correoConfirmado ?? usuarioEmail : null),
+          ...(!socia && mayorDeEdadDecl ? { mayorDeEdad: true } : {}),
           socioNombre: socia?.nombre ?? 'Cliente',
           // P1 auditoría Momence: lead-id del widget, viaja en la metadata de
           // Stripe hasta entregarPlanComprado (ver origenLead ahí). Se pide a
@@ -2591,13 +2636,14 @@ export default function ReservarPage() {
           // no cabe dentro de su Payment Element. Mismo criterio que ya usa
           // `comprarConBizum` (lib/widget/usar-datos-widget.ts) para Modo B:
           // se ofrece para bonos y clases sueltas. En una CUOTA el botón no se
-          // pinta y, aunque llegara `bizum: true`, el servidor lo ignora y ofrece
+          // pinta y, aunque se pida, el servidor lo ignora y ofrece
           // solo tarjeta: Bizum no la deja guardada y la renovación del ciclo
           // siguiente no se cobraría sola (lib/billing/bizum-permitido.ts).
-          bizum: true,
+          // `bizumSiHay` y no `bizum`: aquí nadie ha elegido Bizum, y un estudio sin él tiene que poder cobrar.
+          bizumSiHay: true,
         }),
       });
-      const data = await res.json() as { url?: string; error?: string };
+      const data = await res.json() as { url?: string; error?: string; codigo?: string };
       if (data.url) {
         // Escapa del <iframe> del widget embebido: navegar la propia ventana
         // (window.location) mandaría el checkout de Stripe DENTRO del iframe
@@ -2610,6 +2656,11 @@ export default function ReservarPage() {
         // real), esto solo marca que la visitante LLEGÓ a intentar pagar.
         trackEventoWidget(studio?.id, 'checkout_started', { origen: origenDeVisita(slug, searchParams), socioId: socia?.socioId ?? null });
         (window.top ?? window).location.href = data.url;
+      } else if (data.codigo === 'confirma-correo') {
+        setEdadPorDeclarar(null);
+        setCuotaPorConfirmar(plan);
+      } else if (data.codigo === 'EDAD_NO_DECLARADA') {
+        setEdadPorDeclarar(plan);
       } else {
         setStripeError(data.error ?? 'Error al procesar el pago');
       }
@@ -2956,6 +3007,35 @@ export default function ReservarPage() {
         >
           {stripeError}
         </div>
+      )}
+      {edadPorDeclarar && !socia && (
+        <form
+          key={edadPorDeclarar.id}
+          onSubmit={e => { e.preventDefault(); void handleContratarPlan(edadPorDeclarar); }}
+          style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', alignItems: 'center' }}
+        >
+          <label style={{ width: '100%', display: 'flex', gap: 8, justifyContent: 'center', alignItems: 'flex-start', fontSize: 12, color: 'var(--portal-ink)', cursor: 'pointer' }}>
+            <input type="checkbox" required autoFocus checked={mayorDeEdadDecl} onChange={e => setMayorDeEdadDecl(e.target.checked)} />
+            <span style={{ maxWidth: 360 }}>
+              Tengo 18 años o más. {studio?.nombre ?? 'El estudio'} no admite menores; es una declaración tuya, no te pedimos ningún documento.
+            </span>
+          </label>
+          <button
+            type="submit"
+            disabled={stripeLoading !== null}
+            style={{ height: 40, padding: '0 16px', borderRadius: R.pillBtnXs, fontSize: 13, fontWeight: 600, cursor: 'pointer', border: '1px solid var(--portal-line)', background: 'var(--portal-surface)', color: 'var(--portal-ink)' }}
+          >
+            Continuar al pago
+          </button>
+        </form>
+      )}
+      {cuotaPorConfirmar && !socia && (
+        <ConfirmarCorreoCuota
+          planNombre={cuotaPorConfirmar.nombre}
+          radio={R.pillBtnXs}
+          enviar={(correo, captchaToken) => enviarEnlace(correo, undefined, captchaToken)}
+          onConfirmado={correo => { setCuotaPorConfirmar(null); void handleContratarPlan(cuotaPorConfirmar, correo); }}
+        />
       )}
       {/* Auditoría vs Momence: código de descuento, plegado por defecto.
           El precio final que se cobra siempre lo decide el servidor al
@@ -3467,7 +3547,7 @@ export default function ReservarPage() {
           La caja sigue siendo UNA, con el `order` del horario: la barra, la
           portada, la cabecera compacta del widget y las pestañas se mueven
           juntas. En el widget incrustado nada de esto cambia. */}
-      <div style={{ order: orden('horario'), position: 'relative', overflow: 'hidden', background: embedMode ? 'var(--portal-bg)' : undefined }}>
+      <div data-editor-seccion="horario" style={{ order: orden('horario'), position: 'relative', overflow: 'hidden', background: embedMode ? 'var(--portal-bg)' : undefined }}>
         {!embedMode && (portadaVisible ? (
           <PortadaReservar
             // Sin estudio todavía, sin foto: la de por defecto y luego la suya
@@ -3622,7 +3702,7 @@ export default function ReservarPage() {
           >
             <span>
               {pagoAviso === 'ok'
-                ? '¡Pago recibido! En unos segundos verás tu plan activo.'
+                ? '¡Pago recibido! Lo verás en tu cuenta cuando quede confirmado. Si no aparece, escribí al estudio antes de volver a pagar.'
                 : 'Pago cancelado — podés intentarlo de nuevo cuando quieras.'}
             </span>
             <button onClick={() => setPagoAviso(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: 16, lineHeight: 1 }} aria-label="Cerrar aviso">×</button>
@@ -3867,6 +3947,8 @@ export default function ReservarPage() {
                 direccionEstudio={studio?.direccion ?? null}
                 loading={!dataLoaded}
                 onReservar={handleReservarCalendario}
+                consultarCobertura={autenticado && socia ? consultarCobertura : undefined}
+                hrefOpciones={`/portal/${slug}/comprar`}
                 onCancelar={cancelarReserva}
                 onAceptarOferta={aceptarOfertaEspera}
                 cancelacionVentanaHoras={studio?.cancelacionVentanaHoras}
@@ -4242,7 +4324,7 @@ export default function ReservarPage() {
       {/* Con `?prueba=1` tampoco en la página completa (enlace/botón): la
           clase suelta a su precio competiría con la oferta de al lado. */}
       {!enVistaReserva && haySeccionBonos && (
-        <div id="bonos-membresias" style={{ order: orden('bonos'), borderTop: '1px solid var(--portal-surface-2)', padding: `${cq(30, 3.6, 50)} ${cq(20, 3.8, 48)}` }}>
+        <div id="bonos-membresias" data-editor-seccion="bonos" style={{ order: orden('bonos'), borderTop: '1px solid var(--portal-surface-2)', padding: `${cq(30, 3.6, 50)} ${cq(20, 3.8, 48)}` }}>
           {contenidoPlanes}
         </div>
       )}
@@ -4259,7 +4341,7 @@ export default function ReservarPage() {
 
           El título solo no basta: un encabezado sobre nada es peor que nada. */}
       {!enVistaReserva && !vistaUnica && seccionVisible('sobre') && textosReservar.sobreTexto && (
-        <div style={{ order: orden('sobre'), borderTop: '1px solid var(--portal-surface-2)', padding: `${cq(30, 3.6, 50)} ${cq(20, 3.8, 48)}` }}>
+        <div data-editor-seccion="sobre" style={{ order: orden('sobre'), borderTop: '1px solid var(--portal-surface-2)', padding: `${cq(30, 3.6, 50)} ${cq(20, 3.8, 48)}` }}>
           <div style={{ maxWidth: 720, marginInline: 'auto', textAlign: 'center' }}>
             {textosReservar.sobreTitulo && (
               <h2 style={{ fontFamily: serif, fontWeight: pesoTitular('normal'), fontSize: cq(22, 2.6, 34), lineHeight: 1.15, marginBottom: 14 }}>
@@ -4279,7 +4361,7 @@ export default function ReservarPage() {
       )}
 
       {!enVistaReserva && !vistaUnica && seccionVisible('cifras') && mereceBanda(cifras) && (
-        <div style={{ order: orden('cifras'), borderTop: '1px solid var(--portal-surface-2)', padding: `${cq(26, 3, 38)} ${cq(20, 3.8, 48)} 0` }}>
+        <div data-editor-seccion="cifras" style={{ order: orden('cifras'), borderTop: '1px solid var(--portal-surface-2)', padding: `${cq(26, 3, 38)} ${cq(20, 3.8, 48)} 0` }}>
           <div style={{ maxWidth: 1280, marginInline: 'auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: cq(28, 4, 60) }}>
             {cifras.map(c => (
               <div key={c.id} style={{ textAlign: 'center' }}>
@@ -4294,7 +4376,7 @@ export default function ReservarPage() {
       {/* Bloques del catálogo añadidos desde el editor — cada uno en su propia
           posición de `order`, entre las 6 secciones de siempre. */}
       {!vistaUnica && bloquesCatalogo.map((b) => (
-        <div key={b.id} style={{ order: orden(b.id) }}>
+        <div key={b.id} data-editor-seccion={b.id} style={{ order: orden(b.id) }}>
           <BloqueReservarRender bloque={b} slug={slug} />
         </div>
       ))}
@@ -4303,7 +4385,7 @@ export default function ReservarPage() {
           así que la página suelta conserva su pie con los legales pase lo que
           pase. Ahí es el único sitio donde vive esa información. */}
       {!enVistaReserva && !vistaUnica && !apariencia.ocultarPie && seccionVisible('contacto') && (
-      <footer style={{ order: orden('contacto'), borderTop: '1px solid var(--portal-surface-2)', marginTop: 40, padding: `${cq(28, 3, 40)} ${cq(20, 3.8, 48)}` }}>
+      <footer data-editor-seccion="contacto" style={{ order: orden('contacto'), borderTop: '1px solid var(--portal-surface-2)', marginTop: 40, padding: `${cq(28, 3, 40)} ${cq(20, 3.8, 48)}` }}>
         <div style={{ maxWidth: 1280, marginInline: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, textAlign: 'center' }}>
           <EnlaceRegalo slug={slug} />
           {/* ¿Dudas? — teléfono y email del estudio. Cada uno se pinta SOLO si
@@ -4730,7 +4812,7 @@ export default function ReservarPage() {
                   {esperaPos && (
                     <p className="text-[var(--portal-muted-2)] text-sm mt-1">Sos la <span className="font-bold text-[var(--portal-ink)]">nº {esperaPos}</span> en la lista.</p>
                   )}
-                  <p className="text-[var(--portal-muted-2)] text-sm mt-1">{textosReservar.listaEspera || 'Si se libera un lugar, te avisaremos por email.'}</p>
+                  <p className="text-[var(--portal-muted-2)] text-sm mt-1">{avisoApuntada ?? (textosReservar.listaEspera || 'Si se libera un lugar, te avisaremos por email.')}</p>
                 </div>
                 <button onClick={closeBooking}
                   className={BOTON_SECUNDARIO}>
@@ -4858,6 +4940,7 @@ export default function ReservarPage() {
                 estudioNombre={estudioNombre}
                 ocultarNombreEstudio={!embedMode}
                 estudioDireccion={studio?.direccion ?? ''}
+                sede={studio ? { slug, nombre: studio.nombre, direccion: studio.direccion ?? '', ciudad: studio.ciudad ?? '' } : null}
                 studioId={studio?.id ?? ''}
                 clase={{
                   nombre: bookingSesion.tipo?.nombre ?? '',
@@ -5112,7 +5195,9 @@ export default function ReservarPage() {
                 <div className="flex flex-col gap-2 mb-4">
                   {bookingSesion.ocupadas >= bookingSesion.aforoMaximo && (
                     <p className="text-warning text-xs font-medium">
-                      Clase llena — lista de espera. {textoListaEspera(bookingSesion.tipo?.listaEsperaPlazoAceptacionMinutos ?? studio?.listaEsperaPlazoAceptacionMinutos)}
+                      {/* Si el servidor dice que no puede, no se le invita a la espera encima del motivo. */}
+                      {coberturaConfirm.fase === 'lista' && !coberturaConfirm.cobertura.puede ? 'Clase llena.'
+                        : `Clase llena — lista de espera. ${avisoEsperaConfirm ?? textoListaEspera(bookingSesion.tipo?.listaEsperaPlazoAceptacionMinutos ?? studio?.listaEsperaPlazoAceptacionMinutos)}`}
                     </p>
                   )}
                   {(() => {
@@ -5226,7 +5311,37 @@ export default function ReservarPage() {
                     })()}
                   </div>
                 )}
-                <button onClick={handleConfirm} disabled={confirmando}
+                {(() => {
+                  // Con la clase llena el aviso ya va arriba, en la línea de la lista de espera.
+                  if (avisoEsperaConfirm && bookingSesion.ocupadas >= bookingSesion.aforoMaximo) return null;
+                  const previsto = pagoPrevisto(cobertura(bookingSesion.tipoClaseId));
+                  const vista = vistaCobertura(coberturaConfirm, { hora: fmtTime(bookingSesion.inicio), nombre: '', visto: previsto?.origen ?? 'bono' });
+                  if (!vista) return null;
+                  if (vista.tipo === 'rechazo') {
+                    return (
+                      <div role="status" data-testid="confirmar-no-puede" className="mb-3 px-4 py-3 rounded-xl text-sm text-destructive bg-destructive/10 border border-destructive/30" style={{ color: colorPeligro }}>
+                        {vista.mensaje}
+                        {seArreglaComprandoPorCodigo(vista.codigo) && (
+                          <>
+                            {' '}
+                            <a href={`/portal/${slug}/comprar`} {...(embedMode ? { target: '_blank', rel: 'noopener' } : {})}
+                              className="font-semibold underline underline-offset-2">Comprar un pack</a>
+                          </>
+                        )}
+                      </div>
+                    );
+                  }
+                  return (
+                    <p role="status" data-testid="confirmar-como-pagas" className="mb-3 text-[var(--portal-ink)] text-sm font-medium text-center">
+                      {[vista.nombre, vista.detalle].filter(Boolean).join(' · ')}
+                    </p>
+                  );
+                })()}
+                {revisadaConfirm === bookingSesionId && !(coberturaConfirm.fase === 'lista' && !coberturaConfirm.cobertura.puede) && (
+                  <p role="status" className="mb-3 text-warning text-xs font-medium text-center">Revisá cómo venís y volvé a confirmar.</p>
+                )}
+                <button onClick={() => void confirmarTrasRevisar()}
+                  disabled={confirmando || coberturaConfirm.fase === 'comprobando' || (coberturaConfirm.fase === 'lista' && !coberturaConfirm.cobertura.puede)}
                   className={BOTON_PRIMARIO}
                   style={{ backgroundColor: PRIMARY }}>
                   {confirmando
@@ -5236,7 +5351,8 @@ export default function ReservarPage() {
                     // puede prometer una plaza confirmada cuando en realidad
                     // apunta a lista de espera. Ver docs/cro-analytics-widget-diseno.md §5.3.
                     : bookingSesion.ocupadas >= bookingSesion.aforoMaximo
-                      ? 'Avisame si se libera un hueco'
+                      // Con aviso puede que no haya plaza que ofrecerle: el botón no promete avisar.
+                      ? (avisoEsperaConfirm ? 'Anotarme a la lista de espera' : 'Avisame si se libera un hueco')
                       : 'Confirmar reserva'}
                 </button>
               </div>

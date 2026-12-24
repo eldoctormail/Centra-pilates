@@ -107,7 +107,7 @@ test('las descripciones generales de la entidad nombran Reformer, Mat o suelo, y
 test('las páginas especializadas conservan su título y descripción: el cambio de identidad no las toca', () => {
   const ESPECIALIZADAS: Record<string, { titulo: string; descripcion?: string }> = {
     '/': {
-      titulo: `Software de gestión para Pilates y yoga en ${PAIS} | Centra`,
+      titulo: 'Software de gestión para Pilates, Yoga y Barre | Centra',
       descripcion: `Software para estudios de Pilates Reformer, yoga y barre en ${PAIS}: reservas por sala, lugares fijos, packs, cuotas, cobros y app propia. Empezá gratis.`,
     },
     '/soluciones/estudio-de-pilates-reformer': {

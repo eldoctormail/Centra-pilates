@@ -12,7 +12,6 @@ import {
   TablaSolucion,
 } from '@/components/soluciones/LandingSolucion';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
-import { AgendaDia, PanelCobros, PanelInformes } from '@/components/web/home/piezas';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import { precio } from '@/lib/billing/intervalo-ui';
 import { precioFoundingPago, respuestaCuantoCuesta, siPasas } from '@/lib/landing/founding-gratis';
@@ -87,17 +86,11 @@ export default function ProgramaDeGestionPage() {
   return (
     <SolucionShell path={PATH}>
       <HeroSolucion
+        path={PATH}
         miga="Programa de gestión"
         busqueda={`Programa de gestión para un estudio de Pilates en ${ES ? 'España' : 'Argentina'}`}
         titular={<>Gestioná los lugares de Reformer, los packs y las cuotas.</>}
         entrada={<>Definí cuántas personas caben en cada sala, quién tiene lugar fijo y qué clases incluye cada cuota. Desde el mismo panel podés revisar cobros, emitir facturas y organizar sustituciones.</>}
-        foto={{
-          src: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.webp',
-          srcAvif: '/landing/fotos/sala-pilates-espejos-arco-anoche-movil-1170.avif',
-          alt: 'Sala de un estudio de Pilates con espejos y un arco iluminado por la noche',
-          ancho: 1170,
-          alto: 1463,
-        }}
         avisos={[
           { etiqueta: 'Reserva · Sala 1', estado: 'Confirmada', texto: 'Lucía reservó el jueves a las 10:00' },
           { etiqueta: 'Cuota mensual', estado: 'Cobrada', texto: 'Carmen · tarjeta guardada' },
@@ -133,9 +126,8 @@ export default function ProgramaDeGestionPage() {
       />
 
       <FilaProducto
-        eyebrow="Calendario y reservas"
         titulo="El calendario, las salas y las reservas en un mismo sitio"
-        pieza={{ descripcion: 'Ejemplo del día en el calendario de Centra: tres clases con su ocupación y una llena con dos clientes en lista de espera.', contenido: <AgendaDia /> }}
+        pantalla={{ foto: 'productoCalendario', alt: 'Calendario semanal del panel de Centra con datos de ejemplo: las clases de cada día con su instructor y sus lugares' }}
         puntos={[
           'Series de clases recurrentes y varias salas, cada una con su aforo',
           'Reservas y cancelaciones desde el celular, con las reglas que pongas por tipo de clase',
@@ -148,9 +140,8 @@ export default function ProgramaDeGestionPage() {
 
       <FilaProducto
         invertida
-        eyebrow="Packs, cuotas y cobros"
         titulo="Cobros que no dependen de que alguien se acuerde"
-        pieza={{ descripcion: 'Ejemplo del resumen de cobros de Centra: quién ha pagado, quién se reintenta solo y las próximas cuotas.', contenido: <PanelCobros completo /> }}
+        pantalla={{ foto: 'productoCobros', alt: 'Pantalla de cobros del panel de Centra con datos de ejemplo: lo cobrado este mes, lo pendiente y las próximas cuotas' }}
         puntos={[
           'Packs de sesiones con caducidad y cuotas mensuales con renovación automática',
           ES ? 'Cobro con tarjeta, directo a tu cuenta de Stripe, y remesa SEPA para tu banco' : 'Cobro online, directo a tu cuenta de Mercado Pago',
@@ -162,9 +153,8 @@ export default function ProgramaDeGestionPage() {
       </FilaProducto>
 
       <FilaProducto
-        eyebrow="Equipo e informes"
         titulo="Instructores, sustituciones y números del estudio"
-        pieza={{ descripcion: 'Ejemplo de los informes de Centra: lo que deja cada clase y la ocupación por tipo.', contenido: <PanelInformes completo /> }}
+        pantalla={{ foto: 'productoInformes', alt: 'Informes del panel de Centra con datos de ejemplo: lo cobrado en el mes, la ocupación y el desglose por cuotas y packs' }}
         puntos={[
           'Disponibilidad, vacaciones y tarifa por hora de cada instructor',
           'Ocupación por tipo de clase y retención de tus clientes',
@@ -210,6 +200,7 @@ export default function ProgramaDeGestionPage() {
       <FaqSolucion titulo="Preguntas sobre el programa de gestión" items={faq()} />
 
       <CierreSolucion
+        path={PATH}
         titulo="Tu estudio, funcionando solo."
         texto="Montá tu horario y tu página de reservas en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />

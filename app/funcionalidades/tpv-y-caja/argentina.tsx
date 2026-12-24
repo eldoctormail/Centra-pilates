@@ -103,6 +103,7 @@ export function CajaArgentina({ path }: { path: string }) {
       </Seccion>
 
       <CierreCta
+        path={path}
         titulo="Empezá con efectivo y QR"
         body="Abrí la caja con un fondo de prueba, vendé un pack y cerrá el día."
       />

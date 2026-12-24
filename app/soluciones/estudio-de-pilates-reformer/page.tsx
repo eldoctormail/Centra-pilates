@@ -15,7 +15,6 @@ import {
 } from '@/components/soluciones/LandingSolucion';
 import { CalculadoraPlazasVacias } from '@/components/soluciones/CalculadoraPlazasVacias';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
-import { PanelInformes } from '@/components/web/home/piezas';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import { conComplementoSustituciones } from '@/lib/landing/founding-gratis';
 
@@ -90,22 +89,16 @@ export default function EstudioDePilatesReformerPage() {
   return (
     <SolucionShell path={PATH}>
       <HeroSolucion
+        path={PATH}
         miga="Pilates reformer"
         busqueda="Software para estudios de Pilates reformer"
         titular={<>Vendés reformers a una hora. Centra los gestiona así.</>}
         entrada={<>Cada sala con su aforo, cada máquina con su lugar, los clientes de siempre con su sitio fijo y una lista de espera que ofrece sola el lugar que se libera. Para estudios de Pilates reformer en {ES ? 'España' : 'Argentina'}.</>}
-        foto={{
-          src: '/landing/fotos/reformers-madera-tapizado-negro-plazas-movil-1170.webp',
-          srcAvif: '/landing/fotos/reformers-madera-tapizado-negro-plazas-movil-1170.avif',
-          alt: 'Fila de reformers con tapizado negro delante de una pared crema con columnas iluminadas',
-          ancho: 1170,
-          alto: 1463,
-        }}
         avisos={[
           { etiqueta: 'Reserva · Reformer 4', estado: 'Confirmada', texto: 'Lucía reservó el martes a las 19:00' },
           { etiqueta: 'Lista de espera', estado: 'Lugar ocupado', texto: 'Carmen entra en la clase de las 19:00' },
         ]}
-        pieFoto="Sala de reformers con dos avisos de ejemplo de Centra: una reserva confirmada en el reformer 4 y un cliente de la lista de espera que entra en la clase de las 19:00."
+        pieFoto="Un cliente trabaja en un reformer, con dos avisos de ejemplo de Centra: una reserva confirmada en el reformer 4 y un cliente de la lista de espera que entra en la clase de las 19:00."
       />
 
       <ResumenSolucion
@@ -141,9 +134,8 @@ export default function EstudioDePilatesReformerPage() {
       />
 
       <FilaProducto
-        eyebrow="Reservas por máquina"
         titulo="Reservas por reformer y aforo por sala"
-        pieza={{ descripcion: 'El cliente confirma su lugar en la app, en un iPhone: la sesión que gasta de su pack y el mapa de la sala para elegir su reformer.', contenido: <AppAlumna captura="elegirReformer" />, movil: true }}
+        pieza={{ descripcion: 'El cliente reserva en la app, en un iPhone: la clase, el pack con el que viene y el mapa de la sala para elegir su reformer.', contenido: <AppAlumna captura="elegirReformer" /> }}
         puntos={[
           'La ocupación del día, sala por sala, en el propio calendario',
           'Reglas distintas para el reformer y para el mat',
@@ -157,9 +149,8 @@ export default function EstudioDePilatesReformerPage() {
 
       <FilaProducto
         invertida
-        eyebrow="Lista de espera"
         titulo="El lugar que se libera no se pierde"
-        pieza={{ descripcion: 'La app de un cliente con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio y accesos a su actividad, su pack y su perfil.', contenido: <AppAlumna />, movil: true }}
+        pieza={{ descripcion: 'La app de un cliente con la marca de su estudio, en un iPhone: su próxima clase, el botón para escribir al estudio, las clases que ha completado y accesos a su actividad y su pack.', contenido: <AppAlumna /> }}
         puntos={[
           'Avisos en el celular del cliente, desde la app con tu marca',
           'Plazo para aceptar el lugar, si lo querés, por tipo de clase',
@@ -171,9 +162,8 @@ export default function EstudioDePilatesReformerPage() {
       </FilaProducto>
 
       <FilaProducto
-        eyebrow="Packs, cuotas y lugares fijos"
         titulo="El reformer y el mat, cada uno con su precio"
-        captura={{ src: '/producto/v2/panel-clientas-1110.webp', alt: 'Listado de clientes del panel de Centra con datos de muestra: filtros por estado y una fila por cliente con su plan, su saldo, su última clase y avisos', ancho: 1110, alto: 489 }}
+        pantalla={{ foto: 'productoClientes', alt: 'Listado de clientes del panel de Centra con datos de ejemplo: el plan de cada persona, lo que le queda, su última clase y la próxima' }}
         puntos={[
           'Packs con caducidad y recuperaciones',
           'Cuotas mensuales, con o sin límite de clases a la semana',
@@ -185,7 +175,6 @@ export default function EstudioDePilatesReformerPage() {
       </FilaProducto>
 
       <BandaOscura
-        eyebrow="Calculadora"
         titulo="¿Cuánto te cuestan los lugares de reformer vacíos?"
         lado={<CalculadoraPlazasVacias />}
       >
@@ -221,9 +210,8 @@ export default function EstudioDePilatesReformerPage() {
       />
 
       <FilaProducto
-        eyebrow="Ocupación y rentabilidad"
         titulo="Qué clases te dan dinero, clase por clase"
-        pieza={{ descripcion: 'Ejemplo de los informes de Centra: lo que deja cada clase y la ocupación por tipo.', contenido: <PanelInformes completo /> }}
+        pantalla={{ foto: 'productoInformes', alt: 'Informes del panel de Centra con datos de ejemplo: lo cobrado en el mes, la ocupación y el desglose por cuotas y packs' }}
         puntos={[
           'Ocupación por tipo de clase',
           'Retención de tus clientes mes a mes',
@@ -236,9 +224,8 @@ export default function EstudioDePilatesReformerPage() {
 
       <FilaProducto
         invertida
-        eyebrow="Instructores"
         titulo="Si un instructor no puede, la clase no se cae"
-        captura={{ src: '/landing/fotos-aportadas/instructora-y-alumna-reformers-estudio-pilates.webp', alt: 'Un instructor y un cliente charlando sobre sus reformers en un estudio de Pilates con cortinas de luz', ancho: 434, alto: 600, foto: true }}
+        captura={{ src: '/landing/fotos-aportadas/instructora-y-alumna-reformers-estudio-pilates.webp', alt: 'Un instructor y un cliente charlando sobre sus reformers en un estudio de Pilates con cortinas de luz', ancho: 434, alto: 600 }}
         enlace={{ href: '/funcionalidades/sustituciones', texto: 'Cómo funcionan las sustituciones' }}
       >
         <p>Centra busca quién puede cubrirla según su disponibilidad y su costumbre, la contacta con tu visto bueno y avisa a los clientes del cambio. Puede hacerlo sola, sin esperar a que lo apruebes, en el plan gratis, en Estudio y en Cadena; en Founding Studio de pago, {conComplementoSustituciones()}.</p>
@@ -249,6 +236,7 @@ export default function EstudioDePilatesReformerPage() {
       <FaqSolucion titulo="Preguntas sobre Centra para estudios de reformer" items={FAQ} />
 
       <CierreSolucion
+        path={PATH}
         titulo="Tu estudio de reformer, funcionando solo."
         texto="Montá tu horario y tu página de reservas en tu primera sesión. Empezá gratis, sin tarjeta y sin permanencia."
       />

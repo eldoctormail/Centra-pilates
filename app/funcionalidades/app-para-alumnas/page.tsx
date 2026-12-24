@@ -52,8 +52,13 @@ export default function AppAlumnasPage() {
       h1={<>Tu estudio, en su pantalla de inicio.</>}
       intro={<>Reservar, comprar su pack, ver cuántas sesiones le quedan y su progreso — con tu nombre y tu logo, en la app de Centra de Google Play o instalada desde el navegador.</>}
       chips={['En Google Play', 'Tu logo y tus colores', 'Avisos al celular']}
-      foto={{ src: '/disciplinas/pilates.jpg', alt: 'Estudio de Pilates con reformers preparados', encuadre: 'center 55%' }}
-      visual={<MockMovil />}
+      visual={
+        <div className="ft-moviles" role="img" aria-label="Tres pantallas de la app de un estudio: el horario para reservar, el reformer que elige su cliente y su pack.">
+          <AppAlumna captura="reservar" escala={0.62} />
+          <AppAlumna captura="elegirReformer" escala={0.7} />
+          <AppAlumna captura="miPlan" escala={0.62} />
+        </div>
+      }
     >
       <Seccion id="problema" titulo="El WhatsApp del estudio no escala">
         <Entradilla>
@@ -124,6 +129,7 @@ export default function AppAlumnasPage() {
           se instala desde el navegador. Estas son las diferencias:
         </p>
         <InstalableVsNativa />
+        <MockMovil />
         <Limite titulo="Lo que todavía no hay">
           No hay una app publicada con el nombre de tu estudio en las tiendas, ni app de Centra en App Store. Si eso es
           un requisito para vos, es mejor que lo sepas antes de empezar.
@@ -150,6 +156,7 @@ export default function AppAlumnasPage() {
       </Seccion>
 
       <CierreCta
+        path={PATH}
         titulo="Deja de ser vos la app de tu estudio"
         body="Publicá tu portal con tu marca y recuperá las tardes de contestar «¿me quedan sesiones?»."
       />
