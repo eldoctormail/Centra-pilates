@@ -58,6 +58,8 @@ export function useSociaSession(slug: string) {
     setUsuarioEmail(sb.user?.email ?? null);
     if (paso === 'dos-pasos') { setSocia(null); setSegundoPaso(true); setIsLoading(false); return; }
     setSegundoPaso(false);
+    // Con sesión pero sin saber todavía si tiene ficha aquí: también al entrar con contraseña, no solo al cargar.
+    setIsLoading(true);
     try {
       const res = await fetch('/api/public/session', {
         method: 'POST',

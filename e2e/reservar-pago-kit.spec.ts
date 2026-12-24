@@ -119,7 +119,7 @@ for (const caso of [
 
     await page.goto(`/reservar/${SLUG}?tab=clases${caso.consulta}`);
     await page.getByRole('button', { name: /Reformer a las 10:00/ }).click({ timeout: 90_000 });
-    await expect(page.getByRole('heading', { name: 'Asegura tu plaza' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'Asegurá tu lugar' })).toBeVisible({ timeout: 30_000 });
 
     const mapa = page.locator('.ficha-mapa-web');
     if (!caso.direccion) {

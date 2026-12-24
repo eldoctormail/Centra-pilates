@@ -176,6 +176,9 @@ test('sin sesión no se afirma nada sobre el saldo de nadie', async ({ page }) =
 
 // «Confirma tu plaza»: la otra puerta (enlace directo, alta recién aceptada), que no pasa por la ficha.
 async function abrirConfirmar(page: Page) {
+  // Es la SEGUNDA carga de /reservar del test: sin base de datos (CI), cada una espera ~14 s a que el servidor agote los
+  // reintentos de sus lecturas, y con los 30 s de serie el test se quedaba sin tiempo antes de comprobar nada.
+  test.setTimeout(120_000);
   await page.goto(`/reservar/${SLUG}?sesion=${SESION_REFORMER}&directo=1`);
   await expect(page.getByText('Confirmá tu lugar')).toBeVisible({ timeout: 150_000 });
 }

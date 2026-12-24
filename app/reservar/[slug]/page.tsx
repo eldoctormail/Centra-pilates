@@ -464,7 +464,7 @@ export default function ReservarPage() {
   // con el slug de semilla: siempre la misma para cada estudio, y la misma que
   // en la app.
   const heroFoto = imagenDeEstudio('portada', studio?.imagenBienvenidaUrl, slug);
-  const { socia, usuarioEmail, autenticado, segundoPaso, enviarEnlace, loginConPassword, logout, refrescar } = useSociaSession(slug);
+  const { socia, usuarioEmail, autenticado, isLoading: resolviendoSesion, segundoPaso, enviarEnlace, loginConPassword, logout, refrescar } = useSociaSession(slug);
   // Con la verificación en dos pasos activada y sin pasarla, el código se
   // escribe en la app del estudio (misma sesión) y se vuelve aquí mismo. El
   // servidor no le daría nada personal hasta entonces.
@@ -1205,7 +1205,8 @@ export default function ReservarPage() {
       leadCompletedRef.current = true;
       trackEventoWidget(studio.id, 'lead_completed', {});
     }
-    if (!mounted || deepLinkHecho.current) return;
+    // Hasta saber si quien ha entrado tiene ficha: abrir antes la tomaba por nueva y le pedía el nombre, sin salida.
+    if (!mounted || resolviendoSesion || deepLinkHecho.current) return;
     const sesionDeepLink = searchParams.get('sesion');
     if (sesionDeepLink) {
       if (!sesiones.some(s => s.id === sesionDeepLink)) return; // esperar a que carguen
@@ -1234,7 +1235,7 @@ export default function ReservarPage() {
       openBooking('');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted, autenticado, sesiones, searchParams]);
+  }, [mounted, autenticado, resolviendoSesion, sesiones, searchParams]);
 
   // Link directo a un pack (`?pack=`): en cuanto la banda de packs está pintada, se lleva la vista a ella, una vez.
   // Si el pack no está a la venta, la banda no se filtra y tampoco se mueve nada: la página se ve como siempre.
@@ -1255,10 +1256,10 @@ export default function ReservarPage() {
   // en el paso 'login' (autenticado/socia se actualizan, pero nada vuelve a
   // llamar a openBooking() para decidir el siguiente paso).
   useEffect(() => {
-    if (bookingSesionId === null || loginStep !== 'login' || !autenticado) return;
+    if (bookingSesionId === null || loginStep !== 'login' || !autenticado || resolviendoSesion) return;
     openBooking(bookingSesionId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autenticado, socia]);
+  }, [autenticado, socia, resolviendoSesion]);
 
   // Retorno de Stripe tras comprar un plan (ver lib/billing/origen-pago.ts,
   // urlsDeRetorno: `${appUrl}/reservar/${slug}?compra=ok|cancelada`). Antes
