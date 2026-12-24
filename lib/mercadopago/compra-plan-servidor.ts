@@ -157,7 +157,7 @@ export async function decidirCompraDePlan(
     const sinPreguntas = socioId ? await bloqueoPorPreguntasAlta(p.studioId, socioId, 'comprar') : null;
     if (sinPreguntas) {
       const cuerpo = await sinPreguntas.json().catch(() => ({})) as { error?: string; codigo?: string };
-      return { ok: false, rechazo: { status: sinPreguntas.status, error: cuerpo.error ?? 'Antes de comprar, contesta las preguntas del estudio.', codigo: cuerpo.codigo } };
+      return { ok: false, rechazo: { status: sinPreguntas.status, error: cuerpo.error ?? 'Antes de comprar, contestá las preguntas del estudio.', codigo: cuerpo.codigo } };
     }
   } else {
     const leida = leerDatosInvitada(p.invitada ?? {});

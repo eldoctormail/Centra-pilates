@@ -64,7 +64,7 @@ export function ConfirmarCorreoCuota({ planNombre, enviar, onConfirmado, radio }
       {!enviado ? (
         <>
           <label htmlFor="correo-cuota" style={texto}>
-            Para contratar {planNombre}, confirma tu correo: te mandamos un código.
+            Para contratar {planNombre}, confirmá tu correo: te mandamos un código.
           </label>
           <input id="correo-cuota" type="email" autoFocus autoComplete="email" placeholder="tu@correo.com"
             value={correo} onChange={e => { setCorreo(e.target.value); setError(''); }} style={campo} />

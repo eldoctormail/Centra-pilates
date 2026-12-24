@@ -12,7 +12,7 @@ function guardar(nombre: string, cuerpo: Buffer | string) {
 // Solo el build local de CI con datos ficticios. No consultar producción.
 const pages = [
   // «Cada reformer, una plaza» era un título de la portada anterior; desde dic-2026 lo cuenta el primer momento del día.
-  { path: '/', answer: 'Si numeras los puestos de la sala, cada cliente escoge el suyo.' },
+  { path: '/', answer: 'Si numerás los puestos de la sala, cada cliente escoge el suyo.' },
   { path: '/funcionalidades', answer: 'Tu web, tus datos y tus herramientas conectadas.' },
   { path: '/funcionalidades/bonos-y-membresias', answer: 'no es un cuarto plan de cobro' },
   { path: '/funcionalidades/plazas-fijas', answer: 'En automático, se revisan las reglas' },

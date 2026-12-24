@@ -250,7 +250,7 @@ export function correoAccesoActivado(p: {
     // 13-oct-2026 solo se entra con el correo de la ficha, así que es el mismo.
     destacado: p.emailCuenta ? { titulo: 'Ha entrado con este correo', texto: p.emailCuenta } : null,
     boton: { href: p.urlEquipo, texto: 'Ver mi equipo' },
-    nota: 'Si no esperabas este acceso, entra en Equipo y dale de baja: se le retira al momento.',
+    nota: 'Si no esperabas este acceso, entrá en Equipo y dale de baja: se le retira al momento.',
     motivo: `Te escribimos porque sos el propietario de ${p.estudioNombre} en Centra.`,
   });
 }

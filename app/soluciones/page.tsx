@@ -109,7 +109,7 @@ export default function SolucionesPage() {
           <Etiqueta icono={<Layers size={15} strokeWidth={1.6} />}>Estudio de barre</Etiqueta>
           <h2 id="barre-titulo">Software para gestionar clases de barre, packs y reservas.</h2>
           <p>En Centra, barre es un tipo de clase: le das un nombre, una sala y un aforo. Puede compartir calendario con Pilates y yoga, con packs y reglas de reserva por tipo de clase. Es el mismo motor de reservas; no hay una versión específica de barre.</p>
-          <p>Consulta los <Link href="/precios">planes y límites vigentes</Link> y prueba tu operativa antes de elegir.</p>
+          <p>Consultá los <Link href="/precios">planes y límites vigentes</Link> y probá tu operativa antes de elegir.</p>
         </div>
         <ul>
           <li><div><h3>Definí cuántas personas caben</h3><p>Configurá la sala y el horario de barre. La capacidad es la que definís para esa sala. Revisá <Link href="/funcionalidades/calendario-y-salas">el calendario y los aforos</Link>.</p></div></li>
