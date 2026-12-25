@@ -48,6 +48,12 @@ export default function Soporte() {
         los Ajustes del iPhone, en tu cuenta de Apple → Iniciar sesión con Apple.
       </p>
 
+      <p>
+        Si trabajás en un estudio, desde Centra Manager: <strong>Más → Ajustes → Borrar mi cuenta</strong>. Se
+        borra en un mes como máximo y te avisamos por correo. Si llevás el estudio, antes te escribimos para decidir qué
+        pasa con él. Las clases y los registros del estudio se quedan en el estudio.
+      </p>
+
       <h2>Que un estudio borre tus datos</h2>
       <p>
         Si además querés que tu estudio borre los datos que tiene de vos, pedíselo desde la app:{' '}
