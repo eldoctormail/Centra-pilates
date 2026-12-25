@@ -115,7 +115,7 @@ export default function EstudioDeYogaPage() {
       <section className="yg-respuesta" aria-label="En resumen">
         <h2 className="sol-h2">Gestión de un estudio de yoga: qué programa necesitás</h2>
         <p>
-          Uno que te quite el trabajo de mostrador: reservas online con lista de espera, packs y mensualidades que se
+          Uno que te quite el trabajo de mostrador: reservas online con lista de espera, packs y mensualidades que se{' '}
           {ES ? 'cobran solos' : 'pagan desde la app'}, y un sitio donde ver quién viene. Centra es una {PLATAFORMA} para
           centros y estudios boutique de yoga, Pilates y barre{EN_PAIS} que hace todo eso, con una app con la marca de tu centro.
         </p>

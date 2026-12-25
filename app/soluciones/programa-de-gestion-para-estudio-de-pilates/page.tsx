@@ -128,7 +128,7 @@ export default function ProgramaParaCentrosDePilatesPage() {
 
       <ResumenSolucion pregunta="Gestión de un estudio de Pilates: qué programa necesitás">
         Uno que lleve el centro entero y no solo la agenda: reservas por clase o por reformer, lugares fijos con sus
-        recuperaciones, lista de espera, packs y mensualidades, cobros, facturas y equipo. Centra es una {PLATAFORMA}
+        recuperaciones, lista de espera, packs y mensualidades, cobros, facturas y equipo. Centra es una {PLATAFORMA}{' '}
         para centros y estudios boutique de Pilates, yoga y barre{EN_PAIS}, y reúne todo eso en un
         panel, con una app con tu marca para tus clientes.
       </ResumenSolucion>

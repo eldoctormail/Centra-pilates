@@ -105,7 +105,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
       'Cuando alguien cancela, el lugar se ofrece solo a la siguiente de la lista — con un plazo de aceptación configurable por tipo de clase. El hueco no se pierde.',
     grupo: 'funcionalidades',
     etiqueta: 'Lista de espera',
-    resumen: 'El lugar que se libera se ofrece solo, con plazo para aceptarla.',
+    resumen: 'El lugar que se libera se ofrece solo, con plazo para aceptarlo.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
