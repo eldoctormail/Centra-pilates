@@ -6,7 +6,7 @@ export default function Contenido() {
     <>
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '4px 0 12px' }}>Disponibilidad</h2>
       <p>
-        Cada instructor pone su propia disponibilidad semanal desde la app del estudio — no tenés que
+        Cada instructor pone su propia disponibilidad semanal desde Centra Manager — no tenés que
         preguntársela ni cargarla vos. Es lo que usa Centra para sugerir candidatas cuando hay que cubrir una clase (ver{' '}
         <Link href="/ayuda/instructores/sustituciones" style={{ color: 'inherit', textDecoration: 'underline' }}>sustituciones</Link>). Si tu estudio lo permite, además puede crear sus propias clases.
       </p>

@@ -10,7 +10,7 @@
 
 import { LEGAL } from '@/lib/legal-info';
 import { ZONA_HORARIA } from '../../lib/zona-horaria.ts';
-import { MOTIVOS_BAJA } from '@/lib/billing/mi-suscripcion/motivos';
+import { AYUDA_PLAN_Y_COSTE, MOTIVOS_BAJA, ayudaDeBaja } from '@/lib/billing/mi-suscripcion/motivos';
 import { useCallback, useEffect, useState } from 'react';
 import { CreditCard, Download, Loader2 } from 'lucide-react';
 import {
@@ -130,6 +130,7 @@ export function MiSuscripcion({
 
   const a = d.acciones;
   const verEstudio = a.pasarAEstudio && !ocultarEstudio;
+  const ayuda = ayudaDeBaja(motivo);
   const previaLista = previa && !('error' in previa) ? previa : null;
 
   return (
@@ -203,7 +204,7 @@ export function MiSuscripcion({
       )}
       {error && <p role="alert" className="mt-3 text-[13px] text-destructive">{error}</p>}
       <p className="mt-3 text-[12.5px] text-muted-foreground">
-        Bajar de plan o pasar de anual a mensual se programa para el final del periodo desde «Facturas, tarjeta y cambio de plan», sin ningún cobro.
+        {AYUDA_PLAN_Y_COSTE}
       </p>
 
       <div className="mt-6 border-t border-border pt-5">
@@ -259,8 +260,9 @@ export function MiSuscripcion({
             </label>
           ))}
         </fieldset>
+        {ayuda && <p className="rounded-xl bg-muted px-3 py-2 text-[12.5px] text-foreground" aria-live="polite">{ayuda}</p>}
         <p className="text-[12.5px] text-muted-foreground">
-          Antes de irte podés <a href="/suscripcion#exportar-datos" className="underline underline-offset-2">descargar tus datos</a> o escribirnos a {LEGAL.emailSoporte}.
+          <a href="/suscripcion#exportar-datos" target="_blank" rel="noopener" className="font-semibold text-foreground underline underline-offset-2">Descargar mis datos antes de irme</a> ({d.esCadena ? 'solo los de esta sede; ' : ''}se abre aparte). También podés escribirnos a {LEGAL.emailSoporte}.
         </p>
       </ConfirmDialog>
 
