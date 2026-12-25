@@ -113,7 +113,7 @@ test('quien aceptó cubrir una clase no lee «ya avisado» al querer dejarla', a
   });
   const r = await pedirBaja(sesionId);
   assert.equal(r.status, 409);
-  assert.match(String(r.body.error), /avisa directamente al estudio/);
+  assert.match(String(r.body.error), /avisá directamente al estudio/);
 });
 
 test('el calendario es el de su estudio, con recuentos y sin ningún cliente', async () => {
