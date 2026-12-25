@@ -114,13 +114,13 @@ export default function EstudioDePilatesReformerPage() {
                 { cifra: '$ 20.000–25.000', texto: 'La clase suelta o de prueba de reformer en los estudios que publican sus tarifas en Argentina' },
                 { cifra: '$ 16.000–22.000', texto: 'Lo que sale cada clase de reformer dentro de un pack' },
               ]),
-          { cifra: 'Gratis', texto: 'Centra Founding Studio, hasta 150 reservas al mes' },
+          { cifra: 'Gratis', texto: 'Centra Founding Studio, hasta 150 reservas en los últimos 30 días' },
         ]}
       >
         Uno que trate cada reformer como un lugar: que el cliente reserve su máquina desde el celular, que el aforo de
         cada sala se respete solo, que el lugar que se libera pase a la lista de espera sin escribir un WhatsApp y que
         el reformer y el mat puedan tener reglas y precios distintos. Centra hace todo eso, junto con los cobros, los
-        packs y las sustituciones de instructores, gratis hasta 150 reservas al mes, y sin permanencia.
+        packs y las sustituciones de instructores, gratis hasta 150 reservas en los últimos 30 días, y sin permanencia.
         {' '}Consultá cómo funciona el <Link href="/soluciones/programa-de-gestion-para-estudio-de-pilates">programa de gestión integral para estudios de Pilates</Link> si además necesitás gestionar el resto del negocio.
       </ResumenSolucion>
 

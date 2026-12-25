@@ -75,7 +75,7 @@ export function PieWeb() {
               <LogoTentare formato="horizontal" tinta="negativo" alto={28} decorativo />
             </Link>
             <p className="w-pie-lema">
-              Software de gestión para estudios de Pilates, Yoga y Barre.
+              {ES ? 'Plataforma española de gestión para centros de Pilates, yoga y barre.' : 'Plataforma de gestión para centros de Pilates, yoga y barre en Argentina.'}
             </p>
             <ul className="w-pie-contacto">
               <li><a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></li>

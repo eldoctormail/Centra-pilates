@@ -117,7 +117,7 @@ export default async function ArticuloBlogPage({ params }: { params: Promise<{ s
               <div>
                 <p className="bl-nombre">{AUTOR_BLOG.nombre}</p>
                 <p>
-                  Fundador de Centra, un software de gestión para estudios de Pilates y yoga en España. Trabaja desde {AUTOR_BLOG.ciudad}.
+                  Fundador de Centra, una plataforma española de gestión para centros de Pilates, yoga y barre. Trabaja desde {AUTOR_BLOG.ciudad}.
                 </p>
                 <Link href={RUTA_AUTOR}>Más sobre {AUTOR_BLOG.nombreCorto} →</Link>
               </div>

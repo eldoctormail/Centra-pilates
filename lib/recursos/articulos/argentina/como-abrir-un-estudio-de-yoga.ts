@@ -225,11 +225,11 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Tus clientes tienen que poder reservar y cancelar sin escribirte, y los packs, descontarse y vencer sin planillas. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática, y los abonos y packs se cobran con Mercado Pago. Es gratis hasta 150 reservas al mes, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
+            'Tus clientes tienen que poder reservar y cancelar sin escribirte, y los packs, descontarse y vencer sin planillas. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática, y los abonos y packs se cobran con Mercado Pago. Es gratis hasta 150 reservas en los últimos 30 días, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
         },
         {
           t: 'llamada',
-          texto: 'Centra funciona igual para yoga que para pilates: reservas, packs, abonos y lista de espera, gratis hasta 150 reservas al mes, sin permanencia.',
+          texto: 'Centra funciona igual para yoga que para pilates: reservas, packs, abonos y lista de espera, gratis hasta 150 reservas en los últimos 30 días, sin permanencia.',
         },
       ],
     },

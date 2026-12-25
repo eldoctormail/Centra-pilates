@@ -246,12 +246,12 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Es lo que hace [Centra](/funcionalidades/reservas-online): tus clientes reservan y cancelan desde el celular e instalan la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática; hay packs con vencimiento, abonos y clases sueltas, con reglas por tipo de clase; y cobrás con Mercado Pago. Es gratis hasta 150 reservas al mes, sin permanencia ([precios](/precios)). Si ya tenés web, las reservas se ponen dentro con un widget: [el widget para tu web](/ayuda/widget/que-es-el-widget).',
+            'Es lo que hace [Centra](/funcionalidades/reservas-online): tus clientes reservan y cancelan desde el celular e instalan la app del estudio en su pantalla de inicio con tu nombre y tu ícono; la lista de espera es automática; hay packs con vencimiento, abonos y clases sueltas, con reglas por tipo de clase; y cobrás con Mercado Pago. Es gratis hasta 150 reservas en los últimos 30 días, sin permanencia ([precios](/precios)). Si ya tenés web, las reservas se ponen dentro con un widget: [el widget para tu web](/ayuda/widget/que-es-el-widget).',
         },
         {
           t: 'llamada',
           texto:
-            'Que tus clientes reserven, tengan su pack y paguen desde el celular el día que abrís es cosa de dejarlo configurado antes: Centra lo trae de serie, gratis hasta 150 reservas al mes, sin permanencia.',
+            'Que tus clientes reserven, tengan su pack y paguen desde el celular el día que abrís es cosa de dejarlo configurado antes: Centra lo trae de serie, gratis hasta 150 reservas en los últimos 30 días, sin permanencia.',
         },
       ],
     },

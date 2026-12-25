@@ -14,6 +14,7 @@ import { FaqStructuredData } from '@/components/recursos/ArticleStructuredData';
 import { resumenProducto } from '@/lib/seo/resumen-producto';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
 import '@/components/funcionalidades/funcion.css';
+import { EN_PAIS, PLATAFORMA } from '@/lib/seo/entidad';
 import '@/components/web/pagina.css';
 
 // «Sobre Centra» (fase 5b del rediseño, 23-sep): la página de entidad. Es lo
@@ -98,7 +99,7 @@ export default function SobreTentarePage() {
         <div className="st-cab-in">
           <h1>Sobre Centra.</h1>
           <p className="st-entrada">
-            Centra es un software de gestión para estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en {ES ? 'España' : 'Argentina'}: reservas, cobros, packs y sustituciones de instructores, en un solo panel y con una app con la marca de cada estudio para sus clientes.
+            Centra es una {PLATAFORMA} para centros y estudios boutique de Pilates (Reformer, Mat o suelo), yoga y barre{EN_PAIS}. Centraliza las reservas, los lugares fijos, las recuperaciones, las membresías, los cobros, la facturación y el equipo en un solo panel, con una app con la marca de cada estudio para sus clientes.
           </p>
         </div>
       </header>
@@ -114,7 +115,7 @@ export default function SobreTentarePage() {
         <section id="producto" className="ft-sec" aria-labelledby="resumen-tentare">
           <h2 id="resumen-tentare">Centra: producto, condiciones y disponibilidad</h2>
           <div className="ft-sec-c">
-            <p>Resumen del producto revisado el <time dateTime="2026-12-12">12 de diciembre de 2026</time>. Cada respuesta enlaza la página que explica sus reglas.</p>
+            <p>Resumen del producto revisado el <time dateTime="2026-12-25">25 de diciembre de 2026</time>. Cada respuesta enlaza la página que explica sus reglas.</p>
             {resumen.map((item) => (
               <div key={item.id} id={item.id} className="st-respuesta">
                 <h3>{item.q}</h3>

@@ -1,4 +1,4 @@
-import { FUNCIONES_DE_ESPANA as ES, LOCALE } from '../../lib/locale.ts';
+import { LOCALE } from '../../lib/locale.ts';
 import { CosteCambio } from './CosteCambio';
 import Link from 'next/link';
 import { G2_NOTA, G2_RESENAS, G2_URL } from '@/lib/seo/g2';
@@ -14,6 +14,7 @@ import { LogoTentare } from '@/components/marca/logo-tentare';
 import { paginaDe, relacionadasDe } from '@/lib/seo/paginas';
 import { ID_ORGANIZACION } from '@/components/OrganizationStructuredData';
 import { LEGAL } from '@/lib/legal-info';
+import { EN_PAIS, PLATAFORMA } from '@/lib/seo/entidad';
 import { siPasas, CTA_ALTA, GRATIS_CON_LIMITES, GRATIS_RESERVAS_MES } from '@/lib/landing/founding-gratis';
 
 export type Verdict = 'yes' | 'no' | 'partial';
@@ -31,11 +32,11 @@ function Mark({ v, label }: { v: Verdict; label: string }) {
 
 /**
  * Lo que distingue a Centra frente a cualquiera de la lista. Solo cosas que el
- * producto hace hoy. «Pilates y yoga», no «solo Pilates»: desde el 6-oct-2026 el
- * producto se presenta para las dos disciplinas (decisión del fundador).
+ * producto hace hoy. «Pilates, yoga y barre», no «solo Pilates»: desde el 25-dic-2026
+ * el producto se presenta para las tres disciplinas (decisión del fundador).
  */
 const POR_QUE = [
-  { titulo: 'Pensado para Pilates y yoga', texto: 'Plaza por reformer, plazas fijas, packs y lista de espera pensados para tu estudio, no para un gimnasio.' },
+  { titulo: 'Pensado para Pilates, yoga y barre', texto: 'Lugar por reformer, lugares fijos, packs y lista de espera pensados para tu estudio, no para un gimnasio.' },
   { titulo: 'Si falta un instructor, Centra busca quién la sustituya', texto: 'Propone una sustituta y, con tu visto bueno, la contacta y avisa a tus clientes. Sin llamadas ni grupos de WhatsApp.' },
   { titulo: 'Cobrás vos, sin comisión', texto: 'La tarjeta, directa a tu cuenta con Stripe; la domiciliación, con la remesa SEPA para tu banco. Centra no se queda nada de cada cobro.' },
 ];
@@ -43,7 +44,7 @@ const POR_QUE = [
 /** La columna de Centra del resumen: la misma en las trece comparativas.
  *  Founding Studio es gratis desde el 15-oct-2026 y ya no hay prueba de 7 días. */
 const TENTARE_RESUMEN = {
-  queEs: ES ? 'Software de gestión para estudios de Pilates, Yoga y Barre, hecho en España' : 'Software de gestión para estudios de Pilates, Yoga y Barre, para Argentina',
+  queEs: `${PLATAFORMA[0].toUpperCase()}${PLATAFORMA.slice(1)} para centros de Pilates, yoga y barre${EN_PAIS}`,
   get precio() { return `${GRATIS_CON_LIMITES}; ${siPasas()} con IVA`; },
   permanencia: 'Sin permanencia: mes a mes',
   prueba: 'Sin prueba: se empieza gratis, sin tarjeta',

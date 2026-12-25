@@ -26,7 +26,7 @@ const articulo: Articulo = {
     'sistema de turnos online gratuito',
   ],
   respuesta:
-    'Sí hay software de pilates gratis, pero con límites. Con una cuenta de Google personal podés publicar una página de reservas, WhatsApp Business es gratuita, el link de pago de Mercado Pago no tiene costo fijo (solo comisión por cobro) y ARCA te deja emitir la factura electrónica sin pagar. Centra, que escribe esta guía, es gratis hasta 150 reservas al mes. Sirven para arrancar con pocos clientes; con packs, abonos y varios instructores, el trabajo a mano crece rápido.',
+    'Sí hay software de pilates gratis, pero con límites. Con una cuenta de Google personal podés publicar una página de reservas, WhatsApp Business es gratuita, el link de pago de Mercado Pago no tiene costo fijo (solo comisión por cobro) y ARCA te deja emitir la factura electrónica sin pagar. Centra, que escribe esta guía, es gratis hasta 150 reservas en los últimos 30 días. Sirven para arrancar con pocos clientes; con packs, abonos y varios instructores, el trabajo a mano crece rápido.',
   entradilla:
     'Cuando abrís un estudio, cada peso cuenta y pagar un programa antes de tener clientes da vértigo. Esto es lo que de verdad podés armar con software de pilates gratis y herramientas sin costo, con los límites que publica cada una, y las señales de que llegó el momento de pagar.',
   secciones: [
@@ -49,7 +49,7 @@ const articulo: Articulo = {
             ['Mercado Pago, link de pago', 'Crear links para cobrar packs y abonos, sin costo fijo', 'Cada cobro paga comisión: un 4,39 % si cobrás a 10 días; y nadie te avisa de quién no pagó'],
             ['SimplyBook.me, plan Free', 'Hasta 50 reservas al mes, un proveedor y widget de reservas', 'Con clases de grupo, 50 reservas al mes se acaban pronto'],
             ['ARCA: Comprobantes en línea y Facturador', 'Emitir factura electrónica con clave fiscal, desde la web o el celular', 'Va aparte de reservas y cobros: cada factura la cargás vos'],
-            ['Centra, plan Founding Studio', 'Gratis hasta 150 reservas al mes: todas sus funciones menos varias sedes, con la app con tu marca', 'Si pasás de ahí, un plan de pago, sin tope de clientes ni de reservas'],
+            ['Centra, plan Founding Studio', 'Gratis hasta 150 reservas en los últimos 30 días: todas sus funciones menos varias sedes, con la app con tu marca', 'Si pasás de ahí, un plan de pago, sin tope de clientes ni de reservas'],
           ],
           nota:
             'Fuente: web oficial de cada herramienta (enlaces en las fuentes). Google, WhatsApp y SimplyBook.me, consultadas el 25-sep-2026; Mercado Pago, ARCA y Centra, el 27-nov-2026. Las condiciones de los planes gratuitos cambian: comprobalas antes de empezar.',
@@ -114,7 +114,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Si buscás una app con el nombre de tu estudio en el celular de tus clientes, no la vas a encontrar en los planes gratuitos de terceros que revisamos: en SimplyBook.me, la app de cliente con tu marca no está entre las opciones del plan Free. La de Centra, que escribe esta guía, sí la incluye, gratis hasta 150 reservas al mes.',
+            'Si buscás una app con el nombre de tu estudio en el celular de tus clientes, no la vas a encontrar en los planes gratuitos de terceros que revisamos: en SimplyBook.me, la app de cliente con tu marca no está entre las opciones del plan Free. La de Centra, que escribe esta guía, sí la incluye, gratis hasta 150 reservas en los últimos 30 días.',
         },
         {
           t: 'p',
@@ -199,7 +199,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Si llegás a ese punto, Centra es gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia, y cobra con Mercado Pago. Si empezaste con una planilla, su importador lee Excel y te muestra un acta de lo importado, con botón de deshacer. Tenés los planes en [precios](/precios).',
+            'Si llegás a ese punto, Centra es gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia, y cobra con Mercado Pago. Si empezaste con una planilla, su importador lee Excel y te muestra un acta de lo importado, con botón de deshacer. Tenés los planes en [precios](/precios).',
         },
       ],
     },
@@ -207,11 +207,11 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Existe un software de pilates gratis de verdad?',
-      a: 'Sí, con límites. SimplyBook.me tiene un plan gratuito con 50 reservas al mes, la agenda de turnos de Google es gratis con una cuenta personal y Centra es gratis hasta 150 reservas al mes. Ninguno es ilimitado: el tope está en las reservas, en las funciones o en las comisiones por cobro.',
+      a: 'Sí, con límites. SimplyBook.me tiene un plan gratuito con 50 reservas al mes, la agenda de turnos de Google es gratis con una cuenta personal y Centra es gratis hasta 150 reservas en los últimos 30 días. Ninguno es ilimitado: el tope está en las reservas, en las funciones o en las comisiones por cobro.',
     },
     {
       q: '¿Qué app para reservar clases gratis puedo usar?',
-      a: 'Para tus clientes sirve cualquier página de reservas que se abra en el celular: la agenda de turnos de Google o la de un plan gratuito como el de SimplyBook.me. Una app con el nombre y el ícono de tu estudio no aparece en los planes gratuitos de terceros que revisamos; en Centra va incluida, gratis hasta 150 reservas al mes.',
+      a: 'Para tus clientes sirve cualquier página de reservas que se abra en el celular: la agenda de turnos de Google o la de un plan gratuito como el de SimplyBook.me. Una app con el nombre y el ícono de tu estudio no aparece en los planes gratuitos de terceros que revisamos; en Centra va incluida, gratis hasta 150 reservas en los últimos 30 días.',
     },
     {
       q: '¿Puedo tener un sistema de turnos online gratuito en mi web?',
@@ -250,7 +250,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Gratis y con todo en un solo lugar',
     texto:
-      'Empezá gratis con Centra, sin tarjeta: packs con vencimiento, lista de espera automática y cobros con Mercado Pago, gratis hasta 150 reservas al mes y sin permanencia.',
+      'Empezá gratis con Centra, sin tarjeta: packs con vencimiento, lista de espera automática y cobros con Mercado Pago, gratis hasta 150 reservas en los últimos 30 días y sin permanencia.',
   },
   revision: [
     'Planes gratuitos de terceros (Google, SimplyBook.me) revisados el 25-sep-2026 y Mercado Pago el 27-nov-2026: cambian a menudo, repasarlos cada trimestre.',

@@ -139,7 +139,7 @@ export default function UsuarioPage() {
         open={dialogo === 'reactivar'}
         onOpenChange={o => !o && cerrar()}
         titulo={`¿Reactivar a ${u.nombre}?`}
-        descripcion={`Va a volver a tu equipo con el rol que tenía (${ETIQUETA_ROL[u.rol].label}) y, si tenía cuenta, puede volver a entrar con ella. Podés cambiarle el rol o quitarle el acceso después.`}
+        descripcion={`Va a volver a tu equipo con el rol que tenía (${ETIQUETA_ROL[u.rol].label})${u.accesoBloqueado ? '. Se le quitó el acceso aparte: va a seguir sin entrar hasta que se lo devuelvas, y puede que tengas que invitarlo de nuevo.' : ' y, si tenía cuenta, puede volver a entrar con ella. Podés cambiarle el rol o quitarle el acceso después.'}`}
         textoConfirmar="Reactivar"
         onConfirm={() => void reactivar()}
       />

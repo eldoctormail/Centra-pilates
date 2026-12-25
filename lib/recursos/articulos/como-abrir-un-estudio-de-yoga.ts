@@ -220,11 +220,11 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Tus clientes tienen que poder reservar y cancelar sin escribirte, y los packs, descontarse y caducar sin hojas de cálculo. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática, y las cuotas se cobran con tarjeta a través de Stripe, con dos reintentos si un cobro falla, o por domiciliación con la remesa SEPA para tu banco. Founding Studio gratis (hasta 150 reservas al mes; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
+          texto: 'Tus clientes tienen que poder reservar y cancelar sin escribirte, y los packs, descontarse y caducar sin hojas de cálculo. En Centra reservan y cancelan desde el celular, con la app del estudio en su pantalla de inicio con tu nombre y tu icono; la lista de espera es automática, y las cuotas se cobran con tarjeta a través de Stripe, con dos reintentos si un cobro falla, o por domiciliación con la remesa SEPA para tu banco. Founding Studio gratis (hasta 150 reservas en los últimos 30 días; si pasás de ahí, 29 €/mes), Estudio 79 €/mes y Cadena 249 €/mes, IVA incluido, sin permanencia: [Centra para estudios de yoga](/soluciones/estudio-de-yoga).',
         },
         {
           t: 'llamada',
-          texto: 'Centra funciona igual para yoga que para pilates: reservas, packs, cuotas y lista de espera, gratis hasta 150 reservas al mes, sin permanencia.',
+          texto: 'Centra funciona igual para yoga que para pilates: reservas, packs, cuotas y lista de espera, gratis hasta 150 reservas en los últimos 30 días, sin permanencia.',
         },
       ],
     },

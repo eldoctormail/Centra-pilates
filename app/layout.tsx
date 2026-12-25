@@ -30,11 +30,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   // Con la marca al final (fase 5, 23-sep): era el único título del sitio sin
   // «Centra», y es el de la página que más busca la marca.
-  // Pilates Y yoga, como el resto de la web (decisión del fundador), y las bajas
-  // «con tu visto bueno»: el modo por defecto es asistido, no se cubren solas
-  // (fase 1 de la web, 19-oct-2026). Lo heredan las páginas sin metadatos propios.
+  // Pilates, yoga y barre, y la plataforma entera por delante: las sustituciones son una
+  // ventaja más, no lo que define a Centra (decisión del fundador, 25-dic-2026: los
+  // buscadores con IA lo resumían como «startup de sustituciones»). Lo heredan las
+  // páginas sin metadatos propios.
   title: 'Software de gestión para estudios de Pilates, Yoga y Barre | Centra',
-  description: `Reservas desde la app de tu estudio, cobros que se reintentan solos y sustituciones con tu visto bueno. Para estudios de Pilates, yoga y barre. ${GRATIS_CON_LIMITES}.`,
+  description: `Reservas, lugares fijos, recuperaciones, membresías y cobros en una sola plataforma, con una app con tu marca. Para centros de Pilates, yoga y barre. ${GRATIS_CON_LIMITES}.`,
   // Sin `alternates.canonical` aquí (23-sep): un canonical en el layout raíz lo
   // heredan TODAS las páginas que no declaran el suyo, y las declara como copia de
   // la home. Cada página indexable pone el suyo; la home, en app/page.tsx.
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     locale: 'es_ES',
-    title: 'Centra: software para estudios de Pilates, yoga y barre',
-    description: `Reservas, cobros, packs y sustituciones de instructores para estudios de Pilates, yoga y barre. Sin permanencia. ${GRATIS_CON_LIMITES}.`,
+    title: 'Centra: gestión integral para centros de Pilates, yoga y barre',
+    description: `Reservas, lugares fijos, membresías, cobros y app con tu marca para centros de Pilates, yoga y barre. Sin permanencia. ${GRATIS_CON_LIMITES}.`,
   },
   // Solo la tarjeta, sin título ni descripción (fase 3, 20-oct-2026): los metadatos
   // se mezclan SIN profundidad, así que una página sin `twitter` propio heredaba

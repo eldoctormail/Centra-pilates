@@ -114,7 +114,7 @@ export default function FuncionalidadesPage() {
         etiqueta={<Etiqueta icono={<Compass size={16} strokeWidth={1.6} />}>Producto</Etiqueta>}
         categoria="Funcionalidades del software para estudios de Pilates"
         titulo={<>Todo lo que hace Centra, sin adjetivos.</>}
-        texto={<>{funcionalidades().length} guías de funcionalidades en cinco áreas: reservas por sala y por reformer, lugares fijos, lista de espera, packs, cuotas, cobros, equipo y app para estudios de Pilates (Reformer, Mat o suelo), yoga, barre y wellness. Cada una explica qué resuelve, cómo se configura y sus límites.</>}
+        texto={<>{funcionalidades().length} guías de funcionalidades en cinco áreas: reservas por sala y por reformer, lugares fijos, lista de espera, packs, cuotas, cobros, equipo y app para centros de Pilates (Reformer, Mat o suelo), yoga y barre. Cada una explica qué resuelve, cómo se configura y sus límites.</>}
         indice={INDICE}
       />
 

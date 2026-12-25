@@ -8676,6 +8676,8 @@ export async function checkinPublico(params: {
    * ya retirada. Los triggers de `reservas` retiran la penalización en la misma transacción.
    */
   corrigeFalta?: boolean;
+  /** Lectura de un QR: nadie ha pulsado, así que no repone una asistencia que una persona quitó. */
+  respetaCorreccion?: boolean;
 }) {
   const admin = getSupabaseAdmin();
   if (!admin) throw new Error('Service role no configurada');
@@ -8707,6 +8709,7 @@ export async function checkinPublico(params: {
     .update({ estado: 'ASISTIDA', check_in_en: new Date().toISOString(), asistencia_origen: params.origen ?? 'PERSONA' })
     .eq('id', params.reservaId).eq('estado', corrigeFalta ? 'NO_ASISTIO' : 'CONFIRMADA');
   if (params.origen === 'SISTEMA') cas = cas.is('asistencia_correccion', null);
+  else if (params.respetaCorreccion) cas = cas.or('asistencia_correccion.is.null,asistencia_correccion.neq.ASISTENCIA_QUITADA');
   const { data: marcadas, error: eCheckin } = await cas.select('id');
   if (eCheckin) {
     reportDbError('[checkinPublico]', eCheckin);

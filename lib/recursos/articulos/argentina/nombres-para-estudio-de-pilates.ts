@@ -383,7 +383,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Con el nombre elegido, abre tu estudio en Centra',
     texto:
-      'Tus clientes reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+      'Tus clientes reservan desde el celular e instalan la app de tu estudio con tu nombre y tu icono. Gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Antes de publicar, pasar las ideas por el buscador de marcas del INPI para descartar coincidencias con marcas conocidas del sector en Argentina.',

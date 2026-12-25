@@ -25,7 +25,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/precios-reformer-mat",
       "/precios"
     ],
-    "palabras": 2835,
+    "palabras": 2841,
     "actualizado": "2026-10-16"
   },
   {
@@ -44,7 +44,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/rentabilidad-estudio-de-pilates",
       "/recursos/politica-de-cancelacion-de-clases"
     ],
-    "palabras": 2488,
+    "palabras": 2494,
     "actualizado": "2026-10-16"
   },
   {
@@ -62,15 +62,15 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/politica-de-cancelacion-de-clases",
       "/funcionalidades"
     ],
-    "palabras": 2132,
+    "palabras": 2138,
     "actualizado": "2026-10-16"
   },
   {
     "slug": "mejor-software-para-estudios-de-pilates",
-    "titulo": "Mejor software para estudios y centros de Pilates en 2026",
-    "tituloSeo": "Mejor software para estudios de Pilates: 13 opciones",
-    "descripcion": "Compará precios, reservas por reformer, packs y cuotas de 13 programas, entre ellos TIMP, bsport y Centra. Descargá el guion para probarlos en una demo.",
-    "resumen": "Guía comparativa escrita por Centra: lo que necesita un estudio de pilates, una tabla con 13 programas según su web pública y una ficha breve de cada uno.",
+    "titulo": "Mejor software para estudios de Pilates, yoga y barre en 2026",
+    "tituloSeo": "Mejor software para Pilates, yoga y barre: 13 programas",
+    "descripcion": "Qué programa elegir para tu estudio de Pilates, yoga o barre: Centra y otros 12, comparados por precio, permanencia, packs, reservas y sustituciones.",
+    "resumen": "El mejor software para cada disciplina, con una tabla de 13 programas según su web pública y un guion para probarlos con tu propio horario.",
     "categoria": "software",
     "seccion": "Elegir software",
     "publicado": "2026-09-25",
@@ -81,8 +81,8 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/soluciones/cambiar-de-software",
       "/precios"
     ],
-    "palabras": 3185,
-    "actualizado": "2026-12-21"
+    "palabras": 3653,
+    "actualizado": "2026-12-25"
   },
   {
     "slug": "bsport-vs-timp",
@@ -159,7 +159,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/funcionalidades/informes-y-rentabilidad",
       "/precios"
     ],
-    "palabras": 2329,
+    "palabras": 2344,
     "actualizado": "2026-10-16"
   },
   {
@@ -213,7 +213,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/bonos-de-pilates",
       "/soluciones/estudio-de-pilates-reformer"
     ],
-    "palabras": 1713,
+    "palabras": 1719,
     "actualizado": "2026-10-07"
   },
   {
@@ -324,7 +324,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/cubrir-baja-instructora",
       "/recursos/iva-clases-de-pilates"
     ],
-    "palabras": 2170,
+    "palabras": 2173,
     "actualizado": "2026-10-15"
   },
   {
@@ -378,7 +378,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/precio-clase-de-pilates",
       "/recursos/cuanto-cobra-una-instructora-de-pilates"
     ],
-    "palabras": 1890,
+    "palabras": 1893,
     "actualizado": "2026-10-16"
   },
   {
@@ -396,7 +396,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/checklist-elegir-software-estudio",
       "/precios"
     ],
-    "palabras": 2100,
+    "palabras": 2118,
     "actualizado": "2026-12-21"
   },
   {
@@ -414,7 +414,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/bonos-de-pilates",
       "/recursos/reducir-cancelaciones-ultima-hora"
     ],
-    "palabras": 1688,
+    "palabras": 1691,
     "actualizado": "2026-10-16"
   },
   {
@@ -433,7 +433,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/recursos/nombres-para-estudio-de-pilates",
       "/precios"
     ],
-    "palabras": 1980,
+    "palabras": 1986,
     "actualizado": "2026-10-15"
   },
   {
@@ -452,7 +452,7 @@ export const ARTICULOS_META_ESPANA: ArticuloMeta[] = [
       "/funcionalidades/app-para-alumnas",
       "/recursos/reservas-en-tu-web"
     ],
-    "palabras": 1765,
+    "palabras": 1768,
     "actualizado": "2026-10-16"
   }
 ];
@@ -474,7 +474,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/precios-reformer-mat",
       "/precios"
     ],
-    "palabras": 2763,
+    "palabras": 2769,
     "actualizado": "2026-11-27"
   },
   {
@@ -493,7 +493,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/rentabilidad-estudio-de-pilates",
       "/recursos/politica-de-cancelacion-de-clases"
     ],
-    "palabras": 2018,
+    "palabras": 2024,
     "actualizado": "2026-11-27"
   },
   {
@@ -511,7 +511,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/politica-de-cancelacion-de-clases",
       "/funcionalidades"
     ],
-    "palabras": 2202,
+    "palabras": 2208,
     "actualizado": "2026-11-27"
   },
   {
@@ -529,7 +529,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/soluciones/cambiar-de-software",
       "/precios"
     ],
-    "palabras": 2077,
+    "palabras": 2095,
     "actualizado": "2026-11-27"
   },
   {
@@ -785,7 +785,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/comparativa",
       "/precios"
     ],
-    "palabras": 1872,
+    "palabras": 1893,
     "actualizado": "2026-11-27"
   },
   {
@@ -803,7 +803,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/bonos-de-pilates",
       "/recursos/reducir-cancelaciones-ultima-hora"
     ],
-    "palabras": 1744,
+    "palabras": 1747,
     "actualizado": "2026-11-27"
   },
   {
@@ -822,7 +822,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/recursos/nombres-para-estudio-de-pilates",
       "/precios"
     ],
-    "palabras": 1959,
+    "palabras": 1965,
     "actualizado": "2026-11-27"
   },
   {
@@ -839,7 +839,7 @@ export const ARTICULOS_META_ARGENTINA: ArticuloMeta[] = [
       "/funcionalidades/app-para-alumnas",
       "/funcionalidades/reservas-online"
     ],
-    "palabras": 1682,
+    "palabras": 1685,
     "actualizado": "2026-11-27"
   }
 ];

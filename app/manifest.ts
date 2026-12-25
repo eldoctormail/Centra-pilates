@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Centra',
     short_name: 'Centra',
-    description: 'Software para estudios de pilates: reservas, cobros y sustituciones',
+    description: 'Gestión integral para centros de Pilates, yoga y barre: reservas, membresías y cobros',
     start_url: '/',
     display: 'standalone',
     background_color: '#EEEEE8',

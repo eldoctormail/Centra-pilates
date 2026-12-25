@@ -222,7 +222,7 @@ const articulo: Articulo = {
         {
           t: 'producto',
           titulo: 'Centra lleva los cinco sistemas en un solo panel',
-          texto: 'La grilla con cupo por sala y por reformer, las reservas con lista de espera, los packs y abonos que el cliente paga desde su app con Mercado Pago, el equipo con sus reemplazos y los informes de ocupación y margen por clase. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+          texto: 'La grilla con cupo por sala y por reformer, las reservas con lista de espera, los packs y abonos que el cliente paga desde su app con Mercado Pago, el equipo con sus reemplazos y los informes de ocupación y margen por clase. Gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia.',
         },
       ],
     },
@@ -268,7 +268,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Los cinco sistemas, en un solo lugar.',
-    texto: 'Grilla, reservas, cobros, equipo y números en un panel, con una app con tu marca para tus clientes. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+    texto: 'Grilla, reservas, cobros, equipo y números en un panel, con una app con tu marca para tus clientes. Gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Cifras de precios y packs: de las versiones argentinas de precio y packs (noviembre de 2026); si se actualizan, cambiar acá.',

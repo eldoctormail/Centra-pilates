@@ -3,6 +3,7 @@ import { PLAN_ENTITLEMENTS, PLAN_INFO } from '@/lib/billing/entitlements';
 import { precio } from '@/lib/billing/intervalo-ui';
 import { MENU_PUBLICO } from '@/lib/seo/navegacion-publica';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
+import { EN_PAIS, PLATAFORMA } from '@/lib/seo/entidad';
 
 // Los destinos de primer nivel de la isla (la navegación de toda la web
 // pública), para el `SiteNavigationElement` de
@@ -90,8 +91,8 @@ export const PLANS = [
 // vive en /comparativa).
 export const FAQ_ITEMS: { q: string; a: string }[] = [
   {
-    q: '¿Qué programa necesito para gestionar un centro de Pilates o yoga?',
-    a: 'Uno que lleve en un solo sitio las reservas por clase o por reformer con su lista de espera, los packs y las cuotas, los cobros y el calendario. Centra es un software hecho para estudios y centros de Pilates que reúne todo eso en un panel, con una app con tu marca para los clientes. Interfaz y soporte en español.',
+    q: '¿Qué programa necesito para gestionar un centro de Pilates, yoga o barre?',
+    a: `Uno que lleve en un solo sitio las reservas por clase o por reformer con su lista de espera, los lugares fijos y las recuperaciones, los packs y las cuotas, los cobros y el calendario. Centra es una ${PLATAFORMA} para centros de Pilates, yoga y barre${EN_PAIS} que reúne todo eso en un panel, con una app con tu marca para los clientes. Interfaz y soporte en español.`,
   },
   {
     q: '¿Puedo traer mis clientes desde Excel u otro programa?',
@@ -106,8 +107,8 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
     a: 'Ninguna. Pagás mes a mes y te vas cuando quieras. Tus datos son tuyos: exportás clientes, reservas, suscripciones, recibos y pagos cuando lo necesites.',
   },
   {
-    q: '¿Sirve también para estudios de yoga?',
-    a: 'Sí. Las clases, las salas, las reservas con lista de espera, los packs, las cuotas y los cobros funcionan igual para yoga, para Pilates o para un centro que combine las dos disciplinas: vos das nombre a cada tipo de clase. Lo que es propio del Pilates reformer, como el mapa para elegir máquina, es opcional y no hace falta en una sala de yoga.',
+    q: '¿Sirve también para estudios de yoga y de barre?',
+    a: 'Sí. Las clases, las salas, las reservas con lista de espera, los packs, las cuotas y los cobros funcionan igual para yoga, para barre, para Pilates o para un centro que las combine: vos das nombre a cada tipo de clase. Lo que es propio del Pilates reformer, como el mapa para elegir máquina, es opcional y no hace falta en una sala de yoga o de barre.',
   },
   {
     q: '¿Mis clientes tienen una app?',
