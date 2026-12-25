@@ -358,6 +358,8 @@ async function hayFirebaseEnAndroid(): Promise<boolean> {
  */
 export async function quitarPushNativo(): Promise<void> {
   if (!esAppNativa()) return;
+  // Una APK sin Firebase no está registrada en ningún lado, y tocar el plugin ahí puede tumbar la app (ver registrarPushNativo).
+  if (plataformaActual() === 'android' && !(await hayFirebaseEnAndroid())) return;
   try {
     const { PushNotifications } = await import('@capacitor/push-notifications');
     await PushNotifications.unregister();
