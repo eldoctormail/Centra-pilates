@@ -26,6 +26,7 @@ import { esUrlAbrible, esVueltaDeOAuth, rutaDeAviso, rutaInternaDeEnlace } from 
 import { bytesABase64, nombreDeFicheroSeguro } from './ficheros.ts';
 import { prepararNonceApple } from './nonce.ts';
 import { esNativoSegun, plataformaSegun } from './plataforma.ts';
+import { hayFirebaseEnAndroid } from './quitar-push.ts';
 import { esCancelacion, formaDeCompartir } from './compartir.ts';
 import { accionAtras, accionTrasEscape, SELECTOR_MODAL_ABIERTO } from './boton-atras.ts';
 import type { TintaBarra } from './barra-de-estado.ts';
@@ -109,15 +110,6 @@ export async function abrirFuera(url: string): Promise<void> {
   }
   const { Browser } = await import('@capacitor/browser');
   await Browser.open({ url, presentationStyle: 'popover' });
-}
-
-/** Abre una dirección de Centra en el Safari del iPhone, fuera de la app (plugin `SafariExterno`, solo en Manager). */
-export async function abrirEnSafari(url: string): Promise<void> {
-  if (!esUrlAbrible(url)) return;
-  const { registerPlugin } = await import('@capacitor/core');
-  const safari = registerPlugin<{ abrir(o: { url: string }): Promise<void> }>('SafariExterno');
-  // Una app instalada antes de tener el plugin lo enseña en la hoja de Safari.
-  await safari.abrir({ url }).catch(() => abrirFuera(url));
 }
 
 // ─── Compartir un fichero ─────────────────────────────────────────────────
@@ -339,33 +331,9 @@ export function esAppIOS(): boolean {
   return typeof window !== 'undefined' && plataformaActual() === 'ios';
 }
 
-interface PluginAvisosAndroid { disponible(): Promise<{ disponible: boolean }> }
-const conAvisosAndroid = pluginPropio<PluginAvisosAndroid>('CentraAvisos');
-
-/** ¿La APK lleva Firebase? Sin el plugin (una APK vieja), no. */
-async function hayFirebaseEnAndroid(): Promise<boolean> {
-  try {
-    return await conAvisosAndroid((p) => p.disponible().then((r) => r?.disponible === true));
-  } catch {
-    return false;
-  }
-}
+export { quitarPushNativo } from './quitar-push.ts';
 
 /** El permiso de avisos de la app, SIN pedirlo: para pintar el estado. */
-/**
- * Este aparato deja de recibir push, sin depender de la red ni del servidor (solo afecta a este
- * iPhone). El siguiente `registrarPushNativo` lo vuelve a apuntar. Nunca lanza.
- */
-export async function quitarPushNativo(): Promise<void> {
-  if (!esAppNativa()) return;
-  // Una APK sin Firebase no está registrada en ningún lado, y tocar el plugin ahí puede tumbar la app (ver registrarPushNativo).
-  if (plataformaActual() === 'android' && !(await hayFirebaseEnAndroid())) return;
-  try {
-    const { PushNotifications } = await import('@capacitor/push-notifications');
-    await PushNotifications.unregister();
-  } catch { /* cerrar sesión no puede depender de esto */ }
-}
-
 export async function permisoPushNativo(): Promise<'granted' | 'denied' | 'default'> {
   if (!esAppNativa()) return 'default';
   try {
