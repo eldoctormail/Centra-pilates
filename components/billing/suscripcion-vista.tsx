@@ -348,6 +348,8 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
   // El de «Mi suscripción» se relee tras cada cambio; el otro solo al entrar (al pasar a anual decía «290 € al mes»).
   const intervaloPagado = segunStripe?.intervalo ?? intervaloActual;
 
+  const concedido = estado?.gestionCobro === 'concedido';
+  const deOtra = estado?.gestionCobro === 'de-otra';
   const fecha = fechaLarga;
 
   // Prueba terminada: la pantalla de bloqueo, con el marco de la de Shopify (#2958). Solo en la pantalla
@@ -356,6 +358,10 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
 
   const textoEstado = gratis
     ? 'Gratis mientras tu estudio crece. Cuando pase de los límites, elegís cómo seguir en un momento.'
+    : yaPaga && concedido
+    ? 'Plan concedido por Centra: no se te cobra nada.'
+    : yaPaga && deOtra
+    ? 'Tu sede va con el plan Cadena: la suscripción la gestiona quien contrató la cadena.'
     : yaPaga && enImpago
     ? (CON_MERCADOPAGO
       ? 'Tu último cobro no salió. Revisá la tarjeta en tus suscripciones de Mercado Pago para ponerte al día.'
@@ -445,7 +451,12 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
         )}
 
         {/* Impago definitivo: ni contratar otra ni dar de baja se puede; el portal de Stripe es la salida. */}
-        {!cargando && estado?.subscriptionStatus === 'unpaid' && estado.esPropietaria && (
+        {!cargando && estado?.subscriptionStatus === 'unpaid' && deOtra && (
+          <p className="mb-5 rounded-xl border border-warning/25 bg-warning/10 px-4 py-3 text-[13.5px] text-warning">
+            Hay un cobro pendiente del plan Cadena. Lo resuelve quien contrató la cadena.
+          </p>
+        )}
+        {!cargando && estado?.subscriptionStatus === 'unpaid' && estado.esPropietaria && !deOtra && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/25 bg-warning/10 px-4 py-3 text-[13.5px] text-warning">
             <span>No hemos podido cobrar tu suscripción. Pagá la factura pendiente o cambiá la tarjeta para recuperarla.</span>
             <button
@@ -548,16 +559,18 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
                   <span className="text-[26px] font-extrabold tracking-tight text-foreground">
                     <NombrePlan plan={(estado?.plan as Plan) ?? 'BASE'} />
                   </span>
-                  <span className="text-[15px] font-semibold text-muted-foreground tabular-nums">
+                  {!concedido && !deOtra && <span className="text-[15px] font-semibold text-muted-foreground tabular-nums">
                     {segunStripe && segunStripe.importePeriodoCents !== null
                       ? conMoneda(eurosExactos(segunStripe.importePeriodoCents / 100), '')
                       : precio(importeDe(precioMensual((estado?.plan as Plan) ?? 'BASE', estado?.complementos?.pagaAparte ? estado.complementos.contratados : []), intervaloPagado), '')}
-                  </span>
+                  </span>}
                 </div>
                 {/* «al mes, IVA incluido» literal: es la frase que pidió P2-20
                     («es mi factura mensual, quiero ver 249 €, la fecha y la
                     tarjeta») y que su test fija. */}
-                <p className="mt-1 text-[13.5px] text-muted-foreground">{intervaloPagado === 'anual' ? 'al año, IVA incluido' : 'al mes, IVA incluido'} · sin permanencia</p>
+                {concedido
+                  ? <p className="mt-1 text-[13.5px] text-muted-foreground">Concedido por Centra · sin cobros. Si ves un cargo, escribinos a {LEGAL.emailSoporte}.</p>
+                  : !deOtra && <p className="mt-1 text-[13.5px] text-muted-foreground">{intervaloPagado === 'anual' ? 'al año, IVA incluido' : 'al mes, IVA incluido'} · sin permanencia</p>}
               </div>
               {segunStripe?.accesoHasta ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/10 px-3 py-1.5 text-[12.5px] font-bold text-warning">
@@ -580,14 +593,18 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
               <p className="mt-4 border-t border-border pt-4 text-[13.5px] text-muted-foreground">
                 Tenés acceso hasta el <strong className="text-foreground">{fecha(segunStripe.accesoHasta)}</strong>. No habrá más renovaciones.
               </p>
-            ) : fecha(estado?.periodoTermina) && (
+            ) : !concedido && fecha(estado?.periodoTermina) && (
               <p className="mt-4 border-t border-border pt-4 text-[13.5px] text-muted-foreground">
                 {primerCobro ? 'Primer cobro el ' : 'Próximo cobro el '}
                 <strong className="text-foreground">{fecha(estado?.periodoTermina)}</strong>
               </p>
             )}
 
-            {esPropietaria && CON_MERCADOPAGO ? (
+            {concedido ? null : deOtra ? (
+              <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-[13.5px] text-muted-foreground">
+                La suscripción la gestiona quien contrató la cadena.
+              </p>
+            ) : esPropietaria && CON_MERCADOPAGO ? (
               <>
               {/* Cambiar de plan abre otra suscripción: Mercado Pago pide el correo de la cuenta con la que se paga, como en el alta. */}
               <CampoEmailMp valor={emailMp} onCambio={setEmailMp} />
@@ -632,10 +649,10 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
             )}
           </div>
             {/* «Mi suscripción»: lo que paga, su tarjeta, sus facturas y lo que puede cambiar (Stripe, en vivo). */}
-            {esPropietaria && CON_MERCADOPAGO && (
+            {esPropietaria && CON_MERCADOPAGO && !concedido && !deOtra && (
               <MiSuscripcionMp className="mt-6" onCambio={() => { void estadoBilling().then((e) => { if (e) setEstado(e); }); }} />
             )}
-            {esPropietaria && !CON_MERCADOPAGO && (
+            {esPropietaria && !CON_MERCADOPAGO && !concedido && !deOtra && (
               <MiSuscripcion
                 key={lecturaStripe}
                 className="mt-6"
@@ -645,7 +662,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
               />
             )}
             {/* Los complementos de Founding, solo para quien los paga aparte. */}
-            {estado?.complementos?.pagaAparte && !CON_MERCADOPAGO && (
+            {estado?.complementos?.pagaAparte && !CON_MERCADOPAGO && !concedido && !deOtra && (
               <Complementos
                 className="mt-6"
                 contratados={estado.complementos.contratados}
