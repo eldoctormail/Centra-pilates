@@ -365,11 +365,11 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
     : yaPaga && enImpago
     ? (CON_MERCADOPAGO
       ? 'Tu último cobro no salió. Revisá la tarjeta en tus suscripciones de Mercado Pago para ponerte al día.'
-      : 'Tu último cobro no ha salido. Actualizá la tarjeta en «Facturas, tarjeta y cambio de plan» para ponerte al día.')
+      : 'Tu último cobro no ha salido. Actualizá la tarjeta en «Facturas y tarjeta» para ponerte al día.')
     : yaPaga
     ? (CON_MERCADOPAGO
       ? 'Está al día. Podés cambiar de plan o darte de baja cuando quieras.'
-      : 'Está al día. Podés cambiar de plan, ver tus facturas o actualizar la tarjeta cuando quieras.')
+      : 'Está al día. Podés ver tus facturas o actualizar la tarjeta cuando quieras.')
     : pruebaAgotada
       ? 'Tus datos están intactos: no se ha borrado nada. Elegí un plan y seguís justo donde lo dejaste.'
       : enPrueba
@@ -638,7 +638,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
                   className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-[15px] font-bold text-brand-foreground transition-all hover:brightness-110 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:w-auto"
                 >
                   {accion === 'portal' && <Loader2 size={15} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}
-                  {accion === 'portal' ? 'Abriendo…' : 'Facturas, tarjeta y cambio de plan'}
+                  {accion === 'portal' ? 'Abriendo…' : 'Facturas y tarjeta'}
                 </button>
                 <p className="mt-2 text-[12.5px] text-muted-foreground">Se abre el portal seguro de Stripe.</p>
               </>
