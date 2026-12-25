@@ -123,6 +123,10 @@ jobs:
           fi
 
       - name: Typecheck
+        # El control de tipos ya no entra en los 4 GB que Node toma por defecto («heap out of memory»); mismo
+        # tope que deploy/Dockerfile.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npx tsc --noEmit
 
   calidad-lint:
@@ -434,6 +438,10 @@ jobs:
             nextjs-${{ runner.os }}-
 
       - name: Build de producción
+        # El control de tipos ya no entra en los 4 GB que Node toma por defecto («heap out of memory»); mismo
+        # tope que deploy/Dockerfile.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run build
 
       # El artefacto NO incluye .next/cache (solo sirve para recompilar, y son
@@ -510,6 +518,10 @@ jobs:
         run: npm run test:argentina
 
       - name: Build de producción con es-AR
+        # El control de tipos ya no entra en los 4 GB que Node toma por defecto («heap out of memory»); mismo
+        # tope que deploy/Dockerfile.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run build
 
   # ---------------------------------------------------------------------------
