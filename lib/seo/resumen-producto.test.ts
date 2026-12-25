@@ -12,6 +12,7 @@ import { paginaDe, urlDe, RUTAS_REDIRECCION, esNoIndexable, BASE_URL } from './p
 import { FUNCIONES_DE_ESPANA as ES } from '../locale.ts';
 import { ARTICULOS_META } from '../recursos/articulos/meta.ts';
 import { articuloDe } from '../ayuda/registro.ts';
+import { EN_PAIS, PLATAFORMA } from './entidad.ts';
 import { EVENTOS_NAVEGADOR } from '../analytics-navegador.ts';
 
 test('las respuestas y los datos estructurados comparten texto y condiciones reales del producto', () => {
@@ -66,20 +67,20 @@ function existeRutaPublica(ruta: string): boolean {
   return ['', '/(legal)'].some((g) => existsSync(`app${g}${ruta}/page.tsx`) || existsSync(`app${g}${ruta}/route.ts`));
 }
 
-// La entidad es el estudio boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness; el nicho Reformer es
-// una página especializada, no la definición de toda la empresa. Todas las descripciones GENERALES dicen lo mismo, y las páginas
-// ESPECIALIZADAS (que captan «Pilates reformer», «yoga»…) no se tocan: sus títulos y descripciones están fijados aquí.
+// La entidad es la plataforma de gestión integral para centros y estudios boutique de Pilates (Reformer, Mat o suelo), yoga y barre
+// (decisión del fundador, 25-dic-2026; antes «software de gestión… y wellness»). El nicho Reformer es una página especializada, no la
+// definición de toda la empresa. Todas las descripciones GENERALES dicen lo mismo, y las ESPECIALIZADAS tienen su título y su descripción fijados aquí.
+// En Centra el país sale del formato regional: se resuelven aquí las constantes de lib/seo/entidad.ts para leer la frase como la ve el visitante.
+const leer = (ruta: string) => readFileSync(ruta, 'utf8').replace(/\$?\{PLATAFORMA\}/g, PLATAFORMA).replace(/\$?\{EN_PAIS\}/g, EN_PAIS);
 const PAIS = ES ? 'España' : 'Argentina';
-// En Centra el país sale del formato regional: se resuelve aquí la expresión para leer la frase como la ve el visitante.
-const leer = (ruta: string) => readFileSync(ruta, 'utf8').replace(/\$?\{ES \? 'España' : 'Argentina'\}/g, PAIS);
-const DISCIPLINAS = [/Reformer/, /Mat o suelo/, /yoga/, /barre/, /wellness/];
+const DISCIPLINAS = [/Pilates/, /Reformer/, /Mat o suelo/, /yoga/, /barre/];
 
 test('las descripciones generales de la entidad nombran Reformer, Mat o suelo, yoga y barre, sin prometer módulos por disciplina', () => {
   const generales: Record<string, string> = {
     'resumen «¿Qué es Centra?»': RESUMEN_PRODUCTO.find((q) => q.id === 'que-es')!.a,
     'llms.txt (resumen inicial)': LLMS.split('\n').find((l) => l.startsWith('> '))!,
-    'schema SoftwareApplication': leer('lib/seo/software-application.ts').match(/description:\s*[`'](Software de gestión[^`']+)[`']/)![1],
-    'schema Organization': leer('components/OrganizationStructuredData.tsx').match(/description: `(Software de gestión[^`]+)`/)![1],
+    'schema SoftwareApplication': leer('lib/seo/software-application.ts').match(/description:\s*`([^`]+)`/)![1],
+    'schema Organization': leer('components/OrganizationStructuredData.tsx').match(/description: `(Centra es una plataforma[^`]+)`/)![1],
     'schema Organization (desambiguación)': leer('components/OrganizationStructuredData.tsx').match(/disambiguatingDescription: '([^']+)'/)![1],
     'descripción de /sobre-tentare': paginaDe('/sobre-tentare')!.descripcion,
     'texto visible de /sobre-tentare': leer('app/sobre-tentare/page.tsx').match(/st-entrada">\s*([^<]+)</)![1],
@@ -91,20 +92,24 @@ test('las descripciones generales de la entidad nombran Reformer, Mat o suelo, y
     for (const d of DISCIPLINAS) assert.match(texto, d, `${donde} debe nombrar ${d}`);
     assert.ok(!/(módulo|módulos) (específico|propio)s? (de|para) /i.test(texto), `${donde} no promete módulos por disciplina`);
   }
+  // Los buscadores con IA resumían Centra como «startup de sustituciones de instructores»: ninguna descripción general las lleva, ni
+  // tampoco lo que heredan las páginas sin metadatos propios. Son una función más, con su página y su fila en las comparativas.
+  const heredados = { 'app/layout.tsx': leer('app/layout.tsx').match(/export const metadata[\s\S]*?\n};/)![0].replace(/^\s*\/\/.*$/gm, ''), 'app/manifest.ts': leer('app/manifest.ts').match(/description: '([^']+)'/)![1] };
+  for (const [donde, texto] of Object.entries({ ...generales, ...heredados })) assert.ok(!/sustituci/i.test(texto), `${donde} no define Centra por las sustituciones`);
   // Las imágenes sociales de esas páginas dejaron de decir solo «Pilates y yoga».
   for (const og of ['app/sobre-tentare/opengraph-image.tsx', 'app/soluciones/opengraph-image.tsx']) assert.match(leer(og), /barre/, `${og} nombra barre`);
   // llms.txt es un fichero fijo: siempre habla de Argentina, el mercado de Centra.
   // La definición completa (resumen, llms.txt, schemas y /sobre-tentare) es literalmente la misma frase.
-  const ENTIDAD = 'estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en ';
+  const ENTIDAD = 'gestión integral para centros y estudios boutique de Pilates (Reformer, Mat o suelo), yoga y barre';
   for (const donde of ['resumen «¿Qué es Centra?»', 'llms.txt (resumen inicial)', 'schema SoftwareApplication', 'schema Organization', 'texto visible de /sobre-tentare']) {
-    assert.ok(generales[donde].includes(ENTIDAD + (donde.startsWith('llms.txt') ? 'Argentina' : PAIS)), `${donde} usa la definición de entidad`);
+    assert.ok(generales[donde].includes(ENTIDAD), `${donde} usa la definición de entidad`);
   }
   // Otras disciplinas solo «cuando el motor lo permite»: así lo dicen el resumen y llms.txt.
   assert.match(generales['resumen «¿Qué es Centra?»'], /otras disciplinas pueden configurarse igual cuando encajan en el motor de reservas/);
   assert.match(LLMS, /otras disciplinas pueden configurarse igual cuando encajan en el motor de reservas/);
 });
 
-test('las páginas especializadas conservan su título y descripción: el cambio de identidad no las toca', () => {
+test('las páginas especializadas tienen fijados su título y su descripción', () => {
   const ESPECIALIZADAS: Record<string, { titulo: string; descripcion?: string }> = {
     '/': {
       titulo: 'Software de gestión para Pilates, Yoga y Barre | Centra',
@@ -115,13 +120,13 @@ test('las páginas especializadas conservan su título y descripción: el cambio
       descripcion: 'Reservas por reformer, aforo por sala, lugares fijos y lista de espera automática para estudios de Pilates reformer. Empezá gratis, sin tarjeta.',
     },
     '/soluciones/estudio-de-yoga': {
-      titulo: 'Software para estudios de yoga: reservas y packs | Centra',
-      descripcion: 'Reservas, packs, mensualidades y cobros automáticos para tu estudio de yoga, con app con tu marca. Empezá gratis, sin tarjeta.',
+      titulo: 'Programa para Centros y Estudios de Yoga | Centra',
     },
-    // Su descripción menciona la remesa SEPA y se revisa aparte, con evidencia: aquí solo se fija el título.
-    '/soluciones/programa-de-gestion-para-estudio-de-pilates': { titulo: `Programa de gestión para estudios de Pilates en ${PAIS}` },
+    // Las tres páginas comerciales por disciplina (títulos del encargo del fundador, 25-dic-2026).
+    '/soluciones/programa-de-gestion-para-estudio-de-pilates': { titulo: 'Programa para Centros de Pilates y Reformer | Centra' },
+    '/soluciones/estudio-de-barre': { titulo: 'Programa para Centros y Estudios de Barre | Centra' },
     '/soluciones': { titulo: 'Soluciones: Pilates, yoga y barre | Centra' },
-    '/funcionalidades': { titulo: 'Funcionalidades: software para Pilates y yoga | Centra' },
+    '/funcionalidades': { titulo: 'Funciones: software para Pilates, yoga y barre | Centra' },
   };
   for (const [ruta, esperado] of Object.entries(ESPECIALIZADAS)) {
     const pagina = paginaDe(ruta)!;

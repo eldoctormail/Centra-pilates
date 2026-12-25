@@ -6,6 +6,7 @@
 // un nombre que los describe. Todas en public/producto/portadas/.
 import type { NombreFoto } from '../home-nueva/fotos.ts';
 import { FUNCIONES_DE_ESPANA as ES } from '../../lib/locale.ts';
+import { DISCIPLINAS } from '../soluciones/disciplinas/fotos.ts';
 import { MONEDA, muestra } from '../../lib/moneda.ts';
 
 // El pack del ejemplo cuesta lo mismo que dicen el posnet y la caja dibujados ($45.000).
@@ -266,9 +267,10 @@ export const PORTADAS: Record<string, Portada> = {
 
 /** Las páginas de soluciones: su foto y la del cierre. La pieza de encima la escribe cada página (`avisos`). */
 export const SOLUCIONES: Record<string, { imagen: ReturnType<typeof foto>; cierre: Portada['cierre'] }> = {
-  'programa-de-gestion-para-estudio-de-pilates': { imagen: foto('sala-pilates-maquinas-madera-plantas', 'Una sala de Pilates con máquinas de madera y plantas'), cierre: 'alumna3' },
+  'programa-de-gestion-para-estudio-de-pilates': { imagen: foto(DISCIPLINAS.pilates.archivo, DISCIPLINAS.pilates.alt), cierre: 'alumna3' },
   'estudio-de-pilates-reformer': { imagen: foto('clienta-ejercicio-brazos-reformer', 'Un cliente trabaja los brazos acostado en un reformer'), cierre: 'retrato' },
-  'estudio-de-yoga': { imagen: foto('mujeres-meditando-estudio-de-yoga', 'Dos mujeres meditan sentadas, con luz cálida de tarde'), cierre: 'postura' },
+  'estudio-de-yoga': { imagen: foto(DISCIPLINAS.yoga.archivo, DISCIPLINAS.yoga.alt), cierre: 'postura' },
+  'estudio-de-barre': { imagen: foto(DISCIPLINAS.barre.archivo, DISCIPLINAS.barre.alt), cierre: 'retrato' },
   'abrir-un-estudio': { imagen: foto('cartel-abierto-puerta-estudio-pilates-yoga-barre', 'Una persona cuelga el cartel de «Abierto» en la puerta de su estudio de Pilates, yoga y barre'), cierre: 'meditacion' },
   'cambiar-de-software': { imagen: foto('brindis-botellas-despues-de-entrenar', 'Dos personas brindan con sus botellas después de entrenar'), cierre: 'meditacion' },
 };

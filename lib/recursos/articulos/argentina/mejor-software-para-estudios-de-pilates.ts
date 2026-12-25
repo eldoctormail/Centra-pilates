@@ -29,7 +29,7 @@ const articulo: Articulo = {
     'cuál es el mejor software para un estudio de pilates',
   ],
   respuesta:
-    'Para elegir un sistema para tu estudio de pilates en Argentina, comprobá cuatro cosas: que reserve con cupo por clase y por reformer, que cobre packs y abonos online con Mercado Pago, que tus clientes puedan reservar y cancelar desde el celular, y que publique su precio y si tiene permanencia. Entre los programas comparados, los que publican tarifa van de $9.900 a $129.900 por mes. Centra, que escribe esta guía, es gratis hasta 150 reservas al mes.',
+    'Para elegir un sistema para tu estudio de pilates en Argentina, comprobá cuatro cosas: que reserve con cupo por clase y por reformer, que cobre packs y abonos online con Mercado Pago, que tus clientes puedan reservar y cancelar desde el celular, y que publique su precio y si tiene permanencia. Entre los programas comparados, los que publican tarifa van de $9.900 a $129.900 por mes. Centra, que escribe esta guía, es gratis hasta 150 reservas en los últimos 30 días.',
   entradilla:
     'Esta comparativa la escribe Centra, que también aparece en la tabla. Para que te sirva aunque no nos elijas, de cada programa solo contamos lo que dice hoy su web pública, con la fuente enlazada, y cuando algo no consta, lo decimos tal cual.',
   secciones: [
@@ -120,7 +120,7 @@ const articulo: Articulo = {
             ['GymSmartAccess', 'Desde $34.900 por mes', '30 días, sin tarjeta', 'Sin permanencia', 'Mercado Pago y débito automático', 'No consta (cupo por turno)'],
             ['SyncroFitness', 'Gratis, $33.000 o $44.000 por mes', '14 días sin pago previo', 'No consta', 'Cobro a alumnos (medio: no consta)', 'Sí, cupos y camillas por clase'],
             ['My Gym Online', 'No consta en la página revisada', '7 días con el plan Pro, sin tarjeta', 'Sin permanencia', 'Cuotas y packs (medio: no consta)', 'Sí, cupo según la cantidad de reformers'],
-            ['Centra', 'Gratis hasta 150 reservas al mes; los planes de pago, en /precios', 'El plan gratis no vence', 'Sin permanencia', 'Mercado Pago, desde la app del cliente', 'Sí, por sala y por reformer'],
+            ['Centra', 'Gratis hasta 150 reservas en los últimos 30 días; los planes de pago, en /precios', 'El plan gratis no vence', 'Sin permanencia', 'Mercado Pago, desde la app del cliente', 'Sí, por sala y por reformer'],
           ],
           nota: 'Fuente: web pública de cada programa, consultada el 27-nov-2026 (enlaces en las fuentes). «No consta» = su web no lo dice. Precios en pesos argentinos; cuando la web no aclara si incluye IVA, no lo indicamos.',
         },
@@ -143,7 +143,7 @@ const articulo: Articulo = {
             '**GymSmartAccess.** Sistema para gimnasios con una guía para pilates y yoga. Publicá planes desde $34.900 por mes y una prueba de 30 días sin tarjeta, sin permanencia. Cobrá con Mercado Pago y débito automático, el dinero cae en tu cuenta de Mercado Pago, y el cliente entra escaneando un QR, sin app.',
             '**SyncroFitness.** Tiene página para estudios de pilates con tres planes: uno gratis («ideal para individuos»), básico de $33.000 y premium de $44.000 por mes, y 14 días de prueba sin pago previo. Controlá cupos y camillas por clase. El cliente usa una app web (PWA), sin descargar nada de una tienda. No consta con qué medio cobra a los clientes.',
             '**My Gym Online.** Su guía para estudios de pilates habla de clases con cupo según la cantidad de reformers, cobro de cuotas y packs, alumnos ilimitados en todos los planes y una prueba de una semana con el plan Pro, sin contrato. El precio está en su página de precios, que no revisamos para esta guía.',
-            '**Centra.** Es el sistema que escribe esta guía. Cupo por sala y por reformer, packs y abonos que se descuentan al reservar, lista de espera automática, política de cancelación aplicada sola, reemplazos de instructores y una app con la marca de tu estudio. Cobrá con Mercado Pago y puede emitir la factura electrónica de ARCA con tu certificado. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia; los planes de pago están en [precios](/precios).',
+            '**Centra.** Es el sistema que escribe esta guía. Cupo por sala y por reformer, packs y abonos que se descuentan al reservar, lista de espera automática, política de cancelación aplicada sola, reemplazos de instructores y una app con la marca de tu estudio. Cobrá con Mercado Pago y puede emitir la factura electrónica de ARCA con tu certificado. Gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia; los planes de pago están en [precios](/precios).',
           ],
         },
       ],
@@ -179,7 +179,7 @@ const articulo: Articulo = {
             'Das reformer y necesitás el cupo por cama, con lista de espera que se mueve sola.',
             'Vendés packs con vencimiento y abonos con frecuencia fija, y querés que se descuenten solos.',
             'Tenés varios instructores y te pasa que alguna falta a último momento.',
-            'Querés empezar sin pagar: es gratis hasta 150 reservas al mes, sin tarjeta.',
+            'Querés empezar sin pagar: es gratis hasta 150 reservas en los últimos 30 días, sin tarjeta.',
           ],
         },
         {
@@ -224,7 +224,7 @@ const articulo: Articulo = {
   faq: [
     {
       q: '¿Cuál es el mejor software para un estudio de pilates en Argentina?',
-      a: 'Depende de tu estudio. Si das reformer, buscá cupo por cama; si vendés packs, que se descuenten solos; y que cobre con Mercado Pago. Entre los comparados, AgendaPro, SyncroFitness, My Gym Online y Centra dicen manejar cupos por reformer o camilla. Centra, que escribe esta guía, es gratis hasta 150 reservas al mes.',
+      a: 'Depende de tu estudio. Si das reformer, buscá cupo por cama; si vendés packs, que se descuenten solos; y que cobre con Mercado Pago. Entre los comparados, AgendaPro, SyncroFitness, My Gym Online y Centra dicen manejar cupos por reformer o camilla. Centra, que escribe esta guía, es gratis hasta 150 reservas en los últimos 30 días.',
     },
     {
       q: '¿Cuánto cuesta un software para estudio de pilates?',
@@ -264,7 +264,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Probalo con tu semana real.',
-    texto: 'Carga tu grilla, tus packs y un par de clientes y reserva desde el celular. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+    texto: 'Carga tu grilla, tus packs y un par de clientes y reserva desde el celular. Gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Precios y condiciones de la competencia consultados el 27-nov-2026: con la inflación, revisarlos cada pocos meses.',

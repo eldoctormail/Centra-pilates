@@ -166,7 +166,7 @@ const articulo: Articulo = {
         {
           t: 'producto',
           titulo: 'El reformer y el mat, cada uno con su precio y sus reglas',
-          texto: 'En Centra los packs y las cuotas pueden ser de un tipo de clase concreto, si definís los puestos de la sala el cliente elige su reformer al reservar, y el lugar que se libera pasa solo a la primera de la lista de espera. Gratis hasta 150 reservas al mes, sin permanencia.',
+          texto: 'En Centra los packs y las cuotas pueden ser de un tipo de clase concreto, si definís los puestos de la sala el cliente elige su reformer al reservar, y el lugar que se libera pasa solo a la primera de la lista de espera. Gratis hasta 150 reservas en los últimos 30 días, sin permanencia.',
         },
       ],
     },
@@ -208,7 +208,7 @@ const articulo: Articulo = {
   ],
   cta: {
     titulo: 'Cada formato con su precio, y ningún lugar perdido.',
-    texto: 'Packs y cuotas por tipo de clase, reserva por reformer y lista de espera automática. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+    texto: 'Packs y cuotas por tipo de clase, reserva por reformer y lista de espera automática. Gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Precios de Elina Pilates y de la muestra de 32 estudios: 25-sep-2026.',

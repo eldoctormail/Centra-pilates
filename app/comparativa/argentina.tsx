@@ -37,7 +37,7 @@ const COLUMNAS = ['Reservalo', 'Turnito', 'MiduApp', 'CrossHero', 'Fitco', 'Cros
 const FILAS: { feature: string; tentare: [Verdict, string]; otros: [Verdict, string][] }[] = [
   {
     feature: 'Precio público',
-    tentare: ['yes', 'Gratis hasta 150 reservas al mes; el plan de pago, en Precios'],
+    tentare: ['yes', 'Gratis hasta 150 reservas en los últimos 30 días; el plan de pago, en Precios'],
     otros: [
       ['yes', 'Starter sin mensualidad o Pro a ARS 9.990/mes'],
       ['yes', 'Gratis (100 reservas/mes) o unos ARS 21.400/mes'],

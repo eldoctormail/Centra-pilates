@@ -67,7 +67,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto cuesta mientras empiezo?',
-    get a() { return `Nada: Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas al mes, sin tarjeta y sin permanencia. Si pasás de ahí, tenés ${GRATIS_MARGEN_DIAS} días de margen antes de pasar al plan de pago, de ${precio(precioFoundingPago())}/mes.`; },
+    get a() { return `Nada: Founding Studio es gratis hasta ${GRATIS_RESERVAS_MES} reservas en los últimos 30 días, sin tarjeta y sin permanencia. Si pasás de ahí, tenés ${GRATIS_MARGEN_DIAS} días de margen antes de pasar al plan de pago, de ${precio(precioFoundingPago())}/mes.`; },
   },
   {
     q: '¿Puedo cobrar online desde el primer día?',

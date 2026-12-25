@@ -198,7 +198,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En el software, Centra cubre lo que en algunas franquicias pone la central: tus clientes reservan y cancelan solos desde el celular, vendés packs y abonos, cobrás con Mercado Pago, la lista de espera funciona sola y gestionás los reemplazos de instructores con tu visto bueno. Es gratis hasta 150 reservas al mes, sin permanencia, y si abrís más sedes, el plan Cadena las reúne en [un solo acceso](/funcionalidades/multi-centro).',
+            'En el software, Centra cubre lo que en algunas franquicias pone la central: tus clientes reservan y cancelan solos desde el celular, vendés packs y abonos, cobrás con Mercado Pago, la lista de espera funciona sola y gestionás los reemplazos de instructores con tu visto bueno. Es gratis hasta 150 reservas en los últimos 30 días, sin permanencia, y si abrís más sedes, el plan Cadena las reúne en [un solo acceso](/funcionalidades/multi-centro).',
         },
       ],
     },
@@ -266,7 +266,7 @@ const articulo: Articulo = {
   cta: {
     titulo: 'Si armas tu propio estudio, empieza con el sistema listo',
     texto:
-      'Reservas desde el celular, packs, cobros con Mercado Pago, lista de espera y reemplazos en un solo programa. Gratis hasta 150 reservas al mes, sin tarjeta y sin permanencia.',
+      'Reservas desde el celular, packs, cobros con Mercado Pago, lista de espera y reemplazos en un solo programa. Gratis hasta 150 reservas en los últimos 30 días, sin tarjeta y sin permanencia.',
   },
   revision: [
     'Solo dos marcas con condiciones públicas: Namasté (ficha sin fecha, © 2023) y Sporty Woman (iProfesional, 18-oct-2026). La ficha de Tantien Pilates en Franchising Company no se pudo leer. Reconfirmar la tabla en cada revisión.',

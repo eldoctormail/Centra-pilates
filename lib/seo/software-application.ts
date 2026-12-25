@@ -4,6 +4,7 @@ import { condicionesFoundingPublicas, TODO_MENOS_SEDES, precioMesWeb } from '@/l
 import { ID_ORGANIZACION } from '@/components/OrganizationStructuredData';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import { MONEDA } from '@/lib/moneda';
+import { EN_PAIS, PLATAFORMA } from './entidad.ts';
 import { imagenLd, imagenesDePagina } from '@/lib/seo/imagenes-web';
 
 // UN solo nodo SoftwareApplication (`/#software`) para todo el sitio: lo pintan
@@ -54,7 +55,7 @@ export function softwareApplicationLd() {
     url: BASE_URL,
     publisher: { '@id': ID_ORGANIZACION },
     description:
-      `Software de gestión para estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}: reservas online y lista de espera, app con la marca del estudio para los clientes, packs, cuotas y cobros, calendario por salas y gestión del equipo.`,
+      `Centra es una ${PLATAFORMA} para centros y estudios boutique de Pilates (Reformer, Mat o suelo), yoga y barre${EN_PAIS}. Centraliza las reservas online, los lugares fijos, las recuperaciones, las membresías y los packs, los cobros recurrentes, la facturación, el equipo y la app con la que reservan los clientes.`,
     inLanguage: ES ? 'es-ES' : 'es-AR',
     image: `${BASE_URL}/compartir/software-gestion-estudios-pilates-yoga-barre.jpg`,
     screenshot: imagenLd(imagenesDePagina('/')[0]),
@@ -62,16 +63,18 @@ export function softwareApplicationLd() {
     // ni «próximamente»; ver lib/frozen-features.ts).
     featureList: [
       'Reservas online por clase y por reformer, con lista de espera',
-      'App con el nombre, el logo y los colores del estudio',
+      'Lugares fijos semanales y recuperaciones según las reglas del estudio',
       ES ? 'Packs, cuotas mensuales y cobros con tarjeta con reintento, y remesa SEPA para el banco' : 'Packs, cuotas mensuales y cobros con Mercado Pago',
+      'App con el nombre, el logo y los colores del estudio',
       ES ? 'Facturas con numeración legal' : 'Factura electrónica de ARCA',
       'Calendario por salas',
       'Importación desde Excel y otros programas, con acta y botón de deshacer',
       'Asistente «Preguntale a Centra»: consulta datos y prepara clases, salas, eventos y turnos con confirmación',
+      'Varias sedes con un solo acceso y los datos separados',
       'Gestión de instructores, disponibilidad y sustituciones con tu visto bueno',
     ],
-    keywords: 'software para estudios de Pilates, software para estudios de yoga, software para estudios de barre, programa para centros de Pilates, yoga y barre',
-    audience: { '@type': 'Audience', audienceType: 'Estudios y centros de Pilates, yoga y barre' },
+    keywords: 'programa para centros de Pilates, programa para centros de yoga, programa para estudios de barre, software de gestión para estudios de Pilates, yoga y barre',
+    audience: { '@type': 'Audience', audienceType: 'Centros y estudios boutique de Pilates, yoga y barre' },
 
     // TODO: añadir `aggregateRating` ({ '@type': 'AggregateRating', ratingValue,
     // reviewCount }) en cuanto haya reseñas reales del SOFTWARE Centra

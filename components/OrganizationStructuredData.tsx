@@ -1,6 +1,7 @@
 import { FUNCIONES_DE_ESPANA as ES, LOCALE } from '../lib/locale.ts';
 import { LEGAL } from '@/lib/legal-info';
 import { ID_AUTOR } from '@/lib/blog/autor';
+import { EN_PAIS, PLATAFORMA } from '@/lib/seo/entidad';
 import { NAV_LINKS } from './landing/data';
 
 // Mismos perfiles reales que enlaza el pie de la web pública
@@ -49,17 +50,17 @@ export function OrganizationStructuredData() {
     // En Argentina, ni el fundador ni los perfiles ni el dominio del software original (no son de Centra).
     ...(ES ? { founder: { '@id': ID_FUNDADOR } } : {}),
     logo: { '@type': 'ImageObject', url: `${LEGAL.url}/icon-512.png`, width: 512, height: 512 },
-    description: `Software de gestión para estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}: reservas, app para clientes, packs y cobros, calendario y equipo.`,
+    description: `Centra es una ${PLATAFORMA} para centros y estudios boutique de Pilates (Reformer, Mat o suelo), yoga y barre${EN_PAIS}. Centraliza las reservas online, los lugares fijos, las recuperaciones, las membresías y los packs, los cobros recurrentes, la facturación, el equipo y la app con la que reservan los clientes.`,
     // «tentare» es también una palabra italiana (infinitivo de «intentar»): sin esto un buscador o un modelo puede no saber si hablamos de
     // la palabra o de la empresa. `alternateName` recoge cómo se nos nombra en la práctica (el dominio); no se inventan marcas.
     ...(ES
       ? {
           alternateName: ['tentare.app'],
-          disambiguatingDescription: 'Centra (tentare.app) es una plataforma de software para estudios boutique de Pilates (Reformer, Mat o suelo), yoga, barre y wellness; no tiene relación con la palabra italiana «tentare».',
+          disambiguatingDescription: 'Centra (tentare.app) es una plataforma de gestión para centros y estudios boutique de Pilates (Reformer, Mat o suelo), yoga y barre; no tiene relación con la palabra italiana «tentare».',
         }
       : {}),
     areaServed: { '@type': 'Country', name: ES ? 'España' : 'Argentina' },
-    knowsAbout: ['Software de gestión para estudios de Pilates', 'Software de gestión para estudios de yoga', 'Software de gestión para estudios de barre', 'Reservas y packs de clases', 'Cobros recurrentes para estudios'],
+    knowsAbout: ['Software de gestión para estudios de Pilates', 'Software de gestión para estudios de yoga', 'Software de gestión para estudios de barre', 'Lugares fijos y recuperaciones de clases', 'Reservas por reformer', 'Packs, membresías y cobros recurrentes para estudios'],
     email: LEGAL.email,
     ...(ES ? { sameAs: [...REDES_SOCIALES_TENTARE, ...PERFILES_EN_DIRECTORIOS] } : {}),
     contactPoint: {

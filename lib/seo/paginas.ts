@@ -29,6 +29,7 @@ import { GUIAS, fechaModificada, guiasDelPais, type Guia } from '../recursos/gui
 import { ARTICULOS_META } from '../recursos/articulos/meta.ts';
 import { ARTICULOS_BLOG_META } from '../blog/meta.ts';
 import { FECHA_PERFIL } from '../blog/autor.ts';
+import { EN_PAIS, PLATAFORMA } from './entidad.ts';
 import { fechaArticuloBlog } from '../blog/util.ts';
 
 /**
@@ -104,7 +105,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
       'Cuando alguien cancela, el lugar se ofrece solo a la siguiente de la lista — con un plazo de aceptación configurable por tipo de clase. El hueco no se pierde.',
     grupo: 'funcionalidades',
     etiqueta: 'Lista de espera',
-    resumen: 'El lugar que se libera se ofrece solo, con plazo para aceptarla.',
+    resumen: 'El lugar que se libera se ofrece solo, con plazo para aceptarlo.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -498,12 +499,12 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   },
   {
     path: '/precios',
-    titulo: 'Precios: software para estudios de Pilates y yoga | Centra',
+    titulo: 'Precios: software para Pilates, yoga y barre | Centra',
     descripcion:
       ES
-        ? 'Sin permanencia: Founding Studio gratis hasta 150 reservas al mes (si pasás, 29 €/mes), Estudio 79 € y Cadena 249 €. Empezá gratis.'
+        ? 'Sin permanencia: Founding Studio gratis hasta 150 reservas en los últimos 30 días (si pasás, 29 €/mes), Estudio 79 € y Cadena 249 €. Empezá gratis.'
         // Sin cifras: en Argentina los precios se editan en /interno/precios y una descripción fija quedaría vieja.
-        : 'Sin permanencia: Founding Studio gratis hasta 150 reservas al mes, y Estudio y Cadena con precio público en pesos, IVA incluido. Empezá gratis.',
+        : 'Sin permanencia: Founding Studio gratis hasta 150 reservas en los últimos 30 días, y Estudio y Cadena con precio público en pesos, IVA incluido. Empezá gratis.',
     grupo: 'software',
     etiqueta: 'Precios',
     resumen: 'Tres planes, precio público, sin permanencia y Founding Studio gratis.',
@@ -514,15 +515,15 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   },
   {
     path: '/funcionalidades',
-    titulo: 'Funcionalidades: software para Pilates y yoga | Centra',
+    titulo: 'Funciones: software para Pilates, yoga y barre | Centra',
     descripcion:
-      'Todo lo que hace Centra, área por área: reservas, lista de espera, salas, instructores, sustituciones, packs, cobros, facturación, fichas e informes.',
+      'Todo lo que hace Centra, área por área: reservas, lugares fijos, lista de espera, packs, membresías, cobros, facturación, app con tu marca, equipo e informes.',
     grupo: 'funcionalidades',
     etiqueta: 'Funcionalidades',
     resumen: 'El mapa completo del producto, área por área.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
-    actualizado: '2026-12-21',
+    actualizado: '2026-12-25',
     relacionadas: ['/precios', '/comparativa', '/recursos'],
   },
   ...FUNCIONALIDADES,
@@ -613,7 +614,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     // decían «13 comparados» y competían por la misma búsqueda.
     titulo: ES ? 'Comparativa: 13 programas de software para Pilates | Centra' : 'Comparativa de software para Pilates en Argentina | Centra',
     descripcion: ES
-      ? 'bsport, Eversports, Mindbody, TIMP, Lorari, Bonsai y 7 más frente a Centra: precio publicado, permanencia, sustituciones y Veri*Factu, con fuente y fecha.'
+      ? 'bsport, Eversports, Mindbody, TIMP, Lorari, Bonsai y 7 más frente a Centra: precio publicado, permanencia, app con tu marca y funciones, con fuente y fecha.'
       : 'Reservalo, Turnito, MiduApp, CrossHero y Fitco frente a Centra: precio, comisión, Mercado Pago y factura de ARCA, con fuente y fecha.',
     grupo: 'software',
     etiqueta: 'Comparativa',
@@ -634,19 +635,19 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // competidor concreto — ver docs/SEO-AI-MASTERPLAN.md §28.
   ...([
     ['tentare-vs-mindbody', 'Mindbody', ['/funcionalidades/cobros-recurrentes', '/seguridad'],
-      'Mindbody publica desde 99 € al mes por ubicación; el resto de planes, a consultar. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
+      'Mindbody publica desde 99 € al mes por ubicación; el resto de planes, a consultar. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
     ['tentare-vs-bsport', 'bsport', ['/funcionalidades/sustituciones', '/funcionalidades/facturacion'],
-      'bsport no publica precios: hay que pedir presupuesto. Comparalo con Centra (gratis hasta 150 reservas al mes, sin permanencia) en sustituciones y funciones.'],
+      'bsport no publica precios: hay que pedir presupuesto. Comparalo con Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), función por función.'],
     ['tentare-vs-momence', 'Momence', ['/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
-      'Momence no publica precios: pedí hablar con ellos. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia): cobros y funciones, punto por punto.'],
+      'Momence no publica precios: pedí hablar con ellos. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia): cobros y funciones, punto por punto.'],
     ['tentare-vs-timp', 'TIMP', ['/funcionalidades/sustituciones', '/funcionalidades/cobros-recurrentes'],
-      'TIMP publica desde 50 €/mes para un profesional (no consta si incluye IVA). Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
+      'TIMP publica desde 50 €/mes para un profesional (no consta si incluye IVA). Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
     ['tentare-vs-eversports', 'Eversports', ['/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
-      'Eversports publica desde 33 €/mes (anual) o 41 €/mes (mensual), sin IVA y según reservas. Frente a Centra (gratis hasta 150 reservas al mes), punto por punto.'],
+      'Eversports publica desde 33 €/mes (anual) o 41 €/mes (mensual), sin IVA y según reservas. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días), punto por punto.'],
     ['tentare-vs-lorari', 'Lorari', ['/funcionalidades/sustituciones', '/funcionalidades/facturacion'],
-      'Lorari: 16 €/mes + IVA mes a mes, o 12 € pagando el año (hasta 50 alumnos). Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia).'],
+      'Lorari: 16 €/mes + IVA mes a mes, o 12 € pagando el año (hasta 50 alumnos). Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia).'],
     ['tentare-vs-bonsai', 'Bonsai', ['/funcionalidades/facturacion', '/funcionalidades/sustituciones'],
-      'Bonsai: plan gratis (con un 3 % extra por cobro) o desde 29 €/mes + IVA con pago anual. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
+      'Bonsai: plan gratis (con un 3 % extra por cobro) o desde 29 €/mes + IVA con pago anual. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
     // Estos 5 no salieron de una lista genérica de "competidores conocidos"
     // como los 8 de arriba — son los que de verdad aparecen en el SERP español
     // para "gestión pilates"/"gestión centros de pilates", las 2 únicas
@@ -655,15 +656,15 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     // en su web pública — donde no se encontró un dato, la fila dice
     // "no encontrada"/"no especifica", nunca se asumió.
     ['tentare-vs-viday', 'ViDay', ['/funcionalidades/sustituciones', '/precios'],
-      'ViDay publica desde 39 €/mes (plan Individual), IVA no incluido. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
+      'ViDay publica desde 39 €/mes (plan Individual), IVA no incluido. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
     ['tentare-vs-gesyoga', 'GesYoga', ['/funcionalidades/sustituciones', '/precios'],
-      'GesYoga publica desde 12 €/mes (plan Personal), IVA no incluido. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia): funciones y límites.'],
+      'GesYoga publica desde 12 €/mes (plan Personal), IVA no incluido. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia): funciones y límites.'],
     ['tentare-vs-bookyway', 'BookyWay', ['/funcionalidades/sustituciones', '/funcionalidades/facturacion'],
-      'BookyWay no tiene suscripción: 1,50 € por usuario adicional tras 30 días. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
+      'BookyWay no tiene suscripción: 1,50 € por usuario adicional tras 30 días. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
     ['tentare-vs-deporweb', 'DeporWeb', ['/funcionalidades/sustituciones', '/precios'],
-      'DeporWeb no publica precios. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia): reservas por reformer, sustituciones y facturación.'],
+      'DeporWeb no publica precios. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia): lugar por reformer, aforos y app con tu marca.'],
     ['tentare-vs-flowstark', 'Flowstark', ['/funcionalidades/sustituciones', '/precios'],
-      'Flowstark es gratis hasta 50 clientes o 19 €/mes + impuestos. Frente a Centra (gratis hasta 150 reservas al mes, sin permanencia), punto por punto.'],
+      'Flowstark es gratis hasta 50 clientes o 19 €/mes + impuestos. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
   ] as const).map(([slug, nombre, relacionadasFuncionalidad, descripcion]): PaginaSeo => ({
     path: `/comparativa/${slug}`,
     // Lo que se busca de un competidor es su precio y su alternativa («bsport
@@ -704,7 +705,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/comparativa/tentare-vs-glofox',
     titulo: '¿Glofox merece la pena? Precios y alternativa para Pilates',
     descripcion:
-      'Glofox: precio publicado (en dólares), permanencia, lugar por reformer y sustitución de instructores, frente a Centra (gratis hasta 150 reservas al mes, sin permanencia).',
+      'Glofox: precio publicado (en dólares), permanencia, lugar por reformer y app con tu marca, frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia).',
     grupo: 'software',
     etiqueta: 'Centra vs Glofox',
     prioridad: 0.7,
@@ -727,26 +728,37 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     relacionadas: ['/comparativa', '/precios', '/recursos/checklist-elegir-software-estudio', '/recursos/mejor-software-para-estudios-de-pilates'],
   },
   {
-    // Página única, no un árbol de 15 funcionalidades en paralelo: nace sin
-    // ningún estudio de yoga real usando Centra todavía y sin lógica de
-    // negocio específica de yoga (el motor de reservas/bonos/cobros es
-    // agnóstico de disciplina, verificado en `tipos_clase`; lo único
-    // yoga-específico que existe de verdad hoy es que Centra Network ya
-    // trata 'yoga' como especialidad propia — `ESPECIALIDADES_NETWORK` en
-    // `lib/network/catalogo.ts`). Ampliar a más páginas cuando haya
-    // demanda real que lo justifique, no antes — mismo criterio que ya se
-    // aplicó a `/soluciones/cambiar-de-software`.
+    // Las TRES páginas principales por disciplina (decisión del fundador, 25-dic-2026):
+    // Pilates (`programa-de-gestion-para-estudio-de-pilates`), yoga (esta) y barre. Una
+    // por disciplina y no una por búsqueda: «programa», «software», «app de reservas» o
+    // «bonos» de cada disciplina las responde la misma página, no páginas casi iguales.
+    // El motor de reservas, bonos y cobros es el mismo para las tres (`tipos_clase`): las
+    // páginas no prometen funciones exclusivas de ninguna.
     path: '/soluciones/estudio-de-yoga',
-    titulo: 'Software para estudios de yoga: reservas y packs | Centra',
+    titulo: 'Programa para Centros y Estudios de Yoga | Centra',
     descripcion:
-      'Reservas, packs, mensualidades y cobros automáticos para tu estudio de yoga, con app con tu marca. Empezá gratis, sin tarjeta.',
+      'Organizá clases, talleres, packs, membresías, reservas y pagos automáticos de tu centro de yoga, con una app con tu marca. Empezá gratis, sin tarjeta.',
     grupo: 'soluciones',
-    etiqueta: 'Estudio de Yoga',
-    resumen: 'Reservas, packs y sustituciones para tu estudio de yoga.',
-    prioridad: 0.6,
+    etiqueta: 'Centro de yoga',
+    resumen: 'Clases, talleres, packs y membresías de tu centro de yoga.',
+    prioridad: 0.8,
     changeFrequency: 'monthly',
-    actualizado: '2026-10-07',
-    relacionadas: ['/funcionalidades/bonos-y-membresias', '/funcionalidades/app-para-alumnas', '/soluciones/estudio-de-pilates-reformer', '/recursos/como-abrir-un-estudio-de-yoga', '/recursos/checklist-elegir-software-estudio'],
+    actualizado: '2026-12-25',
+    relacionadas: ['/funcionalidades/bonos-y-membresias', '/soluciones/estudio-de-barre', '/soluciones/programa-de-gestion-para-estudio-de-pilates', '/recursos/como-abrir-un-estudio-de-yoga'],
+  },
+  {
+    // Antes barre era solo un apartado de /soluciones (`#barre`), que sigue y enlaza esta página.
+    path: '/soluciones/estudio-de-barre',
+    titulo: 'Programa para Centros y Estudios de Barre | Centra',
+    descripcion:
+      'Controlá el aforo de cada clase, la lista de espera, las membresías y las reservas online de tu estudio de barre, con tu marca. Empezá gratis, sin tarjeta.',
+    grupo: 'soluciones',
+    etiqueta: 'Estudio de barre',
+    resumen: 'El aforo de cada clase, la lista de espera y las membresías de tu estudio de barre.',
+    prioridad: 0.8,
+    changeFrequency: 'monthly',
+    actualizado: '2026-12-25',
+    relacionadas: ['/funcionalidades/lista-de-espera', '/funcionalidades/bonos-y-membresias', '/soluciones/estudio-de-yoga', '/soluciones/programa-de-gestion-para-estudio-de-pilates'],
   },
   // Para quien VA A ABRIR (fase 2.3 de la web, 20-oct-2026): la intención es la
   // del programa con el que abrir, no la de cómo se abre (eso es la guía de
@@ -785,21 +797,20 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     relacionadas: ['/funcionalidades/calendario-y-salas', '/funcionalidades/lista-de-espera', '/funcionalidades/plazas-fijas', '/recursos/precios-reformer-mat'],
   },
   {
-    // La búsqueda «programa de gestión para un estudio de pilates en España»
-    // (11-oct-2026): hasta entonces ninguna página la respondía; la home se
-    // queda «software para estudios de Pilates».
+    // LA página de Pilates (25-dic-2026). Nació para «programa de gestión para un
+    // estudio de pilates en España» (11-oct-2026) y conserva su URL. La home es la
+    // marca y las tres disciplinas; la de Reformer, el detalle de las máquinas.
     path: '/soluciones/programa-de-gestion-para-estudio-de-pilates',
-    titulo: ES ? 'Programa de gestión para estudios de Pilates en España' : 'Programa de gestión para estudios de Pilates en Argentina',
-    descripcion: ES
-      ? 'Reservas, calendario con salas, packs, cobros con tarjeta o remesa SEPA, facturas y sustituciones para estudios de Pilates en España. Empezá gratis.'
-      : 'Reservas, calendario con salas, packs, cobros con Mercado Pago, factura electrónica ARCA y sustituciones para estudios de Pilates en Argentina. Empezá gratis.',
+    titulo: 'Programa para Centros de Pilates y Reformer | Centra',
+    descripcion:
+      'Reservas por reformer, lugares fijos, recuperaciones, mensualidades y cobros en una sola plataforma, con una app con tu marca. Empezá gratis, sin tarjeta.',
     grupo: 'soluciones',
-    etiqueta: 'Programa de gestión',
-    resumen: 'El programa que lleva el estudio entero: reservas, packs, cobros, facturas y equipo.',
+    etiqueta: 'Centro de Pilates',
+    resumen: 'El centro entero: reservas, lugares fijos, recuperaciones, mensualidades y cobros.',
     prioridad: 0.8,
     changeFrequency: 'monthly',
-    actualizado: '2026-12-23',
-    relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion', '/recursos/checklist-elegir-software-estudio'],
+    actualizado: '2026-12-25',
+    relacionadas: ['/funcionalidades/plazas-fijas', '/funcionalidades/cobros-recurrentes', '/soluciones/estudio-de-pilates-reformer', '/comparativa'],
   },
   // Índice de /soluciones: hasta el 23-sep era un 404 aunque colgaran de él
   // tres páginas.
@@ -819,20 +830,20 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/soluciones',
     titulo: 'Soluciones: Pilates, yoga y barre | Centra',
     descripcion:
-      'Gestión para estudios de Pilates (Reformer, Mat o suelo), yoga, barre y wellness: reservas, aforos, packs y cuotas. Cómo configurarlo y precio público.',
+      'Un programa para tu centro de Pilates (Reformer, Mat o suelo), yoga o barre: reservas, lugares fijos, membresías y cobros. Elegí tu caso y mirá el precio.',
     grupo: 'soluciones',
     etiqueta: 'Soluciones',
     resumen: 'Centra según el tipo de estudio.',
     prioridad: 0.6,
     changeFrequency: 'monthly',
-    actualizado: '2026-12-21',
-    relacionadas: ['/soluciones/programa-de-gestion-para-estudio-de-pilates', '/soluciones/estudio-de-pilates-reformer', '/soluciones/estudio-de-yoga', '/soluciones/abrir-un-estudio', '/funcionalidades/multi-centro', '/soluciones/cambiar-de-software'],
+    actualizado: '2026-12-25',
+    relacionadas: ['/soluciones/programa-de-gestion-para-estudio-de-pilates', '/soluciones/estudio-de-yoga', '/soluciones/estudio-de-barre', '/soluciones/estudio-de-pilates-reformer', '/soluciones/abrir-un-estudio', '/funcionalidades/multi-centro', '/soluciones/cambiar-de-software'],
   },
   {
     path: '/recursos',
     titulo: 'Guías: gestionar un estudio de Pilates y yoga | Centra',
     descripcion:
-      'Guías prácticas para propietarios de estudios de Pilates y yoga: ocupación, precios, sustituciones, retención y la parte administrativa que nadie te contó.',
+      'Guías prácticas para estudios de Pilates, yoga y barre: ocupación, precios, sustituciones, retención y la parte administrativa que nadie te contó.',
     grupo: 'recursos',
     etiqueta: 'Recursos',
     resumen: 'Guías prácticas de gestión, sin humo.',
@@ -881,13 +892,13 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/sobre-tentare',
     titulo: 'Qué es Centra: producto, funciones y empresa',
     descripcion:
-      `Centra es un software para estudios boutique de Pilates (Reformer, Mat o suelo), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}. Conocé sus funciones, precios, integraciones y quién está detrás.`,
+      `Centra es la ${PLATAFORMA} para centros de Pilates (Reformer, Mat o suelo), yoga y barre${EN_PAIS}. Funciones, precios y quién está detrás.`,
     grupo: 'software',
     etiqueta: 'Sobre Centra',
     resumen: 'Quién hay detrás y cómo trabajamos.',
     prioridad: 0.5,
     changeFrequency: 'yearly',
-    actualizado: '2026-12-21',
+    actualizado: '2026-12-25',
     relacionadas: ['/seguridad', '/precios', '/comparativa'],
   },
   {

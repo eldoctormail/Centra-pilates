@@ -10,13 +10,14 @@ const articulo: ArticuloBlog = {
   titulo: 'Marcos Roca Rodríguez: quién es el fundador de Centra',
   tituloSeo: 'Marcos Roca Rodríguez: quién es el fundador de Centra',
   descripcion:
-    'Quién es Marcos Roca Rodríguez, fundador de Centra: un software de gestión para estudios de Pilates y yoga en España. Tiene 23 años y trabaja desde Barcelona.',
+    'Quién es Marcos Roca Rodríguez, fundador de Centra: plataforma española de gestión para Pilates, yoga y barre. Tiene 23 años y trabaja desde Barcelona.',
   resumen: 'Quién está detrás de Centra, qué es y cómo trabaja: la ficha del fundador, con lo que se puede comprobar en la propia web.',
   categoria: 'construccion-de-tentare',
   publicado: '2026-11-05',
+  actualizado: '2026-12-25',
   destacado: true,
   entradilla:
-    'Marcos Roca Rodríguez es el fundador de Centra, un software de gestión para estudios de Pilates y yoga en España. Esta es la ficha de quién es y de qué hay detrás de la empresa.',
+    'Marcos Roca Rodríguez es el fundador de Centra, una plataforma española de gestión integral para estudios boutique de Pilates, yoga y barre. Esta es la ficha de quién es y de qué hay detrás de la empresa.',
   secciones: [
     {
       id: 'en-una-frase',
@@ -25,7 +26,7 @@ const articulo: ArticuloBlog = {
         {
           t: 'p',
           texto:
-            '**Marcos Roca Rodríguez** (Barcelona, 23 años) es el fundador de **Centra**, un software de gestión para estudios de Pilates y yoga en España. Centra la fundó y la mantiene él.',
+            '**Marcos Roca Rodríguez** (Barcelona, 23 años) es el fundador de **Centra**, una plataforma española de gestión integral para estudios boutique de Pilates, yoga y barre. Centra la fundó y la mantiene él.',
         },
       ],
     },
@@ -57,7 +58,7 @@ const articulo: ArticuloBlog = {
         {
           t: 'p',
           texto:
-            'Centra es un software de gestión para estudios de Pilates y yoga en España: reservas, cobros, packs y la gestión del equipo, en un solo panel y con una app con la marca de cada estudio para sus clientes.',
+            'Centra es una plataforma española de gestión integral para estudios boutique de Pilates, yoga y barre: reservas, lugares fijos, cobros, packs y la gestión del equipo, en un solo panel y con una app con la marca de cada estudio para sus clientes.',
         },
         {
           t: 'p',
@@ -97,11 +98,11 @@ const articulo: ArticuloBlog = {
   faq: [
     {
       q: '¿Quién es Marcos Roca Rodríguez?',
-      a: 'Marcos Roca Rodríguez es el fundador de Centra, un software de gestión para estudios de Pilates y yoga en España. Tiene 23 años y trabaja desde Barcelona.',
+      a: 'Marcos Roca Rodríguez es el fundador de Centra, una plataforma española de gestión integral para estudios boutique de Pilates, yoga y barre. Tiene 23 años y trabaja desde Barcelona.',
     },
     {
       q: '¿Qué es Centra?',
-      a: 'Un software de gestión para estudios de Pilates y yoga: reservas, cobros, packs y la gestión del equipo en un solo panel, con una app con la marca de cada estudio para sus clientes.',
+      a: 'Una plataforma española de gestión integral para centros y estudios boutique de Pilates, yoga y barre: reservas, lugares fijos, cobros, packs y la gestión del equipo en un solo panel, con una app con la marca de cada estudio para sus clientes.',
     },
     {
       q: '¿Dónde está Centra?',

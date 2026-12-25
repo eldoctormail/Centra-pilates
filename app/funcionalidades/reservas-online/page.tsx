@@ -27,8 +27,8 @@ const FAQ = [
   {
     q: '¿Cuánto cuesta un software de reservas y pagos para un estudio de Pilates?',
     a: ES
-      ? 'Centra es gratis hasta 150 reservas al mes, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no agrega comisión sobre lo que cobrás: solo pagás la de Stripe por procesar cada pago con tarjeta. Los planes y límites exactos están en la página de precios.'
-      : 'Centra es gratis hasta 150 reservas al mes, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no agrega comisión sobre lo que cobrás: solo pagás la de Mercado Pago por procesar cada pago online. Los planes y límites exactos están en la página de precios.',
+      ? 'Centra es gratis hasta 150 reservas en los últimos 30 días, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no agrega comisión sobre lo que cobrás: solo pagás la de Stripe por procesar cada pago con tarjeta. Los planes y límites exactos están en la página de precios.'
+      : 'Centra es gratis hasta 150 reservas en los últimos 30 días, y sin permanencia. Las reservas y los cobros están en los tres planes, y Centra no agrega comisión sobre lo que cobrás: solo pagás la de Mercado Pago por procesar cada pago online. Los planes y límites exactos están en la página de precios.',
   },
   {
     q: '¿Mis clientes tienen que instalarse una app?',
@@ -124,7 +124,7 @@ export default function ReservasPage() {
           {ES
             ? 'El cobro con tarjeta va a través de tu cuenta de Stripe, de modo que el dinero va de tu cliente a tu cuenta y Centra no agrega comisión; lo único aparte es la de Stripe. Si cobrás por domiciliación, Centra te prepara la remesa SEPA para tu banco. Las facturas se emiten automáticamente, con numeración legal.'
             : 'El cobro online va a través de tu cuenta de Mercado Pago, de modo que el dinero va de tu cliente a tu cuenta y Centra no agrega comisión; lo único aparte es la de Mercado Pago. Desde cada cobro emitís la factura electrónica de ARCA.'}{' '}
-          Gratis hasta 150 reservas al mes, y sin permanencia: los{' '}
+          Gratis hasta 150 reservas en los últimos 30 días, y sin permanencia: los{' '}
           <Link href="/precios">planes y límites</Link> están en la página de precios.
         </p>
         <p>

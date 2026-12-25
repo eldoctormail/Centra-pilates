@@ -9,14 +9,14 @@ import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import { LEGAL } from '@/lib/legal-info';
 import { rutaAlta } from '@/lib/alta/intencion-plan';
 import { SelectorPreciosHome } from './selector-precios-home';
-import type { LogoCliente } from '@/lib/landing/logos-clientes';
 import { BadgeGooglePlay } from '@/components/web/BadgeGooglePlay';
 import { PestanasCliente } from '@/components/web/home/PestanasCliente';
 import { NO_SE_LLEVA, SE_LLEVA } from '@/lib/landing/migracion';
-import { APP, CAMBIO, CONFIANZA, CONTACTO, CTA, DIA, FAQ, HERO, PRECIOS, PRODUCTO } from './contenido';
+import { APP, CAMBIO, CONTACTO, CTA, DIA, FAQ, HERO, PRECIOS, PRODUCTO } from './contenido';
 import { AppAlumna, CAPTURAS_APP } from '@/components/web/home/piezas';
 import { EscenaHeroe } from './escena-heroe';
 import { Foto } from './foto';
+import { EN_PAIS, PLATAFORMA } from '@/lib/seo/entidad';
 import { FormularioContacto } from './formulario-contacto';
 
 // La maqueta del diseño de Figma, sección a sección y SIN reinterpretar: misma estructura, mismos saltos de línea, mismos colores
@@ -59,32 +59,6 @@ export function Heroe({ demoHref }: { demoHref: string }) {
         <Garantia />
       </div>
       <EscenaHeroe />
-    </section>
-  );
-}
-
-export function Confianza({ logos }: { logos: readonly LogoCliente[] }) {
-  // Los logos del diseño eran de marcas de relleno. Con estudios reales (los que dieron su consentimiento) la frase es
-  // cierta; sin ninguno, la sección no se pinta.
-  if (logos.length === 0) return null;
-  const copias = Math.max(1, Math.ceil(1800 / (logos.length * 250)));
-  return (
-    <section className="lf-confianza" aria-label={CONFIANZA.titulo}>
-      <h2>{CONFIANZA.titulo}</h2>
-      <div className="lf-carril">
-        <div className="lf-pista">
-          {Array.from({ length: 2 * copias }, (_, g) => (
-            <ul key={g} className="lf-logos" aria-hidden={g > 0 || undefined}>
-              {logos.map(l => (
-                <li key={l.logoUrl}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- logos de Supabase Storage de forma libre */}
-                  <img src={l.logoUrl} alt={g === 0 ? l.nombre : ''} width={182} height={88} loading="lazy" fetchPriority="low" decoding="async" />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
@@ -322,12 +296,13 @@ export function Preguntas() {
         <h2 id="lf-faq-t">{FAQ.titulo}</h2>
         <h3 className="lf-faq-que">¿Qué es Centra?</h3>
         <p id="que-es-tentare">
-          Centra es el software de gestión para estudios y centros de Pilates, yoga y barre en {ES ? 'España' : 'Argentina'} que reúne en un solo panel las{' '}
-          <Link href="/funcionalidades/reservas-online">reservas online</Link> con lista de espera, la{' '}
+          Centra es una {PLATAFORMA} para centros y estudios boutique de Pilates, yoga y barre{EN_PAIS}. Reúne en un solo panel las{' '}
+          <Link href="/funcionalidades/reservas-online">reservas online</Link> con lista de espera, los{' '}
+          <Link href="/funcionalidades/plazas-fijas">lugares fijos</Link> y las recuperaciones, la{' '}
           <Link href="/funcionalidades/app-para-alumnas">app de tus clientes</Link>, los packs y los{' '}
           <Link href="/funcionalidades/cobros-recurrentes">cobros recurrentes</Link>, el{' '}
           <Link href="/funcionalidades/calendario-y-salas">calendario</Link> y el equipo. Está hecho para estudios de Pilates (
-          <Link href="/soluciones/estudio-de-pilates-reformer">reformer</Link> y mat), de <Link href="/soluciones/estudio-de-yoga">yoga</Link> y de barre, no para gimnasios generalistas.
+          <Link href="/soluciones/estudio-de-pilates-reformer">reformer</Link> y mat), de <Link href="/soluciones/estudio-de-yoga">yoga</Link> y de <Link href="/soluciones/estudio-de-barre">barre</Link>, no para gimnasios generalistas.
           {' '}Consultá el <Link href="/soluciones/programa-de-gestion-para-estudio-de-pilates">programa de gestión para estudios de Pilates</Link> para ver cómo se conectan las reservas, los cobros y el equipo.
         </p>
         <dl className="lf-faq-datos">

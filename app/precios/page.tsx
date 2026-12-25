@@ -58,7 +58,7 @@ const FAQ = [
       : 'Lo que sí pagás es la comisión de Mercado Pago por procesar cada pago, que es de Mercado Pago y la ves en su propio panel.'),
   },
   {
-    q: `¿Qué pasa si supero las ${GRATIS_RESERVAS_MES} reservas al mes del plan Founding Studio?`,
+    q: `¿Qué pasa si supero las ${GRATIS_RESERVAS_MES} reservas del plan gratuito en los últimos 30 días?`,
     // Getter: los precios se editan desde /interno/precios.
     get a() { return `Seguís en ${PLAN_INFO.BASE.nombre} por ${precio(precioFoundingPago())} al mes, con IVA incluido y sin tope de clientes ni de reservas; con ese plan, ${complementosDePago()} van aparte, como complementos. Tenés ${GRATIS_MARGEN_DIAS} días para pasarte; si no, se cierra el panel y la app de tus clientes sigue funcionando. Las reservas se cuentan sobre los últimos 30 días, y si tenés varios estudios en el plan gratis, se suman. En el plan gratis, la redacción con IA tiene además un tope de 40 usos al día.`; },
   },

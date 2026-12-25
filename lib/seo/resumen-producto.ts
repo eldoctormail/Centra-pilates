@@ -1,6 +1,7 @@
 import { PLAN_INFO } from '../billing/entitlements.ts';
 import { precio } from '../billing/intervalo-ui.ts';
 import { condicionesFoundingPublicas } from '../landing/founding-gratis.ts';
+import { EN_PAIS, PLATAFORMA } from './entidad.ts';
 import { FUNCIONES_DE_ESPANA as ES } from '../locale.ts';
 
 export type RespuestaProducto = {
@@ -21,8 +22,8 @@ export function resumenProducto(): readonly RespuestaProducto[] {
     {
       id: 'que-es',
       q: '¿Qué es Centra y para quién está pensado?',
-      a: `Centra es un software de gestión para estudios boutique de Pilates (Reformer, Mat o suelo y otras modalidades), yoga, barre y wellness en ${ES ? 'España' : 'Argentina'}. Reúne reservas, calendario por salas, clientes, packs, cuotas, pagos, facturación y equipo. Cada disciplina se configura como un tipo de clase, y otras disciplinas pueden configurarse igual cuando encajan en el motor de reservas (clases con horario, sala, aforo e instructor); es la misma plataforma para estudios independientes y para varias sedes bajo una misma marca.`,
-      fuentes: [{ href: '/funcionalidades', texto: 'Ver las funcionalidades' }, { href: '/soluciones', texto: 'Soluciones por tipo de estudio' }],
+      a: `Centra es una ${PLATAFORMA} para centros y estudios boutique de Pilates (Reformer, Mat o suelo), yoga y barre${EN_PAIS}. Centraliza en un solo sitio las reservas online, los lugares fijos, las recuperaciones, las membresías y los packs, los cobros recurrentes, la facturación, el equipo y la app con la que reservan los clientes. Cada disciplina se configura como un tipo de clase, y otras disciplinas pueden configurarse igual cuando encajan en el motor de reservas (clases con horario, sala, aforo e instructor); es la misma plataforma para un estudio independiente y para varias sedes bajo una misma marca.`,
+      fuentes: [{ href: '/funcionalidades', texto: 'Ver las funcionalidades' }, { href: '/soluciones/programa-de-gestion-para-estudio-de-pilates', texto: 'Para centros de Pilates' }, { href: '/soluciones/estudio-de-yoga', texto: 'Para centros de yoga' }, { href: '/soluciones/estudio-de-barre', texto: 'Para estudios de barre' }],
     },
     {
       id: 'reservas-y-espera',

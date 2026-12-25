@@ -185,7 +185,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'En ese punto, un programa hace lo mismo sin que lo teclees. Centra, por ejemplo, tiene [check-in y control de asistencia](/funcionalidades/control-de-asistencia), packs con caducidad y lista de espera automática, y tus clientes reservan y cancelan solas desde el celular. Si ya tenés a tus clientes en esta plantilla, su importador lee Excel. Centra es gratis hasta 150 reservas al mes; y si preferís otras herramientas sin coste, mirá qué más podés montar con [software de pilates gratis](/recursos/software-pilates-gratis).',
+            'En ese punto, un programa hace lo mismo sin que lo teclees. Centra, por ejemplo, tiene [check-in y control de asistencia](/funcionalidades/control-de-asistencia), packs con caducidad y lista de espera automática, y tus clientes reservan y cancelan solas desde el celular. Si ya tenés a tus clientes en esta plantilla, su importador lee Excel. Centra es gratis hasta 150 reservas en los últimos 30 días; y si preferís otras herramientas sin coste, mirá qué más podés montar con [software de pilates gratis](/recursos/software-pilates-gratis).',
         },
       ],
     },

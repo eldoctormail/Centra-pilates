@@ -338,6 +338,7 @@ export const ACCIONES: Readonly<Record<string, string>> = {
   DPA_CONFIRMACION_REINTENTADA: 'Reintentó la confirmación por correo de la aceptación del acuerdo de encargo',
   ALINEACION_DIA_1_MODO_CAMBIADO: 'Cambió cómo se alinean al día 1 los clientes que ya tiene el estudio',
   ASISTENCIA_DESHECHA: 'Quitó una asistencia desde su lista',
+  ASISTENCIA_REPUESTA: 'Volvió a marcar una asistencia que se había quitado',
   NO_SHOW_MARCADO: 'Marcó que un cliente no vino a su clase',
   NO_SHOW_QUITADO: 'Quitó un «no vino» de un cliente',
   ASISTENCIA_CORREGIDA_POR_CANCELACION: 'Canceló una clase con asistencias ya registradas: la asistencia pasó a cancelada y se corrigió su pack (la penalización, solo si no estaba cobrada ni en cobro)',
