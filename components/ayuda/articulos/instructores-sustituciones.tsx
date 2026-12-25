@@ -10,7 +10,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Un instructor puede avisar de que no puede dar su clase desde la app del estudio — no tiene que buscar
+        Un instructor puede avisar de que no puede dar su clase desde Centra Manager — no tiene que buscar
         sustituta ella misma ni escribirte para que lo hagas vos.
       </AyudaAntesDeEmpezar>
 
@@ -25,7 +25,7 @@ export default function Contenido() {
         También podés buscarla vos desde el <strong>Calendario</strong>: en la ficha de una clase sin cubrir,{' '}
         <strong>«Buscar sustituta»</strong> pone en marcha lo mismo (y antes de tocar te dice a quién avisaría y en
         qué orden). Si ya sabés quién la da, <strong>«¿Ya sabés quién la da?»</strong> se la asigna directamente:
-        queda registrada como sustitución, a ella le llega el aviso en la app del estudio y, si querés, a los
+        queda registrada como sustitución, a ella le llega un aviso y, si querés, a los
         clientes anotados también. En una clase que sí tiene instructor, lo mismo está en su «⋯» →{' '}
         «Buscar sustituta».
       </p>
