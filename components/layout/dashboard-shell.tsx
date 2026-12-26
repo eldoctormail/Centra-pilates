@@ -9,6 +9,7 @@ import { Topbar } from '@/components/layout/topbar';
 import { AvisoCambioDeSede } from '@/components/layout/sede-activa';
 import { AvisoAppStore } from '@/components/avisos/aviso-app-store';
 import { CabeceraInicioMovil } from '@/components/layout/movil-app';
+import { AtrasEnElPanel } from '@/components/manager/BarraDelEquipo';
 import { PuertaAppInstructora } from '@/components/layout/puerta-app-instructora';
 import { useAuth } from '@/lib/auth-context';
 import { useCore } from '@/lib/core-context';
@@ -148,7 +149,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const altaNueva = useAltaNueva();
   // Con el Inicio adaptativo, la edición es una tarjeta de «Descubre Centra»: no un banner delante de lo del día.
   const inicioAdaptativo = useInicioAdaptativo();
-  // Viene de «Tu estudio ya existe»: la espera es oscura y neutra, no el esqueleto del panel (lib/alta/alta-en-curso.ts).
+  // Viene de «Tu estudio ya existe»: la espera es esa misma pantalla, no el esqueleto del panel (lib/alta/alta-en-curso.ts).
   const enAlta = useAltaEnCurso();
 
   // Título de la pestaña por sección. Por defecto heredaba el de la web comercial
@@ -305,10 +306,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   // + skeleton ya existen para el caso de datos; se reutilizan también aquí.
   // Si el estudio ya tiene la bienvenida vista, la marca sobra: se quita (si no, cada carga mostraría la oscura).
   useEffect(() => {
-    if (enAlta && studio && !cargandoDatos && studio.bienvenidaVistaEn) limpiarAltaEnCurso();
+    if (enAlta !== null && studio && !cargandoDatos && studio.bienvenidaVistaEn) limpiarAltaEnCurso();
   }, [enAlta, studio, cargandoDatos]);
-  const cargandoAlta = enAlta && (loading || !session || cargandoDatos || altaNueva === null);
-  if (cargandoAlta) return <PantallaCargaAlta />;
+  const cargandoAlta = enAlta !== null && (loading || !session || cargandoDatos || altaNueva === null);
+  if (cargandoAlta) return <PantallaCargaAlta nombre={enAlta} />;
 
   if (loading) {
     return (
@@ -543,6 +544,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 el hueco y la barra discreparan medio segundo en cada carga.
                 En móvil no cambia nada: ya era barra arriba, y `pt-14` manda. */}
             <div data-panel-contenido className="pt-14 lg:pt-[var(--panel-top)] pb-[calc(9rem+env(safe-area-inset-bottom,0px))] lg:pb-0 max-w-[1320px] mx-auto px-4 lg:px-6 py-6 lg:py-6">
+              {shellNuevo && pathname !== '/dashboard' && <AtrasEnElPanel />}
               <Topbar />
               <PanelPageTransition>
                 {cargandoDatos ? <PanelSkeleton /> : (

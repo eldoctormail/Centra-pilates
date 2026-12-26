@@ -11,8 +11,8 @@
 
 import { TEXTO_SIN_HTTPS } from '@/components/acceso/lector-qr';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { AlertTriangle, CheckCircle2, DoorOpen, Loader2, XCircle } from 'lucide-react';
+import Link from './enlace';
 import { useManager } from './contexto';
 import { useAhora, useEnLinea } from './usos';
 import { Cabecera, Esqueleto, Vacio } from './piezas';

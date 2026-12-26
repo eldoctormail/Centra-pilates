@@ -49,7 +49,7 @@ test('cancelar: se dice lo que salió, por canal, sin prometer más', () => {
 test('cancelar: lo que queda por arreglar va primero, en rojo, y aclara que la clase sí está cancelada', () => {
   const a = textoTrasCancelar({ ...base, reservasCanceladas: 3, porCorreo: 1, correoFallido: 2, bonosSinDevolver: 1 });
   assert.equal(a.error, true);
-  assert.match(a.texto, /^No hemos podido devolver la sesión al pack de un cliente: revisalo desde la computadora\. A 2 clientes no les ha llegado el correo: avisales\. La clase sí está cancelada\.$/);
+  assert.match(a.texto, /^No hemos podido devolver la sesión al pack de un cliente: revisalo en su ficha\. A 2 clientes no les ha llegado el correo: avisales\. La clase sí está cancelada\.$/);
   const b = textoTrasCancelar({ ...base, reservasCanceladas: 3, bonosSinDevolver: 2 });
   assert.match(b.texto, /^No hemos podido devolver la sesión al pack de 2 clientes/);
   assert.match(textoTrasCancelar({ ...base, reservasCanceladas: 1, correoFallido: 1 }).texto, /^A 1 cliente no le ha llegado el correo: avisale\./);

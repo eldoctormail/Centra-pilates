@@ -57,6 +57,8 @@ export interface ArticuloAyuda {
   categoria: GrupoAyuda;
   tipo: 'guia' | 'problema';
   titulo: string;
+  /** Solo si el título en pantalla es demasiado largo para el resultado de un buscador (ver `tituloDeBuscador`). */
+  tituloCorto?: string;
   /** Un par de frases: subtítulo en pantalla y meta description. */
   descripcion: string;
   /** Términos adicionales para la búsqueda (sinónimos, nombres de menú). No se muestra. */
@@ -69,6 +71,13 @@ export interface ArticuloAyuda {
   soloEspana?: true;
   /** Solo tiene sentido en Argentina (Mercado Pago): con el formato de España no se publica. */
   soloArgentina?: true;
+}
+
+/** El `<title>` de un artículo: lleva «Ayuda de Centra» si cabe en un resultado de búsqueda (65 letras); si no, solo la marca. */
+export function tituloDeBuscador(a: Pick<ArticuloAyuda, 'titulo' | 'tituloCorto'>): string {
+  const base = a.tituloCorto ?? a.titulo;
+  const completo = `${base} | Ayuda de Centra`;
+  return completo.length <= 65 ? completo : `${base} | Centra`;
 }
 
 /** Todos, de los dos formatos (España y Argentina). Para pantallas y avisos, `ARTICULOS`. */
@@ -167,7 +176,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'clases-que-se-repiten', categoria: 'reservas', tipo: 'guia',
     titulo: 'Clases que se repiten: la serie y su renovación',
-    descripcion: 'Creá de una vez la clase de todas las semanas, mirá hasta cuándo llega tu horario en la vista Horario, renovala antes de que se acabe o repetí el mes entero en el siguiente.',
+    descripcion: 'Creá de una vez la clase de todas las semanas, mirá en la vista Horario hasta cuándo llega y renovala antes de que se acabe, o repetí el mes entero.',
     terminos: ['serie', 'recurrente', 'clase recurrente', 'repetir', 'renovar', 'horario', 'semanal', 'se acaba', 'repetir el mes', 'mes siguiente', 'copiar el mes'],
     actualizado: '2026-12-20',
     relacionados: ['reservas/crear-una-clase', 'reservas/editar-o-cancelar-una-clase', 'bonos/plazas-fijas', 'configuracion/cierres-del-centro'],
@@ -265,6 +274,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'permisos-por-rol', categoria: 'instructores', tipo: 'guia',
     titulo: 'Qué puede hacer cada rol: propietario, responsable de sede, recepción e instructor',
+    tituloCorto: 'Permisos por rol: qué puede hacer cada persona',
     descripcion: 'Quién ve qué en el panel, y por qué la ficha de salud no la ve cualquiera.',
     actualizado: '2026-09-16',
     relacionados: ['instructores/dar-de-alta-una-instructora', 'configuracion/usuarios-y-permisos', 'instructores/la-app-de-tus-instructoras'],
@@ -647,7 +657,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'cierres-del-centro', categoria: 'configuracion', tipo: 'guia',
     titulo: 'Cerrar el centro: vacaciones, puentes y obras',
-    descripcion: 'Vacaciones, un puente o una reforma: se cancelan las clases de esos días, se avisa a quien tenía reserva y los packs de todas duran esos días más. Y los feriados oficiales, avisados antes en Resumen.',
+    descripcion: 'Vacaciones, un puente o una reforma: se cancelan esas clases, se avisa a quien tenía reserva y los packs duran esos días más. También los feriados oficiales.',
     terminos: ['vacaciones', 'feriados', 'festivos', 'puente', 'cierre', 'cerrar', 'agosto', 'obras', 'reforma', 'festivo', 'abrimos igualmente', 'cerrar ese día'],
     actualizado: '2026-10-13',
     relacionados: ['bonos/ampliar-caducidades-en-lote', 'reservas/clases-que-se-repiten', 'reservas/editar-o-cancelar-una-clase'],

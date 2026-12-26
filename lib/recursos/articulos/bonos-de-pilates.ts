@@ -101,7 +101,7 @@ const articulo: Articulo = {
         { t: 'p', texto: 'Hacé la cuenta con tus precios: la calculadora parte del ejemplo de la tabla y te avisa si un escalón queda por debajo de tu coste o si el pack le quita clientes a la cuota.' },
         { t: 'herramienta', id: 'calculadora-bonos' },
         { t: 'descarga', recurso: 'simulador-escalera-bonos' },
-        { t: 'p', texto: 'Después, llevalo a tu programa de reservas para no controlar caducidades a mano. En Centra configurás [packs, cuotas mensuales y clases sueltas](/funcionalidades/bonos-y-membresias), con la caducidad de cada pack y reglas por tipo de clase; si de momento usás una hoja de cálculo, tenés la [plantilla de control de asistencia](/recursos/plantilla-control-de-asistencia-pilates).' },
+        { t: 'p', texto: 'Después, llevalo a tu programa de reservas para no controlar caducidades a mano; si aún no tenés, hay [software de pilates gratis](/recursos/software-pilates-gratis) para empezar. En Centra configurás [packs, cuotas mensuales y clases sueltas](/funcionalidades/bonos-y-membresias), con la caducidad de cada pack y reglas por tipo de clase; si de momento usás una hoja de cálculo, tenés la [plantilla de control de asistencia](/recursos/plantilla-control-de-asistencia-pilates).' },
         {
           t: 'llamada',
           texto: 'En Centra configurás packs, cuotas y clases sueltas con su caducidad y reglas por tipo de clase, y cobrás las cuotas solas.',

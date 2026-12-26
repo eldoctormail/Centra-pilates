@@ -22,6 +22,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { XCircle } from 'lucide-react';
+import { asignableEnPanel, avisoSinAsignables } from '@/lib/planes/asignable';
 import { useStudio } from '@/lib/studio-context';
 import { useRol, puedeMoverDinero, puedeGestionarClientas, puedeDarCortesia } from '@/lib/permisos';
 import type { PlanTarifa, Suscripcion } from '@/lib/types';
@@ -472,7 +473,7 @@ export function useGestionMembresia({ socioId, suscripcion, avisos, onDiferencia
       && puedeCambiarFechaRenovacion({ estado: suscripcion.estado, fechaFin: suscripcion.fechaFin, stripeSubscriptionId: suscripcion.stripeSubscriptionId ?? null }, plan.tipo).ok,
   };
 
-  const planesALaVenta = planesTarifa.filter(p => p.activo);
+  const planesALaVenta = planesTarifa.filter(asignableEnPanel);
 
   // Las dos formas simuladas de cambiar sin empezar un ciclo nuevo (ver `simularCambiosA`).
   const simDif = cambioDiferencia?.conDiferencia ?? null;
@@ -569,16 +570,12 @@ export function useGestionMembresia({ socioId, suscripcion, avisos, onDiferencia
                 <span>Sin plan</span>
               </button>
             )}
-            {/* Sin tarifas a la venta se dice por qué está vacío y dónde se arregla
+            {/* Sin tarifas que asignar se dice por qué está vacío y dónde se arregla
                 (el asistente deja las tarifas en borrador, inactivas y a 0 €). */}
             {planesALaVenta.length === 0 && (
               <div className="rounded-xl border border-dashed border-border px-4 py-3 text-sm">
-                <p className="font-semibold text-foreground">No tenés tarifas a la venta</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {planesTarifa.length > 0
-                    ? `Tenés ${planesTarifa.length} en borrador: poneles precio y activalas en Membresías y podrás asignarlas desde acá.`
-                    : 'Creá un pack o una cuota en Membresías y podrás asignarlo desde acá.'}
-                </p>
+                <p className="font-semibold text-foreground">{avisoSinAsignables(planesTarifa).titulo}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{avisoSinAsignables(planesTarifa).detalle}</p>
                 <Link href="/productos?tab=planes" className="mt-2 inline-block text-xs font-semibold text-brand-medio hover:underline">
                   Ir al catálogo de Membresías
                 </Link>
@@ -626,7 +623,7 @@ export function useGestionMembresia({ socioId, suscripcion, avisos, onDiferencia
                 }}
               >
                 <div>
-                  <p className="font-bold text-foreground">{p.nombre}</p>
+                  <p className="font-bold text-foreground">{p.nombre}{!p.activo && <span className="ml-1.5 text-xs font-medium text-muted-foreground">· no está a la venta</span>}</p>
                   <p className="text-xs font-medium text-muted-foreground">
                     {formatEuro(p.precio)} {p.tipo === 'MENSUAL' ? `/ ${nombrePeriodo(p)}` : p.sesiones ? `· ${p.sesiones} sesiones` : ''}
                   </p>

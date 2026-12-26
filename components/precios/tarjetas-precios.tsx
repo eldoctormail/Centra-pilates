@@ -22,7 +22,7 @@ import { rutaAlta } from '@/lib/alta/intencion-plan';
 
 const RESUMEN: Record<Plan, { gancho: string; para: string; cta: string }> = {
   BASE: { gancho: 'Para empezar', para: 'Para estudios pequeños que quieren tener todo organizado.', cta: CTA_ALTA },
-  ESTUDIO: { gancho: 'Recomendado', para: 'Para estudios que quieren crecer y automatizar su operación.', cta: CTA_ALTA },
+  ESTUDIO: { gancho: 'Recomendado', para: 'Para llenar tus clases con menos trabajo.', cta: 'Elegir Estudio' },
   CADENA: { gancho: 'Varias sedes', para: 'Para negocios con varios centros que necesitan control centralizado.', cta: 'Hablar con nosotros' },
 };
 
@@ -41,8 +41,8 @@ const INCLUYE: Record<Plan, { intro: string | null; items: string[] }> = {
     intro: null,
     items: [...resumenCorto('BASE', null), 'Sustituciones con tu visto bueno'],
   },
-  ESTUDIO: { intro: `Todo lo de ${PLAN_INFO.BASE.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('ESTUDIO', 'BASE'), [/Rendimiento/, /Piloto/, /Riesgo/, /autónomo/, /IA/, /Preguntale/]) },
-  CADENA: { intro: `Todo lo de ${PLAN_INFO.ESTUDIO.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('CADENA', 'ESTUDIO'), [/Varias sedes/, /suscripción/, /Menú/, /instructora/, /Preguntale/]) },
+  ESTUDIO: { intro: `Todo lo de ${PLAN_INFO.BASE.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('ESTUDIO', 'BASE', [], true), [/Sustituciones/, /llenar/, /deja de venir/, /vuelva/, /IA/, /Asistente/]) },
+  CADENA: { intro: `Todo lo de ${PLAN_INFO.ESTUDIO.nombre}, y además:`, items: ordenar(novedadesFrenteAlAnterior('CADENA', 'ESTUDIO', [], true), [/Varias sedes/, /suscripción/, /Menú/, /instructora/, /Asistente/]) },
 };
 
 
@@ -103,7 +103,7 @@ export function TarjetasPrecios({ anualDisponible }: { anualDisponible: boolean 
                   {RESUMEN[p].cta} <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
                 </Link>
                 <p className="pre-pie">Sin permanencia · Cancelá cuando quieras</p>
-                {anual && p !== 'CADENA' && <p className="pre-pie">Empezás gratis; el pago anual lo elegís al contratar.</p>}
+                {anual && p === 'BASE' && <p className="pre-pie">Empezás gratis; el pago anual lo elegís al contratar.</p>}
               </div>
               {inc.intro && <p className="pre-suma">{inc.intro}</p>}
               <ul className="lf-plan-lista">

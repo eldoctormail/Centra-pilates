@@ -11,7 +11,7 @@ export default function Contenido() {
       <AyudaPaso numero={1} titulo="Andá a Membresías">
         <AyudaPlataformas
           escritorio={<p>En el menú de la izquierda, <strong>Membresías</strong>.</p>}
-          movil={<p>Tocá el botón de menú de la barra de abajo (<strong>Abrir el menú</strong>) y elige <strong>Membresías</strong>.</p>}
+          movil={<p>En la barra de abajo, tocá <strong>Más</strong> y elegí <strong>Membresías</strong>.</p>}
         />
         <p style={{ marginTop: 10 }}>
           Se abre en <strong>Catálogo</strong> (debajo, en el menú, según tu permiso, también salen Clientes con plan, Tarjeta regalo y Productos de la caja), con tus tarifas, que podés filtrar por Cuotas, Packs y Clases sueltas, y el botón <strong>Crear tarifa</strong> para una nueva.

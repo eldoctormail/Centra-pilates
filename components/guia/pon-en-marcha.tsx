@@ -6,7 +6,7 @@
 // que comparte con la píldora de la barra y la hoja del móvil
 // (primeros-pasos-flotante.tsx).
 //
-//   · Cinco tareas que se marcan SOLAS con datos reales y «Paso n de 5» con su
+//   · Seis tareas que se marcan SOLAS con datos reales y «Paso n de 6» con su
 //     barra (lib/guia/primeros-pasos.ts, `primerosPasosAltaNueva`).
 //   · Guía en orden (fundador, 21-oct): la primera sin hacer es la que se
 //     ofrece, con su botón y «Omitir»; al quedar hecha, se ofrece la siguiente.
@@ -15,7 +15,7 @@
 //     abre de aquí (decisión D3) y que no cuenta: no hay dato que diga que se vio.
 //   · «¿Te ayudamos?»: una persona del equipo por WhatsApp (decisión D5), sin
 //     Tenti (soporte: «te responde una persona, no un robot»).
-//   · Hechas las cinco, «Tu estudio está en marcha», con la lista plegada.
+//   · Hechas todas, «Tu estudio está en marcha», con la lista plegada.
 //
 // Ocultarla usa el mismo sello que la lista de siempre
 // (`studios.onboarding_descartado_en`).
@@ -51,7 +51,7 @@ export function verRecorridoOtraVez() {
 
 // ── Las piezas compartidas ───────────────────────────────────────────────────
 
-/** «Paso 2 de 5 · Ya casi está» y la barra. */
+/** «Paso 2 de 6 · Ya casi está» y la barra. */
 export function ProgresoAlta({ pasos }: { pasos: PrimerosPasosAltaNueva }) {
   const pct = Math.round((pasos.hechas / pasos.total) * 100);
   return (
@@ -74,7 +74,7 @@ export function ProgresoAlta({ pasos }: { pasos: PrimerosPasosAltaNueva }) {
   );
 }
 
-/** Las cinco tareas. `alNavegar`: quien la pinta en un menú o una hoja la cierra al ir a otra pantalla. */
+/** Las tareas. `alNavegar`: quien la pinta en un menú o una hoja la cierra al ir a otra pantalla. */
 export function ListaTareasAlta({ pasos, onCompartir, onOmitir, alNavegar, compacta = false }: {
   pasos: PrimerosPasosAltaNueva;
   onCompartir: () => void;
@@ -172,7 +172,7 @@ function FilaTarea({ tarea, numero, onCompartir, onOmitir, alNavegar, compacta }
 
 /** «Opcionales, cuando quieras · n de m», plegados. La visita guiada se abre de aquí y no cuenta. */
 export function OpcionalesAlta({ pasos, alNavegar }: { pasos: PrimerosPasosAltaNueva; alNavegar?: () => void }) {
-  const { iniciarTour } = useTour();
+  const { iniciarTour, disponible: hayVisita } = useTour();
   return (
     <details className="group mt-3 border-t border-border pt-2" data-testid="opcionales-alta">
       <summary className="zona-tactil flex cursor-pointer list-none items-center gap-2 rounded-[10px] px-1 py-1.5 text-[14px] font-medium text-foreground [&::-webkit-details-marker]:hidden">
@@ -202,7 +202,7 @@ export function OpcionalesAlta({ pasos, alNavegar }: { pasos: PrimerosPasosAltaN
             </Link>
           </li>
         ))}
-        <li>
+        {hayVisita && <li>
           <button
             type="button"
             onClick={() => { alNavegar?.(); iniciarTour(); }}
@@ -212,7 +212,7 @@ export function OpcionalesAlta({ pasos, alNavegar }: { pasos: PrimerosPasosAltaN
             <span className="min-w-0 flex-1">Visita guiada completa</span>
             <span className="shrink-0 font-t-mono text-[11.5px] text-muted-foreground">10 capítulos</span>
           </button>
-        </li>
+        </li>}
       </ul>
     </details>
   );
@@ -246,7 +246,7 @@ export function AyudaPersona({ nombreEstudio, compacta = false }: { nombreEstudi
 
 export function PonEnMarchaTarjeta() {
   const guia = useGuiaActiva();
-  // La guía paso a paso (GUIA_PASO_A_PASO) sustituye a la lista de cinco; apagada, la de siempre.
+  // La guía paso a paso (GUIA_PASO_A_PASO) sustituye a esta lista; apagada, la de siempre.
   return guia.activo === true ? <TarjetaGuiaResumen /> : <PonEnMarchaTarjetaDeSiempre />;
 }
 
@@ -296,7 +296,7 @@ function PonEnMarchaTarjetaDeSiempre() {
           <Baldosa tono="verde" Icono={Check} tamano="sm" />
           <div className="min-w-0 flex-1">
             <h2 id="pon-en-marcha-titulo" className="text-[16px] font-semibold leading-tight text-foreground">Tu estudio está en marcha</h2>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">Hiciste los 5 primeros pasos. Lo que queda es opcional.</p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">Hiciste los {pasos.total} primeros pasos. Lo que queda es opcional.</p>
           </div>
           {botonOcultar}
         </div>

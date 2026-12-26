@@ -4,13 +4,13 @@ import { conMoneda } from './moneda.ts';
 import { anadirSiFalta } from '@/lib/equipo';
 import { idReciboDeAlta, yaRenovadaDebiendoElAlta } from '@/lib/billing/renovacion-con-alta-pendiente';
 import { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
 import { fijarEtiqueta, capturarExcepcion, capturarMensaje } from '@/lib/sentry-cliente';
 import { MENSAJE_CLASE_DADA, sesionYaEmpezada, sinEmpezar } from '@/lib/calendario-estado';
 import { CoreProvider } from '@/lib/core-context';
 import { Toast, useToast } from '@/components/ui/toast';
 import { supabase } from '@/lib/db/supabase';
 import { debeReleerAlVolver } from '@/lib/panel-refresco';
+import { useRutaPintada } from '@/lib/gestion/ruta-pintada';
 import { esDeManager } from '@/lib/gestion/rutas';
 import { puedeProgramarBaja } from '@/lib/billing/baja-al-vencer';
 import { suscripcionesQueDaDeBajaElAlta } from '@/lib/billing/alta-bajas';
@@ -795,7 +795,8 @@ interface StudioContextValue {
   deletePlan: (id: string) => Promise<ResultadoEscritura & { archivado?: boolean }>;
 
   // Salas (mutable)
-  addSala: (fields: Omit<Sala, 'id' | 'studioId'>) => Promise<ResultadoEscritura>;
+  /** `id`: el mismo en cada reintento de la misma sala, para no crearla dos veces. */
+  addSala: (fields: Omit<Sala, 'id' | 'studioId'>, id?: string) => Promise<ResultadoEscritura>;
   updateSala: (id: string, changes: Partial<Omit<Sala, 'id' | 'studioId'>>) => Promise<ResultadoEscritura>;
   deleteSala: (id: string) => Promise<ResultadoEscritura>;
   // Camas de una sala (editor de Configuración → Salas, lib/salas/camas.ts).
@@ -1007,10 +1008,10 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
   // tiene publicSlug pero SÍ estamos en una de esas rutas, es la sombreada:
   // no hace falta que traiga nada.
   //
-  // Centra Manager (`/manager`) es el mismo caso por otro motivo: cada pantalla suya pide lo que enseña a
+  // Centra Manager (en el móvil, el propio panel: `lib/gestion/direcciones.ts`) es el mismo caso por otro motivo: cada pantalla suya pide lo que enseña a
   // las rutas de gestión y ninguna lee este contexto. Traer aquí el estudio entero (~60 lecturas) competía con ellas en el
   // móvil, y con el token caducado una de esas lecturas recargaba la app o la mandaba al login a media tarea.
-  const pathname = usePathname();
+  const pathname = useRutaPintada();
   const shadowedByPublicRoute = !publicSlug && (
     esDeManager(pathname)
     || /^\/(portal|reservar|kiosk|disponibilidad|aceptar-sustitucion|valorar|no-puedo|confirmar-reserva)\//.test(pathname ?? '')
@@ -1967,8 +1968,8 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
   // `salas`. La sala se veía en pantalla, desaparecía al recargar, y de paso
   // rompía la creación de clases (FK `sesiones.sala_id`). Ahora se escribe
   // primero y solo se pinta si la base de datos lo acepta.
-  async function addSala(fields: Omit<Sala, 'id' | 'studioId'>): Promise<ResultadoEscritura> {
-    const nueva: Sala = { ...fields, id: `sala-${uid()}`, studioId: getCurrentStudioId() };
+  async function addSala(fields: Omit<Sala, 'id' | 'studioId'>, id = `sala-${uid()}`): Promise<ResultadoEscritura> {
+    const nueva: Sala = { ...fields, id, studioId: getCurrentStudioId() };
     const res = await dbInsertSala(nueva);
     if (!res.ok) return res;
     setSalas(prev => [...prev, nueva]);
