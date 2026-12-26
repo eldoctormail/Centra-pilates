@@ -62,7 +62,7 @@ function Buscador() {
       </div>
       <Iphone ancho={300}>
         {DISCIPLINAS.map((d) => (
-          <CapturaApp key={d.id} nombre={`web-estudios-${d.id}`} dato={d.id} alt={`tentare.app/estudios con «${d.nombre}» elegido: estudios de ejemplo con su foto, su dirección y sus clases`} />
+          <CapturaApp key={d.id} nombre={`web-estudios-${d.id}`} dato={d.id} alt={`Centra, buscador de estudios con «${d.nombre}» elegido: estudios de ejemplo con su foto, su dirección y sus clases`} />
         ))}
       </Iphone>
     </fieldset>

@@ -202,7 +202,9 @@ export const PIE_PUBLICO: GrupoMenu[] = [
       { href: '/glosario', label: 'Glosario' },
       { href: '/academy', label: 'Academy' },
       { href: '/ayuda', label: 'Centro de Ayuda' },
-      // La edición cuenta las versiones del software original: en Argentina no se enlaza (lib/seo/paginas.ts, esSoloDeEspana).
+      // El pie solo la pinta mientras la edición está publicada (`enlazable`, lib/editions/publicacion.ts).
+      { href: '/editions/2027', label: 'Centra Editions 2027' },
+      // Esta edición cuenta las versiones del software original: en Argentina no se enlaza (lib/seo/paginas.ts, esSoloDeEspana).
       ...(ES ? [{ href: '/edicion/invierno-26', label: 'Centra Edición Invierno 26' }] : []),
     ],
   },
