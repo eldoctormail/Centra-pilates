@@ -29,3 +29,13 @@ Los archivos conservan el nombre `tentare-…` porque `scripts/regenerar-marca.m
 5. Sacar `public/og-image.png` de `og-image.svg` a 1200×630.
 
 Si llega un logo de diseñador, alcanza con reemplazar los SVG de esta carpeta y los trazados, y repetir los pasos 3 a 5.
+
+## El resto del kit
+
+`docs/marca/` (iconos, logos por producto y PNG para redes), el icono de la app de iPhone y los logos sueltos de `public/assets/` también son de Centra. Salen de `trazados.json`:
+
+1. `node scripts/marca/kit-completo.mjs`
+2. `node scripts/exportar-redes.mjs`
+3. `node scripts/iconos-ios.mjs`
+
+Al traer cambios del original, quedarse siempre con los archivos de acá.

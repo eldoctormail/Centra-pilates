@@ -43,7 +43,7 @@ function encuadra(svg, viewBox) {
 
 // ─── Pintar ────────────────────────────────────────────────────────────────
 
-const navegador = await chromium.launch();
+const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const pagina = await navegador.newPage();
 
 /**
@@ -90,7 +90,7 @@ function escribe(rel, png) {
 const icono = encuadra(leer('icono-app/tentare-icono-color.svg'), '0 0 120 120')
   .replace(/(<rect\b[^>]*?)\s+rx="[^"]*"/, '$1');
 escribe('AppIcon.appiconset/AppIcon-1024.png', pngRgb(
-  await pinta({ svg: icono, lado: LADO_ICONO, fondo: '#4C9CB0', caja: { x: 0, y: 0, ancho: LADO_ICONO, alto: LADO_ICONO } }),
+  await pinta({ svg: icono, lado: LADO_ICONO, fondo: '#58481C', caja: { x: 0, y: 0, ancho: LADO_ICONO, alto: LADO_ICONO } }),
   LADO_ICONO, LADO_ICONO,
 ));
 
@@ -104,8 +104,8 @@ const centro = {
   alto: altoIsotipo,
 };
 for (const [fichero, origen, fondo] of [
-  ['Splash.imageset/splash.png', 'isotipo/tentare-isotipo-degradado.svg', '#F8FAFC'],
-  ['Splash.imageset/splash-oscuro.png', 'isotipo/tentare-isotipo-negativo.svg', '#111827'],
+  ['Splash.imageset/splash.png', 'isotipo/tentare-isotipo-degradado.svg', '#FBF6EE'],
+  ['Splash.imageset/splash-oscuro.png', 'isotipo/tentare-isotipo-negativo.svg', '#2A2216'],
 ]) {
   escribe(fichero, pngRgb(
     await pinta({ svg: encuadra(leer(origen), CAJA_ISOTIPO), lado: LADO_SPLASH, fondo, caja: centro }),

@@ -36,9 +36,10 @@ const CAJA = {
 };
 
 const FONDO = {
-  degradado: 'linear-gradient(135deg,#4C9CB0 0%,#B4537E 100%)', // el de marca, 135°
-  claro: '#F8FAFC',
-  oscuro: '#111827',
+  // Colores de Centra (docs/marca-centra/LEEME.md).
+  degradado: 'linear-gradient(135deg,#58481C 0%,#883426 100%)', // oliva a bordó, 135°
+  claro: '#FBF6EE',
+  oscuro: '#2A2216',
 };
 
 /** Pieza compuesta: fondo de marca + logotipo centrado.
