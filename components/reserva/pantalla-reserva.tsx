@@ -591,7 +591,7 @@ export function PantallaReserva({
                 {planesOpciones && onCambiarPlan && (
                   <div style={caja}>
                     <p id={idPlanes} style={{ ...etiqueta, marginBottom: 8 }}>
-                      Qué compras para reservar esta clase
+                      Qué comprás para reservar esta clase
                     </p>
                     <div ref={grupoPlanesRef} role="radiogroup" aria-labelledby={idPlanes} onKeyDown={alTecladoPlanes}
                       style={{ display: 'flex', flexDirection: momence ? 'row' : 'column', flexWrap: momence ? 'wrap' : undefined, gap: 8 }}>

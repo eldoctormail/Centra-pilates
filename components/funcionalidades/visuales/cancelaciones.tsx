@@ -25,7 +25,7 @@ const CASOS = [
   {
     q: 'Cancelá fuera de plazo',
     bono: 'No se le devuelve, salvo que vos lo permitas',
-    plaza: 'Se libera igualmente — la clase no se queda a medias por castigarla',
+    plaza: 'Se libera igualmente: la clase no se queda a medias por castigarla',
     color: '#C79A2E',
   },
   {
@@ -36,7 +36,7 @@ const CASOS = [
   },
   {
     q: 'Cancelá un lugar fijo',
-    bono: 'Nunca se descontó — si cancela a tiempo, recupera la clase',
+    bono: 'Nunca se descontó: si cancela a tiempo, recupera la clase',
     plaza: 'Se libera',
     color: '#3E7C86',
   },
@@ -58,7 +58,7 @@ export function QuePasaConElBono() {
   return (
     <PanelClaro
       titulo="Quién recupera su sesión y quién no"
-      nota="Las dos últimas filas siguen el mismo ajuste: una clase entera que se cae —la cancelás vos, no llega al mínimo o cerrás el centro— no la ha decidido el cliente, y por defecto recupera su sesión."
+      nota="Las dos últimas filas siguen el mismo ajuste: una clase entera que se cae (la cancelás vos, no llega al mínimo o cerrás el centro) no la ha decidido el cliente, y por defecto recupera su sesión."
     >
       <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <table style={{ width: '100%', minWidth: 560, borderCollapse: 'separate', borderSpacing: 0, fontSize: 13.5 }}>
@@ -100,7 +100,7 @@ const ESTADOS = [
 export function CicloDeLaPenalizacion() {
   return (
     <PanelClaro
-      titulo="Por qué una penalización acabó cobrándose — o no"
+      titulo="Por qué una penalización acabó cobrándose, o no"
       nota="Las tres filas grises no son errores: son las razones por las que el sistema decidió NO cobrar. Viven como estado propio y no como una línea de log, porque cuando un cliente pregunte «¿por qué a mí sí y a él no?» hay que poder responder."
     >
       <div style={{ display: 'grid', gap: 8 }}>

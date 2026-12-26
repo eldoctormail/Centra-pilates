@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: 'Centra vs Lorari',
-    description: 'Precio, permanencia y funciones — comparados con lo que consta en la web pública de Lorari.',
+    description: 'Precio, permanencia y funciones, comparados con lo que consta en la web pública de Lorari.',
     url: urlDe(PATH),
   },
 };

@@ -205,7 +205,7 @@ function CitaCard({
             // un documento fiscal INCORRECTO, no solo un hueco de trazabilidad.
             <button
               onClick={() => onToggleFisio(cita.id)}
-              title={cita.pagada ? 'Pagado (marca simple, sin factura) — clic para desmarcar' : 'Pendiente de cobro — clic para marcar como pagado (sin factura, ver nota)'}
+              title={cita.pagada ? 'Pagado (marca simple, sin factura): clic para desmarcar' : 'Pendiente de cobro: clic para marcar como pagado (sin factura, ver nota)'}
               aria-label={cita.pagada ? 'Pagado' : 'Pendiente de cobro'}
               className="shrink-0 rounded-full hover:opacity-80 transition-opacity"
             >
@@ -230,14 +230,14 @@ function CitaCard({
             ) : puedeCobrar ? (
               <button
                 onClick={() => onCobrar(cita.id)}
-                title="Pendiente de cobro — clic para registrar el cobro"
+                title="Pendiente de cobro: clic para registrar el cobro"
                 aria-label="Registrar cobro"
                 className="shrink-0 rounded-full hover:opacity-80 transition-opacity"
               >
                 <CircleDashed size={16} className="text-warning" />
               </button>
             ) : (
-              <span title="Pendiente de cobro — solo quien puede mover dinero puede registrarlo" aria-label="Pendiente de cobro">
+              <span title="Pendiente de cobro: solo quien puede mover dinero puede registrarlo" aria-label="Pendiente de cobro">
                 <CircleDashed size={16} className="text-warning" />
               </span>
             )
@@ -514,7 +514,7 @@ export default function CitasPage() {
     const tipoLabel = TIPO_BADGE[cita.tipo].label;
     const res = await crearFacturaDirecta({
       socioId: cita.socioId,
-      concepto: `Turno — ${tipoLabel} (${formatFecha(cita.inicio)})`,
+      concepto: `Turno: ${tipoLabel} (${formatFecha(cita.inicio)})`,
       importe: cita.precio,
     }, { reciboId });
     if (!res.ok && !('cobroRegistrado' in res) && !('cobroSinConfirmar' in res)) {
@@ -546,14 +546,14 @@ export default function CitasPage() {
       setAvisoDineroMovido(true);
       setErrorLista(rCita.ok
         ? 'El cobro se registró, pero hubo un problema al sellar la factura. Revisalo en Cobros.'
-        : `El cobro se registró, pero hubo un problema al sellar la factura Y al guardar el estado del turno. Revisalo en Cobros — no vuelvas a tocar "Confirmar cobro" para este turno. (${rCita.error})`);
+        : `El cobro se registró, pero hubo un problema al sellar la factura Y al guardar el estado del turno. Revisalo en Cobros y no vuelvas a tocar "Confirmar cobro" para este turno. (${rCita.error})`);
       return;
     }
     if (!rCita.ok) {
       setAvisoDineroMovido(true);
       setErrorLista(emiteFacturas
-        ? `Se generó la factura, pero no se pudo marcar el turno como cobrado. El turno seguirá viéndose "pendiente" — no lo vuelvas a cobrar, ya tiene factura. ${rCita.error}`
-        : `El cobro se registró, pero no se pudo marcar el turno como cobrado. El turno seguirá viéndose "pendiente" — no lo vuelvas a cobrar. ${rCita.error}`);
+        ? `Se generó la factura, pero no se pudo marcar el turno como cobrado. El turno seguirá viéndose "pendiente": no lo vuelvas a cobrar, ya tiene factura. ${rCita.error}`
+        : `El cobro se registró, pero no se pudo marcar el turno como cobrado. El turno seguirá viéndose "pendiente": no lo vuelvas a cobrar. ${rCita.error}`);
     }
   }
 
@@ -952,7 +952,7 @@ export default function CitasPage() {
                   {emiteFacturas ? 'Se generará un recibo cobrado y una factura al contado por' : 'Se registrará un recibo cobrado por'}{' '}
                   <span className="font-semibold text-foreground">{cita.precio != null ? formatEuro(cita.precio) : ''}</span>
                   {' '}a nombre de <span className="font-semibold text-foreground">{socio ? `${socio.nombre} ${socio.apellidos}` : 'este cliente'}</span>.
-                  No se puede deshacer con un clic — si te equivocaste, gestionalo después desde Cobros.
+                  No se puede deshacer con un clic: si te equivocaste, gestionalo después desde Cobros.
                 </p>
                 {errorCobro && (
                   <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">

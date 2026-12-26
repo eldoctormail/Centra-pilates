@@ -373,7 +373,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
     : pruebaAgotada
       ? 'Tus datos están intactos: no se ha borrado nada. Elegí un plan y seguís justo donde lo dejaste.'
       : enPrueba
-        ? 'Estás en tu prueba gratuita. Elegí plan cuando quieras — si no lo hacés, no se te cobra nada: la prueba simplemente termina.'
+        ? 'Estás en tu prueba gratuita. Elegí plan cuando quieras: si no lo hacés, no se te cobra nada: la prueba simplemente termina.'
         : 'Sin permanencia. Cancelá cuando quieras.';
 
   return (
@@ -738,7 +738,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
             </section>
 
             <p className="mt-6 text-center text-[12.5px] text-muted-foreground">
-              Los pagos de tus clientes van directos a tu cuenta de {NOMBRE_PASARELA} — Centra no cobra comisión sobre ellos.
+              Los pagos de tus clientes van directos a tu cuenta de {NOMBRE_PASARELA}: Centra no cobra comisión sobre ellos.
             </p>
           </>
         )}

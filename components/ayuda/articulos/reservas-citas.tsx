@@ -12,7 +12,7 @@ export default function Contenido() {
 
       <AyudaPaso numero={1} titulo="Creá el turno">
         <p>
-          Elegís el tipo —privada, evaluación, fisioterapia u online—, quién la da, el día, la hora y cuánto dura
+          Elegís el tipo (privada, evaluación, fisioterapia u online), quién la da, el día, la hora y cuánto dura
           (30, 45, 60 o 90 minutos).
         </p>
         <p style={{ margin: 0 }}>
@@ -32,7 +32,7 @@ export default function Contenido() {
             <>
               Está exenta de IVA (art. 20.Uno.3º de la Ley del IVA) y hoy la facturación de Centra no sabe emitir esa
               exención. Emitirla al tipo general sería una factura <em>incorrecta</em>, así que ahí solo se marca
-              «pagado» como apunte, sin factura — y esa factura la hacés por tu cuenta.
+              «pagado» como apunte, sin factura, y esa factura la hacés por tu cuenta.
             </>
           ) : (
             <>
@@ -46,14 +46,14 @@ export default function Contenido() {
       <AyudaPaso numero={3} titulo="Sigue en qué estado está">
         <p style={{ margin: 0 }}>
           Pendiente cuando la anotaste, Confirmada cuando ella lo ha dicho, y Completada al terminar. Si no
-          viene, queda como Cancelada o No asistió — no se borra, porque saber cuántas se caen es justo lo que te
+          viene, queda como Cancelada o No asistió: no se borra, porque saber cuántas se caen es justo lo que te
           dice si merece la pena seguir ofreciéndolas.
         </p>
       </AyudaPaso>
 
       <AyudaResultado>
         En «Próximas» solo salen las que aún no han pasado, no las pendientes de hace un mes. Y si venís de otro
-        programa, tus turnos se traen con el importador — no hay que picarlas una a una.
+        programa, tus turnos se traen con el importador: no hay que picarlas una a una.
       </AyudaResultado>
     </>
   );

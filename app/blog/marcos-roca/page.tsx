@@ -67,7 +67,7 @@ export default function AutorPage() {
                 <strong>{AUTOR_BLOG.nombre}</strong> tiene {AUTOR_BLOG.edad} años (a {AUTOR_BLOG.edadAl}) y trabaja desde {AUTOR_BLOG.ciudad}. Es el fundador de Centra y quien la mantiene: su nombre consta como titular en el <Link href="/legal">aviso legal</Link>.
               </p>
               <p>
-                Además de construir el producto, firma las <Link href="/recursos">guías de recursos</Link> de Centra sobre cómo abrir y gestionar un estudio de Pilates. Cómo se escriben y se comprueban está contado en <Link href="/sobre-tentare#como-escribimos">Sobre Centra</Link>.
+                Las <Link href="/recursos">guías de Centra</Link> sobre cómo abrir y gestionar un estudio de Pilates, yoga o barre van aparte y las firma Centra. Cómo se escriben y se comprueban está contado en <Link href="/sobre-tentare#como-escribimos">Sobre Centra</Link>.
               </p>
               <p>
                 Este blog es su espacio personal: acá cuenta cómo se construye Centra y lo que va aprendiendo emprendiendo.

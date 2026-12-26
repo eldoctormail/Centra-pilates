@@ -119,7 +119,7 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
       return {
         comercial: true,
         asunto: `Te echamos de menos en ${estudio}`,
-        cuerpo: `¡Hola ${nombre}! Te hemos echado de menos estas semanas en ${estudio}. ¿Va todo bien? Nos encantaría volver a verte pronto — decime y te guardo sitio en la próxima clase.`,
+        cuerpo: `¡Hola ${nombre}! Te hemos echado de menos estas semanas en ${estudio}. ¿Va todo bien? Nos encantaría volver a verte pronto: decime y te guardo sitio en la próxima clase.`,
       };
     // Una interesada no es clienta: sin su consentimiento no hay excepción que valga.
     case 'CONTACTAR_LEAD':
@@ -155,7 +155,7 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
         return {
           comercial: false,
           asunto: `Te quedan ${restantes} clases por usar, ${nombre}`,
-          cuerpo: `¡Hola ${nombre}! Te quedan ${restantes} clases de tu pack en ${estudio} y caduca ${cuando}. No quiero que las pierdas habiéndolas pagado — decime qué días te vienen bien y te guardo sitio.`,
+          cuerpo: `¡Hola ${nombre}! Te quedan ${restantes} clases de tu pack en ${estudio} y caduca ${cuando}. No quiero que las pierdas habiéndolas pagado: decime qué días te vienen bien y te guardo sitio.`,
         };
       }
       return {
@@ -192,7 +192,7 @@ export function mensajeParaSocia(tipo: string, datos: Datos, estudioNombre: stri
       return {
         comercial: false,
         asunto: `¿Te viene bien una pausa, ${nombre}?`,
-        cuerpo: `¡Hola ${nombre}! Hemos notado que llevás un tiempo sin poder venir a ${estudio}. Si ahora te va mal, podemos congelarte la cuota una temporada — así no pagás de más y retomas cuando quieras, sin perder tu sitio. ¿Te lo preparo?`,
+        cuerpo: `¡Hola ${nombre}! Hemos notado que llevás un tiempo sin poder venir a ${estudio}. Si ahora te va mal, podemos congelarte la cuota una temporada, así no pagás de más y retomas cuando quieras, sin perder tu sitio. ¿Te lo preparo?`,
       };
     // Tres casos distintos comparten el tipo, y solo uno es una deuda (ver
     // `motivoDeCobro`). Decirle «te quedó un pago pendiente» a quien no debe nada

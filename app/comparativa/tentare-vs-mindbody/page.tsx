@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: 'Centra vs Mindbody',
-    description: 'Precio, contrato, comisión del marketplace y funciones — comparados con lo que consta en la web pública de Mindbody.',
+    description: 'Precio, contrato, comisión del marketplace y funciones, comparados con lo que consta en la web pública de Mindbody.',
     url: urlDe(PATH),
   },
 };

@@ -3,7 +3,7 @@ import { PLAN_INFO } from '@/lib/billing/entitlements';
 import { LIMITES_GRATIS } from '@/lib/landing/founding-gratis';
 import { precio } from '@/lib/billing/intervalo-ui';
 
-export const alt = 'Precios de Centra — Software para estudios de Pilates';
+export const alt = 'Precios de Centra: software para estudios de Pilates';
 export const size = OG_IMAGE_SIZE;
 export const contentType = OG_IMAGE_CONTENT_TYPE;
 

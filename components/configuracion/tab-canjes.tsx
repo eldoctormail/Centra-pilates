@@ -94,7 +94,7 @@ export function TabCanjes({ showToast }: { showToast: MostrarToast }) {
     if (!res.ok) { showToast(res.error, { variant: 'error' }); return; }
     showToast(estado === 'ENTREGADO'
       ? 'Canje marcado como entregado'
-      : `Canje cancelado — se han devuelto ${canje.creditosGastados} ${moneda}`);
+      : `Canje cancelado: se han devuelto ${canje.creditosGastados} ${moneda}`);
   }
 
   function Fila({ canje, accionable }: { canje: RewardRedemption; accionable: boolean }) {

@@ -347,7 +347,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
 
       <DialogoMetodoCobro
         abierto={!!cobrando}
-        detalle={enCobro ? <>{nombre(enCobro.socioId)} — <span className="font-semibold text-foreground">{formatEuro(enCobro.importe)}</span> · {enCobro.concepto}</> : null}
+        detalle={enCobro ? <>{nombre(enCobro.socioId)} · <span className="font-semibold text-foreground">{formatEuro(enCobro.importe)}</span> · {enCobro.concepto}</> : null}
         onCerrar={() => setCobrando(null)}
         onElegir={m => {
           const id = cobrando;
@@ -364,7 +364,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
         sinEspecificar={false}
         detalle={enReembolso ? (
           <>
-            <p>{nombre(enReembolso.socioId)} — <span className="font-semibold text-foreground">{formatEuro(enReembolso.importe)}</span> · {enReembolso.concepto}</p>
+            <p>{nombre(enReembolso.socioId)} · <span className="font-semibold text-foreground">{formatEuro(enReembolso.importe)}</span> · {enReembolso.concepto}</p>
             <p className="mt-1.5 text-[12.5px]">Ya no lo debe. Lo que compró con este cobro no se le quita: si hay que quitárselo, hacelo desde su ficha.</p>
           </>
         ) : null}
@@ -488,7 +488,7 @@ export function useAccionesRecibo(avisos: AvisosCobros): AccionesRecibo {
             {enlaceTarjeta && (
               <div className="mt-4 space-y-2">
                 <p className="text-[12px] font-semibold text-success">
-                  {enlaceTarjeta.copiado ? 'Enlace copiado — pegalo en tu WhatsApp o correo.' : 'Enlace listo. Copialo a mano: tu navegador no ha dejado copiarlo solo.'}
+                  {enlaceTarjeta.copiado ? 'Enlace copiado: pegalo en tu WhatsApp o correo.' : 'Enlace listo. Copialo a mano: tu navegador no ha dejado copiarlo solo.'}
                 </p>
                 <input
                   readOnly value={enlaceTarjeta.url} onFocus={e => e.currentTarget.select()}

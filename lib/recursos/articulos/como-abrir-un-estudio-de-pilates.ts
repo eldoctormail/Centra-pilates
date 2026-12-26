@@ -89,7 +89,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Antes de firmar nada, separa dos cifras: la **inversión inicial** (máquinas, obra, fianza, licencias, lanzamiento) y los **gastos fijos de cada mes** (alquiler, instructores, seguros, software, cuota de autónoma). Los precios reales de cada partida, con un presupuesto de ejemplo para seis reformers, están en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
+          texto: 'Antes de firmar nada, separá dos cifras: la **inversión inicial** (máquinas, obra, fianza, licencias, lanzamiento) y los **gastos fijos de cada mes** (alquiler, instructores, seguros, software, cuota de autónoma). Los precios reales de cada partida, con un presupuesto de ejemplo para seis reformers, están en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
         },
         {
           t: 'p',

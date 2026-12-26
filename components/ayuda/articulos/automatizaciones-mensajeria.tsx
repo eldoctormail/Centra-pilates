@@ -6,8 +6,8 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Mensajería junta en una pantalla las cuatro formas de hablar con tus clientes —y de que el sistema hable
-        por vos—, para no tenerlas repartidas por medio panel.
+        Mensajería junta en una pantalla las cuatro formas de hablar con tus clientes, y de que el sistema hable
+        por vos, para no tenerlas repartidas por medio panel.
       </AyudaAntesDeEmpezar>
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Notificaciones</h2>
@@ -25,7 +25,7 @@ export default function Contenido() {
 
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Conversaciones</h2>
       <p>
-        Lo que te escriben, un hilo por persona, con su historial. Contestás desde acá y queda registrado — no en
+        Lo que te escriben, un hilo por persona, con su historial. Contestás desde acá y queda registrado, no en
         tu WhatsApp personal, donde se pierde en cuanto cambiás de teléfono.
       </p>
 
@@ -37,8 +37,8 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Esto es lo que mandás <strong>vos</strong>. Lo que sale solo —recordatorios, avisos de pack a punto de
-        acabar— lo hace Centra de serie, sin configurar nada (ver{' '}
+        Esto es lo que mandás <strong>vos</strong>. Lo que sale solo (recordatorios, avisos de pack a punto de
+        acabar) lo hace Centra de serie, sin configurar nada (ver{' '}
         <Link href="/ayuda/automatizaciones/recordatorios-automaticos" style={{ color: 'inherit', textDecoration: 'underline' }}>avisos automáticos</Link>), y lo que ya se ha
         enviado se comprueba en el{' '}
         <Link href="/ayuda/automatizaciones/registro-de-envios" style={{ color: 'inherit', textDecoration: 'underline' }}>registro de envíos</Link>.

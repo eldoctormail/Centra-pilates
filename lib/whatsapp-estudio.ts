@@ -16,6 +16,8 @@
 
 import { leerTope } from './whatsapp-chat/contador.ts';
 import type { WhatsAppCredenciales } from './whatsapp.ts';
+import { conectadoEnCoexistencia } from './whatsapp-coexistencia.ts';
+import { definicion, type TipoPlantilla } from './whatsapp-plantillas.ts';
 
 /** La fila de `integraciones` tal cual, en lo que a esto le importa. */
 export interface FilaIntegracionWhatsApp {
@@ -30,6 +32,14 @@ export interface WhatsAppDelEstudio extends WhatsAppCredenciales {
   plantillaHueco: boolean;
   /** `sustitucion_urgente` (UTILITY) — aviso a la instructora candidata. */
   plantillaSustitucion: boolean;
+  /** El número aún no está activado en Meta: los recordatorios esperan. */
+  registroPendiente?: boolean;
+  /** Alta hecha conectando con Meta: lo atrasado puede esperar a la mañana. */
+  altaMeta?: boolean;
+  /** El estudio sigue contestando desde su móvil: sin el menú de reservas (que sabe callar), el bot no contesta. */
+  enElMovil?: boolean;
+  /** Qué plantilla se manda para cada aviso (la aprobada en uso; cambia si el estudio cambió el texto). */
+  plantilla: (tipo: TipoPlantilla) => { nombre: string; idioma: string; verificar?: { wabaId: string; categoria: string } };
   /**
    * La alumna puede reservar y cancelar escribiendo a este número (lib/whatsapp-chat). Apagado de serie: el número del
    * estudio puede ser también donde le escribe la gente para otras cosas, y contestarles con un menú sin que el estudio lo
@@ -61,7 +71,8 @@ export function whatsappDelEstudio(fila: FilaIntegracionWhatsApp | null | undefi
   const config = fila.config ?? {};
   const token = config.token;
   const phoneId = config.phoneId;
-  if (!token || !phoneId) return null;
+  // Meta avisó de que se desconectó: ni se envía ni se contesta.
+  if (!token || !phoneId || config.desconectadoMeta) return null;
   return {
     token,
     phoneId,
@@ -71,6 +82,16 @@ export function whatsappDelEstudio(fila: FilaIntegracionWhatsApp | null | undefi
     plantillaRecordatorio: config.plantillaAprobada === 'true',
     plantillaHueco: config.plantillaHuecoAprobada === 'true',
     plantillaSustitucion: config.plantillaSustitucionAprobada === 'true',
+    ...(config.registroPendiente ? { registroPendiente: true } : {}),
+    ...(config.conectadoEn ? { altaMeta: true } : {}),
+    ...(conectadoEnCoexistencia(config) ? { enElMovil: true } : {}),
+    plantilla: (tipo) => ({
+      nombre: config[definicion(tipo).claveNombre] || definicion(tipo).nombreBase,
+      idioma: 'es',
+      // Antes de enviar se confirma con Meta estado y categoría (solo lee). Sin cuenta (`wabaId`) no se puede preguntar.
+      ...(config.wabaId
+        ? { verificar: { wabaId: config.wabaId, categoria: definicion(tipo).categoria } } : {}),
+    }),
     chatReservas: config.chatReservas === 'true',
     saludoNuevas: config.saludoNuevas?.trim() || null,
     reservasMenu: config.chatReservas === 'true' && config.reservasMenu === 'true',

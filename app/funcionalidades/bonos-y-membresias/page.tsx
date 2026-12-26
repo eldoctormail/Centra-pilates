@@ -27,7 +27,7 @@ const FAQ = [
   },
   {
     q: '¿Qué es exactamente un lugar fijo?',
-    a: 'Un hueco reservado a nombre de un cliente en un día, hora y sala concretos — y en un reformer concreto si trabajás con mapa de puestos. Sus reservas se crean solas cada semana, sin que tenga que entrar a reservar.',
+    a: 'Un hueco reservado a nombre de un cliente en un día, hora y sala concretos, y en un reformer concreto si trabajás con mapa de puestos. Sus reservas se crean solas cada semana, sin que tenga que entrar a reservar.',
   },
   {
     q: '¿Y si un cliente con lugar fijo no puede venir un día?',
@@ -61,7 +61,7 @@ export default function BonosPage() {
         </Entradilla>
         <CuatroModelos />
         <p>
-          Que convivan importa porque la alternativa —forzar a todo el mundo al mismo modelo— es la vía rápida a perder a
+          Que convivan importa porque la alternativa, forzar a todo el mundo al mismo modelo, es la vía rápida a perder a
           quien no encaja. El cliente que solo puede venir cada quince días no quiere una mensualidad, y si se la impones se
           va.
         </p>
@@ -101,7 +101,7 @@ export default function BonosPage() {
         <PlazaFijaYRecuperacion />
         <p>Consulta <Link href="/ayuda/bonos/tipos-de-bono">los tres tipos de plan</Link>, <Link href="/ayuda/bonos/plazas-fijas">cómo asignar una clase fija</Link> y <Link href="/ayuda/bonos/recuperaciones">cuándo nace una recuperación</Link>.</p>
         <p>
-          El lugar se ancla a un hueco —día de la semana, hora local y sala— y sus reservas se materializan solas con
+          El lugar se ancla a un hueco (día de la semana, hora local y sala) y sus reservas se materializan solas con
           antelación. Si trabajás con mapa de puestos, puede ser incluso «su reformer», el número cuatro, el de la ventana.
         </p>
         <Limite titulo="Una recuperación no es dinero, y por eso caduca">
@@ -137,7 +137,7 @@ export default function BonosPage() {
         <p>
           Definir el plan es la mitad; la otra es que el dinero entre sin que persigas a nadie.{' '}
           {ES
-            ? 'Las cuotas se renuevan y se cobran solas con la tarjeta guardada, los packs se pueden comprar desde el portal del cliente, y todo lo que se cobra —salvo el efectivo— genera su factura: la facturación viene encendida.'
+            ? 'Las cuotas se renuevan y se cobran solas con la tarjeta guardada, los packs se pueden comprar desde el portal del cliente, y todo lo que se cobra, salvo el efectivo, genera su factura: la facturación viene encendida.'
             : 'Cuando toca renovar, al cliente le llega el aviso y paga desde su app con Mercado Pago; los packs también se compran desde ahí, y desde cada cobro emitís la factura electrónica de ARCA.'}
         </p>
         <p>

@@ -1097,7 +1097,7 @@ export default function Calendario() {
       : 'Clase creada';
     const saltos = saltadas.length === 0 ? ''
       : ` · ${saltadas.length === 1 ? 'se ha saltado el' : 'se han saltado:'} ${saltadas.slice(0, 3).join(', ')}${saltadas.length > 3 ? ` y ${saltadas.length - 3} más` : ''}`;
-    const texto = `${cuantas}${saltos}${otraSemana ? ' — te llevo a esa semana' : ''}`;
+    const texto = `${cuantas}${saltos}${otraSemana ? ': te llevo a esa semana' : ''}`;
     showToast(texto);
     setShowForm(null);
     if (eraLaPrimera && studio?.slug) setPrimeraClaseCreada(nuevas.length);
@@ -1424,7 +1424,7 @@ export default function Calendario() {
         level: 'warning', tags: { area: 'calendario', tipo: 'conflicto_edicion' },
         extra: { sesionId, esperadas: n, afectadas: guardado.count },
       });
-      showToastError(`Serie actualizada · ${guardado.count} de ${n} clases (alguien más tocó la serie mientras editabas — revisa el calendario)`);
+      showToastError(`Serie actualizada · ${guardado.count} de ${n} clases (alguien más tocó la serie mientras editabas: revisá el calendario)`);
       setShowForm(null);
       void refrescarVista();
       return;
@@ -1643,7 +1643,7 @@ export default function Calendario() {
     // pista de que la alumna no sabe nada de esta reserva.
     const sinAviso = avisarAlumna ? '' : ' · sin avisarla';
     showToast((prefijo ? `${prefijo} · ` : '') + (res.estado === 'LISTA_ESPERA'
-      ? `Clase llena — ${nombre} va a lista de espera`
+      ? `Clase llena: ${nombre} va a lista de espera`
       : esWalkIn
       ? `${nombre} agregada y registrada como asistencia`
       : `${nombre} agregada a la clase`) + sinAviso);
@@ -2453,7 +2453,7 @@ export default function Calendario() {
     // mostrador; la casilla solo existe donde la clienta suele estar delante.
     const res = await addReserva(destino.id, r.socioId, undefined, { avisar: true });
     if (!res.ok) { showToastError(res.error); return; }
-    showToast(res.estado === 'CONFIRMADA' ? 'Agregada a la clase de la semana que viene.' : 'La clase de la semana que viene está llena — agregada a lista de espera.');
+    showToast(res.estado === 'CONFIRMADA' ? 'Agregada a la clase de la semana que viene.' : 'La clase de la semana que viene está llena: agregada a lista de espera.');
   }
 
   // Atajo pedido tras feedback real de una propietaria en prueba: crear una
@@ -3940,7 +3940,7 @@ export default function Calendario() {
         onOpenChange={abierto => { if (!abierto) setCancelarSerieDesdeId(null); }}
         titulo={`¿Cancelar ${aCancelarDeSerie.length === 1 ? 'la próxima clase' : `${aCancelarDeSerie.length} clases`} de esta serie?`}
         descripcion={`${cancelarSerieDesdeId !== sesionId ? 'Todas las que quedan por dar.' : sinEstaEnLaSerie ? `Desde la próxima: ${sinEstaEnLaSerie}.` : 'Desde esta clase en adelante.'} ${apuntadasACancelar > 0
-          ? `${apuntadasACancelar} reserva${apuntadasACancelar !== 1 ? 's' : ''} se cancelará${apuntadasACancelar !== 1 ? 'n' : ''}${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — se les devuelve la sesión del pack' : ''} y los clientes recibirán un aviso. Las clases anteriores de la serie no se tocan.`
+          ? `${apuntadasACancelar} reserva${apuntadasACancelar !== 1 ? 's' : ''} se cancelará${apuntadasACancelar !== 1 ? 'n' : ''}${(studio?.cancelacionClaseDevuelveBono ?? true) ? ': se les devuelve la sesión del pack' : ''} y los clientes recibirán un aviso. Las clases anteriores de la serie no se tocan.`
           : 'Ninguna tiene clientes anotados, y las clases anteriores de la serie no se tocan.'}`}
         textoConfirmar="Cancelar serie"
         destructivo
@@ -3952,7 +3952,7 @@ export default function Calendario() {
         onOpenChange={setConfirmEliminar}
         titulo="¿Eliminar esta clase?"
         descripcion={apuntadasSesionActual > 0
-          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} anotada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar${(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su pack se devuelve' : ''} y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
+          ? `${apuntadasSesionActual} cliente${apuntadasSesionActual !== 1 ? 's' : ''} anotada${apuntadasSesionActual !== 1 ? 's' : ''} se quedará${apuntadasSesionActual !== 1 ? 'n' : ''} sin lugar${(studio?.cancelacionClaseDevuelveBono ?? true) ? ': su pack se devuelve' : ''} y recibirá${apuntadasSesionActual !== 1 ? 'n' : ''} un aviso.`
           : 'La clase no tiene clientes anotados.'}
         textoConfirmar="Eliminar clase"
         destructivo
@@ -4130,7 +4130,7 @@ export default function Calendario() {
                     ? 'No cierres esta ventana: cada clase avisa a sus clientes antes de borrarse.'
                     : alumnas === 0
                       ? 'Ninguna tiene clientes anotados.'
-                      : <><strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> anotada{alumnas === 1 ? '' : 's'} se quedará{alumnas === 1 ? '' : 'n'} sin lugar{(studio?.cancelacionClaseDevuelveBono ?? true) ? ' — su pack se devuelve' : ''} y recibirá{alumnas === 1 ? '' : 'n'} un aviso por cada clase suya que se borre.</>}
+                      : <><strong className="text-foreground">{alumnas} cliente{alumnas === 1 ? '' : 's'}</strong> anotada{alumnas === 1 ? '' : 's'} se quedará{alumnas === 1 ? '' : 'n'} sin lugar{(studio?.cancelacionClaseDevuelveBono ?? true) ? ': su pack se devuelve' : ''} y recibirá{alumnas === 1 ? '' : 'n'} un aviso por cada clase suya que se borre.</>}
                   {!enCurso && descartadas > 0 && (
                     <> {descartadas} de las marcadas no se {descartadas === 1 ? 'borra' : 'borran'}: ya {descartadas === 1 ? 'empezó' : 'empezaron'}.</>
                   )}
@@ -4219,7 +4219,7 @@ export default function Calendario() {
             </DialogTitle>
           </DialogHeader>
           <p className="text-[13px] text-muted-foreground mt-2">
-            Cambiaste quién da la clase{avisoInstructora?.instructora ? <> — ahora la da <strong className="text-foreground">{avisoInstructora.instructora}</strong></> : null}.
+            Cambiaste quién da la clase{avisoInstructora?.instructora ? <>: ahora la da <strong className="text-foreground">{avisoInstructora.instructora}</strong></> : null}.
             {' '}Puedo avisarlas por email y por la app. El horario y la sala no cambian.
           </p>
           <div className="flex gap-2 mt-4">
@@ -4254,7 +4254,7 @@ export default function Calendario() {
             </DialogTitle>
           </DialogHeader>
           <p className="text-[13px] text-muted-foreground mt-2">
-            Hay reservas confirmadas en esta clase — al moverla les avisamos por email del nuevo horario.
+            Hay reservas confirmadas en esta clase: al moverla les avisamos por email del nuevo horario.
           </p>
           {(confirmarArrastre?.plazasFijas ?? 0) > 0 && (
             <p className="text-[13px] text-muted-foreground mt-2">

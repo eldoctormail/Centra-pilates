@@ -107,7 +107,7 @@ export const COPY: Record<EstadoFinal, { titulo: string; cuerpo: string; tono: '
   conflict: { titulo: 'Ya tenés una clase a esa hora', cuerpo: 'Coincide con otra reserva tuya. Cancelá una de las dos para continuar.', tono: 'warn' },
   duplicate: { titulo: 'Ya estabas anotada', cuerpo: 'Esta clase ya está en tus reservas. No se ha creado ninguna nueva.', tono: 'warn' },
   'session-expired': { titulo: 'Tu sesión ha caducado', cuerpo: 'Volvé a iniciar sesión para reservar. No se ha hecho ningún cargo.', tono: 'error' },
-  offline: { titulo: 'Sin conexión', cuerpo: 'No podemos confirmar la reserva sin conexión. Intentalo cuando vuelvas a tener red — no se ha hecho ningún cargo.', tono: 'error' },
+  offline: { titulo: 'Sin conexión', cuerpo: 'No podemos confirmar la reserva sin conexión. Intentalo cuando vuelvas a tener red: no se ha hecho ningún cargo.', tono: 'error' },
   error: { titulo: 'Algo no ha salido como esperábamos', cuerpo: 'Tu reserva no se ha completado y no se ha usado ninguna sesión. Intentalo de nuevo.', tono: 'error' },
 };
 

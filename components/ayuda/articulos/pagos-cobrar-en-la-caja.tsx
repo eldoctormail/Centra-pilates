@@ -6,12 +6,12 @@ export default function Contenido() {
     <>
       <AyudaAntesDeEmpezar>
         La Caja está en <strong>Negocio &gt; Caja</strong>, y es una pantalla de mostrador: se usa de pie, con el
-        cliente delante. Solo la ven el propietario y recepción — quien no mueve dinero no la tiene en el menú.
+        cliente delante. Solo la ven el propietario y recepción: quien no mueve dinero no la tiene en el menú.
       </AyudaAntesDeEmpezar>
 
       <AyudaPaso numero={1} titulo="Montá el ticket">
         <p>
-          Tocá lo que vendés. En el catálogo están tus productos y tus membresías —cuotas, packs y clases sueltas—,
+          Tocá lo que vendés. En el catálogo están tus productos y tus membresías (cuotas, packs y clases sueltas),
           los mismos que en Membresías: no hay que darlos de alta dos veces.
         </p>
         <p style={{ margin: 0 }}>
@@ -24,11 +24,11 @@ export default function Contenido() {
 {ES ? (<>
         <p>Cinco formas, y no todas quieren decir lo mismo:</p>
         <ul style={{ paddingLeft: 20, lineHeight: 1.7 }}>
-          <li><strong>Efectivo</strong> — lo contás vos, y el recuento del cierre lo verifica.</li>
-          <li><strong>Datáfono</strong> — se manda al lector; el cobro lo confirma Stripe.</li>
-          <li><strong>Bizum</strong> — paga desde su celular; también lo confirma Stripe.</li>
-          <li><strong>Tarjeta</strong> — el TPV de tu banco. Ese cobro Centra no lo ve.</li>
-          <li><strong>Transferencia</strong> — ya te la han hecho.</li>
+          <li><strong>Efectivo</strong>: lo contás vos, y el recuento del cierre lo verifica.</li>
+          <li><strong>Datáfono</strong>: se manda al lector; el cobro lo confirma Stripe.</li>
+          <li><strong>Bizum</strong>: paga desde su celular; también lo confirma Stripe.</li>
+          <li><strong>Tarjeta</strong>: el TPV de tu banco. Ese cobro Centra no lo ve.</li>
+          <li><strong>Transferencia</strong>: ya te la han hecho.</li>
         </ul>
         <p>
           La diferencia entre los tres primeros y los dos últimos importa, y por eso la pantalla no los trata
@@ -64,7 +64,7 @@ export default function Contenido() {
         </p>
         <p style={{ margin: 0 }}>
           Y si cobrás una clase de prueba de pie, sin ficha todavía, no pasa nada: desde <strong>Ventas</strong>{' '}
-          podés asignar esa venta más tarde —ese mismo día o tres semanas después— y entonces se crea el pack y
+          podés asignar esa venta más tarde, ese mismo día o tres semanas después, y entonces se crea el pack y
           el recibo pasa a su ficha.
         </p>
       </AyudaPaso>
@@ -72,7 +72,7 @@ export default function Contenido() {
       <AyudaPaso numero={4} titulo="«Vengo a pagar la cuota»">
         <p style={{ margin: 0 }}>
           Eso también se hace desde acá: buscás al cliente y le cobrás el recibo que tenga pendiente. Hacerlo
-          en la Caja y no en Cobros no es un capricho — si el efectivo entra en el cajón sin pasar por la Caja,
+          en la Caja y no en Cobros no es un capricho: si el efectivo entra en el cajón sin pasar por la Caja,
           el recuento del cierre te sale sobrado y sin explicación.
         </p>
       </AyudaPaso>
@@ -82,7 +82,7 @@ export default function Contenido() {
         Cada venta, salvo en efectivo, lleva su factura, igual que cualquier otro cobro de Centra (la de efectivo la
         hacés desde Cobros si te la piden), y queda en <strong>Ventas</strong>{' '}
         con su número y su método. Ojo con una cosa: la factura de una venta sin cliente se emite como{' '}
-        <strong>simplificada</strong>, y asignarla después <em>no</em> le cambia el receptor — un documento fiscal
+        <strong>simplificada</strong>, y asignarla después <em>no</em> le cambia el receptor: un documento fiscal
         ya sellado no se reescribe. Si hace falta la factura a su nombre, se hace una rectificativa desde Facturas.
       </AyudaResultado>
       ) : (

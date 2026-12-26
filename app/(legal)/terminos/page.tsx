@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { TerminosArgentina } from './argentina';
 import { LEGAL } from '@/lib/legal-info';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
+import { PageBreadcrumb, PaginaStructuredData } from '@/components/recursos/ArticleStructuredData';
+import { IMAGEN_COMPARTIR } from '@/lib/seo/compartir';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
 
 const PATH = '/terminos';
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   title: pagina.titulo,
   description: pagina.descripcion,
   alternates: { canonical: urlDe(PATH) },
-  openGraph: { siteName: 'Centra', type: 'website', title: pagina.titulo, description: pagina.descripcion, url: urlDe(PATH) },
+  openGraph: { siteName: 'Centra', type: 'website', title: pagina.titulo, description: pagina.descripcion, url: urlDe(PATH), images: [IMAGEN_COMPARTIR] },
 };
 
 export default function Terminos() {
@@ -19,6 +21,8 @@ export default function Terminos() {
   if (!ES) return <TerminosArgentina />;
   return (
     <>
+      <PageBreadcrumb path={PATH} name="Términos y condiciones" />
+      <PaginaStructuredData path={PATH} sobre="empresa" />
       <h1>Términos y condiciones</h1>
       <p className="lead">
         Condiciones que regulan la contratación y el uso de {LEGAL.marca}. Al registrarte y usar el servicio

@@ -16,6 +16,7 @@ import { setCurrentStudioId, setJwtCaducadoListener } from './supabase-data';
 import { vaciarCache as vaciarCacheManager } from './gestion/cache-lectura.ts';
 import { callarSinSesion, soltarAvisosDeLaApp } from './app-manager/avisos.ts';
 import { decidirRecuperacionJwt, esFalloTransitorioDeRefresh } from './recuperar-sesion.ts';
+import { esRutaDeManager } from './gestion/rutas.ts';
 
 // A-3: marca de la última recarga por sesión caducada (anti-bucle, ver
 // VENTANA_ANTIBUCLE_MS en lib/recuperar-sesion.ts).
@@ -201,7 +202,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           try { await supabase.auth.signOut({ scope: 'local' }); } catch { /* la sesión ya no vale */ }
           await callarSinSesion();
           // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- recarga dura a propósito: con la sesión muerta no puede quedar en memoria nada de ella (contextos, cachés), y `router.push` lo conservaría todo.
-          window.location.assign('/login?motivo=sesion-caducada');
+          window.location.assign(`/login?motivo=sesion-caducada${esRutaDeManager(window.location.pathname) ? `&destino=${window.location.pathname}` : ''}`);
           setTimeout(() => { recuperacionJwtEnCurso = false; }, 15_000);
           return;
         }
@@ -258,7 +259,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return 'Conectar cuentas no está disponible ahora mismo. Probá de nuevo en unos minutos.';
     }
     if (m.includes('unlink_identity_not_allowed') || m.includes('single identity')) {
-      return 'No podés desconectar tu único método de acceso — agrega otro antes de quitar este.';
+      return 'No podés desconectar tu único método de acceso: agregá otro antes de quitar este.';
     }
     if (m.includes('provider is not enabled') || m.includes('unsupported provider')) {
       return 'Iniciar sesión con Google no está disponible ahora mismo.';

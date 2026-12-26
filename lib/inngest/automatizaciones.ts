@@ -81,12 +81,12 @@ async function redactarConIA(input: RecomendacionInput, fallback: string, conIA:
 // responde. Debe seguir siendo válido para enviarse tal cual a la clienta —
 // NUNCA la nota interna del candidato (ver contrato de redactarConIA arriba).
 function fallbackReactivacion(nombre: string, descuentoPct: number, studioNombre: string): string {
-  return `Hola ${nombre}, hace unos días que no te vemos por el estudio y nos encantaría que volvieras. Como agradecimiento por formar parte de ${studioNombre}, te ofrecemos un ${descuentoPct}% de descuento en tu próxima renovación. Nos encantaría verte en clase pronto — un abrazo, el equipo de ${studioNombre}.`;
+  return `Hola ${nombre}, hace unos días que no te vemos por el estudio y nos encantaría que volvieras. Como agradecimiento por formar parte de ${studioNombre}, te ofrecemos un ${descuentoPct}% de descuento en tu próxima renovación. Nos encantaría verte en clase pronto: un abrazo, el equipo de ${studioNombre}.`;
 }
 
 // Fallback fijo para CROSS_SELL (PROPONER_PLAN) — mismo contrato que arriba.
 function fallbackCrossSell(nombre: string, planSugerido: string, precioSugerido: number, studioNombre: string): string {
-  return `Hola ${nombre}, hemos visto que solés agotar tu pack cada mes — ¡nos encanta verte tan constante! Con tu ritmo actual, el plan ${planSugerido} (${conMoneda(precioSugerido, '')}/mes) puede salirte más a cuenta que seguir comprando packs sueltos. ¿Te lo explicamos sin compromiso? Un abrazo, el equipo de ${studioNombre}.`;
+  return `Hola ${nombre}, hemos visto que solés agotar tu pack cada mes: ¡nos encanta verte tan constante! Con tu ritmo actual, el plan ${planSugerido} (${conMoneda(precioSugerido, '')}/mes) puede salirte más a cuenta que seguir comprando packs sueltos. ¿Te lo explicamos sin compromiso? Un abrazo, el equipo de ${studioNombre}.`;
 }
 
 // Id DETERMINISTA de log por candidato: mismo (estudio, regla, socia, recibo,

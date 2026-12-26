@@ -67,7 +67,7 @@ export function AccionesEstudio({ id, plan, suspendido, motivo, reviewBoost, api
         r.pruebaHasta ? `Prueba ampliada hasta el ${dia(r.pruebaHasta)}. Ya puede volver a entrar.`
         : r.avisoStripe ? (CON_MERCADOPAGO
           ? 'Plan cambiado. Ojo: esto NO cambia lo que le cobra Mercado Pago — el débito sigue con el importe de antes hasta que ella cambie de plan desde su panel.'
-          : 'Plan cambiado. Ojo: esto NO cambia lo que se le cobra — eso se ajusta en Stripe.')
+          : 'Plan cambiado. Ojo: esto NO cambia lo que se le cobra, eso se ajusta en Stripe.')
         : exito ?? 'Hecho.',
       );
       router.refresh();

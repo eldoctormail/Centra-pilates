@@ -155,7 +155,7 @@ export const textosNueva = {
   probar: (p: { estudio: string; clases: ClaseResumen[]; tarifas: { nombre: string; precio: string; detalle: string | null }[]; enlace: string | null }) =>
     [
       `¡Genial! Le pasé tu interés a ${p.estudio} para que te escriba.`,
-      p.clases.length ? `*Próximas clases*\n${p.clases.map((c) => `· ${c.nombre} — ${cuandoCorto(c.inicioISO)}`).join('\n')}` : '',
+      p.clases.length ? `*Próximas clases*\n${p.clases.map((c) => `· ${c.nombre}: ${cuandoCorto(c.inicioISO)}`).join('\n')}` : '',
       p.tarifas.length ? `*Precios*\n${p.tarifas.map((t) => `· ${t.nombre}${t.detalle ? ` (${t.detalle})` : ''}: ${t.precio}`).join('\n')}` : '',
       p.enlace ? `Podés verlo todo y reservar acá: ${p.enlace}` : '',
     ].filter(Boolean).join('\n\n'),

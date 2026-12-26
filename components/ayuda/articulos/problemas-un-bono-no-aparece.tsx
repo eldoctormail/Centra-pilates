@@ -11,7 +11,7 @@ export default function Contenido() {
       </QueEstaPasando>
 
       <CausasComunes items={[
-        'El pago no llegó a completarse del todo — se quedó a medias en el checkout.',
+        'El pago no llegó a completarse del todo: se quedó a medias en el checkout.',
         'Compró desde una cuenta con un email distinto al que tiene guardado con vos.',
         'El pack existe pero está en pausa, y en ese estado no se muestra como "disponible para reservar".',
         'Se asignó a otro estudio, si gestiona su cuenta en más de uno.',
@@ -19,16 +19,16 @@ export default function Contenido() {
 
       <ComoSolucionarlo>
         <p style={{ margin: '0 0 12px' }}>
-          Comprobá primero en Cobros si el pago llegó a completarse — si no, sigue{' '}
+          Comprobá primero en Cobros si el pago llegó a completarse: si no, sigue{' '}
           <Link href="/ayuda/problemas/el-pago-falla-en-el-checkout" style={{ color: 'inherit', textDecoration: 'underline' }}>el pago falla en el checkout</Link>.
         </p>
         <p style={{ margin: '0 0 12px' }}>Si el cobro sí se completó, revisá en su ficha si el pack aparece como «Pausada» en vez de activo.</p>
-        <p style={{ margin: 0 }}>Confirmá que estás mirando la ficha del cliente correcta — un nombre parecido entre dos clientes es un despiste habitual.</p>
+        <p style={{ margin: 0 }}>Confirmá que estás mirando la ficha del cliente correcta: un nombre parecido entre dos clientes es un despiste habitual.</p>
       </ComoSolucionarlo>
 
       <AyudaResultado>
         Un cobro completado genera su pack o activa su plan al momento, y si el aviso de {ES ? 'Stripe' : 'Mercado Pago'} se pierde, Centra
-        lo repasa {ES ? 'cada hora' : 'cada 30 minutos'} — si el dinero entró y el pack no está, lo normal es que esté en un sitio distinto de
+        lo repasa {ES ? 'cada hora' : 'cada 30 minutos'}: si el dinero entró y el pack no está, lo normal es que esté en un sitio distinto de
         donde se ha mirado, no que se haya perdido.
       </AyudaResultado>
     </>

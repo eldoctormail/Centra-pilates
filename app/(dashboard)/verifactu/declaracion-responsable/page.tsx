@@ -105,7 +105,7 @@ function DeclaracionResponsablePage() {
                   </dt>
                   {a.valor !== '' && (
                     <dd className={`mt-1 text-[14px] leading-relaxed whitespace-pre-line ${a.valor === null ? 'font-semibold text-amber-700 dark:text-amber-400' : ''}`}>
-                      {a.valor ?? 'PENDIENTE — sin este dato la declaración no se puede suscribir'}
+                      {a.valor ?? 'PENDIENTE, sin este dato la declaración no se puede suscribir'}
                     </dd>
                   )}
                 </div>

@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: '¿Mis clientes tienen que instalarse una app?',
-    a: 'No. Reservan desde el navegador del celular con el enlace de tu estudio. Si quieren, pueden agregarlo a su pantalla de inicio y se comporta como una app, con notificaciones incluidas — pero no es un requisito para reservar.',
+    a: 'No. Reservan desde el navegador del celular con el enlace de tu estudio. Si quieren, pueden agregarlo a su pantalla de inicio y se comporta como una app, con notificaciones incluidas, pero no es un requisito para reservar.',
   },
   {
     q: '¿Puedo poner reglas distintas para el reformer y para el mat?',
@@ -58,7 +58,7 @@ export default function ReservasPage() {
       path={PATH}
       busqueda="Software de reservas y pagos para estudios de Pilates"
       h1={<>Reservan solas, a las siete de la mañana.</>}
-      intro={<>Tus clientes reservan y cancelan desde el celular sin escribirte. Y las reglas de tu estudio —qué se puede reservar, cuándo y con qué— se aplican solas, clase por clase.</>}
+      intro={<>Tus clientes reservan y cancelan desde el celular sin escribirte. Y las reglas de tu estudio (qué se puede reservar, cuándo y con qué) se aplican solas, clase por clase.</>}
       chips={['Sin instalar nada', 'Reglas por tipo de clase', 'Aforo a prueba de carreras']}
       pieza={{ descripcion: 'Reservar en la app de un cliente, en un iPhone: las clases de mañana con su hora, su sala, su instructor y los lugares que quedan.', contenido: <AppAlumna captura="reservar" />, movil: true }}
     >
@@ -116,8 +116,8 @@ export default function ReservasPage() {
 
       <Seccion id="pagos" titulo="Reservar y pagar en el mismo paso">
         <Entradilla>
-          Un software de reservas y pagos deja que el cliente vea el horario, reserve lugar y pague —con pack, clase suelta
-          o cuota— sin pasar por WhatsApp, y que vos veas quién ha reservado, cuántos lugares quedan y qué se ha cobrado.
+          Un software de reservas y pagos deja que el cliente vea el horario, reserve lugar y pague (con pack, clase suelta
+          o cuota) sin pasar por WhatsApp, y que vos veas quién ha reservado, cuántos lugares quedan y qué se ha cobrado.
         </Entradilla>
         <p>
           En Centra la reserva comprueba el aforo y las reglas de la clase en la misma operación.{' '}
@@ -136,7 +136,7 @@ export default function ReservasPage() {
         </p>
       </Seccion>
 
-      <Seccion id="llenas" titulo="Cuando la clase está llena — y cuando se vacía">
+      <Seccion id="llenas" titulo="Cuando la clase está llena, y cuando se vacía">
         <CicloDeReserva />
         <p>
           Una clase completa no es el final del camino: es donde se decide si ese lugar se recupera cuando alguien cancela.

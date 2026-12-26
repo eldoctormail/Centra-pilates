@@ -242,7 +242,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
       averiaForm.hasta ? new Date(averiaForm.hasta).toISOString() : null,
     );
     if (!res.ok) { showToast(res.error, { variant: 'error' }); return; }
-    showToast('Avería registrada — baja el aforo de esa sala');
+    showToast('Avería registrada: baja el aforo de esa sala');
     setAveriaModal(false);
   }, [averiaForm, marcarAveria, showToast]);
 
@@ -377,7 +377,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
                   <li key={b.id} className="flex items-center justify-between gap-3 px-5 py-3">
                     <div className="min-w-0">
                       <p className="text-[13px] font-medium text-foreground truncate">
-                        {sala?.nombre ?? 'Sala'}{b.motivo ? ` — ${b.motivo}` : ''}
+                        {sala?.nombre ?? 'Sala'}{b.motivo ? `: ${b.motivo}` : ''}
                       </p>
                       <p className="text-[12px] text-muted-foreground">
                         Desde {new Date(b.desde).toLocaleDateString(LOCALE)}
@@ -533,7 +533,7 @@ export function TabSalas({ showToast }: { showToast: MostrarToast }) {
                 className={inputCls}
                 value={averiaForm.motivo}
                 onChange={e => setAveriaForm(f => ({ ...f, motivo: e.target.value }))}
-                placeholder="Ej: Reformer 3 — muelle roto"
+                placeholder="Ej: Reformer 3, muelle roto"
               />
             </Field>
             <Field label="Fecha de arreglo (opcional)" description="Si la sabés, el aforo vuelve solo ese día. Si la dejás vacía, la avería queda abierta hasta que la marques arreglada.">

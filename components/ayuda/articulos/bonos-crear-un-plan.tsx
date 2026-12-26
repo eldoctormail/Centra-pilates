@@ -20,8 +20,8 @@ export default function Contenido() {
 
       <AyudaPaso numero={2} titulo="Elegí el tipo y completalo">
         <p style={{ margin: 0 }}>
-          Primero el tipo —Cuota, Pack de sesiones o Clase suelta, ver{' '}
-          <Link href="/ayuda/bonos/tipos-de-bono" style={{ color: 'inherit', textDecoration: 'underline' }}>tipos de pack</Link>—; luego nombre, precio, sesiones, caducidad o cada cuánto se cobra según el tipo, y en qué clases vale.
+          Primero el tipo (Cuota, Pack de sesiones o Clase suelta, ver{' '}
+          <Link href="/ayuda/bonos/tipos-de-bono" style={{ color: 'inherit', textDecoration: 'underline' }}>tipos de pack</Link>); luego nombre, precio, sesiones, caducidad o cada cuánto se cobra según el tipo, y en qué clases vale.
         </p>
       </AyudaPaso>
 

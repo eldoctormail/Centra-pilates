@@ -33,7 +33,7 @@ function aFormulario(s: Studio | null): DatosFiscalesForm {
   };
 }
 
-const TIPOS_IVA_ES = [['21', '21 % — General'], ['10', '10 % — Reducido'], ['4', '4 % — Superreducido'], ['0', '0 % — Exento']] as const;
+const TIPOS_IVA_ES = [['21', '21 % · General'], ['10', '10 % · Reducido'], ['4', '4 % · Superreducido'], ['0', '0 % · Exento']] as const;
 // Argentina: las alícuotas de IVA de allí. 0 % es también el de quien no
 // discrimina IVA (monotributo): el comprobante sale con el total, sin desglose.
 const TIPOS_IVA_AR = [['21', '21 % — General'], ['10.5', '10,5 % — Reducida'], ['27', '27 % — Diferencial'], ['0', '0 % — Exento o monotributo']] as const;

@@ -46,7 +46,7 @@ export default function Contenido() {
   return (
     <>
       <p>
-        Podés conectar Centra con las herramientas que ya usás — cada una con un botón, sin tocar código. Cada
+        Podés conectar Centra con las herramientas que ya usás: cada una con un botón, sin tocar código. Cada
         integración está en Configuración &gt; Integraciones ({ES ? 'el cobro con tarjeta' : 'Mercado Pago'}, WhatsApp, calendario, marketing, plataformas y tu API);
         solo el nombre y la respuesta de tus correos están en Cómo me comunico.
       </p>
@@ -86,7 +86,7 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        Ninguna integración es obligatoria — Centra funciona completo sin conectar ninguna. Relacionado:{' '}
+        Ninguna integración es obligatoria: Centra funciona completo sin conectar ninguna. Relacionado:{' '}
         {ES
           ? <Link href="/ayuda/pagos/conectar-stripe" style={{ color: 'inherit', textDecoration: 'underline' }}>conectar Stripe</Link>
           : <Link href="/ayuda/pagos/conectar-mercadopago" style={{ color: 'inherit', textDecoration: 'underline' }}>conectar Mercado Pago</Link>}.

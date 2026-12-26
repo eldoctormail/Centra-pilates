@@ -66,7 +66,7 @@ export function TabNiveles({ showToast }: { showToast: MostrarToast }) {
     const fallos = resultados.filter(r => !r.ok).length;
     showToast(
       nuevos.length === 0 ? 'Ya tenés todos los niveles sugeridos'
-        : fallos > 0 ? `${nuevos.length - fallos} de ${nuevos.length} niveles agregados — reintenta los que faltan`
+        : fallos > 0 ? `${nuevos.length - fallos} de ${nuevos.length} niveles agregados: reintentá los que faltan`
           : `${nuevos.length} niveles agregados`,
     );
   }

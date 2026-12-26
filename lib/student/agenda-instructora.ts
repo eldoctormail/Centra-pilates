@@ -9,6 +9,7 @@
 
 import { LOCALE } from '../locale.ts';
 import { ZONA_HORARIA } from '../zona-horaria.ts';
+import type { Plataforma } from '../plataformas/catalogo.ts';
 import { revisionReciente, type RevisionVista } from './baja-instructora.ts';
 import { diaISO } from './formato.ts';
 
@@ -305,11 +306,29 @@ export interface AlumnaEnLista {
   origen?: 'PERSONA' | 'SISTEMA' | null;
   /** Nombre de su máquina o sitio, si la clase los asigna. */
   maquina?: string | null;
+  /** Si viene de una plataforma (ClassPass…). Solo para el equipo: al quitarla hay que cancelarla también allí. */
+  plataforma?: Plataforma | null;
+}
+
+/** Quien ha reservado y aún no tiene plaza: en la espera o pendiente de que el estudio la apruebe. */
+export interface PersonaSinPlaza {
+  reservaId: string;
+  socioId?: string;
+  nombre: string;
+  /** En la espera: hasta cuándo tiene para aceptar la plaza que ya se le ha ofrecido. */
+  ofertaHasta?: string | null;
 }
 
 export interface ListaDeClase {
   clase: { id: string; tipo: string; inicio: string; fin: string; fecha: string; hora: string; horaFin: string; cancelada: boolean };
   alumnas: AlumnaEnLista[];
+  /** Quién la da. Como lo de abajo, solo para el equipo (Centra Manager): decidirlo es cosa del estudio. */
+  /** `cubierta`: ya hay una sustitución confirmada en esta clase, y solo cabe una. */
+  instructora?: { id: string; nombre: string; cubierta?: true } | null;
+  espera?: PersonaSinPlaza[];
+  porAprobar?: PersonaSinPlaza[];
+  /** Queda sitio para la primera de la espera, y nadie tiene ya una oferta en marcha. */
+  hueco?: boolean;
 }
 
 /**

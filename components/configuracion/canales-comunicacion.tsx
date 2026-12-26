@@ -1,5 +1,6 @@
 'use client';
 
+import { problemaDeConexion } from '@/lib/whatsapp-coexistencia';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -13,6 +14,8 @@ import { revocarGmailEnGoogle } from '@/lib/integraciones/desconectar-gmail';
 import { seccionDeTarjeta, tarjetaPorId, type TarjetaId } from '@/lib/configuracion/secciones';
 import type { TipoIntegracion } from '@/lib/types';
 import { useWhatsappEmbeddedSignup } from '@/lib/hooks/use-whatsapp-embedded-signup';
+import { altaWhatsappAutorizada } from '@/lib/whatsapp-chat/interruptor';
+import { MensajesAutomaticos } from '@/components/configuracion/whatsapp-mensajes';
 import { GmailIcon, WhatsAppAppIcon } from '@/components/icons/brand-icons';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { btnPrimary, btnSecondary, inputCls } from '@/components/configuracion/estilos';
@@ -220,6 +223,20 @@ export function FormRemitente({ remitente, onGuardado }: { remitente: Remitente 
   );
 }
 
+const COEXISTENCIA = process.env.NEXT_PUBLIC_META_COEXISTENCIA === '1';
+
+/** Lo que cambia en el móvil, antes de abrir Meta (Meta pide avisar de la sincronización). */
+function AvisoCoexistencia() {
+  return (
+    <p className="text-sm text-muted-foreground text-pretty">
+      Seguís usando WhatsApp Business en tu celular. Al conectar se desvinculan WhatsApp Web y los demás dispositivos (podés volver
+      a vincularlos), se desactivan las listas de difusión, los mensajes temporales y los de ver una vez, y tus contactos se
+      sincronizan a través de Centra, que no los guarda. Cuando el celular pregunte, no hace falta que compartas tus chats. Abrí la
+      app al menos cada dos semanas o se desconecta.
+    </p>
+  );
+}
+
 // ── WhatsApp ────────────────────────────────────────────────────────────────
 
 export interface CanalWhatsapp {
@@ -230,11 +247,12 @@ export interface CanalWhatsapp {
   conMeta: boolean;
   conectando: boolean;
   conectarConMeta: () => void;
+  salud: ReturnType<typeof saludIntegracion>;
   script: ReactNode;
 }
 
 export function useWhatsapp(showToast: MostrarToast): CanalWhatsapp {
-  const { integraciones, dataLoaded } = useStudio();
+  const { studio, integraciones, dataLoaded } = useStudio();
   // WhatsApp Embedded Signup (ver WHATSAPP_AUDIT.md/META_SETUP.md): solo con
   // NEXT_PUBLIC_META_APP_ID/CONFIG_ID; sin ellos, los datos se pegan a mano.
   const signup = useWhatsappEmbeddedSignup();
@@ -242,6 +260,15 @@ export function useWhatsapp(showToast: MostrarToast): CanalWhatsapp {
   const salud = saludIntegracion(intg && {
     activo: intg.activo, ultimoOkEn: intg.ultimoOkEn, ultimoError: intg.ultimoError, ultimoErrorEn: intg.ultimoErrorEn,
   });
+
+  // La fila mira lo mismo que el cajón y que el envío: lo guardado en la conexión, no solo el último envío.
+  const [carga] = useCredenciales('WHATSAPP');
+  const resumen = () => {
+    if (salud.estado === 'APAGADA') return resumenWhatsapp(salud);
+    if (carga === 'cargando') return null;
+    if (carga === 'error') return resumenWhatsapp(salud, { etiqueta: 'Sin comprobar', texto: 'No se ha podido comprobar la conexión. Recargá la página.' });
+    return resumenWhatsapp(salud, problemaDeConexion(carga, salud));
+  };
 
   useAvisoDeVuelta('integracion-whatsapp', { whatsapp_connected: () => 'WhatsApp conectado' }, showToast);
 
@@ -264,9 +291,10 @@ export function useWhatsapp(showToast: MostrarToast): CanalWhatsapp {
   }
 
   return {
-    resumen: dataLoaded ? resumenWhatsapp(salud) : null,
+    resumen: dataLoaded ? resumen() : null,
+    salud,
     conectado: salud.estado !== 'APAGADA',
-    conMeta: signup.disponible,
+    conMeta: signup.disponible && altaWhatsappAutorizada(studio?.id ?? ''),
     conectando: signup.conectando,
     conectarConMeta: () => { void conectarConMeta(); },
     script: signup.script,
@@ -284,9 +312,9 @@ export function FilaWhatsapp({ w, onAbrir }: { w: CanalWhatsapp; onAbrir: () => 
       accion={w.resumen && (
         <button
           type="button"
-          onClick={w.conMeta ? w.conectarConMeta : onAbrir}
+          onClick={w.conMeta && !COEXISTENCIA ? w.conectarConMeta : onAbrir}
           disabled={w.conectando}
-          aria-haspopup={w.conMeta ? undefined : 'dialog'}
+          aria-haspopup={w.conMeta && !COEXISTENCIA ? undefined : 'dialog'}
           className={cn(btnPrimary, 'shrink-0')}
         >
           {w.conectando ? 'Conectando…' : WHATSAPP_CON_ENLACE ? 'Conectar Business' : 'Conectar'}
@@ -295,26 +323,6 @@ export function FilaWhatsapp({ w, onAbrir }: { w: CanalWhatsapp; onAbrir: () => 
     />
   );
 }
-
-// Cada negocio pega su propia credencial (su número de WhatsApp Business): los
-// pasos para conseguirla, en castellano y sin mandar a documentación en inglés.
-const PASOS_WHATSAPP = [
-  'Entrá en developers.facebook.com/apps y creá (o abrí) una app de tipo «Business».',
-  'Agregá el producto «WhatsApp» a tu app.',
-  'En WhatsApp → Introducción, copia el «ID del número de teléfono».',
-  'En la misma pantalla, genera un token de acceso permanente (token de usuario del sistema, no el temporal de 24 h de prueba).',
-  'Pegá acá el token y el ID del número, y tocá «Guardar».',
-  'Los recordatorios los manda un proceso automático, no una respuesta tuya, así que Meta exige una plantilla aprobada para que lleguen pasadas 24 h desde el último mensaje del cliente. En WhatsApp Manager → Plantillas de mensaje, crea una con nombre exacto «recordatorio_clase», categoría «Utilidad», idioma «Español» y este cuerpo con 5 variables: «Recordatorio · {{1}}. Tenés {{2}} el {{3}} a las {{4}} en {{5}}.» Cuando te la aprueben, marca su casilla.',
-  'Los avisos de hueco libre («Rellenar hueco», en la agenda de la home) necesitan su PROPIA plantilla, porque para Meta son marketing. Creá otra con nombre exacto «hueco_disponible», categoría «Marketing», idioma «Español» y este cuerpo con 6 variables: «¡Hola {{1}}! Se ha quedado un hueco en {{2}} el {{3}} a las {{4}} en {{5}}. Reservá tu lugar acá: {{6}} ¡Te esperamos!» Cuando te la aprueben, marca su casilla: la del recordatorio no vale para esta.',
-  'Si usás las sustituciones, crea también «sustitucion_urgente», categoría «Marketing», idioma «Español», con este cuerpo de 4 variables: «Hola {{1}}, ¿podés cubrir {{2}} el {{3}}? Confirmalo en un toque acá: {{4}} Gracias por echar un cable.» Es la que se le manda al instructor cuando no ha contestado al email. Sí, «Marketing» aunque no venda nada: Meta reserva «Utilidad» para mensajes sobre el pedido o la cuenta de un cliente.',
-  'Lo demás (campañas, automatizaciones y los mensajes sueltos de Mensajería) no necesita plantilla ni puede tenerla: llega a quien te haya escrito en las últimas 24 horas, y al resto Meta lo rechaza y verás el motivo en esta fila.',
-];
-
-const CASILLAS_WHATSAPP = [
-  { key: 'plantillaAprobada', label: 'Ya me aprobaron la plantilla «recordatorio_clase» en Meta' },
-  { key: 'plantillaHuecoAprobada', label: 'Ya me aprobaron la plantilla «hueco_disponible» en Meta' },
-  { key: 'plantillaSustitucionAprobada', label: 'Ya me aprobaron la plantilla «sustitucion_urgente» en Meta' },
-] as const;
 
 const CASILLA_MENU = 'Menú de reservas por WhatsApp (reservar clase, ver y cancelar reservas, consultar el pack y hablar con el estudio). Apagado hasta que lo actives y Centra lo tenga habilitado en tu cuenta';
 
@@ -452,6 +460,8 @@ export function DetalleWhatsapp({ w, showToast, onGuardado }: { w: CanalWhatsapp
   // `wabaId` solo lo rellena el callback de Embedded Signup: conectado por Meta,
   // no hay token que enseñar ni que sobrescribir con uno vacío.
   const porMeta = !!guardadas.wabaId;
+  const problema = problemaDeConexion(guardadas, w.salud);
+  const fallo = w.salud.estado === 'FALLANDO' ? w.salud.error : null;
 
   async function probar() {
     if (enVuelo.current) return;
@@ -508,62 +518,53 @@ export function DetalleWhatsapp({ w, showToast, onGuardado }: { w: CanalWhatsapp
         {guardadas.chatReservas === 'true' && <ConversacionesPausadas showToast={showToast} />}
         {porMeta ? (
           <>
-            <p className="text-sm font-medium text-foreground">Conectado a través de Meta</p>
+            {problema || fallo ? (
+              <p role="status" className="text-sm font-medium text-destructive text-pretty">{problema?.texto ?? `El último intento falló: ${fallo}`}</p>
+            ) : (
+              <p className="text-sm font-medium text-foreground">Conectado a través de Meta</p>
+            )}
             <div className="rounded-lg bg-muted px-3 py-2.5">
               <p className="text-sm font-semibold text-foreground">{guardadas.verifiedName || 'WhatsApp Business'}</p>
               <p className="text-sm text-muted-foreground">{guardadas.displayPhoneNumber || '—'}</p>
             </div>
-            {guardadas.coexistencia === 'si' && (
+            {guardadas.coexistencia === 'si' && !problema?.reconectar && (
               <p className="text-sm text-muted-foreground text-pretty">Coexistencia activa: este número sigue funcionando también en la app WhatsApp Business de tu celular.</p>
             )}
             {guardadas.coexistencia === 'no' && (
               <p className="text-sm text-muted-foreground text-pretty">Este número ya no se usa en la app WhatsApp Business del celular. Si querés seguir usándolo allí, conectalo de nuevo y elegí la opción de Coexistencia en Meta.</p>
             )}
-            <p className="text-sm text-muted-foreground text-pretty">Los recordatorios salen desde este número. No tenés que pegar ningún dato.</p>
+            {problema?.reconectar && w.conMeta && (
+              <>
+                {COEXISTENCIA && <AvisoCoexistencia />}
+                <button type="button" onClick={w.conectarConMeta} disabled={w.conectando} className={cn(btnPrimary, 'self-start')}>
+                  {w.conectando ? 'Conectando…' : 'Volver a conectar'}
+                </button>
+              </>
+            )}
+            {!problema && !fallo && <p className="text-sm text-muted-foreground text-pretty">Los recordatorios salen desde este número. No tenés que pegar ningún dato.</p>}
             <CamposChat form={form} setForm={setForm} />
+            <MensajesAutomaticos form={form} guardadas={guardadas} onCambio={(clave, valor) => setForm(f => ({ ...f, [clave]: valor }))} />
           </>
         ) : (
           <>
-            <Campo label="Token de acceso">
-              {id => <input id={id} className={inputCls} type="password" autoComplete="off" placeholder="EAAxxxxxxxxxxxx..." value={form.token ?? ''} onChange={e => { const v = e.target.value; setForm(f => ({ ...f, token: v })); }} />}
-            </Campo>
-            <Campo label="ID de número de teléfono">
-              {id => <input id={id} className={inputCls} inputMode="numeric" placeholder="109xxxxxxxxxxx" value={form.phoneId ?? ''} onChange={e => { const v = e.target.value; setForm(f => ({ ...f, phoneId: v })); }} />}
-            </Campo>
-            {CASILLAS_WHATSAPP.map(c => (
-              <label key={c.key} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-foreground">
-                <input
-                  type="checkbox"
-                  className="size-5 shrink-0 accent-[var(--brand)]"
-                  checked={form[c.key] === 'true'}
-                  onChange={e => { const v = e.target.checked ? 'true' : 'false'; setForm(f => ({ ...f, [c.key]: v })); }}
-                />
-                {c.label}
-              </label>
-            ))}
-            <CamposChat form={form} setForm={setForm} />
-            {form.chatReservas === 'true' && (
+            {w.conectado && <CamposChat form={form} setForm={setForm} />}
+            {w.conMeta ? (
               <>
-                <Campo label="ID de la cuenta de WhatsApp Business">
-                  {id => <input id={id} className={inputCls} inputMode="numeric" placeholder="183xxxxxxxxxxxx" value={form.cuentaId ?? ''} onChange={e => { const v = e.target.value; setForm(f => ({ ...f, cuentaId: v })); }} />}
-                </Campo>
                 <p className="text-sm text-muted-foreground text-pretty">
-                  Está en Meta junto al ID del número. El chat solo recibe mensajes si el token es de la app de Centra: con una app propia, Meta se los manda a tu app y no a Centra.
+                  Entrá con tu cuenta de Facebook, elegí tu número y ya está. Los mensajes y todo lo demás se preparan solos.
                 </p>
+                {COEXISTENCIA && <AvisoCoexistencia />}
+                <button type="button" onClick={w.conectarConMeta} disabled={w.conectando} className={cn(btnPrimary, 'self-start')}>
+                  {w.conectando ? 'Conectando…' : 'Conectar WhatsApp'}
+                </button>
               </>
+            ) : !w.conectado && (
+              <p className="text-sm text-muted-foreground text-pretty">La conexión de WhatsApp todavía no está disponible para tu estudio.</p>
             )}
           </>
         )}
         {acciones}
         {error && <p role="alert" className="text-sm font-medium text-destructive text-pretty">{error}</p>}
-        {!porMeta && (
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Cómo conseguir estos datos</h3>
-            <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm text-muted-foreground text-pretty">
-              {PASOS_WHATSAPP.map(paso => <li key={paso}>{paso}</li>)}
-            </ol>
-          </div>
-        )}
       </div>
       <BarraGuardar
         seccion="comunicacion"
