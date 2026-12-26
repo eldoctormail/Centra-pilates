@@ -63,6 +63,7 @@ import { paginaCerradaParaPeticion } from '@/lib/publico/pagina-cerrada-peticion
 import { cierreAperturaSuave, MENSAJE_APERTURA_SUAVE } from '@/lib/opening/apertura-suave';
 import { cubreEnCompra } from '@/lib/tipos-clase/taller';
 import { avisosDeEsperaActivos } from '@/lib/cuotas/espera';
+import { bloqueoPorModoPrueba } from '@/lib/payments/modo-prueba';
 
 // Fase 3 del "Booking Experience Engine" — checkout embebido dentro del widget
 // (Modo B): sustituye `stripe.checkout.sessions.create()` (redirect de página
@@ -248,6 +249,10 @@ export async function POST(req: NextRequest) {
   // crear nada en Stripe.
   const cerrada = await paginaCerradaParaPeticion(req, body.studioId);
   if (cerrada) return conCorsWidget(req, cerrada);
+  // Con el modo de prueba activado, por aquí no sale dinero real.
+  const enPrueba = await bloqueoPorModoPrueba(admin, body.studioId);
+  if (enPrueba) return conCorsWidget(req, NextResponse.json({ error: enPrueba }, { status: 409 }));
+
   if (!body.planId) {
     return conCorsWidget(req, NextResponse.json({ error: 'Falta el plan a comprar' }, { status: 400 }));
   }

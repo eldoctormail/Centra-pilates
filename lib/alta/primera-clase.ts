@@ -28,7 +28,7 @@
 // Puro, con rutas relativas: lo prueba `node --test` (primera-clase.test.ts).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { conMoneda, LOCALE_MONEDA } from '../moneda.ts';
+import { conMoneda, importeDeMuestra, LOCALE_MONEDA } from '../moneda.ts';
 import { POR_DEFECTO } from '../onboarding/asistente-rapido.ts';
 import { colorPorIndice } from '../onboarding/plan-configuracion.ts';
 import { fechaCorta, fechasDeRepeticion, finConDuracion, instantesDe, planDeFechas } from '../calendario/nueva-clase.ts';
@@ -192,7 +192,9 @@ export function cuandoCorto(f: Pick<FormPrimeraClase, 'fecha' | 'hora' | 'semana
 // ── El precio ────────────────────────────────────────────────────────────────
 
 /** Lo que aviso de «precio raro»: más de esto, se pregunta «¿Seguro?». */
-export const TOPES_PRECIO_RARO: Readonly<Record<Venta, number>> = { suelta: 80, bono: 600, cuota: 300 };
+export const TOPES_PRECIO_RARO: Readonly<Record<Venta, number>> = {
+  suelta: importeDeMuestra(80), bono: importeDeMuestra(600), cuota: importeDeMuestra(300),
+};
 
 const QUE_ES: Readonly<Record<Venta, string>> = { suelta: 'una clase suelta', bono: 'un pack', cuota: 'una cuota' };
 
