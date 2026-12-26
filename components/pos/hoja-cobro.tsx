@@ -278,7 +278,7 @@ export function HojaCobro({
         // exactamente lo que sabemos, que es nada, y qué hacer.
         setFase({ f: 'fallo', mensaje: esperaQr
           ? 'Se agotó el tiempo de espera. Si llegó a pagar el QR, la venta va a aparecer cobrada en unos minutos: comprobalo en Mercado Pago antes de volver a cobrar.'
-          : 'Se ha agotado el tiempo de espera. Si la tarjeta llegó a pasarse, la venta aparecerá cobrada en unos segundos — comprobalo antes de volver a cobrar.' });
+          : 'Se ha agotado el tiempo de espera. Si la tarjeta llegó a pasarse, la venta aparecerá cobrada en unos segundos: comprobalo antes de volver a cobrar.' });
         return;
       }
       setFase((prev) => (prev.f === 'esperando' && prev.estado !== r.pagoEstado

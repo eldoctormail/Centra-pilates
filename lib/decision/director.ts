@@ -113,7 +113,7 @@ export function construirMientrasDormias(entrada: EntradaMientrasDormias): ItemM
     items.push({
       icono: '✓',
       texto: cobrados === intentados
-        ? `Reintenté ${intentados} pagos que se habían quedado a medias — cosas de tarjetas. Cobrados: ${conMoneda(total, '')}.`
+        ? `Reintenté ${intentados} pagos que se habían quedado a medias: cosas de tarjetas. Cobrados: ${conMoneda(total, '')}.`
         : `Reintenté ${intentados} pagos que se habían quedado a medias y cobré ${cobrados}: ${conMoneda(total, '')}.`,
       verificadoPor: `recomendaciones EJECUTADA por AUTONOMIA tipo RECUPERAR_PAGOS, con su resultado (${cobros.length})`,
     });
@@ -166,10 +166,10 @@ export function generarSaludo(
     if (nDecisiones === 0) {
       return `${base}, ${nombrePropietario}. No hay nada urgente, pero sí algunas cosas en tu equipo que conviene que revises.`;
     }
-    return `${base}, ${nombrePropietario}. Hay ${nDecisiones} cosas que me gustaría que vieras hoy — te llevará unos ${tiempoEstimadoMin} minutos.`;
+    return `${base}, ${nombrePropietario}. Hay ${nDecisiones} cosas que me gustaría que vieras hoy: te llevará unos ${tiempoEstimadoMin} minutos.`;
   }
   if (nDecisiones === 0) {
-    return `${base}, ${nombrePropietario}. Todo está en orden — hoy no necesito nada de vos.`;
+    return `${base}, ${nombrePropietario}. Todo está en orden: hoy no necesito nada de vos.`;
   }
   return `${base}, ${nombrePropietario}. Hoy está todo bastante tranquilo. Solo hay ${nDecisiones} cosas en las que quiero tu opinión.`;
 }

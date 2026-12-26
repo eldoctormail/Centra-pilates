@@ -105,7 +105,7 @@ const articulo: Articulo = {
         {
           t: 'p',
           texto:
-            'Antes de firmar nada, separa dos cifras: la **inversión inicial** (máquinas, obra, depósito, habilitación, lanzamiento) y los **gastos fijos de cada mes** (alquiler, expensas, instructores, seguros, software, monotributo). Con seis reformers, solo máquinas y entrada al local suman entre $13,1 y $27,5 millones; el detalle de cada partida está en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
+            'Antes de firmar nada, separá dos cifras: la **inversión inicial** (máquinas, obra, depósito, habilitación, lanzamiento) y los **gastos fijos de cada mes** (alquiler, expensas, instructores, seguros, software, monotributo). Con seis reformers, solo máquinas y entrada al local suman entre $13,1 y $27,5 millones; el detalle de cada partida está en [cuánto cuesta abrir un estudio de pilates](/recursos/cuanto-cuesta-abrir-un-estudio-de-pilates).',
         },
         {
           t: 'p',

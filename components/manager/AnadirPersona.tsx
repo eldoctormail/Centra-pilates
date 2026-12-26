@@ -98,7 +98,7 @@ export function AnadirPersona({ sesionId, alApuntar }: { sesionId: string; alApu
                           <Iniciales nombre={c.nombre} />
                           <span className="gm-fila-centro">
                             <span className="gm-fila-titulo">{c.nombre}</span>
-                            <span className="gm-fila-detalle">{c.cobertura.sinCobertura ? 'Sin pack ni cuota: cobrale en el panel' : c.cobertura.texto}</span>
+                            <span className="gm-fila-detalle">{c.cobertura.sinCobertura ? 'Sin pack ni cuota: cobrale desde la computadora' : c.cobertura.texto}</span>
                           </span>
                         </button>
                       </li>

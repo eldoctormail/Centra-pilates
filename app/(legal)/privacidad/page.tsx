@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { PrivacidadArgentina } from './argentina';
 import { LEGAL, PROVEEDORES } from '@/lib/legal-info';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
+import { PageBreadcrumb, PaginaStructuredData } from '@/components/recursos/ArticleStructuredData';
+import { IMAGEN_COMPARTIR } from '@/lib/seo/compartir';
 import { paginaDe, urlDe } from '@/lib/seo/paginas';
 
 const PATH = '/privacidad';
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   title: pagina.titulo,
   description: pagina.descripcion,
   alternates: { canonical: urlDe(PATH) },
-  openGraph: { siteName: 'Centra', type: 'website', title: pagina.titulo, description: pagina.descripcion, url: urlDe(PATH) },
+  openGraph: { siteName: 'Centra', type: 'website', title: pagina.titulo, description: pagina.descripcion, url: urlDe(PATH), images: [IMAGEN_COMPARTIR] },
 };
 
 export default function Privacidad() {
@@ -19,6 +21,8 @@ export default function Privacidad() {
   if (!ES) return <PrivacidadArgentina />;
   return (
     <>
+      <PageBreadcrumb path={PATH} name="Política de privacidad" />
+      <PaginaStructuredData path={PATH} sobre="empresa" />
       <h1>Política de privacidad</h1>
       <p className="lead">
         Cómo tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica

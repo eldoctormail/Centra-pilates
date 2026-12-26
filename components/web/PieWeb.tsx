@@ -71,7 +71,7 @@ export function PieWeb() {
       <div className="w-pie-in">
         <div className="w-pie-rejilla" role="navigation" aria-label="Mapa del sitio">
           <div className="w-pie-marca">
-            <Link href="/" aria-label="Centra — inicio">
+            <Link href="/" aria-label="Centra, inicio">
               <LogoTentare formato="horizontal" tinta="negativo" alto={28} decorativo />
             </Link>
             <p className="w-pie-lema">

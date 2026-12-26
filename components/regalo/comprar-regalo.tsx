@@ -351,7 +351,7 @@ export function ComprarRegalo({ slug }: { slug: string }) {
           </div>
           <div className="rg-nota">
             <q className={mensaje ? '' : 'rg-vacio'}>{mensaje || 'Tu mensaje aparecerá acá.'}</q>
-            <small>{de ? `— ${de}` : '— Tu nombre'}</small>
+            <small>{de || 'Tu nombre'}</small>
           </div>
         </div>
       </aside>

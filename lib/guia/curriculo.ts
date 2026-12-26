@@ -131,6 +131,10 @@ export const CAPITULOS: CapituloGuia[] = [
         texto: 'Arriba del todo, tu Resumen y Rendimiento: lo que hay que mirar hoy, lo que trabaja solo y lo que te trae clientes. Operación, lo de cada día: calendario, turnos, tus clientes y la mensajería. Equipo, quién da las clases y quién cubre a quien falta. Negocio, cobros, caja, membresías, informes y el cierre de año. Estudio, la configuración y tu suscripción. Y el buscador (⌘K) llega a cualquier sitio escribiendo dos palabras, también a un ajuste: escribí «IVA» y te lleva a tus datos fiscales.',
       },
       {
+        titulo: 'Tu menú empieza con lo justo',
+        texto: 'En un estudio nuevo, el menú trae solo lo que hace falta para abrir: calendario, clientes, mensajería, equipo, cobros, membresías y traer tus datos. Turnos, Informes, Rendimiento, Festivos y Apps te esperan en «Módulos», abajo del todo: activa cada uno el día que lo vayas a usar y saldrá en el menú de tu equipo. Quitarlo no borra nada.',
+      },
+      {
         titulo: 'Empezá por lo que desbloquea el resto',
         texto: 'El orden de esta guía no es caprichoso: sin salas no podés decir cuánta gente cabe, sin tipos de clase no podés programar, y sin clases programadas la app de tus clientes no tiene nada que enseñar. Los cinco primeros capítulos son ese camino. El resto puede esperar a la semana que viene.',
       },
@@ -141,7 +145,7 @@ export const CAPITULOS: CapituloGuia[] = [
           : 'Para que un cliente reserve no hace falta ni Mercado Pago ni tu CUIT. Podés abrir hoy cobrando en el mostrador y dejar lo de cobrar por internet para cuando te apetezca.',
       },
     ],
-    acciones: [{ label: 'Ver un tour del panel', tour: true }],
+    acciones: [{ label: 'Ver un tour del panel', tour: true }, { label: 'Elegir mis módulos', href: '/explorar-funciones' }],
     consejo: 'Si venís de otro software, no empieces metiendo datos a mano: en «Traer mis datos» se suben tus clientes, packs, horario y reservas de una vez, y se puede deshacer.',
     pasos: [],
   },
@@ -172,7 +176,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Tus salas',
-        texto: 'Cada sala tiene un nombre, un color y una capacidad. La capacidad es la que manda: si tu sala Reformer tiene 8 lugares, ninguna clase ahí podrá aceptar a la novena. El color no es decorativo — el calendario pinta las clases por sala, y con dos salas del mismo color deja de leerse de un vistazo.',
+        texto: 'Cada sala tiene un nombre, un color y una capacidad. La capacidad es la que manda: si tu sala Reformer tiene 8 lugares, ninguna clase ahí podrá aceptar a la novena. El color no es decorativo: el calendario pinta las clases por sala, y con dos salas del mismo color deja de leerse de un vistazo.',
       },
       {
         titulo: 'Cuando se avería una máquina',
@@ -180,7 +184,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Cerrar por vacaciones',
-        texto: 'Si cerrás unos días, decilo en «Cerrar el centro», dentro de Mi estudio. Centra cancela las clases de esas fechas, avisa a quien tuviera reserva, devuelve las sesiones de pack y —esto es lo que nadie hace a mano— alarga la caducidad de los packs y las recuperaciones de todas tus clientes tantos días como dure el cierre.',
+        texto: 'Si cerrás unos días, decilo en «Cerrar el centro», dentro de Mi estudio. Centra cancela las clases de esas fechas, avisa a quien tuviera reserva, devuelve las sesiones de pack y, esto es lo que nadie hace a mano, alarga la caducidad de los packs y las recuperaciones de todas tus clientes tantos días como dure el cierre.',
       },
     ],
     acciones: [
@@ -214,11 +218,11 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Dar de alta a alguien',
-        texto: 'En Equipo agregás a la persona con su nombre, email y rol. Si le das un email, recibe una invitación para entrar con su propia cuenta. Podés tener instructores sin cuenta —solo para asignarles clases— y darles acceso más adelante.',
+        texto: 'En Equipo agregás a la persona con su nombre, email y rol. Si le das un email, recibe una invitación para entrar con su propia cuenta. Podés tener instructores sin cuenta, solo para asignarles clases, y darles acceso más adelante.',
       },
       {
         titulo: 'Su disponibilidad, y por qué merece la pena',
-        texto: 'Cada instructor puede decir en qué franjas puede trabajar. Esto alimenta al buscador de sustitutas: cuando alguien no pueda dar una clase, Centra propone quién puede cubrirla explicándote por qué —«ya ha dado esta clase 4 veces», «este mes va holgado de horas»—, en vez de dejarte llamando una por una.',
+        texto: 'Cada instructor puede decir en qué franjas puede trabajar. Esto alimenta al buscador de sustitutas: cuando alguien no pueda dar una clase, Centra propone quién puede cubrirla explicándote por qué («ya ha dado esta clase 4 veces», «este mes va holgado de horas»), en vez de dejarte llamando una por una.',
       },
       {
         titulo: 'Que la rellene ella, no vos',
@@ -226,7 +230,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Vacaciones y bajas',
-        texto: 'Una ausencia se registra con su rango de fechas y su motivo. A partir de ahí deja de aparecer como candidata en esas fechas. Ojo: registrar una ausencia no reasigna sola las clases que ya tuviera programadas — para eso está «reasignar instructor», que pasa todas sus clases de un rango a otra persona de una vez.',
+        texto: 'Una ausencia se registra con su rango de fechas y su motivo. A partir de ahí deja de aparecer como candidata en esas fechas. Ojo: registrar una ausencia no reasigna sola las clases que ya tuviera programadas: para eso está «reasignar instructor», que pasa todas sus clases de un rango a otra persona de una vez.',
       },
       {
         titulo: 'Su tarifa por hora',
@@ -270,7 +274,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Lo básico',
-        texto: 'Nombre, cuánto dura, a quién va dirigida (nivel), cuántos clientes caben y de qué color se pinta en el calendario. Si no decís cuántas caben, se usa la capacidad de la sala — que casi siempre es lo que querés.',
+        texto: 'Nombre, cuánto dura, a quién va dirigida (nivel), cuántos clientes caben y de qué color se pinta en el calendario. Si no decís cuántas caben, se usa la capacidad de la sala, que casi siempre es lo que querés.',
       },
       {
         titulo: 'Su cara pública',
@@ -282,7 +286,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Clases con autorización',
-        texto: 'Si tenés una clase a la que no debe anotarse cualquiera —avanzado, pre y posparto—, podés marcar que requiere autorización: entonces solo reservan los clientes a las que se la hayas dado una a una.',
+        texto: 'Si tenés una clase a la que no debe anotarse cualquiera (avanzado, pre y posparto), podés marcar que requiere autorización: entonces solo reservan los clientes a las que se la hayas dado una a una.',
       },
     ],
     acciones: [{ label: 'Crear un tipo de clase', href: '/configuracion?tab=clases&abrir=tipos-de-clase' }],
@@ -323,7 +327,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Incidencias',
-        texto: 'Si en una clase pasó algo —se fue la luz, vino la mitad—, podés dejar una nota en esa sesión. Es para vos y para tu equipo, no la ve el cliente.',
+        texto: 'Si en una clase pasó algo (se fue la luz, vino la mitad), podés dejar una nota en esa sesión. Es para vos y para tu equipo, no la ve el cliente.',
       },
     ],
     acciones: [
@@ -421,7 +425,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
     ],
     acciones: [{ label: 'Configurar mis reglas de reserva', href: '/configuracion?tab=reservas' }],
-    consejo: 'Empezá con las reglas de fábrica durante un mes. Cambiá solo lo que te haya dado un problema real — es mucho más fácil endurecer una regla que relajarla cuando tus clientes ya se acostumbraron.',
+    consejo: 'Empezá con las reglas de fábrica durante un mes. Cambiá solo lo que te haya dado un problema real: es mucho más fácil endurecer una regla que relajarla cuando tus clientes ya se acostumbraron.',
     pasos: [],
   },
 
@@ -454,7 +458,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Para qué clases sirve cada plan',
-        texto: 'Un plan puede valer para todas tus clases o solo para algunas. Si no decís nada, vale para todas — que casi siempre es lo que querés al empezar.',
+        texto: 'Un plan puede valer para todas tus clases o solo para algunas. Si no decís nada, vale para todas, que casi siempre es lo que querés al empezar.',
       },
       {
         titulo: 'La matrícula',
@@ -573,7 +577,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'La ficha',
-        texto: 'Cada cliente tiene su resumen, sus reservas, sus pagos, sus comunicaciones y sus documentos. Si tu estudio lleva ficha clínica, también su historial de molestias y lesiones — esa parte solo la ven vos y tus instructores, nunca recepción, y solo existe si el cliente dio su consentimiento aparte.',
+        texto: 'Cada cliente tiene su resumen, sus reservas, sus pagos, sus comunicaciones y sus documentos. Si tu estudio lleva ficha clínica, también su historial de molestias y lesiones: esa parte solo la ven vos y tus instructores, nunca recepción, y solo existe si el cliente dio su consentimiento aparte.',
       },
       {
         titulo: 'Etiquetas y campos propios',
@@ -581,7 +585,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Grupos para hablarles',
-        texto: 'Podés guardar grupos con condiciones —«lleva 30 días sin venir», «su pack caduca en una semana», «cumple años este mes»— y usarlos para escribirles. Se recalculan solos: no es una lista que se queda vieja.',
+        texto: 'Podés guardar grupos con condiciones («lleva 30 días sin venir», «su pack caduca en una semana», «cumple años este mes») y usarlos para escribirles. Se recalculan solos: no es una lista que se queda vieja.',
       },
       {
         titulo: 'Consentimientos',
@@ -632,7 +636,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'El editor de marca completo, ahora mismo',
-        texto: 'El editor grande —tipografías, redondeos, estilos de tarjeta, bloques de la portada— está en mantenimiento mientras se rehace. Lo que ya tuvieras publicado sigue funcionando igual; lo que está cerrado es la edición.',
+        texto: 'El editor grande (tipografías, redondeos, estilos de tarjeta, bloques de la portada) está en mantenimiento mientras se rehace. Lo que ya tuvieras publicado sigue funcionando igual; lo que está cerrado es la edición.',
       },
     ],
     acciones: [
@@ -671,7 +675,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Se emiten solas',
-        texto: 'Al cobrar se emite la factura, con su numeración correlativa por año, salvo si cobraste en efectivo — ahí la decidís vos, porque no todos los estudios facturan el efectivo igual. La vía manual sigue estando para cuando la quieras.',
+        texto: 'Al cobrar se emite la factura, con su numeración correlativa por año, salvo si cobraste en efectivo: ahí la decidís vos, porque no todos los estudios facturan el efectivo igual. La vía manual sigue estando para cuando la quieras.',
       },
       {
         titulo: 'Rectificar',
@@ -854,7 +858,7 @@ export const CAPITULOS: CapituloGuia[] = [
       },
       {
         titulo: 'Tus datos son tuyos',
-        texto: 'En Configuración → Datos y seguridad te llevás tus datos cuando quieras: un archivo por tabla que abre Excel. Y la Libreta imprime tu estudio entero —cada cliente con su plan, sus sesiones y su lugar— en papel. Está ahí para que nunca te sientas atrapada.',
+        texto: 'En Configuración → Datos y seguridad te llevás tus datos cuando quieras: un archivo por tabla que abre Excel. Y la Libreta imprime tu estudio entero (cada cliente con su plan, sus sesiones y su lugar) en papel. Está ahí para que nunca te sientas atrapada.',
       },
     ],
     acciones: [

@@ -41,8 +41,8 @@ const HOSTS_PROPIOS = ORIGEN_PROPIO ? [new URL(ORIGEN_PROPIO).hostname] : ['www.
 // Android lo bloquea de serie y una app publicada tiene que ir por HTTPS.
 const SIN_CIFRAR = ORIGEN_PROPIO.startsWith('http://');
 
-// La app «Centra Manager» (lib/app-manager/reglas.ts): la misma carcasa abriendo el panel, que vive en
-// admin.tentare.app. La web la reconoce por la marca del User-Agent. Se compila con `npm run app:manager`.
+// La app «Centra Manager» (lib/app-manager/reglas.ts): la misma carcasa abriendo Manager, que vive en
+// admin.tentare.app/manager (el panel no se abre dentro). La web la reconoce por la marca del User-Agent. Se compila con `npm run app:manager`.
 const ES_MANAGER = process.env.TENTARE_APP_ID === 'app.tentare.manager';
 const MARCA_UA_MANAGER = 'TentareManager';
 

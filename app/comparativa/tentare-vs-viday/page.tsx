@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: 'Centra vs ViDay',
-    description: 'Precio y funciones — comparados con lo que consta en la web pública de ViDay.',
+    description: 'Precio y funciones, comparados con lo que consta en la web pública de ViDay.',
     url: urlDe(PATH),
   },
 };

@@ -41,7 +41,7 @@ export default function Contenido() {
 
       <AyudaResultado>
         El arqueo queda guardado con las tres cifras: esperado, contado y diferencia. Una diferencia no es un
-        fallo de Centra ni algo que disimular — es el número que te dice si falta cambio, si alguien cobró fuera
+        fallo de Centra ni algo que disimular: es el número que te dice si falta cambio, si alguien cobró fuera
         de la Caja o si hubo un despiste, que son tres conversaciones distintas.
       </AyudaResultado>
     </>

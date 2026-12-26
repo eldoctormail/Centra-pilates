@@ -133,8 +133,8 @@ export default function SobreTentarePage() {
           <div className="ft-sec-c">
             {ES ? (
               <p className="ft-entradilla">
-                Centra la fundó y la mantiene <strong><Link href="/blog/marcos-roca">{LEGAL.titular}</Link></strong>, desde {LEGAL.domicilio}. Es también quien firma las guías de{' '}
-                <Link href="/recursos">recursos</Link>. Los datos del titular, tal como exige la ley, están en el <Link href="/legal">aviso legal</Link>.
+                Centra la fundó y la mantiene <strong><Link href="/blog/marcos-roca">{LEGAL.titular}</Link></strong>, desde {LEGAL.domicilio}. Las guías del{' '}
+                <Link href="/recursos">blog</Link> las firma Centra, y responde de ellas. Los datos del titular, tal como exige la ley, están en el <Link href="/legal">aviso legal</Link>.
               </p>
             ) : (
               <p className="ft-entradilla">

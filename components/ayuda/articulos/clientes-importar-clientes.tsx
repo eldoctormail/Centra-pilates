@@ -8,7 +8,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Exportá tus clientes de tu software actual a un archivo .csv o .xlsx antes de empezar — no hace falta que
+        Exportá tus clientes de tu software actual a un archivo .csv o .xlsx antes de empezar: no hace falta que
         conectes ninguna cuenta ni des permisos a Centra sobre tu plataforma anterior.
       </AyudaAntesDeEmpezar>
 
@@ -21,12 +21,12 @@ export default function Contenido() {
       </AyudaPaso>
 
       <AyudaPaso numero={3} titulo="Corregí lo que salga marcado">
-        <p style={{ margin: 0 }}>Filas con un email inválido o duplicado se marcan antes de importar, no después, y se omiten solas — si querés traerlas, corregilas en el archivo y volvé a subirlo. Una fecha que no existe (31/02) no deja fuera al cliente: se importa sin ella y te lo decimos, con la fila, antes y después de importar.</p>
+        <p style={{ margin: 0 }}>Filas con un email inválido o duplicado se marcan antes de importar, no después, y se omiten solas: si querés traerlas, corregilas en el archivo y volvé a subirlo. Una fecha que no existe (31/02) no deja fuera al cliente: se importa sin ella y te lo decimos, con la fila, antes y después de importar.</p>
       </AyudaPaso>
 
       <AyudaResultado>
         Esta pantalla importa solo los datos del cliente. Si además querés traer sus packs y membresías activas, o
-        sus clases fijas semanales, esta misma pantalla enlaza a esos dos importadores aparte — o, si venís de otra
+        sus clases fijas semanales, esta misma pantalla enlaza a esos dos importadores aparte, o, si venís de otra
         plataforma entera, prueba «Traer mis datos» (arrastrás tus exports tal cual y Centra los reconoce
         solos, con deshacer).
       </AyudaResultado>

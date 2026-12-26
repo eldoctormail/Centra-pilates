@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: 'Centra vs TIMP',
-    description: 'Precio, compromiso mínimo y comisión de TIMPY — comparados con lo que consta en la web pública de TIMP.',
+    description: 'Precio, compromiso mínimo y comisión de TIMPY, comparados con lo que consta en la web pública de TIMP.',
     url: urlDe(PATH),
   },
 };

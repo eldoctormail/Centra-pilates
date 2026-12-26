@@ -19,6 +19,10 @@ import { HREF_CONECTAR_PASARELA, NOMBRE_PASARELA } from '../pasarela.ts';
 import { LOCALE } from '../locale.ts';
 import { ZONA_HORARIA } from '../zona-horaria.ts';
 import type { ResultadoPuedeReservar, MotivoNoReserva } from '../onboarding/puede-reservar.ts';
+import { ESPERAN_EN_MODULOS, enumerar } from '../modulos/menu-inicial.ts';
+
+/** La pantalla Módulos (`HREF_MODULOS` de lib/modulos/menu.ts, que arrastra los iconos del menú y este fichero lo lee también el servidor). */
+const HREF_MODULOS = '/explorar-funciones';
 
 /**
  * El momento del estudio. No son fases cerradas: solo eligen el titular y si se
@@ -44,6 +48,11 @@ export interface Hechos {
   sinVenir30d: number | null;
   /** Si este rol ve el Centro de Control, que ya recomienda a quién recuperar. */
   hayCentroDeControl: boolean;
+  /**
+   * Los módulos que un estudio nuevo aún no tiene en su menú (`useModulosQueEsperan`). Vacío en los de siempre,
+   * para quien no puede añadirlos y mientras no se sabe.
+   */
+  modulosQueEsperan: readonly string[];
   /** La edición publicada que se puede anunciar (`slug`), si la hay. */
   edicion: { slug: string; nombre: string; href: string } | null;
 }
@@ -195,6 +204,28 @@ export function tarjetasAplicables(h: Hechos): TarjetaContextual[] {
     });
   }
 
+  if (h.modulosQueEsperan.includes('/informes') && !arrancando) {
+    t.push({
+      id: 'modulo-informes', seccion: 'oportunidad', prioridad: 45,
+      titulo: 'Ya podés ver cómo va tu estudio',
+      texto: 'Con las reservas que llevás, Informes te enseña qué clases se llenan y cuánto cobraste. Si te sirve, lo dejás en tu menú.',
+      accion: { label: 'Abrir Informes', href: '/informes' },
+       permiso: '/informes', posponible: true, descartable: true,
+    });
+  }
+
+  // Cuando ya tiene lo básico montado, no antes: hasta entonces solo se le enseña lo que falta para abrir.
+  if (h.modulosQueEsperan.length > 0 && preparada) {
+    const nombres = ESPERAN_EN_MODULOS.filter(m => h.modulosQueEsperan.includes(m.href)).map(m => m.nombre);
+    t.push({
+      id: 'modulos', seccion: 'oportunidad', prioridad: 70,
+      titulo: 'Tu menú lleva solo lo esencial',
+      texto: `En Módulos ${nombres.length === 1 ? 'te espera' : 'te esperan'} ${enumerar(nombres)}. Agregá solo lo que vayas a usar.`,
+      accion: { label: 'Ver módulos', href: HREF_MODULOS },
+       permiso: HREF_MODULOS, posponible: true, descartable: true,
+    });
+  }
+
   if (h.automatizacionesActivas === 0 && h.numSocios >= 5 && h.numReservas > 0) {
     t.push({
       id: 'automatizaciones', seccion: 'descubrir', prioridad: 60,
@@ -252,4 +283,4 @@ export function titularInicio(m: Momento, nombre: string, saludo: string): { tit
 }
 
 /** Los ids que se pueden aparcar (lo comprueba el servidor antes de guardar). */
-export const ID_APARCABLE = /^(pagina-oculta|compartir-enlace|clase-de-prueba|recuperar-clientas|automatizaciones|(reserva|espera):[A-Z_]{3,40}|listo|edicion:[a-z0-9-]{3,40})$/;
+export const ID_APARCABLE = /^(pagina-oculta|compartir-enlace|clase-de-prueba|recuperar-clientas|automatizaciones|modulo-informes|modulos|(reserva|espera):[A-Z_]{3,40}|listo|edicion:[a-z0-9-]{3,40})$/;

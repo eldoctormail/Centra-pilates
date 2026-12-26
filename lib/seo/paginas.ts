@@ -102,7 +102,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     path: '/funcionalidades/lista-de-espera',
     titulo: 'Lista de espera automática para Pilates y yoga | Centra',
     descripcion:
-      'Cuando alguien cancela, el lugar se ofrece solo a la siguiente de la lista — con un plazo de aceptación configurable por tipo de clase. El hueco no se pierde.',
+      'Cuando alguien cancela, el lugar se ofrece solo a la siguiente de la lista, con un plazo de aceptación configurable por tipo de clase. El hueco no se pierde.',
     grupo: 'funcionalidades',
     etiqueta: 'Lista de espera',
     resumen: 'El lugar que se libera se ofrece solo, con plazo para aceptarlo.',
@@ -118,7 +118,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
       'Series recurrentes, varias salas y capacidad por reformer, no solo un número de aforo. Una máquina averiada baja la capacidad de esa clase sola.',
     grupo: 'funcionalidades',
     etiqueta: 'Calendario y salas',
-    resumen: 'Series, salas y capacidad puesto a puesto — no un número de aforo.',
+    resumen: 'Series, salas y capacidad puesto a puesto, no un número de aforo.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -253,7 +253,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
     // número de avisos escrito a mano — el «treinta y siete» de antes llegó a 61
     // sin que nadie tocara esta línea.
     descripcion:
-      'El recordatorio de clase va de serie. Además, seis reglas que encendés vos —ausencias, pagos vencidos, altas nuevas— y decenas de avisos por app, push y email.',
+      'El recordatorio de clase va de serie. Además, seis reglas que encendés vos (ausencias, pagos vencidos, altas nuevas) y decenas de avisos por app, push y email.',
     grupo: 'funcionalidades',
     etiqueta: 'Automatizaciones y avisos',
     resumen: 'Seis reglas que trabajan solas y avisos por el canal de cada una.',
@@ -283,7 +283,7 @@ const FUNCIONALIDADES: PaginaSeo[] = [
       'Ventana de cancelación por tipo de clase, qué pasa con el pack y, si querés, penalización por cancelar tarde o no presentarse, con consentimiento previo.',
     grupo: 'funcionalidades',
     etiqueta: 'Cancelaciones y no-shows',
-    resumen: 'Qué pasa con el lugar, con el pack y —si querés— con el cobro.',
+    resumen: 'Qué pasa con el lugar, con el pack y, si querés, con el cobro.',
     prioridad: 0.9,
     changeFrequency: 'monthly',
     actualizado: PUBLICADO,
@@ -467,7 +467,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     titulo: 'API de Centra: documentación para desarrolladores',
     descripcion: 'Conectá tu estudio con la API v1 de Centra: autenticación, permisos, sedes, paginación, errores y especificación OpenAPI para crear integraciones.',
     grupo: 'software', etiqueta: 'API y desarrolladores',
-    prioridad: 0.6, changeFrequency: 'monthly', actualizado: '2026-12-12',
+    prioridad: 0.6, changeFrequency: 'monthly', actualizado: '2026-12-26',
     relacionadas: ['/funcionalidades', '/seguridad', '/ayuda'],
   },
   {
@@ -534,7 +534,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // marketplace — ver el comentario sobre PREFIJOS_NO_INDEXABLES más arriba.
   {
     path: '/network',
-    titulo: 'Centra Network — Encontrá tu instructor de Pilates y Yoga',
+    titulo: 'Centra Network: Encontrá tu instructor de Pilates y Yoga',
     descripcion: 'Directorio público de instructores de Pilates y Yoga, por especialidad, ciudad y disponibilidad. El alta de perfiles nuevos está cerrada por ahora.',
     grupo: 'funcionalidades',
     etiqueta: 'Centra Network',
@@ -586,7 +586,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // app/(legal)/).
   {
     path: '/network/terminos',
-    titulo: 'Términos y condiciones — Centra Network',
+    titulo: 'Términos y condiciones: Centra Network',
     descripcion: 'Condiciones de uso de Centra Network: cómo funciona el contacto entre instructores y estudios, verificación de perfiles y moderación.',
     grupo: 'legal',
     etiqueta: 'Términos de Network',
@@ -596,7 +596,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   },
   {
     path: '/network/privacidad',
-    titulo: 'Política de privacidad — Centra Network',
+    titulo: 'Política de privacidad: Centra Network',
     descripcion: 'Cómo trata Centra Network los datos de instructores y estudios: qué se publica, qué queda privado y cómo se verifica un perfil.',
     grupo: 'legal',
     etiqueta: 'Privacidad de Network',
@@ -774,7 +774,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     resumen: 'Tu horario, tus reservas y tu app, listos antes de la primera clase.',
     prioridad: 0.7,
     changeFrequency: 'monthly',
-    actualizado: '2026-10-20',
+    actualizado: '2026-12-26',
     // Sin guías: la página ya las lista enteras; aquí, el producto.
     relacionadas: ['/funcionalidades/reservas-online', '/funcionalidades/app-para-alumnas', '/funcionalidades/bonos-y-membresias', '/precios'],
   },
@@ -903,7 +903,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   },
   {
     path: '/seguridad',
-    titulo: 'Seguridad y privacidad — Centra',
+    titulo: 'Seguridad y privacidad | Centra',
     descripcion: ES
       ? 'Cómo protege Centra los datos de tu estudio y de tus clientes: aislamiento por estudio, base de datos en la UE, RGPD, pagos con Stripe y copias de seguridad.'
       : 'Cómo protege Centra los datos de tu estudio y de tus clientes: aislamiento por estudio, Ley 25.326, pagos con Mercado Pago y copias de seguridad.',
@@ -912,7 +912,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     resumen: ES ? 'Aislamiento por estudio, RGPD y base de datos en la UE.' : 'Aislamiento por estudio y Ley 25.326.',
     prioridad: 0.6,
     changeFrequency: 'monthly',
-    actualizado: '2026-08-13',
+    actualizado: '2026-12-26',
     relacionadas: ['/funcionalidades/ficha-de-clienta', '/comparativa', '/sobre-tentare'],
   },
 
@@ -936,14 +936,14 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   },
   {
     path: '/ayuda',
-    titulo: 'Centro de Ayuda — Documentación de Centra',
+    titulo: 'Centro de Ayuda: Documentación de Centra',
     descripcion: 'La documentación oficial de Centra: cómo configurar tu estudio, reservas, pagos, packs, el portal de reservas, el widget y qué hacer cuando algo falla.',
     grupo: 'ayuda',
     etiqueta: 'Centro de Ayuda',
     resumen: 'Documentación oficial de Centra, paso a paso.',
     prioridad: 0.8,
     changeFrequency: 'weekly',
-    actualizado: '2026-12-06',
+    actualizado: '2026-12-26',
   },
   {
     path: '/edicion/invierno-26',
@@ -977,7 +977,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     etiqueta: 'Centra Editions 2027',
     prioridad: 0.7,
     changeFrequency: 'monthly',
-    actualizado: '2027-01-01',
+    actualizado: '2026-12-26',
     relacionadas: ['/editions', '/ayuda/novedades'],
   },
   {
@@ -999,15 +999,15 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // (`/seguridad`, `/glosario`…), que usaban "—" mientras estas 4 usaban "·".
   // `etiqueta` se queda corta a propósito: la usan breadcrumbs/footer/nav.
   ...([
-    ['/legal', 'Aviso legal', 'Aviso legal — Centra',
+    ['/legal', 'Aviso legal', 'Aviso legal | Centra',
       ES ? 'Información legal y datos identificativos del titular de tentare.app conforme a la LSSI-CE.' : 'Información legal y datos del titular de Centra: quién presta el servicio y cómo contactarlo.'],
-    ['/privacidad', 'Privacidad', 'Política de privacidad — Centra',
+    ['/privacidad', 'Privacidad', 'Política de privacidad | Centra',
       ES ? 'Cómo Centra trata los datos personales conforme al RGPD y la LOPDGDD: qué datos, con qué base legal y cómo ejercer tus derechos.' : 'Cómo Centra trata los datos personales según la Ley 25.326: qué datos, para qué y cómo ejercer tus derechos.'],
-    ['/terminos', 'Términos', 'Términos y condiciones — Centra',
+    ['/terminos', 'Términos', 'Términos y condiciones | Centra',
       'Condiciones de uso del servicio Centra para estudios de Pilates: contratación, planes, pagos y cancelación.'],
-    ['/cookies', 'Cookies', 'Política de cookies — Centra',
+    ['/cookies', 'Cookies', 'Política de cookies | Centra',
       ES ? 'Qué cookies y tecnologías similares utiliza tentare.app, para qué sirven y cómo podés gestionarlas o rechazarlas.' : 'Qué cookies y tecnologías similares usa Centra, para qué sirven y cómo gestionarlas o rechazarlas.'],
-    ['/soporte', 'Soporte', 'Soporte — Centra',
+    ['/soporte', 'Soporte', 'Soporte | Centra',
       'Cómo pedir ayuda con Centra y con su app: quién gestiona tus reservas y pagos, cómo escribirnos y cómo borrar tu cuenta.'],
   ] as const).map(([path, etiqueta, titulo, descripcion]): PaginaSeo => ({
     path,
@@ -1017,7 +1017,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     etiqueta,
     prioridad: 0.3,
     changeFrequency: 'yearly',
-    actualizado: path === '/soporte' ? '2026-12-06' : '2026-08-13',
+    actualizado: path === '/soporte' ? '2026-12-26' : '2026-08-13',
   })),
 ];
 

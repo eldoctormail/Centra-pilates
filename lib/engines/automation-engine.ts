@@ -395,7 +395,7 @@ export function computeAutomationCandidatos(
           candidatos.push({
             rule, socio,
             titulo: '¿Cobramos el pago pendiente?',
-            notaInterna: `${socio.nombre} tiene ${conMoneda(recibo.importe, '')} pendientes (${recibo.concepto}) desde hace ${dias} días. Hay tarjeta guardada — ¿lo cobramos ahora?`,
+            notaInterna: `${socio.nombre} tiene ${conMoneda(recibo.importe, '')} pendientes (${recibo.concepto}) desde hace ${dias} días. Hay tarjeta guardada: ¿lo cobramos ahora?`,
             proximaAccionEn: null,
             accion: 'COBRAR_RECIBO',
             reciboId: recibo.id,
@@ -414,7 +414,7 @@ export function computeAutomationCandidatos(
           candidatos.push({
             rule, socio,
             titulo: 'Pago pendiente sin resolver',
-            notaInterna: `${socio.nombre} lleva ${dias} días sin pagar ${conMoneda(recibo.importe, '')} (${recibo.concepto}) y no tiene tarjeta guardada. Ya se han mandado los avisos automáticos — conviene contactarla a mano.`,
+            notaInterna: `${socio.nombre} lleva ${dias} días sin pagar ${conMoneda(recibo.importe, '')} (${recibo.concepto}) y no tiene tarjeta guardada. Ya se han mandado los avisos automáticos: conviene contactarla a mano.`,
             proximaAccionEn: null,
             accion: 'NOTIFICAR_ADMIN',
             reciboId: recibo.id,
@@ -672,7 +672,7 @@ export function computeAutomationCandidatos(
           );
           const esHito = hitoMeses > 0 && mesesAntiguedad > 0 && mesesAntiguedad % hitoMeses === 0;
           const cierre = esHito
-            ? ` Y hoy además cumplís ${mesesAntiguedad} meses con nosotros — ¡gracias por tu confianza!`
+            ? ` Y hoy además cumplís ${mesesAntiguedad} meses con nosotros: ¡gracias por tu confianza!`
             : '';
 
           candidatos.push({

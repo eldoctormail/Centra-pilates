@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: 'Centra',
     type: 'website',
     title: 'Centra vs GesYoga',
-    description: 'Precio y funciones — comparados con lo que consta en la web pública de GesYoga.',
+    description: 'Precio y funciones, comparados con lo que consta en la web pública de GesYoga.',
     url: urlDe(PATH),
   },
 };

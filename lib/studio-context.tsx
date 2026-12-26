@@ -11,6 +11,7 @@ import { CoreProvider } from '@/lib/core-context';
 import { Toast, useToast } from '@/components/ui/toast';
 import { supabase } from '@/lib/db/supabase';
 import { debeReleerAlVolver } from '@/lib/panel-refresco';
+import { esDeManager } from '@/lib/gestion/rutas';
 import { puedeProgramarBaja } from '@/lib/billing/baja-al-vencer';
 import { suscripcionesQueDaDeBajaElAlta } from '@/lib/billing/alta-bajas';
 import type { RespuestaBaja, MotivoBaja } from '@/lib/socios/baja';
@@ -1005,8 +1006,15 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
   // "no se pudo guardar" en cada visita del portal. Si esta instancia no
   // tiene publicSlug pero SÍ estamos en una de esas rutas, es la sombreada:
   // no hace falta que traiga nada.
+  //
+  // Centra Manager (`/manager`) es el mismo caso por otro motivo: cada pantalla suya pide lo que enseña a
+  // las rutas de gestión y ninguna lee este contexto. Traer aquí el estudio entero (~60 lecturas) competía con ellas en el
+  // móvil, y con el token caducado una de esas lecturas recargaba la app o la mandaba al login a media tarea.
   const pathname = usePathname();
-  const shadowedByPublicRoute = !publicSlug && /^\/(portal|reservar|kiosk|disponibilidad|aceptar-sustitucion|valorar|no-puedo|confirmar-reserva)\//.test(pathname ?? '');
+  const shadowedByPublicRoute = !publicSlug && (
+    esDeManager(pathname)
+    || /^\/(portal|reservar|kiosk|disponibilidad|aceptar-sustitucion|valorar|no-puedo|confirmar-reserva)\//.test(pathname ?? '')
+  );
 
   // Surface fire-and-forget DB write failures to the user instead of losing them.
   useEffect(() => {
@@ -1879,12 +1887,12 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       // salía en la lista y un segundo «Crear» hacía otra igual.
       const quedo: PlanTarifa = { ...nuevo, tiposClaseIds: undefined, limitePorTipo: undefined, activo: res.desactivada ? false : nuevo.activo };
       setPlanesTarifa(prev => [...prev, quedo]);
-      addActividadReciente('PLAN_CREADO', `${actorNombre ?? 'Alguien'} creó el plan "${fields.nombre}" — ${conMoneda(fields.precio)}`);
+      addActividadReciente('PLAN_CREADO', `${actorNombre ?? 'Alguien'} creó el plan "${fields.nombre}": ${conMoneda(fields.precio)}`);
       return res;
     }
     if (!res.ok) return res;
     setPlanesTarifa(prev => [...prev, nuevo]);
-    addActividadReciente('PLAN_CREADO', `${actorNombre ?? 'Alguien'} creó el plan "${fields.nombre}" — ${conMoneda(fields.precio)}`);
+    addActividadReciente('PLAN_CREADO', `${actorNombre ?? 'Alguien'} creó el plan "${fields.nombre}": ${conMoneda(fields.precio)}`);
     return res;
   }
   async function updatePlan(id: string, changes: Partial<Omit<PlanTarifa, 'id' | 'studioId'>>): Promise<ResultadoTarifa> {
@@ -4295,7 +4303,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
       toastAviso.show(`Pack agotado: ${nombreSocio} ha consumido su última sesión de ${plan.nombre}.`);
       addActividadReciente(
         'PAGO_PENDIENTE',
-        `Pack agotado — ${nombreSocio} puede querer renovar ${plan.nombre}`,
+        `Pack agotado: ${nombreSocio} puede querer renovar ${plan.nombre}`,
         socioId,
         `/socios/${socioId}`,
       );
@@ -4724,7 +4732,7 @@ export function StudioProvider({ children, studioIdOverride, publicSlug }: { chi
           return;
         }
         setRecibos(prev => prev.some(r => r.id === reciboVencido.id) ? prev : [reciboVencido, ...prev]);
-        toastAviso.show(`Plan mensual caducado: ${nombreSocio} — ${plan.nombre} venció el ${sus.fechaFin}. Se ha generado recibo de renovación.`);
+        toastAviso.show(`Plan mensual caducado: ${nombreSocio}, ${plan.nombre} venció el ${sus.fechaFin}. Se ha generado recibo de renovación.`);
       })();
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -111,7 +111,7 @@ export const CAPITULOS: readonly CapituloVisita[] = [
       {
         id: 'c1.3', ruta: '/dashboard', selector: 'buscador', tipo: 'mira', soloEscritorio: true,
         titulo: 'El buscador',
-        texto: 'Cuando no sepas dónde está algo, empieza por acá. Escribí dos palabras —«IVA», «pack», el nombre de un cliente— y te lleva directa.',
+        texto: 'Cuando no sepas dónde está algo, empieza por acá. Escribí dos palabras («IVA», «pack», el nombre de un cliente) y te lleva directa.',
         accion: 'Mirá la barra de arriba: ahí escribís lo que buscás. El atajo es ⌘K (Ctrl+K en Windows).',
       },
     ],

@@ -196,7 +196,7 @@ const articulo: Articulo = {
     },
     {
       q: '¿Qué alternativa a bsport tiene app con la marca del estudio?',
-      a: 'Centra (tu marca completa —nombre, icono, logo y colores— en todos los planes), TIMP (en todos sus planes) y ViDay (en todos sus planes). Momence y Mindbody ofrecen apps de marca como opción o complemento. Si la necesitás en App Store y Google Play, preguntalo: la de Centra en Google Play lleva su nombre; la que lleva el tuyo se instala desde el navegador.',
+      a: 'Centra (tu marca completa en todos los planes: nombre, icono, logo y colores), TIMP (en todos sus planes) y ViDay (en todos sus planes). Momence y Mindbody ofrecen apps de marca como opción o complemento. Si la necesitás en App Store y Google Play, preguntalo: la de Centra en Google Play lleva su nombre; la que lleva el tuyo se instala desde el navegador.',
     },
     {
       q: '¿Pierdo mis datos si me voy de bsport?',

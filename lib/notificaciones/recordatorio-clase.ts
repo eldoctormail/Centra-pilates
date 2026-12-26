@@ -31,13 +31,14 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { DatosClaseEmail } from '../emails/send-server.ts';
 import { EVENTOS } from '../notifications/catalog.ts';
 import type { NotificationEvent } from '../notifications/types.ts';
-import { enviarWhatsAppTexto, enviarWhatsAppPlantilla, PLANTILLA_RECORDATORIO } from '../whatsapp.ts';
+import { enviarWhatsAppTexto, enviarWhatsAppPlantilla, comprobarPlantilla } from '../whatsapp.ts';
 import { whatsappDelEstudio, type WhatsAppDelEstudio } from '../whatsapp-estudio.ts';
 import { acumuladorSalud } from '../integraciones/salud.ts';
 import { clavesDelEntorno } from '../integraciones/cifrado-credenciales.ts';
 import { descifrarConfigIntegracion } from '../integraciones/config-cifrada.ts';
 import { exigirLectura } from '../exigir-lectura.ts';
 import { mapLimit } from '../concurrency.ts';
+import { ZONA_HORARIA } from '../zona-horaria.ts';
 import { fechaLargaEstudio, horaEstudio } from '../utils.ts';
 import {
   ANTELACION_POR_DEFECTO, antelacionDeFila, textoAntelacion, textoFaltan, type AntelacionRecordatorio,
@@ -139,6 +140,19 @@ export function ventanaBarrido(
 function limitesFranja(franja: FranjaPush, ahoraMs: number, a: AntelacionRecordatorio = ANTELACION_POR_DEFECTO) {
   const { centroH, margenH } = franjasDe(a)[franja];
   return { desdeMs: ahoraMs + (centroH - margenH) * HORA_MS, hastaMs: ahoraMs + (centroH + margenH) * HORA_MS };
+}
+
+const HORA_DEL_ESTUDIO = new Intl.DateTimeFormat('en-GB', { timeZone: ZONA_HORARIA, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+/**
+ * ¿Puede lo atrasado esperar a las 08:00? Solo de 22:00 a 08:00 y solo si por la mañana AÚN estaría en plazo (con una hora de
+ * margen): si no, sale ya, que puede ser el único canal de esa persona.
+ */
+export function puedeEsperarALaManana(inicio: string, ahoraMs: number, a: AntelacionRecordatorio): boolean {
+  const [h, m] = HORA_DEL_ESTUDIO.format(ahoraMs).split(':').map(Number);
+  if (h >= 8 && h < 22) return false;
+  const faltan = (((8 - h + 24) % 24) * 60 - m) * 60_000;
+  return franjaRecordatorio(inicio, ahoraMs + faltan + HORA_MS, a) === 'tardia';
 }
 
 // ── Canales ──────────────────────────────────────────────────────────────────
@@ -291,18 +305,26 @@ export type ResultadoWhatsApp = { ok: true } | { ok: false; error: string };
  * Reclama (sesión, socia, 'WHATSAPP') y manda. A diferencia del email, un fallo
  * NO suelta el reclamo (C-6, igual que antes): reintentar cada 15 min contra un
  * token caducado quemaría la reputación del número en Meta. `null` = ya salió.
+ *
+ * `'pendiente'` = no se ha intentado enviar (Meta no contesta sobre la plantilla, o el número aún no está activado): no se
+ * reclama, y lo vuelve a intentar cada pasada mientras dure la ventana del recordatorio (hasta 1 h 15 min antes de la clase).
  */
 export async function enviarWhatsAppRecordatorio(
   admin: SupabaseClient,
   envio: { sesionId: string; socioId: string; telefono: string; data: DatosClaseEmail; whatsapp: WhatsAppDelEstudio },
-): Promise<ResultadoWhatsApp | null> {
+): Promise<ResultadoWhatsApp | 'pendiente' | null> {
+  const w = envio.whatsapp;
+  if (w.registroPendiente) return 'pendiente';
+  if (w.plantillaRecordatorio) {
+    const p = w.plantilla('recordatorio');
+    if (p.verificar && (await comprobarPlantilla(w.token, p.verificar, p)) === 'desconocido') return 'pendiente';
+  }
   if (!(await reclamar(admin, envio.sesionId, envio.socioId, 'WHATSAPP'))) return null;
   const d = envio.data;
   const estudio = d.estudioNombre ?? 'Centra';
+  const valores = [estudio, d.claseNombre, d.fecha, d.hora, d.sala || 'tu estudio'];
   const res = envio.whatsapp.plantillaRecordatorio
-    ? await enviarWhatsAppPlantilla(envio.whatsapp, envio.telefono, PLANTILLA_RECORDATORIO, [
-        estudio, d.claseNombre, d.fecha, d.hora, d.sala || 'tu estudio',
-      ])
+    ? await enviarWhatsAppPlantilla(envio.whatsapp, envio.telefono, envio.whatsapp.plantilla('recordatorio'), valores)
     : await enviarWhatsAppTexto(
         envio.whatsapp, envio.telefono,
         `Recordatorio · ${estudio}\nTenés ${d.claseNombre} el ${d.fecha} a las ${d.hora}${d.sala ? ` en ${d.sala}` : ''}.`,
@@ -349,7 +371,7 @@ export interface ResultadoRecordatorio {
   canales: CanalesRecordatorio;
   push: boolean;
   email: EstadoEmail | 'no';
-  whatsapp: ResultadoWhatsApp | 'ya-enviado' | 'no';
+  whatsapp: ResultadoWhatsApp | 'pendiente' | 'ya-enviado' | 'no';
   /** Le tocaba email y su ficha no tiene dirección. */
   sinEmail: boolean;
 }
@@ -651,7 +673,10 @@ export async function barrerRecordatoriosClase(
       exenta: exentas.has(socioId),
       preferencias: ficha?.auth_user_id ? prefsPorAuth.get(ficha.auth_user_id) ?? null : null,
       plantillaEmailEncendida: !plantillaApagada.has(ses.studio_id),
-      whatsapp: whatsappPorStudio.get(ses.studio_id) ?? null,
+      // Solo en altas hechas con Meta, y sin reclamar: se manda por la mañana. Las conexiones anteriores salen como siempre.
+      whatsapp: franja === 'tardia' && whatsappPorStudio.get(ses.studio_id)?.altaMeta
+        && puedeEsperarALaManana(ses.inicio, ahoraMs, antelacionDe(ses.studio_id))
+        ? null : whatsappPorStudio.get(ses.studio_id) ?? null,
       yaReclamado: franja === 'tardia' ? yaReclamado(r) : null,
       antelacion: antelacionDe(ses.studio_id),
     };
@@ -663,6 +688,12 @@ export async function barrerRecordatoriosClase(
       else if (res.email === 'ya-enviado') resumen.emails.yaEnviados++;
       else if (res.email === 'fallido') resumen.emails.fallidos++;
       else if (res.email === 'omitido') resumen.emails.omitidos++;
+      // Pendiente: se anota en la salud (que la propietaria lo vea), sin contarlo como envío fallido.
+      if (res.whatsapp === 'pendiente') {
+        let acc = saludPorStudio.get(ses.studio_id);
+        if (!acc) { acc = acumuladorSalud(); saludPorStudio.set(ses.studio_id, acc); }
+        acc.anota({ ok: false, error: 'WhatsApp pendiente: el recordatorio se reintentará antes de la clase.' });
+      }
       if (typeof res.whatsapp === 'object') {
         let acc = saludPorStudio.get(ses.studio_id);
         if (!acc) { acc = acumuladorSalud(); saludPorStudio.set(ses.studio_id, acc); }

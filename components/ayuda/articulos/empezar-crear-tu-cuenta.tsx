@@ -16,7 +16,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        No hace falta tarjeta de crédito ni permanencia. Solo tu email y el nombre de tu estudio — empezás gratis en{' '}
+        No hace falta tarjeta de crédito ni permanencia. Solo tu email y el nombre de tu estudio: empezás gratis en{' '}
         {PLAN_INFO.BASE.nombre}, con todo menos varias sedes (ver <Link href="/ayuda/pagos/prueba-de-7-dias" style={{ color: 'inherit', textDecoration: 'underline' }}>cómo funciona {PLAN_INFO.BASE.nombre} gratis</Link>).
       </AyudaAntesDeEmpezar>
 
@@ -25,7 +25,7 @@ export default function Contenido() {
           {ES ? (
             <>
               Escribí el nombre de tu estudio (es el que verán tus clientes) y, si querés, tu ciudad y cómo conociste
-              Centra — los dos últimos son opcionales y no bloquean el alta.
+              Centra: los dos últimos son opcionales y no bloquean el alta.
             </>
           ) : (
             <>
@@ -37,7 +37,7 @@ export default function Contenido() {
         <AyudaCaptura
           src="/help/empezar/crear-estudio-paso-1.png"
           alt="Formulario de alta de estudio, paso 1 de 3: nombre del estudio, ciudad y cómo conociste Centra"
-          caption="Paso 1 de 3 — datos de tu estudio."
+          caption="Paso 1 de 3: datos de tu estudio."
           argentina={{
             alt: 'Primer paso del alta: nombre del estudio, email y contraseña, con la dirección de la app de tus clientes',
             caption: 'Paso 1 de 5 — tu cuenta.',
@@ -55,7 +55,7 @@ export default function Contenido() {
         <AyudaCaptura
           src="/help/empezar/crear-estudio-paso-2.png"
           alt="Paso 2 del alta: Founding Studio, gratis, con lo que incluye, sus límites y qué pasa si el estudio crece"
-          caption="Paso 2 de 3 — empezás gratis, en Founding Studio."
+          caption="Paso 2 de 3: empezás gratis, en Founding Studio."
         />
       </AyudaPaso>
 
@@ -68,7 +68,7 @@ export default function Contenido() {
         <AyudaCaptura
           src="/help/empezar/crear-estudio-paso-3.png"
           alt="Formulario de acceso, paso 3 de 3: nombre, email y contraseña"
-          caption="Paso 3 de 3 — tu acceso."
+          caption="Paso 3 de 3: tu acceso."
         />
       </AyudaPaso>
 

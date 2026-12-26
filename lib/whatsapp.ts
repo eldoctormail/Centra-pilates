@@ -55,6 +55,10 @@ function receptor(to: string | null | undefined): { to: string } | { recipient: 
   return d ? { to: d } : null;
 }
 
+/** El 190 es un token caducado o revocado: se dice qué hacer en vez del texto de Meta. */
+const errorDeMeta = (codigo: number | undefined, texto: string) =>
+  codigo === 190 ? 'Meta ya no autoriza esta conexión. Volvé a conectar WhatsApp.' : texto;
+
 /** Envía un mensaje de texto simple por WhatsApp. `to` en cualquier formato: se normaliza. */
 export async function enviarWhatsAppTexto(
   creds: WhatsAppCredenciales,
@@ -73,7 +77,7 @@ export async function enviarWhatsAppTexto(
     if (!res.ok) {
       return {
         ok: false,
-        error: data?.error?.message ?? `WhatsApp API ${res.status}`,
+        error: errorDeMeta(data?.error?.code, data?.error?.message ?? `WhatsApp API ${res.status}`),
         clase: clasificarFalloWhatsApp({ status: res.status, codigoMeta: data?.error?.code }),
       };
     }
@@ -105,7 +109,7 @@ async function enviarInteractivo(
     const data = (await res.json().catch(() => null)) as { messages?: { id: string }[]; error?: { message?: string; code?: number } } | null;
     if (!res.ok) {
       return {
-        ok: false, error: data?.error?.message ?? `WhatsApp API ${res.status}`,
+        ok: false, error: errorDeMeta(data?.error?.code, data?.error?.message ?? `WhatsApp API ${res.status}`),
         clase: clasificarFalloWhatsApp({ status: res.status, codigoMeta: data?.error?.code }),
       };
     }
@@ -260,11 +264,16 @@ function parametroPlantilla(texto: string): string {
 export async function enviarWhatsAppPlantilla(
   creds: WhatsAppCredenciales,
   to: string | null | undefined,
-  plantilla: { nombre: string; idioma: string },
+  plantilla: { nombre: string; idioma: string; verificar?: { wabaId: string; categoria: string } },
   parametros: string[],
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   const destino = destinoWhatsApp(to);
   if (!destino) return { ok: false, error: 'Número de destino inválido' };
+  if (plantilla.verificar) {
+    const estado = await comprobarPlantilla(creds.token, plantilla.verificar, plantilla);
+    if (estado === 'no') return { ok: false, error: 'Meta no tiene esa plantilla aprobada en su categoría: no se envía.' };
+    if (estado === 'desconocido') return { ok: false, error: 'Meta no responde: no se ha podido comprobar la plantilla.' };
+  }
   try {
     const res = await fetchExterno(`https://graph.facebook.com/${API_VERSION}/${creds.phoneId}/messages`, {
       method: 'POST',
@@ -295,8 +304,8 @@ export async function probarWhatsApp(creds: WhatsAppCredenciales): Promise<{ ok:
       headers: { Authorization: `Bearer ${creds.token}` },
     });
     if (!res.ok) {
-      const data = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
-      return { ok: false, error: data?.error?.message ?? `WhatsApp API ${res.status}` };
+      const data = (await res.json().catch(() => null)) as { error?: { message?: string; code?: number } } | null;
+      return { ok: false, error: errorDeMeta(data?.error?.code, data?.error?.message ?? `WhatsApp API ${res.status}`) };
     }
     return { ok: true };
   } catch (e) {
@@ -388,14 +397,20 @@ export async function validarConexionEmbeddedSignup(
 }
 
 /** El único número de la cuenta, o null si hay varios o ninguno: en coexistencia Meta puede no decir cuál se conectó. */
-export async function unicoNumeroDeLaCuenta(token: string, wabaId: string): Promise<string | null> {
+export async function numerosDeLaCuenta(token: string, wabaId: string): Promise<string[] | null> {
   try {
-    const res = await fetchExterno(`https://graph.facebook.com/${API_VERSION}/${wabaId}/phone_numbers?fields=id`, {
+    const res = await fetchExterno(`https://graph.facebook.com/${API_VERSION}/${wabaId}/phone_numbers?fields=id&limit=100`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-    const data = (await res.json().catch(() => null)) as { data?: { id?: string }[] } | null;
-    return res.ok && data?.data?.length === 1 ? (data.data[0].id ?? null) : null;
+    if (!res.ok) return null;
+    const d = (await res.json().catch(() => null)) as { data?: { id?: string }[] } | null;
+    return Array.isArray(d?.data) ? d.data.map((x) => x.id).filter((x): x is string => !!x) : null;
   } catch { return null; }
+}
+
+export async function unicoNumeroDeLaCuenta(token: string, wabaId: string): Promise<string | null> {
+  const numeros = await numerosDeLaCuenta(token, wabaId);
+  return numeros?.length === 1 ? numeros[0] : null;
 }
 
 /**
@@ -452,4 +467,121 @@ export async function leerAppsSuscritas(token: string, wabaId: string): Promise<
     if (!Array.isArray(d?.data)) return null;
     return d.data.map((x) => x.whatsapp_business_api_data?.id).filter((x): x is string => !!x);
   } catch { return null; }
+}
+
+// ── Lo que se hace por el estudio al conectar: registrar el número y crear sus plantillas ────────────────────────────────
+
+/** Lo que dice Meta acaba en Sentry: sin el token ni nada que lo parezca. */
+function sinSecretos(texto: string, token: string): string {
+  return texto.split(token).join('[token]').replace(/\bEAA[A-Za-z0-9]{20,}/g, '[token]').replace(/(pin"?[:= ]+"?)\d{6}/gi, '$1[pin]');
+}
+
+async function postGraph(token: string, ruta: string, cuerpo: unknown): Promise<{ ok: true } | { ok: false; error: string; codigo?: number }> {
+  try {
+    const res = await fetchExterno(`https://graph.facebook.com/${API_VERSION}/${ruta}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(cuerpo),
+    });
+    if (res.ok) return { ok: true };
+    const data = (await res.json().catch(() => null)) as { error?: { message?: string; code?: number } } | null;
+    return { ok: false, error: errorDeMeta(data?.error?.code, sinSecretos(data?.error?.message ?? `WhatsApp API ${res.status}`, token)), codigo: data?.error?.code };
+  } catch (e) {
+    return { ok: false, error: sinSecretos((e as Error).message, token) };
+  }
+}
+
+/**
+ * `POST /{phone_id}/register` — sin esto un número que entra SOLO a la Cloud API no puede enviar. `pin` es el de la verificación
+ * en dos pasos (si el número no tenía, pasa a ser este). ⚠️ Nunca con un número en coexistencia: ya está registrado.
+ */
+export function registrarNumeroWhatsApp(token: string, phoneId: string, pin: string) {
+  return postGraph(token, `${phoneId}/register`, { messaging_product: 'whatsapp', pin });
+}
+
+/** `POST /{phone_id}/smb_app_data`, solo en coexistencia. `incierta`: no se sabe si Meta la recibió. */
+export async function pedirSincronizacionWhatsApp(
+  token: string, phoneId: string, tipo: 'smb_app_state_sync' | 'history',
+): Promise<{ ok: true; requestId: string } | { ok: false; codigo?: number; incierta?: true }> {
+  try {
+    const res = await fetchExterno(`https://graph.facebook.com/${API_VERSION}/${phoneId}/smb_app_data`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', sync_type: tipo }),
+    });
+    const d = (await res.json().catch(() => null)) as { request_id?: string; error?: { code?: number } } | null;
+    if (res.ok) return d?.request_id ? { ok: true, requestId: d.request_id } : { ok: false, incierta: true };
+    return res.status >= 500 ? { ok: false, incierta: true } : { ok: false, codigo: d?.error?.code };
+  } catch {
+    return { ok: false, incierta: true };
+  }
+}
+
+export function crearPlantillaWhatsApp(token: string, wabaId: string, plantilla: unknown) {
+  return postGraph(token, `${wabaId}/message_templates`, plantilla);
+}
+
+type PlantillaDeMeta = { name: string; language: string; status: string; category?: string };
+const MAX_PAGINAS_PLANTILLAS = 20;
+
+/** `null` = no se han podido leer TODAS (entonces no se toca nada). `nombre` filtra en Meta. */
+export async function listarPlantillasWhatsApp(token: string, wabaId: string, nombre?: string): Promise<PlantillaDeMeta[] | null> {
+  let url: string | undefined = `https://graph.facebook.com/${API_VERSION}/${wabaId}/message_templates?fields=name,language,status,category&limit=200`
+    + (nombre ? `&name=${encodeURIComponent(nombre)}` : '');
+  const todas: PlantillaDeMeta[] = [];
+  try {
+    for (let pagina = 0; url && pagina < MAX_PAGINAS_PLANTILLAS; pagina++) {
+      const res: Response = await fetchExterno(url, { headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) return null;
+      const d = (await res.json().catch(() => null)) as { data?: PlantillaDeMeta[]; paging?: { next?: string } } | null;
+      if (!Array.isArray(d?.data)) return null;
+      todas.push(...d.data);
+      url = d.paging?.next;
+      // El token solo viaja a Meta.
+      if (url && !url.startsWith('https://graph.facebook.com/')) return null;
+    }
+    return url ? null : todas;
+  } catch { return null; }
+}
+
+const comprobadas = new Map<string, { estado: 'si' | 'desconocido'; hasta: number }>();
+
+/**
+ * Aprobada y en su categoría, preguntado a Meta. `desconocido` = Meta no ha contestado: no se envía, pero tampoco es un no.
+ * El sí se recuerda 5 min y el «no contesta» 1 min, para no preguntar por cada mensaje.
+ */
+export async function comprobarPlantilla(
+  token: string, v: { wabaId: string; categoria: string }, p: { nombre: string; idioma: string },
+): Promise<'si' | 'no' | 'desconocido'> {
+  const clave = `${v.wabaId}:${p.nombre}:${p.idioma}:${v.categoria}`;
+  const recordada = comprobadas.get(clave);
+  if (recordada && recordada.hasta > Date.now()) return recordada.estado;
+  const lista = await listarPlantillasWhatsApp(token, v.wabaId, p.nombre);
+  if (!lista) {
+    comprobadas.set(clave, { estado: 'desconocido', hasta: Date.now() + 60_000 });
+    return 'desconocido';
+  }
+  const vale = lista.some((r) => r.name === p.nombre && r.language === p.idioma && r.status === 'APPROVED' && r.category === v.categoria);
+  if (vale) comprobadas.set(clave, { estado: 'si', hasta: Date.now() + 5 * 60_000 });
+  else comprobadas.delete(clave);
+  return vale ? 'si' : 'no';
+}
+
+export type EstadoNumero =
+  | { ok: true; estado: string | null; enApp: boolean | null }
+  | { ok: false; sinPermiso: boolean };
+
+/**
+ * `status` del número (Meta: solo `CONNECTED` envía y recibe) y si sigue en la app del móvil. `platform_type` NO prueba que
+ * esté registrado. https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers.md
+ */
+export async function leerEstadoNumero(token: string, phoneId: string): Promise<EstadoNumero> {
+  try {
+    const res = await fetchExterno(`https://graph.facebook.com/${API_VERSION}/${phoneId}?fields=status,is_on_biz_app`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const d = (await res.json().catch(() => null)) as { status?: string; is_on_biz_app?: boolean; error?: { code?: number } } | null;
+    if (!res.ok || !d) return { ok: false, sinPermiso: res.status === 401 || d?.error?.code === 190 };
+    return { ok: true, estado: d.status ?? null, enApp: typeof d.is_on_biz_app === 'boolean' ? d.is_on_biz_app : null };
+  } catch { return { ok: false, sinPermiso: false }; }
 }

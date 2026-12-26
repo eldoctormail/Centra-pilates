@@ -70,7 +70,7 @@ const triggerDesc: Record<string, string> = {
   SUSCRIPCION_EXPIRA_1D: 'El día antes de que caduque la suscripción',
   CUMPLEANOS: 'El día del cumpleaños del cliente',
   NUEVA_ALTA: 'Cuando se registra un nuevo cliente',
-  INACTIVIDAD_30D: 'Si no hay actividad en los últimos 45 días — si ya usás "Automatizaciones" con la regla de Ausencia, esta se solapa con su secuencia (días 7/14/25); activala solo si no usás aquella',
+  INACTIVIDAD_30D: 'Si no hay actividad en los últimos 45 días, si ya usás "Automatizaciones" con la regla de Ausencia, esta se solapa con su secuencia (días 7/14/25); activala solo si no usás aquella',
   BONO_AGOTADO: 'Cuando se agota el pack de sesiones',
   BONO_QUEDA_1: 'Cuando solo queda 1 sesión en el pack',
   CITA_RECORDATORIO: 'Recordatorio antes de una clase reservada',
@@ -1207,7 +1207,7 @@ export default function MarketingPage() {
               nadie lo ha canjeado aún ahí. */}
           {codigos.length > 0 && totalUsos === 0 && (
             <p className="text-[12px] text-muted-foreground bg-muted/40 border border-border rounded-lg px-3 py-2">
-              Los códigos se canjean desde Caja, en el mostrador — todavía ningún checkout online los aplica automáticamente.
+              Los códigos se canjean desde Caja, en el mostrador: todavía ningún checkout online los aplica automáticamente.
             </p>
           )}
 
@@ -1345,8 +1345,7 @@ export default function MarketingPage() {
               un cliente inactivo podría recibir avisos de las dos.
             </p>
             <p>
-              Podés tener ambas activas a la vez si lo preferís — el sistema evita que
-              coincidan el mismo día — o desactivar una de las dos desde su pantalla.
+              Podés tener ambas activas a la vez si lo preferís (el sistema evita que coincidan el mismo día) o desactivar una de las dos desde su pantalla.
             </p>
           </div>
           <div className="flex gap-2 mt-4">

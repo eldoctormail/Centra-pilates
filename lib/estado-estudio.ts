@@ -323,8 +323,8 @@ export function tituloDecidir(n: number): string {
  */
 export function sufijoNetwork(nClases: number, nConNetwork: number | null | undefined): string {
   if (typeof nConNetwork !== 'number' || !Number.isFinite(nConNetwork) || nConNetwork <= 0) return '';
-  if (nClases === 1) return ' — te proponemos profesionales de Centra Network';
-  return ` — en ${Math.min(nConNetwork, nClases)} te proponemos profesionales de Centra Network`;
+  if (nClases === 1) return ': te proponemos profesionales de Centra Network';
+  return `, en ${Math.min(nConNetwork, nClases)} te proponemos profesionales de Centra Network`;
 }
 
 /** Cuántas filas traen `candidatos_network` como array jsonb NO vacío (NULL = no se buscó). */

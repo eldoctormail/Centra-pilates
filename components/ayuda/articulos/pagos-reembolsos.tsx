@@ -5,8 +5,7 @@ export default function Contenido() {
   return (
     <>
       <AyudaAntesDeEmpezar>
-        Un reembolso se pide desde Centra, pero el dinero lo devuelve {ES ? 'Stripe directamente a la tarjeta del cliente' : 'Mercado Pago directamente al cliente'}
-        {' '}— Centra nunca gestiona el dinero fuera de ese circuito.
+        Un reembolso se pide desde Centra, pero el dinero lo devuelve {ES ? 'Stripe directamente a la tarjeta del cliente' : 'Mercado Pago directamente al cliente'}: Centra nunca gestiona el dinero fuera de ese circuito.
       </AyudaAntesDeEmpezar>
 
       <AyudaPaso numero={1} titulo="Abrí el cobro en la ficha del cliente">
@@ -19,7 +18,7 @@ export default function Contenido() {
 
       <AyudaResultado>
         Un reembolso no toca la factura original: cuando el cobro figura como devuelto, emitís vos la rectificativa
-        con «Rectificar» — se corrige con una nueva, para que tu contabilidad quede siempre trazable.
+        con «Rectificar» (se corrige con una nueva), para que tu contabilidad quede siempre trazable.
       </AyudaResultado>
     </>
   );

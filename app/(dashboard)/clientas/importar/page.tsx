@@ -251,7 +251,7 @@ export default function ImportarSociasPage() {
         <TentiIcono ancho={22} />
         <span className="flex-1 text-[13px] text-foreground">
           <strong>¿Venís de otro software?</strong> Prueba la migración automática: arrastra tus exports tal cual
-          (clientes, packs, horario, reservas, turnos, pagos y recuperaciones — CSV o Excel) y los reconocemos
+          (clientes, packs, horario, reservas, turnos, pagos y recuperaciones, en CSV o Excel) y los reconocemos
           solos. Con acta y deshacer.
         </span>
         <span className="text-[13px] font-bold text-brand-secondary shrink-0">Ir a Traer mis datos →</span>
@@ -461,7 +461,7 @@ export default function ImportarSociasPage() {
                     onChange={(e) => setMapeo((m) => ({ ...m, [campo]: Number(e.target.value) }))}
                     className="w-full text-[13px] bg-background border border-border rounded-lg px-3 py-2 focus:outline-none focus:border-muted-foreground transition-colors"
                   >
-                    <option value={-1}>— Sin asignar —</option>
+                    <option value={-1}>Sin asignar</option>
                     {parsed.headers.map((h, i) => (
                       <option key={i} value={i}>{h || `Columna ${i + 1}`}</option>
                     ))}
@@ -527,7 +527,7 @@ export default function ImportarSociasPage() {
                       <td className="px-4 py-2 text-muted-foreground">
                         {f.datos.telefono || '—'}
                         {f.avisoTelefono && (
-                          <span title="El teléfono no parece un número español válido — revisalo, no bloquea la importación">
+                          <span title="El teléfono no parece un número español válido: revisalo, no bloquea la importación">
                             <AlertTriangle size={11} className="inline-block ml-1.5 -mt-0.5" style={{ color: '#8F6215' }} />
                           </span>
                         )}

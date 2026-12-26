@@ -321,7 +321,7 @@ for (const slug of ['tentare', 'tentare-carbon']) {
     await expect(page.getByText('Calle Larios 1', { exact: false }).first()).toBeVisible();
 
     // Lo que se compra, como opciones de la app: una elegida.
-    const opciones = page.getByRole('radiogroup', { name: 'Qué compras para reservar esta clase' }).getByRole('radio');
+    const opciones = page.getByRole('radiogroup', { name: 'Qué comprás para reservar esta clase' }).getByRole('radio');
     await expect(opciones).toHaveCount(2);
     await expect(opciones.filter({ hasText: 'Clase suelta' })).toHaveAttribute('aria-checked', 'true');
 
@@ -335,7 +335,7 @@ for (const slug of ['tentare', 'tentare-carbon']) {
 
 test('móvil: las flechas mueven la opción de lo que se compra (patrón «radio group»)', async ({ page }) => {
   await abrirDatos(page, 'tentare', MOVIL);
-  const grupo = page.getByRole('radiogroup', { name: 'Qué compras para reservar esta clase' });
+  const grupo = page.getByRole('radiogroup', { name: 'Qué comprás para reservar esta clase' });
   await grupo.getByRole('radio', { name: /Clase suelta/ }).focus();
   await page.keyboard.press('ArrowDown');
   const bono = grupo.getByRole('radio', { name: /Pack 8 sesiones/ });

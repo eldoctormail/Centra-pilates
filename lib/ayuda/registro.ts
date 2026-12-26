@@ -86,7 +86,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'configurar-tu-estudio', categoria: 'empezar', tipo: 'guia',
     titulo: 'Configurá los datos de tu estudio',
-    descripcion: `Nombre, ${FUNCIONES_DE_ESPANA ? 'CUIT' : 'CUIT'}, dirección, color de marca y logo — todo lo que ven tus clientes cuando reservan.`,
+    descripcion: `Nombre, ${FUNCIONES_DE_ESPANA ? 'CUIT' : 'CUIT'}, dirección, color de marca y logo: todo lo que ven tus clientes cuando reservan.`,
     terminos: ['datos fiscales', 'marca', 'logo', 'color'],
     actualizado: '2026-12-20',
     relacionados: ['empezar/crear-tu-cuenta', 'configuracion/datos-del-estudio', 'portal/personalizar-tu-portal'],
@@ -131,7 +131,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'reglas-de-reserva-por-clase', categoria: 'reservas', tipo: 'guia',
     titulo: 'Reglas de reserva y cancelación por tipo de clase',
-    descripcion: 'Antelación mínima y máxima, exigir plan activo, aprobación manual y lista de espera — cada tipo de clase puede tener las suyas.',
+    descripcion: 'Antelación mínima y máxima, exigir plan activo, aprobación manual y lista de espera: cada tipo de clase puede tener las suyas.',
     terminos: ['antelación', 'ventana de cancelación', 'aprobación', 'penalización', 'no show'],
     actualizado: '2026-09-15',
     relacionados: ['reservas/lista-de-espera', 'reservas/no-shows', 'bonos/caducidad-de-un-bono'],
@@ -185,7 +185,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'ficha-de-clienta', categoria: 'clientes', tipo: 'guia',
     titulo: 'La ficha de cliente: historial, packs y notas',
-    descripcion: 'Todo lo de cada cliente en un sitio — asistencia, plan activo, notas de progreso y, si la usás, su ficha de salud.',
+    descripcion: 'Todo lo de cada cliente en un sitio: asistencia, plan activo, notas de progreso y, si la usás, su ficha de salud.',
     terminos: ['crm', 'historial', 'notas de progreso', 'ficha clínica'],
     actualizado: '2026-12-20',
     relacionados: ['clientes/crear-una-clienta', 'bonos/tipos-de-bono'],
@@ -203,7 +203,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'importar-clientes', categoria: 'clientes', tipo: 'guia',
     titulo: 'Importar tus clientes desde otro software',
-    descripcion: 'Importación por CSV desde tu plataforma anterior — qué campos hacen falta y qué revisar después.',
+    descripcion: 'Importación por CSV desde tu plataforma anterior: qué campos hacen falta y qué revisar después.',
     actualizado: '2026-12-20',
     relacionados: ['clientes/crear-una-clienta'],
     estado: 'publicado',
@@ -265,7 +265,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'permisos-por-rol', categoria: 'instructores', tipo: 'guia',
     titulo: 'Qué puede hacer cada rol: propietario, responsable de sede, recepción e instructor',
-    descripcion: 'Quién ve qué en el panel — y por qué la ficha de salud no la ve cualquiera.',
+    descripcion: 'Quién ve qué en el panel, y por qué la ficha de salud no la ve cualquiera.',
     actualizado: '2026-09-16',
     relacionados: ['instructores/dar-de-alta-una-instructora', 'configuracion/usuarios-y-permisos', 'instructores/la-app-de-tus-instructoras'],
     estado: 'publicado',
@@ -295,7 +295,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
     slug: 'conectar-stripe', categoria: 'pagos', tipo: 'guia',
     soloEspana: true,
     titulo: 'Conectar Stripe para cobrar con tarjeta',
-    descripcion: 'Sin Stripe conectado no hay cobro automático ni tarjeta guardada — cómo activarlo desde Configuración.',
+    descripcion: 'Sin Stripe conectado no hay cobro automático ni tarjeta guardada: cómo activarlo desde Configuración.',
     actualizado: '2026-09-15',
     relacionados: ['pagos/tarjeta-guardada-y-cobro-automatico', 'pagos/cobros-fallidos'],
     estado: 'publicado',
@@ -330,7 +330,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
     slug: 'facturas', categoria: 'pagos', tipo: 'guia',
     soloEspana: true,
     titulo: 'Facturas y Veri*Factu',
-    descripcion: 'Si Centra emite tus facturas o las hacés fuera — cómo activarlo, dónde encontrarlas, cómo descargarlas y en qué punto está el envío a la AEAT.',
+    descripcion: 'Si Centra emite tus facturas o las hacés fuera: cómo activarlo, dónde encontrarlas, cómo descargarlas y en qué punto está el envío a la AEAT.',
     actualizado: '2026-09-30',
     relacionados: ['pagos/reembolsos', 'pagos/cobrar-en-la-caja'],
     estado: 'publicado',
@@ -348,7 +348,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
     slug: 'cierre-de-ano', categoria: 'pagos', tipo: 'guia',
     soloEspana: true,
     titulo: 'Cierre de año: lo que le pasás a tu gestoría',
-    descripcion: 'Ingresos e IVA repercutido, por trimestre y por tipo, en CSV o PDF — y el envío automático cada trimestre.',
+    descripcion: 'Ingresos e IVA repercutido, por trimestre y por tipo, en CSV o PDF, y el envío automático cada trimestre.',
     terminos: ['cierre', 'gestoría', 'IVA', 'modelo 303', 'trimestre', 'impuestos', 'contabilidad', 'asesoría'],
     actualizado: '2026-09-14',
     relacionados: ['pagos/facturas', 'pagos/la-pantalla-de-cobros'],
@@ -404,7 +404,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'crear-un-plan', categoria: 'bonos', tipo: 'guia',
     titulo: 'Cómo crear un plan o pack nuevo',
-    descripcion: 'Nombre, tipo, precio, sesiones y límites de reserva — desde Membresías.',
+    descripcion: 'Nombre, tipo, precio, sesiones y límites de reserva, desde Membresías.',
     actualizado: '2026-12-20',
     relacionados: ['bonos/tipos-de-bono', 'bonos/limite-mensual-de-clases'],
     estado: 'publicado',
@@ -498,7 +498,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'acceso-de-una-clienta', categoria: 'portal', tipo: 'guia',
     titulo: 'Cómo entra un cliente al portal por primera vez',
-    descripcion: 'Con su email y un código de 6 cifras que le llega al correo, con su contraseña si tiene una, o con su cuenta de Google — todo desde una sola pantalla.',
+    descripcion: 'Con su email y un código de 6 cifras que le llega al correo, con su contraseña si tiene una, o con su cuenta de Google: todo desde una sola pantalla.',
     terminos: ['login cliente', 'primera vez', 'contraseña olvidada', 'acceso', 'código', 'código de acceso'],
     actualizado: '2026-10-05',
     relacionados: ['portal/que-es-el-portal', 'problemas/una-clienta-no-puede-entrar'],
@@ -527,7 +527,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'que-es-el-widget', categoria: 'widget', tipo: 'guia',
     titulo: 'Qué es el widget de reservas',
-    descripcion: 'Tu calendario de Centra, incrustado en tu propia web — sin que el cliente salga de tu dominio.',
+    descripcion: 'Tu calendario de Centra, incrustado en tu propia web, sin que el cliente salga de tu dominio.',
     terminos: ['mi web', 'tus widgets'],
     actualizado: '2026-12-20',
     relacionados: ['widget/instalar-en-wordpress', 'widget/instalar-con-html'],
@@ -545,7 +545,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'instalar-en-wordpress', categoria: 'widget', tipo: 'guia',
     titulo: 'Instalar el widget en WordPress',
-    descripcion: 'Con el bloque HTML del editor — sin plugin adicional.',
+    descripcion: 'Con el bloque HTML del editor, sin plugin adicional.',
     actualizado: '2026-12-20',
     relacionados: ['widget/instalar-con-html'],
     estado: 'publicado',
@@ -685,7 +685,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'no-llega-un-email', categoria: 'problemas', tipo: 'problema',
     titulo: 'No llega un email',
-    descripcion: 'Spam, dirección mal escrita o un dominio que bloquea remitentes nuevos — cómo comprobarlo.',
+    descripcion: 'Spam, dirección mal escrita o un dominio que bloquea remitentes nuevos: cómo comprobarlo.',
     actualizado: '2026-09-14',
     relacionados: ['automatizaciones/recordatorios-automaticos', 'problemas/no-llega-un-whatsapp'],
     estado: 'publicado',
@@ -709,7 +709,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'una-reserva-no-aparece', categoria: 'problemas', tipo: 'problema',
     titulo: 'Una reserva no aparece',
-    descripcion: 'El cliente dice que ha reservado y vos no la ves — las causas más frecuentes.',
+    descripcion: 'El cliente dice que ha reservado y vos no la ves: las causas más frecuentes.',
     actualizado: '2026-08-28',
     relacionados: ['reservas/lista-de-espera', 'reservas/reglas-de-reserva-por-clase'],
     estado: 'publicado',
@@ -725,7 +725,7 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'un-bono-no-aparece', categoria: 'problemas', tipo: 'problema',
     titulo: 'Un pack no aparece en la ficha del cliente',
-    descripcion: 'El pago se procesó pero el pack no se ve — qué comprobar antes de escribir a soporte.',
+    descripcion: 'El pago se procesó pero el pack no se ve: qué comprobar antes de escribir a soporte.',
     actualizado: '2026-09-14',
     relacionados: ['bonos/caducidad-de-un-bono', 'pagos/cobros-fallidos'],
     estado: 'publicado',

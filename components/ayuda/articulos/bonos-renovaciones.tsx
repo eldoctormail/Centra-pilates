@@ -7,8 +7,7 @@ export default function Contenido() {
     <>
       {ES ? (<>
       <p>
-        Una cuota (mensual, trimestral, semestral o anual) con tarjeta guardada se cobra sola al vencer —
-        no hace falta que vos ni el cliente hagan nada para que siga activa. Si la cobrás por domiciliación (con su
+        Una cuota (mensual, trimestral, semestral o anual) con tarjeta guardada se cobra sola al vencer:         no hace falta que vos ni el cliente hagan nada para que siga activa. Si la cobrás por domiciliación (con su
         mandato firmado), el recibo queda pendiente y entra en la próxima remesa que prepares para tu banco. Sin
         ninguna de las dos, el recibo queda pendiente en Cobros para cobrarlo a mano.
       </p>
@@ -16,8 +15,8 @@ export default function Contenido() {
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '24px 0 12px' }}>Qué comprueba antes de cobrar</h2>
       <p>
         En la renovación se vuelve a comprobar que hay una tarjeta guardada válida. Si el cobro falla, entra en el
-        mismo circuito de reintentos que cualquier otro pago —{' '}
-        <Link href="/ayuda/pagos/cobros-fallidos" style={{ color: 'inherit', textDecoration: 'underline' }}>ver cobros fallidos</Link> —; si los tres intentos fallan, el recibo queda como no cobrado y la suscripción se cancela.
+        mismo circuito de reintentos que cualquier otro pago ({' '}
+        <Link href="/ayuda/pagos/cobros-fallidos" style={{ color: 'inherit', textDecoration: 'underline' }}>ver cobros fallidos</Link>); si los tres intentos fallan, el recibo queda como no cobrado y la suscripción se cancela.
       </p>
 
       </>) : (<>
@@ -36,7 +35,7 @@ export default function Contenido() {
 
       <AyudaResultado>
         {ES
-          ? 'Cada renovación genera su propio cobro y, salvo en efectivo, su propia factura — nunca se junta con la del mes anterior, aunque el importe sea idéntico cada vez.'
+          ? 'Cada renovación genera su propio cobro y, salvo en efectivo, su propia factura: nunca se junta con la del mes anterior, aunque el importe sea idéntico cada vez.'
           : 'Cada renovación genera su propio recibo — nunca se junta con el del mes anterior, aunque el importe sea idéntico cada vez.'}
       </AyudaResultado>
     </>

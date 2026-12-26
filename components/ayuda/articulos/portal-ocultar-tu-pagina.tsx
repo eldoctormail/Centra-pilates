@@ -25,7 +25,7 @@ export default function Contenido() {
         gerencia ni recepción pueden tocarlo, porque apaga la entrada de dinero del estudio.
       </p>
       <p>
-        Elegís entre <strong>«Visible»</strong> —cualquiera con tu enlace reserva y tus clientes entran en su app— y{' '}
+        Elegís entre <strong>«Visible»</strong> (cualquiera con tu enlace reserva y tus clientes entran en su app) y{' '}
         <strong>«Oculta»</strong>.
       </p>
 

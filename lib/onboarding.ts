@@ -220,8 +220,8 @@ const AUTOMATIZACIONES_ONBOARDING: { id: string; trigger: string; label: string;
   // Centra de serie a todos los estudios. Pedir aquí que se activara la regla
   // era pedir un segundo recordatorio por la misma clase — un paso del
   // checklist que, completado, empeoraba el producto.
-  { id: 'ausencias', trigger: 'AUSENCIA_DIAS', label: 'Recuperá clientes ausentes', descripcion: 'Preguntá cómo están las que llevan días sin venir y ofrecé una vuelta con descuento si la ausencia se alarga — te ahorra llevar la cuenta a mano.' },
-  { id: 'nuevas', trigger: 'NUEVA_SOCIA', label: 'Acompaña a los clientes nuevos', descripcion: 'Anima a reservar a quien se acaba de dar de alta y no lo ha hecho, y te avisa si sigue sin venir — te ahorra el seguimiento manual de cada alta.' },
+  { id: 'ausencias', trigger: 'AUSENCIA_DIAS', label: 'Recuperá clientes ausentes', descripcion: 'Preguntá cómo están las que llevan días sin venir y ofrecé una vuelta con descuento si la ausencia se alarga: te ahorra llevar la cuenta a mano.' },
+  { id: 'nuevas', trigger: 'NUEVA_SOCIA', label: 'Acompaña a los clientes nuevos', descripcion: 'Anima a reservar a quien se acaba de dar de alta y no lo ha hecho, y te avisa si sigue sin venir: te ahorra el seguimiento manual de cada alta.' },
 ];
 
 /**
@@ -285,8 +285,8 @@ export function calcularOnboarding(d: DatosOnboarding): {
     // superan). Ya no hay horario propuesto (se quitó el 8-oct): las clases se
     // crean en el calendario, con «Crear clase» → «Una sola vez» o «Cada semana».
     { id: 'horario', label: 'Programá tus clases', descripcion: 'Sin clases en el calendario, la app de tus clientes no tiene nada que enseñar. Crealas en el calendario con «Crear clase»: una suelta o una clase semanal.', minutos: 2, done: d.numSesiones > 0, href: '/calendario' },
-    { id: 'clientes', label: 'Agregá tus primeras clientes', descripcion: 'Empezá con las que ya tenés — el resto se apuntará sola desde la app de tus clientes.', minutos: 3, done: d.numSocios > 0, href: '/clientas?nuevo=1', labelSecundario: '¿Venís de otro software? Importá tus datos', hrefSecundario: '/migracion' },
-    { id: 'bonos', label: 'Configurá tus packs y membresías', descripcion: 'Planes de pago recurrente o por sesiones — sin esto, cada cliente paga clase a clase.', minutos: 4, done: d.numPlanesTarifa > 0, href: '/productos' },
+    { id: 'clientes', label: 'Agregá tus primeras clientes', descripcion: 'Empezá con las que ya tenés: el resto se apuntará sola desde la app de tus clientes.', minutos: 3, done: d.numSocios > 0, href: '/clientas?nuevo=1', labelSecundario: '¿Venís de otro software? Importá tus datos', hrefSecundario: '/migracion' },
+    { id: 'bonos', label: 'Configurá tus packs y membresías', descripcion: 'Planes de pago recurrente o por sesiones: sin esto, cada cliente paga clase a clase.', minutos: 4, done: d.numPlanesTarifa > 0, href: '/productos' },
   ];
   // ⚠️ EL CANDADO DE STRIPE ERA FALSO. Este paso exigía `stripeAccountId`, y
   // para recibir una reserva Stripe NO hace falta: se comprobó contra el camino
@@ -318,7 +318,7 @@ export function calcularOnboarding(d: DatosOnboarding): {
   // allí, y si la cuenta de Mercado Pago está conectada no se sabe desde aquí.
   const pagos: PasoOnboarding[] = [
     ...(CON_MERCADOPAGO ? [] : [
-      { id: 'stripe', label: 'Conectá Stripe', descripcion: 'Cobrá online con tarjeta — sin esto, todos los cobros son manuales.', minutos: 5, done: !!d.stripeAccountId, href: '/configuracion?tab=conexiones#integracion-stripe' },
+      { id: 'stripe', label: 'Conectá Stripe', descripcion: 'Cobrá online con tarjeta: sin esto, todos los cobros son manuales.', minutos: 5, done: !!d.stripeAccountId, href: '/configuracion?tab=conexiones#integracion-stripe' },
     ]),
     { id: 'renovacion', label: 'Activá una membresía con renovación automática', descripcion: CON_MERCADOPAGO ? 'Su recibo se genera solo cada mes, y tu cliente lo paga desde su app con Mercado Pago.' : 'Cobrá la cuota sola cada mes, sin que tengas que perseguir a nadie.', minutos: 2, done: d.numSuscripcionesActivas > 0, href: '/productos' },
   ];

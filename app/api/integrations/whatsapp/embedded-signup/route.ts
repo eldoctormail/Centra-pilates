@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verificarSesionStaff } from '@/lib/auth-server';
 import {
-  intercambiarCodigoWhatsApp, unicoNumeroDeLaCuenta, validarConexionEmbeddedSignup, suscribirWabaAWebhook, leerCuentaWaba, leerNumeroConCoexistencia, leerAppsSuscritas,
+  intercambiarCodigoWhatsApp, unicoNumeroDeLaCuenta, numerosDeLaCuenta, validarConexionEmbeddedSignup, suscribirWabaAWebhook, leerCuentaWaba, leerNumeroConCoexistencia, leerAppsSuscritas,
 } from '@/lib/whatsapp';
+import { sincronizarPlantillas } from '@/lib/whatsapp-plantillas-servidor';
+import { asegurarRegistro } from '@/lib/whatsapp-registro-servidor';
+import { estadoCoexistencia } from '@/lib/whatsapp-coexistencia';
+import { sincronizarCoexistencia } from '@/lib/whatsapp-coexistencia-servidor';
+import { textoPendiente } from '@/lib/whatsapp-registro';
 import { verificarConexion } from '@/lib/whatsapp-chat/verificacion-conexion';
-import { dbGuardarConexionWhatsappEmbeddedSignup } from '@/lib/db/supabase-data-admin';
+import { dbGuardarConexionWhatsappEmbeddedSignup, dbGetIntegracionConfig } from '@/lib/db/supabase-data-admin';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { registrarSaludIntegracion } from '@/lib/integraciones/registrar-salud';
+import { altaWhatsappAutorizada } from '@/lib/whatsapp-chat/interruptor';
 import * as Sentry from '@sentry/nextjs';
 
 // Callback de Meta WhatsApp Embedded Signup v4 (ver WHATSAPP_AUDIT.md,
@@ -31,13 +37,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Solo el propietario puede conectar WhatsApp' }, { status: 403 });
   }
 
+  if (!altaWhatsappAutorizada(sesion.studioId)) {
+    return NextResponse.json({ ok: false, error: 'La conexión con Meta aún no está disponible para tu estudio' }, { status: 403 });
+  }
+
   const body = (await req.json().catch(() => null)) as
     | { code?: string; wabaId?: string; phoneNumberId?: string; businessId?: string; coexistencia?: boolean }
     | null;
   const code = body?.code?.trim();
   const wabaId = body?.wabaId?.trim();
   let phoneNumberId = body?.phoneNumberId?.trim();
-  if (!code || !wabaId || (!phoneNumberId && body?.coexistencia !== true)) {
+  // Van dentro de la URL que se le pide a Meta: solo cifras.
+  const noEsId = (v: string | undefined) => !!v && !/^\d+$/.test(v);
+  if (!code || !wabaId || noEsId(wabaId) || noEsId(phoneNumberId) || (!phoneNumberId && body?.coexistencia !== true)) {
     return NextResponse.json({ ok: false, error: 'Faltan datos de la conexión con Meta' }, { status: 400 });
   }
 
@@ -57,6 +69,11 @@ export async function POST(req: NextRequest) {
   const validacion = await validarConexionEmbeddedSignup(cambio.token, phoneNumberId, wabaId);
   if (!validacion.ok) {
     return NextResponse.json({ ok: false, error: 'No hemos podido verificar tu número de WhatsApp. Volvé a intentarlo.' }, { status: 400 });
+  }
+
+  // Y que el número sea de ESA cuenta: con acceso a los dos por separado no basta.
+  if (!(await numerosDeLaCuenta(cambio.token, wabaId))?.includes(phoneNumberId)) {
+    return NextResponse.json({ ok: false, error: 'Meta no confirma que ese número sea de tu cuenta de WhatsApp. No hemos cambiado nada.' }, { status: 400 });
   }
 
   // «Conectado» SOLO tras verificar en servidor, contra Meta: cuenta, número y suscripción del webhook (sin ella Meta no entrega
@@ -83,14 +100,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: 'No hemos cambiado tu conexión actual: Meta no ha confirmado la nueva. Volvé a intentarlo.' }, { status: 409 });
     }
   }
+  // Si el alta dijo coexistencia y Meta no lo confirma, manda la prudencia: no se sabe, y no se registra.
+  const discrepancia = body?.coexistencia === true && verificacion.coexistencia !== 'si';
+  const coexistencia = discrepancia ? 'desconocida' as const : verificacion.coexistencia;
   const guardado = await dbGuardarConexionWhatsappEmbeddedSignup(sesion.studioId, {
+    discrepancia,
     token: cambio.token,
     phoneNumberId,
     wabaId,
     businessId: body?.businessId?.trim() || null,
     displayPhoneNumber: validacion.displayPhoneNumber,
     verifiedName: validacion.verifiedName,
-    coexistencia: verificacion.coexistencia,
+    coexistencia,
   });
   if (!guardado.ok) {
     // 409 solo para el conflicto real (número ya conectado a otro estudio);
@@ -100,18 +121,30 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: guardado.error }, { status: guardado.conflict ? 409 : 500 });
   }
 
+  // Registrar el número (o confirmar que ya lo está), para que pueda enviar sin que nadie entre en Meta.
+  const registro = verificacion.conectado ? await asegurarRegistro(sesion.studioId, { alConectar: true }) : 'no-aplica';
+  const avisoRegistro = registro === 'pendiente'
+    ? textoPendiente((await dbGetIntegracionConfig(sesion.studioId, 'WHATSAPP'))?.config ?? {})
+    : null;
+  // En coexistencia Meta exige pedirlo antes de 24 h (apagado de serie, ver `sincronizacionAutorizada`).
+  if (verificacion.conectado) await sincronizarCoexistencia(sesion.studioId);
+  const avisoSincronizacion = estadoCoexistencia((await dbGetIntegracionConfig(sesion.studioId, 'WHATSAPP'))?.config ?? {})?.texto ?? null;
+  // Las plantillas se crean solas en su cuenta. Si falla, se reintenta al abrir WhatsApp en Configuración.
+  if (verificacion.conectado) await sincronizarPlantillas(sesion.studioId);
+
+  const aviso = verificacion.aviso ?? avisoRegistro ?? avisoSincronizacion;
   const admin = getSupabaseAdmin();
   if (admin) {
-    await registrarSaludIntegracion(admin, sesion.studioId, 'WHATSAPP', verificacion.conectado
+    await registrarSaludIntegracion(admin, sesion.studioId, 'WHATSAPP', verificacion.conectado && !avisoRegistro && !avisoSincronizacion
       ? { ok: true }
-      : { ok: false, error: verificacion.aviso ?? 'Conexión sin verificar' });
+      : { ok: false, error: aviso ?? 'Conexión sin verificar' });
   }
 
   return NextResponse.json({
     ok: true,
-    connected: verificacion.conectado,
-    aviso: verificacion.aviso,
-    coexistencia: verificacion.coexistencia,
+    connected: verificacion.conectado && !avisoRegistro && !avisoSincronizacion,
+    aviso,
+    coexistencia,
     displayPhoneNumber: validacion.displayPhoneNumber,
     verifiedName: validacion.verifiedName,
   });

@@ -11,7 +11,7 @@ export default function Contenido() {
 
       <CausasComunes items={[
         'Está intentando entrar con un email distinto al que usó para reservar por primera vez.',
-        'Nunca ha puesto contraseña — necesita pedir el código de acceso por email, no adivinar una que no existe.',
+        'Nunca ha puesto contraseña: necesita pedir el código de acceso por email, no adivinar una que no existe.',
         'El correo con el código de acceso ha caído en spam.',
         'Está entrando en el portal de otro estudio (una URL parecida, pero de otro propietario de Centra).',
         'Tiene activada la verificación en dos pasos y ha perdido el acceso a su app de códigos y a su correo.',
@@ -19,7 +19,7 @@ export default function Contenido() {
 
       <ComoSolucionarlo>
         <p style={{ margin: '0 0 12px' }}>
-          Confirmá con ella el email exacto que usó al reservar — es la clave que la identifica, no su nombre.
+          Confirmá con ella el email exacto que usó al reservar: es la clave que la identifica, no su nombre.
         </p>
         <p style={{ margin: '0 0 12px' }}>
           Decile que escriba su email en la pantalla de acceso y pulse <strong>&ldquo;Seguir&rdquo;</strong>: le llega un
@@ -42,7 +42,7 @@ export default function Contenido() {
       </ComoSolucionarlo>
 
       <AyudaResultado>
-        Vos no podés crearle una contraseña ni entrar en su lugar — el acceso siempre lo termina de poner ella, por
+        Vos no podés crearle una contraseña ni entrar en su lugar: el acceso siempre lo termina de poner ella, por
         seguridad. Si el código nunca llega, revisá{' '}
         <Link href="/ayuda/problemas/no-llega-un-email" style={{ color: 'inherit', textDecoration: 'underline' }}>no llega un email</Link>.
       </AyudaResultado>
