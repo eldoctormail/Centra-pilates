@@ -6,6 +6,7 @@ import { LOCALE } from '../../../lib/locale.ts';
 import { conMoneda } from '../../../lib/moneda.ts';
 import { VistaDeLaUrl, useUrlSigueALaVista } from '@/components/layout/vista-de-la-url';
 import { Suspense, useState, useMemo, useEffect, useRef, useId, isValidElement, cloneElement, type ReactElement, type ReactNode, type ElementType, type MouseEvent } from 'react';
+import { asignableEnPanel } from '@/lib/planes/asignable';
 import { useSemaforoServidor } from '@/lib/hooks/use-semaforo-servidor';
 import { useCampoAsociado } from '@/components/ui/use-campo-asociado';
 import { useRouter } from 'next/navigation';
@@ -2390,7 +2391,7 @@ export default function Socios() {
                   onChange={(e) => setForm((f) => ({ ...f, planId: e.target.value }))}
                 >
                   <option value="">Sin plan</option>
-                  {planesTarifa.filter((p) => p.activo).map((p) => (
+                  {planesTarifa.filter(asignableEnPanel).map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.nombre} · {conMoneda(p.precio)}
                     </option>
@@ -2723,7 +2724,7 @@ export default function Socios() {
                 onChange={(e) => setAsignarPlanId(e.target.value)}
               >
                 <option value="">Seleccioná un plan…</option>
-                {planesTarifa.filter((p) => p.activo).map((p) => (
+                {planesTarifa.filter(asignableEnPanel).map((p) => (
                   <option key={p.id} value={p.id}>{p.nombre} · {conMoneda(p.precio)}</option>
                 ))}
               </select>

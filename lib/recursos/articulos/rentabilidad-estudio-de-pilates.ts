@@ -189,7 +189,7 @@ const articulo: Articulo = {
             '**Dejar tu sueldo fuera.** Un estudio que cubre gastos pero no te paga es un empleo sin sueldo.',
           ],
         },
-        { t: 'p', texto: 'Hacé la cuenta con los datos reales del último trimestre y repítela cada tres meses.' },
+        { t: 'p', texto: 'Hacé la cuenta con los datos reales del último trimestre y repetila cada tres meses. Si los tenés repartidos entre hojas y mensajes, un [programa de gestión para estudios de pilates](/soluciones/programa-de-gestion-para-estudio-de-pilates) te da juntos la ocupación, los ingresos y el margen por clase.' },
       ],
     },
   ],

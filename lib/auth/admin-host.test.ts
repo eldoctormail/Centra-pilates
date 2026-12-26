@@ -1,19 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { debeRedirigirPanelAAdmin, raizAdminVaALaWeb } from './admin-host.ts';
+import { debeRedirigirPanelAAdmin, raizDeAdmin } from './admin-host.ts';
+import { RUTA_CALLBACK_OAUTH } from '../oauth-state.ts';
 
-test('la raíz de admin.tentare.app lleva a la web pública', () => {
-  assert.equal(raizAdminVaALaWeb('admin.tentare.app', '/'), true);
-  assert.equal(raizAdminVaALaWeb('ADMIN.TENTARE.APP', '/'), true);
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Safari/605.1.15';
+
+test('admin.tentare.app a secas: en el teléfono es el panel; en la computadora, la web pública', () => {
+  assert.equal(raizDeAdmin('admin.tentare.app', '/', IPHONE), 'panel');
+  assert.equal(raizDeAdmin('ADMIN.TENTARE.APP:443', '/', IPHONE), 'panel');
+  assert.equal(raizDeAdmin('admin.tentare.app', '/', MAC), 'web');
+  assert.equal(raizDeAdmin('admin.tentare.app', '/', null), 'web');
 });
 
 test('no redirige rutas internas ni la home pública de Centra', () => {
-  assert.equal(raizAdminVaALaWeb('admin.tentare.app', '/login'), false);
-  assert.equal(raizAdminVaALaWeb('admin.tentare.app', '/configuracion'), false);
-  assert.equal(raizAdminVaALaWeb('www.tentare.app', '/'), false);
-  assert.equal(raizAdminVaALaWeb('tentare.app', '/'), false);
-  assert.equal(raizAdminVaALaWeb('admin.tentare.app.evil.test', '/'), false);
+  for (const [host, ruta] of [['admin.tentare.app', '/login'], ['admin.tentare.app', '/configuracion'], ['www.tentare.app', '/'], ['tentare.app', '/'], ['admin.tentare.app.evil.test', '/']]) {
+    for (const ua of [IPHONE, MAC]) assert.equal(raizDeAdmin(host, ruta, ua), null, host + ruta);
+  }
 });
 
 test('el login, el registro y todas las rutas del panel se sirven en admin', () => {
@@ -21,6 +25,14 @@ test('el login, el registro y todas las rutas del panel se sirven en admin', () 
     for (const path of ['/login', '/crear-estudio', '/invitacion', '/dashboard', '/interno', '/configuracion/apariencia', '/clientas/123', '/network/mensajes', '/manager/hoy', '/manager/clase/abc']) {
       assert.equal(debeRedirigirPanelAAdmin(host, path), true, `${host}${path}`);
     }
+  }
+});
+
+test('la vuelta de cada conexión OAuth llega al host donde el panel fijó la cookie', () => {
+  // Se comprueba contra las rutas reales: un proveedor nuevo que falte aquí no podría conectarse nunca.
+  for (const [proveedor, ruta] of Object.entries(RUTA_CALLBACK_OAUTH)) {
+    assert.equal(debeRedirigirPanelAAdmin('www.tentare.app', ruta), true, proveedor);
+    assert.equal(debeRedirigirPanelAAdmin('admin.tentare.app', ruta), false, proveedor);
   }
 });
 

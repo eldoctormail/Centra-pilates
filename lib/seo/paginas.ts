@@ -635,19 +635,19 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
   // competidor concreto — ver docs/SEO-AI-MASTERPLAN.md §28.
   ...([
     ['tentare-vs-mindbody', 'Mindbody', ['/funcionalidades/cobros-recurrentes', '/seguridad'],
-      'Mindbody publica desde 99 € al mes por ubicación; el resto de planes, a consultar. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
+      'Mindbody publica desde 99 € al mes por ubicación; el resto, a consultar. Centra es gratis hasta 150 reservas en 30 días, sin permanencia. Punto por punto.'],
     ['tentare-vs-bsport', 'bsport', ['/funcionalidades/sustituciones', '/funcionalidades/facturacion'],
       'bsport no publica precios: hay que pedir presupuesto. Comparalo con Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), función por función.'],
     ['tentare-vs-momence', 'Momence', ['/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
-      'Momence no publica precios: pedí hablar con ellos. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia): cobros y funciones, punto por punto.'],
+      'Momence no publica precios: pedí hablar con ellos. Centra es gratis hasta 150 reservas en 30 días, sin permanencia. Cobros y funciones, punto por punto.'],
     ['tentare-vs-timp', 'TIMP', ['/funcionalidades/sustituciones', '/funcionalidades/cobros-recurrentes'],
-      'TIMP publica desde 50 €/mes para un profesional (no consta si incluye IVA). Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
+      'TIMP publica desde 50 €/mes para un profesional (no consta si incluye IVA). Centra es gratis hasta 150 reservas en 30 días, sin permanencia. Punto por punto.'],
     ['tentare-vs-eversports', 'Eversports', ['/funcionalidades/cobros-recurrentes', '/funcionalidades/facturacion'],
-      'Eversports publica desde 33 €/mes (anual) o 41 €/mes (mensual), sin IVA y según reservas. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días), punto por punto.'],
+      'Eversports publica desde 33 €/mes (anual) o 41 €/mes (mensual), sin IVA y según reservas. Centra es gratis hasta 150 reservas en 30 días. Punto por punto.'],
     ['tentare-vs-lorari', 'Lorari', ['/funcionalidades/sustituciones', '/funcionalidades/facturacion'],
       'Lorari: 16 €/mes + IVA mes a mes, o 12 € pagando el año (hasta 50 alumnos). Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia).'],
     ['tentare-vs-bonsai', 'Bonsai', ['/funcionalidades/facturacion', '/funcionalidades/sustituciones'],
-      'Bonsai: plan gratis (con un 3 % extra por cobro) o desde 29 €/mes + IVA con pago anual. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
+      'Bonsai: plan gratis con un 3 % extra por cobro, o desde 29 €/mes + IVA con pago anual. Centra es gratis hasta 150 reservas en 30 días, sin permanencia.'],
     // Estos 5 no salieron de una lista genérica de "competidores conocidos"
     // como los 8 de arriba — son los que de verdad aparecen en el SERP español
     // para "gestión pilates"/"gestión centros de pilates", las 2 únicas
@@ -656,11 +656,11 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     // en su web pública — donde no se encontró un dato, la fila dice
     // "no encontrada"/"no especifica", nunca se asumió.
     ['tentare-vs-viday', 'ViDay', ['/funcionalidades/sustituciones', '/precios'],
-      'ViDay publica desde 39 €/mes (plan Individual), IVA no incluido. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
+      'ViDay publica desde 39 €/mes (plan Individual), IVA no incluido. Centra es gratis hasta 150 reservas en 30 días, sin permanencia. Punto por punto.'],
     ['tentare-vs-gesyoga', 'GesYoga', ['/funcionalidades/sustituciones', '/precios'],
-      'GesYoga publica desde 12 €/mes (plan Personal), IVA no incluido. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia): funciones y límites.'],
+      'GesYoga publica desde 12 €/mes (plan Personal), IVA no incluido. Centra es gratis hasta 150 reservas en 30 días, sin permanencia. Funciones y límites.'],
     ['tentare-vs-bookyway', 'BookyWay', ['/funcionalidades/sustituciones', '/funcionalidades/facturacion'],
-      'BookyWay no tiene suscripción: 1,50 € por usuario adicional tras 30 días. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia), punto por punto.'],
+      'BookyWay no tiene suscripción: 1,50 € por usuario adicional tras 30 días. Centra es gratis hasta 150 reservas en 30 días, sin permanencia. Punto por punto.'],
     ['tentare-vs-deporweb', 'DeporWeb', ['/funcionalidades/sustituciones', '/precios'],
       'DeporWeb no publica precios. Frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia): lugar por reformer, aforos y app con tu marca.'],
     ['tentare-vs-flowstark', 'Flowstark', ['/funcionalidades/sustituciones', '/precios'],
@@ -705,7 +705,7 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     path: '/comparativa/tentare-vs-glofox',
     titulo: '¿Glofox merece la pena? Precios y alternativa para Pilates',
     descripcion:
-      'Glofox: precio publicado (en dólares), permanencia, lugar por reformer y app con tu marca, frente a Centra (gratis hasta 150 reservas en los últimos 30 días, sin permanencia).',
+      'Glofox: precio publicado (en dólares), permanencia, lugar por reformer y app con tu marca. Centra es gratis hasta 150 reservas en 30 días, sin permanencia.',
     grupo: 'software',
     etiqueta: 'Centra vs Glofox',
     prioridad: 0.7,

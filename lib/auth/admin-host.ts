@@ -1,3 +1,5 @@
+import { esMovilDelEquipo } from '../gestion/direcciones.ts';
+
 const HOSTS_PUBLICOS_TENTARE = new Set(['tentare.app', 'www.tentare.app', 'app.tentare.app']);
 
 // Rutas servidas por `app/(dashboard)`. La ruta /network también sirve páginas
@@ -29,7 +31,18 @@ export function origenDeAcceso(appUrl: string): string {
   return appUrl.replace(/\/$/, '');
 }
 
-/** El panel y sus pantallas de acceso siempre viven en admin.tentare.app. */
+// Las vueltas de OAuth (Stripe, Google, Zoom, Klaviyo, SumUp). La cookie que liga el flujo al navegador la fija el panel en
+// admin y es host-only, pero la `redirect_uri` dada de alta en cada proveedor apunta a www (`NEXT_PUBLIC_APP_URL`): sin este
+// salto la cookie no llega y TODA conexión acaba en «Estado de conexión inválido o caducado».
+const VUELTAS_OAUTH = [
+  '/api/stripe/connect/callback',
+  '/api/integrations/google-calendar/callback',
+  '/api/integrations/zoom/callback',
+  '/api/integrations/klaviyo/callback',
+  '/api/integrations/sumup/callback',
+];
+
+/** El panel, sus pantallas de acceso y las vueltas de sus conexiones siempre viven en admin.tentare.app. */
 export function debeRedirigirPanelAAdmin(hostname: string, pathname: string): boolean {
   const host = hostname.toLowerCase().replace(/:\d+$/, '');
   if (!HOSTS_PUBLICOS_TENTARE.has(host)) return false;
@@ -39,14 +52,17 @@ export function debeRedirigirPanelAAdmin(hostname: string, pathname: string): bo
   // Centra Manager (la app del equipo) vive con el panel: la misma sesión y el mismo segundo
   // paso (/login, /verificar-acceso). Su portada pública, `/manager` a secas, se queda donde está.
   if (pathname.startsWith('/manager/')) return true;
+  if (VUELTAS_OAUTH.includes(pathname)) return true;
   return esRutaDelPanel(pathname)
     || RUTAS_DE_ACCESO.some(p => coincidePrefijo(pathname, p));
 }
 
 /**
- * La raíz del host admin (sin ruta del panel ni de acceso) lleva a la web pública. La sesión vive solo en `localStorage`,
- * así que el proxy no puede saber si hay sesión: quien quiera entrar al panel pulsa «Entrar» en la web.
+ * A dónde lleva la raíz del host admin; `null` si no lo es. En el teléfono, al panel (Marcos, 26-dic-2026), que sin sesión
+ * lleva a entrar. En el ordenador, a la web pública (Marcos, 21-dic-2026): la sesión vive solo en `localStorage`, así que el
+ * proxy no puede saber si la hay, y quien quiera entrar al panel pulsa «Entrar» en la web.
  */
-export function raizAdminVaALaWeb(hostname: string, pathname: string): boolean {
-  return hostname.toLowerCase().replace(/:\d+$/, '') === 'admin.tentare.app' && pathname === '/';
+export function raizDeAdmin(hostname: string, pathname: string, userAgent: string | null): 'panel' | 'web' | null {
+  if (hostname.toLowerCase().replace(/:\d+$/, '') !== 'admin.tentare.app' || pathname !== '/') return null;
+  return esMovilDelEquipo(userAgent) ? 'panel' : 'web';
 }

@@ -133,6 +133,7 @@ import type {
   RowNovedadesEstudio,
   RowFacturas,
   RowInstructores,
+  RowPlanesTarifa,
   RowMemberCredits,
   RowCondicionesSalud,
   RowReservas,
@@ -950,6 +951,7 @@ export async function fetchPublicStudioData(
     // como las de arriba (`estricto`): sin los tipos, un bono de Mat se vende
     // como «Para todas las clases» y se cachea así un minuto.
     const planesConTiposPub = await hidratarTiposDePlanes(admin as never, studioId, (planesRes.data ?? []).map(mapPlanTarifa), { estricto: true });
+    const planesPublicados = planesConTiposPub.filter((p) => p.activo && !p.archivadoEn);
 
     // La media por instructora, agregada AQUÍ y no en la pantalla: al kit le
     // llega la nota ya hecha con su número de valoraciones, y quien la pinta
@@ -1001,9 +1003,10 @@ export async function fetchPublicStudioData(
         const f = r as { dia_semana: number; abierto: boolean; hora_apertura: string | null; hora_cierre: string | null };
         return { diaSemana: f.dia_semana, abierto: f.abierto, horaApertura: f.hora_apertura, horaCierre: f.hora_cierre };
       }),
+      // Solo las publicadas: este catálogo lo recibe cualquiera. La de la clienta que no lo esté se añade fuera de la caché.
       // Oferta relámpago: `precio` es lo que se cobra HOY y `precioNormal` el de
       // siempre (lib/planes/oferta.ts). Al terminar, vuelve sola en la siguiente carga.
-      planesTarifa: planesConTiposPub.map((p) => paraCatalogoPublico(p, hoyEnEstudio())),
+      planesTarifa: planesPublicados.map((p) => paraCatalogoPublico(p, hoyEnEstudio())),
       videosOnDemand: (videosRes?.data ?? []).map(mapVideoOnDemand),
       rewardRules: reglasDeCreditosVivas ? (rewardRulesRes?.data ?? []).map(mapRewardRule) : [],
       rewardCatalog: (rewardCatalogRes?.data ?? []).map(mapRewardCatalogItem),
@@ -1037,7 +1040,7 @@ export async function fetchPublicStudioData(
       // `bloquesReservar` YA NO viven aquí — ver `camposLayout` más abajo,
       // construido con un `getLayout` pedido FUERA de este caché de 60s.
       planMasElegidoId: planMasElegido(
-        planesConTiposPub,
+        planesPublicados,
         (susPlanesRes.data ?? []).map(r => ({ planId: r.plan_id as string }) as Suscripcion),
       ),
       // P1 auditoría Momence: "Centra tiene el motor de sustituciones entero
@@ -1295,14 +1298,24 @@ export async function fetchPublicStudioData(
   const [susRes, resRes, recRes, credRes, histRes, redRes, achProgRes, chalProgRes, txRes, citasRes, plazasRes, favRes, retoRes, recupRes, peticionesRes, pausaRes] =
     lecturasDeLaSocia;
 
+  // Las tarifas que ELLA tiene y no están publicadas: la app saca de ahí el nombre y lo que cubre su cuota. Fuera de
+  // `conCacheCatalogo`, que es común a todo el estudio.
+  const publicados = new Set(base.planesTarifa.map((p) => p.id));
+  const idsPropios = [...new Set((susRes.data ?? []).map((s) => s.plan_id as string).filter((id) => id && !publicados.has(id)))];
+  const propiosRes = idsPropios.length > 0
+    ? await admin.from('planes_tarifa').select('*').eq('studio_id', studioId).in('id', idsPropios)
+    : { data: [] as RowPlanesTarifa[], error: null };
+  const planesPropios = await hidratarTiposDePlanes(admin as never, studioId, ((propiosRes.data ?? []) as RowPlanesTarifa[]).map(mapPlanTarifa), { estricto: true });
+
   // ⚠️ Si falla alguna de las lecturas de las que sale «no tiene nada» (suscripciones, reservas, clases fijas,
-  // recuperaciones, citas), se dice: la app daría la bienvenida —«Bienvenida a X», «Aún no has venido a ninguna clase»—
+  // recuperaciones, citas y sus tarifas sin publicar), se dice: la app daría la bienvenida —«Bienvenida a X», «Aún no has venido a ninguna clase»—
   // a una alumna de años por un 504 suelto (cada lectura se traga su error y devuelve una lista vacía). No cambia el modo
   // de fallo de nadie más: /reservar y el widget reciben lo de siempre. Una lectura nueva de la que salga «no tiene
   // nada» se añade a esta lista.
-  const lecturaIncompleta = [susRes, resRes, plazasRes, recupRes, citasRes].some((r) => r.error);
+  const lecturas = [susRes, resRes, plazasRes, recupRes, citasRes, propiosRes];
+  const lecturaIncompleta = lecturas.some((r) => r.error);
   if (lecturaIncompleta) {
-    reportDbError('[fetchPublicStudioData] lectura del cliente incompleta', [susRes, resRes, plazasRes, recupRes, citasRes].find((r) => r.error)?.error);
+    reportDbError('[fetchPublicStudioData] lectura del cliente incompleta', lecturas.find((r) => r.error)?.error);
   }
 
   // Quién cobra cada recibo que debe (Recibos de la app, 6-oct-2026; `lib/billing/cobro-recibo-alumna.ts`). Lo que hace
@@ -1356,6 +1369,7 @@ export async function fetchPublicStudioData(
 
   return {
     ...base,
+    planesTarifa: [...base.planesTarifa, ...planesPropios.map((p) => paraCatalogoPublico(p, hoyEnEstudio()))],
     socia: {
       socio: socioPropio(mapSocio(socioRow as RowSocios)),
       suscripciones: (susRes.data ?? []).map(mapSuscripcion),

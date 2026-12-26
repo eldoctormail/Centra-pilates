@@ -66,10 +66,11 @@ const SPECS_WEBKIT = [
   // «Descubrir» de la app Tentare: lo mismo, el primer contacto de quien la instala sin estudio.
   '**/app-descubrir.spec.ts', '**/app-gestion.spec.ts', '**/app-capa-global.spec.ts',
   // Tentare Manager: la app del equipo en el móvil (Fase 2, 21-dic-2026), pensada para correr en un WKWebView.
-  '**/manager.spec.ts',
+  '**/manager.spec.ts', '**/manager-es-el-panel.spec.ts',
   // Y lo que el equipo escribe desde el móvil, más un recorrido entero por rol. El escáner se queda en Chromium: su
   // cámara falsa es un lienzo.
   '**/manager-por-rol.spec.ts', '**/manager-altas-y-renovar.spec.ts', '**/manager-clase.spec.ts', '**/manager-lista-decidir.spec.ts',
+  '**/manager-configuracion.spec.ts',
   '**/reservar-acoplar-widget.spec.ts',
   // El formulario de contacto del estudio: público, y quien lo sufre roto es
   // alguien de fuera que escribe desde el móvil y, si no le funciona, no insiste.
@@ -141,6 +142,8 @@ const SPECS_WEBKIT = [
   // dominio y comprueba el código sola con la sexta cifra, que es justo lo que
   // un teclado de iPhone hace distinto. Coste: sumar por test en `timings-*` (PR).
   '**/alta-nueva-registro.spec.ts',
+  // Y con su piel de ahora, con la bienvenida: `inert`, animaciones y la hoja del móvil.
+  '**/alta-foco.spec.ts',
   // La home nueva (nov-2026): la cabecera de cristal que se encoge al bajar y se alarga al subir, el menú móvil y el héroe a 375 px. Pública,
   // y quien llega desde Google la mira casi siempre en un iPhone; lo que cambia de un motor a otro es justo lo que prueba —el
   // `backdrop-filter`, la rejilla que se pliega (1fr → 0fr), el scroll táctil y el rebote de iOS—. Todo local; el recorrido de enlaces

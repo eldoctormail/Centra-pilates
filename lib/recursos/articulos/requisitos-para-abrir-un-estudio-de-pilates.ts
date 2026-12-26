@@ -192,7 +192,7 @@ const articulo: Articulo = {
       bloques: [
         {
           t: 'p',
-          texto: 'Ningún trámite te obliga a tenerlo, pero desde la primera semana vas a necesitar [un sitio donde tus clientes reserven](/soluciones/programa-de-gestion-para-estudio-de-pilates), donde se cobren las cuotas y los packs y desde donde salgan las facturas. Con hojas de cálculo y WhatsApp funciona mientras tenés diez clientes; con cincuenta, se te comen las tardes.',
+          texto: 'Ningún trámite te obliga a tenerlo, pero desde la primera semana vas a necesitar [un sitio donde tus clientes reserven](/soluciones/programa-de-gestion-para-estudio-de-pilates), donde se cobren las cuotas y los packs y desde donde salgan las facturas. Con hojas de cálculo y WhatsApp funciona mientras tenés diez clientes; con cincuenta, se te comen las tardes. Para empezar sin gastar, compará primero el [software de pilates gratis](/recursos/software-pilates-gratis) y dónde está el límite de cada opción.',
         },
         {
           t: 'lista',

@@ -19,10 +19,13 @@ export async function generateMetadata({ params }: { params: Promise<{ categoria
   const { categoria: slug } = await params;
   const categoria = categoriaDe(slug);
   if (!categoria) return {};
+  const url = urlDe(`/ayuda/${categoria.slug}`);
   return {
     title: `${categoria.titulo} | Ayuda de Centra`,
     description: categoria.descripcion,
-    alternates: { canonical: urlDe(`/ayuda/${categoria.slug}`) },
+    alternates: { canonical: url },
+    // Sin esto heredaba el de la portada de la ayuda, con su dirección y su título.
+    openGraph: { siteName: 'Centra', type: 'website', title: `${categoria.titulo} | Ayuda de Centra`, description: categoria.descripcion, url },
   };
 }
 
