@@ -63,20 +63,8 @@ export function FranjaLogos({ logos }: { logos: readonly LogoCliente[] }) {
     // Sin frase encima (fundador, 20-oct-2026: «quita la frase»), como la franja de Mariana Tek;
     // el nombre de la sección queda para los lectores de pantalla.
     <section id="clientes" className="v7-logos" aria-label="Estudios que usan Centra">
-
-      <div className={marquesina ? 'v7-logos-carril v7-logos-marq' : 'v7-logos-carril'}>
-        <div className="v7-logos-pista" style={{ ['--n' as string]: logos.length * (2 * k) }}>
-          <ul className="v7-logos-lista">
-            {logos.map((l) => <Logo key={l.logoUrl} logo={l} decorativo={false} />)}
-          </ul>
-          {Array.from({ length: copias }, (_, i) => (
-            <ul key={i} className="v7-logos-lista v7-logos-copia" aria-hidden="true">
-              {logos.map((l) => <Logo key={l.logoUrl} logo={l} decorativo />)}
-            </ul>
-          ))}
-        </div>
-      </div>
-
+      {/* Los estilos van ANTES de la lista: con el HTML llegando por partes, la lista se pintaba un momento
+          sin ellos y la franja saltaba (CLS 0,0027). */}
       <style>{`
         .v7-logos { padding: clamp(36px,4.5vw,56px) clamp(20px,4vw,48px) clamp(4px,1vw,12px); }
         .v7-logos-t { margin: 0 0 clamp(16px,2vw,24px); text-align: center; font-size: 14px; font-weight: 700; line-height: 1.4;
@@ -114,6 +102,19 @@ export function FranjaLogos({ logos }: { logos: readonly LogoCliente[] }) {
           .v7-logos-item img { transition: none; }
         }
       `}</style>
+
+      <div className={marquesina ? 'v7-logos-carril v7-logos-marq' : 'v7-logos-carril'}>
+        <div className="v7-logos-pista" style={{ ['--n' as string]: logos.length * (2 * k) }}>
+          <ul className="v7-logos-lista">
+            {logos.map((l) => <Logo key={l.logoUrl} logo={l} decorativo={false} />)}
+          </ul>
+          {Array.from({ length: copias }, (_, i) => (
+            <ul key={i} className="v7-logos-lista v7-logos-copia" aria-hidden="true">
+              {logos.map((l) => <Logo key={l.logoUrl} logo={l} decorativo />)}
+            </ul>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

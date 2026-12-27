@@ -52,6 +52,7 @@ import {
   comoDecisionPropia, conReintentoPorInterbloqueo, consumoYaDecidido, descontarSesionDeReserva, devolucionPermitida, efectosTrasConsumo, esColumnaInexistente,
   ocupaPlaza, interpretarBonoDeReservarPlaza, sesionDescontada, type ConsumoBono,
 } from '@/lib/reservas/consumo-bono-reserva';
+import { desenlacesDeSusCanceladas } from '@/lib/reservas/desenlaces-de-la-socia';
 import { llamarCancelarReservasDeSesion, llamarCorregirAsistenciasDeSesion, llamarLiberarDerecho, type MotivoLiberacion } from '@/lib/reservas/liberacion';
 import { escribirRegistro } from '@/lib/reservas/escribir-registro';
 import { LEGAL } from '@/lib/legal-info';
@@ -78,6 +79,7 @@ import {
   clasificarCodigo, idReservaDeIntento, ocurrenciasDeLaFranja, resumirLote,
   type ResultadoOcurrencia, type SesionDeLaFranja,
 } from '@/lib/reservas/proximas-reglas';
+import { yaApuntada } from '../reservas/ya-apuntada.ts';
 import { bonoConsumible, bonoDevolvible, tieneEntitlementActivo, exigePlanAlReservar, avisaBonoAgotado, planLimitaSemanaDeClase, ERROR_SIN_PLAN, ERROR_BONO_NO_CUBRE, cuotaDeBajaParaEsaClase } from '@/lib/bono-logic';
 import type { CoberturaReserva } from '@/lib/student/cobertura-reserva';
 import { avisoRetirada, type reservasARetirarDePlaza } from '@/lib/plazas-fijas-retirada';
@@ -1366,6 +1368,13 @@ export async function fetchPublicStudioData(
     : { data: [] as never[] };
   const pasadas = (pasadasData ?? []).map(r => mapSesion({ ...r, notas: null, incidencia_texto: null }));
 
+  // Qué pasó con la sesión de las que canceló, solo de las que su app puede enseñar (su clase viaja arriba).
+  const visibles = new Set([...vigentes, ...pasadas.map(s => s.id)]);
+  const desenlaces = recupRes.error ? new Map<string, string>() : await desenlacesDeSusCanceladas(admin, {
+    studioId, socioId: sid,
+    reservaIds: (resRes.data ?? []).filter(r => r.estado === 'CANCELADA' && visibles.has(r.sesion_id as string)).map(r => r.id as string),
+    conRecuperacionSinDevolver: new Set((recupRes.data ?? []).filter(r => r.estado === 'USADA' && r.usada_en_reserva_id).map(r => r.usada_en_reserva_id as string)),
+  });
 
   return {
     ...base,
@@ -1373,7 +1382,7 @@ export async function fetchPublicStudioData(
     socia: {
       socio: socioPropio(mapSocio(socioRow as RowSocios)),
       suscripciones: (susRes.data ?? []).map(mapSuscripcion),
-      reservas: (resRes.data ?? []).map(mapReserva),
+      reservas: (resRes.data ?? []).map(mapReserva).map(r => (desenlaces.has(r.id) ? { ...r, desenlace: desenlaces.get(r.id) } : r)),
       sesionesPasadas: pasadas,
       recibos: misRecibos,
       // La renovación que no se va a cobrar sola (sin tarjeta guardada): su app le
@@ -3367,12 +3376,15 @@ export async function previsualizarReservaPublica(admin: SupabaseClient, p: {
 
   // Ya está en la espera de ESTA clase: no va a reservar, mira con qué entraría. Va antes del tope de reservas a la vez
   // (ese es para reservar) y del `ya-reservada`, que acababa en «sin datos» y la ficha afirmaba «Incluida en tu cuota».
-  const espera = !ev.puede && ev.codigo === 'ya-reservada' ? await esperaEnLaClase(admin, p.studioId, p.sesionId, p.socioId) : null;
+  // `evaluar_reserva` mira el plan antes que la reserva: con la última del bono ya gastada en ESTA clase dice «sin-plan».
+  const ya = !ev.puede && ev.codigo === 'sin-plan' ? await yaApuntada(admin, p) : null;
+  const espera = !ev.puede && (ev.codigo === 'ya-reservada' || ya) ? await esperaEnLaClase(admin, p.studioId, p.sesionId, p.socioId) : null;
   if (espera) {
     const aviso = await avisoDeEspera();
     const avisoEspera = aviso && espera === 'con-oferta' ? OFERTA_POR_ACEPTAR : aviso;
     return { puede: true, estado: 'LISTA_ESPERA', paga: { origen: 'ninguno' }, ...(avisoEspera ? { avisoEspera } : {}) };
   }
+  if (ya) return no(ya.codigo, ya.error);
   if (topes?.excede === 'max-simultaneas') return no('max-simultaneas', `Alcanzaste el máximo de ${reglas.maxSimultaneas} reservas activas`);
 
   if (!ev.puede) {
@@ -3549,6 +3561,8 @@ export async function crearReservaPublica(params: {
     if (exigirPlan && !tieneEntitlementActivo(
       params.socioId, (susRows ?? []).map(mapSuscripcion), planesGate, hoyEnEstudio(), tipoDeLaClase,
     ) && !(await tieneRecuperacionDisponible(admin, params.studioId, params.socioId))) {
+      const ya = await yaApuntada(admin, params);
+      if (ya) return ya;
       const tieneAlgunPlan = tieneEntitlementActivo(
         params.socioId, (susRows ?? []).map(mapSuscripcion), planesGate, hoyEnEstudio(),
       );
@@ -3687,6 +3701,8 @@ export async function crearReservaPublica(params: {
     // 20260918000000). Si la socia no tiene plan/bono activo que cubra esta
     // clase, la RPC lo detecta atomicamente y devuelve SIN_ENTITLEMENT.
     if (error.message.includes('SIN_ENTITLEMENT')) {
+      const ya = await yaApuntada(admin, params);
+      if (ya) return ya;
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'SIN_ENTITLEMENT' });
       return { error: ERROR_SIN_PLAN, codigo: 'sin-plan' as const };
     }
@@ -4894,7 +4910,9 @@ export async function aceptarOfertaListaEspera(params: {
         ? 'Ya tenés otra clase o turno a esa misma hora: no hemos podido confirmarte este lugar.'
         : resultado === 'SIN_ENTITLEMENT'
           ? 'Ya no tenés un plan o pack activo que cubra esta clase: no hemos podido confirmarte este lugar.'
-          : 'Ya alcanzaste el máximo de clases de tu plan esta semana: no hemos podido confirmarte este lugar.',
+          : resultado === 'LIMITE_MENSUAL' && sesionId
+            ? `${await mensajeLimiteMensual(admin, params.studioId, params.socioId, sesionId)}: no hemos podido confirmarte este lugar.`
+            : 'Ya alcanzaste el máximo de clases de tu plan esta semana: no hemos podido confirmarte este lugar.',
     };
   }
 
