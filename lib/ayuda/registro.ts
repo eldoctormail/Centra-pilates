@@ -86,9 +86,9 @@ export const TODOS_LOS_ARTICULOS: ArticuloAyuda[] = [
   {
     slug: 'crear-tu-cuenta', categoria: 'empezar', tipo: 'guia',
     titulo: 'Cómo crear tu cuenta y dar de alta tu estudio',
-    descripcion: 'Los tres pasos de /crear-estudio: nombre del estudio, tu plan y tu acceso. Sin tarjeta: empezás gratis en Founding Studio.',
-    terminos: ['registro', 'alta', 'prueba gratis', 'trial', 'gratis', 'primer acceso'],
-    actualizado: '2026-10-15',
+    descripcion: 'Tu correo, un código de 6 cifras y el nombre de tu estudio: en menos de un minuto estás dentro. Sin tarjeta: empezás gratis en Founding Studio.',
+    terminos: ['registro', 'alta', 'prueba gratis', 'trial', 'gratis', 'primer acceso', 'google', 'apple', 'código'],
+    actualizado: '2026-12-27',
     relacionados: ['empezar/configurar-tu-estudio', 'empezar/primera-semana-de-clases', 'pagos/prueba-de-7-dias'],
     estado: 'publicado',
   },

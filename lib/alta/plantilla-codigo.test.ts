@@ -29,13 +29,13 @@ test('la rama nueva: el código, los textos de la maqueta y NINGÚN enlace', () 
   assert.match(nueva, /\{\{ \.Token \}\}/);
   for (const texto of [
     'Te damos la bienvenida a Centra',
-    'escribe este código en la pantalla donde te registraste:',
+    'escribí este código en la pantalla donde te registraste:',
     'Caduca en 10 minutos',
     'Lo que viene después, en unos 10 minutos:',
     'Dónde está tu estudio y cuándo abre',
     'Tu primera clase, con su precio',
     'El enlace de la app de tus clientes, listo para mandar',
-    'Si no fuiste vos, ignora este correo: sin el código no se crea nada.',
+    'Si no fuiste vos, ignorá este correo: sin el código no se crea nada.',
     'te responde una persona',
     'Centra · Software para estudios de Pilates · Hecho en Argentina',
   ]) assert.ok(nueva.includes(texto), texto);

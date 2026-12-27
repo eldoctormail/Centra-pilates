@@ -294,7 +294,7 @@ export function correoCodigoCambioCuenta(p: { codigo: string; minutos: number; q
     parrafos: [`${parrafo} Caduca en ${p.minutos} minutos y solo sirve una vez.`],
     destacado: { titulo: 'Código', texto: legible },
     nota: p.que === 'email_nuevo'
-      ? 'Si no pediste vos este cambio, ignora este correo: sin el código no se cambia nada.'
+      ? 'Si no pediste vos este cambio, ignorá este correo: sin el código no se cambia nada.'
       : 'Si no lo pediste vos, ignora este correo y cambia tu contraseña: sin el código no se cambia nada. No compartas este código: nadie de Centra te lo pedirá nunca.',
     motivo: 'Te escribimos porque alguien ha pedido cambiar el acceso a tu cuenta de Centra.',
   });

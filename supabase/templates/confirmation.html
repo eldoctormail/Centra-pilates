@@ -8,7 +8,7 @@
   </head>
   <!-- Correo 1 del ALTA NUEVA (/crear-estudio, maqueta aprobada el 21-oct-2026,
        «09 · Correos»): la bienvenida ES el código. Solo lo recibe quien se da de
-       alta con `alta_nueva: true` en la metadata (app/crear-estudio/alta-nueva.tsx);
+       alta con `alta_nueva: true` en la metadata (app/crear-estudio/alta.tsx);
        el resto de altas del proyecto (equipo, clientes, Network, el alta de
        siempre) reciben la rama de abajo, la de siempre.
        Sin botón ni enlace (decisión 1 del fundador): los escáneres de correo
@@ -41,7 +41,7 @@
             <tr>
               <td style="padding-top:16px;">
                 <p style="margin:0; color:#3A3A34; font-family:'Plus Jakarta Sans', -apple-system, 'Segoe UI', Arial, sans-serif; font-size:16px; line-height:1.65;">
-                  Para abrir {{ with .Data.pending_studio }}{{ with .nombre }}<b>{{ . }}</b>{{ else }}tu estudio{{ end }}{{ else }}tu estudio{{ end }}, escribe este código en la pantalla donde te registraste:
+                  Para abrir {{ with .Data.pending_studio }}{{ with .nombre }}<b>{{ . }}</b>{{ else }}tu estudio{{ end }}{{ else }}tu estudio{{ end }}, escribí este código en la pantalla donde te registraste:
                 </p>
               </td>
             </tr>
@@ -76,7 +76,7 @@
             <tr>
               <td style="padding-top:20px;">
                 <p style="margin:0; color:#5E6670; font-family:'Plus Jakarta Sans', -apple-system, 'Segoe UI', Arial, sans-serif; font-size:13.5px; line-height:21px;">
-                  Si no fuiste vos, ignora este correo: sin el código no se crea nada.
+                  Si no fuiste vos, ignorá este correo: sin el código no se crea nada.
                 </p>
               </td>
             </tr>
