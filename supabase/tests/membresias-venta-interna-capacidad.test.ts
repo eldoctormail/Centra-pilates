@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {
   clienteAdminLocal, clienteAnonLocal, crearSocia, crearStudioConPropietaria, limpiarFixtures, zonaDelEstudio, type StudioFixture,
 } from '../../lib/db/rls-test-helpers.ts';
+import { ZONA_HORARIA } from '../../lib/zona-horaria.ts';
 
 const admin = clienteAdminLocal();
 let n = 0;
@@ -13,7 +14,9 @@ const meter = async (tabla: string, fila: Record<string, unknown>) => {
   const { error } = await admin.from(tabla).insert(fila);
   assert.ok(!error, `${tabla}: ${error?.message}`);
 };
-const dia = (mas: number) => new Date(Date.now() + mas * 86_400_000).toISOString().slice(0, 10);
+// El día del ESTUDIO, no el de UTC: de 21 a 24 h de Argentina UTC ya va por mañana, la cuota acababa un día tarde y pisaba
+// la ventana de la renovación (CAPACIDAD_LLENA de más).
+const dia = (mas: number) => new Date(Date.now() + mas * 86_400_000).toLocaleDateString('sv-SE', { timeZone: ZONA_HORARIA });
 
 async function conEstudio(prueba: (s: StudioFixture) => Promise<void>) {
   const s = await crearStudioConPropietaria(admin);

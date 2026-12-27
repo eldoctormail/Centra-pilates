@@ -53,6 +53,8 @@ import { hoyEnEstudio } from '../utils.ts';
 import type { PlanTarifa } from '../types.ts';
 import { compraPagaLaClase, MENSAJES_PLAZA } from '../reservas/plaza-antes-de-cobrar.ts';
 import { cubreEnCompra } from '@/lib/tipos-clase/taller';
+import { caducaAntesDeLaClase } from '@/lib/bono-logic';
+import { avisosDeEsperaActivos, cuotaSinPlaza } from '@/lib/cuotas/espera';
 export { caducidadDeCompra } from './caducidad.ts';
 
 export type Rechazo = { status: number; error: string; codigo?: string; necesitaRegistro?: boolean; posicionEspera?: number };
@@ -196,7 +198,26 @@ export async function decidirCompraDePlan(
       conCompra: compraPagaLaClase({ tipo: plan.tipo as string, sesiones: plan.sesiones as number | null }),
     });
     if (!clase.ok) return { ok: false, rechazo: clase.rechazo };
+    // I-040, como en Stripe: lo que caduca antes del día de la clase no se cobra para ella.
+    if (caducaAntesDeLaClase({ tipo: plan.tipo as string, validezDias: plan.validez_dias as number | null }, clase.inicio)) {
+      return { ok: false, rechazo: { status: 409, error: 'Eso vencería antes del día de esta clase, así que no se puede comprar para ella. No te hemos cobrado nada.', codigo: 'caduca-antes' } };
+    }
     cierreClase = clase.cierre;
+  }
+
+  // Cuota completa (I-048): Mercado Pago no aparta la plaza al abrir el pago, así que se mira antes de cobrar. Si no se
+  // puede saber, se sigue (lo mismo que hace el catálogo).
+  if (plan.tipo === 'MENSUAL') {
+    const llena = await cuotaSinPlaza(admin, p.studioId, p.planId).catch((e: unknown) => {
+      console.error('[mercadopago/compra] no se pudo mirar la plaza de la cuota', p.planId, e);
+      return false;
+    });
+    if (llena) {
+      return { ok: false, rechazo: {
+        status: 409, error: 'Esta cuota está completa: ahora no quedan lugares. No te hemos cobrado nada.', codigo: 'CUPO_ALTAS_LLENO',
+        ...(avisosDeEsperaActivos() ? { espera: true as const } : {}),
+      } };
+    }
   }
 
   // Clase de prueba: sin clase concreta no se vende (es la regla de los dos checkouts).
@@ -286,7 +307,7 @@ export async function decidirCompraDePlan(
 async function comprobarClase(
   admin: SupabaseClient,
   p: { studioId: string; planId: string; socioId: string | null; email: string | null; sesionId: string; spotId: string | null; conCompra: boolean },
-): Promise<{ ok: true; cierre: Date } | { ok: false; rechazo: Rechazo }> {
+): Promise<{ ok: true; cierre: Date; inicio: string } | { ok: false; rechazo: Rechazo }> {
   const no = (status: number, error: string, codigo?: string) => ({ ok: false as const, rechazo: { status, error, ...(codigo ? { codigo } : {}) } });
   const { data: sesion, error } = await admin
     .from('sesiones').select('inicio, cancelada, tipo_clase_id, precio_puntual')
@@ -337,7 +358,7 @@ async function comprobarClase(
   const cierre = await cierreDeReserva(admin, { studioId: p.studioId, tipoClaseId, inicioISO: inicio });
   const caducidad = caducidadDeCompra(cierre, Date.now());
   if (!caducidad.ok) return no(409, caducidad.error, caducidad.codigo);
-  return { ok: true, cierre };
+  return { ok: true, cierre, inicio };
 }
 
 /**
