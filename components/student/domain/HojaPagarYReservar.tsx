@@ -1,5 +1,7 @@
 'use client';
 
+import { condicionesAceptadas, MENSAJE_CONDICIONES } from '@/lib/student/condiciones-pendientes';
+import { useCondicionesAlAbrir } from '@/components/student/CondicionesPendientes';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { textoEsperaConBono } from '@/lib/student/texto-espera';
 import Link from 'next/link';
@@ -112,6 +114,8 @@ export function HojaPagarYReservar({
   const conMercadoPago = pasarelaEsMercadoPago();
   // Con Mercado Pago: desde que pulsa hasta que el navegador se va a Checkout Pro.
   const [yendoAMercadoPago, setYendoAMercadoPago] = useState(false);
+  // De vuelta de Mercado Pago ya está pagado: se espera el desenlace, no se vuelven a pedir.
+  const condicionesListas = useCondicionesAlAbrir(onCerrar, !compraMercadoPago);
   const [estado, setEstado] = useState<Fase>({ fase: 'comprobando' });
   const [elegida, setElegida] = useState<string | null>(null);
   const [acepta, setAcepta] = useState(false);
@@ -272,6 +276,7 @@ export function HojaPagarYReservar({
   // La prueba gratis (P07) no pasa por Stripe: la reserva de siempre con `pruebaPlanId`.
   const reservarGratis = useCallback(async (op: OpcionDeClase, opciones: OpcionDeClase[], espera?: Espera) => {
     setFallo(null);
+    if (!(await condicionesAceptadas())) { setFallo(MENSAJE_CONDICIONES); return; }
     setEstado({ fase: 'preparando', opciones, espera });
     const g = await reservarPruebaGratis({ studioId, sesionId: clase.id, spotId, pruebaPlanId: op.planId });
     if (!viva.current) return;
@@ -402,6 +407,8 @@ export function HojaPagarYReservar({
     const t = tarjeta.current;
     if (!op || !opciones || !t || pulsado.current) return;
     pulsado.current = true;
+    // Antes de tapar la pantalla con «Compra en curso»: la hoja de condiciones tiene que verse, y sin respuesta no se cobra.
+    if (!(await condicionesAceptadas())) { pulsado.current = false; setFallo(MENSAJE_CONDICIONES); return; }
     setPagandoTarjeta(true);
     setFallo(null);
     // Hasta aquí no ha salido ningún cargo: si algo falla antes, se puede decir.
@@ -462,6 +469,8 @@ export function HojaPagarYReservar({
     if (!op || !opciones || pulsado.current) return;
     if (espera) { if (hrefComprar) (window.top ?? window).location.assign(hrefComprar); return; }
     pulsado.current = true;
+    // Antes de tapar la hoja con «Yendo a Mercado Pago», como con tarjeta.
+    if (!(await condicionesAceptadas())) { pulsado.current = false; setFallo(MENSAJE_CONDICIONES); return; }
     setYendoAMercadoPago(true);
     setFallo(null);
     try {
@@ -539,7 +548,7 @@ export function HojaPagarYReservar({
       )}
       <div className="reserva__pie-fila">
         <span className="reserva__precio t-num">{op.gratis ? 'Gratis' : euros(totalVisto)}</span>
-        {conCobro && !esCuota && (
+        {conCobro && !esCuota && condicionesListas && (
           <div className="reserva__cartera" data-oculta={enCartera ? undefined : ''}>
             <PagoExpres
               // Con otro importe, otro Elements: el de Apple Pay enseña el que ve en pantalla.
