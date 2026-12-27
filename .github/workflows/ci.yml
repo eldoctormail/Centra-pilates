@@ -230,7 +230,8 @@ jobs:
     name: RLS — base de datos real
     needs: [calidad-tipos, calidad-lint, calidad-test]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 25 y no 15: con un runner lento el job llegó a 15:02 y main quedó en rojo sin que fallara nada (27-dic-2026).
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
 
@@ -337,11 +338,9 @@ jobs:
             -e '/^grant execute on function public\.reservar_plaza(text, text, text, text, boolean, boolean, text, boolean, boolean) to service_role, postgres;$/d' \
             supabase/migrations/20260919074101_reservar_plaza_una_sola_firma_y_entitlement_sin_js.sql
 
-      # `--no-seed` en el `db reset` de abajo NO basta: en un volumen nuevo
-      # (como el de este runner, siempre), `supabase start` YA siembra
-      # `supabase/seed.sql` en su primer arranque, antes de que el `db reset`
-      # de después llegue a ejecutarse — comprobado, sigue fallando igual con
-      # el flag puesto. Apartar el fichero es lo único que de verdad lo evita.
+      # En un volumen nuevo (como el de este runner, siempre), `supabase start`
+      # siembra `supabase/seed.sql` en su primer arranque. Apartar el fichero es
+      # lo único que de verdad lo evita.
       # Solo en el checkout efímero de este job, igual que los reordenamientos
       # de arriba.
       - name: Apartar el seed de desarrollo antes de arrancar (solo para este job)
@@ -349,23 +348,13 @@ jobs:
 
       # Arranca Postgres + GoTrue (Auth) + PostgREST + Kong (API Gateway) reales
       # en Docker, dentro del propio runner — nunca contra dwqvdycjcffqwfkzapvi.
+      #
+      # En un runner el volumen es siempre nuevo, así que `start` YA aplica
+      # TODAS las migraciones de `supabase/migrations/` desde cero, y falla si
+      # alguna no entra. El original hacía además un `db reset --no-seed` después:
+      # las volvía a aplicar enteras (de 2 a 5 minutos) para llegar a lo mismo.
       - name: Arrancar Supabase local
         run: supabase start
-
-      # `start` puede reaprovechar un volumen ya inicializado; `reset` aplica
-      # TODAS las migraciones de `supabase/migrations/` desde cero, así que el
-      # estado de partida es siempre el mismo sin depender de qué haya hecho
-      # `start` por su cuenta. Es también la primera vez que las ~700
-      # migraciones de este repo se EJECUTAN de verdad en vez de solo leerse
-      # (scripts/gen-db-types.py, en `calidad-tipos`, solo las parsea) — si
-      # alguna asume un estado intermedio que ya no existe al recorrerlas
-      # todas de un tirón, es aquí donde se ve (5 casos encontrados y
-      # corregidos SOLO para este job, ver los pasos de arriba).
-      #
-      # `--no-seed` por cinturón y tirantes: el fichero ya está apartado (paso
-      # de arriba), así que aquí no hay nada que sembrar de todos modos.
-      - name: Aplicar migraciones desde cero (sin el seed de desarrollo)
-        run: supabase db reset --no-seed
 
       # Nombres propios (`SUPABASE_LOCAL_*`), no `NEXT_PUBLIC_SUPABASE_URL`:
       # ese ya lo usan (con valores dummy) el resto de jobs de este workflow, y
