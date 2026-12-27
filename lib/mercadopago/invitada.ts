@@ -9,6 +9,10 @@
 //   · Lo demás (origen del enlace, sesión del widget, «información adicional»)
 //     solo se guarda si tiene forma; si no, se descarta.
 import { telefonoValido } from '../csv.ts';
+import {
+  altaSinPoderDecidir, comprobarEdadAlta, MENSAJE_EDAD_NO_DECLARADA, MENSAJE_MENOR, MENSAJE_POLITICA_NO_DISPONIBLE, type PoliticaDatos,
+} from '../politica-datos.ts';
+import { decidirAltaDeMenor, MENSAJE_AUTORIZACION_NO_DISPONIBLE } from '../menores/autorizacion-tutor.ts';
 
 export const EMAIL_INVITADA = /^[^\s@%_]+@[^\s@%_]+\.[^\s@%_]+$/;
 const ORIGEN_VALIDO = /^[A-Za-z0-9_-]{1,40}$/;
@@ -54,4 +58,21 @@ export function leerDatosInvitada(b: Record<string, unknown>):
       },
     },
   };
+}
+
+/**
+ * ¿La política de menores del estudio impide vender a esta ficha nueva? Mismas reglas, códigos y orden que
+ * `/api/public/checkout-embebido`. `null` = puede pagar. Quien ya tiene ficha no pasa por aquí.
+ */
+export function rechazoPorEdadInvitada(
+  politica: PoliticaDatos, d: { fechaNacimiento: string | null; mayorDeEdad?: unknown }, hoy: Date | string,
+): { status: number; error: string; codigo: string } | null {
+  const edad = comprobarEdadAlta(politica, d, hoy, true);
+  if (edad === 'MENOR') return { status: 422, error: MENSAJE_MENOR, codigo: 'MENOR_DE_EDAD' };
+  if (altaSinPoderDecidir(politica, d, hoy)) return { status: 503, error: MENSAJE_POLITICA_NO_DISPONIBLE, codigo: 'POLITICA_NO_DISPONIBLE' };
+  if (!decidirAltaDeMenor(politica, d.fechaNacimiento, null, hoy).ok) {
+    return { status: 422, error: MENSAJE_AUTORIZACION_NO_DISPONIBLE, codigo: 'AUTORIZACION_TUTOR_REQUERIDA' };
+  }
+  if (edad === 'EDAD_NO_DECLARADA') return { status: 422, error: MENSAJE_EDAD_NO_DECLARADA, codigo: 'EDAD_NO_DECLARADA' };
+  return null;
 }

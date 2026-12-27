@@ -2,7 +2,8 @@
 // formato de la referencia de una tarjeta regalo.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { leerDatosInvitada } from './invitada.ts';
+import { leerDatosInvitada, rechazoPorEdadInvitada } from './invitada.ts';
+import { POLITICA_POR_DEFECTO, POLITICA_SI_FALLA_LA_LECTURA } from '../politica-datos.ts';
 import { esIdRegalo, leerReferencia, nuevoIdRegalo, referenciaDeRegalo } from './referencia.ts';
 
 const base = { socioEmail: ' Ana@Example.com ', socioNombre: ' Ana Pérez ', socioTelefono: '600 111 222' };
@@ -52,4 +53,27 @@ test('referencia de regalo: ida y vuelta, e id con forma', () => {
   for (const x of ['mpc_' + 'a'.repeat(32), 'mpr_', 'mpr_' + 'G'.repeat(32), 'cs_test_1']) assert.equal(esIdRegalo(x), false, x);
   assert.equal(leerReferencia('tentare:regalo:st1'), null);
   assert.throws(() => referenciaDeRegalo('st1', 'a:b'));
+});
+
+test('invitada: la política de menores se mira antes de cobrar, igual que con Stripe', () => {
+  const hoy = '2026-12-27';
+  const menor = '2014-05-01';
+  const adulta = '1990-05-01';
+  const codigo = (politica: Partial<typeof POLITICA_POR_DEFECTO>, d: { fechaNacimiento: string | null; mayorDeEdad?: unknown }) =>
+    rechazoPorEdadInvitada({ ...POLITICA_POR_DEFECTO, ...politica }, d, hoy)?.codigo ?? null;
+
+  assert.equal(codigo({}, { fechaNacimiento: menor }), null, 'sin política, como siempre');
+  assert.equal(codigo({ bloquearMenores: true }, { fechaNacimiento: menor }), 'MENOR_DE_EDAD');
+  assert.equal(codigo({ bloquearMenores: true }, { fechaNacimiento: null }), 'EDAD_NO_DECLARADA');
+  assert.equal(codigo({ bloquearMenores: true }, { fechaNacimiento: null, mayorDeEdad: true }), null);
+  assert.equal(codigo({ bloquearMenores: true }, { fechaNacimiento: adulta }), null);
+  assert.equal(codigo({ exigirAutorizacionTutor: true }, { fechaNacimiento: menor }), 'AUTORIZACION_TUTOR_REQUERIDA');
+  assert.equal(codigo({ exigirAutorizacionTutor: true }, { fechaNacimiento: null }), null);
+});
+
+test('invitada: si no se puede leer la política, solo paga quien consta que es adulta', () => {
+  const r = (d: { fechaNacimiento: string | null; mayorDeEdad?: unknown }) => rechazoPorEdadInvitada(POLITICA_SI_FALLA_LA_LECTURA, d, '2026-12-27');
+  assert.deepEqual([r({ fechaNacimiento: null })?.status, r({ fechaNacimiento: '2014-05-01' })?.status], [503, 503]);
+  assert.equal(r({ fechaNacimiento: '1990-05-01' }), null);
+  assert.equal(r({ fechaNacimiento: null, mayorDeEdad: true }), null);
 });
