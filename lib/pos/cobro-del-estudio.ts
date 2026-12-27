@@ -8,6 +8,7 @@ import { clienteSumup, proveedorDeReferencia, sumupPuedeCobrarAqui, type Cliente
 import { urlDeAviso } from './sumup-aviso.ts';
 import { crearProveedorSumup, yaNoEsDelMostrador } from './terminal-sumup.ts';
 import { tokenSumup } from './sumup-oauth.ts';
+import { bloqueoPorModoPrueba } from '../payments/modo-prueba.ts';
 import { crearProveedorQrMp } from './terminal-mercadopago.ts';
 import { configDelEstudio, MercadoPagoNoDisponible } from '@/lib/mercadopago/cuenta';
 import { esCajaExternaValida } from '@/lib/mercadopago/qr-caja';
@@ -152,6 +153,9 @@ export async function cuentaSumupDelEstudio(studioId: string):
 export async function prepararCobroNuevo(
   admin: SupabaseClient, studioId: string, metodo: MetodoPago, o: { origen: string },
 ): Promise<CobroPreparado> {
+  // Con el modo de prueba activado no se EMPIEZA ningún cobro. Consultar, cancelar y devolver siguen funcionando.
+  const enPrueba = await bloqueoPorModoPrueba(admin, studioId);
+  if (enPrueba) return { ok: false, status: 409, motivo: enPrueba };
   if (metodo === 'MERCADOPAGO') return cobroMercadoPago(admin, studioId, { exigirCaja: true });
   if (metodo === 'DATAFONO') {
     const { data, error } = await admin.from('studios').select('sumup_reader_id').eq('id', studioId).maybeSingle();

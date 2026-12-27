@@ -43,6 +43,9 @@ export interface ProductoFisicoTienda {
 
 export interface ProductoTienda {
   id: string;
+  /** Cuota sin plaza ahora mismo, y si admite lista de espera (lo dice el servidor). */
+  agotada?: boolean;
+  conEspera?: boolean;
   familia: FamiliaProducto;
   nombre: string;
   descripcion: string | null;
@@ -104,6 +107,8 @@ export interface ProductoTienda {
 }
 
 export interface PlanTienda {
+  agotada?: boolean;
+  conEspera?: boolean;
   repartoSesiones?: { sesiones: number; tipos: string[] }[] | null;
   id: string;
   nombre: string;
@@ -214,6 +219,7 @@ export function catalogoTienda(
         ...(familia === 'suscripcion' && p.repartoSesiones?.length ? { reparto: p.repartoSesiones } : {}),
         // Un plan no tiene foto: lo que se vende es lo que incluye, no una imagen.
         imagenUrl: null,
+        ...(p.agotada ? { agotada: true, conEspera: p.conEspera === true } : {}),
       }];
     });
 
@@ -374,6 +380,8 @@ export function precioDeTienda(p: ProductoTienda): string {
  */
 export function textoBotonCompra(p: ProductoTienda): string | null {
   if (p.familia === 'producto') return null;
+  // Sin plaza no hay botón de pago; solo apuntarse, si hay avisos (I-048).
+  if (p.agotada) return p.conEspera ? 'Avisarme cuando haya lugar' : null;
   return `${p.familia === 'suscripcion' ? 'Contratar' : 'Comprar'} · ${precioDeTienda(p)}`;
 }
 

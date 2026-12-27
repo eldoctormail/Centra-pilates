@@ -337,6 +337,38 @@ test('2c · Tienda: pagar una clase suelta', { skip: omitir }, async () => {
   assert.equal(params.amount, 1500);
 });
 
+// I-040: nada que caduque antes del día de la clase se ofrece ni se cobra para ella.
+for (const [ruta, extra] of [
+  ['checkout-embebido', {}],
+  ['checkout', { socioEmail: USUARIO.email, bizum: true, origen: 'portal' }],
+] as const) {
+  test(`2c-${ruta} · una suelta que caduca antes de la clase no se cobra; si llega al día, sí`, { skip: omitir }, async () => {
+    for (const [validez_dias, esperado] of [[1, 409], [3, 200]] as const) {
+      const inicio = new Date(Date.now() + 3 * 86_400_000).toISOString();
+      const db = baseEstudio({
+        planes_tarifa: PLANES.map(x => (x.id === 'plan-suelta' ? { ...x, validez_dias } : x)),
+        sesiones: [{ id: 'ses-caduca', studio_id: STUDIO, inicio, cancelada: false, tipo_clase_id: 'tc-1', precio_puntual: null, capacidad: 10 }],
+        plan_tipos_clase: [],
+      }, {}, { evaluar_reserva: evaluarSinPlanConSitio });
+      preparar(db);
+      retocar((p, j) => (p.ruta === `/v1/accounts/${CUENTA}` ? { ...j, capabilities: { ...(j.capabilities as object), bizum_payments: 'active' } } : undefined));
+      const { POST } = ruta === 'checkout'
+        ? await import('../../app/api/stripe/checkout/route.ts')
+        : await import('../../app/api/public/checkout-embebido/route.ts');
+      const r = await llamar(POST as Manejador, ruta === 'checkout' ? '/api/stripe/checkout' : '/api/public/checkout-embebido', {
+        method: 'POST', body: { studioId: STUDIO, planId: 'plan-suelta', socioId: SOCIA, sesionId: 'ses-caduca', aceptaCondiciones: true, ...extra }, headers: BEARER,
+      });
+      sinRechazos(r, db);
+      assert.equal(r.status, esperado, contexto(r, db));
+      const cobros = [...peticiones('POST', '/v1/payment_intents'), ...peticiones('POST', '/v1/checkout/sessions')];
+      if (esperado === 409) {
+        assert.equal(r.json.codigo, 'caduca-antes');
+        assert.equal(cobros.length, 0, 'sin ningún cobro creado');
+      } else assert.equal(cobros.length, 1, contexto(r, db));
+    }
+  });
+}
+
 test('2d · Tienda: pagar con Bizum (Checkout de Stripe con tarjeta y Bizum)', { skip: omitir }, async () => {
   const db = baseEstudio({ planes_tarifa: PLANES });
   preparar(db);
@@ -384,30 +416,57 @@ test('2aa · Bizum de una clase: tras 5 sesiones ya cerradas del mismo intento, 
 });
 
 /** Bizum de una clase con un Stripe que recuerda: misma clave → la sesión de antes; su estado, el de ahora. */
-async function bizumDeClaseConMemoria(claseId: string) {
+async function bizumDeClaseConMemoria(claseId: string, compra: { planId?: string; conFicha?: boolean; matriculaGratis?: boolean } = {}) {
+  const { planId = 'plan-suelta', conFicha = true, matriculaGratis = false } = compra;
+  // Cada vez que se devuelve una plaza de matrícula gratis: con la clave de una sesión o sin clave.
+  const devueltas: string[] = [];
   const inicio = new Date(Date.now() + 3 * 86_400_000).toISOString();
   const db = baseEstudio({
-    planes_tarifa: PLANES,
+    planes_tarifa: [...PLANES, { ...PLANES[2], id: 'plan-puntual', tipo: 'PUNTUAL' }].map(x => (matriculaGratis ? { ...x, matricula: 30 } : x)),
     sesiones: [{ id: claseId, studio_id: STUDIO, inicio, cancelada: false, tipo_clase_id: 'tc-1', precio_puntual: null, capacidad: 10 }],
     plan_tipos_clase: [],
-  }, {}, { evaluar_reserva: evaluarSinPlanConSitio });
+  }, {}, {
+    evaluar_reserva: evaluarSinPlanConSitio,
+    reservar_matricula: () => ({ data: 0, error: null }),
+    liberar_cupo_matricula: () => { devueltas.push('sin clave'); return { data: null, error: null }; },
+    liberar_cupo_matricula_una_vez: (a: Record<string, unknown>) => { devueltas.push(String(Object.values(a).find(v => String(v).startsWith('cs_')))); return { data: true, error: null }; },
+  });
   preparar(db);
   retocar((p, j) => (p.ruta === `/v1/accounts/${CUENTA}` ? { ...j, capabilities: { ...(j.capabilities as object), bizum_payments: 'active' } } : undefined));
   const porClave = new Map<string, string>();
   const estados = new Map<string, 'open' | 'expired' | 'complete'>();
+  // Lo que Stripe enseña al LISTAR: la metadata y el correo con los que se creó cada sesión.
+  const creadas = new Map<string, { metadata: Record<string, string>; customer_email: string | null }>();
+  const lista = { vacia: false };
+  const alCrear: { antes?: () => void } = {};
   retocar((p, j) => {
+    if (p.metodo === 'GET' && p.ruta === '/v1/checkout/sessions') {
+      const status = p.params.get('status');
+      const data = lista.vacia ? [] : [...estados].filter(([, e]) => e === status)
+        .map(([id]) => ({ id, object: 'checkout.session', status, payment_status: status === 'complete' ? 'paid' : 'unpaid', ...creadas.get(id) }));
+      return { ...j, data, has_more: false };
+    }
     const id = p.ruta.split('/')[4];
     if (p.metodo === 'GET' && id && estados.has(id)) return { ...j, id, url: `https://checkout.stripe.com/${id}`, status: estados.get(id), payment_status: estados.get(id) === 'complete' ? 'paid' : 'unpaid' };
+    if (p.metodo === 'POST' && id && estados.has(id) && p.ruta.endsWith('/expire')) {
+      estados.set(id, 'expired');
+      return { ...j, id, status: 'expired', payment_status: 'unpaid' };
+    }
     if (p.metodo !== 'POST' || p.ruta !== '/v1/checkout/sessions') return undefined;
+    alCrear.antes?.();
     const antes = porClave.get(p.idempotencia!);
     const sesion = antes ?? `cs_test_ArnesG${porClave.size + 1}`;
     porClave.set(p.idempotencia!, sesion);
-    if (!antes) estados.set(sesion, 'open');
+    if (!antes) {
+      estados.set(sesion, 'open');
+      const metadata = Object.fromEntries([...p.params].flatMap(([k, v]) => (/^metadata\[(.+)\]$/.test(k) ? [[k.slice(9, -1), v]] : [])));
+      creadas.set(sesion, { metadata, customer_email: p.params.get('customer_email') });
+    }
     return { ...j, id: sesion, status: 'open', url: `https://checkout.stripe.com/${sesion}`, ...(antes ? { __repetida: true } : {}) };
   });
   const { POST } = await import('../../app/api/stripe/checkout/route.ts');
   const pedir = () => llamar(POST as Manejador, '/api/stripe/checkout', {
-    method: 'POST', body: { studioId: STUDIO, planId: 'plan-suelta', socioId: SOCIA, socioEmail: USUARIO.email, sesionId: claseId, bizum: true, aceptaCondiciones: true, origen: 'portal' }, headers: BEARER,
+    method: 'POST', body: { studioId: STUDIO, planId, ...(conFicha ? { socioId: SOCIA } : {}), socioEmail: conFicha ? USUARIO.email : 'sin.ficha@example.com', sesionId: claseId, bizum: true, aceptaCondiciones: true, origen: 'portal' }, headers: conFicha ? BEARER : {},
   });
   /** Pide y abandona: `n` sesiones cerradas del mismo intento. */
   const cerradas = async (n: number) => {
@@ -417,7 +476,9 @@ async function bizumDeClaseConMemoria(claseId: string) {
       for (const [s, e] of estados) if (e === 'open') estados.set(s, 'expired');
     }
   };
-  return { db, pedir, cerradas, estados };
+  const cerrarAbiertas = () => { for (const [s, e] of estados) if (e === 'open') estados.set(s, 'expired'); };
+  const abiertas = () => [...estados.values()].filter(e => e === 'open').length;
+  return { db, pedir, cerradas, cerrarAbiertas, abiertas, estados, creadas, lista, alCrear, devueltas };
 }
 
 test('2ab · dos peticiones a la vez tras 6 sesiones cerradas: la misma sesión nueva, una sola abierta', { skip: omitir }, async () => {
@@ -442,16 +503,95 @@ test('2ac · el pago ya se completó, tras 6 sesiones cerradas: 409 y no se crea
   assert.equal(s.estados.size, 7, contexto([a, b], s.db));
 });
 
-// El límite que queda (I-082): cada sesión cerrada cuesta dos llamadas, y a la vigésima la ruta se rinde sin crear nada.
-test('2ad · con 20 sesiones cerradas del mismo intento: 503, sin sesión nueva y con un coste acotado', { skip: omitir }, async () => {
+// I-082: cada sesión cerrada cuesta dos llamadas. A la vigésima ya no se recorre más: la clave sale de todas las cerradas.
+test('2ad · con 20 sesiones cerradas y sin poder verlas en la lista: 503, sin sesión nueva y con un coste acotado', { skip: omitir }, async () => {
   const s = await bizumDeClaseConMemoria('ses-arnes-8');
   await s.cerradas(20);
+  s.lista.vacia = true;
   const antes = peticiones('POST', '/v1/checkout/sessions').length + peticiones('GET', /^\/v1\/checkout\/sessions\/cs_/).length;
   const r = await s.pedir();
   assert.equal(r.status, 503, contexto(r, s.db));
   assert.equal(s.estados.size, 20);
   const llamadas = peticiones('POST', '/v1/checkout/sessions').length + peticiones('GET', /^\/v1\/checkout\/sessions\/cs_/).length - antes;
   assert.equal(llamadas, 40, 'veinte creaciones repetidas y veinte consultas');
+});
+
+test('2ae · con 20 sesiones cerradas o más no hay tope: dos a la vez dan la misma sesión nueva, y otra cuando esa se cierra', { skip: omitir }, async () => {
+  const s = await bizumDeClaseConMemoria('ses-arnes-9');
+  await s.cerradas(20);
+  const [a, b] = await Promise.all([s.pedir(), s.pedir()]);
+  sinRechazos([a, b], s.db);
+  assert.deepEqual([a.status, b.status], [200, 200], contexto([a, b], s.db));
+  assert.equal(a.json.url, b.json.url);
+  assert.equal(s.estados.size, 21, 'entre las dos solo se crea una');
+  assert.equal((await s.pedir()).json.url, a.json.url, 'abierta: se devuelve la misma');
+  assert.equal(s.estados.size, 21);
+  for (let i = 0; i < 3; i++) {
+    s.cerrarAbiertas();
+    const r = await s.pedir();
+    assert.equal(r.status, 200, contexto(r, s.db));
+    assert.equal(s.estados.size, 22 + i);
+    assert.deepEqual([...s.estados.values()].filter(e => e !== 'expired'), ['open']);
+  }
+});
+
+test('2af · con 20 sesiones cerradas y otra posterior ya pagada: 409, y no se crea ninguna más', { skip: omitir }, async () => {
+  const s = await bizumDeClaseConMemoria('ses-arnes-10');
+  await s.cerradas(20);
+  assert.equal((await s.pedir()).status, 200);
+  s.estados.set('cs_test_ArnesG21', 'complete');
+  const [a, b] = await Promise.all([s.pedir(), s.pedir()]);
+  assert.deepEqual([a.status, b.status], [409, 409], contexto([a, b], s.db));
+  assert.equal(s.estados.size, 21, contexto([a, b], s.db));
+});
+
+test('2ag · las sesiones cerradas de otra persona o de otra clase no sirven para saltar el tope', { skip: omitir }, async () => {
+  const s = await bizumDeClaseConMemoria('ses-arnes-11');
+  await s.cerradas(20);
+  for (const c of s.creadas.values()) c.metadata.sesionId = 'ses-de-otra';
+  const r = await s.pedir();
+  assert.equal(r.status, 503, contexto(r, s.db));
+  assert.equal(s.estados.size, 20);
+});
+
+for (const [n, compra] of [
+  { nombre: 'clase suelta puntual, con ficha', planId: 'plan-puntual' },
+  { nombre: 'clase suelta puntual, sin ficha', planId: 'plan-puntual', conFicha: false },
+  { nombre: 'pack de una clase, sin ficha', conFicha: false },
+  { nombre: 'pack de una clase, con ficha' },
+].entries()) {
+  test(`2ah · ${compra.nombre}: otra sesión cerrada con la nueva aún abierta no deja dos pagables`, { skip: omitir }, async () => {
+    const s = await bizumDeClaseConMemoria(`ses-arnes-12-${n}`, compra);
+    await s.cerradas(20);
+    assert.equal((await s.pedir()).status, 200);
+    assert.equal(s.abiertas(), 1);
+    // La misma persona abre la de tarjeta, y esa se cierra: cambia el conjunto de cerradas.
+    s.estados.set('cs_test_ArnesTarjeta', 'expired');
+    s.creadas.set('cs_test_ArnesTarjeta', s.creadas.get('cs_test_ArnesG1')!);
+    const r = await s.pedir();
+    assert.equal(r.status, 200, contexto(r, s.db));
+    assert.equal(s.abiertas(), 1, 'la anterior queda caducada');
+  });
+}
+
+test('2ai · se paga otra sesión mientras se crea la nueva: 409, y la nueva no queda pagable', { skip: omitir }, async () => {
+  const s = await bizumDeClaseConMemoria('ses-arnes-13', { planId: 'plan-puntual' });
+  await s.cerradas(20);
+  s.alCrear.antes = () => { if (s.estados.size === 20 && peticiones('GET', '/v1/checkout/sessions').length > 0) s.estados.set('cs_test_ArnesG20', 'complete'); };
+  const r = await s.pedir();
+  assert.equal(r.status, 409, contexto(r, s.db));
+  assert.equal(s.abiertas(), 0);
+});
+
+test('2aj · matrícula gratis y la sesión nueva se descarta: su plaza vuelve una sola vez, con la clave de esa sesión', { skip: omitir }, async () => {
+  const s = await bizumDeClaseConMemoria('ses-arnes-14', { planId: 'plan-puntual', matriculaGratis: true });
+  await s.cerradas(20);
+  s.alCrear.antes = () => { if (s.estados.size === 20 && peticiones('GET', '/v1/checkout/sessions').length > 0) s.estados.set('cs_test_ArnesG20', 'complete'); };
+  s.devueltas.length = 0;
+  const r = await s.pedir();
+  assert.equal(r.status, 409, contexto(r, s.db));
+  assert.equal(s.creadas.get('cs_test_ArnesG21')?.metadata.cupoMatriculaReservado, '1');
+  assert.deepEqual(s.devueltas, ['cs_test_ArnesG21']);
 });
 
 // I-051: la pestaña de planes pedía Bizum sin que nadie lo eligiera, y un estudio sin Bizum no vendía.
@@ -808,6 +948,109 @@ test('2y · Pack por enlace de WhatsApp: el correo de la ficha, en minúsculas',
 
 test('2z · Pack por enlace de WhatsApp con el correo de la ficha mal escrito: se cobra sin correo, como antes', { skip: omitir }, async () => {
   assert.equal((await bonoConFicha({ enlace: true, emailFicha: 'ana@example.com.' })).customer_email, undefined);
+});
+
+// I-087: corregir el correo de la ficha entre dos intentos del mismo enlace no puede dejar la clase sin poder pagarse
+// (la misma clave con otro correo es `idempotency_error`), ni dejar dos sesiones pagables.
+async function enlaceDeClase() {
+  const token = 'B'.repeat(43);
+  const db = baseEstudio(
+    {
+      // PUNTUAL: con un bono, la guarda de «un solo cobro» ya cerraría la otra y no probaría nada del enlace.
+      planes_tarifa: PLANES.map(x => (x.id === 'plan-suelta' ? { ...x, tipo: 'PUNTUAL' } : x)),
+      sesiones: [{ id: 'ses-wa', studio_id: STUDIO, inicio: new Date(Date.now() + 86_400_000).toISOString(), cancelada: false, tipo_clase_id: 'tc-1', precio_puntual: null, capacidad: 10 }],
+      plan_tipos_clase: [],
+      whatsapp_enlaces_pago: [{ id: 'wa-1', studio_id: STUDIO, socio_id: SOCIA, sesion_id: 'ses-wa', plan_id: 'plan-suelta', importe_centimos: 1500, expira_en: new Date(Date.now() + 3_600_000).toISOString(), contacto_ref: 'c-1', token_hash: hashToken(token) }],
+    },
+    { email: 'mal@example.com' },
+    { aforo_efectivo: () => ({ data: 10, error: null }), evaluar_reserva: evaluarSinPlanConSitio },
+  );
+  preparar(db);
+  comoAlumna(null);
+  // Un Stripe que recuerda: la misma clave con otro correo se rechaza.
+  const porClave = new Map<string, { id: string; correo: string | null }>();
+  const sesiones = new Map<string, { status: string; customer_email: string | null; metadata: Record<string, string> }>();
+  const meta = (p: { params: URLSearchParams }) => Object.fromEntries([...p.params].flatMap(([k, v]) => (/^metadata\[(.+)\]$/.test(k) ? [[k.slice(9, -1), v]] : [])));
+  const fallo = { expirar: false };
+  retocar((p, j) => {
+    const id = p.ruta.split('/')[4];
+    if (p.ruta === '/v1/checkout/sessions' && p.metodo === 'GET') {
+      const status = p.params.get('status');
+      return { ...j, has_more: false, data: [...sesiones].filter(([, s]) => s.status === status).map(([i, s]) => ({ id: i, object: 'checkout.session', ...s })) };
+    }
+    if (p.ruta === '/v1/checkout/sessions' && p.metodo === 'POST') {
+      const correo = p.params.get('customer_email');
+      const antes = porClave.get(p.idempotencia!);
+      if (antes && antes.correo !== correo) return { __estado: 400, error: { type: 'idempotency_error', message: 'misma clave, otros parámetros' } };
+      const sesion = antes?.id ?? `cs_test_ArnesW${porClave.size + 1}`;
+      if (!antes) { porClave.set(p.idempotencia!, { id: sesion, correo }); sesiones.set(sesion, { status: 'open', customer_email: correo, metadata: meta(p) }); }
+      return { ...j, id: sesion, status: 'open', url: `https://checkout.stripe.com/${sesion}`, ...(antes ? { __repetida: true } : {}) };
+    }
+    if (!id || !sesiones.has(id)) return undefined;
+    const s = sesiones.get(id)!;
+    if (p.metodo === 'POST' && p.ruta.endsWith('/expire')) {
+      if (fallo.expirar) return { __estado: 400, error: { type: 'invalid_request_error', message: 'no se puede cerrar ahora' } };
+      s.status = 'expired';
+    } else if (p.metodo === 'POST') Object.assign(s.metadata, meta(p));
+    return { ...j, id, url: `https://checkout.stripe.com/${id}`, status: s.status, payment_status: s.status === 'complete' ? 'paid' : 'unpaid' };
+  });
+  const { POST } = await import('../../app/api/stripe/checkout/route.ts');
+  return {
+    db, sesiones, fallo,
+    pedir: () => llamar(POST as Manejador, '/api/stripe/checkout', { method: 'POST', body: { whatsappPagoToken: token }, headers: {} }),
+    ficha: (email: string) => { db.tablas.socios[0].email = email; },
+    abiertas: () => [...sesiones.values()].filter(s => s.status === 'open').map(s => s.customer_email),
+  };
+}
+
+test('2ak · enlace de clase: al corregir el correo se puede pagar y queda una sola sesión, también al volver al anterior', { skip: omitir }, async () => {
+  const e = await enlaceDeClase();
+  const a = await e.pedir();
+  assert.equal(a.status, 200, contexto(a, e.db));
+  e.ficha('bien@example.com');
+  const b = await e.pedir();
+  assert.equal(b.status, 200, contexto(b, e.db));
+  assert.deepEqual(e.abiertas(), ['bien@example.com']);
+  const otra = await e.pedir();
+  assert.equal(otra.json.url, b.json.url, 'dos pestañas, la misma sesión');
+  e.ficha('mal@example.com');
+  const c = await e.pedir();
+  assert.equal(c.status, 200, contexto(c, e.db));
+  assert.deepEqual(e.abiertas(), ['mal@example.com']);
+});
+
+test('2al · enlace de clase: si la de antes ya se pagó o no se puede cerrar, no se abre otra pagable', { skip: omitir }, async () => {
+  const e = await enlaceDeClase();
+  await e.pedir();
+  e.ficha('bien@example.com');
+  e.fallo.expirar = true;
+  const r = await e.pedir();
+  assert.equal(r.status, 503, contexto(r, e.db));
+  e.fallo.expirar = false;
+  e.sesiones.get('cs_test_ArnesW1')!.status = 'complete';
+  const pagado = await e.pedir();
+  assert.equal(pagado.status, 409, contexto(pagado, e.db));
+  assert.equal(pagado.json.codigo, 'ya-pagado');
+  assert.ok(!e.abiertas().includes('mal@example.com'));
+  assert.deepEqual(e.abiertas(), []);
+});
+
+test('2am · enlace de clase: una petición con el correo de antes, que no vio la nueva, no deja dos pagables', { skip: omitir }, async () => {
+  const e = await enlaceDeClase();
+  await e.pedir();
+  e.ficha('bien@example.com');
+  await e.pedir();
+  // La que llega tarde: leyó la ficha de antes y, hasta que pide su sesión, no ve la del correo nuevo.
+  e.ficha('mal@example.com');
+  let haPedido = false;
+  retocar((p, j) => {
+    if (p.ruta !== '/v1/checkout/sessions') return undefined;
+    if (p.metodo === 'POST') { haPedido = true; return undefined; }
+    return haPedido ? undefined : { ...j, data: (j.data as { customer_email: string }[]).filter(x => x.customer_email === 'mal@example.com') };
+  });
+  const tarde = await e.pedir();
+  assert.equal(tarde.status, 200, contexto(tarde, e.db));
+  assert.deepEqual(e.abiertas(), ['mal@example.com']);
 });
 
 test('2q · Pack en la web con un código que no entra: se dice y no se abre ningún cobro', { skip: omitir }, async () => {
@@ -1188,4 +1431,80 @@ test('7f · De la Tienda al webhook: payment_intent.succeeded con la metadata RE
   assert.equal(duplicate.json.duplicate, true, contexto(duplicate, db));
   assert.equal(db.tablas.suscripciones?.length ?? 0, suscripciones, 'una reentrega no duplica la suscripción/bono');
   assert.equal(db.tablas.recibos?.length ?? 0, recibos);
+});
+
+/** Lo que Stripe dice que se ha devuelto de la primera sesión del enlace, ya pagada. */
+function conDevolucion(reembolsos: () => { status: string; amount: number }[] | 'caida') {
+  const conPago = (x: { id: string }) => ({ ...x, payment_intent: `pi_de_${x.id}`, amount_total: 1500 });
+  retocar((p, j) => {
+    if (p.ruta === '/v1/refunds') {
+      const r = reembolsos();
+      if (r === 'caida') return { __estado: 400, error: { type: 'invalid_request_error', message: 'no disponible' } };
+      return { ...j, data: p.params.get('payment_intent') === 'pi_de_cs_test_ArnesW1' ? r.map((x, i) => ({ id: `re_${i}`, ...x })) : [] };
+    }
+    if (!p.ruta.startsWith('/v1/checkout/sessions') || p.ruta.endsWith('/expire')) return undefined;
+    return Array.isArray(j.data) ? { ...j, data: (j.data as { id: string }[]).map(conPago) } : { ...j, ...conPago(j as { id: string }) };
+  });
+}
+
+test('2an · enlace de clase: una compra devuelta entera no impide comprar otra vez, y no deja dos pagables', { skip: omitir }, async () => {
+  const e = await enlaceDeClase();
+  conDevolucion(() => [{ status: 'succeeded', amount: 1500 }]);
+  await e.pedir();
+  e.sesiones.get('cs_test_ArnesW1')!.status = 'complete';
+  const otra = await e.pedir();
+  assert.equal(otra.status, 200, contexto(otra, e.db));
+  assert.notEqual(otra.json.url, 'https://checkout.stripe.com/cs_test_ArnesW1');
+  assert.equal((await e.pedir()).json.url, otra.json.url, 'dos peticiones, la misma sesión');
+  assert.equal(e.abiertas().length, 1);
+});
+
+test('2ao · enlace de clase: con la devolución parcial o sin confirmar no se abre otro pago', { skip: omitir }, async () => {
+  for (const [nombre, reembolsos, estadoEsperado] of [
+    ['parcial', () => [{ status: 'succeeded', amount: 500 }], 409],
+    ['en marcha', () => [{ status: 'pending', amount: 1500 }], 503],
+    ['fallida', () => [{ status: 'failed', amount: 1500 }], 409],
+    ['sin poder mirar', () => 'caida' as const, 503],
+  ] as const) {
+    reiniciar();
+    const e = await enlaceDeClase();
+    conDevolucion(reembolsos);
+    await e.pedir();
+    e.sesiones.get('cs_test_ArnesW1')!.status = 'complete';
+    const r = await e.pedir();
+    assert.equal(r.status, estadoEsperado, `${nombre}: ${contexto(r, e.db)}`);
+    if (estadoEsperado === 503) assert.doesNotMatch(r.json.error as string, /pagaste|no se te ha cobrado/i, nombre);
+    assert.deepEqual(e.abiertas(), [], nombre);
+  }
+});
+
+test('2ap · pack y cuota pagados sin entregar: devueltos enteros dejan comprar, por las dos rutas; en duda, ni cobro ni «ya pagado»', { skip: omitir }, async () => {
+  const rutas = {
+    checkout: (await import('../../app/api/stripe/checkout/route.ts')).POST,
+    'checkout-embebido': (await import('../../app/api/public/checkout-embebido/route.ts')).POST,
+  };
+  for (const [ruta, POST] of Object.entries(rutas)) {
+    for (const planId of ['plan-bono', 'plan-mensual']) {
+      for (const [devolucion, esperado] of [['succeeded', 200], ['pending', 503], [null, 409]] as const) {
+        reiniciar();
+        const db = baseEstudio({ planes_tarifa: PLANES, recibos: [] });
+        preparar(db);
+        const pagada = {
+          id: 'cs_pagada', status: 'complete', payment_status: 'paid', payment_intent: 'pi_devuelto', amount_total: 6000,
+          created: Math.floor(Date.now() / 1000) - 600, metadata: { studioId: STUDIO, planId, socioId: SOCIA },
+        };
+        retocar((p, j) => {
+          if (p.ruta === '/v1/refunds') return { ...j, data: devolucion ? [{ id: 're_1', status: devolucion, amount: 6000 }] : [] };
+          if (p.metodo !== 'GET' || p.ruta !== '/v1/checkout/sessions') return undefined;
+          return { ...j, has_more: false, data: p.params.get('status') === 'complete' ? [pagada] : [] };
+        });
+        const r = await llamar(POST as Manejador, ruta === 'checkout' ? '/api/stripe/checkout' : '/api/public/checkout-embebido', {
+          method: 'POST', body: { studioId: STUDIO, planId, socioId: SOCIA }, headers: BEARER,
+        });
+        const caso = `${ruta} ${planId} ${devolucion}: ${contexto(r, db)}`;
+        assert.equal(r.status, esperado, caso);
+        if (esperado === 503) assert.doesNotMatch(r.json.error as string, /pagaste|no se te ha cobrado/i, caso);
+      }
+    }
+  }
 });

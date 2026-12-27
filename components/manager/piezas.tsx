@@ -4,23 +4,25 @@
 // ficha, tarjetas muy redondas; nada de tarjetas dentro de tarjetas ni textos de ayuda fijos.
 // Colores, sombras y tiempos: los del panel (Polaris 2, `app/estilos/panel-sistema.css`). Las hojas, en hojas.tsx.
 
-import { useLayoutEffect, useRef, useState, ViewTransition, type CSSProperties, type ReactNode } from 'react';
+import { useParams } from 'next/navigation';
+import { useRef, useState, ViewTransition, type CSSProperties, type ReactNode } from 'react';
 import { Check, ChevronDown, ChevronLeft, Search, X } from 'lucide-react';
 import { horaEnZona } from '@/lib/student/agenda-instructora';
+import { etiquetaDia } from '@/lib/student/formato';
 import { enCurso } from '@/lib/gestion/agenda-reglas';
 import { iniciales } from '@/lib/mensajeria/presentacion';
 import Link, { useRouter } from './enlace';
-import { MenuDelTitulo } from './hojas';
-import { EMPUJE, FUNDIDO, vieneDeVuelta, volver } from './recorrido';
+import { MenuDelTitulo, primerCampo } from './hojas';
+import { adelantar, EMPUJE, FUNDIDO, loSabido, vieneDeVuelta, volver } from './recorrido';
 import type { Pestana } from './pestanas';
 import type { ClaseGestion } from '@/lib/gestion/cliente';
 
-/** Una pantalla. Con `EMPUJE` llega desde la derecha y la de antes se aparta; con `FUNDIDO` se funden; lo demás cambia en seco. */
+/** Una pantalla. Con `EMPUJE` llega desde la derecha y la de antes se aparta; con `FUNDIDO` aflora en su sitio; lo demás cambia en seco. */
 export function Pantalla({ children, clase }: { children: ReactNode; clase?: string }) {
   const [vuelve] = useState(vieneDeVuelta);
   return (
     <ViewTransition
-      enter={{ [EMPUJE[0]]: 'gm-entra', [FUNDIDO[0]]: 'gm-aflora', default: 'none' }}
+      enter={{ [EMPUJE[0]]: 'gm-entra', [FUNDIDO[0]]: clase === 'gm-menu' ? 'gm-asoma' : 'gm-aflora', default: 'none' }}
       exit={{ [EMPUJE[0]]: 'gm-sale', [FUNDIDO[0]]: 'gm-se-funde', default: 'none' }}
       default="none"
     >
@@ -133,6 +135,12 @@ export function Esqueleto({ filas = 4 }: { filas?: number }) {
   );
 }
 
+/** Una ficha o una clase mientras se lee: con el título que ya decía la fila que se ha tocado, para que no cambie al llegar. */
+export function Abriendo({ titulo, filas }: { titulo: string; filas?: number }) {
+  const { id } = useParams<{ id: string }>();
+  return <Pantalla><Cabecera atras {...(loSabido(id) ?? { titulo })} /><Esqueleto filas={filas} /></Pantalla>;
+}
+
 /** Las iniciales de una persona (redondas) o de una sede (cuadradas). Adorno: el nombre va siempre al lado. */
 export function Iniciales({ nombre, cuadrada }: { nombre: string; cuadrada?: boolean }) {
   return <span className="gm-iniciales" data-cuadrada={cuadrada || undefined} aria-hidden>{iniciales(nombre)}</span>;
@@ -146,16 +154,15 @@ export function Datos({ children }: { children: Array<ReactNode> }) {
 /** El campo de buscar. Al escribir sale una ✕ que lo vacía y lo suelta. */
 export function Buscador({ valor, alCambiar, etiqueta, primero }: {
   valor: string; alCambiar: (texto: string) => void; etiqueta: string;
-  /** Dentro de una hoja: al abrirla, el foco va al campo (`showModal` mira el atributo, que React no escribe). */
+  /** Dentro de una hoja: al abrirla, el foco va al campo. */
   primero?: boolean;
 }) {
   const campo = useRef<HTMLInputElement>(null);
-  useLayoutEffect(() => { if (primero) campo.current?.setAttribute('autofocus', ''); }, [primero]);
   return (
     <div className="gm-buscador" data-lleno={valor ? '' : undefined}>
       <label className="gm-buscar">
         <Search aria-hidden size={18} />
-        <input ref={campo} type="search" enterKeyHint="search" value={valor} onChange={(e) => alCambiar(e.target.value)} placeholder="Buscar" aria-label={etiqueta} autoComplete="off" />
+        <input ref={campo} {...primerCampo(primero)} type="search" enterKeyHint="search" value={valor} onChange={(e) => alCambiar(e.target.value)} placeholder="Buscar" aria-label={etiqueta} autoComplete="off" />
       </label>
       <button
         type="button"
@@ -168,6 +175,9 @@ export function Buscador({ valor, alCambiar, etiqueta, primero }: {
     </div>
   );
 }
+
+/** «Hoy · 18:00–18:55». Lo dice la pantalla de la clase bajo su título. */
+export const cuandoEs = (c: Pick<ClaseGestion, 'fecha' | 'hora' | 'horaFin'>): string => `${etiquetaDia(c.fecha)} · ${c.hora}–${c.horaFin}`;
 
 /**
  * Una clase en una lista: su hora en un mosaico del color de la clase, qué y quién, y a la derecha en qué está.
@@ -210,7 +220,7 @@ export function FilaClase({ clase, ahoraMs, conInstructora, ocupacion, soloLectu
   const props = { className: 'gm-fila gm-fila-clase', 'data-cancelada': clase.cancelada || undefined, 'data-testid': 'clase-manager' };
   return (
     <li>
-      {soloLectura ? <div {...props}>{contenido}</div> : <Link href={`/manager/clase/${clase.id}`} transitionTypes={EMPUJE} {...props}>{contenido}</Link>}
+      {soloLectura ? <div {...props}>{contenido}</div> : <Link href={`/manager/clase/${clase.id}`} transitionTypes={EMPUJE} onClick={() => adelantar(clase.id, { titulo: clase.tipo, sub: cuandoEs(clase) })} {...props}>{contenido}</Link>}
     </li>
   );
 }

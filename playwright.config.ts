@@ -70,11 +70,13 @@ const SPECS_WEBKIT = [
   // Y lo que el equipo escribe desde el móvil, más un recorrido entero por rol. El escáner se queda en Chromium: su
   // cámara falsa es un lienzo.
   '**/manager-por-rol.spec.ts', '**/manager-altas-y-renovar.spec.ts', '**/manager-clase.spec.ts', '**/manager-lista-decidir.spec.ts',
-  '**/manager-configuracion.spec.ts',
+  '**/manager-configuracion.spec.ts', '**/manager-pulido.spec.ts',
   '**/reservar-acoplar-widget.spec.ts',
   // El formulario de contacto del estudio: público, y quien lo sufre roto es
   // alguien de fuera que escribe desde el móvil y, si no le funciona, no insiste.
   '**/widget-contacto.spec.ts',
+  // Login y alta: el color que Safari pinta detrás de la hora y de su barra. Cuatro tests cortos, sin nada que mockear.
+  '**/acceso-fondo.spec.ts',
   // Misma pantalla y mismo criterio que acoplar-widget: los parámetros del
   // snippet embebido los sufre la visitante de la web del estudio.
   '**/widget-config-params.spec.ts',
@@ -144,6 +146,8 @@ const SPECS_WEBKIT = [
   '**/alta-nueva-registro.spec.ts',
   // Y con su piel de ahora, con la bienvenida: `inert`, animaciones y la hoja del móvil.
   '**/alta-foco.spec.ts',
+  // «Tu primera clase» con el mismo marco: la hora, los días y la hoja sobre el teléfono.
+  '**/primera-clase-foco.spec.ts',
   // La home nueva (nov-2026): la cabecera de cristal que se encoge al bajar y se alarga al subir, el menú móvil y el héroe a 375 px. Pública,
   // y quien llega desde Google la mira casi siempre en un iPhone; lo que cambia de un motor a otro es justo lo que prueba —el
   // `backdrop-filter`, la rejilla que se pliega (1fr → 0fr), el scroll táctil y el rebote de iOS—. Todo local; el recorrido de enlaces

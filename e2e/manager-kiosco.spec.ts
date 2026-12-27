@@ -15,7 +15,7 @@ import { cabeDeLado, clase, foto, json, montar, STORAGE_KEY, STUDIO } from './ma
 //      con la sesión caducada, o la cámara que se corta (vuelve sola).
 //   6. Con él puesto no se abre el panel: ni escribiendo su dirección, ni con «atrás». Y lo que pide el servidor a quien
 //      ha entrado (el segundo paso, un acceso que falla) espera a que alguien salga con el PIN.
-//   7. El instructor no lo tiene; sin control de acceso con QR, tampoco el equipo.
+//   7. El instructor no lo tiene; sin control de acceso con QR, tampoco el equipo: la propietaria lo activa allí mismo.
 //
 // Solo Chromium, como los otros lectores de QR: la cámara falsa es un lienzo.
 
@@ -230,6 +230,58 @@ test('un «sin sesión» con la sesión viva no saca de la puerta: ni al escanea
   await expect(respuesta(page)).toContainText('Hola, María', { timeout: 30_000 });
 });
 
+test('dos pestañas renuevan a la vez al volver de suspensión: la sesión vale y sigue el kiosco', async ({ page }) => {
+  await montar(page, { rol: 'RECEPCION', qrAcceso: true });
+  await sembrar(page, () => ({}));
+  await camaraQueEnsena(page, 'https://example.com/clases');
+  const cierres: string[] = [];
+  await page.route('**/auth/v1/logout**', (r) => { cierres.push(r.request().url()); return r.fulfill({ status: 204, body: '' }); });
+  await encender(page);
+  // Mientras esta renueva, la otra pestaña guarda la suya: la librería tira la de aquí y contesta que no hay sesión.
+  await page.route('**/auth/v1/token**', async (r) => {
+    const guardada = await page.evaluate((k) => {
+      const s = JSON.parse(localStorage.getItem(k)!) as Record<string, unknown>;
+      const nueva = { ...s, access_token: 't-de-la-otra', refresh_token: 'r-de-la-otra', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600 };
+      localStorage.setItem(k, JSON.stringify(nueva));
+      return nueva;
+    }, STORAGE_KEY);
+    await json(r, { ...guardada, access_token: 't-de-esta', refresh_token: 'r-de-esta' });
+  });
+  const conLaOtra = page.waitForRequest((r) => r.url().includes('/api/gestion/sesion') && r.headers().authorization === 'Bearer t-de-la-otra');
+  await page.evaluate((k) => {
+    const s = JSON.parse(localStorage.getItem(k)!) as Record<string, unknown>;
+    localStorage.setItem(k, JSON.stringify({ ...s, expires_at: 1000 }));
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, STORAGE_KEY);
+  await conLaOtra;
+  await page.waitForTimeout(500);
+  await expect(page.getByRole('button', { name: 'Salir del kiosco' })).toBeVisible();
+  expect(page.url()).not.toContain('/login');
+  expect(await kioscoPuesto(page)).toBe(true);
+  expect(cierres).toEqual([]);
+});
+
+test('«No sé el PIN» dice que sales de tu cuenta, y se puede volver al PIN sin perder nada', async ({ page }) => {
+  await montar(page, { rol: 'RECEPCION', qrAcceso: true });
+  await sembrar(page, () => ({}));
+  await camaraQueEnsena(page, 'https://example.com/clases');
+  await encender(page);
+  await page.getByRole('button', { name: 'Salir del kiosco' }).tap();
+  const pin = page.getByRole('dialog', { name: 'Salir del kiosco' }).getByLabel('PIN');
+  await expect(pin).toBeFocused();
+  await page.getByRole('button', { name: 'No sé el PIN' }).tap();
+  const aviso = page.getByRole('dialog', { name: '¿Cerrar sesión?' });
+  await expect(aviso.getByRole('button', { name: 'Salir de mi cuenta' })).toBeVisible();
+  await aviso.getByRole('button', { name: 'Volver al PIN' }).tap();
+  await expect(aviso).toBeHidden();
+  expect(await kioscoPuesto(page)).toBe(true);
+  await expect(pin).toBeFocused();
+  await pin.fill('0420');
+  await expect(page.getByRole('button', { name: 'Salir del kiosco' })).toHaveCount(0);
+  expect(await kioscoPuesto(page)).toBe(false);
+  expect(page.url()).not.toContain('/login');
+});
+
 test('el segundo paso no se pide en la puerta: esperá a quien salga con el PIN', async ({ page }) => {
   const opciones: Parameters<typeof montar>[1] = { rol: 'RECEPCION', qrAcceso: true };
   await montar(page, opciones);
@@ -242,6 +294,40 @@ test('el segundo paso no se pide en la puerta: esperá a quien salga con el PIN'
   expect(page.url()).not.toContain('/verificar-acceso');
   await page.getByRole('button', { name: 'Salir del kiosco' }).tap();
   await page.getByRole('dialog', { name: 'Salir del kiosco' }).getByLabel('PIN').fill('0420');
+  await expect(page).toHaveURL(/\/verificar-acceso/);
+});
+
+test('encendido desde hace días, al volver a la app sigue en la puerta aunque falte el segundo paso', async ({ page }) => {
+  const opciones: Parameters<typeof montar>[1] = { rol: 'RECEPCION', qrAcceso: true };
+  await montar(page, opciones);
+  await sembrar(page, () => ({}));
+  await camaraQueEnsena(page, 'https://example.com/clases');
+  await encender(page);
+  // La copia de la sesión caduca a los tres días.
+  await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('tentare-manager:v1:')) localStorage.removeItem(k); });
+  opciones.sesion = 'doble-factor';
+  const contestada = page.waitForResponse((r) => r.url().includes('/api/gestion/sesion'));
+  await page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); });
+  await contestada;
+  await page.waitForTimeout(500);
+  await expect(page.getByRole('button', { name: 'Salir del kiosco' })).toBeVisible();
+  expect(page.url()).not.toContain('/verificar-acceso');
+});
+
+test('con el PIN puesto antes de que conteste el servidor, el segundo paso se pide igual', async ({ page }) => {
+  const opciones: Parameters<typeof montar>[1] = { rol: 'RECEPCION', qrAcceso: true };
+  await montar(page, opciones);
+  await sembrar(page, () => ({}));
+  await camaraQueEnsena(page, 'https://example.com/clases');
+  await encender(page);
+  opciones.sesion = 'doble-factor';
+  const turno = Promise.withResolvers<void>();
+  await page.route((u) => u.pathname === '/api/gestion/sesion', async (r) => { await turno.promise; await r.fallback(); });
+  await page.reload();
+  await page.getByRole('button', { name: 'Salir del kiosco' }).tap({ timeout: 60_000 });
+  await page.getByRole('dialog', { name: 'Salir del kiosco' }).getByLabel('PIN').fill('0420');
+  await expect(page.getByRole('button', { name: 'Salir del kiosco' })).toHaveCount(0);
+  turno.resolve();
   await expect(page).toHaveURL(/\/verificar-acceso/);
 });
 
@@ -331,4 +417,18 @@ test('el instructor no tiene kiosco; el equipo, solo si el estudio usa el QR', a
   await page.goto('/manager/kiosco');
   await expect(page.getByText('El control de acceso con QR está desactivado')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('button', { name: 'Empezar' })).toHaveCount(0);
+  await expect(page.getByRole('switch')).toHaveCount(0);
+
+  // La propietaria lo encuentra en «Más», en Configuración y buscándolo, y lo activa sin salir de ahí.
+  await montar(page, { rol: 'PROPIETARIO', qrAcceso: false });
+  await page.route((u) => u.pathname === '/api/gestion/clientes', (r) => json(r, { clientes: [] }));
+  await page.goto('/manager/ajustes');
+  await expect(page.getByRole('link', { name: 'Modo kiosco' })).toBeVisible({ timeout: 60_000 });
+  await page.goto('/manager/buscar');
+  await page.getByRole('searchbox', { name: 'Buscar' }).fill('pin', { timeout: 60_000 });
+  await page.getByRole('link', { name: 'Modo kiosco' }).tap();
+  await page.getByRole('switch', { name: 'Control de acceso con QR' }).tap();
+  await expect(page.getByRole('heading', { name: 'Inventá un PIN para salir' })).toBeVisible();
+  await expect(page.getByLabel('PIN de 4 cifras para salir')).toBeVisible();
+  await cabeDeLado(page, 'encender el kiosco');
 });
