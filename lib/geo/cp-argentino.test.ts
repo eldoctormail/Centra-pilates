@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpArgentino, normalizarCpArgentino, PROVINCIAS_AR } from './provincias.ts';
-import { codigoPostalValido, textoProvincia } from '../alta/tu-estudio.ts';
+import { codigoPostalValido } from '../alta/tu-estudio.ts';
 
 const AR = 'es-AR-u-hc-h23';
 
@@ -24,7 +24,4 @@ test('el alta acepta el CP del país del formato regional', () => {
   assert.equal(codigoPostalValido('28003', AR), false);
   assert.equal(codigoPostalValido('28003', 'es-ES'), true);
   assert.equal(codigoPostalValido('8300', 'es-ES'), false);
-  assert.equal(textoProvincia('Q8300ABC', AR), 'Provincia: Neuquén. Sale sola de tu código postal.');
-  assert.match(textoProvincia('8300', AR), /CPA/);
-  assert.match(textoProvincia('28003', 'es-ES'), /Madrid/);
 });

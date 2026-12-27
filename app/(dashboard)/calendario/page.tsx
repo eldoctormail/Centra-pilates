@@ -11,7 +11,7 @@ import { puedeAbrirEnConfiguracion } from '@/lib/configuracion/destino';
 import { supabase } from '@/lib/db/supabase';
 import { useAforoEnVivo } from '@/lib/realtime/aforo-en-vivo';
 import { useSemaforoServidor } from '@/lib/hooks/use-semaforo-servidor';
-import { queImparten, paraAsignar } from '@/lib/equipo';
+import { nombreEnLista, queImparten, paraAsignar } from '@/lib/equipo';
 import { DecisionesPendientes } from '@/components/dashboard/decisiones-pendientes';
 import { useRol, puedeVer, puedeVerFichaClinica, puedeVerSemaforo, semaforoDesdeServidor, puedeGestionarClientas, puedeMoverDinero, puedeCrearClasesPropias, puedeGestionarCalendario } from '@/lib/permisos';
 import { semaforo, alertaPreClase, adaptacionPreClase, resumenSaludClase, RESPUESTAS_ORDEN, RESPUESTA_META, SEMAFORO_META } from '@/lib/ficha-clinica';
@@ -3362,7 +3362,8 @@ export default function Calendario() {
       pestana={pestanaPanel}
       onPestana={setPestanaPanel}
       nClientas={reservasActuales.filter(r => r.estado !== 'CANCELADA' && r.estado !== 'LISTA_ESPERA').length}
-      cifras={cifrasDeClase(reservasActuales)}
+      // Con TODAS las suyas: `reservasActuales` ya viene sin las canceladas y su contador salía siempre a 0.
+      cifras={cifrasDeClase(sesionActual ? reservas.filter(r => r.sesionId === sesionActual.id) : [])}
       conPlazas={spotsActuales.length > 0 || armaCamas}
       clientas={
         <>
@@ -3826,7 +3827,7 @@ export default function Calendario() {
               >
                 <option value="">Pasarlas a…</option>
                 {instructoresActivos.map(i => (
-                  <option key={i.id} value={i.id}>{i.nombre}</option>
+                  <option key={i.id} value={i.id}>{nombreEnLista(i, instructoresActivos)}</option>
                 ))}
               </select>
             )}
