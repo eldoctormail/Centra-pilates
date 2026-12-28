@@ -24,8 +24,8 @@ test('ningún aviso de pago promete que todo sigue igual', () => {
   }
 });
 
-test('el aviso del margen, el de panel cerrado y la felicitación llevan la frase', () => {
+test('el aviso del margen, el de cierre inminente, el de panel cerrado y la felicitación llevan la frase', () => {
   const veces = (f: string) => readFileSync(f, 'utf8').split(/\$?\{alPagarFounding\(\)\}/).length - 1;
-  assert.equal(veces('components/billing/plan-gratis.tsx'), 2);
+  assert.equal(veces('components/billing/plan-gratis.tsx'), 3);
   assert.equal(veces('components/billing/felicidades-crecimiento.tsx'), 1);
 });

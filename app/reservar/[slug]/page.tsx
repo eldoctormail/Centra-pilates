@@ -2264,6 +2264,7 @@ function PaginaReservar({ epoca }: { epoca: number }) {
             codigoPostal: datosInfoAdicional.codigoPostal.trim() || undefined,
             fechaNacimiento: fechaNacimientoISO(datosInfoAdicional.fechaNacimiento) ?? undefined,
             aceptaCondiciones: privacidadAceptada,
+            ...(exigeMayorDeEdad && mayorDeEdadDecl ? { mayorDeEdad: true } : {}),
           }),
         });
         const data = await res.json().catch(() => null) as { url?: string; error?: string } | null;

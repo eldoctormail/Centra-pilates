@@ -44,7 +44,8 @@ import { codigosYaUsadosPorSocia } from '../billing/codigos-ya-usados.ts';
 import { primeraVezConPlan, reservarMatricula, liberarCupoMatriculaUnaVez } from '../billing/matricula-online.ts';
 import { mapCodigoDescuento } from '../supabase-data.ts';
 import type { RowCodigosDescuento, RowPlanesTarifa } from '../db-types.ts';
-import { leerDatosInvitada, type DatosInvitada } from './invitada.ts';
+import { leerDatosInvitada, rechazoPorEdadInvitada, type DatosInvitada } from './invitada.ts';
+import { leerPoliticaEstudio } from '../politica-datos-servidor.ts';
 import { IMPORTE_MINIMO_EUR, tienePrecioEspecial } from '../reservar/opciones-de-clase.ts';
 
 import { caducidadDeCompra } from './caducidad.ts';
@@ -169,6 +170,14 @@ export async function decidirCompraDePlan(
     if (!p.sesionId && await exigeRegistro(admin, p.studioId)) {
       return { ok: false, rechazo: { status: 409, error: 'Registrate antes de comprar: te pedimos el email y aceptar las condiciones.', necesitaRegistro: true } };
     }
+  }
+
+  // Menores, como en los checkouts de Stripe: solo para la ficha NUEVA que crearía la entrega, y antes de cobrar.
+  if (invitada) {
+    const porEdad = rechazoPorEdadInvitada(await leerPoliticaEstudio(p.studioId), {
+      fechaNacimiento: invitada.datosAdicionales.fechaNacimiento, mayorDeEdad: (p.invitada ?? p.cuerpo)?.mayorDeEdad,
+    }, new Date());
+    if (porEdad) return { ok: false, rechazo: porEdad };
   }
 
   const { data: plan, error } = await admin

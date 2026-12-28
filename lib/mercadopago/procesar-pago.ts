@@ -287,6 +287,13 @@ async function entregarCompra(admin: SupabaseClient, pago: PagoMercadoPago, stud
     Sentry.captureMessage('[mercadopago/webhook] cobrado pero NO entregado', {
       level: 'error', tags: etiquetas, extra: { paymentId: pago.id, studioId, compraId, motivo: entrega.motivo, detalle: entrega.detalle },
     });
+    // Cobrado y retenido «para revisar» (ya tenía una cuota, o el estudio no admite el alta de una menor): el recibo ya
+    // está creado y el estudio avisado. Reintentar no cambia nada; devolver o dar el alta lo decide una persona.
+    if (entrega.motivo === 'cuota-duplicada' || entrega.motivo === 'menor-sin-autorizacion') {
+      return cerrarCompra(admin, pago, studioId, compraId, {
+        reciboId: entrega.reciboId, entregado: false, detalle: `retenido para revisar: ${entrega.motivo}. Devolver en Mercado Pago o entregar a mano.`,
+      });
+    }
     // Sin socia o sin plan no se arregla reintentando: se anota y se resuelve a mano.
     if (entrega.motivo === 'sin-socia' || entrega.motivo === 'plan-no-encontrado') {
       await anotar(admin, pago, studioId, null, 'no_aplicable', `no se pudo entregar: ${entrega.motivo}. Entregar a mano o devolver.`, compraId);
@@ -326,6 +333,18 @@ async function entregarCompra(admin: SupabaseClient, pago: PagoMercadoPago, stud
     });
   }
 
+  return cerrarCompra(admin, pago, studioId, compraId, { reciboId: entrega.reciboId, entregado: true, detalle: null });
+}
+
+/**
+ * Marca la compra pagada con ESTE pago y lo anota aplicado a su recibo. También con lo cobrado y retenido «para
+ * revisar» (`entregado: false`): su recibo existe y está cobrado, así que una devolución hecha en Mercado Pago lo
+ * encuentra, y un segundo pago de la misma compra se avisa como cobro de más.
+ */
+async function cerrarCompra(
+  admin: SupabaseClient, pago: PagoMercadoPago, studioId: string, compraId: string,
+  p: { reciboId: string; entregado: boolean; detalle: string | null },
+): Promise<ResultadoProceso> {
   const { data: marcada, error: errMarca } = await admin.from('compras_mercadopago')
     .update({ estado: 'pagada', payment_id: String(pago.id), actualizado_en: new Date().toISOString() })
     .eq('id', compraId).neq('estado', 'pagada').select('id');
@@ -343,8 +362,8 @@ async function entregarCompra(admin: SupabaseClient, pago: PagoMercadoPago, stud
       return resp({ recibido: true, aplicado: false });
     }
   }
-  const anotado = await anotar(admin, pago, studioId, entrega.reciboId, 'aplicado', null, compraId);
-  return resp({ recibido: true, entregado: true, anotado });
+  const anotado = await anotar(admin, pago, studioId, p.reciboId, 'aplicado', p.detalle, compraId);
+  return resp({ recibido: true, entregado: p.entregado, anotado });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
