@@ -60,6 +60,7 @@ export interface ContratacionSinTerminar { estudioId: string; nombre: string; cl
 export interface ImpagoFila {
   estudioId: string | null; nombre: string; plan: string | null; importeCents: number; diasAbierto: number; intentos: number;
   motivo: string | null; avisosDias: number[]; esPrimerPago: boolean; estado: string;
+  diasOmitidosPorBaja?: number[];
 }
 export interface BajaProgramada { estudioId: string | null; nombre: string; plan: string | null; eurosMes: number; hasta: string }
 export interface RenovacionCerca {
@@ -110,6 +111,8 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
   }
 
   for (const i of e.impagos) {
+    const omitidos = i.diasOmitidosPorBaja ?? [];
+    const notaBaja = omitidos.length > 0 ? [`Suscripción de baja: avisos de los días ${omitidos.join(', ')} no enviados. La deuda sigue abierta.`] : [];
     if (i.esPrimerPago) {
       out.push({
         id: `primer-pago-fallido:${i.estudioId ?? i.nombre}`, tipo: 'primer-pago-fallido', familia: 'billing', severidad: 'alta',
@@ -117,7 +120,8 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
         contexto: [
           `Importe: ${eurCents(i.importeCents)} (${nombrePlan(i.plan)}).`,
           i.motivo ?? 'El banco no ha dicho el motivo.',
-          i.avisosDias.length > 0 ? `Ya se le avisó por correo (días ${i.avisosDias.join(', ')}).` : 'Todavía no se le ha avisado por correo.',
+          i.avisosDias.length > 0 ? `Ya se le avisó por correo (días ${i.avisosDias.join(', ')}).` : 'No se le ha avisado por correo.',
+          ...notaBaja,
         ],
         accion: 'Es un cliente que quería pagar: ofrecele ayuda para probar otra tarjeta. Es la alerta con más probabilidad de recuperarse.',
         href: '/interno/facturacion', eurosMes: null,
@@ -129,9 +133,12 @@ export function construirAlertas(e: EntradaExito, ahora: Date): Alerta[] {
         contexto: [
           `Importe: ${eurCents(i.importeCents)} (${nombrePlan(i.plan)}) · ${i.intentos} ${plural(i.intentos, 'intento', 'intentos')} de ${NOMBRE_PASARELA}.`,
           i.motivo ?? 'El banco no ha dicho el motivo.',
-          i.avisosDias.length > 0 ? `Avisada por correo los días ${i.avisosDias.join(', ')}.` : 'Sin avisos por correo todavía.',
+          i.avisosDias.length > 0 ? `Avisada por correo los días ${i.avisosDias.join(', ')}.` : 'Sin avisos por correo.',
+          ...notaBaja,
         ],
-        accion: `Llamale antes de que ${NOMBRE_PASARELA} agote los reintentos y cancele la suscripción. Suspender el estudio es una decisión tuya, desde su ficha: acá no se hace nada solo.`,
+        accion: omitidos.length > 0
+          ? 'Ya está de baja: decidí cómo reclamar la deuda. Acá no se hace nada solo.'
+          : `Llamale antes de que ${NOMBRE_PASARELA} agote los reintentos y cancele la suscripción. Suspender el estudio es una decisión tuya, desde su ficha: acá no se hace nada solo.`,
         href: '/interno/facturacion', eurosMes: null,
       });
     }

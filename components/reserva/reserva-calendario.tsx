@@ -293,7 +293,7 @@ export interface ReservaCalendarioProps {
    * tipo (Configuración → Clases): anunciar «necesitas bono» en una clase que
    * no lo exige es tan malo como no anunciarlo donde sí.
    */
-  avisoRequisitoCompra?: ((tipoClaseId: string | null) => { texto: string; href: string; cta: string } | null) | null;
+  avisoRequisitoCompra?: ((tipoClaseId: string | null, inicioISO: string) => { texto: string; href: string; cta: string } | null) | null;
   /**
    * La calle del estudio, para la fila «Dónde» de la ficha («Calle Larios 1 ·
    * Sala Mat», como en la app de la alumna). Ausente = «Dónde» es solo la sala;
@@ -1253,7 +1253,7 @@ export function ReservaCalendario({
           origenTentare={origenTentare}
           direccionEstudio={direccionEstudio}
           radioBoton={radiosEsc.boton}
-          avisoRequisitoCompra={avisoRequisitoCompra?.(openSlot.tipoClaseId ?? null) ?? null}
+          avisoRequisitoCompra={avisoRequisitoCompra?.(openSlot.tipoClaseId ?? null, openSlot.inicio) ?? null}
           onClose={cerrarHoja}
           onAceptarOferta={onAceptarOferta ? async () => {
             if (!openSlot.miReservaId || enviando) return;
@@ -1949,6 +1949,7 @@ function BookingSheet({
       {cobertura.revisar && <Banner t={t} tipo="warn" texto="Revisá cómo venís y volvé a confirmar." />}
       {resultado === 'CONFIRMADA' && <Banner t={t} tipo="ok" texto="¡Reserva confirmada! Te esperamos en clase." />}
       {resultado === 'LISTA_ESPERA' && <Banner t={t} tipo="warn" texto={`Estás en lista de espera. ${avisoApuntada ?? 'Te avisaremos si se libera un lugar.'}`} />}
+      {resultado === 'PENDIENTE_APROBACION' && <Banner t={t} tipo="warn" texto="Solicitud enviada: queda pendiente de que el estudio la apruebe." />}
       {resultado === 'CANCELADA' && <Banner t={t} tipo="warn" texto="Reserva cancelada." />}
       {!resultado && yaReservada && <Banner t={t} tipo="ok" texto={slot.yaHaVenido ? 'Tu estudio ya anotó que viniste.' : 'Ya tenés esta clase reservada.'} />}
       {!resultado && enEspera && !hayOferta && <Banner t={t} tipo="warn" texto="Estás en lista de espera para esta clase." />}

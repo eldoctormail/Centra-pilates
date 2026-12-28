@@ -67,7 +67,14 @@ export function horaEnMadrid(ahora: Date): number {
   return Number(new Intl.DateTimeFormat('en-GB', { timeZone: ZONA_HORARIA, hour: '2-digit', hourCycle: 'h23' }).format(ahora));
 }
 
-export interface AvisoHecho { dia: number }
+export interface AvisoHecho { dia: number; tipo?: string }
+
+/** `saltado`: lo cubre un aviso posterior. `baja`: no se manda porque la suscripción ya está de baja. */
+export const OMITIDO_POR_BAJA = 'baja';
+export const avisosEnviados = <T extends AvisoHecho>(avisos: readonly T[] | null | undefined): T[] =>
+  (avisos ?? []).filter((a) => a.tipo !== 'saltado' && a.tipo !== OMITIDO_POR_BAJA);
+export const diasOmitidosPorBaja = (avisos: readonly AvisoHecho[] | null | undefined): number[] =>
+  (avisos ?? []).filter((a) => a.tipo === OMITIDO_POR_BAJA).map((a) => a.dia);
 
 export interface Pendiente {
   /** El hito que toca mandar ahora. */
