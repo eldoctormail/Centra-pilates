@@ -65,7 +65,7 @@ test('panel: se crean las dos ofertas, con el total calculado, la caducidad de e
   const { dialogo: d, guardadas } = await abrirEditor(page, true);
 
   await d.getByPlaceholder(/^Ej\./).first().fill('Combinado compartido');
-  await d.getByLabel('Precio').fill('69');
+  await d.getByLabel('Precio', { exact: false }).first().fill('69');
   await d.getByRole('radio', { name: /Repartir por actividad/ }).click();
   await fila(d, 1).getByRole('spinbutton').fill('2');
   await fila(d, 1).getByRole('button', { name: 'Reformer' }).click();
@@ -102,7 +102,7 @@ test('panel: se crean las dos ofertas, con el total calculado, la caducidad de e
   await page.getByRole('button', { name: 'Crear tarifa', exact: true }).first().click();
   await d.getByRole('radio', { name: /^Pack/ }).click();
   await d.getByPlaceholder(/^Ej\./).first().fill('Combinado estricto');
-  await d.getByLabel('Precio').fill('55');
+  await d.getByLabel('Precio', { exact: false }).first().fill('55');
   await d.getByLabel('Caducidad').fill('30');
   await d.getByRole('radio', { name: /Repartir por actividad/ }).click();
   await fila(d, 1).getByRole('spinbutton').fill('2');
