@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { TZ_ESTUDIO } from '@/lib/utils';
 import { AVISO_PCT, FRASE_PLAN_GRATIS, textoLimite, textoLimites, type EstadoGratisApi } from '@/lib/billing/plan-gratis';
 import { PLAN_INFO } from '@/lib/billing/entitlements';
+import { LEGAL } from '@/lib/legal-info';
 import { alPagarFounding } from '@/lib/landing/founding-gratis';
 import { Baldosa } from '@/components/dashboard/vivo';
 
@@ -30,6 +31,12 @@ const destino = () => `Founding Studio de pago (${precio(PLAN_INFO.BASE.precioMe
 
 /** La frase que resume dónde está, por fase. */
 export function mensajeGratis(g: EstadoGratisApi): { titulo: string; texto: string; tono: 'bien' | 'aviso' | 'problema' | 'neutro' } {
+  if (g.enRevision) {
+    return { titulo: 'Estamos revisando tu cuenta', texto: `Puede ser del mismo negocio que otra cuenta. Mientras lo revisamos, tu panel sigue abierto. Si no lo es, escribinos a ${LEGAL.emailSoporte}.`, tono: 'aviso' };
+  }
+  if (g.avisoDeCierre) {
+    return { titulo: 'Tu panel puede cerrarse', texto: `El panel no se cerrará antes del ${fechaLarga(g.cierraEl!)}. Para seguir usándolo, pasate a ${destino()}. ${alPagarFounding()}`, tono: 'problema' };
+  }
   switch (g.fase) {
     case 'DENTRO':
       return {
