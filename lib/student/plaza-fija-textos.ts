@@ -54,6 +54,12 @@ export const TEXTOS_PLAZA_FIJA = {
   autoPedida: 'Ya la pediste: tu estudio te contestará',
   autoTiene: 'Ya es tu clase fija ✓',
   autoActivar: 'Hacerla mi clase fija',
+  /** En el pago, con una cuota elegida: qué pasa al marcarla (aún no se ha pagado nada). */
+  alPagar: 'Con el pago confirmado, revisás tus fechas y la activás.',
+  /** Lo mismo cuando reserva con su cuota, sin pagar. */
+  alReservar: 'Con tu lugar confirmado, revisás tus fechas y la activás.',
+  /** La había elegido y, ya con la plaza, no se puede pedir todavía. */
+  aunNoSePuede: 'Tu lugar está confirmado, pero todavía no podemos hacerla tu clase fija. Pedila desde la ficha de la clase.',
   /** La elección de la hoja: una sola clase o toda la serie. */
   modoSoloEsta: 'Solo esta clase',
   modoCadaSemana: 'Cada semana',
@@ -71,6 +77,8 @@ export const TEXTOS_PLAZA_FIJA = {
   planSinPlaza: 'Sin lugar',
   /** Sin cuota que la cubra: no hay interruptor, solo esta frase. */
   autoSoloConCuota: 'Con una cuota que incluya esta clase, podés hacerla tu clase fija y no tener que reservarla cada semana.',
+  /** En el pago, con una cuota elegida que reparte las clases por actividad y no permite clase fija. */
+  autoEstaCuotaNo: 'Esta cuota no permite hacerla tu clase fija: la reservás cuando quieras venir.',
 
   // ── «Y cuando la tengas», en la pestaña aún vacía: qué pasa después y cómo se deja ──
   luegoTitulo: 'Y cuando la tengas',

@@ -64,29 +64,32 @@ export type PlazaAntesDeCobrar =
   | { ok: true }
   | { ok: false; codigo: CodigoPlazaAntesDeCobrar; error: string; posicionEspera?: number | null };
 
-/** Lo que se le dice. Siempre con lo que NO ha pasado: no se le ha cobrado nada. */
+/**
+ * Lo que se le dice. Siempre con lo que NO ha pasado: en este intento no se le ha cobrado nada. Del pago de antes no se
+ * afirma nada: el motivo puede ser su propia reserva ya pagada (recargó la página tras perder la respuesta).
+ */
 export const MENSAJES_PLAZA: Record<CodigoPlazaAntesDeCobrar, string> = {
-  'llena-con-espera': 'Esta clase se acaba de llenar. No te hemos cobrado nada.',
-  'ya-cubierta': 'Ya tenés con qué venir a esta clase: reservala con tu pack o tu cuota. No te hemos cobrado nada.',
-  'requiere-aprobacion': 'En esta clase el estudio aprueba cada reserva: pedísela al estudio. No te hemos cobrado nada.',
-  'necesita-entrar': 'Ya tenés cuenta en este estudio: entra con tu email para reservar. No te hemos cobrado nada.',
-  impago: 'Tenés un pago pendiente con el estudio: pagalo antes de reservar. No te hemos cobrado nada.',
-  'en-pausa': 'Tenés la membresía en pausa: habla con el estudio para volver antes. No te hemos cobrado nada.',
-  'ya-reservada': 'Ya tenés esta clase reservada (o estás en su lista de espera). No te hemos cobrado nada.',
-  'conflicto-horario': 'Ya tenés otra clase a esa hora. No te hemos cobrado nada.',
-  'limite-semanal': 'Ya llegaste a las clases de esta semana de tu cuota. No te hemos cobrado nada.',
-  'limite-semanal-actividad': 'Ya llegaste a las clases de esta semana de esta actividad. No te hemos cobrado nada.',
-  'limite-mensual': 'Ya llegaste a las clases de este mes de tu cuota. No te hemos cobrado nada.',
-  'max-simultaneas': 'Llegaste al máximo de reservas a la vez de este estudio. No te hemos cobrado nada.',
-  'max-por-dia': 'Llegaste al máximo de clases por día de este estudio. No te hemos cobrado nada.',
-  'aforo-lleno': 'Esta clase está completa y no tiene lista de espera. No te hemos cobrado nada.',
-  'spot-ocupado': 'Ese sitio se acaba de ocupar: elegí otro. No te hemos cobrado nada.',
-  'spot-no-disponible': 'Ese sitio no está disponible: elegí otro. No te hemos cobrado nada.',
-  'necesita-autorizacion': 'Para esta clase el estudio tiene que autorizarte antes. No te hemos cobrado nada.',
-  'estudio-cerrado': 'El estudio está cerrado ese día. No te hemos cobrado nada.',
-  'sesion-no-encontrada': 'No encontramos esta clase. No te hemos cobrado nada.',
-  'no-autorizado': 'No hemos podido comprobar tu cuenta: volvé a entrar. No te hemos cobrado nada.',
-  error: 'No hemos podido comprobar el lugar. Intentalo en un momento: no te hemos cobrado nada.',
+  'llena-con-espera': 'Esta clase se acaba de llenar. En este intento no te hemos cobrado nada.',
+  'ya-cubierta': 'Ya tenés con qué venir a esta clase: reservala con tu pack o tu cuota. En este intento no te hemos cobrado nada.',
+  'requiere-aprobacion': 'En esta clase el estudio aprueba cada reserva: pedísela al estudio. En este intento no te hemos cobrado nada.',
+  'necesita-entrar': 'Ya tenés cuenta en este estudio: entrá con tu email para reservar. En este intento no te hemos cobrado nada.',
+  impago: 'Tenés un pago pendiente con el estudio: pagalo antes de reservar. En este intento no te hemos cobrado nada.',
+  'en-pausa': 'Tenés la membresía en pausa: hablá con el estudio para volver antes. En este intento no te hemos cobrado nada.',
+  'ya-reservada': 'Ya tenés esta clase reservada (o estás en su lista de espera). En este intento no te hemos cobrado nada.',
+  'conflicto-horario': 'Ya tenés otra clase a esa hora. En este intento no te hemos cobrado nada.',
+  'limite-semanal': 'Ya llegaste a las clases de esta semana de tu cuota. En este intento no te hemos cobrado nada.',
+  'limite-semanal-actividad': 'Ya llegaste a las clases de esta semana de esta actividad. En este intento no te hemos cobrado nada.',
+  'limite-mensual': 'Ya llegaste a las clases de este mes de tu cuota. En este intento no te hemos cobrado nada.',
+  'max-simultaneas': 'Llegaste al máximo de reservas a la vez de este estudio. En este intento no te hemos cobrado nada.',
+  'max-por-dia': 'Llegaste al máximo de clases por día de este estudio. En este intento no te hemos cobrado nada.',
+  'aforo-lleno': 'Esta clase está completa y no tiene lista de espera. En este intento no te hemos cobrado nada.',
+  'spot-ocupado': 'Ese sitio se acaba de ocupar: elegí otro. En este intento no te hemos cobrado nada.',
+  'spot-no-disponible': 'Ese sitio no está disponible: elegí otro. En este intento no te hemos cobrado nada.',
+  'necesita-autorizacion': 'Para esta clase el estudio tiene que autorizarte antes. En este intento no te hemos cobrado nada.',
+  'estudio-cerrado': 'El estudio está cerrado ese día. En este intento no te hemos cobrado nada.',
+  'sesion-no-encontrada': 'No encontramos esta clase. En este intento no te hemos cobrado nada.',
+  'no-autorizado': 'No hemos podido comprobar tu cuenta: volvé a entrar. En este intento no te hemos cobrado nada.',
+  error: 'No hemos podido comprobar el lugar. Intentalo en un momento: en este intento no te hemos cobrado nada.',
 };
 
 const CONOCIDOS = new Set(Object.keys(MENSAJES_PLAZA));

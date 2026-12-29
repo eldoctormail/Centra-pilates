@@ -122,7 +122,7 @@ export function HojaVentas({ onCerrar, onCambio }: { onCerrar: () => void; onCam
           // Ya estaba devuelto en SumUp: no ha salido dinero nuevo, y decirlo evita
           // que alguien lo devuelva otra vez desde su app.
           ? `Anotada la devolución de ${formatEuro(r.importe)}. No ha salido dinero nuevo: ya estaba devuelta en SumUp.`
-          : `Devuelto ${formatEuro(r.importe)} a su tarjeta.`,
+          : `Devuelto ${formatEuro(r.importe)} a su tarjeta.${r.sinQuitar ? ' Lo que compró sigue activo: no se ha podido quitar. Revisalo en su ficha y no lo devuelvas otra vez.' : ''}`,
     );
     onCambio();
     await abrir(detalle.venta.id);

@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { idsDe } from './ids-compra.ts';
 import { EVENTOS } from '../notifications/catalog.ts';
 import {
-  avisoDeYaTenia, elegirAvisoDelPago, reservaPreviaDe, estadoConPagoDeClase, resolverEstadoPago,
+  avisoDeYaTenia, elegirAvisoDelPago, reservaPreviaDe, estadoConPagoDeClase, resolverEstadoPago, sitioPerdido,
   type AvisoSinPlaza, type FilaPagoParaEstado, type ReservaPrevia, type RespuestaEstadoPago,
 } from './estado-pago-publico.ts';
 
@@ -30,7 +30,7 @@ export async function estadoDeLaReserva(
   //    estudio y socia propios.
   const { data: reserva } = await admin
     .from('reservas')
-    .select('estado, sesion_id')
+    .select('estado, sesion_id, spot_id')
     .eq('id', ids.reservaId)
     .eq('studio_id', studioId)
     .eq('socio_id', socioId)
@@ -39,7 +39,7 @@ export async function estadoDeLaReserva(
   // 3b. El pago de clase con su fila (P06): si el servidor ya decidió, eso manda
   //     (salvo una reserva confirmada, que manda siempre: `estadoConPagoDeClase`).
   const { data: filaPago } = await admin.from('pagos_clase')
-    .select('estado, motivo, aviso_estudio_en, suscripcion_id, reserva_id')
+    .select('estado, motivo, aviso_estudio_en, suscripcion_id, reserva_id, spot_id')
     .eq('payment_intent_id', pi).eq('studio_id', studioId).maybeSingle();
   const decidido = estadoConPagoDeClase(reserva?.estado as string | null | undefined, filaPago as FilaPagoParaEstado | null);
   if (decidido === 'compensada' && filaPago) {
@@ -137,5 +137,6 @@ export async function estadoDeLaReserva(
     }
   }
 
-  return { estado, clase, ...(previa ? { previa } : {}) };
+  const sinSuSitio = sitioPerdido(estado, filaPago?.spot_id as string | null | undefined, reserva?.spot_id as string | null | undefined);
+  return { estado, clase, ...(previa ? { previa } : {}), ...(sinSuSitio ? { sitioPerdido: true as const } : {}) };
 }

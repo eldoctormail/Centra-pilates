@@ -1,5 +1,6 @@
 import { ZONA_HORARIA } from './zona-horaria.ts';
 import { capturarExcepcion, capturarMensaje } from '@/lib/sentry-cliente';
+import { comprobarAlcanceSerie, comprobarReservas } from './series-alcance';
 import { errorParaReporte, errorSinValoresDeFila } from '@/lib/errores-valores-fila';
 import { sinTopeSiFaltaLaColumna } from './tipos-clase-tope';
 import { sesionesDeTarifa } from '@/lib/reservas/clase-suelta';
@@ -3397,6 +3398,26 @@ export async function dbUpdateSesion(id: string, changes: Partial<Sesion>): Prom
   return error ? falloEscritura('[dbUpdateSesion]', error) : ESCRITURA_OK;
 }
 
+/** Antes de editar o cancelar «esta y las siguientes»: ¿la base tocaría lo mismo que se confirmó? (lib/series-alcance.ts). */
+export function dbComprobarAlcanceSerie(
+  studioId: string, sesionOrigenId: string, confirmadas: readonly string[], opciones?: Parameters<typeof comprobarAlcanceSerie>[3],
+) {
+  return comprobarAlcanceSerie({
+    origen: async (id) => {
+      const { data, error } = await supabase.from('sesiones').select('id, serie_id, inicio').eq('studio_id', studioId).eq('id', id).limit(1);
+      return { data: data?.[0] ?? null, error };
+    },
+    pagina: (serieId, desdeInicio, desde, hasta) => supabase.from('sesiones').select('id, inicio, cancelada')
+      .eq('studio_id', studioId).eq('serie_id', serieId).gte('inicio', desdeInicio).order('id').range(desde, hasta),
+  }, sesionOrigenId, confirmadas, opciones);
+}
+
+export function dbComprobarReservasDeSerie(studioId: string, sesionIds: readonly string[], confirmadas: readonly string[]) {
+  return comprobarReservas((ids, desde, hasta) => supabase.from('reservas').select('id').eq('studio_id', studioId)
+    .in('sesion_id', ids).in('estado', ['CONFIRMADA', 'ASISTIDA']).order('id').range(desde, hasta),
+  sesionIds, confirmadas, 'cancelado');
+}
+
 // Edita "esta y las siguientes" de una serie en UNA transacción (RPC 0114). Antes
 // eran N escrituras no atómicas (lote de campos uniformes + un UPDATE de hora por
 // sesión): si el lote iba bien y una hora fallaba por solape, la BD quedaba a
@@ -5398,6 +5419,7 @@ export async function dbUpdateStudio(changes: Partial<Studio>): Promise<Resultad
   if ('nombre' in changes) db.nombre = changes.nombre;
   if ('nif' in changes) db.nif = changes.nif;
   if ('razonSocial' in changes) db.razon_social = changes.razonSocial;
+  if ('facturaMuestraNombreComercial' in changes) db.factura_muestra_nombre_comercial = changes.facturaMuestraNombreComercial;
   if ('direccion' in changes) db.direccion = changes.direccion;
   if ('ciudad' in changes) db.ciudad = changes.ciudad;
   if ('codigoPostal' in changes) db.codigo_postal = changes.codigoPostal;
@@ -5807,6 +5829,7 @@ function mapStudio(r: RowStudios, horario?: RowStudioHorario[]): Studio {
     nombre: r.nombre,
     nif: r.nif,
     razonSocial: r.razon_social,
+    facturaMuestraNombreComercial: r.factura_muestra_nombre_comercial === true,
     direccion: r.direccion,
     ciudad: r.ciudad,
     descripcion: r.descripcion ?? null,
@@ -6871,6 +6894,21 @@ export async function dbUpdateAutomationRuleCon(db: SupabaseClient, id: string, 
 
 export async function dbUpdateAutomationRule(id: string, studioId: string, changes: Partial<AutomationRule>): Promise<ResultadoEscritura> {
   return dbUpdateAutomationRuleCon(supabase, id, studioId, changes);
+}
+
+/** Los mismos ajustes en varias reglas, en una sola sentencia: o cambian todas o ninguna. */
+export async function dbUpdateCondicionReglas(ids: string[], studioId: string, condicion: AutomationRule['condicion']): Promise<ResultadoEscritura> {
+  const { data, error } = await supabase.from('automation_rules').update({ condicion }).in('id', ids).eq('studio_id', studioId).select('id');
+  // Sin filas no hay error de PostgREST (RLS, sede cambiada): no es un guardado.
+  return error || !data?.length
+    ? falloEscritura('[dbUpdateCondicionReglas]', error ?? { message: 'ninguna regla actualizada' })
+    : ESCRITURA_OK;
+}
+
+/** Las reglas tal como están ahora en la base; `null` si no se han podido leer. */
+export async function dbReglasAutomatizacion(studioId: string): Promise<AutomationRule[] | null> {
+  const { data, error } = await supabase.from('automation_rules').select('*').eq('studio_id', studioId);
+  return error ? null : (data ?? []).map(mapAutomationRule);
 }
 
 

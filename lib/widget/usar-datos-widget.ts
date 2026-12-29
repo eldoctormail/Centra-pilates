@@ -18,6 +18,7 @@ import type { ResultadoEspera } from '@/lib/student/comprar';
 import { canalesWidget } from '@/lib/widget/canales-widget';
 import { useAforoEnVivo } from '@/lib/realtime/aforo-en-vivo';
 import { leerDatosEstiloNativa, type DatosEstiloNativa } from '@/lib/widget/estilo-nativa';
+import { paginaDeStripeAnterior, recordarPaginaDeStripe } from '@/lib/billing/pagina-de-stripe-abierta';
 
 // Hook mínimo del bundle embebible (Modo B): trae SOLO lo que
 // <ReservaCalendario> necesita para pintar y reservar, sin montar
@@ -338,7 +339,7 @@ export function useDatosWidget(slug: string, baseUrl: string, filtros?: FiltrosS
   // <CheckoutEmbebido> confirma dentro del Shadow Root. Requiere sesión —
   // igual que EXIGIR_REGISTRO ya exige en el servidor, el botón de compra en
   // <ListaPlanes> se gatea con `socia` antes de llegar aquí.
-  const crearCheckoutEmbebido = useCallback(async (plan: PlanTarifa, pagoAnterior?: string) => {
+  const crearCheckoutEmbebido = useCallback(async (plan: PlanTarifa, pagoAnterior: string | undefined, aceptaCondiciones: boolean) => {
     if (!socia?.socioId) return { ok: false as const, error: 'Iniciá sesión para comprar.' };
     // Autoalojado con Mercado Pago: su checkout devuelve la URL de Checkout Pro (`datos.url`), y
     // `<ListaPlanes>` lleva allí la ventana entera. Con la sesión del portal, como siempre.
@@ -348,7 +349,9 @@ export function useDatosWidget(slug: string, baseUrl: string, filtros?: FiltrosS
       }, { studioId: datos.studioId });
     }
     return postPublicoWidget(`${baseUrl}/api/public/checkout-embebido`, {
-      studioId: datos.studioId, planId: plan.id, socioId: socia.socioId, socioEmail: socia.email, pagoAnterior,
+      studioId: datos.studioId, planId: plan.id, socioId: socia.socioId, socioEmail: socia.email, pagoAnterior, aceptaCondiciones,
+      // Salió a pagarla con Bizum y ha vuelto: esa página se cierra antes de cobrar con tarjeta.
+      paginaDeStripeAnterior: paginaDeStripeAnterior(plan.id),
     }, { studioId: datos.studioId });
   }, [socia, datos.studioId, baseUrl]);
 
@@ -362,14 +365,17 @@ export function useDatosWidget(slug: string, baseUrl: string, filtros?: FiltrosS
 
   // Bizum: fuera del Payment Element a propósito (§4 del diseño, redirect
   // avisado) — reutiliza /api/stripe/checkout tal cual, ahora CORS-aware.
-  const comprarConBizum = useCallback(async (plan: PlanTarifa, aceptaCondiciones: boolean) => {
+  // `pagoAnterior`: el cobro con tarjeta que hay en pantalla; se cierra antes de abrir el de Bizum, que es otro.
+  const comprarConBizum = useCallback(async (plan: PlanTarifa, aceptaCondiciones: boolean, pagoAnterior?: string) => {
     if (!socia?.socioId) return;
     const r = await postPublicoWidget(`${baseUrl}/api/stripe/checkout`, {
       studioId: datos.studioId, planId: plan.id, socioId: socia.socioId, socioEmail: socia.email, bizum: true,
-      aceptaCondiciones,
+      aceptaCondiciones, paginaDeStripeAnterior: paginaDeStripeAnterior(plan.id),
+      ...(pagoAnterior ? { pagoAnterior, abandonaPagoAnterior: true } : {}),
     }, { studioId: datos.studioId });
-    const url = (r.datos as { url?: string } | null)?.url;
+    const { url, paginaDeStripe } = (r.datos as { url?: string; paginaDeStripe?: string } | null) ?? {};
     if (r.ok && url) {
+      recordarPaginaDeStripe(plan.id, paginaDeStripe);
       // Igual que Modo A: escapa de cualquier contenedor hacia la ventana de
       // nivel superior real (aquí normalmente ya es `window`, Modo B no suele
       // vivir en un iframe, pero el criterio es el mismo por si acaso).

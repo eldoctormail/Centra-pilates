@@ -129,8 +129,8 @@ function FichaDelEquipo({ id }: { id: string }) {
               ))}
               {sesion.capacidades.verDinero && (
                 <li>
-                  <Link href={`/clientas/${id}?pestana=pagos`} transitionTypes={EMPUJE} className="gm-fila gm-fila-boton">
-                    <span className="gm-fila-centro"><span className="gm-fila-titulo">Pack, cuota y pagos</span></span>
+                  <Link href={`/clientas/${id}?pestana=pagos&vista=bonos`} transitionTypes={EMPUJE} className="gm-fila gm-fila-boton">
+                    <span className="gm-fila-centro"><span className="gm-fila-titulo">Gestionar pack o cuota</span></span>
                     <ChevronRight aria-hidden className="gm-chevron" size={18} />
                   </Link>
                 </li>

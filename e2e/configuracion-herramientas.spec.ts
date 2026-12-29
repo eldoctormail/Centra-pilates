@@ -90,6 +90,12 @@ test.describe('En el portátil', () => {
       await fila(page, h.id).click();
       if (h.id === 'widgets' || h.id === 'contenido-de-tu-app') {
         await expect(page.getByLabel('Página que editás')).toHaveValue(h.id === 'widgets' ? 'widgets' : 'app', { timeout: 30_000 });
+        // Quién tiene el foco, también dentro de la vista previa: si algo se lo queda, que el fallo diga qué.
+        await expect.poll(() => page.evaluate(() => {
+          const decir = (e: Element | null | undefined) => (e ? `${e.tagName} ${e.getAttribute('aria-label') ?? e.getAttribute('title') ?? e.className}` : 'nada');
+          const a = document.activeElement;
+          return a instanceof HTMLIFrameElement ? `${decir(a)} > ${decir(a.contentDocument?.activeElement)}` : decir(a);
+        })).toBe('SELECT Página que editás');
         await expect(page.getByLabel('Página que editás')).toBeFocused();
         await page.getByRole('button', { name: 'Salir del editor' }).click();
         await expect(h2(page, h.tituloSeccion)).toBeVisible({ timeout: 30_000 });

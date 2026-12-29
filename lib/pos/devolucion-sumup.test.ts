@@ -33,7 +33,7 @@ test('⚠️ la devolución de SumUp: candado (cerrado) → transacción → com
 test('⚠️ la ruta: el dinero sale antes que el libro; si el libro falla con SumUp, fila de devoluciones, candado suelto y se dice', () => {
   const f = leer('app/api/pos/devolucion/route.ts');
   const sumup = f.indexOf('await devolverEnSumup(admin, {');
-  const libro = f.indexOf('p_por: sesion.userId, p_por_nombre: sesion.nombre, p_simular: false,');
+  const libro = f.indexOf('const { data: aplicado, error: errAplicar }');
   assert.ok(sumup > 0 && libro > sumup, 'SumUp devuelve ANTES de tocar el libro');
   const fallo = f.indexOf('if (errAplicar) {', libro);
   const fila = f.indexOf('await registrarDevolucion(admin, {', fallo);
@@ -43,6 +43,16 @@ test('⚠️ la ruta: el dinero sale antes que el libro; si el libro falla con S
     'libro fallido → fila de devoluciones + candado suelto; libro bien → candado completado');
   assert.match(f, /dineroDevuelto: true,\n      \}, \{ status: 500 \}\);/, 'el fallo del libro con SumUp dice que el dinero YA salió');
   assert.match(f, /yaEstaba: sumup\?\.yaEstaba \?\? false,/, 'si no salió dinero nuevo, la pantalla lo sabe');
+});
+
+test('⚠️ SumUp: si lo vendido no se puede quitar, no sale dinero; lo que ya salió se apunta', () => {
+  const f = leer('lib/pos/sumup-devolucion.ts');
+  const yaEstaba = f.indexOf("decision.tipo === 'ya-devuelta'");
+  const corte = f.indexOf('if (p.noDevolver) return soltar({ status: 409, error: p.noDevolver });');
+  assert.ok(yaEstaba > 0 && corte > yaEstaba && f.indexOf('cliente.devolver(') > corte, 'ya devuelto → se apunta; si no, se corta antes de devolver');
+  const ruta = leer('app/api/pos/devolucion/route.ts');
+  assert.match(ruta, /const noSeQuita = errPrevio && porSumup && COMPRA_NO_SE_QUITA\.test\(/, 'solo con SumUp: con Stripe se rechaza antes de tocar nada');
+  assert.match(ruta, /noDevolver: noSeQuita\?\.motivo,/);
 });
 
 test('la pantalla de Ventas no dice «devuelto a su tarjeta» cuando no salió dinero, y ofrece anotar sin devolver', () => {

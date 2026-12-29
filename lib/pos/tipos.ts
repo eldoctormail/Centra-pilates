@@ -142,17 +142,19 @@ export function formatNumeroVenta(numero: number | null | undefined): string {
  */
 export const MENSAJE_CODIGO_YA_USADO = 'Este cliente ya ha usado este código, acá o en su app: cada código vale una vez por cliente. Cobrá sin él o elegí otro.';
 
+/** Lo vendido no se puede quitar: usado, o renovado con otro recibo (`devolver_venta_pos`). */
+export const COMPRA_NO_SE_QUITA = /^(BONO_YA_EMPEZADO|COMPRA_RENOVADA|COMPRA_CAMBIADA):/;
+
 export function mensajeErrorVenta(codigo: string): string {
-  const [clave, ...partes] = codigo.split(':');
-  const a = partes[0] ?? '';
-  const b = partes[1] ?? '';
+  const { clave, a, b } = partesDeCodigo(codigo);
   switch (clave) {
     case 'CARRITO_VACIO':            return 'El ticket está vacío.';
     case 'SIN_STOCK':                return `Solo queda${b === '1' ? '' : 'n'} ${b} de «${a}».`;
     case 'ARTICULO_NO_ENCONTRADO':   return 'Ese artículo ya no está en el catálogo. Quitalo del ticket.';
     case 'ARTICULO_INACTIVO':        return `«${a}» está desactivado y no se puede vender.`;
     case 'PLAN_NO_ENCONTRADO':       return 'Ese pack ya no está en el catálogo. Quitalo del ticket.';
-    case 'PLAN_INACTIVO':            return `«${a}» está desactivado y no se puede vender.`;
+    // También lo lanza un bono combinado con la venta cerrada, que no está desactivado: la frase vale para los dos.
+    case 'PLAN_INACTIVO':            return `«${a}» no está a la venta ahora mismo. Quitalo del ticket.`;
     // PLAN_SIN_CLIENTA ya no lo lanza la RPC (un bono se puede vender sin
     // ficha y asignarse después). Se conserva la traducción porque un
     // despliegue a medias podría seguir devolviéndolo, y un código crudo en
@@ -185,7 +187,9 @@ export function mensajeErrorVenta(codigo: string): string {
     case 'VENTA_NO_PAGADA':          return 'Esa venta no está cobrada, así que no hay nada que devolver.';
     case 'NADA_QUE_DEVOLVER':        return 'Ya se ha devuelto todo de esta venta.';
     case 'DEVOLUCION_EXCEDE':        return `De «${a}» solo quedan ${b} sin devolver.`;
-    case 'BONO_YA_EMPEZADO':         return `«${a}» ya tiene ${b} sesión${b === '1' ? '' : 'es'} usada${b === '1' ? '' : 's'}: no se puede devolver desde acá.`;
+    case 'BONO_YA_EMPEZADO':         return `«${a}» ya tiene ${b} ${b === '1' ? 'sesión' : 'sesiones'} usada${b === '1' ? '' : 's'}: no se puede devolver desde acá.`;
+    case 'COMPRA_RENOVADA':          return `«${a}» tiene otro recibo de renovación. Devolvelo o anulalo antes en Cobros y volvé a intentarlo.`;
+    case 'COMPRA_CAMBIADA':          return `«${a}» dio paso a otra cuota, que sigue saliendo de este pago: esta venta no se puede devolver desde la Caja. Si hay que devolver el dinero, hacelo fuera de la Caja y cancelá la cuota nueva.`;
     case 'IMPORTE_NO_COINCIDE':      return `Se cobraron ${conMoneda(a)} pero el ticket son ${conMoneda(b)}. No damos la venta por buena; revisalo.`;
     case 'CAJA_NO_ABIERTA':          return 'No hay ninguna caja abierta.';
     case 'CAJA_CERRADA':             return 'Esa caja ya está cerrada. Los movimientos de hoy van en la caja de hoy.';
@@ -198,12 +202,23 @@ export function mensajeErrorVenta(codigo: string): string {
 }
 
 /**
+ * `SIN_STOCK:Calcetines altos:1` → clave, nombre y número. El nombre lo escribe el estudio y puede llevar «:»: el segundo
+ * dato, cuando lo hay, es siempre un número.
+ */
+export function partesDeCodigo(codigo: string): { clave: string; a: string; b: string } {
+  const [clave, ...partes] = codigo.split(':');
+  const b = partes.length > 1 && /^-?\d+(\.\d+)?$/.test(partes[partes.length - 1]) ? partes.pop()! : '';
+  return { clave, a: partes.join(':'), b };
+}
+
+/**
  * Saca el código de negocio del mensaje que devuelve supabase-js al fallar una
  * RPC. Postgres lo entrega dentro de un texto más largo; sin esto llegaría a
- * pantalla el mensaje crudo.
+ * pantalla el mensaje crudo. Llega hasta el final de la línea: el nombre de un
+ * artículo o de un bono lleva espacios («Mix 4» salía como «Mix»).
  */
 export function codigoDeErrorPg(mensaje: string | null | undefined): string {
   if (!mensaje) return '';
-  const m = mensaje.match(/[A-Z_]{4,}(?::[^\s]*)?/);
+  const m = mensaje.match(/[A-Z_]{4,}(?::[^\n]*)?/);
   return m ? m[0] : '';
 }

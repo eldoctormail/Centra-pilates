@@ -79,7 +79,7 @@ test('recién llegada: bienvenida, la cifra real de clases con lugar y su primer
   await expect(tarjeta).toContainText('Bienvenida a Centra');
   await expect(page.getByTestId('primera-clase-cifra')).toHaveText('En los próximos 7 días hay 2 clases con lugar.');
   // El andamiaje no vende clase suelta: las dos solo se reservan con bono o cuota, y la tarjeta lo dice.
-  await expect(tarjeta).toContainText('Para reservarlas hace falta un pack o una cuota.');
+  await expect(tarjeta).toContainText('Para reservarlas hace falta una membresía.');
 
   // La valoración inicial, delante EN ORDEN DE LECTURA. En el móvil va encima;
   // desde 1024 px Inicio es una rejilla de dos columnas por filas

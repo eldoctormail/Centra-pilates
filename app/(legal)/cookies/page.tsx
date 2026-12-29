@@ -53,7 +53,9 @@ export default function Cookies() {
               Mientras reservas, te das de alta o compras en la página de reservas de un estudio, guardamos en el
               almacenamiento de esa pestaña lo que hace falta para no perder el trámite si vas a tu correo y
               volvés: el contrato que estás aceptando, los datos que escribiste en el formulario y, si llegaste
-              con el enlace de una amiga, quién te invitó. Se borra al cerrar la pestaña. En la app del estudio
+              con el enlace de una amiga, quién te invitó. Se borra al cerrar la pestaña. Si pagás una clase,
+              tu navegador guarda además un número al azar para reconocer ese pago como tuyo si volvés a la
+              página; no te identifica y deja de valer a los dos días sin usarlo. En la app del estudio
               se guardan además en tu dispositivo ajustes del propio funcionamiento (por ejemplo, una invitación
               de instructora pendiente, que caduca en 24 horas y se borra al cerrar sesión). Nada de esto se usa
               para medir ni para publicidad.
