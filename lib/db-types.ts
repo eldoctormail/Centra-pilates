@@ -1326,6 +1326,10 @@ export interface RowStudios {
   bonos_combinados_tarifa_cerrada: string | null;
   // migr 20261228131000.
   bonos_combinados_cobro_abierto: string | null;
+  // migr 20261229183000.
+  facturar_automatico_historial_desde: string | null;
+  // migr 20261229183000.
+  facturar_automatico_historial: any | null;
   // migr 20261229193000.
   factura_muestra_nombre_comercial: boolean | null;
 }
@@ -7437,6 +7441,8 @@ export type StudiosInsert = {
   bonos_combinados_venta_abierta?: boolean | null | null;
   bonos_combinados_tarifa_cerrada?: string | null | null;
   bonos_combinados_cobro_abierto?: string | null | null;
+  facturar_automatico_historial_desde?: string | null | null;
+  facturar_automatico_historial?: any | null | null;
   factura_muestra_nombre_comercial?: boolean | null | null;
 }
 
@@ -7656,6 +7662,8 @@ export type StudiosUpdate = {
   bonos_combinados_venta_abierta?: boolean | null | null;
   bonos_combinados_tarifa_cerrada?: string | null | null;
   bonos_combinados_cobro_abierto?: string | null | null;
+  facturar_automatico_historial_desde?: string | null | null;
+  facturar_automatico_historial?: any | null | null;
   factura_muestra_nombre_comercial?: boolean | null | null;
 }
 
