@@ -441,7 +441,7 @@ test('⚠️ se cobró y se perdió la respuesta: al volver a tocar queda pagada
   const { botonPagar, c } = await sinRespuesta(page);
   await quedo(page, 'succeeded');
   await botonPagar.click();
-  await expect(page.getByText('¡Plaza confirmada!')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('¡Lugar confirmado!')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/No te hemos cobrado nada/)).toHaveCount(0);
   expect(await llamadasAStripe(page), 'no se cobra otra vez').toBe(1);
   expect(c.pedidos).toBe(0);
@@ -464,7 +464,7 @@ test('⚠️ Stripe.js lanza un error pero el cobro se hizo: queda pagada', asyn
   const botonPagar = await pulsarPagar(page, 'reject', '', true);
   await quedo(page, 'succeeded');
   await botonPagar.click();
-  await expect(page.getByText('¡Plaza confirmada!')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('¡Lugar confirmado!')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/ningún cargo/)).toHaveCount(0);
   expect(await llamadasAStripe(page)).toBe(1);
 });
@@ -498,7 +498,7 @@ for (const sitioPerdido of [true, false]) {
       body: JSON.stringify({ estado: 'confirmada', clase: { nombre: 'Reformer', inicio: '2026-08-12T10:00:00' }, ...(sitioPerdido ? { sitioPerdido: true } : {}) }),
     }));
     await pagarHastaDone(page);
-    await expect(page.getByText('¡Plaza confirmada!')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('¡Lugar confirmado!')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/el sitio que elegiste lo tomaron antes/)).toHaveCount(sitioPerdido ? 1 : 0);
   });
 }
@@ -543,7 +543,7 @@ for (const [caso, volver] of [
     const pedidos = await conElCobroDeAntes(page, '**/api/public/checkout-embebido', PAGADO, LLENA);
     await volver(page);
     await rellenarYContinuar(page);
-    await expect(page.getByText('¡Plaza confirmada!')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText('¡Lugar confirmado!')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/no te hemos cobrado/i)).toHaveCount(0);
     expect(await llamadasAStripe(page), 'no se cobra otra vez').toBe(1);
     expect(pedidos).toHaveLength(1);
@@ -614,7 +614,7 @@ test('⚠️ se cobró con tarjeta, se perdió la respuesta y prueba con Bizum: 
   await sinRespuesta(page);
   const pedidos = await conElCobroDeAntes(page, '**/api/stripe/checkout', PAGADO, { status: 200, body: { url: '/segundo-cobro' } });
   await page.getByRole('button', { name: /Bizum/ }).click();
-  await expect(page.getByText('¡Plaza confirmada!')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('¡Lugar confirmado!')).toBeVisible({ timeout: 30_000 });
   expect(pedidos).toHaveLength(1);
   expect(pedidos[0]).toMatchObject({ pagoAnterior: CLIENT_SECRET, abandonaPagoAnterior: true });
   expect(page.url()).not.toContain('segundo-cobro');
