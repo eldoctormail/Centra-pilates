@@ -62,11 +62,11 @@ async function rellenar(page: Page, razon: string, nif: string, fuera = false) {
   const d = dialogo(page);
   await d.getByLabel('Nombre fiscal o razón social').fill(razon);
   await d.getByLabel('CUIT o identificación fiscal').fill(nif);
-  if (fuera) await d.getByLabel('Mi negocio está fuera de España').check();
+  if (fuera) await d.getByLabel('Mi negocio está fuera de Argentina').check();
   await d.getByRole('button', { name: 'Guardar y continuar al pago' }).click();
 }
 
-for (const [caso, nif, fuera] of [['NIE', 'X1234567L', false], ['fuera de España', 'CHE-123.456.789', true]] as const) {
+for (const [caso, nif, fuera] of [['NIE', 'X1234567L', false], ['fuera de Argentina', 'CHE-123.456.789', true]] as const) {
   test(`reactivación, ${caso}: faltan datos, se completan y se manda lo tecleado`, async ({ page }) => {
     const pedidos = await montar(page, BLOQUEADA, FALTAN, PAGO);
     await page.goto(RUTA);
