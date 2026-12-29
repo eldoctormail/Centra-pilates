@@ -21,7 +21,7 @@ async function colores(page: Page, tema: { primary: string; secondary: string },
   await page.addInitScript((d) => { localStorage.setItem('panel-dark-mode', d ? '1' : '0'); }, oscuro);
   // Después de `montar`: Playwright prueba las rutas en orden inverso al registro.
   await page.route((u) => u.pathname === '/api/theme', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ...tema, logoUrl: null, radius: 12, faviconUrl: null }) }));
-  await ir(page, 'clientes?completo=1');
+  await ir(page, 'clientas?completo=1');
   // El tema ha llegado y se ha aplicado (o se ha decidido no aplicarlo).
   await expect.poll(() => page.evaluate(() => localStorage.getItem('panel-theme-cache') ?? ''), { timeout: 60_000 }).toContain(tema.primary);
   const panel = page.locator('.panel-app').first();
