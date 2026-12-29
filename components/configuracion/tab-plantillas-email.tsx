@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Bold, Italic, Link2, List, Heading, Loader2, Send, Check, Undo2, Pencil, MailX,
   Image as IconoImagen, Minus, Quote,
@@ -414,7 +414,8 @@ function EditorPlantilla({
   // Comparado con lo guardado, no con «ha tocado algo»: escribir y borrar lo
   // mismo no es un cambio que se pierda.
   const sucio = JSON.stringify(b) !== JSON.stringify(borradorDe(plantilla));
-  useEffect(() => { onSucio(sucio); }, [sucio, onSucio]);
+  // En el mismo momento de escribir, no después de pintar: Escape justo detrás cerraba sin preguntar y se perdía el texto.
+  useLayoutEffect(() => { onSucio(sucio); }, [sucio, onSucio]);
 
   // El color de la marca del estudio, para que los selectores enseñen lo que
   // sale de verdad. Del tema PUBLICADO —que sin tema cae al preset—, no de
@@ -766,6 +767,9 @@ export function TabPlantillasEmail({ showToast }: { showToast: MostrarToast }) {
   // (volver, el menú, otra sección) lo pregunta el shell, con la misma marca que
   // usan las barras de guardar; recargar o cerrar la pestaña, el navegador.
   const [sucio, setSucio] = useState(false);
+  // El cierre lo mira aquí: el diálogo puede llamar todavía al `onOpenChange` del render anterior.
+  const sucioAhora = useRef(false);
+  const alEnsuciar = useCallback((v: boolean) => { sucioAhora.current = v; setSucio(v); }, []);
   const [preguntarCerrar, setPreguntarCerrar] = useState(false);
   useEffect(() => {
     if (!sucio || !nav) return;
@@ -780,7 +784,7 @@ export function TabPlantillasEmail({ showToast }: { showToast: MostrarToast }) {
 
   function cerrarEditor() {
     setAbierta(null);
-    setSucio(false);
+    alEnsuciar(false);
     setPreguntarCerrar(false);
   }
 
@@ -860,7 +864,7 @@ export function TabPlantillasEmail({ showToast }: { showToast: MostrarToast }) {
         onOpenChange={open => {
           if (open) return;
           // Escape, la X o tocar fuera con un correo a medio escribir: antes, preguntar.
-          if (sucio) setPreguntarCerrar(true);
+          if (sucioAhora.current) setPreguntarCerrar(true);
           else cerrarEditor();
         }}
       >
@@ -876,7 +880,7 @@ export function TabPlantillasEmail({ showToast }: { showToast: MostrarToast }) {
                 plantilla={plantillasEmail.find(x => x.tipo === metaAbierta.tipo)}
                 showToast={showToast}
                 onCerrar={cerrarEditor}
-                onSucio={setSucio}
+                onSucio={alEnsuciar}
                 onGuardar={async cambios => {
                   const res = await upsertPlantillaEmail(metaAbierta.tipo, cambios);
                   if (!res.ok) return res.error;
