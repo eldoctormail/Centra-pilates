@@ -118,8 +118,12 @@ export default function FichaClasePage() {
     // Una vez, al volver de Mercado Pago (después se limpia la URL): no hay cascada.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPagar({ spotId: null, compraMercadoPago: compraAlVolver });
-    // Fuera de la URL: recargar o compartir la ficha no vuelve a abrir la espera de un pago viejo.
-    try { window.history.replaceState(null, '', window.location.pathname); } catch { /* sin historial: da igual */ }
+    // Fuera de la URL: recargar o compartir la ficha no vuelve a abrir la espera de un pago viejo. Un instante después, con
+    // el router ya enganchado al historial: antes no se enteraba, `mp` seguía puesto y «atrás» no cerraba la hoja, salía.
+    const limpiar = setTimeout(() => {
+      try { window.history.replaceState(null, '', window.location.pathname); } catch { /* sin historial: da igual */ }
+    }, 0);
+    return () => clearTimeout(limpiar);
   }, [compraAlVolver]);
   // «Atrás» cierra la hoja de pago y deja en la ficha. No se ata hasta que la dirección está limpia (el `replace` de
   // la llegada borraría la marca). La hoja decide cuándo se queda con ese «atrás».
