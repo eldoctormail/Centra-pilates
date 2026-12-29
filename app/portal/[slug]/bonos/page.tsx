@@ -244,9 +244,12 @@ function MiPlan() {
                   <Ilustracion nombre="bono" alto={76} />
                   <p className="t-small" style={{ fontWeight: 800 }}>Back to your Ritual</p>
                   <p className="t-meta">Tu cuota o pack anterior está agotado o ha caducado.</p>
-                  <button type="button" className="btn btn--primary btn--sm" disabled={renovando} onClick={() => void renovar()}>
-                    {renovando ? 'Preparando el pago…' : esCuota(t.anteriores[0]) ? 'Renovar mi cuota' : 'Renovar mi pack'}
-                  </button>
+                  {/* Un bono combinado es de pago único: no se renueva, se compra otro. Se mira la compra que elegiría el servidor. */}
+                  {t.renueva?.pagoUnico
+                    ? tienda && <Link href={href('/comprar')} className="btn btn--primary btn--sm tap">Comprar otro pack</Link>
+                    : <button type="button" className="btn btn--primary btn--sm" disabled={renovando} onClick={() => void renovar()}>
+                      {renovando ? 'Preparando el pago…' : esCuota(t.renueva) ? 'Renovar mi cuota' : 'Renovar mi pack'}
+                    </button>}
                 </div>
               ) : !tieneAlgo(t) && porPagar.length === 0 && ((
                 // Como la referencia: una tarjeta, su icono y dos líneas. Con tienda, el atajo de siempre.
@@ -304,7 +307,7 @@ function MiPlan() {
           studioId={estudio.id}
           stripeAccountId={stripeAccountId}
           que={{ renovar: true }}
-          titulo={t && esCuota(t.anteriores[0]) ? 'Renovar mi cuota' : 'Renovar mi pack'}
+          titulo={t && esCuota(t.renueva) ? 'Renovar mi cuota' : 'Renovar mi pack'}
           importe={null}
           onCerrar={() => setHojaRenovar(false)}
           onPagado={trasPagar}

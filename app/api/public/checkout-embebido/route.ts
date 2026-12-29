@@ -66,6 +66,7 @@ import { cubreEnCompra } from '@/lib/tipos-clase/taller';
 import { avisosDeEsperaActivos } from '@/lib/cuotas/espera';
 import { bloqueoPorModoPrueba } from '@/lib/payments/modo-prueba';
 import { caducaAntesDeLaClase } from '@/lib/bono-logic';
+import { rechazoDeVenta } from '@/lib/billing/venta-tarifa';
 
 // Fase 3 del "Booking Experience Engine" — checkout embebido dentro del widget
 // (Modo B): sustituye `stripe.checkout.sessions.create()` (redirect de página
@@ -317,6 +318,10 @@ export async function POST(req: NextRequest) {
   }
   if (!plan.activo) {
     return conCorsWidget(req, NextResponse.json({ error: 'Ese plan ya no está disponible' }, { status: 409 }));
+  }
+  const sinVenta = await rechazoDeVenta(admin, body.studioId, body.planId);
+  if (sinVenta) {
+    return conCorsWidget(req, NextResponse.json({ error: sinVenta.error }, { status: sinVenta.status }));
   }
   // ¿Este pago autoriza cargos futuros? Solo MENSUAL (renovación automática).
   // El CHECK de planes_tarifa garantiza que `tipo` es uno de los tres valores.

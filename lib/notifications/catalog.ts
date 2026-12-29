@@ -1057,13 +1057,13 @@ export const PLANTILLAS: Record<string, Plantilla> = {
   },
   [`${EVENTOS.BONO_POR_CADUCAR}#SOCIA`]: {
     title: 'Tu pack está por caducar',
-    body: 'Te quedan {sesiones} sesiones y tu pack caduca el {fecha}. Renová para no perderlas.',
+    body: 'Te quedan {sesiones} sesiones y tu pack caduca el {fecha}. {seguir}',
     // «Renueva» es comprar, no consultar: al escaparate.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/comprar`,
   },
   [`${EVENTOS.BONO_AGOTADO}#SOCIA`]: {
     title: 'Se te ha agotado el pack',
-    body: 'Usaste la última sesión de tu pack de {plan}. Renová para seguir reservando.',
+    body: 'Usaste la última sesión de tu pack de {plan}. {seguir}',
     // Igual que el anterior: «renueva» es comprar.
     deepLink: (d: Datos) => `/portal/${s(d.slug)}/comprar`,
   },

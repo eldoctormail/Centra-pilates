@@ -37,6 +37,7 @@ import { hidratarTiposDePlanes, mapPlanTarifa } from '../supabase-data.ts';
 import { bloqueoPorPreguntasAlta } from '../db/preguntas-alta-admin.ts';
 import { paginaCerradaParaPeticion } from '../publico/pagina-cerrada-peticion.ts';
 import { rechazoCompraPrueba } from '../billing/clase-prueba.ts';
+import { rechazoDeVenta } from '../billing/venta-tarifa.ts';
 import { cobroCuotaOnline } from '../billing/cobro-cuota-online.ts';
 import { resolverDescuentoCheckout } from '../billing/descuento-checkout.ts';
 import { esSociaNueva } from '../billing/socia-nueva.ts';
@@ -191,6 +192,9 @@ export async function decidirCompraDePlan(
   if (!plan) return { ok: false, rechazo: { status: 404, error: 'Plan no encontrado' } };
   if (plan.studio_id !== p.studioId) return { ok: false, rechazo: { status: 403, error: 'Ese plan no pertenece a este estudio' } };
   if (!plan.activo) return { ok: false, rechazo: { status: 409, error: 'Ese plan ya no está disponible' } };
+  // Packs combinados con la venta cerrada: la misma pregunta que los dos checkouts de Stripe.
+  const sinVenta = await rechazoDeVenta(admin, p.studioId, p.planId);
+  if (sinVenta) return { ok: false, rechazo: sinVenta };
 
   let email: string | null = invitada?.email ?? null;
   if (socioId) {

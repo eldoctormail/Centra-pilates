@@ -23,6 +23,7 @@ import { enforceRateLimit } from '@/lib/rate-limit';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { bloqueoCobroAClienta } from '@/lib/billing/billing-guard';
 import { esReciboCobrable } from '@/lib/billing/deuda-recibo';
+import { renovacionDePagoUnico } from '@/lib/billing/recibo-pago-unico';
 import { CODIGO_CUOTA_EN_PAUSA, MENSAJE_CUOTA_EN_PAUSA, pagoOnlineDeRenovacionPermitido } from '@/lib/billing/renovar-plan-reglas';
 import { bloqueoCobroManualDePenalizacion } from '@/lib/billing/penalizacion-recibo-server';
 import { MENSAJE_PAGO_ONLINE_COBRANDOSE_CON_METODO_GUARDADO } from '@/lib/billing/cobro-off-session-marca';
@@ -121,10 +122,20 @@ async function iniciarPago(req: NextRequest): Promise<NextResponse> {
   }
   if (recibo.es_renovacion === true && recibo.suscripcion_id) {
     const { data: cuota, error: errCuota } = await admin.from('suscripciones')
-      .select('estado').eq('id', recibo.suscripcion_id).eq('studio_id', studioId).maybeSingle();
+      .select('estado, plan_id, bolsas').eq('id', recibo.suscripcion_id).eq('studio_id', studioId).maybeSingle();
     if (errCuota) return NextResponse.json({ error: 'No hemos podido comprobar tu plan. Intentalo en un momento.' }, { status: 503 });
     if (!pagoOnlineDeRenovacionPermitido({ es_renovacion: true }, (cuota?.estado as string | null) ?? null)) {
       return NextResponse.json({ error: MENSAJE_CUOTA_EN_PAUSA, codigo: CODIGO_CUOTA_EN_PAUSA }, { status: 409 });
+    }
+    // Como en stripe/checkout: un pack de pago único no lo recarga la base, así que cobrar su renovación sería cobrar sin
+    // dar nada. Acá no se mira si ya hay un pago en curso: por eso no se manda a comprar otro.
+    const pagoUnico = await renovacionDePagoUnico(admin, studioId, cuota);
+    if (pagoUnico === null) return NextResponse.json({ error: 'No hemos podido comprobar tu plan. Intentalo en un momento.' }, { status: 503 });
+    if (pagoUnico) {
+      return NextResponse.json({
+        error: 'Este pack es de pago único y no se renueva. Antes de comprar otro, preguntale a tu estudio si ya tenés un pago hecho o en curso.',
+        codigo: 'BONO_DE_PAGO_UNICO',
+      }, { status: 409 });
     }
     // Débito automático: la renovación que va a cobrar (o está reintentando) Mercado Pago no se paga a mano, o se
     // cobraría dos veces. Misma regla que la app (`loCobraElDebito`).

@@ -5,7 +5,7 @@ import { leerFacturacion } from '@/lib/interno/facturacion-servidor';
 import { estadosGratisPorEstudio } from '@/lib/interno/hoy';
 import { esPlanGratis, LIMITE_RESERVAS_MES } from '@/lib/billing/plan-gratis';
 import { ADDONS, precioMensual, type Addon, type Plan } from '@/lib/billing/entitlements';
-import { diasDesde } from '@/lib/billing/impagos/reglas';
+import { avisosEnviados, diasDesde, diasOmitidosPorBaja } from '@/lib/billing/impagos/reglas';
 import { hoyEnEstudio } from '@/lib/utils';
 import { CON_MERCADOPAGO } from '@/lib/pasarela';
 import { PREFIJO_FACTURA_MP } from '@/lib/billing/mp-plataforma/libro';
@@ -149,7 +149,7 @@ export async function leerExito(
     return {
       estudioId: i.studio_id, nombre: e ? nombreDe(e) : i.cadena_id ? `Cadena ${i.cadena_id}` : 'Cliente sin identificar', plan: e?.plan ?? null,
       importeCents: i.importe_cents, diasAbierto: diasDesde(i.abierto_en, ahora), intentos: i.intentos, motivo: i.motivo_texto,
-      avisosDias: (i.avisos ?? []).filter((a) => a.tipo !== 'saltado').map((a) => a.dia), esPrimerPago: motivoFactura.get(i.stripe_invoice_id) === 'subscription_create', estado: i.estado,
+      avisosDias: avisosEnviados(i.avisos).map((a) => a.dia), diasOmitidosPorBaja: diasOmitidosPorBaja(i.avisos), esPrimerPago: motivoFactura.get(i.stripe_invoice_id) === 'subscription_create', estado: i.estado,
     };
   });
   // Con Mercado Pago un cobro rechazado no abre incidente: es una factura abierta del libro (lib/billing/mp-plataforma/libro.ts).

@@ -15,7 +15,7 @@ import { useOnline } from '@/lib/student/useOnline';
 import { getBonos, getClases, getClasesFrescas, getInstructoras, getReservas, getPagos } from '@/lib/student/datos';
 import { cuotaSinPagar } from '@/lib/student/mi-plan-vista';
 import { getFavoritos } from '@/lib/student/favoritos';
-import { bonoParaClase, tieneBonoQueNoCubre } from '@/lib/student/bono-cubre';
+import { bonoParaClase, porQueNoCubreSuBono } from '@/lib/student/bono-cubre';
 import { catalogo } from '@/lib/student/catalogo';
 import { avisoCancelacion, disponibilidad } from '@/lib/student/maquina-reserva';
 import { hoyISO } from '@/lib/student/formato';
@@ -60,6 +60,7 @@ import { QuienVa } from '@/components/student/domain/QuienVa';
 import { formasDeGanar, premioPorInvitar } from '@/lib/student/gamificacion';
 import { etiquetaSeAbre } from '@/lib/reservar/apertura-texto';
 import { useAunNoAbre } from '@/lib/reservar/use-aun-no-abre';
+import { tomarReservaSola } from '@/lib/student/marcas-reserva';
 
 // Ficha de clase + hoja de reserva (§A.7). Es la pantalla donde la máquina de
 // estados del paquete se conecta al servidor real.
@@ -184,7 +185,7 @@ export default function FichaClasePage() {
   const aunNoAbre = useAunNoAbre(clase && disp !== 'reservada' && disp !== 'lista-espera' ? clase.seAbreEl : null);
   // El que de VERDAD paga esta clase: la cuota que la cubre, si la hay («la mensual gana», como el servidor), o el bono
   // que gastaría. Un plan puede estar acotado a ciertos tipos, y el servidor lo aplica al reservar.
-  const bono = clase ? bonoParaClase(data?.bonos ?? [], clase.tipoClaseId) : null;
+  const bono = clase ? bonoParaClase(data?.bonos ?? [], clase.tipoClaseId, clase.fecha) : null;
   const enEsperaId = disp === 'lista-espera' ? (data?.reservas ?? []).find((r) => r.claseId === claseId && r.estado === 'en-espera')?.id ?? null : null;
   // Lo decide la base (sitio, derecho, orden, plazo; si no le tocara a ella, no sale): aquí solo se le pregunta cuando hay sitio libre.
   const mirarPlaza = enEsperaId && !!clase && clase.plazasLibres > 0 ? enEsperaId : null;
@@ -194,7 +195,7 @@ export default function FichaClasePage() {
     void puedeCogerPlaza(estudio.id, mirarPlaza).then((r) => { if (vivo) setPlaza(r && { id: mirarPlaza, paga: r.paga }); });
     return () => { vivo = false; };
   }, [mirarPlaza, estudio.id]);
-  const bonoNoCubre = clase ? tieneBonoQueNoCubre(data?.bonos ?? [], clase.tipoClaseId) : false;
+  const bonoNoCubre = clase ? porQueNoCubreSuBono(data?.bonos ?? [], { tipoClaseId: clase.tipoClaseId, dia: clase.fecha }, hoyISO()) : null;
   const aviso = clase ? avisoCancelacion(clase, estudio.politicaCancelacionHoras) : null;
   const favorita = favoritaLocal ?? (clase ? (data?.favoritos.has(clase.tipoClaseId) ?? false) : false);
 
@@ -235,14 +236,16 @@ export default function FichaClasePage() {
     router.replace(href(`/reservar/${c.id}`), { scroll: false });
     // «Reserva automática»: el bono recién comprado PARA esta clase la cubre, así que se reserva sin otro toque. Si se ha
     // llenado mientras compraba, a su lista de espera. El servidor decide, como en cualquier reserva.
-    if (alLlegar === 'auto' && bono && !yaNoSeReserva && disp !== 'reservada' && disp !== 'lista-espera') {
+    // Solo como continuación de una compra hecha aquí por esta cuenta; en cualquier otro caso queda la hoja, con su botón.
+    const trasComprar = alLlegar === 'auto' && tomarReservaSola({ studioId: estudio.id, socioId: data.socioId ?? '', claseId: c.id });
+    if (trasComprar && bono && !yaNoSeReserva && disp !== 'reservada' && disp !== 'lista-espera') {
       void hoja.confirmar(c.id, null, disp === 'completa' ? 'espera' : 'reservar');
     }
     // El atajo del horario (`?reservar=1`) va a la MISMA pantalla que el botón de aquí: sin nada con qué venir, a pagar.
     if (alLlegar === 'abrir' && directoAPagar && !yaNoSeReserva && disp !== 'reservada' && disp !== 'lista-espera') {
       queueMicrotask(() => { hoja.cerrar(); setPagar({ spotId: null }); });
     }
-  }, [alLlegar, data?.clase, bono, disp, yaNoSeReserva, directoAPagar, hoja, router, href]);
+  }, [alLlegar, data?.clase, data?.socioId, estudio.id, bono, disp, yaNoSeReserva, directoAPagar, hoja, router, href]);
 
   const cogerPlaza = async (reservaId: string) => {
     setCogiendo(true); setAvisoPlaza(null);

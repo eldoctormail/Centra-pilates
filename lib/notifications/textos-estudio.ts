@@ -137,6 +137,7 @@ export const ETIQUETA_VARIABLE: Record<string, string> = {
   nombre: 'nombre de la clase fija',
   hasta: 'fecha hasta la que la tiene',
   cierre: 'qué puede hacer al terminar (ampliarla, o volver a pedirla)',
+  seguir: 'qué puede hacer con ese pack (renovarlo, o comprar otro)',
 };
 
 const MUESTRA: Record<string, string> = {
@@ -147,12 +148,14 @@ const MUESTRA: Record<string, string> = {
   previsualizacion: ': «¿Nos vemos el jueves?»', titulo: 'Consentimiento', respuesta: 'Te hemos guardado el lugar.',
   motivoTexto: '', estudio: 'Pilates Luz', nombre: 'Reformer Lunes 18:00', hasta: '30 de septiembre',
   cierre: 'Ampliala desde tu app si querés seguir teniéndola.',
+  seguir: 'Renová para seguir reservando.',
 };
 
 // Donde el evento trae la variable ya con su separador: en `clase.modificada`,
 // `{sala}{instructora}` espera « con Ana», no «Ana» («Sala NorteAna»).
 const MUESTRA_POR_EVENTO: Record<string, Record<string, string>> = {
   'clase.modificada': { instructora: ' con Ana' },
+  'bono.por_caducar': { seguir: 'Renová para no perderlas.' },
 };
 
 /** `datos` pisa la muestra: la pantalla pasa lo que es verdad para ESE estudio (su antelación). */
