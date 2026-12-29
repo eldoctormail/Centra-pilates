@@ -187,9 +187,9 @@ test('una pasada de una serie lleva a las próximas', async ({ page }) => {
 for (const ancho of [320, 375]) {
   test(`agenda a ${ancho}px: cada clase dice si está próxima, en curso, finalizada o cancelada`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 700 });
-    // Mediodía fijo: la agenda es la de hoy, y cerca de medianoche «dentro de 45 min» ya es mañana.
-    const ahora = new Date().setUTCHours(11, 0, 0, 0);
-    await page.clock.setFixedTime(ahora);
+    // Mediodía de hoy EN EL ESTUDIO (`AHORA`), el mismo reloj que pone `montar`: con el día de UTC, de 23 a 24 h UTC en
+    // Madrid ya es mañana y las clases quedaban en la agenda de ayer.
+    const ahora = AHORA;
     await montar(page, { rol: 'PROPIETARIO', clases: [
       clase('c-fin', -120, { tipo: 'Mat' }, ahora), clase('c-ahora', -10, { tipo: 'Yoga' }, ahora),
       clase('c-luego', 30, { tipo: 'Reformer' }, ahora), clase('c-no', 45, { tipo: 'Barre', cancelada: true }, ahora),
