@@ -27,7 +27,7 @@ import { textoReparto, textosCompartidas } from '../planes/reparto-texto.ts';
 import { cicloInicialDe, nombrePeriodo } from '../bono-logic.ts';
 import { ahorroPorcentaje } from '../reservar/ahorro-plan.ts';
 import { precioSueltaParaTipos, type PlanPrecio } from './precio-suelta.ts';
-import { precioEnEuros } from '../reservar/tarjeta-plan.ts';
+import { euros } from './formato.ts';
 import { cubreTipo } from './bono-cubre.ts';
 
 export type FamiliaProducto = 'suscripcion' | 'bono' | 'suelta' | 'servicio' | 'producto';
@@ -367,15 +367,15 @@ export function resumenProducto(
 // servidor al cobrar. Ninguna se rellena cuando no se sabe: una línea que falta
 // es mejor que una que promete algo que luego no pasa.
 
-/** El precio tal como se lee: «136 €», «13,60 €», «69 €/mes», «180 €/trimestre». */
+/** El precio tal como se lee: «136,00 €», «69,00 €/mes», «180,00 €/trimestre». */
 export function precioDeTienda(p: ProductoTienda): string {
-  const base = precioEnEuros(p.precio);
+  const base = euros(p.precio);
   return p.familia === 'suscripcion' ? `${base}/${nombrePeriodo({ periodicidadMeses: p.periodicidadMeses })}` : base;
 }
 
 /**
- * Lo que dice el botón, con el importe dentro: «Comprar · 136 €», «Contratar ·
- * 69 €/mes». `null` en lo que se compra en el estudio, que no tiene botón.
+ * Lo que dice el botón, con el importe dentro: «Comprar · 136,00 €», «Contratar ·
+ * 69,00 €/mes». `null` en lo que se compra en el estudio, que no tiene botón.
  *
  * Es el precio del producto, el mismo que cobra el checkout. Si el estudio
  * cobra matrícula o hay un código de descuento, el total lo desglosa la hoja de
@@ -575,8 +575,8 @@ export function ofertaDeTienda(p: ProductoTienda): { antes: string; hasta: strin
   if (!mes || !dia) return null;
   const rebaja = Math.floor(((normal - p.precio) / normal) * 100);
   const antes = p.familia === 'suscripcion'
-    ? `${precioEnEuros(normal)}/${nombrePeriodo({ periodicidadMeses: p.periodicidadMeses })}`
-    : precioEnEuros(normal);
+    ? `${euros(normal)}/${nombrePeriodo({ periodicidadMeses: p.periodicidadMeses })}`
+    : euros(normal);
   return {
     antes,
     hasta: `Oferta hasta el ${dia} de ${MESES[mes - 1]}`,

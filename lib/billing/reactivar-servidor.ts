@@ -56,13 +56,13 @@ const MENSAJES: Record<Exclude<CodigoReactivar, 'ERROR'>, [number, string]> = {
   CUOTA_PAUSADA: [409, 'Está pausada: usa «Reanudar», que respeta las condiciones de la pausa.'],
   CUOTA_STRIPE: [409, 'Esta cuota se cobra con Stripe: reactivala desde su suscripción de Stripe. Acá no se crea ningún recibo.'],
   CUOTA_DUPLICADA: [409, 'Ya tiene otra cuota mensual activa o pausada: no se reactiva una segunda.'],
-  PLAN_NO_VALIDO: [409, 'El plan de esta suscripción ya no existe.'],
+  PLAN_NO_VALIDO: [409, 'El plan de esta suscripción ya no existe o su venta está cerrada.'],
   SIN_PERMISO_CORTESIA: [403, 'Es una cortesía: reactivarla necesita el permiso de dar cortesías.'],
   REACTIVACION_CAMBIADA: [409, 'El importe ha cambiado mientras tanto. Revisalo y confirmá otra vez.'],
   CUPO_ALTAS_LLENO: [409, 'Ese plan está completo de momento: no queda lugar para reactivarla.'],
   BONO_COMBINADO_SALDO_PARCIAL: [409, 'No consta de qué actividad son las sesiones que le quedan, así que no se puede reactivar con ellas. Asignale un pack nuevo.'],
   RECIBO_IMPAGADO: [409, 'Tiene un recibo impagado de esta suscripción (fallaron los reintentos de cobro). Cobralo o anulalo en Pagos antes de reactivarla.'],
-  REVISAR_PAGO: [409, 'No consta cómo se pagó su periodo actual (no tiene recibo propio ni venta cobrada). Revisá sus recibos antes: no se le cobra otra vez ni se reactiva gratis.'],
+  REVISAR_PAGO: [409, 'Tiene un recibo sin terminar o no consta cómo se pagó su periodo. Revisá sus recibos antes: no se le cobra otra vez ni se reactiva gratis.'],
 };
 
 export const FRASE_CASO: Record<CasoReactivacion, string> = {

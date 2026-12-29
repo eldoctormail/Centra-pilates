@@ -181,4 +181,4 @@ export function mensajeClaseYaPagada(s: SituacionClasePagada): string {
 }
 
 export const MENSAJE_PAGO_SIN_COMPROBAR =
-  'No hemos podido comprobar tu pago anterior. Intentalo en un momento: no se te ha cobrado nada.';
+  'No hemos podido comprobar tu pago anterior, así que no hemos abierto otro. Volvé a intentarlo en un momento.';

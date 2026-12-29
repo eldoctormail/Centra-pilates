@@ -1,5 +1,6 @@
 'use client';
 
+import type { DatosFacturaNuevos } from '@/lib/billing/datos-facturacion-cliente';
 import type { TipoRebote } from '@/lib/emails/rebotes';
 import { senalConLimite } from '@/lib/senal-con-limite';
 import { supabase } from '@/lib/db/supabase';
@@ -1610,8 +1611,14 @@ export async function estadoBilling(): Promise<EstadoBilling | null> {
   });
 }
 
-function errorDeContratacion(data: { error?: string; codigo?: string }, status: number): { error: string; ofertaAcabada?: true } {
-  return { error: mensajeSeguro(data.error, mensajeHttp(status)), ...(data.codigo === 'oferta_acabada' ? { ofertaAcabada: true as const } : {}) };
+type ErrorDeContratacion = { error: string; ofertaAcabada?: true; datosFiscales?: { razonSocial: string; nif: string } };
+
+function errorDeContratacion(data: { error?: string; codigo?: string; datos?: { razonSocial: string; nif: string } }, status: number): ErrorDeContratacion {
+  return {
+    error: mensajeSeguro(data.error, mensajeHttp(status)),
+    ...(data.codigo === 'oferta_acabada' ? { ofertaAcabada: true as const } : {}),
+    ...(data.codigo === 'datos_fiscales' && data.datos ? { datosFiscales: data.datos } : {}),
+  };
 }
 
 // Abre el pago para suscribir el estudio al plan elegido: el Checkout de Stripe,
@@ -1622,9 +1629,11 @@ export async function iniciarSuscripcion(
   intervalo: 'mensual' | 'anual' = 'mensual',
   /** La pantalla ha enseñado el precio con la oferta: si el servidor ya no la aplica, contesta un error en vez de cobrar el entero. */
   conOferta = false,
+  /** Lo que faltaba para la factura (solo con Stripe). */
+  datosFiscales?: DatosFacturaNuevos,
   /** Mercado Pago: el correo de la cuenta con la que va a pagar. */
   emailMercadoPago?: string,
-): Promise<{ url: string } | { error: string; ofertaAcabada?: true }> {
+): Promise<{ url: string } | ErrorDeContratacion> {
   try {
     const res = CON_MERCADOPAGO
       ? await fetch('/api/billing/mercadopago/suscribir', {
@@ -1635,7 +1644,7 @@ export async function iniciarSuscripcion(
       : await fetch('/api/billing/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
-      body: JSON.stringify({ plan, ...(intervalo === 'anual' ? { intervalo } : {}), ...(conOferta ? { conOferta } : {}) }),
+      body: JSON.stringify({ plan, ...(intervalo === 'anual' ? { intervalo } : {}), ...(conOferta ? { conOferta } : {}), ...(datosFiscales ? { datosFiscales } : {}) }),
     });
     const data = await res.json();
     if (!res.ok) return errorDeContratacion(data, res.status);
@@ -1664,12 +1673,13 @@ export async function completarPagoSuscripcion(): Promise<{ url: string } | { te
 export async function prepararPagoIncrustado(
   plan: 'BASE' | 'ESTUDIO',
   conOferta = false,
-): Promise<{ clientSecret: string } | { url: string } | { alojado: true } | { error: string; ofertaAcabada?: true }> {
+  datosFiscales?: DatosFacturaNuevos,
+): Promise<{ clientSecret: string } | { url: string } | { alojado: true } | ErrorDeContratacion> {
   try {
     const res = await fetch('/api/billing/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
-      body: JSON.stringify({ plan, incrustado: true, ...(conOferta ? { conOferta } : {}) }),
+      body: JSON.stringify({ plan, incrustado: true, ...(conOferta ? { conOferta } : {}), ...(datosFiscales ? { datosFiscales } : {}) }),
     });
     const data = await res.json();
     if (!res.ok) return errorDeContratacion(data, res.status);
@@ -1705,6 +1715,17 @@ export async function gestionarSuscripcion(flujo?: 'metodo_pago'): Promise<{ url
     return data as { url: string };
   } catch {
     return { error: 'No se pudo abrir el portal de facturación' };
+  }
+}
+
+/** Lleva los datos fiscales guardados a las próximas facturas de la suscripción. `sin-cambio`: no había factura propia que actualizar. */
+export async function actualizarDatosFacturaTentare(): Promise<'aplicado' | 'sin-cambio' | 'error'> {
+  try {
+    const res = await fetch('/api/billing/datos-factura', { method: 'POST', headers: { ...(await authHeader()) } });
+    if (!res.ok) return 'error';
+    return (await res.json())?.aplicado ? 'aplicado' : 'sin-cambio';
+  } catch {
+    return 'error';
   }
 }
 
