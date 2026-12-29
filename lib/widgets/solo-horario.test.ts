@@ -68,7 +68,7 @@ test('por id: se arregla publicando, no copiando; sin lo publicado leído, no se
   // Con la opción aún apagada aquí: el aviso trae su botón para encenderla.
   const a = aviso({ copia: porId, publicada: publicadaDeAntes, ahora: cfg({ soloHorario: false }) })!;
   assert.equal(a.modo, 'publicar');
-  assert.match(a.texto, /activa «Tu horario, tus clases» y toca «Publicar en mi web»: el código que ya tenés pegado no cambia/);
+  assert.match(a.texto, /activá «Tu horario, tus clases» y tocá «Publicar en mi web»: el código que ya tenés pegado no cambia/);
   assert.deepEqual(a.accion, { texto: 'Activar «Tu horario, tus clases»', hace: 'activar-solo-horario' });
   // Ya encendida y a falta de publicar: sin botón (la barra «Publicar en mi web» está a la vista).
   assert.equal(aviso({ copia: porId, publicada: publicadaDeAntes, ahora: cfg({ soloHorario: true }) })!.accion, null);

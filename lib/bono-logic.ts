@@ -144,6 +144,8 @@ function elegirBono(
     if (s.socioId !== socioId || s.estado !== 'ACTIVA') return false;
     const plan = planesTarifa.find(p => p.id === s.planId);
     if (!plan || plan.tipo !== 'MENSUAL') return false;
+    // Una cuota que aún no ha empezado no paga nada: sin esto el bono no se descontaba y la clase salía gratis.
+    if (s.derechosDesde && s.derechosDesde > hoyISO) return false;
     // Misma vigencia y misma cobertura que usa `coberturaDeClase` para decidir
     // que la clase entra en la cuota. Si divergen, vuelve la mentira.
     if (s.fechaFin && s.fechaFin < hoyISO) return false;
@@ -234,6 +236,7 @@ export function tieneEntitlementActivo(
 ): boolean {
   return suscripciones.some(sus => {
     if (sus.socioId !== socioId || sus.estado !== 'ACTIVA') return false;
+    if (sus.derechosDesde && sus.derechosDesde > hoyISO) return false;
     const plan = planesTarifa.find(p => p.id === sus.planId);
     if (!plan) return false;
     const vigente = !sus.fechaFin || sus.fechaFin >= hoyISO;
@@ -581,11 +584,13 @@ export function nuevaFechaFinTrasCongelar(fechaFin: string | null, desdeISO: str
  * Exigir algo que no se puede conseguir no protege nada: solo bloquea. Cuando la
  * dueña crea su primer plan, el gate empieza a aplicar solo.
  */
-export function hayAlgoQueContratar(planes: { activo: boolean; esPrueba?: boolean }[]): boolean {
+export function hayAlgoQueContratar(planes: { activo: boolean; esPrueba?: boolean; ventaCerrada?: boolean }[]): boolean {
   // La «clase de prueba» no cuenta: quien ya la usó no puede volver a
   // contratarla, así que un estudio cuya única tarifa activa es la prueba no
   // tiene nada que ofrecerle — exigirle plan la dejaría sin salida.
-  return planes.some(p => p.activo && p.esPrueba !== true);
+  // Un bono combinado con la venta cerrada sí cuenta: el catálogo público lo da sin `activo`, y el servidor, que lo lee de la
+  // base, sigue exigiendo plan. Sin esto la app diría «reserva sin plan» y la reserva se rechazaría.
+  return planes.some(p => (p.activo || p.ventaCerrada === true) && p.esPrueba !== true);
 }
 
 /**
@@ -601,7 +606,7 @@ export function hayAlgoQueContratar(planes: { activo: boolean; esPrueba?: boolea
  * decía a la propietaria que cualquiera podía reservar. Quien decide ahora es
  * esta función, y el mismo valor va al chequeo en TS y a la RPC.
  */
-export function exigePlanAlReservar(exigirPlan: boolean, planes: { activo: boolean }[]): boolean {
+export function exigePlanAlReservar(exigirPlan: boolean, planes: { activo: boolean; ventaCerrada?: boolean }[]): boolean {
   return exigirPlan && hayAlgoQueContratar(planes);
 }
 
@@ -610,6 +615,28 @@ export function exigePlanAlReservar(exigirPlan: boolean, planes: { activo: boole
 // pantalla que los recibe pueda reconocerlos sin copiar la frase a mano.
 export const ERROR_SIN_PLAN = 'Necesitás un plan o pack activo para reservar';
 export const ERROR_BONO_NO_CUBRE = 'Tu pack no incluye este tipo de clase';
+
+const CUOTA_SIN_EMPEZAR = 'podrás reservar con ella a partir de ese día';
+
+/** Quien ya compró una cuota que cubre la clase y aún no ha empezado: desde cuándo. `null` = no es su caso. */
+export function avisoCuotaSinEmpezar(
+  socioId: string, suscripciones: Suscripcion[], planesTarifa: PlanTarifa[], hoyISO: string, tipoClaseId?: string | null,
+): string | null {
+  const desde = suscripciones
+    .filter((s) => {
+      if (s.socioId !== socioId || s.estado !== 'ACTIVA' || !s.derechosDesde || s.derechosDesde <= hoyISO) return false;
+      const plan = planesTarifa.find((p) => p.id === s.planId);
+      return !!plan && planCubreTipoClase(plan, tipoClaseId);
+    })
+    .map((s) => s.derechosDesde as string)
+    .sort()[0];
+  return desde ? `Tu cuota empieza el ${desde.slice(8, 10)}/${desde.slice(5, 7)}/${desde.slice(0, 4)}: ${CUOTA_SIN_EMPEZAR}` : null;
+}
+
+/** El «no» de quien no tiene nada vigente que cubra la clase. Con otra cuota o bono que la cubra, no se llega aquí. */
+export function mensajeSinPlan(...args: Parameters<typeof avisoCuotaSinEmpezar>): string {
+  return avisoCuotaSinEmpezar(...args) ?? ERROR_SIN_PLAN;
+}
 
 /**
  * ¿Este fallo al reservar se arregla comprando algo?
@@ -628,7 +655,7 @@ export const ERROR_BONO_NO_CUBRE = 'Tu pack no incluye este tipo de clase';
  * donde no toca.
  */
 export function seArreglaComprando(mensajeError: string): boolean {
-  return mensajeError.includes(ERROR_SIN_PLAN) || mensajeError.includes(ERROR_BONO_NO_CUBRE) || esRechazoDeBonoCombinado(mensajeError);
+  return mensajeError.includes(ERROR_SIN_PLAN) || mensajeError.includes(CUOTA_SIN_EMPEZAR) || mensajeError.includes(ERROR_BONO_NO_CUBRE) || esRechazoDeBonoCombinado(mensajeError);
 }
 
 /**

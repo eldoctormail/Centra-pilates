@@ -19,11 +19,13 @@ import { cn, uuidV4 } from '@/lib/utils';
 import { admiteOferta } from '@/lib/planes/oferta';
 import { cicloInicialDe, nombrePeriodo } from '@/lib/bono-logic';
 import { textosCompartidas } from '@/lib/planes/reparto-texto';
+import { ventaCerrada } from '@/lib/planes/venta-cerrada';
 import { useStudio } from '@/lib/studio-context';
 import {
   planVacio, planAFormulario, erroresPlan, precioANumero,
   resumenCondicionesPlan, totalReparto, NOMBRE_TIPO_PLAN, EXPLICACION_TIPO_PLAN, PERIODICIDADES_CUOTA, tipoSugeridoPorNombre, tarifaDuplicada, precioSospechoso, agruparTiposClase,
   type FormularioPlan, type CampoPlan, puedeContarSinReparto, esBonoCombinado, sesionesDeFila } from '@/lib/planes/formulario';
+import { ventaAnticipadaActiva } from '@/lib/billing/inicio-servicio';
 import { Bloque, Lateral, PaginaEdicion, campoPn } from '@/components/membresias/polaris';
 
 function fmt(n: number) { return n.toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -137,7 +139,7 @@ function ejemploCaducidad(f: FormularioPlan, ahoraISO: string): string | undefin
  * huecos: sin nombre pone «Sin nombre» en vez de no pintar nada, porque un
  * resumen que se calla no avisa de que falta algo.
  */
-function ResumenPlan({ form, tiposClase }: { form: FormularioPlan; tiposClase: { id: string; nombre: string }[] }) {
+function ResumenPlan({ form, tiposClase, cerrada }: { form: FormularioPlan; tiposClase: { id: string; nombre: string }[]; cerrada: boolean }) {
   const precio = precioANumero(form.precio);
   const nombres = tiposClase.filter(tc => form.tiposClaseIds.includes(tc.id)).map(tc => tc.nombre);
   const reparto = form.tipo === 'PUNTUAL' ? null : form.reparto;
@@ -201,7 +203,7 @@ function ResumenPlan({ form, tiposClase }: { form: FormularioPlan; tiposClase: {
         </div>
         )}
       </div>
-      {!form.activo && (
+      {!form.activo && !cerrada && (
         <p className="mt-3 text-[12px] text-muted-foreground">
           Ahora mismo está oculto: nadie puede comprarlo hasta que lo pongas a la venta.
         </p>
@@ -226,7 +228,7 @@ interface DisponibilidadPanel {
  */
 function PreavisoYCapacidad({ form, set, planId, uid, visible, tocar }: {
   form: FormularioPlan;
-  set: (k: 'bajaPreavisoDias' | 'controlaCapacidad' | 'plazaFijaConReparto', v: string | boolean) => void;
+  set: (k: 'bajaPreavisoDias' | 'controlaCapacidad' | 'plazaFijaConReparto' | 'inicioServicio', v: string | boolean) => void;
   planId?: string;
   uid: string;
   visible: string | undefined;
@@ -312,6 +314,16 @@ function PreavisoYCapacidad({ form, set, planId, uid, visible, tocar }: {
                 encendido (o repartidas por actividad), descontando clases fijas y el margen para recuperaciones y sueltas. Es la misma regla en web, widget,
                 mostrador y ficha. «Disponible para vender» sigue siendo tu cierre manual.{conReparto ? '' : ' Solo con tope semanal se cuentan 6 semanas.'}
               </p>
+              {ventaAnticipadaActiva() && form.controlaCapacidad && form.periodicidadMeses === '1' && (
+                <div className="mt-2">
+                  <label htmlFor={`${uid}-inicio-servicio`} className="text-[12px] font-medium text-foreground">Empieza a partir del (venta anticipada)</label>
+                  <input id={`${uid}-inicio-servicio`} type="date" value={form.inicioServicio} onChange={e => set('inicioServicio', e.target.value)}
+                    className="mt-1 block rounded-md border border-border bg-background px-2 py-1 text-sm" />
+                  <p className="text-[12px] text-muted-foreground mt-0.5">
+                    Quien compre antes paga al comprar, ocupa un lugar desde ese día y no puede reservar con la cuota hasta entonces. Solo se vende online hasta que llegue. Revisá la factura con tu gestoría.
+                  </p>
+                </div>
+              )}
               {/* I-117: el máximo de clases va por mes natural y el aforo por periodo de cobro; solo cuadran cobrando el día 1. */}
               {form.controlaCapacidad && studio && !studio.cobroDia1Activo && (
                 <p role="status" data-testid="aforo-sin-cobro-dia-1" className="text-[12px] text-warning mt-1">
@@ -509,6 +521,8 @@ export function EditorTarifa({ initial, tiposClase, tipoInicial, otrasTarifas, o
   const set = (k: keyof FormularioPlan, v: string | boolean | string[] | FormularioPlan['reparto']) => setForm(f => ({ ...f, [k]: v }));
   const { studio } = useStudio();
   const bonoCombinado = esBonoCombinado(form);
+  // Con la venta de bonos combinados cerrada, ni «Disponible para vender» ni «Asignable desde el panel» lo venden.
+  const cerrada = ventaCerrada({ tipo: form.tipo, repartoSesiones: form.reparto }, studio?.bonosCombinadosVentaAbierta);
   const conReparto = form.tipo !== 'PUNTUAL' && form.reparto !== null;
   // Un bono puede repartir por actividad si el estudio lo tiene encendido; el que ya lo hacía se puede seguir editando.
   const bonosCombinados = studio?.bonosCombinadosActivo === true || (initial?.tipo === 'BONO' && !!initial.repartoSesiones);
@@ -618,9 +632,11 @@ export function EditorTarifa({ initial, tiposClase, tipoInicial, otrasTarifas, o
             <Interruptor activo={form.activo} onChange={v => set('activo', v)} labelledBy={`${uid}-activo-tx`} describedBy={`${uid}-activo-ayuda`} />
           </div>
           <p id={`${uid}-activo-ayuda`} className="mt-1.5 text-[12px] text-muted-foreground">
-            {form.activo
-              ? 'Tus clientes pueden comprarlo desde la web y desde el mostrador.'
-              : 'Nadie nuevo puede comprarlo. Quien ya lo tenga lo conserva y lo sigue usando con normalidad.'}
+            {cerrada
+              ? 'La venta de packs combinados está cerrada: ahora no se puede comprar ni asignar, aunque lo actives. Quien ya lo tenga lo conserva y lo sigue usando con normalidad.'
+              : form.activo
+                ? 'Tus clientes pueden comprarlo desde la web y desde el mostrador.'
+                : 'Nadie nuevo puede comprarlo. Quien ya lo tenga lo conserva y lo sigue usando con normalidad.'}
           </p>
           {!form.activo && (
             <>
@@ -629,14 +645,14 @@ export function EditorTarifa({ initial, tiposClase, tipoInicial, otrasTarifas, o
                 <Interruptor activo={form.ventaInterna} onChange={v => set('ventaInterna', v)} labelledBy={`${uid}-interna-tx`} />
               </div>
               <p className="mt-1.5 text-[12px] text-muted-foreground">
-                {form.ventaInterna
+                {form.ventaInterna && !cerrada
                   ? 'No se ve en la web ni en la app, pero tu equipo puede dársela a un cliente, con su cobro y sus límites de siempre.'
                   : 'Tampoco tu equipo puede asignarla.'}
               </p>
             </>
           )}
         </Lateral>
-        <ResumenPlan form={form} tiposClase={tiposClase} />
+        <ResumenPlan form={form} tiposClase={tiposClase} cerrada={cerrada} />
       </>}
     >
           {ejemplo && (
@@ -650,7 +666,7 @@ export function EditorTarifa({ initial, tiposClase, tipoInicial, otrasTarifas, o
                 <div role="radiogroup" aria-label="Tipo de tarifa" className="grid gap-2 sm:grid-cols-3">
                   {(['MENSUAL', 'BONO', 'PUNTUAL'] as TipoPlan[]).map(t => (
                     <button key={t} type="button" role="radio" aria-checked={form.tipo === t} onClick={() => cambiarTipo(t)} className={opcionCls(form.tipo === t)}>
-                      <span className="block text-[13px] font-semibold text-foreground">{NOMBRE_TIPO_PLAN[t]}</span>
+                      <span className="block text-[13px] font-semibold text-foreground max-md:text-[15px]">{NOMBRE_TIPO_PLAN[t]}</span>
                       <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">{EXPLICACION_TIPO_PLAN[t]}</span>
                     </button>
                   ))}

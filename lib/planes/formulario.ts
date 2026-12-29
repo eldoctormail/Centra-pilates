@@ -15,6 +15,7 @@
 // quedarse a medias en una de las dos.
 // ─────────────────────────────────────────────────────────────────────────────
 import { conMoneda } from '../moneda.ts';
+import { ventaAnticipadaActiva } from '../billing/inicio-servicio.ts';
 import type { PlanTarifa, TipoPlan } from '@/lib/types';
 // Relativo y con `.ts` explícita: el alias `@/` no lo resuelve el runner de
 // `node --test`, y este módulo tiene tests propios. El `import type` de arriba
@@ -197,6 +198,8 @@ export type FormularioPlan = {
   bajaPreavisoDias: string;
   /** Cuota con reparto: solo se vende si cabe en las plazas reales del calendario junto al resto de cuotas. */
   controlaCapacidad: boolean;
+  /** Venta anticipada (YYYY-MM-DD). '' = la cuota empieza el día de la compra. */
+  inicioServicio: string;
   ventaInterna: boolean;
   /**
    * «Clase de prueba»: oferta de primera visita (lib/billing/clase-prueba.ts).
@@ -268,6 +271,7 @@ export function planVacio(): FormularioPlan {
     maxAltasActivas: '',
     bajaPreavisoDias: '',
     controlaCapacidad: false,
+    inicioServicio: '',
     ventaInterna: false,
     esPrueba: false,
   };
@@ -316,6 +320,7 @@ export function planAFormulario(p: PlanTarifa): FormularioPlan {
     maxAltasActivas: p.maxAltasActivas ? String(p.maxAltasActivas) : '',
     bajaPreavisoDias: p.bajaPreavisoDias ? String(p.bajaPreavisoDias) : '',
     controlaCapacidad: p.controlaCapacidad === true,
+    inicioServicio: p.inicioServicio ?? '',
     ventaInterna: p.ventaInterna === true,
     esPrueba: p.esPrueba === true,
   };
@@ -429,6 +434,11 @@ export function formularioAPlan(f: FormularioPlan): DatosPlan {
     maxAltasActivas: f.tipo === 'MENSUAL' ? enteroPositivo(f.maxAltasActivas) : null,
     bajaPreavisoDias: f.tipo === 'MENSUAL' ? enteroPositivo(f.bajaPreavisoDias) : null,
     controlaCapacidad: f.tipo === 'MENSUAL' && f.controlaCapacidad && (reparto !== null || puedeContarSinReparto(f)),
+    // Con la venta anticipada apagada ni se manda: la columna puede no existir todavía.
+    ...(ventaAnticipadaActiva() ? {
+      inicioServicio: f.tipo === 'MENSUAL' && f.controlaCapacidad && f.periodicidadMeses === '1' && (reparto !== null || puedeContarSinReparto(f))
+        ? f.inicioServicio || null : null,
+    } : {}),
     // Una cuota nunca es prueba (se renovaría a precio de prueba). Siempre se
     // emite, como `ofertaHasta`: en la edición lo `undefined` no se escribe.
     esPrueba: f.tipo !== 'MENSUAL' && !reparto && f.esPrueba,

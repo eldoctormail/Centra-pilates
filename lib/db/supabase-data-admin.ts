@@ -82,7 +82,8 @@ import {
 import { yaApuntada } from '../reservas/ya-apuntada.ts';
 import { bolsaDe, esDePagoUnico, leerBolsas, rechazoDeBonoCombinado } from '@/lib/bolsas';
 import { actividadesDe } from '@/lib/planes/reparto-texto';
-import { bonoConsumible, bonoDevolvible, tieneEntitlementActivo, exigePlanAlReservar, avisaBonoAgotado, planLimitaSemanaDeClase, ERROR_SIN_PLAN, ERROR_BONO_NO_CUBRE, cuotaDeBajaParaEsaClase } from '@/lib/bono-logic';
+import { conVentaCerrada } from '@/lib/planes/venta-cerrada';
+import { bonoConsumible, bonoDevolvible, tieneEntitlementActivo, exigePlanAlReservar, avisaBonoAgotado, planLimitaSemanaDeClase, ERROR_SIN_PLAN, avisoCuotaSinEmpezar, mensajeSinPlan, ERROR_BONO_NO_CUBRE, cuotaDeBajaParaEsaClase } from '@/lib/bono-logic';
 import type { CoberturaReserva } from '@/lib/student/cobertura-reserva';
 import { avisoRetirada, type reservasARetirarDePlaza } from '@/lib/plazas-fijas-retirada';
 import { retirarReservasDePlaza, type Retirada } from '@/lib/db/plazas-fijas-retirada-servidor';
@@ -955,7 +956,8 @@ export async function fetchPublicStudioData(
     // como las de arriba (`estricto`): sin los tipos, un bono de Mat se vende
     // como «Para todas las clases» y se cachea así un minuto.
     const planesConTiposPub = await hidratarTiposDePlanes(admin as never, studioId, (planesRes.data ?? []).map(mapPlanTarifa), { estricto: true });
-    const planesPublicados = planesConTiposPub.filter((p) => p.activo && !p.archivadoEn);
+    // El bono combinado con la venta cerrada viaja como no comprable: ni la tienda, ni la web, ni el widget lo ofrecen.
+    const planesPublicados = conVentaCerrada(planesConTiposPub.filter((p) => p.activo && !p.archivadoEn), studioRow.bonos_combinados_venta_abierta);
 
     // La media por instructora, agregada AQUÍ y no en la pantalla: al kit le
     // llega la nota ya hecha con su número de valoraciones, y quien la pinta
@@ -1044,7 +1046,7 @@ export async function fetchPublicStudioData(
       // `bloquesReservar` YA NO viven aquí — ver `camposLayout` más abajo,
       // construido con un `getLayout` pedido FUERA de este caché de 60s.
       planMasElegidoId: planMasElegido(
-        planesPublicados,
+        planesPublicados.filter((p) => p.activo),
         (susPlanesRes.data ?? []).map(r => ({ planId: r.plan_id as string }) as Suscripcion),
       ),
       // P1 auditoría Momence: "Centra tiene el motor de sustituciones entero
@@ -3418,12 +3420,14 @@ export async function previsualizarReservaPublica(admin: SupabaseClient, p: {
         const { data: deBaja } = await admin.rpc('cuota_de_baja_ese_dia', {
           p_studio_id: p.studioId, p_socio_id: p.socioId, p_tipo_clase_id: tipoClaseId, p_inicio: inicioISO,
         });
+        let sinPlan = ERROR_SIN_PLAN;
         if (deBaja !== true) {
-          const { suscripciones, diaClaseISO } = await carteraParaSesion(admin, p);
+          const { suscripciones, planes, diaClaseISO } = await carteraParaSesion(admin, p);
+          sinPlan = mensajeSinPlan(p.socioId, suscripciones, planes, hoyEnEstudio(), tipoClaseId);
           const combinado = rechazoDeBonoCombinado(p.socioId, suscripciones, { tipoClaseId, hoyISO: hoyEnEstudio(), diaClaseISO });
           if (combinado) return no(combinado.codigo, combinado.error);
         }
-        return no('sin-plan', deBaja === true ? 'Tu cuota termina antes de esta clase: solo cubre hasta su último día.' : ERROR_SIN_PLAN);
+        return no('sin-plan', deBaja === true ? 'Tu cuota termina antes de esta clase: solo cubre hasta su último día.' : sinPlan);
       }
       default: return sinDatos;
     }
@@ -3598,8 +3602,8 @@ export async function crearReservaPublica(params: {
       );
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: tieneAlgunPlan ? 'PLAN_NO_INCLUYE_TIPO' : 'SIN_PLAN' });
       return tieneAlgunPlan
-        ? { error: ERROR_BONO_NO_CUBRE, codigo: 'bono-no-cubre' as const }
-        : { error: ERROR_SIN_PLAN, codigo: 'sin-plan' as const };
+        ? { error: avisoCuotaSinEmpezar(params.socioId, (susRows ?? []).map(mapSuscripcion), planesGate, hoyEnEstudio(), tipoDeLaClase) ?? ERROR_BONO_NO_CUBRE, codigo: 'bono-no-cubre' as const }
+        : { error: mensajeSinPlan(params.socioId, (susRows ?? []).map(mapSuscripcion), planesGate, hoyEnEstudio(), tipoDeLaClase), codigo: 'sin-plan' as const };
     }
   }
 
@@ -3735,10 +3739,10 @@ export async function crearReservaPublica(params: {
       if (ya) return ya;
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'SIN_ENTITLEMENT' });
       // Otra pestaña acaba de gastar la última de esa actividad, o el bono elegido no paga esta clase: se dice cuál es.
-      const { suscripciones, diaClaseISO } = await carteraParaSesion(admin, params);
+      const { suscripciones, planes, diaClaseISO } = await carteraParaSesion(admin, params);
       const combinado = rechazoDeBonoCombinado(params.socioId, suscripciones, { tipoClaseId, hoyISO: hoyEnEstudio(), diaClaseISO });
       if (combinado) return { error: combinado.error, codigo: combinado.codigo };
-      return { error: ERROR_SIN_PLAN, codigo: 'sin-plan' as const };
+      return { error: mensajeSinPlan(params.socioId, suscripciones, planes, hoyEnEstudio(), tipoClaseId), codigo: 'sin-plan' as const };
     }
     if (error.message.includes('NECESITA_AUTORIZACION')) {
       registrarIntentoFallido(admin, { studioId: params.studioId, socioId: params.socioId, sesionId: params.sesionId, tipoClaseId, motivo: 'NECESITA_AUTORIZACION' });
