@@ -2394,7 +2394,8 @@ export default function Socios() {
                   onChange={(e) => setForm((f) => ({ ...f, planId: e.target.value }))}
                 >
                   <option value="">Sin plan</option>
-                  {planesTarifa.filter(asignableEnPanel).map((p) => (
+                  {/* El que ya tiene sale siempre, aunque no se pueda asignar de nuevo: sin él, al editar decía «Sin plan». */}
+                  {planesTarifa.filter((p) => asignableEnPanel(p, studio) || p.id === form.planId).map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.nombre} · {conMoneda(p.precio)}
                     </option>
@@ -2727,7 +2728,7 @@ export default function Socios() {
                 onChange={(e) => setAsignarPlanId(e.target.value)}
               >
                 <option value="">Seleccioná un plan…</option>
-                {planesTarifa.filter(asignableEnPanel).map((p) => (
+                {planesTarifa.filter((p) => asignableEnPanel(p, studio)).map((p) => (
                   <option key={p.id} value={p.id}>{p.nombre} · {conMoneda(p.precio)}</option>
                 ))}
               </select>

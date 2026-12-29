@@ -11,6 +11,7 @@ process.env.MERCADOPAGO_ACCESS_TOKEN = 'TEST-prueba';
 process.env.MERCADOPAGO_WEBHOOK_SECRET = 'prueba';
 
 let renueva = { tipo: 'BONO', reparto: null as unknown, bolsas: null as unknown };
+let inicioServicio: string | null = null;
 let venta: string | null | 'ERROR' = 'ABIERTA';
 let preguntas = 0;
 let pagos = 0;
@@ -26,7 +27,7 @@ globalThis.fetch = (async (entrada: unknown, init: RequestInit = {}) => {
   const filas: Record<string, unknown[]> = {
     recibos: [{ id: 'r1', importe: 40000, concepto: 'Renovación', estado: 'PENDIENTE', studio_id: 'e1', socio_id: 's1', suscripcion_id: 'sus1', es_renovacion: true }],
     suscripciones: [{ id: 'sus1', studio_id: 'e1', estado: 'ACTIVA', plan_id: 'p1', bolsas: renueva.bolsas }],
-    planes_tarifa: [{ id: 'p1', nombre: 'Pack', precio: 40000, tipo: renueva.tipo, reparto_sesiones: renueva.reparto, studio_id: 'e1', activo: true, matricula: 0, es_prueba: false, sesiones: 4, validez_dias: 30 }],
+    planes_tarifa: [{ id: 'p1', nombre: 'Pack', precio: 40000, tipo: renueva.tipo, reparto_sesiones: renueva.reparto, studio_id: 'e1', activo: true, matricula: 0, es_prueba: false, sesiones: 4, validez_dias: 30, inicio_servicio: inicioServicio }],
     studios: [{ id: 'e1', nombre: 'Prueba', slug: 'prueba', subscription_status: 'active', plan: 'ESTUDIO', compra_publica_modo: 'LIBRE' }],
   };
   const f = url.search.includes('exigir') ? [] : filas[tabla] ?? [];
@@ -83,3 +84,13 @@ test('compra con la venta abierta: pasa la puerta', async () => {
   assert.equal(preguntas, 1);
   assert.notEqual(r.error, 'Ese plan ya no está disponible');
 });
+for (const [nombre, inicio, cobra] of [['por llegar', '2999-01-01', false], ['ya pasado', '2020-01-01', true]] as const) {
+  test(`cuota con primer día de servicio ${nombre}: ${cobra ? 'pasa la puerta' : '409 sin tocar Mercado Pago'}`, async () => {
+    renueva = { tipo: 'MENSUAL', reparto: null, bolsas: null };
+    venta = 'ABIERTA'; inicioServicio = inicio;
+    const r = await pedir(COMPRA);
+    inicioServicio = null;
+    if (cobra) assert.notEqual(r.codigo, 'venta-anticipada');
+    else assert.deepEqual([r.status, r.codigo, pagos], [409, 'venta-anticipada', 0], r.error);
+  });
+}

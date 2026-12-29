@@ -117,6 +117,8 @@ export interface PlanPuedeReservar {
   activo: boolean;
   precio: number;
   esPrueba?: boolean;
+  /** Bono combinado con la venta cerrada: no se puede comprar, pero el plan se sigue exigiendo. */
+  ventaCerrada?: boolean;
   tiposClaseIds?: string[];
 }
 

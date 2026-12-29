@@ -22,6 +22,7 @@ import { cicloInicialDe } from '../bono-logic.ts';
 import { cicloYCobroDeAlta, normalizarDiasMinimos, PREFIJO_RECIBO_PRORRATEO } from './prorrateo.ts';
 import { validarMotivoCortesia } from './cortesia.ts';
 import { conPrecioDeHoy } from '../planes/oferta.ts';
+import { AVISO_SOLO_ONLINE } from './inicio-servicio.ts';
 import type { EntradaServidor } from '../auditoria/entrada-servidor.ts';
 import type { Rol, TipoPlan } from '../types';
 
@@ -90,7 +91,7 @@ export interface PeticionTx {
 
 export type ResultadoTx =
   | { ok: true; importeMatricula: number; reciboMatriculaId: string | null }
-  | { ok: false; codigo: 'DUPLICADO' | 'CUPO_ALTAS_LLENO' | 'NADA_QUE_EXIMIR' | 'SALDO_EN_PLAN_ANTERIOR' | 'PLAN_ANTERIOR_CAMBIADO' | 'PERIODO_CAMBIADO' | 'CUOTA_EN_CAJA' | 'CUOTA_EN_CURSO' | 'CUOTA_STRIPE' | 'CUOTA_PAUSADA' | 'PLAN_NO_VALIDO' | 'SOCIA_NO_ENCONTRADA' | 'ERROR'; mensaje: string };
+  | { ok: false; codigo: 'DUPLICADO' | 'CUPO_ALTAS_LLENO' | 'NADA_QUE_EXIMIR' | 'SALDO_EN_PLAN_ANTERIOR' | 'PLAN_ANTERIOR_CAMBIADO' | 'CUOTA_SIN_EMPEZAR' | 'PERIODO_CAMBIADO' | 'CUOTA_EN_CAJA' | 'CUOTA_EN_CURSO' | 'CUOTA_STRIPE' | 'CUOTA_PAUSADA' | 'PLAN_NO_VALIDO' | 'SOCIA_NO_ENCONTRADA' | 'ERROR'; mensaje: string };
 
 export interface SuscripcionLeida {
   socio_id: string; plan_id: string; es_cortesia: boolean;
@@ -146,6 +147,7 @@ const MENSAJES_TX: Record<string, [number, string]> = {
   PLAN_ANTERIOR_CAMBIADO: [409, 'Sus planes han cambiado mientras tanto. Recargá la ficha e intentalo otra vez.'],
   PLAN_NO_VALIDO: [409, 'Ese plan ya no está disponible.'],
   CUOTA_EN_CURSO: [409, 'Está comprando una cuota mensual en la web ahora mismo: esperá a que termine (o caduque) antes de asignarle otra, para no cobrarle dos.'],
+  CUOTA_SIN_EMPEZAR: [409, 'La cuota que ha comprado aún no ha empezado: hasta su fecha de inicio solo se puede cancelar, no cambiar por otra.'],
   CUOTA_EN_CAJA: [409, 'Tiene una cuota mensual vendida en la Caja que aún no se ha entregado: termina o anula esa venta antes de asignarle otra cuota.'],
   PERIODO_CAMBIADO: [409, 'El periodo que ya tenía pagado ha cambiado mientras tanto. Recargá e intentalo otra vez.'],
   CUOTA_PAUSADA: [409, 'Tiene una cuota mensual pausada: reanudala o dala de baja antes de asignarle otra cuota.'],
@@ -361,6 +363,8 @@ export async function asignarPlan(deps: DepsCortesia, sesion: SesionCortesia, cu
     }
     return { status: 409, body: { error: 'Ese identificador ya está en uso. Recargá e intentalo otra vez.' } };
   }
+  // Venta anticipada: la base no deja crear la cuota desde el panel (daría acceso antes de su inicio).
+  if (tx.mensaje.includes('INICIO_FUTURO')) return { status: 409, body: { error: AVISO_SOLO_ONLINE, codigo: 'INICIO_FUTURO' } };
   const conocido = MENSAJES_TX[tx.codigo];
   if (conocido) return { status: conocido[0], body: { error: conocido[1], codigo: tx.codigo } };
   return { status: 500, body: { error: 'No se ha podido asignar el plan: no se ha guardado nada. Intentalo otra vez.' } };

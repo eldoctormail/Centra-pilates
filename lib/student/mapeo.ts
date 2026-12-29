@@ -153,6 +153,7 @@ export function estadoPagoDeRecibo(r: {
 
 /** Lo mínimo de una fila de `suscripciones` para proyectar un bono. */
 export interface SuscripcionMin {
+  derechosDesde?: string | null;
   id: string;
   planId: string;
   estado: string;
@@ -179,6 +180,8 @@ export interface PlanMin {
   /** El checkout exige `activo`; enseñar el precio de un plan apagado
       llevaría a un cobro que la ruta rechaza. */
   activo?: boolean | null;
+  /** Bono combinado que el estudio no vende ahora (`conVentaCerrada`): llega con `activo: false`. */
+  ventaCerrada?: boolean;
   /** Tipos de clase a los que está acotado. Vacío = todos. Lo cuelga
       `hidratarTiposDePlanes` en el payload público. */
   tiposClaseIds?: string[];
@@ -287,6 +290,7 @@ export function bonoDeSuscripcion(
     creditosUsados: ilimitado ? 0 : Math.max(0, totales - restantes),
     compradoEn: s.fechaInicio,
     expiraEn: s.fechaFin,
+    ...(s.derechosDesde && s.derechosDesde > hoyEnEstudio(new Date(ahora)) ? { empiezaEl: s.derechosDesde } : {}),
     estado,
     // El de siempre: con una oferta en marcha el catálogo trae en `precio` el de oferta, y
     // lo que ya tiene (y su renovación) va al precio normal.
@@ -465,7 +469,7 @@ function exigePlanDe(d: PayloadMin, tipo: { reservaExigirPlan?: boolean | null }
   const delEstudio = d.studio?.reservaExigirPlan;
   if (delEstudio == null) return null;
   const ajuste = tipo?.reservaExigirPlan ?? delEstudio;
-  return exigePlanAlReservar(ajuste, (d.planesTarifa ?? []).map((p) => ({ activo: p.activo !== false, esPrueba: p.esPrueba === true })));
+  return exigePlanAlReservar(ajuste, (d.planesTarifa ?? []).map((p) => ({ activo: p.activo !== false, esPrueba: p.esPrueba === true, ventaCerrada: p.ventaCerrada === true })));
 }
 
 export function proyectarClases(d: PayloadMin, fecha?: string): Clase[] {

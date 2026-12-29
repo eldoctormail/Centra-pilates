@@ -1,6 +1,7 @@
 import { precioVigente } from '@/lib/planes/oferta';
 import type { PlanTarifa } from '@/lib/types';
 import { NextRequest, NextResponse } from 'next/server';
+import { inicioFuturo } from '@/lib/billing/inicio-servicio';
 import { verificarSesionStaff } from '@/lib/auth-server';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { puedeVerFinanzas } from '@/lib/permisos-reglas';
@@ -9,6 +10,7 @@ import { qrCajaActivo } from '@/lib/mercadopago/qr-caja-servidor';
 import { errorInterno } from '@/lib/errores-servidor';
 import { hoyEnEstudio, inicioDelDiaEstudio } from '@/lib/utils';
 import { NO_SE_PUDO_LEER_LA_CAJA } from '@/lib/pos/mensajes';
+import { conVentaCerrada } from '@/lib/planes/venta-cerrada';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,7 +57,7 @@ export async function GET(req: NextRequest) {
       .select('*')
       .eq('studio_id', sesion.studioId).eq('activo', true)
       .order('tipo').order('precio'),
-    admin.from('studios').select('iva_por_defecto, stripe_account_id, stripe_terminal_reader_id, sumup_reader_id')
+    admin.from('studios').select('iva_por_defecto, stripe_account_id, stripe_terminal_reader_id, sumup_reader_id, bonos_combinados_venta_abierta')
       .eq('id', sesion.studioId).maybeSingle(),
     admin.from('cajas').select('id, fondo_inicial, abierta_en, abierta_por_nombre')
       .eq('studio_id', sesion.studioId).eq('estado', 'ABIERTA').maybeSingle(),
@@ -125,7 +127,9 @@ export async function GET(req: NextRequest) {
       sku: p.sku,
       codigoBarras: p.codigo_barras,
     })),
-    planes: (planRes.data ?? []).map((p) => ({
+    // Un bono combinado con la venta cerrada no se enseña: `registrar_venta_pos` lo rechaza al cobrar (PLAN_INACTIVO), y
+    // eso sigue mandando. Lo ya vendido va en `hoy` y no pasa por aquí.
+    planes: conVentaCerrada(planRes.data ?? [], studioRes.data?.bonos_combinados_venta_abierta).filter((p) => p.activo && !inicioFuturo(p.inicio_servicio, hoyEnEstudio())).map((p) => ({
       id: p.id,
       nombre: p.nombre,
       descripcion: p.descripcion,

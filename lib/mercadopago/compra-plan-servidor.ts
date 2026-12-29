@@ -38,6 +38,7 @@ import { bloqueoPorPreguntasAlta } from '../db/preguntas-alta-admin.ts';
 import { paginaCerradaParaPeticion } from '../publico/pagina-cerrada-peticion.ts';
 import { rechazoCompraPrueba } from '../billing/clase-prueba.ts';
 import { rechazoDeVenta } from '../billing/venta-tarifa.ts';
+import { AVISO_VENTA_ANTICIPADA_APAGADA, inicioFuturo } from '../billing/inicio-servicio.ts';
 import { cobroCuotaOnline } from '../billing/cobro-cuota-online.ts';
 import { resolverDescuentoCheckout } from '../billing/descuento-checkout.ts';
 import { esSociaNueva } from '../billing/socia-nueva.ts';
@@ -195,6 +196,11 @@ export async function decidirCompraDePlan(
   // Packs combinados con la venta cerrada: la misma pregunta que los dos checkouts de Stripe.
   const sinVenta = await rechazoDeVenta(admin, p.studioId, p.planId);
   if (sinVenta) return { ok: false, rechazo: sinVenta };
+  // Venta anticipada (cuota con primer día de servicio por llegar): acá la entrega no sabe aplazar sus derechos, así que no
+  // se cobra. En Stripe depende de un interruptor, que viene apagado; en Mercado Pago no se vende nunca hasta ese día.
+  if (inicioFuturo(plan.inicio_servicio, hoyEnEstudio())) {
+    return { ok: false, rechazo: { status: 409, error: AVISO_VENTA_ANTICIPADA_APAGADA, codigo: 'venta-anticipada' } };
+  }
 
   let email: string | null = invitada?.email ?? null;
   if (socioId) {
