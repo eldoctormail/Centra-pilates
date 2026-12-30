@@ -28,6 +28,21 @@ export default function Contenido() {
         primera al momento, o se le ofrece durante los minutos que pongas.
       </p>
 
+      <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Si aprobás vos cada reserva</h2>
+      <p>
+        En las clases donde elegiste aprobar cada reserva a mano, de la lista de espera tampoco sube nadie solo. Cuando
+        se libera un lugar, te sale en el panel, en &ldquo;Lo que espera tu visto bueno&rdquo; o en &ldquo;por
+        decidir&rdquo; del calendario. Abrí la clase y tocá &ldquo;Ofrecer el lugar libre a la lista de
+        espera&rdquo;: es para la primera de la lista que pueda tomarla. Si no pedís plan para reservar, o ahora no tenés
+        ninguno a la venta, no se comprueba que lo tenga. Mientras tanto, quien espera conserva su puesto y lo que haya
+        pagado.
+      </p>
+      <p>
+        Si alguien ya tenía una oferta con plazo, puede aceptarla. Hasta que conteste o se le pase, ese lugar no se ofrece a
+        otra persona de la lista ni se la quita una reserva que apruebes. Si anotás vos a alguien directamente, sí puede
+        ocuparla, salvo que tengas activado &ldquo;Guardar el lugar ofrecido mientras corre el plazo&rdquo;.
+      </p>
+
       <h2 style={{ fontSize: 18, fontWeight: 700, margin: '28px 0 12px' }}>Qué ve el cliente</h2>
       <p>
         En su portal, una reserva en lista de espera se distingue claramente de una CONFIRMADA. Si tiene una oferta
@@ -35,8 +50,9 @@ export default function Contenido() {
       </p>
 
       <AyudaResultado>
-        El orden de la lista es de llegada: quien pidió antes la clase, sube antes cuando se libera un hueco. Si un
-        cliente dice que no le ha llegado su lugar, comprueba primero{' '}
+        El orden de la lista es de llegada: quien pidió antes la clase, sube antes cuando se libera un hueco. Quien ya
+        pagó esa clase va delante, por orden de pago; si entró en la lista al pagar, siempre que no tardara más de 20
+        minutos en hacerlo. Si un cliente dice que no le llegó su lugar, comprobá primero{' '}
         <Link href="/ayuda/problemas/una-reserva-no-aparece" style={{ color: 'inherit', textDecoration: 'underline' }}>una reserva no aparece</Link>.
       </AyudaResultado>
     </>

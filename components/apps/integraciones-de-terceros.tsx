@@ -35,7 +35,7 @@ import { DetalleCobroConTarjeta, FilaCobroConTarjeta } from '@/components/config
 import { CuentaMercadoPago } from '@/components/configuracion/cuenta-mercadopago';
 import { DetalleDatafono, FilaDatafono } from '@/components/configuracion/datafono';
 import { ConectarDatafono } from '@/components/pos/conectar-datafono';
-import { DetalleWhatsapp, FilaWhatsapp } from '@/components/configuracion/canales-comunicacion';
+import { DetalleWhatsapp, whatsappTieneCajon, FilaWhatsapp } from '@/components/configuracion/canales-comunicacion';
 import { WHATSAPP_CON_ENLACE } from '@/lib/configuracion/resumenes';
 import { DetallePlataformasExternas, FilasPlataformas } from '@/components/configuracion/plataformas-externas';
 import {
@@ -231,7 +231,7 @@ function ContenidoDePropietaria({ pestana, showToast }: { pestana: PestanaIntegr
     case 'whatsapp':
       return (
         <>
-          <GrupoFilas titulo="Estado"><FilaWhatsapp w={whatsapp} onAbrir={sinAccion} /></GrupoFilas>
+          <GrupoFilas titulo="Estado"><FilaWhatsapp w={whatsapp} onAbrir={sinAccion} sinBoton={whatsappTieneCajon(whatsapp)} /></GrupoFilas>
           {!whatsapp.conectado && WHATSAPP_CON_ENLACE && (
             <div className="space-y-2 text-sm text-muted-foreground text-pretty">
               <p>
@@ -248,7 +248,7 @@ function ContenidoDePropietaria({ pestana, showToast }: { pestana: PestanaIntegr
               </p>
             </div>
           )}
-          {(whatsapp.conectado || !whatsapp.conMeta) && <DetalleWhatsapp w={whatsapp} {...props} />}
+          {whatsappTieneCajon(whatsapp) && <DetalleWhatsapp w={whatsapp} {...props} />}
           {whatsapp.script}
         </>
       );

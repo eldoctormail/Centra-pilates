@@ -447,7 +447,7 @@ const enlacePeticionPlazaFija = (d: Datos): string =>
 function plantillasPagadaSinPlaza(): Record<string, Plantilla> {
   const plantilla: Plantilla = {
     title: 'Cobrado pero sin lugar',
-    body: '{socia} pagó {clase} el {cuando}{situacion} Contacta con ella para resolverlo.',
+    body: '{socia} pagó {clase} el {cuando}{situacion} Contactá con ella para resolverlo.',
     // `cerrada` lo pone el barrido de esperas que ya no pueden entrar
     // (lib/lista-espera/esperas-sin-plaza.ts); `aLaFicha`, un pago que no se
     // usó porque ya tenía plaza (`avisoLlevaALaFicha`). Sin ninguno, el destino

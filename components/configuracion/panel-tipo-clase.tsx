@@ -681,7 +681,7 @@ export function PanelTipoClase({
 
                 <CampoHeredado
                   label="¿Aprobás vos cada reserva?"
-                  ayuda="La reserva queda pendiente hasta que la aceptás o la rechazás desde el calendario."
+                  ayuda="La reserva queda pendiente hasta que la aceptás o la rechazás desde el calendario. De la lista de espera tampoco sube nadie solo: el lugar lo das vos."
                   heredado={form.requiereAprobacion === 'hereda'}
                   onHeredar={() => setForm(f => ({ ...f, requiereAprobacion: 'hereda' }))}
                   onPersonalizar={() => setForm(f => ({ ...f, requiereAprobacion: studio?.requiereAprobacion ? 'si' : 'no' }))}
@@ -736,7 +736,7 @@ export function PanelTipoClase({
                 {form.permiteListaEspera !== 'no' && (
                   <CampoHeredado
                     label="¿Cuánto tiempo le das para aceptar una plaza libre?"
-                    ayuda="Cuando se libera un sitio, la primera de la cola tiene ese rato para confirmar antes de que pase a la siguiente."
+                    ayuda="Cuando se libera un sitio, la primera de la cola tiene ese rato para confirmar. Si no, pierde el lugar y su puesto."
                     heredado={form.listaEsperaPlazoAceptacionMinutos.trim() === ''}
                     onHeredar={() => setForm(f => ({ ...f, listaEsperaPlazoAceptacionMinutos: '' }))}
                     onPersonalizar={() =>

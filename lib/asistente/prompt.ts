@@ -158,7 +158,7 @@ Ocupación de una clase: lugares reservados (vinieran o no: una falta también o
 
 Franja: una clase que se repite, identificada por el día de la semana y la hora de ${LUGAR_DE_LA_HORA} (por ejemplo, «Martes 18:00») y el tipo de clase. Una franja con pocas clases en el periodo dice poco; por eso solo se comparan las que tienen dos o más.
 
-Lista de espera: clientes anotados a una clase llena. Cuando se libera un lugar, se le ofrece a la primera (según cómo lo tenga configurado el estudio, al momento o con un plazo para aceptarlo).
+Lista de espera: clientes anotados a una clase llena. Cuando se libera un lugar, se le ofrece a la primera (según cómo lo tenga configurado el estudio, al momento o con un plazo para aceptarlo). Donde el estudio aprueba cada reserva a mano, no sube nadie solo: el lugar lo da el estudio.
 
 Pack: un plan con un número de sesiones que se gastan al reservar y una fecha de caducidad. Un pack que caduca con sesiones sin gastar se pierde: avisar antes al cliente suele ser buena idea. Cuota: un plan mensual que se renueva y se cobra cada mes.
 

@@ -9,6 +9,7 @@ const FABRICA: PoliticaEstudio = {
   cancelacionClaseDevuelveBono: true,
   permiteListaEspera: true,
   listaEsperaPlazoAceptacionMinutos: 0,
+  requiereAprobacion: false,
   avisarAlumnas: true,
 };
 
@@ -20,7 +21,7 @@ test('de fábrica: lo que hace hoy un estudio que no ha tocado nada', () => {
     'Si cancela con más de 12 h de antelación, recupera la sesión.',
     'Si cancela con menos de 12 h, no recupera la sesión.',
     'Si se cancela una clase entera (la cancelás vos, por el mínimo o por un cierre), devuelve la sesión.',
-    'Si se libera un lugar, se la da al momento a la primera de la lista de espera.',
+    'Si se libera un lugar, se lo da al momento a la primera de la lista de espera.',
     'Si una clase cambia de instructor, se mueve o se cancela en Sustituciones, avisá a sus clientes por email y en su app.',
   ]);
 });
@@ -77,14 +78,22 @@ test('lista de espera: permitida × plazo de aceptación', () => {
         assert.equal(f.texto, 'Con la clase llena, nadie más puede anotarse a la lista de espera.');
         assert.deepEqual(f.respaldo, ['permiteListaEspera']);
       } else if (plazo <= 0) {
-        assert.equal(f.texto, 'Si se libera un lugar, se la da al momento a la primera de la lista de espera.');
+        assert.equal(f.texto, 'Si se libera un lugar, se lo da al momento a la primera de la lista de espera.');
       } else {
         const esperado = plazo === 60 ? '1 h' : `${plazo} min`;
         assert.equal(f.texto,
-          `Si se libera un lugar, la primera de la lista tiene ${esperado} para aceptarla; si no, pasa a la siguiente.`);
+          `Si se libera un lugar, la primera de la lista tiene ${esperado} para aceptarlo; si no, pasa a la siguiente.`);
       }
     }
   }
+});
+
+test('lista de espera donde se aprueba a mano: no sube nadie solo', () => {
+  const p = { ...FABRICA, requiereAprobacion: true };
+  assert.equal(frase(p, 'plaza-liberada')!.texto, 'Si se libera un lugar, no sube nadie solo: se lo das vos desde el calendario.');
+  assert.equal(frase({ ...p, listaEsperaPlazoAceptacionMinutos: 60 }, 'plaza-liberada')!.texto,
+    'Si se libera un lugar, no sube nadie solo: se lo das vos desde el calendario, con 1 h para aceptarlo.');
+  assert.match(frase({ ...p, permiteListaEspera: false }, 'plaza-liberada')!.texto, /nadie más puede anotarse/);
 });
 
 test('aviso a los clientes: encendido, apagado y sin leer', () => {
@@ -104,6 +113,7 @@ const VARIANTES: { [K in keyof PoliticaEstudio]: PoliticaEstudio[K][] } = {
   cancelacionClaseDevuelveBono: [false, true],
   permiteListaEspera: [false, true],
   listaEsperaPlazoAceptacionMinutos: [0, 30],
+  requiereAprobacion: [false, true],
   avisarAlumnas: [null, false, true],
 };
 const CAMPOS = Object.keys(VARIANTES) as (keyof PoliticaEstudio)[];
@@ -118,7 +128,7 @@ function combinaciones(): PoliticaEstudio[] {
 
 test('cada combinación: toda frase tiene respaldo, y solo su respaldo la mueve', () => {
   const todas = combinaciones();
-  assert.equal(todas.length, 96);
+  assert.equal(todas.length, 192);
   for (const p of todas) {
     const frases = frasesPoliticaEstudio(p);
     assert.equal(new Set(frases.map(f => f.id)).size, frases.length, 'una frase por hecho');

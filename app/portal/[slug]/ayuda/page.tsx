@@ -42,7 +42,7 @@ export default function AyudaPage() {
 
   const faq: Array<[string, string]> = [
     ['¿Cómo cancelo una clase?', `Desde Actividad → Cancelar. Si faltan más de ${estudio.politicaCancelacionHoras} h, normalmente recuperás la sesión de tu pack; el estudio puede tener una regla distinta para algún tipo de clase.${whatsapp ? ' Para cualquier duda, podés escribir a tu estudio por WhatsApp (en Contacto, arriba).' : ''}`],
-    ['¿Qué pasa si la clase está llena?', 'Podés anotarte a la lista de espera. Si se libera un lugar, pasa a ser tuya y te avisamos al momento (algunos estudios te dan un plazo para aceptarla).'],
+    ['¿Qué pasa si la clase está llena?', 'Podés anotarte a la lista de espera. Si se libera un lugar, pasa a ser tuya y te avisamos al momento (algunos estudios te dan un plazo para aceptarlo o deciden ellos cuándo dártelo).'],
     ['¿Qué es una clase fija y cómo la pido?', 'Tu sitio reservado cada semana en una clase, sin tener que volver a reservarla. Abrí la clase en el horario y activa «Clase fija»; tu estudio revisa la petición (algunos la aprueban al momento). Si venís dos días, activala en las dos clases. Las que ya tenés las ves en Actividad → «Fija»: si un día no vas, tocalo en «Próximas semanas» y se cancela solo ese día. Hace falta una cuota activa que cubra esa clase; con pack, podés reservar varias semanas de una vez desde la misma ficha.'],
     ['¿Qué pasa si mi clase fija tiene fecha de fin?', 'Te avisamos unos días antes. Si querés seguir, volvé a activar «Clase fija» en esa clase cuando termine.'],
     // El QR permanente (27-sep). Antes: un pase que «se validaba solo» y caducaba cada dos minutos.

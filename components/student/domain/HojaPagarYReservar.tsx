@@ -941,7 +941,7 @@ export function HojaPagarYReservar({
                 )}
                 {espera && (
                   <p role="status" className="note" data-testid="reserva-espera">
-                    {`Esta clase está llena. Elegí un pack y te anotamos a la lista de espera${espera.posicion ? ` (serías la ${espera.posicion}.ª)` : ''}. ${textoEsperaConBono(clase.plazoEsperaMin)} Si no, el pack te sirve para otras clases.`}
+                    {`Esta clase está llena. Elegí un pack y te anotamos a la lista de espera${espera.posicion ? ` (serías la ${espera.posicion}.ª)` : ''}. ${textoEsperaConBono(clase.plazoEsperaMin, clase.requiereAprobacion)} Si no, el pack te sirve para otras clases.`}
                   </p>
                 )}
                 {paso === 1 && avisosDelPago}
@@ -1144,7 +1144,7 @@ function Desenlace({ d, cobrado, clase, onCerrar, hrefMisReservas, hrefMensajes,
     case 'fallida': titulo = 'Pago hecho, pero sin lugar'; cuerpo = 'No hemos podido darte el lugar. El estudio ya lo sabe y te lo resuelve.'; break;
     case 'espera-apuntada':
       titulo = d.posicion ? `Estás la ${d.posicion}.ª en la lista de espera` : 'Estás en la lista de espera';
-      cuerpo = `Tu pack ya está activo. ${textoEsperaConBono(clase.plazoEsperaMin)}`;
+      cuerpo = `Tu pack ya está activo. ${textoEsperaConBono(clase.plazoEsperaMin, clase.requiereAprobacion)}`;
       break;
     case 'bono-sin-apuntar':
       titulo = 'Tu pack está activo';

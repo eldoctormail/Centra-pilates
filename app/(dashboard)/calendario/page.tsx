@@ -110,6 +110,7 @@ import { claseDelMostrador, siguienteClase, vecinas } from '@/lib/calendario/mos
 import type { ClaseEnFranja } from '@/lib/calendario/franjas';
 import { DialogoDecision } from '@/components/calendario/dialogo-decision';
 import { minutosDeHora } from '@/lib/calendario/horas-cerradas';
+import { quedaPlazaPorOfrecer } from '@/lib/calendario/plaza-por-ofrecer';
 import { VistaDiaSalas, type DatoSesion } from '@/components/calendario/vista-dia-salas';
 import { CalendarioSinClases } from '@/components/calendario/calendario-sin-clases';
 import { ListoParaReservar } from '@/components/onboarding/listo-para-reservar';
@@ -765,10 +766,15 @@ export default function Calendario() {
   // `&editar=1` se lee AQUÍ, junto a `sesion`: con las clases ya cargadas, el efecto de abajo limpia la URL en el
   // mismo commit y quien la leyera después no encontraría nada.
   const editarPendiente = useRef(false);
+  /** `&cancelar=serie` (esta y las siguientes) o `&cancelar=toda`: abre su confirmación, igual que «⋯». */
+  // La intención va atada a LA clase del enlace: nunca vale para otra.
+  const cancelarPendiente = useRef<{ sesion: string; alcance: 'serie' | 'toda' } | null>(null);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     saltoPendiente.current = q.get('sesion');
     editarPendiente.current = q.get('editar') === '1';
+    const alcance = q.get('cancelar'), sesion = q.get('sesion');
+    cancelarPendiente.current = sesion && (alcance === 'serie' || alcance === 'toda') ? { sesion, alcance } : null;
   }, []);
   useEffect(() => {
     const id = saltoPendiente.current;
@@ -1534,6 +1540,24 @@ export default function Calendario() {
     r => idsACancelar.has(r.sesionId) && (r.estado === 'CONFIRMADA' || r.estado === 'ASISTIDA'),
   );
   const apuntadasACancelar = reservasACancelar.length;
+
+  // Desde la clase de Manager: solo abre la confirmación de siempre; no cancela nada sin que se confirme.
+  useEffect(() => {
+    const p = cancelarPendiente.current;
+    if (!p) return;
+    // Se ha elegido otra clase (la que el mostrador abre sola no cuenta): la intención se pierde.
+    if (sesionId && sesionId !== p.sesion && !abiertaSola) { cancelarPendiente.current = null; return; }
+    if (!dataLoaded) return;
+    // La clase del enlace no ha llegado: se descarta, no se guarda para la siguiente.
+    if (!sesiones.some(x => x.id === p.sesion)) { cancelarPendiente.current = null; return; }
+    if (sesionActual?.id !== p.sesion) return;
+    cancelarPendiente.current = null;
+    if (!sesionActual.serieId || esInstructorTop) return;
+    // Sin clases por dar en lo pedido no hay nada que preguntar: queda la ficha abierta, con su menú.
+    const desde = p.alcance === 'toda' ? primeraPorDarId : sesionesSerieRestantes.length > 0 ? sesionActual.id : null;
+    if (desde) setCancelarSerieDesdeId(desde);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- manda la llegada de la clase; el resto se calcula con ella.
+  }, [sesionId, sesionActual?.id, dataLoaded, sesiones]);
 
   async function cancelarSesion() {
     if (!sesionId) return;
@@ -2547,6 +2571,7 @@ export default function Calendario() {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) { showToastError(data?.error ?? 'No se ha podido ofrecer el lugar'); return; }
     setDialogoAccion(null);
+    invalidarEstadoEstudio();
     await refrescarVista();
     showToast(data.resultado === 'confirmada' ? 'Lugar confirmado a la siguiente en la lista' : 'Oferta de lugar enviado');
   }
@@ -3078,6 +3103,9 @@ export default function Calendario() {
   const sobreaforoActual = !!salaActual && !!sesionActual && sesionActual.aforoMaximo > salaActual.capacidad;
   const vecinasActual = vecinas(ordenClases, sesionId);
   const apuntadasActual = sesionActual?.confirmadas ?? 0;
+  const ofrecerActual = !!sesionActual && vivaActual && quedaPlazaPorOfrecer({
+    reservas: reservasActuales, apuntadas: apuntadasActual, aforoMaximo: sesionActual.aforoMaximo, ahoraMs: now.getTime(),
+  });
 
   const menuClase: AccionMenu[] = !sesionActual || !esPropiaClase ? [] : [
     ...(!canceladaActual ? [{
@@ -3320,7 +3348,7 @@ export default function Calendario() {
       {estadoVista === 'CONFLICTO' && !empezadaActual && (
         <button type="button" className={BOTON_PRINCIPAL} onClick={openEdit}>Cambiar la hora o la sala</button>
       )}
-      {vivaActual && enEsperaActual > 0 && apuntadasActual < sesionActual.aforoMaximo && (
+      {ofrecerActual && (
         <button type="button" className={BOTON_SECUNDARIO} onClick={() => setDialogoAccion({ tipo: 'OFRECER', sesionId: sesionActual.id })}>
           Ofrecer el lugar libre a la lista de espera
         </button>
@@ -3350,7 +3378,7 @@ export default function Calendario() {
   const hayPrincipal = !!sesionActual && esPropiaClase && (
     mostrarSustituta || estadoVista === 'INCIDENCIA'
     || (estadoVista === 'CONFLICTO' && !empezadaActual)
-    || (vivaActual && ((enEsperaActual > 0 && apuntadasActual < sesionActual.aforoMaximo) || sobreaforoActual || !!floja))
+    || ofrecerActual || (vivaActual && (sobreaforoActual || !!floja))
   );
 
   if (!mounted) return null;
@@ -4044,7 +4072,8 @@ export default function Calendario() {
       />
 
       <ConfirmDialog
-        open={!!cancelarSerieDesdeId}
+        // Solo sobre la serie de la clase que se está viendo: si cambia, la pregunta se cierra.
+        open={!!cancelarSerieDesdeId && !!origenCancelacion && origenCancelacion.serieId === sesionActual?.serieId}
         onOpenChange={abierto => { if (!abierto) setCancelarSerieDesdeId(null); }}
         titulo={`¿Cancelar ${aCancelarDeSerie.length === 1 ? 'la próxima clase' : `${aCancelarDeSerie.length} clases`} de esta serie?`}
         descripcion={`${cancelarSerieDesdeId !== sesionId ? 'Todas las que quedan por dar.' : sinEstaEnLaSerie ? `Desde la próxima: ${sinEstaEnLaSerie}.` : 'Desde esta clase en adelante.'} ${apuntadasACancelar > 0
@@ -4398,7 +4427,7 @@ export default function Calendario() {
         <DialogoDecision
           abierto
           titulo="Ofrecer el lugar libre"
-          cuerpo={<p>Se ofrecerá el hueco libre a la siguiente persona en lista de espera.</p>}
+          cuerpo={<p>Se ofrecerá el hueco libre a la siguiente persona en lista de espera. Si no pedís plan para reservar, o ahora no vendés ninguno, no se comprueba que lo tenga.</p>}
           onConfirmar={() => void ejecutarOfrecerPlaza(dialogoAccion.sesionId)}
           textoConfirmar="Ofrecer lugar"
           onCerrar={() => setDialogoAccion(null)}
