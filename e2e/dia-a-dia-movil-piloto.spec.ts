@@ -38,7 +38,7 @@ async function abrir(page: Page, ruta: string, studioId = 'studio-1') {
   const escrituras: string[] = [];
   page.on('request', (r) => {
     const donde = new URL(r.url()).pathname;
-    if (r.method() !== 'GET' && (/^\/rest\/v1\/(?!rpc\/)/.test(donde) || /^\/api\/(sesiones|series|reservas|calendario|turnos|sustituciones|equipo|recibos|cobros|mensajeria|estudio)(\/|$)/.test(donde))) escrituras.push(`${r.method()} ${donde}`);
+    if (r.method() !== 'GET' && (/^\/rest\/v1\/(?!rpc\/)/.test(donde) || /^\/api\/(sesiones|series|reservas|calendario|citas|sustituciones|equipo|recibos|cobros|mensajeria|estudio)(\/|$)/.test(donde))) escrituras.push(`${r.method()} ${donde}`);
   });
   await ir(page, ruta);
   return escrituras;
@@ -153,7 +153,7 @@ test('equipo: el enlace directo a una persona abre su hoja', async ({ page }) =>
 });
 
 test('turnos: completar, cobrar y cancelar con el dedo, a 390 y 320', async ({ page }) => {
-  const escrituras = await abrir(page, 'turnos?completo=1');
+  const escrituras = await abrir(page, 'citas?completo=1');
   await expect(page.getByTestId('fila-cita')).toHaveCount(3, { timeout: 60_000 });
   await fotos(page, 'f3-despues-citas');
   const abrirMenu = async (tipo: string) => {

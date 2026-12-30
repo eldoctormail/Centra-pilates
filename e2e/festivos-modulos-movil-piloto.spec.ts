@@ -119,7 +119,7 @@ test('módulos: grupos, buscar, abrir, y quitar uno del menú preguntando antes'
   await fotos(page, 'modulos');
   await page.getByRole('radio', { name: /^Negocio/ }).tap();
   await expect(modulo('/citas')).toHaveCount(0);
-  await page.getByRole('searchbox', { name: 'Buscar un módulo' }).fill('citas');
+  await page.getByRole('searchbox', { name: 'Buscar un módulo' }).fill('turnos');
   await expect(modulo('/citas')).toBeVisible();
 
   await modulo('/citas').getByRole('button').first().tap();

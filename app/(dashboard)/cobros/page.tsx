@@ -188,6 +188,8 @@ export default function Cobros() {
           <BotonCabecera etiqueta="Nuevo cobro" Icono={CirclePlus} data-tour="cobros-nuevo" onClick={() => setNuevoCobro(true)} />
           <BotonCabecera etiqueta="Más acciones de Cobros" Icono={Ellipsis} aria-haspopup="menu" onClick={() => setMas(true)} />
         </Cabecera>
+        {/* Como en la computadora: las transferencias avisadas van antes que la deuda (solo Argentina). */}
+        {tab === 'deudas' && <TransferenciasPorConfirmar avisos={avisos} />}
         {tab === 'deudas' && <CifrasCobros datos={datos} onIr={irDesdeCifra} movil />}
         {datos.cobroDelEstudio === 'NO_PUEDE' && (
           <Aviso tono="amarillo" accion={rol === 'PROPIETARIO' ? { texto: 'Ver qué pasa', href: '/configuracion/payments' } : undefined}>

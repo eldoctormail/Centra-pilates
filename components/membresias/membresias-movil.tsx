@@ -5,7 +5,7 @@
 
 import { conMoneda, LOCALE_MONEDA } from '@/lib/moneda';
 import { useState, type ReactNode } from 'react';
-import { CirclePlus, Ellipsis, LayoutGrid, List, Pencil, ShoppingBag, Trash2, Users } from 'lucide-react';
+import { CirclePlus, Ellipsis, LayoutGrid, Link2, List, Pencil, ShoppingBag, Trash2, Users } from 'lucide-react';
 import {
   Boton, BotonCabecera, Buscador, Cabecera, Chips, FilaConBoton, Fila, Hoja, HojaAcciones, Mosaico, Renglon, Sello, Tarjeta, Vacio, type Accion, type Tono, type Vista,
 } from '@/components/movil/piezas';
@@ -52,6 +52,8 @@ function SelloVenta({ estado }: { estado: EstadoDeVenta }) {
 export interface FilaPlanMovil { plan: PlanTarifa; clientas: number; cobertura: string }
 interface ManejadoresPlan {
   mueveDinero: boolean; onEditar: (p: PlanTarifa) => void; onBorrar: (p: PlanTarifa) => void; onPonerALaVenta: (p: PlanTarifa) => void; onVerContratadas?: (p: PlanTarifa) => void;
+  /** El link directo al pack; `undefined` si ese plan no se vende en la web. */
+  linkDe?: (p: PlanTarifa) => (() => void) | undefined;
 }
 
 export function CatalogoMovil({ filas, vista, tipo, onTipo, tipos, cuantas, busqueda, onBusqueda, buscarEn, cifras, vacio, ...m }: {
@@ -71,6 +73,7 @@ export function CatalogoMovil({ filas, vista, tipo, onTipo, tipos, cuantas, busq
     { texto: 'Editar', icono: Pencil, alElegir: () => m.onEditar(plan) },
     ...(m.onVerContratadas ? [{ texto: 'Ver quién la tiene', icono: Users, alElegir: () => m.onVerContratadas?.(plan) }] : []),
     ...(vendible(plan) ? [{ texto: 'Ponerla a la venta', icono: ShoppingBag, nota: 'Sale en la Caja y en la web', alElegir: () => m.onPonerALaVenta(plan) }] : []),
+    ...(m.linkDe?.(plan) ? [{ texto: 'Copiar link', icono: Link2, nota: 'Para Instagram o WhatsApp', alElegir: () => m.linkDe?.(plan)?.() }] : []),
     { texto: 'Eliminar', icono: Trash2, peligro: true, alElegir: () => m.onBorrar(plan) },
   ];
   return (

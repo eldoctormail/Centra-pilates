@@ -13,7 +13,7 @@ test.use({ userAgent: UA_IPHONE, viewport: { width: 390, height: 844 }, hasTouch
 
 // Lo que cambiaría algo del estudio: por la base y por las rutas del servidor. Las `rpc/` de lectura van por POST y no cuentan.
 const TABLAS = /^\/rest\/v1\/(?!rpc\/)/;
-const APIS = /^\/api\/(socios|clientas|reservas|sesiones|series|calendario|cierres|recibos|cobros|stripe|suscripciones|membresias|planes|productos|pos|facturas|ingresos-manuales|equipo|sustituciones|turnos|configuracion|estudio|comunicaciones|campanas|gestion)(\/|$)/;
+const APIS = /^\/api\/(socios|clientas|reservas|sesiones|series|calendario|cierres|recibos|cobros|stripe|suscripciones|membresias|planes|productos|pos|facturas|ingresos-manuales|equipo|sustituciones|citas|configuracion|estudio|comunicaciones|campanas|gestion)(\/|$)/;
 
 async function abrir(page: Page, studioId: string, rol = 'PROPIETARIO') {
   await montar(page);

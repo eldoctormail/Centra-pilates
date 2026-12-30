@@ -1493,6 +1493,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       <NivelGlobal socioId={socio.id} />
       {estadoEsta && <PastillaEstado estado={estadoEsta.estado} desde={textoDesde(estadoEsta, hoyTxt, { baja: bajasSuyas.find(b => !b.altaEn) })} />}
       {aviso && <PastillaAviso aviso={aviso} ella={t.ella} />}
+      {textoApto && <span data-testid="pastilla-apto-fisico" className="rounded-full bg-warning/10 px-2.5 py-1 text-[12px] font-medium text-warning">{textoApto}</span>}
       {plazaFijaViva && <span data-testid="etiqueta-clienta-fija" className="rounded-full bg-muted px-2.5 py-1 text-[12px]">{etiquetaFija(socio.genero)}</span>}
     </>
   );
@@ -2777,6 +2778,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   </button>
                 </RenglonMas>
               </Tarjeta>
+              <FamiliaClienta socioId={id} nombre={socio.nombre || t.ella} candidatas={candidatasFamilia} puedeCambiar={gestionaClientas} onToast={(m) => setToast(m)} />
               <FichaExcepciones socioId={id} onToast={setToast} />
               <DerechosRgpdFicha socioId={id} nombreSocia={nombreCompleto} onToast={setToast} />
             </div>

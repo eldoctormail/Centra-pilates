@@ -421,7 +421,10 @@ export default function Productos() {
             <CabeceraMembresias
               titulo={TITULO_TAB.planes} vistas={vistas} vista={tab}
               crear={mueveDinero ? { texto: 'Crear tarifa', tour: 'paquetes-crear', alPulsar: crear } : undefined}
-              acciones={planesTarifa.length > 0 ? accionesDeVista(vistaPaquetes, setVistaPaquetes) : []}
+              acciones={planesTarifa.length > 0 ? [
+                ...accionesDeVista(vistaPaquetes, setVistaPaquetes),
+                ...(mueveDinero ? [{ texto: 'Subir precios', icono: TrendingUp, alElegir: () => setSubiendoPrecios(true) }] : []),
+              ] : []}
             />
             {planesTarifa.length === 0 ? (
               <>
@@ -435,7 +438,7 @@ export default function Productos() {
                 busqueda={busqueda} onBusqueda={setBusqueda} buscarEn={buscarEn}
                 cifras={<CifrasPaquetes planes={planesTarifa} suscripciones={suscripciones} verFinanzas={verFinanzas} onTipo={verTipo} />}
                 vacio={delTipo === 0 && tipoTab !== 'TODOS' ? <VacioPaquetes tipo={tipoTab} puedeCrear={mueveDinero} onCrear={() => setPlanModal('new')} /> : undefined}
-                mueveDinero={mueveDinero} onEditar={setPlanModal} onBorrar={setBorrando} onPonerALaVenta={ponerALaVenta}
+                mueveDinero={mueveDinero} onEditar={setPlanModal} onBorrar={setBorrando} onPonerALaVenta={ponerALaVenta} linkDe={abrirLinkPack}
                 onVerContratadas={verFinanzas ? plan => verContratadasDe(plan.id) : undefined}
               />
             )}
