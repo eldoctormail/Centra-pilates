@@ -54,6 +54,9 @@ const colorDeComo = (c: ComoSeCobro) => {
 };
 
 /** `nueva`: con la forma de las tarjetas del panel nuevo; las cifras, la lista y sus menús son los mismos. */
+/** Sin cobros no se pintan: lo que no se sabe cómo entró y, en Argentina, las formas de cobro de España. */
+const SOLO_SI_HAY: readonly ComoSeCobro[] = FUNCIONES_DE_ESPANA ? ['SIN_ESPECIFICAR'] : ['SIN_ESPECIFICAR', 'BIZUM', 'DOMICILIACION'];
+
 export function LoQueHeCobrado({ datos, acciones, avisos, nueva = false, arriba }: {
   /** En el teléfono, la gráfica: va bajo la cifra. */
   arriba?: ReactNode; datos: DatosCobros; acciones: AccionesRecibo; avisos: AvisosCobros; nueva?: boolean }) {
@@ -125,7 +128,7 @@ export function LoQueHeCobrado({ datos, acciones, avisos, nueva = false, arriba 
         {importadoActual && <ImportadoDelSoftwareAnterior actual={importadoActual} anterior={importadoAnterior} comparacion={comparacion} completo={importado?.completo} />}
         <Seccion titulo="Cómo te han pagado" />
         <Tarjeta etiqueta="Cómo te han pagado">
-          {ORDEN_COMO_SE_COBRO.filter(c => c !== 'SIN_ESPECIFICAR' || actual.porComo[c].n > 0).map(c => {
+          {ORDEN_COMO_SE_COBRO.filter(c => !SOLO_SI_HAY.includes(c) || actual.porComo[c].n > 0).map(c => {
             const { n, neto } = actual.porComo[c];
             return (
               <div key={c} className="mv-renglon" data-apagado={n === 0 || undefined}>
@@ -299,7 +302,7 @@ export function LoQueHeCobrado({ datos, acciones, avisos, nueva = false, arriba 
             </>
           )}
           <div className={nueva ? 'mt-4 space-y-2.5' : 'mt-3 space-y-2'}>
-            {ORDEN_COMO_SE_COBRO.filter(c => c !== 'SIN_ESPECIFICAR' || actual.porComo[c].n > 0).map(c => {
+            {ORDEN_COMO_SE_COBRO.filter(c => !SOLO_SI_HAY.includes(c) || actual.porComo[c].n > 0).map(c => {
               const { n, neto } = actual.porComo[c];
               return (
                 <div key={c} className={cn('grid grid-cols-[minmax(0,175px)_1fr_76px] items-center gap-3', n === 0 && 'opacity-60')}>

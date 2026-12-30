@@ -26,7 +26,7 @@
 // siempre, en una página.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { LOCALE } from '../../../lib/locale.ts';
+import { FUNCIONES_DE_ESPANA, LOCALE } from '../../../lib/locale.ts';
 import { ZONA_HORARIA } from '../../../lib/zona-horaria.ts';
 import { VistaDeLaUrl } from '@/components/layout/vista-de-la-url';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
@@ -498,7 +498,8 @@ export default function Informes() {
         actualizado={horaDeCarga} descargando={descarga}
         acciones={[
           ...accionesDescargar.map((a) => ({ texto: a.texto, icono: a.icono, nota: a.nota, apagada: a.desactivada, alElegir: a.onClick })),
-          { texto: 'Cierre para la gestoría', icono: FileText, href: '/cierre' },
+          // El cierre es el IVA y el modelo 303 de España.
+          ...(FUNCIONES_DE_ESPANA ? [{ texto: 'Cierre para la gestoría', icono: FileText, href: '/cierre' }] : []),
         ]}
         periodo={pestana !== 'bonos' && <SelectorPeriodo periodo={periodo} referencia={ref} hoy={hoy} haySiguiente={tramos.haySiguiente} onPeriodo={elegirPeriodo} onMover={mover} />}
         incompletos={datosIncompletos.some(t => ['recibos', 'sesiones', 'reservas', 'suscripciones'].includes(t))}
@@ -535,9 +536,9 @@ export default function Informes() {
         description="Cuánto cobraste, cómo se llenan las clases y quién viene, frente al mismo tramo del periodo anterior."
         actions={(
           <div className="flex items-center gap-2 print:hidden">
-            <Link href="/cierre" className="max-md:min-h-11 zona-tactil inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted">
+            {FUNCIONES_DE_ESPANA && <Link href="/cierre" className="max-md:min-h-11 zona-tactil inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted">
               <FileText size={15} aria-hidden />Cierre para la gestoría
-            </Link>
+            </Link>}
             <MenuAcciones
               etiqueta="Descargar"
               claseBoton="max-md:min-h-11 zona-tactil inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"

@@ -11,3 +11,8 @@ test('la ficha móvil se estrena en el mismo estudio y en ningún otro', () => {
   assert.equal(esPilotoPanelMovil('studio-1'), true);
   for (const otro of ['studio-2', 'studio-10', 'studio-test', '', null, undefined]) assert.equal(esPilotoPanelMovil(otro), false);
 });
+
+test('en Argentina el panel nuevo del celular lo ven todos los estudios', () => {
+  for (const id of ['studio-1', 'studio-2', 'cualquiera']) assert.equal(esPilotoPanelMovil(id, false), true);
+  for (const nadie of ['', null, undefined]) assert.equal(esPilotoPanelMovil(nadie, false), false);
+});
