@@ -5,6 +5,8 @@
 // Puro, sin `@/` ni React: lo leen el alta (/crear-estudio), el panel (quien la dejó a medias) y sus pruebas.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { FUNCIONES_DE_ESPANA } from '../locale.ts';
+import { LEGAL } from '../legal-info.ts';
 import { PLAN_ENTITLEMENTS, PLAN_INFO, type Plan } from '../billing/entitlements.ts';
 import { GRATIS_MARGEN_DIAS, GRATIS_RESERVAS_MES } from '../landing/founding-gratis.ts';
 import { TRIAL_DIAS } from '../billing/trial.ts';
@@ -56,7 +58,7 @@ export function tarjetaDePlan(plan: Plan, o: { gratis: boolean; porPagar?: boole
       'Reservas, cobros y app para tu gente',
     ],
     pie: o.gratis
-      ? `Si pasás de ${GRATIS_RESERVAS_MES} reservas te avisamos, y tenés ${GRATIS_MARGEN_DIAS} días para elegir el plan de ${alMes('BASE')}. Cambiás de plan cuando quieras, en Configuración.`
+      ? `Si pasás de ${GRATIS_RESERVAS_MES} reservas te avisamos, y tenés ${GRATIS_MARGEN_DIAS} días para elegir el plan de ${alMes('BASE')}. ${FUNCIONES_DE_ESPANA ? `Podés subir de plan cuando quieras, en Configuración; para bajar, escribinos a ${LEGAL.emailSoporte}.` : 'Cambiás de plan cuando quieras, en Configuración.'}`
       : `Después, ${alMes('BASE')}. ${SIN_PERMANENCIA}`,
   };
 }

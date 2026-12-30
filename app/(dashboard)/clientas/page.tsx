@@ -28,16 +28,13 @@ import { Tarjeta, botonPrincipal, botonSecundario, campoCls } from '@/components
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { DialogoPlazaFija } from '@/components/plazas-fijas/dialogo-plaza-fija';
 import { textoClasesFijasGuardadas } from '@/lib/plazas-fijas-guardadas';
+import { etiquetaFija } from '@/lib/genero';
 import { EtiquetaFija } from '@/components/clientas/etiqueta-fija';
 import { clasesFijasPorClienta, compararPorClaseFija } from '@/lib/clientas/orden-clase-fija';
 import { ETIQUETA_GENERO, GENEROS, generoDe, trato, type Genero } from '@/lib/genero';
 import { EmptyState } from '@/components/ui/empty-state';
 import {
-  ListChecks, Search, Plus, Users,
-  ChevronUp, ChevronDown, ChevronsUpDown, Mail, Pencil,
-  AlertTriangle, CheckCircle2, Upload, X,
-  Tag, FileText, PenLine, ShieldCheck, Loader2,
-  CalendarPlus, CreditCard, Download, ArrowUpRight, SlidersHorizontal, MoreHorizontal,
+  ListChecks, Search, Plus, Users, ChevronUp, ChevronDown, ChevronsUpDown, Mail, Pencil, AlertTriangle, CheckCircle2, Upload, X, Tag, FileText, PenLine, ShieldCheck, Loader2, CalendarPlus, CreditCard, Download, ArrowUpRight, SlidersHorizontal, MoreHorizontal, CirclePlus, Ellipsis, Rows3, type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn, hoyEnEstudio } from '@/lib/utils';
@@ -61,6 +58,8 @@ import { colorDeAvatar as avatarColor, cuandoClase, fechaCorta, haceCuanto, mesY
 import { PastillaAviso, PastillaEstado, PastillaSeguimiento, PuntoEstado } from '@/components/clientas/piezas';
 import dynamic from 'next/dynamic';
 import { MenuAcciones, type AccionMenu } from '@/components/ui/menu-acciones';
+import { usePanelMovil } from '@/lib/panel/panel-movil';
+import { Aviso, BarraSeleccion, Boton, BotonCabecera, Buscador, Cabecera, Chips, Hoja, HojaAcciones, HojaElegir, Mosaico, Pantalla, FilaConBoton, Renglon, RenglonInterruptor, RenglonSelector, Sello, Tarjeta as TarjetaMovil, Vacio } from '@/components/movil/piezas';
 import { InteresadasYPruebas } from '@/components/clientas/interesadas-y-pruebas';
 import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { CamposExtraFields } from '@/components/socios/campos-extra-fields';
@@ -699,6 +698,11 @@ export default function Socios() {
   // Los que viven detrás del botón «Filtros» del móvil (el estado y la búsqueda se ven siempre).
   const nFiltrosPuestos = [filtroPlan, filtroEtiqueta, filtroMasEfectivo, segmentoAplicado, fFrecuencia, fConstancia, fSaldo].filter(Boolean).length;
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
+  const [ordenAbierto, setOrdenAbierto] = useState(false);
+  const [masAbierto, setMasAbierto] = useState(false);
+  const [columnasAbiertas, setColumnasAbiertas] = useState(false);
+  const [bloqueAbierto, setBloqueAbierto] = useState(false);
+  const formaMovil = usePanelMovil() && panelNuevo;
 
   // Una acción en bloque solo puede caer sobre clientas que se están viendo.
   // Antes la selección sobrevivía a un segmento o a un filtro: se marcaban 20,
@@ -1370,6 +1374,125 @@ export default function Socios() {
     </>
   );
 
+  // Las mismas piezas en la barra del ordenador y en la del teléfono (`usePanelMovil`), que solo las coloca de otra forma.
+  const pildorasEstado = (
+    <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+      <div data-tour="clientas-estados" className="inline-flex gap-1 rounded-full bg-muted p-1" role="radiogroup" aria-label="Estado">
+        {(['TODAS', ...ESTADOS_CLIENTA] as const)
+          .filter((e) => e === 'TODAS' || e === filtroEstado || (conteos?.[e] ?? 0) > 0 || e === 'ACTIVA')
+          .map((e) => {
+            const activo = filtroEstado === e;
+            const n = e === 'TODAS' ? conteos?.TOTAL : conteos?.[e];
+            return (
+              <button
+                key={e}
+                role="radio"
+                aria-checked={activo}
+                data-estado-filtro={e}
+                onClick={() => setFiltroEstado(e)}
+                className={cn(
+                  'zona-tactil inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors',
+                  activo ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {e !== 'TODAS' && <PuntoEstado estado={e} />}
+                {e === 'TODAS' ? 'Todas' : ETIQUETA_ESTADO[e]}
+                <span className="tabular-nums text-muted-foreground">{n ?? '—'}</span>
+              </button>
+            );
+          })}
+      </div>
+    </div>
+  );
+  const campoBuscar = (
+    <div data-clientas-buscar className="relative min-w-0 flex-1 sm:w-72 sm:flex-none lg:w-80">
+      <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden />
+      <input
+        ref={buscadorRef}
+        type="search"
+        placeholder="Buscar por nombre, email o teléfono"
+        aria-label="Buscar clientes"
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+        className="w-full min-h-11 rounded-xl border border-input bg-card pl-10 pr-10 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:text-[13.5px]"
+      />
+      {busqueda ? (
+        <button
+          onClick={() => setBusqueda('')}
+          aria-label="Borrar búsqueda"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:text-foreground"
+        >
+          <X size={15} />
+        </button>
+      ) : (
+        <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1.5 text-[11px] text-muted-foreground [@media(pointer:fine)]:inline">/</kbd>
+      )}
+    </div>
+  );
+  const selectores = (
+    <>
+      <SelectFiltro
+        etiqueta="Plan"
+        valor={filtroPlan}
+        onCambiar={setFiltroPlan}
+        opciones={planesFiltrables.map((p) => ({ valor: p.id, texto: p.nombre }))}
+        todos="Todos los planes"
+      />
+      {etiquetasDisponibles.length > 0 && (
+        <SelectFiltro
+          etiqueta="Etiqueta"
+          valor={filtroEtiqueta}
+          onCambiar={setFiltroEtiqueta}
+          opciones={etiquetasDisponibles.map((t) => ({ valor: t, texto: t }))}
+          todos="Todas las etiquetas"
+        />
+      )}
+      {/* P2.8: solo si el servidor dice que este estudio lo tiene encendido. */}
+      {filtrosNuevos && (
+        <>
+          <SelectFiltro
+            etiqueta="Frecuencia"
+            valor={filtroFrecuencia}
+            onCambiar={(v) => setFiltroFrecuencia(v as Frecuencia | '')}
+            opciones={OPCIONES_FRECUENCIA.map((o) => ({ valor: o.id, texto: o.texto }))}
+            todos="Cualquiera"
+          />
+          <SelectFiltro
+            etiqueta="Constancia"
+            valor={filtroConstancia}
+            onCambiar={(v) => setFiltroConstancia(v as Constancia | '')}
+            opciones={OPCIONES_CONSTANCIA.map((o) => ({ valor: o.id, texto: o.texto }))}
+            todos="Cualquiera"
+          />
+          <SelectFiltro
+            etiqueta="Le quedan"
+            valor={filtroSaldo}
+            onCambiar={(v) => setFiltroSaldo(v as TramoSaldo | '')}
+            opciones={OPCIONES_SALDO.map((o) => ({ valor: o.id, texto: o.texto }))}
+            todos="Cualquiera"
+          />
+        </>
+      )}
+      <SelectFiltro
+        etiqueta="Más filtros"
+        valor={filtroMasEfectivo}
+        onCambiar={(v) => setFiltroMas(v as FiltroMas)}
+        opciones={[...FILTROS_MAS, ...(filtrosNuevos ? FILTROS_MAS_NUEVOS : [])].map((f) => ({ valor: f.id, texto: f.label }))}
+        todos="Sin más filtros"
+      />
+    </>
+  );
+  const segmentos = gestionaClientas && (
+    <ConstructorSegmentos
+      segmentos={segmentosClientes}
+      camposPersonalizados={camposPersonalizados}
+      onCrear={addSegmentoCliente}
+      onActualizar={(id, changes) => updateSegmentoCliente(id, changes)}
+      onEliminar={deleteSegmentoCliente}
+      onAplicar={(seg) => { setSegmentoAplicado(seg); setSelected(new Set()); }}
+    />
+  );
+
   function abrirClienta(id: string, e?: MouseEvent) {
     if (seleccionando) { e?.preventDefault(); toggleSelect(id); return; }
     // ⌘/Ctrl/Mayús-clic: lo hace el propio enlace (pestaña o ventana nueva).
@@ -1456,9 +1579,899 @@ export default function Socios() {
     );
   }
 
+  const interesadasYPruebas = (
+    <InteresadasYPruebas
+      consultas={consultasNuevas}
+      cargandoConsultas={consultasNuevasCargando}
+      errorConsultas={consultasConError}
+      consultasSinCargar={consultasSinCargar}
+      estados={estados.porSocio}
+      hoyISO={hoyISO}
+      puedeGestionar={gestionaClientas}
+      onAbrirClienta={(id) => router.push(`/clientas/${id}`)}
+      onDarDeAlta={(c: ConsultaContacto) => {
+        const [nombre = '', ...apellidos] = c.nombre.trim().split(/\s+/);
+        setForm({ ...emptyForm(), nombre, apellidos: apellidos.join(' '), email: c.email ?? '', telefono: c.telefono ?? '' });
+        setConsultaEnAlta(c.id);
+        setShowForm('nueva');
+      }}
+      onRecargar={() => setRecargaConsultas((n) => n + 1)}
+    />
+  );
+  // Las ventanas son las mismas en el ordenador y en el teléfono.
+  const ventanas = (
+    <>
+      {/* ── Modal: Nueva / Editar clienta ─────────────────────────────────────── */}
+      <MarcoFormulario
+        open={showForm !== null}
+        onClose={resetModal}
+        etiqueta={showForm === 'nueva' ? 'Nuevo cliente' : 'Editar cliente'}
+        miga="Clientes"
+        titulo={showForm === 'nueva' ? 'Nuevo cliente' : 'Editar cliente'}
+        descripcion={showForm === 'nueva' ? 'Sus datos, su plan y su aceptación, en un solo paso.' : 'Cambiá sus datos de contacto y su ficha.'}
+        errorGuardar={errorGuardar}
+        atajo={showForm === 'nueva' ? 'crear' : 'guardar'}
+        onAtajo={() => {
+          if (guardando || !form.nombre || (!altaMinima && !form.apellidos) || (showForm === 'nueva' && (!aceptado || (exigeMayorDeEdad && !edadConfirmada)))) return;
+          void (showForm === 'nueva' ? handleCrear() : handleEditar());
+        }}
+        aside={
+          <section data-slot="card" className="rounded-2xl bg-card p-4 sm:p-5" aria-label="Vista previa">
+            <h3 className="mb-3 text-[13px] font-semibold leading-5 text-foreground">Su ficha</h3>
+            <div className="flex items-center gap-3 rounded-xl bg-[var(--pn-superficie-2,var(--muted))] p-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-[14px] font-semibold text-primary-foreground" aria-hidden="true">
+                {((form.nombre.trim()[0] ?? '') + (form.apellidos.trim()[0] ?? '')).toUpperCase() || '?'}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[14px] font-semibold leading-5 text-foreground">{`${form.nombre} ${form.apellidos}`.trim() || 'Nombre y apellidos'}</p>
+                <p className="truncate text-[12px] leading-4 text-muted-foreground">{form.email.trim() || 'Sin correo todavía'}</p>
+                <p className="truncate text-[12px] leading-4 text-muted-foreground">{form.telefono.trim() || 'Sin teléfono'}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-[12px] leading-4 text-muted-foreground">
+              {showForm === 'nueva'
+                ? 'Sin correo no entra a la app ni recibe avisos hasta que se lo pongas en su ficha.'
+                : 'Los cambios se ven en su ficha al guardar.'}
+            </p>
+          </section>
+        }
+        pie={
+          <>
+            <button type="button" onClick={resetModal} className={cn(botonSecundario, 'sm:flex-none')}>
+              Cancelar
+            </button>
+            <button
+              type="button"
+              onClick={showForm === 'nueva' ? handleCrear : handleEditar}
+              disabled={guardando || !form.nombre || (!altaMinima && !form.apellidos) || (showForm === 'nueva' && (!aceptado || (exigeMayorDeEdad && !edadConfirmada)))}
+              className={cn(botonPrincipal, 'sm:flex-none')}
+            >
+              {guardando && <Loader2 size={14} className="animate-spin" />}
+              {guardando
+                ? 'Guardando…'
+                : showForm === 'nueva'
+                  ? (firma.trim() ? 'Crear cliente y firmar' : 'Crear cliente')
+                  : 'Guardar cambios'}
+            </button>
+          </>
+        }
+      >
+
+          {/* ── Datos de la clienta ───
+              Alta en UN paso (evaluación del 13-sep): datos, aceptación y firma
+              en la misma pantalla. Antes eran dos («Datos» → «Contrato») y con la
+              alumna delante en recepción el segundo se hacía largo. */}
+          {(showForm === 'editar' || showForm === 'nueva') && (
+            <>
+              <Tarjeta titulo="Datos del cliente">
+              {/* P2 (auditoría de producto): el panel es `w-full` por debajo de
+                  `lg` (components/ui/dashboard-drawer.tsx) — a 375px de ancho
+                  esto cramaba dos campos en ~170px cada uno. Mismo patrón
+                  `sm:` que ya usa el grid de campos personalizados, dos pasos
+                  más abajo en este mismo formulario. */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <FF label="Nombre" required>
+                  <input
+                    className={campoCls}
+                    placeholder="Laura"
+                    value={form.nombre}
+                    onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
+                  />
+                </FF>
+                <FF label="Apellidos" required={!altaMinima}>
+                  <input
+                    className={campoCls}
+                    placeholder="Martínez García"
+                    value={form.apellidos}
+                    onChange={(e) => setForm((f) => ({ ...f, apellidos: e.target.value }))}
+                  />
+                </FF>
+              </div>
+              <FF label="Género" description="Solo cambia cómo se escribe en el panel: «cliente fijo» o «cliente fijo», «cliente» o «alumno». Sin indicar se escribe en femenino.">
+                <select
+                  className={campoCls}
+                  value={form.genero}
+                  onChange={(e) => setForm((f) => ({ ...f, genero: generoDe(e.target.value) ?? '' }))}
+                >
+                  <option value="">Sin indicar</option>
+                  {GENEROS.map((g) => (
+                    <option key={g} value={g}>{ETIQUETA_GENERO[g]}</option>
+                  ))}
+                </select>
+              </FF>
+              {/* Opcional (evaluación del 13-sep): con la alumna delante en
+                  recepción no siempre hay correo, y sin él no se podía darla de
+                  alta. Sin email no entra al portal ni recibe correos hasta que
+                  se le ponga uno en su ficha. */}
+              <FF label="Email (opcional)" description="Con esto entra al portal y recibe recordatorios y facturas. Si no lo tenés ahora, dejalo vacío y agregalo después en su ficha.">
+                <input
+                  type="email"
+                  className={campoCls}
+                  placeholder="laura@ejemplo.com"
+                  value={form.email}
+                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                />
+              </FF>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <FF label="Teléfono" description="Para avisos por WhatsApp, si el estudio los tiene activados.">
+                  <input
+                    className={campoCls}
+                    placeholder={TELEFONO_EJEMPLO}
+                    value={form.telefono}
+                    onChange={(e) => setForm((f) => ({ ...f, telefono: e.target.value }))}
+                  />
+                </FF>
+                {veDatosPrivados && (
+                  <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`} description="Solo hace falta si vas a facturarle. Se puede agregar más adelante.">
+                    <input
+                      className={campoCls}
+                      placeholder="30123456"
+                      value={form.nif}
+                      onChange={(e) => setForm((f) => ({ ...f, nif: e.target.value }))}
+                    />
+                  </FF>
+                )}
+              </div>
+              {camposPersonalizados.some(c => c.activo) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                  <CamposExtraFields
+                    campos={camposPersonalizados}
+                    values={form.camposExtra}
+                    onChange={(id, v) => setForm(f => ({ ...f, camposExtra: { ...f.camposExtra, [id]: v } }))}
+                    inputClassName={campoCls}
+                  />
+                </div>
+              )}
+              </Tarjeta>
+              {/* Elegir plan aquí genera la primera factura: es dinero, no alta.
+                  El manager da de alta clientas pero no cobra, así que ve el
+                  formulario sin este campo. */}
+              {mueveDinero && (<Tarjeta titulo="Plan y cobro">
+              <FF label="Plan / Tarifa" description={(() => {
+                const base = 'Le crea su plan y su primer recibo. Vos decís si ya te lo ha pagado.';
+                // Cobro proporcional: se dice ANTES de guardar lo que se le va a cobrar y por qué.
+                if (showForm !== 'nueva' || studio?.cobroProporcionalAltaActivo !== true) return base;
+                const plan = planesTarifa.find(p => p.id === form.planId);
+                const pr = plan ? prorrateoDeAlta(plan, hoyEnEstudio(), studio?.cobroProporcionalDiasMinimos) : null;
+                if (!plan || !pr || pr.mesCompleto) return base;
+                return `${base} ${pr.frase}`;
+              })()}>
+                <select
+                  className={cn(campoCls, 'appearance-none')}
+                  value={form.planId}
+                  onChange={(e) => setForm((f) => ({ ...f, planId: e.target.value }))}
+                >
+                  <option value="">Sin plan</option>
+                  {/* El que ya tiene sale siempre, aunque no se pueda asignar de nuevo: sin él, al editar decía «Sin plan». */}
+                  {planesTarifa.filter((p) => asignableEnPanel(p, studio) || p.id === form.planId).map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.nombre} · {conMoneda(p.precio)}
+                    </option>
+                  ))}
+                </select>
+              </FF>
+              {/* ¿Ya te ha pagado? Antes no se preguntaba: el recibo salía
+                  siempre COBRADO, sin método, y sumaba a los ingresos del mes
+                  dinero que no había entrado en el banco. */}
+              {form.planId && showForm === 'nueva' && (
+                <FF label="¿Ya te ha pagado?" description={emiteFacturas(studio?.modoFacturacion) ? 'Marca «Todavía no» y el recibo queda pendiente en Cobros. La factura se emite cuando lo cobres.' : 'Marca «Todavía no» y el recibo queda pendiente en Cobros.'}>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setForm((f) => ({ ...f, cobroPagado: false }))}
+                      aria-pressed={!form.cobroPagado}
+                      className={`rounded-lg border px-3 py-2 text-[13px] text-left transition-colors ${
+                        !form.cobroPagado
+                          ? 'border-foreground bg-foreground text-background font-medium'
+                          : 'border-border bg-card hover:bg-muted/40'
+                      }`}
+                    >
+                      Todavía no
+                      <span className="block text-[11px] opacity-70">Queda pendiente de cobro</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setForm((f) => ({ ...f, cobroPagado: true }))}
+                      aria-pressed={form.cobroPagado}
+                      className={`rounded-lg border px-3 py-2 text-[13px] text-left transition-colors ${
+                        form.cobroPagado
+                          ? 'border-foreground bg-foreground text-background font-medium'
+                          : 'border-border bg-card hover:bg-muted/40'
+                      }`}
+                    >
+                      Sí, ya está cobrado
+                      <span className="block text-[11px] opacity-70">Cuenta como ingreso de hoy</span>
+                    </button>
+                  </div>
+                  {form.cobroPagado && (
+                    <select
+                      className={cn(campoCls, 'mt-2')}
+                      aria-label="Cómo te lo ha pagado"
+                      value={form.cobroMetodo}
+                      onChange={(e) => setForm((f) => ({ ...f, cobroMetodo: e.target.value as Exclude<MetodoCobro, 'SEPA'> }))}
+                    >
+                      <option value="EFECTIVO">Efectivo</option>
+                      <option value="TARJETA">{FUNCIONES_DE_ESPANA ? 'Tarjeta (datáfono)' : 'Tarjeta (posnet)'}</option>
+                      <option value={METODO_MOVIL.metodo}>{METODO_MOVIL.etiqueta}</option>
+                      <option value="TRANSFERENCIA">Transferencia</option>
+                    </select>
+                  )}
+                </FF>
+              )}
+              {form.planId && showForm === 'nueva' && form.cobroPagado && (
+                <div className="flex items-center gap-2 px-3 py-2 bg-success/10 border border-success/20 rounded-lg">
+                  <CheckCircle2 size={14} className="text-success shrink-0" />
+                  <p className="text-[12px] text-success">
+                    Se emitirá su factura al completar la inscripción
+                  </p>
+                </div>
+              )}
+              </Tarjeta>)}
+            </>
+          )}
+
+          {/* ── Política de privacidad + contrato (mismo paso) ─── */}
+          {showForm === 'nueva' && (
+            <Tarjeta titulo="Aceptación y firma">
+              {/* El texto va PLEGADO: está a un clic para leerlo entero, pero no
+                  obliga a recorrerlo con la alumna delante. La aceptación sigue
+                  siendo obligatoria para crear la clienta. */}
+              <details className="group space-y-1.5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
+                    <FileText size={11} />
+                    Ver política de privacidad y condiciones
+                  </span>
+                  <ChevronDown size={14} className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
+                  {/* Aquí decía «Desplaza hasta el final ↓» y, al llegar,
+                      «Leído». No bloqueaba nada —la casilla nunca dependió del
+                      desplazamiento— pero con la alumna delante se leía como
+                      un paso obligatorio (evaluación del 13-sep). Y un «Leído»
+                      por mover la rueda no prueba que nadie lo haya leído. */}
+                </summary>
+                <div
+                  ref={contratoRef}
+                  className="mt-2 h-52 overflow-y-auto rounded-lg border border-border bg-muted p-3 text-[11px] text-foreground leading-relaxed whitespace-pre-wrap font-mono"
+                >
+                  {textoLegalCompleto(studioConfig)}
+                </div>
+              </details>
+
+              {/* Acceptance checkbox */}
+              <label className={cn(
+                'flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors',
+                aceptado ? 'border-success bg-success/10' : 'border-border bg-card hover:border-muted-foreground',
+              )}>
+                <input
+                  type="checkbox"
+                  checked={aceptado}
+                  onChange={(e) => setAceptado(e.target.checked)}
+                  className="mt-0.5 accent-success"
+                />
+                <span className="text-[12px] text-foreground leading-snug">
+                  He leído y acepto la política de privacidad y las condiciones del servicio del estudio
+                </span>
+              </label>
+
+              {exigeMayorDeEdad && (
+                <label className="flex items-start gap-2.5 p-3 rounded-lg border border-border bg-card cursor-pointer">
+                  <input type="checkbox" checked={edadConfirmada} onChange={(e) => setEdadConfirmada(e.target.checked)} className="mt-0.5 accent-success" />
+                  <span className="text-[12px] text-foreground leading-snug">
+                    Confirmo que esta persona tiene 18 años o más. El estudio no admite menores; es una confirmación del equipo, no se verifica ningún documento.
+                  </span>
+                </label>
+              )}
+
+              {/* Firma. Es OPCIONAL a propósito: si la clienta no está delante,
+                  obligar a firmar aquí significaba que el estudio tecleara su
+                  nombre por ella — y quedaba registrado como si hubiera firmado
+                  ella misma. Sin firma, la socia se crea igual y la firma se le
+                  pide la primera vez que entre a reservar. */}
+              {/* La firma es dato privado (M1 RGPD): un MANAGER no la recoge;
+                  la socia queda pendiente y firma ella al entrar a reservar. */}
+              {veDatosPrivados && (
+              <FF
+                label="Firma del cliente (opcional)"
+                description="Solo si está delante y firma ella. Si se ha anotado por teléfono, dejalo vacío: se lo pediremos cuando entre a reservar."
+              >
+                <div className="relative">
+                  <PenLine size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    className={inputCls + ' pl-8 font-medium italic'}
+                    placeholder="Nombre completo del cliente…"
+                    value={firma}
+                    onChange={(e) => setFirma(e.target.value)}
+                  />
+                </div>
+              </FF>
+              )}
+
+              {/* Resumen: dice exactamente qué se va a guardar y de quién. */}
+              {aceptado && (
+                firma.trim() ? (
+                  <div className="flex items-start gap-2 px-3 py-2.5 bg-success/10 border border-success/20 rounded-lg">
+                    <ShieldCheck size={14} className="text-success shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-[12px] font-semibold text-success">Firmado en el estudio</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                        Se guardará como firmado por <span className="font-medium text-foreground">{firma.trim()}</span>,
+                        recogido presencialmente por el estudio el{' '}
+                        {new Date().toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' })}.
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-start gap-2 px-3 py-2.5 bg-warning/10 border border-warning/20 rounded-lg">
+                    <FileText size={14} className="text-warning shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-[12px] font-semibold text-warning">Queda pendiente de firma</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                        El cliente se crea igualmente. Se le pedirá aceptar el contrato la primera vez
+                        que entre a reservar, y firmará ella.
+                      </p>
+                    </div>
+                  </div>
+                )
+              )}
+            </Tarjeta>
+          )}
+
+          {/* "Siguiente" se queda deshabilitado en silencio si falta algún
+              obligatorio (#865) — este aviso dice cuál, en vez de dejar que
+              el botón "no haga nada" sin explicación. */}
+          {showForm === 'nueva' && (!form.nombre || (!altaMinima && !form.apellidos) || !aceptado || (exigeMayorDeEdad && !edadConfirmada)) && (
+            <p className="px-1 text-[12px] leading-4 text-muted-foreground">
+              Falta {[!form.nombre && 'Nombre', (!altaMinima && !form.apellidos) && 'Apellidos', !aceptado && 'aceptar la política y las condiciones', exigeMayorDeEdad && !edadConfirmada && 'confirmar que tiene 18 años o más'].filter(Boolean).join(', ')} para crearla.
+            </p>
+          )}
+      </MarcoFormulario>
+
+      {/* ── Tras dar una cuota: ¿viene siempre a la misma clase? ─────────────── */}
+      <Dialog open={ofrecerPlazaFija !== null} onOpenChange={(open) => { if (!open) setOfrecerPlazaFija(null); }}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-semibold text-foreground">{panelNuevo ? '¿Asignar a un grupo?' : '¿Le das una clase fija?'}</DialogTitle>
+          </DialogHeader>
+          {ultimaOferta && (
+            <p className="text-sm text-muted-foreground mt-1">
+              {ultimaOferta.nombre} ya tiene «{ultimaOferta.plan}». Si viene cada semana a las mismas clases,
+              elegilas (una o varias): se le reservan solas, sin anotarla a mano.
+            </p>
+          )}
+          <div className="flex flex-col gap-2 pt-2">
+            <button
+              onClick={() => { setPlazaFijaPara(ofrecerPlazaFija?.socioId ?? null); setOfrecerPlazaFija(null); }}
+              className="w-full rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-brand-foreground"
+            >
+              {panelNuevo ? 'Asignar a un grupo' : 'Elegir sus clases'}
+            </button>
+            <button
+              onClick={() => setOfrecerPlazaFija(null)}
+              className="w-full rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+            >
+              Ahora no
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {plazaFijaPara && (
+        <DialogoPlazaFija
+          socioId={plazaFijaPara}
+          onClose={() => setPlazaFijaPara(null)}
+          onGuardada={(guardadas, movida) => {
+            setPlazaFijaPara(null);
+            setErrorFila(null);
+            setAvisoPlazaFija(textoClasesFijasGuardadas(guardadas, movida));
+          }}
+        />
+      )}
+
+      {/* ── Modal: Etiqueta en bloque ──────────────────────────────────────── */}
+      <Dialog open={showEtiqueta} onOpenChange={(open) => { if (!open) cerrarEtiqueta(); }}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="text-base font-semibold text-foreground">
+              Poner una etiqueta: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
+            </DialogTitle>
+          </DialogHeader>
+          {resultadoEtiqueta ? (
+            <div className="space-y-4 mt-2">
+              <p role="status" className="text-[13px] text-foreground">{resultadoEtiqueta}.</p>
+              <button onClick={cerrarEtiqueta} className="w-full min-h-10 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95">Cerrar</button>
+            </div>
+          ) : (
+            <div className="space-y-4 mt-2">
+              {etiquetasDisponibles.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {etiquetasDisponibles.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setEtiquetaBloque(t)}
+                      className={cn('rounded-full border px-3 py-1.5 text-[12.5px] font-medium', etiquetaBloque === t ? 'border-transparent bg-foreground text-background' : 'border-border bg-card text-foreground hover:bg-muted')}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <FF label="O escribí una nueva">
+                <input className={inputCls} value={etiquetaBloque} onChange={(e) => setEtiquetaBloque(e.target.value.slice(0, 40))} placeholder="Por ejemplo: Mañanas" />
+              </FF>
+              <div className="flex gap-2">
+                <button onClick={cerrarEtiqueta} disabled={aplicandoEtiqueta} className="flex-1 min-h-10 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40">Cancelar</button>
+                <button
+                  onClick={() => void handleEtiquetaBloque()}
+                  disabled={!etiquetaBloque.trim() || aplicandoEtiqueta}
+                  className="flex-1 min-h-10 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95"
+                >
+                  {aplicandoEtiqueta ? 'Poniendo…' : `Poner a ${selected.size}`}
+                </button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* ── Modal: Enviar acceso a la app (bulk) ────────────────────────────── */}
+      <Dialog open={showAcceso} onOpenChange={(open) => { if (!open) cerrarAcceso(); }}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="text-base font-semibold text-foreground">
+              Enviar el acceso a la app: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
+            </DialogTitle>
+          </DialogHeader>
+          {(() => {
+            const conEmail = socios.filter((s) => selected.has(s.id) && s.email).length;
+            const sinEmail = selected.size - conEmail;
+            return resultadoAcceso ? (
+              <div className="space-y-4 mt-2">
+                <p role="status" className="text-[13px] text-foreground">{resultadoAcceso}</p>
+                <button onClick={cerrarAcceso} className="w-full py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95">
+                  Cerrar
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4 mt-2">
+                <p className="text-[13px] text-muted-foreground text-pretty">
+                  Les llega el correo de bienvenida del estudio con el enlace para entrar en su app, sin contraseña.
+                  {sinEmail > 0 && <> <strong className="font-semibold text-foreground">{sinEmail} no tiene{sinEmail === 1 ? '' : 'n'} email</strong> y no lo recibirá{sinEmail === 1 ? '' : 'n'}.</>}
+                </p>
+                <div className="flex gap-2">
+                  <button onClick={cerrarAcceso} disabled={enviandoAcceso} className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40">
+                    Cancelar
+                  </button>
+                  <button
+                    onClick={() => void handleEnviarAcceso()}
+                    disabled={conEmail === 0 || enviandoAcceso}
+                    className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95"
+                  >
+                    {enviandoAcceso ? 'Enviando…' : `Enviar a ${conEmail}`}
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </DialogContent>
+      </Dialog>
+
+      {/* ── Modal: Asignar plan (bulk) ──────────────────────────────────────── */}
+      <Dialog
+        open={showAsignarPlan}
+        onOpenChange={(open) => { if (!open && !asignando) { setShowAsignarPlan(false); setAsignarPlanId(''); setErrorAsignar(null); } }}
+      >
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="text-base font-semibold text-foreground">
+              Cambiar plan: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-2">
+            <FF label="Plan / Tarifa">
+              <select
+                className={selectCls}
+                value={asignarPlanId}
+                disabled={asignando}
+                onChange={(e) => setAsignarPlanId(e.target.value)}
+              >
+                <option value="">Seleccioná un plan…</option>
+                {planesTarifa.filter((p) => asignableEnPanel(p, studio)).map((p) => (
+                  <option key={p.id} value={p.id}>{p.nombre} · {conMoneda(p.precio)}</option>
+                ))}
+              </select>
+            </FF>
+            {/* Lo que va a pasar con el dinero, ANTES de pulsar: asignar en bloque
+                son N ventas. No cobra en el momento (anota un recibo pendiente por
+                clienta, como `assignPlan`), y eso también hay que decirlo. */}
+            {(() => {
+              const p = planesTarifa.find(x => x.id === asignarPlanId);
+              if (!p) return null;
+              const n = selected.size;
+              const euros = (v: number) => `${conMoneda(Number.isInteger(v) ? v : v.toFixed(2).replace('.', ','))}`;
+              return (
+                <div className="rounded-xl bg-muted px-3.5 py-3 text-[12.5px] text-foreground space-y-1">
+                  {p.precio > 0 ? (
+                    <p>
+                      <strong className="font-semibold">Se anota{n === 1 ? '' : 'n'} {n} recibo{n === 1 ? '' : 's'} de {euros(p.precio)}{n > 1 ? ` (${euros(p.precio * n)} en total)` : ''}</strong> en «Quién me debe». {n === 1 ? 'No se cobra solo: lo cobrás vos o lo paga ella.' : 'No se cobran solos: los cobrás vos o los paga cada una.'}
+                    </p>
+                  ) : (
+                    <p>Es un plan gratis: no se anota ningún cobro.</p>
+                  )}
+                  {(p.matricula ?? 0) > 0 && (
+                    <p className="text-muted-foreground">A quien sea su primer plan en el estudio se le anota también la matrícula ({euros(p.matricula ?? 0)}), salvo que entre en una promoción de matrícula gratis.</p>
+                  )}
+                  <p className="text-muted-foreground">La cuota que tengan ahora se sustituye; los packs con sesiones se conservan.</p>
+                </div>
+              );
+            })()}
+            {errorAsignar && (
+              <p role="alert" className="text-[12.5px] text-destructive">{errorAsignar}</p>
+            )}
+            <div className="flex gap-2">
+              <button
+                onClick={() => { setShowAsignarPlan(false); setAsignarPlanId(''); setErrorAsignar(null); }}
+                disabled={asignando}
+                className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 transition-colors"
+              >
+                Cancelar
+              </button>
+              <button
+                onClick={handleAsignarPlan}
+                disabled={!asignarPlanId || asignando}
+                className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95 transition-colors"
+              >
+                {asignando ? 'Asignando…' : `Asignar a ${selected.size} cliente${selected.size !== 1 ? 's' : ''}`}
+              </button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ── Modal: Ampliar caducidad (bulk) ─────────────────────────────────── */}
+      <Dialog open={showAmpliar} onOpenChange={(open) => { if (!open && !ampliando) cerrarAmpliar(); }}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="text-base font-semibold text-foreground">
+              Ampliar caducidad: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
+            </DialogTitle>
+          </DialogHeader>
+          {resultadoAmpliar ? (
+            <div className="space-y-4 mt-2">
+              <p className="text-[13px] text-foreground">
+                {resultadoAmpliar.bonos === 0 && resultadoAmpliar.recuperaciones === 0
+                  ? 'No había ningún pack ni recuperación en vigor que ampliar.'
+                  : `Ampliados ${diasAmpliar} días: ${resultadoAmpliar.bonos} pack${resultadoAmpliar.bonos !== 1 ? 's' : ''} y ${resultadoAmpliar.recuperaciones} recuperaci${resultadoAmpliar.recuperaciones !== 1 ? 'ones' : 'ón'}.`}
+              </p>
+              <button
+                onClick={cerrarAmpliar}
+                className="w-full py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95 transition-colors"
+              >
+                Cerrar
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4 mt-2">
+              <FF label="Días a agregar">
+                <input
+                  type="number" min={1} max={365}
+                  className={inputCls}
+                  value={diasAmpliar}
+                  disabled={ampliando}
+                  onChange={(e) => setDiasAmpliar(Math.min(365, Math.max(1, Number(e.target.value) || 1)))}
+                />
+              </FF>
+              <p className="text-[12px] text-muted-foreground">
+                Se suman a los packs en vigor y a las recuperaciones sin usar. Las cuotas
+                mensuales no se tocan: su fecha marca el próximo cobro. Lo que ya haya
+                caducado no se recupera, así que ampliá antes de cerrar.
+              </p>
+              {errorAmpliar && <p className="text-[12.5px] text-destructive">{errorAmpliar}</p>}
+              <div className="flex gap-2">
+                <button
+                  onClick={cerrarAmpliar}
+                  disabled={ampliando}
+                  className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleAmpliarCaducidades}
+                  disabled={ampliando}
+                  className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95 transition-colors"
+                >
+                  {ampliando ? 'Ampliando…' : `Ampliar ${diasAmpliar} días`}
+                </button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* ── Modal: Consentimiento de marketing en lote ──────────────────────── */}
+      {/* Esta pantalla ANOTA un consentimiento ya obtenido, no lo crea: el art. 7
+          del RGPD exige que lo dé la interesada. De ahí las tres cosas que la
+          hacen distinta de un botón de confirmar cualquiera — el texto legal
+          exacto a la vista, la casilla de afirmación que desbloquea el botón, y
+          el recuento por separado de a quién NO se ha tocado. */}
+      <Dialog open={showConsentMkt} onOpenChange={(open) => { if (!open && !guardandoConsentMkt) cerrarConsentMkt(); }}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-base font-semibold text-foreground">
+              Consentimiento de marketing: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
+            </DialogTitle>
+          </DialogHeader>
+          {resultadoConsentMkt ? (
+            <div className="space-y-4 mt-2">
+              <p className="text-[13px] text-foreground">{resultadoConsentMkt}</p>
+              <button
+                onClick={cerrarConsentMkt}
+                className="w-full py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95 transition-colors"
+              >
+                Cerrar
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4 mt-2">
+              <p className="text-[13px] text-foreground">
+                Esto <strong>anota</strong> un consentimiento que ya te han dado: en mostrador,
+                en la hoja de alta, por escrito. No se lo pide a nadie: la ley exige que lo dé
+                el cliente, así que solo registralo si de verdad lo tenés.
+              </p>
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground mb-1.5">
+                  Texto que se guarda
+                </p>
+                <p className="text-[12px] leading-relaxed text-muted-foreground bg-muted/50 rounded-lg p-3 max-h-40 overflow-y-auto">
+                  {textoConsentimientoMarketing({ nombre: studio?.nombre })}
+                </p>
+              </div>
+              <p className="text-[12px] text-muted-foreground">
+                A quien ya lo tenga registrado no se le toca la fecha. Queda anotado como
+                registrado en mostrador, y cualquiera puede darse de baja desde el enlace de
+                cualquier email.
+              </p>
+              <label className="flex items-start gap-2 text-[12.5px] text-foreground cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={afirmadoConsentMkt}
+                  disabled={guardandoConsentMkt}
+                  onChange={(e) => setAfirmadoConsentMkt(e.target.checked)}
+                />
+                <span>
+                  Confirmo que <strong>cada una</strong> de estas {selected.size} cliente{selected.size !== 1 ? 's' : ''} me
+                  {selected.size !== 1 ? ' han' : ' ha'} dado este consentimiento.
+                </span>
+              </label>
+              {errorConsentMkt && <p className="text-[12.5px] text-destructive">{errorConsentMkt}</p>}
+              <div className="flex gap-2">
+                <button
+                  onClick={cerrarConsentMkt}
+                  disabled={guardandoConsentMkt}
+                  className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleRegistrarConsentimientoMkt}
+                  disabled={guardandoConsentMkt || !afirmadoConsentMkt}
+                  className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95 transition-colors"
+                >
+                  {guardandoConsentMkt ? 'Registrando…' : 'Registrar'}
+                </button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+  const vigilaUrl = <Suspense fallback={null}><VistaDeLaUrl nombre="vista" onValor={v => { setVista(v === 'interesadas' ? 'interesadas' : 'clientas'); setAbierta(null); setSelected(new Set()); setSeleccionando(false); }} /></Suspense>;
+
+  if (formaMovil) {
+    const irAVista = (id: 'clientas' | 'interesadas') => () => { setVista(id); setSelected(new Set()); setSeleccionando(false); };
+    const opcion = (o: { id: string; texto: string }) => ({ valor: o.id, texto: o.texto });
+    const datosDeFila = (s: Socio, f: ReturnType<typeof fila>): ReactNode[] => [
+      f.ps.plan ?? (f.ps.detalle || 'Sin plan'),
+      f.ps.plan && f.ps.detalle,
+      sortKey === 'clase_fija' ? clasesFijas.get(s.id) && <span data-testid="clase-fija-horario">{clasesFijas.get(s.id)!.texto}</span> : null,
+      getLastVisit(s.id) ? `Vino ${ultimaTexto(s.id).toLowerCase()}` : 'Nunca ha venido',
+      proximaTexto(s.id) && `Próxima: ${proximaTexto(s.id)}`,
+      idsFijas.has(s.id) && <span data-testid="etiqueta-fija">{etiquetaFija(s.genero)}</span>,
+      f.seguimiento && hoyISO && <span data-mal={(f.seguimiento.venceEl ?? hoyISO) < hoyISO || undefined}>{f.seguimiento.titulo}</span>,
+      ...columnasExtra.map((c) => celdaExtra(c, s)).filter((t) => t !== '—'),
+    ];
+    return (
+      <Pantalla data-tour="clientas-lista">
+        {vigilaUrl}
+        <Cabecera
+          titulo={vista === 'clientas' ? 'Clientes' : 'Interesadas'} vista={vista}
+          vistas={[{ id: 'clientas', texto: 'Clientes', n: conteos?.TOTAL, alElegir: irAVista('clientas') }, { id: 'interesadas', texto: 'Interesados y pruebas', n: nInteresadas, alElegir: irAVista('interesadas') }]}
+        >
+          {gestionaClientas && (
+            <>
+              <BotonCabecera etiqueta="Nuevo cliente" Icono={CirclePlus} data-tour="clientas-nueva" onClick={abrirAlta} />
+              <BotonCabecera etiqueta="Más acciones" Icono={Ellipsis} aria-haspopup="dialog" onClick={() => setMasAbierto(true)} />
+            </>
+          )}
+        </Cabecera>
+        <HojaAcciones
+          abierta={masAbierto} titulo="Clientes" alCerrar={() => setMasAbierto(false)}
+          acciones={[
+            { texto: 'Nuevo cliente', icono: CirclePlus, alElegir: abrirAlta },
+            { texto: 'Importar clientes', nota: 'Desde un Excel o un CSV', icono: Upload, href: '/clientas/importar' },
+            ...(accionRespuestas.length > 0 ? [{ texto: 'Respuestas', nota: 'Lo que ha contestado cada cliente a tus preguntas', icono: ListChecks, href: '/clientas/respuestas' }] : []),
+            ...(vista === 'clientas' && lista.length > 0 ? [{ texto: 'Seleccionar varios', icono: CheckCircle2, alElegir: () => setSeleccionando(true) }] : []),
+            ...(filtrosNuevos && vista === 'clientas' ? [{ texto: 'Qué se ve en cada fila', nota: 'Teléfono, correo, constancia…', icono: Rows3, alElegir: () => setColumnasAbiertas(true) }] : []),
+          ]}
+        />
+        {errorFila && <Aviso tono="amarillo" alCerrar={() => setErrorFila(null)}><b>{errorFila}</b></Aviso>}
+        {avisoPlazaFija && <Aviso alCerrar={() => setAvisoPlazaFija(null)}>{avisoPlazaFija}</Aviso>}
+        {!sinNingunaNueva && vista === 'clientas' && <CifrasClientas movil estados={estados} verFinanzas={puedeVerFinanzas(rol)} irACobros={puedeVer(rol, '/cobros')} activa={cifraActiva} onCifra={alPulsarCifra} />}
+        {vista === 'clientas' && gestionaClientas && dataLoaded && <FichasPorUnir puede />}
+        {vista === 'clientas' && gestionaClientas && studio?.id && dataLoaded && estados.listo && sinCorreo.avisar && !sinNingunaNueva && (
+          <AvisoSinCorreo studioId={studio.id} n={sinCorreo.ids.size} onVer={() => { setFiltroEstado('TODAS'); setFiltroMas('sin_correo'); }} />
+        )}
+        {gestionaClientas && <SolicitudesDerechosPendientes />}
+
+        {vista === 'interesadas' ? interesadasYPruebas : sinNingunaNueva ? (
+          <Vacio
+            titulo={altaNuevaPropia ? 'Aún no tenés clientes' : 'Da de alta a tu primer cliente'}
+            accion={gestionaClientas && (
+              <div className="mv-botones">
+                <Boton tono="negro" onClick={abrirAlta}>Agregar mi primer cliente</Boton>
+                {puedeVer(rol, '/migracion') && <Boton onClick={() => router.push('/migracion')}>Traelas de tu programa anterior</Boton>}
+              </div>
+            )}
+          >
+            Acá tendrás a cada cliente con su plan, lo que le queda y cuándo vino por última vez.{altaNuevaPropia && ' Compartí tu enlace y se dan de alta solas al reservar.'}
+          </Vacio>
+        ) : (
+          <>
+            <Buscador valor={busqueda} alCambiar={setBusqueda} etiqueta="Buscar clientes" alOrdenar={() => setOrdenAbierto(true)} alFiltrar={() => setFiltrosAbiertos(true)} puestos={nFiltrosPuestos} />
+            <Chips
+              etiqueta="Estado" data-tour="clientas-estados" activo={filtroEstado} alElegir={(e) => setFiltroEstado(e as FiltroEstado)}
+              chips={(['TODAS', ...ESTADOS_CLIENTA] as const).filter((e) => e === 'TODAS' || e === filtroEstado || (conteos?.[e] ?? 0) > 0 || e === 'ACTIVA').map((e) => ({ id: e, texto: e === 'TODAS' ? 'Todas' : ETIQUETA_ESTADO[e], n: e === 'TODAS' ? undefined : conteos?.[e] }))}
+            />
+            {(segmentoAplicado || nFiltrosPuestos > 0) && (
+              <p className="mv-texto-largo">{segmentoAplicado ? `Segmento «${segmentoAplicado.nombre}»` : nFiltrosPuestos === 1 ? '1 filtro puesto' : `${nFiltrosPuestos} filtros puestos`} · <button type="button" className="mv-enlace" onClick={limpiarFiltros}>Quitar filtros</button></p>
+            )}
+            {lista.length === 0 ? (
+              <Vacio
+                titulo={faltanDatosParaFiltrar ? 'Faltan datos para este filtro' : hayFiltrosActivos ? 'Nadie cumple estos filtros' : 'Aún no hay clientes'}
+                accion={hayFiltrosActivos ? <Boton onClick={limpiarFiltros}>Quitar filtros</Boton> : gestionaClientas && <Boton tono="negro" onClick={abrirAlta}>Agregar primer cliente</Boton>}
+              >
+                {faltanDatosParaFiltrar
+                  ? 'No se han podido cargar todas sus clases o sus planes, y sin ellos este filtro no puede decir quién lo cumple. Recargá la página o quitá el filtro.'
+                  : hayFiltrosActivos ? 'Probá con otros filtros, o quitalos para ver a todas.' : 'Agregá tu primer cliente o traelas de tu programa anterior.'}
+              </Vacio>
+            ) : (
+              <>
+                {seleccionando && (
+                  <div className="mv-pie-lista"><span aria-live="polite">{lista.length === 1 ? '1 cliente' : `${lista.length} clientes`}</span><button type="button" className="mv-enlace" onClick={toggleSelectAll}>{allSelected ? 'Quitar todos' : 'Seleccionar todos'}</button></div>
+                )}
+                <div role="list" aria-label="Clientes">
+                  {listaVisible.map((s, i) => {
+                    const f = fila(s, i);
+                    const nombre = `${s.nombre} ${s.apellidos}`.trim();
+                    const marcada = selected.has(s.id);
+                    const salud = semaforoParaMostrar.get(s.id);
+                    return (
+                      <div key={s.id} role="listitem">
+                        <FilaConBoton
+                          data-fila-clienta={s.id} href={`/clientas/${s.id}`} alPulsar={(e) => abrirClienta(s.id, e)} marcada={seleccionando ? marcada : undefined}
+                          mosaico={<Mosaico nombre={nombre} marcado={seleccionando && marcada} />}
+                          titulo={<>{salud && <i className="mv-punto" style={{ background: SEMAFORO_META[salud].color }} aria-hidden />}{nombre}</>}
+                          datos={datosDeFila(s, f)}
+                          abajo={!seleccionando && mueveDinero && hoyISO && <BotonMarcarPagado socioId={s.id} nombre={nombre} hoyISO={hoyISO} onError={setErrorFila} />}
+                          sello={f.aviso
+                            ? <Sello tono={f.atendido ? undefined : f.aviso.dinero ? 'rosa' : 'amarillo'}>{f.aviso.etiqueta}{f.atendido && ' · hablado'}</Sello>
+                            : f.estado && f.estado.estado !== 'ACTIVA' && <Sello tono={f.estado.estado === 'SIN_RENOVAR' ? 'amarillo' : f.estado.estado === 'DE_PRUEBA' ? 'azul' : undefined}>{ETIQUETA_ESTADO[f.estado.estado]}</Sello>}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mv-pie-lista"><span>Mostrando {listaVisible.length} de {lista.length}{lista.length !== socios.length ? ` (de ${socios.length})` : ''} clientes</span></div>
+                {visibles < lista.length && <Boton onClick={() => setVisibles((v) => v + PAGE)}>Ver {Math.min(PAGE, lista.length - visibles)} más</Boton>}
+              </>
+            )}
+            {hoyISO && <div className="mv-hueco"><GraficaAltas socios={socios} hoy={hoyISO} href={null} /></div>}
+
+            <HojaElegir abierta={ordenAbierto} titulo="Ordenar" opciones={SORT_OPTIONS.map((o) => ({ id: o.key, texto: o.label }))} valor={sortKey} alElegir={setSortKey} alCerrar={() => setOrdenAbierto(false)}>
+              <p className="mv-grupo">Sentido</p>
+              <Chips etiqueta="Sentido" chips={[{ id: 'asc', texto: 'De menor a mayor' }, { id: 'desc', texto: 'De mayor a menor' }]} activo={sortDir} alElegir={(d) => setSortDir(d as SortDir)} />
+            </HojaElegir>
+            <Hoja grande abierta={filtrosAbiertos} titulo="Filtrar" alCerrar={() => setFiltrosAbiertos(false)}>
+              <TarjetaMovil rayas>
+                <RenglonSelector texto="Plan" vacio="Todos" valor={filtroPlan} alCambiar={setFiltroPlan} opciones={planesFiltrables.map((p) => ({ valor: p.id, texto: p.nombre }))} />
+                {etiquetasDisponibles.length > 0 && <RenglonSelector texto="Etiqueta" vacio="Todas" valor={filtroEtiqueta} alCambiar={setFiltroEtiqueta} opciones={etiquetasDisponibles.map((t) => ({ valor: t, texto: t }))} />}
+                {filtrosNuevos && (
+                  <>
+                    <RenglonSelector texto="Frecuencia" vacio="Cualquiera" valor={filtroFrecuencia} alCambiar={(v) => setFiltroFrecuencia(v as Frecuencia | '')} opciones={OPCIONES_FRECUENCIA.map(opcion)} />
+                    <RenglonSelector texto="Constancia" vacio="Cualquiera" valor={filtroConstancia} alCambiar={(v) => setFiltroConstancia(v as Constancia | '')} opciones={OPCIONES_CONSTANCIA.map(opcion)} />
+                    <RenglonSelector texto="Le quedan" vacio="Cualquiera" valor={filtroSaldo} alCambiar={(v) => setFiltroSaldo(v as TramoSaldo | '')} opciones={OPCIONES_SALDO.map(opcion)} />
+                  </>
+                )}
+                <RenglonSelector texto="Más filtros" vacio="Ninguno" valor={filtroMasEfectivo} alCambiar={(v) => setFiltroMas(v as FiltroMas)} opciones={[...FILTROS_MAS, ...(filtrosNuevos ? FILTROS_MAS_NUEVOS : [])].map((f) => ({ valor: f.id, texto: f.label }))} />
+              </TarjetaMovil>
+              {gestionaClientas && (
+                <TarjetaMovil rayas>
+                  <ConstructorSegmentos
+                    movil segmentos={segmentosClientes} camposPersonalizados={camposPersonalizados} onCrear={addSegmentoCliente} onEliminar={deleteSegmentoCliente}
+                    onActualizar={(id, changes) => updateSegmentoCliente(id, changes)}
+                    onAplicar={(seg) => { setSegmentoAplicado(seg); setSelected(new Set()); setFiltrosAbiertos(false); }}
+                  />
+                  {segmentoAplicado && <Renglon texto={`Quitar «${segmentoAplicado.nombre}»`} flecha={false} derecha={<X size={18} aria-hidden />} alPulsar={() => { setSegmentoAplicado(null); setSelected(new Set()); }} />}
+                </TarjetaMovil>
+              )}
+              {(filtroEstado !== 'TODAS' || definicionesNuevas.length > 0) && (
+                <div data-testid="definiciones-filtros">
+                  {filtroEstado !== 'TODAS' && <p className="mv-texto-largo"><b>{ETIQUETA_ESTADO[filtroEstado]}:</b> {DEFINICION_ESTADO[filtroEstado]}</p>}
+                  {definicionesNuevas.map((d) => <p key={d.titulo} className="mv-texto-largo"><b>{d.titulo}:</b> {d.texto}</p>)}
+                </div>
+              )}
+              <div className="mv-botones">
+                {hayFiltrosActivos && <Boton onClick={limpiarFiltros}>Quitar filtros</Boton>}
+                <Boton tono="negro" onClick={() => setFiltrosAbiertos(false)}>{lista.length === 1 ? 'Ver 1 cliente' : `Ver ${lista.length} clientes`}</Boton>
+              </div>
+            </Hoja>
+            <Hoja abierta={columnasAbiertas} titulo="Qué se ve en cada fila" alCerrar={() => setColumnasAbiertas(false)}>
+              <TarjetaMovil>
+                {COLUMNAS_EXTRA.map((c) => (
+                  <RenglonInterruptor key={c.id} texto={c.titulo} valor={columnasElegidas.includes(c.id)} alCambiar={(si) => cambiarColumnas(COLUMNAS_EXTRA.map((x) => x.id).filter((x) => (x === c.id ? si : columnasElegidas.includes(x))))} />
+                ))}
+              </TarjetaMovil>
+            </Hoja>
+          </>
+        )}
+
+        {vista === 'clientas' && (seleccionando || selected.size > 0) && (
+          <BarraSeleccion etiqueta="Acciones con las seleccionadas" texto={selected.size === 0 ? 'Elegí clientes' : selected.size === 1 ? '1 cliente' : `${selected.size} clientes`}>
+            <button type="button" onClick={() => { setSelected(new Set()); setSeleccionando(false); }} aria-label="Quitar la selección"><X size={21} aria-hidden /></button>
+            <button type="button" disabled={selected.size === 0} aria-haspopup="dialog" aria-label="Acciones" onClick={() => setBloqueAbierto(true)}><Ellipsis size={22} aria-hidden /></button>
+          </BarraSeleccion>
+        )}
+        <HojaAcciones
+          abierta={bloqueAbierto} titulo={selected.size === 1 ? '1 cliente' : `${selected.size} clientes`} alCerrar={() => setBloqueAbierto(false)}
+          acciones={[
+            ...(gestionaClientas ? [
+              { texto: 'Poner una etiqueta', icono: Tag, alElegir: () => { setResultadoEtiqueta(null); setEtiquetaBloque(''); setShowEtiqueta(true); } },
+              { texto: 'Enviar acceso a la app', icono: Mail, alElegir: () => { setResultadoAcceso(null); setShowAcceso(true); } },
+              { texto: 'Exportar en CSV', icono: Download, alElegir: exportarSeleccionadas },
+            ] : []),
+            ...accionesBloqueMas.map((a) => ({ texto: a.texto, icono: a.icono as LucideIcon, alElegir: a.onClick })),
+          ]}
+        />
+        {ventanas}
+      </Pantalla>
+    );
+  }
+
   return (
     <div data-tour="clientas-lista" className="space-y-4 min-h-screen pb-24" style={{ backgroundColor: 'var(--background)' }}>
-      <Suspense fallback={null}><VistaDeLaUrl nombre="vista" onValor={v => { setVista(v === 'interesadas' ? 'interesadas' : 'clientas'); setAbierta(null); setSelected(new Set()); setSeleccionando(false); }} /></Suspense>
+      {vigilaUrl}
       {errorFila && (
         <p role="alert" className="flex items-start gap-2 p-2.5 rounded-lg bg-destructive/10 text-[12.5px] text-destructive">
           <AlertTriangle size={14} className="shrink-0 mt-0.5" />
@@ -1478,13 +2491,14 @@ export default function Socios() {
       <PageHeader
         className="max-sm:flex-row max-sm:items-start max-sm:justify-between"
         title="Clientes"
+        cuentas={{ '/clientas?vista=interesadas': nInteresadas }}
         description={conteos
           ? [
               `${conteos.ACTIVA} ${conteos.ACTIVA === 1 ? 'activa' : 'activas'}`,
               conteos.DE_PRUEBA > 0 && `${conteos.DE_PRUEBA} de prueba`,
               conteos.SIN_RENOVAR > 0 && `${conteos.SIN_RENOVAR} sin renovar`,
             ].filter(Boolean).join(' · ')
-          : 'Gestioná y haz seguimiento de todas tus clientes'}
+          : 'Gestioná y hacé seguimiento de todos tus clientes'}
         actions={
           panelNuevo ? (gestionaClientas ? accionesNuevas : null) :
           gestionaClientas ? (
@@ -1576,23 +2590,7 @@ export default function Socios() {
       {gestionaClientas && <SolicitudesDerechosPendientes />}
 
       {vista === 'interesadas' ? (
-        <InteresadasYPruebas
-          consultas={consultasNuevas}
-          cargandoConsultas={consultasNuevasCargando}
-          errorConsultas={consultasConError}
-          consultasSinCargar={consultasSinCargar}
-          estados={estados.porSocio}
-          hoyISO={hoyISO}
-          puedeGestionar={gestionaClientas}
-          onAbrirClienta={(id) => router.push(`/clientas/${id}`)}
-          onDarDeAlta={(c: ConsultaContacto) => {
-            const [nombre = '', ...apellidos] = c.nombre.trim().split(/\s+/);
-            setForm({ ...emptyForm(), nombre, apellidos: apellidos.join(' '), email: c.email ?? '', telefono: c.telefono ?? '' });
-            setConsultaEnAlta(c.id);
-            setShowForm('nueva');
-          }}
-          onRecargar={() => setRecargaConsultas((n) => n + 1)}
-        />
+        interesadasYPruebas
       ) : sinNingunaNueva ? (
         // Panel nuevo, sin ninguna clienta todavía: lo que tendrá aquí y cómo empezar.
         <PantallaVacia
@@ -1624,33 +2622,7 @@ export default function Socios() {
         // Panel nuevo: los estados en píldora segmentada, como el periodo de las
         // gráficas de la home; el punto de color de cada estado se queda.
         <div className="space-y-2">
-          <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-            <div data-tour="clientas-estados" className="inline-flex gap-1 rounded-full bg-muted p-1" role="radiogroup" aria-label="Estado">
-              {(['TODAS', ...ESTADOS_CLIENTA] as const)
-                .filter((e) => e === 'TODAS' || e === filtroEstado || (conteos?.[e] ?? 0) > 0 || e === 'ACTIVA')
-                .map((e) => {
-                  const activo = filtroEstado === e;
-                  const n = e === 'TODAS' ? conteos?.TOTAL : conteos?.[e];
-                  return (
-                    <button
-                      key={e}
-                      role="radio"
-                      aria-checked={activo}
-                      data-estado-filtro={e}
-                      onClick={() => setFiltroEstado(e)}
-                      className={cn(
-                        'zona-tactil inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors',
-                        activo ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
-                      )}
-                    >
-                      {e !== 'TODAS' && <PuntoEstado estado={e} />}
-                      {e === 'TODAS' ? 'Todas' : ETIQUETA_ESTADO[e]}
-                      <span className="tabular-nums text-muted-foreground">{n ?? '—'}</span>
-                    </button>
-                  );
-                })}
-            </div>
-          </div>
+          {pildorasEstado}
           {filtroEstado !== 'TODAS' && (
             <p className="text-[12.5px] text-muted-foreground text-pretty">
               <strong className="font-semibold text-foreground">{ETIQUETA_ESTADO[filtroEstado]}:</strong> {DEFINICION_ESTADO[filtroEstado]}
@@ -1697,29 +2669,7 @@ export default function Socios() {
           botón que dice cuántos hay puestos. En pantallas grandes, en la misma
           fila; ordenar ahí es pinchar en la cabecera de la columna. */}
       <div data-barra-filtros className="flex flex-wrap items-center gap-2">
-        <div data-clientas-buscar className="relative min-w-0 flex-1 sm:w-72 sm:flex-none lg:w-80">
-          <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden />
-          <input
-            ref={buscadorRef}
-            type="search"
-            placeholder="Buscar por nombre, email o teléfono"
-            aria-label="Buscar clientes"
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            className="w-full min-h-11 rounded-xl border border-input bg-card pl-10 pr-10 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:text-[13.5px]"
-          />
-          {busqueda ? (
-            <button
-              onClick={() => setBusqueda('')}
-              aria-label="Borrar búsqueda"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:text-foreground"
-            >
-              <X size={15} />
-            </button>
-          ) : (
-            <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1.5 text-[11px] text-muted-foreground [@media(pointer:fine)]:inline">/</kbd>
-          )}
-        </div>
+        {campoBuscar}
 
         <button
           type="button"
@@ -1740,55 +2690,7 @@ export default function Socios() {
         {/* Con los filtros nuevos (P2.8) el grupo se «disuelve» en la fila del
             buscador en pantallas anchas: si no, la barra pasaba a tres filas. */}
         <div className={cn('basis-full flex-wrap items-center gap-2', filtrosNuevos ? 'sm:contents' : 'sm:flex sm:basis-auto', filtrosAbiertos ? 'flex' : 'hidden')}>
-          <SelectFiltro
-            etiqueta="Plan"
-            valor={filtroPlan}
-            onCambiar={setFiltroPlan}
-            opciones={planesFiltrables.map((p) => ({ valor: p.id, texto: p.nombre }))}
-            todos="Todos los planes"
-          />
-          {etiquetasDisponibles.length > 0 && (
-            <SelectFiltro
-              etiqueta="Etiqueta"
-              valor={filtroEtiqueta}
-              onCambiar={setFiltroEtiqueta}
-              opciones={etiquetasDisponibles.map((t) => ({ valor: t, texto: t }))}
-              todos="Todas las etiquetas"
-            />
-          )}
-          {/* P2.8: solo si el servidor dice que este estudio lo tiene encendido. */}
-          {filtrosNuevos && (
-            <>
-              <SelectFiltro
-                etiqueta="Frecuencia"
-                valor={filtroFrecuencia}
-                onCambiar={(v) => setFiltroFrecuencia(v as Frecuencia | '')}
-                opciones={OPCIONES_FRECUENCIA.map((o) => ({ valor: o.id, texto: o.texto }))}
-                todos="Cualquiera"
-              />
-              <SelectFiltro
-                etiqueta="Constancia"
-                valor={filtroConstancia}
-                onCambiar={(v) => setFiltroConstancia(v as Constancia | '')}
-                opciones={OPCIONES_CONSTANCIA.map((o) => ({ valor: o.id, texto: o.texto }))}
-                todos="Cualquiera"
-              />
-              <SelectFiltro
-                etiqueta="Le quedan"
-                valor={filtroSaldo}
-                onCambiar={(v) => setFiltroSaldo(v as TramoSaldo | '')}
-                opciones={OPCIONES_SALDO.map((o) => ({ valor: o.id, texto: o.texto }))}
-                todos="Cualquiera"
-              />
-            </>
-          )}
-          <SelectFiltro
-            etiqueta="Más filtros"
-            valor={filtroMasEfectivo}
-            onCambiar={(v) => setFiltroMas(v as FiltroMas)}
-            opciones={[...FILTROS_MAS, ...(filtrosNuevos ? FILTROS_MAS_NUEVOS : [])].map((f) => ({ valor: f.id, texto: f.label }))}
-            todos="Sin más filtros"
-          />
+          {selectores}
           {/* Ordenar: en la tabla, también desde la cabecera de cada columna; «Clase fija»
               no tiene columna propia, así que este selector se ve en todas las pantallas. */}
           <div className="flex shrink-0 items-center gap-1">
@@ -1814,16 +2716,7 @@ export default function Socios() {
               gestiona). La RLS de segmentos_clientes también exige rol
               explícito (migr 20260820130000), este gate es defensa en
               profundidad, no la cerradura real. */}
-          {gestionaClientas && (
-            <ConstructorSegmentos
-              segmentos={segmentosClientes}
-              camposPersonalizados={camposPersonalizados}
-              onCrear={addSegmentoCliente}
-              onActualizar={(id, changes) => updateSegmentoCliente(id, changes)}
-              onEliminar={deleteSegmentoCliente}
-              onAplicar={(seg) => { setSegmentoAplicado(seg); setSelected(new Set()); }}
-            />
-          )}
+          {segmentos}
           {segmentoAplicado && (
             <button
               type="button"
@@ -2233,691 +3126,7 @@ export default function Socios() {
         </div>
       )}
 
-      {/* ── Modal: Nueva / Editar clienta ─────────────────────────────────────── */}
-      <MarcoFormulario
-        open={showForm !== null}
-        onClose={resetModal}
-        etiqueta={showForm === 'nueva' ? 'Nuevo cliente' : 'Editar cliente'}
-        miga="Clientes"
-        titulo={showForm === 'nueva' ? 'Nuevo cliente' : 'Editar cliente'}
-        descripcion={showForm === 'nueva' ? 'Sus datos, su plan y su aceptación, en un solo paso.' : 'Cambia sus datos de contacto y su ficha.'}
-        errorGuardar={errorGuardar}
-        atajo={showForm === 'nueva' ? 'crear' : 'guardar'}
-        onAtajo={() => {
-          if (guardando || !form.nombre || (!altaMinima && !form.apellidos) || (showForm === 'nueva' && (!aceptado || (exigeMayorDeEdad && !edadConfirmada)))) return;
-          void (showForm === 'nueva' ? handleCrear() : handleEditar());
-        }}
-        aside={
-          <section data-slot="card" className="rounded-2xl bg-card p-4 sm:p-5" aria-label="Vista previa">
-            <h3 className="mb-3 text-[13px] font-semibold leading-5 text-foreground">Su ficha</h3>
-            <div className="flex items-center gap-3 rounded-xl bg-[var(--pn-superficie-2,var(--muted))] p-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-[14px] font-semibold text-primary-foreground" aria-hidden="true">
-                {((form.nombre.trim()[0] ?? '') + (form.apellidos.trim()[0] ?? '')).toUpperCase() || '?'}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[14px] font-semibold leading-5 text-foreground">{`${form.nombre} ${form.apellidos}`.trim() || 'Nombre y apellidos'}</p>
-                <p className="truncate text-[12px] leading-4 text-muted-foreground">{form.email.trim() || 'Sin correo todavía'}</p>
-                <p className="truncate text-[12px] leading-4 text-muted-foreground">{form.telefono.trim() || 'Sin teléfono'}</p>
-              </div>
-            </div>
-            <p className="mt-3 text-[12px] leading-4 text-muted-foreground">
-              {showForm === 'nueva'
-                ? 'Sin correo no entra a la app ni recibe avisos hasta que se lo pongas en su ficha.'
-                : 'Los cambios se ven en su ficha al guardar.'}
-            </p>
-          </section>
-        }
-        pie={
-          <>
-            <button type="button" onClick={resetModal} className={cn(botonSecundario, 'sm:flex-none')}>
-              Cancelar
-            </button>
-            <button
-              type="button"
-              onClick={showForm === 'nueva' ? handleCrear : handleEditar}
-              disabled={guardando || !form.nombre || (!altaMinima && !form.apellidos) || (showForm === 'nueva' && (!aceptado || (exigeMayorDeEdad && !edadConfirmada)))}
-              className={cn(botonPrincipal, 'sm:flex-none')}
-            >
-              {guardando && <Loader2 size={14} className="animate-spin" />}
-              {guardando
-                ? 'Guardando…'
-                : showForm === 'nueva'
-                  ? (firma.trim() ? 'Crear cliente y firmar' : 'Crear cliente')
-                  : 'Guardar cambios'}
-            </button>
-          </>
-        }
-      >
-
-          {/* ── Datos de la clienta ───
-              Alta en UN paso (evaluación del 13-sep): datos, aceptación y firma
-              en la misma pantalla. Antes eran dos («Datos» → «Contrato») y con la
-              alumna delante en recepción el segundo se hacía largo. */}
-          {(showForm === 'editar' || showForm === 'nueva') && (
-            <>
-              <Tarjeta titulo="Datos del cliente">
-              {/* P2 (auditoría de producto): el panel es `w-full` por debajo de
-                  `lg` (components/ui/dashboard-drawer.tsx) — a 375px de ancho
-                  esto cramaba dos campos en ~170px cada uno. Mismo patrón
-                  `sm:` que ya usa el grid de campos personalizados, dos pasos
-                  más abajo en este mismo formulario. */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <FF label="Nombre" required>
-                  <input
-                    className={campoCls}
-                    placeholder="Laura"
-                    value={form.nombre}
-                    onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
-                  />
-                </FF>
-                <FF label="Apellidos" required={!altaMinima}>
-                  <input
-                    className={campoCls}
-                    placeholder="Martínez García"
-                    value={form.apellidos}
-                    onChange={(e) => setForm((f) => ({ ...f, apellidos: e.target.value }))}
-                  />
-                </FF>
-              </div>
-              <FF label="Género" description="Solo cambia cómo se escribe en el panel: «cliente fijo» o «cliente fijo», «cliente» o «alumno». Sin indicar se escribe en femenino.">
-                <select
-                  className={campoCls}
-                  value={form.genero}
-                  onChange={(e) => setForm((f) => ({ ...f, genero: generoDe(e.target.value) ?? '' }))}
-                >
-                  <option value="">Sin indicar</option>
-                  {GENEROS.map((g) => (
-                    <option key={g} value={g}>{ETIQUETA_GENERO[g]}</option>
-                  ))}
-                </select>
-              </FF>
-              {/* Opcional (evaluación del 13-sep): con la alumna delante en
-                  recepción no siempre hay correo, y sin él no se podía darla de
-                  alta. Sin email no entra al portal ni recibe correos hasta que
-                  se le ponga uno en su ficha. */}
-              <FF label="Email (opcional)" description="Con esto entra al portal y recibe recordatorios y facturas. Si no lo tenés ahora, dejalo vacío y agregalo después en su ficha.">
-                <input
-                  type="email"
-                  className={campoCls}
-                  placeholder="laura@ejemplo.com"
-                  value={form.email}
-                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                />
-              </FF>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <FF label="Teléfono" description="Para avisos por WhatsApp, si el estudio los tiene activados.">
-                  <input
-                    className={campoCls}
-                    placeholder={TELEFONO_EJEMPLO}
-                    value={form.telefono}
-                    onChange={(e) => setForm((f) => ({ ...f, telefono: e.target.value }))}
-                  />
-                </FF>
-                {veDatosPrivados && (
-                  <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`} description="Solo hace falta si vas a facturarle. Se puede agregar más adelante.">
-                    <input
-                      className={campoCls}
-                      placeholder="30123456"
-                      value={form.nif}
-                      onChange={(e) => setForm((f) => ({ ...f, nif: e.target.value }))}
-                    />
-                  </FF>
-                )}
-              </div>
-              {camposPersonalizados.some(c => c.activo) && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                  <CamposExtraFields
-                    campos={camposPersonalizados}
-                    values={form.camposExtra}
-                    onChange={(id, v) => setForm(f => ({ ...f, camposExtra: { ...f.camposExtra, [id]: v } }))}
-                    inputClassName={campoCls}
-                  />
-                </div>
-              )}
-              </Tarjeta>
-              {/* Elegir plan aquí genera la primera factura: es dinero, no alta.
-                  El manager da de alta clientas pero no cobra, así que ve el
-                  formulario sin este campo. */}
-              {mueveDinero && (<Tarjeta titulo="Plan y cobro">
-              <FF label="Plan / Tarifa" description={(() => {
-                const base = 'Le crea su plan y su primer recibo. Vos decís si ya te lo ha pagado.';
-                // Cobro proporcional: se dice ANTES de guardar lo que se le va a cobrar y por qué.
-                if (showForm !== 'nueva' || studio?.cobroProporcionalAltaActivo !== true) return base;
-                const plan = planesTarifa.find(p => p.id === form.planId);
-                const pr = plan ? prorrateoDeAlta(plan, hoyEnEstudio(), studio?.cobroProporcionalDiasMinimos) : null;
-                if (!plan || !pr || pr.mesCompleto) return base;
-                return `${base} ${pr.frase}`;
-              })()}>
-                <select
-                  className={cn(campoCls, 'appearance-none')}
-                  value={form.planId}
-                  onChange={(e) => setForm((f) => ({ ...f, planId: e.target.value }))}
-                >
-                  <option value="">Sin plan</option>
-                  {/* El que ya tiene sale siempre, aunque no se pueda asignar de nuevo: sin él, al editar decía «Sin plan». */}
-                  {planesTarifa.filter((p) => asignableEnPanel(p, studio) || p.id === form.planId).map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nombre} · {conMoneda(p.precio)}
-                    </option>
-                  ))}
-                </select>
-              </FF>
-              {/* ¿Ya te ha pagado? Antes no se preguntaba: el recibo salía
-                  siempre COBRADO, sin método, y sumaba a los ingresos del mes
-                  dinero que no había entrado en el banco. */}
-              {form.planId && showForm === 'nueva' && (
-                <FF label="¿Ya te ha pagado?" description={emiteFacturas(studio?.modoFacturacion) ? 'Marca «Todavía no» y el recibo queda pendiente en Cobros. La factura se emite cuando lo cobres.' : 'Marca «Todavía no» y el recibo queda pendiente en Cobros.'}>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setForm((f) => ({ ...f, cobroPagado: false }))}
-                      aria-pressed={!form.cobroPagado}
-                      className={`rounded-lg border px-3 py-2 text-[13px] text-left transition-colors ${
-                        !form.cobroPagado
-                          ? 'border-foreground bg-foreground text-background font-medium'
-                          : 'border-border bg-card hover:bg-muted/40'
-                      }`}
-                    >
-                      Todavía no
-                      <span className="block text-[11px] opacity-70">Queda pendiente de cobro</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setForm((f) => ({ ...f, cobroPagado: true }))}
-                      aria-pressed={form.cobroPagado}
-                      className={`rounded-lg border px-3 py-2 text-[13px] text-left transition-colors ${
-                        form.cobroPagado
-                          ? 'border-foreground bg-foreground text-background font-medium'
-                          : 'border-border bg-card hover:bg-muted/40'
-                      }`}
-                    >
-                      Sí, ya está cobrado
-                      <span className="block text-[11px] opacity-70">Cuenta como ingreso de hoy</span>
-                    </button>
-                  </div>
-                  {form.cobroPagado && (
-                    <select
-                      className={cn(campoCls, 'mt-2')}
-                      aria-label="Cómo te lo ha pagado"
-                      value={form.cobroMetodo}
-                      onChange={(e) => setForm((f) => ({ ...f, cobroMetodo: e.target.value as Exclude<MetodoCobro, 'SEPA'> }))}
-                    >
-                      <option value="EFECTIVO">Efectivo</option>
-                      <option value="TARJETA">{FUNCIONES_DE_ESPANA ? 'Tarjeta (datáfono)' : 'Tarjeta (posnet)'}</option>
-                      <option value={METODO_MOVIL.metodo}>{METODO_MOVIL.etiqueta}</option>
-                      <option value="TRANSFERENCIA">Transferencia</option>
-                    </select>
-                  )}
-                </FF>
-              )}
-              {form.planId && showForm === 'nueva' && form.cobroPagado && (
-                <div className="flex items-center gap-2 px-3 py-2 bg-success/10 border border-success/20 rounded-lg">
-                  <CheckCircle2 size={14} className="text-success shrink-0" />
-                  <p className="text-[12px] text-success">
-                    Se emitirá su factura al completar la inscripción
-                  </p>
-                </div>
-              )}
-              </Tarjeta>)}
-            </>
-          )}
-
-          {/* ── Política de privacidad + contrato (mismo paso) ─── */}
-          {showForm === 'nueva' && (
-            <Tarjeta titulo="Aceptación y firma">
-              {/* El texto va PLEGADO: está a un clic para leerlo entero, pero no
-                  obliga a recorrerlo con la alumna delante. La aceptación sigue
-                  siendo obligatoria para crear la clienta. */}
-              <details className="group space-y-1.5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
-                    <FileText size={11} />
-                    Ver política de privacidad y condiciones
-                  </span>
-                  <ChevronDown size={14} className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
-                  {/* Aquí decía «Desplaza hasta el final ↓» y, al llegar,
-                      «Leído». No bloqueaba nada —la casilla nunca dependió del
-                      desplazamiento— pero con la alumna delante se leía como
-                      un paso obligatorio (evaluación del 13-sep). Y un «Leído»
-                      por mover la rueda no prueba que nadie lo haya leído. */}
-                </summary>
-                <div
-                  ref={contratoRef}
-                  className="mt-2 h-52 overflow-y-auto rounded-lg border border-border bg-muted p-3 text-[11px] text-foreground leading-relaxed whitespace-pre-wrap font-mono"
-                >
-                  {textoLegalCompleto(studioConfig)}
-                </div>
-              </details>
-
-              {/* Acceptance checkbox */}
-              <label className={cn(
-                'flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors',
-                aceptado ? 'border-success bg-success/10' : 'border-border bg-card hover:border-muted-foreground',
-              )}>
-                <input
-                  type="checkbox"
-                  checked={aceptado}
-                  onChange={(e) => setAceptado(e.target.checked)}
-                  className="mt-0.5 accent-success"
-                />
-                <span className="text-[12px] text-foreground leading-snug">
-                  He leído y acepto la política de privacidad y las condiciones del servicio del estudio
-                </span>
-              </label>
-
-              {exigeMayorDeEdad && (
-                <label className="flex items-start gap-2.5 p-3 rounded-lg border border-border bg-card cursor-pointer">
-                  <input type="checkbox" checked={edadConfirmada} onChange={(e) => setEdadConfirmada(e.target.checked)} className="mt-0.5 accent-success" />
-                  <span className="text-[12px] text-foreground leading-snug">
-                    Confirmo que esta persona tiene 18 años o más. El estudio no admite menores; es una confirmación del equipo, no se verifica ningún documento.
-                  </span>
-                </label>
-              )}
-
-              {/* Firma. Es OPCIONAL a propósito: si la clienta no está delante,
-                  obligar a firmar aquí significaba que el estudio tecleara su
-                  nombre por ella — y quedaba registrado como si hubiera firmado
-                  ella misma. Sin firma, la socia se crea igual y la firma se le
-                  pide la primera vez que entre a reservar. */}
-              {/* La firma es dato privado (M1 RGPD): un MANAGER no la recoge;
-                  la socia queda pendiente y firma ella al entrar a reservar. */}
-              {veDatosPrivados && (
-              <FF
-                label="Firma del cliente (opcional)"
-                description="Solo si está delante y firma ella. Si se ha anotado por teléfono, dejalo vacío: se lo pediremos cuando entre a reservar."
-              >
-                <div className="relative">
-                  <PenLine size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input
-                    className={inputCls + ' pl-8 font-medium italic'}
-                    placeholder="Nombre completo del cliente…"
-                    value={firma}
-                    onChange={(e) => setFirma(e.target.value)}
-                  />
-                </div>
-              </FF>
-              )}
-
-              {/* Resumen: dice exactamente qué se va a guardar y de quién. */}
-              {aceptado && (
-                firma.trim() ? (
-                  <div className="flex items-start gap-2 px-3 py-2.5 bg-success/10 border border-success/20 rounded-lg">
-                    <ShieldCheck size={14} className="text-success shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-[12px] font-semibold text-success">Firmado en el estudio</p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">
-                        Se guardará como firmado por <span className="font-medium text-foreground">{firma.trim()}</span>,
-                        recogido presencialmente por el estudio el{' '}
-                        {new Date().toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' })}.
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex items-start gap-2 px-3 py-2.5 bg-warning/10 border border-warning/20 rounded-lg">
-                    <FileText size={14} className="text-warning shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-[12px] font-semibold text-warning">Queda pendiente de firma</p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">
-                        El cliente se crea igualmente. Se le pedirá aceptar el contrato la primera vez
-                        que entre a reservar, y firmará ella.
-                      </p>
-                    </div>
-                  </div>
-                )
-              )}
-            </Tarjeta>
-          )}
-
-          {/* "Siguiente" se queda deshabilitado en silencio si falta algún
-              obligatorio (#865) — este aviso dice cuál, en vez de dejar que
-              el botón "no haga nada" sin explicación. */}
-          {showForm === 'nueva' && (!form.nombre || (!altaMinima && !form.apellidos) || !aceptado || (exigeMayorDeEdad && !edadConfirmada)) && (
-            <p className="px-1 text-[12px] leading-4 text-muted-foreground">
-              Falta {[!form.nombre && 'Nombre', (!altaMinima && !form.apellidos) && 'Apellidos', !aceptado && 'aceptar la política y las condiciones', exigeMayorDeEdad && !edadConfirmada && 'confirmar que tiene 18 años o más'].filter(Boolean).join(', ')} para crearla.
-            </p>
-          )}
-      </MarcoFormulario>
-
-      {/* ── Tras dar una cuota: ¿viene siempre a la misma clase? ─────────────── */}
-      <Dialog open={ofrecerPlazaFija !== null} onOpenChange={(open) => { if (!open) setOfrecerPlazaFija(null); }}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-foreground">{panelNuevo ? '¿Asignar a un grupo?' : '¿Le das una clase fija?'}</DialogTitle>
-          </DialogHeader>
-          {ultimaOferta && (
-            <p className="text-sm text-muted-foreground mt-1">
-              {ultimaOferta.nombre} ya tiene «{ultimaOferta.plan}». Si viene cada semana a las mismas clases,
-              elegilas (una o varias): se le reservan solas, sin anotarla a mano.
-            </p>
-          )}
-          <div className="flex flex-col gap-2 pt-2">
-            <button
-              onClick={() => { setPlazaFijaPara(ofrecerPlazaFija?.socioId ?? null); setOfrecerPlazaFija(null); }}
-              className="w-full rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-brand-foreground"
-            >
-              {panelNuevo ? 'Asignar a un grupo' : 'Elegir sus clases'}
-            </button>
-            <button
-              onClick={() => setOfrecerPlazaFija(null)}
-              className="w-full rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
-            >
-              Ahora no
-            </button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {plazaFijaPara && (
-        <DialogoPlazaFija
-          socioId={plazaFijaPara}
-          onClose={() => setPlazaFijaPara(null)}
-          onGuardada={(guardadas, movida) => {
-            setPlazaFijaPara(null);
-            setErrorFila(null);
-            setAvisoPlazaFija(textoClasesFijasGuardadas(guardadas, movida));
-          }}
-        />
-      )}
-
-      {/* ── Modal: Etiqueta en bloque ──────────────────────────────────────── */}
-      <Dialog open={showEtiqueta} onOpenChange={(open) => { if (!open) cerrarEtiqueta(); }}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-foreground">
-              Poner una etiqueta: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
-            </DialogTitle>
-          </DialogHeader>
-          {resultadoEtiqueta ? (
-            <div className="space-y-4 mt-2">
-              <p role="status" className="text-[13px] text-foreground">{resultadoEtiqueta}.</p>
-              <button onClick={cerrarEtiqueta} className="w-full min-h-10 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95">Cerrar</button>
-            </div>
-          ) : (
-            <div className="space-y-4 mt-2">
-              {etiquetasDisponibles.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {etiquetasDisponibles.map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setEtiquetaBloque(t)}
-                      className={cn('rounded-full border px-3 py-1.5 text-[12.5px] font-medium', etiquetaBloque === t ? 'border-transparent bg-foreground text-background' : 'border-border bg-card text-foreground hover:bg-muted')}
-                    >
-                      {t}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <FF label="O escribe una nueva">
-                <input className={inputCls} value={etiquetaBloque} onChange={(e) => setEtiquetaBloque(e.target.value.slice(0, 40))} placeholder="Por ejemplo: Mañanas" />
-              </FF>
-              <div className="flex gap-2">
-                <button onClick={cerrarEtiqueta} disabled={aplicandoEtiqueta} className="flex-1 min-h-10 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40">Cancelar</button>
-                <button
-                  onClick={() => void handleEtiquetaBloque()}
-                  disabled={!etiquetaBloque.trim() || aplicandoEtiqueta}
-                  className="flex-1 min-h-10 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95"
-                >
-                  {aplicandoEtiqueta ? 'Poniendo…' : `Poner a ${selected.size}`}
-                </button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
-
-      {/* ── Modal: Enviar acceso a la app (bulk) ────────────────────────────── */}
-      <Dialog open={showAcceso} onOpenChange={(open) => { if (!open) cerrarAcceso(); }}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-foreground">
-              Enviar el acceso a la app: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
-            </DialogTitle>
-          </DialogHeader>
-          {(() => {
-            const conEmail = socios.filter((s) => selected.has(s.id) && s.email).length;
-            const sinEmail = selected.size - conEmail;
-            return resultadoAcceso ? (
-              <div className="space-y-4 mt-2">
-                <p role="status" className="text-[13px] text-foreground">{resultadoAcceso}</p>
-                <button onClick={cerrarAcceso} className="w-full py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95">
-                  Cerrar
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-4 mt-2">
-                <p className="text-[13px] text-muted-foreground text-pretty">
-                  Les llega el correo de bienvenida del estudio con el enlace para entrar en su app, sin contraseña.
-                  {sinEmail > 0 && <> <strong className="font-semibold text-foreground">{sinEmail} no tiene{sinEmail === 1 ? '' : 'n'} email</strong> y no lo recibirá{sinEmail === 1 ? '' : 'n'}.</>}
-                </p>
-                <div className="flex gap-2">
-                  <button onClick={cerrarAcceso} disabled={enviandoAcceso} className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40">
-                    Cancelar
-                  </button>
-                  <button
-                    onClick={() => void handleEnviarAcceso()}
-                    disabled={conEmail === 0 || enviandoAcceso}
-                    className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95"
-                  >
-                    {enviandoAcceso ? 'Enviando…' : `Enviar a ${conEmail}`}
-                  </button>
-                </div>
-              </div>
-            );
-          })()}
-        </DialogContent>
-      </Dialog>
-
-      {/* ── Modal: Asignar plan (bulk) ──────────────────────────────────────── */}
-      <Dialog
-        open={showAsignarPlan}
-        onOpenChange={(open) => { if (!open && !asignando) { setShowAsignarPlan(false); setAsignarPlanId(''); setErrorAsignar(null); } }}
-      >
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-foreground">
-              Cambiar plan: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
-            </DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4 mt-2">
-            <FF label="Plan / Tarifa">
-              <select
-                className={selectCls}
-                value={asignarPlanId}
-                disabled={asignando}
-                onChange={(e) => setAsignarPlanId(e.target.value)}
-              >
-                <option value="">Seleccioná un plan…</option>
-                {planesTarifa.filter((p) => asignableEnPanel(p, studio)).map((p) => (
-                  <option key={p.id} value={p.id}>{p.nombre} · {conMoneda(p.precio)}</option>
-                ))}
-              </select>
-            </FF>
-            {/* Lo que va a pasar con el dinero, ANTES de pulsar: asignar en bloque
-                son N ventas. No cobra en el momento (anota un recibo pendiente por
-                clienta, como `assignPlan`), y eso también hay que decirlo. */}
-            {(() => {
-              const p = planesTarifa.find(x => x.id === asignarPlanId);
-              if (!p) return null;
-              const n = selected.size;
-              const euros = (v: number) => `${conMoneda(Number.isInteger(v) ? v : v.toFixed(2).replace('.', ','))}`;
-              return (
-                <div className="rounded-xl bg-muted px-3.5 py-3 text-[12.5px] text-foreground space-y-1">
-                  {p.precio > 0 ? (
-                    <p>
-                      <strong className="font-semibold">Se anota{n === 1 ? '' : 'n'} {n} recibo{n === 1 ? '' : 's'} de {euros(p.precio)}{n > 1 ? ` (${euros(p.precio * n)} en total)` : ''}</strong> en «Quién me debe». {n === 1 ? 'No se cobra solo: lo cobrás vos o lo paga ella.' : 'No se cobran solos: los cobrás vos o los paga cada una.'}
-                    </p>
-                  ) : (
-                    <p>Es un plan gratis: no se anota ningún cobro.</p>
-                  )}
-                  {(p.matricula ?? 0) > 0 && (
-                    <p className="text-muted-foreground">A quien sea su primer plan en el estudio se le anota también la matrícula ({euros(p.matricula ?? 0)}), salvo que entre en una promoción de matrícula gratis.</p>
-                  )}
-                  <p className="text-muted-foreground">La cuota que tengan ahora se sustituye; los packs con sesiones se conservan.</p>
-                </div>
-              );
-            })()}
-            {errorAsignar && (
-              <p role="alert" className="text-[12.5px] text-destructive">{errorAsignar}</p>
-            )}
-            <div className="flex gap-2">
-              <button
-                onClick={() => { setShowAsignarPlan(false); setAsignarPlanId(''); setErrorAsignar(null); }}
-                disabled={asignando}
-                className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 transition-colors"
-              >
-                Cancelar
-              </button>
-              <button
-                onClick={handleAsignarPlan}
-                disabled={!asignarPlanId || asignando}
-                className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95 transition-colors"
-              >
-                {asignando ? 'Asignando…' : `Asignar a ${selected.size} cliente${selected.size !== 1 ? 's' : ''}`}
-              </button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* ── Modal: Ampliar caducidad (bulk) ─────────────────────────────────── */}
-      <Dialog open={showAmpliar} onOpenChange={(open) => { if (!open && !ampliando) cerrarAmpliar(); }}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-foreground">
-              Ampliar caducidad: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
-            </DialogTitle>
-          </DialogHeader>
-          {resultadoAmpliar ? (
-            <div className="space-y-4 mt-2">
-              <p className="text-[13px] text-foreground">
-                {resultadoAmpliar.bonos === 0 && resultadoAmpliar.recuperaciones === 0
-                  ? 'No había ningún pack ni recuperación en vigor que ampliar.'
-                  : `Ampliados ${diasAmpliar} días: ${resultadoAmpliar.bonos} pack${resultadoAmpliar.bonos !== 1 ? 's' : ''} y ${resultadoAmpliar.recuperaciones} recuperaci${resultadoAmpliar.recuperaciones !== 1 ? 'ones' : 'ón'}.`}
-              </p>
-              <button
-                onClick={cerrarAmpliar}
-                className="w-full py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95 transition-colors"
-              >
-                Cerrar
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-4 mt-2">
-              <FF label="Días a agregar">
-                <input
-                  type="number" min={1} max={365}
-                  className={inputCls}
-                  value={diasAmpliar}
-                  disabled={ampliando}
-                  onChange={(e) => setDiasAmpliar(Math.min(365, Math.max(1, Number(e.target.value) || 1)))}
-                />
-              </FF>
-              <p className="text-[12px] text-muted-foreground">
-                Se suman a los packs en vigor y a las recuperaciones sin usar. Las cuotas
-                mensuales no se tocan: su fecha marca el próximo cobro. Lo que ya haya
-                caducado no se recupera, así que ampliá antes de cerrar.
-              </p>
-              {errorAmpliar && <p className="text-[12.5px] text-destructive">{errorAmpliar}</p>}
-              <div className="flex gap-2">
-                <button
-                  onClick={cerrarAmpliar}
-                  disabled={ampliando}
-                  className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 transition-colors"
-                >
-                  Cancelar
-                </button>
-                <button
-                  onClick={handleAmpliarCaducidades}
-                  disabled={ampliando}
-                  className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95 transition-colors"
-                >
-                  {ampliando ? 'Ampliando…' : `Ampliar ${diasAmpliar} días`}
-                </button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
-
-      {/* ── Modal: Consentimiento de marketing en lote ──────────────────────── */}
-      {/* Esta pantalla ANOTA un consentimiento ya obtenido, no lo crea: el art. 7
-          del RGPD exige que lo dé la interesada. De ahí las tres cosas que la
-          hacen distinta de un botón de confirmar cualquiera — el texto legal
-          exacto a la vista, la casilla de afirmación que desbloquea el botón, y
-          el recuento por separado de a quién NO se ha tocado. */}
-      <Dialog open={showConsentMkt} onOpenChange={(open) => { if (!open && !guardandoConsentMkt) cerrarConsentMkt(); }}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-foreground">
-              Consentimiento de marketing: {selected.size} cliente{selected.size !== 1 ? 's' : ''}
-            </DialogTitle>
-          </DialogHeader>
-          {resultadoConsentMkt ? (
-            <div className="space-y-4 mt-2">
-              <p className="text-[13px] text-foreground">{resultadoConsentMkt}</p>
-              <button
-                onClick={cerrarConsentMkt}
-                className="w-full py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary hover:brightness-95 transition-colors"
-              >
-                Cerrar
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-4 mt-2">
-              <p className="text-[13px] text-foreground">
-                Esto <strong>anota</strong> un consentimiento que ya te han dado: en mostrador,
-                en la hoja de alta, por escrito. No se lo pide a nadie: la ley exige que lo dé
-                el cliente, así que solo registralo si de verdad lo tenés.
-              </p>
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground mb-1.5">
-                  Texto que se guarda
-                </p>
-                <p className="text-[12px] leading-relaxed text-muted-foreground bg-muted/50 rounded-lg p-3 max-h-40 overflow-y-auto">
-                  {textoConsentimientoMarketing({ nombre: studio?.nombre })}
-                </p>
-              </div>
-              <p className="text-[12px] text-muted-foreground">
-                A quien ya lo tenga registrado no se le toca la fecha. Queda anotado como
-                registrado en mostrador, y cualquiera puede darse de baja desde el enlace de
-                cualquier email.
-              </p>
-              <label className="flex items-start gap-2 text-[12.5px] text-foreground cursor-pointer">
-                <input
-                  type="checkbox"
-                  className="mt-0.5"
-                  checked={afirmadoConsentMkt}
-                  disabled={guardandoConsentMkt}
-                  onChange={(e) => setAfirmadoConsentMkt(e.target.checked)}
-                />
-                <span>
-                  Confirmo que <strong>cada una</strong> de estas {selected.size} cliente{selected.size !== 1 ? 's' : ''} me
-                  {selected.size !== 1 ? ' han' : ' ha'} dado este consentimiento.
-                </span>
-              </label>
-              {errorConsentMkt && <p className="text-[12.5px] text-destructive">{errorConsentMkt}</p>}
-              <div className="flex gap-2">
-                <button
-                  onClick={cerrarConsentMkt}
-                  disabled={guardandoConsentMkt}
-                  className="flex-1 py-2 rounded-xl text-[13px] font-medium border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 transition-colors"
-                >
-                  Cancelar
-                </button>
-                <button
-                  onClick={handleRegistrarConsentimientoMkt}
-                  disabled={guardandoConsentMkt || !afirmadoConsentMkt}
-                  className="flex-1 py-2 rounded-xl text-[13px] font-medium text-primary-foreground bg-primary disabled:opacity-40 hover:brightness-95 transition-colors"
-                >
-                  {guardandoConsentMkt ? 'Registrando…' : 'Registrar'}
-                </button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
-
+      {ventanas}
     </div>
   );
 }

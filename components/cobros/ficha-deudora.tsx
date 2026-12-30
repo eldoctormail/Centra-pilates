@@ -5,17 +5,19 @@
 // SOLO los botones que funcionan para ella. Al lado de la lista desde 1180 px; en
 // un cajón o una hoja por debajo (lo decide quien la pinta).
 
+import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
-  AlertTriangle, Banknote, Building2, CalendarClock, ChevronRight, CreditCard, Link2, Loader2, MessageCircle, X,
+  AlertTriangle, Banknote, Building2, CalendarClock, ChevronRight, CreditCard, Link2, Loader2, MessageCircle, MoreHorizontal, UserRound, X,
 } from 'lucide-react';
+import { usePanelMovil } from '@/lib/panel/panel-movil';
 import { useCoincideMedio } from '@/lib/hooks/use-coincide-medio';
 import { useStudio } from '@/lib/studio-context';
 import type { MetodoCobro, Recibo } from '@/lib/types';
 import { cn, formatEuro } from '@/lib/utils';
 import { fechaCorta, colorDeAvatar } from '@/lib/clientas/textos';
-import { estadoVisible, notaDeRecibo, type GrupoDeDeuda } from '@/lib/cobros/deudas';
+import { estadoVisible, notaDeRecibo, TEXTO_ESTADO, type GrupoDeDeuda } from '@/lib/cobros/deudas';
 import { TEXTO_PEDIR_TARJETA } from '@/lib/cobros/medio-de-cobro';
 import { mensajeDeudaWhatsApp } from '@/lib/cobros/mensaje-deuda';
 import { resumenDeLote, textoLoteCobrado } from '@/lib/cobros/marcar-cobrado';
@@ -24,6 +26,7 @@ import { MenuAcciones, type AccionMenu } from '@/components/ui/menu-acciones';
 import { authHeader } from '@/lib/api-client';
 import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { CifraPrivada } from '@/components/ui/cifra-privada';
+import { Boton, Renglon, Seccion, Tarjeta } from '@/components/movil/piezas';
 import { DialogoMetodoCobro } from './dialogo-metodo-cobro';
 import { MenuRecibo } from './menu-recibo';
 import { PastillaEstado } from './piezas';
@@ -48,7 +51,9 @@ function leerEnlacePagoEnLaApp(studioId: string): Promise<string | null> {
   return p;
 }
 
-export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
+export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar, movil = false }: {
+  /** Con la forma nueva del teléfono: va dentro de su hoja, que ya trae el nombre y el botón de cerrar. */
+  movil?: boolean;
   grupo: GrupoDeDeuda<Recibo>;
   datos: DatosCobros;
   acciones: AccionesRecibo;
@@ -66,7 +71,8 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
     void leerEnlacePagoEnLaApp(studioId).then(e => { if (vivo) setEnlaceApp(e); });
     return () => { vivo = false; };
   }, [studioId]);
-  const enMovil = useCoincideMedio('(max-width: 767.98px)');
+  const estrecho = useCoincideMedio('(max-width: 767.98px)');
+  const enMovil = usePanelMovil() || estrecho;
   const socio = datos.socioDe(grupo.socioId);
   const nombre = datos.nombreDe(grupo.socioId);
   const esClienta = grupo.tipo === 'CLIENTA' && !!socio;
@@ -124,6 +130,77 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
       : `${textoLoteCobrado(resumen, saltados)} · ${nombre}.`;
     // Un plan sin entregar pide actuar: en rojo. La renovación en curso es un aviso: en verde.
     if (resumen.cobrados === 0 || resumen.sinRenovar > 0) avisos.error(texto); else avisos.ok(texto);
+  }
+
+  const pregunta = (
+    <DialogoMetodoCobro
+      abierto={eligiendo}
+      titulo={aCobrar.length === 1 ? '¿Cómo te ha pagado?' : `¿Cómo te ha pagado sus ${aCobrar.length} recibos?`}
+      sinEspecificar={false}
+      detalle={<>{nombre} · <span className="font-semibold text-foreground">{formatEuro(totalACobrar)}</span></>}
+      onCerrar={() => setEligiendo(false)}
+      onElegir={m => { setEligiendo(false); if (m) void cobrarTodo(m); }}
+    />
+  );
+
+  if (movil) {
+    return (
+      <div data-testid="ficha-deudora">
+        <p className="mv-grande"><strong><CifraPrivada inline>{formatEuro(grupo.total)}</CifraPrivada></strong><span>Lo debe desde el {fechaCorta(grupo.desde, datos.hoy)}</span></p>
+        <div className="mv-botones">
+          <Boton tono="negro" onClick={() => setEligiendo(true)} disabled={cobrando || aCobrar.length === 0}>
+            {cobrando && <Loader2 size={18} className="animate-spin" aria-hidden />}Cobrar <CifraPrivada inline>{formatEuro(totalACobrar)}</CifraPrivada>
+          </Boton>
+        </div>
+        {conPagoAbierto && <p className="mv-nota mv-hueco">Si tiene abierto un enlace de pago o un cobro en el {FUNCIONES_DE_ESPANA ? 'datáfono' : 'posnet'}, al cobrarlo acá se cierra. Si ya lo había pagado, no se cobra otra vez.</p>}
+        <div className="mv-hueco" />
+        <Tarjeta rayas>
+          {cobroSinElla && <Renglon Icono={CreditCard} texto={cobroSinElla} alPulsar={cobrarSinElla} />}
+          {pedirTarjeta && socio && <Renglon Icono={Link2} texto={pedirTarjeta} alPulsar={() => acciones.pedirTarjeta(socio.id)} />}
+          {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mv-renglon"><MessageCircle size={21} aria-hidden /><span data-centro><b>Escribirle por WhatsApp</b><small>«{mensaje}»</small></span></a>}
+          {esClienta && <Renglon Icono={UserRound} texto="Ver su ficha completa" href={`/clientas/${socio.id}`} />}
+        </Tarjeta>
+        {medio && (
+          <>
+            <Seccion titulo="Cómo se le puede cobrar" />
+            <Tarjeta>
+              {medio.estado === 'COMPROBANDO' && <Renglon texto="Comprobando sus datos de pago…" />}
+              {medio.estado === 'SIN_LEER' && <Renglon texto="No hemos podido leer sus datos de pago. Recargá la página para verlos." />}
+              {medio.estado === 'LISTO' && medio.lineas.map(l => <Renglon key={l} Icono={l.startsWith('Domiciliación') ? Building2 : l.startsWith('Sin tarjeta') ? Banknote : CreditCard} texto={l} />)}
+              {medio.estado === 'LISTO' && medio.aviso && <Renglon Icono={AlertTriangle} texto={medio.aviso} nota="Con la tarjeta caducada no se le puede cobrar sin ella. Pedile una nueva." />}
+              {seCobraSolo?.x?.tipo === 'SE_COBRA_SOLO' && <Renglon Icono={CalendarClock} texto={`Se reintenta sola ${datos.seCobraSoloEl(seCobraSolo.r)} por la mañana`} />}
+              {noSeCobraSolo?.x?.tipo === 'NO_SE_COBRA_SOLO' && <Renglon Icono={AlertTriangle} texto={noSeCobraSolo.x.motivo} />}
+            </Tarjeta>
+          </>
+        )}
+        <Seccion titulo={grupo.recibos.length === 1 ? 'Su recibo' : 'Sus recibos'} />
+        <Tarjeta rayas>
+          {grupo.recibos.map(r => {
+            const nota = notaDeRecibo(r, datos.hoy);
+            const estado = estadoVisible(r);
+            const vence = `Vence el ${fechaCorta(r.fechaVencimiento, datos.hoy)}`;
+            return (
+              <div key={r.id} data-recibo={r.id}>
+                <MenuRecibo
+                  recibo={r} datos={datos} acciones={acciones} titulo={r.concepto}
+                  fila={{
+                    lee: [formatEuro(r.importe), vence, estado && TEXTO_ESTADO[estado], nota].filter(Boolean).join(', '),
+                    contenido: (
+                      <>
+                        <span data-centro><b>{r.concepto}</b><small>{vence}{estado && estado !== 'SIN_COBRAR' && <> · <span className="mv-mal">{TEXTO_ESTADO[estado]}</span></>}{nota ? ` · ${nota}` : ''}</small></span>
+                        <span data-valor="fuerte"><CifraPrivada inline>{formatEuro(r.importe)}</CifraPrivada></span>
+                        <MoreHorizontal size={20} data-flecha aria-hidden />
+                      </>
+                    ),
+                  }}
+                />
+              </div>
+            );
+          })}
+        </Tarjeta>
+        {pregunta}
+      </div>
+    );
   }
 
   return (
@@ -201,7 +278,7 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
           {conPagoAbierto && (
             <p className="-mt-1 flex items-start gap-1.5 text-[12px] text-muted-foreground">
               <AlertTriangle size={13} className="mt-0.5 shrink-0 text-warning" aria-hidden />
-              Si tiene abierto un enlace de pago o un cobro en el datáfono, al cobrarlo acá se cierra. Si ya lo había pagado, no se cobra otra vez.
+              Si tiene abierto un enlace de pago o un cobro en el {FUNCIONES_DE_ESPANA ? 'datáfono' : 'posnet'}, al cobrarlo acá se cierra. Si ya lo había pagado, no se cobra otra vez.
             </p>
           )}
           {enMovil ? secundarias.length > 0 && (
@@ -269,14 +346,7 @@ export function FichaDeudora({ grupo, datos, acciones, avisos, onCerrar }: {
         </div>
       </div>
 
-      <DialogoMetodoCobro
-        abierto={eligiendo}
-        titulo={aCobrar.length === 1 ? '¿Cómo te ha pagado?' : `¿Cómo te ha pagado sus ${aCobrar.length} recibos?`}
-        sinEspecificar={false}
-        detalle={<>{nombre} · <span className="font-semibold text-foreground">{formatEuro(totalACobrar)}</span></>}
-        onCerrar={() => setEligiendo(false)}
-        onElegir={m => { setEligiendo(false); if (m) void cobrarTodo(m); }}
-      />
+      {pregunta}
     </div>
   );
 }

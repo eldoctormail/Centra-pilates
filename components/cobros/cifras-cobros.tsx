@@ -26,6 +26,7 @@ import { resumenDeLaDeuda, resumenProximasCuotas, type ResumenProximas } from '@
 import { CifraPrivada } from '@/components/ui/cifra-privada';
 import { TarjetaCifra } from '@/components/dashboard/vivo';
 import { GraficaIngresos, formatoEuros, ladoIngresos } from '@/components/dashboard/ingresos-nuevo';
+import { Cifra, Cifras } from '@/components/movil/piezas';
 import { useProximasCuotas } from './proximas-cuotas';
 import type { DatosCobros } from './use-datos-cobros';
 
@@ -34,7 +35,9 @@ export type DestinoCifra = 'cobrado' | 'deudas' | 'atencion' | 'proximas';
 
 const clientas = (n: number) => `${n} ${n === 1 ? 'cliente' : 'clientes'}`;
 
-export function CifrasCobros({ datos, onIr }: { datos: DatosCobros; onIr: (d: DestinoCifra) => void }) {
+const nombreMesCorto = (hoy: string) => ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'][Number(hoy.slice(5, 7)) - 1];
+
+export function CifrasCobros({ datos, onIr, movil = false }: { movil?: boolean; datos: DatosCobros; onIr: (d: DestinoCifra) => void }) {
   const { recibos } = useStudio();
   const alDia = useMemo(() => ingresosAlDia(recibos, datos.hoy), [recibos, datos.hoy]);
   const deuda = useMemo(() => resumenDeLaDeuda(agruparDeudas(recibos, id => !!datos.socioDe(id)), recibos), [recibos, datos]);
@@ -43,6 +46,21 @@ export function CifrasCobros({ datos, onIr }: { datos: DatosCobros; onIr: (d: De
   // El enlace se queda (⌘-clic abre la pestaña aparte); el clic normal cambia la pestaña aquí.
   const ir = (d: DestinoCifra) => (e: { preventDefault: () => void }) => { e.preventDefault(); onIr(d); };
   const nAtencion = deuda.atencion.grupos;
+
+  if (movil) {
+    const cambio = alDia.anterior > 0 ? Math.round(((alDia.actual - alDia.anterior) / alDia.anterior) * 100) : null;
+    return (
+      <Cifras data-tour="cobros-resumen">
+        <Cifra
+          que={`Cobrado en ${nombreMesCorto(datos.hoy)}`} alPulsar={() => onIr('cobrado')} cuanto={<CifraPrivada inline>{formatoEuros(alDia.actual)}</CifraPrivada>}
+          variacion={cambio ? `${cambio > 0 ? '+' : '−'}${Math.abs(cambio)} %` : null} mal={cambio != null && cambio < 0}
+        />
+        <Cifra que="Te deben" alPulsar={() => onIr('deudas')} cuanto={<CifraPrivada inline>{formatoEuros(deuda.teDeben)}</CifraPrivada>} />
+        <Cifra que="Devueltos y fallidos" alPulsar={nAtencion > 0 ? () => onIr('atencion') : undefined} cuanto={<CifraPrivada inline>{formatoEuros(deuda.atencion.importe)}</CifraPrivada>} />
+        <Cifra que="Próximos 7 días" alPulsar={() => onIr('proximas')} cuanto={<CifraPrivada inline>{formatoEuros(proximas.importe)}</CifraPrivada>} />
+      </Cifras>
+    );
+  }
 
   return (
     // 2 × 2 hasta que caben cuatro con aire, como en el Resumen.
@@ -104,7 +122,7 @@ function ladoProximas(p: ResumenProximas) {
 }
 
 /** La gráfica de lo cobrado cada mes (la del Resumen), con el enlace a «Lo que he cobrado». */
-export function GraficaCobros({ datos, onVerCobrado }: { datos: DatosCobros; onVerCobrado: () => void }) {
+export function GraficaCobros({ datos, onVerCobrado }: { datos: DatosCobros; onVerCobrado?: () => void }) {
   const { recibos } = useStudio();
   const alDia = useMemo(() => ingresosAlDia(recibos, datos.hoy), [recibos, datos.hoy]);
   return (
@@ -113,7 +131,7 @@ export function GraficaCobros({ datos, onVerCobrado }: { datos: DatosCobros; onV
       hoy={datos.hoy}
       alDia={alDia}
       href={null}
-      pie={(
+      pie={onVerCobrado && (
         <button type="button" onClick={onVerCobrado} className="zona-tactil mt-3 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: 'var(--t-text-link)' }}>
           Ver lo que he cobrado <ArrowRight size={14} aria-hidden />
         </button>

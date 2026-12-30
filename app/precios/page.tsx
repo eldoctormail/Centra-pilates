@@ -17,6 +17,7 @@ import { softwareApplicationLd } from '@/lib/seo/software-application';
 import { FUNCIONES_DE_ESPANA as ES } from '@/lib/locale';
 import '@/components/funcionalidades/funcion.css';
 import '@/components/web/pagina.css';
+import { TEXTO_BAJAR_DE_PLAN } from '@/lib/billing/texto-bajada-de-plan';
 
 const PATH = '/precios';
 const pagina = paginaDe(PATH)!;
@@ -72,7 +73,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo cambiar de plan más adelante?',
-    a: 'Sí, en los dos sentidos. Si bajás de plan, las funciones exclusivas del plan superior dejan de estar disponibles: por ejemplo, las varias sedes al dejar el plan Cadena.',
+    a: 'Sí, en los dos sentidos. ' + TEXTO_BAJAR_DE_PLAN + ' Si bajás de plan, las funciones exclusivas del plan superior dejan de estar disponibles: por ejemplo, las varias sedes al dejar el plan Cadena.',
   },
 ];
 

@@ -4,13 +4,14 @@ import { FUNCIONES_DE_ESPANA } from '../../../lib/locale.ts';
 import { VistaDeLaUrl, useUrlSigueALaVista } from '@/components/layout/vista-de-la-url';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, CreditCard, Landmark, Plus } from 'lucide-react';
+import { AlertTriangle, CirclePlus, CreditCard, Ellipsis, FileText, Landmark, Plus, Store } from 'lucide-react';
 import { cn, formatEuro } from '@/lib/utils';
 import { useStudio } from '@/lib/studio-context';
 import { useRol, puedeVerAuditoriaFinanciera } from '@/lib/permisos';
 import { agruparDeudas } from '@/lib/cobros/deudas';
 import { ResumenCobrosMovil, useResumenCobros } from '@/components/cobros/resumen-cobros';
 import { useCoincideMedio } from '@/lib/hooks/use-coincide-medio';
+import { usePanelMovil } from '@/lib/panel/panel-movil';
 import { DecisionesPendientes } from '@/components/dashboard/decisiones-pendientes';
 import { PageHeader } from '@/components/ui/page-header';
 import { MenuAcciones } from '@/components/ui/menu-acciones';
@@ -31,6 +32,7 @@ import { Toast, useToast } from '@/components/ui/toast';
 import { CifrasCobros, GraficaCobros, type DestinoCifra } from '@/components/cobros/cifras-cobros';
 import { ProximasCuotasNueva, type PlazoProximas } from '@/components/cobros/proximas-cuotas';
 import { BotonVivo, PantallaVacia } from '@/components/dashboard/vivo';
+import { Aviso, BotonCabecera, Cabecera, HojaAcciones, Pantalla } from '@/components/movil/piezas';
 import { usePanelNuevo } from '@/lib/estudio/panel-nuevo-cliente';
 import { METODO_MOVIL } from '@/lib/cobros/metodo-movil';
 
@@ -54,6 +56,7 @@ export default function Cobros() {
   const [tab, setTab] = useState<TabId>('deudas');
   useUrlSigueALaVista('tab', tab, 'deudas');
   const [nuevoCobro, setNuevoCobro] = useState(false);
+  const [mas, setMas] = useState(false);
   const [remesa, setRemesa] = useState(false);
   const [remesasBanco, setRemesasBanco] = useState(false);
   const toast = useToast();
@@ -68,7 +71,9 @@ export default function Cobros() {
   // tarjeta y, debajo, la gráfica y «Próximas cuotas». Apagado, todo como siempre.
   const panelNuevo = usePanelNuevo();
   // En el teléfono: pendiente y cobrado como dos cifras que se tocan, en vez de la línea o las tarjetas del ordenador.
-  const enMovil = useCoincideMedio('(max-width: 767.98px)');
+  const estrecho = useCoincideMedio('(max-width: 767.98px)');
+  const enMovil = usePanelMovil() || estrecho;
+  const formaMovil = usePanelMovil() && panelNuevo;
   // Lo que pide una cifra al pulsarla: abrir «Quién me debe» ya filtrada o
   // «Próximas cuotas» a 7 días. `n` vuelve a montar las dos con lo pedido.
   const [pedido, setPedido] = useState<{ n: number; filtro: FiltroDeudas | null; dias: PlazoProximas }>({ n: 0, filtro: null, dias: 30 });
@@ -146,13 +151,87 @@ export default function Cobros() {
   // próximas cuotas vacías. Solo con los datos ya cargados (si no, parpadea).
   const estrenando = dataLoaded && recibos.length === 0 && suscripciones.length === 0;
 
+  const escuchaUrl = <Suspense fallback={null}><VistaDeLaUrl nombre="tab" onValor={v => { const t = tabDeLaUrl(v) ?? 'deudas'; if (t !== 'historial' || verHistorial) setTab(t); }} /></Suspense>;
+  const vacia = (
+    <PantallaVacia
+      imagen="cobros"
+      tono="verde"
+      Icono={CreditCard}
+      titulo="Cobrá tu primera cuota"
+      texto="Acá verás quién te debe, lo que cobraste y lo que viene. Cada cuota o pack que vendas deja acá su recibo, y lo que te paguen en mano lo anotás vos."
+      ejemplos={[
+        { accion: 'Vendé una cuota o un pack', cuando: 'y su recibo aparece acá' },
+        { accion: 'Apuntá un pago en mano', cuando: `en efectivo, ${METODO_MOVIL.etiqueta} o transferencia` },
+        { accion: 'Cada renovación de una cuota', cuando: 'sale acá sola el día que toca' },
+      ]}
+      accion={{ label: 'Nuevo cobro', onClick: () => setNuevoCobro(true), Icono: Plus }}
+      secundaria={{ label: 'Crear una cuota o un pack', href: '/productos' }}
+    />
+  );
+  const flotante = (
+    <>
+      {acciones.dialogos}
+      <DialogoNuevoCobro abierto={nuevoCobro} onCerrar={() => setNuevoCobro(false)} avisos={avisos} />
+      {datos.estudioHaceRemesas && <DialogoRemesaSepa abierto={remesa} onCerrar={() => setRemesa(false)} />}
+      {datos.estudioHaceRemesas && <DialogoRemesasBanco abierto={remesasBanco} onCerrar={() => setRemesasBanco(false)} />}
+      {toast.message && (
+        <Toast key={toast.message} message={toast.message} variant={toast.variant} action={toast.action} onDismiss={toast.dismiss} />
+      )}
+    </>
+  );
+
+  if (formaMovil) {
+    return (
+      <Pantalla data-tour="cobros-vista">
+        {escuchaUrl}
+        <Cabecera titulo={tab === 'deudas' ? 'Cobros' : etiquetas[tab]} vista={tab} vistas={tabs.map(t => ({ id: t, texto: etiquetas[t], n: t === 'deudas' ? nDeudas : undefined, alElegir: () => irA(t) }))}>
+          <BotonCabecera etiqueta="Nuevo cobro" Icono={CirclePlus} data-tour="cobros-nuevo" onClick={() => setNuevoCobro(true)} />
+          <BotonCabecera etiqueta="Más acciones de Cobros" Icono={Ellipsis} aria-haspopup="menu" onClick={() => setMas(true)} />
+        </Cabecera>
+        {tab === 'deudas' && <CifrasCobros datos={datos} onIr={irDesdeCifra} movil />}
+        {datos.cobroDelEstudio === 'NO_PUEDE' && (
+          <Aviso tono="amarillo" accion={rol === 'PROPIETARIO' ? { texto: 'Ver qué pasa', href: '/configuracion/payments' } : undefined}>
+            <b>Stripe no deja cobrar a la cuenta del estudio.</b> Nada se cobrará solo hasta que se resuelva; lo que te paguen en mano sí podés anotarlo.
+          </Aviso>
+        )}
+        {datos.cobroDelEstudio === 'SIN_ACCESO' && (
+          <Aviso tono="amarillo" accion={rol === 'PROPIETARIO' ? { texto: 'Revisar la conexión', href: '/configuracion/payments' } : undefined}>
+            <b>Ahora no podemos acceder a la cuenta de Stripe del estudio.</b> Los cobros automáticos no se pueden hacer. Si te pagan en mano, anotalo para que no se cobre otra vez después.{' '}
+            {rol === 'PROPIETARIO' ? 'Si la conexión sale bien, o algún pago no te deja anotarlo, escribinos.' : 'La conexión la revisa el propietario; si algún pago no te deja anotarlo, escribinos.'}
+          </Aviso>
+        )}
+        <DecisionesPendientes en="/cobros" />
+        {tab === 'deudas' && (estrenando ? vacia : (
+          <>
+            <QuienMeDebe key={pedido.n} datos={datos} acciones={acciones} avisos={avisos} nueva filtroInicial={pedido.filtro} />
+            <ProximasCuotasNueva key={`p${pedido.n}`} datos={datos} diasIniciales={pedido.dias} movil />
+          </>
+        ))}
+        {tab === 'mes' && <CuotasDelMes hoy={datos.hoy} onError={toast.showError} />}
+        {tab === 'cobrado' && <LoQueHeCobrado datos={datos} acciones={acciones} avisos={avisos} nueva arriba={<GraficaCobros datos={datos} />} />}
+        {tab === 'facturas' && (sinFacturacion ? <ParaTuGestoria hoy={datos.hoy} avisos={avisos} /> : <PanelFacturas />)}
+        {tab === 'historial' && verHistorial && studio && <HistorialDinero studioId={studio.id} />}
+        <HojaAcciones
+          abierta={mas} titulo="Cobros" alCerrar={() => setMas(false)}
+          acciones={[
+            { texto: 'Abrir la caja', icono: Store, href: '/pos' },
+            ...(datos.estudioHaceRemesas ? [{ texto: 'Preparar recibos para el banco', icono: Landmark, alElegir: () => setRemesa(true) }, { texto: 'Remesas y banco', icono: Landmark, alElegir: () => setRemesasBanco(true) }] : []),
+            { texto: 'Cierre del año', icono: FileText, href: '/cierre' },
+          ]}
+        />
+        {flotante}
+      </Pantalla>
+    );
+  }
+
   return (
     // `pb-24`: lo último de la pantalla (el ⋯ de «En el banco») puede subir por encima de
     // la burbuja de ayuda del panel, que vive en la esquina de abajo.
     <div data-tour="cobros-vista" className="space-y-5 pb-24">
-      <Suspense fallback={null}><VistaDeLaUrl nombre="tab" onValor={v => { const t = tabDeLaUrl(v) ?? 'deudas'; if (t !== 'historial' || verHistorial) setTab(t); }} /></Suspense>
+      {escuchaUrl}
       <PageHeader
         title="Cobros"
+        cuentas={{ '/cobros?tab=deudas': nDeudas }}
         description={enMovil ? undefined : panelNuevo ? 'Quién te debe, lo que cobraste y lo que viene' : <LineaResumen datos={datos} />}
         actions={panelNuevo ? (
           <div className="flex items-center gap-2">
@@ -248,20 +327,7 @@ export default function Cobros() {
       {/* Lo que las alumnas avisaron que pagaron por transferencia: va antes que la deuda (solo Argentina). */}
       {tab === 'deudas' && <TransferenciasPorConfirmar avisos={avisos} />}
       {tab === 'deudas' && (panelNuevo ? (estrenando ? (
-        <PantallaVacia
-          imagen="cobros"
-          tono="verde"
-          Icono={CreditCard}
-          titulo="Cobrá tu primera cuota"
-          texto="Acá verás quién te debe, lo que cobraste y lo que viene. Cada cuota o pack que vendas deja acá su recibo, y lo que te paguen en mano lo anotás vos."
-          ejemplos={[
-            { accion: 'Vendé una cuota o un pack', cuando: 'y su recibo aparece acá' },
-            { accion: 'Apuntá un pago en mano', cuando: `en efectivo, ${METODO_MOVIL.etiqueta} o transferencia` },
-            { accion: 'Cada renovación de una cuota', cuando: 'sale acá sola el día que toca' },
-          ]}
-          accion={{ label: 'Nuevo cobro', onClick: () => setNuevoCobro(true), Icono: Plus }}
-          secundaria={{ label: 'Crear una cuota o un pack', href: '/productos' }}
-        />
+        vacia
       ) : (
         <>
           <QuienMeDebe key={pedido.n} datos={datos} acciones={acciones} avisos={avisos} nueva filtroInicial={pedido.filtro} />
@@ -276,13 +342,7 @@ export default function Cobros() {
       {tab === 'cobrado' && <LoQueHeCobrado datos={datos} acciones={acciones} avisos={avisos} nueva={panelNuevo} />}
       {tab === 'facturas' && (sinFacturacion ? <ParaTuGestoria hoy={datos.hoy} avisos={avisos} /> : <PanelFacturas />)}
       {tab === 'historial' && verHistorial && studio && <HistorialDinero studioId={studio.id} />}
-      {acciones.dialogos}
-      <DialogoNuevoCobro abierto={nuevoCobro} onCerrar={() => setNuevoCobro(false)} avisos={avisos} />
-      {datos.estudioHaceRemesas && <DialogoRemesaSepa abierto={remesa} onCerrar={() => setRemesa(false)} />}
-      {datos.estudioHaceRemesas && <DialogoRemesasBanco abierto={remesasBanco} onCerrar={() => setRemesasBanco(false)} />}
-      {toast.message && (
-        <Toast key={toast.message} message={toast.message} variant={toast.variant} action={toast.action} onDismiss={toast.dismiss} />
-      )}
+      {flotante}
     </div>
   );
 }

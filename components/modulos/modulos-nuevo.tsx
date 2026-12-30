@@ -51,6 +51,8 @@ import { Toast, useToast } from '@/components/ui/toast';
 import { TONOS } from '@/components/dashboard/vivo';
 import { TONO_DE_SECCION } from '@/components/dashboard/icono-seccion';
 import { DialogoOcultar } from './dialogo-ocultar';
+import { ModulosMovil } from './modulos-movil';
+import { usePanelMovil } from '@/lib/panel/panel-movil';
 import { cn } from '@/lib/utils';
 
 /**
@@ -80,6 +82,7 @@ function conRotulos(grupos: { label: string | null; modulos: ModuloTuTentare[] }
   return out;
 }
 
+const ahora = () => Date.now();
 const sinTildes = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** «Ir →» y «Configurar»: el botón pequeño azul de Bonsai, con el azul del logo. */
@@ -244,6 +247,7 @@ export function ModulosNuevo() {
   // «Próximas» respecto a cuándo se abrió el diálogo (no se puede leer el reloj al pintar).
   const [abiertoEn, setAbiertoEn] = useState(0);
   const toast = useToast();
+  const movil = usePanelMovil();
   const mensajesSinLeer = useMensajesSinLeerStaff(ocultando?.href === '/mensajeria');
 
   const visibles = useMemo(() => {
@@ -286,6 +290,57 @@ export function ModulosNuevo() {
       setOcultando(null);
       toast.show(`${m.label} ya no está en tu menú`, { texto: 'Deshacer', onClick: () => { void activar(m); } });
     }
+  }
+
+  const cambiarModulo = (m: ModuloTuTentare, activo: boolean) => {
+    if (activo) void activar(m);
+    else { setIntentado(false); setAbiertoEn(ahora()); setOcultando(m); }
+  };
+  const alIr = (m: ModuloTuTentare) => { if (m.tutorial) tutorial?.abrirAlLlegar(m.href); };
+
+  // En el teléfono no hay teclado: el atajo del buscador, fuera.
+  const texto = ocultando && datos && alOcultar(ocultando, datos);
+  const textoAlOcultar = texto && movil ? { ...texto, sigueIgual: texto.sigueIgual.map(l => l.replace(' (⌘K)', '')) } : texto;
+  const capas = (
+    <>
+      {ocultando && textoAlOcultar && (
+        <DialogoOcultar
+          nombre={ocultando.label}
+          Icono={ocultando.icon}
+          color={TONOS[TONO_DE_SECCION[ocultando.href] ?? 'azul']}
+          texto={textoAlOcultar}
+          guardando={guardando === ocultando.href}
+          error={intentado ? errores[ocultando.href] ?? null : null}
+          onConfirmar={() => { void confirmarOcultar(); }}
+          onCerrar={() => setOcultando(null)}
+        />
+      )}
+      {toast.message && <Toast message={toast.message} action={toast.action} variant={toast.variant} onDismiss={toast.dismiss} />}
+    </>
+  );
+
+  if (movil) {
+    return (
+      <>
+        <ModulosMovil
+          cuenta={leido ? cuenta : null} busqueda={busqueda} alBuscar={setBusqueda} puedeCambiar={esPropietaria}
+          bloqueado={guardando !== null} errorLectura={errorLectura} alCambiar={cambiarModulo} alIr={alIr}
+          grupos={visibles.map(g => ({
+            label: g.label, frase: (GRUPOS[g.label] ?? GRUPO_POR_DEFECTO).frase,
+            modulos: g.modulos.map(m => {
+              const activo = leido ? estadoDe(m) !== 'fuera' : null;
+              const complemento = complementoQueFalta(m, studio);
+              return {
+                m, activo, plan: planQueFalta(m, studio), cuando: activo === false && !m.fijo ? cuandoAnadirlo(m.href) : null, guardando: guardando === m.href,
+                complemento: complemento && `Complemento · +${precio(ADDONS[complemento].precioMes, '')}/mes`,
+                error: ocultando?.href === m.href ? null : errores[m.href] ?? null,
+              };
+            }),
+          }))}
+        />
+        {capas}
+      </>
+    );
   }
 
   return (
@@ -383,8 +438,8 @@ export function ModulosNuevo() {
                     otroGuardando={guardando !== null && guardando !== m.href}
                     recien={recien === m.href}
                     error={ocultando?.href === m.href ? null : errores[m.href] ?? null}
-                    onCambiar={v => { if (v) void activar(m); else { setIntentado(false); setAbiertoEn(Date.now()); setOcultando(m); } }}
-                    onIr={() => { if (m.tutorial) tutorial?.abrirAlLlegar(m.href); }}
+                    onCambiar={v => cambiarModulo(m, v)}
+                    onIr={() => alIr(m)}
                   />
                 );
               })}
@@ -393,19 +448,7 @@ export function ModulosNuevo() {
         );
       })}
 
-      {ocultando && datos && (
-        <DialogoOcultar
-          nombre={ocultando.label}
-          Icono={ocultando.icon}
-          color={TONOS[TONO_DE_SECCION[ocultando.href] ?? 'azul']}
-          texto={alOcultar(ocultando, datos)}
-          guardando={guardando === ocultando.href}
-          error={intentado ? errores[ocultando.href] ?? null : null}
-          onConfirmar={() => { void confirmarOcultar(); }}
-          onCerrar={() => setOcultando(null)}
-        />
-      )}
-      {toast.message && <Toast message={toast.message} action={toast.action} variant={toast.variant} onDismiss={toast.dismiss} />}
+      {capas}
     </div>
   );
 }

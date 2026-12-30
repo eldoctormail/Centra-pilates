@@ -1,8 +1,11 @@
 'use client';
 
+import { LOCALE } from '@/lib/locale';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/db/supabase';
 import { cn } from '@/lib/utils';
+import { usePanelMovil } from '@/lib/panel/panel-movil';
+import { Apartado, Renglon, Tarjeta } from '@/components/movil/piezas';
 import { useRol, puedeGestionarClientas } from '@/lib/permisos';
 import { COLUMNAS_DESENLACE, desenlaceDeCancelacion, type ReservaCancelada } from '@/lib/reservas/desenlace-cancelacion';
 
@@ -110,6 +113,7 @@ function actorLegible(e: EventoReserva): string {
 }
 
 export function HistorialEventosReservas({ socioId, sesionId, className, rotulo, ocultarVacio }: HistorialEventosProps) {
+  const movil = usePanelMovil();
   const [eventos, setEventos] = useState<EventoReserva[]>([]);
   const [desenlaces, setDesenlaces] = useState<Map<number, string>>(new Map());
   // Las recuperaciones no las lee una instructora: sin ellas no se puede afirmar qué pasó con la sesión.
@@ -153,6 +157,25 @@ export function HistorialEventosReservas({ socioId, sesionId, className, rotulo,
 
   if (ocultarVacio && (cargando || error || eventos.length === 0)) return null;
 
+  if (movil) return (
+    <Apartado titulo="Historial de cambios" nota={cargando ? 'Cargando…' : error ? 'No se ha podido cargar el historial.' : eventos.length === 0 ? 'Aún no hay cambios registrados.' : 'Qué pasó con cada reserva, cuándo y quién lo hizo.'}>
+      {!cargando && !error && eventos.length > 0 && (
+        <Tarjeta rayas etiqueta="Historial de reservas y asistencia">
+          {eventos.map(e => (
+            <Renglon
+              key={e.id} texto={resumen(e)}
+              nota={<>
+                {rotulo?.(e) && <>{rotulo(e)}<br /></>}
+                {conDesenlace && esCancelacion(e) && desenlaces.has(e.id) && <>{desenlaces.get(e.id)}<br /></>}
+                {new Intl.DateTimeFormat(LOCALE, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(e.ocurrido_en))} · {actorLegible(e)}
+              </>}
+            />
+          ))}
+        </Tarjeta>
+      )}
+    </Apartado>
+  );
+
   return (
     <section className={cn('rounded-xl border border-border bg-card p-4', className)} aria-label="Historial de reservas y asistencia">
       <h3 className="text-sm font-bold text-foreground">Historial de reservas y asistencia</h3>
@@ -167,7 +190,7 @@ export function HistorialEventosReservas({ socioId, sesionId, className, rotulo,
                     <p className="mt-0.5 text-[12px] text-foreground">{desenlaces.get(e.id)}</p>
                   )}
                   <p className="mt-0.5 text-[11px] text-muted-foreground">
-                    {new Intl.DateTimeFormat('es-ES', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(e.ocurrido_en))}
+                    {new Intl.DateTimeFormat(LOCALE, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(e.ocurrido_en))}
                     {' · '}{actorLegible(e)}
                   </p>
                 </li>
