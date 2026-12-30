@@ -179,6 +179,8 @@ const avisoPuesto = (page: Page) => page.waitForFunction(() => !!window.history.
 const atrasDesdeHoy = async (page: Page, rol: Rol) => {
   const sembrado = await montar(page, { rol });
   await page.goto('/manager/hoy');
+  // El salto de «Hoy» a la dirección del panel llega después del `load`: sin esperarlo, puede cortar el siguiente `goto`.
+  await expect(page).toHaveURL(HOY, { timeout: 60_000 });
   await abrirConfiguracion(page);
   return sembrado;
 };

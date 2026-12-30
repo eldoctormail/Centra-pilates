@@ -1,5 +1,6 @@
 import { ZONA_HORARIA } from './zona-horaria.ts';
 import { capturarExcepcion, capturarMensaje } from '@/lib/sentry-cliente';
+import { resultadoSupresion } from '@/lib/socios/resultado-supresion';
 import { comprobarAlcanceSerie, comprobarReservas } from './series-alcance';
 import { errorParaReporte, errorSinValoresDeFila } from '@/lib/errores-valores-fila';
 import { sinTopeSiFaltaLaColumna } from './tipos-clase-tope';
@@ -2125,7 +2126,7 @@ export async function dbUpdateSocio(id: string, changes: Partial<Socio>): Promis
 // quien llamaba no podía distinguir "borrada" de "el servidor dijo que no", y la
 // UI pintaba la baja igualmente: la clienta desaparecía de la lista y reaparecía
 // al recargar. Una instructora (que no tiene permiso) veía exactamente eso.
-export async function dbDeleteSocio(id: string): Promise<{ error: string | null }> {
+export async function dbDeleteSocio(id: string): Promise<{ error: string | null; aviso?: string }> {
   try {
     const res = await fetch('/api/socios/eliminar', {
       method: 'POST',
@@ -2139,7 +2140,7 @@ export async function dbDeleteSocio(id: string): Promise<{ error: string | null 
       if (res.status >= 500) reportDbError('[dbDeleteSocio]', cuerpo);
       return { error: (cuerpo as { error?: string }).error || 'No se han podido borrar los datos del cliente.' };
     }
-    return { error: null };
+    return resultadoSupresion(await res.json().catch(() => null));
   } catch (e) {
     reportDbError('[dbDeleteSocio]', e);
     return { error: 'No se han podido borrar los datos del cliente. Revisá tu conexión.' };
@@ -4783,11 +4784,12 @@ export async function dbToggleLikePost(
 }
 
 // Post_ids que el usuario actual ha likeado (para pintar el estado "me gusta").
-export async function dbMisLikesComunidad(): Promise<string[]> {
+/** `null`: no se han podido leer (no es lo mismo que no tener ninguno). */
+export async function dbMisLikesComunidad(): Promise<string[] | null> {
   const { data, error } = await supabase.rpc('mis_likes_comunidad');
   if (error) {
     reportDbError('[dbMisLikesComunidad]', error);
-    return [];
+    return null;
   }
   return (data as string[] | null) ?? [];
 }
@@ -6118,7 +6120,7 @@ async function fetchSociosPanel(db: SupabaseClient, sid: string) {
 const VENTANA_DEDUP_AUTOMATIZACIONES_DIAS = 330;
 
 /** Anota si alguna lectura no ha llegado (sin red, servidor caído o sesión caducada). Un permiso denegado es siempre
- *  igual y no cuenta. Solo lo mira la recarga a mano, para no cambiar lo que hay en pantalla por listas vacías. */
+ *  igual y no cuenta. Lo mira la recarga, para no cambiar lo que hay en pantalla por listas vacías. */
 function vigilarLecturas(estado: { fallida: boolean }) {
   return <T extends readonly unknown[]>(respuestas: T): T => {
     estado.fallida ||= respuestas.some((r) => {
