@@ -25,6 +25,9 @@
 //     devuelve la base o valores guardados, y el código los compara tal cual;
 //   · los textos legales que se guardan como prueba de lo que aceptó la
 //     clienta (ARCHIVOS_EXCLUIDOS): si cambian, deja de valer lo ya aceptado.
+//   · en los tests, lo que es código aunque tenga espacios o signos: una ruta con
+//     consulta ('clientas?completo=1'), una regex de rutas de la API y un trozo de
+//     código o de SQL ('async function bonos(').
 // Las reglas de conversión están en ./convertir.mjs, con sus pruebas en
 // ./convertir.test.mjs (node --test scripts/voseo/convertir.test.mjs).
 
@@ -117,6 +120,12 @@ const EN_LA_BASE = new Set(SQL);
 const ocultarEscapes = (s) => s.replace(/\\([a-zA-Z])/g, (m, l) => (l === 'n' ? '\u0001' : String.fromCharCode(0xe000 + l.charCodeAt(0))));
 const mostrarEscapes = (s) => s.replace(/\u0001/g, '\\n').replace(/[\ue000-\ue0ff]/g, (c) => '\\' + String.fromCharCode(c.charCodeAt(0) - 0xe000));
 
+// En un test: una ruta, un trozo de código o de SQL. Cambiarle una palabra rompe el test
+// (pasó en varias tandas del original: '/turnos?completo=1' no existe).
+const ES_RUTA = /^\/?[a-z0-9_\-./]+\?[a-z0-9_]+=[^\s]*$/i;
+const ES_CODIGO = /^(?:export |async |function |const |insert into |update public\.|delete from |select |from public\.|perform )/;
+const esCodigoDeTest = (crudo, esRegex) => (esRegex ? /\\\/(?:api|rest)\\\//.test(crudo) : ES_RUTA.test(crudo) || ES_CODIGO.test(crudo));
+
 function esModulo(nodo) {
   const p = nodo.parent;
   if (!p) return false;
@@ -200,7 +209,7 @@ function cambiosEnCodigo(ruta, src, omitidas) {
       // Una cadena que empieza por «//» o «/*» busca un comentario del código
       // (los comentarios no se tocan): se deja igual que él.
       const buscaComentario = /^\s*(?:\/\/|\/\*)/.test(crudo);
-      if (!esClave && !descompuesta && !buscaComentario && /\p{L}{2}/u.test(crudo)) {
+      if (!esClave && !descompuesta && !buscaComentario && !(esTest && esCodigoDeTest(crudo, esRegex)) && /\p{L}{2}/u.test(crudo)) {
         // `x === 'NIF'` compara un valor, no es un texto que se ve.
         enComparacion = ts.isBinaryExpression(n.parent) && [K.EqualsEqualsEqualsToken, K.ExclamationEqualsEqualsToken, K.EqualsEqualsToken].includes(n.parent.operatorToken.kind);
         const nuevo = n.kind === K.RegularExpressionLiteral
