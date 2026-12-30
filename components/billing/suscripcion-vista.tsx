@@ -1,5 +1,7 @@
 'use client';
 
+import { LOCALE } from '@/lib/locale';
+import { LEGAL } from '@/lib/legal-info';
 import { DatosFacturaPendientes } from '@/components/billing/datos-factura-pendientes';
 import type { DatosFacturaNuevos } from '@/lib/billing/datos-facturacion-cliente';
 import { useSegundoPasoNetwork } from '@/lib/auth/segundo-paso-network';
@@ -38,7 +40,7 @@ import { PantallaBloqueo } from '@/components/billing/pantalla-bloqueo';
 import { decidirReactivacion, rutaReactivar, textosImpago } from '@/lib/billing/reactivar';
 import type { OpcionesDePlan } from '@/lib/billing/sede-incluida-en-cadena';
 import type { PlanSueltoQueCancelaCadena } from '@/lib/billing/cancelar-suscripcion-anterior';
-import { LEGAL } from '@/lib/legal-info';
+import { TEXTO_BAJAR_DE_PLAN } from '@/lib/billing/texto-bajada-de-plan';
 
 // Suscripción del estudio a Centra.
 //
@@ -99,7 +101,7 @@ function UsoDelPlan({ estado, className }: { estado: EstadoBilling | null; class
 }
 
 const fechaLarga = (iso: string | null | undefined) =>
-  iso ? new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ_ESTUDIO }) : null;
+  iso ? new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ_ESTUDIO }) : null;
 
 /** «Tu plan Founding Studio, de 29 €/mes, se cancela al activar Cadena…»: lo que cancelará el webhook, dicho antes. */
 /** `precio`, con la rebaja de la oferta. */
@@ -642,7 +644,7 @@ export function SuscripcionVista({ embebida = false }: { embebida?: boolean }) {
                 </button>
                 <p className="mt-2 text-[12.5px] text-muted-foreground">Se abre el portal seguro de Stripe.</p>
                 {estado?.plan !== 'BASE' && (
-                  <p className="mt-1 text-[12.5px] text-muted-foreground">Para bajar de plan, escribinos a {LEGAL.emailSoporte}.</p>
+                  <p className="mt-1 text-[12.5px] text-muted-foreground">{TEXTO_BAJAR_DE_PLAN}</p>
                 )}
               </>
             ) : (
