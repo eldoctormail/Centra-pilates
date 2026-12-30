@@ -232,7 +232,7 @@ test('la consecuencia de cada cajón: una línea que dice lo que va a pasar', ()
   assert.equal(consecuenciaRegla('si-se-cancela-una-clase', { ...r, minimoAsistentesPorClase: 3, cancelacionClaseDevuelveBono: false }),
     'Si a 2 h del inicio hay menos de 3 clientes, se cancela sola y no devuelve la sesión.');
   assert.equal(consecuenciaRegla('lista-de-espera', { ...r, listaEsperaPlazoAceptacionMinutos: 30 }),
-    'Si se libera un lugar, la primera de la lista tiene 30 min para aceptarla; si no, pasa a la siguiente.');
+    'Si se libera un lugar, la primera de la lista tiene 30 min para aceptarlo; si no, pasa a la siguiente.');
   assert.equal(consecuenciaRegla('reservar', r), 'Se puede reservar con cualquier antelación, hasta que empieza la clase.');
   assert.equal(consecuenciaRegla('asistencia', { ...r, requiereCheckinQr: false }), 'Toda reserva confirmada cuenta como asistida al terminar la clase.');
 

@@ -205,6 +205,13 @@ test('con lista de espera al momento', () => {
     'Al llenarse, las siguientes entran en lista de espera y el lugar que se libere pasa al momento a la primera.');
 });
 
+test('donde se aprueba a mano, el lugar que se libere la da el estudio: manda el tipo', () => {
+  const aMano = { ...estudio, requiereAprobacion: true };
+  assert.match(fraseAlLlenarse(aMano, tipo()), /Si se libera un lugar, se lo das vos/);
+  assert.match(fraseAlLlenarse(aMano, tipo({ requiereAprobacion: false })), /pasa al momento a la primera/);
+  assert.match(fraseAlLlenarse(estudio, tipo({ requiereAprobacion: true })), /se lo das vos/);
+});
+
 test('con plazo para aceptar el lugar, el del tipo pisa al del estudio', () => {
   assert.equal(fraseAlLlenarse({ ...estudio, listaEsperaPlazoAceptacionMinutos: 30 }, tipo()),
     'Al llenarse, las siguientes entran en lista de espera; si se libera un lugar, la primera tiene 30 min para aceptarlo.');

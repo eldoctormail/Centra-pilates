@@ -278,7 +278,7 @@ export default function NotificacionesPage() {
         open={saliendo !== null}
         onClose={() => { if (!cancelando) setSaliendo(null); }}
         titulo="¿Salir de la lista de espera?"
-        cuerpo="Si sales, el lugar pasa a la siguiente persona de la lista."
+        cuerpo="Si salís, perdés el lugar y tu puesto en la lista."
         confirmar="Sí, salir"
         cancelar="Seguir en la lista"
         tono="danger"

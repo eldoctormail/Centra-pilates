@@ -191,7 +191,7 @@ export default function MisReservasPage() {
     void vibrar('aviso');
     // El mensaje sale de lo que dijo el SERVIDOR, no de lo que calculó el aviso
     // previo: la ventana real puede diferir (tipo de clase con la suya propia).
-    toast(mensajeTrasCancelar(res, { esClaseFija: !!sel && esClaseFija(sel.r.id), fechaCorta, pago }));
+    toast(mensajeTrasCancelar(res, { esClaseFija: !!sel && esClaseFija(sel.r.id), fechaCorta, pago, porAprobar: sel?.r.porAprobar }));
     // Y se recarga: la plaza vuelve al aforo y puede haber promocionado a
     // alguien de la cola. Tachar la fila a mano enseñaría un estado inventado.
     reintentar();
@@ -444,8 +444,8 @@ export default function MisReservasPage() {
                       que el estudio no pasó lista —ver el filtro de `hist`
                       más arriba—: a una socia que reservó y fue se le decía
                       que había cancelado. */}
-                  <Badge tone={etiquetaHistorial(r.estado, r.sinComprobar).tono}>
-                    {etiquetaHistorial(r.estado, r.sinComprobar).texto}
+                  <Badge tone={etiquetaHistorial(r.estado, r.sinComprobar, r.porAprobar).tono}>
+                    {etiquetaHistorial(r.estado, r.sinComprobar, r.porAprobar).texto}
                   </Badge>
                 </Link>
               ))
@@ -457,9 +457,9 @@ export default function MisReservasPage() {
       <ConfirmationDialog
         open={Boolean(cancelId)}
         onClose={() => { if (!cancelando) setCancelId(null); }}
-        titulo={sel?.r.estado === 'en-espera' ? '¿Salir de la lista de espera?' : selEsFija ? TEXTOS_PLAZA_FIJA.noPuedoTitulo : '¿Cancelar esta clase?'}
+        titulo={sel?.r.porAprobar ? '¿Cancelar esta reserva?' : sel?.r.estado === 'en-espera' ? '¿Salir de la lista de espera?' : selEsFija ? TEXTOS_PLAZA_FIJA.noPuedoTitulo : '¿Cancelar esta clase?'}
         cuerpo={sel ? `${sel.c.nombre} · ${etiquetaDia(sel.c.fecha)} ${sel.c.hora}` : ''}
-        confirmar={sel?.r.estado === 'en-espera'
+        confirmar={sel?.r.porAprobar ? 'Sí, cancelar' : sel?.r.estado === 'en-espera'
           ? 'Sí, salir'
           : selEsFija ? TEXTOS_PLAZA_FIJA.noPuedoConfirmar
           : antes?.boton ?? 'Sí, cancelar igualmente'}
@@ -550,6 +550,7 @@ function Estado({ r, enCurso, esFija, c }: { r: Reserva; c: Clase; enCurso: bool
   // «Lista de espera · 2ª» ya no es la noticia.
   if (enCurso) return <EnCursoBadge terminaA={horaFin(c.hora, c.duracionMin)} />;
   if (r.estado === 'asistida') return <Badge tone="ok">Viniste ✓</Badge>;
+  if (r.porAprobar) return <Badge tone="wait">Pendiente de confirmar</Badge>;
   if (r.estado === 'en-espera') return <Badge tone="wait">{`Lista de espera${r.posicionEspera ? ` · ${r.posicionEspera}ª` : ''}`}</Badge>;
   if (esFija) return <Badge tone="ok">Tu clase fija ✓</Badge>;
   return <Badge tone="booked"><Check size={14} strokeWidth={2.4} aria-hidden />Reservada</Badge>;
@@ -566,7 +567,7 @@ function TarjetaOferta({ r, c, instructora, online, aceptando, onAceptar, onSali
         <Badge tone="few">¡Lugar libre!</Badge>
       </div>
       <p style={{ margin: '6px 0 0', fontSize: 'var(--t-small)', fontWeight: 700, color: 'var(--warning-foreground)' }}>
-        Tenés hasta las {new Date(r.ofertaExpiraEn as string).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })} para aceptarla: si no, pasa a la siguiente de la lista.
+        Tenés hasta las {new Date(r.ofertaExpiraEn as string).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })} para aceptarla: si no, la perdés y salís de la lista.
       </p>
       <p style={{ margin: '6px 0 0', fontSize: 'var(--t-body)', fontWeight: 700 }}>{c.nombre}</p>
       <p className="t-meta" style={{ marginTop: 2 }}>{unirMeta(instructora, c.sala)}</p>
@@ -642,7 +643,7 @@ function HeroProxima({ r, c, instructora, hrefDetalle, enCurso, esFija, puedeCan
             type="button" onClick={onCancelar} className="btn btn--sm tap" style={BOTON_OSCURO}
             disabled={!puedeCancelar} title={!puedeCancelar ? motivoNoCancelar : undefined}
           >
-            {espera ? 'Salir de la lista' : 'Cancelar'}
+            {espera && !r.porAprobar ? 'Salir de la lista' : 'Cancelar'}
           </button>
         </div>}
       </div>
@@ -682,7 +683,7 @@ function FilaAgenda({ r, c, instructora, hrefDetalle, primera, enCurso, esFija, 
         style={{ height: 30, flexShrink: 0, padding: '0 11px', background: 'transparent', color: 'var(--muted-foreground)', border: '1px solid var(--border)' }}
         disabled={!puedeCancelar} title={!puedeCancelar ? motivoNoCancelar : undefined}
       >
-        {espera ? 'Salir de la lista' : 'Cancelar'}
+        {espera && !r.porAprobar ? 'Salir de la lista' : 'Cancelar'}
       </button>}
     </div>
   );

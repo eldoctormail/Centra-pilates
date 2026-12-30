@@ -365,6 +365,7 @@ export function fraseAlLlenarse(studio: Partial<Studio> | null | undefined, tipo
     const quien = tipo && tipo.permiteListaEspera != null ? `«${tipo.nombre}» no tiene` : 'tu estudio no tiene';
     return `Al llenarse, tus clientes ya no pueden reservarla: ${quien} lista de espera.`;
   }
+  if (r.requiereAprobacion) return 'Al llenarse, las siguientes esperan tu visto bueno y, si las aprobás sin sitio, pasan a la lista de espera. Si se libera un lugar, se lo das vos.';
   const plazo = r.listaEsperaPlazoAceptacionMinutos > 0 ? r.listaEsperaPlazoAceptacionMinutos : 0;
   return plazo > 0
     ? `Al llenarse, las siguientes entran en lista de espera; si se libera un lugar, la primera tiene ${duracionCorta(plazo)} para aceptarlo.`
