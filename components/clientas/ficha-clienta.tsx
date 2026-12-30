@@ -2,6 +2,7 @@
 
 import { LOCALE, FUNCIONES_DE_ESPANA } from '../../lib/locale.ts';
 import { NOMBRE_ID_CLIENTA } from '../../lib/nif.ts';
+import { CLAVE_AVISO_SUPRESION } from '@/lib/socios/resultado-supresion';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCampoAsociado } from '@/components/ui/use-campo-asociado';
@@ -739,7 +740,8 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       // Espera a que la baja (endpoint /api/socios/eliminar) COMPLETE antes de
       // navegar: window.location.href cancela peticiones en vuelo, así que sin el
       // await la clienta no llegaba a anonimizarse (parecía borrada pero seguía).
-      await deleteSocio(id);
+      const aviso = await deleteSocio(id);
+      if (aviso) sessionStorage.setItem(CLAVE_AVISO_SUPRESION, aviso);
       // La recarga dura desmonta la ficha; en el camino feliz no se suelta el
       // cerrojo a propósito (no debe volver a poder pulsarse).
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- recarga dura a propósito (ver arriba): desmonta la ficha de una clienta que ya no existe.
