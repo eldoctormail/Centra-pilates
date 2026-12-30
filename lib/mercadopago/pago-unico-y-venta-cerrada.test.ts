@@ -70,7 +70,8 @@ for (const estado of ['CERRADA_VISIBLE', 'CERRADA_SIN_DECIDIR', null] as const) 
     renueva = { tipo: 'BONO', reparto: REPARTO, bolsas: null };
     venta = estado;
     const r = await pedir(COMPRA);
-    assert.deepEqual([r.status, r.error, preguntas, pagos], [409, 'Ese plan ya no está disponible', 1, 0]);
+    // El código es lo que la app mira para quitarlo de la tienda y no ofrecer reintentar.
+    assert.deepEqual([r.status, r.error, r.codigo, preguntas, pagos], [409, 'Ese plan ya no está disponible', 'plan-no-disponible', 1, 0]);
   });
 }
 test('compra sin poder preguntar: 503 sin tocar Mercado Pago', async () => {

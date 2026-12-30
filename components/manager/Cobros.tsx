@@ -7,6 +7,7 @@
 import { useCallback, useState } from 'react';
 import { ChevronRight, UserRound, Wallet } from 'lucide-react';
 import { useRouter } from './enlace';
+import { TodasLasOpciones } from './DelPanel';
 import { useManager } from './contexto';
 import { Fallo } from './use-servidor';
 import { AvisoLectura, Cabecera, Datos, Iniciales, Pantalla, Seccion, Vacio } from './piezas';
@@ -38,6 +39,7 @@ function CobrosDelEstudio() {
       <Cabecera titulo="Cobros" />
       {datos ? <><AvisoLectura error={error} leidoEn={leidoEn} alReintentar={reintentar} /><Contenido datos={datos} /></>
         : error ? <Fallo error={error} reintentar={reintentar} /> : <CargandoNegocio />}
+      <TodasLasOpciones ruta="/cobros" texto="Todas las opciones de cobros" />
     </Pantalla>
   );
 }
@@ -115,10 +117,10 @@ function Contenido({ datos }: { datos: CobrosNegocio }) {
         sub={deuda ? `Debe ${formatEuro(deuda.total)}` : undefined}
         textoCerrar="Cerrar"
         alCerrar={() => setDeuda(null)}
-        acciones={[
-          { texto: 'Cobrar', icono: <Wallet aria-hidden size={20} />, alElegir: () => router.push('/cobros?tab=deudas', { transitionTypes: EMPUJE }) },
-          ...(deuda?.socioId ? [{ texto: 'Ver su ficha', icono: <UserRound aria-hidden size={20} />, alElegir: () => router.push(`/manager/clientes/${deuda.socioId}`, { transitionTypes: EMPUJE }) }] : []),
-        ]}
+        acciones={deuda ? [
+          { texto: 'Cobrar', icono: <Wallet aria-hidden size={20} />, alElegir: () => router.push(`/cobros?tab=deudas&de=${encodeURIComponent(deuda.clave)}`, { transitionTypes: EMPUJE }) },
+          ...(deuda.socioId ? [{ texto: 'Ver su ficha', icono: <UserRound aria-hidden size={20} />, alElegir: () => router.push(`/manager/clientes/${deuda.socioId}`, { transitionTypes: EMPUJE }) }] : []),
+        ] : []}
       >
         <ul className="gm-hoja-lista">
           {deuda?.recibos.map((r) => (

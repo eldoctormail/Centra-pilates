@@ -8,7 +8,7 @@ import { Button } from '@/components/student/ui/Button';
 import { CheckoutEmbebido } from '@/components/checkout-widget/checkout-embebido';
 import { CasillaLegal } from '@/components/checkout-widget/casilla-legal';
 import { tokensDePago } from '@/lib/student/tokens-pago';
-import { apuntarseEnListaDeEspera, comprobarCodigo, cotizarTransferencia, iniciarCompra, comprarConBizum, comprarConMercadoPago, clavePublicableStripe } from '@/lib/student/comprar';
+import { apuntarseEnListaDeEspera, comprobarCodigo, cotizarTransferencia, iniciarCompra, comprarConBizum, comprarConMercadoPago, clavePublicableStripe, YA_NO_SE_VENDE } from '@/lib/student/comprar';
 import { HojaTransferencia } from '@/components/student/domain/HojaTransferencia';
 import type { DatosTransferencia } from '@/lib/transferencia/reglas';
 import { avisoTotalBizum, codigoQueViaja } from '@/lib/billing/comprobacion-codigo';
@@ -54,7 +54,7 @@ type Estado =
 
 export function HojaCompra({ textosLegales,
   plan, cobertura, studioId, socioId, socioEmail, stripeAccountId, onCerrar, onComprado, onSesionCaducada,
-  onSegundoPaso, enlaceEstudio, paraClase, transferencia, onTransferenciaAvisada,
+  onSegundoPaso, enlaceEstudio, paraClase, retirado = false, onNoDisponible, transferencia, onTransferenciaAvisada,
 }: {
   /** Alias/CBU del estudio: con ellos (y sesión) se ofrece pagar por transferencia. `null` = no se ofrece. */
   transferencia?: DatosTransferencia | null;
@@ -82,6 +82,10 @@ export function HojaCompra({ textosLegales,
   onSesionCaducada: () => void;
   /** Le falta el segundo paso de la verificación (lo dice el servidor al confirmar). */
   onSegundoPaso?: () => void;
+  /** Ya no se vende (se ha sabido con la hoja abierta). Solo cierra el paso si aún no ha empezado a pagar: lo empezado se respeta. */
+  retirado?: boolean;
+  /** El servidor dice que ya no se vende: la tienda de detrás está atrasada. */
+  onNoDisponible?: () => void;
   /** Dónde escribir al estudio si la entrega tarda (la bandeja de mensajes). */
   enlaceEstudio?: string;
   /**
@@ -196,7 +200,9 @@ export function HojaCompra({ textosLegales,
     if (mercadoPago) {
       const r = await comprarConMercadoPago(studioId, plan.id, codigo.trim() || null, aceptaMp);
       // Con ok, la página ya se va a Mercado Pago: se queda en «preparando».
-      if (!r.ok) setEstado({ fase: 'error', mensaje: r.error, sesionCaducada: r.sesionCaducada });
+      if (r.ok) return;
+      if (r.noDisponible) onNoDisponible?.();
+      setEstado({ fase: 'error', mensaje: r.error, sesionCaducada: r.sesionCaducada, sinReintento: r.noDisponible === true });
       return;
     }
     const r = await iniciarCompra(studioId, plan.id, socioId, codigo.trim() || null, cobroCerrado.current, acepta);
@@ -228,8 +234,9 @@ export function HojaCompra({ textosLegales,
     }
     if (r.segundoPaso && onSegundoPaso) { onSegundoPaso(); return; }
     if (r.sinReintento) cobroCerrado.current = null;
+    if (r.noDisponible) onNoDisponible?.();
     setEstado({ fase: 'error', mensaje: r.error, sesionCaducada: r.sesionCaducada, cuotaCompleta: r.cuotaCompleta === true, sinReintento: r.sinReintento === true });
-  }, [plan, studioId, socioId, codigo, onSegundoPaso, mercadoPago, aceptaMp, acepta, faltaAceptar]);
+  }, [plan, studioId, socioId, codigo, onSegundoPaso, onNoDisponible, mercadoPago, aceptaMp, acepta, faltaAceptar]);
 
   // Cuota completa: apuntarse a la lista. No reserva plaza ni cobra; el servidor saca a la socia del token.
   const [apuntando, setApuntando] = useState(false);
@@ -256,8 +263,9 @@ export function HojaCompra({ textosLegales,
       setBizumCambiado({ centimos: r.totalCentimos, texto: avisoTotalBizum(r.totalCentimos) });
       return;
     }
-    setEstado({ fase: 'error', mensaje: r.error });
-  }, [plan, studioId, socioId, socioEmail, codigo, codigoDicho, estado, bizumCambiado, acepta, confirmarEntrega]);
+    if (r.noDisponible) onNoDisponible?.();
+    setEstado({ fase: 'error', mensaje: r.error, sinReintento: r.noDisponible === true });
+  }, [plan, studioId, socioId, socioEmail, codigo, codigoDicho, estado, bizumCambiado, acepta, confirmarEntrega, onNoDisponible]);
 
   if (!plan) return null;
 
@@ -343,6 +351,11 @@ export function HojaCompra({ textosLegales,
               Este estudio todavía no tiene los pagos activados, así que no se puede comprar desde acá.
               Escribiles y te lo resuelven en un momento.
             </p>
+            <Button variant="secondary" full onClick={onCerrar} style={{ marginTop: 14 }}>Entendido</Button>
+          </>
+        ) : estado.fase === 'listo' && retirado ? (
+          <>
+            <p role="alert" className="note note--warn" style={{ marginTop: 'var(--s-3)' }}>{YA_NO_SE_VENDE}</p>
             <Button variant="secondary" full onClick={onCerrar} style={{ marginTop: 14 }}>Entendido</Button>
           </>
         ) : estado.fase === 'listo' ? (
