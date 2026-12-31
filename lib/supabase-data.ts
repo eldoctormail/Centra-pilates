@@ -1,6 +1,7 @@
 import { ZONA_HORARIA } from './zona-horaria.ts';
 import { capturarExcepcion, capturarMensaje } from '@/lib/sentry-cliente';
 import { copiasCompletas } from './backups/marca-subida.ts';
+import { AVISO_RETIRA_DE_LA_VENTA } from './planes/venta-cerrada.ts';
 import { resultadoSupresion } from '@/lib/socios/resultado-supresion';
 import { comprobarAlcanceSerie, comprobarReservas } from './series-alcance';
 import { errorParaReporte, errorSinValoresDeFila } from '@/lib/errores-valores-fila';
@@ -2618,6 +2619,7 @@ function motivoReparto(mensaje: string | undefined): string | null {
   if (mensaje?.includes('TARIFA_CON_CLIENTES')) return 'Esta tarifa ya la tienen clientes. Para repartir por actividad, creá una tarifa nueva.';
   if (mensaje?.includes('INICIO_CON_CLIENTES')) return 'Esta tarifa ya la han tenido clientes. Para vender por adelantado, creá una tarifa nueva.';
   if (mensaje?.includes('BONOS_COMBINADOS_NO_ACTIVO')) return 'Tu estudio aún no tiene activados los packs repartidos por actividad.';
+  if (mensaje?.includes('CONVERSION_RETIRA_DE_LA_VENTA')) return AVISO_RETIRA_DE_LA_VENTA;
   return null;
 }
 
