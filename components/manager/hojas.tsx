@@ -72,6 +72,9 @@ function Dialogo({ abierta, forma, corta, etiqueta, alCerrar, children }: {
       onClose={(e) => {
         if (e.target !== e.currentTarget || !sigueAbierta.current) return;
         const d = e.currentTarget;
+        // El navegador avisa del cierre un fotograma tarde. Si entretanto se ha vuelto a pedir y ya está abierta otra vez
+        // («Seguir editando» y enseguida «atrás»), ese aviso es del cierre anterior: hacerle caso la quitaría de la vista.
+        if (d.open) return;
         alCerrar();
         requestAnimationFrame(() => { if (sigueAbierta.current && !d.open) mostrar(d); });
       }}

@@ -1216,8 +1216,17 @@ export const conciliarCobrosDispatcher = inngest.createFunction(
         });
       }
 
+      // Lo que devuelve el paso lo guarda Inngest: de las entregas pendientes solo salen números. Los ids de recibo
+      // y el error de la base van a Sentry, arriba.
+      const resumenEntregas = entregasPendientes && {
+        ...entregasPendientes,
+        atascadas: entregasPendientes.atascadas.length,
+        fallidas: entregasPendientes.fallidas.length,
+        errorLectura: Boolean(entregasPendientes.errorLectura),
+      };
+
       const key = process.env.STRIPE_SECRET_KEY;
-      if (!key || key.startsWith('sk_test_XXXX')) return { skipped: 'stripe no configurado', entregasPendientes };
+      if (!key || key.startsWith('sk_test_XXXX')) return { skipped: 'stripe no configurado', entregasPendientes: resumenEntregas };
 
       // Los cobros del datáfono de SumUp que su aviso no cerró (llega sin firma y
       // puede no llegar). No dependen de Stripe; van primero para que un estudio
@@ -1265,7 +1274,7 @@ export const conciliarCobrosDispatcher = inngest.createFunction(
         Sentry.captureException(e instanceof Error ? e : new Error('barrerPacksSinAcreditar'), { level: 'error', tags: { area: 'cobros', tipo: 'ia-pack-conciliado' } });
       }
 
-      if (!studios.length) return { entregados: 0, sumup, packs, entregasPendientes };
+      if (!studios.length) return { entregados: 0, sumup, packs, entregasPendientes: resumenEntregas };
 
       let entregados = 0;
       for (const s of studios) {
@@ -1291,7 +1300,7 @@ export const conciliarCobrosDispatcher = inngest.createFunction(
         });
       }
 
-      return { estudios: studios.length, entregados, facturasSelladas, sumup, packs, entregasPendientes };
+      return { estudios: studios.length, entregados, facturasSelladas, sumup, packs, entregasPendientes: resumenEntregas };
     });
   },
 );

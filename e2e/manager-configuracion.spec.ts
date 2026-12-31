@@ -179,8 +179,11 @@ const avisoPuesto = (page: Page) => page.waitForFunction(() => !!window.history.
 const atrasDesdeHoy = async (page: Page, rol: Rol) => {
   const sembrado = await montar(page, { rol });
   await page.goto('/manager/hoy');
-  // El salto de «Hoy» a la dirección del panel llega después del `load`: sin esperarlo, puede cortar el siguiente `goto`.
-  await expect(page).toHaveURL(HOY, { timeout: 60_000 });
+  // Al arrancar, poco después del `load`, Next vuelve a escribir la dirección en el historial, y en WebKit eso corta el
+  // `goto` siguiente. Mirar la URL no sirve (la redirección ya la dejó en `/dashboard`): la barra sí, porque solo se
+  // pinta con la sesión leída en el navegador, o sea, con Next ya arrancado.
+  await expect(page.getByRole('navigation', { name: 'Secciones' })).toBeVisible({ timeout: 60_000 });
+  await expect(page).toHaveURL(HOY);
   await abrirConfiguracion(page);
   return sembrado;
 };
@@ -223,6 +226,25 @@ test('datos del estudio: atrás pregunta, y después de guardar no hace falta at
   await expect(page.getByText('Datos guardados')).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(HOY);
+});
+
+test('el aviso de cierre del navegador que llega tarde no quita la pregunta ya abierta', async ({ page }) => {
+  await atrasDesdeHoy(page, 'MANAGER');
+  await estudio(page).getByRole('button', { name: 'Horario' }).tap();
+  await page.getByRole('dialog', { name: 'Horario' }).getByRole('switch', { name: 'Abierto el sábado' }).tap();
+  const pregunta = page.getByRole('dialog', { name: '¿Salir sin guardar?' });
+  await avisoPuesto(page);
+  await page.goBack();
+  await expect(pregunta).toBeVisible();
+  // «Seguir editando» y enseguida «atrás»: el `close` de la vez anterior llega un fotograma tarde, con la pregunta ya
+  // abierta otra vez. A mano, porque que coincidan depende de lo cargada que vaya la máquina.
+  await pregunta.evaluate((d) => new Promise<void>((ok) => {
+    d.dispatchEvent(new Event('close'));
+    requestAnimationFrame(() => requestAnimationFrame(() => ok()));
+  }));
+  await expect(pregunta).toHaveJSProperty('open', true);
+  await pregunta.getByRole('button', { name: 'Salir sin guardar' }).tap();
+  await expect(page.getByRole('dialog', { name: 'Horario' })).toBeHidden();
 });
 
 test('atrás sin haber tocado nada: se va como siempre', async ({ page }) => {

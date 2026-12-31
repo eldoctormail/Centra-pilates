@@ -378,8 +378,7 @@ jobs:
           NEXT_PUBLIC_ZONA_HORARIA: America/Argentina/Buenos_Aires
         run: node --import ./scripts/register-test-hooks.mjs --test --experimental-strip-types "supabase/tests/**/*.test.ts"
 
-      # Aparte y después: instala en `public` el SQL propuesto de la cola, y las pruebas de arriba que
-      # revisan el esquema entero no deben verlo a medias.
+      # Aparte y después: necesita que nada más use la cola interna mientras corre.
       - name: Prueba integrada de la cola (sola)
         # Misma zona que la base, como en el paso de arriba.
         env:
