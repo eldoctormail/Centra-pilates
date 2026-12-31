@@ -21,7 +21,8 @@ export default function Contenido() {
           ? 'cada recibo, cómo se le puede cobrar (su tarjeta, su domiciliación o en el mostrador) y, si el cobro automático lo va a intentar solo, cuándo.'
           : 'cada recibo y cómo se le puede cobrar (lo paga ella con Mercado Pago desde su app, o en el mostrador).'}{' '}
         Desde ahí cobrás todo lo suyo de una vez o un recibo suelto. Para cobrar a varios
-        clientes a la vez, «Seleccionar varias» y elegís cómo te han pagado.
+        clientes a la vez, «Seleccionar varias» y elegís cómo te han pagado. Siempre que vas a marcar varios recibos, los
+        ves uno a uno con su casilla: quitá el que no hayas cobrado.
       </p>
       {ES ? (
         <p>

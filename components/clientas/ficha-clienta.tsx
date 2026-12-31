@@ -2,6 +2,7 @@
 
 import { LOCALE, FUNCIONES_DE_ESPANA } from '../../lib/locale.ts';
 import { NOMBRE_ID_CLIENTA } from '../../lib/nif.ts';
+import { esReservaPorWhatsapp } from '@/lib/reservas-canal';
 import { CLAVE_AVISO_SUPRESION } from '@/lib/socios/resultado-supresion';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
@@ -684,7 +685,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
     const sala = salas.find(x => x.id === ses.salaId);
     const instructor = instructores.find(x => x.id === ses.instructorId);
     return {
-      label: tipo?.nombre ?? 'Clase',
+      label: `${tipo?.nombre ?? 'Clase'}${esReservaPorWhatsapp(r.id) ? ' · por WhatsApp' : ''}`,
       color: tipo?.color ?? 'color-mix(in srgb, var(--info) 12%, var(--card))',
       date: FORMATO_FECHA_RESERVA.format(new Date(ses.inicio)),
       time: formatHora(ses.inicio),
@@ -2571,9 +2572,9 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                   <div className="mv-botones">
                     {pendientesDeGolpe(pendientes).length > 0 && (
                         <BotonCobrarConMetodo
-                          detalle={<>{pendientesDeGolpe(pendientes).length} {pendientesDeGolpe(pendientes).length === 1 ? 'recibo' : 'recibos'}: <span className="font-semibold text-foreground">{formatEuro(pendientesDeGolpe(pendientes).reduce((t, r) => t + r.importe, 0))}</span>
-                            {pendientes.length > pendientesDeGolpe(pendientes).length && <> · los que tienen un cobro programado o en marcha no entran: miralos en su fila</>}</>}
-                          onCobrar={metodo => cobrarTodosPendientes(id, metodo).then(res => {
+                          detalle={pendientes.length > pendientesDeGolpe(pendientes).length ? 'Los que tienen un cobro programado o en marcha no entran: miralos en su fila.' : 'Sus recibos pendientes'}
+                          recibos={pendientesDeGolpe(pendientes)}
+                          onCobrar={(metodo, ids) => cobrarTodosPendientes(id, metodo, ids).then(res => {
                             // Un plan sin entregar («renuévalo a mano») pide actuar: en rojo aunque el cobro entrara.
                             (res.ok && !res.sinRenovar ? setToast : setToastError)(res.ok ? textoLoteCobrado(res, res.saltados) : res.error);
                           })}
@@ -2622,9 +2623,9 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                       </button>
                       {pendientesDeGolpe(pendientes).length > 0 && (
                         <BotonCobrarConMetodo
-                          detalle={<>{pendientesDeGolpe(pendientes).length} {pendientesDeGolpe(pendientes).length === 1 ? 'recibo' : 'recibos'}: <span className="font-semibold text-foreground">{formatEuro(pendientesDeGolpe(pendientes).reduce((t, r) => t + r.importe, 0))}</span>
-                            {pendientes.length > pendientesDeGolpe(pendientes).length && <> · los que tienen un cobro programado o en marcha no entran: miralos en su fila</>}</>}
-                          onCobrar={metodo => cobrarTodosPendientes(id, metodo).then(res => {
+                          detalle={pendientes.length > pendientesDeGolpe(pendientes).length ? 'Los que tienen un cobro programado o en marcha no entran: miralos en su fila.' : 'Sus recibos pendientes'}
+                          recibos={pendientesDeGolpe(pendientes)}
+                          onCobrar={(metodo, ids) => cobrarTodosPendientes(id, metodo, ids).then(res => {
                             // Un plan sin entregar («renuévalo a mano») pide actuar: en rojo aunque el cobro entrara.
                             (res.ok && !res.sinRenovar ? setToast : setToastError)(res.ok ? textoLoteCobrado(res, res.saltados) : res.error);
                           })}

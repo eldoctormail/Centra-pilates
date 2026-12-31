@@ -19,6 +19,7 @@ import { fetchEstudios, type EstudioFila, type SesionInterna } from '@/lib/inter
 import type { Hoy } from '@/lib/interno/hoy';
 import { tieneAlguno, tienePermiso, type Permiso } from '@/lib/interno/permisos';
 import { FUNCIONES_DE_ESPANA } from '@/lib/locale';
+import { CONSERVACION_ACTIVA } from '@/lib/socios/conservacion-acceso';
 
 type Seccion = { href: string; etiqueta: string; icono: typeof Home; permisos: Permiso[] };
 
@@ -44,6 +45,7 @@ export const GRUPOS: Array<{ titulo: string; secciones: Seccion[] }> = [
       // productor/apoderado en persona, así que solo `admin.full`.
       // Solo España (AEAT): con el formato de Argentina no se lista.
       ...(FUNCIONES_DE_ESPANA ? [{ href: '/interno/verifactu', etiqueta: 'Veri*Factu', icono: FileCheck2, permisos: ['admin.full'] as Permiso[] }] : []),
+      ...(CONSERVACION_ACTIVA ? [{ href: '/interno/conservacion', etiqueta: 'Conservación', icono: FileCheck2, permisos: ['admin.full'] as Permiso[] }] : []),
     ],
   },
   {
