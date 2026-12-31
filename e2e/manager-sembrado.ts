@@ -329,3 +329,11 @@ export async function enlacesQueSobran(page: Page, rol: Rol): Promise<string[]> 
 }
 
 export const filaAlumna = (page: Page, nombre: string) => page.getByTestId('alumna-en-lista').filter({ hasText: nombre });
+
+/**
+ * «Hoy» con Next ya arrancado: hay que esperarlo antes de otro `goto`. Poco después del `load`, Next vuelve a escribir la
+ * dirección en el historial, y en WebKit eso corta el `goto` siguiente («interrupted by another navigation to /dashboard»).
+ * Mirar la URL no sirve (la redirección ya la dejó en `/dashboard`): la barra sí, porque solo se pinta con la sesión leída
+ * en el navegador.
+ */
+export const hoyArrancado = (page: Page) => expect(page.getByRole('navigation', { name: 'Secciones' })).toBeVisible({ timeout: 60_000 });
