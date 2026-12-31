@@ -3288,6 +3288,12 @@ export interface RowSupresiones {
   origen: string;
   terceros_pendientes: any;
   reaplicada_en: string | null;
+  // migr 20261229210000.
+  terceros_verificados_en: string | null;
+  // migr 20261229210000.
+  terceros_revisados_en: string | null;
+  // migr 20261229210000.
+  correo_comprobado_en: string | null;
 }
 
 export interface RowSolicitudesDerechos {
@@ -5801,6 +5807,15 @@ export interface RowPosReembolsosApuntados {
   venta_id: string;
   importe_centimos: number;
   apuntado_por: string;
+  creado_en: string;
+}
+
+export interface RowComprasInvitada {
+  id: string;
+  studio_id: string;
+  pagador: string;
+  referencia: string | null;
+  recibo_id: string | null;
   creado_en: string;
 }
 
@@ -11168,6 +11183,9 @@ export type SupresionesInsert = {
   origen?: string | null;
   terceros_pendientes?: any | null;
   reaplicada_en?: string | null | null;
+  terceros_verificados_en?: string | null | null;
+  terceros_revisados_en?: string | null | null;
+  correo_comprobado_en?: string | null | null;
 }
 
 export type SupresionesUpdate = {
@@ -11181,6 +11199,9 @@ export type SupresionesUpdate = {
   origen?: string | null;
   terceros_pendientes?: any | null;
   reaplicada_en?: string | null | null;
+  terceros_verificados_en?: string | null | null;
+  terceros_revisados_en?: string | null | null;
+  correo_comprobado_en?: string | null | null;
 }
 
 export type SolicitudesDerechosInsert = {
@@ -16039,6 +16060,24 @@ export type PosReembolsosApuntadosUpdate = {
   creado_en?: string | null;
 }
 
+export type ComprasInvitadaInsert = {
+  id?: string | null;
+  studio_id?: string | null;
+  pagador?: string | null;
+  referencia?: string | null | null;
+  recibo_id?: string | null | null;
+  creado_en?: string | null;
+}
+
+export type ComprasInvitadaUpdate = {
+  id?: string | null;
+  studio_id?: string | null;
+  pagador?: string | null;
+  referencia?: string | null | null;
+  recibo_id?: string | null | null;
+  creado_en?: string | null;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -17846,6 +17885,11 @@ export type Database = {
         Row: RowPosReembolsosApuntados;
         Insert: PosReembolsosApuntadosInsert;
         Update: PosReembolsosApuntadosUpdate;
+      };
+      compras_invitada: {
+        Row: RowComprasInvitada;
+        Insert: ComprasInvitadaInsert;
+        Update: ComprasInvitadaUpdate;
       };
     };
     Functions: {
