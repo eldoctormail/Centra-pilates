@@ -22,7 +22,9 @@ export default function Contenido() {
           : 'cada recibo y cómo se le puede cobrar (lo paga ella con Mercado Pago desde su app, o en el mostrador).'}{' '}
         Desde ahí cobrás todo lo suyo de una vez o un recibo suelto. Para cobrar a varios
         clientes a la vez, «Seleccionar varias» y elegís cómo te han pagado. Siempre que vas a marcar varios recibos, los
-        ves uno a uno con su casilla: quitá el que no hayas cobrado.
+        ves uno a uno con su casilla: quitá el que no hayas cobrado. Si te pagó otro día y lo anotás ahora, cambiá la
+        «Fecha del cobro» (hasta 90 días atrás): queda cobrado ese día y no se apunta en la caja de hoy. La factura, si
+        se emite, lleva la fecha en que se emite.
       </p>
       {ES ? (
         <p>

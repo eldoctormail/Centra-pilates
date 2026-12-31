@@ -157,10 +157,11 @@ export function PanelFacturas() {
   }
 
   function exportarCSV(items: typeof filtradas = filtradas) {
-    const headers = ['Número', 'Fecha', 'Receptor', 'DNI/CUIT', 'Base imp.', 'IVA %', 'Cuota IVA', 'Total'];
+    const headers = ['Número', 'Fecha', 'Fecha operación', 'Receptor', 'DNI/CUIT', 'Base imp.', 'IVA %', 'Cuota IVA', 'Total'];
     const rows = items.map(f => [
       f.numeroCompleto,
       fecha(f.fechaEmision),
+      f.fechaOperacion ? fecha(f.fechaOperacion) : '',
       f.receptorNombre,
       f.receptorNIF ?? '',
       f.baseImponible.toFixed(2),
@@ -633,6 +634,7 @@ function EstadoAeat({ estado, csv }: { estado?: string | null; csv?: string | nu
 
               <div className="text-sm mb-1 text-muted-foreground">
                 Fecha de emisión: <strong className="text-foreground">{fecha(previewFactura.fechaEmision)}</strong>
+                {previewFactura.fechaOperacion && <> · Fecha de la operación: <strong className="text-foreground">{fecha(previewFactura.fechaOperacion)}</strong></>}
               </div>
 
               <div data-tabla-ancha className="mt-6 border border-border rounded-xl overflow-x-auto">
