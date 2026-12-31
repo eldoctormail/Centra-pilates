@@ -179,8 +179,11 @@ const avisoPuesto = (page: Page) => page.waitForFunction(() => !!window.history.
 const atrasDesdeHoy = async (page: Page, rol: Rol) => {
   const sembrado = await montar(page, { rol });
   await page.goto('/manager/hoy');
-  // El salto de «Hoy» a la dirección del panel llega después del `load`: sin esperarlo, puede cortar el siguiente `goto`.
-  await expect(page).toHaveURL(HOY, { timeout: 60_000 });
+  // Al arrancar, poco después del `load`, Next vuelve a escribir la dirección en el historial, y en WebKit eso corta el
+  // `goto` siguiente. Mirar la URL no sirve (la redirección ya la dejó en `/dashboard`): la barra sí, porque solo se
+  // pinta con la sesión leída en el navegador, o sea, con Next ya arrancado.
+  await expect(page.getByRole('navigation', { name: 'Secciones' })).toBeVisible({ timeout: 60_000 });
+  await expect(page).toHaveURL(HOY);
   await abrirConfiguracion(page);
   return sembrado;
 };
