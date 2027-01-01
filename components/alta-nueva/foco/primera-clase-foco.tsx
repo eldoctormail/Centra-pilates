@@ -10,7 +10,7 @@
 //   ¡Listo!                                                        con su app de verdad
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useAppLista } from '@/components/onboarding/use-app-lista';
 import { conMoneda } from '@/lib/moneda';
 import type { Studio } from '@/lib/types';
@@ -124,7 +124,8 @@ export function PrimeraClaseFoco({ studio, onCerrar, onPublicada, onTerminar }: 
   // Escape cierra; a medio publicar, no: la clase se crearía igual y no se vería.
   const { enviando } = clase;
   const slug = studio.slug;
-  useEffect(() => {
+  // `useLayoutEffect`: con `useEffect` se escucha un momento después de pintar, y un Escape dado en ese hueco se perdía.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || enviando) return;
       if (recibida) onTerminar(); else onCerrar();

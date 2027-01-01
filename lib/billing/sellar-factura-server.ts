@@ -4,6 +4,7 @@ import * as Sentry from '@sentry/nextjs';
 // importa `entregar-plan-comprado.ts` (P-6, auditoría 21ª pasada), que sí
 // tiene test unitario — el alias no lo resuelve el runner de `node --test`.
 import { calcularHuellaAlta, type RegistroAltaVerifactu } from '../verifactu.ts';
+import { hoyEnEstudio } from '../utils.ts';
 import { fechaExpedicionDesdeISO, fechaHoraHusoMadrid, urlQrVerifactu } from '../verifactu-qr.ts';
 import { fechaOperacionDeCobro } from '../fiscal/fecha-fiscal.ts';
 import { nifEmisorValido } from '../nif.ts';
@@ -272,13 +273,14 @@ export async function sellarFacturaDeRecibo(
       }
     }
 
-    // fecha_emision es un `date` (sin huso) — hay que anclarlo al día natural en
-    // Europe/Madrid, no al de new Date().toISOString() (UTC). Una factura sellada
+    // fecha_emision es un `date` (sin huso) — hay que anclarlo al día natural del
+    // estudio (en Centra, Argentina: con Madrid fijo, lo cobrado desde las 20 h salía
+    // con fecha de mañana; `fecha_cobro` ya usa `hoyEnEstudio`), no al de new Date().toISOString() (UTC). Una factura sellada
     // entre las 22:00 y las 00:59 (invierno) o 23:00-00:59 (verano) en Madrid caía
     // en el DÍA/AÑO ANTERIOR según UTC: se archivaba en el trimestre/año fiscal
     // equivocado, y el registro Veri*Factu ante la AEAT quedaba con esa misma
     // fecha errónea (no es solo un informe descuadrado, es el propio registro legal).
-    const fechaEmisionCalc = fechaHoraHusoMadrid(new Date()).slice(0, 10);
+    const fechaEmisionCalc = hoyEnEstudio();
     fechaOperacion = fechaOperacionDeCobro(recibo.fecha_cobro, fechaEmisionCalc);
 
     // Reserva atómica: numero_completo + verifactu_seq + verifactu_prev_hash +
@@ -566,7 +568,7 @@ export async function sellarRectificativaDeFactura(
     huellaAnterior = existente.verifactu_prev_hash ?? '';
     seq = Number(existente.verifactu_seq);
   } else {
-    const fechaEmisionCalc = fechaHoraHusoMadrid(new Date()).slice(0, 10);
+    const fechaEmisionCalc = hoyEnEstudio();
     const { data: reserva, error: errorReserva } = await admin
       .rpc('reservar_numero_factura', {
         p_factura_id: facturaRectificativaId,
