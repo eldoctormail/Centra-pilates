@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { montar, ir, EQUIPO, RECIBOS, SOCIOS, STUDIO_ID, STUDIO_ROW } from './panel-sembrado';
 import { retratar } from './manager-sembrado';
+import { hoyEnEstudio } from '../lib/utils.ts';
 
 // Dinero en el teléfono (piloto): Cobros, Facturas, Membresías, Clientes con plan y Tarjeta regalo. Los demás estudios, como
 // estaban (la foto del «antes»). Mismas funciones; mirar y filtrar no escribe nada. Datos inventados.
@@ -113,7 +114,8 @@ test('mes a mes a 320: la cifra y «Marcar pagado» enteros, con un importe gran
   await page.setViewportSize({ width: 320, height: 844 });
   await abrir(page, 'studio-1', 'cobros?tab=mes', 'PROPIETARIO', {
     socios: SOCIOS.map((s) => (s.id === 'soc-2' ? { ...s, nombre: 'María de los Ángeles', apellidos: 'Fernández-Villaverde Echevarría' } : s)),
-    recibos: RECIBOS.map((r) => (r.id === 'rec-2' ? { ...r, importe: 12345.67 } : r)),
+    // Vence hoy y no hace cuatro días (el sembrado): del 1 al 4 esa cuota sería del mes anterior y aquí no saldría.
+    recibos: RECIBOS.map((r) => (r.id === 'rec-2' ? { ...r, importe: 12345.67, fecha_vencimiento: hoyEnEstudio() } : r)),
   });
   const seccion = page.getByRole('region', { name: 'Cuotas mes a mes' });
   const importe = seccion.locator('.mv-cuota-importe').filter({ hasText: '12.345,67' });

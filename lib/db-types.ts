@@ -5843,6 +5843,14 @@ export interface RowColaTareas {
   retener_motivo: string | null;
 }
 
+export interface RowStudioBio {
+  studio_id: string;
+  borrador: any;
+  publicado: any | null;
+  actualizado_en: string;
+  publicado_en: string | null;
+}
+
 
 export type ReservasInsert = {
   id?: string | null;
@@ -16146,6 +16154,22 @@ export type ColaTareasUpdate = {
   retener_motivo?: string | null | null;
 }
 
+export type StudioBioInsert = {
+  studio_id?: string | null;
+  borrador?: any | null;
+  publicado?: any | null | null;
+  actualizado_en?: string | null;
+  publicado_en?: string | null | null;
+}
+
+export type StudioBioUpdate = {
+  studio_id?: string | null;
+  borrador?: any | null;
+  publicado?: any | null | null;
+  actualizado_en?: string | null;
+  publicado_en?: string | null | null;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -17963,6 +17987,11 @@ export type Database = {
         Row: RowColaTareas;
         Insert: ColaTareasInsert;
         Update: ColaTareasUpdate;
+      };
+      studio_bio: {
+        Row: RowStudioBio;
+        Insert: StudioBioInsert;
+        Update: StudioBioUpdate;
       };
     };
     Functions: {

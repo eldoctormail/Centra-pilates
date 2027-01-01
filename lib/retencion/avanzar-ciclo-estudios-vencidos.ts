@@ -21,6 +21,7 @@ import * as Sentry from '@sentry/nextjs';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/db/supabase-admin';
 import { fetchAllRows } from '@/lib/supabase-data';
+import { borrarBioDelEstudio } from '../bio/archivos.ts';
 import { purgarEnviosDeSocias } from '@/lib/valoraciones/marcador-envio';
 import { emailDeLaPropietaria } from '@/lib/notifications/recipients';
 import { enviarAvisoEstudioVencido, enviarConfirmacionBorrado } from '@/lib/emails/estudio-vencido-server';
@@ -119,7 +120,7 @@ async function purgaEnBd(admin: SupabaseClient, studioId: string, ejecutar: bool
  */
 async function borrarFicherosDelEstudio(
   admin: SupabaseClient, studioId: string,
-): Promise<{ documentos: number; avatares: number; fotosComunidad: number }> {
+): Promise<{ documentos: number; avatares: number; fotosComunidad: number; bio: number }> {
   const [docs, socias] = await Promise.all([
     fetchAllRows<{ id: string; storage_path: string }>(studioId, 'documentos_socio',
       (from, to) => admin.from('documentos_socio').select('id, storage_path').eq('studio_id', studioId).order('id').range(from, to)),
@@ -150,7 +151,8 @@ async function borrarFicherosDelEstudio(
     if (lote.length < 1000) break;
   }
   await porTandas(BUCKET_COMUNIDAD, fotos);
-  return { documentos: docs.data.length, avatares: socias.data.length, fotosComunidad: fotos.length };
+  const bio = await borrarBioDelEstudio(admin, studioId);
+  return { documentos: docs.data.length, avatares: socias.data.length, fotosComunidad: fotos.length, bio };
 }
 
 export async function avanzarCicloEstudiosVencidos(ahora: Date = new Date()): Promise<ResumenCiclo | { skipped: string }> {
@@ -267,6 +269,10 @@ export async function avanzarCicloEstudiosVencidos(ahora: Date = new Date()): Pr
       await purgarEnviosDeSocias(admin, socias.data.map(f => f.id)).catch(e => Sentry.captureException(e, {
         tags: { area: 'rgpd', tipo: 'purga-constancia-envios' },
       }));
+      // Las copias, otra vez, ya sin filas: una subida en marcha pudo aterrizar en R2 entre la primera pasada y el
+      // borrado de las filas, y quedarse sin nada que la nombrara. La que aterrice después la borra quien la sube
+      // (`guardarBackup`: no encuentra su fila). Si no consta, lanza: la purga no se anota y se reintenta.
+      await borrarCopiasDelEstudio(admin, s.id);
       // La confirmación por correo (contrato de encargo): best-effort y a la
       // vista en `resumen`; el borrado ya está hecho y no se deshace si falla.
       const to = s.owner_auth_user_id ? await emailDeLaPropietaria(admin, s.owner_auth_user_id, s.email).catch(() => null) : null;

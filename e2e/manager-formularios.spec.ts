@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import { cabeDeLado, json, montar, UA_IPHONE } from './manager-sembrado';
+import { cabeDeLado, hoyArrancado, json, montar, UA_IPHONE } from './manager-sembrado';
 import { montar as montarPanel, STUDIO_ID, STUDIO_ROW } from './panel-sembrado';
 
 // Creando o editando en el teléfono no hay nada flotando encima de los campos: ni la barra de secciones ni un segundo
@@ -133,6 +133,7 @@ test('las pestañas de Cobros y de Informes se ven enteras', async ({ page }) =>
 for (const [accion, ventana] of [['Cambiar de tarifa', 'Cambiar plan'], ['Pausar', 'Pausar la membresía']] as const) {
   test(`packs en el teléfono: «${accion}» abre su ventana y no escribe nada`, async ({ page }) => {
     await abrir(page, '/manager/hoy');
+    await hoyArrancado(page);
     await page.route((u) => u.pathname === '/api/gestion/clientes', (r) => json(r, { ficha: {
       id: 'soc-2', nombre: 'Laura Martín', email: null, telefono: null, proximas: [], ultimas: [],
       planes: [{ id: 'sus-2', nombre: 'Mensual ilimitado', saldo: '—', estado: 'ACTIVA', hasta: null }],
@@ -187,6 +188,7 @@ const PAUSA = { id: 'pau-1', estado: 'ACTIVA', desde: '2026-01-01', hasta: null,
 
 async function bonos(page: Page, filas: () => unknown[], pausas: unknown[] = []) {
   await abrir(page, '/manager/hoy');
+  await hoyArrancado(page);
   await page.route('**/rest/v1/suscripciones**', (r) => json(r, filas()));
   await page.route((u) => u.pathname === '/api/socios/soc-2/pausa', (r) => json(r, { pausas, cuotaPorDefecto: null, conMetodo: false }));
   await page.goto('/clientas/soc-2?pestana=pagos&vista=bonos');

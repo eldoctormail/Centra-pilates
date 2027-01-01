@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { cabeDeLado, json, montar, UA_IPHONE, type Rol } from './manager-sembrado';
+import { cabeDeLado, hoyArrancado, json, montar, UA_IPHONE, type Rol } from './manager-sembrado';
 
 // La Configuración corta y las Membresías de Centra Manager:
 //
@@ -179,10 +179,7 @@ const avisoPuesto = (page: Page) => page.waitForFunction(() => !!window.history.
 const atrasDesdeHoy = async (page: Page, rol: Rol) => {
   const sembrado = await montar(page, { rol });
   await page.goto('/manager/hoy');
-  // Al arrancar, poco después del `load`, Next vuelve a escribir la dirección en el historial, y en WebKit eso corta el
-  // `goto` siguiente. Mirar la URL no sirve (la redirección ya la dejó en `/dashboard`): la barra sí, porque solo se
-  // pinta con la sesión leída en el navegador, o sea, con Next ya arrancado.
-  await expect(page.getByRole('navigation', { name: 'Secciones' })).toBeVisible({ timeout: 60_000 });
+  await hoyArrancado(page);
   await expect(page).toHaveURL(HOY);
   await abrirConfiguracion(page);
   return sembrado;

@@ -93,6 +93,8 @@ test.describe('Student PWA · pagos', () => {
     await montar(page, { conFactura: true });
     await page.goto(`${base}/pagos/${ID_LARGO}`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('Mensual ilimitado')).toBeVisible({ timeout: 30_000 });
+    // La factura llega en otra petición, después del recibo: se la espera antes de leer el texto.
+    await expect(page.getByText('FA-2026-0042')).toBeVisible();
     const texto = await page.locator('body').innerText();
     expect(texto).toContain('FA-2026-0042');
     expect(texto, 'el id interno del recibo sigue en pantalla').not.toContain('RENOV-SUS');

@@ -377,7 +377,7 @@ function CierreDeAnoPage() {
             key={y}
             onClick={() => setAnio(y)}
             className="text-xs font-semibold px-3.5 py-1.5 rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
-            style={y === anio ? { backgroundColor: 'var(--foreground)', color: 'var(--background)' } : { color: 'var(--muted-foreground)' }}
+            style={y === anio ? { backgroundColor: 'var(--foreground)', color: 'var(--background)' } : { color: 'var(--foreground)' }}
           >
             {y}
           </button>

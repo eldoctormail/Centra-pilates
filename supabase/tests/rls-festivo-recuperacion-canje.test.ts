@@ -15,7 +15,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  clienteAdminLocal, crearSocia, crearStudioConPropietaria, limpiarFixtures, type StudioFixture,
+  clienteAdminLocal, crearSocia, crearStudioConPropietaria, limpiarFixtures, zonaDelEstudio, type StudioFixture,
 } from '../../lib/db/rls-test-helpers.ts';
 import { otorgarRecuperacionesSemanales } from '../../lib/recuperaciones/otorgar-semanales.ts';
 
@@ -115,9 +115,9 @@ async function recuperacionesDe(studioId: string, socioId: string) {
 const LUNES_DEL_BARRIDO = () => new Date(lunesDeW() + 7 * DIA + 6 * 3_600_000);
 const sinAvisos = async () => {};
 
-/** Última fecha del mes siguiente, en hora de Madrid (la política de serie del estudio: «al final del mes siguiente»). */
-function finDelMesSiguiente(): string {
-  const [y, m] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date()).split('-').map(Number);
+/** Última fecha del mes siguiente, en la hora del estudio (la política de serie del estudio: «al final del mes siguiente»). */
+function finDelMesSiguiente(zona: string): string {
+  const [y, m] = new Intl.DateTimeFormat('en-CA', { timeZone: zona }).format(new Date()).split('-').map(Number);
   return new Date(Date.UTC(y, m + 1, 0)).toISOString().slice(0, 10);
 }
 
@@ -159,7 +159,7 @@ test('festivo: la recuperación aparece, se canjea en otra clase con plaza libre
     assert.equal(deAna[0].origen_reserva_id, anaMartes, 'nace de la reserva que quitó el cierre');
     assert.match(deAna[0].motivo, /cerró/);
     // Dura según la política del estudio (de serie, hasta el final del mes siguiente) y se cuenta desde que se concede.
-    assert.equal(deAna[0].caduca_el, finDelMesSiguiente());
+    assert.equal(deAna[0].caduca_el, finDelMesSiguiente(await zonaDelEstudio(admin, s)));
     assert.deepEqual(await recuperacionesDe(s, bea), [], 'plan sin límite semanal: puede volver a reservar cuando quiera');
     assert.deepEqual(await recuperacionesDe(s, dina), [], 'con bono la compensación es la sesión devuelta, no una recuperación');
 
