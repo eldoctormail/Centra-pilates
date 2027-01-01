@@ -186,7 +186,7 @@ function ContenidoBaja({ socio, onCerrar, onHecho }: { socio: Socio; onCerrar: (
               </Linea>
             ))}
             {plan.plazas.length > 0 && (
-              <Linea>Su clase fija se quita: deja de anotarla cada semana.</Linea>
+              <Linea>Su clase fija se quita: no se le vuelve a anotar.</Linea>
             )}
             {plan.intactas.length > 0 && (
               <Linea>

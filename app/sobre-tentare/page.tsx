@@ -55,14 +55,16 @@ const METODO = [
   'En las guías que terminan con una lista de «Fuentes», cada cifra que no es nuestra lleva su enlace y la fecha en que la consultamos.',
   'Si no hemos podido comprobar un dato, no lo escribimos.',
   'De otros programas solo contamos lo que consta en su web pública, con la fecha de la revisión. Si un dato no aparece, lo decimos así: «no consta».',
-  'Los precios de los estudios salen de las tarifas que publican en su web: 32 estudios de 8 ciudades, revisados el 25 de septiembre de 2026.',
+  ES
+    ? 'Los precios de los estudios salen de las tarifas que publican en su web: 80 estudios de 8 ciudades, revisados el 31 de diciembre de 2026.'
+    : 'Los precios de los estudios salen de las tarifas que publican en su web, en pesos y con la fecha en que las consultamos.',
   'Cada guía dice cuándo se revisó por última vez.',
   'Somos parte interesada: Centra es un software para estudios. Cuando una guía o una comparativa habla de Centra, lo dice.',
   'Antes de publicarse, esas guías pasan una comprobación automática: que cada tabla de cifras diga de dónde salen, que cada fuente lleve su fecha, que sus enlaces existan y que no usen ninguna de las frases sobre Centra que tenemos marcadas como no ciertas.',
 ];
 
 const DATOS_PROPIOS = [
-  { href: '/recursos/precio-clase-de-pilates', titulo: 'Precio de una clase de pilates', texto: 'Lo que cobran 32 estudios de 8 ciudades por reformer, suelo y privada.' },
+  { href: '/recursos/precio-clase-de-pilates', titulo: 'Precio de una clase de pilates', texto: ES ? 'Lo que cobran 80 estudios de 8 ciudades por reformer, suelo y privada.' : 'Lo que cobran los estudios en Argentina por la clase suelta y los packs, en pesos.' },
   { href: '/recursos/bonos-de-pilates', titulo: 'Packs de pilates', texto: 'Tamaños, descuentos y caducidades reales, con una calculadora de precios.' },
   { href: '/recursos/rentabilidad-estudio-de-pilates', titulo: 'Rentabilidad de un estudio', texto: 'La cuenta completa y una calculadora del punto de equilibrio.' },
   { href: '/recursos/precios-reformer-mat', titulo: 'Reformer vs. mat', texto: 'Coste por lugar y cuánto factura un reformer según la ocupación.' },

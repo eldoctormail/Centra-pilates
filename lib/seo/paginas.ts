@@ -902,6 +902,19 @@ const TODAS_LAS_PAGINAS: PaginaSeo[] = [
     relacionadas: ['/seguridad', '/precios', '/comparativa'],
   },
   {
+    path: '/prensa',
+    titulo: 'Prensa: datos, logos y contacto | Centra',
+    descripcion:
+      'Sala de prensa de Centra: datos de precios de Pilates que podés citar, logos, capturas del producto y contacto para periodistas.',
+    grupo: 'software',
+    etiqueta: 'Prensa',
+    resumen: 'Datos, logos y contacto para periodistas.',
+    prioridad: 0.3,
+    changeFrequency: 'monthly',
+    actualizado: '2026-12-31',
+    relacionadas: ['/sobre-tentare', '/blog', '/recursos'],
+  },
+  {
     path: '/seguridad',
     titulo: 'Seguridad y privacidad | Centra',
     descripcion: ES
