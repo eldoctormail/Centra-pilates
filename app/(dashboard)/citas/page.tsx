@@ -1,6 +1,8 @@
 'use client';
 
 import { MONEDA_SIMBOLO } from '../../../lib/moneda.ts';
+import { MENSAJE_FALTA_DOMICILIO } from '@/lib/facturas/receptor';
+import { AvisoDatosFactura } from '@/components/clientas/datos-factura';
 import { useEffect, useMemo, useRef, useState, useId, isValidElement, cloneElement, type ReactElement, type ReactNode } from 'react';
 import { useCampoAsociado } from '@/components/ui/use-campo-asociado';
 import { Plus, CheckCircle2, XCircle, Clock, User, Calendar, Filter, AlertTriangle, CircleDashed, Upload, Loader2 } from 'lucide-react';
@@ -551,7 +553,7 @@ export default function CitasPage() {
     if (!res.ok) {
       setAvisoDineroMovido(true);
       setErrorLista(rCita.ok
-        ? 'El cobro se registró, pero hubo un problema al sellar la factura. Revisalo en Cobros.'
+        ? res.error === MENSAJE_FALTA_DOMICILIO ? `El cobro se registró. ${res.error}` : 'El cobro se registró, pero hubo un problema al sellar la factura. Revisalo en Cobros.'
         : `El cobro se registró, pero hubo un problema al sellar la factura Y al guardar el estado del turno. Revisalo en Cobros y no vuelvas a tocar "Confirmar cobro" para este turno. (${rCita.error})`);
       return;
     }
@@ -985,6 +987,7 @@ export default function CitasPage() {
                   {' '}a nombre de <span className="font-semibold text-foreground">{socio ? `${socio.nombre} ${socio.apellidos}` : 'este cliente'}</span>.
                   No se puede deshacer con un clic: si te equivocaste, gestionalo después desde Cobros.
                 </p>
+                {emiteFacturas && <AvisoDatosFactura socioId={cita.socioId} />}
                 {errorCobro && (
                   <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                     {errorCobro}

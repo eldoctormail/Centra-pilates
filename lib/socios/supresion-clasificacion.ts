@@ -262,7 +262,7 @@ export const CLASIFICACION_SUPRESION: Record<string, ClasificacionTabla> = {
     detalle: 'Pedido de arrepentimiento o de baja (Ley 24.240, Disposición 954/2025): es la constancia de que se pidió y de cuándo, y hay que poder probarlo.',
     documentadaEn: '20261122020500_pedidos_consumidor.sql',
   },
-  facturas: { accion: 'CONSERVAR', detalle: 'Fiscal (Veri*Factu). `receptor_nombre`/`receptor_nif` se conservan por obligación legal.' },
+  facturas: { accion: 'CONSERVAR', detalle: 'Fiscal (Veri*Factu). `receptor_nombre`/`receptor_nif`/`receptor_domicilio` se conservan por obligación legal.' },
   ventas_pos: { accion: 'CONSERVAR', detalle: 'Fiscal.' },
   devoluciones: { accion: 'CONSERVAR', detalle: 'Fiscal.' },
   pagos_historicos: { accion: 'CONSERVAR', detalle: 'Fiscal (histórico importado).' },

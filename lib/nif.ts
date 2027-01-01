@@ -85,3 +85,9 @@ export function nifValido(nif: string | null | undefined, locale: string = LOCAL
   }
   return false;
 }
+
+/** ¿El documento de un cliente tiene pinta de correcto? En Argentina vale el DNI (7 u 8 cifras) además del CUIT/CUIL. */
+export function documentoClientaValido(doc: string | null | undefined, locale: string = LOCALE): boolean {
+  if (esArgentina(locale) && /^\d{7,8}$/.test((doc ?? '').replace(/[\s.-]/g, ''))) return true;
+  return nifValido(doc, locale);
+}
