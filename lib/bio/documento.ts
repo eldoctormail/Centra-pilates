@@ -2,6 +2,7 @@
 // redes, dirección, valoraciones y verificado salen de sus datos y no se copian.
 // Puro y sin `@/`: lo ejecuta `node --test`.
 
+import { ZONA_HORARIA } from '../zona-horaria.ts';
 import { canalesDelEstudio, hrefCanal, type CanalResuelto, type RedSocialId } from '../canales-estudio.ts';
 
 export const BIO_TEXTO_MAX = 160;
@@ -25,9 +26,9 @@ export const ETIQUETA_DESTINO: Record<Destino, string> = {
 export const FONDOS = ['plano', 'degradado', 'imagen', 'video'] as const;
 export const FORMAS = ['recto', 'redondo', 'contorno'] as const;
 export const SOMBRAS = ['ninguna', 'suave', 'solida'] as const;
-export const CABECERAS = ['portada', 'foto', 'banner'] as const;
+export const CABECERAS = ['portada', 'foto', 'banner', 'inmersiva'] as const;
 export const TAMANOS = ['s', 'm', 'l'] as const;
-export const VISTAS = ['normal', 'foto', 'miniatura'] as const;
+export const VISTAS = ['normal', 'foto', 'miniatura', 'mosaico'] as const;
 
 export interface DisenoBio {
   fondo: (typeof FONDOS)[number];
@@ -51,7 +52,8 @@ export interface DisenoBio {
   verMarca: boolean;
 }
 
-interface Base { id: string; visible: boolean }
+/** `hasta`: último día que se ve (para promociones); sin él, siempre. */
+interface Base { id: string; visible: boolean; hasta?: string }
 export interface Enlace extends Base {
   tipo: 'enlace';
   /** `null` = enlace propio (`url`). */
@@ -65,8 +67,11 @@ export interface Enlace extends Base {
 export interface Fotos extends Base { tipo: 'cuadricula' | 'carrusel'; fotos: string[] }
 export interface Incrustado extends Base { tipo: 'video' | 'spotify'; url: string }
 /** Se rellenan solos con las clases y las tarifas del estudio. */
-export type Vivo = (Base & { tipo: 'proximas' }) | (Base & { tipo: 'precios' });
-export type Bloque = Enlace | Fotos | Incrustado | Vivo;
+export type Vivo = (Base & { tipo: 'proximas' }) | (Base & { tipo: 'precios' }) | (Base & { tipo: 'prueba' });
+/** Un título de sección, un párrafo o una pregunta frecuente. */
+interface Letras extends Base { titulo: string; texto: string }
+export type Escrito = (Letras & { tipo: 'titulo' }) | (Letras & { tipo: 'texto' }) | (Letras & { tipo: 'pregunta' });
+export type Bloque = Enlace | Fotos | Incrustado | Vivo | Escrito;
 
 export interface DocumentoBio { texto: string; verRedes: boolean; diseno: DisenoBio; bloques: Bloque[] }
 
@@ -95,7 +100,7 @@ export const TEMAS = [
   { id: 'luz', nombre: 'Luz', diseno: { fondo: 'plano', fondoColor: '#f6f5f4', texto: '#1c1c1c', botonFondo: '#ffffff', botonTexto: '#1c1c1c', forma: 'redondo', sombra: 'suave', fuente: 'moderna', cabecera: 'portada' } },
   { id: 'noche', nombre: 'Noche', diseno: { fondo: 'plano', fondoColor: '#111214', texto: '#f5f5f5', botonFondo: '#1e2024', botonTexto: '#f5f5f5', forma: 'redondo', sombra: 'ninguna', fuente: 'moderna', cabecera: 'portada' } },
   { id: 'editorial', nombre: 'Editorial', diseno: { fondo: 'plano', fondoColor: '#fbf8f3', texto: '#22201c', botonFondo: '#ffffff', botonTexto: '#22201c', forma: 'recto', sombra: 'ninguna', fuente: 'editorial', cabecera: 'portada' } },
-  { id: 'foto', nombre: 'Foto', diseno: { fondo: 'degradado', fondoColor: '#3a2d27', fondoColor2: '#15110f', texto: '#ffffff', botonFondo: '#ffffff', botonTexto: '#1c1c1c', forma: 'redondo', sombra: 'suave', fuente: 'elegante', cabecera: 'portada' } },
+  { id: 'foto', nombre: 'Foto', diseno: { fondo: 'degradado', fondoColor: '#3a2d27', fondoColor2: '#15110f', texto: '#ffffff', botonFondo: '#ffffff', botonTexto: '#1c1c1c', forma: 'redondo', sombra: 'suave', fuente: 'elegante', cabecera: 'inmersiva' } },
   { id: 'arena', nombre: 'Arena', diseno: { fondo: 'plano', fondoColor: '#efe6da', texto: '#3a2e22', botonFondo: '#fbf7f1', botonTexto: '#3a2e22', forma: 'redondo', sombra: 'suave', fuente: 'redonda', cabecera: 'foto' } },
   { id: 'minimo', nombre: 'Mínimo', diseno: { fondo: 'plano', fondoColor: '#ffffff', texto: '#111111', botonFondo: '#ffffff', botonTexto: '#111111', forma: 'contorno', sombra: 'ninguna', fuente: 'nitida', cabecera: 'foto' } },
 ] as const satisfies readonly { id: string; nombre: string; diseno: Partial<DisenoBio> }[];
@@ -159,8 +164,12 @@ function leerBloque(v: unknown): Bloque | null {
   const b = v as Record<string, unknown> | null;
   const id = recortar(b?.id, 64);
   if (!b || !id) return null;
-  const comun = { id, visible: b.visible !== false };
-  if (b.tipo === 'proximas' || b.tipo === 'precios') return { ...comun, tipo: b.tipo } as Vivo;
+  const hasta = typeof b.hasta === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(b.hasta) ? { hasta: b.hasta } : null;
+  const comun = { id, visible: b.visible !== false, ...hasta };
+  if (b.tipo === 'proximas' || b.tipo === 'precios' || b.tipo === 'prueba') return { ...comun, tipo: b.tipo } as Vivo;
+  if (b.tipo === 'titulo' || b.tipo === 'texto' || b.tipo === 'pregunta') {
+    return { ...comun, tipo: b.tipo, titulo: recortar(b.titulo, BIO_ETIQUETA_MAX), texto: recortar(b.texto, BIO_TEXTO_MAX) } as Escrito;
+  }
   if (b.tipo === 'enlace') {
     const destino = (DESTINOS as readonly unknown[]).includes(b.destino) ? (b.destino as Destino) : null;
     const url = destino ? null : urlPropia(b.url);
@@ -210,13 +219,16 @@ export function archivosDe(doc: DocumentoBio): string[] {
   return [...new Set(todos)];
 }
 
+export const vigente = (b: { hasta?: string }, ahora = new Date()): boolean =>
+  !b.hasta || new Intl.DateTimeFormat('en-CA', { timeZone: ZONA_HORARIA }).format(ahora) <= b.hasta;
+
 /** Lo que puede salir hacia quien visita: ni bloques ocultos ni archivos que la página no llega a enseñar. */
 export function paraPublicar(doc: DocumentoBio): DocumentoBio {
   const conFondo = doc.diseno.fondo === 'imagen' || doc.diseno.fondo === 'video';
   return {
     ...doc,
     diseno: { ...doc.diseno, fondoArchivo: conFondo ? doc.diseno.fondoArchivo : null },
-    bloques: doc.bloques.filter((b) => b.visible).map((b) => (b.tipo === 'enlace' && b.vista === 'normal' ? { ...b, imagen: null } : b)),
+    bloques: doc.bloques.filter((b) => b.visible && vigente(b)).map((b) => (b.tipo === 'enlace' && b.vista === 'normal' ? { ...b, imagen: null } : b)),
   };
 }
 

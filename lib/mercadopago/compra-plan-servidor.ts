@@ -50,6 +50,7 @@ import { leerDatosInvitada, rechazoPorEdadInvitada, type DatosInvitada } from '.
 import { leerPoliticaEstudio } from '../politica-datos-servidor.ts';
 import { IMPORTE_MINIMO_EUR, tienePrecioEspecial } from '../reservar/opciones-de-clase.ts';
 
+import { bloqueoDeCobroPorSolicitud } from '@/lib/clientas/acceso-ficha-servidor';
 import { caducidadDeCompra } from './caducidad.ts';
 import { ofertaVigente, precioVigente } from '../planes/oferta.ts';
 import { hoyEnEstudio } from '../utils.ts';
@@ -143,6 +144,9 @@ export async function decidirCompraDePlan(
     if (!usuario) return { ok: false, rechazo: { status: 401, error: 'Tu sesión ha caducado. Volvé a entrar: no se te ha cobrado nada.' } };
     socioId = await socioAutenticado(usuario.userId, p.studioId);
     if (!socioId) {
+      // Dijo que ya es cliente y el estudio todavía no confirmó su ficha: no paga como si fuera nueva (igual que en Stripe).
+      const porSolicitud = await bloqueoDeCobroPorSolicitud(admin, { studioId: p.studioId, authUserId: usuario.userId });
+      if (porSolicitud) return { ok: false, rechazo: { status: 409, ...porSolicitud } };
       // Confirmó su correo pero todavía no tiene ficha acá (I-033): compra como invitada, con ESE correo y nunca con otro,
       // si el estudio vende sin registro. La ficha la crea la entrega.
       const correo = usuario.email?.trim().toLowerCase() ?? '';
