@@ -1,7 +1,7 @@
 // Tests del validador de NIF emisor (F0 · CFG-1). Runner nativo: `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nifEmisorValido, nifValido } from './nif.ts';
+import { documentoClientaValido, nifEmisorValido, nifValido } from './nif.ts';
 
 test('acepta DNI / NIE / CIF con forma válida (no de relleno)', () => {
   assert.ok(nifEmisorValido('46852368N'));   // DNI
@@ -74,4 +74,11 @@ test('cuitValido: 11 cifras, tipo conocido y dígito verificador', () => {
 test('nifValido con es-AR valida el CUIT; con es-ES, el NIF de siempre', () => {
   assert.equal(nifValido('20-12345678-6', 'es-AR-u-hc-h23'), true);
   assert.equal(nifValido('20-12345678-6', 'es-ES'), false);
+});
+
+test('documento de un cliente: en Argentina valen el DNI y el CUIT; en España, lo mismo que nifValido', () => {
+  for (const d of ['30.123.456', '5123456', '20-12345678-6']) assert.equal(documentoClientaValido(d, 'es-AR'), true, d);
+  for (const d of ['123', 'AB123456', '20-12345678-0', '', null]) assert.equal(documentoClientaValido(d, 'es-AR'), false, String(d));
+  assert.equal(documentoClientaValido('30123456', 'es-ES'), false);
+  assert.equal(documentoClientaValido('12345678Z', 'es-ES'), true);
 });

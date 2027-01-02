@@ -1,3 +1,4 @@
+import { MENSAJE_FALTA_DOMICILIO } from '../facturas/receptor.ts';
 import 'server-only';
 import { reevaluarSinRomper } from '../lista-espera/reevaluar-sin-romper.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -226,6 +227,7 @@ export async function entregarVentaPOS(
         .eq('id', reciboId).eq('studio_id', studioId);
       avisos.push(r.faltaNif
         ? 'La factura saldrá cuando pongas el CUIT del estudio (Configuración → Cobros y facturas).'
+        : r.faltaDomicilio ? MENSAJE_FALTA_DOMICILIO
         : 'La factura se emitirá en unos minutos.');
     }
   }

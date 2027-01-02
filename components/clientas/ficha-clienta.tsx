@@ -1,7 +1,8 @@
 'use client';
 
 import { LOCALE, FUNCIONES_DE_ESPANA } from '../../lib/locale.ts';
-import { NOMBRE_ID_CLIENTA } from '../../lib/nif.ts';
+import { NOMBRE_ID_CLIENTA, documentoClientaValido } from '../../lib/nif.ts';
+import { FacturasPendientesFicha } from '@/components/clientas/datos-factura';
 import { esReservaPorWhatsapp } from '@/lib/reservas-canal';
 import { CLAVE_AVISO_SUPRESION } from '@/lib/socios/resultado-supresion';
 import { useState, useEffect, useRef, useMemo } from 'react';
@@ -398,9 +399,9 @@ export function FichaClienta({ id, modo = 'pagina' }: {
   const [msgForm, setMsgForm] = useState({ asunto: '', cuerpo: '' });
   const [enviandoMsg, setEnviandoMsg] = useState(false);
   const [editForm, setEditForm] = useState<{
-    nombre: string; apellidos: string; email: string; telefono: string; nif: string; genero: Genero | ''; aptoFisicoVence: string;
+    nombre: string; apellidos: string; email: string; telefono: string; nif: string; direccion: string; genero: Genero | ''; aptoFisicoVence: string;
     camposExtra: Record<string, string | number | boolean | null>;
-  }>({ nombre: '', apellidos: '', email: '', telefono: '', nif: '', genero: '', aptoFisicoVence: '', camposExtra: {} });
+  }>({ nombre: '', apellidos: '', email: '', telefono: '', nif: '', direccion: '', genero: '', aptoFisicoVence: '', camposExtra: {} });
   const sinCambios = useSinCambios(editForm, showEdit);
   // `esRenovacion` sin marcar por defecto: un cobro suelto es una venta, no una renovación del plan.
 
@@ -702,6 +703,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       email: socio!.email,
       telefono: socio!.telefono ?? '',
       nif: socio!.nif ?? '',
+      direccion: socio!.direccion ?? '',
       genero: generoDe(socio!.genero) ?? '',
       aptoFisicoVence: socio!.aptoFisicoVence ?? '',
       camposExtra: socio!.camposExtra ?? {},
@@ -718,6 +720,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
       email: editForm.email.trim(),
       telefono: editForm.telefono || null,
       nif: editForm.nif || null,
+      direccion: editForm.direccion.trim() || null,
       genero: editForm.genero || null,
       aptoFisicoVence: editForm.aptoFisicoVence || null,
       camposExtra: editForm.camposExtra,
@@ -1416,6 +1419,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
   // Los avisos de la ficha: arriba en el panel; en el teléfono, debajo del nombre y las acciones.
   const avisos = (
     <>
+        <FacturasPendientesFicha socioId={socio.id} onCompletar={gestionaClientas ? openEdit : undefined} />
         {reboteCorreo && (
           <div className="rounded-2xl border border-destructive/30 bg-destructive/[0.05] p-4">
               {reboteCorreo && (
@@ -3135,12 +3139,23 @@ export function FichaClienta({ id, modo = 'pagina' }: {
               <FF label="Teléfono">
                 <input className={inputCls} value={editForm.telefono} onChange={e => setEditForm(f => ({ ...f, telefono: e.target.value }))} />
               </FF>
+              {/* El aviso va fuera del campo: con dos hijos, la etiqueta deja de estar asociada a la casilla. */}
               {veDatosPrivados && (
-                <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`}>
-                  <input className={inputCls} value={editForm.nif} onChange={e => setEditForm(f => ({ ...f, nif: e.target.value }))} />
-                </FF>
+                <div>
+                  <FF label={`${NOMBRE_ID_CLIENTA} (opcional)`}>
+                    <input className={inputCls} value={editForm.nif} onChange={e => setEditForm(f => ({ ...f, nif: e.target.value }))} />
+                  </FF>
+                  {editForm.nif.trim() && !documentoClientaValido(editForm.nif) && (
+                    <p className="mt-1 text-[12px] text-muted-foreground">No parece un {NOMBRE_ID_CLIENTA}. Si es un pasaporte u otro documento, dejalo así.</p>
+                  )}
+                </div>
               )}
             </div>
+            {veDatosPrivados && (
+              <FF label="Dirección para facturas (opcional)">
+                <input className={inputCls} value={editForm.direccion} autoComplete="off" placeholder="Calle, número, código postal y ciudad" onChange={e => setEditForm(f => ({ ...f, direccion: e.target.value }))} />
+              </FF>
+            )}
             {camposPersonalizados.some(c => c.activo) && (
               <div className="grid grid-cols-2 gap-4 border-t border-border pt-4">
                 <CamposExtraFields
