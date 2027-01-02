@@ -3,6 +3,7 @@ import { TELEFONO_EJEMPLO } from '@/lib/locale';
 import { pasarelaEsMercadoPago } from '@/lib/mercadopago/config';
 import { BotonesConsumidor } from '@/components/consumidor/botones-consumidor';
 import { formatoMoneda } from '../../../lib/moneda.ts';
+import { AVISO_COBRO } from '@/lib/bio/hoja';
 import { textoListaEspera } from '@/lib/student/texto-espera';
 import { referidorDeAlta } from '@/lib/student/referido';
 import { guardarReferidor, leerReferidor, olvidarReferidor } from '@/lib/student/referido-sesion';
@@ -66,6 +67,8 @@ import { PublicSheet } from '@/components/ui/public-sheet';
 import { IndicadorPasos } from '@/components/reserva/indicador-pasos';
 import { recorridoDe } from '@/lib/reservar/pasos-flujo';
 import { BOTON_PRIMARIO, BOTON_SECUNDARIO, BOTON_TERCIARIO } from '@/lib/reservar/botones';
+import { PreguntaCliente } from '@/components/reservar/PreguntaCliente';
+import { CODIGO_DI_SI_ERES_CLIENTE, CODIGO_SOLICITUD_PENDIENTE } from '@/lib/clientas/acceso-ficha-reglas';
 import { claseSirvePara } from '@/lib/reservar/objetivos';
 import { cifrasVisibles, mereceBanda } from '@/lib/reservar/cifras';
 import { seccionReservarDeSistemaId, CAMPOS_RESERVAR_HORARIO } from '@/lib/portal-home-bloques';
@@ -947,6 +950,8 @@ function PaginaReservar({ epoca }: { epoca: number }) {
   const [enviandoEnlace, setEnviandoEnlace] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [gateError, setGateError] = useState('');
+  // El alta no crea ficha sin saber si ya es cliente: se le pregunta aquí mismo.
+  const [preguntaCliente, setPreguntaCliente] = useState<'elegir' | 'pendiente' | null>(null);
   const [errorCancelar, setErrorCancelar] = useState<string | null>(null);
   const [cancelandoPlaza, setCancelandoPlaza] = useState(false);
   // Aceptar una plaza de la lista de espera desde «Mis reservas». Antes solo se
@@ -979,6 +984,8 @@ function PaginaReservar({ epoca }: { epoca: number }) {
 
   // Aceptación del contrato (clickwrap: checkbox + fecha + versión).
   const [terminosAceptados, setTerminosAceptados] = useState(false);
+  // El texto que tenía delante al marcar la casilla: es el único que puede ir como aceptado al pedir su ficha.
+  const [textoAceptado, setTextoAceptado] = useState('');
   // Consentimiento de marketing: aparte, desmarcado y opcional (no bloquea nada).
   const [marketingAceptado, setMarketingAceptado] = useState(false);
   // Casilla explícita del popup «pagar y reservar sin cuenta» (rediseño
@@ -1212,6 +1219,8 @@ function PaginaReservar({ epoca }: { epoca: number }) {
   // Stripe
   const [stripeLoading, setStripeLoading] = useState<string | null>(null);
   const [stripeError, setStripeError] = useState<string | null>(null);
+  // El estudio pide registro antes de vender un bono: el aviso tiene que ofrecerlo, dentro de un marco no hay cabecera.
+  const [faltaRegistro, setFaltaRegistro] = useState(false);
   // Auditoría vs Momence (#canje-codigos-descuento-checkout): plegado por
   // defecto — la mayoría de visitas no traen código, no hace falta ruido
   // visual permanente por un campo que casi nadie usa. El servidor valida y
@@ -2034,6 +2043,15 @@ function PaginaReservar({ epoca }: { epoca: number }) {
     return null;
   }
 
+  /** Al pedir su ficha, las condiciones ya eran otras: se traen las de ahora y vuelve al paso de aceptarlas. */
+  function releerCondiciones(mensaje: string) {
+    recargarPublico();
+    setTerminosAceptados(false);
+    setPreguntaCliente(null);
+    setGateError(mensaje);
+    setLoginStep('contrato');
+  }
+
   // Alta de la ficha de una walk-in (autenticada por magic link, sin ficha
   // todavía). Extraído para reutilizar entre handleConfirm (reservando una
   // clase) y handleSignContract (acceso genérico sin clase que reservar) —
@@ -2066,10 +2084,12 @@ function PaginaReservar({ epoca }: { epoca: number }) {
     });
     // Dada de alta: lo guardado ya no hace falta, y no debe colarse en otra alta de esta pestaña.
     if (r.ok) olvidarReferidor(slug);
+    setPreguntaCliente(r.ok ? null : r.codigo === CODIGO_DI_SI_ERES_CLIENTE ? 'elegir' : r.codigo === CODIGO_SOLICITUD_PENDIENTE ? 'pendiente' : null);
     return r;
   }
 
   function openBooking(sesionId: string) {
+    setPreguntaCliente(null);
     // sesionId vacío = acceso genérico (botón "Acceder" de la cabecera), no
     // la selección de una clase concreta.
     if (sesionId) trackEventoWidget(studio?.id, 'class_selected', { sesionClaseId: sesionId });
@@ -2839,6 +2859,7 @@ function PaginaReservar({ epoca }: { epoca: number }) {
 
   async function handleContratarPlan(plan: PlanTarifa, correoConfirmado?: string) {
     setStripeError(null);
+    setFaltaRegistro(false);
     // La vista previa del panel no vende: sin esto, `window.top` sacaba el PANEL
     // entero a Stripe (lib/reservar/vista-previa-sin-escrituras.ts).
     if (enVistaPreviaDelPanel()) { setStripeError(ESCRITURA_EN_VISTA_PREVIA); return; }
@@ -2915,8 +2936,9 @@ function PaginaReservar({ epoca }: { epoca: number }) {
           paginaDeStripeAnterior: paginaDeStripeAnterior(plan.id),
         }),
       });
-      const data = await res.json() as { url?: string; paginaDeStripe?: string; error?: string; codigo?: string; totalCentimos?: number };
+      const data = await res.json() as { url?: string; paginaDeStripe?: string; error?: string; codigo?: string; totalCentimos?: number; necesitaRegistro?: boolean };
       if (!vivaRef.current) return;
+      if (data.necesitaRegistro) setFaltaRegistro(true);
       if (data.codigo === 'total-cambiado' && typeof data.totalCentimos === 'number') {
         totalPorConfirmar.current = { clave: claveTotal, centimos: data.totalCentimos };
         campoCodigoRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -3289,6 +3311,11 @@ function PaginaReservar({ epoca }: { epoca: number }) {
           }}
         >
           {stripeError}
+          {faltaRegistro && !socia && (
+            <button type="button" onClick={() => openBooking('')} style={{ display: 'block', marginTop: 8, height: 44, padding: '0 18px', borderRadius: R.pillBtnXs, fontSize: 13, fontWeight: 600, cursor: 'pointer', border: '1px solid var(--portal-line)', background: 'var(--portal-surface)', color: 'var(--portal-ink)' }}>
+              Registrarme
+            </button>
+          )}
         </div>
       )}
       {edadPorDeclarar && !socia && (
@@ -5318,6 +5345,7 @@ function PaginaReservar({ epoca }: { epoca: number }) {
                 codigoDescuento={codigoDescuento}
                 onChangeCodigo={setCodigoDescuento}
                 onContinuar={() => { void handleDatosContinuar(); }}
+                onSoyCliente={autenticado ? undefined : () => { setDatosError(''); setBonoPorConfirmar(false); setPagoPorConfirmar(null); setLoginStep('login'); }}
                 confirmarCorreo={pagoPorConfirmar?.sesionId === bookingSesionId ? (
                   <ConfirmarPagoEmpezado
                     key={`${pagoPorConfirmar.sesionId}:${pagoPorConfirmar.correo}`}
@@ -5396,7 +5424,11 @@ function PaginaReservar({ epoca }: { epoca: number }) {
                   // `resolverTokensReservar`.
                   radioInput: radiosDe(apariencia, radiosBase).input,
                   onExito: handlePagoExitoso,
-                  onProcesando: marcarPagoEnMarcha,
+                  onProcesando: (enVuelo: boolean, incierto?: boolean) => {
+                    marcarPagoEnMarcha(enVuelo, incierto);
+                    // Dentro de la hoja de Bio: que no la cambie por otra mientras se cobra.
+                    if (embedMode) window.parent.postMessage({ tipo: AVISO_COBRO, enVuelo }, window.location.origin);
+                  },
                   onVolverADatos: () => setLoginStep('datos'),
                   // Cuota (mensual, trimestral, anual): sin Bizum, que no deja
                   // tarjeta para la renovación. Ver lib/billing/bizum-permitido.ts.
@@ -5474,7 +5506,7 @@ function PaginaReservar({ epoca }: { epoca: number }) {
                   <input
                     type="checkbox"
                     checked={terminosAceptados}
-                    onChange={e => setTerminosAceptados(e.target.checked)}
+                    onChange={e => { setTerminosAceptados(e.target.checked); setTextoAceptado(e.target.checked ? textoLegalCompleto(studioConfig) : ''); }}
                     className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--portal-ink)]"
                   />
                   <span className="text-[var(--portal-ink)] text-xs leading-relaxed">
@@ -5514,6 +5546,14 @@ function PaginaReservar({ epoca }: { epoca: number }) {
                   <div role="alert" className="mb-3 px-4 py-3 rounded-xl text-sm text-destructive bg-destructive/10 border border-destructive/30" style={{ color: colorPeligro }}>
                     {gateError}
                   </div>
+                )}
+                {preguntaCliente && studio && (
+                  <PreguntaCliente
+                    studioId={studio.id} estudio={studio.nombre} pendiente={preguntaCliente === 'pendiente'}
+                    nombre={loginForm.nombre} telefono={loginForm.telefono} versionTexto={textoAceptado}
+                    onPrimeraVez={() => { setPreguntaCliente(null); setGateError(''); }}
+                    onCondicionesCambiadas={releerCondiciones}
+                  />
                 )}
                 <div className="flex gap-2">
                   <button onClick={() => setLoginStep('login')}
@@ -5673,6 +5713,14 @@ function PaginaReservar({ epoca }: { epoca: number }) {
                       );
                     })()}
                   </div>
+                )}
+                {preguntaCliente && studio && (
+                  <PreguntaCliente
+                    studioId={studio.id} estudio={studio.nombre} pendiente={preguntaCliente === 'pendiente'}
+                    nombre={loginForm.nombre} telefono={loginForm.telefono} versionTexto={textoAceptado}
+                    onPrimeraVez={() => { setPreguntaCliente(null); setGateError(''); }}
+                    onCondicionesCambiadas={releerCondiciones}
+                  />
                 )}
                 {(() => {
                   // Con la clase llena el aviso ya va arriba, en la línea de la lista de espera.

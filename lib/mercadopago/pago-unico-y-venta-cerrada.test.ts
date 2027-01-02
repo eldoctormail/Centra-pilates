@@ -15,10 +15,14 @@ let inicioServicio: string | null = null;
 let venta: string | null | 'ERROR' = 'ABIERTA';
 let preguntas = 0;
 let pagos = 0;
+/** La cuenta con la que se entra en las pruebas con sesión: todavía no tiene ficha en el estudio. */
+const CUENTA = '11111111-1111-4111-8111-111111111111';
+let solicitudes: unknown[] = [];
 const responder = (c: unknown, status = 200) => new Response(JSON.stringify(c), { status, headers: { 'content-type': 'application/json' } });
 globalThis.fetch = (async (entrada: unknown, init: RequestInit = {}) => {
   const url = new URL(entrada instanceof Request ? entrada.url : String(entrada));
   if (url.hostname.endsWith('mercadopago.com')) { pagos++; return responder({ message: 'cortado' }, 500); }
+  if (url.pathname === '/auth/v1/user') return responder({ id: CUENTA, email: 'alguien@example.test', aud: 'authenticated' });
   const tabla = url.pathname.replace('/rest/v1/', '');
   const uno = new Headers(init.headers).get('accept')?.includes('pgrst.object');
   if (tabla === 'rpc/estado_venta_tarifa') { preguntas++; return venta === 'ERROR' ? responder({ message: 'base caída' }, 500) : responder(venta); }
@@ -30,16 +34,17 @@ globalThis.fetch = (async (entrada: unknown, init: RequestInit = {}) => {
     planes_tarifa: [{ id: 'p1', nombre: 'Pack', precio: 40000, tipo: renueva.tipo, reparto_sesiones: renueva.reparto, studio_id: 'e1', activo: true, matricula: 0, es_prueba: false, sesiones: 4, validez_dias: 30, inicio_servicio: inicioServicio }],
     studios: [{ id: 'e1', nombre: 'Prueba', slug: 'prueba', subscription_status: 'active', plan: 'ESTUDIO', compra_publica_modo: 'LIBRE' }],
   };
+  filas.accesos_ficha = solicitudes;
   const f = url.search.includes('exigir') ? [] : filas[tabla] ?? [];
   return responder(uno ? f[0] ?? null : f);
 }) as typeof fetch;
 
-async function pedir(cuerpo: Record<string, unknown>) {
+async function pedir(cuerpo: Record<string, unknown>, cabeceras: Record<string, string> = {}) {
   preguntas = 0; pagos = 0;
   const { POST } = await import('@/app/api/mercadopago/checkout/route');
   const { NextRequest } = await import('next/server');
   const res = await POST(new NextRequest('https://centra.test/api/mercadopago/checkout', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ studioId: 'e1', ...cuerpo }),
+    method: 'POST', headers: { 'content-type': 'application/json', ...cabeceras }, body: JSON.stringify({ studioId: 'e1', ...cuerpo }),
   }));
   const r = (await res.json().catch(() => ({}))) as { error?: string; codigo?: string };
   return { status: res.status, ...r };
@@ -95,3 +100,18 @@ for (const [nombre, inicio, cobra] of [['por llegar', '2999-01-01', false], ['ya
     else assert.deepEqual([r.status, r.codigo, pagos], [409, 'venta-anticipada', 0], r.error);
   });
 }
+
+// Dijo «ya soy cliente» y el estudio todavía no confirmó su ficha: pagar ahora crearía otra. Espejo de los checkouts de Stripe.
+const CON_SESION = { authorization: 'Bearer ' + ['e30', Buffer.from(JSON.stringify({ sub: CUENTA, exp: 4102444800 })).toString('base64url'), 'x'].join('.') };
+test('con la solicitud de ficha pendiente: 409 sin tocar Mercado Pago; sin ella, pasa la puerta', async () => {
+  renueva = { tipo: 'BONO', reparto: null, bolsas: null };
+  venta = 'ABIERTA';
+  solicitudes = [{ id: 'a1' }];
+  const espera = await pedir(COMPRA, CON_SESION);
+  solicitudes = [];
+  assert.deepEqual([espera.status, espera.codigo, pagos], [409, 'SOLICITUD_PENDIENTE', 0], espera.error);
+  const libre = await pedir(COMPRA, CON_SESION);
+  assert.notEqual(libre.status, 401, libre.error);
+  assert.notEqual(libre.codigo, 'SOLICITUD_PENDIENTE');
+  assert.equal(preguntas, 1, `llega a mirar la tarifa: ${libre.status} ${libre.error}`);
+});

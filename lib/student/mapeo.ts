@@ -6,6 +6,7 @@
 // mismo motivo que el resto del fichero.
 import { LOCALE } from '../locale.ts';
 import { ZONA_HORARIA } from '../zona-horaria.ts';
+import { fechaDelCiclo } from '@/lib/billing/fecha-del-ciclo';
 import type { PausaDeAlumna } from '../pausas/reglas.ts';
 import { diaISO } from './formato.ts';
 import { horaEstudio, hoyEnEstudio } from '../utils.ts';
@@ -920,13 +921,13 @@ export function proyectarPagos(d: PayloadMin): Pago[] {
       importe: r.importe ?? 0,
       // `fechaCobro` cuando ya se cobró; si no, la de vencimiento, que es la
       // que la alumna ve como «fecha del recibo». `Recibo` no tiene creadoEn.
-      fecha: r.fechaCobro ?? r.fechaVencimiento ?? '',
+      fecha: r.fechaCobro ?? fechaDelCiclo(r) ?? '',
       estado: estadoPagoDeRecibo(r),
       metodo: r.metodoCobro ?? '',
       bonoId: r.suscripcionId ?? undefined,
       // Solo los que debe, y solo si el servidor lo dijo: sin entrada no se ofrece pagar nada.
       cobro: socia.cobroRecibos?.[r.id] ?? undefined,
-      vence: r.fechaVencimiento ? r.fechaVencimiento.slice(0, 10) : null,
+      vence: fechaDelCiclo(r),
       ...(r.disputaEstado ? { disputado: true } : {}),
       ...(r.trasCancelarCuota ? { trasBaja: true } : {}),
     }))

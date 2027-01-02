@@ -2,7 +2,9 @@
 
 import { LOCALE, FUNCIONES_DE_ESPANA } from '../../lib/locale.ts';
 import { NOMBRE_ID_CLIENTA, documentoClientaValido } from '../../lib/nif.ts';
+import { esRenovacionDeCuota, fechaDelCiclo } from '@/lib/billing/fecha-del-ciclo';
 import { FacturasPendientesFicha } from '@/components/clientas/datos-factura';
+import { EnlaceAcceso } from '@/components/clientas/enlace-acceso';
 import { esReservaPorWhatsapp } from '@/lib/reservas-canal';
 import { CLAVE_AVISO_SUPRESION } from '@/lib/socios/resultado-supresion';
 import { useState, useEffect, useRef, useMemo } from 'react';
@@ -1420,6 +1422,9 @@ export function FichaClienta({ id, modo = 'pagina' }: {
   const avisos = (
     <>
         <FacturasPendientesFicha socioId={socio.id} onCompletar={gestionaClientas ? openEdit : undefined} />
+        {gestionaClientas && studio?.slug && (
+          <EnlaceAcceso socioId={socio.id} slug={studio.slug} nombre={socio.nombre} estudio={studio.nombre} />
+        )}
         {reboteCorreo && (
           <div className="rounded-2xl border border-destructive/30 bg-destructive/[0.05] p-4">
               {reboteCorreo && (
@@ -2602,7 +2607,7 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                       <div key={r.id} className="mv-renglon">
                         <span data-centro>
                           <span className="mv-linea"><b>{r.concepto}</b><b className="mv-importe">{formatEuro(r.importe)}</b></span>
-                          <span className="mv-linea mv-hueco-poco"><span className="mv-gris">{fecha(r.fechaVencimiento)}</span>{estadoDeRecibo(r)}</span>
+                          <span className="mv-linea mv-hueco-poco"><span className="mv-gris">{esRenovacionDeCuota(r.id) && 'Desde '}{fecha(fechaDelCiclo(r) ?? r.fechaVencimiento)}</span>{estadoDeRecibo(r)}</span>
                           <span className="mv-recibo-acciones">{accionesDeRecibo(r)}</span>
                         </span>
                       </div>
@@ -2670,12 +2675,12 @@ export function FichaClienta({ id, modo = 'pagina' }: {
                               return (
                               <tr key={r.id} className="hover:bg-muted transition-colors">
                                 <td className="hidden sm:table-cell px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">
-                                  {fecha(r.fechaVencimiento)}
+                                  {esRenovacionDeCuota(r.id) && 'Desde '}{fecha(fechaDelCiclo(r) ?? r.fechaVencimiento)}
                                 </td>
                                 <td className="px-4 py-3 font-semibold text-foreground sm:max-w-[200px] sm:truncate">
                                   {r.concepto}
                                   <span className="sm:hidden mt-1 flex flex-wrap items-center gap-2">
-                                    <span className="text-xs font-medium text-muted-foreground">{fecha(r.fechaVencimiento)}</span>
+                                    <span className="text-xs font-medium text-muted-foreground">{esRenovacionDeCuota(r.id) && 'Desde '}{fecha(fechaDelCiclo(r) ?? r.fechaVencimiento)}</span>
                                     {etiquetaEstado}
                                   </span>
                                 </td>

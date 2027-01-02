@@ -153,7 +153,7 @@ export function PagoPendienteCard({ porPagar, hoy, preparando, confirmando, onPa
                 </>
               )}
             </>
-          ) : uno.vence && <p className="t-meta" style={{ margin: 0 }}>{textoVence(uno.vence, hoy)}</p>}
+          ) : uno.vence && <p className="t-meta" style={{ margin: 0 }}>{textoVence(uno.vence, hoy, uno.reciboId)}</p>}
           {confirmando.has(uno.reciboId) ? (
             <p role="status" className="note note--info" style={{ marginTop: 'var(--s-1)' }}>Confirmando tu pago… No vuelvas a pagar.</p>
           ) : (
